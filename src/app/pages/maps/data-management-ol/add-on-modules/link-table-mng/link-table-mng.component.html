@@ -35,30 +35,32 @@
                     <tbody *ngIf="showingData.length > 0">
                         <tr *ngFor="let data of showingData | slice: (page-1) * pageSize : page * pageSize">
                             <td style="height: 40px; font-size: .8rem;" *ngFor="let field of childFields" class="pl-3">
-                                <ng-container *ngIf="field.code != 'status'; else elseTemplate">
+                                <ng-container *ngIf="field.code != 'status' && field.code != 'censorshipStatus' ; else elseTemplate">
                                     <span *ngIf="returnFieldData(field, data)" [innerHTML]="returnFieldData(field, data)"></span>
                                     <em class="not-found-content" *ngIf="!returnFieldData(field, data)"> {{'global_no-infor'| translate}} </em> 
                                 </ng-container>
                                 <ng-template #elseTemplate>
-                                    <ng-container *ngIf="returnFieldData(field, data); else elseTemplate1">
-                                        <label class="badge badge-pill badge-bg-{{returnStatus(field.code,data).statusUI.backgroundColor}}" [ngStyle]="{'color':returnStatus(field.code,data).statusUI.textColor}">
+                                    <ng-container *ngIf="returnFieldData(field, data); else elseTemplate2">
+                                        <label class="badge badge-pill badge-bg-{{returnStatus(field.code,data).statusUI.backgroundColor}}" 
+                                        [ngStyle]="{'color':returnStatus(field.code,data).statusUI.textColor,'background-color':returnStatus(field.code,data).statusUI.backgroundColor}">
                                             {{returnStatus(field.code,data).name}}
                                         </label>
                                     </ng-container>
-                                    <ng-template #elseTemplate1>
+                                    <ng-template #elseTemplate2>
                                         <span class="not-found-content popup-content-title">
                                             <i>{{ "global_no-infor" | translate }}</i>
                                         </span>
-                                    </ng-template> 
+                                    </ng-template>
                                 </ng-template>
                             </td>
                             <td class="text-center">
-                                <button *ngIf="returnStatus('status',data).code == '0'" (click)="accept(data)" class="btn btn-action" title="{{'ent-management-activate' | translate}}"><span class="mdi mdi-check text-success font-weight-bold"></span></button>
+                                <button *ngIf="checkStatus(data).code == '0'" (click)="accept_reject(data,'accept')" class="btn btn-action" title="{{'ent-management-confirm' | translate}}"><span class="mdi mdi-check text-success font-weight-bold"></span></button>
+                                <button *ngIf="checkStatus(data).code == '0'" (click)="accept_reject(data,'reject')" class="btn btn-action" title="{{'ent-management-reject' | translate}}"><span class="mdi mdi-close text-danger font-weight-bold"></span></button>
                                 <button class="btn btn-action" *ngIf="isShowMap" title="{{'extended-management-view_on_map-title' | translate}}" (click)="viewMap(data)"><span class="mdi mdi-earth text-info"></span></button>
                                 <button class="btn btn-action" *ngIf="childData.code ==='ChemicalOfEnt'" title="{{'extended-management-danger_chemical-title' | translate}}" (click)="viewChild('ChemicalDanger', data)"><span class="mdi mdi-bottle-tonic-skull text-warning"></span></button>
                                 <button class="btn btn-action" *ngIf="childData.code ==='IndustrialClusterEnt'" title="{{'extended-management-cluster_ent_log-title' | translate}}" (click)="viewChild('IndustrialClusterEntLog', data)"><span class="mdi mdi-chart-box text-warning"></span></button>
                                 <button class="btn btn-action" *ngIf="checkPermission(parentLayer, _permissionUpdateType)" title="{{'global_edit' | translate}}" (click)="update(data)"><span class="mdi mdi-pencil text-primary"></span></button>
-                                <button class="btn btn-action" *ngIf="checkPermission(parentLayer, _permissionDeleteType)" title="{{'global_delete' | translate}}" (click)="delete(data)"><span class="mdi mdi-delete text-danger"></span></button>    
+                                <button class="btn btn-action" *ngIf="checkPermission(parentLayer, _permissionDeleteType)" title="{{'global_delete' | translate}}" (click)="openDelete(data)"><span class="mdi mdi-delete text-danger"></span></button>    
                             </td>
                         </tr>
                     </tbody> 
@@ -80,8 +82,9 @@
     </div>
   </ng-template>
   <action-link-table (onActionSuccess)="onActionSuccess()"></action-link-table>
-  <confirm-modal (onClick)="deleteData($event)" [title]="title" [content]="subTitle" [type]="modalType"></confirm-modal>
+  <confirm-modal (onClick)="submit($event)" [title]="title" [content]="subTitle" [type]="modalType"></confirm-modal>
   <map-modal></map-modal>
   <detail-modal></detail-modal>
   <childs-modal (onLoadData)="onActionSuccess()"></childs-modal>
   <import-excel-modal *ngIf="childData.code && childData.code == 'ChemicalOfEnt'" (onActionSuccess)="onActionSuccess()"></import-excel-modal>
+  <app-refuse-modal (onClick)="openRefuseConfirmModal($event)"></app-refuse-modal>

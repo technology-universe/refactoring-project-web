@@ -35,13 +35,25 @@ export class UpdateComponent implements OnInit {
   modalReference: NgbModalRef;
 
   childFields: LayerFieldsModel[] = [];
-  notShowingFields: string[] = ["id", "createdat","updatedat","objectid"];
+  notShowingFields: string[] = ["id","createdat", "updatedat", "statusupdat", "shape", "district", "ward", "objectid", "typecode"];
 
   isShowLoading: boolean = false;
   isCreateModal: boolean = false;
   updateDataId: string = "";
   showData: any;
   _returnData: object = {};
+
+  isCollapsed:boolean = true;
+  refuseReason:string = '';
+  // map
+  isShowMap: boolean = false;
+  isShowFillingInput: boolean = false;
+  mapShape: ShapeModel = new ShapeModel;
+
+  coords: string = "";
+  fillingInputShape: ShapeModel = new ShapeModel;
+  mapClickedShape: ShapeModel = new ShapeModel;
+  mapClicked: MapClickedModel = new MapClickedModel;
 
   constructor(
     public reportConfirmService: ReportConfirmService,
@@ -58,9 +70,33 @@ export class UpdateComponent implements OnInit {
     if (!this.size) this.size = 'lg'; //size: sm, md, lg
   }
 
+  customChildFields(){
+    for (let field of this.childFields) {
+      field.code = Basic.lowercaseFirstLetter(field.code);
+      if (field.code.toLowerCase() === "shape") {
+        this.isShowMap = true;
+      }
+      if(field.code.toLowerCase() == 'incidenttype' || field.code.toLowerCase() == 'incidentdate'){ // required update
+        field.required = 1;
+      }    
+      if(field.code.toLowerCase() == 'code' || field.code.toLowerCase() == 'businesscode'){ // required update
+        field.preventEdit = 1;
+      }
+    }
+
+    if (this.isShowMap) {
+      if (this.isCreateModal) this.mapShape = new ShapeModel;
+      else {
+        this.mapShape = this.showData ? this.showData.shape : new ShapeModel;
+        if (this.mapShape.coordinates) this.coords = this.mapShape.coordinates[0] + "," + this.mapShape.coordinates[1];
+      }
+    }
+  }
   open(post:any, objField:any) {
     this.showData = post;
     this.childFields = objField;
+    this.customChildFields();
+    this.isCollapsed = true;
     this.updateDataId = post.id ? post.id : '';
     this.filterNotInputFields();
     this.openModal();
@@ -100,6 +136,12 @@ export class UpdateComponent implements OnInit {
 
   onFormChange($event) {
     this._returnData = $event;
+    if(this._returnData["censorshipStatus"] && this._returnData["censorshipStatus"].value == "2"){
+      this.isCollapsed = false;
+    }
+    else{
+      this.isCollapsed = true;
+    }
   }
   //#endregion
 
@@ -108,8 +150,12 @@ export class UpdateComponent implements OnInit {
     let requirementData = AutoFormProcess.checkDataRequirement(this._returnData);
     if (requirementData.isValid) {
       let data = AutoFormProcess.ProcessingDataToObject(this._returnData);
-      if(this.showData['status']){
-        data['statusCode'] = this.showData['status'].code;
+
+      if(data['censorshipStatus']){
+        data['censorshipStatusCode'] = data['censorshipStatus'].code;
+        if(data['censorshipStatus'].code == '2' && this.refuseReason){
+          data['refuseReason'] = this.refuseReason;
+        }
       }
       this.update(this.updateDataId, data);
     } else {
@@ -141,7 +187,26 @@ export class UpdateComponent implements OnInit {
     return AutoFormProcess.checkFirstInputKey(key, this._returnData);
   }
 
+  onMapClicked($event: MapClickedModel) {
+    this.mapClickedShape = $event.shape;
+    this.mapClicked = $event;
+    this.coords = this.mapClickedShape.coordinates[0] + "," + this.mapClickedShape.coordinates[1];
+    this.isShowFillingInput = false;
+  }
 
+  toggleFillingInput() {
+    this.isShowFillingInput = !this.isShowFillingInput;
+  }
+
+  onFillingInput($event) {
+    this.fillingInputShape = new ShapeModel;
+    this.fillingInputShape.coordinates = $event;
+    this.fillingInputShape.type = DrawType.Point;
+    // this.mapClickedShape = $event.shape;
+    // this.mapClicked = $event;
+    // this.coords = this.mapClickedShape.coordinates[0] + "," + this.mapClickedShape.coordinates[1];
+    // this.pubSubService.onFillingCoordinates(this.mapClickedShape);
+  }
 
   //#region Validate Input
   validate(type: string, value, maxSize: number, minSize: number, maxValue: string, minValue: string) {

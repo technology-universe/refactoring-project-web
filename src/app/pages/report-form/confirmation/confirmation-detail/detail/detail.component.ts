@@ -33,20 +33,6 @@ export class DetailComponent implements OnInit {
   closeResult: string;
   modalReference: NgbModalRef;
 
-  statusList:any[] = [
-    {
-      code: 0,
-      class:'badge badge-pill badge-bg-warning'
-    },
-    {
-      code: 1,
-      class:'badge badge-pill badge-bg-success'
-    },
-    {
-      code: 2,
-      class:'badge badge-pill badge-bg-danger'
-    }
-  ]
   constructor(
     private modalService: NgbModal,
     private translate: TranslateService,
@@ -90,7 +76,7 @@ export class DetailComponent implements OnInit {
   }
 
   returnData(code:string){
-    if(code != 'status'){
+    if(code.toLowerCase() != 'status' && code.toLowerCase() != 'censorshipstatus'){
       let obj = this.showData[code] ? this.showData[code] : '';
       if (obj instanceof Object) {
         return obj.name;

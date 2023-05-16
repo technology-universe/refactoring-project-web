@@ -13,6 +13,7 @@ import { PubSubService } from '@core/services/pub-sub/pub-sub.service';
 import { MapOLService } from '@app/core/map-ol/services/map.service';
 import { SelectionOnMapComponent } from './selection-on-map/selection-on-map.component';
 import { DrawType } from '@app/core/map-ol/enums/drawType';
+import { Basic } from '@app/core/lib/basic';
 
 @Component({
   selector: 'action-link-table',
@@ -34,12 +35,17 @@ export class CreateComponent implements OnInit {
   childFields: LayerFieldsModel[] = [];
   parentCode: string = "";
   parentBusinessCode: string = "";
-  notShowingFields: string[] = ["id", "createdat", "code", "businesscode", "updatedat", "statusupdat", "shape", "district", "ward", "objectid", "typecode"];
+  //  "censorshipstatus","status",
+  notShowingFields: string[] = ["id", "createdat", "code","businesscode", "updatedat", "statusupdat", "shape", "district", "ward", "objectid", "typecode","censorshipstatus"];
 
   showingData: any;
   parentLayer: LayerListModel = new LayerListModel;
   updateDataId: string = "";
 
+  isCollapsed:boolean = true;
+  isCensor:boolean = false;
+  refuseReason:string = '';
+  
   actionType: string = "create";
   isCreateModal: boolean = true;
   isShowLoading: boolean = false;
@@ -116,9 +122,8 @@ export class CreateComponent implements OnInit {
   checkActionType(actionType) {
     if (actionType == "create") {
       this.isCreateModal = true;
-      this.showingData = null;
+      this.showingData = null;   
     }
-
     if (actionType == "update") {
       this.isCreateModal = false;
       if (this.showingData) this.updateDataId = this.showingData.id;
@@ -151,15 +156,24 @@ export class CreateComponent implements OnInit {
       let result = rs as ApiReturnModel;
       if (result.code == 0) {
         this.childFields = result.data as LayerFieldsModel[];
-        for (let field of this.childFields) {
+        for (let field of this.childFields) {  
+          if(field.code.toLowerCase() == "censorshipstatus"){
+            this.isCensor = true;
+          } 
           if (field.code.toLowerCase() === "shape") {
             this.isShowMap = true;
-            break;
           }
-          if(field.code == 'IncidentType' || field.code == 'IncidentDate'){ // required update
+          if(field.code.toLowerCase() == 'incidenttype' || field.code.toLowerCase() == 'incidentdate'){ // required update
             field.required = 1;
           }
 
+        }
+        if(this.isCensor){
+          this.notShowingFields = this.notShowingFields.filter(x=>{
+            return x != "status";
+          })
+        }else{
+          this.notShowingFields.push('status');
         }
 
         if (this.isShowMap) {
@@ -195,7 +209,6 @@ export class CreateComponent implements OnInit {
     if (requirementData.isValid) {
       let data = AutoFormProcess.ProcessingDataToObject(this._returnData);
       data["Code"] = this.parentCode;
-      data['StatusCode'] = '1';
       if (this.parentBusinessCode) data["BusinessCode"] = this.parentBusinessCode;
       if (this.coords) {
         let lnglatArr = this.coords.split(",");
@@ -212,12 +225,30 @@ export class CreateComponent implements OnInit {
           }
         }
       }
+      if(data['censorshipStatus']){
+        data['censorshipStatusCode'] = data['censorshipStatus'].code;
+        if(data['censorshipStatus'].code == '2' && this.refuseReason){
+          data['refuseReason'] = this.refuseReason;
+        }
+      }
+      else{
+        data['statusCode'] = data['status'].code;
+        if(data['status'].code == '2' && this.refuseReason){
+          data['refuseReason'] = this.refuseReason;
+        }
+      }
       if (this.isCreateModal) {
         this.create(data)
       }
       else {
         if (data["Year"] && (data["Year"] == this.showingData.year)) {
           delete data["Year"];
+        }
+        // kiểm duyệt dữ liệu
+        if(data["CensorshipStatus"]){
+          data["CensorshipStatusCode"] = data["CensorshipStatus"] .code;
+        }else{
+          data["StatusCode"] = data["Status"].code
         }
         this.update(this.updateDataId, data);
       }

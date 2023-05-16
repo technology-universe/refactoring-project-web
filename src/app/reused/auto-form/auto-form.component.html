@@ -8,6 +8,7 @@
                 </div>
                 <div class="col-7 p-1 {{ getUnitField(item.key) ? 'div-unit-field' : '' }}">
                     <input *ngIf="item.value.componentUi ==='InputText' && item.value.type ==='string'" 
+                            [disabled]="item.value.preventEdit"
                             [autofocus]="checkFirstInputKey(item.key)" [(ngModel)]="item.value.value" (ngModelChange)="onChangeInput()"
                             class="form-control mb-2" type="text">      
                     <input *ngIf="item.value.componentUi ==='InputText' && (item.value.type ==='double' || item.value.type ==='int' || item.value.type ==='float')" 
