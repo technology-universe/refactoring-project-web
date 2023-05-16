@@ -14,7 +14,6 @@ import { MapOLService } from '@app/core/map-ol/services/map.service';
 import { DrawType } from '@app/core/map-ol/enums/drawType';
 import { EnterpriseService } from '@app/pages/category/shared/services/enterprise.service';
 import { ObjClassModel, ObjectFieldModel } from '@app/shared/models/main.model';
-import { remove } from 'ol/array';
 import { Basic } from '@app/core/lib/basic';
 import { ReportConfirmService } from '@app/pages/report-form/shared/services/report-confirm.service';
 @Component({
