@@ -225,30 +225,12 @@ export class CreateComponent implements OnInit {
           }
         }
       }
-      if(data['censorshipStatus']){
-        data['censorshipStatusCode'] = data['censorshipStatus'].code;
-        if(data['censorshipStatus'].code == '2' && this.refuseReason){
-          data['refuseReason'] = this.refuseReason;
-        }
-      }
-      else{
-        data['statusCode'] = data['status'].code;
-        if(data['status'].code == '2' && this.refuseReason){
-          data['refuseReason'] = this.refuseReason;
-        }
-      }
       if (this.isCreateModal) {
         this.create(data)
       }
       else {
         if (data["Year"] && (data["Year"] == this.showingData.year)) {
           delete data["Year"];
-        }
-        // kiểm duyệt dữ liệu
-        if(data["CensorshipStatus"]){
-          data["CensorshipStatusCode"] = data["CensorshipStatus"] .code;
-        }else{
-          data["StatusCode"] = data["Status"].code
         }
         this.update(this.updateDataId, data);
       }
