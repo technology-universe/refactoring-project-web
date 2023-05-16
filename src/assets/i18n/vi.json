@@ -492,6 +492,9 @@
 
     "ent-management-title": "Quản trị doanh nghiệp",
     "ent-management-activate": "Phê duyệt",
+    "ent-management-confirm": "Kiểm duyệt",
+    "ent-management-resend": "Gửi lại",
+    "ent-management-reject": "Từ chối",
     "ent-management-activate_accepted": "Đã phê duyệt",
     "ent-management-activate_unaccepted": "Từ chối",
     "ent-management-activate_waiting": "Đang chờ",
@@ -838,14 +841,23 @@
     "enterprise-report-form-amount": "Số lượng báo cáo cần kiểm duyệt",
     "enterprise-report-form-list": "Danh sách báo cáo",
     "enterprise-report-form-detail": "Chi tiết báo cáo",
+    "enterprise-report-form-reason-refuse": "Lý do từ chối",
     "enterprise-report-form-delete-title": "Xóa báo cáo từ doanh nghiệp!",
     "enterprise-report-form-delete-subtitle": "Sau khi xóa, dữ liệu báo cáo từ doanh nghiệp sẽ không được phục hồi",
     "enterprise-report-form-delete-success": "Xóa báo cáo thành công",
     "enterprise-report-form-accept-title": "Kiểm duyệt báo cáo từ doanh nghiệp!",
     "enterprise-report-form-accept-subtitle": "Bạn chắc chắn kiểm duyệt tất cả báo cáo đã chọn?",
     "enterprise-report-form-accept-success": "Kiểm duyệt báo cáo thành công",
+    "enterprise-report-form-reject-title": "Từ chối kiểm duyệt báo cáo từ doanh nghiệp!",
+    "enterprise-report-form-reject-subtitle": "Bạn chắc chắn từ chối kiểm duyệt báo cáo?",
+    "enterprise-report-form-rejectlist-subtitle": "Bạn chắc chắn từ chối kiểm duyệt tất cả báo cáo đã chọn?",
+    "enterprise-report-form-reject-noreason-subtitle": "Bạn chắc chắn từ chối kiểm duyệt báo cáo mà không có lý do?",
+    "enterprise-report-form-rejectlist-noreason-subtitle": "Bạn chắc chắn từ chối kiểm duyệt tất cả báo cáo đã chọn mà không có lý do?",
+    "enterprise-report-form-reject-success": "Từ chối kiểm duyệt báo cáo thành công",
     "enterprise-report-form-update-title": "Cập nhật báo cáo từ doanh nghiệp",
     "enterprise-report-form-update-success": "Cập nhật báo cáo từ doanh nghiệp thành công!",
+    "enterprise-report-form-resend-title": "Gửi lại báo cáo từ doanh nghiệp",
+    "enterprise-report-form-resend-success": "Gửi lại báo cáo thành công!",
 
 
 

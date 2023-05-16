@@ -11,13 +11,15 @@ import { SelecboxSingleChoiceComponentSubTable } from './reused/selecbox-single-
 import { SharedModule } from '@app/shared/shared.module';
 import { CreateReportComponent } from './subtable-main/create-report/create-report.component';
 import { AutoFormModule } from '@app/reused/auto-form/auto-form.module';
+import { ResendComponent } from './subtable-main/resend/resend.component';
 
 
 @NgModule({
   declarations: [
     SubtableMainComponent, 
     SelecboxMultiChoiceComponentSubTable, 
-    SelecboxSingleChoiceComponentSubTable, CreateReportComponent,
+    SelecboxSingleChoiceComponentSubTable, 
+    CreateReportComponent, ResendComponent,
   ],
   imports: [
     AutoFormModule,

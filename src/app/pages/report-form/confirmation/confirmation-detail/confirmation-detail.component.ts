@@ -1,4 +1,4 @@
-import { Component, OnInit, ViewChild } from '@angular/core';
+import { AfterViewInit, Component, OnInit, ViewChild } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router';
 import { ToastrService } from 'ngx-toastr';
 import { TranslateService } from '@ngx-translate/core';
@@ -12,6 +12,7 @@ import { PerfectScrollbarConfigInterface } from 'ngx-perfect-scrollbar';
 import { ConfirmModalComponent } from '@reused/confirm-modal/confirm-modal.component';
 import { DetailComponent } from './detail/detail.component';
 import { UpdateComponent } from './update/update.component';
+import { RefuseModalComponent } from './refuse-modal/refuse-modal.component';
 
 @Component({
   selector: 'app-confirmation-detail',
@@ -36,11 +37,16 @@ export class ConfirmationDetailComponent implements OnInit {
   selectedNodes: any[] = []
 
   //
+  isCensor:boolean = false;
+  refuseReason:string = '';
+  rejectId:string = '';
+  rejectMode:string = '';
+  //
   objField:any[] = [];
   header: any[] = [];
   headerDetail:any[] = [];
-  notShowingFieldHeader: string[] = ["id", "updatedat","objectid", 'status'];
-  notShowingFieldHeaderDetail: string[] = ["id", "updatedat","objectid"];
+  notShowingFieldHeader: string[] = ["id",  "updatedat", "statusupdat", "shape", "district", "ward", "objectid", "typecode",'censorshipstatus'];
+  notShowingFieldHeaderDetail: string[] = ["id", "updatedat", "statusupdat", "shape", "district", "ward", "objectid", "typecode"];
   dateFormat:string[] = ["statusupdat", "updatedat", "createdat", "certexpdate", "certissueddate", "certexpdate", "certissueddate", "time", "endingdate", "startingdate", "startingdate"]
   //modal
   postDetail:any;
@@ -50,6 +56,7 @@ export class ConfirmationDetailComponent implements OnInit {
   @ViewChild(ConfirmModalComponent) actionModal;
   @ViewChild(DetailComponent) detailModal;
   @ViewChild(UpdateComponent) updateModal;
+  @ViewChild(RefuseModalComponent) refuseModal;
 
   constructor( public layerListService:LayerListService,public reportConfirmService: ReportConfirmService ,public authService: AuthService, public toast: ToastrService, public translate: TranslateService,
     private routerService: Router, public activatedRoute: ActivatedRoute, public basicService: BasicService) { 
@@ -59,12 +66,14 @@ export class ConfirmationDetailComponent implements OnInit {
       this.activatedRoute.queryParams.subscribe(data => {
         this.extraSubCode = data.subcode ? data.subcode : '';    
       })
+      
   }
 
   ngOnInit(): void {
     this.getPostByCode(this.extraCode,this.extraSubCode, this.searchKey, this.page);
     this.getObjField();
   }
+
 
   search($event){
     this.searchKey = $event.search_string;
@@ -79,7 +88,7 @@ export class ConfirmationDetailComponent implements OnInit {
 
   getPostByCode(extraCode:string,extraSubCode:string, searchKey:string, page:number){
     this.isShowLoading = true;
-    this.reportConfirmService.getReportConfirm(extraCode,extraSubCode, searchKey, page, 0).subscribe(rs=>{
+    this.reportConfirmService.getReportConfirmByCensorStatusCode(extraCode,extraSubCode, searchKey, page, 0).subscribe(rs=>{
       let result = rs as ApiReturnModel;
       if(result.code == 0){
         this.showDataPost = result.data.content;
@@ -98,7 +107,7 @@ export class ConfirmationDetailComponent implements OnInit {
     this.layerListService.getLayerFields(this.extraCode,this.extraSubCode).subscribe(rs=>{
       let result = rs as ApiReturnModel;
       if(result.code == 0){
-        this.objField = result.data;
+        this.objField = result.data;     
         this.customHeader();
       }else {
         if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
@@ -149,6 +158,13 @@ export class ConfirmationDetailComponent implements OnInit {
     return newDate
   }
 
+  checkArray(row, item){
+    let obj = row[item.code];
+    if(Array.isArray(obj)){
+      return true
+    }
+    return false
+  }
   returnData(row, item){
     let obj = row[item.code];
     if(Array.isArray(obj)){
@@ -161,7 +177,10 @@ export class ConfirmationDetailComponent implements OnInit {
     }
     return obj;     
   }
-
+  returnStatus(row:any){
+    row['status'].statusUI = JSON.parse(row['status'].styleUI);
+    return  row['status'];
+  }
   formatDate(date: string){
     return Basic.formatDateTime(date);
   }
@@ -172,22 +191,30 @@ export class ConfirmationDetailComponent implements OnInit {
 
 
   // CRUD
-  accept(post:any){
-    let data = {
-      ListId: [post.id],
-      Status: 1
-    }
-    this.reportConfirmService.updateListStatusReportConfirm(this.extraCode, this.extraSubCode, data).subscribe(rs=>{
-      let result = rs as ApiReturnModel;
-      if(result.code == 0){
-        this.toast.success(this.translate.instant("enterprise-report-form-accept-success"));
-        this.getPostByCode(this.extraCode,this.extraSubCode, this.searchKey,this.page);
-      }else {
-        if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
+  accept_reject(post:any, mode:string){
+    if(mode == 'accept'){
+      let data = {
+        ListId: [post.id],
+        Status: 1
       }
-    }, error => {
-      this.toast.error(error.message);
-    })
+      this.reportConfirmService.updateListStatusReportConfirm(this.extraCode, this.extraSubCode, data).subscribe(rs=>{
+        let result = rs as ApiReturnModel;
+        if(result.code == 0){
+          this.toast.success(this.translate.instant("enterprise-report-form-accept-success"));
+          this.getPostByCode(this.extraCode,this.extraSubCode, this.searchKey,this.page);
+        }else {
+          if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
+        }
+      }, error => {
+        this.toast.error(error.message);
+      })
+
+    }else if(mode == 'reject'){
+      this.rejectMode = 'reject';
+      this.rejectId = post.id;
+      this.refuseModal.open();
+    }   
+    
   }
 
   acceptList(){
@@ -206,6 +233,53 @@ export class ConfirmationDetailComponent implements OnInit {
           this.toast.success(this.translate.instant("enterprise-report-form-accept-success"));
           this.getPostByCode(this.extraCode,this.extraSubCode, this.searchKey,this.page);
           this.actionModal.close();
+        }else {
+          if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
+        }
+      }, error => {
+        this.toast.error(error.message);
+      })
+    }
+  }
+
+  reject(){
+    let data = {
+      ListId: [this.rejectId],
+      Status: 2,
+      RefuseReason: this.refuseReason
+    }
+    this.reportConfirmService.updateListStatusReportConfirm(this.extraCode, this.extraSubCode, data).subscribe(rs=>{
+      let result = rs as ApiReturnModel;
+      if(result.code == 0){
+        this.toast.success(this.translate.instant("enterprise-report-form-accept-success"));
+        this.getPostByCode(this.extraCode,this.extraSubCode, this.searchKey,this.page);
+        this.actionModal.close();
+          this.refuseModal.close();
+      }else {
+        if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
+      }
+    }, error => {
+      this.toast.error(error.message);
+    })
+  }
+  rejectList(){
+    if(this.selectedNodes.length > 0){
+      let ListId = []
+      this.selectedNodes.forEach((node: { id: any; })=>{
+        ListId.push(node.id)
+      });
+      let data = {
+        ListId: ListId,
+        Status: 2,
+        RefuseReason: this.refuseReason
+      }
+      this.reportConfirmService.updateListStatusReportConfirm(this.extraCode, this.extraSubCode, data).subscribe(rs=>{
+        let result = rs as ApiReturnModel;
+        if(result.code == 0){
+          this.toast.success(this.translate.instant("enterprise-report-form-reject-success"));
+          this.getPostByCode(this.extraCode,this.extraSubCode, this.searchKey,this.page);
+          this.actionModal.close();
+          this.refuseModal.close();
         }else {
           if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
         }
@@ -253,12 +327,31 @@ export class ConfirmationDetailComponent implements OnInit {
     this.actionModal.open(data);
   }
 
-  openAcceptList(){
+  openAcceptModal(){
     this.title = "enterprise-report-form-accept-title";
     this.subTitle = "enterprise-report-form-accept-subtitle";
     this.modalType = "update";
     let data = {
       type: 'acceptlist',
+    }
+    this.actionModal.open(data);
+    
+  }
+
+  openRefuseModal(){
+    this.rejectMode = 'rejectlist';
+    this.refuseModal.open();
+  }
+
+  openRefuseConfirmModal($event){
+    this.title = 'enterprise-report-form-reject-title';
+    this.subTitle = this.rejectMode == 'rejectlist' ? 
+      ($event.refuseReason ? 'enterprise-report-form-rejectlist-subtitle' : 'enterprise-report-form-rejectlist-noreason-subtitle')
+      : ($event.refuseReason ? 'enterprise-report-form-reject-subtitle' : 'enterprise-report-form-reject-noreason-subtitle');
+    this.modalType = "update";
+    this.refuseReason = $event.refuseReason;
+    let data = {
+      type: this.rejectMode
     }
     this.actionModal.open(data);
   }
@@ -268,6 +361,11 @@ export class ConfirmationDetailComponent implements OnInit {
       this.delete($event.id);
     }else if($event.type == 'acceptlist'){
       this.acceptList();
+    }else if($event.type == 'reject'){
+      this.reject();
+    }
+    else if($event.type == 'rejectlist'){
+      this.rejectList();
     }
   }
 

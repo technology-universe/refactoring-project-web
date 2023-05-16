@@ -22,7 +22,8 @@
                             <searchbox [id]='"searchForUserManagementId"' [value]="searchKey" (onSearch)="search($event)"></searchbox>
                         </form>
                         <!-- <button class="btn btn-primary mr-2" (click)="openCreate()" title="{{ 'global_create' | translate }}"><i class="mdi mdi-plus"></i> {{"global_create" | translate}}</button> -->
-                        <button *ngIf="selectedNodes.length > 0" class="btn btn-success" (click)="openAcceptList()" title="{{ 'ent-management-activate' | translate }}">{{"ent-management-activate" | translate}}</button>
+                        <button *ngIf="selectedNodes.length > 0" class="btn btn-success mr-2" (click)="openAcceptModal()" title="{{ 'ent-management-confirm' | translate }}">{{"ent-management-confirm" | translate}}</button>
+                        <button *ngIf="selectedNodes.length > 0" class="btn btn-danger" (click)="openRefuseModal()" title="{{ 'ent-management-reject' | translate }}">{{"ent-management-reject" | translate}}</button>
                     </div>
                 </div>      
             </div>
@@ -34,7 +35,7 @@
                     <div class="col-12">
                         <div class="table-responsive">       
                             <p-table #dt [value]="showDataPost" [(selection)]="selectedNodes" [scrollable]="true"
-                            [scrollHeight]="'calc(100vh - 19.5em)'">
+                            [scrollHeight]="'calc(100vh - 18.5em)'">
                                 <ng-template pTemplate="header">
                                     <tr *ngIf="header.length > 0">
                                         <th style="width: 100px !important;">
@@ -55,7 +56,20 @@
                                         </td>   
                                         <td  *ngFor="let item of header" [ngStyle]="header.length > 6 ? {'width': '200px'} : ''">
                                             <ng-container *ngIf="returnData(post, item); else elseTemplate">
-                                                <p style="font-size:0.9em;" class="mb-1 pl-1">{{returnData(post, item)}}</p>
+                                                <ng-container *ngIf="item.code == 'status'; else elseTemplate1">
+                                                    <label class="badge badge-pill badge-bg-{{returnStatus(post).statusUI.backgroundColor}}" 
+                                                    [ngStyle]="{'color':returnStatus(post).statusUI.textColor,'background-color':returnStatus(post).statusUI.backgroundColor}">
+                                                        {{returnData(post, item)}}
+                                                    </label>
+                                                </ng-container>
+                                                <ng-template #elseTemplate1>
+                                                    <ng-container *ngIf="checkArray(post, item); else elseTemplate2">
+                                                        <p style="font-size:0.9em;" class="mb-1 pl-1"[innerHTML]="returnData(post, item)"></p>
+                                                    </ng-container>
+                                                    <ng-template #elseTemplate2>
+                                                        <p style="font-size:0.9em;" class="mb-1 pl-1">{{returnData(post, item)}}</p>
+                                                    </ng-template>
+                                                </ng-template>  
                                             </ng-container>
                                             <ng-template #elseTemplate>
                                                 <span style="font-size:0.9em;" class="not-found-content mb-1 pl-1">
@@ -64,10 +78,11 @@
                                             </ng-template>
                                         </td>   
                                         <td class="text-center" style="width: 165px !important;">
-                                            <button (click)="accept(post)" class="btn btn-action" title="{{'ent-management-activate' | translate}}"><span class="mdi mdi-check text-success font-weight-bold"></span></button>
+                                            <button (click)="accept_reject(post,'accept')" class="btn btn-action" title="{{'ent-management-confirm' | translate}}"><span class="mdi mdi-check text-success font-weight-bold"></span></button>
+                                            <button (click)="accept_reject(post,'reject')" class="btn btn-action" title="{{'ent-management-reject' | translate}}"><span class="mdi mdi-close text-danger font-weight-bold"></span></button>
                                             <button (click)="openDetail(post)" class="btn btn-action" title="{{'global_detail' | translate}}"><span class="mdi mdi-eye text-primary"></span></button>
                                             <button (click)="openEdit(post)" class="btn btn-action" title="{{'global_edit' | translate}}"><span class="mdi mdi-pencil text-warning"></span></button>
-                                            <button (click)="openDelete(post.id)" class="btn btn-action" title="{{'global_delete' | translate}}"><span class="mdi mdi-delete text-danger"></span></button>
+                                            <!-- <button (click)="openDelete(post.id)" class="btn btn-action" title="{{'global_delete' | translate}}"><span class="mdi mdi-delete text-danger"></span></button> -->
                                         </td>
                                     </tr>
                                 </ng-template>
@@ -91,6 +106,7 @@
         </div>
     </div>
 </div>
+<app-refuse-modal (onClick)="openRefuseConfirmModal($event)"></app-refuse-modal>
 <confirm-modal (onClick)="submit($event)" [title]="title" [content]="subTitle" [type]="modalType"></confirm-modal>
 <app-detail-confirmreport size="md"></app-detail-confirmreport>
 <app-update-confirmreport [extraCode]="extraCode" [extraSubCode]="extraSubCode" (onActionSuccess)="onActionSuccess($event)"></app-update-confirmreport>
