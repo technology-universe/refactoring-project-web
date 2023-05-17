@@ -18,6 +18,7 @@ import {
 import { MappingApi } from '../utils/mapping-api'
 import { Observable } from 'rxjs';
 import { map, retry, catchError } from 'rxjs/operators'
+import { GlobalVariables } from '@app/core/constant/global-variables';
 @Injectable({
   providedIn: 'root'
 })
@@ -272,10 +273,11 @@ export class ArcgisService {
       .replace('{sortBy}', sortBy)
       .replace('{sortOrder}', sortOrder)
       .replace('{searchKey}', searchKey)
+      .replace('{provinceCode}', GlobalVariables.provinceCode)
 
     return this.http.get<any>(url, { headers: headers })
   }
-  public getListWard(sortBy: string = 'code', sortOrder: string = 'asc', searchKey: string = '') {
+  public getListWard(sortBy: string = 'code', sortOrder: string = 'asc', searchKey: string = '', districtCode: string = 'districtCode') {
     const headers = new HttpHeaders({
       'Content-Type': 'application/json',
       'Authorization': 'Bearer ' + this.token
@@ -284,6 +286,7 @@ export class ArcgisService {
       .replace('{sortBy}', sortBy)
       .replace('{sortOrder}', sortOrder)
       .replace('{searchKey}', searchKey)
+      .replace('{districtCode}', districtCode)
 
     return this.http.get<any>(url, { headers: headers })
   }

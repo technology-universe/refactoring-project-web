@@ -26,8 +26,8 @@ export const Constant = {
     GET_ALL_MALL: 'Mall?sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}',
     GET_ALL_MARKET: 'Market?sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}',
 
-    GET_LIST_DISTRICT: 'district/of/74?sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}',
-    GET_LIST_WARD: 'ward/of/722?sortBy={sortBy}&sortOrder={sortOrder}&&searchKey={searchKey}',
+    GET_LIST_DISTRICT: 'district/of/{provinceCode}?sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}',
+    GET_LIST_WARD: 'ward/of/{districtCode}?sortBy={sortBy}&sortOrder={sortOrder}&&searchKey={searchKey}',
 
 
     GET_PAGE_INDUSTRIAL_CLUSTER: 'IndustrialCluster/listPaging?pageIndex={pageIndex}&pageSize={pageSize}&sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}',

@@ -15,6 +15,7 @@ import { CacheConst } from '@app/core/constant/AnyConstant';
 import { statisticPBCert, statisticPBDoc } from '../sharemodles/models';
 import * as moment from 'moment';
 import { LayerConstant } from '@app/core/constant/api-main/Layer_Constant';
+import { GlobalVariables } from '@app/core/constant/global-variables';
 
 
 @Injectable()
@@ -80,6 +81,7 @@ export class ReportService {
             .replace('{sortBy}', sortBy)
             .replace('{sortOrder}', sortOrder)
             .replace('{searchKey}', searchKey)
+            .replace('{provinceCode}', GlobalVariables.provinceCode)
 
         return this.http.get<any>(url)
     }
@@ -324,7 +326,7 @@ export class ReportService {
         worksheet.mergeCells('F3:M3');
         worksheet.mergeCells('B6:K8');
 
-        worksheet.getCell('A1').value = 'UBND TỈNH BÌNH DƯƠNG';
+        worksheet.getCell('A1').value = 'UBND TỈNH ' + GlobalVariables.provinceName.toUpperCase();
         worksheet.getCell('A1').font = { name: 'Times New Roman', family: 4, size: 11, bold: true };
         worksheet.getCell('A1').alignment = { horizontal: 'center' };
 
@@ -345,7 +347,7 @@ export class ReportService {
         worksheet.getCell('F3').alignment = { horizontal: 'center' };
 
         worksheet.addRow([]);
-        worksheet.getCell('K4').value = 'Bình Dương, ngày ' + day + ' tháng ' + month + ' năm ' + year;
+        worksheet.getCell('K4').value = GlobalVariables.provinceName + ', ngày ' + day + ' tháng ' + month + ' năm ' + year;
         worksheet.getCell('K4').font = { name: 'Times New Roman', family: 4, size: 11, italic: true }
         worksheet.addRow([]);
 

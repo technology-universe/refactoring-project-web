@@ -11,6 +11,7 @@ import { TimeModel } from '../../../shared/models/time.model';
 import { TimeService } from '../../../shared/services/time.service';
 import { ValueTargetService } from '../../../shared/services/value-target.service';
 import { ValueTargetListTargetModel } from '../../../shared/models/value-target-listtarget.model';
+import { GlobalVariables } from '@app/core/constant/global-variables';
 
 @Component({
 	selector: 'app-report3-full',
@@ -19,6 +20,7 @@ import { ValueTargetListTargetModel } from '../../../shared/models/value-target-
 })
 export class Report3FullComponent implements OnInit {
 	@ViewChildren('report') reportElement: QueryList<ElementRef>;
+	provinceName = GlobalVariables.provinceName;
 
 	planId: string;
 	planDetail: PlanModel;

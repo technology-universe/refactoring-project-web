@@ -5,6 +5,7 @@ import { AuthService } from '@core/services/auth/auth.service';
 import { DrawType } from '@app/core/map-ol/enums/drawType';
 import { MapClickedModel } from '@app/shared/models/global.model';
 import { Coordinate } from 'ol/coordinate';
+import { GlobalVariables } from '@app/core/constant/global-variables';
 
 @Component({
   selector: 'handmade',
@@ -12,7 +13,7 @@ import { Coordinate } from 'ol/coordinate';
   styleUrls: ['./handmade.component.scss']
 })
 export class HandmadeComponent implements OnInit {
-
+  provinceName = GlobalVariables.provinceName;
   //#region Input, Output
 
   @Input() set inputSelectedLayer(value: LayerListModel) {

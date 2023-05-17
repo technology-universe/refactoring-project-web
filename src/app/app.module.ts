@@ -14,6 +14,7 @@ import { AuthService } from '@core/services/auth/auth.service';
 import { ErrorInterceptorProvider } from './core/interceptor/handle-error.intercept';
 import { HeaderInterceptorProvider } from './core/interceptor/header-config.intercept';
 import { MenuStateService } from './core/services/state/menu-state.service';
+import { GlobalVariables } from './core/constant/global-variables';
 
 @NgModule({
   declarations: [AppComponent],
@@ -38,6 +39,7 @@ import { MenuStateService } from './core/services/state/menu-state.service';
   providers: [
     AuthService,
     MenuStateService,
+    GlobalVariables,
     HeaderInterceptorProvider,
     ErrorInterceptorProvider,
   ],
