@@ -3,8 +3,8 @@ const hostNameOrigin: string = new URL(hostNameAPI).origin;
 const arcgisServerHost: string = 'https://vnptbinhduong.vn:6444';
 export const environment = {
   production: false,
-  PROVINCE_CODE: '30',
-  PROVINCE_NAME: 'Hải Dương',
+  PROVINCE_CODE: '74',
+  PROVINCE_NAME: 'Bình Dương',
   HOST_NAME_API: hostNameAPI,
   HOST_NAME_ORIGIN: hostNameOrigin,
   BASE_HREF: '/dmit',

@@ -1,10 +1,10 @@
-const hostname: string = 'https://10.70.123.96/api';
+const hostname: string = 'https://10.70.123.107/api';
 const hostNameOrigin: string = new URL(hostname).origin;
 const arcgisServerHost: string = 'https://vnptbinhduong.vn:6444';
 export const environment = {
   production: false,
-  PROVINCE_CODE: '30',
-  PROVINCE_NAME: 'Hải Dương',
+  PROVINCE_CODE: '74',
+  PROVINCE_NAME: 'Bình Dương',
   HOST_NAME_API: hostname,
   HOST_NAME_ORIGIN: hostNameOrigin,
   BASE_HREF: '/dmit',
@@ -39,10 +39,10 @@ export const environment = {
       'https://demo-digitalization.vnptit.vn/appdownload/doit/DOIT_BDG.plist',
   },
   BACKUP_NAME: 'DOIT_BD',
-  GEOSERVER_WORK_SPACE_NAME: 'DOIT_DEMO',
+  GEOSERVER_WORK_SPACE_NAME: 'DOIT_DEV',
   GEOSERVER_URL: hostNameOrigin + '/geoserver/',
   MAPPROXY_URL: hostNameOrigin + '/mapproxy/',
-  CENTER_COORDINATES: '106.314526$20.937393',
+  CENTER_COORDINATES: '106.7$11.15',
   DISTRICT_LAYER: 'PC_Districts',
   WARD_LAYER: 'DOIT_WARD',
   WKT: `PROJCS["EPSG:8439"$ 
@@ -59,7 +59,7 @@ export const environment = {
         AUTHORITY["EPSG"$"4756"]
       ]$ 
       PROJECTION["Transverse_Mercator"]$ 
-      PARAMETER["central_meridian"$ 105.5]$ 
+      PARAMETER["central_meridian"$ 105.75]$ 
       PARAMETER["latitude_of_origin"$ 0.0]$ 
       PARAMETER["scale_factor"$ 0.9999]$ 
       PARAMETER["false_easting"$ 500000.0]$ 
