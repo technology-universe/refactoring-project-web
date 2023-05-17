@@ -5,6 +5,7 @@ import { ToastrService } from 'ngx-toastr';
 import * as XLSX from 'xlsx';
 import { AuthService } from '@core/services/auth/auth.service';
 import { DrawType } from '@app/core/map-ol/enums/drawType';
+import { GlobalVariables } from '@app/core/constant/global-variables';
 
 @Component({
   selector: 'import-excel',
@@ -12,6 +13,7 @@ import { DrawType } from '@app/core/map-ol/enums/drawType';
   styleUrls: ['./import-excel.component.scss']
 })
 export class ImportExcelComponent implements OnInit {
+  provinceName = GlobalVariables.provinceName;
 
   //#region Input, Output
 

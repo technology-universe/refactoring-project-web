@@ -10,7 +10,7 @@
             </div>
             <div *ngIf="selectedLayer" class="text-note">
                 <p class="mb-2"><em>{{"editor-widget-note_infor" | translate}} {{selectedLayer.name}}</em></p>
-                <p class="warning-status ml-0">{{"editor-widget-note_infor_vn2000" | translate}}</p>
+                <p class="warning-status ml-0">{{"editor-widget-note_infor_vn2000" | translate | replace:'{provinceName}':provinceName }}</p>
             </div>
             <div *ngIf="isAddingFeature" class="card note-box">
                 <div class="card-body content">

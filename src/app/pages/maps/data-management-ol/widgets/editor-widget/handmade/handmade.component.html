@@ -3,7 +3,7 @@
     <em>{{ "editor-widget-note_infor" | translate }} {{ selectedLayer.name }}</em>
   </p>
   <p class="warning-status ml-0">
-    {{ "editor-widget-note_infor_vn2000" | translate }}
+    {{ "editor-widget-note_infor_vn2000" | translate | replace:'{provinceName}':provinceName }}
   </p>
   <div
     class="mb-2"
@@ -87,7 +87,7 @@
         >.
       </span>
       <p *ngIf="this.coordinateData?.error" class="error-status mb-0 ml-0">
-        {{ this.coordinateData?.error | translate }}
+        {{ (this.coordinateData?.error | translate).replace("{provinceName}", provinceName) }}
       </p>
     </div>
   </div>

@@ -12,6 +12,7 @@ import { AutofocusDirective } from './directives/autofocus.directive';
 import { NotificationCenterComponent } from './notification-center/notification-center.component';
 import { PickListModule } from 'primeng/picklist';
 import { FooterComponent } from './footer/footer.component';
+import { ReplacePipe } from '@app/core/pipes/replace.pipe';
 
 const DEFAULT_PERFECT_SCROLLBAR_CONFIG: PerfectScrollbarConfigInterface = {
   suppressScrollX: true,
@@ -22,7 +23,7 @@ export function HttpLoaderFactory(http: HttpClient) {
 }
 
 @NgModule({
-  declarations: [AutofocusDirective, NotificationCenterComponent, FooterComponent],
+  declarations: [AutofocusDirective, NotificationCenterComponent, FooterComponent, ReplacePipe],
   imports: [
     CommonModule,
     TranslateModule.forChild(),
@@ -42,6 +43,7 @@ export function HttpLoaderFactory(http: HttpClient) {
     AutofocusDirective,
     NotificationCenterComponent,
     PickListModule,
+    ReplacePipe
   ],
   providers: [
     {

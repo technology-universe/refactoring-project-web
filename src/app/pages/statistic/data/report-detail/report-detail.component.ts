@@ -1,6 +1,7 @@
 import { Component, Input, OnInit, ViewChild } from '@angular/core';
 import { NgbNav } from '@ng-bootstrap/ng-bootstrap';
 import { dataCreateApi } from '../../shared/sharemodles/models';
+import { GlobalVariables } from '@app/core/constant/global-variables';
 
 @Component({
   selector: 'report-detail',
@@ -206,7 +207,7 @@ export class ReportDetailComponent implements OnInit {
   checkTitleArea() {
 
     if (this.typeLocation == 'district') {
-      this.title = this.title + ' thuộc địa bàn tỉnh Bình Dương';
+      this.title = this.title + ' thuộc địa bàn tỉnh ' + GlobalVariables.provinceName;
       this.checkTitleTime();
     }
     if (this.typeLocation == 'ward') {
