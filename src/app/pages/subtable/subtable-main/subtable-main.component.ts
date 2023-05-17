@@ -11,6 +11,7 @@ import { PerfectScrollbarConfigInterface } from 'ngx-perfect-scrollbar';
 import { ToastrService } from 'ngx-toastr';
 import { ChildTableModel, EnterpriseModelUser, LayerFieldsModel, ObjFieldModel, UserModel } from '../share/subtable.model';
 import { SubtableService } from '../share/subtable.service';
+import { ResendComponent } from './resend/resend.component';
 
 @Component({
   selector: 'app-subtable-main',
@@ -34,6 +35,8 @@ export class SubtableMainComponent implements OnInit {
   layerFields: any[] = [];
   searchKey: string = "";
 
+  currentChild:any;
+  currentI:any;
 
   itemClicked: number;
   layerCode: string;
@@ -75,7 +78,7 @@ export class SubtableMainComponent implements OnInit {
 
   scrollbarConfig: PerfectScrollbarConfigInterface = { suppressScrollX: false };
   @ViewChild('searchBusinessId') _selectboxEnt: SelectboxWSearchComponent;
-
+  @ViewChild(ResendComponent) resendModal;
   constructor(
     // public activatedRoute: ActivatedRoute,
     public routerService: Router,
@@ -105,10 +108,10 @@ export class SubtableMainComponent implements OnInit {
                 this.showOrHidenButton = false;
                 this.showOrHidenNotify = false;
                 this.showOrHidenSubTable = true;
-                this.businessCode = this.currentUser.enterprise?.code
-                this.layerCode = this.currentUser.enterprise?.objClassCode
-                this.codeOfIndustrialCluster = this.currentUser.enterprise?.parentCode ? this.currentUser.enterprise?.parentCode : ''
-                this.layerSubCode = this.currentUser.enterprise?.objClassSubCode ? this.currentUser.enterprise?.objClassSubCode : ""
+                this.businessCode = this.currentUser.enterprise?.code;
+                this.layerCode = this.currentUser.enterprise?.objClassCode;
+                this.codeOfIndustrialCluster = this.currentUser.enterprise?.parentCode ? this.currentUser.enterprise?.parentCode : '';
+                this.layerSubCode = this.currentUser.enterprise?.objClassSubCode ? this.currentUser.enterprise?.objClassSubCode : '';
                 this.loadObjFieldsData();
                 this.getdataObj();
                 this.loadLinkTable();
@@ -504,6 +507,8 @@ export class SubtableMainComponent implements OnInit {
     return false
   }
   openLinkTableModal(child, i) {
+    this.currentChild = child;
+    this.currentI = i;
     this.showOrHidenCreatReport = true;
     this.layerCodeChild = child?.code
     this.layerSubCodeChild = child?.subCode ? child?.subCode : '';
@@ -561,7 +566,7 @@ export class SubtableMainComponent implements OnInit {
     this.newData = []
 
     if (this.allDataTable.length > 0) {
-      const valueToRemove = ["shape", "objectId", "id"]; //status
+      const valueToRemove = ["shape", "objectId", "id", "code", "businesscode"]; 
       const dateFormat = ["statusUpdAt", "updatedAt", "createdAt", "certExpDate", "certIssuedDate", "certExpDate", "certIssuedDate", "time", "endingDate", "startingDate", "startingDate"]
       for (let a = 0; a < valueToRemove.length; a++) {
         this.layerFields = this.layerFields.filter(item => item.code.toLowerCase() !== valueToRemove[a].toLowerCase());
@@ -579,13 +584,10 @@ export class SubtableMainComponent implements OnInit {
             this.allDataTable[i][key] = this.FormatDateToDDMMYYY(this.allDataTable[i][key])
           }
           // status UI
-          if(obj instanceof Object && key.toLowerCase() == 'status'){
+          if(obj instanceof Object && (key.toLowerCase() == 'status' || key.toLowerCase() == 'censorshipstatus' )){
             this.allDataTable[i][key].styleUI = JSON.parse(obj.styleUI);
           }
           //
-          if (obj instanceof Object && key.toLowerCase() != 'status') {
-            this.allDataTable[i][key] = obj.name;
-          }
           if (b.length == 0) {
             _dataDetail[key] = this.allDataTable[i][key];
           }
@@ -651,4 +653,41 @@ export class SubtableMainComponent implements OnInit {
   // }
   // end table
 
+  //
+  checkArray(row, item){
+    let obj = row[item.code];
+    if(Array.isArray(obj)){
+      return true
+    }
+    return false
+  }
+  returnData(row, item){
+    let obj = row[item.code];
+    if(Array.isArray(obj)){
+      if(obj.length > 0){
+        return `${obj[0].name} <br/> ${obj[0].name} `
+      }
+    }
+    if (obj instanceof Object) {
+      return obj.name;
+    }
+    return obj;     
+  }
+  checkIsReject(row:any){
+    let keys = Object.keys(row);
+    let censorshipstatus = keys.find(x=>x.toLowerCase() == 'censorshipstatus');
+    if(censorshipstatus){
+      return row[censorshipstatus].code == '2';
+    }
+    return false;
+  }
+  
+  resend(row:any){
+    this.resendModal.open(row,this.objectData)
+  }
+
+  onActionSuccess($event:any){
+    this.resendModal.close();
+    this.openLinkTableModal(this.currentChild, this.currentI);
+  }
 }

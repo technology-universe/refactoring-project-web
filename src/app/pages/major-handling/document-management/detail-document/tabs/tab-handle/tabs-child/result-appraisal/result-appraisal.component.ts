@@ -428,6 +428,7 @@ export class ResultAppraisalComponent implements OnInit {
     let obj = {}
     for (const [key, value] of Object.entries(data)) {
       let _value = value as any
+      if (!key || !value) continue;
       if (_value.componentUi == "Combobox(SingleChoice)") {
         if (_value.value) {
           obj[key] = {

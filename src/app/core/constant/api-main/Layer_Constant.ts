@@ -22,7 +22,8 @@ export const LayerConstant = {
 
     FIELDS_GET_DROPDOWN: '{code}/{parent_id}',
 
-    ENTERPRISE_POST_GET_LIST_BY_CODE_PAGING: '{extraCode}/{extraSubCode}/listPaging?pageIndex={page}&sortOrder={sort}&sortBy={sortBy}&searchKey={searchKey}&statusCode={statusCode}',
+    ENTERPRISE_POST_GET_LIST_BY_CODE_STATUSCODE_PAGING: '{extraCode}/{extraSubCode}/listPaging?pageIndex={page}&sortOrder={sort}&sortBy={sortBy}&searchKey={searchKey}&statusCode={statusCode}',
+    ENTERPRISE_POST_GET_LIST_BY_CODE_CENSORSHIPSTATUSCODE_PAGING: '{extraCode}/{extraSubCode}/listPaging?pageIndex={page}&sortOrder={sort}&sortBy={sortBy}&searchKey={searchKey}&censorshipStatusCode={censorshipStatusCode}',
     ENTERPRISE_POST_GET_LIST_BY_ID: '{extraCode}/{extraSubCode}/{id}',
     ENTERPRISE_POST_UPDATE_BY_ID: '{extraCode}/{extraSubCode}/{id}',
     ENTERPRISE_POST_UPDATE_LIST_STATUS: '{extraCode}/{extraSubCode}',

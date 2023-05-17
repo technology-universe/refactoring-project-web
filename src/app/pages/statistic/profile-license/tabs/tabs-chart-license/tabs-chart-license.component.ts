@@ -9,6 +9,7 @@ import { jsPdfTable } from '@app/pages/statistic/shared/sharemodles/font';
 import * as moment from 'moment';
 import * as fs from 'file-saver';
 import 'chartjs-plugin-datalabels';
+import { GlobalVariables } from '@app/core/constant/global-variables';
 
 
 export const backGroundColor = [
@@ -285,7 +286,7 @@ export class TabsChartLicenseComponent implements OnInit {
     worksheet.mergeCells('F3:M3');
     worksheet.mergeCells('B6:K8');
 
-    worksheet.getCell('A1').value = 'UBND TỈNH BÌNH DƯƠNG';
+    worksheet.getCell('A1').value = 'UBND TỈNH ' + GlobalVariables.provinceName.toUpperCase();
     worksheet.getCell('A1').font = { name: 'Times New Roman', family: 4, size: 11, bold: true };
     worksheet.getCell('A1').alignment = { horizontal: 'center' };
 
@@ -306,7 +307,7 @@ export class TabsChartLicenseComponent implements OnInit {
     worksheet.getCell('F3').alignment = { horizontal: 'center' };
 
     worksheet.addRow([]);
-    worksheet.getCell('K4').value = 'Bình Dương, ngày ' + day + ' tháng ' + month + ' năm ' + year;
+    worksheet.getCell('K4').value = GlobalVariables.provinceName + ', ngày ' + day + ' tháng ' + month + ' năm ' + year;
     worksheet.getCell('K4').font = { name: 'Times New Roman', family: 4, size: 11, italic: true }
     worksheet.addRow([]);
 

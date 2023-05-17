@@ -1,20 +1,10 @@
 import { Component, OnInit, Input, Output, EventEmitter, ViewChild } from '@angular/core';
 import { NgbModal, ModalDismissReasons, NgbModalRef } from '@ng-bootstrap/ng-bootstrap';
-import { LayerFieldsModel, LayerListModel, ChildTableModel } from '@shared/models/layerlist.model';
-import { LayerListService } from '@core/services/layerlist/layerlist.service';
 import { ToastrService } from 'ngx-toastr';
 import { TranslateService } from '@ngx-translate/core';
 import { PerfectScrollbarConfigInterface } from 'ngx-perfect-scrollbar';
 import { ApiReturnModel, ShapeModel, MapClickedModel } from '@shared/models/global.model';
 import { AuthService } from '@core/services/auth/auth.service';
-import { AutoFormProcess } from "@core/lib/auto-form-process";
-import { AutoFormRegex } from '@core/lib/auto-form-regex';
-import { PubSubService } from '@core/services/pub-sub/pub-sub.service';
-import { MapOLService } from '@app/core/map-ol/services/map.service';
-import { DrawType } from '@app/core/map-ol/enums/drawType';
-import { EnterpriseService } from '@app/pages/category/shared/services/enterprise.service';
-import { ObjClassModel, ObjectFieldModel } from '@app/shared/models/main.model';
-import { AnyARecord } from 'dns';
 @Component({
   selector: 'app-detail-confirmreport',
   templateUrl: './detail.component.html',
@@ -33,20 +23,6 @@ export class DetailComponent implements OnInit {
   closeResult: string;
   modalReference: NgbModalRef;
 
-  statusList:any[] = [
-    {
-      code: 0,
-      class:'badge badge-pill badge-bg-warning'
-    },
-    {
-      code: 1,
-      class:'badge badge-pill badge-bg-success'
-    },
-    {
-      code: 2,
-      class:'badge badge-pill badge-bg-danger'
-    }
-  ]
   constructor(
     private modalService: NgbModal,
     private translate: TranslateService,
@@ -90,7 +66,7 @@ export class DetailComponent implements OnInit {
   }
 
   returnData(code:string){
-    if(code != 'status'){
+    if(code.toLowerCase() != 'status' && code.toLowerCase() != 'censorshipstatus'){
       let obj = this.showData[code] ? this.showData[code] : '';
       if (obj instanceof Object) {
         return obj.name;

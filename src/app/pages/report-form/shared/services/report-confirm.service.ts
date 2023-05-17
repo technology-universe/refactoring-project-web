@@ -18,14 +18,24 @@ export class ReportConfirmService {
         public translate: TranslateService
     ) { } 
 
-    getReportConfirm(code: string,subCode: string, searchKey:string, page:number, statusCode:number) {
-        const url = this.reportConfirmAPI.concat(LayerConstant.ENTERPRISE_POST_GET_LIST_BY_CODE_PAGING)
+    getReportConfirmByStatusCode(code: string,subCode: string, searchKey:string, page:number, statusCode:number) {
+        const url = this.reportConfirmAPI.concat(LayerConstant.ENTERPRISE_POST_GET_LIST_BY_CODE_STATUSCODE_PAGING)
         .replace('{extraCode}',code)
         .replace('/{extraSubCode}',subCode == null || !subCode ? '' : "/" + subCode)
         .replace('{sortBy}', 'createdAt')
         .replace('{page}', page.toString())
         .replace('{searchKey}', searchKey)
         .replace('{statusCode}', statusCode.toString())
+        return this.http.get(url);
+    }
+    getReportConfirmByCensorStatusCode(code: string,subCode: string, searchKey:string, page:number, censorshipStatusCode:number) {
+        const url = this.reportConfirmAPI.concat(LayerConstant.ENTERPRISE_POST_GET_LIST_BY_CODE_CENSORSHIPSTATUSCODE_PAGING)
+        .replace('{extraCode}',code)
+        .replace('/{extraSubCode}',subCode == null || !subCode ? '' : "/" + subCode)
+        .replace('{sortBy}', 'createdAt')
+        .replace('{page}', page.toString())
+        .replace('{searchKey}', searchKey)
+        .replace('{censorshipStatusCode}', censorshipStatusCode.toString())
         return this.http.get(url);
     }
     getReportConfirmById(id: string,code: string,subCode: string) {

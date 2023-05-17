@@ -105,11 +105,11 @@
                 </div>
                 <div class="col-lg-6 col-md-6">
                     <div class="boxButton">
-                        <button class="btn btn-primary mb-2" (click)="openGraph()"><em class="mdi mdi-brightness-7"></em>
+                        <button class="btn btn-primary mb-2" (click)="openGraph()"><em class="mdi mdi-brightness-7">&nbsp;</em>
                             {{"document-processing-process_id" | translate}}</button>
                         <!-- <button class="btn btn-primary mb-2"><em class="mdi mdi-file-export"></em>
                             {{"document-export-report" | translate}}</button> -->
-                        <button class="btn btn-primary mb-2" (click)="downloadCriterial()"><em class="mdi mdi-file-export"></em>
+                        <button class="btn btn-primary mb-2" (click)="downloadCriterial()"><em class="mdi mdi-file-export">&nbsp;</em>
                             {{"document-export-appraisal-minutes" | translate}}</button>
                         <!-- <button *ngIf="documentDetail.status.code !== '8'" class="btn btn-danger mb-2" (click)="rejectDoc()"><em class="mdi mdi-close-circle"></em>
                             {{"document-reject" | translate}}</button> -->
@@ -125,7 +125,7 @@
                                 (click)="actionDoc(item?.id,item)"
                                 [disabled]="item.isDisabled"
                                 [style.background-color]="item?.styleUI?.backgroundColor">
-                                <em class="{{item?.styleUI?.icon}}"></em> {{item?.name}}
+                                <em class="{{item?.styleUI?.icon}}">&nbsp;</em> {{item?.name}}
                             </button>
                         </ng-container>
                     </div>

@@ -8,6 +8,7 @@ import { ToastrService } from 'ngx-toastr';
 import { ApiReturnModel, MapClickedModel } from '@shared/models/global.model';
 import { environment } from '@env/environment';
 import { SelectboxWSearchComponent } from '../selectbox-w-search/selectbox-w-search.component';
+import { GlobalVariables } from '@app/core/constant/global-variables';
 
 @Component({
   selector: 'editor-widget',
@@ -26,6 +27,7 @@ export class EditorWidgetComponent implements OnInit {
 
   scrollbarConfig: PerfectScrollbarConfigInterface = { suppressScrollX: false };
   isHiddenEditorWidget: boolean = true;
+  provinceName = GlobalVariables.provinceName;
 
   selectboxTitle: string = "search-widget-selectbox_title";
   listLayers: LayerListModel[] = [];

@@ -19,6 +19,7 @@ import { ChildsComponent } from './childs/childs.component';
 import { AutoFormProcess } from '@app/core/lib/auto-form-process';
 import { MapOLService } from '@app/core/map-ol/services/map.service';
 import { ReportConfirmService } from '@app/pages/report-form/shared/services/report-confirm.service';
+import { RefuseModalComponent } from './refuse-modal/refuse-modal.component';
 
 @Component({
   selector: 'link-table-mng',
@@ -31,12 +32,13 @@ export class LinkTableMngComponent implements OnInit {
   @Input() size: string;
   @Output() onActionLinkTable = new EventEmitter<object>();
   @ViewChild('linkTableMngModal') modal: any;
-  @ViewChild(CreateComponent) _actionModal: CreateComponent;
+  @ViewChild(CreateComponent) _createModal: CreateComponent;
   @ViewChild(MapModalComponent) _mapModal: MapModalComponent;
   @ViewChild(ChildsComponent) _childsMngModal: ChildsComponent;
   @ViewChild(ImportExcelComponent) _importExcelModal: ImportExcelComponent;
   @ViewChild(DetailModalComponent) _detailModal: DetailModalComponent;
-  @ViewChild(ConfirmModalComponent) _deleteModal: ConfirmModalComponent;
+  @ViewChild(ConfirmModalComponent) _actionModal: ConfirmModalComponent;
+  @ViewChild(RefuseModalComponent) refuseModal;
   title: string = "global_delete_title";
   subTitle: string = "global_delete_subtitle";
   modalType: string = "delete";
@@ -63,6 +65,7 @@ export class LinkTableMngComponent implements OnInit {
 
   isShowLoading: boolean = false;
   isShowMap: boolean = false;
+  refuseReason:string = '';
 
   _permissionCreateType: PermissionType = PermissionType.create;
   _permissionUpdateType: PermissionType = PermissionType.update;
@@ -224,40 +227,70 @@ export class LinkTableMngComponent implements OnInit {
     }
     return '';
   }
-
+  checkStatus(data:any){
+    if(data['censorshipStatus']){
+      return data['censorshipStatus']
+    }
+    return '';
+  }
   search($event){
     this.page = 1;
     this.searchKey = $event.search_string;
     this.loadData(this.childData.code, this.usedCode, this.searchKey);
   }
 
-  accept(post:any){
-    let data = {
-      ListId: [post.id],
-      Status: 0
-    }
-    this.reportConfirmService.updateListStatusReportConfirm(this.childData.code, this.childData.subCode, data).subscribe(rs=>{
-      let result = rs as ApiReturnModel;
-      if(result.code == 0){
-        this.toast.success(this.translate.instant("enterprise-report-form-accept-success"));
-        this.loadData(this.childData.code, this.usedCode, this.searchKey);
-      }else {
-        if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
+  accept_reject(post:any, mode:string){
+    if(mode == 'accept'){
+      let data = {
+        ListId: [post.id],
+        Status: 1
       }
-    }, error => {
-      this.toast.error(error.message);
-    })
+      this.reportConfirmService.updateListStatusReportConfirm(this.childData.code, this.childData.subCode, data).subscribe(rs=>{
+        let result = rs as ApiReturnModel;
+        if(result.code == 0){
+          this.toast.success(this.translate.instant("enterprise-report-form-accept-success"));
+          this.loadData(this.childData.code, this.usedCode, this.searchKey);
+        }else {
+          if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
+        }
+      }, error => {
+        this.toast.error(error.message);
+      })
+    }else if(mode == 'reject'){
+      this.refuseModal.open(post.id)
+    }
+    
   }
+
+  openRefuseConfirmModal($event){
+    this.title = 'enterprise-report-form-reject-title';
+    this.subTitle = $event.refuseReason ? 'enterprise-report-form-reject-subtitle' : 'enterprise-report-form-reject-noreason-subtitle';
+    this.modalType = "update";
+    this.refuseReason = $event.refuseReason;
+    let data = {
+      id : $event.id,
+      type: 'reject'
+    }
+    this._actionModal.open(data);
+  }
+
   create() {
-    this._actionModal.open(this.childData, "create", null, this.parentData.code, this.parentData.businessCode, this.parentLayer);
+    this._createModal.open(this.childData, "create", null, this.parentData.code, this.parentData.businessCode, this.parentLayer);
   }
 
   update(data){
-    this._actionModal.open(this.childData, "update", data, this.parentData.code,  this.parentData.businessCode, this.parentLayer);
+    this._createModal.open(this.childData, "update", data, this.parentData.code,  this.parentData.businessCode, this.parentLayer);
   }
 
-  delete(data){
-    this._deleteModal.open(data.id)
+  openDelete(data){
+    this.title = "global_delete_title";
+    this.subTitle = "global_delete_subtitle";
+    this.modalType = "delete";
+    let datadel = {
+      id: data.id,
+      type: 'delete',
+    }
+    this._actionModal.open(datadel)
   }
 
   onActionSuccess(){
@@ -265,14 +298,41 @@ export class LinkTableMngComponent implements OnInit {
     this.onActionLinkTable.emit();
   }
 
-  deleteData($event){
-    let id = $event;
+  submit($event){
+    if($event.type == 'delete'){
+      this.delete($event.id);
+    }else if($event.type == 'reject'){
+      this.reject($event.id);
+    }
+  }
+
+  reject(id:string){
+    let data = {
+      ListId: [id],
+      Status: 2,
+      RefuseReason: this.refuseReason
+    }
+    this.reportConfirmService.updateListStatusReportConfirm(this.childData.code, this.childData.subCode, data).subscribe(rs=>{
+      let result = rs as ApiReturnModel;
+      if(result.code == 0){
+        this.toast.success(this.translate.instant("enterprise-report-form-accept-success"));
+        this.loadData(this.childData.code, this.usedCode, this.searchKey);
+        this._actionModal.close();
+        this.refuseModal.close();
+      }else {
+        if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
+      }
+    }, error => {
+      this.toast.error(error.message);
+    })
+  }
+  delete(id:string){
     this.mapService.deleteFeatureFromLayer(this.childData.code, this.parentLayer.subCode, id).subscribe(rs => {
       let result = rs as ApiReturnModel;
       if (result.code == 0) {
         this.toast.success(this.translate.instant("global_delete_success"));
         this.loadData(this.childData.code, this.usedCode, this.searchKey);
-        this._deleteModal.close();
+        this._actionModal.close();
         this.onActionLinkTable.emit();
       } else {
         if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);

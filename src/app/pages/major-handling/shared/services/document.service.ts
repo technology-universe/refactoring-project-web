@@ -9,6 +9,7 @@ import { docDetail, statisticPBDoc } from '../models/document.model';
 import { Constant as ContantDepartment } from '@app/core/constant/api-main/Constant';
 import { Constant } from '@core/constant/api-map/Constant';
 import { BehaviorSubject, Observable } from 'rxjs';
+import { GlobalVariables } from '@app/core/constant/global-variables';
 
 @Injectable({
   providedIn: 'root'
@@ -208,6 +209,7 @@ export class DocumentService {
       .replace('{sortBy}', sortBy)
       .replace('{sortOrder}', sortOrder)
       .replace('{searchKey}', searchKey)
+      .replace('{provinceCode}', GlobalVariables.provinceCode)
 
     return this.http.get<any>(url)
   }

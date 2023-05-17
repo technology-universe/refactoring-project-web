@@ -15,9 +15,22 @@ import { DetailComponent } from './confirmation-detail/detail/detail.component';
 import { TableModule } from 'primeng/table';
 import { UpdateComponent } from './confirmation-detail/update/update.component';
 import { AutoFormModule } from '@app/reused/auto-form/auto-form.module';
-
+import { NgbCollapseModule } from '@ng-bootstrap/ng-bootstrap';
+import { NgbModule }
+from '@ng-bootstrap/ng-bootstrap';
+import { RefuseModalComponent } from './confirmation-detail/refuse-modal/refuse-modal.component';
+import { SelectionOnMapComponent } from "./confirmation-detail/update/selection-on-map/selection-on-map.component";
+import { FillCoordinatesInputComponent } from "./confirmation-detail/update/fill-coordinates-input/fill-coordinates-input.component";
 @NgModule({
-  declarations: [MainComponent, ConfirmationDetailComponent, DetailComponent, UpdateComponent],
+  declarations: [
+    MainComponent, 
+    ConfirmationDetailComponent, 
+    DetailComponent, 
+    UpdateComponent, 
+    RefuseModalComponent,
+    SelectionOnMapComponent,
+    FillCoordinatesInputComponent
+  ],
   imports: [
     CommonModule,
     ConfirmationRoutingModule,
@@ -31,7 +44,9 @@ import { AutoFormModule } from '@app/reused/auto-form/auto-form.module';
     ReportFormReusedModule,
     TranslateModule,
     TableModule,
-    AutoFormModule
+    AutoFormModule,
+    NgbCollapseModule,
+    NgbModule
   ]
 })
 export class ConfirmationModule { }
