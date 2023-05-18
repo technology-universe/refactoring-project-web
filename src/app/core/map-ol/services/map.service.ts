@@ -647,17 +647,11 @@ export class MapOLService {
   public unionPolygon(polygons: Polygon[]): Polygon | MultiPolygon {
     if (!polygons?.length) return;
     if (polygons?.length === 1) return polygons[0];
-    let polygonUnion: Polygon = polygons[0];
-    for (const polygon of polygons) {
-      const polyUnion = turf.polygon(polygonUnion.getCoordinates());
-      const polyCurrent = turf.polygon(polygon.getCoordinates());
-
-      const union = turf.union(polyUnion, polyCurrent);
-      const coordinates = union.geometry.coordinates as Coordinate[][];
-      if (!coordinates) continue;
-      polygonUnion = new Polygon(coordinates);
-    }
-    return polygonUnion;
+    const multiPolygon = turf.multiPolygon(polygons.map(polygon => polygon.getCoordinates()));
+    const union = turf.union(multiPolygon, multiPolygon);
+    const coordinates = union?.geometry?.coordinates;
+    if (!coordinates) return;
+    return new Polygon(coordinates as Coordinate[][]);
   }
 
   public isPolygonWithinPolygon(childPolygon: Polygon, parentPolygon: Polygon): boolean {
