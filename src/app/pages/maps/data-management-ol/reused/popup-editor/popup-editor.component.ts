@@ -291,6 +291,9 @@ export class PopupEditorComponent implements OnInit {
   }
 
   filterNotInputFields() {
+    if (this.selectedLayer.shapeType === 'Polygon') {
+      this._notShowingEditorFields = PopupConfig.notShowingEditorFieldsPolygon;
+    }
     this._returnData = AutoFormProcess.FormatToShowing(this.data, this.isCreatePopup, this.layerFields, this._notShowingEditorFields);
     this.basicInforData = Basic.sortObjectByArray(this._returnData, this._basicInforFields);
     this.detailInforData = Basic.diffenceBetweenObjects(this._returnData, this.basicInforData);
@@ -380,6 +383,16 @@ export class PopupEditorComponent implements OnInit {
 
   validate(type: string, value, maxSize: number, minSize: number, maxValue: string, minValue: string) {
     return AutoFormRegex.AutoValidate(type, value, maxSize, minSize, maxValue, minValue);
+  }
+
+  getApiUrlComponent(item) {
+    if (item?.key?.toLowerCase() === 'ward') {
+      const districtField = this.basicInforData['District'];
+      const wardField = this.basicInforData['Ward'];
+      if (!districtField || !wardField) return;
+      return wardField.apiUrl.replace('{districtCode}', districtField.value);
+    }
+    return item.value.apiUrl;
   }
 
   //#endregion
