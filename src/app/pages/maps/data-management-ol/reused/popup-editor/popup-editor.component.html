@@ -165,7 +165,7 @@
                   >
                     <selecbox-single-choice
                       [disabled]="!isCreatePopup && item.value.preventEdit == 1"
-                      [apiUrl]="item.value.apiUrl"
+                      [apiUrl]="getApiUrlComponent(item)"
                       [currentValue]="item.value.value"
                       (onSelect)="item.value.value = $event"
                     >
@@ -176,7 +176,7 @@
                   >
                     <selecbox-multi-choice
                       [disabled]="!isCreatePopup && item.value.preventEdit == 1"
-                      [apiUrl]="item.value.apiUrl"
+                      [apiUrl]="getApiUrlComponent(item)"
                       [currentValue]="item.value.value"
                       (onSelect)="item.value.value = $event"
                     >
