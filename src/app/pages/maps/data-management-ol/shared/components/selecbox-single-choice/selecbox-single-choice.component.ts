@@ -10,7 +10,10 @@ import { ApiReturnModel } from '@shared/models/global.model';
 export class SelecboxSingleChoiceComponent implements OnInit {
 
   @Input() title: string;
-  @Input() apiUrl: string;
+  @Input() set apiUrl(value: string) {
+    if (!value) return;
+    this.loadData(value);
+  };
   @Input() currentValue: string;
   @Input() disabled: boolean;
   @Output() onSelect = new EventEmitter<any>();
@@ -23,7 +26,6 @@ export class SelecboxSingleChoiceComponent implements OnInit {
     if (!this.title) this.title = "global_selectbox-title";
     if (typeof this.disabled != "boolean") this.disabled = false;
     if (!this.currentValue) this.currentValue = "";
-    this.loadData();
   }
 
   onChange($event){
@@ -31,8 +33,8 @@ export class SelecboxSingleChoiceComponent implements OnInit {
     this.onSelect.emit(id);
   }
 
-  loadData(){
-    this.fieldsService.getSelectboxForPopupEditor(this.apiUrl).subscribe(rs => {
+  loadData(url){
+    this.fieldsService.getSelectboxForPopupEditor(url).subscribe(rs => {
       let result = rs as ApiReturnModel;
       if (result.code == 0) {
         this.dropdownData = result.data;
