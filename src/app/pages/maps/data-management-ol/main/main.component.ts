@@ -823,6 +823,8 @@ export class MainComponent implements AfterViewInit {
             if (!(isFeatureInsideDistrict && !isFeatureIntersectDistrict)) {
               result.error = "editor-widget-add_feature_error";
             }
+          } else {
+            result.error = "editor-widget-add_feature_error";
           }
 
           // Kiểm tra vẽ hình phức tạp
