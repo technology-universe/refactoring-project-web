@@ -644,23 +644,39 @@ export class MapOLService {
     return features;
   }
 
-  public unionPolygon(polygons: Polygon[]): Polygon | MultiPolygon {
+public unionPolygon(polygons: Polygon[] | MultiPolygon[]): Polygon | MultiPolygon {
     if (!polygons?.length) return;
     if (polygons?.length === 1) return polygons[0];
-    const multiPolygon = turf.multiPolygon(polygons.map(polygon => polygon.getCoordinates()));
-    const union = turf.union(multiPolygon, multiPolygon);
+    let union: any = polygons[0].getType() === 'Polygon' ? turf.polygon((polygons[0] as Polygon).getCoordinates()) : turf.multiPolygon((polygons[0] as MultiPolygon).getCoordinates());
+    for (const polygon of polygons) {
+      if (polygon.getType() === 'Polygon') {
+        const currentPolygon = turf.polygon((polygon as Polygon).getCoordinates());
+        union = turf.union(union, currentPolygon);
+      } else {
+        const currentMultiPolygon = turf.multiPolygon((polygon as MultiPolygon).getCoordinates());
+        union = turf.union(union, currentMultiPolygon);
+      }
+    }
     const coordinates = union?.geometry?.coordinates;
-    if (!coordinates) return;
-    return new Polygon(coordinates as Coordinate[][]);
+    const type = union?.geometry?.type;
+    if (!coordinates || !type) return;
+    return type === 'Polygon' ? new Polygon(coordinates as Coordinate[][]) : new MultiPolygon(coordinates as Coordinate[][][]);
   }
 
-  public isPolygonWithinPolygon(childPolygon: Polygon, parentPolygon: Polygon): boolean {
-    if (!childPolygon || !parentPolygon) return false;
+  public isPolygonWithinPolygon(childPolygon: Polygon | MultiPolygon, parentPolygon: Polygon | MultiPolygon): boolean {
+    let isInside = false;
+    if (!childPolygon || !parentPolygon) return isInside;
 
-    const turfChildPolygon = turf.polygon(childPolygon.getCoordinates());
-    const turfParentPolygon = turf.polygon(parentPolygon.getCoordinates());
+    if (childPolygon.getType() === 'Polygon' && parentPolygon.getType() === 'Polygon') {
+      const turfChildPolygon = turf.polygon((childPolygon as Polygon).getCoordinates());
+      const turfParentPolygon = turf.polygon((parentPolygon as Polygon).getCoordinates());
+      isInside = turf.booleanWithin(turfChildPolygon, turfParentPolygon);
+    } else {
+      const turfChildMultiPolygon = turf.multiPolygon((childPolygon as MultiPolygon).getCoordinates());
+      const turfParentMultiPolygon = turf.multiPolygon((parentPolygon as MultiPolygon).getCoordinates());
+      isInside = turf.booleanWithin(turfChildMultiPolygon, turfParentMultiPolygon);
+    }
 
-    const isInside = turf.booleanWithin(turfChildPolygon, turfParentPolygon);
     return isInside;
   }
 
