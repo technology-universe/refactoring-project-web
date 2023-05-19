@@ -506,6 +506,11 @@ export class PopupDataComponent implements OnInit {
       icon = "mdi mdi-diving-scuba-tank-multiple";
       color = "info";
     }
+    // Huấn luyện kỹ thuật an toàn VLNCN
+    if (child.name.toLowerCase().includes("an toàn")) {
+      icon = "mdi mdi-security";
+      color = "success";
+    }
 
     child["iconCode"] = icon;
     child["btnColor"] = color;
