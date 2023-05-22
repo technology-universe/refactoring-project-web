@@ -25,6 +25,7 @@ export class AgrialIndustrialFacilityComponent implements OnInit {
   currentMenuRoute: string = Basic.getLocationPathName();
   extendedCode: string = this.currentMenuRoute.replace("/data-management/extended/", "");
   showingData: AgriIndFacilityModel[] = [];
+  showingFields : any[] = ['code','name', 'address', 'district', 'ward', 'status'];
   totalData: number = 0;
 
   scrollbarConfig: PerfectScrollbarConfigInterface = { suppressScrollX: false };
@@ -168,6 +169,21 @@ export class AgrialIndustrialFacilityComponent implements OnInit {
     return objField.name;
   }
 
+  returnData(data:any, item:string){
+      let obj = data[item] ? data[item] : '';
+      if (obj instanceof Object) {
+        return obj.name;
+      }
+      return data[item];
+  }
+
+  returnStatus(data,item:string){
+    if(data[item]){
+      data[item].statusUI = JSON.parse(data[item].styleUI);
+      return data[item]
+    }
+    return '';
+  }
   changePage($event) {
     this.page = $event as number;
     this.loadData(this.extendedCode, this.page, this.sort, this.sortBy, this.searchKey);

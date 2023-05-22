@@ -11,13 +11,14 @@ import { FormComponent } from './form/form.component';
 import { ActivatedRoute, Router } from "@angular/router";
 import { TranslateService } from '@ngx-translate/core';
 import { BasicService } from '@core/services/basic/basic.service';
-
+import { PerfectScrollbarConfigInterface } from 'ngx-perfect-scrollbar';
 @Component({
   selector: 'app-create',
   templateUrl: './create.component.html',
   styleUrls: ['./create.component.scss']
 })
 export class CreateComponent implements OnInit {
+  scrollbarConfig: PerfectScrollbarConfigInterface = { suppressScrollX: false };
   @ViewChild("selectboxDataLayerId") _selectboxDataLayer: SelectboxWSearchComponent;
   @ViewChild("selectboxEnterpriseId") _selectboxEnterprise: SelectboxWSearchComponent;
   @ViewChild(FormComponent) _formComponent: FormComponent;
