@@ -183,7 +183,7 @@
             </div>
         </div>
         <div class="card-footer">
-            <div *ngIf="listData > 0">
+            <div *ngIf="listData.length > 0">
                 <ngb-pagination [(page)]="page" (pageChange)="changePage($event)" [pageSize]="pageSize"
                     [collectionSize]="listData.length" [boundaryLinks]="true" [maxSize]="5" [rotate]="true"
                     [ellipses]="false" aria-label="Default pagination"

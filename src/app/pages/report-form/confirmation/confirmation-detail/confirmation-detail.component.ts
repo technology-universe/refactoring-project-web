@@ -13,6 +13,7 @@ import { ConfirmModalComponent } from '@reused/confirm-modal/confirm-modal.compo
 import { DetailComponent } from './detail/detail.component';
 import { UpdateComponent } from './update/update.component';
 import { RefuseModalComponent } from './refuse-modal/refuse-modal.component';
+import { Console } from 'console';
 
 @Component({
   selector: 'app-confirmation-detail',
@@ -128,10 +129,10 @@ export class ConfirmationDetailComponent implements OnInit {
       for (let i = 0; i < this.showDataPost.length; i++){
         let objectData = Object.keys(this.showDataPost[i]);
         for (let key of objectData){
-          let a = this.dateFormat.filter(item => item == key.toLowerCase());
-          if (a.length > 0) {
-            this.showDataPost[i][key] = this.formatDateToDDMMYYY(this.showDataPost[i][key])
-          }
+          // let a = this.dateFormat.filter(item => item == key.toLowerCase());
+          // if (a.length > 0) {
+          //   this.showDataPost[i][key] = this.formatDateToDDMMYYY(this.showDataPost[i][key])
+          // }
         }
       }
 
@@ -150,13 +151,6 @@ export class ConfirmationDetailComponent implements OnInit {
     // });
   }
 
-  formatDateToDDMMYYY(date) {
-    let newDate = "";
-    let spliTime = date.split(" ");
-    let arr = spliTime[0].split("-");
-    newDate = `${arr[2]}-${arr[1]}-${arr[0]}`;
-    return newDate
-  }
 
   checkArray(row, item){
     let obj = row[item.code];
@@ -166,7 +160,7 @@ export class ConfirmationDetailComponent implements OnInit {
     return false
   }
   returnData(row, item){
-    let obj = row[item.code];
+    let obj = row[item.code] ? row[item.code] : '';
     if(Array.isArray(obj)){
       if(obj.length > 0){
         return `${obj[0].name} <br/> ${obj[0].name} `
@@ -175,12 +169,16 @@ export class ConfirmationDetailComponent implements OnInit {
     if (obj instanceof Object) {
       return obj.name;
     }
+    if(this.dateFormat.some(a=>a.toLowerCase() == item.code.toLowerCase()) && obj){
+      return this.formatDate(obj);
+    }
     return obj;     
   }
   returnStatus(row:any){
     row['status'].statusUI = JSON.parse(row['status'].styleUI);
     return  row['status'];
   }
+  
   formatDate(date: string){
     return Basic.formatDateTime(date);
   }
