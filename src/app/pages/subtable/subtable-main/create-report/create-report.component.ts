@@ -24,7 +24,7 @@ export class CreateReportComponent implements OnInit {
   showingData: any;
   businessCode: string
   parentCode: string
-  _notShowingEditorFields: string[] = ["createdat", "updatedat", "id", "district", "ward","code","entcode","censorshipstatus"];
+  _notShowingEditorFields: string[] = ["createdat", "updatedat", "id", "district", "ward","code","businesscode","entcode","censorshipstatus"];
   scrollbarConfig: PerfectScrollbarConfigInterface = { suppressScrollX: false };
 
   constructor(private routerService: Router,
@@ -87,7 +87,7 @@ export class CreateReportComponent implements OnInit {
 
       // Kiểm duyệt dữ liệu từ doanh nghiệp - VTU
       
-      data['StatusCode'] = "0";
+      data['CensorshipStatusCode'] = "0";
       
       this.create(data);
 
