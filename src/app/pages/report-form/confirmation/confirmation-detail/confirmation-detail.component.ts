@@ -13,7 +13,6 @@ import { ConfirmModalComponent } from '@reused/confirm-modal/confirm-modal.compo
 import { DetailComponent } from './detail/detail.component';
 import { UpdateComponent } from './update/update.component';
 import { RefuseModalComponent } from './refuse-modal/refuse-modal.component';
-import { Console } from 'console';
 
 @Component({
   selector: 'app-confirmation-detail',

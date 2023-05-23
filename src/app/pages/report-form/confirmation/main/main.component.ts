@@ -185,6 +185,35 @@ export class MainComponent implements OnInit {
       icon = "mdi mdi-currency-usd";
       color = "warning";
     }
+    if (child.name.toLowerCase().includes("doanh nghiệp thuộc cụm")) {
+      icon = "mdi mdi-office-building";
+      color = "danger";
+    }
+
+    if (child.name.toLowerCase().includes("biến động")) {
+      icon = "mdi mdi-chart-areaspline";
+      color = "success";
+    }
+
+    if (child.name.toLowerCase().includes("biến động doanh nghiệp")) {
+      icon = "mdi mdi-chart-box";
+      color = "warning";
+    }
+
+    if (child.name.toLowerCase().includes("quản lý theo năm")) {
+      icon = "mdi mdi-av-timer";
+      color = "warning";
+    }
+
+    if (child.name.toLowerCase().includes("kho chứa")) {
+      icon = "mdi mdi-diving-scuba-tank-multiple";
+      color = "info";
+    }
+    // Huấn luyện kỹ thuật an toàn VLNCN
+    if (child.name.toLowerCase().includes("an toàn")) {
+      icon = "mdi mdi-security";
+      color = "success";
+    }
 
     child["iconCode"] = icon;
     child["btnColor"] = color;
@@ -209,7 +238,6 @@ export class MainComponent implements OnInit {
         this.objField = result.data;
         this.objField.forEach(element => {
           if(element.code.toLowerCase() == 'censorshipstatus'){
-            console.log('true')
             return true;
           }
         });

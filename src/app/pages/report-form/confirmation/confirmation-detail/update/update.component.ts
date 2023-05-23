@@ -77,10 +77,10 @@ export class UpdateComponent implements OnInit {
       }
       if(field.code.toLowerCase() == 'incidenttype' || field.code.toLowerCase() == 'incidentdate'){ // required update
         field.required = 1;
-      }    
+      }   
       if(field.code.toLowerCase() == 'code' || field.code.toLowerCase() == 'businesscode'){ // required update
         field.preventEdit = 1;
-      }
+      }   
     }
 
     if (this.isShowMap) {
@@ -149,7 +149,22 @@ export class UpdateComponent implements OnInit {
     let requirementData = AutoFormProcess.checkDataRequirement(this._returnData);
     if (requirementData.isValid) {
       let data = AutoFormProcess.ProcessingDataToObject(this._returnData);
-
+      // point
+      if (this.coords) {
+        let lnglatArr = this.coords.split(",");
+        if (this.isCreateModal || (!this.isCreateModal && this.mapShape.coordinates && (parseFloat(lnglatArr[0]) != this.mapShape.coordinates[0]) && (parseFloat(lnglatArr[1]) != this.mapShape.coordinates[1]))) {
+          data["shape"] = {
+            type: "Point",
+            coordinates: [parseFloat(lnglatArr[0]), parseFloat(lnglatArr[1])]
+          };
+          data["district"] = {
+            code: (this.mapClicked.district && this.mapClicked.district.code) ? this.mapClicked.district.code : null
+          }
+          data["ward"] = {
+            code: (this.mapClicked.ward && this.mapClicked.ward.code) ? this.mapClicked.ward.code : null
+          }
+        }
+      }
       if(data['censorshipStatus']){
         data['censorshipStatusCode'] = data['censorshipStatus'].code;
         if(data['censorshipStatus'].code == '2' && this.refuseReason){

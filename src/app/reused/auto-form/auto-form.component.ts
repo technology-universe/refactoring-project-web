@@ -24,6 +24,7 @@ export class AutoFormComponent implements OnInit {
 
   ngOnInit(): void {
     if (!this.data) this.data = {};
+    console.log(this.data);
     if (typeof this.isCreatePage != "boolean") this.isCreatePage = true;
     this.dataKeyValuePairs = Object.entries(this.data).map(([key, value]) => ({key, value}));
   }

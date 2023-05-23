@@ -13,7 +13,7 @@
                     <div class="pr-5 pl-5">
                         <perfect-scrollbar class="scrollView" style="width: 100%; height: calc(100vh - 20rem);" [config]="scrollbarConfig">
                             <div *ngIf="childFields" class="popup-content">
-                                <auto-form [data]="_returnData" [isCreatePage]="isCreateModal" (onFormChange)="onFormChange($event)"></auto-form>
+                                <auto-form [data]="_returnData" [isCreatePage]="isCreateModal" [hasPreventEdit]="true" (onFormChange)="onFormChange($event)"></auto-form>
                                 <div class="row popup-row" #collapse="ngbCollapse" [(ngbCollapse)]="isCollapsed">
                                     <div class="col-5 p-1 pt-1">
                                         <span class="popup-content-title font-weight-bold">{{'enterprise-report-form-reason-refuse'| translate}}</span>: 
