@@ -228,9 +228,11 @@ export class ESRReportForm {
     dueDate: string;
 }
 
-export class ESRReportFormFormula {
+export class ESRReportFormVariable {
     id: string;
     code: string;
-    formula: string;
+    name: string;
+    mathFormula: string;
     description: string;
+    reportFormCode: string;
 }

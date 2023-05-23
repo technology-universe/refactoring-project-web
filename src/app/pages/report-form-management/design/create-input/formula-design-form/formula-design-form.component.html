@@ -1,0 +1,47 @@
+<div class="p-d-flex p-ai-center row">
+  <label for="dataType" class="col-form-p col-lg-1 col-md-5 mt-2 pt-2"
+    >{{ 'report_form_management-replace_math_formula' | translate }}:</label
+  >
+  <div class="col-lg-11 col-md-7 pr-2">
+    <tag-input
+      [(ngModel)]="tagModels"
+      [ngModelOptions]="{ standalone: true }"
+      [placeholder]="
+        'report_form_management-select-placeholder-title-add_formula'
+          | translate
+      "
+      [secondaryPlaceholder]="
+        'report_form_management-select-placeholder-title-empty_formula'
+          | translate
+      "
+      (onRemove)="handleRemove($event)"
+      #chips
+    ></tag-input>
+  </div>
+</div>
+<div class="row">
+  <div class="col-lg-3 col-md-6 col-12 p-1 stretch-card">
+    <obj-class-selection
+      (onSelectedObjClass)="handleSelectedObjClass($event)"
+      class="w-100"
+    ></obj-class-selection>
+  </div>
+  <div class="col-lg-6 col-md-6 col-12 p-1 stretch-card">
+    <obj-field-config
+      class="w-100"
+      [layerAttributes]="layerAttributes"
+      [selectedLayer]="selectedLayer"
+      [isShowLoading]="isShowLoading"
+      (onSelectRow)="handleSelectRow($event)"
+      (onSearch)="handleSearch($event)"
+    ></obj-field-config>
+  </div>
+  <div class="col-lg-3 col-md-6 col-12 p-1 stretch-card">
+    <div class="full-size">
+      <calculator
+        (onSelectNumber)="handleSelectNumber($event)"
+        (onSelectOperator)="handleSelectOperator($event)"
+      ></calculator>
+    </div>
+  </div>
+</div>

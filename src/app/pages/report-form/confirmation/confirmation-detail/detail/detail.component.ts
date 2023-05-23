@@ -5,6 +5,7 @@ import { TranslateService } from '@ngx-translate/core';
 import { PerfectScrollbarConfigInterface } from 'ngx-perfect-scrollbar';
 import { ApiReturnModel, ShapeModel, MapClickedModel } from '@shared/models/global.model';
 import { AuthService } from '@core/services/auth/auth.service';
+import { Basic } from '@app/core/lib/basic';
 @Component({
   selector: 'app-detail-confirmreport',
   templateUrl: './detail.component.html',
@@ -22,7 +23,7 @@ export class DetailComponent implements OnInit {
   scrollbarConfig: PerfectScrollbarConfigInterface = { suppressScrollX: false };
   closeResult: string;
   modalReference: NgbModalRef;
-
+  dateFormat:string[] = ["statusupdat", "updatedat", "createdat", "certexpdate", "certissueddate", "certexpdate", "certissueddate", "time", "endingdate", "startingdate", "startingdate"]
   constructor(
     private modalService: NgbModal,
     private translate: TranslateService,
@@ -71,10 +72,17 @@ export class DetailComponent implements OnInit {
       if (obj instanceof Object) {
         return obj.name;
       }
+      if(this.dateFormat.some(a=> a == code.toLowerCase() && obj)){
+        return this.formatDate(obj);
+      }
       return obj;
     }else{
       this.statusUI = JSON.parse(this.showData[code].styleUI);
       return this.showData[code] ? this.showData[code] : '';
     }
+  }
+  
+  formatDate(date: string){
+    return Basic.formatDateTime(date);
   }
 }

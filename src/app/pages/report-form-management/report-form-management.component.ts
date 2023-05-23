@@ -151,7 +151,7 @@ export class ReportFormManagementComponent implements OnInit {
 
   handleGoToDesignReportForm(data: ESRReportForm) {
     this._router.navigate([`report-form-management/design`, data.id], {
-      queryParams: {},
+      queryParams: { code: data.code },
     });
   }
 

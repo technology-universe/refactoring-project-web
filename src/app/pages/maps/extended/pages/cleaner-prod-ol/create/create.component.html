@@ -22,7 +22,8 @@
     </div>
     <div class="card">
         <div class="card-body">
-            <div>
+            <div class="detail-page">
+                <perfect-scrollbar class="scrollView" style="height: calc(100vh - 7rem);" [config]="scrollbarConfig">
                 <div class="header-selection" [hidden]="!isCreatePage || this.iscreateByCode">
                     <div class="row">
                         <p *ngIf="!selectionDataLayer.id && !selectionEnterprise.id"
@@ -59,6 +60,8 @@
                 <extended-form [hidden]="!isSelectedEnterprise" class="w-100"></extended-form>
                 <!-- <extended-management-maps [hidden]="isHiddenMap || !isSelectedEnterprise"
                     (onBackToForm)="backToForm($event)" class="w-100"></extended-management-maps> -->
+                
+                </perfect-scrollbar>
             </div>
         </div>
     </div>
