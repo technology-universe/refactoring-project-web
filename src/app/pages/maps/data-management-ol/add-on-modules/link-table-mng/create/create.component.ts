@@ -168,14 +168,7 @@ export class CreateComponent implements OnInit {
           }
 
         }
-        if(this.isCensor){
-          this.notShowingFields = this.notShowingFields.filter(x=>{
-            return x != "status";
-          })
-        }else{
-          this.notShowingFields.push('status');
-        }
-
+        
         if (this.isShowMap) {
           if (this.isCreateModal) this.mapShape = new ShapeModel;
           else {
