@@ -16,6 +16,7 @@ import { AutoFormRegex } from '@core/lib/auto-form-regex';
 import { MapOLService } from '@app/core/map-ol/services/map.service';
 import { PopupSize } from '../../shared/configs/popup-size.config';
 import { DrawType } from '@app/core/map-ol/enums/drawType';
+import { environment } from '@env/environment';
 
 @Component({
   selector: 'popup-editor',
@@ -391,6 +392,11 @@ export class PopupEditorComponent implements OnInit {
       const wardField = this.basicInforData['Ward'];
       if (!districtField || !wardField) return;
       return wardField.apiUrl.replace('{districtCode}', districtField.value);
+    }
+    if (item?.key?.toLowerCase() === 'district') {
+      const districtField = this.basicInforData['District'];
+      if (!districtField) return;
+      return districtField.apiUrl.replace('{provinceCode}', environment.PROVINCE_CODE);
     }
     return item.value.apiUrl;
   }

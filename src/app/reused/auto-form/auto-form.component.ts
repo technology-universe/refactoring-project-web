@@ -3,6 +3,7 @@ import { AutoFormProcess } from '@core/lib/auto-form-process';
 import { AutoFormRegex } from '@core/lib/auto-form-regex';
 import { Basic } from '@core/lib/basic';
 import { PubSubService } from '@app/core/services/pub-sub/pub-sub.service';
+import { environment } from '@env/environment';
 
 @Component({
   selector: 'auto-form',
@@ -92,5 +93,12 @@ export class AutoFormComponent implements OnInit {
   onSelectUnitField(event, unitField): void {
     if (!unitField?.key) return;
     this.data[unitField.key].value = event;
+  }  
+
+  getApiUrlComponent(item) {
+    if (item?.key?.toLowerCase() === 'district') {
+      return item.value.apiUrl.replace('{provinceCode}', environment.PROVINCE_CODE);
+    }
+    return item.value.apiUrl;
   }
 }
