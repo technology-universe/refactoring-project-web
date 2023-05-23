@@ -8,8 +8,11 @@ import { AutoFormModule } from '@reused/auto-form/auto-form.module';
 import { CreateInputComponent } from './design/create-input/create-input.component';
 import { ReportFormManagementComponent } from './report-form-management.component';
 import { ReportFormManagementRoutingModule } from './report-form-management-routing.module';
-import { DropdownModule } from 'primeng/dropdown';
-import { InputTextModule } from 'primeng/inputtext';
+import { TagInputModule } from 'ngx-chips';
+import { FormulaDesignFormComponent } from './design/create-input/formula-design-form/formula-design-form.component';
+import { ObjClassSelectionComponent } from './design/create-input/formula-design-form/obj-class-selection/obj-class-selection.component';
+import { ObjFieldConfigComponent } from './design/create-input/formula-design-form/obj-field-config/obj-field-config.component';
+import { CalculatorComponent } from './design/create-input/formula-design-form/calculator/calculator.component';
 
 @NgModule({
   declarations: [
@@ -17,6 +20,10 @@ import { InputTextModule } from 'primeng/inputtext';
     CreateComponent,
     DesignComponent,
     CreateInputComponent,
+    FormulaDesignFormComponent,
+    ObjClassSelectionComponent,
+    ObjFieldConfigComponent,
+    CalculatorComponent,
   ],
   imports: [
     CommonModule,
@@ -24,8 +31,7 @@ import { InputTextModule } from 'primeng/inputtext';
     SharedModule,
     ReusedModule,
     AutoFormModule,
-    DropdownModule,
-    InputTextModule,
+    TagInputModule,
   ],
 })
 export class ReportFormManagementModule {}

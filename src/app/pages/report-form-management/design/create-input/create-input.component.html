@@ -22,14 +22,14 @@
       <span aria-hidden="true">&times;</span>
     </button>
   </div>
-  <div class="modal-body bg-white">
+  <div class="modal-body bg-white pb-0">
     <form class="form" [formGroup]="form">
       <div class="row mb-1 pt-0 pb-0">
-        <label for="name" class="col-form-p col-lg-4 col-md-5 mt-2 pt-2"
+        <label for="name" class="col-form-p col-lg-1 col-md-2 mt-2 pt-2"
           >{{ 'report_form_management-replace_code' | translate
           }}<required-notify></required-notify>:</label
         >
-        <div class="col-lg-8 col-md-7">
+        <div class="col-lg-3 col-md-10 pr-2">
           <input
             type="text"
             [autofocus]
@@ -40,7 +40,10 @@
               'report_form_management-replace_code' | translate
             }}"
           />
-          <div *ngIf="code.invalid && code.dirty" class="error-status">
+          <div
+            *ngIf="code.invalid && (code.dirty || code.touched)"
+            class="error-status"
+          >
             <div *ngIf="code.errors.required">
               {{ 'validate-code_require' | translate }}
             </div>
@@ -49,40 +52,38 @@
             </div>
           </div>
         </div>
-      </div>
-      <div class="row mb-1 pt-0 pb-0">
-        <label for="dataType" class="col-form-p col-lg-4 col-md-5 mt-2 pt-2"
-          >{{ 'report_form_management-replace_formula' | translate
+        <label for="name" class="col-form-p col-lg-1 col-md-2 mt-2 pt-2"
+          >{{ 'report_form_management-replace_name' | translate
           }}<required-notify></required-notify>:</label
         >
-        <div class="col-lg-8 col-md-7">
+        <div class="col-lg-3 col-md-10 pr-2">
           <input
             type="text"
-            [autofocus]
             class="form-control form-control-lg"
-            id="formula"
-            formControlName="formula"
+            id="name"
+            formControlName="name"
             placeholder="{{
-              'report_form_management-replace_formula' | translate
+              'report_form_management-replace_name' | translate
             }}"
           />
-          <div *ngIf="formula.invalid && formula.dirty" class="error-status">
-            <div *ngIf="formula.errors.required">
-              {{ 'validate-formula_require' | translate }}
+          <div
+            *ngIf="name.invalid && (name.dirty || name.touched)"
+            class="error-status"
+          >
+            <div *ngIf="name.errors.required">
+              {{ 'validate-name_require' | translate }}
             </div>
-            <div *ngIf="!formula.errors.required && formula.invalid">
-              {{ 'validate-formula_invalid' | translate }}
+            <div *ngIf="!name.errors.required && name.invalid">
+              {{ 'validate-name_invalid' | translate }}
             </div>
           </div>
         </div>
-      </div>
-      <div class="row mb-1 pt-0 pb-0">
-        <label for="minValue" class="col-form-p col-lg-4 col-md-5 mt-2 pt-2"
+        <label for="minValue" class="col-form-p col-lg-1 col-md-2 mt-2 pt-2"
           >{{
             'report_form_management-replace_description' | translate
           }}:</label
         >
-        <div class="col-lg-8 col-md-7">
+        <div class="col-lg-3 col-md-10 pr-2">
           <input
             type="text"
             class="form-control form-control-lg"
@@ -94,6 +95,10 @@
           />
         </div>
       </div>
+      <formula-design-form
+        [mathFormula]="mathFormula?.value"
+        (onFormulaChange)="handleFormulaChange($event)"
+      ></formula-design-form>
     </form>
   </div>
   <div class="modal-footer bg-white">
