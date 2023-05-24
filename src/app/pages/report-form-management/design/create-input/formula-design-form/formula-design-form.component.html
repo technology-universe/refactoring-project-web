@@ -1,7 +1,14 @@
 <div class="p-d-flex p-ai-center row">
   <label for="dataType" class="col-form-p col-lg-1 col-md-5 mt-2 pt-2"
-    >{{ 'report_form_management-replace_math_formula' | translate }}:</label
-  >
+    >{{ 'report_form_management-replace_math_formula' | translate }}:
+    <em
+      class="mdi mdi-delete-forever-outline clear-all-tag"
+      title="{{
+        'report_form_management-remove-title-math_formula' | translate
+      }}"
+      (click)="handleClearAllTag($event)"
+    ></em
+  ></label>
   <div class="col-lg-11 col-md-7 pr-2">
     <tag-input
       [(ngModel)]="tagModels"
@@ -16,7 +23,16 @@
       "
       (onRemove)="handleRemove($event)"
       #chips
-    ></tag-input>
+    >
+      <ng-template let-item="item" let-index="index">
+        <span class="font-8">{{ item.display }}</span>
+        <em
+          class="mdi mdi-delete-forever-outline clear-tag"
+          *ngIf="index === tagModels.length - 1"
+          (click)="chips.removeItem(item, index)"
+        ></em>
+      </ng-template>
+    </tag-input>
   </div>
 </div>
 <div class="row">

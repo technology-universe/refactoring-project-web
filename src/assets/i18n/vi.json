@@ -3742,6 +3742,7 @@
     "report_form_management-modal-title-delete": "Chắc chắn xóa Biểu mẫu?",
     "report_form_management-modal-subtitle-delete": "Sau khi xóa thành công, Biểu mẫu và các thiết kế Biểu mẫu cùng tệp đính kèm sẽ bị xóa vĩnh viễn và không phục hồi lại được.",
     "report_form_management-delete_success": "Xóa Biểu mẫu thành công",
+    "report_form_management-remove-title-math_formula": "Xóa toàn bộ công thức",
     "report_form_management-replace_code": "Mã",
     "report_form_management-replace_name": "Tên",
     "report_form_management-replace_math_formula": "Công thức",

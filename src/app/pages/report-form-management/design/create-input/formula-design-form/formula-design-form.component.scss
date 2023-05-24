@@ -1,3 +1,27 @@
 .full-size {
   flex: 0 0 100%;
 }
+
+.clear-tag {
+  display: inline-block;
+  color: red;
+  transform: scale(1);
+  transition: 0.275s;
+
+  &:hover {
+    transform: scale(1.5);
+  }
+}
+
+.clear-all-tag {
+  display: inline-block;
+  font-size: 1.2rem;
+  cursor: pointer;
+  color: red;
+  transform: scale(1);
+  transition: 0.275s;
+
+  &:hover {
+    transform: scale(1.5);
+  }
+}

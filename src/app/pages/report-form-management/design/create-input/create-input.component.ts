@@ -158,19 +158,19 @@ export class CreateInputComponent implements OnInit {
   handleSubmit() {
     const data = this.form.value;
 
-    if (!this.tagModels?.length) return;
-
-    const firstTagType = this.tagModels[0].type;
-    const lastTagType = this.tagModels[this.tagModels.length - 1].type;
-    if (
-      firstTagType === MathFormulaType.Operator ||
-      lastTagType === MathFormulaType.Operator
-    ) {
-      const message = this._translateService.instant(
-        'report_form_management-title-math_formula-incorrect'
-      );
-      this._toastService.warning(message);
-      return;
+    if (this.tagModels?.length > 0) {
+      const firstTagType = this.tagModels[0].type;
+      const lastTagType = this.tagModels[this.tagModels.length - 1].type;
+      if (
+        firstTagType === MathFormulaType.Operator ||
+        lastTagType === MathFormulaType.Operator
+      ) {
+        const message = this._translateService.instant(
+          'report_form_management-title-math_formula-incorrect'
+        );
+        this._toastService.warning(message);
+        return;
+      }
     }
 
     if (this.isCreateModal) this.create(data);
