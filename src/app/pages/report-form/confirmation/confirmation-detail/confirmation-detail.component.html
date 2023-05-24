@@ -56,9 +56,9 @@
                                         </td>   
                                         <td  *ngFor="let item of header" [ngStyle]="header.length > 6 ? {'width': '200px'} : ''">
                                             <ng-container *ngIf="returnData(post, item); else elseTemplate">
-                                                <ng-container *ngIf="item.code == 'status'; else elseTemplate1">
-                                                    <label class="badge badge-pill badge-bg-{{returnStatus(post).statusUI.backgroundColor}}" 
-                                                    [ngStyle]="{'color':returnStatus(post).statusUI.textColor,'background-color':returnStatus(post).statusUI.backgroundColor}">
+                                                <ng-container *ngIf="item.code == statusSub; else elseTemplate1">
+                                                    <label class="badge badge-pill badge-bg-{{returnStatus(post,item.code).backgroundColor}}" 
+                                                    [ngStyle]="{'color':returnStatus(post,item.code).textColor,'background-color':returnStatus(post,item.code).backgroundColor}">
                                                         {{returnData(post, item)}}
                                                     </label>
                                                 </ng-container>

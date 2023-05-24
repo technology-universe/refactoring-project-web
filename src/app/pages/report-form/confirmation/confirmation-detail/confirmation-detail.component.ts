@@ -13,7 +13,6 @@ import { ConfirmModalComponent } from '@reused/confirm-modal/confirm-modal.compo
 import { DetailComponent } from './detail/detail.component';
 import { UpdateComponent } from './update/update.component';
 import { RefuseModalComponent } from './refuse-modal/refuse-modal.component';
-import { Console } from 'console';
 
 @Component({
   selector: 'app-confirmation-detail',
@@ -54,6 +53,8 @@ export class ConfirmationDetailComponent implements OnInit {
   title: string;
   subTitle: string;
   modalType: string;
+  //
+  statusSub:string = 'Status';
   @ViewChild(ConfirmModalComponent) actionModal;
   @ViewChild(DetailComponent) detailModal;
   @ViewChild(UpdateComponent) updateModal;
@@ -93,7 +94,6 @@ export class ConfirmationDetailComponent implements OnInit {
       let result = rs as ApiReturnModel;
       if(result.code == 0){
         this.showDataPost = result.data.content;
-        this.customData();
         this.totalPost = result.data.totalElements;
         this.isShowLoading = false;
       }else {
@@ -119,37 +119,34 @@ export class ConfirmationDetailComponent implements OnInit {
   }
 
   customHeader(){
-    this.objField.forEach(element => {
-      element.code = Basic.lowercaseFirstLetter(element.code);
-    });
     this.header =  this.objField.filter(e => !this.notShowingFieldHeader.includes(e.code.toLowerCase()));
     this.headerDetail = this.objField.filter(e => !this.notShowingFieldHeaderDetail.includes(e.code.toLowerCase())  );
   }
-  customData(){
-      for (let i = 0; i < this.showDataPost.length; i++){
-        let objectData = Object.keys(this.showDataPost[i]);
-        for (let key of objectData){
-          // let a = this.dateFormat.filter(item => item == key.toLowerCase());
-          // if (a.length > 0) {
-          //   this.showDataPost[i][key] = this.formatDateToDDMMYYY(this.showDataPost[i][key])
-          // }
-        }
-      }
+  // customData(){
+  //     for (let i = 0; i < this.showDataPost.length; i++){
+  //       let objectData = Object.keys(this.showDataPost[i]);
+  //       // for (let key of objectData){
+  //       //   // let a = this.dateFormat.filter(item => item == key.toLowerCase());
+  //       //   // if (a.length > 0) {
+  //       //   //   this.showDataPost[i][key] = this.formatDateToDDMMYYY(this.showDataPost[i][key])
+  //       //   // }
+  //       // }
+  //     }
 
-    //   for(var e in element){
-    //     if(typeof element[e] === 'object' && element[e] !== null && !Array.isArray(element[e]) && e.toLowerCase() != 'status'){
-    //       element[e] =  element[e].name;
-    //     }
-    //     if(e.toLowerCase() == 'status'){
-    //       element[e] =  element[e].code;
-    //     }
-    //     let a = this.dateFormat.filter(item => item.toLowerCase() == e.toLowerCase())
-    //     if (a.length > 0) {
-    //       element[e] = this.formatDateToDDMMYYY(element[e])
-    //     }
-    //   }
-    // });
-  }
+  //   //   for(var e in element){
+  //   //     if(typeof element[e] === 'object' && element[e] !== null && !Array.isArray(element[e]) && e.toLowerCase() != 'status'){
+  //   //       element[e] =  element[e].name;
+  //   //     }
+  //   //     if(e.toLowerCase() == 'status'){
+  //   //       element[e] =  element[e].code;
+  //   //     }
+  //   //     let a = this.dateFormat.filter(item => item.toLowerCase() == e.toLowerCase())
+  //   //     if (a.length > 0) {
+  //   //       element[e] = this.formatDateToDDMMYYY(element[e])
+  //   //     }
+  //   //   }
+  //   // });
+  // }
 
 
   checkArray(row, item){
@@ -160,7 +157,7 @@ export class ConfirmationDetailComponent implements OnInit {
     return false
   }
   returnData(row, item){
-    let obj = row[item.code] ? row[item.code] : '';
+    let obj = row[Basic.lowercaseFirstLetter(item.code)] ? row[Basic.lowercaseFirstLetter(item.code)] : '';
     if(Array.isArray(obj)){
       if(obj.length > 0){
         return `${obj[0].name} <br/> ${obj[0].name} `
@@ -169,14 +166,17 @@ export class ConfirmationDetailComponent implements OnInit {
     if (obj instanceof Object) {
       return obj.name;
     }
-    if(this.dateFormat.some(a=>a.toLowerCase() == item.code.toLowerCase()) && obj){
+    // if(this.dateFormat.some(a=>a.toLowerCase() == item.code.toLowerCase()) && obj){
+    //   return this.formatDate(obj);
+    // }
+    if(item.dataType.toLowerCase() == 'date'){
       return this.formatDate(obj);
     }
     return obj;     
   }
-  returnStatus(row:any){
-    row['status'].statusUI = JSON.parse(row['status'].styleUI);
-    return  row['status'];
+  returnStatus(row:any,code:string){
+    row['statusUI'] = JSON.parse(row[Basic.lowercaseFirstLetter(code)].styleUI);
+    return  row['statusUI'];
   }
   
   formatDate(date: string){

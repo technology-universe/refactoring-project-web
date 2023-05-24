@@ -18,7 +18,7 @@
                                         <span class="popup-content-title font-weight-bold">{{item.name}}</span>:   
                                     </div>
                                     <div class="col-8 pl-5">
-                                        <ng-container *ngIf="item.code != 'status' && item.code != 'censorshipStatus'; else elseTemplate">
+                                        <ng-container *ngIf="item.code != statusSub && item.code != censorshipStatusSub; else elseTemplate">
                                             <ng-container *ngIf="returnData(item.code); else elseTemplate1">
                                                 <span class="popup-content-title">{{returnData(item.code)}}</span>
                                             </ng-container>
@@ -40,8 +40,7 @@
                                                     <i>{{ "global_no-infor" | translate }}</i>
                                                 </span>
                                             </ng-template> 
-                                        </ng-template>
-                                        
+                                        </ng-template>                    
                                                              
                                     </div>
                                 </div>

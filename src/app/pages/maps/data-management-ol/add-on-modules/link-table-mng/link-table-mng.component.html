@@ -35,15 +35,15 @@
                     <tbody *ngIf="showingData.length > 0">
                         <tr *ngFor="let data of showingData | slice: (page-1) * pageSize : page * pageSize">
                             <td style="height: 40px; font-size: .8rem;" *ngFor="let field of childFields" class="pl-3">
-                                <ng-container *ngIf="field.code != 'status' && field.code != 'censorshipStatus' ; else elseTemplate">
+                                <ng-container *ngIf="field.code != statusSub && field.code != censorshipStatusSub ; else elseTemplate">
                                     <span *ngIf="returnFieldData(field, data)" [innerHTML]="returnFieldData(field, data)"></span>
                                     <em class="not-found-content" *ngIf="!returnFieldData(field, data)"> {{'global_no-infor'| translate}} </em> 
                                 </ng-container>
                                 <ng-template #elseTemplate>
                                     <ng-container *ngIf="returnFieldData(field, data); else elseTemplate2">
-                                        <label class="badge badge-pill badge-bg-{{returnStatus(field.code,data).statusUI.backgroundColor}}" 
-                                        [ngStyle]="{'color':returnStatus(field.code,data).statusUI.textColor,'background-color':returnStatus(field.code,data).statusUI.backgroundColor}">
-                                            {{returnStatus(field.code,data).name}}
+                                        <label class="badge badge-pill badge-bg-{{returnStatus(field.code,data).backgroundColor}}" 
+                                        [ngStyle]="{'color':returnStatus(field.code,data).textColor,'background-color':returnStatus(field.code,data).backgroundColor}">
+                                        {{returnFieldData(field, data)}}
                                         </label>
                                     </ng-container>
                                     <ng-template #elseTemplate2>

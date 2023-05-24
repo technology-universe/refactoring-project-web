@@ -66,7 +66,9 @@ export class LinkTableMngComponent implements OnInit {
   isShowLoading: boolean = false;
   isShowMap: boolean = false;
   refuseReason:string = '';
-
+  censorshipStatusSub:string = 'CensorshipStatus'
+  statusSub:string = 'Status'
+  
   _permissionCreateType: PermissionType = PermissionType.create;
   _permissionUpdateType: PermissionType = PermissionType.update;
   _permissionDeleteType: PermissionType = PermissionType.delete;
@@ -150,7 +152,6 @@ export class LinkTableMngComponent implements OnInit {
 
   customChildField(){
     for (let field of this.childFields){
-      field.code = Basic.lowercaseFirstLetter(field.code);
       if (field.code.toLowerCase() === "shape") this.isShowMap = true;
       if (this.notShowingFields.includes(field.code.toLowerCase()) || !field.componentUI) this.childFields = Basic.removeObj(this.childFields, field);
     }
@@ -221,15 +222,16 @@ export class LinkTableMngComponent implements OnInit {
   }
 
   returnStatus(code:any, data:any){
-    if(data[code]){
-      data[code].statusUI = JSON.parse(data[code].styleUI);
-      return data[code]
+    if(data[Basic.lowercaseFirstLetter(code)]){
+      data['statusUI'] = JSON.parse(data[Basic.lowercaseFirstLetter(code)].styleUI);
+      return data['statusUI'] 
     }
     return '';
   }
+  
   checkStatus(data:any){
-    if(data['censorshipStatus']){
-      return data['censorshipStatus']
+    if(data[Basic.lowercaseFirstLetter(this.censorshipStatusSub)]){
+      return data[Basic.lowercaseFirstLetter(this.censorshipStatusSub)];
     }
     return '';
   }

@@ -36,13 +36,15 @@ export class CreateComponent implements OnInit {
   parentCode: string = "";
   parentBusinessCode: string = "";
   //  "censorshipstatus","status",
-  notShowingFields: string[] = ["id", "createdat", "code","businesscode", "updatedat", "statusupdat", "shape", "district", "ward", "objectid", "typecode","censorshipstatus"];
+  notShowingFields: string[] = ["id", "createdat", "code","businesscode", "updatedat", "statusupdat", "shape", "district", "ward", "objectid", "typecode"];
 
   showingData: any;
   parentLayer: LayerListModel = new LayerListModel;
   updateDataId: string = "";
 
   isCollapsed:boolean = true;
+  censorshipStatusSub:string = 'CensorshipStatus';
+  censorshipStatusCodeSub:string = 'CensorshipStatusCode';
   isCensor:boolean = false;
   refuseReason:string = '';
   
@@ -82,7 +84,7 @@ export class CreateComponent implements OnInit {
     this.mapShape = new ShapeModel;
     this.coords = "";
     this.isShowMap = false;
-
+    this.isCollapsed = true;
     this.showingData = actionData;
     this.childData = data;
     this.actionType = actionType;
@@ -157,8 +159,12 @@ export class CreateComponent implements OnInit {
       if (result.code == 0) {
         this.childFields = result.data as LayerFieldsModel[];
         for (let field of this.childFields) {  
-          if(field.code.toLowerCase() == "censorshipstatus"){
+          if(field.code.toLowerCase() == "censorshipstatus" && !this.isCreateModal){
             this.isCensor = true;
+            if(this.showingData[Basic.lowercaseFirstLetter(field.code)].code == '2'){
+              this.isCollapsed = false;
+            }
+            this.refuseReason = this.showingData['refuseReason'] ? this.showingData['refuseReason'] : '';
           } 
           if (field.code.toLowerCase() === "shape") {
             this.isShowMap = true;
@@ -168,6 +174,8 @@ export class CreateComponent implements OnInit {
           }
 
         }
+
+      
         
         if (this.isShowMap) {
           if (this.isCreateModal) this.mapShape = new ShapeModel;
@@ -193,6 +201,13 @@ export class CreateComponent implements OnInit {
 
   onFormChange($event) {
     this._returnData = $event;
+    if(this._returnData[this.censorshipStatusSub] && this._returnData[this.censorshipStatusSub].value == "2"){
+      this.isCollapsed = false;
+      // this.refuseReason = '';
+    }
+    else{
+      this.isCollapsed = true;
+    }
   }
   //#endregion
 
@@ -216,6 +231,13 @@ export class CreateComponent implements OnInit {
           data["Ward"] = {
             code: (this.mapClicked.ward && this.mapClicked.ward.code) ? this.mapClicked.ward.code : null
           }
+        }
+      }
+
+      if(data[this.censorshipStatusSub]){
+        data[this.censorshipStatusCodeSub] = data[this.censorshipStatusSub].code;
+        if(data[this.censorshipStatusSub].code == '2' && this.refuseReason){
+          data['RefuseReason'] = this.refuseReason;
         }
       }
       if (this.isCreateModal) {

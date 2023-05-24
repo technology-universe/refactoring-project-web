@@ -295,6 +295,9 @@ export class PopupEditorComponent implements OnInit {
     if (this.selectedLayer.shapeType === 'Polygon') {
       this._notShowingEditorFields = PopupConfig.notShowingEditorFieldsPolygon;
     }
+    if (this.selectedLayer.shapeType === 'Polygon') {
+      this._notShowingEditorFields = PopupConfig.notShowingEditorFieldsPolygon;
+    }
     this._returnData = AutoFormProcess.FormatToShowing(this.data, this.isCreatePopup, this.layerFields, this._notShowingEditorFields);
     this.basicInforData = Basic.sortObjectByArray(this._returnData, this._basicInforFields);
     this.detailInforData = Basic.diffenceBetweenObjects(this._returnData, this.basicInforData);
