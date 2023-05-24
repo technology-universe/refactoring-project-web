@@ -113,40 +113,13 @@ export class MainComponent implements OnInit {
   async getTotalReportByCode(){
     this.isShowLoading = true;
     await this.extraData.forEach(e => {
-      this.layerListService.getLayerFields(e.code,e.subCode).subscribe(rs=>{
+      this.reportConfirmService.getReportConfirmByCensorStatusCode(e.code,e.subCode,'',1,0).subscribe(rs=>{
         let result = rs as ApiReturnModel;
         if(result.code == 0){
-          this.objField = result.data;
-          if(this.objField.some(o=>o.code.toLowerCase() == 'censorshipstatus')){
-            this.reportConfirmService.getReportConfirmByCensorStatusCode(e.code,e.subCode,'',1,0).subscribe(rs=>{
-              let result = rs as ApiReturnModel;
-              if(result.code == 0){
-                e['amount'] = result.data.totalElements;
-                if(e.code == this.extraData[this.extraData.length -1].code){
-                  this.isShowLoading = false;
-                }
-              }else {
-                if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
-              }
-            }, error => {
-              this.toast.error(error.message);
-            })
-          }else{
-            this.reportConfirmService.getReportConfirmByStatusCode(e.code,e.subCode,'',1,0).subscribe(rs=>{
-              let result = rs as ApiReturnModel;
-              if(result.code == 0){
-                e['amount'] = result.data.totalElements;
-                if(e.code == this.extraData[this.extraData.length -1].code){
-                  this.isShowLoading = false;
-                }
-              }else {
-                if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
-              }
-            }, error => {
-              this.toast.error(error.message);
-            })
+          e['amount'] = result.data.totalElements;
+          if(e.code == this.extraData[this.extraData.length -1].code){
+            this.isShowLoading = false;
           }
-
         }else {
           if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
         }
@@ -229,28 +202,6 @@ export class MainComponent implements OnInit {
     this.extraFilter = this.extraData;
     this.totalReport = this.extraData.length;
     this.page = 1;
-  }
-
-  checkObjField(extraCode:string, extraSubCode:string):boolean{
-    this.layerListService.getLayerFields(extraCode,extraSubCode).subscribe(rs=>{
-      let result = rs as ApiReturnModel;
-      if(result.code == 0){
-        this.objField = result.data;
-        this.objField.forEach(element => {
-          if(element.code.toLowerCase() == 'censorshipstatus'){
-            return true;
-          }
-        });
-        return false;
-      }else {
-        if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
-        return false;
-      }
-    }, error => {
-      this.toast.error(error.message);
-      return false;
-    })
-    return false;
   }
 
   // CRUD

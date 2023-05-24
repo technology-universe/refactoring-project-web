@@ -44,6 +44,9 @@ export class UpdateComponent implements OnInit {
 
   isCollapsed:boolean = true;
   refuseReason:string = '';
+  //
+  censorshipStatusSub:string = 'CensorshipStatus';
+  censorshipStatusCodeSub:string = 'CensorshipStatusCode';
   // map
   isShowMap: boolean = false;
   isShowFillingInput: boolean = false;
@@ -53,6 +56,7 @@ export class UpdateComponent implements OnInit {
   fillingInputShape: ShapeModel = new ShapeModel;
   mapClickedShape: ShapeModel = new ShapeModel;
   mapClicked: MapClickedModel = new MapClickedModel;
+
 
   constructor(
     public reportConfirmService: ReportConfirmService,
@@ -71,7 +75,7 @@ export class UpdateComponent implements OnInit {
 
   customChildFields(){
     for (let field of this.childFields) {
-      field.code = Basic.lowercaseFirstLetter(field.code);
+      // field.code = Basic.lowercaseFirstLetter(field.code);
       if (field.code.toLowerCase() === "shape") {
         this.isShowMap = true;
       }
@@ -135,7 +139,7 @@ export class UpdateComponent implements OnInit {
 
   onFormChange($event) {
     this._returnData = $event;
-    if(this._returnData["censorshipStatus"] && this._returnData["censorshipStatus"].value == "2"){
+    if(this._returnData[this.censorshipStatusSub] && this._returnData[this.censorshipStatusSub].value == "2"){
       this.isCollapsed = false;
     }
     else{
@@ -153,22 +157,22 @@ export class UpdateComponent implements OnInit {
       if (this.coords) {
         let lnglatArr = this.coords.split(",");
         if (this.isCreateModal || (!this.isCreateModal && this.mapShape.coordinates && (parseFloat(lnglatArr[0]) != this.mapShape.coordinates[0]) && (parseFloat(lnglatArr[1]) != this.mapShape.coordinates[1]))) {
-          data["shape"] = {
+          data["Shape"] = {
             type: "Point",
             coordinates: [parseFloat(lnglatArr[0]), parseFloat(lnglatArr[1])]
           };
-          data["district"] = {
+          data["District"] = {
             code: (this.mapClicked.district && this.mapClicked.district.code) ? this.mapClicked.district.code : null
           }
-          data["ward"] = {
+          data["Ward"] = {
             code: (this.mapClicked.ward && this.mapClicked.ward.code) ? this.mapClicked.ward.code : null
           }
         }
       }
-      if(data['censorshipStatus']){
-        data['censorshipStatusCode'] = data['censorshipStatus'].code;
-        if(data['censorshipStatus'].code == '2' && this.refuseReason){
-          data['refuseReason'] = this.refuseReason;
+      if(data[this.censorshipStatusSub]){
+        data[this.censorshipStatusCodeSub] = data[this.censorshipStatusSub].code;
+        if(data[this.censorshipStatusSub].code == '2' && this.refuseReason){
+          data['RefuseReason'] = this.refuseReason;
         }
       }
       this.update(this.updateDataId, data);

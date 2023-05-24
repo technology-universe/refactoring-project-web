@@ -19,6 +19,8 @@ export class DetailComponent implements OnInit {
   showData:any;
   header:any[] = [];
   statusUI:any;
+  censorshipStatusSub:string = 'CensorshipStatus';
+  statusSub:string = 'Status';
   @ViewChild('actionModal') modal: any;
   scrollbarConfig: PerfectScrollbarConfigInterface = { suppressScrollX: false };
   closeResult: string;
@@ -67,8 +69,9 @@ export class DetailComponent implements OnInit {
   }
 
   returnData(code:string){
-    if(code.toLowerCase() != 'status' && code.toLowerCase() != 'censorshipstatus'){
-      let obj = this.showData[code] ? this.showData[code] : '';
+    let fcode = Basic.lowercaseFirstLetter(code);
+    if(fcode.toLowerCase() != 'status' && fcode.toLowerCase() != 'censorshipstatus'){
+      let obj = this.showData[fcode] ? this.showData[fcode] : '';
       if (obj instanceof Object) {
         return obj.name;
       }
@@ -77,8 +80,8 @@ export class DetailComponent implements OnInit {
       }
       return obj;
     }else{
-      this.statusUI = JSON.parse(this.showData[code].styleUI);
-      return this.showData[code] ? this.showData[code] : '';
+      this.statusUI = JSON.parse(this.showData[fcode].styleUI);
+      return this.showData[fcode] ? this.showData[fcode] : '';
     }
   }
   
