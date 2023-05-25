@@ -1,4 +1,4 @@
-import { Component, Input, OnInit, ViewChild } from '@angular/core';
+import { Component, OnInit, ViewChild, ViewEncapsulation } from '@angular/core';
 import { PermissionService } from '../../shared/services/permission.service';
 import {
   GroupPermissionModel,
@@ -20,7 +20,6 @@ import { AuthService } from '@app/core/services/auth/auth.service';
 import { Basic } from '@app/core/lib/basic';
 import { TreeNode } from 'primeng/api';
 import { MainService } from '@app/core/services/main/main.service';
-import { element } from 'protractor';
 import { TreeTable } from 'primeng/treetable';
 import { CreateMenuPermissionComponent } from '../create-menu-permission/create-menu-permission.component';
 import { ConfirmModalComponent } from '@app/reused/confirm-modal/confirm-modal.component';
@@ -31,6 +30,7 @@ import { PerfectScrollbarConfigInterface } from 'ngx-perfect-scrollbar';
   selector: 'obj-class-permission',
   templateUrl: './permission.component.html',
   styleUrls: ['./permission.component.scss'],
+  encapsulation: ViewEncapsulation.None,
 })
 export class PermissionComponent implements OnInit {
   scrollbarConfig: PerfectScrollbarConfigInterface = { suppressScrollX: false };
@@ -528,10 +528,11 @@ export class PermissionComponent implements OnInit {
           );
           this.menu.sort((item1, item2) => item1.data.seq - item2.data.seq);
 
-          this.treeNodes = this.menu.slice(
-            (this.page - 1) * this.pageSize,
-            this.page * this.pageSize
-          );
+          // this.treeNodes = this.menu.slice(
+          //   (this.page - 1) * this.pageSize,
+          //   this.page * this.pageSize
+          // );
+          this.treeNodes = this.menu;
           const selectedMenu = this.flatArray(this.menu);
           this.treeNodesAdmin = selectedMenu.filter(
             (element) => element.data?.allowPerm === 0
@@ -736,7 +737,8 @@ export class PermissionComponent implements OnInit {
   }
 
   searchMenu($event) {
-    this.menuTreeTable.filterGlobal($event.search_string, 'contains');
+    const searchKey = decodeURIComponent($event.search_string);
+    this.menuTreeTable.filterGlobal(searchKey, 'contains');
   }
 
   countData(array: any) {

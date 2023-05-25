@@ -56,7 +56,6 @@ export class ResendComponent implements OnInit {
 
   customChildFields(){
     for (let field of this.childFields) {
-      field.code = Basic.lowercaseFirstLetter(field.code);
       if(field.code.toLowerCase() == 'incidenttype' || field.code.toLowerCase() == 'incidentdate'){ // required update
         field.required = 1;
       }    
@@ -102,7 +101,7 @@ export class ResendComponent implements OnInit {
 
   //#region Auto Form
   filterNotInputFields() {
-    this._returnData = AutoFormProcess.FormatToShowing(this.showData, false, this.childFields, this.notShowingFields);
+    this._returnData = AutoFormProcess.FormatToShowing(this.showData, this.isCreateModal, this.childFields, this.notShowingFields);
   }
 
   onFormChange($event) {
@@ -117,13 +116,13 @@ export class ResendComponent implements OnInit {
       let data = AutoFormProcess.ProcessingDataToObject(this._returnData);
       // code && businesscode
 
-      if(this.showData['code']){
-        data['code'] = this.showData['code'];
+      if(this.showData['Code']){
+        data['Code'] = this.showData['Code'];
       }
-      if(this.showData['businessCode']){
-        data['businessCode'] = this.showData['businessCode'];
+      if(this.showData['BusinessCode']){
+        data['BusinessCode'] = this.showData['BusinessCode'];
       }
-      data['censorshipStatusCode'] = '0';
+      data['CensorshipStatusCode'] = '0';
       this.update(this.updateDataId, data);
     } else {
       let fields = requirementData.invalidFields.join(", ");

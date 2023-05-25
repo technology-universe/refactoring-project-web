@@ -35,6 +35,7 @@ export class FormulaDesignFormComponent implements OnInit {
   _objFieldConfigComponent: ObjFieldConfigComponent;
 
   @Input() set mathFormula(value: string) {
+    if (!value) return;
     if (this._tagModels?.length === 0) {
       const mathFormulaArray = value?.split('|');
       if (mathFormulaArray?.length > 0) {
@@ -236,6 +237,10 @@ export class FormulaDesignFormComponent implements OnInit {
       this.selectedLayer.subCode,
       searchKey
     );
+  }
+
+  handleClearAllTag($event) {
+    this.tagModels = [];
   }
 
   //#endregion

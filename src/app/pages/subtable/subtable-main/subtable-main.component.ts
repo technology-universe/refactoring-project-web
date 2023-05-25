@@ -76,6 +76,10 @@ export class SubtableMainComponent implements OnInit {
   selectboxTitleEnterprise: string = "search-widget-selectbox_enterprise"
   selectboxTitleIndustry: string;
 
+  //
+  censorshipStatusSub:string = 'CensorshipStatus';
+  statusSub:string = 'Status';
+
   scrollbarConfig: PerfectScrollbarConfigInterface = { suppressScrollX: false };
   @ViewChild('searchBusinessId') _selectboxEnt: SelectboxWSearchComponent;
   @ViewChild(ResendComponent) resendModal;
@@ -527,8 +531,9 @@ export class SubtableMainComponent implements OnInit {
   getLayerFields(layerCode, layerSubCode) {
     this.subtableService.getListObjFieldsByCode(layerCode, layerSubCode).subscribe(rs => {
       let result = rs as ApiReturnModel;
-      if (result.code == 0) {
+      if (result.code == 0) { 
         this.layerFields = result.data as LayerFieldsModel[];
+        this.customFields();
         this.loadData(this.layerCodeChild, this.layerSubCodeChild, this.businessCode, this.searchKey, this.codeOfIndustrialCluster);
 
       } else {
@@ -550,7 +555,8 @@ export class SubtableMainComponent implements OnInit {
         this.allDataTable = result.data;
         this._listDocs = result.data;
         // this.getLayerFields(data.objClassCode, subCode);
-        this.getData();
+        // this.getData();
+        this.changePage();
       } else {
         if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
       }
@@ -559,52 +565,54 @@ export class SubtableMainComponent implements OnInit {
       this.toast.error(error.message);
     })
   }
-  getData() {
-    this.objectData = [];
-    this.dataTable = [];
-    this.dataTableFilter = []
-    this.newData = []
-
-    if (this.allDataTable.length > 0) {
-      const valueToRemove = ["shape", "objectId", "id", "code", "businesscode"]; 
-      const dateFormat = ["statusUpdAt", "updatedAt", "createdAt", "certExpDate", "certIssuedDate", "certExpDate", "certIssuedDate", "time", "endingDate", "startingDate", "startingDate"]
-      for (let a = 0; a < valueToRemove.length; a++) {
-        this.layerFields = this.layerFields.filter(item => item.code.toLowerCase() !== valueToRemove[a].toLowerCase());
-      }
-      this.layerFields.forEach(item => this.objectData.push(item));
-      this.objectData = this.objectData.filter(e=>e.code = Basic.lowercaseFirstLetter(e.code));
-      for (let i = 0; i < this.allDataTable.length; i++) {
-        let objectData = Object.keys(this.allDataTable[i]);
-        let _dataDetail = {}
-        for (let key of objectData) {
-          let b = this.layerFields.filter(item => item.code.toLowerCase() == key.toLowerCase());
-          const obj = this.allDataTable[i][key];
-          let a = dateFormat.filter(item => item == key)
-          if (a.length > 0) {
-            this.allDataTable[i][key] = this.FormatDateToDDMMYYY(this.allDataTable[i][key])
-          }
-          // status UI
-          if(obj instanceof Object && (key.toLowerCase() == 'status' || key.toLowerCase() == 'censorshipstatus' )){
-            this.allDataTable[i][key].styleUI = JSON.parse(obj.styleUI);
-          }
-          //
-          if (b.length == 0) {
-            _dataDetail[key] = this.allDataTable[i][key];
-          }
-          if (b.length > 0) {
-            _dataDetail[b[0].code] = this.allDataTable[i][key];
-          }
-        }
-        this.newData.push(_dataDetail);
-      }
-      this.dataTableFilter = this.newData;
-    }
-
-    this.changePage();
+  customFields(){
+    const valueToRemove = ["shape", "objectId", "id", "code", "businesscode"]; 
+    this.objectData = this.layerFields.filter(item => !valueToRemove.includes(item.code.toLowerCase()));
   }
+  // getData() {
+  //   this.objectData = [];
+  //   this.dataTable = [];
+  //   this.dataTableFilter = []
+  //   this.newData = []
+
+  //   if (this.allDataTable.length > 0) {
+  //     const valueToRemove = ["shape", "objectId", "id", "code", "businesscode"]; 
+  //     const dateFormat = ["statusUpdAt", "updatedAt", "createdAt", "certExpDate", "certIssuedDate", "certExpDate", "certIssuedDate", "time", "endingDate", "startingDate", "startingDate"]
+  //     this.layerFields = this.layerFields.filter(item => !valueToRemove.includes(item.code.toLowerCase()));
+  //     this.objectData = this.layerFields;
+
+  //     for (let i = 0; i < this.allDataTable.length; i++) {
+  //       let objectData = Object.keys(this.allDataTable[i]);
+  //       let _dataDetail = {}
+  //       for (let key of objectData) {
+  //         let b = this.layerFields.filter(item => item.code.toLowerCase() == key.toLowerCase());
+  //         const obj = this.allDataTable[i][key];
+  //         let a = dateFormat.filter(item => item.toLowerCase() == key.toLowerCase())
+  //         if (a.length > 0) {
+  //           this.allDataTable[i][key] = this.FormatDateToDDMMYYY(this.allDataTable[i][key])
+  //         }
+  //         // status UI
+  //         if(obj instanceof Object && (key.toLowerCase() == 'status' || key.toLowerCase() == 'censorshipstatus' )){
+  //           this.allDataTable[i][key].styleUI = JSON.parse(obj.styleUI);
+  //         }
+  //         //
+  //         if (b.length == 0) {
+  //           _dataDetail[key] = this.allDataTable[i][key];
+  //         }
+  //         if (b.length > 0) {
+  //           _dataDetail[b[0].code] = this.allDataTable[i][key];
+  //         }
+  //       }
+  //       this.newData.push(_dataDetail);
+  //     }
+  //     this.dataTableFilter = this.newData;
+  //   }
+
+  //   this.changePage();
+  // }
   changePage() {
-    this.collectionSize = this.dataTableFilter.length;
-    this.dataTable = this.dataTableFilter.map((user, i) => ({ id: i + 1, ...user }))
+    this.collectionSize = this.allDataTable.length;
+    this.dataTable = this.allDataTable.map((user, i) => ({ id: i + 1, ...user }))
       .slice((this.page - 1) * this.pageSize, (this.page - 1) * this.pageSize + this.pageSize);
   }
 
@@ -655,14 +663,16 @@ export class SubtableMainComponent implements OnInit {
 
   //
   checkArray(row, item){
-    let obj = row[item.code];
+    let fcode = item.code.toLowerCase();
+    let obj = row[fcode];
     if(Array.isArray(obj)){
       return true
     }
     return false
   }
+
   returnData(row, item){
-    let obj = row[item.code];
+    let obj = row[Basic.lowercaseFirstLetter(item.code)] ? row[Basic.lowercaseFirstLetter(item.code)] : '';
     if(Array.isArray(obj)){
       if(obj.length > 0){
         return `${obj[0].name} <br/> ${obj[0].name} `
@@ -671,7 +681,21 @@ export class SubtableMainComponent implements OnInit {
     if (obj instanceof Object) {
       return obj.name;
     }
+    // if(this.dateFormat.some(a=>a.toLowerCase() == item.code.toLowerCase()) && obj){
+    //   return this.formatDate(obj);
+    // }
+    if(item.dataType.toLowerCase().includes('date')){
+      return Basic.formatDateTime(obj);
+    }
     return obj;     
+  }
+  returnStatus(row:any,code:string){
+    row['statusUI'] = JSON.parse(row[Basic.lowercaseFirstLetter(code)].styleUI);
+    return  row['statusUI'];
+  }
+  
+  formatDate(date: string){
+    return Basic.formatDateTime(date);
   }
   checkIsReject(row:any){
     let keys = Object.keys(row);
@@ -683,7 +707,7 @@ export class SubtableMainComponent implements OnInit {
   }
   
   resend(row:any){
-    this.resendModal.open(row,this.objectData)
+    this.resendModal.open(row,this.layerFields)
   }
 
   onActionSuccess($event:any){
