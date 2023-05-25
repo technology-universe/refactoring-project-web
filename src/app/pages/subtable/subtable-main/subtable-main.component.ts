@@ -684,8 +684,8 @@ export class SubtableMainComponent implements OnInit {
     // if(this.dateFormat.some(a=>a.toLowerCase() == item.code.toLowerCase()) && obj){
     //   return this.formatDate(obj);
     // }
-    if(item.dataType.toLowerCase() == 'date'){
-      return this.formatDate(obj);
+    if(item.dataType.toLowerCase().includes('date')){
+      return Basic.formatDateTime(obj);
     }
     return obj;     
   }
