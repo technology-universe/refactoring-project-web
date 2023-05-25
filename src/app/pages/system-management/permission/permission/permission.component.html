@@ -128,11 +128,13 @@
                         [columns]="cols"
                         [style]="{width:'100%'}"
                         [scrollHeight]="'19em'"
+                        [paginator]="true"
+                        [rows]="pageSize"
+                        [alwaysShowPaginator]="false"
                         selectionMode="checkbox" [(selection)]="selectedNodes"
                         (onFilter)="onFilterMenu($event)"
                         dataKey="id"
-                        (onNodeSelect)="nodeSelect($event)" (onNodeUnselect)="nodeUnselect($event)"
-                        *ngIf="menu?.length > 0" class="p-treetable">
+                        (onNodeSelect)="nodeSelect($event)" (onNodeUnselect)="nodeUnselect($event)" class="p-treetable-sm">
                             <ng-template pTemplate="colgroup" let-columns>
                                 <colgroup>
                                     <col style="width:80px">
@@ -142,7 +144,7 @@
                                 </colgroup>
                             </ng-template>
                             <ng-template pTemplate="header" let-columns>
-                                <tr>
+                                <tr *ngIf="totalMenu > 0">
                                     <th class="text-center">{{'hide-show' | translate}}</th>
                                     <ng-container *ngFor="let col of columns">
                                         <th class="text-center">
@@ -154,7 +156,7 @@
                                 </tr>
                             </ng-template>
                             <ng-template pTemplate="body" let-rowNode let-rowData="rowData" let-columns="columns">
-                                <tr>
+                                <tr *ngIf="totalMenu > 0">
                                     <td class="text-center">
                                         <p-treeTableCheckbox [value]="rowNode" [disabled]="rowNode.node.data.allowPerm == 0 || rowNode.node.data.allowPerm == 2 || !groupPermissionId"></p-treeTableCheckbox>
                                     </td>
@@ -187,10 +189,10 @@
                                 </tr>
                             </ng-template>
                         </p-treeTable>
-                        <div class="mt-2" *ngIf="menu?.length === 0">
+                        <div class="mt-2" *ngIf="totalMenu === 0">
                             <em class="not-found-content">{{'global_not-found' | translate}}</em>
                         </div>
-                        <ngb-pagination [(page)]="pageMenu" [pageSize]="pageSize" [collectionSize]="menu.length" [boundaryLinks]="true" aria-label="Default pagination" class="pt-1 pagination-rounded d-flex justify-content-end" [maxSize]="3" [rotate]="true" [ellipses]="false" (pageChange)="onPageChange($event)" *ngIf="menu?.length > 0"></ngb-pagination>
+                        <!-- <ngb-pagination [(page)]="pageMenu" [pageSize]="pageSize" [collectionSize]="menu.length" [boundaryLinks]="true" aria-label="Default pagination" class="pt-1 pagination-rounded d-flex justify-content-end" [maxSize]="3" [rotate]="true" [ellipses]="false" (pageChange)="onPageChange($event)" *ngIf="menu?.length > 0"></ngb-pagination> -->
                     </ng-template> 
                 </ngb-tab>
             </ngb-tabset>
