@@ -169,8 +169,8 @@ export class ConfirmationDetailComponent implements OnInit {
     // if(this.dateFormat.some(a=>a.toLowerCase() == item.code.toLowerCase()) && obj){
     //   return this.formatDate(obj);
     // }
-    if(item.dataType.toLowerCase() == 'date'){
-      return this.formatDate(obj);
+    if(item.dataType && item.dataType.toLowerCase().includes('date')){  
+      return Basic.formatDateTime(obj);
     }
     return obj;     
   }
@@ -178,10 +178,7 @@ export class ConfirmationDetailComponent implements OnInit {
     row['statusUI'] = JSON.parse(row[Basic.lowercaseFirstLetter(code)].styleUI);
     return  row['statusUI'];
   }
-  
-  formatDate(date: string){
-    return Basic.formatDateTime(date);
-  }
+
                      
   back() {
     this.basicService.backToPreviousPage(`report-form/confirmation`);
