@@ -88,6 +88,8 @@ export class FormulaDesignFormComponent implements OnInit {
 
   //#region Constant
 
+  private readonly DATA_TYPE: string = 'double,int';
+
   //#endregion
 
   //#region Variable
@@ -138,10 +140,15 @@ export class FormulaDesignFormComponent implements OnInit {
 
   //#region Data
 
-  getList(layerCode: string, layerSubCode: string, searchKey: string) {
+  getList(
+    layerCode: string,
+    layerSubCode: string,
+    searchKey: string,
+    dataType: string
+  ) {
     this.isShowLoading = true;
     this._layerListService
-      .getLayerFieldsWithSearch(layerCode, layerSubCode, searchKey)
+      .getLayerFieldsByDataType(layerCode, layerSubCode, searchKey, dataType)
       .subscribe(
         (rs) => {
           this.isShowLoading = false;
@@ -235,7 +242,8 @@ export class FormulaDesignFormComponent implements OnInit {
     this.getList(
       this.selectedLayer.code,
       this.selectedLayer.subCode,
-      searchKey
+      searchKey,
+      this.DATA_TYPE
     );
   }
 
@@ -287,7 +295,12 @@ export class FormulaDesignFormComponent implements OnInit {
 
   publishEventToObjFieldConfig(data: LayerListModel) {
     this.selectedLayer = data;
-    this.getList(this.selectedLayer.code, this.selectedLayer.subCode, '');
+    this.getList(
+      this.selectedLayer.code,
+      this.selectedLayer.subCode,
+      '',
+      this.DATA_TYPE
+    );
     this._objFieldConfigComponent.refreshSearchBox();
   }
 
