@@ -4,7 +4,7 @@ import VectorSource from "ol/source/Vector";
 import { ShapeModel } from "./global.model";
 
 export class LayerListModel {
-    allowShare: number; // chia sẽ
+    allowShare: number; // chia sẻ
     allowStatistic: number // thống kê
     ​​​code: string;
     codeOnDb: string;
