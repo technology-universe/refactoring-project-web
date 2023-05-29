@@ -133,11 +133,20 @@
                     rows="4"
                   ></textarea>
                   <input
-                    *ngIf="item.value.componentUi == 'InputText'"
+                    *ngIf="item.value.componentUi == 'InputText' && item.value.type === 'string'"
                     [disabled]="!isCreatePopup && item.value.preventEdit == 1"
                     [(ngModel)]="item.value.value"
                     type="text"
                     class="form-control mb-2"
+                  />
+                  <input
+                    *ngIf="item.value.componentUi == 'InputText' && ['int', 'long', 'double', 'float'].includes(item.value.type)"
+                    [disabled]="!isCreatePopup && item.value.preventEdit == 1"
+                    [(ngModel)]="item.value.value"
+                    type="text"
+                    class="form-control mb-2"
+                    [mask]="'separator'"
+                    [allowNegativeNumbers]="true"
                   />
                   <input
                     *ngIf="item.value.componentUi == 'Calendar(Date)'"
@@ -320,11 +329,20 @@
                     rows="4"
                   ></textarea>
                   <input
-                    *ngIf="item.value.componentUi == 'InputText'"
+                    *ngIf="item.value.componentUi == 'InputText' && item.value.type === 'string'"
                     [disabled]="!isCreatePopup && item.value.preventEdit == 1"
                     [(ngModel)]="item.value.value"
                     type="text"
                     class="form-control mb-2"
+                  />                  
+                  <input
+                    *ngIf="item.value.componentUi == 'InputText' && ['int', 'long', 'double', 'float'].includes(item.value.type)"
+                    [disabled]="!isCreatePopup && item.value.preventEdit == 1"
+                    [(ngModel)]="item.value.value"
+                    type="text"
+                    class="form-control mb-2"
+                    [mask]="'separator'"
+                    [allowNegativeNumbers]="true"
                   />
                   <input
                     *ngIf="item.value.componentUi == 'Calendar(Date)'"

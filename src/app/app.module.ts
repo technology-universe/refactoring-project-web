@@ -1,8 +1,9 @@
 import { BrowserModule } from '@angular/platform-browser';
-import { NgModule } from '@angular/core';
+import { LOCALE_ID, NgModule } from '@angular/core';
 import { AppRoutingModule } from './app-routing.module';
 import { BrowserAnimationsModule } from '@angular/platform-browser/animations';
 import { ToastrModule } from 'ngx-toastr';
+import { NgxMaskModule } from 'ngx-mask'
 
 import { AppComponent } from './app.component';
 import { FormsModule } from '@angular/forms';
@@ -15,6 +16,7 @@ import { ErrorInterceptorProvider } from './core/interceptor/handle-error.interc
 import { HeaderInterceptorProvider } from './core/interceptor/header-config.intercept';
 import { MenuStateService } from './core/services/state/menu-state.service';
 import { GlobalVariables } from './core/constant/global-variables';
+import '@assets/locales/vi';
 
 @NgModule({
   declarations: [AppComponent],
@@ -35,6 +37,7 @@ import { GlobalVariables } from './core/constant/global-variables';
       positionClass: 'toast-bottom-right',
       preventDuplicates: true,
     }),
+    NgxMaskModule.forRoot(),
   ],
   providers: [
     AuthService,
@@ -42,6 +45,7 @@ import { GlobalVariables } from './core/constant/global-variables';
     GlobalVariables,
     HeaderInterceptorProvider,
     ErrorInterceptorProvider,
+    { provide: LOCALE_ID, useValue: 'vi'},
   ],
   bootstrap: [AppComponent],
 })

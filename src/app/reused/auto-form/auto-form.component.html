@@ -14,7 +14,7 @@
                             class="form-control mb-2" type="text">      
                     <input *ngIf="item.value.componentUi ==='InputText' && (item.value.type ==='double' || item.value.type ==='int' || item.value.type ==='float')" 
                             [autofocus]="checkFirstInputKey(item.key)" [(ngModel)]="item.value.value" (ngModelChange)="onChangeInput()"
-                            type="number" class="form-control mb-2">
+                            type="text" class="form-control mb-2" [mask]="'separator'" [allowNegativeNumbers]="true">
                     <textarea *ngIf="item.value.componentUi ==='TextArea'" [disabled]="isInputDisabled(item)"
                             [autofocus]="checkFirstInputKey(item.key)" [(ngModel)]="item.value.value" (ngModelChange)="onChangeInput()"
                             class="form-control mb-2" rows="4"></textarea>

@@ -20,11 +20,13 @@ import { AutoFormProcess } from '@app/core/lib/auto-form-process';
 import { MapOLService } from '@app/core/map-ol/services/map.service';
 import { ReportConfirmService } from '@app/pages/report-form/shared/services/report-confirm.service';
 import { RefuseModalComponent } from './refuse-modal/refuse-modal.component';
+import { DecimalPipe } from '@angular/common';
 
 @Component({
   selector: 'link-table-mng',
   templateUrl: './link-table-mng.component.html',
-  styleUrls: ['./link-table-mng.component.scss']
+  styleUrls: ['./link-table-mng.component.scss'],
+  providers: [DecimalPipe]
 })
 export class LinkTableMngComponent implements OnInit {
 
@@ -81,7 +83,8 @@ export class LinkTableMngComponent implements OnInit {
     private layerListService: LayerListService,    
     private authService: AuthService,
     private mapService: MapOLService,
-    private userPermService: UserPermissionService
+    private userPermService: UserPermissionService,
+    private decimalPipe: DecimalPipe,
     ) { }
 
   ngOnInit(): void {
@@ -199,8 +202,9 @@ export class LinkTableMngComponent implements OnInit {
       if (key.toLowerCase() === objField.code.toLowerCase()) returnData = value;
     } 
     if (returnData) {
-      let checkTypeReturnString = ["string", "double", "int", "number", "float"];
-      if (checkTypeReturnString.includes(objField.dataType))  returnVal = returnData;
+      // let checkTypeReturnString = ["string", "double", "int", "number", "float"];
+      if (["string"].includes(objField.dataType))  returnVal = returnData;
+      if (["double", "int", "number", "float"].includes(objField.dataType))  returnVal = this.decimalPipe.transform(returnData);
       if (objField.componentUI == "TextArea") returnVal = AutoFormProcess.formatTextArea(returnData);
       if (objField.componentUI == "Combobox(SingleChoice)") returnVal = returnData.name;
       if (objField.componentUI == "Combobox(MultiChoice)") {
