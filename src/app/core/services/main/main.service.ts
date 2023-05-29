@@ -512,8 +512,8 @@ export class MainService {
     return this.http.get(url);
   }
 
-  public ESRReportFormVariable_GetListByFormId(id: string) {
-    const url = this.mainApiUrl.concat(ConstantReport.ESR_REPORT_FORM_VARIABLE_CRUD).concat('?formId=' + id);
+  public ESRReportFormVariable_GetListByFormCode(code: string) {
+    const url = this.mainApiUrl.concat(ConstantReport.ESR_REPORT_FORM_VARIABLE_CRUD).concat('?code=' + code);
     
     return this.http.get(url);
   }

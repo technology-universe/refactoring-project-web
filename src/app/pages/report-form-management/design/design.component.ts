@@ -80,16 +80,16 @@ export class DesignComponent implements OnInit {
   //#region Lifecycle Hook
 
   ngOnInit(): void {
-    this.loadData(this.dataId);
+    this.loadData(this.reportFormCode);
   }
 
   //#endregion
 
   //#region Data
 
-  loadData(id: string) {
+  loadData(code: string) {
     this.isShowLoading = true;
-    this._mainService.ESRReportFormVariable_GetListByFormId(id).subscribe(
+    this._mainService.ESRReportFormVariable_GetListByFormCode(code).subscribe(
       (rs) => {
         const result = rs as ApiReturnModel;
         this.isShowLoading = false;
@@ -136,7 +136,7 @@ export class DesignComponent implements OnInit {
       (rs) => {
         let result = rs as ApiReturnModel;
         if (result.code == 0) {
-          this.loadData(this.dataId);
+          this.loadData(this.reportFormCode);
           this.confirmModalComponent.close();
           this._toastService.success(
             this._translateService.instant(
@@ -155,7 +155,7 @@ export class DesignComponent implements OnInit {
   }
 
   handleActionSuccess() {
-    this.loadData(this.dataId);
+    this.loadData(this.reportFormCode);
   }
 
   //#endregion
