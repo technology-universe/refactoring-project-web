@@ -91,8 +91,7 @@
                                         <label class="title">{{renderTableNameByCode(item.code)}}:</label>
                                     </div>
                                     <div class="col-9 pl-3">
-                                        <div class="content" *ngIf="item.value && checkType(item.value) === 'string'">{{item.value}}</div>
-                                        <div class="content" *ngIf="item.value && checkType(item.value) === 'object'">{{item.value.name}}</div>
+                                        <div class="content" *ngIf="item.value">{{returnDisplayValue(item)}}</div>
                                         <div class="content" *ngIf="!item.value"><em class="not-found-content">{{'global_no-infor' | translate}}</em></div>
                                     </div>  
                                 </ng-container>
@@ -129,7 +128,7 @@
                                             <label class="title">{{renderLinkNameByCode(item.key)}}:</label>
                                         </div>
                                         <div class="col-9 pl-3">
-                                            <div class="content" *ngIf="item.value">{{item.value}}</div>
+                                            <div class="content" *ngIf="item.value">{{item.value | number : '1.0-10'}}</div>
                                             <div class="content" *ngIf="!item.value"><em class="not-found-content">{{'global_no-infor' | translate}}</em></div>
                                         </div>  
                                     </ng-container>

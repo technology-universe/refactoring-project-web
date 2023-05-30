@@ -34,11 +34,7 @@
                                         <label class="title">{{renderTableNameByCode(item.key)}}:</label>
                                     </div>
                                     <div class="col-9">
-                                        <div class="content"
-                                            *ngIf="item.value && (checkType(item.value) === 'string' || checkType(item.value) === 'number')">
-                                            {{item.value}}</div>
-                                        <div class="content" *ngIf="item.value && checkType(item.value) === 'object'">
-                                            {{item.value.name}}</div>
+                                        <div class="content" *ngIf="item.value">{{renderDisplayValue(item)}}</div>
                                         <div class="content" *ngIf="!item.value"><em
                                                 class="not-found-content">{{'global_no-infor' | translate}}</em></div>
                                     </div>

@@ -9,11 +9,13 @@ import { ExtendedManagementService } from '../../../shared/services/extended-man
 import { BasicService } from '@core/services/basic/basic.service';
 import { BaseEntModel, EnterpriseDpiModel, ObjFieldModel } from '../../../shared/models/extended-data.model';
 import { Basic } from '@app/core/lib/basic';
+import { DecimalPipe } from '@angular/common';
 
 @Component({
   selector: 'app-detail',
   templateUrl: './detail.component.html',
-  styleUrls: ['./detail.component.scss']
+  styleUrls: ['./detail.component.scss'],
+  providers: [DecimalPipe]
 })
 export class DetailComponent implements OnInit {
 
@@ -27,7 +29,7 @@ export class DetailComponent implements OnInit {
   isShowLoading: boolean = false;
 
   constructor(private extendedDataService: ExtendedDataService, private extendedManagementService: ExtendedManagementService, private authService: AuthService, private routerService: Router, private activatedRoute: ActivatedRoute, 
-    public toast: ToastrService, public basicService: BasicService, public translate: TranslateService) { 
+    public toast: ToastrService, public basicService: BasicService, public translate: TranslateService, private decimalPipe: DecimalPipe) { 
     this.activatedRoute.params.subscribe(params => {
       this.dataId = params.id;
       this.extendedCode = this.currentMenuRoute.replace("/data-management/extended/", "").replace("/detail/"+this.dataId, "");
@@ -122,4 +124,23 @@ export class DetailComponent implements OnInit {
     this.basicService.backToPreviousPage(`data-management/extended/${this.extendedCode}`);
   }
 
+  returnDisplayValue(item) {
+    const dataType = item.dataType;
+    const elementType = this.checkType(item.value);
+    let value = '';
+
+    if (!dataType.includes('Date') && (elementType === 'string' || elementType === 'number')) {
+      value = item.value;
+    }
+    if (elementType === 'string' && dataType.includes('Date')) {
+      value = this.formatDateTime(item.value)
+    }
+    if (['int', 'long', 'float', 'double'].includes(dataType)) {
+      value = this.decimalPipe.transform(item.value, '1.0-10');
+    }
+    if (elementType === 'object') {
+      value = item.value.name;
+    }
+    return value;
+  }
 }

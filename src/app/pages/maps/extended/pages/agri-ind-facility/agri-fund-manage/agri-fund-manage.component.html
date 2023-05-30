@@ -133,19 +133,19 @@
                       <em>{{ "global_no-infor" | translate }}</em>
                     </td>
                     <td *ngIf="data.localFunding" class="text-left pl-3">
-                      {{ data.localFunding }}
+                      {{ data.localFunding | number : '1.0-10' }}
                     </td>
                     <td *ngIf="!data.localFunding" class="text-left pl-3 not-found-content">
                       <em>{{ "global_no-infor" | translate }}</em>
                     </td>
                     <td *ngIf="data.nationFunding" class="text-left pl-3">
-                      {{ data.nationFunding }}
+                      {{ data.nationFunding | number : '1.0-10' }}
                     </td>
                     <td *ngIf="!data.nationFunding" class="text-left pl-3 not-found-content">
                       <em>{{ "global_no-infor" | translate }}</em>
                     </td>
                     <td *ngIf="data.number" class="text-left pl-3">
-                      {{ data.number }}
+                      {{ data.number | number : '1.0-10' }}
                     </td>
                     <td *ngIf="!data.number" class="text-left pl-3 not-found-content">
                       <em>{{ "global_no-infor" | translate }}</em>
@@ -157,13 +157,13 @@
                       <em>{{ "global_no-infor" | translate }}</em>
                     </td>
                     <td *ngIf="data.otherSourse" class="text-left pl-3">
-                      {{ data.otherSourse }}
+                      {{ data.otherSourse | number : '1.0-10' }}
                     </td>
                     <td *ngIf="!data.otherSourse" class="text-left pl-3 not-found-content">
                       <em>{{ "global_no-infor" | translate }}</em>
                     </td>
                     <td *ngIf="data.price" class="text-left pl-3">
-                      {{ data.price }}
+                      {{ data.price | number : '1.0-10' }}
                     </td>
                     <td *ngIf="!data.price" class="text-left pl-3 not-found-content">
                       <em>{{ "global_no-infor" | translate }}</em>
