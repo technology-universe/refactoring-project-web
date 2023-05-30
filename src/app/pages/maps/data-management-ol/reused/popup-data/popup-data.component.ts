@@ -354,7 +354,7 @@ export class PopupDataComponent implements OnInit {
       if (time) return `${time} ${day}-${month}-${year}`;
       else return `${day}-${month}-${year}`;
     } else if (['double', 'int', 'float', 'long'].includes(data?.dataType?.toLowerCase())) {
-      const number = this.decimalPipe.transform(value);
+      const number = this.decimalPipe.transform(value, '1.0-10');
       return number;
     } else {
       return value;

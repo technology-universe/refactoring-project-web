@@ -142,11 +142,11 @@
                   <input
                     *ngIf="item.value.componentUi == 'InputText' && ['int', 'long', 'double', 'float'].includes(item.value.type)"
                     [disabled]="!isCreatePopup && item.value.preventEdit == 1"
-                    [(ngModel)]="item.value.value"
+                    [ngModel]="item.value.value | number : '1.0-10'"
+                    (ngModelChange)="item.value.value = $event"
                     type="text"
                     class="form-control mb-2"
                     [mask]="'separator'"
-                    [allowNegativeNumbers]="true"
                   />
                   <input
                     *ngIf="item.value.componentUi == 'Calendar(Date)'"
@@ -338,11 +338,11 @@
                   <input
                     *ngIf="item.value.componentUi == 'InputText' && ['int', 'long', 'double', 'float'].includes(item.value.type)"
                     [disabled]="!isCreatePopup && item.value.preventEdit == 1"
-                    [(ngModel)]="item.value.value"
+                    [ngModel]="item.value.value | number : '1.0-10'"
+                    (ngModelChange)="item.value.value = $event"
                     type="text"
                     class="form-control mb-2"
                     [mask]="'separator'"
-                    [allowNegativeNumbers]="true"
                   />
                   <input
                     *ngIf="item.value.componentUi == 'Calendar(Date)'"

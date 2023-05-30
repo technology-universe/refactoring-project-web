@@ -3,7 +3,7 @@ import { LOCALE_ID, NgModule } from '@angular/core';
 import { AppRoutingModule } from './app-routing.module';
 import { BrowserAnimationsModule } from '@angular/platform-browser/animations';
 import { ToastrModule } from 'ngx-toastr';
-import { NgxMaskModule } from 'ngx-mask'
+import { IConfig, NgxMaskModule } from 'ngx-mask'
 
 import { AppComponent } from './app.component';
 import { FormsModule } from '@angular/forms';
@@ -16,7 +16,13 @@ import { ErrorInterceptorProvider } from './core/interceptor/handle-error.interc
 import { HeaderInterceptorProvider } from './core/interceptor/header-config.intercept';
 import { MenuStateService } from './core/services/state/menu-state.service';
 import { GlobalVariables } from './core/constant/global-variables';
-import '@assets/locales/vi';
+import '@angular/common/locales/global/vi';
+
+const maskConfig: Partial<IConfig> = {
+  allowNegativeNumbers: true,
+  thousandSeparator: '.',
+  decimalMarker: ',',
+};
 
 @NgModule({
   declarations: [AppComponent],
@@ -37,7 +43,7 @@ import '@assets/locales/vi';
       positionClass: 'toast-bottom-right',
       preventDuplicates: true,
     }),
-    NgxMaskModule.forRoot(),
+    NgxMaskModule.forRoot(maskConfig),
   ],
   providers: [
     AuthService,
