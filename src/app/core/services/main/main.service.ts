@@ -4,7 +4,7 @@ import { HttpClient } from '@angular/common/http';
 import { LayerConstant } from '@core/constant/api-main/Layer_Constant';
 import { Constant as MainConst } from '@core/constant/api-main/Constant';
 import { Constant as SystemConst } from '@core/constant/api-system/Constant';
-import { ESRReportForm, ESRReportFormFormula, GroupObjClassModel, ObjClassV2Model, ObjFieldV2Model, ObjTypeV2Model } from '@app/shared/models/main.model';
+import { ESRReportForm, ESRReportFormVariable, GroupObjClassModel, ObjClassV2Model, ObjFieldV2Model, ObjTypeV2Model } from '@app/shared/models/main.model';
 import { ConstantReport } from '@app/core/constant/api-report/Constant';
 
 @Injectable({
@@ -496,7 +496,7 @@ export class MainService {
   //#region ESRReportFormFormula
 
   public ESRReportFormFormula_GetListPaging(sortBy = 'name', sortOrder = 'asc', pageIndex = 1, pageSize = 10, searchKey = '') {
-    const url = this.mainApiUrl.concat(ConstantReport.ESR_REPORT_FORM_FORMULA_GET_LIST_PAGING)
+    const url = this.mainApiUrl.concat(ConstantReport.ESR_REPORT_FORM_VARIABLE_GET_LIST_PAGING)
     .replace('{sortBy}', sortBy)
     .replace('{sortOrder}', sortOrder)
     .replace('{pageIndex}', pageIndex.toString())
@@ -506,38 +506,38 @@ export class MainService {
     return this.http.get(url);
   }
 
-  public ESRReportFormFormula_GetList() {
-    const url = this.mainApiUrl.concat(ConstantReport.ESR_REPORT_FORM_FORMULA_CRUD);
+  public ESRReportFormVariable_GetList() {
+    const url = this.mainApiUrl.concat(ConstantReport.ESR_REPORT_FORM_VARIABLE_CRUD);
     
     return this.http.get(url);
   }
 
-  public ESRReportFormFormula_GetListByFormId(id: string) {
-    const url = this.mainApiUrl.concat(ConstantReport.ESR_REPORT_FORM_FORMULA_CRUD).concat('?formId=' + id);
+  public ESRReportFormVariable_GetListByFormCode(code: string) {
+    const url = this.mainApiUrl.concat(ConstantReport.ESR_REPORT_FORM_VARIABLE_CRUD).concat('?code=' + code);
     
     return this.http.get(url);
   }
 
-  public ESRReportFormFormula_GetById(id: string) {
-    const url = this.mainApiUrl.concat(ConstantReport.ESR_REPORT_FORM_FORMULA_CRUD).concat('/' + id);
+  public ESRReportFormVariable_GetById(id: string) {
+    const url = this.mainApiUrl.concat(ConstantReport.ESR_REPORT_FORM_VARIABLE_CRUD).concat('/' + id);
     
     return this.http.get(url);
   }
 
-  public ESRReportFormFormula_Create(data: ESRReportFormFormula) {
-    const url = this.mainApiUrl.concat(ConstantReport.ESR_REPORT_FORM_FORMULA_CRUD);
+  public ESRReportFormVariable_Create(data: ESRReportFormVariable) {
+    const url = this.mainApiUrl.concat(ConstantReport.ESR_REPORT_FORM_VARIABLE_CRUD);
     
     return this.http.post(url, data);
   }
 
-  public ESRReportFormFormula_Update(id: string, data: ESRReportFormFormula) {
-    const url = this.mainApiUrl.concat(ConstantReport.ESR_REPORT_FORM_FORMULA_CRUD).concat('/' + id);
+  public ESRReportFormVariable_Update(id: string, data: ESRReportFormVariable) {
+    const url = this.mainApiUrl.concat(ConstantReport.ESR_REPORT_FORM_VARIABLE_CRUD).concat('/' + id);
     
     return this.http.put(url, data);
   }
 
-  public ESRReportFormFormula_Delete(id: string) {
-    const url = this.mainApiUrl.concat(ConstantReport.ESR_REPORT_FORM_FORMULA_CRUD).concat('/' + id);
+  public ESRReportFormVariable_Delete(id: string) {
+    const url = this.mainApiUrl.concat(ConstantReport.ESR_REPORT_FORM_VARIABLE_CRUD).concat('/' + id);
     
     return this.http.delete(url);
   }

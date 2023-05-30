@@ -24,7 +24,7 @@ import { CreateMenuPermissionComponent } from './create-menu-permission/create-m
     GroupPermissionComponent,
     PermissionComponent,
     UserPermissionComponent,
-    CreateMenuPermissionComponent
+    CreateMenuPermissionComponent,
   ],
   imports: [
     CommonModule,

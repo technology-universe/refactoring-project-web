@@ -14,11 +14,13 @@ import { PermissionType } from '@core/services/permission/enums/permission.enum'
 import { CreateChildComponent } from './create-child/create-child.component';
 import { AutoFormProcess } from '@app/core/lib/auto-form-process';
 import { MapOLService } from '@app/core/map-ol/services/map.service';
+import { DecimalPipe } from '@angular/common';
 
 @Component({
   selector: 'childs-modal',
   templateUrl: './childs.component.html',
-  styleUrls: ['./childs.component.scss']
+  styleUrls: ['./childs.component.scss'],
+  providers: [DecimalPipe]
 })
 export class ChildsComponent implements OnInit {
   @Input() centerPage:boolean;
@@ -68,7 +70,8 @@ export class ChildsComponent implements OnInit {
     private layerListService: LayerListService,    
     private authService: AuthService,
     private mapService: MapOLService,
-    private userPermService: UserPermissionService
+    private userPermService: UserPermissionService,
+    private decimalPipe: DecimalPipe
     ) { }
 
   ngOnInit(): void {
@@ -186,7 +189,8 @@ export class ChildsComponent implements OnInit {
     } 
     if (returnData) {
       let checkTypeReturnString = ["string", "double", "int", "number", "float"];
-      if (checkTypeReturnString.includes(objField.dataType))  returnVal = returnData;
+      if (["string"].includes(objField.dataType))  returnVal = returnData;
+      if (["double", "int", "number", "float"].includes(objField.dataType))  returnVal = this.decimalPipe.transform(returnData, '1.0-10');
       if (objField.componentUI == "TextArea") returnVal = AutoFormProcess.formatTextArea(returnData);
       if (objField.componentUI == "Combobox(SingleChoice)") returnVal = returnData.name;
       if (objField.componentUI == "Combobox(MultiChoice)") {

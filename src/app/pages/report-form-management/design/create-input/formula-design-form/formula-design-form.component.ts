@@ -1,0 +1,308 @@
+import {
+  ChangeDetectorRef,
+  Component,
+  EventEmitter,
+  Input,
+  OnInit,
+  Output,
+  ViewChild,
+} from '@angular/core';
+import {
+  LayerListModel,
+  LayerFieldsModel,
+  ObjClassEvent,
+} from '@app/shared/models/layerlist.model';
+import { TagInputComponent } from 'ngx-chips';
+import { ObjFieldConfigComponent } from './obj-field-config/obj-field-config.component';
+import { ObjClassModel } from '@app/shared/models/main.model';
+import { MathFormulaType } from '@app/shared/enums/math-formula-type';
+import { AuthService } from '@app/core/services/auth/auth.service';
+import { LayerListService } from '@app/core/services/layerlist/layerlist.service';
+import { ApiReturnModel } from '@app/shared/models/global.model';
+import { ToastrService } from 'ngx-toastr';
+import { FormulaModel } from '@app/shared/models/formula.model';
+
+@Component({
+  selector: 'formula-design-form',
+  templateUrl: './formula-design-form.component.html',
+  styleUrls: ['./formula-design-form.component.scss'],
+})
+export class FormulaDesignFormComponent implements OnInit {
+  //#region Input, Output
+
+  @ViewChild('chips') chips: TagInputComponent;
+  @ViewChild(ObjFieldConfigComponent)
+  _objFieldConfigComponent: ObjFieldConfigComponent;
+
+  @Input() set mathFormula(value: string) {
+    if (!value) return;
+    if (this._tagModels?.length === 0) {
+      const mathFormulaArray = value?.split('|');
+      if (mathFormulaArray?.length > 0) {
+        Promise.all(
+          mathFormulaArray.map(async (element, index): Promise<any> => {
+            const readonly = index < mathFormulaArray.length - 1;
+
+            // Operator
+            if (['+', '-', '*', '/'].includes(element)) {
+              const result: FormulaModel<string> = {
+                display: element,
+                value: element,
+                readonly: readonly,
+                type: MathFormulaType.Operator,
+              };
+              return result;
+            }
+
+            // Number
+            const number = Number(element);
+            if (!isNaN(number)) {
+              const result: FormulaModel<number> = {
+                display: number?.toString() ?? '',
+                value: number,
+                readonly: readonly,
+                type: MathFormulaType.Number,
+              };
+              return result;
+            }
+
+            // ObjClass
+            const response = (await this.getById(element)) as ApiReturnModel;
+            const data = response.data as LayerFieldsModel;
+            const result: FormulaModel<LayerFieldsModel> = {
+              display: data.name,
+              value: data,
+              readonly: readonly,
+              type: MathFormulaType.ObjClass,
+            };
+            return result;
+          })
+        ).then((result) => (this._tagModels = result));
+      }
+    }
+  }
+
+  @Output() onFormulaChange = new EventEmitter<FormulaModel<any>[]>();
+
+  //#endregion
+
+  //#region Constant
+
+  private readonly DATA_TYPE: string = 'double,int';
+
+  //#endregion
+
+  //#region Variable
+
+  set tagModels(value: FormulaModel<any>[]) {
+    this._tagModels = value;
+    this.onFormulaChange.emit(value);
+  }
+  get tagModels(): FormulaModel<any>[] {
+    return this._tagModels;
+  }
+  private _tagModels: FormulaModel<any>[] = [];
+
+  //url
+  sort: string = 'desc';
+  sortBy: string = 'createdAt';
+
+  selectedLayer: LayerListModel;
+  layerAttributes: LayerFieldsModel[] = [];
+  isShowLoading: boolean = false;
+  selectedObjClass: LayerListModel;
+
+  //#endregion
+
+  //#region Constructor
+
+  constructor(
+    private _cd: ChangeDetectorRef,
+    private _authService: AuthService,
+    private _layerListService: LayerListService,
+    private _toastService: ToastrService
+  ) {}
+
+  //#endregion
+
+  //#region Lifecycle Hook
+
+  ngOnInit(): void {}
+
+  ngAfterViewInit(): void {
+    if (this.chips?.inputForm) {
+      this.chips.inputForm.disabled = true;
+      this._cd.detectChanges();
+    }
+  }
+
+  //#endregion
+
+  //#region Data
+
+  getList(
+    layerCode: string,
+    layerSubCode: string,
+    searchKey: string,
+    dataType: string
+  ) {
+    this.isShowLoading = true;
+    this._layerListService
+      .getLayerFieldsByDataType(layerCode, layerSubCode, searchKey, dataType)
+      .subscribe(
+        (rs) => {
+          this.isShowLoading = false;
+          const result = rs as ApiReturnModel;
+          if (result.code == 0) {
+            this.layerAttributes = result.data as LayerFieldsModel[];
+          } else {
+            if (!this._authService.checkInvalidResponse(result))
+              this._toastService.error(result.message);
+          }
+        },
+        (error) => {
+          this._toastService.error(error.message);
+        }
+      );
+  }
+
+  async getById(id) {
+    return await this._layerListService.getLayerFieldDetail(id).toPromise();
+  }
+
+  //#endregion
+
+  //#region Event
+
+  handleSelectedObjClass(data: ObjClassEvent) {
+    this.selectedObjClass = data.objClass as LayerListModel;
+    this.publishEventToObjFieldConfig(this.selectedObjClass);
+  }
+
+  handleSelectRow($event) {
+    const selectedRow = $event as ObjClassModel;
+    if (this.tagModels?.length > 0) {
+      const lastTag = this.tagModels[this.tagModels.length - 1];
+      if (lastTag.type === MathFormulaType.ObjClass) {
+        lastTag.display = selectedRow.name;
+        lastTag.value = selectedRow;
+        this.onFormulaChange.emit(this.tagModels);
+      }
+      if (lastTag.type !== MathFormulaType.Operator) return;
+    }
+    if (selectedRow) {
+      this.addTag(selectedRow.name, selectedRow, MathFormulaType.ObjClass);
+    }
+  }
+
+  handleRemove($event) {
+    if (!this.tagModels?.length) return;
+    this.tagModels[this.tagModels.length - 1].readonly = false;
+  }
+
+  handleSelectNumber($event) {
+    if (this.tagModels?.length > 0) {
+      const lastTag = this.tagModels[this.tagModels.length - 1];
+      if (lastTag.type === MathFormulaType.Number) {
+        let stringValue = lastTag.value;
+        if ($event === '-') {
+          stringValue = $event + stringValue;
+          stringValue = stringValue.replace('--', '');
+        } else {
+          stringValue += $event?.toString() ?? '';
+          stringValue = stringValue.replace('..', '');
+        }
+        lastTag.display = stringValue;
+        lastTag.value = stringValue;
+        this.onFormulaChange.emit(this.tagModels);
+        return;
+      } else if (lastTag.type === MathFormulaType.ObjClass) {
+        return;
+      }
+    }
+    this.addTag($event, $event, MathFormulaType.Number);
+  }
+
+  handleSelectOperator($event) {
+    if (this.tagModels?.length === 0) return;
+    if (this.tagModels?.length > 0) {
+      const lastTag = this.tagModels[this.tagModels.length - 1];
+      if (lastTag.type === MathFormulaType.Operator) {
+        lastTag.display = $event;
+        lastTag.value = $event;
+        this.onFormulaChange.emit(this.tagModels);
+        return;
+      }
+    }
+    this.addTag($event, $event, MathFormulaType.Operator);
+  }
+
+  handleSearch($event) {
+    const searchKey = $event;
+    this.getList(
+      this.selectedLayer.code,
+      this.selectedLayer.subCode,
+      searchKey,
+      this.DATA_TYPE
+    );
+  }
+
+  handleClearAllTag($event) {
+    this.tagModels = [];
+  }
+
+  //#endregion
+
+  //#region Method
+
+  isReadonly(array, id) {
+    return array?.length !== array?.findIndex((element) => element.id === id);
+  }
+
+  addTag(display, value, mathFormulaType) {
+    const validTagModels = this.tagModels.filter((element) => {
+      if (element.type === MathFormulaType.Number) {
+        const value = Number(element.value);
+        return !isNaN(value);
+      }
+      return true;
+    });
+
+    if (
+      validTagModels[validTagModels.length - 1] !==
+      this.tagModels[this.tagModels.length - 1]
+    )
+      return;
+
+    this.tagModels = [
+      ...validTagModels.map((element) => {
+        if (element.type === MathFormulaType.Number) {
+          const value = Number(element.value);
+          element.display = value?.toString() ?? '';
+          element.value = value;
+        }
+        element.readonly = true;
+        return element;
+      }),
+      {
+        display: display,
+        value: value,
+        readonly: false,
+        type: mathFormulaType,
+      },
+    ];
+  }
+
+  publishEventToObjFieldConfig(data: LayerListModel) {
+    this.selectedLayer = data;
+    this.getList(
+      this.selectedLayer.code,
+      this.selectedLayer.subCode,
+      '',
+      this.DATA_TYPE
+    );
+    this._objFieldConfigComponent.refreshSearchBox();
+  }
+
+  //#endregion
+}

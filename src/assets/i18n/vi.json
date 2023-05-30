@@ -66,6 +66,7 @@
     "global_learn-more": "Xem thêm",
     "global_status": "Trạng thái",
     "global_status-active": "Hoạt động",
+    "global_status-active": "Hoạt động",
     "global_status-inactive": "Không hoạt động",
     "global_status-delete": "Đã xóa",
     "global_submit-changes": "Lưu thay đổi",
@@ -556,7 +557,7 @@
     "layer_config_funcmodulecode": "Phân hệ",
     "layer_config_hasperm": "Phân quyền",
     "layer_config_hasshape": "Tọa độ",
-    "layer_config_allowshare": "Chia sẽ",
+    "layer_config_allowshare": "Chia sẻ",
     "layer_config_allowstatistic": "Thống kê",
     "layer_config_seqnum": "Số thứ tự",
     "layer_config_status": "Trạng thái",
@@ -3726,6 +3727,8 @@
     "report_form_management-title-procedure": "Thủ tục",
     "report_form_management-select-placeholder-title-sector": "--- Lựa chọn Lĩnh vực ---",
     "report_form_management-select-placeholder-title-procedure": "--- Lựa chọn Thủ tục ---",
+    "report_form_management-select-placeholder-title-empty_formula": "Tạo mới công thức",
+    "report_form_management-select-placeholder-title-add_formula": "Nhập công thức",
     "report_form_management-title-sector-required": "Vui lòng chọn Lĩnh vực",
     "report_form_management-title-procedure-required": "Vui lòng chọn Thủ tục",
     "report_form_management-title-sample": "File",
@@ -3740,6 +3743,7 @@
     "report_form_management-modal-title-delete": "Chắc chắn xóa Biểu mẫu?",
     "report_form_management-modal-subtitle-delete": "Sau khi xóa thành công, Biểu mẫu và các thiết kế Biểu mẫu cùng tệp đính kèm sẽ bị xóa vĩnh viễn và không phục hồi lại được.",
     "report_form_management-delete_success": "Xóa Biểu mẫu thành công",
+    "report_form_management-remove-title-math_formula": "Xóa toàn bộ công thức",
     "report_form_management-replace_code": "Mã",
     "report_form_management-replace_name": "Tên",
     "report_form_management-replace_math_formula": "Công thức",
@@ -3752,5 +3756,6 @@
     "report_form_management-design_delete_subtitle": "Sau khi xóa thành công, trường Công thức sẽ bị xóa vĩnh viễn và không phục hồi lại được.",
     "report_form_management-design_delete_success": "Xóa trường Công thức khỏi Biểu mẫu thành công",
     "report_form_management-title-code-required": "Vui lòng nhập Mã Biểu mẫu!",
-    "report_form_management-title-name-required": "Vui lòng nhập Tên Biểu mẫu!"
+    "report_form_management-title-name-required": "Vui lòng nhập Tên Biểu mẫu!",
+    "report_form_management-title-math_formula-incorrect": "Công thức chưa chính xác. Vui lòng kiểm tra lại!"
 }

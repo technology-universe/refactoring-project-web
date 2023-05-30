@@ -9,11 +9,14 @@
                 <div class="col-7 p-1 {{ getUnitField(item.key) ? 'div-unit-field' : '' }}">
                     <input *ngIf="item.value.componentUi ==='InputText' && item.value.type ==='string'" 
                             [disabled]="isInputDisabled(item)"
+                            [disabled]="isInputDisabled(item)"
                             [autofocus]="checkFirstInputKey(item.key)" [(ngModel)]="item.value.value" (ngModelChange)="onChangeInput()"
                             class="form-control mb-2" type="text">      
                     <input *ngIf="item.value.componentUi ==='InputText' && (item.value.type ==='double' || item.value.type ==='int' || item.value.type ==='float')" 
-                            [autofocus]="checkFirstInputKey(item.key)" [(ngModel)]="item.value.value" (ngModelChange)="onChangeInput()"
-                            type="number" class="form-control mb-2">
+                            [autofocus]="checkFirstInputKey(item.key)" 
+                            [ngModel]="item.value.value | number : '1.0-10'"
+                            (ngModelChange)="item.value.value = $event"
+                            type="text" class="form-control mb-2" [mask]="'separator'">
                     <textarea *ngIf="item.value.componentUi ==='TextArea'" [disabled]="isInputDisabled(item)"
                             [autofocus]="checkFirstInputKey(item.key)" [(ngModel)]="item.value.value" (ngModelChange)="onChangeInput()"
                             class="form-control mb-2" rows="4"></textarea>
@@ -30,12 +33,12 @@
                             [(ngModel)]="item.value.value" (ngModelChange)="onChangeInput()" 
                             type="time" class="form-control mb-2 pt-0 pb-0">
                     <div *ngIf="item.value.componentUi ==='Combobox(SingleChoice)'" class="mb-2"> 
-                        <auto-form-selectbox-w-search [disabled]="isInputDisabled(item)" [apiUrl]="item.value.apiUrl" [formData]="data" [parentCmbUI]="item.value.parentCmbUI" [currentValue]="item.value.value" (onSelect)="item.value.value = $event; onChangeSelectbox()"></auto-form-selectbox-w-search>
+                        <auto-form-selectbox-w-search [disabled]="isInputDisabled(item)" [apiUrl]="getApiUrlComponent(item)" [formData]="data" [parentCmbUI]="item.value.parentCmbUI" [currentValue]="item.value.value" (onSelect)="item.value.value = $event; onChangeSelectbox()"></auto-form-selectbox-w-search>
                     </div>
                     <div *ngIf="item.value.componentUi ==='Combobox(MultiChoice)'" class="mb-2"> 
                         <auto-form-multi-choice 
                             [disabled]="isInputDisabled(item)"
-                            [searchId]="'searchForSelectMultiChoice'" [apiUrl]="item.value.apiUrl" [currentValue]="item.value.value" 
+                            [searchId]="'searchForSelectMultiChoice'" [apiUrl]="getApiUrlComponent(item)" [currentValue]="item.value.value" 
                             (onSelect)="item.value.value = $event; onChangeInput()">
                         </auto-form-multi-choice>
                     </div>

@@ -8,7 +8,7 @@ import { TranslateService } from '@ngx-translate/core';
 import { MainService } from '@core/services/main/main.service';
 import {
   ESRReportForm,
-  ESRReportFormFormula,
+  ESRReportFormVariable,
 } from '@app/shared/models/main.model';
 import { ViewAttachFileModalComponent } from '@reused/view-attach-file-modal/view-attach-file-modal.component';
 import { CreateInputComponent } from './create-input/create-input.component';
@@ -40,7 +40,8 @@ export class DesignComponent implements OnInit {
   scrollbarConfig: PerfectScrollbarConfigInterface = { suppressScrollX: false };
 
   dataId: string = '';
-  showingData: ESRReportFormFormula[] = [];
+  reportFormCode: string = '';
+  showingData: ESRReportFormVariable[] = [];
   totalData: number = 0;
 
   page: number = 1;
@@ -66,6 +67,9 @@ export class DesignComponent implements OnInit {
     private _toastService: ToastrService,
     private _translateService: TranslateService
   ) {
+    this._activatedRoute.queryParams.subscribe((params) => {
+      this.reportFormCode = params.code;
+    });
     this._activatedRoute.params.subscribe((params) => {
       this.dataId = params.id;
     });
@@ -76,16 +80,16 @@ export class DesignComponent implements OnInit {
   //#region Lifecycle Hook
 
   ngOnInit(): void {
-    this.loadData(this.dataId);
+    this.loadData(this.reportFormCode);
   }
 
   //#endregion
 
   //#region Data
 
-  loadData(id: string) {
+  loadData(code: string) {
     this.isShowLoading = true;
-    this._mainService.ESRReportFormFormula_GetListByFormId(id).subscribe(
+    this._mainService.ESRReportFormVariable_GetListByFormCode(code).subscribe(
       (rs) => {
         const result = rs as ApiReturnModel;
         this.isShowLoading = false;
@@ -113,7 +117,10 @@ export class DesignComponent implements OnInit {
   }
 
   handleOpenCreateModal() {
-    this.createInputComponent.open(null, 'create');
+    const data = {
+      reportFormCode: this.reportFormCode,
+    } as ESRReportFormVariable;
+    this.createInputComponent.open(data, 'create');
   }
 
   handleOpenEditModal(data) {
@@ -125,11 +132,11 @@ export class DesignComponent implements OnInit {
   }
 
   handleSubmitDelete(data: ESRReportForm) {
-    this._mainService.ESRReportFormFormula_Delete(data.id).subscribe(
+    this._mainService.ESRReportFormVariable_Delete(data.id).subscribe(
       (rs) => {
         let result = rs as ApiReturnModel;
         if (result.code == 0) {
-          this.loadData(this.dataId);
+          this.loadData(this.reportFormCode);
           this.confirmModalComponent.close();
           this._toastService.success(
             this._translateService.instant(
@@ -148,7 +155,7 @@ export class DesignComponent implements OnInit {
   }
 
   handleActionSuccess() {
-    this.loadData(this.dataId);
+    this.loadData(this.reportFormCode);
   }
 
   //#endregion
