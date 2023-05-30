@@ -14,11 +14,13 @@ import { ConfirmModalComponent } from '@reused/confirm-modal/confirm-modal.compo
 import { UserPermissionService } from '@core/services/permission/services/user-permission.service';
 import { PermissionType } from '@core/services/permission/enums/permission.enum';
 import { Basic } from '@app/core/lib/basic';
+import { DecimalPipe } from '@angular/common';
 
 @Component({
   selector: 'app-detail',
   templateUrl: './detail.component.html',
-  styleUrls: ['./detail.component.scss']
+  styleUrls: ['./detail.component.scss'],
+  providers: [DecimalPipe]
 })
 export class DetailComponent implements OnInit {
   dataId: string = "";
@@ -48,7 +50,7 @@ export class DetailComponent implements OnInit {
   _permissionDeleteType: PermissionType = PermissionType.delete;
 
   constructor(private extendedDataService: ExtendedDataService, private extendedManagementService: ExtendedManagementService, private authService: AuthService, private routerService: Router, private activatedRoute: ActivatedRoute, 
-    public toast: ToastrService, public basicService: BasicService, public translate: TranslateService, private userPermService: UserPermissionService) { 
+    public toast: ToastrService, public basicService: BasicService, public translate: TranslateService, private userPermService: UserPermissionService, private decimalPipe: DecimalPipe) { 
     this.activatedRoute.params.subscribe(params => {
       this.dataId = params.id;
       this.extendedCode = this.currentMenuRoute.replace("/data-management/extended/", "").replace("/detail/"+this.dataId, "");
@@ -252,6 +254,21 @@ export class DetailComponent implements OnInit {
     }, error => {
       this.toast.error(error.message);
     })
+  }
+
+  returnDisplayValue(item) {
+    const dataType = item.dataType;
+    const elementType = this.checkType(item.value);
+    let value = '';
+    if (['int', 'long', 'float', 'double'].includes(dataType)) {
+      value = this.decimalPipe.transform(item.value, '1.0-10');
+    } else if (elementType === 'string') {
+      value = item.value;
+    } else if (elementType === 'object') {
+      value = item.value.name;
+    }
+
+    return value;
   }
   //#endregion
 }

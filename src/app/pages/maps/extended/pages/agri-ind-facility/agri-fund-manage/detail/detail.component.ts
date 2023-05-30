@@ -10,11 +10,13 @@ import { ExtendedManagementService } from '../../../../shared/services/extended-
 import { BasicService } from '@core/services/basic/basic.service';
 import { AgriFundManageModel, BaseEntModel } from '../../../../shared/models/extended-data.model';
 import { Basic } from '@app/core/lib/basic';
+import { DecimalPipe } from '@angular/common';
 
 @Component({
   selector: 'app-detail',
   templateUrl: './detail.component.html',
-  styleUrls: ['./detail.component.scss']
+  styleUrls: ['./detail.component.scss'],
+  providers: [DecimalPipe]
 })
 export class DetailComponent implements OnInit {
   dataCode: string = "";
@@ -35,7 +37,8 @@ export class DetailComponent implements OnInit {
     private activatedRoute: ActivatedRoute,
     public toast: ToastrService,
     public basicService: BasicService,
-    public translate: TranslateService
+    public translate: TranslateService,
+    public decimalPipe: DecimalPipe
   ) {
     this.activatedRoute.params.subscribe(params => {
       this.dataCode = params.code;
@@ -99,13 +102,42 @@ export class DetailComponent implements OnInit {
   renderTableNameByCode(code: string) {
     let objField = new LayerFieldsModel;
     for (let field of this.currentObjFields) {
-      if (field.code.toLowerCase() === code.toLowerCase()) {
+      if (field.code.toLowerCase() === code?.toLowerCase()) {
         objField = field;
         break;
       }
     }
     if (objField.name) return objField.name;
     else return code;
+  }
+
+  renderDisplayValue(item) {
+    const code = item.key;
+    let objField = new LayerFieldsModel;
+    for (let field of this.currentObjFields) {
+      if (field.code.toLowerCase() === code?.toLowerCase()) {
+        objField = field;
+        break;
+      }
+    }
+    let value = item.value;
+    const dataType = objField.dataType;    
+    switch (dataType) {
+      case 'string':
+        value = item.value;
+        break;
+      case 'int':
+      case 'long':
+      case 'float':
+      case 'double':
+        value = this.decimalPipe.transform(item.value, '1.0-10');
+        break;
+    
+      default:
+        value = item.value.name;
+        break;
+    }
+    return value;
   }
 
   isShowData(key: string) {

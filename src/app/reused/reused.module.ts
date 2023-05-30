@@ -29,7 +29,8 @@ import { DynamicSelectboxSingleChoiceComponent } from './dynamic-form/selectbox-
 import { DynamicSelectboxMultiChoiceComponent } from './dynamic-form/selectbox-multi-choice/selectbox-multi-choice.component';
 import { TagsInputVComponent } from './tags-input-v/tags-input-v.component';
 import { FormsModule } from '@angular/forms';
-import { TypeaheadModule } from 'ngx-bootstrap/typeahead'
+import { TypeaheadModule } from 'ngx-bootstrap/typeahead';
+import { NgxMaskModule } from 'ngx-mask';
 import { DynamicSelectboxWSearchComponent } from './dynamic-form/selectbox-w-search/selectbox-w-search.component';
 
 @NgModule({
@@ -64,7 +65,8 @@ import { DynamicSelectboxWSearchComponent } from './dynamic-form/selectbox-w-sea
     SharedModule,
     NgxDocViewerModule,
     FormsModule,
-    TypeaheadModule.forRoot()
+    TypeaheadModule.forRoot(),    
+    NgxMaskModule.forChild(),
   ],
   exports: [
     ConfirmModalComponent,
@@ -91,6 +93,7 @@ import { DynamicSelectboxWSearchComponent } from './dynamic-form/selectbox-w-sea
     DynamicSelectboxMultiChoiceComponent,
     TagsInputVComponent,
     DynamicSelectboxWSearchComponent,
+    NgxMaskModule
   ]
 })
 export class ReusedModule { }
