@@ -25,6 +25,29 @@
                 background-color: #ccc;
             }
         }
+        .alone-button {
+            border-radius: 5px;
+            padding: 0.25rem;
+            opacity: .8;
+        }
+        .left-button {
+            border-radius: 5px 0 0 5px;
+            padding: 0.25rem;
+            opacity: .8;
+        }
+        .middle-button {
+            border-radius: 0;
+            padding: 0.25rem;
+            opacity: .8;
+        }
+        .right-button {
+            border-radius:  0 5px 5px 0;
+            padding: 0.25rem;
+            opacity: .8;
+            &.active {
+                background-color: #ccc;
+            }
+        }
     }
 }
 
