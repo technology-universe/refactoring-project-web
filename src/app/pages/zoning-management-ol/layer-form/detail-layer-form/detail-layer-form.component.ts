@@ -156,6 +156,8 @@ export class DetailLayerFormComponent implements OnInit {
 
     isString(val): boolean { return typeof val == "string"; }
 
+    isNumber(val): boolean { return ['int', 'long', 'float', 'double'].includes(val); }
+
     isShowDetailPlan(field) {
         let res = false;
         for (let check of this._showDetailPlanning) {

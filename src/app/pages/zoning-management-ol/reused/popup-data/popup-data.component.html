@@ -110,7 +110,8 @@
                                             </div>
                                         </div>
                                         <ng-template #showValueOnly>
-                                            <span class="popup-content-value">{{item.value.value}}</span>
+                                            <span class="popup-content-value" *ngIf="['int', 'long', 'float', 'double'].includes(item.value.dataType)">{{item.value.value | number : '1.0-10'}}</span>
+                                            <span class="popup-content-value" *ngIf="!['int', 'long', 'float', 'double'].includes(item.value.dataType)">{{item.value.value}}</span>
                                         </ng-template>
                                     </ng-template>
                                 </ng-template>

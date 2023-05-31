@@ -179,7 +179,7 @@ export class LayerFormCreateComponent implements OnInit {
     this.dataForm = [];
     for (let i = 0; i < data.length; i++) {
       let controlType = '';
-      if (data[i].dataType === 'int' || data[i].dataType === 'double') controlType = 'number';
+      if (data[i].dataType === 'int' || data[i].dataType === 'double') controlType = 'text';
       else if (data[i].dataType === 'string') controlType = 'text';
       else if (data[i].dataType === 'DateTime') controlType = 'date';
       if (data[i].code === 'IsActive') controlType = 'checkbox';

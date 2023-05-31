@@ -81,10 +81,19 @@
                                     <span *ngIf="control.required === 1" style="color:red;">*</span></label>
                                 <div class="col-lg-7 col-md-6">
                                     <div class="input-group">
-                                        <input [type]="control.controlType"
-                                            *ngIf="control.componentUI !== 'Combobox(SingleChoice)' && control.componentUI !== 'Combobox(MultiChoice)'"
-                                            class="form-control form-control-lg" [formControlName]="control.key"
-                                            [id]="control.key" [placeholder]="control.label">
+                                        <ng-container *ngIf="control.componentUI !== 'Combobox(SingleChoice)' && control.componentUI !== 'Combobox(MultiChoice)'">
+                                            <input
+                                                *ngIf="!['int', 'long', 'float', 'double'].includes(control.dataType)"
+                                                [type]="control.controlType" class="form-control form-control-lg"
+                                                [formControlName]="control.key" [id]="control.key"
+                                                [placeholder]="control.label">
+                                            <input
+                                                *ngIf="['int', 'long', 'float', 'double'].includes(control.dataType)"
+                                                [type]="control.controlType" class="form-control form-control-lg"
+                                                [formControlName]="control.key" [id]="control.key"
+                                                [placeholder]="control.label"
+                                                [mask]="'separator'">
+                                        </ng-container>
                                         <select [formControlName]="control.key" [id]="control.key"
                                             *ngIf="control.componentUI == 'Combobox(SingleChoice)'"
                                             class="form-control custom-select edit-form"
