@@ -39,7 +39,7 @@ export class TableBusinessProcessComponent implements OnInit {
 	_listDocs: PbDocument[] = [];
 	totalDocs: number = 0;
 	page: number;
-	pageSize: number = 5;
+	pageSize: number = 10;
 	searchKey: string = "";
 	indexDoc: number = 1;
 	sort: string = "asc";

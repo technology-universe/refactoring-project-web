@@ -21,7 +21,7 @@ import { ResendComponent } from './resend/resend.component';
 export class SubtableMainComponent implements OnInit {
   objectData = [];
   page: number = 1;
-  pageSize: number = 5;
+  pageSize: number = 10;
   // totalDocs:number;
   // listDocs: any[] = [];
   _listDocs: any[] = [];

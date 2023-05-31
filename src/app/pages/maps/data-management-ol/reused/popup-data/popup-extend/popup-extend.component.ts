@@ -26,7 +26,7 @@ export class PopupExtendComponent implements OnInit {
   title: string = "";
   showingData: any = [];
   page: number = 1;
-  pageSize: number = 5;
+  pageSize: number = 10;
   isHiddenPopup: boolean = true;
   scrollbarConfig: PerfectScrollbarConfigInterface = { suppressScrollX: false };
   isShowingTime: boolean = false;

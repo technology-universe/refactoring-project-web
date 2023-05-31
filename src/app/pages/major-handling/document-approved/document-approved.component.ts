@@ -49,7 +49,7 @@ export class DocumentApprovedComponent implements OnInit {
   totalDocs: number = 0;
   objectData = [];
   page: number = 1;
-  pageSize: number = 5;
+  pageSize: number = 10;
   layerFields: any[] = [];
   searchKey: string = "";
   url: string = "";

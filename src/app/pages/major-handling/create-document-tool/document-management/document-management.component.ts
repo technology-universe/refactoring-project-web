@@ -71,7 +71,7 @@ export class DocumentManagementComponent implements OnInit {
   totalDocs: number = 0;
   objectData = [];
   page: number = 1;
-  pageSize: number = 5;
+  pageSize: number = 10;
 
   title: string = '';
   subTitle: string = '';

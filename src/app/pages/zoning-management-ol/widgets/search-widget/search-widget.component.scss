@@ -50,9 +50,9 @@
 .auto-break {
     // word-wrap: break-word;
     // overflow-wrap: break-word;
-    width: 100px!important;
+    min-width: 100px!important;
     padding: .2rem;
-    text-align: left;
+    // text-align: left;
 }
 
 .center-title {

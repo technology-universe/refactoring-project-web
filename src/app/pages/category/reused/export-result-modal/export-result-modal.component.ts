@@ -22,7 +22,7 @@ export class ExportResultModalComponent implements OnInit {
 
   showingData: any = [];
   page: number = 1;
-  pageSize: number = 5;
+  pageSize: number = 10;
 
   constructor(private modalService: NgbModal) { 
     if (!this.centerPage) this.centerPage = false;

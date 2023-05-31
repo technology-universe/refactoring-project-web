@@ -31,7 +31,7 @@ export class InfoSubmittedComponent implements OnInit {
   sort: string = "asc";
   sortBy: string = "code";
   page: number=1;
-  pageSize: number = 5;
+  pageSize: number = 10;
 
   @ViewChild(ModalLicenseComponent) _modalView: ModalLicenseComponent
   constructor(
