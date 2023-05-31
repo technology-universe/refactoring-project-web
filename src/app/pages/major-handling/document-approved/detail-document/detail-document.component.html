@@ -188,8 +188,8 @@
                                     <p> Số tiền (VND): </p>
                                 </div>
                                 <div class="col-3">
-                                    <p *ngIf="amountString !== ''" class="text-body font-weight-bold"> {{amountString}} VND </p>
-                                    <p *ngIf="amountString === ''" class="text-body"> {{"global_no-infor" | translate}}</p>
+                                    <p *ngIf="isValidCurrency(amount)" class="text-body font-weight-bold"> {{amount | currency: 'VND' : false : '1.0-10'}} </p>
+                                    <p *ngIf="!isValidCurrency(amount)" class="text-body"> {{"global_no-infor" | translate}}</p>
                                 </div>
                             </div>
                             <div class="row">

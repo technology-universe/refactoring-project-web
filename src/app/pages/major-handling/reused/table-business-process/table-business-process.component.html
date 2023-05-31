@@ -162,7 +162,7 @@
                             </td>
                             <td class="pl-3 text-center" *ngIf="currentTab=='unassigned'">
                                 <p *ngIf="row?.remainingTime">
-                                    {{row?.remainingTime}}
+                                    {{row?.remainingTime | number : '1.0-10'}}
                                 </p>
                                 <p *ngIf="!row?.remainingTime" class="not-found-content mb-1">
                                     <em>{{'global_no-infor' |
