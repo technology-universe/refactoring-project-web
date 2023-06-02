@@ -37,18 +37,26 @@
                                 <table class="table table-hover fixed-width">
                                     <thead class="table-light">
                                         <tr class="p-1 header-table-fix">
-                                            <th *ngFor="let field of selectedLayerFields" class="p-1 center-title">
-                                                <p *ngIf="field.code != 'Id'" title="{{field.name}}" class="search-table-title auto-break" style="text-align: center;">{{field.name}}</p>
-                                            </th>
+                                            <ng-container *ngFor="let field of selectedLayerFields">
+                                                <th *ngIf="field.code != 'Id'" title="{{field.name}}" class="p-1 center-title">
+                                                    <p class="search-table-title auto-break">{{field.name}}</p>
+                                                </th>
+                                            </ng-container>
                                         </tr>
                                     </thead>
                                     <tbody>
-                                        <tr *ngFor="let rs of showingResults" class="cursor-pointer" (click)="handleRowClick(rs)">
-                                            <td *ngFor="let item of rs | keyvalue: originalOrder" style="text-align: center;">
-                                                <p class="search-table-content" *ngIf="item.key === 'shape' && item.value.value">  {{item.value.value.type | translate}}</p>
-                                                <p class="search-table-content" *ngIf="item.key !== 'shape' && item.key !== 'id' && item.value.value === 'global_no-infor'"> <em class="not-found-content">{{item.value.value | translate}}</em></p>
-                                                <p class="search-table-content" *ngIf="item.key !== 'shape' && item.key !== 'id' &&item.value.value !== 'global_no-infor'"> {{item.value.value | translate}}</p>
-                                            </td>
+                                        <tr *ngFor="let rs of showingResults" class="cursor-pointer text-center" (click)="handleRowClick(rs)">
+                                            <ng-container *ngFor="let item of rs | keyvalue: originalOrder">
+                                                <td *ngIf="item.key === 'shape' && item.value.value">
+                                                    <p class="search-table-content">{{item.value.value.type | translate}}</p>
+                                                </td>
+                                                <td *ngIf="item.key !== 'shape' && item.key !== 'id' && item.value.value === 'global_no-infor'">
+                                                    <p class="search-table-content"><em class="not-found-content">{{item.value.value | translate}}</em></p>
+                                                </td>
+                                                <td *ngIf="item.key !== 'shape' && item.key !== 'id' &&item.value.value !== 'global_no-infor'">
+                                                    <p class="search-table-content">{{item.value.value | translate}}</p>
+                                                </td>
+                                            </ng-container>
                                         </tr>
                                     </tbody>
                                 </table>
@@ -111,18 +119,26 @@
                                 <table class="table table-hover fixed-width">
                                     <thead class="table-light">
                                         <tr class="p-1 header-table-fix">
-                                            <th *ngFor="let field of selectedLayerFields" class="p-1 center-title">
-                                                <p *ngIf="field.code != 'Id'" title="{{field.name}}" class="search-table-title auto-break" style="text-align: center;">{{field.name}}</p>
-                                            </th>
+                                            <ng-container *ngFor="let field of selectedLayerFields">
+                                                <th *ngIf="field.code != 'Id'" class="p-1 center-title">
+                                                    <p title="{{field.name}}" class="search-table-title auto-break">{{field.name}}</p>
+                                                </th>
+                                            </ng-container>
                                         </tr>
                                     </thead>
                                     <tbody>
-                                        <tr *ngFor="let rs of showingResults  | slice: (page-1) * pageSize : page * pageSize" class="cursor-pointer" (click)="handleRowClick(rs)">
-                                            <td *ngFor="let item of rs | keyvalue: originalOrder" style="text-align: center;">
-                                                <p class="search-table-content" *ngIf="item.key === 'shape' && item.value.value">  {{item.value.value.type | translate}}</p>
-                                                <p class="search-table-content" *ngIf="item.key !== 'shape' && item.key !== 'id' && item.value.value === 'global_no-infor'"> <em class="not-found-content">{{item.value.value | translate}}</em></p>
-                                                <p class="search-table-content" *ngIf="item.key !== 'shape' && item.key !== 'id' &&item.value.value !== 'global_no-infor'"> {{item.value.value | translate}}</p>
-                                            </td>
+                                        <tr *ngFor="let rs of showingResults  | slice: (page-1) * pageSize : page * pageSize" class="cursor-pointer text-center" (click)="handleRowClick(rs)">
+                                            <ng-container *ngFor="let item of rs | keyvalue: originalOrder">
+                                                <td *ngIf="item.key === 'shape' && item.value.value">
+                                                    <p class="search-table-content">{{item.value.value.type | translate}}</p>
+                                                </td>
+                                                <td *ngIf="item.key !== 'shape' && item.key !== 'id' && item.value.value === 'global_no-infor'">
+                                                    <p class="search-table-content"><em class="not-found-content">{{item.value.value | translate}}</em></p>
+                                                </td>
+                                                <td *ngIf="item.key !== 'shape' && item.key !== 'id' &&item.value.value !== 'global_no-infor'">
+                                                    <p class="search-table-content">{{item.value.value | translate}}</p>
+                                                </td>
+                                            </ng-container>
                                         </tr>
                                     </tbody>
                                 </table>
