@@ -150,7 +150,7 @@ export class ConfirmationDetailComponent implements OnInit {
 
 
   checkArray(row, item){
-    let obj = row[item.code];
+    let obj = row[Basic.lowercaseFirstLetter(item.code)];
     if(Array.isArray(obj)){
       return true
     }
@@ -160,7 +160,12 @@ export class ConfirmationDetailComponent implements OnInit {
     let obj = row[Basic.lowercaseFirstLetter(item.code)] ? row[Basic.lowercaseFirstLetter(item.code)] : '';
     if(Array.isArray(obj)){
       if(obj.length > 0){
-        return `${obj[0].name} <br/> ${obj[0].name} `
+        let returnVal = '';
+        for (let data of obj) {
+          if (returnVal == "") returnVal = returnVal.concat(data.name);
+          else returnVal = returnVal.concat("<br>" + data.name);
+        }
+        return returnVal;
       }
     }
     if (obj instanceof Object) {
@@ -169,7 +174,7 @@ export class ConfirmationDetailComponent implements OnInit {
     // if(this.dateFormat.some(a=>a.toLowerCase() == item.code.toLowerCase()) && obj){
     //   return this.formatDate(obj);
     // }
-    if(item.dataType && item.dataType.toLowerCase().includes('date')){  
+    if(obj && item.dataType && item.dataType.toLowerCase().includes('date')){  
       return Basic.formatDateTime(obj);
     }
     return obj;     
