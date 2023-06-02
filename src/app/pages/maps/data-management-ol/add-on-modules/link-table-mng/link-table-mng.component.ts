@@ -212,7 +212,7 @@ export class LinkTableMngComponent implements OnInit {
           returnVal = ""
           for (let data of returnData) {
             if (returnVal == "") returnVal = returnVal.concat(data.name);
-            else returnVal = returnVal.concat("<button class='btn btn-danger'>ok</button>" + data.name);
+            else returnVal = returnVal.concat("<br>" + data.name);
           }
         }
       } 

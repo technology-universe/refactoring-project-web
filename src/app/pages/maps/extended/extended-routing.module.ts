@@ -16,6 +16,7 @@ const routes: Routes = [
   { path: 'EnterprisesDPI', canLoad:[AuthGuard], loadChildren: () => import('./pages/enterprise-dpi/enterprise-dpi.module').then(m => m.EnterpriseDpiModule) },
   { path: 'AgrialIndustrialFacility', canLoad:[AuthGuard], loadChildren: () => import('./pages/agri-ind-facility/agri-ind-facility.module').then(m => m.AgrialIndustrialFacilityModule) },
   { path: 'PromotionNotification', canLoad:[AuthGuard], loadChildren: () => import('./pages/promotion-notification/promotion-notification.module').then(m => m.PromotionNotificationModule) },
+  { path: 'SailorManage', canLoad:[AuthGuard], loadChildren: () => import('./pages/sailor-manage/sailor-manage.module').then(m => m.SailorManageModule) },
 ];
 
 @NgModule({
