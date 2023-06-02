@@ -66,7 +66,6 @@
     "global_learn-more": "Xem thêm",
     "global_status": "Trạng thái",
     "global_status-active": "Hoạt động",
-    "global_status-active": "Hoạt động",
     "global_status-inactive": "Không hoạt động",
     "global_status-delete": "Đã xóa",
     "global_submit-changes": "Lưu thay đổi",
@@ -1311,7 +1310,6 @@
     "backup_data-quick_backup_title": "Chắc chắn sao lưu cơ sở dữ liệu?",
     "backup_data-quick_backup_subtitle": "Tiến hành sao lưu ngay cơ sở dữ liệu hiện tại.",
     "backup_data-quick_backup-success-async": "Đã thực hiện sao lưu, hệ thống sẽ tiến hành gửi email thông báo khi quá trình sao lưu hoàn tất.",
-    "backup_data-quick_backup-success": "Sao lưu thành công",
     "backup_data-quick_backup-failed": "Sao lưu thất bại",
 
     "criteria-object-field-extended_title": "Thuộc tính mở rộng",
@@ -3734,6 +3732,8 @@
     "report_form_management-title-sector-required": "Vui lòng chọn Lĩnh vực",
     "report_form_management-title-procedure-required": "Vui lòng chọn Thủ tục",
     "report_form_management-title-sample": "File",
+    "report_form_management-title-export_no_file": "File không tồn tại. Vui lòng cập nhật File cho biểu mẫu!",
+    "report_form_management-button-export_file": "Xuất file biểu mẫu",
     
     "report_form_management": "Biểu mẫu",
     "report_form_management-design": "Cấu hình trường công thức của Biểu mẫu",

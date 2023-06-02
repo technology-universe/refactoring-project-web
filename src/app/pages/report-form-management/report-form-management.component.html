@@ -157,6 +157,15 @@
                       <button
                         class="btn btn-action"
                         title="{{
+                          'report_form_management-button-export_file' | translate
+                        }}"
+                        (click)="handleExportReportForm(data)"
+                      >
+                        <span class="mdi mdi-download text-info"></span>
+                      </button>
+                      <button
+                        class="btn btn-action"
+                        title="{{
                           'report_form_management-design' | translate
                         }}"
                         (click)="handleGoToDesignReportForm(data)"
