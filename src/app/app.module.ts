@@ -17,6 +17,7 @@ import { HeaderInterceptorProvider } from './core/interceptor/header-config.inte
 import { MenuStateService } from './core/services/state/menu-state.service';
 import { GlobalVariables } from './core/constant/global-variables';
 import '@angular/common/locales/global/vi';
+import { DatePipe, DecimalPipe } from '@angular/common';
 
 const maskConfig: Partial<IConfig> = {
   allowNegativeNumbers: true,
@@ -51,7 +52,9 @@ const maskConfig: Partial<IConfig> = {
     GlobalVariables,
     HeaderInterceptorProvider,
     ErrorInterceptorProvider,
-    { provide: LOCALE_ID, useValue: 'vi'},
+    { provide: LOCALE_ID, useValue: 'vi' },
+    { provide: DecimalPipe },
+    { provide: DatePipe },
   ],
   bootstrap: [AppComponent],
 })

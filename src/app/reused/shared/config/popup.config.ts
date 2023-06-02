@@ -8,6 +8,8 @@ export const PopupConfig = {
     notShowingExtendedFieldsForPopup: ["objectid", "id", "statusupdat", "updateddat", "createdat", "status", "censorshipstatus"],
     notShowingExtendedFieldsAgriIndFacility: ["id", "statusupdat", "updatedat", "createdat", "district", "districtcode", "ward", "wardcode", "censorshipstatus"],
     notShowingExtendedFieldsAgriProductManage: ["id", "code", "name", "statusupdat", "updatedat", "createdat", "status", "censorshipstatus"],
+    notShowingExtendedFieldsPromotionNotification: ["id", "taxcode", "statusupdat", "updatedat", "createdat"],
+    notShowingExtendedFieldsPromotionReport: ["id", "promotioncode", "statusupdat", "updatedat", "createdat"],
     basicInforFields: ["name", "abbrname", "code", "address", "businessname", "businesscode", "businessaddress", "email", "phonenumber", "contact", "establishyear", "ward", "district", "area", "updatedat", "createdat", "note", "economicsectors"],
     position: ["top-right", "top-left"],
     inputType: ["Combobox(SingleChoice)", "Combobox(MultiChoice)", "InputText", "TextView"],
