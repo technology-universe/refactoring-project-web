@@ -206,6 +206,14 @@ export class CreateComponent implements OnInit {
       ? this._selectedCodeForCreate
       : this._codeFieldValue;
 
+    if (!data['taxcode']) {
+      const messageError = this._translateService.instant(
+        'report_form_management-title-tax_code-incorrect'
+      );
+      this._toastService.error(messageError);
+      return;
+    }
+
     if (this.isCreatePage) {
       data['name'] = this._selectedNameForCreate;
       this.create(data);

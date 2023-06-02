@@ -3760,5 +3760,6 @@
     "report_form_management-design_delete_success": "Xóa trường Công thức khỏi Biểu mẫu thành công",
     "report_form_management-title-code-required": "Vui lòng nhập Mã Biểu mẫu!",
     "report_form_management-title-name-required": "Vui lòng nhập Tên Biểu mẫu!",
+    "report_form_management-title-tax_code-incorrect": "Mã số thuế là bắt buộc!",
     "report_form_management-title-math_formula-incorrect": "Công thức chưa chính xác. Vui lòng kiểm tra lại!"
 }
