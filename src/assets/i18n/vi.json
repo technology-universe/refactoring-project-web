@@ -1216,6 +1216,8 @@
     "extended-management-ent_dpi_filter-support_sector-placeholder": "--- Lựa chọn ngành nghề hỗ trợ ---",
     "extended-management-ent_dpi_filter-nationality-placeholder": "--- Lựa chọn Quốc gia ---",
     "extended-management-ent_dpi_filter-type-placeholder": "--- Lựa chọn loại doanh nghiệp ---",
+    "extended-management-promotion_notification-title-code-incorrect": "Mã thông báo khuyến mãi là bắt buộc!",
+    "extended-management-promotion_notification-title-tax_code-incorrect": "Mã số thuế là bắt buộc!",
 
     "inspection-team-title": "Đoàn thanh tra",
 
@@ -3760,6 +3762,5 @@
     "report_form_management-design_delete_success": "Xóa trường Công thức khỏi Biểu mẫu thành công",
     "report_form_management-title-code-required": "Vui lòng nhập Mã Biểu mẫu!",
     "report_form_management-title-name-required": "Vui lòng nhập Tên Biểu mẫu!",
-    "report_form_management-title-tax_code-incorrect": "Mã số thuế là bắt buộc!",
     "report_form_management-title-math_formula-incorrect": "Công thức chưa chính xác. Vui lòng kiểm tra lại!"
 }

@@ -208,7 +208,15 @@ export class CreateComponent implements OnInit {
 
     if (!data['taxcode']) {
       const messageError = this._translateService.instant(
-        'report_form_management-title-tax_code-incorrect'
+        'extended-management-promotion_notification-title-tax_code-incorrect'
+      );
+      this._toastService.error(messageError);
+      return;
+    }
+
+    if (!data['code']) {
+      const messageError = this._translateService.instant(
+        'extended-management-promotion_notification-title-code-incorrect'
       );
       this._toastService.error(messageError);
       return;
