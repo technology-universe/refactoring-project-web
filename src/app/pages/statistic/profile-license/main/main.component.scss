@@ -81,8 +81,8 @@ label {
     background-color: white; 
     padding:0.8rem; 
     width: 100%; 
-    height: 57.58px;
-    margin-bottom: 0.7rem;
+    // height: 57.58px;
+    // margin-bottom: 0.7rem;
 
     display: table;
     .header-btn {
@@ -106,4 +106,9 @@ label {
 }
 :host .boxwidth span.text-overflow{
     padding-left: 0 !important; 
+}
+
+.bodystatistic {
+    padding-top: 0px !important;
+    padding-bottom: 0px !important;
 }

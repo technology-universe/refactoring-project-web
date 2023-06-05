@@ -26,8 +26,8 @@
     }
     .card-body {
         padding: 0 .5rem!important;
-        height: calc(100% - 100px);
-        max-height: calc(100% - 100px);
+        height: calc(100% - 50px);
+        max-height: calc(100% - 50px);
         overflow: auto;
         span{
             padding: 0;
@@ -53,9 +53,9 @@
 .auto-break {
     // word-wrap: break-word;
     // overflow-wrap: break-word;
-    width: 100px!important;
+    min-width: 100px!important;
     padding: .2rem;
-    text-align: left;
+    // text-align: left;
 }
 
 .center-title {

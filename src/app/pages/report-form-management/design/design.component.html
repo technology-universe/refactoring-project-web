@@ -68,7 +68,7 @@
                 <table class="table table-hover fixed-width">
                   <thead class="table-light">
                     <tr class="header-table-fix">
-                      <th class="middle-vertical" style="width: 50px">
+                      <th class="middle-vertical index-col" style="width: 50px">
                         {{ 'global_order_num-min' | translate }}
                       </th>
                       <th class="middle-vertical">
@@ -100,6 +100,7 @@
                           | slice : (page - 1) * pageSize : page * pageSize;
                         let i = index
                       "
+                      class="text-center"
                     >
                       <td class="text-center">{{ calcOrderNum(i) }}</td>
                       <ng-container>

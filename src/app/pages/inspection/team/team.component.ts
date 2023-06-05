@@ -45,7 +45,7 @@ export class TeamComponent implements OnInit {
 
   //pagination
   page: number;
-  pageSize: number = 5;
+  pageSize: number = 10;
   //search
   searchKey: string = "";
   //sort

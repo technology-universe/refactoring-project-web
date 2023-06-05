@@ -52,6 +52,7 @@ export const ConstantReport = {
 
   ESR_REPORT_FORM_GET_LIST_PAGING: 'ESRReportForm/listPaging?sortBy={sortBy}&sortOrder={sortOrder}&pageIndex={pageIndex}&pageSize={pageSize}&searchKey={searchKey}',
   ESR_REPORT_FORM_CRUD: 'ESRReportForm',
+  ESR_REPORT_FORM_EXPORT_EXCEL: 'ESRReportForm/exportExcel?code={code}',
 
   ESR_REPORT_FORM_VARIABLE_GET_LIST_PAGING: 'ESRReportVariable/listPaging?sortBy={sortBy}&sortOrder={sortOrder}&pageIndex={pageIndex}&pageSize={pageSize}&searchKey={searchKey}',
   ESR_REPORT_FORM_VARIABLE_CRUD: 'ESRReportVariable',

@@ -12,7 +12,7 @@
   width: 100%;
   justify-items: center;
   grid-template-columns: 33% 33% 33%;
-  grid-template-rows: 50px 50px 50px 50px;
+  grid-template-rows: 42px 42px 42px 42px;
   grid-template-areas:
     '. . .'
     '. . .'
@@ -21,7 +21,8 @@
 }
 
 .num-buttons,
-.operator-buttons {
+.operator-buttons,
+.group-buttons {
   background-color: #f3f3f9;
   align-items: center;
 
@@ -54,14 +55,22 @@
   width: 100%;
   justify-items: center;
   grid-template-columns: 25% 25% 25% 25%;
-  grid-template-rows: 50px;
+  grid-template-rows: 42px;
 }
 
-.equals {
-  margin-top: 25px;
-  width: 100px;
-  height: 25px;
-  background-color: yellow;
-  color: black;
-  text-align: center;
+.group-buttons {
+  display: grid;
+  width: 100%;
+  justify-items: center;
+  grid-template-columns: 50% 50%;
+  grid-template-rows: 42px;
+
+  span {
+    &.mdi.mdi-24px {
+      display: table-cell;
+      vertical-align: middle;
+      font-size: 18px !important;
+      font-weight: 600;
+    }
+  }
 }

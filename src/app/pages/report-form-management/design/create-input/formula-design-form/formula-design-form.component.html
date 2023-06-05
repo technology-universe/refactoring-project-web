@@ -25,7 +25,14 @@
       #chips
     >
       <ng-template let-item="item" let-index="index">
-        <span class="font-8">{{ item.display }}</span>
+        <ng-container *ngIf="isTagGroup(item); else tagNormal">
+          <span style="font-size: 1.5rem !important;"
+            ><strong>{{ item.display }}</strong></span
+          >
+        </ng-container>
+        <ng-template #tagNormal>
+          <span class="font-8">{{ item.display }}</span>
+        </ng-template>
         <em
           class="mdi mdi-delete-forever-outline clear-tag"
           *ngIf="index === tagModels.length - 1"
@@ -57,6 +64,8 @@
       <calculator
         (onSelectNumber)="handleSelectNumber($event)"
         (onSelectOperator)="handleSelectOperator($event)"
+        (onSelectGroupOpen)="handleSelectGroupOpen($event)"
+        (onSelectGroupClose)="handleSelectGroupClose($event)"
       ></calculator>
     </div>
   </div>

@@ -10,9 +10,10 @@ import { PerfectScrollbarConfigInterface } from 'ngx-perfect-scrollbar';
 import { ToastrService } from 'ngx-toastr';
 import { TranslateService } from '@ngx-translate/core';
 import { MainService } from '@core/services/main/main.service';
-import { ESRReportForm, ObjectFieldModel } from '@app/shared/models/main.model';
+import { ESRReportForm } from '@app/shared/models/main.model';
 import { ViewAttachFileModalComponent } from '@reused/view-attach-file-modal/view-attach-file-modal.component';
 import { ConfirmModalComponent } from '@reused/confirm-modal/confirm-modal.component';
+import { saveAs } from 'file-saver';
 
 @Component({
   selector: 'app-report-form-management',
@@ -118,6 +119,20 @@ export class ReportFormManagementComponent implements OnInit {
       );
   }
 
+  exportExcel(code: string) {
+    this.isShowLoading = true;
+    this._mainService.ESRReportForm_ExportExcel(code).subscribe(
+      (rs) => {
+        this.isShowLoading = false;
+        saveAs(rs, `ReportForm_${code}`);
+      },
+      (error) => {
+        this.isShowLoading = false;
+        this._toastService.error(error.message);
+      }
+    );
+  }
+
   //#endregion
 
   //#region Event
@@ -147,6 +162,22 @@ export class ReportFormManagementComponent implements OnInit {
 
   handleViewAttachFile(data: ESRReportForm) {
     this.viewAttachFileModalComponent.open(data.excelTemplateURL);
+  }
+
+  handleExportReportForm(data) {
+    const code = data.code;
+    if (!code) return;
+
+    const excelTemplateURL = data.excelTemplateURL;
+    if (!excelTemplateURL) {
+      const messageError = this._translateService.instant(
+        'report_form_management-title-export_no_file'
+      );
+      this._toastService.warning(messageError);
+      return;
+    }
+
+    this.exportExcel(code);
   }
 
   handleGoToDesignReportForm(data: ESRReportForm) {

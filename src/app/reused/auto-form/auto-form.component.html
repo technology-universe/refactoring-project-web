@@ -1,7 +1,7 @@
 <div *ngFor="let item of data | keyvalue: orderBySeqNumber">
     <div *ngIf="!item?.value?.parentMeasureCmbUI?.isMeasureUnit && item.value.componentUi">
         <div [hidden]="!checkConstraintFieldByAnother(item.value.parentCode, item.value.parentCondition)">
-            <div *ngIf="isCreatePage || (!isCreatePage && (item.key != 'Code' || item.key != 'code'))" class="row popup-row">
+            <div *ngIf="isCreatePage || (!isCreatePage && (item.key != 'Code' || item.key != 'code'))" class="row popup-row align-items-center">
                 <div class="col-5 p-1 pt-1">
                     <span class="popup-content-title font-weight-bold">{{item.value.name}}</span><span *ngIf="item.value.required === 1 || item.value.required === 3" class="text-danger"> *</span>: 
                     <span *ngIf="item.value.componentUi ==='GeoPoint'" class="mdi mdi-map-marker-check text-info geo-point" (click)="onClick()" title="{{ 'global_locate-coord' | translate }}"></span>

@@ -18,7 +18,7 @@
                                 <p>{{'zoning-management-count' | translate}}</p>
                             </div>
                             <div class="col-xl-3">
-                                <p class="title intro pl-4">{{item.count}}</p>
+                                <p class="title intro pl-4">{{item.count | number : '1.0-10'}}</p>
                             </div>
                         </div>
                         <div *ngIf="item.countPlanning" class="row">
@@ -26,7 +26,7 @@
                                 <p>{{'zoning-management-count-planning' | translate}}</p>
                             </div>
                             <div class="col-xl-3">
-                                <p class="title intro pl-4">{{item.countPlanning}}</p>
+                                <p class="title intro pl-4">{{item.countPlanning | number : '1.0-10'}}</p>
                             </div>
                         </div>
                         <div *ngIf="item.countConstrusting" class="row">
@@ -34,7 +34,7 @@
                                 <p>{{'zoning-management-count-constructing' | translate}}</p>
                             </div>
                             <div class="col-xl-3">
-                                <p class="title intro pl-4">{{item.countConstrusting}}</p>
+                                <p class="title intro pl-4">{{item.countConstrusting | number : '1.0-10'}}</p>
                             </div>
                         </div>
                         <div *ngIf="item.countConstructed" class="row">
@@ -42,7 +42,7 @@
                                 <p>{{'zoning-management-count-constructed' | translate}}</p>
                             </div>
                             <div class="col-xl-3">
-                                <p class="title intro pl-4">{{item.countConstructed}}</p>
+                                <p class="title intro pl-4">{{item.countConstructed | number : '1.0-10'}}</p>
                             </div>
                         </div>
                         <div *ngIf="item.countWaitUse" class="row">
@@ -50,7 +50,7 @@
                                 <p>{{'zoning-management-count-waituse' | translate}}</p>
                             </div>
                             <div class="col-xl-3">
-                                <p class="title intro pl-4">{{item.countWaitUse}}</p>
+                                <p class="title intro pl-4">{{item.countWaitUse | number : '1.0-10'}}</p>
                             </div>
                         </div>
                         <div *ngIf="item.countUsing" class="row">
@@ -58,7 +58,7 @@
                                 <p>{{'zoning-management-count-using' | translate}}</p>
                             </div>
                             <div class="col-xl-3">
-                                <p class="title intro pl-4">{{item.countUsing}}</p>
+                                <p class="title intro pl-4">{{item.countUsing | number : '1.0-10'}}</p>
                             </div>
                         </div>
                         <div *ngIf="item.countDissoluting" class="row">
@@ -66,7 +66,7 @@
                                 <p>{{'zoning-management-count-dissoluting' | translate}}</p>
                             </div>
                             <div class="col-xl-3">
-                                <p class="title intro pl-4">{{item.countDissoluting}}</p>
+                                <p class="title intro pl-4">{{item.countDissoluting | number : '1.0-10'}}</p>
                             </div>
                         </div>
                         <div *ngIf="item.countDissoluted" class="row">
@@ -74,7 +74,7 @@
                                 <p>{{'zoning-management-count-dissoluted' | translate}}</p>
                             </div>
                             <div class="col-xl-3">
-                                <p class="title intro pl-4">{{item.countDissoluted}}</p>
+                                <p class="title intro pl-4">{{item.countDissoluted | number : '1.0-10'}}</p>
                             </div>
                         </div>
                         <div *ngIf="item.countUpgrading" class="row">
@@ -82,7 +82,7 @@
                                 <p>{{'zoning-management-count-upgrading' | translate}}</p>
                             </div>
                             <div class="col-xl-3">
-                                <p class="title intro pl-4">{{item.countUpgrading}}</p>
+                                <p class="title intro pl-4">{{item.countUpgrading | number : '1.0-10'}}</p>
                             </div>
                         </div>
                         <div *ngIf="item.countUpgraded" class="row">
@@ -90,7 +90,7 @@
                                 <p>{{'zoning-management-count-upgraded' | translate}}</p>
                             </div>
                             <div class="col-xl-3">
-                                <p class="title intro pl-4">{{item.countUpgraded}}</p>
+                                <p class="title intro pl-4">{{item.countUpgraded | number : '1.0-10'}}</p>
                             </div>
                         </div>
                         <div *ngIf="item.countUpgraded" class="row">
@@ -98,7 +98,7 @@
                                 <p>{{'zoning-management-count-upgraded' | translate}}</p>
                             </div>
                             <div class="col-xl-3">
-                                <p class="title intro pl-4">{{item.countUpgraded}}</p>
+                                <p class="title intro pl-4">{{item.countUpgraded | number : '1.0-10'}}</p>
                             </div>
                         </div>
                         <div *ngIf="item.countCanceled" class="row">
@@ -106,7 +106,7 @@
                                 <p>{{'zoning-management-count-canceled' | translate}}</p>
                             </div>
                             <div class="col-xl-3">
-                                <p class="title intro pl-4">{{item.countCanceled}}</p>
+                                <p class="title intro pl-4">{{item.countCanceled | number : '1.0-10'}}</p>
                             </div>
                         </div>
                         <div *ngIf="item.countExtending" class="row">
@@ -114,7 +114,7 @@
                                 <p>{{'zoning-management-count-extending' | translate}}</p>
                             </div>
                             <div class="col-xl-3">
-                                <p class="title intro pl-4">{{item.countExtending}}</p>
+                                <p class="title intro pl-4">{{item.countExtending | number : '1.0-10'}}</p>
                             </div>
                         </div>
                         <div *ngIf="item.countExtended" class="row">
@@ -122,7 +122,7 @@
                                 <p>{{'zoning-management-count-extended' | translate}}</p>
                             </div>
                             <div class="col-xl-3">
-                                <p class="title intro pl-4">{{item.countExtended}}</p>
+                                <p class="title intro pl-4">{{item.countExtended | number : '1.0-10'}}</p>
                             </div>
                         </div>
                         <div *ngIf="item.countRepairing" class="row">
@@ -130,7 +130,7 @@
                                 <p>{{'zoning-management-count-repairing' | translate}}</p>
                             </div>
                             <div class="col-xl-3">
-                                <p class="title intro pl-4">{{item.countRepairing}}</p>
+                                <p class="title intro pl-4">{{item.countRepairing | number : '1.0-10'}}</p>
                             </div>
                         </div>
                         <div *ngIf="item.countRepaired" class="row">
@@ -138,7 +138,7 @@
                                 <p>{{'zoning-management-count-repaired' | translate}}</p>
                             </div>
                             <div class="col-xl-3">
-                                <p class="title intro pl-4">{{item.countRepaired}}</p>
+                                <p class="title intro pl-4">{{item.countRepaired | number : '1.0-10'}}</p>
                             </div>
                         </div>
                     </div>

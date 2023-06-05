@@ -659,4 +659,20 @@ span.content {
   border-color: #eff2f7;
   background-color: #f8f9fa;
   z-index: 1;
+  white-space: nowrap;
+  text-align: center;
+
+  th, td {
+    text-align: center;
+    min-width: 200px;
+
+    &.index-col {
+      min-width: 40px;
+    }
+
+    p, span, div {
+      text-align: center;
+      min-width: 200px;
+    }
+  }
 }

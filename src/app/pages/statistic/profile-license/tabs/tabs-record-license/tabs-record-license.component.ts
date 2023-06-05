@@ -67,7 +67,7 @@ export class TabsRecordLicenseComponent implements OnInit {
   private _dataRecord = null;
 
   page: number = 1;
-  pageSize: number = 5;
+  pageSize: number = 10;
   collectionSize = 0;
   item: any;
   itemClicked: number = -1;

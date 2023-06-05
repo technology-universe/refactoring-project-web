@@ -1,11 +1,13 @@
 import { Injectable } from '@angular/core';
 import { environment } from '@env/environment';
-import { HttpClient } from '@angular/common/http';
+import { HttpClient, HttpHeaders } from '@angular/common/http';
 import { LayerConstant } from '@core/constant/api-main/Layer_Constant';
 import { Constant as MainConst } from '@core/constant/api-main/Constant';
 import { Constant as SystemConst } from '@core/constant/api-system/Constant';
 import { ESRReportForm, ESRReportFormVariable, GroupObjClassModel, ObjClassV2Model, ObjFieldV2Model, ObjTypeV2Model } from '@app/shared/models/main.model';
 import { ConstantReport } from '@app/core/constant/api-report/Constant';
+import { CacheConst } from '@app/core/constant/AnyConstant';
+import { CacheAll } from '@app/core/lib/cache';
 
 @Injectable({
   providedIn: 'root'
@@ -489,6 +491,17 @@ export class MainService {
     const url = this.mainApiUrl.concat(ConstantReport.ESR_REPORT_FORM_CRUD).concat('/' + id);
     
     return this.http.delete(url);
+  }
+
+  public ESRReportForm_ExportExcel(code: string) {
+    const token = CacheAll.getCookie(CacheConst.USER_TOKEN);
+    const headers = new HttpHeaders({
+        'Content-Type': 'application/json',
+        'Authorization': 'Bearer ' + token
+    });
+    const url = this.mainApiUrl.concat(ConstantReport.ESR_REPORT_FORM_EXPORT_EXCEL).replace('{code}', code);
+    
+    return this.http.get(url, { headers: headers, responseType: 'blob' });
   }
 
   //#endregion

@@ -28,11 +28,19 @@
                                     <span *ngIf="control.required === 1" style="color:red;">*</span></label>
                                 <div class="col-lg-7 col-md-6">
                                     <div class="input-group">
-                                        <input
-                                            *ngIf="control.componentUI !== 'Combobox(SingleChoice)' && control.componentUI !== 'Combobox(MultiChoice)'"
-                                            [type]="control.controlType" class="form-control form-control-lg"
-                                            [formControlName]="control.key" [id]="control.key"
-                                            [placeholder]="control.label">
+                                        <ng-container *ngIf="control.componentUI !== 'Combobox(SingleChoice)' && control.componentUI !== 'Combobox(MultiChoice)'">
+                                            <input
+                                                *ngIf="!['int', 'long', 'float', 'double'].includes(control.dataType)"
+                                                [type]="control.controlType" class="form-control form-control-lg"
+                                                [formControlName]="control.key" [id]="control.key"
+                                                [placeholder]="control.label">
+                                            <input
+                                                *ngIf="['int', 'long', 'float', 'double'].includes(control.dataType)"
+                                                [type]="control.controlType" class="form-control form-control-lg"
+                                                [formControlName]="control.key" [id]="control.key"
+                                                [placeholder]="control.label"
+                                                [mask]="'separator'">
+                                        </ng-container>
                                         <div *ngIf="control.parameters !== ''" class="input-group-append">
                                             <button class="btn btn-success ml-2" title="Danh sách tiêu chí"
                                                 (click)="openPlanningDetail(control.parameters)"
@@ -118,9 +126,19 @@
                                     class="col-form-label col-lg-5 col-md-5 font-weight-bold pt-2">{{control.label}}:
                                     <span *ngIf="control.required === 1" style="color:red;">*</span></label>
                                 <div class="col-lg-7 col-md-6">
-                                    <input [type]="control.controlType" class="form-control form-control-lg"
-                                        [formControlName]="control.key" [id]="control.key"
-                                        [placeholder]="control.label">
+                                    <ng-container *ngIf="control.componentUI !== 'Combobox(SingleChoice)' && control.componentUI !== 'Combobox(MultiChoice)'">
+                                        <input
+                                            *ngIf="!['int', 'long', 'float', 'double'].includes(control.dataType)"
+                                            [type]="control.controlType" class="form-control form-control-lg"
+                                            [formControlName]="control.key" [id]="control.key"
+                                            [placeholder]="control.label">
+                                        <input
+                                            *ngIf="['int', 'long', 'float', 'double'].includes(control.dataType)"
+                                            [type]="control.controlType" class="form-control form-control-lg"
+                                            [formControlName]="control.key" [id]="control.key"
+                                            [placeholder]="control.label"
+                                            [mask]="'separator'">
+                                    </ng-container>
                                     <div *ngIf="formGroupControl[control.key].invalid && (formGroupControl[control.key].dirty || formGroupControl[control.key].touched)"
                                         class="error-status">
                                         <div *ngIf="formGroupControl[control.key].errors.required">

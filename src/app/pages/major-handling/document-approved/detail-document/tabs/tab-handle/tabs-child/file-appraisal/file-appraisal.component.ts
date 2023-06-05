@@ -19,7 +19,7 @@ import { CriteriaChildComponent } from '../../../../modal/criteria-child/criteri
 export class FileAppraisalComponent implements OnInit {
 
   page: number = 1;
-  pageSize: number = 5;
+  pageSize: number = 10;
   totalDocs: number = 0;
   admstrProcedId: string;
   searchKey: string = "";

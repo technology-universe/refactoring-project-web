@@ -29,7 +29,7 @@ export class DocAssignComponent implements OnInit {
   objectData = [];
   newData: any[] = [];
   page: number;
-  pageSize: number = 5;
+  pageSize: number = 10;
   layerFields: any = [];
   searchKey: string = "";
   sort: string = "asc";

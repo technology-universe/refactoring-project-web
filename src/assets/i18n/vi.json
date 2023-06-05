@@ -66,7 +66,6 @@
     "global_learn-more": "Xem thêm",
     "global_status": "Trạng thái",
     "global_status-active": "Hoạt động",
-    "global_status-active": "Hoạt động",
     "global_status-inactive": "Không hoạt động",
     "global_status-delete": "Đã xóa",
     "global_submit-changes": "Lưu thay đổi",
@@ -964,7 +963,7 @@
     "report_form-submit_form": "Trình Sở",
 
     "doc-management-name": "Tên hồ sơ",
-    "doc-management-index": "Số thứ tự",
+    "doc-management-index": "STT",
     "doc-management-code": "Mã hồ sơ",
     "document-management-title": "Quản lý hồ sơ",
     "document-sending-success": "Gửi văn bản thành công",
@@ -1142,6 +1141,9 @@
     "extended-management-menu_agri_ind_facility-manage_product": "Sản phẩm của Cơ sở Công nghiệp nông thôn",
     "extended-management-menu_agri_ind_facility-manage_fund": "Kinh phí hỗ trợ của Cơ sở Công nghiệp nông thôn",
     "extended-management-menu_fairs_evt_domestic": "Hội chợ/sự kiện giao thương, xúc tiến thương mại trong nước",
+    "extended-management-menu_promotion_notification": "Thông báo khuyến mãi",
+    "extended-management-menu_promotion_report": "Báo cáo của đơn vị thực hiện chương trình khuyến mãi",
+    "extended-management-menu_sailor_manage": "Quản lý danh sách thuyền viên",
     "extended-management-menu_inspection": "Thanh tra - Kiểm tra",
     "extended-management-menu_enterprise_dpi": "Doanh nghiệp Sở KHĐT",
     "extended-management-info_inspection": "Thông tin thanh tra - kiểm tra",
@@ -1214,6 +1216,8 @@
     "extended-management-ent_dpi_filter-support_sector-placeholder": "--- Lựa chọn ngành nghề hỗ trợ ---",
     "extended-management-ent_dpi_filter-nationality-placeholder": "--- Lựa chọn Quốc gia ---",
     "extended-management-ent_dpi_filter-type-placeholder": "--- Lựa chọn loại doanh nghiệp ---",
+    "extended-management-promotion_notification-title-code-incorrect": "Mã thông báo khuyến mãi là bắt buộc!",
+    "extended-management-promotion_notification-title-tax_code-incorrect": "Mã số thuế là bắt buộc!",
 
     "inspection-team-title": "Đoàn thanh tra",
 
@@ -1309,7 +1313,6 @@
     "backup_data-quick_backup_title": "Chắc chắn sao lưu cơ sở dữ liệu?",
     "backup_data-quick_backup_subtitle": "Tiến hành sao lưu ngay cơ sở dữ liệu hiện tại.",
     "backup_data-quick_backup-success-async": "Đã thực hiện sao lưu, hệ thống sẽ tiến hành gửi email thông báo khi quá trình sao lưu hoàn tất.",
-    "backup_data-quick_backup-success": "Sao lưu thành công",
     "backup_data-quick_backup-failed": "Sao lưu thất bại",
 
     "criteria-object-field-extended_title": "Thuộc tính mở rộng",
@@ -3732,6 +3735,8 @@
     "report_form_management-title-sector-required": "Vui lòng chọn Lĩnh vực",
     "report_form_management-title-procedure-required": "Vui lòng chọn Thủ tục",
     "report_form_management-title-sample": "File",
+    "report_form_management-title-export_no_file": "File không tồn tại. Vui lòng cập nhật File cho biểu mẫu!",
+    "report_form_management-button-export_file": "Xuất file biểu mẫu",
     
     "report_form_management": "Biểu mẫu",
     "report_form_management-design": "Cấu hình trường công thức của Biểu mẫu",
