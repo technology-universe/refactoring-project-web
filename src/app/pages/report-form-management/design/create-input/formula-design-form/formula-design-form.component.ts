@@ -43,6 +43,20 @@ export class FormulaDesignFormComponent implements OnInit {
           mathFormulaArray.map(async (element, index): Promise<any> => {
             const readonly = index < mathFormulaArray.length - 1;
 
+            // Group
+            if (['(', ')'].includes(element)) {
+              const result: FormulaModel<string> = {
+                display: element,
+                value: element,
+                readonly: readonly,
+                type:
+                  element === '('
+                    ? MathFormulaType.GroupOpen
+                    : MathFormulaType.GroupClose,
+              };
+              return result;
+            }
+
             // Operator
             if (['+', '-', '*', '/'].includes(element)) {
               const result: FormulaModel<string> = {
@@ -188,7 +202,11 @@ export class FormulaDesignFormComponent implements OnInit {
         lastTag.value = selectedRow;
         this.onFormulaChange.emit(this.tagModels);
       }
-      if (lastTag.type !== MathFormulaType.Operator) return;
+      if (
+        lastTag.type !== MathFormulaType.Operator &&
+        lastTag.type !== MathFormulaType.GroupOpen
+      )
+        return;
     }
     if (selectedRow) {
       this.addTag(selectedRow.name, selectedRow, MathFormulaType.ObjClass);
@@ -203,6 +221,7 @@ export class FormulaDesignFormComponent implements OnInit {
   handleSelectNumber($event) {
     if (this.tagModels?.length > 0) {
       const lastTag = this.tagModels[this.tagModels.length - 1];
+      if (lastTag.type === MathFormulaType.GroupClose) return;
       if (lastTag.type === MathFormulaType.Number) {
         let stringValue = lastTag.value;
         if ($event === '-') {
@@ -216,9 +235,7 @@ export class FormulaDesignFormComponent implements OnInit {
         lastTag.value = stringValue;
         this.onFormulaChange.emit(this.tagModels);
         return;
-      } else if (lastTag.type === MathFormulaType.ObjClass) {
-        return;
-      }
+      } else if (lastTag.type === MathFormulaType.ObjClass) return;
     }
     this.addTag($event, $event, MathFormulaType.Number);
   }
@@ -227,6 +244,7 @@ export class FormulaDesignFormComponent implements OnInit {
     if (this.tagModels?.length === 0) return;
     if (this.tagModels?.length > 0) {
       const lastTag = this.tagModels[this.tagModels.length - 1];
+      if (lastTag.type === MathFormulaType.GroupOpen) return;
       if (lastTag.type === MathFormulaType.Operator) {
         lastTag.display = $event;
         lastTag.value = $event;
@@ -235,6 +253,72 @@ export class FormulaDesignFormComponent implements OnInit {
       }
     }
     this.addTag($event, $event, MathFormulaType.Operator);
+  }
+
+  handleSelectGroupOpen($event) {
+    if (this.tagModels?.length === 0) {
+      this.addTag($event, $event, MathFormulaType.GroupOpen);
+      return;
+    }
+    if (this.tagModels?.length > 0) {
+      // (, +(, ((
+      const lastTag = this.tagModels[this.tagModels.length - 1];
+      if (
+        lastTag.type === MathFormulaType.Operator ||
+        lastTag.type === MathFormulaType.GroupOpen
+      ) {
+        this.addTag($event, $event, MathFormulaType.GroupOpen);
+        return;
+      }
+    }
+  }
+
+  handleSelectGroupClose($event) {
+    if (this.tagModels?.length === 0) return;
+    if (this.tagModels?.length > 0) {
+      const tagGroupOpenModels = this.tagModels.filter(
+        (tagModel) => tagModel.type === MathFormulaType.GroupOpen
+      );
+      const tagGroupCloseModels = this.tagModels.filter(
+        (tagModel) => tagModel.type === MathFormulaType.GroupClose
+      );
+
+      if (tagGroupOpenModels?.length > tagGroupCloseModels?.length) {
+        const lastTag = this.tagModels[this.tagModels.length - 1];
+
+        if (
+          lastTag.type === MathFormulaType.Number ||
+          lastTag.type === MathFormulaType.ObjClass
+        ) {
+          // 1 ')', ObjClass ')'
+          this.addTag($event, $event, MathFormulaType.GroupClose);
+          return;
+        }
+
+        if (lastTag.type === MathFormulaType.GroupClose) {
+          // ) ')'
+          this.addTag($event, $event, MathFormulaType.GroupClose);
+          return;
+        }
+
+        if (tagGroupOpenModels?.length > 1) {
+          const previousLastTag = this.tagModels[this.tagModels.length - 2];
+
+          if (
+            lastTag.type === MathFormulaType.GroupOpen &&
+            previousLastTag.type !== MathFormulaType.GroupOpen &&
+            previousLastTag.type !== MathFormulaType.Operator
+          ) {
+            // ( 1 + 2 '(' => ( 1 + 2 ')'
+            lastTag.display = $event;
+            lastTag.value = $event;
+            lastTag.type = MathFormulaType.GroupClose;
+            this.onFormulaChange.emit(this.tagModels);
+            return;
+          }
+        }
+      }
+    }
   }
 
   handleSearch($event) {
@@ -302,6 +386,13 @@ export class FormulaDesignFormComponent implements OnInit {
       this.DATA_TYPE
     );
     this._objFieldConfigComponent.refreshSearchBox();
+  }
+
+  isTagGroup(item: FormulaModel<any>) {
+    return (
+      item.type === MathFormulaType.GroupOpen ||
+      item.type === MathFormulaType.GroupClose
+    );
   }
 
   //#endregion

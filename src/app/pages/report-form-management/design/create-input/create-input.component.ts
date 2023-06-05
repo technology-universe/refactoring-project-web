@@ -163,8 +163,24 @@ export class CreateInputComponent implements OnInit {
       const lastTagType = this.tagModels[this.tagModels.length - 1].type;
       if (
         firstTagType === MathFormulaType.Operator ||
-        lastTagType === MathFormulaType.Operator
+        lastTagType === MathFormulaType.Operator ||
+        lastTagType === MathFormulaType.GroupOpen
       ) {
+        const message = this._translateService.instant(
+          'report_form_management-title-math_formula-incorrect'
+        );
+        this._toastService.warning(message);
+        return;
+      }
+
+      const tagGroupOpenModels = this.tagModels.filter(
+        (tagModel) => tagModel.type === MathFormulaType.GroupOpen
+      );
+      const tagGroupCloseModels = this.tagModels.filter(
+        (tagModel) => tagModel.type === MathFormulaType.GroupClose
+      );
+
+      if (tagGroupOpenModels?.length !== tagGroupCloseModels?.length) {
         const message = this._translateService.instant(
           'report_form_management-title-math_formula-incorrect'
         );
@@ -195,13 +211,20 @@ export class CreateInputComponent implements OnInit {
 
         case MathFormulaType.Number:
         case MathFormulaType.Operator:
+        case MathFormulaType.GroupOpen:
+        case MathFormulaType.GroupClose:
           formula = tagModel.value;
           break;
       }
       return formula;
     });
 
-    const mathFormula = mathFormulaArray.filter(Boolean).join('|');
+    const mathFormula = mathFormulaArray
+      .filter((element) => {
+        const number = Number(element);
+        return (!isNaN(number) && element !== null) || element;
+      })
+      .join('|');
 
     this.mathFormula.setValue(mathFormula);
   }

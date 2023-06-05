@@ -9,8 +9,10 @@ import { ObjClassEvent } from '@app/shared/models/layerlist.model';
 export class CalculatorComponent implements OnInit {
   //#region Input, Output
 
-  @Output() onSelectNumber = new EventEmitter<ObjClassEvent>();
-  @Output() onSelectOperator = new EventEmitter<ObjClassEvent>();
+  @Output() onSelectNumber = new EventEmitter<string>();
+  @Output() onSelectOperator = new EventEmitter<string>();
+  @Output() onSelectGroupOpen = new EventEmitter<string>();
+  @Output() onSelectGroupClose = new EventEmitter<string>();
 
   //#endregion
 
@@ -46,6 +48,14 @@ export class CalculatorComponent implements OnInit {
 
   oper(action) {
     this.onSelectOperator.emit(action);
+  }
+
+  groupOpen() {
+    this.onSelectGroupOpen.emit('(');
+  }
+
+  groupClose() {
+    this.onSelectGroupClose.emit(')');
   }
 
   //#endregion
