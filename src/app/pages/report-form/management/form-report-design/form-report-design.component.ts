@@ -192,7 +192,7 @@ export class FormReportDesignComponent implements OnInit {
   submit() {
     const listField = [];
 
-    this.currentObjFields = this.currentObjFields.sort((a, b) => a.seqNum - b.seqNum);
+    this.currentObjFields.sort((a, b) => a.seqNum - b.seqNum);
     for (let index = 0; index < this.currentObjFields.length; index++) {
       this.currentObjFields[index].seqNum = index;
       this.currentObjFields[index].seqNumber = index.toString();
@@ -312,7 +312,7 @@ export class FormReportDesignComponent implements OnInit {
     const currentField = this.currentObjFields[index];
     currentField.seqNum = newOrdinal;
 
-    this.currentObjFields = this.currentObjFields.sort((a, b) => a.seqNum - b.seqNum);
+    this.currentObjFields.sort((a, b) => a.seqNum - b.seqNum);
     let delta = 1;
     for (let index = 0; index < this.currentObjFields.length; index++) {
       const element = this.currentObjFields[index];
@@ -527,7 +527,7 @@ export class FormReportDesignComponent implements OnInit {
   }
 
   orderField(field) {
-    this.currentObjFields = this.currentObjFields.sort((a, b) => a.seqNum - b.seqNum);
+    this.currentObjFields.sort((a, b) => a.seqNum - b.seqNum);
     let delta = 1;
     for (let index = 0; index < this.currentObjFields.length; index++) {
       if (this.currentObjFields[index].code === field.code) {

@@ -1,10 +1,13 @@
 import { Injectable } from '@angular/core';
 import { environment } from '@env/environment';
-import { HttpClient } from '@angular/common/http';
+import { HttpClient, HttpHeaders } from '@angular/common/http';
 import { LayerConstant } from '@core/constant/api-main/Layer_Constant';
 import { Constant as MainConst } from '@core/constant/api-main/Constant';
 import { Constant as SystemConst } from '@core/constant/api-system/Constant';
-import { GroupObjClassModel, ObjClassV2Model, ObjFieldV2Model, ObjTypeV2Model } from '@app/shared/models/main.model';
+import { ESRReportForm, ESRReportFormVariable, GroupObjClassModel, ObjClassV2Model, ObjFieldV2Model, ObjTypeV2Model } from '@app/shared/models/main.model';
+import { ConstantReport } from '@app/core/constant/api-report/Constant';
+import { CacheConst } from '@app/core/constant/AnyConstant';
+import { CacheAll } from '@app/core/lib/cache';
 
 @Injectable({
   providedIn: 'root'
@@ -446,4 +449,111 @@ export class MainService {
     const url = this.catApiUrl.concat(LayerConstant.OBJ_TYPE_V2_CRUD).concat(`/${id}`);
     return this.http.delete(url);
   }
+
+  //#region ESRReportForm
+
+  public ESRReportForm_GetListPaging(sortBy = 'name', sortOrder = 'asc', pageIndex = 1, pageSize = 10, searchKey = '') {
+    const url = this.mainApiUrl.concat(ConstantReport.ESR_REPORT_FORM_GET_LIST_PAGING)
+    .replace('{sortBy}', sortBy)
+    .replace('{sortOrder}', sortOrder)
+    .replace('{pageIndex}', pageIndex.toString())
+    .replace('{pageSize}', pageSize.toString())
+    .replace('{searchKey}', searchKey);
+    
+    return this.http.get(url);
+  }
+
+  public ESRReportForm_GetList() {
+    const url = this.mainApiUrl.concat(ConstantReport.ESR_REPORT_FORM_CRUD);
+    
+    return this.http.get(url);
+  }
+
+  public ESRReportForm_GetById(id: string) {
+    const url = this.mainApiUrl.concat(ConstantReport.ESR_REPORT_FORM_CRUD).concat('/' + id);
+    
+    return this.http.get(url);
+  }
+
+  public ESRReportForm_Create(data: ESRReportForm) {
+    const url = this.mainApiUrl.concat(ConstantReport.ESR_REPORT_FORM_CRUD);
+    
+    return this.http.post(url, data);
+  }
+
+  public ESRReportForm_Update(id: string, data: ESRReportForm) {
+    const url = this.mainApiUrl.concat(ConstantReport.ESR_REPORT_FORM_CRUD).concat('/' + id);
+    
+    return this.http.put(url, data);
+  }
+
+  public ESRReportForm_Delete(id: string) {
+    const url = this.mainApiUrl.concat(ConstantReport.ESR_REPORT_FORM_CRUD).concat('/' + id);
+    
+    return this.http.delete(url);
+  }
+
+  public ESRReportForm_ExportExcel(code: string) {
+    const token = CacheAll.getCookie(CacheConst.USER_TOKEN);
+    const headers = new HttpHeaders({
+        'Content-Type': 'application/json',
+        'Authorization': 'Bearer ' + token
+    });
+    const url = this.mainApiUrl.concat(ConstantReport.ESR_REPORT_FORM_EXPORT_EXCEL).replace('{code}', code);
+    
+    return this.http.get(url, { headers: headers, responseType: 'blob' });
+  }
+
+  //#endregion
+
+  //#region ESRReportFormFormula
+
+  public ESRReportFormFormula_GetListPaging(sortBy = 'name', sortOrder = 'asc', pageIndex = 1, pageSize = 10, searchKey = '') {
+    const url = this.mainApiUrl.concat(ConstantReport.ESR_REPORT_FORM_VARIABLE_GET_LIST_PAGING)
+    .replace('{sortBy}', sortBy)
+    .replace('{sortOrder}', sortOrder)
+    .replace('{pageIndex}', pageIndex.toString())
+    .replace('{pageSize}', pageSize.toString())
+    .replace('{searchKey}', searchKey);
+    
+    return this.http.get(url);
+  }
+
+  public ESRReportFormVariable_GetList() {
+    const url = this.mainApiUrl.concat(ConstantReport.ESR_REPORT_FORM_VARIABLE_CRUD);
+    
+    return this.http.get(url);
+  }
+
+  public ESRReportFormVariable_GetListByFormCode(code: string) {
+    const url = this.mainApiUrl.concat(ConstantReport.ESR_REPORT_FORM_VARIABLE_CRUD).concat('?code=' + code);
+    
+    return this.http.get(url);
+  }
+
+  public ESRReportFormVariable_GetById(id: string) {
+    const url = this.mainApiUrl.concat(ConstantReport.ESR_REPORT_FORM_VARIABLE_CRUD).concat('/' + id);
+    
+    return this.http.get(url);
+  }
+
+  public ESRReportFormVariable_Create(data: ESRReportFormVariable) {
+    const url = this.mainApiUrl.concat(ConstantReport.ESR_REPORT_FORM_VARIABLE_CRUD);
+    
+    return this.http.post(url, data);
+  }
+
+  public ESRReportFormVariable_Update(id: string, data: ESRReportFormVariable) {
+    const url = this.mainApiUrl.concat(ConstantReport.ESR_REPORT_FORM_VARIABLE_CRUD).concat('/' + id);
+    
+    return this.http.put(url, data);
+  }
+
+  public ESRReportFormVariable_Delete(id: string) {
+    const url = this.mainApiUrl.concat(ConstantReport.ESR_REPORT_FORM_VARIABLE_CRUD).concat('/' + id);
+    
+    return this.http.delete(url);
+  }
+
+  //#endregion
 }

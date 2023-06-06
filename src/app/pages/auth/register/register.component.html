@@ -7,7 +7,7 @@
         </div>
         <h4 class="header-register">{{'auth_register-title' | translate}}</h4>
         <h6 class="font-weight-light bottom-line">
-          <i>{{'auth_register-desc' | translate}}</i>
+          <em>{{'auth_register-desc' | translate}}</em>
         </h6>
         <form class="pt-3" [formGroup]='registerFormGroup'>
           <div class="row form-group mb-0">
@@ -39,8 +39,8 @@
               </div>
               <div class="col-lg-1 col-md-2">
                   <button class="btn" (click)="togglePassword()">
-                      <i *ngIf="!isShowPassword" class="mdi mdi-eye-off text-danger"></i>
-                      <i *ngIf="isShowPassword" class="mdi mdi-eye text-success"></i>
+                      <em *ngIf="!isShowPassword" class="mdi mdi-eye-off text-danger"></em>
+                      <em *ngIf="isShowPassword" class="mdi mdi-eye text-success"></em>
                   </button>
               </div>
           </div>  

@@ -1,0 +1,113 @@
+
+<div class="content-wrapper">
+    <div class="page-header">
+        <h3 class="page-title text-uppercase">
+            <span class="page-title-icon bg-primary text-white mr-2"><i class="mdi mdi-chart-gantt mdi-18px"></i></span>
+            {{'sidebar-menu-form_report_data_confirm' | translate}}
+        </h3>
+        <nav class="breadcrumb-nav" aria-label="breadcrumb">
+            <ol class="breadcrumb">
+                <li class="breadcrumb-item"><a href="javascript:;" class="cursor-disabled">{{"sidebar-menu-enterprise_report" | translate}}</a></li>
+                <li class="breadcrumb-item active">{{'sidebar-menu-form_report_data_confirm' | translate}}</li>
+            </ol>
+        </nav>
+    </div>
+    <div class="card full-height">
+        <div class="card-body">
+            <div class="btn-group location d-flex justify-content-end" role="group">
+                <div class="col-8 my-auto">
+                    <div class="row">
+                        <div class="col-md-6 col-xs-12 pl-2">
+                            <div class="row">
+                                <div class="col-3 my-auto">
+                                    <label class="title-label">{{'global_objclass' | translate}}</label>
+                                </div>
+                                <div class="col-9">
+                                    <selectbox-w-search #selectboxObjclass [searchId]="'searchSelectboxObjclassId'"
+                                        [title]="'global_selectbox-objclass'" [data]="listLayers" (onSelect)="onSelectLayer($event)">
+                                    </selectbox-w-search>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-4 my-auto">
+                    <div class="">
+                        <form class="app-search mr-2">
+                            <span *ngIf="isShowLoading" class="spinner-border spinner-border-sm text-primary mt-2"></span>
+                            <div class="ml-2">
+                                <searchbox [value]="searchKey" (onSearch)="search($event)">
+                                </searchbox>
+                            </div>
+                        </form>
+                    </div>
+                </div>       
+            </div>
+            <div class="card">
+                <div class="row mt-1">     
+                    <div class="col-12 text-right">
+                        <span class="badge---badge-success"><b class="font-8">{{'global_amount' | translate }} : {{totalReport}}</b></span>
+                    </div>
+                    <div class="col-12">
+                        <div class="table-responsive">
+                            <perfect-scrollbar class="scrollView" [config]="scrollbarConfig" style="height: calc(100vh - 19.5em);" *ngIf="extraFilter.length > 0">
+                                <table class="table table-hover" id="exportTable" #exportTable>
+                                    <thead class="table-light header-table-fix">
+                                        <tr>
+                                            <th class="row-w-60" >
+                                                #
+                                            </th>
+                                            <th>
+                                                {{'enterprise-report-management-type' | translate}}
+                                            </th>
+                                            <th class="text-center">
+                                                {{'enterprise-report-form-amount'| translate}}
+                                            </th>
+                                            <th class="text-center">
+                                                {{'enterprise-simple-report-management-action' | translate}}
+                                            </th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr *ngFor="let item of extraFilter | slice: (page-1) * pageSize : page * pageSize">    
+                                            <td style="font-size: 200%;">
+                                                <span class="text-{{item.btnColor}} {{item.iconCode}}"></span>
+                                            </td>   
+                                            <td class="pl-2">
+                                               {{item.name}}
+                                            </td>  
+                                            <td class="text-center">
+                                                <span *ngIf="item.amount !== 0" class="text-danger">{{item.amount}}</span>
+                                                <span *ngIf="item.amount === 0" class="text-success">{{item.amount}}</span>
+                                            </td>  
+                                            <td class="text-center" style="max-width: 100px;" height="30">
+                                                <button class="btn btn-action"
+                                                    (click)="openDetail(item)"
+                                                    title="{{'enterprise-report-form-list' | translate}}"><span class="fa fa-list-ol text-success"
+                                                        aria-hidden="true"></span>
+                                                </button>
+                                               
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </perfect-scrollbar>
+                            <div class="mt-2" *ngIf="extraFilter.length == 0">
+                                <i class="not-found-content">{{'global_not-found' | translate}}</i>
+                            </div>
+                        </div>
+            
+                    </div>
+                </div>
+            </div>
+            <div class="card-footer border-top text-center">
+                <div *ngIf="extraFilter.length">
+                    <ngb-pagination [(page)]="page"  [pageSize]="pageSize"
+                        [collectionSize]="totalReport" [boundaryLinks]="true" [maxSize]="5" [rotate]="true" [ellipses]="false"
+                        aria-label="Default pagination" class="pt-3 pagination-rounded d-flex justify-content-end">
+                    </ngb-pagination>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

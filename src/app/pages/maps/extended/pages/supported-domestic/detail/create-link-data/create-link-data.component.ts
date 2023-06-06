@@ -59,9 +59,9 @@ export class CreateLinkDataComponent implements OnInit {
   clickLink(){
     let form = this.actionFormGroup.value;
     let actionData = {
-      year: parseFloat(form.year),
-      exportTurnover: parseFloat(form.exportTurnover),
-      outputYear: parseFloat(form.outputYear),
+      year: form.year,
+      exportTurnover: form.exportTurnover,
+      outputYear: form.outputYear,
       code: this.extendedData.code,
       status: 1
     };    

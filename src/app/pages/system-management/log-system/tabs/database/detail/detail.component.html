@@ -1,7 +1,7 @@
 <div class="content-wrapper">
     <div class="page-header">
         <h3 class="page-title text-uppercase">
-             <button class="btn btn-exit" title="{{'global_back' | translate}}" (click)="back()"><i class="mdi mdi-keyboard-backspace"></i></button>
+             <button class="btn btn-exit" title="{{'global_back' | translate}}" (click)="back()"><em class="mdi mdi-keyboard-backspace"></em></button>
         </h3>
         <nav class="breadcrumb-nav" aria-label="breadcrumb">
           <ol class="breadcrumb">
@@ -24,21 +24,21 @@
                                     <p class="col-form-p col-lg-3 col-md-4 col-4 font-weight-bold">{{'log_system-user' | translate}}:</p>
                                     <div class="col-lg-9 col-md-8 col-8">
                                         <span *ngIf="logDetail.user && (logDetail.user.firstName || logDetail.user.lastName)" class="font-weight-bold">{{logDetail.user.lastName}} {{logDetail.user.firstName}}</span>
-                                        <span *ngIf="!logDetail.user"><i>{{'global_no-infor' | translate}}</i></span>
+                                        <span *ngIf="!logDetail.user"><em>{{'global_no-infor' | translate}}</em></span>
                                     </div>
                                 </div> 
                                 <div class="row mb-1">
                                     <p class="col-form-p col-lg-3 col-md-4 col-4 font-weight-bold">{{'user-mail' | translate}}:</p>
                                     <div class="col-lg-9 col-md-8 col-8">
                                         <span *ngIf="logDetail.user && logDetail.user.email">{{logDetail.user.email}}</span>
-                                        <span *ngIf="!logDetail.user" class="not-found-content"><i>{{'global_no-infor' | translate}}</i></span>
+                                        <span *ngIf="!logDetail.user" class="not-found-content"><em>{{'global_no-infor' | translate}}</em></span>
                                     </div>
                                 </div> 
                                 <div class="row mb-1">
                                     <p class="col-form-p col-lg-3 col-md-4 col-4 font-weight-bold">{{'user-username' | translate}}:</p>
                                     <div class="col-lg-9 col-md-8 col-8">
                                         <span *ngIf="logDetail.user && logDetail.user.username">{{logDetail.user.username}}</span>
-                                        <span *ngIf="!logDetail.user" class="not-found-content"><i>{{'global_no-infor' | translate}}</i></span>
+                                        <span *ngIf="!logDetail.user" class="not-found-content"><em>{{'global_no-infor' | translate}}</em></span>
                                     </div>
                                 </div> 
                                 <div class="row mb-1">
@@ -49,21 +49,21 @@
                                                     {{logDetail.action.name}}
                                         </label>
                                         <label  *ngIf="logDetail.action && !actionMethod.includes(logDetail.action.code)" class="badge badge-pill badge-bg-info">{{logDetail.action.name}}</label>
-                                        <span *ngIf="!logDetail.action" class="not-found-content"><i>{{'global_no-infor' | translate}}</i></span>
+                                        <span *ngIf="!logDetail.action" class="not-found-content"><em>{{'global_no-infor' | translate}}</em></span>
                                     </div>
                                 </div> 
                                 <div class="row mb-1">
                                     <p class="col-form-p col-lg-3 col-md-4 col-4 font-weight-bold">{{'log_system-layer' | translate}}:</p>
                                     <div class="col-lg-9 col-md-8 col-8">
                                         <span *ngIf="logDetail.objClass && logDetail.objClass.name">{{logDetail.objClass.name}}</span>
-                                        <span *ngIf="!logDetail.objClass" class="not-found-content"><i>{{'global_no-infor' | translate}}</i></span>
+                                        <span *ngIf="!logDetail.objClass" class="not-found-content"><em>{{'global_no-infor' | translate}}</em></span>
                                     </div>
                                 </div>
                                 <div class="row mb-1">
                                     <p class="col-form-p col-lg-3 col-md-4 col-4 font-weight-bold">{{'log_system-last_update' | translate}}:</p>
                                     <div class="col-lg-9 col-md-8 col-8">
                                         <span *ngIf="logDetail.timestamp">{{formatDateTime(logDetail.timestamp)}}</span>
-                                        <span *ngIf="!logDetail.timestamp" class="not-found-content"><i>{{'global_no-infor' | translate}}</i></span>
+                                        <span *ngIf="!logDetail.timestamp" class="not-found-content"><em>{{'global_no-infor' | translate}}</em></span>
                                     </div>
                                 </div>
                             </div>
@@ -74,8 +74,8 @@
                             <label class="group-label">{{'log_system-detail_action' | translate}}</label>
                             <div class="group-content pl-3" *ngIf="(currentAction == 'UPDATE' || currentAction == 'DELETE') && logDetail.dataBefore">
                                 <div class="row mb-1">
-                                    <p class="col-12 mb-0 font-weight-bold" *ngIf="currentAction == 'UPDATE'"><i>{{'log_system-detail_action_update-before' | translate}}:</i></p>
-                                    <p class="col-12 mb-0 font-weight-bold" *ngIf="currentAction == 'DELETE'"><i>{{'log_system-detail_action_delete' | translate}}:</i></p>
+                                    <p class="col-12 mb-0 font-weight-bold" *ngIf="currentAction == 'UPDATE'"><em>{{'log_system-detail_action_update-before' | translate}}:</em></p>
+                                    <p class="col-12 mb-0 font-weight-bold" *ngIf="currentAction == 'DELETE'"><em>{{'log_system-detail_action_delete' | translate}}:</em></p>
                                     <span style="border-bottom: 1px #068ec4 solid; width: 100%"></span>
                                     <div class="col-12 pl-3">                           
                                         <div class="row" *ngFor="let item of showingBeforeData | keyvalue">
@@ -106,8 +106,8 @@
                             </div>
                             <div class="group-content pl-3" *ngIf="(currentAction == 'UPDATE' || currentAction == 'CREATE') && logDetail.dataAfter">
                                 <div class="row mb-1">
-                                    <p class="col-12 mb-0 font-weight-bold" *ngIf="currentAction == 'UPDATE'"><i>{{'log_system-detail_action_update-after' | translate}}:</i></p>
-                                    <p class="col-12 mb-0 font-weight-bold" *ngIf="currentAction == 'CREATE'"><i>{{'log_system-detail_action_create' | translate}}:</i></p>
+                                    <p class="col-12 mb-0 font-weight-bold" *ngIf="currentAction == 'UPDATE'"><em>{{'log_system-detail_action_update-after' | translate}}:</em></p>
+                                    <p class="col-12 mb-0 font-weight-bold" *ngIf="currentAction == 'CREATE'"><em>{{'log_system-detail_action_create' | translate}}:</em></p>
                                     <span style="border-bottom: 1px #068ec4 solid; width: 100%"></span>
                                     <div class="col-12 pl-3">                           
                                         <div class="row group-content" *ngFor="let item of showingAfterData | keyvalue">

@@ -1,7 +1,7 @@
 <div class="content-wrapper">
     <div class="page-header">
         <h3 class="page-title text-uppercase">
-            <span class="page-title-icon bg-primary text-white mr-2"><i class="mdi mdi-gauge mdi-18px"></i></span>
+            <span class="page-title-icon bg-primary text-white mr-2"><em class="mdi mdi-gauge mdi-18px"></em></span>
             {{'sidebar-menu-indicators' | translate}}
         </h3>
         <nav class="breadcrumb-nav" aria-label="breadcrumb">
@@ -46,15 +46,15 @@
                             <div class="row">
                                 <label class="align-self-center col-form-p col-lg-2 col-md-3 font-weight-bold pt-2"></label>
 
-                                <button class="btn btn-primary" (click)="viewReport()"><i class="mdi mdi-table"></i> Xem báo cáo</button>
-                                <button class="btn btn-primary" (click)="exportExcel()"><i class="mdi mdi-file-excel"></i> {{"indicator-report-export" | translate}}</button>
-                                <button class="btn btn-primary" (click)="exportExcelFull()"><i class="mdi mdi-file-excel"></i> {{"indicator-report-exportFull" | translate}}</button>
+                                <button class="btn btn-primary" (click)="viewReport()"><em class="mdi mdi-table"></em> Xem báo cáo</button>
+                                <button class="btn btn-primary" (click)="exportExcel()"><em class="mdi mdi-file-excel"></em> {{"indicator-report-export" | translate}}</button>
+                                <button class="btn btn-primary" (click)="exportExcelFull()"><em class="mdi mdi-file-excel"></em> {{"indicator-report-exportFull" | translate}}</button>
                             </div>
                         </div>
 
                         <br />
 
-                        <p-treeTable [scrollable]="true" [scrollHeight]="'calc(100vh - 370px)'" [value]="treeNodes" [lazy]="true" [loading]="loading" [resizableColumns]="true" [autoLayout]="true" columnResizeMode="expand" styleClass="p-treetable-sm">
+                        <p-treeTable [scrollable]="true" [scrollHeight]="'calc(100vh - 370px)'" [value]="treeNodes" [lazy]="true" [loading]="loading" [resizableColumns]="true" [autoLayout]="true" columnResizeMode="expand" styleClass="p-treetable-sm" class="p-treetable">
                             <ng-template pTemplate="header">
                                 <tr>
                                     <th style="text-align: center; border-bottom: 1px solid #e9ecef !important;">{{'indicator-target-name' | translate}}</th>
@@ -71,8 +71,8 @@
                                 <tr [ttRow]="rowNode" [ttSelectableRow]="rowNode">
                                     <td>
                                         <p-treeTableToggler [rowNode]="rowNode"></p-treeTableToggler>
-                                        <img *ngIf="rowData.iconId" class="targetIcon" src="{{apiUrl + folder + rowData.iconId}}">
-                                        <img *ngIf="!rowData.iconId" class="targetIcon" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==">
+                                        <img *ngIf="rowData.iconId" class="targetIcon" src="{{apiUrl + folder + rowData.iconId}}" alt="{{rowData.name}}">
+                                        <img *ngIf="!rowData.iconId" class="targetIcon" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" alt="{{rowData.name}}">
                                         {{rowData.name}}
                                     </td>
                                     <!-- <td class="MainTable_RowData">{{rowData.amount}}</td> -->

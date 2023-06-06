@@ -52,15 +52,15 @@ export class ObjTypesListComponent implements OnInit {
 
   subscribeOnChangeCriteria(data: CriteriaModel){
     this.selectedCriteria = data;
-    //if (this.selectedCriteria) this.loadData(this.selectedCriteria, this.searchKey, this.sort, this.sortBy)
-    if (data.apiURL.indexOf("ObjType/byObjClass") == -1)
-    {
-      this.loadData(this.selectedCriteria, this.searchKey, this.sort, this.sortBy);
-      this.selectedCriteria = null;
-    }
-    else{
-      this.loadData(this.selectedCriteria, this.searchKey, this.sort, this.sortBy)
-    }
+    if (this.selectedCriteria) this.loadData(this.selectedCriteria, this.searchKey, this.sort, this.sortBy)
+    // if (data.apiURL.indexOf("ObjType/byObjClass") == -1)
+    // {
+    //   this.loadData(this.selectedCriteria, this.searchKey, this.sort, this.sortBy);
+    //   this.selectedCriteria = null;
+    // }
+    // else{
+    //   this.loadData(this.selectedCriteria, this.searchKey, this.sort, this.sortBy)
+    // }
   }
 
   loadData(data: CriteriaModel, searchKey: string, sort: string, sortBy: string){
@@ -129,4 +129,7 @@ export class ObjTypesListComponent implements OnInit {
     this.loadData(this.selectedCriteria, this.searchKey, this.sort, this.sortBy);
   }
 
+  isAllowCRUD() {
+    return this.selectedCriteria?.apiURL?.startsWith("{CatApiURL}/ObjType/byObjClass/");
+  }
 }

@@ -48,7 +48,7 @@
                     </tr>
                 </thead>
                 <div class="mt-2" *ngIf="dataTable.length == 0">
-                    <i class="not-found-content">{{'global_not-found' | translate}}</i>
+                    <em class="not-found-content">{{'global_not-found' | translate}}</em>
                 </div>
                 <tbody *ngIf="dataTable.length > 0 && objectData.length > 0">
                     <tr *ngFor="let row of dataTable">
@@ -83,13 +83,13 @@
     <div ngbDropdown>
         <div class="col-lg-3 col-md-3 col-sm-3 p-0">
             <button class="btn btn-primary fontDrop" type="button" id="dropdownMenuOutlineButton6" ngbDropdownToggle>
-                <i class="mdi mdi-export-variant mr-2 colorDown"></i>
+                <em class="mdi mdi-export-variant mr-2 colorDown"></em>
 
                 {{"statistic-export" | translate}}
             </button>
             <div ngbDropdownMenu aria-labelledby="dropdownMenuOutlineButton2">
                 <a class="dropdown-item fontDrop" (click)="saveExcel()">
-                    <i class="mdi mdi-file-excel mr-2 colorExcel"></i>
+                    <em class="mdi mdi-file-excel mr-2 colorExcel"></em>
                     {{"statistic-export-excel" | translate}}</a>
 
             </div>
@@ -98,7 +98,7 @@
     <div class="col-lg-6 col-md-6 col-sm-6 p-0 mr-2">
         <div class="search">
             <!-- <div class="">
-                <div class=""><i class="mdi mdi-magnify"></i></div>
+                <div class=""><em class="mdi mdi-magnify"></em></div>
             </div> -->
             <!-- <input class="searchInput" type="text" name="search" [(ngModel)]="searchKey" autocomplete="off"
                 placeholder="Tìm kiếm..." (ngModelChange)="onModelChangeForm($event)"> -->

@@ -24,6 +24,7 @@
     <layer-list
       (onChecked)="handleToggleLayer($event)"
       (onClose)="handleCloseLayerlist()"
+      (onZoomToLayer)="handleZoomToLayer($event)"
     ></layer-list>
     <search-widget
       [inputCurrentRole]="currentRole"
@@ -61,14 +62,14 @@
         (click)="handleOpenLayerlist()"
         title="{{ 'map-layer_list' | translate }}"
       >
-        <i class="mdi mdi-layers mdi-18px"></i>
+        <em class="mdi mdi-layers mdi-18px"></em>
       </button>
       <button
         class="btn btn-action"
         (click)="handleOpenSearchWidget()"
         title="{{ 'map-search_widget' | translate }}"
       >
-        <i class="mdi mdi-magnify mdi-18px"></i>
+        <em class="mdi mdi-magnify mdi-18px"></em>
       </button>
       <button
         *ngIf="currentRole != 'LGSP'"
@@ -76,7 +77,7 @@
         (click)="handleOpenEditorWidget()"
         title="{{ 'map-editor_widget' | translate }}"
       >
-        <i class="mdi mdi-pencil mdi-18px"></i>
+        <em class="mdi mdi-pencil mdi-18px"></em>
       </button>
       <!-- <button class="btn btn-image" title="{{'map-toogle_to_street' | translate}}" *ngIf="_nextBasemap === 'imagery'" (click)="toogleBasemap('streets')">
                 <img src="assets/icon-layer/basemap/map_streets.png" class="img-btn-light" alt="" width="44" height="44">

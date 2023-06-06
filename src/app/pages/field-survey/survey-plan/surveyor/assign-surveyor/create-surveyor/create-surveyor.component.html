@@ -36,7 +36,7 @@
                                 <td>
                                     <label for="{{user.id}}">
                                         <p class="title mb-0">{{user.lastName}} {{user.firstName}}</p>
-                                        <p class="subtitle mb-0"><i class="mdi mdi-email-outline text-warning"></i> {{user.email}}</p>
+                                        <p class="subtitle mb-0"><em class="mdi mdi-email-outline text-warning"></em> {{user.email}}</p>
                                     </label>
                                 </td>
                                 <td *ngIf="user.role.code === 'ADMIN'"><label class="badge badge-pill badge-bg-warning">{{user.role.code}}</label></td>
@@ -47,7 +47,7 @@
                         </tbody> 
                     </table>
                     <div class="mt-2" *ngIf="showingUsers.length == 0">
-                        <i class="not-found-content">{{'global_not-found' | translate}}</i>
+                        <em class="not-found-content">{{'global_not-found' | translate}}</em>
                     </div>
                    
                 </div>

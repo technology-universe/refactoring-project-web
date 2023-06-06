@@ -2,7 +2,7 @@ import { Component, OnInit } from '@angular/core';
 import { NavigationEnd, Router, ActivatedRoute } from '@angular/router';
 import { ApiReturnModel } from '@shared/models/global.model';
 import { ToastrService } from 'ngx-toastr';
-import { FormControl, FormGroup } from '@angular/forms';
+import { FormControl, FormGroup, Validators } from '@angular/forms';
 import { TranslateService } from '@ngx-translate/core';
 import { AuthService } from '@app/core/services/auth/auth.service';
 import { Basic } from '@app/core/lib/basic';
@@ -44,10 +44,10 @@ export class CreateComponent implements OnInit {
     ngOnInit(): void {
         this.actionFormGroup = new FormGroup({
             id: new FormControl(''),
-            name: new FormControl(''),
-            nameEn: new FormControl(''),
+            name: new FormControl('', [Validators.required]),
+            nameEn: new FormControl('', [Validators.required]),
             hs: new FormControl(''),
-            cas: new FormControl(''),
+            cas: new FormControl('', [Validators.required]),
             chemicalFormula: new FormControl(''),
             type: new FormControl(''),
         });

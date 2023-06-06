@@ -1,0 +1,76 @@
+.display {
+  border: 1px solid lightgray;
+  width: 100px;
+  height: 20px;
+  text-align: right;
+  margin-bottom: 15px;
+}
+
+.num-buttons {
+  display: grid;
+  /* height: 300px; */
+  width: 100%;
+  justify-items: center;
+  grid-template-columns: 33% 33% 33%;
+  grid-template-rows: 42px 42px 42px 42px;
+  grid-template-areas:
+    '. . .'
+    '. . .'
+    '. . .'
+    '. center .';
+}
+
+.num-buttons,
+.operator-buttons,
+.group-buttons {
+  background-color: #f3f3f9;
+  align-items: center;
+
+  .button {
+    width: 100%;
+    height: 100%;
+    text-align: center;
+    display: table;
+    cursor: pointer;
+    transition: 0.4s;
+
+    em {
+      display: table-cell;
+      vertical-align: middle;
+    }
+
+    &:hover {
+      background-color: #51b0f8;
+      color: #f0f0f0;
+    }
+  }
+}
+
+.button-0 {
+  grid-area: center;
+}
+
+.operator-buttons {
+  display: grid;
+  width: 100%;
+  justify-items: center;
+  grid-template-columns: 25% 25% 25% 25%;
+  grid-template-rows: 42px;
+}
+
+.group-buttons {
+  display: grid;
+  width: 100%;
+  justify-items: center;
+  grid-template-columns: 50% 50%;
+  grid-template-rows: 42px;
+
+  span {
+    &.mdi.mdi-24px {
+      display: table-cell;
+      vertical-align: middle;
+      font-size: 18px !important;
+      font-weight: 600;
+    }
+  }
+}

@@ -1,5 +1,5 @@
-import { Injectable } from '@angular/core';
-import { Location } from '@angular/common'; 
+import { Inject, Injectable } from '@angular/core';
+import { DatePipe, DecimalPipe, Location } from '@angular/common'; 
 import { ChangeURLModel, DateTimeModel } from '@shared/models/global.model';
 import { Subscription } from 'rxjs';
 import { Router, NavigationEnd, ActivatedRoute } from '@angular/router';
@@ -16,7 +16,9 @@ export class BasicService {
   constructor(
     private location: Location, 
     public activatedRoute: ActivatedRoute,
-    private routerService: Router
+    private routerService: Router,
+    private _datePipe: DatePipe,
+    private _decimalPipe: DecimalPipe,
   ) { 
     this.historyEvt = this.routerService.events.subscribe((event) => {
       if (event instanceof NavigationEnd) {
@@ -153,5 +155,27 @@ export class BasicService {
   
   isActiveForVTU() {
     return environment.PROVINCE_CODE === ProvinceCode.VTU;
+  }
+
+  renderDisplayValue(dataType, data) {
+    switch (dataType) {
+      case 'int':
+      case 'long':
+      case 'float':
+      case 'double':
+        return this._decimalPipe.transform(data, '1.0-10');
+
+      case 'Date':
+        return this._datePipe.transform(data, 'dd/MM/yyyy');
+
+      case 'Time':
+        return this._datePipe.transform(data, 'HH:mm:ss');
+
+      case 'DateTime':
+        return this._datePipe.transform(data, 'dd/MM/yyyy HH:mm:ss');
+
+      default:
+        return data;
+    }
   }
 }

@@ -1,8 +1,8 @@
 <div class="content-wrapper">
     <div class="page-header">
         <h3 class="page-title font-weight-bold">
-            <button class="btn btn-exit" title="{{'global_back' | translate}}" (click)="back()"><i
-                    class="mdi mdi-keyboard-backspace"></i></button>
+            <button class="btn btn-exit" title="{{'global_back' | translate}}" (click)="back()"><em
+                    class="mdi mdi-keyboard-backspace"></em></button>
             <span *ngIf="isCreatePage">{{'category-chemistry-create' | translate}}</span>
             <span *ngIf="!isCreatePage">{{'category-chemistry-update' | translate}}</span>
     
@@ -17,7 +17,7 @@
                         <div class="row mb-3">
                             <label for="name"
                                 class="col-form-p col-lg-4 col-md-5 font-weight-bold pt-3">{{'category-chemistry-name'
-                                | translate}}:</label>
+                                | translate}} <span style="color:red;">*</span>:</label>
                             <div class="col-lg-7 col-md-6">
                                 <input type="text" class="form-control form-control-lg" id="name" formControlName="name"
                                     placeholder="{{'category-chemistry-name' | translate}}">
@@ -27,7 +27,7 @@
                         <div class="row mb-3">
                             <label for="nameEn"
                                 class="col-form-p col-lg-4 col-md-5 font-weight-bold pt-3">{{'category-chemistry-nameEn'
-                                | translate}}:</label>
+                                | translate}} <span style="color:red;">*</span>:</label>
                             <div class="col-lg-7 col-md-6">
                                 <input type="text" class="form-control form-control-lg" id="nameEn" formControlName="nameEn"
                                     placeholder="{{'category-chemistry-nameEn' | translate}}">
@@ -47,7 +47,7 @@
                         <div class="row mb-3">
                             <label for="cas"
                                 class="col-form-p col-lg-4 col-md-5 font-weight-bold pt-3">{{'category-chemistry-cas'
-                                | translate}}:</label>
+                                | translate}} <span style="color:red;">*</span>:</label>
                             <div class="col-lg-7 col-md-6">
                                 <input type="text" class="form-control form-control-lg" id="cas" formControlName="cas"
                                     placeholder="{{'category-chemistry-cas' | translate}}">

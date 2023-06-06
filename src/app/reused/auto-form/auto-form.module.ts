@@ -6,12 +6,14 @@ import { SelectboxSingleChoiceComponent } from "./selectbox-single-choice/select
 import { SharedModule } from "@shared/shared.module";
 import { ReusedModule } from "@reused/reused.module";
 import { ViewDetailComponent } from "./view-detail/view-detail.component";
+import { SelectboxSingleChoiceSearchComponent } from './selectbox-w-search/selectbox-w-search.component';
 
 @NgModule({
   declarations: [
     AutoFormComponent,
     SelectboxMultiChoiceComponent,
     SelectboxSingleChoiceComponent,
+    SelectboxSingleChoiceSearchComponent,
     ViewDetailComponent,
   ],
   imports: [CommonModule, ReusedModule, SharedModule],
@@ -19,6 +21,7 @@ import { ViewDetailComponent } from "./view-detail/view-detail.component";
     AutoFormComponent,
     SelectboxMultiChoiceComponent,
     SelectboxSingleChoiceComponent,
+    SelectboxSingleChoiceSearchComponent,
     ViewDetailComponent,
   ],
 })

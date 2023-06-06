@@ -1,7 +1,7 @@
 <div class="card stretch-card editor-widget" [hidden]="isHiddenEditorWidget">
     <div class="card-header">
         <h4>{{'map-editor_widget' | translate}}</h4> 
-        <button class="btn-close" title="{{'global_close' | translate}}" (click)="close()"><i class="mdi mdi-close mdi-18px"></i></button>
+        <button class="btn-close" title="{{'global_close' | translate}}" (click)="close()"><em class="mdi mdi-close mdi-18px"></em></button>
     </div>
     <div class="card-body">
         <perfect-scrollbar class="scrollView" [config]="scrollbarConfig">
@@ -9,34 +9,34 @@
                 <app-selectbox-w-search [searchId]="'searchWidgetAttributesId'" [data]="listLayers" [title]="selectboxTitle" (onSelect)="onSelectLayerForEditor($event)"></app-selectbox-w-search>
             </div>
             <div *ngIf="selectedLayer" class="text-note">
-                <p class="mb-2"><i>{{"editor-widget-note_infor" | translate}} {{selectedLayer.name}}</i></p>
-                <p class="warning-status ml-0">{{"editor-widget-note_infor_vn2000" | translate}}</p>
+                <p class="mb-2"><em>{{"editor-widget-note_infor" | translate}} {{selectedLayer.name}}</em></p>
+                <p class="warning-status ml-0">{{"editor-widget-note_infor_vn2000" | translate | replace:'{provinceName}':provinceName }}</p>
             </div>
             <div *ngIf="isAddingFeature" class="card note-box">
                 <div class="card-body content">
                     <div class="text-center">
                         <div class="mt-4 mb-4">
-                            <i class="mdi mdi-map-marker-plus-outline mdi-36px text-primary"></i>
+                            <em class="mdi mdi-map-marker-plus-outline mdi-36px text-primary"></em>
                             <!-- mdi-map-plus -->
                         </div>
                     </div>
                     <div class="mt-4 mb-4">
                         {{"editor-widget-add_feature_1" | translate}} 
-                        <b>{{selectedLayer.name}}</b>
+                        <strong>{{selectedLayer.name}}</strong>
                         {{"editor-widget-add_feature_2" | translate}}
-                        <b>[{{coordShow}}]</b>
+                        <strong>[{{coordShow}}]</strong>
                     </div>
                 </div>
                 <div class="card-footer border-top text-center">
                     <div class="d-flex">
                         <div class="flex-fill">
-                            <button class="btn btn-grp" (click)="submitAdd()" title="{{'global_submit' | translate}}"><i class="mdi mdi-check mdi-18x text-success"></i></button>
+                            <button class="btn btn-grp" (click)="submitAdd()" title="{{'global_submit' | translate}}"><em class="mdi mdi-check mdi-18x text-success"></em></button>
                         </div>
                         <div class="flex-fill">
-                            <button class="btn btn-grp" (click)="refreshAdd()" title="{{'global_refresh' | translate}}"><i class="mdi mdi-refresh mdi-18x text-info"></i></button>
+                            <button class="btn btn-grp" (click)="refreshAdd()" title="{{'global_refresh' | translate}}"><em class="mdi mdi-refresh mdi-18x text-info"></em></button>
                         </div>
                         <div class="flex-fill">
-                            <button class="btn btn-grp" (click)="cancelAdd()" title="{{'global_cancel' | translate}}"><i class="mdi mdi-cancel mdi-18x text-secondary"></i></button>
+                            <button class="btn btn-grp" (click)="cancelAdd()" title="{{'global_cancel' | translate}}"><em class="mdi mdi-cancel mdi-18x text-secondary"></em></button>
                         </div>
                     </div>
                 </div>
@@ -45,13 +45,13 @@
                 <div class="card-body content">
                     <div *ngIf="selectedLayer" class="mt-4 mb-4">
                         {{"editor-widget-note_continue_adding" | translate}} 
-                        <b>{{selectedLayer.name}}</b>
+                        <strong>{{selectedLayer.name}}</strong>
                     </div>
                 </div>
                 <div class="card-footer text-center">
                     <div class="text-center">
-                        <button class="btn btn-success" (click)="continueAdding()" title="{{'global_refresh' | translate}}"><i class="mdi mdi-refresh"></i> Tiếp tục</button>
-                        <button class="btn btn-danger" (click)="cancelContinueAdding()" title="{{'global_cancel' | translate}}"><i class="mdi mdi-cancel"></i> {{'global_cancel' | translate}}</button>
+                        <button class="btn btn-success" (click)="continueAdding()" title="{{'global_refresh' | translate}}"><em class="mdi mdi-refresh"></em> Tiếp tục</button>
+                        <button class="btn btn-danger" (click)="cancelContinueAdding()" title="{{'global_cancel' | translate}}"><em class="mdi mdi-cancel"></em> {{'global_cancel' | translate}}</button>
                     </div>
                 </div>
             </div>
@@ -59,6 +59,6 @@
 
     </div>
     <div class="card-footer text-right">
-        <button type="button" class="btn btn-light" (click)="close()"><i class="mdi mdi-cancel"></i> {{'global_close' | translate}}</button>
+        <button type="button" class="btn btn-light" (click)="close()"><em class="mdi mdi-cancel"></em> {{'global_close' | translate}}</button>
     </div>
 </div>

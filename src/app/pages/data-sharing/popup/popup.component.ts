@@ -12,6 +12,7 @@ import { PopupConfig } from '@reused/shared/config/popup.config';
 import { Basic } from '@app/core/lib/basic';
 import { LayerListService } from '@core/services/layerlist/layerlist.service';
 import { AuthService } from '@core/services/auth/auth.service';
+import { DecimalPipe } from '@angular/common';
 
 @Component({
   selector: 'popup-sharing',
@@ -27,7 +28,8 @@ import { AuthService } from '@core/services/auth/auth.service';
         animate('200ms ease-in', style({transform: 'translateY(-100%)'}))
       ])
     ])
-  ]
+  ],
+  providers: [DecimalPipe]
 })
 
 export class PopupComponent implements OnInit {
@@ -71,7 +73,7 @@ export class PopupComponent implements OnInit {
   content: string = "";
   isHiddenPopup: boolean = true;
   
-  constructor(public translate: TranslateService, private pubSubService: PubSubService, private fieldsDicService: FieldsService, private toast: ToastrService, private layerListService: LayerListService, private authService: AuthService) { 
+  constructor(public translate: TranslateService, private pubSubService: PubSubService, private fieldsDicService: FieldsService, private toast: ToastrService, private layerListService: LayerListService, private authService: AuthService, private decimalPipe: DecimalPipe) { 
   }
 
   ngOnInit(): void {
@@ -189,6 +191,9 @@ export class PopupComponent implements OnInit {
       const [date, time] = value.split(' ');
       const [year, month, day] = date.split('-');
       return `${time} ${day}-${month}-${year}`;
+    } else if (['double', 'int', 'float', 'long'].includes(data?.dataType?.toLowerCase())) {
+      const number = this.decimalPipe.transform(value, '1.0-10');
+      return number;
     } else {
       return value;
     }

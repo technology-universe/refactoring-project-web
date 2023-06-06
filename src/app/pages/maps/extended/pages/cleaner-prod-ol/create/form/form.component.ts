@@ -153,6 +153,7 @@ export class FormComponent implements OnInit {
       let data = AutoFormProcess.ProcessingDataToObject(this._returnData);
       data["Code"] = this.baseEntData.businessCode ? this.baseEntData.businessCode : this.baseEntData.code;
       data["Name"] = this.baseEntData.name;
+      data["ObjClass"] = this.baseEntData.objClass;
       if (this._isCreateExtened) this.createExtend(data)
       else this.updateExtend(this._data.id, data);
     } else {

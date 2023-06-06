@@ -22,9 +22,16 @@ export const LayerConstant = {
 
     FIELDS_GET_DROPDOWN: '{code}/{parent_id}',
 
+    ENTERPRISE_POST_GET_LIST_BY_CODE_STATUSCODE_PAGING: '{extraCode}/{extraSubCode}/listPaging?pageIndex={page}&sortOrder={sort}&sortBy={sortBy}&searchKey={searchKey}&statusCode={statusCode}',
+    ENTERPRISE_POST_GET_LIST_BY_CODE_CENSORSHIPSTATUSCODE_PAGING: '{extraCode}/{extraSubCode}/listPaging?pageIndex={page}&sortOrder={sort}&sortBy={sortBy}&searchKey={searchKey}&censorshipStatusCode={censorshipStatusCode}',
+    ENTERPRISE_POST_GET_LIST_BY_ID: '{extraCode}/{extraSubCode}/{id}',
+    ENTERPRISE_POST_UPDATE_BY_ID: '{extraCode}/{extraSubCode}/{id}',
+    ENTERPRISE_POST_UPDATE_LIST_STATUS: '{extraCode}/{extraSubCode}',
+
     LAYER_GET_ALL_FIELDS: 'objField',
     LAYER_GET_FIELDS: 'objField?objClassCode={layer_code}&objClassSubCode={layer_subCode}&sortOrder=asc&sortBy=seqNum',
     LAYER_GET_FIELDS_WITH_SEARCH: 'objField?objClassCode={layer_code}&objClassSubCode={layer_subCode}&searchKey={searchKey}&sortOrder=asc&sortBy=seqNum',
+    LAYER_GET_FIELDS_BY_DATATYPE: 'objField?objClassCode={layer_code}&objClassSubCode={layer_subCode}&searchKey={searchKey}&sortOrder=asc&sortBy=seqNum&dataType={dataType}',
     LAYER_GET_FIELDS_DETAILS: 'objField/{field_id}',
     LAYER_UPDATE_FIELDS: 'objField/{field_id}',
     LAYER_GET_FIELDS_WITH_SEARCH_V2: 'objFieldV2?objClassCode={layer_code}&objClassSubCode={layer_subCode}&searchKey={searchKey}&sortOrder=asc&sortBy=seqNum',

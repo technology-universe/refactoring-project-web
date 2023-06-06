@@ -86,11 +86,8 @@ div.chartBox canvas#myChart{
     height: 95%;
     position: absolute;
 }
-perfect-scrollbar {
-    height: 95%;
-}
 .card {
-    height: calc(100vh - 20.2rem);
+    height: calc(100vh - 17.2rem);
 }
 
 @mixin color($i) {

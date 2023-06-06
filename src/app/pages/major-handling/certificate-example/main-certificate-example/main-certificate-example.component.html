@@ -1,8 +1,8 @@
 <div class="content-wrapper">
     <div class="page-header">
         <h3 class="page-title text-uppercase">
-            <span class="page-title-icon bg-primary text-white mr-2"><i
-                    class="mdi mdi-file-document-multiple mdi-18px"></i></span>
+            <span class="page-title-icon bg-primary text-white mr-2"><em
+                    class="mdi mdi-file-document-multiple mdi-18px"></em></span>
             {{"sidebar-menu-certificate-example" | translate}}
         </h3>
         <nav class="breadcrumb-nav" aria-label="breadcrumb">
@@ -19,15 +19,15 @@
             <!-- ml-auto col-lg-6 col-md-6 col-sm-12 -->
             <div class="d-flex">
                 <div class="mr-auto p-2">
-                    <button class="btn btn-primary ml-2" (click)="createCertificate()"><i class="mdi mdi-plus"></i>
+                    <button class="btn btn-primary ml-2" (click)="createCertificate()"><em class="mdi mdi-plus"></em>
                         {{"global_create" | translate}}</button>
-                    <button class="btn btn-success ml-2" (click)="openModal()"><i class="mdi mdi-microsoft-excel"></i>
+                    <button class="btn btn-success ml-2" (click)="openModal()"><em class="mdi mdi-microsoft-excel"></em>
                         {{"certificate-sample-import-excel" | translate}}</button>
                 </div>
                 <div class="p-2">
                     <div class="search">
                         <div class="iconsearch">
-                            <div class=""><i class="mdi mdi-magnify"></i></div>
+                            <div class=""><em class="mdi mdi-magnify"></em></div>
                         </div>
                         <input class="searchInput" type="text" name="search" [(ngModel)]="searchKey" autocomplete="off"
                             placeholder="Tìm kiếm..." (ngModelChange)="search($event)">
@@ -39,7 +39,7 @@
             <div class="row mt-4">
 
                 <div class="col-12 text-right">
-                    <span class="badge---badge-success"><b class="font-8">{{'global_amount' | translate }} : {{collectionSize}}</b></span>
+                    <span class="badge---badge-success"><strong class="font-8">{{'global_amount' | translate }} : {{collectionSize}}</strong></span>
                 </div>
                 
                 <div class="col-12">
@@ -67,29 +67,29 @@
                                         <td class="pl-3 text-center" style="min-width: 10px;">
                                             <p *ngIf="row.code" class="mb-1">{{row.code}}</p>
                                             <p *ngIf="!row.code" class="not-found-content mb-1">
-                                                <i>{{'global_no-infor' |
-                                                    translate}}</i>
+                                                <em>{{'global_no-infor' |
+                                                    translate}}</em>
                                             </p>
                                         </td>
                                         <td class="pl-3 text-center" style="min-width: 10px;">
                                             <p *ngIf="row.fileName" class="mb-1">{{row.fileName}}</p>
                                             <p *ngIf="!row.fileName" class="not-found-content mb-1">
-                                                <i>{{'global_no-infor' |
-                                                    translate}}</i>
+                                                <em>{{'global_no-infor' |
+                                                    translate}}</em>
                                             </p>
                                         </td>
                                         <td class="pl-3 text-center" style="min-width: 10px;">
                                             <p *ngIf="row.fileURL" class="mb-1">{{row.fileURL}}</p>
                                             <p *ngIf="!row.fileURL" class="not-found-content mb-1">
-                                                <i>{{'global_no-infor' |
-                                                    translate}}</i>
+                                                <em>{{'global_no-infor' |
+                                                    translate}}</em>
                                             </p>
                                         </td>
                                         <td class="pl-3 text-center" style="min-width: 10px;">
                                             <p *ngIf="row.decription" class="mb-1">{{row.decription}}</p>
                                             <p *ngIf="!row.decription" class="not-found-content mb-1">
-                                                <i>{{'global_no-infor' |
-                                                    translate}}</i>
+                                                <em>{{'global_no-infor' |
+                                                    translate}}</em>
                                             </p>
                                         </td>
 
@@ -98,7 +98,7 @@
                             </table>
                         </perfect-scrollbar>
                         <div class="mt-2" *ngIf="allDataTable.length == 0">
-                            <i class="not-found-content">{{'global_not-found' | translate}}</i>
+                            <em class="not-found-content">{{'global_not-found' | translate}}</em>
                         </div>
                     </div>
                 </div>

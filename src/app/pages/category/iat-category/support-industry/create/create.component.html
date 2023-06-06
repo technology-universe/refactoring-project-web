@@ -1,8 +1,8 @@
 <div class="content-wrapper">
     <div class="page-header">
         <h3 class="page-title font-weight-bold">
-            <button class="btn btn-exit" title="{{'global_back' | translate}}" (click)="back()"><i
-                    class="mdi mdi-keyboard-backspace"></i></button>
+            <button class="btn btn-exit" title="{{'global_back' | translate}}" (click)="back()"><em
+                    class="mdi mdi-keyboard-backspace"></em></button>
             <span *ngIf="isCreatePage">{{'category-support-industry-create' | translate}}</span>
             <span *ngIf="!isCreatePage">{{'category-support-industry-update' | translate}}</span>
 
@@ -50,7 +50,8 @@
                                             [(selection)]="economicNodeSelected" [lazy]="true" [loading]="loadingEconomicSector"
                                             [resizableColumns]="true" [autoLayout]="true" columnResizeMode="expand"
                                             selectionMode="single" (onNodeSelect)="onNodeSelectEconomicSector($event)"
-                                            [scrollable]="true" scrollHeight="calc(40vh)" [metaKeySelection]="true">
+                                            [scrollable]="true" scrollHeight="calc(40vh)" [metaKeySelection]="true"
+                                            class="p-treetable">
                                             <ng-template pTemplate="header">
                                                 <tr>
                                                     <th style="width: 40%;">{{'category-economic-sector-code' |

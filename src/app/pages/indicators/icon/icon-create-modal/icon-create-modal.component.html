@@ -6,8 +6,8 @@
     <div class="modal-body">
         <div class="row pt-0">
             <div class="col-12 text-center">
-                <b class="mb-2" *ngIf="isCreatePage">Tạo biểu tượng mới</b>
-                <b class="mb-2" *ngIf="!isCreatePage">Cập nhật thông tin biểu tượng</b>
+                <strong class="mb-2" *ngIf="isCreatePage">Tạo biểu tượng mới</strong>
+                <strong class="mb-2" *ngIf="!isCreatePage">Cập nhật thông tin biểu tượng</strong>
                 <!-- <p class="sub-title"></p> -->
             </div>
         </div>
@@ -56,7 +56,7 @@
                 <label for="code" class="col-form-p col-lg-3 col-md-4 font-weight-bold pt-3">File tải lên:</label>
                 <div class="col-lg-8 col-md-7 pt-3">
                     {{file.name}}
-                    <button *ngIf="isUpload" type="button" class="btn btn-danger p-2 ml-1" style="padding: 0.7rem !important" (click)="onFileDelete()"><i class="mdi mdi-delete"></i></button>
+                    <button *ngIf="isUpload" type="button" class="btn btn-danger p-2 ml-1" style="padding: 0.7rem !important" (click)="onFileDelete()"><em class="mdi mdi-delete"></em></button>
                 </div>
             </div>
 
@@ -71,8 +71,8 @@
                 <label for="code" class="col-form-p col-lg-3 col-md-4 font-weight-bold pt-3">{{'hide-show' | translate}}:</label>
                 <div class="col-lg-8 col-md-7 showhide-control" style="text-align: left;">
                     <div class="btn pl-0" (click)="toggleShow()">
-                        <label *ngIf="!isShow" style="cursor: pointer;"><i class="mdi mdi-eye-off text-danger pr-2"></i>{{'hide' | translate}}</label>
-                        <label *ngIf="isShow" style="cursor: pointer;"><i class="mdi mdi-eye text-success pr-2"></i>{{'show' | translate}}</label>
+                        <label *ngIf="!isShow" style="cursor: pointer;"><em class="mdi mdi-eye-off text-danger pr-2"></em>{{'hide' | translate}}</label>
+                        <label *ngIf="isShow" style="cursor: pointer;"><em class="mdi mdi-eye text-success pr-2"></em>{{'show' | translate}}</label>
                     </div>
                 </div>
             </div>

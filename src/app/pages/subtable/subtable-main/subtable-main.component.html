@@ -1,12 +1,12 @@
 <div class="content-wrapper">
     <div class="page-header">
         <h3 class="page-title text-uppercase">
-            <span class="page-title-icon bg-primary text-white mr-2"><i class="mdi mdi-chart-gantt mdi-18px"></i></span>
+            <span class="page-title-icon bg-primary text-white mr-2"><em class="mdi mdi-chart-gantt mdi-18px"></em></span>
             {{"subtable-enterprise-input" | translate}}
         </h3>
         <nav class="breadcrumb-nav" aria-label="breadcrumb">
             <ol class="breadcrumb">
-                <li class="breadcrumb-item active"><a class="cursor-disabled">{{"subtable-enterprise-input" | translate}}</a></li>
+                <li class="breadcrumb-col active"><a class="cursor-disabled">{{"subtable-enterprise-input" | translate}}</a></li>
             </ol>
         </nav>
     </div>
@@ -67,7 +67,7 @@
 
                 <div class="container-button">
                     <button class="btn btn-primary mr-2 p-2" (click)="getdataObj()" [disabled]="isDisabled()">
-                        <i class="mdi mdi-magnify"></i> {{"subtable-get-infomation-business" | translate }}
+                        <em class="mdi mdi-magnify"></em> {{"subtable-get-infomation-business" | translate }}
                     </button>
                 </div>
             </div>
@@ -80,23 +80,23 @@
                                 translate}}</label>
                             <div class="group-content">
                                 <div *ngIf="showingData">
-                                    <div class="row" *ngFor="let item of currentObjFields">
-                                        <ng-container *ngIf="!isNotShowData(item.code)">
+                                    <div class="row" *ngFor="let col of currentObjFields">
+                                        <ng-container *ngIf="!isNotShowData(col.code)">
                                             <div class="col-3">
-                                                <label class="title">{{item.name}}:</label>
+                                                <label class="title">{{col.name}}:</label>
                                             </div>
                                             <div class="col-9">
                                                 <div class="content"
-                                                    *ngIf="item.value && !item.dataType.includes('Date') && (checkType(item.value) === 'string' || checkType(item.value) === 'number')">
-                                                    {{item.value}}</div>
+                                                    *ngIf="col.value && !col.dataType.includes('Date') && (checkType(col.value) === 'string' || checkType(col.value) === 'number')">
+                                                    {{col.value}}</div>
                                                 <div class="content"
-                                                    *ngIf="item.value && (checkType(item.value) === 'string' && item.dataType.includes('Date'))">
-                                                    {{formatDateTime(item.value)}}</div>
+                                                    *ngIf="col.value && (checkType(col.value) === 'string' && col.dataType.includes('Date'))">
+                                                    {{formatDateTime(col.value)}}</div>
                                                 <div class="content"
-                                                    *ngIf="item.value && checkType(item.value) === 'object'">
-                                                    {{item.value.name}}</div>
-                                                <div class="content" *ngIf="!item.value"><i
-                                                        class="not-found-content">{{'global_no-infor' | translate}}</i>
+                                                    *ngIf="col.value && checkType(col.value) === 'object'">
+                                                    {{col.value.name}}</div>
+                                                <div class="content" *ngIf="!col.value"><em
+                                                        class="not-found-content">{{'global_no-infor' | translate}}</em>
                                                 </div>
                                             </div>
                                         </ng-container>
@@ -104,14 +104,14 @@
                                 </div>
 
                                 <div *ngIf="!showingData">
-                                    <i class="not-found-content">{{'global_no-infor' | translate}}</i>
+                                    <em class="not-found-content">{{'global_no-infor' | translate}}</em>
                                 </div>
                             </div>
                         </div>
                     </div>
                 </div>
                 <div class="container-button" *ngIf="showOrHidenButton">
-                    <button class="btn btn-success mr-2 p-2" (click)="updateUser()"><i class="mdi mdi-check"></i> {{"auth_register" | translate }}</button>
+                    <button class="btn btn-success mr-2 p-2" (click)="updateUser()"><em class="mdi mdi-check"></em> {{"auth_register" | translate }}</button>
                 </div>
             </div>
 
@@ -123,59 +123,77 @@
                         <div class="d-flex flex-wrap justify-content-center col-12">
                             <nav class="nav navTitle" *ngFor="let child of linkTable; let i = index">
                                 <a class="nav-link border" (click)="openLinkTableModal(child,i)" id="backColor0"
-                                    [ngClass]="{'itemClicked': itemClicked == i}">{{child.name}}</a>
+                                    [ngClass]="{'colClicked': itemClicked == i}">{{child.name}}</a>
                             </nav>
                         </div>
 
                         <div class="row ml-auto col-lg-6 col-md-6 col-sm-12" *ngIf="showOrHidenCreatReport">
                             <div class=" p-0 mr-2 ml-auto">
                                 <div class="search">
-                                    <div class="iconsearch">
-                                        <div class=""><i class="mdi mdi-magnify"></i></div>
-                                    </div>
-                                    <input class="searchInput" type="text" name="search" [(ngModel)]="searchKey"
-                                        autocomplete="off" placeholder="Tìm kiếm..." (ngModelChange)="search($event)">
+                                    <searchbox [id]='"searchForLinkTableMng"' [value]="searchKey" (onSearch)="search($event)"></searchbox>
                                 </div>
                             </div>
 
-                            <button class="btn btn-primary ml-2" (click)="createReport()"><i class="mdi mdi-plus"></i>
+                            <button class="btn btn-primary ml-2" (click)="createReport()"><em class="mdi mdi-plus"></em>
                                 {{"global_create" | translate}}</button>
                         </div>
 
                         <!-- <div class="row btn-create-report" *ngIf="showOrHidenCreatReport">
-                            <button class="btn btn-primary ml-2" (click)="createReport()"><i class="mdi mdi-plus"></i>
+                            <button class="btn btn-primary ml-2" (click)="createReport()"><em class="mdi mdi-plus"></em>
                                 {{"global_create" | translate}}</button>
                         </div> -->
                         <div class="row mt-4">
                             <div class="col-12">
                                 <div class="table-responsive">
                                     <perfect-scrollbar [config]="scrollbarConfig">
-                                        <table class="table table-hover fixed-width" *ngIf="allDataTable.length > 0">
+                                        <table class="table table-hover" *ngIf="allDataTable.length > 0">
                                             <thead class="table-light">
                                                 <tr>
-                                                    <th class="text-center" *ngFor="let item of objectData"
-                                                        style="min-width: 150px;">
-                                                        {{item}}
+                                                    <th class="align-middle" *ngFor="let col of objectData">
+                                                        {{col.name}}
+                                                    </th>
+                                                    <th>
+
                                                     </th>
                                                 </tr>
                                             </thead>
                                             <tbody>
                                                 <tr *ngFor="let row of dataTable; let i=index;">
-                                                    <td class="pl-3 text-center" *ngFor="let col of objectData"
-                                                        style="min-width: 10px;">
-                                                        <p *ngIf="row[col]" class="mb-1">{{row[col]}}</p>
-                                                        <p *ngIf="!row[col]" class="not-found-content mb-1">
-                                                            <i>{{'global_no-infor' |
-                                                                translate}}</i>
-                                                        </p>
-                                                    </td>
 
+                                                    <td class="pl-3 py-2" *ngFor="let col of objectData">
+                                                        <ng-container *ngIf="returnData(row, col); else elseTemplate">
+                                                            <ng-container *ngIf="col.code == statusSub || col.code == censorshipStatusSub; else elseTemplate1">
+                                                                <label class="badge badge-pill badge-bg-{{returnStatus(row,col.code).backgroundColor}}" 
+                                                                [ngStyle]="{'color':returnStatus(row,col.code).textColor,'background-color':returnStatus(row,col.code).backgroundColor}">
+                                                                    {{returnData(row, col)}}
+                                                                </label>
+                                                            </ng-container>
+                                                            <ng-template #elseTemplate1>
+                                                                <ng-container *ngIf="checkArray(row, col); else elseTemplate2">
+                                                                    <p style="font-size:0.9em;" class="mb-1 pl-1"[innerHTML]="returnData(row, col)"></p>
+                                                                </ng-container>
+                                                                <ng-template #elseTemplate2>
+                                                                    <p style="font-size:0.9em;" class="mb-1 pl-1">{{returnData(row, col)}}</p>
+                                                                </ng-template>
+                                                            </ng-template>  
+                                                        </ng-container>
+                                                        <ng-template #elseTemplate>
+                                                            <span style="font-size:0.9em;" class="not-found-content mb-1 pl-1">
+                                                                <i>{{ "global_no-infor" | translate }}</i>
+                                                            </span>
+                                                        </ng-template>
+                                                    </td>
+                                                    <td>
+                                                        <button *ngIf="checkIsReject(row)" (click)="resend(row)" class="btn btn-action" title="{{'ent-management-resend' | translate}}">
+                                                            <span class="mdi mdi-replay text-primary font-weight-bold" style="font-size: 1.2rem !important"></span>
+                                                        </button>
+                                                    </td>
                                                 </tr>
                                             </tbody>
                                         </table>
                                     </perfect-scrollbar>
                                     <div class="mt-2" *ngIf="allDataTable.length == 0">
-                                        <i class="not-found-content">{{'global_not-found' | translate}}</i>
+                                        <em class="not-found-content">{{'global_not-found' | translate}}</em>
                                     </div>
                                 </div>
                             </div>
@@ -195,3 +213,4 @@
         </div>
     </div>
 </div>
+<app-resend-modal [extraCode]="layerCodeChild" [extraSubCode]="layerSubCodeChild" (onActionSuccess)="onActionSuccess($event)"></app-resend-modal>

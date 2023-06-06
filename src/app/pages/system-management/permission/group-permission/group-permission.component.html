@@ -4,14 +4,14 @@
             <div class="title">
                 <span>{{'permission-group' | translate}}</span>
                 <div class="group-right-items">
-                    <button class="btn btn-primary" (click)="openCreateModal()" title="{{'global_create' | translate}}"><i class="mdi mdi-plus"></i> {{'global_create' | translate}}</button>
+                    <button class="btn btn-primary" (click)="openCreateModal()" title="{{'global_create' | translate}}"><em class="mdi mdi-plus"></em> {{'global_create' | translate}}</button>
                 </div>
             </div> 
             <div class="mb-2">
                 <searchbox [id]='"GroupPermissionSearchId"' [value]="searchKey" (onSearch)="onSearch($event)"></searchbox>
             </div>
             <div class="col-12 text-right">
-                <span class="badge---badge-success"><b class="font-8">{{'global_amount' | translate }} : {{allData.length}}</b></span>
+                <span class="badge---badge-success"><strong class="font-8">{{'global_amount' | translate }} : {{allData.length}}</strong></span>
             </div>
             <div class="table-responsive">
                 <perfect-scrollbar [config]="scrollbarConfig" style="height: calc(100vh - 20.5em);"  *ngIf="showingData.length > 0">
@@ -34,7 +34,7 @@
                     </table>
                 </perfect-scrollbar>
                 <div class="mt-2" *ngIf="showingData.length == 0">
-                    <i class="not-found-content">{{'global_not-found' | translate}}</i>
+                    <em class="not-found-content">{{'global_not-found' | translate}}</em>
                 </div>
             </div>
         </div>

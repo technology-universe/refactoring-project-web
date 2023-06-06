@@ -1,8 +1,9 @@
 import { BrowserModule } from '@angular/platform-browser';
-import { NgModule } from '@angular/core';
+import { LOCALE_ID, NgModule } from '@angular/core';
 import { AppRoutingModule } from './app-routing.module';
 import { BrowserAnimationsModule } from '@angular/platform-browser/animations';
 import { ToastrModule } from 'ngx-toastr';
+import { IConfig, NgxMaskModule } from 'ngx-mask'
 
 import { AppComponent } from './app.component';
 import { FormsModule } from '@angular/forms';
@@ -14,6 +15,15 @@ import { AuthService } from '@core/services/auth/auth.service';
 import { ErrorInterceptorProvider } from './core/interceptor/handle-error.intercept';
 import { HeaderInterceptorProvider } from './core/interceptor/header-config.intercept';
 import { MenuStateService } from './core/services/state/menu-state.service';
+import { GlobalVariables } from './core/constant/global-variables';
+import '@angular/common/locales/global/vi';
+import { DatePipe, DecimalPipe } from '@angular/common';
+
+const maskConfig: Partial<IConfig> = {
+  allowNegativeNumbers: true,
+  thousandSeparator: '.',
+  decimalMarker: ',',
+};
 
 @NgModule({
   declarations: [AppComponent],
@@ -34,12 +44,17 @@ import { MenuStateService } from './core/services/state/menu-state.service';
       positionClass: 'toast-bottom-right',
       preventDuplicates: true,
     }),
+    NgxMaskModule.forRoot(maskConfig),
   ],
   providers: [
     AuthService,
     MenuStateService,
+    GlobalVariables,
     HeaderInterceptorProvider,
     ErrorInterceptorProvider,
+    { provide: LOCALE_ID, useValue: 'vi' },
+    { provide: DecimalPipe },
+    { provide: DatePipe },
   ],
   bootstrap: [AppComponent],
 })

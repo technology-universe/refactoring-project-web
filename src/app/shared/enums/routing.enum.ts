@@ -10,6 +10,7 @@ export enum SystemRoutingEnum {
   ZONING_MANAGEMENT = "zoning-management",
   CATEGORY = "category",
   REPORT_FORM = "report-form",
+  REPORT_FORM_MANAGEMENT = "report-form-management",
   STATISTIC = "statistic",
   DATA_SHARING = "data-sharing",
   BUSINESS_PROCESS = "major-handling",

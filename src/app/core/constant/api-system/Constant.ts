@@ -8,7 +8,7 @@ export const Constant = {
     //BP PERMISSION FOR USER
     GET_BP_PERMISSON: 'PBBaseStepUser?sortBy=seqNum&sortOrder=asc&userId={userId}',
     GET_BP_PERMISSON_BY_BASE_STEP: 'PBBaseStepUser?sortBy=seqNum&sortOrder=asc&baseStepId={baseStepId}',
-    GET_LIST_PAGING_BP_PERMISSON: 'PBBaseStepUser/listPaging?pageIndex={page}&sortOrder={sort}&sortBy={sortBy}&searchKey={searchKey}&userId={userId}&baseStepId={baseStepId}',
+    GET_LIST_PAGING_BP_PERMISSON: 'PBBaseStepUser/listPaging?pageIndex={page}&sortOrder={sort}&sortBy={sortBy}&searchKey={searchKey}&userId={userId}&baseStepId={baseStepId}&departmentId={departmentId}',
     CRUD_BP_PERMISSON: 'PBBaseStepUser/{id}',
     //PROFILE USER
     USER_DETAIL: 'user/{user_id}',
@@ -34,6 +34,7 @@ export const Constant = {
     SM_USER_UPDATE: 'user/{user_id}',
     SM_USER_DETAIL: 'user/{user_id}',
     SM_USER_GET_LIST: 'user?searchKey={searchKey}',
+    SM_USER_GET_LIST_BY_DEPARTMENT_ID: 'user?searchKey={searchKey}&departmentId={departmentId}',
     SM_USER_LIST_PAGING: 'user/listPaging?pageIndex={page}&sortOrder={sort}&sortBy={sortBy}&searchKey={searchKey}',
     SM_USER_CHANGE_PASS: 'user/changePassword/{user_id}',
     SM_USER_CHANGE_ROLE: 'user/changeRole/{user_id}',
@@ -138,6 +139,10 @@ export const Constant = {
     TOKEN_THIRD_PARTY_CRUD: 'TokenThirdParty/{id}',
     TOKEN_THIRD_PARTY_EMAIL : 'TokenThirdParty/Mail/{id}',
 
+    // BACKUP
+    QUICK_BACKUP: 'Configuration/backup?database={database}',
+    GET_BACKUP_CONFIG: 'SyncTask?sortBy={sortBy}&sortOrder={sortOrder}&searchKey=&type=backup',
+    CRUD_CONFIG: 'SyncTask',
     //LGSP
     SYS_LGSP_CONNECTION: 'SysThirdParty',
     SYS_LGSP_CONNECTION_CRUD: 'SysThirdParty/{id}',

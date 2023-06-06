@@ -48,7 +48,7 @@ export class DangerChemiscalMngForDocComponent implements OnInit {
   parentLayer: LayerListModel = new LayerListModel;
   showingData: any = [];
   page: number = 1;
-  pageSize: number = 5;
+  pageSize: number = 10;
   searchKey: string = "";
 
   isShowLoading: boolean = false;

@@ -1,0 +1,112 @@
+<div class="content-wrapper">
+    <div class="page-header">
+        <h3 class="page-title text-uppercase">
+            <button class="btn btn-exit" title="{{'global_back' | translate}}" (click)="back()"><i class="mdi mdi-keyboard-backspace"></i></button>
+            {{'sidebar-menu-form_report_data_confirm' | translate}}
+       </h3>   
+        <nav class="breadcrumb-nav" aria-label="breadcrumb">
+            <ol class="breadcrumb">
+                <li class="breadcrumb-item"><a href="javascript:;" class="cursor-disabled">{{"sidebar-menu-enterprise_report" | translate}}</a></li>
+                <li class="breadcrumb-item"><a routerLink="/report-form/confirmation">{{'sidebar-menu-form_report_data_confirm' | translate}}</a></li>
+                <li class="breadcrumb-item active">{{'sidebar-menu-form_report_confirm' | translate}}</li>
+            </ol>
+        </nav>
+    </div>
+    <div class="card full-height">
+        <div class="card-body">
+            <div class="btn-group location d-flex justify-content-end" role="group">         
+                <div class="col-12 pt-0 pb-0">
+                    <div class="group-right-items row">
+                        <span *ngIf="isShowLoading" class="spinner-border spinner-border-sm text-primary mt-2"></span>
+                        <form class="app-search mr-2">
+                            <searchbox [id]='"searchForUserManagementId"' [value]="searchKey" (onSearch)="search($event)"></searchbox>
+                        </form>
+                        <!-- <button class="btn btn-primary mr-2" (click)="openCreate()" title="{{ 'global_create' | translate }}"><i class="mdi mdi-plus"></i> {{"global_create" | translate}}</button> -->
+                        <button *ngIf="selectedNodes.length > 0" class="btn btn-success mr-2" (click)="openAcceptModal()" title="{{ 'ent-management-confirm' | translate }}">{{"ent-management-confirm" | translate}}</button>
+                        <button *ngIf="selectedNodes.length > 0" class="btn btn-danger" (click)="openRefuseModal()" title="{{ 'ent-management-reject' | translate }}">{{"ent-management-reject" | translate}}</button>
+                    </div>
+                </div>      
+            </div>
+            <div class="card">
+                <div class="row mt-1">     
+                    <div class="col-12 text-right">
+                        <span class="badge---badge-success"><b class="font-8">{{'global_amount' | translate }} : {{totalPost}}</b></span>
+                    </div>
+                    <div class="col-12">
+                        <div class="table-responsive">       
+                            <p-table #dt [value]="showDataPost" [(selection)]="selectedNodes" [scrollable]="true"
+                            [scrollHeight]="'calc(100vh - 18.5em)'">
+                                <ng-template pTemplate="header">
+                                    <tr *ngIf="header.length > 0">
+                                        <th style="width: 100px !important;">
+                                            <p-tableHeaderCheckbox></p-tableHeaderCheckbox>{{'global_all' | translate}}
+                                        </th>
+                                        <th *ngFor="let item of header"[ngStyle]="header.length > 6 ? {'width': '200px'} : ''">
+                                            {{item.name}}
+                                        </th>
+                                        <th class="text-center" style="width: 165px !important;">
+                                            {{'enterprise-simple-report-management-action' | translate}}
+                                        </th>
+                                    </tr>
+                                </ng-template>
+                                <ng-template pTemplate="body" let-post>
+                                    <tr> 
+                                        <td style="width: 100px !important;">
+                                            <p-tableCheckbox [value]="post"></p-tableCheckbox>
+                                        </td>   
+                                        <td  *ngFor="let item of header" [ngStyle]="header.length > 6 ? {'width': '200px'} : ''">
+                                            <ng-container *ngIf="returnData(post, item); else elseTemplate">
+                                                <ng-container *ngIf="item.code == statusSub; else elseTemplate1">
+                                                    <label class="badge badge-pill badge-bg-{{returnStatus(post,item.code).backgroundColor}}" 
+                                                    [ngStyle]="{'color':returnStatus(post,item.code).textColor,'background-color':returnStatus(post,item.code).backgroundColor}">
+                                                        {{returnData(post, item)}}
+                                                    </label>
+                                                </ng-container>
+                                                <ng-template #elseTemplate1>
+                                                    <ng-container *ngIf="checkArray(post, item); else elseTemplate2">
+                                                        <p style="font-size:0.9em;" class="mb-1 pl-1"[innerHTML]="returnData(post, item)"></p>
+                                                    </ng-container>
+                                                    <ng-template #elseTemplate2>
+                                                        <p style="font-size:0.9em;" class="mb-1 pl-1">{{returnData(post, item)}}</p>
+                                                    </ng-template>
+                                                </ng-template>  
+                                            </ng-container>
+                                            <ng-template #elseTemplate>
+                                                <span style="font-size:0.9em;" class="not-found-content mb-1 pl-1">
+                                                    <i>{{ "global_no-infor" | translate }}</i>
+                                                </span>
+                                            </ng-template>
+                                        </td>   
+                                        <td class="text-center" style="width: 165px !important;">
+                                            <button (click)="accept_reject(post,'accept')" class="btn btn-action" title="{{'ent-management-confirm' | translate}}"><span class="mdi mdi-check text-success font-weight-bold"></span></button>
+                                            <button (click)="accept_reject(post,'reject')" class="btn btn-action" title="{{'ent-management-reject' | translate}}"><span class="mdi mdi-close text-danger font-weight-bold"></span></button>
+                                            <button (click)="openDetail(post)" class="btn btn-action" title="{{'global_detail' | translate}}"><span class="mdi mdi-eye text-primary"></span></button>
+                                            <button (click)="openEdit(post)" class="btn btn-action" title="{{'global_edit' | translate}}"><span class="mdi mdi-pencil text-warning"></span></button>
+                                            <!-- <button (click)="openDelete(post.id)" class="btn btn-action" title="{{'global_delete' | translate}}"><span class="mdi mdi-delete text-danger"></span></button> -->
+                                        </td>
+                                    </tr>
+                                </ng-template>
+                            </p-table>
+                            <div class="mt-2" *ngIf="showDataPost.length == 0">
+                                <i class="not-found-content">{{'global_not-found' | translate}}</i>
+                            </div>
+                        </div>
+            
+                    </div>
+                </div>
+            </div> 
+        </div>
+        <div class="card-footer text-center">
+            <div *ngIf="showDataPost.length > 0">
+                <ngb-pagination [(page)]="page"  [pageSize]="pageSize"
+                    [collectionSize]="totalPost" (pageChange)="pageChanged($event)" [boundaryLinks]="true" [maxSize]="5" [rotate]="true" [ellipses]="false"
+                    aria-label="Default pagination" class="pt-1 pagination-rounded d-flex justify-content-end">
+                </ngb-pagination>
+            </div>
+        </div>
+    </div>
+</div>
+<app-refuse-modal (onClick)="openRefuseConfirmModal($event)"></app-refuse-modal>
+<confirm-modal (onClick)="submit($event)" [title]="title" [content]="subTitle" [type]="modalType"></confirm-modal>
+<app-detail-confirmreport size="md"></app-detail-confirmreport>
+<app-update-confirmreport [extraCode]="extraCode" [extraSubCode]="extraSubCode" (onActionSuccess)="onActionSuccess($event)"></app-update-confirmreport>

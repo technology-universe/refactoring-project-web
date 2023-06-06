@@ -7,11 +7,11 @@
                         <searchbox [id]='"searchGas"' [value]="searchKey" (onSearch)="search($event)"></searchbox>
                     </div>
                 </form>
-                <button class="btn btn-warning btnHeader"><i class="mdi mdi-sync"></i>
+                <button class="btn btn-warning btnHeader" (click)="openSyncModal()"><em class="mdi mdi-sync"></em>
                     {{"log_system-sync" | translate}}</button>
-                <button class="btn btn-info btnHeader" (click)="hide()"><i class="mdi mdi-eye-off"></i> {{'hide' |
+                <button class="btn btn-info btnHeader" (click)="hide()"><em class="mdi mdi-eye-off"></em> {{'hide' |
                     translate}}</button>
-                <button class="btn btn-primary btnHeader" *ngIf="checkPermission(currentObjClass, _permissionCreateType)" (click)="create()"><i class="mdi mdi-plus"></i>
+                <button class="btn btn-primary btnHeader" *ngIf="checkPermission(currentObjClass, _permissionCreateType)" (click)="create()"><em class="mdi mdi-plus"></em>
                     {{"global_create" |
                     translate}}</button>
             </div>
@@ -20,7 +20,7 @@
     
     <div class="row mt-4">
         <div class="col-12 text-right">
-            <span class="badge---badge-success"><b class="font-8">{{'global_amount' | translate }} : {{allProdEqptGas.length}}</b></span>
+            <span class="badge---badge-success"><strong class="font-8">{{'global_amount' | translate }} : {{allProdEqptGas.length}}</strong></span>
         </div>
         <div class="col-12">
             <div class="table-responsive">
@@ -55,7 +55,7 @@
                     </table>
                 </perfect-scrollbar>
                 <div class="mt-2" *ngIf="allProdEqptGas.length == 0">
-                    <i class="not-found-content">{{'global_not-found' | translate}}</i>
+                    <em class="not-found-content">{{'global_not-found' | translate}}</em>
                 </div>
                 <ngb-pagination [(page)]="page" [pageSize]="pageSize" [collectionSize]="allProdEqptGas.length"
                     [boundaryLinks]="true" aria-label="Default pagination"
@@ -66,3 +66,4 @@
     </div>
 </div>
 <confirm-modal (onClick)="submit($event)" [title]="title" [content]="subTitle" [type]="modalType"></confirm-modal>
+<confirm-sync-modal (onClick)="submitSync()" [title]="titleSync" [content]="subTitleSync"></confirm-sync-modal>

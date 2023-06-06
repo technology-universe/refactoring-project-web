@@ -1,0 +1,11 @@
+tr td,tr th{
+    padding-top: 0.5rem;
+    padding-bottom: 0.5rem;
+}
+:host ::ng-deep {
+    #table {
+      .p-datatable-thead {
+        background-color: red !important;
+      }
+    }
+  }

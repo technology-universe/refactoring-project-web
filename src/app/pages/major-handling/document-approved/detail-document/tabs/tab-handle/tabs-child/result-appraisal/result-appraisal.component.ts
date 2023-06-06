@@ -529,7 +529,7 @@ export class ResultAppraisalComponent implements OnInit {
     let editResult = { ...this._basicInforData, ...this._detailInforData };
     editResult["appliedFields"] = this.appliedFields;
     delete editResult["Code"];
-    Object.keys(editResult).map(function (key, index) {
+    Object.keys(editResult).forEach(function (key, index) {
       editResult[key].value = editResult[key].value ? editResult[key].value : null;
     });
     if (this._data.shape.type === "Point" && this.editedLongitude != this._data.shape.coordinates[0] && this.editedLatitude != this._data.shape.coordinates[1]) {
@@ -632,7 +632,7 @@ export class ResultAppraisalComponent implements OnInit {
   }
   syncData() {
     for (const [key, value] of Object.entries(this._basicInforData)) {
-      Object.keys(this.enterpriseDpiData).map(function (keyObj, index) {
+      Object.keys(this.enterpriseDpiData).forEach(function (keyObj, index) {
         if (key.toLowerCase() === keyObj.toLowerCase()) value.value = this.enterpriseDpiData[keyObj];
         if (key.toLowerCase() === keyObj.toLowerCase() && keyObj.toLowerCase() === "economicsectors") {
           let ecoSecs = [];

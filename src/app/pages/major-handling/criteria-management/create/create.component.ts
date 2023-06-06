@@ -19,8 +19,10 @@ import { BPService } from '../../shared/services/bp.service';
 export class CreateComponent implements OnInit {
   @Output() onActionCompleted = new EventEmitter<object>();
   @Input() size: string;
+  @Input() type: string;
   @ViewChild('criteriaModal') modal: any;
   
+  title: string;
   closeResult: string;
   modalReference: NgbModalRef;
   actionType: string;
@@ -37,7 +39,6 @@ export class CreateComponent implements OnInit {
     private bpService: BPService) {
     if (!this.size) this.size = 'md'; //size: sm, md, lg
     if (!this.actionType) this.actionType = 'create';
-
     
     this.getAppraisalType()
     
@@ -48,6 +49,7 @@ export class CreateComponent implements OnInit {
   }
 
   ngOnInit(): void {
+    this.title = this.type === 'criteria' ? 'busi-proc-criteria-name' : 'busi-proc-criteria-info-name';
   }
 
   get name() {

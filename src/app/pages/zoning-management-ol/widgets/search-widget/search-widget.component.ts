@@ -13,11 +13,13 @@ import { AuthService } from '@core/services/auth/auth.service';
 import { UserPermissionService } from '@core/services/permission/services/user-permission.service';
 import { PermissionType } from '@core/services/permission/enums/permission.enum';
 import { SearchboxComponent } from '@reused/searchbox/searchbox.component';
+import { DecimalPipe } from '@angular/common';
 
 @Component({
   selector: 'search-widget',
   templateUrl: './search-widget.component.html',
-  styleUrls: ['./search-widget.component.scss']
+  styleUrls: ['./search-widget.component.scss'],
+  providers: [DecimalPipe]
 })
 export class SearchWidgetComponent implements OnInit {
 
@@ -89,7 +91,8 @@ export class SearchWidgetComponent implements OnInit {
     private pubSubService: PubSubService,
     private searchService: SearchService,
     private toast: ToastrService,
-    private authService: AuthService
+    private authService: AuthService,
+    private decimalPipe: DecimalPipe,
   ) {
   }
 
@@ -284,6 +287,8 @@ export class SearchWidgetComponent implements OnInit {
         else if (typeof item[code] === "object" && item[code].length === 0) value = 'global_false';
         else if (typeof item[code] === "object" && item[code].length > 0) value = 'global_true';
         else if (typeof item[code] === "string" || typeof item[code] === "number") value = item[code];
+
+        if (['int', 'long', 'float', 'double'].includes(field.dataType)) value = this.decimalPipe.transform(item[code], '1.0-10');
       } else {
         value = 'global_no-infor';
       }

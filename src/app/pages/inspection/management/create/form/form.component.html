@@ -9,7 +9,7 @@
                             <label class="title">{{"category-enterprise-code" | translate}}:</label>
                         </div>
                         <div class="col-9">
-                            <div class="content"><b>{{baseEntData.code}}</b></div>
+                            <div class="content"><strong>{{baseEntData.code}}</strong></div>
                         </div>
                     </div>
                     <div class="row">
@@ -27,8 +27,8 @@
                         </div>
                         <div class="col-9">
                             <div class="content" *ngIf="baseEntData.address">{{baseEntData.address}}</div>
-                            <div class="content" *ngIf="!baseEntData.address"><i
-                                    class="not-found-content">{{'global_no-infor' | translate}}</i></div>
+                            <div class="content" *ngIf="!baseEntData.address"><em
+                                    class="not-found-content">{{'global_no-infor' | translate}}</em></div>
                         </div>
                     </div>
                     <div class="row">
@@ -54,8 +54,8 @@
                     <div class="col-7 p-1">
                         <span class="ml-4 font-page-detail">{{fileInfoUploaded.length}} {{'global_view_uploaded_file' | translate}}</span>
                         <button (click)="openUploadFileModal()" class="btn btn-icon text-info"
-                        title="{{'digitized-records_upload_file' | translate}}"><i
-                            class="mdi mdi-upload"></i></button>
+                        title="{{'digitized-records_upload_file' | translate}}"><em
+                            class="mdi mdi-upload"></em></button>
                     </div>
                 </div>
             </div>

@@ -13,11 +13,13 @@ import { AuthService } from '@core/services/auth/auth.service';
 import { SearchboxComponent } from '@reused/searchbox/searchbox.component';
 import { UserPermissionService } from '@app/core/services/permission/services/user-permission.service';
 import { PermissionType } from '@app/core/services/permission/enums/permission.enum';
+import { DecimalPipe } from '@angular/common';
 
 @Component({
   selector: 'search-widget',
   templateUrl: './search-widget.component.html',
-  styleUrls: ['./search-widget.component.scss']
+  styleUrls: ['./search-widget.component.scss'],
+  providers: [DecimalPipe]
 })
 export class SearchWidgetComponent implements OnInit {
 
@@ -29,10 +31,10 @@ export class SearchWidgetComponent implements OnInit {
 
   @Input() set inputListLayers(value: LayerListModel[]) {
     this.listLayers = value;
-    for (const layer of this.listLayers) {
-      if (!this.checkPermission(layer, this._permissionType))
+    this.listLayers.forEach(async layer => {
+      if (!(await this.checkPermission(layer, this._permissionType)))
         this.listLayers = Basic.removeObj(this.listLayers, layer);
-    }
+    });
   }
 
   @Input() set inputSelectedLayerFields(value: LayerFieldsModel[]) {
@@ -103,7 +105,8 @@ export class SearchWidgetComponent implements OnInit {
     private pubSubService: PubSubService,
     private searchService: SearchService,
     private toast: ToastrService,
-    private authService: AuthService
+    private authService: AuthService,
+    private decimalPipe: DecimalPipe
   ) {
   }
 
@@ -240,8 +243,8 @@ export class SearchWidgetComponent implements OnInit {
     })
   }
 
-  checkPermission(objClass: LayerListModel, type: PermissionType) {
-    return this.userPermService.checkPermission(objClass, type)
+  async checkPermission(objClass: LayerListModel, type: PermissionType) {
+    return await this.userPermService.checkPermissionForMap(objClass, type)
   }
 
   //#endregion
@@ -298,6 +301,8 @@ export class SearchWidgetComponent implements OnInit {
         else if (typeof item[code] === "object" && item[code].length === 0) value = 'global_false';
         else if (typeof item[code] === "object" && item[code].length > 0) value = 'global_true';
         else if (typeof item[code] === "string" || typeof item[code] === "number") value = item[code];
+
+        if (['int', 'long', 'float', 'double'].includes(field.dataType)) value = this.decimalPipe.transform(item[code], '1.0-10');
       } else {
         value = 'global_no-infor';
       }

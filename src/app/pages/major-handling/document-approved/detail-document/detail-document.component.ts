@@ -50,7 +50,7 @@ export class DetailDocumentComponent implements OnInit {
   paymentList: any;
   content: string = '';
   amount: number = 0;
-  amountString: string = '';
+  // amountString: string = '';
   dvcCode: string = '';
   dvcStatus: string = '';
   mcdtCode: string = '';
@@ -323,19 +323,19 @@ export class DetailDocumentComponent implements OnInit {
             } else {
               this.syncMCDTPBDocStatus = 'CHƯA THỰC HIỆN ĐỒNG BỘ';
             }
-            this.amountString = '';
-            let arr = this.amount.toString().split('.')[0].split('');
-            let count = 0;
-            for (let i = arr.length - 1; i > -1; i--) {
-              count++;
-              if (count % 3 === 0 && i !== 0) {
-                arr[i] = ',' + arr[i];
-              }
-            }
-            this.amountString += arr.join('');
-            if (this.amount.toString().split('.')[1]) {
-              this.amountString = this.amountString + '.' + this.amount.toString().split('.')[1];
-            }
+            // this.amountString = '';
+            // let arr = this.amount.toString().split('.')[0].split('');
+            // let count = 0;
+            // for (let i = arr.length - 1; i > -1; i--) {
+            //   count++;
+            //   if (count % 3 === 0 && i !== 0) {
+            //     arr[i] = ',' + arr[i];
+            //   }
+            // }
+            // this.amountString += arr.join('');
+            // if (this.amount.toString().split('.')[1]) {
+            //   this.amountString = this.amountString + '.' + this.amount.toString().split('.')[1];
+            // }
             break;
           }
         }
@@ -379,5 +379,9 @@ export class DetailDocumentComponent implements OnInit {
       error => {
         this.toast.error(error.message);
       });
+  }
+
+  isValidCurrency(amount) {
+    return !isNaN(Number(amount));
   }
 }

@@ -83,8 +83,8 @@ export class Basic {
     }
 
     public static sort(array, byField, type) {
-        if (type = "asc") array.sort((a, b) => parseFloat(a[byField]) - parseFloat(b[byField]));
-        else if (type = "desc") array.sort((a, b) => parseFloat(b[byField]) - parseFloat(a[byField]));
+        if (type === "asc") array.sort((a, b) => parseFloat(a[byField]) - parseFloat(b[byField]));
+        else if (type === "desc") array.sort((a, b) => parseFloat(b[byField]) - parseFloat(a[byField]));
         return array;
     }
 
@@ -99,7 +99,7 @@ export class Basic {
         }
         arr = this.sort(arr, "sortField", type);
         let newObj = {};
-        arr.map(data => {
+        arr.forEach(data => {
             newObj[data.key] = data.value
         })
         return newObj

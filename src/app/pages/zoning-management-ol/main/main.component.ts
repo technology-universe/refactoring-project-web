@@ -52,6 +52,7 @@ import { NgxCaptureComponent } from 'ngx-capture';
 import { AddOnWidgetComponent } from '../widgets/add-on-widget/add-on-widget.component';
 import { ActivatedRoute } from '@angular/router';
 import { BasicService } from '@app/core/services/basic/basic.service';
+import { GlobalVariables } from '@app/core/constant/global-variables';
 
 @Component({
   selector: 'app-main',
@@ -80,6 +81,8 @@ export class MainComponent implements AfterViewInit {
   //#endregion
 
   //#region Constant
+
+  private readonly PROVINCE_NAME = GlobalVariables.provinceName;
 
   //#endregion
 
@@ -1442,7 +1445,7 @@ export class MainComponent implements AfterViewInit {
 
         this.addingFeatureDistWardCoord = result;
 
-        // Kiểm tra ngoài tỉnh Bình Dương
+        // Kiểm tra ngoài tỉnh
         if (!districtProperties || !wardProperties) {
           result.error = "editor-widget-add_feature_error";
         }
@@ -1590,7 +1593,7 @@ export class MainComponent implements AfterViewInit {
       const wardProperties = this.mapService.getWardPropertiesFeature(wardVectorImageSource, coordinates);
 
       if (!districtProperties || !wardProperties) {
-        this.toast.error(this.translate.instant("editor-widget-add_feature_error"));
+        this.toast.error(this.translate.instant("editor-widget-add_feature_error").replace("{provinceName}", this.PROVINCE_NAME));
         return;
       }
 
@@ -1875,7 +1878,7 @@ export class MainComponent implements AfterViewInit {
         },
       };
 
-      // Kiểm tra ngoài tỉnh Bình Dương
+      // Kiểm tra ngoài tỉnh
       if (!districtProperties || !wardProperties) {
         result.error = "editor-widget-add_feature_error";
       }

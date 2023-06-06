@@ -9,19 +9,35 @@
                 <p><span>{{'busi-proc-config-procstep_base_step_name' | translate}}:</span> {{selectedBaseStep.name}}</p>
                 <p><span>{{'busi-proc-config-procstep_base_step_code' | translate}}:</span> {{selectedBaseStep.code}}</p>
                 <p><span>{{'busi-proc-permission-permission_user_title' | translate}}:</span> {{totalUserBPPermissions}} {{'busi-proc-permission-user' | translate}}</p>
-            </div> 
+            </div>
+            <p>
+                <span class="content"><span>{{'deparmant' | translate}}:</span></span>
+                <p-dropdown
+                [(ngModel)]="selectedDepartment"
+                [options]="listDepartment"
+                [optionLabel]="'name'"
+                [filter]="true"
+                [emptyMessage]="'global_not-found' | translate"
+                [emptyFilterMessage]="'global_not-found' | translate"
+                [styleClass]="'w-50'"
+                [panelStyleClass]="'w-50'"
+                [tooltipPosition]="'bottom'"
+                [tooltip]="selectedDepartment?.name"
+                (onChange)="handleChangeDepartment()"
+                ></p-dropdown>
+            </p>
             <div class="row">
                 <div class="col-12 pt-0">
                     <div class="group-right-items row">
-                        <button class="btn btn-primary" (click)="openCreateModal()"><i class="mdi mdi-plus"></i> {{"busi-proc-permission-user_adding" | translate}}</button>
+                        <button class="btn btn-primary" (click)="openCreateModal()"><em class="mdi mdi-plus"></em> {{"busi-proc-permission-user_adding" | translate}}</button>
                     </div>
                 </div>
             </div>
             <div class="col-12 text-right">
-                <span class="badge---badge-success"><b class="font-8">{{'global_amount' | translate }} : {{totalUserBPPermissions}}</b></span>
+                <span class="badge---badge-success"><strong class="font-8">{{'global_amount' | translate }} : {{totalUserBPPermissions}}</strong></span>
             </div>
             <div class="table-responsive">
-                <perfect-scrollbar [config]="scrollbarConfig" style="height: calc(100vh - 26em);" *ngIf="totalUserBPPermissions > 0">
+                <perfect-scrollbar [config]="scrollbarConfig" style="height: calc(100vh - 29.5em);" *ngIf="totalUserBPPermissions > 0">
                     <table class="table table-hover">
                         <thead class="table-light">
                             <tr class="header-table-fix">
@@ -37,7 +53,7 @@
                                 <td *ngIf="!userPerm.user">
                                     <span class="avatar-title bg-secondary">?</span>
                                 </td>
-                                <td *ngIf="!userPerm.user" colspan="3"><i class="not-found-content">{{'busi-proc-config-procstep_deleted_user' | translate}}</i></td>
+                                <td *ngIf="!userPerm.user" colspan="3"><em class="not-found-content">{{'busi-proc-config-procstep_deleted_user' | translate}}</em></td>
                                 <td *ngIf="userPerm.user">
                                     <img *ngIf="checkAvatarUrl(userPerm.user.avatarUrl)" src="{{userPerm.user.avatarUrl}}" class="img-fluid userlist-img" alt="">
                                     <span *ngIf="!checkAvatarUrl(userPerm.user.avatarUrl) && userPerm.user.firstName && userPerm.user.lastName" class="avatar-title bg-primary">{{userPerm.user.lastName.charAt(0)}}{{userPerm.user.firstName.charAt(0)}}</span>
@@ -53,7 +69,7 @@
                     </table>
                 </perfect-scrollbar>
                 <div class="mt-2" *ngIf="totalUserBPPermissions == 0">
-                    <i class="not-found-content">{{'global_not-found' | translate}}</i>
+                    <em class="not-found-content">{{'global_not-found' | translate}}</em>
                 </div>
             </div>
         </div>
@@ -65,5 +81,5 @@
         aria-label="Default pagination" class="pagination-rounded d-flex justify-content-end"></ngb-pagination>
     </div>
 </div>
-<config-modal (onClick)="submit($event)"></config-modal>
+<config-modal (onClick)="submit($event)" [listDepartment]="listDepartment"></config-modal>
 <confirm-modal #deleteModal (onClick)="delete($event)" [title]="title" [content]="subTitle" [type]="modalType"></confirm-modal>

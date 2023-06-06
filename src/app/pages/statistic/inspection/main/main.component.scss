@@ -39,10 +39,10 @@ label {
 
 .header-stats {
     background-color: white; 
-    padding:0.8rem; 
+    padding: 0.5rem 0.8rem; 
     width: 100%; 
-    height: 57.58px;
-    margin-bottom: 0.7rem;
+    // height: 57.58px;
+    // margin-bottom: 0.7rem;
 
     display: table;
     .header-btn {
@@ -87,9 +87,10 @@ label {
     margin-right: 10px;
 }
 
-:host ::ng-deep .boxwidth span.text-overflow{
+:host .boxwidth span.text-overflow{
     padding-left: 0 !important; 
 }
 .bodystatistic{
     padding-top: 0 !important;
+    padding-bottom: 0 !important;
 }

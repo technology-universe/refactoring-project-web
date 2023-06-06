@@ -11,6 +11,7 @@ import { PerfectScrollbarConfigInterface } from 'ngx-perfect-scrollbar';
 import { ToastrService } from 'ngx-toastr';
 import { ChildTableModel, EnterpriseModelUser, LayerFieldsModel, ObjFieldModel, UserModel } from '../share/subtable.model';
 import { SubtableService } from '../share/subtable.service';
+import { ResendComponent } from './resend/resend.component';
 
 @Component({
   selector: 'app-subtable-main',
@@ -20,7 +21,7 @@ import { SubtableService } from '../share/subtable.service';
 export class SubtableMainComponent implements OnInit {
   objectData = [];
   page: number = 1;
-  pageSize: number = 5;
+  pageSize: number = 10;
   // totalDocs:number;
   // listDocs: any[] = [];
   _listDocs: any[] = [];
@@ -34,6 +35,8 @@ export class SubtableMainComponent implements OnInit {
   layerFields: any[] = [];
   searchKey: string = "";
 
+  currentChild:any;
+  currentI:any;
 
   itemClicked: number;
   layerCode: string;
@@ -73,10 +76,13 @@ export class SubtableMainComponent implements OnInit {
   selectboxTitleEnterprise: string = "search-widget-selectbox_enterprise"
   selectboxTitleIndustry: string;
 
+  //
+  censorshipStatusSub:string = 'CensorshipStatus';
+  statusSub:string = 'Status';
+
   scrollbarConfig: PerfectScrollbarConfigInterface = { suppressScrollX: false };
   @ViewChild('searchBusinessId') _selectboxEnt: SelectboxWSearchComponent;
-
-
+  @ViewChild(ResendComponent) resendModal;
   constructor(
     // public activatedRoute: ActivatedRoute,
     public routerService: Router,
@@ -106,10 +112,10 @@ export class SubtableMainComponent implements OnInit {
                 this.showOrHidenButton = false;
                 this.showOrHidenNotify = false;
                 this.showOrHidenSubTable = true;
-                this.businessCode = this.currentUser.enterprise?.code
-                this.layerCode = this.currentUser.enterprise?.objClassCode
-                this.codeOfIndustrialCluster = this.currentUser.enterprise?.parentCode ? this.currentUser.enterprise?.parentCode : ''
-                this.layerSubCode = this.currentUser.enterprise?.objClassSubCode ? this.currentUser.enterprise?.objClassSubCode : ""
+                this.businessCode = this.currentUser.enterprise?.code;
+                this.layerCode = this.currentUser.enterprise?.objClassCode;
+                this.codeOfIndustrialCluster = this.currentUser.enterprise?.parentCode ? this.currentUser.enterprise?.parentCode : '';
+                this.layerSubCode = this.currentUser.enterprise?.objClassSubCode ? this.currentUser.enterprise?.objClassSubCode : '';
                 this.loadObjFieldsData();
                 this.getdataObj();
                 this.loadLinkTable();
@@ -361,12 +367,7 @@ export class SubtableMainComponent implements OnInit {
       this.subtableService.getInfoLayerById(layer, code).subscribe(rs => {
         let result = rs as ApiReturnModel;
         if (result.code == 0) {
-          if (this.layerCode == 'IndustrialClusterEnt') {
-            this.showingData = result.data;
-          }
-          else {
-            this.showingData = result.data;
-          }
+          this.showingData = result.data;
           this.setValue();
           if (this.currentUser?.enterprise?.accept != '1') {
             this.showOrHidenButton = true;
@@ -510,6 +511,8 @@ export class SubtableMainComponent implements OnInit {
     return false
   }
   openLinkTableModal(child, i) {
+    this.currentChild = child;
+    this.currentI = i;
     this.showOrHidenCreatReport = true;
     this.layerCodeChild = child?.code
     this.layerSubCodeChild = child?.subCode ? child?.subCode : '';
@@ -528,9 +531,9 @@ export class SubtableMainComponent implements OnInit {
   getLayerFields(layerCode, layerSubCode) {
     this.subtableService.getListObjFieldsByCode(layerCode, layerSubCode).subscribe(rs => {
       let result = rs as ApiReturnModel;
-      if (result.code == 0) {
-
+      if (result.code == 0) { 
         this.layerFields = result.data as LayerFieldsModel[];
+        this.customFields();
         this.loadData(this.layerCodeChild, this.layerSubCodeChild, this.businessCode, this.searchKey, this.codeOfIndustrialCluster);
 
       } else {
@@ -552,7 +555,8 @@ export class SubtableMainComponent implements OnInit {
         this.allDataTable = result.data;
         this._listDocs = result.data;
         // this.getLayerFields(data.objClassCode, subCode);
-        this.getData();
+        // this.getData();
+        this.changePage();
       } else {
         if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
       }
@@ -561,54 +565,54 @@ export class SubtableMainComponent implements OnInit {
       this.toast.error(error.message);
     })
   }
-  getData() {
-    this.objectData = [];
-    this.dataTable = [];
-    this.dataTableFilter = []
-    this.newData = []
-
-    if (this.allDataTable.length > 0) {
-      const valueToRemove = ["shape", "objectId", "status", "id"];
-      const dateFormat = ["statusUpdAt", "updatedAt", "createdAt", "certExpDate", "certIssuedDate", "certExpDate", "certIssuedDate", "time", "endingDate", "startingDate", "startingDate"]
-      for (let a = 0; a < valueToRemove.length; a++) {
-        this.layerFields = this.layerFields.filter(item => item.code.toLowerCase() !== valueToRemove[a].toLowerCase());
-      }
-      this.layerFields.forEach(item => this.objectData.push(item.name));
-      for (let i = 0; i < this.allDataTable.length; i++) {
-        let objectData = Object.keys(this.allDataTable[i]);
-        let _dataDetail = {}
-        for (let key of objectData) {
-          let b = this.layerFields.filter(item => item.code.toLowerCase() == key.toLowerCase());
-          const obj = this.allDataTable[i][key];
-          let a = dateFormat.filter(item => item == key)
-          if (a.length > 0) {
-            this.allDataTable[i][key] = this.FormatDateToDDMMYYY(this.allDataTable[i][key])
-          }
-          if (obj instanceof Object) {
-            this.allDataTable[i][key] = obj.name;
-          }
-
-
-          if (b.length == 0) {
-            _dataDetail[key] = this.allDataTable[i][key];
-
-          }
-          if (b.length > 0) {
-            _dataDetail[b[0].name] = this.allDataTable[i][key];
-
-          }
-        }
-        this.newData.push(_dataDetail);
-      }
-      this.dataTableFilter = this.newData;
-    }
-
-    this.changePage();
-
+  customFields(){
+    const valueToRemove = ["shape", "objectId", "id", "code", "businesscode"]; 
+    this.objectData = this.layerFields.filter(item => !valueToRemove.includes(item.code.toLowerCase()));
   }
+  // getData() {
+  //   this.objectData = [];
+  //   this.dataTable = [];
+  //   this.dataTableFilter = []
+  //   this.newData = []
+
+  //   if (this.allDataTable.length > 0) {
+  //     const valueToRemove = ["shape", "objectId", "id", "code", "businesscode"]; 
+  //     const dateFormat = ["statusUpdAt", "updatedAt", "createdAt", "certExpDate", "certIssuedDate", "certExpDate", "certIssuedDate", "time", "endingDate", "startingDate", "startingDate"]
+  //     this.layerFields = this.layerFields.filter(item => !valueToRemove.includes(item.code.toLowerCase()));
+  //     this.objectData = this.layerFields;
+
+  //     for (let i = 0; i < this.allDataTable.length; i++) {
+  //       let objectData = Object.keys(this.allDataTable[i]);
+  //       let _dataDetail = {}
+  //       for (let key of objectData) {
+  //         let b = this.layerFields.filter(item => item.code.toLowerCase() == key.toLowerCase());
+  //         const obj = this.allDataTable[i][key];
+  //         let a = dateFormat.filter(item => item.toLowerCase() == key.toLowerCase())
+  //         if (a.length > 0) {
+  //           this.allDataTable[i][key] = this.FormatDateToDDMMYYY(this.allDataTable[i][key])
+  //         }
+  //         // status UI
+  //         if(obj instanceof Object && (key.toLowerCase() == 'status' || key.toLowerCase() == 'censorshipstatus' )){
+  //           this.allDataTable[i][key].styleUI = JSON.parse(obj.styleUI);
+  //         }
+  //         //
+  //         if (b.length == 0) {
+  //           _dataDetail[key] = this.allDataTable[i][key];
+  //         }
+  //         if (b.length > 0) {
+  //           _dataDetail[b[0].code] = this.allDataTable[i][key];
+  //         }
+  //       }
+  //       this.newData.push(_dataDetail);
+  //     }
+  //     this.dataTableFilter = this.newData;
+  //   }
+
+  //   this.changePage();
+  // }
   changePage() {
-    this.collectionSize = this.dataTableFilter.length;
-    this.dataTable = this.dataTableFilter.map((user, i) => ({ id: i + 1, ...user }))
+    this.collectionSize = this.allDataTable.length;
+    this.dataTable = this.allDataTable.map((user, i) => ({ id: i + 1, ...user }))
       .slice((this.page - 1) * this.pageSize, (this.page - 1) * this.pageSize + this.pageSize);
   }
 
@@ -622,8 +626,8 @@ export class SubtableMainComponent implements OnInit {
   }
   search($event) {
     this.page = 1;
-    let a = $event;
-    let sear = a.trim().toLowerCase();
+    let a = $event.search_string;
+    let sear = decodeURIComponent(a.trim().toLowerCase()) ;
     if (a == '') {
       this.dataTableFilter = this.newData;
     }
@@ -649,10 +653,69 @@ export class SubtableMainComponent implements OnInit {
     // this.loadData(this.layerCodeChild, this.layerSubCodeChild, this.businessCode, this.searchKey);
 
   }
+
   // changePage($event) {
   //   this.page = $event as number;
   //   // this.changeIndex();
   //   this.loadData(this.layerCodeChild, this.layerSubCodeChild, this.businessCode, this.searchKey);
   // }
   // end table
+
+  //
+  checkArray(row, item){
+    let obj = row[Basic.lowercaseFirstLetter(item.code)];
+    if(Array.isArray(obj)){
+      return true
+    }
+    return false
+  }
+
+  returnData(row, item){
+    let obj = row[Basic.lowercaseFirstLetter(item.code)] ? row[Basic.lowercaseFirstLetter(item.code)] : '';
+    if(Array.isArray(obj)){
+      if(obj.length > 0){
+        let returnVal = '';
+        for (let data of obj) {
+          if (returnVal == "") returnVal = returnVal.concat(data.name);
+          else returnVal = returnVal.concat("<br>" + data.name);
+        }
+        return returnVal;
+      }
+    }
+    if (obj instanceof Object) {
+      return obj.name;
+    }
+    // if(this.dateFormat.some(a=>a.toLowerCase() == item.code.toLowerCase()) && obj){
+    //   return this.formatDate(obj);
+    // }
+    if(obj && item.dataType && item.dataType.toLowerCase().includes('date')){
+      return Basic.formatDateTime(obj);
+    }
+    return obj;     
+  }
+  returnStatus(row:any,code:string){
+    row['statusUI'] = JSON.parse(row[Basic.lowercaseFirstLetter(code)].styleUI);
+    return  row['statusUI'];
+  }
+  
+  formatDate(date: string){
+    return Basic.formatDateTime(date);
+  }
+  checkIsReject(row:any){
+    let keys = Object.keys(row);
+    let censorshipstatus = keys.find(x=>x.toLowerCase() == 'censorshipstatus');
+    if(censorshipstatus){
+      return row[censorshipstatus].code == '2';
+    }
+    return false;
+  }
+  
+  resend(row:any){
+    this.resendModal.open(row,this.layerFields)
+  }
+
+  onActionSuccess($event:any){
+    this.resendModal.close();
+    this.openLinkTableModal(this.currentChild, this.currentI);
+  }
 }

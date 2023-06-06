@@ -24,11 +24,13 @@ import { environment } from "@env/environment";
 import { SearchStatusEnum } from "../../shared/enums/search-status.enum";
 import { SearchWidgetConfig } from "@app/pages/zoning-management-ol/widgets/search-widget/search-widget.config";
 import { FeatureStatusEnum } from "../../shared/enums/feature-status.enum";
+import { DecimalPipe } from '@angular/common';
 
 @Component({
   selector: "history-viewer",
   templateUrl: "./history-viewer.component.html",
   styleUrls: ["./history-viewer.component.scss"],
+  providers: [DecimalPipe]
 })
 export class HistoryViewerComponent implements OnInit {
   arcgisServerUrl: string = environment.ARCGIS_SERVER_URL;
@@ -85,7 +87,8 @@ export class HistoryViewerComponent implements OnInit {
     public translate: TranslateService,
     private layerListService: LayerListService,
     private toast: ToastrService,
-    private authService: AuthService
+    private authService: AuthService,
+    private decimalPipe: DecimalPipe,
   ) {
     this.userId = CacheAll.getCookie(CacheConst.USER_ID);
   }
@@ -327,6 +330,8 @@ export class HistoryViewerComponent implements OnInit {
         else if (typeof item[code] === "object" && item[code].length === 0) value = 'global_false';
         else if (typeof item[code] === "object" && item[code].length > 0) value = 'global_true';
         else if (typeof item[code] === "string" || typeof item[code] === "number") value = item[code];
+
+        if (['int', 'long', 'float', 'double'].includes(field.dataType)) value = this.decimalPipe.transform(item[code], '1.0-10');
       } else {
         value = 'global_no-infor';
       }

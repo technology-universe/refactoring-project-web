@@ -8,6 +8,7 @@ import { PerfectScrollbarConfigInterface } from 'ngx-perfect-scrollbar';
 import { ToastrService } from 'ngx-toastr';
 import { ReportService } from '../../shared/services/report.service';
 import { criteria } from '../../shared/sharemodles/models';
+import { GlobalVariables } from '@app/core/constant/global-variables';
 
 @Component({
   selector: 'stats-tabs-count',
@@ -442,7 +443,7 @@ export class TabsCountComponent implements OnInit {
 
   checkTitleArea() {
     if (this.typeLocation == 'district') {
-      this.title = this.title + ' thuộc địa bàn tỉnh Bình Dương';
+      this.title = this.title + ' thuộc địa bàn tỉnh ' + GlobalVariables.provinceName;
       this.checkTitleTime();
     }
     if (this.typeLocation == 'ward') {

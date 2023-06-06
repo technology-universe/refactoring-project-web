@@ -87,6 +87,17 @@ export class LayerListService {
       .replace("{searchKey}", searchKey);
     return this.http.get(url);
   }
+
+  getLayerFieldsByDataType(layerCode: string, layerSubCode: string, searchKey: string, dataType: string) {
+    if (!layerSubCode) layerSubCode = ""
+
+    const url = this.systemApiUrl.concat(LayerConstant.LAYER_GET_FIELDS_BY_DATATYPE).replace("{layer_code}", layerCode)
+      .replace("{layer_subCode}", layerSubCode)
+      .replace("{searchKey}", searchKey)
+      .replace("{dataType}", dataType);
+    return this.http.get(url);
+  }
+
   getLayerFieldsWithSearchV2(layerCode: string, layerSubCode: string, searchKey: string) {
     if (!layerSubCode) layerSubCode = ""
 

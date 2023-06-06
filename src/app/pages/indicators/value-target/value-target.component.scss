@@ -2,7 +2,7 @@
     margin-bottom: 0.4rem !important;
 }
 
-p-treeTable {
+.p-treetable {
     
     th, td {
         width: 120px !important;
@@ -23,28 +23,26 @@ p-treeTable {
     }
 }
 
-:host ::ng-deep {
-    /* .p-treetable-scrollable-body {
-        margin-right: -8px !important;
-    }    
+/* .p-treetable-scrollable-body {
+    margin-right: -8px !important;
+}    
 
-    .p-treetable-scrollable-body::-webkit-scrollbar {
-        width: 25px !important;
-        height: 25px !important;
-    } */
-    .p-treetable-frozen-view .p-treetable-scrollable-body {
-        overflow-x: scroll;
-        > div {
-            // Fix lỗi lệch dòng khi: data ít dẫn đến không hiện scrollbar
-            height: 0px !important;
-        }
+.p-treetable-scrollable-body::-webkit-scrollbar {
+    width: 25px !important;
+    height: 25px !important;
+} */
+.p-treetable-frozen-view .p-treetable-scrollable-body {
+    overflow-x: scroll;
+    > div {
+        // Fix lỗi lệch dòng khi: data ít dẫn đến không hiện scrollbar
+        height: 0px !important;
     }
+}
 
-    .p-treetable-frozen-view .p-treetable-scrollable-header .p-treetable-scrollable-header-table {
-        height: 130px !important;
-    }
+.p-treetable-frozen-view .p-treetable-scrollable-header .p-treetable-scrollable-header-table {
+    height: 130px !important;
+}
 
-    .p-treetable-unfrozen-view .p-treetable-scrollable-header .p-treetable-scrollable-header-table {
-        height: 130px !important;
-    }
+.p-treetable-unfrozen-view .p-treetable-scrollable-header .p-treetable-scrollable-header-table {
+    height: 130px !important;
 }

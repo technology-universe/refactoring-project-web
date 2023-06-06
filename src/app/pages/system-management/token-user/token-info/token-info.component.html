@@ -1,6 +1,6 @@
 <div class="col-12 mb-4">
     <div class="pull-right">
-        <button class="btn btn-primary" (click)="createToken()"><i class="mdi mdi-plus"></i> {{"global_create" |
+        <button class="btn btn-primary" (click)="createToken()"><em class="mdi mdi-plus"></em> {{"global_create" |
             translate}}</button>
     </div>
 </div>
@@ -36,7 +36,7 @@
                         {{tokenInfo.note}}
                     </p>
                     <p *ngIf="!tokenInfo.note" class="mb-1 font-weight-600">
-                        <i>{{'global_no-infor' | translate}}</i>
+                        <em>{{'global_no-infor' | translate}}</em>
                     </p>
                 </td>
                 <td>

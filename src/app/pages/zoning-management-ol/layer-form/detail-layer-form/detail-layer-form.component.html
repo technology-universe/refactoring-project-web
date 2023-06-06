@@ -8,8 +8,8 @@
     <div class="card-header">
         <div class="row">
             <h3 class="page-title text-uppercase">
-                <button class="btn btn-exit" title="{{'global_back' | translate}}" (click)="back()"><i
-                        class="mdi mdi-keyboard-backspace"></i></button>
+                <button class="btn btn-exit" title="{{'global_back' | translate}}" (click)="back()"><em
+                        class="mdi mdi-keyboard-backspace"></em></button>
             </h3>
             <h4 class="title font-weight-bold pt-2 pl-2">
                 <span>{{ title }}</span>
@@ -26,24 +26,25 @@
                                 {{ data.name }}:</p>
                             <div class="col-lg-5 col-md-4">
                                 <span *ngIf="data.value && isString(data.value)">{{ data.value }}</span>
-                                <span *ngIf="data.value && !isString(data.value)">{{ data.value.name }}</span>
+                                <span *ngIf="data.value && !isString(data.value) && !isNumber(data.dataType)">{{ data.value.name }}</span>
+                                <span *ngIf="data.value && !isString(data.value) && isNumber(data.dataType)">{{ data.value | number : '1.0-10' }}</span>
                                 <span *ngIf="data.code == 'IsActive' && data.value == '0'"><input type="checkbox"
                                         disabled></span>
                                 <span *ngIf="data.code == 'IsActive' && data.value == '1'"><input type="checkbox"
                                         checked disabled></span>
-                                <span *ngIf="!data.value" class="not-found-content"><i>{{'global_no-infor' |
-                                        translate}}</i></span>
+                                <span *ngIf="!data.value" class="not-found-content"><em>{{'global_no-infor' |
+                                        translate}}</em></span>
                             </div>
                             <div *ngIf="data.code == 'AttachedFile'" class="col-lg-2 col-md-2">
                                 <button class="btn btn-warning ml-2" title="{{'file-download-title' | translate}}"
                                     (click)="downloadFile()">
-                                    <i class="mdi mdi-download"></i></button>
+                                    <em class="mdi mdi-download"></em></button>
                             </div>
                             <div *ngIf="isShowDetailPlan(data.code)" class="col-lg-2 col-md-2">
                                 <button class="btn btn-success ml-2"
                                     title="{{'zoning-management-detail-button' | translate}}"
                                     (click)="openPlanningDetail(getValuePlanning(data.code))">
-                                    <i class="mdi mdi-dots-horizontal"></i></button>
+                                    <em class="mdi mdi-dots-horizontal"></em></button>
                             </div>
                         </div>
                     </div>
@@ -52,25 +53,26 @@
                             <p class="col-form-p col-lg-5 col-md-6 font-weight-bold">
                                 {{ data.name }}:</p>
                             <div class="col-lg-5 col-md-4">
-                                <span *ngIf="data.value && data.code !== 'IsActive' && isString(data.value)">{{ data.value }}</span>
-                                <span *ngIf="data.value && data.code !== 'IsActive' && !isString(data.value)">{{ data.value.name }}</span>
+                                <span *ngIf="data.value && data.code !== 'IsActive' && isString(data.value)">{{ data.value }}</span>                               
+                                <span *ngIf="data.value && data.code !== 'IsActive' && !isString(data.value) && !isNumber(data.dataType)">{{ data.value.name }}</span>
+                                <span *ngIf="data.value && data.code !== 'IsActive' && !isString(data.value) && isNumber(data.dataType)">{{ data.value | number : '1.0-10' }}</span>
                                 <span *ngIf="data.code == 'IsActive' && data.value == '0'"><input type="checkbox"
                                         disabled></span>
                                 <span *ngIf="data.code == 'IsActive' && data.value == '1'"><input type="checkbox"
                                         checked disabled></span>
-                                <span *ngIf="!data.value" class="not-found-content"><i>{{'global_no-infor' |
-                                        translate}}</i></span>
+                                <span *ngIf="!data.value" class="not-found-content"><em>{{'global_no-infor' |
+                                        translate}}</em></span>
                             </div>
                             <div *ngIf="data.code == 'AttachedFile'" class="col-lg-2 col-md-2">
                                 <button class="btn btn-warning ml-2" title="{{'file-download-title' | translate}}"
                                     (click)="downloadFile()">
-                                    <i class="mdi mdi-download"></i></button>
+                                    <em class="mdi mdi-download"></em></button>
                             </div>
                             <div *ngIf="isShowDetailPlan(data.code)" class="col-lg-2 col-md-2">
                                 <button class="btn btn-success ml-2"
                                     title="{{'zoning-management-detail-button' | translate}}"
                                     (click)="openPlanningDetail(getValuePlanning(data.code))">
-                                    <i class="mdi mdi-dots-horizontal"></i></button>
+                                    <em class="mdi mdi-dots-horizontal"></em></button>
                             </div>
                         </div>
                     </div>

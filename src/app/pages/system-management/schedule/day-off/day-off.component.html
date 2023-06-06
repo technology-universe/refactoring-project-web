@@ -1,7 +1,7 @@
 <div class="content-wrapper">
     <div class="page-header">
         <h3 class="page-title text-uppercase">
-            <button class="btn btn-exit" title="{{'global_back' | translate}}" routerLink="/system-management/schedule"><i class="mdi mdi-keyboard-backspace"></i></button>
+            <button class="btn btn-exit" title="{{'global_back' | translate}}" routerLink="/system-management/schedule"><em class="mdi mdi-keyboard-backspace"></em></button>
        </h3>
         <nav class="breadcrumb-nav" aria-label="breadcrumb">
             <ol class="breadcrumb">
@@ -23,13 +23,13 @@
                         <form class="app-search mr-2">
                             <searchbox [id]='"searchForDayOffSchedule"' [value]="searchKey" (onSearch)="search($event)"></searchbox>
                         </form>
-                        <button class="btn btn-primary" (click)="create()"><i class="mdi mdi-plus"></i> {{"global_create" | translate}}</button>
+                        <button class="btn btn-primary" (click)="create()"><em class="mdi mdi-plus"></em> {{"global_create" | translate}}</button>
                     </div>
                 </div>
             </div>
             <div class="row">
                 <div class="col-12 text-right">
-                    <span class="badge---badge-success"><b class="font-8">{{'global_amount' | translate }} : {{listDayOffSchedule.length}}</b></span>
+                    <span class="badge---badge-success"><strong class="font-8">{{'global_amount' | translate }} : {{listDayOffSchedule.length}}</strong></span>
                 </div>
                 <div class="col-12 pt-0 pb-0">
                     <div class="table-responsive">
@@ -37,7 +37,7 @@
                             <table class="table table-hover fixed-width">
                                 <thead class="table-light">
                                     <tr class="header-table-fix">
-                                        <th class="row-w-60 text-center">{{'global_order_num-min' | translate}}</th>                            
+                                        <th class="row-w-60 text-center index-col">{{'global_order_num-min' | translate}}</th>                            
                                         <th>{{'schedule-day_off_name' | translate}}</th>
                                         <th class="row-w-150 text-center">{{'schedule-day_off_start' | translate}}</th>
                                         <th class="row-w-150 text-center">{{'schedule-day_off_stop' | translate}}</th>
@@ -57,7 +57,7 @@
                                         <td class="text-center">
                                             <p class="mb-0">{{formatDate(dayOff.endDate)}}</p>
                                         </td>
-                                        <td *ngIf="dayOff.shifts.length == 0"><p class="not-found-content"><i>{{'global_no-infor' | translate}}</i></p></td>
+                                        <td *ngIf="dayOff.shifts.length == 0"><p class="not-found-content"><em>{{'global_no-infor' | translate}}</em></p></td>
                                         <td class="text-center">
                                             <ng-container *ngFor="let shift of dayOff.shifts">
                                                 <span *ngIf="shift === 'M'"><label class="badge badge-pill badge-bg-primary">{{'global-morning' | translate}}</label></span>
@@ -74,7 +74,7 @@
                             </table>
                         </perfect-scrollbar>
                         <div class="mt-2" *ngIf="showingDayOffSchedule.length == 0">
-                            <i class="not-found-content">{{'schedule-day_off_not_found' | translate}}</i>
+                            <em class="not-found-content">{{'schedule-day_off_not_found' | translate}}</em>
                         </div>  
                     </div>
                 </div>

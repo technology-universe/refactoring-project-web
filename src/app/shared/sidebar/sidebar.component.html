@@ -45,7 +45,7 @@
           title="{{ 'global_collapse' | translate }}"
           (click)="hiddenSidebar()"
         >
-          <i class="mdi mdi-menu"></i>
+          <em class="mdi mdi-menu"></em>
         </button>
       </a>
       <div
@@ -54,18 +54,18 @@
         aria-labelledby="profileDropdown"
       >
         <a class="dropdown-item" [routerLink]="['/user']">
-          <i class="mdi mdi-account-circle-outline mr-2 text-success"></i>
+          <em class="mdi mdi-account-circle-outline mr-2 text-success"></em>
           {{ "auth_user-detail" | translate }}
         </a>
         <a class="dropdown-item" [routerLink]="['/user/update-information']">
-          <i class="mdi mdi-account-settings mr-2 text-primary"></i>
+          <em class="mdi mdi-account-settings mr-2 text-primary"></em>
           {{ "auth_user-settings" | translate }}
         </a>
         <a class="dropdown-item" [routerLink]="['/user/change-password']">
-          <i
+          <em
             class="mdi mdi-shield-key-outline mr-2"
             style="color: darkorange"
-          ></i>
+          ></em>
           {{ "auth_user-change_pass" | translate }}
         </a>
         <a
@@ -73,7 +73,7 @@
           [routerLink]="['/user/schedule/work']"
           *ngIf="!isEnt"
         >
-          <i class="mdi mdi-calendar-month mr-2 text-info"></i>
+          <em class="mdi mdi-calendar-month mr-2 text-info"></em>
           {{ "auth_user-schedule" | translate }}
         </a>
         <a
@@ -81,14 +81,14 @@
           (click)="openNotificationCenter()"
           *ngIf="!isEnt"
         >
-          <i
+          <em
             *ngIf="totalNotifications && totalNotifications > 0"
             class="mdi mdi-bell-ring mr-2 text-warning"
-          ></i>
-          <i
+          ></em>
+          <em
             *ngIf="totalNotifications == 0"
             class="mdi mdi-bell mr-2 text-secondary"
-          ></i>
+          ></em>
           {{ "auth_user-notification" | translate }}
           <span
             *ngIf="totalNotifications && totalNotifications > 0"
@@ -101,7 +101,7 @@
         </a>
         <div class="dropdown-divider"></div>
         <a class="dropdown-item" (click)="submitLogout()">
-          <i class="mdi mdi-logout mr-2 text-danger"></i>
+          <em class="mdi mdi-logout mr-2 text-danger"></em>
           {{ "auth_logout" | translate }}
         </a>
       </div>
@@ -118,11 +118,11 @@
             <li
               class="nav-item"
               *ngIf="isAdmin || (!isAdmin && !data.isAdmin)"
-              [ngClass]="{ active: activeUrl.includes(data.routerLink) }"
+              [ngClass]="{ active: activeRouterLink(data.routerLink, 1) }"
             >
               <a class="nav-link" routerLink="{{ data.routerLink }}">
                 <span class="menu-title">{{ data.name | translate }}</span>
-                <i class="mdi {{ data.icon }} menu-icon"></i>
+                <em class="mdi {{ data.icon }} menu-icon"></em>
               </a>
             </li>
           </div>
@@ -130,7 +130,7 @@
             <li
               class="nav-item"
               *ngIf="isAdmin || (!isAdmin && !data.isAdmin)"
-              [ngClass]="{ active: activeUrl.includes(data.routerLink) }"
+              [ngClass]="{ active: activeRouterLink(data.routerLink, 1) }"
             >
               <a
                 class="nav-link"
@@ -141,8 +141,8 @@
                 <span class="menu-title overflow-title">{{
                   data.name | translate
                 }}</span>
-                <i class="menu-arrow"></i>
-                <i class="mdi {{ data.icon }} menu-icon"></i>
+                <em class="menu-arrow"></em>
+                <em class="mdi {{ data.icon }} menu-icon"></em>
               </a>
               <div
                 class="collapse"
@@ -166,7 +166,7 @@
                         title="{{ child.name | translate }}"
                         routerLink="{{ child.routerLink }}"
                         [ngClass]="{
-                          active: activeUrl.includes(child.routerLink)
+                          active: activeRouterLink(child.routerLink, 2)
                         }"
                         >{{ child.name | translate }}</a
                       >
@@ -182,7 +182,7 @@
                     <li class="nav-item" [ngClass]="{'active': activeUrl==sidebarEntData.routerLink)}">
                         <a class="nav-link" routerLink="{{sidebarEntData.routerLink}}">
                             <span class="menu-title">{{sidebarEntData.name | translate}}</span>
-                            <i class="mdi {{sidebarEntData.icon}} menu-icon"></i>
+                            <em class="mdi {{sidebarEntData.icon}} menu-icon"></em>
                         </a>
                     </li>
                 </ng-container> -->
@@ -194,11 +194,11 @@
             <li
               class="nav-item"
               *ngIf="isAdmin || (!isAdmin && !data.isAdmin)"
-              [ngClass]="{ active: activeUrl.includes(data.routerLink) }"
+              [ngClass]="{ active: activeRouterLink(data.routerLink, 1) }"
             >
               <a class="nav-link" routerLink="{{ data.routerLink }}">
                 <span class="menu-title">{{ data.name | translate }}</span>
-                <i class="mdi {{ data.icon }} menu-icon"></i>
+                <em class="mdi {{ data.icon }} menu-icon"></em>
               </a>
             </li>
           </div>
@@ -207,7 +207,7 @@
               class="nav-item"
               *ngIf="isAdmin || (!isAdmin && !data.isAdmin)"
               [ngClass]="{
-                active: activeUrl.includes(data.routerLink),
+                active: activeRouterLink(data.routerLink, 1),
                 'hover-open': hoverName == data.name
               }"
               (mouseover)="hoverName = data.name"
@@ -222,8 +222,8 @@
                 <span class="menu-title overflow-title">{{
                   data.name | translate
                 }}</span>
-                <i class="menu-arrow"></i>
-                <i class="mdi {{ data.icon }} menu-icon"></i>
+                <em class="menu-arrow"></em>
+                <em class="mdi {{ data.icon }} menu-icon"></em>
               </a>
               <div
                 class="collapse"
@@ -247,7 +247,7 @@
                         title="{{ child.name | translate }}"
                         routerLink="{{ child.routerLink }}"
                         [ngClass]="{
-                          active: activeUrl.includes(child.routerLink)
+                          active: activeRouterLink(child.routerLink, 2)
                         }"
                         >{{ child.name | translate }}</a
                       >
@@ -268,7 +268,7 @@
             <span class="menu-title">{{
               sidebarEntData.name | translate
             }}</span>
-            <i class="mdi {{ sidebarEntData.icon }} menu-icon"></i>
+            <em class="mdi {{ sidebarEntData.icon }} menu-icon"></em>
           </a>
         </li>
       </ng-container>

@@ -1,0 +1,127 @@
+<ng-template #actionEFormInputModal let-modal>
+  <div class="modal-header bg-white">
+    <h5 class="modal-title">
+      <ng-container *ngIf="isCreateModal">
+        {{
+          'report_form_management-design_create_title' | translate
+        }}</ng-container
+      >
+      <ng-container *ngIf="!isCreateModal">
+        {{
+          'report_form_management-design_update_title' | translate
+        }}</ng-container
+      >
+    </h5>
+    <button
+      type="button"
+      class="close"
+      data-dismiss="modal"
+      aria-label="Close"
+      (click)="handleClose()"
+    >
+      <span aria-hidden="true">&times;</span>
+    </button>
+  </div>
+  <div class="modal-body bg-white pb-0">
+    <form class="form" [formGroup]="form">
+      <div class="row mb-1 pt-0 pb-0">
+        <label for="name" class="col-form-p col-lg-1 col-md-2 mt-2 pt-2"
+          >{{ 'report_form_management-replace_code' | translate
+          }}<required-notify></required-notify>:</label
+        >
+        <div class="col-lg-3 col-md-10 pr-2">
+          <input
+            type="text"
+            [autofocus]
+            class="form-control form-control-lg"
+            id="code"
+            formControlName="code"
+            placeholder="{{
+              'report_form_management-replace_code' | translate
+            }}"
+          />
+          <div
+            *ngIf="code.invalid && (code.dirty || code.touched)"
+            class="error-status"
+          >
+            <div *ngIf="code.errors.required">
+              {{ 'validate-code_require' | translate }}
+            </div>
+            <div *ngIf="!code.errors.required && code.invalid">
+              {{ 'validate-code_invalid' | translate }}
+            </div>
+          </div>
+        </div>
+        <label for="name" class="col-form-p col-lg-1 col-md-2 mt-2 pt-2"
+          >{{ 'report_form_management-replace_name' | translate
+          }}<required-notify></required-notify>:</label
+        >
+        <div class="col-lg-3 col-md-10 pr-2">
+          <input
+            type="text"
+            class="form-control form-control-lg"
+            id="name"
+            formControlName="name"
+            placeholder="{{
+              'report_form_management-replace_name' | translate
+            }}"
+          />
+          <div
+            *ngIf="name.invalid && (name.dirty || name.touched)"
+            class="error-status"
+          >
+            <div *ngIf="name.errors.required">
+              {{ 'validate-name_require' | translate }}
+            </div>
+            <div *ngIf="!name.errors.required && name.invalid">
+              {{ 'validate-name_invalid' | translate }}
+            </div>
+          </div>
+        </div>
+        <label for="minValue" class="col-form-p col-lg-1 col-md-2 mt-2 pt-2"
+          >{{
+            'report_form_management-replace_description' | translate
+          }}:</label
+        >
+        <div class="col-lg-3 col-md-10 pr-2">
+          <input
+            type="text"
+            class="form-control form-control-lg"
+            id="description"
+            formControlName="description"
+            placeholder="{{
+              'report_form_management-replace_description' | translate
+            }}"
+          />
+        </div>
+      </div>
+      <formula-design-form
+        [mathFormula]="mathFormula?.value"
+        (onFormulaChange)="handleFormulaChange($event)"
+      ></formula-design-form>
+    </form>
+  </div>
+  <div class="modal-footer bg-white">
+    <button
+      type="button"
+      *ngIf="isCreateModal"
+      [disabled]="form.invalid"
+      class="btn btn-success mr-2 p-2"
+      (click)="handleSubmit()"
+    >
+      {{ 'global_submit' | translate }}
+    </button>
+    <button
+      type="button"
+      *ngIf="!isCreateModal"
+      [disabled]="form.invalid"
+      class="btn btn-warning mr-2 p-2"
+      (click)="handleSubmit()"
+    >
+      {{ 'global_update' | translate }}
+    </button>
+    <button type="button" class="btn btn-secondary p-2" (click)="handleClose()">
+      {{ 'global_cancel' | translate }}
+    </button>
+  </div>
+</ng-template>

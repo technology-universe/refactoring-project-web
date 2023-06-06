@@ -1,8 +1,8 @@
 <div class="content-wrapper">
     <div class="page-header">
         <h3 class="page-title text-uppercase">
-            <button class="btn btn-exit" title="{{'global_back' | translate}}" (click)="back()"><i
-                    class="mdi mdi-keyboard-backspace"></i> </button> {{'document_detail_information' |
+            <button class="btn btn-exit" title="{{'global_back' | translate}}" (click)="back()"><em
+                    class="mdi mdi-keyboard-backspace"></em> </button> {{'document_detail_information' |
             translate}}
         </h3>
         <nav class="breadcrumb-nav" aria-p="breadcrumb">
@@ -34,8 +34,8 @@
                                     translate}} :</p>
                                 <div class="col-lg-7 col-md-7 boxInput">
                                     <p *ngIf="!admstrProcedSector?.name" class="not-found-content mb-1">
-                                        <i>{{'global_no-infor' |
-                                            translate}}</i>
+                                        <em>{{'global_no-infor' |
+                                            translate}}</em>
                                     </p>
                                     <p>{{admstrProcedSector?.name}}</p>
                                 </div>
@@ -45,8 +45,8 @@
                                     translate}} :</p>
                                 <div class="col-lg-7 col-md-7 boxInput">
                                     <p *ngIf="assignee">{{assignee}}</p>
-                                    <p *ngIf="!assignee" class="not-found-content mb-1"><i>{{'global_no-infor' |
-                                            translate}}</i></p>
+                                    <p *ngIf="!assignee" class="not-found-content mb-1"><em>{{'global_no-infor' |
+                                            translate}}</em></p>
 
                                 </div>
                             </div>
@@ -57,8 +57,8 @@
                                 <div class="col-lg-7 col-md-7 boxInput">
                                     <p>{{documentDetail?.currProcStep?.name}}</p>
                                     <p *ngIf="!documentDetail?.currProcStep?.name" class="not-found-content mb-1">
-                                        <i>{{'global_no-infor' |
-                                            translate}}</i>
+                                        <em>{{'global_no-infor' |
+                                            translate}}</em>
                                     </p>
                                 </div>
                             </div>
@@ -71,8 +71,8 @@
                                 <div class="col-lg-7 col-md-7 boxInput">
                                     <p>{{documentDetail?.receivedDate | formatDate}}</p>
                                     <p *ngIf="!documentDetail?.receivedDate" class="not-found-content mb-1">
-                                        <i>{{'global_no-infor' |
-                                            translate}}</i>
+                                        <em>{{'global_no-infor' |
+                                            translate}}</em>
                                     </p>
                                 </div>
                             </div>
@@ -81,8 +81,8 @@
                                     translate}} :</p>
                                 <div class="col-lg-7 col-md-7 boxInput">
                                     <p *ngIf="!documentDetail?.completedDate" class="not-found-content mb-1">
-                                        <i>{{'global_no-infor' |
-                                            translate}}</i>
+                                        <em>{{'global_no-infor' |
+                                            translate}}</em>
                                     </p>
                                     <p>{{documentDetail?.completedDate | formatDate}}</p>
                                 </div>
@@ -92,8 +92,8 @@
                                     translate}} :</p>
                                 <div class="col-lg-7 col-md-7 boxInput">
                                     <p *ngIf="!documentDetail?.status.name" class="not-found-content mb-1">
-                                        <i>{{'global_no-infor' |
-                                            translate}}</i>
+                                        <em>{{'global_no-infor' |
+                                            translate}}</em>
                                     </p>
                                     <p
                                         [ngClass]="{'backColor0': documentDetail?.status.name=='Đang xử lý' || documentDetail?.status.name=='Đã thanh toán','backColor1':documentDetail?.status.name=='Đang chờ bổ sung','backColor2':documentDetail?.status.name=='Chưa xử lý quá hạn','backColor3':documentDetail?.status.name=='Đã xử lý trước hạn','backColor4':documentDetail?.status.name=='Đã xử lý đúng hạn','backColor5':documentDetail?.status.name=='Đã xử lý trễ hạn' || documentDetail?.status.name=='Chưa thanh toán','backColor6':documentDetail?.status.name=='Hủy','backColor7':documentDetail?.status.name=='Tồn','backColor8':documentDetail?.status.code=='8'}">
@@ -105,13 +105,13 @@
                 </div>
                 <div class="col-lg-6 col-md-6">
                     <div class="boxButton">
-                        <button class="btn btn-primary mb-2" (click)="openGraph()"><i class="mdi mdi-brightness-7"></i>
+                        <button class="btn btn-primary mb-2" (click)="openGraph()"><em class="mdi mdi-brightness-7">&nbsp;</em>
                             {{"document-processing-process_id" | translate}}</button>
-                        <!-- <button class="btn btn-primary mb-2"><i class="mdi mdi-file-export"></i>
+                        <!-- <button class="btn btn-primary mb-2"><em class="mdi mdi-file-export"></em>
                             {{"document-export-report" | translate}}</button> -->
-                        <button class="btn btn-primary mb-2" (click)="downloadCriterial()"><i class="mdi mdi-file-export"></i>
+                        <button class="btn btn-primary mb-2" (click)="downloadCriterial()"><em class="mdi mdi-file-export">&nbsp;</em>
                             {{"document-export-appraisal-minutes" | translate}}</button>
-                        <!-- <button *ngIf="documentDetail.status.code !== '8'" class="btn btn-danger mb-2" (click)="rejectDoc()"><i class="mdi mdi-close-circle"></i>
+                        <!-- <button *ngIf="documentDetail.status.code !== '8'" class="btn btn-danger mb-2" (click)="rejectDoc()"><em class="mdi mdi-close-circle"></em>
                             {{"document-reject" | translate}}</button> -->
                         <!-- <div *ngIf="processingStepStatus" class="row">
                             <p class="col-form-p col-lg-4 col-md-4  ">{{'global_status' | translate}} :</p>
@@ -125,7 +125,7 @@
                                 (click)="actionDoc(item?.id,item)"
                                 [disabled]="item.isDisabled"
                                 [style.background-color]="item?.styleUI?.backgroundColor">
-                                <i class="{{item?.styleUI?.icon}}"></i> {{item?.name}}
+                                <em class="{{item?.styleUI?.icon}}">&nbsp;</em> {{item?.name}}
                             </button>
                         </ng-container>
                     </div>
@@ -146,8 +146,8 @@
                     <ngb-tab id="general-information">
                         <ng-template ngbTabTitle>
                             {{"general-information" | translate}}
-                            <i class="mdi mdi-information-outline
-                            text-info ml-2 colorinformation"></i>
+                            <em class="mdi mdi-information-outline
+                            text-info ml-2 colorinformation"></em>
                         </ng-template>
                         <ng-template ngbTabContent>
                             <info-general [documentDetail]="documentDetail"></info-general>
@@ -156,7 +156,7 @@
                     <ngb-tab id="information-attach">
                         <ng-template ngbTabTitle>
                             {{"information-attach" | translate}}
-                            <i class="mdi mdi-file-multiple text-success ml-2"></i>
+                            <em class="mdi mdi-file-multiple text-success ml-2"></em>
                         </ng-template>
                         <ng-template ngbTabContent>
                             <info-submitted></info-submitted>
@@ -165,7 +165,7 @@
                     <ngb-tab id="document-handle" *ngIf="showTab">
                         <ng-template ngbTabTitle>
                             {{"document-handle" | translate}}
-                            <i class="mdi mdi-file-check text-danger ml-2"></i>
+                            <em class="mdi mdi-file-check text-danger ml-2"></em>
                         </ng-template>
                         <ng-template ngbTabContent>
                             <tab-handle></tab-handle>
@@ -174,7 +174,7 @@
                     <ngb-tab id="document-information" *ngIf="isShowStepHandling">
                         <ng-template ngbTabTitle>
                             {{"document-information" | translate}}
-                            <i class="mdi mdi-file-check text-success ml-2"></i>
+                            <em class="mdi mdi-file-check text-success ml-2"></em>
                         </ng-template>
                         <ng-template ngbTabContent>
                             <tab-document-infor [documentDetail]="documentDetail"></tab-document-infor>

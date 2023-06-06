@@ -112,7 +112,7 @@
             </div>
             <div class="col-md-6">
                 <button class="btn btn-success pull-right" (click)="exportExcelProcessingStatus()">
-                    <i class="mdi mdi-file-export"></i>{{'document-processing-process-status-excel' | translate}}
+                    <em class="mdi mdi-file-export">&nbsp;</em>{{'document-processing-process-status-excel' | translate}}
                 </button>
             </div>
         </div>
@@ -135,41 +135,42 @@
                             </div>
                         </div>
                         <div class="content">
-                            <li *ngIf="!item?.assignedAt && !item?.assigner?.firstName && !item?.assignee?.firstName"
-                                class="not-found-content mb-1">
-                                <i>{{'global_no-infor' |
-                                    translate}}</i>
-                            </li>
-                            <li *ngIf="item?.assignedAt && item?.assigner?.firstName && item?.assignee?.firstName">
-                                {{item?.assignedAt | formatDate}}
-                                {{item?.assigner?.lastName}} {{item?.assigner?.firstName}} {{'document_assign_2' |
-                                translate}}
-                                {{item?.assignee?.lastName}} {{item?.assignee?.firstName}} </li>
+                            <ul>
+                                <li *ngIf="!item?.assignedAt && !item?.assigner?.firstName && !item?.assignee?.firstName"
+                                    class="not-found-content mb-1">
+                                    <em>{{'global_no-infor' |
+                                        translate}}</em>
+                                </li>
+                                <li *ngIf="item?.assignedAt && item?.assigner?.firstName && item?.assignee?.firstName">
+                                    {{item?.assignedAt | formatDate}}
+                                    {{item?.assigner?.lastName}} {{item?.assigner?.firstName}} {{'document_assign_2' |
+                                    translate}}
+                                    {{item?.assignee?.lastName}} {{item?.assignee?.firstName}} </li>
 
-                            <li *ngIf="item?.completedAt && item?.assignee?.firstName">
-                                {{item?.completedAt | formatDate}}
-                                {{item?.assignee?.lastName}} {{item?.assignee?.firstName}} {{'document_confirm-complete'
-                                | translate}}</li>
-                            <li *ngIf="!item?.completedAt && !item?.assignee?.firstName" class="not-found-content mb-1">
-                                <i>{{'global_no-infor' |
-                                    translate}}</i>
-                            </li>
-                            <li *ngIf="item?.handlingTime">
-                                {{'document_handlingTime-proced' | translate}}
-                                {{item?.handlingTime}}h.</li>
-                            <li *ngIf="!item?.handlingTime" class="not-found-content mb-1">
-                                <i>{{'global_no-infor' |
-                                    translate}}</i>
-                            </li>
+                                <li *ngIf="item?.completedAt && item?.assignee?.firstName">
+                                    {{item?.completedAt | formatDate}}
+                                    {{item?.assignee?.lastName}} {{item?.assignee?.firstName}} {{'document_confirm-complete'
+                                    | translate}}</li>
+                                <li *ngIf="!item?.completedAt && !item?.assignee?.firstName" class="not-found-content mb-1">
+                                    <em>{{'global_no-infor' |
+                                        translate}}</em>
+                                </li>
+                                <li *ngIf="item?.handlingTime">
+                                    {{'document_handlingTime-proced' | translate}}
+                                    {{item?.handlingTime}}h.</li>
+                                <li *ngIf="!item?.handlingTime" class="not-found-content mb-1">
+                                    <em>{{'global_no-infor' |
+                                        translate}}</em>
+                                </li>
 
-                            <li *ngIf="item?.assignedNote">
-                                {{'document-note' | translate}}:
-                                {{item?.assignedNote}}</li>
-                            <li *ngIf="!item?.assignedNote" class="not-found-content mb-1">
-                                <i>{{'document-note' | translate}}: {{'global_no-infor' |
-                                    translate}}</i>
-                            </li>
-
+                                <li *ngIf="item?.assignedNote">
+                                    {{'document-note' | translate}}:
+                                    {{item?.assignedNote}}</li>
+                                <li *ngIf="!item?.assignedNote" class="not-found-content mb-1">
+                                    <em>{{'document-note' | translate}}: {{'global_no-infor' |
+                                        translate}}</em>
+                                </li>
+                            </ul>
                         </div>
                     </div>
 

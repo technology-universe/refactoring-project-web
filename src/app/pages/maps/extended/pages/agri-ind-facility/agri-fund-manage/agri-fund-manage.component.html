@@ -1,9 +1,9 @@
 <div class="content-wrapper">
   <div class="page-header">
     <h3 class="page-title text-uppercase">
-      <!-- <span class="page-title-icon bg-primary text-white mr-2"><i class="mdi mdi-email mdi-18px"></i></span>  -->
+      <!-- <span class="page-title-icon bg-primary text-white mr-2"><em class="mdi mdi-email mdi-18px"></em></span>  -->
       <button class="btn btn-exit" title="{{ 'global_back' | translate }}" (click)="back()">
-        <i class="mdi mdi-keyboard-backspace"></i>
+        <em class="mdi mdi-keyboard-backspace"></em>
       </button>
       {{ "extended-management-menu_agri_ind_facility-manage_fund" | translate }}
     </h3>
@@ -15,7 +15,7 @@
             }}</a>
         </li>
         <li class="breadcrumb-item" aria-current="page">
-          <a routerLink="/data-management-ol/extended">{{
+          <a routerLink="/data-management/extended">{{
             "sidebar-menu-data_management_extended" | translate
             }}</a>
         </li>
@@ -38,14 +38,14 @@
             </form>
             <button class="btn btn-primary" *ngIf="checkPermission(currentLayer, _permissionCreateType)"
               (click)="create()">
-              <i class="mdi mdi-plus"></i> {{ "global_create" | translate }}
+              <em class="mdi mdi-plus"></em> {{ "global_create" | translate }}
             </button>
           </div>
         </div>
       </div>
       <div class="row mt-4">
         <div class="col-12 text-right">
-          <span class="badge---badge-success"><b class="font-8">{{'global_amount' | translate }} : {{totalData}}</b></span>
+          <span class="badge---badge-success"><strong class="font-8">{{'global_amount' | translate }} : {{totalData}}</strong></span>
         </div>
         <div class="col-12 pt-0 pb-0">
           <div class="table-responsive">
@@ -106,85 +106,85 @@
                       {{ data.code }}
                     </td>
                     <td *ngIf="!data.code" class="text-left pl-3 not-found-content">
-                      <i>{{ "global_no-infor" | translate }}</i>
+                      <em>{{ "global_no-infor" | translate }}</em>
                     </td>
                     <td *ngIf="data?.content?.name" class="text-left pl-3">
                       {{ data?.content?.name }}
                     </td>
                     <td *ngIf="!data?.content?.name" class="text-left pl-3 not-found-content">
-                      <i>{{ "global_no-infor" | translate }}</i>
+                      <em>{{ "global_no-infor" | translate }}</em>
                     </td>
                     <td *ngIf="data.address" class="text-left pl-3">
                       {{ data.address }}
                     </td>
                     <td *ngIf="!data.address" class="text-left pl-3 not-found-content">
-                      <i>{{ "global_no-infor" | translate }}</i>
+                      <em>{{ "global_no-infor" | translate }}</em>
                     </td>
                     <td *ngIf="data.beneficiaries" class="text-left pl-3">
                       {{ data.beneficiaries }}
                     </td>
                     <td *ngIf="!data.beneficiaries" class="text-left pl-3 not-found-content">
-                      <i>{{ "global_no-infor" | translate }}</i>
+                      <em>{{ "global_no-infor" | translate }}</em>
                     </td>
                     <td *ngIf="data.contentSupport" class="text-left pl-3">
                       {{ data.contentSupport }}
                     </td>
                     <td *ngIf="!data.contentSupport" class="text-left pl-3 not-found-content">
-                      <i>{{ "global_no-infor" | translate }}</i>
+                      <em>{{ "global_no-infor" | translate }}</em>
                     </td>
                     <td *ngIf="data.localFunding" class="text-left pl-3">
-                      {{ data.localFunding }}
+                      {{ data.localFunding | number : '1.0-10' }}
                     </td>
                     <td *ngIf="!data.localFunding" class="text-left pl-3 not-found-content">
-                      <i>{{ "global_no-infor" | translate }}</i>
+                      <em>{{ "global_no-infor" | translate }}</em>
                     </td>
                     <td *ngIf="data.nationFunding" class="text-left pl-3">
-                      {{ data.nationFunding }}
+                      {{ data.nationFunding | number : '1.0-10' }}
                     </td>
                     <td *ngIf="!data.nationFunding" class="text-left pl-3 not-found-content">
-                      <i>{{ "global_no-infor" | translate }}</i>
+                      <em>{{ "global_no-infor" | translate }}</em>
                     </td>
                     <td *ngIf="data.number" class="text-left pl-3">
-                      {{ data.number }}
+                      {{ data.number | number : '1.0-10' }}
                     </td>
                     <td *ngIf="!data.number" class="text-left pl-3 not-found-content">
-                      <i>{{ "global_no-infor" | translate }}</i>
+                      <em>{{ "global_no-infor" | translate }}</em>
                     </td>
                     <td *ngIf="data.numberUnit" class="text-left pl-3">
                       {{ data.numberUnit }}
                     </td>
                     <td *ngIf="!data.numberUnit" class="text-left pl-3 not-found-content">
-                      <i>{{ "global_no-infor" | translate }}</i>
+                      <em>{{ "global_no-infor" | translate }}</em>
                     </td>
                     <td *ngIf="data.otherSourse" class="text-left pl-3">
-                      {{ data.otherSourse }}
+                      {{ data.otherSourse | number : '1.0-10' }}
                     </td>
                     <td *ngIf="!data.otherSourse" class="text-left pl-3 not-found-content">
-                      <i>{{ "global_no-infor" | translate }}</i>
+                      <em>{{ "global_no-infor" | translate }}</em>
                     </td>
                     <td *ngIf="data.price" class="text-left pl-3">
-                      {{ data.price }}
+                      {{ data.price | number : '1.0-10' }}
                     </td>
                     <td *ngIf="!data.price" class="text-left pl-3 not-found-content">
-                      <i>{{ "global_no-infor" | translate }}</i>
+                      <em>{{ "global_no-infor" | translate }}</em>
                     </td>
                     <td *ngIf="data.supportEffect" class="text-left pl-3">
                       {{ data.supportEffect }}
                     </td>
                     <td *ngIf="!data.supportEffect" class="text-left pl-3 not-found-content">
-                      <i>{{ "global_no-infor" | translate }}</i>
+                      <em>{{ "global_no-infor" | translate }}</em>
                     </td>
                     <td *ngIf="data?.target?.name" class="text-left pl-3">
                       {{ data?.target?.name }}
                     </td>
                     <td *ngIf="!data?.target?.name" class="text-left pl-3 not-found-content">
-                      <i>{{ "global_no-infor" | translate }}</i>
+                      <em>{{ "global_no-infor" | translate }}</em>
                     </td>
                     <td *ngIf="data.yearSupport" class="text-left pl-3">
                       {{ data.yearSupport }}
                     </td>
                     <td *ngIf="!data.yearSupport" class="text-left pl-3 not-found-content">
-                      <i>{{ "global_no-infor" | translate }}</i>
+                      <em>{{ "global_no-infor" | translate }}</em>
                     </td>
                     <td class="text-center">
                       <button class="btn btn-action" *ngIf="
@@ -208,9 +208,9 @@
               </table>
             </perfect-scrollbar>
             <div class="mt-2" *ngIf="totalData == 0">
-              <i class="not-found-content">{{
+              <em class="not-found-content">{{
                 "global_not-found" | translate
-                }}</i>
+                }}</em>
             </div>
           </div>
         </div>

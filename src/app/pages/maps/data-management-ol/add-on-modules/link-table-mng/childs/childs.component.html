@@ -13,12 +13,12 @@
                     <form class="app-search mr-2">
                         <searchbox [id]='"searchForLinkTableChildMng"' [value]="searchKey" (onSearch)="search($event)"></searchbox>
                     </form>
-                    <button class="btn btn-primary" *ngIf="checkPermission(grandLayer, _permissionCreateType)" (click)="create()"><i class="mdi mdi-plus"></i> {{"global_create" | translate}}</button>
+                    <button class="btn btn-primary" *ngIf="checkPermission(grandLayer, _permissionCreateType)" (click)="create()"><em class="mdi mdi-plus"></em> {{"global_create" | translate}}</button>
                 </div>
             </div>
 
             <div class="col-12 text-right">
-                <span class="badge---badge-success"><b class="font-8">{{'global_amount' | translate }} : {{showingData.length}}</b></span>
+                <span class="badge---badge-success"><strong class="font-8">{{'global_amount' | translate }} : {{showingData.length}}</strong></span>
             </div>
 
             <div class="col-12">
@@ -35,7 +35,7 @@
                                 <tr *ngFor="let data of showingData | slice: (page-1) * pageSize : page * pageSize">
                                     <td style="height: 40px; font-size: .8rem;" *ngFor="let field of childFields" class="text-center">
                                         <span *ngIf="returnFieldData(field, data)" [innerHTML]="returnFieldData(field, data)"></span>
-                                        <i class="not-found-content" *ngIf="!returnFieldData(field, data)"> {{'global_no-infor'| translate}} </i>    
+                                        <em class="not-found-content" *ngIf="!returnFieldData(field, data)"> {{'global_no-infor'| translate}} </em>    
                                     </td>
                                     <td class="text-center">
                                         <button class="btn btn-action" *ngIf="checkPermission(grandLayer, _permissionUpdateType)" title="{{'global_edit' | translate}}" (click)="update(data)"><span class="mdi mdi-pencil text-primary"></span></button>
@@ -45,7 +45,7 @@
                             </tbody> 
                         </table>
                         <div class="mt-2" *ngIf="showingData.length == 0">
-                            <i class="not-found-content">{{'global_not-found' | translate}}</i>
+                            <em class="not-found-content">{{'global_not-found' | translate}}</em>
                         </div>   
                     </perfect-scrollbar>
                 </div>

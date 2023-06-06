@@ -247,8 +247,8 @@ export class GenderComponent implements OnInit {
         this.updateCount = 0
     }
 
-    async syncConfig() {
+    syncConfig() {
         this.isLoading = true
-        await this.getListFromLgspDVC()
+        this.getListFromLgspDVC()
     }
 }

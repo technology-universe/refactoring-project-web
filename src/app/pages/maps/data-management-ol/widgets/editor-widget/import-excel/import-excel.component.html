@@ -1,8 +1,8 @@
 <div class="text-note">
   <p class="mb-2">
-    <i
+    <em
       >{{ "editor-widget-import_infor" | translate }}
-      {{ selectedLayer.name }}</i
+      {{ selectedLayer.name }}</em
     >
   </p>
   <div class="mb-2 custom-file">
@@ -18,7 +18,7 @@
     }}</label>
   </div>
   <p class="warning-status ml-0">
-    {{ "editor-widget-note_infor_vn2000" | translate }}
+    {{ "editor-widget-note_infor_vn2000" | translate | replace:'{provinceName}':provinceName }}
   </p>
 
   <div class="text-right mb-2">
@@ -32,7 +32,7 @@
       (click)="handleSubmitImportExcel()"
       title="{{ 'global_submit' | translate }}"
     >
-      <i class="mdi mdi-check"></i>
+      <em class="mdi mdi-check"></em>
     </button>
     <button
       class="btn btn-primary"
@@ -40,21 +40,21 @@
       (click)="handleReviewImportExcel()"
       title="{{ 'editor-widget-import_file_review' | translate }}"
     >
-      <i class="mdi mdi-eye"></i>
+      <em class="mdi mdi-eye"></em>
     </button>
     <button
       class="btn btn-info"
       (click)="handleDownloadSampleFile()"
       title="{{ 'editor-widget-download_sample_file' | translate }}"
     >
-      <i class="mdi mdi-file-download"></i>
+      <em class="mdi mdi-file-download"></em>
     </button>
     <button
       class="btn btn-secondary"
       (click)="handleCancelImportExcel()"
       title="{{ 'editor-widget-cancel_add' | translate }}"
     >
-      <i class="mdi mdi-close"></i>
+      <em class="mdi mdi-close"></em>
     </button>
   </div>
 </div>

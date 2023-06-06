@@ -3,7 +3,7 @@
 <div *ngIf="!isLoading" class="content-wrapper">
     <div class="page-header">
         <h3 class="page-title text-uppercase">
-            <span class="page-title-icon bg-primary text-white mr-2"><i class="mdi mdi-gauge mdi-18px"></i></span>
+            <span class="page-title-icon bg-primary text-white mr-2"><em class="mdi mdi-gauge mdi-18px"></em></span>
             {{'sidebar-menu-indicators' | translate}}
         </h3>
         <nav class="breadcrumb-nav" aria-label="breadcrumb">
@@ -19,7 +19,7 @@
         <div class="card-body">
             <div class="detail-page">
                 <div class="title">
-                    <button class="btn btn-exit" title="{{'global_back' | translate}}" (click)="back()"><i class="mdi mdi-keyboard-backspace"></i></button>
+                    <button class="btn btn-exit" title="{{'global_back' | translate}}" (click)="back()"><em class="mdi mdi-keyboard-backspace"></em></button>
                     <span *ngIf="isCreatePage">{{'indicator-plan-create' | translate}}</span>
                     <span *ngIf="!isCreatePage">{{'indicator-plan-update' | translate}}</span>
                 </div>
@@ -135,7 +135,7 @@
                         <div class="row mb-3">
                             <p-treeTable [scrollable]="true" [scrollHeight]="scrollHeight" [value]="treeNodes" [lazy]="true" [loading]="isLoading" [resizableColumns]="true" [autoLayout]="true" columnResizeMode="expand"
                                 selectionMode="checkbox" [(selection)]="treeService.selectedNode"
-                                styleClass="p-treetable-sm">
+                                styleClass="p-treetable-sm" class="p-treetable">
                                 <ng-template pTemplate="header">
                                     <tr *ngIf="planDetail && planDetail.report.reportType != '2'">
                                         <th>{{'indicator-target-name' | translate}}</th>

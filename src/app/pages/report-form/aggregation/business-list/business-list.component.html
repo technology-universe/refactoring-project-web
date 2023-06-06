@@ -1,7 +1,7 @@
 <div class="content-wrapper">
     <div class="page-header">
         <h3 class="page-title text-uppercase">
-            <span class="page-title-icon bg-primary text-white mr-2"><i class="mdi mdi-chart-gantt mdi-18px"></i></span>
+            <span class="page-title-icon bg-primary text-white mr-2"><em class="mdi mdi-chart-gantt mdi-18px"></em></span>
             {{"business-report-business-list" | translate}}
         </h3>
 
@@ -19,8 +19,8 @@
         <div class="card-body">
             <div class="btn-group location d-flex justify-content-end" role="group">
                 <div class="col-lg-6 col-md-6 col-sm-2 p-0">
-                    <button class="btn btn-exit" title="{{'global_back' | translate}}" (click)="back()"><i
-                            class="mdi mdi-keyboard-backspace"></i></button>
+                    <button class="btn btn-exit" title="{{'global_back' | translate}}" (click)="back()"><em
+                            class="mdi mdi-keyboard-backspace"></em></button>
                 </div>
                 <div class="col-lg-4 col-md-4 col-sm-2 p-0">
                     <div class="">
@@ -34,8 +34,8 @@
                     </div>
                 </div>
                 <div class="col-lg-2 col-md-2 col-sm-2 p-0">
-                    <button class="btn btn-primary" [disabled]="disableAggregate" (click)="aggregateData()"><i
-                            class="mdi mdi-plus"></i>
+                    <button class="btn btn-primary" [disabled]="disableAggregate" (click)="aggregateData()"><em
+                            class="mdi mdi-plus"></em>
                         {{"business-report-aggregate" | translate}}</button>
                 </div>
             </div>
@@ -43,7 +43,7 @@
                 <div class="row mt-1">
 
                     <div class="col-12 text-right">
-                        <span class="badge---badge-success"><b class="font-8">{{'global_amount' | translate }} : {{collectionSize}}</b></span>
+                        <span class="badge---badge-success"><strong class="font-8">{{'global_amount' | translate }} : {{collectionSize}}</strong></span>
                     </div>
             
                     <div class="col-12">
@@ -75,25 +75,25 @@
                                             <td style="min-width: 150px;" height="30">
                                                 <p *ngIf="row.code">{{row.code}}</p>
                                                 <p *ngIf="!row.code" class="not-found-content mb-1">
-                                                    <i>{{'global_no-infor' | translate}}</i>
+                                                    <em>{{'global_no-infor' | translate}}</em>
                                                 </p>
                                             </td>
                                             <td class="text-center" style="min-width: 150px;" height="30">
                                                 <p *ngIf="row.name">{{row.name}}</p>
                                                 <p *ngIf="!row.name" class="not-found-content mb-1">
-                                                    <i>{{'global_no-infor' | translate}}</i>
+                                                    <em>{{'global_no-infor' | translate}}</em>
                                                 </p>
                                             </td>
                                             <td class="text-center" style="min-width: 150px;" height="30">
                                                 <p *ngIf="row.businessAddress">{{row.businessAddress}}</p>
                                                 <p *ngIf="!row.businessAddress" class="not-found-content mb-1">
-                                                    <i>{{'global_no-infor' | translate}}</i>
+                                                    <em>{{'global_no-infor' | translate}}</em>
                                                 </p>
                                             </td>
                                             <td class="text-center" style="min-width: 150px;" height="30">
                                                 <p *ngIf="row.phoneNumber">{{row.phoneNumber}}</p>
                                                 <p *ngIf="!row.phoneNumber" class="not-found-content mb-1">
-                                                    <i>{{'global_no-infor' | translate}}</i>
+                                                    <em>{{'global_no-infor' | translate}}</em>
                                                 </p>
                                             </td>
                                             <td class="text-center" style="max-width: 100px;" height="30">
@@ -118,7 +118,7 @@
                                 </table>
                             </perfect-scrollbar>
                             <div class="mt-2" *ngIf="dataTable.length == 0">
-                                <i class="not-found-content">{{'global_not-found' | translate}}</i>
+                                <em class="not-found-content">{{'global_not-found' | translate}}</em>
                             </div>
                         </div>
 

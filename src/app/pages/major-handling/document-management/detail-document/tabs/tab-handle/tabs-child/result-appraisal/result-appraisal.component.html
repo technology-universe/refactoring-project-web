@@ -1,6 +1,6 @@
 <div class="card">
     <p *ngIf="notBussinessCode" class="not-found-content mb-1">
-        <i>{{notBussinessCode}}</i>
+        <em>{{notBussinessCode}}</em>
     </p>
     <div class="card-body pr-0">
         <div *ngIf="_isPass">
@@ -11,12 +11,12 @@
                             <span *ngIf="!isEditingNone" class="text-right">
                                 <button (click)="syncDataFromEnterpriseDPI()"
                                     class="btn btn-primary btn-rounded float-right p-1"
-                                    title="{{'popup-editor-sync_enterprise_DPI' | translate}}"><i
-                                        class="mdi mdi-sync"></i></button>
+                                    title="{{'popup-editor-sync_enterprise_DPI' | translate}}"><em
+                                        class="mdi mdi-sync"></em></button>
                                 <button (click)="checkEnterpriseDataDPI()"
                                     class="btn btn-success btn-rounded float-right p-1"
-                                    title="{{'popup-editor-check_and_sync_enterprise_DPI' | translate}}"><i
-                                        class="mdi mdi-checkbox-marked-circle-outline"></i></button>
+                                    title="{{'popup-editor-check_and_sync_enterprise_DPI' | translate}}"><em
+                                        class="mdi mdi-checkbox-marked-circle-outline"></em></button>
                             </span>
                         </p>
                         <perfect-scrollbar class="scrollView" [config]="scrollbarConfig"
@@ -218,27 +218,27 @@
                     <button *ngIf="_editdata && _isCreateNew" class="btn btn-success mr-2 p-2" (click)="submitCreate()"
                         title="{{'global_submit' | translate}}"
                         [disabled]="!isCheckedEnterprise">
-                        <i class="mdi mdi-check mr-2"></i>{{'global_submit' | translate}} (Tạo mới)
+                        <em class="mdi mdi-check mr-2"></em>{{'global_submit' | translate}} (Tạo mới)
                     </button>
                     <!-- [disabled]="checkDisabledSaveUpdateBtn(editedLongitude, editedLatitude)" -->
                     <button *ngIf="_editdata && !_isCreateNew" class="btn btn-success mr-2 p-2" (click)="submitEdit()"
                         title="{{'global_submit' | translate}}"
                         [disabled]="!isCheckedEnterprise">
-                        <i class="mdi mdi-check mr-2"></i>{{'global_submit' | translate}} (Cập nhật)
+                        <em class="mdi mdi-check mr-2"></em>{{'global_submit' | translate}} (Cập nhật)
                     </button>
                     <button *ngIf="!_editdata && !_isCreateNew" class="btn btn-primary mr-2 p-2"
                         title="{{'global_edit' | translate}}" (click)="editData()">
-                        <i class="mdi mdi-pencil mr-2"></i>{{'global_edit' | translate}}
+                        <em class="mdi mdi-pencil mr-2"></em>{{'global_edit' | translate}}
                     </button>
                     <button *ngIf="_editdata && !_isCreateNew" class="btn btn-danger mr-2 p-2"
                         title="{{'global_cancel' | translate}}" (click)="cancel()">
-                        <i class="mdi mdi-cancel mr-2"></i>{{'global_cancel' | translate}}
+                        <em class="mdi mdi-cancel mr-2"></em>{{'global_cancel' | translate}}
                     </button>
                 </ng-container>
             
                 <button *ngIf="!_editdata && !_isCreateNew" class="btn btn-warning mr-2 p-2"
                     title="{{'document-license' | translate}}" (click)="openLicense()">
-                    <i class="mdi mdi-file-check mr-2"></i>{{'document-license' | translate}}
+                    <em class="mdi mdi-file-check mr-2"></em>{{'document-license' | translate}}
                 </button>
             </div>
         </div>

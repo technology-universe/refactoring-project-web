@@ -5,7 +5,7 @@
                 <span>{{'busi-proc-criteria-children-title' | translate}}</span>
                 <div class="group-right-items">
                     <span *ngIf="isShowLoading" class="spinner-border spinner-border-sm text-primary"></span>
-                    <button [disabled]="!parentCriteria" class="btn btn-primary" (click)="openCreateModal()" title="{{'global_create' | translate}}"><i class="mdi mdi-plus"></i> {{'global_create' | translate}}</button>
+                    <button [disabled]="!parentCriteria" class="btn btn-primary" (click)="openCreateModal()" title="{{'global_create' | translate}}"><em class="mdi mdi-plus"></em> {{'global_create' | translate}}</button>
                 </div>
             </div> 
             <div class="mb-2">
@@ -13,7 +13,7 @@
             </div>
 
             <div class="col-12 text-right">
-                <span class="badge---badge-success"><b class="font-8">{{'global_amount' | translate }} : {{listCriteriaChildren.length}}</b></span>
+                <span class="badge---badge-success"><strong class="font-8">{{'global_amount' | translate }} : {{listCriteriaChildren.length}}</strong></span>
             </div>
 
             <div class="table-responsive">
@@ -35,8 +35,8 @@
                     </table>
                 </perfect-scrollbar>
                 <div class="mt-2" *ngIf="listCriteriaChildren.length == 0">
-                    <i *ngIf="!parentCriteria" class="not-found-content">{{'busi-proc-criteria-selected-main-criteria-tips' | translate}}</i>
-                    <i *ngIf="parentCriteria" class="not-found-content">{{'global_not-found' | translate}}</i>
+                    <em *ngIf="!parentCriteria" class="not-found-content">{{'busi-proc-criteria-selected-main-criteria-tips' | translate}}</em>
+                    <em *ngIf="parentCriteria" class="not-found-content">{{'global_not-found' | translate}}</em>
                 </div>
             </div>
         </div>
@@ -49,4 +49,4 @@
     </div>
 </div>
 <confirm-modal (onClick)="delete($event)" [title]="title" [content]="subTitle" [type]="modalType"></confirm-modal>
-<create-criteria (onActionCompleted)="onActionCompleted()"></create-criteria>
+<create-criteria (onActionCompleted)="onActionCompleted()" [type]="'criteria'"></create-criteria>

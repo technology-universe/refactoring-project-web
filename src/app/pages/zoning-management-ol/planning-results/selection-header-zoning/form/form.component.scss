@@ -119,13 +119,15 @@
     display: flex;
     align-items: center;
     justify-content: center;
-    margin: 0 !important;
     padding: 0 !important;
     color: #fff;
     // background-color: #2797ef;
-    font-size: 2em;
     margin: 0 0.5rem 0.5rem 0 !important;
     border-radius: 5px;
     font-size: 0.8rem !important;
     font-weight: 500 !important;
+
+    span {
+        padding: 0.15rem 0.6rem;
+    }
 }

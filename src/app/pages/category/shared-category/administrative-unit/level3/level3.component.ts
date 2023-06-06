@@ -81,7 +81,7 @@ export class Level3Component implements OnInit {
         this.provinceValue = environment.PROVINCE_CODE;
         this.provinceCode = environment.PROVINCE_CODE;
         await this.getDistrict(this.provinceValue);
-        this.opSelect = '718';
+        // this.opSelect = '718';
         await this.getWard(this.opSelect); 
     }
     ngOnChanges(changes: SimpleChanges) {
@@ -116,6 +116,7 @@ export class Level3Component implements OnInit {
             if (result.code === 0) {
                 this.listDistrict = result['data']
                 this.listWard = [] // Clear table khi chọn mới Tỉnh/thành phố
+                this.opSelect = result.data?.length > 0 ? result.data[0].code : this.opSelect;
             }
             else {
                 if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);

@@ -1,8 +1,8 @@
 <div class="content-wrapper">
     <div class="page-header">
         <h3>
-            <button class="btn btn-exit" title="{{'global_back' | translate}}" (click)="back()"><i
-                    class="mdi mdi-keyboard-backspace"></i></button>
+            <button class="btn btn-exit" title="{{'global_back' | translate}}" (click)="back()"><em
+                    class="mdi mdi-keyboard-backspace"></em></button>
         </h3>
         <nav class="breadcrumb-nav" aria-label="breadcrumb">
             <ol class="breadcrumb">
@@ -31,21 +31,21 @@
                         <p class="col-form-p col-lg-3 col-md-4 font-weight-bold">{{'mail-systemMail' | translate}}:</p>
                         <div class="col-lg-9 col-md-8">
                             <span *ngIf="mailDetail.address" class="font-weight-bold">{{mailDetail.address}}</span>
-                            <span *ngIf="!mailDetail.address" class="not-found-content"><i>{{'global_no-infor' | translate}}</i></span>
+                            <span *ngIf="!mailDetail.address" class="not-found-content"><em>{{'global_no-infor' | translate}}</em></span>
                         </div>
                     </div>
                     <div class="row mb-3">
                         <p class="col-form-p col-lg-3 col-md-4 font-weight-bold">{{'mail-host' | translate}}:</p>
                         <div class="col-lg-9 col-md-8">
                             <span *ngIf="mailDetail.host">{{renameHost(mailDetail.host)}}</span>
-                            <span *ngIf="!mailDetail.host" class="not-found-content"><i>{{'global_no-infor' | translate}}</i></span>
+                            <span *ngIf="!mailDetail.host" class="not-found-content"><em>{{'global_no-infor' | translate}}</em></span>
                         </div>
                     </div>
                     <div class="row mb-3">
                         <p class="col-form-p col-lg-3 col-md-4 font-weight-bold">{{'mail-port' | translate}}:</p>
                         <div class="col-lg-9 col-md-8">
                             <span *ngIf="mailDetail.port">{{mailDetail.port}}</span>
-                            <span *ngIf="!mailDetail.port" class="not-found-content"><i>{{'global_no-infor' | translate}}</i></span>
+                            <span *ngIf="!mailDetail.port" class="not-found-content"><em>{{'global_no-infor' | translate}}</em></span>
                         </div>
                     </div>
                     <div class="row mb-3">
@@ -55,7 +55,7 @@
                             <span *ngIf="checkMailProtocol(mailDetail.host) === 'POP'" class="badge badge-pill badge-bg-warning">{{checkMailProtocol(mailDetail.host)}}</span>
                             <span *ngIf="checkMailProtocol(mailDetail.host) === 'POP3'" class="badge badge-pill badge-bg-info">{{checkMailProtocol(mailDetail.host)}}</span>
                             <span *ngIf="checkMailProtocol(mailDetail.host) === 'IMAP'" class="badge badge-pill badge-bg-primary">{{checkMailProtocol(mailDetail.host)}}</span>
-                            <span *ngIf="checkMailProtocol(mailDetail.host) === 'non'" class="not-found-content"><i>{{'global_no-infor' | translate}}</i></span>
+                            <span *ngIf="checkMailProtocol(mailDetail.host) === 'non'" class="not-found-content"><em>{{'global_no-infor' | translate}}</em></span>
                         </div>
                     </div>
                     <div class="row mb-3">

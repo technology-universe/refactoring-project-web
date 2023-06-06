@@ -1,7 +1,7 @@
 <div class="content-wrapper">
     <div class="page-header">
         <h3>
-            <button class="btn btn-exit" title="{{'global_back' | translate}}" (click)="back()"><i class="mdi mdi-keyboard-backspace"></i></button>
+            <button class="btn btn-exit" title="{{'global_back' | translate}}" (click)="back()"><em class="mdi mdi-keyboard-backspace"></em></button>
         </h3>
         <nav class="breadcrumb-nav" aria-label="breadcrumb">
             <ol class="breadcrumb">
@@ -25,7 +25,7 @@
                             <label for="address" class="col-form-p col-lg-3 col-md-4 font-weight-bold pt-2">{{'mail-systemMail' | translate}}<required-notify></required-notify>:</label>
                             <div class="col-lg-8 col-md-7">
                                 <input [autofocus] type="text" class="form-control form-control-lg" id="address" formControlName="address" placeholder="{{'mail-systemMail' | translate}}">
-                                <div *ngIf="address.invalid && address.dirty" class="error-status">
+                                <div *ngIf="address.invalid && (address.dirty || address.touched)" class="error-status">
                                     <div *ngIf="address.errors.required">
                                         {{'validate-mail_require' | translate}}
                                     </div>
@@ -50,8 +50,8 @@
                             </div>
                             <div class="col-lg-1 col-md-2">
                                 <button class="btn" (click)="togglePassword()">
-                                    <i *ngIf="!isShowPassword" class="mdi mdi-eye-off text-danger"></i>
-                                    <i *ngIf="isShowPassword" class="mdi mdi-eye text-success"></i>
+                                    <em *ngIf="!isShowPassword" class="mdi mdi-eye-off text-danger"></em>
+                                    <em *ngIf="isShowPassword" class="mdi mdi-eye text-success"></em>
                                 </button>
                             </div>
                         </div> 

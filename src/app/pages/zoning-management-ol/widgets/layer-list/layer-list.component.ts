@@ -131,7 +131,7 @@ export class LayerListComponent implements OnInit {
 
   getSelectedLayers() {
     // this.selectedLayers.filter((item, index) => this.selectedLayers.indexOf(item) === index);
-    this.selectedLayers.reduce((unique, item) => unique.includes(item) ? unique : [...unique, item], []);
+    this.selectedLayers = this.selectedLayers.reduce((unique, item) => unique.includes(item) ? unique : [...unique, item], []);
     for (let i = 0; i < this.selectedLayers.length; i++) {
       if (this.selectedLayers[i] === this.selectedLayers[i+1]) {
         this.selectedLayers.splice(i, 1);

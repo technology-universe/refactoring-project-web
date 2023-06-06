@@ -392,7 +392,10 @@ export class LayerFormComponent implements OnInit {
                     }
                     for (let i = 0; i < this.listHeader.length; i++) {
                         let code = Basic.lowercaseFirstLetter(this.listHeader[i].code);
-                        this.listDataShow.push(code);
+                        this.listDataShow.push({
+                            code: code,
+                            dataType: this.listHeader[i].dataType,
+                        });
                     }
                 } else {
                     if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);

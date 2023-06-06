@@ -1,18 +1,18 @@
 <div class="content-wrapper">
     <div class="page-header">
         <h3>
-            <button class="btn btn-exit" title="{{'global_back' | translate}}" (click)="back()"><i
-                    class="mdi mdi-keyboard-backspace"></i></button>
+            <button class="btn btn-exit" title="{{'global_back' | translate}}" (click)="back()"><em
+                    class="mdi mdi-keyboard-backspace"></em></button>
         </h3>
         <nav class="breadcrumb-nav" aria-label="breadcrumb">
             <ol class="breadcrumb">
                 <li class="breadcrumb-item"><a href="javascript:;"
                         class="cursor-disabled">{{"sidebar-menu-data_management" | translate}}</a></li>
                 <li class="breadcrumb-item"><a
-                        routerLink="/data-management-ol/extended">{{"sidebar-menu-data_management_extended" |
+                        routerLink="/data-management/extended">{{"sidebar-menu-data_management_extended" |
                         translate}}</a></li>
                 <li class="breadcrumb-item"><a
-                        routerLink="/data-management-ol/extended/CleanerProdEnt">{{'extended-management-menu_cleaner_prod'
+                        routerLink="/data-management/extended/CleanerProdEnt">{{'extended-management-menu_cleaner_prod'
                         |
                         translate}}</a></li>
                 <li *ngIf="isCreatePage" class="breadcrumb-item active">{{'global_create' | translate}}</li>
@@ -22,7 +22,8 @@
     </div>
     <div class="card">
         <div class="card-body">
-            <div>
+            <div class="detail-page">
+                <perfect-scrollbar class="scrollView" style="height: calc(100vh - 7rem);" [config]="scrollbarConfig">
                 <div class="header-selection" [hidden]="!isCreatePage || this.iscreateByCode">
                     <div class="row">
                         <p *ngIf="!selectionDataLayer.id && !selectionEnterprise.id"
@@ -59,6 +60,8 @@
                 <extended-form [hidden]="!isSelectedEnterprise" class="w-100"></extended-form>
                 <!-- <extended-management-maps [hidden]="isHiddenMap || !isSelectedEnterprise"
                     (onBackToForm)="backToForm($event)" class="w-100"></extended-management-maps> -->
+                
+                </perfect-scrollbar>
             </div>
         </div>
     </div>

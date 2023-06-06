@@ -106,7 +106,7 @@ export class TabsRecordComponent implements OnInit {
   show: boolean = false;
 
   page: number = 1;
-  pageSize: number = 5;
+  pageSize: number = 10;
   collectionSize = 0;
 
   objClassCode: string;

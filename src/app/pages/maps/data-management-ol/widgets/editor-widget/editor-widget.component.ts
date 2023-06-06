@@ -26,10 +26,10 @@ export class EditorWidgetComponent implements OnInit {
   @Input() set inputListLayers(value: LayerListModel[]) {
     this.listLayers = value;
     if (!value) return;
-    for (const layer of value) {
-      if (!this.checkPermission(layer, PermissionType.create))
+    this.listLayers.forEach(async layer => {
+      if (!(await this.checkPermission(layer, PermissionType.create)))
         this.listLayers = Basic.removeObj(this.listLayers, layer);
-    }
+    });
   }
 
   @Output() onSelectLayer = new EventEmitter<object>();
@@ -184,8 +184,8 @@ export class EditorWidgetComponent implements OnInit {
 
   //#region Data
 
-  checkPermission(objClass: LayerListModel, type: PermissionType) {
-    return this.userPermService.checkPermission(objClass, type)
+  async checkPermission(objClass: LayerListModel, type: PermissionType) {
+    return await this.userPermService.checkPermissionForMap(objClass, type)
   }
 
   //#endregion

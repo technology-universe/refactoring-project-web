@@ -1,8 +1,8 @@
 <div class="content-wrapper">
     <div class="page-header">
         <h3 class="page-title text-uppercase">
-            <button class="btn btn-exit" title="{{'global_back' | translate}}" (click)="back()"><i
-                    class="mdi mdi-keyboard-backspace"></i></button>
+            <button class="btn btn-exit" title="{{'global_back' | translate}}" (click)="back()"><em
+                    class="mdi mdi-keyboard-backspace"></em></button>
         </h3>
 
     </div>
@@ -55,9 +55,9 @@
                                 translate}}:</label>
                             <div class="col-lg-8 col-md-7 showhide-control">
                                 <button class="btn" (click)="toggleShow()" [(value)]="showValue">
-                                    <label *ngIf="!isShow"><i class="mdi mdi-eye-off text-danger pr-2"></i>{{'hide' |
+                                    <label *ngIf="!isShow"><em class="mdi mdi-eye-off text-danger pr-2"></em>{{'hide' |
                                         translate}}</label>
-                                    <label *ngIf="isShow"><i class="mdi mdi-eye text-success pr-2"></i>{{'show' |
+                                    <label *ngIf="isShow"><em class="mdi mdi-eye text-success pr-2"></em>{{'show' |
                                         translate}}</label>
                                 </button>
                             </div>

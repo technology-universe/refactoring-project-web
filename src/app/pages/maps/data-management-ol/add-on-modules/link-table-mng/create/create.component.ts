@@ -13,6 +13,7 @@ import { PubSubService } from '@core/services/pub-sub/pub-sub.service';
 import { MapOLService } from '@app/core/map-ol/services/map.service';
 import { SelectionOnMapComponent } from './selection-on-map/selection-on-map.component';
 import { DrawType } from '@app/core/map-ol/enums/drawType';
+import { Basic } from '@app/core/lib/basic';
 
 @Component({
   selector: 'action-link-table',
@@ -34,12 +35,20 @@ export class CreateComponent implements OnInit {
   childFields: LayerFieldsModel[] = [];
   parentCode: string = "";
   parentBusinessCode: string = "";
-  notShowingFields: string[] = ["id", "createdat", "code", "businesscode", "updatedat", "statusupdat", "shape", "district", "ward", "objectid", "typecode"];
-
+  //  "censorshipstatus","status",
+  notShowingFieldCreate: string[] = ["id", "createdat", "code","businesscode", "updatedat", "statusupdat", "shape", "district", "ward", "objectid", "typecode", "censorshipstatus"];
+  notShowingFieldUpdate: string[] = ["id", "createdat", "code","businesscode", "updatedat", "statusupdat", "shape", "district", "ward", "objectid", "typecode"];
+  notShowingField: string[] = [];
   showingData: any;
   parentLayer: LayerListModel = new LayerListModel;
   updateDataId: string = "";
 
+  isCollapsed:boolean = true;
+  censorshipStatusSub:string = 'CensorshipStatus';
+  censorshipStatusCodeSub:string = 'CensorshipStatusCode';
+  isCensor:boolean = false;
+  refuseReason:string = '';
+  
   actionType: string = "create";
   isCreateModal: boolean = true;
   isShowLoading: boolean = false;
@@ -76,7 +85,7 @@ export class CreateComponent implements OnInit {
     this.mapShape = new ShapeModel;
     this.coords = "";
     this.isShowMap = false;
-
+    this.isCollapsed = true;
     this.showingData = actionData;
     this.childData = data;
     this.actionType = actionType;
@@ -116,10 +125,11 @@ export class CreateComponent implements OnInit {
   checkActionType(actionType) {
     if (actionType == "create") {
       this.isCreateModal = true;
-      this.showingData = null;
+      this.notShowingField = this.notShowingFieldCreate;
+      this.showingData = null;   
     }
-
     if (actionType == "update") {
+      this.notShowingField = this.notShowingFieldUpdate;
       this.isCreateModal = false;
       if (this.showingData) this.updateDataId = this.showingData.id;
     }
@@ -151,17 +161,25 @@ export class CreateComponent implements OnInit {
       let result = rs as ApiReturnModel;
       if (result.code == 0) {
         this.childFields = result.data as LayerFieldsModel[];
-        for (let field of this.childFields) {
+        for (let field of this.childFields) {  
+          if(field.code.toLowerCase() == "censorshipstatus" && !this.isCreateModal){
+            this.isCensor = true;
+            if(this.showingData[Basic.lowercaseFirstLetter(field.code)].code == '2'){
+              this.isCollapsed = false;
+            }
+            this.refuseReason = this.showingData['refuseReason'] ? this.showingData['refuseReason'] : '';
+          } 
           if (field.code.toLowerCase() === "shape") {
             this.isShowMap = true;
-            break;
           }
-          if(field.code == 'IncidentType' || field.code == 'IncidentDate'){ // required update
+          if(field.code.toLowerCase() == 'incidenttype' || field.code.toLowerCase() == 'incidentdate'){ // required update
             field.required = 1;
           }
 
         }
 
+      
+        
         if (this.isShowMap) {
           if (this.isCreateModal) this.mapShape = new ShapeModel;
           else {
@@ -181,11 +199,18 @@ export class CreateComponent implements OnInit {
 
   //#region Auto Form
   filterNotInputFields() {
-    this._returnData = AutoFormProcess.FormatToShowing(this.showingData, this.isCreateModal, this.childFields, this.notShowingFields);
+    this._returnData = AutoFormProcess.FormatToShowing(this.showingData, this.isCreateModal, this.childFields, this.notShowingField);
   }
 
   onFormChange($event) {
     this._returnData = $event;
+    if(this._returnData[this.censorshipStatusSub] && this._returnData[this.censorshipStatusSub].value == "2"){
+      this.isCollapsed = false;
+      // this.refuseReason = '';
+    }
+    else{
+      this.isCollapsed = true;
+    }
   }
   //#endregion
 
@@ -211,12 +236,20 @@ export class CreateComponent implements OnInit {
           }
         }
       }
+      
       if (this.isCreateModal) {
+        data[this.censorshipStatusCodeSub] = '1';
         this.create(data)
       }
       else {
         if (data["Year"] && (data["Year"] == this.showingData.year)) {
           delete data["Year"];
+        }
+        if(data[this.censorshipStatusSub]){
+          data[this.censorshipStatusCodeSub] = data[this.censorshipStatusSub].code;
+          if(data[this.censorshipStatusSub].code == '2' && this.refuseReason){
+            data['RefuseReason'] = this.refuseReason;
+          }
         }
         this.update(this.updateDataId, data);
       }

@@ -190,7 +190,8 @@ export class PopupDataComponent implements OnInit {
           this._basicInforData[key] = {
             value: value,
             name: field.name,
-            seqNumber: field.seqNum
+            seqNumber: field.seqNum,
+            dataType: field.dataType,
           }
         }
         if (key.toLowerCase() == field.code.toLowerCase() && field.allowShare === 0 && this._currentRole === "LGSP") delete this._basicInforData[key];
@@ -207,7 +208,8 @@ export class PopupDataComponent implements OnInit {
           this._detailInforData[key] = {
             value: value,
             name: field.name,
-            seqNumber: field.seqNum
+            seqNumber: field.seqNum,
+            dataType: field.dataType,
           }
         }
         if (key.toLowerCase() == field.code.toLowerCase() && field.allowShare === 0 && this._currentRole === "LGSP") delete this._detailInforData[key];

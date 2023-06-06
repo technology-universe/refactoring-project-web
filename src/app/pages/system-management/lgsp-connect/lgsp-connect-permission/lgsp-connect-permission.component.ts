@@ -103,7 +103,7 @@ export class LgspConnectPermissionComponent implements OnInit {
 
   //#region Object Class & Func Module
   loadObjClass(searchKey: string, funcModuleCode: string) {
-    this.permService.OC_getListV2(searchKey, funcModuleCode).subscribe(
+    this.permService.OC_getList(searchKey, funcModuleCode).subscribe(
       (rs) => {
         let result = rs as ApiReturnModel;
         if (result.code == 0) {
@@ -164,6 +164,7 @@ export class LgspConnectPermissionComponent implements OnInit {
         let result = rs as ApiReturnModel;
         if (result.code == 0) {
           this.listPermissionByLgspId = result.data as LgspPermissionModel[];
+          this.listPermissionByLgspId = this.listPermissionByLgspId.filter(x=>x.objClass != null); // fix lỗi objClass null
         } else {
           if (!this.authService.checkInvalidResponse(result))
             this.toast.error(result.message);
@@ -245,25 +246,25 @@ export class LgspConnectPermissionComponent implements OnInit {
       if (arr.length > 0 && arr.length >= this.showingData.length) {
         if (action == 'view') {
           check = true;
-          arr.map((perm: LgspPermissionModel) => {
+          arr.forEach((perm: LgspPermissionModel) => {
             if (perm.allowView == 0) check = false;
           });
         }
         if (action == 'update') {
           check = true;
-          arr.map((perm: LgspPermissionModel) => {
+          arr.forEach((perm: LgspPermissionModel) => {
             if (perm.allowUpdate == 0) check = false;
           });
         }
         if (action == 'create') {
           check = true;
-          arr.map((perm: LgspPermissionModel) => {
+          arr.forEach((perm: LgspPermissionModel) => {
             if (perm.allowCreate == 0) check = false;
           });
         }
         if (action == 'delete') {
           check = true;
-          arr.map((perm: LgspPermissionModel) => {
+          arr.forEach((perm: LgspPermissionModel) => {
             if (perm.allowDelete == 0) check = false;
           });
         }

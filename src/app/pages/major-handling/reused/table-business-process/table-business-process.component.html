@@ -13,11 +13,11 @@
                         <button *ngIf="currentTab=='unassigned' && renderButtonMulti && isShowButtonMulti"
                             class="btn btn-primary mr-2 butRender" (click)="multiDoc(item)"
                             [style.background-color]="item?.styleUI?.backgroundColor">
-                            <i class="{{item?.styleUI?.icon}}"> </i> {{item?.name}}</button>
+                            <em class="{{item?.styleUI?.icon}}"> </em> {{item?.name}}</button>
                     </div>
                     <!-- <div>
                         <button  *ngIf="currentTab=='unassigned' && renderButtonMulti && isShowButtonMulti" (click)="multiRejectDoc()" class="btn btn-primary mr-2 butRender" style="background-color: red;">
-                            <i class="mdi mdi-close-circle"> </i> {{'document-reject' | translate}}</button>
+                            <em class="mdi mdi-close-circle"> </em> {{'document-reject' | translate}}</button>
                     </div> -->
 
 
@@ -30,7 +30,7 @@
         <div class="row mt-2">
 
             <div class="col-12 text-right">
-                <span class="badge---badge-success"><b class="font-8">{{'global_amount' | translate }} : {{totalDocs}}</b></span>
+                <span class="badge---badge-success"><strong class="font-8">{{'global_amount' | translate }} : {{totalDocs}}</strong></span>
             </div>
     
             <perfect-scrollbar class="scrollView" [config]="scrollbarConfig" style="height: calc(100vh - 21em);" *ngIf="totalDocs > 0">
@@ -81,8 +81,8 @@
                                     {{row?.document?.code}}
                                 </p>
                                 <p *ngIf="!row?.document?.code" class="not-found-content mb-1">
-                                    <i>{{'global_no-infor' |
-                                        translate}}</i>
+                                    <em>{{'global_no-infor' |
+                                        translate}}</em>
                                 </p>
                             </td>
                             <td class="pl-3 text-center">
@@ -90,8 +90,8 @@
                                     {{row?.document?.receiptNumber}}
                                 </p>
                                 <p *ngIf="!row?.document?.receiptNumber" class="not-found-content mb-1">
-                                    <i>{{'global_no-infor' |
-                                        translate}}</i>
+                                    <em>{{'global_no-infor' |
+                                        translate}}</em>
                                 </p>
                             </td>
                             <td class="pl-3 text-center">
@@ -99,8 +99,8 @@
                                     {{row?.document?.applicantName}}
                                 </p>
                                 <p *ngIf="!row?.document?.applicantName" class="not-found-content mb-1">
-                                    <i>{{'global_no-infor' |
-                                        translate}}</i>
+                                    <em>{{'global_no-infor' |
+                                        translate}}</em>
                                 </p>
                             </td>
                             <td class="pl-3 text-center">
@@ -108,8 +108,8 @@
                                     {{row?.document?.orgName}}
                                 </p>
                                 <p *ngIf="!row?.document?.orgName" class="not-found-content mb-1">
-                                    <i>{{'global_no-infor' |
-                                        translate}}</i>
+                                    <em>{{'global_no-infor' |
+                                        translate}}</em>
                                 </p>
                             </td>
                             <td class="pl-3 text-center">
@@ -117,8 +117,8 @@
                                     {{row?.document?.receivedDate |formatDate}}
                                 </p>
                                 <p *ngIf="!row?.document?.receivedDate" class="not-found-content mb-1">
-                                    <i>{{'global_no-infor' |
-                                        translate}}</i>
+                                    <em>{{'global_no-infor' |
+                                        translate}}</em>
                                 </p>
                             </td>
                             <td class="pl-3 text-center">
@@ -126,8 +126,8 @@
                                     {{row?.document?.returnedDate |formatDate}}
                                 </p>
                                 <p *ngIf="!row?.document?.returnedDate" class="not-found-content mb-1">
-                                    <i>{{'global_no-infor' |
-                                        translate}}</i>
+                                    <em>{{'global_no-infor' |
+                                        translate}}</em>
                                 </p>
                             </td>
                             <td class="pl-3 text-center">
@@ -135,8 +135,8 @@
                                     {{row?.document?.admstrProced?.name}}
                                 </p>
                                 <p *ngIf="!row?.document?.admstrProced?.name" class="not-found-content mb-1">
-                                    <i>{{'global_no-infor' |
-                                        translate}}</i>
+                                    <em>{{'global_no-infor' |
+                                        translate}}</em>
                                 </p>
                             </td>
                             <td class="pl-3 text-center">
@@ -146,8 +146,8 @@
                                     {{row?.status?.name}}
                                 </p>
                                 <p *ngIf="!row?.status?.name" class="not-found-content mb-1">
-                                    <i>{{'global_no-infor' |
-                                        translate}}</i>
+                                    <em>{{'global_no-infor' |
+                                        translate}}</em>
                                 </p>
                             </td>
                             <td class="pl-3 text-center">
@@ -156,17 +156,17 @@
                                     {{row?.document?.paymentStatus?.name}}
                                 </p>
                                 <p *ngIf="!row?.document?.paymentStatus?.name" class="not-found-content mb-1">
-                                    <i>{{'global_no-infor' |
-                                        translate}}</i>
+                                    <em>{{'global_no-infor' |
+                                        translate}}</em>
                                 </p>
                             </td>
                             <td class="pl-3 text-center" *ngIf="currentTab=='unassigned'">
                                 <p *ngIf="row?.remainingTime">
-                                    {{row?.remainingTime}}
+                                    {{row?.remainingTime | number : '1.0-10'}}
                                 </p>
                                 <p *ngIf="!row?.remainingTime" class="not-found-content mb-1">
-                                    <i>{{'global_no-infor' |
-                                        translate}}</i>
+                                    <em>{{'global_no-infor' |
+                                        translate}}</em>
                                 </p>
                             </td>
                             <td class="pl-3 text-center" *ngIf="currentTab=='assigned'&& assignee!=''">
@@ -175,8 +175,8 @@
                                 </p>
                                 <p *ngIf="!row?.assignee?.firstName && !row?.assignee?.lastName"
                                     class="not-found-content mb-1">
-                                    <i>{{'global_no-infor' |
-                                        translate}}</i>
+                                    <em>{{'global_no-infor' |
+                                        translate}}</em>
                                 </p>
                             </td>
 
@@ -204,7 +204,7 @@
                 </table>
             </perfect-scrollbar>
             <div class="mt-2" *ngIf="totalDocs == 0">
-                <i class="not-found-content">{{'global_not-found' | translate}}</i>
+                <em class="not-found-content">{{'global_not-found' | translate}}</em>
             </div>
         </div>
         <div class="card-footer">

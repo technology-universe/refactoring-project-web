@@ -1,4 +1,4 @@
-import { Component, OnInit, ViewChild } from '@angular/core';
+import { Component, OnInit, ViewChild, ViewEncapsulation } from '@angular/core';
 import { PlanModel } from '../../shared/models/plan.model';
 import { PlanService } from '../../shared/services/plan.service';
 import { Router, ActivatedRoute } from '@angular/router';
@@ -23,7 +23,8 @@ import { PlanForecastService } from '../../shared/services/plan-forecast.service
 @Component({
     selector: 'app-create',
     templateUrl: './add-data.component.html',
-    styleUrls: ['./add-data.component.scss']
+    styleUrls: ['./add-data.component.scss'],
+    encapsulation: ViewEncapsulation.None
 })
 export class AddDataComponent implements OnInit {
 

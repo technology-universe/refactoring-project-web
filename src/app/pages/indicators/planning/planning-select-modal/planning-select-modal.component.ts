@@ -26,7 +26,7 @@ export class PlanningSelectModalComponent implements OnInit {
   selectedPlanId: string;
 
   page: number = 1;
-  pageSize: number = 5;
+  pageSize: number = 10;
 
   searchKey: string = "";
   sortBy: string = '';

@@ -9,8 +9,8 @@
     <div class="card-header">
         <div class="row">
             <h3 class="page-title text-uppercase">
-                <button class="btn btn-exit" title="{{'global_back' | translate}}" (click)="back()"><i
-                        class="mdi mdi-keyboard-backspace"></i></button>
+                <button class="btn btn-exit" title="{{'global_back' | translate}}" (click)="back()"><em
+                        class="mdi mdi-keyboard-backspace"></em></button>
             </h3>
             <h4 class="title font-weight-bold pt-2 pl-2">{{title}}</h4>
         </div>
@@ -41,7 +41,7 @@
                         </form>
                         <button class="btn btn-primary btnHeader"
                             *ngIf="checkPermission(currentObjClass, _permissionCreateType)"
-                            (click)="openCreateComponent('create', 'LayerForm')"><i class="mdi mdi-plus"></i>
+                            (click)="openCreateComponent('create', 'LayerForm')"><em class="mdi mdi-plus"></em>
                             {{"global_create" | translate}}</button>
                     </div>
                 </div>
@@ -59,7 +59,10 @@
                                 </thead>
                                 <tbody>
                                     <tr *ngFor="let item of listPlanning | slice: (page-1) * pageSize : page * pageSize">
-                                        <td *ngFor="let data of listDataShow" class="text-center">{{item[data]}}</td>
+                                        <ng-container *ngFor="let data of listDataShow">
+                                            <td class="text-center" *ngIf="!['int', 'long', 'float', 'double'].includes(data.dataType)">{{item[data.code]}}</td>
+                                            <td class="text-center" *ngIf="['int', 'long', 'float', 'double'].includes(data.dataType)">{{item[data.code] | number : '1.0-10'}}</td>
+                                        </ng-container>
                                         <td class="text-center">
                                             <button class="btn btn-action" title="{{'global_view-detail' | translate}}" *ngIf="checkPermission(currentObjClass, _permissionViewType)"
                                                 (click)="openDetailComponent(item, 'LayerForm')">
@@ -77,7 +80,7 @@
                             </table>
                         </perfect-scrollbar>
                         <div class="mt-2" *ngIf="listPlanning.length == 0">
-                            <i class="not-found-content">{{'global_not-found' | translate}}</i>
+                            <em class="not-found-content">{{'global_not-found' | translate}}</em>
                         </div>
                         <ngb-pagination [(page)]="page" [pageSize]="pageSize" [collectionSize]="listPlanning.length"
                             [boundaryLinks]="true" aria-label="Default pagination"
@@ -89,7 +92,7 @@
         </div>
     </div>
     <div class="card-footer text-right">
-        <button type="button" class="btn btn-light" (click)="close()"><i class="mdi mdi-cancel"></i> {{'global_close' |
+        <button type="button" class="btn btn-light" (click)="close()"><em class="mdi mdi-cancel"></em> {{'global_close' |
             translate}}</button>
     </div>
     <confirm-modal (onClick)="submit($event)" [title]="titleDetele" [content]="subTitleDelete" [type]="modalType">

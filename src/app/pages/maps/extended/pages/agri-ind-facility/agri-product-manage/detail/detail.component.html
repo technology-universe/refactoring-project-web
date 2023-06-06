@@ -1,19 +1,19 @@
 <div class="content-wrapper">
     <div class="page-header">
         <h3 class="page-title text-uppercase">
-            <button class="btn btn-exit" title="{{'global_back' | translate}}" (click)="back()"><i
-                    class="mdi mdi-keyboard-backspace"></i></button>
+            <button class="btn btn-exit" title="{{'global_back' | translate}}" (click)="back()"><em
+                    class="mdi mdi-keyboard-backspace"></em></button>
         </h3>
         <nav class="breadcrumb-nav" aria-label="breadcrumb">
             <ol class="breadcrumb">
                 <li class="breadcrumb-item"><a href="javascript:;"
                         class="cursor-disabled">{{"sidebar-menu-data_management" | translate}}</a></li>
                 <li class="breadcrumb-item" aria-current="page"><a
-                        routerLink="/data-management-ol/extended">{{"sidebar-menu-data_management_extended" |
+                        routerLink="/data-management/extended">{{"sidebar-menu-data_management_extended" |
                         translate}}</a></li>
                 <li class="breadcrumb-item breadcrumb-overflow"
                     title="{{'extended-management-menu_agri_ind_facility-manage_product' | translate}}" aria-current="page"><a
-                        routerLink="/data-management-ol/extended/{{extendedCode}}">{{'extended-management-menu_agri_ind_facility-manage_product'
+                        routerLink="/data-management/extended/{{extendedCode}}">{{'extended-management-menu_agri_ind_facility-manage_product'
                         | translate}}</a></li>
                 <li class="breadcrumb-item active" aria-current="page">{{"global_detail" | translate}}</li>
             </ol>
@@ -44,8 +44,8 @@
                                             {{item.value}}</div>
                                         <div class="content" *ngIf="item.value && checkType(item.value) === 'object'">
                                             {{item.value.name}}</div>
-                                        <div class="content" *ngIf="!item.value"><i
-                                                class="not-found-content">{{'global_no-infor' | translate}}</i></div>
+                                        <div class="content" *ngIf="!item.value"><em
+                                                class="not-found-content">{{'global_no-infor' | translate}}</em></div>
                                     </div>
                                 </ng-container>
                             </div>

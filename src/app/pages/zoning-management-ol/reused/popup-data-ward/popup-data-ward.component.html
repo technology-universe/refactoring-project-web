@@ -4,15 +4,15 @@
     <div class="card-header border-bottom">
         <div class="row p-0 pl-3">
             <div class="col-11 pt-1" (click)="headerClick()">
-                <p class="mb-0 pb-0 text-primary text-center"><b>{{'popup-data-ward-title' | translate}}</b></p>
+                <p class="mb-0 pb-0 text-primary text-center"><strong>{{'popup-data-ward-title' | translate}}</strong></p>
             </div>
             <div class="col-1">
                 <button *ngIf="!_isMinimizePopup" class="btn-minimize" title="{{'global_minimize' | translate}}"
-                    (click)="tooglePopupSize()"><i class="mdi mdi-window-minimize mdi-18px"></i></button>
+                    (click)="tooglePopupSize()"><em class="mdi mdi-window-minimize mdi-18px"></em></button>
                 <button *ngIf="_isMinimizePopup" class="btn-minimize" title="{{'global_maximize' | translate}}"
-                    (click)="tooglePopupSize()"><i class="mdi mdi-window-maximize mdi-18px"></i></button>
-                <button class="btn-close" title="{{'global_close' | translate}}" (click)="close()"><i
-                        class="mdi mdi-window-close mdi-18px"></i></button>
+                    (click)="tooglePopupSize()"><em class="mdi mdi-window-maximize mdi-18px"></em></button>
+                <button class="btn-close" title="{{'global_close' | translate}}" (click)="close()"><em
+                        class="mdi mdi-window-close mdi-18px"></em></button>
             </div>
         </div>
     </div>
@@ -55,13 +55,13 @@
                 <div class="card-body content">
                     <div class="text-center">
                         <div class="mt-1 mb-1">
-                            <i class="mdi mdi-map-marker-plus-outline mdi-36px text-primary"></i>
+                            <em class="mdi mdi-map-marker-plus-outline mdi-36px text-primary"></em>
                         </div>
                     </div>
                     <div class="mt-4 mb-4">
                         {{"editor-widget-add_feature_1" | translate}} 
                         {{"editor-widget-add_feature_2" | translate}}
-                        <b>[{{addingData}}]</b>
+                        <strong>[{{addingData}}]</strong>
                     </div>
                 </div>
             </div>
@@ -70,11 +70,11 @@
     <div class="card-footer border-top text-right" [hidden]="_isMinimizePopup">
         <div class="btn-action-group">
             <button class="btn-action-popup text-primary" (click)="getlocation()"
-                title="{{'global_update' | translate}}"><i class="mdi mdi-map-marker-plus"></i> {{"popup-data-ward-chose-ward" | translate}}</button>
+                title="{{'global_update' | translate}}"><em class="mdi mdi-map-marker-plus"></em> {{"popup-data-ward-chose-ward" | translate}}</button>
             <button class="btn-action-popup text-primary" (click)="updateLocation()"
-                title="{{'global_update' | translate}}"><i class="mdi mdi-pencil"></i> {{"global_submit" | translate}}</button>
-            <button class="btn-action-popup text-dark" (click)="updateLocation()" title="{{'global_close' | translate}}"><i
-                    class="mdi mdi-cancel"></i></button>
+                title="{{'global_update' | translate}}"><em class="mdi mdi-pencil"></em> {{"global_submit" | translate}}</button>
+            <button class="btn-action-popup text-dark" (click)="updateLocation()" title="{{'global_close' | translate}}"><em
+                    class="mdi mdi-cancel"></em></button>
         </div>
     </div>
 </div>

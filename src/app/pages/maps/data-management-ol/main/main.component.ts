@@ -45,6 +45,7 @@ import { CaptureType } from '@app/core/map-ol/enums/capture-type';
 import html2canvas from 'html2canvas';
 import { BasicService } from '@app/core/services/basic/basic.service';
 import { ActivatedRoute } from '@angular/router';
+import { GlobalVariables } from '@app/core/constant/global-variables';
 
 @Component({
   selector: 'app-main',
@@ -71,6 +72,8 @@ export class MainComponent implements AfterViewInit {
   //#endregion
 
   //#region Constant
+  
+  private readonly PROVINCE_NAME = GlobalVariables.provinceName;
 
   //#endregion
 
@@ -449,6 +452,29 @@ export class MainComponent implements AfterViewInit {
     }
   }
 
+  handleZoomToLayer($event) {
+    const data = $event as LayerListModel;
+    if (!data) return;
+
+    const layer = this.sortedListLayers.find(layer => layer.code === data?.code && layer.subCode === data?.subCode);
+    if (!layer) return;
+
+    const features = layer.vectorImageLayer.getSource().getFeatures();
+    if (!features?.length) 
+    {
+      const errorMessage = this.translate.instant('map-layer-list-no-marker');
+      this.toast.warning(errorMessage);
+      return;
+    }
+
+    const feature = features[0];
+    const geometry = feature.getGeometry();
+    const coordinates = (geometry as Point | Polygon).getFirstCoordinate();
+    const maxResolution = this._singleHighlightLayer.getMaxResolution();
+    const zoom = this._view.getZoomForResolution(maxResolution);
+    this.mapService.goTo(this._view, coordinates, Math.ceil(zoom));
+  }
+
   //#endregion
 
   //#region Event (Search Widget)
@@ -619,7 +645,6 @@ export class MainComponent implements AfterViewInit {
   }
 
   handleSubmitImportExcelEditorWidget($event) {
-    debugger
     const dataSubmit = $event;
     if (!dataSubmit) return;
 
@@ -678,7 +703,7 @@ export class MainComponent implements AfterViewInit {
       ward: wardProperties,
     };
 
-    // Kiểm tra ngoài tỉnh Bình Dương
+    // Kiểm tra ngoài tỉnh
     if (!districtProperties || !wardProperties) {
       this._coordinateData.error = "editor-widget-add_feature_error";
     }
@@ -738,7 +763,7 @@ export class MainComponent implements AfterViewInit {
             },
           };
 
-          // Kiểm tra ngoài tỉnh Bình Dương
+          // Kiểm tra ngoài tỉnh
           if (!districtProperties || !wardProperties) {
             result.error = "editor-widget-add_feature_error";
           }
@@ -778,7 +803,7 @@ export class MainComponent implements AfterViewInit {
             return result;
           });
 
-          // Kiểm tra ngoài tỉnh Bình Dương
+          // Kiểm tra ngoài tỉnh
           const districtFeatures = this._districtVectorImageLayer.getSource().getFeaturesInExtent(extent);
           if (districtFeatures?.length > 0) {
             const unionDistrictPolygon = districtFeatures.map(districtFeature => districtFeature.getGeometry() as Polygon);
@@ -798,6 +823,8 @@ export class MainComponent implements AfterViewInit {
             if (!(isFeatureInsideDistrict && !isFeatureIntersectDistrict)) {
               result.error = "editor-widget-add_feature_error";
             }
+          } else {
+            result.error = "editor-widget-add_feature_error";
           }
 
           // Kiểm tra vẽ hình phức tạp
@@ -905,7 +932,7 @@ export class MainComponent implements AfterViewInit {
       const wardProperties = this.mapService.getWardPropertiesFeature(wardVectorImageSource, coordinates);
 
       if (!districtProperties || !wardProperties) {
-        this.toast.error(this.translate.instant("editor-widget-add_feature_error"));
+        this.toast.error(this.translate.instant("editor-widget-add_feature_error").replace("{provinceName}", this.PROVINCE_NAME));
         return;
       }
 

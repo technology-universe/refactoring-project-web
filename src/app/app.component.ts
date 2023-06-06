@@ -17,21 +17,22 @@ import { ApiReturnModel } from './shared/models/global.model';
 import { SidebarParent } from './shared/models/sidebar.model';
 import { ToastrService } from 'ngx-toastr';
 import { MenuStateService } from './core/services/state/menu-state.service';
-
+import { Title } from '@angular/platform-browser';
+import { GlobalVariables } from './core/constant/global-variables';
 @Component({
   selector: 'app-root',
   templateUrl: './app.component.html',
   styleUrls: ['./app.component.scss'],
 })
 export class AppComponent implements OnInit {
-
-  constructor(public translate: TranslateService) {
+  constructor(public translate: TranslateService, private titleService: Title) {
     translate.addLangs(['vi']);
     translate.setDefaultLang('vi');
+    titleService.setTitle('Quản lý Cơ sở dữ liệu ngành Công Thương tỉnh ' + GlobalVariables.provinceName);
   }
 
   ngOnInit(): void {}
-  
+
   // menu: SidebarParent[] = [];
   // showSidebar: boolean = true;
   // showNavbar: boolean = false;

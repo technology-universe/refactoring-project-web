@@ -40,7 +40,7 @@
   .card {
     margin: 0 1rem;
     background-color: transparent;
-    i {
+    em {
       position: absolute;
       left: 0;
       top: 50%;
@@ -75,7 +75,7 @@
     }
 
     &:hover {
-      i {
+      em {
         &:before {
           transform: scale(1.3);
         }

@@ -1,9 +1,9 @@
 <div class="content-wrapper">
   <div class="page-header">
     <h3 class="page-title text-uppercase">
-      <!-- <span class="page-title-icon bg-primary text-white mr-2"><i class="mdi mdi-email mdi-18px"></i></span>  -->
+      <!-- <span class="page-title-icon bg-primary text-white mr-2"><em class="mdi mdi-email mdi-18px"></em></span>  -->
       <button class="btn btn-exit" title="{{ 'global_back' | translate }}" (click)="back()">
-        <i class="mdi mdi-keyboard-backspace"></i>
+        <em class="mdi mdi-keyboard-backspace"></em>
       </button>
       {{ "extended-management-menu_agri_ind_facility" | translate }}
     </h3>
@@ -15,7 +15,7 @@
             }}</a>
         </li>
         <li class="breadcrumb-item" aria-current="page">
-          <a routerLink="/data-management-ol/extended">{{
+          <a routerLink="/data-management/extended">{{
             "sidebar-menu-data_management_extended" | translate
             }}</a>
         </li>
@@ -38,14 +38,14 @@
             </form>
             <button class="btn btn-primary" *ngIf="checkPermission(currentLayer, _permissionCreateType)"
               (click)="create()">
-              <i class="mdi mdi-plus"></i> {{ "global_create" | translate }}
+              <em class="mdi mdi-plus"></em> {{ "global_create" | translate }}
             </button>
           </div>
         </div>
       </div>
       <div class="row mt-4">
         <div class="col-12 text-right">
-          <span class="badge---badge-success"><b class="font-8">{{'global_amount' | translate }} : {{totalData}}</b></span>
+          <span class="badge---badge-success"><strong class="font-8">{{'global_amount' | translate }} : {{totalData}}</strong></span>
         </div>  
         <div class="col-12 pt-0 pb-0">
           <div class="table-responsive">
@@ -53,25 +53,25 @@
               <table class="table table-hover fixed-width">
                 <thead class="table-light">
                   <tr class="header-table-fix">
-                    <th class="text-left middle-vertical" style="width: 15%">
+                    <th class="middle-vertical">
                       {{ renderTableNameByCode("Code") }}
                     </th>
-                    <th class="text-left middle-vertical" style="width: 150px">
+                    <th class="middle-vertical">
                       {{ renderTableNameByCode("Name") }}
                     </th>
-                    <th class="text-left middle-vertical" style="width: 150px">
+                    <th class="middle-vertical">
                       {{ renderTableNameByCode("Address") }}
                     </th>
                     <!-- <th class="text-center middle-vertical" style="width: 100px">
                       {{ renderTableNameByCode("PhoneNumber") }}
                     </th> -->
-                    <th class="text-center middle-vertical" style="width: 200px">
+                    <th class="middle-vertical">
                       {{ renderTableNameByCode("District") }}
                     </th>
-                    <th class="text-center middle-vertical" style="width: 150px">
+                    <th class="middle-vertical">
                       {{ renderTableNameByCode("Ward") }}
                     </th>
-                    <th class="text-center middle-vertical" style="width: 150px">
+                    <th class="middle-vertical">
                       {{ renderTableNameByCode("Status") }}
                     </th>
                     <th class="text-center middle-vertical" style="width: 100px">
@@ -81,47 +81,23 @@
                 </thead>
                 <tbody *ngIf="showingData.length > 0">
                   <tr *ngFor="let data of showingData">
-                    <td *ngIf="data.code" class="text-left pl-3">
-                      {{ data.code }}
-                    </td>
-                    <td *ngIf="!data.code" class="text-left pl-3 not-found-content">
-                      <i>{{ "global_no-infor" | translate }}</i>
-                    </td>
-                    <td *ngIf="data.name" class="text-left pl-3">
-                      {{ data.name }}
-                    </td>
-                    <td *ngIf="!data.name" class="text-left pl-3 not-found-content">
-                      <i>{{ "global_no-infor" | translate }}</i>
-                    </td>
-                    <td *ngIf="data.address" class="text-left pl-3">
-                      {{ data.address }}
-                    </td>
-                    <td *ngIf="!data.address" class="text-left pl-3 not-found-content">
-                      <i>{{ "global_no-infor" | translate }}</i>
-                    </td>
-                    <!-- <td *ngIf="data.phoneNumber" class="text-left pl-3">
-                      {{ data.phoneNumber }}
-                    </td>
-                    <td *ngIf="!data.phoneNumber" class="text-left pl-3 not-found-content">
-                      <i>{{ "global_no-infor" | translate }}</i>
-                    </td> -->
-                    <td *ngIf="data?.district?.name" class="text-left pl-3">
-                      {{ data?.district?.name }}
-                    </td>
-                    <td *ngIf="!data.district" class="text-left pl-3 not-found-content">
-                      <i>{{ "global_no-infor" | translate }}</i>
-                    </td>
-                    <td *ngIf="data?.ward?.name" class="text-left pl-3">
-                      {{ data?.ward?.name }}
-                    </td>
-                    <td *ngIf="!data.ward" class="text-left pl-3 not-found-content">
-                      <i>{{ "global_no-infor" | translate }}</i>
-                    </td>
-                    <td *ngIf="data?.status?.name" class="text-left pl-3">
-                      {{ data?.status?.name }}
-                    </td>
-                    <td *ngIf="!data?.status?.name" class="text-left pl-3 not-found-content">
-                      <i>{{ "global_no-infor" | translate }}</i>
+                    <td *ngFor="let item of showingFields" class="pl-3">
+                      <ng-container *ngIf="item != 'status'; else elseTemplate">
+                        <ng-container *ngIf="returnData(data, item); else elseTemplate">
+                          {{returnData(data, item)}}
+                        </ng-container>
+                        <ng-template #elseTemplate>
+                          <span class="not-found-content popup-content-title">
+                            <i>{{ "global_no-infor" | translate }}</i>
+                        </span>
+                        </ng-template>
+                      </ng-container>
+                      <ng-template #elseTemplate>
+                        <label class="badge badge-pill badge-bg-{{returnStatus(data, item).statusUI.backgroundColor}}" 
+                        [ngStyle]="{'color':returnStatus(data, item).statusUI.textColor,'background-color':returnStatus(data, item).statusUI.backgroundColor}">
+                            {{returnStatus(data, item).name}}
+                        </label>
+                      </ng-template>                  
                     </td>
                     <td class="text-center">
                       <button class="btn btn-action"
@@ -160,9 +136,9 @@
               </table>
             </perfect-scrollbar>
             <div class="mt-2" *ngIf="totalData == 0">
-              <i class="not-found-content">{{
+              <em class="not-found-content">{{
                 "global_not-found" | translate
-                }}</i>
+                }}</em>
             </div>
           </div>
         </div>

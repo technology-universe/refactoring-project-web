@@ -1,0 +1,57 @@
+
+<ng-template #actionModal let-modal>
+    <div class="modal-header bg-white" style="height: 4rem;">
+        <h5 class="modal-title" >{{'enterprise-report-form-detail' | translate}}</h5>
+        <button type="button" class="close" data-dismiss="modal" aria-label="Close" (click)="close()">
+          <span aria-hidden="true">&times;</span>
+        </button>
+    </div>
+    <div class="modal-body bg-white p-0">
+        <div class="card">
+            <div class="card-body p-0 pt-3">
+                <div class="detail-page">
+                    <div class="pr-3 pl-3">
+                        <perfect-scrollbar class="scrollView" style="width: 100%; height: calc(100vh - 20rem);" [config]="scrollbarConfig">
+                            <div *ngIf="showData" class="popup-content">
+                                <div *ngFor="let item of header" class="row popup-row">
+                                    <div class="col-4">
+                                        <span class="popup-content-title font-weight-bold">{{item.name}}</span>:   
+                                    </div>
+                                    <div class="col-8 pl-5">
+                                        <ng-container *ngIf="item.code != statusSub && item.code != censorshipStatusSub; else elseTemplate">
+                                            <ng-container *ngIf="returnData(item.code); else elseTemplate1">
+                                                <span class="popup-content-title">{{returnData(item.code)}}</span>
+                                            </ng-container>
+                                            <ng-template #elseTemplate1>
+                                                <span class="not-found-content popup-content-title">
+                                                    <i>{{ "global_no-infor" | translate }}</i>
+                                                </span>
+                                            </ng-template>     
+                                        </ng-container>
+                                        <ng-template #elseTemplate>
+                                            <ng-container *ngIf="returnData(item.code); else elseTemplate2">
+                                                <label class="badge badge-pill badge-bg-{{statusUI.backgroundColor}}" 
+                                                [ngStyle]="{'color':statusUI.textColor,'background-color':statusUI.backgroundColor}">
+                                                    {{returnData(item.code).name}}
+                                                </label>
+                                            </ng-container>
+                                            <ng-template #elseTemplate2>
+                                                <span class="not-found-content popup-content-title">
+                                                    <i>{{ "global_no-infor" | translate }}</i>
+                                                </span>
+                                            </ng-template> 
+                                        </ng-template>                    
+                                                             
+                                    </div>
+                                </div>
+                            </div>
+                        </perfect-scrollbar>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="modal-footer bg-white  text-right" style="height: 4rem;">
+        <button class="btn btn-secondary p-2 ml-2" (click)="modal.close('Save click')"><span class="mdi mdi-close"></span> {{'global_close' | translate}}</button>
+    </div>
+  </ng-template>

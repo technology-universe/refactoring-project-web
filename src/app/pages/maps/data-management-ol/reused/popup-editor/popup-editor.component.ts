@@ -16,6 +16,7 @@ import { AutoFormRegex } from '@core/lib/auto-form-regex';
 import { MapOLService } from '@app/core/map-ol/services/map.service';
 import { PopupSize } from '../../shared/configs/popup-size.config';
 import { DrawType } from '@app/core/map-ol/enums/drawType';
+import { environment } from '@env/environment';
 
 @Component({
   selector: 'popup-editor',
@@ -138,7 +139,7 @@ export class PopupEditorComponent implements OnInit {
     const requirementData = AutoFormProcess.checkDataRequirement(this._returnData);
 
     if (requirementData.isValid) {
-      Object.keys(editResult).map(function (key, index) {
+      Object.keys(editResult).forEach(function (key, index) {
         editResult[key].value = editResult[key].value ? editResult[key].value : null;
       });
       if (this.data.shape.type === "Point" && this.editedLongitude != this.data.shape.coordinates[0] && this.editedLatitude != this.data.shape.coordinates[1]) {
@@ -291,6 +292,12 @@ export class PopupEditorComponent implements OnInit {
   }
 
   filterNotInputFields() {
+    if (this.selectedLayer.shapeType === 'Polygon') {
+      this._notShowingEditorFields = PopupConfig.notShowingEditorFieldsPolygon;
+    }
+    if (this.selectedLayer.shapeType === 'Polygon') {
+      this._notShowingEditorFields = PopupConfig.notShowingEditorFieldsPolygon;
+    }
     this._returnData = AutoFormProcess.FormatToShowing(this.data, this.isCreatePopup, this.layerFields, this._notShowingEditorFields);
     this.basicInforData = Basic.sortObjectByArray(this._returnData, this._basicInforFields);
     this.detailInforData = Basic.diffenceBetweenObjects(this._returnData, this.basicInforData);
@@ -322,7 +329,7 @@ export class PopupEditorComponent implements OnInit {
 
   syncData() {
     for (const [key, value] of Object.entries(this.basicInforData)) {
-      Object.keys(this.enterpriseDpiData).map(function (keyObj, index) {
+      Object.keys(this.enterpriseDpiData).forEach(function (keyObj, index) {
         if (key.toLowerCase() === keyObj.toLowerCase()) value.value = this.enterpriseDpiData[keyObj];
         if (key.toLowerCase() === keyObj.toLowerCase() && keyObj.toLowerCase() === "economicsectors") {
           let ecoSecs = [];
@@ -337,7 +344,7 @@ export class PopupEditorComponent implements OnInit {
       }.bind(this));
     }
     for (const [key, value] of Object.entries(this.detailInforData)) {
-      Object.keys(this.enterpriseDpiData).map(function (keyObj, index) {
+      Object.keys(this.enterpriseDpiData).forEach(function (keyObj, index) {
         if (key.toLowerCase() === keyObj.toLowerCase() && typeof this.enterpriseDpiData[keyObj] === "string") value.value = this.enterpriseDpiData[keyObj];
         if (key.toLowerCase() === keyObj.toLowerCase() && typeof this.enterpriseDpiData[keyObj] === "object") {
           if (this.enterpriseDpiData[keyObj].code) value.value = this.enterpriseDpiData[keyObj].code;
@@ -380,6 +387,21 @@ export class PopupEditorComponent implements OnInit {
 
   validate(type: string, value, maxSize: number, minSize: number, maxValue: string, minValue: string) {
     return AutoFormRegex.AutoValidate(type, value, maxSize, minSize, maxValue, minValue);
+  }
+
+  getApiUrlComponent(item) {
+    if (item?.key?.toLowerCase() === 'ward') {
+      const districtField = this.basicInforData['District'];
+      const wardField = this.basicInforData['Ward'];
+      if (!districtField || !wardField) return;
+      return wardField.apiUrl.replace('{districtCode}', districtField.value);
+    }
+    if (item?.key?.toLowerCase() === 'district') {
+      const districtField = this.basicInforData['District'];
+      if (!districtField) return;
+      return districtField.apiUrl.replace('{provinceCode}', environment.PROVINCE_CODE);
+    }
+    return item.value.apiUrl;
   }
 
   //#endregion

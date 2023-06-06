@@ -17,6 +17,7 @@ import { LinkTableMngComponent } from '../../add-on-modules/link-table-mng/link-
 import { Router } from '@angular/router';
 import { AutoFormProcess } from '@app/core/lib/auto-form-process';
 import { MapOLService } from '@app/core/map-ol/services/map.service';
+import { DecimalPipe } from '@angular/common';
 
 @Component({
   selector: 'popup-data',
@@ -32,7 +33,8 @@ import { MapOLService } from '@app/core/map-ol/services/map.service';
         animate('200ms ease-in', style({transform: 'translateY(-100%)'}))
       ])
     ])
-  ]
+  ],
+  providers: [DecimalPipe]
 })
 export class PopupDataComponent implements OnInit {
   /********************************
@@ -97,7 +99,8 @@ export class PopupDataComponent implements OnInit {
     
     private authService: AuthService,
     private userPermService: UserPermissionService,
-    private routerService: Router) { 
+    private routerService: Router,
+    private decimalPipe: DecimalPipe) { 
   }
 
   ngOnInit(): void {
@@ -350,6 +353,9 @@ export class PopupDataComponent implements OnInit {
       const [year, month, day] = date.split('-');
       if (time) return `${time} ${day}-${month}-${year}`;
       else return `${day}-${month}-${year}`;
+    } else if (['double', 'int', 'float', 'long'].includes(data?.dataType?.toLowerCase())) {
+      const number = this.decimalPipe.transform(value, '1.0-10');
+      return number;
     } else {
       return value;
     }
@@ -505,6 +511,11 @@ export class PopupDataComponent implements OnInit {
     if (child.name.toLowerCase().includes("kho chứa")) {
       icon = "mdi mdi-diving-scuba-tank-multiple";
       color = "info";
+    }
+    // Huấn luyện kỹ thuật an toàn VLNCN
+    if (child.name.toLowerCase().includes("an toàn")) {
+      icon = "mdi mdi-security";
+      color = "success";
     }
 
     child["iconCode"] = icon;

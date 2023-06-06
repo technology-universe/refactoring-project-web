@@ -24,7 +24,7 @@ export class CreateReportComponent implements OnInit {
   showingData: any;
   businessCode: string
   parentCode: string
-  _notShowingEditorFields: string[] = ["createdat", "updatedat", "id", "district", "ward","code","entcode"];
+  _notShowingEditorFields: string[] = ["createdat", "updatedat", "id", "district", "ward","code","entcode","censorshipstatus"];
   scrollbarConfig: PerfectScrollbarConfigInterface = { suppressScrollX: false };
 
   constructor(private routerService: Router,
@@ -78,13 +78,17 @@ export class CreateReportComponent implements OnInit {
     if (requirementData.isValid) {
       if (this.parentCode) {
         this._returnData['Code'] = {value: this.parentCode};
-        this._returnData["EntCode"] = {value: this.businessCode}
+        this._returnData["EntCode"] = {value: this.businessCode};
       }
       else {
-        this._returnData['Code'] = {value:this.businessCode}
+        this._returnData['Code'] = {value:this.businessCode};
+
       }
       let data = AutoFormProcess.ProcessingDataToObject(this._returnData);
 
+      // Kiểm duyệt dữ liệu từ doanh nghiệp - VTU
+      data['CensorshipStatusCode'] = "0";
+      
       this.create(data);
 
     } else {

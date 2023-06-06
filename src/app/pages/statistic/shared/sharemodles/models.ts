@@ -130,7 +130,7 @@ export interface statisticPBDoc{
 export interface listCri{
 	name:string,
 	code:string
-}[]
+}
 
 
 

@@ -4,6 +4,7 @@ const arcgisServerHost: string = 'https://vnptbinhduong.vn:6444';
 export const environment = {
   production: false,
   PROVINCE_CODE: '74',
+  PROVINCE_NAME: 'Bình Dương',
   HOST_NAME_API: hostname,
   HOST_NAME_ORIGIN: hostNameOrigin,
   BASE_HREF: '/dmit',
@@ -37,6 +38,7 @@ export const environment = {
     IOS_URL:
       'https://demo-digitalization.vnptit.vn/appdownload/doit/DOIT_BDG.plist',
   },
+  BACKUP_NAME: 'DOIT_BD',
   GEOSERVER_WORK_SPACE_NAME: 'DOIT_DEV',
   GEOSERVER_URL: hostNameOrigin + '/geoserver/',
   MAPPROXY_URL: hostNameOrigin + '/mapproxy/',
