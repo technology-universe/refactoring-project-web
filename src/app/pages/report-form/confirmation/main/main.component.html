@@ -53,24 +53,24 @@
                             <perfect-scrollbar class="scrollView" [config]="scrollbarConfig" style="height: calc(100vh - 19.5em);" *ngIf="extraFilter.length > 0">
                                 <table class="table table-hover" id="exportTable" #exportTable>
                                     <thead class="table-light header-table-fix">
-                                        <tr>
-                                            <th class="row-w-60" >
+                                        <tr class="text-center">
+                                            <th class="index-col" >
                                                 #
                                             </th>
                                             <th>
                                                 {{'enterprise-report-management-type' | translate}}
                                             </th>
-                                            <th class="text-center">
+                                            <th>
                                                 {{'enterprise-report-form-amount'| translate}}
                                             </th>
-                                            <th class="text-center">
+                                            <th class="action-col">
                                                 {{'enterprise-simple-report-management-action' | translate}}
                                             </th>
                                         </tr>
                                     </thead>
                                     <tbody>
                                         <tr *ngFor="let item of extraFilter | slice: (page-1) * pageSize : page * pageSize">    
-                                            <td style="font-size: 200%;">
+                                            <td style="font-size: 200%;" class="text-center">
                                                 <span class="text-{{item.btnColor}} {{item.iconCode}}"></span>
                                             </td>   
                                             <td class="pl-2">

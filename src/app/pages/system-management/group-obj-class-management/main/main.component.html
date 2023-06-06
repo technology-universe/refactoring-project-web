@@ -58,17 +58,17 @@
               *ngIf="totalElements > 0"
             >
               <table class="table table-hover fixed-width">
-                <thead class="table-light">
-                  <tr class="header-table-fix">
-                    <th scope="col" style="width: 150px" class="text-center">
+                <thead class="table-light header-table-fix">
+                  <tr class="text-center">
+                    <th scope="col" class="index-col">
                       {{ 'global_seq-number' | translate }}
                     </th>
-                    <th scope="col" class="text-center">{{ 'global_code' | translate }}</th>
-                    <th scope="col" class="text-center">{{ 'global_name' | translate }}</th>
-                    <th scope="col" class="text-center">
+                    <th scope="col">{{ 'global_code' | translate }}</th>
+                    <th scope="col">{{ 'global_name' | translate }}</th>
+                    <th scope="col">
                       {{ 'global_name_en' | translate }}
                     </th>
-                    <th style="width: 100px" class="text-center">
+                    <th class="action-col">
                       {{ 'global_action' | translate }}
                     </th>
                   </tr>

@@ -40,16 +40,16 @@
                         <perfect-scrollbar [config]="scrollbarConfig" style="height: calc(100vh - 16em)" *ngIf="listLgsp.length > 0">
                             <table class="table table-hover">
                                 <thead class="table-light header-table-fix">
-                                    <tr >
-                                        <th style="width: 25px;">STT</th>                            
+                                    <tr class="text-center">
+                                        <th class="index-col">STT</th>                            
                                         <th>{{'lgsp-code' | translate}}</th>
                                         <th>{{'lgsp-name' | translate}}</th>  
                                         <th>{{'lgsp-email' | translate}}</th>     
                                         <th>{{'lgsp-type' | translate}}</th>  
                                         <th>{{'lgsp-date' | translate}}</th>     
-                                        <th class="text-center">{{'lgsp-limitRequest' | translate}}</th>  
-                                        <th class="text-center">{{'lgsp-status' | translate}}</th>                              
-                                        <th class="text-center">{{'global_action' | translate}}</th>
+                                        <th>{{'lgsp-limitRequest' | translate}}</th>  
+                                        <th>{{'lgsp-status' | translate}}</th>                              
+                                        <th class="action-col">{{'global_action' | translate}}</th>
                                     </tr>
                                 </thead>
                                 <tbody *ngIf="listLgsp.length > 0">

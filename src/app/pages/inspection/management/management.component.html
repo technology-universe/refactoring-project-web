@@ -65,30 +65,30 @@
                             <perfect-scrollbar [config]="scrollbarConfig" style="height: calc(100vh - 260px);"
                                 *ngIf="listData.length > 0">
                                 <table class="table table-hover fixed-width">
-                                    <thead class="table-light">
-                                        <tr class="header-table-fix">
-                                            <th scope="col" class="text-left middle-vertical">
+                                    <thead class="table-light header-table-fix">
+                                        <tr class="text-center">
+                                            <th scope="col" class="middle-vertical">
                                                 {{"category-enterprise-code" | translate}}
                                             </th>
                                             <!-- <th scope="col" class="text-center">Tên</th> -->
-                                            <th scope="col" class="text-left middle-vertical">
+                                            <th scope="col" class="middle-vertical">
                                                 {{"category-enterprise-name" | translate}}
                                             </th>
-                                            <th scope="col" class="text-center middle-vertical">
+                                            <th scope="col" class="middle-vertical">
                                                 {{"extended-management-obj_class" | translate}}
                                             </th>
-                                            <th scope="col" class="text-center middle-vertical">
+                                            <th scope="col" class="middle-vertical">
                                                 {{"extended-management-field_inspection" | translate}}
                                             </th>
-                                            <th scope="col" class="text-center middle-vertical">
+                                            <th scope="col" class="middle-vertical">
                                                 {{"extended-management-numEvaluate_inspection" | translate}}
                                             </th>
-                                            <th scope="col" class="text-center middle-vertical">
+                                            <th scope="col" class="middle-vertical">
                                                 {{"extended-management-latestTime_inspection" | translate}}
                                             </th>
-                                            <!-- <th scope="col" class="text-center">{{'global_status' | translate}}</th> -->
+                                            <!-- <th scope="col">{{'global_status' | translate}}</th> -->
                                             <!-- <th scope="col">{{'global_last-updated' | translate}}</th> -->
-                                            <th style="width: 100px" class="text-center middle-vertical">
+                                            <th class="action-col middle-vertical">
                                                 {{'global_action' |
                                                 translate}}
                                             </th>

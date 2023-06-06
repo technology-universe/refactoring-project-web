@@ -35,13 +35,13 @@
                 <div class="table-responsive">
                     <perfect-scrollbar class="scrollView" [config]="scrollbarConfig" *ngIf="listStage.length" style="height: calc(100vh - 19.5em);">
                         <table class="table table-hover">
-                            <thead class="table-light">
-                                <tr class="header-table-fix">
+                            <thead class="table-light header-table-fix">
+                                <tr class="text-center">
                                     <th>{{'zoning-management-stage-code' | translate}}</th>
                                     <th>{{'zoning-management-stage-stage' | translate}}</th>
-                                    <th class="text-center">{{'zoning-management-stage-from-date' | translate}}</th>
-                                    <th class="text-center">{{'zoning-management-stage-to-date' | translate}}</th>
-                                    <th style="width: 20%" class="text-center">{{'global_action' | translate}}</th>
+                                    <th>{{'zoning-management-stage-from-date' | translate}}</th>
+                                    <th>{{'zoning-management-stage-to-date' | translate}}</th>
+                                    <th class="action-col">{{'global_action' | translate}}</th>
                                 </tr>
                             </thead>
                             <tbody>

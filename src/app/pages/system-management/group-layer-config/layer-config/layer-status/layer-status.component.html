@@ -6,28 +6,28 @@
     <perfect-scrollbar [config]="scrollbarConfig" style="height: calc(90vh - 19em);"  *ngIf="totalLayerChild > 0">
         <table class="table table-hover">
             <thead class="table-light">
-                <tr class="header-table-fix">
-                    <th class="text-center"style="width: 40px;">STT</th>
-                    <th style="width: 80px;"></th>
+                <tr class="header-table-fix text-center">
+                    <th class="index-col">STT</th>
+                    <th class="index-col"></th>
                     <th>{{'group_layer-group_config_layer_name' | translate}}</th>                            
                     <th style="width: 40%;">{{'group_layer-group_config_layer_code' | translate}}</th>                              
-                    <th class="text-center" style="width: 100px;">{{'global_action' | translate}}</th>
+                    <th class="action-col">{{'global_action' | translate}}</th>
                 </tr>
             </thead>
             <tbody *ngIf="totalLayerChild > 0">
-                <tr *ngFor="let layer of layerChild; let i = index " style="height: 50px;">
-                    <td  class="text-center">
+                <tr *ngFor="let layer of layerChild; let i = index " class="text-center" style="height: 50px;">
+                    <td>
                         {{i + 1}}
                     </td>
-                    <td >
+                    <td>
                         <img *ngIf="layer.iconUrl" src="{{layer.iconUrl}}" class="img-fluid userlist-img" alt="">
                     </td>
-                    <td style="padding-right: 3rem !important;">{{layer.name}}</td>
+                    <td>{{layer.name}}</td>
                     <td>
                         <p class="code">{{layer.code}}</p>
                         <p *ngIf="layer.subCode" class="subcode">{{layer.subCode}}</p>
                     </td>
-                    <td class="text-center" ngbDropdown display="static">
+                    <td ngbDropdown display="static">
                         <button *ngIf="!isShow" class="btn btn-action" title="{{'global_show_min' | translate}}"
                         (click)="show(layer)"><span class="mdi mdi-eye text-success"></span></button>
                         <button *ngIf="isShow"class="btn btn-action" title="{{'global_detail' | translate}}"

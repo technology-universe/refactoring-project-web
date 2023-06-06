@@ -91,29 +91,29 @@
                             <perfect-scrollbar class="scrollView" [config]="scrollbarConfig" style="height: calc(100vh - 18em)" *ngIf="listData.length > 0">
                                 <table class="table table-hover fixed-width">
                                     <thead class="table-light header-table-fix">
-                                        <tr>
-                                            <th scope="col" style="width: 150px" class="text-left middle-vertical">
+                                        <tr class="text-center">
+                                            <th scope="col" style="width: 150px" class="middle-vertical">
                                                 {{"category-enterprise-code" | translate}}
                                             </th>
                                             <!-- <th scope="col" class="text-center">Tên</th> -->
-                                            <th scope="col" style="width: 150px" class="text-left middle-vertical">
+                                            <th scope="col" style="width: 150px" class="middle-vertical">
                                                 {{"category-enterprise-name" | translate}}
                                             </th>
-                                            <th scope="col" style="width: 200px" class="text-center middle-vertical">
+                                            <th scope="col" style="width: 200px" class="middle-vertical">
                                                 {{"extended-management-obj_class" | translate}}
                                             </th>
-                                            <th scope="col" style="width: 200px" class="text-center middle-vertical">
+                                            <th scope="col" style="width: 200px" class="middle-vertical">
                                                 {{"extended-management-product_cleaner_ent" | translate}}
                                             </th>
-                                            <th scope="col" style="width: 120px" class="text-center">
+                                            <th scope="col" style="width: 120px">
                                                 {{"extended-management-numEvaluate_cleaner_prod" | translate}}
                                             </th>
-                                            <th scope="col" style="width: 130px" class="text-center">
+                                            <th scope="col" style="width: 130px">
                                                 {{"extended-management-latestTime_cleaner_prod" | translate}}
                                             </th>
-                                            <!-- <th scope="col" class="text-center">{{'global_status' | translate}}</th> -->
+                                            <!-- <th scope="col">{{'global_status' | translate}}</th> -->
                                             <!-- <th scope="col">{{'global_last-updated' | translate}}</th> -->
-                                            <th style="width: 100px" class="text-center">{{'global_action' | translate}}
+                                            <th class="action-col">{{'global_action' | translate}}
                                             </th>
                                         </tr>
                                     </thead>

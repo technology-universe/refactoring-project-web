@@ -30,16 +30,16 @@
                         <perfect-scrollbar [config]="scrollbarConfig" style="height: calc(100vh - 15.5em);" *ngIf="totalData > 0">
                             <table class="table table-hover fixed-width">
                                 <thead class="table-light header-table-fix">
-                                    <tr>
-                                        <th class="text-center middle-vertical index-col" style="width: 50px;">{{'global_order_num-min' | translate}}</th>                                           
+                                    <tr class="text-center">
+                                        <th class="middle-vertical index-col" style="width: 50px;">{{'global_order_num-min' | translate}}</th>                                           
                                         <th class="text-left middle-vertical">{{renderTableNameByCode('Name')}}</th>   
-                                        <th class="text-center middle-vertical">{{renderTableNameByCode('Description')}}</th>                                           
-                                        <th class="text-center middle-vertical" style="width: 100px">{{renderTableNameByCode('Status')}}</th>  
-                                        <th class="text-center middle-vertical" style="width: 150px">{{renderTableNameByCode('EstStartDateTime')}}</th>                                    
-                                        <th class="text-center middle-vertical" style="width: 150px">{{renderTableNameByCode('EstEndDateTime')}}</th>  
-                                        <th class="text-center middle-vertical" style="width: 150px">{{renderTableNameByCode('ActStartDateTime')}}</th>                                    
-                                        <th class="text-center middle-vertical" style="width: 150px">{{renderTableNameByCode('ActEndDateTime')}}</th>  
-                                        <th class="text-center middle-vertical" style="width: 130px">{{'global_action' | translate}}</th>
+                                        <th class="text-left middle-vertical">{{renderTableNameByCode('Description')}}</th>                                           
+                                        <th class="middle-vertical" style="width: 100px">{{renderTableNameByCode('Status')}}</th>  
+                                        <th class="middle-vertical" style="width: 150px">{{renderTableNameByCode('EstStartDateTime')}}</th>                                    
+                                        <th class="middle-vertical" style="width: 150px">{{renderTableNameByCode('EstEndDateTime')}}</th>  
+                                        <th class="middle-vertical" style="width: 150px">{{renderTableNameByCode('ActStartDateTime')}}</th>                                    
+                                        <th class="middle-vertical" style="width: 150px">{{renderTableNameByCode('ActEndDateTime')}}</th>  
+                                        <th class="action-col middle-vertical">{{'global_action' | translate}}</th>
                                     </tr>
                                 </thead>
                                 <tbody *ngIf="totalData > 0">

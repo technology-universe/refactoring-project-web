@@ -34,14 +34,14 @@
                     <div class="table-responsive">
                         <perfect-scrollbar class="scrollView" [config]="scrollbarConfig" style="height: calc(100vh - 18em);" *ngIf="totalData > 0">
                             <table class="table table-hover fixed-width">
-                                <thead class="table-light">
-                                    <tr class="header-table-fix">
+                                <thead class="table-light header-table-fix">
+                                    <tr class="text-center">
                                         <th class="middle-vertical" style="width: 200px">{{renderTableNameByCode('Name')}}</th>                                           
                                         <th class="middle-vertical">{{renderTableNameByCode('Description')}}</th>  
                                         <th class="middle-vertical" style="width: 150px">{{'busi-proc-config-admstr_proced_sector' | translate}}</th>  
-                                        <th class="text-center middle-vertical" style="width: 30%">{{'busi-proc-config-admstr_proced' | translate}}</th>  
-                                        <th class="text-center middle-vertical" style="width: 200px">{{renderTableNameByCode('FileTemplateURL')}}</th>                            
-                                        <th class="text-center middle-vertical" style="width: 100px">{{'global_action' | translate}}</th>
+                                        <th class="middle-vertical" style="width: 30%">{{'busi-proc-config-admstr_proced' | translate}}</th>  
+                                        <th class="middle-vertical" style="width: 200px">{{renderTableNameByCode('FileTemplateURL')}}</th>                            
+                                        <th class="action-col middle-vertical">{{'global_action' | translate}}</th>
                                     </tr>
                                 </thead>
                                 <tbody *ngIf="totalData > 0">

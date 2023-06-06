@@ -34,19 +34,19 @@
                     <div class="table-responsive">
                         <perfect-scrollbar [config]="scrollbarConfig" style="height: calc(100vh - 280px);" *ngIf="totalData > 0">
                             <table class="table table-hover fixed-width">
-                                <thead class="table-light">
-                                    <tr class="header-table-fix">
-                                        <th class="text-left middle-vertical" style="width: 20%">{{renderTableNameByCode('Name')}}</th>                            
-                                        <th class="text-left middle-vertical" style="width: 150px">{{renderTableNameByCode('Organization')}}</th>
-                                        <th class="text-left middle-vertical" style="width: 150px">{{renderTableNameByCode('Address')}}</th>
-                                        <th class="text-center middle-vertical" style="width: 100px">{{renderTableNameByCode('Extent')}}</th>
-                                        <th class="text-center middle-vertical">{{renderTableNameByCode('Subject')}}</th>                  
-                                        <th class="text-center middle-vertical" style="width: 150px">{{renderTableNameByCode('NumStalls')}}</th>
-                                        <th class="text-center middle-vertical" style="width: 200px">{{renderTableNameByCode('Participatebusinesses')}}</th>   
-                                        <th class="text-center middle-vertical" style="width: 150px">{{renderTableNameByCode('ParticipateSupplier')}}</th>   
-                                        <th class="text-center middle-vertical">{{renderTableNameByCode('StartingDate')}}</th> 
-                                        <th class="text-center middle-vertical">{{renderTableNameByCode('EndingDate')}}</th>                                                                 
-                                        <th class="text-center middle-vertical" style="width: 100px">{{'global_action' | translate}}</th>
+                                <thead class="table-light header-table-fix">
+                                    <tr class="text-center">
+                                        <th class="middle-vertical" style="width: 20%">{{renderTableNameByCode('Name')}}</th>                            
+                                        <th class="middle-vertical" style="width: 150px">{{renderTableNameByCode('Organization')}}</th>
+                                        <th class="middle-vertical" style="width: 150px">{{renderTableNameByCode('Address')}}</th>
+                                        <th class="middle-vertical" style="width: 100px">{{renderTableNameByCode('Extent')}}</th>
+                                        <th class="middle-vertical">{{renderTableNameByCode('Subject')}}</th>                  
+                                        <th class="middle-vertical" style="width: 150px">{{renderTableNameByCode('NumStalls')}}</th>
+                                        <th class="middle-vertical" style="width: 200px">{{renderTableNameByCode('Participatebusinesses')}}</th>   
+                                        <th class="middle-vertical" style="width: 150px">{{renderTableNameByCode('ParticipateSupplier')}}</th>   
+                                        <th class="middle-vertical">{{renderTableNameByCode('StartingDate')}}</th> 
+                                        <th class="middle-vertical">{{renderTableNameByCode('EndingDate')}}</th>                                                                 
+                                        <th class="action-col middle-vertical">{{'global_action' | translate}}</th>
                                     </tr>
                                 </thead>
                                 <tbody *ngIf="showingData.length > 0">

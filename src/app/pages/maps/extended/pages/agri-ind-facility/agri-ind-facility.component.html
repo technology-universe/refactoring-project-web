@@ -51,8 +51,8 @@
           <div class="table-responsive">
             <perfect-scrollbar [config]="scrollbarConfig" style="height: calc(100vh - 280px);" *ngIf="totalData > 0">
               <table class="table table-hover fixed-width">
-                <thead class="table-light">
-                  <tr class="header-table-fix">
+                <thead class="table-light header-table-fix">
+                  <tr class="text-center">
                     <th class="middle-vertical">
                       {{ renderTableNameByCode("Code") }}
                     </th>
@@ -74,7 +74,7 @@
                     <th class="middle-vertical">
                       {{ renderTableNameByCode("Status") }}
                     </th>
-                    <th class="text-center middle-vertical" style="width: 100px">
+                    <th class="action-col middle-vertical">
                       {{ "global_action" | translate }}
                     </th>
                   </tr>
@@ -93,10 +93,12 @@
                         </ng-template>
                       </ng-container>
                       <ng-template #elseTemplate>
-                        <label class="badge badge-pill badge-bg-{{returnStatus(data, item).statusUI.backgroundColor}}" 
-                        [ngStyle]="{'color':returnStatus(data, item).statusUI.textColor,'background-color':returnStatus(data, item).statusUI.backgroundColor}">
-                            {{returnStatus(data, item).name}}
-                        </label>
+                        <div class="text-center">                          
+                          <label class="badge badge-pill badge-bg-{{returnStatus(data, item).statusUI.backgroundColor}}" 
+                          [ngStyle]="{'color':returnStatus(data, item).statusUI.textColor,'background-color':returnStatus(data, item).statusUI.backgroundColor}">
+                              {{returnStatus(data, item).name}}
+                          </label>
+                        </div>
                       </ng-template>                  
                     </td>
                     <td class="text-center">

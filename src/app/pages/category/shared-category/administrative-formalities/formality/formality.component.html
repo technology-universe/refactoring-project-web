@@ -20,15 +20,15 @@
     <div class="table-responsive">
         <perfect-scrollbar [config]="scrollbarConfig" style="height: calc(100vh - 23.5em);" *ngIf="listFormality.length > 0">
             <table class="table table-hover">
-                <thead class="table-light">
-                    <tr class="header-table-fix">
-                        <th style="width: 7%" class="text-center">{{'category-admstrproced-code' | translate}}</th>
-                        <th style="width: 28%" class="text-center">{{'category-admstrproced-name' | translate}}</th>
-                        <th style="width: 12%" class="text-center">{{'category-admstrproced-sector-name-1' | translate}}</th>
-                        <th style="width: 10%" class="text-center">{{'category-admstrproced-resolved' | translate}}</th>
-                        <th style="width: 18%" class="text-center">{{'category-admstrproced-formality-objclass' | translate}}</th>
-                        <th style="width: 18%" class="text-center">{{'category-admstrproced-formality-department' | translate}}</th>
-                        <th style="width: 7%" class="text-center">{{'global_action' | translate}}</th>
+                <thead class="table-light header-table-fix">
+                    <tr class="text-center">
+                        <th style="width: 7%">{{'category-admstrproced-code' | translate}}</th>
+                        <th style="width: 28%">{{'category-admstrproced-name' | translate}}</th>
+                        <th style="width: 12%">{{'category-admstrproced-sector-name-1' | translate}}</th>
+                        <th style="width: 10%">{{'category-admstrproced-resolved' | translate}}</th>
+                        <th style="width: 18%">{{'category-admstrproced-formality-objclass' | translate}}</th>
+                        <th style="width: 18%">{{'category-admstrproced-formality-department' | translate}}</th>
+                        <th style="width: 7%" class="action-col">{{'global_action' | translate}}</th>
                     </tr>
                 </thead>
                 <tbody>

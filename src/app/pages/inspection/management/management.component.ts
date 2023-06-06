@@ -21,7 +21,7 @@ import { PerfectScrollbarConfigInterface } from 'ngx-perfect-scrollbar';
   styleUrls: ['./management.component.scss']
 })
 export class ManagementComponent implements OnInit {
-  scrollbarConfig: PerfectScrollbarConfigInterface =  { };
+  scrollbarConfig: PerfectScrollbarConfigInterface = { suppressScrollX: false };
   @ViewChild(ConfirmModalComponent) deleteModal;
   @ViewChild(NotifyModalComponent) notifyModal;
   constructor(private router: Router,

@@ -39,16 +39,16 @@
                         <perfect-scrollbar class="scrollView" [config]="scrollbarConfig" style="height: calc(100vh - 20em);" *ngIf="totalProcesses > 0">
                             <table class="table table-hover fixed-width">
                                 <thead class="table-light header-table-fix">
-                                    <tr>
-                                        <th class="text-center">{{'ent-management-ent_code' | translate}}</th>
-                                        <th class="text-center">{{'busi-proc-config-admstr_proced_sector' | translate}}</th>
-                                        <th class="text-center">{{'enterprise-simple-report-management-code' | translate}}</th>
-                                        <th class="text-center">{{'enterprise-simple-report-management-name' | translate}}</th>
-                                        <th class="text-center">{{'enterprise-simple-report-management-description' | translate}}</th>
-                                        <!-- <th class="text-center">{{'enterprise-simple-report-management-date-update-status-report' | translate}}</th> -->
-                                        <th class="text-center">{{'enterprise-simple-report-management-status-assignment' | translate}}</th>
-                                        <th class="text-center">{{'enterprise-simple-report-management-date-update-status-assignment' | translate}}</th>
-                                        <th class="text-center">{{'enterprise-simple-report-management-action' | translate}}</th>
+                                    <tr class="text-center">
+                                        <th>{{'ent-management-ent_code' | translate}}</th>
+                                        <th>{{'busi-proc-config-admstr_proced_sector' | translate}}</th>
+                                        <th>{{'enterprise-simple-report-management-code' | translate}}</th>
+                                        <th>{{'enterprise-simple-report-management-name' | translate}}</th>
+                                        <th>{{'enterprise-simple-report-management-description' | translate}}</th>
+                                        <!-- <th>{{'enterprise-simple-report-management-date-update-status-report' | translate}}</th> -->
+                                        <th class="action-col">{{'enterprise-simple-report-management-status-assignment' | translate}}</th>
+                                        <th>{{'enterprise-simple-report-management-date-update-status-assignment' | translate}}</th>
+                                        <th class="action-col">{{'enterprise-simple-report-management-action' | translate}}</th>
                                     </tr>
                                 </thead>
                                 <tbody>

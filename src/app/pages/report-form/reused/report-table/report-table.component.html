@@ -1,8 +1,8 @@
 <perfect-scrollbar class="scrollView" [config]="scrollbarConfig" style="height: calc(100vh - 20em);" *ngIf="dataSource?.length > 0">
     <table class="table table-hover fixed-width">
         <thead class="table-light header-table-fix">
-            <tr *ngIf="dataField?.length > 0">
-                <th *ngFor="let item of dataField" class="text-center {{item.className}}">
+            <tr *ngIf="dataField?.length > 0" class="text-center">
+                <th *ngFor="let item of dataField" class="{{item.className}}">
                     {{item.name}}
                 </th>
             </tr>

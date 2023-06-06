@@ -26,14 +26,14 @@
         <perfect-scrollbar class="scrollView" style="width: 100%; height: calc(100vh - 20rem);" [config]="scrollbarConfig">
             <div class="table-responsive mt-2">
                 <table class="table table-borderless table-hover">
-                     <thead class="table-light">
-                        <tr>
+                     <thead class="table-light header-table-fix">
+                        <tr class="text-center">
                             <th *ngFor="let field of childFields">{{field.name}}</th>
-                            <th class="text-center" style="width: 100px!important">{{'global_action' | translate}}</th>
+                            <th class="action-col" style="width: 100px!important">{{'global_action' | translate}}</th>
                         </tr>
                     </thead>
                     <tbody *ngIf="showingData.length > 0">
-                        <tr *ngFor="let data of showingData | slice: (page-1) * pageSize : page * pageSize">
+                        <tr *ngFor="let data of showingData | slice: (page-1) * pageSize : page * pageSize" class="text-center">
                             <td style="height: 40px; font-size: .8rem;" *ngFor="let field of childFields" class="pl-3">
                                 <ng-container *ngIf="field.code != statusSub && field.code != censorshipStatusSub ; else elseTemplate">
                                     <span *ngIf="returnFieldData(field, data)" [innerHTML]="returnFieldData(field, data)"></span>
