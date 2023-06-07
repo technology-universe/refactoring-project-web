@@ -214,7 +214,7 @@ export class CreateComponent implements OnInit {
       return;
     }
 
-    if (!data['code']) {
+    if (!data['Code']) {
       const messageError = this._translateService.instant(
         'extended-management-promotion_notification-title-code-incorrect'
       );

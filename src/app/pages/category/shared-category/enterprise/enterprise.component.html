@@ -22,13 +22,13 @@
             <div class="table-responsive">
                 <perfect-scrollbar [config]="scrollbarConfig" style="height: calc(100vh - 18em);" *ngIf="listEnterprise.length > 0">
                     <table class="table table-hover">
-                        <thead class="table-light">
-                            <tr class="header-table-fix">
-                                <th style="width: 20%;" class="text-center">{{'category-enterprise-code' | translate}}
+                        <thead class="table-light header-table-fix">
+                            <tr class="text-center">
+                                <th style="width: 20%;">{{'category-enterprise-code' | translate}}
                                 </th>
                                 <th style="width: 35%;">{{'category-enterprise-name' | translate}}</th>
                                 <th style="width: 35%;">{{'category-enterprise-address' | translate}}</th>
-                                <th class="text-center">{{'global_action' | translate}}</th>
+                                <th class="action-col">{{'global_action' | translate}}</th>
                             </tr>
                         </thead>
                         <tbody>

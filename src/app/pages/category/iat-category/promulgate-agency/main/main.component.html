@@ -22,11 +22,11 @@
             <div class="table-responsive">
                 <perfect-scrollbar [config]="scrollbarConfig" style="height: calc(100vh - 19.5em);" *ngIf="listAgencys.length > 0">
                     <table class="table table-hover">
-                        <thead class="table-light">
-                            <tr class="header-table-fix">
+                        <thead class="table-light header-table-fix">
+                            <tr class="text-center">
                                 <th>{{'category-promulgate-agency-code' | translate}}</th>
                                 <th>{{'category-promulgate-agency-name' | translate}}</th>
-                                <th *ngIf="checkPermission(currentObjClass, _permissionUpdateType) || checkPermission(currentObjClass, _permissionDeleteType)" style="width: 20%" class="text-center">{{'global_action' | translate}}</th>
+                                <th *ngIf="checkPermission(currentObjClass, _permissionUpdateType) || checkPermission(currentObjClass, _permissionDeleteType)" style="width: 20%" class="action-col">{{'global_action' | translate}}</th>
                             </tr>
                         </thead>
                         <tbody>

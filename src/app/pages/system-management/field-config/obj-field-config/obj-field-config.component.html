@@ -22,14 +22,14 @@
             <div class="table-responsive">
                 <perfect-scrollbar [config]="scrollbarConfig" style="height: calc(100vh - 17.5em);"  *ngIf="layerAttributes.length > 0">
                     <table class="table table-borderless table-hover">
-                        <thead class="table-light">
-                            <tr class=" my-auto header-table-fix">
-                                <th class="text-center row-w-80">{{'field_config-field_order' | translate}}</th>                            
+                        <thead class="table-light header-table-fix">
+                            <tr class="my-auto text-center">
+                                <th class="index-col">{{'field_config-field_order' | translate}}</th>                            
                                 <th class="row-w-30-perc">{{'field_config-field_name' | translate}}</th>
-                                <th class="text-center">{{'field_config-field_code' | translate}}</th>
-                                <th class="text-center row-w-100">{{'field_config-field_allow_statistic' | translate}}</th>
-                                <th class="text-center row-w-170">{{'field_config-field_required' | translate}}</th>
-                                <th class="text-center row-w-100">{{'global_action' | translate}}</th>
+                                <th>{{'field_config-field_code' | translate}}</th>
+                                <th class="row-w-100">{{'field_config-field_allow_statistic' | translate}}</th>
+                                <th class="row-w-170">{{'field_config-field_required' | translate}}</th>
+                                <th class="action-col">{{'global_action' | translate}}</th>
                             </tr>
                         </thead>
                         <tbody *ngIf="layerAttributes.length > 0">

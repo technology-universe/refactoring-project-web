@@ -670,6 +670,10 @@ span.content {
       min-width: 40px;
     }
 
+    &.action-col {
+      min-width: 100px;
+    }
+
     p, span, div {
       text-align: center;
       min-width: 200px;

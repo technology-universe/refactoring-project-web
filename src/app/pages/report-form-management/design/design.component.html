@@ -66,9 +66,9 @@
                 *ngIf="totalData > 0"
               >
                 <table class="table table-hover fixed-width">
-                  <thead class="table-light">
-                    <tr class="header-table-fix">
-                      <th class="middle-vertical index-col" style="width: 50px">
+                  <thead class="table-light header-table-fix">
+                    <tr class="text-center">
+                      <th class="middle-vertical index-col">
                         {{ 'global_order_num-min' | translate }}
                       </th>
                       <th class="middle-vertical">
@@ -88,7 +88,7 @@
                             | translate
                         }}
                       </th>
-                      <th class="text-center middle-vertical">
+                      <th class="action-col middle-vertical">
                         {{ 'global_action' | translate }}
                       </th>
                     </tr>
@@ -107,10 +107,7 @@
                         <td *ngIf="data.code">
                           {{ data.code }}
                         </td>
-                        <td
-                          *ngIf="!data.code"
-                          class="not-found-content"
-                        >
+                        <td *ngIf="!data.code" class="not-found-content">
                           <em>{{ 'global_no-infor' | translate }}</em>
                         </td>
                       </ng-container>
@@ -118,10 +115,7 @@
                         <td *ngIf="data.name">
                           {{ data.name }}
                         </td>
-                        <td
-                          *ngIf="!data.name"
-                          class="not-found-content"
-                        >
+                        <td *ngIf="!data.name" class="not-found-content">
                           <em>{{ 'global_no-infor' | translate }}</em>
                         </td>
                       </ng-container>

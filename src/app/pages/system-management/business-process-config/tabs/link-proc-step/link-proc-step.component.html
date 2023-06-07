@@ -18,12 +18,12 @@
                 <div class="table-responsive">
                     <perfect-scrollbar [config]="scrollbarConfig" style="height: calc(100vh - 30.5em);" *ngIf="actionData.length > 0">
                         <table class="table table-hover fixed-width">
-                            <thead class="table-light">
-                                <tr class="header-table-fix">
+                            <thead class="table-light header-table-fix">
+                                <tr class="text-center">
                                     <th class="row-w-50">{{'busi-proc-config-tabs_link_name' | translate}}</th>
                                     <th class="text-center">{{'busi-proc-config-tabs_link_src_step' | translate}}</th>
                                     <th class="text-center">{{'busi-proc-config-tabs_link_target_step' | translate}}</th>
-                                    <th class="row-w-150 text-center">{{'global_action' | translate}}</th>
+                                    <th class="action-col">{{'global_action' | translate}}</th>
                                 </tr>
                             </thead>
                             <tbody *ngIf="actionData.length > 0">

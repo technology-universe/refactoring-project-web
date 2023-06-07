@@ -130,7 +130,7 @@ export class ManagementComponent implements OnInit {
                             let objTmp = {
                                 code: element.code,
                                 name: element.name,
-                                className: convertExtra?.name ? convertExtra.name : "",
+                                className: convertExtra?.name ? convertExtra.name : element.code.toLowerCase() === 'status' ? 'action-col' : '',
                                 dataType: element.dataType,
                             };
                             this.dataField.push(objTmp);
@@ -139,7 +139,7 @@ export class ManagementComponent implements OnInit {
                     this.dataField.push({
                         code: "ActionButton",
                         name: "Thao tác",
-                        className: "",
+                        className: "action-col",
                         dataType: "Button",
                     });
                 } else {
