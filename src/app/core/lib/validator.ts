@@ -206,13 +206,13 @@ export class Validator{
       }
     }
 
-    if (char.endsWith('-') || char.endsWith('_')) {
+    if (char.endsWith('-') || char.endsWith('_') || char.endsWith('.')) {
       return  {
-        'invalidEndsWith': { value: 'Username cannot ends with "-" or "_"' }
+        'invalidEndsWith': { value: 'Username cannot ends with "-" or "_" or "."' }
       }
     }
 
-    let pattern = new RegExp(/^[a-zA-Z][a-zA-Z0-9-_]*$/);
+    let pattern = new RegExp(/^[a-zA-Z][a-zA-Z0-9-_.]*$/);
     let valid =  pattern.test(char);
     if (!valid) {
       return  {

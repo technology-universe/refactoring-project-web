@@ -37,18 +37,18 @@
     <div class="table-responsive">
         <perfect-scrollbar [config]="scrollbarConfig" style="height: calc(100vh - 26.5em);" *ngIf="listDistrict.length > 0">
             <table class="table table-hover">
-                <thead class="table-light">
-                    <tr class="header-table-fix">
-                        <th style="width: 50%" class="text-center">{{'category-district-code' | translate}}</th>
-                        <th class="text-center">{{'category-district-name' | translate}}</th>
-                        <th class="text-center">{{'global_action' | translate}}</th>
+                <thead class="table-light header-table-fix">
+                    <tr class="text-center">
+                        <th style="width: 50%">{{'category-district-code' | translate}}</th>
+                        <th>{{'category-district-name' | translate}}</th>
+                        <th class="action-col">{{'global_action' | translate}}</th>
                     </tr>
                 </thead>
                 <tbody>
-                    <tr *ngFor="let district of listDistrict | slice: (page-1) * pageSize : page * pageSize">
-                        <td class="text-center" style="height: 45px;">{{district.code}}</td>
-                        <td class="text-center">{{district.name}}</td>
-                        <td class="text-center">
+                    <tr *ngFor="let district of listDistrict | slice: (page-1) * pageSize : page * pageSize" class="text-center">
+                        <td style="height: 45px;">{{district.code}}</td>
+                        <td>{{district.name}}</td>
+                        <td>
                             <button class="btn btn-action" title="{{'category-district-detail' | translate}}"
                             (click)="detail(district)"><span class="mdi mdi-eye text-success"></span></button>
                             <button class="btn btn-action" title="{{'category-district-update' | translate}}"

@@ -13,12 +13,12 @@
         <div class="table-responsive">
             <perfect-scrollbar [config]="scrollbarConfig" style="height: calc(100vh - 22em);" *ngIf="jobs.length > 0">
                 <table class="table table-hover fixed-width">
-                    <thead class="table-light">
-                        <tr class="header-table-fix">
+                    <thead class="table-light header-table-fix">
+                        <tr class="text-center">
                             <th>{{'sync-config-job-name' | translate}}</th>
                             <th>{{'sync-config-job-description' | translate}}</th>
                             <th>{{'sync-config-job-obj-class' | translate}}</th>
-                            <th class="text-center">{{'global_action' | translate}}</th>
+                            <th class="action-col">{{'global_action' | translate}}</th>
                         </tr>
                     </thead>
                     <tbody *ngIf="jobs.length > 0">

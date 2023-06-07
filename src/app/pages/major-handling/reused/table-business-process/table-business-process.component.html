@@ -36,34 +36,34 @@
             <perfect-scrollbar class="scrollView" [config]="scrollbarConfig" style="height: calc(100vh - 21em);" *ngIf="totalDocs > 0">
                 <table class="table table-hover">
                     <thead class="table-light header-table-fix">
-                        <tr>
-                            <th class="text-center row-w-100">{{'doc-management-index' | translate}}</th>
-                            <th class="text-center" scope="col" *ngIf="currentTab=='unassigned'"><input type="checkbox"
+                        <tr class="text-center">
+                            <th class="index-col">{{'doc-management-index' | translate}}</th>
+                            <th class="index-col" scope="col" *ngIf="currentTab=='unassigned'"><input type="checkbox"
                                     [(ngModel)]="isCheckAll" (change)="onCheckAll()" name="docAllCheckbox" /></th>
-                            <th class="text-center">
+                            <th>
                                 {{'doc-management-code' | translate}}
                             </th>
-                            <th class="text-center">
+                            <th>
                                 {{'receipt-number' | translate}}
                             </th>
-                            <th class="text-center" style="min-width: 100px;">{{'name-of-person-submit'| translate}}
+                            <th style="min-width: 100px;">{{'name-of-person-submit'| translate}}
                             </th>
-                            <th class="text-center" style="min-width: 150px;">{{'name-organization-unit'| translate}}
+                            <th style="min-width: 150px;">{{'name-organization-unit'| translate}}
                             </th>
-                            <th class="text-center" style="min-width: 100px;">{{'date-receipt-document'| translate}}
+                            <th style="min-width: 100px;">{{'date-receipt-document'| translate}}
                             </th>
-                            <th class="text-center" style="min-width: 100px;">{{'date-return-document'| translate}}</th>
-                            <th class="text-center" style="min-width: 250px;">{{'document-type'| translate}}</th>
-                            <th class="text-center" style="min-width: 100px;">{{'document-processing-process-status'|
+                            <th style="min-width: 100px;">{{'date-return-document'| translate}}</th>
+                            <th style="min-width: 250px;">{{'document-type'| translate}}</th>
+                            <th style="min-width: 100px;">{{'document-processing-process-status'|
                                 translate}}</th>
-                            <th class="text-center" style="min-width: 100px;">{{'document-status-pay'| translate}}</th>
-                            <th class="text-center" style="min-width: 100px;" *ngIf="currentTab=='unassigned'">
+                            <th style="min-width: 100px;">{{'document-status-pay'| translate}}</th>
+                            <th style="min-width: 100px;" *ngIf="currentTab=='unassigned'">
                                 {{'document-remaining-hour'| translate}}
                             </th>
                             <th *ngIf="currentTab=='assigned' && assignee!=''" class="text-center">{{ assignee|
                                 translate}}</th>
 
-                            <th class="text-center row-w-100">
+                            <th class="action-col">
                                 {{'global_action' | translate}}</th>
 
                         </tr>

@@ -1447,7 +1447,7 @@
     "validate-address_invalid": "Địa chỉ không hợp lệ (Gợi ý: Địa chỉ chứa tối đa 500 ký tự, chỉ chứa chữ (bao gồm in hoa và thường), số và các ký tự '_', '-', '(', ')', '.', ',', ';', '/')",
     "validate-username_require": "Vui lòng nhập vào Tài khoản",
     "validate-username-mail-phone_require": "Vui lòng nhập vào Tài khoản hoặc Số điện thoại hoặc Email",
-    "validate-username_invalid": "Tài khoản chứa tối thiểu 3 ký tự, tối đa 30 ký tự, bắt đầu bằng chữ và chỉ chứa chữ (bao gồm in hoa và thường), số và các ký tự '_', '-'",
+    "validate-username_invalid": "Tài khoản chứa tối thiểu 3 ký tự, tối đa 30 ký tự, bắt đầu bằng chữ và chỉ chứa chữ (bao gồm in hoa và thường), số và các ký tự '_', '-', '.'",
     "validate-password_require": "Vui lòng nhập vào Mật khẩu",
     "validate-password_invalid": "Mật khẩu phải có ít nhất 8 ký tự và phải chứa ít nhất một chữ hoa, một chữ thường, một số và một ký tự đặc biệt",
     "validate-phone_require": "Vui lòng nhập vào Số điện thoại",

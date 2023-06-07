@@ -16,13 +16,13 @@
         <div class="table-responsive">
             <perfect-scrollbar [config]="scrollbarConfig" style="height: calc(100vh - 23em);" *ngIf="tasks.length > 0">
                 <table class="table table-hover fixed-width">
-                    <thead class="table-light">
-                        <tr class="header-table-fix">
+                    <thead class="table-light header-table-fix">
+                        <tr class="text-center">
                             <th>{{'sync-config-task-name' | translate}}</th>
-                            <th class="text-center">{{'sync-config-task-repeat-type' | translate}}</th>
-                            <th class="text-center">{{'sync-config-task-status' | translate}}</th>
-                            <th class="text-center">{{'sync-config-task-status-upd' | translate}}</th>
-                            <th class="text-center">{{'global_action' | translate}}</th>
+                            <th>{{'sync-config-task-repeat-type' | translate}}</th>
+                            <th>{{'sync-config-task-status' | translate}}</th>
+                            <th>{{'sync-config-task-status-upd' | translate}}</th>
+                            <th class="action-col">{{'global_action' | translate}}</th>
                         </tr>
                     </thead>
                     <tbody *ngIf="tasks.length > 0">

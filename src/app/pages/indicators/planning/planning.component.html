@@ -50,13 +50,13 @@
         <div class="table-responsive">
             <perfect-scrollbar class="scrollView" [config]="scrollbarConfig" style="height: calc(100vh - 19.5em);" *ngIf="plans.length > 0">
                 <table class="table table-hover fixed-width">
-                    <thead>
-                        <tr class="header-table-fix">
+                    <thead class="header-table-fix">
+                        <tr class="text-center">
                             <th>{{'indicator-plan-name' | translate}}</th>
-                            <th style="width: 10%" class="text-center">{{'indicator-plan-forecast' | translate}}</th>
-                            <th style="width: 10%" class="text-center">{{'indicator-plan-growthRate_label' | translate}}</th>
-                            <th style="width: 10%" class="text-center">{{'indicator-plan-year_label' | translate}}</th>  
-                            <th style="width: 10%" class="text-center">{{'global_action' | translate}}</th>
+                            <th style="width: 10%">{{'indicator-plan-forecast' | translate}}</th>
+                            <th style="width: 10%">{{'indicator-plan-growthRate_label' | translate}}</th>
+                            <th style="width: 10%">{{'indicator-plan-year_label' | translate}}</th>  
+                            <th class="action-col">{{'global_action' | translate}}</th>
                         </tr>
                     </thead>
                     <tbody>

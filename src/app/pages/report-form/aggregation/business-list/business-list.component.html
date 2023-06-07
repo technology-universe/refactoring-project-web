@@ -51,23 +51,23 @@
                             <perfect-scrollbar class="scrollView" [config]="scrollbarConfig" style="height: calc(100vh - 18em);" *ngIf="dataTable.length > 0">
                                 <table class="table table-hover" id="exportTable" #exportTable>
                                     <thead class="table-light header-table-fix">
-                                        <tr>
-                                            <th class="text-center" style="min-width: 150px;" scope="col">#</th>
-                                            <th class="text-center" style="min-width: 150px;" scope="col">
+                                        <tr class="text-center">
+                                            <th class="index-col" scope="col">#</th>
+                                            <th style="min-width: 150px;" scope="col">
                                                 {{'business-report-business-code' | translate}}</th>
-                                            <th class="text-center" style="min-width: 150px;" scope="col">
+                                            <th style="min-width: 150px;" scope="col">
                                                 {{'business-report-business-name' | translate}}</th>
-                                            <th class="text-center" style="min-width: 150px;" scope="col">
+                                            <th style="min-width: 150px;" scope="col">
                                                 {{'business-report-business-address' | translate}}</th>
-                                            <th class="text-center" style="min-width: 150px;" scope="col">
+                                            <th style="min-width: 150px;" scope="col">
                                                 {{'business-report-business-phonenumber' | translate}}</th>
-                                            <th class="text-center" style="width: 100px;" scope="col">{{'global_action'
+                                            <th class="action-col" scope="col">{{'global_action'
                                                 | translate}}</th>
                                         </tr>
                                     </thead>
                                     <tbody>
                                         <tr *ngFor="let row of dataTable">
-                                            <td class="text-center" style="min-width: 150px;" height="30">
+                                            <td class="text-center" height="30">
                                                 <input type="checkbox" id="{{row.code}}" class="form-group"
                                                     #checkedValue (change)="onCheckValue(row, checkedValue.checked)"
                                                     [checked]="isCheckValue(row)" title="{{row.code}}">

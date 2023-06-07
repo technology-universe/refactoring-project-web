@@ -17,14 +17,14 @@
         <div class="table-responsive">
             <perfect-scrollbar [config]="scrollbarConfig" style="height: calc(100vh - 21em);" *ngIf="totalSystemLogs > 0">
                 <table class="table table-hover">
-                    <thead class="table-light">
-                        <tr class="header-table-fix">
+                    <thead class="table-light header-table-fix">
+                        <tr class="text-center">
                             <th>{{'log_system-user' | translate}}</th>
                             <th>{{'user-mail' | translate}}</th>
                             <th>{{'user-username' | translate}}</th>
-                            <th class="text-center">{{'global_action' | translate}}</th>
+                            <th>{{'global_action' | translate}}</th>
                             <th>{{'log_system-layer' | translate}}</th>
-                            <th class="text-center">{{'log_system-last_update' | translate}}</th>
+                            <th>{{'log_system-last_update' | translate}}</th>
                             <th style="width: 100px;">{{'global_action' | translate}}</th>
                         </tr>
                     </thead>
@@ -42,8 +42,10 @@
                                         {{item.action.name}}
                                 </label>
                             </td>
-                            <td *ngIf="item.action && !actionMethod.includes(item.action.code)"><label class="badge badge-pill badge-bg-info">{{item.action.name}}</label></td>
-                            <td *ngIf="!item.action" class="not-found-content"><em>{{'global_no-infor' | translate}}</em></td>
+                            <td class="text-center" *ngIf="item.action && !actionMethod.includes(item.action.code)">
+                                <label class="badge badge-pill badge-bg-info">{{item.action.name}}</label>
+                            </td>
+                            <td *ngIf="!item.action" class="text-center not-found-content"><em>{{'global_no-infor' | translate}}</em></td>
                             <td *ngIf="item.objClass">{{item.objClass.name}}</td>
                             <td *ngIf="!item.objClass" class="not-found-content"><em>{{'global_no-infor' | translate}}</em></td>   
                             <td *ngIf="item.timestamp" class="text-center">{{formatDateTime(item.timestamp)}}</td>                                                                              

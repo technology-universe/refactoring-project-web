@@ -26,12 +26,12 @@
             <div class="table-responsive">
                 <perfect-scrollbar [config]="scrollbarConfig" style="height: calc(100vh - 19.5em);" *ngIf="allProdEqptTobacco.length > 0">
                     <table class="table table-hover">
-                        <thead class="table-light">
-                            <tr class="header-table-fix">
+                        <thead class="table-light header-table-fix">
+                            <tr class="text-center">
                                 <th>{{'category-prod-eqpt-tobacco-code_label' | translate}}</th>
                                 <th>{{'category-prod-eqpt-tobacco-name_label' | translate}}</th>
-                                <th style="width: 10%" class="text-center">{{'hide-show' | translate}}</th>
-                                <th *ngIf="checkPermission(currentObjClass, _permissionUpdateType) || checkPermission(currentObjClass, _permissionDeleteType)" style="width: 20%" class="text-center">{{'global_action' | translate}}</th>
+                                <th style="width: 10%" class="action-col">{{'hide-show' | translate}}</th>
+                                <th *ngIf="checkPermission(currentObjClass, _permissionUpdateType) || checkPermission(currentObjClass, _permissionDeleteType)" style="width: 20%" class="action-col">{{'global_action' | translate}}</th>
                             </tr>
                         </thead>
                         <tbody>
