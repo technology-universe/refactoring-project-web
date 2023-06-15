@@ -35,6 +35,7 @@ import ImageWrapper from 'ol/Image';
 import TileSource from 'ol/source/Tile';
 import WMTS, { optionsFromCapabilities } from 'ol/source/WMTS';
 import WMTSCapabilities from 'ol/format/WMTSCapabilities';
+import XYZ from 'ol/source/XYZ';
 
 @Injectable({
   providedIn: "root",
@@ -101,7 +102,11 @@ export class MapOLService {
       view: mapView,
       layers: [
         new Tile({
-          source: this._mapTileSource
+          // source: this._mapTileSource
+          source: new XYZ({
+            url:
+              'https://mts3.google.com/vt/lyrs=m&x={x}&y={y}&z={z}',
+          })
         }),
       ],
       target: mapElementRef?.nativeElement
@@ -230,6 +235,30 @@ export class MapOLService {
     layer.setMinResolution(this.MAX_RESOLUTION);
 
     return layer;
+  }
+
+  public initDistrictTileLayerByArcGisWMTSCapabilities(WMTSCapabilities: any): Tile<TileSource> {
+    try {
+      const options = optionsFromCapabilities(WMTSCapabilities, {
+        layer: 'CHUYENDE_ATLASVUNGTAU_BANDONEN',
+        // layer: 'DOIT_DEV:ITD_Markets',
+        // matrixSet: this.CUSTOM_GRID,
+      });
+      options.cacheSize = 256;
+      // options.urls = options.urls.map(url => {
+      //   const newUrl = url.replace(this.HOST_NAME_API, this.MAPPROXY_URL).replace(this.HOST_NAME_ORIGIN + '/wmts', this.MAPPROXY_URL + '/wmts');
+      //   return newUrl;
+      // });
+      this._districtTileSource = this._districtTileSource ? this._districtTileSource : new WMTS(options);
+
+      const layer = this.initTileLayer(this._districtTileSource);
+      layer.unset('maxResolution');
+      layer.setMinResolution(this.MAX_RESOLUTION);
+      return layer;
+    } catch (error) {
+      const layer = this.initDistrictTileLayer();
+      return layer;
+    }
   }
 
   public initDistrictTileLayerByWMTSCapabilities(WMTSCapabilities: any): Tile<TileSource> {
@@ -499,6 +528,18 @@ export class MapOLService {
   public getWMTSCapabilities(): any {
     const request = new XMLHttpRequest();
     request.open('GET', this.MAPPROXY_WMTS_CAPABILITIES, false);
+    request.send(null);
+    if (request.status !== 200) return;
+
+    const text = request.responseText;
+    const parser = new WMTSCapabilities();
+    const result = parser.read(text);
+    return result;
+  }
+
+  public getArcGisWMTSCapabilities(): any {
+    const request = new XMLHttpRequest();
+    request.open('GET', 'https://sotnmt.baria-vungtau.gov.vn:8443/arcgisssl/rest/services/CHUYENDE_ATLASVUNGTAU/BANDONEN/MapServer/WMTS/1.0.0/WMTSCapabilities.xml', false);
     request.send(null);
     if (request.status !== 200) return;
 

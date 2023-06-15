@@ -8,5 +8,10 @@ export const SRID = {
     code: 'WGS84',
     name: 'WGS84',
     project: 'EPSG:4326',
+  },
+  WGS3857: {
+    code: 'WGS84',
+    name: 'WGS84',
+    project: 'EPSG:3857',
   }
 }
