@@ -1,3 +1,4 @@
+import { FilesUploadModelV2 } from '@app/reused/shared/models/reused.model';
 import { ShapeModel } from '@app/shared/models/global.model';
 import { EconomicSectorModel } from '@app/shared/models/main.model';
 
@@ -428,7 +429,8 @@ export class AgriProductManageModel {
   numVoteCode: string;
   numVoteName: string;
   effectiveTime: string;
-  note: string
+  note: string;
+  files: FilesUploadModelV2[];
 }
 
 export class AgriFundManageModel {

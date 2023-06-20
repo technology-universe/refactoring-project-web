@@ -13,3 +13,12 @@ export class FilesUploadModel {
     fileSize: number;
     name: string;
 }
+
+export class FilesUploadModelV2 {
+    id?: string
+    downloadFileURI: string;
+    fileName: string;
+    type: string;
+    fileSize: string;
+    name: string;
+}
