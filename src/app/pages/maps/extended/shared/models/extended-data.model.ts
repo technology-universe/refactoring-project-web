@@ -343,7 +343,8 @@ export class AgriIndFacilityModel {
   certAuthority: string;
   certIssuedDate: string;
   certExpDate: string;
-  website: string
+  website: string;
+  files: FilesUploadModelV2[];
 }
 
 
