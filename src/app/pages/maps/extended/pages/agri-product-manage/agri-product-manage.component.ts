@@ -291,10 +291,9 @@ export class AgrialProductManageComponent implements OnInit {
   }
 
   back() {
-    this._routerService.navigate(
-      [`data-management/extended/${this.extendedParentCode}`],
-      { queryParams: {} }
-    );
+    this._routerService.navigate([`data-management/extended`], {
+      queryParams: {},
+    });
   }
 
   formatDateTime(datetime: string) {

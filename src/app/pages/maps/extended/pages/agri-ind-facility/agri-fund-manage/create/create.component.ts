@@ -112,7 +112,7 @@ export class CreateComponent implements OnInit {
   }
 
   back() {
-    this.basicService.backToPreviousPage(`data-management/extended/${this.extendedCode}`);
+    this.basicService.backToPreviousPage(`data-management/extended/${this.extendedParentCode}`);
   }
 
   //#region Auto Form
