@@ -123,7 +123,7 @@ export class CreateComponent implements OnInit {
   }
 
   back() {
-    this.basicService.backToPreviousPage(`data-management/extended/${this.extendedParentCode}`);
+    this.basicService.backToPreviousPage(`data-management/extended/${this.extendedParentCode}/${this.extendedCode}/${this.dataCode}`);
   }
 
   //#region Auto Form
@@ -173,7 +173,7 @@ export class CreateComponent implements OnInit {
         Name: item.name,
         FileSize: item.fileSize.toString(),
         FileType: this.FILE_TYPE,
-        FileURL: item.downloadFileURI,
+        FileURL: item?.downloadFileURI ?? item?.fileURL,
       };
       filesUpload.push(itemFile);
     }

@@ -17,6 +17,7 @@ export class FilesUploadModel {
 export class FilesUploadModelV2 {
     id?: string
     downloadFileURI: string;
+    fileURL: string;
     fileName: string;
     type: string;
     fileSize: string;

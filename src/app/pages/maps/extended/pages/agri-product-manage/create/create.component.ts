@@ -307,7 +307,7 @@ export class CreateComponent implements OnInit {
         Name: item.name,
         FileSize: item.fileSize.toString(),
         FileType: this.FILE_TYPE,
-        FileURL: item.downloadFileURI,
+        FileURL: item?.downloadFileURI ?? item?.fileURL,
       };
       filesUpload.push(itemFile);
     }
