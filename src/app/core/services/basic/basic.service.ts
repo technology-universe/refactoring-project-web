@@ -174,8 +174,17 @@ export class BasicService {
       case 'DateTime':
         return this._datePipe.transform(data, 'dd/MM/yyyy HH:mm:ss');
 
-      default:
+      case 'Shape<double[]>':
+      case 'Shape<double[][]>':
+      case 'Shape<double[][][]>':
+      case 'string':
         return data;
+
+      default:
+        if (dataType.startsWith('List<')) {
+          return '...';
+        }
+        return data?.name ?? '';
     }
   }
 }

@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, ViewChild } from '@angular/core';
 import { LayerFieldsModel } from '@shared/models/layerlist.model';
 import { ActivatedRoute } from "@angular/router";
 import { ApiReturnModel } from '@shared/models/global.model';
@@ -14,6 +14,8 @@ import { AutoFormProcess } from "@core/lib/auto-form-process";
 import { FieldsService } from '@core/services/fields/fields.service';
 import { BaseEntModel } from '@app/shared/models/main.model';
 import { Basic } from '@app/core/lib/basic';
+import { FileUploadModalComponent } from '@app/reused/file-upload-modal/file-upload-modal.component';
+import { FilesUploadModelV2 } from '@app/reused/shared/models/reused.model';
 
 @Component({
   selector: 'app-create',
@@ -21,6 +23,8 @@ import { Basic } from '@app/core/lib/basic';
   styleUrls: ['./create.component.scss']
 })
 export class CreateComponent implements OnInit {
+  @ViewChild(FileUploadModalComponent)
+  _uploadFileModal: FileUploadModalComponent;
   isCreatePage: boolean = true;
   isShowLoading: boolean = false;
   scrollbarConfig: PerfectScrollbarConfigInterface = { suppressScrollX: false };
@@ -36,6 +40,12 @@ export class CreateComponent implements OnInit {
   currentMenuRoute: string = Basic.getLocationPathName();
   extendedParentCode: string = "";
   extendedCode: string = "";
+  fileInfoUploaded: FilesUploadModelV2[] = [];
+
+  modalTitle: string = 'Tải tập tin';
+  title: string = '';
+  subTitle: string = '';
+  readonly FILE_TYPE = 'AttachFile';
 
   constructor(
     private extendedDataService: ExtendedDataService,
@@ -101,6 +111,7 @@ export class CreateComponent implements OnInit {
       let result = rs as ApiReturnModel;
       if (result.code === 0) {
         this.showingData = result.data;
+        this.fileInfoUploaded = this.showingData.files;
         this.filterNotInputFields();
       } else {
         if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
@@ -112,7 +123,7 @@ export class CreateComponent implements OnInit {
   }
 
   back() {
-    this.basicService.backToPreviousPage(`data-management/extended/${this.extendedCode}`);
+    this.basicService.backToPreviousPage(`data-management/extended/${this.extendedParentCode}/${this.extendedCode}/${this.dataCode}`);
   }
 
   //#region Auto Form
@@ -153,6 +164,21 @@ export class CreateComponent implements OnInit {
   getFormData() {
     const data = AutoFormProcess.ProcessingDataToObject(this._returnData);
     data["code"] = this.dataCode;
+    
+    let filesUpload = [];
+    for (let item of this.fileInfoUploaded) {
+      let itemFile = {
+        InspectionCode: data['Code'],
+        FileName: item.fileName,
+        Name: item.name,
+        FileSize: item.fileSize.toString(),
+        FileType: this.FILE_TYPE,
+        FileURL: item?.downloadFileURI ?? item?.fileURL,
+      };
+      filesUpload.push(itemFile);
+    }
+    data['Files'] = filesUpload;
+
     data["status"] = 1;
     return data;
   }
@@ -197,4 +223,12 @@ export class CreateComponent implements OnInit {
     })
   }
   //#endregion
+
+  handleUploadFile($event) {
+    this.fileInfoUploaded = [...$event];
+  }
+
+  handleOpenUploadFileModal() {
+    this._uploadFileModal.open(this.modalTitle, this.title, this.subTitle);
+  }
 }
