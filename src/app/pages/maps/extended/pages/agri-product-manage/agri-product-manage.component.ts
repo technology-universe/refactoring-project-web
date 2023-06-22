@@ -17,7 +17,6 @@ import { Basic } from '@app/core/lib/basic';
 import { UserPermissionService } from '@core/services/permission/services/user-permission.service';
 import { PermissionType } from '@core/services/permission/enums/permission.enum';
 import '../../../../../core/extensions/string-extension';
-import { AutoFormProcess } from '@app/core/lib/auto-form-process';
 import { PopupConfig } from '@app/reused/shared/config/popup.config';
 
 @Component({
@@ -52,6 +51,8 @@ export class AgrialProductManageComponent implements OnInit {
   extendedCode: string = '';
   showingData: AgriProductManageModel[] = [];
   totalData: number = 0;
+  listAgrialIndustrialFacility: any[];
+  selectedAgrialIndustrialFacility: any;
 
   scrollbarConfig: PerfectScrollbarConfigInterface = { suppressScrollX: false };
   isShowLoading: boolean = false;
@@ -67,7 +68,6 @@ export class AgrialProductManageComponent implements OnInit {
   title: string;
   subTitle: string;
   modalType: string;
-  _returnData: object = {};
   _notShowingEditorFields: string[] =
     PopupConfig.notShowingExtendedFieldsAgriProductManageMain;
 
@@ -109,6 +109,7 @@ export class AgrialProductManageComponent implements OnInit {
     this._loadObjClassData();
     this._loadObjFieldsData();
     this._loadData();
+    this._loadAgrialIndustrialFacilityData();
   }
 
   //#endregion
@@ -160,18 +161,18 @@ export class AgrialProductManageComponent implements OnInit {
     this._submitDelete(id);
   }
 
-  handleFormChange($event) {
-    this._returnData = $event;
+  handleBack($event) {
+    this.back();
+  }
+
+  handleSelectAgrialIndustrialFacility($event) {
+    this.selectedAgrialIndustrialFacility = $event.data;
 
     const queryParams = {
-      code: this._returnData['Code']?.value ?? '',
+      code: this.selectedAgrialIndustrialFacility?.code ?? '',
     };
 
     this._loadData(queryParams);
-  }
-
-  handleBack($event) {
-    this.back();
   }
 
   //#endregion
@@ -205,7 +206,6 @@ export class AgrialProductManageComponent implements OnInit {
           let result = rs as ApiReturnModel;
           if (result.code === 0) {
             this.currentObjFields = result.data;
-            this.filterNotInputFields();
             this.currentObjFields = this.currentObjFields.filter(
               (objField) => !this.hiddenFields.includes(objField.code)
             );
@@ -240,6 +240,38 @@ export class AgrialProductManageComponent implements OnInit {
             this.showingData = data.content;
             this.totalData = data.totalElements;
             this.changeUrl();
+          } else {
+            if (!this._authService.checkInvalidResponse(result))
+              this._toastService.error(result.message);
+          }
+        },
+        (error) => {
+          this.isShowLoading = false;
+          this._toastService.error(error.message);
+        }
+      );
+  }
+
+  private _loadAgrialIndustrialFacilityData(queryParams = {}) {
+    this._extendedDataService
+      .getListLinkDataByCode('AgrialIndustrialFacility', '', 'asc', 'name')
+      .subscribe(
+        (rs) => {
+          this.isShowLoading = false;
+          let result = rs as ApiReturnModel;
+          if (result.code === 0) {
+            const allItem = {
+              code: '',
+              name: 'Tất cả',
+            };
+            this.selectedAgrialIndustrialFacility = allItem;
+            this.listAgrialIndustrialFacility = [
+              allItem,
+              ...result.data.map((element) => {
+                element.name = `[${element.code}] ${element.name}`;
+                return element;
+              }),
+            ];
           } else {
             if (!this._authService.checkInvalidResponse(result))
               this._toastService.error(result.message);
@@ -321,27 +353,6 @@ export class AgrialProductManageComponent implements OnInit {
   renderDisplayValue(objField, data) {
     const dataType = objField.dataType;
     return this._basicService.renderDisplayValue(dataType, data);
-  }
-
-  filterNotInputFields() {
-    const filterFields = this.currentObjFields
-      .map((objField) => {
-        if (objField.code === 'Code') {
-          objField.apiURL = '{ItdApiURL}/AgrialIndustrialFacility';
-          objField.componentUI = 'Combobox(SingleChoice)';
-        }
-        objField.required = 0;
-        return objField;
-      })
-      .filter((objField) => objField.code === 'Code');
-    // .filter((objField) => objField?.componentUI?.startsWith('Combobox'));
-    this._returnData = AutoFormProcess.FormatToShowing(
-      new AgriProductManageModel(),
-      true,
-      filterFields,
-      [],
-      true
-    );
   }
 
   //#endregion
