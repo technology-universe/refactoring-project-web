@@ -45,11 +45,21 @@
     <div class="card-body">
       <div class="row">
         <div class="col-md-7 col-12 pt-0 pb-0">
-          <auto-form
-            [data]="_returnData"
-            [isCreatePage]="true"
-            (onFormChange)="handleFormChange($event)"
-          ></auto-form>
+          <div class="row align-items-center">
+            <div class="col-5">
+              <span class="popup-content-title font-weight-bold">{{
+                'tax-code' | translate
+              }}:</span>
+            </div>
+            <div class="col-7">
+              <selectbox-w-search
+                [data]="listAgrialIndustrialFacility"
+                [searchId]="'selectedAgrialIndustrialFacilityId'"
+                [title]="selectedAgrialIndustrialFacility?.name"
+                (onSelect)="handleSelectAgrialIndustrialFacility($event)"
+              ></selectbox-w-search>
+            </div>
+          </div>
         </div>
         <div class="col-md-5 col-12 pt-0 pb-0">
           <div class="group-right-items row">

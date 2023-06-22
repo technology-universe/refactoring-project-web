@@ -988,6 +988,7 @@
     "doc-management-no-sync": "Hồ sơ chưa thực hiện đồng bộ MCDT",
     "doc-management-payment-info": "Thông tin thanh toán",
 
+    "tax-code": "Mã số cơ sở Công nghiệp - Mã số thuế",
     "deparmant": "Phòng ban",
     "receipt-number": "Số biên nhận",
     "from-date": "Từ ngày",
@@ -1877,7 +1878,7 @@
     "map-infor-dev_investor_email": "soct@dev.gov.vn",
     "map-infor-dev_investor_contact": "Liên hệ",
     "map-infor-dev_investor_office_phone": "(+84) 012 3456789",
-    "map-infor-dev_investor_office": "Văn phòng Sở: ",
+    "map-infor-dev_investor_office": "Văn phòng Sở",
     "map-infor-dev_investor_representative_infor": "Ông Nguyễn Thanh Toàn - 0903 647 188",
     "map-infor-dev_investor_representative": "Giám đốc Sở: ",
     "map-zoning_token_error": "Xảy ra lỗi trong quá trình lấy thông tin bản đồ Quy hoạch phân khu - Sử dụng đất",
