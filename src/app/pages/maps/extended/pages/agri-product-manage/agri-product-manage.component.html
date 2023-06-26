@@ -47,9 +47,9 @@
         <div class="col-md-7 col-12 pt-0 pb-0">
           <div class="row align-items-center">
             <div class="col-5">
-              <span class="popup-content-title font-weight-bold">{{
-                'tax-code' | translate
-              }}:</span>
+              <span class="popup-content-title font-weight-bold"
+                >{{ 'tax-code' | translate }}:</span
+              >
             </div>
             <div class="col-7">
               <selectbox-w-search
@@ -106,14 +106,14 @@
                     <th class="index-col middle-vertical">
                       {{ 'global_order_num-min' | translate }}
                     </th>
+                    <th class="action-col middle-vertical">
+                      {{ 'global_action' | translate }}
+                    </th>
                     <th
                       *ngFor="let objField of currentObjFields"
                       class="middle-vertical"
                     >
                       {{ objField.name }}
-                    </th>
-                    <th class="action-col middle-vertical">
-                      {{ 'global_action' | translate }}
                     </th>
                   </tr>
                 </thead>
@@ -125,23 +125,6 @@
                     <td>
                       {{ calcOrderNum(i) }}
                     </td>
-
-                    <ng-container *ngFor="let objField of currentObjFields">
-                      <td *ngIf="data[objField.code.toLowerFirstLetter()]">
-                        {{
-                          renderDisplayValue(
-                            objField,
-                            data[objField.code.toLowerFirstLetter()]
-                          )
-                        }}
-                      </td>
-                      <td
-                        *ngIf="!data[objField.code.toLowerFirstLetter()]"
-                        class="not-found-content"
-                      >
-                        <em>{{ 'global_no-infor' | translate }}</em>
-                      </td>
-                    </ng-container>
 
                     <td>
                       <button
@@ -175,6 +158,23 @@
                         <span class="mdi mdi-delete text-danger"></span>
                       </button>
                     </td>
+
+                    <ng-container *ngFor="let objField of currentObjFields">
+                      <td *ngIf="data[objField.code.toLowerFirstLetter()]">
+                        {{
+                          renderDisplayValue(
+                            objField,
+                            data[objField.code.toLowerFirstLetter()]
+                          )
+                        }}
+                      </td>
+                      <td
+                        *ngIf="!data[objField.code.toLowerFirstLetter()]"
+                        class="not-found-content"
+                      >
+                        <em>{{ 'global_no-infor' | translate }}</em>
+                      </td>
+                    </ng-container>
                   </tr>
                 </tbody>
               </table>
