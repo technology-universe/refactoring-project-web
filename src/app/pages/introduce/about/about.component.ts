@@ -1,5 +1,4 @@
 import { Component, Input, OnInit } from '@angular/core';
-import AOS from 'aos';
 
 @Component({
   selector: 'app-about',
@@ -9,7 +8,5 @@ import AOS from 'aos';
 export class AboutComponent implements OnInit {
   constructor() {}
 
-  ngOnInit(): void {
-    AOS.init();
-  }
+  ngOnInit(): void {}
 }

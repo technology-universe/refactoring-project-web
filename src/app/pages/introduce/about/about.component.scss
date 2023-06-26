@@ -63,6 +63,7 @@
 
       .card-title {
         margin: 0;
+        font-weight: 600;
         color: var(--font-primary-color);
         transition: $transition;
       }
@@ -81,5 +82,11 @@
         }
       }
     }
+  }
+
+  .topic-text {
+    font-size: 23px;
+    font-weight: $bold-font;
+    color: var(--primary-color);
   }
 }

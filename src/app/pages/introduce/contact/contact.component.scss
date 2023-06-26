@@ -1,10 +1,10 @@
 @import 'theme';
 
 .container {
-  width: 85%;
+  // width: 85%;
   background: var(--background-primary-color);
   border-radius: 6px;
-  padding: 20px 60px 30px 40px;
+  // padding: 20px 60px 30px 40px;
   margin: auto;
   // box-shadow: 0 5px 10px var(--black-color);
   transition: $transition;
@@ -62,8 +62,10 @@
     }
 
     .right-side {
-      width: 75%;
-      margin-left: 75px;
+      // width: 75%;
+      width: 100%;
+      // margin-left: 75px;
+      margin-left: 0px;
       text-align: center;
 
       .topic-text {
@@ -72,7 +74,17 @@
         color: var(--primary-color);
       }
 
-      p {        
+      form {
+        input {
+          padding-left: 15px;
+        }
+
+        button {
+          cursor: pointer;
+        }
+      }
+
+      p {
         color: var(--font-secondary-color);
         transition: $transition;
       }
@@ -83,9 +95,10 @@
         margin: 12px 0;
 
         input,
-        textarea {
+        textarea,
+        button {
           height: 100%;
-          width: 100%;
+          width: 70%;
           border: none;
           outline: none;
           font-size: 16px;
@@ -96,7 +109,8 @@
           color: var(--font-primary-color);
           transition: $transition;
 
-          &::placeholder { /* Chrome, Firefox, Opera, Safari 10.1+ */
+          &::placeholder {
+            /* Chrome, Firefox, Opera, Safari 10.1+ */
             color: var(--font-secondary-color);
             opacity: 1; /* Firefox */
           }
@@ -115,7 +129,8 @@
         display: inline-block;
         margin-top: 12px;
 
-        input[type='button'] {
+        input[type='button'],
+        button {
           color: var(--white-color);
           background-color: var(--primary-color);
           font-size: 18px;
