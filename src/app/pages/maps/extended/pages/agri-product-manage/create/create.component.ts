@@ -15,8 +15,7 @@ import { FieldsService } from '@core/services/fields/fields.service';
 import { BaseEntModel } from '@app/shared/models/main.model';
 import { Basic } from '@app/core/lib/basic';
 import { FilesUploadModelV2 } from '@app/reused/shared/models/reused.model';
-import { PlanService } from '@app/pages/inspection/shared/services/plan.service';
-import { FileUploadModalComponent } from '@app/reused/file-upload-modal/file-upload-modal.component';
+import { FileUploadFullModalComponent } from '../../../reused/file-upload-full-modal/file-upload-full-modal.component';
 
 @Component({
   selector: 'app-create',
@@ -26,8 +25,8 @@ import { FileUploadModalComponent } from '@app/reused/file-upload-modal/file-upl
 export class CreateComponent implements OnInit {
   //#region Input, Output
 
-  @ViewChild(FileUploadModalComponent)
-  _uploadFileModal: FileUploadModalComponent;
+  @ViewChild(FileUploadFullModalComponent)
+  _uploadFileModal: FileUploadFullModalComponent;
 
   //#endregion
 
@@ -56,7 +55,7 @@ export class CreateComponent implements OnInit {
   extendedParentCode: string = '';
   extendedCode: string = '';
 
-  modalTitle: string = 'Tải tập tin';
+  modalTitle: string = 'Thông tin tập tin';
   title: string = '';
   subTitle: string = '';
   fileInfoUploaded: FilesUploadModelV2[] = [];
@@ -115,11 +114,18 @@ export class CreateComponent implements OnInit {
   }
 
   handleUploadFile($event) {
-    this.fileInfoUploaded = [...$event];
+    // this.fileInfoUploaded = [...$event];
+    this._loadData(this.extendedCode, this.dataId);
   }
 
   handleOpenUploadFileModal() {
-    this._uploadFileModal.open(this.modalTitle, this.title, this.subTitle);
+    const code = this.showingData.productCode;
+    this._uploadFileModal.open(
+      this.modalTitle,
+      this.title,
+      this.subTitle,
+      code
+    );
   }
 
   handleBack($event) {

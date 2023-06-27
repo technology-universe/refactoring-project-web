@@ -132,9 +132,9 @@
   </div>
 </div>
 
-<file-upload-modal
+<file-upload-full-modal
   [fileType]="FILE_TYPE"
   [type]="'office'"
   [fileData]="fileInfoUploaded"
-  (submit)="handleUploadFile($event)"
-></file-upload-modal>
+  (onSubmit)="handleUploadFile($event)"
+></file-upload-full-modal>

@@ -10,26 +10,34 @@ import { SelecboxMultiChoiceComponent } from './reused/selecbox-multi-choice/sel
 import { MapComponent } from './reused/map/map.component';
 import { PopupComponent } from './reused/map/popup/popup.component';
 import { SearchableSelectboxSingleChoiceComponent } from './reused/searchable-selectbox-single-choice/searchable-selectbox-single-choice.component';
+import { CreateFileUploadModalComponent } from './reused/file-upload-full-modal/create-file-upload-modal/create-file-upload-modal.component';
+import { FileUploadFullModalComponent } from './reused/file-upload-full-modal/file-upload-full-modal.component';
+import { AutoFormModule } from '@app/reused/auto-form/auto-form.module';
 
 @NgModule({
   declarations: [
-    ExtendedComponent, 
+    ExtendedComponent,
     SelecboxSingleChoiceComponent,
     SelecboxMultiChoiceComponent,
     PopupComponent,
     MapComponent,
-    SearchableSelectboxSingleChoiceComponent
+    SearchableSelectboxSingleChoiceComponent,
+    FileUploadFullModalComponent,
+    CreateFileUploadModalComponent,
   ],
   imports: [
     CommonModule,
     ExtendedRoutingModule,
     SharedModule,
-    ReusedModule
+    ReusedModule,
+    AutoFormModule,
   ],
   exports: [
     SelecboxSingleChoiceComponent,
     SelecboxMultiChoiceComponent,
-    SearchableSelectboxSingleChoiceComponent
-  ]
+    SearchableSelectboxSingleChoiceComponent,
+    FileUploadFullModalComponent,
+    CreateFileUploadModalComponent,
+  ],
 })
-export class ExtendedModule { }
+export class ExtendedModule {}

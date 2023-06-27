@@ -1,5 +1,6 @@
 {
     "global_map": "Quản lý không gian",
+    "global_introduce": "Giới thiệu",
     "global_create": "Tạo mới",
     "global_submit": "Xác nhận",
     "global_cancel": "Hủy",
@@ -13,6 +14,7 @@
     "global_minimize": "Thu nhỏ",
     "global_maximize": "Mở rộng",
     "global_download": "Tải về",
+    "global_upload": "Tải lên",
     "global_edit_success":"Cập nhật thành công",
     "global_confirm_success": "Xác nhận thành công",
     "global_public_success": "Công khai thành công",
@@ -25,6 +27,7 @@
     "global_code": "Mã",
     "global_name": "Tên",
     "global_file-name": "Tên tập tin",
+    "global_file-path": "Đường dẫn tập tin",
     "global_selected-file-name": "tập tin được chọn.",
     "global_attach-file": "Tập tin đính kèm",
     "global_name_en": "Tên tiếng Anh",
