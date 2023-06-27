@@ -16,6 +16,7 @@ import { BaseEntModel } from '@app/shared/models/main.model';
 import { Basic } from '@app/core/lib/basic';
 import { FilesUploadModelV2 } from '@app/reused/shared/models/reused.model';
 import { FileUploadFullModalComponent } from '@app/pages/maps/extended/reused/file-upload-full-modal/file-upload-full-modal.component';
+import { ChangeAvatarModalComponent } from '@app/reused/change-avatar-modal/change-avatar-modal.component';
 
 @Component({
   selector: 'app-create',
@@ -25,6 +26,8 @@ import { FileUploadFullModalComponent } from '@app/pages/maps/extended/reused/fi
 export class CreateComponent implements OnInit {
   @ViewChild(FileUploadFullModalComponent)
   _uploadFileModal: FileUploadFullModalComponent;
+  @ViewChild(ChangeAvatarModalComponent)
+  changeAvtModal: ChangeAvatarModalComponent;
   isCreatePage: boolean = true;
   isShowLoading: boolean = false;
   scrollbarConfig: PerfectScrollbarConfigInterface = { suppressScrollX: false };
@@ -47,6 +50,7 @@ export class CreateComponent implements OnInit {
   title: string = '';
   subTitle: string = '';
   readonly FILE_TYPE = 'AttachFile';
+  avatarUrl: string;
 
   constructor(
     private extendedDataService: ExtendedDataService,
@@ -124,6 +128,7 @@ export class CreateComponent implements OnInit {
         if (result.code === 0) {
           this.showingData = result.data;
           this.fileInfoUploaded = this.showingData.files;
+          this.avatarUrl = this.showingData.avatarUrl;
           this.filterNotInputFields();
         } else {
           if (!this.authService.checkInvalidResponse(result))
@@ -192,19 +197,19 @@ export class CreateComponent implements OnInit {
     const data = AutoFormProcess.ProcessingDataToObject(this._returnData);
     data['code'] = this.dataCode;
 
-    let filesUpload = [];
-    for (let item of this.fileInfoUploaded) {
-      let itemFile = {
-        InspectionCode: data['Code'],
-        FileName: item.fileName,
-        Name: item.name,
-        FileSize: item.fileSize.toString(),
-        FileType: this.FILE_TYPE,
-        FileURL: item?.downloadFileURI ?? item?.fileURL,
-      };
-      filesUpload.push(itemFile);
-    }
-    data['Files'] = filesUpload;
+    // let filesUpload = [];
+    // for (let item of this.fileInfoUploaded) {
+    //   let itemFile = {
+    //     InspectionCode: data['Code'],
+    //     FileName: item.fileName,
+    //     Name: item.name,
+    //     FileSize: item.fileSize.toString(),
+    //     FileType: this.FILE_TYPE,
+    //     FileURL: item?.downloadFileURI ?? item?.fileURL,
+    //   };
+    //   filesUpload.push(itemFile);
+    // }
+    // data['Files'] = filesUpload;
 
     data['status'] = 1;
     return data;
@@ -278,5 +283,15 @@ export class CreateComponent implements OnInit {
       this.subTitle,
       code
     );
+  }
+
+  handleOpenChangeAvtModal() {
+    this.changeAvtModal.open();
+  }
+
+  handleSubmitChangeAvt($event) {
+    this.avatarUrl = $event;
+    this._returnData['AvatarUrl'] = { value: this.avatarUrl };
+    this.changeAvtModal.close();
   }
 }

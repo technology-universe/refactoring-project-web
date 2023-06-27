@@ -161,12 +161,32 @@
 
                     <ng-container *ngFor="let objField of currentObjFields">
                       <td *ngIf="data[objField.code.toLowerFirstLetter()]">
-                        {{
-                          renderDisplayValue(
-                            objField,
-                            data[objField.code.toLowerFirstLetter()]
-                          )
-                        }}
+                        <ng-container *ngIf="objField.componentUI !== 'Image'">
+                          {{
+                            renderDisplayValue(
+                              objField,
+                              data[objField.code.toLowerFirstLetter()]
+                            )
+                          }}</ng-container
+                        >
+                        <ng-container *ngIf="objField.componentUI === 'Image'">
+                          <img
+                            *ngIf="data[objField.code.toLowerFirstLetter()]"
+                            src="{{ data[objField.code.toLowerFirstLetter()] }}"
+                            class="cursor-pointer"
+                            alt=""
+                            width="120"
+                            height="120"
+                          />
+                          <img
+                            *ngIf="!data[objField.code.toLowerFirstLetter()]"
+                            src="assets/images/icons/unknown-image.png"
+                            class="cursor-pointer"
+                            alt=""
+                            width="120"
+                            height="120"
+                          />
+                        </ng-container>
                       </td>
                       <td
                         *ngIf="!data[objField.code.toLowerFirstLetter()]"

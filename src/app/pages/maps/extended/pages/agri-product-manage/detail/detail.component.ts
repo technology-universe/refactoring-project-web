@@ -36,6 +36,7 @@ export class DetailComponent implements OnInit {
 
   dataCode: string = '';
   dataId: string = '';
+  avatarUrl: string = '';
   showingData: AgriProductManageModel = new AgriProductManageModel();
   currentObjFields: LayerFieldsModel[] = [];
   baseEntsData: BaseEntModel[] = [];
@@ -108,6 +109,7 @@ export class DetailComponent implements OnInit {
         if (result.code === 0) {
           this.showingData = result.data;
           this.attachFiles = this.showingData.files;
+          this.avatarUrl = this.showingData.avatarUrl;
           this._loadObjFieldsData();
         } else {
           if (!this._authService.checkInvalidResponse(result))

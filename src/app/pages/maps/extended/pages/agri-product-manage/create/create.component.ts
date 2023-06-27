@@ -16,6 +16,7 @@ import { BaseEntModel } from '@app/shared/models/main.model';
 import { Basic } from '@app/core/lib/basic';
 import { FilesUploadModelV2 } from '@app/reused/shared/models/reused.model';
 import { FileUploadFullModalComponent } from '../../../reused/file-upload-full-modal/file-upload-full-modal.component';
+import { ChangeAvatarModalComponent } from '@app/reused/change-avatar-modal/change-avatar-modal.component';
 
 @Component({
   selector: 'app-create',
@@ -27,6 +28,8 @@ export class CreateComponent implements OnInit {
 
   @ViewChild(FileUploadFullModalComponent)
   _uploadFileModal: FileUploadFullModalComponent;
+  @ViewChild(ChangeAvatarModalComponent)
+  changeAvtModal: ChangeAvatarModalComponent;
 
   //#endregion
 
@@ -59,6 +62,7 @@ export class CreateComponent implements OnInit {
   title: string = '';
   subTitle: string = '';
   fileInfoUploaded: FilesUploadModelV2[] = [];
+  avatarUrl: string;
 
   //#endregion
 
@@ -128,6 +132,16 @@ export class CreateComponent implements OnInit {
     );
   }
 
+  handleOpenChangeAvtModal() {
+    this.changeAvtModal.open();
+  }
+
+  handleSubmitChangeAvt($event) {
+    this.avatarUrl = $event;
+    this._returnData['AvatarUrl'] = { value: this.avatarUrl };
+    this.changeAvtModal.close();
+  }
+
   handleBack($event) {
     this.back();
   }
@@ -181,6 +195,7 @@ export class CreateComponent implements OnInit {
           };
           this.showingData = result.data;
           this.fileInfoUploaded = this.showingData.files;
+          this.avatarUrl = this.showingData.avatarUrl;
           this.filterNotInputFields();
         } else {
           if (!this._authService.checkInvalidResponse(result))
@@ -305,19 +320,19 @@ export class CreateComponent implements OnInit {
     const data = AutoFormProcess.ProcessingDataToObject(this._returnData);
     data['Code'] = data['Code']?.code ?? '';
 
-    let filesUpload = [];
-    for (let item of this.fileInfoUploaded) {
-      let itemFile = {
-        InspectionCode: data['Code'],
-        FileName: item.fileName,
-        Name: item.name,
-        FileSize: item.fileSize.toString(),
-        FileType: this.FILE_TYPE,
-        FileURL: item?.downloadFileURI ?? item?.fileURL,
-      };
-      filesUpload.push(itemFile);
-    }
-    data['Files'] = filesUpload;
+    // let filesUpload = [];
+    // for (let item of this.fileInfoUploaded) {
+    //   let itemFile = {
+    //     InspectionCode: data['Code'],
+    //     FileName: item.fileName,
+    //     Name: item.name,
+    //     FileSize: item.fileSize.toString(),
+    //     FileType: this.FILE_TYPE,
+    //     FileURL: item?.downloadFileURI ?? item?.fileURL,
+    //   };
+    //   filesUpload.push(itemFile);
+    // }
+    // data['Files'] = filesUpload;
 
     data['status'] = 1;
     return data;

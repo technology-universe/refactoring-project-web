@@ -1222,6 +1222,16 @@
     "extended-management-ent_dpi_filter-type-placeholder": "--- Lựa chọn loại doanh nghiệp ---",
     "extended-management-promotion_notification-title-code-incorrect": "Mã thông báo khuyến mãi là bắt buộc!",
     "extended-management-promotion_notification-title-tax_code-incorrect": "Mã số thuế là bắt buộc!",
+    
+    "extended-management-menu_agri_manage_product-change_avatar": "Đổi ảnh đại diện",
+    "extended-management-menu_agri_manage_product-change_avatar-title": "Đổi ảnh đại diện sản phẩm",
+    "extended-management-menu_agri_manage_product-change_avatar-btn_title": "Tải lên ảnh đại diện",
+    "extended-management-menu_agri_manage_product-change_avatar-content": "Tải lên ảnh mới của sản phẩm để thay đổi ảnh đại diện hiện tại",
+    "extended-management-menu_agri_manage_product-change_avatar-success": "Đổi ảnh đại diện thành công",
+    "extended-management-menu_agri_manage_product-choose_file": "Chọn ảnh tải lên",
+    "extended-management-menu_agri_manage_product-upload_avatar-fail": "Có lỗi xảy ra trong quá trình tải lên ảnh đại diện. Vui lòng thử lại hoặc tải lên ảnh khác!",
+    "extended-management-menu_agri_manage_product-upload_avatar-invalid_format": "Định dạng tệp tải lên không được hỗ trợ. Vui lòng tải lên ảnh có định dạng png, jpg, gif",
+    "extended-management-menu_agri_manage_product-upload_avatar-invalid_size": "Tệp tải lên không được quá 15MB",
 
     "inspection-team-title": "Đoàn thanh tra",
 

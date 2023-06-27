@@ -74,6 +74,9 @@
                     <th class="middle-vertical" style="width: 150px">
                       {{ renderTableNameByCode("EffectiveTime") }}
                     </th>
+                    <th class="middle-vertical" style="width: 150px">
+                      {{ renderTableNameByCode("AvatarUrl") }}
+                    </th>
                   </tr>
                 </thead>
                 <tbody *ngIf="showingData?.length">
@@ -129,6 +132,27 @@
                       {{ data.effectiveTime }}
                     </td>
                     <td *ngIf="!data.effectiveTime" class="text-left pl-3 not-found-content">
+                      <em>{{ "global_no-infor" | translate }}</em>
+                    </td>
+                    <td *ngIf="data.avatarUrl" class="text-center pl-3">
+                        <img
+                          *ngIf="data.avatarUrl"
+                          src="{{ data.avatarUrl }}"
+                          class="cursor-pointer"
+                          alt=""
+                          width="120"
+                          height="120"
+                        />
+                        <img
+                          *ngIf="!data.avatarUrl"
+                          src="assets/images/icons/unknown-image.png"
+                          class="cursor-pointer"
+                          alt=""
+                          width="120"
+                          height="120"
+                        />
+                    </td>
+                    <td *ngIf="!data.avatarUrl" class="text-left pl-3 not-found-content">
                       <em>{{ "global_no-infor" | translate }}</em>
                     </td>
                   </tr>

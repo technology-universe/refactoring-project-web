@@ -432,6 +432,7 @@ export class AgriProductManageModel {
   effectiveTime: string;
   note: string;
   files: FilesUploadModelV2[];
+  avatarUrl: string;
 }
 
 export class AgriFundManageModel {

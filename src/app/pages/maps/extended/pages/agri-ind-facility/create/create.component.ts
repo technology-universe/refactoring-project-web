@@ -218,19 +218,19 @@ export class CreateComponent implements OnInit {
   getFormData() {
     const data = AutoFormProcess.ProcessingDataToObject(this._returnData);
 
-    let filesUpload = [];
-    for (let item of this.fileInfoUploaded) {
-      let itemFile = {
-        InspectionCode: data['Code'],
-        FileName: item.fileName,
-        Name: item.name,
-        FileSize: item.fileSize.toString(),
-        FileType: this.FILE_TYPE,
-        FileURL: item?.downloadFileURI ?? item?.fileURL,
-      };
-      filesUpload.push(itemFile);
-    }
-    data['Files'] = filesUpload;
+    // let filesUpload = [];
+    // for (let item of this.fileInfoUploaded) {
+    //   let itemFile = {
+    //     InspectionCode: data['Code'],
+    //     FileName: item.fileName,
+    //     Name: item.name,
+    //     FileSize: item.fileSize.toString(),
+    //     FileType: this.FILE_TYPE,
+    //     FileURL: item?.downloadFileURI ?? item?.fileURL,
+    //   };
+    //   filesUpload.push(itemFile);
+    // }
+    // data['Files'] = filesUpload;
 
     if (
       this.mapShape &&

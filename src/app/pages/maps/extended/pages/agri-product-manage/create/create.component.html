@@ -105,6 +105,62 @@
                 </button>
               </div>
             </div>
+
+            <div class="row popup-row align-items-center">
+              <div class="col-5 p-1">
+                <span class="popup-content-title font-weight-bold"
+                  >{{ 'global_avatar' | translate }}:</span
+                >
+              </div>
+              <div class="col-7 p-1">
+                <img
+                  (click)="handleOpenChangeAvtModal()"
+                  title="{{
+                    'extended-management-menu_agri_manage_product-change_avatar-btn_title'
+                      | translate
+                  }}"
+                  *ngIf="avatarUrl"
+                  src="{{ avatarUrl }}"
+                  class="cursor-pointer"
+                  alt=""
+                  width="120"
+                  height="120"
+                />
+                <img
+                  (click)="handleOpenChangeAvtModal()"
+                  title="{{
+                    'extended-management-menu_agri_manage_product-change_avatar-btn_title'
+                      | translate
+                  }}"
+                  *ngIf="!avatarUrl"
+                  src="assets/images/icons/unknown-image.png"
+                  class="cursor-pointer"
+                  alt=""
+                  width="120"
+                  height="120"
+                />
+                <button
+                  class="btn btn-icon"
+                  title="{{
+                    'extended-management-menu_agri_manage_product-change_avatar-btn_title'
+                      | translate
+                  }}"
+                  (click)="handleOpenChangeAvtModal()"
+                >
+                  <em class="mdi mdi-upload text-info"></em>
+                </button>
+                <div [hidden]="true">
+                  <input
+                    type="text"
+                    class="form-control form-control-lg"
+                    [attr.disabled]="true"
+                    (click)="handleOpenChangeAvtModal()"
+                    id="avatarUrl"
+                    placeholder="{{ 'global_avatar' | translate }}"
+                  />
+                </div>
+              </div>
+            </div>
           </perfect-scrollbar>
         </div>
       </div>
@@ -138,3 +194,8 @@
   [fileData]="fileInfoUploaded"
   (onSubmit)="handleUploadFile($event)"
 ></file-upload-full-modal>
+
+<change-avatar-modal
+  [title]="'user-change_avatar' | translate"
+  (onClick)="handleSubmitChangeAvt($event)"
+></change-avatar-modal>
