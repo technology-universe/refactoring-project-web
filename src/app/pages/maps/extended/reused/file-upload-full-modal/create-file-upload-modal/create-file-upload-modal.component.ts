@@ -37,6 +37,7 @@ export class CreateFileUploadModalComponent implements OnInit {
   @Output() onDelete = new EventEmitter<any>();
   @Input() size: string = 'md';
   @Input() fileType: string = '';
+  @Input() fileTypeCode: string = '';
   @Input() type: string = '';
   @Input() dataCode: string = '';
   @Input() fileData: FilesUploadModelV2;
@@ -399,7 +400,7 @@ export class CreateFileUploadModalComponent implements OnInit {
   getFormData(fileUploaded) {
     const data = AutoFormProcess.ProcessingDataToObject(this._returnData);
     data['InspectionPlanCode'] = this.dataCode;
-    data['FileType'] = 'AgrialProductManage';
+    data['FileType'] = this.fileTypeCode;
     data['FileName'] = fileUploaded?.fileName ?? '';
     data['FileSize'] = fileUploaded?.fileSize?.toString() ?? '';
     data['FileURL'] =

@@ -44,6 +44,7 @@ export class FileUploadFullModalComponent implements OnInit {
   @Output() onDelete = new EventEmitter<any>();
   @Input() size: string = 'lg';
   @Input() fileType: string = '';
+  @Input() fileTypeCode: string = '';
   @Input() type: string = '';
   @Input() fileData: FilesUploadModel[] = [];
   @Input() multiple: boolean = true;
