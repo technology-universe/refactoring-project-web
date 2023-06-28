@@ -93,7 +93,11 @@
               </div>
               <div class="col-7 p-1">
                 <span class="ml-4"
-                  >{{ fileInfoUploaded.length }}
+                  >{{
+                    showingData?.files?.length
+                      ? showingData?.files?.length
+                      : '0'
+                  }}
                   {{ 'global_view_uploaded_file' | translate }}</span
                 >
                 <button
@@ -191,7 +195,7 @@
 <file-upload-full-modal
   [fileType]="FILE_TYPE"
   [type]="'office'"
-  [fileData]="fileInfoUploaded"
+  [fileData]="showingData?.files"
   (onSubmit)="handleUploadFile($event)"
 ></file-upload-full-modal>
 

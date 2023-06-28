@@ -104,7 +104,6 @@ export class CreateFileUploadModalComponent implements OnInit {
 
   ngOnInit(): void {
     this.validateFileType();
-    this.checkPageType();
   }
 
   //#endregion
@@ -200,11 +199,22 @@ export class CreateFileUploadModalComponent implements OnInit {
   //#region Data
 
   private _create(data) {
+    if (!this.dataCode) {
+      const submitData = {};
+      Object.entries(data).forEach(([key, value]) => {
+        submitData[key.toLowerFirstLetter()] = value;
+        return submitData;
+      });
+      submitData['tempId'] = this.randomId();
+      this.onSubmit.emit(submitData);
+      return;
+    }
+
     this._inspectionPlanDocService.createInspectionPlanDoc(data).subscribe(
       (rs) => {
         let result = rs as ApiReturnModel;
         if (result.code === 0) {
-          this.onSubmit.emit(this.fileUploaded);
+          this.onSubmit.emit();
           this._toastService.success(
             this._translateService.instant('global_create_success')
           );
@@ -225,7 +235,7 @@ export class CreateFileUploadModalComponent implements OnInit {
       (rs) => {
         let result = rs as ApiReturnModel;
         if (result.code === 0) {
-          this.onSubmit.emit(this.fileUploaded);
+          this.onSubmit.emit();
           this._toastService.success(
             this._translateService.instant('global_update_success')
           );
@@ -247,7 +257,7 @@ export class CreateFileUploadModalComponent implements OnInit {
         this.isShowLoading = false;
         let result = rs as ApiReturnModel;
         if (result.code === 0) {
-          this.onSubmit.emit(this.fileUploaded);
+          this.onSubmit.emit();
           result.data.code = {
             code: result?.data?.code ?? '',
           };
@@ -342,6 +352,7 @@ export class CreateFileUploadModalComponent implements OnInit {
       }
     );
     this.resetAttrValueUpload();
+    this.checkPageType();
 
     if (this.dataId) {
       this.isCreatePage = false;

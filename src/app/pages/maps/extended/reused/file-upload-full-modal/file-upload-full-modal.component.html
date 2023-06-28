@@ -110,7 +110,16 @@
 ></create-file-upload-modal>
 
 <confirm-modal
+  #deleteModalMain
   (onClick)="handleSubmitDelete($event)"
+  [title]="deleteTitle"
+  [content]="deleteSubTitle"
+  [type]="modalType"
+></confirm-modal>
+
+<confirm-modal
+  #deleteModalTemp
+  (onClick)="handleSubmitDeleteTemp($event)"
   [title]="deleteTitle"
   [content]="deleteSubTitle"
   [type]="modalType"

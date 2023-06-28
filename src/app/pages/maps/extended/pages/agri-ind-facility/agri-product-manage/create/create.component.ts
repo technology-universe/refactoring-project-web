@@ -127,7 +127,7 @@ export class CreateComponent implements OnInit {
         let result = rs as ApiReturnModel;
         if (result.code === 0) {
           this.showingData = result.data;
-          this.fileInfoUploaded = this.showingData.files;
+          // this.fileInfoUploaded = this.showingData.files;
           this.avatarUrl = this.showingData.avatarUrl;
           this.filterNotInputFields();
         } else {
@@ -197,19 +197,21 @@ export class CreateComponent implements OnInit {
     const data = AutoFormProcess.ProcessingDataToObject(this._returnData);
     data['code'] = this.dataCode;
 
-    // let filesUpload = [];
-    // for (let item of this.fileInfoUploaded) {
-    //   let itemFile = {
-    //     InspectionCode: data['Code'],
-    //     FileName: item.fileName,
-    //     Name: item.name,
-    //     FileSize: item.fileSize.toString(),
-    //     FileType: this.FILE_TYPE,
-    //     FileURL: item?.downloadFileURI ?? item?.fileURL,
-    //   };
-    //   filesUpload.push(itemFile);
-    // }
-    // data['Files'] = filesUpload;
+    if (this.isCreatePage && this.fileInfoUploaded?.length > 0) {
+      let filesUpload = [];
+      for (let item of this.fileInfoUploaded) {
+        let itemFile = {
+          InspectionCode: data['Code'],
+          FileName: item.fileName,
+          Name: item.name,
+          FileSize: item.fileSize.toString(),
+          FileType: this.FILE_TYPE,
+          FileURL: item?.downloadFileURI ?? item?.fileURL,
+        };
+        filesUpload.push(itemFile);
+      }
+      data['Files'] = filesUpload;
+    }
 
     data['status'] = 1;
     return data;
@@ -271,7 +273,11 @@ export class CreateComponent implements OnInit {
   //#endregion
 
   handleUploadFile($event) {
-    // this.fileInfoUploaded = [...$event];
+    if ($event) {
+      this.fileInfoUploaded = [...$event];
+      this.showingData.files = [...$event];
+      return;
+    }
     this.loadData(this.extendedCode, this.dataId);
   }
 

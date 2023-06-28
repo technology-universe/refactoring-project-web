@@ -33,7 +33,8 @@ import { PerfectScrollbarConfigInterface } from 'ngx-perfect-scrollbar';
 export class FileUploadFullModalComponent implements OnInit {
   //#region Input, Output
 
-  @ViewChild(ConfirmModalComponent) _deleteModal: ConfirmModalComponent;
+  @ViewChild('deleteModalMain') _deleteMainModal: ConfirmModalComponent;
+  @ViewChild('deleteModalTemp') _deleteTempModal: ConfirmModalComponent;
   @ViewChild('multiUploadFileModal') modalLicense: any;
   @ViewChild(ViewAttachFileModalComponent)
   _viewAttachFileModal: ViewAttachFileModalComponent;
@@ -121,6 +122,14 @@ export class FileUploadFullModalComponent implements OnInit {
   }
 
   handleUploadFile($event) {
+    const data = $event;
+
+    if (data) {
+      this.showingData.push(data);
+      this.onSubmit.emit(this.showingData);
+      return;
+    }
+
     this._loadData();
     this.onSubmit.emit();
   }
@@ -139,19 +148,43 @@ export class FileUploadFullModalComponent implements OnInit {
   }
 
   handleDeleteFile(item) {
+    const tempId = item.tempId;
+    if (tempId) {
+      this.showingData = this.showingData.filter(
+        (element) => element['tempId'] !== tempId
+      );
+
+      this.deleteTitle = 'global_delete_title';
+      this.deleteSubTitle = 'global_delete_subtitle';
+      this.modalType = 'delete';
+      this._deleteTempModal.open(tempId);
+      return;
+    }
+
     const id = item.id;
     if (!id) return;
 
     this.deleteTitle = 'global_delete_title';
     this.deleteSubTitle = 'global_delete_subtitle';
     this.modalType = 'delete';
-    this._deleteModal.open(id);
+    this._deleteMainModal.open(id);
   }
 
   handleSubmitDelete($event) {
     const id = $event;
     if (!id) return;
     this._delete(id);
+  }
+
+  handleSubmitDeleteTemp($event) {
+    const tempId = $event;
+    if (!tempId) return;
+
+    this.showingData = this.showingData.filter(
+      (element) => element['tempId'] !== tempId
+    );
+    this._deleteTempModal.close();
+    this.onSubmit.emit(this.showingData);
   }
 
   //#endregion
@@ -167,6 +200,12 @@ export class FileUploadFullModalComponent implements OnInit {
           this.currentObjFields = this.listObjFields.filter(
             (element) => !this.hiddenObjFields.includes(element.code)
           );
+
+          if (this.fileData?.length > 0) {
+            this.showingData = [...this.fileData];
+            return;
+          }
+
           this._loadData();
         } else {
           if (!this._authService.checkInvalidResponse(result))
@@ -208,7 +247,7 @@ export class FileUploadFullModalComponent implements OnInit {
           this._toastService.success(
             this._translateService.instant('global_delete_success')
           );
-          this._deleteModal.close();
+          this._deleteMainModal.close();
           this._loadData();
           this.onSubmit.emit();
         } else {

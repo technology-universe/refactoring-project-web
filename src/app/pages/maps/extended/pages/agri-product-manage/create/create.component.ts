@@ -118,7 +118,11 @@ export class CreateComponent implements OnInit {
   }
 
   handleUploadFile($event) {
-    // this.fileInfoUploaded = [...$event];
+    if ($event) {
+      this.fileInfoUploaded = [...$event];
+      this.showingData.files = [...$event];
+      return;
+    }
     this._loadData(this.extendedCode, this.dataId);
   }
 
@@ -194,7 +198,7 @@ export class CreateComponent implements OnInit {
             code: result?.data?.code ?? '',
           };
           this.showingData = result.data;
-          this.fileInfoUploaded = this.showingData.files;
+          // this.fileInfoUploaded = this.showingData.files;
           this.avatarUrl = this.showingData.avatarUrl;
           this.filterNotInputFields();
         } else {
@@ -320,19 +324,21 @@ export class CreateComponent implements OnInit {
     const data = AutoFormProcess.ProcessingDataToObject(this._returnData);
     data['Code'] = data['Code']?.code ?? '';
 
-    // let filesUpload = [];
-    // for (let item of this.fileInfoUploaded) {
-    //   let itemFile = {
-    //     InspectionCode: data['Code'],
-    //     FileName: item.fileName,
-    //     Name: item.name,
-    //     FileSize: item.fileSize.toString(),
-    //     FileType: this.FILE_TYPE,
-    //     FileURL: item?.downloadFileURI ?? item?.fileURL,
-    //   };
-    //   filesUpload.push(itemFile);
-    // }
-    // data['Files'] = filesUpload;
+    if (this.isCreatePage && this.fileInfoUploaded?.length > 0) {
+      let filesUpload = [];
+      for (let item of this.fileInfoUploaded) {
+        let itemFile = {
+          InspectionCode: data['Code'],
+          FileName: item.fileName,
+          Name: item.name,
+          FileSize: item.fileSize.toString(),
+          FileType: this.FILE_TYPE,
+          FileURL: item?.downloadFileURI ?? item?.fileURL,
+        };
+        filesUpload.push(itemFile);
+      }
+      data['Files'] = filesUpload;
+    }
 
     data['status'] = 1;
     return data;
