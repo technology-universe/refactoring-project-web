@@ -10,6 +10,7 @@ export const environment = {
     ADDRESS: 'Tầng X, Tháp Y, Trung tâm Hành chính tỉnh Bình Dương',
     EMAIL: 'soct@dev.gov.vn',
     PHONE: '(+84) 012 3456789',
+    LOGO: '/assets/images/logo/logo-sct-new.png',
   },
   HOST_NAME_API: hostNameAPI,
   HOST_NAME_ORIGIN: hostNameOrigin,
