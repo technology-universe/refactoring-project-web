@@ -46,6 +46,8 @@ import html2canvas from 'html2canvas';
 import { BasicService } from '@app/core/services/basic/basic.service';
 import { ActivatedRoute } from '@angular/router';
 import { GlobalVariables } from '@app/core/constant/global-variables';
+import { Subscription } from 'rxjs';
+import { delay } from 'rxjs/operators';
 
 @Component({
   selector: 'app-main',
@@ -119,6 +121,7 @@ export class MainComponent implements AfterViewInit {
 
   private _isAdmin: boolean = false;
   private _userPermission: UserPermisisonModel[] = [];
+  private $toggleFooterSubjectEvent: Subscription;
 
   currentRole: string = "";
 
@@ -181,6 +184,10 @@ export class MainComponent implements AfterViewInit {
       this.selectedFeatureLayerCode = data.layerCode ?? "";
       this.selectedFeatureLayerSubCode = data.layerSubCode ?? "";
     })
+
+    this.$toggleFooterSubjectEvent = this.pubSubService.onToggleFooterSubjectEvent.pipe(delay(500)).subscribe(data => {
+      this.handleRerenderMapAfterResizeBrowser();
+    });
   }
 
   //#endregion
@@ -197,6 +204,10 @@ export class MainComponent implements AfterViewInit {
     this._getListLayer();
     this._registryFunctionLayer();
     this._registryFunctionLayerEvent();
+  }
+
+  ngOnDestroy() {
+    this.$toggleFooterSubjectEvent.unsubscribe();
   }
 
   //#endregion
@@ -970,6 +981,10 @@ export class MainComponent implements AfterViewInit {
   //#endregion
 
   //#region Event (Map)
+
+  handleRerenderMapAfterResizeBrowser() {
+    this._map.updateSize();
+  }
 
   handleZoomToFeature($event) {
     const data = $event.data;

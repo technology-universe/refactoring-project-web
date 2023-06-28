@@ -5,6 +5,12 @@ export const environment = {
   production: false,
   PROVINCE_CODE: '74',
   PROVINCE_NAME: 'Bình Dương',
+  INFORMATION: {
+    NAME: 'Sở công thương tỉnh Bình Dương',
+    ADDRESS: 'Tầng X, Tháp Y, Trung tâm Hành chính tỉnh Bình Dương',
+    EMAIL: 'soct@dev.gov.vn',
+    PHONE: '(+84) 012 3456789',
+  },
   HOST_NAME_API: hostNameAPI,
   HOST_NAME_ORIGIN: hostNameOrigin,
   BASE_HREF: '/dmit',

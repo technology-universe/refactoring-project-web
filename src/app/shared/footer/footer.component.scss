@@ -1,32 +1,82 @@
-@import '../../../styles';
-:host {
-  width: 100%;
+ul {
+  list-style: none;
 }
-.footer {
-  background: $footer-bg;
-  color: $footer-color;
-  padding: 20px 1rem;
-  transition: all $action-transition-duration $action-transition-timing-function;
-  -moz-transition: all $action-transition-duration $action-transition-timing-function;
-  -webkit-transition: all $action-transition-duration $action-transition-timing-function;
-  -ms-transition: all $action-transition-duration $action-transition-timing-function;
-  width: 100%;
-  border-top: $border-width solid $border-color;
-  font-size: calc(#{$default-font-size} - 0.05rem);
-  font-family: $type1-regular;
-  a {
-    color: theme-color(success);
-    font-size: inherit;
-  }
-  @media (max-width: 991px) {
-    margin-left: 0;
-    width: 100%;
-  }
+ul > li > a {
+  color: grey;
+  text-decoration: none;
+  line-height: 1.8;
+}
+ul > li > a:hover,
+a:hover {
+  color: #ff6600;
+  font-weight: 500;
 }
 
-.page-footer{
-  background-color: #DDDDDD; 
-  font-weight: 300; 
-  font-size: .95rem; 
-  color: #333333
+.col-heading {
+  display: block;
+  font-size: 2rem;
+  text-transform: uppercase;
+  color: #304f50;
+  font-weight: 500;
+  margin: 1rem 0;
+  padding: 0.4rem 0px;
+  border-bottom: 1px solid #c7c7c7;
+  letter-spacing: 3px;
+}
+
+.fa {
+  color: #304f50;
+  margin-right: 10px;
+  font-size: 18px;
+  width: 2.25rem;
+}
+#to-top {
+  display: none;
+  position: fixed;
+  bottom: 40px;
+  right: 20px;
+  font-size: 18px;
+  border: none;
+  outline: none;
+  background-color: #304f50;
+  color: white;
+  padding: 15px;
+  border-radius: 14px;
+  cursor: pointer;
+  z-index: 99;
+}
+#to-top:hover {
+  background-color: #555;
+}
+
+#bottom-footer {
+  background-color: #0091fe;
+  color: white;
+  // margin-top: 2rem;
+  padding-top: 0.3rem;
+}
+.vertical-links > li {
+  display: inline-block;
+  vertical-align: text-bottom;
+}
+.vertical-links > li > a {
+  color: white;
+  font-weight: 400;
+  margin-left: 1rem;
+  list-style-type: square;
+}
+.container-fluid {
+  position: relative;
+  z-index: 1000;
+}
+.toggle-btn {
+  position: absolute;
+  top: -25px;
+  left: 0;
+  color: white;
+  cursor: pointer;
+  background-color: #0091fe;
+}
+.small {
+  font-size: 90%;
 }
