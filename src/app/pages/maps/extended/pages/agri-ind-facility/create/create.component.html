@@ -22,7 +22,8 @@
                     <span *ngIf="!isCreatePage">{{'global_edit' | translate}} {{'extended-management-menu_agri_ind_facility' | translate}}</span>
                 </div> 
                 <div class="pr-5 pl-5">
-                    <perfect-scrollbar class="scrollView" style="height: calc(100vh - 14rem);" [config]="scrollbarConfig">
+                    <!-- <perfect-scrollbar class="scrollView" style="height: calc(100vh - 14rem);" [config]="scrollbarConfig"> -->
+                    <div class="overflow-auto">
                         <div *ngIf="currentObjFields" class="popup-content">
                             <auto-form [data]="_returnData" [isCreatePage]="isCreatePage" (onFormChange)="onFormChange($event)" (onClickGeoPoint)="onClickGeoPoint()"></auto-form>
                         </div>
@@ -51,16 +52,16 @@
                             </button>
                             </div>
                         </div>
-                    </perfect-scrollbar>
-                </div>
 
-                <!-- <app-place-agri-ind-facility-integrated [cachedData]="showingData" [isEditCoord]="isEditCoord" (onClick)="onGetCoord($event)"></app-place-agri-ind-facility-integrated> -->
-                <div class="content-wrapper">
-                    <div class="row">
-                        <div class="col-md-12 col-12 p-1 stretch-card">
-                            <div class="card full-height">
-                                <div class="card-body" style="padding: 0!important;">
-                                    <map (onMapClick)="onGetCoord($event)"></map>
+                        <!-- <app-place-agri-ind-facility-integrated [cachedData]="showingData" [isEditCoord]="isEditCoord" (onClick)="onGetCoord($event)"></app-place-agri-ind-facility-integrated> -->
+                        <div class="content-wrapper">
+                            <div class="row">
+                                <div class="col-md-12 col-12 p-1 stretch-card">
+                                    <div class="card full-height">
+                                        <div class="card-body" style="padding: 0!important;">
+                                            <map (onMapClick)="onGetCoord($event)"></map>
+                                        </div>
+                                    </div>
                                 </div>
                             </div>
                         </div>
