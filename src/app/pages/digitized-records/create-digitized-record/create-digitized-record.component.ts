@@ -76,6 +76,7 @@ export class CreateDigitizedRecordComponent implements OnInit {
     this.activatedRoute.queryParams.subscribe(data => {
       this.departmentCode = data.departmentCode ? data.departmentCode : "";
       this.admstrProcedSectorCode = data.admstrProcedSectorCode ? data.admstrProcedSectorCode : "";
+      this.businessCode = data.businessCode ? data.businessCode : "";
     })
   }
 

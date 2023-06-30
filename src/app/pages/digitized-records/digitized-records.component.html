@@ -14,8 +14,8 @@
     <div class="card full-height">
         <div class="card-body">
             <div class="row justify-content-between groupheader">
-                <div class="row col-lg-8 col-md-8 col-sm-12 lbdep">
-                    <label for="deparmant" class="col-form-p col-lg-1 col-md-1 col-sm-4 pl-4 font-weight-bold mb-2 ">{{'deparmant'|
+                <div class="row col-lg-6 col-md-6 col-sm-12 lbdep">
+                    <label for="deparmant" class="col-form-p col-lg-3 col-md-3 col-sm-4 pl-4 font-weight-bold mb-2 ">{{'deparmant'|
                         translate}}
                         :</label>
                     <!-- <select class="col-lg-4 col-md-4 col-sm-8 boxwidth mb-2" (change)="onChangeDepartment($event)"
@@ -24,7 +24,7 @@
                             <option *ngIf="item.show === '1'"  value="{{item.code}}">{{item.name}}</option>
                         </ng-container>
                     </select> -->
-                    <div class="col-lg-4 col-md-4 col-sm-8 boxwidth mb-2">
+                    <div class="col-lg-9 col-md-9 col-sm-8 boxwidth mb-2">
                     <!-- [title]="('deparmant'| translate)" -->
                       <selectbox-w-search #departmentSelectboxId
                           [data]="department"
@@ -33,14 +33,14 @@
                       ></selectbox-w-search>
                     </div>
                     
-                    <label for="admsProcedSector" class="col-form-p col-lg-1 col-md-1 col-sm-4 pl-4 font-weight-bold mb-2 ">{{'digitized-records-adms-proced-sector'|
+                    <label for="admsProcedSector" class="col-form-p col-lg-3 col-md-3 col-sm-4 pl-4 font-weight-bold mb-2 ">{{'digitized-records-adms-proced-sector'|
                         translate}}
                         :</label>
                     <!-- <select class="col-lg-4 col-md-4 col-sm-8 boxwidth mb-2" (change)="onChangeAdmsProcedSector($event)"
                         [(ngModel)]="admsProcedSectorCode">
                         <option *ngFor="let adm of admstrProcedSector" value="{{adm.code}}">{{adm.name}}</option>
                     </select> -->
-                    <div class="col-lg-6 col-md-6 col-sm-8 boxwidth mb-2">
+                    <div class="col-lg-9 col-md-9 col-sm-8 boxwidth mb-2">
                     <!-- [title]="('digitized-records-adms-proced-sector'| translate)" -->
                       <selectbox-w-search #fieldSelectboxId
                           [data]="admstrProcedSector"
@@ -50,8 +50,8 @@
                       ></selectbox-w-search>
                     </div>
                 </div>
-                <div class="row ml-auto col-lg-4 col-md-4 col-sm-12">
-                    <div class=" p-0 mr-2 ml-auto">
+                <div class="row ml-auto col-lg-6 col-md-6 col-sm-12 justify-content-end">
+                    <div class="p-0 mr-2 ml-auto">
                         <div class="search">
                             <!-- <div class="iconsearch">
                                 <div class=""><em class="mdi mdi-magnify"></em></div>
@@ -63,14 +63,16 @@
                         </div>
                     </div>
 
-                    <button class="btn btn-primary ml-2" (click)="create()"><em class="mdi mdi-plus"></em>
+                    <button class="btn btn-primary ml-2 pt-2" (click)="create()"><em class="mdi mdi-plus"></em>
                         {{"global_create" | translate}}</button>
+                    <button class="btn btn-success ml-2 pt-2" (click)="selectAllCompany()"><em class="mdi mdi-eye"></em>
+                        {{"digitized-records-view-all_file" | translate}}</button>
                 </div>
 
 
             </div>
           
-            <div class="row mt-4">
+            <div class="row">
 
                 <div class="col-12 text-right">
                     <span class="badge---badge-success"><strong class="font-8">{{'global_amount' | translate }} : {{totalDocs}}</strong></span>
@@ -78,7 +80,7 @@
         
                 <div class="col-12">
                     <div class="table-responsive">
-                        <perfect-scrollbar [config]="scrollbarConfig" style="height: calc(100vh - 320px);" *ngIf="totalDocs > 0">
+                        <perfect-scrollbar [config]="scrollbarConfig" style="height: calc(100vh - 340px);" *ngIf="totalDocs > 0">
                             <table class="table table-hover fixed-width">
                                 <thead class="table-light header-table-fix">
                                     <tr class="text-center">

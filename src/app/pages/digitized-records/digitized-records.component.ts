@@ -341,6 +341,26 @@ export class DigitizedRecordsComponent implements OnInit {
     });
   }
 
+  selectAllCompany() {
+    let queryParamsExtends = {
+      page: 1,
+      docPage: this.page,
+      searchKey: "",
+      sortOrder: "asc",
+      sortBy: "id",
+      businessCode: "",
+      typeCode: "file",
+      objClassCode: "",
+      departmentID: this.departmentID,
+      admsProcedSectorCode: this.admsProcedSectorCode,
+      rowDepartmentCode: this.departmentCode ?? "",
+      rowAdmstrProcedSectorCode: this.admsProcedSectorCode ?? ""
+    };
+    this.routerService.navigate(["/digitized-records/detail"], {
+      queryParams: queryParamsExtends,
+    });
+  }
+
   selectCompany(row) {
     let queryParamsExtends = {
       page: 1,

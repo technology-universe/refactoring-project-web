@@ -219,12 +219,10 @@ export class DetailRecordsComponent implements OnInit {
 
   loadData() {
     let paramExtends = null;
-    if (this.rowDepartmentCode && this.rowAdmstrProcedSectorCode) {
-      paramExtends = {
-        departmentCode: this.rowDepartmentCode,
-        admstrProcedSectorCode: this.rowAdmstrProcedSectorCode
-      };
-    }
+    paramExtends = {
+      departmentCode: this.rowDepartmentCode ?? '',
+      admstrProcedSectorCode: this.rowAdmstrProcedSectorCode ?? ''
+    };
     this.service.getFile(this.page, this.sortBy, this.sort, 
       this.searchKey, this.typeCode, this.businessCode, this.objClassCode, this.objClassSubCode, paramExtends
     ).subscribe(rs => {
@@ -338,6 +336,15 @@ export class DetailRecordsComponent implements OnInit {
   // viewFile(row) {
   //   this.modal.open(row);
   // }
+  create() {
+    this.routerService.navigate(["/digitized-records/create"], { 
+        queryParams: {
+          departmentCode: this.rowDepartmentCode,
+          admstrProcedSectorCode: this.rowAdmstrProcedSectorCode,
+          businessCode: this.businessCode,
+        }
+    });
+  }
   edit(row) {
     this.routerService.navigate(['/digitized-records/edit', row.id])
   }
