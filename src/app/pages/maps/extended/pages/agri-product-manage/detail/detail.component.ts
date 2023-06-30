@@ -14,6 +14,7 @@ import {
 import { Basic } from '@app/core/lib/basic';
 import { ViewAttachFileModalComponent } from '@app/reused/view-attach-file-modal/view-attach-file-modal.component';
 import { FilesUploadModelV2 } from '@app/reused/shared/models/reused.model';
+import { PerfectScrollbarConfigInterface } from 'ngx-perfect-scrollbar';
 
 @Component({
   selector: 'app-detail',
@@ -34,6 +35,7 @@ export class DetailComponent implements OnInit {
 
   //#region Variable
 
+  scrollbarConfig: PerfectScrollbarConfigInterface = { suppressScrollX: false };
   dataCode: string = '';
   dataId: string = '';
   avatarUrl: string = '';
@@ -44,6 +46,7 @@ export class DetailComponent implements OnInit {
   extendedCode: string = '';
   extendedParentCode: string = '';
   attachFiles: FilesUploadModelV2[] = [];
+  currentLevelCertificationObjFields: LayerFieldsModel[] = [];
 
   isShowLoading: boolean = false;
 
@@ -82,6 +85,7 @@ export class DetailComponent implements OnInit {
       pathParentName.lastIndexOf('/') + 1
     );
 
+    this._loadObjFieldLevelCertificationData();
     this._loadData(this.extendedCode, this.dataId);
   }
 
@@ -123,21 +127,25 @@ export class DetailComponent implements OnInit {
     );
   }
 
-  private _getBaseEntByCode(code: string) {
-    this._extendedManagementService.getBaseEntByCode(code).subscribe(
-      (rs) => {
-        let result = rs as ApiReturnModel;
-        if (result.code === 0) {
-          this.baseEntsData.push(result.data);
-        } else {
-          if (!this._authService.checkInvalidResponse(result))
-            this._toastService.error(result.message);
+  private _loadObjFieldLevelCertificationData() {
+    this._extendedDataService
+      .getListObjFieldsByCode('LevelCertification')
+      .subscribe(
+        (rs) => {
+          let result = rs as ApiReturnModel;
+          if (result.code === 0) {
+            this.currentLevelCertificationObjFields = result.data.filter(
+              (element) => !['Id'].includes(element.code)
+            );
+          } else {
+            if (!this._authService.checkInvalidResponse(result))
+              this._toastService.error(result.message);
+          }
+        },
+        (error) => {
+          this._toastService.error(error.message);
         }
-      },
-      (error) => {
-        this._toastService.error(error.message);
-      }
-    );
+      );
   }
 
   private _loadObjFieldsData() {
@@ -209,6 +217,16 @@ export class DetailComponent implements OnInit {
     this._basicService.backToPreviousPage(
       `data-management/extended/${this.extendedCode}`
     );
+  }
+
+  renderDisplayValue(objField, data) {
+    const dataType = objField.dataType;
+
+    if (dataType.toLowerCase() === 'objtype') {
+      return data?.name;
+    }
+
+    return this._basicService.renderDisplayValue(dataType, data);
   }
 
   //#endregion

@@ -1,6 +1,6 @@
 import { Component, OnInit } from '@angular/core';
 import { LayerFieldsModel } from '@shared/models/layerlist.model';
-import { ActivatedRoute } from "@angular/router";
+import { ActivatedRoute } from '@angular/router';
 import { ApiReturnModel } from '@shared/models/global.model';
 import { AuthService } from '@app/core/services/auth/auth.service';
 import { ToastrService } from 'ngx-toastr';
@@ -8,24 +8,31 @@ import { TranslateService } from '@ngx-translate/core';
 import { ExtendedDataService } from '../../../../shared/services/extended-data.service';
 import { ExtendedManagementService } from '../../../../shared/services/extended-management.service';
 import { BasicService } from '@core/services/basic/basic.service';
-import { AgriProductManageModel, BaseEntModel } from '../../../../shared/models/extended-data.model';
+import {
+  AgriProductManageModel,
+  BaseEntModel,
+} from '../../../../shared/models/extended-data.model';
 import { Basic } from '@app/core/lib/basic';
 import { FilesUploadModelV2 } from '@app/reused/shared/models/reused.model';
+import '../../../../../../../core/extensions/string-extension';
+import { PerfectScrollbarConfigInterface } from 'ngx-perfect-scrollbar';
 
 @Component({
   selector: 'app-detail',
   templateUrl: './detail.component.html',
-  styleUrls: ['./detail.component.scss']
+  styleUrls: ['./detail.component.scss'],
 })
 export class DetailComponent implements OnInit {
-  dataCode: string = "";
-  dataId: string = "";
-  showingData: AgriProductManageModel = new AgriProductManageModel;
+  scrollbarConfig: PerfectScrollbarConfigInterface = { suppressScrollX: false };
+  dataCode: string = '';
+  dataId: string = '';
+  showingData: AgriProductManageModel = new AgriProductManageModel();
+  currentLevelCertificationObjFields: LayerFieldsModel[] = [];
   currentObjFields: LayerFieldsModel[] = [];
   baseEntsData: BaseEntModel[] = [];
   currentMenuRoute: string = Basic.getLocationPathName();
-  extendedCode: string = "";
-  extendedParentCode: string = "";
+  extendedCode: string = '';
+  extendedParentCode: string = '';
   attachFiles: FilesUploadModelV2[] = [];
 
   isShowLoading: boolean = false;
@@ -39,68 +46,109 @@ export class DetailComponent implements OnInit {
     public basicService: BasicService,
     public translate: TranslateService
   ) {
-    this.activatedRoute.params.subscribe(params => {
+    this.activatedRoute.params.subscribe((params) => {
       this.dataCode = params.code;
       this.dataId = params.id;
-    })
+    });
   }
 
   ngOnInit(): void {
     let pathName = this.currentMenuRoute;
-    pathName = pathName.replace('/detail', '').replace('/' + this.dataId, '').replace('/' + this.dataCode, '');
+    pathName = pathName
+      .replace('/detail', '')
+      .replace('/' + this.dataId, '')
+      .replace('/' + this.dataCode, '');
     this.extendedCode = pathName.substring(pathName.lastIndexOf('/') + 1);
 
     const pathParentName = pathName.replace('/' + this.extendedCode, '');
-    this.extendedParentCode = pathParentName.substring(pathParentName.lastIndexOf('/') + 1);
+    this.extendedParentCode = pathParentName.substring(
+      pathParentName.lastIndexOf('/') + 1
+    );
 
+    this.loadObjFieldLevelCertificationData();
     this.loadData(this.extendedCode, this.dataId);
   }
 
   loadData(layerCode: string, id: string) {
-    this.extendedDataService.getDetailById(layerCode, id).subscribe(rs => {
-      this.isShowLoading = false;
-      let result = rs as ApiReturnModel;
-      if (result.code === 0) {
-        this.showingData = result.data;
-        this.attachFiles = this.showingData.files;
-        this.loadObjFieldsData();
-      } else {
-        if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
+    this.extendedDataService.getDetailById(layerCode, id).subscribe(
+      (rs) => {
+        this.isShowLoading = false;
+        let result = rs as ApiReturnModel;
+        if (result.code === 0) {
+          this.showingData = result.data;
+          this.attachFiles = this.showingData.files;
+          this.loadObjFieldsData();
+        } else {
+          if (!this.authService.checkInvalidResponse(result))
+            this.toast.error(result.message);
+        }
+      },
+      (error) => {
+        this.isShowLoading = false;
+        this.toast.error(error.message);
       }
-    }, error => {
-      this.isShowLoading = false;
-      this.toast.error(error.message);
-    })
+    );
   }
 
   getBaseEntByCode(code: string) {
-    this.extendedManagementService.getBaseEntByCode(code).subscribe(rs => {
-      let result = rs as ApiReturnModel;
-      if (result.code === 0) {
-        this.baseEntsData.push(result.data);
-      } else {
-        if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
+    this.extendedManagementService.getBaseEntByCode(code).subscribe(
+      (rs) => {
+        let result = rs as ApiReturnModel;
+        if (result.code === 0) {
+          this.baseEntsData.push(result.data);
+        } else {
+          if (!this.authService.checkInvalidResponse(result))
+            this.toast.error(result.message);
+        }
+      },
+      (error) => {
+        this.toast.error(error.message);
       }
-    }, error => {
-      this.toast.error(error.message);
-    })
+    );
   }
 
   loadObjFieldsData() {
-    this.extendedDataService.getListObjFieldsByCode(this.extendedCode).subscribe(rs => {
-      let result = rs as ApiReturnModel;
-      if (result.code === 0) {
-        this.currentObjFields = result.data;
-      } else {
-        if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
-      }
-    }, error => {
-      this.toast.error(error.message);
-    })
+    this.extendedDataService
+      .getListObjFieldsByCode(this.extendedCode)
+      .subscribe(
+        (rs) => {
+          let result = rs as ApiReturnModel;
+          if (result.code === 0) {
+            this.currentObjFields = result.data;
+          } else {
+            if (!this.authService.checkInvalidResponse(result))
+              this.toast.error(result.message);
+          }
+        },
+        (error) => {
+          this.toast.error(error.message);
+        }
+      );
+  }
+
+  loadObjFieldLevelCertificationData() {
+    this.extendedDataService
+      .getListObjFieldsByCode('LevelCertification')
+      .subscribe(
+        (rs) => {
+          let result = rs as ApiReturnModel;
+          if (result.code === 0) {
+            this.currentLevelCertificationObjFields = result.data.filter(
+              (element) => !['Id'].includes(element.code)
+            );
+          } else {
+            if (!this.authService.checkInvalidResponse(result))
+              this.toast.error(result.message);
+          }
+        },
+        (error) => {
+          this.toast.error(error.message);
+        }
+      );
   }
 
   renderTableNameByCode(code: string) {
-    let objField = new LayerFieldsModel;
+    let objField = new LayerFieldsModel();
     for (let field of this.currentObjFields) {
       if (field.code.toLowerCase() === code.toLowerCase()) {
         objField = field;
@@ -112,7 +160,20 @@ export class DetailComponent implements OnInit {
   }
 
   isShowData(key: string) {
-    let showingData = ["code", "productCode", "product", "yearCert", "levelCertification", "catogory", "locality", "level", "yearVote", "numVote", "effectiveTime", "note"];
+    let showingData = [
+      'code',
+      'productCode',
+      'product',
+      'yearCert',
+      'levelCertification',
+      'catogory',
+      'locality',
+      'level',
+      'yearVote',
+      'numVote',
+      'effectiveTime',
+      'note',
+    ];
     if (showingData.includes(key)) return true;
     else return false;
   }
@@ -123,14 +184,24 @@ export class DetailComponent implements OnInit {
 
   formatDateTime(datetime: string) {
     let data = Basic.formatDateTime(datetime);
-    let date = data.split(" ");
+    let date = data.split(' ');
     if (date.length === 1) return date[0];
-    else return date[1]
+    else return date[1];
   }
 
   back() {
-    this.basicService.backToPreviousPage(`data-management/extended/${this.extendedParentCode}/${this.extendedCode}/${this.dataCode}`);
+    this.basicService.backToPreviousPage(
+      `data-management/extended/${this.extendedParentCode}/${this.extendedCode}/${this.dataCode}`
+    );
   }
 
+  renderDisplayValue(objField, data) {
+    const dataType = objField.dataType;
 
+    if (dataType.toLowerCase() === 'objtype') {
+      return data?.name;
+    }
+
+    return this.basicService.renderDisplayValue(dataType, data);
+  }
 }
