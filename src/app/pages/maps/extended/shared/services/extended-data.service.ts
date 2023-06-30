@@ -2,6 +2,7 @@ import { Injectable } from '@angular/core';
 import { environment } from '@env/environment';
 import { HttpClient } from '@angular/common/http';
 import { LayerConstant } from '@core/constant/api-main/Layer_Constant';
+import { Constant } from '@app/core/constant/api-system/Constant';
 
 @Injectable({
   providedIn: 'root'
@@ -9,6 +10,7 @@ import { LayerConstant } from '@core/constant/api-main/Layer_Constant';
 export class ExtendedDataService {
   systemApiUrl = environment.SYSTEM_API_URL;
   mainApiUrl = environment.MAIN_API_URL;
+  catApiUrl = environment.CAT_API_URL;
   itdApiUrl = environment.ITD_API_URL;
   
   constructor(private http: HttpClient) { }
@@ -180,5 +182,60 @@ export class ExtendedDataService {
     let url = this.itdApiUrl.concat(LayerConstant.ENTERPRISE_DPI_AUTO_GROUPING);
     return this.http.get(url);
   }
+  //#endregion  
+
+  //#region Level Certification   
+
+  getListObjTypeByCriteria(criteria: string, searchKey: string, sort: string, sortBy: string){    
+    const url = this.catApiUrl.concat(Constant.OBJECT_TYPE_GET_LIST_BY_OBJ_CLASS)
+                                .replace("{searchKey}", searchKey)
+                                .replace("{sort}", sort)
+                                .replace("{sortBy}", sortBy)
+                                .replace("{objClass}", criteria);
+    return this.http.get(url);
+  } 
+
+  getListLevelCertification(sortBy: string, sortOrder: string, extendUrl: string) {
+    const url = this.itdApiUrl.concat(LayerConstant.LEVEL_CERTIFICATION_GET_LIST)
+        .replace("{sortBy}", sortBy)
+        .replace("{sortOrder}", sortOrder).concat(extendUrl);
+    return this.http.get(url);
+  }
+
+  getListPagingLevelCertification(page: number, pageSize: number, sort: string, sortBy: string, searchKey: string, year: string, extendUrl: string) {
+      const url = this.itdApiUrl.concat(LayerConstant.LEVEL_CERTIFICATION_GET_LIST_PAGING)
+          .replace("{page}", "" + page)
+          .replace("{pageSize}", "" + pageSize)
+          .replace("{sort}", sort)
+          .replace("{sortBy}", sortBy)
+          .replace("{searchKey}", searchKey)
+          .replace("{year}", year).concat(extendUrl);
+      return this.http.get(url);
+  }
+
+  createLevelCertification(data: any) {
+      const url = this.itdApiUrl.concat(LayerConstant.LEVEL_CERTIFICATION_CRUD)
+          .replace("/{id}", "");
+      return this.http.post(url, data);
+  }
+
+  readLevelCertification(id: string) {
+      const url = this.itdApiUrl.concat(LayerConstant.LEVEL_CERTIFICATION_CRUD)
+          .replace("{id}", id);
+      return this.http.get(url);
+  }
+
+  updateLevelCertification(id: string, data: any) {
+      const url = this.itdApiUrl.concat(LayerConstant.LEVEL_CERTIFICATION_CRUD)
+          .replace("{id}", id);
+      return this.http.put(url, data);
+  }
+
+  deleteLevelCertification(id: string) {
+      const url = this.itdApiUrl.concat(LayerConstant.LEVEL_CERTIFICATION_CRUD)
+          .replace("{id}", id);
+      return this.http.delete(url);
+  }
+
   //#endregion
 }

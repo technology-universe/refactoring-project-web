@@ -122,11 +122,29 @@ export class FileUploadFullModalComponent implements OnInit {
     this._uploadFileModal.open(modalTitle, title, subTitle, '');
   }
 
-  handleUploadFile($event) {
+  handleCreateUploadFile($event) {
     const data = $event;
 
     if (data) {
       this.showingData.push(data);
+      this.onSubmit.emit(this.showingData);
+      return;
+    }
+
+    this._loadData();
+    this.onSubmit.emit();
+  }
+
+  handleUpdateUploadFile($event) {
+    const data = $event;
+
+    if (data) {
+      this.showingData = this.showingData.map((element) => {
+        if (element['tempId'] === data.tempId) {
+          return data;
+        }
+        return element;
+      });
       this.onSubmit.emit(this.showingData);
       return;
     }
@@ -144,17 +162,14 @@ export class FileUploadFullModalComponent implements OnInit {
       modalTitle,
       title,
       subTitle,
-      this.fileUploadModel?.id
+      this.fileUploadModel?.id ?? this.fileUploadModel['tempId'],
+      this.dataCode ? null : item
     );
   }
 
   handleDeleteFile(item) {
     const tempId = item.tempId;
     if (tempId) {
-      this.showingData = this.showingData.filter(
-        (element) => element['tempId'] !== tempId
-      );
-
       this.deleteTitle = 'global_delete_title';
       this.deleteSubTitle = 'global_delete_subtitle';
       this.modalType = 'delete';

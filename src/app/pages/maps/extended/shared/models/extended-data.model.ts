@@ -367,6 +367,7 @@ export class AgriProductManageModel {
     objClass: string;
     parentCode: string
   };
+  certifications: any[];
   levelCertificationCode: string;
   levelCertificationName: string;
   catogory: {

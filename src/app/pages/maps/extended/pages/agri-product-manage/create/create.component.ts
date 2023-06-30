@@ -17,6 +17,7 @@ import { Basic } from '@app/core/lib/basic';
 import { FilesUploadModelV2 } from '@app/reused/shared/models/reused.model';
 import { FileUploadFullModalComponent } from '../../../reused/file-upload-full-modal/file-upload-full-modal.component';
 import { ChangeAvatarModalComponent } from '@app/reused/change-avatar-modal/change-avatar-modal.component';
+import { LevelCertificationProductModalComponent } from '../../../reused/level-certification-product-modal/level-certification-product-modal.component';
 
 @Component({
   selector: 'app-create',
@@ -28,6 +29,8 @@ export class CreateComponent implements OnInit {
 
   @ViewChild(FileUploadFullModalComponent)
   _uploadFileModal: FileUploadFullModalComponent;
+  @ViewChild(LevelCertificationProductModalComponent)
+  _levelCertificationProductModal: LevelCertificationProductModalComponent;
   @ViewChild(ChangeAvatarModalComponent)
   changeAvtModal: ChangeAvatarModalComponent;
 
@@ -124,6 +127,24 @@ export class CreateComponent implements OnInit {
       return;
     }
     this._loadData(this.extendedCode, this.dataId);
+  }
+
+  handleSubmitCertification($event) {
+    if ($event) {
+      this.showingData.certifications = [...$event];
+      return;
+    }
+    this._loadData(this.extendedCode, this.dataId);
+  }
+
+  handleOpenLevelCertificationProductModal() {
+    const code = this.showingData.productCode;
+    this._levelCertificationProductModal.open(
+      this.modalTitle,
+      this.title,
+      this.subTitle,
+      code
+    );
   }
 
   handleOpenUploadFileModal() {

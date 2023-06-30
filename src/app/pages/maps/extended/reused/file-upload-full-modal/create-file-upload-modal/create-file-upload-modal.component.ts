@@ -33,7 +33,8 @@ export class CreateFileUploadModalComponent implements OnInit {
   @ViewChild('multiUploadFileModal') modalLicense: any;
   @ViewChild(ViewAttachFileModalComponent)
   _viewAttachFileModal: ViewAttachFileModalComponent;
-  @Output() onSubmit = new EventEmitter<any>();
+  @Output() onCreateSubmit = new EventEmitter<any>();
+  @Output() onUpdateSubmit = new EventEmitter<any>();
   @Output() onDelete = new EventEmitter<any>();
   @Input() size: string = 'md';
   @Input() fileType: string = '';
@@ -207,7 +208,7 @@ export class CreateFileUploadModalComponent implements OnInit {
         return submitData;
       });
       submitData['tempId'] = this.randomId();
-      this.onSubmit.emit(submitData);
+      this.onCreateSubmit.emit(submitData);
       return;
     }
 
@@ -215,7 +216,7 @@ export class CreateFileUploadModalComponent implements OnInit {
       (rs) => {
         let result = rs as ApiReturnModel;
         if (result.code === 0) {
-          this.onSubmit.emit();
+          this.onCreateSubmit.emit();
           this._toastService.success(
             this._translateService.instant('global_create_success')
           );
@@ -232,11 +233,22 @@ export class CreateFileUploadModalComponent implements OnInit {
   }
 
   private _update(id: string, data) {
+    if (!this.dataCode) {
+      const submitData = {};
+      Object.entries(data).forEach(([key, value]) => {
+        submitData[key.toLowerFirstLetter()] = value;
+        return submitData;
+      });
+      submitData['tempId'] = this.dataId;
+      this.onUpdateSubmit.emit(submitData);
+      return;
+    }
+
     this._inspectionPlanDocService.updateInspectionPlanDoc(id, data).subscribe(
       (rs) => {
         let result = rs as ApiReturnModel;
         if (result.code === 0) {
-          this.onSubmit.emit();
+          this.onUpdateSubmit.emit();
           this._toastService.success(
             this._translateService.instant('global_update_success')
           );
@@ -253,12 +265,19 @@ export class CreateFileUploadModalComponent implements OnInit {
   }
 
   private _loadData(id: string) {
+    if (!this.dataCode) {
+      this.inputValue = this.showingData.fileName;
+      this.fileUploaded = this.showingData?.fileURL ? [this.showingData] : [];
+      this.filesUpload = [...this.fileUploaded];
+      this.filterNotInputFields();
+      return;
+    }
+
     this._inspectionPlanDocService.getInspectionPlanById(id).subscribe(
       (rs) => {
         this.isShowLoading = false;
         let result = rs as ApiReturnModel;
         if (result.code === 0) {
-          this.onSubmit.emit();
           result.data.code = {
             code: result?.data?.code ?? '',
           };
@@ -334,7 +353,7 @@ export class CreateFileUploadModalComponent implements OnInit {
     this.acceptFilesInput = this.allowedFileList.toString();
   }
 
-  open(modalTitle, title = '', subTitle = '', id) {
+  open(modalTitle, title = '', subTitle = '', id, data = null) {
     this.modalTitle = modalTitle;
     this.title = title;
     this.subTitle = subTitle;
@@ -357,6 +376,8 @@ export class CreateFileUploadModalComponent implements OnInit {
 
     if (this.dataId) {
       this.isCreatePage = false;
+      this.showingData = data;
+      this.fileUploaded = this.showingData?.fileURL ? [this.showingData] : [];
       this._loadData(this.dataId);
     } else {
       this.isCreatePage = true;

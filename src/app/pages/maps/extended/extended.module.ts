@@ -13,6 +13,8 @@ import { SearchableSelectboxSingleChoiceComponent } from './reused/searchable-se
 import { CreateFileUploadModalComponent } from './reused/file-upload-full-modal/create-file-upload-modal/create-file-upload-modal.component';
 import { FileUploadFullModalComponent } from './reused/file-upload-full-modal/file-upload-full-modal.component';
 import { AutoFormModule } from '@app/reused/auto-form/auto-form.module';
+import { CreateLevelCertificationProductModalComponent } from './reused/level-certification-product-modal/create-level-certification-product-modal/create-level-certification-product-modal.component';
+import { LevelCertificationProductModalComponent } from './reused/level-certification-product-modal/level-certification-product-modal.component';
 
 @NgModule({
   declarations: [
@@ -24,6 +26,8 @@ import { AutoFormModule } from '@app/reused/auto-form/auto-form.module';
     SearchableSelectboxSingleChoiceComponent,
     FileUploadFullModalComponent,
     CreateFileUploadModalComponent,
+    LevelCertificationProductModalComponent,
+    CreateLevelCertificationProductModalComponent,
   ],
   imports: [
     CommonModule,
@@ -38,6 +42,8 @@ import { AutoFormModule } from '@app/reused/auto-form/auto-form.module';
     SearchableSelectboxSingleChoiceComponent,
     FileUploadFullModalComponent,
     CreateFileUploadModalComponent,
+    LevelCertificationProductModalComponent,
+    CreateLevelCertificationProductModalComponent,
   ],
 })
 export class ExtendedModule {}

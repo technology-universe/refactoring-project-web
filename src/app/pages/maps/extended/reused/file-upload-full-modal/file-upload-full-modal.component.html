@@ -107,7 +107,8 @@
   [currentObjFields]="listObjFields"
   [dataCode]="dataCode"
   [fileTypeCode]="fileTypeCode"
-  (onSubmit)="handleUploadFile($event)"
+  (onCreateSubmit)="handleCreateUploadFile($event)"
+  (onUpdateSubmit)="handleUpdateUploadFile($event)"
 ></create-file-upload-modal>
 
 <confirm-modal

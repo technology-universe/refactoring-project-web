@@ -88,6 +88,41 @@
             <div class="row popup-row align-items-center">
               <div class="col-5 p-1">
                 <span class="popup-content-title font-weight-bold"
+                  >{{
+                    'extended-management-menu_agri_ind_facility-manage_product-level_certification'
+                      | translate
+                  }}:</span
+                >
+              </div>
+              <div class="col-7 p-1">
+                <span class="ml-4"
+                  >{{
+                    showingData?.certifications?.length
+                      ? showingData?.certifications?.length
+                      : '0'
+                  }}
+                  {{
+                    'extended-management-menu_agri_ind_facility-manage_product-level_certification'
+                      | translate
+                      | lowercase
+                  }}</span
+                >
+                <button
+                  (click)="handleOpenLevelCertificationProductModal()"
+                  class="btn btn-icon text-info"
+                  title="{{
+                    'extended-management-menu_agri_ind_facility-manage_product-level_certification-update'
+                      | translate
+                  }}"
+                >
+                  <i class="mdi mdi-clipboard-list-outline"></i>
+                </button>
+              </div>
+            </div>
+
+            <div class="row popup-row align-items-center">
+              <div class="col-5 p-1">
+                <span class="popup-content-title font-weight-bold"
                   >{{ 'global_attach-file' | translate }}:</span
                 >
               </div>
@@ -191,6 +226,11 @@
     </div>
   </div>
 </div>
+
+<level-certification-product-modal
+  [data]="showingData?.certifications"
+  (onSubmit)="handleSubmitCertification($event)"
+></level-certification-product-modal>
 
 <file-upload-full-modal
   [fileType]="FILE_TYPE"

@@ -102,4 +102,8 @@ export const LayerConstant = {
     OBJ_FIELD_V2_CRUD: "objfieldv2",
 
     OBJ_TYPE_V2_CRUD: "objtype",
+
+    LEVEL_CERTIFICATION_GET_LIST_PAGING: "LevelCertification/listpaging?sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}&pageIndex={pageIndex}&pageSize={pageSize}",
+    LEVEL_CERTIFICATION_GET_LIST: "LevelCertification?sortBy={sortBy}&sortOrder={sortOrder}",
+    LEVEL_CERTIFICATION_CRUD: "LevelCertification/{id}",
 }
