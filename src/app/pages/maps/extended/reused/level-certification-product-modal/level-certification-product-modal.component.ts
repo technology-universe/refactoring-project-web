@@ -152,7 +152,7 @@ export class LevelCertificationProductModalComponent implements OnInit {
     this.onSubmit.emit();
   }
 
-  handleOpenUpdateFileModal(item) {
+  handleOpenUpdateModal(item) {
     this.levelCertificationModel = item;
     const modalTitle = 'Chỉnh sửa giải thưởng';
     const title = '';
@@ -167,7 +167,7 @@ export class LevelCertificationProductModalComponent implements OnInit {
     );
   }
 
-  handleDeleteFile(item) {
+  handleOpenDeleteModal(item) {
     const tempId = item.tempId;
     if (tempId) {
       this.deleteTitle = 'global_delete_title';
@@ -217,7 +217,7 @@ export class LevelCertificationProductModalComponent implements OnInit {
             (element) => !this.hiddenObjFields.includes(element.code)
           );
 
-          if (this.data?.length > 0) {
+          if (this.data?.length > 0 && !this.dataCode) {
             this.showingData = [...this.data];
             return;
           }

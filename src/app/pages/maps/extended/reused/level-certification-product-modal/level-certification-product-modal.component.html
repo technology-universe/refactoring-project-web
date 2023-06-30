@@ -44,14 +44,14 @@
               <th class="text-center" scope="row">{{ i + 1 }}</th>
               <td class="text-center">
                 <a
-                  (click)="handleOpenUpdateFileModal(item)"
+                  (click)="handleOpenUpdateModal(item)"
                   title="{{ 'global_update' | translate }}"
                   class="btn btn-action"
                 >
                   <em class="mdi mdi-pencil text-primary"></em>
                 </a>
                 <a
-                  (click)="handleDeleteFile(item)"
+                  (click)="handleOpenDeleteModal(item)"
                   title="{{ 'global_delete-file' | translate }}"
                   class="btn btn-action"
                 >

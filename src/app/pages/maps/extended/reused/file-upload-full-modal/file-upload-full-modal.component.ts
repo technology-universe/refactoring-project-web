@@ -217,7 +217,7 @@ export class FileUploadFullModalComponent implements OnInit {
             (element) => !this.hiddenObjFields.includes(element.code)
           );
 
-          if (this.fileData?.length > 0) {
+          if (this.fileData?.length > 0 && !this.dataCode) {
             this.showingData = [...this.fileData];
             return;
           }
