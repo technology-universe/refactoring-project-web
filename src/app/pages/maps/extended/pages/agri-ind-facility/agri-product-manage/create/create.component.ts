@@ -49,9 +49,6 @@ export class CreateComponent implements OnInit {
   extendedCode: string = '';
   fileInfoUploaded: FilesUploadModelV2[] = [];
 
-  modalTitle: string = 'Tải tập tin';
-  title: string = '';
-  subTitle: string = '';
   readonly FILE_TYPE = 'AttachFile';
   avatarUrl: string;
 
@@ -284,16 +281,6 @@ export class CreateComponent implements OnInit {
     this.loadData(this.extendedCode, this.dataId);
   }
 
-  handleOpenUploadFileModal() {
-    const code = this.showingData.productCode;
-    this._uploadFileModal.open(
-      this.modalTitle,
-      this.title,
-      this.subTitle,
-      code
-    );
-  }
-
   handleOpenChangeAvtModal() {
     this.changeAvtModal.open();
   }
@@ -312,15 +299,24 @@ export class CreateComponent implements OnInit {
     this.loadData(this.extendedCode, this.dataId);
   }
 
+  handleOpenUploadFileModal() {
+    const code = this.showingData.productCode;
+
+    this._uploadFileModal.open(
+      'Thông tin tập tin',
+      '',
+      '',
+      code
+    );
+  }
+
   handleOpenLevelCertificationProductModal() {
     const code = this.showingData.productCode;
 
-    this.modalTitle = 'Thông tin giải thưởng';
-    
     this._levelCertificationProductModal.open(
-      this.modalTitle,
-      this.title,
-      this.subTitle,
+      'Thông tin giải thưởng',
+      '',
+      '',
       code
     );
   }

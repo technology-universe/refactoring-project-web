@@ -61,9 +61,6 @@ export class CreateComponent implements OnInit {
   extendedParentCode: string = '';
   extendedCode: string = '';
 
-  modalTitle: string = 'Thông tin tập tin';
-  title: string = '';
-  subTitle: string = '';
   fileInfoUploaded: FilesUploadModelV2[] = [];
   avatarUrl: string;
 
@@ -140,22 +137,19 @@ export class CreateComponent implements OnInit {
   handleOpenLevelCertificationProductModal() {
     const code = this.showingData.productCode;
     this._levelCertificationProductModal.open(
-      this.modalTitle,
-      this.title,
-      this.subTitle,
+      'Thông tin giải thưởng',
+      '',
+      '',
       code
     );
   }
 
   handleOpenUploadFileModal() {
     const code = this.showingData.productCode;
-
-    this.modalTitle = 'Thông tin giải thưởng';
-
     this._uploadFileModal.open(
-      this.modalTitle,
-      this.title,
-      this.subTitle,
+      'Thông tin tập tin',
+      '',
+      '',
       code
     );
   }
