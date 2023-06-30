@@ -314,6 +314,9 @@ export class CreateComponent implements OnInit {
 
   handleOpenLevelCertificationProductModal() {
     const code = this.showingData.productCode;
+
+    this.modalTitle = 'Thông tin giải thưởng';
+    
     this._levelCertificationProductModal.open(
       this.modalTitle,
       this.title,

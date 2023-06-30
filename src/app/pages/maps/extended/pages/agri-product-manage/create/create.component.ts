@@ -149,6 +149,9 @@ export class CreateComponent implements OnInit {
 
   handleOpenUploadFileModal() {
     const code = this.showingData.productCode;
+
+    this.modalTitle = 'Thông tin giải thưởng';
+
     this._uploadFileModal.open(
       this.modalTitle,
       this.title,
