@@ -33,7 +33,7 @@
     >
       <div
         [ngClass]="'main-content'"
-        [ngStyle]="{ height: showFooter ? '90%' : '100%' }"
+        [ngStyle]="{ height: showFooter ? 'calc(100% - 4.5rem)' : 'calc(100% - 0rem)' }"
       >
         <app-spinner *ngIf="isLoading"></app-spinner>
         <div contentAnimate *ngIf="!isLoading" class="h-100 overflow-auto">
@@ -41,7 +41,7 @@
         </div>
       </div>
       <div
-        [ngStyle]="{ height: showFooter ? '10%' : '0%' }"
+        [ngStyle]="{ height: showFooter ? '4.5rem' : '0rem' }"
         [@openClose]="showFooter ? 'open' : 'closed'"
       >
         <app-footer></app-footer>

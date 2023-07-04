@@ -5,34 +5,60 @@
     ></em>
   </div>
   <div class="row row-no-gutters h-100" id="bottom-footer">
-    <div class="col-xs-12 col-md-5 text-center">
-      <ul>
-        <li class="small">
-          <em class="mdi mdi-office-building-outline pr-2"></em>
-          {{ INFORMATION.NAME }}
-          <br />
-          <em class="mdi mdi-map-marker-star-outline pr-2"></em>
-          {{ INFORMATION.ADDRESS }}
-        </li>
-      </ul>
-    </div>
-    <div class="col-xs-12 col-md-2 text-center" style="margin-top: -0.2rem">
-      <p>
+    <div class="col-2 col-md-1 col-lg-1" style="margin-top: -0.2rem">
+      <p class="text-center">
         <img
           src="{{ INFORMATION.LOGO }}"
           alt="{{ INFORMATION.NAME }}"
           style="height: 48px"
+          title="{{
+            'Quản lý Cơ sở dữ liệu ngành Công Thương' | uppercase
+          }}&#010;{{ INFORMATION.NAME }}&#010;{{ INFORMATION.ADDRESS }}&#010;{{
+            'global_mail' | translate
+          }}: {{ INFORMATION.EMAIL }}&#010;{{ 'auth_phone' | translate }}: {{
+            INFORMATION.PHONE
+          }}"
         />
       </p>
     </div>
-    <div class="col-xs-12 col-md-5 text-center">
+    <div class="col-10 col-md-5 col-lg-4">
       <ul>
         <li class="small">
-          <em class="mdi mdi-email-variant pr-2"></em>
-          <span>{{ 'global_mail' | translate }}: </span>{{ INFORMATION.EMAIL }}
+          <span
+            title="{{ 'Quản lý Cơ sở dữ liệu ngành Công Thương' | uppercase }}"
+            >{{ 'Quản lý Cơ sở dữ liệu ngành Công Thương' | uppercase }}</span
+          >
+          <hr style="margin: -0.5rem 0 0.5rem 0; background-color: #eee" />
+          <span title="{{ INFORMATION.NAME }}">{{ INFORMATION.NAME }}</span>
+        </li>
+      </ul>
+    </div>
+    <div class="col-6 col-md-6 col-lg-4">
+      <ul>
+        <li class="small">
+          <span>{{ 'Liên hệ' | uppercase }}</span>
+          <hr style="margin: -0.5rem 0 0.5rem 0; background-color: #eee" />
+          <span title="{{ INFORMATION.ADDRESS }}">
+            <em class="mdi mdi-map-marker-star-outline pr-2"></em
+            >{{ INFORMATION.ADDRESS }}</span
+          >
+        </li>
+      </ul>
+    </div>
+    <div class="col-6 col-md-12 col-lg-3">
+      <ul>
+        <li class="small">
+          <span
+            title="{{ 'global_mail' | translate }}: {{ INFORMATION.EMAIL }}"
+          >
+            <em class="mdi mdi-email-variant pr-2"></em
+            >{{ 'global_mail' | translate }}: {{ INFORMATION.EMAIL }}</span
+          >
           <br />
-          <em class="mdi mdi-phone-outline pr-2"></em>
-          <span>{{ 'auth_phone' | translate }}: </span>{{ INFORMATION.PHONE }}
+          <span title="{{ 'auth_phone' | translate }}: {{ INFORMATION.PHONE }}">
+            <em class="mdi mdi-phone-outline pr-2"></em
+            >{{ 'auth_phone' | translate }}: {{ INFORMATION.PHONE }}</span
+          >
         </li>
       </ul>
     </div>

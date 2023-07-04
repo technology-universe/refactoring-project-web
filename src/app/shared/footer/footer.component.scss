@@ -50,7 +50,7 @@ a:hover {
 }
 
 #bottom-footer {
-  background-color: #0091fe;
+  background-color: var(--blue-400);
   color: white;
   // margin-top: 2rem;
   padding-top: 0.3rem;
@@ -75,8 +75,16 @@ a:hover {
   left: 0;
   color: white;
   cursor: pointer;
-  background-color: #0091fe;
+  background-color: var(--blue-400);
 }
 .small {
   font-size: 90%;
+}
+
+span {
+  width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  display: inline-block;
 }

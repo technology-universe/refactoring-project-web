@@ -26,11 +26,11 @@ import { trigger, state, style, transition, animate } from '@angular/animations'
     trigger('openClose', [
       // ...
       state('open', style({
-        height: '10%',
+        height: '4.5rem',
         opacity: 1,
       })),
       state('closed', style({
-        height: '0%',
+        height: '0rem',
         opacity: 1,
       })),
       transition('open => closed', [
