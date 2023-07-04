@@ -26,7 +26,7 @@ export class CreateComponent implements OnInit {
   @Input() size: string;
   @Output() onActionSuccess = new EventEmitter<object>();
   @ViewChild('actionLinkTableMngModal') modal: any;
-  scrollbarConfig: PerfectScrollbarConfigInterface = { suppressScrollX: false };
+  // scrollbarConfig: PerfectScrollbarConfigInterface = { suppressScrollX: false };
   closeResult: string;
   modalReference: NgbModalRef;
 
@@ -56,6 +56,7 @@ export class CreateComponent implements OnInit {
   isShowFillingInput: boolean = false;
   mapShape: ShapeModel = new ShapeModel;
 
+  parent: any;
   coords: string = "";
   fillingInputShape: ShapeModel = new ShapeModel;
   mapClickedShape: ShapeModel = new ShapeModel;
@@ -74,10 +75,16 @@ export class CreateComponent implements OnInit {
 
   ngOnInit(): void {
     if (!this.centerPage) this.centerPage = false;
-    if (!this.size) this.size = 'lg'; //size: sm, md, lg
+    if (!this.size) this.size = 'xl'; //size: sm, md, lg, xl
   }
 
-  open(data: ChildTableModel, actionType: string, actionData: any, parentCode: string, parentBusinessCode: string, parentLayer: LayerListModel) {
+  open(data: ChildTableModel, actionType: string, actionData: any, parent: any) {
+    this.parent = parent;
+
+    const parentCode = parent.parentData.code;
+    const parentBusinessCode = parent.parentData.businessCode;
+    const parentLayer = parent.parentLayer;
+
     //reset data
     this.childData = new ChildTableModel;
     this.childLayer = new LayerListModel;
@@ -184,7 +191,7 @@ export class CreateComponent implements OnInit {
           if (this.isCreateModal) this.mapShape = new ShapeModel;
           else {
             this.mapShape = this.showingData ? this.showingData.shape : new ShapeModel;
-            if (this.mapShape.coordinates) this.coords = this.mapShape.coordinates[0] + "," + this.mapShape.coordinates[1];
+            if (this.mapShape?.coordinates) this.coords = this.mapShape?.coordinates[0] + "," + this.mapShape?.coordinates[1];
           }
         }
         this.openModal();
@@ -223,7 +230,7 @@ export class CreateComponent implements OnInit {
       if (this.parentBusinessCode) data["BusinessCode"] = this.parentBusinessCode;
       if (this.coords) {
         let lnglatArr = this.coords.split(",");
-        if (this.isCreateModal || (!this.isCreateModal && this.mapShape.coordinates && (parseFloat(lnglatArr[0]) != this.mapShape.coordinates[0]) && (parseFloat(lnglatArr[1]) != this.mapShape.coordinates[1]))) {
+        if (this.isCreateModal || (!this.isCreateModal && this.mapShape?.coordinates && (parseFloat(lnglatArr[0]) != this.mapShape?.coordinates[0]) && (parseFloat(lnglatArr[1]) != this.mapShape?.coordinates[1]))) {
           data["Shape"] = {
             type: "Point",
             coordinates: [parseFloat(lnglatArr[0]), parseFloat(lnglatArr[1])]

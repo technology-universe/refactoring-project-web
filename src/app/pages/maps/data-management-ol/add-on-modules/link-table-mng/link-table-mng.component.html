@@ -28,12 +28,21 @@
                 <table class="table table-borderless table-hover">
                      <thead class="table-light header-table-fix">
                         <tr class="text-center">
-                            <th *ngFor="let field of childFields">{{field.name}}</th>
                             <th class="action-col" style="width: 100px!important">{{'global_action' | translate}}</th>
+                            <th *ngFor="let field of childFields">{{field.name}}</th>
                         </tr>
                     </thead>
                     <tbody *ngIf="showingData.length > 0">
                         <tr *ngFor="let data of showingData | slice: (page-1) * pageSize : page * pageSize" class="text-center">
+                            <td class="text-center">
+                                <button *ngIf="checkStatus(data).code == '0'" (click)="accept_reject(data,'accept')" class="btn btn-action" title="{{'ent-management-confirm' | translate}}"><span class="mdi mdi-check text-success font-weight-bold"></span></button>
+                                <button *ngIf="checkStatus(data).code == '0'" (click)="accept_reject(data,'reject')" class="btn btn-action" title="{{'ent-management-reject' | translate}}"><span class="mdi mdi-close text-danger font-weight-bold"></span></button>
+                                <button class="btn btn-action" *ngIf="isShowMap" title="{{'extended-management-view_on_map-title' | translate}}" (click)="viewMap(data)"><span class="mdi mdi-earth text-info"></span></button>
+                                <button class="btn btn-action" *ngIf="childData.code ==='ChemicalOfEnt'" title="{{'extended-management-danger_chemical-title' | translate}}" (click)="viewChild('ChemicalDanger', data)"><span class="mdi mdi-bottle-tonic-skull text-warning"></span></button>
+                                <button class="btn btn-action" *ngIf="childData.code ==='IndustrialClusterEnt'" title="{{'extended-management-cluster_ent_log-title' | translate}}" (click)="viewChild('IndustrialClusterEntLog', data)"><span class="mdi mdi-chart-box text-warning"></span></button>
+                                <button class="btn btn-action" *ngIf="checkPermission(parentLayer, _permissionUpdateType)" title="{{'global_edit' | translate}}" (click)="update(data)"><span class="mdi mdi-pencil text-primary"></span></button>
+                                <button class="btn btn-action" *ngIf="checkPermission(parentLayer, _permissionDeleteType)" title="{{'global_delete' | translate}}" (click)="openDelete(data)"><span class="mdi mdi-delete text-danger"></span></button>    
+                            </td>
                             <td style="height: 40px; font-size: .8rem;" *ngFor="let field of childFields" class="pl-3">
                                 <ng-container *ngIf="field.code != statusSub && field.code != censorshipStatusSub ; else elseTemplate">
                                     <span *ngIf="returnFieldData(field, data)" [innerHTML]="returnFieldData(field, data)"></span>
@@ -52,15 +61,6 @@
                                         </span>
                                     </ng-template>
                                 </ng-template>
-                            </td>
-                            <td class="text-center">
-                                <button *ngIf="checkStatus(data).code == '0'" (click)="accept_reject(data,'accept')" class="btn btn-action" title="{{'ent-management-confirm' | translate}}"><span class="mdi mdi-check text-success font-weight-bold"></span></button>
-                                <button *ngIf="checkStatus(data).code == '0'" (click)="accept_reject(data,'reject')" class="btn btn-action" title="{{'ent-management-reject' | translate}}"><span class="mdi mdi-close text-danger font-weight-bold"></span></button>
-                                <button class="btn btn-action" *ngIf="isShowMap" title="{{'extended-management-view_on_map-title' | translate}}" (click)="viewMap(data)"><span class="mdi mdi-earth text-info"></span></button>
-                                <button class="btn btn-action" *ngIf="childData.code ==='ChemicalOfEnt'" title="{{'extended-management-danger_chemical-title' | translate}}" (click)="viewChild('ChemicalDanger', data)"><span class="mdi mdi-bottle-tonic-skull text-warning"></span></button>
-                                <button class="btn btn-action" *ngIf="childData.code ==='IndustrialClusterEnt'" title="{{'extended-management-cluster_ent_log-title' | translate}}" (click)="viewChild('IndustrialClusterEntLog', data)"><span class="mdi mdi-chart-box text-warning"></span></button>
-                                <button class="btn btn-action" *ngIf="checkPermission(parentLayer, _permissionUpdateType)" title="{{'global_edit' | translate}}" (click)="update(data)"><span class="mdi mdi-pencil text-primary"></span></button>
-                                <button class="btn btn-action" *ngIf="checkPermission(parentLayer, _permissionDeleteType)" title="{{'global_delete' | translate}}" (click)="openDelete(data)"><span class="mdi mdi-delete text-danger"></span></button>    
                             </td>
                         </tr>
                     </tbody> 

@@ -170,6 +170,14 @@ export class MapOLService {
     return coordinate;
   }
 
+  public getCenterCoordinateOfPolygon(polygon: Polygon) {
+    const coordinates = polygon.getCoordinates();
+    const turfPolygon = turf.polygon(coordinates);
+    const center = turf.centerOfMass(turfPolygon);
+    const centerCoordinates = center.geometry.coordinates;
+    return centerCoordinates;
+  }
+
   //#endregion
 
   //#region Layer

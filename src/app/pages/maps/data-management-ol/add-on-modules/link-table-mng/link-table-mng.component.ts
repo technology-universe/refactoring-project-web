@@ -281,11 +281,19 @@ export class LinkTableMngComponent implements OnInit {
   }
 
   create() {
-    this._createModal.open(this.childData, "create", null, this.parentData.code, this.parentData.businessCode, this.parentLayer);
+    const parent = {
+      parentData: this.parentData,
+      parentLayer: this.parentLayer,
+    };
+    this._createModal.open(this.childData, "create", null, parent);
   }
 
   update(data){
-    this._createModal.open(this.childData, "update", data, this.parentData.code,  this.parentData.businessCode, this.parentLayer);
+    const parent = {
+      parentData: this.parentData,
+      parentLayer: this.parentLayer,
+    };
+    this._createModal.open(this.childData, "update", data, parent);
   }
 
   openDelete(data){
@@ -349,7 +357,11 @@ export class LinkTableMngComponent implements OnInit {
   }
 
   viewMap(data){
-    this._mapModal.open(data.shape, this.childData, data);
+    const parent = {
+      parentData: this.parentData,
+      parentLayer: this.parentLayer,
+    };
+    this._mapModal.open(data.shape, this.childData, data, parent);
   }
 
   viewChild(childObjClassCode: string, data:any){

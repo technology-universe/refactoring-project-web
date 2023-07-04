@@ -8,6 +8,7 @@ import { ApiReturnModel, ShapeModel } from '@shared/models/global.model';
 import { Basic } from '@app/core/lib/basic';
 import { AuthService } from '@core/services/auth/auth.service';
 import { SelectionOnMapComponent } from '../../create/selection-on-map/selection-on-map.component';
+import { PerfectScrollbarConfigInterface } from 'ngx-perfect-scrollbar';
 
 @Component({
   selector: 'map-modal',
@@ -20,6 +21,7 @@ export class MapModalComponent implements OnInit {
 
   @ViewChild('LinkTableMapModal') modal: any;
 
+  scrollbarConfig: PerfectScrollbarConfigInterface = { suppressScrollX: false };
   closeResult: string;
   modalReference: NgbModalRef;
   dataShape: ShapeModel = new ShapeModel;
@@ -28,21 +30,23 @@ export class MapModalComponent implements OnInit {
   childFields: LayerFieldsModel[] = [];
   notShowingFields: string[] = ["id", "createdat", "updatedat", "statusupdat", "shape"];
   showingData: any;
+  parent: any;
 
   constructor(private modalService: NgbModal, private toast: ToastrService, public translate: TranslateService, private layerListService: LayerListService, 
     private authService: AuthService) { 
     if (!this.centerPage) this.centerPage = false;
-    if (!this.size) this.size = 'lg'; //size: sm, md, lg
+    if (!this.size) this.size = 'xl'; //size: sm, md, lg, xl
   }
 
   ngOnInit(): void {
     
   }
 
-  open(shape: ShapeModel, childData: ChildTableModel, showingData: any) {
+  open(shape: ShapeModel, childData: ChildTableModel, showingData: any, parent: any) {
     this.dataShape = shape;
     this.childData = childData;
     this.showingData = showingData;
+    this.parent = parent;
     this.openModal();
     this.getLayerFields(this.childData.code, this.childData.subCode)
   }
