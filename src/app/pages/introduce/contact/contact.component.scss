@@ -75,8 +75,15 @@
       }
 
       form {
-        input {
+        input,
+        textarea {
           padding-left: 15px;
+          padding-right: 15px;
+        }
+
+        textarea {
+          padding-top: 5px;
+          padding-bottom: 5px;
         }
 
         button {

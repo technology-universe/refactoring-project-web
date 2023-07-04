@@ -102,6 +102,26 @@
             </div>
           </div>
         </div>
+        <div class="row form-group mb-0">
+          <label
+            for="note"
+            class="col-form-p col-lg-3 col-md-4 font-weight-bold pt-2 my-auto text-lg-right pl-3 pr-3"
+          >
+            <em class="mdi mdi-24px mdi-file-edit-outline"></em
+          ></label>
+          <div class="col-lg-6 col-md-6">
+            <textarea
+              class="form-control form-control-lg"
+              id="note"
+              formControlName="note"
+              placeholder="{{ 'user-note' | translate }}"
+              rows="3"
+            ></textarea>
+            <div *ngIf="note.value && note.invalid" class="error-status">
+              {{ 'validate-phone_invalid' | translate }}
+            </div>
+          </div>
+        </div>
         <div class="button">
           <button (click)="handleSubmit($event)">
             Gửi

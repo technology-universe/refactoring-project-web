@@ -19,6 +19,9 @@ export class ContactComponent implements OnInit {
   get phone() {
     return this.formGroup.get('phone');
   }
+  get note() {
+    return this.formGroup.get('note');
+  }
   constructor(private _toastService: ToastrService) {}
 
   ngOnInit(): void {
@@ -26,6 +29,7 @@ export class ContactComponent implements OnInit {
       name: new FormControl('', []),
       email: new FormControl('', []),
       phone: new FormControl('', []),
+      note: new FormControl('', []),
     });
   }
 
@@ -40,5 +44,6 @@ export class ContactComponent implements OnInit {
     }
 
     this._toastService.success('Hệ thống ghi nhận thông tin. Xin cảm ơn!');
+    this.formGroup.reset();
   }
 }
