@@ -230,7 +230,12 @@ export class CreateComponent implements OnInit {
       if (this.parentBusinessCode) data["BusinessCode"] = this.parentBusinessCode;
       if (this.coords) {
         let lnglatArr = this.coords.split(",");
-        if (this.isCreateModal || (!this.isCreateModal && this.mapShape?.coordinates && (parseFloat(lnglatArr[0]) != this.mapShape?.coordinates[0]) && (parseFloat(lnglatArr[1]) != this.mapShape?.coordinates[1]))) {
+        if (this.isCreateModal || (
+            !this.isCreateModal && ((
+              this.mapShape?.coordinates &&
+              (parseFloat(lnglatArr[0]) != this.mapShape?.coordinates[0]) &&
+              (parseFloat(lnglatArr[1]) != this.mapShape?.coordinates[1])) ||
+              !this.mapShape?.coordinates))) {
           data["Shape"] = {
             type: "Point",
             coordinates: [parseFloat(lnglatArr[0]), parseFloat(lnglatArr[1])]
