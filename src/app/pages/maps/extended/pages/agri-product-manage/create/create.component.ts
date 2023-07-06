@@ -56,6 +56,7 @@ export class CreateComponent implements OnInit {
   dataId: string = '';
   showingData: AgriProductManageModel = new AgriProductManageModel();
   currentObjFields: LayerFieldsModel[] = [];
+  listLevelCertification = [];
   entsData: BaseEntModel[] = [];
   currentMenuRoute: string = Basic.getLocationPathName();
   extendedParentCode: string = '';
@@ -89,6 +90,7 @@ export class CreateComponent implements OnInit {
 
   ngOnInit(): void {
     this.checkPageType();
+    this._loadObjType('LevelCertification');
   }
 
   //#endregion
@@ -231,6 +233,25 @@ export class CreateComponent implements OnInit {
     );
   }
 
+  private _loadObjType(objClassCode) {
+    this._extendedDataService
+      .getListObjTypeByCriteria(objClassCode, '', 'name', 'asc')
+      .subscribe(
+        (rs) => {
+          let result = rs as ApiReturnModel;
+          if (result.code === 0) {
+            this.listLevelCertification = result.data;
+          } else {
+            if (!this._authService.checkInvalidResponse(result))
+              this._toastService.error(result.message);
+          }
+        },
+        (error) => {
+          this._toastService.error(error.message);
+        }
+      );
+  }
+
   private _loadEntData(apiUrl: string) {
     this._fieldsService.getSelectboxForPopupEditor(apiUrl).subscribe(
       (rs) => {
@@ -341,6 +362,11 @@ export class CreateComponent implements OnInit {
   getFormData() {
     const data = AutoFormProcess.ProcessingDataToObject(this._returnData);
     data['Code'] = data['Code']?.code ?? '';
+    data['Certifications'] = this.showingData.certifications.map(item => {
+      item.productCode = data['ProductCode'];
+      item.certification = this.listLevelCertification.find(element => element?.code === item?.certification?.code)
+      return item;
+    });
 
     if (this.isCreatePage && this.fileInfoUploaded?.length > 0) {
       let filesUpload = [];

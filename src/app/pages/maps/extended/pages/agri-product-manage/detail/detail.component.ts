@@ -189,7 +189,7 @@ export class DetailComponent implements OnInit {
       'productCode',
       'product',
       'yearCert',
-      'levelCertification',
+      // 'levelCertification',
       'catogory',
       'locality',
       'level',
