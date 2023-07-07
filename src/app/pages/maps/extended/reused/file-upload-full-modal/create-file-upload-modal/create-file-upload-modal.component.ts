@@ -422,7 +422,8 @@ export class CreateFileUploadModalComponent implements OnInit {
     const data = AutoFormProcess.ProcessingDataToObject(this._returnData);
     data['InspectionPlanCode'] = this.dataCode;
     data['FileType'] = this.fileTypeCode;
-    data['FileName'] = fileUploaded?.fileName ?? '';
+    data['FileName'] =
+      this._returnData['FileName']?.value ?? fileUploaded?.fileName ?? '';
     data['FileSize'] = fileUploaded?.fileSize?.toString() ?? '';
     data['FileURL'] =
       fileUploaded?.downloadFileURI ?? fileUploaded?.fileURL ?? '';

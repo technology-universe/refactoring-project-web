@@ -234,13 +234,13 @@
                                           class="btn btn-action"
                                           ><em class="mdi mdi-eye text-success"></em
                                         ></a> -->
-                              <a
+                              <span
                                 *ngIf="item.fileURL"
-                                href="{{ item.fileURL }}"
+                                (click)="handleDownloadFile(item)"
                                 class="btn btn-action"
                               >
                                 <em class="mdi mdi-download text-info"></em>
-                              </a>
+                              </span>
                             </td>
                             <td class="text-center text-break">
                               {{ item.name }}

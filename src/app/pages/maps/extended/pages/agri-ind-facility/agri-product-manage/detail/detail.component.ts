@@ -16,6 +16,7 @@ import { Basic } from '@app/core/lib/basic';
 import { FilesUploadModelV2 } from '@app/reused/shared/models/reused.model';
 import '../../../../../../../core/extensions/string-extension';
 import { PerfectScrollbarConfigInterface } from 'ngx-perfect-scrollbar';
+import { saveAs } from 'file-saver';
 
 @Component({
   selector: 'app-detail',
@@ -204,5 +205,28 @@ export class DetailComponent implements OnInit {
     }
 
     return this.basicService.renderDisplayValue(dataType, data);
+  }
+
+  handleDownloadFile(item) {
+    const url = item.fileURL;
+    const name = item.fileName;
+    if (!url || !name) {
+      this.toast.error('File không hợp lệ !');
+      return;
+    }
+
+    this._downloadFile(url, name);
+  }
+
+  private _downloadFile(url, name) {
+    this.basicService.downloadFileByUrl(url).subscribe(
+      (res) => {
+        const blobURL = URL.createObjectURL(res);
+        saveAs(blobURL, name);
+      },
+      (error) => {
+        this.toast.error(error.message);
+      }
+    );
   }
 }

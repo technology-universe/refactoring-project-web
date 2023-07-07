@@ -15,6 +15,7 @@ import { Basic } from '@app/core/lib/basic';
 import { ViewAttachFileModalComponent } from '@app/reused/view-attach-file-modal/view-attach-file-modal.component';
 import { FilesUploadModelV2 } from '@app/reused/shared/models/reused.model';
 import { PerfectScrollbarConfigInterface } from 'ngx-perfect-scrollbar';
+import { saveAs } from 'file-saver';
 
 @Component({
   selector: 'app-detail',
@@ -101,6 +102,17 @@ export class DetailComponent implements OnInit {
     this._viewAttachFileModal.open(srcUrl);
   }
 
+  handleDownloadFile(item) {
+    const url = item.fileURL;
+    const name = item.fileName;
+    if (!url || !name) {
+      this._toastService.error('File không hợp lệ !');
+      return;
+    }
+
+    this._downloadFile(url, name);
+  }
+
   //#endregion
 
   //#region Data
@@ -165,6 +177,18 @@ export class DetailComponent implements OnInit {
           this._toastService.error(error.message);
         }
       );
+  }
+
+  private _downloadFile(url, name) {
+    this._basicService.downloadFileByUrl(url).subscribe(
+      (res) => {
+        const blobURL = URL.createObjectURL(res);
+        saveAs(blobURL, name);
+      },
+      (error) => {
+        this._toastService.error(error.message);
+      }
+    );
   }
 
   //#endregion
