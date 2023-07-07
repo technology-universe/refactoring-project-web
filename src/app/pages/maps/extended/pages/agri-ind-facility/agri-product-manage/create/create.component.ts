@@ -217,7 +217,7 @@ export class CreateComponent implements OnInit {
   getFormData() {
     const data = AutoFormProcess.ProcessingDataToObject(this._returnData);
     data['code'] = this.dataCode;
-    data['certifications'] = this.showingData.certifications.map(item => {
+    data['certifications'] = this.showingData?.certifications?.map(item => {
       item.productCode = data['ProductCode'];
       item.certification = this.listLevelCertification.find(element => element?.code === item?.certification?.code)
       return item;

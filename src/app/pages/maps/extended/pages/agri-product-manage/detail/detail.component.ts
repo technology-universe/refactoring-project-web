@@ -186,10 +186,11 @@ export class DetailComponent implements OnInit {
   isShowData(key: string) {
     let showingData = [
       'code',
+      'name',
       'productCode',
       'product',
       'yearCert',
-      // 'levelCertification',
+      'levelCertification',
       'catogory',
       'locality',
       'level',
