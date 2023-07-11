@@ -60,10 +60,13 @@
         </div>
 
         <div class="group-buttons">
-          <div class="button button-o" (click)="groupOpen()">
+          <div class="button button-avg-o" (click)="groupOpen('AVG(')">
+            <span class="mdi mdi-24px">AVG(x)</span>
+          </div>
+          <div class="button button-o" (click)="groupOpen('(')">
             <span class="mdi mdi-24px">(</span>
           </div>
-          <div class="button button-c" (click)="groupClose()">
+          <div class="button button-c" (click)="groupClose(')')">
             <span class="mdi mdi-24px">)</span>
           </div>
         </div>

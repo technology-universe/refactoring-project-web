@@ -44,13 +44,13 @@ export class FormulaDesignFormComponent implements OnInit {
             const readonly = index < mathFormulaArray.length - 1;
 
             // Group
-            if (['(', ')'].includes(element)) {
+            if (['AVG(', '(', ')'].includes(element)) {
               const result: FormulaModel<string> = {
                 display: element,
                 value: element,
                 readonly: readonly,
                 type:
-                  element === '('
+                  element === '(' || element === 'AVG('
                     ? MathFormulaType.GroupOpen
                     : MathFormulaType.GroupClose,
               };
@@ -221,6 +221,15 @@ export class FormulaDesignFormComponent implements OnInit {
   handleSelectNumber($event) {
     if (this.tagModels?.length > 0) {
       const lastTag = this.tagModels[this.tagModels.length - 1];
+      if (
+        lastTag.type === MathFormulaType.GroupOpen &&
+        lastTag.value === 'AVG('
+      ) {
+        this._toastService.warning(
+          'Hàm tính trung bình chỉ áp dụng cho Thuộc tính'
+        );
+        return;
+      }
       if (lastTag.type === MathFormulaType.GroupClose) return;
       if (lastTag.type === MathFormulaType.Number) {
         let stringValue = lastTag.value;
@@ -242,6 +251,20 @@ export class FormulaDesignFormComponent implements OnInit {
 
   handleSelectOperator($event) {
     if (this.tagModels?.length === 0) return;
+    if (this.tagModels?.length > 1) {
+      // AVG( ObjClass ')'
+      const lastTag = this.tagModels[this.tagModels.length - 2];
+
+      if (
+        lastTag.type === MathFormulaType.GroupOpen &&
+        lastTag.value === 'AVG('
+      ) {
+        this._toastService.warning(
+          'Hàm tính trung bình chỉ áp dụng cho duy nhất một Thuộc tính'
+        );
+        return;
+      }
+    }
     if (this.tagModels?.length > 0) {
       const lastTag = this.tagModels[this.tagModels.length - 1];
       if (lastTag.type === MathFormulaType.GroupOpen) return;
@@ -263,6 +286,17 @@ export class FormulaDesignFormComponent implements OnInit {
     if (this.tagModels?.length > 0) {
       // (, +(, ((
       const lastTag = this.tagModels[this.tagModels.length - 1];
+
+      if (
+        lastTag.type === MathFormulaType.GroupOpen &&
+        lastTag.value === 'AVG('
+      ) {
+        this._toastService.warning(
+          'Hàm tính trung bình chỉ áp dụng cho Thuộc tính'
+        );
+        return;
+      }
+
       if (
         lastTag.type === MathFormulaType.Operator ||
         lastTag.type === MathFormulaType.GroupOpen
