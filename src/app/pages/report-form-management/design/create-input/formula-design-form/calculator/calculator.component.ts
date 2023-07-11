@@ -50,12 +50,12 @@ export class CalculatorComponent implements OnInit {
     this.onSelectOperator.emit(action);
   }
 
-  groupOpen() {
-    this.onSelectGroupOpen.emit('(');
+  groupOpen(value) {
+    this.onSelectGroupOpen.emit(value);
   }
 
-  groupClose() {
-    this.onSelectGroupClose.emit(')');
+  groupClose(value) {
+    this.onSelectGroupClose.emit(value);
   }
 
   //#endregion
