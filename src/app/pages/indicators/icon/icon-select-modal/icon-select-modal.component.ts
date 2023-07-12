@@ -78,25 +78,23 @@ export class IconSelectModalComponent implements OnInit {
 		return this.actionFormGroup.controls;
 	}
 
-	async loadIcon() {
-        try {
-            const result = <ApiReturnModel>await this.iconService.search("1", this.report.reportId, "", "", "").toPromise();
-            if (result.code == 0) {
-                this.icons = result.data.filter(x => x.show == "1");
-				let icon = this.icons.find(x => x.id == this.report.iconId);
+	async loadIcon() {        
+		const result = <ApiReturnModel>await this.iconService.search("1", this.report.reportId, "", "", "").toPromise();
+		if (result.code == 0) {
+			this.icons = result.data?.filter(x => x.show == "1");
+			if (!this.icons?.length) return;
 
-				this.actionFormGroup.patchValue({
-					"iconId": icon.id,
-					"iconImage": icon.description
-				});
+			const icon = this.icons.find(x => x.id == this.report.iconId);
 
-            } else {
-                this.toast.error(result.message);
-            }
-        } catch (error) {
-            this.toast.error(error.message);
-        }
-    }
+			this.actionFormGroup.patchValue({
+				"iconId": icon.id,
+				"iconImage": icon.description
+			});
+
+		} else {
+			this.toast.error(result.message);
+		}
+	}
 
 	async submit() {
 		this.report.iconId = this.iconId.value;
