@@ -18,6 +18,8 @@ import { SharedDataService } from '../../../shared/services/shared-data.service'
 import { Subscription } from 'rxjs';
 import { LocalStorageKey } from '@app/core/constant/AnyConstant';
 import { MapComponent } from '../map/map.component';
+import { FilesUploadModelV2 } from '@app/reused/shared/models/reused.model';
+import { FileUploadModalComponent } from '@app/reused/file-upload-modal/file-upload-modal.component';
 
 @Component({
   selector: 'app-create',
@@ -27,6 +29,8 @@ import { MapComponent } from '../map/map.component';
 export class CreateComponent implements OnInit {
 
   @ViewChild(MapComponent) _mapComponent: MapComponent;
+  @ViewChild(FileUploadModalComponent)
+  _uploadFileModal: FileUploadModalComponent;
   
   isCreatePage: boolean = true;
   isShowLoading: boolean = false;
@@ -46,6 +50,12 @@ export class CreateComponent implements OnInit {
 
   cachedData: AgriIndFacilityModel;
   private _subscription: Subscription;
+
+  readonly FILE_TYPE = 'AttachFile';
+  modalTitle: string = 'Tải tập tin';
+  title: string = '';
+  subTitle: string = '';
+  fileInfoUploaded: FilesUploadModelV2[] = [];
 
   constructor(
     private extendedDataService: ExtendedDataService,
@@ -117,6 +127,7 @@ export class CreateComponent implements OnInit {
       if (result.code == 0) {
         this.showingData = result.data;
         this.mapShape = this.showingData.shape;
+        this.fileInfoUploaded = this.showingData.files;
         this.filterNotInputFields();
         this._mapComponent.showPoint(this.mapShape);
       } else {
@@ -179,6 +190,20 @@ export class CreateComponent implements OnInit {
 
   getFormData() {
     const data = AutoFormProcess.ProcessingDataToObject(this._returnData);
+    
+    let filesUpload = [];
+    for (let item of this.fileInfoUploaded) {
+      let itemFile = {
+        InspectionCode: data['Code'],
+        FileName: item.fileName,
+        Name: item.name,
+        FileSize: item.fileSize.toString(),
+        FileType: this.FILE_TYPE,
+        FileURL: item?.downloadFileURI ?? item?.fileURL,
+      };
+      filesUpload.push(itemFile);
+    }
+    data['Files'] = filesUpload;
 
     if(this.mapShape &&
       this.mapShape.coordinates &&
@@ -234,4 +259,12 @@ export class CreateComponent implements OnInit {
     })
   }
   //#endregion
+
+  handleUploadFile($event) {
+    this.fileInfoUploaded = [...$event];
+  }
+
+  handleOpenUploadFileModal() {
+    this._uploadFileModal.open(this.modalTitle, this.title, this.subTitle);
+  }
 }

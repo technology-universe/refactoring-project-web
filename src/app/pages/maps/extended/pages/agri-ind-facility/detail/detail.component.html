@@ -49,6 +49,55 @@
                                         </div>
                                     </ng-container>
                                 </div>
+                                
+                                <div class="mb-2" *ngIf="attachFiles.length > 0">
+                                    <div class="row">
+                                    <div class="col-3">
+                                        <label class="title"
+                                        >{{ 'global_attach-file' | translate }}:</label
+                                        >
+                                    </div>
+                                    <div class="col-12">
+                                        <table class="table table-hover">
+                                        <thead class="table-light">
+                                            <tr>
+                                            <th class="text-center index-col" scope="col">
+                                                {{ 'global_order_num-min' | translate }}
+                                            </th>
+                                            <th class="text-center" scope="col">
+                                                {{ 'global_file-name' | translate }}
+                                            </th>
+                                            <th class="text-center" scope="col">
+                                                {{ 'global_action' | translate }}
+                                            </th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            <tr *ngFor="let item of attachFiles; index as i">
+                                            <th class="text-center">{{ i + 1 }}</th>
+                                            <td class="text-center text-break">
+                                                {{ item.name }}
+                                            </td>
+                                            <td class="text-center">
+                                                <!-- <a
+                                            (click)="handleOpenDocViewer(item.fileURL)"
+                                            class="btn btn-action"
+                                            ><em class="mdi mdi-eye text-success"></em
+                                            ></a> -->
+                                                <a
+                                                *ngIf="item.fileURL"
+                                                href="{{ item.fileURL }}"
+                                                class="btn btn-action"
+                                                >
+                                                <em class="mdi mdi-download text-info"></em>
+                                                </a>
+                                            </td>
+                                            </tr>
+                                        </tbody>
+                                        </table>
+                                    </div>
+                                    </div>
+                                </div>
                             </div>
                     </div>
                 </div>
@@ -91,4 +140,8 @@
             </div>
         </div>
     </div>
+    
+    <view-attach-file-modal
+      [title]="'global_view_attach_file'"
+    ></view-attach-file-modal>
 </div>

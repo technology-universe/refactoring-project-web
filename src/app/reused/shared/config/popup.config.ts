@@ -8,6 +8,7 @@ export const PopupConfig = {
     notShowingExtendedFieldsForPopup: ["objectid", "id", "statusupdat", "updateddat", "createdat", "status", "censorshipstatus"],
     notShowingExtendedFieldsAgriIndFacility: ["id", "statusupdat", "updatedat", "createdat", "district", "districtcode", "ward", "wardcode", "censorshipstatus"],
     notShowingExtendedFieldsAgriProductManage: ["id", "code", "name", "statusupdat", "updatedat", "createdat", "status", "censorshipstatus"],
+    notShowingExtendedFieldsAgriProductManageMain: ["id", "statusupdat", "updatedat", "createdat", "status", "censorshipstatus"],
     notShowingExtendedFieldsPromotionNotification: ["id", "taxcode", "statusupdat", "updatedat", "createdat"],
     notShowingExtendedFieldsPromotionReport: ["id", "promotioncode", "statusupdat", "updatedat", "createdat"],
     notShowingExtendedSailorManage: ["id", "statusupdat", "updatedat", "createdat", "status", "numofentparticipate", "objectid"],

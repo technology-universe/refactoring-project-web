@@ -10,6 +10,7 @@ import { ExtendedManagementService } from '../../../shared/services/extended-man
 import { BasicService } from '@core/services/basic/basic.service';
 import { AgriIndFacilityModel, BaseEntModel } from '../../../shared/models/extended-data.model';
 import { Basic } from '@app/core/lib/basic';
+import { FilesUploadModelV2 } from '@app/reused/shared/models/reused.model';
 
 @Component({
   selector: 'app-detail',
@@ -23,6 +24,7 @@ export class DetailComponent implements OnInit {
   baseEntsData: BaseEntModel[] = [];
   currentMenuRoute: string = Basic.getLocationPathName();
   extendedCode: string = "";
+  attachFiles: FilesUploadModelV2[] = [];
 
   isShowLoading: boolean = false;
 
@@ -51,6 +53,7 @@ export class DetailComponent implements OnInit {
       let result = rs as ApiReturnModel;
       if (result.code === 0) {
         this.showingData = result.data;
+        this.attachFiles = this.showingData.files;
         this.loadObjFieldsData();
       } else {
         if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
