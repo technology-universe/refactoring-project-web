@@ -193,6 +193,44 @@ export class CreateInputComponent implements OnInit {
     else this.update(this.id.value, data);
   }
 
+  handlePreview() {
+    const data = this.form.value;
+
+    if (this.tagModels?.length > 0) {
+      const firstTagType = this.tagModels[0].type;
+      const lastTagType = this.tagModels[this.tagModels.length - 1].type;
+      if (
+        firstTagType === MathFormulaType.Operator ||
+        lastTagType === MathFormulaType.Operator ||
+        lastTagType === MathFormulaType.GroupOpen
+      ) {
+        const message = this._translateService.instant(
+          'report_form_management-title-math_formula-incorrect'
+        );
+        this._toastService.warning(message);
+        return;
+      }
+
+      const tagGroupOpenModels = this.tagModels.filter(
+        (tagModel) => tagModel.type === MathFormulaType.GroupOpen
+      );
+      const tagGroupCloseModels = this.tagModels.filter(
+        (tagModel) => tagModel.type === MathFormulaType.GroupClose
+      );
+
+      if (tagGroupOpenModels?.length !== tagGroupCloseModels?.length) {
+        const message = this._translateService.instant(
+          'report_form_management-title-math_formula-incorrect'
+        );
+        this._toastService.warning(message);
+        return;
+      }
+    }
+
+    // TODO: Thực hiện chức năng Xem trước công thức
+    this._toastService.info('Tính năng đang trong quá trình phát triển!');
+  }
+
   handleClose() {
     this.modalReference.close();
   }
