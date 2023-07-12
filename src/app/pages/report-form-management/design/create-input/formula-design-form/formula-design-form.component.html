@@ -13,20 +13,19 @@
     <tag-input
       [(ngModel)]="tagModels"
       [ngModelOptions]="{ standalone: true }"
-      [placeholder]="
-        'report_form_management-select-placeholder-title-add_formula'
-          | translate
-      "
+      [placeholder]="''"
       [secondaryPlaceholder]="
         'report_form_management-select-placeholder-title-empty_formula'
           | translate
       "
       (onRemove)="handleRemove($event)"
+      theme="minimal"
+      class="tag-input-border"
       #chips
     >
       <ng-template let-item="item" let-index="index">
         <ng-container *ngIf="isTagGroup(item); else tagNormal">
-          <span style="font-size: 1.5rem !important;"
+          <span style="font-size: 1.5rem !important"
             ><strong>{{ item.display }}</strong></span
           >
         </ng-container>
