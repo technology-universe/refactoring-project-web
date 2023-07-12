@@ -102,48 +102,33 @@
     </form>
   </div>
   <div class="modal-footer bg-white">
-    <div class="container-fluid">
-      <div class="row">
-        <div class="mb-1 pt-0 pb-0 offset-xl-3 col-xl-5 col-12 result">
-          <span>{{ previewResult | number : '1.0-3' }}</span>
-        </div>
-        <div class="button-group offset-xl-1 col-xl-3 col-12">
-          <button
-            type="button"
-            class="btn btn-info mr-2 p-2"
-            (click)="handlePreview()"
-          >
-            {{
-              'report_form_management-title-math_formula-preview' | translate
-            }}
-          </button>
-          <button
-            type="button"
-            *ngIf="isCreateModal"
-            [disabled]="form.invalid"
-            class="btn btn-success mr-2 p-2"
-            (click)="handleSubmit()"
-          >
-            {{ 'global_submit' | translate }}
-          </button>
-          <button
-            type="button"
-            *ngIf="!isCreateModal"
-            [disabled]="form.invalid"
-            class="btn btn-warning mr-2 p-2"
-            (click)="handleSubmit()"
-          >
-            {{ 'global_update' | translate }}
-          </button>
-          <button
-            type="button"
-            class="btn btn-secondary p-2"
-            (click)="handleClose()"
-          >
-            {{ 'global_cancel' | translate }}
-          </button>
-        </div>
-      </div>
-    </div>
+    <button
+      type="button"
+      class="btn btn-info mr-2 p-2"
+      (click)="handlePreview()"
+    >
+      {{ 'global_preview' | translate }}
+    </button>
+    <button
+      type="button"
+      *ngIf="isCreateModal"
+      [disabled]="form.invalid"
+      class="btn btn-success mr-2 p-2"
+      (click)="handleSubmit()"
+    >
+      {{ 'global_submit' | translate }}
+    </button>
+    <button
+      type="button"
+      *ngIf="!isCreateModal"
+      [disabled]="form.invalid"
+      class="btn btn-warning mr-2 p-2"
+      (click)="handleSubmit()"
+    >
+      {{ 'global_update' | translate }}
+    </button>
+    <button type="button" class="btn btn-secondary p-2" (click)="handleClose()">
+      {{ 'global_cancel' | translate }}
+    </button>
   </div>
 </ng-template>
