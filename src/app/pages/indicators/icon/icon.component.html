@@ -73,8 +73,8 @@
                                                 <tr *ngFor="let icon of icons | slice: (page-1) * pageSize : page * pageSize">
                                                     <td class="text-center"><img [src]="icon?.path" alt="{{icon.description}}"></td>
                                                     <td>{{icon.description}}</td>
-                                                    <td class="text-center pointerShowHide" *ngIf="icon.show == 0" (click)="showHideIcon(icon.id)"><span class="mdi mdi-eye-off text-danger"></span></td>
                                                     <td class="text-center">{{icon.createdAt}}</td>
+                                                    <td class="text-center pointerShowHide" *ngIf="icon.show == 0" (click)="showHideIcon(icon.id)"><span class="mdi mdi-eye-off text-danger"></span></td>
                                                     <td class="text-center pointerShowHide" *ngIf="icon.show == 1" (click)="showHideIcon(icon.id)"><span class="mdi mdi-eye text-success"></span></td>
                                                     <td class="text-center">
                                                         <button class="btn btn-action" title="{{'global_edit' | translate}}"
