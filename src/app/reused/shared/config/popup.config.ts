@@ -12,6 +12,7 @@ export const PopupConfig = {
     notShowingExtendedFieldsPromotionNotification: ["id", "taxcode", "statusupdat", "updatedat", "createdat"],
     notShowingExtendedFieldsPromotionReport: ["id", "promotioncode", "statusupdat", "updatedat", "createdat"],
     notShowingExtendedSailorManage: ["id", "statusupdat", "updatedat", "createdat", "status", "numofentparticipate", "objectid"],
+    notShowingExtendedIndustrialCluster: ["id", "statusupdat", "updatedat", "createdat", "code", "objectid", "shape"],
     basicInforFields: ["name", "abbrname", "code", "address", "businessname", "businesscode", "businessaddress", "email", "phonenumber", "contact", "establishyear", "ward", "district", "area", "updatedat", "createdat", "note", "economicsectors"],
     position: ["top-right", "top-left"],
     inputType: ["Combobox(SingleChoice)", "Combobox(MultiChoice)", "InputText", "TextView"],

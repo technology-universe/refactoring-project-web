@@ -238,4 +238,53 @@ export class ExtendedDataService {
   }
 
   //#endregion
+  //#region Industrial Cluster Ent
+  
+  public getLinkTableByCode(tableCode:string, code:string,searchkey:string, sortBy:string = 'createdAt',sortOrder:string = 'desc') {
+    let url = this.itdApiUrl.concat(LayerConstant.LINK_TABLE_GET_LIST_SORT_BY_CODE)
+                              .replace("{table_code}", tableCode)
+                              .replace("{code}", code)
+                              .replace("{sortBy}", sortBy)
+                              .replace("{sortOrder}",sortOrder)
+                              .replace("{searchKey}",searchkey)
+    return this.http.get(url);
+  }
+  // public getDetailById(layerCode: string, id: string) {
+  //   let url = this.itdApiUrl.concat(LayerConstant.LAYER_DETAIL_DATA)
+  //                            .replace("{layer_code}", layerCode)
+  //                            .replace("/{layer_subCode}", "")
+  //                            .replace("{data_id}", id);
+                             
+    
+  //   return this.http.get(url);
+  // }
+
+  // public createData(layerCode: string, data) {
+  //   let url = this.itdApiUrl.concat(LayerConstant.LAYER_CREATE_DATA)
+  //                             .replace("{layer_code}", layerCode)                             
+  //                             .replace("/{layer_subCode}", "");
+
+  //   return this.http.post(url, data);
+  // }
+
+  // public updateData(layerCode: string, id: string, data) {
+  //   let url = this.itdApiUrl.concat(LayerConstant.LAYER_UPDATE_DATA)
+  //                           .replace("{layer_code}", layerCode)
+  //                           .replace("{data_id}", id)
+  //                           .replace("/{layer_subCode}", "");
+
+  //   return this.http.put(url, data);
+  // }
+
+  // public deleteData(layerCode: string, id: string) {
+  //   let url = this.itdApiUrl.concat(LayerConstant.LAYER_DELETE_DATA)
+  //                             .replace("{layer_code}", layerCode)
+  //                             .replace("{data_id}", id)
+  //                             .replace("/{layer_subCode}", "");
+
+  //   return this.http.delete(url);
+  // }
+
+  //#endregion
+  
 }
