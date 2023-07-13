@@ -212,6 +212,7 @@ export class CreateInputComponent implements OnInit {
   }
 
   handlePreview() {
+    this.previewResult = '';
     const data = this.form.value;
 
     if (this.tagModels?.length > 0) {
@@ -245,8 +246,7 @@ export class CreateInputComponent implements OnInit {
       }
     }
 
-    // TODO: Thực hiện chức năng Xem trước công thức
-    this._toastService.info('Tính năng đang trong quá trình phát triển!');
+    this.preview(this.id.value);
   }
 
   handleClose() {
