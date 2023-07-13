@@ -72,6 +72,7 @@ export class CreateInputComponent implements OnInit {
   actionType: string;
   scrollbarConfig: PerfectScrollbarConfigInterface = { suppressScrollX: false };
   tagModels: FormulaModel<any>[] = [];
+  previewResult: string;
 
   //#endregion
 
@@ -108,7 +109,7 @@ export class CreateInputComponent implements OnInit {
   create(data: ESRReportFormVariable) {
     this._mainService.ESRReportFormVariable_Create(data).subscribe(
       (rs) => {
-        let result = rs as ApiReturnModel;
+        const result = rs as ApiReturnModel;
         if (result.code == 0) {
           this._toastService.success(
             this._translateService.instant(
@@ -131,7 +132,7 @@ export class CreateInputComponent implements OnInit {
   update(id: string, data: ESRReportFormVariable) {
     this._mainService.ESRReportFormVariable_Update(id, data).subscribe(
       (rs) => {
-        let result = rs as ApiReturnModel;
+        const result = rs as ApiReturnModel;
         if (result.code == 0) {
           this._toastService.success(
             this._translateService.instant(
@@ -140,6 +141,23 @@ export class CreateInputComponent implements OnInit {
           );
           this.handleClose();
           this.onActionSuccess.emit();
+        } else {
+          if (!this._authService.checkInvalidResponse(result))
+            this._toastService.error(result.message);
+        }
+      },
+      (error) => {
+        this._toastService.error(error.message);
+      }
+    );
+  }
+
+  preview(id: string) {
+    this._mainService.ESRReportFormVariable_PreviewById(id).subscribe(
+      (rs) => {
+        const result = rs as ApiReturnModel;
+        if (result.code == 0) {
+          this.previewResult = result.data;
         } else {
           if (!this._authService.checkInvalidResponse(result))
             this._toastService.error(result.message);
@@ -194,6 +212,7 @@ export class CreateInputComponent implements OnInit {
   }
 
   handlePreview() {
+    this.previewResult = '';
     const data = this.form.value;
 
     if (this.tagModels?.length > 0) {
@@ -227,8 +246,7 @@ export class CreateInputComponent implements OnInit {
       }
     }
 
-    // TODO: Thực hiện chức năng Xem trước công thức
-    this._toastService.info('Tính năng đang trong quá trình phát triển!');
+    this.preview(this.id.value);
   }
 
   handleClose() {
@@ -287,6 +305,7 @@ export class CreateInputComponent implements OnInit {
     );
     this.actionType = actionType;
     this.checkActionType(data);
+    this.previewResult = '';
   }
 
   checkActionType(data: ESRReportFormVariable) {

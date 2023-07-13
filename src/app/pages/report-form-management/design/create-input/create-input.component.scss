@@ -1,3 +1,21 @@
 .error-status {
   position: absolute;
 }
+
+.button-group {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+}
+
+.result {
+  text-align: center;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  span {
+    font-size: 1.25rem;
+    font-weight: bold;
+    color: red;
+  }
+}
