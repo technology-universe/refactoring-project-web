@@ -1650,6 +1650,8 @@
     "search-widget-selectbox-title-industry-cluster": "--- Chọn cụm công nghiệp ---",
 
     "sidebar-menu-digitized-records": "Hồ sơ số hóa",
+    "sidebar-menu-dashboard": "Dashboard",
+    "sidebar-menu-dashboard-list": "Danh sách Dashboard",
     "sidebar-menu-digitized-records-file": "Hồ sơ một doanh nghiệp",
     "digitized-records-id": "Mã file đính kèm",
     "digitized-records-selectbox_field": "--- Chọn lĩnh vực ---",
@@ -3780,5 +3782,6 @@
     "report_form_management-design_delete_success": "Xóa trường Công thức khỏi Biểu mẫu thành công",
     "report_form_management-title-code-required": "Vui lòng nhập Mã Biểu mẫu!",
     "report_form_management-title-name-required": "Vui lòng nhập Tên Biểu mẫu!",
-    "report_form_management-title-math_formula-incorrect": "Công thức chưa chính xác. Vui lòng kiểm tra lại!"
+    "report_form_management-title-math_formula-incorrect": "Công thức chưa chính xác. Vui lòng kiểm tra lại!",
+    "report_form_management-title-math_formula-preview": "Tính giá trị công thức"
 }
