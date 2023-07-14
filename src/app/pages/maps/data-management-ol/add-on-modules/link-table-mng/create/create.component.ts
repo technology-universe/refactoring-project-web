@@ -185,8 +185,6 @@ export class CreateComponent implements OnInit {
 
         }
 
-      
-        
         if (this.isShowMap) {
           if (this.isCreateModal) this.mapShape = new ShapeModel;
           else {

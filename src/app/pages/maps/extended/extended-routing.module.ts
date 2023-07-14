@@ -18,6 +18,7 @@ const routes: Routes = [
   { path: 'PromotionNotification', canLoad:[AuthGuard], loadChildren: () => import('./pages/promotion-notification/promotion-notification.module').then(m => m.PromotionNotificationModule) },
   { path: 'SailorManage', canLoad:[AuthGuard], loadChildren: () => import('./pages/sailor-manage/sailor-manage.module').then(m => m.SailorManageModule) },
   { path: 'AgrialProductManage', canLoad:[AuthGuard], loadChildren: () => import('./pages/agri-product-manage/agri-product-manage.module').then(m => m.AgrialProductManageModule) },
+  { path: 'IndustrialClusterEnt', canLoad:[AuthGuard], loadChildren: () => import('./pages/industrial-cluster-ent/industrial-cluster-ent.module').then(m => m.ICEModule) },
 ];
 
 @NgModule({
