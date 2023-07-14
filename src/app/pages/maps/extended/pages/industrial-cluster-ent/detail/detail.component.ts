@@ -8,9 +8,10 @@ import { TranslateService } from '@ngx-translate/core';
 import { ExtendedDataService } from '../../../shared/services/extended-data.service';
 import { ExtendedManagementService } from '../../../shared/services/extended-management.service';
 import { BasicService } from '@core/services/basic/basic.service';
-import { BaseEntModel, SailorManageModel } from '../../../shared/models/extended-data.model';
+import { BaseEntModel, IndustrialClusterEnt, SailorManageModel } from '../../../shared/models/extended-data.model';
 import { Basic } from '@app/core/lib/basic';
 import { PopupConfig } from '@reused/shared/config/popup.config';
+import { PerfectScrollbarConfigInterface } from 'ngx-perfect-scrollbar';
 @Component({
   selector: 'app-detail',
   templateUrl: './detail.component.html',
@@ -18,15 +19,16 @@ import { PopupConfig } from '@reused/shared/config/popup.config';
 })
 export class DetailComponent implements OnInit {
   dataId: string = "";
-  showingData: SailorManageModel = new SailorManageModel;
+  showingData: IndustrialClusterEnt = new IndustrialClusterEnt;
   currentObjFields: LayerFieldsModel[] = [];
   currentMenuRoute: string = Basic.getLocationPathName();
   extendedCode: string = "";
   headers: any[] = [];
-
+  loaded:boolean = false;
   isShowLoading: boolean = false;
-  notShowingFieldHeader: string[] = PopupConfig.notShowingExtendedSailorManage;
-
+  notShowingFieldHeader: string[] = PopupConfig.notShowingExtendedIndustrialCluster;
+  scrollbarConfig: PerfectScrollbarConfigInterface = {};
+  
   constructor(private extendedDataService: ExtendedDataService, private extendedManagementService: ExtendedManagementService, private authService: AuthService, private routerService: Router, private activatedRoute: ActivatedRoute, 
     public toast: ToastrService, public basicService: BasicService, public translate: TranslateService) { 
     this.activatedRoute.params.subscribe(params => {
@@ -37,6 +39,7 @@ export class DetailComponent implements OnInit {
 
   ngOnInit(): void {
     this.loadData(this.extendedCode, this.dataId);
+    this.loaded = false;
   }
 
   loadData(layerCode: string, id: string) {
@@ -72,6 +75,7 @@ export class DetailComponent implements OnInit {
 
   customHeader(){
     this.headers =  this.currentObjFields.filter(e => !this.notShowingFieldHeader.includes(e.code.toLowerCase()));
+    this.loaded=true;
   }
 
 

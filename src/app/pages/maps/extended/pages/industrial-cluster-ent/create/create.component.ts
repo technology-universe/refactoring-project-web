@@ -72,16 +72,18 @@ export class CreateComponent implements OnInit {
     this.checkPageType();
   }
 
-  async checkPageType(){
+  checkPageType(){
     if (this.dataId) {
       this.isCreatePage = false;
       this.extendedCode = this.currentMenuRoute.replace("/data-management/extended/", "").replace("/update/"+this.dataId, "");
+      this.loadParentObjClass();
     }
     else {
       this.isCreatePage = true;
       this.extendedCode = this.currentMenuRoute.replace("/data-management/extended/", "").replace("/create", "");
+      this.loadObjFieldsData();
     }
-    this.loadParentObjClass();
+
   }
 
   loadParentObjClass(){
@@ -109,7 +111,6 @@ export class CreateComponent implements OnInit {
           parentLayer: this.parentObjClass,
         }
         this.loadObjFieldsData();
-        this.loadObjClass();
       } else {
         if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
       }
