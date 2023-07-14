@@ -302,7 +302,6 @@ export class SelectionInsideLayerComponent implements AfterViewInit {
 
     const feature = features.find(element => element.get('Id') === dataId);
     if (!feature) return;
-
     const geometry = feature.getGeometry();
     const coordinates = this._mapService.getCenterCoordinateOfPolygon(geometry as Polygon);
     const maxResolution = layer?.vectorImageLayer?.getMaxResolution();

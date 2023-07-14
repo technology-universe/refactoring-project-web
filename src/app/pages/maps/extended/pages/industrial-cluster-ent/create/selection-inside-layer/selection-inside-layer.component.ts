@@ -1,8 +1,15 @@
+
+
+import { PubSubService } from '@core/services/pub-sub/pub-sub.service';
 import { Component, AfterViewInit, ViewChild, ElementRef, Output, EventEmitter, Input } from '@angular/core';
 import { ApiReturnModel, MapClickedModel, ShapeModel } from '@shared/models/global.model';
 import { Map, View } from 'ol';
+import { VectorImage, Tile } from 'ol/layer';
 import TileSource from 'ol/source/Tile';
+import VectorSource from 'ol/source/Vector';
+import VectorLayer from 'ol/layer/Vector';
 import { Draw } from 'ol/interaction';
+import { MapOLService } from '@app/core/map-ol/services/map.service';
 import { Geometry, Point, Polygon } from 'ol/geom';
 import * as StyleConstant from '@app/core/map-ol/constants/style.const';
 import { DrawType } from '@app/core/map-ol/enums/drawType';
@@ -10,13 +17,8 @@ import { LayerListService } from '@app/core/services/layerlist/layerlist.service
 import { ChildTableModel, LayerListModel } from '@app/shared/models/layerlist.model';
 import { AuthService } from '@app/core/services/auth/auth.service';
 import { ToastrService } from 'ngx-toastr';
-import { TranslateService } from '@ngx-translate/core';
-import { MapOLService } from '@app/core/map-ol/services/map.service';
-import { PubSubService } from '@core/services/pub-sub/pub-sub.service';
-import VectorLayer from 'ol/layer/Vector';
-import VectorSource from 'ol/source/Vector';
-import { VectorImage, Tile } from 'ol/layer';
 import { Coordinate } from 'ol/coordinate';
+import { TranslateService } from '@ngx-translate/core';
 @Component({
   selector: 'selection-inside-layer',
   templateUrl: './selection-inside-layer.component.html',
@@ -115,7 +117,7 @@ export class SelectionInsideLayerComponent implements AfterViewInit {
 
 
   vectorSource.once('featuresloadend', event => {
-    vectorImageLayer.setVisible(false);
+    vectorImageLayer.setVisible(true);
     vectorImageLayer.setMaxResolution(this._dataLayer.getMaxResolution());
     if (!this.parent?.parentData) return;
     if(this.parent?.parentData.id){
@@ -205,9 +207,9 @@ handleZoomToFeature($event) {
     this._drawExistLayer = this._mapService.initVectorLayer(new VectorSource(), StyleConstant.DEFAULT_DRAW_EXIST_LAYER_STYLE);
     this._singleHighlightLayer = this._mapService.initVectorLayer(new VectorSource(), StyleConstant.DEFAULT_SINGLE_HIGHLIGHT_LAYER_STYLE);
 
-    this._drawCreateLayer.unset('maxResolution');
-    this._drawExistParentLayer.unset('maxResolution');
-    this._drawExistLayer.unset('maxResolution');
+    // this._drawCreateLayer.unset('maxResolution');
+    // this._drawExistParentLayer.unset('maxResolution');
+    // this._drawExistLayer.unset('maxResolution');
 
     this._map.addLayer(this._singleHighlightLayer);
     this._map.addLayer(this._drawCreateLayer);
@@ -351,23 +353,23 @@ handleZoomToFeature($event) {
 
     const maxResolution = layer.getMaxResolution();
     const zoom = this._view.getZoomForResolution(maxResolution);
-    console.log(zoom)
+
     this._mapService.goTo(this._view, shape.coordinates, Math.ceil(zoom));
   }
 
   private _zoomToParentFeature(parentData, parentLayer) {
     const data = parentData;
     const layer = parentLayer as LayerListModel;
-    console.log(data,layer)
+
     if (!data || !layer) return;
 
     const dataId = data.id;
     const source = layer.vectorImageLayer.getSource();
     if (!dataId || !source) return;
-    console.log(source)
+
     const features = source.getFeatures();
-    console.log(features)
-    if (!features?.length) return;
+
+    if (!features?.length) return;  
     const feature = features.find(element => element.get('Id') === dataId);
     if (!feature) return;
 
@@ -376,7 +378,7 @@ handleZoomToFeature($event) {
     const maxResolution = layer?.vectorImageLayer?.getMaxResolution();
   
     const zoom = this._view.getZoomForResolution(maxResolution);
-    console.log(zoom)
+
     this._mapService.goTo(this._view, coordinates, Math.ceil(zoom) + 2);
   }
 
