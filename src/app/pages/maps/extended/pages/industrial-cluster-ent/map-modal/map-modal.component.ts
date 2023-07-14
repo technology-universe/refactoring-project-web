@@ -43,7 +43,6 @@ export class MapModalComponent implements OnInit {
   }
 
   open(shape: ShapeModel, childData: ChildTableModel, showingData: any, parent: any) {
-    console.log(parent);
     this.dataShape = shape;
     this.childData = childData;
     this.showingData = showingData;

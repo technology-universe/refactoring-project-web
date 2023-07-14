@@ -21,8 +21,8 @@
                     <span *ngIf="isCreatePage">{{'global_create' | translate}} {{'ent-management-ent_of_industrial_cluster' | translate}}</span>
                     <span *ngIf="!isCreatePage">{{'global_edit' | translate}} {{'ent-management-ent_of_industrial_cluster' | translate}}</span>
                 </div> 
-                <div class="pr-5 pl-5">
-                    <perfect-scrollbar class="scrollView" style="height: calc(100vh - 14rem);" [config]="scrollbarConfig">
+                <div class="pr-5 pl-5 form-wrapper">
+                    <!-- <perfect-scrollbar class="scrollView" style="height: calc(100vh - 14rem);" [config]="scrollbarConfig"> -->
                         <div *ngIf="dataLoaded" class="popup-content pr-3">
                             <auto-form [data]="_returnData" [isCreatePage]="isCreatePage" (onFormChange)="onFormChange($event)"></auto-form>
 
@@ -47,7 +47,7 @@
                                 
                             </ng-container>
                         </div>
-                    </perfect-scrollbar>
+                    <!-- </perfect-scrollbar> -->
                 </div>
             </div>
         </div>
