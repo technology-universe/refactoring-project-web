@@ -97,8 +97,8 @@ export class SelectionInsideLayerComponent implements AfterViewInit {
     if (!this.isDetail) {
       this._registryCreateDrawInteraction();
     }
-    // this._zoomToParentFeature(this.parent?.parentData, this.parent?.parentLayer);
-    // this._zoomToFeature(this.existShape, this._drawExistLayer);
+    this._zoomToParentFeature(this.parent?.parentData, this.parent?.parentLayer);
+    this._zoomToFeature(this.existShape, this._drawExistLayer);
     this._getCurrentObjClass(this.linkData?.code, this.linkData?.subCode);
   }
 
@@ -129,15 +129,9 @@ export class SelectionInsideLayerComponent implements AfterViewInit {
         },
         layer: this.parent?.parentLayer,
       };
-      // this.handleZoomToFeature($event);
+      this.handleZoomToFeature($event);
       this.pubSubService.onSelectLayerPub( this.parent?.parentLayer);
     }
-    
-    const features = event.features;
-    const dataId = this.parent?.parentData.id;
-    const maxResolution = this._dataLayer.getMaxResolution();
-    this._zoomToParentFeature(features, dataId, maxResolution);
-    this._zoomToFeature(this.existShape, this._drawExistLayer);
   });
   
   this._map.addLayer(vectorImageLayer);
@@ -359,43 +353,32 @@ handleZoomToFeature($event) {
 
     const maxResolution = layer.getMaxResolution();
     const zoom = this._view.getZoomForResolution(maxResolution);
+
     this._mapService.goTo(this._view, shape.coordinates, Math.ceil(zoom));
   }
 
-  // private _zoomToParentFeature(parentData, parentLayer) {
-  //   const data = parentData;
-  //   const layer = parentLayer as LayerListModel;
-  //   console.log(data,layer)
-  //   if (!data || !layer) return;
+  private _zoomToParentFeature(parentData, parentLayer) {
+    const data = parentData;
+    const layer = parentLayer as LayerListModel;
 
-  //   const dataId = data.id;
-  //   const source = layer.vectorImageLayer.getSource();
-  //   if (!dataId || !source) return;
-  //   console.log(source)
-  //   const features = source.getFeatures();
-  //   console.log(features)
-  //   if (!features?.length) return;
-  //   const feature = features.find(element => element.get('Id') === dataId);
-  //   if (!feature) return;
+    if (!data || !layer) return;
 
-  //   const geometry = feature.getGeometry();
-  //   const coordinates = this._mapService.getCenterCoordinateOfPolygon(geometry as Polygon);
-  //   const maxResolution = layer?.vectorImageLayer?.getMaxResolution();
-  
-  //   const zoom = this._view.getZoomForResolution(maxResolution);
-  //   console.log(zoom)
-  //   this._mapService.goTo(this._view, coordinates, Math.ceil(zoom) + 2);
-  // }
+    const dataId = data.id;
+    const source = layer.vectorImageLayer.getSource();
+    if (!dataId || !source) return;
 
-  private _zoomToParentFeature(features, dataId, maxResolution) {
-    if (!features?.length || !dataId) return;
+    const features = source.getFeatures();
+
+    if (!features?.length) return;  
     const feature = features.find(element => element.get('Id') === dataId);
     if (!feature) return;
 
     const geometry = feature.getGeometry();
     const coordinates = this._mapService.getCenterCoordinateOfPolygon(geometry as Polygon);
+    const maxResolution = layer?.vectorImageLayer?.getMaxResolution();
   
     const zoom = this._view.getZoomForResolution(maxResolution);
+
     this._mapService.goTo(this._view, coordinates, Math.ceil(zoom) + 2);
   }
 
