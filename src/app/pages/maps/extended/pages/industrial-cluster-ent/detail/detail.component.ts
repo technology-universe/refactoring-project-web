@@ -8,7 +8,7 @@ import { TranslateService } from '@ngx-translate/core';
 import { ExtendedDataService } from '../../../shared/services/extended-data.service';
 import { ExtendedManagementService } from '../../../shared/services/extended-management.service';
 import { BasicService } from '@core/services/basic/basic.service';
-import { BaseEntModel, SailorManageModel } from '../../../shared/models/extended-data.model';
+import { BaseEntModel, IndustrialClusterEnt, SailorManageModel } from '../../../shared/models/extended-data.model';
 import { Basic } from '@app/core/lib/basic';
 import { PopupConfig } from '@reused/shared/config/popup.config';
 import { PerfectScrollbarConfigInterface } from 'ngx-perfect-scrollbar';
@@ -19,7 +19,7 @@ import { PerfectScrollbarConfigInterface } from 'ngx-perfect-scrollbar';
 })
 export class DetailComponent implements OnInit {
   dataId: string = "";
-  showingData: SailorManageModel = new SailorManageModel;
+  showingData: IndustrialClusterEnt = new IndustrialClusterEnt;
   currentObjFields: LayerFieldsModel[] = [];
   currentMenuRoute: string = Basic.getLocationPathName();
   extendedCode: string = "";

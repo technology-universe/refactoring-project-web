@@ -16,6 +16,11 @@ import { DataOld, department } from "./share/modal/model";
 import { ServiceDigitizedRecordsService } from "./share/service/service-digitized-records.service";
 import { ConfirmModalComponent } from "@reused/confirm-modal/confirm-modal.component";
 import { SelectboxWSearchComponent } from "@app/reused/selectbox-w-search/selectbox-w-search.component";
+import { LayerListModel } from '@shared/models/layerlist.model';
+import { LayerListService } from '@core/services/layerlist/layerlist.service';
+import { UserPermissionService } from '@core/services/permission/services/user-permission.service';
+import { PermissionType } from '@core/services/permission/enums/permission.enum';
+import { Basic } from "@app/core/lib/basic";
 
 @Component({
   selector: "app-digitized-records",
@@ -47,14 +52,23 @@ export class DigitizedRecordsComponent implements OnInit {
   @ViewChild(EditDigitizedRecordsComponent)
   modalEdit: EditDigitizedRecordsComponent;
   @ViewChild(ConfirmModalComponent) confirmModal: ConfirmModalComponent;
-  @ViewChild('departmentSelectboxId') _selectboxDepartment: SelectboxWSearchComponent;
-  @ViewChild('fieldSelectboxId') _selectboxField: SelectboxWSearchComponent;
+  // @ViewChild('departmentSelectboxId') _selectboxDepartment: SelectboxWSearchComponent;
+  // @ViewChild('fieldSelectboxId') _selectboxField: SelectboxWSearchComponent;
 
   listData: DataOld[] = [];
   dataTableFilter: DataOld[] = [];
   dataTable: DataOld[] = [];
+  //#region combobox list layer
+  listLayers: LayerListModel[] = [];
+  _permissionViewType: PermissionType = PermissionType.view;
+
+  layerId:string = '';
+  layerCode:string = '';
+  //#endregion
 
   constructor(
+    private userPermService: UserPermissionService,
+    private layerListService:LayerListService,
     public authService: AuthService,
     public toast: ToastrService,
     private service: ServiceDigitizedRecordsService,
@@ -95,8 +109,8 @@ export class DigitizedRecordsComponent implements OnInit {
   }
 
   ngOnInit(): void {
-    this.getListDepartment();
-    this.loadData();
+    // this.getListDepartment();
+    this.loadLayerList();
     // this.getAdmstrProcedSector();
     
   }
@@ -106,39 +120,68 @@ export class DigitizedRecordsComponent implements OnInit {
     this.searchKey = $event.search_string;
     this.loadData();
   }
-
-  getListDepartment() {
-    this.service.getListDepartment().subscribe(
-      (rs) => {
-        let result = rs as ApiReturnModel;
-        if (result.code == 0) {
-          let newArr = result.data;
-          let dataNull = {
-            name: "--- Chọn phòng ban ---",
-            code: "",
-          };
-          newArr.unshift(dataNull);
-          this.department = newArr;
-
-          if (this.departmentID) {
-            for (let i = 0; i < this.department.length; i++) {
-              if (this.department[i].code === this.departmentID) {
-                this._selectboxDepartment.selectedRow(this.department[i]);
-              }
-            }
-          } else {
-            this._selectboxDepartment.selectedRow(this.department[0]);
-          }
-        } else {
-          if (!this.authService.checkInvalidResponse(result))
-            this.toast.error(result.message);
-        }
-      },
-      (error) => {
-        this.toast.error(error.message);
-      }
-    );
+  //#region combobox list layer
+  checkPermission(objClass: LayerListModel, type: PermissionType){
+    return this.userPermService.checkPermission(objClass, type)
   }
+  loadLayerList(){
+    this.layerListService.getListByFuncCode("FMITDA, FMITDA+", "asc", "name", "").subscribe(rs => {
+      let result = rs as ApiReturnModel;
+      if (result.code == 0) {
+        this.listLayers = result.data as LayerListModel[];
+        for (let layer of this.listLayers) {
+          if (!this.checkPermission(layer, this._permissionViewType)) this.listLayers = Basic.removeData(this.listLayers, layer);
+        }
+      } else {
+        if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
+      }
+    }, error => {
+      this.toast.error(error.message);
+    })
+
+  }
+
+  onChangeLayerSearchbox($event:any) {
+    this.layerId = $event.id;
+    this.layerCode = $event.data.code;
+    // this._selectboxField.refresh();
+    // this.getAdmstrProcedSector();
+    this.loadData();
+  }
+
+  //#endregion
+  // getListDepartment() {
+  //   this.service.getListDepartment().subscribe(
+  //     (rs) => {
+  //       let result = rs as ApiReturnModel;
+  //       if (result.code == 0) {
+  //         let newArr = result.data;
+  //         let dataNull = {
+  //           name: "--- Chọn phòng ban ---",
+  //           code: "",
+  //         };
+  //         newArr.unshift(dataNull);
+  //         this.department = newArr;
+
+  //         if (this.departmentID) {
+  //           for (let i = 0; i < this.department.length; i++) {
+  //             if (this.department[i].code === this.departmentID) {
+  //               this._selectboxDepartment.selectedRow(this.department[i]);
+  //             }
+  //           }
+  //         } else {
+  //           this._selectboxDepartment.selectedRow(this.department[0]);
+  //         }
+  //       } else {
+  //         if (!this.authService.checkInvalidResponse(result))
+  //           this.toast.error(result.message);
+  //       }
+  //     },
+  //     (error) => {
+  //       this.toast.error(error.message);
+  //     }
+  //   );
+  // }
   onChangeAdmsProcedSector(e) {
     this.admsProcedSectorCode = e.target.value;
     this.loadData();
@@ -151,46 +194,40 @@ export class DigitizedRecordsComponent implements OnInit {
     this.departmentID = e.target.value;
     this.loadData();
   }
-  onChangeDepartmentSearchbox(e) {
-    this.departmentID = e.data.code;
-    this.departmentCode = e.data.code;
-    this._selectboxField.refresh();
-    this.getAdmstrProcedSector();
-    this.loadData();
-  }
 
-  getAdmstrProcedSector() {
-    this.service.getAdmstrProcedSectorByDeparmentCode(this.departmentCode).subscribe(
-      (rs) => {
-        let result = rs as ApiReturnModel;
-        if (result.code == 0) {
-          let newArr = result.data;
-          let dataNull = {
-            name: "--- Lĩnh vực ---",
-            code: "",
-          };
-          newArr.unshift(dataNull);
-          this.admstrProcedSector = newArr;
+
+  // getAdmstrProcedSector() {
+  //   this.service.getAdmstrProcedSectorByDeparmentCode(this.departmentCode).subscribe(
+  //     (rs) => {
+  //       let result = rs as ApiReturnModel;
+  //       if (result.code == 0) {
+  //         let newArr = result.data;
+  //         let dataNull = {
+  //           name: "--- Lĩnh vực ---",
+  //           code: "",
+  //         };
+  //         newArr.unshift(dataNull);
+  //         this.admstrProcedSector = newArr;
           
-          if (this.admsProcedSectorCode) {
-            for (let i = 0; i < this.admstrProcedSector.length; i++) {
-              if (this.admstrProcedSector[i].code === this.admsProcedSectorCode) {
-                this._selectboxField.selectedRow(this.admstrProcedSector[i]);
-              }
-            }
-          } else {
-            this._selectboxField.selectedRow(this.admstrProcedSector[0]);
-          }
-        } else {
-          if (!this.authService.checkInvalidResponse(result))
-            this.toast.error(result.message);
-        }
-      },
-      (error) => {
-        this.toast.error(error.message);
-      }
-    );
-  }
+  //         if (this.admsProcedSectorCode) {
+  //           for (let i = 0; i < this.admstrProcedSector.length; i++) {
+  //             if (this.admstrProcedSector[i].code === this.admsProcedSectorCode) {
+  //               this._selectboxField.selectedRow(this.admstrProcedSector[i]);
+  //             }
+  //           }
+  //         } else {
+  //           this._selectboxField.selectedRow(this.admstrProcedSector[0]);
+  //         }
+  //       } else {
+  //         if (!this.authService.checkInvalidResponse(result))
+  //           this.toast.error(result.message);
+  //       }
+  //     },
+  //     (error) => {
+  //       this.toast.error(error.message);
+  //     }
+  //   );
+  // }
 
   loadData() {
     this.service
