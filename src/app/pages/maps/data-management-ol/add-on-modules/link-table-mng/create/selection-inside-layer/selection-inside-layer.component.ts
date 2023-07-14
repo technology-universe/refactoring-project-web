@@ -295,6 +295,7 @@ export class SelectionInsideLayerComponent implements AfterViewInit {
     const dataId = data.id;
     const source = layer.vectorImageLayer.getSource();
     if (!dataId || !source) return;
+    
     const features = source.getFeatures();
     if (!features?.length) return;
 
