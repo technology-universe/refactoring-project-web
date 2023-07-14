@@ -15,7 +15,7 @@
         <div class="card-body">
             <div class="row justify-content-between groupheader">
                 <div class="row col-lg-6 col-md-6 col-sm-12 lbdep">
-                    <label for="deparmant" class="col-form-p col-lg-3 col-md-3 col-sm-4 pl-4 font-weight-bold mb-2 ">{{'deparmant'|
+                    <label for="deparmant" class="col-form-p col-lg-3 col-md-3 col-sm-4 pl-4 font-weight-bold mb-2 ">{{'Lĩnh vực'|
                         translate}}
                         :</label>
                     <!-- <select class="col-lg-4 col-md-4 col-sm-8 boxwidth mb-2" (change)="onChangeDepartment($event)"
@@ -26,27 +26,11 @@
                     </select> -->
                     <div class="col-lg-9 col-md-9 col-sm-8 boxwidth mb-2">
                     <!-- [title]="('deparmant'| translate)" -->
-                      <selectbox-w-search #departmentSelectboxId
-                          [data]="department"
-                          [searchId]="'deparmant'"
-                          (onSelect)="onChangeDepartmentSearchbox($event)"
-                      ></selectbox-w-search>
-                    </div>
-                    
-                    <label for="admsProcedSector" class="col-form-p col-lg-3 col-md-3 col-sm-4 pl-4 font-weight-bold mb-2 ">{{'digitized-records-adms-proced-sector'|
-                        translate}}
-                        :</label>
-                    <!-- <select class="col-lg-4 col-md-4 col-sm-8 boxwidth mb-2" (change)="onChangeAdmsProcedSector($event)"
-                        [(ngModel)]="admsProcedSectorCode">
-                        <option *ngFor="let adm of admstrProcedSector" value="{{adm.code}}">{{adm.name}}</option>
-                    </select> -->
-                    <div class="col-lg-9 col-md-9 col-sm-8 boxwidth mb-2">
-                    <!-- [title]="('digitized-records-adms-proced-sector'| translate)" -->
-                      <selectbox-w-search #fieldSelectboxId
-                          [data]="admstrProcedSector"
-                          [searchId]="'digitized-records-adms-proced-sector'"
-                          (onSelect)="onChangeAdmsProcedSectorSearchbox($event)"
-                          [title]="'digitized-records-selectbox_field'"
+                      <selectbox-w-search #layerSelectboxId
+                            [title]="'Tất cả lĩnh vực'"
+                            [data]="listLayers"
+                            [searchId]="'layer'"
+                            (onSelect)="onChangeLayerSearchbox($event)"
                       ></selectbox-w-search>
                     </div>
                 </div>

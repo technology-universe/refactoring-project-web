@@ -135,7 +135,7 @@ export class CreateComponent implements OnInit {
 
   submit(){
     let requirementData = AutoFormProcess.checkDataRequirement(this._returnData);
-    console.log(requirementData);
+
     if (requirementData.isValid) { 
       let data = AutoFormProcess.ProcessingDataToObject(this._returnData);
      

@@ -105,7 +105,6 @@ export class DetailComponent implements OnInit {
     if(Array.isArray(obj)){
       if(obj.length > 0){
         let returnVal = '';
-        console.log(header);
         for (let data of obj) {
           if (returnVal == "") returnVal = returnVal.concat(data.name);
           else returnVal = returnVal.concat("<br>" + data.name);

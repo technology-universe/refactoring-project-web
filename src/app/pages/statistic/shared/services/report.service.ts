@@ -193,9 +193,9 @@ export class ReportService {
             .replace('{sortBy}', sortBy)
             .replace('{sortOrder}', sortOrder)
             .replace('{searchKey}', searchKey)
-        url = url.replace(/&+/g, '&');
         url = url.concat('&statistic=true')
-        console.log(url);
+        url = url.replace(/&+/g, '&');
+
         return this.http.get<any>(url)
     }
 
