@@ -1,4 +1,4 @@
-export const PopupConfig = { 
+export const PopupConfig = {
     notShowingFields: ["objectid", "objectId", "id", "shape", "statusUpdAt", "districtcode", "wardcode"],
     notShowingEditorFields: ["objectid", "id", "shape", "statusupdat", "district", "districtcode", "ward", "wardcode", "updatedat", "createdat"],
     notShowingEditorFieldsPolygon: ["objectid", "id", "shape", "statusupdat", "updatedat", "createdat"],
@@ -13,6 +13,7 @@ export const PopupConfig = {
     notShowingExtendedFieldsPromotionReport: ["id", "promotioncode", "statusupdat", "updatedat", "createdat"],
     notShowingExtendedSailorManage: ["id", "statusupdat", "updatedat", "createdat", "status", "numofentparticipate", "objectid"],
     notShowingExtendedIndustrialCluster: ["id", "statusupdat", "updatedat", "createdat", "code", "objectid", "shape"],
+    notShowingDigitizedRecordFields: ["objectid", "id", "shape", "statusUpdAt", "districtcode", "wardcode", "parentcode", "idbaseent", "updatedat", "createdat", "fileurl", "filesize", "filetype", "filename"],
     basicInforFields: ["name", "abbrname", "code", "address", "businessname", "businesscode", "businessaddress", "email", "phonenumber", "contact", "establishyear", "ward", "district", "area", "updatedat", "createdat", "note", "economicsectors"],
     position: ["top-right", "top-left"],
     inputType: ["Combobox(SingleChoice)", "Combobox(MultiChoice)", "InputText", "TextView"],
