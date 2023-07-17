@@ -84,6 +84,28 @@ export class ServiceDigitizedRecordsService {
     return this.http.get(url);
   }
 
+  getDataV2(
+    page,
+    sortBy: string = "id",
+    sortOrder: string = "asc",
+    searchKey: string = "",
+    objClassCode: string,
+    businessCode: string,
+  ) {
+    let url = this.pbApiUrl
+      .concat(ContantDepartment.GET_LIST_DOC_ENT_OLD_V2)
+      .replace("{page}", page)
+      .replace("{sortBy}", sortBy)
+      .replace("{sort}", sortOrder)
+      .replace("{searchKey}", searchKey)
+      .replace("{businessCode}", businessCode);
+    
+    if (objClassCode === "") url = url.replace("&objClassCode={objClassCode}", "")
+    else url = url.replace("{objClassCode}", encodeURIComponent(objClassCode))
+    
+    return this.http.get(url);
+  }
+
   getFile(
     page,
     sortBy: string = "id",

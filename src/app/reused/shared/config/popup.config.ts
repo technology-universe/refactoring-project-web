@@ -1,5 +1,5 @@
 export const PopupConfig = { 
-    notShowingFields: ["objectId", "id", "shape", "statusUpdAt", "districtcode", "wardcode"],
+    notShowingFields: ["objectid", "objectId", "id", "shape", "statusUpdAt", "districtcode", "wardcode"],
     notShowingEditorFields: ["objectid", "id", "shape", "statusupdat", "district", "districtcode", "ward", "wardcode", "updatedat", "createdat"],
     notShowingEditorFieldsPolygon: ["objectid", "id", "shape", "statusupdat", "updatedat", "createdat"],
     notShowingExtendedFields: ["id", "code", "name", "statusupdat", "updatedat", "createdat" , "censorshipstatus"],
