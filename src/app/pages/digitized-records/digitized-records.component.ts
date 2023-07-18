@@ -42,8 +42,6 @@ export class DigitizedRecordsComponent implements OnInit {
   @ViewChild(EditDigitizedRecordsComponent)
   modalEdit: EditDigitizedRecordsComponent;
   @ViewChild(ConfirmModalComponent) confirmModal: ConfirmModalComponent;
-  // @ViewChild('departmentSelectboxId') _selectboxDepartment: SelectboxWSearchComponent;
-  // @ViewChild('fieldSelectboxId') _selectboxField: SelectboxWSearchComponent;
 
   //#endregion
 
@@ -63,7 +61,7 @@ export class DigitizedRecordsComponent implements OnInit {
 
   //#region Variable
 
-  private _notShowingFields: string[] = PopupConfig.notShowingFields;
+  private _notShowingFields: string[] = PopupConfig.notShowingDigitizedRecordFields;
 
   scrollbarConfig: PerfectScrollbarConfigInterface = {
     suppressScrollX: false,
