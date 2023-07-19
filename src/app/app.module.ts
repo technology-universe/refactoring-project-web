@@ -3,7 +3,7 @@ import { LOCALE_ID, NgModule } from '@angular/core';
 import { AppRoutingModule } from './app-routing.module';
 import { BrowserAnimationsModule } from '@angular/platform-browser/animations';
 import { ToastrModule } from 'ngx-toastr';
-import { IConfig, NgxMaskModule } from 'ngx-mask'
+import { IConfig, NgxMaskModule } from 'ngx-mask';
 
 import { AppComponent } from './app.component';
 import { FormsModule } from '@angular/forms';
@@ -18,6 +18,8 @@ import { MenuStateService } from './core/services/state/menu-state.service';
 import { GlobalVariables } from './core/constant/global-variables';
 import '@angular/common/locales/global/vi';
 import { DatePipe, DecimalPipe } from '@angular/common';
+import { LoaderInterceptorProvider } from './core/interceptor/loader.interceptor';
+import { SharedModule } from './shared/shared.module';
 
 const maskConfig: Partial<IConfig> = {
   allowNegativeNumbers: true,
@@ -45,6 +47,7 @@ const maskConfig: Partial<IConfig> = {
       preventDuplicates: true,
     }),
     NgxMaskModule.forRoot(maskConfig),
+    SharedModule,
   ],
   providers: [
     AuthService,
@@ -52,6 +55,7 @@ const maskConfig: Partial<IConfig> = {
     GlobalVariables,
     HeaderInterceptorProvider,
     ErrorInterceptorProvider,
+    LoaderInterceptorProvider,
     { provide: LOCALE_ID, useValue: 'vi' },
     { provide: DecimalPipe },
     { provide: DatePipe },

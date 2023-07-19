@@ -12,6 +12,8 @@ import { AutofocusDirective } from './directives/autofocus.directive';
 import { NotificationCenterComponent } from './notification-center/notification-center.component';
 import { PickListModule } from 'primeng/picklist';
 import { ReplacePipe } from '@app/core/pipes/replace.pipe';
+import { LoaderComponent } from './loader/loader.component';
+import { NgxSpinnerModule } from 'ngx-spinner';
 
 const DEFAULT_PERFECT_SCROLLBAR_CONFIG: PerfectScrollbarConfigInterface = {
   suppressScrollX: true,
@@ -22,7 +24,7 @@ export function HttpLoaderFactory(http: HttpClient) {
 }
 
 @NgModule({
-  declarations: [AutofocusDirective, NotificationCenterComponent, ReplacePipe],
+  declarations: [AutofocusDirective, NotificationCenterComponent, ReplacePipe, LoaderComponent],
   imports: [
     CommonModule,
     TranslateModule.forChild(),
@@ -31,6 +33,7 @@ export function HttpLoaderFactory(http: HttpClient) {
     ReactiveFormsModule,
     PerfectScrollbarModule,
     PickListModule,
+    NgxSpinnerModule,
   ],
   exports: [
     CommonModule,
@@ -42,7 +45,8 @@ export function HttpLoaderFactory(http: HttpClient) {
     AutofocusDirective,
     NotificationCenterComponent,
     PickListModule,
-    ReplacePipe
+    ReplacePipe,
+    LoaderComponent,
   ],
   providers: [
     {
