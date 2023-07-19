@@ -75,7 +75,7 @@ export class DigitizedRecordsComponent implements OnInit {
   totalDocs: number = 0;
   totalSubDocs: number = 0;
   page: number = 1;
-  pageSize: number = 2;
+  pageSize: number = 10;
   searchKey: string = '';
   departmentID: string = '';
   departmentCode: string = '';
