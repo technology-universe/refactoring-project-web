@@ -27,7 +27,7 @@
             <!-- [title]="('deparmant'| translate)" -->
             <selectbox-w-search
               #layerSelectboxId
-              [title]="'Tất cả lĩnh vực'"
+              [title]="objClass?.name"
               [data]="listLayers"
               [searchId]="'layer'"
               (onSelect)="handleChangeLayerSearchbox($event)"
@@ -42,7 +42,7 @@
             <!-- [title]="('deparmant'| translate)" -->
             <selectbox-w-search
               #baseEntSelectboxId
-              [title]="baseEnt?.name ? baseEnt?.name : 'Tất cả doanh nghiệp'"
+              [title]="baseEnt?.name"
               [data]="listBaseEnt"
               [searchId]="'BaseEnt'"
               (onSelect)="handleChangeBaseEntSearchbox($event)"
@@ -69,13 +69,13 @@
           >
             <em class="mdi mdi-plus"></em> {{ 'global_create' | translate }}
           </button>
-          <button
+          <!-- <button
             class="btn btn-success ml-2 pt-2"
             (click)="handleSelectAllCompany()"
           >
             <em class="mdi mdi-eye"></em>
             {{ 'digitized-records-view-all_file' | translate }}
-          </button>
+          </button> -->
         </div>
       </div>
 
@@ -90,12 +90,19 @@
 
         <div class="col-12">
           <div class="table-responsive">
-            <perfect-scrollbar [config]="scrollbarConfig" *ngIf="totalDocs > 0">
+            <perfect-scrollbar
+              [config]="scrollbarConfig"
+              style="height: calc(100vh - 25rem)"
+              *ngIf="totalDocs > 0"
+            >
               <table class="table table-hover">
                 <thead class="table-light header-table-fix">
                   <tr class="text-center">
                     <th class="index-col" scope="col">
                       {{ 'global_order_num-min' | translate }}
+                    </th>
+                    <th class="action-col">
+                      {{ 'global_action' | translate }}
                     </th>
                     <th scope="col" *ngFor="let objField of listObjField">
                       {{ objField.name }}
@@ -108,6 +115,29 @@
                     class="text-center"
                   >
                     <th>{{ i + 1 }}</th>
+                    <td>
+                      <button
+                        class="btn btn-action"
+                        title="{{ 'global_detail' | translate }}"
+                        (click)="handleGoToDetailPage(item)"
+                      >
+                        <span class="mdi mdi-eye text-success"></span>
+                      </button>
+                      <button
+                        class="btn btn-action"
+                        title="{{ 'global_edit' | translate }}"
+                        (click)="handleGoToEditPage(item)"
+                      >
+                        <span class="mdi mdi-pencil text-primary"></span>
+                      </button>
+                      <button
+                        class="btn btn-action"
+                        title="{{ 'global_delete' | translate }}"
+                        (click)="handleOpenDeleteModal(item)"
+                      >
+                        <span class="mdi mdi-delete text-danger"></span>
+                      </button>
+                    </td>
                     <td
                       class="text-break"
                       scope="col"

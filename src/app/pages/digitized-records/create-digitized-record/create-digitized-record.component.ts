@@ -8,233 +8,193 @@ import { ToastrService } from 'ngx-toastr';
 import { ModalChangeUrlComponent } from '../reused/modal-change-url/modal-change-url.component';
 import { DataOld, department } from '../share/modal/model';
 import { ServiceDigitizedRecordsService } from '../share/service/service-digitized-records.service';
+import { LayerListService } from '@app/core/services/layerlist/layerlist.service';
+import { ObjectFieldModel } from '@app/shared/models/main.model';
+import { PopupConfig } from '@app/reused/shared/config/popup.config';
+import { AutoFormProcess } from '@app/core/lib/auto-form-process';
+import { PerfectScrollbarConfigInterface } from 'ngx-perfect-scrollbar';
+import { BasicService } from '@app/core/services/basic/basic.service';
+import { FilesUploadModelV2 } from '@app/reused/shared/models/reused.model';
 
 @Component({
   selector: 'app-create-digitized-record',
   templateUrl: './create-digitized-record.component.html',
-  styleUrls: ['./create-digitized-record.component.scss']
+  styleUrls: ['./create-digitized-record.component.scss'],
 })
 export class CreateDigitizedRecordComponent implements OnInit {
-  departmentList: department[] = [];
-  fileUpload: any;
-  id: string;
-  totalDocs: number = 5;
-  page: number = 1;
-  pageSize: number = 8;
-  textNumber: string;
-  issuedDate: Date;
-  expiredDate: Date;
-  issuedAgency: string;
-  idDoc: string
-  businessCode: string;
-  businessName: string;
-  fileAttach: string;
-  deparmantId: string;
-  admstrProcedSector: any[] = [];
-  admstrProcedSectorCode: string;
-  years: any[] = [];
+  //#region Input, Output
 
-  isShowChemical: boolean = false;
-  isShowEnegy: boolean = false;
-  error: boolean = false;
-  chemicalName: string;
-  cas: string;
-  chemicalFormula: string;
-  chemicalProperties: string;
-  supplier: string;
-  area: number;
-  totalLabors: string;
-  yearJointKeyEnt: number;
-  typeEnergy: string;
-  auditingAuthority: string;
-  name: string;
-  type: string;
-  fileUrl: string;
-  departmentCode: string;
-
-  searchKey: string = "";
-
-  selectboxTitle: string = "search-widget-selectbox_title-department";
-
-  modalTitle: string = 'digitized-records_upload_file';
-  title: string = "digitized-records_upload_file";
-  subTitle: string = "digitized-records_choice_upload_file";
-
-
-  @ViewChild(ModalChangeUrlComponent) modal: ModalChangeUrlComponent;
-  @ViewChild('departmentSelectboxId') _selectboxDepartment: SelectboxWSearchComponent;
+  @ViewChild(ModalChangeUrlComponent) changeUrlModal: ModalChangeUrlComponent;
+  @ViewChild('departmentSelectboxId')
+  _selectboxDepartment: SelectboxWSearchComponent;
   @ViewChild('fieldSelectboxId') _selectboxField: SelectboxWSearchComponent;
 
+  //#endregion
+
+  //#region Constant
+
+  //#endregion
+
+  //#region Variable
+
+  private _notShowingEditorFields: string[] =
+    PopupConfig.notShowingEditorDigitizedRecordFields;
+
+  scrollbarConfig: PerfectScrollbarConfigInterface = { suppressScrollX: false };
+  showingData: any;
+  _returnData: object = {};
+  isCreatePage: boolean = true;
+  listObjField: ObjectFieldModel[] = [];
+  fileAttach: string;
+  file: FilesUploadModelV2;
+  fileUrl: string;
+
+  searchKey: string = '';
+
+  selectboxTitle: string = 'search-widget-selectbox_title-department';
+
+  modalTitle: string = 'digitized-records_upload_file';
+  title: string = 'digitized-records_upload_file';
+  subTitle: string = 'digitized-records_choice_upload_file';
+
+  //#endregion
+
+  //#region Constructor
+
   constructor(
-    public authService: AuthService,
-    public toast: ToastrService,
-    private service: ServiceDigitizedRecordsService,
-    public translate: TranslateService,
-    public routerService: Router,
-    public activatedRoute: ActivatedRoute,
-  ) {
-    this.activatedRoute.queryParams.subscribe(data => {
-      this.departmentCode = data.departmentCode ? data.departmentCode : "";
-      this.admstrProcedSectorCode = data.admstrProcedSectorCode ? data.admstrProcedSectorCode : "";
-      this.businessCode = data.businessCode ? data.businessCode : "";
-    })
-  }
+    private _authService: AuthService,
+    private _toastService: ToastrService,
+    private _serviceDigitizedRecordsService: ServiceDigitizedRecordsService,
+    private _translateService: TranslateService,
+    private _layerListService: LayerListService,
+    private _basicService: BasicService
+  ) {}
+
+  //#endregion
+
+  //#region Lifecycle Hook
 
   ngOnInit() {
-    this.years = this.getyear();
-    this.getListDepartment();
-    this.getAdmstrProcedSector();
+    this._loadListObjField();
   }
-  getyear() {
-    let startYear = 2000;
-    var currentYear = new Date().getFullYear();
-    var years = []
-    for (var i = startYear; i <= currentYear; i++) {
-      years.push(i);
-    }
-    years.sort(function (a, b) { return b - a });
-    return years;
-  }
-  getListDepartment() {
-    this.service.getListDepartment().subscribe(rs => {
-      let result = rs as ApiReturnModel;
-      if (result.code == 0) {
-        let newArr = result.data;
-        let dataNull = {
-          name: "--- Chọn phòng ban ---",
-          code: ""
-        }
-        newArr.unshift(dataNull);
-        this.departmentList = newArr;
-        
-        if (this.departmentCode !== "") {
-          let departmentItem = this.departmentList.find((e) => e.code === this.departmentCode);
-          this._selectboxDepartment.selectedRow(departmentItem);
-        }
 
-      } else {
-        if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
+  //#endregion
+
+  //#region Event
+
+  handleBack() {
+    this.back();
+  }
+
+  handleSubmit() {
+    let requirementData = AutoFormProcess.checkDataRequirement(
+      this._returnData
+    );
+    if (requirementData.isValid) {
+      let data = this.getFormData();
+      this._create(data);
+    } else {
+      let fields = requirementData.invalidFields.join(', ');
+      this._toastService.error(
+        this._translateService
+          .instant('popup-editor-error_required')
+          .replace('{fields}', fields)
+      );
+    }
+  }
+
+  handleOpenModal() {
+    this.changeUrlModal.open(this.modalTitle, this.title, this.subTitle);
+  }
+
+  handleFormChange($event) {
+    this._returnData = $event;
+  }
+
+  handleUploadFile(e) {
+    const file = e;
+    if (!file) return;
+
+    this.file = file;
+    this.fileUrl = file.downloadFileURI;
+  }
+
+  //#endregion
+
+  //#region Data
+
+  private _loadListObjField() {
+    this._layerListService.getLayerFields('PBOldDocFile', '').subscribe(
+      (rs) => {
+        let result = rs as ApiReturnModel;
+        if (result.code == 0) {
+          this.listObjField = result.data;
+          this.listObjField = this.listObjField.filter(
+            (objField) =>
+              !this._notShowingEditorFields?.includes(
+                objField?.code?.toLowerCase()
+              )
+          );
+          this.filterNotInputFields();
+        } else {
+          if (!this._authService.checkInvalidResponse(result))
+            this._toastService.error(result.message);
+        }
+      },
+      (error) => {
+        this._toastService.error(error.message);
       }
-    }, error => {
-      this.toast.error(error.message);
-    })
+    );
   }
 
-  getAdmstrProcedSector() {
-    this.service.getAdmstrProcedSectorByDeparmentCode(this.departmentCode).subscribe(rs => {
-      let result = rs as ApiReturnModel;
-      if (result.code == 0) {
-        let newArr = result.data;
-        let dataNull = {
-          name: "--- Lĩnh vực ---",
-          code: ""
+  private _create(data) {
+    this._serviceDigitizedRecordsService.createOldFile(data).subscribe(
+      (rs) => {
+        const result = rs as ApiReturnModel;
+        if (result.code === 0) {
+          this._toastService.success(
+            this._translateService.instant('global_create_success')
+          );
+          this.back();
+        } else {
+          if (!this._authService.checkInvalidResponse(result))
+            this._toastService.error(result.message);
         }
-        newArr.unshift(dataNull);
-        this.admstrProcedSector = newArr;
-        
-        if (this.admstrProcedSectorCode !== "") {
-          let admstrProcedSectorItem = this.admstrProcedSector.find((e) => e.code === this.admstrProcedSectorCode);
-          this._selectboxField.selectedRow(admstrProcedSectorItem);
-        }
-
-      } else {
-        if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
+      },
+      (error) => {
+        this._toastService.error(error.message);
       }
-    }, error => {
-      this.toast.error(error.message);
-    })
+    );
   }
 
-  onChangeAdmstrProcedSector(e) {
-    this.isShowChemical = false;
-    this.isShowEnegy = false;
-    this.admstrProcedSectorCode = e.data.code;
-    if (this.admstrProcedSectorCode == 'HOACH') {
-      this.isShowChemical = true;
-    }
-    if (this.admstrProcedSectorCode == 'CTNLG') {
-      this.isShowEnegy = true;
-    }
-  }
+  //#endregion
+
+  //#region Method
+
   back() {
-    window.history.back();
-
-  }
-  onChangeDepartment(e) {
-    this.deparmantId = e.data.code;
-    this.departmentCode = e.data.code;
-    this._selectboxField.refresh();
-    this.getAdmstrProcedSector();
-  }
-  onChangeYear($event) {
-    this.yearJointKeyEnt = $event.target.value;
-  }
-  cancel() {
-    window.history.back();
-
-
+    this._basicService.backToPreviousPage(`digitized-records`);
   }
 
-  submit() {
-    let pattern = /\.|\,/;
-    if (pattern.test(this.totalLabors)) {
-      this.error = true;
-      return
-    }
+  filterNotInputFields() {
+    this._returnData = AutoFormProcess.FormatToShowing(
+      this.showingData,
+      this.isCreatePage,
+      this.listObjField,
+      this._notShowingEditorFields,
+      true
+    );
+  }
 
-    let data = {
-      code: this.idDoc,
-      name: this.name,
-      businessName: this.businessName,
-      businessCode: this.businessCode,
-      fileURL: this.fileUrl,
-      department: { code: this.deparmantId },
-      docType: this.type,
-      fileName: this.fileAttach,
-      textNumber: this.textNumber,
-      issuedDate: this.issuedDate,
-      expiredDate: this.expiredDate,
-      issuedAgency: this.issuedAgency,
+  getFormData() {
+    const data = AutoFormProcess.ProcessingDataToObject(this._returnData);
 
-      chemicalName: this.chemicalName,
-      CAS: this.cas,
-      chemicalFormula: this.chemicalFormula,
-      chemicalProperties: this.chemicalProperties,
-      supplier: (this.supplier) ? this.supplier : null,
-      area: (this.area) ? this.area.toString() : null,
-      totalLabors: (this.totalLabors) ? this.totalLabors.toString() : null,
-      yearJointKeyEnt: this.yearJointKeyEnt,
-      typeEnergy: this.typeEnergy,
-      auditingAuthority: this.auditingAuthority,
-      admstrProcedSector: { code: this.admstrProcedSectorCode }
-    }
-    this.createDigitized(data);
+    data['Business'] = this._returnData['Business']?.object;
+    data['FileName'] = this.fileAttach;
+    data['FileURL'] = this.fileUrl;
+    data['FileSize'] = this.file?.fileSize?.toString() ?? null;
 
+    return data;
   }
- 
-  createDigitized(data) {
-    this.service.createOldFile(data).subscribe(rs => {
-      let result = rs as ApiReturnModel;
-      if (result.code == 0) {
-        this.toast.success(result.message);
-        window.history.back();
-      } else {
-        if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
-      }
-    }, error => {
-      this.toast.error(error.message);
-    })
-  }
-  updateURL(e) {
-    this.fileUrl = e;
-  }
-  openModal() {
-    this.modal.open(this.modalTitle, this.title, this.subTitle)
-  }
-  disabled() {
-    if (this.idDoc && this.name && this.deparmantId && this.admstrProcedSectorCode) {
-      return false
-    }
-    return true
-  }
+
+  //#endregion
 }

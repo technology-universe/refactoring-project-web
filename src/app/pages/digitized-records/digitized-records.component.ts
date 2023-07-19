@@ -61,7 +61,8 @@ export class DigitizedRecordsComponent implements OnInit {
 
   //#region Variable
 
-  private _notShowingFields: string[] = PopupConfig.notShowingDigitizedRecordFields;
+  private _notShowingFields: string[] =
+    PopupConfig.notShowingDigitizedRecordFields;
 
   scrollbarConfig: PerfectScrollbarConfigInterface = {
     suppressScrollX: false,
@@ -148,12 +149,16 @@ export class DigitizedRecordsComponent implements OnInit {
       this.sort = data.sortOrder ? data.sortOrder : 'asc';
       this.sortBy = data.sortBy ? data.sortBy : 'id';
 
-      this.objClass = new ObjClassModel();
-      this.objClass.code = data?.objClassCode ?? '';
-      this.objClass.subCode = data?.objSubClassCode ?? '';
+      this.objClass = this.listLayers.find(
+        (layer) =>
+          (layer.code === data?.objClassCode &&
+            layer.subCode === data?.objSubClassCode) ||
+          layer.code === data?.objClassCode
+      );
 
-      this.baseEnt = new BaseEntModel();
-      this.baseEnt.code = data?.businessCode ?? '';
+      this.baseEnt = this.listBaseEnt.find(
+        (baseEnt) => baseEnt.code === data?.businessCode
+      );
 
       this.changeUrl();
     });
@@ -203,6 +208,10 @@ export class DigitizedRecordsComponent implements OnInit {
     this.modal.open(row);
   }
 
+  handleGoToDetailPage(row) {
+    this._routerService.navigate(['/digitized-records/detail', row.id]);
+  }
+
   handleGoToEditPage(row) {
     this._routerService.navigate(['/digitized-records/edit', row.id]);
   }
@@ -212,31 +221,12 @@ export class DigitizedRecordsComponent implements OnInit {
   }
 
   handleSubmitDelete(id) {
-    this._serviceDigitizedRecordsService.delete(id).subscribe(
-      (rs) => {
-        let result = rs as ApiReturnModel;
-        if (result.code == 0) {
-          this._toastService.success(result.message);
-          this.confirmModal.close();
-          this._loadData();
-        } else {
-          if (!this._authService.checkInvalidResponse(result))
-            this._toastService.error(result.message);
-        }
-      },
-      (error) => {
-        this._toastService.error(error.message);
-      }
-    );
+    if (!id) return;
+    this._delete(id);
   }
 
   handleGoToCreatePage() {
-    this._routerService.navigate(['/digitized-records/create'], {
-      queryParams: {
-        departmentCode: this.departmentCode,
-        admstrProcedSectorCode: this.admsProcedSectorCode,
-      },
-    });
+    this._routerService.navigate(['/digitized-records/create']);
   }
 
   handleSelectAllCompany() {
@@ -379,6 +369,25 @@ export class DigitizedRecordsComponent implements OnInit {
           this._toastService.error(error.message);
         }
       );
+  }
+
+  private _delete(id) {
+    this._serviceDigitizedRecordsService.delete(id).subscribe(
+      (rs) => {
+        let result = rs as ApiReturnModel;
+        if (result.code == 0) {
+          this._toastService.success(result.message);
+          this.confirmModal.close();
+          this._loadData();
+        } else {
+          if (!this._authService.checkInvalidResponse(result))
+            this._toastService.error(result.message);
+        }
+      },
+      (error) => {
+        this._toastService.error(error.message);
+      }
+    );
   }
 
   //#endregion

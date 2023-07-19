@@ -16,6 +16,7 @@ export class ModalChangeUrlComponent implements OnInit {
 
   @ViewChild('modalLicense') modalLicense: any;
   @Output() submit= new EventEmitter<string>()
+  @Output() onUploadFile = new EventEmitter<object>()
   @Input() size: string;
   fileUpload: any;
   actionType: string;
@@ -85,6 +86,7 @@ export class ModalChangeUrlComponent implements OnInit {
       if (result.code == 0) {
         this.file = result.data[0];
         this.submit.emit(this.file.downloadFileURI);
+        this.onUploadFile.emit(this.file);
         this.modalReference.close();
 
       } else {

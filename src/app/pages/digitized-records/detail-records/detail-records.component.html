@@ -1,100 +1,80 @@
 <div class="content-wrapper">
-    <div class="page-header">
-        <h3 class="page-title text-uppercase">
-            <button class="btn btn-exit" title="{{'global_back' | translate}}" (click)="back()"><em
-                    class="mdi mdi-keyboard-backspace"></em> </button> {{'sidebar-menu-digitized-records' |
-            translate}}
-        </h3>
-        <nav class="breadcrumb-nav" aria-p="breadcrumb">
-            <ol class="breadcrumb">
-                <li class="breadcrumb-item"><a href="javascript:;"
-                        class="cursor-disabled">{{'sidebar-menu-digitized-records' | translate}}</a></li>
-                <li class="breadcrumb-item active">{{'sidebar-menu-digitized-records-file' |
-                    translate}}
-                </li>
-            </ol>
-        </nav>
-    </div>
-    <div class="card full-height">
-        <div class="card-body">
-            <div class="row">
-                <div class=" p-0 mr-2 ml-auto col-lg-3 lbdep">
-                    <div class="search">
-                        <div class="iconsearch">
-                            <div class=""><em class="mdi mdi-magnify"></em></div>
-                        </div>
-                        <input class="searchInput" type="text" name="search" [(ngModel)]="searchInput"
-                            autocomplete="off" placeholder="Tìm kiếm..." (ngModelChange)="search($event)">
-                    </div>
+  <div class="page-header">
+    <h3 class="page-title text-uppercase">
+      <button
+        class="btn btn-exit"
+        title="{{ 'global_back' | translate }}"
+        (click)="handleBack()"
+      >
+        <em class="mdi mdi-keyboard-backspace"></em>
+      </button>
+      {{ 'sidebar-menu-digitized-records' | translate }}
+    </h3>
+    <nav class="breadcrumb-nav" aria-p="breadcrumb">
+      <ol class="breadcrumb">
+        <li class="breadcrumb-item">
+          <a href="javascript:;" class="cursor-disabled">{{
+            'sidebar-menu-digitized-records' | translate
+          }}</a>
+        </li>
+        <li class="breadcrumb-item active">
+          {{ 'digitized-records-create' | translate }}
+        </li>
+      </ol>
+    </nav>
+  </div>
+  <div class="card">
+    <div class="card-body">
+      <div class="row">
+        <div class="col-md-12 col-12 pl-2 pr-2">
+          <div class="group-infor mt-3">
+            <div class="group-content">
+              <div
+                class="row align-items-center"
+                *ngFor="let objField of listObjField"
+              >
+                <div class="col-lg-2 col-md-3 col-4">
+                  <label class="title">{{ objField.name }}:</label>
                 </div>
-
-                <button class="btn btn-primary ml-2" (click)="create()"><em class="mdi mdi-plus"></em>
-                    {{"global_create" | translate}}</button>
+                <div class="col-lg-10 col-md-9 col-8">
+                  {{
+                    renderDisplayValue(
+                      objField,
+                      showingData[objField.code.toLowerFirstLetter()]
+                    )
+                  }}
+                </div>
+              </div>
+              <div class="row align-items-center" *ngIf="showingData?.fileURL">
+                <div class="col-lg-2 col-md-3 col-4">
+                  <label class="title"
+                    >{{ 'global_attach-file' | translate }}:</label
+                  >
+                  <a
+                    (click)="handleOpenDocViewer(showingData.fileURL)"
+                    class="btn btn-action"
+                    ><em class="mdi mdi-eye text-success"></em
+                  ></a>
+                  <span
+                    *ngIf="showingData.fileURL"
+                    (click)="handleDownloadFile(showingData)"
+                    class="btn btn-action"
+                  >
+                    <em class="mdi mdi-download text-info"></em>
+                  </span>
+                </div>
+                <div class="col-lg-10 col-md-9 col-8">
+                  {{ showingData.fileName }}
+                </div>
+              </div>
             </div>
-            <div class="row mt-4">
-
-                <div class="col-12 text-right">
-                    <span class="badge---badge-success"><strong class="font-8">{{'global_amount' | translate }} : {{totalDocs}}</strong></span>
-                </div>
-        
-                <div class="col-12">
-                    <div class="table-responsive">
-                        <perfect-scrollbar [config]="scrollbarConfig" style="height: calc(100vh - 300px);" *ngIf="totalDocs > 0">
-                            <table class="table table-hover fixed-width">
-                                <thead class="table-light header-table-fix">
-                                    <tr class="text-center">
-                                        <th class="action-col">{{'global_action' | translate}}</th>
-
-                                        <th *ngFor="let col of objectData">{{col}}</th>
-                                    </tr>
-                                </thead>
-                                <tbody>
-                                    <tr *ngFor="let row of listData; let i = index">
-                                        <td class="text-center" style="min-width: 100px!important">
-                                            <button (click)="delete(row)" class="btn btn-action"
-                                                title="{{'global_delete' | translate}}"><span
-                                                    class="mdi mdi-delete text-danger"></span></button>
-                                            <button class="btn btn-action" (click)="edit(row)"
-                                                title="{{'global_edit' | translate}}"><span
-                                                    class="mdi mdi-pencil text-primary"></span></button>
-                                            <button (click)="viewFile(row)" class="btn btn-action"
-                                                title="{{'digitized-records-view-file' | translate}}"><span
-                                                    class="mdi mdi-file-document text-warning"></span></button>
-                                            <button (click)="download(row)" class="btn btn-action"
-                                                title="{{'digitized-records-download-file' | translate}}"><span
-                                                    class="mdi mdi-download text-info"></span></button>
-                                        </td>
-                                        <td *ngFor="let col of objectData" class="text-center"
-                                            style="min-width: 150px;min-height: 30px;">
-                                            <p *ngIf="!row[col]" class="not-found-content mb-1">{{'global_no-infor' |
-                                                translate}}</p>
-                                            <p *ngIf="row[col]">{{row[col]}}</p>
-                                        </td>
-
-
-                                    </tr>
-
-
-                                </tbody>
-                            </table>
-                        </perfect-scrollbar>
-                        <div class="mt-2" *ngIf="totalDocs == 0">
-                            <em class="not-found-content">{{'global_not-found' | translate}}</em>
-                        </div>
-                    </div>
-                </div>
-            </div>
+          </div>
         </div>
-        <div class="card-footer">
-            <div class="mt-2" *ngIf="totalDocs > 0">
-                <ngb-pagination [(page)]="page" (pageChange)="changePage($event)" [pageSize]="pageSize"
-                    [collectionSize]="totalDocs" [boundaryLinks]="true" [maxSize]="5" [rotate]="true" [ellipses]="false"
-                    aria-label="Default pagination" class="pt-3 pagination-rounded d-flex justify-content-end">
-                </ngb-pagination>
-
-            </div>
-        </div>
+      </div>
     </div>
+  </div>
+
+  <view-attach-file-modal
+    [title]="'global_view_attach_file'"
+  ></view-attach-file-modal>
 </div>
-<app-view-record></app-view-record>
-<confirm-modal (onClick)="deleteData($event)" [title]="title" [content]="subTitle" type="delete"></confirm-modal>
