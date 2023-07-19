@@ -86,6 +86,7 @@ export class ServiceDigitizedRecordsService {
 
   getDataV2(
     page,
+    pageSize,
     sortBy: string = "id",
     sortOrder: string = "asc",
     searchKey: string = "",
@@ -95,6 +96,7 @@ export class ServiceDigitizedRecordsService {
     let url = this.pbApiUrl
       .concat(ContantDepartment.GET_LIST_DOC_ENT_OLD_V2)
       .replace("{page}", page)
+      .replace("{pageSize}", pageSize)
       .replace("{sortBy}", sortBy)
       .replace("{sort}", sortOrder)
       .replace("{searchKey}", searchKey)
@@ -102,6 +104,30 @@ export class ServiceDigitizedRecordsService {
     
     if (objClassCode === "") url = url.replace("&objClassCode={objClassCode}", "")
     else url = url.replace("{objClassCode}", encodeURIComponent(objClassCode))
+    
+    return this.http.get(url);
+  }
+
+  getSubDataV2(
+    page,
+    pageSize,
+    sortBy: string = "id",
+    sortOrder: string = "asc",
+    searchKey: string = "",
+    objClassCode: string,
+    businessCode: string,
+  ) {
+    let url = this.pbApiUrl
+      .concat(ContantDepartment.GET_LIST_DOC_SUB_ENT_OLD_V2)
+      .replace("{page}", page)
+      .replace("{pageSize}", pageSize)
+      .replace("{sortBy}", sortBy)
+      .replace("{sort}", sortOrder)
+      .replace("{searchKey}", searchKey)
+      .replace("{parentCode}", businessCode);
+    
+      if (objClassCode === "") url = url.replace("&objClassCode={objClassCode}", "")
+      else url = url.replace("{objClassCode}", encodeURIComponent(objClassCode))
     
     return this.http.get(url);
   }

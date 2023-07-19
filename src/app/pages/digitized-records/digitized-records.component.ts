@@ -68,12 +68,14 @@ export class DigitizedRecordsComponent implements OnInit {
     suppressScrollX: false,
   };
 
+  tabId: string = 'main';
   type: string;
   department: department[] = [];
   admstrProcedSector: any[] = [];
   totalDocs: number = 0;
+  totalSubDocs: number = 0;
   page: number = 1;
-  pageSize: number = 10;
+  pageSize: number = 2;
   searchKey: string = '';
   departmentID: string = '';
   departmentCode: string = '';
@@ -87,6 +89,7 @@ export class DigitizedRecordsComponent implements OnInit {
   subTitle: string = 'global_delete_subtitle';
 
   listData: DataOld[] = [];
+  listSubData: DataOld[] = [];
   dataTableFilter: DataOld[] = [];
   dataTable: DataOld[] = [];
   _permissionViewType: PermissionType = PermissionType.view;
@@ -169,7 +172,7 @@ export class DigitizedRecordsComponent implements OnInit {
   //#region Lifecycle Hook
 
   ngOnInit(): void {
-    this._loadData();
+    this.loadData();
     this._loadLayerList();
     this._loadListObjField();
   }
@@ -181,27 +184,27 @@ export class DigitizedRecordsComponent implements OnInit {
   handleSearch($event) {
     this.page = 1;
     this.searchKey = $event.search_string;
-    this._loadData();
+    this.loadData();
   }
 
   handleChangeLayerSearchbox($event: any) {
+    this.page = 1;
     this.layerId = $event.id;
     this.objClass = $event?.data;
     this.baseEnt = null;
-
-    this._loadData();
+    this.loadData();
     this._loadListBaseEnt();
   }
 
   handleChangeBaseEntSearchbox($event) {
+    this.page = 1;
     this.baseEnt = $event?.data ?? '';
-
-    this._loadData();
+    this.loadData();
   }
 
   handleChangePage(e) {
     this.page = e as number;
-    this._loadData();
+    this.loadData();
   }
 
   handleViewFile(row) {
@@ -229,48 +232,10 @@ export class DigitizedRecordsComponent implements OnInit {
     this._routerService.navigate(['/digitized-records/create']);
   }
 
-  handleSelectAllCompany() {
-    let queryParamsExtends = {
-      page: 1,
-      docPage: this.page,
-      searchKey: '',
-      sortOrder: 'asc',
-      sortBy: 'id',
-      businessCode: '',
-      typeCode: 'file',
-      objClassCode: '',
-      departmentID: this.departmentID,
-      admsProcedSectorCode: this.admsProcedSectorCode,
-      rowDepartmentCode: this.departmentCode ?? '',
-      rowAdmstrProcedSectorCode: this.admsProcedSectorCode ?? '',
-    };
-    this._routerService.navigate(['/digitized-records/detail'], {
-      queryParams: queryParamsExtends,
-    });
-  }
-
-  handleSelectCompany(row) {
-    let queryParamsExtends = {
-      page: 1,
-      docPage: this.page,
-      searchKey: '',
-      sortOrder: 'asc',
-      sortBy: 'id',
-      businessCode: row.businessCode.trim(),
-      typeCode: 'file',
-      objClassCode: row?.objClass?.code ? row.objClass.code : '',
-      departmentID: this.departmentID,
-      admsProcedSectorCode: this.admsProcedSectorCode,
-      rowDepartmentCode: row?.department?.code ? row.department.code : '',
-      rowAdmstrProcedSectorCode: row?.admstrProcedSector?.code
-        ? row.admstrProcedSector.code
-        : '',
-    };
-    if (row?.objClass?.subCode)
-      queryParamsExtends['objClassSubCode'] = row.objClass.subCode;
-    this._routerService.navigate(['/digitized-records/detail'], {
-      queryParams: queryParamsExtends,
-    });
+  handleChangeTab($event) {
+    this.tabId = $event.nextId;
+    this.page = 1;
+    this.loadData();
   }
 
   //#endregion
@@ -344,6 +309,7 @@ export class DigitizedRecordsComponent implements OnInit {
     this._serviceDigitizedRecordsService
       .getDataV2(
         this.page,
+        this.pageSize,
         this.sortBy,
         this.sort,
         this.searchKey,
@@ -360,6 +326,42 @@ export class DigitizedRecordsComponent implements OnInit {
               this.listData = data.content as DataOld[];
             }
             this.totalDocs = data.totalElements;
+          } else {
+            if (!this._authService.checkInvalidResponse(result))
+              this._toastService.error(result.message);
+          }
+        },
+        (error) => {
+          this._toastService.error(error.message);
+        }
+      );
+  }
+
+  private _loadSubData() {
+    const objClassCode =
+      this.objClass?.code === 'IndustrialCluster' && !this.baseEnt?.code
+        ? 'IndustrialClusterEnt'
+        : '';
+    this._serviceDigitizedRecordsService
+      .getSubDataV2(
+        this.page,
+        this.pageSize,
+        this.sortBy,
+        this.sort,
+        this.searchKey,
+        objClassCode,
+        this.baseEnt?.code ?? ''
+      )
+      .subscribe(
+        (rs) => {
+          let result = rs as ApiReturnModel;
+          if (result.code == 0) {
+            let data = result.data as ListPagingModel;
+            this.changeUrl();
+            if (data.content) {
+              this.listSubData = data.content as DataOld[];
+            }
+            this.totalSubDocs = data.totalElements;
           } else {
             if (!this._authService.checkInvalidResponse(result))
               this._toastService.error(result.message);
@@ -393,6 +395,23 @@ export class DigitizedRecordsComponent implements OnInit {
   //#endregion
 
   //#region Method
+
+  loadData() {
+    this.tabId =
+      this.objClass?.code !== 'IndustrialCluster' && this.tabId === 'sub'
+        ? 'main'
+        : this.tabId;
+
+    if (this.tabId === 'main') {
+      this._loadData();
+      return;
+    }
+
+    if (this.tabId === 'sub') {
+      this._loadSubData();
+      return;
+    }
+  }
 
   checkPermission(objClass: ObjClassModel, type: PermissionType) {
     return this._userPermService.checkPermission(objClass, type);

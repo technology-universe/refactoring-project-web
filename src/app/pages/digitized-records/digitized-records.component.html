@@ -21,10 +21,9 @@
           <label
             for="deparmant"
             class="col-form-p col-lg-3 col-md-3 col-sm-4 pl-4 font-weight-bold mb-2"
-            >{{ 'Lĩnh vực' | translate }} :</label
+            >{{ 'economic-sectors' | translate }} :</label
           >
           <div class="col-lg-9 col-md-9 col-sm-8 boxwidth mb-2">
-            <!-- [title]="('deparmant'| translate)" -->
             <selectbox-w-search
               #layerSelectboxId
               [title]="objClass?.name"
@@ -36,10 +35,9 @@
           <label
             for="deparmant"
             class="col-form-p col-lg-3 col-md-3 col-sm-4 pl-4 font-weight-bold mb-2"
-            >{{ 'Doanh nghiệp' | translate }} :</label
+            >{{ 'deparmant' | translate }} :</label
           >
           <div class="col-lg-9 col-md-9 col-sm-8 boxwidth mb-2">
-            <!-- [title]="('deparmant'| translate)" -->
             <selectbox-w-search
               #baseEntSelectboxId
               [title]="baseEnt?.name"
@@ -79,106 +77,219 @@
         </div>
       </div>
 
-      <div class="row">
-        <div class="col-12 text-right">
-          <span class="badge---badge-success"
-            ><strong class="font-8"
-              >{{ 'global_amount' | translate }} : {{ totalDocs }}</strong
-            ></span
-          >
-        </div>
+      <ngb-tabset #tabset="ngbTabset" (tabChange)="handleChangeTab($event)" [activeId]="tabId">
+        <ngb-tab id="main">
+          <ng-template ngbTabTitle> Hồ sơ chính </ng-template>
+          <ng-template ngbTabContent>
+            <div class="row">
+              <div class="col-12 text-right">
+                <span class="badge---badge-success"
+                  ><strong class="font-8"
+                    >{{ 'global_amount' | translate }} : {{ totalDocs }}</strong
+                  ></span
+                >
+              </div>
 
-        <div class="col-12">
-          <div class="table-responsive">
-            <perfect-scrollbar
-              [config]="scrollbarConfig"
-              style="height: calc(100vh - 25rem)"
-              *ngIf="totalDocs > 0"
-            >
-              <table class="table table-hover">
-                <thead class="table-light header-table-fix">
-                  <tr class="text-center">
-                    <th class="index-col" scope="col">
-                      {{ 'global_order_num-min' | translate }}
-                    </th>
-                    <th class="action-col">
-                      {{ 'global_action' | translate }}
-                    </th>
-                    <th scope="col" *ngFor="let objField of listObjField">
-                      {{ objField.name }}
-                    </th>
-                  </tr>
-                </thead>
-                <tbody>
-                  <tr
-                    *ngFor="let item of listData; index as i"
-                    class="text-center"
+              <div class="col-12">
+                <div class="table-responsive">
+                  <perfect-scrollbar
+                    [config]="scrollbarConfig"
+                    style="height: calc(100vh - 25rem)"
+                    *ngIf="totalDocs > 0"
                   >
-                    <th>{{ i + 1 }}</th>
-                    <td>
-                      <button
-                        class="btn btn-action"
-                        title="{{ 'global_detail' | translate }}"
-                        (click)="handleGoToDetailPage(item)"
+                    <table class="table table-hover">
+                      <thead class="table-light header-table-fix">
+                        <tr class="text-center">
+                          <th class="index-col" scope="col">
+                            {{ 'global_order_num-min' | translate }}
+                          </th>
+                          <th class="action-col">
+                            {{ 'global_action' | translate }}
+                          </th>
+                          <th scope="col" *ngFor="let objField of listObjField">
+                            {{ objField.name }}
+                          </th>
+                        </tr>
+                      </thead>
+                      <tbody>
+                        <tr
+                          *ngFor="let item of listData; index as i"
+                          class="text-center"
+                        >
+                          <th>{{ i + 1 }}</th>
+                          <td>
+                            <button
+                              class="btn btn-action"
+                              title="{{ 'global_detail' | translate }}"
+                              (click)="handleGoToDetailPage(item)"
+                            >
+                              <span class="mdi mdi-eye text-success"></span>
+                            </button>
+                            <button
+                              class="btn btn-action"
+                              title="{{ 'global_edit' | translate }}"
+                              (click)="handleGoToEditPage(item)"
+                            >
+                              <span class="mdi mdi-pencil text-primary"></span>
+                            </button>
+                            <button
+                              class="btn btn-action"
+                              title="{{ 'global_delete' | translate }}"
+                              (click)="handleOpenDeleteModal(item)"
+                            >
+                              <span class="mdi mdi-delete text-danger"></span>
+                            </button>
+                          </td>
+                          <td
+                            class="text-break"
+                            scope="col"
+                            *ngFor="let objField of listObjField"
+                          >
+                            {{
+                              renderDisplayValue(
+                                objField,
+                                item[objField.code.toLowerFirstLetter()]
+                              )
+                            }}
+                          </td>
+                        </tr>
+                      </tbody>
+                    </table>
+                  </perfect-scrollbar>
+                  <div class="mt-2" *ngIf="totalDocs == 0">
+                    <em class="not-found-content">{{
+                      'global_not-found' | translate
+                    }}</em>
+                  </div>
+
+                  <div class="card-footer">
+                    <div class="mt-2" *ngIf="totalDocs > 0">
+                      <ngb-pagination
+                        [(page)]="page"
+                        (pageChange)="handleChangePage($event)"
+                        [pageSize]="pageSize"
+                        [collectionSize]="totalDocs"
+                        [boundaryLinks]="true"
+                        [maxSize]="5"
+                        [rotate]="true"
+                        [ellipses]="false"
+                        aria-label="Default pagination"
+                        class="pt-3 pagination-rounded d-flex justify-content-end"
                       >
-                        <span class="mdi mdi-eye text-success"></span>
-                      </button>
-                      <button
-                        class="btn btn-action"
-                        title="{{ 'global_edit' | translate }}"
-                        (click)="handleGoToEditPage(item)"
-                      >
-                        <span class="mdi mdi-pencil text-primary"></span>
-                      </button>
-                      <button
-                        class="btn btn-action"
-                        title="{{ 'global_delete' | translate }}"
-                        (click)="handleOpenDeleteModal(item)"
-                      >
-                        <span class="mdi mdi-delete text-danger"></span>
-                      </button>
-                    </td>
-                    <td
-                      class="text-break"
-                      scope="col"
-                      *ngFor="let objField of listObjField"
-                    >
-                      {{
-                        renderDisplayValue(
-                          objField,
-                          item[objField.code.toLowerFirstLetter()]
-                        )
-                      }}
-                    </td>
-                  </tr>
-                </tbody>
-              </table>
-            </perfect-scrollbar>
-            <div class="mt-2" *ngIf="totalDocs == 0">
-              <em class="not-found-content">{{
-                'global_not-found' | translate
-              }}</em>
+                      </ngb-pagination>
+                    </div>
+                  </div>
+                </div>
+              </div>
             </div>
-          </div>
-        </div>
-      </div>
-    </div>
-    <div class="card-footer">
-      <div class="mt-2" *ngIf="totalDocs > 0">
-        <ngb-pagination
-          [(page)]="page"
-          (pageChange)="handleChangePage($event)"
-          [pageSize]="pageSize"
-          [collectionSize]="totalDocs"
-          [boundaryLinks]="true"
-          [maxSize]="5"
-          [rotate]="true"
-          [ellipses]="false"
-          aria-label="Default pagination"
-          class="pt-3 pagination-rounded d-flex justify-content-end"
-        >
-        </ngb-pagination>
-      </div>
+          </ng-template>
+        </ngb-tab>
+        <ngb-tab id="sub" *ngIf="objClass?.code === 'IndustrialCluster'">
+          <ng-template ngbTabTitle> Hồ sơ phụ </ng-template>
+          <ng-template ngbTabContent>
+            <div class="row">
+              <div class="col-12 text-right">
+                <span class="badge---badge-success"
+                  ><strong class="font-8"
+                    >{{ 'global_amount' | translate }} : {{ totalSubDocs }}</strong
+                  ></span
+                >
+              </div>
+
+              <div class="col-12">
+                <div class="table-responsive">
+                  <perfect-scrollbar
+                    [config]="scrollbarConfig"
+                    style="height: calc(100vh - 25rem)"
+                    *ngIf="totalSubDocs > 0"
+                  >
+                    <table class="table table-hover">
+                      <thead class="table-light header-table-fix">
+                        <tr class="text-center">
+                          <th class="index-col" scope="col">
+                            {{ 'global_order_num-min' | translate }}
+                          </th>
+                          <th class="action-col">
+                            {{ 'global_action' | translate }}
+                          </th>
+                          <th scope="col" *ngFor="let objField of listObjField">
+                            {{ objField.name }}
+                          </th>
+                        </tr>
+                      </thead>
+                      <tbody>
+                        <tr
+                          *ngFor="let item of listSubData; index as i"
+                          class="text-center"
+                        >
+                          <th>{{ i + 1 }}</th>
+                          <td>
+                            <button
+                              class="btn btn-action"
+                              title="{{ 'global_detail' | translate }}"
+                              (click)="handleGoToDetailPage(item)"
+                            >
+                              <span class="mdi mdi-eye text-success"></span>
+                            </button>
+                            <button
+                              class="btn btn-action"
+                              title="{{ 'global_edit' | translate }}"
+                              (click)="handleGoToEditPage(item)"
+                            >
+                              <span class="mdi mdi-pencil text-primary"></span>
+                            </button>
+                            <button
+                              class="btn btn-action"
+                              title="{{ 'global_delete' | translate }}"
+                              (click)="handleOpenDeleteModal(item)"
+                            >
+                              <span class="mdi mdi-delete text-danger"></span>
+                            </button>
+                          </td>
+                          <td
+                            class="text-break"
+                            scope="col"
+                            *ngFor="let objField of listObjField"
+                          >
+                            {{
+                              renderDisplayValue(
+                                objField,
+                                item[objField.code.toLowerFirstLetter()]
+                              )
+                            }}
+                          </td>
+                        </tr>
+                      </tbody>
+                    </table>
+                  </perfect-scrollbar>
+                  <div class="mt-2" *ngIf="totalSubDocs == 0">
+                    <em class="not-found-content">{{
+                      'global_not-found' | translate
+                    }}</em>
+                  </div>
+
+                  <div class="card-footer">
+                    <div class="mt-2" *ngIf="totalSubDocs > 0">
+                      <ngb-pagination
+                        [(page)]="page"
+                        (pageChange)="handleChangePage($event)"
+                        [pageSize]="pageSize"
+                        [collectionSize]="totalSubDocs"
+                        [boundaryLinks]="true"
+                        [maxSize]="5"
+                        [rotate]="true"
+                        [ellipses]="false"
+                        aria-label="Default pagination"
+                        class="pt-3 pagination-rounded d-flex justify-content-end"
+                      >
+                      </ngb-pagination>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div></ng-template>
+        </ngb-tab>
+      </ngb-tabset>
     </div>
   </div>
 </div>
