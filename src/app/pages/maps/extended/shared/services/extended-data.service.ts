@@ -240,10 +240,23 @@ export class ExtendedDataService {
   //#endregion
   //#region Industrial Cluster Ent
   
-  public getLinkTableByCode(tableCode:string, code:string,searchkey:string, sortBy:string = 'createdAt',sortOrder:string = 'desc') {
-    let url = this.itdApiUrl.concat(LayerConstant.LINK_TABLE_GET_LIST_SORT_BY_CODE)
-                              .replace("{table_code}", tableCode)
+  public getIndClusEntByCode(code:string,searchkey:string, sortBy:string = 'createdAt',sortOrder:string = 'desc') {
+    let url = this.itdApiUrl.concat(LayerConstant.INDUSTRIAL_CLUSTER_ENT_GET_LIST_BY_CODE)
                               .replace("{code}", code)
+                              .replace("{searchKey}",searchkey)
+    return this.http.get(url);
+  }
+  public getPagingIndClusEnt(searchkey:string, sortBy:string = 'createdAt',sortOrder:string = 'desc',page:string = '1', pageSize:string = '10') {
+    let url = this.itdApiUrl.concat(LayerConstant.INDUSTRIAL_CLUSTER_ENT_GET_LIST_PAGING)
+                              .replace("{page}", "" + page)
+                              .replace("{pageSize}", "" + pageSize)
+                              .replace("{sortBy}", sortBy)
+                              .replace("{sortOrder}",sortOrder)
+                              .replace("{searchKey}",searchkey)
+    return this.http.get(url);
+  }
+  public getAllIndClusEnt(searchkey:string, sortBy:string = 'createdAt',sortOrder:string = 'desc') {
+    let url = this.itdApiUrl.concat(LayerConstant.INDUSTRIAL_CLUSTER_ENT_GET_LIST)
                               .replace("{sortBy}", sortBy)
                               .replace("{sortOrder}",sortOrder)
                               .replace("{searchKey}",searchkey)

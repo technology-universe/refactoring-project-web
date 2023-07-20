@@ -38,7 +38,7 @@ export class ICEComponent implements OnInit {
   extendedCode: string = this.currentMenuRoute.replace("/data-management/extended/", "");
 
   industrialClusterCode:string = 'IndustrialCluster';
-  selectedIndustrialCluster:any = {code: " "};
+  selectedIndustrialCluster:any = {code: "all"};
   showingData: IndustrialClusterEnt[] = [];
   industrialClusterList: any[] = [];
   totalData: number = 0;
@@ -96,7 +96,7 @@ export class ICEComponent implements OnInit {
     this.loadParentObjClass();
     this.loadObjFieldsData();
     this.loadIndustrialClusterList();
-    this.loadDataByCode(this.extendedCode,this.selectedIndustrialCluster.code, this.searchKey);
+    this.loadDataByCode(this.selectedIndustrialCluster.code, this.searchKey);
   }
 
   checkPermission(objClass: LayerListModel, type: PermissionType){
@@ -109,7 +109,7 @@ export class ICEComponent implements OnInit {
       if (result.code == 0) {
         this.industrialClusterList = result.data;
         this.industrialClusterList.unshift({
-          code:" ",
+          code:"all",
           name:'Tất cả cụm công nghiệp'
         })
       } else {
@@ -187,22 +187,40 @@ export class ICEComponent implements OnInit {
       this.toast.error(error.message);
     })
   }
-  loadDataByCode(tableCode: string, code:string, searchKey: string){
+  loadDataByCode(code:string, searchKey: string){
     this.isShowLoading = true;
-    this.extendedDataService.getLinkTableByCode(tableCode, code ,searchKey).subscribe(rs => {
-      this.isShowLoading = false;
-      let result = rs as ApiReturnModel;
-      if (result.code == 0) {
-        this.showingData = result.data;
-        this.totalData = this.showingData.length;
-        this.changeUrl();
-      } else {
-        if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
-      }
-    }, error => {
-      this.isShowLoading = false;
-      this.toast.error(error.message);
-    })
+    if(code == 'all'){
+      this.extendedDataService.getAllIndClusEnt(searchKey).subscribe(rs => {
+        this.isShowLoading = false;
+        let result = rs as ApiReturnModel;
+        if (result.code == 0) {
+          this.showingData = result.data;
+          this.totalData = this.showingData.length;
+          this.changeUrl();
+        } else {
+          if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
+        }
+      }, error => {
+        this.isShowLoading = false;
+        this.toast.error(error.message);
+      })
+    }else{
+      this.extendedDataService.getIndClusEntByCode(code ,searchKey).subscribe(rs => {
+        this.isShowLoading = false;
+        let result = rs as ApiReturnModel;
+        if (result.code == 0) {
+          this.showingData = result.data;
+          this.totalData = this.showingData.length;
+          this.changeUrl();
+        } else {
+          if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
+        }
+      }, error => {
+        this.isShowLoading = false;
+        this.toast.error(error.message);
+      })
+    }
+    
   }
 
   changeUrl(){
@@ -276,13 +294,13 @@ export class ICEComponent implements OnInit {
 
   onChangeIndustrialCluster($event){
     this.selectedIndustrialCluster = $event.data;
-    this.loadDataByCode(this.extendedCode, this.selectedIndustrialCluster.code,this.searchKey);
+    this.loadDataByCode(this.selectedIndustrialCluster.code, this.searchKey);
   }
 
   search($event){
     this.page = 1;
     this.searchKey = $event.search_string;
-    this.loadDataByCode(this.extendedCode, this.selectedIndustrialCluster.code,this.searchKey);
+    this.loadDataByCode(this.selectedIndustrialCluster.code, this.searchKey);
   }
 
   //#region action

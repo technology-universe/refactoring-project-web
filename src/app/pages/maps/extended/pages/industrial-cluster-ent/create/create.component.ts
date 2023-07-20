@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { AfterViewInit, ChangeDetectorRef, Component, OnInit, ViewChild } from '@angular/core';
 import { LayerFieldsModel, LayerListModel } from '@shared/models/layerlist.model';
 import { ActivatedRoute } from "@angular/router";
 import { AuthService } from '@app/core/services/auth/auth.service';
@@ -19,12 +19,14 @@ import { AutoFormRegex } from '@app/core/lib/auto-form-regex';
 import { DrawType } from '@app/core/map-ol/enums/drawType';
 import { LayerListService } from '@core/services/layerlist/layerlist.service';
 import { SearchService } from '@app/pages/maps/data-management-ol/shared/services/search.service';
+import { SelectionInsideLayerComponent } from './selection-inside-layer/selection-inside-layer.component';
+
 @Component({
   selector: 'app-create',
   templateUrl: './create.component.html',
   styleUrls: ['./create.component.scss']
 })
-export class CreateComponent implements OnInit {
+export class CreateComponent implements OnInit{
   isCreatePage: boolean = true;
   isShowLoading: boolean = false;
   scrollbarConfig: PerfectScrollbarConfigInterface = { suppressScrollX: false };
@@ -43,9 +45,15 @@ export class CreateComponent implements OnInit {
   currentMenuRoute: string = Basic.getLocationPathName();
   extendedCode: string = "";
   industrialClusterCode:string = 'IndustrialCluster';
+  industrialClusterNotShowCreateCode = 'IndustryName';
+  industrialClusterList: any[] = [];
+  industrialClusterEntList: IndustrialClusterEnt[] = [];
+  selectedIndustrialCluster:any = {code: ""};
+  isChosedParent:boolean = false;
   // map
   isShowMap: boolean = false;
   dataLoaded :boolean = false;
+  shapeMode: boolean = false;
   isShowFillingInput: boolean = false;
   mapShape: ShapeModel = new ShapeModel;
 
@@ -54,6 +62,8 @@ export class CreateComponent implements OnInit {
   fillingInputShape: ShapeModel = new ShapeModel;
   mapClickedShape: ShapeModel = new ShapeModel;
   mapClicked: MapClickedModel = new MapClickedModel;
+
+  @ViewChild(SelectionInsideLayerComponent) _map: SelectionInsideLayerComponent;
 
   constructor(private searchService: SearchService,private layerListService: LayerListService,private extendedDataService: ExtendedDataService, private authService: AuthService, private activatedRoute: ActivatedRoute, 
     public toast: ToastrService, public basicService: BasicService, public translate: TranslateService, private fieldsService: FieldsService) { 
@@ -69,21 +79,36 @@ export class CreateComponent implements OnInit {
   ngOnInit() {
     this.isShowMap = false;
     this.dataLoaded = false;
+    this.shapeMode = false;
+    this.coords = '';
     this.checkPageType();
   }
+
 
   checkPageType(){
     if (this.dataId) {
       this.isCreatePage = false;
       this.extendedCode = this.currentMenuRoute.replace("/data-management/extended/", "").replace("/update/"+this.dataId, "");
-      this.loadParentObjClass();
     }
     else {
       this.isCreatePage = true;
       this.extendedCode = this.currentMenuRoute.replace("/data-management/extended/", "").replace("/create", "");
-      this.loadObjFieldsData();
     }
+    this.loadIndustrialClusterList();
+  }
 
+  loadIndustrialClusterList(){
+    this.searchService.searchCombobox(this.industrialClusterCode,'','name').subscribe(rs=>{
+      let result = rs as ApiReturnModel;
+      if (result.code == 0) {
+        this.industrialClusterList = result.data;
+        this.loadParentObjClass();
+      } else {
+        if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
+      }
+    }, error => {
+      this.toast.error(error.message);
+    })
   }
 
   loadParentObjClass(){
@@ -102,32 +127,43 @@ export class CreateComponent implements OnInit {
   }
 
   loadParentData(){
-    this.searchService.searchByCode(this.industrialClusterCode,'',this.parentCode).subscribe(rs=>{
-      let result = rs as ApiReturnModel;
-      if (result.code == 0) {
-        this.parentData = result.data;
-        this.parent = {
-          parentData: this.parentData,
-          parentLayer: this.parentObjClass,
+    if(this.isCreatePage && !this.shapeMode){
+      this.loadAllIndClusEnt();
+    }else{
+      this.searchService.searchByCode(this.industrialClusterCode,'',this.parentCode).subscribe(rs=>{
+        let result = rs as ApiReturnModel;
+        if (result.code == 0) {
+          this.parentData = result.data;
+          this.parent = {
+            parentData: this.parentData,
+            parentLayer: this.parentObjClass,
+          }
+          if(this.shapeMode){
+            this._map.parent = this.parent;  
+            this._map.load(this.parent);
+          }else{
+            this.loadAllIndClusEnt();
+          }
+        } else {
+          if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
         }
-        this.loadObjFieldsData();
-      } else {
-        if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
-      }
-    }, error => {
-      this.toast.error(error.message);
-    })
+      }, error => {
+        this.toast.error(error.message);
+      })
+    }
+    
   }
 
-  loadObjClass(){
+    loadObjClass(){
     this.extendedDataService.getExtendedObjClassByCode(this.extendedCode).subscribe(rs => {
       let result = rs as ApiReturnModel;
       if (result.code == 0) {
         let data = result.data as LayerListModel[];
         this.objClass = data.find(d=>d.code.toLowerCase() == this.extendedCode.toLowerCase())
         if (this.isCreatePage) {
+          this.filterNotInputFields(); 
           this.dataLoaded = true;
-          this.filterNotInputFields();
+          this.shapeMode = true;
         }
         else {
           this.loadData(this.extendedCode, this.dataId);
@@ -145,24 +181,25 @@ export class CreateComponent implements OnInit {
       let result = rs as ApiReturnModel;
       if (result.code == 0) {
         this.childFields = result.data as LayerFieldsModel[];
+        // Remove IndustryName
+        this.customChildFields();
         if(this.childFields.some(c=>c.code.toLowerCase() === "shape")){
           this.isShowMap = true;
-        }     
-        if (this.isShowMap) {
-          if (this.isCreatePage) this.mapShape = new ShapeModel;
-          else {
-            this.mapShape = this.showingData ? this.showingData.shape : new ShapeModel;
-            if (this.mapShape?.coordinates) this.coords = this.mapShape?.coordinates[0] + "," + this.mapShape?.coordinates[1];
-          }
-        } 
+        }    
         this.loadObjClass();
-
       } else {
         if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
       }
     }, error => {
       this.toast.error(error.message);
     })
+  }
+
+  customChildFields(){
+    if(this.isCreatePage){
+      this.childFields = this.childFields.filter(c=>c.code.toLowerCase() != this.industrialClusterNotShowCreateCode.toLowerCase())
+    }
+
   }
 
   loadData(layerCode: string, id: string) {
@@ -175,8 +212,9 @@ export class CreateComponent implements OnInit {
           this.mapShape = this.showingData ? this.showingData.shape : new ShapeModel;
           if (this.mapShape?.coordinates) this.coords = this.mapShape?.coordinates[0] + "," + this.mapShape?.coordinates[1];
         } 
-        this.filterNotInputFields();
+        this.filterNotInputFields(); 
         this.dataLoaded = true;
+        this.shapeMode = true;
       } else {
         if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
       }
@@ -185,13 +223,40 @@ export class CreateComponent implements OnInit {
       this.toast.error(error.message);
     })
   }
-  
+
+  loadAllIndClusEnt(){
+    this.isShowLoading = true;
+    this.extendedDataService.getAllIndClusEnt('').subscribe(rs => {
+      this.isShowLoading = false;
+      let result = rs as ApiReturnModel;
+      if (result.code == 0) {
+        this.industrialClusterEntList = result.data;
+        this.loadObjFieldsData();
+      } else {
+        if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
+      }
+    }, error => {
+      this.isShowLoading = false;
+      this.toast.error(error.message);
+    })
+  }
+  onChangeIndustrialCluster($event){
+    this.selectedIndustrialCluster = $event.data;
+    this.parentCode = this.selectedIndustrialCluster.code;  
+    this.isChosedParent = true;
+    this.coords = '';
+    this.loadParentData();
+  }
+
   back(){
     this.basicService.backToPreviousPage(`data-management/extended/${this.extendedCode}`);
   }
 
   //#region Auto Form
   filterNotInputFields() {
+    if(this._notShowingEditorFields.indexOf('district') === -1){
+      this._notShowingEditorFields.push('district', 'ward', 'censorshipstatus');
+    }
     this._returnData = AutoFormProcess.FormatToShowing(this.showingData, this.isCreatePage, this.childFields, this._notShowingEditorFields);
   }
 
@@ -227,8 +292,10 @@ export class CreateComponent implements OnInit {
 
   submit(){
     let requirementData = AutoFormProcess.checkDataRequirement(this._returnData);
-    if (requirementData.isValid) { 
+    if (requirementData.isValid && this.parentCode && this.parentCode != "") { 
       let data = AutoFormProcess.ProcessingDataToObject(this._returnData);
+      data["Code"] = this.parentCode;
+
       if (this.coords) {
         let lnglatArr = this.coords.split(",");
         if (this.isCreatePage || (
@@ -252,7 +319,11 @@ export class CreateComponent implements OnInit {
       if (this.isCreatePage) this.create(data);
       else this.update(this.dataId, data);
     } else {
+      if(!this.parentCode || this.parentCode == ''){
+        requirementData.invalidFields.push('Cụm công nghiệp')
+      }
       let fields = requirementData.invalidFields.join(", ");
+      
       this.toast.error(this.translate.instant("popup-editor-error_required").replace('{fields}', fields))
     }
   }
@@ -306,10 +377,6 @@ export class CreateComponent implements OnInit {
     this.fillingInputShape = new ShapeModel;
     this.fillingInputShape.coordinates = $event;
     this.fillingInputShape.type = DrawType.Point;
-    // this.mapClickedShape = $event.shape;
-    // this.mapClicked = $event;
-    // this.coords = this.mapClickedShape.coordinates[0] + "," + this.mapClickedShape.coordinates[1];
-    // this.pubSubService.onFillingCoordinates(this.mapClickedShape);
   }
 
 

@@ -309,7 +309,7 @@ export class MainComponent implements OnInit {
     this.selectionDataId = $event.data.code;
     this.selectionDataSub = $event.data.subCode;
     this.showZone = true;
-    if (this.selectionDataId == 'FairsEventsTradePromoDomestic' || this.selectionDataId == 'FairsEventsTradePromoForeign' || this.selectionDataId == 'EnterprisesDPI' || this.selectionDataId == 'AgrialProductManage') {
+    if (this.selectionDataId == 'FairsEventsTradePromoDomestic' || this.selectionDataId == 'FairsEventsTradePromoForeign' || this.selectionDataId == 'EnterprisesDPI') {
       this.showZone = false;
     }
 

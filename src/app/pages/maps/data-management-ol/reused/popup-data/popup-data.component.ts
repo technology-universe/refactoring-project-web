@@ -285,6 +285,10 @@ export class PopupDataComponent implements OnInit {
         if (field.allowShare === 0 && this._currentRole === "LGSP") delete this._detailInforData[Basic.lowercaseFirstLetter(field.code)];
       }
     }
+    // // fix fillRate - Tỉ lệ lắp đầy(%)
+    // if(this._layerCode.toLowerCase() == 'industrialcluster'){
+    //   this._detailInforData['fillRate'].value = this._detailInforData['fillRate'].value.replace('.',',');
+    // }
     ////////////////////////////////////////// OLD METHOD SHOW ONLY FIELD IS HAVING VALUE //////////////////////////////////////////////
     // this._basicInforData = Basic.sortObjectByArray(this._data, this._basicInforFields);
     // this._detailInforData = Basic.diffenceBetweenObjects(this._data, this._basicInforData);

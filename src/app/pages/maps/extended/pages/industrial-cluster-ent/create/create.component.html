@@ -24,8 +24,31 @@
                 <div class="pr-5 pl-5 form-wrapper">
                     <!-- <perfect-scrollbar class="scrollView" style="height: calc(100vh - 14rem);" [config]="scrollbarConfig"> -->
                         <div *ngIf="dataLoaded" class="popup-content pr-3">
+                            <!-- <div *ngIf="isCreatePage" class="row popup-row align-items-center">
+                                <div *ngIf="isCreatePage" class="col-5 p-1 pt-1">
+                                    <span class="popup-content-title font-weight-bold">{{'industrial_cluster_title'|translate}}</span><span class="text-danger"> *</span>: 
+                                </div>
+                                <div class="col-7 p-1">
+                                    <div class="mb-2"> 
+                                        <selectbox-w-search #searchSelectboxIndustrialClusterCode [searchId]="'searchSelectboxIndustrialClusterCode'"
+                                        [title]="'all_industrial_cluster_title'" [data]="industrialClusterList"
+                                        (onSelect)="onChangeIndustrialCluster($event)"></selectbox-w-search>
+                                    </div>
+                                </div>
+                            </div> -->
                             <auto-form [data]="_returnData" [isCreatePage]="isCreatePage" (onFormChange)="onFormChange($event)"></auto-form>
-
+                            <div *ngIf="isCreatePage" class="row popup-row align-items-center">
+                                <div *ngIf="isCreatePage" class="col-5 p-1 pt-1">
+                                    <span class="popup-content-title font-weight-bold">{{'industrial_cluster_title'|translate}}</span><span class="text-danger"> *</span>: 
+                                </div>
+                                <div class="col-7 p-1">
+                                    <div class="mb-2"> 
+                                        <selectbox-w-search #searchSelectboxIndustrialClusterCode [searchId]="'searchSelectboxIndustrialClusterCode'"
+                                        [title]="'industrial_cluster_selectbox_title'" [data]="industrialClusterList"
+                                        (onSelect)="onChangeIndustrialCluster($event)"></selectbox-w-search>
+                                    </div>
+                                </div>
+                            </div>
                             <ng-container *ngIf="isShowMap">
                                 <div class="row">
                                     <div class="col-5 p-1">
@@ -41,10 +64,7 @@
                                 <div class="text-center" *ngIf="isShowFillingInput">
                                     <fill-coordinates-input (onSubmit)="onFillingInput($event)"></fill-coordinates-input>
                                 </div>   
-                                    <selection-inside-layer [fillingInputShape]="fillingInputShape" [existShape]="showingData?.shape" (onMapClick)="onMapClicked($event)" [linkData]="objClass" [parent]="parent"></selection-inside-layer>
-                                
-                                                                 
-                                
+                                <selection-inside-layer [fillingInputShape]="fillingInputShape" [existShape]="showingData?.shape" (onMapClick)="onMapClicked($event)" [linkData]="objClass" [parent]="parent" [industrialClusterEntList]="industrialClusterEntList"></selection-inside-layer>   
                             </ng-container>
                         </div>
                     <!-- </perfect-scrollbar> -->

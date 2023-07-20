@@ -19,6 +19,9 @@ import { AuthService } from '@app/core/services/auth/auth.service';
 import { ToastrService } from 'ngx-toastr';
 import { Coordinate } from 'ol/coordinate';
 import { TranslateService } from '@ngx-translate/core';
+import { Circle, Fill, Icon, Stroke, Style } from 'ol/style';
+import LayerRenderer from 'ol/renderer/Layer';
+import { IndustrialClusterEnt } from '@app/pages/maps/extended/shared/models/extended-data.model';
 @Component({
   selector: 'selection-inside-layer',
   templateUrl: './selection-inside-layer.component.html',
@@ -34,6 +37,7 @@ export class SelectionInsideLayerComponent implements AfterViewInit {
   @Input() existShape: ShapeModel;
   @Input() linkData: any;
   @Input() parent: any;
+  @Input() industrialClusterEntList: IndustrialClusterEnt[] = [];
   @Input() isDetail: boolean;
   @Output() onMapClick = new EventEmitter<MapClickedModel>();
   @ViewChild('map') private _mapElementRef?: ElementRef;
@@ -60,13 +64,17 @@ export class SelectionInsideLayerComponent implements AfterViewInit {
   private _drawExistParentLayer: VectorLayer<VectorSource>;
   private _drawExistLayer: VectorLayer<VectorSource>;
   private _drawCreate: Draw;
+  private _modifyLayer: VectorLayer<VectorSource>;
+  private _singleHighlightModifyLayer: VectorLayer<VectorSource>;
+  private _singleSelectedLayer: VectorLayer<VectorSource>;
+  private _singleHighlightSelectedLayer: VectorLayer<VectorSource>;
 
   //#endregion
 
   //#region Variable (Layer)
   private _dataLayer: Tile<TileSource>;
   childLayer: LayerListModel = new LayerListModel;
-
+ 
   //#endregion
 
   //#endregion
@@ -89,17 +97,23 @@ export class SelectionInsideLayerComponent implements AfterViewInit {
   ngAfterViewInit(): void {
     this._registryView();
     this._registryMap();
-    this._registryDataLayer();
+    this.load(this.parent);
+  }
+
+  load(parent:any){
+    if(parent){
+      this._registryDataLayer();
+      this._registryFunctionLayer();
+      this._registryFunctionLayerEvent();
+      if (!this.isDetail) {
+        this._registryCreateDrawInteraction();
+      }
+    }
     this._registryBaseLayer();
     this._registryParentLayer();
-    this._registryFunctionLayer();
-    this._registryFunctionLayerEvent();
-    if (!this.isDetail) {
-      this._registryCreateDrawInteraction();
-    }
     // this._zoomToParentFeature(this.parent?.parentData, this.parent?.parentLayer);
     // this._zoomToFeature(this.existShape, this._drawExistLayer);
-    this._getCurrentObjClass(this.linkData?.code, this.linkData?.subCode);
+    this.getCurrentObjClass(this.linkData?.code, this.linkData?.subCode);
   }
 
   //#endregion
@@ -163,14 +177,16 @@ handleZoomToFeature($event) {
   const feature = features.find(element => element.get('Id') === dataId);
   if (!feature) return;
 
+  this._mapService.addFeature(this._singleHighlightModifyLayer?.getSource(), feature);
+  this._mapService.modifyFeature(this._modifyLayer?.getSource(), feature, layer.iconUrl);
   // this._getDataSingleHighlightFeature(dataId, layer);
   singleHighlightSource.addFeature(feature);
 
-  const geometry = feature.getGeometry();
-  const coordinates = (geometry as Point | Polygon).getFirstCoordinate();
-  const maxResolution = this._singleHighlightLayer.getMaxResolution();
-  const zoom = this._view.getZoomForResolution(maxResolution);
-  this._mapService.goTo(this._view, coordinates, Math.ceil(zoom));
+  // const geometry = feature.getGeometry();
+  // const coordinates = (geometry as Point | Polygon).getFirstCoordinate();
+  // const maxResolution = this._singleHighlightLayer.getMaxResolution();
+  // const zoom = this._view.getZoomForResolution(maxResolution);
+  // this._mapService.goTo(this._view, coordinates, Math.ceil(zoom));
 }
 //#endregion
   private _registryView() {
@@ -187,10 +203,12 @@ handleZoomToFeature($event) {
 
     this._districtVectorImageLayer = this._mapService.initDistrictVectorImageLayer();
     this._wardVectorImageLayer = this._mapService.initWardVectorImageLayer();
+   
 
     this._map.addLayer(this._districtTileLayer);
     this._map.addLayer(this._districtVectorImageLayer);
     this._map.addLayer(this._wardVectorImageLayer);
+
   }
 
   private _registryParentLayer() {
@@ -211,16 +229,23 @@ handleZoomToFeature($event) {
     this._drawCreateLayer = this._mapService.initVectorLayer(new VectorSource(), StyleConstant.DEFAULT_DRAW_LAYER_STYLE);
     this._drawExistParentLayer = this._mapService.initVectorLayer(new VectorSource(), StyleConstant.DEFAULT_DRAW_EXIST_LAYER_STYLE);
     this._drawExistLayer = this._mapService.initVectorLayer(new VectorSource(), StyleConstant.DEFAULT_DRAW_EXIST_LAYER_STYLE);
+    this._singleHighlightModifyLayer = this._mapService.initVectorLayer(new VectorSource(), StyleConstant.STYLE_SINGLE_HIGHLIGHT_MODIFY_FEATURE);
     this._singleHighlightLayer = this._mapService.initVectorLayer(new VectorSource(), StyleConstant.DEFAULT_SINGLE_HIGHLIGHT_LAYER_STYLE);
-
+    this._singleHighlightSelectedLayer = this._mapService.initVectorLayer(new VectorSource());
+    this._modifyLayer = this._mapService.initVectorLayer(new VectorSource());
+    this._singleSelectedLayer = this._mapService.initVectorLayer(new VectorSource());
     // this._drawCreateLayer.unset('maxResolution');
     // this._drawExistParentLayer.unset('maxResolution');
     // this._drawExistLayer.unset('maxResolution');
 
     this._map.addLayer(this._singleHighlightLayer);
+    this._map.addLayer(this._singleHighlightSelectedLayer);
+    this._map.addLayer(this._singleHighlightModifyLayer);
+    this._map.addLayer(this._singleSelectedLayer);
     this._map.addLayer(this._drawCreateLayer);
     this._map.addLayer(this._drawExistParentLayer);
     this._map.addLayer(this._drawExistLayer);
+    this._map.addLayer(this._modifyLayer);
   }
 
   private _registryFunctionLayerEvent() {
@@ -304,6 +329,18 @@ handleZoomToFeature($event) {
         });
       }
     });
+
+    // this._singleSelectedLayer.getSource().on('addfeature', event => {
+    //   const feature = event.feature;
+    //   // Hạn chế số lượng Feature tối đa của lớp singleSelectedLayer là 1
+    //   const features = this._singleSelectedLayer.getSource().getFeatures();
+    //   if (features?.length > 1) {
+    //     features.forEach(element => {
+    //       if (element === feature) return;
+    //       this._singleSelectedLayer.getSource().removeFeature(element);
+    //     });
+    //   }
+    // });
   }
 
   private _registryCreateDrawInteraction() {
@@ -313,15 +350,78 @@ handleZoomToFeature($event) {
     this._map.addInteraction(this._drawCreate);
   }
 
+  private _registryFeature(data: ShapeModel, layer: LayerListModel) {
+    if(!data || !layer) return
+    const singleSelectedLayerSource = this._singleSelectedLayer.getSource();
+    if (!singleSelectedLayerSource) return;
+
+    const coordinatesStringArr = data.coordinates.map(Number);
+    const coordinates = coordinatesStringArr as Coordinate;
+    if (!coordinates) return;
+
+    const geometry = new Point(coordinates);
+    const singleSelectedFeature = this._mapService.initFeature(geometry);
+    singleSelectedFeature.setStyle(new Style({
+      image: new Icon({
+        src: layer.iconUrl,
+        scale: 0.085,
+      }),
+    }));
+    singleSelectedLayerSource.addFeature(singleSelectedFeature);
+  }
+
+  private _hightlightFeature(data: ShapeModel, layer: LayerListModel){
+    if(!data || !layer) return
+    const singleHighlightLayerSource = this._singleHighlightSelectedLayer.getSource();
+    if (!singleHighlightLayerSource) return;
+
+    const coordinatesStringArr = data.coordinates.map(Number);
+    const coordinates = coordinatesStringArr as Coordinate;
+    if (!coordinates) return;
+
+    const geometry = new Point(coordinates);
+    const singleHighlightFeature = this._mapService.initFeature(geometry);
+    const iconStyle = new Style({
+      image: new Icon({
+        src: layer.iconUrl,
+        scale: 0.08,
+      }),
+      zIndex:1000
+    });
+
+    // Create a border style (circle or regular polygon)
+    const borderStyle = new Style({
+      image: new Circle({
+        radius: 25, // Adjust the radius of the circle to control the border size
+        fill: new Fill({ color: 'transparent' }), // Set the fill color to transparent
+        stroke: new Stroke({
+          color: 'rgba(0, 255, 10, 1)', // Replace 'red' with your desired border color
+          width: 2, // Adjust the border width as needed
+        }),
+      }),
+    });
+
+    const compoundStyle = [borderStyle, iconStyle];
+    singleHighlightFeature.setStyle(compoundStyle);
+    singleHighlightLayerSource.addFeature(singleHighlightFeature);
+  }
+
   //#endregion
 
   //#region Event
-
+  showIndClusEntList(){
+    if(this.existShape){
+      this._hightlightFeature(this.existShape, this.childLayer)
+    }
+    for(const item of this.industrialClusterEntList){
+      this._registryFeature(item.shape,this.childLayer);
+    }
+  }
   //#endregion
 
   //#region Data
 
-  private _getCurrentObjClass(layerCode, layerSubCode) {
+  private getCurrentObjClass(layerCode, layerSubCode) {
     this._layerListService.getObjClassByCodeAndSubCode(layerCode, layerSubCode).subscribe(rs => {
       let result = rs as ApiReturnModel;
       if (result.code == 0) {
@@ -329,6 +429,9 @@ handleZoomToFeature($event) {
         for (let oc of data) {
           if (oc.code.toLowerCase() === layerCode.toLowerCase()) {
             this.childLayer = oc;
+            if(this.parent){
+              this.showIndClusEntList();
+            }
             break;
           }
         }
@@ -340,6 +443,7 @@ handleZoomToFeature($event) {
     })
   }
 
+
   //#endregion
 
   //#region Method
@@ -349,17 +453,16 @@ handleZoomToFeature($event) {
 
     const drawCreateSource = layer.getSource();
     if (!drawCreateSource) return;
-
     const point = new Point(shape.coordinates);
+    
+    if(this.existShape && this.existShape.coordinates[0] == shape.coordinates[0]
+                       && this.existShape.coordinates[1] == shape.coordinates[1]) return
     const feature = this._mapService.initFeature(point);
-
     if (!feature) return;
 
     drawCreateSource.addFeature(feature);
 
-    const maxResolution = layer.getMaxResolution();
-    const zoom = this._view.getZoomForResolution(maxResolution);
-    this._mapService.goTo(this._view, shape.coordinates, Math.ceil(zoom));
+    this._registryDataLayer();
   }
 
   // private _zoomToParentFeature(parentData, parentLayer) {
