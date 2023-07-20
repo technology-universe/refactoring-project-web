@@ -76,7 +76,7 @@ export class CreateChildComponent implements OnInit {
     this.childLayer = new LayerListModel;
     this.childFields = [];
     this.childObjClassCode = "";
-    this.notShowingFields = ["id", "createdat", "code", "updatedat", "statusupdat", "shape", "objectid"];
+    this.notShowingFields = ["id", "createdat", "code", "updatedat", "statusupdat", "shape", "objectid","censorshipstatus"];
     this.isSyncData = false;
     //set data
     this.showingData = actionData;
@@ -181,6 +181,7 @@ export class CreateChildComponent implements OnInit {
       let data = AutoFormProcess.ProcessingDataToObject(this._returnData);
       data[this.parentKeyValue.key] = this.parentKeyValue.value;
       data['code'] = this.grandData.code;
+      data['censorshipStatusCode'] = '0';
       if (this.isCreateModal) this.create(data);
       else this.update(this.updateDataId, data);
     } else {

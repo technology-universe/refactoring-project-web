@@ -519,8 +519,10 @@
     "ent-management-approval": "Phê duyệt thông tin đăng ký doanh nghiệp",
 
     "ent-management-ent_of_industrial_cluster_title": "Quản Lý Doanh nghiệp thuộc Cụm công nghiệp",
+    "industrial_cluster_title": "Cụm công nghiệp",
+    "all_industrial_cluster_title": "Tất cả cụm công nghiệp",
+    "industrial_cluster_selectbox_title": "--- Chọn cụm công nghiệp ---",
     "ent-management-ent_of_industrial_cluster": "Doanh nghiệp thuộc Cụm công nghiệp",
-
 
     "mail-title": "Cấu hình mail",
     "mail-port": "Port",
