@@ -187,6 +187,7 @@ export class DigitizedRecordsComponent implements OnInit {
     this.objClass = $event?.data;
     this.objClassCode = $event?.data?.code;
     this.baseEnt = null;
+    this.businessCode = null;
     this.loadData();
     this._loadListBaseEnt();
   }
