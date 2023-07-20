@@ -379,6 +379,14 @@ export class LinkTableMngComponent implements OnInit {
     this._childsMngModal.open(childObjClassCode, this.childData, parentKeyValue, this.parentData, this.parentLayer)
   }
 
+  redirectToAttachFile(objClassCode, baseEnt){    
+    // const businessCode = this._data.businessCode ? this._data.businessCode : this._data.code;
+    const businessCode = baseEnt.taxCode;
+    // const url = `/digitized-records/detail?page=1&sortOrder=asc&sortBy=id&searchKey=&typeCode=file&businessCode=${businessCode}`;
+    const url = `/digitized-records?docPage=1&sortOrder=asc&sortBy=id&businessCode=${businessCode}&objClassCode=${objClassCode}`;
+    window.open(url, '_blank');
+  }
+
   //#region Import Excel && View Detail only for Chemical Detail 
   openImportExcelModal(){
     this._importExcelModal.open(this.childData, this.parentLayer);

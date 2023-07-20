@@ -4,7 +4,6 @@ import { AuthService } from '@app/core/services/auth/auth.service';
 import { BasicService } from '@app/core/services/basic/basic.service';
 import {
   ApiReturnModel,
-  ChangeURLModel,
   ListPagingModel,
 } from '@app/shared/models/global.model';
 import { TranslateService } from '@ngx-translate/core';
@@ -15,7 +14,6 @@ import { ViewRecordComponent } from './reused/view-record/view-record.component'
 import { DataOld, department } from './share/modal/model';
 import { ServiceDigitizedRecordsService } from './share/service/service-digitized-records.service';
 import { ConfirmModalComponent } from '@reused/confirm-modal/confirm-modal.component';
-import { SelectboxWSearchComponent } from '@app/reused/selectbox-w-search/selectbox-w-search.component';
 import { LayerListModel } from '@shared/models/layerlist.model';
 import { LayerListService } from '@core/services/layerlist/layerlist.service';
 import { UserPermissionService } from '@core/services/permission/services/user-permission.service';
@@ -129,6 +127,9 @@ export class DigitizedRecordsComponent implements OnInit {
   layerId: string = '';
   _objClass: ObjClassModel;
   _baseEnt: BaseEntModel;
+  objClassCode: string;
+  objSubClassCode: string;
+  businessCode: string;
 
   //#endregion
 
@@ -152,16 +153,9 @@ export class DigitizedRecordsComponent implements OnInit {
       this.sort = data.sortOrder ? data.sortOrder : 'asc';
       this.sortBy = data.sortBy ? data.sortBy : 'id';
 
-      this.objClass = this.listLayers.find(
-        (layer) =>
-          (layer.code === data?.objClassCode &&
-            layer.subCode === data?.objSubClassCode) ||
-          layer.code === data?.objClassCode
-      );
-
-      this.baseEnt = this.listBaseEnt.find(
-        (baseEnt) => baseEnt.code === data?.businessCode
-      );
+      this.objClassCode = data?.objClassCode ?? '';
+      this.objSubClassCode = data?.objSubClassCode ?? '';
+      this.businessCode = data?.businessCode ?? '';
 
       this.changeUrl();
     });
@@ -191,6 +185,7 @@ export class DigitizedRecordsComponent implements OnInit {
     this.page = 1;
     this.layerId = $event.id;
     this.objClass = $event?.data;
+    this.objClassCode = $event?.data?.code;
     this.baseEnt = null;
     this.loadData();
     this._loadListBaseEnt();
@@ -199,6 +194,7 @@ export class DigitizedRecordsComponent implements OnInit {
   handleChangeBaseEntSearchbox($event) {
     this.page = 1;
     this.baseEnt = $event?.data ?? '';
+    this.businessCode = $event?.data?.code;
     this.loadData();
   }
 
@@ -254,6 +250,17 @@ export class DigitizedRecordsComponent implements OnInit {
               if (!this.checkPermission(layer, this._permissionViewType))
                 this.listLayers = Basic.removeData(this.listLayers, layer);
             }
+
+            this.objClass = this.listLayers.find(
+              (layer) =>
+                (layer.code === this.objClassCode &&
+                  layer.subCode === this.objSubClassCode) ||
+                layer.code === this.objClassCode
+            );
+
+            if (this.objClass) {
+              this._loadListBaseEnt();
+            }
           } else {
             if (!this._authService.checkInvalidResponse(result))
               this._toastService.error(result.message);
@@ -267,12 +274,16 @@ export class DigitizedRecordsComponent implements OnInit {
 
   private _loadListBaseEnt() {
     this._mainService
-      .getListBaseEnt(this.objClass?.code ?? '', this.objClass?.subCode ?? '')
+      .getListBaseEnt(this.objClassCode ?? '', this.objSubClassCode ?? '')
       .subscribe(
         (rs) => {
           let result = rs as ApiReturnModel;
           if (result.code == 0) {
             this.listBaseEnt = result.data;
+
+            this.baseEnt = this.listBaseEnt.find(
+              (baseEnt) => baseEnt.code === this.businessCode
+            );
           } else {
             if (!this._authService.checkInvalidResponse(result))
               this._toastService.error(result.message);
@@ -313,8 +324,8 @@ export class DigitizedRecordsComponent implements OnInit {
         this.sortBy,
         this.sort,
         this.searchKey,
-        this.objClass?.code ?? '',
-        this.baseEnt?.code ?? ''
+        this.objClassCode ?? '',
+        this.businessCode ?? ''
       )
       .subscribe(
         (rs) => {
@@ -339,7 +350,7 @@ export class DigitizedRecordsComponent implements OnInit {
 
   private _loadSubData() {
     const objClassCode =
-      this.objClass?.code === 'IndustrialCluster' && !this.baseEnt?.code
+      this.objClassCode === 'IndustrialCluster' && !this.businessCode
         ? 'IndustrialClusterEnt'
         : '';
     this._serviceDigitizedRecordsService
@@ -398,7 +409,7 @@ export class DigitizedRecordsComponent implements OnInit {
 
   loadData() {
     this.tabId =
-      this.objClass?.code !== 'IndustrialCluster' && this.tabId === 'sub'
+      this.objClassCode !== 'IndustrialCluster' && this.tabId === 'sub'
         ? 'main'
         : this.tabId;
 
@@ -422,9 +433,9 @@ export class DigitizedRecordsComponent implements OnInit {
       docPage: this.page,
       sortOrder: this.sort,
       sortBy: this.sortBy,
-      objClassCode: this.objClass?.code,
-      objSubClassCode: this.objClass?.subCode,
-      businessCode: this.baseEnt?.code,
+      objClassCode: this.objClassCode,
+      objSubClassCode: this.objSubClassCode,
+      businessCode: this.businessCode,
     });
   }
 
