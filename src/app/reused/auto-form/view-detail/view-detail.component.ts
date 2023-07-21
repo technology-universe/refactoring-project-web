@@ -19,7 +19,7 @@ export class ViewDetailComponent implements OnInit {
   constructor() { }
 
   ngOnInit(): void {
-    
+
   }
 
   ngOnChanges(): void {

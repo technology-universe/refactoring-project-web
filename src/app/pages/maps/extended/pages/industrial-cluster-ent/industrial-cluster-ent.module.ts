@@ -12,6 +12,7 @@ import { MapModalComponent } from './map-modal/map-modal.component';
 import { FillCoordinatesInputComponent } from './create/fill-coordinates-input/fill-coordinates-input.component';
 import { ChildsComponent } from './childs/childs.component';
 import { CreateChildComponent } from './childs/create-child/create-child.component';
+import { EconomicTableComponent } from './economic-table/economic-table.component';
 
 @NgModule({
   declarations: [ICEComponent, DetailComponent, CreateComponent, 
@@ -19,8 +20,8 @@ import { CreateChildComponent } from './childs/create-child/create-child.compone
                 MapModalComponent,
                 FillCoordinatesInputComponent,
                 ChildsComponent,
-                CreateChildComponent, 
-
+                CreateChildComponent,
+                EconomicTableComponent, 
               ],
   imports: [
     CommonModule,

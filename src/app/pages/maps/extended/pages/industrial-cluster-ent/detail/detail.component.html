@@ -19,9 +19,10 @@
                     <div class="col-9 pl-2 pr-2">    
                         <div class="group-infor">
                             <label class="group-label">{{"global-infor" | translate}} {{'ent-management-ent_of_industrial_cluster_title' | translate}}</label>
-                            <div class="group-content">
-                                <perfect-scrollbar class="scrollView" style="height: calc(100vh - 12rem);" [config]="scrollbarConfig">
-                                    <view-detail [objFields]="currentObjFields" [notShowFields]="notShowingFieldHeader" [data]="showingData"></view-detail>
+                            <span *ngIf="loading" class="spinner-border spinner-border-sm text-primary mt-2"></span>
+                            <div class="group-content" *ngIf="!loading">
+                                <perfect-scrollbar class="scrollView" style="height: calc(100vh - 12rem);" [config]="scrollbarConfig" >
+                                    <view-detail [objFields]="currentObjFields" [notShowFields]="notShowingFieldFields" [data]="showingData"></view-detail>
                                     <!-- <div class="row">
                                             <div class="col-3">
                                                 <label class="title">{{'File quyết định đoàn thanh tra' | translate}}:</label>

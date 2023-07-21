@@ -9,6 +9,10 @@ import { Basic } from '@app/core/lib/basic';
 import { AuthService } from '@core/services/auth/auth.service';
 import { PerfectScrollbarConfigInterface } from 'ngx-perfect-scrollbar';
 import { DecimalPipe } from '@angular/common';
+import { AutoFormProcess } from '@app/core/lib/auto-form-process';
+import { ViewAttachFileModalComponent } from '@app/reused/view-attach-file-modal/view-attach-file-modal.component';
+import { PopupConfig } from '@app/reused/shared/config/popup.config';
+import { EconomicTableComponent } from '../economic-table/economic-table.component';
 
 @Component({
   selector: 'map-modal',
@@ -20,6 +24,8 @@ export class MapModalComponent implements OnInit {
   @Input() size: string;
 
   @ViewChild('LinkTableMapModal') modal: any;
+  @ViewChild(ViewAttachFileModalComponent) _viewAttachFileModal: ViewAttachFileModalComponent;
+  @ViewChild(EconomicTableComponent) _economicModal: EconomicTableComponent;
 
   scrollbarConfig: PerfectScrollbarConfigInterface = { suppressScrollX: false };
   closeResult: string;
@@ -28,7 +34,7 @@ export class MapModalComponent implements OnInit {
 
   childData: ChildTableModel = new ChildTableModel;
   childFields: LayerFieldsModel[] = [];
-  notShowingFields: string[] = ["id", "createdat", "updatedat", "statusupdat", "shape"];
+  notShowingFields: string[] = [...PopupConfig.notShowingExtendedIndustrialCluster]
   showingData: any;
   parent: any;
 
@@ -95,19 +101,11 @@ export class MapModalComponent implements OnInit {
     })
   }
 
-  setValue(){
-    for (let item of this.childFields){
-      for (const [key, value] of Object.entries(this.showingData)) {
-        if (item.code.toLowerCase() === key.toLowerCase()) item.value = value;
-      }
-    }
-  }
-
   checkType(value){
     return typeof value;
   }
 
-  renderDisplayValue(item) {
+  renderDisplayValue(item: any) {
     const code = item.code;
     let objField = new LayerFieldsModel;
     for (let field of this.childFields) {
@@ -136,4 +134,41 @@ export class MapModalComponent implements OnInit {
     return value;
   }
 
+  setValue(){
+    for (let item of this.childFields){
+      for (const [key, value] of Object.entries(this.showingData)) {
+        if (item.code.toLowerCase() === key.toLowerCase()) {
+          let str_val = value as string;
+          if (item.componentUI === "TextArea") {
+            item.value = AutoFormProcess.formatTextArea(str_val);
+          }
+          else {
+            switch (item.dataType) {
+              case 'string':
+                item.value = str_val
+                break;
+              case 'int':
+              case 'long':
+              case 'float':
+              case 'double':
+                item.value = this.decimalPipe.transform(str_val, '1.0-10');
+                break;
+            
+              default:
+                item.value = value;
+                break;
+            }
+          }
+        }
+      }
+    }
+  }
+
+  formatDateTime(date: string) {
+    return Basic.formatDateTime(date);
+  }
+
+  openEconomic(data:any){
+    this._economicModal.open(data);
+  }
 }

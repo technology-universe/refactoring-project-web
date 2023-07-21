@@ -23,10 +23,9 @@ export class DetailComponent implements OnInit {
   currentObjFields: LayerFieldsModel[] = [];
   currentMenuRoute: string = Basic.getLocationPathName();
   extendedCode: string = "";
-  headers: any[] = [];
-  loaded:boolean = false;
+  loading:boolean = true;
   isShowLoading: boolean = false;
-  notShowingFieldHeader: string[] = PopupConfig.notShowingExtendedIndustrialCluster;
+  notShowingFieldFields: string[] = [...PopupConfig.notShowingExtendedIndustrialCluster];
   scrollbarConfig: PerfectScrollbarConfigInterface = {};
   
   constructor(private extendedDataService: ExtendedDataService, private extendedManagementService: ExtendedManagementService, private authService: AuthService, private routerService: Router, private activatedRoute: ActivatedRoute, 
@@ -38,8 +37,8 @@ export class DetailComponent implements OnInit {
   }
 
   ngOnInit(): void {
+    this.loading = true;
     this.loadData(this.extendedCode, this.dataId);
-    this.loaded = false;
   }
 
   loadData(layerCode: string, id: string) {
@@ -58,35 +57,18 @@ export class DetailComponent implements OnInit {
     })
   }
 
-
   loadObjFieldsData(){
     this.extendedDataService.getListObjFieldsByCode(this.extendedCode).subscribe(rs => {
       let result = rs as ApiReturnModel;
       if (result.code == 0) {
         this.currentObjFields = result.data;
-        this.customHeader();
+        this.loading=false;
       } else {
         if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
       }
     }, error => {
       this.toast.error(error.message);
     })
-  }
-
-  customHeader(){
-    this.headers =  this.currentObjFields.filter(e => !this.notShowingFieldHeader.includes(e.code.toLowerCase()));
-    this.loaded=true;
-  }
-
-
-  isShowData(key: string){
-    let showingData = ["name", "extent", "phoneNumber", "website", "email", "place", "startingDate", "hostOrganization", "unitOrganization", "level", "address", "products", "smktOrDistParticipateList"];
-    if (showingData.includes(key)) return true;
-    else return false;
-  }
-
-  checkType(data){
-    return typeof data;
   }
 
   formatDateTime(datetime: string){

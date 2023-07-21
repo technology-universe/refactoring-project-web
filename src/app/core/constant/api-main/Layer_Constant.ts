@@ -110,8 +110,8 @@ export const LayerConstant = {
     LEVEL_CERTIFICATION_GET_LIST: "LevelCertification?sortBy={sortBy}&sortOrder={sortOrder}",
     LEVEL_CERTIFICATION_CRUD: "LevelCertification/{id}",
 
-    INDUSTRIAL_CLUSTER_ENT_GET_LIST_PAGING: "IndustrialClusterEnt/listpaging?sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}&pageIndex={pageIndex}&pageSize={pageSize}",
-    INDUSTRIAL_CLUSTER_ENT_GET_LIST: "IndustrialClusterEnt?sortBy={sortBy}&sortOrder={sortOrder}",
+    INDUSTRIAL_CLUSTER_ENT_GET_LIST_PAGING: "IndustrialClusterEnt/listpaging?pageIndex={pageIndex}&pageSize={pageSize}&sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}",
+    INDUSTRIAL_CLUSTER_ENT_GET_LIST: "IndustrialClusterEnt?sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}",
     INDUSTRIAL_CLUSTER_ENT_CRUD: "IndustrialClusterEnt/{id}",
     INDUSTRIAL_CLUSTER_ENT_GET_LIST_BY_CODE: 'IndustrialClusterEnt/byCode/{code}?searchKey={searchKey}',
 }

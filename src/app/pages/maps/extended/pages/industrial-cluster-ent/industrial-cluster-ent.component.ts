@@ -55,7 +55,7 @@ export class ICEComponent implements OnInit {
   sort: string = "desc";
   sortBy: string = "createdAt";
 
-  notShowingFieldHeader: string[] = PopupConfig.notShowingExtendedIndustrialCluster;
+  notShowingFieldHeader: string[] = [...PopupConfig.notShowingExtendedIndustrialCluster];
 
   private _dataLayer: Tile<TileSource>;
 
@@ -162,6 +162,9 @@ export class ICEComponent implements OnInit {
   }
 
   customHeader(){
+    if(this.notShowingFieldHeader.some(x=>x.toLowerCase() == 'economicsectors')){
+      this.notShowingFieldHeader.push('economicsectors')
+    }
     for (let field of this.headers){
       if (field.code.toLowerCase() === "shape") this.isShowMap = true;
       if (this.notShowingFieldHeader.includes(field.code.toLowerCase()) || !field.componentUI) this.headers = Basic.removeObj(this.headers, field);

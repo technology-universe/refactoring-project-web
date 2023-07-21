@@ -32,7 +32,7 @@ export class CreateComponent implements OnInit{
   scrollbarConfig: PerfectScrollbarConfigInterface = { suppressScrollX: false };
   _returnData: object = {};
 
-  _notShowingEditorFields: string[] = PopupConfig.notShowingExtendedIndustrialCluster;
+  _notShowingEditorFields: string[] = [...PopupConfig.notShowingExtendedIndustrialCluster]
 
   dataId: string = "";
   parentCode: string = "";
@@ -295,7 +295,7 @@ export class CreateComponent implements OnInit{
     if (requirementData.isValid && this.parentCode && this.parentCode != "") { 
       let data = AutoFormProcess.ProcessingDataToObject(this._returnData);
       data["Code"] = this.parentCode;
-
+      data['CensorshipStatusCode'] = "0";
       if (this.coords) {
         let lnglatArr = this.coords.split(",");
         if (this.isCreatePage || (

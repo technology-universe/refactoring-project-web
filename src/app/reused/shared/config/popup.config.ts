@@ -12,7 +12,7 @@ export const PopupConfig = {
     notShowingExtendedFieldsPromotionNotification: ["id", "taxcode", "statusupdat", "updatedat", "createdat"],
     notShowingExtendedFieldsPromotionReport: ["id", "promotioncode", "statusupdat", "updatedat", "createdat"],
     notShowingExtendedSailorManage: ["id", "statusupdat", "updatedat", "createdat", "status", "numofentparticipate", "objectid"],
-    notShowingExtendedIndustrialCluster: ["id", "statusupdat", "updatedat", "createdat", "code", "objectid", "shape"],
+    notShowingExtendedIndustrialCluster: ["id","code","entcode","currlogid", "statusupdat", "updatedat", "createdat", "objectid", "shape"],
     notShowingDigitizedRecordFields: ["objectid", "id", "shape", "statusUpdAt", "districtcode", "wardcode", "parentcode", "idbaseent", "updatedat", "createdat", "fileurl", "filesize", "filetype", "filename", "businesscode", "businessname"],
     notShowingEditorDigitizedRecordFields: ["objectid", "id", "shape", "statusUpdAt", "districtcode", "wardcode", "parentcode", "idbaseent", "updatedat", "createdat", "fileurl", "filesize", "filetype", "filename", "businesscode", "businessname"],
     basicInforFields: ["name", "abbrname", "code", "address", "businessname", "businesscode", "businessaddress", "email", "phonenumber", "contact", "establishyear", "ward", "district", "area", "updatedat", "createdat", "note", "economicsectors"],

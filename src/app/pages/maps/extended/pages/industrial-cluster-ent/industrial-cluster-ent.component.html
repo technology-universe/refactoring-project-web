@@ -1,7 +1,6 @@
 <div class="content-wrapper">
     <div class="page-header">
         <h3 class="page-title text-uppercase">
-            <!-- <span class="page-title-icon bg-primary text-white mr-2"><em class="mdi mdi-email mdi-18px"></em></span>  -->
             <button class="btn btn-exit" title="{{'global_back' | translate}}" (click)="back()"><em class="mdi mdi-keyboard-backspace"></em></button>
             {{'ent-management-ent_of_industrial_cluster_title' | translate}}
         </h3>
@@ -21,11 +20,11 @@
                         <div class="col-md-8 col-xs-12 pl-2 pr-1">
                             <div class="row pt-0 pb-0">
                                 <div class="col-3 pt-0 pb-0 my-auto">
-                                    <label class="title-label">{{'Cụm công nghiệp' | translate}}</label>
+                                    <label class="title-label">{{'industrial_cluster_title' | translate}}</label>
                                 </div>
                                 <div class="col-9 pt-0 pb-0 pl-2">
                                     <selectbox-w-search #searchSelectboxPlanCode [searchId]="'searchSelectboxPlanCode'"
-                                        [title]="'Tất cả cụm công nghiệp'" [data]="industrialClusterList"
+                                        [title]="'all_industrial_cluster_title'" [data]="industrialClusterList"
                                         (onSelect)="onChangeIndustrialCluster($event)"></selectbox-w-search>
                                 </div>
                             </div>
