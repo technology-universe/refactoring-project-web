@@ -11,7 +11,8 @@ import { Subject } from 'rxjs';
 export class LoaderComponent implements OnInit {
   private _isLoading: Subject<boolean> = this.loaderService.isLoading;
 
-  title: string = 'Đang tải...';
+  // title: string = 'Đang tải...';
+  title: string = '';
 
   constructor(
     private loaderService: LoaderService,
