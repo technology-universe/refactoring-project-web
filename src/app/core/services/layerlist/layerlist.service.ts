@@ -62,6 +62,11 @@ export class LayerListService {
   }
 
   getList(searchKey: string) {
+    const url = this.systemApiUrl.concat(LayerConstant.LAYER_LIST_GET_ALL).replace("{searchKey}", searchKey).replace("{funcCode}", "FMITDA,FMITDAE");
+    return this.http.get(url);
+  }  
+
+  getListFMITDA(searchKey: string) {
     const url = this.systemApiUrl.concat(LayerConstant.LAYER_LIST_GET_ALL).replace("{searchKey}", searchKey).replace("{funcCode}", "FMITDA");
     return this.http.get(url);
   }
@@ -166,7 +171,7 @@ export class LayerListService {
 
   //#region Group Layer
   getListByGroup(searchKey: string) {
-    const url = this.systemApiUrl.concat(LayerConstant.LAYER_LIST_BY_GROUP).replace("{searchKey}", searchKey).replace("{funcCode}", "FMITDA");
+    const url = this.systemApiUrl.concat(LayerConstant.LAYER_LIST_BY_GROUP).replace("{searchKey}", searchKey).replace("{funcCode}", "FMITDA,FMITDAE");
     return this.http.get(url);
   }
 

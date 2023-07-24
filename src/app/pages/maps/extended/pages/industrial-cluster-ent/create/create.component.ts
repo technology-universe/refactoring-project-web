@@ -5,7 +5,7 @@ import { AuthService } from '@app/core/services/auth/auth.service';
 import { ToastrService } from 'ngx-toastr';
 import { PerfectScrollbarConfigInterface } from 'ngx-perfect-scrollbar';
 import { TranslateService } from '@ngx-translate/core';
-import { ExtendedDataService } from '../../../shared/services/extended-data.service';
+import { ExtendedDataService } from '@app/pages/maps/extended/shared/services/extended-data.service';
 import { BasicService } from '@core/services/basic/basic.service';
 import { SailorManageModel } from '../../../shared/models/extended-data.model';
 import { PopupConfig } from '@reused/shared/config/popup.config';

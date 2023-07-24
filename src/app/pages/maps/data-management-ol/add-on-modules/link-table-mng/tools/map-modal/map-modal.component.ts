@@ -10,7 +10,8 @@ import { AuthService } from '@core/services/auth/auth.service';
 import { SelectionOnMapComponent } from '../../create/selection-on-map/selection-on-map.component';
 import { PerfectScrollbarConfigInterface } from 'ngx-perfect-scrollbar';
 import { DecimalPipe } from '@angular/common';
-
+import { IndustrialClusterEnt } from '@app/pages/maps/extended/shared/models/extended-data.model';
+import { ExtendedDataService } from '@app/pages/maps/extended/shared/services/extended-data.service';
 @Component({
   selector: 'map-modal',
   templateUrl: './map-modal.component.html',
@@ -32,15 +33,17 @@ export class MapModalComponent implements OnInit {
   notShowingFields: string[] = ["id", "createdat", "updatedat", "statusupdat", "shape"];
   showingData: any;
   parent: any;
+  industrialClusterEntList: IndustrialClusterEnt[] = [];
+  loading:boolean= true;
 
-  constructor(private modalService: NgbModal, private toast: ToastrService, public translate: TranslateService, private layerListService: LayerListService, 
+  constructor(private extendedDataService: ExtendedDataService, private modalService: NgbModal, private toast: ToastrService, public translate: TranslateService, private layerListService: LayerListService, 
     private authService: AuthService, private decimalPipe: DecimalPipe) { 
     if (!this.centerPage) this.centerPage = false;
     if (!this.size) this.size = 'xl'; //size: sm, md, lg, xl
   }
 
   ngOnInit(): void {
-    
+    this.loadAllIndClusEnt();
   }
 
   open(shape: ShapeModel, childData: ChildTableModel, showingData: any, parent: any) {
@@ -79,6 +82,21 @@ export class MapModalComponent implements OnInit {
     this.modalReference.close();
   }
 
+  loadAllIndClusEnt(){
+    this.loading = true;
+    this.extendedDataService.getAllIndClusEnt('').subscribe(rs => {
+      let result = rs as ApiReturnModel;
+      if (result.code == 0) {
+        this.industrialClusterEntList = result.data;
+        this.loading = false;
+      } else {
+        if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
+      }
+    }, error => {
+      this.loading = false;
+      this.toast.error(error.message);
+    })
+  }
   getLayerFields(layerCode, layerSubCode){
     this.layerListService.getLayerFields(layerCode, layerSubCode).subscribe(rs => {
       let result = rs as ApiReturnModel;

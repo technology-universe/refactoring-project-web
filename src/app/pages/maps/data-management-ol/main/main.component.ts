@@ -1261,7 +1261,7 @@ export class MainComponent implements AfterViewInit {
   //#region Data
 
   private _getListLayer() {
-    this.layerListService.getList("").subscribe(rs => {
+    this.layerListService.getListFMITDA("").subscribe(rs => {
       const result = rs as ApiReturnModel;
       if (result.code == 0) {
         this.listLayers = result.data as LayerListModel[];

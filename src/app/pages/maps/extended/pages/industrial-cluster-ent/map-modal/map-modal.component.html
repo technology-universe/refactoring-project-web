@@ -1,10 +1,10 @@
 <ng-template #LinkTableMapModal let-modal>
-    <div class="modal-body bg-white p-0" style="height: calc(100vh - 6rem);">
+    <div class="modal-body bg-white p-0" style="height: calc(100vh - 6rem);" *ngIf="!loading">
         <button style="z-index: 1000;" class="btn btn-action" data-dismiss="modal" aria-label="Close" (click)="close()">
             <span aria-hidden="true">&times;</span>
         </button>
 
-        <selection-inside-layer [existShape]="dataShape" [linkData]="childData" [parent]="parent" [isDetail]="true"></selection-inside-layer>
+        <selection-inside-layer [existShape]="dataShape" [linkData]="childData" [parent]="parent" [isDetail]="true" [industrialClusterEntList]="industrialClusterEntList"></selection-inside-layer>
         <!-- <ng-container *ngIf="childData.code !== 'IndustrialClusterEnt'">
             <selection-on-map [existShape]="dataShape" [linkData]="childData" [isDetail]="true"></selection-on-map>
         </ng-container> -->

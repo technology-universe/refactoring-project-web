@@ -16,6 +16,8 @@ import { AuthService } from '@app/core/services/auth/auth.service';
 import { ToastrService } from 'ngx-toastr';
 import { Coordinate } from 'ol/coordinate';
 import { TranslateService } from '@ngx-translate/core';
+import { Circle, Fill, Icon, Stroke, Style } from 'ol/style';
+import { IndustrialClusterEnt } from '@app/pages/maps/extended/shared/models/extended-data.model';
 
 @Component({
   selector: 'selection-inside-layer',
@@ -31,6 +33,7 @@ export class SelectionInsideLayerComponent implements AfterViewInit {
   };
   @Input() existShape: ShapeModel;
   @Input() linkData: ChildTableModel;
+  @Input() industrialClusterEntList: IndustrialClusterEnt[] = [];
   @Input() parent: any;
   @Input() isDetail: boolean;
   @Output() onMapClick = new EventEmitter<MapClickedModel>();
@@ -57,6 +60,9 @@ export class SelectionInsideLayerComponent implements AfterViewInit {
   private _drawExistParentLayer: VectorLayer<VectorSource>;
   private _drawExistLayer: VectorLayer<VectorSource>;
   private _drawCreate: Draw;
+  // hightlight layer
+  private _singleSelectedLayer: VectorLayer<VectorSource>;
+  private _singleHighlightSelectedLayer: VectorLayer<VectorSource>;
 
   //#endregion
 
@@ -139,11 +145,15 @@ export class SelectionInsideLayerComponent implements AfterViewInit {
     this._drawCreateLayer = this._mapService.initVectorLayer(new VectorSource(), StyleConstant.DEFAULT_DRAW_LAYER_STYLE);
     this._drawExistParentLayer = this._mapService.initVectorLayer(new VectorSource(), StyleConstant.DEFAULT_DRAW_EXIST_LAYER_STYLE);
     this._drawExistLayer = this._mapService.initVectorLayer(new VectorSource(), StyleConstant.DEFAULT_DRAW_EXIST_LAYER_STYLE);
-
+    this._singleSelectedLayer = this._mapService.initVectorLayer(new VectorSource());
+    this._singleHighlightSelectedLayer = this._mapService.initVectorLayer(new VectorSource());
+    
     // this._drawCreateLayer.unset('maxResolution');
     // this._drawExistParentLayer.unset('maxResolution');
     // this._drawExistLayer.unset('maxResolution');
 
+    this._map.addLayer(this._singleSelectedLayer);
+    this._map.addLayer(this._singleHighlightSelectedLayer);
     this._map.addLayer(this._drawCreateLayer);
     this._map.addLayer(this._drawExistParentLayer);
     this._map.addLayer(this._drawExistLayer);
@@ -241,8 +251,73 @@ export class SelectionInsideLayerComponent implements AfterViewInit {
 
   //#endregion
 
-  //#region Event
+  private _registryFeature(data: ShapeModel, layer: LayerListModel) {
+    if(!data || !layer) return
+    const singleSelectedLayerSource = this._singleSelectedLayer.getSource();
+    if (!singleSelectedLayerSource) return;
 
+    const coordinatesStringArr = data.coordinates.map(Number);
+    const coordinates = coordinatesStringArr as Coordinate;
+    if (!coordinates) return;
+
+    const geometry = new Point(coordinates);
+    const singleSelectedFeature = this._mapService.initFeature(geometry);
+    singleSelectedFeature.setStyle(new Style({
+      image: new Icon({
+        src: layer.iconUrl,
+        scale: 0.085,
+      }),
+    }));
+    singleSelectedLayerSource.addFeature(singleSelectedFeature);
+  }
+
+  private _hightlightFeature(data: ShapeModel, layer: LayerListModel){
+    if(!data || !layer) return
+    const singleHighlightLayerSource = this._singleHighlightSelectedLayer.getSource();
+    if (!singleHighlightLayerSource) return;
+
+    const coordinatesStringArr = data.coordinates.map(Number);
+    const coordinates = coordinatesStringArr as Coordinate;
+    if (!coordinates) return;
+
+    const geometry = new Point(coordinates);
+    const singleHighlightFeature = this._mapService.initFeature(geometry);
+    const iconStyle = new Style({
+      image: new Icon({
+        src: layer.iconUrl,
+        scale: 0.08,
+      }),
+      zIndex:1000
+    });
+
+    // Create a border style (circle or regular polygon)
+    const borderStyle = new Style({
+      image: new Circle({
+        radius: 25, // Adjust the radius of the circle to control the border size
+        fill: new Fill({ color: 'transparent' }), // Set the fill color to transparent
+        stroke: new Stroke({
+          color: 'rgba(0, 255, 10, 1)', // Replace 'red' with your desired border color
+          width: 2, // Adjust the border width as needed
+        }),
+      }),
+    });
+
+    const compoundStyle = [borderStyle, iconStyle];
+    singleHighlightFeature.setStyle(compoundStyle);
+    singleHighlightLayerSource.addFeature(singleHighlightFeature);
+  }
+
+  //#endregion
+
+  //#region Event
+  showIndClusEntList(){
+    if(this.existShape){
+      this._hightlightFeature(this.existShape, this.childLayer)
+    }
+    for(const item of this.industrialClusterEntList){
+      this._registryFeature(item.shape,this.childLayer);
+    }
+  }
   //#endregion
 
   //#region Data
@@ -255,6 +330,11 @@ export class SelectionInsideLayerComponent implements AfterViewInit {
         for (let oc of data) {
           if (oc.code.toLowerCase() === layerCode.toLowerCase()) {
             this.childLayer = oc;
+
+            // Check IndustrialClusterEnt
+            if(this.parent && this.childLayer.code.toLowerCase() == 'industrialclusterent'){
+              this.showIndClusEntList();
+            }
             break;
           }
         }
@@ -280,7 +360,9 @@ export class SelectionInsideLayerComponent implements AfterViewInit {
     const feature = this._mapService.initFeature(point);
     if (!feature) return;
 
-    drawCreateSource.addFeature(feature);
+    if(this.linkData?.code.toLowerCase() != 'industrialclusterent'){
+      drawCreateSource.addFeature(feature);
+    }
 
     const maxResolution = layer.getMaxResolution();
     const zoom = this._view.getZoomForResolution(maxResolution);
