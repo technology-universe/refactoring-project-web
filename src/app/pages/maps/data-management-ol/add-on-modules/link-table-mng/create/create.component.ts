@@ -305,8 +305,10 @@ export class CreateComponent implements OnInit {
   onMapClicked($event: MapClickedModel) {
     this.mapClickedShape = $event.shape;
     this.mapClicked = $event;
-    this.coords = this.mapClickedShape.coordinates[0] + "," + this.mapClickedShape.coordinates[1];
-    this.isShowFillingInput = false;
+    setTimeout(() => {
+      this.coords = this.mapClickedShape.coordinates[0] + "," + this.mapClickedShape.coordinates[1];
+      this.isShowFillingInput = false;
+    });
   }
 
   checkFirstInputKey(key: string) {

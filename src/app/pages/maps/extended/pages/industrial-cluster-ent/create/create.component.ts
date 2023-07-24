@@ -66,7 +66,7 @@ export class CreateComponent implements OnInit{
   @ViewChild(SelectionInsideLayerComponent) _map: SelectionInsideLayerComponent;
 
   constructor(private searchService: SearchService,private layerListService: LayerListService,private extendedDataService: ExtendedDataService, private authService: AuthService, private activatedRoute: ActivatedRoute, 
-    public toast: ToastrService, public basicService: BasicService, public translate: TranslateService, private fieldsService: FieldsService) { 
+    public toast: ToastrService, public basicService: BasicService, public translate: TranslateService, private fieldsService: FieldsService, private changeDetectorRef: ChangeDetectorRef) { 
       this.activatedRoute.params.subscribe(params => {
         this.dataId = params.id;
 
@@ -84,7 +84,10 @@ export class CreateComponent implements OnInit{
     this.checkPageType();
   }
 
-
+  ngAfterViewChecked(): void {
+    this.changeDetectorRef.detectChanges();  
+  }
+  
   checkPageType(){
     if (this.dataId) {
       this.isCreatePage = false;

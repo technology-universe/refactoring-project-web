@@ -140,9 +140,9 @@ export class SelectionInsideLayerComponent implements AfterViewInit {
     this._drawExistParentLayer = this._mapService.initVectorLayer(new VectorSource(), StyleConstant.DEFAULT_DRAW_EXIST_LAYER_STYLE);
     this._drawExistLayer = this._mapService.initVectorLayer(new VectorSource(), StyleConstant.DEFAULT_DRAW_EXIST_LAYER_STYLE);
 
-    this._drawCreateLayer.unset('maxResolution');
-    this._drawExistParentLayer.unset('maxResolution');
-    this._drawExistLayer.unset('maxResolution');
+    // this._drawCreateLayer.unset('maxResolution');
+    // this._drawExistParentLayer.unset('maxResolution');
+    // this._drawExistLayer.unset('maxResolution');
 
     this._map.addLayer(this._drawCreateLayer);
     this._map.addLayer(this._drawExistParentLayer);
@@ -284,7 +284,7 @@ export class SelectionInsideLayerComponent implements AfterViewInit {
 
     const maxResolution = layer.getMaxResolution();
     const zoom = this._view.getZoomForResolution(maxResolution);
-    this._mapService.goTo(this._view, shape.coordinates, Math.ceil(zoom));
+    this._mapService.goTo(this._view, shape.coordinates, Math.ceil(zoom) + 2);
   }
 
   private _zoomToParentFeature(parentData, parentLayer) {
