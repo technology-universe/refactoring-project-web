@@ -14,6 +14,7 @@ import { BaseEntModel } from '@app/shared/models/main.model';
 import { ServiceDigitizedRecordsService } from '../share/service/service-digitized-records.service';
 import { LayerListService } from '@app/core/services/layerlist/layerlist.service';
 import { PopupConfig } from '@app/reused/shared/config/popup.config';
+import { Console } from 'console';
 @Component({
   selector: 'app-detail-records',
   templateUrl: './detail-records.component.html',
