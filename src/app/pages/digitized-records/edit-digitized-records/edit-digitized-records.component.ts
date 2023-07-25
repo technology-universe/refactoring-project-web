@@ -213,7 +213,6 @@ export class EditDigitizedRecordsComponent implements OnInit {
 
   getFormData() {
     const data = AutoFormProcess.ProcessingDataToObject(this._returnData);
-
     data['Business'] = this._returnData['Business']?.object;
     data['FileName'] = this.fileAttach;
     data['FileURL'] = this.fileUrl;

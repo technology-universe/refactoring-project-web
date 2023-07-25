@@ -27,6 +27,7 @@ import {
   ObjClassModel,
   ObjectFieldModel,
 } from '@app/shared/models/main.model';
+import { param } from 'jquery';
 
 @Component({
   selector: 'app-digitized-records',
@@ -47,12 +48,12 @@ export class DigitizedRecordsComponent implements OnInit {
 
   private readonly ALL_OBJECT_CLASS: LayerListModel = {
     code: '',
-    name: 'Tất cả lĩnh vực',
+    name: '--- Tất cả ---',
   } as LayerListModel;
 
   private readonly ALL_BASE_ENT: BaseEntModel = {
     code: '',
-    name: 'Tất cả doanh nghiệp',
+    name: '--- Tất cả ---',
   } as BaseEntModel;
 
   //#endregion
@@ -226,7 +227,7 @@ export class DigitizedRecordsComponent implements OnInit {
   }
 
   handleGoToCreatePage() {
-    this._routerService.navigate(['/digitized-records/create']);
+    this._routerService.navigate(['/digitized-records/create'], {queryParams: {objClassCode: this.objClassCode,businessCode: this.businessCode}});
   }
 
   handleChangeTab($event) {

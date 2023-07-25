@@ -9,12 +9,13 @@ import { ModalChangeUrlComponent } from '../reused/modal-change-url/modal-change
 import { DataOld, department } from '../share/modal/model';
 import { ServiceDigitizedRecordsService } from '../share/service/service-digitized-records.service';
 import { LayerListService } from '@app/core/services/layerlist/layerlist.service';
-import { ObjectFieldModel } from '@app/shared/models/main.model';
+import { BaseEntModel, ObjectFieldModel } from '@app/shared/models/main.model';
 import { PopupConfig } from '@app/reused/shared/config/popup.config';
 import { AutoFormProcess } from '@app/core/lib/auto-form-process';
 import { PerfectScrollbarConfigInterface } from 'ngx-perfect-scrollbar';
 import { BasicService } from '@app/core/services/basic/basic.service';
 import { FilesUploadModelV2 } from '@app/reused/shared/models/reused.model';
+import { MainService } from '@app/core/services/main/main.service';
 
 @Component({
   selector: 'app-create-digitized-record',
@@ -49,6 +50,11 @@ export class CreateDigitizedRecordComponent implements OnInit {
   file: FilesUploadModelV2;
   fileUrl: string;
 
+  // format lớp + doanh nghiệp được chọn
+  objClassCode: string = '';
+  businessCode: string = '';
+  baseEnt: BaseEntModel;
+  
   searchKey: string = '';
 
   selectboxTitle: string = 'search-widget-selectbox_title-department';
@@ -62,13 +68,20 @@ export class CreateDigitizedRecordComponent implements OnInit {
   //#region Constructor
 
   constructor(
+    private _mainService: MainService,
     private _authService: AuthService,
     private _toastService: ToastrService,
     private _serviceDigitizedRecordsService: ServiceDigitizedRecordsService,
     private _translateService: TranslateService,
     private _layerListService: LayerListService,
-    private _basicService: BasicService
-  ) {}
+    private _basicService: BasicService,
+    private activatedRoute: ActivatedRoute,
+  ) {
+    this.activatedRoute.queryParams.subscribe(data => {
+      this.objClassCode= data.objClassCode ? data.objClassCode : '';
+      this.businessCode= data.businessCode ? data.businessCode : '';
+    })
+  }
 
   //#endregion
 
@@ -80,6 +93,31 @@ export class CreateDigitizedRecordComponent implements OnInit {
 
   //#endregion
 
+  //#region Data
+  private loadListBaseEnt() {
+    this._mainService
+      .getListBaseEnt(this.objClassCode ?? '', '')
+      .subscribe(
+        (rs) => {
+          let result = rs as ApiReturnModel;
+          if (result.code == 0) {
+            let listBaseEnt = result.data;
+
+            this.baseEnt = listBaseEnt.find(
+              (baseEnt) => baseEnt.code === this.businessCode
+            );
+            this.filterNotInputFields();
+          } else {
+            if (!this._authService.checkInvalidResponse(result))
+              this._toastService.error(result.message);
+          }
+        },
+        (error) => {
+          this._toastService.error(error.message);
+        }
+      );
+  }
+  //#endregion
   //#region Event
 
   handleBack() {
@@ -135,7 +173,7 @@ export class CreateDigitizedRecordComponent implements OnInit {
                 objField?.code?.toLowerCase()
               )
           );
-          this.filterNotInputFields();
+          this.loadListBaseEnt()
         } else {
           if (!this._authService.checkInvalidResponse(result))
             this._toastService.error(result.message);
@@ -176,9 +214,15 @@ export class CreateDigitizedRecordComponent implements OnInit {
   }
 
   filterNotInputFields() {
+    this.showingData = {
+      business:this.baseEnt,
+      objClass:{
+        code: this.objClassCode
+      }
+    }
     this._returnData = AutoFormProcess.FormatToShowing(
       this.showingData,
-      this.isCreatePage,
+      false,
       this.listObjField,
       this._notShowingEditorFields,
       true
@@ -187,8 +231,7 @@ export class CreateDigitizedRecordComponent implements OnInit {
 
   getFormData() {
     const data = AutoFormProcess.ProcessingDataToObject(this._returnData);
-
-    data['Business'] = this._returnData['Business']?.object;
+    data['Business'] = this._returnData['Business']?.object ?? this.baseEnt ;
     data['FileName'] = this.fileAttach;
     data['FileURL'] = this.fileUrl;
     data['FileSize'] = this.file?.fileSize?.toString() ?? null;
