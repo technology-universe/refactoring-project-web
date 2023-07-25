@@ -37,12 +37,7 @@
                   <label class="title">{{ objField.name }}:</label>
                 </div>
                 <div class="col-lg-10 col-md-9 col-8">
-                  {{
-                    renderDisplayValue(
-                      objField,
-                      showingData[objField.code.toLowerFirstLetter()]
-                    )
-                  }}
+                  {{ renderDisplayValue(objField, showingData) }}
                 </div>
               </div>
               <div class="row align-items-center" *ngIf="showingData?.fileURL">
