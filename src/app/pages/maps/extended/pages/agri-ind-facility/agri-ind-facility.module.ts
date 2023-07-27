@@ -9,6 +9,7 @@ import { CreateComponent } from './create/create.component';
 import { AutoFormModule } from '@app/reused/auto-form/auto-form.module';
 import { MapComponent } from './map/map.component';
 import { SharedDataService } from '../../shared/services/shared-data.service';
+import { ExtendedModule } from '../../extended.module';
 
 @NgModule({
   declarations: [
@@ -22,10 +23,9 @@ import { SharedDataService } from '../../shared/services/shared-data.service';
     AgrialIndustrialFacilityRoutingModule,
     SharedModule,
     ReusedModule,
-    AutoFormModule
+    AutoFormModule,
+    ExtendedModule,
   ],
-  providers: [
-    SharedDataService
-  ]
+  providers: [SharedDataService],
 })
-export class AgrialIndustrialFacilityModule { }
+export class AgrialIndustrialFacilityModule {}

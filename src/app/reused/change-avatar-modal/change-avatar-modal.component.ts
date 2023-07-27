@@ -20,6 +20,7 @@ export class ChangeAvatarModalComponent implements OnInit {
   @Output() onClick = new EventEmitter<object>();
   @Input() centerPage:boolean;
   @Input() size: string;
+  @Input() title: string;
   
   @ViewChild('changeAvtModal') modal: any;
   
@@ -32,7 +33,7 @@ export class ChangeAvatarModalComponent implements OnInit {
   imgUrl: string | ArrayBuffer;
 
   constructor(public authService: AuthService, private modalService: NgbModal, public userService: UserService, public toast: ToastrService, public translate: TranslateService) { 
-   
+    this.title = this.title ?? this.translate.instant("user-change_avatar-title");
   }
 
   ngOnInit(): void {

@@ -1,10 +1,12 @@
 export const LayerConstant = {
     LAYER_GET_LIST_DATA: '{layer_code}/{layer_subCode}?searchKey={searchKey}',
+    LAYER_GET_LIST_DATA_COMBOBOX:'{layer_code}/{layer_subCode}?sortBy={sortBy}',
     LAYER_GET_LIST_DATA_BY_CODE: '{layer_code}/{layer_subCode}?code={code}',
     LAYER_GET_LIST_DATA_BY_GROUP_CODE: '{layer_code}/{layer_subCode}/groupByCode?code={code}&searchKey={searchKey}',
     LAYER_GET_LIST_PAGING_DATA: '{layer_code}/{layer_subCode}/listPaging?pageIndex={page}&sortOrder={sort}&sortBy={sortBy}&searchKey={searchKey}&es=0',
     LAYER_GET_LIST_PAGING_DATA_BY_CODE: '{layer_code}/{layer_subCode}/listPaging?code={code}&pageIndex={page}&sortOrder={sort}&sortBy={sortBy}&searchKey={searchKey}&es=0',
     LAYER_DETAIL_DATA: '{layer_code}/{layer_subCode}/{data_id}',
+    LAYER_DETAIL_DATA_BY_CODE: '{layer_code}/{layer_subCode}/byCode/{code}',
     LAYER_CREATE_DATA: '{layer_code}/{layer_subCode}',
     LAYER_UPDATE_DATA: '{layer_code}/{layer_subCode}/{data_id}',
     LAYER_DELETE_DATA: '{layer_code}/{layer_subCode}/{data_id}',
@@ -13,6 +15,7 @@ export const LayerConstant = {
     LAYER_EXPORT_DATA_CHEMISTRY: '{layer_code}/{layer_subCode}/exportExcel/all?searchKey={searchKey}',
 
     LINK_TABLE_GET_LIST_BY_CODE: '{table_code}/byCode/{code}?searchKey={searchKey}',
+    LINK_TABLE_GET_LIST_SORT_BY_CODE: '{table_code}/byCode/{code}?searchKey={searchKey}&sortBy={sortBy}',
     LINK_TABLE_CHILDS_GET_LIST_BY_CODE: '{table_code}/byCode/{code}/{childCode}?searchKey={searchKey}',
     ENTERPRISE_DPI_GET_DETAIL_BY_CODE: 'EnterprisesDPI/byCode/{code}',
     ENTERPRISE_DPI_GET_DETAIL_BY_ID: 'EnterprisesDPI/{id}',
@@ -102,4 +105,13 @@ export const LayerConstant = {
     OBJ_FIELD_V2_CRUD: "objfieldv2",
 
     OBJ_TYPE_V2_CRUD: "objtype",
+
+    LEVEL_CERTIFICATION_GET_LIST_PAGING: "LevelCertification/listpaging?sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}&pageIndex={pageIndex}&pageSize={pageSize}",
+    LEVEL_CERTIFICATION_GET_LIST: "LevelCertification?sortBy={sortBy}&sortOrder={sortOrder}",
+    LEVEL_CERTIFICATION_CRUD: "LevelCertification/{id}",
+
+    INDUSTRIAL_CLUSTER_ENT_GET_LIST_PAGING: "IndustrialClusterEnt/listpaging?pageIndex={pageIndex}&pageSize={pageSize}&sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}",
+    INDUSTRIAL_CLUSTER_ENT_GET_LIST: "IndustrialClusterEnt?sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}",
+    INDUSTRIAL_CLUSTER_ENT_CRUD: "IndustrialClusterEnt/{id}",
+    INDUSTRIAL_CLUSTER_ENT_GET_LIST_BY_CODE: 'IndustrialClusterEnt/byCode/{code}?searchKey={searchKey}',
 }

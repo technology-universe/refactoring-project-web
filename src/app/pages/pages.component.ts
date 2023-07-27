@@ -15,17 +15,39 @@ import { ApiReturnModel } from '../shared/models/global.model';
 import { SidebarParent } from '../shared/models/sidebar.model';
 import { ToastrService } from 'ngx-toastr';
 import { MenuStateService } from '../core/services/state/menu-state.service';
+import { PerfectScrollbarConfigInterface } from 'ngx-perfect-scrollbar';
+import { trigger, state, style, transition, animate } from '@angular/animations';
 
 @Component({
   selector: 'app-pages',
   templateUrl: './pages.component.html',
   styleUrls: ['./pages.component.scss'],
+  animations: [
+    trigger('openClose', [
+      // ...
+      state('open', style({
+        height: '4.5rem',
+        opacity: 1,
+      })),
+      state('closed', style({
+        height: '0rem',
+        opacity: 1,
+      })),
+      transition('open => closed', [
+        animate('0.4s')
+      ]),
+      transition('closed => open', [
+        animate('0.4s')
+      ]),
+    ]),
+  ]
 })
 export class PagesComponent implements OnInit {
+  scrollbarConfig: PerfectScrollbarConfigInterface = { suppressScrollX: false };
   menu: SidebarParent[] = [];
   showSidebar: boolean = true;
   showNavbar: boolean = false;
-  showFooter: boolean = false;
+  showFooter: boolean = JSON.parse(localStorage.getItem('isShowFooter')) ?? true;
   isLoading: boolean;
   public iconOnlyToggled = false; //hiddenSidebar =>  add class="sidebar-icon-only" to index.html body, iconOnlyToggled -> true
   public sidebarToggled = true;
@@ -98,6 +120,10 @@ export class PagesComponent implements OnInit {
 
     this.pubSubService.onSidebarClickSubjectEvent.subscribe((data) => {
       this.toggleSidebar();
+    });
+
+    this.pubSubService.onToggleFooterSubjectEvent.subscribe((data) => {
+      this.showFooter = data;
     });
   }
 

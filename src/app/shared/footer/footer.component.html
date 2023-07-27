@@ -1,15 +1,66 @@
-<footer class="page-footer font-small pt-3">
-  <div class="container-fluid text-center text-md-left">
-    <div class="row">
-      <div class="col-md-6 mt-md-0 mt-3">
-        <em class="mb-0 footer-copyright">{{'footer_copyright' | translate}} <a href="https://vnptit.vn/" style="color: #333333;" target="_blank">VNPT IT2</a> © 2020</em>
-        <!-- <em class="mb-0">{{'footer_company-subname' | translate}}</em> -->
-        <p class="mb-0 pt-1"><em class="mdi mdi-home-outline"></em> {{'footer_company-address' | translate}}</p>
-        <p class="mb-0 pb-2"><em class="mdi mdi-email-box"></em> Email: vnptit@vnpt.vn</p>
-        <!--<p class="mb-0"><em class="mdi mdi-web"></em> <a href="https://vnptit.vn/" target="_blank" style="text-decoration: none; color: white;"> https://vnptit.vn/</a></p> -->
-      </div>
-      <hr class="clearfix w-100 d-md-none">
+<div class="container-fluid h-100">
+  <div class="toggle-btn" (click)="handleToggle(!isShowFooter)">
+    <em
+      class="mdi mdi-chevron-double-{{ isShowFooter ? 'down' : 'up' }} mdi-24px"
+    ></em>
+  </div>
+  <div class="row row-no-gutters h-100" id="bottom-footer">
+    <div class="col-2 col-md-1 col-lg-1" style="margin-top: -0.2rem">
+      <p class="text-center">
+        <img
+          src="{{ INFORMATION.INFO_LOGO }}"
+          alt="{{ INFORMATION.INFO_NAME }}"
+          style="height: 48px"
+          title="{{
+            'Quản lý Cơ sở dữ liệu ngành Công Thương' | uppercase
+          }}&#010;{{ INFORMATION.INFO_NAME }}&#010;{{ INFORMATION.INFO_ADDRESS }}&#010;{{
+            'global_mail' | translate
+          }}: {{ INFORMATION.INFO_EMAIL }}&#010;{{ 'auth_phone' | translate }}: {{
+            INFORMATION.INFO_PHONE
+          }}"
+        />
+      </p>
+    </div>
+    <div class="col-10 col-md-5 col-lg-4">
+      <ul>
+        <li class="small">
+          <span
+            title="{{ 'Quản lý Cơ sở dữ liệu ngành Công Thương' | uppercase }}"
+            >{{ 'Quản lý Cơ sở dữ liệu ngành Công Thương' | uppercase }}</span
+          >
+          <hr style="margin: -0.5rem 0 0.5rem 0; background-color: #eee" />
+          <span title="{{ INFORMATION.INFO_NAME }}">{{ INFORMATION.INFO_NAME }}</span>
+        </li>
+      </ul>
+    </div>
+    <div class="col-6 col-md-6 col-lg-4">
+      <ul>
+        <li class="small">
+          <span>{{ 'Liên hệ' | uppercase }}</span>
+          <hr style="margin: -0.5rem 0 0.5rem 0; background-color: #eee" />
+          <span title="{{ INFORMATION.INFO_ADDRESS }}">
+            <em class="mdi mdi-map-marker-star-outline pr-2"></em
+            >{{ INFORMATION.INFO_ADDRESS }}</span
+          >
+        </li>
+      </ul>
+    </div>
+    <div class="col-6 col-md-12 col-lg-3">
+      <ul>
+        <li class="small">
+          <span
+            title="{{ 'global_mail' | translate }}: {{ INFORMATION.INFO_EMAIL }}"
+          >
+            <em class="mdi mdi-email-variant pr-2"></em
+            >{{ 'global_mail' | translate }}: {{ INFORMATION.INFO_EMAIL }}</span
+          >
+          <br />
+          <span title="{{ 'auth_phone' | translate }}: {{ INFORMATION.INFO_PHONE }}">
+            <em class="mdi mdi-phone-outline pr-2"></em
+            >{{ 'auth_phone' | translate }}: {{ INFORMATION.INFO_PHONE }}</span
+          >
+        </li>
+      </ul>
     </div>
   </div>
-  <!-- <div class="footer-copyright text-center py-2">© {{'footer_copyright' | translate}} <a href="https://vnptit.vn/" class="text-white" target="_blank">VNPT IT</a> - 2020</div> -->
-</footer>
+</div>

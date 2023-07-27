@@ -1,5 +1,6 @@
 {
     "global_map": "Quản lý không gian",
+    "global_introduce": "Giới thiệu",
     "global_create": "Tạo mới",
     "global_submit": "Xác nhận",
     "global_cancel": "Hủy",
@@ -13,6 +14,7 @@
     "global_minimize": "Thu nhỏ",
     "global_maximize": "Mở rộng",
     "global_download": "Tải về",
+    "global_upload": "Tải lên",
     "global_edit_success":"Cập nhật thành công",
     "global_confirm_success": "Xác nhận thành công",
     "global_public_success": "Công khai thành công",
@@ -25,6 +27,7 @@
     "global_code": "Mã",
     "global_name": "Tên",
     "global_file-name": "Tên tập tin",
+    "global_file-path": "Đường dẫn tập tin",
     "global_selected-file-name": "tập tin được chọn.",
     "global_attach-file": "Tập tin đính kèm",
     "global_name_en": "Tên tiếng Anh",
@@ -157,7 +160,7 @@
     "global_polygon": "Dạng vùng",
     "global_year": "Năm",
     "global_objclass": "Đối tượng",
-
+    "global_layer": "Lớp dữ liệu",
     "global_order_num": "Số thứ tự",
     "global_order_num-min": "STT",
     "global_min": "Tối thiểu",
@@ -514,8 +517,12 @@
     "ent-management-reject_success": "Từ chối phê duyệt thông tin đăng ký doanh nghiệp thành công",
     "ent-management-reject_content": "Lý do từ chối phê duyệt thông tin đăng ký doanh nghiệp:",
     "ent-management-approval": "Phê duyệt thông tin đăng ký doanh nghiệp",
-    "ent-management-ent_of_industrial_cluster": "Doanh nghiệp thuộc Cụm công nghiệp",
 
+    "ent-management-ent_of_industrial_cluster_title": "Quản Lý Doanh nghiệp thuộc Cụm công nghiệp",
+    "industrial_cluster_title": "Cụm công nghiệp",
+    "all_industrial_cluster_title": "Tất cả cụm công nghiệp",
+    "industrial_cluster_selectbox_title": "--- Chọn cụm công nghiệp ---",
+    "ent-management-ent_of_industrial_cluster": "Doanh nghiệp thuộc Cụm công nghiệp",
 
     "mail-title": "Cấu hình mail",
     "mail-port": "Port",
@@ -1141,6 +1148,8 @@
     "extended-management-menu_agri_ind_facility": "Cơ sở Công nghiệp nông thôn",
     "extended-management-menu_agri_ind_facility-manage_product": "Sản phẩm của Cơ sở Công nghiệp nông thôn",
     "extended-management-menu_agri_ind_facility-manage_fund": "Kinh phí hỗ trợ của Cơ sở Công nghiệp nông thôn",
+    "extended-management-menu_agri_ind_facility-manage_product-level_certification": "Giải thưởng",
+    "extended-management-menu_agri_ind_facility-manage_product-level_certification-update": "Cập nhật giải thưởng",
     "extended-management-menu_fairs_evt_domestic": "Hội chợ/sự kiện giao thương, xúc tiến thương mại trong nước",
     "extended-management-menu_promotion_notification": "Thông báo khuyến mãi",
     "extended-management-menu_promotion_report": "Báo cáo của đơn vị thực hiện chương trình khuyến mãi",
@@ -1219,6 +1228,16 @@
     "extended-management-ent_dpi_filter-type-placeholder": "--- Lựa chọn loại doanh nghiệp ---",
     "extended-management-promotion_notification-title-code-incorrect": "Mã thông báo khuyến mãi là bắt buộc!",
     "extended-management-promotion_notification-title-tax_code-incorrect": "Mã số thuế là bắt buộc!",
+    
+    "extended-management-menu_agri_manage_product-change_avatar": "Đổi ảnh đại diện",
+    "extended-management-menu_agri_manage_product-change_avatar-title": "Đổi ảnh đại diện sản phẩm",
+    "extended-management-menu_agri_manage_product-change_avatar-btn_title": "Tải lên ảnh đại diện",
+    "extended-management-menu_agri_manage_product-change_avatar-content": "Tải lên ảnh mới của sản phẩm để thay đổi ảnh đại diện hiện tại",
+    "extended-management-menu_agri_manage_product-change_avatar-success": "Đổi ảnh đại diện thành công",
+    "extended-management-menu_agri_manage_product-choose_file": "Chọn ảnh tải lên",
+    "extended-management-menu_agri_manage_product-upload_avatar-fail": "Có lỗi xảy ra trong quá trình tải lên ảnh đại diện. Vui lòng thử lại hoặc tải lên ảnh khác!",
+    "extended-management-menu_agri_manage_product-upload_avatar-invalid_format": "Định dạng tệp tải lên không được hỗ trợ. Vui lòng tải lên ảnh có định dạng png, jpg, gif",
+    "extended-management-menu_agri_manage_product-upload_avatar-invalid_size": "Tệp tải lên không được quá 15MB",
 
     "inspection-team-title": "Đoàn thanh tra",
 
@@ -1638,6 +1657,8 @@
     "sidebar-menu-dashboard": "Dashboard",
     "sidebar-menu-dashboard-list": "Danh sách Dashboard",
     "sidebar-menu-digitized-records-file": "Hồ sơ một doanh nghiệp",
+
+    "digitized-records": "File đính kèm",
     "digitized-records-id": "Mã file đính kèm",
     "digitized-records-selectbox_field": "--- Chọn lĩnh vực ---",
     "digitized-records-download-file": "Download file đính kèm",
@@ -1690,6 +1711,7 @@
     "digitized-records-issued-total-labors-error": "Số lao động là số nguyên",
     "digitized-records-view-file-signature": "Xem file văn bản giấy đã ký",
     "digitized-records-view-file-digital-signature": "Xem file văn bản đã ký số",
+    "digitized-records-view-all_file": "Xem tất cả hồ sơ",
 
     "sidebar-menu-certificate-example": "Quản lý giấy chứng nhận",
 
@@ -1797,6 +1819,7 @@
     "editor-widget-add_feature_2": " tại vị trí có tọa độ VN2000 là ",
     "editor-widget-add_feature_3": " thuộc địa phận phường (xã) ",
     "editor-widget-add_feature_error": "Tọa độ vừa chọn không thuộc địa phận tỉnh {provinceName}, vui lòng chọn lại tọa độ khác!",
+    "editor-widget-add_feature_error-outside_layer": "Tọa độ vừa chọn không thuộc",
     "editor-widget-note_continue_adding": "Tiếp tục thêm mới dữ liệu cho lớp",
     "editor-widget-cancel_add": "Hủy thao tác",
     "editor-widget-fill_input": "Nhập tọa độ",

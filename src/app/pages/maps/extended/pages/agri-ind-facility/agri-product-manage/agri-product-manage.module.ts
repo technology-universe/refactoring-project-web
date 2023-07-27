@@ -7,19 +7,21 @@ import { AgrialProductManageComponent } from './agri-product-manage.component';
 import { DetailComponent } from './detail/detail.component';
 import { CreateComponent } from './create/create.component';
 import { AutoFormModule } from '@app/reused/auto-form/auto-form.module';
+import { ExtendedModule } from '../../../extended.module';
 
 @NgModule({
   declarations: [
     AgrialProductManageComponent,
     DetailComponent,
-    CreateComponent
+    CreateComponent,
   ],
   imports: [
     CommonModule,
     AgrialProductManageRoutingModule,
     SharedModule,
     ReusedModule,
-    AutoFormModule
-  ]
+    AutoFormModule,
+    ExtendedModule,
+  ],
 })
-export class AgrialProductManageModule { }
+export class AgrialProductManageModule {}

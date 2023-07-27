@@ -91,18 +91,18 @@ export class SelectboxSingleChoiceSearchComponent implements OnInit {
     this.showingData = (this.valueAll) ? [this.itemAllValue, ...this.dropdownData] : this.dropdownData;
   }
 
-  onChange($event) {
-    let id = $event.target.value;
-    let data;
-    for (let item of this.dropdownData) {
-      if (item.id === id) data = item;
-    }
-    this.onSelect.emit(id);
-  }
+  // onChange($event) {
+  //   let id = $event.target.value;
+  //   let data;
+  //   for (let item of this.dropdownData) {
+  //     if (item.id === id) data = item;
+  //   }
+  //   this.onSelect.emit(id);
+  // }
 
   selectedRow(data) {
     this.title = data.name;
-    this.onSelect.emit(data.code);
+    this.onSelect.emit(data);
   }
 
   onKeyUpSearch($event) {

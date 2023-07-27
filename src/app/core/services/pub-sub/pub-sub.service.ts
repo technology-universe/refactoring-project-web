@@ -63,4 +63,13 @@ export class PubSubService {
   onFillingCoordinates(data: object){
     this.onFillingCoordinatesSubject.next(data);
   }
+
+  //event toggle footer
+  public onToggleFooterSubject = new Subject<boolean>();
+  onToggleFooterSubjectEvent = this.onToggleFooterSubject.asObservable();
+
+  onToggleFooter(isShowFooter: boolean){
+    localStorage.setItem('isShowFooter', isShowFooter.toString());
+    this.onToggleFooterSubject.next(isShowFooter);
+  }
 }

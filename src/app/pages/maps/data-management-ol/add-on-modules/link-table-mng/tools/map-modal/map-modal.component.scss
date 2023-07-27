@@ -16,7 +16,8 @@
     position: absolute; 
     top:1rem; 
     left:1rem; 
-    width: 25rem!important; 
+    width: 25rem!important;
+    height: calc(100% - 2rem);
     z-index: 1000; 
     padding: 1rem; 
     background-color: white; 

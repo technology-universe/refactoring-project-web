@@ -143,6 +143,13 @@ const routes: Routes = [
             (m) => m.ReportFormManagementModule
           ),
       },
+      {
+        path: SystemRoutingEnum.INTRODUCE,
+        loadChildren: () =>
+          import('./introduce/introduce.module').then(
+            (m) => m.IntroduceModule
+          ),
+      },
       { path: '**', redirectTo: SystemRoutingEnum.ERROR },
     ],
   },

@@ -17,6 +17,9 @@ import { LineString, Point, Polygon } from 'ol/geom';
 import { Icon, Style } from 'ol/style';
 import { DrawType } from '@app/core/map-ol/enums/drawType';
 import { PositionType } from '@app/core/map-ol/enums/positionType';
+import { Subscription } from 'rxjs';
+import { PubSubService } from '@app/core/services/pub-sub/pub-sub.service';
+import { delay } from 'rxjs/operators';
 
 @Component({
   selector: 'app-survey-history',
@@ -56,6 +59,12 @@ export class SurveyHistoryComponent implements AfterViewInit {
 
   //#endregion
 
+  //#region Variable (Permission)
+  
+  private $toggleFooterSubjectEvent: Subscription;
+
+  //#endregion
+
   //#region Variable (Layer)
 
   private _listLayers: LayerListModel[] = [];
@@ -72,8 +81,13 @@ export class SurveyHistoryComponent implements AfterViewInit {
     private _mapService: MapOLService,
     private _layerListService: LayerListService,
     private _toastService: ToastrService,
-    private _authService: AuthService
-  ) { }
+    private _authService: AuthService,
+    private _pubSubService: PubSubService,
+  ) {
+    this.$toggleFooterSubjectEvent = this._pubSubService.onToggleFooterSubjectEvent.pipe(delay(500)).subscribe(data => {
+      this.handleRerenderMapAfterResizeBrowser();
+    });
+  }
 
   //#endregion
 
@@ -88,6 +102,10 @@ export class SurveyHistoryComponent implements AfterViewInit {
     this._registryFunctionLayer();
     this._registryFunctionLayerEvent();
     this._registryPopupTrackingData();
+  }
+
+  ngOnDestroy() {
+    this.$toggleFooterSubjectEvent.unsubscribe();
   }
 
   //#endregion
@@ -306,6 +324,10 @@ export class SurveyHistoryComponent implements AfterViewInit {
   //#endregion
 
   //#region Event (Map)
+
+  handleRerenderMapAfterResizeBrowser() {
+    this._map.updateSize();
+  }
 
   handleZoomToFeature($event) {
     const data = $event.data;

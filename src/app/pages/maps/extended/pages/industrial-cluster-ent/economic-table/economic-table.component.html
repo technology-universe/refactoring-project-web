@@ -1,0 +1,46 @@
+<ng-template #economicModal let-modal>
+    <div class="modal-header bg-white">
+        <h5 class="modal-title">{{title}}</h5>
+        <button type="button" class="close" data-dismiss="modal" aria-label="Close" (click)="close()">
+          <span aria-hidden="true">&times;</span>
+        </button>
+    </div>
+    <div class="modal-body bg-white">
+        <div class="row">
+            <div class="col-12 text-right">
+                <span class="badge---badge-success"><strong class="font-8">{{'global_amount' | translate }} : {{data.length}}</strong></span>
+            </div>
+            <div class="col-12">
+                <div class="group-infor">
+                    <div class="group-content" *ngIf="data.length > 0">
+                        <perfect-scrollbar class="scrollView" style="height: calc(50vh - 12rem);" [config]="scrollbarConfig">
+                        <table class="table table-striped">
+                            <thead>
+                                <tr>
+                                    <th style="width: 35%; height: 40px;">{{'global_code' | translate}}</th>
+                                    <th class="text-center" style="width: 65%;">{{'global_name' | translate}}</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr *ngFor="let item of data">
+                                    <td class="pl-3">
+                                        {{item.code}}
+                                    </td>
+                                    <td class="text-center">{{item.name}}</td>
+                                </tr>
+                            </tbody> 
+                        </table>
+                        </perfect-scrollbar>
+                    </div>
+                    <div class="group-content" *ngIf="data.length == 0">
+                        <i class="not-found-content">{{'Không có ngành nghề nào' | translate}}</i>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="modal-footer bg-white  text-right" style="height: 4rem;">
+        <button class="btn btn-secondary p-2 ml-2" (click)="modal.close('Save click')">{{'global_close' | translate}}</button>
+    </div>
+  </ng-template>
+

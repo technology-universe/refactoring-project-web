@@ -127,7 +127,7 @@ export class ReportService {
         return this.http.post(url, data);
     }
     getList(searchKey: string) {
-        const url = this.systemApiUrl.concat(LayerConstant.LAYER_LIST_GET_ALL).replace("{searchKey}", searchKey).replace("{funcCode}", "FMITDA,FMITDE");
+        const url = this.systemApiUrl.concat(LayerConstant.LAYER_LIST_GET_ALL).replace("{searchKey}", searchKey).replace("{funcCode}", "FMITDA,FMITDE,FMITDAE");
         return this.http.get(url);
     }
     saveReportCtrol(data: any) {
@@ -193,7 +193,9 @@ export class ReportService {
             .replace('{sortBy}', sortBy)
             .replace('{sortOrder}', sortOrder)
             .replace('{searchKey}', searchKey)
+        url = url.concat('&statistic=true')
         url = url.replace(/&+/g, '&');
+
         return this.http.get<any>(url)
     }
 

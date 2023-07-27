@@ -34,7 +34,7 @@ export class ExtendedComponent implements OnInit {
   }
 
   loadData(){
-      this.layerListService.getListByFuncCode("FMITDE", "asc", "name", "").subscribe(rs => {
+      this.layerListService.getListByFuncCode("FMITDE,FMITDAE", "asc", "name", "").subscribe(rs => {
         let result = rs as ApiReturnModel;
         if (result.code == 0) {
           this.listLayers = result.data as LayerListModel[];

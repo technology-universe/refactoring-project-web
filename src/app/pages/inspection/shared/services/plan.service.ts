@@ -73,8 +73,28 @@ export class PlanService {
         return this.http.get(url);
     }
 
+    createInspectionPlanDoc(data) {
+        const url = this.itdApiUrl.concat(InspectionConstant.CRUD_INSPECTION_PLAN_DOC).replace('/{id}', '');
+        return this.http.post(url, data);
+    }
+
+    updateInspectionPlanDoc(id, data) {
+        const url = this.itdApiUrl.concat(InspectionConstant.CRUD_INSPECTION_PLAN_DOC).replace('{id}', id);
+        return this.http.put(url, data);
+    }
+
+    deleteInspectionPlanDoc(id) {
+        const url = this.itdApiUrl.concat(InspectionConstant.CRUD_INSPECTION_PLAN_DOC).replace('{id}', id);
+        return this.http.delete(url);
+    }
+
     getDocByInspectionPlanCode(inspectionPlanCode: string) {
-        const url = this.itdApiUrl.concat(InspectionConstant.CRUD_INSPECTION_PLAN_DOC).replace("{inspectionPlanCode}", inspectionPlanCode);
+        const url = this.itdApiUrl.concat(InspectionConstant.CRUD_INSPECTION_PLAN_DOC_BY_CODE).replace("{inspectionPlanCode}", inspectionPlanCode);
+        return this.http.get(url);
+    }
+
+    getInspectionPlanById(id: string) {
+        const url = this.itdApiUrl.concat(InspectionConstant.GET_INSPECTION_PLAN_DOC_BY_ID).replace("{id}", id);
         return this.http.get(url);
     }
 

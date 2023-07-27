@@ -1,6 +1,7 @@
+import { DistrictModel, WardModel } from '@app/pages/category/shared/models/administrative-unit.model';
 import { FilesUploadModelV2 } from '@app/reused/shared/models/reused.model';
 import { ShapeModel } from '@app/shared/models/global.model';
-import { EconomicSectorModel } from '@app/shared/models/main.model';
+import {  EconomicSectorModel } from '@app/shared/models/main.model';
 
 export class ObjFieldModel {
   allowShare: number;
@@ -367,6 +368,7 @@ export class AgriProductManageModel {
     objClass: string;
     parentCode: string
   };
+  certifications: any[];
   levelCertificationCode: string;
   levelCertificationName: string;
   catogory: {
@@ -432,6 +434,7 @@ export class AgriProductManageModel {
   effectiveTime: string;
   note: string;
   files: FilesUploadModelV2[];
+  avatarUrl: string;
 }
 
 export class AgriFundManageModel {
@@ -444,3 +447,60 @@ export class AgriFundManageModel {
   id: string;
   content: string
 }
+
+export class IndustrialClusterEnt {
+  entCode: string;
+  taxCode: string;
+  industryName: string;
+  economicSectors: EconomicSectorModel[];
+  revenue: string;
+  amtForStateBudget: string;
+  humanResources: string;
+  aveIncomeOfWorker: string;
+  currLogId: string;
+  product: string;
+  censorshipStatus: {
+    code: string;
+    name: string;
+    objClass: string;
+    styleUI: string;
+  };
+  area: string;
+  projectStatus: {
+      code: string;
+      name: string;
+      objClass: string;
+      show: string;
+      id: string;
+  };
+  contact: string;
+  investmentFund: {
+    code: string;
+    name: string;
+    objClass: string;
+    show: string;
+    id: string;
+  };
+  totalInvestment: string;
+  landAreaOutCluster: string;
+  leasedLandArea: string;
+  consumptionMarket: string;
+  quantity: string;
+  ward: WardModel;
+  district: DistrictModel;
+  shape: ShapeModel
+  id: string;
+  code: string;
+  name: string;
+  address: string;
+  phoneNumber: string;
+  email: string;
+  status: {
+    code: string;
+    name: string;
+    objClass: string;
+    styleUI: string;
+  };
+  createdAt: string;
+  updatedAt: string;
+};

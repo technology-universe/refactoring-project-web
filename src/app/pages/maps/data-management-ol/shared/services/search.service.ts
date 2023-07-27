@@ -23,6 +23,37 @@ export class SearchService {
     
     return this.http.get(url);
   }
+
+  public searchCombobox(layerCode:string, layerSubCode:string, sortBy:string){
+    let url = this.ITD_API_URL.concat(LayerConstant.LAYER_GET_LIST_DATA_COMBOBOX)
+    .replace("{layer_code}", layerCode)
+    .replace("{sortBy}", sortBy);
+    
+    if (layerSubCode) url = url.replace("{layer_subCode}", layerSubCode);
+    else url = url.replace("/{layer_subCode}", "");
+
+    return this.http.get(url);
+  }
+  public searchById(layerCode:string, layerSubCode:string, id: string){
+    let url = this.ITD_API_URL.concat(LayerConstant.LAYER_DETAIL_DATA)
+    .replace("{layer_code}", layerCode)
+    .replace("{data_id}", id);
+    
+    if (layerSubCode) url = url.replace("{layer_subCode}", layerSubCode);
+    else url = url.replace("/{layer_subCode}", "");
+
+    return this.http.get(url);
+  }
+  public searchByCode(layerCode:string, layerSubCode:string, code: string){
+    let url = this.ITD_API_URL.concat(LayerConstant.LAYER_DETAIL_DATA_BY_CODE)
+    .replace("{layer_code}", layerCode)
+    .replace("{code}", code);
+    
+    if (layerSubCode) url = url.replace("{layer_subCode}", layerSubCode);
+    else url = url.replace("/{layer_subCode}", "");
+
+    return this.http.get(url);
+  }
   
   public searchListPaging(layerCode: string, layerSubCode: string, page: number, sort: string, sortBy: string, searchKey: string) {
     let url = this.ITD_API_URL.concat(LayerConstant.LAYER_GET_LIST_PAGING_DATA)

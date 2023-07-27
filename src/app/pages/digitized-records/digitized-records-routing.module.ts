@@ -9,25 +9,28 @@ import { EditDigitizedRecordsComponent } from './edit-digitized-records/edit-dig
 const routes: Routes = [
   {
     path: '',
-    canActivate: [AuthGuard], component: DigitizedRecordsComponent
+    canActivate: [AuthGuard],
+    component: DigitizedRecordsComponent,
   },
   {
     path: 'create',
-    canActivate: [AuthGuard], component: CreateDigitizedRecordComponent 
+    canActivate: [AuthGuard],
+    component: CreateDigitizedRecordComponent,
   },
   {
     path: 'edit/:id',
-    canActivate: [AuthGuard], component: EditDigitizedRecordsComponent 
+    canActivate: [AuthGuard],
+    component: EditDigitizedRecordsComponent,
   },
   {
-    path: 'detail',
-
-    canActivate: [AuthGuard], component: DetailRecordsComponent 
+    path: 'detail/:id',
+    canActivate: [AuthGuard],
+    component: DetailRecordsComponent,
   },
 ];
 
 @NgModule({
   imports: [RouterModule.forChild(routes)],
-  exports: [RouterModule]
+  exports: [RouterModule],
 })
-export class DigitizedRecordsRoutingModule { }
+export class DigitizedRecordsRoutingModule {}

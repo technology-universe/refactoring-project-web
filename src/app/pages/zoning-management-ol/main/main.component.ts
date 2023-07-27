@@ -53,6 +53,8 @@ import { AddOnWidgetComponent } from '../widgets/add-on-widget/add-on-widget.com
 import { ActivatedRoute } from '@angular/router';
 import { BasicService } from '@app/core/services/basic/basic.service';
 import { GlobalVariables } from '@app/core/constant/global-variables';
+import { delay } from 'rxjs/operators';
+import { Subscription } from 'rxjs';
 
 @Component({
   selector: 'app-main',
@@ -173,6 +175,8 @@ export class MainComponent implements AfterViewInit {
   //#endregion
 
   //#region Variable (Permission)
+  
+  private $toggleFooterSubjectEvent: Subscription;
 
   //#endregion
 
@@ -231,6 +235,10 @@ export class MainComponent implements AfterViewInit {
       this.selectedFeatureLayerCode = data.layerCode ?? "";
       this.selectedFeatureLayerSubCode = data.layerSubCode ?? "";
     })
+
+    this.$toggleFooterSubjectEvent = this.pubSubService.onToggleFooterSubjectEvent.pipe(delay(500)).subscribe(data => {
+      this.handleRerenderMapAfterResizeBrowser();
+    });
   }
 
   //#endregion
@@ -285,6 +293,10 @@ export class MainComponent implements AfterViewInit {
     //   }
     // });
     this.openLayerlist();
+  }
+
+  ngOnDestroy() {
+    this.$toggleFooterSubjectEvent.unsubscribe();
   }
 
   //#endregion
@@ -707,6 +719,10 @@ export class MainComponent implements AfterViewInit {
   //#endregion
 
   //#region Event (Map)
+
+  handleRerenderMapAfterResizeBrowser() {
+    this._map.updateSize();
+  }
 
   handleZoomToFeature($event) {
     const data = $event.data;

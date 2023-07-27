@@ -5,6 +5,13 @@ export const environment = {
   production: false,
   PROVINCE_CODE: '74',
   PROVINCE_NAME: 'Bình Dương',
+  INFORMATION: {
+    INFO_NAME: 'Sở công thương tỉnh ...',
+    INFO_ADDRESS: 'Trung tâm Hành chính tỉnh ...',
+    INFO_EMAIL: 'soct@dev.gov.vn',
+    INFO_PHONE: '(+84) 012 3456789',
+    INFO_LOGO: '/assets/images/logo/logo.png',
+  },
   HOST_NAME_API: hostname,
   HOST_NAME_ORIGIN: hostNameOrigin,
   BASE_HREF: '/dmit',

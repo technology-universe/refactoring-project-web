@@ -53,6 +53,11 @@ export class AutoFormComponent implements OnInit {
     return AutoFormRegex.AutoValidate(type, value, maxSize, minSize, maxValue, minValue);
   }
 
+  onSelect($event, item) {
+    item.value.object = $event;
+    item.value.value = $event.code;
+  }
+
   onChangeInput(){
     this.onFormChange.emit(this.data);
   }
@@ -92,7 +97,7 @@ export class AutoFormComponent implements OnInit {
 
   onSelectUnitField(event, unitField): void {
     if (!unitField?.key) return;
-    this.data[unitField.key].value = event;
+    this.data[unitField.key].value = event?.code;
   }  
 
   getApiUrlComponent(item) {

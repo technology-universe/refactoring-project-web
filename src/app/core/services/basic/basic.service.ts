@@ -5,6 +5,7 @@ import { Subscription } from 'rxjs';
 import { Router, NavigationEnd, ActivatedRoute } from '@angular/router';
 import { ProvinceCode } from '@app/shared/enums/province-code';
 import { environment } from '@env/environment';
+import { HttpClient } from '@angular/common/http';
 
 @Injectable({
   providedIn: 'root'
@@ -19,6 +20,7 @@ export class BasicService {
     private routerService: Router,
     private _datePipe: DatePipe,
     private _decimalPipe: DecimalPipe,
+    private http: HttpClient
   ) { 
     this.historyEvt = this.routerService.events.subscribe((event) => {
       if (event instanceof NavigationEnd) {
@@ -186,5 +188,9 @@ export class BasicService {
         }
         return data?.name ?? '';
     }
+  }
+
+  downloadFileByUrl(url) {
+    return this.http.get(url, { responseType: 'blob' });
   }
 }
