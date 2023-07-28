@@ -85,10 +85,18 @@ export const Constant = {
     SM_PERM_UPDATE: 'permission',
     //USER PERMISSION
     SM_UP_GET_LIST_BY_GP: 'userPermGroup?permissionGroupId={id}&searchKey={searchKey}',
+    SM_UP_GET_LIST_BY_USERID: 'userPermGroup?userId={id}&searchKey={searchKey}',
     SM_UP_CREATE: 'userPermGroup',
     SM_UP_DELETE_USER_FROM_GP: 'userPermGroup/{permGroupId}/{userId}',
     SM_UP_DELETE_ALL_UP_BY_USERID: 'userPermGroup/byUserId/{userId}',
     SM_UP_DELETE_ALL_UP_BY_GPID: 'userPermGroup/byPermGroup/{permGroupId}',
+    //PERMISSION AREA
+    SM_PA_GET_LIST: 'PermissionArea?permissionGroupCode={permissionGroupCode}&districtCode={districtCode}&searchKey={searchKey}',
+    SM_PA_GET_LIST_PAGING: 'PermissionArea?permissionGroupCode={permissionGroupCode}&districtCode={districtCode}&pageIndex={pageIndex}&pageSize={pageSize}&sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}',
+    SM_PA_GET_BY_USERID: 'PermissionArea/ByUserId',
+    SM_PA_GET_BY_GROUP_AREA: 'PermissionArea/ByGroupVsArea?permissionGroupId={permissionGroupId}&districtId={districtId}',
+    SM_PA_GET_BY_CONDITION: 'PermissionArea/Condition?permissionGroupId={permissionGroupId}&districtId={districtId}',
+    SM_PA_CRUD: 'PermissionArea/{id}',
     //Business Process Step
     SM_BPS_GET_LIST: 'busiProcStep?searchKey={searchKey}',
     SM_BPS_LIST_PAGING: 'busiProcStep/listPaging?pageIndex={page}&sortOrder={sort}&sortBy={sortBy}&searchKey={searchKey}',

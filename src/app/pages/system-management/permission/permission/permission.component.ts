@@ -8,6 +8,7 @@ import {
   ObjClassActionModel,
   FuncModuleModel,
   MenuActionModel,
+  PermissionAreaModel,
 } from '../../shared/models/permission.model';
 import { UserService } from '../../shared/services/user.service';
 import { ApiReturnModel } from '@shared/models/global.model';
@@ -25,6 +26,10 @@ import { CreateMenuPermissionComponent } from '../create-menu-permission/create-
 import { ConfirmModalComponent } from '@app/reused/confirm-modal/confirm-modal.component';
 import { combineLatest } from 'rxjs';
 import { PerfectScrollbarConfigInterface } from 'ngx-perfect-scrollbar';
+import { DistrictModel } from '@app/shared/models/main.model';
+import { AdministrativeUnitService } from '@app/pages/category/shared/services/administrative-unit.service';
+import { environment } from '@env/environment';
+import { map } from 'rxjs/operators';
 
 @Component({
   selector: 'obj-class-permission',
@@ -54,6 +59,13 @@ export class PermissionComponent implements OnInit {
   pageSize: number = 10;
   totalMenu: number = 0;
 
+  //sort area
+  sortArea: string = 'desc';
+  sortAreaBy: string = 'name';
+  pageArea: number = 1;
+  pageAreaSize: number = 10;
+  searchAreaKey: string = '';
+
   //search
   searchKey: string = '';
 
@@ -63,6 +75,8 @@ export class PermissionComponent implements OnInit {
 
   ////permission obj class
   showingData: ObjClassModel[] = [];
+  listArea: DistrictModel[] = [];
+  listPermissionArea: PermissionAreaModel[] = [];
   @ViewChild(CreatePermissionObjComponent) actionModal;
   @ViewChild(CreateMenuPermissionComponent)
   actionMenuModal: CreateMenuPermissionComponent;
@@ -90,13 +104,15 @@ export class PermissionComponent implements OnInit {
     public toast: ToastrService,
     public translate: TranslateService,
     public basicService: BasicService,
-    private mainService: MainService
+    private mainService: MainService,
+    private _administrativeUnitService: AdministrativeUnitService
   ) {}
 
   ngOnInit(): void {
     this.loadFuncModuleList();
     this.loadAllPermission();
     this.getListTreeMenu();
+    this.loadArea();
   }
 
   onSelectedGroupPermission(groupPermission: GroupPermissionModel) {
@@ -107,6 +123,7 @@ export class PermissionComponent implements OnInit {
     //sync permission
     this.loadPermissionByGroup(this.groupPermissionId);
     this.getListMenuByPermissionGroup(this.groupPermissionId);
+    this.PA_getList();
   }
 
   onDeleteGroupPermission() {
@@ -157,6 +174,20 @@ export class PermissionComponent implements OnInit {
     );
   }
 
+  loadArea() {
+    this._administrativeUnitService.getDistrictWithProviceCode(environment.PROVINCE_CODE,this.sortAreaBy,this.sortArea,this.searchAreaKey).toPromise().then(data => {
+      let result = data as ApiReturnModel
+      if (result.code === 0) {
+        this.listArea = result.data;
+      }
+      else {
+        if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
+      }
+    }, error => {
+      this.toast.error(error.message);
+    }) 
+  }
+
   onSelectFuncModule(data: any) {
     if (data.data) this.selectedFuncModuleCode = data.data.code;
     else this.selectedFuncModuleCode = '';
@@ -169,6 +200,12 @@ export class PermissionComponent implements OnInit {
     this.page = 1;
     this.searchKey = $event.search_string;
     this.loadObjClass(this.searchKey, this.selectedFuncModuleCode);
+  }
+
+  searchArea($event) {
+    this.pageArea = 1;
+    this.searchAreaKey = $event.search_string;
+    this.loadArea();
   }
 
   openUpdateObjClassModal(id: string) {
@@ -271,6 +308,17 @@ export class PermissionComponent implements OnInit {
     }
     return check;
   }
+  
+  Perm_area_checkBox(area: DistrictModel, id: string) {
+    let check = false;
+    if (!this.groupPermissionId) return check;
+
+    check = this.listPermissionArea?.some(permissionArea =>
+      permissionArea?.district?.id === area?.id &&
+      permissionArea?.permissionGroup?.id === this.groupPermissionId);
+
+    return check;
+  }
 
   Perm_disabled(objClass: ObjClassModel, id: string, action: string) {
     let disabled = false;
@@ -325,6 +373,36 @@ export class PermissionComponent implements OnInit {
     this.Perm_submitSaveChanges(data);
   }
 
+  Perm_area_onCheck(
+    area: DistrictModel,
+    check: boolean
+  ) {
+    if (!area) return;
+
+    if (!check) {
+      const permissionArea = this.listPermissionArea?.find(permissionArea =>
+        permissionArea?.district?.id === area?.id &&
+        permissionArea?.permissionGroup?.id === this.groupPermissionId);
+        
+      if (!permissionArea?.id) return;
+      this.PA_delete(permissionArea.id);
+      
+      return;
+    }
+
+    const isExist = this.listPermissionArea?.some(permissionArea =>
+      permissionArea?.district?.id === area?.id &&
+      permissionArea?.permissionGroup?.id === this.groupPermissionId);
+    if (isExist) return;
+
+    const data = {
+      district: area,
+      permissionGroup: this.selectedGroupPermission,
+    } as PermissionAreaModel;
+    
+    this.PA_create(data);
+  }
+
   Perm_checkboxAll(action: string) {
     let check = false;
     if (this.groupPermissionId) {
@@ -377,6 +455,48 @@ export class PermissionComponent implements OnInit {
       this.Perm_submitSaveChanges(data);
     }
   }
+  
+  Perm_area_checkboxAll() {
+    let check = false;
+    if (!this.groupPermissionId) return check;
+
+    check = this.listArea?.every(area => this.listPermissionArea?.some(permissionArea =>
+      permissionArea?.district?.id === area?.id &&
+      permissionArea?.permissionGroup?.id === this.groupPermissionId));
+
+    return check;
+  }
+
+  Perm_area_onCheckAll(isCheck: boolean) {
+    if (!isCheck) {
+      const listPA_delete = [];
+      for (const permissionArea of this.listPermissionArea) {
+        if (!permissionArea?.id) continue;
+        listPA_delete.push(this.permService.PA_delete(permissionArea.id));
+      }
+
+      this.PA_create_list(listPA_delete);
+
+      return;
+    }
+
+    const listPA_create = [];
+    for (const area of this.listArea) {
+      const isExist = this.listPermissionArea?.some(permissionArea =>
+        permissionArea?.district?.id === area?.id &&
+        permissionArea?.permissionGroup?.id === this.groupPermissionId);
+      if (isExist) continue;
+
+      const data = {
+        district: area,
+        permissionGroup: this.selectedGroupPermission,
+      } as PermissionAreaModel;
+      
+      listPA_create.push(this.permService.PA_create(data));
+    }
+
+    this.PA_create_list(listPA_create);
+  }
 
   Perm_submitSaveChanges(data: PermissionActionModel) {
     this.Perm_update(data);
@@ -421,6 +541,7 @@ export class PermissionComponent implements OnInit {
       }
     );
   }
+
   //#endregion
 
   //#region Menu
@@ -888,4 +1009,110 @@ export class PermissionComponent implements OnInit {
   }
 
   //#endregion
+
+  //#region Permission Area
+
+  PA_getList() {
+    this.permService.PA_getList(this.selectedGroupPermission.code, '', '').subscribe(
+      (rs) => {
+        const result = rs as ApiReturnModel;
+        if (result.code == 0) {
+          this.listPermissionArea = result.data as PermissionAreaModel[];
+        } else {
+          if (!this.authService.checkInvalidResponse(result))
+            this.toast.error(result.message);
+        }
+      },
+      (error) => {
+        this.toast.error(error.message);
+      }
+    );
+  }
+
+  PA_create(data: PermissionAreaModel) {
+    this.permService.PA_create(data).subscribe(
+      (rs) => {
+        const result = rs as ApiReturnModel;
+        if (result.code == 0) {
+          this.toast.success(
+            this.translate.instant('permission-perm-area_action_success')
+          );
+          this.PA_getList();
+        } else {
+          if (!this.authService.checkInvalidResponse(result))
+            this.toast.error(result.message);
+        }
+      },
+      (error) => {
+        this.toast.error(error.message);
+      }
+    );
+  }
+
+  PA_create_list(listPA_create) {
+    const result = combineLatest(listPA_create);
+    result.subscribe(
+      (listResponse) => {
+        const listResult = listResponse as ApiReturnModel[];
+        const result = listResult.find((response) => response.code != 0);
+        if (!result) {
+          this.toast.success(
+            this.translate.instant('permission-perm-area_action_success')
+          );
+          this.PA_getList();
+        } else {
+          if (!this.authService.checkInvalidResponse(result))
+            this.toast.error(result.message);
+        }
+      },
+      (error) => {
+        this.toast.error(error.message);
+      }
+    );
+  }
+
+  PA_delete(permissionAreaId: string) {
+    this.permService.PA_delete(permissionAreaId).subscribe(
+      (rs) => {
+        const result = rs as ApiReturnModel;
+        if (result.code == 0) {
+          this.toast.success(
+            this.translate.instant('permission-perm-area_action_success')
+          );
+          this.PA_getList();
+        } else {
+          if (!this.authService.checkInvalidResponse(result))
+            this.toast.error(result.message);
+        }
+      },
+      (error) => {
+        this.toast.error(error.message);
+      }
+    );
+  }
+
+  PA_delete_list(listPA_delete) {
+    const result = combineLatest(listPA_delete);
+    result.subscribe(
+      (listResponse) => {
+        const listResult = listResponse as ApiReturnModel[];
+        const result = listResult.find((response) => response.code != 0);
+        if (!result) {
+          this.toast.success(
+            this.translate.instant('permission-perm-area_action_success')
+          );
+          this.PA_getList();
+        } else {
+          if (!this.authService.checkInvalidResponse(result))
+            this.toast.error(result.message);
+        }
+      },
+      (error) => {
+        this.toast.error(error.message);
+      }
+    );
+  }
+
+  //#endregion
+
 }

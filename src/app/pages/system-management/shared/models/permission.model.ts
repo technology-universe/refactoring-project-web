@@ -1,3 +1,4 @@
+import { DistrictModel } from '@app/shared/models/main.model';
 import { UsersModel } from '../models/user.model';
 
 export class GroupPermissionModel {
@@ -66,6 +67,12 @@ export class PermissionActionModel {
   ​​​allowView: number
   objClass: ObjClassModel
   ​​​permissionGroup: GroupPermissionModel
+}
+
+export class PermissionAreaModel {
+  id: string;
+  ​​​permissionGroup: GroupPermissionModel;
+  district: DistrictModel
 }
 
 export class UserPermissionModel {
