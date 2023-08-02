@@ -193,7 +193,11 @@ export class ServiceDigitizedRecordsService {
       .replace("{id}", id);
     return this.http.delete(url);
   }
-
+  getExtension(code:string){
+    const url = this.systemApiUrl.concat(ContantDepartment.GET_TYPE_FILE)
+    .replace('{code}', code);
+    return this.http.get(url);
+  }
   uploadFile(file) {
     const formData = new FormData();
     formData.append("Files", file);

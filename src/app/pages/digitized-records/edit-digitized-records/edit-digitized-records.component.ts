@@ -95,7 +95,6 @@ export class EditDigitizedRecordsComponent implements OnInit {
   handleSubmit() {
     let check = true;
     let requirementData = AutoFormProcess.checkDataRequirement(this._returnData);
-    console.log(this.fileUrl,this.fileAttach);
     if(this.fileUrl && (!this.fileAttach || this.fileAttach.trim() == "")){
       check = false;
     }
