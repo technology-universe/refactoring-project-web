@@ -79,8 +79,8 @@ export class DigitizedRecordsComponent implements OnInit {
   departmentID: string = '';
   departmentCode: string = '';
   queryParam: string;
-  sort: string = 'asc';
-  sortBy: string = 'id';
+  sort: string = 'desc';
+  sortBy: string = 'issuedDate';
   typeCode: string = '';
   searchInput: string = '';
   admsProcedSectorCode: string = '';

@@ -125,13 +125,19 @@ export class CreateDigitizedRecordComponent implements OnInit {
   }
 
   handleSubmit() {
-    let requirementData = AutoFormProcess.checkDataRequirement(
-      this._returnData
-    );
-    if (requirementData.isValid) {
+    let check = true;
+    let requirementData = AutoFormProcess.checkDataRequirement(this._returnData);
+    console.log(this.fileUrl,this.fileAttach);
+    if(this.fileUrl && (!this.fileAttach || this.fileAttach.trim() == "")){
+      check = false;
+    }
+    if (requirementData.isValid && check == true) {
       let data = this.getFormData();
       this._create(data);
     } else {
+      if(check == false){
+        requirementData.invalidFields.push('Tên file đính kèm');
+      }
       let fields = requirementData.invalidFields.join(', ');
       this._toastService.error(
         this._translateService
@@ -232,7 +238,7 @@ export class CreateDigitizedRecordComponent implements OnInit {
   getFormData() {
     const data = AutoFormProcess.ProcessingDataToObject(this._returnData);
     data['Business'] = this._returnData['Business']?.object ?? this.baseEnt ;
-    data['FileName'] = this.fileAttach;
+    data['FileName'] = this.fileAttach; //+ this.file?.name?.slice(this.file.name.lastIndexOf('.')).toLowerCase();
     data['FileURL'] = this.fileUrl;
     data['FileSize'] = this.file?.fileSize?.toString() ?? null;
 
