@@ -123,7 +123,7 @@ export class ModalChangeUrlComponent implements OnInit {
       this.isDisabledSubmitImport = false;
     }
     else {
-      this.toast.error(this.translate.instant("digitized-records-import_invalid_file"));
+      this.toast.error(this.translate.instant("digitized-records-import_invalid_file").replace('{extension}',this.extension));
       this.isDisabledSubmitImport = true;
     }
     this.fileUpload = $event.target.files[0];
