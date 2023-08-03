@@ -4,7 +4,7 @@ import { ApiReturnModel } from '@app/shared/models/global.model';
 import { ModalDismissReasons, NgbModal, NgbModalRef } from '@ng-bootstrap/ng-bootstrap';
 import { TranslateService } from '@ngx-translate/core';
 import { ToastrService } from 'ngx-toastr';
-import { fileUpload } from '../../share/modal/model';
+import { FileType, fileUpload } from '../../share/modal/model';
 import { ServiceDigitizedRecordsService } from '../../share/service/service-digitized-records.service';
 
 @Component({
@@ -25,10 +25,10 @@ export class ModalChangeUrlComponent implements OnInit {
   closeResult: string;
   file: fileUpload;
   isDisabledSubmitImport: boolean = true;
-  extension:string;
   modalTitle:string;
   title:string;
   subTitle:string;
+  fileType: FileType;
 
   constructor(
     public toast: ToastrService,
@@ -50,8 +50,7 @@ export class ModalChangeUrlComponent implements OnInit {
     this.service.getExtension(this.code).subscribe(rs=>{
       let result = rs as ApiReturnModel;
       if (result.code == 0) {
-        let find = result.data.find(d=>d.code.toLowerCase() == this.code.toLowerCase())
-        this.extension = find.fileExtensions;;
+        this.fileType = result.data.find(d=>d?.code?.toLowerCase() == this?.code?.toLowerCase());
       } else {
         if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
       }
@@ -115,20 +114,35 @@ export class ModalChangeUrlComponent implements OnInit {
 
 
   onFileSelected($event) {
+    this.isDisabledSubmitImport = true;
     if (this.fileUpload) this.fileUpload = null;
     // if (this.fileUpload.type === "application/vnd.openxmlformats-officedocument.wordprocessingml.document" || this.fileUpload.type ==='application/pdf') {
     //   this.isDisabledSubmitImport = false;
     // }
-    if(this.extension.includes($event.target.files[0].name.split('.').pop())){
-      this.isDisabledSubmitImport = false;
+
+    const file = $event.target.files[0];
+    const nextSibling = $event?.target?.nextElementSibling;
+    const defaultTitle = this.translate.instant('global_records-choosing-file');
+    if (nextSibling) nextSibling.innerText = file?.name ?? defaultTitle;
+    if (!file) return;
+
+    const extension = this.fileType.fileExtensions;
+    const uploadSize = Number(this.fileType.uploadSize);
+
+    // Check File extension
+    const fileExtension = file?.name?.split('.')?.pop();
+    if(!extension.includes(fileExtension?.toLowerCase())){
+      this.toast.error(this.translate.instant("digitized-records-import_invalid_file").replace('{extension}', extension));
+      return;
     }
-    else {
-      this.toast.error(this.translate.instant("digitized-records-import_invalid_file").replace('{extension}',this.extension));
-      this.isDisabledSubmitImport = true;
+
+    // Check File size
+    if (!isNaN(uploadSize) && (file?.size / 1024) > uploadSize) {
+      this.toast.error(this.translate.instant("digitized-records-import_invalid_file_size").replace('{uploadSize}', uploadSize));
+      return;
     }
-    this.fileUpload = $event.target.files[0];
-    var fileName = this.fileUpload.name;
-    var nextSibling = $event.target.nextElementSibling;
-    nextSibling.innerText = fileName;
+
+    this.fileUpload = file;
+    this.isDisabledSubmitImport = false;
   }
 }
