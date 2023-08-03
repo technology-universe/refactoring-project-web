@@ -18,13 +18,14 @@ export class ModalChangeUrlComponent implements OnInit {
   @Output() submit= new EventEmitter<string>()
   @Output() onUploadFile = new EventEmitter<object>()
   @Input() size: string;
+  code = 'PBOldDocFile';
   fileUpload: any;
   actionType: string;
   modalReference: NgbModalRef;
   closeResult: string;
   file: fileUpload;
   isDisabledSubmitImport: boolean = true;
-
+  extension:string;
   modalTitle:string;
   title:string;
   subTitle:string;
@@ -41,8 +42,23 @@ export class ModalChangeUrlComponent implements OnInit {
   }
 
   ngOnInit() {
+    this.code = 'PBOldDocFile';
+    this.getExtension();
   }
 
+  getExtension(){
+    this.service.getExtension(this.code).subscribe(rs=>{
+      let result = rs as ApiReturnModel;
+      if (result.code == 0) {
+        let find = result.data.find(d=>d.code.toLowerCase() == this.code.toLowerCase())
+        this.extension = find.fileExtensions;;
+      } else {
+        if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
+      }
+    }, error => {
+      this.toast.error(error.message);
+    })
+  }
   clickLink() {
     this.upload();
   }
@@ -99,21 +115,20 @@ export class ModalChangeUrlComponent implements OnInit {
 
 
   onFileSelected($event) {
-
     if (this.fileUpload) this.fileUpload = null;
-
-    this.fileUpload = $event.target.files[0];
-    if (this.fileUpload.type === "application/vnd.openxmlformats-officedocument.wordprocessingml.document" || this.fileUpload.type ==='application/pdf') {
+    // if (this.fileUpload.type === "application/vnd.openxmlformats-officedocument.wordprocessingml.document" || this.fileUpload.type ==='application/pdf') {
+    //   this.isDisabledSubmitImport = false;
+    // }
+    if(this.extension.includes($event.target.files[0].name.split('.').pop())){
       this.isDisabledSubmitImport = false;
     }
     else {
-      this.toast.error(this.translate.instant("digitized-records-import_invalid_file"));
+      this.toast.error(this.translate.instant("digitized-records-import_invalid_file").replace('{extension}',this.extension));
       this.isDisabledSubmitImport = true;
     }
-
+    this.fileUpload = $event.target.files[0];
     var fileName = this.fileUpload.name;
     var nextSibling = $event.target.nextElementSibling;
     nextSibling.innerText = fileName;
-
   }
 }

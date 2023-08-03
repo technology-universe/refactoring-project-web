@@ -93,13 +93,18 @@ export class EditDigitizedRecordsComponent implements OnInit {
   }
 
   handleSubmit() {
-    let requirementData = AutoFormProcess.checkDataRequirement(
-      this._returnData
-    );
-    if (requirementData.isValid) {
+    let check = true;
+    let requirementData = AutoFormProcess.checkDataRequirement(this._returnData);
+    if(this.fileUrl && (!this.fileAttach || this.fileAttach.trim() == "")){
+      check = false;
+    }
+    if (requirementData.isValid && check == true) {
       let data = this.getFormData();
       this._update(this.dataId, data);
     } else {
+      if(check == false){
+        requirementData.invalidFields.push('Tên file đính kèm');
+      }
       let fields = requirementData.invalidFields.join(', ');
       this._toastService.error(
         this._translateService

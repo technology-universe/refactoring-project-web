@@ -1686,7 +1686,7 @@
     "digitized-records_change_file_url": "Đổi file đính kèm",
     "digitized-records_upload_file_url_new": "Tải lên file đính kèm thay thế file đính kèm hiện tại",
     "digitized-records_choice_upload_file": "Chọn file đính kèm upload",
-    "digitized-records-import_invalid_file": "Tệp tải lên không hợp lệ. Gợi ý: Định dạng tệp tải lên phải là docx,pdf",
+    "digitized-records-import_invalid_file": "Tệp tải lên không hợp lệ. Gợi ý: Định dạng tệp tải lên phải là {extension}",
     "digitized-records-legal-rep": "Tên người đại diện",
     "digitized-records-branch-code": "Mã chi nhánh/cửa hàng",
     "digitized-records-phone-number": "Số điện thoại",

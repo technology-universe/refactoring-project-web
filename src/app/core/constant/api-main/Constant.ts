@@ -793,6 +793,8 @@ export const Constant = {
     UPLOAD_DOC_FILE_OLD:'File/uploadNew',
     CREATE_DOC_FILE_OLD:'PBOldDocFile',
 
+    GET_TYPE_FILE: 'SysFileType?Code={code}',
+
     // Chemistry
     CHEMISTRY_CRUD: 'Chemistry/{id}',
     CHEMISTRY_GET_BY_CAS: 'Chemistry/byCAS/{cas}',

@@ -47,8 +47,9 @@
                 <div class="row popup-row align-items-center">
                   <div class="col-5 p-1">
                     <span class="popup-content-title font-weight-bold"
-                      >{{ 'digitized-records-file-attach' | translate }}:</span
+                      >{{ 'digitized-records-file-attach' | translate }}</span
                     >
+                    <span *ngIf="fileUrl" class="text-danger"> *</span>:
                   </div>
                   <div class="col-7 p-1">
                     <input
