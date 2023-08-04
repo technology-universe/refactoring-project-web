@@ -1,298 +1,233 @@
 <div class="content-wrapper">
-    <div class="page-header">
-        <h3 class="page-title text-uppercase">
-            <button class="btn btn-exit" title="{{'global_back' | translate}}" (click)="back()"><em
-                    class="mdi mdi-keyboard-backspace"></em> </button> {{'sidebar-menu-digitized-records' |
-            translate}}
-        </h3>
-        <nav class="breadcrumb-nav" aria-p="breadcrumb">
-            <ol class="breadcrumb">
-                <li class="breadcrumb-item"><a href="javascript:;"
-                        class="cursor-disabled">{{'sidebar-menu-digitized-records' | translate}}</a></li>
-                <li class="breadcrumb-item active">{{'digitized-records-create' |
-                    translate}}
-                </li>
-            </ol>
-        </nav>
-    </div>
-    <div class="card full-height">
-        <div class="card-body">
-            <h4>{{'digitized-records-create' | translate}}</h4>
-            <div class="row">
-                <div class="col-lg-6 col-md-12">
-                    <div class="row mt-0">
-                        <label for="unit" class=" col-lg-3 col-md-4 font-weight-bold ">{{'digitized-records-id' |
-                            translate}} <span class="obligatory ml-2"> *</span></label>
-                        <div class="col-lg-7 col-md-7 boxInput">
-                            <input type="text" class="" id="idDoc" [(ngModel)]="idDoc"
-                                placeholder="{{'digitized-records-id' | translate}}">
-                        </div>
-                    </div>
-                    <div class="row mt-0">
-                        <label for="deparmant"
-                            class=" col-lg-3 col-md-4 font-weight-bold ">{{'digitized-records-deparment' |
-                            translate}}<span class="obligatory ml-2"> *</span></label>
-
-                        <selectbox-w-search #departmentSelectboxId id="deparmant" class="selectbox col-lg-7 col-md-7 boxwidth"
-                            [searchId]="'searchWidgetAttributesId'" [data]="departmentList" [title]="selectboxTitle"
-                            (onSelect)="onChangeDepartment($event)">
-                        </selectbox-w-search>
-                    </div>
-                    <div class="row mt-0">
-                        <label for="sectors"
-                            class=" col-lg-3 col-md-4 font-weight-bold ">{{'digitized-records-business-code'
-                            | translate}} <span class="obligatory ml-2"> *</span>
-                        </label>
-                        <div class="col-lg-7 col-md-7 boxInput">
-                            <input type="text" class="" id="businessCode" [(ngModel)]="businessCode"
-                                placeholder="{{'digitized-records-business-code' | translate}}">
-                        </div>
-                    </div>
-                    <div class="row mt-0">
-                        <label for="sectors"
-                            class=" col-lg-3 col-md-4 font-weight-bold ">{{'digitized-records-business-name'
-                            | translate}}
-                        </label>
-                        <div class="col-lg-7 col-md-7 boxInput">
-                            <input type="text" class="" id="businessName" [(ngModel)]="businessName"
-                                placeholder="{{'digitized-records-business-name' | translate}}">
-                        </div>
-                    </div>
-                    <div class="row mt-0">
-                        <label for="sectors"
-                            class=" col-lg-3 col-md-4 font-weight-bold ">{{'digitized-records-text-number'
-                            | translate}}
-                        </label>
-                        <div class="col-lg-7 col-md-7 boxInput">
-                            <input type="text" class="" id="textNumber" [(ngModel)]="textNumber"
-                                placeholder="{{'digitized-records-text-number' | translate}}">
-                        </div>
-                    </div>
-                    <div class="row mt-0">
-                        <label for="sectors"
-                            class=" col-lg-3 col-md-4 font-weight-bold ">{{'digitized-records-issued-agency' |
-                            translate}}
-                        </label>
-                        <div class="col-lg-7 col-md-7 boxInput">
-                            <input type="text" [(ngModel)]="issuedAgency"
-                                placeholder="{{'digitized-records-issued-agency' | translate}}">
-                        </div>
-                    </div>
-                    <div class="row mt-0">
-                        <label for="deparmant"
-                            class=" col-lg-3 col-md-4 font-weight-bold ">{{'digitized-records-adms-proced-sector' |
-                            translate}}<span class="obligatory ml-2"> *</span></label>
-                        <selectbox-w-search #fieldSelectboxId id="adms" class="selectbox col-lg-7 col-md-7 boxwidth"
-                            [searchId]="'searchWidgetAdmstrProcedSectorId'" [data]="admstrProcedSector"
-                            title="digitized-records-adms-proced-sector"
-                            (onSelect)="onChangeAdmstrProcedSector($event)">
-                        </selectbox-w-search>
-                    </div>
-                    <div *ngIf="isShowChemical">
-                        <div class="row mt-0">
-                            <label for="sectors"
-                                class=" col-lg-3 col-md-4 font-weight-bold ">{{'digitized-records-chemical-name' |
-                                translate}}
-                            </label>
-                            <div class="col-lg-7 col-md-7 boxInput">
-                                <input type="text" [(ngModel)]="chemicalName"
-                                    placeholder="{{'digitized-records-chemical-name' | translate}}">
-                            </div>
-                        </div>
-                        <div class="row mt-0">
-                            <label for="sectors"
-                                class=" col-lg-3 col-md-4 font-weight-bold ">{{'digitized-records-issued-cas' |
-                                translate}}
-                            </label>
-                            <div class="col-lg-7 col-md-7 boxInput">
-                                <input type="text" [(ngModel)]="cas"
-                                    placeholder="{{'digitized-records-issued-cas' | translate}}">
-                            </div>
-                        </div>
-                    </div>
-                    <div *ngIf="isShowEnegy">
-                        <div class="row mt-0">
-                            <label for="sectors"
-                                class=" col-lg-3 col-md-4 font-weight-bold ">{{'digitized-records-issued-supplier' |
-                                translate}}
-                            </label>
-                            <div class="col-lg-7 col-md-7 boxInput">
-                                <input type="text" [(ngModel)]="supplier"
-                                    placeholder="{{'digitized-records-issued-supplier' | translate}}">
-                            </div>
-                        </div>
-                        <div class="row mt-0">
-                            <label for="sectors"
-                                class=" col-lg-3 col-md-4 font-weight-bold ">{{'digitized-records-issued-area' |
-                                translate}}
-                            </label>
-                            <div class="col-lg-7 col-md-7 boxInput">
-                                <input type="number" [(ngModel)]="area"
-                                    placeholder="{{'digitized-records-issued-area' | translate}}">
-                            </div>
-                        </div>
-                        <div class="row mt-0">
-                            <label for="sectors"
-                                class=" col-lg-3 col-md-4 font-weight-bold ">{{'digitized-records-issued-total-labors' |
-                                translate}}
-                            </label>
-                            <div class="col-lg-7 col-md-7 boxInput">
-                                <input type="number" [(ngModel)]="totalLabors" 
-                                    placeholder="{{'digitized-records-issued-total-labors' | translate}}">
-                            </div>
-                            <div *ngIf="error" class="obligatory">{{'digitized-records-issued-total-labors-error' |
-                                translate}}</div>
-                        </div>
-                    </div>
-
-
-
-
-
-
-                </div>
-                <div class="col-lg-6 col-md-12">
-                    <div class="row mt-0">
-                        <label for="sectors"
-                            class=" col-lg-3 col-md-4 font-weight-bold ">{{'digitized-records-file-attach' |
-                            translate}}
-                        </label>
-                        <div class="col-lg-7 col-md-7 boxInput">
-                            <input type="text" class="" id="fileAttach" [(ngModel)]="fileAttach"
-                                placeholder="{{'digitized-records-file-attach' | translate}}">
-                        </div>
-                    </div>
-                    <div class="row mt-0">
-                        <label for="sectors" class=" col-lg-3 col-md-4 font-weight-bold ">{{'digitized-records-name' |
-                            translate}}
-                            <span class="obligatory ml-2"> *</span></label>
-                        <div class="col-lg-7 col-md-7 boxInput">
-                            <input type="text" class="" id="name" [(ngModel)]="name"
-                                placeholder="{{'digitized-records-name' | translate}}">
-                        </div>
-                    </div>
-                    <div class="row mt-0">
-                        <label for="sectors" class=" col-lg-3 col-md-4 font-weight-bold ">{{'digitized-records-type' |
-                            translate}}
-                        </label>
-                        <div class="col-lg-7 col-md-7 boxInput">
-                            <input type="text" [(ngModel)]="type"
-                                placeholder="{{'digitized-records-type' | translate}}">
-                        </div>
-                    </div>
-                    <div class="row mt-0">
-                        <label for="sectors"
-                            class=" col-lg-3 col-md-4 font-weight-bold ">{{'digitized-records-issued-date' |
-                            translate}}
-                        </label>
-                        <div class="col-lg-7 col-md-7 boxInput">
-                            <input type="date" [(ngModel)]="issuedDate"
-                                placeholder="{{'digitized-records-issued-date' | translate}}">
-                        </div>
-                    </div>
-                    <div class="row mt-0">
-                        <label for="sectors"
-                            class=" col-lg-3 col-md-4 font-weight-bold ">{{'digitized-records-expired-date' |
-                            translate}}
-                        </label>
-                        <div class="col-lg-7 col-md-7 boxInput">
-                            <input type="date" [(ngModel)]="expiredDate"
-                                placeholder="{{'digitized-records-expired-date' | translate}}">
-                        </div>
-                    </div>
-                    <div class="row mt-0">
-                        <label for="sectors" class=" col-lg-3 col-md-4 font-weight-bold ">{{'digitized-records-url' |
-                            translate}}
-                        </label>
-                        <div class="mb-2 custom-file col-lg-6 col-md-6">
-                            <input type="text" [(ngModel)]="fileUrl"
-                                placeholder="{{'global_records-choosing-file' | translate}}">
-                        </div>
-                        <div class="col-lg-1 col-md-1">
-                            <button (click)="openModal()" class="btn btn-icon text-info"
-                                title="{{'digitized-records_upload_file' | translate}}"><em
-                                    class="mdi mdi-upload"></em></button>
-                        </div>
-                    </div>
-
-                    <div *ngIf="isShowChemical">
-                        <div class="row mt-0">
-                            <label for="sectors"
-                                class=" col-lg-3 col-md-4 font-weight-bold ">{{'digitized-records-issued-chemical-formula'
-                                |
-                                translate}}
-                            </label>
-                            <div class="col-lg-7 col-md-7 boxInput">
-                                <input type="text" [(ngModel)]="chemicalFormula"
-                                    placeholder="{{'digitized-records-issued-chemical-formula' | translate}}">
-                            </div>
-                        </div>
-                        <div class="row mt-0">
-                            <label for="sectors"
-                                class=" col-lg-3 col-md-4 font-weight-bold ">{{'digitized-records-issued-chemical-properties'
-                                |
-                                translate}}
-                            </label>
-                            <div class="col-lg-7 col-md-7 boxInput">
-                                <input type="text" [(ngModel)]="chemicalProperties"
-                                    placeholder="{{'digitized-records-issued-chemical-properties' | translate}}">
-                            </div>
-                        </div>
-                    </div>
-                    <div *ngIf="isShowEnegy">
-                        <div class="row mt-0">
-                            <label for="sectors"
-                                class=" col-lg-3 col-md-4 font-weight-bold ">{{'digitized-records-issued-year-joint-key-ent'
-                                |
-                                translate}}
-                            </label>
-                            <div class="col-lg-7 col-md-7 boxInput">
-                                <select class="form-control custom-select" id="selectYear"
-                                    (change)="onChangeYear($event)">
-                                    <option class="title" value="null">
-                                        {{'statistic-range_by_time-year_selectbox_title' | translate}}</option>
-                                    <option *ngFor="let year of years" value="{{year}}">
-                                        {{'statistic-range_by_time-year_name' | translate}} {{year}}</option>
-                                </select>
-
-                            </div>
-                        </div>
-                        <div class="row mt-0">
-                            <label for="sectors"
-                                class=" col-lg-3 col-md-4 font-weight-bold ">{{'digitized-records-issued-type-energy' |
-                                translate}}
-                            </label>
-                            <div class="col-lg-7 col-md-7 boxInput">
-                                <input type="text" [(ngModel)]="typeEnergy"
-                                    placeholder="{{'digitized-records-issued-type-energy' | translate}}">
-                            </div>
-                        </div>
-                        <div class="row mt-0">
-                            <label for="sectors"
-                                class=" col-lg-3 col-md-4 font-weight-bold ">{{'digitized-records-issued-auditing-authority'
-                                |
-                                translate}}
-                            </label>
-                            <div class="col-lg-7 col-md-7 boxInput">
-                                <input type="text" [(ngModel)]="auditingAuthority"
-                                    placeholder="{{'digitized-records-issued-auditing-authority' | translate}}">
-                            </div>
-                        </div>
-                    </div>
-                </div>
+  <div class="page-header">
+    <h3 class="page-title text-uppercase">
+      <button
+        class="btn btn-exit"
+        title="{{ 'global_back' | translate }}"
+        (click)="handleBack()"
+      >
+        <em class="mdi mdi-keyboard-backspace"></em>
+      </button>
+      {{ 'sidebar-menu-digitized-records' | translate }}
+    </h3>
+    <nav class="breadcrumb-nav" aria-p="breadcrumb">
+      <ol class="breadcrumb">
+        <li class="breadcrumb-item">
+          <a href="javascript:;" class="cursor-disabled">{{
+            'sidebar-menu-digitized-records' | translate
+          }}</a>
+        </li>
+        <li class="breadcrumb-item active">
+          {{ 'digitized-records-create' | translate }}
+        </li>
+      </ol>
+    </nav>
+  </div>
+  <div class="card full-height">
+    <div class="card-body">
+      <div class="detail-page">
+        <div class="title">
+        <span>{{'digitized-records-create' | translate}}</span>
+        </div> 
+      <perfect-scrollbar
+        class="scrollView"
+        style="height: calc(100vh - 14rem)"
+        [config]="scrollbarConfig"
+      >
+        <div class="container">
+          <div class="row">
+            <div class="col-lg-6 col-md-12 pb-0">
+              <auto-form
+                [data]="_returnData"
+                [isCreatePage]="isCreatePage"
+                (onFormChange)="handleFormChange($event)"
+              ></auto-form>
             </div>
-        </div>
-        <div class="pt-3 d-flex justify-content-end mr-2">
-            <button [disabled]="disabled()" class="btn btn-success mr-2 p-2" (click)="submit()"
-                title="{{'global_submit' | translate}}"><em class="mdi mdi-check mr-2"></em>{{'global_submit' |
-                translate}}</button>
+            <div class="offset-lg-1 col-lg-5 col-md-12 pt-0">
+              <div class="row popup-row align-items-center">
+                <div class="col-5 p-1">
+                  <span class="popup-content-title font-weight-bold"
+                    >{{ 'digitized-records-file-attach' | translate }}</span
+                  >
+                  <span *ngIf="fileUrl" class="text-danger"> *</span>:
+                </div>
+                <div class="col-7 p-1">
+                  <input
+                    type="text"
+                    class="mb-2"
+                    id="fileAttach"
+                    [(ngModel)]="fileAttach"
+                    placeholder="{{
+                      'digitized-records-file-attach' | translate
+                    }}"
+                  />
+                </div>
+              </div>
 
-            <button class="btn btn-danger mr-2 p-2" title="{{'global_cancel' | translate}}" (click)="cancel()"><em
-                    class="mdi mdi-cancel mr-2"></em>{{'global_cancel' | translate}}</button>
-        </div>
-        <div class="card-footer">
+              <div class="row popup-row align-items-center">
+                <div class="col-5 p-1">
+                  <span class="popup-content-title font-weight-bold"
+                    >{{ 'digitized-records-url' | translate }}:</span
+                  >
+                </div>
+                <div class="col-6 p-1">
+                  <input
+                    type="text"
+                    class="mb-2"
+                    [readOnly]="true"
+                    [(ngModel)]="fileUrl"
+                    placeholder="{{
+                      'global_records-choosing-file' | translate
+                    }}"
+                  />
+                </div>
+                <div class="col-1 p-1">
+                  <button
+                    (click)="handleOpenModal()"
+                    class="btn btn-icon text-info"
+                    title="{{ 'digitized-records_upload_file' | translate }}"
+                  >
+                    <em class="mdi mdi-upload"></em>
+                  </button>
+                </div>
+              </div>
 
+              <!-- <ng-container *ngIf="isShowChemical">
+                <div class="row popup-row align-items-center">
+                  <div class="col-5 p-1">
+                    <span class="popup-content-title font-weight-bold"
+                      >{{
+                        'digitized-records-issued-chemical-formula' | translate
+                      }}:</span
+                    >
+                  </div>
+                  <div class="col-7 p-1">
+                    <input
+                      type="text"
+                      [(ngModel)]="chemicalFormula"
+                      placeholder="{{
+                        'digitized-records-issued-chemical-formula' | translate
+                      }}"
+                    />
+                  </div>
+                </div>
+
+                <div class="row popup-row align-items-center">
+                  <div class="col-5 p-1">
+                    <span class="popup-content-title font-weight-bold"
+                      >{{
+                        'digitized-records-issued-chemical-properties'
+                          | translate
+                      }}:</span
+                    >
+                  </div>
+                  <div class="col-7 p-1">
+                    <input
+                      type="text"
+                      [(ngModel)]="chemicalProperties"
+                      placeholder="{{
+                        'digitized-records-issued-chemical-properties'
+                          | translate
+                      }}"
+                    />
+                  </div>
+                </div>
+              </ng-container>
+
+              <ng-container *ngIf="isShowEnegy">
+                <div class="row popup-row align-items-center">
+                  <div class="col-5 p-1">
+                    <span class="popup-content-title font-weight-bold"
+                      >{{
+                        'digitized-records-issued-year-joint-key-ent'
+                          | translate
+                      }}:</span
+                    >
+                  </div>
+                  <div class="col-7 p-1">
+                    <select
+                      class="form-control custom-select"
+                      id="selectYear"
+                      (change)="handleChangeYear($event)"
+                    >
+                      <option class="title" value="null">
+                        {{
+                          'statistic-range_by_time-year_selectbox_title'
+                            | translate
+                        }}
+                      </option>
+                      <option *ngFor="let year of years" value="{{ year }}">
+                        {{ 'statistic-range_by_time-year_name' | translate }}
+                        {{ year }}
+                      </option>
+                    </select>
+                  </div>
+                </div>
+
+                <div class="row popup-row align-items-center">
+                  <div class="col-5 p-1">
+                    <span class="popup-content-title font-weight-bold"
+                      >{{
+                        'digitized-records-issued-type-energy' | translate
+                      }}:</span
+                    >
+                  </div>
+                  <div class="col-7 p-1">
+                    <input
+                      type="text"
+                      [(ngModel)]="typeEnergy"
+                      placeholder="{{
+                        'digitized-records-issued-type-energy' | translate
+                      }}"
+                    />
+                  </div>
+                </div>
+
+                <div class="row popup-row align-items-center">
+                  <div class="col-5 p-1">
+                    <span class="popup-content-title font-weight-bold"
+                      >{{
+                        'digitized-records-issued-auditing-authority'
+                          | translate
+                      }}:</span
+                    >
+                  </div>
+                  <div class="col-7 p-1">
+                    <input
+                      type="text"
+                      [(ngModel)]="auditingAuthority"
+                      placeholder="{{
+                        'digitized-records-issued-auditing-authority'
+                          | translate
+                      }}"
+                    />
+                  </div>
+                </div>
+              </ng-container> -->
+            </div>
+          </div>
         </div>
+      </perfect-scrollbar>
     </div>
+  </div> 
+    <div class="pt-3 d-flex justify-content-end mr-2">
+      <button
+        class="btn btn-success mr-2 p-2"
+        (click)="handleSubmit()"
+        title="{{ 'global_submit' | translate }}"
+      >
+        <em class="mdi mdi-check mr-2"></em>{{ 'global_submit' | translate }}
+      </button>
+
+      <button
+        class="btn btn-danger mr-2 p-2"
+        title="{{ 'global_cancel' | translate }}"
+        (click)="handleBack()"
+      >
+        <em class="mdi mdi-cancel mr-2"></em>{{ 'global_cancel' | translate }}
+      </button>
+    </div>
+    <div class="card-footer"></div>
+  </div>
 </div>
-<modal-change-url (submit)="updateURL($event)"></modal-change-url>
+<modal-change-url (onUploadFile)="handleUploadFile($event)"></modal-change-url>

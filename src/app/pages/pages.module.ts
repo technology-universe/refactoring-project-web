@@ -10,9 +10,10 @@ import { SharedModule } from '@shared/shared.module';
 import { PagesRoutingModule } from './pages-routing.module';
 import { PagesComponent } from './pages.component';
 import { SidebarComponent } from '@app/shared/sidebar/sidebar.component';
+import { FooterComponent } from '@app/shared/footer/footer.component';
 
 @NgModule({
-  declarations: [PagesComponent, SidebarComponent],
+  declarations: [PagesComponent, SidebarComponent, FooterComponent],
   imports: [
     PagesRoutingModule,
     NgbModule,

@@ -4,7 +4,7 @@ import {
   PermissionObjectModel, PermissionObjectActionModel, 
   PermissionActionModel,
   UserPermissionActionModel,
-  ObjClassActionModel, ObjClassModel
+  ObjClassActionModel, ObjClassModel, PermissionAreaModel
 } from '../models/permission.model';
 import { environment } from '@env/environment';
 import { HttpClient } from '@angular/common/http';
@@ -191,6 +191,11 @@ export class PermissionService {
     return this.http.get(url);
   }
 
+  UP_getListByUserId(id: string, searchKey: string){
+    const url = this.systemApiUrl.concat(Constant.SM_UP_GET_LIST_BY_USERID).replace("{id}", id).replace("{searchKey}", searchKey);    
+    return this.http.get(url);
+  }
+
   UP_create(data: UserPermissionActionModel){
     const url = this.systemApiUrl.concat(Constant.SM_UP_CREATE);    
     return this.http.post(url, data);
@@ -200,5 +205,86 @@ export class PermissionService {
     const url = this.systemApiUrl.concat(Constant.SM_UP_DELETE_USER_FROM_GP).replace("{permGroupId}", groupPermissionId).replace("{userId}", userId);   
     return this.http.delete(url);
   }
+  //#endregion
+
+  //#region Permission Area
+
+  PA_getList(
+    permissionGroupCode: string,
+    districtCode: string,
+    searchKey: string
+    ){
+    const url = this.systemApiUrl.concat(Constant.SM_PA_GET_LIST)
+    .replace("{permissionGroupCode}", permissionGroupCode)
+    .replace("{districtCode}", districtCode)
+    .replace("{searchKey}", searchKey);    
+    return this.http.get(url);
+  }
+
+  PA_getListPaging(
+    permissionGroupCode: string,
+    districtCode: string,
+    pageIndex: string,
+    pageSize: string,
+    sortBy: string,
+    sortOrder: string,
+    searchKey: string
+    ){
+    const url = this.systemApiUrl.concat(Constant.SM_PA_GET_LIST_PAGING)
+    .replace("{permissionGroupCode}", permissionGroupCode)
+    .replace("{districtCode}", districtCode)
+    .replace("{pageIndex}", pageIndex)
+    .replace("{pageSize}", pageSize)
+    .replace("{sortBy}", sortBy)
+    .replace("{sortOrder}", sortOrder)
+    .replace("{searchKey}", searchKey);    
+    return this.http.get(url);
+  }
+
+  PA_getListByUserId(){
+    const url = this.systemApiUrl.concat(Constant.SM_PA_GET_BY_USERID);    
+    return this.http.get(url);
+  }
+
+  PA_getListByCondition(
+    permissionGroupId: string,
+    districtId: string
+    ){
+    const url = this.systemApiUrl.concat(Constant.SM_PA_GET_BY_CONDITION)
+    .replace("{permissionGroupId}", permissionGroupId)
+    .replace("{districtId}", districtId);    
+    return this.http.get(url);
+  }
+
+  PA_getByGroupAndArea(
+    permissionGroupId: string,
+    districtId: string
+    ){
+    const url = this.systemApiUrl.concat(Constant.SM_PA_GET_BY_GROUP_AREA)
+    .replace("{permissionGroupId}", permissionGroupId)
+    .replace("{districtId}", districtId);    
+    return this.http.get(url);
+  }
+
+  PA_getById(id: string){
+    const url = this.systemApiUrl.concat(Constant.SM_PA_CRUD).replace("{id}", id);
+    return this.http.get(url);
+  }
+
+  PA_create(data: PermissionAreaModel){
+    const url = this.systemApiUrl.concat(Constant.SM_PA_CRUD).replace("{id}", '');
+    return this.http.post(url, data);
+  }
+
+  PA_update(id: string, data: PermissionAreaModel){
+    const url = this.systemApiUrl.concat(Constant.SM_PA_CRUD).replace("{id}", id);
+    return this.http.put(url, data);
+  }
+
+  PA_delete(id: string){
+    const url = this.systemApiUrl.concat(Constant.SM_PA_CRUD).replace("{id}", id);
+    return this.http.delete(url);
+  }
+
   //#endregion
 }

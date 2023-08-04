@@ -5,7 +5,7 @@
       <img *ngIf="!isDisabled" src="{{imgUrl}}" alt="" class="rounded-circle image" width="150">
     </div>
     <div class="modal-body  text-center">
-      <strong class="mb-2">{{"user-change_avatar-title" | translate}}</strong>
+      <strong class="mb-2">{{ title }}</strong>
       <p class="sub-title mt-3">{{"user-change_avatar-content" | translate}}</p>
       <div class="custom-file">
         <input type="file" class="form-control mb-2 custom-file-input" id="fileInput" (change)="onFileSelected($event)" accept="image/png, image/gif, image/jpeg">

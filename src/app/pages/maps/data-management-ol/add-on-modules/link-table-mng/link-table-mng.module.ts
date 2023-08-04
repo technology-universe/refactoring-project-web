@@ -15,11 +15,13 @@ import { CreateChildComponent } from './childs/create-child/create-child.compone
 import { AutoFormModule } from '@app/reused/auto-form/auto-form.module';
 import { FillCoordinatesInputComponent } from './tools/fill-coordinates-input/fill-coordinates-input.component';
 import { RefuseModalComponent } from './refuse-modal/refuse-modal.component';
+import { SelectionInsideLayerComponent } from './create/selection-inside-layer/selection-inside-layer.component';
 
 @NgModule({
   declarations: [
     LinkTableMngComponent, 
     CreateComponent, 
+    SelectionInsideLayerComponent, 
     SelectionOnMapComponent, 
     MapModalComponent, 
     ImportExcelComponent, 

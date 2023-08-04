@@ -1,207 +1,333 @@
-import { Component, OnInit, ViewChild } from "@angular/core";
-import { ActivatedRoute, Router } from "@angular/router";
-import { AuthService } from "@app/core/services/auth/auth.service";
-import { BasicService } from "@app/core/services/basic/basic.service";
+import { Component, OnInit, ViewChild } from '@angular/core';
+import { ActivatedRoute, Router } from '@angular/router';
+import { AuthService } from '@app/core/services/auth/auth.service';
+import { BasicService } from '@app/core/services/basic/basic.service';
 import {
   ApiReturnModel,
-  ChangeURLModel,
   ListPagingModel,
-} from "@app/shared/models/global.model";
-import { TranslateService } from "@ngx-translate/core";
-import { PerfectScrollbarConfigInterface } from "ngx-perfect-scrollbar";
-import { ToastrService } from "ngx-toastr";
-import { EditDigitizedRecordsComponent } from "./edit-digitized-records/edit-digitized-records.component";
-import { ViewRecordComponent } from "./reused/view-record/view-record.component";
-import { DataOld, department } from "./share/modal/model";
-import { ServiceDigitizedRecordsService } from "./share/service/service-digitized-records.service";
-import { ConfirmModalComponent } from "@reused/confirm-modal/confirm-modal.component";
-import { SelectboxWSearchComponent } from "@app/reused/selectbox-w-search/selectbox-w-search.component";
+} from '@app/shared/models/global.model';
+import { TranslateService } from '@ngx-translate/core';
+import { PerfectScrollbarConfigInterface } from 'ngx-perfect-scrollbar';
+import { ToastrService } from 'ngx-toastr';
+import { EditDigitizedRecordsComponent } from './edit-digitized-records/edit-digitized-records.component';
+import { ViewRecordComponent } from './reused/view-record/view-record.component';
+import { DataOld, department } from './share/modal/model';
+import { ServiceDigitizedRecordsService } from './share/service/service-digitized-records.service';
+import { ConfirmModalComponent } from '@reused/confirm-modal/confirm-modal.component';
+import { LayerListModel } from '@shared/models/layerlist.model';
+import { LayerListService } from '@core/services/layerlist/layerlist.service';
+import { UserPermissionService } from '@core/services/permission/services/user-permission.service';
+import { PermissionType } from '@core/services/permission/enums/permission.enum';
+import { Basic } from '@app/core/lib/basic';
+import { MainService } from '@app/core/services/main/main.service';
+import '../../core/extensions/string-extension';
+import { PopupConfig } from '@app/reused/shared/config/popup.config';
+import {
+  BaseEntModel,
+  ObjClassModel,
+  ObjectFieldModel,
+} from '@app/shared/models/main.model';
+import { param } from 'jquery';
 
 @Component({
-  selector: "app-digitized-records",
-  templateUrl: "./digitized-records.component.html",
-  styleUrls: ["./digitized-records.component.scss"],
+  selector: 'app-digitized-records',
+  templateUrl: './digitized-records.component.html',
+  styleUrls: ['./digitized-records.component.scss'],
 })
 export class DigitizedRecordsComponent implements OnInit {
-  type: string;
-  department: department[] = [];
-  admstrProcedSector: any[] = [];
-  totalDocs: number = 0;
-  page: number = 1;
-  pageSize: number = 10;
-  searchKey: string = "";
-  departmentID: string = "";
-  departmentCode: string = "";
-  queryParam: string;
-  sort: string = "asc";
-  sortBy: string = "id";
-  typeCode: string = "";
-  searchInput: string = "";
-  admsProcedSectorCode: string = "";
-  scrollbarConfig: PerfectScrollbarConfigInterface = {
-    suppressScrollX: false,
-  };
-  title: string = "global_delete_title";
-  subTitle: string = "global_delete_subtitle";
+  //#region Input, Output
+
   @ViewChild(ViewRecordComponent) modal: ViewRecordComponent;
   @ViewChild(EditDigitizedRecordsComponent)
   modalEdit: EditDigitizedRecordsComponent;
   @ViewChild(ConfirmModalComponent) confirmModal: ConfirmModalComponent;
-  @ViewChild('departmentSelectboxId') _selectboxDepartment: SelectboxWSearchComponent;
-  @ViewChild('fieldSelectboxId') _selectboxField: SelectboxWSearchComponent;
+
+  //#endregion
+
+  //#region Constant
+
+  private readonly ALL_OBJECT_CLASS: LayerListModel = {
+    code: '',
+    name: '--- Tất cả ---',
+  } as LayerListModel;
+
+  private readonly ALL_BASE_ENT: BaseEntModel = {
+    code: '',
+    name: '--- Tất cả ---',
+  } as BaseEntModel;
+
+  //#endregion
+
+  //#region Variable
+
+  private _notShowingFields: string[] =
+    PopupConfig.notShowingDigitizedRecordFields;
+
+  scrollbarConfig: PerfectScrollbarConfigInterface = {
+    suppressScrollX: false,
+  };
+
+  tabId: string = 'main';
+  type: string;
+  department: department[] = [];
+  admstrProcedSector: any[] = [];
+  totalDocs: number = 0;
+  totalSubDocs: number = 0;
+  page: number = 1;
+  pageSize: number = 10;
+  searchKey: string = '';
+  departmentID: string = '';
+  departmentCode: string = '';
+  queryParam: string;
+  sort: string = 'desc';
+  sortBy: string = 'issuedDate';
+  typeCode: string = '';
+  searchInput: string = '';
+  admsProcedSectorCode: string = '';
+  title: string = 'global_delete_title';
+  subTitle: string = 'global_delete_subtitle';
 
   listData: DataOld[] = [];
+  listSubData: DataOld[] = [];
   dataTableFilter: DataOld[] = [];
   dataTable: DataOld[] = [];
+  _permissionViewType: PermissionType = PermissionType.view;
+
+  get listLayers() {
+    return [this.ALL_OBJECT_CLASS, ...this._listLayers];
+  }
+  set listLayers(value: ObjClassModel[]) {
+    this._listLayers = value ?? [];
+  }
+
+  get listBaseEnt() {
+    return [this.ALL_BASE_ENT, ...this._listBaseEnt];
+  }
+  set listBaseEnt(value: BaseEntModel[]) {
+    this._listBaseEnt = value ?? [];
+  }
+
+  get objClass() {
+    return this._objClass ?? this.ALL_OBJECT_CLASS;
+  }
+  set objClass(value: ObjClassModel) {
+    this._objClass = value;
+  }
+
+  get baseEnt() {
+    return this._baseEnt ?? this.ALL_BASE_ENT;
+  }
+  set baseEnt(value: BaseEntModel) {
+    this._baseEnt = value;
+  }
+
+  _listLayers: ObjClassModel[] = [];
+  _listBaseEnt: BaseEntModel[] = [];
+  listObjField: ObjectFieldModel[] = [];
+
+  layerId: string = '';
+  _objClass: ObjClassModel;
+  _baseEnt: BaseEntModel;
+  objClassCode: string;
+  objSubClassCode: string;
+  businessCode: string;
+
+  //#endregion
+
+  //#region Constructor
 
   constructor(
-    public authService: AuthService,
-    public toast: ToastrService,
-    private service: ServiceDigitizedRecordsService,
-    public translate: TranslateService,
-    public routerService: Router,
-    public activatedRoute: ActivatedRoute,
-    public BasicService: BasicService,
-    public router: ActivatedRoute
+    private _userPermService: UserPermissionService,
+    private _layerListService: LayerListService,
+    private _authService: AuthService,
+    private _toastService: ToastrService,
+    private _serviceDigitizedRecordsService: ServiceDigitizedRecordsService,
+    private _translateService: TranslateService,
+    private _routerService: Router,
+    private _activatedRoute: ActivatedRoute,
+    private _basicService: BasicService,
+    private _mainService: MainService
   ) {
-    this.activatedRoute.queryParams.subscribe((data) => {
+    this._activatedRoute.queryParams.subscribe((data) => {
       this.page = data.docPage ? parseInt(data.docPage) : 1;
-      // this.searchKey = data.searchKey ? data.searchKey : "";
-      this.sort = data.sortOrder ? data.sortOrder : "asc";
-      this.sortBy = data.sortBy ? data.sortBy : "id";
+      this.searchKey = data.searchKey ? data.searchKey : '';
+      this.sort = data.sortOrder ? data.sortOrder : 'asc';
+      this.sortBy = data.sortBy ? data.sortBy : 'id';
 
-      if (!this.departmentID) {
-        this.departmentID = data.departmentCode
-          ? data.departmentCode
-          : "";
-        this.departmentCode = data.departmentCode ? data.departmentCode : "";
-      }
-      this.admsProcedSectorCode = data.admsProcedSectorCode
-        ? data.admsProcedSectorCode
-        : "";
-        
-      // if (this.searchKey) {
-      //   this.searchInput = decodeURIComponent(this.searchKey)
-      // }
-      // test
-      if (data.departmentID) {
-        this.departmentID = data.departmentID;
-      }
-      if (data.admsProcedSectorCode) {
-        this.admsProcedSectorCode = data.admsProcedSectorCode;
-      }
+      this.objClassCode = data?.objClassCode ?? '';
+      this.objSubClassCode = data?.objSubClassCode ?? '';
+      this.businessCode = data?.businessCode ?? '';
+
       this.changeUrl();
     });
   }
 
+  //#endregion
+
+  //#region Lifecycle Hook
+
   ngOnInit(): void {
-    this.getListDepartment();
     this.loadData();
-    // this.getAdmstrProcedSector();
-    
+    this._loadLayerList();
+    this._loadListObjField();
   }
 
-  search($event) {
+  //#endregion
+
+  //#region Event
+
+  handleSearch($event) {
     this.page = 1;
     this.searchKey = $event.search_string;
     this.loadData();
   }
 
-  getListDepartment() {
-    this.service.getListDepartment().subscribe(
+  handleChangeLayerSearchbox($event: any) {
+    this.page = 1;
+    this.layerId = $event.id;
+    this.objClass = $event?.data;
+    this.objClassCode = $event?.data?.code;
+    this.baseEnt = null;
+    this.businessCode = null;
+    this.loadData();
+    this._loadListBaseEnt();
+  }
+
+  handleChangeBaseEntSearchbox($event) {
+    this.page = 1;
+    this.baseEnt = $event?.data ?? '';
+    this.businessCode = $event?.data?.code;
+    this.loadData();
+  }
+
+  handleChangePage(e) {
+    this.page = e as number;
+    this.loadData();
+  }
+
+  handleViewFile(row) {
+    this.modal.open(row);
+  }
+
+  handleGoToDetailPage(row) {
+    this._routerService.navigate(['/digitized-records/detail', row.id]);
+  }
+
+  handleGoToEditPage(row) {
+    this._routerService.navigate(['/digitized-records/edit', row.id]);
+  }
+
+  handleOpenDeleteModal(row) {
+    this.confirmModal.open(row.id);
+  }
+
+  handleSubmitDelete(id) {
+    if (!id) return;
+    this._delete(id);
+  }
+
+  handleGoToCreatePage() {
+    this._routerService.navigate(['/digitized-records/create'], {queryParams: {objClassCode: this.objClassCode,businessCode: this.businessCode}});
+  }
+
+  handleChangeTab($event) {
+    this.tabId = $event.nextId;
+    this.page = 1;
+    this.loadData();
+  }
+
+  //#endregion
+
+  //#region Data
+
+  private _loadLayerList() {
+    this._layerListService
+      .getListByFuncCode('FMITDA,FMITDAE', 'asc', 'name', '')
+      .subscribe(
+        (rs) => {
+          let result = rs as ApiReturnModel;
+          if (result.code == 0) {
+            this.listLayers = result.data as LayerListModel[];
+            for (let layer of this.listLayers) {
+              if (!this.checkPermission(layer, this._permissionViewType))
+                this.listLayers = Basic.removeData(this.listLayers, layer);
+            }
+
+            this.objClass = this.listLayers.find(
+              (layer) =>
+                (layer.code === this.objClassCode &&
+                  layer.subCode === this.objSubClassCode) ||
+                layer.code === this.objClassCode
+            );
+
+            if (this.objClass) {
+              this._loadListBaseEnt();
+            }
+          } else {
+            if (!this._authService.checkInvalidResponse(result))
+              this._toastService.error(result.message);
+          }
+        },
+        (error) => {
+          this._toastService.error(error.message);
+        }
+      );
+  }
+
+  private _loadListBaseEnt() {
+    this._mainService
+      .getListBaseEnt(this.objClassCode ?? '', this.objSubClassCode ?? '')
+      .subscribe(
+        (rs) => {
+          let result = rs as ApiReturnModel;
+          if (result.code == 0) {
+            this.listBaseEnt = result.data;
+
+            this.baseEnt = this.listBaseEnt.find(
+              (baseEnt) => baseEnt.code === this.businessCode
+            );
+          } else {
+            if (!this._authService.checkInvalidResponse(result))
+              this._toastService.error(result.message);
+          }
+        },
+        (error) => {
+          this._toastService.error(error.message);
+        }
+      );
+  }
+
+  private _loadListObjField() {
+    this._layerListService.getLayerFields('PBOldDocFile', '').subscribe(
       (rs) => {
         let result = rs as ApiReturnModel;
         if (result.code == 0) {
-          let newArr = result.data;
-          let dataNull = {
-            name: "--- Chọn phòng ban ---",
-            code: "",
-          };
-          newArr.unshift(dataNull);
-          this.department = newArr;
-
-          if (this.departmentID) {
-            for (let i = 0; i < this.department.length; i++) {
-              if (this.department[i].code === this.departmentID) {
-                this._selectboxDepartment.selectedRow(this.department[i]);
-              }
-            }
-          } else {
-            this._selectboxDepartment.selectedRow(this.department[0]);
-          }
+          this.listObjField = result.data;
+          this.listObjField = this.listObjField.filter(
+            (objField) =>
+              !this._notShowingFields?.includes(objField?.code?.toLowerCase())
+          );
         } else {
-          if (!this.authService.checkInvalidResponse(result))
-            this.toast.error(result.message);
+          if (!this._authService.checkInvalidResponse(result))
+            this._toastService.error(result.message);
         }
       },
       (error) => {
-        this.toast.error(error.message);
-      }
-    );
-  }
-  onChangeAdmsProcedSector(e) {
-    this.admsProcedSectorCode = e.target.value;
-    this.loadData();
-  }
-  onChangeAdmsProcedSectorSearchbox(e) {
-    this.admsProcedSectorCode = e.data.code;
-    this.loadData();
-  }
-  onChangeDepartment(e) {
-    this.departmentID = e.target.value;
-    this.loadData();
-  }
-  onChangeDepartmentSearchbox(e) {
-    this.departmentID = e.data.code;
-    this.departmentCode = e.data.code;
-    this._selectboxField.refresh();
-    this.getAdmstrProcedSector();
-    this.loadData();
-  }
-
-  getAdmstrProcedSector() {
-    this.service.getAdmstrProcedSectorByDeparmentCode(this.departmentCode).subscribe(
-      (rs) => {
-        let result = rs as ApiReturnModel;
-        if (result.code == 0) {
-          let newArr = result.data;
-          let dataNull = {
-            name: "--- Lĩnh vực ---",
-            code: "",
-          };
-          newArr.unshift(dataNull);
-          this.admstrProcedSector = newArr;
-          
-          if (this.admsProcedSectorCode) {
-            for (let i = 0; i < this.admstrProcedSector.length; i++) {
-              if (this.admstrProcedSector[i].code === this.admsProcedSectorCode) {
-                this._selectboxField.selectedRow(this.admstrProcedSector[i]);
-              }
-            }
-          } else {
-            this._selectboxField.selectedRow(this.admstrProcedSector[0]);
-          }
-        } else {
-          if (!this.authService.checkInvalidResponse(result))
-            this.toast.error(result.message);
-        }
-      },
-      (error) => {
-        this.toast.error(error.message);
+        this._toastService.error(error.message);
       }
     );
   }
 
-  loadData() {
-    this.service
-      .getData(
+  private _loadData() {
+    this._serviceDigitizedRecordsService
+      .getDataV2(
         this.page,
+        this.pageSize,
         this.sortBy,
         this.sort,
         this.searchKey,
-        this.departmentID,
-        this.typeCode,
-        this.admsProcedSectorCode
+        this.objClassCode ?? '',
+        this.businessCode ?? ''
       )
       .subscribe(
         (rs) => {
@@ -214,34 +340,105 @@ export class DigitizedRecordsComponent implements OnInit {
             }
             this.totalDocs = data.totalElements;
           } else {
-            if (!this.authService.checkInvalidResponse(result))
-              this.toast.error(result.message);
+            if (!this._authService.checkInvalidResponse(result))
+              this._toastService.error(result.message);
           }
         },
         (error) => {
-          this.toast.error(error.message);
+          this._toastService.error(error.message);
         }
       );
   }
 
-  loadDataNotPag() {
-    if (this.departmentID == "") return;
-    this.service.getDataNotPag(this.departmentID).subscribe(
+  private _loadSubData() {
+    const objClassCode =
+      this.objClassCode === 'IndustrialCluster' && !this.businessCode
+        ? 'IndustrialClusterEnt'
+        : '';
+    this._serviceDigitizedRecordsService
+      .getSubDataV2(
+        this.page,
+        this.pageSize,
+        this.sortBy,
+        this.sort,
+        this.searchKey,
+        objClassCode,
+        this.baseEnt?.code ?? ''
+      )
+      .subscribe(
+        (rs) => {
+          let result = rs as ApiReturnModel;
+          if (result.code == 0) {
+            let data = result.data as ListPagingModel;
+            this.changeUrl();
+            if (data.content) {
+              this.listSubData = data.content as DataOld[];
+            }
+            this.totalSubDocs = data.totalElements;
+          } else {
+            if (!this._authService.checkInvalidResponse(result))
+              this._toastService.error(result.message);
+          }
+        },
+        (error) => {
+          this._toastService.error(error.message);
+        }
+      );
+  }
+
+  private _delete(id) {
+    this._serviceDigitizedRecordsService.delete(id).subscribe(
       (rs) => {
         let result = rs as ApiReturnModel;
         if (result.code == 0) {
-          let data = result.data;
-          this.checkData(data);
-          this.changeUrl();
+          this._toastService.success(result.message);
+          this.confirmModal.close();
+          this._loadData();
         } else {
-          if (!this.authService.checkInvalidResponse(result))
-            this.toast.error(result.message);
+          if (!this._authService.checkInvalidResponse(result))
+            this._toastService.error(result.message);
         }
       },
       (error) => {
-        this.toast.error(error.message);
+        this._toastService.error(error.message);
       }
     );
+  }
+
+  //#endregion
+
+  //#region Method
+
+  loadData() {
+    this.tabId =
+      this.objClassCode !== 'IndustrialCluster' && this.tabId === 'sub'
+        ? 'main'
+        : this.tabId;
+
+    if (this.tabId === 'main') {
+      this._loadData();
+      return;
+    }
+
+    if (this.tabId === 'sub') {
+      this._loadSubData();
+      return;
+    }
+  }
+
+  checkPermission(objClass: ObjClassModel, type: PermissionType) {
+    return this._userPermService.checkPermission(objClass, type);
+  }
+
+  changeUrl() {
+    this._basicService.setParamsURL({
+      docPage: this.page,
+      sortOrder: this.sort,
+      sortBy: this.sortBy,
+      objClassCode: this.objClassCode,
+      objSubClassCode: this.objSubClassCode,
+      businessCode: this.businessCode,
+    });
   }
 
   checkData(data) {
@@ -255,110 +452,15 @@ export class DigitizedRecordsComponent implements OnInit {
     this.dataTableFilter = dataFilter;
   }
 
-  changePage(e) {
-    this.page = e as number;
-    this.loadData();
+  renderDisplayValue(objField, data) {
+    const dataType = objField.dataType;
+
+    if (dataType.toLowerCase() === 'objtype') {
+      return data?.name;
+    }
+
+    return this._basicService.renderDisplayValue(dataType, data);
   }
 
-  changeUrl() {
-    // let currentUrl = window.location.pathname;
-
-    // let data = [
-    //   {
-    //     key: "docPage",
-    //     value: this.page,
-    //   },
-    //   {
-    //     key: "sortOrder",
-    //     value: this.sort,
-    //   },
-    //   {
-    //     key: "sortBy",
-    //     value: this.sortBy,
-    //   },
-    //   // {
-    //   //   key: "searchKey",
-    //   //   value: this.searchKey
-    //   // },
-    //   {
-    //     key: "departmentCode",
-    //     value: this.departmentID,
-    //   },
-    //   {
-    //     key: "admstrProcedSectorCode",
-    //     value: this.admsProcedSectorCode,
-    //   },
-    //   {
-    //     key: "typeCode",
-    //     value: "ent",
-    //   },
-    // ] as ChangeURLModel[];
-    // this.BasicService.replaceUrlParams(currentUrl, data);
-
-    this.BasicService.setParamsURL({
-      docPage: this.page,
-      sortOrder: this.sort,
-      sortBy: this.sortBy,
-      departmentCode: this.departmentID,
-      admsProcedSectorCode: this.admsProcedSectorCode,
-      admstrProcedSectorCode: this.admsProcedSectorCode,
-      typeCode: "ent"
-    });
-  }
-  viewFile(row) {
-    this.modal.open(row);
-  }
-  edit(row) {
-    this.routerService.navigate(["/digitized-records/edit", row.id]);
-  }
-  delete(row) {
-    this.confirmModal.open(row.id);
-  }
-  deleteData(id) {
-    this.service.delete(id).subscribe(
-      (rs) => {
-        let result = rs as ApiReturnModel;
-        if (result.code == 0) {
-          this.toast.success(result.message);
-          this.confirmModal.close();
-          this.loadData();
-        } else {
-          if (!this.authService.checkInvalidResponse(result))
-            this.toast.error(result.message);
-        }
-      },
-      (error) => {
-        this.toast.error(error.message);
-      }
-    );
-  }
-  create() {
-    this.routerService.navigate(["/digitized-records/create"], { 
-        queryParams: {
-          departmentCode: this.departmentCode,
-          admstrProcedSectorCode: this.admsProcedSectorCode
-        }
-    });
-  }
-
-  selectCompany(row) {
-    let queryParamsExtends = {
-      page: 1,
-      docPage: this.page,
-      searchKey: "",
-      sortOrder: "asc",
-      sortBy: "id",
-      businessCode: row.businessCode.trim(),
-      typeCode: "file",
-      objClassCode: (row?.objClass?.code) ? row.objClass.code : "",
-      departmentID: this.departmentID,
-      admsProcedSectorCode: this.admsProcedSectorCode,
-      rowDepartmentCode: (row?.department?.code) ? row.department.code : "",
-      rowAdmstrProcedSectorCode: (row?.admstrProcedSector?.code) ? row.admstrProcedSector.code : ""
-    };
-    if (row?.objClass?.subCode) queryParamsExtends["objClassSubCode"] = row.objClass.subCode;
-    this.routerService.navigate(["/digitized-records/detail"], {
-      queryParams: queryParamsExtends,
-    });
-  }
+  //#endregion
 }

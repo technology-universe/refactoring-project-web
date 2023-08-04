@@ -1,378 +1,206 @@
 import { Component, OnInit, ViewChild } from '@angular/core';
-import { ActivatedRoute, Router } from '@angular/router';
+import { LayerFieldsModel } from '@shared/models/layerlist.model';
+import { ActivatedRoute } from '@angular/router';
+import { ApiReturnModel } from '@shared/models/global.model';
 import { AuthService } from '@app/core/services/auth/auth.service';
-import { ConfirmModalComponent } from '@app/reused/confirm-modal/confirm-modal.component';
-import { ApiReturnModel, ChangeURLModel, ListPagingModel } from '@app/shared/models/global.model';
-import { TranslateService } from '@ngx-translate/core';
-import { PerfectScrollbarConfigInterface } from 'ngx-perfect-scrollbar';
 import { ToastrService } from 'ngx-toastr';
-import { ViewRecordComponent } from '../reused/view-record/view-record.component';
-import { DataOld } from '../share/modal/model';
-import { ServiceDigitizedRecordsService } from '../share/service/service-digitized-records.service';
-import { BasicService } from '@app/core/services/basic/basic.service';
-import { LayerFieldsModel } from '@app/shared/models/layerlist.model';
+import { BasicService } from '@core/services/basic/basic.service';
+import { Basic } from '@app/core/lib/basic';
+import { ViewAttachFileModalComponent } from '@app/reused/view-attach-file-modal/view-attach-file-modal.component';
+import { FilesUploadModelV2 } from '@app/reused/shared/models/reused.model';
+import { PerfectScrollbarConfigInterface } from 'ngx-perfect-scrollbar';
 import { saveAs } from 'file-saver';
-import { HttpClient, HttpResponse } from '@angular/common/http';
+import { BaseEntModel } from '@app/shared/models/main.model';
+import { ServiceDigitizedRecordsService } from '../share/service/service-digitized-records.service';
+import { LayerListService } from '@app/core/services/layerlist/layerlist.service';
+import { PopupConfig } from '@app/reused/shared/config/popup.config';
+import { Console } from 'console';
 @Component({
   selector: 'app-detail-records',
   templateUrl: './detail-records.component.html',
-  styleUrls: ['./detail-records.component.scss']
+  styleUrls: ['./detail-records.component.scss'],
 })
 export class DetailRecordsComponent implements OnInit {
-  title: string = "global_delete_title";
-  subTitle: string = "global_delete_subtitle";
-  id: string;
-  totalDocs: number = 0;
-  businessCode: string;
-  objClassCode: string;
-  objClassSubCode: string;
-  rowDepartmentCode: any;
-  rowAdmstrProcedSectorCode: any;
-  docPage: number = 1;
-  page: number = 1;
-  pageSize: number = 10;
-  layerFields: LayerFieldsModel[] = []
-  departmentID: string;
-  searchKey: string = "";
-  sort: string = "asc";
-  sortBy: string = "id";
-  typeCode: string = 'file';
-  searchInput: string = '';
+  //#region Input, Output
+
+  @ViewChild(ViewAttachFileModalComponent)
+  _viewAttachFileModal: ViewAttachFileModalComponent;
+
+  //#endregion
+
+  //#region Constant
+
+  //#endregion
+
+  //#region Variable
+
+  private _notShowingFields: string[] =
+    PopupConfig.notShowingDigitizedRecordFields;
 
   scrollbarConfig: PerfectScrollbarConfigInterface = { suppressScrollX: false };
-  selectboxTitle: string = "search-widget-selectbox_title-department";
-  @ViewChild(ViewRecordComponent) modal: ViewRecordComponent;
-  @ViewChild(ConfirmModalComponent) confirmModal: ConfirmModalComponent;
-  objectData: any[] = [];
-  allDataTable: DataOld[] = [];
-  listData: any[] = [];
-  dataTableFilter: DataOld[] = [];
-  dataTable: DataOld[] = [];
-  energy: boolean = false;
-  chemical: boolean = false;
+  dataId: string = '';
+  avatarUrl: string = '';
+  showingData: any;
+  listObjField: LayerFieldsModel[] = [];
+  baseEntsData: BaseEntModel[] = [];
+  attachFiles: FilesUploadModelV2[] = [];
 
-  admsProcedSectorCode: any;
-  notShowingFields = ["ObjClass"];
+  isShowLoading: boolean = false;
+
+  //#endregion
+
+  //#region Constructor
 
   constructor(
-    public authService: AuthService,
-    public toast: ToastrService,
-    private service: ServiceDigitizedRecordsService,
-    public translate: TranslateService,
-    public routerService: Router,
-    public router: ActivatedRoute,
-    public activatedRoute: ActivatedRoute,
-    public BasicService: BasicService,
-    private http: HttpClient
-
+    private _serviceDigitizedRecordsService: ServiceDigitizedRecordsService,
+    private _authService: AuthService,
+    private _activatedRoute: ActivatedRoute,
+    private _toastService: ToastrService,
+    private _basicService: BasicService,
+    private _layerListService: LayerListService
   ) {
-    this.activatedRoute.queryParams.subscribe(data => {
-      this.page = data.page ? parseInt(data.page) : 1;
-      this.searchKey = data.searchKey ? data.searchKey : "";
-      this.sort = data.sortOrder ? data.sortOrder : "asc";
-      this.sortBy = data.sortBy ? data.sortBy : "id";
-      this.typeCode = data.typeCode ? data.typeCode : "file";
-      this.businessCode = data.businessCode ? data.businessCode : "";
-      this.objClassCode = data.objClassCode;
-      this.objClassSubCode = data.objClassSubCode;
-      this.departmentID = data.departmentID;
-      this.admsProcedSectorCode = data.admsProcedSectorCode;
-      this.rowDepartmentCode = data.rowDepartmentCode;
-      this.rowAdmstrProcedSectorCode = data.rowAdmstrProcedSectorCode;
-      this.docPage = data.docPage ? parseInt(data.docPage) : 1;
-      if (this.searchKey) {
-        this.searchInput = decodeURIComponent(this.searchKey)
-      }
-    })
+    this._activatedRoute.params.subscribe((params) => {
+      this.dataId = params.id;
+    });
   }
+
+  //#endregion
+
+  //#region Lifecycle Hook
 
   ngOnInit(): void {
-    this.loadField()
+    this._loadListObjField();
   }
 
-  changeUrl() {
-    // let currentUrl = window.location.pathname;
-    // let data = [
-    //   {
-    //     key: "page",
-    //     value: this.page
-    //   },
-    //   {
-    //     key: "sortOrder",
-    //     value: this.sort
-    //   }, 
-    //   {
-    //     key: "sortBy",
-    //     value: this.sortBy
-    //   }, 
-    //   {
-    //     key: "searchKey",
-    //     value: this.searchKey
-    //   },
-    //   {
-    //     key: "typeCode",
-    //     value: 'file'
-    //   }, 
-    //   {
-    //     key: "businessCode",
-    //     value: this.businessCode
-    //   }
-    // ] as ChangeURLModel[];
+  //#endregion
 
-    // if (this.objClassCode) {
-    //   data.push({
-    //     key: "objClassCode",
-    //     value: this.objClassCode
-    //   });
-    // }
-    // if (this.objClassSubCode) {
-    //   data.push({
-    //     key: "objClassSubCode",
-    //     value: this.objClassSubCode
-    //   });
-    // }
-    // if (this.rowDepartmentCode) {
-    //   data.push({
-    //     key: "rowDepartmentCode",
-    //     value: this.rowDepartmentCode
-    //   });
-    // }
-    // if (this.rowAdmstrProcedSectorCode) {
-    //   data.push({
-    //     key: "rowAdmstrProcedSectorCode",
-    //     value: this.rowAdmstrProcedSectorCode
-    //   });
-    // }
-    // if (this.docPage) {
-    //   data.push({
-    //     key: "docPage",
-    //     value: JSON.stringify(this.docPage)
-    //   });
-    // }
-    // this.BasicService.replaceUrlParams(currentUrl, data);
+  //#region Event
 
-    const paramsExtends = {
-      objClassCode: this.objClassCode,
-      objClassSubCode: this.objClassSubCode,
-      rowDepartmentCode: this.rowDepartmentCode,
-      rowAdmstrProcedSectorCode: this.rowAdmstrProcedSectorCode,
-      docPage: JSON.stringify(this.docPage)
-    };
+  handleBack() {
+    this.back();
+  }
 
-    for (const key in paramsExtends) {
-      if (!paramsExtends[key]) delete paramsExtends[key];
+  handleOpenDocViewer(srcUrl: string) {
+    this._viewAttachFileModal.open(srcUrl);
+  }
+
+  handleDownloadFile(item) {
+    const url = item.fileURL;
+    const name = item.fileName;
+    if (!url || !name) {
+      this._toastService.error('File không hợp lệ !');
+      return;
     }
 
-    this.BasicService.setParamsURL({
-      page: this.page,
-      sort: this.sort,
-      sortBy: this.sortBy,
-      searchKey: this.searchKey,
-      typeCode: 'file',
-      businessCode: this.businessCode,
-      ...paramsExtends
-    });
+    this._downloadFile(url, name);
   }
 
-  loadField() {
-    this.service.getLayerFields("PBOldDocFile", "").subscribe(rs => {
-      let result = rs as ApiReturnModel;
-      if (result.code == 0) {
-        this.layerFields = result.data as LayerFieldsModel[];
-        const valueToRemove = ["objectId", "status", "id"];
-        for (let a = 0; a < valueToRemove.length; a++) {
-          this.layerFields = this.layerFields.filter(item => item.code.toLowerCase() !== valueToRemove[a].toLowerCase());
+  //#endregion
+
+  //#region Data
+
+  private _loadData(id: string) {
+    this._serviceDigitizedRecordsService.getDataDetail(id).subscribe(
+      (rs) => {
+        this.isShowLoading = false;
+        let result = rs as ApiReturnModel;
+        if (result.code === 0) {
+          this.showingData = result.data;
+        } else {
+          if (!this._authService.checkInvalidResponse(result))
+            this._toastService.error(result.message);
         }
-        this.loadData()
-      } else {
-        if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
+      },
+      (error) => {
+        this.isShowLoading = false;
+        this._toastService.error(error.message);
       }
-    }, error => {
-      this.toast.error(error.message);
-    })
+    );
   }
 
-  loadDataId() {
-    this.service.getDataDetail(this.id).subscribe(rs => {
-      let result = rs as ApiReturnModel;
-      if (result.code == 0) {
-        let data = result.data;
-        this.businessCode = data.businessCode;
-      } else {
-        if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
+  private _loadListObjField() {
+    this._layerListService.getLayerFields('PBOldDocFile', '').subscribe(
+      (rs) => {
+        let result = rs as ApiReturnModel;
+        if (result.code == 0) {
+          this.listObjField = result.data;
+          this.listObjField = this.listObjField.filter(
+            (objField) =>
+              !this._notShowingFields?.includes(objField?.code?.toLowerCase())
+          );
+          this._loadData(this.dataId);
+        } else {
+          if (!this._authService.checkInvalidResponse(result))
+            this._toastService.error(result.message);
+        }
+      },
+      (error) => {
+        this._toastService.error(error.message);
       }
-    }, error => {
-      this.toast.error(error.message);
-    })
+    );
   }
 
-  search($event) {
-    this.page = 1;
-    this.searchKey = $event
-    this.loadData();
-  }
-
-  changePage(e) {
-    this.page = e as number;
-    this.loadData();
-  }
-
-  loadData() {
-    let paramExtends = null;
-    if (this.rowDepartmentCode && this.rowAdmstrProcedSectorCode) {
-      paramExtends = {
-        departmentCode: this.rowDepartmentCode,
-        admstrProcedSectorCode: this.rowAdmstrProcedSectorCode
-      };
+  private _downloadFile(url, name) {
+    let extension = url?.slice(url.lastIndexOf('.')).toLowerCase();
+    if(!name.toLowerCase().includes(extension)){
+      name += extension;
     }
-    this.service.getFile(this.page, this.sortBy, this.sort, 
-      this.searchKey, this.typeCode, this.businessCode, this.objClassCode, this.objClassSubCode, paramExtends
-    ).subscribe(rs => {
-      let result = rs as ApiReturnModel;
-      if (result.code == 0) {
-        let data = result.data as ListPagingModel;
-        this.changeUrl();
-        if (data.content) {
-          this.allDataTable = data.content as DataOld[];
-          this.getData();
-        }
-        this.totalDocs = data.totalElements;} else {
-        if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
+    this._basicService.downloadFileByUrl(url).subscribe(
+      (res) => {
+        const blobURL = URL.createObjectURL(res);
+        saveAs(blobURL, name);
+      },
+      (error) => {
+        this._toastService.error(error.message);
       }
-    }, error => {
-      this.toast.error(error.message);
-    })
+    );
   }
 
-  getData() {
-    this.objectData = [];
-    this.listData = [];
-    if (this.allDataTable.length > 0) {
-      let type = this.allDataTable[0]?.admstrProcedSector?.code;
-      const dateFormat = ["updatedAt", "createdAt", "issuedDate", "expiredDate"];
-      this.checkField(type);
-      this.layerFields.forEach(item => {
-        if (!this.notShowingFields.includes(item.code)) {
-          this.objectData.push(item.name);
-        }
-      });
-      for (let i = 0; i < this.allDataTable.length; i++) {
-        let objectData = Object.keys(this.allDataTable[i]);
-        let _dataDetail = {}
-        for (let key of objectData) {
-          let b = this.layerFields.filter(item => item.code.toLowerCase() == key.toLowerCase());
-          const obj = this.allDataTable[i][key];
-          let a = dateFormat.filter(item => item == key)
-          if (a.length > 0) {
-            this.allDataTable[i][key] = this.FormatDateToDDMMYYY(this.allDataTable[i][key])
-          }
-          if (obj instanceof Object) {
-            this.allDataTable[i][key] = obj.name;
-          }
-          if (b.length == 0) {
-            _dataDetail[key] = this.allDataTable[i][key];
-          }
-          if (b.length > 0) {
-            _dataDetail[b[0].name] = this.allDataTable[i][key];
-          }
-          _dataDetail['fileURL'] = this.allDataTable[i].fileURL;
-          _dataDetail['fileName'] = this.allDataTable[i].fileName;
+  //#endregion
 
-        }
-        this.listData.push(_dataDetail);
+  //#region Method
+
+  renderTableNameByCode(code: string) {
+    let objField = new LayerFieldsModel();
+    for (let field of this.listObjField) {
+      if (field.code.toLowerCase() === code.toLowerCase()) {
+        objField = field;
+        break;
       }
     }
+    if (objField.name) return objField.name;
+    else return code;
   }
-  checkField(code) {
-    let removeField = [];
 
-    this.layerFields.forEach(item => {
-      if (item.parentCondition) {
-        let a = JSON.parse(item?.parentCondition);
-        if (!a.includes(code)) {
-          removeField.push(item.code)
-        }
-      }
-    });
-    for (let i = 0; i < removeField.length; i++) {
-      this.layerFields = this.layerFields.filter(item => item.code.toLowerCase() !== removeField[i].toLowerCase())
-    }
+  isShowData(key: string) {
+    return !this._notShowingFields.includes(key?.toLowerCase());
   }
-  FormatDateToDDMMYYY(date) {
-    let newDate = "";
 
-    if (date) {
-      let spliTime = date.split(" ");
-      let arr = [];
-      if (date.includes('-')) {
-        arr = spliTime[0].split("-");
-      }
-      if (date.includes('/')) {
-        return spliTime
-      }
-      
-      if (spliTime[1]) {
-        newDate = `${arr[2]}-${arr[1]}-${arr[0]} ${spliTime[1]}`;
-      }
-      else {
-        newDate = `${arr[2]}-${arr[1]}-${arr[0]}`;
-      }
-
-      if (arr.length === 0) return date;
-
-      return newDate
-    }
-    if (date == undefined) return newDate = 'Không có thông tin'
+  checkType(data) {
+    return typeof data;
   }
+
+  formatDateTime(datetime: string) {
+    let data = Basic.formatDateTime(datetime);
+    let date = data.split(' ');
+    if (date.length === 1) return date[0];
+    else return date[1];
+  }
+
   back() {
-    // this.BasicService.backToPreviousPage('/digitized-records');
-    let queryParamsExtends = {
-      departmentID: this.departmentID,
-      admsProcedSectorCode: this.admsProcedSectorCode,
-      docPage: this.docPage
-    };
-    this.routerService.navigate(["/digitized-records"], {
-      queryParams: queryParamsExtends,
-    });
+    this._basicService.backToPreviousPage(`digitized-records`);
   }
-  // viewFile(row) {
-  //   this.modal.open(row);
-  // }
-  edit(row) {
-    this.routerService.navigate(['/digitized-records/edit', row.id])
-  }
-  delete(row) {
-    this.confirmModal.open(row.id)
-  }
-  deleteData(id) {
-    this.service.delete(id).subscribe(rs => {
-      let result = rs as ApiReturnModel;
-      if (result.code == 0) {
-        this.toast.success(result.message);
-        this.listData = this.listData.filter(item => item.id !== id);
-        this.dataTableFilter = this.listData;
-        this.confirmModal.close();
-        this.loadData();
-      } else {
-        if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
-      }
-    }, error => {
-      this.toast.error(error.message);
-    })
-  }
-  download(row) {
-    saveAs(row.fileURL, row.fileName);
-  }
-  async viewFile(row) {
-    await this.http.get(row.fileURL, {
-      responseType: 'blob',
-    }).subscribe(response => {
-      const file = new Blob([response], { type: 'application/pdf' });
-      const fileURL = URL.createObjectURL(file);
-      window.open(fileURL, '_blank');
-    }, error => {
-      this.toast.error(error.message);
-    })
-  }
-}
 
+  renderDisplayValue(objField, data) {
+    const item = data?.[objField.code.toLowerFirstLetter()];
+    const dataType = objField.dataType;
+
+    if (dataType.toLowerCase() === 'objtype') {
+      return item?.name;
+    }
+
+    return this._basicService.renderDisplayValue(dataType, item);
+  }
+
+  //#endregion
+}

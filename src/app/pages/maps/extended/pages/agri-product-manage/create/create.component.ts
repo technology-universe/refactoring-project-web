@@ -15,8 +15,9 @@ import { FieldsService } from '@core/services/fields/fields.service';
 import { BaseEntModel } from '@app/shared/models/main.model';
 import { Basic } from '@app/core/lib/basic';
 import { FilesUploadModelV2 } from '@app/reused/shared/models/reused.model';
-import { PlanService } from '@app/pages/inspection/shared/services/plan.service';
-import { FileUploadModalComponent } from '@app/reused/file-upload-modal/file-upload-modal.component';
+import { FileUploadFullModalComponent } from '../../../reused/file-upload-full-modal/file-upload-full-modal.component';
+import { ChangeAvatarModalComponent } from '@app/reused/change-avatar-modal/change-avatar-modal.component';
+import { LevelCertificationProductModalComponent } from '../../../reused/level-certification-product-modal/level-certification-product-modal.component';
 
 @Component({
   selector: 'app-create',
@@ -26,8 +27,12 @@ import { FileUploadModalComponent } from '@app/reused/file-upload-modal/file-upl
 export class CreateComponent implements OnInit {
   //#region Input, Output
 
-  @ViewChild(FileUploadModalComponent)
-  _uploadFileModal: FileUploadModalComponent;
+  @ViewChild(FileUploadFullModalComponent)
+  _uploadFileModal: FileUploadFullModalComponent;
+  @ViewChild(LevelCertificationProductModalComponent)
+  _levelCertificationProductModal: LevelCertificationProductModalComponent;
+  @ViewChild(ChangeAvatarModalComponent)
+  changeAvtModal: ChangeAvatarModalComponent;
 
   //#endregion
 
@@ -51,15 +56,14 @@ export class CreateComponent implements OnInit {
   dataId: string = '';
   showingData: AgriProductManageModel = new AgriProductManageModel();
   currentObjFields: LayerFieldsModel[] = [];
+  listLevelCertification = [];
   entsData: BaseEntModel[] = [];
   currentMenuRoute: string = Basic.getLocationPathName();
   extendedParentCode: string = '';
   extendedCode: string = '';
 
-  modalTitle: string = 'Tải tập tin';
-  title: string = '';
-  subTitle: string = '';
   fileInfoUploaded: FilesUploadModelV2[] = [];
+  avatarUrl: string;
 
   //#endregion
 
@@ -86,6 +90,7 @@ export class CreateComponent implements OnInit {
 
   ngOnInit(): void {
     this.checkPageType();
+    this._loadObjType('LevelCertification');
   }
 
   //#endregion
@@ -115,11 +120,50 @@ export class CreateComponent implements OnInit {
   }
 
   handleUploadFile($event) {
-    this.fileInfoUploaded = [...$event];
+    if ($event) {
+      this.fileInfoUploaded = [...$event];
+      this.showingData.files = [...$event];
+      return;
+    }
+    this._loadData(this.extendedCode, this.dataId);
+  }
+
+  handleSubmitCertification($event) {
+    if ($event) {
+      this.showingData.certifications = [...$event];
+      return;
+    }
+    this._loadData(this.extendedCode, this.dataId);
+  }
+
+  handleOpenLevelCertificationProductModal() {
+    const code = this.showingData.productCode;
+    this._levelCertificationProductModal.open(
+      'Thông tin giải thưởng',
+      '',
+      '',
+      code
+    );
   }
 
   handleOpenUploadFileModal() {
-    this._uploadFileModal.open(this.modalTitle, this.title, this.subTitle);
+    const code = this.showingData.productCode;
+    this._uploadFileModal.open(
+      'Thông tin tập tin',
+      '',
+      '',
+      code
+    );
+  }
+
+  handleOpenChangeAvtModal() {
+    this.changeAvtModal.open();
+  }
+
+  handleSubmitChangeAvt($event) {
+    this.avatarUrl = $event;
+    this._returnData['AvatarUrl'] = { value: this.avatarUrl };
+    this.changeAvtModal.close();
   }
 
   handleBack($event) {
@@ -174,7 +218,8 @@ export class CreateComponent implements OnInit {
             code: result?.data?.code ?? '',
           };
           this.showingData = result.data;
-          this.fileInfoUploaded = this.showingData.files;
+          // this.fileInfoUploaded = this.showingData.files;
+          this.avatarUrl = this.showingData.avatarUrl;
           this.filterNotInputFields();
         } else {
           if (!this._authService.checkInvalidResponse(result))
@@ -186,6 +231,25 @@ export class CreateComponent implements OnInit {
         this._toastService.error(error.message);
       }
     );
+  }
+
+  private _loadObjType(objClassCode) {
+    this._extendedDataService
+      .getListObjTypeByCriteria(objClassCode, '', 'name', 'asc')
+      .subscribe(
+        (rs) => {
+          let result = rs as ApiReturnModel;
+          if (result.code === 0) {
+            this.listLevelCertification = result.data;
+          } else {
+            if (!this._authService.checkInvalidResponse(result))
+              this._toastService.error(result.message);
+          }
+        },
+        (error) => {
+          this._toastService.error(error.message);
+        }
+      );
   }
 
   private _loadEntData(apiUrl: string) {
@@ -298,20 +362,27 @@ export class CreateComponent implements OnInit {
   getFormData() {
     const data = AutoFormProcess.ProcessingDataToObject(this._returnData);
     data['Code'] = data['Code']?.code ?? '';
+    data['Certifications'] = this.showingData?.certifications?.map(item => {
+      item.productCode = data['ProductCode'];
+      item.certification = this.listLevelCertification.find(element => element?.code === item?.certification?.code)
+      return item;
+    });
 
-    let filesUpload = [];
-    for (let item of this.fileInfoUploaded) {
-      let itemFile = {
-        InspectionCode: data['Code'],
-        FileName: item.fileName,
-        Name: item.name,
-        FileSize: item.fileSize.toString(),
-        FileType: this.FILE_TYPE,
-        FileURL: item?.downloadFileURI ?? item?.fileURL,
-      };
-      filesUpload.push(itemFile);
+    if (this.isCreatePage && this.fileInfoUploaded?.length > 0) {
+      let filesUpload = [];
+      for (let item of this.fileInfoUploaded) {
+        let itemFile = {
+          InspectionCode: data['Code'],
+          FileName: item.fileName,
+          Name: item.name,
+          FileSize: item.fileSize.toString(),
+          FileType: this.FILE_TYPE,
+          FileURL: item?.downloadFileURI ?? item?.fileURL,
+        };
+        filesUpload.push(itemFile);
+      }
+      data['Files'] = filesUpload;
     }
-    data['Files'] = filesUpload;
 
     data['status'] = 1;
     return data;

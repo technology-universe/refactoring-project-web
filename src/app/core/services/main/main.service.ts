@@ -555,5 +555,11 @@ export class MainService {
     return this.http.delete(url);
   }
 
+  public ESRReportFormVariable_PreviewById(id: string) {
+    const url = this.mainApiUrl.concat(ConstantReport.ESR_REPORT_FORM_VARIABLE_PREVIEW).replace('{id}', id);
+    
+    return this.http.get(url);
+  }
+
   //#endregion
 }

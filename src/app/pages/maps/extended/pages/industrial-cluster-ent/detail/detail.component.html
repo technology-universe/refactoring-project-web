@@ -1,0 +1,121 @@
+<div class="content-wrapper">
+    <div class="page-header">
+        <h3 class="page-title text-uppercase">
+             <button class="btn btn-exit" title="{{'global_back' | translate}}" (click)="back()"><em class="mdi mdi-keyboard-backspace"></em></button>
+        </h3>
+        <nav class="breadcrumb-nav" aria-label="breadcrumb">
+          <ol class="breadcrumb">
+            <li class="breadcrumb-item"><a href="javascript:;" class="cursor-disabled">{{"sidebar-menu-data_management" | translate}}</a></li>
+                <li class="breadcrumb-item" aria-current="page"><a routerLink="/data-management/extended">{{"sidebar-menu-data_management_extended" | translate}}</a></li>
+                <li class="breadcrumb-item breadcrumb-overflow" title="{{'ent-management-ent_of_industrial_cluster_title' | translate}}" aria-current="page"><a routerLink="/data-management/extended/{{extendedCode}}">{{'ent-management-ent_of_industrial_cluster_title' | translate}}</a></li>
+                <li class="breadcrumb-item active" aria-current="page">{{"global_detail" | translate}}</li>
+          </ol>
+        </nav>
+    </div>
+    <div class="card">
+        <div class="card-body">
+            <div class="row">
+                <div class="row" *ngIf="currentObjFields">
+                    <div class="col-9 pl-2 pr-2">    
+                        <div class="group-infor">
+                            <label class="group-label">{{"global-infor" | translate}} {{'ent-management-ent_of_industrial_cluster_title' | translate}}</label>
+                            <span *ngIf="loading" class="spinner-border spinner-border-sm text-primary mt-2"></span>
+                            <div class="group-content" *ngIf="!loading">
+                                <perfect-scrollbar class="scrollView" style="height: calc(100vh - 12rem);" [config]="scrollbarConfig" >
+                                    <view-detail [objFields]="currentObjFields" [notShowFields]="notShowingFieldFields" [data]="showingData"></view-detail>
+                                    <!-- <div class="row">
+                                            <div class="col-3">
+                                                <label class="title">{{'File quyết định đoàn thanh tra' | translate}}:</label>
+                                            </div>
+                                            <div class="col-9 pl-3">
+                                                <div class="content" *ngIf="decisionFiles.length == 0"><i class="not-found-content">{{'global_no-infor' | translate}}</i></div>
+                                            </div>
+                                    </div>
+                                    <div class="mb-2" *ngIf="decisionFiles.length > 0">
+                                        <table class="table table-hover">
+                                            <thead class="table-light">
+                                                <tr>
+                                                    <th class="text-center" scope="col">{{"global_order_num-min" | translate}}</th>
+                                                    <th class="text-center" scope="col">{{"global_file-name" | translate}}</th>
+                                                    <th class="text-center" scope="col">{{"global_action" | translate}}</th>
+                                                </tr>
+                                            </thead>
+                                            <tbody>
+                                                <tr *ngFor="let item of decisionFiles; index as i">
+                                                    <th class="text-center">{{ i + 1 }}</th>
+                                                    <td class="text-center text-break">{{ item.name }}</td>
+                                                    <td class="text-center">
+                                                        <a (click)="openDocViewer(item.fileURL)" class="btn btn-action"><i class="mdi mdi-eye text-success"></i></a>
+                                                        <a *ngIf="item.fileURL" href="{{ item.fileURL }}" class="btn btn-action">
+                                                            <i class="mdi mdi-download text-info"></i>
+                                                        </a>
+                                                    </td>
+                                                </tr>
+                                            </tbody>
+                                        </table>
+                                    </div>
+                                    <div class="row">
+                                        <div class="col-3">
+                                            <label class="title">{{'File văn bản quyết định thành lập đoàn thanh/kiểm tra' | translate}}:</label>
+                                        </div>
+                                        <div class="col-9 pl-3">
+                                            <div class="content" *ngIf="inspectionPlanFiles.length == 0"><i class="not-found-content">{{'global_no-infor' | translate}}</i></div>
+                                        </div>
+                                    </div>
+                                    <div class="mb-2" *ngIf="inspectionPlanFiles.length > 0">
+                                        <table class="table table-hover">
+                                            <thead class="table-light">
+                                                <tr>
+                                                    <th class="text-center" scope="col">{{"global_order_num-min" | translate}}</th>
+                                                    <th class="text-center" scope="col">{{"global_file-name" | translate}}</th>
+                                                    <th class="text-center" scope="col">{{"global_action" | translate}}</th>
+                                                </tr>
+                                            </thead>
+                                            <tbody>
+                                                <tr *ngFor="let item of inspectionPlanFiles; index as i">
+                                                    <th class="text-center">{{ i + 1 }}</th>
+                                                    <td class="text-center text-break">{{ item.name }}</td>
+                                                    <td class="text-center">
+                                                        <a (click)="openDocViewer(item.fileURL)" class="btn btn-action"><i class="mdi mdi-eye text-success"></i></a>
+                                                        <a *ngIf="item.fileURL" href="{{ item.fileURL }}" class="btn btn-action">
+                                                            <i class="mdi mdi-download text-info"></i>
+                                                        </a>
+                                                    </td>
+                                                </tr>
+                                            </tbody>
+                                        </table>
+                                    </div> -->
+                                    </perfect-scrollbar>
+                                <!-- <div class="row" *ngFor="let header of headers">
+                                    <ng-container>
+                                        <div class="col-3">
+                                            <label class="title">{{header.name}}:</label>
+                                        </div>
+                                        <div class="col-9">
+                                            <div class="content">
+                                                <ng-container *ngIf="renderValueByHeader(header,showingData); else elseTemplate">
+                                                    <ng-container *ngIf="checkArray(header, showingData); else elseTemplate2">
+                                                        <p class="mb-3" [innerHTML]="renderValueByHeader(header,showingData)"></p>
+                                                    </ng-container>
+                                                    <ng-template #elseTemplate2>
+                                                        <p class="mb-3">{{renderValueByHeader(header,showingData)}}</p>
+                                                    </ng-template>
+                                                </ng-container>
+                                                <ng-template #elseTemplate>
+                                                    <p style="font-size:0.9em;" class="not-found-content mb-3">{{'global_no-infor' | translate}}</p>
+                                                </ng-template> 
+                                            </div>
+                                        </div>  
+                                    </ng-container>
+                                </div> -->
+                            </div>
+                        </div>
+                    </div>
+                    <!-- <div class="w-100 mt-3 text-center">
+                        <button class="btn btn-secondary p-2 ml-2" (click)="back()"><span class="mdi mdi-close"></span> {{'global_close' | translate}}</button>
+                    </div> -->
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

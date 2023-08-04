@@ -281,11 +281,19 @@ export class LinkTableMngComponent implements OnInit {
   }
 
   create() {
-    this._createModal.open(this.childData, "create", null, this.parentData.code, this.parentData.businessCode, this.parentLayer);
+    const parent = {
+      parentData: this.parentData,
+      parentLayer: this.parentLayer,
+    };
+    this._createModal.open(this.childData, "create", null, parent);
   }
 
   update(data){
-    this._createModal.open(this.childData, "update", data, this.parentData.code,  this.parentData.businessCode, this.parentLayer);
+    const parent = {
+      parentData: this.parentData,
+      parentLayer: this.parentLayer,
+    };
+    this._createModal.open(this.childData, "update", data, parent);
   }
 
   openDelete(data){
@@ -349,7 +357,11 @@ export class LinkTableMngComponent implements OnInit {
   }
 
   viewMap(data){
-    this._mapModal.open(data.shape, this.childData, data);
+    const parent = {
+      parentData: this.parentData,
+      parentLayer: this.parentLayer,
+    };
+    this._mapModal.open(data.shape, this.childData, data, parent);
   }
 
   viewChild(childObjClassCode: string, data:any){
@@ -365,6 +377,14 @@ export class LinkTableMngComponent implements OnInit {
       value: data.entCode
     }
     this._childsMngModal.open(childObjClassCode, this.childData, parentKeyValue, this.parentData, this.parentLayer)
+  }
+
+  redirectToAttachFile(objClassCode, baseEnt){    
+    // const businessCode = this._data.businessCode ? this._data.businessCode : this._data.code;
+    const businessCode = baseEnt.taxCode;
+    // const url = `/digitized-records/detail?page=1&sortOrder=asc&sortBy=id&searchKey=&typeCode=file&businessCode=${businessCode}`;
+    const url = `/digitized-records?docPage=1&sortOrder=asc&sortBy=id&businessCode=${businessCode}&objClassCode=${objClassCode}`;
+    window.open(url, '_blank');
   }
 
   //#region Import Excel && View Detail only for Chemical Detail 

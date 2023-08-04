@@ -2,6 +2,7 @@ import { Injectable } from '@angular/core';
 import { environment } from '@env/environment';
 import { HttpClient } from '@angular/common/http';
 import { LayerConstant } from '@core/constant/api-main/Layer_Constant';
+import { Constant } from '@app/core/constant/api-system/Constant';
 
 @Injectable({
   providedIn: 'root'
@@ -9,6 +10,7 @@ import { LayerConstant } from '@core/constant/api-main/Layer_Constant';
 export class ExtendedDataService {
   systemApiUrl = environment.SYSTEM_API_URL;
   mainApiUrl = environment.MAIN_API_URL;
+  catApiUrl = environment.CAT_API_URL;
   itdApiUrl = environment.ITD_API_URL;
   
   constructor(private http: HttpClient) { }
@@ -180,5 +182,122 @@ export class ExtendedDataService {
     let url = this.itdApiUrl.concat(LayerConstant.ENTERPRISE_DPI_AUTO_GROUPING);
     return this.http.get(url);
   }
+  //#endregion  
+
+  //#region Level Certification   
+
+  getListObjTypeByCriteria(criteria: string, searchKey: string, sort: string, sortBy: string){    
+    const url = this.catApiUrl.concat(Constant.OBJECT_TYPE_GET_LIST_BY_OBJ_CLASS)
+                                .replace("{searchKey}", searchKey)
+                                .replace("{sort}", sort)
+                                .replace("{sortBy}", sortBy)
+                                .replace("{objClass}", criteria);
+    return this.http.get(url);
+  } 
+
+  getListLevelCertification(sortBy: string, sortOrder: string, extendUrl: string) {
+    const url = this.itdApiUrl.concat(LayerConstant.LEVEL_CERTIFICATION_GET_LIST)
+        .replace("{sortBy}", sortBy)
+        .replace("{sortOrder}", sortOrder).concat(extendUrl);
+    return this.http.get(url);
+  }
+
+  getListPagingLevelCertification(page: number, pageSize: number, sort: string, sortBy: string, searchKey: string, year: string, extendUrl: string) {
+      const url = this.itdApiUrl.concat(LayerConstant.LEVEL_CERTIFICATION_GET_LIST_PAGING)
+          .replace("{page}", "" + page)
+          .replace("{pageSize}", "" + pageSize)
+          .replace("{sort}", sort)
+          .replace("{sortBy}", sortBy)
+          .replace("{searchKey}", searchKey)
+          .replace("{year}", year).concat(extendUrl);
+      return this.http.get(url);
+  }
+
+  createLevelCertification(data: any) {
+      const url = this.itdApiUrl.concat(LayerConstant.LEVEL_CERTIFICATION_CRUD)
+          .replace("/{id}", "");
+      return this.http.post(url, data);
+  }
+
+  readLevelCertification(id: string) {
+      const url = this.itdApiUrl.concat(LayerConstant.LEVEL_CERTIFICATION_CRUD)
+          .replace("{id}", id);
+      return this.http.get(url);
+  }
+
+  updateLevelCertification(id: string, data: any) {
+      const url = this.itdApiUrl.concat(LayerConstant.LEVEL_CERTIFICATION_CRUD)
+          .replace("{id}", id);
+      return this.http.put(url, data);
+  }
+
+  deleteLevelCertification(id: string) {
+      const url = this.itdApiUrl.concat(LayerConstant.LEVEL_CERTIFICATION_CRUD)
+          .replace("{id}", id);
+      return this.http.delete(url);
+  }
+
   //#endregion
+  //#region Industrial Cluster Ent
+  
+  public getIndClusEntByCode(code:string,searchkey:string, sortBy:string = 'createdAt',sortOrder:string = 'desc') {
+    let url = this.itdApiUrl.concat(LayerConstant.INDUSTRIAL_CLUSTER_ENT_GET_LIST_BY_CODE)
+                              .replace("{code}", code)
+                              .replace("{searchKey}",searchkey)
+    return this.http.get(url);
+  }
+  public getPagingIndClusEnt(searchkey:string, sortBy:string = 'createdAt',sortOrder:string = 'desc',page:string = '1', pageSize:string = '10') {
+    let url = this.itdApiUrl.concat(LayerConstant.INDUSTRIAL_CLUSTER_ENT_GET_LIST_PAGING)
+                              .replace("{page}", "" + page)
+                              .replace("{pageSize}", "" + pageSize)
+                              .replace("{sortBy}", sortBy)
+                              .replace("{sortOrder}",sortOrder)
+                              .replace("{searchKey}",searchkey)
+    return this.http.get(url);
+  }
+  public getAllIndClusEnt(searchkey:string, sortBy:string = 'createdAt',sortOrder:string = 'desc') {
+    let url = this.itdApiUrl.concat(LayerConstant.INDUSTRIAL_CLUSTER_ENT_GET_LIST)
+                              .replace("{sortBy}", sortBy)
+                              .replace("{sortOrder}",sortOrder)
+                              .replace("{searchKey}",searchkey)
+    return this.http.get(url);
+  }
+  // public getDetailById(layerCode: string, id: string) {
+  //   let url = this.itdApiUrl.concat(LayerConstant.LAYER_DETAIL_DATA)
+  //                            .replace("{layer_code}", layerCode)
+  //                            .replace("/{layer_subCode}", "")
+  //                            .replace("{data_id}", id);
+                             
+    
+  //   return this.http.get(url);
+  // }
+
+  // public createData(layerCode: string, data) {
+  //   let url = this.itdApiUrl.concat(LayerConstant.LAYER_CREATE_DATA)
+  //                             .replace("{layer_code}", layerCode)                             
+  //                             .replace("/{layer_subCode}", "");
+
+  //   return this.http.post(url, data);
+  // }
+
+  // public updateData(layerCode: string, id: string, data) {
+  //   let url = this.itdApiUrl.concat(LayerConstant.LAYER_UPDATE_DATA)
+  //                           .replace("{layer_code}", layerCode)
+  //                           .replace("{data_id}", id)
+  //                           .replace("/{layer_subCode}", "");
+
+  //   return this.http.put(url, data);
+  // }
+
+  // public deleteData(layerCode: string, id: string) {
+  //   let url = this.itdApiUrl.concat(LayerConstant.LAYER_DELETE_DATA)
+  //                             .replace("{layer_code}", layerCode)
+  //                             .replace("{data_id}", id)
+  //                             .replace("/{layer_subCode}", "");
+
+  //   return this.http.delete(url);
+  // }
+
+  //#endregion
+  
 }

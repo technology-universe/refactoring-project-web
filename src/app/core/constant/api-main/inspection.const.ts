@@ -17,7 +17,9 @@ export const InspectionConstant = {
     EXPORTEXCEL_INSPECTION_MANAGEMENT: "Inspection/exportExcel?isDetail={isDetail}",
 
     LIST_INSPECTION_PLAN_DOC: "InspectionPlanDoc",
-    CRUD_INSPECTION_PLAN_DOC: "InspectionPlanDoc?inspectionPlanCode={inspectionPlanCode}",
+    GET_INSPECTION_PLAN_DOC_BY_ID: "InspectionPlanDoc/{id}",
+    CRUD_INSPECTION_PLAN_DOC: "InspectionPlanDoc/{id}",
+    CRUD_INSPECTION_PLAN_DOC_BY_CODE: "InspectionPlanDoc?inspectionPlanCode={inspectionPlanCode}",
     LIST_INSPECTION_DOC: "InspectionDoc",
     CRUD_INSPECTION_DOC: "InspectionDoc?inspectionCode={inspectionCode}",
     LIST_INSPECTION_SCOPE: "ObjType/byObjClass/InspectionScope",

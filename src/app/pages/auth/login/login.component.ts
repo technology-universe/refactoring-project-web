@@ -13,6 +13,7 @@ import { Base64 } from '@core/lib/encode';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { SystemRoutingEnum } from '@shared/enums/routing.enum';
 import { MainService } from '@app/core/services/main/main.service';
+import { environment } from '@env/environment';
 
 @Component({
   selector: 'app-login',
@@ -20,6 +21,9 @@ import { MainService } from '@app/core/services/main/main.service';
   styleUrls: ['./login.component.scss'],
 })
 export class LoginComponent implements OnInit {
+
+  readonly INFORMATION = environment.INFORMATION;
+
   //form login
   loginForm: LoginModel;
   loginFormGroup: FormGroup;

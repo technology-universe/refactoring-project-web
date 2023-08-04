@@ -19,7 +19,7 @@ export class ViewDetailComponent implements OnInit {
   constructor() { }
 
   ngOnInit(): void {
-    
+
   }
 
   ngOnChanges(): void {
@@ -41,7 +41,10 @@ export class ViewDetailComponent implements OnInit {
       }
     }
   }
-
+  checkNotShowFields(item: ObjectFieldModel){
+    if(this.notShowFields.some(n=>n.toLowerCase() == item.code.toLowerCase())) return true;
+    return false;
+  }
   formatDateTime(date: string) {
     return Basic.formatDateTime(date);
   }

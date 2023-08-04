@@ -35,3 +35,17 @@ export class fileUpload {
     fileName: string
     fileSize: number
 }
+export interface Folder {
+    code: string;
+    name: string;
+    nameAlias: string;
+    id: string;
+}
+export class FileType {
+    code: string;
+    name: string;
+    folder: Folder;
+    fileExtensions: string;
+    uploadSize: string;
+    id: string;
+}
