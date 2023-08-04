@@ -14,6 +14,12 @@ const routes: Routes = [
     component: PagesComponent,
     children: [
       {
+        path: SystemRoutingEnum.DASHBOARD,
+        canLoad: [AuthGuard],
+        loadChildren: () =>
+          import('./dashboard/dashboard.module').then((m) => m.DashboardModule),
+      },
+      {
         path: SystemRoutingEnum.USER_PROFILE,
         canLoad: [EntGuard],
         loadChildren: () =>

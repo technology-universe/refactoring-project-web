@@ -1,0 +1,39 @@
+<div class="dashboard-wrapper row" #dashboard>
+  <ng-container *ngFor="let item of data">
+    <div
+      class="dashboard-element {{ item.style.type }} grid-lg-{{
+        calcWidthSize(numLgLevel, item.style.width)
+      }} grid-md-{{ calcWidthSize(numMdLevel, item.style.width) }} grid-sm-{{
+        calcWidthSize(numSmLevel, item.style.width)
+      }} grid-{{ calcWidthSize(numLevel, item.style.width) }}
+      column-{{ item.style.width }}
+      row-{{ item.style.height }}"
+    >
+      <app-element
+        [isConfiguration]="isConfiguration"
+        [data]="item"
+        (onEdit)="handleEdit($event)"
+        (onDelete)="handleDelete($event)"
+      ></app-element>
+    </div>
+  </ng-container>
+  <!-- <ng-container *ngFor="let layout of layouts">
+    <div
+      class="dashboard-element {{ layout.type }} grid-lg-{{
+        calcWidthSize(numLgLevel, layout.width)
+      }} grid-md-{{ calcWidthSize(numMdLevel, layout.width) }} grid-sm-{{
+        calcWidthSize(numSmLevel, layout.width)
+      }} grid-{{ calcWidthSize(numLevel, layout.width) }}
+      row-{{ calcHeightSize(numLgLevel, layout.height) }}"
+    >
+      <app-element [type]="layout.type" [chartType]="layout.chartType"></app-element>
+    </div>
+  </ng-container> -->
+</div>
+
+<confirm-modal
+  (onClick)="handleSubmitDelete($event)"
+  [title]="title"
+  [content]="subTitle"
+  [type]="modalType"
+></confirm-modal>

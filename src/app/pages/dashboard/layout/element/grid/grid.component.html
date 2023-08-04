@@ -1,0 +1,167 @@
+<!-- <div class="header text-{{ data.style.color }}">
+  <i class="{{ data?.style?.icon }}"></i>
+  <span class="chart-title">{{ data.style.title | uppercase }}</span>
+</div>
+<div class="table-responsive">
+  <perfect-scrollbar
+    [config]="scrollbarConfig"
+    style="height: 100%"
+    *ngIf="totalDocs > 0"
+  >
+    <table class="table table-hover fixed-width">
+      <thead class="header-table-fix">
+        <tr class="table-{{ data?.style?.color }} text-center">
+          <th class="index-col">
+            {{ 'global_order_num-min' | translate }}
+          </th>
+          <th>Mã</th>
+          <th>Tên</th>
+          <th>Nhóm quyền</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr
+          *ngFor="
+            let row of listData
+              | slice : (page - 1) * pageSize : page * pageSize;
+            let i = index
+          "
+          class="table-light text-center"
+        >
+          <td>{{ calcOrderNum(i) }}</td>
+          <td class="pl-3 text-center">
+            <p *ngIf="row?.code" class="mb-1">
+              {{ row?.code }}
+            </p>
+            <p *ngIf="!row?.code" class="not-found-content mb-1">
+              <em>{{ 'global_no-infor' | translate }}</em>
+            </p>
+          </td>
+          <td class="pl-3 text-center">
+            <p *ngIf="row?.name" class="mb-1">
+              {{ row?.name }}
+            </p>
+            <p *ngIf="!row?.name" class="not-found-content mb-1">
+              <em>{{ 'global_no-infor' | translate }}</em>
+            </p>
+          </td>
+          <td class="pl-3 text-center">
+            <p *ngIf="row?.role?.name" class="mb-1">
+              {{ row?.role?.name }}
+            </p>
+            <p *ngIf="!row?.role?.name" class="not-found-content mb-1">
+              <em>{{ 'global_no-infor' | translate }}</em>
+            </p>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </perfect-scrollbar>
+  <div class="mt-2" *ngIf="totalDocs == 0">
+    <em class="not-found-content">{{ 'global_not-found' | translate }}</em>
+  </div>
+</div>
+<div class="mt-2" *ngIf="totalDocs > 0">
+  <ngb-pagination
+    [(page)]="page"
+    (pageChange)="changePage($event)"
+    [pageSize]="pageSize"
+    [collectionSize]="totalDocs"
+    [boundaryLinks]="true"
+    [maxSize]="5"
+    [rotate]="true"
+    [ellipses]="false"
+    aria-label="Default pagination"
+    class="pt-1 pagination-rounded d-flex justify-content-center"
+  >
+  </ngb-pagination>
+</div> -->
+
+<div
+  class="card h-100 py-2 text-gray-{{
+    data.style.color === 'light' ? '800' : '100'
+  }} border-{{ data?.style?.color }} bg-{{ data?.style?.color }} mb-3"
+>
+  <div class="card-header">
+    <span class="font-weight-bold text-uppercase text-lg">{{
+      data.style.title | uppercase
+    }}</span>
+    <i class="{{ data?.style?.icon }} fa-2x text-gray-300"></i>
+  </div>
+  <div class="card-body bg-light">
+    <div class="table-responsive">
+      <perfect-scrollbar
+        [config]="scrollbarConfig"
+        style="height: 100%"
+        *ngIf="totalDocs > 0"
+      >
+        <table class="table table-hover fixed-width">
+          <thead class="header-table-fix">
+            <tr class="table-{{ data?.style?.color }} text-center">
+              <th class="index-col">
+                {{ 'global_order_num-min' | translate }}
+              </th>
+              <th>Mã</th>
+              <th>Tên</th>
+              <th>Nhóm quyền</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr
+              *ngFor="
+                let row of listData
+                  | slice : (page - 1) * pageSize : page * pageSize;
+                let i = index
+              "
+              class="table-light text-center"
+            >
+              <td>{{ calcOrderNum(i) }}</td>
+              <td class="pl-3 text-center">
+                <p *ngIf="row?.code" class="mb-1">
+                  {{ row?.code }}
+                </p>
+                <p *ngIf="!row?.code" class="not-found-content mb-1">
+                  <em>{{ 'global_no-infor' | translate }}</em>
+                </p>
+              </td>
+              <td class="pl-3 text-center">
+                <p *ngIf="row?.name" class="mb-1">
+                  {{ row?.name }}
+                </p>
+                <p *ngIf="!row?.name" class="not-found-content mb-1">
+                  <em>{{ 'global_no-infor' | translate }}</em>
+                </p>
+              </td>
+              <td class="pl-3 text-center">
+                <p *ngIf="row?.role?.name" class="mb-1">
+                  {{ row?.role?.name }}
+                </p>
+                <p *ngIf="!row?.role?.name" class="not-found-content mb-1">
+                  <em>{{ 'global_no-infor' | translate }}</em>
+                </p>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </perfect-scrollbar>
+      <div class="mt-2" *ngIf="totalDocs == 0">
+        <em class="not-found-content">{{ 'global_not-found' | translate }}</em>
+      </div>
+    </div>
+    <div class="mt-2" *ngIf="totalDocs > 0">
+      <ngb-pagination
+        [(page)]="page"
+        (pageChange)="changePage($event)"
+        [pageSize]="pageSize"
+        [collectionSize]="totalDocs"
+        [boundaryLinks]="true"
+        [maxSize]="5"
+        [rotate]="true"
+        [ellipses]="false"
+        aria-label="Default pagination"
+        class="pt-1 pagination-rounded d-flex justify-content-center"
+      >
+      </ngb-pagination>
+    </div>
+  </div>
+</div>

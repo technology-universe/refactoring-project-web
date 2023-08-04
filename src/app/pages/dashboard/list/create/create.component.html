@@ -1,0 +1,155 @@
+<div class="content-wrapper">
+  <div class="page-header">
+    <h3 class="page-title text-uppercase">
+      <button
+        class="btn btn-exit"
+        title="{{ 'global_back' | translate }}"
+        (click)="handleBack($event)"
+      >
+        <em class="mdi mdi-keyboard-backspace"></em>
+      </button>
+    </h3>
+    <nav class="breadcrumb-nav" aria-label="breadcrumb">
+      <ol class="breadcrumb">
+        <li class="breadcrumb-item">
+          <a [routerLink]="'/dashboard'">{{
+            'sidebar-menu-dashboard' | translate
+          }}</a>
+        </li>
+        <li class="breadcrumb-item">
+          <a [routerLink]="'/dashboard/list'">{{
+            'sidebar-menu-dashboard-list' | translate
+          }}</a>
+        </li>
+        <li class="breadcrumb-item active">
+          {{ (!dataId ? 'global_create' : 'global_update') | translate }}
+        </li>
+      </ol>
+    </nav>
+  </div>
+  <div class="card">
+    <div class="card-body">
+      <div class="detail-page">
+        <div class="title">
+          <span>{{
+            (!dataId ? 'global_create' : 'global_update') | translate
+          }}</span>
+        </div>
+        <div class="pr-5 pl-5">
+          <form class="form" [formGroup]="formGroup">
+            <div class="row mb-3">
+              <label
+                for="code"
+                class="col-form-p col-lg-3 col-md-4 font-weight-bold pt-2"
+                >{{ 'global_code' | translate
+                }}<required-notify></required-notify>:</label
+              >
+              <div class="col-lg-8 col-md-7">
+                <input
+                  [autofocus]
+                  type="text"
+                  class="form-control form-control-lg"
+                  id="code"
+                  formControlName="code"
+                  placeholder="{{ 'global_code' | translate }}"
+                />
+                <div
+                  *ngIf="code.invalid && (code.dirty || code.touched)"
+                  class="error-status"
+                >
+                  <div *ngIf="code.errors.required">
+                    {{ 'validate-code_require' | translate }}
+                  </div>
+                  <div *ngIf="!code.errors.required && code.invalid">
+                    {{ 'validate-code_invalid' | translate }}
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="row mb-3">
+              <label
+                for="name"
+                autocomplete="off"
+                class="col-form-p col-lg-3 col-md-4 font-weight-bold pt-2"
+                >{{ 'global_name' | translate
+                }}<required-notify></required-notify>:</label
+              >
+              <div class="col-lg-8 col-md-6">
+                <input
+                  [type]="'text'"
+                  class="form-control form-control-lg"
+                  id="name"
+                  formControlName="name"
+                  placeholder="{{ 'global_name' | translate }}"
+                />
+                <div
+                  *ngIf="name.invalid && (name.dirty || name.touched)"
+                  class="error-status"
+                >
+                  <div *ngIf="name.errors.required">
+                    {{ 'validate-name_require' | translate }}
+                  </div>
+                  <div *ngIf="name.invalid && !name.errors.required">
+                    {{ 'validate-name_invalid' | translate }}
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="row mb-3">
+              <label
+                for="role"
+                class="col-form-p col-lg-3 col-md-4 font-weight-bold pt-2"
+                >{{ 'permission-group' | translate
+                }}<required-notify></required-notify>:</label
+              >
+              <div class="col-lg-8 col-md-7">
+                <selectbox-w-search
+                  [data]="listPermissionGroup"
+                  [searchId]="'selectboxPermissionGroup'"
+                  [title]="
+                    role?.value?.name
+                      ? role?.value?.name
+                      : '--- Chọn nhóm quyền ---'
+                  "
+                  (onSelect)="handleSelectPermissionGroup($event)"
+                >
+                </selectbox-w-search>
+                <div
+                  *ngIf="role.invalid && (role.dirty || role.touched)"
+                  class="error-status"
+                >
+                  <div *ngIf="role.errors.required">
+                    {{ 'validate-role_require' | translate }}
+                  </div>
+                  <div *ngIf="!role.errors.required && role.invalid">
+                    {{ 'validate-role_invalid' | translate }}
+                  </div>
+                </div>
+              </div>
+            </div>
+          </form>
+          <div class="row mb-3">
+            <p class="col-form-p col-lg-3 col-md-4 font-weight-bold pt-2"></p>
+            <div class="col-lg-8 col-md-7">
+              <button
+                class="btn btn-success p-2"
+                (click)="handleSubmit($event)"
+                [disabled]="formGroup.invalid"
+              >
+                <span class="mdi mdi-content-save"></span>
+                {{ 'global_submit' | translate }}
+              </button>
+              <button
+                class="btn btn-secondary p-2 ml-2"
+                (click)="handleBack($event)"
+              >
+                <span class="mdi mdi-cancel"></span>
+                {{ 'global_cancel' | translate }}
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

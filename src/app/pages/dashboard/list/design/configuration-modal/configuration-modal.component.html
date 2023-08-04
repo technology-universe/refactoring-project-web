@@ -1,0 +1,416 @@
+<ng-template #multiUploadFileModal let-modal>
+  <div class="modal-header bg-white">
+    <h5 class="modal-title">{{ modalTitle | translate }}</h5>
+    <button
+      type="button"
+      class="close"
+      data-dismiss="modal"
+      aria-label="Close"
+      (click)="close()"
+    >
+      <span aria-hidden="true">&times;</span>
+    </button>
+  </div>
+  <div class="modal-body bg-white">
+    <div class="mb-2">
+      <div *ngIf="currentObjFields" class="popup-content">
+        <div class="container-fluid">
+          <div class="row">
+            <div class="col-lg-6 col-12">
+              <!-- <auto-form
+          [data]="_returnData"
+          [isCreatePage]="isCreatePage"
+          (onFormChange)="handleFormChange($event)"
+        ></auto-form> -->
+              <form class="form" [formGroup]="formGroup">
+                <input type="hidden" formControlName="id" />
+
+                <div class="container-fluid">
+                  <div class="row align-items-center pt-0 pb-0">
+                    <label
+                      for="code"
+                      class="col-form-p col-lg-3 col-md-4 font-weight-bold mb-0"
+                      >{{ 'dashboard-componet-code' | translate }}:
+                      <span style="color: red">*</span></label
+                    >
+                    <div class="col-lg-8 col-md-7 pb-0">
+                      <input
+                        type="text"
+                        class="form-control form-control-lg"
+                        id="code"
+                        formControlName="code"
+                        placeholder="{{
+                          'dashboard-componet-code' | translate
+                        }}"
+                        autofocus="autofocus"
+                      />
+                    </div>
+                    <div class="col-lg-3 col-md-4"></div>
+                    <div
+                      *ngIf="
+                        formGroupControl.code.invalid &&
+                        (formGroupControl.code.dirty ||
+                          formGroupControl.code.touched)
+                      "
+                      class="col-lg-8 col-md-7 pt-0 error-status"
+                    >
+                      <div *ngIf="formGroupControl.code.errors.required">
+                        {{ 'dashboard-componet-code-required' | translate }}
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="container-fluid">
+                  <div class="row align-items-center pt-0 pb-0">
+                    <label
+                      for="name"
+                      class="col-form-p col-lg-3 col-md-4 font-weight-bold mb-0"
+                      >{{ 'dashboard-componet-name' | translate }}:
+                      <span style="color: red">*</span></label
+                    >
+                    <div class="col-lg-8 col-md-7 pb-0">
+                      <input
+                        type="text"
+                        class="form-control form-control-lg"
+                        id="name"
+                        formControlName="name"
+                        placeholder="{{
+                          'dashboard-componet-name' | translate
+                        }}"
+                      />
+                    </div>
+                    <div class="col-lg-3 col-md-4"></div>
+                    <div
+                      *ngIf="
+                        formGroupControl.name.invalid &&
+                        (formGroupControl.name.dirty ||
+                          formGroupControl.name.touched)
+                      "
+                      class="col-lg-8 col-md-7 pt-0 error-status"
+                    >
+                      <div *ngIf="formGroupControl.name.errors.required">
+                        {{ 'dashboard-componet-name-required' | translate }}
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="container-fluid">
+                  <div class="row align-items-center pt-0 pb-0">
+                    <label
+                      for="title"
+                      class="col-form-p col-lg-3 col-md-4 font-weight-bold mb-0"
+                      >{{ 'dashboard-componet-title' | translate }}:
+                      <span style="color: red">*</span></label
+                    >
+                    <div class="col-lg-8 col-md-7 pb-0">
+                      <input
+                        type="text"
+                        class="form-control form-control-lg"
+                        id="title"
+                        formControlName="title"
+                        placeholder="{{
+                          'dashboard-componet-title' | translate
+                        }}"
+                      />
+                    </div>
+                    <div class="col-lg-3 col-md-4"></div>
+                    <div
+                      *ngIf="
+                        formGroupControl.title.invalid &&
+                        (formGroupControl.title.dirty ||
+                          formGroupControl.title.touched)
+                      "
+                      class="col-lg-8 col-md-7 pt-0 error-status"
+                    >
+                      <div *ngIf="formGroupControl.title.errors.required">
+                        {{ 'dashboard-componet-title-required' | translate }}
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="container-fluid">
+                  <div class="row align-items-center pt-0 pb-0">
+                    <label
+                      for="seq"
+                      class="col-form-p col-lg-3 col-md-4 font-weight-bold mb-0"
+                      >{{ 'dashboard-componet-seq' | translate }}:
+                      <span style="color: red">*</span></label
+                    >
+                    <div class="col-lg-8 col-md-7 pb-0">
+                      <input
+                        type="number"
+                        class="form-control form-control-lg"
+                        id="seq"
+                        formControlName="seq"
+                        placeholder="{{ 'dashboard-componet-seq' | translate }}"
+                      />
+                    </div>
+                    <div class="col-lg-3 col-md-4"></div>
+                    <div
+                      *ngIf="
+                        formGroupControl.seq.invalid &&
+                        (formGroupControl.seq.dirty ||
+                          formGroupControl.seq.touched)
+                      "
+                      class="col-lg-8 col-md-7 pt-0 error-status"
+                    >
+                      <div *ngIf="formGroupControl.seq.errors.required">
+                        {{ 'dashboard-componet-seq-required' | translate }}
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="container-fluid">
+                  <div class="row align-items-center pt-0 pb-0">
+                    <label
+                      for="seq"
+                      class="col-form-p col-lg-3 col-md-4 font-weight-bold mb-0"
+                      >{{ 'dashboard-componet-type' | translate }}:
+                      <span style="color: red">*</span></label
+                    >
+                    <div class="col-lg-8 col-md-7 pb-0">
+                      <select
+                        formControlName="type"
+                        class="form-control custom-select edit-form"
+                        name="type"
+                      >
+                        <option value="" disabled selected>
+                          --- {{ 'dashboard-componet-type' | translate }} ---
+                        </option>
+                        <option
+                          *ngFor="let item of LIST_COMPONENT_TYPES"
+                          [value]="item.code"
+                        >
+                          {{ item.name }}
+                        </option>
+                      </select>
+                    </div>
+                    <div class="col-lg-3 col-md-4"></div>
+                    <div
+                      *ngIf="
+                        formGroupControl.type.invalid &&
+                        (formGroupControl.type.dirty ||
+                          formGroupControl.type.touched)
+                      "
+                      class="col-lg-8 col-md-7 pt-0 error-status"
+                    >
+                      <div *ngIf="formGroupControl.type.errors.required">
+                        {{ 'dashboard-componet-type-required' | translate }}
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="container-fluid">
+                  <div class="row align-items-center pt-0 pb-0">
+                    <label
+                      for="seq"
+                      class="col-form-p col-lg-3 col-md-4 font-weight-bold mb-0"
+                      >{{ 'dashboard-componet-width' | translate }}:
+                      <span style="color: red">*</span></label
+                    >
+                    <div class="col-lg-8 col-md-7 pb-0">
+                      <select
+                        formControlName="width"
+                        class="form-control custom-select edit-form"
+                        name="width"
+                      >
+                        <option value="" disabled selected>
+                          --- {{ 'dashboard-componet-width' | translate }} ---
+                        </option>
+                        <option
+                          *ngFor="let item of LIST_WIDTH_TYPES"
+                          [value]="item.code"
+                        >
+                          {{ item.name }}
+                        </option>
+                      </select>
+                    </div>
+                    <div class="col-lg-3 col-md-4"></div>
+                    <div
+                      *ngIf="
+                        formGroupControl.width.invalid &&
+                        (formGroupControl.width.dirty ||
+                          formGroupControl.width.touched)
+                      "
+                      class="col-lg-8 col-md-7 pt-0 error-status"
+                    >
+                      <div *ngIf="formGroupControl.width.errors.required">
+                        {{ 'dashboard-componet-width-required' | translate }}
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="container-fluid">
+                  <div class="row align-items-center pt-0 pb-0">
+                    <label
+                      for="seq"
+                      class="col-form-p col-lg-3 col-md-4 font-weight-bold mb-0"
+                      >{{ 'dashboard-componet-height' | translate }}:
+                      <span style="color: red">*</span></label
+                    >
+                    <div class="col-lg-8 col-md-7 pb-0">
+                      <select
+                        formControlName="height"
+                        class="form-control custom-select edit-form"
+                        name="height"
+                      >
+                        <option value="" disabled selected>
+                          --- {{ 'dashboard-componet-height' | translate }} ---
+                        </option>
+                        <option
+                          *ngFor="let item of LIST_HEIGHT_TYPES"
+                          [value]="item.code"
+                        >
+                          {{ item.name }}
+                        </option>
+                      </select>
+                    </div>
+                    <div class="col-lg-3 col-md-4"></div>
+                    <div
+                      *ngIf="
+                        formGroupControl.height.invalid &&
+                        (formGroupControl.height.dirty ||
+                          formGroupControl.height.touched)
+                      "
+                      class="col-lg-8 col-md-7 pt-0 error-status"
+                    >
+                      <div *ngIf="formGroupControl.height.errors.required">
+                        {{ 'dashboard-componet-height-required' | translate }}
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="container-fluid">
+                  <div class="row align-items-center pt-0 pb-0">
+                    <label
+                      for="seq"
+                      class="col-form-p col-lg-3 col-md-4 font-weight-bold mb-0"
+                      >{{ 'dashboard-componet-color' | translate }}:
+                      <span style="color: red">*</span></label
+                    >
+                    <div class="col-lg-8 col-md-7 pb-0">
+                      <select
+                        formControlName="color"
+                        class="form-control custom-select edit-form bg-{{
+                          formGroupControl.color.value
+                        }}"
+                        name="color"
+                      >
+                        <option value="" disabled selected>
+                          --- {{ 'dashboard-componet-color' | translate }} ---
+                        </option>
+                        <option
+                          *ngFor="let item of LIST_COLOR_TYPES"
+                          [value]="item"
+                          class="p-3 mb-2 bg-{{ item }}"
+                        >
+                          <div class="p-3 mb-2 bg-{{ item }}"></div>
+                        </option>
+                      </select>
+                    </div>
+                    <div class="col-lg-3 col-md-4"></div>
+                    <div
+                      *ngIf="
+                        formGroupControl.color.invalid &&
+                        (formGroupControl.color.dirty ||
+                          formGroupControl.color.touched)
+                      "
+                      class="col-lg-8 col-md-7 pt-0 error-status"
+                    >
+                      <div *ngIf="formGroupControl.color.errors.required">
+                        {{ 'dashboard-componet-color-required' | translate }}
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="container-fluid">
+                  <div class="row align-items-center pt-0 pb-0">
+                    <label
+                      for="seq"
+                      class="col-form-p col-lg-3 col-md-4 font-weight-bold mb-0"
+                      >{{ 'dashboard-componet-icon' | translate }}:
+                      <span style="color: red">*</span></label
+                    >
+                    <div class="col-lg-8 col-md-7 pb-0 input-group">
+                      <div class="icon-input">
+                        <div>
+                          <input
+                            type="text"
+                            name="iconCssAll"
+                            class="form-control"
+                            formControlName="icon"
+                            [iconPicker]="icon.value"
+                            [ipPosition]="'top'"
+                            [ipIconPack]="['fa']"
+                            [ipInputSearchStyleClass]="'my-icon-input-search'"
+                            [ipWidth]="'250px'"
+                            [ipPlaceHolder]="'Chọn biểu tượng'"
+                            [ipIconSize]="'28px'"
+                            [ipFallbackIcon]="fallbackIcon"
+                            [readOnly]="true"
+                            (iconPickerSelect)="handleIconPickerSelect($event)"
+                          />
+                        </div>
+                        <span class="input-group-addon"
+                          ><em
+                            [ngClass]="icon.value ? icon.value : fallbackIcon"
+                            class="fa-2x"
+                          ></em
+                        ></span>
+                      </div>
+                    </div>
+                    <div class="col-lg-3 col-md-4"></div>
+                    <div
+                      *ngIf="
+                        formGroupControl.icon.invalid &&
+                        (formGroupControl.icon.dirty ||
+                          formGroupControl.icon.touched)
+                      "
+                      class="col-lg-8 col-md-7 pt-0 error-status"
+                    >
+                      <div *ngIf="formGroupControl.icon.errors.required">
+                        {{ 'dashboard-componet-icon-required' | translate }}
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </form>
+            </div>
+            <div class="col-lg-6 col-12">
+              <obj-class-selection
+                [listObjClass]="listObjClass"
+                [selectedObjClass]="selectedObjClass"
+                (onSelectedObjClass)="handleSelectedObjClass($event)"
+                class="w-100"
+              ></obj-class-selection>
+              <obj-field-config
+                class="w-100"
+                [listObjField]="listObjField"
+                [selectedObjField]="selectedObjField"
+                (onSelectRow)="handleSelectedObjField($event)"
+              ></obj-field-config>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="modal-footer bg-white">
+    <button
+      type="button"
+      class="btn btn-success mr-2 p-2"
+      [disabled]="isDisabledSubmitImport"
+      (click)="handleSubmit()"
+    >
+      {{ 'global_submit' | translate }}
+    </button>
+  </div>
+</ng-template>

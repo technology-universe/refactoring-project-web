@@ -1,0 +1,32 @@
+<div class="body h-100 w-100">
+  <div class="card h-100 w-100">
+    <div *ngIf="isConfiguration" class="multi-button">
+      <button
+        class="mdi mdi-pencil"
+        (click)="handleEditElement($event)"
+      ></button
+      ><button
+        class="mdi mdi-close"
+        (click)="handleDeleteElement($event)"
+      ></button>
+    </div>
+    <div class="container-fluid pr-0 pl-0 h-100 w-100 position-absolute">
+      <app-card
+        *ngIf="data?.style?.type === CARD_ELEMENT"
+        [data]="data"
+      ></app-card>
+      <app-chart
+        *ngIf="
+          data?.style?.type === LINE_CHART_ELEMENT ||
+          data?.style?.type === BAR_CHART_ELEMENT ||
+          data?.style?.type === PIE_CHART_ELEMENT
+        "
+        [data]="data"
+      ></app-chart>
+      <app-grid
+        *ngIf="data?.style?.type === GRID_ELEMENT"
+        [data]="data"
+      ></app-grid>
+    </div>
+  </div>
+</div>
