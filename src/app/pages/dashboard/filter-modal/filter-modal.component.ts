@@ -115,5 +115,9 @@ export class FilterModalComponent implements OnInit {
     this.modalReference.close();
   }
 
+  isDisabled() {
+    return !this.selectedPermissionGroup?.code;
+  }
+
   //#endregion
 }
