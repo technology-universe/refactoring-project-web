@@ -89,11 +89,16 @@ export class VerifyAccountComponent implements OnInit {
         let data = result.data as LoginSuccessDataModel;
         let userId = data.user.id;
         let loginSession = new Date().getTime();
-        CacheAll.setCookie(CacheConst.USER_ID, userId, TTL.TOKEN);
-        CacheAll.setCookie(CacheConst.USER_TOKEN, data.accessToken, TTL.TOKEN);
-        CacheAll.setCookie(CacheConst.USER_SESSION, loginSession+"", TTL.SESSION);
-        CacheAll.setCookie(CacheConst.USER_IMAGE, data.user.avatarUrl, TTL.TOKEN);
-        CacheAll.setCookie(CacheConst.USER_DETAIL, Base64.encode(JSON.stringify(data.user)), TTL.TOKEN);
+        // CacheAll.setCookie(CacheConst.USER_ID, userId, TTL.TOKEN);
+        // CacheAll.setCookie(CacheConst.USER_TOKEN, data.accessToken, TTL.TOKEN);
+        // CacheAll.setCookie(CacheConst.USER_SESSION, loginSession+"", TTL.SESSION);
+        // CacheAll.setCookie(CacheConst.USER_IMAGE, data.user.avatarUrl, TTL.TOKEN);
+        // CacheAll.setCookie(CacheConst.USER_DETAIL, Base64.encode(JSON.stringify(data.user)), TTL.TOKEN);
+        CacheAll.setCookie(CacheConst.USER_ID, userId, 0);
+        CacheAll.setCookie(CacheConst.USER_TOKEN, data.accessToken, 0);
+        CacheAll.setCookie(CacheConst.USER_SESSION, loginSession+"", 0);
+        CacheAll.setCookie(CacheConst.USER_IMAGE, data.user.avatarUrl, 0);
+        CacheAll.setCookie(CacheConst.USER_DETAIL, Base64.encode(JSON.stringify(data.user)), 0);
         //notify and redirect
         this.toast.success(this.translate.instant('auth_login-success'));
         if (data.user && data.user.role && data.user.role.code === "ENTERPRISE") this.redirectUrl = SystemRoutingEnum.ENT_ROLE_HOME;
