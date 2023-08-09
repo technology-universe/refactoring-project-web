@@ -46,8 +46,8 @@ import html2canvas from 'html2canvas';
 import { BasicService } from '@app/core/services/basic/basic.service';
 import { ActivatedRoute } from '@angular/router';
 import { GlobalVariables } from '@app/core/constant/global-variables';
-import { Subscription } from 'rxjs';
-import { delay } from 'rxjs/operators';
+import { Subject, Subscription } from 'rxjs';
+import { debounceTime, delay, distinctUntilChanged } from 'rxjs/operators';
 
 @Component({
   selector: 'app-main',
@@ -151,6 +151,13 @@ export class MainComponent implements AfterViewInit {
 
   isCapturing: boolean;
   isCropScreen: boolean;
+
+  //#endregion
+
+  //#region Variable (General)
+
+  valueEmitter = new Subject<any>();
+  valueEmitted$ = this.valueEmitter.asObservable();
 
   //#endregion
 
@@ -296,6 +303,20 @@ export class MainComponent implements AfterViewInit {
     //   // const source = this._districtTileLayer.getSource();
     //   // this.mapService.configureTilesOriginParam(source, extent);
     // });
+
+    this.valueEmitted$.pipe(
+      debounceTime(200),
+      distinctUntilChanged((prev, curr) =>
+        prev.oldValue[0] === curr.oldValue[0] &&
+        prev.oldValue[1] === curr.oldValue[1])
+      )
+    .subscribe(event => {
+      this._map.updateSize();
+    });
+
+    this._map.on('change:size', event => {
+      this.valueEmitter.next(event);
+    });
   }
 
   private _registryBaseLayer() {

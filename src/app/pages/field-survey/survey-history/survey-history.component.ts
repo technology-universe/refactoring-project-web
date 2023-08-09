@@ -17,9 +17,9 @@ import { LineString, Point, Polygon } from 'ol/geom';
 import { Icon, Style } from 'ol/style';
 import { DrawType } from '@app/core/map-ol/enums/drawType';
 import { PositionType } from '@app/core/map-ol/enums/positionType';
-import { Subscription } from 'rxjs';
+import { Subject, Subscription } from 'rxjs';
 import { PubSubService } from '@app/core/services/pub-sub/pub-sub.service';
-import { delay } from 'rxjs/operators';
+import { debounceTime, delay, distinctUntilChanged } from 'rxjs/operators';
 
 @Component({
   selector: 'app-survey-history',
@@ -73,6 +73,13 @@ export class SurveyHistoryComponent implements AfterViewInit {
 
   //#endregion
 
+  //#region Variable (General)
+
+  valueEmitter = new Subject<any>();
+  valueEmitted$ = this.valueEmitter.asObservable();
+
+  //#endregion
+  
   //#endregion
 
   //#region Constructor
@@ -176,6 +183,20 @@ export class SurveyHistoryComponent implements AfterViewInit {
         this._focusOnSingleFeature(trackingFeature);
         return;
       }
+    });
+
+    this.valueEmitted$.pipe(
+      debounceTime(200),
+      distinctUntilChanged((prev, curr) =>
+        prev.oldValue[0] === curr.oldValue[0] &&
+        prev.oldValue[1] === curr.oldValue[1])
+      )
+    .subscribe(event => {
+      this._map.updateSize();
+    });
+
+    this._map.on('change:size', event => {
+      this.valueEmitter.next(event);
     });
   }
 
