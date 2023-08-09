@@ -149,7 +149,10 @@ export class SidebarComponent implements OnInit {
     this.totalNotifications = 0;
     this.getNotificationLog();
     this.notificationInterval = setInterval(() => {
-      this.getNotificationLog();
+      const visibilityState = document.visibilityState;
+      if (visibilityState === 'visible') {
+        this.getNotificationLog();
+      }
     }, 15000);
     this.setHomeUrl();
   }
