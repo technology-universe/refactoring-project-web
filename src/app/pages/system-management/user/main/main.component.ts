@@ -9,8 +9,9 @@ import { TranslateService } from '@ngx-translate/core';
 import { ApiReturnModel, ChangeURLModel, ListPagingModel } from '@shared/models/global.model';
 import { BasicService } from '@core/services/basic/basic.service';
 import { UsersModel } from '../../shared/models/user.model';
-import { Constant } from '@core/constant/AnyConstant';
+import { CacheConst, Constant } from '@core/constant/AnyConstant';
 import { AuthService } from '@app/core/services/auth/auth.service';
+import { CacheAll } from '@app/core/lib/cache';
 
 @Component({
   selector: 'app-main',
@@ -232,5 +233,12 @@ export class MainComponent implements OnInit {
     }, error => {
       this.toast.error(error.message);
     })
+  }
+
+  isOwnerAccount(account) {
+    const accountId = account.id;
+    const userId = CacheAll.getCookie(CacheConst.USER_ID);
+    const result = accountId === userId;
+    return result;
   }
 }
