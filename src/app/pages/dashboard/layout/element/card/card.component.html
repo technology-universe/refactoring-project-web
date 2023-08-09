@@ -1,0 +1,24 @@
+<div
+  class="card border-left-{{ data?.style?.color }} border-{{
+    data?.style?.color
+  }} h-100 py-2"
+>
+  <div class="card-body">
+    <div class="row no-gutters align-items-center">
+      <div class="col mr-2">
+        <div
+          class="text-xs font-weight-bold text-{{
+            data?.style?.color
+          }} text-uppercase mb-1"
+        >
+          {{ data?.style?.title }}
+        </div>
+        <!-- <div class="h5 mb-0 font-weight-bold text-gray-800">{{ data?.dataSource }}</div> -->
+        <div class="h5 mb-0 font-weight-bold text-gray-800">100</div>
+      </div>
+      <div class="col-auto">
+        <i class="{{ data?.style?.icon }} fa-3x text-gray-300"></i>
+      </div>
+    </div>
+  </div>
+</div>

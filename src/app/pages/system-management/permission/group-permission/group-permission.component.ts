@@ -12,7 +12,7 @@ import { TranslateService } from '@ngx-translate/core';
 import { Basic } from '@core/lib/basic';
 import { AuthService } from '@app/core/services/auth/auth.service';
 import { PerfectScrollbarConfigInterface } from 'ngx-perfect-scrollbar';
-
+import { environment } from '@env/environment';
 @Component({
   selector: 'group-permission',
   templateUrl: './group-permission.component.html',
@@ -150,7 +150,11 @@ export class GroupPermissionComponent implements OnInit {
       code: $event.form.code,
       name: $event.form.name
     } as GroupPermissionActionModel;
-    if ($event.action === "create") this.onCreate(data);
+    if ($event.action === "create") {
+      // Full quyền khu vực
+      data['provinceCode'] = environment.PROVINCE_CODE;
+      this.onCreate(data);
+    }
     else if ($event.action === "update") this.onUpdate($event.form.id, data);
   }
 

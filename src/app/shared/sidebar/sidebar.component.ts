@@ -41,6 +41,7 @@ export class SidebarComponent implements OnInit {
     return this.searchMenuLocal() ?? [];
   }
 
+  readonly ENVIRONMENT = environment;
   public uiBasicCollapsed = false;
   public samplePagesCollapsed = false;
   appVersion: string = environment.VERSION;

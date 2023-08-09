@@ -45,6 +45,9 @@ export class EntManagementComponent implements OnInit {
   @ViewChild(ConfirmModalComponent) deleteModal;
   //confirm reset modal
   @ViewChild(ConfirmModalComponent) resetPassModal;
+  //confirm active/deactive modal
+  @ViewChild(ConfirmModalComponent) activeModal;
+  @ViewChild(ConfirmModalComponent) deactiveModal;
   title: string;
   subTitle: string;
   modalType: string;
@@ -205,7 +208,29 @@ export class EntManagementComponent implements OnInit {
     this.deleteModal.open(data);
   }
 
-  toogleActiveUser(bool: boolean, id: string){
+  toogleActiveUser(bool: boolean, id: string, userName: string){    
+    if (bool) {
+      this.title = this.translate.instant("user-confirm_active_title").replace('{userName}', userName);
+      this.subTitle = this.translate.instant("user-confirm_active_subtitle").replace('{userName}', userName);
+      this.modalType = "active";
+      let data = {
+        type: "active",
+        id: id
+      }
+      this.activeModal.open(data);
+    } else {
+      this.title = this.translate.instant("user-confirm_deactive_title").replace('{userName}', userName);
+      this.subTitle = this.translate.instant("user-confirm_deactive_subtitle").replace('{userName}', userName);
+      this.modalType = "deactive";
+      let data = {
+        type: "deactive",
+        id: id
+      }
+      this.deactiveModal.open(data);
+    }
+  }
+
+  submitActiveUser(bool: boolean, id: string) {    
     this.userService.changeStatusUser(id, bool).subscribe(rs => {
       let result = rs as ApiReturnModel;
       if (result.code == 0) {
@@ -238,6 +263,12 @@ export class EntManagementComponent implements OnInit {
     } else if ($event.type === "reset-password") {
       this.resetPassModal.close();
       this._resetPassUser($event.id);
+    } else if ($event.type === 'active') {
+      this.activeModal.close();
+      this.submitActiveUser(true, $event.id);
+    } else if ($event.type === 'deactive') {
+      this.deactiveModal.close();
+      this.submitActiveUser(false, $event.id);
     }
   }
   //delete and reset pass

@@ -8,6 +8,8 @@ import { Validator, MustMatch } from '@core/lib/validator';
 import { ApiReturnModel } from '@shared/models/global.model';
 import { ChangePassUserModel } from '../shared/models/user.model';
 import { AuthService } from '@app/core/services/auth/auth.service';
+import { CacheAll } from '@app/core/lib/cache';
+import { CacheConst } from '@app/core/constant/AnyConstant';
 
 @Component({
   selector: 'app-update-pwd',
@@ -56,13 +58,43 @@ export class UpdatePwdComponent implements OnInit {
       let result = rs as ApiReturnModel;
       if (result.code == 0) {
         this.toast.success(this.translate.instant("user-change-pass-success"));
-        this.routerService.navigate(['/user'], {})
+        this.submitLogout();
+        // this.routerService.navigate(['/user'], {})
       } else {
         if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
       }
     }, error => {
       this.toast.error(error.message);
     })
+  }
+
+  submitLogout() {
+    //clear old cookie
+    this.authService.logout().subscribe(
+      (rs) => {
+        let result = rs as ApiReturnModel;
+        if (result.code == 0) {
+          this.toast.warning('Hệ thống tự động đăng xuất sau 3 giây');
+          CacheAll.deleteCookie(CacheConst.USER_TOKEN);
+          CacheAll.deleteCookie(CacheConst.USER_ID);
+          CacheAll.deleteCookie(CacheConst.USER_IMAGE);
+          CacheAll.deleteCookie(CacheConst.USER_DETAIL);
+          CacheAll.deleteCookie(CacheConst.USER_SESSION);
+          setTimeout(() => {
+            this.routerService.navigate(["auth"], { queryParams: {} });
+          }, 3000);
+        }
+      },
+      (error) => {
+        this.toast.error(error.message);
+      }
+    );
+    // CacheAll.deleteCookie(CacheConst.USER_TOKEN);
+    // CacheAll.deleteCookie(CacheConst.USER_ID);
+    // CacheAll.deleteCookie(CacheConst.USER_IMAGE);
+    // CacheAll.deleteCookie(CacheConst.USER_DETAIL);
+    // CacheAll.deleteCookie(CacheConst.USER_SESSION);
+    // this.routerService.navigate(["auth"], { queryParams: {} });
   }
 
   toggleOldPassword(){

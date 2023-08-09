@@ -1,0 +1,48 @@
+import { NgModule } from '@angular/core';
+import { CommonModule } from '@angular/common';
+import { DashboardRoutingModule } from './dashboard-routing.module';
+import { SharedModule } from '@app/shared/shared.module';
+import { ReusedModule } from '@app/reused/reused.module';
+import { IconPickerModule } from 'ngx-icon-picker';
+
+import { DashboardComponent } from './dashboard.component';
+import { ListComponent } from './list/list.component';
+import { ElementComponent } from './layout/element/element.component';
+import { CardComponent } from './layout/element/card/card.component';
+import { ChartComponent } from './layout/element/chart/chart.component';
+import { GridComponent } from './layout/element/grid/grid.component';
+import { LayoutComponent } from './layout/layout.component';
+import { PreviewComponent } from './list/preview/preview.component';
+import { DesignComponent } from './list/design/design.component';
+import { ConfigurationModalComponent } from './list/design/configuration-modal/configuration-modal.component';
+import { CreateComponent } from './list/create/create.component';
+import { FilterModalComponent } from './filter-modal/filter-modal.component';
+import { ObjClassSelectionComponent } from './list/design/configuration-modal/obj-class-selection/obj-class-selection.component';
+import { ObjFieldConfigComponent } from './list/design/configuration-modal/obj-field-config/obj-field-config.component';
+
+@NgModule({
+  declarations: [
+    DashboardComponent,
+    ListComponent,
+    CreateComponent,
+    DesignComponent,
+    PreviewComponent,
+    ElementComponent,
+    CardComponent,
+    ChartComponent,
+    GridComponent,
+    LayoutComponent,
+    ConfigurationModalComponent,
+    FilterModalComponent,
+    ObjClassSelectionComponent,
+    ObjFieldConfigComponent,
+  ],
+  imports: [
+    CommonModule,
+    DashboardRoutingModule,
+    SharedModule,
+    ReusedModule,
+    IconPickerModule,
+  ],
+})
+export class DashboardModule {}

@@ -35,7 +35,7 @@
         [ngClass]="'main-content'"
         [ngStyle]="{ height: showFooter ? 'calc(100% - 4.5rem)' : 'calc(100% - 0rem)' }"
       >
-        <app-spinner *ngIf="isLoading"></app-spinner>
+        <!-- <app-spinner *ngIf="isLoading"></app-spinner> -->
         <div contentAnimate *ngIf="!isLoading" class="h-100 overflow-auto">
           <router-outlet></router-outlet>
         </div>

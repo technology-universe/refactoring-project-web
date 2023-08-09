@@ -1,0 +1,26 @@
+@import '../../../../../../assets/scss/sb-admin-2.css';
+
+.header {
+  border-bottom: 1px solid #afafaf;
+  align-items: center;
+  display: flex;
+  padding: 0.5rem 1rem;
+  height: 3rem;
+
+  .chart-title {
+    padding: 0 0 0 0.5rem;
+    font-size: 1.125rem;
+    font-weight: bold;
+  }
+}
+
+.table-responsive {
+  height: calc(100% - 3rem);
+}
+
+.card-header {
+  background-color: unset;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}

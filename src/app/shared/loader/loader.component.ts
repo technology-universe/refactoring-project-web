@@ -1,6 +1,6 @@
 import { HttpClient } from '@angular/common/http';
 import { Component, OnInit, ViewEncapsulation } from '@angular/core';
-import { LoaderService } from '@app/core/services/loader.service';
+import { LoaderService } from '@app/core/services/loader/loader.service';
 import { environment } from '@env/environment';
 import { NgxSpinnerService } from 'ngx-spinner';
 import { Subject } from 'rxjs';

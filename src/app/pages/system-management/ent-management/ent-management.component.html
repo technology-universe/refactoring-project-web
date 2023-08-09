@@ -78,11 +78,11 @@
                                             <button class="btn btn-action" title="{{'global_delete' | translate}}" (click)="delete(user.id)"><span class="mdi mdi-delete text-danger"></span></button>
                                             <button class="btn btn-action" title="{{'global_more' | translate}}" data-boundary="viewport" ngbDropdownToggle><span class="mdi mdi-dots-vertical"></span></button>
                                             <div class="dropdown-menu dropdown-menu-end navbar-dropdown custom-dropdown" ngbDropdownMenu aria-labelledby="profileDropdown">
-                                                <a *ngIf="user.status && user.status.code === '1'" class="dropdown-item" (click)="toogleActiveUser(false, user.id)">
+                                                <a *ngIf="user.status && user.status.code === '1'" class="dropdown-item" (click)="toogleActiveUser(false, user.id, user.lastName + ' ' + user.firstName)">
                                                     <em class="mdi mdi-lock mr-2 text-danger"></em>
                                                     {{'user-lock' | translate}}
                                                 </a>
-                                                <a *ngIf="user.status && user.status.code === '0'" class="dropdown-item" (click)="toogleActiveUser(true, user.id)">
+                                                <a *ngIf="user.status && user.status.code === '0'" class="dropdown-item" (click)="toogleActiveUser(true, user.id, user.lastName + ' ' + user.firstName)">
                                                     <em class="mdi mdi-lock-open mr-2 text-success"></em>
                                                     {{'user-unlock' | translate}}
                                                 </a>

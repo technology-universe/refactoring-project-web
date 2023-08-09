@@ -6,10 +6,11 @@ import { TranslateService } from '@ngx-translate/core';
 import { ConfirmModalComponent } from '@reused/confirm-modal/confirm-modal.component';
 import { ApiReturnModel } from '@shared/models/global.model';
 import { UsersModel } from '../../shared/models/user.model';
-import { Constant } from '@core/constant/AnyConstant';
+import { CacheConst, Constant } from '@core/constant/AnyConstant';
 import { Basic } from '@app/core/lib/basic';
 import { AuthService } from '@app/core/services/auth/auth.service';
 import { BasicService } from '@core/services/basic/basic.service';
+import { CacheAll } from '@app/core/lib/cache';
 
 @Component({
   selector: 'app-detail',
@@ -91,5 +92,11 @@ export class DetailComponent implements OnInit {
   checkAvatarUrl(str: string){
     if (str) return true;
     else return false;
+  }
+
+  isOwnerAccount() {
+    const userId = CacheAll.getCookie(CacheConst.USER_ID);
+    const result = this.userId === userId;
+    return result;
   }
 }

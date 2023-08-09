@@ -1,0 +1,20 @@
+<div class="container-fluid">
+  <button
+    class="btn btn-primary position-fixed btn-fixed"
+    (click)="handleOpenFilterModal($event)"
+  >
+    <em class="mdi mdi-filter"></em>
+  </button>
+  <button
+    class="btn btn-info position-fixed btn-fixed"
+    (click)="handleGoToListPage($event)"
+  >
+    <em class="mdi mdi-playlist-edit"></em>
+  </button>
+  <app-layout
+    [isConfiguration]="false"
+    [dashboardId]="selectedDashboard?.id"
+  ></app-layout>
+</div>
+
+<filter-modal (onSubmit)="handleSubmitFilter($event)"></filter-modal>

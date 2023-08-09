@@ -1,0 +1,28 @@
+<div class="container-fluid">
+  <button
+    class="btn btn-primary position-fixed btn-fixed"
+    (click)="handleOpenCreateModal()"
+  >
+    <em class="mdi mdi-plus"></em>
+  </button>
+  <button
+    class="btn btn-danger position-fixed btn-fixed"
+    (click)="handleBack($event)"
+  >
+    <em class="mdi mdi-close"></em>
+  </button>
+
+  <app-layout
+    [isConfiguration]="true"
+    [dashboardId]="dashboardId"
+    (onEdit)="handleOpenUpdateModal($event)"
+  ></app-layout>
+</div>
+
+<configuration-modal
+  [currentObjFields]="[]"
+  [dashboardId]="dashboardId"
+  [dataCode]="''"
+  (onCreateSubmit)="handleCreateSubmit($event)"
+  (onUpdateSubmit)="handleUpdateSubmit($event)"
+></configuration-modal>

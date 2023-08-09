@@ -26,9 +26,12 @@ export class CacheAll {
     }
   
     public static setCookie(name: string, value: string, expiresTime: number, path: string = '/') {
-        let d:Date = new Date();
-        d.setTime(d.getTime() + expiresTime); //in ms
-        let expires:string = `expires=${d.toUTCString()}`;
+        let expires:string = '';
+        if (expiresTime != 0) {
+            let d:Date = new Date();
+            d.setTime(d.getTime() + expiresTime); //in ms
+            expires = `expires=${d.toUTCString()}`;
+        }
         let cpath:string = path ? `; path=${path}` : '';
         document.cookie = `${name}=${value}; ${expires}${cpath};`;
     }
