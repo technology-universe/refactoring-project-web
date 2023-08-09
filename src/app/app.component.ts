@@ -19,19 +19,45 @@ import { ToastrService } from 'ngx-toastr';
 import { MenuStateService } from './core/services/state/menu-state.service';
 import { Title } from '@angular/platform-browser';
 import { GlobalVariables } from './core/constant/global-variables';
+import { BnNgIdleService } from 'bn-ng-idle';
 @Component({
   selector: 'app-root',
   templateUrl: './app.component.html',
   styleUrls: ['./app.component.scss'],
 })
 export class AppComponent implements OnInit {
-  constructor(public translate: TranslateService, private titleService: Title) {
+  constructor(public translate: TranslateService, private titleService: Title, private bnIdle: BnNgIdleService, public toastr: ToastrService, private routerService: Router, public authService:AuthService) {
     translate.addLangs(['vi']);
     translate.setDefaultLang('vi');
     titleService.setTitle('Quản lý Cơ sở dữ liệu ngành Công Thương tỉnh ' + GlobalVariables.provinceName);
   }
 
-  ngOnInit(): void {}
+  ngOnInit(): void {
+    this.bnIdle.startWatching(3600).subscribe((isTimedOut: boolean) => {
+      if (isTimedOut) {
+        const token = CacheAll.getCookie(CacheConst.USER_TOKEN);
+        if (token) {
+          this.authService.logout().subscribe(
+            (rs) => {
+              let result = rs as ApiReturnModel;
+              if (result.code == 0) {
+                this.toastr.warning('Hệ thống tự động đăng xuất sau 1 giờ khi người dùng không thực hiện bất kỳ thao tác nào !');
+                CacheAll.deleteCookie(CacheConst.USER_TOKEN);
+                CacheAll.deleteCookie(CacheConst.USER_ID);
+                CacheAll.deleteCookie(CacheConst.USER_IMAGE);
+                CacheAll.deleteCookie(CacheConst.USER_DETAIL);
+                CacheAll.deleteCookie(CacheConst.USER_SESSION);
+                this.routerService.navigate(["auth"], { queryParams: {} });
+              }
+            },
+            (error) => {
+              this.toastr.error(error.message);
+            }
+          );
+        }
+      }
+    });
+  }
 
   // menu: SidebarParent[] = [];
   // showSidebar: boolean = true;
