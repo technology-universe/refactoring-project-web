@@ -156,6 +156,7 @@ export class MainComponent implements AfterViewInit {
 
   //#region Variable (General)
 
+  private $valueEmittedSubjectEvent: Subscription;
   valueEmitter = new Subject<any>();
   valueEmitted$ = this.valueEmitter.asObservable();
 
@@ -215,6 +216,7 @@ export class MainComponent implements AfterViewInit {
 
   ngOnDestroy() {
     this.$toggleFooterSubjectEvent.unsubscribe();
+    this.$valueEmittedSubjectEvent.unsubscribe();
   }
 
   //#endregion
@@ -304,7 +306,7 @@ export class MainComponent implements AfterViewInit {
     //   // this.mapService.configureTilesOriginParam(source, extent);
     // });
 
-    this.valueEmitted$.pipe(
+    this.$valueEmittedSubjectEvent = this.valueEmitted$.pipe(
       debounceTime(200),
       distinctUntilChanged((prev, curr) =>
         prev.oldValue[0] === curr.oldValue[0] &&

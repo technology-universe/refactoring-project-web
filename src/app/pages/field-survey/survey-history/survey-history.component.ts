@@ -75,6 +75,7 @@ export class SurveyHistoryComponent implements AfterViewInit {
 
   //#region Variable (General)
 
+  private $valueEmittedSubjectEvent: Subscription;
   valueEmitter = new Subject<any>();
   valueEmitted$ = this.valueEmitter.asObservable();
 
@@ -113,6 +114,7 @@ export class SurveyHistoryComponent implements AfterViewInit {
 
   ngOnDestroy() {
     this.$toggleFooterSubjectEvent.unsubscribe();
+    this.$valueEmittedSubjectEvent.unsubscribe();
   }
 
   //#endregion
@@ -185,7 +187,7 @@ export class SurveyHistoryComponent implements AfterViewInit {
       }
     });
 
-    this.valueEmitted$.pipe(
+    this.$valueEmittedSubjectEvent = this.valueEmitted$.pipe(
       debounceTime(200),
       distinctUntilChanged((prev, curr) =>
         prev.oldValue[0] === curr.oldValue[0] &&
