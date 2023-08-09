@@ -53,8 +53,8 @@ import { AddOnWidgetComponent } from '../widgets/add-on-widget/add-on-widget.com
 import { ActivatedRoute } from '@angular/router';
 import { BasicService } from '@app/core/services/basic/basic.service';
 import { GlobalVariables } from '@app/core/constant/global-variables';
-import { delay } from 'rxjs/operators';
-import { Subscription } from 'rxjs';
+import { debounceTime, delay, distinctUntilChanged } from 'rxjs/operators';
+import { Subject, Subscription } from 'rxjs';
 
 @Component({
   selector: 'app-main',
@@ -199,6 +199,13 @@ export class MainComponent implements AfterViewInit {
 
   //#endregion
 
+  //#region Variable (General)
+
+  valueEmitter = new Subject<any>();
+  valueEmitted$ = this.valueEmitter.asObservable();
+
+  //#endregion
+  
   //#endregion
 
   //#region Constructor
@@ -384,7 +391,21 @@ export class MainComponent implements AfterViewInit {
     //   // const extent = this._view.calculateExtent(this._map.getSize());
     //   // const source = this._districtTileLayer.getSource();
     //   // this.mapServiceOL.configureTilesOriginParam(source, extent);
-    // });
+    // });    
+
+    this.valueEmitted$.pipe(
+      debounceTime(200),
+      distinctUntilChanged((prev, curr) =>
+        prev.oldValue[0] === curr.oldValue[0] &&
+        prev.oldValue[1] === curr.oldValue[1])
+      )
+    .subscribe(event => {
+      this._map.updateSize();
+    });
+
+    this._map.on('change:size', event => {
+      this.valueEmitter.next(event);
+    });
   }
 
   registryBaseLayer() {
