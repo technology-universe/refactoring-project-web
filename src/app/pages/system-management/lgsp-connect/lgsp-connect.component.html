@@ -54,26 +54,26 @@
                                 </thead>
                                 <tbody *ngIf="listLgsp.length > 0">
                                     <tr *ngFor="let lgsp of listLgsp">
-                                        <td>
+                                        <td class="text-center">
                                           <p class="mb-1 font-weight-600">{{lgsp.stt}}</p>
                                         </td>
                                         <td>
-                                            <p class="mb-1 font-weight-bold">{{lgsp.code}}</p>
+                                            <p class="mb-1 pl-5 font-weight-bold">{{lgsp.code}}</p>
                                         </td>
                                         <td>
-                                          <p class="mb-1 font-weight-600">{{lgsp.name}}</p>
+                                          <p class="mb-1 pl-5 font-weight-600">{{lgsp.name}}</p>
                                         </td> 
                                         <td>
-                                          <p class="mb-1 font-weight-600">{{lgsp.email}}</p>
+                                          <p class="mb-1 pl-5 font-weight-600">{{lgsp.email}}</p>
                                         </td>  
                                         <td>
-                                          <p class="mb-1 font-weight-600">{{lgsp.type.name}}</p>
+                                          <p class="mb-1 pl-5 font-weight-600">{{lgsp.type.name}}</p>
                                         </td> 
                                         <td >
-                                          <p *ngIf="lgsp.startDate" class="mb-1 position">
+                                          <p *ngIf="lgsp.startDate" class="mb-1 pl-5 position">
                                             {{'user-token-start_date' | translate}}: {{formatDate(lgsp.startDate)}}
                                           </p>
-                                          <p *ngIf="lgsp.expiredDate" class="mb-1 position">
+                                          <p *ngIf="lgsp.expiredDate" class="mb-1 pl-5 position">
                                             {{'user-token-expired_date' | translate}}: {{formatDate(lgsp.expiredDate)}}
                                           </p>
                                         </td>    
