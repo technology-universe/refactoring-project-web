@@ -80,11 +80,14 @@ export class PubSubService {
 
   // [Dashboard]: Update list component
   public onReloadListComponentSubject = new Subject<ComponentModel[]>();
+  public onReloadRemoteListComponentSubject = new Subject<DashboardModel>();
   public onInsertComponentSubject = new Subject<ComponentModel>();
   public onUpdateComponentSubject = new Subject<ComponentModel>();
   public onDeleteComponentSubject = new Subject<ComponentModel>();
   onReloadListComponentSubjectEvent =
     this.onReloadListComponentSubject.asObservable();
+  onReloadRemoteListComponentSubjectEvent =
+    this.onReloadRemoteListComponentSubject.asObservable();
   onInsertComponentSubjectEvent = this.onInsertComponentSubject.asObservable();
   onUpdateComponentSubjectEvent = this.onUpdateComponentSubject.asObservable();
   onDeleteComponentSubjectEvent = this.onDeleteComponentSubject.asObservable();
@@ -118,6 +121,10 @@ export class PubSubService {
     const listComponent = this.getListComponentByDashboardId(dashboardId);
     const result = this.sortListComponent(listComponent);
     this.onReloadListComponentSubject.next(result);
+  }
+
+  onReloadRemoteListComponent(dashboard?: DashboardModel) {
+    this.onReloadRemoteListComponentSubject.next(dashboard);
   }
 
   onInsertComponent(component: ComponentModel) {
@@ -194,7 +201,7 @@ export class PubSubService {
 
   getDashboardByPermissionGroupId(permissionGroupId: string): DashboardModel {
     const listDashboard = this.getListDashboard();
-    const dashboard = listDashboard.find((dashboard) => dashboard.role.id === permissionGroupId);
+    const dashboard = listDashboard.find((dashboard) => dashboard.permissionGroup.id === permissionGroupId);
     return dashboard;
   }
 
