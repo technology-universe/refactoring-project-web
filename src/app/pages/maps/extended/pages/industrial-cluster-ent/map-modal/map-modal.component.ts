@@ -121,6 +121,9 @@ export class MapModalComponent implements OnInit {
   }
 
   checkType(value){
+    if(Array.isArray(value)){
+      return 'array';
+    }
     return typeof value;
   }
 
