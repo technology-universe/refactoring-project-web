@@ -17,6 +17,7 @@ import { CacheAll } from '@app/core/lib/cache';
 import { PubSubService } from '@app/core/services/pub-sub/pub-sub.service';
 import { FilterModalComponent } from './filter-modal/filter-modal.component';
 import { Router } from '@angular/router';
+import { DashboardService } from '@app/core/services/dashboard/dashboard.service';
 
 @Component({
   selector: 'app-dashboard',
@@ -57,7 +58,8 @@ export class DashboardComponent implements OnInit {
     private _authService: AuthService,
     private _toastrService: ToastrService,
     private _pubSubService: PubSubService,
-    private _routerService: Router
+    private _routerService: Router,
+    private _dashboardService: DashboardService
   ) {}
 
   //#endregion
@@ -95,11 +97,11 @@ export class DashboardComponent implements OnInit {
   }
 
   handleSubmitFilter($event) {
-    const data = $event as GroupPermissionModel;
+    const data = $event;
     if (!data) return;
 
-    this.selectedPermissionGroup = data;
-    this._findDashboardByPermissionGroupId(this.selectedPermissionGroup.id);
+    this.selectedPermissionGroup = data.selectedPermissionGroup;
+    this._getListDashboardByGroupPermission(this.selectedPermissionGroup.id);
   }
 
   handleGoToListPage($event) {
@@ -122,7 +124,7 @@ export class DashboardComponent implements OnInit {
               (element) => element.permissionGroup
             );
             this.selectedPermissionGroup = this.listPermissionGroup?.[0];
-            this._findDashboardByPermissionGroupId(
+            this._getListDashboardByGroupPermission(
               this.selectedPermissionGroup.id
             );
           } else {
@@ -139,11 +141,11 @@ export class DashboardComponent implements OnInit {
   private _loadPermissionGroupByAdmin(searchKey: string) {
     this._permissionService.GP_getList(searchKey).subscribe(
       (rs) => {
-        let result = rs as ApiReturnModel;
+        const result = rs as ApiReturnModel;
         if (result.code == 0) {
           this.listPermissionGroup = result.data as GroupPermissionModel[];
           this.selectedPermissionGroup = this.listPermissionGroup?.[0];
-          this._findDashboardByPermissionGroupId(
+          this._getListDashboardByGroupPermission(
             this.selectedPermissionGroup.id
           );
         } else {
@@ -157,14 +159,29 @@ export class DashboardComponent implements OnInit {
     );
   }
 
+  private _getListDashboardByGroupPermission(permissionGroupId: string) {
+    this._dashboardService
+      .getListDashboardByGroupPermission(permissionGroupId)
+      .subscribe(
+        (rs) => {
+          const result = rs as ApiReturnModel;
+          if (result.code == 0) {
+            this.selectedDashboard = result.data;
+            this._pubSubService.onReloadRemoteListComponent(this.selectedDashboard);
+          } else {
+            if (!this._authService.checkInvalidResponse(result))
+              this._toastrService.error(result.message);
+          }
+        },
+        (error) => {
+          this._toastrService.error(error.message);
+        }
+      );
+  }
+
   //#endregion
 
   //#region Method
-
-  private _findDashboardByPermissionGroupId(permissionGroupId: string) {
-    this.selectedDashboard =
-      this._pubSubService.getDashboardByPermissionGroupId(permissionGroupId);
-  }
 
   //#endregion
 }

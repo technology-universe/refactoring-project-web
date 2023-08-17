@@ -1,6 +1,6 @@
-<!-- <div class="header text-{{ data.style.color }}">
-  <i class="{{ data?.style?.icon }}"></i>
-  <span class="chart-title">{{ data.style.title | uppercase }}</span>
+<!-- <div class="header text-{{ data?.color?.value }}">
+  <i class="{{ data?.icon }}"></i>
+  <span class="chart-title">{{ data.title | uppercase }}</span>
 </div>
 <div class="table-responsive">
   <perfect-scrollbar
@@ -10,7 +10,7 @@
   >
     <table class="table table-hover fixed-width">
       <thead class="header-table-fix">
-        <tr class="table-{{ data?.style?.color }} text-center">
+        <tr class="table-{{ data?.color?.value }} text-center">
           <th class="index-col">
             {{ 'global_order_num-min' | translate }}
           </th>
@@ -79,14 +79,14 @@
 
 <div
   class="card h-100 py-2 text-gray-{{
-    data.style.color === 'light' ? '800' : '100'
-  }} border-{{ data?.style?.color }} bg-{{ data?.style?.color }} mb-3"
+    data?.color?.value === 'light' ? '800' : '100'
+  }} border-{{ data?.color?.value }} bg-{{ data?.color?.value }} mb-3"
 >
   <div class="card-header">
     <span class="font-weight-bold text-uppercase text-lg">{{
-      data.style.title | uppercase
+      data.title | uppercase
     }}</span>
-    <i class="{{ data?.style?.icon }} fa-2x text-gray-300"></i>
+    <i class="{{ data?.icon }} fa-2x text-gray-300"></i>
   </div>
   <div class="card-body bg-light">
     <div class="table-responsive">
@@ -97,7 +97,7 @@
       >
         <table class="table table-hover fixed-width">
           <thead class="header-table-fix">
-            <tr class="table-{{ data?.style?.color }} text-center">
+            <tr class="table-{{ data?.color?.value }} text-center">
               <th class="index-col">
                 {{ 'global_order_num-min' | translate }}
               </th>

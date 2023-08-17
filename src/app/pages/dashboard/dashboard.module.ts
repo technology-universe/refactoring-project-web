@@ -19,6 +19,10 @@ import { CreateComponent } from './list/create/create.component';
 import { FilterModalComponent } from './filter-modal/filter-modal.component';
 import { ObjClassSelectionComponent } from './list/design/configuration-modal/obj-class-selection/obj-class-selection.component';
 import { ObjFieldConfigComponent } from './list/design/configuration-modal/obj-field-config/obj-field-config.component';
+import { AutoFormModule } from '@app/reused/auto-form/auto-form.module';
+import { NgbDateParserFormatter } from '@ng-bootstrap/ng-bootstrap';
+import { NgbDateCustomParserFormatter } from '@app/core/services/dashboard/date-formatter.services';
+import {NgbModule} from '@ng-bootstrap/ng-bootstrap';
 
 @NgModule({
   declarations: [
@@ -43,6 +47,11 @@ import { ObjFieldConfigComponent } from './list/design/configuration-modal/obj-f
     SharedModule,
     ReusedModule,
     IconPickerModule,
+    AutoFormModule,
+    NgbModule,
+  ],
+  providers: [
+    { provide: NgbDateParserFormatter, useClass: NgbDateCustomParserFormatter },
   ],
 })
 export class DashboardModule {}

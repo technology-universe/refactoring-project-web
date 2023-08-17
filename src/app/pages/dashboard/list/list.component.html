@@ -52,8 +52,7 @@
         <div class="col-12 text-right">
           <span class="badge---badge-success"
             ><strong class="font-8"
-              >{{ 'global_amount' | translate }} :
-              {{ listDashboard?.length }}</strong
+              >{{ 'global_amount' | translate }} : {{ total }}</strong
             ></span
           >
         </div>
@@ -63,7 +62,7 @@
             <perfect-scrollbar
               [config]="scrollbarConfig"
               style="height: calc(100vh - 255px)"
-              *ngIf="listDashboard?.length > 0"
+              *ngIf="total > 0"
             >
               <table class="table table-hover fixed-width">
                 <thead class="table-light header-table-fix">
@@ -74,18 +73,14 @@
                     <th class="action-col">
                       {{ 'global_action' | translate }}
                     </th>
-                    <th>Mã</th>
-                    <th>Tên</th>
-                    <th>Nhóm quyền</th>
+                    <th *ngFor="let objField of listObjField">
+                      {{ objField?.name }}
+                    </th>
                   </tr>
                 </thead>
                 <tbody>
                   <tr
-                    *ngFor="
-                      let row of listDashboard
-                        | slice : (page - 1) * pageSize : page * pageSize;
-                      let i = index
-                    "
+                    *ngFor="let item of listDashboard; let i = index"
                     class="text-center"
                   >
                     <td>{{ calcOrderNum(i) }}</td>
@@ -93,7 +88,7 @@
                       <button
                         class="btn btn-action"
                         title="{{ 'global_preview' | translate }}"
-                        (click)="handleGoToPreviewPage(row)"
+                        (click)="handleGoToPreviewPage(item)"
                       >
                         <span
                           class="mdi mdi-monitor-dashboard text-info"
@@ -102,7 +97,7 @@
                       <button
                         class="btn btn-action"
                         title="{{ 'global_design' | translate }}"
-                        (click)="handleGoToDesignPage(row)"
+                        (click)="handleGoToDesignPage(item)"
                       >
                         <span
                           class="mdi mdi-note-plus-outline text-danger"
@@ -111,40 +106,35 @@
                       <button
                         class="btn btn-action"
                         title="{{ 'global_edit' | translate }}"
-                        (click)="handleGoToEditPage(row)"
+                        (click)="handleGoToEditPage(item)"
                       >
                         <span class="mdi mdi-pencil text-primary"></span>
                       </button>
                       <button
                         class="btn btn-action"
                         title="{{ 'global_delete' | translate }}"
-                        (click)="handleOpenDeleteModal(row)"
+                        (click)="handleOpenDeleteModal(item)"
                       >
                         <span class="mdi mdi-delete text-danger"></span>
                       </button>
                     </td>
-                    <td class="pl-3 text-center">
-                      <p *ngIf="row?.code" class="mb-1">
-                        {{ row?.code }}
-                      </p>
-                      <p *ngIf="!row?.code" class="not-found-content mb-1">
-                        <em>{{ 'global_no-infor' | translate }}</em>
-                      </p>
-                    </td>
-                    <td class="pl-3 text-center">
-                      <p *ngIf="row?.name" class="mb-1">
-                        {{ row?.name }}
-                      </p>
-                      <p *ngIf="!row?.name" class="not-found-content mb-1">
-                        <em>{{ 'global_no-infor' | translate }}</em>
-                      </p>
-                    </td>
-                    <td class="pl-3 text-center">
-                      <p *ngIf="row?.role?.name" class="mb-1">
-                        {{ row?.role?.name }}
+                    <td
+                      *ngFor="let objField of listObjField"
+                      class="pl-3 text-center"
+                    >
+                      <p
+                        *ngIf="item[objField.code.toLowerFirstLetter()]"
+                        class="mb-1"
+                      >
+                        {{
+                          renderDisplayValue(
+                            objField,
+                            item[objField.code.toLowerFirstLetter()]
+                          )
+                        }}
                       </p>
                       <p
-                        *ngIf="!row?.role?.name"
+                        *ngIf="!item[objField.code.toLowerFirstLetter()]"
                         class="not-found-content mb-1"
                       >
                         <em>{{ 'global_no-infor' | translate }}</em>
@@ -154,7 +144,7 @@
                 </tbody>
               </table>
             </perfect-scrollbar>
-            <div class="mt-2" *ngIf="listDashboard?.length == 0">
+            <div class="mt-2" *ngIf="total == 0">
               <em class="not-found-content">{{
                 'global_not-found' | translate
               }}</em>
@@ -164,12 +154,12 @@
       </div>
     </div>
     <div class="card-footer">
-      <div class="mt-2" *ngIf="listDashboard?.length > 0">
+      <div class="mt-2" *ngIf="total > 0">
         <ngb-pagination
           [(page)]="page"
           (pageChange)="handleChangePage($event)"
           [pageSize]="pageSize"
-          [collectionSize]="listDashboard?.length"
+          [collectionSize]="total"
           [boundaryLinks]="true"
           [maxSize]="5"
           [rotate]="true"

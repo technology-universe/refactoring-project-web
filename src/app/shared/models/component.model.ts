@@ -5,7 +5,7 @@ export interface DashboardModel {
   id: string;
   code: string;
   name: string;
-  role: GroupPermissionModel;
+  permissionGroup: GroupPermissionModel;
 }
 
 export interface ComponentModel {
@@ -13,16 +13,29 @@ export interface ComponentModel {
   dashboardId: string;
   code: string;
   name: string;
-  style: ComponentModelStyle;
+  type: ComponentTypeModel;
+  width: ComponentSizeModel;
+  height: ComponentSizeModel;
+  color: ComponentColorModel;
+  icon: string;
+  title: string;
   dataSource: any;
   seq: number;
 }
 
-export interface ComponentModelStyle {
-  type: ComponentModelType;
-  width: number;
-  height: number;
-  color: string;
-  icon: string;
-  title: string;
+export interface ComponentSizeModel {
+  code: string;
+  name: string;
+  value: string;
+}
+
+export interface ComponentColorModel {
+  code: string;
+  name: string;
+  value: string;
+}
+
+export interface ComponentTypeModel {
+  code: ComponentModelType;
+  name: string;
 }

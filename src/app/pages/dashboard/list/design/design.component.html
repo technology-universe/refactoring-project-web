@@ -14,15 +14,20 @@
 
   <app-layout
     [isConfiguration]="true"
-    [dashboardId]="dashboardId"
+    [dashboardCode]="dashboardCode"
     (onEdit)="handleOpenUpdateModal($event)"
   ></app-layout>
 </div>
 
 <configuration-modal
-  [currentObjFields]="[]"
   [dashboardId]="dashboardId"
-  [dataCode]="''"
+  [dashboardCode]="dashboardCode"
+  [selectedObjClass]="selectedObjClass"
+  [selectedObjField]="selectedObjField"
+  [listObjClass]="listObjClass"
+  [listObjFieldComponent]="listObjFieldComponent"
+  [listObjField]="listObjField"
   (onCreateSubmit)="handleCreateSubmit($event)"
   (onUpdateSubmit)="handleUpdateSubmit($event)"
+  (onSelectObjClass)="handleSelectObjClass($event)"
 ></configuration-modal>

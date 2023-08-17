@@ -1,5 +1,6 @@
 import {
   Component,
+  ElementRef,
   EventEmitter,
   Input,
   OnInit,
@@ -22,26 +23,28 @@ import { ObjectFieldModel } from '@app/shared/models/main.model';
 export class ObjFieldConfigComponent implements OnInit {
   //#region Input, Output
 
+  @ViewChild('objField', { static: false }) set _tableHTML(
+    value: ElementRef<HTMLElement>
+  ) {
+    const element = value?.nativeElement?.querySelector('.active-row');
+    element?.scrollIntoView();
+  }
   @ViewChild(SearchboxComponent) _searchbox: SearchboxComponent;
 
   @Input() set listObjField(value: ObjectFieldModel[]) {
     this.refreshSearchBox();
+
+    const index = value?.findIndex(
+      (objField) => objField.id === this.selectedObjField?.id
+    );
+    this.selectedObjField = value[index];
+
+    this.page = index > -1 ? Math.floor(index / this.pageSize + 1) : 0;
+
     this._listObjField = value;
   }
   get listObjField(): ObjectFieldModel[] {
-    return this._listObjField.filter((element) => {
-      const searchKeyLowerCase = this.searchKey?.toLowerCase();
-
-      const code = element?.code?.toLowerCase();
-      const name = element?.name?.toLowerCase();
-
-      const result =
-        code.includes(searchKeyLowerCase) ||
-        name.includes(searchKeyLowerCase) ||
-        searchKeyLowerCase.includes(code) ||
-        searchKeyLowerCase.includes(name);
-      return result;
-    });
+    return this._listObjField;
   }
   @Input() set selectedObjField(value: ObjectFieldModel) {
     this._selectedObjField = value;
@@ -81,6 +84,8 @@ export class ObjFieldConfigComponent implements OnInit {
   //#region Lifecycle Hook
 
   ngOnInit(): void {}
+
+  ngAfterViewInit(): void {}
 
   //#endregion
 

@@ -12,16 +12,128 @@
     </button>
   </div>
   <div class="modal-body bg-white">
-    <div class="mb-2">
-      <div class="popup-content">
-        <selectbox-w-search
-          [data]="listPermissionGroup"
-          [searchId]="'selectboxPermissionGroup'"
-          [title]="selectedPermissionGroup?.name"
-          (onSelect)="handleSelectPermissionGroup($event)"
+    <div class="container-fluid">
+      <div class="row align-items-center">
+        <label
+          for="permissionGroup"
+          class="col-form-p col-lg-3 col-md-4 font-weight-bold"
+          >{{ 'dashboard-componet-permission_group' | translate }}</label
         >
-        </selectbox-w-search>
+        <div class="col-lg-8 col-md-7 boxInput">
+          <div class="mb-2">
+            <div class="popup-content">
+              <selectbox-w-search
+                [data]="listPermissionGroup"
+                [searchId]="'selectboxPermissionGroup'"
+                [title]="selectedPermissionGroup?.name"
+                (onSelect)="handleSelectPermissionGroup($event)"
+              >
+              </selectbox-w-search>
+            </div>
+          </div>
+        </div>
       </div>
+
+      <!-- <div class="row align-items-center">
+        <div class="col-form-p col-lg-3 col-md-4">
+          <input type="radio" name="filterType" value="date" />
+          <label class="font-weight-bold" for="date">Theo ngày</label>
+        </div>
+        <div class="col-lg-8 col-md-7 boxInput">
+          <div class="container-fluid">
+            <div class="row">
+              <div class="col-md-6 col-12">
+                <input
+                  type="date"
+                  class="form-control form-control-lg"
+                  id="startDate"
+                  [ngModel]="startDate | date : 'yyyy-MM-dd'"
+                  (ngModelChange)="startDate = $event"
+                  [max]="endDate | date : 'yyyy-MM-dd'"
+                />
+              </div>
+              <div class="col-md-6 col-12">
+                <input
+                  type="date"
+                  class="form-control form-control-lg"
+                  id="endDate"
+                  [ngModel]="endDate | date : 'yyyy-MM-dd'"
+                  (ngModelChange)="endDate = $event"
+                  [min]="startDate | date : 'yyyy-MM-dd'"
+                />
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="row align-items-center">
+        <div class="col-form-p col-lg-3 col-md-4">
+          <input type="radio" name="filterType" value="month" />
+          <label class="font-weight-bold mb-0" for="month">Theo tháng</label>
+        </div>
+        <div class="col-lg-8 col-md-7 boxInput">
+          <div class="hidden">
+            <div class="input-group">
+              <input
+                name="monthpicker"
+                class="form-control"
+                style="display: none"
+                ngbDatepicker
+                #monthpicker="ngbDatepicker"
+                [autoClose]="'outside'"
+                (dateSelect)="onDateSelection($event, monthpicker)"
+                [displayMonths]="2"
+                [dayTemplate]="t"
+                outsideDays="hidden"
+                [startDate]="fromMonth!"
+                tabindex="-1"
+              />
+              <ng-template #t let-month let-focused="focused">
+                <span
+                  class="custom-day"
+                  [class.focused]="focused"
+                  [class.range]="isRange(month)"
+                  [class.faded]="isHovered(month) || isInside(month)"
+                  (mouseenter)="hoveredMonth = month"
+                  (mouseleave)="hoveredMonth = null"
+                >
+                  {{ month.day }}
+                </span>
+              </ng-template>
+            </div>
+          </div>
+          <div>
+            <input
+              type="text"
+              name="rangeMonth"
+              id="rangeMonth"
+              class="form-control"
+              [value]="
+                formatter.format(fromMonth) + ' - ' + formatter.format(toMonth)
+              "
+              [readOnly]="true"
+              (click)="monthpicker.toggle()"
+            />
+          </div>
+        </div>
+      </div>
+
+      <div class="row align-items-center">
+        <div class="col-form-p col-lg-3 col-md-4">
+          <input type="radio" name="filterType" value="year" />
+          <label class="font-weight-bold" for="year">Theo năm</label>
+        </div>
+        <div class="col-lg-8 col-md-7 boxInput">
+          <input
+            type="year"
+            class="form-control form-control-lg"
+            id="selectedYear"
+            [ngModel]="selectedYear | date : 'yyyy'"
+            (ngModelChange)="selectedYear = $event"
+          />
+        </div>
+      </div> -->
     </div>
   </div>
   <div class="modal-footer bg-white">

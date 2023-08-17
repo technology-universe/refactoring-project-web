@@ -1,5 +1,5 @@
 import { Component, Input, OnInit } from '@angular/core';
-import { ComponentModel, ComponentModelStyle } from '@app/shared/models/component.model';
+import { ComponentModel } from '@app/shared/models/component.model';
 
 @Component({
   selector: 'app-card',

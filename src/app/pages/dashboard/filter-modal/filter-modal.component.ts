@@ -8,6 +8,10 @@ import {
 } from '@angular/core';
 import {
   ModalDismissReasons,
+  NgbCalendar,
+  NgbDate,
+  NgbDateParserFormatter,
+  NgbInputDatepicker,
   NgbModal,
   NgbModalRef,
 } from '@ng-bootstrap/ng-bootstrap';
@@ -33,21 +37,39 @@ export class FilterModalComponent implements OnInit {
 
   //#region Variable
 
+  hoveredMonth: NgbDate | null = null;
+
+  fromMonth: NgbDate | null;
+  toMonth: NgbDate | null;
+
   modalReference: NgbModalRef;
   closeResult: string;
 
   listPermissionGroup: GroupPermissionModel[] = [];
   selectedPermissionGroup: GroupPermissionModel;
+  startDate: Date;
+  endDate: Date;
+  startMonth: Date;
+  endMonth: Date;
 
   modalTitle: string;
   subTitle: string;
   inputValue: string = '';
+  selectedMonth: Date;
+  selectedYear: Date;
 
   //#endregion
 
   //#region Constructor
 
-  constructor(private _modalService: NgbModal) {}
+  constructor(
+    private _modalService: NgbModal,
+    private _calendar: NgbCalendar,
+    public formatter: NgbDateParserFormatter
+  ) {
+    this.fromMonth = _calendar.getToday();
+    this.toMonth = _calendar.getNext(_calendar.getToday(), 'd', 10);
+  }
 
   //#endregion
 
@@ -59,6 +81,29 @@ export class FilterModalComponent implements OnInit {
       code: '',
       name: '--- Chọn nhóm quyền ---',
     } as GroupPermissionModel;
+
+    const today = new Date();
+    this.endDate = new Date(
+      today.getFullYear(),
+      today.getMonth(),
+      today.getDate()
+    );
+    this.startDate = new Date(
+      today.getFullYear() - 1,
+      today.getMonth(),
+      today.getDate()
+    );
+
+    this.endMonth = new Date(
+      today.getFullYear(),
+      today.getMonth(),
+      today.getDate()
+    );
+    this.startMonth = new Date(
+      today.getFullYear() - 1,
+      today.getMonth(),
+      today.getDate()
+    );
   }
 
   //#endregion
@@ -66,7 +111,12 @@ export class FilterModalComponent implements OnInit {
   //#region Event
 
   handleSubmit() {
-    this.onSubmit.emit(this.selectedPermissionGroup);
+    const data = {
+      selectedPermissionGroup: this.selectedPermissionGroup,
+      endDate: this.endDate,
+      startDate: this.startDate,
+    };
+    this.onSubmit.emit(data);
     this.close();
   }
 
@@ -116,7 +166,59 @@ export class FilterModalComponent implements OnInit {
   }
 
   isDisabled() {
-    return !this.selectedPermissionGroup?.code;
+    return (
+      !this.selectedPermissionGroup?.code || !this.startDate || !this.endDate
+    );
+  }
+
+  onDateSelection(date: NgbDate, datepicker: NgbInputDatepicker) {
+    if (!this.fromMonth && !this.toMonth) {
+      this.fromMonth = date;
+    } else if (
+      this.fromMonth &&
+      !this.toMonth &&
+      date &&
+      date.after(this.fromMonth)
+    ) {
+      this.toMonth = date;
+    } else {
+      this.toMonth = null;
+      this.fromMonth = date;
+    }
+
+    if (this.fromMonth && this.toMonth) {
+      datepicker.close();
+    }
+  }
+
+  isHovered(date: NgbDate) {
+    return (
+      this.fromMonth &&
+      !this.toMonth &&
+      this.hoveredMonth &&
+      date.after(this.fromMonth) &&
+      date.before(this.hoveredMonth)
+    );
+  }
+
+  isInside(date: NgbDate) {
+    return this.toMonth && date.after(this.fromMonth) && date.before(this.toMonth);
+  }
+
+  isRange(date: NgbDate) {
+    return (
+      date.equals(this.fromMonth) ||
+      (this.toMonth && date.equals(this.toMonth)) ||
+      this.isInside(date) ||
+      this.isHovered(date)
+    );
+  }
+
+  validateInput(currentValue: NgbDate | null, input: string): NgbDate | null {
+    const parsed = this.formatter.parse(input);
+    return parsed && this._calendar.isValid(NgbDate.from(parsed))
+      ? NgbDate.from(parsed)
+      : currentValue;
   }
 
   //#endregion

@@ -30,12 +30,12 @@ const routes: Routes = [
     component: CreateComponent,
   },
   {
-    path: 'preview/:id',
+    path: 'preview/:dashboardCode',
     canActivate: [AdminGuard],
     component: PreviewComponent,
   },
   {
-    path: 'design/:id',
+    path: 'design/:dashboardCode',
     canActivate: [AdminGuard],
     component: DesignComponent,
   },
