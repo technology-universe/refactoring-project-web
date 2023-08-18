@@ -158,7 +158,10 @@ export class ConfigurationModalComponent implements OnInit {
   //#region Method
 
   submitData() {
-    if (!this.selectedObjClass || !this.selectedObjField) {
+    if (
+      (this.listObjClass?.length > 0 && !this.selectedObjClass) ||
+      (this.listObjField?.length > 0 && !this.selectedObjField)
+    ) {
       this._toastrService.error('Vui lòng chọn nguồn dữ liệu !');
       return;
     }

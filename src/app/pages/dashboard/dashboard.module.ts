@@ -22,7 +22,12 @@ import { ObjFieldConfigComponent } from './list/design/configuration-modal/obj-f
 import { AutoFormModule } from '@app/reused/auto-form/auto-form.module';
 import { NgbDateParserFormatter } from '@ng-bootstrap/ng-bootstrap';
 import { NgbDateCustomParserFormatter } from '@app/core/services/dashboard/date-formatter.services';
-import {NgbModule} from '@ng-bootstrap/ng-bootstrap';
+import { NgbModule } from '@ng-bootstrap/ng-bootstrap';
+import { ModalModule } from 'ngx-bootstrap/modal';
+import { BsDatepickerModule } from 'ngx-bootstrap/datepicker';
+import { defineLocale } from 'ngx-bootstrap/chronos';
+import { viLocale } from 'ngx-bootstrap/locale';
+defineLocale('vi', viLocale);
 
 @NgModule({
   declarations: [
@@ -49,6 +54,8 @@ import {NgbModule} from '@ng-bootstrap/ng-bootstrap';
     IconPickerModule,
     AutoFormModule,
     NgbModule,
+    ModalModule.forRoot(),
+    BsDatepickerModule.forRoot(),
   ],
   providers: [
     { provide: NgbDateParserFormatter, useClass: NgbDateCustomParserFormatter },

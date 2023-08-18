@@ -88,12 +88,7 @@ export class DashboardComponent implements OnInit {
     const modalTitle = 'Cấu hình hiển thị Dashboard';
     const title = '';
     const subTitle = '';
-    this._filterModal.open(
-      modalTitle,
-      title,
-      subTitle,
-      this.listPermissionGroup
-    );
+    this._filterModal.open(modalTitle, title, subTitle);
   }
 
   handleSubmitFilter($event) {
@@ -160,6 +155,7 @@ export class DashboardComponent implements OnInit {
   }
 
   private _getListDashboardByGroupPermission(permissionGroupId: string) {
+    this.selectedDashboard = undefined;
     this._dashboardService
       .getListDashboardByGroupPermission(permissionGroupId)
       .subscribe(
@@ -167,7 +163,6 @@ export class DashboardComponent implements OnInit {
           const result = rs as ApiReturnModel;
           if (result.code == 0) {
             this.selectedDashboard = result.data;
-            this._pubSubService.onReloadRemoteListComponent(this.selectedDashboard);
           } else {
             if (!this._authService.checkInvalidResponse(result))
               this._toastrService.error(result.message);
@@ -175,6 +170,11 @@ export class DashboardComponent implements OnInit {
         },
         (error) => {
           this._toastrService.error(error.message);
+        },
+        () => {
+          this._pubSubService.onReloadRemoteListComponent(
+            this.selectedDashboard
+          );
         }
       );
   }

@@ -143,6 +143,7 @@ export class LayoutComponent implements OnInit {
   //#region Data
 
   private _getListComponent() {
+    this.data = [];
     if (!this.dashboardCode) return;
     this._dashboardService
       .getListComponent('', this.dashboardCode, 'seq', 'asc')

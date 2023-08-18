@@ -53,6 +53,7 @@
               "node_modules/primeng/resources/themes/saga-blue/theme.css",
               "node_modules/primeng/resources/primeng.min.css",
               "node_modules/aos/dist/aos.css",
+              "node_modules/ngx-bootstrap/datepicker/bs-datepicker.css",
               "src/assets/scss/_theme.scss"
             ],
             "stylePreprocessorOptions": {

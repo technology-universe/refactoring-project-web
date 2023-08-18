@@ -6,16 +6,14 @@ import {
   Output,
   ViewChild,
 } from '@angular/core';
-import {
-  ModalDismissReasons,
-  NgbCalendar,
-  NgbDate,
-  NgbDateParserFormatter,
-  NgbInputDatepicker,
-  NgbModal,
-  NgbModalRef,
-} from '@ng-bootstrap/ng-bootstrap';
 import { GroupPermissionModel } from '@app/shared/models/user-permission.model';
+import { BsModalRef, BsModalService } from 'ngx-bootstrap/modal';
+import {
+  BsDaterangepickerContainerComponent,
+  BsDaterangepickerDirective,
+  BsLocaleService,
+} from 'ngx-bootstrap/datepicker';
+import { CalendarCellViewModel } from 'ngx-bootstrap/datepicker/models';
 
 @Component({
   selector: 'filter-modal',
@@ -25,86 +23,73 @@ import { GroupPermissionModel } from '@app/shared/models/user-permission.model';
 export class FilterModalComponent implements OnInit {
   //#region Input, Output
 
-  @ViewChild('multiUploadFileModal') modalLicense: any;
+  @ViewChild('template') modalLicense: any;
+
   @Output() onSubmit = new EventEmitter<any>();
+
   @Input() size: string = 'md';
+  @Input() listPermissionGroup: GroupPermissionModel[] = [];
+  @Input() selectedPermissionGroup: GroupPermissionModel = {
+    id: '',
+    code: '',
+    name: '--- Chọn nhóm quyền ---',
+  } as GroupPermissionModel;
 
   //#endregion
 
   //#region Constant
 
+  readonly DATE_PICKER = 'date';
+  readonly MONTH_PICKER = 'month';
+  readonly YEAR_PICKER = 'year';
+
   //#endregion
 
   //#region Variable
 
-  hoveredMonth: NgbDate | null = null;
+  datepickerType: string;
+  dateRange: Date[];
+  monthRange: Date[];
+  yearRange: Date[];
 
-  fromMonth: NgbDate | null;
-  toMonth: NgbDate | null;
-
-  modalReference: NgbModalRef;
+  modalReference: BsModalRef;
   closeResult: string;
-
-  listPermissionGroup: GroupPermissionModel[] = [];
-  selectedPermissionGroup: GroupPermissionModel;
-  startDate: Date;
-  endDate: Date;
-  startMonth: Date;
-  endMonth: Date;
 
   modalTitle: string;
   subTitle: string;
-  inputValue: string = '';
-  selectedMonth: Date;
-  selectedYear: Date;
 
   //#endregion
 
   //#region Constructor
 
   constructor(
-    private _modalService: NgbModal,
-    private _calendar: NgbCalendar,
-    public formatter: NgbDateParserFormatter
+    private _modalService: BsModalService,
+    private _localeService: BsLocaleService
   ) {
-    this.fromMonth = _calendar.getToday();
-    this.toMonth = _calendar.getNext(_calendar.getToday(), 'd', 10);
+    this._localeService.use('vi');
+
+    this.datepickerType = this.DATE_PICKER;
+
+    const today = new Date();
+    this.dateRange = [
+      new Date(today.getFullYear(), today.getMonth(), 1),
+      new Date(today.getFullYear(), today.getMonth() + 1, 0, 23, 59, 59, 999),
+    ];
+    this.monthRange = [
+      new Date(today.getFullYear(), 0, 1),
+      new Date(today.getFullYear() + 1, 0, 0, 23, 59, 59, 999),
+    ];
+    this.yearRange = [
+      new Date(today.getFullYear() - 1, 0, 1),
+      new Date(today.getFullYear() + 1, 0, 0, 23, 59, 59, 999),
+    ];
   }
 
   //#endregion
 
   //#region Lifecycle Hook
 
-  ngOnInit(): void {
-    this.selectedPermissionGroup = {
-      id: '',
-      code: '',
-      name: '--- Chọn nhóm quyền ---',
-    } as GroupPermissionModel;
-
-    const today = new Date();
-    this.endDate = new Date(
-      today.getFullYear(),
-      today.getMonth(),
-      today.getDate()
-    );
-    this.startDate = new Date(
-      today.getFullYear() - 1,
-      today.getMonth(),
-      today.getDate()
-    );
-
-    this.endMonth = new Date(
-      today.getFullYear(),
-      today.getMonth(),
-      today.getDate()
-    );
-    this.startMonth = new Date(
-      today.getFullYear() - 1,
-      today.getMonth(),
-      today.getDate()
-    );
-  }
+  ngOnInit(): void {}
 
   //#endregion
 
@@ -113,15 +98,95 @@ export class FilterModalComponent implements OnInit {
   handleSubmit() {
     const data = {
       selectedPermissionGroup: this.selectedPermissionGroup,
-      endDate: this.endDate,
-      startDate: this.startDate,
     };
+    if (this.datepickerType) {
+      data['timeRange'] = {
+        type: this.datepickerType,
+        value: this.getDatepickerValue(),
+      };
+    }
     this.onSubmit.emit(data);
     this.close();
   }
 
   handleSelectPermissionGroup($event) {
     this.selectedPermissionGroup = $event.data as GroupPermissionModel;
+  }
+
+  handleOpenMonthCalendar(
+    $event,
+    bsDaterangepicker: BsDaterangepickerDirective
+  ) {
+    const container = $event as BsDaterangepickerContainerComponent;
+
+    container.setRangeOnCalendar({
+      label: '',
+      value: this.monthRange,
+    });
+
+    container.monthSelectHandler = (event: CalendarCellViewModel): void => {
+      const date = event.date;
+      const label = event.label;
+
+      const chosenRange = container.chosenRange;
+      if (chosenRange?.length > 1) {
+        container.setRangeOnCalendar({
+          label: label,
+          value: [date],
+        });
+        return;
+      }
+
+      chosenRange.push(date);
+      if (chosenRange?.length > 1) {
+        chosenRange.sort((a: Date, b: Date) => a.getTime() - b.getTime());
+        this.monthRange = chosenRange;
+        bsDaterangepicker.bsValue = chosenRange;
+        bsDaterangepicker.hide();
+        return;
+      }
+      container.setRangeOnCalendar({ label: label, value: chosenRange });
+      // container._store.dispatch(container._actions.select(date));
+    };
+    container.setViewMode(this.MONTH_PICKER);
+  }
+
+  handleOpenYearCalendar(
+    $event,
+    bsDaterangepicker: BsDaterangepickerDirective
+  ) {
+    const container = $event as BsDaterangepickerContainerComponent;
+
+    container.setRangeOnCalendar({
+      label: '',
+      value: this.yearRange,
+    });
+
+    container.yearSelectHandler = (event: CalendarCellViewModel): void => {
+      const date = event.date;
+      const label = event.label;
+
+      const chosenRange = container.chosenRange;
+      if (chosenRange?.length > 1) {
+        container.setRangeOnCalendar({
+          label: label,
+          value: [date],
+        });
+        return;
+      }
+
+      chosenRange.push(date);
+      if (chosenRange?.length > 1) {
+        chosenRange.sort((a: Date, b: Date) => a.getTime() - b.getTime());
+        this.yearRange = chosenRange;
+        bsDaterangepicker.bsValue = chosenRange;
+        bsDaterangepicker.hide();
+        return;
+      }
+      container.setRangeOnCalendar({ label: label, value: chosenRange });
+      // container._store.dispatch(container._actions.select(date));
+    };
+    container.setViewMode(this.YEAR_PICKER);
   }
 
   //#endregion
@@ -132,93 +197,40 @@ export class FilterModalComponent implements OnInit {
 
   //#region Method
 
-  open(modalTitle, title = '', subTitle = '', data = null) {
-    this.listPermissionGroup = data;
+  open(modalTitle, title = '', subTitle = '') {
     this.modalTitle = modalTitle;
     this.subTitle = subTitle;
-    this.modalReference = this._modalService.open(this.modalLicense, {
+    this.modalReference = this._modalService.show(this.modalLicense, {
       ariaLabelledBy: 'modal-basic-title',
-      centered: false,
-      size: this.size,
     });
-    this.modalReference.result.then(
-      (result) => {
-        this.closeResult = `Closed with: ${result}`;
-      },
-      (reason) => {
-        this.closeResult = `Dismissed ${this.getDismissReason(reason)}`;
-      }
-    );
-  }
-
-  private getDismissReason(reason: any): string {
-    if (reason === ModalDismissReasons.ESC) {
-      return 'by pressing ESC';
-    } else if (reason === ModalDismissReasons.BACKDROP_CLICK) {
-      return 'by clicking on a backdrop';
-    } else {
-      return `with: ${reason}`;
-    }
   }
 
   close() {
-    this.modalReference.close();
+    this.modalReference?.hide();
   }
 
   isDisabled() {
     return (
-      !this.selectedPermissionGroup?.code || !this.startDate || !this.endDate
+      !this.selectedPermissionGroup?.code ||
+      !this.datepickerType ||
+      !this.getDatepickerValue()
     );
   }
 
-  onDateSelection(date: NgbDate, datepicker: NgbInputDatepicker) {
-    if (!this.fromMonth && !this.toMonth) {
-      this.fromMonth = date;
-    } else if (
-      this.fromMonth &&
-      !this.toMonth &&
-      date &&
-      date.after(this.fromMonth)
-    ) {
-      this.toMonth = date;
-    } else {
-      this.toMonth = null;
-      this.fromMonth = date;
+  getDatepickerValue() {
+    let result;
+    switch (this.datepickerType) {
+      case this.DATE_PICKER:
+        result = this.dateRange;
+        break;
+      case this.MONTH_PICKER:
+        result = this.monthRange;
+        break;
+      case this.YEAR_PICKER:
+        result = this.yearRange;
+        break;
     }
-
-    if (this.fromMonth && this.toMonth) {
-      datepicker.close();
-    }
-  }
-
-  isHovered(date: NgbDate) {
-    return (
-      this.fromMonth &&
-      !this.toMonth &&
-      this.hoveredMonth &&
-      date.after(this.fromMonth) &&
-      date.before(this.hoveredMonth)
-    );
-  }
-
-  isInside(date: NgbDate) {
-    return this.toMonth && date.after(this.fromMonth) && date.before(this.toMonth);
-  }
-
-  isRange(date: NgbDate) {
-    return (
-      date.equals(this.fromMonth) ||
-      (this.toMonth && date.equals(this.toMonth)) ||
-      this.isInside(date) ||
-      this.isHovered(date)
-    );
-  }
-
-  validateInput(currentValue: NgbDate | null, input: string): NgbDate | null {
-    const parsed = this.formatter.parse(input);
-    return parsed && this._calendar.isValid(NgbDate.from(parsed))
-      ? NgbDate.from(parsed)
-      : currentValue;
+    return result;
   }
 
   //#endregion
