@@ -444,6 +444,13 @@ export class MapOLService {
 
   public reloadTileByExtent(view: View, source: TileSource, extent: number[], type: DrawType) {
     if (!view || !source || !extent || !type) return;
+    
+    const browserType = this._basicService.detectBrowser();
+    if (browserType.startsWith('Firefox')) {
+      source.clear();
+      source.refresh();
+      return;
+    }
 
     const tileCache = source['tileCache'];
     if (!tileCache) return;
@@ -473,11 +480,6 @@ export class MapOLService {
         }
       });
     })
-    
-    const browserType = this._basicService.detectBrowser();
-    if (browserType.startsWith('Firefox')) {
-      source.refresh();
-    }
   }
 
   //#endregion
