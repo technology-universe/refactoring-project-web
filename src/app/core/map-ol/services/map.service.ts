@@ -35,6 +35,7 @@ import ImageWrapper from 'ol/Image';
 import TileSource from 'ol/source/Tile';
 import WMTS, { optionsFromCapabilities } from 'ol/source/WMTS';
 import WMTSCapabilities from 'ol/format/WMTSCapabilities';
+import { BasicService } from '@app/core/services/basic/basic.service';
 
 @Injectable({
   providedIn: "root",
@@ -82,7 +83,7 @@ export class MapOLService {
 
   //#region Constructor
 
-  constructor(private http: HttpClient) {
+  constructor(private http: HttpClient, private _basicService: BasicService) {
     proj4.defs(this.PROJCS_NAME, this.WKT);
     register(proj4);
   }
@@ -472,6 +473,11 @@ export class MapOLService {
         }
       });
     })
+    
+    const browserType = this._basicService.detectBrowser();
+    if (browserType.startsWith('Firefox')) {
+      source.refresh();
+    }
   }
 
   //#endregion
