@@ -378,6 +378,7 @@ export class MapOLService {
       serverType: 'geoserver',
       projection: this.PROJCS_NAME,
       cacheSize: 256,
+      crossOrigin: 'anonymous',
       tileLoadFunction: this.tileLoadFunction.bind(this),
     });
 
@@ -396,6 +397,7 @@ export class MapOLService {
       serverType: 'geoserver',
       projection: this.PROJCS_NAME,
       cacheSize: 256,
+      crossOrigin: 'anonymous',
       tileLoadFunction: this.tileLoadFunction.bind(this),
     });
 
