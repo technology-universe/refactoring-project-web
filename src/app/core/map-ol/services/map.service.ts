@@ -386,7 +386,7 @@ export class MapOLService {
 
   public initMultipleLayerTileWMSSourceByCode(listCode: string[]): TileWMS {
     const listLayerName = listCode.map(code => code);
-    const source = new TileWMS({
+    const options = {
       url: this.GEOSERVER_WMS_API_URL,
       params: {
         'LAYERS': listLayerName.join(','),
@@ -395,9 +395,15 @@ export class MapOLService {
       transition: 0,
       serverType: 'geoserver',
       projection: this.PROJCS_NAME,
-      cacheSize: 256,
+      // cacheSize: 256,
       tileLoadFunction: this.tileLoadFunction.bind(this),
-    });
+    } as any;
+    const browserType = this._basicService.detectBrowser();
+    if (!browserType.startsWith('Firefox')) {
+      options.cacheSize = 256;
+    }
+
+    const source = new TileWMS(options);
 
     return source;
   }
