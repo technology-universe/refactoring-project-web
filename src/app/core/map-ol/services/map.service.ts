@@ -325,6 +325,21 @@ export class MapOLService {
     layer?.setVisible(isVisible);
   }
 
+  public getListShowLayerCode(layer: Layer) {
+    if (!layer) return;
+
+    const source = layer.getSource();
+    const tileSource = source as TileWMS;
+    if (!tileSource) return;
+
+    const params = tileSource.getParams();
+    const paramLayers = params['LAYERS'];
+    if (!(paramLayers?.length >= 0)) return;
+
+    const paramLayersArray = paramLayers.split(',').filter(element => element) as string[];
+    return paramLayersArray;
+  }
+
   public toggleTileLayer(layer: Layer, isVisible: boolean, layerCode: string, listLayerCode: string[]) {
     if (!layer) return;
 
