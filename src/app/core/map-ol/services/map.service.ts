@@ -94,7 +94,7 @@ export class MapOLService {
 
   public initDefaultMap(mapElementRef: ElementRef, mapView: View, options?: any): Map {
     this._mapTileSource = this._mapTileSource ? this._mapTileSource : new OSM({
-      cacheSize: 256,
+      cacheSize: 320,
     });
 
     const map = new Map({
@@ -247,7 +247,7 @@ export class MapOLService {
         layer: this.DISTRICT_LAYER,
         matrixSet: this.CUSTOM_GRID,
       });
-      options.cacheSize = 256;
+      options.cacheSize = 320;
       options.urls = options.urls.map(url => {
         const newUrl = url.replace(this.HOST_NAME_API, this.MAPPROXY_URL).replace(this.HOST_NAME_ORIGIN + '/wmts', this.MAPPROXY_URL + '/wmts');
         return newUrl;
@@ -377,7 +377,7 @@ export class MapOLService {
       transition: 0,
       serverType: 'geoserver',
       projection: this.PROJCS_NAME,
-      cacheSize: 256,
+      cacheSize: 320,
       tileLoadFunction: this.tileLoadFunction.bind(this),
     });
 
@@ -386,7 +386,7 @@ export class MapOLService {
 
   public initMultipleLayerTileWMSSourceByCode(listCode: string[]): TileWMS {
     const listLayerName = listCode.map(code => code);
-    const options = {
+    const source = new TileWMS({
       url: this.GEOSERVER_WMS_API_URL,
       params: {
         'LAYERS': listLayerName.join(','),
@@ -395,15 +395,9 @@ export class MapOLService {
       transition: 0,
       serverType: 'geoserver',
       projection: this.PROJCS_NAME,
-      // cacheSize: 256,
+      cacheSize: 320,
       tileLoadFunction: this.tileLoadFunction.bind(this),
-    } as any;
-    const browserType = this._basicService.detectBrowser();
-    if (!browserType.startsWith('Firefox')) {
-      options.cacheSize = 256;
-    }
-
-    const source = new TileWMS(options);
+    });
 
     return source;
   }
@@ -413,7 +407,7 @@ export class MapOLService {
       layer: code,
       matrixSet: this.CUSTOM_GRID,
     });
-    options.cacheSize = 256;
+    options.cacheSize = 320;
     const source = new WMTS(options);
     return source;
   }
