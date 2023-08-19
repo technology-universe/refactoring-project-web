@@ -48,6 +48,7 @@ import { ActivatedRoute } from '@angular/router';
 import { GlobalVariables } from '@app/core/constant/global-variables';
 import { Subject, Subscription } from 'rxjs';
 import { debounceTime, delay, distinctUntilChanged } from 'rxjs/operators';
+import BaseEvent from 'ol/events/Event';
 
 @Component({
   selector: 'app-main',
@@ -1444,22 +1445,31 @@ export class MainComponent implements AfterViewInit {
 
         this._map.removeInteraction(this._modify);
         this._modify = undefined;
+        const dataLayerSource = this._dataLayer.getSource();
 
         const feature = this.mapService.getFirstOrDefaultFeature(this._singleHighlightLayer?.getSource());
         const geometry = feature.getGeometry();
         const extent = geometry.getExtent();
-        this.mapService.reloadTileByExtent(this._view, this._dataLayer.getSource(), extent, geometry.getType() as DrawType);
+        this.mapService.reloadTileByExtent(this._view, dataLayerSource, extent, geometry.getType() as DrawType);
 
         const featureModify = this.mapService.getFirstOrDefaultFeature(this._modifyLayer?.getSource());
         const geometryModify = featureModify.getGeometry();
         const extentModify = geometryModify.getExtent();
-        this.mapService.reloadTileByExtent(this._view, this._dataLayer.getSource(), extentModify, geometryModify.getType() as DrawType);
+        this.mapService.reloadTileByExtent(this._view, dataLayerSource, extentModify, geometryModify.getType() as DrawType);
 
         this.mapService.removeFeature(this._singleHighlightLayer?.getSource());
         this.mapService.removeFeature(this._singleHighlightModifyLayer?.getSource());
         this.mapService.removeFeature(this._modifyLayer?.getSource());
 
         layer.vectorImageLayer.getSource().refresh();
+    
+        const browserType = this.basicService.detectBrowser();
+        if (browserType.startsWith('Firefox')) {
+          dataLayerSource.on('tileloadend', (event: BaseEvent) => {
+            this._map.removeLayer(this._dataLayer);
+            this._map.addLayer(this._dataLayer);
+          })
+        }
 
         this._popupDataComponent.close();
 
