@@ -83,7 +83,7 @@ export class MapOLService {
 
   //#region Constructor
 
-  constructor(private http: HttpClient, private _basicService: BasicService) {
+  constructor(private http: HttpClient) {
     proj4.defs(this.PROJCS_NAME, this.WKT);
     register(proj4);
   }
@@ -444,12 +444,6 @@ export class MapOLService {
 
   public reloadTileByExtent(view: View, source: TileSource, extent: number[], type: DrawType) {
     if (!view || !source || !extent || !type) return;
-    
-    const browserType = this._basicService.detectBrowser();
-    if (browserType.startsWith('Firefox')) {
-      source.refresh();
-      return;
-    }
 
     const tileCache = source['tileCache'];
     if (!tileCache) return;

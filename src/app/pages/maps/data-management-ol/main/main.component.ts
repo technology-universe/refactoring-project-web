@@ -343,6 +343,16 @@ export class MainComponent implements AfterViewInit {
 
     const dataSource = this.mapService.initMultipleLayerTileWMSSourceByCode([]);
     this._dataLayer = this.mapService.initTileLayer(dataSource);
+    
+    const browserType = this.basicService.detectBrowser();
+    if (browserType.startsWith('Firefox')) {
+      const source = this._dataLayer?.getSource();
+      source?.on('tileloadend', (event: BaseEvent) => {
+        this._map.removeLayer(this._dataLayer);
+        this._dataLayer = this.mapService.initTileLayer(source);
+        this._map.addLayer(this._dataLayer);
+      })
+    }
 
     for (const item of this.sortedListLayers) {
       const vectorSource = this.mapService.initVectorSourceByCode(item.codeOnDb);
@@ -1462,14 +1472,6 @@ export class MainComponent implements AfterViewInit {
         this.mapService.removeFeature(this._modifyLayer?.getSource());
 
         layer.vectorImageLayer.getSource().refresh();
-    
-        const browserType = this.basicService.detectBrowser();
-        if (browserType.startsWith('Firefox')) {
-          dataLayerSource.on('tileloadend', (event: BaseEvent) => {
-            this._map.removeLayer(this._dataLayer);
-            this._map.addLayer(this._dataLayer);
-          })
-        }
 
         this._popupDataComponent.close();
 
