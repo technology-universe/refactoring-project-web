@@ -19,6 +19,7 @@ import { UserPermissionService } from "@core/services/permission/services/user-p
 import { UserBPPermissionModel } from "@shared/models/user-permission.model";
 import { NotificationCenterComponent } from "../notification-center/notification-center.component";
 import { MainService } from "@core/services/main/main.service";
+import { BasicService } from '@app/core/services/basic/basic.service';
 import { ObjClassModel } from "../models/main.model";
 import { PermissionType } from "@core/services/permission/enums/permission.enum";
 import { SystemRoutingEnum } from "@shared/enums/routing.enum";
@@ -92,6 +93,7 @@ export class SidebarComponent implements OnInit {
     public userPermService: UserPermissionService,
     private readonly notificationService: NotificationService,
     private mainService: MainService,
+    private basicService: BasicService,
     @Inject(APP_BASE_HREF) public baseHref:string
   ) {
     this.routerService.events.subscribe((val) => {
@@ -768,5 +770,12 @@ export class SidebarComponent implements OnInit {
     const result = url === activeRouterLink;
     return result;
   }
+
+  applicationInfo() {
+    const browserType = this.basicService.detectBrowser();
+    const result = browserType.startsWith('Firefox') ? this.ENVIRONMENT.BROWSER_INFO : this.ENVIRONMENT.VERSION;
+    return result;
+  }
+
   //#endregion
 }
