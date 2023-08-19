@@ -378,7 +378,6 @@ export class MapOLService {
       serverType: 'geoserver',
       projection: this.PROJCS_NAME,
       cacheSize: 256,
-      crossOrigin: 'anonymous',
       tileLoadFunction: this.tileLoadFunction.bind(this),
     });
 
@@ -397,7 +396,6 @@ export class MapOLService {
       serverType: 'geoserver',
       projection: this.PROJCS_NAME,
       cacheSize: 256,
-      crossOrigin: 'anonymous',
       tileLoadFunction: this.tileLoadFunction.bind(this),
     });
 
@@ -449,7 +447,6 @@ export class MapOLService {
     
     const browserType = this._basicService.detectBrowser();
     if (browserType.startsWith('Firefox')) {
-      source.clear();
       source.refresh();
       return;
     }
