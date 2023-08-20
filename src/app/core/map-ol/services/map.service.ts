@@ -877,6 +877,7 @@ public unionPolygon(polygons: Polygon[] | MultiPolygon[]): Polygon | MultiPolygo
       return;
     } else {
       wrapper.getImage()['src'] = src;
+      wrapper.getImage()['crossOrigin'] = 'anonymous';
     }
   }
 
@@ -888,6 +889,7 @@ public unionPolygon(polygons: Polygon[] | MultiPolygon[]): Polygon | MultiPolygo
       return;
     } else {
       imageTile.getImage()['src'] = src;
+      imageTile.getImage()['crossOrigin'] = 'anonymous';
     }
   }
 

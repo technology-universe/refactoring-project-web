@@ -1461,19 +1461,7 @@ export class MainComponent implements AfterViewInit {
         this.mapService.removeFeature(this._singleHighlightModifyLayer?.getSource());
         this.mapService.removeFeature(this._modifyLayer?.getSource());
 
-        layer.vectorImageLayer.getSource().refresh();        
-    
-        const browserType = this.basicService.detectBrowser();
-        if (browserType.startsWith('Firefox')) {
-          const source = this._dataLayer?.getSource();
-          source?.on('tileloadend', (event: BaseEvent) => {
-            this._map.removeLayer(this._dataLayer);
-            const listLayerCode = this.mapService.getListShowLayerCode(this._dataLayer);
-            const dataSource = this.mapService.initMultipleLayerTileWMSSourceByCode(listLayerCode);
-            this._dataLayer = this.mapService.initTileLayer(dataSource);
-            this._map.addLayer(this._dataLayer);
-          });
-        }
+        layer.vectorImageLayer.getSource().refresh();
 
         this._popupDataComponent.close();
 
