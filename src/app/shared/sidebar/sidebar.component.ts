@@ -773,7 +773,7 @@ export class SidebarComponent implements OnInit {
 
   applicationInfo() {
     const browserType = this.basicService.detectBrowser();
-    const result = browserType.startsWith('Firefox') ? this.ENVIRONMENT.BROWSER_INFO : this.ENVIRONMENT.VERSION;
+    const result = !browserType.startsWith('Chrome') && !browserType.startsWith('Edg') ? this.ENVIRONMENT.BROWSER_INFO : this.ENVIRONMENT.VERSION;
     return result;
   }
 
