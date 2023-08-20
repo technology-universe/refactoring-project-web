@@ -1445,32 +1445,17 @@ export class MainComponent implements AfterViewInit {
 
         this._map.removeInteraction(this._modify);
         this._modify = undefined;
-    
-        const browserType = this.basicService.detectBrowser();
-        if (!browserType.startsWith('Chrome') && !browserType.startsWith('Edg')) {
-          const source = this._dataLayer?.getSource();
-          source?.on('tileloadend', (event: BaseEvent) => {
-            this._map.removeLayer(this._dataLayer);
-            const listLayerCode = this.mapService.getListShowLayerCode(this._dataLayer);
-            const dataSource = this.mapService.initMultipleLayerTileWMSSourceByCode([]);
-            this._dataLayer = this.mapService.initTileLayer(dataSource);
-            this._map.addLayer(this._dataLayer);
-            this.mapService.toggleListTileLayer(this._dataLayer, true, listLayerCode);
-          });
-          source?.refresh();
-        } else {
-          const dataLayerSource = this._dataLayer.getSource();
-  
-          const feature = this.mapService.getFirstOrDefaultFeature(this._singleHighlightLayer?.getSource());
-          const geometry = feature.getGeometry();
-          const extent = geometry.getExtent();
-          this.mapService.reloadTileByExtent(this._view, dataLayerSource, extent, geometry.getType() as DrawType);
-  
-          const featureModify = this.mapService.getFirstOrDefaultFeature(this._modifyLayer?.getSource());
-          const geometryModify = featureModify.getGeometry();
-          const extentModify = geometryModify.getExtent();
-          this.mapService.reloadTileByExtent(this._view, dataLayerSource, extentModify, geometryModify.getType() as DrawType);
-        }
+        const dataLayerSource = this._dataLayer.getSource();
+
+        const feature = this.mapService.getFirstOrDefaultFeature(this._singleHighlightLayer?.getSource());
+        const geometry = feature.getGeometry();
+        const extent = geometry.getExtent();
+        this.mapService.reloadTileByExtent(this._view, dataLayerSource, extent, geometry.getType() as DrawType);
+
+        const featureModify = this.mapService.getFirstOrDefaultFeature(this._modifyLayer?.getSource());
+        const geometryModify = featureModify.getGeometry();
+        const extentModify = geometryModify.getExtent();
+        this.mapService.reloadTileByExtent(this._view, dataLayerSource, extentModify, geometryModify.getType() as DrawType);
 
         this.mapService.removeFeature(this._singleHighlightLayer?.getSource());
         this.mapService.removeFeature(this._singleHighlightModifyLayer?.getSource());

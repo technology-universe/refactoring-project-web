@@ -83,7 +83,7 @@ export class MapOLService {
 
   //#region Constructor
 
-  constructor(private http: HttpClient, private _basicService: BasicService) {
+  constructor(private http: HttpClient, private basicService: BasicService) {
     proj4.defs(this.PROJCS_NAME, this.WKT);
     register(proj4);
   }
@@ -383,8 +383,7 @@ export class MapOLService {
 
   public initTileWMSSourceByCode(code: string): TileWMS {
     const layerName = this.WORK_SPACE_NAME + ':' + code;
-
-    const options: any = {
+    const source = new TileWMS({
       url: this.GEOSERVER_WMS_API_URL,
       params: {
         'LAYERS': layerName,
@@ -393,23 +392,16 @@ export class MapOLService {
       transition: 0,
       serverType: 'geoserver',
       projection: this.PROJCS_NAME,
+      cacheSize: 320,
       tileLoadFunction: this.tileLoadFunction.bind(this),
-    };
-
-    const browserType = this._basicService.detectBrowser();
-    if (browserType.startsWith('Chrome') || browserType.startsWith('Edg')) {
-      options['cacheSize'] = 320;
-    }
-
-    const source = new TileWMS(options);
+    });
 
     return source;
   }
 
   public initMultipleLayerTileWMSSourceByCode(listCode: string[]): TileWMS {
     const listLayerName = listCode.map(code => code);
-
-    const options: any = {
+    const source = new TileWMS({
       url: this.GEOSERVER_WMS_API_URL,
       params: {
         'LAYERS': listLayerName.join(','),
@@ -418,15 +410,9 @@ export class MapOLService {
       transition: 0,
       serverType: 'geoserver',
       projection: this.PROJCS_NAME,
+      cacheSize: 320,
       tileLoadFunction: this.tileLoadFunction.bind(this),
-    };
-
-    const browserType = this._basicService.detectBrowser();
-    if (browserType.startsWith('Chrome') || browserType.startsWith('Edg')) {
-      options['cacheSize'] = 320;
-    }
-
-    const source = new TileWMS(options);
+    });
 
     return source;
   }
@@ -900,8 +886,13 @@ public unionPolygon(polygons: Polygon[] | MultiPolygon[]): Polygon | MultiPolygo
     if (layers === '') {
       imageTile.getImage()['src'] = this.BLANK_IMAGE_BASE64;
       return;
-    } else {
-      imageTile.getImage()['src'] = src;
+    } else {      
+      const browserType = this.basicService.detectBrowser();
+      if (!browserType.startsWith('Chrome') && !browserType.startsWith('Edg')) {        
+        imageTile.getImage()['src'] = src + '&seq=' + new Date().getTime();
+      } else {
+        imageTile.getImage()['src'] = src;
+      }
     }
   }
 
