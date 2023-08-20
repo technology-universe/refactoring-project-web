@@ -393,7 +393,7 @@ export class MapOLService {
       serverType: 'geoserver',
       projection: this.PROJCS_NAME,
       cacheSize: 320,
-      tileLoadFunction: this.tileLoadFunction.bind(this),
+      // tileLoadFunction: this.tileLoadFunction.bind(this),
     });
 
     return source;
@@ -411,7 +411,7 @@ export class MapOLService {
       serverType: 'geoserver',
       projection: this.PROJCS_NAME,
       cacheSize: 320,
-      tileLoadFunction: this.tileLoadFunction.bind(this),
+      // tileLoadFunction: this.tileLoadFunction.bind(this),
     });
 
     return source;
@@ -877,7 +877,6 @@ public unionPolygon(polygons: Polygon[] | MultiPolygon[]): Polygon | MultiPolygo
       return;
     } else {
       wrapper.getImage()['src'] = src;
-      wrapper.getImage()['crossOrigin'] = 'anonymous';
     }
   }
 
@@ -889,7 +888,6 @@ public unionPolygon(polygons: Polygon[] | MultiPolygon[]): Polygon | MultiPolygo
       return;
     } else {
       imageTile.getImage()['src'] = src;
-      imageTile.getImage()['crossOrigin'] = 'anonymous';
     }
   }
 
