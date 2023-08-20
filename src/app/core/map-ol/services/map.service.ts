@@ -83,7 +83,7 @@ export class MapOLService {
 
   //#region Constructor
 
-  constructor(private http: HttpClient) {
+  constructor(private http: HttpClient, private _basicService: BasicService) {
     proj4.defs(this.PROJCS_NAME, this.WKT);
     register(proj4);
   }
@@ -383,7 +383,8 @@ export class MapOLService {
 
   public initTileWMSSourceByCode(code: string): TileWMS {
     const layerName = this.WORK_SPACE_NAME + ':' + code;
-    const source = new TileWMS({
+
+    const options: any = {
       url: this.GEOSERVER_WMS_API_URL,
       params: {
         'LAYERS': layerName,
@@ -392,16 +393,23 @@ export class MapOLService {
       transition: 0,
       serverType: 'geoserver',
       projection: this.PROJCS_NAME,
-      cacheSize: 320,
-      // tileLoadFunction: this.tileLoadFunction.bind(this),
-    });
+      tileLoadFunction: this.tileLoadFunction.bind(this),
+    };
+
+    const browserType = this._basicService.detectBrowser();
+    if (browserType.startsWith('Chrome') || browserType.startsWith('Edg')) {
+      options['cacheSize'] = 320;
+    }
+
+    const source = new TileWMS(options);
 
     return source;
   }
 
   public initMultipleLayerTileWMSSourceByCode(listCode: string[]): TileWMS {
     const listLayerName = listCode.map(code => code);
-    const source = new TileWMS({
+
+    const options: any = {
       url: this.GEOSERVER_WMS_API_URL,
       params: {
         'LAYERS': listLayerName.join(','),
@@ -410,9 +418,15 @@ export class MapOLService {
       transition: 0,
       serverType: 'geoserver',
       projection: this.PROJCS_NAME,
-      cacheSize: 320,
-      // tileLoadFunction: this.tileLoadFunction.bind(this),
-    });
+      tileLoadFunction: this.tileLoadFunction.bind(this),
+    };
+
+    const browserType = this._basicService.detectBrowser();
+    if (browserType.startsWith('Chrome') || browserType.startsWith('Edg')) {
+      options['cacheSize'] = 320;
+    }
+
+    const source = new TileWMS(options);
 
     return source;
   }
