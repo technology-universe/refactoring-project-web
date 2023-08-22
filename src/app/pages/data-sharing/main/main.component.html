@@ -56,7 +56,7 @@
                 <div class="card-footer" *ngIf="listLayers.length">
                     <ngb-pagination 
                         [(page)]="ll_page" (pageChange)="ll_changePage($event)" [pageSize]="pageSize" [collectionSize]="listLayers.length" 
-                        [boundaryLinks]="false" [maxSize]="3" [rotate]="true" [ellipses]="false"
+                        [boundaryLinks]="true" [maxSize]="3" [rotate]="true" [ellipses]="false"
                         aria-label="Default pagination" class="pt-3 pagination-rounded d-flex justify-content-end"  ></ngb-pagination>
                 </div>
             </div>
