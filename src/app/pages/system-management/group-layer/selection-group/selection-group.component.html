@@ -69,6 +69,16 @@
               scrollHeight="400px"
               class="p-table"
             >
+              <ng-template pTemplate="header">
+                <tr>
+                    <th class="text-center" style="width: 2rem; position: relative;" 
+                    pTooltip="{{'hide-show' | translate}}">
+                      <em class="mdi mdi-eye text-success label-hide-show"></em>
+                    </th>
+                    <th>{{'group_layer-group_config_layer_name' | translate}}</th>
+                    <th></th>
+                </tr>
+              </ng-template>
               <ng-template
                 pTemplate="body"
                 let-rowData
@@ -129,6 +139,16 @@
               [(selection)]="listShowGroup"
               class="p-table"
             >
+              <ng-template pTemplate="header">
+                <tr>
+                    <th class="text-center" style="width: 2rem; position: relative;" 
+                    pTooltip="{{'hide-show' | translate}}">
+                      <em class="mdi mdi-eye text-success label-hide-show"></em>
+                    </th>
+                    <th>{{'group_layer-group_config_layer_name' | translate}}</th>
+                    <th></th>
+                </tr>
+              </ng-template>
               <ng-template
                 pTemplate="body"
                 let-rowData

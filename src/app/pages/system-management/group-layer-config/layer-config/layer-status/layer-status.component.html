@@ -31,7 +31,7 @@
                         <button *ngIf="!isShow" class="btn btn-action" title="{{'global_show_min' | translate}}"
                         (click)="show(layer)"><span class="mdi mdi-eye text-success"></span></button>
                         <button *ngIf="isShow"class="btn btn-action" title="{{'global_detail' | translate}}"
-                        (click)="detail(layer)"><span class="mdi mdi-eye text-success"></span></button>
+                        (click)="detail(layer)"><span class="mdi mdi-information text-info"></span></button>
                         <button *ngIf="isShow" class="btn btn-action" title="{{'global_update' | translate}}" data-boundary="viewport" ngbDropdownToggle><span class="mdi mdi-pencil text-warning"></span></button>
                             <div class="dropdown-menu dropdown-menu-end navbar-dropdown custom-dropdown" ngbDropdownMenu aria-labelledby="profileDropdown">
                                 <a class="dropdown-item" (click)="hide(layer)">
