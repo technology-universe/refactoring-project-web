@@ -87,12 +87,12 @@ export class SelectionLayerComponent implements OnInit {
       let result = rs as ApiReturnModel;
       if (result.code == 0) {
         this.listGroups = result.data as LayerGroupModel[];
-        this.filterGroup = this.listGroups;
         for (let grp of this.listGroups) {
           if (this.selectedGroupId && this.selectedGroupId == grp.id)  this.selectedGroup = grp;
           if (!grp.isFolder) this.listGroups = Basic.removeObj(this.listGroups, grp);
         }
         this.totalGroups = this.listGroups.length;
+        this.filterGroup = this.listGroups;
         
         if (this.listGroups[0] && !this.selectedGroup.id) {
           this.selectedGroup = this.listGroups[0];

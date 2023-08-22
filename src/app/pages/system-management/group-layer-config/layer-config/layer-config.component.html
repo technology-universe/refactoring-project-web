@@ -21,7 +21,7 @@
                            <strong class="pl-4 pr-4">{{"global_show_min" | translate}}</strong> 
                         </ng-template>
                         <ng-template ngbTabContent>
-                            <layer-status [totalLayerChild]="totalShowLayers" [isShow]="true" [layerChild]="showLayerChild" (onAction)="handleAction($event)"></layer-status>
+                            <layer-status [totalLayerChild]="showLayerChild?.length" [isShow]="true" [layerChild]="showLayerChild" (onAction)="handleAction($event)"></layer-status>
                         </ng-template>
                     </ngb-tab>
                     <ngb-tab id="hide">
@@ -29,7 +29,7 @@
                             <strong class="pl-4 pr-4">{{"global_hide_min" | translate}}</strong>
                         </ng-template>
                         <ng-template ngbTabContent>
-                            <layer-status [totalLayerChild]="totalHideLayers" [isShow]="false" [layerChild]="hideLayerChild" (onAction)="handleAction($event)"></layer-status>
+                            <layer-status [totalLayerChild]="hideLayerChild?.length" [isShow]="false" [layerChild]="hideLayerChild" (onAction)="handleAction($event)"></layer-status>
                         </ng-template>
                     </ngb-tab>
                 </ngb-tabset>
