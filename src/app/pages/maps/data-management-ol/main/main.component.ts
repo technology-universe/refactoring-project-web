@@ -1241,8 +1241,14 @@ export class MainComponent implements AfterViewInit {
     } else {
       self.isCropScreen = true;
       const sidebar = document.getElementById('sidebar');
-      sidebar.style.position = 'relative';
-      sidebar.style.zIndex = '10002';
+      if (sidebar) {
+        sidebar.style.position = 'relative';
+        sidebar.style.zIndex = '10002';
+      }
+      const captureScreen = document.querySelector('.wrapper-crop-screen .overlay') as HTMLElement;
+      if (captureScreen) {
+        captureScreen.style.cursor = 'crosshair';
+      }
       
       this.$mouseDownEvent = fromEvent(document.body, 'mousedown').subscribe(e => {
         const event = e as MouseEvent;

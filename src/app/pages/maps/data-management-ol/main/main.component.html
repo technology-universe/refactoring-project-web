@@ -115,9 +115,9 @@
       </button> -->
     </div>
   </div>
-  <ng-container *ngIf="isCropScreen">  
-    <div class="wrapper" #wrapper></div>
-    <div class="wrapper-crop-screen">
+  <ng-container>  
+    <div class="wrapper" #wrapper [style.display]="!isCropScreen ? 'none' : 'block'"></div>
+    <div class="wrapper-crop-screen" [style.display]="!isCropScreen ? 'none' : 'block'">
       <ngx-capture [target]="map" (resultImage)="handleSaveImage($event)"></ngx-capture>
     </div>
   </ng-container>
