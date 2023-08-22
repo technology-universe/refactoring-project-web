@@ -88,3 +88,9 @@
   font-size: 0.8rem !important;
   font-weight: 600;
 }
+.btn {
+  &.btn-icon {
+    width: 24px;
+    height: 24px;
+  }
+}

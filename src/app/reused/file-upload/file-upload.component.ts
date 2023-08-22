@@ -18,7 +18,7 @@ import { FileUploadService } from '@app/pages/zoning-management-ol/shared/servic
 })
 export class FileUploadComponent implements OnInit {
 
-  @Output() onClick = new EventEmitter<object>();
+  @Output() onClick = new EventEmitter<File>();
   @Input() centerPage:boolean;
   @Input() size: string;
   @Input() type: string = ""
@@ -69,18 +69,19 @@ export class FileUploadComponent implements OnInit {
   }
 
   clickLink(){
-    this.fileUploadService.uploadFile(this.fileUpload, this.fileTypeCode).subscribe(rs => {
-      let result = rs as ApiReturnModel;
-      if (result.code == 0) {
-        let avtUrl = result.data[0].downloadFileURI;
-        this.onClick.emit(avtUrl);
-      } else {
-        if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
-      }
-    }, error => {
-      this.toast.error(this.translate.instant("file-upload-fail"));
-      this.onClick.emit(null);
-    })
+    // this.fileUploadService.uploadFile(this.fileUpload, this.fileTypeCode).subscribe(rs => {
+    //   let result = rs as ApiReturnModel;
+    //   if (result.code == 0) {
+    //     let avtUrl = result.data[0].downloadFileURI;
+    //     this.onClick.emit(avtUrl);
+    //   } else {
+    //     if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
+    //   }
+    // }, error => {
+    //   this.toast.error(this.translate.instant("file-upload-fail"));
+    //   this.onClick.emit(null);
+    // })
+    this.onClick.emit(this.fileUpload);
   }
 
   open() {

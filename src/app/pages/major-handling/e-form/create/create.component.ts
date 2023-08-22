@@ -14,6 +14,8 @@ import { ProcStepEFormModel } from '../../shared/models/e-form.model';
 import { FileUploadComponent } from '@reused/file-upload/file-upload.component';
 import { BPService } from '../../shared/services/bp.service';
 import { AdmstrProcedSectorModel, AdmstrProcedModel, ProcStepModel } from '../../shared/models/bp.model';
+import { FilesUploadModelV2 } from '@app/reused/shared/models/reused.model';
+import { FileUploadService } from '@app/pages/zoning-management-ol/shared/services/file-upload.service';
 
 @Component({
   selector: 'app-create',
@@ -39,10 +41,16 @@ export class CreateComponent implements OnInit {
   selectedAdmstrProced: AdmstrProcedModel = new AdmstrProcedModel;
   selectedProcStep: ProcStepModel = new ProcStepModel;
 
+  //file
+  file: FilesUploadModelV2;
   fileUrl: string = "";
+  fileTemp: File;
+  fileUploadName: string = "";  // name file chosed
+  fileTypeCode: string = "E-Form";
+
   @ViewChild(FileUploadComponent) _uploadFileModal: FileUploadComponent;
 
-  constructor(private mainService: MainService, private authService: AuthService, private activatedRoute: ActivatedRoute, 
+  constructor(private fileUploadService: FileUploadService, private mainService: MainService, private authService: AuthService, private activatedRoute: ActivatedRoute, 
     public toast: ToastrService, public basicService: BasicService, public translate: TranslateService, private eFormService: EFormService,
     private bpService: BPService) { 
       this.activatedRoute.params.subscribe(params => {
@@ -56,6 +64,10 @@ export class CreateComponent implements OnInit {
   }
 
   checkPageType(){
+    // file
+    this.fileTemp = null;
+    this.fileUploadName = '';
+
     if (this.dataId) this.isCreatePage = false;
     else this.isCreatePage = true;
     this.loadObjFields();
@@ -108,6 +120,7 @@ export class CreateComponent implements OnInit {
       if (result.code == 0) {
         this.showingData = result.data;
         this.fileUrl = this.showingData.fileTemplateURL ? this.showingData.fileTemplateURL : "";
+        this.fileUploadName = this.fileUrl
         this.filterNotInputFields();
       } else {
         if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
@@ -215,23 +228,48 @@ export class CreateComponent implements OnInit {
 
   //#region submit data
   submit(){
-    let data = AutoFormProcess.ProcessingDataToObject(this._returnData);
     if (this.isCreatePage) {
       if (!this.selectedProcStep.id) this.toast.error(this.translate.instant("busi-proc-config-selection_required"));
       else {
-        data["FileTemplateUrl"] = this.fileUrl;
-        data["ProcStep"] = {
-          id: this.selectedProcStep.id
-        }
-        this.create(data);
+        this.handleSubmit();
       }
     }
     else {
-      data["FileTemplateUrl"] = this.fileUrl;
-      this.update(this.dataId, data)
+      this.handleSubmit();
     }
   }
 
+  handleSubmit() {
+    if(this.fileTemp){
+      this.fileUploadService.uploadFile(this.fileTemp, this.fileTypeCode).subscribe(rs => {
+        let result = rs as ApiReturnModel;
+        if (result.code == 0) {
+          this.file = result.data[0];
+          this.fileUrl = this.file.downloadFileURI;
+          this.action();
+        } else {
+          if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
+        }
+      }, error => {
+        this.toast.error(error.message);
+      })
+    }else{
+      this.action();
+    }
+  }
+  action(){
+    let data = AutoFormProcess.ProcessingDataToObject(this._returnData);
+    if (this.isCreatePage) {
+      data["FileTemplateUrl"] = this.fileUrl;
+      data["ProcStep"] = {
+        id: this.selectedProcStep.id
+      }
+      this.create(data);
+    } else {
+      data["FileTemplateUrl"] = this.fileUrl;
+      this.update(this.dataId, data);
+    }
+  }
   create(data){
     this.eFormService.createProcStepEForm(data).subscribe(rs => {
       let result = rs as ApiReturnModel;
@@ -266,7 +304,10 @@ export class CreateComponent implements OnInit {
   }
 
   onUploadFile($event){
+    const file = $event;
+    if (!file) return;
+    this.fileTemp = file;
+    this.fileUploadName = this.fileTemp.name;
     this._uploadFileModal.close();
-    this.fileUrl = $event;
   }
 }
