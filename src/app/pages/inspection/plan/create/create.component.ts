@@ -408,6 +408,14 @@ export class CreateComponent implements OnInit {
     reader.readAsBinaryString(file);
     
   }
+
+  handleClearSelectFile($event) {
+    this.fileUpload = undefined;
+    this.nextSibling.innerText = '';
+    this.headDataFileUpload = [];
+    this.dataFileUpload = [];
+  }
+
   handleSelectFile($event) {
     const file = $event.target.files[0];
     if (!file) return;

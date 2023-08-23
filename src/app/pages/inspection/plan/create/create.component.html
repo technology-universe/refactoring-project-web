@@ -98,11 +98,15 @@
                 </div>
             </ng-container>
             <ng-container *ngIf="selectedFormTypeId == '2'">
-                <div class="d-flex justify-content-center">
+                <div class="d-flex justify-content-center align-items-center">
                     <div class="text-right">
                         <button class="btn btn-primary mb-2" (click)="handleDownloadExcelSample($event)">
                             <i class="mdi mdi-download"></i>
                             {{"create_document_tool-file_management-download_template"| translate}}
+                        </button>
+                        <button class="btn btn-warning mb-2" (click)="handleClearSelectFile($event)">
+                            <i class="mdi mdi-reload"></i>
+                            {{"global_refresh"| translate}}
                         </button>
                     </div>
                     <div class=" mb-2 custom-file w-50">
@@ -114,7 +118,7 @@
                     </div>
 
                 </div>
-                <perfect-scrollbar class="scrollView" style="height: calc(100vh - 19rem);" [config]="scrollbarConfig">
+                <perfect-scrollbar class="scrollView" style="height: calc(100vh - 20rem);" [config]="scrollbarConfig">
                     <table id="TheTable" class="excelTable">
                         <thead>
                             <tr>
