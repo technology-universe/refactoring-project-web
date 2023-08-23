@@ -66,17 +66,22 @@
             <p-table
               [value]="listReorderGroups"
               [scrollable]="true"
-              scrollHeight="400px"
+              scrollHeight="{{ isActiveByProvinceCode() ? '380px' : '400px'}}"
               class="p-table"
             >
-              <ng-template pTemplate="header">
+              <ng-template pTemplate="header" *ngIf="isActiveByProvinceCode()">
                 <tr>
-                    <th class="text-center" style="width: 2rem; position: relative;" 
-                    pTooltip="{{'hide-show' | translate}}">
-                      <em class="mdi mdi-eye text-success label-hide-show"></em>
-                    </th>
-                    <th>{{'group_layer-group_config_layer_name' | translate}}</th>
-                    <th></th>
+                  <th
+                    class="text-center"
+                    style="width: 2rem; position: relative"
+                    pTooltip="{{ 'hide-show' | translate }}"
+                  >
+                    <!-- <em class="mdi mdi-eye text-success label-hide-show"></em> -->
+                  </th>
+                  <th>
+                    {{ 'group_layer-group_config_layer_name' | translate }}
+                  </th>
+                  <th></th>
                 </tr>
               </ng-template>
               <ng-template
@@ -133,20 +138,25 @@
             <p-table
               [value]="listReorderGroups"
               [scrollable]="true"
-              scrollHeight="400px"
+              scrollHeight="{{ isActiveByProvinceCode() ? '380px' : '400px'}}"
               (onRowSelect)="handleSelectRow($event)"
               (onRowUnselect)="handleUnselectRow($event)"
               [(selection)]="listShowGroup"
               class="p-table"
             >
-              <ng-template pTemplate="header">
+              <ng-template pTemplate="header" *ngIf="isActiveByProvinceCode()">
                 <tr>
-                    <th class="text-center" style="width: 2rem; position: relative;" 
-                    pTooltip="{{'hide-show' | translate}}">
-                      <em class="mdi mdi-eye text-success label-hide-show"></em>
-                    </th>
-                    <th>{{'group_layer-group_config_layer_name' | translate}}</th>
-                    <th></th>
+                  <th
+                    class="text-center"
+                    style="width: 2rem; position: relative"
+                    pTooltip="{{ 'hide-show' | translate }}"
+                  >
+                    <em class="mdi mdi-eye text-success label-hide-show"></em>
+                  </th>
+                  <th>
+                    {{ 'group_layer-group_config_layer_name' | translate }}
+                  </th>
+                  <th></th>
                 </tr>
               </ng-template>
               <ng-template
