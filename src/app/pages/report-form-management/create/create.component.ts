@@ -41,9 +41,9 @@ export class CreateComponent implements OnInit {
   get description() {
     return this.form.get('description');
   }
-  get dueDate() {
-    return this.form.get('dueDate');
-  }
+  // get dueDate() {
+  //   return this.form.get('dueDate');
+  // }
   get excelTemplateURL() {
     return this.form.get('excelTemplateURL');
   }
@@ -81,8 +81,8 @@ export class CreateComponent implements OnInit {
         Validator.CodePlusValidator,
       ]),
       name: new FormControl('', [Validators.required]),
-      description: new FormControl(''),
-      dueDate: new FormControl(''),
+      description: new FormControl('', [Validators.maxLength(250)]),
+      // dueDate: new FormControl(''),
       excelTemplateURL: new FormControl(''),
     });
   }

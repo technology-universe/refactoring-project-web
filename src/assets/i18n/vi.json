@@ -3797,6 +3797,7 @@
     "report_form_management-design_delete_success": "Xóa trường Công thức khỏi Biểu mẫu thành công",
     "report_form_management-title-code-required": "Vui lòng nhập Mã Biểu mẫu!",
     "report_form_management-title-name-required": "Vui lòng nhập Tên Biểu mẫu!",
+    "report_form_management-title-description-invalid": "Độ dài tối đa là 250 ký tự",
     "report_form_management-title-math_formula-incorrect": "Công thức chưa chính xác. Vui lòng kiểm tra lại!",
     "report_form_management-title-math_formula-preview": "Tính giá trị công thức",
 

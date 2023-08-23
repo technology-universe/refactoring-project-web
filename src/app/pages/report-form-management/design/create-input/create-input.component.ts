@@ -91,7 +91,7 @@ export class CreateInputComponent implements OnInit {
       code: new FormControl('', [Validators.required]),
       name: new FormControl('', [Validators.required]),
       mathFormula: new FormControl('', []),
-      description: new FormControl('', []),
+      description: new FormControl('', [Validators.maxLength(250)]),
       reportFormCode: new FormControl(null, []),
     });
   }
