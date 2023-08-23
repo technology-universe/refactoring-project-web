@@ -49,6 +49,8 @@ export class EditDigitizedRecordsComponent implements OnInit {
   file: FilesUploadModelV2;
   fileUrl: string;
   dataId: string;
+  fileTemp: File;
+  fileUploadName: string;  // name file chosed
 
   searchKey: string = '';
 
@@ -81,6 +83,9 @@ export class EditDigitizedRecordsComponent implements OnInit {
   //#region Lifecycle Hook
 
   ngOnInit() {
+    // file
+    this.fileTemp = null;
+    this.fileUploadName = '';
     this._loadListObjField();
   }
 
@@ -99,8 +104,7 @@ export class EditDigitizedRecordsComponent implements OnInit {
       check = false;
     }
     if (requirementData.isValid && check == true) {
-      let data = this.getFormData();
-      this._update(this.dataId, data);
+      this.handleUpdate();
     } else {
       if(check == false){
         requirementData.invalidFields.push('Tên file đính kèm');
@@ -122,12 +126,11 @@ export class EditDigitizedRecordsComponent implements OnInit {
     this._returnData = $event;
   }
 
-  handleUploadFile(e) {
-    const file = e;
+  handleUploadFile($event) {
+    const file = $event;
     if (!file) return;
-
-    this.file = file;
-    this.fileUrl = file.downloadFileURI;
+    this.fileTemp = file;
+    this.fileUploadName = this.fileTemp.name;
   }
 
   //#endregion
@@ -166,6 +169,7 @@ export class EditDigitizedRecordsComponent implements OnInit {
           this.showingData = result.data;
           this.fileAttach = this.showingData.fileName;
           this.fileUrl = this.showingData.fileURL;
+          this.fileUploadName = this.fileUrl;
           this.filterNotInputFields();
         } else {
           if (!this._authService.checkInvalidResponse(result))
@@ -178,13 +182,35 @@ export class EditDigitizedRecordsComponent implements OnInit {
     );
   }
 
+  private handleUpdate(){
+    if(this.fileTemp){
+      this._serviceDigitizedRecordsService.uploadFile(this.fileTemp).subscribe(rs => {
+        let result = rs as ApiReturnModel;
+        if (result.code == 0) {
+          this.file = result.data[0];
+          this.fileUrl = this.file.downloadFileURI;
+          let data = this.getFormData();
+          this._update(this.dataId,data);
+        } else {
+          if (!this._authService.checkInvalidResponse(result)) this._toastService.error(result.message);
+        }
+      }, error => {
+        this._toastService.error(error.message);
+      })
+    }else{
+      let data = this.getFormData();
+      this._update(this.dataId,data);
+    }
+    
+  }
+
   private _update(id, data) {
     this._serviceDigitizedRecordsService.updateDataDetail(id, data).subscribe(
       (rs) => {
         const result = rs as ApiReturnModel;
         if (result.code === 0) {
           this._toastService.success(
-            this._translateService.instant('global_create_success')
+            this._translateService.instant('global_update_success')
           );
           this.back();
         } else {

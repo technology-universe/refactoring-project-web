@@ -54,7 +54,7 @@
                 <div class="col-7 p-1">
                   <input
                     type="text"
-                    class="mb-2"
+                    class="mb-1"
                     id="fileAttach"
                     [(ngModel)]="fileAttach"
                     placeholder="{{
@@ -73,9 +73,9 @@
                 <div class="col-6 p-1">
                   <input
                     type="text"
-                    class="mb-2"
+                    class="mb-1"
                     [readOnly]="true"
-                    [(ngModel)]="fileUrl"
+                    [(ngModel)]="fileUploadName"
                     placeholder="{{
                       'global_records-choosing-file' | translate
                     }}"
@@ -84,7 +84,7 @@
                 <div class="col-1 p-1">
                   <button
                     (click)="handleOpenModal()"
-                    class="btn btn-icon text-info"
+                    class="btn btn-icon text-light btn-info mb-1"
                     title="{{ 'digitized-records_upload_file' | translate }}"
                   >
                     <em class="mdi mdi-upload"></em>

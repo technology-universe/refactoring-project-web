@@ -15,8 +15,8 @@ import { ServiceDigitizedRecordsService } from '../../share/service/service-digi
 export class ModalChangeUrlComponent implements OnInit {
 
   @ViewChild('modalLicense') modalLicense: any;
-  @Output() submit= new EventEmitter<string>()
-  @Output() onUploadFile = new EventEmitter<object>()
+  // @Output() submit= new EventEmitter<string>()
+  @Output() onUploadFile = new EventEmitter<File>()
   @Input() size: string;
   code = 'PBOldDocFile';
   fileUpload: any;
@@ -96,20 +96,22 @@ export class ModalChangeUrlComponent implements OnInit {
 
 
   upload() {
-    this.service.uploadFile(this.fileUpload).subscribe(rs => {
-      let result = rs as ApiReturnModel;
-      if (result.code == 0) {
-        this.file = result.data[0];
-        this.submit.emit(this.file.downloadFileURI);
-        this.onUploadFile.emit(this.file);
-        this.modalReference.close();
+    // this.service.uploadFile(this.fileUpload).subscribe(rs => {
+    //   let result = rs as ApiReturnModel;
+    //   if (result.code == 0) {
+    //     this.file = result.data[0];
+    //     this.submit.emit(this.file.downloadFileURI);
+    //     this.onUploadFile.emit(this.file);
+    //     this.modalReference.close();
 
-      } else {
-        if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
-      }
-    }, error => {
-      this.toast.error(error.message);
-    })
+    //   } else {
+    //     if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
+    //   }
+    // }, error => {
+    //   this.toast.error(error.message);
+    // })
+    this.onUploadFile.emit(this.fileUpload);
+    this.modalReference.close();
   }
 
 

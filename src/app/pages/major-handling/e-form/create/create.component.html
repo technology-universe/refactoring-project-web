@@ -46,10 +46,10 @@
                                 </div>
                                 <div class="col-7 p-1 row">
                                     <div class="col-11 p-1">
-                                        <input type="text" [disabled]="true" class="form-control form-control-lg" [(ngModel)]="fileUrl"> 
+                                        <input type="text" [disabled]="true" class="form-control form-control-lg" [(ngModel)]="fileUploadName"> 
                                     </div>    
                                     <div class="col-1">
-                                        <button class="btn btn-icon text-info" title="{{'upload-file-title' | translate}}" (click)="openUploadFileModal()"><em class="mdi mdi-upload"></em></button>
+                                        <button class="btn btn-icon text-light btn-info" title="{{'upload-file-title' | translate}}" (click)="openUploadFileModal()"><em class="mdi mdi-upload"></em></button>
                                     </div>
                                 </div>
                             </div>
@@ -65,4 +65,4 @@
         </div>
     </div>
 </div>
-<app-file-upload [fileTypeCode]="'E-Form'" (onClick)="onUploadFile($event)"></app-file-upload>
+<app-file-upload [fileTypeCode]="fileTypeCode" (onClick)="onUploadFile($event)"></app-file-upload>
