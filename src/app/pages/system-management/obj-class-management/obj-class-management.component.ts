@@ -426,8 +426,11 @@ export class ObjClassManagementComponent implements OnInit {
       (rs) => {
         const result = rs as ApiReturnModel;
         if (result.code == 0) {
-          if (this.selectedGroupObjClass?.id)
-            this._getListPagingObjClassV2(this.selectedGroupObjClass.id);
+          if (this.selectedGroupObjClass?.id === 'other') {
+            this._getListObjClassV2ByOtherGroup();
+          } else {
+            this._getListPagingObjClassV2(this.selectedGroupObjClass?.id);
+          }
           this._toastrService.success(result.message);
         } else {
           if (!this._authService.checkInvalidResponse(result))
@@ -445,8 +448,11 @@ export class ObjClassManagementComponent implements OnInit {
       (rs) => {
         const result = rs as ApiReturnModel;
         if (result.code == 0) {
-          if (this.selectedGroupObjClass?.id)
-            this._getListPagingObjClassV2(this.selectedGroupObjClass.id);
+          if (this.selectedGroupObjClass?.id === 'other') {
+            this._getListObjClassV2ByOtherGroup();
+          } else {
+            this._getListPagingObjClassV2(this.selectedGroupObjClass?.id);
+          }
           this._toastrService.success(result.message);
         } else {
           if (!this._authService.checkInvalidResponse(result))

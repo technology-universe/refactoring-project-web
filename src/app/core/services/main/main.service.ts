@@ -357,11 +357,21 @@ export class MainService {
     return this.http.get(url);
   }
 
-  public getListObjClassV2(parentObjClassCode = '',sortBy = 'name', sortOrder = 'asc', searchKey='') {
-    const url = this.systemApiUrl.concat(LayerConstant.OBJ_CLASS_V2_GET_LIST)
+  public getListObjClassV2ByParentCode(parentObjClassCode = '',sortBy = 'name', sortOrder = 'asc', searchKey='') {
+    const url = this.systemApiUrl.concat(LayerConstant.OBJ_CLASS_V2_GET_LIST_BY_PARENT_CODE)
     .replace('{sortBy}', sortBy)
     .replace('{sortOrder}', sortOrder)
     .replace('{parentObjClassCode}', parentObjClassCode)
+    .replace('{searchKey}', searchKey);
+    return this.http.get(url);
+  }
+
+  public getListObjClassV2(objClassGroupId = '', funcModuleCodes = '', sortBy = 'name', sortOrder = 'asc', searchKey = '') {
+    const url = this.systemApiUrl.concat(LayerConstant.OBJ_CLASS_V2_GET_LIST)
+    .replace('{sortBy}', sortBy)
+    .replace('{sortOrder}', sortOrder)
+    .replace('{objClassGroupId}', objClassGroupId)
+    .replace('{funcModuleCodes}', funcModuleCodes)
     .replace('{searchKey}', searchKey);
     return this.http.get(url);
   }

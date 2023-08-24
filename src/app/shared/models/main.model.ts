@@ -167,6 +167,7 @@ export class GroupObjClassModel {
 export class ObjClassV2Model {
     id: string;
     code: string;
+    subCode: string;
     codeOnDb: string;
     name: string;
     nameEn: string;

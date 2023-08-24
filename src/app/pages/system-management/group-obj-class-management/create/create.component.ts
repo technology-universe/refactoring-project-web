@@ -373,7 +373,7 @@ export class CreateComponent implements OnInit {
     const pageSize = this.objClassPagination.pageSize.toString();
     const searchKey = this.objClassPagination.searchKey;
     this._mainService
-      .getListObjClassV2(groupId, sortBy, sortOrder, searchKey)
+      .getListObjClassV2ByParentCode(groupId, sortBy, sortOrder, searchKey)
       .subscribe(
         (rs) => {
           const result = rs as ApiReturnModel;
