@@ -30,7 +30,10 @@ export class LoaderComponent implements OnInit {
   ) {}
 
   ngOnInit(): void {
-    this._loadImage();
+    // this._loadImage();
+    this._compressImage(this.INFORMATION.INFO_LOGO, 128, 128).then(compressed => {
+      this.base64String = compressed as string;
+    });
     this._isLoading.subscribe((response) => {
       if (response) {
         this._spinnerService.show();
@@ -64,5 +67,22 @@ export class LoaderComponent implements OnInit {
           this.base64String = this.defaultBase64String;
         };
       });
+  }
+
+  private _compressImage(src, newX, newY) {
+    return new Promise((res, rej) => {
+      const img = new Image();
+      img.src = src;
+      img.onload = () => {
+        const elem = document.createElement('canvas');
+        elem.width = newX;
+        elem.height = newY;
+        const ctx = elem.getContext('2d');
+        ctx.drawImage(img, 0, 0, newX, newY);
+        const data = ctx.canvas.toDataURL();
+        res(data);
+      }
+      img.onerror = error => rej(error);
+    })
   }
 }
