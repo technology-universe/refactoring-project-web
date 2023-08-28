@@ -35,6 +35,7 @@ export const environment = {
     PORT: 8083,
   },
   VERSION: 'v1.0.26-dev',
+  BROWSER_INFO: 'Vui lòng sử dụng trình duyệt Google Chrome hoặc Microsoft Edge để có trải nghiệm tốt nhất',
   PROJCS: {
     NAME: 'BINHDUONG_VN2000',
     CENTRAL_MERIDIAN: 105.75,

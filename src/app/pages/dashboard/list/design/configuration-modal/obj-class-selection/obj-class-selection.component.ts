@@ -1,4 +1,12 @@
-import { Component, OnInit, Output, EventEmitter, Input } from '@angular/core';
+import {
+  Component,
+  OnInit,
+  Output,
+  EventEmitter,
+  Input,
+  ViewChild,
+  ElementRef,
+} from '@angular/core';
 import { ApiReturnModel } from '@shared/models/global.model';
 import { BasicService } from '@core/services/basic/basic.service';
 import { ActivatedRoute } from '@angular/router';
@@ -17,7 +25,15 @@ import { ObjClassModel } from '@app/shared/models/user-permission.model';
 export class ObjClassSelectionComponent implements OnInit {
   //#region Input, Output
 
-  @Input() selectedObjClass: ObjClassModel;
+  @ViewChild('objClass', { static: false }) _tableHTML: ElementRef<HTMLElement>;
+
+  @Input() set selectedObjClass(value: ObjClassModel) {
+    this._selectedObjClass = value;
+  }
+  get selectedObjClass(): ObjClassModel {
+    return this._selectedObjClass;
+  }
+
   @Input() set listObjClass(value: ObjClassModel[]) {
     this._listObjClass = value;
   }
@@ -48,6 +64,7 @@ export class ObjClassSelectionComponent implements OnInit {
   //#region Variable
 
   private _listObjClass: ObjClassModel[];
+  private _selectedObjClass: ObjClassModel;
 
   scrollbarConfig: PerfectScrollbarConfigInterface = { suppressScrollX: false };
 
@@ -67,7 +84,24 @@ export class ObjClassSelectionComponent implements OnInit {
 
   //#region Lifecycle Hook
 
-  ngOnInit(): void {}
+  ngOnInit(): void {
+    const data = {
+      objClass: this.selectedObjClass,
+    } as ObjClassEvent;
+    this.onSelectedObjClass.emit(data);
+
+    const index = this.listObjClass?.findIndex(
+      (objClass) => objClass.id === this.selectedObjClass?.id
+    );
+
+    this.page = index > -1 ? Math.floor(index / this.pageSize + 1) : 1;
+  }
+
+  ngAfterViewInit(): void {
+    const element =
+      this._tableHTML?.nativeElement?.querySelector('.active-row');
+    element?.scrollIntoView();
+  }
 
   //#endregion
 

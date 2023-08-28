@@ -49,6 +49,8 @@ export class CreateDigitizedRecordComponent implements OnInit {
   fileAttach: string;
   file: FilesUploadModelV2;
   fileUrl: string;
+  fileTemp: File;
+  fileUploadName: string = "";  // name file chosed
 
   // format lớp + doanh nghiệp được chọn
   objClassCode: string = '';
@@ -88,6 +90,9 @@ export class CreateDigitizedRecordComponent implements OnInit {
   //#region Lifecycle Hook
 
   ngOnInit() {
+    // file
+    this.fileTemp = null;
+    this.fileUploadName = '';
     this._loadListObjField();
   }
 
@@ -131,8 +136,7 @@ export class CreateDigitizedRecordComponent implements OnInit {
       check = false;
     }
     if (requirementData.isValid && check == true) {
-      let data = this.getFormData();
-      this._create(data);
+      this.handleCreate();
     } else {
       if(check == false){
         requirementData.invalidFields.push('Tên file đính kèm');
@@ -154,12 +158,11 @@ export class CreateDigitizedRecordComponent implements OnInit {
     this._returnData = $event;
   }
 
-  handleUploadFile(e) {
-    const file = e;
+  handleUploadFile($event) {
+    const file = $event;
     if (!file) return;
-
-    this.file = file;
-    this.fileUrl = file.downloadFileURI;
+    this.fileTemp = file;
+    this.fileUploadName = this.fileTemp.name;
   }
 
   //#endregion
@@ -188,6 +191,28 @@ export class CreateDigitizedRecordComponent implements OnInit {
         this._toastService.error(error.message);
       }
     );
+  }
+
+  private handleCreate(){
+    if(this.fileTemp){
+      this._serviceDigitizedRecordsService.uploadFile(this.fileTemp).subscribe(rs => {
+        let result = rs as ApiReturnModel;
+        if (result.code == 0) {
+          this.file = result.data[0];
+          this.fileUrl = this.file.downloadFileURI;
+          let data = this.getFormData();
+          this._create(data);
+        } else {
+          if (!this._authService.checkInvalidResponse(result)) this._toastService.error(result.message);
+        }
+      }, error => {
+        this._toastService.error(error.message);
+      })
+    }else{
+      let data = this.getFormData();
+      this._create(data);
+    }
+    
   }
 
   private _create(data) {

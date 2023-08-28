@@ -19,6 +19,8 @@ import { ObjTypeModel } from '@app/shared/models/main.model';
 import { TranslateService } from '@ngx-translate/core';
 import { ToastrService } from 'ngx-toastr';
 import { ViewFileComponent } from '../view-file/view-file.component';
+import { FilesUploadModelV2 } from '@app/reused/shared/models/reused.model';
+import { FileUploadService } from '@app/pages/zoning-management-ol/shared/services/file-upload.service';
 
 @Component({
     selector: 'app-create',
@@ -42,8 +44,12 @@ export class CreateComponent implements OnInit {
     titleLegalDocType = 'category-legal-document-legal-doc-type-select'
     titleDocumentScope = 'category-legal-document-scope-select'
 
-    fileUpload: any;
-    downloadFileURI: string
+    //file
+    file: FilesUploadModelV2;
+    fileUrl: string = "";
+    fileTemp: File;
+    fileUploadName: string = "";  // name file chosed
+    fileTypeCode: string = "LegalDoc";
     // selected option 
     listAdmstrProced: AdmstrProcedModel[] = []
     selectedAdmstrProced: AdmstrProcedModel[];
@@ -67,8 +73,12 @@ export class CreateComponent implements OnInit {
 
     DOC_FORM_TYPE = 'DocFormType'
 
-    constructor(public authService: AuthService, public service: LegalDocService, public toast: ToastrService
-        , private routerService: Router
+    constructor(
+        private fileUploadService: FileUploadService,
+        public authService: AuthService, 
+        public service: LegalDocService, 
+        public toast: ToastrService, 
+        private routerService: Router
         , public activatedRoute: ActivatedRoute
         , public translate: TranslateService
         , private legalDocTypeSvc: LegalDocumentTypeService
@@ -110,6 +120,10 @@ export class CreateComponent implements OnInit {
             effect: new FormControl('1', [Validators.required]),
             note: new FormControl(''),
         });
+         // file
+        this.fileTemp = null;
+        this.fileUploadName = '';
+
         this.selectedAdmstrProced = [];
         this.selectedAdmstrProcedSector = []
         if (!this.isCreatePage && this._id) {
@@ -212,6 +226,8 @@ export class CreateComponent implements OnInit {
                     "note": this._detail.note ? this._detail.note : "",
                     "docFormType": this._detail.docFormType ? this._detail.docFormType.code : '',
                 });
+                this.fileUrl = this._detail.attachedFile ? this._detail.attachedFile : "";
+                this.fileUploadName = this.fileUrl;
                 // TTHC
                 let admstrProcedDetail = this._detail.admstrProceds
                 this._selectboxAdmstrProced.currentValue = admstrProcedDetail.length > 0 ? admstrProcedDetail : null
@@ -237,6 +253,30 @@ export class CreateComponent implements OnInit {
     }
 
     submit() {
+        this.handleSubmit();
+    }
+
+    handleSubmit(){
+        if(this.fileTemp){
+            this.fileUploadService.uploadFile(this.fileTemp, this.fileTypeCode).subscribe(rs => {
+              let result = rs as ApiReturnModel;
+              if (result.code == 0) {
+                this.file = result.data[0];
+                this.fileUrl = this.file.downloadFileURI;
+                this.actionFormGroupControl.attachedFile.setValue(this.fileUrl);
+                this.action();
+              } else {
+                if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
+              }
+            }, error => {
+              this.toast.error(error.message);
+            })
+          }else{
+            this.action();
+          }
+    }
+
+    action(){
         const form = this.actionFormGroup.value;
         let data = form as LegalDocModel;
         let agency = this.listPromugateAgencys.find(s => s.code == this.selectedPromulgateAgency)
@@ -335,7 +375,6 @@ export class CreateComponent implements OnInit {
             })
         }
     }
-
     getLegalDocTypes() {
         this.legalDocTypeSvc.getAllLegalDocumentTypes("name", "asc", "").subscribe(rs => {
             let result = rs as ApiReturnModel;
@@ -475,9 +514,11 @@ export class CreateComponent implements OnInit {
     }
 
     submitUploadFile($event) {
-        if ($event) {
-            this.actionFormGroupControl.attachedFile.setValue($event);
-        }
+        const file = $event;
+        if (!file) return;
+        this.fileTemp = file;
+        this.fileUploadName = this.fileTemp.name;
+        this.actionFormGroupControl.attachedFile.setValue(this.fileUploadName);
         this.uploadFileModal.close();
     }
 
@@ -501,16 +542,16 @@ export class CreateComponent implements OnInit {
             return this.toast.error(this.translate.instant('file-view-invalid'));
         }
         else {
-            this.downloadFileURI = value
+            this.fileUrl = value
             // this.viewFileModal.open(this._detail.code)
-            let extensionArr = this.downloadFileURI.split(".");
+            let extensionArr = this.fileUrl.split(".");
             let extension = extensionArr[extensionArr.length - 1];
             let fileType = 'application/pdf';
-            let blob = await fetch(this.downloadFileURI).then(r => r.blob());
+            let blob = await fetch(this.fileUrl).then(r => r.blob());
             let url = '';
             if (extension.toLowerCase() === 'doc' || extension.toLocaleLowerCase() === 'docx') {
                 fileType = 'application/octet-stream';
-                url = 'https://docs.google.com/viewerng/viewer?url=' + this.downloadFileURI;
+                url = 'https://docs.google.com/viewerng/viewer?url=' + this.fileUrl;
             } else {
                 fileType = 'application/pdf';
                 const file = new Blob([blob], { type: fileType });

@@ -13,8 +13,12 @@
   </button>
   <app-layout
     [isConfiguration]="false"
-    [dashboardId]="selectedDashboard?.id"
+    [dashboardCode]="selectedDashboard?.code"
   ></app-layout>
 </div>
 
-<filter-modal (onSubmit)="handleSubmitFilter($event)"></filter-modal>
+<filter-modal
+  [listPermissionGroup]="listPermissionGroup"
+  [selectedPermissionGroup]="selectedPermissionGroup"
+  (onSubmit)="handleSubmitFilter($event)"
+></filter-modal>

@@ -35,6 +35,7 @@ import ImageWrapper from 'ol/Image';
 import TileSource from 'ol/source/Tile';
 import WMTS, { optionsFromCapabilities } from 'ol/source/WMTS';
 import WMTSCapabilities from 'ol/format/WMTSCapabilities';
+import { BasicService } from '@app/core/services/basic/basic.service';
 
 @Injectable({
   providedIn: "root",
@@ -82,7 +83,7 @@ export class MapOLService {
 
   //#region Constructor
 
-  constructor(private http: HttpClient) {
+  constructor(private http: HttpClient, private basicService: BasicService) {
     proj4.defs(this.PROJCS_NAME, this.WKT);
     register(proj4);
   }
@@ -93,7 +94,7 @@ export class MapOLService {
 
   public initDefaultMap(mapElementRef: ElementRef, mapView: View, options?: any): Map {
     this._mapTileSource = this._mapTileSource ? this._mapTileSource : new OSM({
-      cacheSize: 256,
+      cacheSize: 320,
     });
 
     const map = new Map({
@@ -246,7 +247,7 @@ export class MapOLService {
         layer: this.DISTRICT_LAYER,
         matrixSet: this.CUSTOM_GRID,
       });
-      options.cacheSize = 256;
+      options.cacheSize = 320;
       options.urls = options.urls.map(url => {
         const newUrl = url.replace(this.HOST_NAME_API, this.MAPPROXY_URL).replace(this.HOST_NAME_ORIGIN + '/wmts', this.MAPPROXY_URL + '/wmts');
         return newUrl;
@@ -324,6 +325,21 @@ export class MapOLService {
     layer?.setVisible(isVisible);
   }
 
+  public getListShowLayerCode(layer: Layer) {
+    if (!layer) return;
+
+    const source = layer.getSource();
+    const tileSource = source as TileWMS;
+    if (!tileSource) return;
+
+    const params = tileSource.getParams();
+    const paramLayers = params['LAYERS'];
+    if (!(paramLayers?.length >= 0)) return;
+
+    const paramLayersArray = paramLayers.split(',').filter(element => element) as string[];
+    return paramLayersArray;
+  }
+
   public toggleTileLayer(layer: Layer, isVisible: boolean, layerCode: string, listLayerCode: string[]) {
     if (!layer) return;
 
@@ -376,7 +392,7 @@ export class MapOLService {
       transition: 0,
       serverType: 'geoserver',
       projection: this.PROJCS_NAME,
-      cacheSize: 256,
+      cacheSize: 320,
       tileLoadFunction: this.tileLoadFunction.bind(this),
     });
 
@@ -394,7 +410,7 @@ export class MapOLService {
       transition: 0,
       serverType: 'geoserver',
       projection: this.PROJCS_NAME,
-      cacheSize: 256,
+      cacheSize: 320,
       tileLoadFunction: this.tileLoadFunction.bind(this),
     });
 
@@ -406,7 +422,7 @@ export class MapOLService {
       layer: code,
       matrixSet: this.CUSTOM_GRID,
     });
-    options.cacheSize = 256;
+    options.cacheSize = 320;
     const source = new WMTS(options);
     return source;
   }
@@ -870,8 +886,13 @@ public unionPolygon(polygons: Polygon[] | MultiPolygon[]): Polygon | MultiPolygo
     if (layers === '') {
       imageTile.getImage()['src'] = this.BLANK_IMAGE_BASE64;
       return;
-    } else {
-      imageTile.getImage()['src'] = src;
+    } else {      
+      const browserType = this.basicService.detectBrowser();
+      if (!browserType.startsWith('Chrome') && !browserType.startsWith('Edg')) {        
+        imageTile.getImage()['src'] = src + '&seq=' + new Date().getTime();
+      } else {
+        imageTile.getImage()['src'] = src;
+      }
     }
   }
 

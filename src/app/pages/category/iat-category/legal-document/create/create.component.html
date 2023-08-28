@@ -234,5 +234,5 @@
         </div>
     </div>
 </div>
-<app-file-upload (onClick)="submitUploadFile($event)" [fileTypeCode]="'LegalDoc'"></app-file-upload>
-<app-view-file [srcUrl]="downloadFileURI"></app-view-file>
+<app-file-upload (onClick)="submitUploadFile($event)" [fileTypeCode]="fileTypeCode"></app-file-upload>
+<app-view-file [srcUrl]="fileUrl"></app-view-file>

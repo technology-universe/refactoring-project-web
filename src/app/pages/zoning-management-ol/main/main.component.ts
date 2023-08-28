@@ -54,7 +54,7 @@ import { ActivatedRoute } from '@angular/router';
 import { BasicService } from '@app/core/services/basic/basic.service';
 import { GlobalVariables } from '@app/core/constant/global-variables';
 import { debounceTime, delay, distinctUntilChanged } from 'rxjs/operators';
-import { Subject, Subscription } from 'rxjs';
+import { Subject, Subscription, fromEvent } from 'rxjs';
 
 @Component({
   selector: 'app-main',
@@ -201,6 +201,11 @@ export class MainComponent implements AfterViewInit {
 
   //#region Variable (General)
 
+  private $valueEmittedSubjectEvent: Subscription;
+  private $mouseUpEvent: Subscription;
+  private $mouseDownEvent: Subscription;
+  private _mouseCaptureStart;
+  private _mouseCaptureEnd;
   valueEmitter = new Subject<any>();
   valueEmitted$ = this.valueEmitter.asObservable();
 
@@ -304,6 +309,7 @@ export class MainComponent implements AfterViewInit {
 
   ngOnDestroy() {
     this.$toggleFooterSubjectEvent.unsubscribe();
+    this.$valueEmittedSubjectEvent.unsubscribe();
   }
 
   //#endregion
@@ -393,7 +399,7 @@ export class MainComponent implements AfterViewInit {
     //   // this.mapServiceOL.configureTilesOriginParam(source, extent);
     // });    
 
-    this.valueEmitted$.pipe(
+    this.$valueEmittedSubjectEvent = this.valueEmitted$.pipe(
       debounceTime(200),
       distinctUntilChanged((prev, curr) =>
         prev.oldValue[0] === curr.oldValue[0] &&
@@ -932,8 +938,30 @@ export class MainComponent implements AfterViewInit {
     } else {
       self.isCropScreen = true;
       const sidebar = document.getElementById('sidebar');
-      sidebar.style.position = 'relative';
-      sidebar.style.zIndex = '10002';
+      if (sidebar) {
+        sidebar.style.position = 'relative';
+        sidebar.style.zIndex = '10002';
+      }
+      const captureScreen = document.querySelector('.wrapper-crop-screen .overlay') as HTMLElement;
+      if (captureScreen) {
+        captureScreen.style.cursor = 'crosshair';
+      }
+      
+      this.$mouseDownEvent = fromEvent(document.body, 'mousedown').subscribe(e => {
+        const event = e as MouseEvent;
+        this._mouseCaptureStart = {
+          x: event.pageX,
+          y: event.pageY,
+        };
+      });
+      
+      this.$mouseUpEvent = fromEvent(document.body, 'mouseup').subscribe(e => {
+        const event = e as MouseEvent;
+        this._mouseCaptureEnd = {
+          x: event.pageX,
+          y: event.pageY,
+        };
+      });
     }
   }
 
@@ -951,14 +979,26 @@ export class MainComponent implements AfterViewInit {
     const windowWidth = window.innerWidth;
     const sidebarWidth = windowWidth > sidebarBound.left ? sidebarBound.width : 0;
 
+    const startPositionX = this._mouseCaptureStart.x < this._mouseCaptureEnd.x ? this._mouseCaptureStart.x : this._mouseCaptureEnd.x;
+    const startPositionY = this._mouseCaptureStart.y < this._mouseCaptureEnd.y ? this._mouseCaptureStart.y : this._mouseCaptureEnd.y;
+    const endPositionX = this._mouseCaptureStart.x > this._mouseCaptureEnd.x ? this._mouseCaptureStart.x : this._mouseCaptureEnd.x;
+    const endPositionY = this._mouseCaptureStart.y > this._mouseCaptureEnd.y ? this._mouseCaptureStart.y : this._mouseCaptureEnd.y;
+
+    this.$mouseUpEvent.unsubscribe();
+    this.$mouseDownEvent.unsubscribe();
+
     var i = new Image();
     i.onload = function(){
       html2canvas(screenshot, { 
         scale: 1.2,
-        height: i.height,
-        width: i.width,
-        x: mouseStart.x - sidebarWidth,
-        y: mouseStart.y,
+        height: endPositionY - startPositionY,
+        width: endPositionX - startPositionX,
+        x: startPositionX - sidebarWidth,
+        y: startPositionY,
+        // height: i.height,
+        // width: i.width,
+        // x: mouseStart.x - sidebarWidth,
+        // y: mouseStart.y,
       }).then(function(canvas) {
         canvas.toBlob(function(blob) {
           const link = document.createElement("a");

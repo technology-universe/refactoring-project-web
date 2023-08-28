@@ -75,7 +75,7 @@ export class CreateComponent implements OnInit {
     this.actionFormGroup = new FormGroup({
       id: new FormControl(),
       code: new FormControl({ value: '', disabled: true }, [
-        Validators.required,
+        Validators.required, Validator.CodeValidator
       ]),
       name: new FormControl('', [Validators.required, Validator.TextValidator]),
       objClass: new FormControl('', [Validator.TextValidator]),

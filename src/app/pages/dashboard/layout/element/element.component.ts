@@ -2,7 +2,6 @@ import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
 import { ComponentModelType } from '@app/shared/enums/component-type.enum';
 import {
   ComponentModel,
-  ComponentModelStyle,
 } from '@app/shared/models/component.model';
 
 @Component({

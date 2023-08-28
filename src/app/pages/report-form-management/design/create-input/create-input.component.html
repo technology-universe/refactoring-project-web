@@ -93,6 +93,14 @@
               'report_form_management-replace_description' | translate
             }}"
           />
+          <div
+            *ngIf="
+              description.invalid && (description.dirty || description.touched)
+            "
+            class="error-status"
+          >
+            {{ 'report_form_management-title-description-invalid' | translate }}
+          </div>
         </div>
       </div>
       <formula-design-form

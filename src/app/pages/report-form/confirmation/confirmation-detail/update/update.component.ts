@@ -43,7 +43,7 @@ export class UpdateComponent implements OnInit {
   _returnData: object = {};
 
   isCollapsed:boolean = true;
-  refuseReason:string = '';
+  // refuseReason:string = '';
   //
   censorshipStatusSub:string = 'CensorshipStatus';
   censorshipStatusCodeSub:string = 'CensorshipStatusCode';
@@ -171,9 +171,9 @@ export class UpdateComponent implements OnInit {
       }
       if(data[this.censorshipStatusSub]){
         data[this.censorshipStatusCodeSub] = data[this.censorshipStatusSub].code;
-        if(data[this.censorshipStatusSub].code == '2' && this.refuseReason){
-          data['RefuseReason'] = this.refuseReason;
-        }
+        // if(data[this.censorshipStatusSub].code == '2' && this.refuseReason){
+        //   data['RefuseReason'] = this.refuseReason;
+        // }
       }
       this.update(this.updateDataId, data);
     } else {

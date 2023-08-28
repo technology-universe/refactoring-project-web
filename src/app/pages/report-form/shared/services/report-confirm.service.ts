@@ -33,6 +33,7 @@ export class ReportConfirmService {
         .replace('{extraCode}',code)
         .replace('/{extraSubCode}',subCode == null || !subCode ? '' : "/" + subCode)
         .replace('{sortBy}', 'createdAt')
+        .replace('{sort}', 'asc')
         .replace('{page}', page.toString())
         .replace('{searchKey}', searchKey)
         .replace('{censorshipStatusCode}', censorshipStatusCode.toString())

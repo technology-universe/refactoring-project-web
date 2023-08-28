@@ -12,19 +12,19 @@
     </div>
     <div class="container-fluid pr-0 pl-0 h-100 w-100 position-absolute">
       <app-card
-        *ngIf="data?.style?.type === CARD_ELEMENT"
+        *ngIf="data?.type?.code === CARD_ELEMENT"
         [data]="data"
       ></app-card>
       <app-chart
         *ngIf="
-          data?.style?.type === LINE_CHART_ELEMENT ||
-          data?.style?.type === BAR_CHART_ELEMENT ||
-          data?.style?.type === PIE_CHART_ELEMENT
+          data?.type?.code === LINE_CHART_ELEMENT ||
+          data?.type?.code === BAR_CHART_ELEMENT ||
+          data?.type?.code === PIE_CHART_ELEMENT
         "
         [data]="data"
       ></app-chart>
       <app-grid
-        *ngIf="data?.style?.type === GRID_ELEMENT"
+        *ngIf="data?.type?.code === GRID_ELEMENT"
         [data]="data"
       ></app-grid>
     </div>

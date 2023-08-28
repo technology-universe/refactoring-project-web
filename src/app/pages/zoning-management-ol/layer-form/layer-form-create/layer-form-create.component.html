@@ -56,7 +56,7 @@
                                                 title="{{'upload-file-title' | translate}}"
                                                 (click)="openUploadFileModal()">
                                                 <em class="mdi mdi-upload"></em></button>
-                                            <button *ngIf="!isCreatePage" class="btn btn-warning ml-2"
+                                            <button *ngIf="!isCreatePage && isDownload" class="btn btn-warning ml-2"
                                                 title="{{'file-download-title' | translate}}" (click)="downloadFile()">
                                                 <em class="mdi mdi-download"></em></button>
                                         </div>
@@ -225,4 +225,4 @@
         </div>
     </div>
 </div>
-<app-file-upload (onClick)="submitUploadFile($event)" [fileTypeCode]="'ZoningManagement'"></app-file-upload>
+<app-file-upload (onClick)="submitUploadFile($event)" [fileTypeCode]="fileTypeCode"></app-file-upload>

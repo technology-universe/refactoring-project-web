@@ -118,9 +118,21 @@
                     formControlName="description"
                     class="form-control w-100"
                   />
+                  <div
+                    *ngIf="
+                      description.invalid &&
+                      (description.dirty || description.touched)
+                    "
+                    class="error-status"
+                  >
+                    {{
+                      'report_form_management-title-description-invalid'
+                        | translate
+                    }}
+                  </div>
                 </div>
               </div>
-              <div class="row popup-row align-items-center">
+              <!-- <div class="row popup-row align-items-center">
                 <div class="col-md-3 col-12 p-1">
                   <span class="popup-content-title font-weight-bold">{{
                     'report_form_management-title-due_date' | translate
@@ -134,7 +146,7 @@
                     class="form-control pt-0 pb-0 w-100"
                   />
                 </div>
-              </div>
+              </div> -->
               <div class="row popup-row align-items-center">
                 <div class="col-md-3 col-12 p-1">
                   <span class="popup-content-title font-weight-bold">{{
@@ -153,7 +165,7 @@
                   </div>
                   <div class="col-1">
                     <button
-                      class="btn btn-icon text-info"
+                      class="btn btn-icon text-light btn-info"
                       title="{{ 'upload-file-title' | translate }}"
                       (click)="handleOpenUploadFileModal()"
                     >
@@ -195,6 +207,6 @@
   </div>
 </div>
 <app-file-upload
-  [fileTypeCode]="'ESRReportForm'"
+  [fileTypeCode]="fileTypeCode"
   (onClick)="handleUploadFile($event)"
 ></app-file-upload>

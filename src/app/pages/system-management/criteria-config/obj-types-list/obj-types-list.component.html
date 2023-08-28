@@ -42,7 +42,7 @@
     <div class="card-footer" *ngIf="listObjTypes.length">
         <ngb-pagination 
             [(page)]="page" [pageSize]="pageSize" [collectionSize]="listObjTypes.length" 
-            [boundaryLinks]="false" [maxSize]="3" [rotate]="true" [ellipses]="false"
+            [boundaryLinks]="true" [maxSize]="3" [rotate]="true" [ellipses]="false"
             aria-label="Default pagination" class="pagination-rounded d-flex justify-content-end"></ngb-pagination>
     </div>
 </div>

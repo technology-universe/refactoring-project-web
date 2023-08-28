@@ -1,31 +1,23 @@
 <div class="card">
   <div class="card-body">
     <div class="detail-page">
-      <div class="row pt-0 pb-0">
-        <div class="col-md-5 col-sm-12 pt-0">
-          <div class="title pb-2">
-            <span style="float: left">{{
-              'field_config-field_title' | translate
-            }}</span>
-            <span class="badge---badge-success" style="float: right"
-              ><strong class="font-8"
-                >{{ 'global_amount' | translate }} :
-                {{ listObjField.length }}</strong
-              ></span
-            >
-          </div>
-        </div>
-        <div class="col-md-7 col-sm-12 pt-0" style="clear: both">
-          <div class="group-right-items row">
-            <div class="mr-2">
-              <searchbox
-                [id]="'ObjFields_ConfigSearchId'"
-                [value]="searchKey"
-                (onSearch)="handleSearch($event)"
-              ></searchbox>
-            </div>
-          </div>
-        </div>
+      <div class="title pb-2">
+        <span style="float: left">{{
+          'criteria_config-objclass_title' | translate
+        }}</span>
+        <span class="badge---badge-success" style="float: right"
+          ><strong class="font-8"
+            >{{ 'global_amount' | translate }} :
+            {{ listObjField.length }}</strong
+          ></span
+        >
+      </div>
+      <div class="mb-2" style="clear: both">
+        <searchbox
+          [id]="'ObjFields_ObjClassSearchId'"
+          [value]="searchKey"
+          (onSearch)="handleSearch($event)"
+        ></searchbox>
       </div>
       <div class="table-responsive">
         <perfect-scrollbar
@@ -33,7 +25,7 @@
           style="height: calc(100vh - 30.8em)"
           *ngIf="listObjField.length > 0"
         >
-          <table class="table table-borderless table-hover">
+          <table #objField class="table table-borderless table-hover">
             <thead class="table-light">
               <tr class="my-auto header-table-fix">
                 <th class="text-center index-col" style="width: 80px">
@@ -127,7 +119,7 @@
       [(page)]="page"
       [pageSize]="pageSize"
       [collectionSize]="listObjField.length"
-      [boundaryLinks]="false"
+      [boundaryLinks]="true"
       aria-label="Default pagination"
       class="pagination-rounded d-flex justify-content-end"
       [maxSize]="3"

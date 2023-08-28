@@ -7,10 +7,16 @@ import {
   ViewChild,
 } from '@angular/core';
 import { ActivatedRoute } from '@angular/router';
+import { AuthService } from '@app/core/services/auth/auth.service';
+import { DashboardService } from '@app/core/services/dashboard/dashboard.service';
 import { PubSubService } from '@app/core/services/pub-sub/pub-sub.service';
 import { ConfirmModalComponent } from '@app/reused/confirm-modal/confirm-modal.component';
 import { ComponentModelType } from '@app/shared/enums/component-type.enum';
 import { ComponentModel } from '@app/shared/models/component.model';
+import { ApiReturnModel } from '@app/shared/models/global.model';
+import { TranslateService } from '@ngx-translate/core';
+import { ToastrService } from 'ngx-toastr';
+import { Subscription } from 'rxjs';
 
 @Component({
   selector: 'app-layout',
@@ -25,10 +31,15 @@ export class LayoutComponent implements OnInit {
   @Input() isConfiguration: boolean;
   @Input() set dashboardId(value: string) {
     this._dashboardId = value;
-    this._loadData();
   }
   get dashboardId(): string {
-    return this._dashboardId;
+    return this._dashboardId ?? '';
+  }
+  @Input() set dashboardCode(value: string) {
+    this._dashboardCode = value;
+  }
+  get dashboardCode(): string {
+    return this._dashboardCode ?? '';
   }
 
   @Output() onEdit = new EventEmitter<object>();
@@ -42,6 +53,8 @@ export class LayoutComponent implements OnInit {
   //#region Variable
 
   private _dashboardId: string = '';
+  private _dashboardCode: string = '';
+  private _onReloadRemoteListComponentSubjectEvent$: Subscription;
 
   numLgLevel = 3;
   numMdLevel = 4;
@@ -58,10 +71,20 @@ export class LayoutComponent implements OnInit {
 
   //#region Constructor
 
-  constructor(private _pubSubService: PubSubService) {
-    this._pubSubService.onReloadListComponentSubjectEvent.subscribe((data) => {
-      this.data = data;
-    });
+  constructor(
+    private _pubSubService: PubSubService,
+    private _authService: AuthService,
+    private _toastrService: ToastrService,
+    private _translateService: TranslateService,
+    private _dashboardService: DashboardService
+  ) {
+    this._onReloadRemoteListComponentSubjectEvent$ =
+      this._pubSubService.onReloadRemoteListComponentSubjectEvent.subscribe(
+        (dashboard) => {
+          this.dashboardCode = dashboard?.code ?? this.dashboardCode;
+          this._getListComponent();
+        }
+      );
   }
 
   //#endregion
@@ -69,7 +92,11 @@ export class LayoutComponent implements OnInit {
   //#region Lifecycle Hook
 
   ngOnInit(): void {
-    this._loadData();
+    this._getListComponent();
+  }
+
+  ngOnDestroy(): void {
+    this._onReloadRemoteListComponentSubjectEvent$.unsubscribe();
   }
 
   //#endregion
@@ -82,9 +109,9 @@ export class LayoutComponent implements OnInit {
   }
 
   handleDelete($event) {
-    const component = $event;
-    this.title = 'extended-management-delete-title';
-    this.subTitle = 'extended-management-delete-confirm';
+    const component = $event as ComponentModel;
+    this.title = 'Xác nhận xóa đối tượng';
+    this.subTitle = 'Tiến hành xóa đối tượng [' + component.name + ']';
     this.modalType = 'delete';
     this.deleteModal.open(component);
   }
@@ -92,29 +119,48 @@ export class LayoutComponent implements OnInit {
   handleSubmitDelete($event) {
     this.deleteModal.close();
     const component = $event;
-    this._pubSubService.onDeleteComponent(component);
-    // this.extMgntService.deleteData(this.layerCode, this.layerSubCode, event).subscribe(rs => {
-    //   let result = rs as ApiReturnModel;
-    //   if (result.code == 0) {
-    //     this.toast.success(this.translate.instant('mail-delete_success'));
-    //     this.getListData(this.layerCode, this.layerSubCode, this.searchKey, "");
-    //   } else {
-    //     if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
-    //   }
-    // }, error => {
-    //   this.toast.error(error.message);
-    // })
+    this._dashboardService.deleteComponent(component.id).subscribe(
+      (rs) => {
+        const result = rs as ApiReturnModel;
+        if (result.code == 0) {
+          this._toastrService.success(
+            this._translateService.instant('global_delete_success')
+          );
+          this._getListComponent();
+        } else {
+          if (!this._authService.checkInvalidResponse(result))
+            this._toastrService.error(result.message);
+        }
+      },
+      (error) => {
+        this._toastrService.error(error.message);
+      }
+    );
   }
 
   //#endregion
 
   //#region Data
 
-  private _loadData() {
-    const listComponent = this._pubSubService.getListComponentByDashboardId(
-      this.dashboardId
-    );
-    this.data = this._pubSubService.sortListComponent(listComponent);
+  private _getListComponent() {
+    this.data = [];
+    if (!this.dashboardCode) return;
+    this._dashboardService
+      .getListComponent('', this.dashboardCode, 'seq', 'asc')
+      .subscribe(
+        (rs) => {
+          const result = rs as ApiReturnModel;
+          if (result.code == 0) {
+            this.data = result.data;
+          } else {
+            if (!this._authService.checkInvalidResponse(result))
+              this._toastrService.error(result.message);
+          }
+        },
+        (error) => {
+          this._toastrService.error(error.message);
+        }
+      );
   }
 
   //#endregion

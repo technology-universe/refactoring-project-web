@@ -1507,6 +1507,7 @@
     "validate-host_invalid": "Host không hợp lệ (Gợi ý: Định dạng của Host xxx.xxx)",
     "validate-code_require": "Vui lòng nhập vào Mã",
     "validate-code_on_db_require": "Vui lòng nhập vào Mã lưu trữ",
+    "validate-code_on_db_invalid": "Mã lưu trữ không hợp lệ (Gợi ý: Mã chứa tối thiểu 2 ký tự, tối đa 30 ký tự, chỉ chứa ký tự không dấu, số và dấu '_')",
     "validate-code_invalid": "Mã không hợp lệ (Gợi ý: Mã chứa tối thiểu 2 ký tự, tối đa 30 ký tự, chỉ chứa chữ in hoa, số và dấu '_')",
     "validate-code_invalid_alphanumeric": "Mã không hợp lệ (Gợi ý: Mã chỉ chứa ký tự không dấu và số)",
     "validate-code_invalid_codeplus": "Mã không hợp lệ (Gợi ý: Mã chỉ chứa ký tự không dấu, số và dấu '_')",
@@ -3796,6 +3797,7 @@
     "report_form_management-design_delete_success": "Xóa trường Công thức khỏi Biểu mẫu thành công",
     "report_form_management-title-code-required": "Vui lòng nhập Mã Biểu mẫu!",
     "report_form_management-title-name-required": "Vui lòng nhập Tên Biểu mẫu!",
+    "report_form_management-title-description-invalid": "Độ dài tối đa là 250 ký tự",
     "report_form_management-title-math_formula-incorrect": "Công thức chưa chính xác. Vui lòng kiểm tra lại!",
     "report_form_management-title-math_formula-preview": "Tính giá trị công thức",
 

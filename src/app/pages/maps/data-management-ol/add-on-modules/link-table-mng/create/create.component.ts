@@ -47,7 +47,7 @@ export class CreateComponent implements OnInit {
   censorshipStatusSub:string = 'CensorshipStatus';
   censorshipStatusCodeSub:string = 'CensorshipStatusCode';
   isCensor:boolean = false;
-  refuseReason:string = '';
+  // refuseReason:string = '';
   
   actionType: string = "create";
   isCreateModal: boolean = true;
@@ -174,7 +174,7 @@ export class CreateComponent implements OnInit {
             if(this.showingData[Basic.lowercaseFirstLetter(field.code)].code == '2'){
               this.isCollapsed = false;
             }
-            this.refuseReason = this.showingData['refuseReason'] ? this.showingData['refuseReason'] : '';
+            // this.refuseReason = this.showingData['refuseReason'] ? this.showingData['refuseReason'] : '';
           } 
           if (field.code.toLowerCase() === "shape") {
             this.isShowMap = true;
@@ -257,9 +257,9 @@ export class CreateComponent implements OnInit {
         }
         if(data[this.censorshipStatusSub]){
           data[this.censorshipStatusCodeSub] = data[this.censorshipStatusSub].code;
-          if(data[this.censorshipStatusSub].code == '2' && this.refuseReason){
-            data['RefuseReason'] = this.refuseReason;
-          }
+          // if(data[this.censorshipStatusSub].code == '2' && this.refuseReason){
+          //   data['RefuseReason'] = this.refuseReason;
+          // }
         }
         this.update(this.updateDataId, data);
       }

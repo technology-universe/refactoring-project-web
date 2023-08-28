@@ -25,18 +25,25 @@
     >
       <ng-template let-item="item" let-index="index">
         <ng-container *ngIf="isTagGroup(item); else tagNormal">
-          <span style="font-size: 1.5rem !important"
+          <span [title]="item.display" style="font-size: 1.5rem !important">
+            <em
+              class="mdi mdi-delete-forever-outline clear-tag"
+              *ngIf="index === tagModels.length - 1"
+              (click)="chips.removeItem(item, index)"
+            ></em
             ><strong>{{ item.display }}</strong></span
           >
         </ng-container>
         <ng-template #tagNormal>
-          <span class="font-8">{{ item.display }}</span>
+          <span [title]="item.display" class="font-8">
+            <em
+              class="mdi mdi-delete-forever-outline clear-tag"
+              *ngIf="index === tagModels.length - 1"
+              (click)="chips.removeItem(item, index)"
+            ></em
+            >{{ item.display }}</span
+          >
         </ng-template>
-        <em
-          class="mdi mdi-delete-forever-outline clear-tag"
-          *ngIf="index === tagModels.length - 1"
-          (click)="chips.removeItem(item, index)"
-        ></em>
       </ng-template>
     </tag-input>
   </div>

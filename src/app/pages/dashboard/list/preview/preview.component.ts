@@ -18,7 +18,7 @@ export class PreviewComponent implements OnInit {
 
   //#region Variable
 
-  dashboardId: string = '';
+  dashboardCode: string = '';
 
   //#endregion
 
@@ -26,11 +26,10 @@ export class PreviewComponent implements OnInit {
 
   constructor(
     private _activatedRoute: ActivatedRoute,
-    private _basicService: BasicService,
     private _routerService: Router
   ) {
     this._activatedRoute.params.subscribe((params) => {
-      this.dashboardId = params.id;
+      this.dashboardCode = params.dashboardCode;
     });
   }
 
@@ -57,7 +56,6 @@ export class PreviewComponent implements OnInit {
   //#region Method
 
   private _back() {
-    // this._basicService.backToPreviousPage('dashboard/list');
     this._routerService.navigate(['dashboard/list'], { queryParams: {} });
   }
 

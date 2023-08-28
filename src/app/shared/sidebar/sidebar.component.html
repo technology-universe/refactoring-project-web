@@ -122,6 +122,7 @@
       [hidden]="isCollapsedSidebar"
       class="scrollbar-config"
       [config]="scrollbarConfigSidebar"
+      style="height: calc(100vh - 165px) !important;"
     >
       <!-- <ng-container *ngIf="!isEnt"> -->
       <ng-container>
@@ -286,14 +287,14 @@
       </ng-container>
       <div class="row introduced-title">
         <div class="col-12 pt-0 pb-0 text-right">
-          <p>{{ appVersion }}</p>
+          <p>{{ applicationInfo() }}</p>
         </div>
       </div>
     </div>
   </ul>
   <div [hidden]="isCollapsedSidebar" class="row introduced-title">
     <div class="col-12 pt-0 pb-0 text-right">
-      <p>{{ appVersion }}</p>
+      <p>{{ applicationInfo() }}</p>
     </div>
   </div>
 </nav>

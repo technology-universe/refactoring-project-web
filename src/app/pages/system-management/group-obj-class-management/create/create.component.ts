@@ -99,9 +99,11 @@ export class CreateComponent implements OnInit {
   //#region Hook
 
   ngOnInit(): void {
+    this._checkUrl();
+    
     this.actionFormGroup = new FormGroup({
       id: new FormControl(),
-      code: new FormControl({ value: '', disabled: true }, [
+      code: new FormControl({ value: '', disabled: !this.isCreatePage }, [
         Validators.required,
         Validator.Anphanumeric,
       ]),
@@ -114,7 +116,6 @@ export class CreateComponent implements OnInit {
       ]),
     });
 
-    this._checkUrl();
     if (!this.isCreatePage && this.groupObjClassId)
       this._getByIdGroupObjClassV2(this.groupObjClassId);
 
@@ -133,7 +134,6 @@ export class CreateComponent implements OnInit {
 
   handleSubmit() {
     const data = {
-      id: this.id?.value,
       code: this.code?.value,
       name: Basic.trimAndRemoveDoubleSpace(this.name?.value),
       nameEn: Basic.trimAndRemoveDoubleSpace(this.nameEn?.value),
@@ -143,6 +143,7 @@ export class CreateComponent implements OnInit {
     if (this.isCreatePage) {
       this._createGroupObjClassV2(data);
     } else {
+      data.id = this.id?.value;
       this._updateGroupObjClassV2(data);
     }
   }
@@ -251,7 +252,9 @@ export class CreateComponent implements OnInit {
         const listResult = listResponse as ApiReturnModel[];
         const result = listResult.find((response) => response.code != 0);
         if (!result) {
-          const successResult = listResult?.find((response) => response.code == 0);
+          const successResult = listResult?.find(
+            (response) => response.code == 0
+          );
           this._toastrService.success(successResult?.message);
           this._backToMain();
         } else {
@@ -370,7 +373,7 @@ export class CreateComponent implements OnInit {
     const pageSize = this.objClassPagination.pageSize.toString();
     const searchKey = this.objClassPagination.searchKey;
     this._mainService
-      .getListObjClassV2(groupId, sortBy, sortOrder, searchKey)
+      .getListObjClassV2ByParentCode(groupId, sortBy, sortOrder, searchKey)
       .subscribe(
         (rs) => {
           const result = rs as ApiReturnModel;

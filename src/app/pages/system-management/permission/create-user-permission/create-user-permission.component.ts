@@ -112,6 +112,7 @@ export class CreateUserPermissionComponent implements OnInit {
       if (result.code == 0) {
         this.permUsers = [];
         for (let item of result.data){
+          if (!item.user) continue;
           this.permUsers.push(item.user)
         }
         this.showingUsers = Basic.diffArray(this.allUsers, this.permUsers);

@@ -65,7 +65,7 @@
                         <div *ngIf="allResults > 0" style="height: 3rem;">
                             <ngb-pagination 
                                 [(page)]="page" (pageChange)="handleChangePage($event)"
-                                [pageSize]="pageSize" [collectionSize]="allResults" [boundaryLinks]="false" [maxSize]="3" [rotate]="true" [ellipses]="false"
+                                [pageSize]="pageSize" [collectionSize]="allResults" [boundaryLinks]="true" [maxSize]="3" [rotate]="true" [ellipses]="false"
                                 aria-label="Default pagination" class="pt-2 pagination-rounded d-flex justify-content-end">
                             </ngb-pagination> 
                         </div>
@@ -146,7 +146,7 @@
                         </perfect-scrollbar>
                         <div *ngIf="showingResults.length > 0" style="height: 3rem;">
                             <ngb-pagination 
-                                [pageSize]="pageSize" [collectionSize]="showingResults.length" [ellipses]="false" [boundaryLinks]="false" [maxSize]="3" [rotate]="true"
+                                [pageSize]="pageSize" [collectionSize]="showingResults.length" [ellipses]="false" [boundaryLinks]="true" [maxSize]="3" [rotate]="true"
                                 aria-label="" class="pt-2 pagination-rounded d-flex justify-content-end"
                                 [(page)]="page">
                             </ngb-pagination>

@@ -1,8 +1,8 @@
 <!-- <div class="card h-100 py-2">
   <div class="card-body">
     <div class="chart-container">
-      <div class="header text-{{ data.style.color }}">
-        <i class="{{ data?.style?.icon }}"></i>
+      <div class="header text-{{ data.color }}">
+        <i class="{{ data??.icon }}"></i>
         <span class="chart-title">{{ data.style.title | uppercase }}</span>
       </div>
       <canvas #myChart style="width: 100%; height: calc(100% - 4rem)"></canvas>
@@ -12,14 +12,14 @@
 
 <div
   class="card h-100 py-2 text-gray-{{
-    data.style.color === 'light' ? '800' : '100'
-  }} border-{{ data?.style?.color }} bg-{{ data?.style?.color }} mb-3"
+    data?.color?.value === 'light' ? '800' : '100'
+  }} border-{{ data?.color?.value }} bg-{{ data?.color?.value }} mb-3"
 >
   <div class="card-header">
     <span class="font-weight-bold text-uppercase text-lg">{{
-      data.style.title | uppercase
+      data.title | uppercase
     }}</span>
-    <i class="{{ data?.style?.icon }} fa-2x text-gray-300"></i>
+    <i class="{{ data?.icon }} fa-2x text-gray-300"></i>
   </div>
   <div class="card-body bg-light position-relative">
     <div class="chart-container">

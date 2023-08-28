@@ -38,7 +38,7 @@ export class ChartComponent implements OnInit {
   ngAfterViewInit(): void {
     const ctx = this.chartHTMLCanvasElement.nativeElement.getContext('2d');
 
-    if (this.data.style.type === ComponentModelType.LineChart) {
+    if (this.data.type.code === ComponentModelType.LineChart) {
       const chart = new Chart(ctx, {
         // The type of chart we want to create
         type: 'line',
@@ -69,7 +69,7 @@ export class ChartComponent implements OnInit {
       });
     }
 
-    if (this.data.style.type === ComponentModelType.BarChart) {
+    if (this.data.type.code === ComponentModelType.BarChart) {
       const myChart = new Chart(ctx, {
         type: 'bar',
         data: {
@@ -112,7 +112,7 @@ export class ChartComponent implements OnInit {
       });
     }
 
-    if (this.data.style.type === ComponentModelType.PieChart) {
+    if (this.data.type.code === ComponentModelType.PieChart) {
       const data = {
         datasets: [
           {

@@ -1,14 +1,19 @@
 import { Component, OnInit } from '@angular/core';
 import { FormGroup, FormControl, Validators } from '@angular/forms';
 import { Router, ActivatedRoute } from '@angular/router';
+import { AutoFormProcess } from '@app/core/lib/auto-form-process';
 import { AuthService } from '@app/core/services/auth/auth.service';
 import { BasicService } from '@app/core/services/basic/basic.service';
+import { DashboardService } from '@app/core/services/dashboard/dashboard.service';
+import { LayerListService } from '@app/core/services/layerlist/layerlist.service';
 import { PubSubService } from '@app/core/services/pub-sub/pub-sub.service';
 import { ReportFormService } from '@app/pages/report-form/shared/services/report-form.service';
 import { MailService } from '@app/pages/system-management/shared/services/mail.service';
 import { PermissionService } from '@app/pages/system-management/shared/services/permission.service';
+import { PopupConfig } from '@app/reused/shared/config/popup.config';
 import { DashboardModel } from '@app/shared/models/component.model';
 import { ApiReturnModel } from '@app/shared/models/global.model';
+import { ObjectFieldModel } from '@app/shared/models/main.model';
 import { GroupPermissionModel } from '@app/shared/models/user-permission.model';
 import { TranslateService } from '@ngx-translate/core';
 import { ToastrService } from 'ngx-toastr';
@@ -29,22 +34,14 @@ export class CreateComponent implements OnInit {
 
   //#region Variable
 
-  formGroup: FormGroup;
-  get id() {
-    return this.formGroup.get('id');
-  }
-  get code() {
-    return this.formGroup.get('code');
-  }
-  get name() {
-    return this.formGroup.get('name');
-  }
-  get role() {
-    return this.formGroup.get('role');
-  }
+  private _notShowingEditorFields: string[] =
+    PopupConfig.notShowingEditorFields;
 
   dataId: string;
+  data: DashboardModel;
+  listObjField: ObjectFieldModel[] = [];
   listPermissionGroup: GroupPermissionModel[] = [];
+  _returnData: object = {};
 
   //#endregion
 
@@ -60,7 +57,10 @@ export class CreateComponent implements OnInit {
     private _basicService: BasicService,
     private _permissionService: PermissionService,
     private _pubSubService: PubSubService,
-    private _reportFormService: ReportFormService
+    private _reportFormService: ReportFormService,
+    private _layerListService: LayerListService,
+    private _dashboardService: DashboardService,
+    private _toastrService: ToastrService
   ) {
     this._activatedRoute.params.subscribe((params) => {
       this.dataId = params.id;
@@ -72,97 +72,58 @@ export class CreateComponent implements OnInit {
   //#region Lifecycle Hook
 
   ngOnInit(): void {
-    this._getListPermissionGroup();
-    this.formGroup = new FormGroup({
-      id: new FormControl(this.dataId),
-      code: new FormControl('', [Validators.required]),
-      name: new FormControl('', [Validators.required]),
-      role: new FormControl('', [Validators.required]),
-    });
-
-    if (this.dataId) this._loadData();
+    this._loadListObjField();
   }
 
   //#endregion
 
   //#region Event
 
+  handleFormChange($event) {
+    this._returnData = $event;
+  }
+
   handleBack($event) {
     this._back();
   }
 
   handleSubmit($event) {
-    const form = this.formGroup.value;
-    if (!this.dataId) {
-      const data = form as DashboardModel;
-      data.id = this._reportFormService.generateGUID();
-      this._create(data);
+    const requirementData = this.checkDataRequirement();
+    if (requirementData.isValid) {
+      const data = this.getFormData() as DashboardModel;
+      if (!this.dataId) {
+        this._create(data);
+      } else {
+        this._update(this.dataId, data);
+      }
     } else {
-      const data = form as DashboardModel;
-      this._update(this.dataId, data);
+      const fields = requirementData.invalidFields.join(', ');
+      this._toastService.error(
+        this._translateService
+          .instant('popup-editor-error_required')
+          .replace('{fields}', fields)
+      );
     }
-
-    // if (this.isCreatePage) {
-    //   let data = {
-    //     address: form.address,
-    //     password: AES.encode(form.password),
-    //     host: form.protocol + '.' + form.host,
-    //     port: form.port,
-    //   } as CreateMailModel;
-    //   this._create(data);
-    // } else {
-    //   let data = {
-    //     address: form.address,
-    //     host: form.protocol + '.' + form.host,
-    //     port: form.port,
-    //   } as UpdateMailModel;
-    //   this._update(this.mailId, data);
-    // }
-  }
-
-  handleSelectPermissionGroup($event) {
-    const data = $event.data;
-    if (!data) return;
-
-    this.role.setValue(data);
   }
 
   //#endregion
 
   //#region Data
 
-  private _loadData() {
-    const data = this._pubSubService.getDashboardById(this.dataId);
-    this.formGroup.setValue(data);
-
-    // this._mailService.getMailDetail(this.mailId).subscribe(
-    //   (rs) => {
-    //     let result = rs as ApiReturnModel;
-    //     if (result.code == 0) {
-    //       this.mailDetail = result.data;
-    //       this.formGroup.setValue({
-    //         address: this.mailDetail.address,
-    //         host: this._mailService.renameHost(this.mailDetail.host),
-    //         port: this.mailDetail.port,
-    //         protocol: this._mailService.renameProtocol(this.mailDetail.host),
-    //       });
-    //     } else {
-    //       if (!this._authService.checkInvalidResponse(result))
-    //         this._toastService.error(result.message);
-    //     }
-    //   },
-    //   (error) => {
-    //     this._toastService.error(error.message);
-    //   }
-    // );
-  }
-
-  private _getListPermissionGroup() {
-    this._permissionService.GP_getList('').subscribe(
+  private _loadListObjField() {
+    this._layerListService.getLayerFields('Dashboard', '').subscribe(
       (rs) => {
-        let result = rs as ApiReturnModel;
+        const result = rs as ApiReturnModel;
         if (result.code == 0) {
-          this.listPermissionGroup = result.data;
+          this.listObjField = result.data;
+          this.listObjField = this.listObjField.filter(
+            (objField) =>
+              !this._notShowingEditorFields?.includes(
+                objField?.code?.toLowerCase()
+              )
+          );
+          if (this.dataId) this._getDashboardById();
+          else this.filterNotInputFields();
         } else {
           if (!this._authService.checkInvalidResponse(result))
             this._toastService.error(result.message);
@@ -174,50 +135,62 @@ export class CreateComponent implements OnInit {
     );
   }
 
-  private _create(data: DashboardModel) {
-    this._pubSubService.onInsertDashboard(data);
-    this._back();
+  private _getDashboardById() {
+    this._dashboardService.getDashboardById(this.dataId).subscribe(
+      (rs) => {
+        const result = rs as ApiReturnModel;
+        if (result.code == 0) {
+          this.data = result.data;
+          this.filterNotInputFields();
+        } else {
+          if (!this._authService.checkInvalidResponse(result))
+            this._toastrService.error(result.message);
+        }
+      },
+      (error) => {
+        this._toastrService.error(error.message);
+      }
+    );
+  }
 
-    // this._mailService.createMail(data).subscribe(
-    //   (rs) => {
-    //     let result = rs as ApiReturnModel;
-    //     if (result.code == 0) {
-    //       this._toastService.success(
-    //         this._translateService.instant('mail-create_success')
-    //       );
-    //       this._back();
-    //     } else {
-    //       if (!this._authService.checkInvalidResponse(result))
-    //         this._toastService.error(result.message);
-    //     }
-    //   },
-    //   (error) => {
-    //     this._toastService.error(error.message);
-    //   }
-    // );
+  private _create(data: DashboardModel) {
+    this._dashboardService.createDashboard(data).subscribe(
+      (rs) => {
+        const result = rs as ApiReturnModel;
+        if (result.code == 0) {
+          this._toastService.success(
+            this._translateService.instant('global_create_success')
+          );
+          this._back();
+        } else {
+          if (!this._authService.checkInvalidResponse(result))
+            this._toastService.error(result.message);
+        }
+      },
+      (error) => {
+        this._toastService.error(error.message);
+      }
+    );
   }
 
   private _update(id: string, data: DashboardModel) {
-    this._pubSubService.onUpdateDashboard(data);
-    this._back();
-
-    // this._mailService.updateMail(id, data).subscribe(
-    //   (rs) => {
-    //     let result = rs as ApiReturnModel;
-    //     if (result.code == 0) {
-    //       this._toastService.success(
-    //         this._translateService.instant('mail-update_success')
-    //       );
-    //       this._back();
-    //     } else {
-    //       if (!this._authService.checkInvalidResponse(result))
-    //         this._toastService.error(result.message);
-    //     }
-    //   },
-    //   (error) => {
-    //     this._toastService.error(error.message);
-    //   }
-    // );
+    this._dashboardService.updateDashboard(id, data).subscribe(
+      (rs) => {
+        const result = rs as ApiReturnModel;
+        if (result.code == 0) {
+          this._toastService.success(
+            this._translateService.instant('global_update_success')
+          );
+          this._back();
+        } else {
+          if (!this._authService.checkInvalidResponse(result))
+            this._toastService.error(result.message);
+        }
+      },
+      (error) => {
+        this._toastService.error(error.message);
+      }
+    );
   }
 
   //#endregion
@@ -225,8 +198,30 @@ export class CreateComponent implements OnInit {
   //#region Method
 
   private _back() {
-    // this._basicService.backToPreviousPage('dashboard/list');
     this._routerService.navigate(['dashboard/list'], { queryParams: {} });
+  }
+
+  filterNotInputFields() {
+    const isCreatePage = !this.dataId;
+    this._returnData = AutoFormProcess.FormatToShowing(
+      this.data,
+      isCreatePage,
+      this.listObjField,
+      this._notShowingEditorFields,
+      true
+    );
+  }
+
+  getFormData() {
+    const data = AutoFormProcess.ProcessingDataToObject(this._returnData);
+    data['PermissionGroup'] =
+      this._returnData?.['PermissionGroup']?.object ?? data['PermissionGroup'];
+    return data;
+  }
+
+  checkDataRequirement() {
+    const result = AutoFormProcess.checkDataRequirement(this._returnData);
+    return result;
   }
 
   //#endregion

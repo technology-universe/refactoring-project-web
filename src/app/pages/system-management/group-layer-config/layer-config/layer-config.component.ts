@@ -61,7 +61,7 @@ export class LayerConfigComponent implements OnInit {
 
   async search($event){
     this.page = 1;
-    this.searchKey = $event.search_string.toLowerCase(); 
+    this.searchKey = decodeURIComponent($event.search_string).toLowerCase(); 
     this.showLayerChild = await this.getShowLayerChild();
     this.hideLayerChild = await this.getHideLayerChild();
   }

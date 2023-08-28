@@ -62,6 +62,7 @@ export class LoginComponent implements OnInit {
 
   renderBtnAppDownload() {
     let { androidURL, iosURL } = this.authService.getAppDownloadURL();
+    if (!androidURL || !iosURL) return;
     let prefixURL = 'itms-services://' + '?action=download-manifest&url=';
     let appDownloadHTML = `
       <a class="download" data-role="button" data-icon="arrow-d" data-mini="true" href="${androidURL}">
