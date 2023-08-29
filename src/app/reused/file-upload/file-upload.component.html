@@ -7,7 +7,7 @@
       <strong class="mb-2">{{"file-upload-title" | translate}}</strong>
       <p class="sub-title mt-3"></p>
       <div class="custom-file">
-        <input type="file" class="form-control mb-2 custom-file-input" id="fileInput" (change)="onFileSelected($event)" accept="{{type}}">
+        <input type="file" class="form-control mb-2 custom-file-input" id="fileInput" (change)="onFileSelected($event)" accept="{{fileType?.fileExtensions}}">
         <label class="custom-file-label" for="fileInput">{{"file-upload-choose-file" | translate}}</label>
       </div>
       <div class="mx-auto pt-3">

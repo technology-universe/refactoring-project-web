@@ -166,6 +166,7 @@ export class BusinessListComponent implements OnInit {
           return {
             id: item.id,
             downloadFileURI: item.fileURL,
+            fileURL: item.fileURL,
             fileName: item.fileName,
             type: item.fileType,
             fileSize: item.fileSize,

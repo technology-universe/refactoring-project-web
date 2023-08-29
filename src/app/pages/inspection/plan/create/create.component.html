@@ -79,21 +79,19 @@
                                 </div>
                                 <auto-form [data]="_returnData" [isCreatePage]="isCreatePage"
                                     (onFormChange)="onFormChange($event)"></auto-form>
-                                <!-- <div class="container-fluid">
                                     <div class="row popup-row align-items-center">
                                         <div class="col-5 p-1">
                                             <span
                                                 class="popup-content-title font-weight-bold">{{renderNameByCode('Files')}}:</span>
                                         </div>
                                         <div class="col-7 p-1">
-                                            <span class="ml-4">{{fileInfoUploaded.length}} {{'global_view_uploaded_file' |
+                                            <span class="ml-4">{{fileUploaded.length}} {{'global_view_uploaded_file' |
                                                 translate}}</span>
                                             <button (click)="openUploadFileModal()" class="btn btn-icon text-info"
                                                 title="{{'digitized-records_upload_file' | translate}}"><i
                                                     class="mdi mdi-upload"></i></button>
                                         </div>
                                     </div>
-                                </div> -->
                             </div>
                         </perfect-scrollbar>
                     </div>
@@ -106,13 +104,13 @@
                             <i class="mdi mdi-download"></i>
                             {{"create_document_tool-file_management-download_template"| translate}}
                         </button>
-                        <button class="btn btn-warning mb-2" (click)="handleClearSelectFile($event)">
+                        <button class="btn btn-warning mb-2" (click)="handleClearSelectFile(fileInput)">
                             <i class="mdi mdi-reload"></i>
                             {{"global_refresh"| translate}}
                         </button>
                     </div>
                     <div class=" mb-2 custom-file w-50">
-                        <input type="file" id="fileInput" class="form-control mb-2 custom-file-input"
+                        <input #fileInput type="file" id="fileInput" class="form-control mb-2 custom-file-input"
                             (change)="handleSelectFile($event)"
                             accept="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" />
                         <label class="custom-file-label" for="fileInput">{{
@@ -150,7 +148,7 @@
         </div>
     </div>
 </div>
-<file-upload-modal [fileType]="inspectionFileType" [type]="'office'" [fileData]="fileInfoUploaded"
-    (submit)="updateURL($event)"></file-upload-modal>
+<file-upload-modal [fileTypeCode]="inspectionFileType" [files]="fileUpload" [fileData]="fileUploaded"
+    (submit)="updateFile($event)"></file-upload-modal>
 
 <app-business-modal [size]="'lg'"></app-business-modal>

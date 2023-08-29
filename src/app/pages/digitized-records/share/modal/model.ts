@@ -30,7 +30,7 @@ export class DataOld {
     typeEnergy: string;
     auditingAuthority: string;
 }
-export class fileUpload {
+export class FileUpload {
     downloadFileURI: string;
     fileName: string
     fileSize: number

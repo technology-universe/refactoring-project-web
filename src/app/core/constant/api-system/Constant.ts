@@ -17,6 +17,7 @@ export const Constant = {
     //UPLOAD
     UPLOAD: 'file/upload',
     UPLOAD_NEW: 'File/uploadNew',
+    GET_TYPE_FILE: 'SysFileType?Code={code}',
     //ROLE
     ROLE_GET_LIST: "role",
     //DEPARTMENT

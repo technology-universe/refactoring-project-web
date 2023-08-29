@@ -11,7 +11,7 @@ import { TeamService } from '../../shared/services/team.service';
 import { ObjectFieldModel, BaseEntModel } from '@app/shared/models/main.model';
 import { InspectionPlanModel } from '../../shared/models/plan.model';
 import { ViewAttachFileModalComponent } from '@app/reused/view-attach-file-modal/view-attach-file-modal.component';
-import { FilesUploadModel } from '@app/reused/shared/models/reused.model';
+import { FilesUploadModel, FilesUploadModelV2 } from '@app/reused/shared/models/reused.model';
 
 @Component({
   selector: 'app-detail',
@@ -30,7 +30,7 @@ export class DetailComponent implements OnInit {
   targets: BaseEntModel[] = [];
   finishTargets: string[] = [];
   isShowLoading: boolean = false;
-  attachFiles: FilesUploadModel[] = [];
+  attachFiles: FilesUploadModelV2[] = [];
 
   constructor(private mainService: MainService, private authService: AuthService, private activatedRoute: ActivatedRoute, 
     public toast: ToastrService, public basicService: BasicService, public translate: TranslateService, private teamService: TeamService) { 

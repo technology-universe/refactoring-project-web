@@ -4,9 +4,9 @@ import { ApiReturnModel } from '@app/shared/models/global.model';
 import { ModalDismissReasons, NgbModal, NgbModalRef } from '@ng-bootstrap/ng-bootstrap';
 import { TranslateService } from '@ngx-translate/core';
 import { ToastrService } from 'ngx-toastr';
-import { FileType, fileUpload } from '../../share/modal/model';
+import { FileType, FileUpload } from '../../share/modal/model';
 import { ServiceDigitizedRecordsService } from '../../share/service/service-digitized-records.service';
-
+import { FilesUploadModelV2 } from '@app/reused/shared/models/reused.model';
 @Component({
   selector: 'modal-change-url',
   templateUrl: './modal-change-url.component.html',
@@ -23,7 +23,7 @@ export class ModalChangeUrlComponent implements OnInit {
   actionType: string;
   modalReference: NgbModalRef;
   closeResult: string;
-  file: fileUpload;
+  file: FileUpload;
   isDisabledSubmitImport: boolean = true;
   modalTitle:string;
   title:string;
