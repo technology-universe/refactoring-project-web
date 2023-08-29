@@ -9,7 +9,7 @@ import { MainService } from '@core/services/main/main.service';
 import { InspectionPlanModel } from '../../shared/models/plan.model';
 import { ObjectFieldModel, BaseEntModel } from '@app/shared/models/main.model';
 import { PlanService } from '../../shared/services/plan.service';
-import { FilesUploadModel } from '@app/reused/shared/models/reused.model';
+import { FilesUploadModel, FilesUploadModelV2 } from '@app/reused/shared/models/reused.model';
 import { ViewAttachFileModalComponent } from '@app/reused/view-attach-file-modal/view-attach-file-modal.component';
 
 @Component({
@@ -21,14 +21,15 @@ export class DetailComponent implements OnInit {
   @ViewChild(ViewAttachFileModalComponent) _viewAttachFileModal: ViewAttachFileModalComponent;
 
   code: string = "InspectionPlan";
+  inspectionFileType: string = "InspectionDoc"
   subCode: string = "";
   objFields: ObjectFieldModel[] = [];
   dataId: string = "";
   showingData: InspectionPlanModel = new InspectionPlanModel;
-  notShowingFields: string[] = ["Id", "Targets", "FinishTargets"];
+  notShowingFields: string[] = ["Id", "Targets", "FinishTargets","Files"];
   targets: BaseEntModel[] = [];
   finishTargets: string[] = [];
-  attachFiles: FilesUploadModel[] = [];
+  attachFiles: FilesUploadModelV2[] = [];
 
   constructor(private mainService: MainService, private authService: AuthService, private routerService: Router, private activatedRoute: ActivatedRoute, 
     public toast: ToastrService, public basicService: BasicService, public translate: TranslateService, private planService: PlanService) { 
@@ -42,7 +43,7 @@ export class DetailComponent implements OnInit {
     }
   
     loadAttachFile(inspectionPlanCode: string) {
-      this.planService.getDocByInspectionPlanCode(inspectionPlanCode, this.code).subscribe(rs => {
+      this.planService.getDocByInspectionPlanCode(inspectionPlanCode, this.inspectionFileType).subscribe(rs => {
         let result = rs as ApiReturnModel;
         if (result.code == 0) {
           this.attachFiles = result.data;
