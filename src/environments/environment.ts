@@ -21,6 +21,7 @@ export const environment = {
   ITD_API_URL: hostname + '/doit-api-itd/v1/',
   ITP_API_URL: hostname + '/doit-api-itp/v1/',
   PB_API_URL: hostname + '/doit-api-pb/v1/',
+  DYNAMIC_API_URL: hostname + '/doit-api-dynamic/v1/',
   SURVEY_API_URL: hostname + '/doit-api-fieldsurveytool/v1/',
   NOTIFICATION_API_URL: hostname + '/doit-api-notification/v1/',
   API_LGSP: 'https://api.binhduong.gov.vn:8687/',
@@ -41,10 +42,8 @@ export const environment = {
     CENTRAL_MERIDIAN: 105.75,
   },
   DOWNLOAD_APP: {
-    ANDROID_URL:
-      'https://demo-digitalization.vnptit.vn/appdownload/doit/DOIT_BDG.apk',
-    IOS_URL:
-      'https://demo-digitalization.vnptit.vn/appdownload/doit/DOIT_BDG.plist',
+    ANDROID_URL: '',
+    IOS_URL: '',
   },
   BACKUP_NAME: 'DOIT_BD',
   GEOSERVER_WORK_SPACE_NAME: 'DOIT_DEV',
