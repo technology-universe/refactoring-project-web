@@ -110,8 +110,8 @@ export class CreateComponent implements OnInit {
     this.selectedFormTypeId = this.listFormType[0].id;
   }
 
-  loadAttachFile(inspectionPlanCode) {
-    this.planService.getDocByInspectionPlanCode(inspectionPlanCode).subscribe(rs => {
+  loadAttachFile(inspectionPlanCode,fileType) {
+    this.planService.getDocByInspectionPlanCode(inspectionPlanCode,fileType).subscribe(rs => {
       let result = rs as ApiReturnModel;
       if (result.code == 0) {
         this.fileUploaded = result.data;
@@ -248,7 +248,7 @@ export class CreateComponent implements OnInit {
           targetList.push(target);
         }
         this.selectedTarget = targetList;
-        this.loadAttachFile(result.data.code);
+        this.loadAttachFile(result.data.code,this.inspectionFileType);
 
         this.filterNotInputFields();
       } else {

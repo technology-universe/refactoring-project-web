@@ -87,8 +87,10 @@ export class PlanService {
         return this.http.delete(url);
     }
 
-    getDocByInspectionPlanCode(inspectionPlanCode: string) {
-        const url = this.itdApiUrl.concat(InspectionConstant.CRUD_INSPECTION_PLAN_DOC_BY_CODE).replace("{inspectionPlanCode}", inspectionPlanCode);
+    getDocByInspectionPlanCode(inspectionPlanCode: string, fileType: string) {
+        const url = this.itdApiUrl.concat(InspectionConstant.CRUD_INSPECTION_PLAN_DOC_BY_CODE)
+        .replace("{inspectionPlanCode}", inspectionPlanCode)
+        .replace("{fileType}",fileType);
         return this.http.get(url);
     }
 

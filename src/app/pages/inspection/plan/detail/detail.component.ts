@@ -42,7 +42,7 @@ export class DetailComponent implements OnInit {
     }
   
     loadAttachFile(inspectionPlanCode: string) {
-      this.planService.getDocByInspectionPlanCode(inspectionPlanCode).subscribe(rs => {
+      this.planService.getDocByInspectionPlanCode(inspectionPlanCode, this.code).subscribe(rs => {
         let result = rs as ApiReturnModel;
         if (result.code == 0) {
           this.attachFiles = result.data;

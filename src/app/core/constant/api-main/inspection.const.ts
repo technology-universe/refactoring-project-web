@@ -19,7 +19,7 @@ export const InspectionConstant = {
     LIST_INSPECTION_PLAN_DOC: "InspectionPlanDoc",
     GET_INSPECTION_PLAN_DOC_BY_ID: "InspectionPlanDoc/{id}",
     CRUD_INSPECTION_PLAN_DOC: "InspectionPlanDoc/{id}",
-    CRUD_INSPECTION_PLAN_DOC_BY_CODE: "InspectionPlanDoc?inspectionPlanCode={inspectionPlanCode}",
+    CRUD_INSPECTION_PLAN_DOC_BY_CODE: "InspectionPlanDoc?inspectionPlanCode={inspectionPlanCode}&fileType={fileType}",
     LIST_INSPECTION_DOC: "InspectionDoc",
     CRUD_INSPECTION_DOC: "InspectionDoc?inspectionCode={inspectionCode}",
     LIST_INSPECTION_SCOPE: "ObjType/byObjClass/InspectionScope",
