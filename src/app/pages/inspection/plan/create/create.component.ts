@@ -410,8 +410,11 @@ export class CreateComponent implements OnInit {
   }
 
   handleClearSelectFile($event) {
+    const fileInputElement = $event as HTMLInputElement;
+    if (fileInputElement) fileInputElement.value = '';
+    
     this.fileUpload = undefined;
-    this.nextSibling.innerText = '';
+    this.nextSibling.innerText = this.translate.instant('create_document_tool-file_management-import_excel-choosing_file');
     this.headDataFileUpload = [];
     this.dataFileUpload = [];
   }

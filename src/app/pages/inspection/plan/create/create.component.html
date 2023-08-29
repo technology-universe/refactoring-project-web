@@ -106,13 +106,13 @@
                             <i class="mdi mdi-download"></i>
                             {{"create_document_tool-file_management-download_template"| translate}}
                         </button>
-                        <button class="btn btn-warning mb-2" (click)="handleClearSelectFile($event)">
+                        <button class="btn btn-warning mb-2" (click)="handleClearSelectFile(fileInput)">
                             <i class="mdi mdi-reload"></i>
                             {{"global_refresh"| translate}}
                         </button>
                     </div>
                     <div class=" mb-2 custom-file w-50">
-                        <input type="file" id="fileInput" class="form-control mb-2 custom-file-input"
+                        <input #fileInput type="file" id="fileInput" class="form-control mb-2 custom-file-input"
                             (change)="handleSelectFile($event)"
                             accept="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" />
                         <label class="custom-file-label" for="fileInput">{{
