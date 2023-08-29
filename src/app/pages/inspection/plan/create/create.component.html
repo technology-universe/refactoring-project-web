@@ -79,21 +79,26 @@
                                 </div>
                                 <auto-form [data]="_returnData" [isCreatePage]="isCreatePage"
                                     (onFormChange)="onFormChange($event)"></auto-form>
-                                <!-- <div class="container-fluid">
                                     <div class="row popup-row align-items-center">
                                         <div class="col-5 p-1">
                                             <span
                                                 class="popup-content-title font-weight-bold">{{renderNameByCode('Files')}}:</span>
                                         </div>
                                         <div class="col-7 p-1">
-                                            <span class="ml-4">{{fileInfoUploaded.length}} {{'global_view_uploaded_file' |
+                                            <span class="ml-4">{{fileUploaded.length}} {{'global_view_uploaded_file' |
                                                 translate}}</span>
                                             <button (click)="openUploadFileModal()" class="btn btn-icon text-info"
                                                 title="{{'digitized-records_upload_file' | translate}}"><i
                                                     class="mdi mdi-upload"></i></button>
                                         </div>
                                     </div>
-                                </div> -->
+                                    <div class="col-7 p-1">
+                                        <span class="ml-4">{{fileUploaded.length}} {{'global_view_uploaded_file' |
+                                            translate}}</span>
+                                        <button (click)="openUploadFileModal()" class="btn btn-icon text-info"
+                                            title="{{'digitized-records_upload_file' | translate}}"><i
+                                                class="mdi mdi-upload"></i></button>
+                                    </div>
                             </div>
                         </perfect-scrollbar>
                     </div>
@@ -150,7 +155,7 @@
         </div>
     </div>
 </div>
-<file-upload-modal [fileType]="inspectionFileType" [type]="'office'" [fileData]="fileInfoUploaded"
-    (submit)="updateURL($event)"></file-upload-modal>
+<file-upload-modal [fileTypeCode]="inspectionFileType" [files]="fileUpload" [fileData]="fileUploaded"
+    (submit)="updateFile($event)"></file-upload-modal>
 
 <app-business-modal [size]="'lg'"></app-business-modal>

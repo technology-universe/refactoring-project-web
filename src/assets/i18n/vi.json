@@ -2711,6 +2711,10 @@
 
     "file-upload-title": "Đính kèm tệp tin",
     "file-upload-choose-file": "Chọn tệp tải lên",
+    "file-upload-invalid_type": "Tệp tải lên không hợp lệ. Gợi ý: Định dạng tệp tải lên phải là {extension}",
+    "file-upload-invalid_type_by_name": "Tệp {name} không đúng định dạng. Gợi ý: Định dạng tệp tải lên phải là {extension}",
+    "file-upload-invalid_size": "Dung lượng tệp quá lớn. Gợi ý: Dung lượng tệp phải nhỏ hơn {uploadSize} KB",
+    "file-upload-invalid_size_by_name": "Dung lượng tệp {name} quá lớn. Gợi ý: Dung lượng tệp phải nhỏ hơn {uploadSize} KB",
     "file-upload_avatar-invalid-size": "Tệp tải lên không được quá 50MB",
     "file-upload-fail": "Có lỗi xảy ra trong quá trình tải lên tệp tin. Vui lòng thử lại hoặc tải lên tệp khác!",
     "file-download-title": "Tải xuống tệp đính kèm",

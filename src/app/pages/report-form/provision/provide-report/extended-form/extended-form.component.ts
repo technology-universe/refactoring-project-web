@@ -8,7 +8,7 @@ import { ReportFormFieldsModel } from '@app/pages/report-form/shared/models/repo
 import { ReportFormService } from '@app/pages/report-form/shared/services/report-form.service';
 import { ReportManagementService } from '@app/pages/report-form/shared/services/report-management.service';
 import { FileUploadModalComponent } from '@app/reused/file-upload-modal/file-upload-modal.component';
-import { FilesUploadModel } from '@app/reused/shared/models/reused.model';
+import { FilesUploadModel, FilesUploadModelV2 } from '@app/reused/shared/models/reused.model';
 import { ApiReturnModel } from '@app/shared/models/global.model';
 import { BaseEntModel } from '@app/shared/models/main.model';
 import { TranslateService } from '@ngx-translate/core';
@@ -37,8 +37,10 @@ export class ExtendedFormComponent implements OnInit, AfterViewChecked {
   scrollbarConfig: PerfectScrollbarConfigInterface = { suppressScrollX: false };
   baseEntData: BaseEntModel = new BaseEntModel;
   reportFileType: string = "ESRReportAttachFile";
-  fileInfoScan: FilesUploadModel[] = [];
-  fileInfoPDF: FilesUploadModel[] = [];
+  fileScanUpload: File[] = [];
+  fileScanUploaded: FilesUploadModelV2[] = [];
+  filePDFUpload: File[] = [];
+  filePDFUploaded: FilesUploadModelV2[] = [];
   isNewFileScan: boolean = false;
   isNewFilePDF: boolean = false;
 
@@ -122,6 +124,7 @@ export class ExtendedFormComponent implements OnInit, AfterViewChecked {
           return {
             id: item.id,
             downloadFileURI: item.fileURL,
+            fileURL: item.fileURL,
             fileName: item.fileName,
             type: item.fileType,
             fileSize: item.fileSize,
@@ -131,10 +134,10 @@ export class ExtendedFormComponent implements OnInit, AfterViewChecked {
         for (let item of result.data) {
           let fileInfo = getFileValue(item);
           if (item.type.code === REPORT_FILE_SCAN) {
-            this.fileInfoScan.push(fileInfo);
+            this.fileScanUploaded.push(fileInfo);
           }
           if (item.type.code === REPORT_FILE_PDF) {
-            this.fileInfoPDF.push(fileInfo);
+            this.filePDFUploaded.push(fileInfo);
           }
         }
       } else {
@@ -221,33 +224,27 @@ export class ExtendedFormComponent implements OnInit, AfterViewChecked {
   }
 
   submitUpdateScanURL($event) {
-    if ($event.length === 0) {
+    if ($event.fileUploaded.length === 0) {
       this.isNewFileScan = false;
-      this.deleteReportAttachFile(this.fileInfoScan, (result) => {
-        this.fileInfoScan = [];
+      this.deleteReportAttachFile(this.fileScanUploaded, (result) => {
       });
     } else {
       this.isNewFileScan = true;
-      this.fileInfoScan = [...$event];
     }
+    this.fileScanUpload = [...$event.fileUpload];
+    this.fileScanUploaded = [...$event.fileUploaded];
   }
 
   submitUpdatePdfURL($event) {
-    if ($event.length === 0) {
+    if ($event.fileUploaded.length === 0) {
       this.isNewFilePDF = false;
-      this.deleteReportAttachFile(this.fileInfoPDF, (result) => {
-        this.fileInfoPDF = [];
+      this.deleteReportAttachFile(this.filePDFUploaded, (result) => {
       });
     } else {
       this.isNewFilePDF = true;
-      this.fileInfoPDF = [...$event];
     }
-  }
-
-  deleteScanURL($event) {
-  }
-
-  deletePdfURL($event) {
+    this.filePDFUpload = [...$event.fileUpload];
+    this.filePDFUploaded = [...$event.fileUploaded];
   }
 
   deleteReportAttachFile(fileList, callbackSuccess) {
@@ -290,6 +287,8 @@ export class ExtendedFormComponent implements OnInit, AfterViewChecked {
   onSubmit() {
     Promise.all([
       this.create(),
+      this.uploadFile(this.fileScanUpload,this.fileScanUploaded),
+      this.uploadFile(this.filePDFUpload,this.filePDFUploaded),
       this.updateReportAssignment('1'),
       ...this.uploadAttachFile()
     ]).then((response) => {
@@ -316,6 +315,8 @@ export class ExtendedFormComponent implements OnInit, AfterViewChecked {
   onUpdate() {
     Promise.all([
       this.create(),
+      this.uploadFile(this.fileScanUpload,this.fileScanUploaded),
+      this.uploadFile(this.filePDFUpload,this.filePDFUploaded),
       ...this.uploadAttachFile()
     ]).then((response) => {
       let successAll = true;
@@ -336,6 +337,23 @@ export class ExtendedFormComponent implements OnInit, AfterViewChecked {
     }, error => {
       this.toast.error(error.message);
     })
+  }
+
+  uploadFile(fileUpload, fileUploaded){
+    if (fileUpload.length > 0) {
+      const resultScan = this.reportManagementService.uploadFile(fileUpload, this.reportFileType).toPromise();
+      fileUploaded.forEach(fud => {
+        if(!fud.fileURL){
+          fud.fileURL = resultScan['data'].find(rf => rf.name == fud.fileName)?.downloadFileURI;
+        }
+      })
+      return resultScan;
+    }
+    return {
+      code:0,
+      message:'',
+      data:''
+    } as ApiReturnModel;
   }
 
   create() {
@@ -394,13 +412,13 @@ export class ExtendedFormComponent implements OnInit, AfterViewChecked {
         "objClass": "ESRReportAttachFileType"
       }
     };
-    let getFileInfo = (fileInfo: FilesUploadModel) => {
+    let getFileInfo = (fileInfo: FilesUploadModelV2) => {
       return {
         "name": fileInfo.name,
         "fileName": fileInfo.fileName,
         "fileType": this.reportFileType,
         "fileSize": fileInfo.fileSize.toString(),
-        "fileURL": fileInfo.downloadFileURI
+        "fileURL": fileInfo.fileURL,
       }
     };
     let responseUploadList = [];
@@ -412,10 +430,10 @@ export class ExtendedFormComponent implements OnInit, AfterViewChecked {
         responseUploadList.push(promsieScran);
       }
     };
-    updateAttachFile(this.isNewFileScan, this.fileInfoScan, REPORT_FILE_SCAN);
-    updateAttachFile(this.isNewFilePDF, this.fileInfoPDF, REPORT_FILE_PDF);
+    updateAttachFile(this.isNewFileScan, this.fileScanUploaded, REPORT_FILE_SCAN);
+    updateAttachFile(this.isNewFilePDF, this.filePDFUploaded, REPORT_FILE_PDF);
 
-    if (this.fileInfoPDF.length === 0 && this.fileInfoScan.length === 0) return [];
+    if (this.filePDFUploaded.length === 0 && this.fileScanUploaded.length === 0) return [];
     return responseUploadList;
   }
 

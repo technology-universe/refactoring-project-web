@@ -11,8 +11,9 @@ import { FormatDatePipe } from '@app/pages/major-handling/shared/services/format
 import { ObjectFieldModel } from '@app/shared/models/main.model';
 import { AutoFormProcess } from '@app/core/lib/auto-form-process';
 import { MainService } from '@app/core/services/main/main.service';
-import { FilesUploadModel } from '@app/reused/shared/models/reused.model';
+import { FilesUploadModel, FilesUploadModelV2 } from '@app/reused/shared/models/reused.model';
 import { FileUploadModalComponent } from '@app/reused/file-upload-modal/file-upload-modal.component';
+import { PlanService } from '@app/pages/inspection/shared/services/plan.service';
 
 enum AttachmentType {
   Processing = "PROCESSATTACH",
@@ -29,7 +30,7 @@ export class TabDocumentInforComponent implements OnInit {
   code: string = "PBDocNumber";
   subCode: string = "";
   objFields: ObjectFieldModel[] = [];
-  
+
   isCreatePage: boolean = true;
   isShowLoading: boolean = false;
   scrollbarConfig: PerfectScrollbarConfigInterface = { suppressScrollX: false };
@@ -42,11 +43,13 @@ export class TabDocumentInforComponent implements OnInit {
   docFileType: string = "PBDocumentQLVB";
   @ViewChild('fileProcessingModal') _uploadFileProcessingModal: FileUploadModalComponent;
   modalTitleProcessing: string = "Tải tập tin văn bản đính kèm";
-  fileInfoUploadedProcessing: FilesUploadModel[] = [];
+  fileUploadedProcessing: FilesUploadModelV2[] = [];
+  fileUploadProcessing: File[] = [];
 
   @ViewChild('fileSignatureModal') _uploadFileSignatureModal: FileUploadModalComponent;
   modalTitleSignature: string = "Tải tập tin văn bản kí tay";
-  fileInfoUploadedSignature: FilesUploadModel[] = [];
+  fileUploadedSignature: FilesUploadModelV2[] = [];
+  fileUploadSignature: File[] = [];
 
   @Input() documentDetail: any;
   documentNumber: any;
@@ -57,6 +60,7 @@ export class TabDocumentInforComponent implements OnInit {
   constructor(
     public activatedRoute: ActivatedRoute,
     private documentService: DocumentService,
+    private planService: PlanService,
     public authService: AuthService,
     public toast: ToastrService,
     public translate: TranslateService,
@@ -164,20 +168,21 @@ export class TabDocumentInforComponent implements OnInit {
         let createUploadModel = (item) => {
           return {
             downloadFileURI: item.fileURL,
+            fileURL: item.fileURL,
             fileName: item.fileName,
             name: item.name,
             type: item.fileType,
             fileSize: item.fileSize,
           }
         };
-        this.fileInfoUploadedProcessing = [];
-        this.fileInfoUploadedSignature = [];
+        this.fileUploadedProcessing = [];
+        this.fileUploadedSignature = [];
         for (let item of result.data) {
           if (item?.attachmentType?.code === AttachmentType.Processing) {
-            this.fileInfoUploadedProcessing.push(createUploadModel(item));
+            this.fileUploadedProcessing.push(createUploadModel(item));
           }
           if (item?.attachmentType?.code === AttachmentType.Signature) {
-            this.fileInfoUploadedSignature.push(createUploadModel(item));
+            this.fileUploadedSignature.push(createUploadModel(item));
           }
         }
       } else {
@@ -196,18 +201,44 @@ export class TabDocumentInforComponent implements OnInit {
     this._uploadFileSignatureModal.open(this.modalTitleSignature);
   }
 
-  updateProcessingURL($event) {
-    this.fileInfoUploadedProcessing = [...$event];
-    this.uploadFileDocumentByCode(this.fileInfoUploadedProcessing, AttachmentType.Processing);
+  updateFileProcessing($event) {
+    this.fileUploadProcessing = [...$event.fileUpload];
+    this.fileUploadedProcessing = [...$event.fileUploaded];
+
+    // //giao nhau
+    // const intersect = this.fileUploadProcessing.filter(fu => {
+    //   return this.fileUploadedProcessing.some(fud => fud.fileName == fu.name)
+    // })
+    // // loại bỏ phân giao nhau
+    // this.fileUploadProcessing = this.fileUploadProcessing.filter(fu => {
+    //   return !intersect.some(its => its.name == fu.name);
+    // })
+    // // giữ lại các file trùng
+    // this.fileUploadedProcessing = this.fileUploadedProcessing.filter(fud => {
+    //   return intersect.some(its => its.name == fud.fileName);
+    // })
   }
 
-  updateSignatureURL($event) {
-    this.fileInfoUploadedSignature = [...$event];
-    this.uploadFileDocumentByCode(this.fileInfoUploadedSignature, AttachmentType.Signature);
+  updateFileSignature($event) {
+    this.fileUploadSignature = [...$event.fileUpload];
+    this.fileUploadedSignature = [...$event.fileUploaded];
+
+    // //giao nhau
+    // const intersect = this.fileUploadSignature.filter(fu => {
+    //   return this.fileUploadedSignature.some(fud => fud.fileName == fu.name)
+    // })
+    // // loại bỏ phân giao nhau
+    // this.fileUploadSignature = this.fileUploadSignature.filter(fu => {
+    //   return !intersect.some(its => its.name == fu.name);
+    // })
+    // // giữ lại các file trùng
+    // this.fileUploadedSignature = this.fileUploadedSignature.filter(fud => {
+    //   return intersect.some(its => its.name == fud.fileName);
+    // })
   }
 
   uploadFileDocumentByCode(fileList, attachmentCode) {
-    let filesUpload = [];
+    let fileUploadData = [];
     for (let item of fileList) {
       let itemFile = {
         "documentCode": this.documentDetail.code,
@@ -216,19 +247,19 @@ export class TabDocumentInforComponent implements OnInit {
         "fileName": item.fileName,
         "fileSize": item.fileSize.toString(),
         "fileType": this.docFileType,
-        "fileURL": item.downloadFileURI,
-        "attachmentType":{
+        "fileURL": item.fileURL,
+        "attachmentType": {
           "code": attachmentCode,
           "objClass": "DocAttachmentType"
         }
       };
-      filesUpload.push(itemFile);
+      fileUploadData.push(itemFile);
     }
     let urlExtend = `?attachmentTypeCode=${attachmentCode}`;
-    this.documentService.uploadScanDocumentFile(filesUpload, this.documentDetail.code, urlExtend).subscribe((rs) => {
+    this.documentService.uploadScanDocumentFile(fileUploadData, this.documentDetail.code, urlExtend).subscribe((rs) => {
       let result = rs as ApiReturnModel;
       if (result.code == 0) {
-        this.toast.success(this.translate.instant("document-attach-document-success"));
+        // this.toast.success(this.translate.instant("document-attach-document-success"));
       } else {
         if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
       }
@@ -251,18 +282,30 @@ export class TabDocumentInforComponent implements OnInit {
       this._notShowingFields
     );
   }
+
   //#endregion
-
-  submit() {
-    let requirementData = AutoFormProcess.checkDataRequirement(
-      this._returnData
-    );
+  async handleSubmit() {
+    let requirementData = AutoFormProcess.checkDataRequirement(this._returnData);
     if (requirementData.isValid) {
-      let data = AutoFormProcess.ProcessingDataToObject(this._returnData);
-      data["DocumentId"] = this.documentDetail.id;
-
-      if (this.isCreatePage) this.create(data);
-      else this.update(this.documentNumber.id, data);
+      if (this.fileUploadProcessing.length > 0) {
+        const resultProcessing = await this.planService.uploadFile(this.fileUploadProcessing, this.docFileType).toPromise();
+        this.fileUploadedProcessing.forEach(fud => {
+          if(!fud.fileURL){
+            fud.fileURL = resultProcessing['data'].find(rf => rf.name == fud.fileName)?.downloadFileURI;
+          }
+        })
+        this.uploadFileDocumentByCode(this.fileUploadedProcessing, AttachmentType.Processing);
+      }
+      if(this.fileUploadSignature.length > 0){
+        const resultSignature = await this.planService.uploadFile(this.fileUploadSignature, this.docFileType).toPromise();
+        this.fileUploadedSignature.forEach(fud => {
+          if(!fud.fileURL){
+            fud.fileURL = resultSignature['data'].find(rf => rf.name == fud.fileName)?.downloadFileURI;
+          }
+        })
+        this.uploadFileDocumentByCode(this.fileUploadedSignature, AttachmentType.Signature);
+      }
+      this.submitData();
     } else {
       let fields = requirementData.invalidFields.join(", ");
       this.toast.error(
@@ -272,8 +315,19 @@ export class TabDocumentInforComponent implements OnInit {
       );
     }
   }
+  submitData() {
+    let data = AutoFormProcess.ProcessingDataToObject(this._returnData);
+    data["DocumentId"] = this.documentDetail.id;
 
-  create(data){
+    if (this.isCreatePage) this.create(data);
+    else this.update(this.documentNumber.id, data);
+  }
+
+  async submit() {
+    await this.handleSubmit();
+  }
+
+  create(data) {
     this.documentService.createDocNumber(data).subscribe(rs => {
       let result = rs as ApiReturnModel;
       if (result.code == 0) {
@@ -289,7 +343,7 @@ export class TabDocumentInforComponent implements OnInit {
     })
   }
 
-  update(id: string, data){
+  update(id: string, data) {
     this.documentService.updateDocNumber(id, data).subscribe(rs => {
       let result = rs as ApiReturnModel;
       if (result.code == 0) {
@@ -312,7 +366,7 @@ export class TabDocumentInforComponent implements OnInit {
         this.getDocumentID(this.documentIdSelected, () => {
           // callback after success
           this.toast.success(this.translate.instant("document-sending-success"));
-        });        
+        });
       } else {
         if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
       }
@@ -328,7 +382,7 @@ export class TabDocumentInforComponent implements OnInit {
         this.getDocumentID(this.documentIdSelected, () => {
           // callback after success
           this.toast.success(this.translate.instant("document-sync-egov-success"));
-        });    
+        });
       } else {
         if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
       }

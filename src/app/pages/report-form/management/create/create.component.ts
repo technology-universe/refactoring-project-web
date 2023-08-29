@@ -9,7 +9,7 @@ import { BasicService } from "@core/services/basic/basic.service";
 import { AutoFormProcess } from "@core/lib/auto-form-process";
 import { MainService } from "@core/services/main/main.service";
 import { ObjectFieldModel } from "@app/shared/models/main.model";
-import { FilesUploadModel } from "@app/reused/shared/models/reused.model";
+import { FilesUploadModel, FilesUploadModelV2 } from "@app/reused/shared/models/reused.model";
 import { FileUploadModalComponent } from "@app/reused/file-upload-modal/file-upload-modal.component";
 import { ReportManagementService } from "../../shared/services/report-management.service";
 import { FieldsService } from "@app/core/services/fields/fields.service";
@@ -40,8 +40,10 @@ export class CreateComponent implements OnInit {
 
     dataId: string = "";
     showingData: any;
-    fileInfoExcel: FilesUploadModel[] = [];
-    fileInfoWord: FilesUploadModel[] = [];
+    fileExcelUpload: File[] = [];
+    fileExcelUploaded: FilesUploadModelV2[] = [];
+    fileWordUpload: File[] = [];
+    fileWordUploaded: FilesUploadModelV2[] = [];
 
     constructor(
         private mainService: MainService,
@@ -124,21 +126,23 @@ export class CreateComponent implements OnInit {
                 if (result.code == 0) {
                     this.showingData = result.data;
                     if (this.showingData.excelTemplateURL && this.showingData.excelTemplateURL !== "") {
-                        this.fileInfoExcel.push({
+                        this.fileExcelUploaded.push({
                             downloadFileURI: this.showingData.excelTemplateURL,
+                            fileURL: this.showingData.excelTemplateURL,
                             fileName: this.showingData.excelTemplateURL,
                             name: this.showingData.excelTemplateURL,
                             type: "",
-                            fileSize: 0,
+                            fileSize: '',
                         });
                     }
                     if (this.showingData.wordTemplateURL && this.showingData.wordTemplateURL !== "") {
-                        this.fileInfoWord.push({
+                        this.fileWordUploaded.push({
                             downloadFileURI: this.showingData.wordTemplateURL,
+                            fileURL: this.showingData.wordTemplateURL,
                             fileName: this.showingData.wordTemplateURL,
                             name: this.showingData.wordTemplateURL,
                             type: "",
-                            fileSize: 0,
+                            fileSize: '',
                         });
                     }
                     this.selectedStatusData = this.showingData.status.code;
@@ -173,12 +177,14 @@ export class CreateComponent implements OnInit {
         this._uploadFileWord.open(modalTitle, title, subTitle);
     }
 
-    updateExcelURL($event) {
-        this.fileInfoExcel = [...$event];
+    updateExcelFile($event) {
+        this.fileExcelUpload = [...$event.fileUpload];
+        this.fileExcelUploaded = [...$event.fileUploaded];
     }
 
-    updateWordURL($event) {
-        this.fileInfoWord = [...$event];
+    updateWordFile($event) {
+        this.fileWordUpload = [...$event.fileUpload];
+        this.fileWordUploaded = [...$event.fileUploaded];
     }
 
     //#region Auto Form
@@ -216,18 +222,26 @@ export class CreateComponent implements OnInit {
 
 
     //#region submit data
-    submit() {
-
+    async handleSubmit(){
         let requirementData = AutoFormProcess.checkDataRequirement(this._returnData);
         if (requirementData.isValid) {
-            let data = AutoFormProcess.ProcessingDataToObject(this._returnData);
-            data["wordTemplateURL"] = (this.fileInfoWord.length > 0) ? this.fileInfoWord[0].downloadFileURI : "";
-            data["excelTemplateURL"] = (this.fileInfoExcel.length > 0) ? this.fileInfoExcel[0].downloadFileURI : "";
-            data['Status'] =  {
-                code: this.selectedStatusData === "" ? "0" : this.selectedStatusData
+            if (this.fileExcelUpload.length > 0) {
+                const resultExcel = await this.reportManagementService.uploadFile(this.fileExcelUpload, this.reportFileType).toPromise();
+                this.fileExcelUploaded.forEach(fud => {
+                  if(!fud.fileURL){
+                    fud.fileURL = resultExcel['data'].find(rf => rf.name == fud.fileName)?.downloadFileURI;
+                  }
+                })
             }
-            if (this.isCreatePage) this.create(data);
-            else this.update(this.dataId, data);
+            if (this.fileWordUpload.length > 0) {
+                const resultWord = await this.reportManagementService.uploadFile(this.fileWordUpload, this.reportFileType).toPromise();
+                this.fileWordUploaded.forEach(fud => {
+                  if(!fud.fileURL){
+                    fud.fileURL = resultWord['data'].find(rf => rf.name == fud.fileName)?.downloadFileURI;
+                  }
+                })
+            }
+            this.submitData(); 
         } else {
             let fields = requirementData.invalidFields.join(", ");
             this.toast.error(
@@ -236,6 +250,20 @@ export class CreateComponent implements OnInit {
                     .replace("{fields}", fields)
             );
         }
+    }
+    submitData(){
+        let data = AutoFormProcess.ProcessingDataToObject(this._returnData);
+        data["excelTemplateURL"] = (this.fileExcelUploaded.length > 0) ? this.fileExcelUploaded[0].fileURL : "";
+        data["wordTemplateURL"] = (this.fileWordUploaded.length > 0) ? this.fileWordUploaded[0].fileURL : "";
+        data['Status'] =  {
+            code: this.selectedStatusData === "" ? "0" : this.selectedStatusData
+        }
+        if (this.isCreatePage) this.create(data);
+        else this.update(this.dataId, data);
+    }
+    
+    async submit() {
+        await this.handleSubmit();
     }
 
     create(data) {

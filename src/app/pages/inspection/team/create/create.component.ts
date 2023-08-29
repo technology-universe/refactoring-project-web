@@ -15,7 +15,7 @@ import { InspectionPlanModel } from '../../shared/models/plan.model';
 import { PlanService } from '../../shared/services/plan.service';
 import { Basic } from '@core/lib/basic';
 import { FileUploadModalComponent } from '@app/reused/file-upload-modal/file-upload-modal.component';
-import { FilesUploadModel } from '@app/reused/shared/models/reused.model';
+import { FilesUploadModel, FilesUploadModelV2 } from '@app/reused/shared/models/reused.model';
 import { ObjClassModel } from '@app/shared/models/main.model';
 import { LayerListService } from '@app/core/services/layerlist/layerlist.service';
 import { SelectboxWSearchComponent } from '@app/reused/selectbox-w-search/selectbox-w-search.component';
@@ -30,7 +30,10 @@ export class CreateComponent implements OnInit {
   @ViewChild("selectboxYearListId") _selectboxYearList: SelectboxWSearchComponent;
   @ViewChild("selectboxObjClass") _selectboxObjClass: SelectboxWSearchComponent;
   @ViewChild("selectboxPlanId") _selectboxPlan: SelectboxWSearchComponent;
-  documentFile: FilesUploadModel[] = [];
+
+  // file
+  fileUpload: File[] = [];
+  fileUploaded: FilesUploadModelV2[] = [];
 
   inspectionFileType: string = "InspectionDoc";
   code: string = "InspectionTeam";
@@ -156,7 +159,8 @@ export class CreateComponent implements OnInit {
         this.filterNotInputFields();
         let item = result.data?.files;
         if (item?.length > 0) {
-          this.documentFile.push({
+          this.fileUploaded.push({
+            fileURL:item[0].fileURL,
             downloadFileURI: item[0].fileURL,
             fileName: item[0].fileName,
             name: item[0].name,
@@ -267,32 +271,82 @@ export class CreateComponent implements OnInit {
   }
 
   //#region submit data
-  submitAttachFileURL($event) {
-    this.documentFile = [...$event];
+
+  // file
+  updateFile($event) {
+    this.fileUpload = [...$event.fileUpload];
+    this.fileUploaded = [...$event.fileUploaded];
+    // //giao nhau
+    // const intersect = this.fileUpload.filter(fu => {
+    //   return this.fileUploaded.some(fud => fud.fileName == fu.name)
+    // })
+    // // loại bỏ phân giao nhau
+    // this.fileUpload = this.fileUpload.filter(fu => {
+    //   return !intersect.some(its => its.name == fu.name);
+    // })
+    // // giữ lại các file trùng
+    // this.fileUploaded = this.fileUploaded.filter(fud => {
+    //   return intersect.some(its => its.name == fud.fileName);
+    // })
+  }
+  
+  handleSubmit(){
+    let requirementData = AutoFormProcess.checkDataRequirement(this._returnData);
+    if (requirementData.isValid) {
+      if(this.fileUpload.length > 0){
+        this.planService.uploadFile(this.fileUpload, this.inspectionFileType).subscribe(rs => {
+          let result = rs as ApiReturnModel;
+          if (result.code == 0) {
+            this.fileUploaded.forEach(fud => {
+              if(!fud.fileURL){
+                fud.fileURL = result.data.find(rf => rf.name == fud.fileName)?.downloadFileURI;
+              }
+            })
+            this.submitData();
+          } else{
+            if (!this.authService.checkInvalidResponse(result)) {
+              this.toast.error(result.message);
+            }
+          } 
+        }, error => {
+          this.toast.error(error.message);
+        })
+      }else{
+        this.fileUploaded = this.fileUploaded.filter((item) => item.fileURL !== null);
+        this.submitData();
+      }
+    }else{
+      let fields = requirementData.invalidFields.join(", ");
+      this.toast.error(this.translate.instant("popup-editor-error_required").replace('{fields}', fields))
+    }
   }
 
-  submit() {
+  submitData(){
     let data = AutoFormProcess.ProcessingDataToObject(this._returnData);
     if (this.selectedPlan.id) {
       data["Plan"] = {
         code: this.selectedPlan.code
       }
     }
-    if (this.documentFile.length > 0) {
-      let item = this.documentFile[0];
+    if (this.fileUploaded.length > 0) {
+      let item = this.fileUploaded[0];
       data["Files"] = [{
         "InspectionPlanCode": data["Code"],
         "FileName": item.fileName,
         "Name": item.name,
         "FileSize": item.fileSize.toString(),
         "FileType": this.inspectionFileType,
-        "FileURL": item.downloadFileURI
+        "FileURL": item.fileURL
       }]
     } else {
       data["Files"] = [];
     }
     if (this.isCreatePage) this.create(data)
     else this.update(this.dataId, data)
+  }
+
+  submit() {
+    this.handleSubmit();
   }
 
   create(data) {

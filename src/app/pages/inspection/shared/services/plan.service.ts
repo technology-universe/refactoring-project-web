@@ -2,7 +2,7 @@ import { Injectable } from '@angular/core';
 import { environment } from '@env/environment';
 import { HttpClient } from '@angular/common/http';
 import { InspectionConstant } from '@core/constant/api-main/inspection.const';
-import { Constant as ContantDepartment } from "@app/core/constant/api-main/Constant";
+import { Constant, Constant as ContantDepartment } from "@app/core/constant/api-main/Constant";
 
 @Injectable({
     providedIn: 'root'
@@ -63,8 +63,7 @@ export class PlanService {
             formData.append("Files", file);
         }
         formData.append("FileType", fileType);
-
-        const url = this.systemApiUrl.concat(ContantDepartment.UPLOAD_DOC_FILE_OLD);
+        const url = this.systemApiUrl.concat(Constant.UPLOAD_DOC_FILE_OLD);
         return this.http.post(url, formData);
     }
 

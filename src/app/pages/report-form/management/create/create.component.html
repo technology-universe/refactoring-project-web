@@ -47,7 +47,7 @@
                                         class="popup-content-title font-weight-bold">{{renderNameByCode('ExcelTemplateURL')}}:</span>
                                 </div>
                                 <div class="col-7 p-1">
-                                    <span class="ml-4">{{fileInfoExcel.length}} {{'global_view_uploaded_file' |
+                                    <span class="ml-4">{{fileExcelUploaded.length}} {{'global_view_uploaded_file' |
                                         translate}}</span>
                                     <button (click)="openUploadFileExcel()" class="btn btn-icon text-info"
                                         title="{{'digitized-records_upload_file' | translate}}"><em
@@ -60,7 +60,7 @@
                                         class="popup-content-title font-weight-bold">{{renderNameByCode('WordTemplateURL')}}:</span>
                                 </div>
                                 <div class="col-7 p-1">
-                                    <span class="ml-4">{{fileInfoWord.length}} {{'global_view_uploaded_file' |
+                                    <span class="ml-4">{{fileWordUploaded.length}} {{'global_view_uploaded_file' |
                                         translate}}</span>
                                     <button (click)="openUploadFileWord()" class="btn btn-icon text-info"
                                         title="{{'digitized-records_upload_file' | translate}}"><em
@@ -83,10 +83,10 @@
     </div>
 </div>
 
-<file-upload-modal #fileInfoExcelChild [fileType]="reportFileType" [type]="'excel'" [fileData]="fileInfoExcel" [multiple]="false"
-    (submit)="updateExcelURL($event)">
+<file-upload-modal #fileInfoExcelChild [fileTypeCode]="reportFileType" [type]="'excel'" [files]="fileExcelUpload" [fileData]="fileExcelUploaded" [multiple]="false"
+    (submit)="updateExcelFile($event)">
 </file-upload-modal>
 
-<file-upload-modal #fileInfoWordChild [fileType]="reportFileType" [type]="'word'" [fileData]="fileInfoWord" [multiple]="false"
-    (submit)="updateWordURL($event)">
+<file-upload-modal #fileInfoWordChild [fileTypeCode]="reportFileType" [type]="'word'" [files]="fileWordUpload" [fileData]="fileWordUploaded" [multiple]="false"
+    (submit)="updateWordFile($event)">
 </file-upload-modal>

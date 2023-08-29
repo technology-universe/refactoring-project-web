@@ -102,7 +102,7 @@
                                     <label class="popup-content-title font-weight-bold">{{'inspection-team-attach_document_file' | translate}}:</label>
                                 </div>
                                 <div class="col-7 p-1">
-                                    <span class="content ml-4">{{documentFile.length}} {{'global_view_uploaded_file' | translate}}</span>
+                                    <span class="content ml-4">{{fileUploaded.length}} {{'global_view_uploaded_file' | translate}}</span>
                                     <button class="btn btn-icon text-info" (click)="openAttachDocFileModal()" title="{{'digitized-records_upload_file' | translate}}"><em
                                             class="mdi mdi-upload"></em></button>
                                 </div>
@@ -120,6 +120,6 @@
     </div>
 </div>
 
-<file-upload-modal #attachTextFile [fileType]="inspectionFileType" [type]="'office'" [fileData]="documentFile" [multiple]="false"
-    (submit)="submitAttachFileURL($event)">
+<file-upload-modal #attachTextFile [fileTypeCode]="inspectionFileType" [files]="fileUpload" [fileData]="fileUploaded" [multiple]="false"
+    (submit)="updateFile($event)">
 </file-upload-modal>
