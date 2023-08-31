@@ -44,12 +44,8 @@
                                 </td> 
                             </tr>
                             <tr *ngFor="let item of allUsers | slice: (page-1) * pageSize : page * pageSize">
-<<<<<<< HEAD
-                                <td> 
-=======
                                 <td style="cursor: pointer;" 
                                 (click)="onSelect(item)"> 
->>>>>>> 1955f6e5d (Fix: chi tiết người dùng)
                                     <img *ngIf="checkAvatarUrl(item.avatarUrl)" src="{{item.avatarUrl}}" class="img-fluid userlist-img" alt="">
                                     <span *ngIf="!checkAvatarUrl(item.avatarUrl) && item.firstName && item.lastName" class="avatar-title bg-primary">{{item.lastName.charAt(0)}}{{item.firstName.charAt(0)}}</span>
                                 </td>
@@ -66,21 +62,6 @@
                                 </td>
                             </tr>
                         </tbody> 
-                            <!-- <tbody *ngIf="showingData.length > 0">
-                                <tr>
-                                    <td><strong>{{'global_all' | translate}}</strong></td>
-                                    <td class="row" style="height: 45px!important; float: right;">
-                                        <input type="checkbox" class="form-check-input my-auto" title="{{'permission-user_perm_checkall' | translate}}" [(ngModel)]="isCheckAll" (change)="onCheckAll()" name="userAllCheckbox">
-                                    </td> 
-                                </tr>
-                                <tr *ngFor="let user of showingData | slice: (page-1) * pageSize : page * pageSize">           
-                                    <td style="height: 45px;">{{user.user.lastName}} {{user.user.firstName}}</td>                                     
-                                    <td class="row" style="height: 45px!important; float: right;">
-                                        <button class="btn btn-action mr-3 hover-show" title="{{'global_delete' | translate}}" (click)="openDeleteModal('user', user.user.id)"><span class="mdi mdi-delete text-danger"></span></button>
-                                        <input type="checkbox" class="form-check-input my-auto" [checked]="checkBox(user)" #checkUser (change)="onCheck(user, checkUser.checked)" name="userCheckbox">
-                                    </td>
-                                </tr>
-                            </tbody>  -->
                     </table>
                 </perfect-scrollbar>
                 <div class="mt-2" *ngIf="allUsers.length == 0">
