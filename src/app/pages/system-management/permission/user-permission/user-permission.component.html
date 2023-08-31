@@ -44,8 +44,7 @@
                                 </td> 
                             </tr>
                             <tr *ngFor="let item of allUsers | slice: (page-1) * pageSize : page * pageSize">
-                                <td style="cursor: pointer;" 
-                                (click)="onSelect(item)"> 
+                                <td> 
                                     <img *ngIf="checkAvatarUrl(item.avatarUrl)" src="{{item.avatarUrl}}" class="img-fluid userlist-img" alt="">
                                     <span *ngIf="!checkAvatarUrl(item.avatarUrl) && item.firstName && item.lastName" class="avatar-title bg-primary">{{item.lastName.charAt(0)}}{{item.firstName.charAt(0)}}</span>
                                 </td>
@@ -77,4 +76,5 @@
         <ngb-pagination [(page)]="page" [pageSize]="pageSize" [collectionSize]="allUsers.length" [boundaryLinks]="true" aria-label="Default pagination" class="pagination-rounded d-flex justify-content-end"  [maxSize]="3" [rotate]="true" [ellipses]="false"></ngb-pagination> 
     </div>
 </div>
-<app-detail-user></app-detail-user>
+<!-- <confirm-modal (onClick)="submitDelete($event)" [title]="title" [content]="subTitle" [type]="modalType"></confirm-modal>
+<create-user-permission (onClick)="submitAction($event)"></create-user-permission> -->
