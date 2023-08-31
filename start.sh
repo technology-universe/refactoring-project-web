@@ -21,6 +21,7 @@ if [ ! -z $IOS_URL ]; then sed -i "s|IOS_URL:[^}|,]*|IOS_URL:\"$IOS_URL\"|" $mai
 if [ ! -z $GEOSERVER_URL ]; then sed -i "s|GEOSERVER_URL:[^,|^}]*|GEOSERVER_URL:\"$GEOSERVER_URL\"|" $mainFile; fi
 if [ ! -z $MAPPROXY_URL ]; then sed -i "s|MAPPROXY_URL:[^,|^}]*|MAPPROXY_URL:\"$MAPPROXY_URL\"|" $mainFile; fi
 if [ ! -z $GEOSERVER_WORK_SPACE_NAME ]; then sed -i "s|GEOSERVER_WORK_SPACE_NAME:[^,|^}]*|GEOSERVER_WORK_SPACE_NAME:\"$GEOSERVER_WORK_SPACE_NAME\"|" $mainFile; fi
+if [ ! -z $SRID ]; then sed -i "s|SRID:[^,|^}]*|SRID:\"$SRID\"|" $mainFile; fi
 if [ ! -z $CENTER_COORDINATES ]; then sed -i "s|CENTER_COORDINATES:[^,|^}]*|CENTER_COORDINATES:\"$CENTER_COORDINATES\"|" $mainFile; fi
 if [ ! -z $PROVINCE_CODE ]; then sed -i "s|PROVINCE_CODE:[^,|^}]*|PROVINCE_CODE:\"$PROVINCE_CODE\"|" $mainFile; fi
 if [ ! -z $PROVINCE_NAME ]; then sed -i "s|PROVINCE_NAME:[^,|^}]*|PROVINCE_NAME:\"$PROVINCE_NAME\"|" $mainFile; fi

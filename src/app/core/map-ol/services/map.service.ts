@@ -249,7 +249,10 @@ export class MapOLService {
       });
       options.cacheSize = 320;
       options.urls = options.urls.map(url => {
-        const newUrl = url.replace(this.HOST_NAME_API, this.MAPPROXY_URL).replace(this.HOST_NAME_ORIGIN + '/wmts', this.MAPPROXY_URL + '/wmts');
+        // const newUrl = url.replace(this.HOST_NAME_API, this.MAPPROXY_URL).replace(this.HOST_NAME_ORIGIN + '/wmts', this.MAPPROXY_URL + '/wmts');
+        const urlObj = new URL(url);
+        const urlMapproxy = !urlObj.pathname.startsWith('/mapproxy') ? urlObj.origin + '/mapproxy' + decodeURIComponent(urlObj.pathname) : url;
+        const newUrl = urlMapproxy.replace(urlObj.origin, this.HOST_NAME_ORIGIN);
         return newUrl;
       });
       this._districtTileSource = this._districtTileSource ? this._districtTileSource : new WMTS(options);

@@ -49,6 +49,7 @@ export const environment = {
   GEOSERVER_WORK_SPACE_NAME: 'DOIT_DEMO',
   GEOSERVER_URL: hostNameOrigin + '/geoserver/',
   MAPPROXY_URL: hostNameOrigin + '/mapproxy/',
+  SRID: 'EPSG:8439',
   CENTER_COORDINATES: '106.7$11.15',
   DISTRICT_LAYER: 'PC_Districts',
   WARD_LAYER: 'DOIT_WARD',
