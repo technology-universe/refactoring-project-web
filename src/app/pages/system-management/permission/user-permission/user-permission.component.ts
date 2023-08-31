@@ -6,7 +6,6 @@ import { UsersModel } from '../../shared/models/user.model';
 import { ApiReturnModel } from '@shared/models/global.model';
 import { BasicService } from '@core/services/basic/basic.service';
 import { ConfirmModalComponent } from '@reused/confirm-modal/confirm-modal.component';
-import { CreateUserPermissionComponent } from '../create-user-permission/create-user-permission.component';
 import { ActivatedRoute, Router } from '@angular/router';
 import { ToastrService } from 'ngx-toastr';
 import { TranslateService } from '@ngx-translate/core';
@@ -14,7 +13,7 @@ import { Basic } from '@core/lib/basic';
 import { AuthService } from '@app/core/services/auth/auth.service';
 import { PerfectScrollbarConfigInterface } from 'ngx-perfect-scrollbar';
 import { UserDataModel } from '@app/shared/models/auth.model';
-
+import { DetailUserComponent } from './detail-user/detail-user.component';
 @Component({
   selector: 'user-permission',
   templateUrl: './user-permission.component.html',
@@ -22,11 +21,6 @@ import { UserDataModel } from '@app/shared/models/auth.model';
 })
 export class UserPermissionComponent implements OnInit {
   scrollbarConfig: PerfectScrollbarConfigInterface = { suppressScrollX: false };
-  //delete modal
-  @ViewChild(ConfirmModalComponent) deleteModal;
-  title: string;
-  subTitle: string;
-  modalType: string;
 
   sort: string = "desc";
   sortBy: string = "createdAt";
@@ -49,10 +43,11 @@ export class UserPermissionComponent implements OnInit {
   ascInfo: boolean = false;
   ascCheck: boolean = false;
 
-  @ViewChild(CreateUserPermissionComponent) actionModal;
-
   //check users on group select
   isCheckAll: boolean = false;
+
+  // Detail user
+  @ViewChild(DetailUserComponent) detailUserModal;
 
   constructor(public authService: AuthService, private permService: PermissionService, public userService: UserService, private routerService: Router, public activatedRoute: ActivatedRoute, 
     public toast: ToastrService, public translate: TranslateService, public basicService: BasicService) { }
@@ -110,6 +105,10 @@ export class UserPermissionComponent implements OnInit {
       this.toast.error(error.message);
     })
   }
+  
+  onSelect(user: UsersModel){
+    this.detailUserModal.open(user);
+  }
 
   checkAvatarUrl(str: string){
     if (str) return true;
@@ -161,10 +160,6 @@ export class UserPermissionComponent implements OnInit {
     this.page = 1;
     this.searchKey = $event.search_string;
     this.loadData(this.groupPermissionId, this.searchKey);
-  }
-
-  openCreateModal(){
-    this.actionModal.open(this.groupPermissionId);
   }
 
   create(users: UsersModel[]){

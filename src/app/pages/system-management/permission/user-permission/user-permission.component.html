@@ -12,7 +12,7 @@
                 <searchbox [id]='"UserPermissionSearchId"' (onSearch)="onSearch($event)"></searchbox>
             </div>   
             <div class="col-12 text-right">
-                <!-- <span class="badge---badge-success"><strong class="font-8">{{'global_amount' | translate }} : {{allUsers.length}}</strong></span> -->
+                <span class="badge---badge-success"><strong class="font-8">{{'global_amount' | translate }} : {{allUsers.length}}</strong></span>
             </div>
             <div class="table-responsive">
                 <perfect-scrollbar [config]="scrollbarConfig" style="height: calc(100vh - 19.5em);" *ngIf="allUsers.length > 0">
@@ -43,7 +43,9 @@
                                     <input type="checkbox" class="form-check-input my-auto" title="{{'permission-user_perm_checkall' | translate}}" [(ngModel)]="isCheckAll" #checkAll (change)="onCheckAll(checkAll.checked)" name="userAllCheckbox">
                                 </td> 
                             </tr>
-                            <tr *ngFor="let item of allUsers | slice: (page-1) * pageSize : page * pageSize">
+                            <tr *ngFor="let item of allUsers | slice: (page-1) * pageSize : page * pageSize"
+                            style="cursor: pointer;" 
+                            (click)="onSelect(item)">
                                 <td> 
                                     <img *ngIf="checkAvatarUrl(item.avatarUrl)" src="{{item.avatarUrl}}" class="img-fluid userlist-img" alt="">
                                     <span *ngIf="!checkAvatarUrl(item.avatarUrl) && item.firstName && item.lastName" class="avatar-title bg-primary">{{item.lastName.charAt(0)}}{{item.firstName.charAt(0)}}</span>
@@ -60,28 +62,13 @@
                                 </td>
                             </tr>
                         </tbody> 
-                            <!-- <tbody *ngIf="showingData.length > 0">
-                                <tr>
-                                    <td><strong>{{'global_all' | translate}}</strong></td>
-                                    <td class="row" style="height: 45px!important; float: right;">
-                                        <input type="checkbox" class="form-check-input my-auto" title="{{'permission-user_perm_checkall' | translate}}" [(ngModel)]="isCheckAll" (change)="onCheckAll()" name="userAllCheckbox">
-                                    </td> 
-                                </tr>
-                                <tr *ngFor="let user of showingData | slice: (page-1) * pageSize : page * pageSize">           
-                                    <td style="height: 45px;">{{user.user.lastName}} {{user.user.firstName}}</td>                                     
-                                    <td class="row" style="height: 45px!important; float: right;">
-                                        <button class="btn btn-action mr-3 hover-show" title="{{'global_delete' | translate}}" (click)="openDeleteModal('user', user.user.id)"><span class="mdi mdi-delete text-danger"></span></button>
-                                        <input type="checkbox" class="form-check-input my-auto" [checked]="checkBox(user)" #checkUser (change)="onCheck(user, checkUser.checked)" name="userCheckbox">
-                                    </td>
-                                </tr>
-                            </tbody>  -->
                     </table>
                 </perfect-scrollbar>
                 <div class="mt-2" *ngIf="allUsers.length == 0">
                     <em class="not-found-content">{{'global_not-found' | translate}}</em><br><br>
-                    <em class="not-found-content">{{'permission-user_perm_notify_user_1' | translate}} </em>
+                    <!-- <em class="not-found-content">{{'permission-user_perm_notify_user_1' | translate}} </em>
                     <a class="not-found-content text-primary cursor-pointer" style="text-decoration: none;" (click)="openCreateModal()">{{'global_create' | translate}}</a>
-                    <em class="not-found-content"> {{'permission-user_perm_notify_user_2' | translate}}</em>
+                    <em class="not-found-content"> {{'permission-user_perm_notify_user_2' | translate}}</em> -->
                 </div>
             </div>
         </div>
@@ -90,5 +77,4 @@
         <ngb-pagination [(page)]="page" [pageSize]="pageSize" [collectionSize]="allUsers.length" [boundaryLinks]="true" aria-label="Default pagination" class="pagination-rounded d-flex justify-content-end"  [maxSize]="3" [rotate]="true" [ellipses]="false"></ngb-pagination> 
     </div>
 </div>
-<!-- <confirm-modal (onClick)="submitDelete($event)" [title]="title" [content]="subTitle" [type]="modalType"></confirm-modal>
-<create-user-permission (onClick)="submitAction($event)"></create-user-permission> -->
+<app-detail-user></app-detail-user>
