@@ -54,3 +54,7 @@
     font-size: 0.6rem;
   }
 }
+
+td,td * {
+  word-break: break-all;
+}

@@ -7,24 +7,24 @@ import { ReusedModule } from '@reused/reused.module';
 import { MainComponent } from './main/main.component';
 import { CreateGroupPermissionComponent } from './create-group-permission/create-group-permission.component';
 import { CreatePermissionObjComponent } from './create-permission-obj/create-permission-obj.component';
-import { CreateUserPermissionComponent } from './create-user-permission/create-user-permission.component';
 import { GroupPermissionComponent } from './group-permission/group-permission.component';
 import { PermissionComponent } from './permission/permission.component';
 import { UserPermissionComponent } from './user-permission/user-permission.component';
 import { TreeModule } from 'primeng/tree';
 import { TreeTableModule } from 'primeng/treetable';
 import { CreateMenuPermissionComponent } from './create-menu-permission/create-menu-permission.component';
+import { DetailUserComponent } from './user-permission/detail-user/detail-user.component';
 
 @NgModule({
   declarations: [
     MainComponent,
     CreateGroupPermissionComponent,
     CreatePermissionObjComponent,
-    CreateUserPermissionComponent,
     GroupPermissionComponent,
     PermissionComponent,
     UserPermissionComponent,
     CreateMenuPermissionComponent,
+    DetailUserComponent,
   ],
   imports: [
     CommonModule,
@@ -38,7 +38,6 @@ import { CreateMenuPermissionComponent } from './create-menu-permission/create-m
     MainComponent,
     CreateGroupPermissionComponent,
     CreatePermissionObjComponent,
-    CreateUserPermissionComponent,
     GroupPermissionComponent,
     PermissionComponent,
     UserPermissionComponent,
