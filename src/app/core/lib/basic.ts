@@ -83,8 +83,8 @@ export class Basic {
     }
 
     public static sort(array, byField, type) {
-        if (type === "asc") array.sort((a, b) => parseFloat(a[byField]) - parseFloat(b[byField]));
-        else if (type === "desc") array.sort((a, b) => parseFloat(b[byField]) - parseFloat(a[byField]));
+        if (type === "asc") array.sort((a, b) => -a[byField].toString().localeCompare(b[byField].toString()));
+        else if (type === "desc") array.sort((a, b) => a[byField].toString().localeCompare(b[byField].toString()));
         return array;
     }
 
@@ -180,6 +180,12 @@ export class Basic {
         }); 
     }
 
+    public static isArrayObjIncludesPropertyOfObject(arr, object, property){
+        return arr.some(function(el) {
+            return el[property].id === object.id;
+        }); 
+    }
+
     public static isExistPermission(arr, object){
         return  arr.some(a => {
             return (a.​​​permObject.id === object.​​​permObject.id && a.​​​permissionGroup.id === object.​​​permissionGroup.id);
@@ -219,7 +225,7 @@ export class Basic {
     }
 
     public static sortArrayByArray(arrTarget: any, arrSort: string[]) {
-        
+        // arrTarget.sort((a, b) => arrSort.indexOf(a[0].key) - arrSort.indexOf(b[0].key));
         let result = [];
         
         arrSort.forEach(function(key) {
@@ -253,6 +259,12 @@ export class Basic {
         return returnObjIntersect;
     }
 
+    public static sortArrayObjectByArray(arrTarget: any, arrSort: string[], field: string, type: string) {
+        if(type == 'asc'){
+            return arrTarget.sort((a, b) => arrSort.indexOf(a[field]) - arrSort.indexOf(b[field]));
+        }
+        return arrTarget.sort((a, b) => arrSort.indexOf(b[field]) - arrSort.indexOf(a[field]));
+    }
 
     public static diffenceBetweenObjects(objTarget: object, objRemove: object) {
         var result = {};
