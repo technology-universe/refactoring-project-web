@@ -44,7 +44,12 @@
                                 </td> 
                             </tr>
                             <tr *ngFor="let item of allUsers | slice: (page-1) * pageSize : page * pageSize">
+<<<<<<< HEAD
                                 <td> 
+=======
+                                <td style="cursor: pointer;" 
+                                (click)="onSelect(item)"> 
+>>>>>>> 1955f6e5d (Fix: chi tiết người dùng)
                                     <img *ngIf="checkAvatarUrl(item.avatarUrl)" src="{{item.avatarUrl}}" class="img-fluid userlist-img" alt="">
                                     <span *ngIf="!checkAvatarUrl(item.avatarUrl) && item.firstName && item.lastName" class="avatar-title bg-primary">{{item.lastName.charAt(0)}}{{item.firstName.charAt(0)}}</span>
                                 </td>
