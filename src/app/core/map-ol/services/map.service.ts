@@ -55,19 +55,19 @@ export class MapOLService {
   private readonly GEOSERVER_WMS_API_URL = environment.GEOSERVER_URL + this.WORK_SPACE_NAME + '/wms';
   private readonly GEOSERVER_OWS_API_URL = environment.GEOSERVER_URL + this.WORK_SPACE_NAME + '/ows';
   private readonly MAPPROXY_URL = environment.MAPPROXY_URL;
-  private readonly MAPPROXY_WMTS_CAPABILITIES = environment.MAPPROXY_URL + '/wmts/1.0.0/WMTSCapabilities.xml';
+  private readonly MAPPROXY_WMTS_CAPABILITIES = environment.MAPPROXY_WMTS_CAPABILITIES;
   private readonly PROJCS_NAME_DEFAULT = SRID.WGS84.project;
   private readonly PROJCS_NAME = SRID.VN2000.project;
   private readonly CENTER_COORDINATES = environment.CENTER_COORDINATES?.split('$')?.length > 1 ? environment.CENTER_COORDINATES.split('$').splice(0, 2).map(Number) : [106.7, 11.15];
-  private readonly DEFAULT_ZOOM = 10;
-  private readonly MIN_ZOOM = 10;
-  private readonly MAX_ZOOM = 19;
-  private readonly MAX_RESOLUTION = 25;
+  private readonly DEFAULT_ZOOM = environment.DEFAULT_ZOOM;
+  private readonly MIN_ZOOM = environment.MIN_ZOOM;
+  private readonly MAX_ZOOM = environment.MAX_ZOOM;
+  private readonly MAX_RESOLUTION = environment.MAX_RESOLUTION;
   private readonly DEFAULT_DURATION = 400;
   private readonly INVALID_RANGE_RADIUS = 5;
   private readonly DISTRICT_LAYER = environment.DISTRICT_LAYER;
   private readonly WARD_LAYER = environment.WARD_LAYER;
-  private readonly CUSTOM_GRID = 'custom_grid';
+  private readonly CUSTOM_GRID = environment.CUSTOM_GRID;
   private readonly BLANK_IMAGE_BASE64 = 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVQYV2NgYAAAAAMAAWgmWQ0AAAAASUVORK5CYII=';
   private readonly WKT = environment.WKT.replace(/[$]/g, ',');
 
