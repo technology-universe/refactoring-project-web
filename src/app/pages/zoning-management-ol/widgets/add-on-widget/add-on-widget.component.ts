@@ -2,6 +2,7 @@ import { Component, AfterViewInit, ViewChild, Output, EventEmitter, Input } from
 import { GlobalVariables } from '@app/core/constant/global-variables';
 import { CaptureType } from '@app/core/map-ol/enums/capture-type';
 import { MeasureType } from '@app/core/map-ol/enums/measureType';
+import { environment } from '@env/environment';
 import { NgbModal, ModalDismissReasons, NgbModalRef } from '@ng-bootstrap/ng-bootstrap';
 
 @Component({
@@ -36,6 +37,7 @@ export class AddOnWidgetComponent implements AfterViewInit {
   closeResult: string;
   modalReference: NgbModalRef;
   provinceName = GlobalVariables.provinceName;
+  INFORMATION = environment.INFORMATION;
 
   private _isCapturing: boolean = false;
 

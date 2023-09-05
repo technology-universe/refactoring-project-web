@@ -3,6 +3,7 @@ import { NgbModal, ModalDismissReasons, NgbModalRef } from '@ng-bootstrap/ng-boo
 import { MeasureType } from '@app/core/map-ol/enums/measureType';
 import { CaptureType } from '@app/core/map-ol/enums/capture-type';
 import { GlobalVariables } from '@app/core/constant/global-variables';
+import { environment } from '@env/environment';
 
 @Component({
   selector: 'add-on-widget',
@@ -36,6 +37,7 @@ export class AddOnWidgetComponent implements AfterViewInit {
   closeResult: string;
   modalReference: NgbModalRef;
   provinceName = GlobalVariables.provinceName;
+  INFORMATION = environment.INFORMATION;
 
   private _isCapturing: boolean = false;
 
