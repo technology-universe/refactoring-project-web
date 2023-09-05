@@ -84,26 +84,15 @@
         <p class="text-center title">{{"map-infor_project_infor" | translate| replace:'{provinceName}':provinceName}}</p>
 
         <div class="text-center p-3">
-            <img src="assets/images/logo/logo-sct-new.png" class="img-fluid" alt="" width="120" height="120">
+            <img src="{{INFORMATION.INFO_LOGO}}" class="img-fluid" alt="" width="120" height="120">
         </div>
 
         <div class="content">
             <p class="text-center title mb-1">{{"map-infor_investor_title" | translate}}</p>
-            <p class="text-center subtitle mb-3">{{"map-infor_investor_name" | translate | replace:'{provinceName}':provinceName}}</p>
-            <p class="infor"><em class="mdi mdi-map-marker-star-outline pr-2"></em>{{"map-infor_investor_address" | translate | replace:'{provinceName}':provinceName}}</p>
-            <p class="infor"><em class="mdi mdi-email-variant pr-2"></em>{{"map-infor_investor_email" | translate}}</p>
-            <p class="infor"><em class="mdi mdi-phone-outline pr-2"></em>{{"map-infor_investor_contact" | translate}}</p>
-            <div class="contact">
-                <p class="infor">
-                    <em class="mdi mdi-office-building-outline pr-2"></em> 
-                    <span>{{"map-infor_investor_office" | translate}}</span>{{"map-infor_investor_office_phone" | translate}}
-                </p>
-                <p class="infor">
-                    <em class="mdi mdi-account-tie-outline pr-2"></em> 
-                    <span>{{"map-infor_investor_representative" | translate}}</span>{{"map-infor_investor_representative_infor" | translate}}
-                </p>
-            </div>
-            
+            <p class="text-center subtitle mb-3">{{INFORMATION.INFO_NAME}}</p>
+            <p class="infor"><em class="mdi mdi-map-marker-star-outline pr-2"></em>{{INFORMATION.INFO_ADDRESS}}</p>
+            <p class="infor"><em class="mdi mdi-email-variant pr-2"></em>{{"global_mail" | translate}}: {{INFORMATION.INFO_EMAIL}}</p>
+            <p class="infor"><em class="mdi mdi-phone-outline pr-2"></em>{{"auth_phone" | translate}}: {{INFORMATION.INFO_PHONE}}</p>            
         </div>
     </div>
 </ng-template>
