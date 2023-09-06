@@ -59,10 +59,10 @@ export class MapOLService {
   private readonly PROJCS_NAME_DEFAULT = SRID.WGS84.project;
   private readonly PROJCS_NAME = SRID.VN2000.project;
   private readonly CENTER_COORDINATES = environment.CENTER_COORDINATES?.split('$')?.length > 1 ? environment.CENTER_COORDINATES.split('$').splice(0, 2).map(Number) : [106.7, 11.15];
-  private readonly DEFAULT_ZOOM = environment.DEFAULT_ZOOM;
-  private readonly MIN_ZOOM = environment.MIN_ZOOM;
-  private readonly MAX_ZOOM = environment.MAX_ZOOM;
-  private readonly MAX_RESOLUTION = environment.MAX_RESOLUTION;
+  private readonly DEFAULT_ZOOM = !isNaN(Number(environment.DEFAULT_ZOOM)) ? Number(environment.DEFAULT_ZOOM) : 10;
+  private readonly MIN_ZOOM = !isNaN(Number(environment.MIN_ZOOM)) ? Number(environment.MIN_ZOOM) : 10;
+  private readonly MAX_ZOOM = !isNaN(Number(environment.MAX_ZOOM)) ? Number(environment.MAX_ZOOM) : 19;
+  private readonly MAX_RESOLUTION = !isNaN(Number(environment.MAX_RESOLUTION)) ? Number(environment.MAX_RESOLUTION) : 25;
   private readonly DEFAULT_DURATION = 400;
   private readonly INVALID_RANGE_RADIUS = 5;
   private readonly DISTRICT_LAYER = environment.DISTRICT_LAYER;
