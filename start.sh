@@ -8,7 +8,7 @@ if [ ! -z $BASE_HREF ]; then sed -i "s|<base href=\".*\">|<base href=\"$NS_BASE_
 
 # Find const in main js
 char=$(grep -Eo ';const\ [a-z]+="https' $mainFile | grep -Eo '[a-z]+=' | cut -d'=' -f1 | tail -1)
-if [ ! -z $char ]; then char="r"; fi
+if [ -z $char ]; then char="r"; fi
 if [ ! -z $WEB_HOST ]; then sed -i "s|const\ $char=\"http.[^,]*\"|const $char=\"$WEB_HOST\"|" $mainFile; fi
 if [ ! -z $API_LGSP ]; then sed -i "s|API_LGSP:[^,]*|API_LGSP:\"$API_LGSP\"|" $mainFile; fi
 if [ ! -z $ARCGIS_SERVER_URL ]; then sed -i "s|ARCGIS_SERVER_URL:[^,]*|ARCGIS_SERVER_URL:\"$ARCGIS_SERVER_URL\"|" $mainFile; fi
