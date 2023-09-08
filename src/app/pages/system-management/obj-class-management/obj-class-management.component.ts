@@ -404,7 +404,7 @@ export class ObjClassManagementComponent implements OnInit {
     const pageSize = this.objClassPagination.pageSize.toString();
     const searchKey = this.objClassPagination.searchKey;
     this._mainService
-      .getListObjClassV2ByOtherGroup(sortBy, sortOrder, pageIndex, pageSize, searchKey)
+      .getListPagingObjClassV2ByOtherGroup(sortBy, sortOrder, pageIndex, pageSize, searchKey)
       .subscribe(
         (rs) => {
           const result = rs as ApiReturnModel;

@@ -287,6 +287,7 @@
     "sidebar-menu-system_management_field-config_management": "Quản lý thuộc tính",
     "sidebar-menu-system_management_schedule": "Cấu hình lịch công tác",
     "sidebar-menu-system_management_objclass_extended": "Cấu hình thuộc tính mở rộng",
+    "sidebar-menu-system_management-dynamic_config": "Cấu hình dữ liệu lớp đối tượng",
     "sidebar-menu-inspection": "Thanh tra - kiểm tra",
     "sidebar-menu-inspection_management": "Quản lý Kết quả thanh kiểm tra",
     "sidebar-menu-inspection_team": "Quản lý đoàn thanh tra",
@@ -1447,7 +1448,14 @@
     "obj-class-management-field_constraint_field": "Ràng buộc bởi",
     "obj-class-management-field_constraint_value": "Giá trị ràng buộc",
     "obj-class-management-field_constraint_success": "Cấu hình ràng buộc thành công",
-    "obj-class-management-notify_select_layer": "Vui lòng chọn Lớp dữ liệu để cấu hình",
+    "obj-class-management-notify_select_layer": "Vui lòng chọn Lớp dữ liệu để cấu hình",    
+
+    "dynamic_config-title": "Cấu hình dữ liệu lớp đối tượng",
+    "dynamic_config-title-create": "Tạo mới",
+    "dynamic_config-title-update": "Cập nhật",
+    "dynamic_config-title-detail": "Thông tin chi tiết",
+    "dynamic_config-delete_title": "Chắc chắn xóa Dữ liệu lớp đối tượng?",
+    "dynamic_config-delete_subtitle": "Sau khi xóa thành công sẽ không thể khôi phục lại được và sẽ không còn hiệu lực nữa.",
 
     "validate_require": "Vui lòng nhập vào ",
     "validate_invalid": " không hợp lệ",

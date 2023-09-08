@@ -343,7 +343,7 @@ export class CreateComponent implements OnInit {
     const pageSize = this.objClassPagination.pageSize.toString();
     const searchKey = this.objClassPagination.searchKey;
     this._mainService
-      .getListObjClassV2ByOtherGroup(
+      .getListPagingObjClassV2ByOtherGroup(
         sortBy,
         sortOrder,
         pageIndex,

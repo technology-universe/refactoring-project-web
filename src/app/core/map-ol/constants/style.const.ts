@@ -101,6 +101,13 @@ export const DEFAULT_DRAW_LAYER_STYLE = new Style({
 });
 
 export const DEFAULT_DRAW_EXIST_LAYER_STYLE = new Style({
+  fill: new Fill({
+    color: 'rgba(0, 255, 0, 0.3)',
+  }),
+  stroke: new Stroke({
+    color: 'rgba(0, 255, 0, 1)',
+    width: 2,
+  }),
   image: new Circle({
     radius: 7,
     fill: new Fill({
