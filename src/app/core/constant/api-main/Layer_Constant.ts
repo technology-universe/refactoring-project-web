@@ -97,13 +97,24 @@ export const LayerConstant = {
     OBJ_CLASS_V2_GET_LIST_PAGING_BY_PARENT_CODE: "objclassv2/listpaging?parentObjClassCode={parentObjClassCode}&sortBy={sortBy}&sortOrder={sortOrder}&pageIndex={pageIndex}&pageSize={pageSize}&searchKey={searchKey}",
     OBJ_CLASS_V2_GET_LIST_OTHER_PAGING: "objclassv2/listOthersPaging?sortBy={sortBy}&sortOrder={sortOrder}&pageIndex={pageIndex}&pageSize={pageSize}&searchKey={searchKey}",
     OBJ_CLASS_V2_GET_LIST_BY_PARENT_CODE: "objclassv2?sortBy={sortBy}&sortOrder={sortOrder}&parentObjClassCode={parentObjClassCode}&searchKey={searchKey}",
-    OBJ_CLASS_V2_GET_LIST: "objclassv2?sortBy={sortBy}&sortOrder={sortOrder}&objClassGroupId={objClassGroupId}&funcModuleCodes={funcModuleCodes}&searchKey={searchKey}",
+    OBJ_CLASS_V2_GET_LIST: "objclassv2?sortBy={sortBy}&sortOrder={sortOrder}&objClassGroupId={objClassGroupId}&funcModuleCodes={funcModuleCodes}&searchKey={searchKey}&tableStatus={tableStatus}",
+    OBJ_CLASS_V2_GET_LIST_BY_OTHER_GROUP: "objclassv2?sortBy={sortBy}&sortOrder={sortOrder}&other=true&funcModuleCodes={funcModuleCodes}&searchKey={searchKey}&tableStatus={tableStatus}",
     OBJ_CLASS_V2_CRUD: "objclassv2",
 
     OBJ_FIELD_V2_GET_LIST_PAGING: "objfieldv2/listpaging?sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}&pageIndex={pageIndex}&pageSize={pageSize}&objClassCode={objClassCode}&objClassSubCode={objClassSubCode}",
     OBJ_FIELD_V2_GET_LIST_PAGING_BY_CODE: "objfieldv2/byCode?sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}&pageIndex={pageIndex}&pageSize={pageSize}&objClassCode={objClassCode}&objClassSubCode={objClassSubCode}&level={level}",
     OBJ_FIELD_V2_GET_LIST: "objfieldv2?sortBy={sortBy}&sortOrder={sortOrder}&objClassCode={objClassCode}&objClassSubCode={objClassSubCode}",
     OBJ_FIELD_V2_CRUD: "objfieldv2",
+
+    OBJ_FIELD_DYN_GET_LIST_PAGING: "DynObjField/listpaging?sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}&pageIndex={pageIndex}&pageSize={pageSize}&objClassCode={objClassCode}&objClassSubCode={objClassSubCode}&funcModuleCodes={funcModuleCodes}",
+    OBJ_FIELD_DYN_GET_LIST_PAGING_BY_CODE: "DynObjField/byCode?sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}&pageIndex={pageIndex}&pageSize={pageSize}&objClassCode={objClassCode}&objClassSubCode={objClassSubCode}&funcModuleCodes={funcModuleCodes}&level={level}",
+    OBJ_FIELD_DYN_GET_LIST: "DynObjField?sortBy={sortBy}&sortOrder={sortOrder}&objClassCode={objClassCode}&objClassSubCode={objClassSubCode}&funcModuleCodes={funcModuleCodes}",
+    OBJ_FIELD_DYN_CRUD: "DynObjField",
+
+    OBJ_FIELD_DYN_VIEW_GET_LIST_PAGING: "DynViewObjField/listpaging?sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}&pageIndex={pageIndex}&pageSize={pageSize}&objClassCode={objClassCode}",
+    OBJ_FIELD_DYN_VIEW_GET_LIST_PAGING_BY_CODE: "DynViewObjField/byCode?sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}&pageIndex={pageIndex}&pageSize={pageSize}&objClassCode={objClassCode}&level={level}",
+    OBJ_FIELD_DYN_VIEW_GET_LIST: "DynViewObjField?sortBy={sortBy}&sortOrder={sortOrder}&objClassCode={objClassCode}",
+    OBJ_FIELD_DYN_VIEW_CRUD: "DynViewObjField",
 
     OBJ_TYPE_V2_CRUD: "objtype",
 

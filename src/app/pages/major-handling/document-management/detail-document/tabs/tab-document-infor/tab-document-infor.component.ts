@@ -237,7 +237,7 @@ export class TabDocumentInforComponent implements OnInit {
     // })
   }
 
-  uploadFileDocumentByCode(fileList, attachmentCode) {
+  async uploadFileDocumentByCode(fileList, attachmentCode) {
     let fileUploadData = [];
     for (let item of fileList) {
       let itemFile = {
@@ -256,16 +256,7 @@ export class TabDocumentInforComponent implements OnInit {
       fileUploadData.push(itemFile);
     }
     let urlExtend = `?attachmentTypeCode=${attachmentCode}`;
-    this.documentService.uploadScanDocumentFile(fileUploadData, this.documentDetail.code, urlExtend).subscribe((rs) => {
-      let result = rs as ApiReturnModel;
-      if (result.code == 0) {
-        // this.toast.success(this.translate.instant("document-attach-document-success"));
-      } else {
-        if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
-      }
-    }, (error) => {
-      this.toast.error(error.message);
-    })
+    await this.documentService.uploadScanDocumentFile(fileUploadData, this.documentDetail.code, urlExtend).toPromise();
   }
   //#endregion
 
@@ -294,7 +285,7 @@ export class TabDocumentInforComponent implements OnInit {
             fud.fileURL = resultProcessing['data'].find(rf => rf.name == fud.fileName)?.downloadFileURI;
           }
         })
-        this.uploadFileDocumentByCode(this.fileUploadedProcessing, AttachmentType.Processing);
+        
       }
       if(this.fileUploadSignature.length > 0){
         const resultSignature = await this.planService.uploadFile(this.fileUploadSignature, this.docFileType).toPromise();
@@ -303,8 +294,9 @@ export class TabDocumentInforComponent implements OnInit {
             fud.fileURL = resultSignature['data'].find(rf => rf.name == fud.fileName)?.downloadFileURI;
           }
         })
-        this.uploadFileDocumentByCode(this.fileUploadedSignature, AttachmentType.Signature);
       }
+      await this.uploadFileDocumentByCode(this.fileUploadedProcessing, AttachmentType.Processing);
+      await this.uploadFileDocumentByCode(this.fileUploadedSignature, AttachmentType.Signature);
       this.submitData();
     } else {
       let fields = requirementData.invalidFields.join(", ");

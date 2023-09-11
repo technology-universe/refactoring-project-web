@@ -7,6 +7,8 @@ export class AutoFormRegex {
         return this.TextExtValidate(value, maxSize, minSize);
       case RegexType.TEXT:
         return this.TextValidate(value, maxSize, minSize);
+      case RegexType.UUID:
+        return this.UuidValidate(value);
       case RegexType.CODE:
         return this.CodeValidate(value, maxSize, minSize);
       case RegexType.MAIL:
@@ -59,6 +61,28 @@ export class AutoFormRegex {
       let valid =  pattern.test(value);
       if (!valid) {
         return " không hợp lệ. (Gợi ý: Chỉ chứa chữ (bao gồm in hoa và thường), số và các ký tự '_', '-', '(', ')', '.', ',', ';', '/')";
+      }
+      return null;
+    }
+  }
+
+  public static UuidValidate(value){ 
+    if (!value) return null;
+    else {
+      const uuidLength = 32;
+      //check length
+      if (value?.length !== uuidLength) {
+        return ' phải có đúng 32 ký tự.';
+      }
+
+      //validate regex
+      let pattern = new RegExp(/^[a-z,0-9]{8}[a-z,0-9]{4}[a-z,0-9]{4}[a-z,0-9]{4}[a-z,0-9]{12}$/);
+      let valid = pattern.test(value);
+      
+      let patternWithDash = new RegExp(/^[a-z,0-9]{8}-[a-z,0-9]{4}-[a-z,0-9]{4}-[a-z,0-9]{4}-[a-z,0-9]{12}$/);
+      let validWithDash = patternWithDash.test(value);
+      if (!valid && !validWithDash) {
+        return " không hợp lệ. (Gợi ý: Phải có đúng 32 ký tự gồm chữ, số)";
       }
       return null;
     }
