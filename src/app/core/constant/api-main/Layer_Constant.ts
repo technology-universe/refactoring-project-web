@@ -113,7 +113,7 @@ export const LayerConstant = {
 
     OBJ_FIELD_DYN_VIEW_GET_LIST_PAGING: "DynViewObjField/listpaging?sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}&pageIndex={pageIndex}&pageSize={pageSize}&objClassCode={objClassCode}",
     OBJ_FIELD_DYN_VIEW_GET_LIST_PAGING_BY_CODE: "DynViewObjField/byCode?sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}&pageIndex={pageIndex}&pageSize={pageSize}&objClassCode={objClassCode}&level={level}",
-    OBJ_FIELD_DYN_VIEW_GET_LIST: "DynViewObjField?sortBy={sortBy}&sortOrder={sortOrder}&objClassCode={objClassCode}",
+    OBJ_FIELD_DYN_VIEW_GET_LIST: "DynViewObjField?sortBy={sortBy}&sortOrder={sortOrder}&objClassCode={objClassCode}&enable={enable}",
     OBJ_FIELD_DYN_VIEW_CRUD: "DynViewObjField",
 
     OBJ_TYPE_V2_CRUD: "objtype",
