@@ -549,10 +549,11 @@ export class MainService {
     return this.http.get(url);
   }
 
-  public getListObjFieldDynView(sortBy = 'seqNum', sortOrder = 'asc', objClassCode = '') {
+  public getListObjFieldDynView(sortBy = 'seqNum', sortOrder = 'asc', objClassCode = '', enable = '') {
     const url = this.dynamicApiUrl.concat(LayerConstant.OBJ_FIELD_DYN_VIEW_GET_LIST)
     .replace('{sortBy}', sortBy)
     .replace('{sortOrder}', sortOrder)
+    .replace('{enable}', enable)
     .replace('{objClassCode}', objClassCode);
     return this.http.get(url);
   }

@@ -422,7 +422,7 @@ export class DynamicConfigComponent implements OnInit {
     if (!this.objClass?.code) return;
 
     this._mainService
-      .getListObjFieldDynView('seqNum', 'asc', this.objClass?.code)
+      .getListObjFieldDynView('seqNum', 'asc', this.objClass?.code, 'true')
       .subscribe(
         (rs) => {
           const result = rs as ApiReturnModel;
