@@ -78,6 +78,7 @@ export class AppComponent implements OnInit {
                 CacheAll.deleteCookie(CacheConst.USER_IMAGE);
                 CacheAll.deleteCookie(CacheConst.USER_DETAIL);
                 CacheAll.deleteCookie(CacheConst.USER_SESSION);
+                CacheAll.deleteCookie(CacheConst.IS_FIRST);
                 this._routerService.navigate(['auth'], { queryParams: {} });
               }
             },

@@ -284,6 +284,11 @@ export class MainService {
     return this.http.delete(url);
   }
 
+  public deleteMenuPermissionCascade(id) {
+    const url = this.systemApiUrl.concat(LayerConstant.MENU_PERMISSION_DELETE_CASCADE).replace('{id}', id);
+    return this.http.delete(url);
+  }
+
   public checkMenuPermission(path = '') {
     const url = this.systemApiUrl.concat(LayerConstant.MENU_PERMISSION_ACCEPT).replace('{path}', path);
     return this.http.get(url);
@@ -469,107 +474,6 @@ export class MainService {
 
   public deleteObjTypeV2(id) {
     const url = this.catApiUrl.concat(LayerConstant.OBJ_TYPE_V2_CRUD).concat(`/${id}`);
-    return this.http.delete(url);
-  }  
-
-  // ObjFieldDyn
-  public getListPagingObjFieldDyn(sortBy = 'name', sortOrder = 'asc', searchKey = '', pageIndex = '1', pageSize = '10', objClassCode = '', objClassSubCode = '', funcModuleCodes = '') {
-    const url = this.dynamicApiUrl.concat(LayerConstant.OBJ_FIELD_DYN_GET_LIST_PAGING)
-    .replace('{sortBy}', sortBy)
-    .replace('{sortOrder}', sortOrder)
-    .replace('{searchKey}', searchKey)
-    .replace('{pageIndex}', pageIndex)
-    .replace('{pageSize}', pageSize)
-    .replace('{objClassCode}', objClassCode)
-    .replace('{objClassSubCode}', objClassSubCode)
-    .replace('{funcModuleCodes}', funcModuleCodes);
-    return this.http.get(url);
-  }
-
-  public getListPagingObjFieldDynByCode(sortBy = 'name', sortOrder = 'asc', searchKey = '', pageIndex = '1', pageSize = '10', objClassCode = '', objClassSubCode = '', level = '1', funcModuleCodes = '') {
-    const url = this.dynamicApiUrl.concat(LayerConstant.OBJ_FIELD_DYN_GET_LIST_PAGING_BY_CODE)
-    .replace('{sortBy}', sortBy)
-    .replace('{sortOrder}', sortOrder)
-    .replace('{searchKey}', searchKey)
-    .replace('{pageIndex}', pageIndex)
-    .replace('{pageSize}', pageSize)
-    .replace('{objClassCode}', objClassCode)
-    .replace('{objClassSubCode}', objClassSubCode)
-    .replace('{funcModuleCodes}', funcModuleCodes)
-    .replace('{level}', level);
-    return this.http.get(url);
-  }
-
-  public getListObjFieldDyn(sortBy = 'seqNum', sortOrder = 'asc', objClassCode = '', objClassSubCode = '', funcModuleCodes = '') {
-    const url = this.dynamicApiUrl.concat(LayerConstant.OBJ_FIELD_DYN_GET_LIST)
-    .replace('{sortBy}', sortBy)
-    .replace('{sortOrder}', sortOrder)
-    .replace('{objClassCode}', objClassCode)
-    .replace('{objClassSubCode}', objClassSubCode)
-    .replace('{funcModuleCodes}', funcModuleCodes);
-    return this.http.get(url);
-  }
-
-  public createObjFieldDyn(data: ObjFieldDynModel) {
-    const url = this.dynamicApiUrl.concat(LayerConstant.OBJ_FIELD_DYN_CRUD);
-    return this.http.post(url, data);
-  }
-
-  public updateObjFieldDyn(data: ObjFieldDynModel) {
-    const url = this.dynamicApiUrl.concat(LayerConstant.OBJ_FIELD_DYN_CRUD).concat(`/${data.id}`);
-    return this.http.put(url, data);
-  }
-
-  public deleteObjFieldDyn(id) {
-    const url = this.dynamicApiUrl.concat(LayerConstant.OBJ_FIELD_DYN_CRUD).concat(`/${id}`);
-    return this.http.delete(url);
-  }
-  
-  // ObjFieldDynView
-  public getListPagingObjFieldDynView(sortBy = 'name', sortOrder = 'asc', searchKey = '', pageIndex = '1', pageSize = '10', objClassCode = '') {
-    const url = this.dynamicApiUrl.concat(LayerConstant.OBJ_FIELD_DYN_VIEW_GET_LIST_PAGING)
-    .replace('{sortBy}', sortBy)
-    .replace('{sortOrder}', sortOrder)
-    .replace('{searchKey}', searchKey)
-    .replace('{pageIndex}', pageIndex)
-    .replace('{pageSize}', pageSize)
-    .replace('{objClassCode}', objClassCode);
-    return this.http.get(url);
-  }
-
-  public getListPagingObjFieldDynViewByCode(sortBy = 'name', sortOrder = 'asc', searchKey = '', pageIndex = '1', pageSize = '10', objClassCode = '', level = '1') {
-    const url = this.dynamicApiUrl.concat(LayerConstant.OBJ_FIELD_DYN_VIEW_GET_LIST_PAGING_BY_CODE)
-    .replace('{sortBy}', sortBy)
-    .replace('{sortOrder}', sortOrder)
-    .replace('{searchKey}', searchKey)
-    .replace('{pageIndex}', pageIndex)
-    .replace('{pageSize}', pageSize)
-    .replace('{objClassCode}', objClassCode)
-    .replace('{level}', level);
-    return this.http.get(url);
-  }
-
-  public getListObjFieldDynView(sortBy = 'seqNum', sortOrder = 'asc', objClassCode = '', enable = '') {
-    const url = this.dynamicApiUrl.concat(LayerConstant.OBJ_FIELD_DYN_VIEW_GET_LIST)
-    .replace('{sortBy}', sortBy)
-    .replace('{sortOrder}', sortOrder)
-    .replace('{enable}', enable)
-    .replace('{objClassCode}', objClassCode);
-    return this.http.get(url);
-  }
-
-  public createObjFieldDynView(data: ObjFieldDynViewModel) {
-    const url = this.dynamicApiUrl.concat(LayerConstant.OBJ_FIELD_DYN_VIEW_CRUD);
-    return this.http.post(url, data);
-  }
-
-  public updateObjFieldDynView(data: ObjFieldDynViewModel) {
-    const url = this.dynamicApiUrl.concat(LayerConstant.OBJ_FIELD_DYN_VIEW_CRUD).concat(`/${data.id}`);
-    return this.http.put(url, data);
-  }
-
-  public deleteObjFieldDynView(id) {
-    const url = this.dynamicApiUrl.concat(LayerConstant.OBJ_FIELD_DYN_VIEW_CRUD).concat(`/${id}`);
     return this.http.delete(url);
   }
 

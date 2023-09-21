@@ -48,6 +48,22 @@
   }
 }
 
+#message-modal {
+  button {
+    width: 40%;
+    min-width: 9rem;
+  }
+}
+
+@media screen and (max-width: 960px) {
+  #message-modal {
+    button {
+      width: 100%;
+      margin-bottom: 0.5rem;
+    }
+  }
+}
+
 @media (max-width: 992px) {
   .toggle-button {
     display: none;

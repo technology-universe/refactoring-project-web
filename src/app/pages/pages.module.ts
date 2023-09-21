@@ -11,6 +11,9 @@ import { PagesRoutingModule } from './pages-routing.module';
 import { PagesComponent } from './pages.component';
 import { SidebarComponent } from '@app/shared/sidebar/sidebar.component';
 import { FooterComponent } from '@app/shared/footer/footer.component';
+import { ToastModule } from 'primeng/toast';
+import { ButtonModule } from 'primeng/button';
+import { RippleModule } from 'primeng/ripple';
 
 @NgModule({
   declarations: [PagesComponent, SidebarComponent, FooterComponent],
@@ -23,6 +26,9 @@ import { FooterComponent } from '@app/shared/footer/footer.component';
     HighchartsChartModule,
     ReusedModule,
     SharedModule,
+    ToastModule,
+    ButtonModule,
+    RippleModule,
   ],
 })
 export class PagesModule {}
