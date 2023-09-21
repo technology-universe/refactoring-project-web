@@ -153,7 +153,7 @@ export class PagesComponent implements OnInit {
 
     const isFirstCookie = CacheAll.getCookie(CacheConst.IS_FIRST);
     const isFirst = JSON.parse(isFirstCookie ? isFirstCookie : 'true');
-    if (!isFirst) {
+    if (isFirst) {
       this.messageService.add({
         key: 'c',
         sticky: true,
