@@ -152,7 +152,7 @@ export class PagesComponent implements OnInit {
     this.getListMenu();
 
     const isFirstCookie = CacheAll.getCookie(CacheConst.IS_FIRST);
-    const isFirst = JSON.parse(isFirstCookie ? isFirstCookie : 'true');
+    const isFirst = JSON.parse(isFirstCookie ? isFirstCookie : 'false');
     if (isFirst) {
       this.messageService.add({
         key: 'c',
