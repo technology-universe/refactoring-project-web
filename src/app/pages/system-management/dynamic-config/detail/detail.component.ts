@@ -138,8 +138,8 @@ export class DetailComponent implements OnInit {
   private _loadListObjField() {
     if (!this.objClass?.code) return;
 
-    this._mainService
-      .getListObjFieldDynView('seqNum', 'asc', this.objClass?.code, 'true')
+    this._dynamicService
+      .getListViewObjectField('seqNum', 'asc', this.objClass?.code, 'true')
       .subscribe(
         (rs) => {
           let result = rs as ApiReturnModel;
@@ -161,7 +161,7 @@ export class DetailComponent implements OnInit {
     if (!this.dataId || !this.objClass?.code || !this.funcModule?.code) return;
 
     this._dynamicService
-      .getObjClassById(
+      .getObjectById(
         this.dataId,
         this.objClass?.code,
         this.objClass?.subCode ?? '',
@@ -187,7 +187,7 @@ export class DetailComponent implements OnInit {
     if (!this.funcModule?.code || !this.objClass?.code) return;
 
     this._dynamicService
-      .deleteObjClass(
+      .deleteObject(
         id,
         this.objClass?.code,
         this.objClass?.subCode ?? '',
