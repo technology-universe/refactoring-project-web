@@ -1,0 +1,250 @@
+<div class="detail-page">
+  <div class="row">
+    <div class="col-12">
+      <div class="group-right-items row">
+        <form class="app-search mr-2">
+          <div class="position-relative">
+            <searchbox
+              [id]="'searchInsTradeSector'"
+              [value]="searchKey"
+              (onSearch)="handleSearch($event)"
+            ></searchbox>
+          </div>
+        </form>
+        <button
+          class="btn btn-info btnHeader"
+          (click)="handleGoToHidePage($event)"
+        >
+          <em class="mdi mdi-eye-off"></em> {{ 'hide' | translate }}
+        </button>
+        <button
+          class="btn btn-primary btnHeader"
+          (click)="handleGoToCreatePage($event)"
+        >
+          <em class="mdi mdi-plus"></em> {{ 'global_create' | translate }}
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <div class="row mt-4">
+    <div class="col-12 text-right">
+      <span class="badge---badge-success"
+        ><strong class="font-8"
+          >{{ 'global_amount' | translate }} : {{ totalRecords }}</strong
+        ></span
+      >
+    </div>
+    <div class="col-12">
+      <div class="table-responsive">
+        <p-treeTable
+          [columns]="listObjField"
+          [value]="treeNodes"
+          [resizableColumns]="true"
+          [autoLayout]="true"
+          columnResizeMode="expand"
+          styleClass="p-treetable-sm"
+          [scrollable]="true"
+          scrollHeight="calc(60vh - 100px)"
+          class="p-treetable"
+        >
+          <ng-template pTemplate="colgroup" let-columns>
+            <colgroup>
+              <col [style]="'width: 40px'" />
+              <col [style]="'width: 100px'" />
+              <col [style]="'width: 80px'" />
+              <ng-container *ngFor="let column of columns">
+                <col [style]="'width: 200px'" />
+              </ng-container>
+            </colgroup>
+          </ng-template>
+          <ng-template pTemplate="header" let-columns>
+            <tr>
+              <th class="index-col text-center" scope="col"></th>
+              <th class="action-col text-center">
+                {{ 'global_action' | translate }}
+              </th>
+              <th class="action-col text-center">
+                {{ 'hide-show' | translate }}
+              </th>
+              <th
+                class="text-center"
+                scope="col"
+                *ngFor="let column of columns"
+              >
+                {{ column.name | translate }}
+              </th>
+            </tr>
+          </ng-template>
+          <ng-template
+            pTemplate="body"
+            let-rowNode
+            let-rowData="rowData"
+            let-columns="columns"
+          >
+            <tr>
+              <td style="white-space: nowrap">
+                <p-treeTableToggler [rowNode]="rowNode"></p-treeTableToggler>
+              </td>
+              <td class="text-center">
+                <button
+                  class="btn btn-action"
+                  title="{{ 'global_detail' | translate }}"
+                  (click)="handleGoToDetailPage(rowData)"
+                >
+                  <span class="mdi mdi-information text-info"></span>
+                </button>
+                <button
+                  class="btn btn-action"
+                  title="{{ 'global_edit' | translate }}"
+                  (click)="handleGoToEditPage(rowData)"
+                >
+                  <span class="mdi mdi-pencil text-primary"></span>
+                </button>
+                <button
+                  class="btn btn-action"
+                  title="{{ 'global_delete' | translate }}"
+                  (click)="handleOpenDeleteModal(rowData)"
+                >
+                  <span class="mdi mdi-delete text-danger"></span>
+                </button>
+              </td>
+              <td class="text-center">
+                <button
+                  class="btn btn-action"
+                  title="{{ 'hide' | translate }}"
+                  (click)="handleToggleHide(rowData)"
+                >
+                  <span class="mdi mdi-eye text-success"></span>
+                </button>
+              </td>
+              <td
+                class="text-center"
+                scope="col"
+                *ngFor="let column of columns"
+              >
+                <div
+                  *ngIf="renderDisplayValue(column, rowData)"
+                  class="content"
+                >
+                  {{ renderDisplayValue(column, rowData) }}
+                </div>
+                <div
+                  *ngIf="!renderDisplayValue(column, rowData)"
+                  class="text-truncate text-gray text-small"
+                >
+                  <em>{{ 'global_no-infor' | translate }}</em>
+                </div>
+              </td>
+            </tr>
+          </ng-template>
+        </p-treeTable>
+
+        <!-- <perfect-scrollbar
+          [config]="scrollbarConfig"
+          style="height: calc(100vh - 20.5em)"
+          *ngIf="totalRecords > 0"
+        >
+          <table class="table table-hover">
+            <thead class="table-light header-table-fix">
+              <tr class="text-center">
+                <th class="index-col" scope="col">
+                  {{ 'global_order_num-min' | translate }}
+                </th>
+                <th class="action-col">
+                  {{ 'global_action' | translate }}
+                </th>
+                <th class="action-col">
+                  {{ 'hide-show' | translate }}
+                </th>
+                <th scope="col" *ngFor="let objField of listObjField">
+                  {{ objField.name }}
+                </th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr *ngFor="let item of listData; index as i" class="text-center">
+                <td>{{ calcOrderNum(i) }}</td>
+                <td>
+                  <button
+                    class="btn btn-action"
+                    title="{{ 'global_detail' | translate }}"
+                    (click)="handleGoToDetailPage(item)"
+                  >
+                    <span class="mdi mdi-information text-info"></span>
+                  </button>
+                  <button
+                    class="btn btn-action"
+                    title="{{ 'global_edit' | translate }}"
+                    (click)="handleGoToEditPage(item)"
+                  >
+                    <span class="mdi mdi-pencil text-primary"></span>
+                  </button>
+                  <button
+                    class="btn btn-action"
+                    title="{{ 'global_delete' | translate }}"
+                    (click)="handleOpenDeleteModal(item)"
+                  >
+                    <span class="mdi mdi-delete text-danger"></span>
+                  </button>
+                </td>
+                <td class="text-center">
+                  <button
+                    class="btn btn-action"
+                    title="{{ 'hide' | translate }}"
+                    (click)="handleToggleHide(item)"
+                  >
+                    <span class="mdi mdi-eye text-success"></span>
+                  </button>
+                </td>
+                <td
+                  class="text-break"
+                  scope="col"
+                  *ngFor="let objField of listObjField"
+                >
+                  <div
+                    *ngIf="renderDisplayValue(objField, item)"
+                    class="content"
+                  >
+                    {{ renderDisplayValue(objField, item) }}
+                  </div>
+                  <div
+                    *ngIf="!renderDisplayValue(objField, item)"
+                    class="text-truncate text-gray text-small"
+                  >
+                    <em>{{ 'global_no-infor' | translate }}</em>
+                  </div>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </perfect-scrollbar> -->
+        <div class="mt-2" *ngIf="totalRecords == 0">
+          <em class="not-found-content">{{
+            'global_not-found' | translate
+          }}</em>
+        </div>
+        <ngb-pagination
+          *ngIf="totalRecords > 0"
+          [(page)]="page"
+          (pageChange)="handleChangePage($event)"
+          [pageSize]="pageSize"
+          [collectionSize]="totalRecords"
+          [boundaryLinks]="true"
+          [maxSize]="5"
+          [rotate]="true"
+          [ellipses]="false"
+          aria-label="Default pagination"
+          class="pt-3 pagination-rounded d-flex justify-content-end"
+        >
+        </ngb-pagination>
+      </div>
+    </div>
+  </div>
+</div>
+<confirm-modal
+  (onClick)="handleSubmitDelete($event)"
+  [title]="title"
+  [content]="subTitle"
+  [type]="modalType"
+></confirm-modal>

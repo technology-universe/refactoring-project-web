@@ -1,0 +1,29 @@
+<div class="content-wrapper">
+  <div class="page-header">
+    <h3 class="page-title text-uppercase">
+      <button
+        class="btn btn-exit"
+        title="{{ 'global_back' | translate }}"
+        (click)="handleBack()"
+      >
+        <em class="mdi mdi-keyboard-backspace"></em>
+      </button>
+    </h3>
+  </div>
+  <div class="card">
+    <div class="card-body">
+      <div class="detail-page">
+        <div class="title">
+          <span>{{ 'global_detail' | translate }}</span>
+        </div>
+        <div class="pr-5 pl-5">
+          <view-detail
+            [objFields]="listObjField"
+            [notShowFields]="notShowingFields"
+            [data]="showingData"
+          ></view-detail>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

@@ -14,6 +14,8 @@ import { ProcessTimeComponent } from './shared-category/process-time/process-tim
 import { AttachedFileTypeComponent } from './shared-category/attached-file-type/attached-file-type.component';
 import { FileStatusComponent } from './shared-category/file-status/file-status.component';
 import { EnterpriseComponent } from './shared-category/enterprise/enterprise.component';
+import { AreaGuard } from '@app/core/guard/area.guard';
+import { ProvinceCode } from '@app/shared/enums/province-code.enum';
 
 const routes: Routes = [
   {
@@ -36,6 +38,7 @@ const routes: Routes = [
       { path: '13', canActivate: [AuthGuard], component: AttachedFileTypeComponent },
       { path: '14', canActivate: [AuthGuard], component: ProcessTimeComponent },
       { path: '15', canLoad: [AuthGuard], loadChildren: () => import('./shared-category/career/career.module').then(m => m.CareerModule) },
+      { path: 'dyn/:code', canLoad: [AuthGuard, AreaGuard], loadChildren: () => import('./shared-category/dynamic-form/dynamic-form.module').then(m => m.DynamicFormModule), data: {provinceCode: ProvinceCode.VTU} },
 
       { path: ':id', canActivate: [AuthGuard], component: SharedCategoryComponent }
     ]
@@ -74,8 +77,10 @@ const routes: Routes = [
       { path: '26', canLoad: [AuthGuard], loadChildren: () => import('./iat-category/ins-field/ins-field.module').then(m => m.InsFieldModule) },
       { path: '27', canLoad: [AuthGuard], loadChildren: () => import('./iat-category/commer-field/commer-field.module').then(m => m.CommerFieldModule) },
       { path: '28', canLoad: [AuthGuard], loadChildren: () => import('./iat-category/energy-field/energy-field.module').then(m => m.EnergyFieldModule) },
+
+      { path: 'dyn/:code', canLoad: [AuthGuard, AreaGuard], loadChildren: () => import('./iat-category/dynamic-form/dynamic-form.module').then(m => m.DynamicFormModule), data: {provinceCode: ProvinceCode.VTU} },
     ]
-  }
+  },
 ];
 
 @NgModule({
