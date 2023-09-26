@@ -1,10 +1,11 @@
 import { ObjFieldDynModel } from '@app/shared/models/main.model';
-import { Basic } from "@core/lib/basic";
-import { AutoFormDataModel, ParentCmbUIModel, ParentMeasureCmbUIModel } from "@reused/shared/models/popup.model";
+import { Basic } from '@core/lib/basic';
 import {
-  LayerFieldsModel,
-  DataRequirementResultModel,
-} from "@shared/models/layerlist.model";
+  AutoFormDataModel,
+  ParentCmbUIModel,
+  ParentMeasureCmbUIModel,
+} from '@reused/shared/models/popup.model';
+import { DataRequirementResultModel } from '@shared/models/layerlist.model';
 
 export class AutoFormProcessDynamic {
   public static FormatToShowing(
@@ -16,22 +17,24 @@ export class AutoFormProcessDynamic {
   ) {
     let returnData = {};
     for (let field of objFields) {
+      const fieldCode = field?.code;
+      if (!fieldCode) continue;
+
       if (notShowingTextView) {
-        if (field.componentUI === "TextView") {
-          notShowingFields.push(field.code.toLowerCase());
+        if (field.componentUI === 'TextView') {
+          notShowingFields.push(fieldCode.toLowerCase());
         }
       }
-      if (checkShowingField(field.code, notShowingFields)) {
-              
+      if (checkShowingField(fieldCode, notShowingFields)) {
         let getParentCmbUI: ParentCmbUIModel = {
-          code: "",
-          queryParam: "",
+          code: '',
+          queryParam: '',
         };
 
         let getParentMeasureCmbUI: ParentMeasureCmbUIModel = {
           isMeasureUnit: false,
-          parentComponentUI: ""
-        }
+          parentComponentUI: '',
+        };
 
         if (Basic.checkValidJSONString(field.extra)) {
           const json = JSON.parse(field.extra);
@@ -47,73 +50,75 @@ export class AutoFormProcessDynamic {
             getParentMeasureCmbUI = {
               isMeasureUnit: isMeasureUnit,
               parentComponentUI: parentComponentUI,
-            }
+            };
           }
-
         }
 
-        if (field.dataType === "uuid" ||
-            field.dataType === "string" ||
-            field.dataType === "code" ||
-            field.dataType === "mail" ||
-            field.dataType === "phone")
-          returnData[field.code] = {
+        if (
+          field.dataType === 'uuid' ||
+          field.dataType === 'string' ||
+          field.dataType === 'code' ||
+          field.dataType === 'mail' ||
+          field.dataType === 'phone'
+        )
+          returnData[fieldCode] = {
             type: field.dataType,
             name: field.name,
             seqNumber: field.seqNum,
-            value: isCreateForm ? null : data?.[field.code],
-            apiUrl: field.apiURL ? field.apiURL : "",
-            componentUi: field.componentUI ? field.componentUI : "",
-            required: typeof field.required == "number" ? field.required : 0,
-            parentCode: field.parentCode ? field.parentCode : "",
-            parentCondition: field.parentCondition ? field.parentCondition : "",
-            preventEdit: typeof field.preventEdit == "number" ? field.preventEdit : 0,
-            regex: field.validateRegex ? field.validateRegex : field.dataType === "uuid" ? "UUID" : field.code.toUpperCase(),
-            maxSize: typeof field.maxSize == "number" ? field.maxSize : null,
-            minSize: typeof field.minSize == "number" ? field.minSize : null,
-            maxValue: field.maxValue ? field.maxValue : "",
-            minValue: field.minValue ? field.minValue : "",
+            value: isCreateForm ? null : data?.[fieldCode],
+            apiUrl: field.apiURL ? field.apiURL : '',
+            componentUi: field.componentUI ? field.componentUI : '',
+            required: typeof field.required == 'number' ? field.required : 0,
+            parentCode: field.parentCode ? field.parentCode : '',
+            parentCondition: field.parentCondition ? field.parentCondition : '',
+            preventEdit:
+              typeof field.preventEdit == 'number' ? field.preventEdit : 0,
+            regex: field.validateRegex
+              ? field.validateRegex
+              : field.dataType === 'uuid'
+              ? 'UUID'
+              : fieldCode.toUpperCase(),
+            maxSize: typeof field.maxSize == 'number' ? field.maxSize : null,
+            minSize: typeof field.minSize == 'number' ? field.minSize : null,
+            maxValue: field.maxValue ? field.maxValue : '',
+            minValue: field.minValue ? field.minValue : '',
             parentCmbUI: getParentCmbUI,
             parentMeasureCmbUI: getParentMeasureCmbUI,
           } as AutoFormDataModel;
 
-        if (field.componentUI == "Combobox(SingleChoice)") {
+        if (field.componentUI == 'Combobox(SingleChoice)') {
           let value;
           if (isCreateForm) value = null;
-          else
-            value = data?.[field.code]
-              ? data?.[field.code].code
-              : null;
-              
-          returnData[field.code] = {
+          else value = data?.[fieldCode] ? data?.[fieldCode].code : null;
+
+          returnData[fieldCode] = {
             type: field.dataType,
             name: field.name,
             seqNumber: field.seqNum,
             value: value,
-            apiUrl: field.apiURL ? field.apiURL : "",
-            componentUi: field.componentUI ? field.componentUI : "",
-            required: typeof field.required == "number" ? field.required : 0,
-            parentCode: field.parentCode ? field.parentCode : "",
-            parentCondition: field.parentCondition ? field.parentCondition : "",
+            apiUrl: field.apiURL ? field.apiURL : '',
+            componentUi: field.componentUI ? field.componentUI : '',
+            required: typeof field.required == 'number' ? field.required : 0,
+            parentCode: field.parentCode ? field.parentCode : '',
+            parentCondition: field.parentCondition ? field.parentCondition : '',
             preventEdit:
-              typeof field.preventEdit == "number" ? field.preventEdit : 0,
-            regex: field.validateRegex ? field.validateRegex : "",
-            maxSize: typeof field.maxSize == "number" ? field.maxSize : null,
-            minSize: typeof field.minSize == "number" ? field.minSize : null,
-            maxValue: field.maxValue ? field.maxValue : "",
-            minValue: field.minValue ? field.minValue : "",
+              typeof field.preventEdit == 'number' ? field.preventEdit : 0,
+            regex: field.validateRegex ? field.validateRegex : '',
+            maxSize: typeof field.maxSize == 'number' ? field.maxSize : null,
+            minSize: typeof field.minSize == 'number' ? field.minSize : null,
+            maxValue: field.maxValue ? field.maxValue : '',
+            minValue: field.minValue ? field.minValue : '',
             parentCmbUI: getParentCmbUI,
             parentMeasureCmbUI: getParentMeasureCmbUI,
           } as AutoFormDataModel;
         }
 
-        if (field.componentUI == "Combobox(MultiChoice)") {
+        if (field.componentUI == 'Combobox(MultiChoice)') {
           let value;
           if (isCreateForm) {
             value = null;
           } else {
-            let currentValue = data?.[field.code]
-              ? data?.[field.code] : null;
+            let currentValue = data?.[fieldCode] ? data?.[fieldCode] : null;
             if (currentValue) {
               value = [];
               for (let item of currentValue) {
@@ -123,148 +128,165 @@ export class AutoFormProcessDynamic {
               value = null;
             }
           }
-          
-          returnData[field.code] = {
-            type: "ArrayObjType",
+
+          returnData[fieldCode] = {
+            type: 'ArrayObjType',
             name: field.name,
             seqNumber: field.seqNum,
             value: isCreateForm ? null : value, //dạng string[]
-            apiUrl: field.apiURL ? field.apiURL : "",
-            componentUi: field.componentUI ? field.componentUI : "",
-            required: typeof field.required == "number" ? field.required : 0,
-            parentCode: field.parentCode ? field.parentCode : "",
-            parentCondition: field.parentCondition ? field.parentCondition : "",
+            apiUrl: field.apiURL ? field.apiURL : '',
+            componentUi: field.componentUI ? field.componentUI : '',
+            required: typeof field.required == 'number' ? field.required : 0,
+            parentCode: field.parentCode ? field.parentCode : '',
+            parentCondition: field.parentCondition ? field.parentCondition : '',
             preventEdit:
-              typeof field.preventEdit == "number" ? field.preventEdit : 0,
-            regex: field.validateRegex ? field.validateRegex : "",
-            maxSize: typeof field.maxSize == "number" ? field.maxSize : null,
-            minSize: typeof field.minSize == "number" ? field.minSize : null,
-            maxValue: field.maxValue ? field.maxValue : "",
-            minValue: field.minValue ? field.minValue : "",
+              typeof field.preventEdit == 'number' ? field.preventEdit : 0,
+            regex: field.validateRegex ? field.validateRegex : '',
+            maxSize: typeof field.maxSize == 'number' ? field.maxSize : null,
+            minSize: typeof field.minSize == 'number' ? field.minSize : null,
+            maxValue: field.maxValue ? field.maxValue : '',
+            minValue: field.minValue ? field.minValue : '',
             parentCmbUI: getParentCmbUI,
             parentMeasureCmbUI: getParentMeasureCmbUI,
           } as AutoFormDataModel;
         }
 
         if (
-          field.dataType === "Shape<double[]>" ||
-          field.dataType === "Shape<double[][][]>" ||
-          field.dataType === "GeoPoint" ||
-          field.dataType === "GeoPolygon"
+          field.dataType === 'Shape<double[]>' ||
+          field.dataType === 'Shape<double[][][]>' ||
+          field.dataType === 'GeoPoint' ||
+          field.dataType === 'GeoPolygon'
         ) {
-          const value = isCreateForm
-          ? null
-          : data?.[field.code];
-          const geoValue = { coordinates:
-          // Ex: POINT(570628.824312689 1239160.8581573) => [570628.824312689, 1239160.8581573]
-            field.dataType === "GeoPoint" ? value?.replace('POINT(', '')?.replace(')', '')?.split(' ').map(Number) :
-          // Ex: POLYGON((570628.824312689 1239160.8581573, 570628.824312689 1239160.8581573)) => [570628.824312689 1239160.8581573, 570628.824312689 1239160.8581573]
-            field.dataType === "GeoPolygon" ? value?.replace('POLYGON((', '')?.replace('))', '')?.replace(', ', ',')?.split(',')?.map(coordinate => coordinate?.split(' ')?.map(Number)) :
-            field.dataType === "Shape<double[]>" && value?.includes('POINT(') ? value?.replace('POINT(', '')?.replace(')', '')?.split(' ').map(Number) :
-            field.dataType === "Shape<double[][][]>" && value?.includes('POLYGON((') ? value?.replace('POINT(', '')?.replace(')', '')?.split(' ').map(Number) :
-            value,
+          const value = isCreateForm ? null : data?.[fieldCode];
+          const geoValue = {
+            coordinates:
+              // Ex: POINT(570628.824312689 1239160.8581573) => [570628.824312689, 1239160.8581573]
+              field.dataType === 'GeoPoint'
+                ? value
+                    ?.replace('POINT(', '')
+                    ?.replace(')', '')
+                    ?.split(' ')
+                    .map(Number)
+                : // Ex: POLYGON((570628.824312689 1239160.8581573, 570628.824312689 1239160.8581573)) => [570628.824312689 1239160.8581573, 570628.824312689 1239160.8581573]
+                field.dataType === 'GeoPolygon'
+                ? value
+                    ?.replace('POLYGON((', '')
+                    ?.replace('))', '')
+                    ?.replace(', ', ',')
+                    ?.split(',')
+                    ?.map((coordinate) => coordinate?.split(' ')?.map(Number))
+                : field.dataType === 'Shape<double[]>' &&
+                  value?.includes('POINT(')
+                ? value
+                    ?.replace('POINT(', '')
+                    ?.replace(')', '')
+                    ?.split(' ')
+                    .map(Number)
+                : field.dataType === 'Shape<double[][][]>' &&
+                  value?.includes('POLYGON((')
+                ? value
+                    ?.replace('POINT(', '')
+                    ?.replace(')', '')
+                    ?.split(' ')
+                    .map(Number)
+                : value,
           };
 
-          returnData[field.code] = {
+          returnData[fieldCode] = {
             type: field.dataType,
             name: field.name,
             seqNumber: field.seqNum,
             value: geoValue,
-            apiUrl: field.apiURL ? field.apiURL : "",
-            componentUi: field.componentUI ? field.componentUI : "",
-            required: typeof field.required == "number" ? field.required : 0,
-            parentCode: field.parentCode ? field.parentCode : "",
-            parentCondition: field.parentCondition ? field.parentCondition : "",
+            apiUrl: field.apiURL ? field.apiURL : '',
+            componentUi: field.componentUI ? field.componentUI : '',
+            required: typeof field.required == 'number' ? field.required : 0,
+            parentCode: field.parentCode ? field.parentCode : '',
+            parentCondition: field.parentCondition ? field.parentCondition : '',
             preventEdit:
-              typeof field.preventEdit == "number" ? field.preventEdit : 0,
-            regex: field.validateRegex ? field.validateRegex : "",
-            maxSize: typeof field.maxSize == "number" ? field.maxSize : null,
-            minSize: typeof field.minSize == "number" ? field.minSize : null,
-            maxValue: field.maxValue ? field.maxValue : "",
-            minValue: field.minValue ? field.minValue : "",
+              typeof field.preventEdit == 'number' ? field.preventEdit : 0,
+            regex: field.validateRegex ? field.validateRegex : '',
+            maxSize: typeof field.maxSize == 'number' ? field.maxSize : null,
+            minSize: typeof field.minSize == 'number' ? field.minSize : null,
+            maxValue: field.maxValue ? field.maxValue : '',
+            minValue: field.minValue ? field.minValue : '',
             parentCmbUI: getParentCmbUI,
             parentMeasureCmbUI: getParentMeasureCmbUI,
           } as AutoFormDataModel;
         }
 
         if (
-          field.dataType === "decimal" ||
-          field.dataType === "double" ||
-          field.dataType === "int" ||
-          field.dataType === "float"
+          field.dataType === 'decimal' ||
+          field.dataType === 'double' ||
+          field.dataType === 'int' ||
+          field.dataType === 'float'
         )
-          returnData[field.code] = {
+          returnData[fieldCode] = {
             type: field.dataType,
             name: field.name,
             seqNumber: field.seqNum,
-            value: isCreateForm
-            ? null
-            : data?.[field.code],
-            apiUrl: field.apiURL ? field.apiURL : "",
-            componentUi: field.componentUI ? field.componentUI : "",
-            required: typeof field.required == "number" ? field.required : 0,
-            parentCode: field.parentCode ? field.parentCode : "",
-            parentCondition: field.parentCondition ? field.parentCondition : "",
+            value: isCreateForm ? null : data?.[fieldCode],
+            apiUrl: field.apiURL ? field.apiURL : '',
+            componentUi: field.componentUI ? field.componentUI : '',
+            required: typeof field.required == 'number' ? field.required : 0,
+            parentCode: field.parentCode ? field.parentCode : '',
+            parentCondition: field.parentCondition ? field.parentCondition : '',
             preventEdit:
-              typeof field.preventEdit == "number" ? field.preventEdit : 0,
-            regex: field.validateRegex ? field.validateRegex : "",
-            maxSize: typeof field.maxSize == "number" ? field.maxSize : null,
-            minSize: typeof field.minSize == "number" ? field.minSize : null,
-            maxValue: field.maxValue ? field.maxValue : "",
-            minValue: field.minValue ? field.minValue : "",
+              typeof field.preventEdit == 'number' ? field.preventEdit : 0,
+            regex: field.validateRegex ? field.validateRegex : '',
+            maxSize: typeof field.maxSize == 'number' ? field.maxSize : null,
+            minSize: typeof field.minSize == 'number' ? field.minSize : null,
+            maxValue: field.maxValue ? field.maxValue : '',
+            minValue: field.minValue ? field.minValue : '',
             parentCmbUI: getParentCmbUI,
             parentMeasureCmbUI: getParentMeasureCmbUI,
           } as AutoFormDataModel;
 
-        if (field.dataType === "Date" ||
-            field.dataType === "date")
-          returnData[field.code] = {
+        if (field.dataType === 'Date' || field.dataType === 'date')
+          returnData[fieldCode] = {
+            type: field.dataType,
+            name: field.name,
+            seqNumber: field.seqNum,
+            value: isCreateForm ? null : data?.[fieldCode],
+            apiUrl: field.apiURL ? field.apiURL : '',
+            componentUi: field.componentUI ? field.componentUI : '',
+            required: typeof field.required == 'number' ? field.required : 0,
+            parentCode: field.parentCode ? field.parentCode : '',
+            parentCondition: field.parentCondition ? field.parentCondition : '',
+            preventEdit:
+              typeof field.preventEdit == 'number' ? field.preventEdit : 0,
+            regex: field.validateRegex ? field.validateRegex : '',
+            maxSize: typeof field.maxSize == 'number' ? field.maxSize : null,
+            minSize: typeof field.minSize == 'number' ? field.minSize : null,
+            maxValue: field.maxValue ? field.maxValue : '',
+            minValue: field.minValue ? field.minValue : '',
+            parentCmbUI: getParentCmbUI,
+            parentMeasureCmbUI: getParentMeasureCmbUI,
+          } as AutoFormDataModel;
+
+        if (
+          field.dataType === 'DateTime' ||
+          field.dataType === 'time' ||
+          field.dataType === 'Time'
+        )
+          returnData[fieldCode] = {
             type: field.dataType,
             name: field.name,
             seqNumber: field.seqNum,
             value: isCreateForm
               ? null
-              : data?.[field.code],
-            apiUrl: field.apiURL ? field.apiURL : "",
-            componentUi: field.componentUI ? field.componentUI : "",
-            required: typeof field.required == "number" ? field.required : 0,
-            parentCode: field.parentCode ? field.parentCode : "",
-            parentCondition: field.parentCondition ? field.parentCondition : "",
+              : Basic.DateTimeToDateTimeLocal(data?.[fieldCode]),
+            apiUrl: field.apiURL ? field.apiURL : '',
+            componentUi: field.componentUI ? field.componentUI : '',
+            required: typeof field.required == 'number' ? field.required : 0,
+            parentCode: field.parentCode ? field.parentCode : '',
+            parentCondition: field.parentCondition ? field.parentCondition : '',
             preventEdit:
-              typeof field.preventEdit == "number" ? field.preventEdit : 0,
-            regex: field.validateRegex ? field.validateRegex : "",
-            maxSize: typeof field.maxSize == "number" ? field.maxSize : null,
-            minSize: typeof field.minSize == "number" ? field.minSize : null,
-            maxValue: field.maxValue ? field.maxValue : "",
-            minValue: field.minValue ? field.minValue : "",
-            parentCmbUI: getParentCmbUI,
-            parentMeasureCmbUI: getParentMeasureCmbUI,
-          } as AutoFormDataModel;
-
-        if (field.dataType === "DateTime" ||
-            field.dataType === "time" ||
-            field.dataType === "Time")
-          returnData[field.code] = {
-            type: field.dataType,
-            name: field.name,
-            seqNumber: field.seqNum,
-            value: isCreateForm
-              ? null
-              : Basic.DateTimeToDateTimeLocal(
-                  data?.[field.code]
-                ),
-            apiUrl: field.apiURL ? field.apiURL : "",
-            componentUi: field.componentUI ? field.componentUI : "",
-            required: typeof field.required == "number" ? field.required : 0,
-            parentCode: field.parentCode ? field.parentCode : "",
-            parentCondition: field.parentCondition ? field.parentCondition : "",
-            preventEdit:
-              typeof field.preventEdit == "number" ? field.preventEdit : 0,
-            regex: field.validateRegex ? field.validateRegex : "",
-            maxSize: typeof field.maxSize == "number" ? field.maxSize : null,
-            minSize: typeof field.minSize == "number" ? field.minSize : null,
-            maxValue: field.maxValue ? field.maxValue : "",
-            minValue: field.minValue ? field.minValue : "",
+              typeof field.preventEdit == 'number' ? field.preventEdit : 0,
+            regex: field.validateRegex ? field.validateRegex : '',
+            maxSize: typeof field.maxSize == 'number' ? field.maxSize : null,
+            minSize: typeof field.minSize == 'number' ? field.minSize : null,
+            maxValue: field.maxValue ? field.maxValue : '',
+            minValue: field.minValue ? field.minValue : '',
             parentCmbUI: getParentCmbUI,
             parentMeasureCmbUI: getParentMeasureCmbUI,
           } as AutoFormDataModel;
@@ -282,24 +304,24 @@ export class AutoFormProcessDynamic {
     let obj = {};
     for (const [key, value] of Object.entries(data)) {
       let _value = value as any;
-      if (_value.componentUi == "Combobox(SingleChoice)") {
+      if (_value.componentUi == 'Combobox(SingleChoice)') {
         if (_value.value) {
-          if(key.toLowerCase() == 'nationality'){
+          if (key.toLowerCase() == 'nationality') {
             obj[key] = {
               code: _value.value,
-              code2: _value.value
+              code2: _value.value,
             };
-          }else{
+          } else {
             obj[key] = {
               code: _value.value,
             };
-          }  
+          }
         } else {
           obj[key] = null;
         }
       } else if (
-        _value.type == "ArrayObjType" &&
-        _value.componentUi == "Combobox(MultiChoice)"
+        _value.type == 'ArrayObjType' &&
+        _value.componentUi == 'Combobox(MultiChoice)'
       ) {
         if (_value.value) {
           let stringArr = _value.value as string[];
@@ -313,9 +335,9 @@ export class AutoFormProcessDynamic {
         } else {
           obj[key] = null;
         }
-      } else if (_value.type == "string" && _value.componentUi == "InputText") {
+      } else if (_value.type == 'string' && _value.componentUi == 'InputText') {
         obj[key] = Basic.trimAndRemoveDoubleSpace(_value.value);
-      } else if (_value.type == "DateTime") {
+      } else if (_value.type == 'DateTime') {
         obj[key] = Basic.DateTimeLocalToDateTime(_value.value);
       } else {
         // obj[key] = _value.value ? _value.value + "" : "";
@@ -329,24 +351,24 @@ export class AutoFormProcessDynamic {
     let obj = {};
     for (const [key, value] of Object.entries(data)) {
       let _value = value as any;
-      if (_value.componentUi == "Combobox(SingleChoice)") {
+      if (_value.componentUi == 'Combobox(SingleChoice)') {
         if (_value.value) {
-          if(key.toLowerCase() == 'nationality'){
+          if (key.toLowerCase() == 'nationality') {
             obj[key] = {
               code: _value.value,
-              code2: _value.value
+              code2: _value.value,
             };
-          }else{
+          } else {
             obj[key] = {
               code: _value.value,
             };
-          }  
+          }
         } else {
           obj[key] = null;
         }
       } else if (
-        _value.type == "ArrayObjType" &&
-        _value.componentUi == "Combobox(MultiChoice)"
+        _value.type == 'ArrayObjType' &&
+        _value.componentUi == 'Combobox(MultiChoice)'
       ) {
         if (_value.value) {
           let stringArr = _value.value as string[];
@@ -360,11 +382,14 @@ export class AutoFormProcessDynamic {
         } else {
           obj[key] = null;
         }
-      } else if (_value.type == "string" && _value.componentUi == "InputText") {
+      } else if (_value.type == 'string' && _value.componentUi == 'InputText') {
         obj[key] = Basic.trimAndRemoveDoubleSpace(_value.value);
-      } else if (_value.type == "DateTime") {
+      } else if (_value.type == 'DateTime') {
         obj[key] = Basic.DateTimeLocalToDateTime(_value.value);
-      } else if ((_value.type == "GeoPoint" || _value.type == "Shape<double[]>") && _value.componentUi == "GeoPoint") {
+      } else if (
+        (_value.type == 'GeoPoint' || _value.type == 'Shape<double[]>') &&
+        _value.componentUi == 'GeoPoint'
+      ) {
         const coordinate = _value?.value?.coordinates;
         if (coordinate?.length !== 2) {
           obj[key] = null;
@@ -373,13 +398,18 @@ export class AutoFormProcessDynamic {
         const coordinateStr = coordinate?.join(' ');
         const geoPointValue = `POINT(${coordinateStr})`;
         obj[key] = geoPointValue;
-      } else if ((_value.type == "GeoPolygon" || _value.type == "Shape<double[][][]>") && _value.componentUi == "GeoPolygon") {
+      } else if (
+        (_value.type == 'GeoPolygon' || _value.type == 'Shape<double[][][]>') &&
+        _value.componentUi == 'GeoPolygon'
+      ) {
         const listCoordinate = _value?.value?.coordinates;
         if (!listCoordinate?.length) {
           obj[key] = null;
           continue;
         }
-        const listFormattedCoordinate = listCoordinate?.[0]?.map(coordinate => coordinate?.join(' '));
+        const listFormattedCoordinate = listCoordinate?.[0]?.map((coordinate) =>
+          coordinate?.join(' ')
+        );
         const listFormattedCoordinateStr = listFormattedCoordinate?.join(', ');
         const geoPolygonValue = `POLYGON((${listFormattedCoordinateStr}))`;
         obj[key] = geoPolygonValue;
@@ -390,20 +420,20 @@ export class AutoFormProcessDynamic {
     }
     return obj;
   }
-  
+
   public static ProcessingDataToObjectReportForm(data) {
     let obj = {};
     for (const [key, value] of Object.entries(data)) {
       let _value = value as any;
-      if (_value.componentUi == "Combobox(SingleChoice)") {
+      if (_value.componentUi == 'Combobox(SingleChoice)') {
         if (_value.value) {
           obj[key] = _value.value;
         } else {
           obj[key] = null;
         }
       } else if (
-        _value.type == "ArrayObjType" &&
-        _value.componentUi == "Combobox(MultiChoice)"
+        _value.type == 'ArrayObjType' &&
+        _value.componentUi == 'Combobox(MultiChoice)'
       ) {
         if (_value.value) {
           let stringArr = _value.value as string[];
@@ -417,9 +447,9 @@ export class AutoFormProcessDynamic {
         } else {
           obj[key] = null;
         }
-      } else if (_value.type == "string" && _value.componentUi == "InputText") {
+      } else if (_value.type == 'string' && _value.componentUi == 'InputText') {
         obj[key] = Basic.trimAndRemoveDoubleSpace(_value.value);
-      } else if (_value.type == "DateTime") {
+      } else if (_value.type == 'DateTime') {
         obj[key] = Basic.DateTimeLocalToDateTime(_value.value);
       } else {
         // obj[key] = _value.value ? _value.value + "" : "";
@@ -430,10 +460,10 @@ export class AutoFormProcessDynamic {
   }
 
   public static checkFirstInputKey(key: string, data: any) {
-    let focusInput: string[] = ["string", "double", "int", "float"];
-    let focusFieldKey = "";
+    let focusInput: string[] = ['string', 'double', 'int', 'float'];
+    let focusFieldKey = '';
     for (const [key, value] of Object.entries(data)) {
-      if (focusInput.includes(value["type"].toLowerCase())) {
+      if (focusInput.includes(value['type'].toLowerCase())) {
         focusFieldKey = key;
         break;
       }
@@ -449,8 +479,8 @@ export class AutoFormProcessDynamic {
       let _value = value as any;
       if (
         (_value.required == 1 || _value.required == 3) &&
-        ((typeof _value.value != "number" && !_value.value) ||
-          (typeof _value.value == "number" && _value.value == null))
+        ((typeof _value.value != 'number' && !_value.value) ||
+          (typeof _value.value == 'number' && _value.value == null))
       ) {
         isValidData = false;
         invalidFields.push(_value.name);
@@ -464,17 +494,16 @@ export class AutoFormProcessDynamic {
   }
 
   public static formatTextArea(text: string) {
-    return text.replace(/\r?\n/g, "<br />");
+    return text.replace(/\r?\n/g, '<br />');
   }
 
   public static updateQueryStringParameter(uri, key, value) {
-    var re = new RegExp("([?&])" + key + "=.*?(&|$)", "i");
-    var separator = uri.indexOf('?') !== -1 ? "&" : "?";
+    var re = new RegExp('([?&])' + key + '=.*?(&|$)', 'i');
+    var separator = uri.indexOf('?') !== -1 ? '&' : '?';
     if (uri.match(re)) {
-      return uri.replace(re, '$1' + key + "=" + value + '$2');
-    }
-    else {
-      return uri + separator + key + "=" + value;
+      return uri.replace(re, '$1' + key + '=' + value + '$2');
+    } else {
+      return uri + separator + key + '=' + value;
     }
   }
 }

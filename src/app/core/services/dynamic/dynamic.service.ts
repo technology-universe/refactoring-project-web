@@ -69,6 +69,40 @@ export class DynamicService {
     return this.http.get(url);
   }
 
+  getObjectByListId(listId, objClassCode) {
+    const data = {
+      objClassCode: objClassCode,
+      ids: listId,
+    };
+
+    const url = this._DYNAMIC_API_URL.concat(
+      DynamicConstant.LIST_OBJECT_BY_LIST_ID
+    );
+
+    return this.http.post(url, data);
+  }
+
+  getObjectGroupByParentObjectClassCode(
+    parentObjClassCode,
+    sortBy,
+    sortOrder,
+    objClassCode,
+    objClassSubCode,
+    funcModuleCodes,
+    searchKey
+  ) {
+    const url = this._DYNAMIC_API_URL
+      .concat(DynamicConstant.LIST_OBJECT_GROUP_BY_PARENT_OBJECT_CLASS_CODE)
+      .replace('{parentObjectClassCode}', parentObjClassCode)
+      .replace('{sortBy}', sortBy)
+      .replace('{sortOrder}', sortOrder)
+      .replace('{objClassCode}', objClassCode)
+      .replace('{objClassSubCode}', objClassSubCode)
+      .replace('{funcModuleCodes}', funcModuleCodes)
+      .replace('{searchKey}', searchKey);
+    return this.http.get(url);
+  }
+
   createObject(objClassCode, objClassSubCode, funcModuleCodes, data) {
     const url = this._DYNAMIC_API_URL
       .concat(DynamicConstant.CRUD_OBJECT)
@@ -169,9 +203,7 @@ export class DynamicService {
   }
 
   createObjectField(data: ObjFieldDynModel) {
-    const url = this._DYNAMIC_API_URL.concat(
-      DynamicConstant.CRUD_OBJECT_FIELD
-    );
+    const url = this._DYNAMIC_API_URL.concat(DynamicConstant.CRUD_OBJECT_FIELD);
     return this.http.post(url, data);
   }
 
@@ -354,9 +386,7 @@ export class DynamicService {
   }
 
   createObjectClass(data: ObjFieldDynModel) {
-    const url = this._DYNAMIC_API_URL.concat(
-      DynamicConstant.CRUD_OBJECT_CLASS
-    );
+    const url = this._DYNAMIC_API_URL.concat(DynamicConstant.CRUD_OBJECT_CLASS);
     return this.http.post(url, data);
   }
 

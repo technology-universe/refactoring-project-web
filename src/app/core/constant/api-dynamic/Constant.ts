@@ -1,6 +1,8 @@
 export const DynamicConstant = {
   LIST_OBJECT:
     'DynamicObj?sortBy={sortBy}&sortOrder={sortOrder}&objClassCode={objClassCode}&objClassSubCode={objClassSubCode}&funcModuleCodes={funcModuleCodes}&searchKey={searchKey}',
+  LIST_OBJECT_BY_LIST_ID: 'DynamicObj/byIds',
+  LIST_OBJECT_GROUP_BY_PARENT_OBJECT_CLASS_CODE: 'DynamicObj/byCode/{parentObjectClassCode}?sortBy={sortBy}&sortOrder={sortOrder}&objClassCode={objClassCode}&objClassSubCode={objClassSubCode}&funcModuleCodes={funcModuleCodes}&searchKey={searchKey}',
   LIST_PAGING_OBJECT:
     'DynamicObj/listPaging?pageIndex={pageIndex}&pageSize={pageSize}&sortBy={sortBy}&sortOrder={sortOrder}&objClassCode={objClassCode}&objClassSubCode={objClassSubCode}&funcModuleCodes={funcModuleCodes}&searchKey={searchKey}',
   CRUD_OBJECT:

@@ -40,11 +40,10 @@ export class CollapseListComponent implements OnInit {
 
   checkActive(data: any){
     let url = "/" + data.url + "/" + data.id
-    if (this.activeUrl === url) return true;
-    else if (this.activeUrl.includes(url + '/')) 
-      return true;
 
-    else return false;
+    const result = this.activeUrl === url || this.activeUrl.includes(url + '/') || this.activeUrl.includes(url + '?');
+
+    return result;
   }
 
 }

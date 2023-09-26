@@ -64,7 +64,7 @@ export class SelectboxSingleChoiceSearchComponent implements OnInit {
     else this.searchId = this.searchId + Basic.uuidGenerator();
 
     if (!this.title) this.title = "global_selectbox-title";
-    if (!this.currentValue) this.currentValue = "";
+    if (this.currentValue === undefined || this.currentValue === null) this.currentValue = "";
     this.url = this.apiUrl;
     if (this.parentCmbUI.code && this.formData[this.parentCmbUI.code]) {
       this.url = this.apiUrl.replace(`{${this.parentCmbUI.queryParam}}`, this.formData[this.parentCmbUI.code].value);
@@ -79,7 +79,7 @@ export class SelectboxSingleChoiceSearchComponent implements OnInit {
       let result = rs as ApiReturnModel;
       if (result.code == 0) {
         this.dropdownData = result.data;
-        this.title = this.dropdownData.find(element => element.code === this.currentValue)?.name ?? this.title;
+        this.title = this.dropdownData.find(element => element.code == this.currentValue)?.name ?? this.title;
       }
     })
   }

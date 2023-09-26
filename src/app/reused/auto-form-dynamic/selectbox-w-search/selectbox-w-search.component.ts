@@ -59,11 +59,11 @@ export class SelectboxSingleChoiceSearchComponent implements OnInit {
 
   ngOnInit(): void {
     if (typeof this.disabled != "boolean") this.disabled = false;
-    this.firstTitle = this.title;
     if (!this.searchId) this.searchId = Basic.uuidGenerator();
     else this.searchId = this.searchId + Basic.uuidGenerator();
 
     if (!this.title) this.title = "global_selectbox-title";
+    this.firstTitle = this.title;
     if (!this.currentValue) this.currentValue = "";
     this.url = this.apiUrl;
     if (this.parentCmbUI.code && this.formData[this.parentCmbUI.code]) {
@@ -79,7 +79,7 @@ export class SelectboxSingleChoiceSearchComponent implements OnInit {
       let result = rs as ApiReturnModel;
       if (result.code == 0) {
         this.dropdownData = result.data;
-        this.title = this.dropdownData.find(element => element.code === this.currentValue)?.name ?? this.title;
+        this.title = this.dropdownData.find(element => element.code === this.currentValue)?.name ?? this.firstTitle;
       }
     })
   }

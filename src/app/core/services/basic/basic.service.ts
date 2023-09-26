@@ -3,9 +3,10 @@ import { DatePipe, DecimalPipe, Location } from '@angular/common';
 import { ChangeURLModel, DateTimeModel } from '@shared/models/global.model';
 import { Subscription } from 'rxjs';
 import { Router, NavigationEnd, ActivatedRoute } from '@angular/router';
-import { ProvinceCode } from '@app/shared/enums/province-code';
+import { ProvinceCode } from '@app/shared/enums/province-code.enum';
 import { environment } from '@env/environment';
 import { HttpClient } from '@angular/common/http';
+import { DrawType } from '@app/core/map-ol/enums/drawType';
 
 @Injectable({
   providedIn: 'root',
@@ -181,8 +182,12 @@ export class BasicService {
     return yearsList;
   }
 
+  isActiveForArea(provinceCode) {
+    return environment.PROVINCE_CODE === provinceCode;
+  }
+
   isActiveForVTU() {
-    return environment.PROVINCE_CODE === ProvinceCode.VTU;
+    return this.isActiveForArea(ProvinceCode.VTU);
   }
 
   renderDisplayValue(dataType, data) {
@@ -238,5 +243,64 @@ export class BasicService {
     M = M[2] ? [M[1], M[2]] : [navigator.appName, navigator.appVersion, '-?'];
     if ((tem = ua.match(/version\/(\d+)/i)) != null) M.splice(1, 1, tem[1]);
     return M.join(' ');
+  }
+
+  getDynamicArrayGeoValue(value) {
+    if (!value) return;
+
+    const geoValue = value?.includes('POINT(')
+      ? value?.replace('POINT(', '')?.replace(')', '')?.split(' ').map(Number)
+      : value?.includes('POLYGON((')
+      ? value
+          ?.replace('POLYGON((', '')
+          ?.replace('))', '')
+          ?.replace(', ', ',')
+          ?.split(',')
+          ?.map((coordinate) => coordinate?.split(' ')?.map(Number))
+      : [];
+
+    return geoValue;
+  }
+
+  getDynamicStringGeoValue(value, geoType) {
+    let result;
+    if (
+      geoType === 'GeoPoint' ||
+      geoType === 'Shape<double[]>' ||
+      geoType === DrawType.Point
+    ) {
+      const coordinate = value;
+      if (coordinate?.length !== 2) return;
+      const coordinateStr = coordinate?.join(' ');
+      result = `POINT(${coordinateStr})`;
+    } else if (
+      geoType === 'GeoPolygon' ||
+      geoType === 'Shape<double[][][]>' ||
+      geoType === DrawType.Polygon
+    ) {
+      const listCoordinate = value;
+      if (!listCoordinate?.length) return;
+      const listFormattedCoordinate = listCoordinate?.[0]?.map((coordinate) =>
+        coordinate?.join(' ')
+      );
+      const listFormattedCoordinateStr = listFormattedCoordinate?.join(', ');
+      result = `POLYGON((${listFormattedCoordinateStr}))`;
+    }
+    return result;
+  }
+
+  convertViewDataToEditData(data, listField) {
+    listField.forEach((field) => {
+      const extra = field.extra;
+      if (!extra) return;
+
+      const extraObj = JSON.parse(extra);
+      const code = field.code;
+      const value = {
+        code: data?.[extraObj?.code],
+        name: data?.[extraObj?.name],
+      };
+      data[code] = value;
+    });
   }
 }
