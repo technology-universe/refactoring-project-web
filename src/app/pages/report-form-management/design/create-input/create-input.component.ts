@@ -20,7 +20,7 @@ import {
   ModalDismissReasons,
   NgbModalRef,
 } from '@ng-bootstrap/ng-bootstrap';
-import { MathFormulaType } from '@app/shared/enums/math-formula-type';
+import { MathFormulaType } from '@app/shared/enums/math-formula-type.enum';
 import { LayerFieldsModel } from '@app/shared/models/layerlist.model';
 import { FormulaModel } from '@app/shared/models/formula.model';
 

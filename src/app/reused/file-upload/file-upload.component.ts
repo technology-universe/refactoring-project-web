@@ -7,7 +7,7 @@ import { ToastrService } from 'ngx-toastr';
 import { TranslateService } from '@ngx-translate/core';
 import { CacheConst } from '@app/core/constant/AnyConstant';
 import { Basic } from '@core/lib/basic';
-import { FileSizeType } from '@shared/enums/fileSizeType';
+import { FileSizeType } from '@app/shared/enums/file-size-type.enum';
 import { AuthService } from '@core/services/auth/auth.service';
 import { FileUploadService } from '@app/pages/zoning-management-ol/shared/services/file-upload.service';
 import { FileType } from '@app/reused/shared/models/reused.model';
