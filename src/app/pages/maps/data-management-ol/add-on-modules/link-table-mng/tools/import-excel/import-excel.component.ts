@@ -1,6 +1,20 @@
-import { Component, OnInit, Input, Output, EventEmitter, ViewChild } from '@angular/core';
-import { NgbModal, ModalDismissReasons, NgbModalRef } from '@ng-bootstrap/ng-bootstrap';
-import { LayerListModel, ChildTableModel } from '@shared/models/layerlist.model';
+import {
+  Component,
+  OnInit,
+  Input,
+  Output,
+  EventEmitter,
+  ViewChild,
+} from '@angular/core';
+import {
+  NgbModal,
+  ModalDismissReasons,
+  NgbModalRef,
+} from '@ng-bootstrap/ng-bootstrap';
+import {
+  LayerListModel,
+  ChildTableModel,
+} from '@shared/models/layerlist.model';
 import { LayerListService } from '@core/services/layerlist/layerlist.service';
 import { ToastrService } from 'ngx-toastr';
 import { TranslateService } from '@ngx-translate/core';
@@ -14,24 +28,36 @@ import { MapOLService } from '@app/core/map-ol/services/map.service';
 @Component({
   selector: 'import-excel-modal',
   templateUrl: './import-excel.component.html',
-  styleUrls: ['./import-excel.component.scss']
+  styleUrls: ['./import-excel.component.scss'],
 })
 export class ImportExcelComponent implements OnInit {
+  //#region Input, Output
 
-  @Input() centerPage:boolean;
-  @Input() size: string;
-  @Output() onActionSuccess = new EventEmitter<object>();
   @ViewChild('importExcelLinkTableMngModal') modal: any;
-  @ViewChild(ExportResultModalComponent) _resultModal: ExportResultModalComponent;
+  @ViewChild(ExportResultModalComponent)
+  _resultModal: ExportResultModalComponent;
+
+  @Input() centerPage: boolean;
+  @Input() size: string;
+
+  @Output() onActionSuccess = new EventEmitter<object>();
+
+  //#endregion
+
+  //#region Constant
+
+  //#endregion
+
+  //#region Variable
 
   scrollbarConfig: PerfectScrollbarConfigInterface = { suppressScrollX: false };
   closeResult: string;
   modalReference: NgbModalRef;
 
-  childData: ChildTableModel = new ChildTableModel;
-  childLayer: LayerListModel = new LayerListModel;
-  parentLayer: LayerListModel = new LayerListModel;
-  updateDataId: string = "";
+  childData: ChildTableModel = new ChildTableModel();
+  childLayer: LayerListModel = new LayerListModel();
+  parentLayer: LayerListModel = new LayerListModel();
+  updateDataId: string = '';
 
   isShowLoading: boolean = false;
   isDisabledSubmitImport: boolean = true;
@@ -39,63 +65,45 @@ export class ImportExcelComponent implements OnInit {
   fileUpload: any;
   excelData: any;
 
-  constructor(private modalService: NgbModal, private toast: ToastrService, public translate: TranslateService, private layerListService: LayerListService, 
-    private authService: AuthService, private mapService: MapOLService) { }
+  //#endregion
+
+  //#region Constructor
+
+  constructor(
+    private _modalService: NgbModal,
+    private _toastrService: ToastrService,
+    private _translateService: TranslateService,
+    private _authService: AuthService,
+    private _mapService: MapOLService
+  ) {}
+
+  //#endregion
+
+  //#region Lifecycle Hook
 
   ngOnInit(): void {
     if (!this.centerPage) this.centerPage = false;
     if (!this.size) this.size = 'md'; //size: sm, md, lg
   }
 
-  open(childTable: ChildTableModel, parentObjClass: LayerListModel) {
-    //reset data
-    this.childData = new ChildTableModel;
-    this.childLayer = new LayerListModel;
-    this.parentLayer = new LayerListModel;
-    this.fileUpload = null;
-    this.excelData = null;
+  //#endregion
 
-    this.childData = childTable;
-    this.parentLayer = parentObjClass;
-    this.openModal();
-  }
+  //#region Event
 
-  private getDismissReason(reason: any): string {
-    if (reason === ModalDismissReasons.ESC) {
-      return 'by pressing ESC';
-    } else if (reason === ModalDismissReasons.BACKDROP_CLICK) {
-      return 'by clicking on a backdrop';
-    } else {
-      return  `with: ${reason}`;
-    }
-  }
-
-  openModal(){
-    this.modalReference = this.modalService.open(this.modal, {
-      ariaLabelledBy: 'modal-basic-title', 
-      centered: this.centerPage,
-      size: this.size
-    });
-    this.modalReference.result.then((result) => {
-      this.closeResult = `Closed with: ${result}`;
-    }, (reason) => {
-      this.closeResult = `Dismissed ${this.getDismissReason(reason)}`;
-    });
-  }
-
-  close(){
-    this.modalReference.close();
-  }
-  
-  //#region import and submit data  
-  onFileSelected($event) {
+  handleFileSelected($event) {
     if (this.fileUpload) this.fileUpload = null;
 
     //get and check file
     this.fileUpload = $event.target.files[0];
-    if (this.fileUpload.type === "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet") this.isDisabledSubmitImport = false;
+    if (
+      this.fileUpload.type ===
+      'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'
+    )
+      this.isDisabledSubmitImport = false;
     else {
-      this.toast.error(this.translate.instant("editor-widget-import_invalid_file"));
+      this._toastrService.error(
+        this._translateService.instant('editor-widget-import_invalid_file')
+      );
       this.isDisabledSubmitImport = true;
     }
 
@@ -118,34 +126,111 @@ export class ImportExcelComponent implements OnInit {
     };
   }
 
-  downloadSampleFile(){
-    let tmp = new Date().getTime();
-    let fileName = this.childData.code + "_";
-    if(this.childData.subCode) fileName += this.childData.subCode + "_";
-    fileName += tmp;
-    // let url = "assets/file/DOIT_ExcelImport/"+this.childData.code+"_import.xlsx";
-    let url = "assets/file/ExcelImport_New/ExcelImport_"+this.childData.code+".xlsx";
-    let link = document.createElement("a");
-        link.download = fileName;
-        link.href = url;
-        link.click();
+  handleSubmitFile($event) {
+    this._submit();
   }
 
-  submit(){
-    this.isShowLoading = true;
-    this.mapService.importFeatureByExcelToLayer(this.childData.code, this.childData.subCode, this.fileUpload).subscribe(rs => {
-      this.isShowLoading = false;
-      let result = rs as ApiReturnModel;
-      if (!this.authService.checkInvalidResponse(result)) {
-        if (result.data && result.data.data && (result.data.data.length === this.excelData.length)) this._resultModal.open(this.excelData, result.data);
-        else this.toast.error(result.message);
-        this.onActionSuccess.emit();
-        this.close();
-      }
-    }, error => {
-      this.isShowLoading = false;
-      this.toast.error(error.message);
-    })
+  handleClose($event) {
+    this.close();
   }
+
+  //#endregion
+
+  //#region Data
+
+  private _submit() {
+    this.isShowLoading = true;
+    this._mapService
+      .importFeatureByExcelToLayer(
+        this.childData.code,
+        this.childData.subCode,
+        this.fileUpload
+      )
+      .subscribe(
+        (rs) => {
+          this.isShowLoading = false;
+          let result = rs as ApiReturnModel;
+          if (!this._authService.checkInvalidResponse(result)) {
+            if (
+              result.data &&
+              result.data.data &&
+              result.data.data.length === this.excelData.length
+            )
+              this._resultModal.open(this.excelData, result.data);
+            else this._toastrService.error(result.message);
+            this.onActionSuccess.emit();
+            this.close();
+          }
+        },
+        (error) => {
+          this.isShowLoading = false;
+          this._toastrService.error(error.message);
+        }
+      );
+  }
+
+  //#endregion
+
+  //#region Method
+
+  open(childTable: ChildTableModel, parentObjClass: LayerListModel) {
+    //reset data
+    this.childData = new ChildTableModel();
+    this.childLayer = new LayerListModel();
+    this.parentLayer = new LayerListModel();
+    this.fileUpload = null;
+    this.excelData = null;
+
+    this.childData = childTable;
+    this.parentLayer = parentObjClass;
+    this.openModal();
+  }
+
+  private getDismissReason(reason: any): string {
+    if (reason === ModalDismissReasons.ESC) {
+      return 'by pressing ESC';
+    } else if (reason === ModalDismissReasons.BACKDROP_CLICK) {
+      return 'by clicking on a backdrop';
+    } else {
+      return `with: ${reason}`;
+    }
+  }
+
+  openModal() {
+    this.modalReference = this._modalService.open(this.modal, {
+      ariaLabelledBy: 'modal-basic-title',
+      centered: this.centerPage,
+      size: this.size,
+    });
+    this.modalReference.result.then(
+      (result) => {
+        this.closeResult = `Closed with: ${result}`;
+      },
+      (reason) => {
+        this.closeResult = `Dismissed ${this.getDismissReason(reason)}`;
+      }
+    );
+  }
+
+  close() {
+    this.modalReference.close();
+  }
+
+  downloadSampleFile() {
+    let tmp = new Date().getTime();
+    let fileName = this.childData.code + '_';
+    if (this.childData.subCode) fileName += this.childData.subCode + '_';
+    fileName += tmp;
+    // let url = "assets/file/DOIT_ExcelImport/"+this.childData.code+"_import.xlsx";
+    let url =
+      'assets/file/ExcelImport_New/ExcelImport_' +
+      this.childData.code +
+      '.xlsx';
+    let link = document.createElement('a');
+    link.download = fileName;
+    link.href = url;
+    link.click();
+  }
+
   //#endregion
 }

@@ -1,7 +1,7 @@
 <div class="text-note">
   <p class="mb-2">
     <em
-      >{{ "editor-widget-import_infor" | translate }}
+      >{{ 'editor-widget-import_infor' | translate }}
       {{ selectedLayer.name }}</em
     >
   </p>
@@ -14,11 +14,15 @@
       accept="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"
     />
     <label class="custom-file-label" for="fileInput">{{
-      "editor-widget-import_choosing_file" | translate
+      'editor-widget-import_choosing_file' | translate
     }}</label>
   </div>
   <p class="warning-status ml-0">
-    {{ "editor-widget-note_infor_vn2000" | translate | replace:'{provinceName}':provinceName }}
+    {{
+      'editor-widget-note_infor_vn2000'
+        | translate
+        | replace : '{provinceName}' : PROVINCE_NAME
+    }}
   </p>
 
   <div class="text-right mb-2">

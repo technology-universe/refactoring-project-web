@@ -1,13 +1,21 @@
 <div class="text-note">
   <p class="mb-2">
-    <em>{{ "editor-widget-note_infor" | translate }} {{ selectedLayer.name }}</em>
+    <em
+      >{{ 'editor-widget-note_infor' | translate }} {{ selectedLayer.name }}</em
+    >
   </p>
   <p class="warning-status ml-0">
-    {{ "editor-widget-note_infor_vn2000" | translate | replace:'{provinceName}':provinceName }}
+    {{
+      'editor-widget-note_infor_vn2000'
+        | translate
+        | replace : '{provinceName}' : PROVINCE_NAME
+    }}
   </p>
   <div
     class="mb-2"
-    *ngIf="selectedLayer.shapeType === DRAW_TYPE.Point && activeInputCoordinateBox"
+    *ngIf="
+      selectedLayer.shapeType === DRAW_TYPE.Point && activeInputCoordinateBox
+    "
   >
     <fill-coordinates-input
       (onSubmit)="handleSubmitInputCoordinate($event)"
@@ -26,7 +34,9 @@
     </button>
     <button
       class="btn btn-secondary"
-      *ngIf="selectedLayer.shapeType === DRAW_TYPE.Point && activeInputCoordinateBox"
+      *ngIf="
+        selectedLayer.shapeType === DRAW_TYPE.Point && activeInputCoordinateBox
+      "
       (click)="handleToggleInputCoordinate(false)"
       title="{{ 'editor-widget-cancel_fill_input' | translate }}"
     >
@@ -56,9 +66,9 @@
       </div>
     </div>
     <div class="mt-4 mb-4">
-      {{ "editor-widget-add_feature_1" | translate }}
+      {{ 'editor-widget-add_feature_1' | translate }}
       <strong>{{ selectedLayer.name }}</strong>
-      {{ "editor-widget-add_feature_2" | translate }}
+      {{ 'editor-widget-add_feature_2' | translate }}
       <ng-container *ngIf="selectedLayer.shapeType === DRAW_TYPE.Polygon">
         <ng-container *ngIf="coordinateData?.shape?.coordinates?.length">
           <div *ngFor="let coordinate of coordinateData?.shape?.coordinates[0]">
@@ -70,11 +80,11 @@
         <strong>[{{ coordinateData?.shape?.coordinates }}]</strong>
       </ng-container>
       <span *ngIf="selectedLayer.shapeType === DRAW_TYPE.Point">
-        {{ "editor-widget-add_feature_3" | translate }}
+        {{ 'editor-widget-add_feature_3' | translate }}
         <strong>{{
           coordinateData?.ward?.name
             ? coordinateData?.ward?.name
-            : ("global_unknown" | translate)
+            : ('global_unknown' | translate)
         }}</strong
         >,
         {{ coordinateData?.district?.type }}
@@ -82,12 +92,17 @@
           {{
             coordinateData?.district?.name
               ? coordinateData?.district?.name
-              : ("global_unknown" | translate)
+              : ('global_unknown' | translate)
           }}</strong
         >.
       </span>
       <p *ngIf="this.coordinateData?.error" class="error-status mb-0 ml-0">
-        {{ (this.coordinateData?.error | translate).replace("{provinceName}", provinceName) }}
+        {{
+          (this.coordinateData?.error | translate).replace(
+            '{provinceName}',
+            PROVINCE_NAME
+          )
+        }}
       </p>
     </div>
   </div>
@@ -127,7 +142,7 @@
 <div *ngIf="activeAddingContinueConfirmBox" class="card note-box">
   <div class="card-body content">
     <div class="mt-4 mb-4">
-      {{ "editor-widget-note_continue_adding" | translate }}
+      {{ 'editor-widget-note_continue_adding' | translate }}
       <strong>{{ selectedLayer.name }}</strong>
     </div>
   </div>
@@ -138,14 +153,14 @@
         (click)="handleContinueAdding()"
         title="{{ 'global_continue' | translate }}"
       >
-        <em class="mdi mdi-refresh"></em> {{ "global_continue" | translate }}
+        <em class="mdi mdi-refresh"></em> {{ 'global_continue' | translate }}
       </button>
       <button
         class="btn btn-danger"
         (click)="handleCancelContinueAdding()"
         title="{{ 'global_cancel' | translate }}"
       >
-        <em class="mdi mdi-cancel"></em> {{ "global_cancel" | translate }}
+        <em class="mdi mdi-cancel"></em> {{ 'global_cancel' | translate }}
       </button>
     </div>
   </div>

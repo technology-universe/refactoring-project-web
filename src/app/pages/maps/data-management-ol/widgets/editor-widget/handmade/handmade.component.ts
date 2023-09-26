@@ -1,7 +1,5 @@
 import { Component, OnInit, Output, EventEmitter, Input } from '@angular/core';
-import { TranslateService } from '@ngx-translate/core';
 import { LayerListModel } from '@shared/models/layerlist.model';
-import { AuthService } from '@core/services/auth/auth.service';
 import { DrawType } from '@app/core/map-ol/enums/drawType';
 import { MapClickedModel } from '@app/shared/models/global.model';
 import { Coordinate } from 'ol/coordinate';
@@ -10,10 +8,9 @@ import { GlobalVariables } from '@app/core/constant/global-variables';
 @Component({
   selector: 'handmade',
   templateUrl: './handmade.component.html',
-  styleUrls: ['./handmade.component.scss']
+  styleUrls: ['./handmade.component.scss'],
 })
 export class HandmadeComponent implements OnInit {
-  provinceName = GlobalVariables.provinceName;
   //#region Input, Output
 
   @Input() set inputSelectedLayer(value: LayerListModel) {
@@ -28,11 +25,10 @@ export class HandmadeComponent implements OnInit {
   //#endregion
 
   //#region Constant
-  
-  readonly DRAW_TYPE = {
-    Point: DrawType.Point,
-    Polygon: DrawType.Polygon,
-  }
+
+  readonly PROVINCE_NAME = GlobalVariables.provinceName;
+
+  readonly DRAW_TYPE = DrawType;
 
   //#endregion
 
@@ -49,17 +45,13 @@ export class HandmadeComponent implements OnInit {
 
   //#region Constructor
 
-  constructor(
-    public authService: AuthService,
-    public translate: TranslateService,
-  ) {
-  }
+  constructor() {}
 
   //#endregion
 
   //#region Lifecycle Hook
 
-  ngOnInit(): void { }
+  ngOnInit(): void {}
 
   //#endregion
 
@@ -146,5 +138,4 @@ export class HandmadeComponent implements OnInit {
   }
 
   //#endregion
-
 }

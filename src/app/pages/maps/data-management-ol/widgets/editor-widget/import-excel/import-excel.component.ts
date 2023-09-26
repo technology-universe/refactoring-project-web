@@ -1,20 +1,17 @@
-import { Component, OnInit, Output, EventEmitter, ViewChild, Input } from '@angular/core';
+import { Component, OnInit, Output, EventEmitter, Input } from '@angular/core';
 import { TranslateService } from '@ngx-translate/core';
 import { LayerListModel } from '@shared/models/layerlist.model';
 import { ToastrService } from 'ngx-toastr';
 import * as XLSX from 'xlsx';
-import { AuthService } from '@core/services/auth/auth.service';
 import { DrawType } from '@app/core/map-ol/enums/drawType';
 import { GlobalVariables } from '@app/core/constant/global-variables';
 
 @Component({
   selector: 'import-excel',
   templateUrl: './import-excel.component.html',
-  styleUrls: ['./import-excel.component.scss']
+  styleUrls: ['./import-excel.component.scss'],
 })
 export class ImportExcelComponent implements OnInit {
-  provinceName = GlobalVariables.provinceName;
-
   //#region Input, Output
 
   @Input() set inputSelectedLayer(value: LayerListModel) {
@@ -29,6 +26,8 @@ export class ImportExcelComponent implements OnInit {
   //#endregion
 
   //#region Constant
+
+  readonly PROVINCE_NAME = GlobalVariables.provinceName;
 
   //#endregion
 
@@ -47,16 +46,15 @@ export class ImportExcelComponent implements OnInit {
   //#region Constructor
 
   constructor(
-    public authService: AuthService,
-    public translate: TranslateService,
-    private toast: ToastrService,
-  ) { }
+    private _translateService: TranslateService,
+    private _toastrService: ToastrService
+  ) {}
 
   //#endregion
 
   //#region Lifecycle Hook
 
-  ngOnInit(): void { }
+  ngOnInit(): void {}
 
   //#endregion
 
@@ -64,12 +62,16 @@ export class ImportExcelComponent implements OnInit {
 
   handleDownloadSampleFile() {
     const tmp = new Date().getTime();
-    let fileName = this.selectedLayer.code + "_";
-    if (this.selectedLayer.subCode) fileName += this.selectedLayer.subCode + "_";
+    let fileName = this.selectedLayer.code + '_';
+    if (this.selectedLayer.subCode)
+      fileName += this.selectedLayer.subCode + '_';
     fileName += tmp;
     // const url = "assets/file/DOIT_ExcelImport/"+this.selectedLayer.code+"_import.xlsx"
-    const url = "assets/file/ExcelImport_New/ExcelImport_" + this.selectedLayer.code + ".xlsx"
-    const link = document.createElement("a");
+    const url =
+      'assets/file/ExcelImport_New/ExcelImport_' +
+      this.selectedLayer.code +
+      '.xlsx';
+    const link = document.createElement('a');
     link.download = fileName;
     link.href = url;
     link.click();
@@ -81,9 +83,15 @@ export class ImportExcelComponent implements OnInit {
 
     //get and check file
     this.fileUpload = $event.target.files[0];
-    if (this.fileUpload.type === "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet") this.activeSubmitImport = false;
+    if (
+      this.fileUpload.type ===
+      'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'
+    )
+      this.activeSubmitImport = false;
     else {
-      this.toast.error(this.translate.instant("editor-widget-import_invalid_file"));
+      this._toastrService.error(
+        this._translateService.instant('editor-widget-import_invalid_file')
+      );
       this.activeSubmitImport = true;
     }
 
@@ -112,55 +120,70 @@ export class ImportExcelComponent implements OnInit {
       selectedLayer: this.selectedLayer,
       excelFileData: this.excelFileData,
       fileUpload: this.fileUpload,
-      callback: () => this.activeAddingDataByExcelBox = false,
+      callback: () => (this.activeAddingDataByExcelBox = false),
     });
   }
 
   handleReviewImportExcel() {
     let type: DrawType = null;
-    if (this.selectedLayer.code === "IndustrialPark" || this.selectedLayer.code === "IndustrialCluster") type = DrawType.Polygon;
+    if (
+      this.selectedLayer.code === 'IndustrialPark' ||
+      this.selectedLayer.code === 'IndustrialCluster'
+    )
+      type = DrawType.Polygon;
     else type = DrawType.Point;
-    if (!this.excelFileData) this.toast.error(this.translate.instant("editor-widget-error_import_file_null"));
+    if (!this.excelFileData)
+      this._toastrService.error(
+        this._translateService.instant('editor-widget-error_import_file_null')
+      );
     else {
       let check: boolean = true;
       let isHaveCoordFields: boolean = true;
-      this.excelFileData.map(e => {
+      this.excelFileData.map((e) => {
         if (!e.ShapeCoords) {
           isHaveCoordFields = false;
-          return
+          return;
         } else {
           if (type === DrawType.Point) {
-            let coordStrArr = e.ShapeCoords.split(",");
-            let coordinates = [parseFloat(coordStrArr[0]), parseFloat(coordStrArr[1])];
+            let coordStrArr = e.ShapeCoords.split(',');
+            let coordinates = [
+              parseFloat(coordStrArr[0]),
+              parseFloat(coordStrArr[1]),
+            ];
             if (isNaN(coordinates[0]) || isNaN(coordinates[1])) {
               check = false;
-              return
+              return;
             }
           } else {
-            let coordStrArr = e.ShapeCoords.split(";");
+            let coordStrArr = e.ShapeCoords.split(';');
             if (coordStrArr.length < 4) {
               check = false;
-              return
+              return;
             }
             for (let coordStr of coordStrArr) {
-              let _coord = coordStr.split(",");
+              let _coord = coordStr.split(',');
               let coordinates = [parseFloat(_coord[0]), parseFloat(_coord[1])];
               if (isNaN(coordinates[0]) || isNaN(coordinates[1])) {
                 check = false;
-                return
+                return;
               }
             }
           }
         }
-
       });
       if (!isHaveCoordFields) {
-        this.toast.error(this.translate.instant("editor-widget-error_import_file_miss_coord"));
+        this._toastrService.error(
+          this._translateService.instant(
+            'editor-widget-error_import_file_miss_coord'
+          )
+        );
       } else {
         if (check) {
           this.onReview.emit({ type: type, data: this.excelFileData });
-        }
-        else this.toast.error(this.translate.instant("editor-widget-error_import_file"));
+        } else
+          this._toastrService.error(
+            this._translateService.instant('editor-widget-error_import_file')
+          );
       }
     }
   }
@@ -178,5 +201,4 @@ export class ImportExcelComponent implements OnInit {
   //#region Method
 
   //#endregion
-
 }
