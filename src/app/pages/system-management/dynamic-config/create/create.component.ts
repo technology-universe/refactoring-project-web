@@ -258,20 +258,11 @@ export class CreateComponent implements OnInit {
   }
 
   formatObjectData() {
-    if (!this.showingData) return;
-
-    this.listObjField.forEach((objField) => {
-      const extra = objField.extra;
-      if (!extra) return;
-
-      const extraObj = JSON.parse(extra);
-      const code = objField.code;
-      const value = {
-        code: this.showingData?.[extraObj?.code],
-        name: this.showingData?.[extraObj?.name],
-      };
-      this.showingData[code] = value;
-    });
+    if (this._basicService.isActiveForVTU() && !this.showingData) return;
+    this._basicService.convertViewDataToEditData(
+      this.showingData,
+      this.listObjField
+    );
   }
 
   filterNotInputFields() {
