@@ -1180,11 +1180,17 @@ export class MainComponent implements AfterViewInit {
         obj['ward'] = this._coordinateData.ward;
       }
     } else {
+      //create shape
       const value = this._basicService.getDynamicStringGeoValue(
         shape.coordinates,
         shape.type
       );
       obj['Shape'] = value;
+      //create dist/ward
+      if (this._selectedLayerToEditor.shapeType === DrawType.Point) {
+        obj['District'] = this._coordinateData.district;
+        obj['Ward'] = this._coordinateData.ward;
+      }
     }
 
     this._addFeature(obj);
@@ -1902,20 +1908,44 @@ export class MainComponent implements AfterViewInit {
             this._drawCreate = undefined;
 
             layer?.vectorImageLayer?.getSource()?.refresh();
-            const shape = data['shape'];
-            if (!shape) return;
 
-            const type = shape['type'];
-            const coordinates =
-              type === DrawType.Point
-                ? [...shape['coordinates'], ...shape['coordinates']]
-                : new Polygon(shape['coordinates']).getExtent();
-            this._mapService.reloadTileByExtent(
-              this._view,
-              this._dataLayer.getSource(),
-              coordinates,
-              type
-            );
+            if (!this._basicService.isActiveForVTU()) {
+              const shape = data['shape'];
+              if (!shape) return;
+
+              const type = shape['type'];
+              const coordinates =
+                type === DrawType.Point
+                  ? [...shape['coordinates'], ...shape['coordinates']]
+                  : new Polygon(shape['coordinates']).getExtent();
+              this._mapService.reloadTileByExtent(
+                this._view,
+                this._dataLayer.getSource(),
+                coordinates,
+                type
+              );
+            } else {
+              const shape = data['Shape'];
+              if (!shape) return;
+
+              const type = shape.startsWith('POINT(')
+                ? DrawType.Point
+                : shape.startsWith('POLYGON(')
+                ? DrawType.Polygon
+                : DrawType.Point;
+              const coordinateArray =
+                this._basicService.getDynamicArrayGeoValue(shape);
+              const coordinates =
+                type === DrawType.Point
+                  ? [...coordinateArray, ...coordinateArray]
+                  : new Polygon(coordinateArray).getExtent();
+              this._mapService.reloadTileByExtent(
+                this._view,
+                this._dataLayer.getSource(),
+                coordinates,
+                type
+              );
+            }
           } else {
             if (!this._authService.checkInvalidResponse(result))
               this._toastrService.error(result.message);
