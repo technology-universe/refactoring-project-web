@@ -14,10 +14,10 @@
     <div class="row p-0 pl-3">
       <div class="col-11 pt-1 text-center" (click)="handleHeaderClick()">
         <p *ngIf="isCreatePopup" class="mb-0 pb-0 text-success">
-          <strong>{{ 'popup-editor-create_title' | translate }}</strong>
+          <strong>{{ "popup-editor-create_title" | translate }}</strong>
         </p>
         <p *ngIf="!isCreatePopup" class="mb-0 pb-0 text-warning">
-          <strong>{{ 'popup-editor-update_title' | translate }}</strong>
+          <strong>{{ "popup-editor-update_title" | translate }}</strong>
         </p>
         <span title="{{ title }}" class="popup-subtitle text-overflow">{{
           title
@@ -68,9 +68,9 @@
   </div>
   <div class="card-body pr-0" [hidden]="isMinimizePopup">
     <perfect-scrollbar class="scrollView" [config]="scrollbarConfig">
-      <div *ngIf="listObjField" class="popup-content">
+      <div *ngIf="layerFields" class="popup-content">
         <p class="title-group-data bg-title-basic p-2">
-          {{ 'popup-data-title_basic' | translate }}
+          {{ "popup-data-title_basic" | translate }}
           <button class="btn btn-action" (click)="handleToggleBasicInfor()">
             <em *ngIf="isShowBasicInfor" class="mdi mdi-chevron-down"></em>
             <em *ngIf="!isShowBasicInfor" class="mdi mdi-chevron-left"></em>
@@ -89,15 +89,13 @@
         <div [hidden]="!isShowBasicInfor">
           <div
             *ngFor="
-              let item of basicInforData | keyvalue : orderBySeqNumber;
+              let item of basicInforData | keyvalue: orderBySeqNumber;
               let i = index
             "
           >
             <div
               *ngIf="
-                item.value &&
-                item.value.componentUi &&
-                item.value.componentUi != 'TextView'
+                item.value.componentUi && item.value.componentUi != 'TextView'
               "
             >
               <div
@@ -135,22 +133,14 @@
                     rows="4"
                   ></textarea>
                   <input
-                    *ngIf="
-                      item.value.componentUi == 'InputText' &&
-                      item.value.type === 'string'
-                    "
+                    *ngIf="item.value.componentUi == 'InputText' && item.value.type === 'string'"
                     [disabled]="!isCreatePopup && item.value.preventEdit == 1"
                     [(ngModel)]="item.value.value"
                     type="text"
                     class="form-control mb-2"
                   />
                   <input
-                    *ngIf="
-                      item.value.componentUi == 'InputText' &&
-                      ['int', 'long', 'double', 'float'].includes(
-                        item.value.type
-                      )
-                    "
+                    *ngIf="item.value.componentUi == 'InputText' && ['int', 'long', 'double', 'float'].includes(item.value.type)"
                     [disabled]="!isCreatePopup && item.value.preventEdit == 1"
                     [ngModel]="item.value.value | number : '1.0-10'"
                     (ngModelChange)="item.value.value = $event"
@@ -230,14 +220,12 @@
               </div>
             </div>
           </div>
-          <div
-            *ngIf="!isCreatePopup && isPoint(showingData)"
-          >
+          <div *ngIf="!isCreatePopup && data && data.shape.type === 'Point'">
             <!-- Check thêm type approve only Point -->
             <div class="row popup-row align-items-center">
               <div class="col-5 p-1">
                 <span class="popup-content-title">{{
-                  'popup-editor-coordinates_lon' | translate
+                  "popup-editor-coordinates_lon" | translate
                 }}</span
                 ><span class="text-danger"> *</span>:
               </div>
@@ -248,7 +236,7 @@
                   class="form-control mb-2"
                 />
                 <div *ngIf="!editedLongitude" class="error-status ml-0">
-                  {{ 'validate-longitude_require' | translate }}
+                  {{ "validate-longitude_require" | translate }}
                 </div>
                 <div
                   *ngIf="
@@ -256,7 +244,7 @@
                   "
                   class="error-status ml-0"
                 >
-                  {{ 'validate-longitude_invalid' | translate }}
+                  {{ "validate-longitude_invalid" | translate }}
                 </div>
               </div>
             </div>
@@ -264,7 +252,7 @@
             <div class="row popup-row align-items-center">
               <div class="col-5 p-1">
                 <span class="popup-content-title">{{
-                  'popup-editor-coordinates_lat' | translate
+                  "popup-editor-coordinates_lat" | translate
                 }}</span
                 ><span class="text-danger"> *</span>:
               </div>
@@ -275,23 +263,23 @@
                   class="form-control mb-2"
                 />
                 <div *ngIf="!editedLatitude" class="error-status ml-0">
-                  {{ 'validate-latitude_require' | translate }}
+                  {{ "validate-latitude_require" | translate }}
                 </div>
                 <div
                   *ngIf="editedLatitude && !isValidCoordinates(editedLatitude)"
                   class="error-status ml-0"
                 >
-                  {{ 'validate-latitude_invalid' | translate }}
+                  {{ "validate-latitude_invalid" | translate }}
                 </div>
               </div>
             </div>
             <p class="popup-content-noti text-primary p-1">
-              {{ 'popup-editor-coordinates_recommend' | translate }}
+              {{ "popup-editor-coordinates_recommend" | translate }}
             </p>
           </div>
         </div>
         <p class="title-group-data bg-title-detail p-2">
-          {{ 'popup-data-title_detail' | translate }}
+          {{ "popup-data-title_detail" | translate }}
           <button class="btn btn-action" (click)="handleToggleDetailInfor()">
             <em *ngIf="isShowDetailInfor" class="mdi mdi-chevron-down"></em>
             <em *ngIf="!isShowDetailInfor" class="mdi mdi-chevron-left"></em>
@@ -299,13 +287,11 @@
         </p>
         <div [hidden]="!isShowDetailInfor">
           <div
-            *ngFor="let item of detailInforData | keyvalue : orderBySeqNumber"
+            *ngFor="let item of detailInforData | keyvalue: orderBySeqNumber"
           >
             <div
               *ngIf="
-                item &&
-                item.value.componentUi &&
-                item.value.componentUi != 'TextView'
+                item.value.componentUi && item.value.componentUi != 'TextView'
               "
             >
               <div
@@ -343,22 +329,14 @@
                     rows="4"
                   ></textarea>
                   <input
-                    *ngIf="
-                      item.value.componentUi == 'InputText' &&
-                      item.value.type === 'string'
-                    "
+                    *ngIf="item.value.componentUi == 'InputText' && item.value.type === 'string'"
                     [disabled]="!isCreatePopup && item.value.preventEdit == 1"
                     [(ngModel)]="item.value.value"
                     type="text"
                     class="form-control mb-2"
-                  />
+                  />                  
                   <input
-                    *ngIf="
-                      item.value.componentUi == 'InputText' &&
-                      ['int', 'long', 'double', 'float'].includes(
-                        item.value.type
-                      )
-                    "
+                    *ngIf="item.value.componentUi == 'InputText' && ['int', 'long', 'double', 'float'].includes(item.value.type)"
                     [disabled]="!isCreatePopup && item.value.preventEdit == 1"
                     [ngModel]="item.value.value | number : '1.0-10'"
                     (ngModelChange)="item.value.value = $event"

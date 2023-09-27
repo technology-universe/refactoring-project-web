@@ -23,7 +23,7 @@ import { ApiReturnModel } from '@app/shared/models/global.model';
 })
 export class DynamicByAreaService {
   private readonly _DYNAMIC_API_URL = environment.DYNAMIC_API_URL;
-  private readonly _VALID_AREA;
+  private readonly _VALID_AREA = true;
 
   constructor(
     private _httpClient: HttpClient,
@@ -33,7 +33,7 @@ export class DynamicByAreaService {
     private _layerListService: LayerListService,
     private _searchService: SearchService
   ) {
-    this._VALID_AREA = this._basicService.isActiveForVTU();
+    // this._VALID_AREA = this._basicService.isActiveForVTU();
   }
 
   //#region Object

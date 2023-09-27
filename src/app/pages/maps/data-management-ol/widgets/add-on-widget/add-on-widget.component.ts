@@ -1,11 +1,5 @@
-import {
-  Component,
-  Output,
-  EventEmitter,
-  ViewChild,
-  Input,
-} from '@angular/core';
-import { NgbModal, NgbModalRef } from '@ng-bootstrap/ng-bootstrap';
+import { Component, AfterViewInit, Output, EventEmitter, ViewChild, Input } from '@angular/core';
+import { NgbModal, ModalDismissReasons, NgbModalRef } from '@ng-bootstrap/ng-bootstrap';
 import { MeasureType } from '@app/core/map-ol/enums/measureType';
 import { CaptureType } from '@app/core/map-ol/enums/capture-type';
 import { GlobalVariables } from '@app/core/constant/global-variables';
@@ -14,14 +8,16 @@ import { environment } from '@env/environment';
 @Component({
   selector: 'add-on-widget',
   templateUrl: './add-on-widget.component.html',
-  styleUrls: ['./add-on-widget.component.scss'],
+  styleUrls: ['./add-on-widget.component.scss']
 })
-export class AddOnWidgetComponent {
-  //#region Input, Output
+export class AddOnWidgetComponent implements AfterViewInit {
+  /**********************************
+   **Component hiển thị giao diện****
+   **xử lý tính năng của các widget**
+   **********************************/
+  constructor(private modalService: NgbModal) { }
 
-  @ViewChild('productInfoModal') modal: any;
-
-  @Input() set isCapturing(value: boolean) {
+  @Input() set isCapturing(value: boolean){
     if (value) {
       this.currentCaptureAction = null;
     }
@@ -37,110 +33,90 @@ export class AddOnWidgetComponent {
   @Output() onGoToHome = new EventEmitter<number[]>();
   @Output() onTrackPosition = new EventEmitter<boolean>();
 
-  //#endregion
-
-  //#region Constant
-
-  readonly INFORMATION = environment.INFORMATION;
-  readonly MEASURE_TYPE = MeasureType;
-  readonly CAPTURE_TYPE = CaptureType;
-
-  //#endregion
-
-  //#region Variable
-
-  private _isCapturing: boolean = false;
-
+  @ViewChild('productInfoModal') modal: any;
   closeResult: string;
   modalReference: NgbModalRef;
   provinceName = GlobalVariables.provinceName;
+  INFORMATION = environment.INFORMATION;
+
+  private _isCapturing: boolean = false;
 
   isLocate: boolean = false;
   isShowMeasureTool: boolean = false;
   isShowCaptureTool: boolean = false;
   currentMeasureAction: MeasureType = null;
   currentCaptureAction: CaptureType = null;
+  readonly MEASURE_TYPE = {
+    Area: MeasureType.Area,
+    Distance: MeasureType.Distance,
+    Refresh: MeasureType.Refresh,
+    Delete: MeasureType.Delete,
+  };
+  readonly CAPTURE_TYPE = {
+    FullScreen: CaptureType.FullScreen,
+    CropScreen: CaptureType.CropScreen,
+  };
 
-  //#endregion
+  ngAfterViewInit(): void { }
 
-  //#region Constructor
-
-  constructor(private modalService: NgbModal) {}
-
-  //#endregion
-
-  //#region Lifecycle Hook
-
-  //#endregion
-
-  //#region Event
-
-  handleLocate() {
+  locate() {
     this.isLocate = true;
     this.onTrackPosition.emit(this.isLocate);
   }
 
-  handleCancelLocate() {
+  cancelLocate() {
     this.isLocate = false;
     this.onTrackPosition.emit(this.isLocate);
   }
 
-  handleBackToHome() {
+  backToHome() {
     this.onGoToHome.emit();
   }
 
-  handleSetZoomMap(unit) {
-    if (unit === 'up') {
+  setZoomMap(unit) {
+    if (unit === "up") {
       this.onZoom.emit(1);
-    } else if (unit === 'down') {
+    } else if (unit === "down") {
       this.onZoom.emit(-1);
     }
   }
 
-  handleOpenIntroInfoModal() {
+  openIntroInfoModal() {
     this.modalReference = this.modalService.open(this.modal, {
       ariaLabelledBy: 'modal-basic-title',
       centered: false,
-      size: 'md',
+      size: "md"
     });
   }
 
-  handleCloseIntroInfoModal() {
+  closeIntroInfoModal() {
     this.modalReference?.close();
   }
 
-  handleToggleCaptureWidget() {
+  private getDismissReason(reason: any): string {
+    if (reason === ModalDismissReasons.ESC) {
+      return 'by pressing ESC';
+    } else if (reason === ModalDismissReasons.BACKDROP_CLICK) {
+      return 'by clicking on a backdrop';
+    } else {
+      return `with: ${reason}`;
+    }
+  }
+
+  toggleCaptureWidget() {
     this.isShowCaptureTool = !this.isShowCaptureTool;
     if (!this.isShowCaptureTool) {
       this.abortCaptureWidget();
     }
   }
 
-  handleToggleMeasurementWidget() {
+  toggleMeasurementWidget() {
     this.isShowMeasureTool = !this.isShowMeasureTool;
     if (!this.isShowMeasureTool) {
       this.abortMeasurementWidget();
       this.onMeasure.emit(MeasureType.Delete);
     }
   }
-
-  handleChooseActionMeasure(action: MeasureType) {
-    if (action !== MeasureType.Refresh) this.currentMeasureAction = action;
-    this.onMeasure.emit(action); //"delete", "distance", "area"
-  }
-
-  handleCapture(captureType: CaptureType) {
-    this.currentCaptureAction = captureType;
-    this.onCapture.emit(captureType);
-  }
-
-  //#endregion
-
-  //#region Data
-
-  //#endregion
-
-  //#region Method
 
   abortCaptureWidget() {
     this.isShowCaptureTool = false;
@@ -152,5 +128,13 @@ export class AddOnWidgetComponent {
     this.currentMeasureAction = null;
   }
 
-  //#endregion
+  actionMeasure(action: MeasureType) {
+    if (action !== MeasureType.Refresh) this.currentMeasureAction = action;
+    this.onMeasure.emit(action); //"delete", "distance", "area"
+  }
+
+  handleCapture(captureType: CaptureType) {
+    this.currentCaptureAction = captureType;
+    this.onCapture.emit(captureType);
+  }
 }

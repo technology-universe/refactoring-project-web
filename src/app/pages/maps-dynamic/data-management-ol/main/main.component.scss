@@ -1,0 +1,71 @@
+.esri-view {
+    position: relative;
+    padding : 0;
+    margin  : 0;
+    height  : 100%;
+    width   : 100%;
+}
+
+.map-view {
+    position: absolute;
+    padding : 0;
+    margin  : 0;
+    height  : 100%;
+    width   : 100%;
+    z-index: 900;
+}
+
+.wrapper {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 10000;
+}
+
+.wrapper-crop-screen {
+    position: absolute;
+    z-index: 10001;
+    cursor: crosshair;
+}
+
+.group-btn {
+    position: absolute;
+    padding: 0;
+    margin: 0;
+    top:  1rem;
+    right: 1rem;
+    z-index: 1000;
+    .btn.btn-action {
+        border-radius: 50%;
+        opacity: .9;
+        color: #333;
+        background-color: white;
+        padding: .75rem;
+        &:hover {
+            background-color: #333;
+            color: white;
+        }
+    }
+}
+
+.ol-scale-line {
+    background: rgba(0,60,136,0.3);
+    border-radius: 4px;
+    bottom: 8px;
+    right: 8px;
+    padding: 2px;
+    position: absolute;
+    z-index: 1000;
+    text-align: center;
+}
+
+.ol-viewport, .ol-unselectable {
+    -webkit-touch-callout: none;
+    -webkit-user-select: none;
+    -moz-user-select: none;
+    -ms-user-select: none;
+    user-select: none;
+    -webkit-tap-highlight-color: rgba(0,0,0,0);
+}

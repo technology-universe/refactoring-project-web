@@ -1,19 +1,9 @@
-import {
-  Component,
-  OnInit,
-  Output,
-  Input,
-  EventEmitter,
-  ViewChild,
-} from '@angular/core';
+import { Component, OnInit, Output, Input, EventEmitter, ViewChild } from '@angular/core';
 import { animate, style, transition, trigger } from '@angular/animations';
 import { TranslateService } from '@ngx-translate/core';
 import { PerfectScrollbarConfigInterface } from 'ngx-perfect-scrollbar';
 import { LayerListModel } from '@shared/models/layerlist.model';
-import {
-  LayerFieldsModel,
-  EnterpriseDpiModel,
-} from '@shared/models/layerlist.model';
+import { LayerFieldsModel, EnterpriseDpiModel } from '@shared/models/layerlist.model';
 import { Basic } from '@core/lib/basic';
 import { ToastrService } from 'ngx-toastr';
 import { ApiReturnModel } from '@shared/models/global.model';
@@ -21,14 +11,12 @@ import { PopupConfig } from '@reused/shared/config/popup.config';
 import { AuthService } from '@core/services/auth/auth.service';
 import { ConfirmInputModalComponent } from '@app/reused/confirm-input-modal/confirm-input-modal.component';
 import { ConfirmModalComponent } from '@app/reused/confirm-modal/confirm-modal.component';
-import { AutoFormProcess } from '@core/lib/auto-form-process';
+import { AutoFormProcess } from "@core/lib/auto-form-process";
 import { AutoFormRegex } from '@core/lib/auto-form-regex';
 import { MapOLService } from '@app/core/map-ol/services/map.service';
 import { PopupSize } from '../../shared/configs/popup-size.config';
 import { DrawType } from '@app/core/map-ol/enums/drawType';
 import { environment } from '@env/environment';
-import { BasicService } from '@app/core/services/basic/basic.service';
-import { AutoFormProcessDynamic } from '@app/core/lib/auto-form-process-dynamic';
 
 @Component({
   selector: 'popup-editor',
@@ -38,15 +26,16 @@ import { AutoFormProcessDynamic } from '@app/core/lib/auto-form-process-dynamic'
     trigger('popupAnimations', [
       transition(':enter', [
         style({ transform: 'translateY(-100%)' }),
-        animate('200ms ease-in', style({ transform: 'translateY(0%)' })),
+        animate('200ms ease-in', style({ transform: 'translateY(0%)' }))
       ]),
       transition(':leave', [
-        animate('200ms ease-in', style({ transform: 'translateY(-100%)' })),
-      ]),
-    ]),
-  ],
+        animate('200ms ease-in', style({ transform: 'translateY(-100%)' }))
+      ])
+    ])
+  ]
 })
 export class PopupEditorComponent implements OnInit {
+
   //#region Input, Output
 
   @Input() position: string;
@@ -55,10 +44,8 @@ export class PopupEditorComponent implements OnInit {
   @Output() onSubmit = new EventEmitter<object>();
   @Output() onSave = new EventEmitter<object>();
 
-  @ViewChild(ConfirmModalComponent)
-  confirmModalComponent: ConfirmModalComponent;
-  @ViewChild(ConfirmInputModalComponent)
-  confirmInputModalComponent: ConfirmInputModalComponent;
+  @ViewChild(ConfirmModalComponent) confirmModalComponent: ConfirmModalComponent;
+  @ViewChild(ConfirmInputModalComponent) confirmInputModalComponent: ConfirmInputModalComponent;
 
   //#endregion
 
@@ -67,22 +54,21 @@ export class PopupEditorComponent implements OnInit {
   readonly POPUP_SIZE = {
     MD: PopupSize.MD,
     LG: PopupSize.LG,
-  };
+  }
 
   //#endregion
 
   //#region Variable
-
+  
   private _returnData: object;
   private _basicInforFields: string[] = PopupConfig.basicInforFields;
-  private _notShowingEditorFields: string[] =
-    PopupConfig.notShowingEditorFields;
+  private _notShowingEditorFields: string[] = PopupConfig.notShowingEditorFields;
   private _isShowConfirmInputModal: boolean = false;
+  
+  enterpriseDpiData: EnterpriseDpiModel = new EnterpriseDpiModel;
 
-  enterpriseDpiData: EnterpriseDpiModel = new EnterpriseDpiModel();
-
-  showingData: any;
-  title: string = '';
+  data: any;
+  title: string = "";
   basicInforData: object;
   detailInforData: object;
 
@@ -94,20 +80,20 @@ export class PopupEditorComponent implements OnInit {
   isCreatePopup: boolean = false;
   isEnt: boolean = false;
   isShowLoading: boolean = false;
-  listObjField: LayerFieldsModel[] = [];
+  layerFields: LayerFieldsModel[] = [];
   selectedLayer: LayerListModel;
 
-  type: string = 'update';
-  modalTitle: string = 'popup-editor-sync_enterprise_DPI';
-  updateContent: string = 'popup-editor-sync_enterprise_DPI_confirm';
-  createContent: string = 'popup-editor-sync_enterprise_DPI_confirm_input';
+  type: string = "update";
+  modalTitle: string = "popup-editor-sync_enterprise_DPI";
+  updateContent: string = "popup-editor-sync_enterprise_DPI_confirm";
+  createContent: string = "popup-editor-sync_enterprise_DPI_confirm_input";
 
   scrollbarConfig: PerfectScrollbarConfigInterface = { suppressScrollX: false };
-  content: string = '';
+  content: string = "";
   isHiddenPopup: boolean = true;
-  defaultTypes = ['string', 'double', 'int', 'ObjType', 'ArrayObjType'];
-  editedLongitude: string = '';
-  editedLatitude: string = '';
+  defaultTypes = ["string", "double", "int", "ObjType", "ArrayObjType"];
+  editedLongitude: string = "";
+  editedLatitude: string = "";
 
   appliedFields: string[] = [];
 
@@ -116,12 +102,12 @@ export class PopupEditorComponent implements OnInit {
   //#region Constructor
 
   constructor(
-    private _authService: AuthService,
-    private _translateService: TranslateService,
-    private _toastrService: ToastrService,
-    private _mapService: MapOLService,
-    private _basicService: BasicService
-  ) {}
+    private authService: AuthService,
+    public translate: TranslateService,
+    private toast: ToastrService,
+    private mapOLService: MapOLService
+  ) {
+  }
 
   //#endregion
 
@@ -134,130 +120,79 @@ export class PopupEditorComponent implements OnInit {
   //#region Event
 
   handleSubmitCreate() {
-    const requirementData = AutoFormProcess.checkDataRequirement(
-      this._returnData
-    );
+    const requirementData = AutoFormProcess.checkDataRequirement(this._returnData);
     if (requirementData.isValid) {
       this.onSubmit.emit(this._returnData);
     } else {
-      const fields = requirementData.invalidFields.join(', ');
-      this._toastrService.error(
-        this._translateService
-          .instant('popup-editor-error_required')
-          .replace('{fields}', fields)
-      );
+      const fields = requirementData.invalidFields.join(", ");
+      this.toast.error(this.translate.instant("popup-editor-error_required").replace('{fields}', fields))
     }
   }
 
   handleSubmitUpdate() {
     this.isShowLoading = true;
     const editResult = { ...this.basicInforData, ...this.detailInforData };
-    editResult['appliedFields'] = this.appliedFields;
+    editResult["appliedFields"] = this.appliedFields;
     //delete fields code when update
     //fix edit code fix html & ts
-    //--------- delete editResult["Code"];
-    const requirementData = AutoFormProcess.checkDataRequirement(
-      this._returnData
-    );
+    //--------- delete editResult["Code"]; 
+    const requirementData = AutoFormProcess.checkDataRequirement(this._returnData);
 
     if (requirementData.isValid) {
       Object.keys(editResult).forEach(function (key, index) {
-        editResult[key].value = editResult[key].value
-          ? editResult[key].value
-          : null;
+        editResult[key].value = editResult[key].value ? editResult[key].value : null;
       });
-
-      if (!this._basicService.isActiveForVTU()) {
-        const shapeType = this.showingData?.shape?.type;
-        const long = this.showingData?.shape?.coordinates?.[0];
-        const lat = this.showingData?.shape?.coordinates?.[1];
-
-        if (
-          shapeType?.toLowerCase() === 'point' &&
-          this.editedLongitude != long &&
-          this.editedLatitude != lat
-        ) {
-          const coord = [
-            parseFloat(this.editedLongitude),
-            parseFloat(this.editedLatitude),
-          ];
-          //edit coordinates
-          editResult['shape'] = {
-            type: this.showingData.shape.type,
-            coordinates: coord,
-          };
+      if (this.data.shape.type === "Point" && this.editedLongitude != this.data.shape.coordinates[0] && this.editedLatitude != this.data.shape.coordinates[1]) {
+        const coord = [parseFloat(this.editedLongitude), parseFloat(this.editedLatitude)];
+        //edit coordinates
+        editResult['shape'] = {
+          type: this.data.shape.type,
+          coordinates: coord
         }
-      } else {
-        const shape = this.showingData?.Shape;
-        const shapeType = shape?.startsWith('POINT(')
-          ? DrawType.Point
-          : shape?.startsWith('POLYGON(')
-          ? DrawType.Polygon
-          : '';
-        const geoValue = this._basicService.getDynamicArrayGeoValue(shape);
-        const lat = geoValue?.[0];
-        const long = geoValue?.[1];
-
-        if (
-          shapeType === DrawType.Point &&
-          this.editedLongitude != long &&
-          this.editedLatitude != lat
-        ) {
-          const coord = [
-            parseFloat(this.editedLongitude),
-            parseFloat(this.editedLatitude),
-          ];
-          //edit coordinates
-          editResult['Shape'] = `POINT(${coord.join(' ')})`;
+        const returnData = {
+          data: editResult,
+          id: this.data.id
         }
+        this.onSave.emit(returnData);
+      } else { // edit Polygon or not change coordinates Point
+        const returnData = {
+          data: editResult,
+          id: this.data.id
+        }
+        this.onSave.emit(returnData);
       }
-
-      const returnData = {
-        data: editResult,
-        id: this.showingData?.id ?? this.showingData?.Id,
-      };
-      this.onSave.emit(returnData);
-
       this.isShowLoading = false;
     } else {
-      const fields = requirementData.invalidFields.join(', ');
+      const fields = requirementData.invalidFields.join(", ");
       this.isShowLoading = false;
-      this._toastrService.error(
-        this._translateService
-          .instant('popup-editor-error_required')
-          .replace('{fields}', fields)
-      );
+      this.toast.error(this.translate.instant("popup-editor-error_required").replace('{fields}', fields))
     }
   }
 
   handleSubmitSync($event) {
-    let code = '';
+    let code = "";
     if (this._isShowConfirmInputModal) code = $event.inputValue;
     else code = $event;
     this.getEnterpriseDpi(code);
     this.closeModal();
   }
-
+  
   handleSyncDataFromEnterpriseDPI() {
-    let code = this.basicInforData['Code'].value;
+    let code = this.basicInforData["Code"].value;
     if (this.isCreatePopup && !code) {
-      this.confirmInputModalComponent.open('');
+      this.confirmInputModalComponent.open("");
       this._isShowConfirmInputModal = true;
     }
     if (this.isCreatePopup && code) {
-      this.updateContent = this._translateService
-        .instant('popup-editor-sync_enterprise_DPI_confirm')
-        .replace('{code}', code);
+      this.updateContent = this.translate.instant("popup-editor-sync_enterprise_DPI_confirm").replace("{code}", code);
       this.confirmModalComponent.open(code);
       this._isShowConfirmInputModal = false;
     }
     if (!this.isCreatePopup) {
-      this.updateContent = this._translateService
-        .instant('popup-editor-sync_enterprise_DPI_confirm')
-        .replace('{code}', this.showingData.code);
-      this.confirmModalComponent.open(this.showingData.code);
+      this.updateContent = this.translate.instant("popup-editor-sync_enterprise_DPI_confirm").replace("{code}", this.data.code);
+      this.confirmModalComponent.open(this.data.code);
       this._isShowConfirmInputModal = false;
-    }
+    };
   }
 
   handleToggleBasicInfor() {
@@ -286,39 +221,25 @@ export class PopupEditorComponent implements OnInit {
   //#region Data
 
   getEnterpriseDpi(code: string) {
-    this._mapService.getEnterpriseDpiByCode(code).subscribe(
-      (rs) => {
-        const result = rs as ApiReturnModel;
-        if (result.code == 0) {
-          this.enterpriseDpiData = result.data as EnterpriseDpiModel;
-          if (this.enterpriseDpiData.id) this.syncData();
-          else
-            this._toastrService.error(
-              this._translateService.instant(
-                'popup-editor-sync_enterprise_DPI_not_found'
-              )
-            );
-        } else {
-          if (!this._authService.checkInvalidResponse(result))
-            this._toastrService.error(result.message);
-        }
-      },
-      (error) => {
-        this._toastrService.error(error.message);
+    this.mapOLService.getEnterpriseDpiByCode(code).subscribe(rs => {
+      const result = rs as ApiReturnModel;
+      if (result.code == 0) {
+        this.enterpriseDpiData = result.data as EnterpriseDpiModel;
+        if (this.enterpriseDpiData.id) this.syncData();
+        else this.toast.error(this.translate.instant("popup-editor-sync_enterprise_DPI_not_found"));
+      } else {
+        if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
       }
-    );
+    }, error => {
+      this.toast.error(error.message);
+    })
   }
 
   //#endregion
 
   //#region Method
-
-  open(
-    layerEditor: LayerListModel,
-    layerFields: LayerFieldsModel[],
-    size: PopupSize,
-    data?: object
-  ) {
+  
+  open(layerEditor: LayerListModel, layerFields: LayerFieldsModel[], size: PopupSize, data?: object) {
     this.resetPopup();
     this.isHiddenPopup = false;
     this.isMinimizePopup = false;
@@ -326,18 +247,15 @@ export class PopupEditorComponent implements OnInit {
     this.isCreatePopup = !data;
 
     this.selectedLayer = layerEditor;
-    this.listObjField = layerFields;
+    this.layerFields = layerFields;
     this.title = this.selectedLayer.name;
-    this.showingData = data;
-
-    this.formatObjectData();
+    this.data = data;
+       
     this.filterNotInputFields();
-    this.appliedFields = this.renderAppliedFields(this.listObjField);
+    this.appliedFields = this.renderAppliedFields(this.layerFields);
 
-    const isEnt = Basic.checkValidJSONString(this.selectedLayer.extra)
-      ? JSON.parse(this.selectedLayer.extra)
-      : { isEnt: false };
-    this.isEnt = typeof isEnt.isEnt === 'boolean' ? isEnt.isEnt : false;
+    const isEnt = Basic.checkValidJSONString(this.selectedLayer.extra) ? JSON.parse(this.selectedLayer.extra) : { isEnt: false };
+    this.isEnt = typeof isEnt.isEnt === "boolean" ? isEnt.isEnt : false;
   }
 
   close() {
@@ -347,8 +265,8 @@ export class PopupEditorComponent implements OnInit {
   }
 
   resetPopup() {
-    this.showingData = null;
-    this.title = '';
+    this.data = null;
+    this.title = "";
     this.basicInforData = {};
     this.detailInforData = {};
     this._returnData = {};
@@ -368,54 +286,29 @@ export class PopupEditorComponent implements OnInit {
   renderAppliedFields(objFields: LayerFieldsModel[]) {
     let applyFields = [];
     for (let field of objFields) {
-      if (
-        field.required != 1 &&
-        field.required != 3 &&
-        field.code != 'Ward' &&
-        field.code != 'District'
-      )
-        applyFields.push(field.code);
+      if (field.required != 1 && field.required != 3 && field.code != "Ward" && field.code != "District") applyFields.push(field.code);
     }
     return applyFields;
   }
 
   filterNotInputFields() {
-    if (
-      this.selectedLayer.shapeType === DrawType.Point ||
-      this.selectedLayer.shapeType === DrawType.Polygon
-    ) {
+    if (this.selectedLayer.shapeType === 'Polygon') {
       this._notShowingEditorFields = PopupConfig.notShowingEditorFieldsPolygon;
     }
-    this._returnData = !this._basicService.isActiveForVTU()
-      ? AutoFormProcess.FormatToShowing(
-          this.showingData,
-          this.isCreatePopup,
-          this.listObjField,
-          this._notShowingEditorFields
-        )
-      : AutoFormProcessDynamic.FormatToShowing(
-          this.showingData,
-          this.isCreatePopup,
-          this.listObjField as any,
-          this._notShowingEditorFields
-        );
-    this.basicInforData = Basic.sortObjectByArray(
-      this._returnData,
-      this._basicInforFields
-    );
-    this.detailInforData = Basic.diffenceBetweenObjects(
-      this._returnData,
-      this.basicInforData
-    );
+    if (this.selectedLayer.shapeType === 'Polygon') {
+      this._notShowingEditorFields = PopupConfig.notShowingEditorFieldsPolygon;
+    }
+    this._returnData = AutoFormProcess.FormatToShowing(this.data, this.isCreatePopup, this.layerFields, this._notShowingEditorFields);
+    this.basicInforData = Basic.sortObjectByArray(this._returnData, this._basicInforFields);
+    this.detailInforData = Basic.diffenceBetweenObjects(this._returnData, this.basicInforData);
   }
 
   checkConstraintFieldByAnother(parent: string, condition: string): boolean {
     if (!parent) return true;
     else {
-      let checkValueArr = [];
-      if (Basic.checkValidJSONString(condition))
-        checkValueArr = JSON.parse(condition);
-      if (!checkValueArr.length) return true;
+      let checkValueArr = []
+      if (Basic.checkValidJSONString(condition)) checkValueArr = JSON.parse(condition);
+      if (!checkValueArr.length) return true
       else {
         let bool = false;
         for (let val of checkValueArr) {
@@ -436,47 +329,29 @@ export class PopupEditorComponent implements OnInit {
 
   syncData() {
     for (const [key, value] of Object.entries(this.basicInforData)) {
-      Object.keys(this.enterpriseDpiData).forEach(
-        function (keyObj, index) {
-          if (key.toLowerCase() === keyObj.toLowerCase())
-            value.value = this.enterpriseDpiData[keyObj];
-          if (
-            key.toLowerCase() === keyObj.toLowerCase() &&
-            keyObj.toLowerCase() === 'economicsectors'
-          ) {
-            let ecoSecs = [];
-            for (let item of this.enterpriseDpiData[keyObj]) {
-              ecoSecs.push(item.code);
-            }
-            ecoSecs = ecoSecs.filter(function (item, pos) {
-              return ecoSecs.indexOf(item) == pos;
-            });
-            value.value = ecoSecs;
+      Object.keys(this.enterpriseDpiData).forEach(function (keyObj, index) {
+        if (key.toLowerCase() === keyObj.toLowerCase()) value.value = this.enterpriseDpiData[keyObj];
+        if (key.toLowerCase() === keyObj.toLowerCase() && keyObj.toLowerCase() === "economicsectors") {
+          let ecoSecs = [];
+          for (let item of this.enterpriseDpiData[keyObj]) {
+            ecoSecs.push(item.code)
           }
-        }.bind(this)
-      );
+          ecoSecs = ecoSecs.filter(function (item, pos) {
+            return ecoSecs.indexOf(item) == pos;
+          })
+          value.value = ecoSecs;
+        }
+      }.bind(this));
     }
     for (const [key, value] of Object.entries(this.detailInforData)) {
-      Object.keys(this.enterpriseDpiData).forEach(
-        function (keyObj, index) {
-          if (
-            key.toLowerCase() === keyObj.toLowerCase() &&
-            typeof this.enterpriseDpiData[keyObj] === 'string'
-          )
-            value.value = this.enterpriseDpiData[keyObj];
-          if (
-            key.toLowerCase() === keyObj.toLowerCase() &&
-            typeof this.enterpriseDpiData[keyObj] === 'object'
-          ) {
-            if (this.enterpriseDpiData[keyObj].code)
-              value.value = this.enterpriseDpiData[keyObj].code;
-          }
-        }.bind(this)
-      );
+      Object.keys(this.enterpriseDpiData).forEach(function (keyObj, index) {
+        if (key.toLowerCase() === keyObj.toLowerCase() && typeof this.enterpriseDpiData[keyObj] === "string") value.value = this.enterpriseDpiData[keyObj];
+        if (key.toLowerCase() === keyObj.toLowerCase() && typeof this.enterpriseDpiData[keyObj] === "object") {
+          if (this.enterpriseDpiData[keyObj].code) value.value = this.enterpriseDpiData[keyObj].code;
+        }
+      }.bind(this));
     }
-    this._toastrService.success(
-      this._translateService.instant('popup-editor-sync_enterprise_DPI_success')
-    );
+    this.toast.success(this.translate.instant("popup-editor-sync_enterprise_DPI_success"));
   }
 
   checkType(value) {
@@ -490,14 +365,9 @@ export class PopupEditorComponent implements OnInit {
 
   checkDisabledSaveUpdateBtn(lon: string, lat: string) {
     if (this.selectedLayer.shapeType === DrawType.Polygon) {
-      return false;
+      return false
     } else {
-      if (
-        lon &&
-        lat &&
-        this.isValidCoordinates(lon) &&
-        this.isValidCoordinates(lat)
-      ) {
+      if (lon && lat && this.isValidCoordinates(lon) && this.isValidCoordinates(lat)) {
         return false;
       } else return true;
     }
@@ -509,28 +379,14 @@ export class PopupEditorComponent implements OnInit {
 
   orderBySeqNumber = (old, nw) => {
     if (old.value.seqNumber > nw.value.seqNumber) {
-      return 1;
+      return 1
     } else {
-      return -1;
+      return -1
     }
-  };
+  }
 
-  validate(
-    type: string,
-    value,
-    maxSize: number,
-    minSize: number,
-    maxValue: string,
-    minValue: string
-  ) {
-    return AutoFormRegex.AutoValidate(
-      type,
-      value,
-      maxSize,
-      minSize,
-      maxValue,
-      minValue
-    );
+  validate(type: string, value, maxSize: number, minSize: number, maxValue: string, minValue: string) {
+    return AutoFormRegex.AutoValidate(type, value, maxSize, minSize, maxValue, minValue);
   }
 
   getApiUrlComponent(item) {
@@ -543,34 +399,11 @@ export class PopupEditorComponent implements OnInit {
     if (item?.key?.toLowerCase() === 'district') {
       const districtField = this.basicInforData['District'];
       if (!districtField) return;
-      return districtField.apiUrl.replace(
-        '{provinceCode}',
-        environment.PROVINCE_CODE
-      );
+      return districtField.apiUrl.replace('{provinceCode}', environment.PROVINCE_CODE);
     }
     return item.value.apiUrl;
   }
 
-  formatObjectData() {
-    if (this._basicService.isActiveForVTU() && !this.showingData) return;
-    this._basicService.convertViewDataToEditData(
-      this.showingData,
-      this.listObjField
-    );
-  }
-
-  isPoint(data) {
-    const shape = !this._basicService.isActiveForVTU()
-      ? data?.shape
-      : data?.Shape;
-    const shapeType = !this._basicService.isActiveForVTU()
-      ? shape?.type
-      : shape?.startsWith('POINT(')
-      ? DrawType.Point
-      : '';
-    const result = shapeType === DrawType.Point;
-    return result;
-  }
-
   //#endregion
+
 }

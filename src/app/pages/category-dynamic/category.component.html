@@ -1,0 +1,108 @@
+<div class="content-wrapper">
+  <div class="page-header">
+    <h3 class="page-title text-uppercase">
+      <span class="page-title-icon bg-primary text-white mr-2"
+        ><em class="mdi mdi-format-list-bulleted mdi-18px"></em
+      ></span>
+      {{ 'sidebar-menu-category' | translate }}
+    </h3>
+    <nav class="breadcrumb-nav" aria-label="breadcrumb">
+      <ol class="breadcrumb">
+        <li class="breadcrumb-item">
+          <a href="javascript:;" class="cursor-disabled">{{
+            'sidebar-menu-category' | translate
+          }}</a>
+        </li>
+        <li
+          *ngIf="isSharedCategoryPage"
+          class="breadcrumb-item active"
+          aria-current="page"
+        >
+          <a href="javascript:;" class="cursor-disabled">{{
+            'category-shared_category_title' | translate
+          }}</a>
+        </li>
+        <li
+          *ngIf="!isSharedCategoryPage"
+          class="breadcrumb-item active"
+          aria-current="page"
+        >
+          <a href="javascript:;" class="cursor-disabled">{{
+            'category-iat_category_title' | translate
+          }}</a>
+        </li>
+        <li
+          *ngIf="categorySubTitle != ''"
+          class="breadcrumb-item active"
+          aria-current="page"
+        >
+          <a routerLink="{{ activeUrl }}">{{ categoryTitle | translate }}</a>
+        </li>
+        <li
+          *ngIf="categorySubTitle == ''"
+          class="breadcrumb-item active"
+          aria-current="page"
+        >
+          {{ categoryTitle | translate }}
+        </li>
+        <li
+          *ngIf="categorySubTitle != ''"
+          class="breadcrumb-item active"
+          aria-current="page"
+        >
+          {{ categorySubTitle | translate }}
+        </li>
+      </ol>
+    </nav>
+  </div>
+  <div class="row">
+    <div class="col-xl-3 col-lg-4 col-md-5 col-xs-6 col-12 stretch-card pl-2">
+      <perfect-scrollbar
+        class="abc"
+        style="height: calc(100vh - 90px)"
+        [config]="scrollbarConfig"
+      >
+        <div class="card full-height">
+          <div class="card-body">
+            <collapse-list
+              *ngIf="isSharedCategoryPage"
+              [id]="'sharedCategoryId'"
+              [listName]="'category-shared_category_title'"
+              [isCollapse]="isCollapseSharedCategory"
+              [listData]="sharedCategoryMenu"
+            ></collapse-list>
+            <collapse-list
+              *ngIf="!isSharedCategoryPage"
+              [id]="'iatCategoryId'"
+              [listName]="'category-iat_category_title'"
+              [isCollapse]="isCollapseIatCategory"
+              [listData]="iatCategoryMenu"
+            ></collapse-list>
+
+            <hr *ngIf="groupMenu()?.length > 0" />
+
+            <collapse-list
+              [id]="'dynamicMenuId'"
+              [listName]="'category-shared_category_title'"
+              [isCollapse]="isCollapseSharedCategory"
+              [listData]="groupMenu()"
+            ></collapse-list>
+          </div>
+        </div>
+      </perfect-scrollbar>
+    </div>
+
+    <div class="col-xl-9 col-lg-8 col-md-7 col-xs-6 col-12 stretch-card pl-2">
+      <div class="card">
+        <perfect-scrollbar
+          style="height: calc(100vh - 90px)"
+          [config]="scrollbarConfig"
+        >
+          <div class="card-body">
+            <router-outlet></router-outlet>
+          </div>
+        </perfect-scrollbar>
+      </div>
+    </div>
+  </div>
+</div>

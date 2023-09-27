@@ -31,17 +31,17 @@
               required="required"
               placeholder="VD: {{ placeholderLong }}"
             />
-            <label>{{ 'global_longitude' | translate }}</label>
+            <label>{{ "global_longitude" | translate }}</label>
           </div>
           <div
             *ngIf="longitude.invalid && longitude.dirty"
             class="error-status"
           >
             <div *ngIf="longitude.errors.required">
-              {{ 'validate-longitude_require' | translate }}
+              {{ "validate-longitude_require" | translate }}
             </div>
             <div *ngIf="longitude.invalid && !longitude.errors.required">
-              {{ 'validate-longitude_invalid' | translate }}
+              {{ "validate-longitude_invalid" | translate }}
             </div>
           </div>
         </div>
@@ -57,14 +57,14 @@
               required="required"
               placeholder="VD: {{ placeholderLat }}"
             />
-            <label>{{ 'global_latitude' | translate }}</label>
+            <label>{{ "global_latitude" | translate }}</label>
           </div>
           <div *ngIf="latitude.invalid && latitude.dirty" class="error-status">
             <div *ngIf="latitude.errors.required">
-              {{ 'validate-latitude_require' | translate }}
+              {{ "validate-latitude_require" | translate }}
             </div>
             <div *ngIf="latitude.invalid && !latitude.errors.required">
-              {{ 'validate-latitude_invalid' | translate }}
+              {{ "validate-latitude_invalid" | translate }}
             </div>
           </div>
         </div>

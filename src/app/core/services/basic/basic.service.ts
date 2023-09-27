@@ -190,6 +190,10 @@ export class BasicService {
     return this.isActiveForArea(ProvinceCode.VTU);
   }
 
+  isActiveForDynamic() {
+    return true;
+  }
+
   renderDisplayValue(dataType, data) {
     switch (dataType) {
       case 'int':

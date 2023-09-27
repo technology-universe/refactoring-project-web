@@ -46,6 +46,14 @@ const routes: Routes = [
           ),
       },
       {
+        path: `${SystemRoutingEnum.DATA_MANAGEMENT}-dynamic/maps`,
+        canLoad: [AuthGuard],
+        loadChildren: () =>
+          import('./maps-dynamic/data-management-ol/data-management.module').then(
+            (m) => m.DataManagementModule
+          ),
+      },
+      {
         path: `${SystemRoutingEnum.DATA_MANAGEMENT}/extended`,
         canLoad: [AuthGuard],
         loadChildren: () =>
@@ -74,6 +82,12 @@ const routes: Routes = [
         canLoad: [AuthGuard],
         loadChildren: () =>
           import('./category/category.module').then((m) => m.CategoryModule),
+      },
+      {
+        path: SystemRoutingEnum.CATEGORY + '-dynamic',
+        canLoad: [AuthGuard],
+        loadChildren: () =>
+          import('./category-dynamic/category.module').then((m) => m.CategoryModule),
       },
       {
         path: SystemRoutingEnum.STATISTIC,
