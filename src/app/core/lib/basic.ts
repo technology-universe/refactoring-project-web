@@ -1,5 +1,5 @@
 import { environment } from "@env/environment";
-import { FileSizeType } from "@shared/enums/fileSizeType";
+import { FileSizeType } from "@app/shared/enums/file-size-type.enum";
 
 export class Basic {
     public static getLocationPathName() {

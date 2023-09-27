@@ -1,0 +1,24 @@
+<div class="detail-page">
+    <div class="row">
+        <div class="col-12">
+            <ngb-tabset #tabset="ngbTabset" (tabChange)="changeTab($event)">
+                <ngb-tab id="legal">
+                    <ng-template ngbTabTitle>
+                        {{"category-document-type_title-tab-legal" | translate}}
+                    </ng-template>
+                    <ng-template ngbTabContent>
+                        <app-legal-document-type></app-legal-document-type>
+                    </ng-template>
+                </ngb-tab>
+                <ngb-tab id="administrative">
+                    <ng-template ngbTabTitle>
+                        {{"category-document-type_title-tab-administrative" | translate}}
+                    </ng-template>
+                    <ng-template ngbTabContent>
+                        <app-administrative-document-type></app-administrative-document-type>
+                    </ng-template>
+                </ngb-tab>
+            </ngb-tabset>
+        </div>   
+    </div>
+</div>

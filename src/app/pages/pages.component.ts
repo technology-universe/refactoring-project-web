@@ -16,38 +16,49 @@ import { SidebarParent } from '../shared/models/sidebar.model';
 import { ToastrService } from 'ngx-toastr';
 import { MenuStateService } from '../core/services/state/menu-state.service';
 import { PerfectScrollbarConfigInterface } from 'ngx-perfect-scrollbar';
-import { trigger, state, style, transition, animate } from '@angular/animations';
+import {
+  trigger,
+  state,
+  style,
+  transition,
+  animate,
+} from '@angular/animations';
+import { MessageService } from 'primeng/api';
 
 @Component({
   selector: 'app-pages',
   templateUrl: './pages.component.html',
   styleUrls: ['./pages.component.scss'],
+  providers: [MessageService],
   animations: [
     trigger('openClose', [
       // ...
-      state('open', style({
-        height: '4.5rem',
-        opacity: 1,
-      })),
-      state('closed', style({
-        height: '0rem',
-        opacity: 1,
-      })),
-      transition('open => closed', [
-        animate('0.4s')
-      ]),
-      transition('closed => open', [
-        animate('0.4s')
-      ]),
+      state(
+        'open',
+        style({
+          height: '4.5rem',
+          opacity: 1,
+        })
+      ),
+      state(
+        'closed',
+        style({
+          height: '0rem',
+          opacity: 1,
+        })
+      ),
+      transition('open => closed', [animate('0.4s')]),
+      transition('closed => open', [animate('0.4s')]),
     ]),
-  ]
+  ],
 })
 export class PagesComponent implements OnInit {
   scrollbarConfig: PerfectScrollbarConfigInterface = { suppressScrollX: false };
   menu: SidebarParent[] = [];
   showSidebar: boolean = true;
   showNavbar: boolean = false;
-  showFooter: boolean = JSON.parse(localStorage.getItem('isShowFooter')) ?? true;
+  showFooter: boolean =
+    JSON.parse(localStorage.getItem('isShowFooter')) ?? true;
   isLoading: boolean;
   public iconOnlyToggled = false; //hiddenSidebar =>  add class="sidebar-icon-only" to index.html body, iconOnlyToggled -> true
   public sidebarToggled = true;
@@ -61,7 +72,8 @@ export class PagesComponent implements OnInit {
     private pubSubService: PubSubService,
     public toast: ToastrService,
     private authService: AuthService,
-    private menuStateService: MenuStateService
+    private menuStateService: MenuStateService,
+    private messageService: MessageService
   ) {
     translate.addLangs(['vi']);
     translate.setDefaultLang('vi');
@@ -75,7 +87,8 @@ export class PagesComponent implements OnInit {
         this.isLoginUser = this.authService.isLoginUser();
 
         if (
-          this.menu?.length && this.menu.every((element) => !event.url.includes(element.routerLink))
+          this.menu?.length &&
+          this.menu.every((element) => !event.url.includes(element.routerLink))
         ) {
           document.querySelector('.main-panel')?.classList?.add('w-100');
           document
@@ -137,6 +150,29 @@ export class PagesComponent implements OnInit {
     });
 
     this.getListMenu();
+
+    const isFirstCookie = CacheAll.getCookie(CacheConst.IS_FIRST);
+    const isFirst = JSON.parse(isFirstCookie ? isFirstCookie : 'false');
+    if (isFirst) {
+      this.messageService.add({
+        key: 'c',
+        sticky: true,
+        severity: 'warn',
+        summary: 'Khuyến cáo',
+        detail: 'Vui lòng thay đổi mật khẩu cho lần đầu đăng nhập',
+      });
+    }
+  }
+
+  handleConfirm($event) {
+    this.messageService.clear('c');
+    this.router.navigate(['/user/change-password']);
+    CacheAll.deleteCookie(CacheConst.IS_FIRST);
+  }
+
+  handleReject($event) {
+    this.messageService.clear('c');
+    CacheAll.deleteCookie(CacheConst.IS_FIRST);
   }
 
   toggleSidebar() {

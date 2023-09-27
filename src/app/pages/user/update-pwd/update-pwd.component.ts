@@ -80,6 +80,7 @@ export class UpdatePwdComponent implements OnInit {
           CacheAll.deleteCookie(CacheConst.USER_IMAGE);
           CacheAll.deleteCookie(CacheConst.USER_DETAIL);
           CacheAll.deleteCookie(CacheConst.USER_SESSION);
+          CacheAll.deleteCookie(CacheConst.IS_FIRST);
           setTimeout(() => {
             this.routerService.navigate(["auth"], { queryParams: {} });
           }, 3000);

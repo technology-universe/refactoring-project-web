@@ -99,6 +99,7 @@ export class VerifyAccountComponent implements OnInit {
         CacheAll.setCookie(CacheConst.USER_SESSION, loginSession+"", 0);
         CacheAll.setCookie(CacheConst.USER_IMAGE, data.user.avatarUrl, 0);
         CacheAll.setCookie(CacheConst.USER_DETAIL, Base64.encode(JSON.stringify(data.user)), 0);
+        CacheAll.setCookie(CacheConst.IS_FIRST, JSON.stringify(data.user.isFirst), 0);
         //notify and redirect
         this.toast.success(this.translate.instant('auth_login-success'));
         if (data.user && data.user.role && data.user.role.code === "ENTERPRISE") this.redirectUrl = SystemRoutingEnum.ENT_ROLE_HOME;

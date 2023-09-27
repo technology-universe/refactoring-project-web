@@ -146,8 +146,8 @@ export class CreateComponent implements OnInit {
   private _loadListObjField() {
     if (!this.objClass?.code || !this.funcModule?.code) return;
 
-    return this._mainService
-      .getListObjFieldDyn(
+    return this._dynamicService
+      .getListObjectField(
         'seqNum',
         'asc',
         this.objClass?.code,
@@ -171,7 +171,7 @@ export class CreateComponent implements OnInit {
     if (!this.dataId || !this.objClass?.code || !this.funcModule?.code) return;
 
     return this._dynamicService
-      .getObjClassById(
+      .getObjectById(
         this.dataId,
         this.objClass?.code,
         this.objClass?.subCode ?? '',
@@ -194,7 +194,7 @@ export class CreateComponent implements OnInit {
     if (!this.objClass?.code || !this.funcModule?.code || !data) return;
 
     this._dynamicService
-      .createObjClass(
+      .createObject(
         this.objClass?.code,
         this.objClass?.subCode ?? '',
         this.funcModule?.code,
@@ -223,7 +223,7 @@ export class CreateComponent implements OnInit {
     if (!id || !this.objClass?.code || !this.funcModule?.code || !data) return;
 
     this._dynamicService
-      .updateObjClass(
+      .updateObject(
         id,
         this.objClass?.code,
         this.objClass?.subCode ?? '',
@@ -258,18 +258,11 @@ export class CreateComponent implements OnInit {
   }
 
   formatObjectData() {
-    this.listObjField.forEach((objField) => {
-      const extra = objField.extra;
-      if (!extra) return;
-
-      const extraObj = JSON.parse(extra);
-      const code = objField.code;
-      const value = {
-        code: this.showingData?.[extraObj?.code],
-        name: this.showingData?.[extraObj?.name],
-      };
-      this.showingData[code] = value;
-    });
+    if (this._basicService.isActiveForVTU() && !this.showingData) return;
+    this._basicService.convertViewDataToEditData(
+      this.showingData,
+      this.listObjField
+    );
   }
 
   filterNotInputFields() {

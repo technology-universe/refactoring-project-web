@@ -21,7 +21,6 @@ import { environment } from '@env/environment';
   styleUrls: ['./login.component.scss'],
 })
 export class LoginComponent implements OnInit {
-
   readonly INFORMATION = environment.INFORMATION;
 
   //form login
@@ -136,6 +135,7 @@ export class LoginComponent implements OnInit {
             this.redirectUrl = SystemRoutingEnum.HOME;
           let data = result.data as LoginSuccessDataModel;
           let userId = data.user.id;
+          let isFirst = data.user.isFirst;
           let loginSession = new Date().getTime();
           // CacheAll.setCookie(CacheConst.USER_ID, userId, TTL.TOKEN);
           // CacheAll.setCookie(
@@ -159,26 +159,15 @@ export class LoginComponent implements OnInit {
           //   TTL.TOKEN
           // );
           CacheAll.setCookie(CacheConst.USER_ID, userId, 0);
-          CacheAll.setCookie(
-            CacheConst.USER_IMAGE,
-            data.user.avatarUrl,
-            0
-          );
-          CacheAll.setCookie(
-            CacheConst.USER_SESSION,
-            loginSession + '',
-            0
-          );
-          CacheAll.setCookie(
-            CacheConst.USER_TOKEN,
-            data.accessToken,
-            0
-          );
+          CacheAll.setCookie(CacheConst.USER_IMAGE, data.user.avatarUrl, 0);
+          CacheAll.setCookie(CacheConst.USER_SESSION, loginSession + '', 0);
+          CacheAll.setCookie(CacheConst.USER_TOKEN, data.accessToken, 0);
           CacheAll.setCookie(
             CacheConst.USER_DETAIL,
             Base64.encode(JSON.stringify(data.user)),
             0
           );
+          CacheAll.setCookie(CacheConst.IS_FIRST, JSON.stringify(isFirst), 0);
           //notify and redirect
           this.toast.success(this.translate.instant('auth_login-success'));
           if (
@@ -213,7 +202,8 @@ export class LoginComponent implements OnInit {
         let result = rs as ApiReturnModel;
         if (result.code == 0) {
           this.routerService.navigateByUrl(this.redirectUrl).then(() => {
-          window.location.reload();
+            if (this.redirectUrl.startsWith(SystemRoutingEnum.HOME)) return;
+            window.location.reload();
           });
         } else {
           if (!this.authService.checkInvalidResponse(result))

@@ -53,4 +53,5 @@ export class UserDataModel {
     phone: string;
     secondPhone: string;
     address: string;
+    isFirst?: boolean;
 }

@@ -1,0 +1,69 @@
+<div class="detail-page">
+    <div class="row">
+        <div class="col-12">
+            <div class="group-right-items row">
+                <form class="app-search mr-2">
+                    <div class="position-relative">
+                        <searchbox [id]='"searchGas"' [value]="searchKey" (onSearch)="search($event)"></searchbox>
+                    </div>
+                </form>
+                <button class="btn btn-warning btnHeader" (click)="openSyncModal()"><em class="mdi mdi-sync"></em>
+                    {{"log_system-sync" | translate}}</button>
+                <button class="btn btn-info btnHeader" (click)="hide()"><em class="mdi mdi-eye-off"></em> {{'hide' |
+                    translate}}</button>
+                <button class="btn btn-primary btnHeader" *ngIf="checkPermission(currentObjClass, _permissionCreateType)" (click)="create()"><em class="mdi mdi-plus"></em>
+                    {{"global_create" |
+                    translate}}</button>
+            </div>
+        </div>
+    </div>
+    
+    <div class="row mt-4">
+        <div class="col-12 text-right">
+            <span class="badge---badge-success"><strong class="font-8">{{'global_amount' | translate }} : {{allProdEqptGas.length}}</strong></span>
+        </div>
+        <div class="col-12">
+            <div class="table-responsive">
+                <perfect-scrollbar [config]="scrollbarConfig" style="height: calc(100vh - 19.5em);" *ngIf="allProdEqptGas.length > 0">
+                    <table class="table table-hover">
+                        <thead class="table-light header-table-fix">
+                            <tr class="text-center">
+                                <th>{{'category-prod-eqpt-gas-code_label' | translate}}</th>
+                                <th>{{'category-prod-eqpt-gas-name_label' | translate}}</th>
+                                <th style="width: 10%" class="action-col">{{'hide-show' | translate}}</th>
+                                <th *ngIf="checkPermission(currentObjClass, _permissionUpdateType) || checkPermission(currentObjClass, _permissionDeleteType)" style="width: 20%" class="action-col">{{'global_action' | translate}}</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr *ngFor="let gas of allProdEqptGas | slice: (page-1) * pageSize : page * pageSize">
+                                <td>{{gas.code}}</td>
+                                <td>{{gas.name}}</td>
+                                <td class="text-center">
+                                    <button class="btn btn-action" title="{{'hide' | translate}}" 
+                                            (click)="toggleHide(gas.id)">
+                                        <span class="mdi mdi-eye text-success"></span>
+                                    </button>
+                                </td>
+                                <td *ngIf="checkPermission(currentObjClass, _permissionUpdateType) || checkPermission(currentObjClass, _permissionDeleteType)" class="text-center">
+                                    <button class="btn btn-action" *ngIf="checkPermission(currentObjClass, _permissionUpdateType)" title="{{'global_edit' | translate}}"
+                                        (click)="edit(gas.id)"><span class="mdi mdi-pencil text-primary"></span></button>
+                                    <button class="btn btn-action" *ngIf="checkPermission(currentObjClass, _permissionDeleteType)" title="{{'global_delete' | translate}}"
+                                        (click)="delete(gas.id)"><span class="mdi mdi-delete text-danger"></span></button>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </perfect-scrollbar>
+                <div class="mt-2" *ngIf="allProdEqptGas.length == 0">
+                    <em class="not-found-content">{{'global_not-found' | translate}}</em>
+                </div>
+                <ngb-pagination *ngIf="allProdEqptGas?.length > 0" [(page)]="page" [pageSize]="pageSize" [collectionSize]="allProdEqptGas.length"
+                    [boundaryLinks]="true" aria-label="Default pagination"
+                    class="pt-1 pagination-rounded d-flex justify-content-end" [maxSize]="5" [rotate]="true"
+                    [ellipses]="false"></ngb-pagination>
+            </div>
+        </div>
+    </div>
+</div>
+<confirm-modal (onClick)="submit($event)" [title]="title" [content]="subTitle" [type]="modalType"></confirm-modal>
+<confirm-sync-modal (onClick)="submitSync()" [title]="titleSync" [content]="subTitleSync"></confirm-sync-modal>

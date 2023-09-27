@@ -799,16 +799,13 @@ export class PermissionComponent implements OnInit {
       this.getListMenuByPermissionGroup(this.groupPermissionId);
     }
 
-    const listServiceCall = listValidSelectedNode.map((item) =>
-      this.mainService.deleteMenuPermission(item.data.menuPermissionId)
-    );
+    const menuPermissionId = node?.data?.menuPermissionId;
+    if (!menuPermissionId) return;
 
-    combineLatest(listServiceCall).subscribe(
-      (resultArray: any) => {
-        const isSuccess = resultArray.every(
-          (element) => element.code == 3 || element.code == 0
-        );
-        if (isSuccess) {
+    this.mainService.deleteMenuPermissionCascade(menuPermissionId).subscribe(
+      (rs: any) => {
+        const result = rs as ApiReturnModel;
+        if (result.code == 0 || result.code == 3) {
           this.toast.success(
             this.translate.instant('permission-menu_perm_hide_success')
           );
@@ -823,6 +820,31 @@ export class PermissionComponent implements OnInit {
         console.error(error.message);
       }
     );
+
+    // const listServiceCall = listValidSelectedNode.map((item) =>
+    //   this.mainService.deleteMenuPermission(item.data.menuPermissionId)
+    // );
+
+    // combineLatest(listServiceCall).subscribe(
+    //   (resultArray: any) => {
+    //     const isSuccess = resultArray.every(
+    //       (element) => element.code == 3 || element.code == 0
+    //     );
+    //     if (isSuccess) {
+    //       this.toast.success(
+    //         this.translate.instant('permission-menu_perm_hide_success')
+    //       );
+    //       this.getListMenuByPermissionGroup(this.groupPermissionId);
+    //     } else {
+    //       this.toast.error(
+    //         this.translate.instant('permission-menu_perm_hide_fail')
+    //       );
+    //     }
+    //   },
+    //   (error) => {
+    //     console.error(error.message);
+    //   }
+    // );
   }
 
   openCreateModal() {

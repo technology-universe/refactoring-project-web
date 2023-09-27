@@ -12,7 +12,7 @@ import { AuthService } from '@app/core/services/auth/auth.service';
 import { ReportFormService } from '@app/pages/report-form/shared/services/report-form.service';
 import { FuncModuleModel } from '@app/pages/system-management/shared/models/permission.model';
 import { PermissionService } from '@app/pages/system-management/shared/services/permission.service';
-import { FileSizeType } from '@app/shared/enums/fileSizeType';
+import { FileSizeType } from '@app/shared/enums/file-size-type.enum';
 import { UserService } from '@app/pages/user/shared/services/user.service';
 @Component({
   selector: 'update-layer-modal',

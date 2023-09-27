@@ -21,23 +21,19 @@ export class UserPermissionService {
   mainApiUrl = environment.MAIN_API_URL;
   pbApiUrl = environment.PB_API_URL;
   userId: string = "";
-  _isAdmin: boolean = false;
-  _currentRole: string = "";
   _currentPermission: UserPermisisonModel[] = [];
   _isGetPerm: boolean = false;
 
   constructor(private http: HttpClient, private authService: AuthService, private routerService: Router) { 
     this.userId = CacheAll.getCookie(CacheConst.USER_ID);
-    this._isAdmin = this.authService.isAdmin();
-    this._currentRole = this.authService.getCurrentRole();
   }
 
   isAdmin(){
-    return this._isAdmin;
+    return this.authService.isAdmin();
   }
 
   getCurrentRole(){
-    return this._currentRole;
+    return this.authService.getCurrentRole();
   }
 
   getObjClassByCode(code: string, subCode: string){
@@ -72,8 +68,9 @@ export class UserPermissionService {
   }
 
   async checkPermissionForMap(objClass: ObjClassModel, type: PermissionType){
-    if (this._isAdmin) return true;
-    else if (this._currentRole && this._currentRole != "ADMIN") {
+    const currentRole = this.getCurrentRole();
+    if (this.isAdmin()) return true;
+    else if (currentRole && currentRole != "ADMIN") {
       if (this._currentPermission.length == 0 && !this._isGetPerm) {
         const rs = await this.getUserPermissionByToken().toPromise();
         let result = rs as ApiReturnModel;
@@ -97,7 +94,7 @@ export class UserPermissionService {
             isHavePerm = false;
           }
           //--- Specialized for "LGSP" Role --- 
-          if (this._currentRole == "LGSP" && type != PermissionType.view) isHavePerm = false;
+          if (currentRole == "LGSP" && type != PermissionType.view) isHavePerm = false;
           return isHavePerm;
         }
       } else {
@@ -118,15 +115,16 @@ export class UserPermissionService {
           isHavePerm = false;
         }
         //--- Specialized for "LGSP" Role --- 
-        if (this._currentRole == "LGSP" && type != PermissionType.view) isHavePerm = false;
+        if (currentRole == "LGSP" && type != PermissionType.view) isHavePerm = false;
         return isHavePerm;
       }
     }
   }
 
   checkPermission(objClass: ObjClassModel, type: PermissionType){
-    if (this._isAdmin) return true;
-    else if (this._currentRole && this._currentRole != "ADMIN") {
+    const currentRole = this.getCurrentRole();
+    if (this.isAdmin()) return true;
+    else if (currentRole && currentRole != "ADMIN") {
       if (this._currentPermission.length == 0 && !this._isGetPerm) {
         this.getUserPermissionByToken().subscribe(rs => {
           let result = rs as ApiReturnModel;
@@ -150,7 +148,7 @@ export class UserPermissionService {
               isHavePerm = false;
             }
             //--- Specialized for "LGSP" Role --- 
-            if (this._currentRole == "LGSP" && type != PermissionType.view) isHavePerm = false;
+            if (currentRole == "LGSP" && type != PermissionType.view) isHavePerm = false;
             return isHavePerm;
           }
         })
@@ -172,7 +170,7 @@ export class UserPermissionService {
           isHavePerm = false;
         }
         //--- Specialized for "LGSP" Role --- 
-        if (this._currentRole == "LGSP" && type != PermissionType.view) isHavePerm = false;
+        if (currentRole == "LGSP" && type != PermissionType.view) isHavePerm = false;
         return isHavePerm;
       }
     }

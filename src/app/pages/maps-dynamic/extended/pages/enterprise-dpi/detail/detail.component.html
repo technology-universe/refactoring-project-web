@@ -1,0 +1,75 @@
+<div class="content-wrapper">
+    <div class="page-header">
+        <h3 class="page-title text-uppercase">
+             <button class="btn btn-exit" title="{{'global_back' | translate}}" (click)="back()"><em class="mdi mdi-keyboard-backspace"></em></button>
+        </h3>
+        <nav class="breadcrumb-nav" aria-label="breadcrumb">
+          <ol class="breadcrumb">
+            <li class="breadcrumb-item"><a href="javascript:;" class="cursor-disabled">{{"sidebar-menu-data_management" | translate}}</a></li>
+                <li class="breadcrumb-item" aria-current="page"><a routerLink="/data-management/extended">{{"sidebar-menu-data_management_extended" | translate}}</a></li>
+                <li class="breadcrumb-item breadcrumb-overflow" title="{{'extended-management-menu_enterprise_dpi' | translate}}" aria-current="page"><a routerLink="/data-management/extended/{{extendedCode}}">{{'extended-management-menu_enterprise_dpi' | translate}}</a></li>
+                <li class="breadcrumb-item active" aria-current="page">{{"global_detail" | translate}}</li>
+          </ol>
+        </nav>
+    </div>
+    
+    <div class="card">
+        <div class="card-body">
+            <div class="row">
+                <div class="col-md-6 col-12 pl-2 pr-2">    
+                    <div class="group-infor mt-3">
+                        <label class="group-label">{{"global-infor" | translate}} {{'extended-management-menu_enterprise_dpi' | translate}}</label>
+                        <div class="group-content">
+                            <div class="row" *ngFor="let item of currentObjFields">
+                                <ng-container *ngIf="!isNotShowData(item.code)">
+                                    <div class="col-3">
+                                        <label class="title">{{item.name}}:</label>
+                                    </div>
+                                    <div class="col-9">
+                                        <div class="content" *ngIf="item.value">
+                                            {{ returnDisplayValue(item) }}
+                                        </div>
+                                        <div class="content" *ngIf="!item.value"><em class="not-found-content">{{'global_no-infor' | translate}}</em></div>
+                                    </div>  
+                                </ng-container>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6 col-12 pl-2 pr-2">    
+                    <div class="group-infor mt-3">
+                        <label class="group-label">{{"global-infor" | translate}} {{'extended-management-economic_sectors-title' | translate}}</label>
+                        <div class="group-content">
+                            <div *ngIf="showingData.economicSectors && showingData.economicSectors.length > 0">
+                                <div class="row">
+                                    <div class="col-12">
+                                        <label class="title">{{renderTableNameByCode("EconomicSectors")}}:</label>
+                                    </div>
+                                    <div class="col-12 pl-2 pr-2" >
+                                        <table class="table">
+                                            <thead>
+                                                <tr>
+                                                    <th class="p-0" style="width: 30%;">{{'extended-management-economic_sectors_code' | translate}}</th>   
+                                                    <th class="p-0" style="width: 70%;">{{'extended-management-economic_sectors_name' | translate}}</th>
+                                                </tr>
+                                            </thead>
+                                            <tbody>
+                                                <tr *ngFor="let data of showingData.economicSectors">
+                                                    <td style="height: 40px;">{{data.code}}</td>
+                                                    <td *ngIf="data.name" class="p-1">{{data.name}}</td>
+                                                </tr>
+                                            </tbody> 
+                                        </table>
+                                    </div>  
+                                </div>
+                            </div>
+                            <div *ngIf="!showingData.economicSectors || (showingData.economicSectors && showingData.economicSectors.length == 0)">
+                                <em class="not-found-content">{{'global_no-infor' | translate}}</em>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

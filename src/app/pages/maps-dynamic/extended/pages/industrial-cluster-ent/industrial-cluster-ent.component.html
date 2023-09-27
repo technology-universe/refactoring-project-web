@@ -1,0 +1,121 @@
+<div class="content-wrapper">
+    <div class="page-header">
+        <h3 class="page-title text-uppercase">
+            <button class="btn btn-exit" title="{{'global_back' | translate}}" (click)="back()"><em class="mdi mdi-keyboard-backspace"></em></button>
+            {{'ent-management-ent_of_industrial_cluster_title' | translate}}
+        </h3>
+        <nav class="breadcrumb-nav" aria-label="breadcrumb">
+            <ol class="breadcrumb">
+                <li class="breadcrumb-item"><a href="javascript:;" class="cursor-disabled">{{"sidebar-menu-data_management" | translate}}</a></li>
+                <li class="breadcrumb-item" aria-current="page"><a routerLink="/data-management/extended">{{"sidebar-menu-data_management_extended" | translate}}</a></li>
+                <li class="breadcrumb-item active breadcrumb-overflow" title="{{'ent-management-ent_of_industrial_cluster_title' | translate}}" aria-current="page">{{'ent-management-ent_of_industrial_cluster_title' | translate}}</li>
+            </ol>
+        </nav>
+    </div>
+    <div class="card full-height">
+        <div class="card-body">
+            <div class="row">
+                <div class="col-7 pt-0 pb-0">
+                    <div class="row">
+                        <div class="col-md-8 col-xs-12 pl-2 pr-1">
+                            <div class="row pt-0 pb-0">
+                                <div class="col-3 pt-0 pb-0 my-auto">
+                                    <label class="title-label">{{'industrial_cluster_title' | translate}}</label>
+                                </div>
+                                <div class="col-9 pt-0 pb-0 pl-2">
+                                    <selectbox-w-search #searchSelectboxPlanCode [searchId]="'searchSelectboxPlanCode'"
+                                        [title]="'all_industrial_cluster_title'" [data]="industrialClusterList"
+                                        (onSelect)="onChangeIndustrialCluster($event)"></selectbox-w-search>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-4 col-xs-12 pl-3">
+                            <div class="row pt-0 pb-0">
+
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-5">
+                    <div class="group-right-items row">
+                        <span *ngIf="isShowLoading" class="spinner-border spinner-border-sm text-primary mt-2"></span>
+                        <form class="app-search mr-2">
+                            <searchbox [id]='"searchFairsEvtDomesticId"' [value]="searchKey" (onSearch)="search($event)"></searchbox>
+                        </form>
+                        <button class="btn btn-primary" *ngIf="checkPermission(objClass, _permissionCreateType)" (click)="create()"><em class="mdi mdi-plus"></em> {{"global_create" | translate}}</button>
+                    </div>
+                </div>
+            </div>
+            <div class="row mt-4">
+                <div class="col-12 text-right">
+                    <span class="badge---badge-success"><strong class="font-8">{{'global_amount' | translate }} : {{totalData}}</strong></span>
+                </div>
+                <div class="col-12 pt-0 pb-0">
+                    <div class="table-responsive">
+                        <perfect-scrollbar [config]="scrollbarConfig" style="height: calc(100vh - 19rem);" *ngIf="totalData > 0">
+                            <table class="table table-hover fixed-width">
+                                <thead class="table-light header-table-fix">
+                                    <tr class="text-center">
+                                        <th class="action-col middle-vertical">{{'global_action' | translate}}</th>
+                                        <th *ngFor="let header of headers" class="middle-vertical">{{header.name}}</th>                         
+                                        
+                                    </tr>
+                                </thead>
+                                <tbody *ngIf="showingData.length > 0">
+                                    <tr *ngFor="let data of showingData | slice: (page-1) * pageSize : page * pageSize " class="text-center">
+                                        <td class="text-center">
+                                            <button class="btn btn-action" *ngIf="checkPermission(objClass, _permissionViewType)" title="{{'global_detail' | translate}}" (click)="detail(data.id)"><span class="mdi mdi-eye text-success"></span></button>
+                                            <button class="btn btn-action" *ngIf="checkPermission(objClass, _permissionUpdateType)" title="{{'global_edit' | translate}}" (click)="edit(data)"><span class="mdi mdi-pencil text-primary"></span></button>
+                                            <button class="btn btn-action" *ngIf="checkPermission(objClass, _permissionDeleteType)" title="{{'global_delete' | translate}}" (click)="delete(data.id)"><span class="mdi mdi-delete text-danger"></span></button>
+                                            <button class="btn btn-action" *ngIf="isShowMap && checkPermission(objClass, _permissionViewType)" title="{{'extended-management-view_on_map-title' | translate}}" (click)="viewMap(data)"><span class="mdi mdi-earth text-info"></span></button>
+                                            <button class="btn btn-action" *ngIf="extendedCode ==='IndustrialClusterEnt' && checkPermission(objClass, _permissionViewType)" title="{{'extended-management-cluster_ent_log-title' | translate}}" (click)="viewChild('IndustrialClusterEntLog', data)"><span class="mdi mdi-chart-box text-warning"></span></button>    
+                                        </td>
+                                        <td *ngFor="let header of headers">
+                                            <ng-container *ngIf="renderValueByHeader(header, data); else elseTemplate">
+                                                <ng-container *ngIf="checkExistStatus(header,data); else elseTemplate1">
+                                                    <label class="badge badge-pill badge-bg-{{returnStatus(header, data).backgroundColor}}" 
+                                                    [ngStyle]="{'color':returnStatus(header, data).textColor,'background-color':returnStatus(header, data).backgroundColor}">
+                                                        {{renderValueByHeader(header, data)}}
+                                                    </label>
+                                                </ng-container>
+                                                <ng-template #elseTemplate1>
+                                                    <ng-container *ngIf="checkArray(header, data); else elseTemplate2">
+                                                        <p style="font-size:0.975em;" class="mb-1 pl-1"[innerHTML]="renderValueByHeader(header, data)"></p>
+                                                    </ng-container>
+                                                    <ng-template #elseTemplate2>
+                                                        <p style="font-size:0.975em;" class="mb-1 pl-1">{{renderValueByHeader(header, data)}}</p>
+                                                    </ng-template>
+                                                </ng-template>  
+                                            </ng-container>
+                                            <ng-template #elseTemplate>
+                                                <span style="font-size:0.9em;" class="not-found-content mb-1 pl-1">
+                                                    <i>{{ "global_no-infor" | translate }}</i>
+                                                </span>
+                                            </ng-template>
+                                        </td> 
+                                       
+                                    </tr>
+                                </tbody> 
+                            </table>
+                        </perfect-scrollbar>
+                        <div class="mt-2" *ngIf="totalData == 0">
+                            <em class="not-found-content">{{'global_not-found' | translate}}</em>
+                        </div>  
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="card-footer pt-0">
+            <div *ngIf="totalData > 0">
+                <ngb-pagination 
+                    [(page)]="page" (pageChange)="changePage($event)"
+                    [pageSize]="pageSize" [collectionSize]="totalData" [boundaryLinks]="true" [maxSize]="5" [rotate]="true" [ellipses]="false"
+                    aria-label="Default pagination" class="pagination-rounded d-flex justify-content-end">
+                </ngb-pagination> 
+            </div>  
+        </div>
+    </div>
+</div>
+<confirm-modal (onClick)="submitDelete($event)" [title]="title" [content]="subTitle" [type]="modalType"></confirm-modal>
+<map-modal></map-modal>
+<childs-modal (onLoadData)="onActionSuccess()"></childs-modal>

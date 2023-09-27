@@ -1,7 +1,10 @@
 import { Component, OnInit, ViewChild } from '@angular/core';
 import { ObjFieldConfigComponent } from './obj-field-config/obj-field-config.component';
 import { MainService } from '@app/core/services/main/main.service';
-import { ApiReturnModel, ListPagingModel } from '@app/shared/models/global.model';
+import {
+  ApiReturnModel,
+  ListPagingModel,
+} from '@app/shared/models/global.model';
 import {
   GroupObjClassModel,
   ObjClassV2Model,
@@ -128,8 +131,7 @@ export class ObjClassManagementComponent implements OnInit {
 
     this.modalType = 'delete';
     this.title = 'group-obj-class-management_delete_title';
-    this.subTitle =
-      'group-obj-class-management_delete_subtitle';
+    this.subTitle = 'group-obj-class-management_delete_subtitle';
     this.deleteGroupObjClassModal.open(data);
   }
 
@@ -381,20 +383,29 @@ export class ObjClassManagementComponent implements OnInit {
     const pageIndex = this.objClassPagination.pageIndex.toString();
     const pageSize = this.objClassPagination.pageSize.toString();
     const searchKey = this.objClassPagination.searchKey;
-    this._mainService.getListPagingObjClassV2(groupId, sortBy, sortOrder, pageIndex, pageSize, searchKey).subscribe(
-      (rs) => {
-        const result = rs as ApiReturnModel;
-        if (result.code == 0) {
-          this.listObjClassPaging = result.data as ListPagingModel;
-        } else {
-          if (!this._authService.checkInvalidResponse(result))
-            this._toastrService.error(result.message);
+    this._mainService
+      .getListPagingObjClassV2(
+        groupId,
+        sortBy,
+        sortOrder,
+        pageIndex,
+        pageSize,
+        searchKey
+      )
+      .subscribe(
+        (rs) => {
+          const result = rs as ApiReturnModel;
+          if (result.code == 0) {
+            this.listObjClassPaging = result.data as ListPagingModel;
+          } else {
+            if (!this._authService.checkInvalidResponse(result))
+              this._toastrService.error(result.message);
+          }
+        },
+        (error) => {
+          this._toastrService.error(error.message);
         }
-      },
-      (error) => {
-        this._toastrService.error(error.message);
-      }
-    );
+      );
   }
 
   private _getListObjClassV2ByOtherGroup() {
@@ -404,7 +415,13 @@ export class ObjClassManagementComponent implements OnInit {
     const pageSize = this.objClassPagination.pageSize.toString();
     const searchKey = this.objClassPagination.searchKey;
     this._mainService
-      .getListPagingObjClassV2ByOtherGroup(sortBy, sortOrder, pageIndex, pageSize, searchKey)
+      .getListPagingObjClassV2ByOtherGroup(
+        sortBy,
+        sortOrder,
+        pageIndex,
+        pageSize,
+        searchKey
+      )
       .subscribe(
         (rs) => {
           const result = rs as ApiReturnModel;
@@ -572,6 +589,9 @@ export class ObjClassManagementComponent implements OnInit {
         let result = rs as ApiReturnModel;
         if (result.code == 0) {
           this.listFuncModule = result.data;
+          this.listFuncModule = this.listFuncModule?.filter((funcModule) =>
+            ['FMITDA', 'FMITCA', 'FMITDL', 'FMCCA'].includes(funcModule?.code)
+          );
         } else {
           if (!this._authService.checkInvalidResponse(result))
             this._toastrService.error(result.message);

@@ -421,8 +421,8 @@ export class DynamicConfigComponent implements OnInit {
   private _loadListObjField() {
     if (!this.objClass?.code) return;
 
-    this._mainService
-      .getListObjFieldDynView('seqNum', 'asc', this.objClass?.code)
+    this._dynamicService
+      .getListViewObjectField('seqNum', 'asc', this.objClass?.code, 'true')
       .subscribe(
         (rs) => {
           const result = rs as ApiReturnModel;
@@ -456,7 +456,7 @@ export class DynamicConfigComponent implements OnInit {
     // this.loading = true;
 
     this._dynamicService
-      .getListPagingObjClass(
+      .getListPagingObject(
         this.pageIndex,
         this.pageSize,
         this.sortBy,
@@ -503,7 +503,7 @@ export class DynamicConfigComponent implements OnInit {
     if (!this.funcModule?.code || !this.objClass?.code) return;
 
     this._dynamicService
-      .deleteObjClass(
+      .deleteObject(
         id,
         this.objClass?.code,
         this.objClass?.subCode ?? '',
