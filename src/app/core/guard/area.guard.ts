@@ -27,7 +27,8 @@ export class AreaGuard implements CanActivate, CanLoad {
     state: RouterStateSnapshot
   ): boolean {
     const provinceCode = route.data['provinceCode'] as string;
-    const result = this._basicService.isActiveForArea(provinceCode);
+    // const result = this._basicService.isActiveForArea(provinceCode);
+    const result = true;
 
     if (!result) {
       this._routerService.navigate([`${SystemRoutingEnum.ERROR}/404`]);
@@ -37,7 +38,8 @@ export class AreaGuard implements CanActivate, CanLoad {
 
   canLoad(route: Route, segments: UrlSegment[]): boolean {
     const provinceCode = route.data['provinceCode'] as string;
-    const result = this._basicService.isActiveForArea(provinceCode);
+    // const result = this._basicService.isActiveForArea(provinceCode);
+    const result = true;
 
     if (!result) {
       this._routerService.navigate([`${SystemRoutingEnum.ERROR}/404`]);

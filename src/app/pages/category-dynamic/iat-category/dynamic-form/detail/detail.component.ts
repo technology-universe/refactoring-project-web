@@ -29,7 +29,7 @@ export class DetailComponent implements OnInit {
 
   //#region Constant
 
-  private readonly _PARENT_MENU = 'category/industry-and-trade/dyn';
+  private readonly _PARENT_MENU = 'category-dynamic/industry-and-trade/dyn';
 
   //#endregion
 

@@ -29,7 +29,7 @@ export class MainComponent implements OnInit {
 
   //#region Constant
 
-  private readonly _CURRENT_MENU = 'category/shared/dyn';
+  private readonly _CURRENT_MENU = 'category-dynamic/shared/dyn';
 
   //#endregion
 

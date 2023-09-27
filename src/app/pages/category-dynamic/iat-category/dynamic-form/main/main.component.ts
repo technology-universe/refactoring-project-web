@@ -32,7 +32,7 @@ export class MainComponent implements OnInit {
 
   //#region Constant
 
-  private readonly _CURRENT_MENU = 'category/industry-and-trade/dyn';
+  private readonly _CURRENT_MENU = 'category-dynamic/industry-and-trade/dyn';
 
   //#endregion
 
