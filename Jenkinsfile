@@ -34,7 +34,7 @@ pipeline {
         stage('SonarQube Analysic') {
             steps {
                 script{
-                    if (env.BRANCH_NAME == 'master' || env.BRANCH_NAME == 'test') {
+                    if (env.BRANCH_NAME == 'test') {
                         if (fileExists('src/test.ts')) {
                             docker.image('gp2vnptit2/node-coverage:14.21.3').inside('-v ${WORKSPACE}:/app') {
                                 sh '''#!/bin/bash
