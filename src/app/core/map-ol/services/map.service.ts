@@ -991,11 +991,11 @@ public unionPolygon(polygons: Polygon[] | MultiPolygon[]): Polygon | MultiPolygo
   ) {
     let url = this.ITD_API_URL
       .concat(LayerConstant.LAYER_DELETE_DATA)
-      .replace("{layer_code}", layerCode.toLowerCase())
+      .replace("{layer_code}", layerCode)
       .replace("{data_id}", featureId);
 
     if (layerSubCode)
-      url = url.replace("{layer_subCode}", layerSubCode.toLowerCase());
+      url = url.replace("{layer_subCode}", layerSubCode);
     else url = url.replace("/{layer_subCode}", "");
 
     return this.http.delete(url);
@@ -1008,11 +1008,11 @@ public unionPolygon(polygons: Polygon[] | MultiPolygon[]): Polygon | MultiPolygo
   ) {
     let url = this.ITP_API_URL
       .concat(LayerConstant.LAYER_DELETE_DATA)
-      .replace("{layer_code}", layerCode.toLowerCase())
+      .replace("{layer_code}", layerCode)
       .replace("{data_id}", featureId);
 
     if (layerSubCode)
-      url = url.replace("{layer_subCode}", layerSubCode.toLowerCase());
+      url = url.replace("{layer_subCode}", layerSubCode);
     else url = url.replace("/{layer_subCode}", "");
 
     return this.http.delete(url);
@@ -1039,11 +1039,11 @@ public unionPolygon(polygons: Polygon[] | MultiPolygon[]): Polygon | MultiPolygo
   ) {
     let url = this.ITD_API_URL
       .concat(LayerConstant.LAYER_EXPORT_DATA)
-      .replace("{layer_code}", layerCode.toLowerCase())
+      .replace("{layer_code}", layerCode)
       .replace("{searchKey}", searchKey);
 
     if (layerSubCode)
-      url = url.replace("{layer_subCode}", layerSubCode.toLowerCase());
+      url = url.replace("{layer_subCode}", layerSubCode);
     else url = url.replace("/{layer_subCode}", "");
 
     return this.http.get(url, { responseType: "blob" });
@@ -1070,11 +1070,11 @@ public unionPolygon(polygons: Polygon[] | MultiPolygon[]): Polygon | MultiPolygo
   ) {
     let url = this.ITP_API_URL
       .concat(LayerConstant.LAYER_EXPORT_DATA)
-      .replace("{layer_code}", layerCode.toLowerCase())
+      .replace("{layer_code}", layerCode)
       .replace("{searchKey}", searchKey);
 
     if (layerSubCode)
-      url = url.replace("{layer_subCode}", layerSubCode.toLowerCase());
+      url = url.replace("{layer_subCode}", layerSubCode);
     else url = url.replace("/{layer_subCode}", "");
 
     return this.http.get(url, { responseType: "blob" });
@@ -1095,7 +1095,7 @@ public unionPolygon(polygons: Polygon[] | MultiPolygon[]): Polygon | MultiPolygo
   ) {
     let url = this.ITD_API_URL
       .concat(LayerConstant.LAYER_IMPORT_DATA)
-      .replace("{layer_code}", layerCode.toLowerCase());
+      .replace("{layer_code}", layerCode);
 
     if (layerSubCode)
       url = url.replace("{layer_subCode}", layerSubCode);
