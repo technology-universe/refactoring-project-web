@@ -1,5 +1,10 @@
-import { Component, OnInit, Input, Output, EventEmitter, ViewChild } from '@angular/core';
-import { PerfectScrollbarConfigInterface } from 'ngx-perfect-scrollbar';
+import {
+  Component,
+  OnInit,
+  Input,
+  Output,
+  EventEmitter,
+} from '@angular/core';
 import { Basic } from '@core/lib/basic';
 import { FieldsService } from '@app/core/services/fields/fields.service';
 import { PubSubService } from '@app/core/services/pub-sub/pub-sub.service';
@@ -7,13 +12,15 @@ import { ParentCmbUIModel } from '@app/reused/shared/models/popup.model';
 import { ApiReturnModel } from '@app/shared/models/global.model';
 import { Subscription } from 'rxjs';
 import { AutoFormProcess } from '@app/core/lib/auto-form-process';
+import { TranslateService } from '@ngx-translate/core';
 
 @Component({
   selector: 'auto-form-selectbox-w-search',
   templateUrl: './selectbox-w-search.component.html',
-  styleUrls: ['./selectbox-w-search.component.scss']
+  styleUrls: ['./selectbox-w-search.component.scss'],
 })
 export class SelectboxSingleChoiceSearchComponent implements OnInit {
+  //#region Input, Output
 
   @Input() apiUrl: string;
   @Input() currentValue: string;
@@ -29,97 +36,129 @@ export class SelectboxSingleChoiceSearchComponent implements OnInit {
       this.itemAllValue = value;
     }
   }
+
   @Output() onSelect = new EventEmitter<any>();
 
-  searchKey: string = "";
-  scrollbarConfig: PerfectScrollbarConfigInterface = { suppressScrollX: false };
+  //#endregion
+
+  //#region Constant
+
+  //#endregion
+
+  //#region Variable
+
+  private _subscription: Subscription;
+
   showingData: any = [];
-  firstTitle: string = "";
+  firstTitle: string = '';
 
   itemAllValue = {
-    code: "",
-    value: "",
-    name: "Tất cả"
+    code: '',
+    value: '',
+    name: 'Tất cả',
   };
-   //{MainApiURL}/Ward/of?parentCode={parentCode}
+  //{MainApiURL}/Ward/of?parentCode={parentCode}
   dropdownData: any = [];
-  url: string = "";
-  subscription: Subscription;
+  url: string = '';
 
-  constructor(private fieldsService: FieldsService, private pubSubService: PubSubService) { 
-    this.subscription = this.pubSubService.onSelectSelectboxSubjectEvent.subscribe(data=>{
-      this.formData = data;
-      this.url = this.apiUrl;
-      if (this.parentCmbUI.code && this.formData[this.parentCmbUI.code]) {
-        this.url = this.apiUrl.replace(`{${this.parentCmbUI.queryParam}}`, this.formData[this.parentCmbUI.code].value);
-        this.loadData();
-      }
-    });
+  //#endregion
+
+  //#region Constructor
+
+  constructor(
+    private _fieldsService: FieldsService,
+    private _pubSubService: PubSubService,
+    private _translateService: TranslateService
+  ) {
+    this._subscription =
+      this._pubSubService.onSelectSelectboxSubjectEvent.subscribe((data) => {
+        this.formData = data;
+        this.url = this.apiUrl;
+        if (this.parentCmbUI.code && this.formData[this.parentCmbUI.code]) {
+          this.url = this.apiUrl.replace(
+            `{${this.parentCmbUI.queryParam}}`,
+            this.formData[this.parentCmbUI.code].value
+          );
+          this._loadData();
+        }
+      });
   }
 
+  //#endregion
+
+  //#region Lifecycle Hook
+
   ngOnInit(): void {
-    if (typeof this.disabled != "boolean") this.disabled = false;
+    if (typeof this.disabled != 'boolean') this.disabled = false;
     this.firstTitle = this.title;
     if (!this.searchId) this.searchId = Basic.uuidGenerator();
     else this.searchId = this.searchId + Basic.uuidGenerator();
 
-    if (!this.title) this.title = "global_selectbox-title";
-    if (this.currentValue === undefined || this.currentValue === null) this.currentValue = "";
+    if (!this.title)
+      this.title = this._translateService.instant('global_selectbox-title');
+    if (this.currentValue === undefined || this.currentValue === null)
+      this.currentValue = '';
     this.url = this.apiUrl;
     if (this.parentCmbUI.code && this.formData[this.parentCmbUI.code]) {
-      this.url = this.apiUrl.replace(`{${this.parentCmbUI.queryParam}}`, this.formData[this.parentCmbUI.code].value);
+      this.url = this.apiUrl.replace(
+        `{${this.parentCmbUI.queryParam}}`,
+        this.formData[this.parentCmbUI.code].value
+      );
     }
-    this.loadData();
-  }  
+    this._loadData();
+  }
 
-  loadData(){
-    let url = AutoFormProcess.updateQueryStringParameter(this.url, 'sortBy', 'name');
+  ngOnDestroy(): void {
+    this._subscription.unsubscribe();
+  }
+
+  //#endregion
+
+  //#region Event
+
+  handleSelectRow($event) {
+    const data = $event.value;
+    const selectedItem = this.showingData.find(
+      (element) => element.code === data
+    );
+    this.onSelect.emit(selectedItem);
+  }
+
+  //#endregion
+
+  //#region Data
+
+  private _loadData() {
+    let url = AutoFormProcess.updateQueryStringParameter(
+      this.url,
+      'sortBy',
+      'name'
+    );
     url = AutoFormProcess.updateQueryStringParameter(url, 'sortOrder', 'asc');
-    this.fieldsService.getSelectboxForPopupEditor(url).subscribe(rs => {
+    this._fieldsService.getSelectboxForPopupEditor(url).subscribe((rs) => {
       let result = rs as ApiReturnModel;
       if (result.code == 0) {
         this.dropdownData = result.data;
-        this.title = this.dropdownData.find(element => element.code == this.currentValue)?.name ?? this.title;
+
+        this.showingData = this.valueAll
+          ? [this.itemAllValue, ...this.dropdownData]
+          : this.dropdownData;
+
+        const selectedItem = this.dropdownData.find(
+          (element) => element.code == this.currentValue
+        );
+        this.title = selectedItem?.name ?? this.title;
       }
-    })
+    });
   }
 
-  onClickDropdown() {
-    this.searchKey = "";
-    let inputElm = document.getElementById(this.searchId) as HTMLInputElement;
-    inputElm.value = this.searchKey;
-    this.showingData = (this.valueAll) ? [this.itemAllValue, ...this.dropdownData] : this.dropdownData;
-  }
+  //#endregion
 
-  // onChange($event) {
-  //   let id = $event.target.value;
-  //   let data;
-  //   for (let item of this.dropdownData) {
-  //     if (item.id === id) data = item;
-  //   }
-  //   this.onSelect.emit(id);
-  // }
-
-  selectedRow(data) {
-    this.title = data.name;
-    this.onSelect.emit(data);
-  }
-
-  onKeyUpSearch($event) {
-    this.searchKey = decodeURIComponent($event.search_string);
-    if (this.searchKey !== "") this.searchData(this.searchKey);
-    else this.showingData = this.dropdownData;
-  }
-
-  searchData(key: string) {
-    this.showingData = [];
-    for (let item of this.dropdownData) {
-      let name = item.name as string;
-      if (name.toLowerCase().includes(key.toLowerCase())) this.showingData.push(item);
-    }
-  }
+  //#region Method
 
   refresh() {
     this.title = this.firstTitle;
   }
+
+  //#endregion
 }
