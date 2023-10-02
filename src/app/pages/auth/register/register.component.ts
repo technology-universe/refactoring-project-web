@@ -25,6 +25,10 @@ export class RegisterComponent implements OnInit {
   isShowPassword: boolean = false;
   token: string;
 
+  displayModal: boolean = false;
+  modalType: number;
+  modalHeader: string;
+
   constructor(public authService: AuthService, public toast: ToastrService, public routerService: Router, public translate: TranslateService) { }
 
   ngOnInit() {
@@ -38,6 +42,7 @@ export class RegisterComponent implements OnInit {
       email: new FormControl('', [Validators.required, Validator.EmailValidator]),
       phone: new FormControl('', [Validator.PhoneValidator]),
       address: new FormControl('', [Validators.maxLength(500), Validator.TextValidator]),
+      isAgree: new FormControl(false, [Validators.required, Validators.requiredTrue]),
     });
   }
 
@@ -61,6 +66,9 @@ export class RegisterComponent implements OnInit {
   }
   get address(){
     return this.registerFormGroup.get('address');
+  }
+  get isAgree(){
+    return this.registerFormGroup.get('isAgree');
   }
  //register new acc
   onSubmit(){
@@ -110,6 +118,20 @@ export class RegisterComponent implements OnInit {
       this.routerService.navigate([redirectTo], {}).then(() => {
         window.location.reload();
       });
+    }
+  }
+
+  handleModal($event) {
+    this.displayModal = true;
+    this.modalType = $event as number;
+    if (this.modalType === 0) {
+      this.modalHeader = 'Điều khoản sử dụng';
+      return;
+    }
+
+    if (this.modalType === 1) {
+      this.modalHeader = 'Chính sách bảo mật';
+      return;
     }
   }
 }
