@@ -253,7 +253,12 @@ export class LayerFormCreateComponent implements OnInit {
         this.toast.error(error.message);
       })
     }else{
-
+      let data = this.getData();
+      if (this.isCreatePage) {
+        this.create(data);
+      }else{
+        this.update(data);
+      }
     }
     
   }

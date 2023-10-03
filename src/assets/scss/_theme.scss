@@ -14,7 +14,7 @@
 }
 
 // @media (prefers-color-scheme: dark) {
-:root[data-theme="dark"] {
+:root[data-theme='dark'] {
   --background-primary-color: #343536;
   --background-secondary-color: #6a6b6c;
   --font-primary-color: #efefef;
@@ -47,5 +47,67 @@ $transition: 0.4s ease-in;
 ul {
   li {
     list-style-type: none;
+  }
+}
+
+.p-scrollpanel {
+  .p-scrollpanel-wrapper {
+    border-right: 9px solid var(--layer-1);
+  }
+
+  .p-scrollpanel-bar {
+    background-color: var(--background-secondary-color);
+    width: 0.5rem;
+    opacity: 0;
+    transition: opacity 0.275s;
+  }
+
+  &:hover {
+    .p-scrollpanel-bar {
+      opacity: 1;
+    }
+  }
+}
+
+.cdk-virtual-scroll-viewport {
+  &::-webkit-scrollbar-track,
+  &::-webkit-scrollbar,
+  &::-webkit-scrollbar-thumb {
+    transition: 0.275s;
+  }
+
+  &::-webkit-scrollbar-track {
+    -webkit-box-shadow: inset 0 0 6px #ffffffff;
+    border-radius: 10px;
+    background-color: #ffffffff;
+  }
+
+  &::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+    background-color: #ffffffff;
+    opacity: 0;
+  }
+
+  &::-webkit-scrollbar-thumb {
+    border-radius: 10px;
+    -webkit-box-shadow: inset 0 0 6px #ffffffff;
+    background-color: #ffffffff;
+  }
+
+  &:hover {
+    &::-webkit-scrollbar-track {
+      -webkit-box-shadow: inset 0 0 6px #ffffffff;
+      background-color: #ffffffff;
+    }
+
+    &::-webkit-scrollbar {
+      background-color: var(--background-secondary-color);
+    }
+
+    &::-webkit-scrollbar-thumb {
+      -webkit-box-shadow: inset 0 0 6px var(--background-secondary-color);
+      background-color: var(--background-secondary-color);
+    }
   }
 }

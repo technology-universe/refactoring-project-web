@@ -1,88 +1,85 @@
-import { Component, OnInit, Input, Output, EventEmitter, ViewChild } from '@angular/core';
-import { PerfectScrollbarConfigInterface } from 'ngx-perfect-scrollbar';
+import { Component, OnInit, Input, Output, EventEmitter } from '@angular/core';
 import { FieldsService } from '@core/services/fields/fields.service';
 import { ApiReturnModel } from '@shared/models/global.model';
-import { Basic } from '@app/core/lib/basic';
+import { BsDropdownConfig } from 'ngx-bootstrap/dropdown';
 
 @Component({
   selector: 'auto-form-multi-choice',
   templateUrl: './selectbox-multi-choice.component.html',
-  styleUrls: ['./selectbox-multi-choice.component.scss']
+  styleUrls: ['./selectbox-multi-choice.component.scss'],
+  providers: [
+    {
+      provide: BsDropdownConfig,
+      useValue: { isAnimated: true, autoClose: true, insideClick: true },
+    },
+  ],
 })
 export class SelectboxMultiChoiceComponent implements OnInit {
+  //#region Input, Output
+
   @Input() apiUrl: string;
   @Input() disabled: boolean = false;
   @Input() searchId: string;
-  @Input() currentValue: any;
-  @Input() title: string;
+  @Input() currentValue: any[];
+
   @Output() onSelect = new EventEmitter<any>();
 
-  scrollbarConfig: PerfectScrollbarConfigInterface =  {};
-  dropdownData: any = [];
-  showingData: any = [];
-  searchKey: string = "";
-  returnData: any = [];
-  mainApiUrl: string = ""
+  //#endregion
 
-  constructor(private fieldsService: FieldsService) {
-  }
+  //#region Constant
+
+  //#endregion
+
+  //#region Variable
+
+  dropdownData: any = [];
+
+  //#endregion
+
+  //#region Constructor
+
+  constructor(private _fieldsService: FieldsService) {}
+
+  //#endregion
+
+  //#region Lifecycle Hook
 
   ngOnInit(): void {
-    if (!this.title) this.title = "global_selectbox-multichoice-title";
-    this.returnData = this.currentValue ? this.currentValue : [];
+    this._loadData();
   }
 
-  ngAfterViewInit(){
-    this.mainApiUrl = this.apiUrl;
-    this.loadData(this.searchKey);
+  //#endregion
+
+  //#region Event
+
+  handleCheckRow($event) {
+    const data = $event.value;
+    this.onSelect.emit(data);
   }
 
-  checkCheckbox(code: string){
-    let data;
-    
-    for (let i of this.returnData) {
-      if (code === i) data = code
-    }
+  //#endregion
 
-    if (data) return true;
-    else return false;
+  //#region Data
+
+  private _loadData() {
+    this._fieldsService
+      .getSelectboxForPopupEditor(this.apiUrl)
+      .subscribe((rs) => {
+        let result = rs as ApiReturnModel;
+        if (result.code == 0) {
+          this.dropdownData = result.data;
+        }
+      });
   }
 
-  onCheck(data, isCheck: boolean){
-    let code = data.code;
-    if (isCheck) {
-      this.returnData.push(code)
-    } else {
-      this.returnData = Basic.removeItem(this.returnData, code)
-    }
-    this.onSelect.emit(this.returnData);
-  }
+  //#endregion
 
-  loadData(searchKey: string){
-    if (this.mainApiUrl.includes("?")) this.apiUrl = this.mainApiUrl + "&searchKey=" + searchKey;
-    else this.apiUrl = this.mainApiUrl + "?searchKey=" + searchKey;
-    
-    this.fieldsService.getSelectboxForPopupEditor(this.apiUrl).subscribe(rs => {
-      let result = rs as ApiReturnModel;
-      if (result.code == 0) {
-        this.dropdownData = result.data;
-        this.showingData = result.data;
-      }
-    })
-  }
+  //#region Method
 
-  onClickDropdown(){
-    this.showingData = this.dropdownData;
-  }
-
-  onKeyUpSearch($event){
-    this.searchKey = $event.search_string;
-    this.loadData(this.searchKey);
-  }
-
-  showingCodeOrBusiCode(data){
-    let code = "";
-    code = data.businessCode ? data.businessCode : data.code;
+  showingCodeOrBusiCode(data) {
+    const code = data.businessCode ? data.businessCode : data.code;
     return code;
   }
+
+  //#endregion
 }
