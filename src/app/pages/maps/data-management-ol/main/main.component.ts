@@ -357,15 +357,19 @@ export class MainComponent implements AfterViewInit {
 
         if (!this.selectedFeatureId || !this.selectedFeatureLayerCode) return;
 
-        const selectedLayer = this.sortedListLayers.find(layer => 
-          layer.code === this.selectedFeatureLayerCode &&
-          (
-            !this.selectedFeatureLayerSubCode ||
-            (
-              this.selectedFeatureLayerSubCode &&
-              layer.subCode === this.selectedFeatureLayerSubCode
-            )
-          )
+        const result = event.features.find(
+          (feature) =>
+            feature.getId()?.toString()?.split('.')?.[1] ===
+            this.selectedFeatureId
+        );
+        if (!result) return;
+
+        const selectedLayer = this.sortedListLayers.find(
+          (layer) =>
+            layer.code === this.selectedFeatureLayerCode &&
+            (!this.selectedFeatureLayerSubCode ||
+              (this.selectedFeatureLayerSubCode &&
+                layer.subCode === this.selectedFeatureLayerSubCode))
         );
 
         if (!selectedLayer) return;
@@ -374,7 +378,7 @@ export class MainComponent implements AfterViewInit {
           data: {
             id: {
               value: this.selectedFeatureId,
-            }
+            },
           },
           layer: selectedLayer,
         };
