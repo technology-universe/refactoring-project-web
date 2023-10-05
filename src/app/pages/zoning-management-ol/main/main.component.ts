@@ -201,13 +201,13 @@ export class MainComponent implements AfterViewInit {
 
   //#region Variable (General)
 
-  private $valueEmittedSubjectEvent: Subscription;
+  // private $valueEmittedSubjectEvent: Subscription;
   private $mouseUpEvent: Subscription;
   private $mouseDownEvent: Subscription;
   private _mouseCaptureStart;
   private _mouseCaptureEnd;
-  valueEmitter = new Subject<any>();
-  valueEmitted$ = this.valueEmitter.asObservable();
+  // valueEmitter = new Subject<any>();
+  // valueEmitted$ = this.valueEmitter.asObservable();
 
   //#endregion
   
@@ -309,7 +309,7 @@ export class MainComponent implements AfterViewInit {
 
   ngOnDestroy() {
     this.$toggleFooterSubjectEvent.unsubscribe();
-    this.$valueEmittedSubjectEvent.unsubscribe();
+    // this.$valueEmittedSubjectEvent.unsubscribe();
   }
 
   //#endregion
@@ -399,19 +399,19 @@ export class MainComponent implements AfterViewInit {
     //   // this.mapServiceOL.configureTilesOriginParam(source, extent);
     // });    
 
-    this.$valueEmittedSubjectEvent = this.valueEmitted$.pipe(
-      debounceTime(200),
-      distinctUntilChanged((prev, curr) =>
-        prev.oldValue[0] === curr.oldValue[0] &&
-        prev.oldValue[1] === curr.oldValue[1])
-      )
-    .subscribe(event => {
-      this._map.updateSize();
-    });
+    // this.$valueEmittedSubjectEvent = this.valueEmitted$.pipe(
+    //   debounceTime(200),
+    //   distinctUntilChanged((prev, curr) =>
+    //     prev.oldValue[0] === curr.oldValue[0] &&
+    //     prev.oldValue[1] === curr.oldValue[1])
+    //   )
+    // .subscribe(event => {
+    //   this._map.updateSize();
+    // });
 
-    this._map.on('change:size', event => {
-      this.valueEmitter.next(event);
-    });
+    // this._map.on('change:size', event => {
+    //   this.valueEmitter.next(event);
+    // });
   }
 
   registryBaseLayer() {

@@ -24,6 +24,7 @@ export class LayerListComponent implements OnInit {
   @Output() onChecked = new EventEmitter<object>();
   @Output() onToggleQHPKSDD = new EventEmitter<boolean>();
   @Output() onZoomToLayer = new EventEmitter<object>();
+  @Output() onOpenSummaryModal = new EventEmitter<object>();
   @Output() onClose = new EventEmitter<object>();
   //permission
   _permissionViewType: PermissionType = PermissionType.view;
@@ -40,6 +41,7 @@ export class LayerListComponent implements OnInit {
   isCollapseDataLayer: boolean = false;
   // currentUri: string = window.location.origin;
   layerGroupData: LayerGroupModel[] = [];
+  listLayerSummary = ['Market', 'IndustrialCluster', 'PetrolStation'];
 
   isCollapseZoningLayer: boolean = false;
   isShowQHPKSDD: boolean = false;
@@ -173,5 +175,10 @@ export class LayerListComponent implements OnInit {
 
   zoomToLayer(layer: LayerListModel){
     this.onZoomToLayer.emit(layer)
+  }
+
+  handleOpenSummaryModal($event) {
+    const layer = $event as LayerListModel;
+    this.onOpenSummaryModal.emit(layer);
   }
 }

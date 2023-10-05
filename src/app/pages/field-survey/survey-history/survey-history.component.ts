@@ -75,9 +75,9 @@ export class SurveyHistoryComponent implements AfterViewInit {
 
   //#region Variable (General)
 
-  private $valueEmittedSubjectEvent: Subscription;
-  valueEmitter = new Subject<any>();
-  valueEmitted$ = this.valueEmitter.asObservable();
+  // private $valueEmittedSubjectEvent: Subscription;
+  // valueEmitter = new Subject<any>();
+  // valueEmitted$ = this.valueEmitter.asObservable();
 
   //#endregion
   
@@ -114,7 +114,7 @@ export class SurveyHistoryComponent implements AfterViewInit {
 
   ngOnDestroy() {
     this.$toggleFooterSubjectEvent.unsubscribe();
-    this.$valueEmittedSubjectEvent.unsubscribe();
+    // this.$valueEmittedSubjectEvent.unsubscribe();
   }
 
   //#endregion
@@ -187,19 +187,19 @@ export class SurveyHistoryComponent implements AfterViewInit {
       }
     });
 
-    this.$valueEmittedSubjectEvent = this.valueEmitted$.pipe(
-      debounceTime(200),
-      distinctUntilChanged((prev, curr) =>
-        prev.oldValue[0] === curr.oldValue[0] &&
-        prev.oldValue[1] === curr.oldValue[1])
-      )
-    .subscribe(event => {
-      this._map.updateSize();
-    });
+    // this.$valueEmittedSubjectEvent = this.valueEmitted$.pipe(
+    //   debounceTime(200),
+    //   distinctUntilChanged((prev, curr) =>
+    //     prev.oldValue[0] === curr.oldValue[0] &&
+    //     prev.oldValue[1] === curr.oldValue[1])
+    //   )
+    // .subscribe(event => {
+    //   this._map.updateSize();
+    // });
 
-    this._map.on('change:size', event => {
-      this.valueEmitter.next(event);
-    });
+    // this._map.on('change:size', event => {
+    //   this.valueEmitter.next(event);
+    // });
   }
 
   private _registryBaseLayer() {

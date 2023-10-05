@@ -19,18 +19,22 @@ import { LinkTableMngModule } from './add-on-modules/link-table-mng/link-table-m
 import { ImportExcelComponent } from './widgets/editor-widget/import-excel/import-excel.component';
 import { HandmadeComponent } from './widgets/editor-widget/handmade/handmade.component';
 import { NgxCaptureModule } from 'ngx-capture';
+import { PopupSummaryComponent } from './reused/popup-summary/popup-summary.component';
 
 @NgModule({
   declarations: [
-    MainComponent, 
-    AddOnWidgetComponent, 
-    LayerListComponent, 
-    SearchWidgetComponent, 
-    EditorWidgetComponent, 
+    MainComponent,
+    AddOnWidgetComponent,
+    LayerListComponent,
+    SearchWidgetComponent,
+    EditorWidgetComponent,
     FillCoordinatesInputComponent,
-    PopupDataComponent, 
-    PopupExtendComponent, 
-    PopupEditorComponent, ImportExcelComponent, HandmadeComponent, 
+    PopupDataComponent,
+    PopupExtendComponent,
+    PopupEditorComponent,
+    ImportExcelComponent,
+    HandmadeComponent,
+    PopupSummaryComponent,
   ],
   imports: [
     CommonModule,
@@ -40,7 +44,7 @@ import { NgxCaptureModule } from 'ngx-capture';
     ReusedModule,
     LinkTableMngModule,
     MapSharedModule,
-    NgxCaptureModule
-  ]
+    NgxCaptureModule,
+  ],
 })
-export class DataManagementModule { }
+export class DataManagementModule {}

@@ -13,6 +13,12 @@
       (onSave)="handleSavePopupUpdate($event)"
       (onClose)="handleClosePopupUpdate()"
     ></popup-editor>
+    <popup-summary
+      [position]="'top-right'"
+      (onSubmit)="handleSubmitPopupCreate($event)"
+      (onSave)="handleSavePopupUpdate($event)"
+      (onClose)="handleClosePopupUpdate()"
+    ></popup-summary>
     <add-on-widget
       [isCapturing]="isCapturing"
       (onCapture)="handleCapture($event)"
@@ -25,6 +31,7 @@
       (onChecked)="handleToggleLayer($event)"
       (onClose)="handleCloseLayerlist()"
       (onZoomToLayer)="handleZoomToLayer($event)"
+      (onOpenSummaryModal)="handleOpenSummaryModal($event)"
     ></layer-list>
     <search-widget
       [inputCurrentRole]="currentRole"

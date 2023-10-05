@@ -46,9 +46,9 @@ import html2canvas from 'html2canvas';
 import { BasicService } from '@app/core/services/basic/basic.service';
 import { ActivatedRoute } from '@angular/router';
 import { GlobalVariables } from '@app/core/constant/global-variables';
-import { Subject, Subscription, fromEvent } from 'rxjs';
-import { debounceTime, delay, distinctUntilChanged } from 'rxjs/operators';
-import BaseEvent from 'ol/events/Event';
+import { Subscription, fromEvent } from 'rxjs';
+import { delay } from 'rxjs/operators';
+import { PopupSummaryComponent } from '../reused/popup-summary/popup-summary.component';
 
 @Component({
   selector: 'app-main',
@@ -64,6 +64,7 @@ export class MainComponent implements AfterViewInit {
   @ViewChild('map', { static: true }) private _mapElementRef?: ElementRef;
   @ViewChild('scaleLine') private _scaleLineElementRef?: ElementRef;
   @ViewChild(PopupDataComponent) private _popupDataComponent: PopupDataComponent;
+  @ViewChild(PopupSummaryComponent) private _popupSummaryComponent: PopupSummaryComponent;
   @ViewChild(LayerListComponent) private _layerListComponent: LayerListComponent;
   @ViewChild(SearchWidgetComponent) private _searchWidgetComponent: SearchWidgetComponent;
   @ViewChild(EditorWidgetComponent) private _editorWidgetComponent: EditorWidgetComponent;
@@ -157,13 +158,13 @@ export class MainComponent implements AfterViewInit {
 
   //#region Variable (General)
 
-  private $valueEmittedSubjectEvent: Subscription;
+  // private $valueEmittedSubjectEvent: Subscription;
   private $mouseUpEvent: Subscription;
   private $mouseDownEvent: Subscription;
   private _mouseCaptureStart;
   private _mouseCaptureEnd;
-  valueEmitter = new Subject<any>();
-  valueEmitted$ = this.valueEmitter.asObservable();
+  // valueEmitter = new Subject<any>();
+  // valueEmitted$ = this.valueEmitter.asObservable();
 
   //#endregion
 
@@ -221,7 +222,7 @@ export class MainComponent implements AfterViewInit {
 
   ngOnDestroy() {
     this.$toggleFooterSubjectEvent.unsubscribe();
-    this.$valueEmittedSubjectEvent.unsubscribe();
+    // this.$valueEmittedSubjectEvent.unsubscribe();
   }
 
   //#endregion
@@ -311,19 +312,19 @@ export class MainComponent implements AfterViewInit {
     //   // this.mapService.configureTilesOriginParam(source, extent);
     // });
 
-    this.$valueEmittedSubjectEvent = this.valueEmitted$.pipe(
-      debounceTime(200),
-      distinctUntilChanged((prev, curr) =>
-        prev.oldValue[0] === curr.oldValue[0] &&
-        prev.oldValue[1] === curr.oldValue[1])
-      )
-    .subscribe(event => {
-      this._map.updateSize();
-    });
+    // this.$valueEmittedSubjectEvent = this.valueEmitted$.pipe(
+    //   debounceTime(200),
+    //   distinctUntilChanged((prev, curr) =>
+    //     prev.oldValue[0] === curr.oldValue[0] &&
+    //     prev.oldValue[1] === curr.oldValue[1])
+    //   )
+    // .subscribe(event => {
+    //   this._map.updateSize();
+    // });
 
-    this._map.on('change:size', event => {
-      this.valueEmitter.next(event);
-    });
+    // this._map.on('change:size', event => {
+    //   this.valueEmitter.next(event);
+    // });
   }
 
   private _registryBaseLayer() {
@@ -516,6 +517,13 @@ export class MainComponent implements AfterViewInit {
     const maxResolution = this._singleHighlightLayer.getMaxResolution();
     const zoom = this._view.getZoomForResolution(maxResolution);
     this.mapService.goTo(this._view, coordinates, Math.ceil(zoom));
+  }
+
+  handleOpenSummaryModal($event) {
+    const layer = $event as LayerListModel;
+    if (!layer) return;
+
+    this._openPopupSummary(layer.name, layer.code, layer.subCode, null);
   }
 
   //#endregion
@@ -1522,12 +1530,20 @@ export class MainComponent implements AfterViewInit {
 
   //#region Method
 
-  private _openPopupData(layerName: string, layerCode: string, layerSubCode: string, data: any) {
-    this._popupDataComponent.open(layerName, data, layerCode, layerSubCode);
+  private _openPopupSummary(layerName: string, layerCode: string, layerSubCode: string, data: any) {
+    this._popupSummaryComponent.open(layerName, data, layerCode, layerSubCode);
+    this._popupDataComponent.close();
     this._popupEditorComponent.close();
   }
 
+  private _openPopupData(layerName: string, layerCode: string, layerSubCode: string, data: any) {
+    this._popupDataComponent.open(layerName, data, layerCode, layerSubCode);
+    this._popupEditorComponent.close();
+    this._popupSummaryComponent.close();
+  }
+
   private _openPopupCreateFeature(layer: LayerListModel) {
+    this._popupSummaryComponent.close();
     this._getLayerFields(layer.code, layer.subCode, fields => {
       this._popupEditorComponent?.open(layer, fields, PopupSize.MD);
     });
