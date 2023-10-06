@@ -551,7 +551,7 @@ export class PopupEditorComponent implements OnInit {
     const listFieldGroupByFieldType = this.layerFields
       ?.filter(
         (field) =>
-          field?.fieldType === fieldType?.code && field.allowShare !== 0
+          field?.fieldType === fieldType?.code
       )
       ?.map((field) => field?.code?.toLowerCase());
     const result = Basic.sortObjectByArray(

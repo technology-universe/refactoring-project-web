@@ -257,67 +257,6 @@
                   </div>
                 </div>
               </div>
-              <div
-                *ngIf="!isCreatePopup && data && data.shape.type === 'Point'"
-              >
-                <!-- Check thêm type approve only Point -->
-                <div class="row popup-row align-items-center">
-                  <div class="col-5 p-1">
-                    <span class="popup-content-title">{{
-                      'popup-editor-coordinates_lon' | translate
-                    }}</span
-                    ><span class="text-danger"> *</span>:
-                  </div>
-                  <div class="col-7 p-1">
-                    <input
-                      type="text"
-                      [(ngModel)]="editedLongitude"
-                      class="form-control mb-2"
-                    />
-                    <div *ngIf="!editedLongitude" class="error-status ml-0">
-                      {{ 'validate-longitude_require' | translate }}
-                    </div>
-                    <div
-                      *ngIf="
-                        editedLongitude && !isValidCoordinates(editedLongitude)
-                      "
-                      class="error-status ml-0"
-                    >
-                      {{ 'validate-longitude_invalid' | translate }}
-                    </div>
-                  </div>
-                </div>
-
-                <div class="row popup-row align-items-center">
-                  <div class="col-5 p-1">
-                    <span class="popup-content-title">{{
-                      'popup-editor-coordinates_lat' | translate
-                    }}</span
-                    ><span class="text-danger"> *</span>:
-                  </div>
-                  <div class="col-7 p-1">
-                    <input
-                      type="text"
-                      [(ngModel)]="editedLatitude"
-                      class="form-control mb-2"
-                    />
-                    <div *ngIf="!editedLatitude" class="error-status ml-0">
-                      {{ 'validate-latitude_require' | translate }}
-                    </div>
-                    <div
-                      *ngIf="
-                        editedLatitude && !isValidCoordinates(editedLatitude)
-                      "
-                      class="error-status ml-0"
-                    >
-                      {{ 'validate-latitude_invalid' | translate }}
-                    </div>
-                  </div>
-                </div>
-                <p class="popup-content-noti text-primary p-1">
-                  {{ 'popup-editor-coordinates_recommend' | translate }}
-                </p>
-              </div>
             </ng-container>
           </div>
         </ng-container>
