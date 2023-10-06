@@ -67,4 +67,19 @@ export class SearchService {
 
     return this.http.get(url);
   }
+  
+  public searchListPagingFromTo(layerCode: string, layerSubCode: string, page: number, sort: string, sortBy: string, fromDate: string, toDate: string, searchKey: string) {
+    let url = this.ITD_API_URL.concat(LayerConstant.LAYER_GET_LIST_PAGING_DATA_FROM_TO)
+                                        .replace("{layer_code}", layerCode)
+                                        .replace("{page}", "" + page)
+                                        .replace("{sort}", sort)
+                                        .replace("{sortBy}", sortBy)
+                                        .replace("{fromDate}", fromDate)
+                                        .replace("{toDate}", toDate)
+                                        .replace("{searchKey}", searchKey);    
+    if (layerSubCode) url = url.replace("{layer_subCode}", layerSubCode);
+    else url = url.replace("/{layer_subCode}", "");
+
+    return this.http.get(url);
+  }
 }

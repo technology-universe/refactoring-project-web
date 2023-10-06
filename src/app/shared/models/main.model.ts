@@ -42,6 +42,7 @@ export class ObjectFieldModel {
     maxValue?: string;
     validateRegex?: string;
     extra: string;
+    active?: boolean;
 }
 
 export class ObjTypeModel {
@@ -52,6 +53,7 @@ export class ObjTypeModel {
     name: string;
     objClass: string;
     styleUI?: string;
+    show: string;
 }
 
 export class EnterpriseDpiModel {

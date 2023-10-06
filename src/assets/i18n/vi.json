@@ -1744,6 +1744,7 @@
     "subtable-enterprise-create-report": "Tạo mới báo cáo",
     "subtable-enterprise-create_title": "Tạo mới báo cáo doanh nghiệp",
     "popup-data-title": "Thông tin dữ liệu",
+    "popup-data-title_summary": "Thông tin tổng hợp",
     "popup-data-title_basic": "Thông tin Cơ bản",
     "popup-data-title_detail": "Thông tin Chi tiết",
     "popup-info-modal-title": "Thông tin chi tiết",
@@ -1774,6 +1775,7 @@
     "layer-list-zoning_layer": "Lớp dữ liệu Quy hoạch",
     "layer-list-all_layers": "Tất cả các lớp",
     "layer-list-zoom_to_layer": "Phóng tới lớp dữ liệu",
+    "layer-list-open_summary_modal": "Xem thông tin tổng hợp",
     "layer-list-qhpksdd_layer": "Quy hoạch phân khu - Sử dụng đất",
 
 
@@ -3831,5 +3833,8 @@
     "dashboard-componet-height-required": "Độ cao là bắt buộc",
     "dashboard-componet-color-required": "Màu sắc là bắt buộc",
     "dashboard-componet-icon-required": "Biểu tượng là bắt buộc",
-    "dashboard-componet-permission_group-required": "Nhóm quyền là bắt buộc"
+    "dashboard-componet-permission_group-required": "Nhóm quyền là bắt buộc",
+    "dashboard-componet-datasource-objclass-title": "Danh sách lớp dữ liệu",
+    "dashboard-componet-datasource-objfield-title": "Danh sách trường dữ liệu",
+    "dashboard-componet-datasource-objfield-aggregate_type-title": "Loại thống kê"
 }

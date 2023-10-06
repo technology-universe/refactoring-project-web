@@ -190,6 +190,10 @@ export class BasicService {
     return this.isActiveForArea(ProvinceCode.VTU);
   }
 
+  isActiveForLDG() {
+    return this.isActiveForArea(ProvinceCode.LDG);
+  }
+
   isActiveForDynamic() {
     return true;
   }

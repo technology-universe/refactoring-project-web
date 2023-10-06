@@ -8,6 +8,7 @@ import { ESRReportForm, ESRReportFormVariable, GroupObjClassModel, ObjClassV2Mod
 import { ConstantReport } from '@app/core/constant/api-report/Constant';
 import { CacheConst } from '@app/core/constant/AnyConstant';
 import { CacheAll } from '@app/core/lib/cache';
+import { Constant } from '@app/core/constant/api-map/Constant';
 
 @Injectable({
   providedIn: 'root'
@@ -78,6 +79,14 @@ export class MainService {
                                 .replace("{objClass}", objClassCode)
                                 .replace("{searchKey}", searchKey);
     return this.http.get(url);
+  }
+
+  getSortedListObjTypesByObjClass(objClass: string, sortBy: string, sortOrder: string) {
+      const url = this.catApiUrl.concat(Constant.OBJ_TYPE_OBJ_CLASS)
+      .replace("{objClass}", objClass)
+      .replace("{sortBy}", sortBy)
+      .replace("{sortOrder}", sortOrder);
+      return this.http.get(url);
   }
 
   getListPagingObjTypes(page: number, sort: string, sortBy:string, searchKey: string){

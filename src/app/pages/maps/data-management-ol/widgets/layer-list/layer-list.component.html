@@ -93,10 +93,13 @@
                                     <div class="col-1 p-0 text-center">
                                         <img src="{{layer.iconUrl}}" class="layer-list-img" alt=""> 
                                     </div>
-                                    <div class="col-9 p-0 pl-3 pt-1">
+                                    <div class="col-{{isValid(layer.code) ? '8' : '9'}} p-0 pl-3 pt-1">
                                         <label class="layer-list-content pl-2" for="{{layer.id}}"> {{layer.name}}</label>
                                     </div>
-                                    <div class="col-1 p-0">
+                                    <div class="col-{{isValid(layer.code) ? '2' : '1'}} p-0">
+                                        <button *ngIf="isValid(layer.code)" class="btn btn-action" title="{{'layer-list-open_summary_modal' | translate}}" [disabled]="!checkboxLayer.checked" (click)="handleOpenSummaryModal(layer)">
+                                            <span class="mdi mdi-information-outline" [ngClass]="{ 'text-primary' : checkboxLayer.checked }"></span>
+                                        </button>
                                         <button class="btn btn-action" title="{{'layer-list-zoom_to_layer' | translate}}" [disabled]="!checkboxLayer.checked" (click)="zoomToLayer(layer)">
                                             <span class="mdi mdi-layers-search-outline" [ngClass]="{ 'text-primary' : checkboxLayer.checked }"></span>
                                         </button> 
