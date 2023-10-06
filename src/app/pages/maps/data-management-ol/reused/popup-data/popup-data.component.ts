@@ -31,6 +31,7 @@ import { MapOLService } from '@app/core/map-ol/services/map.service';
 import { DecimalPipe } from '@angular/common';
 import { MainService } from '@app/core/services/main/main.service';
 import { ObjTypeModel } from '@app/shared/models/main.model';
+import { BasicService } from '@app/core/services/basic/basic.service';
 
 @Component({
   selector: 'popup-data',
@@ -120,6 +121,7 @@ export class PopupDataComponent implements OnInit {
     private _toastrService: ToastrService,
     private _layerListService: LayerListService,
     private _mainService: MainService,
+    private _basicService: BasicService,
     private _authService: AuthService,
     private _userPermService: UserPermissionService,
     private _decimalPipe: DecimalPipe
@@ -146,8 +148,6 @@ export class PopupDataComponent implements OnInit {
   handleToggleInfor($event) {
     const fieldType = $event as ObjTypeModel;
     fieldType.show = fieldType.show == '1' ? '0' : '1';
-
-    this._isShowBasicInfor = !this._isShowBasicInfor;
   }
 
   handleToggleBasicInfor() {
@@ -384,7 +384,7 @@ export class PopupDataComponent implements OnInit {
   }
 
   checkNotSharingFieldByObjType(fieldType: ObjTypeModel) {
-    const result = [];
+    const result = {};
     for (let field of this._currentLayerFields) {
       if (field?.fieldType === fieldType?.code) {
         if (field.allowShare === 0 && this._currentRole === 'LGSP') continue;
@@ -478,6 +478,11 @@ export class PopupDataComponent implements OnInit {
     }
   }
 
+  hasValueByFieldType(fieldType) {
+    const result = Object.keys(fieldType)?.length > 0;
+    return result;
+  }
+
   formatTextArea(text: string) {
     return AutoFormProcess.formatTextArea(text);
   }
@@ -498,6 +503,13 @@ export class PopupDataComponent implements OnInit {
   checkNotShowingField(field: string) {
     if (this._notShowingFields.includes(field)) return false;
     else return true;
+  }
+
+  isValid() {
+    const isActiveForLDG = this._basicService.isActiveForLDG();
+    const listValidObjClass = ['IndustrialCluster', 'Market', 'PetrolStation'];
+    const result = isActiveForLDG && listValidObjClass.includes(this._layerCode);
+    return result;
   }
 
   processAndRenderColorAndIcon(child: ChildTableModel) {

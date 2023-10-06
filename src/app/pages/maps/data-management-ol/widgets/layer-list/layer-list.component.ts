@@ -10,6 +10,7 @@ import { ToastrService } from 'ngx-toastr';
 import { UserPermissionService } from '@core/services/permission/services/user-permission.service';
 import { PermissionType } from '@core/services/permission/enums/permission.enum';
 import { AuthService } from '@core/services/auth/auth.service';
+import { BasicService } from '@app/core/services/basic/basic.service';
 
 @Component({
   selector: 'layer-list',
@@ -41,13 +42,12 @@ export class LayerListComponent implements OnInit {
   isCollapseDataLayer: boolean = false;
   // currentUri: string = window.location.origin;
   layerGroupData: LayerGroupModel[] = [];
-  listLayerSummary = ['Market', 'IndustrialCluster', 'PetrolStation'];
 
   isCollapseZoningLayer: boolean = false;
   isShowQHPKSDD: boolean = false;
   
   constructor(public authService: AuthService, public translate: TranslateService, private pubSubService: PubSubService, private layerListService: LayerListService, 
-    private toast:ToastrService, private userPermService: UserPermissionService) { 
+    private toast:ToastrService, private userPermService: UserPermissionService, private _basicService: BasicService) { 
       //subcribes when search select layer and turn layer visible
       this.pubSubService.onSelectLayerSubjectEvent.subscribe(data=>{
         let objData = data as LayerListModel;
@@ -180,5 +180,12 @@ export class LayerListComponent implements OnInit {
   handleOpenSummaryModal($event) {
     const layer = $event as LayerListModel;
     this.onOpenSummaryModal.emit(layer);
+  }  
+
+  isValid(objClassCode) {
+    const isActiveForLDG = this._basicService.isActiveForLDG();
+    const listValidObjClass = ['IndustrialCluster', 'Market', 'PetrolStation'];
+    const result = isActiveForLDG && listValidObjClass.includes(objClassCode);
+    return result;
   }
 }
