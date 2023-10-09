@@ -19,7 +19,8 @@
             height: 100%!important;
         }
         &.expand{
-            width: 40rem!important;
+            min-width: 40rem!important;
+            width: calc(100vw - 53rem)!important;
         }
     }
 
@@ -37,7 +38,8 @@
             height: calc(100% - 140px)!important;
         }
         &.expand{
-            width: 40rem!important;
+            min-width: 40rem!important;
+            width: calc(100vw - 53rem)!important;
         }
     }
 
