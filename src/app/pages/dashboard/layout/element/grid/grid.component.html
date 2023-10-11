@@ -6,7 +6,7 @@
   <perfect-scrollbar
     [config]="scrollbarConfig"
     style="height: 100%"
-    *ngIf="totalDocs > 0"
+    *ngIf="totalRecords > 0"
   >
     <table class="table table-hover fixed-width">
       <thead class="header-table-fix">
@@ -57,16 +57,16 @@
       </tbody>
     </table>
   </perfect-scrollbar>
-  <div class="mt-2" *ngIf="totalDocs == 0">
+  <div class="mt-2" *ngIf="totalRecords == 0">
     <em class="not-found-content">{{ 'global_not-found' | translate }}</em>
   </div>
 </div>
-<div class="mt-2" *ngIf="totalDocs > 0">
+<div class="mt-2" *ngIf="totalRecords > 0">
   <ngb-pagination
     [(page)]="page"
     (pageChange)="changePage($event)"
     [pageSize]="pageSize"
-    [collectionSize]="totalDocs"
+    [collectionSize]="totalRecords"
     [boundaryLinks]="true"
     [maxSize]="5"
     [rotate]="true"
@@ -89,11 +89,11 @@
     <i class="{{ data?.icon }} fa-2x text-gray-300"></i>
   </div>
   <div class="card-body bg-light">
-    <div class="table-responsive">
+    <div class="table-responsive h-100">
       <perfect-scrollbar
         [config]="scrollbarConfig"
         style="height: 100%"
-        *ngIf="totalDocs > 0"
+        *ngIf="totalRecords > 0"
       >
         <table class="table table-hover fixed-width">
           <thead class="header-table-fix">
@@ -101,67 +101,71 @@
               <th class="index-col">
                 {{ 'global_order_num-min' | translate }}
               </th>
-              <th>Mã</th>
-              <th>Tên</th>
-              <th>Nhóm quyền</th>
+              <th *ngFor="let objField of listObjField">
+                {{ objField.name }}
+              </th>
             </tr>
           </thead>
           <tbody>
-            <tr
-              *ngFor="
-                let row of listData
-                  | slice : (page - 1) * pageSize : page * pageSize;
-                let i = index
-              "
-              class="table-light text-center"
-            >
+            <tr *ngFor="let item of listData; index as i" class="text-center">
               <td>{{ calcOrderNum(i) }}</td>
-              <td class="pl-3 text-center">
-                <p *ngIf="row?.code" class="mb-1">
-                  {{ row?.code }}
-                </p>
-                <p *ngIf="!row?.code" class="not-found-content mb-1">
+              <td
+                class="text-break"
+                scope="col"
+                *ngFor="let objField of listObjField"
+              >
+                <div *ngIf="renderDisplayValue(objField, item)" class="content">
+                  {{ renderDisplayValue(objField, item) }}
+                </div>
+                <div
+                  *ngIf="!renderDisplayValue(objField, item)"
+                  class="text-truncate text-gray text-small"
+                >
                   <em>{{ 'global_no-infor' | translate }}</em>
-                </p>
-              </td>
-              <td class="pl-3 text-center">
-                <p *ngIf="row?.name" class="mb-1">
-                  {{ row?.name }}
-                </p>
-                <p *ngIf="!row?.name" class="not-found-content mb-1">
-                  <em>{{ 'global_no-infor' | translate }}</em>
-                </p>
-              </td>
-              <td class="pl-3 text-center">
-                <p *ngIf="row?.role?.name" class="mb-1">
-                  {{ row?.role?.name }}
-                </p>
-                <p *ngIf="!row?.role?.name" class="not-found-content mb-1">
-                  <em>{{ 'global_no-infor' | translate }}</em>
-                </p>
+                </div>
               </td>
             </tr>
           </tbody>
         </table>
       </perfect-scrollbar>
-      <div class="mt-2" *ngIf="totalDocs == 0">
+      <div class="mt-2" *ngIf="totalRecords == 0">
         <em class="not-found-content">{{ 'global_not-found' | translate }}</em>
       </div>
     </div>
-    <div class="mt-2" *ngIf="totalDocs > 0">
-      <ngb-pagination
-        [(page)]="page"
-        (pageChange)="changePage($event)"
-        [pageSize]="pageSize"
-        [collectionSize]="totalDocs"
-        [boundaryLinks]="true"
-        [maxSize]="5"
-        [rotate]="true"
-        [ellipses]="false"
-        aria-label="Default pagination"
-        class="pt-1 pagination-rounded d-flex justify-content-center"
-      >
-      </ngb-pagination>
+  </div>
+  <div class="card-footer pt-0 pb-0">
+    <div class="row align-items-center pt-0 pb-0">
+      <div class="col-md-2 col-12 pt-0 pb-0">
+        <span class="badge---badge-success"
+          ><strong class="font-8 text-gray-900"
+            >{{ 'global_total' | translate }}: {{ totalRecords }}</strong
+          ></span
+        >
+      </div>
+      <div class="col-md-6 col-12 pt-0 pb-0">
+        <searchbox
+          [id]="'processManagementSearchId'"
+          [value]="searchKey"
+          (onSearch)="handleSearch($event)"
+        >
+        </searchbox>
+      </div>
+      <div class="col-md-4 col-12 pt-0 pb-0" style="transform: translateY(20%)">
+        <ngb-pagination
+          *ngIf="totalRecords > 0"
+          [(page)]="page"
+          (pageChange)="handleChangePage($event)"
+          [pageSize]="pageSize"
+          [collectionSize]="totalRecords"
+          [boundaryLinks]="true"
+          [maxSize]="5"
+          [rotate]="true"
+          [ellipses]="false"
+          aria-label="Default pagination"
+          class="pagination-rounded d-flex justify-content-center"
+        >
+        </ngb-pagination>
+      </div>
     </div>
   </div>
 </div>

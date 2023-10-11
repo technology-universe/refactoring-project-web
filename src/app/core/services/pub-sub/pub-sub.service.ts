@@ -81,6 +81,7 @@ export class PubSubService {
   // [Dashboard]: Update list component
   public onReloadListComponentSubject = new Subject<ComponentModel[]>();
   public onReloadRemoteListComponentSubject = new Subject<DashboardModel>();
+  public onReloadDataComponentSubject = new Subject<any>();
   public onInsertComponentSubject = new Subject<ComponentModel>();
   public onUpdateComponentSubject = new Subject<ComponentModel>();
   public onDeleteComponentSubject = new Subject<ComponentModel>();
@@ -88,6 +89,8 @@ export class PubSubService {
     this.onReloadListComponentSubject.asObservable();
   onReloadRemoteListComponentSubjectEvent =
     this.onReloadRemoteListComponentSubject.asObservable();
+    onReloadDataComponentSubjectEvent =
+      this.onReloadDataComponentSubject.asObservable();
   onInsertComponentSubjectEvent = this.onInsertComponentSubject.asObservable();
   onUpdateComponentSubjectEvent = this.onUpdateComponentSubject.asObservable();
   onDeleteComponentSubjectEvent = this.onDeleteComponentSubject.asObservable();
@@ -125,6 +128,13 @@ export class PubSubService {
 
   onReloadRemoteListComponent(dashboard?: DashboardModel) {
     this.onReloadRemoteListComponentSubject.next(dashboard);
+  }
+
+  onReloadDataComponent(filterCondition: any, refresh: boolean) {
+    this.onReloadDataComponentSubject.next({
+      filterCondition: filterCondition,
+      refresh: refresh
+    });
   }
 
   onInsertComponent(component: ComponentModel) {

@@ -169,15 +169,21 @@ export const Constant = {
 
     // Dashboard
     DASHBOARD_GET_LIST: 'dashboard?code={code}&permissionGroupCode={permissionGroupCode}',
+    DASHBOARD_GET_LIST_BY_USER_ID: 'dashboard/ByUser?userId={userId}',
     DASHBOARD_GET_LIST_PAGING: 'dashboard/listPaging?pageIndex={pageIndex}&pageSize={pageSize}&sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}',
     DASHBOARD_GET_BY_GROUP: 'dashboard/bygroup?permissionGroupId={permissionGroupId}',
     DASHBOARD_CRUD: 'dashboard/{id}',
+
+    // UserDashboard
+    USER_DASHBOARD_GET_BY_USER_ID: 'UserDashboard/ByUser/{id}',
+    USER_DASHBOARD_UPSERT: 'UserDashboard/upsert',
 
     // Component
     DASHBOARD_COMPONENT_GET_LIST: 'component?code={code}&dashboardCode={dashboardCode}&sortBy={sortBy}&sortOrder={sortOrder}',
     DASHBOARD_COMPONENT_GET_LIST_PAGING: 'component/listPaging?pageIndex={pageIndex}&pageSize={pageSize}&sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}',
     DASHBOARD_COMPONENT_GET_BY_DASHBOARD: 'component/bydashboard?dashboardId={dashboardId}',
     DASHBOARD_COMPONENT_CRUD: 'component/{id}',
+    DASHBOARD_COMPONENT_GET_DATASOURCE: 'component/GetDataSource?objClassId={objClassId}&objFieldId={objFieldId}&filterType={filterType}&fromDate={fromDate}&toDate={toDate}&componentType={componentType}&refresh={refresh}',
 
     // Component color
     DASHBOARD_COMPONENT_COLOR_GET_LIST: 'componentcolor?code={code}&dashboardCode={dashboardCode}',

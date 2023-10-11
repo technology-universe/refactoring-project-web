@@ -1,5 +1,5 @@
 import { NgModule } from '@angular/core';
-import { CommonModule } from '@angular/common';
+import { CommonModule, DatePipe } from '@angular/common';
 import { DashboardRoutingModule } from './dashboard-routing.module';
 import { SharedModule } from '@app/shared/shared.module';
 import { ReusedModule } from '@app/reused/reused.module';
@@ -27,6 +27,8 @@ import { ModalModule } from 'ngx-bootstrap/modal';
 import { BsDatepickerModule } from 'ngx-bootstrap/datepicker';
 import { defineLocale } from 'ngx-bootstrap/chronos';
 import { viLocale } from 'ngx-bootstrap/locale';
+import { MultiObjFieldConfigComponent } from './list/design/configuration-modal/multi-obj-field-config/multi-obj-field-config.component';
+import { HeaderBannerComponent } from './header-banner/header-banner.component';
 defineLocale('vi', viLocale);
 
 @NgModule({
@@ -45,6 +47,8 @@ defineLocale('vi', viLocale);
     FilterModalComponent,
     ObjClassSelectionComponent,
     ObjFieldConfigComponent,
+    MultiObjFieldConfigComponent,
+    HeaderBannerComponent,
   ],
   imports: [
     CommonModule,
@@ -58,6 +62,7 @@ defineLocale('vi', viLocale);
     BsDatepickerModule.forRoot(),
   ],
   providers: [
+    DatePipe,
     { provide: NgbDateParserFormatter, useClass: NgbDateCustomParserFormatter },
   ],
 })

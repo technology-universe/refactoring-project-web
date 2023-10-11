@@ -15,6 +15,7 @@ export class ElementComponent implements OnInit {
   @Input() data: ComponentModel;
   @Input() chartType: string;
   @Input() isConfiguration: boolean;
+  @Input() filterCondition: any;
 
   @Output() onEdit = new EventEmitter<object>();
   @Output() onDelete = new EventEmitter<object>();

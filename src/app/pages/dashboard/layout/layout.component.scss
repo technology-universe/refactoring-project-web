@@ -1,5 +1,6 @@
 .dashboard-element {
   position: relative;
+  background: unset;
 
   &.column-1 {
     grid-column: span 1;

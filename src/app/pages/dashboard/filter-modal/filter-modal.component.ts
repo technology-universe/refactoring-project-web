@@ -14,6 +14,9 @@ import {
   BsLocaleService,
 } from 'ngx-bootstrap/datepicker';
 import { CalendarCellViewModel } from 'ngx-bootstrap/datepicker/models';
+import { Subscription } from 'rxjs';
+import { PubSubService } from '@app/core/services/pub-sub/pub-sub.service';
+import { ComponentFilterType } from '@app/shared/enums/component-type.enum';
 
 @Component({
   selector: 'filter-modal',
@@ -26,6 +29,7 @@ export class FilterModalComponent implements OnInit {
   @ViewChild('template') modalLicense: any;
 
   @Output() onSubmit = new EventEmitter<any>();
+  @Output() onLoadFilter = new EventEmitter<any>();
 
   @Input() size: string = 'md';
   @Input() listPermissionGroup: GroupPermissionModel[] = [];
@@ -47,6 +51,9 @@ export class FilterModalComponent implements OnInit {
 
   //#region Variable
 
+  private _onReloadDataComponentSubjectEvent$: Subscription;
+
+  today: Date;
   datepickerType: string;
   dateRange: Date[];
   monthRange: Date[];
@@ -64,25 +71,67 @@ export class FilterModalComponent implements OnInit {
 
   constructor(
     private _modalService: BsModalService,
-    private _localeService: BsLocaleService
+    private _localeService: BsLocaleService,
+    private _pubSubService: PubSubService
   ) {
     this._localeService.use('vi');
 
     this.datepickerType = this.DATE_PICKER;
 
-    const today = new Date();
+    this.today = new Date();
     this.dateRange = [
-      new Date(today.getFullYear(), today.getMonth(), 1),
-      new Date(today.getFullYear(), today.getMonth() + 1, 0, 23, 59, 59, 999),
+      new Date(this.today.getFullYear(), this.today.getMonth(), 1),
+      new Date(
+        this.today.getFullYear(),
+        this.today.getMonth() + 1,
+        0,
+        23,
+        59,
+        59,
+        999
+      ),
     ];
     this.monthRange = [
-      new Date(today.getFullYear(), 0, 1),
-      new Date(today.getFullYear() + 1, 0, 0, 23, 59, 59, 999),
+      new Date(this.today.getFullYear(), 0, 1),
+      new Date(this.today.getFullYear() + 1, 0, 0, 23, 59, 59, 999),
     ];
     this.yearRange = [
-      new Date(today.getFullYear() - 1, 0, 1),
-      new Date(today.getFullYear() + 1, 0, 0, 23, 59, 59, 999),
+      new Date(this.today.getFullYear() - 1, 0, 1),
+      new Date(this.today.getFullYear() + 1, 0, 0, 23, 59, 59, 999),
     ];
+
+    this._onReloadDataComponentSubjectEvent$ =
+      this._pubSubService.onReloadDataComponentSubjectEvent.subscribe(
+        (value) => {
+          try {
+            const filterCondition = value?.filterCondition;
+            const refresh = value?.refresh ?? false;
+            const data = JSON.parse(filterCondition);
+            const type = data?.type;
+            const fromDate = new Date(data?.value?.[0]);
+            const toDate = new Date(data?.value?.[1]);
+            switch (type) {
+              case ComponentFilterType.Day:
+              case ComponentFilterType.Date:
+                this.dateRange = [fromDate, toDate];
+                break;
+              case ComponentFilterType.Month:
+                this.monthRange = [fromDate, toDate];
+                break;
+              case ComponentFilterType.Year:
+                this.yearRange = [fromDate, toDate];
+                break;
+            }
+            this.datepickerType = type;
+
+            this.onLoadFilter.emit({
+              type: this.datepickerType,
+              value: this.getDatepickerValue(),
+              refresh: refresh,
+            });
+          } catch (error) {}
+        }
+      );
   }
 
   //#endregion
@@ -90,6 +139,10 @@ export class FilterModalComponent implements OnInit {
   //#region Lifecycle Hook
 
   ngOnInit(): void {}
+
+  ngOnDestroy(): void {
+    this._onReloadDataComponentSubjectEvent$.unsubscribe();
+  }
 
   //#endregion
 
@@ -222,12 +275,35 @@ export class FilterModalComponent implements OnInit {
     switch (this.datepickerType) {
       case this.DATE_PICKER:
         result = this.dateRange;
+        result?.[1]?.setHours(23, 59, 59, 999);
         break;
       case this.MONTH_PICKER:
         result = this.monthRange;
+        if (result?.length > 1) {
+          result[1] = new Date(
+            result[1].getFullYear(),
+            result[1].getMonth() + 1,
+            0,
+            23,
+            59,
+            59,
+            999
+          );
+        }
         break;
       case this.YEAR_PICKER:
         result = this.yearRange;
+        if (result?.length > 1) {
+          result[1] = new Date(
+            result[1].getFullYear() + 1,
+            0,
+            0,
+            23,
+            59,
+            59,
+            999
+          );
+        }
         break;
     }
     return result;

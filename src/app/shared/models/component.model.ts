@@ -1,4 +1,5 @@
 import { ComponentModelType } from '../enums/component-type.enum';
+import { UserDataModel } from './auth.model';
 import { GroupPermissionModel } from './user-permission.model';
 
 export interface DashboardModel {
@@ -6,6 +7,13 @@ export interface DashboardModel {
   code: string;
   name: string;
   permissionGroup: GroupPermissionModel;
+}
+
+export interface UserDashboardModel {
+  id: string;
+  user: UserDataModel;
+  dashboard: DashboardModel;
+  filterCondition: string;
 }
 
 export interface ComponentModel {

@@ -2,6 +2,7 @@ import { Injectable } from '@angular/core';
 import { environment } from '@env/environment';
 import { HttpClient } from '@angular/common/http';
 import { Constant } from '@core/constant/api-system/Constant';
+import { AggregateType } from '@app/shared/enums/aggregate-type.enum';
 
 @Injectable({
   providedIn: 'root',
@@ -18,6 +19,13 @@ export class DashboardService {
       .concat(Constant.DASHBOARD_GET_LIST)
       .replace('{code}', code)
       .replace('{permissionGroupCode}', permissionGroupCode);
+    return this._http.get(url);
+  }
+
+  getListDashboardByUserId(userId: string) {
+    const url = this._SYSTEM_API_URL
+      .concat(Constant.DASHBOARD_GET_LIST_BY_USER_ID)
+      .replace('{userId}', userId);
     return this._http.get(url);
   }
 
@@ -71,6 +79,22 @@ export class DashboardService {
       .concat(Constant.DASHBOARD_CRUD)
       .replace('{id}', id);
     return this._http.delete(url);
+  }
+
+  //#endregion
+
+  //#region UserDashboard
+
+  getUserDashboardByUserId(id: string) {
+    const url = this._SYSTEM_API_URL
+      .concat(Constant.USER_DASHBOARD_GET_BY_USER_ID)
+      .replace('{id}', id);
+    return this._http.get(url);
+  }
+
+  upsertUserDashboard(data: any) {
+    const url = this._SYSTEM_API_URL.concat(Constant.USER_DASHBOARD_UPSERT);
+    return this._http.post(url, data);
   }
 
   //#endregion
@@ -142,6 +166,27 @@ export class DashboardService {
       .concat(Constant.DASHBOARD_COMPONENT_CRUD)
       .replace('{id}', id);
     return this._http.delete(url);
+  }
+
+  getDataSource(
+    objClassId: string,
+    objFieldId: string,
+    filterType: string,
+    fromDate: string,
+    toDate: string,
+    componentType: string,
+    refresh: boolean
+  ) {
+    const url = this._SYSTEM_API_URL
+      .concat(Constant.DASHBOARD_COMPONENT_GET_DATASOURCE)
+      .replace('{objClassId}', objClassId)
+      .replace('{objFieldId}', objFieldId)
+      .replace('{filterType}', filterType)
+      .replace('{fromDate}', fromDate)
+      .replace('{toDate}', toDate)
+      .replace('{componentType}', componentType)
+      .replace('{refresh}', refresh?.toString() ?? '');
+    return this._http.get(url);
   }
 
   //#endregion

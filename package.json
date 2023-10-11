@@ -78,10 +78,12 @@
     "ngx-toastr": "^11.3.3",
     "node-sass": "^4.13.1",
     "ol": "^6.14.1",
+    "popmotion": "^9.3.1",
     "primeicons": "^4.1.0",
     "primeng": "^11.4.1",
     "proj4": "^2.8.0",
     "rxjs": "~6.6.3",
+    "stylefire": "^7.0.3",
     "tslib": "^2.4.0",
     "xlsx": "^0.17.0",
     "zone.js": "~0.11.3"
