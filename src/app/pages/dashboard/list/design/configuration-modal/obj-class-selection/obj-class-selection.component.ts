@@ -7,13 +7,7 @@ import {
   ViewChild,
   ElementRef,
 } from '@angular/core';
-import { ApiReturnModel } from '@shared/models/global.model';
-import { BasicService } from '@core/services/basic/basic.service';
-import { ActivatedRoute } from '@angular/router';
-import { ToastrService } from 'ngx-toastr';
-import { LayerListService } from '@core/services/layerlist/layerlist.service';
-import { ObjClassEvent, ObjTypeModel } from '@shared/models/layerlist.model';
-import { AuthService } from '@app/core/services/auth/auth.service';
+import { ObjClassEvent } from '@shared/models/layerlist.model';
 import { PerfectScrollbarConfigInterface } from 'ngx-perfect-scrollbar';
 import { ObjClassModel } from '@app/shared/models/user-permission.model';
 
@@ -25,20 +19,20 @@ import { ObjClassModel } from '@app/shared/models/user-permission.model';
 export class ObjClassSelectionComponent implements OnInit {
   //#region Input, Output
 
-  @ViewChild('objClass', { static: false }) _tableHTML: ElementRef<HTMLElement>;
-
-  @Input() set selectedObjClass(value: ObjClassModel) {
-    this._selectedObjClass = value;
-  }
-  get selectedObjClass(): ObjClassModel {
-    return this._selectedObjClass;
+  @ViewChild('objClass', { static: false }) set _tableHTML(
+    value: ElementRef<HTMLElement>
+  ) {
+    const element = value?.nativeElement?.querySelector(
+      '.active-row.obj-class'
+    );
+    element?.scrollIntoView();
   }
 
   @Input() set listObjClass(value: ObjClassModel[]) {
     this._listObjClass = value;
   }
   get listObjClass() {
-    return this._listObjClass.filter((element) => {
+    return this._listObjClass?.filter((element) => {
       const searchKeyLowerCase = this.searchKey?.toLowerCase();
 
       const code = element?.code?.toLowerCase();
@@ -52,6 +46,7 @@ export class ObjClassSelectionComponent implements OnInit {
       return result;
     });
   }
+  @Input() selectedObjClassId: string;
 
   @Output() onSelectedObjClass = new EventEmitter<ObjClassEvent>();
 
@@ -64,7 +59,6 @@ export class ObjClassSelectionComponent implements OnInit {
   //#region Variable
 
   private _listObjClass: ObjClassModel[];
-  private _selectedObjClass: ObjClassModel;
 
   scrollbarConfig: PerfectScrollbarConfigInterface = { suppressScrollX: false };
 
@@ -85,22 +79,17 @@ export class ObjClassSelectionComponent implements OnInit {
   //#region Lifecycle Hook
 
   ngOnInit(): void {
-    const data = {
-      objClass: this.selectedObjClass,
-    } as ObjClassEvent;
-    this.onSelectedObjClass.emit(data);
-
     const index = this.listObjClass?.findIndex(
-      (objClass) => objClass.id === this.selectedObjClass?.id
+      (objClass) => objClass.id === this.selectedObjClassId
     );
 
     this.page = index > -1 ? Math.floor(index / this.pageSize + 1) : 1;
-  }
 
-  ngAfterViewInit(): void {
-    const element =
-      this._tableHTML?.nativeElement?.querySelector('.active-row');
-    element?.scrollIntoView();
+    const selectedObjClass = this.listObjClass[index];
+    const data = {
+      objClass: selectedObjClass,
+    } as ObjClassEvent;
+    this.onSelectedObjClass.emit(data);
   }
 
   //#endregion
@@ -111,11 +100,13 @@ export class ObjClassSelectionComponent implements OnInit {
 
   //#region Event
 
-  handleSelect(objClass: ObjClassModel) {
-    this.selectedObjClass = objClass;
-    //publish event
-    let data = {
-      objClass: this.selectedObjClass,
+  handleSelect($event) {
+    const objClass = $event as ObjClassModel;
+    if (!objClass) return;
+
+    this.selectedObjClassId = objClass.id;
+    const data = {
+      objClass: objClass,
     } as ObjClassEvent;
     this.onSelectedObjClass.emit(data);
   }
@@ -130,24 +121,11 @@ export class ObjClassSelectionComponent implements OnInit {
   //#region Method
 
   checkActiveObjClass(objClass: ObjClassModel) {
-    if (this.selectedObjClass) {
-      if (objClass.subCode) {
-        if (
-          this.selectedObjClass.code == objClass.code &&
-          this.selectedObjClass.subCode == objClass.subCode
-        )
-          return true;
-        else return false;
-      } else {
-        if (this.selectedObjClass.code == objClass.code) return true;
-        else return false;
-      }
-    } else return false;
+    return this.selectedObjClassId === objClass?.id;
   }
 
   checkAvatarUrl(str: string) {
-    if (str) return true;
-    else return false;
+    return !!str;
   }
 
   //#endregion

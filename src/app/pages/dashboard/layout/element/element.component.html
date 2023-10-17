@@ -14,6 +14,7 @@
       <app-card
         *ngIf="data?.type?.code === CARD_ELEMENT"
         [data]="data"
+        [filterCondition]="filterCondition"
       ></app-card>
       <app-chart
         *ngIf="
@@ -22,10 +23,12 @@
           data?.type?.code === PIE_CHART_ELEMENT
         "
         [data]="data"
+        [filterCondition]="filterCondition"
       ></app-chart>
       <app-grid
         *ngIf="data?.type?.code === GRID_ELEMENT"
         [data]="data"
+        [filterCondition]="filterCondition"
       ></app-grid>
     </div>
   </div>

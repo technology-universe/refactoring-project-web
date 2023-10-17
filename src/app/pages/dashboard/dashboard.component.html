@@ -1,24 +1,32 @@
 <div class="container-fluid">
-  <button
+  <!-- <button
     class="btn btn-primary position-fixed btn-fixed"
     (click)="handleOpenFilterModal($event)"
   >
     <em class="mdi mdi-filter"></em>
-  </button>
+  </button> -->
   <button
     class="btn btn-info position-fixed btn-fixed"
     (click)="handleGoToListPage($event)"
   >
     <em class="mdi mdi-playlist-edit"></em>
   </button>
+  <app-header-banner
+    [listDashboard]="listDashboard"
+    [selectedDashboard]="selectedDashboard"
+    (onSubmit)="handleSubmitFilter($event)"
+    (onLoadFilter)="handleLoadFilter($event)"
+  ></app-header-banner>
   <app-layout
     [isConfiguration]="false"
     [dashboardCode]="selectedDashboard?.code"
+    [filterCondition]="filterCondition"
   ></app-layout>
 </div>
 
-<filter-modal
+<!-- <filter-modal
   [listPermissionGroup]="listPermissionGroup"
   [selectedPermissionGroup]="selectedPermissionGroup"
   (onSubmit)="handleSubmitFilter($event)"
-></filter-modal>
+  (onLoadFilter)="handleLoadFilter($event)"
+></filter-modal> -->

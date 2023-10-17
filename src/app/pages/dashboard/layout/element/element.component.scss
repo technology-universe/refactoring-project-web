@@ -6,7 +6,8 @@
   grid-gap: 5rem;
   padding: 0.5rem 2.2rem;
   // background: #f5f7fa;
-  background: var(--background);
+  // background: var(--background);
+  background: unset;
   .card {
     --background: #fff;
     --text: #4f4f4f;
@@ -14,6 +15,8 @@
     position: relative;
     height: 12rem;
     // box-shadow: 0 0 2rem -1rem rgba(0, 0, 0, 0.05);
+    transition: 0.4s;
+
     .multi-button {
       z-index: 0;
       position: absolute;
@@ -24,6 +27,7 @@
       height: 0rem;
       transform: translate(-50%, -50%);
       transition: 0.25s cubic-bezier(0.25, 0, 0, 1);
+
       button {
         display: grid;
         place-items: center;
@@ -115,6 +119,7 @@
         }
       }
     }
+
     .container {
       position: absolute;
       width: 100%;
@@ -124,11 +129,17 @@
       color: var(--text);
       padding: 0rem;
     }
-    &:hover .multi-button,
-    .multi-button:focus-within {
-      //Hover or a button inside is focused
-      width: 10rem;
-      height: 10rem;
+
+    &:hover {
+      box-shadow: -8px -8px 12px rgba(255, 255, 255, 0.5),
+        8px 8px 12px rgba(70, 70, 70, 0.24);
+
+      .multi-button,
+      .multi-button:focus-within {
+        //Hover or a button inside is focused
+        width: 10rem;
+        height: 10rem;
+      }
     }
   }
 }

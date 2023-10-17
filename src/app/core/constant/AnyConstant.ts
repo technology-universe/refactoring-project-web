@@ -23,6 +23,8 @@ export const CacheConst = {
     SIDEBAR_COLLAPSED: "sidebar:collapsed",
     DICTIONARY_FIELDS: "dictionary:fields",
     IS_FIRST: "isFirst",
+    IS_AGREE: "isAgree",
+    IS_AGREE_NEW: "isAgreeNew",
 }
 
 export const LocalStorageKey = {

@@ -160,5 +160,38 @@ export class SelectboxSingleChoiceSearchComponent implements OnInit {
     this.title = this.firstTitle;
   }
 
+  renderHTML(data: any) {
+    const value = data?.name;
+    const isHTML = value?.startsWith('&html&');
+    if (!isHTML) return;
+
+    const listHTMLConfig = value?.replace('&html&', '')?.split('&');
+
+    const tagName = listHTMLConfig
+      ?.find((HTMLConfig) => HTMLConfig?.startsWith('tag-'))
+      ?.replace('tag-', '');
+    if (!tagName) return;
+
+    const className =
+      listHTMLConfig
+        ?.find((HTMLConfig) => HTMLConfig?.startsWith('class-'))
+        ?.replace('class-', '') ?? '';
+    const style =
+      listHTMLConfig
+        ?.find((HTMLConfig) => HTMLConfig?.startsWith('style-'))
+        ?.replace('style-', '') ?? '';
+    const content =
+      listHTMLConfig
+        ?.find((HTMLConfig) => HTMLConfig?.startsWith('content-'))
+        ?.replace('content-', '') ?? '';
+
+    return {
+      tagName: tagName,
+      className: className,
+      style: style,
+      content: content,
+    };
+  }
+
   //#endregion
 }

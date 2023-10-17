@@ -41,6 +41,7 @@ export class LayoutComponent implements OnInit {
   get dashboardCode(): string {
     return this._dashboardCode ?? '';
   }
+  @Input() filterCondition: any;
 
   @Output() onEdit = new EventEmitter<object>();
 

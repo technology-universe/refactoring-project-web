@@ -14,6 +14,7 @@ import { FooterComponent } from '@app/shared/footer/footer.component';
 import { ToastModule } from 'primeng/toast';
 import { ButtonModule } from 'primeng/button';
 import { RippleModule } from 'primeng/ripple';
+import { DialogModule } from 'primeng/dialog';
 
 @NgModule({
   declarations: [PagesComponent, SidebarComponent, FooterComponent],
@@ -29,6 +30,7 @@ import { RippleModule } from 'primeng/ripple';
     ToastModule,
     ButtonModule,
     RippleModule,
+    DialogModule,
   ],
 })
 export class PagesModule {}

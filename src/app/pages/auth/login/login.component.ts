@@ -14,6 +14,7 @@ import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { SystemRoutingEnum } from '@shared/enums/routing.enum';
 import { MainService } from '@app/core/services/main/main.service';
 import { environment } from '@env/environment';
+import { TermsUserLogsService } from '@app/core/services/terms-privacy-policy/terms-user-logs.service';
 
 @Component({
   selector: 'app-login',
@@ -40,7 +41,8 @@ export class LoginComponent implements OnInit {
     public routerService: Router,
     public translate: TranslateService,
     public activatedRoute: ActivatedRoute,
-    private modalService: NgbModal
+    private modalService: NgbModal,
+    private _termsUserLog: TermsUserLogsService
   ) {
     this.activatedRoute.queryParams.subscribe((params) => {
       this.redirectUrl = params.redirectUrl;
@@ -125,7 +127,7 @@ export class LoginComponent implements OnInit {
     }
     this.isShowLoading = true;
     this.authService.login(this.loginData).subscribe(
-      (rs) => {
+      async (rs) => {
         this.isShowLoading = false;
         let result = rs as ApiReturnModel;
         // redirect to user if deviceid
@@ -174,8 +176,10 @@ export class LoginComponent implements OnInit {
             data.user &&
             data.user.role &&
             data.user.role.code === 'ENTERPRISE'
-          )
+          ) {
             this.redirectUrl = SystemRoutingEnum.ENT_ROLE_HOME;
+            await this._checkExistTerms(userId);
+          }
           this.getListMenu();
         }
         // redirect to OTP if !deviceid
@@ -202,7 +206,11 @@ export class LoginComponent implements OnInit {
         let result = rs as ApiReturnModel;
         if (result.code == 0) {
           this.routerService.navigateByUrl(this.redirectUrl).then(() => {
-            if (this.redirectUrl.startsWith(SystemRoutingEnum.HOME)) return;
+            if (
+              this.redirectUrl.startsWith(SystemRoutingEnum.HOME) ||
+              this.redirectUrl.startsWith(SystemRoutingEnum.ENT_ROLE_HOME)
+            )
+              return;
             window.location.reload();
           });
         } else {
@@ -235,5 +243,22 @@ export class LoginComponent implements OnInit {
 
   closeAllModals() {
     this.modalService.dismissAll();
+  }
+
+  private async _checkExistTerms(userId) {
+    const rs = await this._termsUserLog.checkExist(userId).toPromise();
+    const result = rs as ApiReturnModel;
+    const isExist = result.data;
+    CacheAll.setCookie(CacheConst.IS_AGREE, isExist, 0);
+    if (isExist) await this._checkExistNewTerms(userId);
+    return result;
+  }
+
+  private async _checkExistNewTerms(userId) {
+    const rs = await this._termsUserLog.checkExistNew(userId).toPromise();
+    const result = rs as ApiReturnModel;
+    const isExist = result.data;
+    CacheAll.setCookie(CacheConst.IS_AGREE_NEW, isExist, 0);
+    return result;
   }
 }

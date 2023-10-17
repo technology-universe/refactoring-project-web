@@ -8,10 +8,6 @@ import {
   ViewChild,
 } from '@angular/core';
 import { PerfectScrollbarConfigInterface } from 'ngx-perfect-scrollbar';
-import {
-  LayerFieldsModel,
-  ObjClassEvent,
-} from '@shared/models/layerlist.model';
 import { SearchboxComponent } from '@reused/searchbox/searchbox.component';
 import { ObjectFieldModel } from '@app/shared/models/main.model';
 
@@ -23,37 +19,49 @@ import { ObjectFieldModel } from '@app/shared/models/main.model';
 export class ObjFieldConfigComponent implements OnInit {
   //#region Input, Output
 
+  @ViewChild(SearchboxComponent) _searchbox: SearchboxComponent;
   @ViewChild('objField', { static: false }) set _tableHTML(
     value: ElementRef<HTMLElement>
   ) {
-    const element = value?.nativeElement?.querySelector('.active-row');
+    const element = value?.nativeElement?.querySelector(
+      '.active-row.obj-field'
+    );
     element?.scrollIntoView();
   }
-  @ViewChild(SearchboxComponent) _searchbox: SearchboxComponent;
 
   @Input() set listObjField(value: ObjectFieldModel[]) {
     this.refreshSearchBox();
 
     const index = value?.findIndex(
-      (objField) => objField.id === this.selectedObjField?.id
+      (objField) => objField.id === this.selectedObjFieldId
     );
-    this.selectedObjField = value[index];
 
     this.page = index > -1 ? Math.floor(index / this.pageSize + 1) : 0;
 
     this._listObjField = value;
+
+    const selectedObjField = this._listObjField?.[index];
+    if (selectedObjField) this.onSelectRow.emit(selectedObjField);
   }
   get listObjField(): ObjectFieldModel[] {
-    return this._listObjField;
-  }
-  @Input() set selectedObjField(value: ObjectFieldModel) {
-    this._selectedObjField = value;
-  }
-  get selectedObjField(): ObjectFieldModel {
-    return this._selectedObjField;
+    return this._listObjField?.filter((element) => {
+      const searchKeyLowerCase = this.searchKey?.toLowerCase();
+
+      const code = element?.code?.toLowerCase();
+      const name = element?.name?.toLowerCase();
+
+      const result =
+        code.includes(searchKeyLowerCase) ||
+        name.includes(searchKeyLowerCase) ||
+        searchKeyLowerCase.includes(code) ||
+        searchKeyLowerCase.includes(name);
+      return result;
+    });
   }
 
-  @Output() onSelectRow = new EventEmitter<ObjClassEvent>();
+  @Input() selectedObjFieldId: string;
+
+  @Output() onSelectRow = new EventEmitter<ObjectFieldModel>();
 
   //#endregion
 
@@ -64,12 +72,10 @@ export class ObjFieldConfigComponent implements OnInit {
   //#region Variable
 
   private _listObjField: ObjectFieldModel[] = [];
-  private _selectedObjField: ObjectFieldModel;
 
   scrollbarConfig: PerfectScrollbarConfigInterface = { suppressScrollX: false };
 
   searchKey: string = '';
-  //pagination
   pageSize: number = 10;
   page: number = 1;
 
@@ -85,8 +91,6 @@ export class ObjFieldConfigComponent implements OnInit {
 
   ngOnInit(): void {}
 
-  ngAfterViewInit(): void {}
-
   //#endregion
 
   //#region Data
@@ -95,8 +99,11 @@ export class ObjFieldConfigComponent implements OnInit {
 
   //#region Event
 
-  handleSelectRow(objField) {
-    this.selectedObjField = objField;
+  handleSelectRow($event) {
+    const objField = $event as ObjectFieldModel;
+    if (!objField) return;
+
+    this.selectedObjFieldId = objField.id;
     this.onSelectRow.emit(objField);
   }
 
@@ -109,8 +116,14 @@ export class ObjFieldConfigComponent implements OnInit {
 
   //#region Method
 
+  getAggregateType(objField: ObjectFieldModel) {
+    return ['double', 'float', 'long', 'int'].includes(objField?.dataType)
+      ? 'Tính tổng'
+      : 'Đếm số lượng';
+  }
+
   checkActiveObjField(objField: ObjectFieldModel) {
-    return this.selectedObjField?.code === objField?.code;
+    return this.selectedObjFieldId === objField?.id;
   }
 
   refreshSearchBox() {

@@ -1,4 +1,5 @@
 import {
+  ChangeDetectorRef,
   Component,
   EventEmitter,
   Input,
@@ -6,9 +7,6 @@ import {
   Output,
   ViewChild,
 } from '@angular/core';
-import { AuthService } from '@app/core/services/auth/auth.service';
-import { PlanService } from '@app/pages/inspection/shared/services/plan.service';
-import { ApiReturnModel } from '@app/shared/models/global.model';
 import {
   ModalDismissReasons,
   NgbModal,
@@ -19,26 +17,16 @@ import { ToastrService } from 'ngx-toastr';
 import { PerfectScrollbarConfigInterface } from 'ngx-perfect-scrollbar';
 import { ObjClassEvent } from '@app/shared/models/layerlist.model';
 import { AutoFormProcess } from '@app/core/lib/auto-form-process';
-import { FilesUploadModelV2 } from '@app/reused/shared/models/reused.model';
 import { ViewAttachFileModalComponent } from '@app/reused/view-attach-file-modal/view-attach-file-modal.component';
-import { ExtendedDataService } from '@app/pages/maps/extended/shared/services/extended-data.service';
-import { FormGroup, FormControl, Validators } from '@angular/forms';
-import { ComponentModelType } from '@app/shared/enums/component-type.enum';
-import { PermissionService } from '@app/pages/system-management/shared/services/permission.service';
-import {
-  GroupPermissionModel,
-  ObjClassModel,
-} from '@app/shared/models/user-permission.model';
+import { ObjClassModel } from '@app/shared/models/user-permission.model';
 import { ComponentModel } from '@app/shared/models/component.model';
-import { PubSubService } from '@app/core/services/pub-sub/pub-sub.service';
-import { ReportFormService } from '@app/pages/report-form/shared/services/report-form.service';
-import { ActivatedRoute } from '@angular/router';
 import { _PermissionModel } from '@app/pages/system-management/shared/models/permission.model';
-import { LayerListService } from '@app/core/services/layerlist/layerlist.service';
 import { ObjFieldConfigComponent } from './obj-field-config/obj-field-config.component';
 import { ObjectFieldModel } from '@app/shared/models/main.model';
-import { DashboardService } from '@app/core/services/dashboard/dashboard.service';
 import { PopupConfig } from '@app/reused/shared/config/popup.config';
+import { LayerListService } from '@app/core/services/layerlist/layerlist.service';
+import { ApiReturnModel } from '@app/shared/models/global.model';
+import { AuthService } from '@app/core/services/auth/auth.service';
 
 @Component({
   selector: 'configuration-modal',
@@ -59,13 +47,13 @@ export class ConfigurationModalComponent implements OnInit {
 
   @Input() selectedObjClass: ObjClassModel;
   @Input() selectedObjField: ObjectFieldModel;
+  @Input() selectedObjFields: ObjectFieldModel[];
   @Input() listObjClass: ObjClassModel[] = [];
   @Input() listObjFieldComponent: ObjectFieldModel[] = [];
   @Input() listObjField: ObjectFieldModel[] = [];
 
   @Output() onCreateSubmit = new EventEmitter<any>();
   @Output() onUpdateSubmit = new EventEmitter<any>();
-  @Output() onSelectObjClass = new EventEmitter<any>();
 
   //#endregion
 
@@ -86,6 +74,7 @@ export class ConfigurationModalComponent implements OnInit {
   fallbackIcon = 'fa fa-user';
 
   icon: any;
+  componentType: string = '';
 
   _returnData: object = {};
 
@@ -101,6 +90,10 @@ export class ConfigurationModalComponent implements OnInit {
   subTitle: string;
   inputValue: string = '';
 
+  selectedObjClassId: string;
+  selectedObjFieldId: string;
+  listSelectedObjFieldCode: string[];
+
   //#endregion
 
   //#region Constructor
@@ -108,7 +101,10 @@ export class ConfigurationModalComponent implements OnInit {
   constructor(
     private _toastrService: ToastrService,
     private _translateService: TranslateService,
-    private _modalService: NgbModal
+    private _authService: AuthService,
+    private _modalService: NgbModal,
+    private _cdRef: ChangeDetectorRef,
+    private _layerListService: LayerListService
   ) {
     if (!this.actionType) this.actionType = 'create';
   }
@@ -133,6 +129,7 @@ export class ConfigurationModalComponent implements OnInit {
 
   handleFormChange($event) {
     this._returnData = $event;
+    this.componentType = this._returnData?.['Type']?.value;
   }
 
   handleIconPickerSelect(newIcon) {
@@ -142,16 +139,54 @@ export class ConfigurationModalComponent implements OnInit {
   handleSelectedObjClass(data: ObjClassEvent) {
     this.selectedObjClass = data.objClass as ObjClassModel;
     this.publishEventToObjFieldConfig(this.selectedObjClass);
-    this.onSelectObjClass.emit(this.selectedObjClass);
+    this._cdRef.detectChanges();
+
+    if (!this.selectedObjClass?.code) {
+      this.listObjField = [];
+      return;
+    }
+
+    this._getListObjectField(
+      this.selectedObjClass.code,
+      this.selectedObjClass?.subCode ?? '',
+      ''
+    );
   }
 
   handleSelectedObjField($event) {
     this.selectedObjField = $event as ObjectFieldModel;
   }
 
+  handleSelectedObjFields($event) {
+    this.selectedObjFields = $event as ObjectFieldModel[];
+  }
+
   //#endregion
 
   //#region Data
+
+  private _getListObjectField(
+    layerCode: string,
+    layerSubCode: string,
+    searchKey: string
+  ) {
+    this._layerListService
+      .getLayerFieldsWithSearch(layerCode, layerSubCode, searchKey)
+      .subscribe(
+        (rs) => {
+          const result = rs as ApiReturnModel;
+          if (result.code == 0) {
+            this.listObjField = result.data as ObjectFieldModel[];
+          } else {
+            if (!this._authService.checkInvalidResponse(result))
+              this._toastrService.error(result.message);
+          }
+        },
+        (error) => {
+          this._toastrService.error(error.message);
+        }
+      );
+  }
 
   //#endregion
 
@@ -160,7 +195,8 @@ export class ConfigurationModalComponent implements OnInit {
   submitData() {
     if (
       (this.listObjClass?.length > 0 && !this.selectedObjClass) ||
-      (this.listObjField?.length > 0 && !this.selectedObjField)
+      (this.listObjField?.length > 0 &&
+        !(this.selectedObjField || this.selectedObjFields?.length))
     ) {
       this._toastrService.error('Vui lòng chọn nguồn dữ liệu !');
       return;
@@ -220,6 +256,7 @@ export class ConfigurationModalComponent implements OnInit {
 
   close() {
     this.modalReference.close();
+    this.resetForm();
   }
 
   getFormData() {
@@ -235,7 +272,14 @@ export class ConfigurationModalComponent implements OnInit {
     };
     data['dataSource'] = JSON.stringify({
       objClassId: this.selectedObjClass?.id,
+      objClassCode: this.selectedObjClass?.code,
+      objClassSubCode: this.selectedObjClass?.subCode,
       objFieldId: this.selectedObjField?.id,
+      objFieldCode: this.selectedObjField?.code,
+      listObjFieldCode: this.selectedObjFields?.map(
+        (objField) => objField.code
+      ),
+      apiURL: this.selectedObjField?.apiURL,
     });
     data['icon'] = this.icon;
     if (this.dataId) data['id'] = this.dataId;
@@ -244,23 +288,25 @@ export class ConfigurationModalComponent implements OnInit {
 
   resetForm() {
     this.icon = null;
+    this.componentType = null;
     this.selectedObjField = null;
+    this.selectedObjFieldId = null;
     this.selectedObjClass = null;
+    this.selectedObjClassId = null;
     this.listObjField = [];
     // this.listObjClass = [];
+    this.listSelectedObjFieldCode = [];
   }
 
   filterNotInputFields() {
     const isCreatePage = !this.dataId;
     this.icon = this.showingData?.icon;
+    this.componentType = this.showingData?.type?.code;
     if (this.showingData?.dataSource) {
       const dataSourceJSON = JSON.parse(this.showingData?.dataSource);
-      this.selectedObjClass = this.listObjClass.find(
-        (objClass) => objClass.id === dataSourceJSON?.objClassId
-      );
-      this.selectedObjField = {
-        id: dataSourceJSON?.objFieldId,
-      } as ObjectFieldModel;
+      this.selectedObjClassId = dataSourceJSON.objClassId;
+      this.selectedObjFieldId = dataSourceJSON.objFieldId;
+      this.listSelectedObjFieldCode = dataSourceJSON.listObjFieldCode;
     }
 
     this._returnData = AutoFormProcess.FormatToShowing(

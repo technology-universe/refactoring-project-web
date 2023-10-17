@@ -26,6 +26,9 @@ const routes: Routes = [
   { path: 'layer-config', canLoad:[AuthGuard], loadChildren: () => import('./group-layer-config/group-layer-config.module').then(m => m.GroupLayerConfigModule) },
   { path: 'obj-field-management', canLoad:[AuthGuard], loadChildren: () => import('./obj-field-management/obj-field-management.module').then(m => m.ObjFieldManagementModule) },
   { path: 'dynamic-config', canLoad:[AuthGuard], loadChildren: () => import('./dynamic-config/dynamic-config.module').then(m => m.DynamicConfigModule) },
+  { path: 'privacy-policy', canLoad:[AuthGuard], loadChildren: () => import('./privacy-policy-management/privacy-policy-management.module').then(m => m.PrivacyPolicyManagementModule) },
+  { path: 'terms-of-use', canLoad:[AuthGuard], loadChildren: () => import('./terms-of-use-management/terms-of-use-management.module').then(m => m.TermsOfUseManagementModule) },
+  { path: 'user-agreement', canLoad:[AuthGuard], loadChildren: () => import('./user-agreement-management/user-agreement-management.module').then(m => m.UserAgreementManagementModule) },
 ];
 
 @NgModule({
