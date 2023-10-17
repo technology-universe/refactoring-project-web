@@ -1,15 +1,14 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, Input, OnInit } from '@angular/core';
 
 @Component({
   selector: 'app-terms-of-use',
   templateUrl: './terms-of-use.component.html',
-  styleUrls: ['./terms-of-use.component.scss']
+  styleUrls: ['./terms-of-use.component.scss'],
 })
 export class TermsOfUseComponent implements OnInit {
+  @Input() content: string;
 
-  constructor() { }
+  constructor() {}
 
-  ngOnInit(): void {
-  }
-
+  ngOnInit(): void {}
 }

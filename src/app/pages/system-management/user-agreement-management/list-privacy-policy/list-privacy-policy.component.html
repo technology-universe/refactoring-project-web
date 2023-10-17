@@ -1,0 +1,131 @@
+<div class="card">
+  <div class="card-body">
+    <div class="row">
+      <div class="col-12 pt-0 pb-0">
+        <div class="w-100 row align-items-center">
+          <form class="app-search col-4">
+            <searchbox
+              [id]="'searchForEnterpriseManagementId'"
+              [value]="searchKey"
+              (onSearch)="handleSearch($event)"
+            ></searchbox>
+          </form>
+
+          <div class="col-4">
+            <div
+              class="col-md-12 col-12 d-flex justify-content-evenly align-items-center p-0"
+            >
+              <label for="from-date" class="labeld2d font-8">{{
+                'statistic-range_by_time-d2d_from' | translate
+              }}</label>
+              <div class="input-group col-md-8 col-8">
+                <input
+                  class="form-control custom-date-select padInput"
+                  [(ngModel)]="fromDate"
+                  (ngModelChange)="handleDateSelect($event)"
+                  placeholder="dd/mm/yyyy"
+                  type="date"
+                  ngbDatepicker
+                />
+              </div>
+            </div>
+          </div>
+
+          <div class="col-4">
+            <div
+              class="col-md-12 col-12 d-flex justify-content-evenly align-items-center p-0"
+            >
+              <label class="labeld2d font-8" for="to-date">{{
+                'statistic-range_by_time-d2d_to' | translate
+              }}</label>
+              <div class="input-group col-md-8 col-8">
+                <input
+                  class="form-control custom-date-select padInput"
+                  [(ngModel)]="toDate"
+                  (ngModelChange)="handleDateSelect($event)"
+                  placeholder="dd/mm/yyyy"
+                  type="date"
+                  ngbDatepicker
+                />
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="row">
+      <div class="col-12 text-right">
+        <span class="badge---badge-success"
+          ><strong class="font-8"
+            >{{ 'global_amount' | translate }} : {{ data?.length }}</strong
+          ></span
+        >
+      </div>
+      <div class="col-12 pt-0 pb-0">
+        <div class="table-responsive">
+          <perfect-scrollbar
+            [config]="scrollbarConfig"
+            style="height: calc(100vh - 18em)"
+            *ngIf="data?.length > 0"
+            ><table class="table table-hover fixed-width">
+              <thead class="table-light header-table-fix">
+                <tr class="text-center">
+                  <th scope="col" class="index-col">
+                    {{ 'global_order_num-min' | translate }}
+                  </th>
+                  <th *ngFor="let objField of listObjField">
+                    {{ objField?.name }}
+                  </th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr
+                  *ngFor="let item of data; let i = index"
+                  class="text-center"
+                >
+                  <td>{{ calcOrderNum(i) }}</td>
+                  <td
+                    *ngFor="let objField of listObjField"
+                    class="pl-3 text-center"
+                  >
+                    <p *ngIf="renderDisplayValue(objField, item)" class="mb-1">
+                      {{ renderDisplayValue(objField, item) }}
+                    </p>
+                    <p
+                      *ngIf="!renderDisplayValue(objField, item)"
+                      class="not-found-content mb-1"
+                    >
+                      <em>{{ 'global_no-infor' | translate }}</em>
+                    </p>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </perfect-scrollbar>
+          <div class="mt-2" *ngIf="data?.length == 0">
+            <em class="not-found-content">{{
+              'global_not-found' | translate
+            }}</em>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="card-footer">
+    <div *ngIf="data?.length > 0">
+      <ngb-pagination
+        [(page)]="pageIndex"
+        (pageChange)="handleChangePage($event)"
+        [pageSize]="pageSize"
+        [collectionSize]="data?.length"
+        [boundaryLinks]="true"
+        [maxSize]="5"
+        [rotate]="true"
+        [ellipses]="false"
+        aria-label="Default pagination"
+        class="pagination-rounded d-flex justify-content-end"
+      >
+      </ngb-pagination>
+    </div>
+  </div>
+</div>

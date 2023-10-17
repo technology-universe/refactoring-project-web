@@ -85,3 +85,68 @@
     </div>
   </ng-template>
 </p-toast>
+
+<p-toast
+  *ngIf="isEnt"
+  position="bottom-center"
+  key="terms"
+  (onClose)="handleSkip($event)"
+  [baseZIndex]="5000"
+  [preventOpenDuplicates]="true"
+>
+  <ng-template let-message pTemplate="message">
+    <div id="message-modal">
+      <div class="text-center">
+        <i class="pi pi-exclamation-triangle" style="font-size: 3rem"></i>
+        <h4>{{ message.summary }}</h4>
+        <p>
+          {{ message.detail }}
+          <strong class="link" (click)="handleModal(0)"
+            >Điều khoản sử dụng</strong
+          >
+          và
+          <strong class="link" (click)="handleModal(1)"
+            >Chính sách bảo mật</strong
+          >.
+        </p>
+      </div>
+      <div class="text-center">
+        <button
+          type="button"
+          pButton
+          (click)="handleAgree($event)"
+          label="Đồng ý"
+          class="p-button-success"
+        ></button>
+        <button
+          type="button"
+          pButton
+          (click)="handleSkip($event)"
+          label="Bỏ qua"
+          class="p-button-secondary"
+        ></button>
+      </div>
+    </div>
+  </ng-template>
+</p-toast>
+
+<p-dialog
+  *ngIf="isEnt"
+  [header]="modalHeader"
+  [(visible)]="displayModal"
+  [breakpoints]="{ '960px': '75vw' }"
+  [style]="{ width: '50vw' }"
+  [baseZIndex]="10000"
+  [draggable]="false"
+  [resizable]="false"
+  [maximizable]="true"
+>
+  <div *ngIf="modalType === 0" class="ckanext-pages-content">
+    <div [innerHTML]="terms?.content ? terms.content : ''"></div>
+  </div>
+  <div *ngIf="modalType === 1" class="ckanext-pages-content">
+    <div
+      [innerHTML]="privacyPolicy?.content ? privacyPolicy.content : ''"
+    ></div>
+  </div>
+</p-dialog>

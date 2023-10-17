@@ -263,6 +263,12 @@
   [resizable]="false"
   [maximizable]="true"
 >
-  <app-terms-of-use *ngIf="this.modalType === 0"></app-terms-of-use>
-  <app-privacy-policy *ngIf="this.modalType === 1"></app-privacy-policy>
+  <app-terms-of-use
+    *ngIf="modalType === 0"
+    [content]="terms?.content ? terms.content : ''"
+  ></app-terms-of-use>
+  <app-privacy-policy
+    *ngIf="modalType === 1"
+    [content]="privacyPolicy?.content ? privacyPolicy.content : ''"
+  ></app-privacy-policy>
 </p-dialog>

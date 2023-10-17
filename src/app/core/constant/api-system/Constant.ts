@@ -199,4 +199,23 @@ export const Constant = {
     DASHBOARD_COMPONENT_SIZE_GET_LIST: 'componentsize?code={code}&dashboardCode={dashboardCode}',
     DASHBOARD_COMPONENT_SIZE_GET_LIST_PAGING: 'componentsize/listPaging?pageIndex={pageIndex}&pageSize={pageSize}&sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}',
     DASHBOARD_COMPONENT_SIZE_CRUD: 'componentsize/{id}',
+
+    // Terms
+    TERMS_GET_LIST: 'terms?sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}',
+    TERMS_GET_LIST_PAGING: 'terms/listPaging?pageIndex={pageIndex}&pageSize={pageSize}&sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}',
+    TERMS_CRUD: 'terms/{id}',
+    TERMS_GET_NEW: 'terms/new',
+
+    // Privacy Policy
+    PRIVACY_POLICY_GET_LIST: 'PrivacyPolicy?sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}',
+    PRIVACY_POLICY_GET_LIST_PAGING: 'PrivacyPolicy/listPaging?pageIndex={pageIndex}&pageSize={pageSize}&sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}',
+    PRIVACY_POLICY_CRUD: 'PrivacyPolicy/{id}',
+    PRIVACY_POLICY_GET_NEW: 'PrivacyPolicy/new',
+
+    // Terms user logs
+    TERMS_USER_LOGS_GET_LIST: 'TermsUserLogs?sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}&fromDate={fromDate}&toDate={toDate}&userId={userId}',
+    TERMS_USER_LOGS_GET_LIST_PAGING: 'TermsUserLogs/listPaging?pageIndex={pageIndex}&pageSize={pageSize}&sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}&fromDate={fromDate}&toDate={toDate}&userId={userId}',
+    TERMS_USER_LOGS_CRUD: 'TermsUserLogs/{id}',
+    TERMS_USER_LOGS_EXIST: 'TermsUserLogs/exist/{id}',
+    TERMS_USER_LOGS_EXIST_NEW: 'TermsUserLogs/new/{id}',
 }

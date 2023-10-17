@@ -1,20 +1,22 @@
 import { Component, OnInit } from '@angular/core';
-import {Router} from '@angular/router';
-import {FormControl, FormGroup, Validators} from '@angular/forms';
-import {ApiReturnModel} from '@shared/models/global.model';
-import {AuthService} from '@core/services/auth/auth.service';
-import {ToastrService} from 'ngx-toastr';
-import {TranslateService} from '@ngx-translate/core';
+import { Router } from '@angular/router';
+import { FormControl, FormGroup, Validators } from '@angular/forms';
+import { ApiReturnModel } from '@shared/models/global.model';
+import { AuthService } from '@core/services/auth/auth.service';
+import { ToastrService } from 'ngx-toastr';
+import { TranslateService } from '@ngx-translate/core';
 import { Validator } from '@core/lib/validator';
 import { Basic } from '@core/lib/basic';
 import { CacheAll } from '@core/lib/cache';
 import { CacheConst } from '@app/core/constant/AnyConstant';
 import { SystemRoutingEnum } from '@shared/enums/routing.enum';
+import { PrivacyPolicyService } from '@app/core/services/terms-privacy-policy/privacy-policy.service';
+import { TermsService } from '@app/core/services/terms-privacy-policy/terms.service';
 
 @Component({
   selector: 'app-register',
   templateUrl: './register.component.html',
-  styleUrls: ['./register.component.scss']
+  styleUrls: ['./register.component.scss'],
 })
 export class RegisterComponent implements OnInit {
   //form register
@@ -29,49 +31,78 @@ export class RegisterComponent implements OnInit {
   modalType: number;
   modalHeader: string;
 
-  constructor(public authService: AuthService, public toast: ToastrService, public routerService: Router, public translate: TranslateService) { }
+  terms: any;
+  privacyPolicy: any;
+
+  constructor(
+    public authService: AuthService,
+    public _toastrService: ToastrService,
+    public routerService: Router,
+    public translate: TranslateService,
+    private _termsService: TermsService,
+    private _privacyPolicyService: PrivacyPolicyService
+  ) {}
 
   ngOnInit() {
     // window.localStorage.clear();
     this.checkLoginUser();
+    this._getTermsNew();
+    this._getPrivacyPolicyNew();
     this.registerFormGroup = new FormGroup({
       username: new FormControl('', [Validators.required, Validator.Username]),
       password: new FormControl('', [Validators.required, Validator.Password]),
-      firstName: new FormControl('', [Validators.required, Validators.maxLength(50), Validator.TextValidator]),
-      lastName: new FormControl('', [Validators.required, Validators.maxLength(50), Validator.TextValidator]),
-      email: new FormControl('', [Validators.required, Validator.EmailValidator]),
+      firstName: new FormControl('', [
+        Validators.required,
+        Validators.maxLength(50),
+        Validator.TextValidator,
+      ]),
+      lastName: new FormControl('', [
+        Validators.required,
+        Validators.maxLength(50),
+        Validator.TextValidator,
+      ]),
+      email: new FormControl('', [
+        Validators.required,
+        Validator.EmailValidator,
+      ]),
       phone: new FormControl('', [Validator.PhoneValidator]),
-      address: new FormControl('', [Validators.maxLength(500), Validator.TextValidator]),
-      isAgree: new FormControl(false, [Validators.required, Validators.requiredTrue]),
+      address: new FormControl('', [
+        Validators.maxLength(500),
+        Validator.TextValidator,
+      ]),
+      isAgree: new FormControl(false, [
+        Validators.required,
+        Validators.requiredTrue,
+      ]),
     });
   }
 
-  get username(){
+  get username() {
     return this.registerFormGroup.get('username');
   }
-  get password(){
+  get password() {
     return this.registerFormGroup.get('password');
   }
-  get firstName(){
+  get firstName() {
     return this.registerFormGroup.get('firstName');
   }
-  get lastName(){
+  get lastName() {
     return this.registerFormGroup.get('lastName');
   }
-  get email(){
+  get email() {
     return this.registerFormGroup.get('email');
   }
-  get phone(){
+  get phone() {
     return this.registerFormGroup.get('phone');
   }
-  get address(){
+  get address() {
     return this.registerFormGroup.get('address');
   }
-  get isAgree(){
+  get isAgree() {
     return this.registerFormGroup.get('isAgree');
   }
- //register new acc
-  onSubmit(){
+  //register new acc
+  onSubmit() {
     const form = this.registerFormGroup.value;
     let registerData = {
       username: form.username.toLowerCase(),
@@ -79,42 +110,57 @@ export class RegisterComponent implements OnInit {
       firstName: Basic.trimAndRemoveDoubleSpace(form.firstName),
       lastName: Basic.trimAndRemoveDoubleSpace(form.lastName),
       email: form.email.toLowerCase(),
-      address: form.address ? Basic.trimAndRemoveDoubleSpace(form.address) : null,
-      phone: form.phone ? form.phone : null,             
+      address: form.address
+        ? Basic.trimAndRemoveDoubleSpace(form.address)
+        : null,
+      phone: form.phone ? form.phone : null,
       role: {
-        code: "ENTERPRISE"
+        code: 'ENTERPRISE',
       },
       status: {
-        code: "1"
-      }
-    }
+        code: '1',
+      },
+      Terms: {
+        Id: this.terms?.id ?? '',
+      },
+      PrivacyPolicy: {
+        Id: this.privacyPolicy?.id ?? '',
+      },
+    };
     this.submitRegister(registerData);
   }
 
-  submitRegister(registerData){
-    this.authService.registerUser(registerData).subscribe(rs => {
-      let result = rs as ApiReturnModel;
-      if (result.code == 0) {
-        this.toast.success(this.translate.instant('auth_register-success'));
-        this.routerService.navigate([SystemRoutingEnum.AUTH], {queryParams: {}});
-      } else {
-        this.toast.error(result.message);
+  submitRegister(registerData) {
+    this.authService.registerUser(registerData).subscribe(
+      (rs) => {
+        let result = rs as ApiReturnModel;
+        if (result.code == 0) {
+          this._toastrService.success(
+            this.translate.instant('auth_register-success')
+          );
+          this.routerService.navigate([SystemRoutingEnum.AUTH], {
+            queryParams: {},
+          });
+        } else {
+          this._toastrService.error(result.message);
+        }
+      },
+      (error) => {
+        this._toastrService.error(error.message);
       }
-    }, error => {
-        this.toast.error(error.message);
-    })
+    );
   }
 
-  togglePassword(){
+  togglePassword() {
     this.isShowPassword = !this.isShowPassword;
   }
 
-  checkLoginUser(){
+  checkLoginUser() {
     this.token = CacheAll.getCookie(CacheConst.USER_TOKEN);
     if (this.token) {
       let role = this.authService.getCurrentRole();
-      let redirectTo = SystemRoutingEnum.HOME; 
-      if (role == "ENTERPRISE") redirectTo = SystemRoutingEnum.ENT_ROLE_HOME;
+      let redirectTo = SystemRoutingEnum.HOME;
+      if (role == 'ENTERPRISE') redirectTo = SystemRoutingEnum.ENT_ROLE_HOME;
       this.routerService.navigate([redirectTo], {}).then(() => {
         window.location.reload();
       });
@@ -133,5 +179,45 @@ export class RegisterComponent implements OnInit {
       this.modalHeader = 'Chính sách bảo mật';
       return;
     }
+  }
+
+  private _getTermsNew() {
+    this._termsService.getNew().subscribe(
+      (rs) => {
+        const result = rs as ApiReturnModel;
+        if (result.code == 0) {
+          this.terms = result.data;
+          if (this.terms?.content) {
+            this.terms.content = decodeURIComponent(this.terms.content);
+          }
+        } else {
+          this._toastrService.error(result.message);
+        }
+      },
+      (error) => {
+        this._toastrService.error(error.message);
+      }
+    );
+  }
+
+  private _getPrivacyPolicyNew() {
+    this._privacyPolicyService.getNew().subscribe(
+      (rs) => {
+        const result = rs as ApiReturnModel;
+        if (result.code == 0) {
+          this.privacyPolicy = result.data;
+          if (this.privacyPolicy?.content) {
+            this.privacyPolicy.content = decodeURIComponent(
+              this.privacyPolicy.content
+            );
+          }
+        } else {
+          this._toastrService.error(result.message);
+        }
+      },
+      (error) => {
+        this._toastrService.error(error.message);
+      }
+    );
   }
 }

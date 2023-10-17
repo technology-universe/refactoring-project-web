@@ -599,6 +599,8 @@ export class SidebarComponent implements OnInit {
     CacheAll.deleteCookie(CacheConst.USER_DETAIL);
     CacheAll.deleteCookie(CacheConst.USER_SESSION);
     CacheAll.deleteCookie(CacheConst.IS_FIRST);
+    CacheAll.deleteCookie(CacheConst.IS_AGREE);
+    CacheAll.deleteCookie(CacheConst.IS_AGREE_NEW);
     this.routerService.navigate(["auth"], { queryParams: {} });
   }
 
