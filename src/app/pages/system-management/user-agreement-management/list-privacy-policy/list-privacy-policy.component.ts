@@ -8,6 +8,7 @@ import { TermsUserLogsService } from '@app/core/services/terms-privacy-policy/te
 import { DatePipe } from '@angular/common';
 import { ObjectFieldModel } from '@app/shared/models/main.model';
 import '@app/core/extensions/string-extension';
+import { Router } from '@angular/router';
 
 @Component({
   selector: 'list-privacy-policy',
@@ -62,6 +63,7 @@ export class ListPrivacyPolicyComponent implements OnInit {
   //#region Constructor
 
   constructor(
+    private _routerService: Router,
     private _authService: AuthService,
     private _toastrService: ToastrService,
     private _termsUserLog: TermsUserLogsService,
@@ -113,6 +115,18 @@ export class ListPrivacyPolicyComponent implements OnInit {
     this._getListTermsUserLog();
   }
 
+  handleGoToDetailPage($event) {
+    const id = $event?.privacyPolicy?.id as string;
+    if (!id) return;
+
+    this._routerService.navigate(
+      ['system-management', 'privacy-policy', 'detail', id],
+      {
+        queryParams: {},
+      }
+    );
+  }
+
   //#endregion
 
   //#region Data
@@ -157,9 +171,9 @@ export class ListPrivacyPolicyComponent implements OnInit {
           const result = rs as ApiReturnModel;
           if (result.code == 0) {
             const data = result.data as ListPagingModel;
-            this.data = data.content
-              ?.filter((element) => element.privacyPolicy)
-              ?.map((element) => element.privacyPolicy);
+            this.data = data.content;
+            // ?.filter((element) => element.privacyPolicy)
+            // ?.map((element) => element.privacyPolicy);
           } else {
             if (!this._authService.checkInvalidResponse(result))
               this._toastrService.error(result.message);

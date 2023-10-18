@@ -74,6 +74,9 @@
                   <th scope="col" class="index-col">
                     {{ 'global_order_num-min' | translate }}
                   </th>
+                  <th scope="col" class="index-col">
+                    {{ 'global_action' | translate }}
+                  </th>
                   <th *ngFor="let objField of listObjField">
                     {{ objField?.name }}
                   </th>
@@ -85,6 +88,15 @@
                   class="text-center"
                 >
                   <td>{{ calcOrderNum(i) }}</td>
+                  <td>
+                    <button
+                      class="btn btn-action"
+                      title="{{ 'global_detail' | translate }}"
+                      (click)="handleGoToDetailPage(item)"
+                    >
+                      <span class="mdi mdi-eye text-success"></span>
+                    </button>
+                  </td>
                   <td
                     *ngFor="let objField of listObjField"
                     class="pl-3 text-center"

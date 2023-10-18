@@ -19,11 +19,6 @@ import { getFullYear } from 'ngx-bootstrap/chronos';
 export class UserAgreementManagementComponent implements OnInit {
   //#region Input, Output
 
-  @ViewChild('deleteGroupObjClassModal')
-  deleteGroupObjClassModal: ConfirmModalComponent;
-  @ViewChild('deleteObjClassModal') deleteObjClassModal: ConfirmModalComponent;
-  @ViewChild('deleteObjFieldModal') deleteObjFieldModal: ConfirmModalComponent;
-
   //#endregion
 
   //#region Constant
@@ -104,8 +99,9 @@ export class UserAgreementManagementComponent implements OnInit {
         day: toDate.getDate(),
       },
     };
-    this._loadListTermsObjField();
-    this._loadListPrivacyPolicyObjField();
+    this._loadListTermsUserLogsObjField();
+    // this._loadListTermsObjField();
+    // this._loadListPrivacyPolicyObjField();
   }
 
   //#endregion
@@ -124,12 +120,39 @@ export class UserAgreementManagementComponent implements OnInit {
 
   //#region Data
 
+  private _loadListTermsUserLogsObjField() {
+    this._layerListService.getLayerFields('TermsUserLogs', '').subscribe(
+      (rs) => {
+        const result = rs as ApiReturnModel;
+        if (result.code == 0) {
+          const data = result.data as ObjectFieldModel[];
+          this.listTermsObjField = data.filter(
+            (objField) =>
+              !['id', 'privacypolicyversion'].includes(
+                objField?.code?.toLowerCase()
+              )
+          );
+          this.listPrivacyPolicyObjField = data.filter(
+            (objField) =>
+              !['id', 'termsversion'].includes(objField?.code?.toLowerCase())
+          );
+        } else {
+          if (!this._authService.checkInvalidResponse(result))
+            this._toastrService.error(result.message);
+        }
+      },
+      (error) => {
+        this._toastrService.error(error.message);
+      }
+    );
+  }
+
   private _loadListTermsObjField() {
     this._layerListService.getLayerFields('Terms', '').subscribe(
       (rs) => {
         const result = rs as ApiReturnModel;
         if (result.code == 0) {
-          this.listTermsObjField = result.data;
+          this.listTermsObjField = result.data as ObjectFieldModel[];
           this.listTermsObjField = this.listTermsObjField.filter(
             (objField) =>
               !this._notShowingFields?.includes(objField?.code?.toLowerCase())
@@ -150,7 +173,7 @@ export class UserAgreementManagementComponent implements OnInit {
       (rs) => {
         const result = rs as ApiReturnModel;
         if (result.code == 0) {
-          this.listPrivacyPolicyObjField = result.data;
+          this.listPrivacyPolicyObjField = result.data as ObjectFieldModel[];
           this.listPrivacyPolicyObjField =
             this.listPrivacyPolicyObjField.filter(
               (objField) =>

@@ -32,6 +32,8 @@ import { FormsModule } from '@angular/forms';
 import { TypeaheadModule } from 'ngx-bootstrap/typeahead';
 import { NgxMaskModule } from 'ngx-mask';
 import { DynamicSelectboxWSearchComponent } from './dynamic-form/selectbox-w-search/selectbox-w-search.component';
+import { TermsOfUseComponent } from './terms-of-use/terms-of-use.component';
+import { PrivacyPolicyComponent } from './privacy-policy/privacy-policy.component';
 
 @NgModule({
   declarations: [
@@ -59,6 +61,8 @@ import { DynamicSelectboxWSearchComponent } from './dynamic-form/selectbox-w-sea
     DynamicSelectboxMultiChoiceComponent,
     TagsInputVComponent,
     DynamicSelectboxWSearchComponent,
+    TermsOfUseComponent,
+    PrivacyPolicyComponent
   ],
   imports: [
     CommonModule,
@@ -93,6 +97,8 @@ import { DynamicSelectboxWSearchComponent } from './dynamic-form/selectbox-w-sea
     DynamicSelectboxMultiChoiceComponent,
     TagsInputVComponent,
     DynamicSelectboxWSearchComponent,
+    TermsOfUseComponent,
+    PrivacyPolicyComponent,
     NgxMaskModule
   ]
 })
