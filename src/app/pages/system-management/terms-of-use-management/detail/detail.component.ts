@@ -1,4 +1,4 @@
-import { Component, OnInit, ViewChild } from '@angular/core';
+import { Component, ElementRef, OnInit, ViewChild } from '@angular/core';
 import { Router, ActivatedRoute } from '@angular/router';
 import { ConfirmModalComponent } from '@reused/confirm-modal/confirm-modal.component';
 import { ToastrService } from 'ngx-toastr';
@@ -20,6 +20,10 @@ export class DetailComponent implements OnInit {
   //#region Input, Output
 
   @ViewChild(ConfirmModalComponent) private _deleteModal: ConfirmModalComponent;
+  @ViewChild('contentContainer') set contentContainer(value: ElementRef) {
+    if (!value) return;
+    value.nativeElement.innerHTML = this.content;
+  }
 
   //#endregion
 
@@ -35,7 +39,7 @@ export class DetailComponent implements OnInit {
   scrollbarConfig: PerfectScrollbarConfigInterface = { suppressScrollX: false };
 
   notShowingEditorFields: string[] =
-    PopupConfig.notShowingTermsAndPrivacyPolicyEditorFields;
+    PopupConfig.notShowingTermsAndPrivacyPolicyFields;
 
   showingData: any;
   dataId: string;

@@ -6,7 +6,7 @@
         <div class="col-9 pl-3">
             <div class="content" *ngIf="item.value && (item.componentUI === 'InputText' || item.componentUI === 'TextView')">{{item.value}}</div>
             <div class="content" *ngIf="item.value && item.componentUI === 'TextArea'" [innerHTML]="item.value"></div>
-            <div class="content" *ngIf="item.value && (item.componentUI === 'Calendar(Date)' || item.componentUI === 'Calendar(DateTime)' || item.dataType === 'DateTime')">{{formatDateTime(item.value)}}</div>
+            <div class="content" *ngIf="item.value && !(item.componentUI === 'InputText' || item.componentUI === 'TextView') && (item.componentUI === 'Calendar(Date)' || item.componentUI === 'Calendar(DateTime)' || item.dataType === 'DateTime')">{{formatDateTime(item.value)}}</div>
             <div class="content" *ngIf="item.value && item.componentUI === 'File'">
                 <span>{{renderFileName(item.value)}} |</span>
                 <a *ngIf="item.value" (click)="openDocViewer(item.value)" class="btn btn-action p-0">

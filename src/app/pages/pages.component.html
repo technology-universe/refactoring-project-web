@@ -141,12 +141,12 @@
   [resizable]="false"
   [maximizable]="true"
 >
-  <div *ngIf="modalType === 0" class="ckanext-pages-content">
-    <div [innerHTML]="terms?.content ? terms.content : ''"></div>
-  </div>
-  <div *ngIf="modalType === 1" class="ckanext-pages-content">
-    <div
-      [innerHTML]="privacyPolicy?.content ? privacyPolicy.content : ''"
-    ></div>
-  </div>
+  <app-terms-of-use
+    *ngIf="modalType === 0"
+    [content]="terms?.content ? terms.content : ''"
+  ></app-terms-of-use>
+  <app-privacy-policy
+    *ngIf="modalType === 1"
+    [content]="privacyPolicy?.content ? privacyPolicy.content : ''"
+  ></app-privacy-policy>
 </p-dialog>

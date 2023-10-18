@@ -8,6 +8,7 @@ import { DatePipe } from '@angular/common';
 import { ObjectFieldModel } from '@app/shared/models/main.model';
 import { BasicService } from '@app/core/services/basic/basic.service';
 import '@app/core/extensions/string-extension';
+import { Router } from '@angular/router';
 
 @Component({
   selector: 'list-terms-of-use',
@@ -63,6 +64,7 @@ export class ListTermsOfUserComponent implements OnInit {
   //#region Constructor
 
   constructor(
+    private _routerService: Router,
     private _authService: AuthService,
     private _toastrService: ToastrService,
     private _termsUserLog: TermsUserLogsService,
@@ -114,6 +116,18 @@ export class ListTermsOfUserComponent implements OnInit {
     this._getListTermsUserLog();
   }
 
+  handleGoToDetailPage($event) {
+    const id = $event?.terms?.id as string;
+    if (!id) return;
+
+    this._routerService.navigate(
+      ['system-management', 'terms-of-use', 'detail', id],
+      {
+        queryParams: {},
+      }
+    );
+  }
+
   //#endregion
 
   //#region Data
@@ -158,9 +172,9 @@ export class ListTermsOfUserComponent implements OnInit {
           const result = rs as ApiReturnModel;
           if (result.code == 0) {
             const data = result.data as ListPagingModel;
-            this.data = data.content
-              ?.filter((element) => element.terms)
-              ?.map((element) => element.terms);
+            this.data = data.content;
+            // ?.filter((element) => element.terms)
+            // ?.map((element) => element.terms);
           } else {
             if (!this._authService.checkInvalidResponse(result))
               this._toastrService.error(result.message);

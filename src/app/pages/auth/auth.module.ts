@@ -12,8 +12,6 @@ import { VerifyAccountComponent } from './verify-account/verify-account.componen
 import { ResetPasswordComponent } from './reset-password/reset-password.component';
 import { CheckboxModule } from 'primeng/checkbox';
 import { DialogModule } from 'primeng/dialog';
-import { PrivacyPolicyComponent } from './register/privacy-policy/privacy-policy.component';
-import { TermsOfUseComponent } from './register/terms-of-use/terms-of-use.component';
 
 @NgModule({
   declarations: [
@@ -22,8 +20,6 @@ import { TermsOfUseComponent } from './register/terms-of-use/terms-of-use.compon
     ForgetPasswordComponent,
     VerifyAccountComponent,
     ResetPasswordComponent,
-    PrivacyPolicyComponent,
-    TermsOfUseComponent,
   ],
   imports: [
     CommonModule,
