@@ -1,74 +1,413 @@
 <div class="card full-height">
-    <div class="card-body">
-        <div class="detail-page">
-            <div class="row pt-0 pb-0">
-                <div class="col-md-6 col-sm-12 pt-0">
-                    <div class="title">
-                        <span>{{'field_config-field_title' | translate}}</span>
-                    </div>
-                </div>
-                <div class="col-md-6 col-sm-12 pt-0">
-                    <div class="group-right-items row">
-                        <span *ngIf="isShowLoading" class="spinner-border spinner-border-sm text-primary float-right"></span>
-                        <div class="mr-2">
-                            <searchbox class="w-50" [id]='"ObjFields_ConfigSearchId"' [value]="searchKey" (onSearch)="search($event)"></searchbox>
-                        </div>
-                    </div>
-                </div>
-            </div>
-            <div class="col-12 text-right">
-                <span class="badge---badge-success"><strong class="font-8">{{'global_amount' | translate }} : {{layerAttributes.length}}</strong></span>
-            </div>
-            <div class="table-responsive">
-                <perfect-scrollbar [config]="scrollbarConfig" style="height: calc(100vh - 17.5em);"  *ngIf="layerAttributes.length > 0">
-                    <table class="table table-borderless table-hover">
-                        <thead class="table-light header-table-fix">
-                            <tr class="my-auto text-center">
-                                <th class="index-col">{{'field_config-field_order' | translate}}</th>                            
-                                <th class="row-w-30-perc">{{'field_config-field_name' | translate}}</th>
-                                <th>{{'field_config-field_code' | translate}}</th>
-                                <th class="row-w-100">{{'field_config-field_allow_statistic' | translate}}</th>
-                                <th class="row-w-170">{{'field_config-field_required' | translate}}</th>
-                                <th class="action-col">{{'global_action' | translate}}</th>
-                            </tr>
-                        </thead>
-                        <tbody *ngIf="layerAttributes.length > 0">
-                            <tr *ngFor="let attr of layerAttributes | slice: (page-1) * pageSize : page * pageSize">
-                                <td *ngIf="attr.seqNum" class="text-center"><p class="mb-1">{{attr.seqNum}}</p></td>
-                                <td *ngIf="!attr.seqNum" class="not-found-content"><em>{{'global_no-infor' | translate}}</em></td>
-                                <td>
-                                    <p class="mb-1 text-overflow" title="{{attr.name}}">{{attr.name}}</p>
-                                    <p *ngIf="attr.nameEn" class="position text-muted mb-1" title="{{attr.nameEn}}">{{attr.nameEn}}</p>
-                                </td>
-                                <td>
-                                    <p class="mb-1 text-center text-overflow" title="{{attr.code}}">{{attr.code}}</p>
-                                </td>
-                                <td class="text-center" *ngIf="attr.allowStatistic === 1"><label class="badge badge-pill badge-bg-success">{{'global_true' | translate}}</label></td>
-                                <td class="text-center" *ngIf="attr.allowStatistic === 0"><label class="badge badge-pill badge-bg-danger">{{'global_false' | translate}}</label></td>
-                                <td *ngIf="attr.allowStatistic !== 0 && attr.allowStatistic !== 1" class="not-found-content text-center"><p class="mb-1">{{'global-not_allow' | translate}}</p></td>
-                                <td *ngIf="!attr.required && attr.required != 0" class="not-found-content text-center"><em>{{'global_no-infor' | translate}}</em></td>
-                                <td class="text-center" *ngIf="attr.required === 1 || attr.required === 3"><label class="badge badge-pill badge-bg-danger">{{'global_required' | translate}}</label></td>
-                                <td class="text-center" *ngIf="attr.required === 0 || attr.required === 2"><label class="badge badge-pill badge-bg-success">{{'global_optional' | translate}}</label></td>
-                                <td class="text-center">
-                                    <button class="btn btn-action" title="{{'field_config-field_constraint_title' | translate}}" (click)="openConstraintConfigModal(attr)"><span class="mdi mdi-cog-transfer text-warning"></span></button>
-                                    <button class="btn btn-action" title="{{'global_edit' | translate}}" (click)="openUpdateFieldName(attr)"><span class="mdi mdi-pencil text-primary"></span></button>
-                                </td>        
-                            </tr>
-                        </tbody> 
-                    </table>
-                </perfect-scrollbar>
-                <div class="mt-2" *ngIf="!selectedLayer && layerAttributes.length == 0">
-                    <em class="not-found-content">{{'field_config-notify_select_layer' | translate}}</em>
-                </div>
-                <div class="mt-2" *ngIf="selectedLayer && layerAttributes.length == 0">
-                    <em class="not-found-content">{{'global_not-found' | translate}}</em>
-                </div>
-            </div> 
+  <div class="card-body">
+    <div class="detail-page">
+      <div class="row pt-0 pb-0">
+        <div class="col-md-6 col-sm-12 pt-0">
+          <div class="title">
+            <span>{{ 'field_config-field_title' | translate }}</span>
+          </div>
         </div>
+        <div class="col-md-6 col-sm-12 pt-0">
+          <div class="group-right-items row">
+            <div class="mr-2">
+              <searchbox
+                class="w-50"
+                [id]="'ObjFields_ConfigSearchId'"
+                [value]="searchKey"
+                (onSearch)="handleSearch($event)"
+              ></searchbox>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="col-12 text-right">
+        <span class="badge---badge-success"
+          ><strong class="font-8"
+            >{{ 'global_amount' | translate }} :
+            {{ layerAttributes.length }}</strong
+          ></span
+        >
+      </div>
+
+      <ngb-tabset #tabset="ngbTabset">
+        <ngb-tab id="fieldConfig">
+          <ng-template ngbTabTitle>{{
+            'global-infor' | translate
+          }}</ng-template>
+          <ng-template ngbTabContent>
+            <div class="table-responsive">
+              <perfect-scrollbar
+                [config]="scrollbarConfig"
+                style="height: calc(100vh - 23.5em)"
+                *ngIf="layerAttributes.length > 0"
+              >
+                <table class="table table-borderless table-hover">
+                  <thead class="table-light header-table-fix">
+                    <tr class="my-auto text-center">
+                      <th class="index-col">
+                        {{ 'field_config-field_order' | translate }}
+                      </th>
+                      <th class="row-w-30-perc">
+                        {{ 'field_config-field_name' | translate }}
+                      </th>
+                      <th>{{ 'field_config-field_code' | translate }}</th>
+                      <th class="row-w-100">
+                        {{ 'field_config-field_allow_statistic' | translate }}
+                      </th>
+                      <th class="row-w-170">
+                        {{ 'field_config-field_required' | translate }}
+                      </th>
+                      <th class="action-col">
+                        {{ 'global_action' | translate }}
+                      </th>
+                    </tr>
+                  </thead>
+                  <tbody *ngIf="layerAttributes.length > 0">
+                    <tr
+                      *ngFor="
+                        let attr of layerAttributes
+                          | slice : (page - 1) * pageSize : page * pageSize
+                      "
+                    >
+                      <td *ngIf="attr.seqNum" class="text-center">
+                        <p class="mb-1">{{ attr.seqNum }}</p>
+                      </td>
+                      <td *ngIf="!attr.seqNum" class="not-found-content">
+                        <em>{{ 'global_no-infor' | translate }}</em>
+                      </td>
+                      <td>
+                        <p class="mb-1 text-overflow" title="{{ attr.name }}">
+                          {{ attr.name }}
+                        </p>
+                        <p
+                          *ngIf="attr.nameEn"
+                          class="position text-muted mb-1"
+                          title="{{ attr.nameEn }}"
+                        >
+                          {{ attr.nameEn }}
+                        </p>
+                      </td>
+                      <td>
+                        <p
+                          class="mb-1 text-center text-overflow"
+                          title="{{ attr.code }}"
+                        >
+                          {{ attr.code }}
+                        </p>
+                      </td>
+                      <td class="text-center" *ngIf="attr.allowStatistic === 1">
+                        <label class="badge badge-pill badge-bg-success">{{
+                          'global_true' | translate
+                        }}</label>
+                      </td>
+                      <td class="text-center" *ngIf="attr.allowStatistic === 0">
+                        <label class="badge badge-pill badge-bg-danger">{{
+                          'global_false' | translate
+                        }}</label>
+                      </td>
+                      <td
+                        *ngIf="
+                          attr.allowStatistic !== 0 && attr.allowStatistic !== 1
+                        "
+                        class="not-found-content text-center"
+                      >
+                        <p class="mb-1">{{ 'global-not_allow' | translate }}</p>
+                      </td>
+                      <td
+                        *ngIf="!attr.required && attr.required != 0"
+                        class="not-found-content text-center"
+                      >
+                        <em>{{ 'global_no-infor' | translate }}</em>
+                      </td>
+                      <td
+                        class="text-center"
+                        *ngIf="attr.required === 1 || attr.required === 3"
+                      >
+                        <label class="badge badge-pill badge-bg-danger">{{
+                          'global_required' | translate
+                        }}</label>
+                      </td>
+                      <td
+                        class="text-center"
+                        *ngIf="attr.required === 0 || attr.required === 2"
+                      >
+                        <label class="badge badge-pill badge-bg-success">{{
+                          'global_optional' | translate
+                        }}</label>
+                      </td>
+                      <td class="text-center">
+                        <button
+                          class="btn btn-action"
+                          title="{{
+                            'field_config-field_constraint_title' | translate
+                          }}"
+                          (click)="handleOpenConstraintConfigModal(attr)"
+                        >
+                          <span
+                            class="mdi mdi-cog-transfer text-warning"
+                          ></span>
+                        </button>
+                        <button
+                          class="btn btn-action"
+                          title="{{ 'global_edit' | translate }}"
+                          (click)="handleOpenUpdateFieldName(attr)"
+                        >
+                          <span class="mdi mdi-pencil text-primary"></span>
+                        </button>
+                      </td>
+                    </tr>
+                  </tbody>
+                </table>
+              </perfect-scrollbar>
+              <div
+                class="mt-2"
+                *ngIf="!selectedLayer && layerAttributes.length == 0"
+              >
+                <em class="not-found-content">{{
+                  'field_config-notify_select_layer' | translate
+                }}</em>
+              </div>
+              <div
+                class="mt-2"
+                *ngIf="selectedLayer && layerAttributes.length == 0"
+              >
+                <em class="not-found-content">{{
+                  'global_not-found' | translate
+                }}</em>
+              </div>
+            </div>
+          </ng-template>
+        </ngb-tab>
+        <ngb-tab id="showHide">
+          <ng-template ngbTabTitle>
+            {{ 'global_show_hide' | translate }}
+          </ng-template>
+          <ng-template ngbTabContent>
+            <div class="table-responsive">
+              <perfect-scrollbar
+                [config]="scrollbarConfig"
+                style="height: calc(100vh - 23.5em)"
+                *ngIf="layerAttributes.length > 0"
+              >
+                <table
+                  class="table table-borderless table-hover"
+                  *ngIf="layerAttributes.length > 0"
+                >
+                  <thead class="table-light header-table-fix">
+                    <tr>
+                      <th class="index-col">
+                        {{ 'field_config-field_order' | translate }}
+                      </th>
+                      <th class="row-w-30-perc">
+                        {{ 'field_config-field_name' | translate }}
+                      </th>
+                      <th>{{ 'field_config-field_code' | translate }}</th>
+                      <th class="index-col text-left">
+                        <input
+                          type="checkbox"
+                          class="form-check-input my-auto"
+                          #perm_list_all
+                          [checked]="isCheckedAll(OBJECT_FIELD_SHOW_TYPE.List)"
+                          (change)="
+                            handleCheckAll(
+                              perm_list_all,
+                              OBJECT_FIELD_SHOW_TYPE.List
+                            )
+                          "
+                          name="permissionCheckbox"
+                        />
+                        {{ 'global_list_min' | translate }}
+                      </th>
+                      <th class="index-col text-left">
+                        <input
+                          type="checkbox"
+                          class="form-check-input my-auto"
+                          #perm_view_all
+                          [checked]="isCheckedAll(OBJECT_FIELD_SHOW_TYPE.View)"
+                          (change)="
+                            handleCheckAll(
+                              perm_view_all,
+                              OBJECT_FIELD_SHOW_TYPE.View
+                            )
+                          "
+                          name="permissionCheckbox"
+                        />
+                        {{ 'global_view_min' | translate }}
+                      </th>
+                      <th class="index-col text-left">
+                        <input
+                          type="checkbox"
+                          class="form-check-input my-auto"
+                          #perm_create_all
+                          [checked]="
+                            isCheckedAll(OBJECT_FIELD_SHOW_TYPE.Create)
+                          "
+                          (change)="
+                            handleCheckAll(
+                              perm_create_all,
+                              OBJECT_FIELD_SHOW_TYPE.Create
+                            )
+                          "
+                          name="permissionCheckbox"
+                        />
+                        {{ 'global_create_min' | translate }}
+                      </th>
+                      <th class="index-col text-left">
+                        <input
+                          type="checkbox"
+                          class="form-check-input my-auto"
+                          #perm_update_all
+                          [checked]="
+                            isCheckedAll(OBJECT_FIELD_SHOW_TYPE.Update)
+                          "
+                          (change)="
+                            handleCheckAll(
+                              perm_update_all,
+                              OBJECT_FIELD_SHOW_TYPE.Update
+                            )
+                          "
+                          name="permissionCheckbox"
+                        />
+                        {{ 'global_update_min' | translate }}
+                      </th>
+                    </tr>
+                  </thead>
+                  <tbody *ngIf="layerAttributes.length > 0">
+                    <tr
+                      style="height: 45px !important"
+                      *ngFor="
+                        let attr of layerAttributes
+                          | slice : (page - 1) * pageSize : page * pageSize
+                      "
+                    >
+                      <td *ngIf="attr.seqNum" class="text-center">
+                        <p class="mb-1">{{ attr.seqNum }}</p>
+                      </td>
+                      <td *ngIf="!attr.seqNum" class="not-found-content">
+                        <em>{{ 'global_no-infor' | translate }}</em>
+                      </td>
+                      <td>
+                        <p class="mb-1 text-overflow" title="{{ attr.name }}">
+                          {{ attr.name }}
+                        </p>
+                        <p
+                          *ngIf="attr.nameEn"
+                          class="position text-muted mb-1"
+                          title="{{ attr.nameEn }}"
+                        >
+                          {{ attr.nameEn }}
+                        </p>
+                      </td>
+                      <td>
+                        <p
+                          class="mb-1 text-center text-overflow"
+                          title="{{ attr.code }}"
+                        >
+                          {{ attr.code }}
+                        </p>
+                      </td>
+                      <td style="padding-left: 0.9rem">
+                        <input
+                          type="checkbox"
+                          class="form-check-input my-auto"
+                          [checked]="
+                            isChecked(attr, OBJECT_FIELD_SHOW_TYPE.List)
+                          "
+                          #attr_list
+                          (change)="
+                            handleCheck(
+                              attr_list,
+                              attr,
+                              OBJECT_FIELD_SHOW_TYPE.List
+                            )
+                          "
+                          name="permissionCheckbox"
+                        />
+                      </td>
+                      <td style="padding-left: 0.9rem">
+                        <input
+                          type="checkbox"
+                          class="form-check-input my-auto"
+                          [checked]="
+                            isChecked(attr, OBJECT_FIELD_SHOW_TYPE.View)
+                          "
+                          #attr_view
+                          (change)="
+                            handleCheck(
+                              attr_view,
+                              attr,
+                              OBJECT_FIELD_SHOW_TYPE.View
+                            )
+                          "
+                          name="permissionCheckbox"
+                        />
+                      </td>
+                      <td style="padding-left: 0.9rem">
+                        <input
+                          type="checkbox"
+                          class="form-check-input my-auto"
+                          [checked]="
+                            isChecked(attr, OBJECT_FIELD_SHOW_TYPE.Create)
+                          "
+                          #attr_create
+                          (change)="
+                            handleCheck(
+                              attr_create,
+                              attr,
+                              OBJECT_FIELD_SHOW_TYPE.Create
+                            )
+                          "
+                          name="permissionCheckbox"
+                        />
+                      </td>
+                      <td style="padding-left: 0.9rem">
+                        <input
+                          type="checkbox"
+                          class="form-check-input my-auto"
+                          [checked]="
+                            isChecked(attr, OBJECT_FIELD_SHOW_TYPE.Update)
+                          "
+                          #attr_update
+                          (change)="
+                            handleCheck(
+                              attr_update,
+                              attr,
+                              OBJECT_FIELD_SHOW_TYPE.Update
+                            )
+                          "
+                          name="permissionCheckbox"
+                        />
+                      </td>
+                    </tr>
+                  </tbody>
+                </table>
+              </perfect-scrollbar>
+              <div class="mt-2" *ngIf="layerAttributes.length == 0">
+                <em class="not-found-content">{{
+                  'global_not-found' | translate
+                }}</em>
+              </div>
+            </div>
+          </ng-template>
+        </ngb-tab>
+      </ngb-tabset>
     </div>
-    <div class="card-footer" *ngIf="layerAttributes.length > 0">
-        <ngb-pagination [(page)]="page" [pageSize]="pageSize" [collectionSize]="layerAttributes.length" [boundaryLinks]="true" aria-label="Default pagination" class="pagination-rounded d-flex justify-content-end"  [maxSize]="3" [rotate]="true" [ellipses]="false"></ngb-pagination> 
-    </div>
+  </div>
+  <div class="card-footer" *ngIf="layerAttributes.length > 0">
+    <ngb-pagination
+      [(page)]="page"
+      [pageSize]="pageSize"
+      [collectionSize]="layerAttributes.length"
+      [boundaryLinks]="true"
+      aria-label="Default pagination"
+      class="pagination-rounded d-flex justify-content-end"
+      [maxSize]="3"
+      [rotate]="true"
+      [ellipses]="false"
+    ></ngb-pagination>
+  </div>
 </div>
-<update (onUpdateSuccess)="onUpdateSuccess()"></update>
-<constraint-config (onUpdateSuccess)="onUpdateSuccess()"></constraint-config>
+<update (onUpdateSuccess)="handleUpdateSuccess()"></update>
+<constraint-config
+  (onUpdateSuccess)="handleUpdateSuccess()"
+></constraint-config>
