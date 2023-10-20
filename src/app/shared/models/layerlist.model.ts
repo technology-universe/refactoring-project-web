@@ -117,7 +117,7 @@ export class LayerFieldsModel {
     validateRegex?: string;
     extra: string;
     fieldSize?: number;
-    fieldType?: string;
+    fieldType?: ObjTypeModel;
 }
 
 

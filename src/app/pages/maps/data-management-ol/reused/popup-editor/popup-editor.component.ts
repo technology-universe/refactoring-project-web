@@ -30,6 +30,7 @@ import { environment } from '@env/environment';
 import { MainService } from '@app/core/services/main/main.service';
 import { ObjTypeModel } from '@app/shared/models/main.model';
 import { BasicService } from '@app/core/services/basic/basic.service';
+import { ObjectFieldShowType } from '@app/shared/enums/object-field-show-type.enum';
 
 @Component({
   selector: 'popup-editor',
@@ -330,7 +331,14 @@ export class PopupEditorComponent implements OnInit {
     this.isCreatePopup = !data;
 
     this.selectedLayer = layerEditor;
-    this.layerFields = layerFields;
+    this.layerFields = layerFields.filter(
+      (objField) =>
+        objField?.[
+          this.isCreatePopup
+            ? ObjectFieldShowType.Create
+            : ObjectFieldShowType.Update
+        ]
+    );
     this.title = this.selectedLayer.name;
     this.data = data;
 
@@ -549,10 +557,7 @@ export class PopupEditorComponent implements OnInit {
 
   checkNotSharingFieldByObjType(fieldType: ObjTypeModel) {
     const listFieldGroupByFieldType = this.layerFields
-      ?.filter(
-        (field) =>
-          field?.fieldType === fieldType?.code
-      )
+      ?.filter((field) => field?.fieldType?.code === fieldType?.code)
       ?.map((field) => field?.code?.toLowerCase());
     const result = Basic.sortObjectByArray(
       this._returnData,
@@ -560,7 +565,7 @@ export class PopupEditorComponent implements OnInit {
     );
 
     return result;
-  }  
+  }
 
   hasValueByFieldType(fieldType) {
     const result = Object.keys(fieldType)?.length > 0;

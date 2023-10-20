@@ -32,6 +32,7 @@ import { DecimalPipe } from '@angular/common';
 import { MainService } from '@app/core/services/main/main.service';
 import { ObjTypeModel } from '@app/shared/models/main.model';
 import { BasicService } from '@app/core/services/basic/basic.service';
+import { ObjectFieldShowType } from '@app/shared/enums/object-field-show-type.enum';
 
 @Component({
   selector: 'popup-data',
@@ -262,6 +263,9 @@ export class PopupDataComponent implements OnInit {
         let result = rs as ApiReturnModel;
         if (result.code == 0) {
           this._currentLayerFields = result.data as LayerFieldsModel[];
+          this._currentLayerFields = this._currentLayerFields.filter(
+            (objField) => objField?.[ObjectFieldShowType.List]
+          );
           this.checkNotSharingFields(this._currentLayerFields);
         } else {
           if (!this._authService.checkInvalidResponse(result))
@@ -386,7 +390,7 @@ export class PopupDataComponent implements OnInit {
   checkNotSharingFieldByObjType(fieldType: ObjTypeModel) {
     const result = {};
     for (let field of this._currentLayerFields) {
-      if (field?.fieldType === fieldType?.code) {
+      if (field?.fieldType?.code === fieldType?.code) {
         if (field.allowShare === 0 && this._currentRole === 'LGSP') continue;
         result[Basic.lowercaseFirstLetter(field.code)] = {
           value: this._data[Basic.lowercaseFirstLetter(field.code)],
