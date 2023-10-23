@@ -51,7 +51,7 @@
                         {{ 'field_config-field_name' | translate }}
                       </th>
                       <th>{{ 'field_config-field_code' | translate }}</th>
-                      <th class="row-w-100">
+                      <th class="row-w-100" *ngIf="isLDG()">
                         {{ 'field_config-field_type' | translate }}
                       </th>
                       <th class="row-w-100">
@@ -98,7 +98,7 @@
                           {{ attr.code }}
                         </p>
                       </td>
-                      <td>
+                      <td *ngIf="isLDG()">
                         <p
                           *ngIf="attr?.fieldType?.name"
                           class="mb-1 text-center"

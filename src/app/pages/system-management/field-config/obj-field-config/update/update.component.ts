@@ -25,6 +25,7 @@ import {
 import { Basic } from '@app/core/lib/basic';
 import { AuthService } from '@app/core/services/auth/auth.service';
 import { MainService } from '@app/core/services/main/main.service';
+import { BasicService } from '@app/core/services/basic/basic.service';
 
 @Component({
   selector: 'update',
@@ -53,7 +54,8 @@ export class UpdateComponent implements OnInit {
     public toast: ToastrService,
     public translate: TranslateService,
     private modalService: NgbModal,
-    private _mainService: MainService
+    private _mainService: MainService,
+    private _basicService: BasicService
   ) {
     if (!this.size) this.size = 'md'; //size: sm, md, lg
     if (!this.actionType) this.actionType = 'update';
@@ -208,5 +210,9 @@ export class UpdateComponent implements OnInit {
           this.toast.error(error.message);
         }
       );
+  }
+
+  isLDG() {
+    return this._basicService.isActiveForLDG();
   }
 }

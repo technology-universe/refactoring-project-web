@@ -13,6 +13,7 @@ import { SearchboxComponent } from '@reused/searchbox/searchbox.component';
 import { ConstraintConfigComponent } from './constraint-config/constraint-config.component';
 import { ObjectFieldShowType } from '@app/shared/enums/object-field-show-type.enum';
 import { TranslateService } from '@ngx-translate/core';
+import { BasicService } from '@app/core/services/basic/basic.service';
 
 @Component({
   selector: 'obj-field-config',
@@ -57,7 +58,8 @@ export class ObjFieldConfigComponent implements OnInit {
     private _authService: AuthService,
     private _layerListService: LayerListService,
     private _toastrService: ToastrService,
-    private _translateService: TranslateService
+    private _translateService: TranslateService,
+    private _basicService: BasicService
   ) {}
 
   //#endregion
@@ -206,6 +208,10 @@ export class ObjFieldConfigComponent implements OnInit {
 
   isChecked(item: LayerFieldsModel, showType: ObjectFieldShowType) {
     return item?.[showType];
+  }
+
+  isLDG() {
+    return this._basicService.isActiveForLDG();
   }
 
   //#endregion

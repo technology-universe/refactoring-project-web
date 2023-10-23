@@ -66,10 +66,9 @@
           </div>
         </div>
       </div>
-      <div class="row mb-1 pt-0 pb-0">
+      <div *ngIf="isLDG()" class="row mb-1 pt-0 pb-0">
         <label for="fieldTypeId" class="col-form-p col-lg-4 col-md-5 mt-2 pt-2"
-          >{{ 'field_config-field_type' | translate
-          }}<required-notify></required-notify>:</label
+          >{{ 'field_config-field_type' | translate }}:</label
         >
         <div class="col-lg-8 col-md-7">
           <select
