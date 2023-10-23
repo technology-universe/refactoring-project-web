@@ -144,6 +144,7 @@ export class UpdateObjFieldModel {
     seqNum: number;
     required: number;
     allowStatistic: number;
+    fieldType?: ObjTypeModel;
 }
 
 export class CreateObjFieldModel extends UpdateObjFieldModel {

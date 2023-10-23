@@ -52,6 +52,9 @@
                       </th>
                       <th>{{ 'field_config-field_code' | translate }}</th>
                       <th class="row-w-100">
+                        {{ 'field_config-field_type' | translate }}
+                      </th>
+                      <th class="row-w-100">
                         {{ 'field_config-field_allow_statistic' | translate }}
                       </th>
                       <th class="row-w-170">
@@ -93,6 +96,21 @@
                           title="{{ attr.code }}"
                         >
                           {{ attr.code }}
+                        </p>
+                      </td>
+                      <td>
+                        <p
+                          *ngIf="attr?.fieldType?.name"
+                          class="mb-1 text-center"
+                          title="{{ attr?.fieldType?.name }}"
+                        >
+                          {{ attr?.fieldType?.name }}
+                        </p>
+                        <p
+                          *ngIf="!attr?.fieldType?.name"
+                          class="not-found-content text-center"
+                        >
+                          <em>{{ 'global_no-infor' | translate }}</em>
                         </p>
                       </td>
                       <td class="text-center" *ngIf="attr.allowStatistic === 1">
