@@ -20,7 +20,7 @@ import VectorSource from 'ol/source/Vector';
 import { VectorImage, Tile } from 'ol/layer';
 import { Coordinate } from 'ol/coordinate';
 import { Draw, Modify, Snap } from 'ol/interaction';
-import { Circle, Geometry, MultiPolygon, Point, Polygon } from 'ol/geom';
+import { Circle, Geometry, LineString, MultiPolygon, Point, Polygon } from 'ol/geom';
 
 import * as StyleConstant from '@app/core/map-ol/constants/style.const';
 import { SRID } from '@app/core/map-ol/constants/srid.const';
@@ -897,6 +897,73 @@ export class MainComponent implements AfterViewInit {
           this._map.removeInteraction(this._drawCreate);
         });
       }
+      if (shapeType === DrawType.LineString) {
+        this._drawCreate = this.mapService.initDrawInteraction(drawSource, shapeType);
+        this._map.addInteraction(this._drawCreate);
+
+        this._drawCreate.on('drawend', event => {
+          const geometry = event.feature.getGeometry();
+          const lineString = geometry as LineString;
+          const coordinatesArray = lineString.getCoordinates();
+          const extent = lineString.getExtent();
+
+          const result: MapClickedModel = {
+            district: null,
+            ward: null,
+            shape: {
+              type: this._selectedLayerToEditor.shapeType,
+              coordinates: coordinatesArray
+            }
+          };
+
+          const coordinatesWGS84 = coordinatesArray?.map(subCoordinates => {
+            const result = this.mapService.transformCoordinate(subCoordinates, SRID.VN2000.project, SRID.WGS84.project)
+            return result;
+          });
+
+          // Kiểm tra ngoài tỉnh
+          const districtFeatures = this._districtVectorImageLayer.getSource().getFeaturesInExtent(extent);
+          if (districtFeatures?.length > 0) {
+            const unionDistrictPolygon = districtFeatures.map(districtFeature => districtFeature.getGeometry() as Polygon);
+            const unionDistrictFeature = this.mapService.unionPolygon(unionDistrictPolygon);
+            let parentPolygon: Polygon;
+
+            if (unionDistrictFeature.getType() === 'MultiPolygon') {
+              const parentMultiPolygon = unionDistrictFeature as MultiPolygon;
+              const parentPolygonCoordinates = parentMultiPolygon.getCoordinates().sort((a, b) => a[0].length > b[0].length ? -1 : a[0].length < b[0].length ? 1 : 0)[0];
+              parentPolygon = new Polygon(parentPolygonCoordinates);
+            } else {              
+              parentPolygon = unionDistrictFeature as Polygon;
+            }
+
+            const isFeatureInsideDistrict = this.mapService.isLineStringWithinPolygon(lineString, parentPolygon);
+            const isFeatureIntersectDistrict = this.mapService.isLineStringIntersectPolygon(lineString, parentPolygon);
+            if (!(isFeatureInsideDistrict && !isFeatureIntersectDistrict)) {
+              result.error = "editor-widget-add_feature_error";
+            }
+          } else {
+            result.error = "editor-widget-add_feature_error";
+          }
+
+          // Kiểm tra vẽ hình phức tạp
+          if (coordinatesWGS84?.length > 0) {
+            const isComplex = MapLib.checkComplexPolygon(coordinatesWGS84);
+            if (isComplex) {
+              result.error = "editor-widget-error_polygon_complex";
+            }
+          }
+
+          // Kiểm tra điểm/vùng trùng nhau
+          const messageError = this._checkIntersectFeature(this._selectedLayerToEditor?.vectorImageLayer?.getSource(), shapeType, coordinatesArray);
+          if (messageError) {
+            result.error = messageError;
+          }
+
+          this._editorWidgetComponent.subscribeDrawEnd(result);
+
+          this._map.removeInteraction(this._drawCreate);
+        });
+      }
     }
   }
 
@@ -1706,7 +1773,7 @@ export class MainComponent implements AfterViewInit {
     this._editorWidgetComponent.addingSuccess();
   }
 
-  private _checkIntersectFeature(source: VectorSource, type: string, coordinates: Coordinate | Coordinate[][]): string {
+  private _checkIntersectFeature(source: VectorSource, type: string, coordinates: Coordinate | Coordinate[] | Coordinate[][]): string {
     let messageError = 'editor-widget-error_geometry_invalid';
     if (!source) return messageError;
 
@@ -1716,8 +1783,12 @@ export class MainComponent implements AfterViewInit {
       messageError = 'editor-widget-error_point_intersect';
     }
     else if (type === DrawType.Polygon) {
-      geometry = new Polygon(coordinates);
+      geometry = new Polygon(coordinates as Coordinate[][]);
       messageError = 'editor-widget-error_polygon_intersect';
+    }
+    else if (type === DrawType.LineString) {
+      geometry = new LineString(coordinates as Coordinate[]);
+      messageError = 'editor-widget-error_linestring_intersect';
     }
 
     if (!geometry && type && coordinates) {

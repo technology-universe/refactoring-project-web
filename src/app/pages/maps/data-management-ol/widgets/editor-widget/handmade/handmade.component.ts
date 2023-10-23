@@ -10,7 +10,7 @@ import { GlobalVariables } from '@app/core/constant/global-variables';
 @Component({
   selector: 'handmade',
   templateUrl: './handmade.component.html',
-  styleUrls: ['./handmade.component.scss']
+  styleUrls: ['./handmade.component.scss'],
 })
 export class HandmadeComponent implements OnInit {
   provinceName = GlobalVariables.provinceName;
@@ -28,11 +28,8 @@ export class HandmadeComponent implements OnInit {
   //#endregion
 
   //#region Constant
-  
-  readonly DRAW_TYPE = {
-    Point: DrawType.Point,
-    Polygon: DrawType.Polygon,
-  }
+
+  readonly DRAW_TYPE = DrawType;
 
   //#endregion
 
@@ -51,15 +48,14 @@ export class HandmadeComponent implements OnInit {
 
   constructor(
     public authService: AuthService,
-    public translate: TranslateService,
-  ) {
-  }
+    public translate: TranslateService
+  ) {}
 
   //#endregion
 
   //#region Lifecycle Hook
 
-  ngOnInit(): void { }
+  ngOnInit(): void {}
 
   //#endregion
 
@@ -146,5 +142,4 @@ export class HandmadeComponent implements OnInit {
   }
 
   //#endregion
-
 }
