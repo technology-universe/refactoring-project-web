@@ -77,8 +77,9 @@ export class PopupEditorComponent implements OnInit {
 
   private _returnData: object;
   private _basicInforFields: string[] = PopupConfig.basicInforFields;
-  private _notShowingEditorFields: string[] =
-    PopupConfig.notShowingEditorFields;
+  // private _notShowingEditorFields: string[] =
+  //   PopupConfig.notShowingEditorFields;
+  private _notShowingEditorFields: string[] = [];
   private _isShowConfirmInputModal: boolean = false;
 
   enterpriseDpiData: EnterpriseDpiModel = new EnterpriseDpiModel();
@@ -391,12 +392,12 @@ export class PopupEditorComponent implements OnInit {
   }
 
   filterNotInputFields() {
-    if (this.selectedLayer.shapeType === 'Polygon') {
-      this._notShowingEditorFields = PopupConfig.notShowingEditorFieldsPolygon;
-    }
-    if (this.selectedLayer.shapeType === 'Polygon') {
-      this._notShowingEditorFields = PopupConfig.notShowingEditorFieldsPolygon;
-    }
+    // if (this.selectedLayer.shapeType === 'Polygon') {
+    //   this._notShowingEditorFields = PopupConfig.notShowingEditorFieldsPolygon;
+    // }
+    // if (this.selectedLayer.shapeType === 'Polygon') {
+    //   this._notShowingEditorFields = PopupConfig.notShowingEditorFieldsPolygon;
+    // }
     this._returnData = AutoFormProcess.FormatToShowing(
       this.data,
       this.isCreatePopup,

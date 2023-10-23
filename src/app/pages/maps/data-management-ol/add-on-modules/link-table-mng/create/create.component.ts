@@ -14,6 +14,7 @@ import { MapOLService } from '@app/core/map-ol/services/map.service';
 import { SelectionOnMapComponent } from './selection-on-map/selection-on-map.component';
 import { DrawType } from '@app/core/map-ol/enums/drawType';
 import { Basic } from '@app/core/lib/basic';
+import { ObjectFieldShowType } from '@app/shared/enums/object-field-show-type.enum';
 
 @Component({
   selector: 'action-link-table',
@@ -36,8 +37,10 @@ export class CreateComponent implements OnInit {
   parentCode: string = "";
   parentBusinessCode: string = "";
   //  "censorshipstatus","status",
-  notShowingFieldCreate: string[] = ["id", "createdat", "code","businesscode", "updatedat", "statusupdat", "shape", "district", "ward", "objectid", "typecode", "censorshipstatus"];
-  notShowingFieldUpdate: string[] = ["id", "createdat", "code","businesscode", "updatedat", "statusupdat", "shape", "district", "ward", "objectid", "typecode"];
+  // notShowingFieldCreate: string[] = ["id", "createdat", "code","businesscode", "updatedat", "statusupdat", "shape", "district", "ward", "objectid", "typecode", "censorshipstatus"];
+  // notShowingFieldUpdate: string[] = ["id", "createdat", "code","businesscode", "updatedat", "statusupdat", "shape", "district", "ward", "objectid", "typecode"];
+  notShowingFieldCreate: string[] = [];
+  notShowingFieldUpdate: string[] = [];
   notShowingField: string[] = [];
   showingData: any;
   parentLayer: LayerListModel = new LayerListModel;
@@ -167,7 +170,8 @@ export class CreateComponent implements OnInit {
     this.layerListService.getLayerFields(layerCode, layerSubCode).subscribe(rs => {
       let result = rs as ApiReturnModel;
       if (result.code == 0) {
-        this.childFields = result.data as LayerFieldsModel[];
+        this.childFields = result.data as LayerFieldsModel[];        
+        this.childFields = this.childFields.filter(objField => objField?.[this.isCreateModal ? ObjectFieldShowType.Create : ObjectFieldShowType.Update]);
         for (let field of this.childFields) {  
           if(field.code.toLowerCase() == "censorshipstatus" && !this.isCreateModal){
             this.isCensor = true;

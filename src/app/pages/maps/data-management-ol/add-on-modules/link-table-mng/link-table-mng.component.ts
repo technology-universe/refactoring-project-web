@@ -21,6 +21,7 @@ import { MapOLService } from '@app/core/map-ol/services/map.service';
 import { ReportConfirmService } from '@app/pages/report-form/shared/services/report-confirm.service';
 import { RefuseModalComponent } from './refuse-modal/refuse-modal.component';
 import { DecimalPipe } from '@angular/common';
+import { ObjectFieldShowType } from '@app/shared/enums/object-field-show-type.enum';
 
 @Component({
   selector: 'link-table-mng',
@@ -57,7 +58,8 @@ export class LinkTableMngComponent implements OnInit {
   childData: ChildTableModel = new ChildTableModel;
   childLayer: LayerListModel = new LayerListModel;
   childFields: any[] = [];
-  notShowingFields: string[] = ["code", "businesscode", "id", "createdat", "updatedat", "statusupdat", "shape", "objectid", "chemicaldangers"];
+  // notShowingFields: string[] = ["code", "businesscode", "id", "createdat", "updatedat", "statusupdat", "shape", "objectid", "chemicaldangers"];
+  notShowingFields: string[] = [];
 
   parentLayer: LayerListModel = new LayerListModel;
   showingData: any[] = [];
@@ -144,6 +146,7 @@ export class LinkTableMngComponent implements OnInit {
       let result = rs as ApiReturnModel;
       if (result.code == 0) {
         this.childFields = result.data;
+        this.childFields = this.childFields.filter(objField => objField?.[ObjectFieldShowType.List]);
         this.customChildField();
       } else {
         if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);

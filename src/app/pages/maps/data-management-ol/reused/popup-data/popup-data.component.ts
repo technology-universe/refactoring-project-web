@@ -94,7 +94,8 @@ export class PopupDataComponent implements OnInit {
   _layerCode: string = '';
   _layerSubCode: string = '';
   _basicInforFields: string[] = PopupConfig.basicInforFields;
-  _notShowingFields: string[] = PopupConfig.notShowingFields;
+  // _notShowingFields: string[] = PopupConfig.notShowingFields;
+  _notShowingFields: string[] = [];
   _basicInforData: object = {};
   _detailInforData: object = {};
   _currentLayerFields: LayerFieldsModel[] = [];
@@ -264,7 +265,7 @@ export class PopupDataComponent implements OnInit {
         if (result.code == 0) {
           this._currentLayerFields = result.data as LayerFieldsModel[];
           this._currentLayerFields = this._currentLayerFields.filter(
-            (objField) => objField?.[ObjectFieldShowType.List]
+            (objField) => objField?.[ObjectFieldShowType.View]
           );
           this.checkNotSharingFields(this._currentLayerFields);
         } else {

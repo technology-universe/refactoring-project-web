@@ -14,6 +14,7 @@ import { SearchboxComponent } from '@reused/searchbox/searchbox.component';
 import { UserPermissionService } from '@app/core/services/permission/services/user-permission.service';
 import { PermissionType } from '@app/core/services/permission/enums/permission.enum';
 import { DecimalPipe } from '@angular/common';
+import { ObjectFieldShowType } from '@app/shared/enums/object-field-show-type.enum';
 
 @Component({
   selector: 'search-widget',
@@ -315,7 +316,8 @@ export class SearchWidgetComponent implements OnInit {
   }
 
   filterNotShowingFields(fields: LayerFieldsModel[], notShowingFields: string[]): LayerFieldsModel[] {
-    const result = fields.filter(field => !notShowingFields.includes(field.code));
+    // const result = fields.filter(field => !notShowingFields.includes(field.code));
+    const result = fields.filter(objField => objField?.[ObjectFieldShowType.List]);
     return result;
   }
 
