@@ -10,6 +10,7 @@ import { LayerFieldsModel } from '@app/shared/models/layerlist.model';
 import { TranslateService } from '@ngx-translate/core';
 import { listCri } from '../../shared/sharemodles/models';
 import { Basic } from '@app/core/lib/basic';
+import { ObjectFieldShowType } from '@app/shared/enums/object-field-show-type.enum';
 
 @Component({
   selector: 'stats-tabs-record',
@@ -289,6 +290,7 @@ export class TabsRecordComponent implements OnInit {
       let result = rs as ApiReturnModel;
       if (result.code == 0) {
         this.layerFields = result.data as LayerFieldsModel[];
+        this.layerFields = this.layerFields.filter(objField => objField?.[ObjectFieldShowType.List]);
         this.getData()
       } else {
         if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
@@ -301,7 +303,8 @@ export class TabsRecordComponent implements OnInit {
   getData() {
     this.objectData = [];
     if (this.allDataTable.length > 0) {
-      const valueToRemove = ["shape", "objectId", "status", "id"];
+      // const valueToRemove = ["shape", "objectId", "status", "id"];
+      const valueToRemove = [];
       const dateFormat = ["statusUpdAt", "updatedAt", "createdAt", "certExpDate", "certIssuedDate", "certExpDate", "certIssuedDate", "time", "endingDate", "startingDate", "startingDate", "year"]
       for (let a = 0; a < valueToRemove.length; a++) {
         this.layerFields = this.layerFields.filter(item => item.code.toLowerCase() !== valueToRemove[a].toLowerCase());
