@@ -667,7 +667,19 @@ export class MapOLService {
         }
       }
       else if (type === DrawType.LineString) {
-        const isContain = this.isLineStringContainsLineString(drawingGeometry as LineString, geometry as LineString);
+        let isContain = false;
+        const lineString = geometry as LineString;
+        if (drawingGeometry?.getType() === DrawType.LineString) {
+          isContain = this.isLineStringContainsLineString(drawingGeometry as LineString, lineString);
+        } else if (drawingGeometry?.getType() === DrawType.Polygon) {
+          const polygon = drawingGeometry as Polygon;
+          isContain = this.isLineStringIntersectPolygon(lineString, polygon) || this.isLineStringWithinPolygon(lineString, polygon);
+        } else {
+          const circle = drawingGeometry as Circle;
+          const polygon = fromCircle(circle);
+          isContain = this.isLineStringIntersectPolygon(lineString, polygon) || this.isLineStringWithinPolygon(lineString, polygon);
+        }
+
         if (isContain && intersectingFeature.getId() !== feature.getId()) {
           features.push(intersectingFeature);
         }
