@@ -494,7 +494,10 @@ export class PopupEditorComponent implements OnInit {
   }
 
   checkDisabledSaveUpdateBtn(lon: string, lat: string) {
-    if (this.selectedLayer.shapeType === DrawType.Polygon) {
+    if (
+      this.selectedLayer.shapeType === DrawType.Polygon ||
+      this.selectedLayer.shapeType === DrawType.LineString
+    ) {
       return false;
     } else {
       if (

@@ -1,8 +1,18 @@
-import { Component, OnInit, Output, EventEmitter, ViewChild, Input } from '@angular/core';
+import {
+  Component,
+  OnInit,
+  Output,
+  EventEmitter,
+  ViewChild,
+  Input,
+} from '@angular/core';
 import { TranslateService } from '@ngx-translate/core';
 import { PerfectScrollbarConfigInterface } from 'ngx-perfect-scrollbar';
 import { PubSubService } from '@core/services/pub-sub/pub-sub.service';
-import { LayerListModel, LayerFieldsModel } from '@shared/models/layerlist.model';
+import {
+  LayerListModel,
+  LayerFieldsModel,
+} from '@shared/models/layerlist.model';
 import { Basic } from '@core/lib/basic';
 import { SelectboxWSearchComponent } from '@reused/selectbox-w-search/selectbox-w-search.component';
 import { SearchService } from '../../shared/services/search.service';
@@ -15,15 +25,15 @@ import { UserPermissionService } from '@app/core/services/permission/services/us
 import { PermissionType } from '@app/core/services/permission/enums/permission.enum';
 import { DecimalPipe } from '@angular/common';
 import { ObjectFieldShowType } from '@app/shared/enums/object-field-show-type.enum';
+import { Subscription } from 'rxjs';
 
 @Component({
   selector: 'search-widget',
   templateUrl: './search-widget.component.html',
   styleUrls: ['./search-widget.component.scss'],
-  providers: [DecimalPipe]
+  providers: [DecimalPipe],
 })
 export class SearchWidgetComponent implements OnInit {
-
   //#region Input, Output
 
   @Input() set inputCurrentRole(value: string) {
@@ -32,7 +42,7 @@ export class SearchWidgetComponent implements OnInit {
 
   @Input() set inputListLayers(value: LayerListModel[]) {
     this.listLayers = value;
-    this.listLayers.forEach(async layer => {
+    this.listLayers.forEach(async (layer) => {
       if (!(await this.checkPermission(layer, this._permissionType)))
         this.listLayers = Basic.removeObj(this.listLayers, layer);
     });
@@ -40,9 +50,14 @@ export class SearchWidgetComponent implements OnInit {
 
   @Input() set inputSelectedLayerFields(value: LayerFieldsModel[]) {
     if (!value) return;
-    this.selectedLayerFields = this.filterNotShowingFields(value, SearchWidgetConfig.notShowingFields);
-    if (this._currentRole === "LGSP") {
-      this.selectedLayerFields = this.filterNotSharingFields(this.selectedLayerFields);
+    this.selectedLayerFields = this.filterNotShowingFields(
+      value,
+      SearchWidgetConfig.notShowingFields
+    );
+    if (this._currentRole === 'LGSP') {
+      this.selectedLayerFields = this.filterNotSharingFields(
+        this.selectedLayerFields
+      );
     }
   }
 
@@ -55,7 +70,8 @@ export class SearchWidgetComponent implements OnInit {
   @Output() onExportDataDrawSearchToExcel = new EventEmitter<object>();
   @Output() onExportDataAttributeSearchToExcel = new EventEmitter<object>();
 
-  @ViewChild(SelectboxWSearchComponent) selectboxWSearchComponent: SelectboxWSearchComponent;
+  @ViewChild(SelectboxWSearchComponent)
+  selectboxWSearchComponent: SelectboxWSearchComponent;
   @ViewChild(SearchboxComponent) searchboxComponent: SearchboxComponent;
 
   //#endregion
@@ -68,8 +84,9 @@ export class SearchWidgetComponent implements OnInit {
 
   private _currentRole: string;
   private _permissionType: PermissionType = PermissionType.view;
+  private onChangeGISValueSubjectEvent$: Subscription;
 
-  widgetSize: string = "md";
+  widgetSize: string = 'md';
 
   scrollbarBody: PerfectScrollbarConfigInterface = { suppressScrollX: false };
   scrollbarConfig: PerfectScrollbarConfigInterface = { suppressScrollX: false };
@@ -79,8 +96,8 @@ export class SearchWidgetComponent implements OnInit {
 
   page: number = 1;
   pageSize: number = 10;
-  sort: string = "asc";
-  sortBy: string = "objectId";
+  sort: string = 'asc';
+  sortBy: string = 'objectId';
 
   listLayers: LayerListModel[] = [];
   selectedLayer: LayerListModel;
@@ -89,10 +106,10 @@ export class SearchWidgetComponent implements OnInit {
   allResults: number = 0;
 
   isSearching: boolean = false;
-  searchKey: string = "";
-  selectboxTitle: string = "search-widget-selectbox_title";
+  searchKey: string = '';
+  selectboxTitle: string = 'search-widget-selectbox_title';
 
-  selectedDrawSearchType: string = "";
+  selectedDrawSearchType: string = '';
   shapeTypes = SearchWidgetConfig.shapeTypes;
   radius: number = 5000;
 
@@ -109,20 +126,41 @@ export class SearchWidgetComponent implements OnInit {
     private authService: AuthService,
     private decimalPipe: DecimalPipe
   ) {
+    this.onChangeGISValueSubjectEvent$ =
+      this.pubSubService.onChangeGISValueSubjectEvent.subscribe((data) => {
+        if (
+          !this.selectedLayer ||
+          (data?.code !== this.selectedLayer?.code &&
+            data?.subCode !== this.selectedLayer?.subCode)
+        )
+          return;
+        this.loadSearchData(
+          this.selectedLayer.code,
+          this.selectedLayer.subCode,
+          this.page,
+          this.sort,
+          this.sortBy,
+          this.searchKey
+        );
+      });
   }
 
   //#endregion
 
   //#region Lifecycle Hook
 
-  ngOnInit(): void { }
+  ngOnInit(): void {}
+
+  ngOnDestroy(): void {
+    this.onChangeGISValueSubjectEvent$.unsubscribe();
+  }
 
   //#endregion
 
   //#region Event
 
   handleChangeTab($event) {
-    this.clearAttributesSearch()
+    this.clearAttributesSearch();
     this.handleClearDrawSearch();
 
     this.selectedLayer = null;
@@ -134,7 +172,8 @@ export class SearchWidgetComponent implements OnInit {
 
     this.page = 1;
     this.selectedLayer = $event.data as LayerListModel;
-    this.isSearchAttributes = typeOfSearch === SearchWidgetConfig.typeOfSearch.attributes;
+    this.isSearchAttributes =
+      typeOfSearch === SearchWidgetConfig.typeOfSearch.attributes;
 
     this.onSelectLayer.emit(this.selectedLayer);
     this.pubSubService.onSelectLayerPub(this.selectedLayer);
@@ -143,7 +182,7 @@ export class SearchWidgetComponent implements OnInit {
   handleRowClick(data) {
     const obj = {
       layer: this.selectedLayer,
-      data: data
+      data: data,
     };
     this.onClickSearchRow.emit(obj);
   }
@@ -151,7 +190,14 @@ export class SearchWidgetComponent implements OnInit {
   handleChangePage($event) {
     this.page = $event as number;
     if (this.isSearchAttributes) {
-      this.loadSearchData(this.selectedLayer.code, this.selectedLayer.subCode, this.page, this.sort, this.sortBy, this.searchKey);
+      this.loadSearchData(
+        this.selectedLayer.code,
+        this.selectedLayer.subCode,
+        this.page,
+        this.sort,
+        this.sortBy,
+        this.searchKey
+      );
     }
   }
 
@@ -161,7 +207,15 @@ export class SearchWidgetComponent implements OnInit {
 
   handleSubmitSearchAttributes() {
     this.page = 1;
-    if (this.selectedLayer) this.loadSearchData(this.selectedLayer.code, this.selectedLayer.subCode, this.page, this.sort, this.sortBy, this.searchKey);
+    if (this.selectedLayer)
+      this.loadSearchData(
+        this.selectedLayer.code,
+        this.selectedLayer.subCode,
+        this.page,
+        this.sort,
+        this.sortBy,
+        this.searchKey
+      );
   }
 
   handleSelectDrawSearchType(type: string) {
@@ -185,7 +239,7 @@ export class SearchWidgetComponent implements OnInit {
   }
 
   handleClearDrawSearch() {
-    this.selectedDrawSearchType = "";
+    this.selectedDrawSearchType = '';
     this.showingResults = [];
     this.onClearDrawSearch.emit();
   }
@@ -199,7 +253,7 @@ export class SearchWidgetComponent implements OnInit {
     const data = {
       data: this.showingResults,
       layer: this.selectedLayer,
-    }
+    };
 
     this.onExportDataDrawSearchToExcel.emit(data);
   }
@@ -208,7 +262,7 @@ export class SearchWidgetComponent implements OnInit {
     const data = {
       searchKey: this.searchKey,
       layer: this.selectedLayer,
-    }
+    };
     this.onExportDataAttributeSearchToExcel.emit(data);
   }
 
@@ -216,36 +270,49 @@ export class SearchWidgetComponent implements OnInit {
 
   //#region Data
 
-  loadSearchData(code: string, subCode: string, page: number, sort: string, sortBy: string, searchKey: string) {
+  loadSearchData(
+    code: string,
+    subCode: string,
+    page: number,
+    sort: string,
+    sortBy: string,
+    searchKey: string
+  ) {
     this.isSearching = true;
 
-    this.searchService.searchListPaging(code, subCode, page, sort, sortBy, searchKey).subscribe(rs => {
-      this.isSearching = false;
+    this.searchService
+      .searchListPaging(code, subCode, page, sort, sortBy, searchKey)
+      .subscribe(
+        (rs) => {
+          this.isSearching = false;
 
-      const result = rs as ApiReturnModel;
-      const data = result.data as ListPagingModel;
+          const result = rs as ApiReturnModel;
+          const data = result.data as ListPagingModel;
 
-      this.allResults = data.totalElements;
-      this.showingResults = [];
+          this.allResults = data.totalElements;
+          this.showingResults = [];
 
-      if (result.code == 0) {
-        if (data.content?.length) {
-          for (const item of data.content) {
-            const obj = this.resultDataProcessing(item);
-            this.showingResults.push(obj);
+          if (result.code == 0) {
+            if (data.content?.length) {
+              for (const item of data.content) {
+                const obj = this.resultDataProcessing(item);
+                this.showingResults.push(obj);
+              }
+            }
+          } else {
+            if (!this.authService.checkInvalidResponse(result))
+              this.toast.error(result.message);
           }
+        },
+        (error) => {
+          this.isSearching = false;
+          this.toast.error(error.message);
         }
-      } else {
-        if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
-      }
-    }, error => {
-      this.isSearching = false;
-      this.toast.error(error.message);
-    })
+      );
   }
 
   async checkPermission(objClass: LayerListModel, type: PermissionType) {
-    return await this.userPermService.checkPermissionForMap(objClass, type)
+    return await this.userPermService.checkPermissionForMap(objClass, type);
   }
 
   //#endregion
@@ -261,7 +328,7 @@ export class SearchWidgetComponent implements OnInit {
   close() {
     this.isHiddenSearchWidget = true;
     this.selectedLayer = null;
-    this.clearAttributesSearch()
+    this.clearAttributesSearch();
     this.handleClearDrawSearch();
     this.onClose.emit();
   }
@@ -277,7 +344,7 @@ export class SearchWidgetComponent implements OnInit {
   clearAttributesSearch() {
     if (this.searchboxComponent) this.searchboxComponent.refresh();
 
-    this.searchKey = "";
+    this.searchKey = '';
     this.showingResults = [];
     this.allResults = 0;
   }
@@ -295,37 +362,50 @@ export class SearchWidgetComponent implements OnInit {
     let obj = {};
     for (let field of this.selectedLayerFields) {
       let code = Basic.lowercaseFirstLetter(field.code);
-      let value = "";
+      let value = '';
       if (item[code]) {
-        if (typeof item[code] === "object" && code === "shape") value = item[code];
-        else if (typeof item[code] === "object" && item[code].name) value = item[code].name;
-        else if (typeof item[code] === "object" && item[code].length === 0) value = 'global_false';
-        else if (typeof item[code] === "object" && item[code].length > 0) value = 'global_true';
-        else if (typeof item[code] === "string" || typeof item[code] === "number") value = item[code];
+        if (typeof item[code] === 'object' && code === 'shape')
+          value = item[code];
+        else if (typeof item[code] === 'object' && item[code].name)
+          value = item[code].name;
+        else if (typeof item[code] === 'object' && item[code].length === 0)
+          value = 'global_false';
+        else if (typeof item[code] === 'object' && item[code].length > 0)
+          value = 'global_true';
+        else if (
+          typeof item[code] === 'string' ||
+          typeof item[code] === 'number'
+        )
+          value = item[code];
 
-        if (['int', 'long', 'float', 'double'].includes(field.dataType)) value = this.decimalPipe.transform(item[code], '1.0-10');
+        if (['int', 'long', 'float', 'double'].includes(field.dataType))
+          value = this.decimalPipe.transform(item[code], '1.0-10');
       } else {
         value = 'global_no-infor';
       }
       obj[code] = {
         name: field.name,
-        value: value
-      }
+        value: value,
+      };
     }
     return obj;
   }
 
-  filterNotShowingFields(fields: LayerFieldsModel[], notShowingFields: string[]): LayerFieldsModel[] {
+  filterNotShowingFields(
+    fields: LayerFieldsModel[],
+    notShowingFields: string[]
+  ): LayerFieldsModel[] {
     // const result = fields.filter(field => !notShowingFields.includes(field.code));
-    const result = fields.filter(objField => objField?.[ObjectFieldShowType.List]);
+    const result = fields.filter(
+      (objField) => objField?.[ObjectFieldShowType.List]
+    );
     return result;
   }
 
   filterNotSharingFields(fields: LayerFieldsModel[]): LayerFieldsModel[] {
-    const result = fields.filter(field => field.allowShare === 1);
+    const result = fields.filter((field) => field.allowShare === 1);
     return result;
   }
 
   //#endregion
-
 }

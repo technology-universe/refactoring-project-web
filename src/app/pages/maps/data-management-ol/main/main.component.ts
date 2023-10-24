@@ -1017,6 +1017,7 @@ export class MainComponent implements AfterViewInit {
 
   handleSubmitPopupCreate($event) {
     const data = $event;
+    this.pubSubService.onChangeGISValue(this._selectedLayerToEditor);
     const obj = this._dataProcessingForActionObj(data);
     //create shape
     obj['shape'] = this._coordinateData.shape;
@@ -1031,6 +1032,7 @@ export class MainComponent implements AfterViewInit {
 
   handleSavePopupUpdate($event) {
     const data = $event.data;
+    this.pubSubService.onChangeGISValue(this._selectedLayerToUpdate);
     const obj = this._dataProcessingForActionObj(data) as any;
 
     if (this._selectedLayerToUpdate.shapeType === DrawType.Point) {
@@ -1062,6 +1064,10 @@ export class MainComponent implements AfterViewInit {
   }
 
   handleDeleteFeature($event) {
+    this.pubSubService.onChangeGISValue($event);
+    
+    this.basicService.setParamsURL({});
+
     const layerCode = $event.code;
     const layerSubCode = $event.subCode;
     const layer = this.listLayers.find(element => element.code === layerCode && element.subCode === layerSubCode);
@@ -1544,7 +1550,7 @@ export class MainComponent implements AfterViewInit {
         if (!shape) return;
 
         const type = shape['type'];
-        const coordinates = type === DrawType.Point ? [...shape['coordinates'], ...shape['coordinates']] : new Polygon(shape['coordinates']).getExtent();
+        const coordinates = type === DrawType.Point ? [...shape['coordinates'], ...shape['coordinates']] : type === DrawType.Point ? new Polygon(shape['coordinates']).getExtent() : new LineString(shape['coordinates']).getExtent();
         this.mapService.reloadTileByExtent(this._view, this._dataLayer.getSource(), coordinates, type);
       } else {
         if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
