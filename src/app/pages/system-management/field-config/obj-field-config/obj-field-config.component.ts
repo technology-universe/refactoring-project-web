@@ -115,14 +115,16 @@ export class ObjFieldConfigComponent implements OnInit {
 
     const data = {
       listId: this.layerAttributes
-        .filter((layer) => layer?.[showType] !== value)
+        .filter((layer) => layer?.componentUI && layer?.[showType] !== value)
         .map((layer) => layer.id),
       [showType]: value.toString(),
     };
     this._update(
       data,
       () => {
-        this.layerAttributes.forEach((attr) => (attr[showType] = value));
+        this.layerAttributes
+          .filter((layer) => layer?.componentUI)
+          .forEach((attr) => (attr[showType] = value));
       },
       () => {
         checkBox.checked = !checkBox.checked;
@@ -212,6 +214,10 @@ export class ObjFieldConfigComponent implements OnInit {
 
   isLDG() {
     return this._basicService.isActiveForLDG();
+  }
+
+  isDisable(item: LayerFieldsModel) {
+    return !item?.componentUI;
   }
 
   //#endregion

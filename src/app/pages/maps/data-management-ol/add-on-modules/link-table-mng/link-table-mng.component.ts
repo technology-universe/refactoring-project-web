@@ -58,6 +58,7 @@ export class LinkTableMngComponent implements OnInit {
   childData: ChildTableModel = new ChildTableModel;
   childLayer: LayerListModel = new LayerListModel;
   childFields: any[] = [];
+  showingFields: any[] = [];
   // notShowingFields: string[] = ["code", "businesscode", "id", "createdat", "updatedat", "statusupdat", "shape", "objectid", "chemicaldangers"];
   notShowingFields: string[] = [];
 
@@ -103,6 +104,7 @@ export class LinkTableMngComponent implements OnInit {
     this.childLayer = new LayerListModel;
     this.isShowMap = false;
     this.childFields = [];
+    this.showingFields = [];
     this.parentData = null;
     this.showingData = [];
     this.searchKey = "";
@@ -146,7 +148,7 @@ export class LinkTableMngComponent implements OnInit {
       let result = rs as ApiReturnModel;
       if (result.code == 0) {
         this.childFields = result.data;
-        this.childFields = this.childFields.filter(objField => objField?.[ObjectFieldShowType.List]);
+        this.showingFields = this.childFields.filter(objField => objField?.componentUI && objField?.[ObjectFieldShowType.List]);
         this.customChildField();
       } else {
         if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);

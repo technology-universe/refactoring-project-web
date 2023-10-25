@@ -15,7 +15,7 @@
             <strong>{{"global-infor" | translate}} {{childData.name}}</strong>
             <perfect-scrollbar style="height: calc(100% - 3rem);" [config]="scrollbarConfig">
                 <div class="container-fluid">
-                    <div class="row align-items-center" *ngFor="let item of childFields">
+                    <div class="row align-items-center" *ngFor="let item of showingFields">
                         <ng-container>
                             <div class="col-6">
                                 <label class="title">{{item.name}}:</label>

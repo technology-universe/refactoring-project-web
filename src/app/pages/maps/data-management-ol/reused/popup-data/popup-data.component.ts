@@ -265,7 +265,7 @@ export class PopupDataComponent implements OnInit {
         if (result.code == 0) {
           this._currentLayerFields = result.data as LayerFieldsModel[];
           this._currentLayerFields = this._currentLayerFields.filter(
-            (objField) => objField?.[ObjectFieldShowType.View]
+            (objField) => objField?.componentUI && objField?.[ObjectFieldShowType.View]
           );
           this.checkNotSharingFields(this._currentLayerFields);
         } else {

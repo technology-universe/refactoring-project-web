@@ -290,7 +290,7 @@ export class TabsRecordComponent implements OnInit {
       let result = rs as ApiReturnModel;
       if (result.code == 0) {
         this.layerFields = result.data as LayerFieldsModel[];
-        this.layerFields = this.layerFields.filter(objField => objField?.[ObjectFieldShowType.List]);
+        this.layerFields = this.layerFields.filter(objField => objField?.componentUI && objField?.[ObjectFieldShowType.List]);
         this.getData()
       } else {
         if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);

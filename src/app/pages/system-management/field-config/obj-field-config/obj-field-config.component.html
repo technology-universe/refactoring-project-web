@@ -328,6 +328,7 @@
                         <input
                           type="checkbox"
                           class="form-check-input my-auto"
+                          [disabled]="isDisable(attr)"
                           [checked]="
                             isChecked(attr, OBJECT_FIELD_SHOW_TYPE.List)
                           "
@@ -346,6 +347,7 @@
                         <input
                           type="checkbox"
                           class="form-check-input my-auto"
+                          [disabled]="isDisable(attr)"
                           [checked]="
                             isChecked(attr, OBJECT_FIELD_SHOW_TYPE.View)
                           "
@@ -364,6 +366,7 @@
                         <input
                           type="checkbox"
                           class="form-check-input my-auto"
+                          [disabled]="isDisable(attr)"
                           [checked]="
                             isChecked(attr, OBJECT_FIELD_SHOW_TYPE.Create)
                           "
@@ -382,6 +385,7 @@
                         <input
                           type="checkbox"
                           class="form-check-input my-auto"
+                          [disabled]="isDisable(attr)"
                           [checked]="
                             isChecked(attr, OBJECT_FIELD_SHOW_TYPE.Update)
                           "

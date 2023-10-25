@@ -31,6 +31,7 @@ export class MapModalComponent implements OnInit {
 
   childData: ChildTableModel = new ChildTableModel;
   childFields: LayerFieldsModel[] = [];
+  showingFields: LayerFieldsModel[] = [];
   // notShowingFields: string[] = ["id", "createdat", "updatedat", "statusupdat", "shape"];
   notShowingFields: string[] = [];
   showingData: any;
@@ -104,7 +105,7 @@ export class MapModalComponent implements OnInit {
       let result = rs as ApiReturnModel;
       if (result.code == 0) {
         this.childFields = result.data as LayerFieldsModel[];
-        this.childFields = this.childFields.filter(objField => objField?.[ObjectFieldShowType.List]);
+        this.showingFields = this.childFields.filter(objField => objField?.componentUI && objField?.[ObjectFieldShowType.List]);
         for (let field of this.childFields){
           if (this.notShowingFields.includes(field.code.toLowerCase())) this.childFields = Basic.removeObj(this.childFields, field);
         }

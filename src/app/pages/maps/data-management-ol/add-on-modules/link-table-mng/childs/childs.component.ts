@@ -49,6 +49,7 @@ export class ChildsComponent implements OnInit {
   //child of link table
   childLayer: LayerListModel = new LayerListModel;
   childFields: LayerFieldsModel[] = [];
+  showingFields: LayerFieldsModel[] = [];
   // notShowingFields: string[] = ["id", "createdat", "updatedat", "statusupdat", "shape", "district", "ward", "objectid"];
   notShowingFields: string[] = [];
 
@@ -89,6 +90,7 @@ export class ChildsComponent implements OnInit {
     this.showingData = [];
     this.searchKey = "";
     this.childFields = [];
+    this.showingFields = [];
     this.childObjClassCode = "";
     this.grandLayer = new LayerListModel;
     this.grandData = null;
@@ -135,7 +137,7 @@ export class ChildsComponent implements OnInit {
       let result = rs as ApiReturnModel;
       if (result.code == 0) {
         this.childFields = result.data as LayerFieldsModel[];
-        this.childFields = this.childFields.filter(objField => objField?.[ObjectFieldShowType.List]);
+        this.showingFields = this.childFields.filter(objField => objField?.componentUI && objField?.[ObjectFieldShowType.List]);
         for (let field of this.childFields){
           if (this.notShowingFields.includes(field.code.toLowerCase()) || !field.componentUI) this.childFields = Basic.removeObj(this.childFields, field);
         }

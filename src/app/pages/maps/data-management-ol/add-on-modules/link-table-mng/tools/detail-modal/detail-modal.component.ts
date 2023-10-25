@@ -69,7 +69,7 @@ export class DetailModalComponent implements OnInit {
       let result = rs as ApiReturnModel;
       if (result.code == 0) {
         this.childFields = result.data as LayerFieldsModel[];
-        this.childFields = this.childFields.filter(objField => objField?.[ObjectFieldShowType.View]);
+        this.childFields = this.childFields.filter(objField => objField?.componentUI && objField?.[ObjectFieldShowType.View]);
         this.getChemicalDangerFields();
       } else {
         if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
