@@ -209,7 +209,7 @@ export class ObjFieldConfigComponent implements OnInit {
   }
 
   isChecked(item: LayerFieldsModel, showType: ObjectFieldShowType) {
-    return item?.[showType];
+    return item?.componentUI && item?.[showType];
   }
 
   isLDG() {
