@@ -1,0 +1,104 @@
+<ng-template #multiUploadFileModal let-modal>
+  <div class="modal-header bg-white">
+    <h5 class="modal-title">{{ modalTitle | translate }}</h5>
+    <button
+      type="button"
+      class="close"
+      data-dismiss="modal"
+      aria-label="Close"
+      (click)="handleClose($event)"
+    >
+      <span aria-hidden="true">&times;</span>
+    </button>
+  </div>
+  <div class="modal-body bg-white">
+    <perfect-scrollbar
+      [config]="scrollbarConfig"
+      style="height: calc(100vh - 14rem)"
+    >
+      <div class="mb-2">
+        <div *ngIf="listObjFieldComponent" class="popup-content">
+          <div class="container-fluid">
+            <div class="row">
+              <div class="col-lg-6 col-12 pr-3">
+                <auto-form
+                  [data]="_returnData"
+                  [isCreatePage]="!dataId"
+                  (onFormChange)="handleFormChange($event)"
+                ></auto-form>
+
+                <div class="row popup-row align-items-center">
+                  <div class="col-5 p-1 pt-1">
+                    <span class="popup-content-title font-weight-bold">{{
+                      'dashboard-componet-icon' | translate
+                    }}</span
+                    ><span class="text-danger"> *</span>:
+                  </div>
+                  <div class="col-7 p-1">
+                    <div class="icon-input">
+                      <div>
+                        <input
+                          class="form-control"
+                          [value]="icon"
+                          [iconPicker]="icon"
+                          [ipPosition]="'top'"
+                          [ipIconPack]="['fa']"
+                          [ipWidth]="'250px'"
+                          [ipPlaceHolder]="'Chọn biểu tượng'"
+                          [ipIconSize]="'24px'"
+                          [ipFallbackIcon]="fallbackIcon"
+                          [readOnly]="true"
+                          (iconPickerSelect)="handleIconPickerSelect($event)"
+                        />
+                      </div>
+                      <span class="input-group-addon"
+                        ><em
+                          [ngClass]="icon ? icon : fallbackIcon"
+                          class="fa-2x"
+                        ></em
+                      ></span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div class="col-lg-6 col-12">
+                <ng-container *ngIf="componentType">
+                  <obj-class-selection
+                    [listObjClass]="listObjClass"
+                    [selectedObjClassId]="selectedObjClassId"
+                    (onSelectedObjClass)="handleSelectedObjClass($event)"
+                    class="w-100"
+                  ></obj-class-selection>
+                  <obj-field-config
+                    *ngIf="componentType !== 'grid'"
+                    class="w-100"
+                    [listObjField]="listObjField"
+                    [selectedObjFieldId]="selectedObjFieldId"
+                    (onSelectRow)="handleSelectedObjField($event)"
+                  ></obj-field-config>
+                  <multi-obj-field-config
+                    *ngIf="componentType === 'grid'"
+                    class="w-100"
+                    [listObjField]="listObjField"
+                    [listSelectedObjFieldCode]="listSelectedObjFieldCode"
+                    (onSelectRows)="handleSelectedObjFields($event)"
+                  ></multi-obj-field-config>
+                </ng-container>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </perfect-scrollbar>
+  </div>
+  <div class="modal-footer bg-white">
+    <button
+      type="button"
+      class="btn btn-success mr-2 p-2"
+      [disabled]="!checkDataRequirement().isValid"
+      (click)="handleSubmit($event)"
+    >
+      {{ 'global_submit' | translate }}
+    </button>
+  </div>
+</ng-template>

@@ -14,16 +14,15 @@
                 <span class="badge---badge-success"><strong class="font-8">{{'global_amount' | translate }} : {{allData.length}}</strong></span>
             </div>
             <div class="table-responsive">
-                <perfect-scrollbar [config]="scrollbarConfig" style="height: calc(100vh - 20.5em);"  *ngIf="showingData.length > 0">
+                <perfect-scrollbar [config]="scrollbarConfig" style="height: calc(100vh - 20em);"  *ngIf="showingData.length > 0">
                     <table class="table table-borderless table-hover">
                         <tbody *ngIf="showingData.length > 0">
                             <tr *ngFor="let groupPerm of showingData" 
                                 [ngClass]="{ 'active-row' : selectedGroupPermissionId === groupPerm.id}" 
                                 style="cursor: pointer;" 
                                 (click)="onSelect(groupPerm)">
-                                
                                 <td style="height: 45px;">{{groupPerm.name}}</td>                                     
-                                <td class="middle-right" style="width: 70px;">
+                                <td class="middle-right">
                                     <button class="btn btn-action hover-show" *ngIf="groupPerm.status == 1" title="{{'global_lock' | translate}}" (click)="changeStatus(groupPerm.id, false)"><span class="mdi mdi-lock text-warning"></span></button>
                                     <button class="btn btn-action hover-show" *ngIf="groupPerm.status == 0" title="{{'global_unlock' | translate}}" (click)="changeStatus(groupPerm.id, true)"><span class="mdi mdi-lock-open text-info"></span></button>
                                     <button class="btn btn-action hover-show" title="{{'global_edit' | translate}}" (click)="openUpdateModal(groupPerm.id)"><span class="mdi mdi-pencil text-primary"></span></button>
@@ -42,7 +41,7 @@
     <div class="card-footer" *ngIf="allData.length">
         <ngb-pagination 
             [(page)]="page" (pageChange)="changePage($event)"
-            [pageSize]="pageSize" [collectionSize]="allData.length" [boundaryLinks]="false" [maxSize]="3" [rotate]="true" [ellipses]="false"
+            [pageSize]="pageSize" [collectionSize]="allData.length" [boundaryLinks]="true" [maxSize]="3" [rotate]="true" [ellipses]="false"
             aria-label="Default pagination" class="pagination-rounded d-flex justify-content-end">
         </ngb-pagination> 
     </div>

@@ -1,0 +1,309 @@
+<div *ngFor="let item of data | keyvalue : orderBySeqNumber">
+  <div
+    *ngIf="
+      !item?.value?.parentMeasureCmbUI?.isMeasureUnit && item.value.componentUi
+    "
+  >
+    <div
+      [hidden]="
+        !checkConstraintFieldByAnother(
+          item.value.parentCode,
+          item.value.parentCondition
+        )
+      "
+    >
+      <div
+        *ngIf="
+          isCreatePage ||
+          (!isCreatePage && (item.key != 'Code' || item.key != 'code'))
+        "
+        class="row popup-row align-items-center"
+      >
+        <div class="col-5 p-1 pt-1">
+          <span class="popup-content-title font-weight-bold">{{
+            item.value.name
+          }}</span
+          ><span
+            *ngIf="item.value.required === 1 || item.value.required === 3"
+            class="text-danger"
+          >
+            *</span
+          >:
+        </div>
+        <div
+          class="col-7 p-1 {{ getUnitField(item.key) ? 'div-unit-field' : '' }}"
+        >
+          <input
+            *ngIf="
+              item.value.componentUi === 'InputText' &&
+              item.value.type === 'string'
+            "
+            [disabled]="isInputDisabled(item)"
+            [autofocus]="checkFirstInputKey(item.key)"
+            [(ngModel)]="item.value.value"
+            (ngModelChange)="onChangeInput()"
+            class="form-control mb-2"
+            type="text"
+          />
+          <input
+            *ngIf="
+              item.value.componentUi === 'InputText' &&
+              item.value.type === 'uuid'
+            "
+            [disabled]="isInputDisabled(item)"
+            [autofocus]="checkFirstInputKey(item.key)"
+            [(ngModel)]="item.value.value"
+            (ngModelChange)="onChangeInput()"
+            class="form-control mb-2"
+            type="text"
+            [mask]="'A{8}-A{4}-A{4}-A{4}-A{12}'"
+            [showMaskTyped]="true"
+          />
+          <input
+            *ngIf="
+              item.value.componentUi === 'InputText' &&
+              item.value.type === 'int'
+            "
+            [autofocus]="checkFirstInputKey(item.key)"
+            [ngModel]="item.value.value | number : '1.0-0'"
+            (ngModelChange)="item.value.value = $event"
+            type="text"
+            class="form-control mb-2"
+            [mask]="'separator.0'"
+          />
+          <input
+            *ngIf="
+              item.value.componentUi === 'InputText' &&
+              (item.value.type === 'double' ||
+                item.value.type === 'float' ||
+                item.value.type === 'decimal')
+            "
+            [autofocus]="checkFirstInputKey(item.key)"
+            [ngModel]="item.value.value | number : '1.0-10'"
+            (ngModelChange)="item.value.value = $event"
+            type="text"
+            class="form-control mb-2"
+            [mask]="'separator'"
+          />
+          <textarea
+            *ngIf="item.value.componentUi === 'TextArea'"
+            [disabled]="isInputDisabled(item)"
+            [autofocus]="checkFirstInputKey(item.key)"
+            [(ngModel)]="item.value.value"
+            (ngModelChange)="onChangeInput()"
+            class="form-control mb-2"
+            rows="4"
+          ></textarea>
+          <input
+            *ngIf="item.value.componentUi === 'TextView'"
+            disabled="true"
+            autofocus="false"
+            [(ngModel)]="item.value.value"
+            class="form-control mb-2"
+            type="text"
+          />
+          <input
+            *ngIf="item.value.componentUi === 'Calendar(Date)'"
+            [disabled]="isInputDisabled(item)"
+            [(ngModel)]="item.value.value"
+            (ngModelChange)="onChangeInput()"
+            type="date"
+            class="form-control mb-2 pt-0 pb-0"
+          />
+          <input
+            *ngIf="item.value.componentUi === 'Calendar(DateTime)'"
+            [disabled]="isInputDisabled(item)"
+            [(ngModel)]="item.value.value"
+            (ngModelChange)="onChangeInput()"
+            type="datetime-local"
+            class="form-control mb-2 pt-0 pb-0"
+          />
+          <input
+            *ngIf="item.value.componentUi === 'Calendar(Time)'"
+            [disabled]="isInputDisabled(item)"
+            [(ngModel)]="item.value.value"
+            (ngModelChange)="onChangeInput()"
+            type="time"
+            class="form-control mb-2 pt-0 pb-0"
+          />
+          <div
+            *ngIf="item.value.componentUi === 'Combobox(SingleChoice)'"
+            class="mb-2"
+          >
+            <auto-form-selectbox-w-search
+              [disabled]="isInputDisabled(item)"
+              [apiUrl]="getApiUrlComponent(item)"
+              [formData]="data"
+              [parentCmbUI]="item.value.parentCmbUI"
+              [currentValue]="item.value.value"
+              (onSelect)="onSelect($event, item); onChangeSelectbox()"
+            ></auto-form-selectbox-w-search>
+          </div>
+          <div
+            *ngIf="item.value.componentUi === 'Combobox(MultiChoice)'"
+            class="mb-2"
+          >
+            <auto-form-multi-choice
+              [disabled]="isInputDisabled(item)"
+              [searchId]="'searchForSelectMultiChoice'"
+              [apiUrl]="getApiUrlComponent(item)"
+              [currentValue]="item.value.value"
+              (onSelect)="item.value.value = $event; onChangeInput()"
+            >
+            </auto-form-multi-choice>
+          </div>
+
+          <input
+            *ngIf="item.value.componentUi === 'GeoPoint'"
+            [value]="
+              item?.value?.value?.coordinates
+                ? item?.value?.value?.coordinates
+                : ''
+            "
+            [readonly]="true"
+            placeholder="{{ 'global_longitude' | translate }}, {{
+              'global_latitude' | translate
+            }}"
+            title="{{ 'global_longitude' | translate }}, {{
+              'global_latitude' | translate
+            }}"
+            type="text"
+            class="form-control mb-2 pt-0 pb-0"
+          />
+
+          <textarea
+            *ngIf="item.value.componentUi === 'GeoPolygon'"
+            [value]="
+              item?.value?.value?.coordinates
+                ? item?.value?.value?.coordinates
+                : ''
+            "
+            [readonly]="true"
+            rows="5"
+            placeholder="{{ 'global_longitude' | translate }} 1, {{
+              'global_latitude' | translate
+            }} 1, {{ 'global_longitude' | translate }} 2, {{
+              'global_latitude' | translate
+            }} 2, {{ 'global_longitude' | translate }} 3, {{
+              'global_latitude' | translate
+            }} 3, ..."
+            title="{{ 'global_longitude' | translate }} 1, {{
+              'global_latitude' | translate
+            }} 1, {{ 'global_longitude' | translate }} 2, {{
+              'global_latitude' | translate
+            }} 2, {{ 'global_longitude' | translate }} 3, {{
+              'global_latitude' | translate
+            }} 3, ..."
+            class="form-control mb-2 pt-0 pb-0"
+          ></textarea>
+
+          <div *ngIf="unitField" class="row unit-field">
+            <div class="col-5 p-1">
+              <span class="popup-content-title font-weight-bold">{{
+                unitField.value.name
+              }}</span
+              ><span
+                *ngIf="
+                  unitField.value.required === 1 ||
+                  unitField.value.required === 3
+                "
+                class="text-danger"
+              >
+                *</span
+              >:
+            </div>
+            <div class="col-7 p-1">
+              <div
+                *ngIf="unitField.value.componentUi === 'Combobox(SingleChoice)'"
+                class="mb-2"
+              >
+                <auto-form-selectbox-w-search
+                  [apiUrl]="unitField.value.apiUrl"
+                  [formData]="data"
+                  [parentCmbUI]="unitField.value.parentCmbUI"
+                  [currentValue]="unitField.value.value"
+                  (onSelect)="
+                    onSelectUnitField($event, getUnitField(item.key));
+                    onChangeSelectbox()
+                  "
+                ></auto-form-selectbox-w-search>
+              </div>
+              <div
+                *ngIf="unitField.value.componentUi === 'Combobox(MultiChoice)'"
+                class="mb-2"
+              >
+                <auto-form-multi-choice
+                  [searchId]="'searchForSelectMultiChoice'"
+                  [apiUrl]="unitField.value.apiUrl"
+                  [currentValue]="unitField.value.value"
+                  (onSelect)="
+                    onSelectUnitField($event, getUnitField(item.key));
+                    onChangeInput()
+                  "
+                >
+                </auto-form-multi-choice>
+              </div>
+            </div>
+          </div>
+
+          <div
+            *ngIf="
+              validate(
+                item.value.regex,
+                item.value.value,
+                item.value.maxSize,
+                item.value.minSize,
+                item.value.maxValue,
+                item.value.minValue
+              )
+            "
+            class="error-status"
+          >
+            {{ item.value.name }}
+            {{
+              validate(
+                item.value.regex,
+                item.value.value,
+                item.value.maxSize,
+                item.value.minSize,
+                item.value.maxValue,
+                item.value.minValue
+              )
+            }}
+          </div>
+        </div>
+        <div
+          *ngIf="
+            ((!isCreatePage && item?.value?.value?.coordinates) ||
+              isCreatePage) &&
+            (item.value.componentUi === 'GeoPoint' ||
+              item.value.componentUi === 'GeoPolygon')
+          "
+          class="col-12 p-1"
+        >
+          <div class="content-wrapper">
+            <div class="row">
+              <div class="col-md-12 col-12 p-1 stretch-card">
+                <div class="card full-height">
+                  <div class="card-body" style="padding: 0 !important">
+                    <map
+                      [shapeType]="
+                        item.value.componentUi === 'GeoPoint'
+                          ? drawType.Point
+                          : item.value.componentUi === 'GeoPolygon'
+                          ? drawType.Polygon
+                          : ''
+                      "
+                      [coordinates]="item?.value?.value?.coordinates"
+                      (onMapClick)="onGetCoord($event, item)"
+                    ></map>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

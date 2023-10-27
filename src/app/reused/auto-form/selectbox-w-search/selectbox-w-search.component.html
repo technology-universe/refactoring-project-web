@@ -1,20 +1,77 @@
-<div ngbDropdown class="d-inline-block custom-dropdown-menu">
-    <button class="dropdown-menu-toggle" id="dropdownSelectbox" [disabled]="disabled" (click)="onClickDropdown()" ngbDropdownToggle>
-        <span class="text-overflow pl-3" title="{{ title | translate}}">{{ title | translate}}</span>
-        <em class="mdi mdi-chevron-down dropdown-icon"></em>
-    </button>
-    <div ngbDropdownMenu aria-labelledby="dropdownSelectbox">
-        <div class="dropdown-input pl-2 pr-2 mb-2">
-            <searchbox [id]='searchId' [value]="searchKey" (onSearch)="onKeyUpSearch($event)"></searchbox>
-        </div>
-        <perfect-scrollbar class="scrollView perf-scrollbar" fxFlex="auto" [config]="scrollbarConfig">
-            <div *ngFor="let item of showingData">
-                <div ngbDropdownItem class="row ml-2 dropdown-items" (click)="selectedRow(item)">
-                    <div class="col-12 text-overflow" title="{{item.name}}">
-                        {{item.name}}
-                    </div>
-                </div>
-            </div>
-        </perfect-scrollbar>
-    </div>
-</div>
+<p-dropdown
+  [options]="showingData"
+  [optionValue]="'code'"
+  [optionLabel]="'name'"
+  [(ngModel)]="currentValue"
+  [placeholder]="title"
+  [virtualScroll]="true"
+  [itemSize]="31"
+  [filter]="true"
+  [styleClass]="'w-100'"
+  [disabled]="disabled"
+  class="singleselect-custom-virtual-scroll"
+  (onChange)="handleSelectRow($event)"
+>
+  <ng-template let-data pTemplate="item">
+    <ng-template
+      #itemTemplate
+      let-style="style"
+      let-className="className"
+      let-content="content"
+    >
+      <div
+        [style]="
+          'margin: -0.5rem -1rem; ' +
+          (!content ? 'height: 2.572rem; ' : '') +
+          style
+        "
+        [class]="'pl-3 pr-3 pt-2 pb-2 ' + className"
+      >
+        {{ content }}
+      </div>
+    </ng-template>
+    <ng-container
+      *ngIf="renderHTML(data)"
+      [ngTemplateOutlet]="itemTemplate"
+      [ngTemplateOutletContext]="renderHTML(data)"
+    >
+    </ng-container>
+    <ng-container *ngIf="!renderHTML(data)">{{ data?.name }}</ng-container>
+  </ng-template>
+  <ng-template let-data pTemplate="selectedItem">
+    <ng-template
+      #itemTemplate
+      let-style="style"
+      let-className="className"
+      let-content="content"
+    >
+      <div
+        [style]="
+          'margin: -0.5rem -1rem; ' +
+          (!content ? 'height: 2.572rem; ' : '') +
+          style
+        "
+        [class]="'pl-3 pr-3 pt-2 pb-2 ' + className"
+      >
+        {{ content }}
+      </div>
+    </ng-template>
+    <ng-container
+      *ngIf="renderHTML(data)"
+      [ngTemplateOutlet]="itemTemplate"
+      [ngTemplateOutletContext]="renderHTML(data)"
+    >
+    </ng-container>
+    <ng-container *ngIf="!renderHTML(data)">{{ data?.name }}</ng-container>
+  </ng-template>
+  <ng-template pTemplate="empty">
+    <em class="font-8 not-found-content">{{
+      'global_not-found' | translate
+    }}</em>
+  </ng-template>
+  <ng-template pTemplate="emptyfilter">
+    <em class="font-8 not-found-content">{{
+      'global_not-found' | translate
+    }}</em>
+  </ng-template></p-dropdown
+>

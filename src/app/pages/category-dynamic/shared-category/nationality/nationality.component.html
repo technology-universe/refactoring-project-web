@@ -1,0 +1,52 @@
+<div class="detail-page">
+    <app-spinner *ngIf="isLoading"></app-spinner>
+
+    <div class="row">
+        <div class="col-12">
+            <div class="group-right-items row">
+                <form class="app-search mr-2">
+                    <div class="position-relative">
+                        <searchbox [id]='"searchNationality"' [value]="searchKey" (onSearch)="search($event)"></searchbox>
+                    </div>
+                </form>
+                <button *ngIf="isAdmin()" (click)="syncConfig()" class="btn btn-warning btnHeader"><em class="mdi mdi-sync"></em> {{"log_system-sync" | translate}}</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="row">
+        <div class="col-12 text-right">
+            <span class="badge---badge-success"><strong class="font-8">{{'global_amount' | translate }} : {{allNationalitys.length}}</strong></span>
+        </div>
+        <div class="col-12">
+            <div class="table-responsive">
+                <perfect-scrollbar [config]="scrollbarConfig" style="height: calc(100vh - 18em);" *ngIf="allNationalitys.length > 0">
+                    <table class="table table-hover">
+                        <thead class="table-light">
+                            <tr class="header-table-fix">
+                                <th style="width: 40%">{{'category-nationality-code2' | translate}}</th>
+                                <th>{{'category-nationality-name' | translate}}</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr *ngFor="let nationality of allNationalitys | slice: (page-1) * pageSize : page * pageSize">
+                                <td style="height: 45px;">{{nationality.code2}}</td>
+                                <td>{{nationality.name}}</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </perfect-scrollbar>
+                <div class="mt-2" *ngIf="allNationalitys.length == 0">
+                    <em class="not-found-content">{{'global_not-found' | translate}}</em>
+                </div>
+                <ngb-pagination *ngIf="allNationalitys?.length > 0" [(page)]="page" [pageSize]="pageSize" [collectionSize]="allNationalitys.length"
+                    [boundaryLinks]="true" aria-label="Default pagination"
+                    class="pt-1 pagination-rounded d-flex justify-content-end" [maxSize]="5" [rotate]="true"
+                    [ellipses]="false"></ngb-pagination>
+            </div>
+        </div>
+    </div>
+</div>
+<confirm-sync-modal (onClick)="submit()" [title]="title" 
+                    [content]="subTitle"
+                    [isHide]="isHide"></confirm-sync-modal>

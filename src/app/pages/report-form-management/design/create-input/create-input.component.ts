@@ -20,7 +20,7 @@ import {
   ModalDismissReasons,
   NgbModalRef,
 } from '@ng-bootstrap/ng-bootstrap';
-import { MathFormulaType } from '@app/shared/enums/math-formula-type';
+import { MathFormulaType } from '@app/shared/enums/math-formula-type.enum';
 import { LayerFieldsModel } from '@app/shared/models/layerlist.model';
 import { FormulaModel } from '@app/shared/models/formula.model';
 
@@ -91,7 +91,7 @@ export class CreateInputComponent implements OnInit {
       code: new FormControl('', [Validators.required]),
       name: new FormControl('', [Validators.required]),
       mathFormula: new FormControl('', []),
-      description: new FormControl('', []),
+      description: new FormControl('', [Validators.maxLength(250)]),
       reportFormCode: new FormControl(null, []),
     });
   }
@@ -116,7 +116,7 @@ export class CreateInputComponent implements OnInit {
               'report_form_management-design_create_success'
             )
           );
-          this.handleClose();
+          this.modalReference.close();
           this.onActionSuccess.emit();
         } else {
           if (!this._authService.checkInvalidResponse(result))
@@ -139,7 +139,7 @@ export class CreateInputComponent implements OnInit {
               'report_form_management-design_update_success'
             )
           );
-          this.handleClose();
+          // this.modalReference.close();
           this.onActionSuccess.emit();
         } else {
           if (!this._authService.checkInvalidResponse(result))

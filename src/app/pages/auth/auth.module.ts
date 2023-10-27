@@ -10,15 +10,24 @@ import { RegisterComponent } from './register/register.component';
 import { ForgetPasswordComponent } from './forget-password/forget-password.component';
 import { VerifyAccountComponent } from './verify-account/verify-account.component';
 import { ResetPasswordComponent } from './reset-password/reset-password.component';
-
+import { CheckboxModule } from 'primeng/checkbox';
+import { DialogModule } from 'primeng/dialog';
 
 @NgModule({
-  declarations: [LoginComponent, RegisterComponent, ForgetPasswordComponent, VerifyAccountComponent, ResetPasswordComponent],
+  declarations: [
+    LoginComponent,
+    RegisterComponent,
+    ForgetPasswordComponent,
+    VerifyAccountComponent,
+    ResetPasswordComponent,
+  ],
   imports: [
     CommonModule,
     AuthRoutingModule,
     SharedModule,
-    ReusedModule
-  ]
+    ReusedModule,
+    CheckboxModule,
+    DialogModule,
+  ],
 })
-export class AuthModule { }
+export class AuthModule {}

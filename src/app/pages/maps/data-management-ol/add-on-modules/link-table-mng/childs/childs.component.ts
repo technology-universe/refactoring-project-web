@@ -15,6 +15,7 @@ import { CreateChildComponent } from './create-child/create-child.component';
 import { AutoFormProcess } from '@app/core/lib/auto-form-process';
 import { MapOLService } from '@app/core/map-ol/services/map.service';
 import { DecimalPipe } from '@angular/common';
+import { ObjectFieldShowType } from '@app/shared/enums/object-field-show-type.enum';
 
 @Component({
   selector: 'childs-modal',
@@ -48,7 +49,9 @@ export class ChildsComponent implements OnInit {
   //child of link table
   childLayer: LayerListModel = new LayerListModel;
   childFields: LayerFieldsModel[] = [];
-  notShowingFields: string[] = ["id", "createdat", "updatedat", "statusupdat", "shape", "district", "ward", "objectid"];
+  showingFields: LayerFieldsModel[] = [];
+  // notShowingFields: string[] = ["id", "createdat", "updatedat", "statusupdat", "shape", "district", "ward", "objectid"];
+  notShowingFields: string[] = [];
 
   childObjClassCode: string = "";
 
@@ -87,6 +90,7 @@ export class ChildsComponent implements OnInit {
     this.showingData = [];
     this.searchKey = "";
     this.childFields = [];
+    this.showingFields = [];
     this.childObjClassCode = "";
     this.grandLayer = new LayerListModel;
     this.grandData = null;
@@ -133,6 +137,7 @@ export class ChildsComponent implements OnInit {
       let result = rs as ApiReturnModel;
       if (result.code == 0) {
         this.childFields = result.data as LayerFieldsModel[];
+        this.showingFields = this.childFields.filter(objField => objField?.componentUI && objField?.[ObjectFieldShowType.List]);
         for (let field of this.childFields){
           if (this.notShowingFields.includes(field.code.toLowerCase()) || !field.componentUI) this.childFields = Basic.removeObj(this.childFields, field);
         }

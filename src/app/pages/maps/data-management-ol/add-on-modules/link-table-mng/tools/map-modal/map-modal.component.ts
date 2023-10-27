@@ -12,6 +12,7 @@ import { PerfectScrollbarConfigInterface } from 'ngx-perfect-scrollbar';
 import { DecimalPipe } from '@angular/common';
 import { IndustrialClusterEnt } from '@app/pages/maps/extended/shared/models/extended-data.model';
 import { ExtendedDataService } from '@app/pages/maps/extended/shared/services/extended-data.service';
+import { ObjectFieldShowType } from '@app/shared/enums/object-field-show-type.enum';
 @Component({
   selector: 'map-modal',
   templateUrl: './map-modal.component.html',
@@ -30,7 +31,9 @@ export class MapModalComponent implements OnInit {
 
   childData: ChildTableModel = new ChildTableModel;
   childFields: LayerFieldsModel[] = [];
-  notShowingFields: string[] = ["id", "createdat", "updatedat", "statusupdat", "shape"];
+  showingFields: LayerFieldsModel[] = [];
+  // notShowingFields: string[] = ["id", "createdat", "updatedat", "statusupdat", "shape"];
+  notShowingFields: string[] = [];
   showingData: any;
   parent: any;
   industrialClusterEntList: IndustrialClusterEnt[] = [];
@@ -102,6 +105,7 @@ export class MapModalComponent implements OnInit {
       let result = rs as ApiReturnModel;
       if (result.code == 0) {
         this.childFields = result.data as LayerFieldsModel[];
+        this.showingFields = this.childFields.filter(objField => objField?.componentUI && objField?.[ObjectFieldShowType.List]);
         for (let field of this.childFields){
           if (this.notShowingFields.includes(field.code.toLowerCase())) this.childFields = Basic.removeObj(this.childFields, field);
         }

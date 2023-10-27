@@ -14,6 +14,7 @@ import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { SystemRoutingEnum } from '@shared/enums/routing.enum';
 import { MainService } from '@app/core/services/main/main.service';
 import { environment } from '@env/environment';
+import { TermsUserLogsService } from '@app/core/services/terms-privacy-policy/terms-user-logs.service';
 
 @Component({
   selector: 'app-login',
@@ -21,7 +22,6 @@ import { environment } from '@env/environment';
   styleUrls: ['./login.component.scss'],
 })
 export class LoginComponent implements OnInit {
-
   readonly INFORMATION = environment.INFORMATION;
 
   //form login
@@ -41,7 +41,8 @@ export class LoginComponent implements OnInit {
     public routerService: Router,
     public translate: TranslateService,
     public activatedRoute: ActivatedRoute,
-    private modalService: NgbModal
+    private modalService: NgbModal,
+    private _termsUserLog: TermsUserLogsService
   ) {
     this.activatedRoute.queryParams.subscribe((params) => {
       this.redirectUrl = params.redirectUrl;
@@ -62,6 +63,7 @@ export class LoginComponent implements OnInit {
 
   renderBtnAppDownload() {
     let { androidURL, iosURL } = this.authService.getAppDownloadURL();
+    if (!androidURL || !iosURL) return;
     let prefixURL = 'itms-services://' + '?action=download-manifest&url=';
     let appDownloadHTML = `
       <a class="download" data-role="button" data-icon="arrow-d" data-mini="true" href="${androidURL}">
@@ -125,7 +127,7 @@ export class LoginComponent implements OnInit {
     }
     this.isShowLoading = true;
     this.authService.login(this.loginData).subscribe(
-      (rs) => {
+      async (rs) => {
         this.isShowLoading = false;
         let result = rs as ApiReturnModel;
         // redirect to user if deviceid
@@ -135,36 +137,49 @@ export class LoginComponent implements OnInit {
             this.redirectUrl = SystemRoutingEnum.HOME;
           let data = result.data as LoginSuccessDataModel;
           let userId = data.user.id;
+          let isFirst = data.user.isFirst;
           let loginSession = new Date().getTime();
-          CacheAll.setCookie(CacheConst.USER_ID, userId, TTL.TOKEN);
-          CacheAll.setCookie(
-            CacheConst.USER_IMAGE,
-            data.user.avatarUrl,
-            TTL.TOKEN
-          );
-          CacheAll.setCookie(
-            CacheConst.USER_SESSION,
-            loginSession + '',
-            TTL.SESSION
-          );
-          CacheAll.setCookie(
-            CacheConst.USER_TOKEN,
-            data.accessToken,
-            TTL.TOKEN
-          );
+          // CacheAll.setCookie(CacheConst.USER_ID, userId, TTL.TOKEN);
+          // CacheAll.setCookie(
+          //   CacheConst.USER_IMAGE,
+          //   data.user.avatarUrl,
+          //   TTL.TOKEN
+          // );
+          // CacheAll.setCookie(
+          //   CacheConst.USER_SESSION,
+          //   loginSession + '',
+          //   TTL.SESSION
+          // );
+          // CacheAll.setCookie(
+          //   CacheConst.USER_TOKEN,
+          //   data.accessToken,
+          //   TTL.TOKEN
+          // );
+          // CacheAll.setCookie(
+          //   CacheConst.USER_DETAIL,
+          //   Base64.encode(JSON.stringify(data.user)),
+          //   TTL.TOKEN
+          // );
+          CacheAll.setCookie(CacheConst.USER_ID, userId, 0);
+          CacheAll.setCookie(CacheConst.USER_IMAGE, data.user.avatarUrl, 0);
+          CacheAll.setCookie(CacheConst.USER_SESSION, loginSession + '', 0);
+          CacheAll.setCookie(CacheConst.USER_TOKEN, data.accessToken, 0);
           CacheAll.setCookie(
             CacheConst.USER_DETAIL,
             Base64.encode(JSON.stringify(data.user)),
-            TTL.TOKEN
+            0
           );
+          CacheAll.setCookie(CacheConst.IS_FIRST, JSON.stringify(isFirst), 0);
           //notify and redirect
           this.toast.success(this.translate.instant('auth_login-success'));
           if (
             data.user &&
             data.user.role &&
             data.user.role.code === 'ENTERPRISE'
-          )
+          ) {
             this.redirectUrl = SystemRoutingEnum.ENT_ROLE_HOME;
+            await this._checkExistTerms(userId);
+          }
           this.getListMenu();
         }
         // redirect to OTP if !deviceid
@@ -172,7 +187,7 @@ export class LoginComponent implements OnInit {
           this.routerService.navigate(['auth/verify-account'], {
             queryParams: { redirectUrl: this.redirectUrl },
           });
-        } else if (result.code === 2 && !result.data) {
+        } else if (!result.data) {
           this.toast.error(result.message);
         } else {
           this.toast.error(this.translate.instant('auth_incorrect-user-pass'));
@@ -191,7 +206,12 @@ export class LoginComponent implements OnInit {
         let result = rs as ApiReturnModel;
         if (result.code == 0) {
           this.routerService.navigateByUrl(this.redirectUrl).then(() => {
-          window.location.reload();
+            if (
+              this.redirectUrl.startsWith(SystemRoutingEnum.HOME) ||
+              this.redirectUrl.startsWith(SystemRoutingEnum.ENT_ROLE_HOME)
+            )
+              return;
+            window.location.reload();
           });
         } else {
           if (!this.authService.checkInvalidResponse(result))
@@ -223,5 +243,22 @@ export class LoginComponent implements OnInit {
 
   closeAllModals() {
     this.modalService.dismissAll();
+  }
+
+  private async _checkExistTerms(userId) {
+    const rs = await this._termsUserLog.checkExist(userId).toPromise();
+    const result = rs as ApiReturnModel;
+    const isExist = result.data;
+    CacheAll.setCookie(CacheConst.IS_AGREE, isExist, 0);
+    if (isExist) await this._checkExistNewTerms(userId);
+    return result;
+  }
+
+  private async _checkExistNewTerms(userId) {
+    const rs = await this._termsUserLog.checkExistNew(userId).toPromise();
+    const result = rs as ApiReturnModel;
+    const isExist = result.data;
+    CacheAll.setCookie(CacheConst.IS_AGREE_NEW, isExist, 0);
+    return result;
   }
 }

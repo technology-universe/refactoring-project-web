@@ -19,6 +19,7 @@ import { UserPermissionService } from "@core/services/permission/services/user-p
 import { UserBPPermissionModel } from "@shared/models/user-permission.model";
 import { NotificationCenterComponent } from "../notification-center/notification-center.component";
 import { MainService } from "@core/services/main/main.service";
+import { BasicService } from '@app/core/services/basic/basic.service';
 import { ObjClassModel } from "../models/main.model";
 import { PermissionType } from "@core/services/permission/enums/permission.enum";
 import { SystemRoutingEnum } from "@shared/enums/routing.enum";
@@ -41,6 +42,7 @@ export class SidebarComponent implements OnInit {
     return this.searchMenuLocal() ?? [];
   }
 
+  readonly ENVIRONMENT = environment;
   public uiBasicCollapsed = false;
   public samplePagesCollapsed = false;
   appVersion: string = environment.VERSION;
@@ -91,6 +93,7 @@ export class SidebarComponent implements OnInit {
     public userPermService: UserPermissionService,
     private readonly notificationService: NotificationService,
     private mainService: MainService,
+    private basicService: BasicService,
     @Inject(APP_BASE_HREF) public baseHref:string
   ) {
     this.routerService.events.subscribe((val) => {
@@ -148,7 +151,10 @@ export class SidebarComponent implements OnInit {
     this.totalNotifications = 0;
     this.getNotificationLog();
     this.notificationInterval = setInterval(() => {
-      this.getNotificationLog();
+      const visibilityState = document.visibilityState;
+      if (visibilityState === 'visible') {
+        this.getNotificationLog();
+      }
     }, 15000);
     this.setHomeUrl();
   }
@@ -592,6 +598,9 @@ export class SidebarComponent implements OnInit {
     CacheAll.deleteCookie(CacheConst.USER_IMAGE);
     CacheAll.deleteCookie(CacheConst.USER_DETAIL);
     CacheAll.deleteCookie(CacheConst.USER_SESSION);
+    CacheAll.deleteCookie(CacheConst.IS_FIRST);
+    CacheAll.deleteCookie(CacheConst.IS_AGREE);
+    CacheAll.deleteCookie(CacheConst.IS_AGREE_NEW);
     this.routerService.navigate(["auth"], { queryParams: {} });
   }
 
@@ -764,5 +773,12 @@ export class SidebarComponent implements OnInit {
     const result = url === activeRouterLink;
     return result;
   }
+
+  applicationInfo() {
+    const browserType = this.basicService.detectBrowser();
+    const result = !browserType.startsWith('Chrome') && !browserType.startsWith('Edg') ? this.ENVIRONMENT.BROWSER_INFO : this.ENVIRONMENT.VERSION;
+    return result;
+  }
+
   //#endregion
 }

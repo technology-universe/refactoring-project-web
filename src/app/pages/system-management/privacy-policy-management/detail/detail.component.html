@@ -1,0 +1,81 @@
+<div class="content-wrapper">
+  <div class="page-header">
+    <h3>
+      <button
+        class="btn btn-exit"
+        title="{{ 'global_back' | translate }}"
+        (click)="handleBack()"
+      >
+        <em class="mdi mdi-keyboard-backspace"></em>
+      </button>
+    </h3>
+    <nav class="breadcrumb-nav" aria-label="breadcrumb">
+      <ol class="breadcrumb">
+        <li class="breadcrumb-item">
+          <a href="javascript:;" class="cursor-disabled">{{
+            'sidebar-menu-system_management' | translate
+          }}</a>
+        </li>
+        <li class="breadcrumb-item">
+          <a [routerLink]="ROUTE">{{
+            'sidebar-menu-privacy_policy' | translate
+          }}</a>
+        </li>
+        <li class="breadcrumb-item active">
+          {{ 'global_detail' | translate }}
+        </li>
+      </ol>
+    </nav>
+  </div>
+  <div class="card">
+    <div class="card-body">
+      <div class="pt-4">
+        <perfect-scrollbar
+          class="scrollView"
+          style="width: 100%; height: calc(100vh - 10.5rem)"
+          [config]="scrollbarConfig"
+        >
+          <div class="detail-page">
+            <view-detail
+              [objFields]="listObjField"
+              [notShowFields]="notShowingEditorFields"
+              [data]="showingData"
+            ></view-detail>
+          </div>
+          <div class="row">
+            <div class="col-3 detail-page">
+              <label class="title">Nội dung:</label>
+            </div>
+            <div
+              #contentContainer
+              class="col-12 content-field"
+              *ngIf="content"
+            ></div>
+          </div>
+        </perfect-scrollbar>
+      </div>
+
+      <div class="detail-page mt-1">
+        <div class="text-center">
+          <button class="btn btn-primary p-2" (click)="handleGoToEditPage()">
+            <span class="mdi mdi-pencil"></span>
+            {{ 'global_edit' | translate }}
+          </button>
+          <button
+            class="btn btn-danger p-2 ml-2"
+            (click)="handleOpenDeleteConfirmPopup()"
+          >
+            <span class="mdi mdi-delete"></span>
+            {{ 'global_delete' | translate }}
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+<confirm-modal
+  (onClick)="handleSubmitDelete($event)"
+  [title]="title"
+  [content]="subTitle"
+  [type]="modalType"
+></confirm-modal>

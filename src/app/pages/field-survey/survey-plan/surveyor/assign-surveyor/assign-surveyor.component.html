@@ -41,7 +41,7 @@
         </div>
     </div>
     <div class="card-footer">
-        <ngb-pagination [(page)]="page" [pageSize]="pageSize" [collectionSize]="showingData.length" [boundaryLinks]="false" aria-label="Default pagination" class="pt-3 pagination-rounded d-flex justify-content-end"  [maxSize]="3" [rotate]="true" [ellipses]="false" *ngIf="showingData.length > 0"></ngb-pagination> 
+        <ngb-pagination [(page)]="page" [pageSize]="pageSize" [collectionSize]="showingData.length" [boundaryLinks]="true" aria-label="Default pagination" class="pt-3 pagination-rounded d-flex justify-content-end"  [maxSize]="3" [rotate]="true" [ellipses]="false" *ngIf="showingData.length > 0"></ngb-pagination> 
     </div>
 </div>
 <confirm-modal (onClick)="submitDelete($event)" [title]="title" [content]="subTitle" [type]="modalType"></confirm-modal>

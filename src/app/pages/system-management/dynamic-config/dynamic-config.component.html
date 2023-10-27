@@ -1,0 +1,319 @@
+<div class="content-wrapper dynamic-page">
+  <div class="page-header">
+    <h3 class="page-title text-uppercase">
+      <span class="page-title-icon bg-primary text-white mr-2"
+        ><em class="mdi mdi-database-edit-outline mdi-18px"></em
+      ></span>
+      {{ 'sidebar-menu-system_management-dynamic_config' | translate }}
+    </h3>
+    <nav class="breadcrumb-nav" aria-label="breadcrumb">
+      <ol class="breadcrumb">
+        <li class="breadcrumb-item">
+          <a href="javascript:;" class="cursor-disabled">{{
+            'sidebar-menu-system_management' | translate
+          }}</a>
+        </li>
+        <li class="breadcrumb-item active">
+          {{ 'sidebar-menu-system_management-dynamic_config' | translate }}
+        </li>
+      </ol>
+    </nav>
+  </div>
+  <div class="card full-height">
+    <div class="card-body">
+      <div class="row justify-content-between groupheader">
+        <div class="col-lg-12 col-md-12 col-sm-12 lbdep">
+          <div class="row align-items-center w-100">
+            <label
+              for="funcModule"
+              class="col-form-p col-lg-1 col-md-1 col-4 pl-2 pr-2 font-weight-bold mb-2"
+              >{{ 'layer_config_funcmodulecode' | translate }}
+              <span class="text-danger"> *</span> :</label
+            >
+            <div class="col-lg-3 col-md-3 col-8 boxwidth mb-2">
+              <selectbox-w-search
+                #funcModuleSelectboxId
+                [title]="
+                  funcModule?.name
+                    ? funcModule?.name
+                    : DEFAULT_PLACEHOLDER_FUNCMODULE_SELECTBOX
+                "
+                [data]="listFuncModule"
+                [searchId]="'funcModule'"
+                (onSelect)="handleChangeFuncModule($event)"
+              ></selectbox-w-search>
+            </div>
+            <label
+              for="groupObjClass"
+              class="col-form-p col-lg-1 col-md-1 col-4 pl-2 pr-2 font-weight-bold mb-2"
+              >{{ 'group-obj-class-management_title' | translate }}:</label
+            >
+            <div class="col-lg-3 col-md-3 col-8 boxwidth mb-2">
+              <selectbox-w-search
+                #groupObjClassSelectboxId
+                [title]="groupObjClass?.name"
+                [data]="listGroupObjClass"
+                [searchId]="'groupObjClass'"
+                (onSelect)="handleChangeGroupObjClass($event)"
+              ></selectbox-w-search>
+            </div>
+            <label
+              for="objClassV2"
+              class="col-form-p col-lg-1 col-md-1 col-4 pl-2 pr-2 font-weight-bold mb-2"
+              >{{ 'obj-class-management_title' | translate
+              }}<span class="text-danger"> *</span> :</label
+            >
+            <div class="col-lg-3 col-md-3 col-8 boxwidth mb-2">
+              <selectbox-w-search
+                #objClassV2SelectboxId
+                [title]="
+                  objClass?.name
+                    ? objClass?.name
+                    : DEFAULT_PLACEHOLDER_OBJCLASS_SELECTBOX
+                "
+                [data]="listObjClass"
+                [searchId]="'objClassV2'"
+                (onSelect)="handleChangeObjClass($event)"
+              ></selectbox-w-search>
+            </div>
+          </div>
+        </div>
+        <div class="ml-auto col-lg-12 col-md-12 col-sm-12 justify-content-end">
+          <div class="row">
+            <div class="p-0 mr-2 ml-auto">
+              <div class="search">
+                <searchbox
+                  [id]="'searchKeyId'"
+                  [value]="searchKey"
+                  (onSearch)="handleSearch($event)"
+                >
+                </searchbox>
+              </div>
+            </div>
+
+            <button
+              class="btn btn-primary ml-2 pt-2"
+              (click)="handleGoToCreatePage()"
+            >
+              <em class="mdi mdi-plus"></em> {{ 'global_create' | translate }}
+            </button>
+          </div>
+        </div>
+        <div class="col-12 text-right">
+          <span class="badge---badge-success"
+            ><strong class="font-8"
+              >{{ 'global_amount' | translate }} : {{ totalRecords }}</strong
+            ></span
+          >
+        </div>
+      </div>
+
+      <!-- <p-table
+        *ngIf="listObjField?.length > 0"
+        [columns]="listObjField"
+        [frozenColumns]="FROZEN_COLUMNS"
+        [frozenWidth]="'140px'"
+        [value]="listData"
+        [styleClass]="'p-datatable-responsive p-datatable-sm overflow-auto'"
+        [resizableColumns]="true"
+        [autoLayout]="true"
+        [paginator]="true"
+        [rows]="10"
+        [totalRecords]="totalRecords"
+        [showCurrentPageReport]="true"
+        [currentPageReportTemplate]="''"
+        [rowsPerPageOptions]="[10, 25, 50, 100]"
+        [scrollHeight]="'50vh'"
+        [scrollable]="true"
+        [lazy]="true"
+        [loading]="loading"
+        (onLazyLoad)="handleLazyLoadData($event)"
+      >
+        <ng-template pTemplate="colgroup" let-columns>
+          <colgroup>
+            <ng-container *ngFor="let column of columns">
+              <col [style]="'width: ' + column.width" />
+            </ng-container>
+          </colgroup>
+        </ng-template>
+        <ng-template pTemplate="header" let-columns>
+          <tr class="header-table-fix text-center">
+            <th scope="col" *ngFor="let column of columns">
+              {{ column.header | translate }}
+            </th>
+          </tr>
+        </ng-template>
+        <ng-template
+          pTemplate="body"
+          let-rowData
+          let-columns="columns"
+          let-index="rowIndex"
+        >
+          <tr class="text-center">
+            <ng-container *ngFor="let column of columns">
+              <td *ngIf="column.field === 'seq'">{{ index + 1 }}</td>
+              <td *ngIf="column.field === 'action'">
+                <button
+                  class="btn btn-action"
+                  title="{{ 'global_detail' | translate }}"
+                  (click)="handleGoToDetailPage(rowData)"
+                >
+                  <span class="mdi mdi-eye text-success"></span>
+                </button>
+                <button
+                  class="btn btn-action"
+                  title="{{ 'global_edit' | translate }}"
+                  (click)="handleGoToEditPage(rowData)"
+                >
+                  <span class="mdi mdi-pencil text-primary"></span>
+                </button>
+                <button
+                  class="btn btn-action"
+                  title="{{ 'global_delete' | translate }}"
+                  (click)="handleOpenDeleteModal(rowData)"
+                >
+                  <span class="mdi mdi-delete text-danger"></span>
+                </button>
+              </td>
+              <td *ngIf="column.field !== 'seq' && column.field !== 'action'">
+                <ng-container *ngIf="renderDisplayValue(column, rowData)">
+                  <div
+                    class="text-truncate"
+                    [tooltipPosition]="'top'"
+                    [pTooltip]="renderDisplayValue(column, rowData)"
+                  >
+                    {{ renderDisplayValue(column, rowData) }}
+                  </div>
+                </ng-container>
+                <ng-container *ngIf="!renderDisplayValue(column, rowData)">
+                  <div class="text-truncate text-gray text-small">
+                    <em>{{ 'global_no-infor' | translate }}</em>
+                  </div>
+                </ng-container>
+              </td>
+            </ng-container>
+          </tr>
+        </ng-template>
+        <ng-template pTemplate="emptymessage" let-columns let-frozen="frozen">
+          <tr>
+            <td [attr.colspan]="columns.length">
+              <div class="text-truncate text-gray">
+                <em class="not-found-content">
+                  {{ (!frozen ? 'global_not-found' : '&nbsp;') | translate }}
+                </em>
+              </div>
+            </td>
+          </tr>
+        </ng-template>
+        <ng-template pTemplate="paginatorleft" let-state>
+          <strong class="font-8"
+            >{{ 'global_amount' | translate }} :
+            {{ state.totalRecords }}</strong
+          >
+        </ng-template>
+      </p-table>
+      <div class="mt-2" *ngIf="!listObjField?.length">
+        <em class="not-found-content">{{ 'global_not-found' | translate }}</em>
+      </div> -->
+
+      <div class="table-responsive">
+        <perfect-scrollbar
+          [config]="scrollbarConfig"
+          style="height: calc(100vh - 23rem); min-height: 300px"
+          *ngIf="totalRecords > 0"
+        >
+          <table class="table table-hover">
+            <thead class="table-light header-table-fix">
+              <tr class="text-center">
+                <th class="index-col" scope="col">
+                  {{ 'global_order_num-min' | translate }}
+                </th>
+                <th class="action-col">
+                  {{ 'global_action' | translate }}
+                </th>
+                <th scope="col" *ngFor="let objField of listObjField">
+                  {{ objField.name }}
+                </th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr *ngFor="let item of listData; index as i" class="text-center">
+                <td>{{ calcOrderNum(i) }}</td>
+                <td>
+                  <button
+                    class="btn btn-action"
+                    title="{{ 'global_detail' | translate }}"
+                    (click)="handleGoToDetailPage(item)"
+                  >
+                    <span class="mdi mdi-eye text-success"></span>
+                  </button>
+                  <button
+                    class="btn btn-action"
+                    title="{{ 'global_edit' | translate }}"
+                    (click)="handleGoToEditPage(item)"
+                  >
+                    <span class="mdi mdi-pencil text-primary"></span>
+                  </button>
+                  <button
+                    class="btn btn-action"
+                    title="{{ 'global_delete' | translate }}"
+                    (click)="handleOpenDeleteModal(item)"
+                  >
+                    <span class="mdi mdi-delete text-danger"></span>
+                  </button>
+                </td>
+                <td
+                  class="text-break"
+                  scope="col"
+                  *ngFor="let objField of listObjField"
+                >
+                  <div
+                    *ngIf="renderDisplayValue(objField, item)"
+                    class="content"
+                  >
+                    {{ renderDisplayValue(objField, item) }}
+                  </div>
+                  <div
+                    *ngIf="!renderDisplayValue(objField, item)"
+                    class="text-truncate text-gray text-small"
+                  >
+                    <em>{{ 'global_no-infor' | translate }}</em>
+                  </div>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </perfect-scrollbar>
+        <div class="mt-2" *ngIf="totalRecords == 0">
+          <em class="not-found-content">{{
+            'global_not-found' | translate
+          }}</em>
+        </div>
+
+        <div class="card-footer">
+          <div class="mt-2" *ngIf="totalRecords > 0">
+            <ngb-pagination
+              [(page)]="pageIndex"
+              (pageChange)="handleChangePage($event)"
+              [pageSize]="pageSize"
+              [collectionSize]="totalRecords"
+              [boundaryLinks]="true"
+              [maxSize]="5"
+              [rotate]="true"
+              [ellipses]="false"
+              aria-label="Default pagination"
+              class="pt-3 pagination-rounded d-flex justify-content-end"
+            >
+            </ngb-pagination>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+<confirm-modal
+  (onClick)="handleSubmitDelete($event)"
+  [title]="title"
+  [content]="subTitle"
+  type="delete"
+></confirm-modal>

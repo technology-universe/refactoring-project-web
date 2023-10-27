@@ -12,7 +12,7 @@ import { AuthService } from '@app/core/services/auth/auth.service';
 import { ReportFormService } from '@app/pages/report-form/shared/services/report-form.service';
 import { FuncModuleModel } from '@app/pages/system-management/shared/models/permission.model';
 import { PermissionService } from '@app/pages/system-management/shared/services/permission.service';
-import { FileSizeType } from '@app/shared/enums/fileSizeType';
+import { FileSizeType } from '@app/shared/enums/file-size-type.enum';
 import { UserService } from '@app/pages/user/shared/services/user.service';
 @Component({
   selector: 'update-layer-modal',
@@ -69,8 +69,8 @@ export class UpdateLayerModalComponent implements OnInit {
       name: new FormControl('', [Validators.required, Validator.TextValidator]),
       status: new FormControl('', [Validators.required]),
       seqNum: new FormControl('',  [Validators.min(1), Validator.NumberValidator]),
-      codeOnDb: new FormControl('', [Validator.CodePlusValidator]),
-      nameEn: new FormControl('', [Validator.TextValidator]),
+      codeOnDb: new FormControl('', [Validators.required, Validator.CodePlusValidator]),
+      nameEn: new FormControl('', [Validator.EnglishValidator]),
       hasPerm: new FormControl('', [Validators.required]),
       hasShape: new FormControl('', [Validators.required]),
       allowShare: new FormControl('',[Validators.required]),

@@ -1,0 +1,49 @@
+.text-break {
+  word-break: break-all;
+}
+
+.popup-content-title {
+  font-size: 0.8rem !important;
+  font-weight: 600;
+}
+
+.popup-row {
+  margin-left: 0.5rem;
+  min-height: 30px;
+}
+
+.icon-input {
+  display: grid;
+  width: 100%;
+  grid-template-columns: 90% 10%;
+
+  span {
+    text-align: center;
+    margin: auto;
+  }
+}
+
+.form-group.hidden {
+  width: 0;
+  margin: 0;
+  border: none;
+  padding: 0;
+}
+.custom-day {
+  text-align: center;
+  padding: 0.185rem 0.25rem;
+  display: inline-block;
+  height: 2rem;
+  width: 2rem;
+}
+.custom-day.focused {
+  background-color: #e6e6e6;
+}
+.custom-day.range,
+.custom-day:hover {
+  background-color: rgb(2, 117, 216);
+  color: white;
+}
+.custom-day.faded {
+  background-color: rgba(2, 117, 216, 0.5);
+}

@@ -91,11 +91,11 @@ export class ConfirmationDetailComponent implements OnInit {
   getPostByCode(extraCode:string,extraSubCode:string, searchKey:string, page:number){
     this.isShowLoading = true;
     this.reportConfirmService.getReportConfirmByCensorStatusCode(extraCode,extraSubCode, searchKey, page, 0).subscribe(rs=>{
+      this.isShowLoading = false;
       let result = rs as ApiReturnModel;
       if(result.code == 0){
         this.showDataPost = result.data.content;
         this.totalPost = result.data.totalElements;
-        this.isShowLoading = false;
       }else {
         if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
       }
@@ -251,7 +251,7 @@ export class ConfirmationDetailComponent implements OnInit {
     this.reportConfirmService.updateListStatusReportConfirm(this.extraCode, this.extraSubCode, data).subscribe(rs=>{
       let result = rs as ApiReturnModel;
       if(result.code == 0){
-        this.toast.success(this.translate.instant("enterprise-report-form-accept-success"));
+        this.toast.success(this.translate.instant("enterprise-report-form-reject-success"));
         this.getPostByCode(this.extraCode,this.extraSubCode, this.searchKey,this.page);
         this.actionModal.close();
           this.refuseModal.close();

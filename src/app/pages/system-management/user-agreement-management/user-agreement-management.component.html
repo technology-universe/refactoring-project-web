@@ -1,0 +1,55 @@
+<div class="content-wrapper">
+  <div class="page-header">
+    <h3 class="page-title text-uppercase">
+      <span class="page-title-icon bg-primary text-white mr-2"
+        ><em class="mdi mdi-book-account mdi-18px"></em
+      ></span>
+      {{ 'sidebar-menu-user_agreement' | translate }}
+    </h3>
+    <nav class="breadcrumb-nav" aria-label="breadcrumb">
+      <ol class="breadcrumb">
+        <li class="breadcrumb-item">
+          <a href="javascript:;" class="cursor-disabled">{{
+            'sidebar-menu-system_management' | translate
+          }}</a>
+        </li>
+        <li class="breadcrumb-item active" aria-current="page">
+          {{ 'sidebar-menu-user_agreement' | translate }}
+        </li>
+      </ol>
+    </nav>
+  </div>
+  <div class="row">
+    <div class="col-md-3 col-12">
+      <user-selection (onSelect)="handleSelectUser($event)"></user-selection>
+    </div>
+    <div class="col-md-9 col-12">
+      <ngb-tabset #tabset="ngbTabset" (tabChange)="handleChangeTab($event)">
+        <ngb-tab id="terms_of_use-management_title">
+          <ng-template ngbTabTitle>
+            {{ 'terms_of_use-management_title' | translate }}
+          </ng-template>
+          <ng-template ngbTabContent>
+            <list-terms-of-use
+              [userId]="selectedUser?.id"
+              [listObjField]="listTermsObjField"
+              [config]="termsOfUserConfig"
+            ></list-terms-of-use>
+          </ng-template>
+        </ngb-tab>
+        <ngb-tab id="privacy_policy-management_title">
+          <ng-template ngbTabTitle>
+            {{ 'privacy_policy-management_title' | translate }}
+          </ng-template>
+          <ng-template ngbTabContent>
+            <list-privacy-policy
+              [userId]="selectedUser?.id"
+              [listObjField]="listPrivacyPolicyObjField"
+              [config]="privacyPolicyConfig"
+            ></list-privacy-policy>
+          </ng-template>
+        </ngb-tab>
+      </ngb-tabset>
+    </div>
+  </div>
+</div>

@@ -4,10 +4,11 @@ import { HttpClient, HttpHeaders } from '@angular/common/http';
 import { LayerConstant } from '@core/constant/api-main/Layer_Constant';
 import { Constant as MainConst } from '@core/constant/api-main/Constant';
 import { Constant as SystemConst } from '@core/constant/api-system/Constant';
-import { ESRReportForm, ESRReportFormVariable, GroupObjClassModel, ObjClassV2Model, ObjFieldV2Model, ObjTypeV2Model } from '@app/shared/models/main.model';
+import { ESRReportForm, ESRReportFormVariable, GroupObjClassModel, ObjClassV2Model, ObjFieldDynModel, ObjFieldDynViewModel, ObjFieldV2Model, ObjTypeV2Model } from '@app/shared/models/main.model';
 import { ConstantReport } from '@app/core/constant/api-report/Constant';
 import { CacheConst } from '@app/core/constant/AnyConstant';
 import { CacheAll } from '@app/core/lib/cache';
+import { Constant } from '@app/core/constant/api-map/Constant';
 
 @Injectable({
   providedIn: 'root'
@@ -19,6 +20,7 @@ export class MainService {
   catApiUrl = environment.CAT_API_URL;
   itdApiUrl = environment.ITD_API_URL;
   pbApiUrl = environment.PB_API_URL;
+  dynamicApiUrl = environment.DYNAMIC_API_URL;
 
   constructor(private http: HttpClient) { }
 
@@ -77,6 +79,14 @@ export class MainService {
                                 .replace("{objClass}", objClassCode)
                                 .replace("{searchKey}", searchKey);
     return this.http.get(url);
+  }
+
+  getSortedListObjTypesByObjClass(objClass: string, sortBy: string, sortOrder: string) {
+      const url = this.catApiUrl.concat(Constant.OBJ_TYPE_OBJ_CLASS)
+      .replace("{objClass}", objClass)
+      .replace("{sortBy}", sortBy)
+      .replace("{sortOrder}", sortOrder);
+      return this.http.get(url);
   }
 
   getListPagingObjTypes(page: number, sort: string, sortBy:string, searchKey: string){
@@ -283,6 +293,11 @@ export class MainService {
     return this.http.delete(url);
   }
 
+  public deleteMenuPermissionCascade(id) {
+    const url = this.systemApiUrl.concat(LayerConstant.MENU_PERMISSION_DELETE_CASCADE).replace('{id}', id);
+    return this.http.delete(url);
+  }
+
   public checkMenuPermission(path = '') {
     const url = this.systemApiUrl.concat(LayerConstant.MENU_PERMISSION_ACCEPT).replace('{path}', path);
     return this.http.get(url);
@@ -347,7 +362,7 @@ export class MainService {
     return this.http.get(url);
   }
 
-  public getListObjClassV2ByOtherGroup(sortBy = 'seq', sortOrder = 'asc', pageIndex = '1', pageSize = '10', searchKey = '') {
+  public getListPagingObjClassV2ByOtherGroup(sortBy = 'seq', sortOrder = 'asc', pageIndex = '1', pageSize = '10', searchKey = '') {
     const url = this.systemApiUrl.concat(LayerConstant.OBJ_CLASS_V2_GET_LIST_OTHER_PAGING)
     .replace('{sortBy}', sortBy)
     .replace('{sortOrder}', sortOrder)
@@ -357,11 +372,32 @@ export class MainService {
     return this.http.get(url);
   }
 
-  public getListObjClassV2(parentObjClassCode = '',sortBy = 'name', sortOrder = 'asc', searchKey='') {
-    const url = this.systemApiUrl.concat(LayerConstant.OBJ_CLASS_V2_GET_LIST)
+  public getListObjClassV2ByParentCode(parentObjClassCode = '',sortBy = 'name', sortOrder = 'asc', searchKey='') {
+    const url = this.systemApiUrl.concat(LayerConstant.OBJ_CLASS_V2_GET_LIST_BY_PARENT_CODE)
     .replace('{sortBy}', sortBy)
     .replace('{sortOrder}', sortOrder)
     .replace('{parentObjClassCode}', parentObjClassCode)
+    .replace('{searchKey}', searchKey);
+    return this.http.get(url);
+  }
+
+  public getListObjClassV2(objClassGroupId = '', funcModuleCodes = '', sortBy = 'name', sortOrder = 'asc', searchKey = '', tableStatus = '') {
+    const url = this.systemApiUrl.concat(LayerConstant.OBJ_CLASS_V2_GET_LIST)
+    .replace('{sortBy}', sortBy)
+    .replace('{sortOrder}', sortOrder)
+    .replace('{objClassGroupId}', objClassGroupId)
+    .replace('{funcModuleCodes}', funcModuleCodes)
+    .replace('{tableStatus}', tableStatus)
+    .replace('{searchKey}', searchKey);
+    return this.http.get(url);
+  }
+
+  public getListObjClassV2ByOtherGroup(funcModuleCodes = '', sortBy = 'name', sortOrder = 'asc', searchKey = '', tableStatus = '') {
+    const url = this.systemApiUrl.concat(LayerConstant.OBJ_CLASS_V2_GET_LIST_BY_OTHER_GROUP)
+    .replace('{sortBy}', sortBy)
+    .replace('{sortOrder}', sortOrder)
+    .replace('{funcModuleCodes}', funcModuleCodes)
+    .replace('{tableStatus}', tableStatus)
     .replace('{searchKey}', searchKey);
     return this.http.get(url);
   }

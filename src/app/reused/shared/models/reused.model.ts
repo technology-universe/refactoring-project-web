@@ -23,3 +23,22 @@ export class FilesUploadModelV2 {
     fileSize: string;
     name: string;
 }
+export class FilesUpload {
+    downloadFileURI: string;
+    fileName: string
+    fileSize: number
+}
+export interface Folder {
+    code: string;
+    name: string;
+    nameAlias: string;
+    id: string;
+}
+export class FileType {
+    code: string;
+    name: string;
+    folder: Folder;
+    fileExtensions: string;
+    uploadSize: string;
+    id: string;
+}

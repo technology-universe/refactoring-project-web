@@ -9,8 +9,9 @@ import { TranslateService } from '@ngx-translate/core';
 import { ApiReturnModel, ChangeURLModel, ListPagingModel } from '@shared/models/global.model';
 import { BasicService } from '@core/services/basic/basic.service';
 import { UsersModel } from '../../shared/models/user.model';
-import { Constant } from '@core/constant/AnyConstant';
+import { CacheConst, Constant } from '@core/constant/AnyConstant';
 import { AuthService } from '@app/core/services/auth/auth.service';
+import { CacheAll } from '@app/core/lib/cache';
 
 @Component({
   selector: 'app-main',
@@ -37,6 +38,9 @@ export class MainComponent implements OnInit {
   @ViewChild(ConfirmModalComponent) deleteModal;
   //confirm reset modal
   @ViewChild(ConfirmModalComponent) resetPassModal;
+  //confirm active/deactive modal
+  @ViewChild(ConfirmModalComponent) activeModal;
+  @ViewChild(ConfirmModalComponent) deactiveModal;
   title: string;
   subTitle: string;
   modalType: string;
@@ -146,7 +150,29 @@ export class MainComponent implements OnInit {
     this.deleteModal.open(data);
   }
 
-  toogleActiveUser(bool: boolean, id: string){
+  toogleActiveUser(bool: boolean, id: string, userName: string){
+    if (bool) {
+      this.title = this.translate.instant("user-confirm_active_title").replace('{userName}', userName);
+      this.subTitle = this.translate.instant("user-confirm_active_subtitle").replace('{userName}', userName);
+      this.modalType = "active";
+      let data = {
+        type: "active",
+        id: id
+      }
+      this.activeModal.open(data);
+    } else {
+      this.title = this.translate.instant("user-confirm_deactive_title").replace('{userName}', userName);
+      this.subTitle = this.translate.instant("user-confirm_deactive_subtitle").replace('{userName}', userName);
+      this.modalType = "deactive";
+      let data = {
+        type: "deactive",
+        id: id
+      }
+      this.deactiveModal.open(data);
+    }
+  }
+
+  submitActiveUser(bool: boolean, id: string) {    
     this.userService.changeStatusUser(id, bool).subscribe(rs => {
       let result = rs as ApiReturnModel;
       if (result.code == 0) {
@@ -198,6 +224,12 @@ export class MainComponent implements OnInit {
     } else if ($event.type === "reset-password") {
       this.resetPassModal.close();
       this._resetPassUser($event.id);
+    } else if ($event.type === 'active') {
+      this.activeModal.close();
+      this.submitActiveUser(true, $event.id);
+    } else if ($event.type === 'deactive') {
+      this.deactiveModal.close();
+      this.submitActiveUser(false, $event.id);
     }
   }
 
@@ -232,5 +264,12 @@ export class MainComponent implements OnInit {
     }, error => {
       this.toast.error(error.message);
     })
+  }
+
+  isOwnerAccount(account) {
+    const accountId = account.id;
+    const userId = CacheAll.getCookie(CacheConst.USER_ID);
+    const result = accountId === userId;
+    return result;
   }
 }

@@ -4,6 +4,7 @@ export const LayerConstant = {
     LAYER_GET_LIST_DATA_BY_CODE: '{layer_code}/{layer_subCode}?code={code}',
     LAYER_GET_LIST_DATA_BY_GROUP_CODE: '{layer_code}/{layer_subCode}/groupByCode?code={code}&searchKey={searchKey}',
     LAYER_GET_LIST_PAGING_DATA: '{layer_code}/{layer_subCode}/listPaging?pageIndex={page}&sortOrder={sort}&sortBy={sortBy}&searchKey={searchKey}&es=0',
+    LAYER_GET_LIST_PAGING_DATA_FROM_TO: '{layer_code}/{layer_subCode}/listPaging?pageIndex={page}&sortOrder={sort}&sortBy={sortBy}&fromDate={fromDate}&toDate={toDate}&searchKey={searchKey}&es=0',
     LAYER_GET_LIST_PAGING_DATA_BY_CODE: '{layer_code}/{layer_subCode}/listPaging?code={code}&pageIndex={page}&sortOrder={sort}&sortBy={sortBy}&searchKey={searchKey}&es=0',
     LAYER_DETAIL_DATA: '{layer_code}/{layer_subCode}/{data_id}',
     LAYER_DETAIL_DATA_BY_CODE: '{layer_code}/{layer_subCode}/byCode/{code}',
@@ -85,6 +86,7 @@ export const LayerConstant = {
     MENU_LIST_TREE: "menu/listtree",
 
     MENU_PERMISSION_CRUD: "menupermission",
+    MENU_PERMISSION_DELETE_CASCADE: "menupermission/{id}/cascade",
     MENU_PERMISSION_PERMISSIONGROUP: "menupermission/permissiongroup/{id}?sortOrder={sortOrder}&sortBy={sortBy}",
     MENU_PERMISSION_BY_TOKEN: "menupermission/ofmine/menu?sortBy={sortBy}&sortOrder={sortOrder}",
     MENU_PERMISSION_ACCEPT: "menupermission/accept?path={path}",
@@ -96,7 +98,9 @@ export const LayerConstant = {
     OBJ_CLASS_V2_GET_LIST_PAGING: "objclassv2/listpaging?objClassGroupId={objClassGroupId}&sortBy={sortBy}&sortOrder={sortOrder}&pageIndex={pageIndex}&pageSize={pageSize}&searchKey={searchKey}",
     OBJ_CLASS_V2_GET_LIST_PAGING_BY_PARENT_CODE: "objclassv2/listpaging?parentObjClassCode={parentObjClassCode}&sortBy={sortBy}&sortOrder={sortOrder}&pageIndex={pageIndex}&pageSize={pageSize}&searchKey={searchKey}",
     OBJ_CLASS_V2_GET_LIST_OTHER_PAGING: "objclassv2/listOthersPaging?sortBy={sortBy}&sortOrder={sortOrder}&pageIndex={pageIndex}&pageSize={pageSize}&searchKey={searchKey}",
-    OBJ_CLASS_V2_GET_LIST: "objclassv2?sortBy={sortBy}&sortOrder={sortOrder}&parentObjClassCode={parentObjClassCode}&searchKey={searchKey}",
+    OBJ_CLASS_V2_GET_LIST_BY_PARENT_CODE: "objclassv2?sortBy={sortBy}&sortOrder={sortOrder}&parentObjClassCode={parentObjClassCode}&searchKey={searchKey}",
+    OBJ_CLASS_V2_GET_LIST: "objclassv2?sortBy={sortBy}&sortOrder={sortOrder}&objClassGroupId={objClassGroupId}&funcModuleCodes={funcModuleCodes}&searchKey={searchKey}&tableStatus={tableStatus}",
+    OBJ_CLASS_V2_GET_LIST_BY_OTHER_GROUP: "objclassv2?sortBy={sortBy}&sortOrder={sortOrder}&other=true&funcModuleCodes={funcModuleCodes}&searchKey={searchKey}&tableStatus={tableStatus}",
     OBJ_CLASS_V2_CRUD: "objclassv2",
 
     OBJ_FIELD_V2_GET_LIST_PAGING: "objfieldv2/listpaging?sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}&pageIndex={pageIndex}&pageSize={pageSize}&objClassCode={objClassCode}&objClassSubCode={objClassSubCode}",

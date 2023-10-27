@@ -23,7 +23,8 @@ import { LayerFormService } from '@app/pages/zoning-management-ol/shared/service
 import { ObjClassModel } from '@app/core/services/permission/models/permission.model';
 import { PermissionType } from '@app/core/services/permission/enums/permission.enum';
 import { UserPermissionService } from '@app/core/services/permission/services/user-permission.service';
-
+import { FilesUploadModelV2 } from '@app/reused/shared/models/reused.model';
+import { FileUploadService } from '@app/pages/zoning-management-ol/shared/services/file-upload.service';
 @Component({
   selector: 'layer-form-create',
   templateUrl: './layer-form-create.component.html',
@@ -75,6 +76,12 @@ export class LayerFormCreateComponent implements OnInit {
   listLeft: any[] = [];
   listRight: any[] = [];
   formCall: string;
+  // file
+  file: FilesUploadModelV2;
+  fileTemp: File;
+  fileUploadName: string = ""; // name file chosed
+  fileTypeCode: string = "ZoningManagement";
+  isDownload:boolean = true;
   // check permission
   objClass: string = '';
   currentObjClass: ObjClassModel = new ObjClassModel;
@@ -88,7 +95,7 @@ export class LayerFormCreateComponent implements OnInit {
   diary: string;
   layerSubCode: any;
 
-  constructor(public targetPlanningService: TargetPlanningService, public diaryPlanningService: DiaryPlanningService,
+  constructor(private fileUploadService: FileUploadService, public targetPlanningService: TargetPlanningService, public diaryPlanningService: DiaryPlanningService,
     private authService: AuthService, public toast: ToastrService, public activatedRoute: ActivatedRoute, public translate: TranslateService,
     private stageService: StageService, private layerFormService: LayerFormService, private userPermService: UserPermissionService) {
   }
@@ -161,6 +168,7 @@ export class LayerFormCreateComponent implements OnInit {
               }
             }
           });
+          this.fileUploadName = this.form.controls["AttachedFile"].value;
           this.loadTarget();
           this.loadDiary();
         } else {
@@ -221,8 +229,83 @@ export class LayerFormCreateComponent implements OnInit {
   back() {
     this.close();
   }
+  //#endregion
 
-  submit() {
+  //#region submit
+  private handleSubmit(){
+    if(this.fileTemp){
+      this.fileUploadService.uploadFile(this.fileTemp, this.fileTypeCode).subscribe(rs => {
+        let result = rs as ApiReturnModel;
+        if (result.code == 0) {
+          this.file = result.data[0];
+          let fileUrl = this.file.downloadFileURI;
+          this.form.controls["AttachedFile"].setValue(fileUrl);
+          let data = this.getData();
+          if (this.isCreatePage) {
+            this.create(data);
+          }else{
+            this.update(data);
+          }
+        } else {
+          if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
+        }
+      }, error => {
+        this.toast.error(error.message);
+      })
+    }else{
+      let data = this.getData();
+      if (this.isCreatePage) {
+        this.create(data);
+      }else{
+        this.update(data);
+      }
+    }
+    
+  }
+
+  private create(data) {
+    this.service.create(data).subscribe(
+      (rs) => {
+        let result = rs as ApiReturnModel;  
+        if (result.code == 0) {
+          this.toast.success(this.translate.instant("create-success"));
+          // this.planningId = result.data.id;
+          this.modeView = "edit";
+          this.isDisabledButton = false;
+          this.isCreatePage = !this.isCreatePage
+          this.planningCode = result.data.code
+          this.planningId = result.data.id
+          // this.open();            
+        } else {
+          if (!this.authService.checkInvalidResponse(result))
+            this.toast.error(result.message);
+        }
+      },
+      (error) => {
+        this.toast.error(error.message);
+      }
+    );
+  }
+
+  private update(data) {
+    this.service.update(data).subscribe(
+      (rs) => {
+        let result = rs as ApiReturnModel;
+        if (result.code == 0) {
+          this.toast.success(this.translate.instant("update-success"));
+          this.back();
+        } else {
+          if (!this.authService.checkInvalidResponse(result))
+            this.toast.error(result.message);
+        }
+      },
+      (error) => {
+        this.toast.error(error.message);
+      }
+    );
+  }
+
+  getData(){
     const reqObjectData: any = {};
     for (const [key, value] of Object.entries(this.form.controls)) {
       if (key === 'IsActive') {
@@ -233,49 +316,10 @@ export class LayerFormCreateComponent implements OnInit {
         reqObjectData[Basic.lowercaseFirstLetter(key)] = value.value ? value.value: null;
       }
     }
-    if (this.isCreatePage) {
-      // Tạo mới
-      try {
-        this.service.create(reqObjectData).subscribe(rs => {
-          let result = rs as ApiReturnModel;  
-          if (result.code == 0) {
-            this.toast.success(this.translate.instant("create-success"));
-
-            // this.planningId = result.data.id;
-            this.modeView = "edit";
-            this.isDisabledButton = false;
-            this.isCreatePage = !this.isCreatePage
-            this.planningCode = result.data.code
-            this.planningId = result.data.id
-            // this.open();            
-          } else {
-            if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
-          }
-        }, error => {
-          this.toast.error(error.message);
-        })
-      } catch (error) {
-        this.toast.error(error.message);
-      }
-    } else {
-      // Cập nhật
-      try {
-        this.service.update(reqObjectData).subscribe(rs => {
-          let result = rs as ApiReturnModel;
-          if (result.code == 0) {
-            this.toast.success(this.translate.instant("update-success"));
-
-            this.close();
-          } else {
-            if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
-          }
-        }, error => {
-          this.toast.error(error.message);
-        })
-      } catch (error) {
-        this.toast.error(error.message);
-      }
-    }
+    return reqObjectData;
+  }
+  submit() {
+    this.handleSubmit();
   }
   //#endregion
 
@@ -298,6 +342,11 @@ export class LayerFormCreateComponent implements OnInit {
     this.formCall = data.formCall;
     this.objClass = data.layerCode;
     this.currentObjClass = data.currentObjClass;
+    // button download
+    this.isDownload = true;
+    // file
+    this.fileTemp = null;
+    this.fileUploadName = '';
     if (this.modeView == 'edit') {
       this.isCreatePage = false;
       this.initFormGroup(this.layerFields);
@@ -379,9 +428,16 @@ export class LayerFormCreateComponent implements OnInit {
   }
 
   submitUploadFile($event) {
-    if ($event) {
-      this.form.controls["AttachedFile"].setValue($event);
-    }
+    // if ($event) {
+    //   this.form.controls["AttachedFile"].setValue($event);
+    // }
+    // this.uploadFileModal.close();
+    const file = $event;
+    if (!file) return;
+    this.fileTemp = file;
+    this.fileUploadName = this.fileTemp.name;
+    this.form.controls["AttachedFile"].setValue(this.fileUploadName);
+    this.isDownload = false;
     this.uploadFileModal.close();
   }
 

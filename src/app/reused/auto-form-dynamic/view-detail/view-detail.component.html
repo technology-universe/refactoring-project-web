@@ -1,0 +1,125 @@
+<div class="row" *ngFor="let item of objFields">
+  <ng-container *ngIf="!checkNotShowFields(item)">
+    <div class="col-3">
+      <label class="title">{{ item.name }}:</label>
+    </div>
+    <div class="col-9 pl-3">
+      <!-- <div
+        class="content"
+        *ngIf="
+          item.value &&
+          (item.componentUI === 'InputText' || item.componentUI === 'TextView')
+        "
+      >
+        {{ item.value }}
+      </div>
+      <div
+        class="content"
+        *ngIf="item.value && item.componentUI === 'TextArea'"
+        [innerHTML]="item.value"
+      ></div>
+      <div
+        class="content"
+        *ngIf="
+          item.value &&
+          (item.componentUI === 'Calendar(Date)' ||
+            item.componentUI === 'Calendar(DateTime)' ||
+            item.dataType === 'DateTime')
+        "
+      >
+        {{ formatDateTime(item.value) }}
+      </div>
+      <div class="content" *ngIf="item.value && item.componentUI === 'File'">
+        <span>{{ renderFileName(item.value) }} |</span>
+        <a
+          *ngIf="item.value"
+          (click)="openDocViewer(item.value)"
+          class="btn btn-action p-0"
+        >
+          <em class="mdi mdi-eye text-success"></em>
+        </a>
+        <a
+          *ngIf="item.value"
+          href="{{ item.value }}"
+          class="btn btn-action p-0"
+        >
+          <em class="mdi mdi-download text-info"></em>
+        </a>
+      </div>
+      <div
+        class="content"
+        *ngIf="
+          item.value &&
+          (item.componentUI === 'GeoPoint' || item.componentUI === 'GeoPolygon')
+        "
+      >
+        {{ getGeoCoordinate(item?.value, item?.dataType) }}
+      </div>
+      <div
+        class="content"
+        *ngIf="item.value && item.componentUI === 'Combobox(SingleChoice)'"
+      >
+        {{ item.value.name }}
+      </div>
+      <div
+        class="content"
+        *ngIf="item.value && item.componentUI === 'Combobox(MultiChoice)'"
+      >
+        <table class="table">
+          <thead>
+            <tr>
+              <th class="p-0" style="width: 30%">
+                {{ 'global_code' | translate }}
+              </th>
+              <th class="p-0" style="width: 70%">
+                {{ 'global_name' | translate }}
+              </th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr *ngFor="let data of item.value">
+              <td style="height: 40px">{{ data.code }}</td>
+              <td *ngIf="data.name" class="p-1">{{ data.name }}</td>
+            </tr>
+          </tbody>
+        </table>
+      </div> -->
+      <div class="content" *ngIf="item.value">
+        {{ renderDisplayValue(item) }}
+      </div>
+      <div class="content" *ngIf="!item.value">
+        <em class="not-found-content">{{ 'global_no-infor' | translate }}</em>
+      </div>
+    </div>
+
+    <div
+      class="col-12 p-1"
+      *ngIf="
+        getGeoCoordinate(item?.value, item?.dataType) &&
+        (item.dataType === 'GeoPoint' || item.dataType === 'GeoPolygon')
+      "
+    >
+      <div class="row">
+        <div class="col-md-12 col-12 p-1 stretch-card">
+          <div class="card full-height">
+            <div class="card-body" style="padding: 0 !important">
+              <map
+                [shapeType]="
+                  item.dataType === 'GeoPoint'
+                    ? drawType.Point
+                    : item.dataType === 'GeoPolygon'
+                    ? drawType.Polygon
+                    : ''
+                "
+                [drawingMode]="false"
+                [coordinates]="getGeoCoordinate(item?.value, item?.dataType)"
+              ></map>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </ng-container>
+</div>
+
+<view-attach-file-modal></view-attach-file-modal>

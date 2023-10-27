@@ -27,13 +27,13 @@
                         <table class="table table-borderless table-hover" style="width: max-content; min-width: 100%;">
                             <thead class="table-light">
                                 <tr>
-                                    <th *ngFor="let field of childFields" class="text-center">{{field.name}}</th>
+                                    <th *ngFor="let field of showingFields" class="text-center">{{field.name}}</th>
                                     <th class="text-center" style="width: 100px">{{'global_action' | translate}}</th>
                                 </tr>
                             </thead>
                             <tbody *ngIf="showingData.length > 0">
                                 <tr *ngFor="let data of showingData | slice: (page-1) * pageSize : page * pageSize">
-                                    <td style="height: 40px; font-size: .8rem;" *ngFor="let field of childFields" class="text-center">
+                                    <td style="height: 40px; font-size: .8rem;" *ngFor="let field of showingFields" class="text-center">
                                         <span *ngIf="returnFieldData(field, data)" [innerHTML]="returnFieldData(field, data)"></span>
                                         <em class="not-found-content" *ngIf="!returnFieldData(field, data)"> {{'global_no-infor'| translate}} </em>    
                                     </td>
@@ -56,7 +56,7 @@
         <div *ngIf="showingData.length">
             <ngb-pagination 
                 [(page)]="page" 
-                [pageSize]="pageSize" [collectionSize]="showingData.length" [boundaryLinks]="false" [maxSize]="3" [rotate]="true" [ellipses]="false"
+                [pageSize]="pageSize" [collectionSize]="showingData.length" [boundaryLinks]="true" [maxSize]="3" [rotate]="true" [ellipses]="false"
                 aria-label="Default pagination" class="mt-2 pagination-rounded d-flex justify-content-end"  
             ></ngb-pagination>
         </div> 

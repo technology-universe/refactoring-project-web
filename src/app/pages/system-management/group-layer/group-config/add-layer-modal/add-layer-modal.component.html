@@ -21,7 +21,7 @@
                     <table class="table table-borderless table-hover">
                         <thead class="table-light">
                             <tr>
-                                <th style="width: 30px;"></th> 
+                                <th style="width: 30px;">{{'hide-show' | translate}}</th> 
                                 <th style="width: 50px;"></th>                           
                                 <th>{{'group_layer-group_config_layer_name' | translate}}</th>                            
                                 <th style="width: 30%;">{{'group_layer-group_config_layer_code' | translate}}</th> 
@@ -29,7 +29,7 @@
                         </thead>
                         <tbody *ngIf="showingLayers.length > 0">
                             <tr *ngFor="let layer of showingLayers | slice: (page-1) * pageSize : page * pageSize">
-                                <td style="height: 50px;"> 
+                                <td style="height: 50px;" class="text-center"> 
                                     <input type="checkbox" class="form-check-input my-auto" id="{{layer.id}}" #checkLayer [checked]="checkBox(layer)" (change)="onCheck(layer, checkLayer.checked)">
                                 </td>
                                 <td >
@@ -54,7 +54,7 @@
                 <div *ngIf="showingLayers.length">
                     <ngb-pagination 
                         [(page)]="page" 
-                        [pageSize]="pageSize" [collectionSize]="showingLayers.length" [boundaryLinks]="false" [maxSize]="3" [rotate]="true" [ellipses]="false"
+                        [pageSize]="pageSize" [collectionSize]="showingLayers.length" [boundaryLinks]="true" [maxSize]="3" [rotate]="true" [ellipses]="false"
                         aria-label="Default pagination" class="pt-3 pagination-rounded d-flex justify-content-end"  
                     ></ngb-pagination>
                 </div>    

@@ -134,8 +134,9 @@ export class SelectionGroupComponent implements OnInit {
           this.listReorderGroups = this.listGroups.map((group) => ({
             ...group,
           }));
+          const isVTU = this.isActiveByProvinceCode();
           this.listShowGroup = this.listReorderGroups.filter(
-            (group) => group.show === '1'
+            (group) => (group.show === '1' && isVTU) || !isVTU
           );
         } else {
           if (!this.authService.checkInvalidResponse(result))
@@ -164,7 +165,31 @@ export class SelectionGroupComponent implements OnInit {
   search($event) {
     this.page = 1;
     this.searchKey = $event.search_string;
-    this.loadData(this.searchKey);
+
+    const searchKeyLowerCase = decodeURIComponent(
+      this.searchKey
+    )?.toLowerCase();
+    const newListGroup = this.listGroups.filter((group) => {
+      const codeLowerCase = group?.code?.toLowerCase();
+      const layerNameLowerCase = group?.layerName?.toLowerCase();
+      const result =
+        codeLowerCase?.includes(searchKeyLowerCase) ||
+        searchKeyLowerCase?.includes(codeLowerCase) ||
+        layerNameLowerCase?.includes(searchKeyLowerCase) ||
+        searchKeyLowerCase?.includes(layerNameLowerCase);
+      return result;
+    });
+    this.totalGroups = newListGroup.length;
+
+    this.listReorderGroups = newListGroup.map((group) => ({
+      ...group,
+    }));
+    const isVTU = this.isActiveByProvinceCode();
+    this.listShowGroup = this.listReorderGroups.filter(
+      (group) => (group.show === '1' && isVTU) || !isVTU
+    );
+
+    // this.loadData(this.searchKey);
   }
 
   //#region Action for GroupLayer
@@ -384,7 +409,7 @@ export class SelectionGroupComponent implements OnInit {
       }
     );
   }
-  
+
   isActiveByProvinceCode() {
     return this.basicService.isActiveForVTU();
   }

@@ -1,0 +1,148 @@
+<ng-template #template let-modal>
+  <div class="modal-header bg-white">
+    <h5 class="modal-title pull-left">{{ modalTitle | translate }}</h5>
+    <button
+      type="button"
+      class="close"
+      data-dismiss="modal"
+      aria-label="Close"
+      (click)="close()"
+    >
+      <span aria-hidden="true" class="visually-hidden">&times;</span>
+    </button>
+  </div>
+  <div class="modal-body bg-white">
+    <div class="container-fluid">
+      <div class="row align-items-center">
+        <label
+          for="permissionGroup"
+          class="col-form-p col-lg-3 col-md-4 font-weight-bold"
+          >{{ 'dashboard-componet-permission_group' | translate }}</label
+        >
+        <div class="col-lg-8 col-md-7 boxInput">
+          <div class="mb-2">
+            <div class="popup-content">
+              <selectbox-w-search
+                [data]="listPermissionGroup"
+                [searchId]="'selectboxPermissionGroup'"
+                [title]="selectedPermissionGroup?.name"
+                (onSelect)="handleSelectPermissionGroup($event)"
+              >
+              </selectbox-w-search>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="row align-items-center">
+        <div class="col-form-p col-lg-3 col-md-4">
+          <input
+            #dateRadio
+            type="radio"
+            name="filterType"
+            [value]="DATE_PICKER"
+            [(ngModel)]="datepickerType"
+          />
+          <label
+            class="font-weight-bold cursor-pointer"
+            for="date"
+            (click)="dateRadio.click()"
+            >Theo ngày</label
+          >
+        </div>
+        <div class="col-lg-8 col-md-7 boxInput">
+          <input
+            #daterangepicker
+            type="text"
+            [disabled]="!dateRadio.checked"
+            placeholder="Từ ngày - đến ngày"
+            class="form-control"
+            bsDaterangepicker
+            [(bsValue)]="dateRange"
+            [bsConfig]="{ isAnimated: true, maxDateRange: 31, maxDate: today }"
+          />
+        </div>
+      </div>
+
+      <div class="row align-items-center">
+        <div class="col-form-p col-lg-3 col-md-4">
+          <input
+            #monthRadio
+            type="radio"
+            name="filterType"
+            [value]="MONTH_PICKER"
+            [(ngModel)]="datepickerType"
+          />
+          <label
+            class="font-weight-bold cursor-pointer"
+            for="month"
+            (click)="monthRadio.click()"
+            >Theo tháng</label
+          >
+        </div>
+        <div class="col-lg-8 col-md-7 boxInput">
+          <input
+            #monthrangepicker="bsDaterangepicker"
+            type="text"
+            [disabled]="!monthRadio.checked"
+            placeholder="Từ tháng - đến tháng"
+            class="form-control"
+            bsDaterangepicker
+            (onShown)="handleOpenMonthCalendar($event, monthrangepicker)"
+            [(bsValue)]="monthRange"
+            [bsConfig]="{
+              isAnimated: true,
+              startView: MONTH_PICKER,
+              rangeInputFormat: 'MM/YYYY'
+            }"
+          />
+        </div>
+      </div>
+
+      <div class="row align-items-center">
+        <div class="col-form-p col-lg-3 col-md-4">
+          <input
+            #yearRadio
+            type="radio"
+            name="filterType"
+            [value]="YEAR_PICKER"
+            [(ngModel)]="datepickerType"
+          />
+          <label
+            class="font-weight-bold cursor-pointer"
+            for="year"
+            (click)="yearRadio.click()"
+            >Theo năm</label
+          >
+        </div>
+        <div class="col-lg-8 col-md-7 boxInput">
+          <input
+            #yearrangepicker="bsDaterangepicker"
+            type="text"
+            [disabled]="!yearRadio.checked"
+            placeholder="Từ năm - đến năm"
+            class="form-control"
+            bsDaterangepicker
+            (onShown)="handleOpenYearCalendar($event, yearrangepicker)"
+            [(bsValue)]="yearRange"
+            [bsConfig]="{
+              isAnimated: true,
+              startView: YEAR_PICKER,
+              rangeInputFormat: 'YYYY'
+            }"
+          />
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="modal-footer bg-white">
+    <button
+      type="button"
+      [disabled]="isDisabled()"
+      class="btn btn-success mr-2 p-2"
+      (click)="handleSubmit()"
+    >
+      {{ 'global_submit' | translate }}
+    </button>
+  </div>
+</ng-template>

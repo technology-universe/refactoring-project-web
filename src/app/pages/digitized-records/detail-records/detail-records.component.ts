@@ -141,6 +141,10 @@ export class DetailRecordsComponent implements OnInit {
   }
 
   private _downloadFile(url, name) {
+    let extension = url?.slice(url.lastIndexOf('.')).toLowerCase();
+    if(!name.toLowerCase().includes(extension)){
+      name += extension;
+    }
     this._basicService.downloadFileByUrl(url).subscribe(
       (res) => {
         const blobURL = URL.createObjectURL(res);

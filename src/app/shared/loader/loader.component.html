@@ -1,8 +1,9 @@
 <ngx-spinner
   bdColor="rgba(0, 0, 0, 0)"
-  size="medium"
+  size="large"
   color="#2B8AD6"
   type="ball-clip-rotate"
   [fullScreen]="true"
+  template='<svg class="all-page-spinner" viewBox="0 0 50 50"><circle class="path" cx="25" cy="25" r="20" fill="none" stroke-width="5"></circle></svg><div class="all-page-spinner-image"><img src="{{ base64String }}" onerror="this.src={{ defaultBase64String }}"/></div>'
   ><p style="color: white">{{ title }}</p></ngx-spinner
 >

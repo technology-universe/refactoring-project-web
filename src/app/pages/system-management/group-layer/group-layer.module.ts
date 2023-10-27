@@ -10,6 +10,7 @@ import { GroupConfigComponent } from './group-config/group-config.component';
 import { AddLayerModalComponent } from './group-config/add-layer-modal/add-layer-modal.component';
 import { CreateComponent } from './selection-group/create/create.component';
 import { TableModule } from 'primeng/table';
+import { TooltipModule } from 'primeng/tooltip';
 
 
 @NgModule({
@@ -20,6 +21,7 @@ import { TableModule } from 'primeng/table';
     ReusedModule,
     SharedModule,
     TableModule,
+    TooltipModule
   ]
 })
 export class GroupLayerModule { }

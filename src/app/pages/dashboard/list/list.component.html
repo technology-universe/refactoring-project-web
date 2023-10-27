@@ -1,0 +1,180 @@
+<div class="content-wrapper">
+  <div class="page-header">
+    <h3 class="page-title text-uppercase">
+      <button
+        class="btn btn-exit"
+        title="{{ 'global_back' | translate }}"
+        (click)="handleBack($event)"
+      >
+        <em class="mdi mdi-keyboard-backspace"></em>
+      </button>
+    </h3>
+    <nav class="breadcrumb-nav" aria-label="breadcrumb">
+      <ol class="breadcrumb">
+        <li class="breadcrumb-item">
+          <a [routerLink]="'/dashboard'">{{
+            'sidebar-menu-dashboard' | translate
+          }}</a>
+        </li>
+        <li class="breadcrumb-item active">
+          {{ 'sidebar-menu-dashboard-list' | translate }}
+        </li>
+      </ol>
+    </nav>
+  </div>
+  <div class="card full-height">
+    <div class="card-body">
+      <div class="row justify-content-between groupheader">
+        <div
+          class="row ml-auto col-lg-6 col-md-6 col-sm-12 justify-content-end"
+        >
+          <div class="p-0 mr-2 ml-auto">
+            <div class="search">
+              <searchbox
+                [id]="'processManagementSearchId'"
+                [value]="searchKey"
+                (onSearch)="handleSearch($event)"
+              >
+              </searchbox>
+            </div>
+          </div>
+
+          <button
+            class="btn btn-primary ml-2 pt-2"
+            (click)="handleGoToCreatePage()"
+          >
+            <em class="mdi mdi-plus"></em> {{ 'global_create' | translate }}
+          </button>
+        </div>
+      </div>
+
+      <div class="row">
+        <div class="col-12 text-right">
+          <span class="badge---badge-success"
+            ><strong class="font-8"
+              >{{ 'global_amount' | translate }} : {{ total }}</strong
+            ></span
+          >
+        </div>
+
+        <div class="col-12">
+          <div class="table-responsive">
+            <perfect-scrollbar
+              [config]="scrollbarConfig"
+              style="height: calc(100vh - 255px)"
+              *ngIf="total > 0"
+            >
+              <table class="table table-hover fixed-width">
+                <thead class="table-light header-table-fix">
+                  <tr class="text-center">
+                    <th class="index-col">
+                      {{ 'global_order_num-min' | translate }}
+                    </th>
+                    <th class="action-col">
+                      {{ 'global_action' | translate }}
+                    </th>
+                    <th *ngFor="let objField of listObjField">
+                      {{ objField?.name }}
+                    </th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr
+                    *ngFor="let item of listDashboard; let i = index"
+                    class="text-center"
+                  >
+                    <td>{{ calcOrderNum(i) }}</td>
+                    <td>
+                      <!-- <button
+                        class="btn btn-action"
+                        title="{{ 'global_preview' | translate }}"
+                        (click)="handleGoToPreviewPage(item)"
+                      >
+                        <span
+                          class="mdi mdi-monitor-dashboard text-info"
+                        ></span>
+                      </button> -->
+                      <button
+                        class="btn btn-action"
+                        title="{{ 'global_design' | translate }}"
+                        (click)="handleGoToDesignPage(item)"
+                      >
+                        <span
+                          class="mdi mdi-note-plus-outline text-danger"
+                        ></span>
+                      </button>
+                      <button
+                        class="btn btn-action"
+                        title="{{ 'global_edit' | translate }}"
+                        (click)="handleGoToEditPage(item)"
+                      >
+                        <span class="mdi mdi-pencil text-primary"></span>
+                      </button>
+                      <button
+                        class="btn btn-action"
+                        title="{{ 'global_delete' | translate }}"
+                        (click)="handleOpenDeleteModal(item)"
+                      >
+                        <span class="mdi mdi-delete text-danger"></span>
+                      </button>
+                    </td>
+                    <td
+                      *ngFor="let objField of listObjField"
+                      class="pl-3 text-center"
+                    >
+                      <p
+                        *ngIf="item[objField.code.toLowerFirstLetter()]"
+                        class="mb-1"
+                      >
+                        {{
+                          renderDisplayValue(
+                            objField,
+                            item[objField.code.toLowerFirstLetter()]
+                          )
+                        }}
+                      </p>
+                      <p
+                        *ngIf="!item[objField.code.toLowerFirstLetter()]"
+                        class="not-found-content mb-1"
+                      >
+                        <em>{{ 'global_no-infor' | translate }}</em>
+                      </p>
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </perfect-scrollbar>
+            <div class="mt-2" *ngIf="total == 0">
+              <em class="not-found-content">{{
+                'global_not-found' | translate
+              }}</em>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="card-footer">
+      <div class="mt-2" *ngIf="total > 0">
+        <ngb-pagination
+          [(page)]="page"
+          (pageChange)="handleChangePage($event)"
+          [pageSize]="pageSize"
+          [collectionSize]="total"
+          [boundaryLinks]="true"
+          [maxSize]="5"
+          [rotate]="true"
+          [ellipses]="false"
+          aria-label="Default pagination"
+          class="pt-3 pagination-rounded d-flex justify-content-end"
+        >
+        </ngb-pagination>
+      </div>
+    </div>
+  </div>
+</div>
+<confirm-modal
+  (onClick)="handleSubmitDelete($event)"
+  [title]="title"
+  [content]="subTitle"
+  type="delete"
+></confirm-modal>

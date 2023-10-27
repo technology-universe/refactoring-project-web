@@ -20,7 +20,7 @@ import VectorSource from 'ol/source/Vector';
 import { VectorImage, Tile } from 'ol/layer';
 import { Coordinate } from 'ol/coordinate';
 import { Draw, Modify, Snap } from 'ol/interaction';
-import { Circle, Geometry, MultiPolygon, Point, Polygon } from 'ol/geom';
+import { Circle, Geometry, LineString, MultiPolygon, Point, Polygon } from 'ol/geom';
 
 import * as StyleConstant from '@app/core/map-ol/constants/style.const';
 import { SRID } from '@app/core/map-ol/constants/srid.const';
@@ -46,8 +46,9 @@ import html2canvas from 'html2canvas';
 import { BasicService } from '@app/core/services/basic/basic.service';
 import { ActivatedRoute } from '@angular/router';
 import { GlobalVariables } from '@app/core/constant/global-variables';
-import { Subscription } from 'rxjs';
+import { Subscription, fromEvent } from 'rxjs';
 import { delay } from 'rxjs/operators';
+import { PopupSummaryComponent } from '../reused/popup-summary/popup-summary.component';
 
 @Component({
   selector: 'app-main',
@@ -63,6 +64,7 @@ export class MainComponent implements AfterViewInit {
   @ViewChild('map', { static: true }) private _mapElementRef?: ElementRef;
   @ViewChild('scaleLine') private _scaleLineElementRef?: ElementRef;
   @ViewChild(PopupDataComponent) private _popupDataComponent: PopupDataComponent;
+  @ViewChild(PopupSummaryComponent) private _popupSummaryComponent: PopupSummaryComponent;
   @ViewChild(LayerListComponent) private _layerListComponent: LayerListComponent;
   @ViewChild(SearchWidgetComponent) private _searchWidgetComponent: SearchWidgetComponent;
   @ViewChild(EditorWidgetComponent) private _editorWidgetComponent: EditorWidgetComponent;
@@ -154,6 +156,18 @@ export class MainComponent implements AfterViewInit {
 
   //#endregion
 
+  //#region Variable (General)
+
+  // private $valueEmittedSubjectEvent: Subscription;
+  private $mouseUpEvent: Subscription;
+  private $mouseDownEvent: Subscription;
+  private _mouseCaptureStart;
+  private _mouseCaptureEnd;
+  // valueEmitter = new Subject<any>();
+  // valueEmitted$ = this.valueEmitter.asObservable();
+
+  //#endregion
+
   //#endregion
 
   //#region Constructor
@@ -208,6 +222,7 @@ export class MainComponent implements AfterViewInit {
 
   ngOnDestroy() {
     this.$toggleFooterSubjectEvent.unsubscribe();
+    // this.$valueEmittedSubjectEvent.unsubscribe();
   }
 
   //#endregion
@@ -296,6 +311,20 @@ export class MainComponent implements AfterViewInit {
     //   // const source = this._districtTileLayer.getSource();
     //   // this.mapService.configureTilesOriginParam(source, extent);
     // });
+
+    // this.$valueEmittedSubjectEvent = this.valueEmitted$.pipe(
+    //   debounceTime(200),
+    //   distinctUntilChanged((prev, curr) =>
+    //     prev.oldValue[0] === curr.oldValue[0] &&
+    //     prev.oldValue[1] === curr.oldValue[1])
+    //   )
+    // .subscribe(event => {
+    //   this._map.updateSize();
+    // });
+
+    // this._map.on('change:size', event => {
+    //   this.valueEmitter.next(event);
+    // });
   }
 
   private _registryBaseLayer() {
@@ -331,15 +360,19 @@ export class MainComponent implements AfterViewInit {
 
         if (!this.selectedFeatureId || !this.selectedFeatureLayerCode) return;
 
-        const selectedLayer = this.sortedListLayers.find(layer => 
-          layer.code === this.selectedFeatureLayerCode &&
-          (
-            !this.selectedFeatureLayerSubCode ||
-            (
-              this.selectedFeatureLayerSubCode &&
-              layer.subCode === this.selectedFeatureLayerSubCode
-            )
-          )
+        const result = event.features.find(
+          (feature) =>
+            feature.getId()?.toString()?.split('.')?.[1] ===
+            this.selectedFeatureId
+        );
+        if (!result) return;
+
+        const selectedLayer = this.sortedListLayers.find(
+          (layer) =>
+            layer.code === this.selectedFeatureLayerCode &&
+            (!this.selectedFeatureLayerSubCode ||
+              (this.selectedFeatureLayerSubCode &&
+                layer.subCode === this.selectedFeatureLayerSubCode))
         );
 
         if (!selectedLayer) return;
@@ -348,7 +381,7 @@ export class MainComponent implements AfterViewInit {
           data: {
             id: {
               value: this.selectedFeatureId,
-            }
+            },
           },
           layer: selectedLayer,
         };
@@ -486,6 +519,13 @@ export class MainComponent implements AfterViewInit {
     const maxResolution = this._singleHighlightLayer.getMaxResolution();
     const zoom = this._view.getZoomForResolution(maxResolution);
     this.mapService.goTo(this._view, coordinates, Math.ceil(zoom));
+  }
+
+  handleOpenSummaryModal($event) {
+    const layer = $event as LayerListModel;
+    if (!layer) return;
+
+    this._openPopupSummary(layer.name, layer.code, layer.subCode, null);
   }
 
   //#endregion
@@ -859,6 +899,73 @@ export class MainComponent implements AfterViewInit {
           this._map.removeInteraction(this._drawCreate);
         });
       }
+      if (shapeType === DrawType.LineString) {
+        this._drawCreate = this.mapService.initDrawInteraction(drawSource, shapeType);
+        this._map.addInteraction(this._drawCreate);
+
+        this._drawCreate.on('drawend', event => {
+          const geometry = event.feature.getGeometry();
+          const lineString = geometry as LineString;
+          const coordinatesArray = lineString.getCoordinates();
+          const extent = lineString.getExtent();
+
+          const result: MapClickedModel = {
+            district: null,
+            ward: null,
+            shape: {
+              type: this._selectedLayerToEditor.shapeType,
+              coordinates: coordinatesArray
+            }
+          };
+
+          const coordinatesWGS84 = coordinatesArray?.map(subCoordinates => {
+            const result = this.mapService.transformCoordinate(subCoordinates, SRID.VN2000.project, SRID.WGS84.project)
+            return result;
+          });
+
+          // Kiểm tra ngoài tỉnh
+          const districtFeatures = this._districtVectorImageLayer.getSource().getFeaturesInExtent(extent);
+          if (districtFeatures?.length > 0) {
+            const unionDistrictPolygon = districtFeatures.map(districtFeature => districtFeature.getGeometry() as Polygon);
+            const unionDistrictFeature = this.mapService.unionPolygon(unionDistrictPolygon);
+            let parentPolygon: Polygon;
+
+            if (unionDistrictFeature.getType() === 'MultiPolygon') {
+              const parentMultiPolygon = unionDistrictFeature as MultiPolygon;
+              const parentPolygonCoordinates = parentMultiPolygon.getCoordinates().sort((a, b) => a[0].length > b[0].length ? -1 : a[0].length < b[0].length ? 1 : 0)[0];
+              parentPolygon = new Polygon(parentPolygonCoordinates);
+            } else {              
+              parentPolygon = unionDistrictFeature as Polygon;
+            }
+
+            const isFeatureInsideDistrict = this.mapService.isLineStringWithinPolygon(lineString, parentPolygon);
+            const isFeatureIntersectDistrict = this.mapService.isLineStringIntersectPolygon(lineString, parentPolygon);
+            if (!(isFeatureInsideDistrict && !isFeatureIntersectDistrict)) {
+              result.error = "editor-widget-add_feature_error";
+            }
+          } else {
+            result.error = "editor-widget-add_feature_error";
+          }
+
+          // Kiểm tra vẽ hình phức tạp
+          if (coordinatesWGS84?.length > 0) {
+            const isComplex = MapLib.checkComplexPolygon(coordinatesWGS84);
+            if (isComplex) {
+              result.error = "editor-widget-error_polygon_complex";
+            }
+          }
+
+          // Kiểm tra điểm/vùng trùng nhau
+          const messageError = this._checkIntersectFeature(this._selectedLayerToEditor?.vectorImageLayer?.getSource(), shapeType, coordinatesArray);
+          if (messageError) {
+            result.error = messageError;
+          }
+
+          this._editorWidgetComponent.subscribeDrawEnd(result);
+
+          this._map.removeInteraction(this._drawCreate);
+        });
+      }
     }
   }
 
@@ -912,6 +1019,7 @@ export class MainComponent implements AfterViewInit {
 
   handleSubmitPopupCreate($event) {
     const data = $event;
+    this.pubSubService.onChangeGISValue(this._selectedLayerToEditor);
     const obj = this._dataProcessingForActionObj(data);
     //create shape
     obj['shape'] = this._coordinateData.shape;
@@ -926,6 +1034,7 @@ export class MainComponent implements AfterViewInit {
 
   handleSavePopupUpdate($event) {
     const data = $event.data;
+    this.pubSubService.onChangeGISValue(this._selectedLayerToUpdate);
     const obj = this._dataProcessingForActionObj(data) as any;
 
     if (this._selectedLayerToUpdate.shapeType === DrawType.Point) {
@@ -957,6 +1066,10 @@ export class MainComponent implements AfterViewInit {
   }
 
   handleDeleteFeature($event) {
+    this.pubSubService.onChangeGISValue($event);
+    
+    this.basicService.setParamsURL({});
+
     const layerCode = $event.code;
     const layerSubCode = $event.subCode;
     const layer = this.listLayers.find(element => element.code === layerCode && element.subCode === layerSubCode);
@@ -1215,8 +1328,30 @@ export class MainComponent implements AfterViewInit {
     } else {
       self.isCropScreen = true;
       const sidebar = document.getElementById('sidebar');
-      sidebar.style.position = 'relative';
-      sidebar.style.zIndex = '10002';
+      if (sidebar) {
+        sidebar.style.position = 'relative';
+        sidebar.style.zIndex = '10002';
+      }
+      const captureScreen = document.querySelector('.wrapper-crop-screen .overlay') as HTMLElement;
+      if (captureScreen) {
+        captureScreen.style.cursor = 'crosshair';
+      }
+      
+      this.$mouseDownEvent = fromEvent(document.body, 'mousedown').subscribe(e => {
+        const event = e as MouseEvent;
+        this._mouseCaptureStart = {
+          x: event.pageX,
+          y: event.pageY,
+        };
+      });
+      
+      this.$mouseUpEvent = fromEvent(document.body, 'mouseup').subscribe(e => {
+        const event = e as MouseEvent;
+        this._mouseCaptureEnd = {
+          x: event.pageX,
+          y: event.pageY,
+        };
+      });
     }
   }
 
@@ -1234,14 +1369,26 @@ export class MainComponent implements AfterViewInit {
     const windowWidth = window.innerWidth;
     const sidebarWidth = windowWidth > sidebarBound.left ? sidebarBound.width : 0;
 
+    const startPositionX = this._mouseCaptureStart.x < this._mouseCaptureEnd.x ? this._mouseCaptureStart.x : this._mouseCaptureEnd.x;
+    const startPositionY = this._mouseCaptureStart.y < this._mouseCaptureEnd.y ? this._mouseCaptureStart.y : this._mouseCaptureEnd.y;
+    const endPositionX = this._mouseCaptureStart.x > this._mouseCaptureEnd.x ? this._mouseCaptureStart.x : this._mouseCaptureEnd.x;
+    const endPositionY = this._mouseCaptureStart.y > this._mouseCaptureEnd.y ? this._mouseCaptureStart.y : this._mouseCaptureEnd.y;
+
+    this.$mouseUpEvent.unsubscribe();
+    this.$mouseDownEvent.unsubscribe();
+
     var i = new Image();
     i.onload = function(){
       html2canvas(screenshot, { 
         scale: 1.2,
-        height: i.height,
-        width: i.width,
-        x: mouseStart.x - sidebarWidth,
-        y: mouseStart.y,
+        height: endPositionY - startPositionY,
+        width: endPositionX - startPositionX,
+        x: startPositionX - sidebarWidth,
+        y: startPositionY,
+        // height: i.height,
+        // width: i.width,
+        // x: mouseStart.x - sidebarWidth,
+        // y: mouseStart.y,
       }).then(function(canvas) {
         canvas.toBlob(function(blob) {
           const link = document.createElement("a");
@@ -1405,7 +1552,7 @@ export class MainComponent implements AfterViewInit {
         if (!shape) return;
 
         const type = shape['type'];
-        const coordinates = type === DrawType.Point ? [...shape['coordinates'], ...shape['coordinates']] : new Polygon(shape['coordinates']).getExtent();
+        const coordinates = type === DrawType.Point ? [...shape['coordinates'], ...shape['coordinates']] : type === DrawType.Point ? new Polygon(shape['coordinates']).getExtent() : new LineString(shape['coordinates']).getExtent();
         this.mapService.reloadTileByExtent(this._view, this._dataLayer.getSource(), coordinates, type);
       } else {
         if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
@@ -1423,16 +1570,17 @@ export class MainComponent implements AfterViewInit {
 
         this._map.removeInteraction(this._modify);
         this._modify = undefined;
+        const dataLayerSource = this._dataLayer.getSource();
 
         const feature = this.mapService.getFirstOrDefaultFeature(this._singleHighlightLayer?.getSource());
         const geometry = feature.getGeometry();
         const extent = geometry.getExtent();
-        this.mapService.reloadTileByExtent(this._view, this._dataLayer.getSource(), extent, geometry.getType() as DrawType);
+        this.mapService.reloadTileByExtent(this._view, dataLayerSource, extent, geometry.getType() as DrawType);
 
         const featureModify = this.mapService.getFirstOrDefaultFeature(this._modifyLayer?.getSource());
         const geometryModify = featureModify.getGeometry();
         const extentModify = geometryModify.getExtent();
-        this.mapService.reloadTileByExtent(this._view, this._dataLayer.getSource(), extentModify, geometryModify.getType() as DrawType);
+        this.mapService.reloadTileByExtent(this._view, dataLayerSource, extentModify, geometryModify.getType() as DrawType);
 
         this.mapService.removeFeature(this._singleHighlightLayer?.getSource());
         this.mapService.removeFeature(this._singleHighlightModifyLayer?.getSource());
@@ -1457,12 +1605,20 @@ export class MainComponent implements AfterViewInit {
 
   //#region Method
 
-  private _openPopupData(layerName: string, layerCode: string, layerSubCode: string, data: any) {
-    this._popupDataComponent.open(layerName, data, layerCode, layerSubCode);
+  private _openPopupSummary(layerName: string, layerCode: string, layerSubCode: string, data: any) {
+    this._popupSummaryComponent.open(layerName, data, layerCode, layerSubCode);
+    this._popupDataComponent.close();
     this._popupEditorComponent.close();
   }
 
+  private _openPopupData(layerName: string, layerCode: string, layerSubCode: string, data: any) {
+    this._popupDataComponent.open(layerName, data, layerCode, layerSubCode);
+    this._popupEditorComponent.close();
+    this._popupSummaryComponent.close();
+  }
+
   private _openPopupCreateFeature(layer: LayerListModel) {
+    this._popupSummaryComponent.close();
     this._getLayerFields(layer.code, layer.subCode, fields => {
       this._popupEditorComponent?.open(layer, fields, PopupSize.MD);
     });
@@ -1625,7 +1781,7 @@ export class MainComponent implements AfterViewInit {
     this._editorWidgetComponent.addingSuccess();
   }
 
-  private _checkIntersectFeature(source: VectorSource, type: string, coordinates: Coordinate | Coordinate[][]): string {
+  private _checkIntersectFeature(source: VectorSource, type: string, coordinates: Coordinate | Coordinate[] | Coordinate[][]): string {
     let messageError = 'editor-widget-error_geometry_invalid';
     if (!source) return messageError;
 
@@ -1635,8 +1791,12 @@ export class MainComponent implements AfterViewInit {
       messageError = 'editor-widget-error_point_intersect';
     }
     else if (type === DrawType.Polygon) {
-      geometry = new Polygon(coordinates);
+      geometry = new Polygon(coordinates as Coordinate[][]);
       messageError = 'editor-widget-error_polygon_intersect';
+    }
+    else if (type === DrawType.LineString) {
+      geometry = new LineString(coordinates as Coordinate[]);
+      messageError = 'editor-widget-error_linestring_intersect';
     }
 
     if (!geometry && type && coordinates) {

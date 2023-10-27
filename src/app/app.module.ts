@@ -20,6 +20,7 @@ import '@angular/common/locales/global/vi';
 import { DatePipe, DecimalPipe } from '@angular/common';
 import { LoaderInterceptorProvider } from './core/interceptor/loader.interceptor';
 import { SharedModule } from './shared/shared.module';
+import { NgIdleModule } from '@ng-idle/core';
 
 const maskConfig: Partial<IConfig> = {
   allowNegativeNumbers: true,
@@ -48,6 +49,7 @@ const maskConfig: Partial<IConfig> = {
     }),
     NgxMaskModule.forRoot(maskConfig),
     SharedModule,
+    NgIdleModule.forRoot(),
   ],
   providers: [
     AuthService,

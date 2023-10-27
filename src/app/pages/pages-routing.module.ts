@@ -14,6 +14,12 @@ const routes: Routes = [
     component: PagesComponent,
     children: [
       {
+        path: SystemRoutingEnum.DASHBOARD,
+        canLoad: [AuthGuard],
+        loadChildren: () =>
+          import('./dashboard/dashboard.module').then((m) => m.DashboardModule),
+      },
+      {
         path: SystemRoutingEnum.USER_PROFILE,
         canLoad: [EntGuard],
         loadChildren: () =>
@@ -36,6 +42,14 @@ const routes: Routes = [
         canLoad: [AuthGuard],
         loadChildren: () =>
           import('./maps/data-management-ol/data-management.module').then(
+            (m) => m.DataManagementModule
+          ),
+      },
+      {
+        path: `${SystemRoutingEnum.DATA_MANAGEMENT}-dynamic/maps`,
+        canLoad: [AuthGuard],
+        loadChildren: () =>
+          import('./maps-dynamic/data-management-ol/data-management.module').then(
             (m) => m.DataManagementModule
           ),
       },
@@ -68,6 +82,12 @@ const routes: Routes = [
         canLoad: [AuthGuard],
         loadChildren: () =>
           import('./category/category.module').then((m) => m.CategoryModule),
+      },
+      {
+        path: SystemRoutingEnum.CATEGORY + '-dynamic',
+        canLoad: [AuthGuard],
+        loadChildren: () =>
+          import('./category-dynamic/category.module').then((m) => m.CategoryModule),
       },
       {
         path: SystemRoutingEnum.STATISTIC,

@@ -34,10 +34,27 @@ pipeline {
         stage('SonarQube Analysic') {
             steps {
                 script{
-                    sh '''#! /bin/bash
-                        ${SONAR_BIN} -Dsonar.projectKey=${PROJECT_NAME} -Dsonar.projectVersion=${BRANCH_NAME} -Dsonar.host.url=${SONAR_HOST_URL} -Dsonar.login=${SONAR_TOKEN} \
-                            -Dsonar.sources="./" -Dsonar.language=js -Dsonar.exclusions="**/node_modules/**, src/assets/**, dist/**"
-                    '''
+                    if (env.BRANCH_NAME == 'test') {
+                        if (fileExists('src/test.ts')) {
+                            docker.image('gp2vnptit2/node-coverage:14.21.3').inside('-v ${WORKSPACE}:/app') {
+                                sh '''#!/bin/bash
+                                    npm install
+                                    npm install karma-coverage karma-sonarqube-reporter karma-coverage-istanbul-reporter --no-save
+                                    ng test --code-coverage || true
+                                '''
+                            }
+                        }
+                        sh '''#!/bin/bash
+                            if [ -f "reports/coverage.xml" ] && [ -f "reports/lcov.info" ]; then
+                                ${SONAR_BIN} -Dsonar.projectKey=${PROJECT_NAME} -Dsonar.projectVersion=${BRANCH_NAME} -Dsonar.host.url=${SONAR_HOST_URL} -Dsonar.login=${SONAR_TOKEN} \
+                                    -Dsonar.sources=src -Dsonar.exclusions="**/node_modules/**, src/assets/**, dist/**" -Dsonar.tests=src -Dsonar.test.inclusions=**/*.spec.ts \
+                                    -Dsonar.testExecutionReportPaths="reports/coverage.xml" -Dsonar.typescript.lcov.reportPaths=reports/lcov.info
+                            else
+                                ${SONAR_BIN} -Dsonar.projectKey=${PROJECT_NAME} -Dsonar.projectVersion=${BRANCH_NAME} -Dsonar.host.url=${SONAR_HOST_URL} -Dsonar.login=${SONAR_TOKEN} \
+                                    -Dsonar.sources=src -Dsonar.exclusions="**/node_modules/**, src/assets/**, dist/**"
+                            fi
+                        '''
+                    }
                 }
             }
         }

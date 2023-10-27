@@ -37,7 +37,9 @@ export class PlanningForecastModalComponent implements OnInit {
 	}
 
 	open() {
-		this.modalRef = this.modalService.open(this.modalContent)
+		this.modalRef = this.modalService.open(this.modalContent, {
+			size: 'xl'
+		})
 		this.modalRef.result.then()
 	}
 

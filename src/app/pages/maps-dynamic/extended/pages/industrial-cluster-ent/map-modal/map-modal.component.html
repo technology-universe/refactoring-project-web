@@ -1,0 +1,52 @@
+<ng-template #LinkTableMapModal let-modal>
+    <div class="modal-body bg-white p-0" style="height: calc(100vh - 6rem);" *ngIf="!loading">
+        <button style="z-index: 1000;" class="btn btn-action" data-dismiss="modal" aria-label="Close" (click)="close()">
+            <span aria-hidden="true">&times;</span>
+        </button>
+
+        <selection-inside-layer [existShape]="dataShape" [linkData]="childData" [parent]="parent" [isDetail]="true" [industrialClusterEntList]="industrialClusterEntList"></selection-inside-layer>
+        <!-- <ng-container *ngIf="childData.code !== 'IndustrialClusterEnt'">
+            <selection-on-map [existShape]="dataShape" [linkData]="childData" [isDetail]="true"></selection-on-map>
+        </ng-container> -->
+
+        <div class="info-data">
+            <strong>{{"global-infor" | translate}} {{childData.name}}</strong>
+            <perfect-scrollbar style="height: calc(100% - 3rem);" [config]="scrollbarConfig">
+                <div class="container-fluid">
+                    <div class="row align-items-center" *ngFor="let item of childFields">
+                        <ng-container>
+                            <div class="col-6">
+                                <label class="title">{{item.name}}:</label>
+                            </div>
+                            <div class="col-6 pl-1">
+                                <div class="content" *ngIf="item.value && (checkType(item.value) === 'string' || checkType(item.value) === 'number')">{{renderDisplayValue(item)}}</div>
+                                <div class="content" *ngIf="item.value && checkType(item.value) === 'object'">{{renderDisplayValue(item)}}</div>
+                                 <div class="content" *ngIf="item.value && checkType(item.value) === 'array'">
+                                    <!-- <table class="table">
+                                        <thead>
+                                            <tr>
+                                                <th class="p-0" style="width: 30%;">{{'global_code' | translate}}</th>
+                                                <th class="p-0" style="width: 70%;">{{'global_name' | translate}}</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            <tr *ngFor="let data of item.value">
+                                                <td style="height: 40px;">{{data.code}}</td>
+                                                <td *ngIf="data.name" class="p-1">{{data.name}}</td>
+                                            </tr>
+                                        </tbody>
+                                    </table> -->
+                                    <button *ngIf="item.value" (click)="openEconomic(item.value)" class="btn btn-primary conte">
+                                        {{item.value.length}} được chọn
+                                    </button>
+                                </div>
+                                <div class="content" *ngIf="!item.value"><em class="not-found-content">{{'global_no-infor' | translate}}</em></div>
+                            </div>  
+                        </ng-container>
+                    </div>
+                </div>
+            </perfect-scrollbar>
+        </div>
+    </div>
+</ng-template>
+<app-economic-table></app-economic-table>

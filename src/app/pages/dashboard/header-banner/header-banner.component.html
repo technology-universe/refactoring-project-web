@@ -1,0 +1,164 @@
+<div #dynamicIslandContainer class="dynamic-island-container">
+  <div
+    #dynamicIsland
+    class="dynamic-island"
+    (click)="handleToggleDynamicIsland(dynamicIslandContainer)"
+  >
+    <ng-container *ngIf="!dynamicIslandIsOpen">
+      <div
+        @fadeSlideInOut
+        class="dynamic-island-contents-container justify-content-center"
+      >
+        <div
+          *ngIf="true"
+          class="text-center font-8"
+          [innerHTML]="renderDatepickerValue()"
+        ></div>
+      </div>
+    </ng-container>
+    <ng-container *ngIf="dynamicIslandIsOpen">
+      <div
+        @fadeSlideInOut
+        class="dynamic-island-contents-container"
+        (click)="$event.stopPropagation()"
+      >
+        <div class="container-fluid h-100">
+          <div *ngIf="true" class="row align-items-center pt-0 pb-0">
+            <label
+              for="dashboard"
+              class="col-form-p col-lg-4 col-md-5 col-4 font-weight-bold mb-0"
+              >{{ 'dashboard-componet-permission_group' | translate }}</label
+            >
+            <div class="col-lg-8 col-md-7 col-8 boxInput">
+              <div class="popup-content">
+                <selectbox-w-search
+                  [data]="listDashboard"
+                  [searchId]="'selectboxDashboard'"
+                  [title]="selectedDashboard?.name"
+                  (onSelect)="handleSelectDashboard($event)"
+                >
+                </selectbox-w-search>
+              </div>
+            </div>
+          </div>
+
+          <div *ngIf="true" class="row align-items-center pt-0 pb-0">
+            <div class="col-form-p col-lg-4 col-md-5 col-4">
+              <input
+                #dateRadio
+                type="radio"
+                name="filterType"
+                [value]="DATE_PICKER"
+                [(ngModel)]="datepickerType"
+              />
+              <label
+                class="font-weight-bold cursor-pointer mb-0"
+                for="date"
+                (click)="dateRadio.click()"
+                >Ngày</label
+              >
+            </div>
+            <div class="col-lg-8 col-md-7 col-8 boxInput">
+              <input
+                #daterangepicker
+                type="text"
+                [disabled]="!dateRadio.checked"
+                placeholder="Từ ngày - đến ngày"
+                class="form-control"
+                bsDaterangepicker
+                [(bsValue)]="dateRange"
+                [bsConfig]="{
+                  isAnimated: true,
+                  maxDateRange: 31,
+                  maxDate: today
+                }"
+              />
+            </div>
+          </div>
+
+          <div *ngIf="true" class="row align-items-center pt-0 pb-0">
+            <div class="col-form-p col-lg-4 col-md-5 col-4">
+              <input
+                #monthRadio
+                type="radio"
+                name="filterType"
+                [value]="MONTH_PICKER"
+                [(ngModel)]="datepickerType"
+              />
+              <label
+                class="font-weight-bold cursor-pointer mb-0"
+                for="month"
+                (click)="monthRadio.click()"
+                >Tháng</label
+              >
+            </div>
+            <div class="col-lg-8 col-md-7 col-8 boxInput">
+              <input
+                #monthrangepicker="bsDaterangepicker"
+                type="text"
+                [disabled]="!monthRadio.checked"
+                placeholder="Từ tháng - đến tháng"
+                class="form-control"
+                bsDaterangepicker
+                (onShown)="handleOpenMonthCalendar($event, monthrangepicker)"
+                [(bsValue)]="monthRange"
+                [bsConfig]="{
+                  isAnimated: true,
+                  startView: MONTH_PICKER,
+                  rangeInputFormat: 'MM/YYYY'
+                }"
+              />
+            </div>
+          </div>
+
+          <div *ngIf="true" class="row align-items-center pt-0 pb-0">
+            <div class="col-form-p col-lg-4 col-md-5 col-4">
+              <input
+                #yearRadio
+                type="radio"
+                name="filterType"
+                [value]="YEAR_PICKER"
+                [(ngModel)]="datepickerType"
+              />
+              <label
+                class="font-weight-bold cursor-pointer mb-0"
+                for="year"
+                (click)="yearRadio.click()"
+                >Năm</label
+              >
+            </div>
+            <div class="col-lg-8 col-md-7 col-8 boxInput">
+              <input
+                #yearrangepicker="bsDaterangepicker"
+                type="text"
+                [disabled]="!yearRadio.checked"
+                placeholder="Từ năm - đến năm"
+                class="form-control"
+                bsDaterangepicker
+                (onShown)="handleOpenYearCalendar($event, yearrangepicker)"
+                [(bsValue)]="yearRange"
+                [bsConfig]="{
+                  isAnimated: true,
+                  startView: YEAR_PICKER,
+                  rangeInputFormat: 'YYYY'
+                }"
+              />
+            </div>
+          </div>
+
+          <div
+            *ngIf="true"
+            class="row align-items-center justify-content-center pb-0"
+          >
+            <button
+              class="btn btn-success ml-2 pt-2"
+              (click)="handleSubmit($event)"
+            >
+              {{ 'global_submit' | translate }}
+            </button>
+          </div>
+        </div>
+      </div>
+    </ng-container>
+  </div>
+</div>

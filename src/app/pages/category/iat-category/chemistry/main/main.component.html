@@ -71,7 +71,7 @@
                     <em class="not-found-content">{{'global_not-found' | translate}}</em>
                 </div>
                 <ng-container *ngIf="allPages > 0">
-                    <ngb-pagination [(page)]="page" [pageSize]="pageSize" [collectionSize]="allPages"
+                    <ngb-pagination *ngIf="allPages > 0" [(page)]="page" [pageSize]="pageSize" [collectionSize]="allPages"
                         [boundaryLinks]="true" aria-label="Default pagination"
                         class="pt-1 pagination-rounded d-flex justify-content-end" [maxSize]="5" [rotate]="true"
                         [ellipses]="false"

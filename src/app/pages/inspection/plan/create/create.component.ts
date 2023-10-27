@@ -16,7 +16,7 @@ import { FieldsService } from '@core/services/fields/fields.service';
 import { SelectboxWSearchComponent } from '@app/reused/selectbox-w-search/selectbox-w-search.component';
 import { SelectboxMultiChoiceTableComponent } from '@app/reused/selectbox-multi-choice-table/selectbox-multi-choice-table.component';
 import { FileUploadModalComponent } from '@app/reused/file-upload-modal/file-upload-modal.component';
-import { FilesUploadModel } from '@app/reused/shared/models/reused.model';
+import { FilesUploadModel, FilesUploadModelV2 } from '@app/reused/shared/models/reused.model';
 import { BusinessModalComponent } from '../business-modal/business-modal.component';
 import * as XLSX from 'xlsx';
 type AOA = any[][];
@@ -35,7 +35,7 @@ export class CreateComponent implements OnInit {
   subCode: string = "";
   objClassData: any = {
     code: "",
-    subCode: "" 
+    subCode: ""
   };
   objFields: ObjectFieldModel[] = [];
 
@@ -64,7 +64,9 @@ export class CreateComponent implements OnInit {
   modalTitle: string = "Tải tập tin";
   title: string = "";
   subTitle: string = "";
-  fileInfoUploaded: FilesUploadModel[] = [];
+  // file
+  fileUpload: File[] = [];
+  fileUploaded: FilesUploadModelV2[] = [];
 
   //Import
   @ViewChild('selectedFormTypeSelectboxSearch') _selectedFormTypeSelectboxWSearchComponent: SelectboxWSearchComponent;
@@ -79,48 +81,40 @@ export class CreateComponent implements OnInit {
       name: 'Nhập dữ liệu bằng File Excel',
     }
   ];
-  nextSibling:any;
-  fileUpload: any;
+  nextSibling: any;
+  fileExcelUpload: any;
   dataFileUpload: any;
   headDataFileUpload: any // excel row header
   ///
   constructor(
-    private mainService: MainService, 
-    private authService: AuthService, 
-    private activatedRoute: ActivatedRoute, 
-    public toast: ToastrService, 
-    public basicService: BasicService, 
-    public translate: TranslateService, 
-    private planService: PlanService, 
+    private mainService: MainService,
+    private authService: AuthService,
+    private activatedRoute: ActivatedRoute,
+    public toast: ToastrService,
+    public basicService: BasicService,
+    public translate: TranslateService,
+    private planService: PlanService,
     private route: ActivatedRoute,
-    private fieldsService: FieldsService) { 
-      this.activatedRoute.params.subscribe(params => {
-        this.dataId = params.id;
-      })
-      this.route.queryParams.subscribe(params => {
-        this.objClassData.code = params.objClassCode;
-        this.objClassData.subCode = params.objClassSubCode;
-      });
-    }
+    private fieldsService: FieldsService) {
+    this.activatedRoute.params.subscribe(params => {
+      this.dataId = params.id;
+    })
+    this.route.queryParams.subscribe(params => {
+      this.objClassData.code = params.objClassCode;
+      this.objClassData.subCode = params.objClassSubCode;
+    });
+  }
 
   ngOnInit(): void {
     this.checkPageType();
     this.selectedFormTypeId = this.listFormType[0].id;
   }
 
-  loadAttachFile(inspectionPlanCode) {
-    this.planService.getDocByInspectionPlanCode(inspectionPlanCode).subscribe(rs => {
+  loadAttachFile(inspectionPlanCode,fileType) {
+    this.planService.getDocByInspectionPlanCode(inspectionPlanCode,fileType).subscribe(rs => {
       let result = rs as ApiReturnModel;
       if (result.code == 0) {
-        for (let item of result.data) {
-          this.fileInfoUploaded.push({
-            downloadFileURI: item.fileURL,
-            fileName: item.fileName,
-            name: item.name,
-            type: item.fileType,
-            fileSize: item.fileSize,
-          });
-        }
+        this.fileUploaded = result.data;
       } else {
         if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
       }
@@ -133,11 +127,7 @@ export class CreateComponent implements OnInit {
     this._uploadFileModal.open(this.modalTitle, this.title, this.subTitle);
   }
 
-  updateURL($event) {
-    this.fileInfoUploaded = [...$event];
-  }
-
-  checkPageType(){
+  checkPageType() {
     if (this.dataId) {
       this.isCreatePage = false;
     }
@@ -147,7 +137,7 @@ export class CreateComponent implements OnInit {
     this.loadObjFields();
   }
 
-  loadObjFields(){
+  loadObjFields() {
     this.mainService.getListObjFields(this.code, this.subCode, "").subscribe(rs => {
       let result = rs as ApiReturnModel;
       if (result.code == 0) {
@@ -217,7 +207,7 @@ export class CreateComponent implements OnInit {
 
   renderNameByCode(code: string) {
     let objField = new ObjectFieldModel;
-    for (let field of this.objFields){
+    for (let field of this.objFields) {
       if (field.code === code) {
         objField = field;
         break;
@@ -227,7 +217,7 @@ export class CreateComponent implements OnInit {
     else return code;
   }
 
-  loadEntData(apiUrl: string, callback: any){
+  loadEntData(apiUrl: string, callback: any) {
     this.fieldsService.getSelectboxForPopupEditor(apiUrl).subscribe(rs => {
       let result = rs as ApiReturnModel;
       if (result.code == 0) {
@@ -246,7 +236,7 @@ export class CreateComponent implements OnInit {
       if (result.code == 0) {
         this.showingData = result.data;
         // selectField: setValue for field combobox single choice
-        if(result.data.fields){
+        if (result.data.fields) {
           this._selectboxField.selectedRow(result.data.fields);
         }
 
@@ -258,7 +248,7 @@ export class CreateComponent implements OnInit {
           targetList.push(target);
         }
         this.selectedTarget = targetList;
-        this.loadAttachFile(result.data.code);
+        this.loadAttachFile(result.data.code,this.inspectionFileType);
 
         this.filterNotInputFields();
       } else {
@@ -268,8 +258,8 @@ export class CreateComponent implements OnInit {
       this.toast.error(error.message);
     })
   }
-  
-  back(){
+
+  back() {
     this.basicService.backToPreviousPage(`inspection/plan`);
   }
 
@@ -284,66 +274,110 @@ export class CreateComponent implements OnInit {
   //#endregion
 
   //#region submit data
-  submit(){
-    if(this.selectedFormTypeId == '1'){
-      let requirementData = AutoFormProcess.checkDataRequirement(this._returnData);
-      if (requirementData.isValid) { 
-        let data = AutoFormProcess.ProcessingDataToObject(this._returnData);
-  
-        data["Fields"] = {};
-        data["Targets"] = [];
-        if(this.selectedField){
-          data["Fields"] = { code: this.selectedField.code };
-          if (this.selectedField.subCode) {
-            data["Fields"].subCode = this.selectedField.subCode;
-          }
-        }
-        if(this.selectedTarget.length > 0){
-          this.selectedTarget.forEach(element => {
-            let objBusinessCode = { 
-              "BusinessCode": element.businessCode ? element.businessCode : element.code
-            };
-            data["Targets"].push(objBusinessCode);
-          });
-        }else{
-          data["Targets"] = [{}];
-        }
-  
-        let filesUpload = [];
-        for (let item of this.fileInfoUploaded) {
-          let itemFile = {
-            "InspectionPlanCode": data["Code"],
-            "FileName": item.fileName,
-            "Name": item.name,
-            "FileSize": item.fileSize.toString(),
-            "FileType": this.inspectionFileType,
-            "FileURL": item.downloadFileURI
-          };
-          filesUpload.push(itemFile);
-        }
-        data["Files"] = filesUpload;
+  // file
+  updateFile($event) {
+    this.fileUpload = [...$event.fileUpload];
+    this.fileUploaded = [...$event.fileUploaded];
+    // //giao nhau
+    // const intersect = this.fileUpload.filter(fu => {
+    //   return this.fileUploaded.some(fud => fud.fileName == fu.name)
+    // })
+    // // loại bỏ phân giao nhau
+    // this.fileUpload = this.fileUpload.filter(fu => {
+    //   return !intersect.some(its => its.name == fu.name);
+    // })
+    // // giữ lại các file trùng
+    // this.fileUploaded = this.fileUploaded.filter(fud => {
+    //   return intersect.some(its => its.name == fud.fileName);
+    // })
+  }
 
-        if(!this.isCreatePage){
-          this.update(this.dataId, data);
-        }else{
-          this.create(data);
-        } 
+  handleSubmit() {
+    let requirementData = AutoFormProcess.checkDataRequirement(this._returnData);
+    if (requirementData.isValid) {
+      if (this.fileUpload.length > 0) {
+        this.planService.uploadFile(this.fileUpload, this.inspectionFileType).subscribe(rs => {
+          let result = rs as ApiReturnModel;
+          if (result.code == 0) {
+            this.fileUploaded.forEach(fud => {
+              if(!fud.fileURL){
+                fud.fileURL = result.data.find(rf => rf.name == fud.fileName)?.downloadFileURI;
+              }
+            })
+            this.submitData();
+          } else {
+            if (!this.authService.checkInvalidResponse(result)) {
+              this.toast.error(result.message);
+            }
+          }
+        }, error => {
+          this.toast.error(error.message);
+        })
       } else {
-        let fields = requirementData.invalidFields.join(", ");
-        this.toast.error(this.translate.instant("popup-editor-error_required").replace('{fields}', fields))
+        this.fileUploaded = this.fileUploaded.filter((item) => item.fileURL !== null);
+        this.submitData();
       }
-    }else{
-      if (!this.fileUpload) {
+    } else {
+      let fields = requirementData.invalidFields.join(", ");
+      this.toast.error(this.translate.instant("popup-editor-error_required").replace('{fields}', fields))
+    }
+  }
+  submitData() {
+    let data = AutoFormProcess.ProcessingDataToObject(this._returnData);
+    data["Fields"] = {};
+    data["Targets"] = [];
+    if (this.selectedField) {
+      data["Fields"] = { code: this.selectedField.code };
+      if (this.selectedField.subCode) {
+        data["Fields"].subCode = this.selectedField.subCode;
+      }
+    }
+    if (this.selectedTarget.length > 0) {
+      this.selectedTarget.forEach(element => {
+        let objBusinessCode = {
+          "BusinessCode": element.businessCode ? element.businessCode : element.code
+        };
+        data["Targets"].push(objBusinessCode);
+      });
+    } else {
+      data["Targets"] = [{}];
+    }
+
+    let fileUploadData = [];
+    for (let item of this.fileUploaded) {
+      let itemFile = {
+        "InspectionPlanCode": data["Code"],
+        "FileName": item.fileName,
+        "Name": item.name,
+        "FileSize": item.fileSize.toString(),
+        "FileType": this.inspectionFileType,
+        "FileURL": item.fileURL
+      };
+      fileUploadData.push(itemFile);
+    }
+    data["Files"] = fileUploadData;
+
+    if (!this.isCreatePage) {
+      this.update(this.dataId, data);
+    } else {
+      this.create(data);
+    }
+  }
+  submit() {
+    if (this.selectedFormTypeId == '1') {
+      this.handleSubmit();
+    } else {
+      if (!this.fileExcelUpload) {
         const errorMessage = this.translate.instant("create_document_tool-file_management-import_excel-choosing_no_file_success_message");
         this.toast.error(errorMessage);
         return;
       }
-      this.uploadInspectionPlan(this.fileUpload);
+      this.uploadInspectionPlan(this.fileExcelUpload);
     }
-    
+
   }
 
-  create(data){
+  create(data) {
     this.planService.createInspectionPlan(data).subscribe(rs => {
       let result = rs as ApiReturnModel;
       if (result.code == 0) {
@@ -357,7 +391,7 @@ export class CreateComponent implements OnInit {
     })
   }
 
-  update(id: string, data){
+  update(id: string, data) {
     this.planService.updateInspectionPlan(id, data).subscribe(rs => {
       let result = rs as ApiReturnModel;
       if (result.code == 0) {
@@ -388,26 +422,37 @@ export class CreateComponent implements OnInit {
     this.resetTableExcelImport();
   }
 
-  readFileExcelToTable(file){
+  readFileExcelToTable(file) {
     const reader: FileReader = new FileReader();
     reader.onload = (e: any) => {
       /* read workbook */
       const bstr: string = e.target.result;
-      const wb: XLSX.WorkBook = XLSX.read(bstr, {type: 'binary'});
+      const wb: XLSX.WorkBook = XLSX.read(bstr, { type: 'binary' });
 
       /* grab first sheet */
       const wsname: string = wb.SheetNames[0];
       const ws: XLSX.WorkSheet = wb.Sheets[wsname];
 
       /* save data */
-      this.dataFileUpload = <AOA>(XLSX.utils.sheet_to_json(ws, {header: 1, raw: false, range: 0}));
+      this.dataFileUpload = <AOA>(XLSX.utils.sheet_to_json(ws, { header: 1, raw: false, range: 0 }));
       this.headDataFileUpload = this.dataFileUpload[0];
       this.dataFileUpload = this.dataFileUpload.slice(1); // remove first header record
       const ws2: XLSX.WorkSheet = wb.Sheets[wb.SheetNames[1]];
     };
     reader.readAsBinaryString(file);
-    
+
   }
+
+  handleClearSelectFile($event) {
+    const fileInputElement = $event as HTMLInputElement;
+    if (fileInputElement) fileInputElement.value = '';
+    
+    this.fileUpload = undefined;
+    this.nextSibling.innerText = this.translate.instant('create_document_tool-file_management-import_excel-choosing_file');
+    this.headDataFileUpload = [];
+    this.dataFileUpload = [];
+  }
+
   handleSelectFile($event) {
     const file = $event.target.files[0];
     if (!file) return;
@@ -418,32 +463,33 @@ export class CreateComponent implements OnInit {
       return;
     }
     this.readFileExcelToTable(file);
-    this.fileUpload = file;
-    const fileName = this.fileUpload.name;
+    this.fileExcelUpload = file;
+    const fileName = this.fileExcelUpload.name;
     this.nextSibling = $event.target.nextElementSibling;
-    if(this.fileUpload){
-      this.nextSibling.innerText ="Tệp đã chọn: " + fileName;
-    }else{
+    if (this.fileExcelUpload) {
+      this.nextSibling.innerText = "Tệp đã chọn: " + fileName;
+    } else {
       this.nextSibling.innerText = fileName;
     }
 
   }
 
-  resetTableExcelImport(){
-    this.fileUpload = '';
+  resetTableExcelImport() {
+    this.fileExcelUpload = '';
     this.dataFileUpload = '';
     this.headDataFileUpload = '';
   }
+
   handleDownloadExcelSample($event) {
     const fileName = "Quanlykehoach-MauExcel";
     const url = "assets/file/ExcelImport_New/InspectionPlan_Example.xlsx"
     const link = document.createElement("a");
     link.download = fileName;
-    
+
     link.href = url;
     link.click();
     this.toast.success(this.translate.instant("inspection-plan-download-excel_success"));
-    
+
   }
   private uploadInspectionPlan(file) {
     const formData = new FormData();
@@ -453,7 +499,7 @@ export class CreateComponent implements OnInit {
       const result = response as ApiReturnModel;
       if (result.code == 0) {
         this.toast.success(this.translate.instant("inspection-plan-import-excel_success"));
-        this.back();     
+        this.back();
       } else {
         if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
       }

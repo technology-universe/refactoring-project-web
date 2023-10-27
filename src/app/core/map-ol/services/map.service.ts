@@ -14,7 +14,7 @@ import { ScaleLine } from 'ol/control';
 import { Icon, Style } from 'ol/style';
 import { Draw, Interaction, Modify, Snap } from 'ol/interaction';
 import { Extent, getBottomLeft } from 'ol/extent';
-import { Geometry, Polygon, Circle, MultiPolygon } from 'ol/geom';
+import { Geometry, Polygon, Circle, MultiPolygon, LineString } from 'ol/geom';
 import { register } from 'ol/proj/proj4';
 import { fromLonLat, transform } from 'ol/proj';
 import { /* bbox as bboxStrategy, */ all } from 'ol/loadingstrategy';
@@ -36,6 +36,7 @@ import TileSource from 'ol/source/Tile';
 import WMTS, { optionsFromCapabilities } from 'ol/source/WMTS';
 import WMTSCapabilities from 'ol/format/WMTSCapabilities';
 import XYZ from 'ol/source/XYZ';
+import { BasicService } from '@app/core/services/basic/basic.service';
 
 @Injectable({
   providedIn: "root",
@@ -55,19 +56,19 @@ export class MapOLService {
   private readonly GEOSERVER_WMS_API_URL = environment.GEOSERVER_URL + this.WORK_SPACE_NAME + '/wms';
   private readonly GEOSERVER_OWS_API_URL = environment.GEOSERVER_URL + this.WORK_SPACE_NAME + '/ows';
   private readonly MAPPROXY_URL = environment.MAPPROXY_URL;
-  private readonly MAPPROXY_WMTS_CAPABILITIES = environment.MAPPROXY_URL + '/wmts/1.0.0/WMTSCapabilities.xml';
+  private readonly MAPPROXY_WMTS_CAPABILITIES = environment.MAPPROXY_WMTS_CAPABILITIES;
   private readonly PROJCS_NAME_DEFAULT = SRID.WGS84.project;
   private readonly PROJCS_NAME = SRID.VN2000.project;
   private readonly CENTER_COORDINATES = environment.CENTER_COORDINATES?.split('$')?.length > 1 ? environment.CENTER_COORDINATES.split('$').splice(0, 2).map(Number) : [106.7, 11.15];
-  private readonly DEFAULT_ZOOM = 10;
-  private readonly MIN_ZOOM = 10;
-  private readonly MAX_ZOOM = 19;
-  private readonly MAX_RESOLUTION = 25;
+  private readonly DEFAULT_ZOOM = !isNaN(Number(environment.DEFAULT_ZOOM)) ? Number(environment.DEFAULT_ZOOM) : 10;
+  private readonly MIN_ZOOM = !isNaN(Number(environment.MIN_ZOOM)) ? Number(environment.MIN_ZOOM) : 10;
+  private readonly MAX_ZOOM = !isNaN(Number(environment.MAX_ZOOM)) ? Number(environment.MAX_ZOOM) : 19;
+  private readonly MAX_RESOLUTION = !isNaN(Number(environment.MAX_RESOLUTION)) ? Number(environment.MAX_RESOLUTION) : 25;
   private readonly DEFAULT_DURATION = 400;
   private readonly INVALID_RANGE_RADIUS = 5;
   private readonly DISTRICT_LAYER = environment.DISTRICT_LAYER;
   private readonly WARD_LAYER = environment.WARD_LAYER;
-  private readonly CUSTOM_GRID = 'custom_grid';
+  private readonly CUSTOM_GRID = environment.CUSTOM_GRID;
   private readonly BLANK_IMAGE_BASE64 = 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVQYV2NgYAAAAAMAAWgmWQ0AAAAASUVORK5CYII=';
   private readonly WKT = environment.WKT.replace(/[$]/g, ',');
 
@@ -83,7 +84,7 @@ export class MapOLService {
 
   //#region Constructor
 
-  constructor(private http: HttpClient) {
+  constructor(private http: HttpClient, private basicService: BasicService) {
     proj4.defs(this.PROJCS_NAME, this.WKT);
     register(proj4);
   }
@@ -94,7 +95,7 @@ export class MapOLService {
 
   public initDefaultMap(mapElementRef: ElementRef, mapView: View, options?: any): Map {
     this._mapTileSource = this._mapTileSource ? this._mapTileSource : new OSM({
-      cacheSize: 256,
+      cacheSize: 320,
     });
 
     const map = new Map({
@@ -275,9 +276,12 @@ export class MapOLService {
         layer: this.DISTRICT_LAYER,
         matrixSet: this.CUSTOM_GRID,
       });
-      options.cacheSize = 256;
+      options.cacheSize = 320;
       options.urls = options.urls.map(url => {
-        const newUrl = url.replace(this.HOST_NAME_API, this.MAPPROXY_URL).replace(this.HOST_NAME_ORIGIN + '/wmts', this.MAPPROXY_URL + '/wmts');
+        // const newUrl = url.replace(this.HOST_NAME_API, this.MAPPROXY_URL).replace(this.HOST_NAME_ORIGIN + '/wmts', this.MAPPROXY_URL + '/wmts');
+        const urlObj = new URL(url);
+        const urlMapproxy = !urlObj.pathname.startsWith('/mapproxy') ? urlObj.origin + '/mapproxy' + decodeURIComponent(urlObj.pathname) : url;
+        const newUrl = urlMapproxy.replace(urlObj.origin, this.HOST_NAME_ORIGIN);
         return newUrl;
       });
       this._districtTileSource = this._districtTileSource ? this._districtTileSource : new WMTS(options);
@@ -353,6 +357,21 @@ export class MapOLService {
     layer?.setVisible(isVisible);
   }
 
+  public getListShowLayerCode(layer: Layer) {
+    if (!layer) return;
+
+    const source = layer.getSource();
+    const tileSource = source as TileWMS;
+    if (!tileSource) return;
+
+    const params = tileSource.getParams();
+    const paramLayers = params['LAYERS'];
+    if (!(paramLayers?.length >= 0)) return;
+
+    const paramLayersArray = paramLayers.split(',').filter(element => element) as string[];
+    return paramLayersArray;
+  }
+
   public toggleTileLayer(layer: Layer, isVisible: boolean, layerCode: string, listLayerCode: string[]) {
     if (!layer) return;
 
@@ -405,7 +424,7 @@ export class MapOLService {
       transition: 0,
       serverType: 'geoserver',
       projection: this.PROJCS_NAME,
-      cacheSize: 256,
+      cacheSize: 320,
       tileLoadFunction: this.tileLoadFunction.bind(this),
     });
 
@@ -423,7 +442,7 @@ export class MapOLService {
       transition: 0,
       serverType: 'geoserver',
       projection: this.PROJCS_NAME,
-      cacheSize: 256,
+      cacheSize: 320,
       tileLoadFunction: this.tileLoadFunction.bind(this),
     });
 
@@ -435,7 +454,7 @@ export class MapOLService {
       layer: code,
       matrixSet: this.CUSTOM_GRID,
     });
-    options.cacheSize = 256;
+    options.cacheSize = 320;
     const source = new WMTS(options);
     return source;
   }
@@ -688,6 +707,24 @@ export class MapOLService {
           features.push(intersectingFeature);
         }
       }
+      else if (type === DrawType.LineString) {
+        let isContain = false;
+        const lineString = geometry as LineString;
+        if (drawingGeometry?.getType() === DrawType.LineString) {
+          isContain = this.isLineStringContainsLineString(drawingGeometry as LineString, lineString);
+        } else if (drawingGeometry?.getType() === DrawType.Polygon) {
+          const polygon = drawingGeometry as Polygon;
+          isContain = this.isLineStringIntersectPolygon(lineString, polygon) || this.isLineStringWithinPolygon(lineString, polygon);
+        } else {
+          const circle = drawingGeometry as Circle;
+          const polygon = fromCircle(circle);
+          isContain = this.isLineStringIntersectPolygon(lineString, polygon) || this.isLineStringWithinPolygon(lineString, polygon);
+        }
+
+        if (isContain && intersectingFeature.getId() !== feature.getId()) {
+          features.push(intersectingFeature);
+        }
+      }
     });
 
     return features;
@@ -696,9 +733,9 @@ export class MapOLService {
 public unionPolygon(polygons: Polygon[] | MultiPolygon[]): Polygon | MultiPolygon {
     if (!polygons?.length) return;
     if (polygons?.length === 1) return polygons[0];
-    let union: any = polygons[0].getType() === 'Polygon' ? turf.polygon((polygons[0] as Polygon).getCoordinates()) : turf.multiPolygon((polygons[0] as MultiPolygon).getCoordinates());
+    let union: any = polygons[0].getType() === DrawType.Polygon ? turf.polygon((polygons[0] as Polygon).getCoordinates()) : turf.multiPolygon((polygons[0] as MultiPolygon).getCoordinates());
     for (const polygon of polygons) {
-      if (polygon.getType() === 'Polygon') {
+      if (polygon.getType() === DrawType.Polygon) {
         const currentPolygon = turf.polygon((polygon as Polygon).getCoordinates());
         union = turf.union(union, currentPolygon);
       } else {
@@ -709,14 +746,14 @@ public unionPolygon(polygons: Polygon[] | MultiPolygon[]): Polygon | MultiPolygo
     const coordinates = union?.geometry?.coordinates;
     const type = union?.geometry?.type;
     if (!coordinates || !type) return;
-    return type === 'Polygon' ? new Polygon(coordinates as Coordinate[][]) : new MultiPolygon(coordinates as Coordinate[][][]);
+    return type === DrawType.Polygon ? new Polygon(coordinates as Coordinate[][]) : new MultiPolygon(coordinates as Coordinate[][][]);
   }
 
   public isPolygonWithinPolygon(childPolygon: Polygon | MultiPolygon, parentPolygon: Polygon | MultiPolygon): boolean {
     let isInside = false;
     if (!childPolygon || !parentPolygon) return isInside;
 
-    if (childPolygon.getType() === 'Polygon' && parentPolygon.getType() === 'Polygon') {
+    if (childPolygon.getType() === DrawType.Polygon && parentPolygon.getType() === DrawType.Polygon) {
       const turfChildPolygon = turf.polygon((childPolygon as Polygon).getCoordinates());
       const turfParentPolygon = turf.polygon((parentPolygon as Polygon).getCoordinates());
       isInside = turf.booleanWithin(turfChildPolygon, turfParentPolygon);
@@ -724,6 +761,23 @@ public unionPolygon(polygons: Polygon[] | MultiPolygon[]): Polygon | MultiPolygo
       const turfChildMultiPolygon = turf.multiPolygon((childPolygon as MultiPolygon).getCoordinates());
       const turfParentMultiPolygon = turf.multiPolygon((parentPolygon as MultiPolygon).getCoordinates());
       isInside = turf.booleanWithin(turfChildMultiPolygon, turfParentMultiPolygon);
+    }
+
+    return isInside;
+  }
+
+  public isLineStringWithinPolygon(lineString: LineString, polygon: Polygon | MultiPolygon): boolean {
+    let isInside = false;
+    if (!lineString || !polygon) return isInside;
+
+    if (lineString.getType() === DrawType.LineString && polygon.getType() === DrawType.Polygon) {
+      const turfLineString = turf.lineString((lineString as LineString).getCoordinates());
+      const turfPolygon = turf.polygon((polygon as Polygon).getCoordinates());
+      isInside = turf.booleanWithin(turfLineString, turfPolygon);
+    } else {
+      const turfLineString = turf.lineString((lineString as LineString).getCoordinates());
+      const turfMultiPolygon = turf.multiPolygon((polygon as MultiPolygon).getCoordinates());
+      isInside = turf.booleanWithin(turfLineString, turfMultiPolygon);
     }
 
     return isInside;
@@ -737,6 +791,26 @@ public unionPolygon(polygons: Polygon[] | MultiPolygon[]): Polygon | MultiPolygo
 
     const points = turf.lineIntersect(turfChildPolygon, turfParentPolygon);
     return points?.features?.length > 0;
+  }
+
+  public isLineStringIntersectPolygon(lineString: LineString, polygon: Polygon): boolean {
+    if (!lineString || !polygon) return false;
+
+    const turfLineString = turf.lineString(lineString.getCoordinates());
+    const turfPolygon = turf.lineString(polygon.getCoordinates()[0]);
+
+    const points = turf.lineIntersect(turfLineString, turfPolygon);
+    return points?.features?.length > 0;
+  }
+
+  public isLineStringContainsLineString(lineString1: LineString, lineString2: LineString): boolean {
+    if (!lineString1 || !lineString2) return false;
+
+    const turfLineString1 = turf.lineString(lineString1.getCoordinates());
+    const turfLineString2 = turf.lineString(lineString2.getCoordinates());
+
+    const result = turf.booleanContains(turfLineString1, turfLineString2);
+    return result;
   }
 
   //#endregion
@@ -911,8 +985,13 @@ public unionPolygon(polygons: Polygon[] | MultiPolygon[]): Polygon | MultiPolygo
     if (layers === '') {
       imageTile.getImage()['src'] = this.BLANK_IMAGE_BASE64;
       return;
-    } else {
-      imageTile.getImage()['src'] = src;
+    } else {      
+      const browserType = this.basicService.detectBrowser();
+      if (!browserType.startsWith('Chrome') && !browserType.startsWith('Edg')) {        
+        imageTile.getImage()['src'] = src + '&seq=' + new Date().getTime();
+      } else {
+        imageTile.getImage()['src'] = src;
+      }
     }
   }
 
@@ -1008,11 +1087,11 @@ public unionPolygon(polygons: Polygon[] | MultiPolygon[]): Polygon | MultiPolygo
   ) {
     let url = this.ITD_API_URL
       .concat(LayerConstant.LAYER_DELETE_DATA)
-      .replace("{layer_code}", layerCode.toLowerCase())
+      .replace("{layer_code}", layerCode)
       .replace("{data_id}", featureId);
 
     if (layerSubCode)
-      url = url.replace("{layer_subCode}", layerSubCode.toLowerCase());
+      url = url.replace("{layer_subCode}", layerSubCode);
     else url = url.replace("/{layer_subCode}", "");
 
     return this.http.delete(url);
@@ -1025,11 +1104,11 @@ public unionPolygon(polygons: Polygon[] | MultiPolygon[]): Polygon | MultiPolygo
   ) {
     let url = this.ITP_API_URL
       .concat(LayerConstant.LAYER_DELETE_DATA)
-      .replace("{layer_code}", layerCode.toLowerCase())
+      .replace("{layer_code}", layerCode)
       .replace("{data_id}", featureId);
 
     if (layerSubCode)
-      url = url.replace("{layer_subCode}", layerSubCode.toLowerCase());
+      url = url.replace("{layer_subCode}", layerSubCode);
     else url = url.replace("/{layer_subCode}", "");
 
     return this.http.delete(url);
@@ -1056,11 +1135,11 @@ public unionPolygon(polygons: Polygon[] | MultiPolygon[]): Polygon | MultiPolygo
   ) {
     let url = this.ITD_API_URL
       .concat(LayerConstant.LAYER_EXPORT_DATA)
-      .replace("{layer_code}", layerCode.toLowerCase())
+      .replace("{layer_code}", layerCode)
       .replace("{searchKey}", searchKey);
 
     if (layerSubCode)
-      url = url.replace("{layer_subCode}", layerSubCode.toLowerCase());
+      url = url.replace("{layer_subCode}", layerSubCode);
     else url = url.replace("/{layer_subCode}", "");
 
     return this.http.get(url, { responseType: "blob" });
@@ -1087,11 +1166,11 @@ public unionPolygon(polygons: Polygon[] | MultiPolygon[]): Polygon | MultiPolygo
   ) {
     let url = this.ITP_API_URL
       .concat(LayerConstant.LAYER_EXPORT_DATA)
-      .replace("{layer_code}", layerCode.toLowerCase())
+      .replace("{layer_code}", layerCode)
       .replace("{searchKey}", searchKey);
 
     if (layerSubCode)
-      url = url.replace("{layer_subCode}", layerSubCode.toLowerCase());
+      url = url.replace("{layer_subCode}", layerSubCode);
     else url = url.replace("/{layer_subCode}", "");
 
     return this.http.get(url, { responseType: "blob" });
@@ -1112,7 +1191,7 @@ public unionPolygon(polygons: Polygon[] | MultiPolygon[]): Polygon | MultiPolygo
   ) {
     let url = this.ITD_API_URL
       .concat(LayerConstant.LAYER_IMPORT_DATA)
-      .replace("{layer_code}", layerCode.toLowerCase());
+      .replace("{layer_code}", layerCode);
 
     if (layerSubCode)
       url = url.replace("{layer_subCode}", layerSubCode);

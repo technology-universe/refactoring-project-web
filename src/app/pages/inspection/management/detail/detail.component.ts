@@ -22,7 +22,7 @@ import { PerfectScrollbarConfigInterface } from 'ngx-perfect-scrollbar';
 import { ExtendedManagementService } from '@app/pages/maps/extended/shared/services/extended-management.service';
 import { BaseEntModel } from '@app/pages/maps/extended/shared/models/extended-data.model';
 import { ExtendedDataService } from '@app/pages/maps/extended/shared/services/extended-data.service';
-import { FilesUploadModel } from '@app/reused/shared/models/reused.model';
+import { FilesUploadModel, FilesUploadModelV2 } from '@app/reused/shared/models/reused.model';
 import { PlanService } from '../../shared/services/plan.service';
 import { ViewAttachFileModalComponent } from '@app/reused/view-attach-file-modal/view-attach-file-modal.component';
 
@@ -79,7 +79,7 @@ export class DetailComponent implements OnInit, OnDestroy {
   private _notShowingExtendedFields: string[] = PopupConfig.notShowingExtendedFields;
   private getDetail$: any;
   public currentLayer: LayerListModel = new LayerListModel;
-  attachFiles: FilesUploadModel[] = [];
+  attachFiles: FilesUploadModelV2[] = [];
 
   _permissionViewType: PermissionType = PermissionType.view;
   _permissionUpdateType: PermissionType = PermissionType.update;

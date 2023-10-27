@@ -21,7 +21,10 @@ export const CacheConst = {
     USER_SESSION: "user:sessions",
     RESETPASS_MAIL: "repass:mail",
     SIDEBAR_COLLAPSED: "sidebar:collapsed",
-    DICTIONARY_FIELDS: "dictionary:fields"
+    DICTIONARY_FIELDS: "dictionary:fields",
+    IS_FIRST: "isFirst",
+    IS_AGREE: "isAgree",
+    IS_AGREE_NEW: "isAgreeNew",
 }
 
 export const LocalStorageKey = {

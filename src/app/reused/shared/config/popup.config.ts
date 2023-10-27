@@ -1,6 +1,10 @@
 export const PopupConfig = {
     notShowingFields: ["objectid", "objectId", "id", "shape", "statusUpdAt", "districtcode", "wardcode"],
+    notShowingTermsAndPrivacyPolicyFields: ["objectid", "objectId", "id", "shape", "statusUpdAt", "districtcode", "wardcode", "content"],
+    notShowingDynamicFields: ["objectid", "objectId", "id", "statusUpdAt", "districtcode", "wardcode", "updatedat", "createdat"],
     notShowingEditorFields: ["objectid", "id", "shape", "statusupdat", "district", "districtcode", "ward", "wardcode", "updatedat", "createdat"],
+    notShowingTermsAndPrivacyPolicyEditorFields: ["objectid", "id", "shape", "statusupdat", "district", "districtcode", "ward", "wardcode", "updatedat", "createdat", "content"],
+    notShowingEditorDynamicFields: ["objectid", "id", "statusupdat", "districtcode", "wardcode", "updatedat", "createdat"],
     notShowingEditorFieldsPolygon: ["objectid", "id", "shape", "statusupdat", "updatedat", "createdat"],
     notShowingExtendedFields: ["id", "code", "name", "statusupdat", "updatedat", "createdat" , "censorshipstatus"],
     notShowingExtendedFieldsFairsEvt: ["id", "statusupdat", "updatedat", "createdat", "status", "numofentparticipate", "censorshipstatus"],

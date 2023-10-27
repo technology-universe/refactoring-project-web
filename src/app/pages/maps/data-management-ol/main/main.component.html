@@ -13,6 +13,12 @@
       (onSave)="handleSavePopupUpdate($event)"
       (onClose)="handleClosePopupUpdate()"
     ></popup-editor>
+    <popup-summary
+      [position]="'top-right'"
+      (onSubmit)="handleSubmitPopupCreate($event)"
+      (onSave)="handleSavePopupUpdate($event)"
+      (onClose)="handleClosePopupUpdate()"
+    ></popup-summary>
     <add-on-widget
       [isCapturing]="isCapturing"
       (onCapture)="handleCapture($event)"
@@ -25,6 +31,7 @@
       (onChecked)="handleToggleLayer($event)"
       (onClose)="handleCloseLayerlist()"
       (onZoomToLayer)="handleZoomToLayer($event)"
+      (onOpenSummaryModal)="handleOpenSummaryModal($event)"
     ></layer-list>
     <search-widget
       [inputCurrentRole]="currentRole"
@@ -115,9 +122,9 @@
       </button> -->
     </div>
   </div>
-  <ng-container *ngIf="isCropScreen">  
-    <div class="wrapper" #wrapper></div>
-    <div class="wrapper-crop-screen">
+  <ng-container>  
+    <div class="wrapper" #wrapper [style.display]="!isCropScreen ? 'none' : 'block'"></div>
+    <div class="wrapper-crop-screen" [style.display]="!isCropScreen ? 'none' : 'block'">
       <ngx-capture [target]="map" (resultImage)="handleSaveImage($event)"></ngx-capture>
     </div>
   </ng-container>

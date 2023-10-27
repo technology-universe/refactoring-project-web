@@ -236,7 +236,7 @@ export class FileUploadFullModalComponent implements OnInit {
 
   private _loadData() {
     this._inspectionPlanDocService
-      .getDocByInspectionPlanCode(this.dataCode)
+      .getDocByInspectionPlanCode(this.dataCode, this.fileTypeCode)
       .subscribe(
         (rs) => {
           this.isShowLoading = false;

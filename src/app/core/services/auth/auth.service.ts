@@ -61,6 +61,9 @@ export class AuthService {
       CacheAll.deleteCookie(CacheConst.USER_IMAGE);
       CacheAll.deleteCookie(CacheConst.USER_DETAIL);
       CacheAll.deleteCookie(CacheConst.USER_SESSION);
+      CacheAll.deleteCookie(CacheConst.IS_FIRST);
+      CacheAll.deleteCookie(CacheConst.IS_AGREE);
+      CacheAll.deleteCookie(CacheConst.IS_AGREE_NEW);
       let currentUrl = window.location.pathname;
       this.routerService.navigate(['auth'], { queryParams: {redirectUrl: currentUrl} });
       if (this.translate) this.toast.error(this.translate.instant("auth_invalid-user"));

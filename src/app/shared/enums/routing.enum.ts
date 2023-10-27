@@ -17,7 +17,9 @@ export enum SystemRoutingEnum {
   INDICATOR = "indicators",
   BUSINESS_REPORT = "business-report",
   DIGITIZED_RECORD = "digitized-records",
+  DIGITIZED_RECORD_FOR_CLUSTER = "cluster",
   INSPECTION = "inspection",
   FIELD_SURVEY = "field-survey",
   INTRODUCE = "introduce",
+  DASHBOARD = "dashboard",
 }

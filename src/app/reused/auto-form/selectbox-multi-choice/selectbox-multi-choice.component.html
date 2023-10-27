@@ -1,27 +1,55 @@
-<div ngbDropdown  class="d-inline-block custom-dropdown-menu">
-    <button class="dropdown-menu-toggle" id="dropdownSelectbox" [disabled]="disabled" (click)="onClickDropdown()" ngbDropdownToggle>
-        <span *ngIf="!currentValue" class="text-overflow pl-09" title="{{ title | translate}}">{{ title | translate}}</span>
-        <span *ngIf="currentValue" class="text-overflow pl-09" title="{{currentValue.length}}{{ 'popup-editor-multi_select_title' | translate}}">{{currentValue.length}}{{ 'popup-editor-multi_select_title' | translate}}</span>
-        <em class="mdi mdi-chevron-down dropdown-icon"></em>
-    </button>
-    <div ngbDropdownMenu aria-labelledby="dropdownSelectbox">
-        <div class="dropdown-input pl-2 pr-2 mb-2">
-            <searchbox [id]="searchId" [value]="searchKey" (onSearch)="onKeyUpSearch($event)"></searchbox>
-        </div>
-        <perfect-scrollbar class="scrollView perf-scrollbar" [config]="scrollbarConfig">
-            <div *ngFor="let item of showingData">
-                <div class="row ml-2 dropdown-items">
-                    <div class="col-1">
-                        <input type="checkbox" [checked]="checkCheckbox(item.code)" id="{{item.code}}" class="form-check-input my-auto" #checkMultiple (change)="onCheck(item, checkMultiple.checked)">
-                    </div>
-                    <div class="col-3" title="{{showingCodeOrBusiCode(item)}}">
-                        <label class="text-overflow" for="{{item.code}}">{{showingCodeOrBusiCode(item)}}</label>
-                    </div>
-                    <div class="col-8" title="{{item.name}}">
-                        <label class="text-overflow" for="{{item.code}}">{{item.name}}</label>
-                    </div>
-                </div>
-            </div>
-        </perfect-scrollbar>
+<p-multiSelect
+  #multipleDropdownData
+  [options]="dropdownData"
+  [showToggleAll]="true"
+  [(ngModel)]="currentValue"
+  [virtualScroll]="true"
+  [optionValue]="'code'"
+  [filterBy]="'code,name'"
+  [filter]="true"
+  [itemSize]="34"
+  [styleClass]="'w-100'"
+  [disabled]="disabled"
+  defaultLabel="{{ currentValue?.length ? currentValue?.length : 0 }}{{
+    'popup-editor-multi_select_title' | translate
+  }}"
+  class="multiselect-custom-virtual-scroll"
+  (onChange)="handleCheckRow($event)"
+>
+  <ng-template let-value pTemplate="selectedItems">
+    <span
+      class="text-overflow pl-09"
+      title="{{ currentValue?.length ? currentValue?.length : 0 }}{{
+        'popup-editor-multi_select_title' | translate
+      }}"
+      >{{ currentValue?.length ? currentValue?.length : 0
+      }}{{ 'popup-editor-multi_select_title' | translate }}</span
+    >
+  </ng-template>
+  <ng-template let-item pTemplate="item">
+    <div class="row ml-2 dropdown-items w-100 align-items-center">
+      <label
+        class="col-4 text-overflow m-0"
+        for="{{ item.code }}"
+        title="{{ showingCodeOrBusiCode(item) }}"
+        >{{ showingCodeOrBusiCode(item) }}</label
+      >
+      <label
+        class="col-8 text-overflow m-0"
+        for="{{ item.code }}"
+        title="{{ item.name }}"
+        >{{ item.name }}</label
+      >
     </div>
-</div>
+  </ng-template>
+  <ng-template pTemplate="empty">
+    <em class="font-8 not-found-content">{{
+      'global_not-found' | translate
+    }}</em>
+  </ng-template>
+  <ng-template pTemplate="emptyfilter">
+    <em class="font-8 not-found-content">{{
+      'global_not-found' | translate
+    }}</em>
+  </ng-template>
+</p-multiSelect>

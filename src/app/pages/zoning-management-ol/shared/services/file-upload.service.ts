@@ -19,6 +19,12 @@ export class FileUploadService {
     this.userId = CacheAll.getCookie(CacheConst.USER_ID)
   }
 
+  getExtension(code:string){
+    const url = this.systemApiUrl.concat(Constant.GET_TYPE_FILE)
+    .replace('{code}', code);
+    return this.http.get(url);
+  }
+  
   uploadFile(file: any, fileTypeCode: string){
     const formData = new FormData();
     formData.append('Files', file);

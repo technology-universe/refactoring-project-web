@@ -1,0 +1,83 @@
+<div class="content-wrapper">
+  <div class="page-header">
+    <h3>
+      <button
+        class="btn btn-exit"
+        title="{{ 'global_back' | translate }}"
+        (click)="handleBack($event)"
+      >
+        <em class="mdi mdi-keyboard-backspace"></em>
+      </button>
+    </h3>
+    <nav class="breadcrumb-nav" aria-label="breadcrumb">
+      <ol class="breadcrumb">
+        <li class="breadcrumb-item">
+          <a href="javascript:;" class="cursor-disabled">{{
+            'sidebar-menu-system_management' | translate
+          }}</a>
+        </li>
+        <li class="breadcrumb-item">
+          <a [routerLink]="ROUTE">{{
+            'sidebar-menu-terms_of_use' | translate
+          }}</a>
+        </li>
+        <li class="breadcrumb-item active">
+          {{ (dataId ? 'global_update' : 'global_create') | translate }}
+        </li>
+      </ol>
+    </nav>
+  </div>
+  <div class="card">
+    <div class="card-body">
+      <div class="detail-page">
+        <div class="title">
+          <span>{{
+            (dataId ? 'global_update' : 'global_create') | translate
+          }}</span>
+        </div>
+        <div class="pr-5 pl-5">
+          <auto-form
+            [data]="_returnData"
+            [isCreatePage]="!dataId"
+            (onFormChange)="handleFormChange($event)"
+          ></auto-form>
+          <div class="row popup-row align-items-center mt-2">
+            <div class="col-5 p-1 pt-1">
+              <span class="popup-content-title font-weight-bold"
+                >Nội dung <span style="color: red">*</span>:</span
+              >
+            </div>
+            <div class="col-12 pt-1">
+              <p-editor
+                [(ngModel)]="content"
+                [style]="{
+                  'min-height': '300px',
+                  height: 'calc(100vh - 30rem)'
+                }"
+              ></p-editor>
+            </div>
+          </div>
+        </div>
+        <div class="pt-3 d-flex justify-content-end mr-2">
+          <button
+            class="btn btn-success mr-2 p-2"
+            (click)="handleSubmit($event)"
+            title="{{ 'global_submit' | translate }}"
+          >
+            <em class="mdi mdi-check mr-2"></em
+            >{{ 'global_submit' | translate }}
+          </button>
+
+          <button
+            class="btn btn-danger mr-2 p-2"
+            title="{{ 'global_cancel' | translate }}"
+            (click)="handleBack($event)"
+          >
+            <em class="mdi mdi-cancel mr-2"></em
+            >{{ 'global_cancel' | translate }}
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

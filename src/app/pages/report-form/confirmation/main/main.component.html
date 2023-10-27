@@ -46,7 +46,7 @@
             <div class="card">
                 <div class="row mt-1">     
                     <div class="col-12 text-right">
-                        <span class="badge---badge-success"><b class="font-8">{{'global_amount' | translate }} : {{totalReport}}</b></span>
+                        <span class="badge---badge-success"><b class="font-8">{{'global_amount' | translate }} : {{extraFilter?.length ? extraFilter?.length : 0}}</b></span>
                     </div>
                     <div class="col-12">
                         <div class="table-responsive">
@@ -103,7 +103,7 @@
             <div class="card-footer border-top text-center">
                 <div *ngIf="extraFilter.length">
                     <ngb-pagination [(page)]="page"  [pageSize]="pageSize"
-                        [collectionSize]="totalReport" [boundaryLinks]="true" [maxSize]="5" [rotate]="true" [ellipses]="false"
+                        [collectionSize]="extraFilter?.length ? extraFilter.length : 0" [boundaryLinks]="true" [maxSize]="5" [rotate]="true" [ellipses]="false"
                         aria-label="Default pagination" class="pt-3 pagination-rounded d-flex justify-content-end">
                     </ngb-pagination>
                 </div>

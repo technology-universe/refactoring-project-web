@@ -42,6 +42,7 @@ export class ObjectFieldModel {
     maxValue?: string;
     validateRegex?: string;
     extra: string;
+    active?: boolean;
 }
 
 export class ObjTypeModel {
@@ -52,6 +53,7 @@ export class ObjTypeModel {
     name: string;
     objClass: string;
     styleUI?: string;
+    show: string;
 }
 
 export class EnterpriseDpiModel {
@@ -167,6 +169,7 @@ export class GroupObjClassModel {
 export class ObjClassV2Model {
     id: string;
     code: string;
+    subCode: string;
     codeOnDb: string;
     name: string;
     nameEn: string;
@@ -209,6 +212,49 @@ export class ObjFieldV2Model {
     maxValue?: string;
     validateRegex?: string;
     extra: string;
+}
+
+export class ObjFieldDynModel {
+    allowShare: number;
+    allowStatistic?: number;
+    value?: any;
+    code: string;
+    codeOnDb: string
+    createdAt: string;
+    dataType: string;
+    id: string;
+    name: string;
+    nameEn: string;
+    objClassCode: string;
+    objClassSubCode: string;
+    apiURL: string;
+    componentUI: string;
+    seqNum: number;
+    required: number;
+    parentCode: string;
+    parentCondition: string;
+    preventEdit?: number;
+    minSize?: number;
+    maxSize?: number;
+    minValue?: string;
+    maxValue?: string;
+    validateRegex?: string;
+    extra: string;
+}
+
+export class ObjFieldDynViewModel {
+    id: string;
+    code: string;
+    name: string;
+    dataType: string;
+    objClassCode: string;
+    objClassId: string;
+    codeOnDb: string;
+    seqNum: number;
+    required: number;
+    type: string;
+    tableAliasOnDb: string;
+    enabled: boolean;
 }
 
 export class ObjTypeV2Model {

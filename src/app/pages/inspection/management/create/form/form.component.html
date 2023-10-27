@@ -52,8 +52,8 @@
                         <span class="popup-content-title font-weight-bold">{{'global_attach-file' | translate}}:</span>
                     </div>
                     <div class="col-7 p-1">
-                        <span class="ml-4 font-page-detail">{{fileInfoUploaded.length}} {{'global_view_uploaded_file' | translate}}</span>
-                        <button (click)="openUploadFileModal()" class="btn btn-icon text-info"
+                        <span class="ml-4 font-page-detail">{{fileUploaded.length}} {{'global_view_uploaded_file' | translate}}</span>
+                        <button (click)="openUploadFileModal()" class="btn btn-icon btn-info text-light"
                         title="{{'digitized-records_upload_file' | translate}}"><em
                             class="mdi mdi-upload"></em></button>
                     </div>
@@ -70,4 +70,4 @@
             {{'global_cancel' | translate}}</button>
     </div>
 </div>
-<file-upload-modal [fileType]="inspectionFileType" [type]="'office'" (submit)="updateURL($event)"></file-upload-modal>
+<file-upload-modal [fileTypeCode]="inspectionFileType" [fileData]="fileUploaded" [files]="fileUpload" (submit)="updateFile($event)"></file-upload-modal>

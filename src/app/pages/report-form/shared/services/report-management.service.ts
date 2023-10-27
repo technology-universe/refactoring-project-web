@@ -4,6 +4,7 @@ import { environment } from '@env/environment';
 import { TranslateService } from '@ngx-translate/core';
 import { ConstantReport } from '@app/core/constant/api-report/Constant';
 import { Constant } from '@app/core/constant/api-main/Constant';
+import {Constant as ConstantFile} from '@core/constant/api-system/Constant';
 
 @Injectable({
   providedIn: 'root'
@@ -87,5 +88,14 @@ export class ReportManagementService {
       .replace('{sortOrder}', '')
       .replace('{objClass}', type)
     return this.http.get(url);
+  }
+
+  uploadFile(file: any, fileTypeCode: string){
+    const formData = new FormData();
+    formData.append('Files', file);
+    formData.append('FileType', fileTypeCode);
+    
+    const url = this.systemApiUrl.concat(ConstantFile.UPLOAD_NEW);
+    return this.http.post(url, formData);
   }
 }

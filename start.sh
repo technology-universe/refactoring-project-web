@@ -8,7 +8,7 @@ if [ ! -z $BASE_HREF ]; then sed -i "s|<base href=\".*\">|<base href=\"$NS_BASE_
 
 # Find const in main js
 char=$(grep -Eo ';const\ [a-z]+="https' $mainFile | grep -Eo '[a-z]+=' | cut -d'=' -f1 | tail -1)
-if [ ! -z $char ]; then char="r"; fi
+if [ -z $char ]; then char="r"; fi
 if [ ! -z $WEB_HOST ]; then sed -i "s|const\ $char=\"http.[^,]*\"|const $char=\"$WEB_HOST\"|" $mainFile; fi
 if [ ! -z $API_LGSP ]; then sed -i "s|API_LGSP:[^,]*|API_LGSP:\"$API_LGSP\"|" $mainFile; fi
 if [ ! -z $ARCGIS_SERVER_URL ]; then sed -i "s|ARCGIS_SERVER_URL:[^,]*|ARCGIS_SERVER_URL:\"$ARCGIS_SERVER_URL\"|" $mainFile; fi
@@ -20,8 +20,15 @@ if [ ! -z $ANDROID_URL ]; then sed -i "s|ANDROID_URL:[^}|,]*|ANDROID_URL:\"$ANDR
 if [ ! -z $IOS_URL ]; then sed -i "s|IOS_URL:[^}|,]*|IOS_URL:\"$IOS_URL\"|" $mainFile; fi
 if [ ! -z $GEOSERVER_URL ]; then sed -i "s|GEOSERVER_URL:[^,|^}]*|GEOSERVER_URL:\"$GEOSERVER_URL\"|" $mainFile; fi
 if [ ! -z $MAPPROXY_URL ]; then sed -i "s|MAPPROXY_URL:[^,|^}]*|MAPPROXY_URL:\"$MAPPROXY_URL\"|" $mainFile; fi
+if [ ! -z $MAPPROXY_WMTS_CAPABILITIES ]; then sed -i "s|MAPPROXY_WMTS_CAPABILITIES:[^,|^}]*|MAPPROXY_WMTS_CAPABILITIES:\"$MAPPROXY_WMTS_CAPABILITIES\"|" $mainFile; fi
 if [ ! -z $GEOSERVER_WORK_SPACE_NAME ]; then sed -i "s|GEOSERVER_WORK_SPACE_NAME:[^,|^}]*|GEOSERVER_WORK_SPACE_NAME:\"$GEOSERVER_WORK_SPACE_NAME\"|" $mainFile; fi
+if [ ! -z $SRID ]; then sed -i "s|SRID:[^,|^}]*|SRID:\"$SRID\"|" $mainFile; fi
 if [ ! -z $CENTER_COORDINATES ]; then sed -i "s|CENTER_COORDINATES:[^,|^}]*|CENTER_COORDINATES:\"$CENTER_COORDINATES\"|" $mainFile; fi
+if [ ! -z $DEFAULT_ZOOM ]; then sed -i "s|DEFAULT_ZOOM:[^,|^}]*|DEFAULT_ZOOM:\"$DEFAULT_ZOOM\"|" $mainFile; fi
+if [ ! -z $MIN_ZOOM ]; then sed -i "s|MIN_ZOOM:[^,|^}]*|MIN_ZOOM:\"$MIN_ZOOM\"|" $mainFile; fi
+if [ ! -z $MAX_ZOOM ]; then sed -i "s|MAX_ZOOM:[^,|^}]*|MAX_ZOOM:\"$MAX_ZOOM\"|" $mainFile; fi
+if [ ! -z $MAX_RESOLUTION ]; then sed -i "s|MAX_RESOLUTION:[^,|^}]*|MAX_RESOLUTION:\"$MAX_RESOLUTION\"|" $mainFile; fi
+if [ ! -z $CUSTOM_GRID ]; then sed -i "s|CUSTOM_GRID:[^,|^}]*|CUSTOM_GRID:\"$CUSTOM_GRID\"|" $mainFile; fi
 if [ ! -z $PROVINCE_CODE ]; then sed -i "s|PROVINCE_CODE:[^,|^}]*|PROVINCE_CODE:\"$PROVINCE_CODE\"|" $mainFile; fi
 if [ ! -z $PROVINCE_NAME ]; then sed -i "s|PROVINCE_NAME:[^,|^}]*|PROVINCE_NAME:\"$PROVINCE_NAME\"|" $mainFile; fi
 if [ ! -z $DISTRICT_LAYER ]; then sed -i "s|DISTRICT_LAYER:[^,|^}]*|DISTRICT_LAYER:\"$DISTRICT_LAYER\"|" $mainFile; fi
