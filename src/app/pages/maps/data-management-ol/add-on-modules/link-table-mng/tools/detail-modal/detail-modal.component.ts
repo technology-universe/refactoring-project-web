@@ -9,6 +9,7 @@ import { AuthService } from '@core/services/auth/auth.service';
 import { PerfectScrollbarConfigInterface } from 'ngx-perfect-scrollbar';
 import { ChemicalEntDetailModel } from '../../shared/models/link-table-mng.model';
 import { MapOLService } from '@app/core/map-ol/services/map.service';
+import { ObjectFieldShowType } from '@app/shared/enums/object-field-show-type.enum';
 
 @Component({
   selector: 'detail-modal',
@@ -68,6 +69,7 @@ export class DetailModalComponent implements OnInit {
       let result = rs as ApiReturnModel;
       if (result.code == 0) {
         this.childFields = result.data as LayerFieldsModel[];
+        this.childFields = this.childFields.filter(objField => objField?.componentUI && objField?.[ObjectFieldShowType.View]);
         this.getChemicalDangerFields();
       } else {
         if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);

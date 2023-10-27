@@ -24,7 +24,7 @@ export class FieldConfigComponent implements OnInit {
   }
 
   publishEventToObjFieldConfig(data: LayerListModel){
-    this._objFieldConfigComponent.onSubscribeSelectedLayer(data);
+    this._objFieldConfigComponent.handleSubscribeSelectedLayer(data);
   }
 
 }

@@ -61,12 +61,20 @@ export class PubSubService {
   }
 
   //link table map onFillingCoordinates
-  public onFillingCoordinatesSubject = new Subject<object>();
+  public onFillingCoordinatesSubject = new Subject<object>();  
+  public onChangeGISValueSubject = new Subject<any>();
+
   onFillingCoordinatesSubjectEvent =
     this.onFillingCoordinatesSubject.asObservable();
+  onChangeGISValueSubjectEvent =
+    this.onChangeGISValueSubject.asObservable();
 
   onFillingCoordinates(data: object) {
     this.onFillingCoordinatesSubject.next(data);
+  }
+
+  onChangeGISValue(data: any) {
+    this.onChangeGISValueSubject.next(data);
   }
 
   //event toggle footer

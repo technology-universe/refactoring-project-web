@@ -117,7 +117,7 @@ export class LayerFieldsModel {
     validateRegex?: string;
     extra: string;
     fieldSize?: number;
-    fieldType?: string;
+    fieldType?: ObjTypeModel;
 }
 
 
@@ -144,6 +144,7 @@ export class UpdateObjFieldModel {
     seqNum: number;
     required: number;
     allowStatistic: number;
+    fieldType?: ObjTypeModel;
 }
 
 export class CreateObjFieldModel extends UpdateObjFieldModel {

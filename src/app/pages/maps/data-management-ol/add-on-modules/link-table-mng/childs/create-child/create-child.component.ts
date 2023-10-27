@@ -14,6 +14,7 @@ import { ChemistryModel } from '@app/pages/category/shared/models/category.model
 import { ConfirmInputModalComponent } from '@reused/confirm-input-modal/confirm-input-modal.component';
 import { Basic } from '@app/core/lib/basic';
 import { MapOLService } from '@app/core/map-ol/services/map.service';
+import { ObjectFieldShowType } from '@app/shared/enums/object-field-show-type.enum';
 
 @Component({
   selector: 'action-child-modal',
@@ -154,6 +155,7 @@ export class CreateChildComponent implements OnInit {
       let result = rs as ApiReturnModel;
       if (result.code == 0) {
         this.childFields = result.data as LayerFieldsModel[];
+        this.childFields = this.childFields.filter(objField => objField?.[this.isCreateModal ? ObjectFieldShowType.Create : ObjectFieldShowType.Update]);
         this.openModal();
         this.filterNotInputFields();
       } else {

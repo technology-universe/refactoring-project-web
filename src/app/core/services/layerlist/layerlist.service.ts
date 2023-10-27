@@ -144,6 +144,11 @@ export class LayerListService {
     return this.http.post(url, data);
   }
   
+  updateShowTypeObjField(data) {
+    const url = this.systemApiUrl.concat(LayerConstant.LAYER_GET_ALL_FIELDS);
+    return this.http.put(url, data);
+  }
+  
   updateObjField(id: string, data) {
     const url = this.systemApiUrl.concat(LayerConstant.LAYER_UPDATE_FIELDS).replace("{field_id}", id);
     return this.http.put(url, data);
