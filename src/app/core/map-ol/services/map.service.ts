@@ -37,6 +37,8 @@ import WMTS, { optionsFromCapabilities } from 'ol/source/WMTS';
 import WMTSCapabilities from 'ol/format/WMTSCapabilities';
 import XYZ from 'ol/source/XYZ';
 import { BasicService } from '@app/core/services/basic/basic.service';
+import XYZ from 'ol/source/XYZ';
+import { BasemapType } from '../enums/basemapId';
 
 @Injectable({
   providedIn: "root",
@@ -76,7 +78,7 @@ export class MapOLService {
 
   //#region Variable
 
-  private _mapTileSource: TileSource;
+  private _mapBaseLayers: { type: BasemapType, layer: Tile<TileSource> }[];
   private _districtTileSource: TileSource;
   private _wardTileSource: TileSource;
 
@@ -93,27 +95,51 @@ export class MapOLService {
 
   //#region Map
 
-  public initDefaultMap(mapElementRef: ElementRef, mapView: View, options?: any): Map {
-    this._mapTileSource = this._mapTileSource ? this._mapTileSource : new OSM({
-      cacheSize: 320,
-    });
+  public initBaseLayers() {
+    this._mapBaseLayers = [
+      {
+        type: BasemapType.Map,
+        layer: new Tile({
+          source: this.basicService.isActiveForVTU() ?
+          new XYZ({
+            url:
+              `https://mts3.google.com/vt/lyrs=${BasemapType.Map}&x={x}&y={y}&z={z}`,
+          }) :
+          new OSM({
+            cacheSize: 320,
+          }),
+          visible: true,
+        })
+      },
+      {
+        type: BasemapType.Satellite,
+        layer: new Tile({
+          source: new XYZ({
+            url:
+              `https://mts3.google.com/vt/lyrs=${BasemapType.Satellite}&x={x}&y={y}&z={z}`,
+          }),
+          visible: false,
+        })
+      }
+    ];
+  }
 
+  public initDefaultMap(mapElementRef: ElementRef, mapView: View, options?: any): Map {
+    this.initBaseLayers();
     const map = new Map({
       controls: [],
       view: mapView,
-      layers: [
-        new Tile({
-          // source: this._mapTileSource
-          source: new XYZ({
-            url:
-              'https://mts3.google.com/vt/lyrs=m&x={x}&y={y}&z={z}',
-          })
-        }),
-      ],
+      layers: this._mapBaseLayers.map(mapBaseLayer => mapBaseLayer.layer),
       target: mapElementRef?.nativeElement
     });
 
     return map;
+  }
+
+  public changeBaseLayer(basemapType: BasemapType) {
+    this._mapBaseLayers.forEach(mapBaseLayer => {
+      mapBaseLayer?.layer?.setVisible(mapBaseLayer.type === basemapType);
+    });
   }
 
   //#endregion

@@ -17,7 +17,7 @@
                         [data]="titleStatictis"
                         [searchId]="'titleStatictisId'"
                         [title]="item?.name"
-                        (onSelect)="onSelectTitleStatictis($event)">
+                        (onSelect)="handleSelectTitleStatictis($event)">
                     </selectbox-w-search>
                 </div>
                 <div class="col-lg-2 col-md-2 pl-3 pt-3 pdt-5">
@@ -34,7 +34,7 @@
                         [data]="listCertExpDate"
                         [searchId]="'listCertExpDateId'"
                         [title]="typeOfCertExpDate?.name"
-                        (onSelect)="onSelectTypeOfCertExpDate($event)">
+                        (onSelect)="handleSelectTypeOfCertExpDate($event)">
                     </selectbox-w-search>
                 </div>
             </div>
@@ -45,6 +45,7 @@
             <table class="table table-hover" id="exportTable" #exportTable>
                 <thead class="table-light header-table-fix">
                     <tr *ngIf="objectData.length > 0">
+                        <th class="action-col middle-vertical">{{'global_action' | translate}}</th>
                         <th *ngFor="let item of objectData" class="text-center" style="min-width: 150px;" scope="col">
                             {{item.name}}</th>
                     </tr>
@@ -55,6 +56,9 @@
                 <tbody *ngIf="dataTable.length > 0">
                     <ng-container *ngFor="let row of dataTable">
                         <tr [ngClass]="fillColorToCertExpDate(row)">
+                            <td class="text-center">
+                                <button class="btn btn-action" title="{{'global_detail' | translate}}" (click)="handleGoToDetailPage(row)"><span class="mdi mdi-eye text-success"></span></button>
+                            </td>
                             <td *ngFor="let col of objectData" class="text-center"
                                 style="min-width: 150px;min-height: 30px;">
                                 <p *ngIf="!row[col.code]" class="not-found-content mb-1">{{'global_no-infor' | translate}}</p>
@@ -67,7 +71,7 @@
         </div>
     </perfect-scrollbar>
     <div *ngIf="collectionSize">
-        <ngb-pagination [(page)]="page" (pageChange)="changePage($event)" [pageSize]="pageSize"
+        <ngb-pagination [(page)]="page" (pageChange)="handleChangePage($event)" [pageSize]="pageSize"
             [collectionSize]="collectionSize" [boundaryLinks]="true" [maxSize]="5" [rotate]="true" [ellipses]="false"
             aria-label="Default pagination" class="pt-3 pagination-rounded d-flex justify-content-end">
         </ngb-pagination>
@@ -98,7 +102,7 @@
             </div> -->
             <!-- <input class="searchInput" type="text" name="search" [(ngModel)]="searchKey" autocomplete="off"
                 placeholder="Tìm kiếm..." (ngModelChange)="onModelChangeForm($event)"> -->
-            <searchbox [id]='"searchInput"' [value]="searchKey" (onSearch)="onModelChangeForm($event)">
+            <searchbox [id]='"searchInput"' [value]="searchKey" (onSearch)="handleModelChangeForm($event)">
                     </searchbox>
         </div>
     </div>

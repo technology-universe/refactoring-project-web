@@ -153,7 +153,7 @@ export class DatabaseComponent implements OnInit {
   }
 
   detail(id: string) {
-    this.routerService.navigate(['system-management/log/database/detail', id], {queryParams: {}});
+    this.routerService.navigate(['system-management/log/detail', id], {queryParams: {}});
   }
 
   //#region Filter
