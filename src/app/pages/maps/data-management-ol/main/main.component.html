@@ -86,17 +86,17 @@
       >
         <em class="mdi mdi-pencil mdi-18px"></em>
       </button>
-      <!-- <button class="btn btn-image" title="{{'map-toogle_to_street' | translate}}" *ngIf="_nextBasemap === 'imagery'" (click)="toogleBasemap('streets')">
+      <!-- <button class="btn btn-image" title="{{'map-toogle_to_street' | translate}}" *ngIf="basemapType === BASEMAP_TYPE.Map" (click)="handleChangeBasemapType(BASEMAP_TYPE.Satellite)">
                 <img src="assets/icon-layer/basemap/map_streets.png" class="img-btn-light" alt="" width="44" height="44">
             </button>
-            <button class="btn btn-image" title="{{'map-toogle_to_imagery' | translate}}" *ngIf="_nextBasemap === 'streets'" (click)="toogleBasemap('imagery')">
+            <button class="btn btn-image" title="{{'map-toogle_to_imagery' | translate}}" *ngIf="basemapType === BASEMAP_TYPE.Satellite" (click)="handleChangeBasemapType(BASEMAP_TYPE.Map)">
                 <img src="assets/icon-layer/basemap/map_sat.png" class="img-btn-dark" alt="" width="44" height="44">
             </button> -->
-      <!-- <button
+      <button
         class="btn btn-action"
         title="{{ 'map-toogle_to_street' | translate }}"
-        *ngIf="_nextBasemap === 'imagery'"
-        (click)="toogleBasemap('streets')"
+        *ngIf="basemapType === BASEMAP_TYPE.Map"
+        (click)="handleChangeBasemapType(BASEMAP_TYPE.Satellite)"
       >
         <img
           src="assets/icon-layer/basemap/map_streets.png"
@@ -109,8 +109,8 @@
       <button
         class="btn btn-action"
         title="{{ 'map-toogle_to_imagery' | translate }}"
-        *ngIf="_nextBasemap === 'streets'"
-        (click)="toogleBasemap('imagery')"
+        *ngIf="basemapType === BASEMAP_TYPE.Satellite"
+        (click)="handleChangeBasemapType(BASEMAP_TYPE.Map)"
       >
         <img
           src="assets/icon-layer/basemap/map_sat.png"
@@ -119,7 +119,7 @@
           width="18"
           height="18"
         />
-      </button> -->
+      </button>
     </div>
   </div>
   <ng-container>  

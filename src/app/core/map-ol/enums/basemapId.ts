@@ -17,3 +17,8 @@ export enum BasemapId {
   topoVector = 'topo-vector',
   streetsReliefVector = 'streets-relief-vector',
 }
+
+export enum BasemapType {
+  Map = 'm',
+  Satellite = 's',
+}

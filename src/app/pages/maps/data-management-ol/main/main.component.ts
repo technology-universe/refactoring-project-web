@@ -49,6 +49,7 @@ import { GlobalVariables } from '@app/core/constant/global-variables';
 import { Subscription, fromEvent } from 'rxjs';
 import { delay } from 'rxjs/operators';
 import { PopupSummaryComponent } from '../reused/popup-summary/popup-summary.component';
+import { BasemapId, BasemapType } from '@app/core/map-ol/enums/basemapId';
 
 @Component({
   selector: 'app-main',
@@ -78,6 +79,8 @@ export class MainComponent implements AfterViewInit {
   //#region Constant
   
   private readonly PROVINCE_NAME = GlobalVariables.provinceName;
+
+  readonly BASEMAP_TYPE = BasemapType;
 
   //#endregion
 
@@ -116,6 +119,8 @@ export class MainComponent implements AfterViewInit {
   private _snapMeasurePolygon: Snap;
   private _centerCircleRadius: Coordinate;
   private _circleRadius: number;
+  
+  basemapType: BasemapType = BasemapType.Map;
 
   //#endregion
 
@@ -455,6 +460,16 @@ export class MainComponent implements AfterViewInit {
   //#endregion
 
   //#region Event
+
+  //#region Event (Change base map type)
+
+  handleChangeBasemapType($event) {
+    this.basemapType = $event as BasemapType;
+    if (!this.basemapType) return;
+    this.mapService.changeBaseLayer(this.basemapType);
+  }
+
+  //#endregion
 
   //#region Event (List Layer Widget)
 
@@ -1545,7 +1560,20 @@ export class MainComponent implements AfterViewInit {
         this._map.removeInteraction(this._drawCreate);
         this._drawCreate = undefined;
 
-        layer?.vectorImageLayer?.getSource()?.refresh();
+        const vectorImageLayer = layer?.vectorImageLayer;
+        const source = vectorImageLayer?.getSource();
+        const visible = vectorImageLayer.getVisible();
+        const maxResolution = vectorImageLayer.getMaxResolution();
+        vectorImageLayer.setVisible(visible ?? true);
+        vectorImageLayer.unset('maxResolution');
+        source?.once('change', event => {
+          setTimeout(() => {
+            vectorImageLayer.setVisible(visible ?? false);
+            vectorImageLayer.setMaxResolution(maxResolution);
+          }, 100);
+        });
+        source?.refresh();
+
         const shape = data['shape'];
         if (!shape) return;
 
