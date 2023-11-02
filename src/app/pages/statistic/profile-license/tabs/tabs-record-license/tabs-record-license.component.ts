@@ -8,18 +8,20 @@ import { ToastrService } from 'ngx-toastr';
 import { ReportService } from '../../../shared/services/report.service';
 import { TranslateService } from '@ngx-translate/core';
 import { Basic } from '@app/core/lib/basic';
+import { Router } from '@angular/router';
 
 @Component({
   selector: 'app-tabs-record-license',
   templateUrl: './tabs-record-license.component.html',
-  styleUrls: ['./tabs-record-license.component.scss']
+  styleUrls: ['./tabs-record-license.component.scss'],
 })
 export class TabsRecordLicenseComponent implements OnInit {
-
   //#region Input, Output
 
   @Input()
-  get dataRecord(): any { return this._dataRecord; }
+  get dataRecord(): any {
+    return this._dataRecord;
+  }
   set dataRecord(dataRecord: any) {
     if (dataRecord != null) {
       this.show = true;
@@ -27,14 +29,15 @@ export class TabsRecordLicenseComponent implements OnInit {
       this.type = dataRecord.type;
       this.static = dataRecord.static;
       this.title = dataRecord.title;
-      this.item = dataRecord.fullData?.length ? dataRecord.fullData[0] : undefined;
+      this.item = dataRecord.fullData?.length
+        ? dataRecord.fullData[0]
+        : undefined;
       this.genderDataHeader(this.cri, dataRecord.count);
       if (dataRecord.type == 'GP') {
-        this.getLayerFields("PBCertificate", "");
+        this.getLayerFields('PBCertificate', '');
       }
       if (dataRecord.type == 'HS') {
-        this.getLayerFields("PBDocument", "");
-
+        this.getLayerFields('PBDocument', '');
       }
     }
     if (dataRecord == null) {
@@ -94,12 +97,12 @@ export class TabsRecordLicenseComponent implements OnInit {
   //#region Constructor
 
   constructor(
-    public statistictService: ReportService,
-    public toast: ToastrService,
-    private authService: AuthService,
-    private layerListService: LayerListService,
-    public translate: TranslateService,
-  ) { }
+    private _reportService: ReportService,
+    private _toastrService: ToastrService,
+    private _authService: AuthService,
+    private _layerListService: LayerListService,
+    private _routerService: Router
+  ) {}
 
   //#endregion
 
@@ -113,7 +116,7 @@ export class TabsRecordLicenseComponent implements OnInit {
 
   //#region Event
 
-  onModelChangeForm(event) {
+  handleModelChangeForm($event) {
     // let a = event;
     // let sear = a.trim().toLowerCase();
     // if (a == '') {
@@ -133,11 +136,11 @@ export class TabsRecordLicenseComponent implements OnInit {
     //     }
     //   });
     // }
-    this.searchKey = event.search_string;
-    this.changePage(1);
+    this.searchKey = $event.search_string;
+    this.handleChangePage(1);
   }
 
-  changePage($event) {
+  handleChangePage($event) {
     // this.collectionSize = this.dataTableFilter.length;
     // this.dataTable = this.dataTableFilter.map((user, i) => ({ id: i + 1, ...user }))
     //   .slice((this.page - 1) * this.pageSize, (this.page - 1) * this.pageSize + this.pageSize);
@@ -151,7 +154,7 @@ export class TabsRecordLicenseComponent implements OnInit {
     }
   }
 
-  onSelectTitleStatictis(event) {
+  handleSelectTitleStatictis(event) {
     this.item = event.data;
     this.page = 1;
     this.collectionSize = 0;
@@ -164,7 +167,7 @@ export class TabsRecordLicenseComponent implements OnInit {
     }
   }
 
-  onSelectTypeOfCertExpDate(event) {
+  handleSelectTypeOfCertExpDate(event) {
     this.typeOfCertExpDate = event.data;
     this.static.typeOfCertExpDate = event.data.code;
     this.getdataPBCert(this.item);
@@ -172,106 +175,158 @@ export class TabsRecordLicenseComponent implements OnInit {
 
   async saveExcel() {
     let typeExport = await this.checkTypeExport(this.item);
-    this.statistictService.exportExcelPBRecord(typeExport.url, typeExport.type).subscribe(res => {
+    this._reportService
+      .exportExcelPBRecord(typeExport.url, typeExport.type)
+      .subscribe((res) => {
+        var file = new File([res], 'excel.xlsx', { type: res.type });
+        const url = window.URL.createObjectURL(file);
 
-      var file = new File([res], 'excel.xlsx', { type: res.type });
-      const url = window.URL.createObjectURL(file);
+        var link = document.createElement('a');
+        link.href = url;
+        link.download = this.title;
 
-      var link = document.createElement('a');
-      link.href = url;
-      link.download = this.title;
+        link.dispatchEvent(
+          new MouseEvent('click', {
+            bubbles: true,
+            cancelable: true,
+            view: window,
+          })
+        );
 
-      link.dispatchEvent(new MouseEvent('click', { bubbles: true, cancelable: true, view: window }));
-
-      setTimeout(() => {
-        window.URL.revokeObjectURL(url);
-        link.remove();
-      }, 100
-      )
-    });
+        setTimeout(() => {
+          window.URL.revokeObjectURL(url);
+          link.remove();
+        }, 100);
+      });
   }
 
+  handleGoToDetailPage(data: any) {
+    const suffixUrl =
+      this.type === 'GP'
+        ? `certificate/detail/${data.id}`
+        : `m-document-management/${data.id}/general-information`;
+    const url = this._routerService.serializeUrl(
+      this._routerService.createUrlTree([`major-handling/${suffixUrl}`], {
+        queryParams: {},
+      })
+    );
 
-
+    window.open(url, '_blank');
+  }
 
   //#region Data
 
   getExpDayList(objClassCode) {
-    this.statistictService.getObjTypeByObjClass(objClassCode).subscribe(rs => {
-      let result = rs as ApiReturnModel;
-      if (result.code === 0) {
-        this.listCertExpDate = result.data.map(element => {
-          const code = element.code.replace('DAY', '');
-          const newCode = Number(code);
-          element.code = newCode;
-          return element;
-        });
-        this.typeOfCertExpDate = this.listCertExpDate?.length ? this.listCertExpDate[0] : undefined;
-      } else {
-        if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
+    this._reportService.getObjTypeByObjClass(objClassCode).subscribe(
+      (rs) => {
+        let result = rs as ApiReturnModel;
+        if (result.code === 0) {
+          this.listCertExpDate = result.data.map((element) => {
+            const code = element.code.replace('DAY', '');
+            const newCode = Number(code);
+            element.code = newCode;
+            return element;
+          });
+          this.typeOfCertExpDate = this.listCertExpDate?.length
+            ? this.listCertExpDate[0]
+            : undefined;
+        } else {
+          if (!this._authService.checkInvalidResponse(result))
+            this._toastrService.error(result.message);
+        }
+      },
+      (error) => {
+        this._toastrService.error(error.message);
       }
-    }, error => {
-      this.toast.error(error.message);
-    })
+    );
   }
 
   async getdataPBCert(item) {
-    let url = await this.statistictService.checkDataCallApiRecordPBCert(this.static, item.code);
-    this.statistictService.createStatisticPBCertRecordListPaging(this.page, this.pageSize, "code", "asc", this.searchKey, url).subscribe(rs => {
-      let result = rs as ApiReturnModel;
-      if (result.code === 0) {
-        this.allDataTable = result.data.content;
-        this.dataTable = this.allDataTable;
-        this.collectionSize = result.data.totalElements;
-        this.getData();
+    let url = await this._reportService.checkDataCallApiRecordPBCert(
+      this.static,
+      item.code
+    );
+    this._reportService
+      .createStatisticPBCertRecordListPaging(
+        this.page,
+        this.pageSize,
+        'code',
+        'asc',
+        this.searchKey,
+        url
+      )
+      .subscribe(
+        (rs) => {
+          let result = rs as ApiReturnModel;
+          if (result.code === 0) {
+            this.allDataTable = result.data.content;
+            this.dataTable = this.allDataTable;
+            this.collectionSize = result.data.totalElements;
+            this.getData();
 
-        return
-
-      } else {
-        if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
-      }
-    }, error => {
-      this.toast.error(error.message);
-
-    })
+            return;
+          } else {
+            if (!this._authService.checkInvalidResponse(result))
+              this._toastrService.error(result.message);
+          }
+        },
+        (error) => {
+          this._toastrService.error(error.message);
+        }
+      );
   }
 
   async getdataPBDoc(item) {
-    let url = await this.statistictService.checkDataCallApiRecordPBDoc(this.static, item.code);
-    this.statistictService.createStatisticPBDocRecordListPaging(this.page, this.pageSize, "code", "asc", this.searchKey, url).subscribe(rs => {
-      let result = rs as ApiReturnModel;
-      if (result.code === 0) {
-        this.allDataTable = result.data.content;
-        this.dataTable = this.allDataTable;
-        this.collectionSize = result.data.totalElements;
-        this.getData();
+    let url = await this._reportService.checkDataCallApiRecordPBDoc(
+      this.static,
+      item.code
+    );
+    this._reportService
+      .createStatisticPBDocRecordListPaging(
+        this.page,
+        this.pageSize,
+        'code',
+        'asc',
+        this.searchKey,
+        url
+      )
+      .subscribe(
+        (rs) => {
+          let result = rs as ApiReturnModel;
+          if (result.code === 0) {
+            this.allDataTable = result.data.content;
+            this.dataTable = this.allDataTable;
+            this.collectionSize = result.data.totalElements;
+            this.getData();
 
-        return
-      } else {
-        if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
-      }
-    }, error => {
-      this.toast.error(error.message);
-
-    })
-
+            return;
+          } else {
+            if (!this._authService.checkInvalidResponse(result))
+              this._toastrService.error(result.message);
+          }
+        },
+        (error) => {
+          this._toastrService.error(error.message);
+        }
+      );
   }
 
   getLayerFields(layerCode, layerSubCode) {
-    this.layerListService.getLayerFields(layerCode, layerSubCode).subscribe(rs => {
-      let result = rs as ApiReturnModel;
-      if (result.code == 0) {
-        this.layerFields = result.data as LayerFieldsModel[];
-        this.selectItem(this.item || this.titleStatictis[0], 0);
-
-      } else {
-        if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
+    this._layerListService.getLayerFields(layerCode, layerSubCode).subscribe(
+      (rs) => {
+        let result = rs as ApiReturnModel;
+        if (result.code == 0) {
+          this.layerFields = result.data as LayerFieldsModel[];
+          this.selectItem(this.item || this.titleStatictis[0], 0);
+        } else {
+          if (!this._authService.checkInvalidResponse(result))
+            this._toastrService.error(result.message);
+        }
+      },
+      (error) => {
+        this._toastrService.error(error.message);
       }
-    }, error => {
-      this.toast.error(error.message);
-
-    })
-
+    );
   }
 
   getData() {
@@ -279,26 +334,43 @@ export class TabsRecordLicenseComponent implements OnInit {
     this.dataTableFilter = [];
     this.objectData = [];
     if (this.allDataTable.length > 0) {
-      const valueToRemove = ["shape", "objectId", "status", "id"];
-      const dateFormat = ["statusUpdAt", "updatedAt", "createdAt", "certExpDate", "certIssuedDate", "certExpDate", "certIssuedDate", "ReceivedDate", "ReturnedDate"]
+      const valueToRemove = ['shape', 'objectId', 'status', 'id'];
+      const dateFormat = [
+        'statusUpdAt',
+        'updatedAt',
+        'createdAt',
+        'certExpDate',
+        'certIssuedDate',
+        'certExpDate',
+        'certIssuedDate',
+        'ReceivedDate',
+        'ReturnedDate',
+      ];
       for (let a = 0; a < valueToRemove.length; a++) {
-        this.layerFields = this.layerFields.filter(item => item.code.toLowerCase() !== valueToRemove[a].toLowerCase());
+        this.layerFields = this.layerFields.filter(
+          (item) => item.code.toLowerCase() !== valueToRemove[a].toLowerCase()
+        );
       }
-      this.layerFields.forEach(item => {
+      this.layerFields.forEach((item) => {
         const newItem = { ...item };
         newItem.code = Basic.lowercaseFirstLetter(newItem.code);
         this.objectData.push(newItem);
       });
       for (let i = 0; i < this.allDataTable.length; i++) {
         let objectData = Object.keys(this.allDataTable[i]);
-        let _dataDetail = {}
+        let _dataDetail = {};
         for (let key of objectData) {
-
-          let b = this.layerFields.filter(item => item.code.toLowerCase() == key.toLowerCase());
+          let b = this.layerFields.filter(
+            (item) => item.code.toLowerCase() == key.toLowerCase()
+          );
           const obj = this.allDataTable[i][key];
-          let a = dateFormat.filter(item => item.toLowerCase() == key.toLowerCase())
+          let a = dateFormat.filter(
+            (item) => item.toLowerCase() == key.toLowerCase()
+          );
           if (a.length > 0) {
-            this.allDataTable[i][key] = this.FormatDateToDDMMYYY(this.allDataTable[i][key])
+            this.allDataTable[i][key] = this.FormatDateToDDMMYYY(
+              this.allDataTable[i][key]
+            );
           }
           if (obj instanceof Object) {
             this.allDataTable[i][key] = obj.name;
@@ -313,11 +385,9 @@ export class TabsRecordLicenseComponent implements OnInit {
         this.newData.push(_dataDetail);
       }
       this.dataTableFilter = this.newData;
-
     }
 
     // this.changePage();
-
   }
 
   //#endregion
@@ -326,7 +396,7 @@ export class TabsRecordLicenseComponent implements OnInit {
 
   genderDataHeader(cri, data) {
     for (let i = 0; i < data.length; i++) {
-      let item = cri.filter(item => item.code === data[i].code);
+      let item = cri.filter((item) => item.code === data[i].code);
       if (item.length > 0) {
         data[i].name = item[0].name;
       }
@@ -340,41 +410,56 @@ export class TabsRecordLicenseComponent implements OnInit {
     this.item = item;
     if (this.type == 'GP') {
       this.getdataPBCert(item);
-      if (this.itemClicked === id) { this.itemClicked = -1; }
-      else { this.itemClicked = id; }
+      if (this.itemClicked === id) {
+        this.itemClicked = -1;
+      } else {
+        this.itemClicked = id;
+      }
     }
     if (this.type == 'HS') {
       this.getdataPBDoc(item);
-      if (this.itemClicked === id) { this.itemClicked = -1; }
-      else { this.itemClicked = id; }
+      if (this.itemClicked === id) {
+        this.itemClicked = -1;
+      } else {
+        this.itemClicked = id;
+      }
     }
   }
 
   FormatDateToDDMMYYY(date) {
-    let newDate = "";
-    let spliTime = date.split(" ");
+    let newDate = '';
+    let spliTime = date.split(' ');
 
-    let arr = spliTime[0].split("-");
+    let arr = spliTime[0].split('-');
     newDate = `${arr[2]}-${arr[1]}-${arr[0]}`;
-    return newDate
+    return newDate;
   }
 
   checkTypeExport(item) {
-    let typeCode = (item.code) ? item.code : "";
+    let typeCode = item.code ? item.code : '';
     if (this.type == 'HS') {
-      let url = this.statistictService.checkDataCallApiRecordPBDoc(this.static, typeCode);
-      let data = { type: "PBDocument", url: url }
-      return data
+      let url = this._reportService.checkDataCallApiRecordPBDoc(
+        this.static,
+        typeCode
+      );
+      let data = { type: 'PBDocument', url: url };
+      return data;
     }
     if (this.type == 'GP') {
-      let url = this.statistictService.checkDataCallApiRecordPBCert(this.static, typeCode);
-      let data = { type: "PBCertificate", url: url }
-      return data
+      let url = this._reportService.checkDataCallApiRecordPBCert(
+        this.static,
+        typeCode
+      );
+      let data = { type: 'PBCertificate', url: url };
+      return data;
     }
   }
 
   checkCertExpDateForQLCN() {
-    const isValid = this.static?.criteriaCode === 'Status' && this.static?.departmentCode === 'QLCN' && this.item?.code === '2';
+    const isValid =
+      this.static?.criteriaCode === 'Status' &&
+      this.static?.departmentCode === 'QLCN' &&
+      this.item?.code === '2';
 
     if (isValid) {
       this.static.typeOfCertExpDate = this.typeOfCertExpDate.code;
