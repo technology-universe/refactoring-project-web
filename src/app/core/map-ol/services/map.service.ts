@@ -37,7 +37,6 @@ import WMTS, { optionsFromCapabilities } from 'ol/source/WMTS';
 import WMTSCapabilities from 'ol/format/WMTSCapabilities';
 import XYZ from 'ol/source/XYZ';
 import { BasicService } from '@app/core/services/basic/basic.service';
-import XYZ from 'ol/source/XYZ';
 import { BasemapType } from '../enums/basemapId';
 
 @Injectable({
