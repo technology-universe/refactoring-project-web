@@ -7,7 +7,7 @@
     </div>
     <div class="modal-body bg-white">
         <perfect-scrollbar class="scrollView" [config]="scrollbarConfig" style="height: 62vh; min-height: 300px">
-            <div *ngIf="objFields" class="popup-content">
+            <div *ngIf="objFields" class="popup-content container-fluid">
                 <auto-form [data]="_returnData" [isCreatePage]="isCreatePage" (onFormChange)="onFormChange($event)"></auto-form>
             </div>
         </perfect-scrollbar>
