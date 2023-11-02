@@ -1,7 +1,7 @@
 <div class="page">
-  <div *ngIf="isLoading" class="backSpin">
+  <!-- <div *ngIf="isLoading" class="backSpin">
     <div class="spinner-border spiner text-primary"></div>
-  </div>
+  </div> -->
   <ngx-graph *ngIf="!isLoading" class="chart-container" [links]="hierarchialGraph.links"
     [nodes]="hierarchialGraph.nodes" [legend]="false" [draggingEnabled]=false [panningEnabled]=true [enableZoom]=true
     [showMiniMap]=false [curve]="curve" [autoCenter]="autoCenter" [autoZoom]="autoZoom">

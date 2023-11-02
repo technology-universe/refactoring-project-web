@@ -7,9 +7,9 @@
         </button>
     </div>
     <div class="modal-body bg-white">
-        <div *ngIf="isLoading" class="backSpin">
+        <!-- <div *ngIf="isLoading" class="backSpin">
             <div class="spinner-border spiner text-primary"></div>
-        </div>
+        </div> -->
         <ngx-doc-viewer *ngIf="srcUrl" [url]="srcUrl" viewer="google" style="width:100%;height:65vh;" (loaded)="contentLoaded()"></ngx-doc-viewer>
     </div>
     <div class="modal-footer bg-white">
