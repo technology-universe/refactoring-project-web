@@ -10,7 +10,7 @@ const routes: Routes = [
   { path: 'enterprise', canLoad:[AuthGuard], loadChildren: () => import('./ent-management/ent-management.module').then(m => m.EntManagementModule) },
   { path: 'permission', canLoad:[AuthGuard], loadChildren: () => import('./permission/permission.module').then(m => m.PermissionModule) },
   { path: 'mail', canLoad:[AuthGuard], loadChildren: () => import('./mail/mail.module').then(m => m.MailModule) },
-  { path: 'log/:id', canLoad:[AuthGuard], loadChildren: () => import('./log-system/log-system.module').then(m => m.LogSystemModule) },
+  { path: 'log', canLoad:[AuthGuard], loadChildren: () => import('./log-system/log-system.module').then(m => m.LogSystemModule) },
   { path: 'backup', canLoad:[AuthGuard], loadChildren: () => import('./backup-data/backup-data.module').then(m => m.BackupDataModule) },
   { path: 'business-process-config', canLoad:[AuthGuard], loadChildren: () => import('./business-process-config/business-process-config.module').then(m => m.BusinessProcessConfigModule) },
   { path: 'business-process-permission', canLoad:[AuthGuard], loadChildren: () => import('./business-process-permission/business-process-permission.module').then(m => m.BusinessProcessPermissionModule) },
