@@ -9,6 +9,7 @@ import { CacheAll } from '@core/lib/cache';
 import { TTL, CacheConst } from '@app/core/constant/AnyConstant';
 import { Base64 } from '@core/lib/encode';
 import { SystemRoutingEnum } from '@shared/enums/routing.enum';
+import { environment } from '@env/environment';
 
 @Component({
   selector: 'app-verify-account',
@@ -16,6 +17,8 @@ import { SystemRoutingEnum } from '@shared/enums/routing.enum';
   styleUrls: ['./verify-account.component.scss']
 })
 export class VerifyAccountComponent implements OnInit {
+  readonly INFORMATION = environment.INFORMATION;
+  
   loginData: LoginModel;
   digitOne: string;
   digitTwo: string;

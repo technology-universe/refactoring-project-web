@@ -10,6 +10,7 @@ import { Validator } from '@core/lib/validator';
 import { CacheAll } from '@core/lib/cache';
 import { CacheConst, TTL } from '@app/core/constant/AnyConstant';
 import { NotifyModalComponent } from '@reused/notify-modal/notify-modal.component';
+import { environment } from '@env/environment';
 
 @Component({
   selector: 'app-forget-password',
@@ -17,6 +18,7 @@ import { NotifyModalComponent } from '@reused/notify-modal/notify-modal.componen
   styleUrls: ['./forget-password.component.scss']
 })
 export class ForgetPasswordComponent implements OnInit {
+  readonly INFORMATION = environment.INFORMATION;
   //form
   forgetPassFormGroup: FormGroup;
   resetData: ResetPassModel;

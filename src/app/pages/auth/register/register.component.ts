@@ -12,6 +12,7 @@ import { CacheConst } from '@app/core/constant/AnyConstant';
 import { SystemRoutingEnum } from '@shared/enums/routing.enum';
 import { PrivacyPolicyService } from '@app/core/services/terms-privacy-policy/privacy-policy.service';
 import { TermsService } from '@app/core/services/terms-privacy-policy/terms.service';
+import { environment } from '@env/environment';
 
 @Component({
   selector: 'app-register',
@@ -19,6 +20,7 @@ import { TermsService } from '@app/core/services/terms-privacy-policy/terms.serv
   styleUrls: ['./register.component.scss'],
 })
 export class RegisterComponent implements OnInit {
+  readonly INFORMATION = environment.INFORMATION;
   //form register
   //registerForm: RegisterModel;
   registerFormGroup: FormGroup;

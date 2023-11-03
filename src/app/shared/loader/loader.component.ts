@@ -31,7 +31,7 @@ export class LoaderComponent implements OnInit {
 
   ngOnInit(): void {
     // this._loadImage();
-    this._compressImage(this.INFORMATION.INFO_LOGO, 128, 128).then(compressed => {
+    this._compressImage(this.INFORMATION.INFO_LOGO_TRANSPARENT, 128, 128).then(compressed => {
       this.base64String = compressed as string;
     });
     this._isLoading.subscribe((response) => {
@@ -45,7 +45,7 @@ export class LoaderComponent implements OnInit {
 
   private _loadImage() {
     this._httpClient
-      .get(this.INFORMATION.INFO_LOGO, { responseType: 'blob' })
+      .get(this.INFORMATION.INFO_LOGO_TRANSPARENT, { responseType: 'blob' })
       .pipe(
         catchError((error, data) => {
           this.base64String = this.defaultBase64String;

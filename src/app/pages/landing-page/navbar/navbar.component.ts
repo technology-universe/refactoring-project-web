@@ -1,4 +1,5 @@
 import { Component, Input, OnInit } from '@angular/core';
+import { environment } from '@env/environment';
 
 @Component({
   selector: 'app-navbar',
@@ -6,6 +7,8 @@ import { Component, Input, OnInit } from '@angular/core';
   styleUrls: ['./navbar.component.scss'],
 })
 export class NavbarComponent implements OnInit {
+  readonly INFORMATION = environment.INFORMATION;
+  
   @Input() menu: any;
   isDarkMode: boolean = JSON.parse(localStorage.getItem('isDarkMode'));
   isActiveMenu: boolean = false;

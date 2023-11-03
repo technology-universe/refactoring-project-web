@@ -8,6 +8,7 @@ import { ResetPassModel } from '@shared/models/auth.model';
 import { ApiReturnModel } from '@shared/models/global.model';
 import { AuthService } from '@core/services/auth/auth.service';
 import { Crypto } from '@core/lib/crypto';
+import { environment } from '@env/environment';
 
 @Component({
   selector: 'app-reset-password',
@@ -15,6 +16,8 @@ import { Crypto } from '@core/lib/crypto';
   styleUrls: ['./reset-password.component.scss']
 })
 export class ResetPasswordComponent implements OnInit {
+  readonly INFORMATION = environment.INFORMATION;
+  
   securedId: string;
   email: string;
   resetData: ResetPassModel;

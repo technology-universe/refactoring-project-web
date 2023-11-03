@@ -9,6 +9,7 @@ import { ToastrService } from 'ngx-toastr';
 import { Title } from '@angular/platform-browser';
 import { GlobalVariables } from './core/constant/global-variables';
 import { Idle, DEFAULT_INTERRUPTSOURCES } from '@ng-idle/core';
+import { environment } from '@env/environment';
 @Component({
   selector: 'app-root',
   templateUrl: './app.component.html',
@@ -41,6 +42,9 @@ export class AppComponent implements OnInit {
   ngOnInit(): void {
     // right when the component initializes, start reset state and start watching
     this.reset();
+
+    const link = document.querySelector("link[rel~='icon']");
+    link['href'] = environment.INFORMATION.INFO_LOGO;
   }
 
   setupIdle() {
