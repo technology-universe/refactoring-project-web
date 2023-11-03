@@ -1568,11 +1568,9 @@ export class MainComponent implements AfterViewInit {
         const maxResolution = vectorImageLayer.getMaxResolution();
         vectorImageLayer.setVisible(visible ?? true);
         vectorImageLayer.unset('maxResolution');
-        source?.once('change', event => {
-          setTimeout(() => {
-            vectorImageLayer.setVisible(visible ?? false);
-            vectorImageLayer.setMaxResolution(maxResolution);
-          }, 100);
+        source?.once('featuresloadend', event => {
+          vectorImageLayer.setVisible(visible ?? false);
+          vectorImageLayer.setMaxResolution(maxResolution);
         });
         source?.refresh();
 
