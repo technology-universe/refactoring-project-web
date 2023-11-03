@@ -38,6 +38,7 @@ import WMTSCapabilities from 'ol/format/WMTSCapabilities';
 import XYZ from 'ol/source/XYZ';
 import { BasicService } from '@app/core/services/basic/basic.service';
 import { BasemapType } from '../enums/basemapId';
+import ResizeObserver from 'node_modules/resize-observer-polyfill';
 
 @Injectable({
   providedIn: "root",
@@ -123,14 +124,23 @@ export class MapOLService {
     ];
   }
 
-  public initDefaultMap(mapElementRef: ElementRef, mapView: View, options?: any): Map {
+  public initDefaultMap(mapElementRef: ElementRef<HTMLElement>, mapView: View, options?: any): Map {
+    const htmlElement = mapElementRef?.nativeElement;
+    if (!htmlElement) return;
+
     this.initBaseLayers();
     const map = new Map({
       controls: [],
       view: mapView,
       layers: this._mapBaseLayers.map(mapBaseLayer => mapBaseLayer.layer),
-      target: mapElementRef?.nativeElement
+      target: htmlElement
     });
+
+    const observer = new ResizeObserver(entries => {
+      map.updateSize();
+    });
+    
+    observer.observe(htmlElement);
 
     return map;
   }
