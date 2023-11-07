@@ -332,11 +332,11 @@ export class MainComponent implements AfterViewInit {
     // });
   }
 
-  private _registryBaseLayer() {
-    // const WMTSCapabilities = this.mapService.getWMTSCapabilities();
-    // this._districtTileLayer = this.mapService.initDistrictTileLayerByWMTSCapabilities(WMTSCapabilities);
-    const WMTSCapabilities = this.mapService.getArcGisWMTSCapabilities();
-    this._districtTileLayer = this.mapService.initDistrictTileLayerByArcGisWMTSCapabilities(WMTSCapabilities);
+  private _registryBaseLayer() {    
+    const WMTSCapabilities = this.basicService.isActiveForVTU() ? this.mapService.getArcGisWMTSCapabilities() : this.mapService.getWMTSCapabilities();
+    this._districtTileLayer = this.basicService.isActiveForVTU() ? this.mapService.initDistrictTileLayerByArcGisWMTSCapabilities(WMTSCapabilities) : this.mapService.initDistrictTileLayerByWMTSCapabilities(WMTSCapabilities);
+    // const WMTSCapabilities = this.mapService.getArcGisWMTSCapabilities();
+    // this._districtTileLayer = this.mapService.initDistrictTileLayerByArcGisWMTSCapabilities(WMTSCapabilities);
     // this._districtTileLayer = this.mapService.initDistrictTileLayer();
     // this._wardTileLayer = this.mapService.initWardTileLayerByWMTSCapabilities(WMTSCapabilities);
     // this._wardTileLayer = this.mapService.initWardTileLayer();
