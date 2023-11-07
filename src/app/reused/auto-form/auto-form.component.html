@@ -33,12 +33,28 @@
                             [(ngModel)]="item.value.value" (ngModelChange)="onChangeInput()" 
                             type="time" class="form-control mb-2 pt-0 pb-0">
                     <div *ngIf="item.value.componentUi ==='Combobox(SingleChoice)'" class="mb-2"> 
-                        <auto-form-selectbox-w-search [disabled]="isInputDisabled(item)" [apiUrl]="getApiUrlComponent(item)" [formData]="data" [parentCmbUI]="item.value.parentCmbUI" [currentValue]="item.value.value" (onSelect)="onSelect($event, item); onChangeSelectbox()"></auto-form-selectbox-w-search>
+                        <auto-form-selectbox-w-search
+                            [disabled]="isInputDisabled(item)"
+                            [apiUrl]="getApiUrlComponent(item)"
+                            [formData]="data"
+                            [parentCmbUI]="item.value.parentCmbUI"
+                            [currentValue]="item.value.value"
+                            [valueField]="item.value.valueField"
+                            [displayField]="item.value.displayFields"
+                            (onSelect)="onSelect($event, item); onChangeSelectbox()">
+                        </auto-form-selectbox-w-search>
                     </div>
                     <div *ngIf="item.value.componentUi ==='Combobox(MultiChoice)'" class="mb-2"> 
                         <auto-form-multi-choice 
                             [disabled]="isInputDisabled(item)"
-                            [searchId]="'searchForSelectMultiChoice'" [apiUrl]="getApiUrlComponent(item)" [currentValue]="item.value.value" 
+                            [searchId]="'searchForSelectMultiChoice'"
+                            [apiUrl]="getApiUrlComponent(item)"
+                            [formData]="data"
+                            [parentCmbUI]="item.value.parentCmbUI"
+                            [currentValue]="item.value.value" 
+                            [valueField]="item.value.valueField"
+                            [filterFields]="item.value.filterFields"
+                            [displayFields]="item.value.displayFields"
                             (onSelect)="item.value.value = $event; onChangeInput()">
                         </auto-form-multi-choice>
                     </div>
@@ -61,11 +77,23 @@
                       </div>
                       <div class="col-7 p-1">
                           <div *ngIf="unitField.value.componentUi ==='Combobox(SingleChoice)'" class="mb-2"> 
-                              <auto-form-selectbox-w-search [apiUrl]="unitField.value.apiUrl" [formData]="data" [parentCmbUI]="unitField.value.parentCmbUI" [currentValue]="unitField.value.value" (onSelect)="onSelectUnitField($event, getUnitField(item.key)); onChangeSelectbox()"></auto-form-selectbox-w-search>
+                              <auto-form-selectbox-w-search
+                              [apiUrl]="unitField.value.apiUrl"
+                              [formData]="data"
+                              [parentCmbUI]="unitField.value.parentCmbUI"
+                              [currentValue]="unitField.value.value"
+                              [valueField]="item.value.valueField"
+                              [displayField]="item.value.displayFields"
+                              (onSelect)="onSelectUnitField($event, getUnitField(item.key)); onChangeSelectbox()"></auto-form-selectbox-w-search>
                           </div>
                           <div *ngIf="unitField.value.componentUi ==='Combobox(MultiChoice)'" class="mb-2"> 
                               <auto-form-multi-choice 
-                                  [searchId]="'searchForSelectMultiChoice'" [apiUrl]="unitField.value.apiUrl" [currentValue]="unitField.value.value" 
+                                  [searchId]="'searchForSelectMultiChoice'"
+                                  [apiUrl]="unitField.value.apiUrl"
+                                  [currentValue]="unitField.value.value"
+                                  [valueField]="item.value.valueField"
+                                  [filterFields]="item.value.filterFields"
+                                  [displayFields]="item.value.displayFields"
                                   (onSelect)="onSelectUnitField($event, getUnitField(item.key)); onChangeInput()">
                               </auto-form-multi-choice>
                           </div>

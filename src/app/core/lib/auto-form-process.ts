@@ -32,11 +32,18 @@ export class AutoFormProcess {
           parentComponentUI: ""
         }
 
+        let valueField;
+        let filterFields;
+        let displayFields;
+
         if (Basic.checkValidJSONString(field.extra)) {
           const json = JSON.parse(field.extra);
           const parentCmbUI = json?.parentCmbUI;
           const isMeasureUnit = json?.isMeasureUnit;
           const parentComponentUI = json?.parentComponentUI;
+          valueField = json?.valueField;
+          filterFields = json?.filterFields;
+          displayFields = json?.displayFields?.split(',');
 
           if (parentCmbUI) {
             getParentCmbUI = parentCmbUI;
@@ -104,6 +111,9 @@ export class AutoFormProcess {
             parentCmbUI: getParentCmbUI,
             parentMeasureCmbUI: getParentMeasureCmbUI,
             fieldSize: field.fieldSize,
+            valueField: valueField,
+            filterFields: filterFields,
+            displayFields: displayFields,
           } as AutoFormDataModel;
         }
 
@@ -144,6 +154,9 @@ export class AutoFormProcess {
             parentCmbUI: getParentCmbUI,
             parentMeasureCmbUI: getParentMeasureCmbUI,
             fieldSize: field.fieldSize,
+            valueField: valueField,
+            filterFields: filterFields,
+            displayFields: displayFields,
           } as AutoFormDataModel;
         }
 

@@ -1,10 +1,4 @@
-import {
-  Component,
-  OnInit,
-  Input,
-  Output,
-  EventEmitter,
-} from '@angular/core';
+import { Component, OnInit, Input, Output, EventEmitter } from '@angular/core';
 import { Basic } from '@core/lib/basic';
 import { FieldsService } from '@app/core/services/fields/fields.service';
 import { PubSubService } from '@app/core/services/pub-sub/pub-sub.service';
@@ -26,6 +20,8 @@ export class SelectboxSingleChoiceSearchComponent implements OnInit {
   @Input() currentValue: string;
   @Input() formData: any;
   @Input() parentCmbUI: ParentCmbUIModel;
+  @Input() valueField: string;
+  @Input() displayField: string;
 
   @Input() searchId: any;
   @Input() title: string;
@@ -94,6 +90,9 @@ export class SelectboxSingleChoiceSearchComponent implements OnInit {
     if (!this.searchId) this.searchId = Basic.uuidGenerator();
     else this.searchId = this.searchId + Basic.uuidGenerator();
 
+    this.valueField = this.valueField ?? 'code';
+    this.displayField = this.displayField ?? 'name';
+
     if (!this.title)
       this.title = this._translateService.instant('global_selectbox-title');
     if (this.currentValue === undefined || this.currentValue === null)
@@ -119,7 +118,7 @@ export class SelectboxSingleChoiceSearchComponent implements OnInit {
   handleSelectRow($event) {
     const data = $event.value;
     const selectedItem = this.showingData.find(
-      (element) => element.code === data
+      (element) => element?.[this.valueField] === data
     );
     this.onSelect.emit(selectedItem);
   }

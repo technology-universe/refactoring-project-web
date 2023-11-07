@@ -1,11 +1,11 @@
 <p-multiSelect
   #multipleDropdownData
-  [options]="dropdownData"
+  [options]="filterDropdownData"
   [showToggleAll]="true"
   [(ngModel)]="currentValue"
   [virtualScroll]="true"
-  [optionValue]="'code'"
-  [filterBy]="'code,name'"
+  [optionValue]="valueField"
+  [filterBy]="filterFields"
   [filter]="true"
   [itemSize]="34"
   [styleClass]="'w-100'"
@@ -27,8 +27,13 @@
     >
   </ng-template>
   <ng-template let-item pTemplate="item">
-    <div class="row ml-2 dropdown-items w-100 align-items-center">
-      <label
+    <div class="row ml-2 dropdown-items w-100 align-items-center flex-nowrap">
+      <ng-container *ngFor="let displayField of displayFields">
+        <span class="item-content" title="{{ item[displayField] }}">{{
+          item[displayField]
+        }}</span>
+      </ng-container>
+      <!-- <label
         class="col-4 text-overflow m-0"
         for="{{ item.code }}"
         title="{{ showingCodeOrBusiCode(item) }}"
@@ -39,7 +44,7 @@
         for="{{ item.code }}"
         title="{{ item.name }}"
         >{{ item.name }}</label
-      >
+      > -->
     </div>
   </ng-template>
   <ng-template pTemplate="empty">

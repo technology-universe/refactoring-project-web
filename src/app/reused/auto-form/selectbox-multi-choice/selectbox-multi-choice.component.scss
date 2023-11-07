@@ -65,6 +65,24 @@
 
   .row {
     height: 50px;
+
+    .item-content {
+      display: inline-block;
+      width: 6rem;
+      padding: 0 0.5rem;
+      white-space: nowrap;
+      overflow: hidden !important;
+      text-overflow: ellipsis;
+
+      &:first-child {
+        padding-left: 0rem;
+      }
+
+      &:last-child {
+        width: max-content;
+        padding-right: 0rem;
+      }
+    }
   }
 
   .multiselect-custom-virtual-scroll {
