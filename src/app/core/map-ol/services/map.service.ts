@@ -1,12 +1,12 @@
-import { ElementRef, Injectable } from "@angular/core";
-import { environment } from "@env/environment";
-import { HttpClient } from "@angular/common/http";
+import { ElementRef, Injectable } from '@angular/core';
+import { environment } from '@env/environment';
+import { HttpClient } from '@angular/common/http';
 import * as StyleConstant from '../constants/style.const';
 
 import { Feature, Map, View, Geolocation, Overlay, ImageTile } from 'ol';
 import GeoJSON from 'ol/format/GeoJSON';
 import { Layer, Image, Tile, Vector, VectorImage } from 'ol/layer';
-import OSM from "ol/source/OSM";
+import OSM from 'ol/source/OSM';
 import TileWMS from 'ol/source/TileWMS';
 import VectorSource from 'ol/source/Vector';
 import ImageSource from 'ol/source/Image';
@@ -18,17 +18,17 @@ import { Geometry, Polygon, Circle, MultiPolygon, LineString } from 'ol/geom';
 import { register } from 'ol/proj/proj4';
 import { fromLonLat, transform } from 'ol/proj';
 import { /* bbox as bboxStrategy, */ all } from 'ol/loadingstrategy';
-import TileState from "ol/TileState";
+import TileState from 'ol/TileState';
 
 import proj4 from 'proj4';
 import { DrawType } from '../enums/drawType';
 import { LayerConstant } from '@app/core/constant/api-main/Layer_Constant';
 import { Coordinate } from 'ol/coordinate';
-import { createBox, GeometryFunction } from "ol/interaction/Draw";
+import { createBox, GeometryFunction } from 'ol/interaction/Draw';
 import { LayerEditorModel } from '@app/shared/models/layerlist.model';
 import { SRID } from '../constants/srid.const';
-import { Area } from "@app/shared/models/global.model";
-import * as turf from "@turf/turf";
+import { Area } from '@app/shared/models/global.model';
+import * as turf from '@turf/turf';
 import { fromCircle } from 'ol/geom/Polygon';
 import { getArea, getLength } from 'ol/sphere';
 import ImageWrapper from 'ol/Image';
@@ -41,10 +41,9 @@ import { BasemapType } from '../enums/basemapId';
 import ResizeObserver from 'node_modules/resize-observer-polyfill';
 
 @Injectable({
-  providedIn: "root",
+  providedIn: 'root',
 })
 export class MapOLService {
-
   //#region Constant
 
   private readonly HOST_NAME_API = environment.HOST_NAME_API;
@@ -55,30 +54,45 @@ export class MapOLService {
   private readonly PB_API_URL = environment.PB_API_URL;
   private readonly DITAGIS_API_URL = environment.ARCGIS_SXD_URL;
   private readonly WORK_SPACE_NAME = environment.GEOSERVER_WORK_SPACE_NAME;
-  private readonly GEOSERVER_WMS_API_URL = environment.GEOSERVER_URL + this.WORK_SPACE_NAME + '/wms';
-  private readonly GEOSERVER_OWS_API_URL = environment.GEOSERVER_URL + this.WORK_SPACE_NAME + '/ows';
+  private readonly GEOSERVER_WMS_API_URL =
+    environment.GEOSERVER_URL + this.WORK_SPACE_NAME + '/wms';
+  private readonly GEOSERVER_OWS_API_URL =
+    environment.GEOSERVER_URL + this.WORK_SPACE_NAME + '/ows';
   private readonly MAPPROXY_URL = environment.MAPPROXY_URL;
-  private readonly MAPPROXY_WMTS_CAPABILITIES = environment.MAPPROXY_WMTS_CAPABILITIES;
+  private readonly MAPPROXY_WMTS_CAPABILITIES =
+    environment.MAPPROXY_WMTS_CAPABILITIES;
   private readonly PROJCS_NAME_DEFAULT = SRID.WGS84.project;
   private readonly PROJCS_NAME = SRID.VN2000.project;
-  private readonly CENTER_COORDINATES = environment.CENTER_COORDINATES?.split('$')?.length > 1 ? environment.CENTER_COORDINATES.split('$').splice(0, 2).map(Number) : [106.7, 11.15];
-  private readonly DEFAULT_ZOOM = !isNaN(Number(environment.DEFAULT_ZOOM)) ? Number(environment.DEFAULT_ZOOM) : 10;
-  private readonly MIN_ZOOM = !isNaN(Number(environment.MIN_ZOOM)) ? Number(environment.MIN_ZOOM) : 10;
-  private readonly MAX_ZOOM = !isNaN(Number(environment.MAX_ZOOM)) ? Number(environment.MAX_ZOOM) : 19;
-  private readonly MAX_RESOLUTION = !isNaN(Number(environment.MAX_RESOLUTION)) ? Number(environment.MAX_RESOLUTION) : 25;
+  private readonly CENTER_COORDINATES =
+    environment.CENTER_COORDINATES?.split('$')?.length > 1
+      ? environment.CENTER_COORDINATES.split('$').splice(0, 2).map(Number)
+      : [106.7, 11.15];
+  private readonly DEFAULT_ZOOM = !isNaN(Number(environment.DEFAULT_ZOOM))
+    ? Number(environment.DEFAULT_ZOOM)
+    : 10;
+  private readonly MIN_ZOOM = !isNaN(Number(environment.MIN_ZOOM))
+    ? Number(environment.MIN_ZOOM)
+    : 10;
+  private readonly MAX_ZOOM = !isNaN(Number(environment.MAX_ZOOM))
+    ? Number(environment.MAX_ZOOM)
+    : 19;
+  private readonly MAX_RESOLUTION = !isNaN(Number(environment.MAX_RESOLUTION))
+    ? Number(environment.MAX_RESOLUTION)
+    : 25;
   private readonly DEFAULT_DURATION = 400;
   private readonly INVALID_RANGE_RADIUS = 5;
   private readonly DISTRICT_LAYER = environment.DISTRICT_LAYER;
   private readonly WARD_LAYER = environment.WARD_LAYER;
   private readonly CUSTOM_GRID = environment.CUSTOM_GRID;
-  private readonly BLANK_IMAGE_BASE64 = 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVQYV2NgYAAAAAMAAWgmWQ0AAAAASUVORK5CYII=';
+  private readonly BLANK_IMAGE_BASE64 =
+    'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVQYV2NgYAAAAAMAAWgmWQ0AAAAASUVORK5CYII=';
   private readonly WKT = environment.WKT.replace(/[$]/g, ',');
 
   //#endregion
 
   //#region Variable
 
-  private _mapBaseLayers: { type: BasemapType, layer: Tile<TileSource> }[];
+  private _mapBaseLayers: { type: BasemapType; layer: Tile<TileSource> }[];
   private _districtTileSource: TileSource;
   private _wardTileSource: TileSource;
 
@@ -100,31 +114,35 @@ export class MapOLService {
       {
         type: BasemapType.Map,
         layer: new Tile({
-          source: this.basicService.isActiveForVTU() ?
-          new XYZ({
-            url:
-              `https://mts3.google.com/vt/lyrs=${BasemapType.Map}&x={x}&y={y}&z={z}`,
-          }) :
-          new OSM({
-            cacheSize: 320,
-          }),
+          source:
+            this.basicService.isActiveForVTU() ||
+            this.basicService.isActiveForGLI()
+              ? new XYZ({
+                  url: `https://mts3.google.com/vt/lyrs=${BasemapType.Map}&x={x}&y={y}&z={z}`,
+                })
+              : new OSM({
+                  cacheSize: 320,
+                }),
           visible: true,
-        })
+        }),
       },
       {
         type: BasemapType.Satellite,
         layer: new Tile({
           source: new XYZ({
-            url:
-              `https://mts3.google.com/vt/lyrs=${BasemapType.Satellite}&x={x}&y={y}&z={z}`,
+            url: `https://mts3.google.com/vt/lyrs=${BasemapType.Satellite}&x={x}&y={y}&z={z}`,
           }),
           visible: false,
-        })
-      }
+        }),
+      },
     ];
   }
 
-  public initDefaultMap(mapElementRef: ElementRef<HTMLElement>, mapView: View, options?: any): Map {
+  public initDefaultMap(
+    mapElementRef: ElementRef<HTMLElement>,
+    mapView: View,
+    options?: any
+  ): Map {
     const htmlElement = mapElementRef?.nativeElement;
     if (!htmlElement) return;
 
@@ -132,21 +150,21 @@ export class MapOLService {
     const map = new Map({
       controls: [],
       view: mapView,
-      layers: this._mapBaseLayers.map(mapBaseLayer => mapBaseLayer.layer),
-      target: htmlElement
+      layers: this._mapBaseLayers.map((mapBaseLayer) => mapBaseLayer.layer),
+      target: htmlElement,
     });
 
-    const observer = new ResizeObserver(entries => {
+    const observer = new ResizeObserver((entries) => {
       map.updateSize();
     });
-    
+
     observer.observe(htmlElement);
 
     return map;
   }
 
   public changeBaseLayer(basemapType: BasemapType) {
-    this._mapBaseLayers.forEach(mapBaseLayer => {
+    this._mapBaseLayers.forEach((mapBaseLayer) => {
       mapBaseLayer?.layer?.setVisible(mapBaseLayer.type === basemapType);
     });
   }
@@ -183,12 +201,21 @@ export class MapOLService {
     });
   }
 
-  public goTo(view: View, coordinates?: Extent, zoom?: number, projectionName?: string): void {
+  public goTo(
+    view: View,
+    coordinates?: Extent,
+    zoom?: number,
+    projectionName?: string
+  ): void {
     if (!view) return;
 
-    coordinates = coordinates ?? fromLonLat(this.CENTER_COORDINATES, this.PROJCS_NAME);
+    coordinates =
+      coordinates ?? fromLonLat(this.CENTER_COORDINATES, this.PROJCS_NAME);
 
-    const coordinatesReprojection = projectionName && projectionName !== this.PROJCS_NAME ? fromLonLat(coordinates, this.PROJCS_NAME) : coordinates;
+    const coordinatesReprojection =
+      projectionName && projectionName !== this.PROJCS_NAME
+        ? fromLonLat(coordinates, this.PROJCS_NAME)
+        : coordinates;
 
     view.animate({
       center: coordinatesReprojection,
@@ -241,7 +268,10 @@ export class MapOLService {
     return layer;
   }
 
-  public initVectorLayer(source: VectorSource, style?: Style): Vector<VectorSource> {
+  public initVectorLayer(
+    source: VectorSource,
+    style?: Style
+  ): Vector<VectorSource> {
     const layer = new Vector({
       source: source,
       style: style ?? StyleConstant.DEFAULT_VECTOR_LAYER_STYLE,
@@ -252,15 +282,21 @@ export class MapOLService {
     return layer;
   }
 
-  public initTrackingVectorLayer(source: VectorSource, style?: Style): Vector<VectorSource> {
+  public initTrackingVectorLayer(
+    source: VectorSource,
+    style?: Style
+  ): Vector<VectorSource> {
     const layer = new Vector({
-      source: source
+      source: source,
     });
 
     return layer;
   }
 
-  public initVectorImageLayer(source: VectorSource, style?: Style): VectorImage<VectorSource> {
+  public initVectorImageLayer(
+    source: VectorSource,
+    style?: Style
+  ): VectorImage<VectorSource> {
     const layer = new VectorImage({
       imageRatio: 2,
       source: source,
@@ -272,7 +308,9 @@ export class MapOLService {
   }
 
   public initDistrictTileLayer(): Tile<TileSource> {
-    this._districtTileSource = this._districtTileSource ? this._districtTileSource : this.initTileWMSSourceByCode(this.DISTRICT_LAYER);
+    this._districtTileSource = this._districtTileSource
+      ? this._districtTileSource
+      : this.initTileWMSSourceByCode(this.DISTRICT_LAYER);
 
     const layer = this.initTileLayer(this._districtTileSource);
     layer.unset('maxResolution');
@@ -281,7 +319,9 @@ export class MapOLService {
     return layer;
   }
 
-  public initDistrictTileLayerByArcGisWMTSCapabilities(WMTSCapabilities: any): Tile<TileSource> {
+  public initDistrictTileLayerByArcGisWMTSCapabilities(
+    WMTSCapabilities: any
+  ): Tile<TileSource> {
     try {
       const options = optionsFromCapabilities(WMTSCapabilities, {
         layer: 'CHUYENDE_ATLASVUNGTAU_BANDONEN',
@@ -293,7 +333,9 @@ export class MapOLService {
       //   const newUrl = url.replace(this.HOST_NAME_API, this.MAPPROXY_URL).replace(this.HOST_NAME_ORIGIN + '/wmts', this.MAPPROXY_URL + '/wmts');
       //   return newUrl;
       // });
-      this._districtTileSource = this._districtTileSource ? this._districtTileSource : new WMTS(options);
+      this._districtTileSource = this._districtTileSource
+        ? this._districtTileSource
+        : new WMTS(options);
 
       const layer = this.initTileLayer(this._districtTileSource);
       layer.unset('maxResolution');
@@ -305,21 +347,30 @@ export class MapOLService {
     }
   }
 
-  public initDistrictTileLayerByWMTSCapabilities(WMTSCapabilities: any): Tile<TileSource> {
+  public initDistrictTileLayerByWMTSCapabilities(
+    WMTSCapabilities: any
+  ): Tile<TileSource> {
     try {
       const options = optionsFromCapabilities(WMTSCapabilities, {
         layer: this.DISTRICT_LAYER,
         matrixSet: this.CUSTOM_GRID,
       });
       options.cacheSize = 320;
-      options.urls = options.urls.map(url => {
+      options.urls = options.urls.map((url) => {
         // const newUrl = url.replace(this.HOST_NAME_API, this.MAPPROXY_URL).replace(this.HOST_NAME_ORIGIN + '/wmts', this.MAPPROXY_URL + '/wmts');
         const urlObj = new URL(url);
-        const urlMapproxy = !urlObj.pathname.startsWith('/mapproxy') ? urlObj.origin + '/mapproxy' + decodeURIComponent(urlObj.pathname) : url;
-        const newUrl = urlMapproxy.replace(urlObj.origin, this.HOST_NAME_ORIGIN);
+        const urlMapproxy = !urlObj.pathname.startsWith('/mapproxy')
+          ? urlObj.origin + '/mapproxy' + decodeURIComponent(urlObj.pathname)
+          : url;
+        const newUrl = urlMapproxy.replace(
+          urlObj.origin,
+          this.HOST_NAME_ORIGIN
+        );
         return newUrl;
       });
-      this._districtTileSource = this._districtTileSource ? this._districtTileSource : new WMTS(options);
+      this._districtTileSource = this._districtTileSource
+        ? this._districtTileSource
+        : new WMTS(options);
 
       const layer = this.initTileLayer(this._districtTileSource);
       layer.unset('maxResolution');
@@ -332,7 +383,9 @@ export class MapOLService {
   }
 
   public initWardTileLayer(): Tile<TileSource> {
-    this._wardTileSource = this._wardTileSource ? this._wardTileSource : this.initTileWMSSourceByCode(this.WARD_LAYER);
+    this._wardTileSource = this._wardTileSource
+      ? this._wardTileSource
+      : this.initTileWMSSourceByCode(this.WARD_LAYER);
 
     const layer = this.initTileLayer(this._wardTileSource);
     layer.setOpacity(0);
@@ -340,12 +393,16 @@ export class MapOLService {
     return layer;
   }
 
-  public initWardTileLayerByWMTSCapabilities(WMTSCapabilities: any): Tile<TileSource> {
+  public initWardTileLayerByWMTSCapabilities(
+    WMTSCapabilities: any
+  ): Tile<TileSource> {
     const options = optionsFromCapabilities(WMTSCapabilities, {
       layer: this.WARD_LAYER,
       matrixSet: this.CUSTOM_GRID,
     });
-    this._wardTileSource = this._wardTileSource ? this._wardTileSource : new WMTS(options);
+    this._wardTileSource = this._wardTileSource
+      ? this._wardTileSource
+      : new WMTS(options);
 
     const layer = this.initTileLayer(this._wardTileSource);
     layer.setOpacity(0);
@@ -374,11 +431,15 @@ export class MapOLService {
 
     const tileWMSSource = source as TileWMS;
     tileWMSSource?.updateParams({
-      'CQL_FILTER': expression
+      CQL_FILTER: expression,
     });
   }
 
-  public filterVectorImageSource(source: VectorSource, code: string, expression: string) {
+  public filterVectorImageSource(
+    source: VectorSource,
+    code: string,
+    expression: string
+  ) {
     if (!source) return;
 
     const url = `${this.GEOSERVER_OWS_API_URL}?service=WFS&version=1.1.0&request=GetFeature&typename=${this.WORK_SPACE_NAME}:${code}&outputFormat=application/json&srsname=${this.PROJCS_NAME}`;
@@ -403,11 +464,18 @@ export class MapOLService {
     const paramLayers = params['LAYERS'];
     if (!(paramLayers?.length >= 0)) return;
 
-    const paramLayersArray = paramLayers.split(',').filter(element => element) as string[];
+    const paramLayersArray = paramLayers
+      .split(',')
+      .filter((element) => element) as string[];
     return paramLayersArray;
   }
 
-  public toggleTileLayer(layer: Layer, isVisible: boolean, layerCode: string, listLayerCode: string[]) {
+  public toggleTileLayer(
+    layer: Layer,
+    isVisible: boolean,
+    layerCode: string,
+    listLayerCode: string[]
+  ) {
     if (!layer) return;
 
     const source = layer.getSource();
@@ -418,21 +486,31 @@ export class MapOLService {
     const paramLayers = params['LAYERS'];
     if (!(paramLayers?.length >= 0)) return;
 
-    const paramLayersArray = paramLayers.split(',').filter(element => element) as string[];
+    const paramLayersArray = paramLayers
+      .split(',')
+      .filter((element) => element) as string[];
     let paramLayersArrayToggle = [];
     if (isVisible) {
       paramLayersArrayToggle = [...paramLayersArray, layerCode];
-      paramLayersArrayToggle = listLayerCode.filter(element => paramLayersArrayToggle.includes(element));
+      paramLayersArrayToggle = listLayerCode.filter((element) =>
+        paramLayersArrayToggle.includes(element)
+      );
     } else {
-      paramLayersArrayToggle = paramLayersArray.filter(element => element !== layerCode);
-    };
+      paramLayersArrayToggle = paramLayersArray.filter(
+        (element) => element !== layerCode
+      );
+    }
 
     tileSource.updateParams({
       LAYERS: paramLayersArrayToggle.join(','),
     });
   }
 
-  public toggleListTileLayer(layer: Layer, isVisible: boolean, listLayerCode: string[]) {
+  public toggleListTileLayer(
+    layer: Layer,
+    isVisible: boolean,
+    listLayerCode: string[]
+  ) {
     if (!layer) return;
 
     const source = layer.getSource();
@@ -453,8 +531,8 @@ export class MapOLService {
     const source = new TileWMS({
       url: this.GEOSERVER_WMS_API_URL,
       params: {
-        'LAYERS': layerName,
-        'TILED': true,
+        LAYERS: layerName,
+        TILED: true,
       },
       transition: 0,
       serverType: 'geoserver',
@@ -467,12 +545,12 @@ export class MapOLService {
   }
 
   public initMultipleLayerTileWMSSourceByCode(listCode: string[]): TileWMS {
-    const listLayerName = listCode.map(code => code);
+    const listLayerName = listCode.map((code) => code);
     const source = new TileWMS({
       url: this.GEOSERVER_WMS_API_URL,
       params: {
-        'LAYERS': listLayerName.join(','),
-        'TILED': true,
+        LAYERS: listLayerName.join(','),
+        TILED: true,
       },
       transition: 0,
       serverType: 'geoserver',
@@ -506,7 +584,11 @@ export class MapOLService {
     return source;
   }
 
-  public configureTilesOriginParam(source: TileSource, extent: number[], zoom: number = 0) {
+  public configureTilesOriginParam(
+    source: TileSource,
+    extent: number[],
+    zoom: number = 0
+  ) {
     // Khắc phục tình trạng lặp label trên layer
 
     if (!Number.isInteger(zoom)) return;
@@ -514,17 +596,24 @@ export class MapOLService {
     const tileCache = source['tileCache'];
     if (!tileCache) return;
 
-    const listCache = tileCache.getValues().map(element => element.getTileCoord()[0]);
+    const listCache = tileCache
+      .getValues()
+      .map((element) => element.getTileCoord()[0]);
     const listCacheUnique = [...new Set(listCache)];
     if (listCacheUnique.includes(zoom)) return;
 
     const sourceTileWMS = source as TileWMS;
     sourceTileWMS.updateParams({
-      'TILESORIGIN': getBottomLeft(extent),
+      TILESORIGIN: getBottomLeft(extent),
     });
   }
 
-  public reloadTileByExtent(view: View, source: TileSource, extent: number[], type: DrawType) {
+  public reloadTileByExtent(
+    view: View,
+    source: TileSource,
+    extent: number[],
+    type: DrawType
+  ) {
     if (!view || !source || !extent || !type) return;
 
     const tileCache = source['tileCache'];
@@ -542,11 +631,14 @@ export class MapOLService {
     }
 
     const grid = turf.pointGrid(bbox, cellSide);
-    grid.features.forEach(feature => {
+    grid.features.forEach((feature) => {
       const coordinates = feature.geometry.coordinates;
       resolutions.forEach((resolution) => {
-        const tileKeys = tileGrid.getTileCoordForCoordAndResolution(coordinates, resolution);
-        const key = tileKeys[0] + "/" + tileKeys[1] + "/" + tileKeys[2];
+        const tileKeys = tileGrid.getTileCoordForCoordAndResolution(
+          coordinates,
+          resolution
+        );
+        const key = tileKeys[0] + '/' + tileKeys[1] + '/' + tileKeys[2];
         if (tileCache?.containsKey(key)) {
           const imageTile = tileCache.get(key) as ImageTile;
           tileCache.remove(key);
@@ -554,7 +646,7 @@ export class MapOLService {
           imageTile.load();
         }
       });
-    })
+    });
   }
 
   //#endregion
@@ -578,8 +670,16 @@ export class MapOLService {
 
   //#region Geometry
 
-  public initCircleGeometry(coordinate: Coordinate, radius?: number, options?: any): Circle {
-    const circle = new Circle(coordinate, radius ?? this.INVALID_RANGE_RADIUS, options);
+  public initCircleGeometry(
+    coordinate: Coordinate,
+    radius?: number,
+    options?: any
+  ): Circle {
+    const circle = new Circle(
+      coordinate,
+      radius ?? this.INVALID_RANGE_RADIUS,
+      options
+    );
     return circle;
   }
 
@@ -601,7 +701,11 @@ export class MapOLService {
 
   public getArcGisWMTSCapabilities(): any {
     const request = new XMLHttpRequest();
-    request.open('GET', 'https://sotnmt.baria-vungtau.gov.vn:8443/arcgisssl/rest/services/CHUYENDE_ATLASVUNGTAU/BANDONEN/MapServer/WMTS/1.0.0/WMTSCapabilities.xml', false);
+    request.open(
+      'GET',
+      'https://sotnmt.baria-vungtau.gov.vn:8443/arcgisssl/rest/services/CHUYENDE_ATLASVUNGTAU/BANDONEN/MapServer/WMTS/1.0.0/WMTSCapabilities.xml',
+      false
+    );
     request.send(null);
     if (request.status !== 200) return;
 
@@ -638,7 +742,10 @@ export class MapOLService {
     source.addFeature(feature);
   }
 
-  public removeFeature(source: VectorSource, removeFeatureId?: string | number) {
+  public removeFeature(
+    source: VectorSource,
+    removeFeatureId?: string | number
+  ) {
     if (!source) return;
 
     if (removeFeatureId) {
@@ -649,7 +756,12 @@ export class MapOLService {
     }
   }
 
-  public modifyFeature(source: VectorSource, feature: Feature, iconUrl: string, style?: Style) {
+  public modifyFeature(
+    source: VectorSource,
+    feature: Feature,
+    iconUrl: string,
+    style?: Style
+  ) {
     if (!source || !feature || !iconUrl) return;
 
     const featureId = feature.getId();
@@ -657,50 +769,66 @@ export class MapOLService {
     cloneFeature.setId(featureId);
     if (!source || !featureId) return;
 
-    cloneFeature.setStyle(style ?? new Style({
-      image: new Icon({
-        src: iconUrl,
-        scale: 0.08,
-      }),
-    }));
+    cloneFeature.setStyle(
+      style ??
+        new Style({
+          image: new Icon({
+            src: iconUrl,
+            scale: 0.08,
+          }),
+        })
+    );
     source.addFeature(cloneFeature);
   }
 
-  public getDistrictPropertiesFeature(source: VectorSource, coordinate: Coordinate): Area {
+  public getDistrictPropertiesFeature(
+    source: VectorSource,
+    coordinate: Coordinate
+  ): Area {
     if (!source || !coordinate) return;
 
     const features = source?.getFeaturesAtCoordinate(coordinate);
     if (!features?.length) return;
 
     const properties = features[0].getProperties();
-    const districtProperties: Area = properties ? {
-      code: properties.Code ?? properties.code,
-      name: properties.Name ?? properties.name,
-      type: properties.Level ?? properties.level_,
-    } : null;
+    const districtProperties: Area = properties
+      ? {
+          code: properties.Code ?? properties.code,
+          name: properties.Name ?? properties.name,
+          type: properties.Level ?? properties.level_,
+        }
+      : null;
 
     return districtProperties;
   }
 
-  public getWardPropertiesFeature(source: VectorSource, coordinate: Coordinate): Area {
+  public getWardPropertiesFeature(
+    source: VectorSource,
+    coordinate: Coordinate
+  ): Area {
     if (!source || !coordinate) return;
 
     const features = source?.getFeaturesAtCoordinate(coordinate);
     if (!features?.length) return;
 
     const properties = features[0].getProperties();
-    const wardProperties: Area = properties ? {
-      code: properties.Code ?? properties.code,
-      name: properties.Name ?? properties.name,
-      type: properties.Level ?? properties.level_,
-    } : null;
+    const wardProperties: Area = properties
+      ? {
+          code: properties.Code ?? properties.code,
+          name: properties.Name ?? properties.name,
+          type: properties.Level ?? properties.level_,
+        }
+      : null;
 
     return wardProperties;
   }
 
   //#region TurfJS
 
-  public getIntersectFeature(source: VectorSource, feature: Feature): Feature[] {
+  public getIntersectFeature(
+    source: VectorSource,
+    feature: Feature
+  ): Feature[] {
     const features: Feature[] = [];
     if (!source || !feature) return features;
 
@@ -712,14 +840,13 @@ export class MapOLService {
     if (type === DrawType.Polygon) {
       const polygon = drawingGeometry as Polygon;
       coordinatesArray = polygon.getCoordinates();
-    }
-    else if (type === DrawType.Circle) {
+    } else if (type === DrawType.Circle) {
       const circle = drawingGeometry as Circle;
       const polygon = fromCircle(circle);
       coordinatesArray = polygon.getCoordinates();
     }
 
-    source.forEachFeatureIntersectingExtent(extent, intersectingFeature => {
+    source.forEachFeatureIntersectingExtent(extent, (intersectingFeature) => {
       const geometry = intersectingFeature.getGeometry();
       const type = geometry.getType();
 
@@ -736,24 +863,32 @@ export class MapOLService {
         if (intersection && intersectingFeature.getId() !== feature.getId()) {
           features.push(intersectingFeature);
         }
-      }
-      else if (type === DrawType.Point) {
-        if (drawingGeometry.intersectsExtent(geometry.getExtent()) && intersectingFeature.getId() !== feature.getId()) {
+      } else if (type === DrawType.Point) {
+        if (
+          drawingGeometry.intersectsExtent(geometry.getExtent()) &&
+          intersectingFeature.getId() !== feature.getId()
+        ) {
           features.push(intersectingFeature);
         }
-      }
-      else if (type === DrawType.LineString) {
+      } else if (type === DrawType.LineString) {
         let isContain = false;
         const lineString = geometry as LineString;
         if (drawingGeometry?.getType() === DrawType.LineString) {
-          isContain = this.isLineStringContainsLineString(drawingGeometry as LineString, lineString);
+          isContain = this.isLineStringContainsLineString(
+            drawingGeometry as LineString,
+            lineString
+          );
         } else if (drawingGeometry?.getType() === DrawType.Polygon) {
           const polygon = drawingGeometry as Polygon;
-          isContain = this.isLineStringIntersectPolygon(lineString, polygon) || this.isLineStringWithinPolygon(lineString, polygon);
+          isContain =
+            this.isLineStringIntersectPolygon(lineString, polygon) ||
+            this.isLineStringWithinPolygon(lineString, polygon);
         } else {
           const circle = drawingGeometry as Circle;
           const polygon = fromCircle(circle);
-          isContain = this.isLineStringIntersectPolygon(lineString, polygon) || this.isLineStringWithinPolygon(lineString, polygon);
+          isContain =
+            this.isLineStringIntersectPolygon(lineString, polygon) ||
+            this.isLineStringWithinPolygon(lineString, polygon);
         }
 
         if (isContain && intersectingFeature.getId() !== feature.getId()) {
@@ -765,70 +900,118 @@ export class MapOLService {
     return features;
   }
 
-public unionPolygon(polygons: Polygon[] | MultiPolygon[]): Polygon | MultiPolygon {
+  public unionPolygon(
+    polygons: Polygon[] | MultiPolygon[]
+  ): Polygon | MultiPolygon {
     if (!polygons?.length) return;
     if (polygons?.length === 1) return polygons[0];
-    let union: any = polygons[0].getType() === DrawType.Polygon ? turf.polygon((polygons[0] as Polygon).getCoordinates()) : turf.multiPolygon((polygons[0] as MultiPolygon).getCoordinates());
+    let union: any =
+      polygons[0].getType() === DrawType.Polygon
+        ? turf.polygon((polygons[0] as Polygon).getCoordinates())
+        : turf.multiPolygon((polygons[0] as MultiPolygon).getCoordinates());
     for (const polygon of polygons) {
       if (polygon.getType() === DrawType.Polygon) {
-        const currentPolygon = turf.polygon((polygon as Polygon).getCoordinates());
+        const currentPolygon = turf.polygon(
+          (polygon as Polygon).getCoordinates()
+        );
         union = turf.union(union, currentPolygon);
       } else {
-        const currentMultiPolygon = turf.multiPolygon((polygon as MultiPolygon).getCoordinates());
+        const currentMultiPolygon = turf.multiPolygon(
+          (polygon as MultiPolygon).getCoordinates()
+        );
         union = turf.union(union, currentMultiPolygon);
       }
     }
     const coordinates = union?.geometry?.coordinates;
     const type = union?.geometry?.type;
     if (!coordinates || !type) return;
-    return type === DrawType.Polygon ? new Polygon(coordinates as Coordinate[][]) : new MultiPolygon(coordinates as Coordinate[][][]);
+    return type === DrawType.Polygon
+      ? new Polygon(coordinates as Coordinate[][])
+      : new MultiPolygon(coordinates as Coordinate[][][]);
   }
 
-  public isPolygonWithinPolygon(childPolygon: Polygon | MultiPolygon, parentPolygon: Polygon | MultiPolygon): boolean {
+  public isPolygonWithinPolygon(
+    childPolygon: Polygon | MultiPolygon,
+    parentPolygon: Polygon | MultiPolygon
+  ): boolean {
     let isInside = false;
     if (!childPolygon || !parentPolygon) return isInside;
 
-    if (childPolygon.getType() === DrawType.Polygon && parentPolygon.getType() === DrawType.Polygon) {
-      const turfChildPolygon = turf.polygon((childPolygon as Polygon).getCoordinates());
-      const turfParentPolygon = turf.polygon((parentPolygon as Polygon).getCoordinates());
+    if (
+      childPolygon.getType() === DrawType.Polygon &&
+      parentPolygon.getType() === DrawType.Polygon
+    ) {
+      const turfChildPolygon = turf.polygon(
+        (childPolygon as Polygon).getCoordinates()
+      );
+      const turfParentPolygon = turf.polygon(
+        (parentPolygon as Polygon).getCoordinates()
+      );
       isInside = turf.booleanWithin(turfChildPolygon, turfParentPolygon);
     } else {
-      const turfChildMultiPolygon = turf.multiPolygon((childPolygon as MultiPolygon).getCoordinates());
-      const turfParentMultiPolygon = turf.multiPolygon((parentPolygon as MultiPolygon).getCoordinates());
-      isInside = turf.booleanWithin(turfChildMultiPolygon, turfParentMultiPolygon);
+      const turfChildMultiPolygon = turf.multiPolygon(
+        (childPolygon as MultiPolygon).getCoordinates()
+      );
+      const turfParentMultiPolygon = turf.multiPolygon(
+        (parentPolygon as MultiPolygon).getCoordinates()
+      );
+      isInside = turf.booleanWithin(
+        turfChildMultiPolygon,
+        turfParentMultiPolygon
+      );
     }
 
     return isInside;
   }
 
-  public isLineStringWithinPolygon(lineString: LineString, polygon: Polygon | MultiPolygon): boolean {
+  public isLineStringWithinPolygon(
+    lineString: LineString,
+    polygon: Polygon | MultiPolygon
+  ): boolean {
     let isInside = false;
     if (!lineString || !polygon) return isInside;
 
-    if (lineString.getType() === DrawType.LineString && polygon.getType() === DrawType.Polygon) {
-      const turfLineString = turf.lineString((lineString as LineString).getCoordinates());
+    if (
+      lineString.getType() === DrawType.LineString &&
+      polygon.getType() === DrawType.Polygon
+    ) {
+      const turfLineString = turf.lineString(
+        (lineString as LineString).getCoordinates()
+      );
       const turfPolygon = turf.polygon((polygon as Polygon).getCoordinates());
       isInside = turf.booleanWithin(turfLineString, turfPolygon);
     } else {
-      const turfLineString = turf.lineString((lineString as LineString).getCoordinates());
-      const turfMultiPolygon = turf.multiPolygon((polygon as MultiPolygon).getCoordinates());
+      const turfLineString = turf.lineString(
+        (lineString as LineString).getCoordinates()
+      );
+      const turfMultiPolygon = turf.multiPolygon(
+        (polygon as MultiPolygon).getCoordinates()
+      );
       isInside = turf.booleanWithin(turfLineString, turfMultiPolygon);
     }
 
     return isInside;
   }
 
-  public isPolygonIntersectPolygon(childPolygon: Polygon, parentPolygon: Polygon): boolean {
+  public isPolygonIntersectPolygon(
+    childPolygon: Polygon,
+    parentPolygon: Polygon
+  ): boolean {
     if (!childPolygon || !parentPolygon) return false;
 
     const turfChildPolygon = turf.lineString(childPolygon.getCoordinates()[0]);
-    const turfParentPolygon = turf.lineString(parentPolygon.getCoordinates()[0]);
+    const turfParentPolygon = turf.lineString(
+      parentPolygon.getCoordinates()[0]
+    );
 
     const points = turf.lineIntersect(turfChildPolygon, turfParentPolygon);
     return points?.features?.length > 0;
   }
 
-  public isLineStringIntersectPolygon(lineString: LineString, polygon: Polygon): boolean {
+  public isLineStringIntersectPolygon(
+    lineString: LineString,
+    polygon: Polygon
+  ): boolean {
     if (!lineString || !polygon) return false;
 
     const turfLineString = turf.lineString(lineString.getCoordinates());
@@ -838,7 +1021,10 @@ public unionPolygon(polygons: Polygon[] | MultiPolygon[]): Polygon | MultiPolygo
     return points?.features?.length > 0;
   }
 
-  public isLineStringContainsLineString(lineString1: LineString, lineString2: LineString): boolean {
+  public isLineStringContainsLineString(
+    lineString1: LineString,
+    lineString2: LineString
+  ): boolean {
     if (!lineString1 || !lineString2) return false;
 
     const turfLineString1 = turf.lineString(lineString1.getCoordinates());
@@ -854,7 +1040,11 @@ public unionPolygon(polygons: Polygon[] | MultiPolygon[]): Polygon | MultiPolygo
 
   //#region Interaction
 
-  public initDrawInteraction(source: VectorSource, type: DrawType, style?: Style): Draw {
+  public initDrawInteraction(
+    source: VectorSource,
+    type: DrawType,
+    style?: Style
+  ): Draw {
     let geometryFunction: GeometryFunction;
     let freehand: boolean;
 
@@ -963,18 +1153,19 @@ public unionPolygon(polygons: Polygon[] | MultiPolygon[]): Polygon | MultiPolygo
       output = Math.round(length * 100) / 100 + ' ' + 'm';
     }
     return output;
-  };
+  }
 
   public formatArea(polygon) {
     const area = getArea(polygon);
     let output;
     if (area > 10000) {
-      output = Math.round((area / 1000000) * 100) / 100 + ' ' + 'km<sup>2</sup>';
+      output =
+        Math.round((area / 1000000) * 100) / 100 + ' ' + 'km<sup>2</sup>';
     } else {
       output = Math.round(area * 100) / 100 + ' ' + 'm<sup>2</sup>';
     }
     return output;
-  };
+  }
 
   //#endregion
 
@@ -1005,7 +1196,7 @@ public unionPolygon(polygons: Polygon[] | MultiPolygon[]): Polygon | MultiPolygo
 
   getLayerByAuth(wrapper: ImageWrapper, src: string) {
     const url = new URL(src);
-    const layers = url.searchParams.get("LAYERS");
+    const layers = url.searchParams.get('LAYERS');
     if (layers === '') {
       wrapper.getImage()['src'] = this.BLANK_IMAGE_BASE64;
       return;
@@ -1016,13 +1207,13 @@ public unionPolygon(polygons: Polygon[] | MultiPolygon[]): Polygon | MultiPolygo
 
   tileLoadFunction(imageTile: ImageTile, src: string) {
     const url = new URL(src);
-    const layers = url.searchParams.get("LAYERS");
+    const layers = url.searchParams.get('LAYERS');
     if (layers === '') {
       imageTile.getImage()['src'] = this.BLANK_IMAGE_BASE64;
       return;
-    } else {      
+    } else {
       const browserType = this.basicService.detectBrowser();
-      if (!browserType.startsWith('Chrome') && !browserType.startsWith('Edg')) {        
+      if (!browserType.startsWith('Chrome') && !browserType.startsWith('Edg')) {
         imageTile.getImage()['src'] = src + '&seq=' + new Date().getTime();
       } else {
         imageTile.getImage()['src'] = src;
@@ -1035,29 +1226,35 @@ public unionPolygon(polygons: Polygon[] | MultiPolygon[]): Polygon | MultiPolygo
     layerCode: string,
     layerSubCode?: string
   ) {
-    let url = this.ITD_API_URL
-      .concat(LayerConstant.LAYER_DETAIL_DATA)
-      .replace("{layer_code}", layerCode)
-      .replace("{data_id}", dataId);
+    let url = this.ITD_API_URL.concat(LayerConstant.LAYER_DETAIL_DATA)
+      .replace('{layer_code}', layerCode)
+      .replace('{data_id}', dataId);
 
-    if (layerSubCode) url = url.replace("{layer_subCode}", layerSubCode);
-    else url = url.replace("/{layer_subCode}", "");
+    if (layerSubCode) url = url.replace('{layer_subCode}', layerSubCode);
+    else url = url.replace('/{layer_subCode}', '');
 
     return this.http.get(url);
   }
 
-  public getZoningFeatureOfLayerById(featureId: string, layerCode: string, layerSubCode: string) {
+  public getZoningFeatureOfLayerById(
+    featureId: string,
+    layerCode: string,
+    layerSubCode: string
+  ) {
     let url = this.ITP_API_URL.concat(LayerConstant.LAYER_DETAIL_DATA)
-      .replace("{layer_code}", layerCode)
-      .replace("{data_id}", featureId);
+      .replace('{layer_code}', layerCode)
+      .replace('{data_id}', featureId);
 
-    if (layerSubCode) url = url.replace("{layer_subCode}", layerSubCode);
-    else url = url.replace("/{layer_subCode}", "");
+    if (layerSubCode) url = url.replace('{layer_subCode}', layerSubCode);
+    else url = url.replace('/{layer_subCode}', '');
 
     return this.http.get(url);
   }
 
-  public getFeatureOfLayerByListId(listDataId: string[], layerData: LayerEditorModel) {
+  public getFeatureOfLayerByListId(
+    listDataId: string[],
+    layerData: LayerEditorModel
+  ) {
     const data = {
       ids: listDataId,
       objClass: {
@@ -1069,15 +1266,20 @@ public unionPolygon(polygons: Polygon[] | MultiPolygon[]): Polygon | MultiPolygo
     return this.http.post(url, data);
   }
 
-  public getZoningFeatureOfLayerByListId(listDataId: string[], layerData: LayerEditorModel) {
+  public getZoningFeatureOfLayerByListId(
+    listDataId: string[],
+    layerData: LayerEditorModel
+  ) {
     const data = {
       ids: listDataId,
       objClass: {
         code: layerData.code,
         name: layerData.name,
       },
-    }
-    const url = this.ITP_API_URL.concat(LayerConstant.LAYER_SEARCH_SPATIAL_ZONING);
+    };
+    const url = this.ITP_API_URL.concat(
+      LayerConstant.LAYER_SEARCH_SPATIAL_ZONING
+    );
     return this.http.post(url, data);
   }
 
@@ -1087,13 +1289,12 @@ public unionPolygon(polygons: Polygon[] | MultiPolygon[]): Polygon | MultiPolygo
     dataId: string,
     updateData
   ) {
-    let url = this.ITD_API_URL
-      .concat(LayerConstant.LAYER_UPDATE_DATA)
-      .replace("{layer_code}", layerCode)
-      .replace("{data_id}", dataId);
+    let url = this.ITD_API_URL.concat(LayerConstant.LAYER_UPDATE_DATA)
+      .replace('{layer_code}', layerCode)
+      .replace('{data_id}', dataId);
 
-    if (layerSubCode) url = url.replace("{layer_subCode}", layerSubCode);
-    else url = url.replace("/{layer_subCode}", "");
+    if (layerSubCode) url = url.replace('{layer_subCode}', layerSubCode);
+    else url = url.replace('/{layer_subCode}', '');
 
     return this.http.put(url, updateData);
   }
@@ -1104,13 +1305,12 @@ public unionPolygon(polygons: Polygon[] | MultiPolygon[]): Polygon | MultiPolygo
     dataId: string,
     updateData
   ) {
-    let url = this.ITP_API_URL
-      .concat(LayerConstant.LAYER_UPDATE_DATA)
-      .replace("{layer_code}", layerCode)
-      .replace("{data_id}", dataId);
+    let url = this.ITP_API_URL.concat(LayerConstant.LAYER_UPDATE_DATA)
+      .replace('{layer_code}', layerCode)
+      .replace('{data_id}', dataId);
 
-    if (layerSubCode) url = url.replace("{layer_subCode}", layerSubCode);
-    else url = url.replace("/{layer_subCode}", "");
+    if (layerSubCode) url = url.replace('{layer_subCode}', layerSubCode);
+    else url = url.replace('/{layer_subCode}', '');
 
     return this.http.put(url, updateData);
   }
@@ -1120,14 +1320,12 @@ public unionPolygon(polygons: Polygon[] | MultiPolygon[]): Polygon | MultiPolygo
     layerSubCode: string,
     featureId: string
   ) {
-    let url = this.ITD_API_URL
-      .concat(LayerConstant.LAYER_DELETE_DATA)
-      .replace("{layer_code}", layerCode)
-      .replace("{data_id}", featureId);
+    let url = this.ITD_API_URL.concat(LayerConstant.LAYER_DELETE_DATA)
+      .replace('{layer_code}', layerCode)
+      .replace('{data_id}', featureId);
 
-    if (layerSubCode)
-      url = url.replace("{layer_subCode}", layerSubCode);
-    else url = url.replace("/{layer_subCode}", "");
+    if (layerSubCode) url = url.replace('{layer_subCode}', layerSubCode);
+    else url = url.replace('/{layer_subCode}', '');
 
     return this.http.delete(url);
   }
@@ -1137,14 +1335,12 @@ public unionPolygon(polygons: Polygon[] | MultiPolygon[]): Polygon | MultiPolygo
     layerSubCode: string,
     featureId: string
   ) {
-    let url = this.ITP_API_URL
-      .concat(LayerConstant.LAYER_DELETE_DATA)
-      .replace("{layer_code}", layerCode)
-      .replace("{data_id}", featureId);
+    let url = this.ITP_API_URL.concat(LayerConstant.LAYER_DELETE_DATA)
+      .replace('{layer_code}', layerCode)
+      .replace('{data_id}', featureId);
 
-    if (layerSubCode)
-      url = url.replace("{layer_subCode}", layerSubCode);
-    else url = url.replace("/{layer_subCode}", "");
+    if (layerSubCode) url = url.replace('{layer_subCode}', layerSubCode);
+    else url = url.replace('/{layer_subCode}', '');
 
     return this.http.delete(url);
   }
@@ -1160,7 +1356,7 @@ public unionPolygon(polygons: Polygon[] | MultiPolygon[]): Polygon | MultiPolygo
     const url = this.ITD_API_URL.concat(
       LayerConstant.LAYER_SEARCH_SPATIAL_EXPORT_DATA
     );
-    return this.http.post(url, data, { responseType: "blob" });
+    return this.http.post(url, data, { responseType: 'blob' });
   }
 
   public exportAttributeSearchDataToExcel(
@@ -1168,16 +1364,14 @@ public unionPolygon(polygons: Polygon[] | MultiPolygon[]): Polygon | MultiPolygo
     layerSubCode: string,
     searchKey: string
   ) {
-    let url = this.ITD_API_URL
-      .concat(LayerConstant.LAYER_EXPORT_DATA)
-      .replace("{layer_code}", layerCode)
-      .replace("{searchKey}", searchKey);
+    let url = this.ITD_API_URL.concat(LayerConstant.LAYER_EXPORT_DATA)
+      .replace('{layer_code}', layerCode)
+      .replace('{searchKey}', searchKey);
 
-    if (layerSubCode)
-      url = url.replace("{layer_subCode}", layerSubCode);
-    else url = url.replace("/{layer_subCode}", "");
+    if (layerSubCode) url = url.replace('{layer_subCode}', layerSubCode);
+    else url = url.replace('/{layer_subCode}', '');
 
-    return this.http.get(url, { responseType: "blob" });
+    return this.http.get(url, { responseType: 'blob' });
   }
 
   public exportDrawSearchZoningDataToExcel(
@@ -1199,22 +1393,20 @@ public unionPolygon(polygons: Polygon[] | MultiPolygon[]): Polygon | MultiPolygo
     layerSubCode: string,
     searchKey: string
   ) {
-    let url = this.ITP_API_URL
-      .concat(LayerConstant.LAYER_EXPORT_DATA)
-      .replace("{layer_code}", layerCode)
-      .replace("{searchKey}", searchKey);
+    let url = this.ITP_API_URL.concat(LayerConstant.LAYER_EXPORT_DATA)
+      .replace('{layer_code}', layerCode)
+      .replace('{searchKey}', searchKey);
 
-    if (layerSubCode)
-      url = url.replace("{layer_subCode}", layerSubCode);
-    else url = url.replace("/{layer_subCode}", "");
+    if (layerSubCode) url = url.replace('{layer_subCode}', layerSubCode);
+    else url = url.replace('/{layer_subCode}', '');
 
-    return this.http.get(url, { responseType: "blob" });
+    return this.http.get(url, { responseType: 'blob' });
   }
 
   public getEnterpriseDpiByCode(code: string) {
-    const url = this.ITD_API_URL
-      .concat(LayerConstant.ENTERPRISE_DPI_GET_DETAIL_BY_CODE)
-      .replace("{code}", code);
+    const url = this.ITD_API_URL.concat(
+      LayerConstant.ENTERPRISE_DPI_GET_DETAIL_BY_CODE
+    ).replace('{code}', code);
 
     return this.http.get(url);
   }
@@ -1224,56 +1416,74 @@ public unionPolygon(polygons: Polygon[] | MultiPolygon[]): Polygon | MultiPolygo
     layerSubCode: string,
     file: any
   ) {
-    let url = this.ITD_API_URL
-      .concat(LayerConstant.LAYER_IMPORT_DATA)
-      .replace("{layer_code}", layerCode);
+    let url = this.ITD_API_URL.concat(LayerConstant.LAYER_IMPORT_DATA).replace(
+      '{layer_code}',
+      layerCode
+    );
 
-    if (layerSubCode)
-      url = url.replace("{layer_subCode}", layerSubCode);
-    else url = url.replace("/{layer_subCode}", "");
+    if (layerSubCode) url = url.replace('{layer_subCode}', layerSubCode);
+    else url = url.replace('/{layer_subCode}', '');
 
     const formData = new FormData();
-    formData.append("File", file);
+    formData.append('File', file);
 
     return this.http.post(url, formData);
   }
 
   public addFeatureToLayer(layerCode: string, layerSubCode: string, data) {
-    let url = this.ITD_API_URL
-      .concat(LayerConstant.LAYER_CREATE_DATA)
-      .replace("{layer_code}", layerCode);
+    let url = this.ITD_API_URL.concat(LayerConstant.LAYER_CREATE_DATA).replace(
+      '{layer_code}',
+      layerCode
+    );
 
-    if (layerSubCode) url = url.replace("{layer_subCode}", layerSubCode);
-    else url = url.replace("/{layer_subCode}", "");
+    if (layerSubCode) url = url.replace('{layer_subCode}', layerSubCode);
+    else url = url.replace('/{layer_subCode}', '');
     return this.http.post(url, data);
   }
 
-  public addZoningFeatureToLayer(layerCode: string, layerSubCode: string, data) {
-    let url = this.ITP_API_URL.concat(LayerConstant.LAYER_CREATE_DATA).replace("{layer_code}", layerCode);
+  public addZoningFeatureToLayer(
+    layerCode: string,
+    layerSubCode: string,
+    data
+  ) {
+    let url = this.ITP_API_URL.concat(LayerConstant.LAYER_CREATE_DATA).replace(
+      '{layer_code}',
+      layerCode
+    );
 
-    if (layerSubCode) url = url.replace("{layer_subCode}", layerSubCode);
-    else url = url.replace("/{layer_subCode}", "");
+    if (layerSubCode) url = url.replace('{layer_subCode}', layerSubCode);
+    else url = url.replace('/{layer_subCode}', '');
 
     return this.http.post(url, data);
   }
 
-  public getResultPlanning(planningCode: number, layersCode: LayerEditorModel[]) {
+  public getResultPlanning(
+    planningCode: number,
+    layersCode: LayerEditorModel[]
+  ) {
     const data = {
       planningCode: planningCode,
-      objClasses: layersCode
-    }
+      objClasses: layersCode,
+    };
 
-    const url = this.ITP_API_URL.concat(LayerConstant.LAYER_SEARCH_SPATIAL_ZONING_GET_RESULT);
+    const url = this.ITP_API_URL.concat(
+      LayerConstant.LAYER_SEARCH_SPATIAL_ZONING_GET_RESULT
+    );
     return this.http.post(url, data);
   }
 
-  public getResultCurrentData(planningCode: number, layersCode: LayerEditorModel[]) {
+  public getResultCurrentData(
+    planningCode: number,
+    layersCode: LayerEditorModel[]
+  ) {
     const data = {
       planningCode: planningCode,
-      objClasses: layersCode
-    }
+      objClasses: layersCode,
+    };
 
-    const url = this.ITP_API_URL.concat(LayerConstant.LAYER_SEARCH_SPATIAL_ZONING_GET_CURRENT_DATA);
+    const url = this.ITP_API_URL.concat(
+      LayerConstant.LAYER_SEARCH_SPATIAL_ZONING_GET_CURRENT_DATA
+    );
     return this.http.post(url, data);
   }
 
@@ -1282,13 +1492,12 @@ public unionPolygon(polygons: Polygon[] | MultiPolygon[]): Polygon | MultiPolygo
     layerCode: string,
     layerSubCode: string
   ) {
-    let url = this.ITD_API_URL
-      .concat(LayerConstant.LAYER_GET_LIST_DATA_BY_CODE)
-      .replace("{layer_code}", layerCode)
-      .replace("{code}", code);
+    let url = this.ITD_API_URL.concat(LayerConstant.LAYER_GET_LIST_DATA_BY_CODE)
+      .replace('{layer_code}', layerCode)
+      .replace('{code}', code);
 
-    if (layerSubCode) url = url.replace("{layer_subCode}", layerSubCode);
-    else url = url.replace("/{layer_subCode}", "");
+    if (layerSubCode) url = url.replace('{layer_subCode}', layerSubCode);
+    else url = url.replace('/{layer_subCode}', '');
 
     return this.http.get(url);
   }
@@ -1298,11 +1507,12 @@ public unionPolygon(polygons: Polygon[] | MultiPolygon[]): Polygon | MultiPolygo
     code: string,
     searchKey: string
   ) {
-    const url = this.ITD_API_URL
-      .concat(LayerConstant.LINK_TABLE_GET_LIST_BY_CODE)
-      .replace("{table_code}", tableCode)
-      .replace("{code}", code)
-      .replace("{searchKey}", searchKey);
+    const url = this.ITD_API_URL.concat(
+      LayerConstant.LINK_TABLE_GET_LIST_BY_CODE
+    )
+      .replace('{table_code}', tableCode)
+      .replace('{code}', code)
+      .replace('{searchKey}', searchKey);
 
     return this.http.get(url);
   }
@@ -1313,16 +1523,16 @@ public unionPolygon(polygons: Polygon[] | MultiPolygon[]): Polygon | MultiPolygo
     childCode: string,
     searchKey: string
   ) {
-    const url = this.ITD_API_URL
-      .concat(LayerConstant.LINK_TABLE_CHILDS_GET_LIST_BY_CODE)
-      .replace("{table_code}", tableCode)
-      .replace("{code}", code)
-      .replace("{childCode}", childCode)
-      .replace("{searchKey}", searchKey);
+    const url = this.ITD_API_URL.concat(
+      LayerConstant.LINK_TABLE_CHILDS_GET_LIST_BY_CODE
+    )
+      .replace('{table_code}', tableCode)
+      .replace('{code}', code)
+      .replace('{childCode}', childCode)
+      .replace('{searchKey}', searchKey);
 
     return this.http.get(url);
   }
 
   //#endregion
-
 }
