@@ -35,6 +35,8 @@ export class AutoFormProcess {
         let valueField;
         let filterFields;
         let displayFields;
+        let maxDateTimeField;
+        let minDateTimeField;
 
         if (Basic.checkValidJSONString(field.extra)) {
           const json = JSON.parse(field.extra);
@@ -44,6 +46,8 @@ export class AutoFormProcess {
           valueField = json?.valueField;
           filterFields = json?.filterFields;
           displayFields = json?.displayFields?.split(',');
+          maxDateTimeField = json?.maxDateTimeField;
+          minDateTimeField = json?.minDateTimeField;
 
           if (parentCmbUI) {
             getParentCmbUI = parentCmbUI;
@@ -215,6 +219,8 @@ export class AutoFormProcess {
             parentCmbUI: getParentCmbUI,
             parentMeasureCmbUI: getParentMeasureCmbUI,
             fieldSize: field.fieldSize,
+            maxDateTimeField: maxDateTimeField,
+            minDateTimeField: minDateTimeField,
           } as AutoFormDataModel;
 
         if (field.dataType === "DateTime" ||
@@ -244,6 +250,8 @@ export class AutoFormProcess {
             parentCmbUI: getParentCmbUI,
             parentMeasureCmbUI: getParentMeasureCmbUI,
             fieldSize: field.fieldSize,
+            maxDateTimeField: maxDateTimeField,
+            minDateTimeField: minDateTimeField,
           } as AutoFormDataModel;
       }
     }

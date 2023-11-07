@@ -1,4 +1,11 @@
-import { Component, OnInit, Input, Output, EventEmitter, ViewChild } from '@angular/core';
+import {
+  Component,
+  OnInit,
+  Input,
+  Output,
+  EventEmitter,
+  ViewChild,
+} from '@angular/core';
 import { AutoFormProcess } from '@core/lib/auto-form-process';
 import { AutoFormRegex } from '@core/lib/auto-form-regex';
 import { Basic } from '@core/lib/basic';
@@ -8,7 +15,7 @@ import { environment } from '@env/environment';
 @Component({
   selector: 'auto-form',
   templateUrl: './auto-form.component.html',
-  styleUrls: ['./auto-form.component.scss']
+  styleUrls: ['./auto-form.component.scss'],
 })
 export class AutoFormComponent implements OnInit {
   @Input() data: object;
@@ -16,26 +23,28 @@ export class AutoFormComponent implements OnInit {
   @Input() hasPreventEdit: boolean = false;
   @Output() onFormChange = new EventEmitter<object>();
   @Output() onClickGeoPoint = new EventEmitter<object>();
-  
+
   dataKeyValuePairs: any = [];
   unitField: any = {};
 
-  constructor(private pubSubService: PubSubService) {
-  }
+  constructor(private pubSubService: PubSubService) {}
 
   ngOnInit(): void {
     if (!this.data) this.data = {};
-    if (typeof this.isCreatePage != "boolean") this.isCreatePage = true;
-    this.dataKeyValuePairs = Object.entries(this.data).map(([key, value]) => ({key, value}));
+    if (typeof this.isCreatePage != 'boolean') this.isCreatePage = true;
+    this.dataKeyValuePairs = Object.entries(this.data).map(([key, value]) => ({
+      key,
+      value,
+    }));
   }
 
   orderBySeqNumber = (old, nw) => {
-    if( old.value.seqNumber > nw.value.seqNumber){
-      return 1
+    if (old.value.seqNumber > nw.value.seqNumber) {
+      return 1;
     } else {
-      return -1
+      return -1;
     }
-  }
+  };
 
   isInputDisabled(item) {
     if (this.hasPreventEdit) {
@@ -45,12 +54,26 @@ export class AutoFormComponent implements OnInit {
     }
   }
 
-  checkFirstInputKey(key: string){
+  checkFirstInputKey(key: string) {
     return AutoFormProcess.checkFirstInputKey(key, this.data);
   }
 
-  validate(type: string, value, maxSize: number, minSize: number, maxValue: string, minValue: string) {
-    return AutoFormRegex.AutoValidate(type, value, maxSize, minSize, maxValue, minValue);
+  validate(
+    type: string,
+    value,
+    maxSize: number,
+    minSize: number,
+    maxValue: string,
+    minValue: string
+  ) {
+    return AutoFormRegex.AutoValidate(
+      type,
+      value,
+      maxSize,
+      minSize,
+      maxValue,
+      minValue
+    );
   }
 
   onSelect($event, item) {
@@ -58,25 +81,58 @@ export class AutoFormComponent implements OnInit {
     item.value.value = $event.code;
   }
 
-  onChangeInput(){
+  onValidateDateTime(target, item) {
+    if (!target.value) {
+      item.value.value = target.value;
+      return;
+    }
+
+    const targetValue = new Date(target.value);
+    if (isNaN(targetValue.getTime())) {
+      target.value = item.value.value;
+      return;
+    }
+
+    if (target.min) {
+      const minValue = new Date(target.min);
+      if (targetValue < minValue) {
+        target.value = item.value.value;
+        return;
+      }
+    }
+
+    if (target.max) {
+      const maxValue = new Date(target.max);
+      if (targetValue > maxValue) {
+        target.value = item.value.value;
+        return;
+      }
+    }
+
+    item.value.value = target.value;
     this.onFormChange.emit(this.data);
   }
 
-  onChangeSelectbox(){
+  onChangeInput() {
+    this.onFormChange.emit(this.data);
+  }
+
+  onChangeSelectbox() {
     this.onFormChange.emit(this.data);
     this.pubSubService.onSelectSelectboxPub(this.data);
   }
 
-  onClick(){
+  onClick() {
     this.onClickGeoPoint.emit();
   }
 
-  checkConstraintFieldByAnother(parent: string, condition: string) :boolean{
+  checkConstraintFieldByAnother(parent: string, condition: string): boolean {
     if (!parent) return true;
     else {
-      let checkValueArr = []
-      if (Basic.checkValidJSONString(condition)) checkValueArr = JSON.parse(condition);
-      if (!checkValueArr.length) return true
+      let checkValueArr = [];
+      if (Basic.checkValidJSONString(condition))
+        checkValueArr = JSON.parse(condition);
+      if (!checkValueArr.length) return true;
       else {
         let bool = false;
         for (let val of checkValueArr) {
@@ -91,19 +147,28 @@ export class AutoFormComponent implements OnInit {
   }
 
   getUnitField(key: string): boolean {
-    this.unitField = this.dataKeyValuePairs.find(subItem => subItem?.value?.parentMeasureCmbUI?.parentComponentUI === key);
+    this.unitField = this.dataKeyValuePairs.find(
+      (subItem) => subItem?.value?.parentMeasureCmbUI?.parentComponentUI === key
+    );
     return this.unitField;
   }
 
   onSelectUnitField(event, unitField): void {
     if (!unitField?.key) return;
     this.data[unitField.key].value = event?.code;
-  }  
+  }
 
   getApiUrlComponent(item) {
     if (item?.key?.toLowerCase() === 'district') {
-      return item.value.apiUrl.replace('{provinceCode}', environment.PROVINCE_CODE);
+      return item.value.apiUrl.replace(
+        '{provinceCode}',
+        environment.PROVINCE_CODE
+      );
     }
     return item.value.apiUrl;
+  }
+
+  getMaxMinDateTime(maxMinDateTimeField) {
+    return this.data?.[maxMinDateTimeField]?.value ?? null;
   }
 }
