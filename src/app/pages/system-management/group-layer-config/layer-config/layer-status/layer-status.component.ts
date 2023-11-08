@@ -15,7 +15,7 @@ export class LayerStatusComponent implements OnInit {
   @Input() totalLayerChild : number;
   //pagination
   page: number = 1;
-  pageSize: number = 8;
+  pageSize: number = 10;
   constructor() { }
 
   ngOnInit(): void {

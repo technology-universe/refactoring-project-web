@@ -16,7 +16,7 @@ import { ModelImportExcelComponent } from '../model-import-excel/model-import-ex
 export class MainCertificateExampleComponent implements OnInit {
   objectData = [];
   page: number = 1;
-  pageSize: number = 8;
+  pageSize: number = 10;
 
   dataTable = [];
   allDataTable = [];

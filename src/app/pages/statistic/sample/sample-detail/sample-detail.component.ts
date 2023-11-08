@@ -24,7 +24,7 @@ export class SampleDetailComponent implements OnInit {
   boolen = false;
   objectData = ["name","decription"];
   page: number = 1;
-  pageSize: number = 7;
+  pageSize: number = 10;
   collectionSize: number;
   size = 'lg';
   src: any;

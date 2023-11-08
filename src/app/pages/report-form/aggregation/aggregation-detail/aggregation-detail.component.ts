@@ -25,7 +25,7 @@ export class AggregationDetailComponent implements OnInit {
   boolen = false;
   objectData = ["businessName", "valueField"];
   page: number = 1;
-  pageSize: number = 7;
+  pageSize: number = 10;
   collectionSize: number;
   size = 'lg';
   src: any;

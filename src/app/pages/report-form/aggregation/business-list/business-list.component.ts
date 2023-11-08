@@ -28,7 +28,7 @@ export class BusinessListComponent implements OnInit {
   boolen = false;
   objectData = ["name", "businessCode", "businessName", "businessAddress", "legalRep", "address", "email"];
   page: number = 1;
-  pageSize: number = 7;
+  pageSize: number = 10;
   collectionSize: number;
   size = 'lg';
   src: any;

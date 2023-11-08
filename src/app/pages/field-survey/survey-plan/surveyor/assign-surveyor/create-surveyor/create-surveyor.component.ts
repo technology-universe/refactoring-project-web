@@ -40,7 +40,7 @@ export class CreateSurveyorComponent implements OnInit {
   modalReference: NgbModalRef;
 
   page = 1;
-  pageSize = 5;
+  pageSize = 10;
   searchKey = '';
 
   showingUsers: UsersModel[] = [];
