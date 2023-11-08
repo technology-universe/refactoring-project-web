@@ -79,6 +79,7 @@ export class SampleDetailComponent implements OnInit {
   }
 
   search(event) {
+    this.page = 1;
     let a = decodeURI(event.search_string);
     let sear = a.trim().toLowerCase();
     if (a == '') {
