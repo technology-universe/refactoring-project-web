@@ -8,10 +8,10 @@
                     id="exportTableCount"
                 >
                     <thead class="table-light header-table-fix">
-                        <tr class="bg-primary">
+                        <tr class="text-center bg-primary">
                             <th
                                 *ngFor="let obj of objectData"
-                                class="text-center p-2"
+                                class="p-2"
                                 scope="col"
                             >
                                 {{ obj }}
@@ -19,10 +19,10 @@
                         </tr>
                     </thead>
                     <tbody>
-                        <tr>
+                        <tr class="text-center cursor-pointer">
                             <ng-container *ngFor="let item of fullData">
                                 <td
-                                    class="text-center p-2 cursor-pointer"
+                                    class="p-2"
                                     height="30"
                                     (click)="handleViewDetailStatistic(item)"
                                 >
