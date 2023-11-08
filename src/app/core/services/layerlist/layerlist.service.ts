@@ -11,6 +11,7 @@ import { FSTConstant } from '@app/core/constant/api-fst/Constant';
 })
 export class LayerListService {
   //auth
+  dynamicApiUrl = environment.DYNAMIC_API_URL;
   systemApiUrl = environment.SYSTEM_API_URL;
   mainApiUrl = environment.MAIN_API_URL;
   catApiUrl = environment.CAT_API_URL;
@@ -52,7 +53,7 @@ export class LayerListService {
     return this.http.get(url);
   }
   getListByFuncCodeV2(funcCode: string, sort: string, sortBy: string, searchKey: string, tableStatus:string) {
-    const url = this.systemApiUrl.concat(LayerConstant.LAYER_LIST_GET_LIST_V2)
+    const url = this.dynamicApiUrl.concat(LayerConstant.LAYER_LIST_GET_LIST_V2)
       .replace("{searchKey}", searchKey)
       .replace("{sort}", sort)
       .replace("{sortBy}", sortBy)
@@ -106,13 +107,15 @@ export class LayerListService {
   getLayerFieldsWithSearchV2(layerCode: string, layerSubCode: string, searchKey: string) {
     if (!layerSubCode) layerSubCode = ""
 
-    const url = this.systemApiUrl.concat(LayerConstant.LAYER_GET_FIELDS_WITH_SEARCH_V2).replace("{layer_code}", layerCode)
+    const url = this.dynamicApiUrl.concat(LayerConstant.LAYER_GET_FIELDS_WITH_SEARCH_V2).replace("{layer_code}", layerCode)
       .replace("{layer_subCode}", layerSubCode)
       .replace("{searchKey}", searchKey);
     return this.http.get(url);
   }
-  deleteLayerFieldV2(id: string) {
-    const url = this.systemApiUrl.concat(LayerConstant.LAYER_DELETE_FIELDS_V2).replace("{field_id}", id);
+  deleteLayerFieldV2(id: string, objClassCode: string) {
+    const url = this.dynamicApiUrl.concat(LayerConstant.LAYER_DELETE_FIELDS_V2)
+    .replace("{field_id}", id)
+    .replace('{objClassCode}', objClassCode);
     return this.http.delete(url);
   }
   updateSharingLayerField(id: string, allowShare: boolean) {
@@ -134,13 +137,16 @@ export class LayerListService {
     return this.http.put(url, data);
   }
   
-  updateLayerFieldNameV2(id: string, data: UpdateObjFieldModel) {
-    const url = this.systemApiUrl.concat(LayerConstant.LAYER_UPDATE_FIELDS_V2).replace("{field_id}", id);
+  updateLayerFieldNameV2(id: string, data: UpdateObjFieldModel, objClassCode: string) {
+    const url = this.dynamicApiUrl.concat(LayerConstant.LAYER_UPDATE_FIELDS_V2)
+    .replace("{field_id}", id)
+    .replace('{objClassCode}', objClassCode);
     return this.http.put(url, data);
   }
 
-  createLayerFieldNameV2(data: CreateObjFieldModel) {
-    const url = this.systemApiUrl.concat(LayerConstant.LAYER_CREATE_FIELDS_V2);
+  createLayerFieldNameV2(data: CreateObjFieldModel, objClassCode: string) {
+    const url = this.dynamicApiUrl.concat(LayerConstant.LAYER_CREATE_FIELDS_V2)
+    .replace('{objClassCode}', objClassCode);
     return this.http.post(url, data);
   }
   
@@ -319,7 +325,7 @@ export class LayerListService {
 
   // #table
   public createTableObj(data:any){
-    const url = this.systemApiUrl.concat(LayerConstant.LAYER_CREATE_FIELDS_V2).concat('/generate');
+    const url = this.dynamicApiUrl.concat(LayerConstant.LAYER_CREATE_TABLE_V2).concat('/generate');
     return this.http.post(url, data);
   }
   // #endregion

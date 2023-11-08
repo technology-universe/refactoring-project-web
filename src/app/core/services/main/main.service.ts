@@ -341,7 +341,7 @@ export class MainService {
   }
 
   public getListPagingObjClassV2(objClassGroupId = '', sortBy = 'seq', sortOrder = 'asc', pageIndex = '1', pageSize = '10', searchKey = '') {
-    const url = this.systemApiUrl.concat(LayerConstant.OBJ_CLASS_V2_GET_LIST_PAGING)
+    const url = this.dynamicApiUrl.concat(LayerConstant.OBJ_CLASS_V2_GET_LIST_PAGING)
     .replace('{sortBy}', sortBy)
     .replace('{sortOrder}', sortOrder)
     .replace('{pageIndex}', pageIndex)
@@ -352,7 +352,7 @@ export class MainService {
   }
 
   public getListPagingObjClassV2ByParentObjClassCode(parentObjClassCode = '', sortBy = 'seq', sortOrder = 'asc', pageIndex = '1', pageSize = '10', searchKey = '') {
-    const url = this.systemApiUrl.concat(LayerConstant.OBJ_CLASS_V2_GET_LIST_PAGING_BY_PARENT_CODE)
+    const url = this.dynamicApiUrl.concat(LayerConstant.OBJ_CLASS_V2_GET_LIST_PAGING_BY_PARENT_CODE)
     .replace('{sortBy}', sortBy)
     .replace('{sortOrder}', sortOrder)
     .replace('{pageIndex}', pageIndex)
@@ -363,7 +363,7 @@ export class MainService {
   }
 
   public getListPagingObjClassV2ByOtherGroup(sortBy = 'seq', sortOrder = 'asc', pageIndex = '1', pageSize = '10', searchKey = '') {
-    const url = this.systemApiUrl.concat(LayerConstant.OBJ_CLASS_V2_GET_LIST_OTHER_PAGING)
+    const url = this.dynamicApiUrl.concat(LayerConstant.OBJ_CLASS_V2_GET_LIST_OTHER_PAGING)
     .replace('{sortBy}', sortBy)
     .replace('{sortOrder}', sortOrder)
     .replace('{pageIndex}', pageIndex)
@@ -373,7 +373,7 @@ export class MainService {
   }
 
   public getListObjClassV2ByParentCode(parentObjClassCode = '',sortBy = 'name', sortOrder = 'asc', searchKey='') {
-    const url = this.systemApiUrl.concat(LayerConstant.OBJ_CLASS_V2_GET_LIST_BY_PARENT_CODE)
+    const url = this.dynamicApiUrl.concat(LayerConstant.OBJ_CLASS_V2_GET_LIST_BY_PARENT_CODE)
     .replace('{sortBy}', sortBy)
     .replace('{sortOrder}', sortOrder)
     .replace('{parentObjClassCode}', parentObjClassCode)
@@ -382,7 +382,7 @@ export class MainService {
   }
 
   public getListObjClassV2(objClassGroupId = '', funcModuleCodes = '', sortBy = 'name', sortOrder = 'asc', searchKey = '', tableStatus = '') {
-    const url = this.systemApiUrl.concat(LayerConstant.OBJ_CLASS_V2_GET_LIST)
+    const url = this.dynamicApiUrl.concat(LayerConstant.OBJ_CLASS_V2_GET_LIST)
     .replace('{sortBy}', sortBy)
     .replace('{sortOrder}', sortOrder)
     .replace('{objClassGroupId}', objClassGroupId)
@@ -393,7 +393,7 @@ export class MainService {
   }
 
   public getListObjClassV2ByOtherGroup(funcModuleCodes = '', sortBy = 'name', sortOrder = 'asc', searchKey = '', tableStatus = '') {
-    const url = this.systemApiUrl.concat(LayerConstant.OBJ_CLASS_V2_GET_LIST_BY_OTHER_GROUP)
+    const url = this.dynamicApiUrl.concat(LayerConstant.OBJ_CLASS_V2_GET_LIST_BY_OTHER_GROUP)
     .replace('{sortBy}', sortBy)
     .replace('{sortOrder}', sortOrder)
     .replace('{funcModuleCodes}', funcModuleCodes)
@@ -403,27 +403,27 @@ export class MainService {
   }
 
   public getObjClassV2ById(id) {
-    const url = this.systemApiUrl.concat(LayerConstant.OBJ_CLASS_V2_CRUD).concat(`/${id}`);
+    const url = this.dynamicApiUrl.concat(LayerConstant.OBJ_CLASS_V2_CRUD).concat(`/${id}`);
     return this.http.get(url);
   }
 
   public createObjClassV2(data: ObjClassV2Model) {
-    const url = this.systemApiUrl.concat(LayerConstant.OBJ_CLASS_V2_CRUD);
+    const url = this.dynamicApiUrl.concat(LayerConstant.OBJ_CLASS_V2_CRUD);
     return this.http.post(url, data);
   }
 
   public updateObjClassV2(data: ObjClassV2Model) {
-    const url = this.systemApiUrl.concat(LayerConstant.OBJ_CLASS_V2_CRUD).concat(`/${data.id}`);
+    const url = this.dynamicApiUrl.concat(LayerConstant.OBJ_CLASS_V2_CRUD).concat(`/${data.id}`);
     return this.http.put(url, data);
   }
 
   public deleteObjClassV2(id) {
-    const url = this.systemApiUrl.concat(LayerConstant.OBJ_CLASS_V2_CRUD).concat(`/${id}`);
+    const url = this.dynamicApiUrl.concat(LayerConstant.OBJ_CLASS_V2_CRUD).concat(`/${id}`);
     return this.http.delete(url);
   }
 
   public getListPagingObjFieldV2(sortBy = 'name', sortOrder = 'asc', searchKey = '', pageIndex = '1', pageSize = '10', objClassCode = '', objClassSubCode = '') {
-    const url = this.systemApiUrl.concat(LayerConstant.OBJ_FIELD_V2_GET_LIST_PAGING)
+    const url = this.dynamicApiUrl.concat(LayerConstant.OBJ_FIELD_V2_GET_LIST_PAGING)
     .replace('{sortBy}', sortBy)
     .replace('{sortOrder}', sortOrder)
     .replace('{searchKey}', searchKey)
@@ -435,7 +435,7 @@ export class MainService {
   }
 
   public getListPagingObjFieldV2ByCode(sortBy = 'name', sortOrder = 'asc', searchKey = '', pageIndex = '1', pageSize = '10', objClassCode = '', objClassSubCode = '', level = '1') {
-    const url = this.systemApiUrl.concat(LayerConstant.OBJ_FIELD_V2_GET_LIST_PAGING_BY_CODE)
+    const url = this.dynamicApiUrl.concat(LayerConstant.OBJ_FIELD_V2_GET_LIST_PAGING_BY_CODE)
     .replace('{sortBy}', sortBy)
     .replace('{sortOrder}', sortOrder)
     .replace('{searchKey}', searchKey)
@@ -448,7 +448,7 @@ export class MainService {
   }
 
   public getListObjFieldV2(sortBy = 'seqNum', sortOrder = 'asc', objClassCode = '', objClassSubCode = '') {
-    const url = this.systemApiUrl.concat(LayerConstant.OBJ_FIELD_V2_GET_LIST)
+    const url = this.dynamicApiUrl.concat(LayerConstant.OBJ_FIELD_V2_GET_LIST)
     .replace('{sortBy}', sortBy)
     .replace('{sortOrder}', sortOrder)
     .replace('{objClassCode}', objClassCode)
@@ -457,17 +457,17 @@ export class MainService {
   }
 
   public createObjFieldV2(data: ObjFieldV2Model) {
-    const url = this.systemApiUrl.concat(LayerConstant.OBJ_FIELD_V2_CRUD);
+    const url = this.dynamicApiUrl.concat(LayerConstant.OBJ_FIELD_V2_CRUD);
     return this.http.post(url, data);
   }
 
   public updateObjFieldV2(data: ObjFieldV2Model) {
-    const url = this.systemApiUrl.concat(LayerConstant.OBJ_FIELD_V2_CRUD).concat(`/${data.id}`);
+    const url = this.dynamicApiUrl.concat(LayerConstant.OBJ_FIELD_V2_CRUD).concat(`/${data.id}`);
     return this.http.put(url, data);
   }
 
   public deleteObjFieldV2(id) {
-    const url = this.systemApiUrl.concat(LayerConstant.OBJ_FIELD_V2_CRUD).concat(`/${id}`);
+    const url = this.dynamicApiUrl.concat(LayerConstant.OBJ_FIELD_V2_CRUD).concat(`/${id}`);
     return this.http.delete(url);
   }
 

@@ -15,6 +15,7 @@ import { Constant } from '@core/constant/api-system/Constant';
 })
 export class PermissionService {
   systemApiUrl = environment.SYSTEM_API_URL;
+  dynamicApiUrl = environment.DYNAMIC_API_URL;
 
   GP_sampleData: GroupPermissionModel = {
     code: "",
@@ -144,7 +145,7 @@ export class PermissionService {
   }
 
   OC_getListV2(searchKey: string, funcModuleCode: string){
-    const url = this.systemApiUrl.concat(Constant.OBJECT_CLASS_V2_GET_LIST)
+    const url = this.dynamicApiUrl.concat(Constant.OBJECT_CLASS_V2_GET_LIST)
                                         .replace("{searchKey}", searchKey)
                                         .replace("{funcModuleCode}", funcModuleCode);    
     return this.http.get(url);

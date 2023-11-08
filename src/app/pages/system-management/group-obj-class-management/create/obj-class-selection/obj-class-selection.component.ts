@@ -1,10 +1,4 @@
-import {
-  Component,
-  OnInit,
-  Output,
-  EventEmitter,
-  Input,
-} from '@angular/core';
+import { Component, OnInit, Output, EventEmitter, Input } from '@angular/core';
 import { ObjClassV2Model } from '@app/shared/models/main.model';
 
 @Component({
@@ -17,8 +11,17 @@ export class ObjClassSelectionComponent implements OnInit {
 
   @Input()
   set listObjClass(value: ObjClassV2Model[]) {
-    this._listObjClassSource = value?.filter(element => !element.objClassGroupId || element.objClassGroupId === 'other') ?? [];
-    this._listObjClassTarget = value?.filter(element => element.objClassGroupId === this.groupObjClassId) ?? [];    
+    this._listObjClassSource =
+      value?.filter(
+        (element) =>
+          !element.objClassGroupId || element.objClassGroupId === 'other'
+      ) ?? [];
+    this._listObjClassTarget =
+      value?.filter(
+        (element) =>
+          element.objClassGroupId &&
+          element.objClassGroupId === this.groupObjClassId
+      ) ?? [];
   }
   get listObjClass(): ObjClassV2Model[] {
     return this._listObjClassSource ?? [];
@@ -76,5 +79,4 @@ export class ObjClassSelectionComponent implements OnInit {
       target: this.listObjClassTarget,
     });
   }
-
 }

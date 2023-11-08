@@ -434,7 +434,7 @@ export class CreateComponent implements OnInit {
   }
 
   submit(data: CreateObjFieldModel) {
-    this.layerListService.createLayerFieldNameV2(data).subscribe(rs => {
+    this.layerListService.createLayerFieldNameV2(data, data.ObjClassCode).subscribe(rs => {
       let result = rs as ApiReturnModel;
       if (result.code == 0) {
         this.toast.success(this.translate.instant("data_sharing-create_fields_succes"));

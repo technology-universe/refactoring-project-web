@@ -118,7 +118,7 @@ export class UpdateComponent implements OnInit {
   }
 
   submit(id: string, data: UpdateObjFieldModel){
-    this.layerListService.updateLayerFieldNameV2(id, data).subscribe(rs => {
+    this.layerListService.updateLayerFieldNameV2(id, data, this.data?.objClassCode).subscribe(rs => {
       let result = rs as ApiReturnModel;
       if (result.code == 0) {
         this.toast.success(this.translate.instant("data_sharing-update_fields_success"));

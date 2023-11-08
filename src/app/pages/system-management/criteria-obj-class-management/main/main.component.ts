@@ -35,6 +35,12 @@ export class MainComponent implements OnInit {
 
   //#endregion
 
+  //#region Constants
+
+  private readonly _VALID_TYPES = ['list<objtype>', 'objtype'];
+
+  //#endregion
+
   //#region Variable
 
   selectedObjClass: ObjClassV2Model;
@@ -189,7 +195,9 @@ export class MainComponent implements OnInit {
       return;
     }
 
-    if (this.selectedObjField.dataType !== 'ObjType') {
+    if (
+      !this._VALID_TYPES.includes(this.selectedObjField.dataType?.toLowerCase())
+    ) {
       const message = this._translateService.instant(
         'obj-field-management_title-create_invalid_data_type'
       );
@@ -204,7 +212,9 @@ export class MainComponent implements OnInit {
   }
 
   handleUpdateObjType($event) {
-    if (this.selectedObjField?.dataType !== 'ObjType') {
+    if (
+      !this._VALID_TYPES.includes(this.selectedObjField.dataType?.toLowerCase())
+    ) {
       const message = this._translateService.instant(
         'obj-field-management_title-update_invalid_data_type'
       );
@@ -219,7 +229,9 @@ export class MainComponent implements OnInit {
   }
 
   handleDeleteObjType($event) {
-    if (this.selectedObjField?.dataType !== 'ObjType') {
+    if (
+      !this._VALID_TYPES.includes(this.selectedObjField.dataType?.toLowerCase())
+    ) {
       const message = this._translateService.instant(
         'obj-field-management_title-delete_invalid_data_type'
       );
@@ -358,9 +370,7 @@ export class MainComponent implements OnInit {
         const result = rs as ApiReturnModel;
         if (result.code == 0) {
           this._toastrService.success(
-            this._translateService.instant(
-              'obj-type-management_create_success'
-            )
+            this._translateService.instant('obj-type-management_create_success')
           );
           this._getListObjTypeByUrl(this.selectedObjField);
         } else {
@@ -383,9 +393,7 @@ export class MainComponent implements OnInit {
         const result = rs as ApiReturnModel;
         if (result.code == 0) {
           this._toastrService.success(
-            this._translateService.instant(
-              'obj-type-management_update_success'
-            )
+            this._translateService.instant('obj-type-management_update_success')
           );
           this._getListObjTypeByUrl(this.selectedObjField);
         } else {
@@ -408,9 +416,7 @@ export class MainComponent implements OnInit {
         const result = rs as ApiReturnModel;
         if (result.code == 0) {
           this._toastrService.success(
-            this._translateService.instant(
-              'obj-type-management_delete_success'
-            )
+            this._translateService.instant('obj-type-management_delete_success')
           );
           this._getListObjTypeByUrl(this.selectedObjField);
         } else {

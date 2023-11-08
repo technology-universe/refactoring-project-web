@@ -170,16 +170,19 @@ export class ObjFieldConfigComponent implements OnInit {
   }
 
  submit($event){
+  const data = $event.model as LayerFieldsModel;
+  if (!data) return;
+
     this.confirmModal.close();
     if($event.type == 'create'){ // tạo mới bảng dữ liệu
       if(this.selectedLayerStatusCode == '3'){  // đang chờ cập nhật xóa thuộc tính
-        this.handleStatus3Modal.open($event.model)
+        this.handleStatus3Modal.open(data)
       }
       else{
-        this.createTableObj($event.model.code);
+        this.createTableObj(data.code);
       }
     }else if($event.type == 'delete'){  // xóa thuộc tính
-      this.deleteObjFile($event.model.id); 
+      this.deleteObjFile(data.id, data.objClassCode); 
     }
   }
   submit3($event){
@@ -206,9 +209,9 @@ export class ObjFieldConfigComponent implements OnInit {
     })
   }
   
-  deleteObjFile(id: string){
+  deleteObjFile(id: string, objClassCode: string){
     this.isShowLoading = true;
-    this.layerListService.deleteLayerFieldV2(id).subscribe(rs => {
+    this.layerListService.deleteLayerFieldV2(id, objClassCode).subscribe(rs => {
     let result = rs as ApiReturnModel;
     if (result.code == 0) {
       this.toast.success(this.translate.instant('obj-class-management-field_obj_field_delete_success_title'));
