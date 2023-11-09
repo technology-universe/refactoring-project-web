@@ -1578,7 +1578,7 @@ export class MainComponent implements AfterViewInit {
         if (!shape) return;
 
         const type = shape['type'];
-        const coordinates = type === DrawType.Point ? [...shape['coordinates'], ...shape['coordinates']] : type === DrawType.Point ? new Polygon(shape['coordinates']).getExtent() : new LineString(shape['coordinates']).getExtent();
+        const coordinates = type === DrawType.Point ? [...shape['coordinates'], ...shape['coordinates']] : type === DrawType.Polygon ? new Polygon(shape['coordinates']).getExtent() : new LineString(shape['coordinates']).getExtent();
         this.mapService.reloadTileByExtent(this._view, this._dataLayer.getSource(), coordinates, type);
       } else {
         if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
