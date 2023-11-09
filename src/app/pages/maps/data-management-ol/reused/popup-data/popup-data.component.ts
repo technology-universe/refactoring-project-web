@@ -17,7 +17,7 @@ import {
   PopupDataModel,
   ChildTableModel,
 } from '@shared/models/layerlist.model';
-import { ApiReturnModel } from '@shared/models/global.model';
+import { ApiReturnModel, ShapeModel } from '@shared/models/global.model';
 import { ConfirmModalComponent } from '@reused/confirm-modal/confirm-modal.component';
 import { PopupConfig } from '@reused/shared/config/popup.config';
 import { Basic } from '@app/core/lib/basic';
@@ -33,6 +33,7 @@ import { MainService } from '@app/core/services/main/main.service';
 import { ObjTypeModel } from '@app/shared/models/main.model';
 import { BasicService } from '@app/core/services/basic/basic.service';
 import { ObjectFieldShowType } from '@app/shared/enums/object-field-show-type.enum';
+import { DrawType } from '@app/core/map-ol/enums/drawType';
 
 @Component({
   selector: 'popup-data',
@@ -70,6 +71,8 @@ export class PopupDataComponent implements OnInit {
   //#endregion
 
   //#region Constant
+
+  readonly GEO_TYPES = ['GeoPoint', 'GeoPolygon', 'GeoLineString'];
 
   //#endregion
 
@@ -490,6 +493,32 @@ export class PopupDataComponent implements OnInit {
 
   formatTextArea(text: string) {
     return AutoFormProcess.formatTextArea(text);
+  }
+
+  formatGeoPoint(shapeModel: ShapeModel) {
+    const nullMessage = 'Không tồn tại dữ liệu';
+    const drawType = shapeModel?.type;
+    const coordinates = shapeModel?.coordinates;
+    if (!drawType || !coordinates) return nullMessage;
+
+    if (drawType === DrawType.Point) {
+      const result = coordinates.join(',') ?? nullMessage;
+      return result;
+    }
+
+    if (drawType === DrawType.Polygon) {
+      const polygonCoordinates = coordinates.map(coordinate => coordinate.join('<br/>'));
+      const result = polygonCoordinates ?? nullMessage;
+      return result;
+    }
+
+    if (drawType === DrawType.LineString) {
+      const lineStringCoordinates = coordinates.map(coordinate => coordinate.join(','))?.join('<br/>');
+      const result = lineStringCoordinates ?? nullMessage;
+      return result;
+    }
+
+    return nullMessage;
   }
 
   formatDate(date: string) {

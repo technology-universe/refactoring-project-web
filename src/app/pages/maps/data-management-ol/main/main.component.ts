@@ -1645,6 +1645,7 @@ export class MainComponent implements AfterViewInit {
 
   private _openPopupCreateFeature(layer: LayerListModel) {
     this._popupSummaryComponent.close();
+    this._popupEditorComponent.setCreateCoordinatesFeature(this._coordinateData?.shape?.coordinates, layer.shapeType);
     this._getLayerFields(layer.code, layer.subCode, fields => {
       this._popupEditorComponent?.open(layer, fields, PopupSize.MD);
     });

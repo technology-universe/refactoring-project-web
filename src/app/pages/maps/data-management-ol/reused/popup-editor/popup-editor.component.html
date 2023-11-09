@@ -427,7 +427,7 @@
                 </div>
               </div>
             </div>
-            <div *ngIf="!isCreatePopup && data && data.shape.type === 'Point'">
+            <div *ngIf="(!isCreatePopup && data?.shape?.type === 'Point') || (isCreatePopup && editedLongitude && editedLatitude && shapeType === 'Point')">
               <!-- Check thêm type approve only Point -->
               <div class="row popup-row align-items-center">
                 <div class="col-5 p-1">
@@ -441,6 +441,7 @@
                     type="text"
                     [(ngModel)]="editedLongitude"
                     class="form-control mb-2"
+                    [readOnly]="isCreatePopup"
                   />
                   <div *ngIf="!editedLongitude" class="error-status ml-0">
                     {{ 'validate-longitude_require' | translate }}
@@ -468,6 +469,7 @@
                     type="text"
                     [(ngModel)]="editedLatitude"
                     class="form-control mb-2"
+                    [readOnly]="isCreatePopup"
                   />
                   <div *ngIf="!editedLatitude" class="error-status ml-0">
                     {{ 'validate-latitude_require' | translate }}
@@ -482,7 +484,7 @@
                   </div>
                 </div>
               </div>
-              <p class="popup-content-noti text-primary p-1">
+              <p *ngIf="!isCreatePopup" class="popup-content-noti text-primary p-1">
                 {{ 'popup-editor-coordinates_recommend' | translate }}
               </p>
             </div>

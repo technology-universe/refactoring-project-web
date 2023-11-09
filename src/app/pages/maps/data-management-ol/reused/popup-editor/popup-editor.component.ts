@@ -79,7 +79,7 @@ export class PopupEditorComponent implements OnInit {
   private _basicInforFields: string[] = PopupConfig.basicInforFields;
   // private _notShowingEditorFields: string[] =
   //   PopupConfig.notShowingEditorFields;
-  private _notShowingEditorFields: string[] = [];
+  private _notShowingEditorFields: string[] = ['shape'];
   private _isShowConfirmInputModal: boolean = false;
 
   enterpriseDpiData: EnterpriseDpiModel = new EnterpriseDpiModel();
@@ -111,6 +111,7 @@ export class PopupEditorComponent implements OnInit {
   defaultTypes = ['string', 'double', 'int', 'ObjType', 'ArrayObjType'];
   editedLongitude: string = '';
   editedLatitude: string = '';
+  shapeType: string;
 
   appliedFields: string[] = [];
   listFieldType: ObjTypeModel[] = [];
@@ -367,8 +368,28 @@ export class PopupEditorComponent implements OnInit {
   }
 
   setCoordinatesFeature(coordinates) {
+    this.shapeType = undefined;
+    this.editedLatitude = undefined;
+    this.editedLongitude = undefined;
+    
     if (!coordinates) return;
 
+    const longitude = coordinates[0];
+    const latitude = coordinates[1];
+    if (!latitude || !longitude) return;
+
+    this.editedLatitude = latitude;
+    this.editedLongitude = longitude;
+  }
+
+  setCreateCoordinatesFeature(coordinates, shapeType) {
+    this.shapeType = undefined;
+    this.editedLatitude = undefined;
+    this.editedLongitude = undefined;
+
+    if (!coordinates || shapeType !== DrawType.Point) return;
+
+    this.shapeType = shapeType;
     const longitude = coordinates[0];
     const latitude = coordinates[1];
     if (!latitude || !longitude) return;
