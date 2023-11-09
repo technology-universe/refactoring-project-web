@@ -14,6 +14,7 @@ import { AuthService } from '@app/core/services/auth/auth.service';
 import { PerfectScrollbarConfigInterface } from 'ngx-perfect-scrollbar';
 import { UserDataModel } from '@app/shared/models/auth.model';
 import { DetailUserComponent } from './detail-user/detail-user.component';
+import { EntManagementService } from '../../shared/services/ent-management.service';
 @Component({
   selector: 'user-permission',
   templateUrl: './user-permission.component.html',
@@ -50,7 +51,7 @@ export class UserPermissionComponent implements OnInit {
   @ViewChild(DetailUserComponent) detailUserModal;
 
   constructor(public authService: AuthService, private permService: PermissionService, public userService: UserService, private routerService: Router, public activatedRoute: ActivatedRoute, 
-    public toast: ToastrService, public translate: TranslateService, public basicService: BasicService) { }
+    public toast: ToastrService, public translate: TranslateService, public basicService: BasicService, private _entManagementService: EntManagementService) { }
 
   ngOnInit(): void {
 
@@ -74,7 +75,11 @@ export class UserPermissionComponent implements OnInit {
       if (result.code == 0) {
         this.userInPermGroup = result.data  as UserPermissionModel[];
         this.userInPermGroup = this.userInPermGroup.filter(item => item.user);
-        this.getAllUser(searchKey);
+        if (this.selectedGroupPermission.code === 'ENTERPRISE') {
+          this.getAllUserEnterprise(searchKey);
+        } else {
+          this.getAllUser(searchKey);
+        }
       } else {
         if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
       }
@@ -91,6 +96,26 @@ export class UserPermissionComponent implements OnInit {
         for (let user of result.data) {
           if (user.role.code != "ADMIN") this.allUsers.push(user);
         }
+        if(this.allUsers.length == this.userInPermGroup.length){
+          this.isCheckAll = true;
+        }
+        const ids = this.userInPermGroup.map(item => item.user.id);
+        this.allUsers = Basic.sortArrayObjectByArray(this.allUsers, ids, 'id', 'desc');
+        this.ascInfo = false;
+        this.ascCheck = false;
+      } else {
+        if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
+      }
+    }, error => {
+      this.toast.error(error.message);
+    })
+  }
+
+  getAllUserEnterprise(searchKey: string){
+    this._entManagementService.getListEnterpriseUsers(searchKey).subscribe(rs => {
+      let result = rs as ApiReturnModel;
+      if (result.code == 0) {
+        this.allUsers = result.data;
         if(this.allUsers.length == this.userInPermGroup.length){
           this.isCheckAll = true;
         }
