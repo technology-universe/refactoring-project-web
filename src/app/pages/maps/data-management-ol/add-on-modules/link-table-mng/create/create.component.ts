@@ -39,8 +39,8 @@ export class CreateComponent implements OnInit {
   //  "censorshipstatus","status",
   // notShowingFieldCreate: string[] = ["id", "createdat", "code","businesscode", "updatedat", "statusupdat", "shape", "district", "ward", "objectid", "typecode", "censorshipstatus"];
   // notShowingFieldUpdate: string[] = ["id", "createdat", "code","businesscode", "updatedat", "statusupdat", "shape", "district", "ward", "objectid", "typecode"];
-  notShowingFieldCreate: string[] = [];
-  notShowingFieldUpdate: string[] = [];
+  notShowingFieldCreate: string[] = ['shape'];
+  notShowingFieldUpdate: string[] = ['shape'];
   notShowingField: string[] = [];
   showingData: any;
   parentLayer: LayerListModel = new LayerListModel;
