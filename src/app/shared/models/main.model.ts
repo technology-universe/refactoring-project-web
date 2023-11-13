@@ -184,6 +184,7 @@ export class ObjClassV2Model {
         code:string;
     }       
     statusCode: string;
+    iconUrl?: string;
 }
 
 export class ObjFieldV2Model {

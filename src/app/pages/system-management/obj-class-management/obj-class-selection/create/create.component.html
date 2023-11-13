@@ -266,6 +266,23 @@
                     </div>
                 </div>
             </div> -->
+            <div class="row mb-1 pt-0 pb-0">
+              <label for="status" class="col-form-p col-lg-4 col-md-5 mt-2 pt-2">{{'layer_config_icon'|
+                translate}}:</label>
+              <div class="col-lg-8 col-md-7">
+                <div class="custom-file">
+                  <input type="file" #file class="form-control mb-2 custom-file-input" id="fileInput" (change)="onFileSelected($event)"  accept="image/*">
+                  <label class="custom-file-label" for="fileInput">{{"file-upload-choose-file" | translate}}</label>
+                </div>
+                <div class="image-container mx-auto mt-3">
+                  <div class="overlay"></div>
+                  <img *ngIf="imgUrl" src="{{imgUrl}}" alt="" class="rounded-circle img" width="150" height="150">
+                  <div class="middle">
+                    <button (click)="file.click()" class="btn btn-icon text-white" title="{{'layer_config_select-icon' | translate}}"><em class="mdi mdi-pencil mdi-24px"></em></button>
+                  </div>
+                </div>
+              </div>
+            </div>
     </form>
   </div>
   <div class="modal-footer bg-white">

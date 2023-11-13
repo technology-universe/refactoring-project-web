@@ -19,6 +19,12 @@ import {
   ObjClassV2Model,
 } from '@app/shared/models/main.model';
 import { FuncModuleModel } from '@app/pages/system-management/shared/models/permission.model';
+import { UserService } from '@app/pages/user/shared/services/user.service';
+import { FileSizeType } from '@app/shared/enums/file-size-type.enum';
+import { ApiReturnModel } from '@app/shared/models/global.model';
+import { TranslateService } from '@ngx-translate/core';
+import { ToastrService } from 'ngx-toastr';
+import { AuthService } from '@app/core/services/auth/auth.service';
 
 @Component({
   selector: 'create-obj-class',
@@ -120,11 +126,26 @@ export class CreateObjClassComponent implements OnInit {
     return this.actionFormGroup.get('allowStatistic');
   }
 
+  // icon
+  fileUpload: any;
+  token: string;
+  imgUrl: string | ArrayBuffer;
+  iconUrl: string;
+  isUploading: boolean = false;
+  type_icon: string =
+    'image/xbm image/tiff image/jfif image/ico image/gif image/svg image/svgz image/webp image/jpeg image/jpg image/png';
+
   //#endregion
 
   //#region Constructor
 
-  constructor(private modalService: NgbModal) {
+  constructor(
+    private modalService: NgbModal,
+    public userService: UserService,
+    public toast: ToastrService,
+    public translate: TranslateService,
+    public authService: AuthService
+  ) {
     if (!this.size) this.size = 'md'; //size: sm, md, lg
     if (!this.actionType) this.actionType = 'update';
   }
@@ -137,7 +158,8 @@ export class CreateObjClassComponent implements OnInit {
     this.actionFormGroup = new FormGroup({
       id: new FormControl(),
       code: new FormControl({ value: '', disabled: true }, [
-        Validators.required, Validator.Anphanumeric
+        Validators.required,
+        Validator.Anphanumeric,
       ]),
       codeOnDb: new FormControl({ value: '', disabled: true }, [
         Validators.required,
@@ -173,10 +195,69 @@ export class CreateObjClassComponent implements OnInit {
       hasShape: this.hasShape?.value,
       allowShare: this.allowShare?.value,
       allowStatistic: this.allowStatistic?.value,
+      iconUrl: this.iconUrl
     } as ObjClassV2Model;
 
     this.onSubmit.emit(data);
     this.modalReference.close();
+  }
+
+  // icon
+  async onFileSelected($event) {
+    let file = $event.target.files[0] as File;
+    //check if upload file
+    if (file) {
+      this.fileUpload = null;
+      //
+      let type = file.type;
+      let size = file.size;
+      //rename input
+      let fileName = Basic.removeAllSpaces(file.name);
+      let sizeInMB = Basic.formatFileSize(size, FileSizeType.mb);
+      if (this.type_icon.includes(type)) {
+        if (sizeInMB <= 15) {
+          this.imgUrl = null;
+          //convert new file
+          let blob = file.slice(0, size, type);
+          this.fileUpload = new File([blob], fileName, { type: type });
+          //review avatar
+          const reader = new FileReader();
+          reader.onload = (e) => (this.imgUrl = reader.result);
+          reader.readAsDataURL(this.fileUpload);
+          // get the link
+          this.isUploading = true;
+          await this.getLinkIcon();
+        } else
+          this.toast.error(
+            this.translate.instant('layer_config_icon_error-filesize')
+          );
+      } else
+        this.toast.error(
+          this.translate.instant('layer_config_icon_error-filetype')
+        );
+    }
+  }
+
+  //#endregion
+
+  //#region Data
+
+  async getLinkIcon() {
+    this.userService.uploadAvatar(this.fileUpload).subscribe(
+      (rs) => {
+        let result = rs as ApiReturnModel;
+        if (result.code == 0) {
+          this.iconUrl = result.data[0].downloadFileURI;
+          this.isUploading = false;
+        } else {
+          if (!this.authService.checkInvalidResponse(result))
+            this.toast.error(result.message);
+        }
+      },
+      (error) => {
+        this.toast.error(error.message);
+      }
+    );
   }
 
   //#endregion
@@ -224,6 +305,8 @@ export class CreateObjClassComponent implements OnInit {
     } else {
       this.code.enable();
       this.codeOnDb.enable();
+      this.imgUrl = null;
+      this.iconUrl = null;
     }
 
     if (!data) return;
@@ -243,6 +326,15 @@ export class CreateObjClassComponent implements OnInit {
       allowShare: data?.allowShare ?? '',
       allowStatistic: data?.allowStatistic ?? '',
     });
+    
+    //icon
+    if(data.iconUrl){
+      this.imgUrl = data.iconUrl;
+      this.iconUrl = data.iconUrl;
+    }else{
+      this.imgUrl = null;
+      this.iconUrl = null;
+    }
   }
 
   private _getDismissReason(reason: any): string {
