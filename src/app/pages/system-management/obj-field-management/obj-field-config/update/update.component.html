@@ -8,6 +8,38 @@
     <div class="modal-body bg-white">
         <form class="form" [formGroup]='actionFormGroup'>
             <div class="row mb-1 pt-0 pb-0">
+              <label for="code" class="col-form-p col-lg-4 col-md-5 mt-2 pt-2">{{'global_code' |
+                translate}}<required-notify></required-notify>:</label>
+              <div class="col-lg-8 col-md-7">
+                <input [autofocus] type="text" class="form-control form-control-lg" id="code" formControlName="code"
+                  placeholder="{{'global_code' | translate}}">
+                <div *ngIf="code.invalid && (code.dirty || code.touched)" class="error-status">
+                  <div *ngIf="code.errors.required">
+                    {{'validate-code_require' | translate}}
+                  </div>
+                  <div *ngIf="!code.errors.required && code.invalid">
+                    {{'validate-code_invalid_codeplus' | translate}}
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="row mb-1 pt-0 pb-0">
+              <label for="codeOnDb" class="col-form-p col-lg-4 col-md-5 mt-2 pt-2">{{'global_code_on_db' |
+                translate}}<required-notify></required-notify>:</label>
+              <div class="col-lg-8 col-md-7">
+                <input type="text" class="form-control form-control-lg" id="codeOnDb" formControlName="codeOnDb"
+                  placeholder="{{'global_code_on_db' | translate}}">
+                <div *ngIf="codeOnDb.invalid && (codeOnDb.dirty || codeOnDb.touched)" class="error-status">
+                  <div *ngIf="codeOnDb.errors.required">
+                    {{'validate-code_on_db_require' | translate}}
+                  </div>
+                  <div *ngIf="!codeOnDb.errors.required && codeOnDb.invalid">
+                    {{'validate-code_on_db_invalid_codeplus' | translate}}
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="row mb-1 pt-0 pb-0">
                 <label for="name" class="col-form-p col-lg-4 col-md-5 mt-2 pt-2">{{'global_name' | translate}}<required-notify></required-notify>:</label>
                 <div class="col-lg-8 col-md-7">
                     <input [autofocus] type="text" class="form-control form-control-lg" id="name" formControlName="name" placeholder="{{'global_name' | translate}}">

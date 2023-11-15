@@ -35,6 +35,8 @@ export class UpdateComponent implements OnInit {
     if (!this.size) this.size = 'md'; //size: sm, md, lg
     if (!this.actionType) this.actionType = 'update';
     this.actionFormGroup = new FormGroup({
+      code: new FormControl({value: '', disabled: true}, [Validators.required, Validator.CodePlusValidator]),
+      codeOnDb: new FormControl({value: '', disabled: true}, [Validators.required, Validator.CodePlusValidator]),
       name: new FormControl('', [Validators.required, Validator.TextValidator]),
       nameEn: new FormControl('', [Validators.required, Validator.EnglishValidator]),
       seqNum: new FormControl('', [Validators.required, Validators.max(99), Validators.min(1)]),
@@ -46,6 +48,12 @@ export class UpdateComponent implements OnInit {
   ngOnInit(): void {
   }
 
+  get code() {
+    return this.actionFormGroup.get('code');
+  }
+  get codeOnDb() {
+    return this.actionFormGroup.get('codeOnDb');
+  }
   get name() {
     return this.actionFormGroup.get('name');
   }
@@ -109,6 +117,8 @@ export class UpdateComponent implements OnInit {
   loadData(){
     this.actionFormGroup.reset();
     this.actionFormGroup.setValue({
+      code: this.data.code ? this.data.code : "",
+      codeOnDb: this.data.codeOnDb ? this.data.codeOnDb : "",
       name: this.data.name ? this.data.name : "",
       nameEn: this.data.nameEn ? this.data.nameEn : "",
       seqNum: this.data.seqNum ? this.data.seqNum : null,

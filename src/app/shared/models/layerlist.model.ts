@@ -96,6 +96,7 @@ export class LayerFieldsModel {
     allowStatistic?: number;
     value?: any;
     code: string;
+    codeOnDb?: string;
     createdAt: string;
     dataType: string;
     id: string;
@@ -149,6 +150,7 @@ export class UpdateObjFieldModel {
 
 export class CreateObjFieldModel extends UpdateObjFieldModel {
     Code: string;
+    CodeOnDb?: string;
     DataType: string;
     AllowShare: number;
     ObjClassCode: string;

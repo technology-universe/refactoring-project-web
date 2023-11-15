@@ -244,6 +244,7 @@ export class CreateComponent implements OnInit {
     if (!this.size) this.size = 'md'; //size: sm, md, lg
     this.actionFormGroup = new FormGroup({
       code: new FormControl('', [Validators.required, Validator.CodePlusValidator]),
+      codeOnDb: new FormControl('', [Validators.required, Validator.CodePlusValidator]),
       name: new FormControl('', [Validators.required, Validator.TextValidator]),
       nameEn: new FormControl('', [Validators.required, Validator.EnglishValidator]),
       seqNum: new FormControl('', [Validators.required, Validators.max(99), Validators.min(1)]),
@@ -265,6 +266,9 @@ export class CreateComponent implements OnInit {
   }
   get code() {
     return this.actionFormGroup.get('code');
+  }
+  get codeOnDb() {
+    return this.actionFormGroup.get('codeOnDb');
   }
   get name() {
     return this.actionFormGroup.get('name');
@@ -330,6 +334,7 @@ export class CreateComponent implements OnInit {
 
     let createData = {
       Code: Basic.trimAndRemoveDoubleSpace(form.code),
+      CodeOnDb: Basic.trimAndRemoveDoubleSpace(form.codeOnDb),
       name: Basic.trimAndRemoveDoubleSpace(form.name),
       nameEn: Basic.trimAndRemoveDoubleSpace(form.nameEn),
       seqNum: parseFloat(form.seqNum),
