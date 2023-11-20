@@ -307,12 +307,32 @@ export class BasicService {
       if (!extra) return;
 
       const extraObj = JSON.parse(extra);
-      const code = field.code;
-      const value = {
-        code: data?.[extraObj?.code],
-        name: data?.[extraObj?.name],
-      };
-      data[code] = value;
+      const fieldCode = field.code;
+      if (field.componentUI === 'Combobox(SingleChoice)') {
+        const value = {
+          code: data?.[extraObj?.code],
+          name: data?.[extraObj?.name],
+        };
+        data[fieldCode] = value;
+        return;
+      }
+      
+      if (field.componentUI === 'Combobox(MultiChoice)') {
+        const codes = data?.[extraObj?.code];
+        const names = data?.[extraObj?.name];
+        const values = [];
+        for (let index = 0; index < codes.length; index++) {
+          const code = codes[index];
+          const name = names[index];
+          const value = {
+            code: code,
+            name: name,
+          };
+          values.push(value);
+        }
+        data[fieldCode] = values;
+        return;
+      }
     });
   }
 }
