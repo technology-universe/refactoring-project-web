@@ -219,6 +219,10 @@ export class CreateInputComponent implements OnInit, OnChanges {
       "api": "{CatApiURL}/LegalDoc?sortBy=name"
     },
     {
+      "code": "BaseStatus",
+      "api": "{CatApiURL}/BaseStatus?sortBy=name"
+    },
+    {
       "code": "FoodCoInspect",
       "api": ""
     },

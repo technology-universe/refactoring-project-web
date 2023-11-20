@@ -232,6 +232,10 @@ export class CreateComponent implements OnInit {
       "api": "{CatApiURL}/LegalDoc?sortBy=name"
     },
     {
+      "code": "BaseStatus",
+      "api": "{CatApiURL}/BaseStatus?sortBy=name"
+    },
+    {
       "code": "FoodCoInspect",
       "api": ""
     },
