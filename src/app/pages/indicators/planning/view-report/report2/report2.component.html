@@ -34,10 +34,31 @@
                             </div>
                         </div>
 
-                        <p-treeTable [scrollable]="true" [scrollHeight]="'calc(100vh - 400px)'" [value]="treeNodes" [lazy]="true" [loading]="loading" [resizableColumns]="true" [autoLayout]="true" columnResizeMode="expand" styleClass="p-treetable-sm" class="p-treetable">
+                        <p-treeTable [scrollable]="true" [scrollHeight]="'calc(100vh - 21rem)'" [value]="treeNodes" [lazy]="true" [loading]="loading" [resizableColumns]="true" [autoLayout]="true" columnResizeMode="expand" styleClass="p-treetable-sm" class="p-treetable" [style]="{'min-width':'100%'}">
+                            <ng-template pTemplate="colgroup" let-columns>
+                                <colgroup>
+                                    <col style="width:320px">
+                                    <col style="width:150px">
+                                    <col style="width:150px">
+                                    <col style="width:150px">
+                                    <col style="width:150px">
+                                    <col style="width:150px">
+                                    <col style="width:150px">
+                                    <col style="width:150px">
+                                    <col style="width:150px">
+                                    <col style="width:150px">
+                                    <col style="width:150px">
+                                    <col style="width:150px">
+                                    <col style="width:150px">
+                                    <col style="width:150px">
+                                    <col style="width:150px">
+                                    <col style="width:150px">
+                                    <col style="width:150px">
+                                </colgroup>
+                            </ng-template>
                             <ng-template pTemplate="header">
                                 <tr>
-                                    <th rowspan="3" style="width: 280px; text-align: center; border-bottom: 1px solid #e9ecef !important;">{{'indicator-target-name' | translate}}</th>
+                                    <th rowspan="3" style="text-align: center; border-bottom: 1px solid #e9ecef !important;">{{'indicator-target-name' | translate}}</th>
                                     <th colspan="6" class="MainTable_RowHeader">Năm báo cáo ({{valueUnitName}})</th>
                                     <th colspan="4" class="MainTable_RowHeader">Năm trước ({{valueUnitName}})</th>
                                     <th colspan="6" class="MainTable_RowHeader">Tỷ lệ (%)</th>
@@ -74,7 +95,7 @@
                             </ng-template>
                             <ng-template pTemplate="body" let-rowNode let-rowData="rowData">
                                 <tr [ttRow]="rowNode" [ttSelectableRow]="rowNode">
-                                    <td style="width: 280px">
+                                    <td>
                                         <p-treeTableToggler [rowNode]="rowNode"></p-treeTableToggler>
                                         <img *ngIf="rowData.iconId" class="targetIcon" src="{{apiUrl + folder + rowData.iconId}}" alt="{{rowData.name}}">
                                         <img *ngIf="!rowData.iconId" class="targetIcon" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" alt="{{rowData.name}}">

@@ -34,7 +34,7 @@
                             </div>
                         </div>
                         
-                        <p-treeTable [scrollable]="true" [scrollHeight]="'calc(100vh - 270px)'" [value]="treeNodes" [lazy]="true" [loading]="loading" [resizableColumns]="true" [autoLayout]="true" columnResizeMode="expand" styleClass="p-treetable-sm" [columns]="cols" [style]="{width:'100%'}" class="p-treetable">
+                        <p-treeTable [scrollable]="true" [scrollHeight]="'calc(100vh - 15rem)'" [value]="treeNodes" [lazy]="true" [loading]="loading" [resizableColumns]="true" [autoLayout]="true" columnResizeMode="expand" styleClass="p-treetable-sm" [columns]="cols" [style]="{width:'100%'}" class="p-treetable">
                             <ng-template pTemplate="colgroup" let-columns>
                                 <colgroup>
                                   <ng-container *ngFor="let col of columns; let i = index">
