@@ -16,19 +16,21 @@
         <div class="table-responsive mt-2">
             <perfect-scrollbar class="scrollView" style="width: 100%; height: calc(100vh - 25.5rem);" [config]="scrollbarConfig">
                 <table class="table table-borderless table-hover">
-                    <thead class="table-light">
+                    <!-- <thead class="table-light">
                         <tr>
-                            <th style="width: 15%;">#</th>   
+                            <th style="width: 15%;">#</th>
+                            <th></th>
                             <th *ngIf="isShowingTime">{{'global-time' | translate}}</th>                         
                             <th style="width: 85%;">{{'popup-info-modal-title_name' | translate}}</th>
                         </tr>
-                    </thead>
+                    </thead> -->
                     <tbody *ngIf="showingData.length > 0">
-                        <tr *ngFor="let data of showingData | slice: (page-1) * pageSize : page * pageSize">
-                            <td style="height: 40px;">{{data.code}}</td>
-                            <td *ngIf="isShowingTime">{{formatDate(data)}}</td>   
+                        <tr *ngFor="let data of showingData | slice: (page-1) * pageSize : page * pageSize; let i = index">
+                            <td class="text-center" style="height: 40px; width: 40px;">{{(pageSize * (page - 1)) + (i + 1)}}</td>
+                            <td>{{data}}</td>
+                            <!-- <td *ngIf="isShowingTime">{{formatDate(data)}}</td>   
                             <td *ngIf="data.name" class="p-1">{{data.name}}</td>
-                            <td *ngIf="data.incidentType" class="p-1">{{data.incidentType.name}}</td>
+                            <td *ngIf="data.incidentType" class="p-1">{{data.incidentType.name}}</td> -->
                         </tr>
                     </tbody> 
                 </table>
