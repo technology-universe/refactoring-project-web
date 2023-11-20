@@ -327,7 +327,7 @@ export class CreateComponent implements OnInit {
             this.formatObjectData();
             for (let field of this.childFields) {
               if (
-                field.code.toLowerCase() == 'censorshipstatus' &&
+                field.code.toLowerCase() == 'censorshipstatuscode' &&
                 !this.isCreateModal
               ) {
                 this.isCensor = true;
@@ -336,7 +336,7 @@ export class CreateComponent implements OnInit {
                     !this._basicService.isActiveForDynamic()
                       ? Basic.lowercaseFirstLetter(field.code)
                       : field.code
-                  ].code == '2'
+                  ] == '2'
                 ) {
                   this.isCollapsed = false;
                 }
