@@ -134,8 +134,10 @@ export class PlanningTimeComponent implements OnInit {
 			this.router.navigate(['indicators/' + this.module + '/view-report/report1'], { queryParams });
 		} else if (this.planDetail.report.reportType == "2") {
 			this.router.navigate(['indicators/' + this.module + '/view-report/report2'], { queryParams });
-		} else {
+		} else if (this.planDetail.report.reportType == "3") {
 			this.router.navigate(['indicators/' + this.module + '/view-report/report3'], { queryParams });
+		} else {
+			this.router.navigate(['indicators/' + this.module + '/view-report/report4'], { queryParams });
 		}
 	}
 
@@ -150,8 +152,10 @@ export class PlanningTimeComponent implements OnInit {
 			this.router.navigate(['indicators/' + this.module + '/view-report/report1full'], { queryParams });
 		} else if (this.planDetail.report.reportType == "2") {
 			this.router.navigate(['indicators/' + this.module + '/view-report/report2full'], { queryParams });
-		} else {
+		} else if (this.planDetail.report.reportType == "3") {
 			this.router.navigate(['indicators/' + this.module + '/view-report/report3full'], { queryParams });
+		} else {
+			this.router.navigate(['indicators/' + this.module + '/view-report/report4full'], { queryParams });
 		}
 	}
 

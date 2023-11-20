@@ -19,9 +19,11 @@ import { PlanningTimeComponent } from './planning-time/planning-time.component';
 import { Report1Component } from './view-report/report1/report1.component';
 import { Report2Component } from './view-report/report2/report2.component';
 import { Report3Component } from './view-report/report3/report3.component';
+import { Report4Component } from './view-report/report4/report4.component';
 import { Report1FullComponent } from './view-report/report1/report1-full.component';
 import { Report2FullComponent } from './view-report/report2/report2-full.component';
 import { Report3FullComponent } from './view-report/report3/report3-full.component';
+import { Report4FullComponent } from './view-report/report4/report4-full.component';
 
 
 @NgModule({
@@ -35,9 +37,11 @@ import { Report3FullComponent } from './view-report/report3/report3-full.compone
     Report1Component,
     Report2Component,
     Report3Component,
+    Report4Component,
     Report1FullComponent,
     Report2FullComponent,
-    Report3FullComponent
+    Report3FullComponent,
+    Report4FullComponent
     
   ],
   imports: [
