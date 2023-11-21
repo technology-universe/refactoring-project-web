@@ -87,4 +87,8 @@ export class PopupExtendComponent implements OnInit {
     else return false;
   }
 
+  calcOrderNum(index: number) {
+    return this.pageSize * (this.page - 1) + (index + 1);
+  }
+
 }

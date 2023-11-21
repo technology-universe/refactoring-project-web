@@ -486,6 +486,13 @@ export class PopupDataComponent implements OnInit {
     else return true;
   }
 
+  getTitleMultipleCombobox(item) {
+    const values = item.value;
+    const valuesLength = values?.length;
+    const result = valuesLength > 3 ? `Có ${valuesLength} dữ liệu` : valuesLength > 0 ? values.map(value => '- ' + value).join('<br />') : 'Không có dữ liệu';
+    return result;
+  }
+
   processAndRenderColorAndIcon(child: ChildTableModel) {
     let icon = 'mdi mdi-file-table-box';
     let color = 'success';

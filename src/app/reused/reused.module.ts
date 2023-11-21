@@ -34,6 +34,7 @@ import { NgxMaskModule } from 'ngx-mask';
 import { DynamicSelectboxWSearchComponent } from './dynamic-form/selectbox-w-search/selectbox-w-search.component';
 import { TermsOfUseComponent } from './terms-of-use/terms-of-use.component';
 import { PrivacyPolicyComponent } from './privacy-policy/privacy-policy.component';
+import { MultiChoiceListModalComponent } from './multi-choice-list-modal/multi-choice-list-modal.component';
 
 @NgModule({
   declarations: [
@@ -62,7 +63,8 @@ import { PrivacyPolicyComponent } from './privacy-policy/privacy-policy.componen
     TagsInputVComponent,
     DynamicSelectboxWSearchComponent,
     TermsOfUseComponent,
-    PrivacyPolicyComponent
+    PrivacyPolicyComponent,
+    MultiChoiceListModalComponent
   ],
   imports: [
     CommonModule,
@@ -99,6 +101,7 @@ import { PrivacyPolicyComponent } from './privacy-policy/privacy-policy.componen
     DynamicSelectboxWSearchComponent,
     TermsOfUseComponent,
     PrivacyPolicyComponent,
+    MultiChoiceListModalComponent,
     NgxMaskModule
   ]
 })

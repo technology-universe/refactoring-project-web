@@ -105,6 +105,7 @@
     "global_func-improving": "*Tính năng đang phát triển",
     "global_selectbox-title": "--- Lựa chọn dữ liệu ---",
     "global_selectbox-multichoice-title": "--- Chọn một hoặc nhiều dữ liệu ---",
+    "global_selectbox-multichoice-list": "Xem danh sách dữ liệu đã chọn",
     "global_unknown": "Không xác định",
     "global_more_detail": "Tìm hiểu thêm",
     "global_system_error": "Lỗi hệ thống. Vui lòng liên hệ Quản trị viên để khắc phục lỗi!",

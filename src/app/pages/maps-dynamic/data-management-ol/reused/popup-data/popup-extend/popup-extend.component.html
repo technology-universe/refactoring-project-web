@@ -26,7 +26,7 @@
                     </thead> -->
                     <tbody *ngIf="showingData.length > 0">
                         <tr *ngFor="let data of showingData | slice: (page-1) * pageSize : page * pageSize; let i = index">
-                            <td class="text-center" style="height: 40px; width: 40px;">{{(pageSize * (page - 1)) + (i + 1)}}</td>
+                            <td class="text-center" style="height: 40px; width: 40px;">{{ calcOrderNum(i) }}</td>
                             <td>{{data}}</td>
                             <!-- <td *ngIf="isShowingTime">{{formatDate(data)}}</td>   
                             <td *ngIf="data.name" class="p-1">{{data.name}}</td>

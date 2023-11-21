@@ -3,6 +3,7 @@ import { PerfectScrollbarConfigInterface } from 'ngx-perfect-scrollbar';
 import { FieldsService } from '@core/services/fields/fields.service';
 import { ApiReturnModel } from '@shared/models/global.model';
 import { Basic } from '@app/core/lib/basic';
+import { MultiChoiceListModalComponent } from '@app/reused/multi-choice-list-modal/multi-choice-list-modal.component';
 
 @Component({
   selector: 'auto-form-multi-choice',
@@ -10,11 +11,18 @@ import { Basic } from '@app/core/lib/basic';
   styleUrls: ['./selectbox-multi-choice.component.scss']
 })
 export class SelectboxMultiChoiceComponent implements OnInit {
+
+  @ViewChild(MultiChoiceListModalComponent) multiChoiceListModalComponent: MultiChoiceListModalComponent;
+  
   @Input() apiUrl: string;
   @Input() disabled: boolean = false;
   @Input() searchId: string;
   @Input() currentValue: any;
   @Input() title: string;
+  @Input() listField: any[] = [
+    {code: 'code', name: 'Mã'},
+    {code: 'name', name: 'Tên'},
+  ];
   @Output() onSelect = new EventEmitter<any>();
 
   scrollbarConfig: PerfectScrollbarConfigInterface =  {};
@@ -84,5 +92,11 @@ export class SelectboxMultiChoiceComponent implements OnInit {
     let code = "";
     code = data.businessCode ? data.businessCode : data.code;
     return code;
+  }
+
+  handleViewMultiChoiceList($event) {
+    $event.stopPropagation();
+    const selectedData = this.dropdownData.filter(item => this.currentValue.includes(item.code));
+    this.multiChoiceListModalComponent.open(selectedData, this.listField);
   }
 }
