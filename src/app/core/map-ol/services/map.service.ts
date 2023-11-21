@@ -61,6 +61,8 @@ export class MapOLService {
   private readonly MAPPROXY_URL = environment.MAPPROXY_URL;
   private readonly MAPPROXY_WMTS_CAPABILITIES =
     environment.MAPPROXY_WMTS_CAPABILITIES;
+  private readonly GEOSERVER_WMTS_CAPABILITIES =
+    environment.GEOSERVER_WMTS_CAPABILITIES;
   private readonly PROJCS_NAME_DEFAULT = SRID.WGS84.project;
   private readonly PROJCS_NAME = SRID.VN2000.project;
   private readonly CENTER_COORDINATES =
@@ -95,6 +97,7 @@ export class MapOLService {
   private _mapBaseLayers: { type: BasemapType; layer: Tile<TileSource> }[];
   private _districtTileSource: TileSource;
   private _wardTileSource: TileSource;
+  private _validObjectLayers: string[] = [];
 
   //#endregion
 
@@ -103,6 +106,8 @@ export class MapOLService {
   constructor(private http: HttpClient, private basicService: BasicService) {
     proj4.defs(this.PROJCS_NAME, this.WKT);
     register(proj4);
+    const wmts = this.getGeoserverWMTSCapabilities();
+    this._validObjectLayers = wmts?.Contents?.Layer?.map((layer) => layer.Identifier);
   }
 
   //#endregion
@@ -477,6 +482,7 @@ export class MapOLService {
     listLayerCode: string[]
   ) {
     if (!layer) return;
+    const validListLayerCode = this.getValidListLayerCode(listLayerCode);
 
     const source = layer.getSource();
     const tileSource = source as TileWMS;
@@ -492,7 +498,7 @@ export class MapOLService {
     let paramLayersArrayToggle = [];
     if (isVisible) {
       paramLayersArrayToggle = [...paramLayersArray, layerCode];
-      paramLayersArrayToggle = listLayerCode.filter((element) =>
+      paramLayersArrayToggle = validListLayerCode.filter((element) =>
         paramLayersArrayToggle.includes(element)
       );
     } else {
@@ -512,13 +518,14 @@ export class MapOLService {
     listLayerCode: string[]
   ) {
     if (!layer) return;
+    const validListLayerCode = this.getValidListLayerCode(listLayerCode);
 
     const source = layer.getSource();
     const tileSource = source as TileWMS;
     if (!tileSource) return;
 
     tileSource.updateParams({
-      LAYERS: isVisible ? listLayerCode.join(',') : '',
+      LAYERS: isVisible ? validListLayerCode?.join(',') : '',
     });
   }
 
@@ -545,11 +552,11 @@ export class MapOLService {
   }
 
   public initMultipleLayerTileWMSSourceByCode(listCode: string[]): TileWMS {
-    const listLayerName = listCode.map((code) => code);
+    const validListLayerCode = this.getValidListLayerCode(listCode);
     const source = new TileWMS({
       url: this.GEOSERVER_WMS_API_URL,
       params: {
-        LAYERS: listLayerName.join(','),
+        LAYERS: validListLayerCode.join(','),
         TILED: true,
       },
       transition: 0,
@@ -687,9 +694,21 @@ export class MapOLService {
 
   //#region Format
 
-  public getWMTSCapabilities(): any {
+  public getMapproxyWMTSCapabilities(): any {
     const request = new XMLHttpRequest();
     request.open('GET', this.MAPPROXY_WMTS_CAPABILITIES, false);
+    request.send(null);
+    if (request.status !== 200) return;
+
+    const text = request.responseText;
+    const parser = new WMTSCapabilities();
+    const result = parser.read(text);
+    return result;
+  }
+
+  public getGeoserverWMTSCapabilities(): any {
+    const request = new XMLHttpRequest();
+    request.open('GET', this.GEOSERVER_WMTS_CAPABILITIES, false);
     request.send(null);
     if (request.status !== 200) return;
 
@@ -1532,6 +1551,11 @@ export class MapOLService {
       .replace('{searchKey}', searchKey);
 
     return this.http.get(url);
+  }
+
+  private getValidListLayerCode(listLayerCode) {    
+    const validListLayerCode = listLayerCode?.filter(layerCode => this._validObjectLayers?.find(validObjectLayer => validObjectLayer?.endsWith(':' + layerCode)));
+    return validListLayerCode;
   }
 
   //#endregion

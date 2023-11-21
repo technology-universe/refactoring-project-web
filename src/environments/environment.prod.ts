@@ -49,6 +49,7 @@ export const environment = {
   BACKUP_NAME: 'DOIT_BD',
   GEOSERVER_WORK_SPACE_NAME: 'DOIT_DEMO',
   GEOSERVER_URL: hostNameOrigin + '/geoserver/',
+  GEOSERVER_WMTS_CAPABILITIES: hostNameOrigin + '/geoserver/' + '/gwc/service/wmts?service=WMTS&version=1.1.1&request=GetCapabilities',
   MAPPROXY_URL: hostNameOrigin + '/mapproxy/',
   MAPPROXY_WMTS_CAPABILITIES: hostNameOrigin + '/mapproxy/' + '/wmts/1.0.0/WMTSCapabilities.xml',
   SRID: 'EPSG:8439',

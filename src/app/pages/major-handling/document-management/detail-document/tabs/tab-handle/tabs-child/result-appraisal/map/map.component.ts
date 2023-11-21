@@ -125,7 +125,7 @@ export class MapAppraisalComponent implements AfterViewInit {
   }
 
   private _registryBaseLayer() {
-    const WMTSCapabilities = this._mapService.getWMTSCapabilities();
+    const WMTSCapabilities = this._mapService.getMapproxyWMTSCapabilities();
     this._districtTileLayer = this._mapService.initDistrictTileLayerByWMTSCapabilities(WMTSCapabilities);
 
     this._districtVectorImageLayer = this._mapService.initDistrictVectorImageLayer();

@@ -78,7 +78,7 @@ export class MapComponent implements AfterViewInit {
   }
 
   private _registryBaseLayer() {
-    const WMTSCapabilities = this.mapService.getWMTSCapabilities();
+    const WMTSCapabilities = this.mapService.getMapproxyWMTSCapabilities();
     this._districtTileLayer = this.mapService.initDistrictTileLayerByWMTSCapabilities(WMTSCapabilities);
 
     this._districtVectorImageLayer = this.mapService.initDistrictVectorImageLayer();
