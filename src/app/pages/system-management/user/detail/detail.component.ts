@@ -11,6 +11,7 @@ import { Basic } from '@app/core/lib/basic';
 import { AuthService } from '@app/core/services/auth/auth.service';
 import { BasicService } from '@core/services/basic/basic.service';
 import { CacheAll } from '@app/core/lib/cache';
+import { RestrictStatusType } from '@app/shared/enums/restrict-status-type.enum';
 
 @Component({
   selector: 'app-detail',
@@ -98,5 +99,9 @@ export class DetailComponent implements OnInit {
     const userId = CacheAll.getCookie(CacheConst.USER_ID);
     const result = this.userId === userId;
     return result;
+  }
+
+  isLockInformationUser(user: UsersModel): boolean {
+    return user?.restrictStatus?.code === RestrictStatusType.Lock;
   }
 }

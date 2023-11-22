@@ -11,6 +11,8 @@ import { MainService } from '../services/main/main.service';
 import { ApiReturnModel } from '@app/shared/models/global.model';
 import { MenuStateService } from '../services/state/menu-state.service';
 import { SidebarParent } from '@app/shared/models/sidebar.model';
+import { CacheConst } from '../constant/AnyConstant';
+import { CacheAll } from '../lib/cache';
 
 @Injectable({
   providedIn: 'root',
@@ -33,6 +35,12 @@ export class MenuPermissionGuard implements CanActivate, CanLoad {
     route: ActivatedRouteSnapshot,
     state: RouterStateSnapshot
   ): boolean {
+    const isAgree = this.isAgree();
+    if (!isAgree) {
+      this.routerService.navigate([`${SystemRoutingEnum.ERROR}/401`]);
+      return false;
+    }
+
     // this.currentUrl = this.routerService.url;
     // if (
     //   this.currentUrl.includes(`/${SystemRoutingEnum.AUTH}`) ||
@@ -107,4 +115,18 @@ export class MenuPermissionGuard implements CanActivate, CanLoad {
   //   }
   //   return result;
   // }
+
+  isAgree() {    
+    const cookieValue = CacheAll.getCookie(CacheConst.IS_AGREE);
+    if (!cookieValue) {
+      this.routerService.navigate([`${SystemRoutingEnum.ERROR}/401`]);
+      return false;
+    }
+    const isAgree = Boolean(JSON.parse(cookieValue));
+    if (!isAgree) {
+      this.routerService.navigate([`${SystemRoutingEnum.ERROR}/401`]);
+      return false;
+    }
+    return true;
+  }
 }

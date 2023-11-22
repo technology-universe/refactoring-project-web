@@ -14,6 +14,7 @@ import { MainService } from '@core/services/main/main.service';
 import { ObjClassModel, BaseEntModel } from '@app/shared/models/main.model';
 import { EnterpriseDataModel } from '../../shared/models/enterprise.model';
 import { EnterpriseStatusEnum } from '@shared/enums/ent-status.enum';
+import { RestrictStatusType } from '@app/shared/enums/restrict-status-type.enum';
 
 @Component({
   selector: 'app-detail',
@@ -155,5 +156,9 @@ export class DetailComponent implements OnInit {
     }, error => {
       this.toast.error(error.message);
     })
+  }
+
+  isLockInformationUser(user: UsersModel): boolean {
+    return user?.restrictStatus?.code === RestrictStatusType.Lock;
   }
 }

@@ -14,6 +14,7 @@ import { Basic } from '@app/core/lib/basic';
 import { AuthService } from '@app/core/services/auth/auth.service';
 import { Constant } from '@app/core/constant/AnyConstant';
 import { BasicService } from '@core/services/basic/basic.service';
+import { RestrictStatusType } from '@app/shared/enums/restrict-status-type.enum';
 
 @Component({
   selector: 'app-create',
@@ -175,6 +176,9 @@ export class CreateComponent implements OnInit {
           "position":this.userDetail.position ? this.userDetail.position.code : "",
           "department":this.userDetail.department ? this.userDetail.department.code : ""
         });
+        if (this.userDetail?.restrictStatus?.code === RestrictStatusType.Lock) {
+          this.actionFormGroup.disable();
+        }
       } else {
         if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
       }
@@ -317,6 +321,7 @@ export class CreateComponent implements OnInit {
   }
 
   openChangeAvtModal(){
+    if (this.userDetail?.restrictStatus?.code === RestrictStatusType.Lock) return;
     this.changeAvtModal.open();
   }
 

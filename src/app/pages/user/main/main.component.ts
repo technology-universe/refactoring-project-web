@@ -1,5 +1,6 @@
 import { Component, OnInit, ViewChild } from '@angular/core';
 import { UserService } from '../shared/services/user.service';
+import { UserService as UserCoreService } from '@app/core/services/user/user.service';
 import { UserDataModel } from  '@shared/models/auth.model';
 import { ApiReturnModel } from '@shared/models/global.model';
 import { ActivatedRoute, Router } from '@angular/router';
@@ -13,6 +14,7 @@ import { TTL } from '@app/core/constant/AnyConstant';
 import { Basic } from '@app/core/lib/basic';
 import { AuthService } from '@core/services/auth/auth.service';
 import { UpdateUserModel } from '../shared/models/user.model';
+import { ConfirmModalComponent } from '@app/reused/confirm-modal/confirm-modal.component';
 
 @Component({
   selector: 'app-main',
@@ -24,9 +26,17 @@ export class MainComponent implements OnInit {
   userDetail: UserDataModel = this.userService.userSample;
   imgUrl: string;
   @ViewChild(ChangeAvatarModalComponent) changeAvtModal;
+  @ViewChild(ConfirmModalComponent) deleteModal: ConfirmModalComponent;
+
+  // Delete Modal
+  public deleteTitle: string =
+    'Xác nhận xóa tài khoản';
+  public deleteSubTitle: string =
+    'Sau khi thực hiện thành công, tất cả thông tin liên quan sẽ được xóa hoàn toàn khỏi hệ thống!';
+  public deleteModalType: string = 'delete';
 
   constructor(public authService: AuthService, public userService: UserService, public toast: ToastrService, public translate: TranslateService,
-    private routerService: Router, public activatedRoute: ActivatedRoute, public pubSubService:PubSubService) { }
+    private routerService: Router, public activatedRoute: ActivatedRoute, public pubSubService:PubSubService, private userCoreService: UserCoreService) { }
 
   ngOnInit(): void {
     this.loadData();
@@ -52,6 +62,27 @@ export class MainComponent implements OnInit {
 
   updateInfor(){
     this.routerService.navigate(['/user/update-information'], {});
+  }
+
+  handleDeleteAccount($event) {
+    this.deleteModal.open($event);
+  }
+
+  handleSubmitDeleteAccount($event) {
+    this.deleteModal.close();
+    this.userCoreService.deleteMe().subscribe(
+      (rs) => {
+        const result = rs as ApiReturnModel;
+        if (result.code == 0) {
+          this.toast.success(result.message);
+        } else {
+          this.toast.error(result.message);
+        }
+      },
+      (error) => {
+        this.toast.error(error.message);
+      }
+    );
   }
 
   openChangeAvtModal(){

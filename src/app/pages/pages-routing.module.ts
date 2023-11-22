@@ -21,7 +21,7 @@ const routes: Routes = [
       },
       {
         path: SystemRoutingEnum.USER_PROFILE,
-        canLoad: [EntGuard],
+        canLoad: [AuthGuard],
         loadChildren: () =>
           import('./user/user.module').then((m) => m.UserModule),
       },

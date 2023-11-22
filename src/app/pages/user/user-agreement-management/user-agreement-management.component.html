@@ -1,0 +1,72 @@
+<div class="content-wrapper">
+  <div class="page-header">
+    <h3 class="page-title text-uppercase">
+      <span class="page-title-icon bg-primary text-white mr-2"
+        ><em class="mdi mdi-book-account mdi-18px"></em
+      ></span>
+      {{ 'auth_user-agreement' | translate }}
+    </h3>
+    <nav class="breadcrumb-nav" aria-label="breadcrumb">
+      <ol class="breadcrumb">
+        <li class="breadcrumb-item active" aria-current="page">
+          {{ 'auth_user-agreement' | translate }}
+        </li>
+      </ol>
+    </nav>
+  </div>
+  <button class="btn btn-danger float-right" (click)="handleCancelAgreement($event)">Rút lại sự đồng ý</button>
+  <ngb-tabset #tabset="ngbTabset" (tabChange)="handleChangeTab($event)">
+    <ngb-tab id="terms_of_use-management_title">
+      <ng-template ngbTabTitle>
+        {{ 'terms_of_use-management_title' | translate }}
+      </ng-template>
+      <ng-template ngbTabContent>
+        <list-terms-of-use
+          [userId]="selectedUserId"
+          [listObjField]="listTermsObjField"
+          [config]="termsOfUserConfig"
+          (onViewModal)="handleViewModal($event)"
+        ></list-terms-of-use>
+      </ng-template>
+    </ngb-tab>
+    <ngb-tab id="privacy_policy-management_title">
+      <ng-template ngbTabTitle>
+        {{ 'privacy_policy-management_title' | translate }}
+      </ng-template>
+      <ng-template ngbTabContent>
+        <list-privacy-policy
+          [userId]="selectedUserId"
+          [listObjField]="listPrivacyPolicyObjField"
+          [config]="privacyPolicyConfig"
+          (onViewModal)="handleViewModal($event)"
+        ></list-privacy-policy>
+      </ng-template>
+    </ngb-tab>
+  </ngb-tabset>
+</div>
+
+<p-dialog
+  [header]="modalHeader"
+  [(visible)]="displayModal"
+  [breakpoints]="{ '960px': '75vw' }"
+  [style]="{ width: '50vw' }"
+  [baseZIndex]="10000"
+  [draggable]="false"
+  [resizable]="false"
+  [maximizable]="true"
+>
+  <app-terms-of-use
+    *ngIf="modalType === 0"
+    [content]="
+      termsAndPrivacyPolicy?.content ? termsAndPrivacyPolicy.content : ''
+    "
+  ></app-terms-of-use>
+  <app-privacy-policy
+    *ngIf="modalType === 1"
+    [content]="
+      termsAndPrivacyPolicy?.content ? termsAndPrivacyPolicy.content : ''
+    "
+  ></app-privacy-policy>
+</p-dialog>
+
+<confirm-modal (onClick)="handleSubmitCancelAgreement($event)" [title]="cancelTitle" [content]="cancelSubTitle" [type]="cancelModalType"></confirm-modal>

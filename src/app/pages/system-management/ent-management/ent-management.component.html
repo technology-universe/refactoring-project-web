@@ -74,7 +74,7 @@
                                         <td class="text-center" ngbDropdown display="static">
                                             <button class="btn btn-action" *ngIf="checkAcceptedUser(user) === entStatus.WAITING" title="{{'ent-management-approval' | translate}}" (click)="openApprovalModal(user.id)"><span class="mdi mdi-account-check-outline text-warning"></span></button>
                                             <button class="btn btn-action" title="{{'global_detail' | translate}}" (click)="detail(user.id)"><span class="mdi mdi-eye text-success"></span></button>
-                                            <button class="btn btn-action" title="{{'global_edit' | translate}}" (click)="edit(user.id)"><span class="mdi mdi-pencil text-primary"></span></button>
+                                            <button *ngIf="!isLockInformationUser(user)" class="btn btn-action" title="{{'global_edit' | translate}}" (click)="edit(user.id)"><span class="mdi mdi-pencil text-primary"></span></button>
                                             <button class="btn btn-action" title="{{'global_delete' | translate}}" (click)="delete(user.id)"><span class="mdi mdi-delete text-danger"></span></button>
                                             <button class="btn btn-action" title="{{'global_more' | translate}}" data-boundary="viewport" ngbDropdownToggle><span class="mdi mdi-dots-vertical"></span></button>
                                             <div class="dropdown-menu dropdown-menu-end navbar-dropdown custom-dropdown" ngbDropdownMenu aria-labelledby="profileDropdown">

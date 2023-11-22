@@ -13,6 +13,8 @@ export const Constant = {
     //PROFILE USER
     USER_DETAIL: 'user/{user_id}',
     USER_UPDATE: 'user/{user_id}',
+    USER_NOTIFY: 'user/notify/{notifyType}',
+    USER_DELETE_ME: 'user/deleteMe',
     USER_CHANGE_PASS: 'user/changePassword/{user_id}',
     //UPLOAD
     UPLOAD: 'file/upload',
@@ -212,6 +214,13 @@ export const Constant = {
     PRIVACY_POLICY_GET_LIST_PAGING: 'PrivacyPolicy/listPaging?pageIndex={pageIndex}&pageSize={pageSize}&sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}',
     PRIVACY_POLICY_CRUD: 'PrivacyPolicy/{id}',
     PRIVACY_POLICY_GET_NEW: 'PrivacyPolicy/new',
+
+    // Terms user
+    TERMS_USER_GET_LIST: 'TermsUser?sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}&fromDate={fromDate}&toDate={toDate}&userId={userId}',
+    TERMS_USER_GET_LIST_PAGING: 'TermsUser/listPaging?pageIndex={pageIndex}&pageSize={pageSize}&sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}&fromDate={fromDate}&toDate={toDate}&userId={userId}',
+    TERMS_USER_CRUD: 'TermsUser/{id}',
+    TERMS_USER_EXIST: 'TermsUser/exist/{id}',
+    TERMS_USER_EXIST_NEW: 'TermsUser/new/{id}',
 
     // Terms user logs
     TERMS_USER_LOGS_GET_LIST: 'TermsUserLogs?sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}&fromDate={fromDate}&toDate={toDate}&userId={userId}',

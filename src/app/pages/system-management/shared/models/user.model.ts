@@ -23,6 +23,7 @@ export class UsersModel {
   department: RoleModel;
   position: RoleModel;
   enterprise?: EnterpriseModel;
+  restrictStatus?: UserNotifyTypeModel
 }
 
 export class CreateUserModel {
@@ -72,4 +73,10 @@ export class UpdateUserModel {
   position: {
     code: string
   };
+}
+
+export interface UserNotifyTypeModel {
+  code: string,
+  name: string,
+  objClass: string,
 }

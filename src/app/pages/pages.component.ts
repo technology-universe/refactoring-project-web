@@ -27,6 +27,9 @@ import { MessageService } from 'primeng/api';
 import { TermsUserLogsService } from '@app/core/services/terms-privacy-policy/terms-user-logs.service';
 import { PrivacyPolicyService } from '@app/core/services/terms-privacy-policy/privacy-policy.service';
 import { TermsService } from '@app/core/services/terms-privacy-policy/terms.service';
+import { SystemRoutingEnum } from '@app/shared/enums/routing.enum';
+import { TermsUserService } from '@app/core/services/terms-privacy-policy/terms-user.service';
+import { AgreementType } from '@app/shared/enums/agreement-type.enum';
 
 @Component({
   selector: 'app-pages',
@@ -77,13 +80,14 @@ export class PagesComponent implements OnInit {
   public sidebarToggled = true;
   isLoginUser: boolean = false;
 
-  isEnt: boolean = false;
   terms: any;
   privacyPolicy: any;
 
   displayModal: boolean = false;
   modalType: number;
   modalHeader: string;
+
+  isEnt: boolean = false;
 
   //#endregion
 
@@ -99,7 +103,7 @@ export class PagesComponent implements OnInit {
     private _authService: AuthService,
     private _menuStateService: MenuStateService,
     private _messageService: MessageService,
-    private _termsUserLog: TermsUserLogsService,
+    private _termsUser: TermsUserService,
     private _termsService: TermsService,
     private _privacyPolicyService: PrivacyPolicyService
   ) {
@@ -186,30 +190,8 @@ export class PagesComponent implements OnInit {
     });
 
     this.getListMenu();
-
-    const isFirstCookie = CacheAll.getCookie(CacheConst.IS_FIRST);
-    const isFirst = JSON.parse(isFirstCookie ? isFirstCookie : 'false');
-    if (isFirst) {
-      this._messageService.add({
-        key: 'c',
-        sticky: true,
-        severity: 'warn',
-        summary: 'Khuyến cáo',
-        detail: 'Vui lòng thay đổi mật khẩu cho lần đầu đăng nhập',
-      });
-    }
-
-    const cookieValue = CacheAll.getCookie(CacheConst.IS_AGREE);
-    if (!cookieValue) return;
-    const isAgree = Boolean(JSON.parse(cookieValue));
-    if (!isAgree) {
-      this._checkExistTerms(isAgree);
-    } else {
-      const cookieValue = CacheAll.getCookie(CacheConst.IS_AGREE_NEW);
-      if (!cookieValue) return;
-      const isAgreeNew = Boolean(JSON.parse(cookieValue));
-      this._checkExistNewTerms(isAgreeNew);
-    }
+    this.checkFirstChangePassword();
+    this.checkAgreement();
   }
 
   //#endregion
@@ -288,8 +270,11 @@ export class PagesComponent implements OnInit {
       PrivacyPolicy: {
         Id: this.privacyPolicy.id,
       },
+      Status: {
+        Code: AgreementType.Yes,
+      },
     };
-    this._agreeTermsAndPrivacyPolicy(data);
+    this._agreeTermsAndPrivacyPolicy(userId, data);
   }
 
   handleModal($event) {
@@ -329,35 +314,28 @@ export class PagesComponent implements OnInit {
     );
   }
 
-  private _checkExistTerms(isExist) {
-    if (!this.isEnt) return;
-    if (!isExist) {
-      this._messageService.add({
-        key: 'terms',
-        sticky: true,
-        severity: 'warn',
-        summary: 'Khuyến cáo',
-        detail: 'Vui lòng đồng ý',
-      });
-    }
+  private _checkExistTerms() {
+    this._messageService.add({
+      key: 'terms',
+      sticky: true,
+      severity: 'warn',
+      summary: 'Khuyến cáo',
+      detail: 'Vui lòng đồng ý',
+    });
   }
 
-  private _checkExistNewTerms(isExist) {
-    if (!this.isEnt) return;
-    if (!isExist) {
-      this._messageService.add({
-        key: 'terms',
-        sticky: true,
-        severity: 'warn',
-        summary: 'Khuyến cáo',
-        detail:
-          'Điều khoản sử dụng và Chính sách bảo mật đã cập nhật phiên bản mới. Vui lòng kiểm tra và đồng ý',
-      });
-    }
+  private _checkExistNewTerms() {
+    this._messageService.add({
+      key: 'terms',
+      sticky: true,
+      severity: 'warn',
+      summary: 'Khuyến cáo',
+      detail:
+        'Điều khoản sử dụng và Chính sách bảo mật đã cập nhật phiên bản mới. Vui lòng kiểm tra và đồng ý',
+    });
   }
 
   private _getTermsNew() {
-    if (!this.isEnt) return;
     this._termsService.getNew().subscribe(
       (rs) => {
         const result = rs as ApiReturnModel;
@@ -377,7 +355,6 @@ export class PagesComponent implements OnInit {
   }
 
   private _getPrivacyPolicyNew() {
-    if (!this.isEnt) return;
     this._privacyPolicyService.getNew().subscribe(
       (rs) => {
         const result = rs as ApiReturnModel;
@@ -398,14 +375,20 @@ export class PagesComponent implements OnInit {
     );
   }
 
-  private _agreeTermsAndPrivacyPolicy(data) {
-    if (!this.isEnt) return;
-    this._termsUserLog.create(data).subscribe(
+  private _agreeTermsAndPrivacyPolicy(userId: string, data: any) {
+    this._termsUser.update(userId, data).subscribe(
       (rs) => {
         const result = rs as ApiReturnModel;
         if (result.code == 0) {
           const message = this._translateService.instant('update-success');
           this._toastrService.success(message);
+          CacheAll.setCookie(CacheConst.IS_AGREE, 'true', 0);
+          CacheAll.setCookie(CacheConst.IS_AGREE_NEW, 'true', 0);
+          this._routerService.navigate([
+            this.isEnt
+              ? SystemRoutingEnum.ENT_ROLE_HOME
+              : SystemRoutingEnum.HOME,
+          ]);
         } else {
           this._toastrService.error(result.message);
         }
@@ -433,6 +416,46 @@ export class PagesComponent implements OnInit {
       return menu;
     });
     return result;
+  }
+
+  checkFirstChangePassword() {
+    const isFirstCookie = CacheAll.getCookie(CacheConst.IS_FIRST);
+    const isFirst = JSON.parse(isFirstCookie ? isFirstCookie : 'false');
+    if (isFirst) {
+      this._messageService.add({
+        key: 'c',
+        sticky: true,
+        severity: 'warn',
+        summary: 'Khuyến cáo',
+        detail: 'Vui lòng thay đổi mật khẩu cho lần đầu đăng nhập',
+      });
+    }
+  }
+
+  checkAgreement() {
+    const isAgreeCookieValue = CacheAll.getCookie(CacheConst.IS_AGREE);
+    if (!isAgreeCookieValue) {
+      this._checkExistTerms();
+      return;
+    }
+
+    const isAgree = Boolean(JSON.parse(isAgreeCookieValue));
+    if (!isAgree) {
+      this._checkExistTerms();
+      return;
+    }
+
+    const isAgreeNewCookieValue = CacheAll.getCookie(CacheConst.IS_AGREE_NEW);
+    if (!isAgreeNewCookieValue) {
+      this._checkExistNewTerms();
+      return;
+    }
+
+    const isAgreeNew = Boolean(JSON.parse(isAgreeNewCookieValue));
+    if (!isAgreeNew) {
+      this._checkExistNewTerms();
+      return;
+    }
   }
 
   //#endregion

@@ -73,6 +73,24 @@
           <em class="mdi mdi-account-settings mr-2 text-primary"></em>
           {{ "auth_user-settings" | translate }}
         </a>
+        <a class="dropdown-item" [routerLink]="['/user/user-agreement']">
+          <em class="mdi mdi-book-account mr-2 text-info"></em>
+          {{ "auth_user-agreement" | translate }}
+        </a>
+        <span class="dropdown-item" (click)="handleLockInformation($event)">
+          <ng-container *ngIf="!isLock">
+            <em class="mdi mdi-lock mr-2 text-danger"></em>
+            <span class="item-title">Yêu cầu hạn chế xử lý dữ liệu cá nhân</span>
+          </ng-container>
+          <ng-container *ngIf="isLock">
+            <em class="mdi mdi-lock-open mr-2 text-success"></em>
+            <span class="item-title">Yêu cầu cung cấp dữ liệu cá nhân</span>
+          </ng-container>
+        </span>
+        <span class="dropdown-item" (click)="handleAgainstInformation($event)">
+          <em class="mdi mdi-email-open-outline mr-2 text-primary"></em>
+          <span class="item-title">Phản đối xử lý dữ liệu cá nhân</span>
+        </span>
         <a class="dropdown-item" [routerLink]="['/user/change-password']">
           <em
             class="mdi mdi-shield-key-outline mr-2"
@@ -125,7 +143,7 @@
       style="height: calc(100vh - 165px) !important;"
     >
       <!-- <ng-container *ngIf="!isEnt"> -->
-      <ng-container>
+      <ng-container *ngIf="isRenderMenu()">
         <div *ngFor="let data of showMenuData">
           <div *ngIf="data.child.length == 0">
             <li
@@ -300,3 +318,5 @@
 </nav>
 <notify-modal [type]="type" [content]="content" [title]="title"></notify-modal>
 <notification-center (onRead)="onReadNotification()"></notification-center>
+<confirm-modal #lockModal (onClick)="handleSubmitLockInformation($event)" [title]="lockTitle" [content]="lockSubTitle" [type]="lockModalType"></confirm-modal>
+<confirm-modal #againstModal (onClick)="handleSubmitAgainstInformation($event)" [title]="againstTitle" [content]="againstSubTitle" [type]="againstModalType"></confirm-modal>

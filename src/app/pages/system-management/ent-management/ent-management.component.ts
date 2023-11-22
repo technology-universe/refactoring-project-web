@@ -16,6 +16,7 @@ import { MainService } from '@core/services/main/main.service';
 import { ObjClassModel } from '@app/shared/models/main.model';
 import { EnterpriseModel } from '../shared/models/enterprise.model';
 import { ApprovalModalComponent } from './approval-modal/approval-modal.component';
+import { RestrictStatusType } from '@app/shared/enums/restrict-status-type.enum';
 
 @Component({
   selector: 'app-ent-management',
@@ -315,6 +316,10 @@ export class EntManagementComponent implements OnInit {
       acceptStt = EnterpriseStatusEnum.NOT_REGISTER;
     }
     return acceptStt;
+  }
+
+  isLockInformationUser(user: UsersModel): boolean {
+    return user?.restrictStatus?.code === RestrictStatusType.Lock;
   }
 
 }
