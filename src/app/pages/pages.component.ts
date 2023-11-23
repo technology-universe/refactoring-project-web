@@ -198,8 +198,7 @@ export class PagesComponent implements OnInit {
 
     const userId = CacheAll.getCookie(CacheConst.USER_ID);
     if (!this.isPOCEnvironment) {
-      this._checkExistTerms(userId);
-      this._checkExistNewTerms(userId);      
+      this._checkExistTerms(userId);     
       this.checkFirstChangePassword();
     }
   }
