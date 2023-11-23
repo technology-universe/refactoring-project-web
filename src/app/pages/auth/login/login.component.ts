@@ -178,8 +178,8 @@ export class LoginComponent implements OnInit {
             data.user.role.code === 'ENTERPRISE'
           ) {
             this.redirectUrl = SystemRoutingEnum.ENT_ROLE_HOME;
-            await this._checkExistTerms(userId);
           }
+          await this._checkExistTerms(userId);
           this.getListMenu();
         }
         // redirect to OTP if !deviceid
