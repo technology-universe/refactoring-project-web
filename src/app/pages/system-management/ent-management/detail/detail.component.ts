@@ -159,6 +159,7 @@ export class DetailComponent implements OnInit {
   }
 
   isLockInformationUser(user: UsersModel): boolean {
-    return user?.restrictStatus?.code === RestrictStatusType.Lock;
+    const isPOCEnvironment = this.basicService.isPOCEnvironment();
+    return !isPOCEnvironment && user?.restrictStatus?.code === RestrictStatusType.Lock;
   }
 }

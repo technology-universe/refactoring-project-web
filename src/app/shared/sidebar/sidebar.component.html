@@ -67,27 +67,41 @@
       >
         <a class="dropdown-item" [routerLink]="['/user']">
           <em class="mdi mdi-account-circle-outline mr-2 text-success"></em>
-          {{ "auth_user-detail" | translate }}
+          {{ 'auth_user-detail' | translate }}
         </a>
         <a class="dropdown-item" [routerLink]="['/user/update-information']">
           <em class="mdi mdi-account-settings mr-2 text-primary"></em>
-          {{ "auth_user-settings" | translate }}
+          {{ 'auth_user-settings' | translate }}
         </a>
-        <a class="dropdown-item" [routerLink]="['/user/user-agreement']">
+        <a
+          *ngIf="!isPOCEnvironment"
+          class="dropdown-item"
+          [routerLink]="['/user/user-agreement']"
+        >
           <em class="mdi mdi-book-account mr-2 text-info"></em>
-          {{ "auth_user-agreement" | translate }}
+          {{ 'auth_user-agreement' | translate }}
         </a>
-        <span class="dropdown-item" (click)="handleLockInformation($event)">
+        <span
+          *ngIf="!isPOCEnvironment"
+          class="dropdown-item"
+          (click)="handleLockInformation($event)"
+        >
           <ng-container *ngIf="!isLock">
             <em class="mdi mdi-lock mr-2 text-danger"></em>
-            <span class="item-title">Yêu cầu hạn chế xử lý dữ liệu cá nhân</span>
+            <span class="item-title"
+              >Yêu cầu hạn chế xử lý dữ liệu cá nhân</span
+            >
           </ng-container>
           <ng-container *ngIf="isLock">
             <em class="mdi mdi-lock-open mr-2 text-success"></em>
             <span class="item-title">Yêu cầu cung cấp dữ liệu cá nhân</span>
           </ng-container>
         </span>
-        <span class="dropdown-item" (click)="handleAgainstInformation($event)">
+        <span
+          *ngIf="!isPOCEnvironment"
+          class="dropdown-item"
+          (click)="handleAgainstInformation($event)"
+        >
           <em class="mdi mdi-email-open-outline mr-2 text-primary"></em>
           <span class="item-title">Phản đối xử lý dữ liệu cá nhân</span>
         </span>
@@ -96,7 +110,7 @@
             class="mdi mdi-shield-key-outline mr-2"
             style="color: darkorange"
           ></em>
-          {{ "auth_user-change_pass" | translate }}
+          {{ 'auth_user-change_pass' | translate }}
         </a>
         <a
           class="dropdown-item"
@@ -104,7 +118,7 @@
           *ngIf="!isEnt"
         >
           <em class="mdi mdi-calendar-month mr-2 text-info"></em>
-          {{ "auth_user-schedule" | translate }}
+          {{ 'auth_user-schedule' | translate }}
         </a>
         <a
           class="dropdown-item"
@@ -119,7 +133,7 @@
             *ngIf="totalNotifications == 0"
             class="mdi mdi-bell mr-2 text-secondary"
           ></em>
-          {{ "auth_user-notification" | translate }}
+          {{ 'auth_user-notification' | translate }}
           <span
             *ngIf="totalNotifications && totalNotifications > 0"
             title="{{ totalNotifications }}{{
@@ -132,7 +146,7 @@
         <div class="dropdown-divider"></div>
         <a class="dropdown-item" (click)="submitLogout()">
           <em class="mdi mdi-logout mr-2 text-danger"></em>
-          {{ "auth_logout" | translate }}
+          {{ 'auth_logout' | translate }}
         </a>
       </div>
     </li>
@@ -140,7 +154,7 @@
       [hidden]="isCollapsedSidebar"
       class="scrollbar-config"
       [config]="scrollbarConfigSidebar"
-      style="height: calc(100vh - 165px) !important;"
+      style="height: calc(100vh - 165px) !important"
     >
       <!-- <ng-container *ngIf="!isEnt"> -->
       <ng-container *ngIf="isRenderMenu()">
@@ -318,5 +332,17 @@
 </nav>
 <notify-modal [type]="type" [content]="content" [title]="title"></notify-modal>
 <notification-center (onRead)="onReadNotification()"></notification-center>
-<confirm-modal #lockModal (onClick)="handleSubmitLockInformation($event)" [title]="lockTitle" [content]="lockSubTitle" [type]="lockModalType"></confirm-modal>
-<confirm-modal #againstModal (onClick)="handleSubmitAgainstInformation($event)" [title]="againstTitle" [content]="againstSubTitle" [type]="againstModalType"></confirm-modal>
+<confirm-modal
+  #lockModal
+  (onClick)="handleSubmitLockInformation($event)"
+  [title]="lockTitle"
+  [content]="lockSubTitle"
+  [type]="lockModalType"
+></confirm-modal>
+<confirm-modal
+  #againstModal
+  (onClick)="handleSubmitAgainstInformation($event)"
+  [title]="againstTitle"
+  [content]="againstSubTitle"
+  [type]="againstModalType"
+></confirm-modal>

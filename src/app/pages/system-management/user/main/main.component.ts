@@ -46,7 +46,7 @@ export class MainComponent implements OnInit {
   subTitle: string;
   modalType: string;
 
-
+  isPOCEnvironment: boolean = false;
   totalRowOfTable: number = 0;
   
   constructor(public authService: AuthService, public userService: UserService, private routerService: Router, public activatedRoute: ActivatedRoute, 
@@ -60,6 +60,7 @@ export class MainComponent implements OnInit {
   }
 
   ngOnInit(): void {
+    this.isPOCEnvironment = this.basicService.isPOCEnvironment();
     this.loadData(this.page, this.sort, this.sortBy, this.searchKey);
   }
 
@@ -275,6 +276,6 @@ export class MainComponent implements OnInit {
   }
 
   isLockInformationUser(user: UsersModel): boolean {
-    return user?.restrictStatus?.code === RestrictStatusType.Lock;
+    return !this.isPOCEnvironment && user?.restrictStatus?.code === RestrictStatusType.Lock;
   }
 }

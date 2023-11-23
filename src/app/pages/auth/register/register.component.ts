@@ -13,6 +13,8 @@ import { SystemRoutingEnum } from '@shared/enums/routing.enum';
 import { PrivacyPolicyService } from '@app/core/services/terms-privacy-policy/privacy-policy.service';
 import { TermsService } from '@app/core/services/terms-privacy-policy/terms.service';
 import { environment } from '@env/environment';
+import { EnvironmentType } from '@app/shared/enums/poc-environment-type.enum';
+import { BasicService } from '@app/core/services/basic/basic.service';
 
 @Component({
   selector: 'app-register',
@@ -20,7 +22,9 @@ import { environment } from '@env/environment';
   styleUrls: ['./register.component.scss'],
 })
 export class RegisterComponent implements OnInit {
+  readonly EnvironmentType = EnvironmentType;
   readonly INFORMATION = environment.INFORMATION;
+  isPOCEnvironment: boolean = false;
   //form register
   //registerForm: RegisterModel;
   registerFormGroup: FormGroup;
@@ -38,6 +42,7 @@ export class RegisterComponent implements OnInit {
 
   constructor(
     public authService: AuthService,
+    public basicService: BasicService,
     public _toastrService: ToastrService,
     public routerService: Router,
     public translate: TranslateService,
@@ -72,11 +77,15 @@ export class RegisterComponent implements OnInit {
         Validators.maxLength(500),
         Validator.TextValidator,
       ]),
-      isAgree: new FormControl(false, [
-        Validators.required,
-        Validators.requiredTrue,
-      ]),
     });
+    
+    this.isPOCEnvironment = this.basicService.isPOCEnvironment();
+    if (!this.isPOCEnvironment) {
+      this.registerFormGroup.addControl(
+        'isAgree',
+        new FormControl(false, [Validators.required, Validators.requiredTrue])
+      );
+    }
   }
 
   get username() {

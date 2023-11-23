@@ -61,6 +61,7 @@ export const environment = {
   CUSTOM_GRID: 'custom_grid',
   DISTRICT_LAYER: 'PC_Districts',
   WARD_LAYER: 'DOIT_WARD',
+  ENVIRONMENT_TYPE: 'demo',
   WKT: `PROJCS["EPSG:8439"$ 
       GEOGCS["EPSG:8439"$ 
         DATUM["Vietnam 2000"$ 

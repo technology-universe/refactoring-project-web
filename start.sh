@@ -14,6 +14,7 @@ if [ ! -z $API_LGSP ]; then sed -i "s|API_LGSP:[^,]*|API_LGSP:\"$API_LGSP\"|" $m
 if [ ! -z $ARCGIS_SERVER_URL ]; then sed -i "s|ARCGIS_SERVER_URL:[^,]*|ARCGIS_SERVER_URL:\"$ARCGIS_SERVER_URL\"|" $mainFile; fi
 if [ ! -z $ARCGIS_SXD_URL ]; then sed -i "s|ARCGIS_SXD_URL:[^,]*|ARCGIS_SXD_URL:\"$ARCGIS_SXD_URL\"|" $mainFile; fi
 if [ ! -z $MQTT ]; then sed -i "s|MQTT:{.[^}]*}|MQTT:$MQTT|" $mainFile; fi
+if [ ! -z $ENVIRONMENT_TYPE ]; then sed -i "s|ENVIRONMENT_TYPE:{.[^}]*}|ENVIRONMENT_TYPE:$ENVIRONMENT_TYPE|" $mainFile; fi
 
 if [ ! -z $PROJCS ]; then sed -i "s|PROJCS:{.[^}]*}|PROJCS:$PROJCS|" $mainFile; fi
 if [ ! -z $ANDROID_URL ]; then sed -i "s|ANDROID_URL:[^}|,]*|ANDROID_URL:\"$ANDROID_URL\"|" $mainFile; fi

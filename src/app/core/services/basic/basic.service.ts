@@ -7,6 +7,7 @@ import { ProvinceCode } from '@app/shared/enums/province-code.enum';
 import { environment } from '@env/environment';
 import { HttpClient } from '@angular/common/http';
 import { DrawType } from '@app/core/map-ol/enums/drawType';
+import { EnvironmentType } from '@app/shared/enums/poc-environment-type.enum';
 
 @Injectable({
   providedIn: 'root',
@@ -14,6 +15,9 @@ import { DrawType } from '@app/core/map-ol/enums/drawType';
 export class BasicService {
   history: string[] = [];
   historyEvt: Subscription;
+  
+  readonly EnvironmentType = EnvironmentType;
+  readonly ENVIRONMENT_TYPE = environment.ENVIRONMENT_TYPE;
 
   constructor(
     private location: Location,
@@ -334,5 +338,12 @@ export class BasicService {
         return;
       }
     });
+  }
+
+  isPOCEnvironment() {
+    const result =
+      this.ENVIRONMENT_TYPE !== EnvironmentType.Development &&
+      this.ENVIRONMENT_TYPE !== EnvironmentType.Demo;
+    return result;
   }
 }

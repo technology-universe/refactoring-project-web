@@ -5,6 +5,7 @@ import { UpdateInforComponent } from './update-infor/update-infor.component';
 import { UpdatePwdComponent } from './update-pwd/update-pwd.component';
 import { ScheduleComponent } from './schedule/schedule.component';
 import { AuthGuard } from '@app/core/guard/auth.guard';
+import { POCEnvironmentGuard } from '@app/core/guard/poc-environment.guard';
 
 const routes: Routes = [
   { path: '', redirectTo: 'detail', pathMatch: 'full' },
@@ -26,7 +27,7 @@ const routes: Routes = [
   },
   {
     path: 'user-agreement',
-    canLoad: [AuthGuard],
+    canLoad: [AuthGuard, POCEnvironmentGuard],
     loadChildren: () =>
       import(
         './user-agreement-management/user-agreement-management.module'

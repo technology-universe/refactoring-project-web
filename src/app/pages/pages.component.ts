@@ -30,6 +30,7 @@ import { TermsService } from '@app/core/services/terms-privacy-policy/terms.serv
 import { SystemRoutingEnum } from '@app/shared/enums/routing.enum';
 import { TermsUserService } from '@app/core/services/terms-privacy-policy/terms-user.service';
 import { AgreementType } from '@app/shared/enums/agreement-type.enum';
+import { BasicService } from '@app/core/services/basic/basic.service';
 
 @Component({
   selector: 'app-pages',
@@ -87,6 +88,7 @@ export class PagesComponent implements OnInit {
   modalType: number;
   modalHeader: string;
 
+  isPOCEnvironment: boolean = false;
   isEnt: boolean = false;
 
   //#endregion
@@ -101,6 +103,7 @@ export class PagesComponent implements OnInit {
     private _pubSubService: PubSubService,
     private _toastrService: ToastrService,
     private _authService: AuthService,
+    private _basicService: BasicService,
     private _menuStateService: MenuStateService,
     private _messageService: MessageService,
     private _termsUser: TermsUserService,
@@ -191,12 +194,14 @@ export class PagesComponent implements OnInit {
     });
 
     this.getListMenu();
+    this.isPOCEnvironment = this._basicService.isPOCEnvironment();
 
     const userId = CacheAll.getCookie(CacheConst.USER_ID);
-    this._checkExistTerms(userId);
-    this._checkExistNewTerms(userId);
-    
-    this.checkFirstChangePassword();
+    if (!this.isPOCEnvironment) {
+      this._checkExistTerms(userId);
+      this._checkExistNewTerms(userId);      
+      this.checkFirstChangePassword();
+    }
   }
 
   //#endregion

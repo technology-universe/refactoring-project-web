@@ -15,6 +15,7 @@ import { Basic } from '@app/core/lib/basic';
 import { AuthService } from '@core/services/auth/auth.service';
 import { UpdateUserModel } from '../shared/models/user.model';
 import { ConfirmModalComponent } from '@app/reused/confirm-modal/confirm-modal.component';
+import { BasicService } from '@app/core/services/basic/basic.service';
 
 @Component({
   selector: 'app-main',
@@ -25,6 +26,7 @@ export class MainComponent implements OnInit {
   defaultRoles = Constant.DEFAULT_ROLES;
   userDetail: UserDataModel = this.userService.userSample;
   imgUrl: string;
+  isPOCEnvironment: boolean = false;
   @ViewChild(ChangeAvatarModalComponent) changeAvtModal;
   @ViewChild(ConfirmModalComponent) deleteModal: ConfirmModalComponent;
 
@@ -35,10 +37,11 @@ export class MainComponent implements OnInit {
     'Sau khi thực hiện thành công, tất cả thông tin liên quan sẽ được xóa hoàn toàn khỏi hệ thống!';
   public deleteModalType: string = 'delete';
 
-  constructor(public authService: AuthService, public userService: UserService, public toast: ToastrService, public translate: TranslateService,
+  constructor(public authService: AuthService, public userService: UserService, public toast: ToastrService, public translate: TranslateService, public basicService: BasicService,
     private routerService: Router, public activatedRoute: ActivatedRoute, public pubSubService:PubSubService, private userCoreService: UserCoreService) { }
 
   ngOnInit(): void {
+    this.isPOCEnvironment = this.basicService.isPOCEnvironment();
     this.loadData();
   }
 

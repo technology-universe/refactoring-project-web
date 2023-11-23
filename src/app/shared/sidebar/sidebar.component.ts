@@ -87,6 +87,7 @@ export class SidebarComponent implements OnInit {
 
   listObjClasses: ObjClassModel[] = [];
   _permissionViewType: PermissionType = PermissionType.view;
+  isPOCEnvironment: boolean = false;
 
   hoverName: string = '';
   homeUrl: string = '';
@@ -115,6 +116,7 @@ export class SidebarComponent implements OnInit {
     private userService: UserService,
     @Inject(APP_BASE_HREF) public baseHref: string
   ) {
+    this.isPOCEnvironment = basicService.isPOCEnvironment();
     this.routerService.events.subscribe((val) => {
       if (val instanceof NavigationEnd) {
         this.configActiveRouterLink();
@@ -461,6 +463,8 @@ export class SidebarComponent implements OnInit {
   }
 
   isRenderMenu() {
+    if (this.isPOCEnvironment) return true;
+    
     const cookieValue = CacheAll.getCookie(CacheConst.IS_AGREE);
     if (!cookieValue) return false;
     const isAgree = Boolean(JSON.parse(cookieValue));

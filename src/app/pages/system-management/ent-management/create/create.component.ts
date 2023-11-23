@@ -37,6 +37,7 @@ export class CreateComponent implements OnInit {
    @ViewChild(ChangeAvatarModalComponent) changeAvtModal;
    //role infor modal
    @ViewChild(RoleInfoModalComponent) roleInforModal;
+   isPOCEnvironment: boolean = false;
 
   constructor(public authService: AuthService, public toast: ToastrService, public translate: TranslateService, private userService: UserService,
     private routerService: Router, public activatedRoute: ActivatedRoute, public basicService: BasicService) { 
@@ -52,7 +53,8 @@ export class CreateComponent implements OnInit {
     })
   }
 
-  ngOnInit(): void {
+  ngOnInit(): void {    
+    this.isPOCEnvironment = this.basicService.isPOCEnvironment();
     this.actionFormGroup = new FormGroup({
       username: new FormControl('', [Validators.required, Validator.Username]),
       password: new FormControl('', [Validators.required, Validator.Password]),
@@ -154,7 +156,7 @@ export class CreateComponent implements OnInit {
           "birthday":this.userDetail.birthday ? this.userDetail.birthday : "",
           "gender":this.userDetail.gender ? this.userDetail.gender.code : "",
         });
-        if (this.userDetail?.restrictStatus?.code === RestrictStatusType.Lock) {
+        if (!this.isPOCEnvironment && this.userDetail?.restrictStatus?.code === RestrictStatusType.Lock) {
           this.actionFormGroup.disable();
         }
       } else {
@@ -253,7 +255,7 @@ export class CreateComponent implements OnInit {
   }
 
   openChangeAvtModal(){
-    if (this.userDetail?.restrictStatus?.code === RestrictStatusType.Lock) return;
+    if (!this.isPOCEnvironment && this.userDetail?.restrictStatus?.code === RestrictStatusType.Lock) return;
     this.changeAvtModal.open();
   }
 
