@@ -259,8 +259,8 @@ export class PagesComponent implements OnInit {
 
   handleSkip($event) {
     this._messageService.clear('terms');
-    CacheAll.deleteCookie(CacheConst.IS_AGREE);
-    CacheAll.deleteCookie(CacheConst.IS_AGREE_NEW);
+    // CacheAll.deleteCookie(CacheConst.IS_AGREE);
+    // CacheAll.deleteCookie(CacheConst.IS_AGREE_NEW);
   }
 
   handleAgree($event) {
