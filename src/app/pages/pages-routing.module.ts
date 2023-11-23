@@ -28,6 +28,7 @@ const routes: Routes = [
       },
       {
         path: SystemRoutingEnum.ERROR,
+        canLoad: [AuthGuard],
         loadChildren: () =>
           import('./error-pages/error-pages.module').then(
             (m) => m.ErrorPagesModule
