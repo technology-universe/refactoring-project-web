@@ -75,7 +75,8 @@ export class SidebarComponent implements OnInit {
   content: string = '';
   title: string = '';
   @ViewChild(NotifyModalComponent) _notiModal: NotifyModalComponent;
-  @ViewChild('lockModal') _lockInformationModal: ConfirmModalComponent;
+  @ViewChild('limitModal') _limitInformationModal: ConfirmModalComponent;
+  @ViewChild('provideModal') _provideInformationModal: ConfirmModalComponent;
   @ViewChild('againstModal') _againstInformationModal: ConfirmModalComponent;
 
   @ViewChild(NotificationCenterComponent)
@@ -91,16 +92,22 @@ export class SidebarComponent implements OnInit {
 
   hoverName: string = '';
   homeUrl: string = '';
-  isLock: boolean = false;
 
-  // Lock Information Modal
-  public lockTitle: string = '';
-  public lockSubTitle: string = '';
-  public lockModalType: string = 'update';
+  // Limit Information Modal
+  public limitTitle: string = 'Xác nhận Yêu cầu hạn chế xử lý dữ liệu cá nhân';
+  public limitSubTitle: string =
+    'Sau khi thực hiện gửi yêu cầu, dữ liệu cá nhân sẽ không cho phép quản trị viên chỉnh sửa trong vòng 72 giờ!';
+  public limitModalType: string = 'deactive';
+
+  // Provide Information Modal
+  public provideTitle: string = 'Xác nhận Yêu cầu cung cấp dữ liệu cá nhân';
+  public provideSubTitle: string =
+    'Sau khi thực hiện gửi yêu cầu, hệ thống sẽ tiến hành gửi dữ liệu cá nhân về mail của người dùng trong vòng 72 giờ!';
+  public provideModalType: string = 'provide';
 
   public againstTitle: string = 'Phản đối xử lý dữ liệu cá nhân';
   public againstSubTitle: string =
-    'Sau khi thực hiện thành công, hệ thống sẽ gửi mail về người quản trị để phản đối Bên Kiểm soát dữ liệu cá nhân nhằm ngăn chặn hoặc hạn chế tiết lộ dữ liệu cá nhân hoặc sử dụng cho mục đích quảng cáo, tiếp thị!';
+    'Sau khi thực hiện thành công, hệ thống sẽ gửi mail về người quản trị để phản đối Bên Kiểm soát dữ liệu cá nhân nhằm ngăn chặn hoặc hạn chế tiết lộ dữ liệu cá nhân hoặc sử dụng cho mục đích quảng cáo, tiếp thị trong vòng 72 giờ!';
   public againstModalType: string = 'sendmail';
 
   constructor(
@@ -464,42 +471,52 @@ export class SidebarComponent implements OnInit {
 
   isRenderMenu() {
     if (this.isPOCEnvironment) return true;
-    
+
     const cookieValue = CacheAll.getCookie(CacheConst.IS_AGREE);
     if (!cookieValue) return false;
     const isAgree = Boolean(JSON.parse(cookieValue));
     return isAgree;
   }
 
-  handleLockInformation($event) {
+  handleLimitInformation($event) {
     $event.stopPropagation();
-
-    if (!this.isLock) {
-      this.lockTitle = 'Xác nhận Yêu cầu hạn chế xử lý dữ liệu cá nhân';
-      this.lockSubTitle =
-        'Sau khi thực hiện thành công, dữ liệu cá nhân sẽ không cho phép quản trị viên chỉnh sửa!';
-      this.lockModalType = 'deactive';
-    } else {
-      this.lockTitle = 'Xác nhận Yêu cầu cung cấp dữ liệu cá nhân';
-      this.lockSubTitle =
-        'Sau khi thực hiện thành công, dữ liệu cá nhân sẽ cho phép quản trị viên chỉnh sửa!';
-      this.lockModalType = 'active';
-    }
-
-    this._lockInformationModal.open(this.isLock);
+    const restrictStatusType = RestrictStatusType.Limit;
+    this._limitInformationModal.open(restrictStatusType);
   }
 
-  handleSubmitLockInformation($event) {
-    this._lockInformationModal.close();
-    const notifyType = this.isLock
-      ? RestrictStatusType.Lock
-      : RestrictStatusType.Unlock;
-    this.userService.notify(notifyType).subscribe(
+  handleProvideInformation($event) {
+    $event.stopPropagation();
+    const restrictStatusType = RestrictStatusType.Provide;
+    this._provideInformationModal.open(restrictStatusType);
+  }
+
+  handleSubmitLimitInformation($event) {
+    this._limitInformationModal.close();
+    const restrictStatusType = $event as RestrictStatusType;
+    this.userService.notify(restrictStatusType).subscribe(
       (rs) => {
         let result = rs as ApiReturnModel;
         if (result.code == 0) {
           this.toast.success(result.message);
-          this.isLock = !this.isLock;
+        } else {
+          if (!this.authService.checkInvalidResponse(result))
+            this.toast.error(result.message);
+        }
+      },
+      (error) => {
+        this.toast.error(error.message);
+      }
+    );
+  }
+
+  handleSubmitProvideInformation($event) {
+    this._provideInformationModal.close();
+    const restrictStatusType = $event as RestrictStatusType;
+    this.userService.notify(restrictStatusType).subscribe(
+      (rs) => {
+        let result = rs as ApiReturnModel;
+        if (result.code == 0) {
+          this.toast.success(result.message);
         } else {
           if (!this.authService.checkInvalidResponse(result))
             this.toast.error(result.message);

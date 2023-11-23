@@ -84,16 +84,22 @@
         <span
           *ngIf="!isPOCEnvironment"
           class="dropdown-item"
-          (click)="handleLockInformation($event)"
+          (click)="handleLimitInformation($event)"
         >
-          <ng-container *ngIf="!isLock">
+          <ng-container>
             <em class="mdi mdi-lock mr-2 text-danger"></em>
             <span class="item-title"
               >Yêu cầu hạn chế xử lý dữ liệu cá nhân</span
             >
           </ng-container>
-          <ng-container *ngIf="isLock">
-            <em class="mdi mdi-lock-open mr-2 text-success"></em>
+        </span>
+        <span
+          *ngIf="!isPOCEnvironment"
+          class="dropdown-item"
+          (click)="handleProvideInformation($event)"
+        >
+          <ng-container>
+            <em class="mdi mdi-inbox-arrow-down mr-2 text-secondary"></em>
             <span class="item-title">Yêu cầu cung cấp dữ liệu cá nhân</span>
           </ng-container>
         </span>
@@ -333,11 +339,18 @@
 <notify-modal [type]="type" [content]="content" [title]="title"></notify-modal>
 <notification-center (onRead)="onReadNotification()"></notification-center>
 <confirm-modal
-  #lockModal
-  (onClick)="handleSubmitLockInformation($event)"
-  [title]="lockTitle"
-  [content]="lockSubTitle"
-  [type]="lockModalType"
+  #limitModal
+  (onClick)="handleSubmitLimitInformation($event)"
+  [title]="limitTitle"
+  [content]="limitSubTitle"
+  [type]="limitModalType"
+></confirm-modal>
+<confirm-modal
+  #provideModal
+  (onClick)="handleSubmitProvideInformation($event)"
+  [title]="provideTitle"
+  [content]="provideSubTitle"
+  [type]="provideModalType"
 ></confirm-modal>
 <confirm-modal
   #againstModal

@@ -320,7 +320,7 @@ export class EntManagementComponent implements OnInit {
 
   isLockInformationUser(user: UsersModel): boolean {
     const isPOCEnvironment = this.basicService.isPOCEnvironment();
-    return !isPOCEnvironment && user?.restrictStatus?.code === RestrictStatusType.Lock;
+    return !isPOCEnvironment && user?.restrictStatus?.code === RestrictStatusType.Limit;
   }
 
 }

@@ -156,7 +156,7 @@ export class CreateComponent implements OnInit {
           "birthday":this.userDetail.birthday ? this.userDetail.birthday : "",
           "gender":this.userDetail.gender ? this.userDetail.gender.code : "",
         });
-        if (!this.isPOCEnvironment && this.userDetail?.restrictStatus?.code === RestrictStatusType.Lock) {
+        if (!this.isPOCEnvironment && this.userDetail?.restrictStatus?.code === RestrictStatusType.Limit) {
           this.actionFormGroup.disable();
         }
       } else {
@@ -255,7 +255,7 @@ export class CreateComponent implements OnInit {
   }
 
   openChangeAvtModal(){
-    if (!this.isPOCEnvironment && this.userDetail?.restrictStatus?.code === RestrictStatusType.Lock) return;
+    if (!this.isPOCEnvironment && this.userDetail?.restrictStatus?.code === RestrictStatusType.Limit) return;
     this.changeAvtModal.open();
   }
 

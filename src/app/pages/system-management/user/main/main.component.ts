@@ -276,6 +276,6 @@ export class MainComponent implements OnInit {
   }
 
   isLockInformationUser(user: UsersModel): boolean {
-    return !this.isPOCEnvironment && user?.restrictStatus?.code === RestrictStatusType.Lock;
+    return !this.isPOCEnvironment && user?.restrictStatus?.code === RestrictStatusType.Limit;
   }
 }

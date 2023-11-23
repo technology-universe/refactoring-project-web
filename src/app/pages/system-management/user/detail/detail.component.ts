@@ -102,6 +102,6 @@ export class DetailComponent implements OnInit {
   }
 
   isLockInformationUser(user: UsersModel): boolean {
-    return user?.restrictStatus?.code === RestrictStatusType.Lock;
+    return user?.restrictStatus?.code === RestrictStatusType.Limit;
   }
 }
