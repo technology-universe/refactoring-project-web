@@ -14,7 +14,13 @@
       </ol>
     </nav>
   </div>
-  <button class="btn btn-danger float-right" (click)="handleCancelAgreement($event)">Rút lại sự đồng ý</button>
+  <button
+    *ngIf="isAgree"
+    class="btn btn-danger float-right"
+    (click)="handleCancelAgreement($event)"
+  >
+    Rút lại sự đồng ý
+  </button>
   <ngb-tabset #tabset="ngbTabset" (tabChange)="handleChangeTab($event)">
     <ngb-tab id="terms_of_use-management_title">
       <ng-template ngbTabTitle>
@@ -58,15 +64,24 @@
   <app-terms-of-use
     *ngIf="modalType === 0"
     [content]="
-      termsAndPrivacyPolicy?.content ? termsAndPrivacyPolicy.content : ''
+      termsAndPrivacyPolicy?.content
+        ? decodeTermsAndPrivacyPolicyContent(termsAndPrivacyPolicy.content)
+        : ''
     "
   ></app-terms-of-use>
   <app-privacy-policy
     *ngIf="modalType === 1"
     [content]="
-      termsAndPrivacyPolicy?.content ? termsAndPrivacyPolicy.content : ''
+      termsAndPrivacyPolicy?.content
+        ? decodeTermsAndPrivacyPolicyContent(termsAndPrivacyPolicy.content)
+        : ''
     "
   ></app-privacy-policy>
 </p-dialog>
 
-<confirm-modal (onClick)="handleSubmitCancelAgreement($event)" [title]="cancelTitle" [content]="cancelSubTitle" [type]="cancelModalType"></confirm-modal>
+<confirm-modal
+  (onClick)="handleSubmitCancelAgreement($event)"
+  [title]="cancelTitle"
+  [content]="cancelSubTitle"
+  [type]="cancelModalType"
+></confirm-modal>

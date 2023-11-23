@@ -11,7 +11,6 @@ import { ConfirmModalComponent } from '@app/reused/confirm-modal/confirm-modal.c
 import { TermsUserService } from '@app/core/services/terms-privacy-policy/terms-user.service';
 import { TranslateService } from '@ngx-translate/core';
 import { Router } from '@angular/router';
-import { SystemRoutingEnum } from '@app/shared/enums/routing.enum';
 import { AgreementType } from '@app/shared/enums/agreement-type.enum';
 
 @Component({
@@ -48,6 +47,7 @@ export class UserAgreementManagementComponent implements OnInit {
   modalHeader: string;
 
   termsAndPrivacyPolicy: any;
+  isAgree: boolean = false;
 
   // Cancel Modal
   public cancelTitle: string =
@@ -74,6 +74,8 @@ export class UserAgreementManagementComponent implements OnInit {
   //#region Lifecycle Hook
 
   ngOnInit(): void {
+    const isAgreeCookie = CacheAll.getCookie(CacheConst.IS_AGREE);
+    this.isAgree = isAgreeCookie ? JSON.parse(isAgreeCookie) : false;
     this.selectedUserId = CacheAll.getCookie(CacheConst.USER_ID);
     const today = new Date();
     const fromDate = new Date(today.getFullYear(), today.getMonth(), 1);
@@ -191,9 +193,9 @@ export class UserAgreementManagementComponent implements OnInit {
         if (result.code == 0) {
           const message = this._translateService.instant('update-success');
           this._toastrService.success(message);
-          CacheAll.setCookie(CacheConst.IS_AGREE, 'false', 0);
-          CacheAll.setCookie(CacheConst.IS_AGREE_NEW, 'false', 0);
-          this._routerService.navigate([`${SystemRoutingEnum.ERROR}/401`]);
+          this.isAgree = false;
+          CacheAll.setCookie(CacheConst.IS_AGREE, this.isAgree.toString(), 0);
+          CacheAll.setCookie(CacheConst.IS_AGREE_NEW, this.isAgree.toString(), 0);
         } else {
           this._toastrService.error(result.message);
         }
@@ -207,6 +209,10 @@ export class UserAgreementManagementComponent implements OnInit {
   //#endregion
 
   //#region Method
+
+  decodeTermsAndPrivacyPolicyContent(content: string) {
+    return decodeURIComponent(content)
+  }
 
   //#endregion
 }
