@@ -219,6 +219,9 @@ export class ObjClassExtendManagementComponent implements OnInit {
         let result = rs as ApiReturnModel;
         if (result.code == 0) {
           this.listFuncModule = result.data;
+          this.listFuncModule = this.listFuncModule?.filter((funcModule) =>
+            ['FMITDA', 'FMITCA', 'FMITDL', 'FMCCA'].includes(funcModule?.code)
+          );
         } else {
           if (!this._authService.checkInvalidResponse(result))
             this._toastrService.error(result.message);
