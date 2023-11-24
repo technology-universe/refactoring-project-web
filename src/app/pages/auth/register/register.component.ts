@@ -53,8 +53,6 @@ export class RegisterComponent implements OnInit {
   ngOnInit() {
     // window.localStorage.clear();
     this.checkLoginUser();
-    this._getTermsNew();
-    this._getPrivacyPolicyNew();
     this.registerFormGroup = new FormGroup({
       username: new FormControl('', [Validators.required, Validator.Username]),
       password: new FormControl('', [Validators.required, Validator.Password]),
@@ -85,6 +83,8 @@ export class RegisterComponent implements OnInit {
         'isAgree',
         new FormControl(false, [Validators.required, Validators.requiredTrue])
       );
+      this._getTermsNew();
+      this._getPrivacyPolicyNew();
     }
   }
 

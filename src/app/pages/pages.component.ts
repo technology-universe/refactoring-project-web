@@ -117,6 +117,7 @@ export class PagesComponent implements OnInit {
     // Removing Sidebar, Navbar, Footer for Documentation, Error and Auth pages
     this.isLoginUser = this._authService.isLoginUser();
     this.isEnt = this._authService.isEnt();
+    this.isPOCEnvironment = this._basicService.isPOCEnvironment();
 
     this._routerService.events.subscribe((event) => {
       if (event instanceof NavigationEnd) {
@@ -176,8 +177,10 @@ export class PagesComponent implements OnInit {
       this.showFooter = data;
     });
 
-    this._getTermsNew();
-    this._getPrivacyPolicyNew();
+    if (!this.isPOCEnvironment) {
+      this._getTermsNew();
+      this._getPrivacyPolicyNew();
+    }
   }
 
   //#endregion
@@ -194,7 +197,6 @@ export class PagesComponent implements OnInit {
     });
 
     this.getListMenu();
-    this.isPOCEnvironment = this._basicService.isPOCEnvironment();
 
     const userId = CacheAll.getCookie(CacheConst.USER_ID);
     if (!this.isPOCEnvironment) {
