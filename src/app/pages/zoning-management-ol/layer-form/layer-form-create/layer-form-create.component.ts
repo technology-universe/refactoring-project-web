@@ -515,7 +515,7 @@ export class LayerFormCreateComponent implements OnInit {
         formControl = new FormControl(control.value || 0, Validator.FloatValidator);
       else
         formControl = new FormControl(control.value || '');
-      formGroup.addControl(control.key, formControl);
+      formGroup.setControl(control.key, formControl);
     });
     return formGroup;
   }
