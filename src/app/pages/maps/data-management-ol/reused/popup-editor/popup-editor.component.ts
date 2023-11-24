@@ -445,7 +445,7 @@ export class PopupEditorComponent implements OnInit {
       else {
         let bool = false;
         for (let val of checkValueArr) {
-          if (this._returnData[parent].value === val) {
+          if (this._returnData?.[parent]?.value === val) {
             bool = true;
             break;
           }
