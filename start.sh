@@ -14,7 +14,6 @@ if [ ! -z $API_LGSP ]; then sed -i "s|API_LGSP:[^,]*|API_LGSP:\"$API_LGSP\"|" $m
 if [ ! -z $ARCGIS_SERVER_URL ]; then sed -i "s|ARCGIS_SERVER_URL:[^,]*|ARCGIS_SERVER_URL:\"$ARCGIS_SERVER_URL\"|" $mainFile; fi
 if [ ! -z $ARCGIS_SXD_URL ]; then sed -i "s|ARCGIS_SXD_URL:[^,]*|ARCGIS_SXD_URL:\"$ARCGIS_SXD_URL\"|" $mainFile; fi
 if [ ! -z $MQTT ]; then sed -i "s|MQTT:{.[^}]*}|MQTT:$MQTT|" $mainFile; fi
-if [ ! -z $ENVIRONMENT_TYPE ]; then sed -i "s|ENVIRONMENT_TYPE:{.[^}]*}|ENVIRONMENT_TYPE:$ENVIRONMENT_TYPE|" $mainFile; fi
 
 if [ ! -z $PROJCS ]; then sed -i "s|PROJCS:{.[^}]*}|PROJCS:$PROJCS|" $mainFile; fi
 if [ ! -z $ANDROID_URL ]; then sed -i "s|ANDROID_URL:[^}|,]*|ANDROID_URL:\"$ANDROID_URL\"|" $mainFile; fi
@@ -31,6 +30,7 @@ if [ ! -z $MIN_ZOOM ]; then sed -i "s|MIN_ZOOM:[^,|^}]*|MIN_ZOOM:\"$MIN_ZOOM\"|"
 if [ ! -z $MAX_ZOOM ]; then sed -i "s|MAX_ZOOM:[^,|^}]*|MAX_ZOOM:\"$MAX_ZOOM\"|" $mainFile; fi
 if [ ! -z $MAX_RESOLUTION ]; then sed -i "s|MAX_RESOLUTION:[^,|^}]*|MAX_RESOLUTION:\"$MAX_RESOLUTION\"|" $mainFile; fi
 if [ ! -z $CUSTOM_GRID ]; then sed -i "s|CUSTOM_GRID:[^,|^}]*|CUSTOM_GRID:\"$CUSTOM_GRID\"|" $mainFile; fi
+if [ ! -z $ENVIRONMENT_TYPE ]; then sed -i "s|ENVIRONMENT_TYPE:[^,|^}]*|ENVIRONMENT_TYPE:\"$ENVIRONMENT_TYPE\"|" $mainFile; fi
 if [ ! -z $PROVINCE_CODE ]; then sed -i "s|PROVINCE_CODE:[^,|^}]*|PROVINCE_CODE:\"$PROVINCE_CODE\"|" $mainFile; fi
 if [ ! -z $PROVINCE_NAME ]; then sed -i "s|PROVINCE_NAME:[^,|^}]*|PROVINCE_NAME:\"$PROVINCE_NAME\"|" $mainFile; fi
 if [ ! -z $DISTRICT_LAYER ]; then sed -i "s|DISTRICT_LAYER:[^,|^}]*|DISTRICT_LAYER:\"$DISTRICT_LAYER\"|" $mainFile; fi
