@@ -103,8 +103,10 @@ export class CategoryComponent implements OnInit {
   ngOnInit(): void {
     this.checkUrl();
     this.initMenu();
-    this._loadListObjClass();
-    // this._loadListObjClassByOtherGroup();
+    if (this._basicService.isActiveForVTU()) {
+      this._loadListObjClass();
+      // this._loadListObjClassByOtherGroup();
+    }
     this.breadcrumb();
   }
 
