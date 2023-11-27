@@ -64,12 +64,14 @@ export class MainComponent implements OnInit {
 
     ngAfterViewInit(): void {
         if (!this.active) this.active = "province";
+        // this.location.replaceState("category-dynamic/shared/1/" + this.active);
         this.location.replaceState("category/shared/1/" + this.active);
         this.tabset.select(this.active);
     }
 
     changeTab($event) {
         this.active = $event.nextId;
+        // this.location.replaceState("category-dynamic/shared/1/" + this.active);
         this.location.replaceState("category/shared/1/" + this.active);
         // change create,update,delete mode
         

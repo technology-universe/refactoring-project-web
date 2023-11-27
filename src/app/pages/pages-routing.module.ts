@@ -52,9 +52,9 @@ const routes: Routes = [
         path: `${SystemRoutingEnum.DATA_MANAGEMENT}-dynamic/maps`,
         canLoad: [AuthGuard, UserAgreementGuard],
         loadChildren: () =>
-          import('./maps-dynamic/data-management-ol/data-management.module').then(
-            (m) => m.DataManagementModule
-          ),
+          import(
+            './maps-dynamic/data-management-ol/data-management.module'
+          ).then((m) => m.DataManagementModule),
       },
       {
         path: `${SystemRoutingEnum.DATA_MANAGEMENT}/extended`,
@@ -85,12 +85,6 @@ const routes: Routes = [
         canLoad: [AuthGuard, UserAgreementGuard],
         loadChildren: () =>
           import('./category/category.module').then((m) => m.CategoryModule),
-      },
-      {
-        path: SystemRoutingEnum.CATEGORY + '-dynamic',
-        canLoad: [AuthGuard, UserAgreementGuard],
-        loadChildren: () =>
-          import('./category-dynamic/category.module').then((m) => m.CategoryModule),
       },
       {
         path: SystemRoutingEnum.STATISTIC,
@@ -171,9 +165,7 @@ const routes: Routes = [
       {
         path: SystemRoutingEnum.INTRODUCE,
         loadChildren: () =>
-          import('./introduce/introduce.module').then(
-            (m) => m.IntroduceModule
-          ),
+          import('./introduce/introduce.module').then((m) => m.IntroduceModule),
       },
       { path: '**', redirectTo: SystemRoutingEnum.ERROR },
     ],
