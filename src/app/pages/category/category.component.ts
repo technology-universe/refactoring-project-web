@@ -138,6 +138,7 @@ export class CategoryComponent implements OnInit {
                 name: objClass.name,
                 url: this.categoryPathName,
                 category: '',
+                iconUrl: objClass.iconUrl
               } as any;
 
               return result;

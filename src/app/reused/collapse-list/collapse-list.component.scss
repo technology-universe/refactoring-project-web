@@ -231,3 +231,27 @@
     }
   }
 }
+
+.nav-link {
+  span {
+    &.avatar-title {
+      transition: 0.4s;
+  
+      em {
+        transition: 0.4s;
+      }
+    }
+  }
+  
+  &:hover {
+    span {
+      &.avatar-title {
+        background-color: #49CC90 !important;
+    
+        em {
+          color: #f8f9fa !important;
+        }
+      }
+    }
+  }
+}

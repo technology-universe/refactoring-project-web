@@ -12,8 +12,14 @@
                     <li class="nav-item"> 
                         <div class="row">
                             <a class="nav-link" title="{{child.name}}" (click)="routingToURL(child)" [ngClass]="{'active': checkActive(child)}">
-                                <em class="mdi mdi-file-document text-success mr-2"></em>
-                                <span class="text-overflow">{{child.name | translate}}</span>
+                                
+                                <img *ngIf="child.iconUrl" src="{{child.iconUrl}}" class="avatar-title img-fluid layerlist-img" alt="">
+                                <span *ngIf="!child.iconUrl" class="avatar-title bg-light">
+                                    <em class="mdi mdi-file-document text-success mdi-24px"></em>
+                                </span>
+
+                                <!-- <em class="mdi mdi-file-document text-success mr-2"></em> -->
+                                <span class="text-overflow pl-2">{{child.name | translate}}</span>
                             </a>
                         </div>
                         
