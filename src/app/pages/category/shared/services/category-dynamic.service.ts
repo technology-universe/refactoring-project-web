@@ -9,7 +9,8 @@ import { CategoryMenuModel, MenuModel } from '../models/category.model';
   providedIn: 'root'
 })
 export class CategoryDynamicService {
-  private readonly _PARENT_MENU = 'category-dynamic/';
+  // private readonly _PARENT_MENU = 'category-dynamic/';
+  private readonly _PARENT_MENU = 'category/';
   catApiUrl = environment.CAT_API_URL;
   //auth
   token: string;
