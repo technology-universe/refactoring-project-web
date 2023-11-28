@@ -26,6 +26,7 @@ import { PermissionType } from '@app/core/services/permission/enums/permission.e
 import { DecimalPipe } from '@angular/common';
 import { ObjectFieldShowType } from '@app/shared/enums/object-field-show-type.enum';
 import { Subscription } from 'rxjs';
+import { PopupFilterComponent } from './popup-filter/popup-filter.component';
 
 @Component({
   selector: 'search-widget',
@@ -35,6 +36,8 @@ import { Subscription } from 'rxjs';
 })
 export class SearchWidgetComponent implements OnInit {
   //#region Input, Output
+  
+  @ViewChild(PopupFilterComponent) _popupFilter: PopupFilterComponent;
 
   @Input() set inputCurrentRole(value: string) {
     this._currentRole = value;
@@ -107,6 +110,7 @@ export class SearchWidgetComponent implements OnInit {
 
   isSearching: boolean = false;
   searchKey: string = '';
+  listCriterion: any;
   selectboxTitle: string = 'search-widget-selectbox_title';
 
   selectedDrawSearchType: string = '';
@@ -169,6 +173,7 @@ export class SearchWidgetComponent implements OnInit {
   handleSelectLayer(typeOfSearch, $event) {
     this.clearAttributesSearch();
     this.handleClearDrawSearch();
+    this._popupFilter.close();
 
     this.page = 1;
     this.selectedLayer = $event.data as LayerListModel;
@@ -203,6 +208,27 @@ export class SearchWidgetComponent implements OnInit {
 
   handleKeyUpSearch($event) {
     this.searchKey = $event.search_string;
+  }
+
+  handleOpenFilterPopup() {
+    if(this._popupFilter.isHiddenPopup) this._popupFilter.open(this.widgetSize, this.selectedLayer);
+    else this._popupFilter.close();
+  }
+
+  handleFilter($event) {
+    this.listCriterion = $event;
+    this.loadSearchData(
+      this.selectedLayer.code,
+      this.selectedLayer.subCode,
+      this.page,
+      this.sort,
+      this.sortBy,
+      this.searchKey
+    );
+  }
+
+  handleSelectFilter($event) {
+    this.listCriterion = $event;
   }
 
   handleSubmitSearchAttributes() {
@@ -276,12 +302,12 @@ export class SearchWidgetComponent implements OnInit {
     page: number,
     sort: string,
     sortBy: string,
-    searchKey: string
+    searchKey: string,
   ) {
     this.isSearching = true;
 
     this.searchService
-      .searchListPaging(code, subCode, page, sort, sortBy, searchKey)
+      .searchListPaging(code, subCode, page, sort, sortBy, searchKey, this.listCriterion)
       .subscribe(
         (rs) => {
           this.isSearching = false;

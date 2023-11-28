@@ -20,6 +20,8 @@ import { ImportExcelComponent } from './widgets/editor-widget/import-excel/impor
 import { HandmadeComponent } from './widgets/editor-widget/handmade/handmade.component';
 import { NgxCaptureModule } from 'ngx-capture';
 import { PopupSummaryComponent } from './reused/popup-summary/popup-summary.component';
+import { PopupFilterComponent } from './widgets/search-widget/popup-filter/popup-filter.component';
+import { AutoFormModule } from '@app/reused/auto-form/auto-form.module';
 
 @NgModule({
   declarations: [
@@ -35,6 +37,7 @@ import { PopupSummaryComponent } from './reused/popup-summary/popup-summary.comp
     ImportExcelComponent,
     HandmadeComponent,
     PopupSummaryComponent,
+    PopupFilterComponent,
   ],
   imports: [
     CommonModule,
@@ -45,6 +48,7 @@ import { PopupSummaryComponent } from './reused/popup-summary/popup-summary.comp
     LinkTableMngModule,
     MapSharedModule,
     NgxCaptureModule,
+    AutoFormModule
   ],
 })
 export class DataManagementModule {}

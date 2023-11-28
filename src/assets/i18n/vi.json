@@ -160,6 +160,7 @@
     "global_measure-distance": "Đo khoảng cách",
     "global_measure-area": "Đo diện tích",
     "global_filter": "Lọc",
+    "global_filter-title": "Tiêu chí lọc",
     "global_config": "Cấu hình",
     "global_point": "Dạng điểm",
     "global_polygon": "Dạng vùng",

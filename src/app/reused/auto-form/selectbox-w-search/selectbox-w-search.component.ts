@@ -24,6 +24,7 @@ export class SelectboxSingleChoiceSearchComponent implements OnInit {
   @Input() displayField: string;
 
   @Input() searchId: any;
+  @Input() placeholder: string;
   @Input() title: string;
   @Input() disabled: boolean;
   @Input() valueAll: boolean = false;
@@ -70,10 +71,10 @@ export class SelectboxSingleChoiceSearchComponent implements OnInit {
       this._pubSubService.onSelectSelectboxSubjectEvent.subscribe((data) => {
         this.formData = data;
         this.url = this.apiUrl;
-        if (this.parentCmbUI.code && this.formData[this.parentCmbUI.code]) {
+        if (this.parentCmbUI?.code && this.formData[this.parentCmbUI?.code]) {
           this.url = this.apiUrl.replace(
-            `{${this.parentCmbUI.queryParam}}`,
-            this.formData[this.parentCmbUI.code].value
+            `{${this.parentCmbUI?.queryParam}}`,
+            this.formData[this.parentCmbUI?.code].value
           );
           this._loadData();
         }
@@ -85,6 +86,7 @@ export class SelectboxSingleChoiceSearchComponent implements OnInit {
   //#region Lifecycle Hook
 
   ngOnInit(): void {
+    this.placeholder = this._translateService.instant('global_selectbox-title');
     if (typeof this.disabled != 'boolean') this.disabled = false;
     this.firstTitle = this.title;
     if (!this.searchId) this.searchId = Basic.uuidGenerator();
@@ -93,15 +95,14 @@ export class SelectboxSingleChoiceSearchComponent implements OnInit {
     this.valueField = this.valueField ?? 'code';
     this.displayField = this.displayField ?? 'name';
 
-    if (!this.title)
-      this.title = this._translateService.instant('global_selectbox-title');
+    if (!this.title) this.title = this.placeholder;
     if (this.currentValue === undefined || this.currentValue === null)
       this.currentValue = '';
     this.url = this.apiUrl;
-    if (this.parentCmbUI.code && this.formData[this.parentCmbUI.code]) {
+    if (this.parentCmbUI?.code && this.formData[this.parentCmbUI?.code]) {
       this.url = this.apiUrl.replace(
-        `{${this.parentCmbUI.queryParam}}`,
-        this.formData[this.parentCmbUI.code].value
+        `{${this.parentCmbUI?.queryParam}}`,
+        this.formData[this.parentCmbUI?.code].value
       );
     }
     this._loadData();
