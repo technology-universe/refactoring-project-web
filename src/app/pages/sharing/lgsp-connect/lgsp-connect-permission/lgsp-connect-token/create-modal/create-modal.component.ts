@@ -1,14 +1,11 @@
 import { Component, OnInit, Output, EventEmitter, ViewChild } from '@angular/core';
 import { NgbModal, ModalDismissReasons, NgbModalRef } from '@ng-bootstrap/ng-bootstrap';
-import { UserService } from '../../../../shared/services/user.service';
 import { ToastrService } from 'ngx-toastr';
 import { TranslateService } from '@ngx-translate/core';
 import { ApiReturnModel } from '@shared/models/global.model';
-import { RoleModel } from "@shared/models/auth.model";
 import { FormControl, FormGroup, Validators } from '@angular/forms';
-import { UsersModel } from '../../../../shared/models/user.model';
 import { AuthService } from '@app/core/services/auth/auth.service';
-import { NavigationEnd, Router } from '@angular/router';
+import { Router } from '@angular/router';
 import { LgspService } from '@app/pages/system-management/shared/services/lgsp.service';
 
 @Component({

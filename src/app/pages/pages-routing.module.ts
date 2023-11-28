@@ -93,11 +93,11 @@ const routes: Routes = [
           import('./statistic/statistic.module').then((m) => m.StatisticModule),
       },
       {
-        path: SystemRoutingEnum.DATA_SHARING,
+        path: SystemRoutingEnum.SHARING,
         canLoad: [AdminGuard, UserAgreementGuard],
         loadChildren: () =>
-          import('./data-sharing/data-sharing.module').then(
-            (m) => m.DataSharingModule
+          import('./sharing/sharing.module').then(
+            (m) => m.SharingModule
           ),
       },
       {

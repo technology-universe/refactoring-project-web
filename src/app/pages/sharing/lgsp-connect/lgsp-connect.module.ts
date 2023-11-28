@@ -11,13 +11,13 @@ import { LgspConnectPermissionComponent } from './lgsp-connect-permission/lgsp-c
 import { LgspConnectComponent } from './lgsp-connect.component';
 import { TreeModule } from 'primeng/tree';
 import { TreeTableModule } from 'primeng/treetable';
-import { PermissionModule } from "../permission/permission.module";
 import { LgspConnectTokenComponent } from './lgsp-connect-permission/lgsp-connect-token/lgsp-connect-token.component';
 import { CreateModalComponent } from './lgsp-connect-permission/lgsp-connect-token/create-modal/create-modal.component';
 import { DetailModalComponent } from './lgsp-connect-permission/lgsp-connect-token/detail-modal/detail-modal.component';
 import { NgbCollapseModule } from '@ng-bootstrap/ng-bootstrap';
 import { NgbModule }
 from '@ng-bootstrap/ng-bootstrap';
+import { PermissionModule } from '@app/pages/system-management/permission/permission.module';
 @NgModule({
     declarations: [CreateComponent, LgspConnectPermissionComponent, DetailComponent, LgspConnectComponent, LgspConnectTokenComponent, CreateModalComponent, DetailModalComponent],
     imports: [
