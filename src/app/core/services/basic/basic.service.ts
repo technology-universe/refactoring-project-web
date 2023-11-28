@@ -207,30 +207,30 @@ export class BasicService {
   }
 
   renderDisplayValue(dataType, data) {
-    switch (dataType) {
+    switch (dataType?.toLowerCase()) {
       case 'int':
       case 'long':
       case 'float':
       case 'double':
         return this._decimalPipe.transform(data, '1.0-10');
 
-      case 'Date':
+      case 'date':
         return this._datePipe.transform(data, 'dd/MM/yyyy');
 
       case 'Time':
         return this._datePipe.transform(data, 'HH:mm:ss');
 
-      case 'DateTime':
+      case 'datetime':
         return this._datePipe.transform(data, 'dd/MM/yyyy HH:mm:ss');
 
-      case 'Shape<double[]>':
-      case 'Shape<double[][]>':
-      case 'Shape<double[][][]>':
+      case 'shape<double[]>':
+      case 'shape<double[][]>':
+      case 'shape<double[][][]>':
       case 'string':
         return data;
 
       default:
-        if (dataType.startsWith('List<')) {
+        if (dataType.startsWith('list<')) {
           return '...';
         }
         return data?.name ?? '';
