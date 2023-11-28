@@ -131,6 +131,10 @@ export const Constant = {
     SM_LOG_GET_LIST_OFMINE: 'SysUserLog/ofMine?searchKey={searchKey}',
     SM_LOG_LIST_PAGING_OFMINE: 'SysUserLog/ofMine/listPaging?pageIndex={page}&sortOrder={sort}&sortBy={sortBy}&searchKey={searchKey}',
     SM_LOG_EXPORT_EXCEL_OFMINE: 'SysUserLog/ofMine/exportExcel',
+    // LOG USER REQUIREMENT
+    SM_LOG_USER_REQUIREMENT_GET_LIST: 'SysUserRequest?searchKey={searchKey}',
+    SM_LOG_USER_REQUIREMENT_LIST_PAGING: 'SysUserRequest/listPaging?pageIndex={page}&sortOrder={sort}&sortBy={sortBy}&searchKey={searchKey}',
+    SM_LOG_USER_REQUIREMENT_RD: 'SysUserRequest/{id}',
     //ACCESS LOG
     SM_ACCESS_LOG_GET_LIST: 'accessLog?searchKey={searchKey}',
     SM_ACCESS_LOG_LIST_PAGING: 'accessLog/listPaging?pageIndex={page}&sortOrder={sort}&sortBy={sortBy}&searchKey={searchKey}',

@@ -11,6 +11,8 @@ export class LogService {
   
   constructor( private http: HttpClient) { }
 
+  //#region Log System
+
   getListPagingSystemLogs(page: number, sort: string, sortBy:string, searchKey: string, fromDate: string, toDate: string, objClassCode: string, objClassSubCode: string){
     let url = this.systemApiUrl.concat(Constant.SM_LOG_LIST_PAGING)
                                 .replace("{page}", "" + page)
@@ -48,4 +50,32 @@ export class LogService {
     return this.http.get(url);
   }
 
+  //#endregion
+
+  //#region Log User Requirement
+
+  getListPagingLogUserRequirements(page: number, sort: string, sortBy:string, searchKey: string, fromDate: string, toDate: string){
+    let url = this.systemApiUrl.concat(Constant.SM_LOG_USER_REQUIREMENT_LIST_PAGING)
+                                .replace("{page}", "" + page)
+                                .replace("{sort}", sort)
+                                .replace("{sortBy}", sortBy)
+                                .replace("{searchKey}", searchKey);
+                                
+    if (fromDate) url = url.concat("&fromDate=" + fromDate);
+    if (toDate) url = url.concat("&toDate=" + toDate);
+
+    return this.http.get(url);
+  }
+
+  getLogUserRequirementDetail(id: string){
+    const url = this.systemApiUrl.concat(Constant.SM_LOG_USER_REQUIREMENT_RD).replace("{id}", "" + id);
+    return this.http.get(url);
+  }
+
+  fishLogUserRequirementTask(id: string){
+    const url = this.systemApiUrl.concat(Constant.SM_LOG_USER_REQUIREMENT_RD).replace("{id}", "" + id);
+    return this.http.get(url);
+  }
+
+  //#endregion
 }
