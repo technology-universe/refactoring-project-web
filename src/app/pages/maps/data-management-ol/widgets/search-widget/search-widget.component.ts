@@ -356,6 +356,7 @@ export class SearchWidgetComponent implements OnInit {
     this.selectedLayer = null;
     this.clearAttributesSearch();
     this.handleClearDrawSearch();
+    this._popupFilter.close();
     this.onClose.emit();
   }
 
