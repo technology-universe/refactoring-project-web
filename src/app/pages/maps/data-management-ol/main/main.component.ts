@@ -1098,6 +1098,7 @@ export class MainComponent implements AfterViewInit {
 
   handleClosePopupData() {
     this.mapService.removeFeature(this._singleHighlightLayer?.getSource());
+    this.basicService.setParamsURL({});
   }
 
   handleClosePopupUpdate() {
