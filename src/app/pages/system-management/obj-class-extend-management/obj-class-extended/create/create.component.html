@@ -41,34 +41,6 @@
         </div>
       </div>
       <div class="row mb-1 pt-0 pb-0">
-        <label for="codeOnDb" class="col-form-p col-lg-4 col-md-5 mt-2 pt-2"
-          >{{ 'obj-class-management-field_code_on_db' | translate
-          }}<required-notify></required-notify>:</label
-        >
-        <div class="col-lg-8 col-md-7">
-          <input
-            type="text"
-            class="form-control form-control-lg"
-            id="codeOnDb"
-            formControlName="codeOnDb"
-            placeholder="{{
-              'obj-class-management-field_code_on_db' | translate
-            }}"
-          />
-          <div
-            *ngIf="codeOnDb.invalid && (codeOnDb.dirty || codeOnDb.touched)"
-            class="error-status"
-          >
-            <div *ngIf="codeOnDb.errors.required">
-              {{ 'validate-code_require' | translate }}
-            </div>
-            <div *ngIf="!codeOnDb.errors.required && codeOnDb.invalid">
-              {{ 'validate-code_invalid_alphanumeric' | translate }}
-            </div>
-          </div>
-        </div>
-      </div>
-      <div class="row mb-1 pt-0 pb-0">
         <label for="name" class="col-form-p col-lg-4 col-md-5 mt-2 pt-2"
           >{{ 'global_name' | translate
           }}<required-notify></required-notify>:</label
@@ -94,68 +66,6 @@
           </div>
         </div>
       </div>
-      <div class="row mb-1 pt-0 pb-0">
-        <label for="nameEn" class="col-form-p col-lg-4 col-md-5 mt-2 pt-2"
-          >{{ 'global_name_en' | translate
-          }}:</label
-        >
-        <div class="col-lg-8 col-md-7">
-          <input
-            type="text"
-            class="form-control form-control-lg"
-            id="nameEn"
-            formControlName="nameEn"
-            placeholder="{{ 'global_name_en' | translate }}"
-          />
-          <div
-            *ngIf="nameEn.invalid && (nameEn.dirty || nameEn.touched)"
-            class="error-status"
-          >
-            <div *ngIf="nameEn.invalid">
-              {{ 'validate-name_en_invalid' | translate }}
-            </div>
-          </div>
-        </div>
-      </div>
-      <!-- <div class="row mb-1 pt-0 pb-0">
-                <label for="required" class="col-form-p col-lg-4 col-md-5 mt-2 pt-2">{{'data_sharing-required' | translate}}<required-notify></required-notify>:</label>
-                <div class="col-lg-8 col-md-7">
-                    <select formControlName="required" class="form-control custom-select edit-form" name="required" [attr.disabled]="(data.required == 2 || data.required == 3) ? true : null">
-                        <option value="">{{'data_sharing-select_required' | translate}}</option> 
-                        <option value="0">{{'global_optional' | translate}}</option>
-                        <option value="1">{{'global_required' | translate}}</option>       
-                        <option [hidden]="data.required === 0 || data.required === 1" value="2">{{'global_optional' | translate}}</option>
-                        <option [hidden]="data.required === 0 || data.required === 1" value="3">{{'global_required' | translate}}</option>                     
-                    </select>
-                    <div *ngIf="required.invalid && (required.dirty || required.touched)" class="error-status">
-                        <div *ngIf="required.errors.required">
-                            {{'validate-required_require' | translate}}
-                        </div>
-                    </div>
-                </div>
-            </div> -->
-      <!-- <div class="row mb-1 pt-0 pb-0">
-        <label
-          for="objClassGroupId"
-          class="col-form-p col-lg-4 col-md-5 mt-2 pt-2"
-          >{{ 'group-obj-class-management-field' | translate
-          }}<required-notify></required-notify>:</label
-        >
-        <div class="col-lg-8 col-md-7">
-          <select
-            formControlName="objClassGroupId"
-            class="form-control custom-select edit-form"
-            name="objClassGroupId"
-          >
-            <option
-              *ngFor="let groupObjClass of listGroupObjClass"
-              [ngValue]="groupObjClass.id"
-            >
-              {{ groupObjClass.name | translate }}
-            </option>
-          </select>
-        </div>
-      </div> -->
       <div class="row mb-1 pt-0 pb-0">
         <label
           for="funcModuleCode"
@@ -201,12 +111,39 @@
         >
         <div class="col-lg-8 col-md-7">
           <select
+            #hasShapeCombobox
             formControlName="hasShape"
             class="form-control custom-select edit-form"
             name="hasShape"
           >
             <option value="1">{{ 'global_true' | translate }}</option>
             <option value="0">{{ 'global_false' | translate }}</option>
+          </select>
+        </div>
+      </div>
+      <div
+        *ngIf="handleHasShapeComboboxChange(hasShapeCombobox)"
+        class="row mb-1 pt-0 pb-0"
+      >
+        <label for="shapeType" class="col-form-p col-lg-4 col-md-5 mt-2 pt-2"
+          >{{ 'obj-class-management-field_shape_type' | translate
+          }}<required-notify></required-notify>:</label
+        >
+        <div class="col-lg-8 col-md-7">
+          <select
+            formControlName="shapeType"
+            class="form-control custom-select edit-form"
+            name="shapeType"
+          >
+            <option [value]="DRAW_TYPE.Point">
+              {{ 'obj-class-management-field_shape_type-point' | translate }}
+            </option>
+            <option [value]="DRAW_TYPE.LineString">
+              {{ 'obj-class-management-field_shape_type-polyline' | translate }}
+            </option>
+            <option [value]="DRAW_TYPE.Polygon">
+              {{ 'obj-class-management-field_shape_type-polygon' | translate }}
+            </option>
           </select>
         </div>
       </div>
@@ -252,20 +189,6 @@
           </select>
         </div>
       </div>
-      <!-- <div class="row mb-1 pt-0 pb-0">
-                <label for="seq" class="col-form-p col-lg-4 col-md-5 mt-2 pt-2">{{'data_sharing-seq_numnber' | translate}}<required-notify></required-notify>:</label>
-                <div class="col-lg-8 col-md-7">
-                    <input type="number" class="form-control form-control-lg" id="seq" formControlName="seq" placeholder="{{'data_sharing-seq_numnber' | translate}}">
-                    <div *ngIf="seq.invalid && (seq.dirty || seq.touched)" class="error-status">
-                        <div *ngIf="seq.errors.required">
-                            {{'validate-seq_numnber_require' | translate}}
-                        </div>
-                        <div *ngIf="!seq.errors.required && seq.invalid">
-                            {{'validate-seq_numnber_invalid' | translate}}
-                        </div>
-                    </div>
-                </div>
-            </div> -->
     </form>
   </div>
   <div class="modal-footer bg-white">

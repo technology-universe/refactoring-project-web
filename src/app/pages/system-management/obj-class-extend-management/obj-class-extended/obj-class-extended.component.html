@@ -39,17 +39,14 @@
             >
               <thead class="table-light header-table-fix">
                 <tr class="text-center">
+                  <th class="action-col">
+                    {{ 'global_action' | translate }}
+                  </th>
                   <th>
                     {{ 'obj-class-management-field_code' | translate }}
                   </th>
                   <th>
-                    {{ 'obj-class-management-field_code_on_db' | translate }}
-                  </th>
-                  <th>
                     {{ 'obj-class-management-field_name' | translate }}
-                  </th>
-                  <th>
-                    {{ 'obj-class-management-field_name_en' | translate }}
                   </th>
                   <th>
                     {{
@@ -71,13 +68,33 @@
                   <th class="row-w-120">
                     {{ 'obj-class-management-field_allow_statistic' | translate }}
                   </th>
-                  <th class="action-col">
-                    {{ 'global_action' | translate }}
-                  </th>
                 </tr>
               </thead>
               <tbody>
-                <tr *ngFor="let objClass of listObjClass">
+                <tr *ngFor="let objClass of listObjClass">                  
+                  <td class="text-center">
+                    <button
+                      class="btn btn-action"
+                      title="{{ 'sidebar-menu-system_management_field-config-obj-class' | translate }}"
+                      (click)="handledesign(objClass)"
+                    >
+                      <span class="mdi mdi-form-textbox text-success"></span>
+                    </button>
+                    <button
+                      class="btn btn-action"
+                      title="{{ 'global_edit' | translate }}"
+                      (click)="handleUpdate(objClass)"
+                    >
+                      <span class="mdi mdi-pencil text-primary"></span>
+                    </button>
+                    <button
+                      class="btn btn-action"
+                      title="{{ 'global_delete' | translate }}"
+                      (click)="handleDelete(objClass)"
+                    >
+                      <span class="mdi mdi-delete text-danger"></span>
+                    </button>
+                  </td>
                   <td class="text-center">
                     <ng-container *ngIf="objClass.code">
                       {{ objClass.code }}
@@ -89,30 +106,10 @@
                     </ng-container>
                   </td>
                   <td class="text-center">
-                    <ng-container *ngIf="objClass.codeOnDb">
-                      {{ objClass.codeOnDb }}
-                    </ng-container>
-                    <ng-container *ngIf="!objClass.codeOnDb">
-                      <p class="mb-1 not-found-content">
-                        {{ 'global_no-infor' | translate }}
-                      </p>
-                    </ng-container>
-                  </td>
-                  <td class="text-center">
                     <ng-container *ngIf="objClass.name">
                       {{ objClass.name }}
                     </ng-container>
                     <ng-container *ngIf="!objClass.name">
-                      <p class="mb-1 not-found-content">
-                        {{ 'global_no-infor' | translate }}
-                      </p>
-                    </ng-container>
-                  </td>
-                  <td class="text-center">
-                    <ng-container *ngIf="objClass.nameEn">
-                      {{ objClass.nameEn }}
-                    </ng-container>
-                    <ng-container *ngIf="!objClass.nameEn">
                       <p class="mb-1 not-found-content">
                         {{ 'global_no-infor' | translate }}
                       </p>
@@ -236,29 +233,6 @@
                         {{ 'global-not_allow' | translate }}
                       </p>
                     </ng-container>
-                  </td>
-                  <td class="text-center">
-                    <button
-                      class="btn btn-action"
-                      title="{{ 'sidebar-menu-system_management_field-config-obj-class' | translate }}"
-                      (click)="handledesign(objClass)"
-                    >
-                      <span class="mdi mdi-form-textbox text-success"></span>
-                    </button>
-                    <button
-                      class="btn btn-action"
-                      title="{{ 'global_edit' | translate }}"
-                      (click)="handleUpdate(objClass)"
-                    >
-                      <span class="mdi mdi-pencil text-primary"></span>
-                    </button>
-                    <button
-                      class="btn btn-action"
-                      title="{{ 'global_delete' | translate }}"
-                      (click)="handleDelete(objClass)"
-                    >
-                      <span class="mdi mdi-delete text-danger"></span>
-                    </button>
                   </td>
                 </tr>
               </tbody>

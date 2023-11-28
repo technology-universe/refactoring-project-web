@@ -11,6 +11,7 @@ import { CreateObjClassComponent } from './create/create.component';
 import { ObjClassV2Model } from '@app/shared/models/main.model';
 import { ListPagingModel } from '@app/shared/models/global.model';
 import { FuncModuleModel } from '../../shared/models/permission.model';
+import { DrawType } from '@app/core/map-ol/enums/drawType';
 
 @Component({
   selector: 'obj-class-selection',
@@ -37,6 +38,12 @@ export class ObjClassSelectionComponent implements OnInit {
   @Output() onSearch = new EventEmitter<string>();
 
   @ViewChild(CreateObjClassComponent) createModal: CreateObjClassComponent;
+
+  //#endregion
+
+  //#region Constant
+
+  readonly DRAW_TYPE = DrawType;
 
   //#endregion
 

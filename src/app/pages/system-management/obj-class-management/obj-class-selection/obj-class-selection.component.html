@@ -2,14 +2,13 @@
   <div class="card-body">
     <div class="detail-page">
       <div class="title">
-        <span>{{
-          'obj-class-management_title' | translate
-        }}</span>
+        <span>{{ 'obj-class-management_title' | translate }}</span>
         <div class="group-right-items">
           <button
             class="btn btn-primary"
             (click)="handleCreate()"
-            title="{{ 'global_create' | translate }}">
+            title="{{ 'global_create' | translate }}"
+          >
             <em class="mdi mdi-plus"></em> {{ 'global_create' | translate }}
           </button>
         </div>
@@ -40,6 +39,9 @@
           >
             <thead class="table-light header-table-fix">
               <tr>
+                <th class="text-center row-w-80">
+                  {{ 'global_action' | translate }}
+                </th>
                 <th class="text-center">
                   {{ 'obj-class-management-field_code' | translate }}
                 </th>
@@ -48,9 +50,6 @@
                 </th>
                 <th class="text-center">
                   {{ 'obj-class-management-field_name' | translate }}
-                </th>
-                <th class="text-center">
-                  {{ 'obj-class-management-field_name_en' | translate }}
                 </th>
                 <th class="text-center">
                   {{
@@ -69,13 +68,29 @@
                 <th class="text-center row-w-120">
                   {{ 'obj-class-management-field_allow_statistic' | translate }}
                 </th>
-                <th class="text-center row-w-80">
-                  {{ 'global_action' | translate }}
+                <th class="text-center row-w-140">
+                  {{ 'obj-class-management-field_shape_type' | translate }}
                 </th>
               </tr>
             </thead>
             <tbody>
               <tr *ngFor="let objClass of listObjClass">
+                <td class="text-center">
+                  <button
+                    class="btn btn-action"
+                    title="{{ 'global_edit' | translate }}"
+                    (click)="handleUpdate(objClass)"
+                  >
+                    <span class="mdi mdi-pencil text-primary"></span>
+                  </button>
+                  <button
+                    class="btn btn-action"
+                    title="{{ 'global_delete' | translate }}"
+                    (click)="handleDelete(objClass)"
+                  >
+                    <span class="mdi mdi-delete text-danger"></span>
+                  </button>
+                </td>
                 <td class="text-center">
                   <ng-container *ngIf="objClass.code">
                     {{ objClass.code }}
@@ -101,16 +116,6 @@
                     {{ objClass.name }}
                   </ng-container>
                   <ng-container *ngIf="!objClass.name">
-                    <p class="mb-1 not-found-content">
-                      {{ 'global_no-infor' | translate }}
-                    </p>
-                  </ng-container>
-                </td>
-                <td class="text-center">
-                  <ng-container *ngIf="objClass.nameEn">
-                    {{ objClass.nameEn }}
-                  </ng-container>
-                  <ng-container *ngIf="!objClass.nameEn">
                     <p class="mb-1 not-found-content">
                       {{ 'global_no-infor' | translate }}
                     </p>
@@ -212,27 +217,41 @@
                   </ng-container>
                 </td>
                 <td class="text-center">
-                  <button
-                    class="btn btn-action"
-                    title="{{ 'global_edit' | translate }}"
-                    (click)="handleUpdate(objClass)"
+                  <ng-container *ngIf="objClass.shapeType === DRAW_TYPE.Point">
+                    <label>{{
+                      'obj-class-management-field_shape_type-point' | translate
+                    }}</label>
+                  </ng-container>
+                  <ng-container
+                    *ngIf="objClass.shapeType === DRAW_TYPE.LineString"
                   >
-                    <span class="mdi mdi-pencil text-primary"></span>
-                  </button>
-                  <button
-                    class="btn btn-action"
-                    title="{{ 'global_delete' | translate }}"
-                    (click)="handleDelete(objClass)"
+                    <label>{{
+                      'obj-class-management-field_shape_type-polyline'
+                        | translate
+                    }}</label>
+                  </ng-container>
+                  <ng-container
+                    *ngIf="objClass.shapeType === DRAW_TYPE.Polygon"
                   >
-                    <span class="mdi mdi-delete text-danger"></span>
-                  </button>
+                    <label>{{
+                      'obj-class-management-field_shape_type-polygon'
+                        | translate
+                    }}</label>
+                  </ng-container>
+                  <ng-container *ngIf="!objClass.shapeType">
+                    <p class="mb-1 not-found-content">
+                      {{ 'global-not_allow' | translate }}
+                    </p>
+                  </ng-container>
                 </td>
               </tr>
             </tbody>
           </table>
         </perfect-scrollbar>
         <div class="mt-2" *ngIf="listObjClass.length == 0">
-          <em class="not-found-content">{{ 'global_not-found' | translate }}</em>
+          <em class="not-found-content">{{
+            'global_not-found' | translate
+          }}</em>
         </div>
       </div>
     </div>

@@ -142,7 +142,7 @@ export class ObjFieldConfigComponent implements OnInit {
 
 
   createObjField(){
-    this._createModal.open(this.selectedLayer.code);
+    this._createModal.open(this.selectedLayer.code, this.layerAttributes.length);
   }
 
   submit($event){

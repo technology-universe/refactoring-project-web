@@ -63,13 +63,13 @@
                     <th scope="col" class="index-col">
                       {{ 'global_seq-number' | translate }}
                     </th>
+                    <th class="action-col">
+                      {{ 'global_action' | translate }}
+                    </th>
                     <th scope="col">{{ 'global_code' | translate }}</th>
                     <th scope="col">{{ 'global_name' | translate }}</th>
                     <th scope="col">
                       {{ 'global_name_en' | translate }}
-                    </th>
-                    <th class="action-col">
-                      {{ 'global_action' | translate }}
                     </th>
                   </tr>
                 </thead>
@@ -77,23 +77,6 @@
                   <tr *ngFor="let groupObjClass of listGroupObjClass">
                     <td *ngIf="groupObjClass.seq" class="text-center">
                       {{ groupObjClass.seq }}
-                    </td>
-                    <td *ngIf="!groupObjClass.seq" class="text-center not-found-content">
-                      <em>{{ 'global_no-infor' | translate }}</em>
-                    </td>
-                    <td *ngIf="groupObjClass.code" class="text-center">{{ groupObjClass.code }}</td>
-                    <td *ngIf="!groupObjClass.code" class="text-center not-found-content">
-                      <em>{{ 'global_no-infor' | translate }}</em>
-                    </td>
-                    <td *ngIf="groupObjClass.name" class="text-center">{{ groupObjClass.name }}</td>
-                    <td *ngIf="!groupObjClass.name" class="text-center not-found-content">
-                      <em>{{ 'global_no-infor' | translate }}</em>
-                    </td>
-                    <td *ngIf="groupObjClass.nameEn" class="text-center">
-                      {{ groupObjClass.nameEn }}
-                    </td>
-                    <td *ngIf="!groupObjClass.nameEn" class="text-center not-found-content">
-                      <em>{{ 'global_no-infor' | translate }}</em>
                     </td>
                     <td class="text-center" ngbDropdown display="static">
                       <button
@@ -117,6 +100,23 @@
                       >
                         <span class="mdi mdi-delete text-danger"></span>
                       </button>
+                    </td>
+                    <td *ngIf="!groupObjClass.seq" class="text-center not-found-content">
+                      <em>{{ 'global_no-infor' | translate }}</em>
+                    </td>
+                    <td *ngIf="groupObjClass.code" class="text-center">{{ groupObjClass.code }}</td>
+                    <td *ngIf="!groupObjClass.code" class="text-center not-found-content">
+                      <em>{{ 'global_no-infor' | translate }}</em>
+                    </td>
+                    <td *ngIf="groupObjClass.name" class="text-center">{{ groupObjClass.name }}</td>
+                    <td *ngIf="!groupObjClass.name" class="text-center not-found-content">
+                      <em>{{ 'global_no-infor' | translate }}</em>
+                    </td>
+                    <td *ngIf="groupObjClass.nameEn" class="text-center">
+                      {{ groupObjClass.nameEn }}
+                    </td>
+                    <td *ngIf="!groupObjClass.nameEn" class="text-center not-found-content">
+                      <em>{{ 'global_no-infor' | translate }}</em>
                     </td>
                   </tr>
                 </tbody>

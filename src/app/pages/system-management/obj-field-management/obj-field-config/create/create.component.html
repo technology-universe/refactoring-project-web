@@ -25,22 +25,6 @@
         </div>
       </div>
       <div class="row mb-1 pt-0 pb-0">
-        <label for="codeOnDb" class="col-form-p col-lg-4 col-md-5 mt-2 pt-2">{{'global_code_on_db' |
-          translate}}<required-notify></required-notify>:</label>
-        <div class="col-lg-8 col-md-7">
-          <input type="text" class="form-control form-control-lg" id="codeOnDb" formControlName="codeOnDb"
-            placeholder="{{'global_code_on_db' | translate}}">
-          <div *ngIf="codeOnDb.invalid && (codeOnDb.dirty || codeOnDb.touched)" class="error-status">
-            <div *ngIf="codeOnDb.errors.required">
-              {{'validate-code_on_db_require' | translate}}
-            </div>
-            <div *ngIf="!codeOnDb.errors.required && codeOnDb.invalid">
-              {{'validate-code_on_db_invalid_codeplus' | translate}}
-            </div>
-          </div>
-        </div>
-      </div>
-      <div class="row mb-1 pt-0 pb-0">
         <label for="name" class="col-form-p col-lg-4 col-md-5 mt-2 pt-2">{{'global_name' |
           translate}}<required-notify></required-notify>:</label>
         <div class="col-lg-8 col-md-7">
@@ -52,22 +36,6 @@
             </div>
             <div *ngIf="!name.errors.required && name.invalid">
               {{'validate-name_invalid' | translate}}
-            </div>
-          </div>
-        </div>
-      </div>
-      <div class="row mb-1 pt-0 pb-0">
-        <label for="nameEn" class="col-form-p col-lg-4 col-md-5 mt-2 pt-2">{{'global_name_en' |
-          translate}}<required-notify></required-notify>:</label>
-        <div class="col-lg-8 col-md-7">
-          <input type="text" class="form-control form-control-lg" id="nameEn" formControlName="nameEn"
-            placeholder="{{'global_name_en' | translate}}">
-          <div *ngIf="nameEn.invalid && (nameEn.dirty || nameEn.touched)" class="error-status">
-            <div *ngIf="nameEn.errors.required">
-              {{'validate-perm_obj_name_en_require' | translate}}
-            </div>
-            <div *ngIf="!nameEn.errors.required && nameEn.invalid">
-              {{'validate-name_en_invalid' | translate}}
             </div>
           </div>
         </div>

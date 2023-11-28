@@ -43,18 +43,6 @@
         class="w-100"
       ></obj-class-selection>
     </div>
-    <!-- <div class="col-lg-6 col-md-6 col-12 p-1 stretch-card">
-      <obj-field-config
-        class="w-100"
-        [objClass]="selectedObjClass"
-        [listObjField]="listObjField"
-        (onSelected)="handleSelectedObjField($event)"
-        (onCreate)="handleCreateObjField()"
-        (onUpdate)="handleUpdateObjField($event)"
-        (onDelete)="handleDeleteObjField($event)"
-        (onConstraintConfig)="handleConstraintConfig($event)"
-      ></obj-field-config>
-    </div> -->
   </div>
 </div>
 
@@ -87,19 +75,5 @@
   [content]="subTitle"
   [type]="modalType"
 ></confirm-modal>
-<!-- <confirm-modal
-  #deleteObjFieldModal
-  (onClick)="handleSubmitDeleteObjField($event)"
-  [title]="title"
-  [content]="subTitle"
-  [type]="modalType"
-></confirm-modal> -->
-
-<!-- <update
-  (onSubmit)="handleSubmitObjField($event)"
-  [listDataType]="listDataType"
-  [objClass]="selectedObjClass"
-></update> -->
-<!-- <constraint-config (onUpdateSuccess)="onUpdateSuccess()"></constraint-config> -->
 
 <!-- [END]: Modal Popup  -->

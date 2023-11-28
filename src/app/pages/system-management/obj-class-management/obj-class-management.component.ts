@@ -1,5 +1,4 @@
 import { Component, OnInit, ViewChild } from '@angular/core';
-import { ObjFieldConfigComponent } from './obj-field-config/obj-field-config.component';
 import { MainService } from '@app/core/services/main/main.service';
 import {
   ApiReturnModel,
@@ -17,7 +16,6 @@ import { ConfirmModalComponent } from '@app/reused/confirm-modal/confirm-modal.c
 import { CreateObjClassComponent } from './obj-class-selection/create/create.component';
 import { PermissionService } from '../shared/services/permission.service';
 import { FuncModuleModel } from '../shared/models/permission.model';
-import { UpdateComponent } from './obj-field-config/update/update.component';
 import { EFormService } from '@app/pages/major-handling/shared/services/e-form.service';
 import { EFormDataTypeModel } from '@app/pages/major-handling/shared/models/e-form.model';
 
@@ -33,8 +31,6 @@ export class ObjClassManagementComponent implements OnInit {
   createGroupObjClassModal: CreateGroupObjClassComponent;
   @ViewChild(CreateObjClassComponent)
   createObjClassModal: CreateObjClassComponent;
-  @ViewChild(UpdateComponent)
-  createObjFieldModal: UpdateComponent;
   @ViewChild('deleteGroupObjClassModal')
   deleteGroupObjClassModal: ConfirmModalComponent;
   @ViewChild('deleteObjClassModal') deleteObjClassModal: ConfirmModalComponent;
@@ -79,8 +75,7 @@ export class ObjClassManagementComponent implements OnInit {
 
   //#endregion
 
-  @ViewChild(ObjFieldConfigComponent)
-  _objFieldConfigComponent: ObjFieldConfigComponent;
+  //#region Constructor
 
   constructor(
     private _mainService: MainService,
@@ -90,11 +85,17 @@ export class ObjClassManagementComponent implements OnInit {
     private _eFormService: EFormService
   ) {}
 
+  //#endregion
+
+  //#region Lifecycle Hook
+
   ngOnInit(): void {
     this._getListGroupObjClassV2();
     this._OC_getListFuncModule();
     this._getDataTypeList();
   }
+
+  //#endregion
 
   //#region Event
 
@@ -233,65 +234,6 @@ export class ObjClassManagementComponent implements OnInit {
 
   //#endregion
 
-  //#region ObjField
-
-  handleSelectedObjField($event) {
-    const data = $event as ObjFieldV2Model;
-    this.selectedObjField = data;
-
-    if (!data.code) return;
-  }
-
-  handleCreateObjField() {
-    this.createObjFieldModal.open('create');
-  }
-
-  handleUpdateObjField($event) {
-    const data = $event as ObjFieldV2Model;
-
-    if (!data.id) return;
-
-    // this.createObjFieldModal.open('update', data);
-  }
-
-  handleConstraintConfig($event) {
-    const data = $event as ObjFieldV2Model;
-
-    if (!data.id) return;
-  }
-
-  handleDeleteObjField($event) {
-    const data = $event as string;
-
-    if (!data) return;
-
-    // this.modalType = 'delete';
-    // this.title = 'obj-class-management_delete_title';
-    // this.subTitle = 'obj-class-management_delete_subtitle';
-    // this.deleteObjFieldModal.open(data);
-  }
-
-  handleSubmitObjField($event) {
-    const data = $event as ObjFieldV2Model;
-
-    this.createObjFieldModal.close();
-    if (!data) return;
-
-    // if (!data.id) this.createObjFieldV2(data);
-    // if (data.id) this.updateObjFieldV2(data);
-  }
-
-  handleSubmitDeleteObjField($event) {
-    const data = $event as string;
-
-    this.deleteObjFieldModal.close();
-    if (!data) return;
-
-    // this.deleteObjFieldV2(data);
-  }
-
-  //#endregion
-
   //#endregion
 
   //#region Method
@@ -378,6 +320,8 @@ export class ObjClassManagementComponent implements OnInit {
   //#region ObjClass
 
   private _getListPagingObjClassV2(groupId: string) {
+    if (!groupId) return;
+
     const sortBy = this.objClassPagination.sortBy;
     const sortOrder = this.objClassPagination.sortOrder;
     const pageIndex = this.objClassPagination.pageIndex.toString();

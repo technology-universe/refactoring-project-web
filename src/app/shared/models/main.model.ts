@@ -185,6 +185,7 @@ export class ObjClassV2Model {
     }       
     statusCode: string;
     iconUrl?: string;
+    shapeType?: string;
 }
 
 export class ObjFieldV2Model {

@@ -56,9 +56,6 @@ export class CreateComponent implements OnInit {
   get name() {
     return this.actionFormGroup.get('name');
   }
-  get nameEn() {
-    return this.actionFormGroup.get('nameEn');
-  }
   get seq() {
     return this.actionFormGroup.get('seq');
   }
@@ -108,7 +105,6 @@ export class CreateComponent implements OnInit {
         Validator.Anphanumeric,
       ]),
       name: new FormControl('', [Validators.required, Validator.TextValidator]),
-      nameEn: new FormControl('', [Validator.EnglishValidator]),
       seq: new FormControl('', [
         Validators.required,
         Validators.max(999),
@@ -136,7 +132,6 @@ export class CreateComponent implements OnInit {
     const data = {
       code: this.code?.value,
       name: Basic.trimAndRemoveDoubleSpace(this.name?.value),
-      nameEn: Basic.trimAndRemoveDoubleSpace(this.nameEn?.value),
       seq: parseFloat(this.seq?.value),
     } as GroupObjClassModel;
 
@@ -197,7 +192,6 @@ export class CreateComponent implements OnInit {
       id: data.id ? data.id : '',
       code: data.code ? data.code : '',
       name: data.name ? data.name : '',
-      nameEn: data.nameEn ? data.nameEn : '',
       seq: data.seq ? data.seq : null,
     });
   }

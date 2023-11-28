@@ -25,6 +25,7 @@ import { ApiReturnModel } from '@app/shared/models/global.model';
 import { TranslateService } from '@ngx-translate/core';
 import { ToastrService } from 'ngx-toastr';
 import { AuthService } from '@app/core/services/auth/auth.service';
+import { DrawType } from '@app/core/map-ol/enums/drawType';
 
 @Component({
   selector: 'create-obj-class',
@@ -70,6 +71,12 @@ export class CreateObjClassComponent implements OnInit {
 
   //#endregion
 
+  //#region Constant
+
+  readonly DRAW_TYPE = DrawType;
+
+  //#endregion
+
   //#region Variable
 
   private _objClass: ObjClassV2Model;
@@ -98,14 +105,8 @@ export class CreateObjClassComponent implements OnInit {
   get code() {
     return this.actionFormGroup.get('code');
   }
-  get codeOnDb() {
-    return this.actionFormGroup.get('codeOnDb');
-  }
   get name() {
     return this.actionFormGroup.get('name');
-  }
-  get nameEn() {
-    return this.actionFormGroup.get('nameEn');
   }
   get objClassGroupId() {
     return this.actionFormGroup.get('objClassGroupId');
@@ -118,6 +119,9 @@ export class CreateObjClassComponent implements OnInit {
   }
   get hasShape() {
     return this.actionFormGroup.get('hasShape');
+  }
+  get shapeType() {
+    return this.actionFormGroup.get('shapeType');
   }
   get allowShare() {
     return this.actionFormGroup.get('allowShare');
@@ -161,18 +165,14 @@ export class CreateObjClassComponent implements OnInit {
         Validators.required,
         Validator.Anphanumeric,
       ]),
-      codeOnDb: new FormControl({ value: '', disabled: true }, [
-        Validators.required,
-        Validator.Anphanumeric,
-      ]),
       name: new FormControl('', [Validators.required, Validator.TextValidator]),
-      nameEn: new FormControl('', [Validator.EnglishValidator]),
       objClassGroupId: new FormControl(this.groupObjClass, [
         Validators.required,
       ]),
       funcModuleCode: new FormControl('', [Validators.required]),
-      hasPerm: new FormControl(null, [Validators.required]),
+      hasPerm: new FormControl('1', [Validators.required]),
       hasShape: new FormControl(null, [Validators.required]),
+      shapeType: new FormControl(DrawType.Point, [Validators.required]),
       allowShare: new FormControl(null, [Validators.required]),
       allowStatistic: new FormControl(null, [Validators.required]),
     });
@@ -186,16 +186,15 @@ export class CreateObjClassComponent implements OnInit {
     const data = {
       id: this.id?.value,
       code: this.code?.value,
-      codeOnDb: this.codeOnDb?.value,
       name: Basic.trimAndRemoveDoubleSpace(this.name?.value),
-      nameEn: Basic.trimAndRemoveDoubleSpace(this.nameEn?.value),
       objClassGroupId: this.objClassGroupId?.value,
       funcModuleCode: this.funcModuleCode?.value,
       hasPerm: this.hasPerm?.value,
       hasShape: this.hasShape?.value,
+      shapeType: this.shapeType?.value,
       allowShare: this.allowShare?.value,
       allowStatistic: this.allowStatistic?.value,
-      iconUrl: this.iconUrl
+      iconUrl: this.iconUrl,
     } as ObjClassV2Model;
 
     this.onSubmit.emit(data);
@@ -236,6 +235,17 @@ export class CreateObjClassComponent implements OnInit {
           this.translate.instant('layer_config_icon_error-filetype')
         );
     }
+  }
+
+  handleHasShapeComboboxChange($event) {
+    const combobox = $event as HTMLSelectElement;
+    if (!combobox) return;
+
+    if (combobox.value === '0') this.shapeType.disable();
+
+    if (combobox.value === '1') this.shapeType.enable();
+
+    return combobox.value === '1';
   }
 
   //#endregion
@@ -301,10 +311,10 @@ export class CreateObjClassComponent implements OnInit {
 
     if (this.actionType === 'update') {
       this.code.disable();
-      this.codeOnDb.disable();
     } else {
       this.code.enable();
-      this.codeOnDb.enable();
+      this.hasPerm.setValue('1');
+      this.shapeType.setValue(DrawType.Point);
       this.imgUrl = null;
       this.iconUrl = null;
     }
@@ -314,24 +324,23 @@ export class CreateObjClassComponent implements OnInit {
     this.actionFormGroup.setValue({
       id: data.id ? data.id : '',
       code: data.code ? data.code : '',
-      codeOnDb: data.codeOnDb ? data.codeOnDb : '',
       name: data.name ? data.name : '',
-      nameEn: data.nameEn ? data.nameEn : '',
       objClassGroupId: data.objClassGroupId
         ? data.objClassGroupId
         : this.groupObjClass?.id,
       funcModuleCode: data.funcModuleCode ? data.funcModuleCode : '',
-      hasPerm: data?.hasPerm ?? '',
+      hasPerm: data?.hasPerm ?? '1',
       hasShape: data?.hasShape ?? '',
+      shapeType: data?.shapeType ?? DrawType.Point,
       allowShare: data?.allowShare ?? '',
       allowStatistic: data?.allowStatistic ?? '',
     });
-    
+
     //icon
-    if(data.iconUrl){
+    if (data.iconUrl) {
       this.imgUrl = data.iconUrl;
       this.iconUrl = data.iconUrl;
-    }else{
+    } else {
       this.imgUrl = null;
       this.iconUrl = null;
     }

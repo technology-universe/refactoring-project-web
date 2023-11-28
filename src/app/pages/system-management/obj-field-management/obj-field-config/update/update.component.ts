@@ -36,9 +36,7 @@ export class UpdateComponent implements OnInit {
     if (!this.actionType) this.actionType = 'update';
     this.actionFormGroup = new FormGroup({
       code: new FormControl({value: '', disabled: true}, [Validators.required, Validator.CodePlusValidator]),
-      codeOnDb: new FormControl({value: '', disabled: true}, [Validators.required, Validator.CodePlusValidator]),
       name: new FormControl('', [Validators.required, Validator.TextValidator]),
-      nameEn: new FormControl('', [Validators.required, Validator.EnglishValidator]),
       seqNum: new FormControl('', [Validators.required, Validators.max(99), Validators.min(1)]),
       required: new FormControl('', [Validators.required]),
       allowStatistic:  new FormControl('', [])
@@ -51,14 +49,8 @@ export class UpdateComponent implements OnInit {
   get code() {
     return this.actionFormGroup.get('code');
   }
-  get codeOnDb() {
-    return this.actionFormGroup.get('codeOnDb');
-  }
   get name() {
     return this.actionFormGroup.get('name');
-  }
-  get nameEn() {
-    return this.actionFormGroup.get('nameEn');
   }
   get seqNum() {
     return this.actionFormGroup.get('seqNum');
@@ -74,7 +66,6 @@ export class UpdateComponent implements OnInit {
     let form = this.actionFormGroup.value;
     let updateData = {
       name: Basic.trimAndRemoveDoubleSpace(form.name),
-      nameEn: Basic.trimAndRemoveDoubleSpace(form.nameEn),
       seqNum: parseFloat(form.seqNum),
       required: (this.data.required == 2 || this.data.required == 3) ? this.data.required : parseFloat(form.required)
     } as UpdateObjFieldModel;
@@ -118,9 +109,7 @@ export class UpdateComponent implements OnInit {
     this.actionFormGroup.reset();
     this.actionFormGroup.setValue({
       code: this.data.code ? this.data.code : "",
-      codeOnDb: this.data.codeOnDb ? this.data.codeOnDb : "",
       name: this.data.name ? this.data.name : "",
-      nameEn: this.data.nameEn ? this.data.nameEn : "",
       seqNum: this.data.seqNum ? this.data.seqNum : null,
       required: typeof this.data.required === "number" ? this.data.required : null,
       allowStatistic: typeof this.data.allowStatistic === "number" ? this.data.allowStatistic : null

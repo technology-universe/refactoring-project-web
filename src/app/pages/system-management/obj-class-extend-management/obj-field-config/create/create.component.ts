@@ -247,7 +247,6 @@ export class CreateComponent implements OnInit {
     this.actionFormGroup = new FormGroup({
       code: new FormControl('', [Validators.required, Validator.CodePlusValidator]),
       name: new FormControl('', [Validators.required, Validator.TextValidator]),
-      nameEn: new FormControl('', [Validators.required, Validator.EnglishValidator]),
       seqNum: new FormControl('', [Validators.required, Validators.max(99), Validators.min(1)]),
       required: new FormControl('', [Validators.required]),
       allowShare: new FormControl('', [Validators.required]),
@@ -270,9 +269,6 @@ export class CreateComponent implements OnInit {
   }
   get name() {
     return this.actionFormGroup.get('name');
-  }
-  get nameEn() {
-    return this.actionFormGroup.get('nameEn');
   }
   get seqNum() {
     return this.actionFormGroup.get('seqNum');
@@ -323,7 +319,6 @@ export class CreateComponent implements OnInit {
     let createData = {
       Code: Basic.trimAndRemoveDoubleSpace(form.code),
       name: Basic.trimAndRemoveDoubleSpace(form.name),
-      nameEn: Basic.trimAndRemoveDoubleSpace(form.nameEn),
       seqNum: parseFloat(form.seqNum),
       ObjClassCode: this.objClassCode,
       required: (this.data.required == 2 || this.data.required == 3) ? this.data.required : parseFloat(form.required),
@@ -372,7 +367,7 @@ export class CreateComponent implements OnInit {
     return "";
   }
 
-  open(objClassCode: string) {
+  open(objClassCode: string, seqNum?: number) {
     this.modalReference = this.modalService.open(this.modal, {
       ariaLabelledBy: 'modal-basic-title',
       centered: false,
@@ -385,7 +380,7 @@ export class CreateComponent implements OnInit {
     });
     this.objClassCode = objClassCode;
     this.data = new LayerFieldsModel();
-    this.loadData();
+    this.loadData(seqNum);
   }
 
   private getDismissReason(reason: any): string {
@@ -402,14 +397,13 @@ export class CreateComponent implements OnInit {
     this.modalReference.close();
   }
 
-  loadData() {
+  loadData(seqNum?: number) {
     this.isCollapsed = true;
     this.actionFormGroup.reset();
     this.actionFormGroup.setValue({
       code: "",
       name: this.data.name ? this.data.name : "",
-      nameEn: this.data.nameEn ? this.data.nameEn : "",
-      seqNum: this.data.seqNum ? this.data.seqNum : null,
+      seqNum: this.data?.seqNum >= 0 ? this.data.seqNum : (seqNum + 1),
       required: typeof this.data.required === "number" ? this.data.required : "-1",
       allowStatistic: typeof this.data.allowStatistic === "number" ? this.data.allowStatistic : null,
       allowShare : typeof this.data.allowShare === "number" ? this.data.allowShare : 1,

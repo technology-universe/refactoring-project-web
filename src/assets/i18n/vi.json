@@ -1471,6 +1471,7 @@
     "obj-class-management-field_func_module_code": "Phân hệ",
     "obj-class-management-field_has_perm": "Phân quyền",
     "obj-class-management-field_has_shape": "Tọa độ không gian",
+    "obj-class-management-field_shape_type": "Loại tọa độ không gian",
     "obj-class-management-field_required": "Ràng buộc dữ liệu",
     "obj-class-management-field_constraint": "Ràng buộc",
     "obj-class-management-field_show": "Hiển thị",
@@ -1479,7 +1480,11 @@
     "obj-class-management-field_constraint_field": "Ràng buộc bởi",
     "obj-class-management-field_constraint_value": "Giá trị ràng buộc",
     "obj-class-management-field_constraint_success": "Cấu hình ràng buộc thành công",
-    "obj-class-management-notify_select_layer": "Vui lòng chọn Lớp dữ liệu để cấu hình",    
+    "obj-class-management-notify_select_layer": "Vui lòng chọn Lớp dữ liệu để cấu hình",
+
+    "obj-class-management-field_shape_type-point": "Điểm",   
+    "obj-class-management-field_shape_type-polyline": "Đường",   
+    "obj-class-management-field_shape_type-polygon": "Vùng",   
 
     "dynamic_config-title": "Cấu hình dữ liệu lớp đối tượng",
     "dynamic_config-title-create": "Tạo mới",
