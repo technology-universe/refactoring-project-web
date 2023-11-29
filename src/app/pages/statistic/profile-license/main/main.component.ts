@@ -122,6 +122,11 @@ export class MainComponent implements OnInit {
   //#region Lifecycle Hook
 
   ngOnInit(): void {
+    if (this.isActiveForVTU()) {
+      this.typeLicense = 'GP';
+      this.getProfileLicense(this.typeLicense);
+    }
+
     this.showOrHiden = false;
     this.years = this.getyear();
     this.quartersOfYear = this.baseService.generateQuartersOfYear();
@@ -363,7 +368,25 @@ export class MainComponent implements OnInit {
 
   onChangeProfileLicense($event) {
     this.typeLicense = $event.target.value;
-    if (this.typeLicense == 'GP') {
+    this.getProfileLicense(this.typeLicense);
+  }
+
+  changeTypeOrStituation(e) {
+    this.selectionTyprOrStituation = e.target.value;
+  }
+
+  onChangeTypeObjCert(event) {
+    this.selectObjClassCode = event.data.code;
+    this.selectObjClassSubCode = event.data.subCode;
+    if (this.selectObjClassSubCode == "") this.selectObjClassSubCode = null;
+  }
+
+  //#endregion
+
+  //#region Method
+
+  getProfileLicense(typeLicense) {
+    if (typeLicense == 'GP') {
       this.statistictService.getListCriterion("PBCertificate").subscribe(rs => {
         let result = rs as ApiReturnModel;
         if (result.code == 0) {
@@ -376,7 +399,7 @@ export class MainComponent implements OnInit {
       })
     }
 
-    if(this.typeLicense == 'HS')
+    if(typeLicense == 'HS')
     {
         this.statistictService.getListResult().subscribe(rs => {
             let result = rs as ApiReturnModel;
@@ -410,20 +433,6 @@ export class MainComponent implements OnInit {
     this.selectObjClassCode = null;
     this.selectObjClassSubCode = null;
   }
-
-  changeTypeOrStituation(e) {
-    this.selectionTyprOrStituation = e.target.value;
-  }
-
-  onChangeTypeObjCert(event) {
-    this.selectObjClassCode = event.data.code;
-    this.selectObjClassSubCode = event.data.subCode;
-    if (this.selectObjClassSubCode == "") this.selectObjClassSubCode = null;
-  }
-
-  //#endregion
-
-  //#region Method
 
   getyear() {
     let startYear = 2000;
@@ -638,6 +647,10 @@ export class MainComponent implements OnInit {
       return false
     }
     return true;
+  }
+
+  isActiveForVTU() {
+    return this.baseService.isActiveForVTU();
   }
 
   //#endregion

@@ -20,7 +20,7 @@
                     <div class="card-body">
                         <h4>{{"statistic-infor" | translate }} </h4>
                         <div class="line mt-3"></div>
-                        <div class="ml-2 mt-3">
+                        <div *ngIf="!isActiveForVTU()" class="ml-2 mt-3">
                             <h5>{{"statistic-profile-license" | translate }}<span class="valid"> *</span></h5>
                             <select class="form-control custom-select" (change)="onChangeProfileLicense($event)"
                                 id="select-profile" [(ngModel)]="typeLicense">
