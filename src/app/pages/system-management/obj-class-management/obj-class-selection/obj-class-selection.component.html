@@ -56,6 +56,9 @@
                 <th class="text-center row-w-120">
                   {{ 'obj-class-management-field_has_perm' | translate }}
                 </th>
+                <th class="text-center row-w-120">
+                  {{ 'obj-class-management-field_has_timestamp' | translate }}
+                </th>
                 <th class="text-center row-w-140">
                   {{ 'obj-class-management-field_has_shape' | translate }}
                 </th>
@@ -137,7 +140,26 @@
                     *ngIf="objClass.hasPerm !== 0 && objClass.hasPerm !== 1"
                   >
                     <p class="mb-1 not-found-content">
-                      {{ 'global-not_allow' | translate }}
+                      {{ 'global-not_found' | translate }}
+                    </p>
+                  </ng-container>
+                </td>
+                <td class="text-center">
+                  <ng-container *ngIf="objClass.hasTimestamp === 1">
+                    <label class="badge badge-pill badge-bg-success">{{
+                      'global_true' | translate
+                    }}</label>
+                  </ng-container>
+                  <ng-container *ngIf="objClass.hasTimestamp === 0">
+                    <label class="badge badge-pill badge-bg-danger">{{
+                      'global_false' | translate
+                    }}</label>
+                  </ng-container>
+                  <ng-container
+                    *ngIf="objClass.hasTimestamp !== 0 && objClass.hasTimestamp !== 1"
+                  >
+                    <p class="mb-1 not-found-content">
+                      {{ 'global_no-infor' | translate }}
                     </p>
                   </ng-container>
                 </td>
@@ -227,7 +249,7 @@
                   </ng-container>
                   <ng-container *ngIf="!objClass.shapeType">
                     <p class="mb-1 not-found-content">
-                      {{ 'global-not_allow' | translate }}
+                      {{ 'global_no-infor' | translate }}
                     </p>
                   </ng-container>
                 </td>

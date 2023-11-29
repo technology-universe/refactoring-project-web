@@ -117,6 +117,9 @@ export class CreateObjClassComponent implements OnInit {
   get hasPerm() {
     return this.actionFormGroup.get('hasPerm');
   }
+  get hasTimestamp() {
+    return this.actionFormGroup.get('hasTimestamp');
+  }
   get hasShape() {
     return this.actionFormGroup.get('hasShape');
   }
@@ -171,6 +174,7 @@ export class CreateObjClassComponent implements OnInit {
       ]),
       funcModuleCode: new FormControl('', [Validators.required]),
       hasPerm: new FormControl('1', [Validators.required]),
+      hasTimestamp: new FormControl('0', []),
       hasShape: new FormControl(null, [Validators.required]),
       shapeType: new FormControl(DrawType.Point, [Validators.required]),
       allowShare: new FormControl(null, [Validators.required]),
@@ -190,6 +194,7 @@ export class CreateObjClassComponent implements OnInit {
       objClassGroupId: this.objClassGroupId?.value,
       funcModuleCode: this.funcModuleCode?.value,
       hasPerm: this.hasPerm?.value,
+      hasTimestamp: this.hasTimestamp?.value,
       hasShape: this.hasShape?.value,
       shapeType: this.shapeType?.value,
       allowShare: this.allowShare?.value,
@@ -314,6 +319,7 @@ export class CreateObjClassComponent implements OnInit {
     } else {
       this.code.enable();
       this.hasPerm.setValue('1');
+      this.hasTimestamp.setValue('0');
       this.shapeType.setValue(DrawType.Point);
       this.imgUrl = null;
       this.iconUrl = null;
@@ -330,6 +336,7 @@ export class CreateObjClassComponent implements OnInit {
         : this.groupObjClass?.id,
       funcModuleCode: data.funcModuleCode ? data.funcModuleCode : '',
       hasPerm: data?.hasPerm ?? '1',
+      hasTimestamp: data?.hasTimestamp ?? '0',
       hasShape: data?.hasShape ?? '',
       shapeType: data?.shapeType ?? DrawType.Point,
       allowShare: data?.allowShare ?? '',

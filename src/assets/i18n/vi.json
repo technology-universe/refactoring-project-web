@@ -1472,6 +1472,7 @@
     "obj-class-management-field_validate_regex": "Kiểu ràng buộc",
     "obj-class-management-field_func_module_code": "Phân hệ",
     "obj-class-management-field_has_perm": "Phân quyền",
+    "obj-class-management-field_has_timestamp": "Dấu thời gian",
     "obj-class-management-field_has_shape": "Tọa độ không gian",
     "obj-class-management-field_shape_type": "Loại tọa độ không gian",
     "obj-class-management-field_required": "Ràng buộc dữ liệu",

@@ -174,6 +174,7 @@ export class ObjClassV2Model {
     name: string;
     nameEn: string;
     hasPerm: number;
+    hasTimestamp: number;
     hasShape: number;
     funcModuleCode: string;
     allowShare: number;

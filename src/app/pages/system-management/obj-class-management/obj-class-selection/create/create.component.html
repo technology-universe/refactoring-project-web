@@ -144,6 +144,22 @@
         </div>
       </div>
       <div class="row mb-1 pt-0 pb-0">
+        <label for="hasTimestamp" class="col-form-p col-lg-4 col-md-5 mt-2 pt-2"
+          >{{ 'obj-class-management-field_has_timestamp' | translate
+          }}:</label
+        >
+        <div class="col-lg-8 col-md-7">
+          <select
+            formControlName="hasTimestamp"
+            class="form-control custom-select edit-form"
+            name="hasTimestamp"
+          >
+            <option value="1">{{ 'global_true' | translate }}</option>
+            <option value="0">{{ 'global_false' | translate }}</option>
+          </select>
+        </div>
+      </div>
+      <div class="row mb-1 pt-0 pb-0">
         <label for="hasShape" class="col-form-p col-lg-4 col-md-5 mt-2 pt-2"
           >{{ 'obj-class-management-field_has_shape' | translate
           }}<required-notify></required-notify>:</label
