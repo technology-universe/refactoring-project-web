@@ -212,6 +212,7 @@ export class BasicService {
       case 'long':
       case 'float':
       case 'double':
+      case 'decimal':
         return this._decimalPipe.transform(data, '1.0-10');
 
       case 'date':
