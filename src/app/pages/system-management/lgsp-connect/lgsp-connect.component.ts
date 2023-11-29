@@ -1,15 +1,18 @@
 import { Component, OnInit, ViewChild } from '@angular/core';
 import { PerfectScrollbarConfigInterface } from 'ngx-perfect-scrollbar';
+import { LgspService } from '../shared/services/lgsp.service';
 import { ConfirmModalComponent } from '@reused/confirm-modal/confirm-modal.component';
+// import { UpdateRoleModalComponent } from '../update-role-modal/update-role-modal.component';
 import { ActivatedRoute, Router } from '@angular/router';
 import { ToastrService } from 'ngx-toastr';
 import { TranslateService } from '@ngx-translate/core';
-import { ApiReturnModel, ListPagingModel } from '@shared/models/global.model';
+import { ApiReturnModel, ChangeURLModel, ListPagingModel } from '@shared/models/global.model';
 import { BasicService } from '@core/services/basic/basic.service';
+import { UsersModel } from '../shared/models/user.model';
+import { Constant } from '@core/constant/AnyConstant';
 import { AuthService } from '@app/core/services/auth/auth.service';
+import { LGSPsModel } from '../shared/models/lgsp.model';
 import { Basic } from '@app/core/lib/basic';
-import { LGSPsModel } from '@app/pages/system-management/shared/models/lgsp.model';
-import { LgspService } from '@app/pages/system-management/shared/services/lgsp.service';
 @Component({
   selector: 'app-lgsp-connect',
   templateUrl: './lgsp-connect.component.html',
@@ -107,19 +110,19 @@ export class LgspConnectComponent implements OnInit {
   }
 
   detail(id: string){
-    this.routerService.navigate(['sharing/lgsp/detail', id], {queryParams: {}});
+    this.routerService.navigate(['system-management/lgsp/detail', id], {queryParams: {}});
   }
 
   create(){
-    this.routerService.navigate(['sharing/lgsp/create'], {queryParams: {}});
+    this.routerService.navigate(['system-management/lgsp/create'], {queryParams: {}});
   }
 
   edit(id: string){
-    this.routerService.navigate(['sharing/lgsp/update', id], {queryParams: {}});
+    this.routerService.navigate(['system-management/lgsp/update', id], {queryParams: {}});
   }
 
   permission_token(id:string){
-    this.routerService.navigate(['sharing/lgsp/permission', id], {queryParams: {}});
+    this.routerService.navigate(['system-management/lgsp/permission', id], {queryParams: {}});
   }
   delete(id: string){
     this.title = "lgsp-confirmdelete_title";

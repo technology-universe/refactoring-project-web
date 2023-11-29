@@ -5,13 +5,18 @@ import { ToastrService } from 'ngx-toastr';
 import { ApiReturnModel } from '@shared/models/global.model';
 import { TranslateService } from '@ngx-translate/core';
 import { Validator } from '@core/lib/validator';
+import { UserService } from '../../shared/services/user.service';
+import { UsersModel, CreateUserModel, UpdateUserModel } from '../../shared/models/user.model';
+import { RoleModel } from "@shared/models/auth.model";
 import { ChangeAvatarModalComponent } from '@reused/change-avatar-modal/change-avatar-modal.component';
+import { RoleInfoModalComponent } from '@reused/role-info-modal/role-info-modal.component';
 import { Basic } from '@app/core/lib/basic';
 import { AuthService } from '@app/core/services/auth/auth.service';
+import { Constant } from '@app/core/constant/AnyConstant';
 import { BasicService } from '@core/services/basic/basic.service';
+import { LgspService } from '../../shared/services/lgsp.service';
 import { AdministrativeUnitService } from '../../../category/shared/services/administrative-unit.service'
 import { ProvinceModel } from '@app/pages/category/shared/models/administrative-unit.model';
-import { LgspService } from '@app/pages/system-management/shared/services/lgsp.service';
 @Component({
   selector: 'app-create-lgsp',
   templateUrl: './create.component.html',
@@ -220,7 +225,7 @@ export class CreateComponent implements OnInit {
     })
   }
   back(){
-    this.basicService.backToPreviousPage('sharing/lgsp');
+    this.basicService.backToPreviousPage('system-management/lgsp');
   }
   onSelectTypeLimit(eventSelectLimit){
     if(eventSelectLimit == 'UNLIMIT'){
@@ -302,7 +307,7 @@ export class CreateComponent implements OnInit {
       let result = rs as ApiReturnModel;
       if (result.code == 0) {
         this.toast.success(this.translate.instant("lgsp-create-success"));
-        this.routerService.navigate(['sharing/lgsp'], {queryParams: {}});
+        this.routerService.navigate(['system-management/lgsp'], {queryParams: {}});
       } else {
         if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
       }

@@ -1,18 +1,20 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, Input, OnInit, ViewChild } from '@angular/core';
+import { PermissionService } from '../../shared/services/permission.service';
+import { FuncModuleModel} from '../../shared/models/permission.model';
+import { UserService } from '../../shared/services/user.service';
 import { ApiReturnModel } from '@shared/models/global.model';
 import { BasicService } from '@core/services/basic/basic.service';
-import { ActivatedRoute } from '@angular/router';
+import { ActivatedRoute, Router } from '@angular/router';
 import { ToastrService } from 'ngx-toastr';
 import { TranslateService } from '@ngx-translate/core';
 import { AuthService } from '@app/core/services/auth/auth.service';
 import { Basic } from '@app/core/lib/basic';
+import { MainService } from '@app/core/services/main/main.service';
 import { PerfectScrollbarConfigInterface } from 'ngx-perfect-scrollbar';
+import { LgspPermissionModel, LgspPermissionUpdateCreate, LGSPsModel,  ObjClassModel, } from '../../shared/models/lgsp.model';
+import { AdministrativeUnitService } from '@app/pages/category/shared/services/administrative-unit.service';
+import { LgspService } from '../../shared/services/lgsp.service';
 import { ProvinceModel } from '@app/pages/category/shared/models/administrative-unit.model';
-import { LGSPsModel, LgspPermissionModel, LgspPermissionUpdateCreate } from '@app/pages/system-management/shared/models/lgsp.model';
-import { FuncModuleModel } from '@app/pages/system-management/shared/models/permission.model';
-import { LgspService } from '@app/pages/system-management/shared/services/lgsp.service';
-import { PermissionService } from '@app/pages/system-management/shared/services/permission.service';
-import { ObjClassModel } from '@app/shared/models/user-permission.model';
 @Component({
   selector: 'app-lgsp-connect-permission',
   templateUrl: './lgsp-connect-permission.component.html',
@@ -58,13 +60,18 @@ export class LgspConnectPermissionComponent implements OnInit {
     'permission-perm_obj_select-funcmodulecode_all';
 
   constructor(
-    private authService: AuthService,
+    public authService: AuthService,
     private permService: PermissionService,
-    private activatedRoute: ActivatedRoute,
-    private toast: ToastrService,
-    private translate: TranslateService,
-    private basicService: BasicService,
-    private lgspService: LgspService
+    public userService: UserService,
+    private routerService: Router,
+    public activatedRoute: ActivatedRoute,
+    public toast: ToastrService,
+    public translate: TranslateService,
+    public basicService: BasicService,
+    private mainService: MainService,
+    private lgspService: LgspService,
+    private adminService:AdministrativeUnitService
+
   ) {
     this.activatedRoute.params.subscribe(params => {
       this.lgspId = params.id; 
@@ -79,7 +86,7 @@ export class LgspConnectPermissionComponent implements OnInit {
   }
 
   back(){
-    this.basicService.backToPreviousPage('sharing/lgsp');
+    this.basicService.backToPreviousPage('system-management/lgsp');
   }
   loadLgsp(){
     this.lgspService.getLGSPById(this.lgspId).subscribe(rs => {

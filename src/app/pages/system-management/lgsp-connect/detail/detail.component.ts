@@ -1,4 +1,5 @@
 import { Component, OnInit, ViewChild } from '@angular/core';
+import { UserService } from '../../shared/services/user.service';
 import { ActivatedRoute, Router } from '@angular/router';
 import { ToastrService } from 'ngx-toastr';
 import { TranslateService } from '@ngx-translate/core';
@@ -6,10 +7,10 @@ import { ApiReturnModel } from '@shared/models/global.model';
 import { Basic } from '@app/core/lib/basic';
 import { AuthService } from '@app/core/services/auth/auth.service';
 import { BasicService } from '@core/services/basic/basic.service';
+import { LgspService } from '../../shared/services/lgsp.service';
 import { ConfirmModalComponent } from '@app/reused/confirm-modal/confirm-modal.component';
 import { AdministrativeUnitService } from '../../../category/shared/services/administrative-unit.service'
 import { ProvinceModel } from '@app/pages/category/shared/models/administrative-unit.model';
-import { LgspService } from '@app/pages/system-management/shared/services/lgsp.service';
 
 @Component({
   selector: 'app-detail-lgsp',
@@ -69,7 +70,7 @@ export class DetailComponent implements OnInit {
 
 
   back(){
-    this.basicService.backToPreviousPage('sharing/lgsp');
+    this.basicService.backToPreviousPage('system-management/lgsp');
   }
 
   formatDate(date: string){
@@ -82,7 +83,7 @@ export class DetailComponent implements OnInit {
   }
 
   edit(){
-    this.routerService.navigate(['sharing/lgsp/update', this.lgspId], {queryParams: {}});
+    this.routerService.navigate(['system-management/lgsp/update', this.lgspId], {queryParams: {}});
   }
 
   delete(){
@@ -104,7 +105,7 @@ export class DetailComponent implements OnInit {
       let result = rs as ApiReturnModel;
       if (result.code == 0) {
         this.toast.success(this.translate.instant('lgsp-delete-success'));
-        this.routerService.navigate(['sharing/lgsp'], {queryParams: {}});
+        this.routerService.navigate(['system-management/lgsp'], {queryParams: {}});
       } else {
         if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
       }

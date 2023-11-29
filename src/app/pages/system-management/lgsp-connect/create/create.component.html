@@ -9,12 +9,10 @@
     <nav class="breadcrumb-nav" aria-label="breadcrumb">
       <ol class="breadcrumb">
         <li class="breadcrumb-item">
-          <a href="javascript:;" class="cursor-disabled">
-            {{"sidebar-menu-sharing" | translate}}
-          </a>
+          <a href="javascript:;" class="cursor-disabled">{{"sidebar-menu-system_management" | translate}}</a>
         </li>
         <li class="breadcrumb-item">
-          <a routerLink="/sharing/lgsp">{{"sidebar-menu-system_management_lgsp" | translate}}</a>
+          <a routerLink="/system-management/lgsp">{{"sidebar-menu-system_management_lgsp" | translate}}</a>
         </li>
         <li *ngIf="isCreatePage" class="breadcrumb-item active" aria-current="page">
           {{ "lgsp-create-title" | translate }}

@@ -13,7 +13,6 @@ export enum SystemRoutingEnum {
   REPORT_FORM_MANAGEMENT = "report-form-management",
   STATISTIC = "statistic",
   DATA_SHARING = "data-sharing",
-  SHARING = "sharing",
   BUSINESS_PROCESS = "major-handling",
   INDICATOR = "indicators",
   BUSINESS_REPORT = "business-report",
