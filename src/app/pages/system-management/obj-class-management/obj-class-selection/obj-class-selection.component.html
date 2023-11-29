@@ -46,9 +46,6 @@
                   {{ 'obj-class-management-field_code' | translate }}
                 </th>
                 <th class="text-center">
-                  {{ 'obj-class-management-field_code_on_db' | translate }}
-                </th>
-                <th class="text-center">
                   {{ 'obj-class-management-field_name' | translate }}
                 </th>
                 <th class="text-center">
@@ -96,16 +93,6 @@
                     {{ objClass.code }}
                   </ng-container>
                   <ng-container *ngIf="!objClass.code">
-                    <p class="mb-1 not-found-content">
-                      {{ 'global_no-infor' | translate }}
-                    </p>
-                  </ng-container>
-                </td>
-                <td class="text-center">
-                  <ng-container *ngIf="objClass.codeOnDb">
-                    {{ objClass.codeOnDb }}
-                  </ng-container>
-                  <ng-container *ngIf="!objClass.codeOnDb">
                     <p class="mb-1 not-found-content">
                       {{ 'global_no-infor' | translate }}
                     </p>
