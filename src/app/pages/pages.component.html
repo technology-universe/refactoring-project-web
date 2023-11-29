@@ -28,7 +28,7 @@
     <app-sidebar *ngIf="isLoginUser" [menu]="menu"></app-sidebar>
     <div
       class="main-panel"
-      [ngClass]="{ 'main-panel-only': !showSidebar }"
+      [ngClass]="{ 'main-panel-only': !showSidebar, 'w-100': !isLoginUser }"
       style="height: 100vh"
     >
       <div

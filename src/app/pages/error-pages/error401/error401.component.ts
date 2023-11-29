@@ -17,13 +17,20 @@ export class Error401Component implements OnInit {
   }
 
   back(){
-    let redirectUrl = `${SystemRoutingEnum.DATA_MANAGEMENT}/maps`;
-    if (this.userRole == "ENTERPRISE") {
-      redirectUrl = SystemRoutingEnum.BUSINESS_REPORT
+    let redirectUrl = '';
+    if (this.userRole == 'ENTERPRISE') {
+      redirectUrl = SystemRoutingEnum.BUSINESS_REPORT;
     }
-    this.route.navigate([redirectUrl], {queryParams: {}}).then(() => {
-      window.location.reload();
-    });
+    if (this.userRole == 'ADMIN') {
+      redirectUrl = `${SystemRoutingEnum.DATA_MANAGEMENT}/maps`;
+    }
+    if (!this.userRole) {
+      redirectUrl = `${SystemRoutingEnum.AUTH}`;
+    }
+    this.route.navigate([redirectUrl], {queryParams: {}});
+    // this.route.navigate([redirectUrl], {queryParams: {}}).then(() => {
+    //   window.location.reload();
+    // });
   }
 
 }

@@ -24,8 +24,12 @@ export class Error404Component implements OnInit {
     if (this.userRole == 'ADMIN') {
       redirectUrl = `${SystemRoutingEnum.DATA_MANAGEMENT}/maps`;
     }
-    this.route.navigate([redirectUrl], { queryParams: {} }).then(() => {
-      window.location.reload();
-    });
+    if (!this.userRole) {
+      redirectUrl = `${SystemRoutingEnum.AUTH}`;
+    }
+    this.route.navigate([redirectUrl], { queryParams: {} });
+    // this.route.navigate([redirectUrl], { queryParams: {} }).then(() => {
+    //   window.location.reload();
+    // });
   }
 }

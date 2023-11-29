@@ -199,7 +199,7 @@ export class PagesComponent implements OnInit {
     this.getListMenu();
 
     const userId = CacheAll.getCookie(CacheConst.USER_ID);
-    if (!this.isPOCEnvironment) {
+    if (this.isLoginUser && !this.isPOCEnvironment) {
       this._checkExistTerms(userId);     
       this.checkFirstChangePassword();
     }
