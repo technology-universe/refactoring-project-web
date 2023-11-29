@@ -256,14 +256,30 @@ export class DatabaseComponent implements OnInit {
   }
 
   renderDisplayValue(objField, data) {
-    const item = data?.[objField.code.toLowerFirstLetter()];
+    const objFieldCode = objField.code.toLowerFirstLetter();
+    const item = data?.[objFieldCode];
     const dataType = objField.dataType;
+
+    if (objFieldCode === 'user') {
+      return (item?.firstName ?? '') + ' ' + (item?.lastName ?? '');
+    }
 
     if (dataType.toLowerCase() === 'objtype') {
       return item?.name;
     }
 
     return this._basicService.renderDisplayValue(dataType, item);
+  }
+
+  returnStatus(code: any, data: any) {
+    const fieldCode = Basic.lowercaseFirstLetter(code);
+    if (data[fieldCode]) {
+      data['statusUI'] = JSON.parse(
+        data?.[fieldCode]?.styleUI ?? data?.[fieldCode]?.StyleUI
+      );
+      return data['statusUI'];
+    }
+    return;
   }
 
   //#endregion

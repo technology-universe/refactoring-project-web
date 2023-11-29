@@ -55,8 +55,30 @@
               </td> -->
               <ng-container *ngFor="let objField of listObjField">
                 <td *ngIf="renderDisplayValue(objField, item)">
-                  {{ renderDisplayValue(objField, item) }}
+                  <ng-container
+                    *ngIf="returnStatus(objField.code, data)?.backgroundColor"
+                  >
+                    <label
+                      class="badge badge-pill badge-bg-{{
+                        returnStatus(objField.code, data).backgroundColor
+                      }}"
+                      [ngStyle]="{
+                        color: returnStatus(objField.code, data).textColor,
+                        'background-color': returnStatus(objField.code, data)
+                          .backgroundColor
+                      }"
+                    >
+                      {{ renderDisplayValue(objField, item) }}
+                    </label>
+                  </ng-container>
+
+                  <ng-container
+                    *ngIf="!returnStatus(objField.code, data)?.backgroundColor"
+                  >
+                    {{ renderDisplayValue(objField, item) }}
+                  </ng-container>
                 </td>
+
                 <td
                   *ngIf="!renderDisplayValue(objField, item)"
                   class="not-found-content"
