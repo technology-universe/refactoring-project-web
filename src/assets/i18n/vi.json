@@ -16,6 +16,7 @@
     "global_maximize": "Mở rộng",
     "global_download": "Tải về",
     "global_upload": "Tải lên",
+    "global_standardize": "Chuẩn hóa cấu trúc",
     "global_edit_success":"Cập nhật thành công",
     "global_confirm_success": "Xác nhận thành công",
     "global_public_success": "Công khai thành công",
@@ -1450,6 +1451,7 @@
 
     "obj-class-management_title_table-create": "Tạo bảng dữ liệu",
     "obj-class-management_table-create_success": "Tạo bảng dữ liệu thành công",
+    "obj-class-management_table-standardize_success": "Chuẩn hóa cấu trúc thành công",
     "obj-class-management_table-create_confirm_title": "Xác nhận tạo bảng dữ liệu",
     "obj-class-management_table-create_confirm_content": "Bảng dữ liệu chưa được tạo, Xác nhận để tạo bảng",
     "obj-class-management_table-create_waiting-add_title": "Dữ liệu đang chờ cập nhật thêm thuộc tính",

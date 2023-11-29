@@ -1,4 +1,4 @@
-<div class="card full-height">
+<div class="card">
     <div class="card-body">
         <div class="detail-page">
             <div class="row pt-0 pb-0">
@@ -10,20 +10,23 @@
                 <div class="col-md-8 col-sm-12 pt-0">
                     <div class="container-fluid">
                         <div class="text-left row">
-                            <div class="col-md-6 col-12">
-                                <span *ngIf="isShowLoading" class="spinner-border spinner-border-sm text-primary float-right"></span>
+                            <div class="col-md-12 col-12">
                                 <form class="app-search">
                                     <div class="position-relative">
                                         <searchbox [id]='"ObjFields_ConfigSearchId"' [value]="searchKey" (onSearch)="search($event)"></searchbox>
                                     </div>
                                 </form>
                             </div>
-                            <div class="col-md-6 col-12">
-                                <button class="btn btn-primary btnHeader" (click)="createObjField()" ><em class="mdi mdi-plus"></em>
+                            <div class="col-md-12 col-12 text-center">
+                                <button class="btn btn-primary" (click)="createObjField()" ><em class="mdi mdi-plus"></em>
                                     {{"global_create" | translate}}
                                 </button>
-                                <button *ngIf="selectedLayerStatusCode && selectedLayerStatusCode != '1'" (click)="handleModal(selectedLayer,'create')" class="btn btn-primary btnHeader" style="width: 120px"> 
+                                <button *ngIf="selectedLayerStatusCode && selectedLayerStatusCode != '1'" (click)="handleModal(selectedLayer,'create')" class="btn btn-primary">
+                                    <em class="mdi mdi-table-plus"></em>
                                     {{"obj-class-management_title_table-create" | translate}}
+                                </button>
+                                <button *ngIf="selectedLayer?.code" class="btn btn-primary" (click)="handleStandardizeTable($event)" ><em class="mdi mdi-table-check"></em>
+                                    {{"global_standardize" | translate}}
                                 </button>
                             </div>
                         </div>
@@ -34,7 +37,7 @@
                 <span class="badge---badge-success"><strong class="font-8">{{'global_amount' | translate }} : {{layerAttributes.length}}</strong></span>
             </div>
             <div class="table-responsive">
-                <perfect-scrollbar [config]="scrollbarConfig" style="height: calc(100vh - 17.5em);"  *ngIf="layerAttributes.length > 0">
+                <perfect-scrollbar [config]="scrollbarConfig" style="height: calc(100vh - 21.6em);"  *ngIf="layerAttributes.length > 0">
                     <table class="table table-borderless table-hover">
                         <thead class="table-light header-table-fix">
                             <tr class="my-auto text-center">

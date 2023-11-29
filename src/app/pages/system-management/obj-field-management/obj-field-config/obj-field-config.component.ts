@@ -39,7 +39,6 @@ export class ObjFieldConfigComponent implements OnInit {
   selectedLayer: LayerListModel;
   selectedLayerStatusCode: string = '0';
   layerAttributes: LayerFieldsModel[] = [];
-  isShowLoading: boolean = false;
   //delete Modal
   title: string;
   subTitle: string;
@@ -68,9 +67,7 @@ export class ObjFieldConfigComponent implements OnInit {
   }
 
   getList(layerCode: string, layerSubCode: string, searchKey: string) {
-    this.isShowLoading = true;
     this.layerListService.getLayerFieldsWithSearchV2(layerCode, layerSubCode, searchKey).subscribe(rs => {
-      this.isShowLoading = false;
       let result = rs as ApiReturnModel;
       if (result.code == 0) {
         this.layerAttributes = result.data as LayerFieldsModel[];
@@ -140,6 +137,20 @@ export class ObjFieldConfigComponent implements OnInit {
     this.confirmModal.open(data);
   }
 
+  handleStandardizeTable($event) {
+    if (!this.selectedLayer.code) return;
+
+    const data = {
+      mode: 1,
+      objClasses: [
+          {
+              code: this.selectedLayer.code
+          }
+      ]
+    };
+
+    this.standardizeTable(data);
+  }
 
   createObjField(){
     this._createModal.open(this.selectedLayer.code, this.layerAttributes.length);
@@ -185,7 +196,6 @@ export class ObjFieldConfigComponent implements OnInit {
   }
 
   deleteObjFile(id: string, objClassCode: string){
-  this.isShowLoading = true;
   this.layerListService.deleteLayerFieldV2(id, objClassCode).subscribe(rs => {
     let result = rs as ApiReturnModel;
     if (result.code == 0) {
@@ -197,6 +207,20 @@ export class ObjFieldConfigComponent implements OnInit {
   }, error => {
     this.toast.error(error.message);
   })
+ }
+
+ standardizeTable(data: any) {
+   this.layerListService.standardizeTable(data).subscribe(rs=>{
+     const result = rs as ApiReturnModel;
+     if(result.code == 0){
+       this.toast.success(this.translate.instant('obj-class-management_table-standardize_success'));
+       this.getList(this.selectedLayer.code, this.selectedLayer.subCode, this.searchKey);
+     } else {
+       if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
+     }
+   }, error => {
+     this.toast.error(error.message);
+   })
  }
 
 }
