@@ -126,7 +126,7 @@ export class CategoryComponent implements OnInit {
     if (!this._basicService.isActiveForDynamic()) return;
 
     this._mainService
-      .getListObjClassV2('', this.funcModuleCode, 'name', 'asc', '', '1,2,3')
+      .getListObjClassV2('', this.funcModuleCode, 'name', 'asc', '', '1')
       .subscribe(
         (rs) => {
           const result = rs as ApiReturnModel;
