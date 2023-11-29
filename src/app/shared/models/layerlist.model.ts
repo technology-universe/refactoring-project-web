@@ -140,6 +140,7 @@ export class ClickResultModel {
 }
 
 export class UpdateObjFieldModel {
+    code: string;
     name: string;
     nameEn: string;
     seqNum: number;

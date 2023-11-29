@@ -65,6 +65,7 @@ export class UpdateComponent implements OnInit {
   clickLink(){
     let form = this.actionFormGroup.value;
     let updateData = {
+      code: this.code.value,
       name: Basic.trimAndRemoveDoubleSpace(form.name),
       seqNum: parseFloat(form.seqNum),
       required: (this.data.required == 2 || this.data.required == 3) ? this.data.required : parseFloat(form.required)
