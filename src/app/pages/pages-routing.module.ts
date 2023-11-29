@@ -101,6 +101,22 @@ const routes: Routes = [
           ),
       },
       {
+        path: SystemRoutingEnum.SHARING + '/' + SystemRoutingEnum.DATA_SHARING,
+        canLoad: [AdminGuard, UserAgreementGuard],
+        loadChildren: () =>
+          import('./data-sharing/data-sharing.module').then(
+            (m) => m.DataSharingModule
+          ),
+      },
+      {
+        path: SystemRoutingEnum.SHARING + '/lgsp',
+        canLoad: [AuthGuard, UserAgreementGuard],
+        loadChildren: () =>
+          import('./system-management/lgsp-connect/lgsp-connect.module').then(
+            (m) => m.LgspConnectModule
+          ),
+      },
+      {
         path: SystemRoutingEnum.BUSINESS_PROCESS,
         canLoad: [AuthGuard, UserAgreementGuard],
         loadChildren: () =>
