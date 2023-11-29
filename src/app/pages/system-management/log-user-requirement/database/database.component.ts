@@ -16,6 +16,7 @@ import { PerfectScrollbarConfigInterface } from 'ngx-perfect-scrollbar';
 import { MainService } from '@app/core/services/main/main.service';
 import { ObjectFieldModel } from '@app/shared/models/main.model';
 import '@app/core/extensions/string-extension';
+import { ObjectFieldShowType } from '@app/shared/enums/object-field-show-type.enum';
 
 @Component({
   selector: 'tabs-database',
@@ -203,6 +204,10 @@ export class DatabaseComponent implements OnInit {
         const result = rs as ApiReturnModel;
         if (result.code == 0) {
           this.listObjField = result.data as ObjectFieldModel[];
+          this.listObjField = this.listObjField.filter(
+            (objField) =>
+              objField?.componentUI && objField?.[ObjectFieldShowType.List]
+          );
           this.changeUrl();
         } else {
           if (!this._authService.checkInvalidResponse(result))
