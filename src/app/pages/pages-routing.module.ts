@@ -125,6 +125,14 @@ const routes: Routes = [
           ),
       },
       {
+        path: SystemRoutingEnum.STATISTIC + '/certificate',
+        canLoad: [AuthGuard, UserAgreementGuard],
+        loadChildren: () =>
+          import('./major-handling/certificate/certificate.module').then(
+            (m) => m.CertificateModule
+          ),
+      },
+      {
         path: SystemRoutingEnum.INDICATOR,
         canLoad: [AuthGuard, UserAgreementGuard],
         loadChildren: () =>
