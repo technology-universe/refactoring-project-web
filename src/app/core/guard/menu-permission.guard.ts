@@ -33,12 +33,12 @@ export class MenuPermissionGuard implements CanActivate, CanLoad {
     route: ActivatedRouteSnapshot,
     state: RouterStateSnapshot
   ): boolean {
-    // this.currentUrl = this.routerService.url;
-    // if (
-    //   this.currentUrl.includes(`/${SystemRoutingEnum.AUTH}`) ||
-    //   this.currentUrl.includes(`/${SystemRoutingEnum.ERROR}`)
-    // )
-    //   return true;
+    this.currentUrl = this.routerService.url;
+    if (
+      this.currentUrl.includes(`/${SystemRoutingEnum.AUTH}`) ||
+      this.currentUrl.includes(`/${SystemRoutingEnum.ERROR}`)
+    )
+      return true;
     if (!this.menu) return true;
     this.currentUrl = state.url;
     // this.currentUrl = this.currentUrl === '/' ? state.url : this.currentUrl;
