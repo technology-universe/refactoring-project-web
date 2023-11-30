@@ -1819,8 +1819,8 @@ export class MainComponent implements AfterViewInit {
     searchKey: string,
     layer: LayerEditorModel
   ) {
-    this._mapService
-      .exportAttributeSearchDataToExcel(layer.code, layer.subCode, searchKey)
+    this._dynamicByAreaService
+      .exportExcelByObjClassCode(layer.code, layer.subCode, searchKey)
       .subscribe(
         (rs) => {
           Basic.exportExcel(rs, layer.code);

@@ -17,6 +17,12 @@
         >
           <em class="mdi mdi-plus"></em> {{ 'global_create' | translate }}
         </button>
+        <button
+          class="btn btn-primary btnHeader"
+          (click)="handleExportExcel($event)"
+        >
+          <em class="mdi mdi-download"></em> {{ 'global_download' | translate }}
+        </button>
       </div>
     </div>
   </div>

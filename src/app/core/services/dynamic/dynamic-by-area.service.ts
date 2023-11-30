@@ -194,6 +194,18 @@ export class DynamicByAreaService {
     return api;
   }
 
+  exportExcelByObjClassCode(objClassCode, objClassSubCode, searchKey) {
+    const api = !this._VALID_AREA
+      ? this._mapService.exportAttributeSearchDataToExcel(
+          objClassCode,
+          objClassSubCode,
+          searchKey
+        )
+      : this._dynamicService.exportExcelByObjClassCode(objClassCode);
+
+    return api;
+  }
+
   //#endregion
 
   //#region Object Field

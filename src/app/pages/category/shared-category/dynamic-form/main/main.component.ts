@@ -14,6 +14,7 @@ import { DynamicService } from '@app/core/services/dynamic/dynamic.service';
 import { combineLatest } from 'rxjs';
 import { tap } from 'rxjs/operators';
 import { FuncModuleCode } from '@app/shared/enums/func-module-code.enum';
+import { Basic } from '@app/core/lib/basic';
 
 @Component({
   selector: 'app-main',
@@ -171,6 +172,10 @@ export class MainComponent implements OnInit {
     this._delete(id);
   }
 
+  handleExportExcel($event) {
+    this._exportExcel(this.objClassCode);
+  }
+
   //#endregion
 
   //#region Data
@@ -263,6 +268,17 @@ export class MainComponent implements OnInit {
           this._toastrService.error(error.message);
         }
       );
+  }
+
+  private _exportExcel(objClassCode: string) {
+    this._dynamicService.exportExcelByObjClassCode(objClassCode).subscribe(
+      (rs) => {
+        Basic.exportExcel(rs, objClassCode);
+      },
+      (error) => {
+        this._toastrService.error(error.message);
+      }
+    );
   }
 
   //#endregion

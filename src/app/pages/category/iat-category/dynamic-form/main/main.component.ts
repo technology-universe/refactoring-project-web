@@ -17,6 +17,7 @@ import { tap } from 'rxjs/operators';
 import { TreeService } from '@app/core/services/tree/tree.service';
 import { TreeNode } from 'primeng/api';
 import { TreeNodeItem } from '@app/core/services/tree/tree-node-item';
+import { Basic } from '@app/core/lib/basic';
 
 @Component({
   selector: 'app-energyfield',
@@ -200,6 +201,10 @@ export class MainComponent implements OnInit {
     this._update(id, data);
   }
 
+  handleExportExcel($event) {
+    this._exportExcel(this.objClassCode);
+  }
+
   //#endregion
 
   //#region Data
@@ -343,6 +348,17 @@ export class MainComponent implements OnInit {
           this._toastrService.error(error.message);
         }
       );
+  }
+
+  private _exportExcel(objClassCode: string) {
+    this._dynamicService.exportExcelByObjClassCode(objClassCode).subscribe(
+      (rs) => {
+        Basic.exportExcel(rs, objClassCode);
+      },
+      (error) => {
+        this._toastrService.error(error.message);
+      }
+    );
   }
 
   //#endregion

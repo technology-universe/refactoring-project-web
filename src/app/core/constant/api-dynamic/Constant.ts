@@ -7,6 +7,7 @@ export const DynamicConstant = {
     'DynamicObj/listPaging?pageIndex={pageIndex}&pageSize={pageSize}&sortBy={sortBy}&sortOrder={sortOrder}&objClassCode={objClassCode}&objClassSubCode={objClassSubCode}&funcModuleCodes={funcModuleCodes}&searchKey={searchKey}',
   CRUD_OBJECT:
     'DynamicObj/{id}?objClassCode={objClassCode}&objClassSubCode={objClassSubCode}&funcModuleCodes={funcModuleCodes}',
+  EXPORT_OBJECT: 'DynamicObj/exportExcel?objClassCode={objClassCode}',
 
   LIST_PAGING_OBJECT_FIELD:
     'DynObjField/listpaging?sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}&pageIndex={pageIndex}&pageSize={pageSize}&objClassCode={objClassCode}&objClassSubCode={objClassSubCode}&funcModuleCodes={funcModuleCodes}',

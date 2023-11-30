@@ -133,6 +133,13 @@ export class DynamicService {
     return this.http.delete(url);
   }
 
+  exportExcelByObjClassCode(objClassCode) {
+    const url = this._DYNAMIC_API_URL
+      .concat(DynamicConstant.EXPORT_OBJECT)
+      .replace('{objClassCode}', objClassCode);
+    return this.http.get(url, { responseType: 'blob' });
+  }
+
   //#endregion
 
   //#region Object Field
