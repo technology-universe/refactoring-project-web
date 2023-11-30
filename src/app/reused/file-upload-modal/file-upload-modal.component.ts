@@ -58,7 +58,7 @@ export class FileUploadModalComponent implements OnInit {
   }
 
   ngOnInit(): void {
-   
+    this.getExtension();
   }
 
   validateFileType() {
@@ -144,11 +144,9 @@ export class FileUploadModalComponent implements OnInit {
     if(this.fileUploaded.length > 0){
       this.isDisabled = false;
     }
-    
+
     if(this.type){
       this.validateFileType();
-    }else{
-      this.getExtension();
     }
   }
 

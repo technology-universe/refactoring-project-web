@@ -90,9 +90,11 @@ export class ReportManagementService {
     return this.http.get(url);
   }
 
-  uploadFile(file: any, fileTypeCode: string){
+  uploadFile(files: any, fileTypeCode: string){
     const formData = new FormData();
-    formData.append('Files', file);
+    for (let file of files) {
+        formData.append("Files", file);
+    }
     formData.append('FileType', fileTypeCode);
     
     const url = this.systemApiUrl.concat(ConstantFile.UPLOAD_NEW);
