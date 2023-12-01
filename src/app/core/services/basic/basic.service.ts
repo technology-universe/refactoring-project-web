@@ -218,7 +218,7 @@ export class BasicService {
       case 'date':
         return this._datePipe.transform(data, 'dd/MM/yyyy');
 
-      case 'Time':
+      case 'time':
         return this._datePipe.transform(data, 'HH:mm:ss');
 
       case 'datetime':
