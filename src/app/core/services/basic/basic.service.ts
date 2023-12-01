@@ -15,7 +15,7 @@ import { EnvironmentType } from '@app/shared/enums/poc-environment-type.enum';
 export class BasicService {
   history: string[] = [];
   historyEvt: Subscription;
-  
+
   readonly EnvironmentType = EnvironmentType;
   readonly ENVIRONMENT_TYPE = environment.ENVIRONMENT_TYPE;
 
@@ -207,7 +207,8 @@ export class BasicService {
   }
 
   formatDisplayValue(dataType, data) {
-    switch (dataType?.toLowerCase()) {
+    const lowerCaseDataType = dataType?.toLowerCase();
+    switch (lowerCaseDataType) {
       case 'int':
       case 'long':
       case 'float':
@@ -231,9 +232,18 @@ export class BasicService {
         return data;
 
       default:
-        if (dataType.startsWith('list<')) {
+        if (lowerCaseDataType.startsWith('list<')) {
           return '...';
         }
+
+        if (lowerCaseDataType.startsWith('array(')) {
+          if (!data?.length) return '';
+          const limitItem = 3;
+          const listItem = data.slice(0, limitItem).join('; ');
+          const overItem = data.length > limitItem ? '; ...' : '';
+          return listItem + overItem;
+        }
+
         return data?.name ?? '';
     }
   }
@@ -321,7 +331,7 @@ export class BasicService {
         data[fieldCode] = value;
         return;
       }
-      
+
       if (field.componentUI === 'Combobox(MultiChoice)') {
         const codes = data?.[extraObj?.code];
         const names = data?.[extraObj?.name];
