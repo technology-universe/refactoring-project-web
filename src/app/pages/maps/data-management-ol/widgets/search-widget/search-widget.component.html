@@ -23,7 +23,7 @@
                         <div class="text-right" style="float: right;">
                             <div *ngIf="isSearching" class="spinner-border spinner-border-sm text-primary"></div>
                             <button class="btn btn-success" *ngIf="showingResults.length > 0" (click)="handleExportAttributeSearchDataToExcel()" title="{{'global_download' | translate}}"><em class="mdi mdi-download"></em></button>
-                            <button class="btn btn-secondary" [disabled]="!selectedLayer" (click)="handleOpenFilterPopup()" title="{{'global_filter' | translate}}"><em class="mdi mdi-filter"></em></button>
+                            <button class="btn btn-secondary" *ngIf="isActiveForVTU()" [disabled]="!selectedLayer" (click)="handleOpenFilterPopup()" title="{{'global_filter' | translate}}"><em class="mdi mdi-filter"></em></button>
                             <button class="btn btn-primary" [disabled]="!selectedLayer" (click)="handleSubmitSearchAttributes()" title="{{'global_search' | translate}}"><em class="mdi mdi-magnify"></em></button>
                         </div>
                         <div  class="mt-2">

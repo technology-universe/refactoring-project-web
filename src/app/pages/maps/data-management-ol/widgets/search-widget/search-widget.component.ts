@@ -27,6 +27,7 @@ import { DecimalPipe } from '@angular/common';
 import { ObjectFieldShowType } from '@app/shared/enums/object-field-show-type.enum';
 import { Subscription } from 'rxjs';
 import { PopupFilterComponent } from './popup-filter/popup-filter.component';
+import { BasicService } from '@app/core/services/basic/basic.service';
 
 @Component({
   selector: 'search-widget',
@@ -128,6 +129,7 @@ export class SearchWidgetComponent implements OnInit {
     private searchService: SearchService,
     private toast: ToastrService,
     private authService: AuthService,
+    private basicService: BasicService,
     private decimalPipe: DecimalPipe
   ) {
     this.onChangeGISValueSubjectEvent$ =
@@ -432,6 +434,10 @@ export class SearchWidgetComponent implements OnInit {
   filterNotSharingFields(fields: LayerFieldsModel[]): LayerFieldsModel[] {
     const result = fields.filter((field) => field.allowShare === 1);
     return result;
+  }
+
+  isActiveForVTU() {
+    return this.basicService.isActiveForVTU();
   }
 
   //#endregion
