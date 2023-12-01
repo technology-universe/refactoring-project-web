@@ -313,7 +313,8 @@ export class LayerFormCreateComponent implements OnInit {
       } else if (key === 'Id') {
         reqObjectData[Basic.lowercaseFirstLetter(key)] = this.planningId;
       } else {
-        reqObjectData[Basic.lowercaseFirstLetter(key)] = value.value ? value.value: null;
+        const data = value.value ? typeof value.value === 'number' ? value?.value?.toString() : value.value : null;
+        reqObjectData[Basic.lowercaseFirstLetter(key)] = data;
       }
     }
     return reqObjectData;
