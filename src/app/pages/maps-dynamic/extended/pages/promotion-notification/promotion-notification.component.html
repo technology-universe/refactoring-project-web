@@ -90,12 +90,10 @@
                   <tr *ngFor="let data of showingData" class="text-center">
                     <ng-container *ngFor="let objField of currentObjFields">
                       <td *ngIf="data[objField.code.toLowerFirstLetter()]">
-                        {{
-                          renderDisplayValue(
-                            objField,
-                            data[objField.code.toLowerFirstLetter()]
-                          )
-                        }}
+                        <app-content-view
+                          [objField]="objField"
+                          [data]="data"
+                        ></app-content-view>
                       </td>
                       <td
                         *ngIf="!data[objField.code.toLowerFirstLetter()]"

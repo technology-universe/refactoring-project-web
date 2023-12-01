@@ -204,7 +204,7 @@ export class DetailComponent implements OnInit {
 
   returnDisplayValue(item, data) {
     const dataType = item.dataType;
-    const value = this._basicService.renderDisplayValue(dataType, data);
+    const value = this._basicService.formatDisplayValue(dataType, data);
     return value;
   }
 

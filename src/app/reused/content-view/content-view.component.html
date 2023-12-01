@@ -1,0 +1,6 @@
+<div *ngIf="hasValue()" class="content-view" [title]="renderDisplayValue()">
+  {{ renderDisplayValue() }}
+</div>
+<div *ngIf="!hasValue()" class="text-truncate text-gray text-small">
+  <em>{{ 'global_no-infor' | translate }}</em>
+</div>

@@ -273,7 +273,7 @@ export class DatabaseComponent implements OnInit {
       return item?.name;
     }
 
-    return this._basicService.renderDisplayValue(dataType, item);
+    return this._basicService.formatDisplayValue(dataType, item);
   }
 
   returnStatus(code: any, data: any) {

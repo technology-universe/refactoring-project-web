@@ -195,18 +195,5 @@ export class ListTermsOfUserComponent implements OnInit {
     return this.pageSize * (this.pageIndex - 1) + (index + 1);
   }
 
-  renderDisplayValue(objField, item) {
-    const data = item?.[objField?.code?.toLowerFirstLetter()];
-    if (!data) return;
-
-    const dataType = objField.dataType;
-
-    if (dataType.toLowerCase() === 'objtype') {
-      return data?.name;
-    }
-
-    return this._basicService.renderDisplayValue(dataType, data);
-  }
-
   //#endregion
 }

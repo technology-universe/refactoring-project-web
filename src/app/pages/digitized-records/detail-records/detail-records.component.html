@@ -28,7 +28,10 @@
       <div class="row">
         <div class="col-md-12 col-12 pl-2 pr-2">
           <div class="group-infor mt-3">
-            <label class="group-label">{{"global-infor" | translate}} {{'digitized-records' | translate}}</label>
+            <label class="group-label"
+              >{{ 'global-infor' | translate }}
+              {{ 'digitized-records' | translate }}</label
+            >
             <div class="group-content">
               <div
                 class="row align-items-center"
@@ -38,20 +41,10 @@
                   <label class="title">{{ objField.name }}:</label>
                 </div>
                 <div class="col-lg-10 col-md-9 col-8">
-                  <ng-container *ngIf="renderDisplayValue(
-                    objField,
-                    showingData
-                  ); else elseTemplate">    
-                  <div class="content"><span>
-                    {{renderDisplayValue(
-                      objField,
-                      showingData
-                    )}}
-                  </span></div>
-                  </ng-container>
-                  <ng-template #elseTemplate>
-                    <div class="content"><em class="not-found-content">{{'global_no-infor' | translate}}</em></div>
-                  </ng-template>
+                  <app-content-view
+                    [objField]="objField"
+                    [data]="showingData"
+                  ></app-content-view>
                 </div>
               </div>
               <div class="row align-items-center" *ngIf="showingData?.fileURL">
@@ -63,33 +56,39 @@
                 <div class="col-lg-10 col-md-9 col-8">
                   <div class="mb-2 w-50" *ngIf="showingData?.fileURL">
                     <table class="table table-hover">
-                        <thead class="table-light">
-                            <tr>
-                                <th class="text-center" scope="col">{{"global_file-name" | translate}}</th>
-                                <th class="text-center" scope="col">{{"global_action" | translate}}</th>
-                            </tr>
-                        </thead>
-                        <tbody>
-                            <tr>
-                                <td class="text-center text-break">{{ showingData?.fileName }}</td>
-                                <td class="text-center">
-                                    <a
-                                    (click)="handleOpenDocViewer(showingData.fileURL)"
-                                    class="btn btn-action"
-                                    ><em class="mdi mdi-eye text-success"></em
-                                    ></a>
-                                    <span
-                                      *ngIf="showingData.fileURL"
-                                      (click)="handleDownloadFile(showingData)"
-                                      class="btn btn-action"
-                                    >
-                                    <em class="mdi mdi-download text-info"></em>
-                                    </span>
-                                </td>
-                            </tr>
-                        </tbody>
+                      <thead class="table-light">
+                        <tr>
+                          <th class="text-center" scope="col">
+                            {{ 'global_file-name' | translate }}
+                          </th>
+                          <th class="text-center" scope="col">
+                            {{ 'global_action' | translate }}
+                          </th>
+                        </tr>
+                      </thead>
+                      <tbody>
+                        <tr>
+                          <td class="text-center text-break">
+                            {{ showingData?.fileName }}
+                          </td>
+                          <td class="text-center">
+                            <a
+                              (click)="handleOpenDocViewer(showingData.fileURL)"
+                              class="btn btn-action"
+                              ><em class="mdi mdi-eye text-success"></em
+                            ></a>
+                            <span
+                              *ngIf="showingData.fileURL"
+                              (click)="handleDownloadFile(showingData)"
+                              class="btn btn-action"
+                            >
+                              <em class="mdi mdi-download text-info"></em>
+                            </span>
+                          </td>
+                        </tr>
+                      </tbody>
                     </table>
-                </div>
+                  </div>
                 </div>
               </div>
             </div>

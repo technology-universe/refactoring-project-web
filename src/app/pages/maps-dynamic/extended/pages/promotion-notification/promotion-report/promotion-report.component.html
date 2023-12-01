@@ -96,18 +96,10 @@
                   <tr *ngFor="let data of showingData" class="text-center">
                     <ng-container *ngFor="let objField of currentObjFields">
                       <td *ngIf="data[objField.code.toLowerFirstLetter()]">
-                        {{
-                          renderDisplayValue(
-                            objField,
-                            data[objField.code.toLowerFirstLetter()]
-                          )
-                        }}
-                      </td>
-                      <td
-                        *ngIf="!data[objField.code.toLowerFirstLetter()]"
-                        class="not-found-content"
-                      >
-                        <em>{{ 'global_no-infor' | translate }}</em>
+                        <app-content-view
+                          [objField]="objField"
+                          [data]="data"
+                        ></app-content-view>
                       </td>
                     </ng-container>
                     <td class="text-center">

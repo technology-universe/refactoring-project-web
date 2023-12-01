@@ -191,16 +191,5 @@ export class DetailRecordsComponent implements OnInit {
     this._basicService.backToPreviousPage(`digitized-records`);
   }
 
-  renderDisplayValue(objField, data) {
-    const item = data?.[objField.code.toLowerFirstLetter()];
-    const dataType = objField.dataType;
-
-    if (dataType.toLowerCase() === 'objtype') {
-      return item?.name;
-    }
-
-    return this._basicService.renderDisplayValue(dataType, item);
-  }
-
   //#endregion
 }

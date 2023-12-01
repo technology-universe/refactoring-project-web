@@ -61,14 +61,10 @@
                 >
               </div>
               <div class="col-8 pl-3">
-                <div *ngIf="item.value" class="content">
-                  {{ returnDisplayValue(item, item.value) }}
-                </div>
-                <div class="content" *ngIf="!item.value">
-                  <em class="not-found-content">{{
-                    'global_no-infor' | translate
-                  }}</em>
-                </div>
+                <app-content-view
+                  [objField]="item"
+                  [value]="item.value"
+                ></app-content-view>
               </div>
             </ng-container>
           </div>

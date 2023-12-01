@@ -77,7 +77,11 @@
         </div>
       </div>
 
-      <ngb-tabset #tabset="ngbTabset" (tabChange)="handleChangeTab($event)" [activeId]="tabId">
+      <ngb-tabset
+        #tabset="ngbTabset"
+        (tabChange)="handleChangeTab($event)"
+        [activeId]="tabId"
+      >
         <ngb-tab id="main">
           <ng-template ngbTabTitle> Hồ sơ chính </ng-template>
           <ng-template ngbTabContent>
@@ -145,12 +149,10 @@
                             scope="col"
                             *ngFor="let objField of listObjField"
                           >
-                            {{
-                              renderDisplayValue(
-                                objField,
-                                item[objField.code.toLowerFirstLetter()]
-                              )
-                            }}
+                            <app-content-view
+                              [objField]="objField"
+                              [data]="item"
+                            ></app-content-view>
                           </td>
                         </tr>
                       </tbody>
@@ -191,7 +193,8 @@
               <div class="col-12 text-right">
                 <span class="badge---badge-success"
                   ><strong class="font-8"
-                    >{{ 'global_amount' | translate }} : {{ totalSubDocs }}</strong
+                    >{{ 'global_amount' | translate }} :
+                    {{ totalSubDocs }}</strong
                   ></span
                 >
               </div>
@@ -251,12 +254,10 @@
                             scope="col"
                             *ngFor="let objField of listObjField"
                           >
-                            {{
-                              renderDisplayValue(
-                                objField,
-                                item[objField.code.toLowerFirstLetter()]
-                              )
-                            }}
+                            <app-content-view
+                              [objField]="objField"
+                              [data]="item"
+                            ></app-content-view>
                           </td>
                         </tr>
                       </tbody>
@@ -286,8 +287,8 @@
                     </div>
                   </div>
                 </div>
-              </div>
-            </div></ng-template>
+              </div></div
+          ></ng-template>
         </ngb-tab>
       </ngb-tabset>
     </div>

@@ -558,19 +558,6 @@ export class DynamicConfigComponent implements OnInit {
     });
   }
 
-  renderDisplayValue(objField, rowData) {
-    const dataType = objField.dataType;
-    const data = rowData?.[objField?.code];
-
-    if (!data) return;
-
-    if (typeof data === 'object' || dataType.toLowerCase() === 'objtype') {
-      return data?.name;
-    }
-
-    return this._basicService.renderDisplayValue(dataType, data);
-  }
-
   calculateColumnWidth(objField) {
     const defaultLength = 10;
     const objFieldLength = objField?.name?.length ?? defaultLength;

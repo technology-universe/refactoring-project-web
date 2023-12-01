@@ -254,20 +254,6 @@ export class DetailComponent implements OnInit {
       this.toast.error(error.message);
     })
   }
-
-  returnDisplayValue(item) {
-    const dataType = item.dataType;
-    const elementType = this.checkType(item.value);
-    let value = '';
-    if (['int', 'long', 'float', 'double'].includes(dataType)) {
-      value = this.decimalPipe.transform(item.value, '1.0-10');
-    } else if (elementType === 'string') {
-      value = item.value;
-    } else if (elementType === 'object') {
-      value = item.value.name;
-    }
-
-    return value;
-  }
+  
   //#endregion
 }

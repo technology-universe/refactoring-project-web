@@ -100,15 +100,10 @@
                     *ngFor="let objField of listObjField"
                     class="pl-3 text-center"
                   >
-                    <p *ngIf="renderDisplayValue(objField, item)" class="mb-1">
-                      {{ renderDisplayValue(objField, item) }}
-                    </p>
-                    <p
-                      *ngIf="!renderDisplayValue(objField, item)"
-                      class="not-found-content mb-1"
-                    >
-                      <em>{{ 'global_no-infor' | translate }}</em>
-                    </p>
+                    <app-content-view
+                      [objField]="objField"
+                      [data]="item"
+                    ></app-content-view>
                   </td>
                 </tr>
               </tbody>

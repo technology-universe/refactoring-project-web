@@ -87,15 +87,10 @@
                   scope="col"
                   *ngFor="let objField of listObjField"
                 >
-                  <ng-container *ngIf="renderDisplayValue(objField, item)">
-                    {{ renderDisplayValue(objField, item) }}
-                  </ng-container>
-                  <span
-                    *ngIf="!renderDisplayValue(objField, item)"
-                    class="text-truncate text-gray text-small"
-                  >
-                    <em>{{ 'global_no-infor' | translate }}</em>
-                  </span>
+                  <app-content-view
+                    [objField]="objField"
+                    [data]="item"
+                  ></app-content-view>
                 </td>
               </tr>
             </tbody>

@@ -123,24 +123,4 @@ export class DetailComponent implements OnInit {
   back(){
     this.basicService.backToPreviousPage(`data-management/extended/${this.extendedCode}`);
   }
-
-  returnDisplayValue(item) {
-    const dataType = item.dataType;
-    const elementType = this.checkType(item.value);
-    let value = '';
-
-    if (!dataType.includes('Date') && (elementType === 'string' || elementType === 'number')) {
-      value = item.value;
-    }
-    if (elementType === 'string' && dataType.includes('Date')) {
-      value = this.formatDateTime(item.value)
-    }
-    if (['int', 'long', 'float', 'double'].includes(dataType)) {
-      value = this.decimalPipe.transform(item.value, '1.0-10');
-    }
-    if (elementType === 'object') {
-      value = item.value.name;
-    }
-    return value;
-  }
 }

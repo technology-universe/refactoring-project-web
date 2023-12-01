@@ -244,15 +244,5 @@ export class DetailComponent implements OnInit {
     );
   }
 
-  renderDisplayValue(objField, data) {
-    const dataType = objField.dataType;
-
-    if (dataType.toLowerCase() === 'objtype') {
-      return data?.name;
-    }
-
-    return this._basicService.renderDisplayValue(dataType, data);
-  }
-
   //#endregion
 }

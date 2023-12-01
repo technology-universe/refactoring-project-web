@@ -160,14 +160,13 @@
                     </td>
 
                     <ng-container *ngFor="let objField of currentObjFields">
-                      <td *ngIf="data[objField.code.toLowerFirstLetter()]">
+                      <td>
                         <ng-container *ngIf="objField.componentUI !== 'Image'">
-                          {{
-                            renderDisplayValue(
-                              objField,
-                              data[objField.code.toLowerFirstLetter()]
-                            )
-                          }}</ng-container
+                          <app-content-view
+                            [objField]="objField"
+                            [data]="data"
+                          ></app-content-view>
+                          </ng-container
                         >
                         <ng-container *ngIf="objField.componentUI === 'Image'">
                           <img
@@ -187,12 +186,6 @@
                             height="120"
                           />
                         </ng-container>
-                      </td>
-                      <td
-                        *ngIf="!data[objField.code.toLowerFirstLetter()]"
-                        class="not-found-content"
-                      >
-                        <em>{{ 'global_no-infor' | translate }}</em>
                       </td>
                     </ng-container>
                   </tr>

@@ -173,20 +173,6 @@ export class GridComponent implements OnInit {
 
   //#region Method
 
-  renderDisplayValue(objField, rowData) {
-    const dataType = objField.dataType;
-    const objFieldCode = Basic.lowercaseFirstLetter(objField?.code);
-    const data = rowData?.[objFieldCode];
-
-    if (!data) return;
-
-    if (typeof data === 'object' || dataType.toLowerCase() === 'objtype') {
-      return data?.name;
-    }
-
-    return this._basicService.renderDisplayValue(dataType, data);
-  }
-
   calcOrderNum(index: number) {
     return this.pageSize * (this.page - 1) + (index + 1);
   }

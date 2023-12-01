@@ -35,17 +35,18 @@ import { DynamicSelectboxWSearchComponent } from './dynamic-form/selectbox-w-sea
 import { TermsOfUseComponent } from './terms-of-use/terms-of-use.component';
 import { PrivacyPolicyComponent } from './privacy-policy/privacy-policy.component';
 import { MultiChoiceListModalComponent } from './multi-choice-list-modal/multi-choice-list-modal.component';
+import { ContentViewComponent } from './content-view/content-view.component';
 
 @NgModule({
   declarations: [
-    ConfirmModalComponent, 
-    SelectboxComponent, 
-    NotifyModalComponent, 
-    SearchboxComponent, 
-    CollapseListComponent, 
-    ConfirmInputModalComponent, 
-    ChangeAvatarModalComponent, 
-    SelectboxWSearchComponent, 
+    ConfirmModalComponent,
+    SelectboxComponent,
+    NotifyModalComponent,
+    SearchboxComponent,
+    CollapseListComponent,
+    ConfirmInputModalComponent,
+    ChangeAvatarModalComponent,
+    SelectboxWSearchComponent,
     SelectboxWSearchUserComponent,
     SearchableSelectboxComponent,
     RoleInfoModalComponent,
@@ -64,21 +65,22 @@ import { MultiChoiceListModalComponent } from './multi-choice-list-modal/multi-c
     DynamicSelectboxWSearchComponent,
     TermsOfUseComponent,
     PrivacyPolicyComponent,
-    MultiChoiceListModalComponent
+    MultiChoiceListModalComponent,
+    ContentViewComponent,
   ],
   imports: [
     CommonModule,
     SharedModule,
     NgxDocViewerModule,
     FormsModule,
-    TypeaheadModule.forRoot(),    
+    TypeaheadModule.forRoot(),
     NgxMaskModule.forChild(),
   ],
   exports: [
     ConfirmModalComponent,
     SelectboxComponent,
     NotifyModalComponent,
-    SearchboxComponent, 
+    SearchboxComponent,
     SelectboxWSearchComponent,
     SelectboxWSearchUserComponent,
     SearchableSelectboxComponent,
@@ -102,7 +104,8 @@ import { MultiChoiceListModalComponent } from './multi-choice-list-modal/multi-c
     TermsOfUseComponent,
     PrivacyPolicyComponent,
     MultiChoiceListModalComponent,
-    NgxMaskModule
-  ]
+    NgxMaskModule,
+    ContentViewComponent,
+  ],
 })
-export class ReusedModule { }
+export class ReusedModule {}

@@ -84,12 +84,10 @@
           </tbody>
         </table>
       </div> -->
-      <div class="content" *ngIf="item.value">
-        {{ renderDisplayValue(item) }}
-      </div>
-      <div class="content" *ngIf="!item.value">
-        <em class="not-found-content">{{ 'global_no-infor' | translate }}</em>
-      </div>
+      <app-content-view
+        [objField]="item"
+        [value]="item.value"
+      ></app-content-view>
     </div>
 
     <div

@@ -111,35 +111,6 @@ export class DetailComponent implements OnInit {
     else return code;
   }
 
-  renderDisplayValue(item) {
-    const code = item.key;
-    let objField = new LayerFieldsModel;
-    for (let field of this.currentObjFields) {
-      if (field.code.toLowerCase() === code?.toLowerCase()) {
-        objField = field;
-        break;
-      }
-    }
-    let value = item.value;
-    const dataType = objField.dataType;    
-    switch (dataType) {
-      case 'string':
-        value = item.value;
-        break;
-      case 'int':
-      case 'long':
-      case 'float':
-      case 'double':
-        value = this.decimalPipe.transform(item.value, '1.0-10');
-        break;
-    
-      default:
-        value = item.value.name;
-        break;
-    }
-    return value;
-  }
-
   isShowData(key: string) {
     let showingData = ["code", "yearSupport", "contentSupport", "beneficiaries", "address", "number", "numberUnit", "price", "localFunding", "nationFunding", "otherSourse", "supportEffect", "content", "target"];
     if (showingData.includes(key)) return true;

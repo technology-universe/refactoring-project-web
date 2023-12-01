@@ -129,34 +129,4 @@ export class MapModalComponent implements OnInit {
   checkType(value){
     return typeof value;
   }
-
-  renderDisplayValue(item) {
-    const code = item.code;
-    let objField = new LayerFieldsModel;
-    for (let field of this.childFields) {
-      if (field.code.toLowerCase() === code?.toLowerCase()) {
-        objField = field;
-        break;
-      }
-    }
-    let value = item.value;
-    const dataType = objField.dataType;    
-    switch (dataType) {
-      case 'string':
-        value = item.value;
-        break;
-      case 'int':
-      case 'long':
-      case 'float':
-      case 'double':
-        value = this.decimalPipe.transform(item.value, '1.0-10');
-        break;
-    
-      default:
-        value = item.value.name;
-        break;
-    }
-    return value;
-  }
-
 }

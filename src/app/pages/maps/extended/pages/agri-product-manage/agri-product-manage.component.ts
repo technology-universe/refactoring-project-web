@@ -350,10 +350,5 @@ export class AgrialProductManageComponent implements OnInit {
     return this.pageSize * (this.page - 1) + (index + 1);
   }
 
-  renderDisplayValue(objField, data) {
-    const dataType = objField.dataType;
-    return this._basicService.renderDisplayValue(dataType, data);
-  }
-
   //#endregion
 }

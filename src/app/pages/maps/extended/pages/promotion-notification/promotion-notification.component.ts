@@ -297,10 +297,5 @@ export class PromotionNotificationComponent implements OnInit {
     });
   }
 
-  renderDisplayValue(objField, data) {
-    const dataType = objField.dataType;
-    return this._basicService.renderDisplayValue(dataType, data);
-  }
-
   //#endregion
 }

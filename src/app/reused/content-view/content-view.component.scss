@@ -1,0 +1,7 @@
+.content-view {
+  display: inline-block;
+  max-width: 15rem;
+  white-space: nowrap;
+  overflow: hidden !important;
+  text-overflow: ellipsis;
+}

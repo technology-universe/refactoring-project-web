@@ -26,10 +26,10 @@
                                         <label class="title">{{item.name}}:</label>
                                     </div>
                                     <div class="col-9">
-                                        <div class="content" *ngIf="item.value">
-                                            {{ returnDisplayValue(item) }}
-                                        </div>
-                                        <div class="content" *ngIf="!item.value"><em class="not-found-content">{{'global_no-infor' | translate}}</em></div>
+                                        <app-content-view
+                                          [objField]="item"
+                                          [value]="item.value"
+                                        ></app-content-view>
                                     </div>  
                                 </ng-container>
                             </div>

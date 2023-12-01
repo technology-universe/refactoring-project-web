@@ -184,11 +184,5 @@ export class DetailComponent implements OnInit {
     return typeof data;
   }
 
-  returnDisplayValue(item, data) {
-    const dataType = item.dataType;
-    const value = this._basicService.renderDisplayValue(dataType, data);
-    return value;
-  }
-
   //#endregion
 }

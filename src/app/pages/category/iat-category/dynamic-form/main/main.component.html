@@ -129,102 +129,14 @@
                 scope="col"
                 *ngFor="let column of columns"
               >
-                <div
-                  *ngIf="renderDisplayValue(column, rowData)"
-                  class="content"
-                >
-                  {{ renderDisplayValue(column, rowData) }}
-                </div>
-                <div
-                  *ngIf="!renderDisplayValue(column, rowData)"
-                  class="text-truncate text-gray text-small"
-                >
-                  <em>{{ 'global_no-infor' | translate }}</em>
-                </div>
+                <app-content-view
+                  [objField]="column"
+                  [data]="rowData"
+                ></app-content-view>
               </td>
             </tr>
           </ng-template>
         </p-treeTable>
-
-        <!-- <perfect-scrollbar
-          [config]="scrollbarConfig"
-          style="height: calc(100vh - 20.5em)"
-          *ngIf="totalRecords > 0"
-        >
-          <table class="table table-hover">
-            <thead class="table-light header-table-fix">
-              <tr class="text-center">
-                <th class="index-col" scope="col">
-                  {{ 'global_order_num-min' | translate }}
-                </th>
-                <th class="action-col">
-                  {{ 'global_action' | translate }}
-                </th>
-                <th class="action-col">
-                  {{ 'hide-show' | translate }}
-                </th>
-                <th scope="col" *ngFor="let objField of listObjField">
-                  {{ objField.name }}
-                </th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr *ngFor="let item of listData; index as i" class="text-center">
-                <td>{{ calcOrderNum(i) }}</td>
-                <td>
-                  <button
-                    class="btn btn-action"
-                    title="{{ 'global_detail' | translate }}"
-                    (click)="handleGoToDetailPage(item)"
-                  >
-                    <span class="mdi mdi-information text-info"></span>
-                  </button>
-                  <button
-                    class="btn btn-action"
-                    title="{{ 'global_edit' | translate }}"
-                    (click)="handleGoToEditPage(item)"
-                  >
-                    <span class="mdi mdi-pencil text-primary"></span>
-                  </button>
-                  <button
-                    class="btn btn-action"
-                    title="{{ 'global_delete' | translate }}"
-                    (click)="handleOpenDeleteModal(item)"
-                  >
-                    <span class="mdi mdi-delete text-danger"></span>
-                  </button>
-                </td>
-                <td class="text-center">
-                  <button
-                    class="btn btn-action"
-                    title="{{ 'hide' | translate }}"
-                    (click)="handleToggleHide(item)"
-                  >
-                    <span class="mdi mdi-eye text-success"></span>
-                  </button>
-                </td>
-                <td
-                  class="text-break"
-                  scope="col"
-                  *ngFor="let objField of listObjField"
-                >
-                  <div
-                    *ngIf="renderDisplayValue(objField, item)"
-                    class="content"
-                  >
-                    {{ renderDisplayValue(objField, item) }}
-                  </div>
-                  <div
-                    *ngIf="!renderDisplayValue(objField, item)"
-                    class="text-truncate text-gray text-small"
-                  >
-                    <em>{{ 'global_no-infor' | translate }}</em>
-                  </div>
-                </td>
-              </tr>
-            </tbody>
-          </table>
-        </perfect-scrollbar> -->
         <div class="mt-2" *ngIf="totalRecords == 0">
           <em class="not-found-content">{{
             'global_not-found' | translate

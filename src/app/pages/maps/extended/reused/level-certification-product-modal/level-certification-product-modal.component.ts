@@ -337,17 +337,5 @@ export class LevelCertificationProductModalComponent implements OnInit {
     this.modalReference.close();
   }
 
-  returnDisplayValue(item, data) {
-    let newValue = data;
-    if (item.code === 'Certification' && data?.code && !data?.name) {
-      newValue = this.listLevelCertification.find(
-        (element) => element.code === data?.code
-      );
-    }
-    const dataType = item.dataType;
-    const value = this._basicService.renderDisplayValue(dataType, newValue);
-    return value;
-  }
-
   //#endregion
 }

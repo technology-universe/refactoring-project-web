@@ -60,12 +60,10 @@
               </td>
               <ng-container *ngFor="let objField of currentObjFields">
                 <td class="text-center text-break">
-                  {{
-                    returnDisplayValue(
-                      objField,
-                      item[objField.code.toLowerFirstLetter()]
-                    )
-                  }}
+                  <app-content-view
+                      [objField]="objField"
+                      [data]="item"
+                  ></app-content-view>
                 </td>
               </ng-container>
             </tr>

@@ -176,12 +176,10 @@
                                 let objField of currentLevelCertificationObjFields
                               "
                             >
-                              {{
-                                renderDisplayValue(
-                                  objField,
-                                  item[objField.code.toLowerFirstLetter()]
-                                )
-                              }}
+                              <app-content-view
+                                [objField]="objField"
+                                [data]="item"
+                              ></app-content-view>
                             </td>
                           </tr>
                         </tbody>

@@ -108,114 +108,6 @@
         </div>
       </div>
 
-      <!-- <p-table
-        *ngIf="listObjField?.length > 0"
-        [columns]="listObjField"
-        [frozenColumns]="FROZEN_COLUMNS"
-        [frozenWidth]="'140px'"
-        [value]="listData"
-        [styleClass]="'p-datatable-responsive p-datatable-sm overflow-auto'"
-        [resizableColumns]="true"
-        [autoLayout]="true"
-        [paginator]="true"
-        [rows]="10"
-        [totalRecords]="totalRecords"
-        [showCurrentPageReport]="true"
-        [currentPageReportTemplate]="''"
-        [rowsPerPageOptions]="[10, 25, 50, 100]"
-        [scrollHeight]="'50vh'"
-        [scrollable]="true"
-        [lazy]="true"
-        [loading]="loading"
-        (onLazyLoad)="handleLazyLoadData($event)"
-      >
-        <ng-template pTemplate="colgroup" let-columns>
-          <colgroup>
-            <ng-container *ngFor="let column of columns">
-              <col [style]="'width: ' + column.width" />
-            </ng-container>
-          </colgroup>
-        </ng-template>
-        <ng-template pTemplate="header" let-columns>
-          <tr class="header-table-fix text-center">
-            <th scope="col" *ngFor="let column of columns">
-              {{ column.header | translate }}
-            </th>
-          </tr>
-        </ng-template>
-        <ng-template
-          pTemplate="body"
-          let-rowData
-          let-columns="columns"
-          let-index="rowIndex"
-        >
-          <tr class="text-center">
-            <ng-container *ngFor="let column of columns">
-              <td *ngIf="column.field === 'seq'">{{ index + 1 }}</td>
-              <td *ngIf="column.field === 'action'">
-                <button
-                  class="btn btn-action"
-                  title="{{ 'global_detail' | translate }}"
-                  (click)="handleGoToDetailPage(rowData)"
-                >
-                  <span class="mdi mdi-eye text-success"></span>
-                </button>
-                <button
-                  class="btn btn-action"
-                  title="{{ 'global_edit' | translate }}"
-                  (click)="handleGoToEditPage(rowData)"
-                >
-                  <span class="mdi mdi-pencil text-primary"></span>
-                </button>
-                <button
-                  class="btn btn-action"
-                  title="{{ 'global_delete' | translate }}"
-                  (click)="handleOpenDeleteModal(rowData)"
-                >
-                  <span class="mdi mdi-delete text-danger"></span>
-                </button>
-              </td>
-              <td *ngIf="column.field !== 'seq' && column.field !== 'action'">
-                <ng-container *ngIf="renderDisplayValue(column, rowData)">
-                  <div
-                    class="text-truncate"
-                    [tooltipPosition]="'top'"
-                    [pTooltip]="renderDisplayValue(column, rowData)"
-                  >
-                    {{ renderDisplayValue(column, rowData) }}
-                  </div>
-                </ng-container>
-                <ng-container *ngIf="!renderDisplayValue(column, rowData)">
-                  <div class="text-truncate text-gray text-small">
-                    <em>{{ 'global_no-infor' | translate }}</em>
-                  </div>
-                </ng-container>
-              </td>
-            </ng-container>
-          </tr>
-        </ng-template>
-        <ng-template pTemplate="emptymessage" let-columns let-frozen="frozen">
-          <tr>
-            <td [attr.colspan]="columns.length">
-              <div class="text-truncate text-gray">
-                <em class="not-found-content">
-                  {{ (!frozen ? 'global_not-found' : '&nbsp;') | translate }}
-                </em>
-              </div>
-            </td>
-          </tr>
-        </ng-template>
-        <ng-template pTemplate="paginatorleft" let-state>
-          <strong class="font-8"
-            >{{ 'global_amount' | translate }} :
-            {{ state.totalRecords }}</strong
-          >
-        </ng-template>
-      </p-table>
-      <div class="mt-2" *ngIf="!listObjField?.length">
-        <em class="not-found-content">{{ 'global_not-found' | translate }}</em>
-      </div> -->
-
       <div class="table-responsive">
         <perfect-scrollbar
           [config]="scrollbarConfig"
@@ -267,18 +159,10 @@
                   scope="col"
                   *ngFor="let objField of listObjField"
                 >
-                  <div
-                    *ngIf="renderDisplayValue(objField, item)"
-                    class="content"
-                  >
-                    {{ renderDisplayValue(objField, item) }}
-                  </div>
-                  <div
-                    *ngIf="!renderDisplayValue(objField, item)"
-                    class="text-truncate text-gray text-small"
-                  >
-                    <em>{{ 'global_no-infor' | translate }}</em>
-                  </div>
+                  <app-content-view
+                    [objField]="objField"
+                    [data]="item"
+                  ></app-content-view>
                 </td>
               </tr>
             </tbody>

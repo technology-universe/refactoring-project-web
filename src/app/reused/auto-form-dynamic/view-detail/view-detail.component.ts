@@ -91,14 +91,4 @@ export class ViewDetailComponent implements OnInit {
 
     return geoValue;
   }
-
-  renderDisplayValue(objField) {
-    const dataType = objField.dataType;
-
-    if (dataType.toLowerCase() === 'objtype') {
-      return objField?.value?.name;
-    }
-
-    return this._basicService.renderDisplayValue(dataType, objField?.value);
-  }
 }

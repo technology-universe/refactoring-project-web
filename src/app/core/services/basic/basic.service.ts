@@ -206,7 +206,7 @@ export class BasicService {
     return true;
   }
 
-  renderDisplayValue(dataType, data) {
+  formatDisplayValue(dataType, data) {
     switch (dataType?.toLowerCase()) {
       case 'int':
       case 'long':

@@ -369,19 +369,6 @@ export class MainComponent implements OnInit {
     return this.pageSize * (this.page - 1) + (index + 1);
   }
 
-  renderDisplayValue(objField, rowData) {
-    const dataType = objField.dataType;
-    const data = rowData?.[objField?.code];
-
-    if (!data) return;
-
-    if (typeof data === 'object' || dataType.toLowerCase() === 'objtype') {
-      return data?.name;
-    }
-
-    return this._basicService.renderDisplayValue(dataType, data);
-  }
-
   private _changeUrl() {
     this._basicService.setParamsURL({
       page: this.page,
