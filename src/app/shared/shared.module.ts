@@ -11,7 +11,7 @@ import { PerfectScrollbarConfigInterface } from 'ngx-perfect-scrollbar';
 import { AutofocusDirective } from './directives/autofocus.directive';
 import { NotificationCenterComponent } from './notification-center/notification-center.component';
 import { PickListModule } from 'primeng/picklist';
-import { ReplacePipe } from '@app/core/pipes/replace.pipe';
+import { ReplacePipe } from '@app/shared/pipes/replace.pipe';
 import { LoaderComponent } from './loader/loader.component';
 import { NgxSpinnerModule } from 'ngx-spinner';
 
