@@ -14,6 +14,7 @@ export class ContentViewComponent implements OnInit {
   @Input() objField: ObjectFieldModel;
   @Input() data: any;
   @Input() value: any;
+  @Input() isDetailPage: boolean = false;
 
   //#endregion
 

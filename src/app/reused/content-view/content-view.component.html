@@ -1,6 +1,6 @@
 <div
   *ngIf="hasValue()"
-  class="content-view"
+  [ngClass]="{ 'content-view': true, 'detail-view-page': isDetailPage }"
   [title]="renderDisplayValue()"
   [innerHTML]="renderDisplayValue()"
 ></div>
