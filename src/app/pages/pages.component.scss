@@ -1,15 +1,16 @@
 .main-content {
   transition: 0.4s;
-  min-height: calc(100vh - 12.5rem);
+  min-height: calc(100vh - 14rem);
 }
 
 .footer-content {
+  align-items: center;
   transition: 0.4s;
   max-height: 4.5rem;
   height: 0rem;
 
   &.active {
-    height: 12.5rem;
+    height: 14rem;
   }
 }
 
@@ -102,8 +103,16 @@
   .menu-toggle-button:hover {
     opacity: 1;
   }
+}
 
+@media (max-width: 768px) {
   .footer-content {
-    max-height: 12.5rem;
+    max-height: 9rem;
+  }
+}
+
+@media (max-width: 576px) {
+  .footer-content {
+    max-height: 14rem;
   }
 }

@@ -76,6 +76,13 @@ a:hover {
   color: white;
   cursor: pointer;
   background-color: var(--blue-400);
+  border-radius: 50%;
+  transition: 0.3s;
+  z-index: 1000;
+
+  &.active {
+    top: 0px;
+  }
 }
 .small {
   font-size: 90%;
