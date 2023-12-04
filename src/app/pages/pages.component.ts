@@ -37,27 +37,27 @@ import { BasicService } from '@app/core/services/basic/basic.service';
   templateUrl: './pages.component.html',
   styleUrls: ['./pages.component.scss'],
   providers: [MessageService],
-  animations: [
-    trigger('openClose', [
-      // ...
-      state(
-        'open',
-        style({
-          height: '4.5rem',
-          opacity: 1,
-        })
-      ),
-      state(
-        'closed',
-        style({
-          height: '0rem',
-          opacity: 1,
-        })
-      ),
-      transition('open => closed', [animate('0.4s')]),
-      transition('closed => open', [animate('0.4s')]),
-    ]),
-  ],
+  // animations: [
+  //   trigger('openClose', [
+  //     // ...
+  //     state(
+  //       'open',
+  //       style({
+  //         height: '12.5rem',
+  //         opacity: 1,
+  //       })
+  //     ),
+  //     state(
+  //       'closed',
+  //       style({
+  //         height: '0rem',
+  //         opacity: 1,
+  //       })
+  //     ),
+  //     transition('open => closed', [animate('0.4s')]),
+  //     transition('closed => open', [animate('0.4s')]),
+  //   ]),
+  // ],
 })
 export class PagesComponent implements OnInit {
   //#region Input, Output
@@ -218,6 +218,10 @@ export class PagesComponent implements OnInit {
   handleReject($event) {
     this._messageService.clear('c');
     CacheAll.deleteCookie(CacheConst.IS_FIRST);
+  }
+
+  handleToggleFooter($event) {
+    this.showFooter = $event;
   }
 
   toggleSidebar() {

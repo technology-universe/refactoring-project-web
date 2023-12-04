@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, EventEmitter, OnInit, Output } from '@angular/core';
 import { PubSubService } from '@app/core/services/pub-sub/pub-sub.service';
 import { environment } from '@env/environment';
 
@@ -8,6 +8,8 @@ import { environment } from '@env/environment';
   styleUrls: ['./footer.component.scss'],
 })
 export class FooterComponent implements OnInit {
+  @Output() onToggleFooter = new EventEmitter<any>();
+  
   isShowFooter: boolean = JSON.parse(localStorage.getItem('isShowFooter')) ?? true;
 
   readonly INFORMATION = environment.INFORMATION;
@@ -18,6 +20,7 @@ export class FooterComponent implements OnInit {
 
   handleToggle($event) {
     this.isShowFooter = $event
+    this.onToggleFooter.emit(this.isShowFooter);
     this._pubSubService.onToggleFooter(this.isShowFooter);
   }
 }

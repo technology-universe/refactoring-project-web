@@ -31,22 +31,14 @@
       [ngClass]="{ 'main-panel-only': !showSidebar, 'w-100': !isLoginUser }"
       style="height: 100vh"
     >
-      <div
-        [ngClass]="'main-content'"
-        [ngStyle]="{
-          height: showFooter ? 'calc(100% - 4.5rem)' : 'calc(100% - 0rem)'
-        }"
-      >
+      <div [ngClass]="'main-content'">
         <!-- <app-spinner *ngIf="isLoading"></app-spinner> -->
         <div contentAnimate *ngIf="!isLoading" class="h-100 overflow-auto">
           <router-outlet></router-outlet>
         </div>
       </div>
-      <div
-        [ngStyle]="{ height: showFooter ? '4.5rem' : '0rem' }"
-        [@openClose]="showFooter ? 'open' : 'closed'"
-      >
-        <app-footer></app-footer>
+      <div [ngClass]="{ 'footer-content': true, active: showFooter }">
+        <app-footer (onToggleFooter)="handleToggleFooter($event)"></app-footer>
       </div>
     </div>
   </div>
