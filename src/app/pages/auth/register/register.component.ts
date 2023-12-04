@@ -76,7 +76,7 @@ export class RegisterComponent implements OnInit {
         Validator.TextValidator,
       ]),
     });
-    
+
     this.isPOCEnvironment = this.basicService.isPOCEnvironment();
     if (!this.isPOCEnvironment) {
       this.registerFormGroup.addControl(
@@ -131,13 +131,19 @@ export class RegisterComponent implements OnInit {
       status: {
         code: '1',
       },
-      Terms: {
-        Id: this.terms?.id ?? '',
-      },
-      PrivacyPolicy: {
-        Id: this.privacyPolicy?.id ?? '',
-      },
     };
+
+    if (!this.isPOCEnvironment) {
+      const term = {
+        id: this.terms?.id ?? '',
+      };
+      const privacyPolicy = {
+        id: this.privacyPolicy?.id ?? '',
+      };
+      registerData['terms'] = term;
+      registerData['privacyPolicy'] = privacyPolicy;
+    }
+
     this.submitRegister(registerData);
   }
 
