@@ -14,6 +14,7 @@ import { SystemRoutingEnum } from '@shared/enums/routing.enum';
 import { MenuPermissionGuard } from './menu-permission.guard';
 import { MainService } from '../services/main/main.service';
 import { MenuStateService } from '../services/state/menu-state.service';
+import { Observable } from 'rxjs';
 
 @Injectable({
   providedIn: 'root',
@@ -34,14 +35,14 @@ export class AuthGuard
     super(mainService, routerService, menuStateService);
   }
 
-  canActivate(
+  async canActivate(
     route: ActivatedRouteSnapshot,
     state: RouterStateSnapshot
-  ): boolean {
+  ): Promise<boolean> {
     this.currentUrl = this.routerService.url;
     let userSession = CacheAll.getCookie(CacheConst.USER_SESSION);
     if (this._authService.isLoginUser()) {
-      return super.canActivate(route, state);
+      return await super.canActivate(route, state);
       // return true;
     } else {
       if (userSession) {
