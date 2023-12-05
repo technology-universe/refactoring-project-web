@@ -27,6 +27,10 @@ export class ErrorInterceptor implements HttpInterceptor {
                             message: `Có lỗi xảy ra: ${error.error.message}`
                         };
                     } else {
+
+                        if (error.url.includes('NotificationLog/ofMine/listPaging'))
+                            return;
+
                         // The backend returned an unsuccessful response code.
                         let currentMsg = "";
                         switch (error.status) {
