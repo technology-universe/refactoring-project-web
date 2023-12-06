@@ -11,7 +11,7 @@ const routes: Routes = [
   { path: '', redirectTo: 'detail', pathMatch: 'full' },
   { path: 'detail', canActivate: [AuthGuard], component: MainComponent },
   {
-    path: 'schedule/:id',
+    path: 'schedule',
     canActivate: [AuthGuard],
     component: ScheduleComponent,
   },
