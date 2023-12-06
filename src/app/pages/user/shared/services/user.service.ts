@@ -2,7 +2,6 @@ import { Injectable } from '@angular/core';
 import {environment} from '@env/environment';
 import {HttpClient} from '@angular/common/http';
 import {Constant} from '@core/constant/api-system/Constant';
-import { AuthService } from '@core/services/auth/auth.service';
 import { CacheAll } from '@core/lib/cache';
 import { UserDataModel } from '@shared/models/auth.model';
 import { UpdateUserModel, ChangePassUserModel } from '../models/user.model';
@@ -14,7 +13,6 @@ import { CacheConst } from '@app/core/constant/AnyConstant';
 export class UserService {
   systemApiUrl = environment.SYSTEM_API_URL;
   //auth
-  userId: string;
   
   userSample: UserDataModel = {
     birthday: "",
@@ -57,22 +55,23 @@ export class UserService {
     }
   }
 
-  constructor( private http: HttpClient, private authService: AuthService) {
-    this.userId = CacheAll.getCookie(CacheConst.USER_ID)
-  }
+  constructor(private http: HttpClient) {}
 
   getUserDetail(){
-    const url = this.systemApiUrl.concat(Constant.USER_DETAIL).replace('{user_id}', this.userId);
+    const userId = CacheAll.getCookie(CacheConst.USER_ID)
+    const url = this.systemApiUrl.concat(Constant.USER_DETAIL).replace('{user_id}', userId);
     return this.http.get(url);
   }
 
   updateUser(data: UpdateUserModel){
-    const url = this.systemApiUrl.concat(Constant.USER_UPDATE).replace('{user_id}', this.userId);
+    const userId = CacheAll.getCookie(CacheConst.USER_ID)
+    const url = this.systemApiUrl.concat(Constant.USER_UPDATE).replace('{user_id}', userId);
     return this.http.put(url, data);
   }
 
   changePassUser(data: ChangePassUserModel){
-    const url = this.systemApiUrl.concat(Constant.USER_CHANGE_PASS).replace('{user_id}', this.userId);
+    const userId = CacheAll.getCookie(CacheConst.USER_ID)
+    const url = this.systemApiUrl.concat(Constant.USER_CHANGE_PASS).replace('{user_id}', userId);
     return this.http.post(url, data);
   }
 
