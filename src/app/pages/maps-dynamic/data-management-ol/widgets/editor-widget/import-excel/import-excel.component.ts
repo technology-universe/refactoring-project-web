@@ -5,6 +5,11 @@ import { ToastrService } from 'ngx-toastr';
 import * as XLSX from 'xlsx';
 import { DrawType } from '@app/core/map-ol/enums/drawType';
 import { GlobalVariables } from '@app/core/constant/global-variables';
+import { DynamicService } from '@app/core/services/dynamic/dynamic.service';
+import { ApiReturnModel } from '@app/shared/models/global.model';
+import { Basic } from '@app/core/lib/basic';
+import { AuthService } from '@app/core/services/auth/auth.service';
+import { BasicService } from '@app/core/services/basic/basic.service';
 
 @Component({
   selector: 'import-excel',
@@ -47,7 +52,10 @@ export class ImportExcelComponent implements OnInit {
 
   constructor(
     private _translateService: TranslateService,
-    private _toastrService: ToastrService
+    private _toastrService: ToastrService,
+    private _dynamicService: DynamicService,
+    private _authService: AuthService,
+    private _basicService: BasicService
   ) {}
 
   //#endregion
@@ -61,20 +69,21 @@ export class ImportExcelComponent implements OnInit {
   //#region Event
 
   handleDownloadSampleFile() {
-    const tmp = new Date().getTime();
-    let fileName = this.selectedLayer.code + '_';
-    if (this.selectedLayer.subCode)
-      fileName += this.selectedLayer.subCode + '_';
-    fileName += tmp;
-    // const url = "assets/file/DOIT_ExcelImport/"+this.selectedLayer.code+"_import.xlsx"
-    const url =
-      'assets/file/ExcelImport_New/ExcelImport_' +
-      this.selectedLayer.code +
-      '.xlsx';
-    const link = document.createElement('a');
-    link.download = fileName;
-    link.href = url;
-    link.click();
+    // const tmp = new Date().getTime();
+    // let fileName = this.selectedLayer.code + '_';
+    // if (this.selectedLayer.subCode)
+    //   fileName += this.selectedLayer.subCode + '_';
+    // fileName += tmp;
+    // // const url = "assets/file/DOIT_ExcelImport/"+this.selectedLayer.code+"_import.xlsx"
+    // const url =
+    //   'assets/file/ExcelImport_New/ExcelImport_' +
+    //   this.selectedLayer.code +
+    //   '.xlsx';
+    // const link = document.createElement('a');
+    // link.download = fileName;
+    // link.href = url;
+    // link.click();
+    this._exportExcelTemplate(this.selectedLayer.code);
   }
 
   handleChooseFile($event) {
@@ -140,30 +149,24 @@ export class ImportExcelComponent implements OnInit {
       let check: boolean = true;
       let isHaveCoordFields: boolean = true;
       this.excelFileData.map((e) => {
-        if (!e.ShapeCoords) {
+        const shape = e.Shape;
+        const coordinates = this._basicService.getDynamicArrayGeoValue(shape);
+        if (!shape) {
           isHaveCoordFields = false;
           return;
         } else {
           if (type === DrawType.Point) {
-            let coordStrArr = e.ShapeCoords.split(',');
-            let coordinates = [
-              parseFloat(coordStrArr[0]),
-              parseFloat(coordStrArr[1]),
-            ];
             if (isNaN(coordinates[0]) || isNaN(coordinates[1])) {
               check = false;
               return;
             }
           } else {
-            let coordStrArr = e.ShapeCoords.split(';');
-            if (coordStrArr.length < 4) {
+            if (coordinates.length < 4) {
               check = false;
               return;
             }
-            for (let coordStr of coordStrArr) {
-              let _coord = coordStr.split(',');
-              let coordinates = [parseFloat(_coord[0]), parseFloat(_coord[1])];
-              if (isNaN(coordinates[0]) || isNaN(coordinates[1])) {
+            for (let coordinate of coordinates) {
+              if (isNaN(coordinate[0]) || isNaN(coordinate[1])) {
                 check = false;
                 return;
               }
@@ -195,6 +198,43 @@ export class ImportExcelComponent implements OnInit {
   //#endregion
 
   //#region Data
+
+  private _exportExcelTemplate(objClassCode: string) {
+    this._dynamicService
+      .exportExcelTemplateByObjClassCode(objClassCode)
+      .subscribe(
+        (rs) => {
+          Basic.exportExcel(rs, objClassCode);
+        },
+        (error) => {
+          this._toastrService.error(error.message);
+        }
+      );
+  }
+
+  private _importExcelTemplate(objClassCode: string, formData: FormData) {
+    this._dynamicService
+      .importExcelByObjClassCode(objClassCode, formData)
+      .subscribe(
+        (rs) => {
+          const result = rs as ApiReturnModel;
+          if (result.code == 0) {
+            this._toastrService.success(
+              this._translateService.instant(result.message)
+            );
+          } else {
+            if (!this._authService.checkInvalidResponse(result))
+              this._toastrService.error(result.message);
+          }
+        },
+        (error) => {
+          this._toastrService.error(error.message);
+        },
+        () => {
+          this.fileUpload = [];
+        }
+      );
+  }
 
   //#endregion
 

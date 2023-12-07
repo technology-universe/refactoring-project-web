@@ -60,6 +60,7 @@ import { Subject, Subscription, fromEvent } from 'rxjs';
 import { debounceTime, delay, distinctUntilChanged } from 'rxjs/operators';
 import { FuncModuleCode } from '@app/shared/enums/func-module-code.enum';
 import { DynamicByAreaService } from '@app/core/services/dynamic/dynamic-by-area.service';
+import { DynamicService } from '@app/core/services/dynamic/dynamic.service';
 
 @Component({
   selector: 'app-main',
@@ -199,7 +200,8 @@ export class MainComponent implements AfterViewInit {
     private _userPermService: UserPermissionService,
     private _basicService: BasicService,
     private _activatedRoute: ActivatedRoute,
-    private _dynamicByAreaService: DynamicByAreaService
+    private _dynamicByAreaService: DynamicByAreaService,
+    private _dynamicService: DynamicService
   ) {
     //check permission
     this._isAdmin = this._authService.isAdmin();
@@ -836,7 +838,10 @@ export class MainComponent implements AfterViewInit {
     const { excelFileData, fileUpload, callback } = dataSubmit;
     if (!selectedLayer || !excelFileData || !fileUpload) return;
 
-    this._importExcel(selectedLayer, excelFileData, fileUpload, callback);
+    const formData = new FormData();
+    formData.append('file', fileUpload);
+
+    this._importExcel(selectedLayer, excelFileData, formData, callback);
   }
 
   handleReviewImportExcelEditorWidget($event) {
@@ -844,23 +849,13 @@ export class MainComponent implements AfterViewInit {
 
     const { type, data } = $event;
     const features = data.map((element) => {
+      const shape = element.Shape;
+      const coordinates = this._basicService.getDynamicArrayGeoValue(shape);
       if (type === DrawType.Point) {
-        const coordStrArr = element.ShapeCoords.split(',');
-        const coordinate = [
-          parseFloat(coordStrArr[0]),
-          parseFloat(coordStrArr[1]),
-        ];
-        const point = this._mapService.initFeature(new Point(coordinate));
+        const point = this._mapService.initFeature(new Point(coordinates));
         return point;
       }
       if (type === DrawType.Polygon) {
-        const coordStrArr = element.ShapeCoords.split(';');
-        const coordinates = [];
-        for (const coordStr of coordStrArr) {
-          const coord = coordStr.split(',');
-          const coordinate = [parseFloat(coord[0]), parseFloat(coord[1])];
-          coordinates.push(coordinate);
-        }
         const polygon = this._mapService.initFeature(
           new Polygon([coordinates])
         );
@@ -1834,15 +1829,11 @@ export class MainComponent implements AfterViewInit {
   private _importExcel(
     selectedLayer: LayerListModel,
     excelFileData,
-    fileUpload,
+    formData,
     callback
   ) {
-    this._mapService
-      .importFeatureByExcelToLayer(
-        selectedLayer.code,
-        selectedLayer.subCode,
-        fileUpload
-      )
+    this._dynamicService
+      .importExcelByObjClassCode(selectedLayer.code, formData)
       .subscribe(
         (rs) => {
           if (callback instanceof Function) callback();
