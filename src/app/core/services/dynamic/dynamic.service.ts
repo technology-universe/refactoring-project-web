@@ -6,6 +6,7 @@ import {
   ObjFieldDynModel,
   ObjFieldDynViewModel,
 } from '@app/shared/models/main.model';
+import { Router, UrlSerializer } from '@angular/router';
 
 @Injectable({
   providedIn: 'root',
@@ -13,7 +14,11 @@ import {
 export class DynamicService {
   private readonly _DYNAMIC_API_URL = environment.DYNAMIC_API_URL;
 
-  constructor(private http: HttpClient) {}
+  constructor(
+    private http: HttpClient,
+    private _router: Router,
+    private _urlSerializer: UrlSerializer
+  ) {}
 
   //#region Object
 
@@ -44,9 +49,10 @@ export class DynamicService {
     objClassCode,
     objClassSubCode,
     funcModuleCodes,
-    searchKey
+    searchKey,
+    queryParams?
   ) {
-    const url = this._DYNAMIC_API_URL
+    let url = this._DYNAMIC_API_URL
       .concat(DynamicConstant.LIST_PAGING_OBJECT)
       .replace('{pageIndex}', pageIndex)
       .replace('{pageSize}', pageSize)
@@ -56,6 +62,15 @@ export class DynamicService {
       .replace('{objClassSubCode}', objClassSubCode)
       .replace('{funcModuleCodes}', funcModuleCodes)
       .replace('{searchKey}', searchKey);
+
+    if (queryParams && Object.keys(queryParams)?.length > 0) {
+      const urlTree = this._router.createUrlTree([''], {
+        queryParams,
+      });
+      const urlTreeSerialize = this._urlSerializer.serialize(urlTree);
+      url = url.concat(urlTreeSerialize.replace('/?', '&'));
+    }
+
     return this.http.get(url);
   }
 

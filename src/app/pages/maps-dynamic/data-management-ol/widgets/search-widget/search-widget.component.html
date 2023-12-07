@@ -76,6 +76,14 @@
                 <em class="mdi mdi-download"></em>
               </button>
               <button
+                class="btn btn-secondary"
+                [disabled]="!selectedLayer"
+                (click)="handleOpenFilterPopup()"
+                title="{{ 'global_filter' | translate }}"
+              >
+                <em class="mdi mdi-filter"></em>
+              </button>
+              <button
                 class="btn btn-primary"
                 [disabled]="!selectedLayer"
                 (click)="handleSubmitSearchAttributes()"
@@ -443,3 +451,5 @@
     </button>
   </div>
 </div>
+
+<popup-filter [position]="'top-right'" [popupPosition]="widgetSize" (onFilter)="handleFilter($event)" (onSelect)="handleSelectFilter($event)"></popup-filter>

@@ -26,6 +26,7 @@ import { BasicService } from '@app/core/services/basic/basic.service';
 import { FuncModuleCode } from '@app/shared/enums/func-module-code.enum';
 import { DynamicByAreaService } from '@app/core/services/dynamic/dynamic-by-area.service';
 import '@app/core/extensions/string-extension';
+import { PopupFilterComponent } from './popup-filter/popup-filter.component';
 
 @Component({
   selector: 'search-widget',
@@ -35,6 +36,8 @@ import '@app/core/extensions/string-extension';
 })
 export class SearchWidgetComponent implements OnInit {
   //#region Input, Output
+  
+  @ViewChild(PopupFilterComponent) _popupFilter: PopupFilterComponent;
 
   @Input() set inputCurrentRole(value: string) {
     this._currentRole = value;
@@ -115,6 +118,7 @@ export class SearchWidgetComponent implements OnInit {
 
   isSearching: boolean = false;
   searchKey: string = '';
+  listCriterion: any;
   selectboxTitle: string = 'search-widget-selectbox_title';
 
   selectedDrawSearchType: string = '';
@@ -155,6 +159,7 @@ export class SearchWidgetComponent implements OnInit {
   handleSelectLayer(typeOfSearch, $event) {
     this.clearAttributesSearch();
     this.handleClearDrawSearch();
+    this._popupFilter.close();
 
     this.page = 1;
     this.selectedLayer = $event.data as LayerListModel;
@@ -182,6 +187,20 @@ export class SearchWidgetComponent implements OnInit {
 
   handleKeyUpSearch($event) {
     this.searchKey = $event.search_string;
+  }
+
+  handleOpenFilterPopup() {
+    if(this._popupFilter.isHiddenPopup) this._popupFilter.open(this.widgetSize, this.selectedLayer);
+    else this._popupFilter.close();
+  }
+
+  handleFilter($event) {
+    this.listCriterion = $event;
+    this._loadSearchData();
+  }
+
+  handleSelectFilter($event) {
+    this.listCriterion = $event;
   }
 
   handleSubmitSearchAttributes() {
@@ -257,7 +276,8 @@ export class SearchWidgetComponent implements OnInit {
         objClassCode,
         objClassSubCode,
         this._FUNC_MODULE_CODE,
-        this.searchKey
+        this.searchKey,
+        this.listCriterion
       )
       .subscribe(
         (rs) => {

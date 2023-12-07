@@ -65,7 +65,8 @@ export class DynamicByAreaService {
     objClassCode,
     objClassSubCode,
     funcModuleCodes,
-    searchKey
+    searchKey,
+    queryParams?: any
   ) {
     const api = !this._VALID_AREA
       ? this._searchService.searchListPaging(
@@ -74,7 +75,8 @@ export class DynamicByAreaService {
           pageIndex,
           sortOrder,
           sortBy,
-          searchKey
+          searchKey,
+          queryParams
         )
       : this._dynamicService.getListPagingObject(
           pageIndex,
@@ -84,7 +86,8 @@ export class DynamicByAreaService {
           objClassCode,
           objClassSubCode,
           funcModuleCodes,
-          searchKey
+          searchKey,
+          queryParams
         );
 
     return api;
