@@ -11,23 +11,29 @@
             ></searchbox>
           </div>
         </form>
-        <button
-          class="btn btn-info btnHeader"
+        <!-- <button
+          class="btn btn-info"
           (click)="handleGoToHidePage($event)"
         >
           <em class="mdi mdi-eye-off"></em> {{ 'hide' | translate }}
-        </button>
-        <button
-          class="btn btn-primary btnHeader"
-          (click)="handleGoToCreatePage($event)"
-        >
+        </button> -->
+        <button class="btn btn-primary" (click)="handleGoToCreatePage($event)">
           <em class="mdi mdi-plus"></em> {{ 'global_create' | translate }}
         </button>
+        <button class="btn btn-success" (click)="handleExportExcel($event)">
+          <em class="mdi mdi-file-excel"></em>
+          {{ 'global_export_excel' | translate }}
+        </button>
         <button
-          class="btn btn-success btnHeader"
-          (click)="handleExportExcel($event)"
+          class="btn btn-info"
+          (click)="handleExportExcelTemplate($event)"
         >
-          <em class="mdi mdi-file-excel"></em> {{ 'global_export_excel' | translate }}
+          <em class="mdi mdi-file-download"></em>
+          {{ 'global_export_excel_template' | translate }}
+        </button>
+        <button class="btn btn-success" (click)="handleOpenImportExcelModal($event)">
+          <em class="mdi mdi-file-upload"></em>
+          {{ 'global_import_excel' | translate }}
         </button>
       </div>
     </div>
@@ -58,7 +64,7 @@
             <colgroup>
               <col [style]="'width: 40px'" />
               <col [style]="'width: 100px'" />
-              <col [style]="'width: 80px'" />
+              <!-- <col [style]="'width: 80px'" /> -->
               <ng-container *ngFor="let column of columns">
                 <col [style]="'width: 200px'" />
               </ng-container>
@@ -70,9 +76,9 @@
               <th class="action-col text-center">
                 {{ 'global_action' | translate }}
               </th>
-              <th class="action-col text-center">
+              <!-- <th class="action-col text-center">
                 {{ 'hide-show' | translate }}
-              </th>
+              </th> -->
               <th
                 class="text-center"
                 scope="col"
@@ -115,7 +121,7 @@
                   <span class="mdi mdi-delete text-danger"></span>
                 </button>
               </td>
-              <td class="text-center">
+              <!-- <td class="text-center">
                 <button
                   class="btn btn-action"
                   title="{{ 'hide' | translate }}"
@@ -123,7 +129,7 @@
                 >
                   <span class="mdi mdi-eye text-success"></span>
                 </button>
-              </td>
+              </td> -->
               <td
                 class="text-center"
                 scope="col"
@@ -166,3 +172,10 @@
   [content]="subTitle"
   [type]="modalType"
 ></confirm-modal>
+
+<file-upload-modal
+  [fileTypeCode]="fileTypeCode"
+  [files]="fileUpload"
+  [fileData]="fileUploaded"
+  (submit)="handleSubmitUploadFile($event)"
+></file-upload-modal>

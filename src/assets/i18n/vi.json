@@ -17,6 +17,8 @@
     "global_download": "Tải về",
     "global_upload": "Tải lên",
     "global_export_excel": "Xuất Excel",
+    "global_import_excel": "Nhập Excel",
+    "global_export_excel_template": "Tải về tệp mẫu",
     "global_standardize": "Chuẩn hóa cấu trúc",
     "global_edit_success":"Cập nhật thành công",
     "global_confirm_success": "Xác nhận thành công",

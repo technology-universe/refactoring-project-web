@@ -18,6 +18,8 @@ import { TreeService } from '@app/core/services/tree/tree.service';
 import { TreeNode } from 'primeng/api';
 import { TreeNodeItem } from '@app/core/services/tree/tree-node-item';
 import { Basic } from '@app/core/lib/basic';
+import { FilesUploadModelV2 } from '@app/reused/shared/models/reused.model';
+import { FileUploadModalComponent } from '@app/reused/file-upload-modal/file-upload-modal.component';
 
 @Component({
   selector: 'app-energyfield',
@@ -28,6 +30,8 @@ export class MainComponent implements OnInit {
   //#region Input, Output
 
   @ViewChild(ConfirmModalComponent) deleteModal: ConfirmModalComponent;
+  @ViewChild(FileUploadModalComponent)
+  _uploadFileModal: FileUploadModalComponent;
 
   //#endregion
 
@@ -66,6 +70,10 @@ export class MainComponent implements OnInit {
   treeNodes: TreeNode[] = [];
   trees: TreeNode[] = [];
   selectedNodes: any = [];
+
+  fileTypeCode: string = 'DynamicImport';
+  fileUpload: File[] = [];
+  fileUploaded: FilesUploadModelV2[] = [];
 
   //#endregion
 
@@ -203,6 +211,29 @@ export class MainComponent implements OnInit {
 
   handleExportExcel($event) {
     this._exportExcel(this.objClassCode);
+  }
+
+  handleExportExcelTemplate($event) {
+    this._exportExcelTemplate(this.objClassCode);
+  }
+
+  handleOpenImportExcelModal($event) {
+    const modalTitle = 'Tải tập tin';
+    const title = '';
+    const subTitle = '';
+    this._uploadFileModal.open(modalTitle, title, subTitle);
+  }
+
+  handleSubmitUploadFile($event) {
+    this.fileUpload = [...$event?.fileUpload];
+    this.fileUploaded = [...$event?.fileUploaded];
+
+    const formData = new FormData();
+    for (let file of this.fileUpload) {
+      formData.append('file', file);
+    }
+
+    this._importExcelTemplate(this.objClassCode, formData);
   }
 
   //#endregion
@@ -359,6 +390,44 @@ export class MainComponent implements OnInit {
         this._toastrService.error(error.message);
       }
     );
+  }
+
+  private _exportExcelTemplate(objClassCode: string) {
+    this._dynamicService
+      .exportExcelTemplateByObjClassCode(objClassCode)
+      .subscribe(
+        (rs) => {
+          Basic.exportExcel(rs, objClassCode);
+        },
+        (error) => {
+          this._toastrService.error(error.message);
+        }
+      );
+  }
+
+  private _importExcelTemplate(objClassCode: string, formData: FormData) {
+    this._dynamicService
+      .importExcelByObjClassCode(objClassCode, formData)
+      .subscribe(
+        (rs) => {
+          const result = rs as ApiReturnModel;
+          if (result.code == 0) {
+            this._toastrService.success(
+              this._translateService.instant(result.message)
+            );
+          } else {
+            if (!this._authService.checkInvalidResponse(result))
+              this._toastrService.error(result.message);
+          }
+        },
+        (error) => {
+          this._toastrService.error(error.message);
+        },
+        () => {
+          this.fileUpload = [];
+          this.fileUploaded = [];
+        }
+      );
   }
 
   //#endregion
