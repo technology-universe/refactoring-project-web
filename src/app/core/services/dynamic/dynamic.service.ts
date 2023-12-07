@@ -140,6 +140,20 @@ export class DynamicService {
     return this.http.get(url, { responseType: 'blob' });
   }
 
+  exportExcelTemplateByObjClassCode(objClassCode) {
+    const url = this._DYNAMIC_API_URL
+      .concat(DynamicConstant.EXPORT_OBJECT_TEMPLATE)
+      .replace('{objClassCode}', objClassCode);
+    return this.http.get(url, { responseType: 'blob' });
+  }
+
+  importExcelByObjClassCode(objClassCode, formData: FormData) {
+    const url = this._DYNAMIC_API_URL
+      .concat(DynamicConstant.IMPORT_OBJECT)
+      .replace('{objClassCode}', objClassCode);
+    return this.http.post(url, formData);
+  }
+
   //#endregion
 
   //#region Object Field
