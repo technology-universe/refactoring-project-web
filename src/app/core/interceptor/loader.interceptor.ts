@@ -12,6 +12,8 @@ import { LoaderService } from '../services/loader/loader.service';
 
 @Injectable()
 export class LoaderInterceptor implements HttpInterceptor {
+  requestEventCount = 0;
+
   constructor(private _loaderService: LoaderService) {}
 
   intercept(
@@ -22,8 +24,16 @@ export class LoaderInterceptor implements HttpInterceptor {
       return next.handle(request);
 
     this._loaderService.show();
+    this.requestEventCount++;
 
-    return next.handle(request).pipe(finalize(() => this._loaderService.hide()));
+    return next.handle(request).pipe(
+      finalize(() => {
+        this.requestEventCount--;
+        if (this.requestEventCount === 0) {
+          this._loaderService.hide();
+        }
+      })
+    );
   }
 }
 
