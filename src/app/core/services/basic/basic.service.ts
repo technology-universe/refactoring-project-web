@@ -352,9 +352,7 @@ export class BasicService {
   }
 
   isPOCEnvironment() {
-    const result =
-      this.ENVIRONMENT_TYPE !== EnvironmentType.Development &&
-      this.ENVIRONMENT_TYPE !== EnvironmentType.Demo;
+    const result = this.ENVIRONMENT_TYPE === EnvironmentType.POC;
     return result;
   }
 }

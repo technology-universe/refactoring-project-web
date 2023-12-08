@@ -15,6 +15,8 @@ import { SystemRoutingEnum } from '@shared/enums/routing.enum';
 import { MainService } from '@app/core/services/main/main.service';
 import { environment } from '@env/environment';
 import { TermsUserLogsService } from '@app/core/services/terms-privacy-policy/terms-user-logs.service';
+import { RoleType } from '@app/shared/enums/role-type.enum';
+import { BasicService } from '@app/core/services/basic/basic.service';
 
 @Component({
   selector: 'app-login',
@@ -35,16 +37,17 @@ export class LoginComponent implements OnInit {
   isShowLoading: boolean = false;
 
   constructor(
-    public mainService: MainService,
-    public authService: AuthService,
-    public toast: ToastrService,
-    public routerService: Router,
-    public translate: TranslateService,
-    public activatedRoute: ActivatedRoute,
-    private modalService: NgbModal,
-    private _termsUserLog: TermsUserLogsService
+    private _mainService: MainService,
+    private _authService: AuthService,
+    private _toastrService: ToastrService,
+    private _routerService: Router,
+    private _translateService: TranslateService,
+    private _activatedRoute: ActivatedRoute,
+    private _modalService: NgbModal,
+    private _termsUserLog: TermsUserLogsService,
+    private _basicService: BasicService
   ) {
-    this.activatedRoute.queryParams.subscribe((params) => {
+    this._activatedRoute.queryParams.subscribe((params) => {
       this.redirectUrl = params.redirectUrl;
     });
   }
@@ -62,10 +65,10 @@ export class LoginComponent implements OnInit {
   }
 
   renderBtnAppDownload() {
-    let { androidURL, iosURL } = this.authService.getAppDownloadURL();
+    const { androidURL, iosURL } = this._authService.getAppDownloadURL();
     if (!androidURL || !iosURL) return;
-    let prefixURL = 'itms-services://' + '?action=download-manifest&url=';
-    let appDownloadHTML = `
+    const prefixURL = 'itms-services://' + '?action=download-manifest&url=';
+    const appDownloadHTML = `
       <a class="download" data-role="button" data-icon="arrow-d" data-mini="true" href="${androidURL}">
         <img class="download-image" src="assets/images/icons/app-android.png">
       </a>
@@ -88,7 +91,7 @@ export class LoginComponent implements OnInit {
   checkDeviceId() {
     this.deviceId = CacheAll.getCookie(CacheConst.DEVICE_ID);
     if (!this.deviceId) {
-      let uuid = Basic.uuidGenerator();
+      const uuid = Basic.uuidGenerator();
       this.deviceId = 'WEB-'.concat(uuid);
       CacheAll.setCookie(CacheConst.DEVICE_ID, this.deviceId, TTL.DEVICEID);
     } else {
@@ -106,12 +109,12 @@ export class LoginComponent implements OnInit {
       username: null,
       phone: null,
       email: null,
-      password: this.authService.encryptedPassword(form.Password),
+      password: this._authService.encryptedPassword(form.Password),
       //"password": form.Password,
       deviceId: this.deviceId,
       otpCode: null,
     };
-    let loginType = this.authService.checkLoginType(form.Username);
+    let loginType = this._authService.checkLoginType(form.Username);
     switch (loginType) {
       case 'mail':
         this.loginData.email = form.Username as string;
@@ -126,40 +129,20 @@ export class LoginComponent implements OnInit {
         break;
     }
     this.isShowLoading = true;
-    this.authService.login(this.loginData).subscribe(
+    this._authService.login(this.loginData).subscribe(
       async (rs) => {
         this.isShowLoading = false;
-        let result = rs as ApiReturnModel;
+        const result = rs as ApiReturnModel;
         // redirect to user if deviceid
         if (result.code === 0 && result.data) {
           //check return URL
           if (!this.checkValidRedirectUrl(this.redirectUrl))
             this.redirectUrl = SystemRoutingEnum.HOME;
-          let data = result.data as LoginSuccessDataModel;
-          let userId = data.user.id;
-          let isFirst = data.user.isFirst;
-          let loginSession = new Date().getTime();
-          // CacheAll.setCookie(CacheConst.USER_ID, userId, TTL.TOKEN);
-          // CacheAll.setCookie(
-          //   CacheConst.USER_IMAGE,
-          //   data.user.avatarUrl,
-          //   TTL.TOKEN
-          // );
-          // CacheAll.setCookie(
-          //   CacheConst.USER_SESSION,
-          //   loginSession + '',
-          //   TTL.SESSION
-          // );
-          // CacheAll.setCookie(
-          //   CacheConst.USER_TOKEN,
-          //   data.accessToken,
-          //   TTL.TOKEN
-          // );
-          // CacheAll.setCookie(
-          //   CacheConst.USER_DETAIL,
-          //   Base64.encode(JSON.stringify(data.user)),
-          //   TTL.TOKEN
-          // );
+          const data = result.data as LoginSuccessDataModel;
+          const userId = data.user.id;
+          const isFirst = data.user.isFirst;
+          const loginSession = new Date().getTime();
+
           CacheAll.setCookie(CacheConst.USER_ID, userId, 0);
           CacheAll.setCookie(CacheConst.USER_IMAGE, data.user.avatarUrl, 0);
           CacheAll.setCookie(CacheConst.USER_SESSION, loginSession + '', 0);
@@ -171,55 +154,51 @@ export class LoginComponent implements OnInit {
           );
           CacheAll.setCookie(CacheConst.IS_FIRST, JSON.stringify(isFirst), 0);
           //notify and redirect
-          this.toast.success(this.translate.instant('auth_login-success'));
-          if (
-            data.user &&
-            data.user.role &&
-            data.user.role.code === 'ENTERPRISE'
-          ) {
+          this._toastrService.success(
+            this._translateService.instant('auth_login-success')
+          );
+          if (data?.user?.role?.code === RoleType.Enterprise) {
             this.redirectUrl = SystemRoutingEnum.ENT_ROLE_HOME;
           }
-          await this._checkExistTerms(userId);
+
+          const isPOCEnvironment = this._basicService.isPOCEnvironment();
+          if (!isPOCEnvironment) await this._checkExistTerms(userId);
+
           this.getListMenu();
         }
         // redirect to OTP if !deviceid
         else if (result.code === 0 && !result.data) {
-          this.routerService.navigate(['auth/verify-account'], {
+          this._routerService.navigate(['auth/verify-account'], {
             queryParams: { redirectUrl: this.redirectUrl },
           });
         } else if (!result.data) {
-          this.toast.error(result.message);
+          this._toastrService.error(result.message);
         } else {
-          this.toast.error(this.translate.instant('auth_incorrect-user-pass'));
+          this._toastrService.error(
+            this._translateService.instant('auth_incorrect-user-pass')
+          );
         }
       },
       (error) => {
         this.isShowLoading = false;
-        this.toast.error(error.message);
+        this._toastrService.error(error.message);
       }
     );
   }
 
   getListMenu() {
-    this.mainService.getListMenuByToken().subscribe(
+    this._mainService.getListMenuByToken().subscribe(
       (rs) => {
-        let result = rs as ApiReturnModel;
+        const result = rs as ApiReturnModel;
         if (result.code == 0) {
-          this.routerService.navigateByUrl(this.redirectUrl).then(() => {
-            if (
-              this.redirectUrl.startsWith(SystemRoutingEnum.HOME) ||
-              this.redirectUrl.startsWith(SystemRoutingEnum.ENT_ROLE_HOME)
-            )
-              return;
-            window.location.reload();
-          });
+          this._routerService.navigateByUrl(this.redirectUrl);
         } else {
-          if (!this.authService.checkInvalidResponse(result))
-            this.toast.error(result.message);
+          if (!this._authService.checkInvalidResponse(result))
+            this._toastrService.error(result.message);
         }
       },
       (error) => {
-        this.toast.error(error.message);
+        this._toastrService.error(error.message);
       }
     );
   }
@@ -232,17 +211,17 @@ export class LoginComponent implements OnInit {
   checkLoginUser() {
     this.token = CacheAll.getCookie(CacheConst.USER_TOKEN);
     if (this.token) {
-      let role = this.authService.getCurrentRole();
-      let redirectTo = SystemRoutingEnum.HOME;
-      if (role == 'ENTERPRISE') redirectTo = SystemRoutingEnum.ENT_ROLE_HOME;
-      this.routerService.navigate([redirectTo], {}).then(() => {
-        window.location.reload();
-      });
+      const role = this._authService.getCurrentRole();
+      const redirectTo =
+        role === RoleType.Enterprise
+          ? SystemRoutingEnum.ENT_ROLE_HOME
+          : SystemRoutingEnum.HOME;
+      this._routerService.navigate([redirectTo], {});
     }
   }
 
   closeAllModals() {
-    this.modalService.dismissAll();
+    this._modalService.dismissAll();
   }
 
   private async _checkExistTerms(userId) {

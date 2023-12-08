@@ -3,7 +3,7 @@ import { Routes, RouterModule } from '@angular/router';
 import { SystemRoutingEnum } from '@shared/enums/routing.enum';
 import { APP_BASE_HREF } from '@angular/common';
 import { environment } from '@env/environment';
-import { PagesComponent } from './pages/pages.component';
+import { AuthGuard } from './core/guard/auth.guard';
 
 const routes: Routes = [
   { path: '', redirectTo: SystemRoutingEnum.AUTH, pathMatch: 'full' },
@@ -21,6 +21,8 @@ const routes: Routes = [
   },
   {
     path: '',
+    canLoad: [AuthGuard],
+    canActivate: [AuthGuard],
     loadChildren: () =>
       import('./pages/pages.module').then((m) => m.PagesModule),
   },

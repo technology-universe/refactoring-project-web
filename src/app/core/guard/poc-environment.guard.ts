@@ -18,11 +18,11 @@ export class POCEnvironmentGuard implements CanActivate, CanLoad {
   homeUrl: string = '';
 
   constructor(
-    private routerService: Router,
-    private basicService: BasicService,
-    private authService: AuthService
+    private _routerService: Router,
+    private _basicService: BasicService,
+    private _authService: AuthService
   ) {
-    this.isEnt = this.authService.isEnt();
+    this.isEnt = this._authService.isEnt();
     this.homeUrl = this.isEnt
       ? SystemRoutingEnum.ENT_ROLE_HOME
       : SystemRoutingEnum.HOME;
@@ -32,20 +32,13 @@ export class POCEnvironmentGuard implements CanActivate, CanLoad {
     route: ActivatedRouteSnapshot,
     state: RouterStateSnapshot
   ): boolean {
-    return this.isPOCEnvironment();
+    const isPOCEnvironment = this._basicService.isPOCEnvironment();
+    return isPOCEnvironment;
   }
 
   canLoad(): boolean {
-    return this.isPOCEnvironment();
-  }
-
-  isPOCEnvironment() {
-    const isPOCEnvironment = this.basicService.isPOCEnvironment();
-    if (isPOCEnvironment) {
-      this.routerService.navigate([this.homeUrl]);
-      return false;
-    }
-
-    return true;
+    const isPOCEnvironment = this._basicService.isPOCEnvironment();
+    if (!isPOCEnvironment) this._routerService.navigate([this.homeUrl]);
+    return isPOCEnvironment;
   }
 }

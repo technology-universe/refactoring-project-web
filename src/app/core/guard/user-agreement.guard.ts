@@ -21,12 +21,12 @@ export class UserAgreementGuard implements CanActivate, CanLoad {
   homeUrl: string = '';
 
   constructor(
-    private routerService: Router,
-    private basicService: BasicService,
-    private authService: AuthService
+    private _routerService: Router,
+    private _basicService: BasicService,
+    private _authService: AuthService
   ) {
-    this.isPOCEnvironment = this.basicService.isPOCEnvironment();
-    this.isEnt = this.authService.isEnt();
+    this.isPOCEnvironment = this._basicService.isPOCEnvironment();
+    this.isEnt = this._authService.isEnt();
     this.homeUrl = this.isEnt
       ? SystemRoutingEnum.ENT_ROLE_HOME
       : SystemRoutingEnum.HOME;
@@ -36,26 +36,23 @@ export class UserAgreementGuard implements CanActivate, CanLoad {
     route: ActivatedRouteSnapshot,
     state: RouterStateSnapshot
   ): boolean {
-    return this.isAgree();
+    if (this.isPOCEnvironment) return true;
+    const cookieValue = CacheAll.getCookie(CacheConst.IS_AGREE);
+    if (!cookieValue) return false;
+    const isAgree = Boolean(JSON.parse(cookieValue));
+    return isAgree;
   }
 
   canLoad(): boolean {
-    return this.isAgree();
-  }
-
-  isAgree() {
     if (this.isPOCEnvironment) return true;
-
     const cookieValue = CacheAll.getCookie(CacheConst.IS_AGREE);
     if (!cookieValue) {
-      this.routerService.navigate([`${SystemRoutingEnum.ERROR}/401`]);
+      this._routerService.navigate([`${SystemRoutingEnum.ERROR}/401`]);
       return false;
     }
     const isAgree = Boolean(JSON.parse(cookieValue));
-    if (!isAgree) {
-      this.routerService.navigate([`${SystemRoutingEnum.ERROR}/401`]);
-      return false;
-    }
-    return true;
+    if (!isAgree)
+      this._routerService.navigate([`${SystemRoutingEnum.ERROR}/401`]);
+    return isAgree;
   }
 }

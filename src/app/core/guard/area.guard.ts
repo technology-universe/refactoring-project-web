@@ -9,14 +9,11 @@ import {
   UrlSegment,
 } from '@angular/router';
 import { BasicService } from '../services/basic/basic.service';
-import { SystemRoutingEnum } from '@app/shared/enums/routing.enum';
 
 @Injectable({
   providedIn: 'root',
 })
 export class AreaGuard implements CanActivate, CanLoad {
-  currentUrl: string = '';
-
   constructor(
     private _basicService: BasicService,
     private _routerService: Router
@@ -26,24 +23,24 @@ export class AreaGuard implements CanActivate, CanLoad {
     route: ActivatedRouteSnapshot,
     state: RouterStateSnapshot
   ): boolean {
-    const provinceCode = route.data['provinceCode'] as string;
+    // const provinceCode = route.data['provinceCode'] as string;
     // const result = this._basicService.isActiveForArea(provinceCode);
-    const result = true;
 
-    if (!result) {
-      this._routerService.navigate([`${SystemRoutingEnum.ERROR}/404`]);
-    }
-    return result;
+    // if (!result) {
+    //   this._routerService.navigate([`${SystemRoutingEnum.ERROR}/404`]);
+    // }
+    // return result;
+    return true;
   }
 
   canLoad(route: Route, segments: UrlSegment[]): boolean {
-    const provinceCode = route.data['provinceCode'] as string;
+    // const provinceCode = route.data['provinceCode'] as string;
     // const result = this._basicService.isActiveForArea(provinceCode);
-    const result = true;
 
-    if (!result) {
-      this._routerService.navigate([`${SystemRoutingEnum.ERROR}/404`]);
-    }
-    return result;
+    // if (!result) {
+    //   this._routerService.navigate([`${SystemRoutingEnum.ERROR}/404`]);
+    // }
+    // return result;
+    return true;
   }
 }
