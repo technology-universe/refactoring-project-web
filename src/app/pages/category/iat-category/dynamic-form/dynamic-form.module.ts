@@ -10,6 +10,7 @@ import { TableModule } from 'primeng/table';
 import { AutoFormDynamicModule } from '@app/reused/auto-form-dynamic/auto-form.module';
 import { DetailComponent } from './detail/detail.component';
 import { TreeTableModule } from 'primeng/treetable';
+import { CategoryReusedModule } from '../../reused/category-reused.module';
 
 @NgModule({
   declarations: [
@@ -26,6 +27,7 @@ import { TreeTableModule } from 'primeng/treetable';
     TableModule,
     TreeTableModule,
     AutoFormDynamicModule,
+    CategoryReusedModule,
   ],
 })
 export class DynamicFormModule {}

@@ -212,30 +212,6 @@ export class ImportExcelComponent implements OnInit {
       );
   }
 
-  private _importExcelTemplate(objClassCode: string, formData: FormData) {
-    this._dynamicService
-      .importExcelByObjClassCode(objClassCode, formData)
-      .subscribe(
-        (rs) => {
-          const result = rs as ApiReturnModel;
-          if (result.code == 0) {
-            this._toastrService.success(
-              this._translateService.instant(result.message)
-            );
-          } else {
-            if (!this._authService.checkInvalidResponse(result))
-              this._toastrService.error(result.message);
-          }
-        },
-        (error) => {
-          this._toastrService.error(error.message);
-        },
-        () => {
-          this.fileUpload = [];
-        }
-      );
-  }
-
   //#endregion
 
   //#region Method
