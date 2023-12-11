@@ -36,8 +36,10 @@ export const environment = {
     PROTOCOL: 'ws',
     PORT: 8083,
   },
+  TRANSLATE_JSON_TEXT: '{"global_no-infor":"Không có thông tin"}',
   VERSION: 'v1.0.26-prod',
-  BROWSER_INFO: 'Vui lòng sử dụng trình duyệt Google Chrome hoặc Microsoft Edge để có trải nghiệm tốt nhất',
+  BROWSER_INFO:
+    'Vui lòng sử dụng trình duyệt Google Chrome hoặc Microsoft Edge để có trải nghiệm tốt nhất',
   PROJCS: {
     NAME: 'BINHDUONG_VN2000',
     CENTRAL_MERIDIAN: 105.75,
@@ -49,9 +51,13 @@ export const environment = {
   BACKUP_NAME: 'DOIT_BD',
   GEOSERVER_WORK_SPACE_NAME: 'DOIT_DEMO',
   GEOSERVER_URL: hostNameOrigin + '/geoserver/',
-  GEOSERVER_WMTS_CAPABILITIES: hostNameOrigin + '/geoserver/' + '/gwc/service/wmts?service=WMTS&version=1.1.1&request=GetCapabilities',
+  GEOSERVER_WMTS_CAPABILITIES:
+    hostNameOrigin +
+    '/geoserver/' +
+    '/gwc/service/wmts?service=WMTS&version=1.1.1&request=GetCapabilities',
   MAPPROXY_URL: hostNameOrigin + '/mapproxy/',
-  MAPPROXY_WMTS_CAPABILITIES: hostNameOrigin + '/mapproxy/' + '/wmts/1.0.0/WMTSCapabilities.xml',
+  MAPPROXY_WMTS_CAPABILITIES:
+    hostNameOrigin + '/mapproxy/' + '/wmts/1.0.0/WMTSCapabilities.xml',
   SRID: 'EPSG:8439',
   CENTER_COORDINATES: '106.7$11.15',
   DEFAULT_ZOOM: 10,

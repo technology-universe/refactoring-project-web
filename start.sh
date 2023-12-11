@@ -41,6 +41,7 @@ if [ ! -z $INFO_EMAIL ]; then sed -i "s|INFO_EMAIL:[^}|,]*|INFO_EMAIL:\"$INFO_EM
 if [ ! -z $INFO_PHONE ]; then sed -i "s|INFO_PHONE:[^}|,]*|INFO_PHONE:\"$INFO_PHONE\"|" $mainFile; fi
 if [ ! -z $INFO_LOGO ]; then sed -i "s|INFO_LOGO:[^}|,]*|INFO_LOGO:\"$INFO_LOGO\"|" $mainFile; fi
 if [ ! -z $INFO_LOGO_TRANSPARENT ]; then sed -i "s|INFO_LOGO_TRANSPARENT:[^}|,]*|INFO_LOGO_TRANSPARENT:\"$INFO_LOGO_TRANSPARENT\"|" $mainFile; fi
+if [ ! -z $TRANSLATE_JSON_TEXT ]; then sed -i "s|TRANSLATE_JSON_TEXT:[^,|^}]*|TRANSLATE_JSON_TEXT:\"$TRANSLATE_JSON_TEXT\"|" $mainFile; fi
 if [ ! -z $WKT ]; then sed -i "s|WKT:[^,|^}]*|WKT:\"$WKT\"|" $mainFile; fi
 
 # Start nginx

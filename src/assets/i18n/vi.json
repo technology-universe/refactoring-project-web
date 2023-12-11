@@ -527,6 +527,7 @@
     "lgsp-token-modal_title_update": "Cập nhật Token kết nối trục",
     "lgsp-token-modal_title_create": "Tạo mới Token kết nối trục",
     "lgsp-perm_action_success":"Cập nhật chức năng cho trục kết nối thành công",
+    "lgsp-perm_action_fail":"Cập nhật chức năng cho trục kết nối không thành công",
 
     "role-infor-modal_title": "Mô tả chi tiết vai trò",
     "role-infor-modal_admin_detail": "Vai trò Quản trị viên, có toàn quyền sử dụng các tính năng của hệ thống.",

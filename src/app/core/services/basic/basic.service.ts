@@ -18,6 +18,7 @@ export class BasicService {
 
   readonly EnvironmentType = EnvironmentType;
   readonly ENVIRONMENT_TYPE = environment.ENVIRONMENT_TYPE;
+  readonly TRANSLATE_VALUE;
 
   constructor(
     private location: Location,
@@ -32,6 +33,10 @@ export class BasicService {
         this.history.push(event.urlAfterRedirects);
       }
     });
+    
+    try {
+      this.TRANSLATE_VALUE = JSON.parse(environment.TRANSLATE_JSON_TEXT);
+    } catch (error) {}
   }
 
   ngOnDestroy(): void {
