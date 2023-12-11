@@ -204,11 +204,11 @@ export class PopupSummaryComponent implements OnInit {
               },
               {
                 title: 'Thu hút các dự án thứ cấp hoạt động trong CCN',
-                value: '35',
+                value: '37',
               },
               {
                 title: 'Số DN, đơn vị đăng ký hoạt động',
-                value: '35',
+                value: '37',
               },
               {
                 title: 'Trong đó: DN (FDI)',
@@ -274,11 +274,11 @@ export class PopupSummaryComponent implements OnInit {
               values: [
                 {
                   title: 'Tổng số chợ',
-                  value: '83',
+                  value: '82',
                 },
                 {
                   title: 'Chợ trong quy hoạch',
-                  value: '83',
+                  value: '82',
                 },
                 {
                   title: 'Hạng chợ',
