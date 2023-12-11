@@ -46,6 +46,8 @@ const maskConfig: Partial<IConfig> = {
     ToastrModule.forRoot({
       positionClass: 'toast-bottom-right',
       preventDuplicates: true,
+      maxOpened: 5,
+      autoDismiss: true,
     }),
     NgxMaskModule.forRoot(maskConfig),
     SharedModule,
