@@ -12,6 +12,10 @@ import { LoaderService } from '../services/loader/loader.service';
 
 @Injectable()
 export class LoaderInterceptor implements HttpInterceptor {
+  private readonly NOT_SHOW_LOADER_URL = [
+    'NotificationLog/ofMine/listPaging',
+    'assets/i18n/vi.json',
+  ];
   requestEventCount = 0;
 
   constructor(private _loaderService: LoaderService) {}
@@ -20,9 +24,10 @@ export class LoaderInterceptor implements HttpInterceptor {
     request: HttpRequest<unknown>,
     next: HttpHandler
   ): Observable<HttpEvent<unknown>> {
-    if (request.url.includes('NotificationLog/ofMine/listPaging'))
-      return next.handle(request);
-
+    const isNotShowLoader = this.NOT_SHOW_LOADER_URL.some((url) =>
+      request.url.includes(url)
+    );
+    if (isNotShowLoader) return next.handle(request);
     this._loaderService.show();
     this.requestEventCount++;
 
