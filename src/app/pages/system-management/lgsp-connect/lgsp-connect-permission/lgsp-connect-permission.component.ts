@@ -1,6 +1,6 @@
 import { Component, Input, OnInit, ViewChild } from '@angular/core';
 import { PermissionService } from '../../shared/services/permission.service';
-import { FuncModuleModel} from '../../shared/models/permission.model';
+import { FuncModuleModel } from '../../shared/models/permission.model';
 import { UserService } from '../../shared/services/user.service';
 import { ApiReturnModel } from '@shared/models/global.model';
 import { BasicService } from '@core/services/basic/basic.service';
@@ -11,19 +11,23 @@ import { AuthService } from '@app/core/services/auth/auth.service';
 import { Basic } from '@app/core/lib/basic';
 import { MainService } from '@app/core/services/main/main.service';
 import { PerfectScrollbarConfigInterface } from 'ngx-perfect-scrollbar';
-import { LgspPermissionModel, LgspPermissionUpdateCreate, LGSPsModel,  ObjClassModel, } from '../../shared/models/lgsp.model';
+import {
+  LgspPermissionModel,
+  LgspPermissionUpdateCreate,
+  LGSPsModel,
+  ObjClassModel,
+} from '../../shared/models/lgsp.model';
 import { AdministrativeUnitService } from '@app/pages/category/shared/services/administrative-unit.service';
 import { LgspService } from '../../shared/services/lgsp.service';
 import { ProvinceModel } from '@app/pages/category/shared/models/administrative-unit.model';
+import { combineLatest } from 'rxjs';
 @Component({
   selector: 'app-lgsp-connect-permission',
   templateUrl: './lgsp-connect-permission.component.html',
-  styleUrls: ['./lgsp-connect-permission.component.scss']
+  styleUrls: ['./lgsp-connect-permission.component.scss'],
 })
 export class LgspConnectPermissionComponent implements OnInit {
-
   scrollbarConfig: PerfectScrollbarConfigInterface = { suppressScrollX: false };
-
 
   title: string;
   subTitle: string;
@@ -40,18 +44,17 @@ export class LgspConnectPermissionComponent implements OnInit {
   searchKey: string = '';
 
   // Lgsp
-  lgspId:string;
+  lgspId: string;
   lgspSelected: LGSPsModel;
   province: ProvinceModel;
 
   ////permission obj class
-  showingData: ObjClassModel[] = [];  
-
+  showingData: ObjClassModel[] = [];
 
   ////permission
   listPermissionByLgspId: LgspPermissionModel[] = [];
-  selectedPermissionId:string;
-  permissionSelected:LgspPermissionModel;
+  selectedPermissionId: string;
+  permissionSelected: LgspPermissionModel;
   // func modules
   listFuncModules: FuncModuleModel[] = [];
   allFuncModules: string[] = [];
@@ -70,35 +73,38 @@ export class LgspConnectPermissionComponent implements OnInit {
     public basicService: BasicService,
     private mainService: MainService,
     private lgspService: LgspService,
-    private adminService:AdministrativeUnitService
-
+    private adminService: AdministrativeUnitService
   ) {
-    this.activatedRoute.params.subscribe(params => {
-      this.lgspId = params.id; 
-    })
+    this.activatedRoute.params.subscribe((params) => {
+      this.lgspId = params.id;
+    });
   }
 
   ngOnInit(): void {
     this.loadLgsp();
     this.loadFuncModuleList();
     this.loadPermissionByLgspId(this.lgspId);
-    this.loadObjClass('','');
+    this.loadObjClass('', '');
   }
 
-  back(){
+  back() {
     this.basicService.backToPreviousPage('system-management/lgsp');
   }
-  loadLgsp(){
-    this.lgspService.getLGSPById(this.lgspId).subscribe(rs => {
-      let result = rs as ApiReturnModel;
-      if (result.code == 0) {
-        this.lgspSelected = result.data;
-      } else {
-        if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
+  loadLgsp() {
+    this.lgspService.getLGSPById(this.lgspId).subscribe(
+      (rs) => {
+        let result = rs as ApiReturnModel;
+        if (result.code == 0) {
+          this.lgspSelected = result.data;
+        } else {
+          if (!this.authService.checkInvalidResponse(result))
+            this.toast.error(result.message);
+        }
+      },
+      (error) => {
+        this.toast.error(error.message);
       }
-    }, error => {
-      this.toast.error(error.message);
-    })
+    );
   }
 
   //#region Object Class & Func Module
@@ -146,7 +152,6 @@ export class LgspConnectPermissionComponent implements OnInit {
 
     this.page = 1;
     this.loadObjClass(this.searchKey, this.selectedFuncModuleCode);
-  
   }
 
   searchObjClass($event) {
@@ -157,14 +162,15 @@ export class LgspConnectPermissionComponent implements OnInit {
 
   //#endregion
 
-
   loadPermissionByLgspId(lgspId: string) {
     this.lgspService.Perm_getListByLgspId(lgspId).subscribe(
       (rs) => {
         let result = rs as ApiReturnModel;
         if (result.code == 0) {
           this.listPermissionByLgspId = result.data as LgspPermissionModel[];
-          this.listPermissionByLgspId = this.listPermissionByLgspId.filter(x=>x.objClass != null); // fix lỗi objClass null
+          this.listPermissionByLgspId = this.listPermissionByLgspId.filter(
+            (x) => x.objClass != null
+          ); // fix lỗi objClass null
         } else {
           if (!this.authService.checkInvalidResponse(result))
             this.toast.error(result.message);
@@ -176,7 +182,7 @@ export class LgspConnectPermissionComponent implements OnInit {
     );
   }
 
-  onSelect(data: LgspPermissionModel){
+  onSelect(data: LgspPermissionModel) {
     this.permissionSelected = data;
   }
 
@@ -209,7 +215,6 @@ export class LgspConnectPermissionComponent implements OnInit {
     return check;
   }
 
-
   Perm_onCheck(
     objClassId: string,
     checkView: boolean,
@@ -218,17 +223,16 @@ export class LgspConnectPermissionComponent implements OnInit {
     checkDelete: boolean
   ) {
     let data = {
-      thirdParty:{
-        id:this.lgspId
+      thirdParty: {
+        id: this.lgspId,
       },
-      objClass:{
-        id:objClassId
+      objClass: {
+        id: objClassId,
       },
       allowCreate: checkCreate ? 1 : 0,
       allowDelete: checkDelete ? 1 : 0,
       allowUpdate: checkUpdate ? 1 : 0,
       allowView: checkView ? 1 : 0,
-
     } as LgspPermissionUpdateCreate;
 
     this.Perm_update(data);
@@ -274,42 +278,64 @@ export class LgspConnectPermissionComponent implements OnInit {
   }
 
   Perm_onCheckAll(action: string, isCheck: boolean) {
+    const permUpdates = [];
     for (let obj of this.showingData) {
       let data = {
-        thirdParty:{
-          id:this.lgspId
+        thirdParty: {
+          id: this.lgspId,
         },
-        objClass:{
-          id:obj.id
-        }
+        objClass: {
+          id: obj.id,
+        },
       } as LgspPermissionUpdateCreate;
       if (action == 'view') data.allowView = isCheck ? 1 : 0;
       if (action == 'create') data.allowCreate = isCheck ? 1 : 0;
       if (action == 'update') data.allowUpdate = isCheck ? 1 : 0;
       if (action == 'delete') data.allowDelete = isCheck ? 1 : 0;
-      this.Perm_update(data);
+      permUpdates.push(this.Perm_update(data));
     }
-  }
 
-  Perm_update(data: LgspPermissionUpdateCreate) {
-    this.lgspService.Perm_update(data).subscribe(
-      (rs) => {
-        let result = rs as ApiReturnModel;
-        if (result.code == 0) {
+    combineLatest(permUpdates).subscribe(
+      (resultArray: any) => {
+        const isSuccess = resultArray.every(
+          (element) => element.code == 3 || element.code == 0
+        );
+        if (isSuccess) {
           this.toast.success(
             this.translate.instant('lgsp-perm_action_success')
           );
-          this.loadPermissionByLgspId(this.lgspId);
         } else {
-          if (!this.authService.checkInvalidResponse(result))
-            this.toast.error(result.message);
+          this.toast.error(this.translate.instant('lgsp-perm_action_fail'));
         }
       },
       (error) => {
         this.toast.error(error.message);
+      },
+      () => {
+        this.loadPermissionByLgspId(this.lgspId);
       }
     );
   }
+
+  Perm_update(data: LgspPermissionUpdateCreate) {
+    return this.lgspService.Perm_update(data);
+    // .subscribe(
+    //   (rs) => {
+    //     let result = rs as ApiReturnModel;
+    //     if (result.code == 0) {
+    //       this.toast.success(
+    //         this.translate.instant('lgsp-perm_action_success')
+    //       );
+    //       this.loadPermissionByLgspId(this.lgspId);
+    //     } else {
+    //       if (!this.authService.checkInvalidResponse(result))
+    //         this.toast.error(result.message);
+    //     }
+    //   },
+    //   (error) => {
+    //     this.toast.error(error.message);
+    //   }
+    // );
+  }
   //#endregion
 }
-
