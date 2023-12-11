@@ -11,7 +11,7 @@ import { MainService } from '@app/core/services/main/main.service';
 import { ObjFieldV2Model } from '@app/shared/models/main.model';
 import { PopupConfig } from '@app/reused/shared/config/popup.config';
 import { DynamicService } from '@app/core/services/dynamic/dynamic.service';
-import { combineLatest } from 'rxjs';
+import { Subscription, combineLatest } from 'rxjs';
 import { tap } from 'rxjs/operators';
 import { FuncModuleCode } from '@app/shared/enums/func-module-code.enum';
 import { Basic } from '@app/core/lib/basic';
@@ -71,6 +71,8 @@ export class MainComponent implements OnInit {
   fileUpload: File[] = [];
   fileUploaded: FilesUploadModelV2[] = [];
 
+  subscription: Subscription;
+
   //#endregion
 
   //#region Constructor
@@ -84,7 +86,13 @@ export class MainComponent implements OnInit {
     private _translateService: TranslateService,
     private _mainService: MainService,
     private _dynamicService: DynamicService
-  ) {
+  ) {}
+
+  //#endregion
+
+  //#region Lifecycle Hook
+
+  ngOnInit(): void {
     const params$ = this._activatedRoute.params.pipe(
       tap((params) => {
         this.objClassCode = params.code;
@@ -99,7 +107,7 @@ export class MainComponent implements OnInit {
       })
     );
     const listParams$ = [params$, queryParams$].filter(Boolean);
-    combineLatest(listParams$).subscribe(
+    this.subscription = combineLatest(listParams$).subscribe(
       (rs) => {
         this._loadListObjField();
         this._loadData();
@@ -110,13 +118,8 @@ export class MainComponent implements OnInit {
     );
   }
 
-  //#endregion
-
-  //#region Lifecycle Hook
-
-  ngOnInit(): void {
-    this._loadListObjField();
-    this._loadData();
+  ngOnDestroy(): void {
+    this.subscription.unsubscribe();
   }
 
   //#endregion
@@ -245,7 +248,6 @@ export class MainComponent implements OnInit {
     if (!this.funcModuleCode || !this.objClassCode) return;
     this.listData = [];
     this.totalRecords = 0;
-    this._changeUrl();
 
     this._dynamicService
       .getListPagingObject(
@@ -274,6 +276,9 @@ export class MainComponent implements OnInit {
         },
         (error) => {
           this._toastrService.error(error.message);
+        },
+        () => {
+          this._changeUrl();
         }
       );
   }
@@ -294,7 +299,6 @@ export class MainComponent implements OnInit {
               this._translateService.instant('global_delete_success')
             );
             this.deleteModal.close();
-            this._loadData();
           } else {
             if (!this._authService.checkInvalidResponse(result))
               this._toastrService.error(result.message);
@@ -302,6 +306,9 @@ export class MainComponent implements OnInit {
         },
         (error) => {
           this._toastrService.error(error.message);
+        },
+        () => {
+          this._loadData();
         }
       );
   }
@@ -346,6 +353,7 @@ export class MainComponent implements OnInit {
           this._toastrService.error(error.message);
         },
         () => {
+          this._loadData();
           this.fileUpload = [];
           this.fileUploaded = [];
         }
