@@ -33,9 +33,13 @@ export class BasicService {
         this.history.push(event.urlAfterRedirects);
       }
     });
-    
+
     try {
-      this.TRANSLATE_VALUE = JSON.parse(environment.TRANSLATE_JSON_TEXT);
+      const translateJsonText = environment.TRANSLATE_JSON_TEXT?.replace(
+        /[$]/g,
+        ','
+      );
+      this.TRANSLATE_VALUE = JSON.parse(translateJsonText);
     } catch (error) {}
   }
 
