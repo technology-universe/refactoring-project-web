@@ -204,7 +204,7 @@ export class ImportExcelComponent implements OnInit {
       .exportExcelTemplateByObjClassCode(objClassCode)
       .subscribe(
         (rs) => {
-          Basic.exportExcel(rs, objClassCode);
+          Basic.exportExcelTemplate(rs, objClassCode);
         },
         (error) => {
           this._toastrService.error(error.message);
