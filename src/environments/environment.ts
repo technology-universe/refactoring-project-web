@@ -36,7 +36,7 @@ export const environment = {
     PROTOCOL: 'ws',
     PORT: 8083,
   },
-  TRANSLATE_JSON_TEXT: '{"global_no-infor":"Không có thông tin"}',
+  TRANSLATE_JSON_TEXT: '',
   VERSION: 'v1.0.26-local',
   BROWSER_INFO:
     'Vui lòng sử dụng trình duyệt Google Chrome hoặc Microsoft Edge để có trải nghiệm tốt nhất',
