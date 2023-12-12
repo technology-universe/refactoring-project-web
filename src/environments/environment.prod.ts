@@ -63,6 +63,7 @@ export const environment = {
   DEFAULT_ZOOM: 10,
   MIN_ZOOM: 10,
   MAX_ZOOM: 19,
+  MIN_RESOLUTION: 25,
   MAX_RESOLUTION: 25,
   CUSTOM_GRID: 'custom_grid',
   DISTRICT_LAYER: 'PC_Districts',

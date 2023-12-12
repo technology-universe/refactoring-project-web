@@ -78,6 +78,9 @@ export class MapOLService {
   private readonly MAX_ZOOM = !isNaN(Number(environment.MAX_ZOOM))
     ? Number(environment.MAX_ZOOM)
     : 19;
+  private readonly MIN_RESOLUTION = !isNaN(Number(environment.MIN_RESOLUTION))
+    ? Number(environment.MIN_RESOLUTION)
+    : 25;
   private readonly MAX_RESOLUTION = !isNaN(Number(environment.MAX_RESOLUTION))
     ? Number(environment.MAX_RESOLUTION)
     : 25;
@@ -319,7 +322,7 @@ export class MapOLService {
 
     const layer = this.initTileLayer(this._districtTileSource);
     layer.unset('maxResolution');
-    layer.setMinResolution(this.MAX_RESOLUTION);
+    layer.setMinResolution(this.MIN_RESOLUTION);
 
     return layer;
   }
@@ -344,7 +347,7 @@ export class MapOLService {
 
       const layer = this.initTileLayer(this._districtTileSource);
       layer.unset('maxResolution');
-      layer.setMinResolution(this.MAX_RESOLUTION);
+      layer.setMinResolution(this.MIN_RESOLUTION);
       return layer;
     } catch (error) {
       const layer = this.initDistrictTileLayer();
@@ -379,7 +382,7 @@ export class MapOLService {
 
       const layer = this.initTileLayer(this._districtTileSource);
       layer.unset('maxResolution');
-      layer.setMinResolution(this.MAX_RESOLUTION);
+      layer.setMinResolution(this.MIN_RESOLUTION);
       return layer;
     } catch (error) {
       const layer = this.initDistrictTileLayer();
