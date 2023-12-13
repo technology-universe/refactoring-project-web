@@ -1,18 +1,23 @@
 import { Component, Input, ViewChild, OnInit } from '@angular/core';
-import { NgbModal, ModalDismissReasons, NgbModalRef } from '@ng-bootstrap/ng-bootstrap';
+import {
+  NgbModal,
+  ModalDismissReasons,
+  NgbModalRef,
+} from '@ng-bootstrap/ng-bootstrap';
 import { ImportExcelResultModel } from '../../models/map.model';
+import { PerfectScrollbarConfigInterface } from 'ngx-perfect-scrollbar';
 
 @Component({
   selector: 'export-result-modal',
   templateUrl: './export-result-modal.component.html',
-  styleUrls: ['./export-result-modal.component.scss']
+  styleUrls: ['./export-result-modal.component.scss'],
 })
 export class ExportResultModalComponent implements OnInit {
-
-  @Input() centerPage:boolean;
+  @Input() centerPage: boolean;
   @Input() size: string;
 
   @ViewChild('LinkTableMapModal') modal: any;
+  scrollbarConfig: PerfectScrollbarConfigInterface = { suppressScrollX: false };
 
   closeResult: string;
   modalReference: NgbModalRef;
@@ -20,18 +25,17 @@ export class ExportResultModalComponent implements OnInit {
   excelData: any = [];
   resultData: any = [];
 
+  showingColumn: any = [];
   showingData: any = [];
   page: number = 1;
   pageSize: number = 10;
 
-  constructor(private modalService: NgbModal) { 
+  constructor(private modalService: NgbModal) {
     if (!this.centerPage) this.centerPage = false;
     if (!this.size) this.size = 'md'; //size: sm, md, lg
   }
 
-  ngOnInit(): void {
-    
-  }
+  ngOnInit(): void {}
 
   open(excelData: any, resultData: ImportExcelResultModel) {
     this.excelData = excelData;
@@ -40,14 +44,19 @@ export class ExportResultModalComponent implements OnInit {
     this.openModal();
   }
 
-  processData(excelData: any, resultData: ImportExcelResultModel){
-    this.showingData = []
-    for (let i = 0; i < excelData.length; i++) {
-      this.showingData.push({
-        name: excelData[i]["Name"] ? excelData[i]["Name"] : "global_no-infor",
-        result: resultData.data[i]
-      })
-    }
+  processData(excelData: any, resultData: ImportExcelResultModel) {
+    this.showingColumn = excelData[0];
+    delete this.showingColumn.STT;
+
+    const validExcelData = excelData.slice(2);
+    this.showingData = validExcelData.map((excelRow, index) => {
+      const item = {
+        index: index + 1,
+        result: resultData.data[index],
+        ...excelRow,
+      };
+      return item;
+    });
   }
 
   private getDismissReason(reason: any): string {
@@ -56,31 +65,41 @@ export class ExportResultModalComponent implements OnInit {
     } else if (reason === ModalDismissReasons.BACKDROP_CLICK) {
       return 'by clicking on a backdrop';
     } else {
-      return  `with: ${reason}`;
+      return `with: ${reason}`;
     }
   }
 
-  openModal(){
+  openModal() {
     this.modalReference = this.modalService.open(this.modal, {
-      ariaLabelledBy: 'modal-basic-title', 
+      ariaLabelledBy: 'modal-basic-title',
       centered: this.centerPage,
-      size: this.size
+      size: this.size,
     });
-    this.modalReference.result.then((result) => {
-      this.closeResult = `Closed with: ${result}`;
-    }, (reason) => {
-      this.closeResult = `Dismissed ${this.getDismissReason(reason)}`;
-    });
+    this.modalReference.result.then(
+      (result) => {
+        this.closeResult = `Closed with: ${result}`;
+      },
+      (reason) => {
+        this.closeResult = `Dismissed ${this.getDismissReason(reason)}`;
+      }
+    );
   }
 
-  close(){
+  close() {
     this.modalReference.close();
   }
 
-  getPercentage(input: number){
-    const percent = Math.round(input * 100) / this.resultData.totalElements;
+  getPercentage(input: number) {
+    const percent = Math.round(input * 100 / this.resultData.totalElements);
     const result = !isNaN(percent) ? percent : 0;
-    return result + "%";
+    return result + '%';
   }
 
+  getShowingColumnName() {
+    return Object.values(this.showingColumn);
+  }
+
+  getShowingColumnCode() {
+    return Object.keys(this.showingColumn);
+  }
 }

@@ -118,7 +118,7 @@ export class ImportExcelComponent implements OnInit {
       const wsname: string = wb.SheetNames[0];
       const ws: XLSX.WorkSheet = wb.Sheets[wsname];
       const data = XLSX.utils.sheet_to_json(ws);
-      this.excelFileData = data.slice(2);
+      this.excelFileData = data;
       // this.excelFileData.shift();
     };
   }

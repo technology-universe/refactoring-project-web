@@ -78,7 +78,7 @@ export class ExportResultModalComponent implements OnInit {
   }
 
   getPercentage(input: number){
-    const percent = Math.round(input * 100) / this.resultData.totalElements;
+    const percent = Math.round(input * 100 / this.resultData.totalElements);
     const result = !isNaN(percent) ? percent : 0
     return result + "%";
   }

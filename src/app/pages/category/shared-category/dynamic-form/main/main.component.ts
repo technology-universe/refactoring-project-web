@@ -18,6 +18,7 @@ import { Basic } from '@app/core/lib/basic';
 import { FilesUploadModelV2 } from '@app/reused/shared/models/reused.model';
 import { FileUploadModalComponent } from '@app/reused/file-upload-modal/file-upload-modal.component';
 import { ExportResultModalComponent } from '@app/pages/category/reused/export-result-modal/export-result-modal.component';
+import * as XLSX from 'xlsx';
 
 @Component({
   selector: 'app-main',
@@ -70,6 +71,7 @@ export class MainComponent implements OnInit {
   fileTypeCode: string = 'DynamicImport';
   fileUpload: File[] = [];
   fileUploaded: FilesUploadModelV2[] = [];
+  excelFileData: any;
 
   subscription: Subscription;
 
@@ -211,7 +213,7 @@ export class MainComponent implements OnInit {
     for (const file of this.fileUpload) {
       formData.append('file', file);
     }
-
+    this.readChooseFile();
     this._importExcelTemplate(this.objClassCode, formData);
   }
 
@@ -344,7 +346,10 @@ export class MainComponent implements OnInit {
         (rs) => {
           const result = rs as ApiReturnModel;
           if (result.code === 0 || result.code === 6) {
-            this._exportResultModalComponent.openNoColumn(result.data);
+            this._exportResultModalComponent.openAllColumn(
+              this.excelFileData,
+              result.data
+            );
             return;
           }
           this._toastrService.error(result.message);
@@ -375,6 +380,24 @@ export class MainComponent implements OnInit {
       sortBy: this.sortBy,
       searchKey: this.searchKey,
     });
+  }
+
+  readChooseFile() {
+    const file = this.fileUpload?.[0];
+    if (!file) return;
+
+    //read excel  with file reader & xlsx
+    const reader: FileReader = new FileReader();
+    reader.readAsBinaryString(file);
+    reader.onload = (e: any) => {
+      const binarystr: string = e.target.result;
+      const wb: XLSX.WorkBook = XLSX.read(binarystr, { type: 'binary' });
+      const wsname: string = wb.SheetNames[0];
+      const ws: XLSX.WorkSheet = wb.Sheets[wsname];
+      const data = XLSX.utils.sheet_to_json(ws);
+      this.excelFileData = data;
+      // this.excelFileData.shift();
+    };
   }
 
   //#endregion

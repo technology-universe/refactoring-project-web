@@ -5,6 +5,7 @@ import {
   NgbModalRef,
 } from '@ng-bootstrap/ng-bootstrap';
 import { ImportExcelResultModel } from '../../shared/models/category.model';
+import { PerfectScrollbarConfigInterface } from 'ngx-perfect-scrollbar';
 
 @Component({
   selector: 'export-result-modal',
@@ -16,6 +17,7 @@ export class ExportResultModalComponent implements OnInit {
   @Input() size: string;
 
   @ViewChild('exportResultModal') modal: any;
+  scrollbarConfig: PerfectScrollbarConfigInterface = { suppressScrollX: false };
 
   closeResult: string;
   modalReference: NgbModalRef;
@@ -23,6 +25,7 @@ export class ExportResultModalComponent implements OnInit {
   excelData: any = [];
   resultData: any = [];
 
+  showingColumn: any = [];
   showingData: any = [];
   page: number = 1;
   pageSize: number = 10;
@@ -45,11 +48,12 @@ export class ExportResultModalComponent implements OnInit {
     this.openModal();
   }
 
-  openNoColumn(resultData: ImportExcelResultModel) {
+  openAllColumn(excelData: any, resultData: ImportExcelResultModel) {
     this.resultData = resultData;
     this.showingData = this.resultData?.data?.map((element) => ({
       result: element,
     }));
+    this.processDataAllColumn(excelData, resultData);
     this.openModal();
   }
 
@@ -67,6 +71,21 @@ export class ExportResultModalComponent implements OnInit {
         result: resultData.data[i],
       });
     }
+  }
+
+  processDataAllColumn(excelData: any, resultData: ImportExcelResultModel) {
+    this.showingColumn = excelData[0];
+    delete this.showingColumn.STT;
+
+    const validExcelData = excelData.slice(2);
+    this.showingData = validExcelData.map((excelRow, index) => {
+      const item = {
+        index: index + 1,
+        result: resultData.data[index],
+        ...excelRow,
+      };
+      return item;
+    });
   }
 
   private getDismissReason(reason: any): string {
@@ -100,8 +119,16 @@ export class ExportResultModalComponent implements OnInit {
   }
 
   getPercentage(input: number) {
-    const percent = Math.round(input * 100) / this.resultData.totalElements;
+    const percent = Math.round(input * 100 / this.resultData.totalElements);
     const result = !isNaN(percent) ? percent : 0;
     return result + '%';
+  }
+
+  getShowingColumnName() {
+    return Object.values(this.showingColumn);
+  }
+
+  getShowingColumnCode() {
+    return Object.keys(this.showingColumn);
   }
 }
