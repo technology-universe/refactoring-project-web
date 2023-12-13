@@ -190,7 +190,7 @@ export class PermissionComponent implements OnInit {
 
   onSelectFuncModule(data: any) {
     if (data.data) this.selectedFuncModuleCode = data.data.code;
-    else this.selectedFuncModuleCode = '';
+    else this.selectedFuncModuleCode = this.allFuncModules?.join(',');
 
     this.loadObjClass(this.searchKey, this.selectedFuncModuleCode);
     this.page = 1;
