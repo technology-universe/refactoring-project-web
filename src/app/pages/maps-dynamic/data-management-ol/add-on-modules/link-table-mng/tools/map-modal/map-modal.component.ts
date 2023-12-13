@@ -77,9 +77,7 @@ export class MapModalComponent implements OnInit {
 
   //#region Lifecycle Hook
 
-  ngOnInit(): void {
-    this._loadAllIndClusEnt();
-  }
+  ngOnInit(): void {}
 
   //#endregion
 
@@ -101,10 +99,11 @@ export class MapModalComponent implements OnInit {
         if (result.code == 0) {
           this.industrialClusterEntList = result.data;
           this.loading = false;
-        } else {
-          if (!this._authService.checkInvalidResponse(result))
-            this._toastrService.error(result.message);
         }
+        // else {
+        //   if (!this._authService.checkInvalidResponse(result))
+        //     this._toastrService.error(result.message);
+        // }
       },
       (error) => {
         this.loading = false;
@@ -165,6 +164,7 @@ export class MapModalComponent implements OnInit {
     this.parent = parent;
     this.openModal();
     this._getLayerFields(this.childData.code, this.childData.subCode);
+    this._loadAllIndClusEnt();
   }
 
   private getDismissReason(reason: any): string {

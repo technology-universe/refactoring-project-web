@@ -45,9 +45,7 @@ export class MapModalComponent implements OnInit {
     if (!this.size) this.size = 'xl'; //size: sm, md, lg, xl
   }
 
-  ngOnInit(): void {
-    this.loadAllIndClusEnt();
-  }
+  ngOnInit(): void {}
 
   open(shape: ShapeModel, childData: ChildTableModel, showingData: any, parent: any) {
     this.dataShape = shape;
@@ -56,6 +54,7 @@ export class MapModalComponent implements OnInit {
     this.parent = parent;
     this.openModal();
     this.getLayerFields(this.childData.code, this.childData.subCode)
+    this.loadAllIndClusEnt();
   }
 
   private getDismissReason(reason: any): string {
@@ -92,9 +91,10 @@ export class MapModalComponent implements OnInit {
       if (result.code == 0) {
         this.industrialClusterEntList = result.data;
         this.loading = false;
-      } else {
-        if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
       }
+      // else {
+      //   if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
+      // }
     }, error => {
       this.loading = false;
       this.toast.error(error.message);
