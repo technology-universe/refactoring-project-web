@@ -206,7 +206,8 @@ export class MainComponent implements OnInit {
     }
 
     const data = {
-      objClass: this.selectedObjField.code,
+      objClass:
+        this.selectedObjField.objClassCode + '_' + this.selectedObjField.code,
     } as ObjTypeV2Model;
     this._createModal.open('create', data);
   }
