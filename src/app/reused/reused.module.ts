@@ -36,6 +36,7 @@ import { TermsOfUseComponent } from './terms-of-use/terms-of-use.component';
 import { PrivacyPolicyComponent } from './privacy-policy/privacy-policy.component';
 import { MultiChoiceListModalComponent } from './multi-choice-list-modal/multi-choice-list-modal.component';
 import { ContentViewComponent } from './content-view/content-view.component';
+import { ExportResultModalComponent } from './export-result-modal/export-result-modal.component';
 
 @NgModule({
   declarations: [
@@ -67,6 +68,7 @@ import { ContentViewComponent } from './content-view/content-view.component';
     PrivacyPolicyComponent,
     MultiChoiceListModalComponent,
     ContentViewComponent,
+    ExportResultModalComponent,
   ],
   imports: [
     CommonModule,
@@ -106,6 +108,7 @@ import { ContentViewComponent } from './content-view/content-view.component';
     MultiChoiceListModalComponent,
     NgxMaskModule,
     ContentViewComponent,
+    ExportResultModalComponent,
   ],
 })
 export class ReusedModule {}

@@ -22,6 +22,7 @@ import {
 } from '@app/reused/shared/models/reused.model';
 import { BusinessModalComponent } from '../business-modal/business-modal.component';
 import * as XLSX from 'xlsx';
+import { ExportResultModalComponent } from '@app/reused/export-result-modal/export-result-modal.component';
 type AOA = any[][];
 @Component({
   selector: 'app-create',
@@ -33,6 +34,8 @@ export class CreateComponent implements OnInit {
   @ViewChild('selectboxMultiTargetId')
   _selectboxTarget: SelectboxMultiChoiceTableComponent;
   @ViewChild(BusinessModalComponent) modal;
+  @ViewChild(ExportResultModalComponent)
+  private _exportResultModalComponent: ExportResultModalComponent;
 
   inspectionFileType: string = 'InspectionDoc';
   code: string = 'InspectionPlan';
@@ -99,6 +102,7 @@ export class CreateComponent implements OnInit {
   fileExcelUpload: any;
   dataFileUpload: any;
   headDataFileUpload: any; // excel row header
+  excelFileData: any;
   ///
   constructor(
     private mainService: MainService,
@@ -573,6 +577,7 @@ export class CreateComponent implements OnInit {
     } else {
       this.nextSibling.innerText = fileName;
     }
+    this.readChooseFile(file);
   }
 
   resetTableExcelImport() {
@@ -599,7 +604,13 @@ export class CreateComponent implements OnInit {
     formData.append('File', file);
     this.planService.importExcelPlan(formData).subscribe(
       (response) => {
-        const result = response as ApiReturnModel;
+        const result = response as ApiReturnModel;        
+        this._exportResultModalComponent.openExceptColumns(
+          this.excelFileData,
+          result.data,
+          ['#'],
+          1
+        );
         if (result.code == 0) {
           this.toast.success(
             this.translate.instant('inspection-plan-import-excel_success')
@@ -614,5 +625,22 @@ export class CreateComponent implements OnInit {
         this.toast.error(error.message);
       }
     );
+  }
+
+  readChooseFile(file) {
+    if (!file) return;
+
+    //read excel  with file reader & xlsx
+    const reader: FileReader = new FileReader();
+    reader.readAsBinaryString(file);
+    reader.onload = (e: any) => {
+      const binarystr: string = e.target.result;
+      const wb: XLSX.WorkBook = XLSX.read(binarystr, { type: 'binary' });
+      const wsname: string = wb.SheetNames[0];
+      const ws: XLSX.WorkSheet = wb.Sheets[wsname];
+      const data = XLSX.utils.sheet_to_json(ws);
+      this.excelFileData = data;
+      // this.excelFileData.shift();
+    };
   }
 }
