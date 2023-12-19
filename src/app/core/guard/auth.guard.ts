@@ -4,6 +4,7 @@ import {
   CanLoad,
   ActivatedRouteSnapshot,
   RouterStateSnapshot,
+  CanActivateChild,
 } from '@angular/router';
 import { AuthService } from '@core/services/auth/auth.service';
 import { Router } from '@angular/router';
@@ -19,8 +20,10 @@ import { MainService } from '../services/main/main.service';
 })
 export class AuthGuard
   extends MenuPermissionGuard
-  implements CanActivate, CanLoad
+  implements CanActivate, CanLoad, CanActivateChild
 {
+  private readonly _IS_LOGIN: boolean = false;
+
   constructor(
     private _toastrService: ToastrService,
     public authService: AuthService,
@@ -28,20 +31,29 @@ export class AuthGuard
     public mainService: MainService
   ) {
     super(authService, mainService, routerService);
+    this._IS_LOGIN = authService.isLoginUser();
   }
 
   async canActivate(
     route: ActivatedRouteSnapshot,
     state: RouterStateSnapshot
   ): Promise<boolean> {
-    const isLogin = this.authService.isLoginUser();
-    if (!isLogin) return false;
+    if (!this._IS_LOGIN) return this.isAuth();
     return await super.canActivate(route, state);
   }
 
-  canLoad(): boolean {
-    const isLogin = this.authService.isLoginUser();
-    if (!isLogin) {
+  async canLoad(): Promise<boolean> {
+    if (!this._IS_LOGIN) return this.isAuth();
+    return await super.canLoad();
+  }
+
+  async canActivateChild(): Promise<boolean> {
+    if (!this._IS_LOGIN) return this.isAuth();
+    return await super.canActivateChild();
+  }
+
+  isAuth() {
+    if (!this._IS_LOGIN) {
       const userSession = CacheAll.getCookie(CacheConst.USER_SESSION);
       if (userSession) {
         CacheAll.deleteCookie(CacheConst.USER_SESSION);
@@ -55,8 +67,7 @@ export class AuthGuard
       this.routerService.navigate([SystemRoutingEnum.AUTH], {
         queryParams: { redirectUrl: currentUrl },
       });
-      return false;
     }
-    return true;
+    return this._IS_LOGIN;
   }
 }

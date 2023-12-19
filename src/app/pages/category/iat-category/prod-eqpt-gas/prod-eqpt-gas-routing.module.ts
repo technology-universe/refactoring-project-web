@@ -6,15 +6,20 @@ import { AuthGuard } from '@core/guard/auth.guard';
 import { HideComponent } from './hide/hide.component';
 
 const routes: Routes = [
-  { path: '', canActivate: [AuthGuard], component: MainComponent },
-  { path: 'create', canActivate: [AuthGuard], component: CreateComponent },
-  { path: 'update/:id', canActivate: [AuthGuard], component: CreateComponent },
-  { path: 'hide', canActivate: [AuthGuard], component: HideComponent },
-
+  {
+    path: '',
+    canActivateChild: [AuthGuard],
+    children: [
+      { path: '', component: MainComponent },
+      { path: 'create', component: CreateComponent },
+      { path: 'update/:id', component: CreateComponent },
+      { path: 'hide', component: HideComponent },
+    ],
+  },
 ];
 
 @NgModule({
   imports: [RouterModule.forChild(routes)],
-  exports: [RouterModule]
+  exports: [RouterModule],
 })
-export class ProdEqptGasRoutingModule { }
+export class ProdEqptGasRoutingModule {}

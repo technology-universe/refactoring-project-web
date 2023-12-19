@@ -15,23 +15,29 @@ import { Report4Component } from './view-report/report4/report4.component';
 import { Report4FullComponent } from './view-report/report4/report4-full.component';
 
 const routes: Routes = [
-  { path: '', canActivate: [AuthGuard], component: PlanningComponent },
-  { path: 'create', canActivate: [AuthGuard], component: CreateComponent },
-  { path: 'update/:id', canActivate: [AuthGuard], component: CreateComponent },
-  { path: 'add-data/:id', canActivate: [AuthGuard], component: AddDataComponent },
-  { path: 'time/:id', canActivate: [AuthGuard], component: PlanningTimeComponent },
-  { path: 'view-report/report1', canActivate: [AuthGuard], component: Report1Component },
-  { path: 'view-report/report2', canActivate: [AuthGuard], component: Report2Component },
-  { path: 'view-report/report3', canActivate: [AuthGuard], component: Report3Component },
-  { path: 'view-report/report4', canActivate: [AuthGuard], component: Report4Component },
-  { path: 'view-report/report1full', canActivate: [AuthGuard], component: Report1FullComponent },
-  { path: 'view-report/report2full', canActivate: [AuthGuard], component: Report2FullComponent },
-  { path: 'view-report/report3full', canActivate: [AuthGuard], component: Report3FullComponent },
-  { path: 'view-report/report4full', canActivate: [AuthGuard], component: Report4FullComponent }
+  {
+    path: '',
+    canActivateChild: [AuthGuard],
+    children: [
+      { path: '', component: PlanningComponent },
+      { path: 'create', component: CreateComponent },
+      { path: 'update/:id', component: CreateComponent },
+      { path: 'add-data/:id', component: AddDataComponent },
+      { path: 'time/:id', component: PlanningTimeComponent },
+      { path: 'view-report/report1', component: Report1Component },
+      { path: 'view-report/report2', component: Report2Component },
+      { path: 'view-report/report3', component: Report3Component },
+      { path: 'view-report/report4', component: Report4Component },
+      { path: 'view-report/report1full', component: Report1FullComponent },
+      { path: 'view-report/report2full', component: Report2FullComponent },
+      { path: 'view-report/report3full', component: Report3FullComponent },
+      { path: 'view-report/report4full', component: Report4FullComponent },
+    ],
+  },
 ];
 
 @NgModule({
   imports: [RouterModule.forChild(routes)],
-  exports: [RouterModule]
+  exports: [RouterModule],
 })
-export class PlanningRoutingModule { }
+export class PlanningRoutingModule {}

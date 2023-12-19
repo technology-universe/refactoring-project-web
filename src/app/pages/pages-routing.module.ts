@@ -1,13 +1,10 @@
 import { NgModule } from '@angular/core';
 import { Routes, RouterModule } from '@angular/router';
 import { AuthGuard } from '@core/guard/auth.guard';
-import { AdminGuard } from '@core/guard/admin.guard';
-import { EntGuard } from '@core/guard/enterprise.guard';
 import { SystemRoutingEnum } from '@shared/enums/routing.enum';
 import { APP_BASE_HREF } from '@angular/common';
 import { environment } from '@env/environment';
 import { PagesComponent } from './pages.component';
-import { UserAgreementGuard } from '@app/core/guard/user-agreement.guard';
 
 const routes: Routes = [
   {
@@ -16,16 +13,19 @@ const routes: Routes = [
     children: [
       {
         path: SystemRoutingEnum.DASHBOARD,
+        canLoad: [AuthGuard],
         loadChildren: () =>
           import('./dashboard/dashboard.module').then((m) => m.DashboardModule),
       },
       {
         path: SystemRoutingEnum.USER_PROFILE,
+        canLoad: [AuthGuard],
         loadChildren: () =>
           import('./user/user.module').then((m) => m.UserModule),
       },
       {
         path: SystemRoutingEnum.ERROR,
+        canLoad: [AuthGuard],
         loadChildren: () =>
           import('./error-pages/error-pages.module').then(
             (m) => m.ErrorPagesModule
@@ -33,24 +33,15 @@ const routes: Routes = [
       },
       {
         path: SystemRoutingEnum.DATA_MANAGEMENT,
-        canLoad: [UserAgreementGuard],
-        canActivate: [UserAgreementGuard],
-        redirectTo: `${SystemRoutingEnum.DATA_MANAGEMENT}/maps`,
-        pathMatch: 'full',
-      },
-      {
-        path: `${SystemRoutingEnum.DATA_MANAGEMENT}/maps`,
-        canLoad: [UserAgreementGuard],
-        canActivate: [UserAgreementGuard],
+        canLoad: [AuthGuard],
         loadChildren: () =>
           import('./maps/data-management-ol/data-management.module').then(
             (m) => m.DataManagementModule
           ),
       },
       {
-        path: `${SystemRoutingEnum.DATA_MANAGEMENT}-dynamic/maps`,
-        canLoad: [UserAgreementGuard],
-        canActivate: [UserAgreementGuard],
+        path: `${SystemRoutingEnum.DATA_MANAGEMENT}-dynamic`,
+        canLoad: [AuthGuard],
         loadChildren: () =>
           import(
             './maps-dynamic/data-management-ol/data-management.module'
@@ -58,8 +49,7 @@ const routes: Routes = [
       },
       {
         path: `${SystemRoutingEnum.DATA_MANAGEMENT}/extended`,
-        canLoad: [UserAgreementGuard],
-        canActivate: [UserAgreementGuard],
+        canLoad: [AuthGuard],
         loadChildren: () =>
           import('./maps/extended/extended.module').then(
             (m) => m.ExtendedModule
@@ -67,8 +57,7 @@ const routes: Routes = [
       },
       {
         path: SystemRoutingEnum.ZONING_MANAGEMENT,
-        canLoad: [UserAgreementGuard],
-        canActivate: [UserAgreementGuard],
+        canLoad: [AuthGuard],
         loadChildren: () =>
           import('./zoning-management-ol/zoning-management.module').then(
             (m) => m.ZoningManagementModule
@@ -76,8 +65,7 @@ const routes: Routes = [
       },
       {
         path: SystemRoutingEnum.SYSTEM_MANAGEMENT,
-        canLoad: [AdminGuard, UserAgreementGuard],
-        canActivate: [AdminGuard, UserAgreementGuard],
+        canLoad: [AuthGuard],
         loadChildren: () =>
           import('./system-management/system-management.module').then(
             (m) => m.SystemManagementModule
@@ -85,22 +73,19 @@ const routes: Routes = [
       },
       {
         path: SystemRoutingEnum.CATEGORY,
-        canLoad: [UserAgreementGuard],
-        canActivate: [UserAgreementGuard],
+        canLoad: [AuthGuard],
         loadChildren: () =>
           import('./category/category.module').then((m) => m.CategoryModule),
       },
       {
         path: SystemRoutingEnum.STATISTIC,
-        canLoad: [UserAgreementGuard],
-        canActivate: [UserAgreementGuard],
+        canLoad: [AuthGuard],
         loadChildren: () =>
           import('./statistic/statistic.module').then((m) => m.StatisticModule),
       },
       {
         path: SystemRoutingEnum.DATA_SHARING,
-        canLoad: [AdminGuard, UserAgreementGuard],
-        canActivate: [AdminGuard, UserAgreementGuard],
+        canLoad: [AuthGuard],
         loadChildren: () =>
           import('./data-sharing/data-sharing.module').then(
             (m) => m.DataSharingModule
@@ -108,8 +93,7 @@ const routes: Routes = [
       },
       {
         path: SystemRoutingEnum.SHARING + '/' + SystemRoutingEnum.DATA_SHARING,
-        canLoad: [AdminGuard, UserAgreementGuard],
-        canActivate: [AdminGuard, UserAgreementGuard],
+        canLoad: [AuthGuard],
         loadChildren: () =>
           import('./data-sharing/data-sharing.module').then(
             (m) => m.DataSharingModule
@@ -117,8 +101,7 @@ const routes: Routes = [
       },
       {
         path: SystemRoutingEnum.SHARING + '/lgsp',
-        canLoad: [UserAgreementGuard],
-        canActivate: [UserAgreementGuard],
+        canLoad: [AuthGuard],
         loadChildren: () =>
           import('./system-management/lgsp-connect/lgsp-connect.module').then(
             (m) => m.LgspConnectModule
@@ -126,8 +109,7 @@ const routes: Routes = [
       },
       {
         path: SystemRoutingEnum.BUSINESS_PROCESS,
-        canLoad: [UserAgreementGuard],
-        canActivate: [UserAgreementGuard],
+        canLoad: [AuthGuard],
         loadChildren: () =>
           import('./major-handling/major-handling.module').then(
             (m) => m.MajorHandlingModule
@@ -135,8 +117,7 @@ const routes: Routes = [
       },
       {
         path: SystemRoutingEnum.STATISTIC + '/certificate',
-        canLoad: [UserAgreementGuard],
-        canActivate: [UserAgreementGuard],
+        canLoad: [AuthGuard],
         loadChildren: () =>
           import('./major-handling/certificate/certificate.module').then(
             (m) => m.CertificateModule
@@ -144,8 +125,7 @@ const routes: Routes = [
       },
       {
         path: SystemRoutingEnum.INDICATOR,
-        canLoad: [UserAgreementGuard],
-        canActivate: [UserAgreementGuard],
+        canLoad: [AuthGuard],
         loadChildren: () =>
           import('./indicators/indicators.module').then(
             (m) => m.IndicatorsModule
@@ -153,8 +133,7 @@ const routes: Routes = [
       },
       {
         path: SystemRoutingEnum.DIGITIZED_RECORD,
-        canLoad: [UserAgreementGuard],
-        canActivate: [UserAgreementGuard],
+        canLoad: [AuthGuard],
         loadChildren: () =>
           import('./digitized-records/digitized-records.module').then(
             (m) => m.DigitizedRecordsModule
@@ -162,15 +141,13 @@ const routes: Routes = [
       },
       {
         path: SystemRoutingEnum.BUSINESS_REPORT,
-        canLoad: [AuthGuard, EntGuard, UserAgreementGuard],
-        canActivate: [AuthGuard, EntGuard, UserAgreementGuard],
+        canLoad: [AuthGuard],
         loadChildren: () =>
           import('./subtable/subtable.module').then((m) => m.SubtableModule),
       },
       {
         path: SystemRoutingEnum.INSPECTION,
-        canLoad: [UserAgreementGuard],
-        canActivate: [UserAgreementGuard],
+        canLoad: [AuthGuard],
         loadChildren: () =>
           import('./inspection/inspection.module').then(
             (m) => m.InspectionModule
@@ -178,8 +155,7 @@ const routes: Routes = [
       },
       {
         path: SystemRoutingEnum.FIELD_SURVEY,
-        canLoad: [UserAgreementGuard],
-        canActivate: [UserAgreementGuard],
+        canLoad: [AuthGuard],
         loadChildren: () =>
           import('./field-survey/field-survey.module').then(
             (m) => m.FieldSurveyModule
@@ -187,8 +163,7 @@ const routes: Routes = [
       },
       {
         path: SystemRoutingEnum.REPORT_FORM,
-        canLoad: [UserAgreementGuard],
-        canActivate: [UserAgreementGuard],
+        canLoad: [AuthGuard],
         loadChildren: () =>
           import('./report-form/report-form.module').then(
             (m) => m.ReportFormModule
@@ -196,8 +171,7 @@ const routes: Routes = [
       },
       {
         path: SystemRoutingEnum.REPORT_FORM_MANAGEMENT,
-        canLoad: [UserAgreementGuard],
-        canActivate: [UserAgreementGuard],
+        canLoad: [AuthGuard],
         loadChildren: () =>
           import('./report-form-management/report-form-management.module').then(
             (m) => m.ReportFormManagementModule
@@ -205,6 +179,7 @@ const routes: Routes = [
       },
       {
         path: SystemRoutingEnum.INTRODUCE,
+        canLoad: [AuthGuard],
         loadChildren: () =>
           import('./introduce/introduce.module').then((m) => m.IntroduceModule),
       },

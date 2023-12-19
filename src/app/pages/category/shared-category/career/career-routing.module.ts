@@ -5,13 +5,19 @@ import { MainComponent } from './main/main.component';
 import { CreateComponent } from './create/create.component';
 
 const routes: Routes = [
-  { path: '', canActivate: [AuthGuard], component: MainComponent },
-  { path: 'create', canActivate: [AuthGuard], component: CreateComponent },
-  { path: 'update/:id', canActivate: [AuthGuard], component: CreateComponent }
+  {
+    path: '',
+    canActivateChild: [AuthGuard],
+    children: [
+      { path: '', component: MainComponent },
+      { path: 'create', component: CreateComponent },
+      { path: 'update/:id', component: CreateComponent },
+    ],
+  },
 ];
 
 @NgModule({
   imports: [RouterModule.forChild(routes)],
-  exports: [RouterModule]
+  exports: [RouterModule],
 })
-export class CareerRoutingModule { }
+export class CareerRoutingModule {}

@@ -5,12 +5,18 @@ import { CriteriaManagementComponent } from './criteria-management.component';
 import { CriteriaConfigComponent } from './criteria-config/criteria-config.component';
 
 const routes: Routes = [
-  { path: '', canActivate: [AuthGuard], component: CriteriaManagementComponent },
-  { path: 'config', canActivate: [AuthGuard], component: CriteriaConfigComponent},
+  {
+    path: '',
+    canActivateChild: [AuthGuard],
+    children: [
+      { path: '', component: CriteriaManagementComponent },
+      { path: 'config', component: CriteriaConfigComponent },
+    ],
+  },
 ];
 
 @NgModule({
   imports: [RouterModule.forChild(routes)],
-  exports: [RouterModule]
+  exports: [RouterModule],
 })
-export class CriteriaManagementRoutingModule { }
+export class CriteriaManagementRoutingModule {}

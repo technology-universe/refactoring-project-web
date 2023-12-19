@@ -6,13 +6,19 @@ import { DetailComponent } from './detail/detail.component';
 import { CriteriaDetailComponent } from './criteria-detail/criteria-detail.component';
 
 const routes: Routes = [
-  { path: '', canActivate: [AuthGuard], component: ProcessManagementComponent },
-  { path: 'detail/:id', canActivate: [AuthGuard], component: DetailComponent },
-  { path: 'criteria-detail/:id', canActivate: [AuthGuard], component: CriteriaDetailComponent },
+  {
+    path: '',
+    canActivateChild: [AuthGuard],
+    children: [
+      { path: '', component: ProcessManagementComponent },
+      { path: 'detail/:id', component: DetailComponent },
+      { path: 'criteria-detail/:id', component: CriteriaDetailComponent },
+    ],
+  },
 ];
 
 @NgModule({
   imports: [RouterModule.forChild(routes)],
-  exports: [RouterModule]
+  exports: [RouterModule],
 })
-export class ProcessManagementRoutingModule { }
+export class ProcessManagementRoutingModule {}

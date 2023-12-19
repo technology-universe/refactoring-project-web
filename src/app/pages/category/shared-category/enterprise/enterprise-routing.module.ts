@@ -5,12 +5,18 @@ import { DetailComponent } from './detail/detail.component';
 import { EnterpriseComponent } from './enterprise.component';
 
 const routes: Routes = [
-  { path: '', canActivate: [AuthGuard], component: EnterpriseComponent },
-  { path: 'detail/:id', canActivate: [AuthGuard], component: DetailComponent },
+  {
+    path: '',
+    canActivateChild: [AuthGuard],
+    children: [
+      { path: '', component: EnterpriseComponent },
+      { path: 'detail/:id', component: DetailComponent },
+    ],
+  },
 ];
 
 @NgModule({
   imports: [RouterModule.forChild(routes)],
-  exports: [RouterModule]
+  exports: [RouterModule],
 })
-export class EnterpriseRoutingModule { }
+export class EnterpriseRoutingModule {}

@@ -6,13 +6,19 @@ import { CreateComponent } from './create/create.component';
 import { AuthGuard } from '@core/guard/auth.guard';
 
 const routes: Routes = [
-  { path: '', canActivate:[AuthGuard], component: EnterpriseDpiComponent },
-  { path: 'update/:id', canActivate:[AuthGuard], component: CreateComponent },
-  { path: 'detail/:id', canActivate:[AuthGuard], component: DetailComponent },
+  {
+    path: '',
+    canActivateChild: [AuthGuard],
+    children: [
+      { path: '', component: EnterpriseDpiComponent },
+      { path: 'update/:id', component: CreateComponent },
+      { path: 'detail/:id', component: DetailComponent },
+    ],
+  },
 ];
 
 @NgModule({
   imports: [RouterModule.forChild(routes)],
-  exports: [RouterModule]
+  exports: [RouterModule],
 })
-export class EnterpriseDpiRoutingModule { }
+export class EnterpriseDpiRoutingModule {}

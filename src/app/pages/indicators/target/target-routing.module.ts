@@ -5,12 +5,18 @@ import { AuthGuard } from '@core/guard/auth.guard';
 import { TargetCategoryComponent } from './target-category.component';
 
 const routes: Routes = [
-  { path: '', canActivate: [AuthGuard], component: TargetCategoryComponent },
-  { path: 'main', canActivate: [AuthGuard], component: TargetComponent },
+  {
+    path: '',
+    canActivateChild: [AuthGuard],
+    children: [
+      { path: '', component: TargetCategoryComponent },
+      { path: 'main', component: TargetComponent },
+    ],
+  },
 ];
 
 @NgModule({
   imports: [RouterModule.forChild(routes)],
-  exports: [RouterModule]
+  exports: [RouterModule],
 })
-export class TargetRoutingModule { }
+export class TargetRoutingModule {}

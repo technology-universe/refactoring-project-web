@@ -6,10 +6,16 @@ import { CreateComponent } from './create/create.component';
 import { PromotionReportComponent } from './promotion-report.component';
 
 const routes: Routes = [
-  { path: '', canActivate: [AuthGuard], component: PromotionReportComponent },
-  { path: 'create', canActivate: [AuthGuard], component: CreateComponent },
-  { path: 'update/:id', canActivate: [AuthGuard], component: CreateComponent },
-  { path: 'detail/:id', canActivate: [AuthGuard], component: DetailComponent },
+  {
+    path: '',
+    canActivateChild: [AuthGuard],
+    children: [
+      { path: '', component: PromotionReportComponent },
+      { path: 'create', component: CreateComponent },
+      { path: 'update/:id', component: CreateComponent },
+      { path: 'detail/:id', component: DetailComponent },
+    ],
+  },
 ];
 
 @NgModule({

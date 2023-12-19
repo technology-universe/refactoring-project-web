@@ -6,13 +6,19 @@ import { DayOffComponent } from './day-off/day-off.component';
 import { AuthGuard } from '@core/guard/auth.guard';
 
 const routes: Routes = [
-  { path: '', canActivate: [AuthGuard], component: ScheduleComponent},
-  { path: 'work', canActivate: [AuthGuard], component: WorkComponent},
-  { path: 'day-off', canActivate: [AuthGuard], component: DayOffComponent}
+  {
+    path: '',
+    canActivateChild: [AuthGuard],
+    children: [
+      { path: '', component: ScheduleComponent },
+      { path: 'work', component: WorkComponent },
+      { path: 'day-off', component: DayOffComponent },
+    ],
+  },
 ];
 
 @NgModule({
   imports: [RouterModule.forChild(routes)],
-  exports: [RouterModule]
+  exports: [RouterModule],
 })
-export class ScheduleRoutingModule { }
+export class ScheduleRoutingModule {}

@@ -15,29 +15,30 @@ const routes: Routes = [
     component: DashboardComponent,
   },
   {
-    path: 'list',
-    canActivate: [AdminGuard],
-    component: ListComponent,
-  },
-  {
-    path: 'create',
-    canActivate: [AdminGuard],
-    component: CreateComponent,
-  },
-  {
-    path: 'update/:id',
-    canActivate: [AdminGuard],
-    component: CreateComponent,
-  },
-  {
-    path: 'preview/:dashboardCode',
-    canActivate: [AdminGuard],
-    component: PreviewComponent,
-  },
-  {
-    path: 'design/:dashboardCode',
-    canActivate: [AdminGuard],
-    component: DesignComponent,
+    path: '',
+    canActivateChild: [AuthGuard, AdminGuard],
+    children: [
+      {
+        path: 'list',
+        component: ListComponent,
+      },
+      {
+        path: 'create',
+        component: CreateComponent,
+      },
+      {
+        path: 'update/:id',
+        component: CreateComponent,
+      },
+      {
+        path: 'preview/:dashboardCode',
+        component: PreviewComponent,
+      },
+      {
+        path: 'design/:dashboardCode',
+        component: DesignComponent,
+      },
+    ],
   },
 ];
 

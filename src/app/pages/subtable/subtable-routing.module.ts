@@ -1,17 +1,22 @@
 import { NgModule } from '@angular/core';
 import { RouterModule, Routes } from '@angular/router';
-import { EntGuard } from '@core/guard/enterprise.guard';
 import { CreateReportComponent } from './subtable-main/create-report/create-report.component';
 import { SubtableMainComponent } from './subtable-main/subtable-main.component';
+import { AuthGuard } from '@app/core/guard/auth.guard';
 
 const routes: Routes = [
-  { path:'',  canActivate: [EntGuard], component: SubtableMainComponent },
-  { path:'create',  canActivate: [EntGuard], component: CreateReportComponent }
-
+  {
+    path: '',
+    canActivateChild: [AuthGuard],
+    children: [
+      { path: '', component: SubtableMainComponent },
+      { path: 'create', component: CreateReportComponent },
+    ],
+  },
 ];
 
 @NgModule({
   imports: [RouterModule.forChild(routes)],
-  exports: [RouterModule]
+  exports: [RouterModule],
 })
-export class SubtableRoutingModule { }
+export class SubtableRoutingModule {}

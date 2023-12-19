@@ -5,13 +5,18 @@ import { CreateCertificateSampleComponent } from './create-certificate-sample/cr
 import { MainCertificateExampleComponent } from './main-certificate-example/main-certificate-example.component';
 
 const routes: Routes = [
-  { path: '', canActivate: [AuthGuard], component: MainCertificateExampleComponent },
-  { path: 'create', canActivate: [AuthGuard], component: CreateCertificateSampleComponent },
-
+  {
+    path: '',
+    canActivateChild: [AuthGuard],
+    children: [
+      { path: '', component: MainCertificateExampleComponent },
+      { path: 'create', component: CreateCertificateSampleComponent },
+    ],
+  },
 ];
 
 @NgModule({
   imports: [RouterModule.forChild(routes)],
-  exports: [RouterModule]
+  exports: [RouterModule],
 })
-export class CertificateExampleRoutingModule { }
+export class CertificateExampleRoutingModule {}

@@ -2,6 +2,7 @@ import { Injectable } from '@angular/core';
 import {
   ActivatedRouteSnapshot,
   CanActivate,
+  CanActivateChild,
   CanLoad,
   RouterStateSnapshot,
 } from '@angular/router';
@@ -14,54 +15,45 @@ import { AuthService } from '../services/auth/auth.service';
 @Injectable({
   providedIn: 'root',
 })
-export class MenuPermissionGuard implements CanActivate, CanLoad {
+export class MenuPermissionGuard
+  implements CanActivate, CanLoad, CanActivateChild
+{
   constructor(
     public authService: AuthService,
     public mainService: MainService,
     public routerService: Router
   ) {}
 
+  async canLoad(): Promise<boolean> {
+    return await this.hasPermission();
+  }
+
   async canActivate(
     route: ActivatedRouteSnapshot,
     state: RouterStateSnapshot
   ): Promise<boolean> {
-    const navigateUrl = state.url;
+    return await this.hasPermission();
+  }
+
+  async canActivateChild(): Promise<boolean> {
+    return await this.hasPermission();
+  }
+
+  async hasPermission() {
+    const validUrl = this.getValidUrl();
     if (
-      navigateUrl.includes(`${SystemRoutingEnum.AUTH}`) ||
-      navigateUrl.includes(`${SystemRoutingEnum.ERROR}`)
+      validUrl.includes(`${SystemRoutingEnum.AUTH}`) ||
+      validUrl.includes(`${SystemRoutingEnum.ERROR}`)
     )
       return true;
 
-    const urlWithoutParam = navigateUrl.split('?');
-    const menuArray = urlWithoutParam[0]
-      .split('/')
-      .filter((element) => element);
-
-    const validUrl = menuArray.slice(0, 2).join('/');
-
-    const hasPermission = await this.hasPermission(validUrl);
-    const isOtherRole = this.isOtherRole();
-    const isMapPage = validUrl.includes(
-      `${SystemRoutingEnum.DATA_MANAGEMENT}/maps`
-    );
-    if (!hasPermission) {
-      if (isOtherRole && isMapPage) {
-        this.routerService.navigate([`${SystemRoutingEnum.USER_PROFILE}`]);
-        return true;
-      }
-      this.routerService.navigate([`${SystemRoutingEnum.ERROR}/401`]);
-    }
+    const hasPermission = await this.checkMenuPermission(validUrl);
+    if (!hasPermission) return this.navigateDefaultPage(validUrl);
     return hasPermission;
   }
 
-  canLoad(): boolean {
-    return true;
-  }
-
-  async hasPermission(path) {
-    const promise = await this.mainService
-      .checkMenuPermission(path)
-      .toPromise();
+  async checkMenuPermission(url: string) {
+    const promise = await this.mainService.checkMenuPermission(url).toPromise();
     const response = promise as ApiReturnModel;
     return response.code === 0;
   }
@@ -71,5 +63,25 @@ export class MenuPermissionGuard implements CanActivate, CanLoad {
     const isEnt = this.authService.isEnt();
     const result = !isAdmin && !isEnt;
     return result;
+  }
+
+  getValidUrl(): string {
+    const extractedUrl = this.routerService.getCurrentNavigation().extractedUrl;
+    const navigateUrl = this.routerService.serializeUrl(extractedUrl);
+    const urlWithoutParam = navigateUrl.split('?');
+    const menuArray = urlWithoutParam[0]
+      .split('/')
+      .filter((element) => element);
+    const validUrl = menuArray.slice(0, 2).join('/');
+    return validUrl;
+  }
+
+  navigateDefaultPage(url: string) {
+    const isOtherRole = this.isOtherRole();
+    const isMapPage = url.includes(`${SystemRoutingEnum.DATA_MANAGEMENT}/maps`);
+    if (isOtherRole && isMapPage)
+      this.routerService.navigate([`${SystemRoutingEnum.USER_PROFILE}`]);
+    this.routerService.navigate([`${SystemRoutingEnum.ERROR}/401`]);
+    return isOtherRole && isMapPage;
   }
 }

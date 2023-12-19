@@ -9,19 +9,25 @@ import { TaskCreateComponent } from './tab/sync-task/task-create/task-create.com
 import { TaskDetailComponent } from './tab/sync-task/task-detail/task-detail.component';
 
 const routes: Routes = [
-  { path: '', redirectTo: 'job', pathMatch: 'full' },
-  { path: ':id', canActivate: [AuthGuard], component: SyncConfigComponent },
-  { path: 'job/create', canActivate: [AuthGuard], component: JobCreateComponent },
-  { path: 'job/detail/:id', canActivate: [AuthGuard], component: JobDetailComponent },
-  { path: 'job/update/:id', canActivate: [AuthGuard], component: JobCreateComponent},
-  { path: 'task/create', canActivate: [AuthGuard], component: TaskCreateComponent },
-  { path: 'task/detail/:id', canActivate: [AuthGuard], component: TaskDetailComponent },
-  { path: 'task/update/:id', canActivate: [AuthGuard], component: TaskCreateComponent},
-  { path: 'log', canActivate: [AuthGuard], component: SyncLogComponent},
+  {
+    path: '',
+    canActivateChild: [AuthGuard],
+    children: [
+      { path: '', redirectTo: 'job', pathMatch: 'full' },
+      { path: ':id', component: SyncConfigComponent },
+      { path: 'job/create', component: JobCreateComponent },
+      { path: 'job/detail/:id', component: JobDetailComponent },
+      { path: 'job/update/:id', component: JobCreateComponent },
+      { path: 'task/create', component: TaskCreateComponent },
+      { path: 'task/detail/:id', component: TaskDetailComponent },
+      { path: 'task/update/:id', component: TaskCreateComponent },
+      { path: 'log', component: SyncLogComponent },
+    ],
+  },
 ];
 
 @NgModule({
   imports: [RouterModule.forChild(routes)],
-  exports: [RouterModule]
+  exports: [RouterModule],
 })
-export class SyncConfigRoutingModule { }
+export class SyncConfigRoutingModule {}

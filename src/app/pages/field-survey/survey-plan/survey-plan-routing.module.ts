@@ -8,16 +8,22 @@ import { PlaceComponent } from './place/place.component';
 import { AuthGuard } from '@core/guard/auth.guard';
 
 const routes: Routes = [
-  { path: '', canActivate:[AuthGuard], component: SurveyPlanComponent },
-  { path: 'detail/:id', canActivate:[AuthGuard], component: DetailComponent },
-  { path: 'create', canActivate:[AuthGuard], component: CreateComponent },
-  { path: 'update/:id', canActivate:[AuthGuard], component: CreateComponent },
-  { path: 'place/:id', canActivate:[AuthGuard], component: PlaceComponent },
-  { path: 'surveyor/:id', canActivate:[AuthGuard], component: SurveyorComponent }
+  {
+    path: '',
+    canActivateChild: [AuthGuard],
+    children: [
+      { path: '', component: SurveyPlanComponent },
+      { path: 'detail/:id', component: DetailComponent },
+      { path: 'create', component: CreateComponent },
+      { path: 'update/:id', component: CreateComponent },
+      { path: 'place/:id', component: PlaceComponent },
+      { path: 'surveyor/:id', component: SurveyorComponent },
+    ],
+  },
 ];
 
 @NgModule({
   imports: [RouterModule.forChild(routes)],
-  exports: [RouterModule]
+  exports: [RouterModule],
 })
-export class SurveyPlanRoutingModule { }
+export class SurveyPlanRoutingModule {}

@@ -7,15 +7,21 @@ import { ChangePasswordComponent } from './change-password/change-password.compo
 import { AuthGuard } from '@core/guard/auth.guard';
 
 const routes: Routes = [
-  { path: '', canActivate: [AuthGuard], component: MainComponent },
-  { path: 'create', canActivate: [AuthGuard], component: CreateComponent },
-  { path: 'detail/:id', canActivate: [AuthGuard], component: DetailComponent },
-  { path: 'update/:id', canActivate: [AuthGuard], component: CreateComponent },
-  { path: 'change-password/:id', canActivate: [AuthGuard], component: ChangePasswordComponent }
+  {
+    path: '',
+    canActivateChild: [AuthGuard],
+    children: [
+      { path: '', component: MainComponent },
+      { path: 'create', component: CreateComponent },
+      { path: 'detail/:id', component: DetailComponent },
+      { path: 'update/:id', component: CreateComponent },
+      { path: 'change-password/:id', component: ChangePasswordComponent },
+    ],
+  },
 ];
 
 @NgModule({
   imports: [RouterModule.forChild(routes)],
-  exports: [RouterModule]
+  exports: [RouterModule],
 })
-export class MailRoutingModule { }
+export class MailRoutingModule {}

@@ -6,14 +6,20 @@ import { DesignComponent } from './design/design.component';
 import { ReportFormManagementComponent } from './report-form-management.component';
 
 const routes: Routes = [
-  { path: '', canActivate: [AuthGuard], component: ReportFormManagementComponent },
-  { path: 'create', canActivate:[AuthGuard], component: CreateComponent },
-  { path: 'update/:id', canActivate:[AuthGuard], component: CreateComponent },
-  { path: 'design/:id', canActivate:[AuthGuard], component: DesignComponent },
+  {
+    path: '',
+    canActivateChild: [AuthGuard],
+    children: [
+      { path: '', component: ReportFormManagementComponent },
+      { path: 'create', component: CreateComponent },
+      { path: 'update/:id', component: CreateComponent },
+      { path: 'design/:id', component: DesignComponent },
+    ],
+  },
 ];
 
 @NgModule({
   imports: [RouterModule.forChild(routes)],
-  exports: [RouterModule]
+  exports: [RouterModule],
 })
-export class ReportFormManagementRoutingModule { }
+export class ReportFormManagementRoutingModule {}

@@ -8,14 +8,20 @@ import { ReportFormComponent } from './business-list/report-form/report-form.com
 import { AggregationDetailComponent } from './aggregation-detail/aggregation-detail.component';
 
 const routes: Routes = [
-  { path: '', canActivate: [AuthGuard], component: MainComponent },
-  { path: 'business-list', canActivate: [AuthGuard], component: BusinessListComponent },
-  { path: 'business-list/:id', canActivate: [AuthGuard], component: ReportFormComponent },
-  { path: 'aggregation-detail', canActivate: [AuthGuard], component: AggregationDetailComponent },
+  {
+    path: '',
+    canActivateChild: [AuthGuard],
+    children: [
+      { path: '', component: MainComponent },
+      { path: 'business-list', component: BusinessListComponent },
+      { path: 'business-list/:id', component: ReportFormComponent },
+      { path: 'aggregation-detail', component: AggregationDetailComponent },
+    ],
+  },
 ];
 
 @NgModule({
   imports: [RouterModule.forChild(routes)],
-  exports: [RouterModule]
+  exports: [RouterModule],
 })
-export class AggregationRoutingModule { }
+export class AggregationRoutingModule {}

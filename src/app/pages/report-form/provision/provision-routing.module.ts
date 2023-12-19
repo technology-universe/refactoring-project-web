@@ -1,16 +1,22 @@
 import { NgModule } from '@angular/core';
 import { RouterModule, Routes } from '@angular/router';
 import { ProvisionComponent } from './provision.component';
-import { EntGuard } from '@app/core/guard/enterprise.guard';
 import { ProvideReportComponent } from './provide-report/provide-report.component';
+import { AuthGuard } from '@app/core/guard/auth.guard';
 
 const routes: Routes = [
-  { path: '', canActivate: [EntGuard], component: ProvisionComponent },
-  { path: 'provide/:id', canActivate: [EntGuard], component: ProvideReportComponent },
+  {
+    path: '',
+    canActivateChild: [AuthGuard],
+    children: [
+      { path: '', component: ProvisionComponent },
+      { path: 'provide/:id', component: ProvideReportComponent },
+    ],
+  },
 ];
 
 @NgModule({
   imports: [RouterModule.forChild(routes)],
-  exports: [RouterModule]
+  exports: [RouterModule],
 })
-export class ProvisionRoutingModule { }
+export class ProvisionRoutingModule {}

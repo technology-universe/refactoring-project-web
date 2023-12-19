@@ -5,11 +5,17 @@ import { ObjClassExtendManagementComponent } from './obj-class-extend-management
 import { ObjFieldConfigComponent } from './obj-field-config/obj-field-config.component';
 
 const routes: Routes = [
-  { path: '', canActivate: [AuthGuard], component: ObjClassExtendManagementComponent },
-  { path: 'detail/:id', component: ObjFieldConfigComponent}
+  {
+    path: '',
+    canActivateChild: [AuthGuard],
+    children: [
+      { path: '', component: ObjClassExtendManagementComponent },
+      { path: 'detail/:id', component: ObjFieldConfigComponent },
+    ],
+  },
 ];
 @NgModule({
   imports: [RouterModule.forChild(routes)],
-  exports: [RouterModule]
+  exports: [RouterModule],
 })
-export class ObjClassExtendManagementRoutingModule { }
+export class ObjClassExtendManagementRoutingModule {}

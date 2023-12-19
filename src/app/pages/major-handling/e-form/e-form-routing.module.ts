@@ -7,15 +7,21 @@ import { DesignComponent } from './design/design.component';
 import { ViewComponent } from './design/view/view.component';
 
 const routes: Routes = [
-  { path: '', canActivate: [AuthGuard], component: EFormComponent },
-  { path: 'create', canActivate:[AuthGuard], component: CreateComponent },
-  { path: 'update/:id', canActivate:[AuthGuard], component: CreateComponent },
-  { path: 'design/:id', canActivate:[AuthGuard], component: DesignComponent },
-  { path: 'design/view/:id', canActivate:[AuthGuard], component: ViewComponent },
+  {
+    path: '',
+    canActivateChild: [AuthGuard],
+    children: [
+      { path: '', component: EFormComponent },
+      { path: 'create', component: CreateComponent },
+      { path: 'update/:id', component: CreateComponent },
+      { path: 'design/:id', component: DesignComponent },
+      { path: 'design/view/:id', component: ViewComponent },
+    ],
+  },
 ];
 
 @NgModule({
   imports: [RouterModule.forChild(routes)],
-  exports: [RouterModule]
+  exports: [RouterModule],
 })
-export class EFormRoutingModule { }
+export class EFormRoutingModule {}

@@ -9,10 +9,9 @@ import { Error401Component } from './error401/error401.component';
 import { AuthGuard } from '@app/core/guard/auth.guard';
 
 const routes: Routes = [
-  { path: '', component: Error404Component },
+  { path: '', redirectTo: '404', pathMatch: 'full' },
   {
     path: '401',
-    canLoad: [AuthGuard],
     canActivate: [AuthGuard],
     component: Error401Component,
   },

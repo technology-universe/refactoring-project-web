@@ -6,10 +6,16 @@ import { DetailComponent } from './detail/detail.component';
 import { AuthGuard } from '@core/guard/auth.guard';
 
 const routes: Routes = [
-  { path: '', canActivate: [AuthGuard], component: MainComponent },
-  { path: 'create', canActivate: [AuthGuard], component: CreateComponent },
-  { path: 'detail/:id', canActivate: [AuthGuard], component: DetailComponent },
-  { path: 'update/:id', canActivate: [AuthGuard], component: CreateComponent },
+  {
+    path: '',
+    canActivateChild: [AuthGuard],
+    children: [
+      { path: '', component: MainComponent },
+      { path: 'create', component: CreateComponent },
+      { path: 'detail/:id', component: DetailComponent },
+      { path: 'update/:id', component: CreateComponent },
+    ],
+  },
 ];
 
 @NgModule({

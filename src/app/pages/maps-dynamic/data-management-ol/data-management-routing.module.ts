@@ -4,11 +4,20 @@ import { MainComponent } from './main/main.component';
 import { AuthGuard } from '@core/guard/auth.guard';
 
 const routes: Routes = [
-  { path: '', canActivate:[AuthGuard], component: MainComponent },
+  {
+    path: '',
+    redirectTo: 'maps',
+    pathMatch: 'full',
+  },
+  {
+    path: 'maps',
+    canActivate: [AuthGuard],
+    component: MainComponent,
+  },
 ];
 
 @NgModule({
   imports: [RouterModule.forChild(routes)],
-  exports: [RouterModule]
+  exports: [RouterModule],
 })
-export class DataManagementRoutingModule { }
+export class DataManagementRoutingModule {}

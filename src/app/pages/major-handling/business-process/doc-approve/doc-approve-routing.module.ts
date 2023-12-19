@@ -5,13 +5,18 @@ import { DetailDocumentComponent } from '../../document-management/detail-docume
 import { DocApproveComponent } from './doc-approve.component';
 
 const routes: Routes = [
-  { path: '', canActivate: [AuthGuard], component: DocApproveComponent },
-  { path: ':id/:id2', canActivate: [AuthGuard], component: DetailDocumentComponent},
-
+  {
+    path: '',
+    canActivateChild: [AuthGuard],
+    children: [
+      { path: '', component: DocApproveComponent },
+      { path: ':id/:id2', component: DetailDocumentComponent },
+    ],
+  },
 ];
 
 @NgModule({
   imports: [RouterModule.forChild(routes)],
-  exports: [RouterModule]
+  exports: [RouterModule],
 })
-export class DocApproveRoutingModule { }
+export class DocApproveRoutingModule {}

@@ -5,17 +5,18 @@ import { DetailDocumentComponent } from './detail-document/detail-document.compo
 import { DocumentManagementComponent } from './document-management.component';
 
 const routes: Routes = [
-
-  { path: '', canActivate: [AuthGuard], component: DocumentManagementComponent },
-  { path: ':id/:id2', canActivate: [AuthGuard], component: DetailDocumentComponent},
-
-
-  
-
+  {
+    path: '',
+    canActivateChild: [AuthGuard],
+    children: [
+      { path: '', component: DocumentManagementComponent },
+      { path: ':id/:id2', component: DetailDocumentComponent },
+    ],
+  },
 ];
 
 @NgModule({
   imports: [RouterModule.forChild(routes)],
-  exports: [RouterModule]
+  exports: [RouterModule],
 })
-export class DocumentManagementRoutingModule { }
+export class DocumentManagementRoutingModule {}

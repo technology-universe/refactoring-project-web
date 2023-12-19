@@ -5,13 +5,19 @@ import { AuthGuard } from '@core/guard/auth.guard';
 import { StageComponent } from './stage.component';
 
 const routes: Routes = [
-  { path: '', canActivate: [AuthGuard], component: StageComponent },
-  { path: 'create', canActivate: [AuthGuard], component: CreateComponent },
-  { path: 'update/:id', canActivate: [AuthGuard], component: CreateComponent }
+  {
+    path: '',
+    canActivateChild: [AuthGuard],
+    children: [
+      { path: '', component: StageComponent },
+      { path: 'create', component: CreateComponent },
+      { path: 'update/:id', component: CreateComponent },
+    ],
+  },
 ];
 
 @NgModule({
   imports: [RouterModule.forChild(routes)],
-  exports: [RouterModule]
+  exports: [RouterModule],
 })
-export class StageRoutingModule { }
+export class StageRoutingModule {}

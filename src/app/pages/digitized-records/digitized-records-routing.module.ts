@@ -9,23 +9,25 @@ import { EditDigitizedRecordsComponent } from './edit-digitized-records/edit-dig
 const routes: Routes = [
   {
     path: '',
-    canActivate: [AuthGuard],
-    component: DigitizedRecordsComponent,
-  },
-  {
-    path: 'create',
-    canActivate: [AuthGuard],
-    component: CreateDigitizedRecordComponent,
-  },
-  {
-    path: 'edit/:id',
-    canActivate: [AuthGuard],
-    component: EditDigitizedRecordsComponent,
-  },
-  {
-    path: 'detail/:id',
-    canActivate: [AuthGuard],
-    component: DetailRecordsComponent,
+    canActivateChild: [AuthGuard],
+    children: [
+      {
+        path: '',
+        component: DigitizedRecordsComponent,
+      },
+      {
+        path: 'create',
+        component: CreateDigitizedRecordComponent,
+      },
+      {
+        path: 'edit/:id',
+        component: EditDigitizedRecordsComponent,
+      },
+      {
+        path: 'detail/:id',
+        component: DetailRecordsComponent,
+      },
+    ],
   },
 ];
 

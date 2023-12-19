@@ -9,19 +9,24 @@ import { PromotionReportComponent } from './promotion-report/promotion-report.co
 const routes: Routes = [
   {
     path: '',
-    canActivate: [AuthGuard],
-    component: PromotionNotificationComponent,
-  },
-  { path: 'create', canActivate: [AuthGuard], component: CreateComponent },
-  { path: 'update/:id', canActivate: [AuthGuard], component: CreateComponent },
-  { path: 'detail/:id', canActivate: [AuthGuard], component: DetailComponent },
-  {
-    path: ':code/PromotionReport',
-    canActivate: [AuthGuard],
-    loadChildren: () =>
-      import('./promotion-report/promotion-report.module').then(
-        (m) => m.PromotionReportModule
-      ),
+    canActivateChild: [AuthGuard],
+    children: [
+      {
+        path: '',
+        component: PromotionNotificationComponent,
+      },
+      { path: 'create', component: CreateComponent },
+      { path: 'update/:id', component: CreateComponent },
+      { path: 'detail/:id', component: DetailComponent },
+      {
+        path: ':code/PromotionReport',
+        canLoad: [AuthGuard],
+        loadChildren: () =>
+          import('./promotion-report/promotion-report.module').then(
+            (m) => m.PromotionReportModule
+          ),
+      },
+    ],
   },
 ];
 
