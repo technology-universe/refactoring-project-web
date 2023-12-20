@@ -34,10 +34,6 @@ export class VerifyAccountComponent implements OnInit {
     
     if (this.authService.loginData) this.loginData = this.authService.loginData;
     else this.routerService.navigate([SystemRoutingEnum.AUTH]);
-
-    this.activatedRoute.queryParams.subscribe(params => {
-      this.redirectUrl = params.redirectUrl;
-    });
   }
 
   ngOnInit(): void {

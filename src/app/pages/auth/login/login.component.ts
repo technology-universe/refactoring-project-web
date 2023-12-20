@@ -46,11 +46,7 @@ export class LoginComponent implements OnInit {
     private _modalService: NgbModal,
     private _termsUserLog: TermsUserLogsService,
     private _basicService: BasicService
-  ) {
-    this._activatedRoute.queryParams.subscribe((params) => {
-      this.redirectUrl = params.redirectUrl;
-    });
-  }
+  ) {}
 
   ngOnInit() {
     this.loginForm = new LoginModel();
@@ -168,9 +164,7 @@ export class LoginComponent implements OnInit {
         }
         // redirect to OTP if !deviceid
         else if (result.code === 0 && !result.data) {
-          this._routerService.navigate(['auth/verify-account'], {
-            queryParams: { redirectUrl: this.redirectUrl },
-          });
+          this._routerService.navigate(['auth/verify-account'], {});
         } else if (!result.data) {
           this._toastrService.error(result.message);
         } else {

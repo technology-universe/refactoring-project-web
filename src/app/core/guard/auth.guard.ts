@@ -64,9 +64,7 @@ export class AuthGuard
         this._toastrService.warning('Vui lòng đăng nhập để sử dụng phần mềm!');
       }
       const currentUrl = this.routerService.url;
-      this.routerService.navigate([SystemRoutingEnum.AUTH], {
-        queryParams: { redirectUrl: currentUrl },
-      });
+      this.routerService.navigate([SystemRoutingEnum.AUTH], {});
     }
     return this._IS_LOGIN;
   }
