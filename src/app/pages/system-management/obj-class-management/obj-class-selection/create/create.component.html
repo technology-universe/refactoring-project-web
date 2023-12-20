@@ -117,6 +117,7 @@
             formControlName="funcModuleCode"
             class="form-control custom-select edit-form"
             name="funcModuleCode"
+            (change)="handleFuncModuleComboboxChange($event)"
           >
             <option
               *ngFor="let funcModule of listFuncModule"

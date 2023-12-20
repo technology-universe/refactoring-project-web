@@ -242,14 +242,22 @@ export class CreateObjClassComponent implements OnInit {
     }
   }
 
+  handleFuncModuleComboboxChange($event) {
+    const funcModuleCode = this.funcModuleCode.value;
+    this.hasShape.enable();
+    if (funcModuleCode === 'FMITCA' || funcModuleCode === 'FMCCA') {
+      this.hasShape.setValue('0');
+      this.hasShape.disable();
+      return;
+    }
+  }
+
   handleHasShapeComboboxChange($event) {
     const combobox = $event as HTMLSelectElement;
     if (!combobox) return;
 
     if (combobox.value === '0') this.shapeType.disable();
-
     if (combobox.value === '1') this.shapeType.enable();
-
     return combobox.value === '1';
   }
 

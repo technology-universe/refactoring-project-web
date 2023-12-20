@@ -537,7 +537,7 @@ export class ObjClassManagementComponent implements OnInit {
         if (result.code == 0) {
           this.listFuncModule = result.data;
           this.listFuncModule = this.listFuncModule?.filter((funcModule) =>
-            ['FMITDA', 'FMITCA', 'FMITDL', 'FMCCA'].includes(funcModule?.code)
+            ['FMITDA', 'FMITCA', 'FMITDE', 'FMCCA'].includes(funcModule?.code)
           );
         } else {
           if (!this._authService.checkInvalidResponse(result))
