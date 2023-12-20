@@ -381,6 +381,16 @@ export class MainService {
     return this.http.get(url);
   }
 
+  public getListObjClassV2ByFuncModuleCodes(parentObjClassCode = '',sortBy = 'name', sortOrder = 'asc', searchKey='', funcModuleCodes = '') {
+    const url = this.dynamicApiUrl.concat(LayerConstant.OBJ_CLASS_V2_GET_LIST_BY_FUNC_MODULE_CODE)
+    .replace('{sortBy}', sortBy)
+    .replace('{sortOrder}', sortOrder)
+    .replace('{parentObjClassCode}', parentObjClassCode)
+    .replace('{searchKey}', searchKey)
+    .replace('{funcModuleCodes}', funcModuleCodes);
+    return this.http.get(url);
+  }
+
   public getListObjClassV2(objClassGroupId = '', funcModuleCodes = '', sortBy = 'name', sortOrder = 'asc', searchKey = '', tableStatus = '') {
     const url = this.dynamicApiUrl.concat(LayerConstant.OBJ_CLASS_V2_GET_LIST)
     .replace('{sortBy}', sortBy)

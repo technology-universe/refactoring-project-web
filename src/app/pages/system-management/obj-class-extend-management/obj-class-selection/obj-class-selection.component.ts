@@ -84,7 +84,7 @@ export class ObjClassSelectionComponent implements OnInit {
   }
 
   loadData(searchKey){
-    this._mainService.getListObjClassV2ByParentCode(null, 'name', 'asc', searchKey).subscribe(rs => {
+    this._mainService.getListObjClassV2ByFuncModuleCodes(null, 'name', 'asc', searchKey, 'FMITDA,FMITDE').subscribe(rs => {
       let result = rs as ApiReturnModel;
       if (result.code == 0) {
         this.listLayers = result.data as LayerListModel[];

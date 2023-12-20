@@ -112,6 +112,7 @@ export const LayerConstant = {
     OBJ_CLASS_V2_GET_LIST_PAGING_BY_PARENT_CODE: "DynObjClass/listpaging?parentObjClassCode={parentObjClassCode}&sortBy={sortBy}&sortOrder={sortOrder}&pageIndex={pageIndex}&pageSize={pageSize}&searchKey={searchKey}",
     OBJ_CLASS_V2_GET_LIST_OTHER_PAGING: "DynObjClass/listPaging?other=true&sortBy={sortBy}&sortOrder={sortOrder}&pageIndex={pageIndex}&pageSize={pageSize}&searchKey={searchKey}",
     OBJ_CLASS_V2_GET_LIST_BY_PARENT_CODE: "DynObjClass?sortBy={sortBy}&sortOrder={sortOrder}&parentObjClassCode={parentObjClassCode}&searchKey={searchKey}",
+    OBJ_CLASS_V2_GET_LIST_BY_FUNC_MODULE_CODE: "DynObjClass?sortBy={sortBy}&sortOrder={sortOrder}&parentObjClassCode={parentObjClassCode}&searchKey={searchKey}&funcModuleCodes={funcModuleCodes}",
     OBJ_CLASS_V2_GET_LIST: "DynObjClass?sortBy={sortBy}&sortOrder={sortOrder}&objClassGroupId={objClassGroupId}&funcModuleCodes={funcModuleCodes}&searchKey={searchKey}&tableStatus={tableStatus}",
     OBJ_CLASS_V2_GET_LIST_BY_OTHER_GROUP: "DynObjClass?sortBy={sortBy}&sortOrder={sortOrder}&other=true&funcModuleCodes={funcModuleCodes}&searchKey={searchKey}&tableStatus={tableStatus}",
     OBJ_CLASS_V2_CRUD: "DynObjClass",
