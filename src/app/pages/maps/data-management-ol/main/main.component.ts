@@ -1331,7 +1331,7 @@ export class MainComponent implements AfterViewInit {
       const screenshot = self._mapElementRef.nativeElement;
       self.isCapturing = true;
       setTimeout(() => {
-        html2canvas(screenshot, { scale: 1.2, useCORS: true, allowTaint: true, }).then(function(canvas) {
+        html2canvas(screenshot, { scale: 1.2, useCORS: true }).then(function(canvas) {
           canvas.toBlob(function(blob) {
             const link = document.createElement("a");
             link.download = "screenshot.png";
@@ -1398,7 +1398,6 @@ export class MainComponent implements AfterViewInit {
       html2canvas(screenshot, { 
         scale: 1.2,
         useCORS: true,
-        allowTaint: true,
         height: endPositionY - startPositionY,
         width: endPositionX - startPositionX,
         x: startPositionX - sidebarWidth,
