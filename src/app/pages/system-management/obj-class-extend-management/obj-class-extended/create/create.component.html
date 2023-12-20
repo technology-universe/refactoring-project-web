@@ -67,28 +67,6 @@
         </div>
       </div>
       <div class="row mb-1 pt-0 pb-0">
-        <label
-          for="funcModuleCode"
-          class="col-form-p col-lg-4 col-md-5 mt-2 pt-2"
-          >{{ 'obj-class-management-field_func_module_code' | translate
-          }}<required-notify></required-notify>:</label
-        >
-        <div class="col-lg-8 col-md-7">
-          <select
-            formControlName="funcModuleCode"
-            class="form-control custom-select edit-form"
-            name="funcModuleCode"
-          >
-            <option
-              *ngFor="let funcModule of listFuncModule"
-              [ngValue]="funcModule.code"
-            >
-              {{ funcModule.name | translate }}
-            </option>
-          </select>
-        </div>
-      </div>
-      <div class="row mb-1 pt-0 pb-0">
         <label for="hasPerm" class="col-form-p col-lg-4 col-md-5 mt-2 pt-2"
           >{{ 'obj-class-management-field_has_perm' | translate
           }}<required-notify></required-notify>:</label

@@ -11,8 +11,8 @@ import { CreateObjClassComponent } from './create/create.component';
 import { ObjClassV2Model } from '@app/shared/models/main.model';
 import { ListPagingModel } from '@app/shared/models/global.model';
 import { FuncModuleModel } from '../../shared/models/permission.model';
-import { ActivatedRoute, Router } from '@angular/router';
-import { LayerListModel, LayerFieldsModel } from '@shared/models/layerlist.model';
+import { Router } from '@angular/router';
+import { LayerListModel } from '@shared/models/layerlist.model';
 
 @Component({
   selector: 'obj-class-extended',
@@ -56,8 +56,6 @@ export class ObjClassExtendedComponent implements OnInit {
 
   //#region Variable
 
-  private _selectedObjClass: ObjClassV2Model;
-
   // scrollbar
   scrollbarConfig: PerfectScrollbarConfigInterface = { suppressScrollX: false };
 
@@ -84,14 +82,6 @@ export class ObjClassExtendedComponent implements OnInit {
   //#endregion
 
   //#region Event
-
-  // handleSelect($event) {
-  //   const selectedGroupObjClass = $event as ObjClassV2Model;
-  //   if (!selectedGroupObjClass) return;
-
-  //   this._selectedObjClass = selectedGroupObjClass;
-  //   this.onSelected.emit(selectedGroupObjClass);
-  // }
 
   handleChangePage($event) {
     this.pageIndex = $event as number;
@@ -131,13 +121,6 @@ export class ObjClassExtendedComponent implements OnInit {
   //#endregion
 
   //#region Method
-
-  // activeObjClass($event): boolean {
-  //   const data = $event as ObjClassV2Model;
-  //   if (!data || !this._selectedObjClass) return false;
-
-  //   return data.id === this._selectedObjClass.id;
-  // }
 
   getFuncModuleNameByCode($event): string {
     

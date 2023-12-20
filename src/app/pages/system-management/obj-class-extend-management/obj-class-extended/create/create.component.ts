@@ -18,7 +18,6 @@ import {
   GroupObjClassModel,
   ObjClassV2Model,
 } from '@app/shared/models/main.model';
-import { FuncModuleModel } from '@app/pages/system-management/shared/models/permission.model';
 import { DrawType } from '@app/core/map-ol/enums/drawType';
 
 @Component({
@@ -51,13 +50,6 @@ export class CreateObjClassComponent implements OnInit {
   get listGroupObjClass() {
     return this._listGroupObjClass ?? [];
   }
-  @Input()
-  set listFuncModule(value: FuncModuleModel[]) {
-    this._listFuncModule = value;
-  }
-  get listFuncModule() {
-    return this._listFuncModule ?? [];
-  }
 
   @Output() onSubmit = new EventEmitter<ObjClassV2Model>();
 
@@ -76,7 +68,6 @@ export class CreateObjClassComponent implements OnInit {
   private _objClass: ObjClassV2Model;
   private _parentObjClass: ObjClassV2Model;
   private _listGroupObjClass: GroupObjClassModel[];
-  private _listFuncModule: FuncModuleModel[];
 
   closeResult: string;
   modalReference: NgbModalRef;
@@ -97,9 +88,6 @@ export class CreateObjClassComponent implements OnInit {
   }
   get parentObjClassCode() {
     return this.actionFormGroup.get('parentObjClassCode');
-  }
-  get funcModuleCode() {
-    return this.actionFormGroup.get('funcModuleCode');
   }
   get hasPerm() {
     return this.actionFormGroup.get('hasPerm');
@@ -122,7 +110,6 @@ export class CreateObjClassComponent implements OnInit {
   //#region Constructor
 
   constructor(private modalService: NgbModal) {
-    
     if (!this.size) this.size = 'md'; //size: sm, md, lg
     if (!this.actionType) this.actionType = 'update';
     this.actionFormGroup = new FormGroup({
@@ -133,7 +120,6 @@ export class CreateObjClassComponent implements OnInit {
       ]),
       name: new FormControl('', [Validators.required, Validator.TextValidator]),
       parentObjClassCode: new FormControl(this.parentObjClass?.code),
-      funcModuleCode: new FormControl('', [Validators.required]),
       hasPerm: new FormControl('1', [Validators.required]),
       hasShape: new FormControl(null, [Validators.required]),
       shapeType: new FormControl(DrawType.Point, [Validators.required]),
@@ -159,8 +145,10 @@ export class CreateObjClassComponent implements OnInit {
       id: this.id?.value,
       code: this.code?.value,
       name: Basic.trimAndRemoveDoubleSpace(this.name?.value),
-      parentObjClassCode: this.parentObjClassCode?.value ? this.parentObjClass?.code : form.parentObjClassCode,
-      funcModuleCode: this.funcModuleCode?.value,
+      parentObjClassCode: this.parentObjClassCode?.value
+        ? this.parentObjClass?.code
+        : form.parentObjClassCode,
+      funcModuleCode: 'FMITDL',
       hasPerm: this.hasPerm?.value,
       hasShape: this.hasShape?.value,
       allowShare: this.allowShare?.value,
@@ -189,7 +177,7 @@ export class CreateObjClassComponent implements OnInit {
         this.closeResult = `Dismissed ${this._getDismissReason(reason)}`;
       }
     );
-    
+
     this._setFormData(data);
     this.title =
       this.actionType === 'create'
@@ -218,8 +206,9 @@ export class CreateObjClassComponent implements OnInit {
       code: data.code ? data.code : '',
       name: data.name ? data.name : '',
       //objClassGroupId: data.objClassGroupId ? data.objClassGroupId : this.groupObjClass?.id,
-      parentObjClassCode: data.parentObjClassCode ? data.parentObjClassCode : this.parentObjClass?.code,
-      funcModuleCode: data.funcModuleCode ? data.funcModuleCode : '',
+      parentObjClassCode: data.parentObjClassCode
+        ? data.parentObjClassCode
+        : this.parentObjClass?.code,
       hasPerm: data.hasPerm,
       hasShape: data.hasShape,
       shapeType: data.shapeType ?? DrawType.Point,
