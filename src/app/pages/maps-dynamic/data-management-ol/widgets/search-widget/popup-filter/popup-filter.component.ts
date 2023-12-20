@@ -154,8 +154,7 @@ export class PopupFilterComponent implements OnInit {
       .filter((criterion) => criterion.value)
       .map((criterion) => {
         const fieldName = criterion.code;
-        const suffixFieldName =
-          fieldName?.toLowerCase() === 'status' ? 'Codes' : 'Code';
+        const suffixFieldName = 'Code';
         return {
           [fieldName + suffixFieldName]: criterion.value,
         };
