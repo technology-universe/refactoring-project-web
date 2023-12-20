@@ -174,7 +174,7 @@ export class PopupSummaryComponent implements OnInit {
               },
               {
                 title: 'Tỷ lệ lấp đầy (07 CCN có DN hoạt động)',
-                value: '51.52%',
+                value: '55.98%',
               },
             ],
           },
@@ -191,7 +191,7 @@ export class PopupSummaryComponent implements OnInit {
               },
               {
                 title: 'Diện tích đất đã cho thuê, đăng ký (ha)',
-                value: '87.49',
+                value: '95.06',
               },
             ],
           },
@@ -206,17 +206,17 @@ export class PopupSummaryComponent implements OnInit {
                 title: 'Thu hút các dự án thứ cấp hoạt động trong CCN',
                 value: '37',
               },
-              {
-                title: 'Số DN, đơn vị đăng ký hoạt động',
-                value: '37',
-              },
+              // {
+              //   title: 'Số DN, đơn vị đăng ký hoạt động',
+              //   value: '37',
+              // },
               {
                 title: 'Trong đó: DN (FDI)',
                 value: '9',
               },
               {
                 title: 'Số DN, đơn vị đang hoạt động',
-                value: '29',
+                value: '31',
               },
               {
                 title: 'Trong đó: DN (FDI)',
