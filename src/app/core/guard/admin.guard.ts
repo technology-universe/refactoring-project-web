@@ -8,14 +8,10 @@ import { SystemRoutingEnum } from '@shared/enums/routing.enum';
   providedIn: 'root',
 })
 export class AdminGuard implements CanActivate, CanLoad, CanActivateChild {
-  private readonly _IS_ADMIN: boolean = false;
-
   constructor(
     private _authService: AuthService,
     private _routerService: Router
-  ) {
-    this._IS_ADMIN = _authService.isAdmin();
-  }
+  ) {}
 
   canLoad(): boolean {
     return this.isAdmin();
@@ -30,8 +26,9 @@ export class AdminGuard implements CanActivate, CanLoad, CanActivateChild {
   }
 
   isAdmin() {
-    if (!this._IS_ADMIN)
+    const isAdmin = this._authService.isAdmin();
+    if (!isAdmin)
       this._routerService.navigate([`${SystemRoutingEnum.ERROR}/401`]);
-    return this._IS_ADMIN;
+    return isAdmin;
   }
 }

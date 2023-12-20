@@ -22,8 +22,6 @@ export class AuthGuard
   extends MenuPermissionGuard
   implements CanActivate, CanLoad, CanActivateChild
 {
-  private readonly _IS_LOGIN: boolean = false;
-
   constructor(
     private _toastrService: ToastrService,
     public authService: AuthService,
@@ -31,29 +29,32 @@ export class AuthGuard
     public mainService: MainService
   ) {
     super(authService, mainService, routerService);
-    this._IS_LOGIN = authService.isLoginUser();
   }
 
   async canActivate(
     route: ActivatedRouteSnapshot,
     state: RouterStateSnapshot
   ): Promise<boolean> {
-    if (!this._IS_LOGIN) return this.isAuth();
+    const isLogin = this.authService.isLoginUser();
+    if (!isLogin) return this.isAuth();
     return await super.canActivate(route, state);
   }
 
   async canLoad(): Promise<boolean> {
-    if (!this._IS_LOGIN) return this.isAuth();
+    const isLogin = this.authService.isLoginUser();
+    if (!isLogin) return this.isAuth();
     return await super.canLoad();
   }
 
   async canActivateChild(): Promise<boolean> {
-    if (!this._IS_LOGIN) return this.isAuth();
+    const isLogin = this.authService.isLoginUser();
+    if (!isLogin) return this.isAuth();
     return await super.canActivateChild();
   }
 
   isAuth() {
-    if (!this._IS_LOGIN) {
+    const isLogin = this.authService.isLoginUser();
+    if (!isLogin) {
       const userSession = CacheAll.getCookie(CacheConst.USER_SESSION);
       if (userSession) {
         CacheAll.deleteCookie(CacheConst.USER_SESSION);
@@ -63,9 +64,8 @@ export class AuthGuard
       } else {
         this._toastrService.warning('Vui lòng đăng nhập để sử dụng phần mềm!');
       }
-      const currentUrl = this.routerService.url;
       this.routerService.navigate([SystemRoutingEnum.AUTH], {});
     }
-    return this._IS_LOGIN;
+    return isLogin;
   }
 }
