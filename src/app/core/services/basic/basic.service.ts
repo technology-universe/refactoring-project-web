@@ -241,11 +241,11 @@ export class BasicService {
         return data;
 
       default:
-        if (lowerCaseDataType.startsWith('list<')) {
+        if (lowerCaseDataType?.startsWith('list<')) {
           return '...';
         }
 
-        if (lowerCaseDataType.startsWith('array(')) {
+        if (lowerCaseDataType?.startsWith('array(')) {
           if (!data?.length) return '';
           const limitItem = 3;
           const listItem = data.slice(0, limitItem).join('; ');
