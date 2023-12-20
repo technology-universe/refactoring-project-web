@@ -1529,7 +1529,8 @@ export class MainComponent implements AfterViewInit {
       const screenshot = self._mapElementRef.nativeElement;
       self.isCapturing = true;
       setTimeout(() => {
-        html2canvas(screenshot, { scale: 1.2, useCORS: true }).then(function (canvas) {
+        const config = { scale: 1.2, useCORS: true, allowTaint: true };
+        html2canvas(screenshot, config).then(function (canvas) {
           canvas.toBlob(function (blob) {
             const link = document.createElement('a');
             link.download = 'screenshot.png';
@@ -1612,9 +1613,10 @@ export class MainComponent implements AfterViewInit {
 
     var i = new Image();
     i.onload = function () {
-      html2canvas(screenshot, {
+      const config = {
         scale: 1.2,
         useCORS: true,
+        allowTaint: true,
         height: endPositionY - startPositionY,
         width: endPositionX - startPositionX,
         x: startPositionX - sidebarWidth,
@@ -1623,7 +1625,8 @@ export class MainComponent implements AfterViewInit {
         // width: i.width,
         // x: mouseStart.x - sidebarWidth,
         // y: mouseStart.y,
-      }).then(function (canvas) {
+      };
+      html2canvas(screenshot, config).then(function (canvas) {
         canvas.toBlob(function (blob) {
           const link = document.createElement('a');
           link.download = 'screenshot.png';
