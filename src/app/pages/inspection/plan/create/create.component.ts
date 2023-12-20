@@ -22,7 +22,7 @@ import {
 } from '@app/reused/shared/models/reused.model';
 import { BusinessModalComponent } from '../business-modal/business-modal.component';
 import * as XLSX from 'xlsx';
-import { ExportResultModalComponent } from '@app/reused/export-result-modal/export-result-modal.component';
+import { ImportResultModalComponent } from '@app/reused/import-result-modal/import-result-modal.component';
 type AOA = any[][];
 @Component({
   selector: 'app-create',
@@ -34,8 +34,8 @@ export class CreateComponent implements OnInit {
   @ViewChild('selectboxMultiTargetId')
   _selectboxTarget: SelectboxMultiChoiceTableComponent;
   @ViewChild(BusinessModalComponent) modal;
-  @ViewChild(ExportResultModalComponent)
-  private _exportResultModalComponent: ExportResultModalComponent;
+  @ViewChild(ImportResultModalComponent)
+  private _exportResultModalComponent: ImportResultModalComponent;
 
   inspectionFileType: string = 'InspectionDoc';
   code: string = 'InspectionPlan';

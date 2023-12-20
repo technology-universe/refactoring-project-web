@@ -1,20 +1,20 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 
-import { ExportResultModalComponent } from './export-result-modal.component';
+import { ImportResultModalComponent } from './import-result-modal.component';
 
 describe('ExportResultModalComponent', () => {
-  let component: ExportResultModalComponent;
-  let fixture: ComponentFixture<ExportResultModalComponent>;
+  let component: ImportResultModalComponent;
+  let fixture: ComponentFixture<ImportResultModalComponent>;
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      declarations: [ ExportResultModalComponent ]
+      declarations: [ ImportResultModalComponent ]
     })
     .compileComponents();
   });
 
   beforeEach(() => {
-    fixture = TestBed.createComponent(ExportResultModalComponent);
+    fixture = TestBed.createComponent(ImportResultModalComponent);
     component = fixture.componentInstance;
     fixture.detectChanges();
   });

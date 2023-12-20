@@ -8,11 +8,11 @@ import {
 import { PerfectScrollbarConfigInterface } from 'ngx-perfect-scrollbar';
 
 @Component({
-  selector: 'export-result-modal',
-  templateUrl: './export-result-modal.component.html',
-  styleUrls: ['./export-result-modal.component.scss'],
+  selector: 'import-result-modal',
+  templateUrl: './import-result-modal.component.html',
+  styleUrls: ['./import-result-modal.component.scss'],
 })
-export class ExportResultModalComponent implements OnInit {
+export class ImportResultModalComponent implements OnInit {
   @Input() centerPage: boolean;
   @Input() size: string;
 
