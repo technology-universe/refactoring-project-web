@@ -1,7 +1,9 @@
-<div class="icon-input">
+<div class="icon-input" (click)="handleOpenIconPicker($event, iconPicker)">
   <div>
     <input
+      #iconPicker
       class="form-control"
+      style="padding: 0; border: 0"
       [value]="value"
       [iconPicker]="value"
       [ipPosition]="'top'"
@@ -15,6 +17,6 @@
     />
   </div>
   <span class="input-group-addon"
-    ><em [ngClass]="value ? value : fallbackIcon" class="fa-2x"></em
+    ><em [ngClass]="value ? value : fallbackIcon"></em
   ></span>
 </div>

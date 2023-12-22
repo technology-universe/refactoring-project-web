@@ -15,6 +15,10 @@ export class IconPickerComponent implements OnInit {
 
   ngOnInit(): void {}
 
+  handleOpenIconPicker($event, iconPicker) {
+    iconPicker.click();
+  }
+
   handleIconPickerSelect(newIcon) {
     this.value = newIcon;
     this.onIconPickerSelect.emit(newIcon);

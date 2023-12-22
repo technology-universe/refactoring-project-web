@@ -1,10 +1,17 @@
 .icon-input {
   display: grid;
   width: 100%;
-  grid-template-columns: 80% 20%;
+  grid-template-columns: 0% 100%;
+  cursor: pointer;
 
   span {
     text-align: center;
     margin: auto;
+  }
+
+  .input-group-addon {
+    em {
+      font-size: 2rem;
+    }
   }
 }
