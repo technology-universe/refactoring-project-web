@@ -50,6 +50,8 @@ import { Subscription, fromEvent } from 'rxjs';
 import { delay } from 'rxjs/operators';
 import { PopupSummaryComponent } from '../reused/popup-summary/popup-summary.component';
 import { BasemapId, BasemapType } from '@app/core/map-ol/enums/basemapId';
+import ImageSource from 'ol/source/Image';
+import ImageLayer from 'ol/layer/Image';
 
 @Component({
   selector: 'app-main',
@@ -94,7 +96,7 @@ export class MainComponent implements AfterViewInit {
   private _wardTileLayer: Tile<TileSource>;
   private _districtVectorImageLayer: VectorImage<VectorSource>;
   private _wardVectorImageLayer: VectorImage<VectorSource>;
-  private _dataLayer: Tile<TileSource>;
+  private _dataLayer: Tile<TileSource> | ImageLayer<ImageSource>;
   private _userPosition: Geolocation;
   private _userPositionLayer: VectorLayer<VectorSource>;
   private _singleHighlightLayer: VectorLayer<VectorSource>;
@@ -353,8 +355,13 @@ export class MainComponent implements AfterViewInit {
   private _registryDataLayer() {
     if (!this.sortedListLayers) return;
 
-    const dataSource = this.mapService.initMultipleLayerTileWMSSourceByCode([]);
-    this._dataLayer = this.mapService.initTileLayer(dataSource);
+    if (this.basicService.isActiveForLDG()) {
+      const dataSource = this.mapService.initMultipleLayerImageWMSSourceByCode([]);
+      this._dataLayer = this.mapService.initImageLayer(dataSource);
+    } else {
+      const dataSource = this.mapService.initMultipleLayerTileWMSSourceByCode([]);
+      this._dataLayer = this.mapService.initTileLayer(dataSource);
+    }
 
     for (const item of this.sortedListLayers) {
       const vectorSource = this.mapService.initVectorSourceByCode(item.codeOnDb);

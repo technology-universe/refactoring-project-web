@@ -8,6 +8,7 @@ import GeoJSON from 'ol/format/GeoJSON';
 import { Layer, Image, Tile, Vector, VectorImage } from 'ol/layer';
 import OSM from 'ol/source/OSM';
 import TileWMS from 'ol/source/TileWMS';
+import ImageWMS from 'ol/source/ImageWMS';
 import VectorSource from 'ol/source/Vector';
 import ImageSource from 'ol/source/Image';
 import { ScaleLine } from 'ol/control';
@@ -577,6 +578,22 @@ export class MapOLService {
     return source;
   }
 
+  public initMultipleLayerImageWMSSourceByCode(listCode: string[]): ImageWMS {
+    const validListLayerCode = this.getValidListLayerCode(listCode);
+    const source = new ImageWMS({
+      url: this.GEOSERVER_WMS_API_URL,
+      params: {
+        LAYERS: validListLayerCode.join(','),
+        TILED: true,
+      },
+      serverType: 'geoserver',
+      projection: this.PROJCS_NAME,
+      imageLoadFunction: this.tileLoadFunction.bind(this),
+    });
+
+    return source;
+  }
+
   public initWMTSCapabilities(WMTSCapabilities: any, code: string): TileSource {
     const options = optionsFromCapabilities(WMTSCapabilities, {
       layer: code,
@@ -625,11 +642,15 @@ export class MapOLService {
 
   public reloadTileByExtent(
     view: View,
-    source: TileSource,
+    source: TileSource | ImageSource,
     extent: number[],
     type: DrawType
   ) {
     if (!view || !source || !extent || !type) return;
+    if (source instanceof ImageSource) {
+      source.refresh();
+      return;
+    }
 
     const tileCache = source['tileCache'];
     if (!tileCache) return;
