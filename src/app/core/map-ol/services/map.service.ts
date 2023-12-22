@@ -110,7 +110,9 @@ export class MapOLService {
     proj4.defs(this.PROJCS_NAME, this.WKT);
     register(proj4);
     const wmts = this.getGeoserverWMTSCapabilities();
-    this._validObjectLayers = wmts?.Contents?.Layer?.map((layer) => layer.Identifier);
+    this._validObjectLayers = wmts?.Contents?.Layer?.map(
+      (layer) => layer.Identifier
+    );
   }
 
   //#endregion
@@ -127,6 +129,7 @@ export class MapOLService {
             this.basicService.isActiveForGLI()
               ? new XYZ({
                   url: `https://mts3.google.com/vt/lyrs=${BasemapType.Map}&x={x}&y={y}&z={z}`,
+                  crossOrigin: 'anonymous',
                 })
               : new OSM({
                   cacheSize: 320,
@@ -139,6 +142,7 @@ export class MapOLService {
         layer: new Tile({
           source: new XYZ({
             url: `https://mts3.google.com/vt/lyrs=${BasemapType.Satellite}&x={x}&y={y}&z={z}`,
+            crossOrigin: 'anonymous',
           }),
           visible: false,
         }),
@@ -337,6 +341,7 @@ export class MapOLService {
         // matrixSet: this.CUSTOM_GRID,
       });
       options.cacheSize = 256;
+      options.crossOrigin = 'anonymous';
       // options.urls = options.urls.map(url => {
       //   const newUrl = url.replace(this.HOST_NAME_API, this.MAPPROXY_URL).replace(this.HOST_NAME_ORIGIN + '/wmts', this.MAPPROXY_URL + '/wmts');
       //   return newUrl;
@@ -1556,8 +1561,12 @@ export class MapOLService {
     return this.http.get(url);
   }
 
-  private getValidListLayerCode(listLayerCode) {    
-    const validListLayerCode = listLayerCode?.filter(layerCode => this._validObjectLayers?.find(validObjectLayer => validObjectLayer?.endsWith(':' + layerCode)));
+  private getValidListLayerCode(listLayerCode) {
+    const validListLayerCode = listLayerCode?.filter((layerCode) =>
+      this._validObjectLayers?.find((validObjectLayer) =>
+        validObjectLayer?.endsWith(':' + layerCode)
+      )
+    );
     return validListLayerCode;
   }
 

@@ -1529,7 +1529,7 @@ export class MainComponent implements AfterViewInit {
       const screenshot = self._mapElementRef.nativeElement;
       self.isCapturing = true;
       setTimeout(() => {
-        const config = { scale: 1.2, useCORS: true, allowTaint: true };
+        const config = { scale: 1.2, useCORS: true };
         html2canvas(screenshot, config).then(function (canvas) {
           canvas.toBlob(function (blob) {
             const link = document.createElement('a');
@@ -1616,7 +1616,6 @@ export class MainComponent implements AfterViewInit {
       const config = {
         scale: 1.2,
         useCORS: true,
-        allowTaint: true,
         height: endPositionY - startPositionY,
         width: endPositionX - startPositionX,
         x: startPositionX - sidebarWidth,
@@ -1634,6 +1633,7 @@ export class MainComponent implements AfterViewInit {
           link.click();
         }, 'image/png');
         sidebar.removeAttribute('style');
+      }).catch(console.error).finally(() => {
         self.isCapturing = false;
       });
     };

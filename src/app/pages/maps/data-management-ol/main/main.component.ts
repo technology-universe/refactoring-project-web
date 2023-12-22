@@ -1330,18 +1330,17 @@ export class MainComponent implements AfterViewInit {
     if (captureType === CaptureType.FullScreen) {
       const screenshot = self._mapElementRef.nativeElement;
       self.isCapturing = true;
-      setTimeout(() => {
-        const config = { scale: 1.2, useCORS: true, allowTaint: true };
-        html2canvas(screenshot, config).then(function(canvas) {
-          canvas.toBlob(function(blob) {
-            const link = document.createElement("a");
-            link.download = "screenshot.png";
-            link.href = URL.createObjectURL(blob);
-            link.click();
-          },'image/png');
-          self.isCapturing = false;
-        });
-      }, 100);
+      const config = { scale: 1.2, useCORS: true };
+      html2canvas(screenshot, config).then(function(canvas) {
+        canvas.toBlob(function(blob) {
+          const link = document.createElement("a");
+          link.download = "screenshot.png";
+          link.href = URL.createObjectURL(blob);
+          link.click();
+        },'image/png');
+      }).catch(console.error).finally(() => {
+        self.isCapturing = false;
+      });
     } else {
       self.isCropScreen = true;
       const sidebar = document.getElementById('sidebar');
@@ -1399,7 +1398,6 @@ export class MainComponent implements AfterViewInit {
       const config = { 
         scale: 1.2,
         useCORS: true,
-        allowTaint: true,
         height: endPositionY - startPositionY,
         width: endPositionX - startPositionX,
         x: startPositionX - sidebarWidth,
@@ -1417,6 +1415,7 @@ export class MainComponent implements AfterViewInit {
           link.click();
         },'image/png');
         sidebar.removeAttribute('style');
+      }).catch(console.error).finally(() => {
         self.isCapturing = false;
       });
     };
