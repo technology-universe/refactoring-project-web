@@ -1,0 +1,20 @@
+<div class="icon-input">
+  <div>
+    <input
+      class="form-control"
+      [value]="value"
+      [iconPicker]="value"
+      [ipPosition]="'top'"
+      [ipIconPack]="['fa']"
+      [ipWidth]="'250px'"
+      [ipPlaceHolder]="'Chọn biểu tượng'"
+      [ipIconSize]="'24px'"
+      [ipFallbackIcon]="fallbackIcon"
+      [readOnly]="true"
+      (iconPickerSelect)="handleIconPickerSelect($event)"
+    />
+  </div>
+  <span class="input-group-addon"
+    ><em [ngClass]="value ? value : fallbackIcon" class="fa-2x"></em
+  ></span>
+</div>

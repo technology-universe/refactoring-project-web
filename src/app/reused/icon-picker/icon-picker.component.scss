@@ -1,0 +1,10 @@
+.icon-input {
+  display: grid;
+  width: 100%;
+  grid-template-columns: 80% 20%;
+
+  span {
+    text-align: center;
+    margin: auto;
+  }
+}

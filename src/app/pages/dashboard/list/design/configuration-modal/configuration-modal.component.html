@@ -35,29 +35,10 @@
                     ><span class="text-danger"> *</span>:
                   </div>
                   <div class="col-7 p-1">
-                    <div class="icon-input">
-                      <div>
-                        <input
-                          class="form-control"
-                          [value]="icon"
-                          [iconPicker]="icon"
-                          [ipPosition]="'top'"
-                          [ipIconPack]="['fa']"
-                          [ipWidth]="'250px'"
-                          [ipPlaceHolder]="'Chọn biểu tượng'"
-                          [ipIconSize]="'24px'"
-                          [ipFallbackIcon]="fallbackIcon"
-                          [readOnly]="true"
-                          (iconPickerSelect)="handleIconPickerSelect($event)"
-                        />
-                      </div>
-                      <span class="input-group-addon"
-                        ><em
-                          [ngClass]="icon ? icon : fallbackIcon"
-                          class="fa-2x"
-                        ></em
-                      ></span>
-                    </div>
+                    <app-icon-picker
+                      [value]="icon"
+                      (onIconPickerSelect)="handleIconPickerSelect($event)"
+                    ></app-icon-picker>
                   </div>
                 </div>
               </div>

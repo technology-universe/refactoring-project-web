@@ -37,6 +37,8 @@ import { PrivacyPolicyComponent } from './privacy-policy/privacy-policy.componen
 import { MultiChoiceListModalComponent } from './multi-choice-list-modal/multi-choice-list-modal.component';
 import { ContentViewComponent } from './content-view/content-view.component';
 import { ImportResultModalComponent } from './import-result-modal/import-result-modal.component';
+import { IconPickerComponent } from './icon-picker/icon-picker.component';
+import { IconPickerModule } from 'ngx-icon-picker';
 
 @NgModule({
   declarations: [
@@ -69,6 +71,7 @@ import { ImportResultModalComponent } from './import-result-modal/import-result-
     MultiChoiceListModalComponent,
     ContentViewComponent,
     ImportResultModalComponent,
+    IconPickerComponent,
   ],
   imports: [
     CommonModule,
@@ -77,6 +80,7 @@ import { ImportResultModalComponent } from './import-result-modal/import-result-
     FormsModule,
     TypeaheadModule.forRoot(),
     NgxMaskModule.forChild(),
+    IconPickerModule,
   ],
   exports: [
     ConfirmModalComponent,
@@ -109,6 +113,7 @@ import { ImportResultModalComponent } from './import-result-modal/import-result-
     NgxMaskModule,
     ContentViewComponent,
     ImportResultModalComponent,
+    IconPickerComponent,
   ],
 })
 export class ReusedModule {}

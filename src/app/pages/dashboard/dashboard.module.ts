@@ -55,7 +55,6 @@ defineLocale('vi', viLocale);
     DashboardRoutingModule,
     SharedModule,
     ReusedModule,
-    IconPickerModule,
     AutoFormModule,
     NgbModule,
     ModalModule.forRoot(),
