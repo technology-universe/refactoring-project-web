@@ -6,7 +6,7 @@ import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
   styleUrls: ['./icon-picker.component.scss'],
 })
 export class IconPickerComponent implements OnInit {
-  @Input() value: any;
+  @Input() value: string;
   @Output() onIconPickerSelect = new EventEmitter<any>();
 
   fallbackIcon = 'fa fa-user';
@@ -20,7 +20,6 @@ export class IconPickerComponent implements OnInit {
   }
 
   handleIconPickerSelect(newIcon) {
-    this.value = newIcon;
     this.onIconPickerSelect.emit(newIcon);
   }
 }

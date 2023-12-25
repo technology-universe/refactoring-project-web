@@ -1,4 +1,4 @@
-<div class="icon-input" (click)="handleOpenIconPicker($event, iconPicker)">
+<div class="icon-input">
   <div>
     <input
       #iconPicker
@@ -16,7 +16,10 @@
       (iconPickerSelect)="handleIconPickerSelect($event)"
     />
   </div>
-  <span class="input-group-addon"
-    ><em [ngClass]="value ? value : fallbackIcon"></em
+  <span
+    class="input-group-addon"
+    (click)="handleOpenIconPicker($event, iconPicker)"
+  >
+    <em [ngClass]="value"></em
   ></span>
 </div>

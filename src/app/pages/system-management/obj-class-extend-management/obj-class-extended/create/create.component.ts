@@ -74,6 +74,7 @@ export class CreateObjClassComponent implements OnInit {
 
   title: string;
   actionType: string;
+  icon: string;
 
   // Reactive Form
   actionFormGroup: FormGroup;
@@ -154,6 +155,7 @@ export class CreateObjClassComponent implements OnInit {
       allowShare: this.allowShare?.value,
       allowStatistic: this.allowStatistic?.value,
     } as ObjClassV2Model;
+    if (this.icon) data.icon = this.icon;
     this.onSubmit.emit(data);
     this.modalReference.close();
   }
@@ -215,6 +217,7 @@ export class CreateObjClassComponent implements OnInit {
       allowShare: data.allowShare,
       allowStatistic: data.allowStatistic,
     });
+    this.icon = data.icon;
   }
 
   private _getDismissReason(reason: any): string {
