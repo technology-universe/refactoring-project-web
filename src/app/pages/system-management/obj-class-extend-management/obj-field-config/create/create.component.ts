@@ -351,7 +351,8 @@ export class CreateComponent implements OnInit {
   getApiUrlSubmit() {
     let form = this.actionFormGroup.value;
     if (form.dataSourceType == "3") {
-      return "{CatApiURL}/ObjType/byObjClass/" + form.code;
+      const objFieldCode = this.objClassCode + '_' + form.code;
+      return "{CatApiURL}/ObjType/byObjClass/" + objFieldCode;
     }
     if (form.dataSourceApiL1 && form.dataSourceApiL1 != "") {
       return form.dataSourceApiL1;
