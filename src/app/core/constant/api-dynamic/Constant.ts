@@ -2,14 +2,16 @@ export const DynamicConstant = {
   LIST_OBJECT:
     'DynamicObj?sortBy={sortBy}&sortOrder={sortOrder}&objClassCode={objClassCode}&objClassSubCode={objClassSubCode}&funcModuleCodes={funcModuleCodes}&searchKey={searchKey}',
   LIST_OBJECT_BY_LIST_ID: 'DynamicObj/byIds',
-  LIST_OBJECT_GROUP_BY_PARENT_OBJECT_CLASS_CODE: 'DynamicObj/byCode/{parentObjectClassCode}?sortBy={sortBy}&sortOrder={sortOrder}&objClassCode={objClassCode}&objClassSubCode={objClassSubCode}&funcModuleCodes={funcModuleCodes}&searchKey={searchKey}',
+  LIST_OBJECT_GROUP_BY_PARENT_OBJECT_CLASS_CODE:
+    'DynamicObj/byCode/{parentObjectClassCode}?sortBy={sortBy}&sortOrder={sortOrder}&objClassCode={objClassCode}&objClassSubCode={objClassSubCode}&funcModuleCodes={funcModuleCodes}&searchKey={searchKey}',
   LIST_PAGING_OBJECT:
     'DynamicObj/listPaging?pageIndex={pageIndex}&pageSize={pageSize}&sortBy={sortBy}&sortOrder={sortOrder}&objClassCode={objClassCode}&objClassSubCode={objClassSubCode}&funcModuleCodes={funcModuleCodes}&searchKey={searchKey}',
   CRUD_OBJECT:
     'DynamicObj/{id}?objClassCode={objClassCode}&objClassSubCode={objClassSubCode}&funcModuleCodes={funcModuleCodes}',
   EXPORT_OBJECT: 'DynamicObj/exportExcel?objClassCode={objClassCode}',
   IMPORT_OBJECT: 'DynamicObj/importExcel?objClassCode={objClassCode}',
-  EXPORT_OBJECT_TEMPLATE: 'DynamicObj/exportExcelTemplate?objClassCode={objClassCode}',
+  EXPORT_OBJECT_TEMPLATE:
+    'DynamicObj/exportExcelTemplate?objClassCode={objClassCode}',
 
   LIST_PAGING_OBJECT_FIELD:
     'DynObjField/listpaging?sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}&pageIndex={pageIndex}&pageSize={pageSize}&objClassCode={objClassCode}&objClassSubCode={objClassSubCode}&funcModuleCodes={funcModuleCodes}',
@@ -44,4 +46,7 @@ export const DynamicConstant = {
   LIST_VIEW_OBJECT_CLASS:
     'DynViewObjClass?sortBy={sortBy}&sortOrder={sortOrder}&code={code}&enable={enable}',
   CRUD_VIEW_OBJECT_CLASS: 'DynViewObjClass',
+
+  LIST_OPERATOR:
+    'DynOperator?sortBy={sortBy}&sortOrder={sortOrder}&dataType={dataType}',
 };

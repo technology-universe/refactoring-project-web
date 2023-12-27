@@ -1,9 +1,12 @@
-<div
-  *ngIf="hasValue()"
-  [ngClass]="{ 'content-view': true, 'detail-view-page': isDetailPage }"
-  [title]="renderDisplayValue()"
-  [innerHTML]="renderDisplayValue()"
-></div>
-<div *ngIf="!hasValue()" class="text-truncate text-gray text-small">
-  <em>{{ 'global_no-infor' | translate }}</em>
-</div>
+<ng-container *ngIf="hasValue()">
+  <div
+    [ngClass]="{ 'content-view': true, 'detail-view-page': isDetailPage }"
+    [title]="renderDisplayValue()"
+    [innerHTML]="renderDisplayValue()"
+  ></div>
+</ng-container>
+<ng-container *ngIf="!hasValue()">
+  <div class="text-truncate text-gray text-small">
+    <em>{{ 'global_no-infor' | translate }}</em>
+  </div>
+</ng-container>

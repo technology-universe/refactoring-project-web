@@ -192,6 +192,13 @@ export class AutoFormProcessDynamic {
                 : value,
           };
 
+          if (
+            field.dataType === 'GeoPolygon' &&
+            geoValue?.coordinates?.length > 1
+          ) {
+            geoValue.coordinates = [geoValue.coordinates];
+          }
+
           returnData[fieldCode] = {
             type: field.dataType,
             name: field.name,
@@ -407,12 +414,22 @@ export class AutoFormProcessDynamic {
           obj[key] = null;
           continue;
         }
-        const listFormattedCoordinate = listCoordinate?.[0]?.map((coordinate) =>
-          coordinate?.join(' ')
-        );
-        const listFormattedCoordinateStr = listFormattedCoordinate?.join(', ');
-        const geoPolygonValue = `POLYGON((${listFormattedCoordinateStr}))`;
-        obj[key] = geoPolygonValue;
+
+        if (listCoordinate.length === 1) {
+          const listFormattedCoordinate = listCoordinate?.[0]?.map(
+            (coordinate) => coordinate?.join(' ')
+          );
+          const listFormattedCoordinateStr =
+            listFormattedCoordinate?.join(', ');
+          const geoPolygonValue = `POLYGON((${listFormattedCoordinateStr}))`;
+          obj[key] = geoPolygonValue;
+          continue;
+        } else {
+          const listFormattedCoordinateStr = listCoordinate?.join(' ');
+          const geoPolygonValue = `POLYGON((${listFormattedCoordinateStr}))`;
+          obj[key] = geoPolygonValue;
+          continue;
+        }
       } else {
         // obj[key] = _value.value ? _value.value + "" : "";
         obj[key] = _value.value;

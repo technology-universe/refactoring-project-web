@@ -1,4 +1,4 @@
-import { Component, Input, OnInit } from '@angular/core';
+import { ChangeDetectorRef, Component, Input, OnInit } from '@angular/core';
 import { BasicService } from '@app/core/services/basic/basic.service';
 import { ObjectFieldModel } from '@app/shared/models/main.model';
 import '@app/core/extensions/string-extension';
@@ -28,13 +28,20 @@ export class ContentViewComponent implements OnInit {
 
   //#region Constructor
 
-  constructor(private _basicService: BasicService) {}
+  constructor(
+    private _cdRef: ChangeDetectorRef,
+    private _basicService: BasicService
+  ) {}
 
   //#endregion
 
   //#region Lifecycle Hook
 
   ngOnInit(): void {}
+
+  ngAfterViewInit(): void {
+    this._cdRef.detectChanges();
+  }
 
   //#endregion
 
@@ -53,7 +60,11 @@ export class ContentViewComponent implements OnInit {
     const upperFirstLetterValue = this.data?.[objFieldCode];
     const lowerFirstLetterValue =
       this.data?.[objFieldCode?.toLowerFirstLetter()];
-    return this.value || upperFirstLetterValue || lowerFirstLetterValue;
+    return (
+      this.isValidValue(this.value) ||
+      this.isValidValue(upperFirstLetterValue) ||
+      this.isValidValue(lowerFirstLetterValue)
+    );
   }
 
   renderDisplayValue() {
@@ -73,9 +84,20 @@ export class ContentViewComponent implements OnInit {
     const dataType = this.objField.dataType;
     const displayValue = this._basicService.formatDisplayValue(
       dataType,
-      this.value
+      this.value,
+      this.isDetailPage
     );
     return displayValue;
+  }
+
+  isValidValue(item) {
+    const result =
+      item instanceof Array
+        ? item?.length > 0
+        : item instanceof Object
+        ? Object.keys(item)?.length > 0
+        : item;
+    return result;
   }
 
   //#endregion

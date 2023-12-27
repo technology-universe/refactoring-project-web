@@ -15,6 +15,7 @@ import { FileUploadFullModalComponent } from './reused/file-upload-full-modal/fi
 import { AutoFormModule } from '@app/reused/auto-form/auto-form.module';
 import { CreateLevelCertificationProductModalComponent } from './reused/level-certification-product-modal/create-level-certification-product-modal/create-level-certification-product-modal.component';
 import { LevelCertificationProductModalComponent } from './reused/level-certification-product-modal/level-certification-product-modal.component';
+import { AutoFormDynamicModule } from '@app/reused/auto-form-dynamic/auto-form.module';
 
 @NgModule({
   declarations: [
@@ -35,6 +36,7 @@ import { LevelCertificationProductModalComponent } from './reused/level-certific
     SharedModule,
     ReusedModule,
     AutoFormModule,
+    AutoFormDynamicModule,
   ],
   exports: [
     SelecboxSingleChoiceComponent,

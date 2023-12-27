@@ -129,6 +129,7 @@ export class SelectboxSingleChoiceSearchComponent implements OnInit {
   //#region Data
 
   private _loadData() {
+    if (!this.url) return;
     let url = AutoFormProcess.updateQueryStringParameter(
       this.url,
       'sortBy',

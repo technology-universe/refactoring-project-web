@@ -1,6 +1,6 @@
 import { Component, OnInit } from '@angular/core';
 import { LayerListModel } from '@shared/models/layerlist.model';
-import { Router } from "@angular/router";
+import { Router } from '@angular/router';
 import { ApiReturnModel } from '@shared/models/global.model';
 import { AuthService } from '@app/core/services/auth/auth.service';
 import { ToastrService } from 'ngx-toastr';
@@ -10,47 +10,135 @@ import { UserPermissionService } from '@core/services/permission/services/user-p
 import { PermissionType } from '@core/services/permission/enums/permission.enum';
 import { Basic } from '@app/core/lib/basic';
 import { SystemRoutingEnum } from '@shared/enums/routing.enum';
+import { DynamicService } from '@app/core/services/dynamic/dynamic.service';
 
 @Component({
   selector: 'app-extended',
   templateUrl: './extended.component.html',
-  styleUrls: ['./extended.component.scss']
+  styleUrls: ['./extended.component.scss'],
 })
 export class ExtendedComponent implements OnInit {
+  //#region Input, Output
+
+  //#endregion
+
+  //#region Constant
+
+  private readonly _FUNC_MODULE_CODES = 'FMITDE,FMITDAE';
+  private readonly _DYN_FUNC_MODULE_CODES = 'FMITDE';
+
+  //#endregion
+
+  //#region Variable
+
   listLayers: LayerListModel[] = [];
+  listDynamicLayers: LayerListModel[] = [];
 
   _permissionViewType: PermissionType = PermissionType.view;
 
-  constructor(private authService: AuthService, private router: Router, private layerListService:LayerListService, public toast: ToastrService, 
-    public translate: TranslateService, private userPermService: UserPermissionService) {
-  }
+  //#endregion
+
+  //#region Constructor
+
+  constructor(
+    private _authService: AuthService,
+    private _routerService: Router,
+    private _layerListService: LayerListService,
+    private _toastrService: ToastrService,
+    private _userPermService: UserPermissionService,
+    private _dynamicService: DynamicService
+  ) {}
+
+  //#endregion
+
+  //#region Lifecycle Hook
 
   ngOnInit(): void {
-    this.loadData();
+    this._loadData();
+    this._loadDynamicData();
   }
 
-  checkPermission(objClass: LayerListModel, type: PermissionType){
-    return this.userPermService.checkPermission(objClass, type)
+  //#endregion
+
+  //#region Event
+
+  handleGoToDetailPage(layer: LayerListModel) {
+    this._routerService.navigate(
+      [`${SystemRoutingEnum.DATA_MANAGEMENT}/extended/` + layer.code],
+      { queryParams: {} }
+    );
   }
 
-  loadData(){
-      this.layerListService.getListByFuncCode("FMITDE,FMITDAE", "asc", "name", "").subscribe(rs => {
-        let result = rs as ApiReturnModel;
-        if (result.code == 0) {
-          this.listLayers = result.data as LayerListModel[];
-          for (let layer of this.listLayers) {
-            if (!this.checkPermission(layer, this._permissionViewType)) this.listLayers = Basic.removeData(this.listLayers, layer);
+  handleGoToDynamicDetailPage(layer: LayerListModel) {
+    this._routerService.navigate(
+      [
+        `${SystemRoutingEnum.DATA_MANAGEMENT}/extended/dynamic-form/` +
+          layer.code,
+      ],
+      { queryParams: {} }
+    );
+  }
+
+  //#endregion
+
+  //#region Data
+
+  private _loadData() {
+    this._layerListService
+      .getListByFuncCode(this._FUNC_MODULE_CODES, 'asc', 'name', '')
+      .subscribe(
+        (rs) => {
+          let result = rs as ApiReturnModel;
+          if (result.code == 0) {
+            this.listLayers = result.data as LayerListModel[];
+            for (let layer of this.listLayers) {
+              if (!this.checkPermission(layer, this._permissionViewType))
+                this.listLayers = Basic.removeData(this.listLayers, layer);
+            }
+          } else {
+            if (!this._authService.checkInvalidResponse(result))
+              this._toastrService.error(result.message);
           }
-        } else {
-          if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
+        },
+        (error) => {
+          this._toastrService.error(error.message);
         }
-      }, error => {
-        this.toast.error(error.message);
-      })
-
+      );
   }
 
-  viewDetail(layer: LayerListModel){
-    this.router.navigate([`${SystemRoutingEnum.DATA_MANAGEMENT}/extended/` + layer.code], {queryParams: {}});
+  private _loadDynamicData() {
+    this._dynamicService
+      .getListObjectClass('name', 'asc', '', '', this._DYN_FUNC_MODULE_CODES)
+      .subscribe(
+        (rs) => {
+          let result = rs as ApiReturnModel;
+          if (result.code == 0) {
+            this.listDynamicLayers = result.data as LayerListModel[];
+            for (let layer of this.listDynamicLayers) {
+              if (!this.checkPermission(layer, this._permissionViewType))
+                this.listDynamicLayers = Basic.removeData(
+                  this.listDynamicLayers,
+                  layer
+                );
+            }
+          } else {
+            if (!this._authService.checkInvalidResponse(result))
+              this._toastrService.error(result.message);
+          }
+        },
+        (error) => {
+          this._toastrService.error(error.message);
+        }
+      );
   }
+
+  //#endregion
+
+  //#region Method
+
+  checkPermission(objClass: LayerListModel, type: PermissionType) {
+    return this._userPermService.checkPermission(objClass, type);
+  }
+
+  //#endregion
 }

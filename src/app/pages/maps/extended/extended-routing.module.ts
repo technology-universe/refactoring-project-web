@@ -100,6 +100,14 @@ const routes: Routes = [
         './pages/industrial-cluster-ent/industrial-cluster-ent.module'
       ).then((m) => m.ICEModule),
   },
+  {
+    path: 'dynamic-form',
+    canLoad: [AuthGuard],
+    loadChildren: () =>
+      import('./pages/dynamic-form/dynamic-form.module').then(
+        (m) => m.DynamicFormModule
+      ),
+  },
 ];
 
 @NgModule({

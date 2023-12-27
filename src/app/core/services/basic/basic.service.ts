@@ -215,7 +215,7 @@ export class BasicService {
     return true;
   }
 
-  formatDisplayValue(dataType, data) {
+  formatDisplayValue(dataType, data, detailPage: boolean = false) {
     const lowerCaseDataType = dataType?.toLowerCase();
     switch (lowerCaseDataType) {
       case 'int':
@@ -240,14 +240,25 @@ export class BasicService {
       case 'string':
         return data;
 
+      case 'geopoint':
+      case 'geopolygon':
+        return this.getDynamicArrayGeoValue(data);
+
       default:
         if (lowerCaseDataType?.startsWith('list<')) {
-          return '...';
+          if (!data?.length) return '';
+          const limitItem = detailPage ? data.length : 3;
+          const listItem = data
+            .slice(0, limitItem)
+            .map((item) => item.name)
+            .join('; ');
+          const overItem = data.length > limitItem ? '; ...' : '';
+          return listItem + overItem;
         }
 
         if (lowerCaseDataType?.startsWith('array(')) {
           if (!data?.length) return '';
-          const limitItem = 3;
+          const limitItem = detailPage ? data.length : 3;
           const listItem = data.slice(0, limitItem).join('; ');
           const overItem = data.length > limitItem ? '; ...' : '';
           return listItem + overItem;
