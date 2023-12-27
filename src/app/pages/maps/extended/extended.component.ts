@@ -11,6 +11,7 @@ import { PermissionType } from '@core/services/permission/enums/permission.enum'
 import { Basic } from '@app/core/lib/basic';
 import { SystemRoutingEnum } from '@shared/enums/routing.enum';
 import { DynamicService } from '@app/core/services/dynamic/dynamic.service';
+import { BasicService } from '@app/core/services/basic/basic.service';
 
 @Component({
   selector: 'app-extended',
@@ -44,6 +45,7 @@ export class ExtendedComponent implements OnInit {
     private _authService: AuthService,
     private _routerService: Router,
     private _layerListService: LayerListService,
+    private _basicService: BasicService,
     private _toastrService: ToastrService,
     private _userPermService: UserPermissionService,
     private _dynamicService: DynamicService
@@ -55,7 +57,7 @@ export class ExtendedComponent implements OnInit {
 
   ngOnInit(): void {
     this._loadData();
-    this._loadDynamicData();
+    if (this._basicService.isActiveForVTU()) this._loadDynamicData();
   }
 
   //#endregion
