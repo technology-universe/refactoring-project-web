@@ -33,7 +33,8 @@ export class LoaderInterceptor implements HttpInterceptor {
 
     return next.handle(request).pipe(
       finalize(() => {
-        this.requestEventCount--;
+        this.requestEventCount =
+          this.requestEventCount > 0 ? this.requestEventCount - 1 : 0;
         if (this.requestEventCount === 0) {
           this._loaderService.hide();
         }
