@@ -39,6 +39,9 @@ import { ContentViewComponent } from './content-view/content-view.component';
 import { ImportResultModalComponent } from './import-result-modal/import-result-modal.component';
 import { IconPickerComponent } from './icon-picker/icon-picker.component';
 import { IconPickerModule } from 'ngx-icon-picker';
+// import { SelectboxOperatorComponent } from './selectbox-w-search-operator/selectbox-w-search-operator.component';
+import { DropdownModule } from 'primeng/dropdown';
+import { TagInputModule } from 'ngx-chips';
 
 @NgModule({
   declarations: [
@@ -72,6 +75,7 @@ import { IconPickerModule } from 'ngx-icon-picker';
     ContentViewComponent,
     ImportResultModalComponent,
     IconPickerComponent,
+    // SelectboxOperatorComponent,
   ],
   imports: [
     CommonModule,
@@ -81,6 +85,8 @@ import { IconPickerModule } from 'ngx-icon-picker';
     TypeaheadModule.forRoot(),
     NgxMaskModule.forChild(),
     IconPickerModule,
+    DropdownModule,
+    TagInputModule,
   ],
   exports: [
     ConfirmModalComponent,
@@ -114,6 +120,7 @@ import { IconPickerModule } from 'ngx-icon-picker';
     ContentViewComponent,
     ImportResultModalComponent,
     IconPickerComponent,
+    // SelectboxOperatorComponent,
   ],
 })
 export class ReusedModule {}

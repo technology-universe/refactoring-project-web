@@ -7,7 +7,7 @@ import { DrawType } from '@app/core/map-ol/enums/drawType';
 import { BasicService } from '@app/core/services/basic/basic.service';
 
 @Component({
-  selector: 'view-detail',
+  selector: 'view-detail-dynamic',
   templateUrl: './view-detail.component.html',
   styleUrls: ['./view-detail.component.scss'],
 })
@@ -67,7 +67,7 @@ export class ViewDetailComponent implements OnInit {
     const fileName = arrItem?.length > 0 ? arrItem[arrItem.length - 1] : '';
     return fileName;
   }
-  
+
   getGeoCoordinate(value, dataType) {
     if (!value || !dataType) return;
 
@@ -88,6 +88,10 @@ export class ViewDetailComponent implements OnInit {
         : dataType === 'Shape<double[][][]>' && value?.includes('POLYGON((')
         ? value?.replace('POINT(', '')?.replace(')', '')?.split(' ').map(Number)
         : value;
+
+    if (dataType === 'GeoPolygon' && geoValue.length > 1) {
+      return [geoValue];
+    }
 
     return geoValue;
   }
