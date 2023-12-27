@@ -127,7 +127,8 @@ export class MapOLService {
         layer: new Tile({
           source:
             this.basicService.isActiveForVTU() ||
-            this.basicService.isActiveForGLI()
+            this.basicService.isActiveForGLI() ||
+            this.basicService.isActiveForLDG()
               ? new XYZ({
                   url: `https://mts3.google.com/vt/lyrs=${BasemapType.Map}&x={x}&y={y}&z={z}`,
                   crossOrigin: 'anonymous',
