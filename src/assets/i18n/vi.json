@@ -179,6 +179,7 @@
     "global_content": "Nội dung",
     "global_limit": "Giới hạn",
     "global_unlimit": "Không giới hạn",
+    "global_datatype_guid": "Kiểu mã",
     "global_datatype_string": "Kiểu chuỗi",
     "global_datatype_textarea": "Kiểu văn bản",
     "global_datatype_code": "Kiểu định danh",
