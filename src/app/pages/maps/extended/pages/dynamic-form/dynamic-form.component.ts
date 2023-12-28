@@ -20,6 +20,7 @@ import { ObjectFieldShowType } from '@app/shared/enums/object-field-show-type.en
 import { ObjFieldDynModel } from '@app/shared/models/main.model';
 import { tap } from 'rxjs/operators';
 import { combineLatest } from 'rxjs';
+import { FuncModuleCode } from '@app/shared/enums/func-module-code.enum';
 @Component({
   selector: 'app-dynamic-form',
   templateUrl: './dynamic-form.component.html',
@@ -34,7 +35,7 @@ export class DynamicFormComponent implements OnInit {
 
   //#region Constant
 
-  private readonly _DYN_FUNC_MODULE_CODES = 'FMITDE';
+  private readonly _DYN_FUNC_MODULE_CODES = FuncModuleCode.FMITDE;
 
   readonly ROUTE_EXTEND_ROOT = 'data-management/extended';
   readonly ROUTE_DYNAMIC_FORM = this.ROUTE_EXTEND_ROOT + '/dynamic-form';
@@ -198,7 +199,7 @@ export class DynamicFormComponent implements OnInit {
   private _loadObjFields() {
     return this._dynamicService
       .getListObjectField(
-        'name',
+        'seqNum',
         'asc',
         this.dynamicObjClassCode,
         '',

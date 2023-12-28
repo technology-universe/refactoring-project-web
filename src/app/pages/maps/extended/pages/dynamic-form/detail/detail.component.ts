@@ -10,6 +10,7 @@ import { ObjFieldDynModel } from '@app/shared/models/main.model';
 import { DynamicService } from '@app/core/services/dynamic/dynamic.service';
 import { combineLatest } from 'rxjs';
 import { tap } from 'rxjs/operators';
+import { FuncModuleCode } from '@app/shared/enums/func-module-code.enum';
 
 @Component({
   selector: 'app-detail',
@@ -23,7 +24,7 @@ export class DetailComponent implements OnInit {
 
   //#region Constant
 
-  private readonly _DYN_FUNC_MODULE_CODES = 'FMITDE';
+  private readonly _DYN_FUNC_MODULE_CODES = FuncModuleCode.FMITDE;
 
   readonly ROUTE_EXTEND_ROOT = 'data-management/extended';
   readonly ROUTE_DYNAMIC_FORM = this.ROUTE_EXTEND_ROOT + '/dynamic-form';
@@ -117,7 +118,7 @@ export class DetailComponent implements OnInit {
   private _loadObjFields() {
     return this._dynamicService
       .getListObjectField(
-        'name',
+        'seqNum',
         'asc',
         this.dynamicObjClassCode,
         '',
