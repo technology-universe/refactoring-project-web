@@ -74,7 +74,7 @@ export class CreateObjClassComponent implements OnInit {
 
   title: string;
   actionType: string;
-  icon: string;
+  icon: string = 'fa fa-list-alt';
 
   // Reactive Form
   actionFormGroup: FormGroup;
@@ -155,9 +155,24 @@ export class CreateObjClassComponent implements OnInit {
       allowShare: this.allowShare?.value,
       allowStatistic: this.allowStatistic?.value,
     } as ObjClassV2Model;
-    if (this.icon) data.icon = this.icon;
+    if (this.icon) data.iconUrl = this.icon;
     this.onSubmit.emit(data);
     this.modalReference.close();
+  }
+
+  handleHasShapeComboboxChange($event) {
+    const combobox = $event as HTMLSelectElement;
+    if (!combobox) return;
+
+    if (combobox.value === '0') this.shapeType.disable();
+
+    if (combobox.value === '1') this.shapeType.enable();
+
+    return combobox.value === '1';
+  }
+
+  handleIconPickerSelect(newIcon) {
+    this.icon = newIcon;
   }
 
   //#endregion
@@ -217,7 +232,7 @@ export class CreateObjClassComponent implements OnInit {
       allowShare: data.allowShare,
       allowStatistic: data.allowStatistic,
     });
-    this.icon = data.icon;
+    this.icon = data.iconUrl ?? this.icon;
   }
 
   private _getDismissReason(reason: any): string {
@@ -228,17 +243,6 @@ export class CreateObjClassComponent implements OnInit {
     } else {
       return `with: ${reason}`;
     }
-  }
-
-  handleHasShapeComboboxChange($event) {
-    const combobox = $event as HTMLSelectElement;
-    if (!combobox) return;
-
-    if (combobox.value === '0') this.shapeType.disable();
-
-    if (combobox.value === '1') this.shapeType.enable();
-
-    return combobox.value === '1';
   }
 
   //#endregion

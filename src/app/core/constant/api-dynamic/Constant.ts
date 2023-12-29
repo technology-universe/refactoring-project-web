@@ -35,6 +35,8 @@ export const DynamicConstant = {
     'DynObjClass/byCode?sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}&pageIndex={pageIndex}&pageSize={pageSize}&code={code}&subCode={subCode}&funcModuleCodes={funcModuleCodes}',
   LIST_OBJECT_CLASS:
     'DynObjClass?sortBy={sortBy}&sortOrder={sortOrder}&code={code}&subCode={subCode}&funcModuleCodes={funcModuleCodes}',
+  LIST_OBJECT_CLASS_BY_PARENT_CODE:
+    'DynObjClass?sortBy={sortBy}&sortOrder={sortOrder}&parentObjClassCode={parentObjClassCode}',
   LIST_OBJECT_CLASS_BY_GROUP:
     'DynObjClass/layerGroup?sortBy={sortBy}&sortOrder={sortOrder}&code={code}&subCode={subCode}&funcModuleCodes={funcModuleCodes}',
   CRUD_OBJECT_CLASS: 'DynObjClass',
