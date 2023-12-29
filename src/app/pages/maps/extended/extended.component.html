@@ -60,8 +60,11 @@
       </div>
     </ng-container>
   </div>
-  <hr />
-  <div class="row" *ngIf="listDynamicLayers.length > 0">
+  <div
+    class="row"
+    *ngIf="listDynamicLayers.length > 0"
+    style="border-top: 1px solid #ddd"
+  >
     <ng-container *ngFor="let layer of listDynamicLayers">
       <div class="col-xl-4 col-sm-6 col-12 p-2 stretch-card">
         <div class="card">

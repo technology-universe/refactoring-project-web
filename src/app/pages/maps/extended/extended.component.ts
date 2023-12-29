@@ -12,6 +12,7 @@ import { Basic } from '@app/core/lib/basic';
 import { SystemRoutingEnum } from '@shared/enums/routing.enum';
 import { DynamicService } from '@app/core/services/dynamic/dynamic.service';
 import { BasicService } from '@app/core/services/basic/basic.service';
+import { ModelType } from '@app/shared/enums/model-type.enum';
 
 @Component({
   selector: 'app-extended',
@@ -57,7 +58,6 @@ export class ExtendedComponent implements OnInit {
 
   ngOnInit(): void {
     this._loadData();
-    if (this._basicService.isActiveForVTU()) this._loadDynamicData();
   }
 
   //#endregion
@@ -93,29 +93,18 @@ export class ExtendedComponent implements OnInit {
           let result = rs as ApiReturnModel;
           if (result.code == 0) {
             this.listLayers = result.data as LayerListModel[];
+            this.listLayers = this.listLayers.filter(
+              (layer) => layer.type === ModelType.Static
+            );
             for (let layer of this.listLayers) {
               if (!this.checkPermission(layer, this._permissionViewType))
                 this.listLayers = Basic.removeData(this.listLayers, layer);
             }
-          } else {
-            if (!this._authService.checkInvalidResponse(result))
-              this._toastrService.error(result.message);
-          }
-        },
-        (error) => {
-          this._toastrService.error(error.message);
-        }
-      );
-  }
 
-  private _loadDynamicData() {
-    this._dynamicService
-      .getListObjectClass('name', 'asc', '', '', this._DYN_FUNC_MODULE_CODES)
-      .subscribe(
-        (rs) => {
-          let result = rs as ApiReturnModel;
-          if (result.code == 0) {
             this.listDynamicLayers = result.data as LayerListModel[];
+            this.listDynamicLayers = this.listDynamicLayers.filter(
+              (layer) => layer.type === ModelType.Dynamic
+            );
             for (let layer of this.listDynamicLayers) {
               if (!this.checkPermission(layer, this._permissionViewType))
                 this.listDynamicLayers = Basic.removeData(

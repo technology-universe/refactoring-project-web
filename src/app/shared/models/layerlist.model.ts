@@ -2,6 +2,7 @@ import { Tile, VectorImage } from "ol/layer";
 import TileSource from 'ol/source/Tile';
 import VectorSource from "ol/source/Vector";
 import { ShapeModel } from "./global.model";
+import { ModelType } from '../enums/model-type.enum';
 
 export class LayerListModel {
     allowShare: number; // chia sẻ
@@ -29,6 +30,7 @@ export class LayerListModel {
     statusCode: string;
     seqNumInGroup: number;
     layerGroupCode:string;
+    type: ModelType;
 }
 
 export class DepartmentModel{
