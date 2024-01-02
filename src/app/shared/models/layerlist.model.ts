@@ -31,6 +31,10 @@ export class LayerListModel {
     seqNumInGroup: number;
     layerGroupCode:string;
     type: ModelType;
+    tableStatus?: {
+        code:string;
+        name:string;
+    }       
 }
 
 export class DepartmentModel{

@@ -9,6 +9,7 @@ import { LayerListModel } from '@shared/models/layerlist.model';
 import { AuthService } from '@app/core/services/auth/auth.service';
 import { TranslateService } from '@ngx-translate/core';
 import { PerfectScrollbarConfigInterface } from 'ngx-perfect-scrollbar';
+import { TABLE_STATUS, TableStatus } from '@app/shared/enums/table-status.enum';
 
 
 @Component({
@@ -41,20 +42,7 @@ export class ObjClassSelectionComponent implements OnInit {
   tableStatus:string = '';
   selectedStatusName:string = 'global_selectbox-status';
   selectedStatusCode:string = '';
-  showStatusData:any[] = [
-    {
-      code:'0',
-      name:'Chưa tạo bảng'
-    },
-    {
-      code:'1',
-      name:'Đã tạo bảng'
-    },
-    {
-      code:'2',
-      name:'Chờ cập nhật'
-    }
-  ]
+  showStatusData:any[] = TABLE_STATUS;
 
   constructor(private authService: AuthService, 
     public routerService: Router,
@@ -157,12 +145,12 @@ export class ObjClassSelectionComponent implements OnInit {
   selectedStatusRow(item:any){
     this.selectedStatusName = item.name;
     this.selectedStatusCode = item.code;
-    if(item.code == '0'){  // chưa tạo bảng
-      this.tableStatus = '0'
-    }else if(item.code == '1'){  // đã tạo bảng
-      this.tableStatus = '1'
+    if(item.code == TableStatus.NotCreated){  // chưa tạo bảng
+      this.tableStatus = TableStatus.NotCreated
+    }else if(item.code == TableStatus.Created){  // đã tạo bảng
+      this.tableStatus = TableStatus.Created
     }else{  // chờ cập nhật
-      this.tableStatus = '2,3'
+      this.tableStatus = `${TableStatus.AddingColumn},${TableStatus.DeletingColumn}`;
     }
 
     this.loadData();
