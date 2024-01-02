@@ -74,7 +74,7 @@
           {{ 'auth_user-settings' | translate }}
         </a>
         <a
-          *ngIf="!isPOCEnvironment"
+          *isPOCEnvironment
           class="dropdown-item"
           [routerLink]="['/user/user-agreement']"
         >
@@ -82,7 +82,7 @@
           {{ 'auth_user-agreement' | translate }}
         </a>
         <span
-          *ngIf="!isPOCEnvironment"
+          *isPOCEnvironment
           class="dropdown-item"
           (click)="handleLimitInformation($event)"
         >
@@ -94,7 +94,7 @@
           </ng-container>
         </span>
         <span
-          *ngIf="!isPOCEnvironment"
+          *isPOCEnvironment
           class="dropdown-item"
           (click)="handleProvideInformation($event)"
         >
@@ -104,7 +104,7 @@
           </ng-container>
         </span>
         <span
-          *ngIf="!isPOCEnvironment"
+          *isPOCEnvironment
           class="dropdown-item"
           (click)="handleAgainstInformation($event)"
         >
