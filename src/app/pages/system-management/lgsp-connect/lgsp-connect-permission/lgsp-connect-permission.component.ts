@@ -260,7 +260,7 @@ export class LgspConnectPermissionComponent implements OnInit {
       let arr = [];
       for (let objClass of this.showingData) {
         for (let perm of this.listPermissionByLgspId) {
-          if (objClass.id == perm.objClass.id) arr.push(perm);
+          if (objClass?.id == perm?.objClass?.id) arr.push(perm);
         }
       }
       if (arr.length > 0 && arr.length >= this.showingData.length) {
