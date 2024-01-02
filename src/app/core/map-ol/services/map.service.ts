@@ -64,6 +64,8 @@ export class MapOLService {
     environment.MAPPROXY_WMTS_CAPABILITIES;
   private readonly GEOSERVER_WMTS_CAPABILITIES =
     environment.GEOSERVER_WMTS_CAPABILITIES;
+  private readonly ARCGIS_WMTS_CAPABILITIES =
+    environment.ARCGIS_WMTS_CAPABILITIES;
   private readonly PROJCS_NAME_DEFAULT = SRID.WGS84.project;
   private readonly PROJCS_NAME = SRID.VN2000.project;
   private readonly CENTER_COORDINATES =
@@ -725,43 +727,51 @@ export class MapOLService {
   //#region Format
 
   public getMapproxyWMTSCapabilities(): any {
-    const request = new XMLHttpRequest();
-    request.open('GET', this.MAPPROXY_WMTS_CAPABILITIES, false);
-    request.send(null);
-    if (request.status !== 200) return;
-
-    const text = request.responseText;
-    const parser = new WMTSCapabilities();
-    const result = parser.read(text);
-    return result;
+    try {
+      const request = new XMLHttpRequest();
+      request.open('GET', this.MAPPROXY_WMTS_CAPABILITIES, false);
+      request.send(null);
+      if (request.status !== 200) return;
+  
+      const text = request.responseText;
+      const parser = new WMTSCapabilities();
+      const result = parser.read(text);
+      return result;
+    } catch (error) {
+      console.error(error);
+    }
   }
 
   public getGeoserverWMTSCapabilities(): any {
-    const request = new XMLHttpRequest();
-    request.open('GET', this.GEOSERVER_WMTS_CAPABILITIES, false);
-    request.send(null);
-    if (request.status !== 200) return;
-
-    const text = request.responseText;
-    const parser = new WMTSCapabilities();
-    const result = parser.read(text);
-    return result;
+    try {
+      const request = new XMLHttpRequest();
+      request.open('GET', this.GEOSERVER_WMTS_CAPABILITIES, false);
+      request.send(null);
+      if (request.status !== 200) return;
+  
+      const text = request.responseText;
+      const parser = new WMTSCapabilities();
+      const result = parser.read(text);
+      return result;
+    } catch (error) {
+      return this.getMapproxyWMTSCapabilities();
+    }
   }
 
   public getArcGisWMTSCapabilities(): any {
-    const request = new XMLHttpRequest();
-    request.open(
-      'GET',
-      'https://sotnmt.baria-vungtau.gov.vn:8443/arcgisssl/rest/services/CHUYENDE_ATLASVUNGTAU/BANDONEN/MapServer/WMTS/1.0.0/WMTSCapabilities.xml',
-      false
-    );
-    request.send(null);
-    if (request.status !== 200) return;
+    try {
+      const request = new XMLHttpRequest();
+      request.open('GET', this.ARCGIS_WMTS_CAPABILITIES, false);
+      request.send(null);
+      if (request.status !== 200) return;
 
-    const text = request.responseText;
-    const parser = new WMTSCapabilities();
-    const result = parser.read(text);
-    return result;
+      const text = request.responseText;
+      const parser = new WMTSCapabilities();
+      const result = parser.read(text);
+      return result;
+    } catch (error) {
+      return this.getGeoserverWMTSCapabilities();
+    }
   }
 
   //#endregion
