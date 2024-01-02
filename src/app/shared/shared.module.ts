@@ -15,6 +15,7 @@ import { ReplacePipe } from '@app/shared/pipes/replace.pipe';
 import { LoaderComponent } from './loader/loader.component';
 import { NgxSpinnerModule } from 'ngx-spinner';
 import { CustomTranslatePipe } from './pipes/translate.pipe';
+import { IsPOCEnvironmentDirective } from './directives/is-poc-environment.directive';
 
 const DEFAULT_PERFECT_SCROLLBAR_CONFIG: PerfectScrollbarConfigInterface = {
   suppressScrollX: true,
@@ -31,6 +32,7 @@ export function HttpLoaderFactory(http: HttpClient) {
     ReplacePipe,
     CustomTranslatePipe,
     LoaderComponent,
+    IsPOCEnvironmentDirective,
   ],
   imports: [
     CommonModule,
@@ -55,6 +57,7 @@ export function HttpLoaderFactory(http: HttpClient) {
     ReplacePipe,
     CustomTranslatePipe,
     LoaderComponent,
+    IsPOCEnvironmentDirective,
   ],
   providers: [
     {
