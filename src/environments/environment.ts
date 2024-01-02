@@ -58,6 +58,7 @@ export const environment = {
   MAPPROXY_URL: hostNameOrigin + '/mapproxy/',
   MAPPROXY_WMTS_CAPABILITIES:
     hostNameOrigin + '/mapproxy/' + '/wmts/1.0.0/WMTSCapabilities.xml',
+  ARCGIS_WMTS_CAPABILITIES: '',
   SRID: 'EPSG:8439',
   CENTER_COORDINATES: '106.7$11.15',
   DEFAULT_ZOOM: 10,
