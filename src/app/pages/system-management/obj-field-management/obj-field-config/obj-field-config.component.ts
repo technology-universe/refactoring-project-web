@@ -13,6 +13,7 @@ import { SearchboxComponent } from '@reused/searchbox/searchbox.component';
 import { ConstraintConfigComponent } from './constraint-config/constraint-config.component';
 import { CreateComponent } from './create/create.component';
 import { ConfirmModalComponent } from '@app/reused/confirm-modal/confirm-modal.component';
+import { ModelType } from '@app/shared/enums/model-type.enum';
 
 @Component({
   selector: 'obj-field-config',
@@ -67,7 +68,10 @@ export class ObjFieldConfigComponent implements OnInit {
   }
 
   getList(layerCode: string, layerSubCode: string, searchKey: string) {
-    this.layerListService.getLayerFieldsWithSearchV2(layerCode, layerSubCode, searchKey).subscribe(rs => {
+    const api = !this.isDynamicObjClass() ?
+    this.layerListService.getLayerFieldsWithSearch(layerCode, layerSubCode, searchKey) :
+    this.layerListService.getLayerFieldsWithSearchV2(layerCode, layerSubCode, searchKey);
+    api.subscribe(rs => {
       let result = rs as ApiReturnModel;
       if (result.code == 0) {
         this.layerAttributes = result.data as LayerFieldsModel[];
@@ -221,6 +225,10 @@ export class ObjFieldConfigComponent implements OnInit {
    }, error => {
      this.toast.error(error.message);
    })
+ }
+
+ isDynamicObjClass() {
+  return this.selectedLayer?.type === ModelType.Dynamic;
  }
 
 }

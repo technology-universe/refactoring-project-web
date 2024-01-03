@@ -30,20 +30,20 @@
                 <searchbox [id]='"ObjFields_ObjClassSearchId"' [value]="searchKey" (onSearch)="search($event)"></searchbox>
             </div>
             <div class="col-12 text-right">
-                <span class="badge---badge-success"><strong class="font-8">{{'global_amount' | translate }} : {{listLayers.length}}</strong></span>
+                <span class="badge---badge-success"><strong class="font-8">{{'global_amount' | translate }} : {{listShowingLayers?.length ? listShowingLayers?.length : 0}}</strong></span>
             </div>            
             <div class="table-responsive">
-                <perfect-scrollbar [config]="scrollbarConfig" style="height: calc(100vh - 22.5em);" *ngIf="listLayers.length > 0">
+                <perfect-scrollbar [config]="scrollbarConfig" style="height: calc(100vh - 22.5em);" *ngIf="listShowingLayers?.length > 0">
                     <table class="table table-borderless table-hover">
-                        <tbody *ngIf="listLayers.length > 0">
-                            <tr *ngFor="let layer of listLayers | slice: (page-1) * pageSize : page * pageSize" 
+                        <tbody>
+                            <tr *ngFor="let layer of listShowingLayers | slice: (page-1) * pageSize : page * pageSize" 
                                 [ngClass]="{ 'active-row' : checkActiveLayerlist(layer)}" 
                                 style="cursor: pointer;" 
                                 (click)="onSelect(layer)">
                                 <td class="row">
                                     <div class="col-2">
                                         <img *ngIf="checkAvatarUrl(layer.iconUrl)" src="{{layer.iconUrl}}" class="img-fluid layerlist-img" alt="">
-                                        <span *ngIf="!checkAvatarUrl(layer.iconUrl)" class="avatar-title bg-primary">{{layer.name.charAt(0)}}</span>
+                                        <span *ngIf="!checkAvatarUrl(layer.iconUrl)" class="avatar-title bg-primary">{{layer?.name?.charAt(0) ? layer?.name?.charAt(0) : '...'}}</span>
                                     </div>
                                     <div class="col-10">
                                         <p class="title text-overflow" title="{{layer.name}}">{{layer.name}}</p>
@@ -54,15 +54,15 @@
                         </tbody> 
                     </table>
                 </perfect-scrollbar>
-                <div class="mt-2" *ngIf="listLayers.length == 0">
+                <div class="mt-2" *ngIf="!listShowingLayers?.length">
                     <em class="not-found-content">{{'global_not-found' | translate}}</em>
                 </div>
             </div>
         </div>
     </div>
-    <div class="card-footer" *ngIf="listLayers.length">
+    <div class="card-footer" *ngIf="listShowingLayers?.length">
         <ngb-pagination 
-            [(page)]="page" (pageChange)="changePage($event)" [pageSize]="pageSize" [collectionSize]="listLayers.length" 
+            [(page)]="page" (pageChange)="changePage($event)" [pageSize]="pageSize" [collectionSize]="listShowingLayers?.length" 
             [boundaryLinks]="true" [maxSize]="3" [rotate]="true" [ellipses]="false"
             aria-label="Default pagination" class="pagination-rounded d-flex justify-content-end"></ngb-pagination>
     </div>

@@ -22,6 +22,9 @@ export class ObjClassSelectionComponent implements OnInit {
   @Output() onSelectedObjClass = new EventEmitter<ObjClassEvent>();
 
   listLayers: LayerListModel[] = [];
+  get listShowingLayers(): LayerListModel[] {
+    return this.listLayers?.filter(layer => layer?.tableStatus?.code === this.tableStatus);
+  }
   
   selectedLayerId: string = "";
   selectedLayer: LayerListModel;
@@ -39,9 +42,9 @@ export class ObjClassSelectionComponent implements OnInit {
   sortBy: string = "name";
 
   // status
-  tableStatus:string = '';
-  selectedStatusName:string = 'global_selectbox-status';
-  selectedStatusCode:string = '';
+  tableStatus:string = TABLE_STATUS[1].code;
+  selectedStatusName:string = TABLE_STATUS[1].name;
+  selectedStatusCode:string = TABLE_STATUS[1].code;
   showStatusData:any[] = TABLE_STATUS;
 
   constructor(private authService: AuthService, 
@@ -89,21 +92,22 @@ export class ObjClassSelectionComponent implements OnInit {
   }
 
   loadData(){
-    this.layerListService.getListByFuncCodeV2("", "asc", "funcModuleCode", this.searchKey, this.tableStatus).subscribe(rs => {
+    // this.layerListService.getListByFuncCodeV2("", "asc", "funcModuleCode", this.searchKey, this.tableStatus)
+    this.layerListService.getListByFuncCode("", "asc", "funcModuleCode", this.searchKey).subscribe(rs => {
       let result = rs as ApiReturnModel;
       if (result.code == 0) {
         this.listLayers = result.data as LayerListModel[];
-        if (this.listLayers[0]) {
-          this.selectedLayer = this.listLayers[0];
-          this.selectedLayerId = this.selectedLayer.id;
-          let data = {
-            objClass: this.selectedLayer
-          } as ObjClassEvent;
-          this.onSelectedObjClass.emit(data);
-        }
-        else{
-          this.onSelectedObjClass.emit();
-        }
+        // if (this.listLayers[0]) {
+        //   this.selectedLayer = this.listLayers[0];
+        //   this.selectedLayerId = this.selectedLayer.id;
+        //   let data = {
+        //     objClass: this.selectedLayer
+        //   } as ObjClassEvent;
+        //   this.onSelectedObjClass.emit(data);
+        // }
+        // else{
+        //   this.onSelectedObjClass.emit();
+        // }
       } else {
         if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
       }
@@ -153,6 +157,6 @@ export class ObjClassSelectionComponent implements OnInit {
       this.tableStatus = `${TableStatus.AddingColumn},${TableStatus.DeletingColumn}`;
     }
 
-    this.loadData();
+    // this.loadData();
   }
 }

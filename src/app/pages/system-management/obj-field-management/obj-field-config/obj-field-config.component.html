@@ -17,7 +17,7 @@
                                     </div>
                                 </form>
                             </div>
-                            <div class="col-md-12 col-12 text-center">
+                            <div *ngIf="isDynamicObjClass()" class="col-md-12 col-12 text-center">
                                 <button class="btn btn-primary" (click)="createObjField()" ><em class="mdi mdi-plus"></em>
                                     {{"global_create" | translate}}
                                 </button>
@@ -34,25 +34,25 @@
                 </div>
             </div>
             <div class="col-12 text-right">
-                <span class="badge---badge-success"><strong class="font-8">{{'global_amount' | translate }} : {{layerAttributes.length}}</strong></span>
+                <span class="badge---badge-success"><strong class="font-8">{{'global_amount' | translate }} : {{layerAttributes?.length ? layerAttributes?.length : 0}}</strong></span>
             </div>
             <div class="table-responsive">
-                <perfect-scrollbar [config]="scrollbarConfig" style="height: calc(100vh - 21.6em);"  *ngIf="layerAttributes.length > 0">
+                <perfect-scrollbar [config]="scrollbarConfig" style="height: calc(100vh - 21.6em);"  *ngIf="layerAttributes?.length > 0">
                     <table class="table table-borderless table-hover">
                         <thead class="table-light header-table-fix">
                             <tr class="my-auto text-center">
                                 <th class="index-col">{{'field_config-field_order' | translate}}</th>
-                                <th class="action-col">{{'global_action' | translate}}</th>
+                                <th *ngIf="isDynamicObjClass()" class="action-col">{{'global_action' | translate}}</th>
                                 <th class="row-w-30-perc">{{'field_config-field_name' | translate}}</th>
                                 <th>{{'field_config-field_code' | translate}}</th>
                                 <th class="row-w-100">{{'field_config-field_allow_statistic' | translate}}</th>
                                 <th class="row-w-170">{{'field_config-field_required' | translate}}</th>
                             </tr>
                         </thead>
-                        <tbody *ngIf="layerAttributes.length > 0">
+                        <tbody *ngIf="layerAttributes?.length > 0">
                             <tr *ngFor="let attr of layerAttributes | slice: (page-1) * pageSize : page * pageSize" class="text-center">
                                 <td *ngIf="attr.seqNum"><p class="mb-1">{{attr.seqNum}}</p></td>
-                                <td>
+                                <td *ngIf="isDynamicObjClass()">
                                     <button class="btn btn-action" title="{{'global_edit' | translate}}" (click)="openUpdateFieldName(attr)"><span class="mdi mdi-pencil text-primary"></span></button>
                                     <button class="btn btn-action" title="{{'global_delete' | translate}}" (click)="handleModal(attr, 'delete')"><span class="mdi mdi-delete text-danger"></span> </button>
                                 </td>
@@ -73,17 +73,17 @@
                         </tbody> 
                     </table>
                 </perfect-scrollbar>
-                <div class="mt-2" *ngIf="!selectedLayer && layerAttributes.length == 0">
-                    <em class="not-found-content">{{'field_config-notify_select_layer' | translate}}</em>
+                <div class="mt-2" *ngIf="!selectedLayer && !layerAttributes?.length">
+                    <em class="not-found-content">{{'dynamic_field_config-notify_select_layer' | translate}}</em>
                 </div>
-                <div class="mt-2" *ngIf="selectedLayer && layerAttributes.length == 0">
+                <div class="mt-2" *ngIf="selectedLayer && !layerAttributes?.length">
                     <em class="not-found-content">{{'global_not-found' | translate}}</em>
                 </div>
             </div> 
         </div>
     </div>
-    <div class="card-footer" *ngIf="layerAttributes.length > 0">
-        <ngb-pagination [(page)]="page" [pageSize]="pageSize" [collectionSize]="layerAttributes.length" [boundaryLinks]="true" aria-label="Default pagination" class="pagination-rounded d-flex justify-content-end"  [maxSize]="3" [rotate]="true" [ellipses]="false"></ngb-pagination> 
+    <div class="card-footer" *ngIf="layerAttributes?.length > 0">
+        <ngb-pagination [(page)]="page" [pageSize]="pageSize" [collectionSize]="layerAttributes?.length" [boundaryLinks]="true" aria-label="Default pagination" class="pagination-rounded d-flex justify-content-end"  [maxSize]="3" [rotate]="true" [ellipses]="false"></ngb-pagination> 
     </div>
 </div>
 <update (onUpdateSuccess)="onUpdateSuccess('update')"></update>
