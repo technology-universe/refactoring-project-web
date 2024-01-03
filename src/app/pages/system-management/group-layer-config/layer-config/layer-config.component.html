@@ -9,13 +9,13 @@
             <div class="row">
                 <div class="col-12 pb-2 pt-0">
                     <div class="group-right-items row">
-                        <searchbox style="width: 20em;" class="app-search mr-2" [id]='"GroupLayerConfigSearchId"' [value]="searchKey" (onSearch)="search($event)"></searchbox>
-                        <button class="btn btn-primary" (click)="openCreateModal()"><em class="mdi mdi-plus"></em> {{"group_layer-group_config_add_layer" | translate}}</button>
+                        <searchbox style="width: 20em;" class="app-search mr-2" [id]='"GroupLayerConfigSearchId"' [value]="searchKey" (onSearch)="handleSearch($event)"></searchbox>
+                        <button class="btn btn-primary" (click)="hanelOpenCreateModal()"><em class="mdi mdi-plus"></em> {{"group_layer-group_config_add_layer" | translate}}</button>
                     </div>
                 </div>
             </div>
             <div>
-                <ngb-tabset #tabset="ngbTabset" (tabChange)="changeTab($event)">
+                <ngb-tabset #tabset="ngbTabset" (tabChange)="handleChangeTab($event)">
                     <ngb-tab id="show">
                         <ng-template ngbTabTitle>
                            <strong class="pl-4 pr-4">{{"global_show_min" | translate}}</strong> 
@@ -37,6 +37,6 @@
         </div>
     </div>
 </div>
-<update-layer-modal (onUpdate)="updateHandle($event)"></update-layer-modal>
-<confirm-modal #deleteModal (onClick)="delete($event)" [title]="title" [content]="subTitle" [type]="modalType"></confirm-modal>
-<app-detail *ngIf="isShowDetail" [layerId]="layerId" (backHandle)="closeDetail($event)"></app-detail>
+<update-layer-modal (onUpdate)="handleSubmitUpdate($event)"></update-layer-modal>
+<confirm-modal #deleteModal (onClick)="handleSubmitDelete($event)" [title]="title" [content]="subTitle" [type]="modalType"></confirm-modal>
+<app-detail *ngIf="isShowDetail" [layerId]="layerId" (backHandle)="handleCloseDetail($event)"></app-detail>
