@@ -1,6 +1,6 @@
 export enum TableStatus {
   NotCreated = '0',
-  Created = '1',
+  CreatedAndUpdated = '1',
   AddingColumn = '2',
   DeletingColumn = '3',
 }
@@ -11,7 +11,7 @@ export const TABLE_STATUS = [
     name: 'Chưa tạo bảng',
   },
   {
-    code: TableStatus.Created,
+    code: TableStatus.CreatedAndUpdated,
     name: 'Đã tạo bảng',
   },
   {

@@ -1666,7 +1666,7 @@ export class MainComponent implements AfterViewInit {
           this.listLayers = this.listLayers.filter(
             (layer) =>
               layer.type === ModelType.Dynamic &&
-              layer?.tableStatus?.code == TableStatus.Created
+              layer?.tableStatus?.code == TableStatus.CreatedAndUpdated
           );
           this.sortedListLayers = [...this.listLayers].sort((curr, prev) =>
             curr.shapeType < prev.shapeType

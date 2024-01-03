@@ -147,8 +147,8 @@ export class ObjClassSelectionComponent implements OnInit {
     this.selectedStatusCode = item.code;
     if(item.code == TableStatus.NotCreated){  // chưa tạo bảng
       this.tableStatus = TableStatus.NotCreated
-    }else if(item.code == TableStatus.Created){  // đã tạo bảng
-      this.tableStatus = TableStatus.Created
+    }else if(item.code == TableStatus.CreatedAndUpdated){  // đã tạo bảng
+      this.tableStatus = TableStatus.CreatedAndUpdated
     }else{  // chờ cập nhật
       this.tableStatus = `${TableStatus.AddingColumn},${TableStatus.DeletingColumn}`;
     }
