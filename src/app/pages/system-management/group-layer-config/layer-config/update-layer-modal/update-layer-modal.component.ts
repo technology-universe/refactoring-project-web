@@ -72,7 +72,6 @@ export class UpdateLayerModalComponent implements OnInit {
       codeOnDb: new FormControl('', [Validators.required, Validator.CodePlusValidator]),
       nameEn: new FormControl('', [Validator.EnglishValidator]),
       hasPerm: new FormControl('', [Validators.required]),
-      hasShape: new FormControl('', [Validators.required]),
       allowShare: new FormControl('',[Validators.required]),
       allowStatistic: new FormControl('',[Validators.required]),
       layerGroupCode: new FormControl(this.seletedLayerGroupCode,[Validators.required])
@@ -103,9 +102,6 @@ export class UpdateLayerModalComponent implements OnInit {
   }
   get hasPerm() {
     return this.actionFormGroup.get('hasPerm');
-  }
-  get hasShape() {
-    return this.actionFormGroup.get('hasShape');
   }
   get allowShare() {
     return this.actionFormGroup.get('allowShare');
@@ -162,7 +158,7 @@ export class UpdateLayerModalComponent implements OnInit {
       codeOnDb: form.codeOnDb,
       nameEn: form .nameEn,
       hasPerm: form .hasPerm,
-      hasShape: form .hasShape,
+      hasShape: '1',
       allowShare: form.allowShare,
       allowStatistic: form.allowStatistic,
       layerGroupCode: form.layerGroupCode,
@@ -221,7 +217,6 @@ export class UpdateLayerModalComponent implements OnInit {
         codeOnDb: '',
         nameEn: '',
         hasPerm: '',
-        hasShape:'',
         allowShare:'',
         allowStatistic: '',
         layerGroupCode:''
@@ -250,7 +245,6 @@ export class UpdateLayerModalComponent implements OnInit {
       codeOnDb: this.layer.codeOnDb ? this.layer.codeOnDb : '',
       nameEn: this.layer.nameEn ? this.layer.nameEn : '',
       hasPerm: this.checkZeroValue(this.layer.hasPerm),
-      hasShape: this.checkZeroValue(this.layer.hasShape),
       allowShare : this.checkZeroValue(this.layer.allowShare),
       allowStatistic :  this.checkZeroValue(this.layer.allowStatistic),
       layerGroupCode: this.layer.layerGroupCode? this.layer.layerGroupCode : ''
