@@ -21,6 +21,11 @@ import { ObjFieldDynModel } from '@app/shared/models/main.model';
 import { tap } from 'rxjs/operators';
 import { combineLatest } from 'rxjs';
 import { FuncModuleCode } from '@app/shared/enums/func-module-code.enum';
+import { FileUploadModalComponent } from '@app/reused/file-upload-modal/file-upload-modal.component';
+import { ImportResultModalComponent } from '@app/reused/import-result-modal/import-result-modal.component';
+import { FilesUploadModelV2 } from '@app/reused/shared/models/reused.model';
+import * as XLSX from 'xlsx';
+
 @Component({
   selector: 'app-dynamic-form',
   templateUrl: './dynamic-form.component.html',
@@ -30,6 +35,10 @@ export class DynamicFormComponent implements OnInit {
   //#region Input, Output
 
   @ViewChild(ConfirmModalComponent) _deleteModal: ConfirmModalComponent;
+  @ViewChild(FileUploadModalComponent)
+  _uploadFileModal: FileUploadModalComponent;
+  @ViewChild(ImportResultModalComponent)
+  private _importResultModalComponent: ImportResultModalComponent;
 
   //#endregion
 
@@ -57,6 +66,11 @@ export class DynamicFormComponent implements OnInit {
   searchKey: string = '';
   sort: string = 'desc';
   sortBy: string = 'createdAt';
+
+  fileTypeCode: string = 'DynamicImport';
+  fileUpload: File[] = [];
+  fileUploaded: FilesUploadModelV2[] = [];
+  excelFileData: any;
 
   title: string;
   subTitle: string;
@@ -170,6 +184,35 @@ export class DynamicFormComponent implements OnInit {
     this.back();
   }
 
+  handleExportExcel($event) {
+    this._exportExcel(this.dynamicObjClassCode);
+  }
+
+  handleExportExcelTemplate($event) {
+    this._exportExcelTemplate(this.dynamicObjClassCode);
+  }
+
+  handleOpenImportExcelModal($event) {
+    const modalTitle = 'Tải tập tin';
+    const title = '';
+    const subTitle = '';
+    this._uploadFileModal.open(modalTitle, title, subTitle);
+  }
+
+  handleSubmitUploadFile($event) {
+    this.fileUpload = [...$event?.fileUpload];
+    this.fileUploaded = [...$event?.fileUploaded];
+
+    if (!this.fileUpload || !this.fileUploaded) return;
+
+    const formData = new FormData();
+    for (const file of this.fileUpload) {
+      formData.append('file', file);
+    }
+    this.readChooseFile();
+    this._importExcelTemplate(this.dynamicObjClassCode, formData);
+  }
+
   //#endregion
 
   //#region Data
@@ -274,6 +317,58 @@ export class DynamicFormComponent implements OnInit {
       );
   }
 
+  private _exportExcel(objClassCode: string) {
+    this._dynamicService.exportExcelByObjClassCode(objClassCode).subscribe(
+      (rs) => {
+        Basic.exportExcel(rs, objClassCode);
+      },
+      (error) => {
+        this._toastrService.error(error.message);
+      }
+    );
+  }
+
+  private _exportExcelTemplate(objClassCode: string) {
+    this._dynamicService
+      .exportExcelTemplateByObjClassCode(objClassCode)
+      .subscribe(
+        (rs) => {
+          Basic.exportExcelTemplate(rs, objClassCode);
+        },
+        (error) => {
+          this._toastrService.error(error.message);
+        }
+      );
+  }
+
+  private _importExcelTemplate(objClassCode: string, formData: FormData) {
+    this._dynamicService
+      .importExcelByObjClassCode(objClassCode, formData)
+      .subscribe(
+        (rs) => {
+          const result = rs as ApiReturnModel;
+          if (result.code === 0 || result.code === 6) {
+            this._importResultModalComponent.openExceptColumns(
+              this.excelFileData,
+              result.data,
+              [],
+              2
+            );
+            return;
+          }
+          this._toastrService.error(result.message);
+        },
+        (error) => {
+          this._toastrService.error(error.message);
+        },
+        () => {
+          this._loadData();
+          this.fileUpload = [];
+          this.fileUploaded = [];
+        }
+      );
+  }
+
   //#endregion
 
   //#region Method
@@ -354,6 +449,24 @@ export class DynamicFormComponent implements OnInit {
       return Basic.formatDateTime(obj);
     }
     return obj;
+  }
+
+  readChooseFile() {
+    const file = this.fileUpload?.[0];
+    if (!file) return;
+
+    //read excel  with file reader & xlsx
+    const reader: FileReader = new FileReader();
+    reader.readAsBinaryString(file);
+    reader.onload = (e: any) => {
+      const binarystr: string = e.target.result;
+      const wb: XLSX.WorkBook = XLSX.read(binarystr, { type: 'binary' });
+      const wsname: string = wb.SheetNames[0];
+      const ws: XLSX.WorkSheet = wb.Sheets[wsname];
+      const data = XLSX.utils.sheet_to_json(ws);
+      this.excelFileData = data;
+      // this.excelFileData.shift();
+    };
   }
 
   //#endregion
