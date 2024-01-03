@@ -288,15 +288,14 @@ export class PopupDataComponent implements OnInit {
   }
 
   private _loadDynamicData(objClassCode: string) {
+    this.linkTableDynamic = [];
     this._dynamicService
       .getListObjectClassByParentCode('name', 'asc', objClassCode)
       .subscribe(
         (rs) => {
           let result = rs as ApiReturnModel;
           if (result.code == 0) {
-            for (let item of result.data) {
-              this.linkTableDynamic.push(item);
-            }
+            this.linkTableDynamic = result.data;
           } else {
             if (!this._authService.checkInvalidResponse(result))
               this._toastrService.error(result.message);
