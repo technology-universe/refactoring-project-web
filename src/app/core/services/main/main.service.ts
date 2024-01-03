@@ -36,6 +36,24 @@ export class MainService {
     return this.http.get(url);
   }
 
+  getListPagingObjClass(funcCode: string, sort: string, sortBy: string, searchKey:string, pageIndex: string, pageSize: string, objClassGroupId: string, hasPerm?: number){    
+    let url = this.systemApiUrl.concat(LayerConstant.LAYER_LIST_GET_LIST_PAGING)
+                                  .replace("{searchKey}", searchKey)
+                                  .replace("{sort}", sort)
+                                  .replace("{sortBy}", sortBy)
+                                  .replace("{funcCode}", funcCode)
+                                  .replace("{pageIndex}", pageIndex)
+                                  .replace("{pageSize}", pageSize)
+                                  .replace("{objClassGroupId}", objClassGroupId)
+                                  .replace("{searchKey}", searchKey);
+
+    if (!objClassGroupId) url = url.concat('&other=true');
+
+    if (typeof hasPerm == "number" && (hasPerm == 0 || hasPerm == 1)) url = url.concat("&hasPerms=" + hasPerm);
+
+    return this.http.get(url);
+  }
+
   getDetailObjClass(id: string){
     const url = this.systemApiUrl.concat(LayerConstant.LAYER_LIST_GET_DETAIL).replace("{layer_id}", id);
     return this.http.get(url);
