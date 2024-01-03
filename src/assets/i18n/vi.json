@@ -1414,6 +1414,7 @@
     "field_config-field_constraint_value": "Giá trị ràng buộc",
     "field_config-field_constraint_success": "Cấu hình ràng buộc thuộc tính thành công",
     "field_config-notify_select_layer": "Vui lòng chọn Lớp dữ liệu để cấu hình thuộc tính",
+    "dynamic_field_config-notify_select_layer": "Vui lòng chọn Lớp đối tượng để cấu hình thuộc tính",
 
     "group-obj-class-management_title": "Nhóm lớp đối tượng",
     "group-obj-class-management_title-create": "Tạo mới Nhóm lớp đối tượng",
