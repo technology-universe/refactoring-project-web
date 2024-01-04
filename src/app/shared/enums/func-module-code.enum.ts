@@ -34,4 +34,7 @@ export enum FuncModuleCode {
 
   // Phân hệ xử lý nghiệp vụ
   FMPB = 'FMPB',
+
+  // Phân hệ doanh nghiệp thuộc cụm công nghiệp
+  FMITDAE = 'FMITDAE',
 }
