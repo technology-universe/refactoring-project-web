@@ -174,8 +174,14 @@ export class ObjClassSelectionComponent implements OnInit {
   }
 
   checkAvatarUrl(str: string) {
-    if (str) return true;
-    else return false;
+    if (!str) return;
+    
+    try {
+      const url = new URL(str);
+      return true;
+    } catch (error) {
+      return false;
+    }
   }
 
   selectedStatusRow(item: any) {

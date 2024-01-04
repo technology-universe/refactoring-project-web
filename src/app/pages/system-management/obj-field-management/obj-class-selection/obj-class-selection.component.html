@@ -42,8 +42,11 @@
                                 (click)="onSelect(layer)">
                                 <td class="row">
                                     <div class="col-2">
-                                        <img *ngIf="checkAvatarUrl(layer.iconUrl)" src="{{layer.iconUrl}}" class="img-fluid layerlist-img" alt="">
-                                        <span *ngIf="!checkAvatarUrl(layer.iconUrl)" class="avatar-title bg-primary">{{layer?.name?.charAt(0) ? layer?.name?.charAt(0) : '...'}}</span>
+                                        <img *ngIf="checkAvatarUrl(layer.iconUrl) === true" src="{{layer.iconUrl}}" class="img-fluid layerlist-img" alt="">
+                                        <span *ngIf="checkAvatarUrl(layer.iconUrl) === false" class="avatar-title">
+                                            <em class="{{layer.iconUrl}} text-dark display-4"></em>
+                                        </span>
+                                        <span *ngIf="checkAvatarUrl(layer.iconUrl) === undefined" class="avatar-title bg-primary">{{layer?.name?.charAt(0) ? layer?.name?.charAt(0) : '...'}}</span>
                                     </div>
                                     <div class="col-10">
                                         <p class="title text-overflow" title="{{layer.name}}">{{layer.name}}</p>
