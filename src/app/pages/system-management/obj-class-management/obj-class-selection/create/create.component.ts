@@ -26,6 +26,7 @@ import { TranslateService } from '@ngx-translate/core';
 import { ToastrService } from 'ngx-toastr';
 import { AuthService } from '@app/core/services/auth/auth.service';
 import { DrawType } from '@app/core/map-ol/enums/drawType';
+import { FuncModuleCode } from '@app/shared/enums/func-module-code.enum';
 
 @Component({
   selector: 'create-obj-class',
@@ -245,7 +246,7 @@ export class CreateObjClassComponent implements OnInit {
   handleFuncModuleComboboxChange($event) {
     const funcModuleCode = this.funcModuleCode.value;
     this.hasShape.enable();
-    if (funcModuleCode === 'FMITCA' || funcModuleCode === 'FMCCA') {
+    if (funcModuleCode === FuncModuleCode.FMITCA || funcModuleCode === FuncModuleCode.FMCCA) {
       this.hasShape.setValue('0');
       this.hasShape.disable();
       return;
@@ -335,6 +336,9 @@ export class CreateObjClassComponent implements OnInit {
 
     if (!data) return;
 
+    const lockHasShapeField = (data.funcModuleCode === FuncModuleCode.FMITCA || data.funcModuleCode === FuncModuleCode.FMCCA);
+    if (lockHasShapeField) this.hasShape.disable();
+
     this.actionFormGroup.setValue({
       id: data.id ? data.id : '',
       code: data.code ? data.code : '',
@@ -345,7 +349,7 @@ export class CreateObjClassComponent implements OnInit {
       funcModuleCode: data.funcModuleCode ? data.funcModuleCode : '',
       hasPerm: data?.hasPerm ?? '1',
       hasTimestamp: data?.hasTimestamp ?? '0',
-      hasShape: data?.hasShape ?? '',
+      hasShape: lockHasShapeField ? '0' : data?.hasShape,
       shapeType: data?.shapeType ?? DrawType.Point,
       allowShare: data?.allowShare ?? '',
       allowStatistic: data?.allowStatistic ?? '',
