@@ -42,7 +42,7 @@
                         <thead class="table-light header-table-fix">
                             <tr class="my-auto text-center">
                                 <th class="index-col">{{'field_config-field_order' | translate}}</th>
-                                <th *ngIf="isDynamicObjClass()" class="action-col">{{'global_action' | translate}}</th>
+                                <th class="action-col">{{'global_action' | translate}}</th>
                                 <th class="row-w-30-perc">{{'field_config-field_name' | translate}}</th>
                                 <th>{{'field_config-field_code' | translate}}</th>
                                 <th class="row-w-100">{{'field_config-field_allow_statistic' | translate}}</th>
@@ -52,9 +52,31 @@
                         <tbody *ngIf="layerAttributes?.length > 0">
                             <tr *ngFor="let attr of layerAttributes | slice: (page-1) * pageSize : page * pageSize" class="text-center">
                                 <td *ngIf="attr.seqNum"><p class="mb-1">{{attr.seqNum}}</p></td>
-                                <td *ngIf="isDynamicObjClass()">
-                                    <button class="btn btn-action" title="{{'global_edit' | translate}}" (click)="openUpdateFieldName(attr)"><span class="mdi mdi-pencil text-primary"></span></button>
-                                    <button class="btn btn-action" title="{{'global_delete' | translate}}" (click)="handleModal(attr, 'delete')"><span class="mdi mdi-delete text-danger"></span> </button>
+                                <td>
+                                    <ng-container *ngIf="isDynamicObjClass()">
+                                        <button class="btn btn-action" title="{{'global_edit' | translate}}" (click)="openUpdateFieldName(attr)"><span class="mdi mdi-pencil text-primary"></span></button>
+                                        <button class="btn btn-action" title="{{'global_delete' | translate}}" (click)="handleModal(attr, 'delete')"><span class="mdi mdi-delete text-danger"></span> </button>
+                                    </ng-container>
+                                    <ng-container *ngIf="!isDynamicObjClass()">
+                                        <button
+                                        class="btn btn-action"
+                                        title="{{
+                                            'field_config-field_constraint_title' | translate
+                                        }}"
+                                        (click)="handleOpenConstraintConfigModal(attr)"
+                                        >
+                                        <span
+                                            class="mdi mdi-cog-transfer text-warning"
+                                        ></span>
+                                        </button>
+                                        <button
+                                        class="btn btn-action"
+                                        title="{{ 'global_edit' | translate }}"
+                                        (click)="handleOpenUpdateFieldName(attr)"
+                                        >
+                                        <span class="mdi mdi-pencil text-primary"></span>
+                                        </button>
+                                    </ng-container>
                                 </td>
                                 <td *ngIf="!attr.seqNum" class="not-found-content"><em>{{'global_no-infor' | translate}}</em></td>
                                 <td>
@@ -90,3 +112,6 @@
 <create (onCreateSuccess)="onUpdateSuccess('create')"></create>
 <confirm-modal (onClick)="submit($event)" [title]="title" [content]="subTitle" [type]="modalType"></confirm-modal>
 <confirm-modal #handleStatus3Modal (onClick)="submit3($event)" title="Bạn đã chắc chắn tạo bảng dữ liệu" type="create"></confirm-modal>
+<constraint-config
+  (onUpdateSuccess)="handleUpdateSuccess()"
+></constraint-config>

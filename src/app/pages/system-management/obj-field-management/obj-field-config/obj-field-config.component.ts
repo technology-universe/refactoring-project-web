@@ -26,6 +26,8 @@ export class ObjFieldConfigComponent implements OnInit {
   @ViewChild(UpdateComponent) _updateModal: UpdateComponent;
   @ViewChild(ConfirmModalComponent) confirmModal;
   @ViewChild('handleStatus3Modal') handleStatus3Modal:ConfirmModalComponent;
+  @ViewChild(ConstraintConfigComponent)
+  _constraintConfigModal: ConstraintConfigComponent;
   @Output() onCreate_Table_Field = new EventEmitter();
 
   scrollbarConfig: PerfectScrollbarConfigInterface =  { suppressScrollX: false };
@@ -44,8 +46,8 @@ export class ObjFieldConfigComponent implements OnInit {
   title: string;
   subTitle: string;
   modalType: string;
-  constructor(public authService: AuthService, public activatedRoute: ActivatedRoute, public layerListService:LayerListService,
-    public toast: ToastrService, public translate: TranslateService, public basicService: BasicService) { }
+  constructor(public _authService: AuthService, public activatedRoute: ActivatedRoute, public _layerListService:LayerListService,
+    public _toastrService: ToastrService, public translate: TranslateService, public basicService: BasicService) { }
 
   ngOnInit(): void {
   }
@@ -69,17 +71,17 @@ export class ObjFieldConfigComponent implements OnInit {
 
   getList(layerCode: string, layerSubCode: string, searchKey: string) {
     const api = !this.isDynamicObjClass() ?
-    this.layerListService.getLayerFieldsWithSearch(layerCode, layerSubCode, searchKey) :
-    this.layerListService.getLayerFieldsWithSearchV2(layerCode, layerSubCode, searchKey);
+    this._layerListService.getLayerFieldsWithSearch(layerCode, layerSubCode, searchKey) :
+    this._layerListService.getLayerFieldsWithSearchV2(layerCode, layerSubCode, searchKey);
     api.subscribe(rs => {
       let result = rs as ApiReturnModel;
       if (result.code == 0) {
         this.layerAttributes = result.data as LayerFieldsModel[];
       } else {
-        if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
+        if (!this._authService.checkInvalidResponse(result)) this._toastrService.error(result.message);
       }
     }, error => {
-      this.toast.error(error.message);
+      this._toastrService.error(error.message);
     })
   }
 
@@ -186,44 +188,44 @@ export class ObjFieldConfigComponent implements OnInit {
     let data = {
       objClassCode: objClassCode
     }
-    this.layerListService.createTableObj(data).subscribe(rs=>{
+    this._layerListService.createTableObj(data).subscribe(rs=>{
       let result = rs as ApiReturnModel;
       if(result.code == 0){
-        this.toast.success(this.translate.instant('obj-class-management_table-create_success'));
+        this._toastrService.success(this.translate.instant('obj-class-management_table-create_success'));
         this.onUpdateSuccess('CreateTable')
       } else {
-        if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
+        if (!this._authService.checkInvalidResponse(result)) this._toastrService.error(result.message);
       }
     }, error => {
-      this.toast.error(error.message);
+      this._toastrService.error(error.message);
     })
   }
 
   deleteObjFile(id: string, objClassCode: string){
-  this.layerListService.deleteLayerFieldV2(id, objClassCode).subscribe(rs => {
+  this._layerListService.deleteLayerFieldV2(id, objClassCode).subscribe(rs => {
     let result = rs as ApiReturnModel;
     if (result.code == 0) {
-      this.toast.success(this.translate.instant('obj-class-management-field_obj_field_delete_success_title'));
+      this._toastrService.success(this.translate.instant('obj-class-management-field_obj_field_delete_success_title'));
       this.onUpdateSuccess('delete')
     } else {
-      if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
+      if (!this._authService.checkInvalidResponse(result)) this._toastrService.error(result.message);
     }
   }, error => {
-    this.toast.error(error.message);
+    this._toastrService.error(error.message);
   })
  }
 
  standardizeTable(data: any) {
-   this.layerListService.standardizeTable(data).subscribe(rs=>{
+   this._layerListService.standardizeTable(data).subscribe(rs=>{
      const result = rs as ApiReturnModel;
      if(result.code == 0){
-       this.toast.success(this.translate.instant('obj-class-management_table-standardize_success'));
+       this._toastrService.success(this.translate.instant('obj-class-management_table-standardize_success'));
        this.getList(this.selectedLayer.code, this.selectedLayer.subCode, this.searchKey);
      } else {
-       if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
+       if (!this._authService.checkInvalidResponse(result)) this._toastrService.error(result.message);
      }
    }, error => {
-     this.toast.error(error.message);
+     this._toastrService.error(error.message);
    })
  }
 
@@ -231,4 +233,38 @@ export class ObjFieldConfigComponent implements OnInit {
   return this.selectedLayer?.type === ModelType.Dynamic;
  }
 
+ handleOpenUpdateFieldName(objField: LayerFieldsModel) {
+    this._updateModal.open(objField);
+  }
+
+  handleOpenConstraintConfigModal(objField: LayerFieldsModel) {
+    this._constraintConfigModal.open(this.selectedLayer, objField);
+  }
+
+  handleUpdateSuccess() {
+    this._getList(
+      this.selectedLayer.code,
+      this.selectedLayer.subCode,
+      this.searchKey
+    );
+  }
+
+  private _getList(layerCode: string, layerSubCode: string, searchKey: string) {
+    this._layerListService
+      .getLayerFieldsWithSearch(layerCode, layerSubCode, searchKey)
+      .subscribe(
+        (rs) => {
+          let result = rs as ApiReturnModel;
+          if (result.code == 0) {
+            this.layerAttributes = result.data as LayerFieldsModel[];
+          } else {
+            if (!this._authService.checkInvalidResponse(result))
+              this._toastrService.error(result.message);
+          }
+        },
+        (error) => {
+          this._toastrService.error(error.message);
+        }
+      );
+  }
 }

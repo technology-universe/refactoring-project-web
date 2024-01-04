@@ -35,7 +35,7 @@ export class ConstraintConfigComponent implements OnInit {
   selectedParentFieldCode: string = "";
   selectedParentValueCodes: string[] = [];
 
-  constructor(private routerService: Router,public authService: AuthService, private layerListService: LayerListService, public toast: ToastrService, public translate: TranslateService, 
+  constructor(public authService: AuthService, private layerListService: LayerListService, public toast: ToastrService, public translate: TranslateService, 
     private modalService: NgbModal, private criteriaConfigService: CriteriaConfigService) { 
     if (!this.size) this.size = 'md'; //size: sm, md, lg
   }
@@ -45,14 +45,12 @@ export class ConstraintConfigComponent implements OnInit {
 
   
   clickLink(){
-    this.routerService.navigate(['system-management/obj-class'], {queryParams: {}});
-
-    // let data = {
-    //   "appliedFields": ["parentCode", "parentCondition"],
-    //   "parentCode": this.selectedParentFieldCode,
-    //   "parentCondition": this.selectedParentValueCodes.length > 0 ? JSON.stringify(this.selectedParentValueCodes) : ""
-    // };
-    // this.submit(this.id, data);
+    let data = {
+      "appliedFields": ["parentCode", "parentCondition"],
+      "parentCode": this.selectedParentFieldCode,
+      "parentCondition": this.selectedParentValueCodes.length > 0 ? JSON.stringify(this.selectedParentValueCodes) : ""
+    };
+    this.submit(this.id, data);
   }
 
   isDisabledSubmitBtn(){
