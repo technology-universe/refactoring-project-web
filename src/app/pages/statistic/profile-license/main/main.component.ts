@@ -423,7 +423,7 @@ export class MainComponent implements OnInit {
     this.validFrom.format = false;
     this.validTo.format = false;
     this.validAll = false;
-    this._selectboxDepartment.refresh();
+    this._selectboxDepartment?.refresh();
     if (this._selectboxProcedure != undefined) { this._selectboxProcedure.refresh(); }
     if (this._selectboxTypeObjCert != undefined) { this._selectboxTypeObjCert.refresh(); }
 
