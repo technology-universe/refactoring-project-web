@@ -21,7 +21,7 @@
                                 <button class="btn btn-primary" (click)="createObjField()" ><em class="mdi mdi-plus"></em>
                                     {{"global_create" | translate}}
                                 </button>
-                                <button *ngIf="selectedLayerStatusCode && selectedLayerStatusCode != '1'" (click)="handleModal(selectedLayer,'create')" class="btn btn-primary">
+                                <button *ngIf="selectedLayerStatusCode && selectedLayerStatusCode != TABLE_STATUS.CreatedAndUpdated" (click)="handleModal(selectedLayer,'create')" class="btn btn-primary">
                                     <em class="mdi mdi-table-plus"></em>
                                     {{"obj-class-management_title_table-create" | translate}}
                                 </button>

@@ -14,6 +14,7 @@ import { ConstraintConfigComponent } from './constraint-config/constraint-config
 import { CreateComponent } from './create/create.component';
 import { ConfirmModalComponent } from '@app/reused/confirm-modal/confirm-modal.component';
 import { ModelType } from '@app/shared/enums/model-type.enum';
+import { TableStatus } from '@app/shared/enums/table-status.enum';
 
 @Component({
   selector: 'obj-field-config',
@@ -39,8 +40,9 @@ export class ObjFieldConfigComponent implements OnInit {
   pageSize: number = 10;
   page: number = 1;
 
+  readonly TABLE_STATUS = TableStatus;
   selectedLayer: LayerListModel;
-  selectedLayerStatusCode: string = '0';
+  selectedLayerStatusCode: TableStatus = TableStatus.NotCreated;
   layerAttributes: LayerFieldsModel[] = [];
   //delete Modal
   title: string;
@@ -57,14 +59,14 @@ export class ObjFieldConfigComponent implements OnInit {
   onSubscribeSelectedLayer(layer: LayerListModel){
     if(layer.code != 'null'){
       this.selectedLayer = layer;
-      this.selectedLayerStatusCode = this.selectedLayer.status ? this.selectedLayer.status.code : '0';
+      this.selectedLayerStatusCode = this.selectedLayer.tableStatus ? this.selectedLayer.tableStatus.code as TableStatus : TableStatus.NotCreated;
       this.page = 1;
       this.searchKey = "";
       this._searchbox.refresh();
       this.getList(this.selectedLayer.code, this.selectedLayer.subCode, this.searchKey);
     }else{
       this.layerAttributes = [];
-      this.selectedLayerStatusCode = '';
+      this.selectedLayerStatusCode = TableStatus.NotCreated;
     }
     
   }
@@ -99,7 +101,7 @@ export class ObjFieldConfigComponent implements OnInit {
   }
 
   onUpdateSuccess(handlechange:string){
-    if(this.selectedLayerStatusCode == '1'){
+    if(this.selectedLayerStatusCode == TableStatus.CreatedAndUpdated){
       this.onCreate_Table_Field.emit();
     }
     else{
@@ -115,15 +117,15 @@ export class ObjFieldConfigComponent implements OnInit {
   handleModal(model:any, type:string){
     if(type=='create'){
       switch(this.selectedLayerStatusCode){
-        case '0':
+        case TableStatus.NotCreated:
           this.title = "obj-class-management_table-create_confirm_title";
           this.subTitle = "obj-class-management_table-create_confirm_content";
           break;
-        case '2':
+        case TableStatus.AddingColumn:
           this.title = "obj-class-management_table-create_confirm_title";
           this.subTitle = "obj-class-management_table-create_waiting-add_title";
           break;
-        case '3':
+        case TableStatus.DeletingColumn:
           this.title = "obj-class-management_table-create_waiting-delete_title";
           this.subTitle = "obj-class-management_table-create_waiting-delete_content";
           break;
@@ -168,7 +170,7 @@ export class ObjFieldConfigComponent implements OnInit {
 
     this.confirmModal.close();
     if($event.type == 'create'){ // tạo mới bảng dữ liệu
-      if(this.selectedLayerStatusCode == '3'){  // đang chờ cập nhật xóa thuộc tính
+      if(this.selectedLayerStatusCode == TableStatus.DeletingColumn){  // đang chờ cập nhật xóa thuộc tính
         this.handleStatus3Modal.open(data)
       }
       else{
