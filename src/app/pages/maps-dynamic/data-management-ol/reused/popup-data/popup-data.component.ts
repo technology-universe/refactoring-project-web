@@ -31,6 +31,7 @@ import { BasicService } from '@app/core/services/basic/basic.service';
 import { FuncModuleCode } from '@app/shared/enums/func-module-code.enum';
 import { DynamicByAreaService } from '@app/core/services/dynamic/dynamic-by-area.service';
 import { DynamicService } from '@app/core/services/dynamic/dynamic.service';
+import { TableStatus } from '@app/shared/enums/table-status.enum';
 
 @Component({
   selector: 'popup-data',
@@ -290,7 +291,7 @@ export class PopupDataComponent implements OnInit {
   private _loadDynamicData(objClassCode: string) {
     this.linkTableDynamic = [];
     this._dynamicService
-      .getListObjectClassByParentCode('name', 'asc', objClassCode)
+      .getListObjectClassByParentCode('name', 'asc', TableStatus.CreatedAndUpdated, objClassCode)
       .subscribe(
         (rs) => {
           let result = rs as ApiReturnModel;

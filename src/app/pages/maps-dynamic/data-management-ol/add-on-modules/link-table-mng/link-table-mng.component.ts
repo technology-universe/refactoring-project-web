@@ -19,7 +19,11 @@ import {
 import { ToastrService } from 'ngx-toastr';
 import { TranslateService } from '@ngx-translate/core';
 import { PerfectScrollbarConfigInterface } from 'ngx-perfect-scrollbar';
-import { ApiReturnModel, KeyValueModel } from '@shared/models/global.model';
+import {
+  ApiReturnModel,
+  KeyValueModel,
+  ShapeModel,
+} from '@shared/models/global.model';
 import { ConfirmModalComponent } from '@reused/confirm-modal/confirm-modal.component';
 import { Basic } from '@app/core/lib/basic';
 import { AuthService } from '@core/services/auth/auth.service';
@@ -88,17 +92,7 @@ export class LinkTableMngComponent implements OnInit {
   childData: ChildTableModel = new ChildTableModel();
   childLayer: LayerListModel = new LayerListModel();
   childFields: any[] = [];
-  notShowingFields: string[] = [
-    'code',
-    'businesscode',
-    'id',
-    'createdat',
-    'updatedat',
-    'statusupdat',
-    'shape',
-    'objectid',
-    'chemicaldangers',
-  ];
+  notShowingFields: string[] = [];
 
   parentLayer: LayerListModel = new LayerListModel();
   showingData: any[] = [];
@@ -211,7 +205,11 @@ export class LinkTableMngComponent implements OnInit {
       parentData: this.parentData,
       parentLayer: this.parentLayer,
     };
-    this._mapModal.open(data.shape, this.childData, data, parent);
+    const coordinate = this._basicService.getDynamicArrayGeoValue(data.Shape);
+    const shape = new ShapeModel();
+    shape.coordinates = coordinate;
+    shape.type = data.Shape.startsWith('POINT') ? 'GeoPoint' : 'GeoPolygon';
+    this._mapModal.open(shape, this.childData, data, parent);
   }
 
   handleViewChild(childObjClassCode: string, data: any) {
@@ -293,7 +291,7 @@ export class LinkTableMngComponent implements OnInit {
           let result = rs as ApiReturnModel;
           if (result.code == 0) {
             this.childFields = result.data;
-            this.customChildField();
+            // this.customChildField();
           } else {
             if (!this._authService.checkInvalidResponse(result))
               this._toastrService.error(result.message);
@@ -352,15 +350,24 @@ export class LinkTableMngComponent implements OnInit {
     const objClassSubCode = '';
     const parentObjClassCode = parentCode ?? '';
 
+    // this._dynamicByAreaService
+    //   .getObjectGroupByParentObjectClassCode(
+    //     sortBy,
+    //     sortOrder,
+    //     objClassCode,
+    //     objClassSubCode,
+    //     this._FUNC_MODULE_CODE,
+    //     searchKey,
+    //     parentObjClassCode
+    //   )
     this._dynamicByAreaService
-      .getObjectGroupByParentObjectClassCode(
+      .getListObject(
         sortBy,
         sortOrder,
         objClassCode,
-        objClassSubCode,
+        '',
         this._FUNC_MODULE_CODE,
-        searchKey,
-        parentObjClassCode
+        this.searchKey
       )
       .subscribe(
         (rs) => {

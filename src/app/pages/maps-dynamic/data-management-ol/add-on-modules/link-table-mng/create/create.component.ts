@@ -58,33 +58,8 @@ export class CreateComponent implements OnInit {
 
   //#region Variable
 
-  private _notShowingFieldCreate: string[] = [
-    'id',
-    'createdat',
-    'code',
-    'businesscode',
-    'updatedat',
-    'statusupdat',
-    'shape',
-    'district',
-    'ward',
-    'objectid',
-    'typecode',
-    'censorshipstatus',
-  ];
-  private _notShowingFieldUpdate: string[] = [
-    'id',
-    'createdat',
-    'code',
-    'businesscode',
-    'updatedat',
-    'statusupdat',
-    'shape',
-    'district',
-    'ward',
-    'objectid',
-    'typecode',
-  ];
+  private _notShowingFieldCreate: string[] = [];
+  private _notShowingFieldUpdate: string[] = [];
   private _notShowingField: string[] = [];
 
   // scrollbarConfig: PerfectScrollbarConfigInterface = { suppressScrollX: false };
@@ -149,15 +124,6 @@ export class CreateComponent implements OnInit {
 
   handleFormChange($event) {
     this._returnData = $event;
-    if (
-      this._returnData[this.censorshipStatusSub] &&
-      this._returnData[this.censorshipStatusSub].value == '2'
-    ) {
-      this.isCollapsed = false;
-      // this.refuseReason = '';
-    } else {
-      this.isCollapsed = true;
-    }
   }
 
   handleSubmit() {
@@ -168,61 +134,26 @@ export class CreateComponent implements OnInit {
       let data = !this._basicService.isActiveForDynamic()
         ? AutoFormProcess.ProcessingDataToObject(this._returnData)
         : AutoFormProcessDynamic.ProcessingDataToObject(this._returnData);
-      data['Code'] = this.parentCode;
-      if (this.parentBusinessCode)
-        data['BusinessCode'] = this.parentBusinessCode;
-      if (this.coords) {
-        let lnglatArr = this.coords.split(',');
-        if (
-          this.isCreateModal ||
-          (!this.isCreateModal &&
-            ((this.mapShape?.coordinates &&
-              parseFloat(lnglatArr[0]) != this.mapShape?.coordinates[0] &&
-              parseFloat(lnglatArr[1]) != this.mapShape?.coordinates[1]) ||
-              !this.mapShape?.coordinates))
-        ) {
-          data['Shape'] = {
-            type: 'Point',
-            coordinates: [parseFloat(lnglatArr[0]), parseFloat(lnglatArr[1])],
-          };
-          data['District'] = {
-            code:
-              this.mapClicked.district && this.mapClicked.district.code
-                ? this.mapClicked.district.code
-                : null,
-          };
-          data['Ward'] = {
-            code:
-              this.mapClicked.ward && this.mapClicked.ward.code
-                ? this.mapClicked.ward.code
-                : null,
-          };
+      data['parentObjClassCode'] = this.parentCode;
+
+      const items = Object.entries(this._returnData);
+      for (const item of items) {
+        const key = item[0];
+        const value = item[1];
+        const type = value?.type;
+        const val = value?.value;
+        if (['GeoPoint', 'GeoPolygon'].includes(type)) {
+          const geoValue = this._basicService.getDynamicStringGeoValue(
+            val?.coordinates,
+            type
+          );
+          data[key] = geoValue;
         }
       }
 
       if (this.isCreateModal) {
-        if (!this._basicService.isActiveForDynamic()) {
-          data[this.censorshipStatusCodeSub] = '1';
-        } else {
-          data[this.censorshipStatusSub] = {
-            code: '1',
-          };
-        }
         this._create(data);
       } else {
-        if (data['Year'] && data['Year'] == this.showingData.year) {
-          delete data['Year'];
-        }
-        if (
-          !this._basicService.isActiveForDynamic() &&
-          data[this.censorshipStatusSub]
-        ) {
-          data[this.censorshipStatusCodeSub] =
-            data[this.censorshipStatusSub].code;
-          // if(data[this.censorshipStatusSub].code == '2' && this.refuseReason){
-          //   data['RefuseReason'] = this.refuseReason;
-          // }
-        }
         this._update(this.updateDataId, data);
       }
     } else {
@@ -357,8 +288,11 @@ export class CreateComponent implements OnInit {
             if (this.isShowMap) {
               if (this.isCreateModal) this.mapShape = new ShapeModel();
               else {
+                const geoValue = this._basicService.getDynamicArrayGeoValue(
+                  this.showingData.Shape
+                );
                 this.mapShape = this.showingData
-                  ? this.showingData.shape
+                  ? { type: DrawType.Point, coordinates: geoValue }
                   : new ShapeModel();
                 if (this.mapShape?.coordinates)
                   this.coords =
