@@ -62,7 +62,10 @@
               <em class="mdi mdi-file-download"></em>
               {{ 'global_export_excel_template' | translate }}
             </button>
-            <button class="btn btn-success" (click)="handleOpenImportExcelModal($event)">
+            <button
+              class="btn btn-success"
+              (click)="handleOpenImportExcelModal($event)"
+            >
               <em class="mdi mdi-file-upload"></em>
               {{ 'global_import_excel' | translate }}
             </button>
@@ -137,6 +140,15 @@
                       >
                         <span class="mdi mdi-delete text-danger"></span>
                       </button>
+                      <ng-container *ngFor="let item of linkData">
+                        <button
+                          class="btn btn-action"
+                          [title]="item.name"
+                          (click)="handleGoToLinkPage(item)"
+                        >
+                          <span [class]="item.iconUrl"></span>
+                        </button>
+                      </ng-container>
                     </td>
                     <td *ngFor="let dynamicObjField of dynamicObjFields">
                       <app-content-view

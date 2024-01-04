@@ -35,6 +35,7 @@ export class CreateComponent implements OnInit {
 
   //#region Variable
 
+  dynamicParentObjClassCode: string;
   dynamicObjClassCode: string;
   dynamicObjClass: LayerListModel = new LayerListModel();
   dynamicObjFields: ObjFieldDynModel[] = [];
@@ -59,6 +60,7 @@ export class CreateComponent implements OnInit {
     private _translateService: TranslateService
   ) {
     this._activatedRoute.params.subscribe((params) => {
+      this.dynamicParentObjClassCode = params.parentCode;
       this.dynamicObjClassCode = params.code;
       this.dataId = params.id;
       this.isCreatePage = !this.dataId;
@@ -259,8 +261,13 @@ export class CreateComponent implements OnInit {
   //#region Method
 
   back() {
+    const urls = [
+      this.ROUTE_DYNAMIC_FORM,
+      this.dynamicParentObjClassCode,
+      this.dynamicObjClassCode,
+    ];
     this._basicService.backToPreviousPage(
-      `${this.ROUTE_DYNAMIC_FORM}/${this.dynamicObjClassCode}`
+      urls?.filter((item) => item !== undefined && item !== null)?.join('/')
     );
   }
 

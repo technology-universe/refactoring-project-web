@@ -33,6 +33,7 @@ export class DetailComponent implements OnInit {
 
   //#region Variable
 
+  dynamicParentObjClassCode: string;
   dynamicObjClassCode: string;
   dynamicObjClass: LayerListModel = new LayerListModel();
   dynamicObjFields: ObjFieldDynModel[] = [];
@@ -54,6 +55,7 @@ export class DetailComponent implements OnInit {
     private _basicService: BasicService
   ) {
     this._activatedRoute.params.subscribe((params) => {
+      this.dynamicParentObjClassCode = params.parentCode;
       this.dynamicObjClassCode = params.code;
       this.dataId = params.id;
     });
@@ -171,8 +173,13 @@ export class DetailComponent implements OnInit {
   //#region Method
 
   back() {
+    const urls = [
+      this.ROUTE_DYNAMIC_FORM,
+      this.dynamicParentObjClassCode,
+      this.dynamicObjClassCode,
+    ];
     this._basicService.backToPreviousPage(
-      `${this.ROUTE_DYNAMIC_FORM}/${this.dynamicObjClassCode}`
+      urls?.filter((item) => item !== undefined && item !== null)?.join('/')
     );
   }
 
