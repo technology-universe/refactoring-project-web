@@ -27,7 +27,7 @@ export class ObjClassSelectionComponent implements OnInit {
   listLayers: LayerListModel[] = [];
   get listShowingLayers(): LayerListModel[] {
     return this.listLayers?.filter(
-      (layer) => layer?.tableStatus?.code === this.tableStatus
+      (layer) => this.tableStatus.includes(layer?.tableStatus?.code)
     );
   }
 
