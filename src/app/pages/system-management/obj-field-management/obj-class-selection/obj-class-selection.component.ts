@@ -116,14 +116,21 @@ export class ObjClassSelectionComponent implements OnInit {
   }
 
   loadData() {
-    // this.layerListService.getListByFuncCodeV2("", "asc", "funcModuleCode", this.searchKey, this.tableStatus)
     this.layerListService
-      .getListByFuncCode(
+      .getListByFuncCodeV2(
         this._FUNC_MODULE_CODES.join(','),
         'asc',
         'funcModuleCode',
-        this.searchKey
+        this.searchKey,
+        this.tableStatus
       )
+      // this.layerListService
+      //   .getListByFuncCode(
+      //     this._FUNC_MODULE_CODES.join(','),
+      //     'asc',
+      //     'funcModuleCode',
+      //     this.searchKey
+      //   )
       .subscribe(
         (rs) => {
           const result = rs as ApiReturnModel;
