@@ -327,25 +327,25 @@ export class ObjClassManagementComponent implements OnInit {
     const pageIndex = this.objClassPagination.pageIndex.toString();
     const pageSize = this.objClassPagination.pageSize.toString();
     const searchKey = this.objClassPagination.searchKey;
-    // this._mainService
-    //   .getListPagingObjClassV2(
-    //     groupId,
-    //     sortBy,
-    //     sortOrder,
-    //     pageIndex,
-    //     pageSize,
-    //     searchKey
-    //   )
     this._mainService
-      .getListPagingObjClass(
-        '',
-        sortOrder,
+      .getListPagingObjClassV2(
+        groupId,
         sortBy,
-        searchKey,
+        sortOrder,
         pageIndex,
         pageSize,
-        groupId
+        searchKey
       )
+      // this._mainService
+      //   .getListPagingObjClass(
+      //     '',
+      //     sortOrder,
+      //     sortBy,
+      //     searchKey,
+      //     pageIndex,
+      //     pageSize,
+      //     groupId
+      //   )
       .subscribe(
         (rs) => {
           const result = rs as ApiReturnModel;
@@ -368,24 +368,24 @@ export class ObjClassManagementComponent implements OnInit {
     const pageIndex = this.objClassPagination.pageIndex.toString();
     const pageSize = this.objClassPagination.pageSize.toString();
     const searchKey = this.objClassPagination.searchKey;
-    // this._mainService
-    //   .getListPagingObjClassV2ByOtherGroup(
-    //     sortBy,
-    //     sortOrder,
-    //     pageIndex,
-    //     pageSize,
-    //     searchKey
-    //   )
     this._mainService
-      .getListPagingObjClass(
-        '',
-        sortOrder,
+      .getListPagingObjClassV2ByOtherGroup(
         sortBy,
-        searchKey,
+        sortOrder,
         pageIndex,
         pageSize,
-        ''
+        searchKey
       )
+      // this._mainService
+      //   .getListPagingObjClass(
+      //     '',
+      //     sortOrder,
+      //     sortBy,
+      //     searchKey,
+      //     pageIndex,
+      //     pageSize,
+      //     ''
+      //   )
       .subscribe(
         (rs) => {
           const result = rs as ApiReturnModel;
