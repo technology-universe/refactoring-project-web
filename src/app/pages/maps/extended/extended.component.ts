@@ -86,8 +86,10 @@ export class ExtendedComponent implements OnInit {
   //#region Data
 
   private _loadData() {
-    this._layerListService
-      .getListByFuncCode(this._FUNC_MODULE_CODES, 'asc', 'name', '')
+    // this._layerListService
+    //   .getListByFuncCode(this._FUNC_MODULE_CODES, 'asc', 'name', '')
+    this._dynamicService
+      .getListObjectClass('name', 'asc', '', '', this._FUNC_MODULE_CODES)
       .subscribe(
         (rs) => {
           let result = rs as ApiReturnModel;
