@@ -336,6 +336,16 @@ export class ObjClassManagementComponent implements OnInit {
         pageSize,
         searchKey
       )
+      // this._mainService
+      //   .getListPagingObjClass(
+      //     '',
+      //     sortOrder,
+      //     sortBy,
+      //     searchKey,
+      //     pageIndex,
+      //     pageSize,
+      //     groupId
+      //   )
       .subscribe(
         (rs) => {
           const result = rs as ApiReturnModel;
@@ -366,6 +376,16 @@ export class ObjClassManagementComponent implements OnInit {
         pageSize,
         searchKey
       )
+      // this._mainService
+      //   .getListPagingObjClass(
+      //     '',
+      //     sortOrder,
+      //     sortBy,
+      //     searchKey,
+      //     pageIndex,
+      //     pageSize,
+      //     ''
+      //   )
       .subscribe(
         (rs) => {
           const result = rs as ApiReturnModel;

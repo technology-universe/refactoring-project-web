@@ -235,7 +235,23 @@ export class LgspConnectPermissionComponent implements OnInit {
       allowView: checkView ? 1 : 0,
     } as LgspPermissionUpdateCreate;
 
-    this.Perm_update(data);
+    this.Perm_update(data).subscribe(
+      (rs) => {
+        let result = rs as ApiReturnModel;
+        if (result.code == 0) {
+          this.toast.success(
+            this.translate.instant('lgsp-perm_action_success')
+          );
+          this.loadPermissionByLgspId(this.lgspId);
+        } else {
+          if (!this.authService.checkInvalidResponse(result))
+            this.toast.error(result.message);
+        }
+      },
+      (error) => {
+        this.toast.error(error.message);
+      }
+    );
   }
 
   Perm_checkboxAll(action: string) {
@@ -244,7 +260,7 @@ export class LgspConnectPermissionComponent implements OnInit {
       let arr = [];
       for (let objClass of this.showingData) {
         for (let perm of this.listPermissionByLgspId) {
-          if (objClass.id == perm.objClass.id) arr.push(perm);
+          if (objClass?.id == perm?.objClass?.id) arr.push(perm);
         }
       }
       if (arr.length > 0 && arr.length >= this.showingData.length) {
@@ -319,23 +335,6 @@ export class LgspConnectPermissionComponent implements OnInit {
 
   Perm_update(data: LgspPermissionUpdateCreate) {
     return this.lgspService.Perm_update(data);
-    // .subscribe(
-    //   (rs) => {
-    //     let result = rs as ApiReturnModel;
-    //     if (result.code == 0) {
-    //       this.toast.success(
-    //         this.translate.instant('lgsp-perm_action_success')
-    //       );
-    //       this.loadPermissionByLgspId(this.lgspId);
-    //     } else {
-    //       if (!this.authService.checkInvalidResponse(result))
-    //         this.toast.error(result.message);
-    //     }
-    //   },
-    //   (error) => {
-    //     this.toast.error(error.message);
-    //   }
-    // );
   }
   //#endregion
 }

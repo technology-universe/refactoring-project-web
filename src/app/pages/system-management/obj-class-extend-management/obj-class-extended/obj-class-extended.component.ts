@@ -13,6 +13,7 @@ import { ListPagingModel } from '@app/shared/models/global.model';
 import { FuncModuleModel } from '../../shared/models/permission.model';
 import { Router } from '@angular/router';
 import { LayerListModel } from '@shared/models/layerlist.model';
+import { TABLE_STATUS } from '@app/shared/enums/table-status.enum';
 
 @Component({
   selector: 'obj-class-extended',
@@ -20,20 +21,7 @@ import { LayerListModel } from '@shared/models/layerlist.model';
   styleUrls: ['./obj-class-extended.component.scss']
 })
 export class ObjClassExtendedComponent implements OnInit {
-  showStatusData:any[] = [
-    {
-      code:'0',
-      name:'Chưa tạo bảng'
-    },
-    {
-      code:'1',
-      name:'Đã tạo bảng'
-    },
-    {
-      code:'2',
-      name:'Chờ cập nhật'
-    }
-  ]
+  showStatusData:any[] = TABLE_STATUS;
   @Input()
   set listObjClassPaging(value: ListPagingModel) {
     this.listObjClass = value?.content ?? [];

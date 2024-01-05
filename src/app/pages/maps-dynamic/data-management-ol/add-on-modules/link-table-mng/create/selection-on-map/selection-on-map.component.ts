@@ -245,7 +245,7 @@ export class SelectionOnMapComponent implements AfterViewInit {
           if (result.code == 0) {
             let data = result.data as LayerListModel[];
             for (let oc of data) {
-              if (oc.code.toLowerCase() === layerCode.toLowerCase()) {
+              if (oc?.code?.toLowerCase() === layerCode?.toLowerCase()) {
                 this.childLayer = oc;
                 break;
               }

@@ -61,6 +61,9 @@ import { debounceTime, delay, distinctUntilChanged } from 'rxjs/operators';
 import { FuncModuleCode } from '@app/shared/enums/func-module-code.enum';
 import { DynamicByAreaService } from '@app/core/services/dynamic/dynamic-by-area.service';
 import { DynamicService } from '@app/core/services/dynamic/dynamic.service';
+import { LayerListService } from '@app/core/services/layerlist/layerlist.service';
+import { ModelType } from '@app/shared/enums/model-type.enum';
+import { TableStatus } from '@app/shared/enums/table-status.enum';
 
 @Component({
   selector: 'app-main',
@@ -201,7 +204,8 @@ export class MainComponent implements AfterViewInit {
     private _basicService: BasicService,
     private _activatedRoute: ActivatedRoute,
     private _dynamicByAreaService: DynamicByAreaService,
-    private _dynamicService: DynamicService
+    private _dynamicService: DynamicService,
+    private _layerListService: LayerListService
   ) {
     //check permission
     this._isAdmin = this._authService.isAdmin();
@@ -1625,17 +1629,20 @@ export class MainComponent implements AfterViewInit {
         // x: mouseStart.x - sidebarWidth,
         // y: mouseStart.y,
       };
-      html2canvas(screenshot, config).then(function (canvas) {
-        canvas.toBlob(function (blob) {
-          const link = document.createElement('a');
-          link.download = 'screenshot.png';
-          link.href = URL.createObjectURL(blob);
-          link.click();
-        }, 'image/png');
-        sidebar.removeAttribute('style');
-      }).catch(console.error).finally(() => {
-        self.isCapturing = false;
-      });
+      html2canvas(screenshot, config)
+        .then(function (canvas) {
+          canvas.toBlob(function (blob) {
+            const link = document.createElement('a');
+            link.download = 'screenshot.png';
+            link.href = URL.createObjectURL(blob);
+            link.click();
+          }, 'image/png');
+          sidebar.removeAttribute('style');
+        })
+        .catch(console.error)
+        .finally(() => {
+          self.isCapturing = false;
+        });
     };
     i.src = $event;
   }
@@ -1647,46 +1654,42 @@ export class MainComponent implements AfterViewInit {
   //#region Data
 
   private _getListLayer() {
-    const sortBy = 'seqNum';
-    const sortOrder = 'asc';
-    const objClassCode = '';
-    const objClassSubCode = '';
-
-    this._dynamicByAreaService
-      .getListObjectClass(
-        sortBy,
-        sortOrder,
-        objClassCode,
-        objClassSubCode,
-        this._FUNC_MODULE_CODE
-      )
-      .subscribe(
-        (rs) => {
-          const result = rs as ApiReturnModel;
-          if (result.code == 0) {
-            this.listLayers = result.data as LayerListModel[];
-            this.sortedListLayers = [...this.listLayers].sort((curr, prev) =>
-              curr.shapeType < prev.shapeType
-                ? 1
-                : curr.shapeType > prev.shapeType
-                ? -1
-                : 0
-            );
-            this.sortedListLayers = this.sortedListLayers.map((element) => {
-              const subCode = element.subCode ? '_' + element.subCode : '';
-              element.codeOnDb = element.codeOnDb + subCode;
-              return element;
-            });
-            this._registryDataLayer();
-          } else {
-            if (!this._authService.checkInvalidResponse(result))
-              this._toastrService.error(result.message);
-          }
-        },
-        (error) => {
-          this._toastrService.error(error.message);
+    // const sortBy = 'seqNum';
+    // const sortOrder = 'asc';
+    // const objClassCode = '';
+    // const objClassSubCode = '';
+    this._layerListService.getListFMITDA('').subscribe(
+      (rs) => {
+        const result = rs as ApiReturnModel;
+        if (result.code == 0) {
+          this.listLayers = result.data as LayerListModel[];
+          this.listLayers = this.listLayers.filter(
+            (layer) =>
+              layer.type === ModelType.Dynamic &&
+              layer?.tableStatus?.code == TableStatus.CreatedAndUpdated
+          );
+          this.sortedListLayers = [...this.listLayers].sort((curr, prev) =>
+            curr.shapeType < prev.shapeType
+              ? 1
+              : curr.shapeType > prev.shapeType
+              ? -1
+              : 0
+          );
+          this.sortedListLayers = this.sortedListLayers.map((element) => {
+            const subCode = element.subCode ? '_' + element.subCode : '';
+            element.codeOnDb = element.codeOnDb + subCode;
+            return element;
+          });
+          this._registryDataLayer();
+        } else {
+          if (!this._authService.checkInvalidResponse(result))
+            this._toastrService.error(result.message);
         }
-      );
+      },
+      (error) => {
+        this._toastrService.error(error.message);
+      }
+    );
   }
 
   private _getLayerFields(

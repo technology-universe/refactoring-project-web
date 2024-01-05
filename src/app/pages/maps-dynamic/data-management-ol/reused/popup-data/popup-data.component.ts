@@ -30,6 +30,8 @@ import { DecimalPipe } from '@angular/common';
 import { BasicService } from '@app/core/services/basic/basic.service';
 import { FuncModuleCode } from '@app/shared/enums/func-module-code.enum';
 import { DynamicByAreaService } from '@app/core/services/dynamic/dynamic-by-area.service';
+import { DynamicService } from '@app/core/services/dynamic/dynamic.service';
+import { TableStatus } from '@app/shared/enums/table-status.enum';
 
 @Component({
   selector: 'popup-data',
@@ -90,6 +92,7 @@ export class PopupDataComponent implements OnInit {
   listLayers: LayerListModel[] = [];
   currentLayer: LayerListModel;
   linkTable: ChildTableModel[] = [];
+  linkTableDynamic: ChildTableModel[] = [];
   //popup
   _data: any = {};
   _title: string = '';
@@ -119,6 +122,7 @@ export class PopupDataComponent implements OnInit {
     private _toastrService: ToastrService,
     private _basicService: BasicService,
     private _dynamicByAreaService: DynamicByAreaService,
+    private _dynamicService: DynamicService,
     private _authService: AuthService,
     private _userPermService: UserPermissionService,
     private _decimalPipe: DecimalPipe
@@ -284,6 +288,26 @@ export class PopupDataComponent implements OnInit {
       );
   }
 
+  private _loadDynamicData(objClassCode: string) {
+    this.linkTableDynamic = [];
+    this._dynamicService
+      .getListObjectClassByParentCode('name', 'asc', TableStatus.CreatedAndUpdated, objClassCode)
+      .subscribe(
+        (rs) => {
+          let result = rs as ApiReturnModel;
+          if (result.code == 0) {
+            this.linkTableDynamic = result.data;
+          } else {
+            if (!this._authService.checkInvalidResponse(result))
+              this._toastrService.error(result.message);
+          }
+        },
+        (error) => {
+          this._toastrService.error(error.message);
+        }
+      );
+  }
+
   private _deleteFeature(id) {
     const objClassCode = this._layerCode ?? '';
     const objClassSubCode = this._layerSubCode ?? '';
@@ -371,6 +395,8 @@ export class PopupDataComponent implements OnInit {
         }
       }
     }
+    if (this._basicService.isActiveForVTU())
+      this._loadDynamicData(this._layerCode);
   }
 
   close() {
@@ -489,7 +515,12 @@ export class PopupDataComponent implements OnInit {
   getTitleMultipleCombobox(item) {
     const values = item.value;
     const valuesLength = values?.length;
-    const result = valuesLength > 3 ? `Có ${valuesLength} dữ liệu` : valuesLength > 0 ? values.map(value => '- ' + value).join('<br />') : 'Không có dữ liệu';
+    const result =
+      valuesLength > 3
+        ? `Có ${valuesLength} dữ liệu`
+        : valuesLength > 0
+        ? values.map((value) => '- ' + value).join('<br />')
+        : 'Không có dữ liệu';
     return result;
   }
 

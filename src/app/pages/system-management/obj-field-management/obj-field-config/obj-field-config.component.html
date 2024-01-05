@@ -1,92 +1,243 @@
 <div class="card">
-    <div class="card-body">
-        <div class="detail-page">
-            <div class="row pt-0 pb-0">
-                <div class="col-md-4 col-sm-12 pt-0">
-                    <div class="title">
-                        <span>{{'field_config-field_title' | translate}}</span>
-                    </div>
-                </div>
-                <div class="col-md-8 col-sm-12 pt-0">
-                    <div class="container-fluid">
-                        <div class="text-left row">
-                            <div class="col-md-12 col-12">
-                                <form class="app-search">
-                                    <div class="position-relative">
-                                        <searchbox [id]='"ObjFields_ConfigSearchId"' [value]="searchKey" (onSearch)="search($event)"></searchbox>
-                                    </div>
-                                </form>
-                            </div>
-                            <div class="col-md-12 col-12 text-center">
-                                <button class="btn btn-primary" (click)="createObjField()" ><em class="mdi mdi-plus"></em>
-                                    {{"global_create" | translate}}
-                                </button>
-                                <button *ngIf="selectedLayerStatusCode && selectedLayerStatusCode != '1'" (click)="handleModal(selectedLayer,'create')" class="btn btn-primary">
-                                    <em class="mdi mdi-table-plus"></em>
-                                    {{"obj-class-management_title_table-create" | translate}}
-                                </button>
-                                <button *ngIf="selectedLayer?.code" class="btn btn-primary" (click)="handleStandardizeTable($event)" ><em class="mdi mdi-table-check"></em>
-                                    {{"global_standardize" | translate}}
-                                </button>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-            <div class="col-12 text-right">
-                <span class="badge---badge-success"><strong class="font-8">{{'global_amount' | translate }} : {{layerAttributes.length}}</strong></span>
-            </div>
-            <div class="table-responsive">
-                <perfect-scrollbar [config]="scrollbarConfig" style="height: calc(100vh - 21.6em);"  *ngIf="layerAttributes.length > 0">
-                    <table class="table table-borderless table-hover">
-                        <thead class="table-light header-table-fix">
-                            <tr class="my-auto text-center">
-                                <th class="index-col">{{'field_config-field_order' | translate}}</th>
-                                <th class="action-col">{{'global_action' | translate}}</th>
-                                <th class="row-w-30-perc">{{'field_config-field_name' | translate}}</th>
-                                <th>{{'field_config-field_code' | translate}}</th>
-                                <th class="row-w-100">{{'field_config-field_allow_statistic' | translate}}</th>
-                                <th class="row-w-170">{{'field_config-field_required' | translate}}</th>
-                            </tr>
-                        </thead>
-                        <tbody *ngIf="layerAttributes.length > 0">
-                            <tr *ngFor="let attr of layerAttributes | slice: (page-1) * pageSize : page * pageSize" class="text-center">
-                                <td *ngIf="attr.seqNum"><p class="mb-1">{{attr.seqNum}}</p></td>
-                                <td>
-                                    <button class="btn btn-action" title="{{'global_edit' | translate}}" (click)="openUpdateFieldName(attr)"><span class="mdi mdi-pencil text-primary"></span></button>
-                                    <button class="btn btn-action" title="{{'global_delete' | translate}}" (click)="handleModal(attr, 'delete')"><span class="mdi mdi-delete text-danger"></span> </button>
-                                </td>
-                                <td *ngIf="!attr.seqNum" class="not-found-content"><em>{{'global_no-infor' | translate}}</em></td>
-                                <td>
-                                    <p class="mb-1 text-overflow" title="{{attr.name}}">{{attr.name}}</p>
-                                </td>
-                                <td>
-                                    <p class="mb-1 text-overflow" title="{{attr.code}}">{{attr.code}}</p>
-                                </td>
-                                <td *ngIf="attr.allowStatistic === 1"><label class="badge badge-pill badge-bg-success">{{'global_true' | translate}}</label></td>
-                                <td *ngIf="attr.allowStatistic === 0"><label class="badge badge-pill badge-bg-danger">{{'global_false' | translate}}</label></td>
-                                <td *ngIf="attr.allowStatistic !== 0 && attr.allowStatistic !== 1" class="not-found-content"><p class="mb-1">{{'global-not_allow' | translate}}</p></td>
-                                <td *ngIf="!attr.required && attr.required != 0" class="not-found-content"><em>{{'global_no-infor' | translate}}</em></td>
-                                <td *ngIf="attr.required === 1 || attr.required === 3"><label class="badge badge-pill badge-bg-danger">{{'global_required' | translate}}</label></td>
-                                <td *ngIf="attr.required === 0 || attr.required === 2"><label class="badge badge-pill badge-bg-success">{{'global_optional' | translate}}</label></td>
-                            </tr>
-                        </tbody> 
-                    </table>
-                </perfect-scrollbar>
-                <div class="mt-2" *ngIf="!selectedLayer && layerAttributes.length == 0">
-                    <em class="not-found-content">{{'field_config-notify_select_layer' | translate}}</em>
-                </div>
-                <div class="mt-2" *ngIf="selectedLayer && layerAttributes.length == 0">
-                    <em class="not-found-content">{{'global_not-found' | translate}}</em>
-                </div>
-            </div> 
+  <div class="card-body">
+    <div class="detail-page">
+      <div class="row pt-0 pb-0">
+        <div class="col-md-4 col-sm-12 pt-0">
+          <div class="title">
+            <span>{{ 'field_config-field_title' | translate }}</span>
+          </div>
         </div>
+        <div class="col-md-8 col-sm-12 pt-0">
+          <div class="container-fluid">
+            <div class="text-left row">
+              <div class="col-md-12 col-12">
+                <form class="app-search">
+                  <div class="position-relative">
+                    <searchbox
+                      [id]="'ObjFields_ConfigSearchId'"
+                      [value]="searchKey"
+                      (onSearch)="handleSearch($event)"
+                    ></searchbox>
+                  </div>
+                </form>
+              </div>
+              <div
+                *ngIf="isDynamicObjClass()"
+                class="col-md-12 col-12 text-center"
+              >
+                <button
+                  class="btn btn-primary"
+                  (click)="handleCreateObjFieldModal()"
+                >
+                  <em class="mdi mdi-plus"></em>
+                  {{ 'global_create' | translate }}
+                </button>
+                <button
+                  *ngIf="
+                    selectedLayerStatusCode &&
+                    selectedLayerStatusCode === TABLE_STATUS.NotCreated
+                  "
+                  (click)="handleModal(selectedLayer, ACTION_TYPE.Create)"
+                  class="btn btn-primary"
+                >
+                  <em class="mdi mdi-table-plus"></em>
+                  {{ 'obj-class-management_title_table-create' | translate }}
+                </button>
+                <button
+                  *ngIf="
+                    selectedLayerStatusCode &&
+                    selectedLayerStatusCode !== TABLE_STATUS.NotCreated &&
+                    selectedLayerStatusCode !== TABLE_STATUS.CreatedAndUpdated
+                  "
+                  (click)="handleModal(selectedLayer, ACTION_TYPE.Update)"
+                  class="btn btn-primary"
+                >
+                  <em class="mdi mdi-table-plus"></em>
+                  {{ 'obj-class-management_title_table-update' | translate }}
+                </button>
+                <button
+                  *ngIf="selectedLayer?.code"
+                  class="btn btn-primary"
+                  (click)="handleStandardizeTable($event)"
+                >
+                  <em class="mdi mdi-table-check"></em>
+                  {{ 'global_standardize' | translate }}
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="col-12 text-right">
+        <span class="badge---badge-success"
+          ><strong class="font-8"
+            >{{ 'global_amount' | translate }} :
+            {{ layerAttributes?.length ? layerAttributes?.length : 0 }}</strong
+          ></span
+        >
+      </div>
+      <div class="table-responsive">
+        <perfect-scrollbar
+          [config]="scrollbarConfig"
+          style="height: calc(100vh - 21.6em)"
+          *ngIf="layerAttributes?.length > 0"
+        >
+          <table class="table table-borderless table-hover">
+            <thead class="table-light header-table-fix">
+              <tr class="my-auto text-center">
+                <th class="index-col">
+                  {{ 'field_config-field_order' | translate }}
+                </th>
+                <th class="action-col">{{ 'global_action' | translate }}</th>
+                <th class="row-w-30-perc">
+                  {{ 'field_config-field_name' | translate }}
+                </th>
+                <th>{{ 'field_config-field_code' | translate }}</th>
+                <th class="row-w-100">
+                  {{ 'field_config-field_allow_statistic' | translate }}
+                </th>
+                <th class="row-w-170">
+                  {{ 'field_config-field_required' | translate }}
+                </th>
+              </tr>
+            </thead>
+            <tbody *ngIf="layerAttributes?.length > 0">
+              <tr
+                *ngFor="
+                  let attr of layerAttributes
+                    | slice : (page - 1) * pageSize : page * pageSize
+                "
+                class="text-center"
+              >
+                <td *ngIf="attr.seqNum">
+                  <p class="mb-1">{{ attr.seqNum }}</p>
+                </td>
+                <td>
+                  <ng-container *ngIf="isDynamicObjClass()">
+                    <button
+                      class="btn btn-action"
+                      title="{{ 'global_edit' | translate }}"
+                      (click)="handleOpenUpdateFieldName(attr)"
+                    >
+                      <span class="mdi mdi-pencil text-primary"></span>
+                    </button>
+                    <button
+                      class="btn btn-action"
+                      title="{{ 'global_delete' | translate }}"
+                      (click)="handleModal(attr, ACTION_TYPE.Delete)"
+                    >
+                      <span class="mdi mdi-delete text-danger"></span>
+                    </button>
+                  </ng-container>
+                  <ng-container *ngIf="!isDynamicObjClass()">
+                    <button
+                      class="btn btn-action"
+                      title="{{
+                        'field_config-field_constraint_title' | translate
+                      }}"
+                      (click)="handleOpenConstraintConfigModal(attr)"
+                    >
+                      <span class="mdi mdi-cog-transfer text-warning"></span>
+                    </button>
+                    <button
+                      class="btn btn-action"
+                      title="{{ 'global_edit' | translate }}"
+                      (click)="handleOpenUpdateFieldName(attr)"
+                    >
+                      <span class="mdi mdi-pencil text-primary"></span>
+                    </button>
+                  </ng-container>
+                </td>
+                <td *ngIf="!attr.seqNum" class="not-found-content">
+                  <em>{{ 'global_no-infor' | translate }}</em>
+                </td>
+                <td>
+                  <p class="mb-1 text-overflow" title="{{ attr.name }}">
+                    {{ attr.name }}
+                  </p>
+                </td>
+                <td>
+                  <p class="mb-1 text-overflow" title="{{ attr.code }}">
+                    {{ attr.code }}
+                  </p>
+                </td>
+                <td *ngIf="attr.allowStatistic === 1">
+                  <label class="badge badge-pill badge-bg-success">{{
+                    'global_true' | translate
+                  }}</label>
+                </td>
+                <td *ngIf="attr.allowStatistic === 0">
+                  <label class="badge badge-pill badge-bg-danger">{{
+                    'global_false' | translate
+                  }}</label>
+                </td>
+                <td
+                  *ngIf="attr.allowStatistic !== 0 && attr.allowStatistic !== 1"
+                  class="not-found-content"
+                >
+                  <p class="mb-1">{{ 'global-not_allow' | translate }}</p>
+                </td>
+                <td
+                  *ngIf="!attr.required && attr.required != 0"
+                  class="not-found-content"
+                >
+                  <em>{{ 'global_no-infor' | translate }}</em>
+                </td>
+                <td *ngIf="attr.required === 1 || attr.required === 3">
+                  <label class="badge badge-pill badge-bg-danger">{{
+                    'global_required' | translate
+                  }}</label>
+                </td>
+                <td *ngIf="attr.required === 0 || attr.required === 2">
+                  <label class="badge badge-pill badge-bg-success">{{
+                    'global_optional' | translate
+                  }}</label>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </perfect-scrollbar>
+        <div class="mt-2" *ngIf="!selectedLayer && !layerAttributes?.length">
+          <em class="not-found-content">{{
+            'dynamic_field_config-notify_select_layer' | translate
+          }}</em>
+        </div>
+        <div class="mt-2" *ngIf="selectedLayer && !layerAttributes?.length">
+          <em class="not-found-content">{{
+            'global_not-found' | translate
+          }}</em>
+        </div>
+      </div>
     </div>
-    <div class="card-footer" *ngIf="layerAttributes.length > 0">
-        <ngb-pagination [(page)]="page" [pageSize]="pageSize" [collectionSize]="layerAttributes.length" [boundaryLinks]="true" aria-label="Default pagination" class="pagination-rounded d-flex justify-content-end"  [maxSize]="3" [rotate]="true" [ellipses]="false"></ngb-pagination> 
-    </div>
+  </div>
+  <div class="card-footer" *ngIf="layerAttributes?.length > 0">
+    <ngb-pagination
+      [(page)]="page"
+      [pageSize]="pageSize"
+      [collectionSize]="layerAttributes?.length"
+      [boundaryLinks]="true"
+      aria-label="Default pagination"
+      class="pagination-rounded d-flex justify-content-end"
+      [maxSize]="3"
+      [rotate]="true"
+      [ellipses]="false"
+    ></ngb-pagination>
+  </div>
 </div>
-<update (onUpdateSuccess)="onUpdateSuccess('update')"></update>
-<create (onCreateSuccess)="onUpdateSuccess('create')"></create>
-<confirm-modal (onClick)="submit($event)" [title]="title" [content]="subTitle" [type]="modalType"></confirm-modal>
-<confirm-modal #handleStatus3Modal (onClick)="submit3($event)" title="Bạn đã chắc chắn tạo bảng dữ liệu" type="create"></confirm-modal>
+<update (onUpdateSuccess)="onUpdateSuccess(ACTION_TYPE.Update)"></update>
+<create (onCreateSuccess)="onUpdateSuccess(ACTION_TYPE.Create)"></create>
+<confirm-modal
+  (onClick)="handleSubmitChangeTable($event)"
+  [title]="title"
+  [content]="subTitle"
+  [type]="modalType"
+></confirm-modal>
+<confirm-modal
+  #handleStatus3Modal
+  (onClick)="handleSubmitCreateTable($event)"
+  title="Bạn đã chắc chắn tạo bảng dữ liệu"
+  type="create"
+></confirm-modal>
+<constraint-config
+  (onUpdateSuccess)="handleUpdateSuccess()"
+></constraint-config>

@@ -168,6 +168,18 @@
         </div>
       </div>
     </form>
+
+    <div class="row mb-1 pt-0 pb-0 popup-row align-items-center">
+      <label class="font-8 col-form-p col-lg-4 col-md-5 mt-2 pt-2"
+        >{{ 'dashboard-component-icon' | translate }}:</label
+      >
+      <div class="col-lg-8 col-md-7">
+        <app-icon-picker
+          [value]="icon"
+          (onIconPickerSelect)="handleIconPickerSelect($event)"
+        ></app-icon-picker>
+      </div>
+    </div>
   </div>
   <div class="modal-footer bg-white">
     <button

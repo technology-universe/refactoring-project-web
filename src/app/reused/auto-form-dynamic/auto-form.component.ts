@@ -82,6 +82,7 @@ export class AutoFormComponent implements OnInit {
     item.value.value = {
       coordinates: coordinates
     };
+    this.onFormChange.emit(this.data);
   }
 
   checkConstraintFieldByAnother(parent: string, condition: string) :boolean{

@@ -67,7 +67,7 @@ export class UserPermissionService {
     return this.http.get(url);
   }
 
-  async checkPermissionForMap(objClass: ObjClassModel, type: PermissionType){
+  async checkPermissionForMap(objClass: ObjClassModel, type: PermissionType): Promise<boolean> {
     const currentRole = this.getCurrentRole();
     if (this.isAdmin()) return true;
     else if (currentRole && currentRole != "ADMIN") {
@@ -81,7 +81,7 @@ export class UserPermissionService {
           let permToCheck;
           let isHavePerm;
           for (let perm of this._currentPermission) {
-            if (perm.objClass.id === objClass.id) allValidPerm.push(perm);
+            if (perm?.objClass?.id === objClass?.id) allValidPerm.push(perm);
           }
           if (allValidPerm.length > 0) {
             permToCheck = this.mergePermission(allValidPerm);
@@ -102,7 +102,7 @@ export class UserPermissionService {
         let permToCheck;
         let isHavePerm;
         for (let perm of this._currentPermission) {
-          if (perm.objClass.id === objClass.id) allValidPerm.push(perm);
+          if (perm?.objClass?.id === objClass?.id) allValidPerm.push(perm);
         }
         if (allValidPerm.length > 0) {
           permToCheck = this.mergePermission(allValidPerm);
@@ -135,7 +135,7 @@ export class UserPermissionService {
             let permToCheck;
             let isHavePerm;
             for (let perm of this._currentPermission) {
-              if (perm.objClass.id === objClass.id) allValidPerm.push(perm);
+              if (perm?.objClass?.id === objClass?.id) allValidPerm.push(perm);
             }
             if (allValidPerm.length > 0) {
               permToCheck = this.mergePermission(allValidPerm);
@@ -157,7 +157,7 @@ export class UserPermissionService {
         let permToCheck;
         let isHavePerm;
         for (let perm of this._currentPermission) {
-          if (perm.objClass.id === objClass.id) allValidPerm.push(perm);
+          if (perm?.objClass?.id === objClass?.id) allValidPerm.push(perm);
         }
         if (allValidPerm.length > 0) {
           permToCheck = this.mergePermission(allValidPerm);

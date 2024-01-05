@@ -7,6 +7,7 @@ import {
   ObjFieldDynViewModel,
 } from '@app/shared/models/main.model';
 import { Router, UrlSerializer } from '@angular/router';
+import { TableStatus } from '@app/shared/enums/table-status.enum';
 
 @Injectable({
   providedIn: 'root',
@@ -404,6 +405,21 @@ export class DynamicService {
     return this.http.get(url);
   }
 
+  getListObjectClassByParentCode(
+    sortBy = 'seqNum',
+    sortOrder = 'asc',
+    tableStatus = TableStatus.CreatedAndUpdated,
+    parentObjClassCode = ''
+  ) {
+    const url = this._DYNAMIC_API_URL
+      .concat(DynamicConstant.LIST_OBJECT_CLASS_BY_PARENT_CODE)
+      .replace('{sortBy}', sortBy)
+      .replace('{sortOrder}', sortOrder)
+      .replace('{tableStatus}', tableStatus)
+      .replace('{parentObjClassCode}', parentObjClassCode);
+    return this.http.get(url);
+  }
+
   getListObjectClassByGroup(
     sortBy = 'seqNum',
     sortOrder = 'asc',
@@ -526,6 +542,19 @@ export class DynamicService {
       .concat(DynamicConstant.CRUD_VIEW_OBJECT_CLASS)
       .concat(`/${id}`);
     return this.http.delete(url);
+  }
+
+  //#endregion
+
+  //#region Operator
+
+  getListOperator(sortBy = 'seqNum', sortOrder = 'asc', dataType = '') {
+    const url = this._DYNAMIC_API_URL
+      .concat(DynamicConstant.LIST_OPERATOR)
+      .replace('{sortBy}', sortBy)
+      .replace('{sortOrder}', sortOrder)
+      .replace('{dataType}', dataType);
+    return this.http.get(url);
   }
 
   //#endregion

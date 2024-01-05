@@ -14,21 +14,20 @@ import { CreateComponent } from './obj-field-config/create/create.component';
 
 @NgModule({
   declarations: [
-    ObjClassExtendManagementComponent, 
-    ObjClassSelectionComponent, 
+    ObjClassExtendManagementComponent,
+    ObjClassSelectionComponent,
     ObjClassExtendedComponent,
     ObjFieldConfigComponent,
-    UpdateComponent, 
-    ConstraintConfigComponent, 
+    UpdateComponent,
+    ConstraintConfigComponent,
     CreateComponent,
-    CreateObjClassComponent
+    CreateObjClassComponent,
   ],
   imports: [
     CommonModule,
     ObjClassExtendManagementRoutingModule,
     SharedModule,
-    ReusedModule
-  ]
+    ReusedModule,
+  ],
 })
-
-export class ObjClassExtendManagementModule{}
+export class ObjClassExtendManagementModule {}

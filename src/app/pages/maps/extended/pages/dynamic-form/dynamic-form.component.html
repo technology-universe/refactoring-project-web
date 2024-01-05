@@ -51,6 +51,24 @@
             >
               <em class="mdi mdi-plus"></em> {{ 'global_create' | translate }}
             </button>
+            <button class="btn btn-success" (click)="handleExportExcel($event)">
+              <em class="mdi mdi-file-excel"></em>
+              {{ 'global_export_excel' | translate }}
+            </button>
+            <button
+              class="btn btn-info"
+              (click)="handleExportExcelTemplate($event)"
+            >
+              <em class="mdi mdi-file-download"></em>
+              {{ 'global_export_excel_template' | translate }}
+            </button>
+            <button
+              class="btn btn-success"
+              (click)="handleOpenImportExcelModal($event)"
+            >
+              <em class="mdi mdi-file-upload"></em>
+              {{ 'global_import_excel' | translate }}
+            </button>
           </div>
         </div>
       </div>
@@ -122,6 +140,15 @@
                       >
                         <span class="mdi mdi-delete text-danger"></span>
                       </button>
+                      <ng-container *ngFor="let item of linkData">
+                        <button
+                          class="btn btn-action"
+                          [title]="item.name"
+                          (click)="handleGoToLinkPage(item)"
+                        >
+                          <span [class]="item.iconUrl"></span>
+                        </button>
+                      </ng-container>
                     </td>
                     <td *ngFor="let dynamicObjField of dynamicObjFields">
                       <app-content-view
@@ -167,3 +194,12 @@
   [content]="subTitle"
   [type]="modalType"
 ></confirm-modal>
+
+<file-upload-modal
+  [fileTypeCode]="fileTypeCode"
+  [files]="fileUpload"
+  [fileData]="fileUploaded"
+  (submit)="handleSubmitUploadFile($event)"
+></file-upload-modal>
+
+<import-result-modal></import-result-modal>

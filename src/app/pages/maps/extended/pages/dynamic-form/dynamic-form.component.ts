@@ -17,9 +17,16 @@ import { UserPermissionService } from '@core/services/permission/services/user-p
 import { PermissionType } from '@core/services/permission/enums/permission.enum';
 import { DynamicService } from '@app/core/services/dynamic/dynamic.service';
 import { ObjectFieldShowType } from '@app/shared/enums/object-field-show-type.enum';
-import { ObjFieldDynModel } from '@app/shared/models/main.model';
+import { ObjClassModel, ObjFieldDynModel } from '@app/shared/models/main.model';
 import { tap } from 'rxjs/operators';
 import { combineLatest } from 'rxjs';
+import { FuncModuleCode } from '@app/shared/enums/func-module-code.enum';
+import { FileUploadModalComponent } from '@app/reused/file-upload-modal/file-upload-modal.component';
+import { ImportResultModalComponent } from '@app/reused/import-result-modal/import-result-modal.component';
+import { FilesUploadModelV2 } from '@app/reused/shared/models/reused.model';
+import * as XLSX from 'xlsx';
+import { TableStatus } from '@app/shared/enums/table-status.enum';
+
 @Component({
   selector: 'app-dynamic-form',
   templateUrl: './dynamic-form.component.html',
@@ -29,12 +36,16 @@ export class DynamicFormComponent implements OnInit {
   //#region Input, Output
 
   @ViewChild(ConfirmModalComponent) _deleteModal: ConfirmModalComponent;
+  @ViewChild(FileUploadModalComponent)
+  _uploadFileModal: FileUploadModalComponent;
+  @ViewChild(ImportResultModalComponent)
+  private _importResultModalComponent: ImportResultModalComponent;
 
   //#endregion
 
   //#region Constant
 
-  private readonly _DYN_FUNC_MODULE_CODES = 'FMITDE';
+  private readonly _DYN_FUNC_MODULE_CODES = FuncModuleCode.FMITDE;
 
   readonly ROUTE_EXTEND_ROOT = 'data-management/extended';
   readonly ROUTE_DYNAMIC_FORM = this.ROUTE_EXTEND_ROOT + '/dynamic-form';
@@ -43,11 +54,13 @@ export class DynamicFormComponent implements OnInit {
 
   //#region Variable
 
+  dynamicParentObjClassCode: string;
   dynamicObjClassCode: string;
   dynamicObjClass: LayerListModel = new LayerListModel();
   dynamicObjFields: ObjFieldDynModel[] = [];
   showingData: SailorManageModel[] = [];
   totalData: number = 0;
+  linkData: ObjClassModel[] = [];
 
   scrollbarConfig: PerfectScrollbarConfigInterface = { suppressScrollX: false };
 
@@ -56,6 +69,11 @@ export class DynamicFormComponent implements OnInit {
   searchKey: string = '';
   sort: string = 'desc';
   sortBy: string = 'createdAt';
+
+  fileTypeCode: string = 'DynamicImport';
+  fileUpload: File[] = [];
+  fileUploaded: FilesUploadModelV2[] = [];
+  excelFileData: any;
 
   title: string;
   subTitle: string;
@@ -87,6 +105,7 @@ export class DynamicFormComponent implements OnInit {
       this.sortBy = data.sortBy ? data.sortBy : 'createdAt';
     });
     this._activatedRoute.params.subscribe((params) => {
+      this.dynamicParentObjClassCode = params.parentCode;
       this.dynamicObjClassCode = params.code;
     });
   }
@@ -96,11 +115,13 @@ export class DynamicFormComponent implements OnInit {
   //#region Lifecycle Hook
 
   ngOnInit(): void {
-    combineLatest([
+    const apis = [
       this._loadObjClass(),
       this._loadObjFields(),
       this._loadData(),
-    ]).subscribe(
+      this._loadLinkData(),
+    ].filter(Boolean);
+    combineLatest(apis).subscribe(
       (rs) => {
         for (const item of this.showingData) {
           this._basicService.convertViewDataToEditData(
@@ -133,21 +154,48 @@ export class DynamicFormComponent implements OnInit {
 
   handleGoToCreatePage() {
     this._routerService.navigate(
-      [`${this.ROUTE_DYNAMIC_FORM}/${this.dynamicObjClassCode}/create`],
+      [
+        this.ROUTE_DYNAMIC_FORM,
+        this.dynamicParentObjClassCode,
+        this.dynamicObjClassCode,
+        'create',
+      ].filter((item) => item !== undefined && item !== null),
       { queryParams: {} }
     );
   }
 
   handleGoToDetailPage(id: string) {
     this._routerService.navigate(
-      [`${this.ROUTE_DYNAMIC_FORM}/${this.dynamicObjClassCode}/detail`, id],
+      [
+        this.ROUTE_DYNAMIC_FORM,
+        this.dynamicParentObjClassCode,
+        this.dynamicObjClassCode,
+        'detail',
+        id,
+      ].filter((item) => item !== undefined && item !== null),
       { queryParams: {} }
     );
   }
 
   handleGoToEditPage(id: string) {
     this._routerService.navigate(
-      [`${this.ROUTE_DYNAMIC_FORM}/${this.dynamicObjClassCode}/update`, id],
+      [
+        this.ROUTE_DYNAMIC_FORM,
+        this.dynamicParentObjClassCode,
+        this.dynamicObjClassCode,
+        'update',
+        id,
+      ].filter((item) => item !== undefined && item !== null),
+      { queryParams: {} }
+    );
+  }
+
+  handleGoToLinkPage($event) {
+    const objClassCode = $event.code;
+    this._routerService.navigate(
+      [this.ROUTE_DYNAMIC_FORM, this.dynamicObjClassCode, objClassCode].filter(
+        (item) => item !== undefined && item !== null
+      ),
       { queryParams: {} }
     );
   }
@@ -167,6 +215,35 @@ export class DynamicFormComponent implements OnInit {
 
   handleBack($event) {
     this.back();
+  }
+
+  handleExportExcel($event) {
+    this._exportExcel(this.dynamicObjClassCode);
+  }
+
+  handleExportExcelTemplate($event) {
+    this._exportExcelTemplate(this.dynamicObjClassCode);
+  }
+
+  handleOpenImportExcelModal($event) {
+    const modalTitle = 'Tải tập tin';
+    const title = '';
+    const subTitle = '';
+    this._uploadFileModal.open(modalTitle, title, subTitle);
+  }
+
+  handleSubmitUploadFile($event) {
+    this.fileUpload = [...$event?.fileUpload];
+    this.fileUploaded = [...$event?.fileUploaded];
+
+    if (!this.fileUpload || !this.fileUploaded) return;
+
+    const formData = new FormData();
+    for (const file of this.fileUpload) {
+      formData.append('file', file);
+    }
+    this.readChooseFile();
+    this._importExcelTemplate(this.dynamicObjClassCode, formData);
   }
 
   //#endregion
@@ -197,21 +274,15 @@ export class DynamicFormComponent implements OnInit {
 
   private _loadObjFields() {
     return this._dynamicService
-      .getListObjectField(
-        'name',
-        'asc',
-        this.dynamicObjClassCode,
-        '',
-        this._DYN_FUNC_MODULE_CODES
-      )
+      .getListViewObjectField('seqNum', 'asc', this.dynamicObjClassCode, 'true')
       .pipe(
         tap((rs) => {
           const result = rs as ApiReturnModel;
           if (result.code == 0) {
             this.dynamicObjFields = result.data;
-            this.dynamicObjFields = this.dynamicObjFields.filter(
-              (objField) => objField?.componentUI
-            );
+            // this.dynamicObjFields = this.dynamicObjFields.filter(
+            //   (objField) => objField?.componentUI
+            // );
             // this.dynamicObjFields = this.dynamicObjFields.filter(objField => objField?.componentUI && objField?.[ObjectFieldShowType.List]);
           } else {
             if (!this._authService.checkInvalidResponse(result))
@@ -245,6 +316,30 @@ export class DynamicFormComponent implements OnInit {
       );
   }
 
+  private _loadLinkData() {
+    if (!(!this.dynamicParentObjClassCode && this.dynamicObjClassCode)) return;
+
+    this.linkData = [];
+    return this._dynamicService
+      .getListObjectClassByParentCode(
+        'name',
+        'asc',
+        TableStatus.CreatedAndUpdated,
+        this.dynamicObjClassCode
+      )
+      .pipe(
+        tap((rs) => {
+          const result = rs as ApiReturnModel;
+          if (result.code == 0) {
+            this.linkData = result.data;
+          } else {
+            if (!this._authService.checkInvalidResponse(result))
+              this._toastrService.error(result.message);
+          }
+        })
+      );
+  }
+
   private _submitDelete(id: string) {
     this._dynamicService
       .deleteObject(
@@ -269,6 +364,58 @@ export class DynamicFormComponent implements OnInit {
         },
         (error) => {
           this._toastrService.error(error.message);
+        }
+      );
+  }
+
+  private _exportExcel(objClassCode: string) {
+    this._dynamicService.exportExcelByObjClassCode(objClassCode).subscribe(
+      (rs) => {
+        Basic.exportExcel(rs, objClassCode);
+      },
+      (error) => {
+        this._toastrService.error(error.message);
+      }
+    );
+  }
+
+  private _exportExcelTemplate(objClassCode: string) {
+    this._dynamicService
+      .exportExcelTemplateByObjClassCode(objClassCode)
+      .subscribe(
+        (rs) => {
+          Basic.exportExcelTemplate(rs, objClassCode);
+        },
+        (error) => {
+          this._toastrService.error(error.message);
+        }
+      );
+  }
+
+  private _importExcelTemplate(objClassCode: string, formData: FormData) {
+    this._dynamicService
+      .importExcelByObjClassCode(objClassCode, formData)
+      .subscribe(
+        (rs) => {
+          const result = rs as ApiReturnModel;
+          if (result.code === 0 || result.code === 6) {
+            this._importResultModalComponent.openExceptColumns(
+              this.excelFileData,
+              result.data,
+              [],
+              2
+            );
+            return;
+          }
+          this._toastrService.error(result.message);
+        },
+        (error) => {
+          this._toastrService.error(error.message);
+        },
+        () => {
+          this._loadData();
+          this.fileUpload = [];
+          this.fileUploaded = [];
         }
       );
   }
@@ -308,9 +455,17 @@ export class DynamicFormComponent implements OnInit {
   }
 
   back() {
-    this._routerService.navigate([this.ROUTE_EXTEND_ROOT], {
-      queryParams: {},
-    });
+    this._routerService.navigate(
+      [
+        !this.dynamicParentObjClassCode
+          ? this.ROUTE_EXTEND_ROOT
+          : this.ROUTE_DYNAMIC_FORM,
+        this.dynamicParentObjClassCode,
+      ].filter((item) => item !== undefined && item !== null),
+      {
+        queryParams: {},
+      }
+    );
   }
 
   formatDateTime(datetime: string) {
@@ -353,6 +508,24 @@ export class DynamicFormComponent implements OnInit {
       return Basic.formatDateTime(obj);
     }
     return obj;
+  }
+
+  readChooseFile() {
+    const file = this.fileUpload?.[0];
+    if (!file) return;
+
+    //read excel  with file reader & xlsx
+    const reader: FileReader = new FileReader();
+    reader.readAsBinaryString(file);
+    reader.onload = (e: any) => {
+      const binarystr: string = e.target.result;
+      const wb: XLSX.WorkBook = XLSX.read(binarystr, { type: 'binary' });
+      const wsname: string = wb.SheetNames[0];
+      const ws: XLSX.WorkSheet = wb.Sheets[wsname];
+      const data = XLSX.utils.sheet_to_json(ws);
+      this.excelFileData = data;
+      // this.excelFileData.shift();
+    };
   }
 
   //#endregion

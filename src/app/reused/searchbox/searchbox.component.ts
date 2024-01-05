@@ -39,9 +39,10 @@ export class SearchboxComponent implements OnInit {
     this.subscription.unsubscribe();
   }
 
-  functionToBeCalled(textSearch) {
+  functionToBeCalled(textSearch: string) {
+    const validTextSearch = textSearch?.trim();
     this.onSearch.emit({
-      search_string: textSearch ? encodeURIComponent(textSearch) : "",
+      search_string: validTextSearch?.length > 0 ? encodeURIComponent(validTextSearch) : "",
     })
   }
 
