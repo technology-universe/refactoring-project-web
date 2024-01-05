@@ -7,6 +7,10 @@ export enum TableStatus {
 
 export const TABLE_STATUS = [
   {
+    code: '',
+    name: 'Tất cả',
+  },
+  {
     code: TableStatus.NotCreated,
     name: 'Chưa tạo bảng',
   },

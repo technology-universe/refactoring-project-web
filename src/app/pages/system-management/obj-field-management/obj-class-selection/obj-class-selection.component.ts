@@ -27,7 +27,9 @@ export class ObjClassSelectionComponent implements OnInit {
   listLayers: LayerListModel[] = [];
   get listShowingLayers(): LayerListModel[] {
     return this.listLayers?.filter(
-      (layer) => this.tableStatus.includes(layer?.tableStatus?.code)
+      (layer) =>
+        this.tableStatus === '' ||
+        this.tableStatus.includes(layer?.tableStatus?.code)
     );
   }
 
@@ -56,9 +58,9 @@ export class ObjClassSelectionComponent implements OnInit {
   sortBy: string = 'name';
 
   // status
-  tableStatus: string = TABLE_STATUS[1].code;
-  selectedStatusName: string = TABLE_STATUS[1].name;
-  selectedStatusCode: string = TABLE_STATUS[1].code;
+  tableStatus: string = TABLE_STATUS[0].code;
+  selectedStatusName: string = TABLE_STATUS[0].name;
+  selectedStatusCode: string = TABLE_STATUS[0].code;
   showStatusData: any[] = TABLE_STATUS;
 
   constructor(
@@ -124,20 +126,23 @@ export class ObjClassSelectionComponent implements OnInit {
       )
       .subscribe(
         (rs) => {
-          let result = rs as ApiReturnModel;
+          const result = rs as ApiReturnModel;
           if (result.code == 0) {
             this.listLayers = result.data as LayerListModel[];
-            // if (this.listLayers[0]) {
-            //   this.selectedLayer = this.listLayers[0];
-            //   this.selectedLayerId = this.selectedLayer.id;
-            //   let data = {
-            //     objClass: this.selectedLayer
-            //   } as ObjClassEvent;
-            //   this.onSelectedObjClass.emit(data);
-            // }
-            // else{
-            //   this.onSelectedObjClass.emit();
-            // }
+
+            const selectedLayer = this.listLayers.find(
+              (layer) => layer.code === this.selectedLayer?.code
+            );
+            if (selectedLayer) {
+              this.selectedLayer = selectedLayer;
+              this.selectedLayerId = selectedLayer.id;
+              const data = {
+                objClass: selectedLayer,
+              } as ObjClassEvent;
+              this.onSelectedObjClass.emit(data);
+            } else {
+              this.onSelectedObjClass.emit();
+            }
           } else {
             if (!this.authService.checkInvalidResponse(result))
               this.toast.error(result.message);
@@ -175,7 +180,7 @@ export class ObjClassSelectionComponent implements OnInit {
 
   checkAvatarUrl(str: string) {
     if (!str) return;
-    
+
     try {
       const url = new URL(str);
       return true;
