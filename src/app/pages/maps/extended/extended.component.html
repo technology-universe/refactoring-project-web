@@ -19,8 +19,22 @@
       </ol>
     </nav>
   </div>
-  <div class="row" *ngIf="listLayers.length > 0">
-    <ng-container *ngFor="let layer of listLayers">
+  <div class="row">
+    <div class="col-12 pt-0 pb-0">
+      <div class="group-right-items row">
+        <form class="app-search mr-2">
+          <searchbox
+            [id]="'searchExtendObjClass'"
+            [value]="searchKey"
+            (onSearch)="handleSearch($event)"
+          >
+          </searchbox>
+        </form>
+      </div>
+    </div>
+  </div>
+  <div class="row" *ngIf="listStaticLayers.length > 0">
+    <ng-container *ngFor="let layer of listStaticLayers">
       <div class="col-xl-4 col-sm-6 col-12 p-2 stretch-card">
         <div class="card">
           <div class="card-body">
@@ -60,11 +74,8 @@
       </div>
     </ng-container>
   </div>
-  <div
-    class="row"
-    *ngIf="listDynamicLayers.length > 0"
-    style="border-top: 1px solid #ddd"
-  >
+  <hr *ngIf="listStaticLayers.length > 0 && listDynamicLayers.length > 0" />
+  <div class="row" *ngIf="listDynamicLayers.length > 0">
     <ng-container *ngFor="let layer of listDynamicLayers">
       <div class="col-xl-4 col-sm-6 col-12 p-2 stretch-card">
         <div class="card">

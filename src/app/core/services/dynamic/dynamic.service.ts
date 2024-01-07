@@ -393,6 +393,7 @@ export class DynamicService {
     sortOrder = 'asc',
     code = '',
     subCode = '',
+    searchKey = '',
     funcModuleCodes = ''
   ) {
     const url = this._DYNAMIC_API_URL
@@ -401,6 +402,7 @@ export class DynamicService {
       .replace('{sortOrder}', sortOrder)
       .replace('{code}', code)
       .replace('{subCode}', subCode)
+      .replace('{searchKey}', searchKey)
       .replace('{funcModuleCodes}', funcModuleCodes);
     return this.http.get(url);
   }

@@ -34,7 +34,7 @@ export const DynamicConstant = {
   LIST_PAGING_OBJECT_CLASS_BY_CODE:
     'DynObjClass/byCode?sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}&pageIndex={pageIndex}&pageSize={pageSize}&code={code}&subCode={subCode}&funcModuleCodes={funcModuleCodes}',
   LIST_OBJECT_CLASS:
-    'DynObjClass?sortBy={sortBy}&sortOrder={sortOrder}&code={code}&subCode={subCode}&funcModuleCodes={funcModuleCodes}',
+    'DynObjClass?sortBy={sortBy}&sortOrder={sortOrder}&code={code}&subCode={subCode}&funcModuleCodes={funcModuleCodes}&searchKey={searchKey}',
   LIST_OBJECT_CLASS_BY_PARENT_CODE:
     'DynObjClass?sortBy={sortBy}&sortOrder={sortOrder}&parentObjClassCode={parentObjClassCode}&tableStatus={tableStatus}',
   LIST_OBJECT_CLASS_BY_GROUP:
