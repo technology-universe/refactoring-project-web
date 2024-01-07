@@ -18,6 +18,7 @@ import { ChemicalEntDetailModel } from '../../shared/models/link-table-mng.model
 import { MapOLService } from '@app/core/map-ol/services/map.service';
 import { DynamicByAreaService } from '@app/core/services/dynamic/dynamic-by-area.service';
 import { FuncModuleCode } from '@app/shared/enums/func-module-code.enum';
+import { ModelType } from '@app/shared/enums/model-type.enum';
 
 @Component({
   selector: 'detail-modal',
@@ -93,6 +94,7 @@ export class DetailModalComponent implements OnInit {
     const objClassCode = childCode ?? '';
     const objClassSubCode = '';
     const parentObjClassCode = chemicalEntCode ?? '';
+    const modelType = ModelType.Static;
 
     this._dynamicByAreaService
       .getObjectGroupByParentObjectClassCode(
@@ -102,7 +104,8 @@ export class DetailModalComponent implements OnInit {
         objClassSubCode,
         this._FUNC_MODULE_CODE,
         searchKey,
-        parentObjClassCode
+        parentObjClassCode,
+        modelType
       )
       .subscribe(
         (rs) => {
@@ -127,6 +130,7 @@ export class DetailModalComponent implements OnInit {
     const objClassCode = layerCode ?? '';
     const objClassSubCode = layerSubCode ?? '';
     const enable = 'true';
+    const modelType = ModelType.Static;
 
     this._dynamicByAreaService
       .getListViewObjectField(
@@ -134,7 +138,8 @@ export class DetailModalComponent implements OnInit {
         sortOrder,
         objClassCode,
         objClassSubCode,
-        enable
+        enable,
+        modelType
       )
       .subscribe(
         (rs) => {
@@ -159,6 +164,7 @@ export class DetailModalComponent implements OnInit {
     const objClassCode = this.dangerChemicalCode ?? '';
     const objClassSubCode = '';
     const enable = 'true';
+    const modelType = ModelType.Static;
 
     this._dynamicByAreaService
       .getListViewObjectField(
@@ -166,7 +172,8 @@ export class DetailModalComponent implements OnInit {
         sortOrder,
         objClassCode,
         objClassSubCode,
-        enable
+        enable,
+        modelType
       )
       .subscribe(
         (rs) => {

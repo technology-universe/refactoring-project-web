@@ -30,6 +30,7 @@ import { AuthService } from '@app/core/services/auth/auth.service';
 import { ToastrService } from 'ngx-toastr';
 import { FuncModuleCode } from '@app/shared/enums/func-module-code.enum';
 import { DynamicByAreaService } from '@app/core/services/dynamic/dynamic-by-area.service';
+import { ModelType } from '@app/shared/enums/model-type.enum';
 
 @Component({
   selector: 'selection-on-map',
@@ -102,7 +103,11 @@ export class SelectionOnMapComponent implements AfterViewInit {
       this._registryCreateDrawInteraction();
     }
     this._zoomToFeature(this.existShape, this._drawExistLayer);
-    this._getCurrentObjClass(this.linkData?.code, this.linkData?.subCode);
+    this._getCurrentObjClass(
+      this.linkData?.code,
+      this.linkData?.subCode,
+      this.childLayer.type
+    );
   }
 
   //#endregion
@@ -225,7 +230,7 @@ export class SelectionOnMapComponent implements AfterViewInit {
 
   //#region Data
 
-  private _getCurrentObjClass(layerCode, layerSubCode) {
+  private _getCurrentObjClass(layerCode, layerSubCode, modelType: ModelType) {
     const sortBy = 'seqNum';
     const sortOrder = 'asc';
     const objClassCode = layerCode ?? '';
@@ -237,7 +242,8 @@ export class SelectionOnMapComponent implements AfterViewInit {
         sortOrder,
         objClassCode,
         objClassSubCode,
-        this._FUNC_MODULE_CODE
+        this._FUNC_MODULE_CODE,
+        modelType
       )
       .subscribe(
         (rs) => {

@@ -236,9 +236,16 @@ export class PopupDataComponent implements OnInit {
     const id = this._data?.id ?? this._data?.Id ?? '';
     const objClassCode = this._layerCode ?? '';
     const objClassSubCode = this._layerSubCode ?? '';
+    const modelType = this.currentLayer.type;
 
     this._dynamicByAreaService
-      .getObjectById(id, objClassCode, objClassSubCode, this._FUNC_MODULE_CODE)
+      .getObjectById(
+        id,
+        objClassCode,
+        objClassSubCode,
+        this._FUNC_MODULE_CODE,
+        modelType
+      )
       .subscribe(
         (rs) => {
           let result = rs as ApiReturnModel;
@@ -262,6 +269,7 @@ export class PopupDataComponent implements OnInit {
     const objClassCode = layerCode ?? '';
     const objClassSubCode = layerSubCode ?? '';
     const enable = 'true';
+    const modelType = this.currentLayer.type;
 
     this._dynamicByAreaService
       .getListViewObjectField(
@@ -269,7 +277,8 @@ export class PopupDataComponent implements OnInit {
         sortOrder,
         objClassCode,
         objClassSubCode,
-        enable
+        enable,
+        modelType
       )
       .subscribe(
         (rs) => {
@@ -291,7 +300,12 @@ export class PopupDataComponent implements OnInit {
   private _loadDynamicData(objClassCode: string) {
     this.linkTableDynamic = [];
     this._dynamicService
-      .getListObjectClassByParentCode('name', 'asc', TableStatus.CreatedAndUpdated, objClassCode)
+      .getListObjectClassByParentCode(
+        'name',
+        'asc',
+        TableStatus.CreatedAndUpdated,
+        objClassCode
+      )
       .subscribe(
         (rs) => {
           let result = rs as ApiReturnModel;
@@ -311,9 +325,16 @@ export class PopupDataComponent implements OnInit {
   private _deleteFeature(id) {
     const objClassCode = this._layerCode ?? '';
     const objClassSubCode = this._layerSubCode ?? '';
+    const modelType = this.currentLayer.type;
 
     this._dynamicByAreaService
-      .deleteObject(id, objClassCode, objClassSubCode, this._FUNC_MODULE_CODE)
+      .deleteObject(
+        id,
+        objClassCode,
+        objClassSubCode,
+        this._FUNC_MODULE_CODE,
+        modelType
+      )
       .subscribe(
         (rs) => {
           let result = rs as ApiReturnModel;

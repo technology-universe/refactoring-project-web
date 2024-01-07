@@ -42,6 +42,7 @@ import { DecimalPipe } from '@angular/common';
 import { BasicService } from '@app/core/services/basic/basic.service';
 import { FuncModuleCode } from '@app/shared/enums/func-module-code.enum';
 import { DynamicByAreaService } from '@app/core/services/dynamic/dynamic-by-area.service';
+import { ModelType } from '@app/shared/enums/model-type.enum';
 
 @Component({
   selector: 'link-table-mng',
@@ -271,7 +272,7 @@ export class LinkTableMngComponent implements OnInit {
 
   //#region Data
 
-  private _getLayerFields(layerCode, layerSubCode) {
+  private _getLayerFields(layerCode, layerSubCode, modelType: ModelType) {
     const sortBy = 'seqNum';
     const sortOrder = 'asc';
     const objClassCode = layerCode ?? '';
@@ -284,7 +285,8 @@ export class LinkTableMngComponent implements OnInit {
         sortOrder,
         objClassCode,
         objClassSubCode,
-        enable
+        enable,
+        modelType
       )
       .subscribe(
         (rs) => {
@@ -303,7 +305,7 @@ export class LinkTableMngComponent implements OnInit {
       );
   }
 
-  private _getCurrentObjClass(layerCode, layerSubCode) {
+  private _getCurrentObjClass(layerCode, layerSubCode, modelType: ModelType) {
     const sortBy = 'seqNum';
     const sortOrder = 'asc';
     const objClassCode = layerCode ?? '';
@@ -315,7 +317,8 @@ export class LinkTableMngComponent implements OnInit {
         sortOrder,
         objClassCode,
         objClassSubCode,
-        this._FUNC_MODULE_CODE
+        this._FUNC_MODULE_CODE,
+        modelType
       )
       .subscribe(
         (rs) => {
@@ -453,9 +456,16 @@ export class LinkTableMngComponent implements OnInit {
   private _delete(id: string) {
     const objClassCode = this.childData.code ?? '';
     const objClassSubCode = this.parentLayer.subCode ?? '';
+    const modelType = this.childLayer.type;
 
     this._dynamicByAreaService
-      .deleteObject(id, objClassCode, objClassSubCode, this._FUNC_MODULE_CODE)
+      .deleteObject(
+        id,
+        objClassCode,
+        objClassSubCode,
+        this._FUNC_MODULE_CODE,
+        modelType
+      )
       .subscribe(
         (rs) => {
           let result = rs as ApiReturnModel;
@@ -514,8 +524,16 @@ export class LinkTableMngComponent implements OnInit {
       this.usedCode = this.parentData.businessCode;
     else this.usedCode = this.parentData.code ?? this.parentData.Code;
     this._loadData(this.childData.code, this.usedCode, this.searchKey);
-    this._getCurrentObjClass(this.childData.code, this.childData.subCode);
-    this._getLayerFields(this.childData.code, this.childData.subCode);
+    this._getCurrentObjClass(
+      this.childData.code,
+      this.childData.subCode,
+      this.childLayer.type
+    );
+    this._getLayerFields(
+      this.childData.code,
+      this.childData.subCode,
+      this.childLayer.type
+    );
   }
 
   private getDismissReason(reason: any): string {

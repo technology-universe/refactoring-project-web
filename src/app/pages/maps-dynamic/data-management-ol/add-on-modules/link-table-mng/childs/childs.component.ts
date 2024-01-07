@@ -30,6 +30,7 @@ import { AutoFormProcess } from '@app/core/lib/auto-form-process';
 import { DecimalPipe } from '@angular/common';
 import { DynamicByAreaService } from '@app/core/services/dynamic/dynamic-by-area.service';
 import { FuncModuleCode } from '@app/shared/enums/func-module-code.enum';
+import { ModelType } from '@app/shared/enums/model-type.enum';
 
 @Component({
   selector: 'childs-modal',
@@ -134,7 +135,8 @@ export class ChildsComponent implements OnInit {
     this._loadData(
       this.grandData.code,
       this.parentKeyValue.value,
-      this.searchKey
+      this.searchKey,
+      this.childLayer.type
     );
   }
 
@@ -166,7 +168,8 @@ export class ChildsComponent implements OnInit {
     this._loadData(
       this.grandData.code,
       this.parentKeyValue.value,
-      this.searchKey
+      this.searchKey,
+      this.childLayer.type
     );
     this.onLoadData.emit();
   }
@@ -175,14 +178,14 @@ export class ChildsComponent implements OnInit {
     const id = $event;
     if (!id) return;
 
-    this._deleteData;
+    this._deleteData(id);
   }
 
   //#endregion
 
   //#region Data
 
-  private _getLayerFields(layerCode, layerSubCode) {
+  private _getLayerFields(layerCode, layerSubCode, modelType: ModelType) {
     const sortBy = 'seqNum';
     const sortOrder = 'asc';
     const objClassCode = layerCode ?? '';
@@ -198,7 +201,8 @@ export class ChildsComponent implements OnInit {
         objClassSubCode,
         this._FUNC_MODULE_CODE,
         enable,
-        isView
+        isView,
+        modelType
       )
       .subscribe(
         (rs) => {
@@ -223,7 +227,7 @@ export class ChildsComponent implements OnInit {
       );
   }
 
-  private _getCurrentObjClass(layerCode, layerSubCode) {
+  private _getCurrentObjClass(layerCode, layerSubCode, modelType: ModelType) {
     const sortBy = 'seqNum';
     const sortOrder = 'asc';
     const objClassCode = layerCode ?? '';
@@ -235,7 +239,8 @@ export class ChildsComponent implements OnInit {
         sortOrder,
         objClassCode,
         objClassSubCode,
-        this._FUNC_MODULE_CODE
+        this._FUNC_MODULE_CODE,
+        modelType
       )
       .subscribe(
         (rs) => {
@@ -259,7 +264,12 @@ export class ChildsComponent implements OnInit {
       );
   }
 
-  private _loadData(parentCode: string, tradeCode: string, searchKey: string) {
+  private _loadData(
+    parentCode: string,
+    tradeCode: string,
+    searchKey: string,
+    modelType: ModelType
+  ) {
     this.isShowLoading = true;
 
     const sortBy = 'seqNum';
@@ -276,7 +286,8 @@ export class ChildsComponent implements OnInit {
         objClassSubCode,
         this._FUNC_MODULE_CODE,
         searchKey,
-        parentObjClassCode
+        parentObjClassCode,
+        modelType
       )
       .subscribe(
         (rs) => {
@@ -301,9 +312,16 @@ export class ChildsComponent implements OnInit {
   private _deleteData(id) {
     const objClassCode = this.childObjClassCode ?? '';
     const objClassSubCode = '';
+    const modelType = this.childLayer.type;
 
     this._dynamicByAreaService
-      .deleteObject(id, objClassCode, objClassSubCode, this._FUNC_MODULE_CODE)
+      .deleteObject(
+        id,
+        objClassCode,
+        objClassSubCode,
+        this._FUNC_MODULE_CODE,
+        modelType
+      )
       .subscribe(
         (rs) => {
           let result = rs as ApiReturnModel;
@@ -367,13 +385,15 @@ export class ChildsComponent implements OnInit {
     this.parentTableModel = parentTableModel;
     this.childObjClassCode = childObjClassCode;
     this.parentKeyValue = parentKeyValue;
+    const modelType = this.childLayer.type;
     this._loadData(
       this.grandData.code,
       this.parentKeyValue.value,
-      this.searchKey
+      this.searchKey,
+      modelType
     );
-    this._getLayerFields(this.childObjClassCode, '');
-    this._getCurrentObjClass(this.childObjClassCode, '');
+    this._getLayerFields(this.childObjClassCode, '', modelType);
+    this._getCurrentObjClass(this.childObjClassCode, '', modelType);
   }
 
   private getDismissReason(reason: any): string {

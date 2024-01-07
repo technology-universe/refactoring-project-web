@@ -925,16 +925,18 @@ export class MainComponent implements AfterViewInit {
       const screenshot = self._mapElementRef.nativeElement;
       self.isCapturing = true;
       const config = { scale: 1.2, useCORS: true };
-      html2canvas(screenshot, config).then(function(canvas) {
-        canvas.toBlob(function(blob) {
-          const link = document.createElement("a");
-          link.download = "screenshot.png";
-          link.href = URL.createObjectURL(blob);
-          link.click();
-        },'image/png');
-      }).catch(console.error).finally(() => {
-        self.isCapturing = false;
-      });
+      setTimeout(() => {
+        html2canvas(screenshot, config).then(function(canvas) {
+          canvas.toBlob(function(blob) {
+            const link = document.createElement("a");
+            link.download = "screenshot.png";
+            link.href = URL.createObjectURL(blob);
+            link.click();
+          },'image/png');
+        }).catch(console.error).finally(() => {
+          self.isCapturing = false;
+        });
+      }, 100);
     } else {
       self.isCropScreen = true;
       const sidebar = document.getElementById('sidebar');
@@ -1001,17 +1003,19 @@ export class MainComponent implements AfterViewInit {
         // x: mouseStart.x - sidebarWidth,
         // y: mouseStart.y,
       };
-      html2canvas(screenshot, config).then(function(canvas) {
-        canvas.toBlob(function(blob) {
-          const link = document.createElement("a");
-          link.download = "screenshot.png";
-          link.href = URL.createObjectURL(blob);
-          link.click();
-        },'image/png');
-        sidebar.removeAttribute('style');
-      }).catch(console.error).finally(() => {
-        self.isCapturing = false;
-      });
+      setTimeout(() => {
+        html2canvas(screenshot, config).then(function(canvas) {
+          canvas.toBlob(function(blob) {
+            const link = document.createElement("a");
+            link.download = "screenshot.png";
+            link.href = URL.createObjectURL(blob);
+            link.click();
+          },'image/png');
+          sidebar.removeAttribute('style');
+        }).catch(console.error).finally(() => {
+          self.isCapturing = false;
+        });
+      }, 100);
     };
     i.src = $event;
   }

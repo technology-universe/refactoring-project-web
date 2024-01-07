@@ -4,7 +4,7 @@
   [ngClass]="{ expand: widgetSize == WIDGET_SIZE.LG }"
 >
   <div class="card-header">
-    <h4>{{ "map-editor_widget" | translate }}</h4>
+    <h4>{{ 'map-editor_widget' | translate }}</h4>
     <button
       *ngIf="widgetSize == WIDGET_SIZE.MD"
       class="btn-toggle-size"
@@ -50,33 +50,41 @@
           >
             <em class="mdi mdi-hand-pointing-up"></em>
             <span class="btn-title">{{
-              "editor-widget-add_by_hand" | translate
+              'editor-widget-add_by_hand' | translate
             }}</span>
           </button>
           <button
             [disabled]="!selectedLayer"
             class="btn-action-popup"
-            [ngClass]="{ active: selectedAddingMode === ADDING_MODE.ImportExcel }"
+            [ngClass]="{
+              active: selectedAddingMode === ADDING_MODE.ImportExcel
+            }"
             (click)="handleSelectAddingMode(ADDING_MODE.ImportExcel)"
             title="{{ 'editor-widget-create_by_import' | translate }}"
           >
             <em class="mdi mdi-microsoft-excel"></em>
             <span class="btn-title">{{
-              "editor-widget-add_by_excel" | translate
+              'editor-widget-add_by_excel' | translate
             }}</span>
           </button>
         </div>
       </div>
-      <ng-container *ngIf="selectedLayer && selectedAddingMode === ADDING_MODE.Handmade">
+      <ng-container
+        *ngIf="selectedLayer && selectedAddingMode === ADDING_MODE.Handmade"
+      >
         <handmade
           [inputSelectedLayer]="selectedLayer"
           (onRefresh)="handleRefreshHandmade()"
           (onCancel)="handleCancelHandmade()"
           (onSubmit)="handleSubmitHandmade($event)"
-          (onSubmitInputCoordinate)="handleSubmitInputCoordinateHandmade($event)"
+          (onSubmitInputCoordinate)="
+            handleSubmitInputCoordinateHandmade($event)
+          "
         ></handmade>
       </ng-container>
-      <ng-container *ngIf="selectedLayer && selectedAddingMode === ADDING_MODE.ImportExcel">
+      <ng-container
+        *ngIf="selectedLayer && selectedAddingMode === ADDING_MODE.ImportExcel"
+      >
         <import-excel
           [inputSelectedLayer]="selectedLayer"
           (onClear)="handleClearImportExcel()"
@@ -89,7 +97,7 @@
   </div>
   <div class="card-footer text-right">
     <button type="button" class="btn btn-light" (click)="close()">
-      <em class="mdi mdi-cancel"></em> {{ "global_close" | translate }}
+      <em class="mdi mdi-cancel"></em> {{ 'global_close' | translate }}
     </button>
   </div>
 </div>

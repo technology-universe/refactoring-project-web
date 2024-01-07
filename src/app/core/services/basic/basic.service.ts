@@ -1,6 +1,10 @@
 import { Inject, Injectable } from '@angular/core';
 import { DatePipe, DecimalPipe, Location } from '@angular/common';
-import { ChangeURLModel, DateTimeModel } from '@shared/models/global.model';
+import {
+  ChangeURLModel,
+  DateTimeModel,
+  ShapeModel,
+} from '@shared/models/global.model';
 import { Subscription } from 'rxjs';
 import { Router, NavigationEnd, ActivatedRoute } from '@angular/router';
 import { ProvinceCode } from '@app/shared/enums/province-code.enum';
@@ -238,7 +242,7 @@ export class BasicService {
       case 'shape<double[][]>':
       case 'shape<double[][][]>':
       case 'string':
-        return data;
+        return data?.coordinates ?? data;
 
       case 'geopoint':
       case 'geopolygon':

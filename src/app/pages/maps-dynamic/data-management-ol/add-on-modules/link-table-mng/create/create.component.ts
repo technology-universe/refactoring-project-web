@@ -32,6 +32,7 @@ import { BasicService } from '@app/core/services/basic/basic.service';
 import { FuncModuleCode } from '@app/shared/enums/func-module-code.enum';
 import { AutoFormProcessDynamic } from '@app/core/lib/auto-form-process-dynamic';
 import { DynamicByAreaService } from '@app/core/services/dynamic/dynamic-by-area.service';
+import { ModelType } from '@app/shared/enums/model-type.enum';
 
 @Component({
   selector: 'action-link-table',
@@ -196,7 +197,7 @@ export class CreateComponent implements OnInit {
 
   //#region Data
 
-  private _getCurrentObjClass(layerCode, layerSubCode) {
+  private _getCurrentObjClass(layerCode, layerSubCode, modelType: ModelType) {
     const sortBy = 'seqNum';
     const sortOrder = 'asc';
     const objClassCode = layerCode ?? '';
@@ -208,7 +209,8 @@ export class CreateComponent implements OnInit {
         sortOrder,
         objClassCode,
         objClassSubCode,
-        this._FUNC_MODULE_CODE
+        this._FUNC_MODULE_CODE,
+        modelType
       )
       .subscribe(
         (rs) => {
@@ -232,7 +234,7 @@ export class CreateComponent implements OnInit {
       );
   }
 
-  private _getLayerFields(layerCode, layerSubCode) {
+  private _getLayerFields(layerCode, layerSubCode, modelType: ModelType) {
     const sortBy = 'seqNum';
     const sortOrder = 'asc';
     const objClassCode = layerCode ?? '';
@@ -248,7 +250,8 @@ export class CreateComponent implements OnInit {
         objClassSubCode,
         this._FUNC_MODULE_CODE,
         enable,
-        isView
+        isView,
+        modelType
       )
       .subscribe(
         (rs) => {
@@ -319,9 +322,16 @@ export class CreateComponent implements OnInit {
 
     const objClassCode = this.childData?.code ?? '';
     const objClassSubCode = this.childData?.subCode ?? '';
+    const modelType = this.childLayer?.type;
 
     this._dynamicByAreaService
-      .createObject(objClassCode, objClassSubCode, this._FUNC_MODULE_CODE, data)
+      .createObject(
+        objClassCode,
+        objClassSubCode,
+        this._FUNC_MODULE_CODE,
+        data,
+        modelType
+      )
       .subscribe(
         (rs) => {
           let result = rs as ApiReturnModel;
@@ -347,6 +357,7 @@ export class CreateComponent implements OnInit {
 
     const objClassCode = this.childData?.code ?? '';
     const objClassSubCode = this.childData?.subCode ?? '';
+    const modelType = this.childLayer.type;
 
     this._dynamicByAreaService
       .updateObject(
@@ -354,7 +365,8 @@ export class CreateComponent implements OnInit {
         objClassCode,
         objClassSubCode,
         this._FUNC_MODULE_CODE,
-        data
+        data,
+        modelType
       )
       .subscribe(
         (rs) => {
@@ -452,8 +464,16 @@ export class CreateComponent implements OnInit {
       if (this.showingData)
         this.updateDataId = this.showingData?.id ?? this.showingData?.Id;
     }
-    this._getCurrentObjClass(this.childData.code, this.childData.subCode);
-    this._getLayerFields(this.childData.code, this.childData.subCode);
+    this._getCurrentObjClass(
+      this.childData.code,
+      this.childData.subCode,
+      this.childLayer.type
+    );
+    this._getLayerFields(
+      this.childData.code,
+      this.childData.subCode,
+      this.childLayer.type
+    );
   }
 
   filterNotInputFields() {

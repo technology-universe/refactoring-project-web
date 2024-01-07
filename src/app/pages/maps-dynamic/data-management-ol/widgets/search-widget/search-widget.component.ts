@@ -36,7 +36,7 @@ import { PopupFilterComponent } from './popup-filter/popup-filter.component';
 })
 export class SearchWidgetComponent implements OnInit {
   //#region Input, Output
-  
+
   @ViewChild(PopupFilterComponent) _popupFilter: PopupFilterComponent;
 
   @Input() set inputCurrentRole(value: string) {
@@ -190,7 +190,8 @@ export class SearchWidgetComponent implements OnInit {
   }
 
   handleOpenFilterPopup() {
-    if(this._popupFilter.isHiddenPopup) this._popupFilter.open(this.widgetSize, this.selectedLayer);
+    if (this._popupFilter.isHiddenPopup)
+      this._popupFilter.open(this.widgetSize, this.selectedLayer);
     else this._popupFilter.close();
   }
 
@@ -264,6 +265,7 @@ export class SearchWidgetComponent implements OnInit {
     this.isSearching = true;
     const objClassCode = this.selectedLayer?.code ?? '';
     const objClassSubCode = this.selectedLayer?.subCode ?? '';
+    const modelType = this.selectedLayer?.type;
 
     if (!objClassCode) return;
 
@@ -277,6 +279,7 @@ export class SearchWidgetComponent implements OnInit {
         objClassSubCode,
         this._FUNC_MODULE_CODE,
         this.searchKey,
+        modelType,
         this.listCriterion
       )
       .subscribe(
@@ -306,6 +309,10 @@ export class SearchWidgetComponent implements OnInit {
           this.isSearching = false;
         }
       );
+  }
+
+  async checkPermission(objClass: LayerListModel, type: PermissionType) {
+    return await this._userPermService.checkPermissionForMap(objClass, type);
   }
 
   //#endregion
@@ -401,6 +408,10 @@ export class SearchWidgetComponent implements OnInit {
     return result;
   }
 
+  isActiveForVTU() {
+    return this._basicService.isActiveForVTU();
+  }
+
   getGeoCoordinate(value) {
     const geoValue =
       value?.type ??
@@ -410,10 +421,6 @@ export class SearchWidgetComponent implements OnInit {
 
   refreshDataSearch() {
     this._loadSearchData();
-  }
-
-  async checkPermission(objClass: LayerListModel, type: PermissionType) {
-    return await this._userPermService.checkPermissionForMap(objClass, type);
   }
 
   //#endregion
