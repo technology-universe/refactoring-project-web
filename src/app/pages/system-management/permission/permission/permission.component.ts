@@ -640,7 +640,7 @@ export class PermissionComponent implements OnInit {
             },
             {
               field: 'seq',
-              size: '80px',
+              size: '100px',
               header: this.translate.instant('permission-menu_perm_seq'),
             },
           ];
