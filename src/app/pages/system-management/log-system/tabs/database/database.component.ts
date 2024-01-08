@@ -152,8 +152,10 @@ export class DatabaseComponent implements OnInit {
     this.loadData(this.page, this.sort, this.sortBy, this.searchKey, this.fromDate, this.toDate, this.selectionObjClassToFilter.code, this.selectionObjClassToFilter.subCode);
   }
 
-  detail(id: string) {
-    this.routerService.navigate(['system-management/log/detail', id], {queryParams: {}});
+  detail(item) {
+    const id = item.id;
+    const objClassModelType = item?.objClass?.type;
+    this.routerService.navigate(['system-management/log/detail', id], {queryParams: { objClassModelType: objClassModelType}});
   }
 
   //#region Filter

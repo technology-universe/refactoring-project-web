@@ -11,6 +11,8 @@ import { AuthService } from '@app/core/services/auth/auth.service';
 import { BasicService } from '@core/services/basic/basic.service';
 import { MainService } from '@core/services/main/main.service';
 import { ObjectFieldModel } from '@app/shared/models/main.model';
+import { ModelType } from '@app/shared/enums/model-type.enum';
+import { DynamicService } from '@app/core/services/dynamic/dynamic.service';
 
 @Component({
   selector: 'app-detail',
@@ -21,6 +23,7 @@ export class DetailComponent implements OnInit {
   actionMethod: string[] = ["CREATE", "DELETE", "UPDATE"];
   currentAction: string = "";
   logId: string;
+  objClassModelType: ModelType;
   logDetail: SysUserLogModel = new SysUserLogModel;
   //delete modal
   @ViewChild(ConfirmModalComponent) deleteModal;
@@ -35,9 +38,10 @@ export class DetailComponent implements OnInit {
   showingAfterData: object = {};
 
   constructor(public authService: AuthService, public logService: LogService, public toast: ToastrService, public translate: TranslateService,
-    public activatedRoute: ActivatedRoute, public basicService: BasicService, private mainService: MainService) { 
+    public activatedRoute: ActivatedRoute, public basicService: BasicService, private mainService: MainService, private dynamicService: DynamicService) { 
       this.activatedRoute.params.subscribe(params => {
         this.logId = params.id;
+        this.objClassModelType = params.objClassModelType;
       })
   }
 
@@ -63,12 +67,13 @@ export class DetailComponent implements OnInit {
   }
 
   getObjFields(code: string, subCode: string) {
-    this.mainService.getListObjFields(code, subCode, "").subscribe(rs => {
+    const api = this.objClassModelType === ModelType.Dynamic ? this.dynamicService.getListViewObjectField('seqNum', 'asc', code, 'true') : this.mainService.getListObjFields(code, subCode, "");
+    api.subscribe(rs => {
       let result = rs as ApiReturnModel;
       if (result.code == 0) {
         this.listObjFields = result.data as ObjectFieldModel[];
-        if (this.beforeData["id"]) this.showingBeforeData = this.formatDataToView(this.beforeData);
-        if (this.afterData["id"]) this.showingAfterData = this.formatDataToView(this.afterData);
+        if (this.beforeData["id"] || this.beforeData["Id"]) this.showingBeforeData = this.formatDataToView(this.beforeData);
+        if (this.afterData["id"] || this.afterData["Id"]) this.showingAfterData = this.formatDataToView(this.afterData);
       } else {
         if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
       }

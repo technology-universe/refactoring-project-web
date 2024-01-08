@@ -51,7 +51,7 @@
                             <td *ngIf="item.timestamp" class="text-center">{{formatDateTime(item.timestamp)}}</td>                                                                              
                             <td *ngIf="!item.timestamp" class="not-found-content text-center"><em>{{'global_no-infor' | translate}}</em></td>       
                             <td class="text-center">
-                                <button class="btn btn-action" title="{{'global_detail' | translate}}" (click)="detail(item.id)"><span class="mdi mdi-eye text-success"></span></button>
+                                <button class="btn btn-action" title="{{'global_detail' | translate}}" (click)="detail(item)"><span class="mdi mdi-eye text-success"></span></button>
                             </td>                                                                       
                         </tr>
                     </tbody> 
