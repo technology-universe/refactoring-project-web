@@ -1687,18 +1687,18 @@ export class MainComponent implements AfterViewInit {
       const config = { scale: 1.2, useCORS: true };
       setTimeout(() => {
         html2canvas(screenshot, config)
-        .then(function (canvas) {
-          canvas.toBlob(function (blob) {
-            const link = document.createElement('a');
-            link.download = 'screenshot.png';
-            link.href = URL.createObjectURL(blob);
-            link.click();
-          }, 'image/png');
-        })
-        .catch(console.error)
-        .finally(() => {
-          self.isCapturing = false;
-        });
+          .then(function (canvas) {
+            canvas.toBlob(function (blob) {
+              const link = document.createElement('a');
+              link.download = 'screenshot.png';
+              link.href = URL.createObjectURL(blob);
+              link.click();
+            }, 'image/png');
+          })
+          .catch(console.error)
+          .finally(() => {
+            self.isCapturing = false;
+          });
       }, 100);
     } else {
       self.isCropScreen = true;
@@ -1787,19 +1787,19 @@ export class MainComponent implements AfterViewInit {
       };
       setTimeout(() => {
         html2canvas(screenshot, config)
-        .then(function (canvas) {
-          canvas.toBlob(function (blob) {
-            const link = document.createElement('a');
-            link.download = 'screenshot.png';
-            link.href = URL.createObjectURL(blob);
-            link.click();
-          }, 'image/png');
-          sidebar.removeAttribute('style');
-        })
-        .catch(console.error)
-        .finally(() => {
-          self.isCapturing = false;
-        });
+          .then(function (canvas) {
+            canvas.toBlob(function (blob) {
+              const link = document.createElement('a');
+              link.download = 'screenshot.png';
+              link.href = URL.createObjectURL(blob);
+              link.click();
+            }, 'image/png');
+            sidebar.removeAttribute('style');
+          })
+          .catch(console.error)
+          .finally(() => {
+            self.isCapturing = false;
+          });
       }, 100);
     };
     i.src = $event;
@@ -1867,7 +1867,7 @@ export class MainComponent implements AfterViewInit {
         this._FUNC_MODULE_CODE,
         enable,
         isView,
-        modelType
+        ModelType.Static // modelType
       )
       .subscribe(
         (response) => {
