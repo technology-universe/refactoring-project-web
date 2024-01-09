@@ -142,7 +142,7 @@ export class ObjFieldConfigComponent implements OnInit {
           this.subTitle = "obj-class-management_table-create_confirm_content";
           break;
         case '2':
-          this.title = "obj-class-management_table-create_confirm_title";
+          this.title = "obj-class-management_table-update_confirm_title";
           this.subTitle = "obj-class-management_table-create_waiting-add_title";
           break;
         case '3':

@@ -1460,6 +1460,7 @@
     "obj-class-management_table-create_success": "Tạo bảng dữ liệu thành công",
     "obj-class-management_table-update_success": "Cập nhật bảng dữ liệu thành công",
     "obj-class-management_table-standardize_success": "Chuẩn hóa cấu trúc thành công",
+    "obj-class-management_table-update_confirm_title": "Xác nhận cập nhật bảng dữ liệu",
     "obj-class-management_table-create_confirm_title": "Xác nhận tạo bảng dữ liệu",
     "obj-class-management_table-create_confirm_content": "Bảng dữ liệu chưa được tạo, Xác nhận để tạo bảng",
     "obj-class-management_table-create_waiting-add_title": "Dữ liệu đang chờ cập nhật thêm thuộc tính",
