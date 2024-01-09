@@ -12,6 +12,7 @@ import { FuncModuleCode } from '@app/shared/enums/func-module-code.enum';
 import { BasicService } from '@app/core/services/basic/basic.service';
 import { CategoryDynamicService } from './shared/services/category-dynamic.service';
 import { TableStatus } from '@app/shared/enums/table-status.enum';
+import { ModelType } from '@app/shared/enums/model-type.enum';
 
 @Component({
   selector: 'app-category',
@@ -133,7 +134,8 @@ export class CategoryComponent implements OnInit {
         'asc',
         '',
         null,
-        TableStatus.CreatedAndUpdated
+        TableStatus.CreatedAndUpdated,
+        ModelType.Dynamic
       )
       .subscribe(
         (rs) => {
