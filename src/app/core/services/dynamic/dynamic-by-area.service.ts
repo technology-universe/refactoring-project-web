@@ -551,6 +551,13 @@ export class DynamicByAreaService {
     return api;
   }
 
+  getObjectClassById(id) {
+    const url = this._DYNAMIC_API_URL
+      .concat(DynamicConstant.CRUD_OBJECT_CLASS)
+      .concat(`/${id}`);
+    return this._httpClient.get(url);
+  }
+
   createObjectClass(data: ObjFieldDynModel) {
     const url = this._DYNAMIC_API_URL.concat(DynamicConstant.CRUD_OBJECT_CLASS);
     return this._httpClient.post(url, data);
