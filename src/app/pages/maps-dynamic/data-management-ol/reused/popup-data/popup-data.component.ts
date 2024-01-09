@@ -401,13 +401,14 @@ export class PopupDataComponent implements OnInit {
     this._isShowBasicInfor = true;
     this._isShowDetailInfor = true;
 
-    this._getLayerFields(this._layerCode, this._layerSubCode);
-
     this.currentLayer = this.getCurrentLayerForPopup(
       this._layerCode,
       this._layerSubCode
     );
     this.linkTable = [];
+
+    this._getLayerFields(this._layerCode, this._layerSubCode);
+    
     if (Basic.checkValidJSONString(this.currentLayer.extra)) {
       let extraData = JSON.parse(this.currentLayer.extra);
       if (extraData.childs) {
