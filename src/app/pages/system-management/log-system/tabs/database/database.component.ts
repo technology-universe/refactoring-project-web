@@ -122,6 +122,7 @@ export class DatabaseComponent implements OnInit {
     // this.basicService.replaceUrlParams(currentUrl, data);
 
     this.basicService.setParamsURL({
+      tab: 'database',
       page: this.page,
       sort: this.sort,
       sortBy: this.sortBy,
