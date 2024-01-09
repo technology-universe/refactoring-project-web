@@ -176,6 +176,105 @@ export class ReportFormService {
     return ls;
   }
   
+  getDynamicFormDataType() {
+    let data = [
+      {
+        name: 'global_datatype_string',
+        code: 'string',
+        componentUi: 'InputText',
+        validateRegex: RegexType.TEXT,
+        draggable: true,
+        classIcon: 'mdi mdi-pencil',
+      }, {
+        name: 'global_datatype_textarea',
+        code: 'string',
+        componentUi: 'TextArea',
+        validateRegex: RegexType.TEXT,
+        draggable: true,
+        classIcon: 'mdi mdi-format-align-left',
+      }, {
+        name: 'global_datatype_int',
+        code: 'int',
+        componentUi: 'InputText',
+        validateRegex: RegexType.NUM_INT,
+        draggable: true,
+        classIcon: 'mdi mdi-numeric',
+      }, {
+        name: 'global_datatype_decimal',
+        code: 'decimal',
+        componentUi: 'InputText',
+        validateRegex: RegexType.NUM_DEC,
+        draggable: true,
+        classIcon: 'mdi mdi-numeric-9-plus-box-multiple-outline',
+      }, {
+        name: 'global_datatype_code',
+        code: 'string',
+        componentUi: 'InputText',
+        validateRegex: RegexType.CODE,
+        draggable: true,
+        classIcon: 'mdi mdi-code-array',
+      }, {
+        name: 'global_datatype_mail',
+        code: 'string',
+        componentUi: 'InputText',
+        validateRegex: RegexType.MAIL,
+        draggable: true,
+        classIcon: 'mdi mdi-at',
+      }, {
+        name: 'global_datatype_phone',
+        code: 'string',
+        componentUi: 'InputText',
+        validateRegex: RegexType.PHONE,
+        draggable: true,
+        classIcon: 'mdi mdi-phone',
+      }, {
+        name: 'global_datatype_date',
+        code: 'date',
+        componentUi: 'Calendar(Date)',
+        validateRegex: RegexType.DATE,
+        draggable: true,
+        classIcon: 'mdi mdi-calendar-multiple',
+      }, {
+        name: 'global_datatype_time',
+        code: 'time',
+        componentUi: 'Calendar(Time)',
+        validateRegex: RegexType.NONE,
+        draggable: true,
+        classIcon: 'mdi mdi-calendar-clock',
+      }, {
+        name: 'global_datatype_single-combobox',
+        code: 'single-combobox',
+        componentUi: 'Combobox(SingleChoice)',
+        validateRegex: RegexType.NONE,
+        draggable: true,
+        classIcon: 'mdi mdi-equal',
+      }, {
+        name: 'global_datatype_multi-combobox',
+        code: 'multi-combobox',
+        componentUi: 'Combobox(MultiChoice)',
+        validateRegex: RegexType.NONE,
+        draggable: true,
+        classIcon: 'mdi mdi-format-list-bulleted',
+      },{
+        name: 'global_datatype_point',
+        code: 'GeoPoint',
+        componentUi: 'GeoPoint',
+        validateRegex: RegexType.TEXT,
+        draggable: true,
+        classIcon: 'mdi mdi-pencil',
+      },{
+        name: 'global_datatype_polygon',
+        code: 'GeoPolygon',
+        componentUi: 'GeoPolygon',
+        validateRegex: RegexType.TEXT,
+        draggable: true,
+        classIcon: 'mdi mdi-penci',
+      }
+    ] as ReportFormDataTypeModel[];
+
+    return data;
+  }
+  
   getReportFormRequiment() {
     let data = [{
       name: "Bắt buộc",

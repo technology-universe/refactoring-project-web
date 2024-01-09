@@ -418,7 +418,7 @@ export class CreateComponent implements OnInit {
     });
   }
   loadDataType() {
-    this.listDataType = this.reportFormService.getReportFormDataType();
+    this.listDataType = this.reportFormService.getDynamicFormDataType();
   }
 
   getDataTypeDetail(code: string) {
