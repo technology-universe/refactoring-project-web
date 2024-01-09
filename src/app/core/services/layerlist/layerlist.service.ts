@@ -48,7 +48,9 @@ export class LayerListService {
       .replace("{searchKey}", searchKey)
       .replace("{sort}", sort)
       .replace("{sortBy}", sortBy)
-      .replace("{funcCode}", funcCode);
+      .replace("{funcCode}", funcCode)
+      .replace("{type}", '')
+      .replace('{tableStatus}', '');
     
     return this.http.get(url);
   }

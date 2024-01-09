@@ -126,8 +126,8 @@
                         [scrollable]="true"
                         [value]="treeNodes"
                         [columns]="cols"
-                        [style]="{width:'100%'}"
-                        [scrollHeight]="'19em'"
+                        [style]="{width:'100%', height: 'calc(100vh - 18.2em)', 'padding-bottom': '3em'}"
+                        [scrollHeight]="'flex'"
                         [paginator]="true"
                         [rows]="pageSize"
                         [alwaysShowPaginator]="false"
@@ -137,9 +137,9 @@
                         (onNodeSelect)="nodeSelect($event)" (onNodeUnselect)="nodeUnselect($event)" class="p-treetable-sm">
                             <ng-template pTemplate="colgroup" let-columns>
                                 <colgroup>
-                                    <col style="width:80px">
-                                    <col *ngFor="let col of columns" [style]="{width:col.size}">
                                     <col style="width:100px">
+                                    <col *ngFor="let col of columns" [style]="{width:col.size}">
+                                    <col style="width:120px">
                                     <col style="width:100px">
                                 </colgroup>
                             </ng-template>

@@ -649,9 +649,9 @@ export class MainComponent implements AfterViewInit {
   //#region Event (Search Widget)
 
   handleSelectLayerSearch($event) {
-    const { code, subCode } = $event;
+    const { code, subCode, type } = $event;
     this._abortAllEvent();
-    this._getLayerFields(code, subCode, true);
+    this._getLayerFields(code, subCode, true, type);
   }
 
   handleDrawSearch($event) {
@@ -792,7 +792,7 @@ export class MainComponent implements AfterViewInit {
     const { searchKey, layer } = $event;
     if (!layer) return;
 
-    this._exportDataAttributeSearchToExcel(searchKey, layer);
+    this._exportDataAttributeSearchToExcel(searchKey, layer, layer.type);
   }
 
   //#endregion
@@ -934,7 +934,8 @@ export class MainComponent implements AfterViewInit {
     this._getLayerFields(
       this._selectedLayerToEditor.code,
       this._selectedLayerToEditor.subCode,
-      false
+      false,
+      this._selectedLayerToEditor.type
     );
 
     if (mode == EditorWidgetConfig.mode.handmade) {
@@ -1114,6 +1115,7 @@ export class MainComponent implements AfterViewInit {
       this._selectedLayerToUpdate.code,
       this._selectedLayerToUpdate.subCode,
       false,
+      this._selectedLayerToUpdate.type,
       (fields) => {
         this._popupEditorComponent?.open(
           this._selectedLayerToUpdate,
@@ -1629,7 +1631,8 @@ export class MainComponent implements AfterViewInit {
         // x: mouseStart.x - sidebarWidth,
         // y: mouseStart.y,
       };
-      html2canvas(screenshot, config)
+      setTimeout(() => {
+        html2canvas(screenshot, config)
         .then(function (canvas) {
           canvas.toBlob(function (blob) {
             const link = document.createElement('a');
@@ -1643,6 +1646,7 @@ export class MainComponent implements AfterViewInit {
         .finally(() => {
           self.isCapturing = false;
         });
+      }, 100);
     };
     i.src = $event;
   }
@@ -1696,6 +1700,7 @@ export class MainComponent implements AfterViewInit {
     layerCode,
     layerSubCode,
     isView: boolean,
+    modelType: ModelType,
     callback?: Function
   ) {
     const sortBy = 'seqNum';
@@ -1712,7 +1717,8 @@ export class MainComponent implements AfterViewInit {
         objClassSubCode,
         this._FUNC_MODULE_CODE,
         enable,
-        isView
+        isView,
+        modelType
       )
       .subscribe(
         (response) => {
@@ -1740,6 +1746,7 @@ export class MainComponent implements AfterViewInit {
   ) {
     const objClassCode = layer.code ?? '';
     const objClassSubCode = layer.subCode ?? '';
+    const modelType = layer.type;
 
     this._basicService.setParamsURL({
       id: dataId,
@@ -1752,7 +1759,8 @@ export class MainComponent implements AfterViewInit {
         dataId,
         objClassCode,
         objClassSubCode,
-        this._FUNC_MODULE_CODE
+        this._FUNC_MODULE_CODE,
+        modelType
       )
       .subscribe(
         (rs) => {
@@ -1782,23 +1790,25 @@ export class MainComponent implements AfterViewInit {
       return;
     }
 
-    this._dynamicByAreaService.getObjectByListId(listDataId, layer).subscribe(
-      (rs) => {
-        const result = rs as ApiReturnModel;
-        if (result.code == 0) {
-          const data = result?.data?.data;
-          if (!data?.length) return;
+    this._dynamicByAreaService
+      .getObjectByListId(listDataId, layer, layer.type)
+      .subscribe(
+        (rs) => {
+          const result = rs as ApiReturnModel;
+          if (result.code == 0) {
+            const data = result?.data?.data;
+            if (!data?.length) return;
 
-          this._searchWidgetComponent.showDataDrawSearch(data);
-        } else {
-          if (!this._authService.checkInvalidResponse(result))
-            this._toastrService.error(result.message);
+            this._searchWidgetComponent.showDataDrawSearch(data);
+          } else {
+            if (!this._authService.checkInvalidResponse(result))
+              this._toastrService.error(result.message);
+          }
+        },
+        (error) => {
+          this._toastrService.error(error.message);
         }
-      },
-      (error) => {
-        this._toastrService.error(error.message);
-      }
-    );
+      );
   }
 
   private _exportDataDrawSearchToExcel(
@@ -1819,10 +1829,16 @@ export class MainComponent implements AfterViewInit {
 
   private _exportDataAttributeSearchToExcel(
     searchKey: string,
-    layer: LayerEditorModel
+    layer: LayerEditorModel,
+    modelType: ModelType
   ) {
     this._dynamicByAreaService
-      .exportExcelByObjClassCode(layer.code, layer.subCode, searchKey)
+      .exportExcelByObjClassCode(
+        layer.code,
+        layer.subCode,
+        searchKey,
+        modelType
+      )
       .subscribe(
         (rs) => {
           Basic.exportExcel(rs, layer.code);
@@ -1878,9 +1894,16 @@ export class MainComponent implements AfterViewInit {
   private _addFeature(data: object) {
     const objClassCode = this._selectedLayerToEditor?.code ?? '';
     const objClassSubCode = this._selectedLayerToEditor?.subCode ?? '';
+    const modelType = this._selectedLayerToEditor.type;
 
     this._dynamicByAreaService
-      .createObject(objClassCode, objClassSubCode, this._FUNC_MODULE_CODE, data)
+      .createObject(
+        objClassCode,
+        objClassSubCode,
+        this._FUNC_MODULE_CODE,
+        data,
+        modelType
+      )
       .subscribe(
         (rs) => {
           const result = rs as ApiReturnModel;
@@ -1964,6 +1987,8 @@ export class MainComponent implements AfterViewInit {
       this._selectedLayerToUpdate?.subCode ??
       this._selectedLayerToEditor?.subCode ??
       '';
+    const modelType =
+      this._selectedLayerToUpdate?.type ?? this._selectedLayerToEditor?.type;
 
     this._dynamicByAreaService
       .updateObject(
@@ -1971,7 +1996,8 @@ export class MainComponent implements AfterViewInit {
         objClassCode,
         objClassSubCode,
         this._FUNC_MODULE_CODE,
-        data
+        data,
+        modelType
       )
       .subscribe(
         (rs) => {
@@ -2052,9 +2078,15 @@ export class MainComponent implements AfterViewInit {
   }
 
   private _openPopupCreateFeature(layer: LayerListModel) {
-    this._getLayerFields(layer.code, layer.subCode, false, (fields) => {
-      this._popupEditorComponent?.open(layer, fields, PopupSize.MD);
-    });
+    this._getLayerFields(
+      layer.code,
+      layer.subCode,
+      false,
+      layer.type,
+      (fields) => {
+        this._popupEditorComponent?.open(layer, fields, PopupSize.MD);
+      }
+    );
   }
 
   private _closeOtherWidgets(openWidget: string) {
@@ -2260,16 +2292,6 @@ export class MainComponent implements AfterViewInit {
       messageError = undefined;
     }
     return messageError;
-  }
-
-  private _downloadJson(imgBase64: string) {
-    var element = document.createElement('a');
-    element.setAttribute('href', imgBase64);
-    element.setAttribute('download', 'screen-shot.png');
-    element.style.display = 'none';
-    document.body.appendChild(element);
-    element.click();
-    document.body.removeChild(element);
   }
 
   //#endregion

@@ -17,13 +17,14 @@ import {
 import { SearchService } from '@app/pages/maps/data-management-ol/shared/services/search.service';
 import { map } from 'rxjs/operators';
 import { ApiReturnModel } from '@app/shared/models/global.model';
+import { ModelType } from '@app/shared/enums/model-type.enum';
 
 @Injectable({
   providedIn: 'root',
 })
 export class DynamicByAreaService {
   private readonly _DYNAMIC_API_URL = environment.DYNAMIC_API_URL;
-  private readonly _VALID_AREA = true;
+  // private readonly _VALID_AREA = true;
 
   constructor(
     private _httpClient: HttpClient,
@@ -33,7 +34,7 @@ export class DynamicByAreaService {
     private _layerListService: LayerListService,
     private _searchService: SearchService
   ) {
-    // this._VALID_AREA = this._basicService.isActiveForVTU();
+    // isDynamic = this._basicService.isActiveForVTU();
   }
 
   //#region Object
@@ -66,56 +67,66 @@ export class DynamicByAreaService {
     objClassSubCode,
     funcModuleCodes,
     searchKey,
+    modelType: ModelType,
     queryParams?: any
   ) {
-    const api = !this._VALID_AREA
-      ? this._searchService.searchListPaging(
-          objClassCode,
-          objClassSubCode,
-          pageIndex,
-          sortOrder,
-          sortBy,
-          searchKey,
-          queryParams
-        )
-      : this._dynamicService.getListPagingObject(
-          pageIndex,
-          pageSize,
-          sortBy,
-          sortOrder,
-          objClassCode,
-          objClassSubCode,
-          funcModuleCodes,
-          searchKey,
-          queryParams
-        );
+    const api =
+      modelType === ModelType.Static
+        ? this._searchService.searchListPaging(
+            objClassCode,
+            objClassSubCode,
+            pageIndex,
+            sortOrder,
+            sortBy,
+            searchKey,
+            queryParams
+          )
+        : this._dynamicService.getListPagingObject(
+            pageIndex,
+            pageSize,
+            sortBy,
+            sortOrder,
+            objClassCode,
+            objClassSubCode,
+            funcModuleCodes,
+            searchKey,
+            queryParams
+          );
 
     return api;
   }
 
-  getObjectById(id, objClassCode, objClassSubCode, funcModuleCodes) {
-    const api = !this._VALID_AREA
-      ? this._mapService.getFeatureOfLayerById(
-          id,
-          objClassCode,
-          objClassSubCode
-        )
-      : this._dynamicService.getObjectById(
-          id,
-          objClassCode,
-          objClassSubCode,
-          funcModuleCodes
-        );
+  getObjectById(
+    id,
+    objClassCode,
+    objClassSubCode,
+    funcModuleCodes,
+    modelType: ModelType
+  ) {
+    const api =
+      modelType === ModelType.Static
+        ? this._mapService.getFeatureOfLayerById(
+            id,
+            objClassCode,
+            objClassSubCode
+          )
+        : this._dynamicService.getObjectById(
+            id,
+            objClassCode,
+            objClassSubCode,
+            funcModuleCodes
+          );
 
     return api;
   }
 
-  getObjectByListId(listId, layer: LayerEditorModel) {
+  getObjectByListId(listId, layer: LayerEditorModel, modelType: ModelType) {
     const objClassCode = layer.code;
 
-    const api = this._VALID_AREA
-      ? this._mapService.getFeatureOfLayerByListId(listId, layer)
-      : this._dynamicService.getObjectByListId(listId, objClassCode);
+    const api =
+      modelType === ModelType.Static
+        ? this._mapService.getFeatureOfLayerByListId(listId, layer)
+        : this._dynamicService.getObjectByListId(listId, objClassCode);
 
     return api;
   }
@@ -127,84 +138,118 @@ export class DynamicByAreaService {
     objClassSubCode,
     funcModuleCodes,
     searchKey,
-    parentObjClassCode
+    parentObjClassCode,
+    modelType: ModelType
   ) {
-    const api = !this._VALID_AREA
-      ? this._mapService.getLinkTableByCode(
-          objClassCode,
-          parentObjClassCode,
-          searchKey
-        )
-      : this._dynamicService.getObjectGroupByParentObjectClassCode(
-          parentObjClassCode,
-          sortBy,
-          sortOrder,
-          objClassCode,
-          objClassSubCode,
-          funcModuleCodes,
-          searchKey
-        );
+    const api =
+      modelType === ModelType.Static
+        ? this._mapService.getLinkTableByCode(
+            objClassCode,
+            parentObjClassCode,
+            searchKey
+          )
+        : this._dynamicService.getObjectGroupByParentObjectClassCode(
+            parentObjClassCode,
+            sortBy,
+            sortOrder,
+            objClassCode,
+            objClassSubCode,
+            funcModuleCodes,
+            searchKey
+          );
 
     return api;
   }
 
-  createObject(objClassCode, objClassSubCode, funcModuleCodes, data) {
-    const api = !this._VALID_AREA
-      ? this._mapService.addFeatureToLayer(objClassCode, objClassSubCode, data)
-      : this._dynamicService.createObject(
-          objClassCode,
-          objClassSubCode,
-          funcModuleCodes,
-          data
-        );
+  createObject(
+    objClassCode,
+    objClassSubCode,
+    funcModuleCodes,
+    data,
+    modelType: ModelType
+  ) {
+    const api =
+      modelType === ModelType.Static
+        ? this._mapService.addFeatureToLayer(
+            objClassCode,
+            objClassSubCode,
+            data
+          )
+        : this._dynamicService.createObject(
+            objClassCode,
+            objClassSubCode,
+            funcModuleCodes,
+            data
+          );
 
     return api;
   }
 
-  updateObject(id, objClassCode, objClassSubCode, funcModuleCodes, data) {
-    const api = !this._VALID_AREA
-      ? this._mapService.updateFeatureToLayer(
-          objClassCode,
-          objClassSubCode,
-          id,
-          data
-        )
-      : this._dynamicService.updateObject(
-          id,
-          objClassCode,
-          objClassSubCode,
-          funcModuleCodes,
-          data
-        );
+  updateObject(
+    id,
+    objClassCode,
+    objClassSubCode,
+    funcModuleCodes,
+    data,
+    modelType: ModelType
+  ) {
+    const api =
+      modelType === ModelType.Static
+        ? this._mapService.updateFeatureToLayer(
+            objClassCode,
+            objClassSubCode,
+            id,
+            data
+          )
+        : this._dynamicService.updateObject(
+            id,
+            objClassCode,
+            objClassSubCode,
+            funcModuleCodes,
+            data
+          );
 
     return api;
   }
 
-  deleteObject(id, objClassCode, objClassSubCode, funcModuleCodes) {
-    const api = !this._VALID_AREA
-      ? this._mapService.deleteFeatureFromLayer(
-          objClassCode,
-          objClassSubCode,
-          id
-        )
-      : this._dynamicService.deleteObject(
-          id,
-          objClassCode,
-          objClassSubCode,
-          funcModuleCodes
-        );
+  deleteObject(
+    id,
+    objClassCode,
+    objClassSubCode,
+    funcModuleCodes,
+    modelType: ModelType
+  ) {
+    const api =
+      modelType === ModelType.Static
+        ? this._mapService.deleteFeatureFromLayer(
+            objClassCode,
+            objClassSubCode,
+            id
+          )
+        : this._dynamicService.deleteObject(
+            id,
+            objClassCode,
+            objClassSubCode,
+            funcModuleCodes
+          );
 
     return api;
   }
 
-  exportExcelByObjClassCode(objClassCode, objClassSubCode, searchKey) {
-    const api = !this._VALID_AREA
-      ? this._mapService.exportAttributeSearchDataToExcel(
-          objClassCode,
-          objClassSubCode,
-          searchKey
-        )
-      : this._dynamicService.exportExcelByObjClassCode(objClassCode);
+  exportExcelByObjClassCode(
+    objClassCode,
+    objClassSubCode,
+    searchKey,
+    modelType: ModelType
+  ) {
+    const api =
+      modelType === ModelType.Static
+        ? this._mapService.exportAttributeSearchDataToExcel(
+            objClassCode,
+            objClassSubCode,
+            searchKey
+          )
+        : this._dynamicService.exportExcelByObjClassCode(objClassCode);
 
     return api;
   }
@@ -268,17 +313,51 @@ export class DynamicByAreaService {
     objClassSubCode,
     funcModuleCodes,
     enable,
-    isView = true
+    isView = true,
+    modelType: ModelType
   ) {
-    const api = !this._VALID_AREA
+    const api =
+      modelType === ModelType.Static
+        ? this._layerListService.getLayerFields(objClassCode, objClassSubCode)
+        : isView
+        ? this._dynamicService.getListViewObjectField(
+            sortBy,
+            sortOrder,
+            objClassCode,
+            enable
+          )
+        : this._dynamicService.getListObjectField(
+            sortBy,
+            sortOrder,
+            objClassCode,
+            objClassSubCode,
+            funcModuleCodes
+          );
+
+    return api;
+  }
+
+  getListObjectFieldByModelType(
+    sortBy,
+    sortOrder,
+    objClassCode,
+    objClassSubCode,
+    funcModuleCodes,
+    enable,
+    isView = true,
+    modelType: ModelType
+  ) {
+    const api = isView
+      ? modelType === ModelType.Static
+        ? this._layerListService.getLayerFields(objClassCode, objClassSubCode)
+        : this._dynamicService.getListViewObjectField(
+            sortBy,
+            sortOrder,
+            objClassCode,
+            enable
+          )
+      : modelType === ModelType.Static
       ? this._layerListService.getLayerFields(objClassCode, objClassSubCode)
-      : isView
-      ? this._dynamicService.getListViewObjectField(
-          sortBy,
-          sortOrder,
-          objClassCode,
-          enable
-        )
       : this._dynamicService.getListObjectField(
           sortBy,
           sortOrder,
@@ -358,16 +437,18 @@ export class DynamicByAreaService {
     sortOrder,
     objClassCode,
     objClassSubCode,
-    enable
+    enable,
+    modelType: ModelType
   ) {
-    const api = !this._VALID_AREA
-      ? this._layerListService.getLayerFields(objClassCode, objClassSubCode)
-      : this._dynamicService.getListViewObjectField(
-          sortBy,
-          sortOrder,
-          objClassCode,
-          enable
-        );
+    const api =
+      modelType === ModelType.Static
+        ? this._layerListService.getLayerFields(objClassCode, objClassSubCode)
+        : this._dynamicService.getListViewObjectField(
+            sortBy,
+            sortOrder,
+            objClassCode,
+            enable
+          );
 
     return api;
   }
@@ -443,16 +524,24 @@ export class DynamicByAreaService {
     return this._httpClient.get(url);
   }
 
-  getListObjectClass(sortBy, sortOrder, code, subCode, funcModuleCodes) {
-    const api = !this._VALID_AREA
-      ? this._layerListService.getListFMITDA('')
-      : this._dynamicService.getListObjectClass(
-          sortBy,
-          sortOrder,
-          code,
-          subCode,
-          funcModuleCodes
-        );
+  getListObjectClass(
+    sortBy,
+    sortOrder,
+    code,
+    subCode,
+    funcModuleCodes,
+    modelType: ModelType
+  ) {
+    const api =
+      modelType === ModelType.Static
+        ? this._layerListService.getListFMITDA('')
+        : this._dynamicService.getListObjectClass(
+            sortBy,
+            sortOrder,
+            code,
+            subCode,
+            funcModuleCodes
+          );
 
     return api;
   }
@@ -462,34 +551,43 @@ export class DynamicByAreaService {
     sortOrder = 'asc',
     code = '',
     subCode = '',
-    funcModuleCodes = ''
+    funcModuleCodes = '',
+    modelType: ModelType
   ) {
-    const api = !this._VALID_AREA
-      ? this._layerListService.getListByGroup('')
-      : this._dynamicService
-          .getListObjectClassByGroup(
-            sortBy,
-            sortOrder,
-            code,
-            subCode,
-            funcModuleCodes
-          )
-          .pipe(
-            map((rs) => {
-              const result = rs as ApiReturnModel;
-              if (result.code == 0) {
-                const data = result.data as LayerGroupModel[];
-                result.data = data?.map((group) => {
-                  group['show'] = group?.show == '0' ? group?.show : '1';
-                  group['layerName'] = group?.['name'];
-                  return group;
-                });
-              }
-              return rs;
-            })
-          );
+    const api =
+      modelType === ModelType.Static
+        ? this._layerListService.getListByGroup('')
+        : this._dynamicService
+            .getListObjectClassByGroup(
+              sortBy,
+              sortOrder,
+              code,
+              subCode,
+              funcModuleCodes
+            )
+            .pipe(
+              map((rs) => {
+                const result = rs as ApiReturnModel;
+                if (result.code == 0) {
+                  const data = result.data as LayerGroupModel[];
+                  result.data = data?.map((group) => {
+                    group['show'] = group?.show == '0' ? group?.show : '1';
+                    group['layerName'] = group?.['name'];
+                    return group;
+                  });
+                }
+                return rs;
+              })
+            );
 
     return api;
+  }
+
+  getObjectClassById(id) {
+    const url = this._DYNAMIC_API_URL
+      .concat(DynamicConstant.CRUD_OBJECT_CLASS)
+      .concat(`/${id}`);
+    return this._httpClient.get(url);
   }
 
   createObjectClass(data: ObjFieldDynModel) {

@@ -13,6 +13,7 @@ import { PermissionType } from '@core/services/permission/enums/permission.enum'
 import { AuthService } from '@core/services/auth/auth.service';
 import { FuncModuleCode } from '@app/shared/enums/func-module-code.enum';
 import { DynamicByAreaService } from '@app/core/services/dynamic/dynamic-by-area.service';
+import { ModelType } from '@app/shared/enums/model-type.enum';
 
 @Component({
   selector: 'layer-list',
@@ -148,6 +149,7 @@ export class LayerListComponent implements OnInit {
     const sortOrder = 'asc';
     const objClassCode = '';
     const objClassSubCode = '';
+    const modelType = ModelType.Static;
 
     this._dynamicByAreaService
       .getListObjectClass(
@@ -155,7 +157,8 @@ export class LayerListComponent implements OnInit {
         sortOrder,
         objClassCode,
         objClassSubCode,
-        this._FUNC_MODULE_CODE
+        this._FUNC_MODULE_CODE,
+        modelType
       )
       .subscribe(
         (rs) => {
@@ -182,6 +185,7 @@ export class LayerListComponent implements OnInit {
     const sortOrder = 'asc';
     const code = '';
     const subCode = '';
+    const modelType = ModelType.Static;
 
     this._dynamicByAreaService
       .getListObjectClassByGroup(
@@ -189,7 +193,8 @@ export class LayerListComponent implements OnInit {
         sortOrder,
         code,
         subCode,
-        this._FUNC_MODULE_CODE
+        this._FUNC_MODULE_CODE,
+        modelType
       )
       .subscribe(
         (rs) => {

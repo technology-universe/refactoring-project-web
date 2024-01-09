@@ -69,8 +69,6 @@ export class UpdateLayerModalComponent implements OnInit {
       name: new FormControl('', [Validators.required, Validator.TextValidator]),
       status: new FormControl('', [Validators.required]),
       seqNum: new FormControl('',  [Validators.min(1), Validator.NumberValidator]),
-      codeOnDb: new FormControl('', [Validators.required, Validator.CodePlusValidator]),
-      nameEn: new FormControl('', [Validator.EnglishValidator]),
       hasPerm: new FormControl('', [Validators.required]),
       allowShare: new FormControl('',[Validators.required]),
       allowStatistic: new FormControl('',[Validators.required]),
@@ -93,12 +91,6 @@ export class UpdateLayerModalComponent implements OnInit {
   }
   get seqNum() {
     return this.actionFormGroup.get('seqNum');
-  }
-  get codeOnDb() {
-    return this.actionFormGroup.get('codeOnDb');
-  }
-  get nameEn() {
-    return this.actionFormGroup.get('nameEn');
   }
   get hasPerm() {
     return this.actionFormGroup.get('hasPerm');
@@ -155,8 +147,6 @@ export class UpdateLayerModalComponent implements OnInit {
       },
       seqNumInGroup: form.seqNum ? form.seqNum : null,
       funcModuleCode: this.funcModuleCode,
-      codeOnDb: form.codeOnDb,
-      nameEn: form .nameEn,
       hasPerm: form .hasPerm,
       hasShape: '1',
       allowShare: form.allowShare,
@@ -214,8 +204,6 @@ export class UpdateLayerModalComponent implements OnInit {
         name: '',
         status: '',
         seqNum: '',
-        codeOnDb: '',
-        nameEn: '',
         hasPerm: '',
         allowShare:'',
         allowStatistic: '',
@@ -242,8 +230,6 @@ export class UpdateLayerModalComponent implements OnInit {
       name: this.layer.name ? this.layer.name : '',
       status: this.layer.status.code ? this.layer.status.code : '',
       seqNum: this.layer.seqNumInGroup ? this.layer.seqNumInGroup : null,
-      codeOnDb: this.layer.codeOnDb ? this.layer.codeOnDb : '',
-      nameEn: this.layer.nameEn ? this.layer.nameEn : '',
       hasPerm: this.checkZeroValue(this.layer.hasPerm),
       allowShare : this.checkZeroValue(this.layer.allowShare),
       allowStatistic :  this.checkZeroValue(this.layer.allowStatistic),

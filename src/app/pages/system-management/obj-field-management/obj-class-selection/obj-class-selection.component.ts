@@ -37,9 +37,8 @@ export class ObjClassSelectionComponent implements OnInit {
     FuncModuleCode.FMITDE,
     FuncModuleCode.FMITDA,
     FuncModuleCode.FMITDAE,
-    FuncModuleCode.FMITDL,
-    FuncModuleCode.FMINSP,
     FuncModuleCode.FMITCA,
+    FuncModuleCode.FMCCA,
   ];
 
   selectedLayerId: string = '';
@@ -199,17 +198,7 @@ export class ObjClassSelectionComponent implements OnInit {
   selectedStatusRow(item: any) {
     this.selectedStatusName = item.name;
     this.selectedStatusCode = item.code;
-    if (item.code == TableStatus.NotCreated) {
-      // chưa tạo bảng
-      this.tableStatus = TableStatus.NotCreated;
-    } else if (item.code == TableStatus.CreatedAndUpdated) {
-      // đã tạo bảng
-      this.tableStatus = TableStatus.CreatedAndUpdated;
-    } else {
-      // chờ cập nhật
-      this.tableStatus = `${TableStatus.AddingColumn},${TableStatus.DeletingColumn}`;
-    }
-
-    // this.loadData();
+    this.tableStatus = item.code;
+    this.loadData();
   }
 }

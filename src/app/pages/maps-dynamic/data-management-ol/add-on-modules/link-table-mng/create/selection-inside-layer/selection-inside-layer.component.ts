@@ -34,6 +34,7 @@ import { Circle, Fill, Icon, Stroke, Style } from 'ol/style';
 import { IndustrialClusterEnt } from '@app/pages/maps/extended/shared/models/extended-data.model';
 import { DynamicByAreaService } from '@app/core/services/dynamic/dynamic-by-area.service';
 import { FuncModuleCode } from '@app/shared/enums/func-module-code.enum';
+import { ModelType } from '@app/shared/enums/model-type.enum';
 
 @Component({
   selector: 'selection-inside-layer',
@@ -120,7 +121,11 @@ export class SelectionInsideLayerComponent implements AfterViewInit {
       this.parent?.parentLayer
     );
     this._zoomToFeature(this.existShape, this._drawExistLayer);
-    this._getCurrentObjClass(this.linkData?.code, this.linkData?.subCode);
+    this._getCurrentObjClass(
+      this.linkData?.code,
+      this.linkData?.subCode,
+      this.childLayer.type
+    );
   }
 
   //#endregion
@@ -382,7 +387,7 @@ export class SelectionInsideLayerComponent implements AfterViewInit {
 
   //#region Data
 
-  private _getCurrentObjClass(layerCode, layerSubCode) {
+  private _getCurrentObjClass(layerCode, layerSubCode, modelType: ModelType) {
     const sortBy = 'seqNum';
     const sortOrder = 'asc';
     const objClassCode = layerCode ?? '';
@@ -394,7 +399,8 @@ export class SelectionInsideLayerComponent implements AfterViewInit {
         sortOrder,
         objClassCode,
         objClassSubCode,
-        this._FUNC_MODULE_CODE
+        this._FUNC_MODULE_CODE,
+        modelType
       )
       .subscribe(
         (rs) => {

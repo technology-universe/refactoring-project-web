@@ -111,7 +111,7 @@ export class ObjFieldConfigComponent implements OnInit {
       case ActionType.Update:
         switch (this.selectedLayerStatusCode) {
           case TableStatus.AddingColumn:
-            this.title = 'obj-class-management_table-create_confirm_title';
+            this.title = 'obj-class-management_table-update_confirm_title';
             this.subTitle =
               'obj-class-management_table-create_waiting-add_title';
             break;

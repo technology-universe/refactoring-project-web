@@ -15,7 +15,7 @@
         <div class="card-body">
             <div class="row">
                 <div class="col-12 pt-0 pb-0">
-                    <ngb-tabset #tabset="ngbTabset">
+                    <ngb-tabset #tabset="ngbTabset" [activeId]="activeTabId">
                         <ngb-tab id="system">
                             <ng-template ngbTabTitle>
                                 {{"log_system-system" | translate}}

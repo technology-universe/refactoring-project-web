@@ -77,6 +77,7 @@
               </button>
               <button
                 class="btn btn-secondary"
+                *ngIf="isActiveForVTU()"
                 [disabled]="!selectedLayer"
                 (click)="handleOpenFilterPopup()"
                 title="{{ 'global_filter' | translate }}"
@@ -452,4 +453,9 @@
   </div>
 </div>
 
-<popup-filter [position]="'top-right'" [popupPosition]="widgetSize" (onFilter)="handleFilter($event)" (onSelect)="handleSelectFilter($event)"></popup-filter>
+<popup-filter
+  [position]="'top-right'"
+  [popupPosition]="widgetSize"
+  (onFilter)="handleFilter($event)"
+  (onSelect)="handleSelectFilter($event)"
+></popup-filter>

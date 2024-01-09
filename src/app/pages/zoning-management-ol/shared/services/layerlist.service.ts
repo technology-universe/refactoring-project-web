@@ -31,6 +31,8 @@ export class LayerListService {
         .replace("{funcCode}", "FMITDP")
         .replace("{sortBy}", sortBy)
         .replace("{sort}", sort)
+        .replace("{type}", '')
+        .replace('{tableStatus}', '')
     return this.http.get(url, {headers: headers});
   }
 

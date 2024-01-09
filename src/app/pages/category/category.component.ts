@@ -11,6 +11,8 @@ import { Subscription } from 'rxjs';
 import { FuncModuleCode } from '@app/shared/enums/func-module-code.enum';
 import { BasicService } from '@app/core/services/basic/basic.service';
 import { CategoryDynamicService } from './shared/services/category-dynamic.service';
+import { TableStatus } from '@app/shared/enums/table-status.enum';
+import { ModelType } from '@app/shared/enums/model-type.enum';
 
 @Component({
   selector: 'app-category',
@@ -123,10 +125,18 @@ export class CategoryComponent implements OnInit {
   //#region Data
 
   private _loadListObjClass() {
-    if (!this._basicService.isActiveForDynamic()) return;
-
+    // this._mainService
+    //   .getListObjClassV2('', this.funcModuleCode, 'name', 'asc', '', '1')
     this._mainService
-      .getListObjClassV2('', this.funcModuleCode, 'name', 'asc', '', '1')
+      .getListObjClass(
+        this.funcModuleCode,
+        'name',
+        'asc',
+        '',
+        null,
+        TableStatus.CreatedAndUpdated,
+        ModelType.Dynamic
+      )
       .subscribe(
         (rs) => {
           const result = rs as ApiReturnModel;
@@ -138,7 +148,7 @@ export class CategoryComponent implements OnInit {
                 name: objClass.name,
                 url: this.categoryPathName,
                 category: '',
-                iconUrl: objClass.iconUrl
+                iconUrl: objClass.iconUrl,
               } as any;
 
               return result;

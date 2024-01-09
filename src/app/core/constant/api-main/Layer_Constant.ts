@@ -49,7 +49,7 @@ export const LayerConstant = {
     LAYER_CREATE_TABLE_V2: 'dynObjField',
 
     LAYER_LIST_GET_ALL: 'objClass?searchKey={searchKey}&funcModuleCodes={funcCode}&sortOrder=asc&sortBy=name',
-    LAYER_LIST_GET_LIST: 'objClass?searchKey={searchKey}&funcModuleCodes={funcCode}&sortOrder={sort}&sortBy={sortBy}',
+    LAYER_LIST_GET_LIST: 'objClass?searchKey={searchKey}&funcModuleCodes={funcCode}&sortOrder={sort}&sortBy={sortBy}&tableStatus={tableStatus}&type={type}',
     LAYER_LIST_GET_LIST_PAGING: 'objClass/listpaging?searchKey={searchKey}&funcModuleCodes={funcCode}&sortOrder={sort}&sortBy={sortBy}&pageIndex={pageIndex}&pageSize={pageSize}&objClassGroupId={objClassGroupId}',
     // LAYER_LIST_GET_LIST_V2: 'ObjClassV2?searchKey={searchKey}&funcModuleCodes={funcCode}&sortOrder={sort}&sortBy={sortBy}&tableStatus={status}',
     LAYER_LIST_GET_LIST_V2: 'DynObjClass?searchKey={searchKey}&funcModuleCodes={funcCode}&sortOrder={sort}&sortBy={sortBy}&tableStatus={status}',

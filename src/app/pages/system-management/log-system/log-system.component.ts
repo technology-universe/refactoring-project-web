@@ -1,35 +1,19 @@
-import { Component, OnInit, ViewChild } from '@angular/core';
-import { Location } from '@angular/common'; 
+import { Component, OnInit } from '@angular/core';
 import { ActivatedRoute } from '@angular/router';
-import { ToastrService } from 'ngx-toastr';
-import { TranslateService } from '@ngx-translate/core';
 
 @Component({
   selector: 'app-log-system',
   templateUrl: './log-system.component.html',
-  styleUrls: ['./log-system.component.scss']
+  styleUrls: ['./log-system.component.scss'],
 })
 export class LogSystemComponent implements OnInit {
-  active: string;
-  @ViewChild('tabset') tabset;
+  activeTabId: string;
 
-  constructor(private location: Location, public toast: ToastrService, public translate: TranslateService, public activatedRoute: ActivatedRoute) { 
-      this.activatedRoute.params.subscribe(params => {
-        this.active = params.id;
-      })
+  constructor(private _activatedRoute: ActivatedRoute) {
+    this._activatedRoute.queryParams.subscribe((params) => {
+      this.activeTabId = params.tab;
+    });
   }
 
-  ngOnInit(): void {
-  }
-
-  ngAfterViewInit(): void {
-    if (!this.active) this.active = "system";
-    this.tabset.select(this.active); 
-  }
-
-  changeTab($event){
-    this.active = $event.nextId;
-    this.location.replaceState("system-management/log/" + this.active);
-  }
-
+  ngOnInit(): void {}
 }

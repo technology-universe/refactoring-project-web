@@ -12,5 +12,5 @@ export const SearchWidgetConfig = {
     changeRadius: DrawType.CircleChangeRadius,
     freehand: DrawType.PolygonFreehand,
   },
-  notShowingFields: ["StatusUpdAt", "CreatedAt", "UpdatedAt", "ObjectId", "Status"]
+  notShowingFields: []
 }

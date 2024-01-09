@@ -17,6 +17,7 @@ import { DecimalPipe } from '@angular/common';
 import { IndustrialClusterEnt } from '@app/pages/maps/extended/shared/models/extended-data.model';
 import { ExtendedDataService } from '@app/pages/maps/extended/shared/services/extended-data.service';
 import { DynamicByAreaService } from '@app/core/services/dynamic/dynamic-by-area.service';
+import { ModelType } from '@app/shared/enums/model-type.enum';
 @Component({
   selector: 'map-modal',
   templateUrl: './map-modal.component.html',
@@ -118,6 +119,7 @@ export class MapModalComponent implements OnInit {
     const objClassCode = layerCode ?? '';
     const objClassSubCode = layerSubCode ?? '';
     const enable = 'true';
+    const modelType = ModelType.Static;
 
     this._dynamicByAreaService
       .getListViewObjectField(
@@ -125,7 +127,8 @@ export class MapModalComponent implements OnInit {
         sortOrder,
         objClassCode,
         objClassSubCode,
-        enable
+        enable,
+        modelType
       )
       .subscribe(
         (rs) => {

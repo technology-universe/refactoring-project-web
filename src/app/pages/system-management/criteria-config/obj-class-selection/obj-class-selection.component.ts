@@ -127,9 +127,15 @@ export class ObjClassSelectionComponent implements OnInit {
     this.loadData(this.searchKey);
   }
 
-  checkAvatarUrl(str: string){
-    if (str) return true;
-    else return false;
+  checkAvatarUrl(str: string) {
+    if (!str) return;
+
+    try {
+      const url = new URL(str);
+      return true;
+    } catch (error) {
+      return false;
+    }
   }
 
 }

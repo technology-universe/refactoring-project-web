@@ -28,6 +28,8 @@ import { ObjectFieldShowType } from '@app/shared/enums/object-field-show-type.en
 import { Subscription } from 'rxjs';
 import { PopupFilterComponent } from './popup-filter/popup-filter.component';
 import { BasicService } from '@app/core/services/basic/basic.service';
+import { DynamicByAreaService } from '@app/core/services/dynamic/dynamic-by-area.service';
+import { FuncModuleCode } from '@app/shared/enums/func-module-code.enum';
 
 @Component({
   selector: 'search-widget',
@@ -37,7 +39,7 @@ import { BasicService } from '@app/core/services/basic/basic.service';
 })
 export class SearchWidgetComponent implements OnInit {
   //#region Input, Output
-  
+
   @ViewChild(PopupFilterComponent) _popupFilter: PopupFilterComponent;
 
   @Input() set inputCurrentRole(value: string) {
@@ -63,6 +65,13 @@ export class SearchWidgetComponent implements OnInit {
         this.selectedLayerFields
       );
     }
+    this.showingLayerFields = this.selectedLayerFields;
+    // this.showingLayerFields = !this._basicService.isActiveForDynamic()
+    //   ? this.selectedLayerFields.map((field) => {
+    //       field.code = field.code?.toLowerFirstLetter();
+    //       return field;
+    //     })
+    //   : this.selectedLayerFields.filter((field) => field?.['enabled']);
   }
 
   @Output() onClose = new EventEmitter<any>();
@@ -81,6 +90,8 @@ export class SearchWidgetComponent implements OnInit {
   //#endregion
 
   //#region Constant
+
+  private readonly _FUNC_MODULE_CODE = FuncModuleCode.FMITDA;
 
   //#endregion
 
@@ -106,6 +117,7 @@ export class SearchWidgetComponent implements OnInit {
   listLayers: LayerListModel[] = [];
   selectedLayer: LayerListModel;
   selectedLayerFields: LayerFieldsModel[];
+  showingLayerFields: LayerFieldsModel[];
   showingResults: any = [];
   allResults: number = 0;
 
@@ -123,31 +135,23 @@ export class SearchWidgetComponent implements OnInit {
   //#region Constructor
 
   constructor(
-    public translate: TranslateService,
-    private userPermService: UserPermissionService,
-    private pubSubService: PubSubService,
-    private searchService: SearchService,
-    private toast: ToastrService,
-    private authService: AuthService,
-    private basicService: BasicService,
-    private decimalPipe: DecimalPipe
+    private _userPermService: UserPermissionService,
+    private _pubSubService: PubSubService,
+    private _toastrService: ToastrService,
+    private _authService: AuthService,
+    private _decimalPipe: DecimalPipe,
+    private _dynamicByAreaService: DynamicByAreaService,
+    private _basicService: BasicService
   ) {
     this.onChangeGISValueSubjectEvent$ =
-      this.pubSubService.onChangeGISValueSubjectEvent.subscribe((data) => {
+      this._pubSubService.onChangeGISValueSubjectEvent.subscribe((data) => {
         if (
           !this.selectedLayer ||
           (data?.code !== this.selectedLayer?.code &&
             data?.subCode !== this.selectedLayer?.subCode)
         )
           return;
-        this.loadSearchData(
-          this.selectedLayer.code,
-          this.selectedLayer.subCode,
-          this.page,
-          this.sort,
-          this.sortBy,
-          this.searchKey
-        );
+        this._loadSearchData();
       });
   }
 
@@ -183,7 +187,7 @@ export class SearchWidgetComponent implements OnInit {
       typeOfSearch === SearchWidgetConfig.typeOfSearch.attributes;
 
     this.onSelectLayer.emit(this.selectedLayer);
-    this.pubSubService.onSelectLayerPub(this.selectedLayer);
+    this._pubSubService.onSelectLayerPub(this.selectedLayer);
   }
 
   handleRowClick(data) {
@@ -197,14 +201,7 @@ export class SearchWidgetComponent implements OnInit {
   handleChangePage($event) {
     this.page = $event as number;
     if (this.isSearchAttributes) {
-      this.loadSearchData(
-        this.selectedLayer.code,
-        this.selectedLayer.subCode,
-        this.page,
-        this.sort,
-        this.sortBy,
-        this.searchKey
-      );
+      this._loadSearchData();
     }
   }
 
@@ -213,20 +210,14 @@ export class SearchWidgetComponent implements OnInit {
   }
 
   handleOpenFilterPopup() {
-    if(this._popupFilter.isHiddenPopup) this._popupFilter.open(this.widgetSize, this.selectedLayer);
+    if (this._popupFilter.isHiddenPopup)
+      this._popupFilter.open(this.widgetSize, this.selectedLayer);
     else this._popupFilter.close();
   }
 
   handleFilter($event) {
     this.listCriterion = $event;
-    this.loadSearchData(
-      this.selectedLayer.code,
-      this.selectedLayer.subCode,
-      this.page,
-      this.sort,
-      this.sortBy,
-      this.searchKey
-    );
+    this._loadSearchData();
   }
 
   handleSelectFilter($event) {
@@ -235,15 +226,7 @@ export class SearchWidgetComponent implements OnInit {
 
   handleSubmitSearchAttributes() {
     this.page = 1;
-    if (this.selectedLayer)
-      this.loadSearchData(
-        this.selectedLayer.code,
-        this.selectedLayer.subCode,
-        this.page,
-        this.sort,
-        this.sortBy,
-        this.searchKey
-      );
+    if (this.selectedLayer) this._loadSearchData();
   }
 
   handleSelectDrawSearchType(type: string) {
@@ -298,49 +281,59 @@ export class SearchWidgetComponent implements OnInit {
 
   //#region Data
 
-  loadSearchData(
-    code: string,
-    subCode: string,
-    page: number,
-    sort: string,
-    sortBy: string,
-    searchKey: string,
-  ) {
+  private _loadSearchData() {
     this.isSearching = true;
+    const objClassCode = this.selectedLayer?.code ?? '';
+    const objClassSubCode = this.selectedLayer?.subCode ?? '';
+    const modelType = this.selectedLayer?.type;
 
-    this.searchService
-      .searchListPaging(code, subCode, page, sort, sortBy, searchKey, this.listCriterion)
+    if (!objClassCode) return;
+
+    this._dynamicByAreaService
+      .getListPagingObject(
+        this.page,
+        this.pageSize,
+        this.sortBy,
+        this.sort,
+        objClassCode,
+        objClassSubCode,
+        this._FUNC_MODULE_CODE,
+        this.searchKey,
+        modelType,
+        this.listCriterion
+      )
       .subscribe(
         (rs) => {
-          this.isSearching = false;
-
           const result = rs as ApiReturnModel;
           const data = result.data as ListPagingModel;
 
-          this.allResults = data.totalElements;
           this.showingResults = [];
 
           if (result.code == 0) {
-            if (data.content?.length) {
-              for (const item of data.content) {
-                const obj = this.resultDataProcessing(item);
-                this.showingResults.push(obj);
-              }
-            }
+            this.allResults = data.totalElements;
+            this.showingResults = data.content;
+            // if (data.content?.length) {
+            //   for (const item of data.content) {
+            //     const obj = this.resultDataProcessing(item);
+            //     this.showingResults.push(obj);
+            //   }
+            // }
           } else {
-            if (!this.authService.checkInvalidResponse(result))
-              this.toast.error(result.message);
+            if (!this._authService.checkInvalidResponse(result))
+              this._toastrService.error(result.message);
           }
         },
         (error) => {
+          this._toastrService.error(error.message);
+        },
+        () => {
           this.isSearching = false;
-          this.toast.error(error.message);
         }
       );
   }
 
   async checkPermission(objClass: LayerListModel, type: PermissionType) {
-    return await this.userPermService.checkPermissionForMap(objClass, type);
+    return await this._userPermService.checkPermissionForMap(objClass, type);
   }
 
   //#endregion
@@ -379,18 +372,21 @@ export class SearchWidgetComponent implements OnInit {
   }
 
   showDataDrawSearch(data) {
-    this.showingResults = [];
-    for (const item of data) {
-      const obj = this.resultDataProcessing(item);
-      this.showingResults.push(obj);
-    }
+    this.showingResults = data;
+    // this.showingResults = [];
+    // for (const item of data) {
+    //   const obj = this.resultDataProcessing(item);
+    //   this.showingResults.push(obj);
+    // }
     this.isSearching = false;
   }
 
   resultDataProcessing(item) {
     let obj = {};
     for (let field of this.selectedLayerFields) {
-      let code = Basic.lowercaseFirstLetter(field.code);
+      let code = !this._basicService.isActiveForDynamic()
+        ? Basic.lowercaseFirstLetter(field.code)
+        : field.code;
       let value = '';
       if (item[code]) {
         if (typeof item[code] === 'object' && code === 'shape')
@@ -408,7 +404,7 @@ export class SearchWidgetComponent implements OnInit {
           value = item[code];
 
         if (['int', 'long', 'float', 'double'].includes(field.dataType))
-          value = this.decimalPipe.transform(item[code], '1.0-10');
+          value = this._decimalPipe.transform(item[code], '1.0-10');
       } else {
         value = 'global_no-infor';
       }
@@ -424,9 +420,10 @@ export class SearchWidgetComponent implements OnInit {
     fields: LayerFieldsModel[],
     notShowingFields: string[]
   ): LayerFieldsModel[] {
-    // const result = fields.filter(field => !notShowingFields.includes(field.code));
     const result = fields.filter(
-      (objField) => objField?.[ObjectFieldShowType.List]
+      (field) =>
+        field?.[ObjectFieldShowType.List] === undefined ||
+        field?.[ObjectFieldShowType.List] === 1
     );
     return result;
   }
@@ -437,7 +434,18 @@ export class SearchWidgetComponent implements OnInit {
   }
 
   isActiveForVTU() {
-    return this.basicService.isActiveForVTU();
+    return this._basicService.isActiveForVTU();
+  }
+
+  getGeoCoordinate(value) {
+    const geoValue =
+      value?.type ??
+      this._basicService.getDynamicArrayGeoValue(value)?.join(', ');
+    return geoValue;
+  }
+
+  refreshDataSearch() {
+    this._loadSearchData();
   }
 
   //#endregion

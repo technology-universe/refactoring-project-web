@@ -121,6 +121,7 @@ export class SystemComponent implements OnInit {
     // this.basicService.replaceUrlParams(currentUrl, data);
 
     this.basicService.setParamsURL({
+      tab: 'system',
       page: this.page,
       sort: this.sort,
       sortBy: this.sortBy,
