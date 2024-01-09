@@ -19,7 +19,7 @@ export const TABLE_STATUS = [
     name: 'Đã tạo bảng',
   },
   {
-    code: TableStatus.AddingColumn,
+    code: `${TableStatus.AddingColumn},${TableStatus.DeletingColumn}`,
     name: 'Chờ cập nhật',
   },
 ];
