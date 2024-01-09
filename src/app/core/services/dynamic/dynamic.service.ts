@@ -439,6 +439,13 @@ export class DynamicService {
     return this.http.get(url);
   }
 
+  getObjectClassById(id) {
+    const url = this._DYNAMIC_API_URL
+      .concat(DynamicConstant.CRUD_OBJECT_CLASS)
+      .concat(`/${id}`);
+    return this.http.get(url);
+  }
+
   createObjectClass(data: ObjFieldDynModel) {
     const url = this._DYNAMIC_API_URL.concat(DynamicConstant.CRUD_OBJECT_CLASS);
     return this.http.post(url, data);

@@ -16,6 +16,7 @@ import { ConfirmModalComponent } from '@app/reused/confirm-modal/confirm-modal.c
 import { MainService } from '@app/core/services/main/main.service';
 import { BarVerticalStackedComponent } from '@swimlane/ngx-charts';
 import { deflate } from 'zlib';
+import { DynamicService } from '@app/core/services/dynamic/dynamic.service';
 
 
 @Component({
@@ -57,7 +58,7 @@ export class ObjFieldConfigComponent implements OnInit {
     public toast: ToastrService, 
     public translate: TranslateService, 
     public basicService: BasicService,
-    private _mainService: MainService,
+    private _dynamicService: DynamicService,
     ) { 
       this.activatedRoute.params.subscribe(params => {
         this.ObjclassId = params.id;
@@ -67,12 +68,12 @@ export class ObjFieldConfigComponent implements OnInit {
         this.parentsubcode = data.subCode;
         this.parentStatusCode = data.statusCode
       });
-      this.selectedLayer = { "code": this.parentcode, "subCode": this.parentsubcode} as LayerListModel;
-      this.selectedLayerStatusCode = this.parentStatusCode;
+      // this.selectedLayer = { "code": this.parentcode, "subCode": this.parentsubcode} as LayerListModel;
+      // this.selectedLayerStatusCode = this.parentStatusCode;
     }
 
   ngOnInit(): void {
-    this.getobjclass(this.selectedLayer);
+    this.getObjClassById(this.ObjclassId);
   }
 
   onSubscribeSelectedLayer(layer: LayerListModel){
@@ -96,11 +97,6 @@ export class ObjFieldConfigComponent implements OnInit {
     }, error => {
       this.toast.error(error.message);
     })
-  }
-
-  getobjclass(selectclass: LayerListModel) {
-    this.selectedLayer = selectclass;
-    this.getList(this.selectedLayer.code, this.selectedLayer.subCode, this.searchKey);
   }
 
   search($event){
@@ -131,7 +127,7 @@ export class ObjFieldConfigComponent implements OnInit {
           break;
         }
     }
-    this.getList(this.selectedLayer.code, this.selectedLayer.subCode, this.searchKey);
+    this.getObjClassById(this.ObjclassId);
   }
 
   createObjField(){
@@ -189,6 +185,21 @@ export class ObjFieldConfigComponent implements OnInit {
     this.handleStatus3Modal.close();
     this.confirmModal.close();
     this.createTableObj($event.code);
+  }
+
+  getObjClassById(id: string) {
+    this._dynamicService.getObjectClassById(id).subscribe(rs=>{
+      let result = rs as ApiReturnModel;
+      if(result.code == 0){
+        this.selectedLayer = result.data; // đã tạo bảng
+        this.selectedLayerStatusCode = this.selectedLayer?.tableStatus?.code;
+        this.getList(this.selectedLayer.code, this.selectedLayer.subCode, this.searchKey);
+      } else {
+        if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
+      }
+    }, error => {
+      this.toast.error(error.message);
+    })
   }
 
   createTableObj(objClassCode:string){
