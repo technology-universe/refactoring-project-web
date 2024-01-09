@@ -215,7 +215,8 @@ export class LayerListComponent implements OnInit {
               g1.seqNum > g2.seqNum ? 1 : g1.seqNum < g2.seqNum ? -1 : 0
             );
             this.layerGroupData = this.layerGroupData.filter(
-              (layerGroup) => layerGroup.show === '1'
+              (layerGroup) =>
+                layerGroup.show === undefined || layerGroup.show === '1'
             );
             for (const group of this.layerGroupData) {
               group.childrend.sort((g1, g2) =>

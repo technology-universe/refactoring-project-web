@@ -422,8 +422,8 @@ export class SearchWidgetComponent implements OnInit {
   ): LayerFieldsModel[] {
     const result = fields.filter(
       (field) =>
-        this.isActiveForVTU() ||
-        (!this.isActiveForVTU() && field?.[ObjectFieldShowType.List])
+        field?.[ObjectFieldShowType.List] === undefined ||
+        field?.[ObjectFieldShowType.List] === 1
     );
     return result;
   }

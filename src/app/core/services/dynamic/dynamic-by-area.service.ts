@@ -337,6 +337,38 @@ export class DynamicByAreaService {
     return api;
   }
 
+  getListObjectFieldByModelType(
+    sortBy,
+    sortOrder,
+    objClassCode,
+    objClassSubCode,
+    funcModuleCodes,
+    enable,
+    isView = true,
+    modelType: ModelType
+  ) {
+    const api = isView
+      ? modelType === ModelType.Static
+        ? this._layerListService.getLayerFields(objClassCode, objClassSubCode)
+        : this._dynamicService.getListViewObjectField(
+            sortBy,
+            sortOrder,
+            objClassCode,
+            enable
+          )
+      : modelType === ModelType.Static
+      ? this._layerListService.getLayerFields(objClassCode, objClassSubCode)
+      : this._dynamicService.getListObjectField(
+          sortBy,
+          sortOrder,
+          objClassCode,
+          objClassSubCode,
+          funcModuleCodes
+        );
+
+    return api;
+  }
+
   createObjectField(data: ObjFieldDynModel) {
     const url = this._DYNAMIC_API_URL.concat(DynamicConstant.CRUD_OBJECT_FIELD);
     return this._httpClient.post(url, data);

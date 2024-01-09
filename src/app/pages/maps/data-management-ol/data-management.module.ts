@@ -23,6 +23,12 @@ import { PopupSummaryComponent } from './reused/popup-summary/popup-summary.comp
 import { PopupFilterComponent } from './widgets/search-widget/popup-filter/popup-filter.component';
 import { AutoFormModule } from '@app/reused/auto-form/auto-form.module';
 
+import { FillCoordinatesInputDynamicComponent } from './reused-dynamic/fill-coordinates-input/fill-coordinates-input.component';
+import { PopupDataDynamicComponent } from './reused-dynamic/popup-data/popup-data.component';
+import { PopupExtendDynamicComponent } from './reused-dynamic/popup-data/popup-extend/popup-extend.component';
+import { PopupEditorDynamicComponent } from './reused-dynamic/popup-editor/popup-editor.component';
+import { LinkTableMngDynamicModule } from './add-on-modules/link-table-mng-dynamic/link-table-mng.module';
+
 @NgModule({
   declarations: [
     MainComponent,
@@ -38,6 +44,11 @@ import { AutoFormModule } from '@app/reused/auto-form/auto-form.module';
     HandmadeComponent,
     PopupSummaryComponent,
     PopupFilterComponent,
+
+    FillCoordinatesInputDynamicComponent,
+    PopupDataDynamicComponent,
+    PopupExtendDynamicComponent,
+    PopupEditorDynamicComponent,
   ],
   imports: [
     CommonModule,
@@ -46,9 +57,10 @@ import { AutoFormModule } from '@app/reused/auto-form/auto-form.module';
     SharedModule,
     ReusedModule,
     LinkTableMngModule,
+    LinkTableMngDynamicModule,
     MapSharedModule,
     NgxCaptureModule,
-    AutoFormModule
+    AutoFormModule,
   ],
 })
 export class DataManagementModule {}

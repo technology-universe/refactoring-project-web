@@ -51,6 +51,7 @@ import { PopupSize } from '../shared/configs/popup-size.config';
 
 import { AddOnWidgetComponent } from '../widgets/add-on-widget/add-on-widget.component';
 import { PopupDataComponent } from '../reused/popup-data/popup-data.component';
+import { PopupDataDynamicComponent } from '../reused-dynamic/popup-data/popup-data.component';
 import { LayerListComponent } from '../widgets/layer-list/layer-list.component';
 import { SearchWidgetComponent } from '../widgets/search-widget/search-widget.component';
 import { EditorWidgetComponent } from '../widgets/editor-widget/editor-widget.component';
@@ -75,6 +76,7 @@ import { DynamicService } from '@app/core/services/dynamic/dynamic.service';
 import { TableStatus } from '@app/shared/enums/table-status.enum';
 import { FuncModuleCode } from '@app/shared/enums/func-module-code.enum';
 import { ModelType } from '@app/shared/enums/model-type.enum';
+import { PopupEditorDynamicComponent } from '../reused-dynamic/popup-editor/popup-editor.component';
 
 @Component({
   selector: 'app-main',
@@ -90,6 +92,8 @@ export class MainComponent implements AfterViewInit {
   @ViewChild('scaleLine') private _scaleLineElementRef?: ElementRef;
   @ViewChild(PopupDataComponent)
   private _popupDataComponent: PopupDataComponent;
+  @ViewChild(PopupDataDynamicComponent)
+  private _popupDataDynamicComponent: PopupDataDynamicComponent;
   @ViewChild(PopupSummaryComponent)
   private _popupSummaryComponent: PopupSummaryComponent;
   @ViewChild(LayerListComponent)
@@ -100,6 +104,8 @@ export class MainComponent implements AfterViewInit {
   private _editorWidgetComponent: EditorWidgetComponent;
   @ViewChild(PopupEditorComponent)
   private _popupEditorComponent: PopupEditorComponent;
+  @ViewChild(PopupEditorDynamicComponent)
+  private _popupEditorDynamicComponent: PopupEditorDynamicComponent;
   @ViewChild(ExportResultModalComponent)
   private _exportResultModalComponent: ExportResultModalComponent;
   @ViewChild(AddOnWidgetComponent)
@@ -970,6 +976,7 @@ export class MainComponent implements AfterViewInit {
 
   handleSelectLayerEditor($event) {
     this._popupEditorComponent.close();
+    this._popupEditorDynamicComponent.close();
 
     this._abortAllEvent();
 
@@ -1253,22 +1260,33 @@ export class MainComponent implements AfterViewInit {
     this._selectedLayerToUpdate = $event.layer as LayerListModel;
     const data = $event.data;
     const size = $event.size;
-    const coordinates = !this._basicService.isActiveForDynamic()
-      ? data.shape.coordinates
-      : this._basicService.getDynamicArrayGeoValue(data.Shape);
+    const modelType = this._selectedLayerToUpdate.type;
     this._getLayerFields(
       this._selectedLayerToUpdate.code,
       this._selectedLayerToUpdate.subCode,
       false,
-      this._selectedLayerToUpdate.type,
+      modelType,
       (fields) => {
-        this._popupEditorComponent?.open(
-          this._selectedLayerToUpdate,
-          fields,
-          size,
-          data
-        );
+        modelType === ModelType.Static
+          ? this._popupEditorComponent?.open(
+              this._selectedLayerToUpdate,
+              fields,
+              size,
+              data
+            )
+          : this._popupEditorDynamicComponent.open(
+              this._selectedLayerToUpdate,
+              fields,
+              size,
+              data
+            );
+
+        const coordinates =
+          modelType === ModelType.Static
+            ? data.shape.coordinates
+            : this._basicService.getDynamicArrayGeoValue(data.Shape);
         this._popupEditorComponent?.setCoordinatesFeature(coordinates);
+        this._popupEditorDynamicComponent?.setCoordinatesFeature(coordinates);
       }
     );
 
@@ -1307,6 +1325,7 @@ export class MainComponent implements AfterViewInit {
         const coordinates = point.getCoordinates();
 
         this._popupEditorComponent?.setCoordinatesFeature(coordinates);
+        this._popupEditorDynamicComponent?.setCoordinatesFeature(coordinates);
       });
       this._map.addInteraction(this._modify);
     }
@@ -1458,7 +1477,7 @@ export class MainComponent implements AfterViewInit {
     const layer = $event.layer as LayerListModel;
     if (!data || !layer) return;
 
-    const dataId = data.id ?? data.Id;
+    const dataId = data?.id?.value ?? data?.Id;
     const source = layer.vectorImageLayer.getSource();
     const singleHighlightSource = this._singleHighlightLayer.getSource();
     if (!dataId || !source || !singleHighlightSource) return;
@@ -1859,7 +1878,7 @@ export class MainComponent implements AfterViewInit {
     const enable = '';
 
     this._dynamicByAreaService
-      .getListObjectField(
+      .getListObjectFieldByModelType(
         sortBy,
         sortOrder,
         objClassCode,
@@ -1867,7 +1886,7 @@ export class MainComponent implements AfterViewInit {
         this._FUNC_MODULE_CODE,
         enable,
         isView,
-        ModelType.Static // modelType
+        modelType
       )
       .subscribe(
         (response) => {
@@ -1916,7 +1935,13 @@ export class MainComponent implements AfterViewInit {
           if (result.code == 0) {
             const data = result.data as ClickResultModel;
             if (data) {
-              this._openPopupData(layer.name, layer.code, layer.subCode, data);
+              this._openPopupData(
+                layer.name,
+                layer.code,
+                layer.subCode,
+                data,
+                layer.type
+              );
             }
           } else {
             if (!this._authService.checkInvalidResponse(result))
@@ -2197,6 +2222,7 @@ export class MainComponent implements AfterViewInit {
             layer.vectorImageLayer.getSource().refresh();
 
             this._popupDataComponent.close();
+            this._popupDataDynamicComponent.close();
 
             // publish add success to Editor Widget
             this._publishAddingSuccess();
@@ -2223,17 +2249,29 @@ export class MainComponent implements AfterViewInit {
   ) {
     this._popupSummaryComponent.open(layerName, data, layerCode, layerSubCode);
     this._popupDataComponent.close();
+    this._popupDataDynamicComponent.close();
     this._popupEditorComponent.close();
+    this._popupEditorDynamicComponent.close();
   }
 
   private _openPopupData(
     layerName: string,
     layerCode: string,
     layerSubCode: string,
-    data: any
+    data: any,
+    modelType: ModelType
   ) {
-    this._popupDataComponent.open(layerName, data, layerCode, layerSubCode);
+    if (modelType === ModelType.Static)
+      this._popupDataComponent.open(layerName, data, layerCode, layerSubCode);
+    else
+      this._popupDataDynamicComponent.open(
+        layerName,
+        data,
+        layerCode,
+        layerSubCode
+      );
     this._popupEditorComponent.close();
+    this._popupEditorDynamicComponent.close();
     this._popupSummaryComponent.close();
   }
 
@@ -2243,6 +2281,9 @@ export class MainComponent implements AfterViewInit {
       this._coordinateData?.shape?.coordinates,
       layer.shapeType
     );
+    this._popupEditorDynamicComponent.setCoordinatesFeature(
+      this._coordinateData?.shape?.coordinates
+    );
     this._getLayerFields(
       layer.code,
       layer.subCode,
@@ -2250,6 +2291,7 @@ export class MainComponent implements AfterViewInit {
       layer.type,
       (fields) => {
         this._popupEditorComponent?.open(layer, fields, PopupSize.MD);
+        this._popupEditorDynamicComponent?.open(layer, fields, PopupSize.MD);
       }
     );
   }
@@ -2293,6 +2335,7 @@ export class MainComponent implements AfterViewInit {
     this._modifyLayer.getSource().clear();
     this._singleHighlightModifyLayer.getSource().clear();
     this._popupEditorComponent?.close();
+    this._popupEditorDynamicComponent?.close();
   }
 
   private _abortReviewImportFeatureEvent() {
@@ -2421,6 +2464,7 @@ export class MainComponent implements AfterViewInit {
 
   private _publishAddingSuccess() {
     this._popupEditorComponent.close();
+    this._popupEditorDynamicComponent.close();
     this._editorWidgetComponent.addingSuccess();
   }
 
