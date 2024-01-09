@@ -25,12 +25,14 @@ export class MainService {
   constructor(private http: HttpClient) { }
 
   //#region Object Class
-  getListObjClass(funcCode: string, sort: string, sortBy: string, searchKey:string, hasPerm?: number){    
+  getListObjClass(funcCode: string, sort: string, sortBy: string, searchKey:string, hasPerm?: number, tableStatus = '', type = ''){    
     let url = this.systemApiUrl.concat(LayerConstant.LAYER_LIST_GET_LIST)
                                   .replace("{searchKey}", searchKey)
                                   .replace("{sort}", sort)
                                   .replace("{sortBy}", sortBy)
-                                  .replace("{funcCode}", funcCode);
+                                  .replace("{funcCode}", funcCode)
+                                  .replace("{type}", type)
+                                  .replace('{tableStatus}', tableStatus);
     if (typeof hasPerm == "number" && (hasPerm == 0 || hasPerm == 1)) url = url.concat("&hasPerms=" + hasPerm);
 
     return this.http.get(url);
