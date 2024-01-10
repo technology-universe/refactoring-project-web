@@ -20,6 +20,7 @@ import { DynamicService } from '@app/core/services/dynamic/dynamic.service';
   styleUrls: ['./detail.component.scss']
 })
 export class DetailComponent implements OnInit {
+  readonly MODEL_TYPE = ModelType;
   actionMethod: string[] = ["CREATE", "DELETE", "UPDATE"];
   currentAction: string = "";
   logId: string;
@@ -38,9 +39,11 @@ export class DetailComponent implements OnInit {
   showingAfterData: object = {};
 
   constructor(public authService: AuthService, public logService: LogService, public toast: ToastrService, public translate: TranslateService,
-    public activatedRoute: ActivatedRoute, public basicService: BasicService, private mainService: MainService, private dynamicService: DynamicService) { 
+    public activatedRoute: ActivatedRoute, public basicService: BasicService, private mainService: MainService, private dynamicService: DynamicService) {
       this.activatedRoute.params.subscribe(params => {
         this.logId = params.id;
+      })
+      this.activatedRoute.queryParams.subscribe(params => {
         this.objClassModelType = params.objClassModelType;
       })
   }
