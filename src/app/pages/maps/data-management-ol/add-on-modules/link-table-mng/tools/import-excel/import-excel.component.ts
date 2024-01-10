@@ -137,7 +137,7 @@ export class ImportExcelComponent implements OnInit {
       this.isShowLoading = false;
       let result = rs as ApiReturnModel;
       if (!this.authService.checkInvalidResponse(result)) {
-        if (result.data && result.data.data && (result.data.data.length === this.excelData.length)) this._resultModal.open(this.excelData, result.data);
+        if (result.data && result.data.data && (result.data.data.length === this.excelData.length)) this._resultModal.open(this.excelData, result.data, 1);
         else this.toast.error(result.message);
         this.onActionSuccess.emit();
         this.close();

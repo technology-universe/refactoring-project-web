@@ -149,6 +149,19 @@ export class DynamicService {
     return this.http.delete(url);
   }
 
+  exportExcelByListId(listId, objClassCode) {
+    const data = {
+      objClassCode: objClassCode,
+      ids: listId,
+    };
+
+    const url = this._DYNAMIC_API_URL.concat(
+      DynamicConstant.EXPORT_OBJECT_BY_LIST_ID
+    );
+
+    return this.http.post(url, data, { responseType: 'blob' });
+  }
+
   exportExcelByObjClassCode(objClassCode) {
     const url = this._DYNAMIC_API_URL
       .concat(DynamicConstant.EXPORT_OBJECT)

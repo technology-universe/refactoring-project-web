@@ -75,7 +75,9 @@ export class ExportResultModalComponent implements OnInit {
 
   processDataAllColumn(excelData: any, resultData: ImportExcelResultModel) {
     this.showingColumn = excelData[0];
-    delete this.showingColumn.STT;
+    if (this.showingColumn?.STT) {
+      delete this.showingColumn.STT;
+    }
 
     const validExcelData = excelData.slice(2);
     this.showingData = validExcelData.map((excelRow, index) => {
@@ -119,7 +121,10 @@ export class ExportResultModalComponent implements OnInit {
   }
 
   getPercentage(input: number) {
-    const percent = Math.round(input * 100 / this.resultData.totalElements);
+    const percent = Math.round(
+      (input * 100) /
+        (this.resultData?.totalElements ? this.resultData?.totalElements : 0)
+    );
     const result = !isNaN(percent) ? percent : 0;
     return result + '%';
   }

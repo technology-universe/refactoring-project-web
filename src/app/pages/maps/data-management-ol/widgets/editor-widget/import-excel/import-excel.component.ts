@@ -16,6 +16,7 @@ import { GlobalVariables } from '@app/core/constant/global-variables';
 import { Basic } from '@app/core/lib/basic';
 import { DynamicService } from '@app/core/services/dynamic/dynamic.service';
 import { BasicService } from '@app/core/services/basic/basic.service';
+import { ModelType } from '@app/shared/enums/model-type.enum';
 
 @Component({
   selector: 'import-excel',
@@ -75,21 +76,24 @@ export class ImportExcelComponent implements OnInit {
   //#region Event
 
   handleDownloadSampleFile() {
-    // const tmp = new Date().getTime();
-    // let fileName = this.selectedLayer.code + '_';
-    // if (this.selectedLayer.subCode)
-    //   fileName += this.selectedLayer.subCode + '_';
-    // fileName += tmp;
-    // // const url = "assets/file/DOIT_ExcelImport/"+this.selectedLayer.code+"_import.xlsx"
-    // const url =
-    //   'assets/file/ExcelImport_New/ExcelImport_' +
-    //   this.selectedLayer.code +
-    //   '.xlsx';
-    // const link = document.createElement('a');
-    // link.download = fileName;
-    // link.href = url;
-    // link.click();
-    this._exportExcelTemplate(this.selectedLayer.code);
+    if (this.selectedLayer.type === ModelType.Static) {
+      const tmp = new Date().getTime();
+      let fileName = this.selectedLayer.code + '_';
+      if (this.selectedLayer.subCode)
+        fileName += this.selectedLayer.subCode + '_';
+      fileName += tmp;
+      // const url = "assets/file/DOIT_ExcelImport/"+this.selectedLayer.code+"_import.xlsx"
+      const url =
+        'assets/file/ExcelImport_New/ExcelImport_' +
+        this.selectedLayer.code +
+        '.xlsx';
+      const link = document.createElement('a');
+      link.download = fileName;
+      link.href = url;
+      link.click();
+    } else {
+      this._exportExcelTemplate(this.selectedLayer.code);
+    }
   }
 
   handleChooseFile($event) {
@@ -154,13 +158,47 @@ export class ImportExcelComponent implements OnInit {
     else {
       let check: boolean = true;
       let isHaveCoordFields: boolean = true;
-      this.excelFileData.map((e) => {
+      const startRow = this.selectedLayer.type === ModelType.Static ? 1 : 2;
+      const data = this.excelFileData.slice(startRow);
+      data?.map((e) => {
+        const shapeCoords = e.ShapeCoords;
         const shape = e.Shape;
-        const coordinates = this._basicService.getDynamicArrayGeoValue(shape);
-        if (!shape) {
+
+        if (!shapeCoords && !shape) {
           isHaveCoordFields = false;
           return;
-        } else {
+        }
+
+        if (shapeCoords) {
+          if (type === DrawType.Point) {
+            let coordStrArr = shapeCoords.split(',');
+            let coordinates = [
+              parseFloat(coordStrArr[0]),
+              parseFloat(coordStrArr[1]),
+            ];
+            if (isNaN(coordinates[0]) || isNaN(coordinates[1])) {
+              check = false;
+              return;
+            }
+          } else {
+            let coordStrArr = shapeCoords.split(';');
+            if (coordStrArr.length < 4) {
+              check = false;
+              return;
+            }
+            for (let coordStr of coordStrArr) {
+              let _coord = coordStr.split(',');
+              let coordinates = [parseFloat(_coord[0]), parseFloat(_coord[1])];
+              if (isNaN(coordinates[0]) || isNaN(coordinates[1])) {
+                check = false;
+                return;
+              }
+            }
+          }
+        }
+
+        const coordinates = this._basicService.getDynamicArrayGeoValue(shape);
+        if (shape) {
           if (type === DrawType.Point) {
             if (isNaN(coordinates[0]) || isNaN(coordinates[1])) {
               check = false;
@@ -188,7 +226,7 @@ export class ImportExcelComponent implements OnInit {
         );
       } else {
         if (check) {
-          this.onReview.emit({ type: type, data: this.excelFileData });
+          this.onReview.emit({ type: type, data: data });
         } else
           this._toastrService.error(
             this._translateService.instant('editor-widget-error_import_file')

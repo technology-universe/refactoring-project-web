@@ -1,8 +1,9 @@
-import { Component, OnInit, Input, Output, EventEmitter } from '@angular/core';
+import { Component, OnInit, Input, Output, EventEmitter, ViewChild } from '@angular/core';
 import { PerfectScrollbarConfigInterface } from 'ngx-perfect-scrollbar';
 import { FieldsService } from '@core/services/fields/fields.service';
 import { ApiReturnModel } from '@shared/models/global.model';
 import { Basic } from '@app/core/lib/basic';
+import { MultiChoiceListModalComponent } from '@app/reused/multi-choice-list-modal/multi-choice-list-modal.component';
 
 @Component({
   selector: 'selecbox-multi-choice',
@@ -10,10 +11,17 @@ import { Basic } from '@app/core/lib/basic';
   styleUrls: ['./selecbox-multi-choice.component.scss']
 })
 export class SelecboxMultiChoiceComponent implements OnInit {
+
+  @ViewChild(MultiChoiceListModalComponent) multiChoiceListModalComponent: MultiChoiceListModalComponent;
+
   @Input() apiUrl: string;
   @Input() currentValue: any;
   @Input() title: string;
   @Input() disabled: boolean;
+  @Input() listField: any[] = [
+    {code: 'code', name: 'Mã'},
+    {code: 'name', name: 'Tên'},
+  ];
   @Output() onSelect = new EventEmitter<any>();
 
   scrollbarConfig: PerfectScrollbarConfigInterface =  {};
@@ -79,5 +87,11 @@ export class SelecboxMultiChoiceComponent implements OnInit {
   onKeyUpSearch($event){
     this.searchKey = $event.search_string;
     this.loadData(this.searchKey);
+  }
+
+  handleViewMultiChoiceList($event) {
+    $event.stopPropagation();
+    const selectedData = this.dropdownData.filter(item => this.currentValue.includes(item.code));
+    this.multiChoiceListModalComponent.open(selectedData, this.listField);
   }
 }

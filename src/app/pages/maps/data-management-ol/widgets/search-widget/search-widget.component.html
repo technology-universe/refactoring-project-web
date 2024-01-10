@@ -360,41 +360,13 @@
                     >
                       <ng-container *ngFor="let field of showingLayerFields">
                         <td
-                          *ngIf="
-                            field.code?.toLowerCase() === 'shape' &&
-                            rs[field.code]?.value
-                          "
+                          *ngIf="field.code !== 'Id' && field.code !== 'id'"
+                          class="search-table-content text-center"
                         >
-                          <p class="search-table-content text-center">
-                            {{
-                              getGeoCoordinate(rs[field.code]?.value)
-                                | translate
-                            }}
-                          </p>
-                        </td>
-                        <td
-                          *ngIf="
-                            field.code?.toLowerCase() !== 'shape' &&
-                            field.code?.toLowerCase() !== 'id' &&
-                            rs[field.code]?.value === 'global_no-infor'
-                          "
-                        >
-                          <p class="search-table-content text-center">
-                            <em class="not-found-content">{{
-                              rs[field.code]?.value | translate
-                            }}</em>
-                          </p>
-                        </td>
-                        <td
-                          *ngIf="
-                            field.code?.toLowerCase() !== 'shape' &&
-                            field.code?.toLowerCase() !== 'id' &&
-                            rs[field.code]?.value !== 'global_no-infor'
-                          "
-                        >
-                          <p class="search-table-content text-center">
-                            {{ rs[field.code]?.value | translate }}
-                          </p>
+                          <app-content-view
+                            [objField]="field"
+                            [data]="rs"
+                          ></app-content-view>
                         </td>
                       </ng-container>
                     </tr>

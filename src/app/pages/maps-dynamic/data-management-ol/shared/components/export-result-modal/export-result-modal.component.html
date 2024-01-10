@@ -21,16 +21,16 @@
       <p class="content">
         {{ 'editor-widget-import_excel_num_of_success' | translate }}:
         <span class="text-success font-weight-bold"
-          >{{ resultData.totalSuccess }}/{{ resultData.totalElements }}</span
+          >{{ resultData?.totalSuccess ? resultData?.totalSuccess : 0 }}/{{ resultData?.totalElements ? resultData?.totalElements : 0 }}</span
         >
-        ({{ getPercentage(resultData.totalSuccess) }})
+        ({{ getPercentage(resultData?.totalSuccess ? resultData?.totalSuccess : 0) }})
       </p>
       <p class="content">
         {{ 'editor-widget-import_excel_num_of_fail' | translate }}:
         <span class="text-danger font-weight-bold"
-          >{{ resultData.totalFail }}/{{ resultData.totalElements }}</span
+          >{{ resultData?.totalFail ? resultData?.totalFail : 0 }}/{{ resultData?.totalElements ? resultData?.totalElements : 0 }}</span
         >
-        ({{ getPercentage(resultData.totalFail) }})
+        ({{ getPercentage(resultData?.totalFail ? resultData?.totalFail : 0) }})
       </p>
     </div>
     <div class="detail-page">

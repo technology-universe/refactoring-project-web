@@ -77,30 +77,45 @@
                                     <p class="col-12 mb-0 font-weight-bold" *ngIf="currentAction == 'UPDATE'"><em>{{'log_system-detail_action_update-before' | translate}}:</em></p>
                                     <p class="col-12 mb-0 font-weight-bold" *ngIf="currentAction == 'DELETE'"><em>{{'log_system-detail_action_delete' | translate}}:</em></p>
                                     <span style="border-bottom: 1px #068ec4 solid; width: 100%"></span>
-                                    <div class="col-12 pl-3">                           
-                                        <div class="row" *ngFor="let item of showingBeforeData | keyvalue">
-                                            <ng-container *ngIf="item.value.componentUi">
+                                    <div class="col-12 pl-3">
+                                        <ng-container *ngIf="objClassModelType === MODEL_TYPE.Static">
+                                            <div class="row" *ngFor="let item of showingBeforeData | keyvalue">
+                                                <ng-container *ngIf="item.value.componentUi">
+                                                    <div class="col-3 p-0">
+                                                        <label class="title">{{item.value.label}}:</label>
+                                                    </div>
+                                                    <div class="col-9 p-0 pl-3">
+                                                        <div class="content" *ngIf="item.value.componentUi == 'InputText' || item.value.componentUi == 'Time'">{{item.value.value}}</div>
+                                                        <div class="content" *ngIf="item.value.componentUi == 'TextView'">{{checkToShowTextView(item.value.dataType, item.value.value)}}</div>
+                                                        <div class="content" *ngIf="item.value.componentUi == 'Combobox(SingleChoice)'">{{checkToShowCombobox(item.value.value)}}</div>
+                                                        <div class="content" *ngIf="item.value.componentUi == 'Calendar(Date)'">{{formatDate(item.value.value)}}</div>
+                                                        <div class="content" *ngIf="item.value.componentUi == 'Calendar(DateTime)'">{{formatDateTime(item.value.value)}}</div>
+                                                        <div class="content" *ngIf="item.value.componentUi == 'GeoPoint' || item.value.componentUi == 'GeoPolygon'">{{checkToShowShape(item.value.value)}}</div>
+                                                        <div class="content" *ngIf="item.value.componentUi == 'Combobox(MultiChoice)'">
+                                                            <div *ngIf="!item.value.value || (item.value.value && item.value.value.length == 0)">
+                                                                <div class="content">{{'global_no-infor' | translate}}</div>
+                                                            </div>
+                                                            <div *ngIf="item.value.value && item.value.value.length > 0">
+                                                                <div *ngFor="let i of item.value.value" class="content">{{i.name}}</div>
+                                                            </div>
+                                                        </div>
+                                                    </div>  
+                                                </ng-container>
+                                            </div>
+                                        </ng-container>
+                                        <ng-container *ngIf="objClassModelType === MODEL_TYPE.Dynamic">
+                                            <div class="row" *ngFor="let objField of listObjFields">
                                                 <div class="col-3 p-0">
-                                                    <label class="title">{{item.value.label}}:</label>
+                                                    <label class="title">{{objField.name}}:</label>
                                                 </div>
                                                 <div class="col-9 p-0 pl-3">
-                                                    <div class="content" *ngIf="item.value.componentUi == 'InputText' || item.value.componentUi == 'Time'">{{item.value.value}}</div>
-                                                    <div class="content" *ngIf="item.value.componentUi == 'TextView'">{{checkToShowTextView(item.value.dataType, item.value.value)}}</div>
-                                                    <div class="content" *ngIf="item.value.componentUi == 'Combobox(SingleChoice)'">{{checkToShowCombobox(item.value.value)}}</div>
-                                                    <div class="content" *ngIf="item.value.componentUi == 'Calendar(Date)'">{{formatDate(item.value.value)}}</div>
-                                                    <div class="content" *ngIf="item.value.componentUi == 'Calendar(DateTime)'">{{formatDateTime(item.value.value)}}</div>
-                                                    <div class="content" *ngIf="item.value.componentUi == 'GeoPoint' || item.value.componentUi == 'GeoPolygon'">{{checkToShowShape(item.value.value)}}</div>
-                                                    <div class="content" *ngIf="item.value.componentUi == 'Combobox(MultiChoice)'">
-                                                        <div *ngIf="!item.value.value || (item.value.value && item.value.value.length == 0)">
-                                                            <div class="content">{{'global_no-infor' | translate}}</div>
-                                                        </div>
-                                                        <div *ngIf="item.value.value && item.value.value.length > 0">
-                                                            <div *ngFor="let i of item.value.value" class="content">{{i.name}}</div>
-                                                        </div>
-                                                    </div>
-                                                </div>  
-                                            </ng-container>
-                                        </div>
+                                                <app-content-view
+                                                    [objField]="objField"
+                                                    [data]="beforeData"
+                                                    [isDetailPage]="true"></app-content-view>
+                                                </div>
+                                            </div>
+                                        </ng-container>
                                     </div>
                                 </div>
                             </div>
@@ -109,30 +124,45 @@
                                     <p class="col-12 mb-0 font-weight-bold" *ngIf="currentAction == 'UPDATE'"><em>{{'log_system-detail_action_update-after' | translate}}:</em></p>
                                     <p class="col-12 mb-0 font-weight-bold" *ngIf="currentAction == 'CREATE'"><em>{{'log_system-detail_action_create' | translate}}:</em></p>
                                     <span style="border-bottom: 1px #068ec4 solid; width: 100%"></span>
-                                    <div class="col-12 pl-3">                           
-                                        <div class="row group-content" *ngFor="let item of showingAfterData | keyvalue">
-                                            <ng-container *ngIf="item.value.componentUi">
+                                    <div class="col-12 pl-3">
+                                        <ng-container *ngIf="objClassModelType === MODEL_TYPE.Static">
+                                            <div class="row group-content" *ngFor="let item of showingAfterData | keyvalue">
+                                                <ng-container *ngIf="item.value.componentUi">
+                                                    <div class="col-3 p-0">
+                                                        <label class="title">{{item.value.label}}:</label>
+                                                    </div>
+                                                    <div class="col-9 p-0 pl-3">
+                                                        <div class="content" *ngIf="item.value.componentUi == 'InputText' || item.value.componentUi == 'Calendar(Time)'">{{item.value.value}}</div>
+                                                        <div class="content" *ngIf="item.value.componentUi == 'TextView'">{{checkToShowTextView(item.value.dataType, item.value.value)}}</div>
+                                                        <div class="content" *ngIf="item.value.componentUi == 'Combobox(SingleChoice)'">{{checkToShowCombobox(item.value.value)}}</div>
+                                                        <div class="content" *ngIf="item.value.componentUi == 'Calendar(Date)'">{{formatDate(item.value.value)}}</div>
+                                                        <div class="content" *ngIf="item.value.componentUi == 'Calendar(DateTime)'">{{formatDateTime(item.value.value)}}</div>
+                                                        <div class="content" *ngIf="item.value.componentUi == 'GeoPoint' || item.value.componentUi == 'GeoPolygon'">{{checkToShowShape(item.value.value)}}</div>
+                                                        <div class="content" *ngIf="item.value.componentUi == 'Combobox(MultiChoice)'">
+                                                            <div *ngIf="!item.value.value || (item.value.value && item.value.value.length == 0)">
+                                                                <div class="content">{{'global_no-infor' | translate}}</div>
+                                                            </div>
+                                                            <div *ngIf="item.value.value && item.value.value.length > 0">
+                                                                <div *ngFor="let i of item.value.value" class="content">{{i.name}}</div>
+                                                            </div>
+                                                        </div>
+                                                    </div>  
+                                                </ng-container>
+                                            </div>
+                                        </ng-container>
+                                        <ng-container *ngIf="objClassModelType === MODEL_TYPE.Dynamic">
+                                            <div class="row" *ngFor="let objField of listObjFields">
                                                 <div class="col-3 p-0">
-                                                    <label class="title">{{item.value.label}}:</label>
+                                                    <label class="title">{{objField.name}}:</label>
                                                 </div>
                                                 <div class="col-9 p-0 pl-3">
-                                                    <div class="content" *ngIf="item.value.componentUi == 'InputText' || item.value.componentUi == 'Calendar(Time)'">{{item.value.value}}</div>
-                                                    <div class="content" *ngIf="item.value.componentUi == 'TextView'">{{checkToShowTextView(item.value.dataType, item.value.value)}}</div>
-                                                    <div class="content" *ngIf="item.value.componentUi == 'Combobox(SingleChoice)'">{{checkToShowCombobox(item.value.value)}}</div>
-                                                    <div class="content" *ngIf="item.value.componentUi == 'Calendar(Date)'">{{formatDate(item.value.value)}}</div>
-                                                    <div class="content" *ngIf="item.value.componentUi == 'Calendar(DateTime)'">{{formatDateTime(item.value.value)}}</div>
-                                                    <div class="content" *ngIf="item.value.componentUi == 'GeoPoint' || item.value.componentUi == 'GeoPolygon'">{{checkToShowShape(item.value.value)}}</div>
-                                                    <div class="content" *ngIf="item.value.componentUi == 'Combobox(MultiChoice)'">
-                                                        <div *ngIf="!item.value.value || (item.value.value && item.value.value.length == 0)">
-                                                            <div class="content">{{'global_no-infor' | translate}}</div>
-                                                        </div>
-                                                        <div *ngIf="item.value.value && item.value.value.length > 0">
-                                                            <div *ngFor="let i of item.value.value" class="content">{{i.name}}</div>
-                                                        </div>
-                                                    </div>
-                                                </div>  
-                                            </ng-container>
-                                        </div>
+                                                <app-content-view
+                                                    [objField]="objField"
+                                                    [data]="afterData"
+                                                    [isDetailPage]="true"></app-content-view>
+                                                </div>
+                                            </div>
+                                        </ng-container>
                                     </div>
                                 </div>
                             </div>

@@ -126,7 +126,10 @@ export class DynamicByAreaService {
     const api =
       modelType === ModelType.Static
         ? this._mapService.getFeatureOfLayerByListId(listId, layer)
-        : this._dynamicService.getObjectByListId(listId, objClassCode);
+        : this._dynamicService.getObjectByListId(
+            listId?.join(','),
+            objClassCode
+          );
 
     return api;
   }
@@ -236,6 +239,21 @@ export class DynamicByAreaService {
     return api;
   }
 
+  exportDrawSearchDataToExcel(
+    ids: string[],
+    layerData: LayerEditorModel,
+    modelType: ModelType
+  ) {
+    const api =
+      modelType === ModelType.Static
+        ? this._mapService.exportDrawSearchDataToExcel(ids, layerData)
+        : this._dynamicService.exportExcelByListId(
+            ids.join(','),
+            layerData.code
+          );
+    return api;
+  }
+
   exportExcelByObjClassCode(
     objClassCode,
     objClassSubCode,
@@ -250,6 +268,27 @@ export class DynamicByAreaService {
             searchKey
           )
         : this._dynamicService.exportExcelByObjClassCode(objClassCode);
+
+    return api;
+  }
+
+  importExcelByObjClassCode(
+    objClassCode,
+    objClassSubCode,
+    formData: FormData,
+    modelType: ModelType
+  ) {
+    const api =
+      modelType === ModelType.Static
+        ? this._mapService.importFeatureByExcelToLayer(
+            objClassCode,
+            objClassSubCode,
+            formData.get('file')
+          )
+        : this._dynamicService.importExcelByObjClassCode(
+            objClassCode,
+            formData
+          );
 
     return api;
   }
@@ -356,15 +395,7 @@ export class DynamicByAreaService {
             objClassCode,
             enable
           )
-      : modelType === ModelType.Static
-      ? this._layerListService.getLayerFields(objClassCode, objClassSubCode)
-      : this._dynamicService.getListObjectField(
-          sortBy,
-          sortOrder,
-          objClassCode,
-          objClassSubCode,
-          funcModuleCodes
-        );
+      : this._layerListService.getLayerFields(objClassCode, objClassSubCode);
 
     return api;
   }
