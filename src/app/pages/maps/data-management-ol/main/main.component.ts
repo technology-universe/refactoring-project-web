@@ -836,8 +836,11 @@ export class MainComponent implements AfterViewInit {
 
     if (!data?.length) return;
 
-    const listDataId = data.map((element) => element.id.value);
-    this._exportDataDrawSearchToExcel(listDataId, searchLayer);
+    const listDataId = data.map(
+      (element) =>
+        element?.id ?? element?.Id ?? element?.id?.value ?? element?.Id?.value
+    );
+    this._exportDataDrawSearchToExcel(listDataId, searchLayer, layer.type);
   }
 
   handleExportDataAttributeSearchToExcel($event) {
@@ -905,17 +908,45 @@ export class MainComponent implements AfterViewInit {
 
     const { type, data } = $event;
     const features = data.map((element) => {
-      const shape = element.Shape;
-      const coordinates = this._basicService.getDynamicArrayGeoValue(shape);
-      if (type === DrawType.Point) {
-        const point = this._mapService.initFeature(new Point(coordinates));
-        return point;
+      const shapeCoords = element.ShapeCoords;
+      if (shapeCoords) {
+        if (type === DrawType.Point) {
+          const coordStrArr = shapeCoords.split(',');
+          const coordinate = [
+            parseFloat(coordStrArr[0]),
+            parseFloat(coordStrArr[1]),
+          ];
+          const point = this._mapService.initFeature(new Point(coordinate));
+          return point;
+        }
+        if (type === DrawType.Polygon) {
+          const coordStrArr = shapeCoords.split(';');
+          const coordinates = [];
+          for (const coordStr of coordStrArr) {
+            const coord = coordStr.split(',');
+            const coordinate = [parseFloat(coord[0]), parseFloat(coord[1])];
+            coordinates.push(coordinate);
+          }
+          const polygon = this._mapService.initFeature(
+            new Polygon([coordinates])
+          );
+          return polygon;
+        }
       }
-      if (type === DrawType.Polygon) {
-        const polygon = this._mapService.initFeature(
-          new Polygon([coordinates])
-        );
-        return polygon;
+
+      const shape = element.Shape;
+      if (shape) {
+        const coordinates = this._basicService.getDynamicArrayGeoValue(shape);
+        if (type === DrawType.Point) {
+          const point = this._mapService.initFeature(new Point(coordinates));
+          return point;
+        }
+        if (type === DrawType.Polygon) {
+          const polygon = this._mapService.initFeature(
+            new Polygon([coordinates])
+          );
+          return polygon;
+        }
       }
     });
     this._multiReviewImportFeatureLayer.getSource().clear();
@@ -1477,7 +1508,7 @@ export class MainComponent implements AfterViewInit {
     const layer = $event.layer as LayerListModel;
     if (!data || !layer) return;
 
-    const dataId = data?.id?.value ?? data?.Id;
+    const dataId = data?.id ?? data?.Id ?? data?.id?.value ?? data?.Id?.value;
     const source = layer.vectorImageLayer.getSource();
     const singleHighlightSource = this._singleHighlightLayer.getSource();
     if (!dataId || !source || !singleHighlightSource) return;
@@ -1969,7 +2000,7 @@ export class MainComponent implements AfterViewInit {
         (rs) => {
           const result = rs as ApiReturnModel;
           if (result.code == 0) {
-            const data = result?.data?.data;
+            const data = result?.data?.data ?? result?.data;
             if (!data?.length) return;
 
             this._searchWidgetComponent.showDataDrawSearch(data);
@@ -1986,10 +2017,13 @@ export class MainComponent implements AfterViewInit {
 
   private _exportDataDrawSearchToExcel(
     listDataId: string[],
-    searchLayer: LayerEditorModel
+    searchLayer: LayerEditorModel,
+    modelType: ModelType
   ) {
-    this._mapService
-      .exportDrawSearchDataToExcel(listDataId, searchLayer)
+    // this._mapService
+    //   .exportDrawSearchDataToExcel(listDataId, searchLayer)
+    this._dynamicByAreaService
+      .exportDrawSearchDataToExcel(listDataId, searchLayer, modelType)
       .subscribe(
         (rs) => {
           Basic.exportExcel(rs, searchLayer.code);
@@ -2025,18 +2059,27 @@ export class MainComponent implements AfterViewInit {
   private _importExcel(
     selectedLayer: LayerListModel,
     excelFileData,
-    formData,
+    formData: FormData,
     callback
   ) {
-    this._dynamicService
-      .importExcelByObjClassCode(selectedLayer.code, formData)
+    this._dynamicByAreaService
+      .importExcelByObjClassCode(
+        selectedLayer.code,
+        selectedLayer.subCode,
+        formData,
+        selectedLayer.type
+      )
       .subscribe(
         (rs) => {
           if (callback instanceof Function) callback();
 
           const result = rs as ApiReturnModel;
           if (!this._authService.checkInvalidResponse(result)) {
-            this._exportResultModalComponent.open(excelFileData, result.data);
+            this._exportResultModalComponent.open(
+              excelFileData,
+              result.data,
+              selectedLayer.type === ModelType.Static ? 1 : 2
+            );
           }
 
           const source = selectedLayer?.vectorImageLayer?.getSource();

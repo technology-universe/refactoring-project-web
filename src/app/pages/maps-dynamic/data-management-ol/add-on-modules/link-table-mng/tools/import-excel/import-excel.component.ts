@@ -156,7 +156,7 @@ export class ImportExcelComponent implements OnInit {
               result.data.data &&
               result.data.data.length === this.excelData.length
             )
-              this._resultModal.open(this.excelData, result.data);
+              this._resultModal.open(this.excelData, result.data, 1);
             else this._toastrService.error(result.message);
             this.onActionSuccess.emit();
             this.close();
