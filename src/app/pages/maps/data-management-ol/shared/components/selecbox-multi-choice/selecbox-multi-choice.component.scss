@@ -22,6 +22,29 @@
                 color: black;
             }
         }
+
+        .dropdown-selected-content {            
+            display: inline-block;
+            width: calc(100% - 50px) !important;
+        }
+
+        .dropdown-button {
+            width: 50px;
+            display: block;
+            float: right;
+            text-align: right;
+
+            .dropdown-button-list {
+                transition: 0.4s;
+                border-radius: 3px;
+                padding: 0.3rem 0.4rem 0.45rem 0.4rem;
+
+                &:hover {
+                    color: white;
+                    background-color: var(--blue-300);
+                }
+            }
+        }
     }
 
     .dropdown-items{
@@ -46,7 +69,12 @@
 }
 
 .text-overflow {
-    width: 95%!important;
+    width: 100%!important;
+    display: inline-block;
+    width: 180px;
+    white-space: nowrap;
+    overflow: hidden !important;
+    text-overflow: ellipsis;
 }
 
 .perf-scrollbar{
