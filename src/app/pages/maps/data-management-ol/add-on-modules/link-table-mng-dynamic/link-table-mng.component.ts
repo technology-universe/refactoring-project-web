@@ -88,6 +88,10 @@ export class LinkTableMngComponent implements OnInit {
   confirmData: any;
 
   parentData: any;
+  parentFieldIdName: any;
+  parentFieldCodeName: any;
+  parentId: any;
+  parentCode: any;
   usedCode: string = '';
 
   childData: ChildTableModel = new ChildTableModel();
@@ -352,6 +356,10 @@ export class LinkTableMngComponent implements OnInit {
     const objClassCode = childCode ?? '';
     const objClassSubCode = '';
     const parentObjClassCode = parentCode ?? '';
+    const parentParameter = {
+      [this.parentFieldIdName]: this.parentId,
+      [this.parentFieldCodeName]: this.parentCode,
+    };
 
     // this._dynamicByAreaService
     //   .getObjectGroupByParentObjectClassCode(
@@ -370,7 +378,8 @@ export class LinkTableMngComponent implements OnInit {
         objClassCode,
         '',
         this._FUNC_MODULE_CODE,
-        this.searchKey
+        this.searchKey,
+        parentParameter
       )
       .subscribe(
         (rs) => {
@@ -518,6 +527,10 @@ export class LinkTableMngComponent implements OnInit {
       }
     );
     this.parentData = parentData;
+    this.parentFieldIdName = data?.parentObjClassCode + 'Id';
+    this.parentFieldCodeName = data?.parentObjClassCode + 'Code';
+    this.parentId = parentData?.Id;
+    this.parentCode = parentData?.Code;
     this.parentLayer = parentLayer;
     this.childData = data;
     if (this.parentData.businessCode)
@@ -597,9 +610,10 @@ export class LinkTableMngComponent implements OnInit {
   }
 
   returnStatus(code: any, data: any) {
-    const fieldCode = this.childLayer.type === ModelType.Static
-      ? Basic.lowercaseFirstLetter(code)
-      : this.censorshipStatusSub;
+    const fieldCode =
+      this.childLayer.type === ModelType.Static
+        ? Basic.lowercaseFirstLetter(code)
+        : this.censorshipStatusSub;
     if (data[fieldCode]) {
       data['statusUI'] = JSON.parse(
         data?.[fieldCode]?.styleUI ?? data?.[fieldCode]?.StyleUI
@@ -610,9 +624,10 @@ export class LinkTableMngComponent implements OnInit {
   }
 
   checkStatus(data: any) {
-    const code = this.childLayer.type === ModelType.Static
-      ? data?.[Basic.lowercaseFirstLetter(this.censorshipStatusSub)]?.code
-      : data?.[this.censorshipStatusSub + 'Code'];
+    const code =
+      this.childLayer.type === ModelType.Static
+        ? data?.[Basic.lowercaseFirstLetter(this.censorshipStatusSub)]?.code
+        : data?.[this.censorshipStatusSub + 'Code'];
     return code == '0';
   }
 

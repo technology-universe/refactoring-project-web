@@ -45,17 +45,19 @@ export class DynamicByAreaService {
     objClassCode,
     objClassSubCode,
     funcModuleCodes,
-    searchKey
+    searchKey,
+    queryParams?: any
   ) {
-    const url = this._DYNAMIC_API_URL
-      .concat(DynamicConstant.LIST_OBJECT)
-      .replace('{sortBy}', sortBy)
-      .replace('{sortOrder}', sortOrder)
-      .replace('{objClassCode}', objClassCode)
-      .replace('{objClassSubCode}', objClassSubCode)
-      .replace('{funcModuleCodes}', funcModuleCodes)
-      .replace('{searchKey}', searchKey);
-    return this._httpClient.get(url);
+    const api = this._dynamicService.getListObject(
+      sortBy,
+      sortOrder,
+      objClassCode,
+      objClassSubCode,
+      funcModuleCodes,
+      searchKey,
+      queryParams
+    );
+    return api;
   }
 
   getListPagingObject(

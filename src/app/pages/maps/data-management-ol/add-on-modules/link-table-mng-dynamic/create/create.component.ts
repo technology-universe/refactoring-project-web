@@ -132,10 +132,10 @@ export class CreateComponent implements OnInit {
       this._returnData
     );
     if (requirementData.isValid) {
-      let data = this.childLayer.type === ModelType.Static
-        ? AutoFormProcess.ProcessingDataToObject(this._returnData)
-        : AutoFormProcessDynamic.ProcessingDataToObject(this._returnData);
-      data['parentObjClassCode'] = this.parentCode;
+      let data =
+        this.childLayer.type === ModelType.Static
+          ? AutoFormProcess.ProcessingDataToObject(this._returnData)
+          : AutoFormProcessDynamic.ProcessingDataToObject(this._returnData);
 
       const items = Object.entries(this._returnData);
       for (const item of items) {
@@ -151,6 +151,9 @@ export class CreateComponent implements OnInit {
           data[key] = geoValue;
         }
       }
+
+      data[this.parent.parentLayer.code + 'Id'] = this.parent.parentData.Id;
+      data[this.parent.parentLayer.code + 'Code'] = this.parent.parentData.Code;
 
       if (this.isCreateModal) {
         this._create(data);
@@ -477,19 +480,20 @@ export class CreateComponent implements OnInit {
   }
 
   filterNotInputFields() {
-    this._returnData = this.childLayer.type === ModelType.Static
-      ? AutoFormProcess.FormatToShowing(
-          this.showingData,
-          this.isCreateModal,
-          this.childFields,
-          this._notShowingField
-        )
-      : AutoFormProcessDynamic.FormatToShowing(
-          this.showingData,
-          this.isCreateModal,
-          this.childFields as any,
-          this._notShowingField
-        );
+    this._returnData =
+      this.childLayer.type === ModelType.Static
+        ? AutoFormProcess.FormatToShowing(
+            this.showingData,
+            this.isCreateModal,
+            this.childFields,
+            this._notShowingField
+          )
+        : AutoFormProcessDynamic.FormatToShowing(
+            this.showingData,
+            this.isCreateModal,
+            this.childFields as any,
+            this._notShowingField
+          );
   }
 
   checkFirstInputKey(key: string) {

@@ -29,9 +29,10 @@ export class DynamicService {
     objClassCode,
     objClassSubCode,
     funcModuleCodes,
-    searchKey
+    searchKey,
+    queryParams?: any
   ) {
-    const url = this._DYNAMIC_API_URL
+    let url = this._DYNAMIC_API_URL
       .concat(DynamicConstant.LIST_OBJECT)
       .replace('{sortBy}', sortBy)
       .replace('{sortOrder}', sortOrder)
@@ -39,6 +40,15 @@ export class DynamicService {
       .replace('{objClassSubCode}', objClassSubCode)
       .replace('{funcModuleCodes}', funcModuleCodes)
       .replace('{searchKey}', searchKey);
+
+    if (queryParams && Object.keys(queryParams)?.length > 0) {
+      const urlTree = this._router.createUrlTree([''], {
+        queryParams,
+      });
+      const urlTreeSerialize = this._urlSerializer.serialize(urlTree);
+      url = url.concat(urlTreeSerialize.replace('/?', '&'));
+    }
+
     return this.http.get(url);
   }
 

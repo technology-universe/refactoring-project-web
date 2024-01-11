@@ -241,6 +241,7 @@ export class ChildTableModel {
     name: string;
     iconCode?: string;
     btnColor?: string;
+    parentObjClassCode?: string;
 }
 
 export class DataRequirementResultModel {
