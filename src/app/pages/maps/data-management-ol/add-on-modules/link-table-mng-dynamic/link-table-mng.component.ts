@@ -555,7 +555,7 @@ export class LinkTableMngComponent implements OnInit {
       if (field.code.toLowerCase() === 'shape') this.isShowMap = true;
       if (
         this.notShowingFields.includes(field.code.toLowerCase()) ||
-        (!this._basicService.isActiveForDynamic() && !field.componentUI)
+        (this.childLayer.type === ModelType.Static && !field.componentUI)
       )
         this.childFields = Basic.removeObj(this.childFields, field);
     }
@@ -597,7 +597,7 @@ export class LinkTableMngComponent implements OnInit {
   }
 
   returnStatus(code: any, data: any) {
-    const fieldCode = !this._basicService.isActiveForDynamic()
+    const fieldCode = this.childLayer.type === ModelType.Static
       ? Basic.lowercaseFirstLetter(code)
       : this.censorshipStatusSub;
     if (data[fieldCode]) {
@@ -610,7 +610,7 @@ export class LinkTableMngComponent implements OnInit {
   }
 
   checkStatus(data: any) {
-    const code = !this._basicService.isActiveForDynamic()
+    const code = this.childLayer.type === ModelType.Static
       ? data?.[Basic.lowercaseFirstLetter(this.censorshipStatusSub)]?.code
       : data?.[this.censorshipStatusSub + 'Code'];
     return code == '0';

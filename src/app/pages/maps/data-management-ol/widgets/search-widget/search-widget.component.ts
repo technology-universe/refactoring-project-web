@@ -30,6 +30,7 @@ import { PopupFilterComponent } from './popup-filter/popup-filter.component';
 import { BasicService } from '@app/core/services/basic/basic.service';
 import { DynamicByAreaService } from '@app/core/services/dynamic/dynamic-by-area.service';
 import { FuncModuleCode } from '@app/shared/enums/func-module-code.enum';
+import { ModelType } from '@app/shared/enums/model-type.enum';
 
 @Component({
   selector: 'search-widget',
@@ -282,13 +283,13 @@ export class SearchWidgetComponent implements OnInit {
   //#region Data
 
   private _loadSearchData() {
-    this.isSearching = true;
     const objClassCode = this.selectedLayer?.code ?? '';
     const objClassSubCode = this.selectedLayer?.subCode ?? '';
     const modelType = this.selectedLayer?.type;
 
     if (!objClassCode) return;
 
+    this.isSearching = true;
     this._dynamicByAreaService
       .getListPagingObject(
         this.page,
@@ -384,7 +385,7 @@ export class SearchWidgetComponent implements OnInit {
   resultDataProcessing(item) {
     let obj = {};
     for (let field of this.selectedLayerFields) {
-      let code = !this._basicService.isActiveForDynamic()
+      let code = this.selectedLayer.type === ModelType.Static
         ? Basic.lowercaseFirstLetter(field.code)
         : field.code;
       let value = '';
