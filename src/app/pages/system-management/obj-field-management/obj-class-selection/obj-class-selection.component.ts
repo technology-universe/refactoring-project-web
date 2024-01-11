@@ -35,10 +35,16 @@ export class ObjClassSelectionComponent implements OnInit {
 
   private readonly _FUNC_MODULE_CODES = [
     FuncModuleCode.FMITDE,
+    FuncModuleCode.FMSA,
+    FuncModuleCode.FMITDP,
+    FuncModuleCode.FMESR,
+    FuncModuleCode.FMITT,
     FuncModuleCode.FMITDA,
+    FuncModuleCode.FMINSP,
+    FuncModuleCode.FMITDL,
+    FuncModuleCode.FMFST,
+    FuncModuleCode.FMPB,
     FuncModuleCode.FMITDAE,
-    FuncModuleCode.FMITCA,
-    FuncModuleCode.FMCCA,
   ];
 
   selectedLayerId: string = '';
