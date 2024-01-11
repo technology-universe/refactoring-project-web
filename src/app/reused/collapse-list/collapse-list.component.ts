@@ -39,7 +39,8 @@ export class CollapseListComponent implements OnInit {
   }
 
   checkActive(data: any){
-    let url = "/" + data.url + "/" + data.id
+    const currentUrl = data?.url?.startsWith('/') ? data.url : ('/' + data.url);
+    const url = currentUrl + "/" + data.id
 
     const result = this.activeUrl === url || this.activeUrl.includes(url + '/') || this.activeUrl.includes(url + '?');
 

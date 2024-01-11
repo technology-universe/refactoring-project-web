@@ -21,7 +21,7 @@
                         </div>
                     </div>
                     <div *ngFor="let layer of listLayers" class="p-0">
-                        <div *ngIf="layer.layerUrl" class="row align-items-center">
+                        <div class="row align-items-center">
                             <div class="col-1 mx-auto">
                                 <input type="checkbox" class="form-group form-check-input" title="{{layer.name}}" [checked]="initCheckbox(layer)" (change)="toggleLayer(layer, checkboxLayer.checked)" #checkboxLayer id="{{layer.id}}">
                             </div>

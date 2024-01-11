@@ -32,6 +32,7 @@ import { FuncModuleCode } from '@app/shared/enums/func-module-code.enum';
 import { DynamicByAreaService } from '@app/core/services/dynamic/dynamic-by-area.service';
 import { DynamicService } from '@app/core/services/dynamic/dynamic.service';
 import { TableStatus } from '@app/shared/enums/table-status.enum';
+import { ModelType } from '@app/shared/enums/model-type.enum';
 
 @Component({
   selector: 'popup-data-dynamic',
@@ -440,7 +441,7 @@ export class PopupDataDynamicComponent implements OnInit {
     this._basicInforData = [];
     this._detailInforData = [];
     for (let field of layerFields) {
-      const code = !this._basicService.isActiveForDynamic()
+      const code = this.currentLayer.type === ModelType.Static
         ? Basic.lowercaseFirstLetter(field.code)
         : field.code;
       if (this._basicInforFields.includes(field.code.toLowerCase())) {

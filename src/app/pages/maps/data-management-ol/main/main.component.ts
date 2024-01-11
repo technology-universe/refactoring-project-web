@@ -90,6 +90,7 @@ export class MainComponent implements AfterViewInit {
 
   @ViewChild('map', { static: true }) private _mapElementRef?: ElementRef;
   @ViewChild('scaleLine') private _scaleLineElementRef?: ElementRef;
+
   @ViewChild(PopupDataComponent)
   private _popupDataComponent: PopupDataComponent;
   @ViewChild(PopupDataDynamicComponent)
@@ -106,6 +107,7 @@ export class MainComponent implements AfterViewInit {
   private _popupEditorComponent: PopupEditorComponent;
   @ViewChild(PopupEditorDynamicComponent)
   private _popupEditorDynamicComponent: PopupEditorDynamicComponent;
+
   @ViewChild(ExportResultModalComponent)
   private _exportResultModalComponent: ExportResultModalComponent;
   @ViewChild(AddOnWidgetComponent)
@@ -1367,7 +1369,7 @@ export class MainComponent implements AfterViewInit {
     const obj = this._dataProcessingForActionObj(data);
 
     const shape = this._coordinateData.shape;
-    if (!this._basicService.isActiveForDynamic()) {
+    if (this._selectedLayerToEditor.type === ModelType.Static) {
       //create shape
       obj['shape'] = shape;
       //create dist/ward
@@ -1441,7 +1443,7 @@ export class MainComponent implements AfterViewInit {
         return;
       }
 
-      if (!this._basicService.isActiveForDynamic()) {
+      if (this._selectedLayerToEditor.type === ModelType.Static) {
         obj.district = districtProperties;
         obj.ward = wardProperties;
       } else {
@@ -2146,7 +2148,7 @@ export class MainComponent implements AfterViewInit {
 
             layer?.vectorImageLayer?.getSource()?.refresh();
 
-            if (!this._basicService.isActiveForDynamic()) {
+            if (this._selectedLayerToEditor.type === ModelType.Static) {
               const shape = data['shape'];
               if (!shape) return;
 
@@ -2333,8 +2335,10 @@ export class MainComponent implements AfterViewInit {
       false,
       layer.type,
       (fields) => {
-        this._popupEditorComponent?.open(layer, fields, PopupSize.MD);
-        this._popupEditorDynamicComponent?.open(layer, fields, PopupSize.MD);
+        if (layer.type === ModelType.Static)
+          this._popupEditorComponent?.open(layer, fields, PopupSize.MD);
+        else
+          this._popupEditorDynamicComponent?.open(layer, fields, PopupSize.MD);
       }
     );
   }

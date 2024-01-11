@@ -132,7 +132,7 @@ export class CreateComponent implements OnInit {
       this._returnData
     );
     if (requirementData.isValid) {
-      let data = !this._basicService.isActiveForDynamic()
+      let data = this.childLayer.type === ModelType.Static
         ? AutoFormProcess.ProcessingDataToObject(this._returnData)
         : AutoFormProcessDynamic.ProcessingDataToObject(this._returnData);
       data['parentObjClassCode'] = this.parentCode;
@@ -267,7 +267,7 @@ export class CreateComponent implements OnInit {
                 this.isCensor = true;
                 if (
                   this.showingData[
-                    !this._basicService.isActiveForDynamic()
+                    this.childLayer.type === ModelType.Static
                       ? Basic.lowercaseFirstLetter(field.code)
                       : field.code
                   ] == '2'
@@ -477,7 +477,7 @@ export class CreateComponent implements OnInit {
   }
 
   filterNotInputFields() {
-    this._returnData = !this._basicService.isActiveForDynamic()
+    this._returnData = this.childLayer.type === ModelType.Static
       ? AutoFormProcess.FormatToShowing(
           this.showingData,
           this.isCreateModal,
@@ -515,7 +515,7 @@ export class CreateComponent implements OnInit {
   }
 
   formatObjectData() {
-    if (this._basicService.isActiveForDynamic() && !this.showingData) return;
+    if (this.childLayer.type !== ModelType.Static && !this.showingData) return;
     this._basicService.convertViewDataToEditData(
       this.showingData,
       this.childFields

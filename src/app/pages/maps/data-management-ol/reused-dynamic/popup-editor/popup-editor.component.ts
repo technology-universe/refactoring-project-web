@@ -29,6 +29,7 @@ import { DrawType } from '@app/core/map-ol/enums/drawType';
 import { environment } from '@env/environment';
 import { BasicService } from '@app/core/services/basic/basic.service';
 import { AutoFormProcessDynamic } from '@app/core/lib/auto-form-process-dynamic';
+import { ModelType } from '@app/shared/enums/model-type.enum';
 
 @Component({
   selector: 'popup-editor-dynamic',
@@ -167,7 +168,7 @@ export class PopupEditorDynamicComponent implements OnInit {
           : null;
       });
 
-      if (!this._basicService.isActiveForDynamic()) {
+      if (this.selectedLayer.type === ModelType.Static) {
         const shapeType = this.showingData?.shape?.type;
         const long = this.showingData?.shape?.coordinates?.[0];
         const lat = this.showingData?.shape?.coordinates?.[1];
@@ -386,7 +387,7 @@ export class PopupEditorDynamicComponent implements OnInit {
     ) {
       this._notShowingEditorFields = PopupConfig.notShowingEditorFieldsPolygon;
     }
-    this._returnData = !this._basicService.isActiveForDynamic()
+    this._returnData = this.selectedLayer.type === ModelType.Static
       ? AutoFormProcess.FormatToShowing(
           this.showingData,
           this.isCreatePopup,
@@ -552,7 +553,7 @@ export class PopupEditorDynamicComponent implements OnInit {
   }
 
   formatObjectData() {
-    if (this._basicService.isActiveForDynamic() && !this.showingData) return;
+    if (this.selectedLayer.type !== ModelType.Static && !this.showingData) return;
     this._basicService.convertViewDataToEditData(
       this.showingData,
       this.listObjField
@@ -560,10 +561,10 @@ export class PopupEditorDynamicComponent implements OnInit {
   }
 
   isPoint(data) {
-    const shape = !this._basicService.isActiveForDynamic()
+    const shape = this.selectedLayer.type === ModelType.Static
       ? data?.shape
       : data?.Shape;
-    const shapeType = !this._basicService.isActiveForDynamic()
+    const shapeType = this.selectedLayer.type === ModelType.Static
       ? shape?.type
       : shape?.startsWith('POINT(')
       ? DrawType.Point
