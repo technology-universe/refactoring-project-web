@@ -1510,7 +1510,7 @@ export class MainComponent implements AfterViewInit {
     const layer = $event.layer as LayerListModel;
     if (!data || !layer) return;
 
-    const dataId = data?.id ?? data?.Id ?? data?.id?.value ?? data?.Id?.value;
+    const dataId = data?.id?.value ?? data?.Id?.value ?? data?.id ?? data?.Id;
     const source = layer.vectorImageLayer.getSource();
     const singleHighlightSource = this._singleHighlightLayer.getSource();
     if (!dataId || !source || !singleHighlightSource) return;

@@ -200,7 +200,7 @@ export class PopupDataDynamicComponent implements OnInit {
     });
   }
 
-  handleOpenLinkTableModal(child: ChildTableModel) {
+  handleOpenLinkTableModal(child: LayerListModel) {
     this._linkTableModal.open(child, this._data, this.currentLayer);
   }
 

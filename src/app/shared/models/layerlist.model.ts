@@ -34,7 +34,8 @@ export class LayerListModel {
     tableStatus?: {
         code:string;
         name:string;
-    }       
+    };
+    parentObjClassCode?: string
 }
 
 export class DepartmentModel{
@@ -241,6 +242,7 @@ export class ChildTableModel {
     name: string;
     iconCode?: string;
     btnColor?: string;
+    parentObjClassCode?: string;
 }
 
 export class DataRequirementResultModel {

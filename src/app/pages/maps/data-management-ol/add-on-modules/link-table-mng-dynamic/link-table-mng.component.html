@@ -13,10 +13,6 @@
   </div>
   <div class="modal-body bg-white">
     <div class="group-right-items row pt-0">
-      <span
-        *ngIf="isShowLoading"
-        class="spinner-border spinner-border-sm text-primary mt-2"
-      ></span>
       <form class="app-search mr-2">
         <searchbox
           [id]="'searchForLinkTableMng'"
@@ -25,34 +21,26 @@
         ></searchbox>
       </form>
       <button
-        class="btn btn-success"
-        *ngIf="
-          childData.code &&
-          childData.code == 'ChemicalOfEnt' &&
-          showingData.length > 0
-        "
-        (click)="handleOpenDetailModal()"
-      >
-        <em class="mdi mdi-eye"></em> {{ 'global_detail' | translate }}
-      </button>
-      <button
-        class="btn btn-warning"
-        *ngIf="
-          checkPermission(parentLayer, _permissionCreateType) &&
-          childData.code &&
-          childData.code == 'ChemicalOfEnt'
-        "
-        (click)="handleOpenImportExcelModal()"
-      >
-        <em class="mdi mdi-microsoft-excel"></em>
-        {{ 'editor-widget-add_by_excel' | translate }}
-      </button>
-      <button
         class="btn btn-primary"
         *ngIf="checkPermission(parentLayer, _permissionCreateType)"
         (click)="handleOpenCreateModal()"
       >
         <em class="mdi mdi-plus"></em> {{ 'global_create' | translate }}
+      </button>
+      <button class="btn btn-success" (click)="handleExportExcel($event)">
+        <em class="mdi mdi-file-excel"></em>
+        {{ 'global_export_excel' | translate }}
+      </button>
+      <button class="btn btn-info" (click)="handleExportExcelTemplate($event)">
+        <em class="mdi mdi-file-download"></em>
+        {{ 'global_export_excel_template' | translate }}
+      </button>
+      <button
+        class="btn btn-success"
+        (click)="handleOpenImportExcelModal($event)"
+      >
+        <em class="mdi mdi-file-upload"></em>
+        {{ 'global_import_excel' | translate }}
       </button>
     </div>
     <perfect-scrollbar
@@ -80,62 +68,12 @@
             >
               <td class="text-center">
                 <button
-                  *ngIf="checkStatus(data)"
-                  (click)="handleAccept(data)"
                   class="btn btn-action"
-                  title="{{ 'ent-management-confirm' | translate }}"
+                  *ngIf="checkPermission(parentLayer, _permissionViewType)"
+                  title="{{ 'global_detail' | translate }}"
+                  (click)="handleOpenDetailModal(data)"
                 >
-                  <span
-                    class="mdi mdi-check text-success font-weight-bold"
-                  ></span>
-                </button>
-                <button
-                  *ngIf="checkStatus(data)"
-                  (click)="handleReject(data)"
-                  class="btn btn-action"
-                  title="{{ 'ent-management-reject' | translate }}"
-                >
-                  <span
-                    class="mdi mdi-close text-danger font-weight-bold"
-                  ></span>
-                </button>
-                <button
-                  class="btn btn-action"
-                  *ngIf="isShowMap"
-                  title="{{
-                    'extended-management-view_on_map-title' | translate
-                  }}"
-                  (click)="handleViewMap(data)"
-                >
-                  <span class="mdi mdi-earth text-info"></span>
-                </button>
-                <button
-                  class="btn btn-action"
-                  *ngIf="childData.code === 'ChemicalOfEnt'"
-                  title="{{
-                    'extended-management-danger_chemical-title' | translate
-                  }}"
-                  (click)="handleViewChild('ChemicalDanger', data)"
-                >
-                  <span class="mdi mdi-bottle-tonic-skull text-warning"></span>
-                </button>
-                <button
-                  class="btn btn-action"
-                  *ngIf="childData.code === 'IndustrialClusterEnt'"
-                  title="{{
-                    'extended-management-cluster_ent_log-title' | translate
-                  }}"
-                  (click)="handleViewChild('IndustrialClusterEntLog', data)"
-                >
-                  <span class="mdi mdi-chart-box text-warning"></span>
-                </button>
-                <button
-                  class="btn btn-action"
-                  *ngIf="childData.code === 'IndustrialClusterEnt'"
-                  title="{{ 'global_view_attach_file' | translate }}"
-                  (click)="handleRedirectToAttachFile(childData.code, data)"
-                >
-                  <span class="mdi mdi-attachment text-warning"></span>
+                  <span class="mdi mdi-eye text-success"></span>
                 </button>
                 <button
                   class="btn btn-action"
@@ -191,22 +129,21 @@
     </div>
   </div>
 </ng-template>
-<action-link-table
-  (onActionSuccess)="handleActionSuccess()"
-></action-link-table>
 <confirm-modal
-  (onClick)="handleSubmit($event)"
+  (onClick)="handleSubmitDelete($event)"
   [title]="title"
   [content]="subTitle"
   [type]="modalType"
 ></confirm-modal>
-<map-modal></map-modal>
+
+<create-modal (onActionSuccess)="handleActionSuccess()"></create-modal>
 <detail-modal></detail-modal>
-<childs-modal (onLoadData)="handleActionSuccess()"></childs-modal>
-<import-excel-modal
-  *ngIf="childData.code && childData.code == 'ChemicalOfEnt'"
-  (onActionSuccess)="handleActionSuccess()"
-></import-excel-modal>
-<app-refuse-modal
-  (onClick)="handleOpenRefuseConfirmModal($event)"
-></app-refuse-modal>
+
+<file-upload-modal
+  [fileTypeCode]="fileTypeCode"
+  [files]="fileUpload"
+  [fileData]="fileUploaded"
+  (submit)="handleSubmitUploadFile($event)"
+></file-upload-modal>
+
+<export-result-modal></export-result-modal>

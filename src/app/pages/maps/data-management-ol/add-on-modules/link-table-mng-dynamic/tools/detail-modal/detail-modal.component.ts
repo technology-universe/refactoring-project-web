@@ -6,19 +6,15 @@ import {
 } from '@ng-bootstrap/ng-bootstrap';
 import {
   LayerFieldsModel,
-  ChildTableModel,
+  LayerListModel,
 } from '@shared/models/layerlist.model';
-import { LayerListService } from '@core/services/layerlist/layerlist.service';
 import { ToastrService } from 'ngx-toastr';
-import { TranslateService } from '@ngx-translate/core';
 import { ApiReturnModel } from '@shared/models/global.model';
 import { AuthService } from '@core/services/auth/auth.service';
 import { PerfectScrollbarConfigInterface } from 'ngx-perfect-scrollbar';
-import { ChemicalEntDetailModel } from '../../shared/models/link-table-mng.model';
-import { MapOLService } from '@app/core/map-ol/services/map.service';
 import { DynamicByAreaService } from '@app/core/services/dynamic/dynamic-by-area.service';
 import { FuncModuleCode } from '@app/shared/enums/func-module-code.enum';
-import { ModelType } from '@app/shared/enums/model-type.enum';
+import { ModalSize } from '@app/shared/enums/modal-size.enum';
 
 @Component({
   selector: 'detail-modal',
@@ -47,14 +43,11 @@ export class DetailModalComponent implements OnInit {
 
   closeResult: string;
   modalReference: NgbModalRef;
-  dangerChemicalCode: string = 'ChemicalDanger';
 
-  childData: ChildTableModel = new ChildTableModel();
+  childLayer: LayerListModel;
   childFields: LayerFieldsModel[] = [];
 
-  chemicalEntData: any;
-
-  showingData: ChemicalEntDetailModel[] = [];
+  showingData: any;
 
   //#endregion
 
@@ -67,7 +60,7 @@ export class DetailModalComponent implements OnInit {
     private _dynamicByAreaService: DynamicByAreaService
   ) {
     if (!this.centerPage) this.centerPage = false;
-    if (!this.size) this.size = 'lg'; //size: sm, md, lg
+    if (!this.size) this.size = ModalSize.LG;
   }
 
   //#endregion
@@ -88,23 +81,19 @@ export class DetailModalComponent implements OnInit {
 
   //#region Data
 
-  private _loadData(childCode, chemicalEntCode, searchKey) {
-    const sortBy = 'seqNum';
-    const sortOrder = 'asc';
-    const objClassCode = childCode ?? '';
+  private _loadData(id) {
+    if (!id) return;
+
+    const objClassCode = this.childLayer.code ?? '';
     const objClassSubCode = '';
-    const parentObjClassCode = chemicalEntCode ?? '';
-    const modelType = ModelType.Static;
+    const modelType = this.childLayer.type;
 
     this._dynamicByAreaService
-      .getObjectGroupByParentObjectClassCode(
-        sortBy,
-        sortOrder,
+      .getObjectById(
+        id,
         objClassCode,
         objClassSubCode,
         this._FUNC_MODULE_CODE,
-        searchKey,
-        parentObjClassCode,
         modelType
       )
       .subscribe(
@@ -124,13 +113,12 @@ export class DetailModalComponent implements OnInit {
       );
   }
 
-  private _getLayerFields(layerCode, layerSubCode) {
+  private _getLayerFields(layerCode, layerSubCode, modelType) {
     const sortBy = 'seqNum';
     const sortOrder = 'asc';
     const objClassCode = layerCode ?? '';
     const objClassSubCode = layerSubCode ?? '';
     const enable = 'true';
-    const modelType = ModelType.Static;
 
     this._dynamicByAreaService
       .getListViewObjectField(
@@ -146,42 +134,6 @@ export class DetailModalComponent implements OnInit {
           let result = rs as ApiReturnModel;
           if (result.code == 0) {
             this.childFields = result.data as LayerFieldsModel[];
-            this._getChemicalDangerFields();
-          } else {
-            if (!this._authService.checkInvalidResponse(result))
-              this._toastrService.error(result.message);
-          }
-        },
-        (error) => {
-          this._toastrService.error(error.message);
-        }
-      );
-  }
-
-  private _getChemicalDangerFields() {
-    const sortBy = 'seqNum';
-    const sortOrder = 'asc';
-    const objClassCode = this.dangerChemicalCode ?? '';
-    const objClassSubCode = '';
-    const enable = 'true';
-    const modelType = ModelType.Static;
-
-    this._dynamicByAreaService
-      .getListViewObjectField(
-        sortBy,
-        sortOrder,
-        objClassCode,
-        objClassSubCode,
-        enable,
-        modelType
-      )
-      .subscribe(
-        (rs) => {
-          let result = rs as ApiReturnModel;
-          if (result.code == 0) {
-            for (let item of result.data) {
-              this.childFields.push(item);
-            }
           } else {
             if (!this._authService.checkInvalidResponse(result))
               this._toastrService.error(result.message);
@@ -197,11 +149,14 @@ export class DetailModalComponent implements OnInit {
 
   //#region Method
 
-  open(childData: ChildTableModel, data: any) {
-    this.childData = childData;
-    this.chemicalEntData = data;
-    this._getLayerFields(this.childData.code, this.childData.subCode);
-    this._loadData(this.childData.code, this.chemicalEntData.code, '');
+  open(childLayer: LayerListModel, data: any) {
+    this.childLayer = childLayer;
+    this._getLayerFields(
+      this.childLayer.code,
+      this.childLayer.subCode,
+      this.childLayer.type
+    );
+    this._loadData(data.Id);
   }
 
   renderTableNameByCode(code: string) {
