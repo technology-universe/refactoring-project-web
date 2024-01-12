@@ -172,10 +172,19 @@ export class DynamicService {
     return this.http.post(url, data, { responseType: 'blob' });
   }
 
-  exportExcelByObjClassCode(objClassCode) {
-    const url = this._DYNAMIC_API_URL
+  exportExcelByObjClassCode(objClassCode, queryParams?: any) {
+    let url = this._DYNAMIC_API_URL
       .concat(DynamicConstant.EXPORT_OBJECT)
       .replace('{objClassCode}', objClassCode);
+
+    if (queryParams && Object.keys(queryParams)?.length > 0) {
+      const urlTree = this._router.createUrlTree([''], {
+        queryParams,
+      });
+      const urlTreeSerialize = this._urlSerializer.serialize(urlTree);
+      url = url.concat(urlTreeSerialize.replace('/?', '&'));
+    }
+
     return this.http.get(url, { responseType: 'blob' });
   }
 

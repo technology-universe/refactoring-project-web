@@ -34,7 +34,8 @@ export class LayerListModel {
     tableStatus?: {
         code:string;
         name:string;
-    }       
+    };
+    parentObjClassCode?: string
 }
 
 export class DepartmentModel{
