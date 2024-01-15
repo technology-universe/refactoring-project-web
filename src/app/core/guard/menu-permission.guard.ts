@@ -72,7 +72,8 @@ export class MenuPermissionGuard
     const menuArray = urlWithoutParam[0]
       .split('/')
       .filter((element) => element);
-    const validUrl = menuArray.slice(0, 2).join('/');
+    const endRouteIndex = menuArray?.length > 2 ? 2 : 1;
+    const validUrl = menuArray.slice(0, endRouteIndex).join('/');
     return validUrl;
   }
 
