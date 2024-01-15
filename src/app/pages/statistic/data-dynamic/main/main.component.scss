@@ -1,0 +1,88 @@
+h6,h5,h4{
+    font-weight: bold;
+    margin-top: 2px;
+}
+.clearbox{
+    clear: right;
+}
+
+.iconcalendar{
+    font-size: 15px;
+    padding: 5.7px;
+    color: rgb(118, 155, 211);
+    border: solid 1px #ebedf2;
+    border-bottom-right-radius: 5px;
+    border-top-right-radius: 5px ;
+}
+.iconcalendar:hover {
+    cursor: pointer;
+}
+.line{
+    border: solid 1px rgb(133, 133, 133);
+    width: 100%;
+}
+
+.location{
+    position: absolute;
+    top: 10px;
+    right: 0px;
+}
+
+.custom-date-select {
+    border-radius: 5px;
+    padding: 0;
+}
+
+label {
+    font-size: .8rem;
+}
+
+.header-stats {
+    background-color: white; 
+    padding:0.8rem; 
+    width: 100%; 
+    margin-bottom: 0.7rem;
+    .header-btn {
+        height: 2rem;
+    }
+}
+
+.card.report-detail .card-body{
+    height: calc(100vh - 11rem);
+    overflow:auto;
+}
+
+.card .card-footer.btn-footer {
+    text-align: right!important;
+    height: 60px;
+}
+.valid{
+    color: red;
+    font-size: 0.8rem;
+}
+.validAll{
+    color: red;
+    font-size: 0.8rem;
+    margin-left: 80px;
+}
+.red{
+    border: 1px solid red;
+}
+.default{
+    border: 1px solid red;
+}
+.bodycard{
+    height: calc(100vh - 11rem);
+    padding: 1rem;
+}
+.labeld2d{
+    margin: 0;
+    margin-right: 10px;
+}
+
+:host .boxwidth span.text-overflow{
+    padding-left: 0 !important; 
+}
+.bodystatistic{
+    padding-top: 0 !important;
+}

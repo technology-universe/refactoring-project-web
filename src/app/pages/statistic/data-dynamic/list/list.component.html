@@ -1,0 +1,86 @@
+<div class="content-wrapper">
+    <div class="page-header">
+        <h3 class="page-title text-uppercase">
+            <button class="btn btn-exit" title="{{'global_back' | translate}}" (click)="back()"><em
+                    class="mdi mdi-keyboard-backspace"></em></button>
+        </h3>
+        <nav class="breadcrumb-nav" aria-label="breadcrumb">
+            <ol class="breadcrumb">
+                <li class="breadcrumb-item"><a href="javascript:;" class="cursor-disabled">{{"sidebar-menu-statistic" |
+                        translate}}</a></li>
+                <li class="breadcrumb-item"><a routerLink="/statistic/data">{{'sidebar-menu-statistic_data' |
+                        translate}}</a></li>
+                <li class="breadcrumb-item active">{{'statistic-list' | translate}}</li>
+            </ol>
+        </nav>
+    </div>
+
+    <div class="row bodystatistic">
+        <div class="col-xl-3 col-lg-3 col-md-4 col-xs-6 col-12 stretch-card pl-2">
+            <perfect-scrollbar style="max-height: calc(100vh - 6rem);" [config]="scrollbarConfig">
+                <div class="card full-height">
+                    <div class="card-body">
+                        <div class="detail-page">
+                            <div class="title">
+                                <span>{{'statistic-list' | translate}}</span>
+                            </div>
+                            <div class="mb-2">
+                                <div class="search">
+                                    <div class="">
+                                        <div class=""><em class="mdi mdi-magnify"></em></div>
+                                    </div>
+                                    <input class="searchInput" type="text" name="search" [(ngModel)]="searchKey" autocomplete="off"
+                                        placeholder="Tìm kiếm..." (ngModelChange)="onModelChangeForm($event)" >
+                                </div>
+                            </div>
+
+                            <div class="col-12 text-right">
+                                <span class="badge---badge-success"><strong class="font-8">{{'global_amount' | translate }} : {{collectionSize}}</strong></span>
+                            </div>
+                    
+                            <table class="table table-borderless table-hover">
+                                <tbody *ngIf="dataStatistic.length > 0">
+                                    <tr *ngFor="let stats of dataStatistic"
+                                        [ngClass]="{ 'active-row' : selectedStatsId === stats.id}"
+                                        style="cursor: pointer;" (click)="onSelect(stats)">
+
+                                        <td style="height: 45px;">{{stats.name}}</td>
+                                        <td class="middle-right" style="width: 55px;">
+                                            <button (click)="deleteStatistic(stats)" class="btn btn-action hover-show"
+                                                title="{{'global_delete' | translate}}"><span
+                                                    class="mdi mdi-delete text-danger"></span></button>
+                                        </td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                            <div class="mt-2" *ngIf="dataStatistic.length == 0">
+                                <em class="not-found-content">{{'global_not-found' | translate}}</em>
+                            </div>
+
+                        </div>
+                    </div>
+                    <div class="card-footer" *ngIf="dataStatistic.length">
+                        <ngb-pagination [(page)]="page" (pageChange)="changePage()" [pageSize]="pageSize"
+                            [collectionSize]="collectionSize" [boundaryLinks]="true" [maxSize]="5" [rotate]="true"
+                            [ellipses]="false" aria-label="Default pagination"
+                            class="pt-3 pagination-rounded d-flex justify-content-end">
+                        </ngb-pagination>
+                    </div>
+                </div>
+            </perfect-scrollbar>
+        </div>
+        <div class="col-xl-9 col-lg-9 col-md-8 col-xs-6 col-12 pl-2">
+            <div class="headerInfo">
+
+                <p class="center">Thông tin chi tiết thống kê theo thời gian/địa điểm</p>
+            </div>
+            <div class="card report-detail">
+                <div class="card-body">
+                    <report-detail [data]="dataStatisticIn" ></report-detail>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<confirm-modal (onClick)="submit($event)" [title]="title" [content]="subTitle" [type]="modalType"></confirm-modal>

@@ -1,5 +1,7 @@
 import { NationalityModel } from "@app/pages/category/shared/models/nationality.model";
 import { ShapeModel } from "./global.model";
+import { LogicType } from '../enums/logic-type.enum';
+import { ModelType } from '../enums/model-type.enum';
 
 export class ObjClassModel {
     code: string;
@@ -15,6 +17,7 @@ export class ObjClassModel {
     shapeType: string;
     subCode: string;
     extra: string;
+    type?: ModelType
 }
 
 export class ObjectFieldModel {
@@ -43,6 +46,9 @@ export class ObjectFieldModel {
     validateRegex?: string;
     extra: string;
     active?: boolean;
+    filterType?: string;
+    filterValues?: any;
+    logicType?: LogicType;
 }
 
 export class ObjTypeModel {
@@ -188,6 +194,8 @@ export class ObjClassV2Model {
     iconUrl?: string;
     shapeType?: string;
     icon?: string;
+    color?: string;
+    type?: ModelType;
 }
 
 export class ObjFieldV2Model {

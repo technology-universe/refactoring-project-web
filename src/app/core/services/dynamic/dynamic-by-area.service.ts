@@ -260,7 +260,8 @@ export class DynamicByAreaService {
     objClassCode,
     objClassSubCode,
     searchKey,
-    modelType: ModelType
+    modelType: ModelType,
+    queryParams?: any
   ) {
     const api =
       modelType === ModelType.Static
@@ -269,7 +270,10 @@ export class DynamicByAreaService {
             objClassSubCode,
             searchKey
           )
-        : this._dynamicService.exportExcelByObjClassCode(objClassCode);
+        : this._dynamicService.exportExcelByObjClassCode(
+            objClassCode,
+            queryParams
+          );
 
     return api;
   }
@@ -728,6 +732,15 @@ export class DynamicByAreaService {
       .concat(DynamicConstant.CRUD_VIEW_OBJECT_CLASS)
       .concat(`/${id}`);
     return this._httpClient.delete(url);
+  }
+
+  //#endregion
+
+  //#region Report
+
+  statistic(data) {
+    const api = this._dynamicService.statistic(data);
+    return api;
   }
 
   //#endregion

@@ -1,7 +1,9 @@
+import { StatisticTimeType } from '@app/shared/enums/statistic-time-type.enum';
+
 export interface dataCreateApi {
 	objClassCode: string,
 	objClassSubCode: string,
-	timeType: string,
+	timeType: string | StatisticTimeType,
 	year: number,
 	quarter: number,
 	month: number,

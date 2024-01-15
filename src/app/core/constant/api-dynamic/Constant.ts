@@ -52,4 +52,6 @@ export const DynamicConstant = {
 
   LIST_OPERATOR:
     'DynOperator?sortBy={sortBy}&sortOrder={sortOrder}&dataType={dataType}',
+
+  STATISTIC: 'DynamicReport/Statistic',
 };
