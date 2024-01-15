@@ -599,4 +599,13 @@ export class DynamicService {
   }
 
   //#endregion
+
+  //#region Report
+
+  statistic(data) {
+    const url = this._DYNAMIC_API_URL.concat(DynamicConstant.STATISTIC);
+    return this.http.post(url, data);
+  }
+
+  //#endregion
 }

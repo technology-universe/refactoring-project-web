@@ -32,18 +32,19 @@
                         <div class="group-right-items row">
                             <div class="row">
                                     <div class="group-right-items row">
-                                        <span *ngIf="isShowLoading" class="spinner-border spinner-border-sm text-primary float-right"></span>
                                         <form class="app-search">
                                             <div class="position-relative">
                                                 <searchbox [id]='"ObjFields_ConfigSearchId"' [value]="searchKey" (onSearch)="search($event)"></searchbox>
                                             </div>
                                         </form>
-                                        <button class="btn btn-primary btnHeader" (click)="createObjField()" ><em class="mdi mdi-plus"></em>
-                                            {{"global_create" | translate}}
-                                        </button>
-                                        <button *ngIf="selectedLayerStatusCode && selectedLayerStatusCode != '1'" (click)="handleModal(selectedLayer,'create')" class="btn btn-primary"> 
-                                            {{"obj-class-management_title_table-create" | translate}}
-                                        </button>
+                                        <ng-container *ngIf="selectedLayer.type === MODEL_TYPE.Dynamic">
+                                            <button class="btn btn-primary btnHeader" (click)="createObjField()" ><em class="mdi mdi-plus"></em>
+                                                {{"global_create" | translate}}
+                                            </button>
+                                            <button *ngIf="selectedLayerStatusCode && selectedLayerStatusCode != '1'" (click)="handleModal(selectedLayer,'create')" class="btn btn-primary"> 
+                                                {{"obj-class-management_title_table-create" | translate}}
+                                            </button>
+                                        </ng-container>
                                     </div>
                             </div>
                         </div>
@@ -57,16 +58,20 @@
                         <table class="table table-borderless table-hover">
                             <thead class="table-light header-table-fix">
                                 <tr class="my-auto text-center">
+                                    <th *ngIf="selectedLayer.type === MODEL_TYPE.Dynamic" class="action-col">{{'global_action' | translate}}</th>
                                     <th class="index-col">{{'field_config-field_order' | translate}}</th>                            
                                     <th class="row-w-30-perc">{{'field_config-field_name' | translate}}</th>
                                     <th>{{'field_config-field_code' | translate}}</th>
                                     <th class="row-w-100">{{'field_config-field_allow_statistic' | translate}}</th>
                                     <th class="row-w-170">{{'field_config-field_required' | translate}}</th>
-                                    <th class="action-col">{{'global_action' | translate}}</th>
                                 </tr>
                             </thead>
                             <tbody *ngIf="layerAttributes.length > 0">
                                 <tr *ngFor="let attr of layerAttributes | slice: (page-1) * pageSize : page * pageSize" class="text-center">
+                                    <td *ngIf="selectedLayer.type === MODEL_TYPE.Dynamic">
+                                        <button class="btn btn-action" title="{{'global_edit' | translate}}" (click)="openUpdateFieldName(attr)"><span class="mdi mdi-pencil text-primary"></span></button>
+                                        <button class="btn btn-action" title="{{'global_delete' | translate}}" (click)="handleModal(attr, 'delete')"><span class="mdi mdi-delete text-danger"></span> </button>
+                                    </td>  
                                     <td *ngIf="attr.seqNum"><p class="mb-1">{{attr.seqNum}}</p></td>
                                     <td *ngIf="!attr.seqNum" class="not-found-content"><em>{{'global_no-infor' | translate}}</em></td>
                                     <td>
@@ -80,11 +85,7 @@
                                     <td *ngIf="attr.allowStatistic !== 0 && attr.allowStatistic !== 1" class="not-found-content"><p class="mb-1">{{'global-not_allow' | translate}}</p></td>
                                     <td *ngIf="!attr.required && attr.required != 0" class="not-found-content"><em>{{'global_no-infor' | translate}}</em></td>
                                     <td *ngIf="attr.required === 1 || attr.required === 3"><label class="badge badge-pill badge-bg-danger">{{'global_required' | translate}}</label></td>
-                                    <td *ngIf="attr.required === 0 || attr.required === 2"><label class="badge badge-pill badge-bg-success">{{'global_optional' | translate}}</label></td>
-                                    <td>
-                                        <button class="btn btn-action" title="{{'global_edit' | translate}}" (click)="openUpdateFieldName(attr)"><span class="mdi mdi-pencil text-primary"></span></button>
-                                        <button class="btn btn-action" title="{{'global_delete' | translate}}" (click)="handleModal(attr, 'delete')"><span class="mdi mdi-delete text-danger"></span> </button>
-                                    </td>        
+                                    <td *ngIf="attr.required === 0 || attr.required === 2"><label class="badge badge-pill badge-bg-success">{{'global_optional' | translate}}</label></td>      
                                 </tr>
                             </tbody> 
                         </table>

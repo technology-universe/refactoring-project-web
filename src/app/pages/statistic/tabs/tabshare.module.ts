@@ -7,17 +7,15 @@ import { TranslateModule } from '@ngx-translate/core';
 import { ReusedModule } from '@app/reused/reused.module';
 import { SharedModule } from '@app/shared/shared.module';
 import { ChartsModule } from 'ng2-charts';
-
-
-
+import { TabsRecordDynamicComponent } from './tabs-record-dynamic/tabs-record-dynamic.component';
 
 @NgModule({
-  declarations: [  
-    TabsChartComponent, 
-    TabsRecordComponent, 
+  declarations: [
+    TabsChartComponent,
+    TabsRecordComponent,
     TabsCountComponent,
-    
-   ],
+    TabsRecordDynamicComponent,
+  ],
   imports: [
     CommonModule,
     SharedModule,
@@ -25,10 +23,11 @@ import { ChartsModule } from 'ng2-charts';
     ChartsModule,
     TranslateModule.forChild(),
   ],
-  exports:[
-    TabsChartComponent, 
-    TabsRecordComponent, 
+  exports: [
+    TabsChartComponent,
+    TabsRecordComponent,
     TabsCountComponent,
-  ]
+    TabsRecordDynamicComponent,
+  ],
 })
-export class TabshareModule { }
+export class TabshareModule {}

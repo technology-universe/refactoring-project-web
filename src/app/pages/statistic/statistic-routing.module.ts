@@ -13,6 +13,10 @@ const routes: Routes = [
     canLoad:[AuthGuard], loadChildren: () => import('./data/data.module').then(m => m.DataModule)
   },
   {
+    path: 'data-dynamic',
+    canLoad:[AuthGuard], loadChildren: () => import('./data-dynamic/data.module').then(m => m.DataDynamicModule)
+  },
+  {
     path: 'profile-license',
     canLoad:[AuthGuard], loadChildren: () => import('./profile-license/profile-license.module').then(m => m.ProfileLicenseModule)
   },

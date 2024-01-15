@@ -17,6 +17,8 @@ import { MainService } from '@app/core/services/main/main.service';
 import { BarVerticalStackedComponent } from '@swimlane/ngx-charts';
 import { deflate } from 'zlib';
 import { DynamicService } from '@app/core/services/dynamic/dynamic.service';
+import { ModelType } from '@app/shared/enums/model-type.enum';
+import { DynamicByAreaService } from '@app/core/services/dynamic/dynamic-by-area.service';
 
 
 @Component({
@@ -31,6 +33,7 @@ export class ObjFieldConfigComponent implements OnInit {
   @ViewChild(ConfirmModalComponent) confirmModal;
   @ViewChild('handleStatus3Modal') handleStatus3Modal:ConfirmModalComponent;
 
+  readonly MODEL_TYPE = ModelType;
   scrollbarConfig: PerfectScrollbarConfigInterface =  { suppressScrollX: false };
   //url
   sort: string = "desc";
@@ -59,6 +62,7 @@ export class ObjFieldConfigComponent implements OnInit {
     public translate: TranslateService, 
     public basicService: BasicService,
     private _dynamicService: DynamicService,
+    private _dynamicByAreaService: DynamicByAreaService
     ) { 
       this.activatedRoute.params.subscribe(params => {
         this.ObjclassId = params.id;
@@ -81,12 +85,12 @@ export class ObjFieldConfigComponent implements OnInit {
     this.page = 1;
     this.searchKey = "";
     this._searchbox.refresh();
-    this.getList(this.selectedLayer.code, this.selectedLayer.subCode, this.searchKey);
+    this.getList(this.selectedLayer.code, this.selectedLayer.subCode, this.searchKey, this.selectedLayer.type);
   }
 
-  getList(layerCode: string, layerSubCode: string, searchKey: string) {
+  getList(layerCode: string, layerSubCode: string, searchKey: string, modelType: ModelType) {
     this.isShowLoading = true;
-    this.layerListService.getLayerFieldsWithSearchV2(layerCode, layerSubCode, searchKey).subscribe(rs => {
+    this._dynamicByAreaService.getListObjectFieldByModelType('seqNum', 'asc', layerCode, layerSubCode, '', true, false, modelType).subscribe(rs => {
       this.isShowLoading = false;
       let result = rs as ApiReturnModel;
       if (result.code == 0) {
@@ -102,7 +106,7 @@ export class ObjFieldConfigComponent implements OnInit {
   search($event){
     this.searchKey = $event.search_string;
     this.page = 1;
-    this.getList(this.selectedLayer.code, this.selectedLayer.subCode, this.searchKey);
+    this.getList(this.selectedLayer.code, this.selectedLayer.subCode, this.searchKey, this.selectedLayer.type);
   }
 
   openUpdateFieldName(objField: LayerFieldsModel){
@@ -193,7 +197,7 @@ export class ObjFieldConfigComponent implements OnInit {
       if(result.code == 0){
         this.selectedLayer = result.data; // đã tạo bảng
         this.selectedLayerStatusCode = this.selectedLayer?.tableStatus?.code;
-        this.getList(this.selectedLayer.code, this.selectedLayer.subCode, this.searchKey);
+        this.getList(this.selectedLayer.code, this.selectedLayer.subCode, this.searchKey, this.selectedLayer.type);
       } else {
         if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
       }

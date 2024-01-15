@@ -1,0 +1,55 @@
+.btn-action{
+  padding-top: 0;
+  padding-bottom: 0;
+}
+  
+.middle-right{
+  justify-content: center; 
+  text-align: right;
+}  
+.bodycard{
+  height: calc(100vh - 11rem);
+  padding: 1rem;
+}
+.card.report-detail .card-body{
+  height: calc(100vh - 11rem);
+  overflow:auto;
+}
+.center{
+
+  display: table-cell; 
+  vertical-align: middle; 
+
+}
+.headerInfo{
+  background-color: white; 
+  padding:0.8rem; 
+  width: 100%; 
+  margin-bottom: 0.7rem; 
+  height: 51.83px;
+  display: table;
+}
+table{
+    table-layout:fixed;
+    width:100%;
+}
+.bodystatistic{
+  padding-top: 0 !important;
+}
+.search{
+  padding: 0;
+  padding-left: 5px;
+  background-color: #f3f3f9;
+  border-radius: 20px;
+  display: flex;
+  align-items: center;
+  height: 100%;
+}
+div.search input.searchInput{
+  width: 100%;
+  border: none;    
+  background-color: #f3f3f9;
+  border-bottom-right-radius: 20px;
+  border-top-right-radius: 20px;
+  font-size: 0.8rem;
+}

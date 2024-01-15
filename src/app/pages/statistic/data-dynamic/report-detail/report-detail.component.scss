@@ -1,0 +1,35 @@
+
+div.tab-content{
+    padding-top: 0px !important;
+    height: calc(100vh - 12rem);
+    overflow: auto ;
+}
+
+
+.colorrecord{
+    color: rgb(56, 137, 243) !important;
+}
+.colorCount{
+    color: rgb(238, 50, 75) !important;
+}
+.navTitle {
+    cursor: pointer;
+    padding-right: 0.5rem;
+    font-size: 0.8rem;
+}
+.border {
+    border-radius: 20px !important;
+    margin-bottom: .5rem;
+}
+.itemClicked{
+    color: white !important;
+    background-color: #0086fa !important;
+    opacity: 1 !important;
+    box-shadow: none;
+}
+#backColor0 {
+    font-family: "ubuntu-medium", sans-serif;
+    color: gray;
+    background-color: hsla(182, 100%, 73%, 0.3);
+
+}

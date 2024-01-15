@@ -1,14 +1,20 @@
-import { Component, OnInit, Input, Output, EventEmitter, ViewChild } from '@angular/core';
+import {
+  Component,
+  OnInit,
+  Input,
+  Output,
+  EventEmitter,
+  ViewChild,
+} from '@angular/core';
 import { PerfectScrollbarConfigInterface } from 'ngx-perfect-scrollbar';
 import { Basic } from '@core/lib/basic';
 
 @Component({
   selector: 'selectbox-w-search',
   templateUrl: './selectbox-w-search.component.html',
-  styleUrls: ['./selectbox-w-search.component.scss']
+  styleUrls: ['./selectbox-w-search.component.scss'],
 })
 export class SelectboxWSearchComponent implements OnInit {
-
   @Input() data: any;
   @Input() searchId: any;
   @Input() title: string;
@@ -21,32 +27,33 @@ export class SelectboxWSearchComponent implements OnInit {
   }
   @Output() onSelect = new EventEmitter<any>();
 
-  searchKey: string = "";
+  searchKey: string = '';
   scrollbarConfig: PerfectScrollbarConfigInterface = { suppressScrollX: false };
   showingData: any = [];
-  firstTitle: string = "";
+  firstTitle: string = '';
 
   itemAllValue = {
-    code: "",
-    value: "",
-    name: "Tất cả"
+    code: null,
+    value: null,
+    name: 'Tất cả',
   };
 
-  constructor() {
-  }
+  constructor() {}
 
   ngOnInit(): void {
-    if (typeof this.disabled != "boolean") this.disabled = false;
+    if (typeof this.disabled != 'boolean') this.disabled = false;
     this.firstTitle = this.title;
     if (!this.searchId) this.searchId = Basic.uuidGenerator();
     else this.searchId = this.searchId + Basic.uuidGenerator();
   }
 
   onClickDropdown() {
-    this.searchKey = "";
+    this.searchKey = '';
     let inputElm = document.getElementById(this.searchId) as HTMLInputElement;
     inputElm.value = this.searchKey;
-    this.showingData = (this.valueAll) ? [this.itemAllValue, ...this.data] : this.data;
+    this.showingData = this.valueAll
+      ? [this.itemAllValue, ...this.data]
+      : this.data;
   }
 
   onChange($event) {
@@ -57,21 +64,21 @@ export class SelectboxWSearchComponent implements OnInit {
     }
     this.onSelect.emit({
       id: id,
-      data: data
-    })
+      data: data,
+    });
   }
 
   selectedRow(data) {
     this.title = data.name;
     this.onSelect.emit({
       id: data.id,
-      data: data
-    })
+      data: data,
+    });
   }
 
   onKeyUpSearch($event) {
     this.searchKey = decodeURIComponent($event.search_string);
-    if (this.searchKey !== "") this.searchData(this.searchKey);
+    if (this.searchKey !== '') this.searchData(this.searchKey);
     else this.showingData = this.data;
   }
 
@@ -79,7 +86,8 @@ export class SelectboxWSearchComponent implements OnInit {
     this.showingData = [];
     for (let item of this.data) {
       let name = item.name as string;
-      if (name.toLowerCase().includes(key.toLowerCase())) this.showingData.push(item);
+      if (name.toLowerCase().includes(key.toLowerCase()))
+        this.showingData.push(item);
     }
   }
 
