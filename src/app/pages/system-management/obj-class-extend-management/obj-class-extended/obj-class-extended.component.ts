@@ -14,6 +14,7 @@ import { FuncModuleModel } from '../../shared/models/permission.model';
 import { Router } from '@angular/router';
 import { LayerListModel } from '@shared/models/layerlist.model';
 import { TABLE_STATUS } from '@app/shared/enums/table-status.enum';
+import { ModelType } from '@app/shared/enums/model-type.enum';
 
 @Component({
   selector: 'obj-class-extended',
@@ -21,6 +22,8 @@ import { TABLE_STATUS } from '@app/shared/enums/table-status.enum';
   styleUrls: ['./obj-class-extended.component.scss']
 })
 export class ObjClassExtendedComponent implements OnInit {
+  //#region Input, Output
+
   showStatusData:any[] = TABLE_STATUS;
   @Input()
   set listObjClassPaging(value: ListPagingModel) {
@@ -30,6 +33,7 @@ export class ObjClassExtendedComponent implements OnInit {
     this.totalElements = value?.totalElements ?? 0;
   }
   @Input() listFuncModule: FuncModuleModel[];
+  @Input() parentObjClass: ObjClassV2Model;
 
   @Output() onCreate = new EventEmitter();
   @Output() onUpdate = new EventEmitter<ObjClassV2Model>();
@@ -39,6 +43,12 @@ export class ObjClassExtendedComponent implements OnInit {
   @Output() onSearch = new EventEmitter<string>();
 
   @ViewChild(CreateObjClassComponent) createModal: CreateObjClassComponent;
+
+  //#endregion
+
+  //#region Constant
+
+  readonly MODEL_TYPE = ModelType;
 
   //#endregion
 

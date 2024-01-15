@@ -7,6 +7,7 @@ import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
 })
 export class IconPickerComponent implements OnInit {
   @Input() value: string;
+  @Input() disabled: boolean;
   @Output() onIconPickerSelect = new EventEmitter<any>();
 
   fallbackIcon = 'fa fa-user';

@@ -19,6 +19,7 @@ import {
   ObjClassV2Model,
 } from '@app/shared/models/main.model';
 import { DrawType } from '@app/core/map-ol/enums/drawType';
+import { ModelType } from '@app/shared/enums/model-type.enum';
 
 @Component({
   selector: 'create-obj-class',
@@ -60,6 +61,7 @@ export class CreateObjClassComponent implements OnInit {
   //#region Constant
 
   readonly DRAW_TYPE = DrawType;
+  readonly MODEL_TYPE = ModelType;
 
   //#endregion
 
@@ -200,6 +202,10 @@ export class CreateObjClassComponent implements OnInit {
       this.actionType === 'create'
         ? 'obj-field-extended-management_title-create'
         : 'obj-field-extended-management_title-update';
+
+    this.objClass = data;
+    if (data.type === ModelType.Static) this.actionFormGroup.disable();
+    else this.actionFormGroup.enable();
   }
 
   close() {

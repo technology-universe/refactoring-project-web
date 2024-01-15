@@ -177,12 +177,14 @@
         <app-icon-picker
           [value]="icon"
           (onIconPickerSelect)="handleIconPickerSelect($event)"
+          [disabled]="objClass.type === MODEL_TYPE.Static"
         ></app-icon-picker>
       </div>
     </div>
   </div>
   <div class="modal-footer bg-white">
     <button
+      *ngIf="objClass.type === MODEL_TYPE.Dynamic"
       type="button"
       class="btn btn-success mr-2 p-2"
       [disabled]="actionFormGroup.invalid"
