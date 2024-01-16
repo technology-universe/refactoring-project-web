@@ -10,8 +10,6 @@ import { TreeNode } from 'primeng/api';
 import { TreeService } from '@app/core/services/tree/tree.service';
 import { TreeNodeItem } from '@app/core/services/tree/tree-node-item';
 import { AuthService } from '@app/core/services/auth/auth.service';
-import * as events from 'events';
-import { event } from 'jquery';
 
 @Component({
     selector: 'app-create',

@@ -27,7 +27,6 @@ import {
   ObjClassModel,
   ObjectFieldModel,
 } from '@app/shared/models/main.model';
-import { param } from 'jquery';
 
 @Component({
   selector: 'app-digitized-records',
