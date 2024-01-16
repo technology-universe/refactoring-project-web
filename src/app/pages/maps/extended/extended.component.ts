@@ -105,11 +105,11 @@ export class ExtendedComponent implements OnInit {
       //     this._FUNC_MODULE_CODES
       //   )
       .subscribe(
-        (rs) => {
+        async (rs) => {
           let result = rs as ApiReturnModel;
           if (result.code == 0) {
             this.listLayers = result.data as LayerListModel[];
-            this.generateListByType();
+            await this.generateListByType();
           } else {
             if (!this._authService.checkInvalidResponse(result))
               this._toastrService.error(result.message);
@@ -125,16 +125,16 @@ export class ExtendedComponent implements OnInit {
 
   //#region Method
 
-  checkPermission(objClass: LayerListModel, type: PermissionType) {
-    return this._userPermService.checkPermission(objClass, type);
+  async checkPermission(objClass: LayerListModel, type: PermissionType) {
+    return await this._userPermService.checkPermissionForMap(objClass, type);
   }
 
-  generateListByType() {
+  async generateListByType() {
     this.listStaticLayers = this.listLayers.filter(
       (layer) => layer.type === ModelType.Static
     );
     for (let layer of this.listStaticLayers) {
-      if (!this.checkPermission(layer, this._permissionViewType))
+      if (!(await this.checkPermission(layer, this._permissionViewType)))
         this.listStaticLayers = Basic.removeData(this.listStaticLayers, layer);
     }
 
@@ -142,7 +142,7 @@ export class ExtendedComponent implements OnInit {
       (layer) => layer.type === ModelType.Dynamic
     );
     for (let layer of this.listDynamicLayers) {
-      if (!this.checkPermission(layer, this._permissionViewType))
+      if (!(await this.checkPermission(layer, this._permissionViewType)))
         this.listDynamicLayers = Basic.removeData(
           this.listDynamicLayers,
           layer
