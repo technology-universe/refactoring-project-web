@@ -43,7 +43,7 @@
         <thead class="table-light header-table-fix">
           <tr *ngIf="objFields?.length > 0">
             <th
-              *ngFor="let objField of objFields"
+              *ngFor="let objField of objFields | removeGuidField"
               class="text-center"
               style="min-width: 150px"
               scope="col"
@@ -55,7 +55,7 @@
         <tbody>
           <tr *ngFor="let row of dataTable">
             <td
-              *ngFor="let col of objFields"
+              *ngFor="let col of objFields | removeGuidField"
               class="text-center"
               style="min-width: 150px; min-height: 30px"
             >

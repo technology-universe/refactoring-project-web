@@ -46,8 +46,10 @@ export class ViewDetailComponent implements OnInit {
   }
 
   checkNotShowFields(item: ObjectFieldModel) {
-    return this.notShowFields?.some(
-      (n) => n.toLowerCase() === item?.code?.toLowerCase()
+    return (
+      this.notShowFields?.some(
+        (n) => n.toLowerCase() === item?.code?.toLowerCase()
+      ) || item?.dataType?.toLowerCase() === 'guid'
     );
   }
 

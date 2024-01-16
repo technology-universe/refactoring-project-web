@@ -104,7 +104,7 @@
                                             </div>
                                         </ng-container>
                                         <ng-container *ngIf="objClassModelType === MODEL_TYPE.Dynamic">
-                                            <div class="row" *ngFor="let objField of listObjFields">
+                                            <div class="row" *ngFor="let objField of listObjFields | removeGuidField">
                                                 <div class="col-3 p-0">
                                                     <label class="title">{{objField.name}}:</label>
                                                 </div>
