@@ -181,7 +181,7 @@ export class CreateObjClassComponent implements OnInit {
 
   //#region Method
 
-  open(type: string, data?: ObjClassV2Model) {
+  open(type: string, objClass: ObjClassV2Model, data?: ObjClassV2Model) {
     this.actionType = type;
     this.modalReference = this.modalService.open(this.modal, {
       ariaLabelledBy: 'modal-basic-title',
@@ -203,9 +203,11 @@ export class CreateObjClassComponent implements OnInit {
         ? 'obj-field-extended-management_title-create'
         : 'obj-field-extended-management_title-update';
 
-    this.objClass = data;
-    if (data.type === ModelType.Static) this.actionFormGroup.disable();
-    else this.actionFormGroup.enable();
+    this.objClass = objClass;
+    if (objClass?.type === ModelType.Static) {
+      this.actionFormGroup.disable();
+      this.title = 'obj-field-extended-management_title-detail';
+    } else this.actionFormGroup.enable();
   }
 
   close() {

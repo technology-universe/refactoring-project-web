@@ -94,7 +94,10 @@
                       {{ 'global_action' | translate }}
                     </th>
                     <th
-                      *ngFor="let dynamicObjField of dynamicObjFields"
+                      *ngFor="
+                        let dynamicObjField of dynamicObjFields
+                          | removeGuidField
+                      "
                       class="middle-vertical"
                     >
                       {{ dynamicObjField.name }}
@@ -150,7 +153,12 @@
                         </button>
                       </ng-container>
                     </td>
-                    <td *ngFor="let dynamicObjField of dynamicObjFields">
+                    <td
+                      *ngFor="
+                        let dynamicObjField of dynamicObjFields
+                          | removeGuidField
+                      "
+                    >
                       <app-content-view
                         [objField]="dynamicObjField"
                         [data]="data"

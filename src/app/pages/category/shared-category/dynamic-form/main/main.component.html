@@ -11,29 +11,26 @@
             ></searchbox>
           </div>
         </form>
-        <button
-          class="btn btn-primary"
-          (click)="handleGoToCreatePage($event)"
-        >
+        <button class="btn btn-primary" (click)="handleGoToCreatePage($event)">
           <em class="mdi mdi-plus"></em> {{ 'global_create' | translate }}
         </button>
-        <button
-          class="btn btn-success"
-          (click)="handleExportExcel($event)"
-        >
-          <em class="mdi mdi-file-excel"></em> {{ 'global_export_excel' | translate }}
+        <button class="btn btn-success" (click)="handleExportExcel($event)">
+          <em class="mdi mdi-file-excel"></em>
+          {{ 'global_export_excel' | translate }}
         </button>
         <button
           class="btn btn-info"
           (click)="handleExportExcelTemplate($event)"
         >
-          <em class="mdi mdi-file-download"></em> {{ 'global_export_excel_template' | translate }}
+          <em class="mdi mdi-file-download"></em>
+          {{ 'global_export_excel_template' | translate }}
         </button>
         <button
           class="btn btn-success"
           (click)="handleOpenImportExcelModal($event)"
         >
-          <em class="mdi mdi-file-upload"></em> {{ 'global_import_excel' | translate }}
+          <em class="mdi mdi-file-upload"></em>
+          {{ 'global_import_excel' | translate }}
         </button>
       </div>
     </div>
@@ -63,7 +60,10 @@
                 <th class="action-col">
                   {{ 'global_action' | translate }}
                 </th>
-                <th scope="col" *ngFor="let objField of listObjField">
+                <th
+                  scope="col"
+                  *ngFor="let objField of listObjField | removeGuidField"
+                >
                   {{ objField.name }}
                 </th>
               </tr>
@@ -97,7 +97,7 @@
                 <td
                   class="text-break"
                   scope="col"
-                  *ngFor="let objField of listObjField"
+                  *ngFor="let objField of listObjField | removeGuidField"
                 >
                   <app-content-view
                     [objField]="objField"

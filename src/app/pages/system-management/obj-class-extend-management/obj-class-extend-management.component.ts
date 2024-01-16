@@ -94,7 +94,7 @@ export class ObjClassExtendManagementComponent implements OnInit {
   }
 
   handleCreateObjClass() {
-    this.createObjClassModal.open('create');
+    this.createObjClassModal.open('create', this.selectedObjClass);
   }
 
   // handleDObjClass($event) {
@@ -110,7 +110,7 @@ export class ObjClassExtendManagementComponent implements OnInit {
 
     if (!data.id) return;
 
-    this.createObjClassModal.open('update', data);
+    this.createObjClassModal.open('update', this.selectedObjClass, data);
   }
 
   handleDeleteObjClass($event) {

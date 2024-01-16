@@ -55,7 +55,9 @@
               <th class="action-col" style="width: 100px !important">
                 {{ 'global_action' | translate }}
               </th>
-              <th *ngFor="let field of childFields">{{ field.name }}</th>
+              <th *ngFor="let field of childFields | removeGuidField">
+                {{ field.name }}
+              </th>
             </tr>
           </thead>
           <tbody *ngIf="showingData.length > 0">
@@ -94,7 +96,7 @@
               </td>
               <td
                 style="height: 40px; font-size: 0.8rem"
-                *ngFor="let field of childFields"
+                *ngFor="let field of childFields | removeGuidField"
                 class="pl-3"
               >
                 <app-content-view

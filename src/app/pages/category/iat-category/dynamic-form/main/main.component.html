@@ -31,7 +31,10 @@
           <em class="mdi mdi-file-download"></em>
           {{ 'global_export_excel_template' | translate }}
         </button>
-        <button class="btn btn-success" (click)="handleOpenImportExcelModal($event)">
+        <button
+          class="btn btn-success"
+          (click)="handleOpenImportExcelModal($event)"
+        >
           <em class="mdi mdi-file-upload"></em>
           {{ 'global_import_excel' | translate }}
         </button>
@@ -65,7 +68,7 @@
               <col [style]="'width: 40px'" />
               <col [style]="'width: 100px'" />
               <!-- <col [style]="'width: 80px'" /> -->
-              <ng-container *ngFor="let column of columns">
+              <ng-container *ngFor="let column of columns | removeGuidField">
                 <col [style]="'width: 200px'" />
               </ng-container>
             </colgroup>
@@ -133,7 +136,7 @@
               <td
                 class="text-center"
                 scope="col"
-                *ngFor="let column of columns"
+                *ngFor="let column of columns | removeGuidField"
               >
                 <app-content-view
                   [objField]="column"

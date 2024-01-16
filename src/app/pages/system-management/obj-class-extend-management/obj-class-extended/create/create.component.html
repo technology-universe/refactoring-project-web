@@ -116,9 +116,9 @@
             <option [value]="DRAW_TYPE.Point">
               {{ 'obj-class-management-field_shape_type-point' | translate }}
             </option>
-            <option [value]="DRAW_TYPE.LineString">
+            <!-- <option [value]="DRAW_TYPE.LineString">
               {{ 'obj-class-management-field_shape_type-polyline' | translate }}
-            </option>
+            </option> -->
             <option [value]="DRAW_TYPE.Polygon">
               {{ 'obj-class-management-field_shape_type-polygon' | translate }}
             </option>
@@ -177,14 +177,14 @@
         <app-icon-picker
           [value]="icon"
           (onIconPickerSelect)="handleIconPickerSelect($event)"
-          [disabled]="objClass.type === MODEL_TYPE.Static"
+          [disabled]="objClass?.type === MODEL_TYPE.Static"
         ></app-icon-picker>
       </div>
     </div>
   </div>
   <div class="modal-footer bg-white">
     <button
-      *ngIf="objClass.type === MODEL_TYPE.Dynamic"
+      *ngIf="objClass?.type === MODEL_TYPE.Dynamic"
       type="button"
       class="btn btn-success mr-2 p-2"
       [disabled]="actionFormGroup.invalid"

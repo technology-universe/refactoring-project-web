@@ -21,6 +21,7 @@
     </ng-template>
     <ng-template ngbTabContent>
       <stats-tabs-count
+        [objClass]="objClass"
         [data]="outData"
         (onViewDetailStatistic)="handleViewDetailStatistic($event)"
       ></stats-tabs-count>

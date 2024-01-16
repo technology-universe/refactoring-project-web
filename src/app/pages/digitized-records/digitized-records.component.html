@@ -110,7 +110,12 @@
                           <th class="action-col">
                             {{ 'global_action' | translate }}
                           </th>
-                          <th scope="col" *ngFor="let objField of listObjField">
+                          <th
+                            scope="col"
+                            *ngFor="
+                              let objField of listObjField | removeGuidField
+                            "
+                          >
                             {{ objField.name }}
                           </th>
                         </tr>
@@ -147,7 +152,9 @@
                           <td
                             class="text-break"
                             scope="col"
-                            *ngFor="let objField of listObjField"
+                            *ngFor="
+                              let objField of listObjField | removeGuidField
+                            "
                           >
                             <app-content-view
                               [objField]="objField"
@@ -215,7 +222,12 @@
                           <th class="action-col">
                             {{ 'global_action' | translate }}
                           </th>
-                          <th scope="col" *ngFor="let objField of listObjField">
+                          <th
+                            scope="col"
+                            *ngFor="
+                              let objField of listObjField | removeGuidField
+                            "
+                          >
                             {{ objField.name }}
                           </th>
                         </tr>
@@ -252,7 +264,9 @@
                           <td
                             class="text-break"
                             scope="col"
-                            *ngFor="let objField of listObjField"
+                            *ngFor="
+                              let objField of listObjField | removeGuidField
+                            "
                           >
                             <app-content-view
                               [objField]="objField"

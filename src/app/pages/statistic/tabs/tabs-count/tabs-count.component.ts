@@ -9,6 +9,7 @@ import { ToastrService } from 'ngx-toastr';
 import { ReportService } from '../../shared/services/report.service';
 import { criteria } from '../../shared/sharemodles/models';
 import { GlobalVariables } from '@app/core/constant/global-variables';
+import { ObjClassModel } from '@app/shared/models/main.model';
 
 @Component({
   selector: 'stats-tabs-count',
@@ -19,6 +20,7 @@ export class TabsCountComponent implements OnInit {
 
   //#region Input, Output
 
+  @Input() objClass: ObjClassModel;
   @Input()
   get data(): any { return this._data; }
   set data(data: any) {
@@ -32,7 +34,7 @@ export class TabsCountComponent implements OnInit {
       this.location = data.dataStatistic.structure.districts;
       this.cri = data.dataStatistic.structure.criteria;
       this.times = data.dataStatistic.structure.times;
-      this.objectClass = data.dataStatistic.structure.objClass.name;
+      this.objectClass = data.dataStatistic.structure.objClass?.name;
       this.show = true;
 
       if (this.cri != null && this.location != null && this.times != null) {
@@ -437,7 +439,7 @@ export class TabsCountComponent implements OnInit {
   }
 
   checkTitleClass() {
-    this.title = this.title + ' của ' + this.objectClass;
+    this.title = this.title + ' của ' + (this.objClass?.name ?? this.objectClass);
     this.checkTitleArea();
   }
 

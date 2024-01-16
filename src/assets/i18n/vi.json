@@ -1437,6 +1437,7 @@
 
     "obj-field-management_title-create": "Tạo mới Thuộc tính",
     "obj-field-extended-management_title-create": "Tạo mới Thuộc tính mở rộng",
+    "obj-field-extended-management_title-detail": "Chi tiết Thuộc tính mở rộng",
     "obj-field-management_title-create_null": "Vui lòng chọn Thuộc tính",
     "obj-field-management_title-create_invalid_data_type": "Không thể thêm mới tiêu chí đối với Danh sách tiêu chí của hệ thống",
     "obj-field-management_title-update_invalid_data_type": "Không thể chỉnh sửa tiêu chí đối với Danh sách tiêu chí của hệ thống",

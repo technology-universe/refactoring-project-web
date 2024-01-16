@@ -35,7 +35,7 @@
             <div class="group-content">
               <div
                 class="row align-items-center"
-                *ngFor="let objField of listObjField"
+                *ngFor="let objField of listObjField | removeGuidField"
               >
                 <div class="col-lg-2 col-md-3 col-4">
                   <label class="title">{{ objField.name }}:</label>
