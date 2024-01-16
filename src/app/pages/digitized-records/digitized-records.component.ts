@@ -243,12 +243,12 @@ export class DigitizedRecordsComponent implements OnInit {
     this._layerListService
       .getListByFuncCode('FMITDA,FMITDAE', 'asc', 'name', '')
       .subscribe(
-        (rs) => {
+        async (rs) => {
           let result = rs as ApiReturnModel;
           if (result.code == 0) {
             this.listLayers = result.data as LayerListModel[];
             for (let layer of this.listLayers) {
-              if (!this.checkPermission(layer, this._permissionViewType))
+              if (!await this.checkPermission(layer, this._permissionViewType))
                 this.listLayers = Basic.removeData(this.listLayers, layer);
             }
 
@@ -425,8 +425,8 @@ export class DigitizedRecordsComponent implements OnInit {
     }
   }
 
-  checkPermission(objClass: ObjClassModel, type: PermissionType) {
-    return this._userPermService.checkPermission(objClass, type);
+  async checkPermission(objClass: ObjClassModel, type: PermissionType) {
+    return await this._userPermService.checkPermissionForMap(objClass, type);
   }
 
   changeUrl() {
