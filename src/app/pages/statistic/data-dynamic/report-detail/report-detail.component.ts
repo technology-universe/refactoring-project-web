@@ -19,6 +19,7 @@ export class ReportDetailComponent implements OnInit {
   @ViewChild('tabset')
   private ngbNav: NgbNav;
 
+  @Input() objClass: ObjClassModel;
   @Input()
   get data(): any {
     return this._data;
@@ -35,7 +36,6 @@ export class ReportDetailComponent implements OnInit {
       this.location = this._statisticData?.structure?.districts;
       this.cri = this._statisticData?.structure?.criteria;
       this.times = this._statisticData?.structure?.times;
-      this.objectClass = this._statisticData?.structure?.objClass?.name;
 
       this.checkDisOrWard(this.location);
       this.generateTitle();
@@ -87,7 +87,6 @@ export class ReportDetailComponent implements OnInit {
 
   private _data: any = null;
 
-  objClass: ObjClassModel;
   activeTab: string;
   itemClicked: any;
   titleStatictis = [];
@@ -96,7 +95,6 @@ export class ReportDetailComponent implements OnInit {
   location: any;
   cri: any;
   times: any;
-  objectClass: string;
   title: string = '';
   outData: any = null;
   currentSelect: number = 0;
@@ -190,6 +188,7 @@ export class ReportDetailComponent implements OnInit {
           districtCode: this._statisticAPI.districtCode,
           wardCode: this._statisticAPI.wardCode,
           criteriaCode: this._statisticAPI.criteriaCode,
+          ColumnDate: this._statisticAPI.ColumnDate,
         };
         this.statisticAPI = data;
       }
@@ -226,7 +225,7 @@ export class ReportDetailComponent implements OnInit {
   }
 
   checkTitleClass() {
-    this.title = this.title + ' của ' + this.objectClass;
+    this.title = this.title + ' của ' + this.objClass?.name;
     this.checkTitleArea();
   }
 

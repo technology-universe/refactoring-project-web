@@ -37,7 +37,9 @@
                 [searchId]="'searchWidgetAttributesIdReport'"
                 [data]="listLayer"
                 [title]="SELECTBOX_TITLE"
-                (onSelect)="handleSelectLayer($event); criterionSelectBox.refresh()"
+                (onSelect)="
+                  handleSelectLayer($event); criterionSelectBox.refresh()
+                "
                 class="boxwidth"
               >
               </selectbox-w-search>
@@ -327,7 +329,10 @@
       <div class="card report-detail">
         <perfect-scrollbar [config]="scrollbarConfig">
           <!-- <div class="card-body"> -->
-          <report-detail [data]="dataStatistic"></report-detail>
+          <report-detail
+            [objClass]="selectionLayer"
+            [data]="dataStatistic"
+          ></report-detail>
           <!-- </div> -->
         </perfect-scrollbar>
       </div>

@@ -11,7 +11,8 @@ export interface dataCreateApi {
 	toDate: string,
 	districtCode: string,
 	wardCode: string,
-	criteriaCode: string
+	criteriaCode: string,
+	ColumnDate?: string,
 }
 export interface criteria {
 	code: string,

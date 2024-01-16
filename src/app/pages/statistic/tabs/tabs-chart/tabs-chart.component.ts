@@ -96,7 +96,7 @@ export class TabsChartComponent implements OnInit {
 
 
       this.time = data.dataStatistic.structure.times;
-      this.objectClass = data.dataStatistic.structure.objClass.name
+      this.objectClass = data.dataStatistic.structure.objClass?.name
       this.typeLocation = '';
       this.title = data.title;
       this.titleStatictis = [];

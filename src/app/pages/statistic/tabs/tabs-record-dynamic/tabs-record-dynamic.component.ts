@@ -70,6 +70,8 @@ export class TabsRecordDynamicComponent implements OnInit {
     if (!extra) return;
 
     this._extraItemSelected = extra;
+    this.generateAdvancedFilter(this.statistic);
+    this._getDataRecord();
   }
 
   @Input()
@@ -361,13 +363,19 @@ export class TabsRecordDynamicComponent implements OnInit {
         data.timeType,
         data
       );
-      advancedFilters.push(columnDate + '__b__' + dateTimeRange);
+      if (dateTimeRange)
+        advancedFilters.push(columnDate + '__b__' + dateTimeRange);
     }
     if (districtCode) {
       advancedFilters.push('DistrictCode' + '__e__' + districtCode);
     }
     if (wardCode) {
       advancedFilters.push('WardCode' + '__e__' + wardCode);
+    }
+    if (this._extraItemSelected) {
+      const key = this._extraItemSelected.criteriaCode;
+      const value = this._extraItemSelected.criteriaExtraCode;
+      advancedFilters.push(key + 'Code' + '__e__' + value);
     }
     this._advancedFilter = {
       advancedFilter: advancedFilters.join('__AND__'),
