@@ -56,6 +56,7 @@ export class CreateObjClassComponent implements OnInit {
     this._listGroupObjClass = value;
   }
   get listGroupObjClass() {
+    if (!this._listGroupObjClass?.length) return [this._otherGroupObjClass];
     return [this._otherGroupObjClass, ...this._listGroupObjClass];
   }
   @Input()
