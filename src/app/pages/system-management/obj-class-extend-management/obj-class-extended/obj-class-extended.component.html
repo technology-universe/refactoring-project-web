@@ -5,7 +5,7 @@
         <span>{{ 'criteria-object-field-extended_title' | translate }}</span>
         <div class="group-right-items">
           <button
-            *ngIf="parentObjClass.type === MODEL_TYPE.Dynamic"
+            *ngIf="parentObjClass?.type === MODEL_TYPE.Dynamic"
             class="btn btn-primary"
             (click)="handleCreate()"
             title="{{ 'global_create' | translate }}"
@@ -85,6 +85,7 @@
                     <span class="mdi mdi-form-textbox text-success"></span>
                   </button>
                   <button
+                    *ngIf="objClass?.type === MODEL_TYPE.Dynamic"
                     class="btn btn-action"
                     title="{{ 'global_edit' | translate }}"
                     (click)="handleUpdate(objClass)"
@@ -92,7 +93,15 @@
                     <span class="mdi mdi-pencil text-primary"></span>
                   </button>
                   <button
-                    *ngIf="objClass.type === MODEL_TYPE.Dynamic"
+                    *ngIf="objClass?.type !== MODEL_TYPE.Dynamic"
+                    class="btn btn-action"
+                    title="{{ 'global_detail' | translate }}"
+                    (click)="handleUpdate(objClass)"
+                  >
+                    <span class="mdi mdi-eye text-success"></span>
+                  </button>
+                  <button
+                    *ngIf="objClass?.type === MODEL_TYPE.Dynamic"
                     class="btn btn-action"
                     title="{{ 'global_delete' | translate }}"
                     (click)="handleDelete(objClass)"
