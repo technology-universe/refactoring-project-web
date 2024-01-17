@@ -355,31 +355,35 @@ export class LayerConfigComponent implements OnInit {
   }
 
   async getShowLayerChild() {
-    return this.selectedGroup.childrend
-      .filter((item) => {
-        return (
-          (item.status ? item.status.code == '1' : '') &&
-          (item.name.toLowerCase().includes(this.searchKey) ||
-            item.code.toLowerCase().includes(this.searchKey))
-        );
-      })
-      .sort((a, b) =>
-        a.seqNumInGroup < b.seqNumInGroup || !b.seqNumInGroup ? -1 : 1
-      );
+    return (
+      this.selectedGroup?.childrend
+        ?.filter((item) => {
+          return (
+            item?.status?.code == '1' &&
+            (item?.name?.toLowerCase()?.includes(this.searchKey) ||
+              item?.code?.toLowerCase()?.includes(this.searchKey))
+          );
+        })
+        ?.sort((a, b) =>
+          a.seqNumInGroup < b.seqNumInGroup || !b.seqNumInGroup ? -1 : 1
+        ) ?? []
+    );
   }
 
   async getHideLayerChild() {
-    return this.selectedGroup.childrend
-      .filter((item) => {
-        return (
-          (item.status ? item.status.code == '0' : '') &&
-          (item.name.toLowerCase().includes(this.searchKey) ||
-            item.code.toLowerCase().includes(this.searchKey))
-        );
-      })
-      .sort((a, b) =>
-        a.seqNumInGroup < b.seqNumInGroup || !b.seqNumInGroup ? -1 : 1
-      );
+    return (
+      this.selectedGroup?.childrend
+        ?.filter((item) => {
+          return (
+            item?.status?.code != '1' &&
+            (item?.name?.toLowerCase()?.includes(this.searchKey) ||
+              item?.code?.toLowerCase()?.includes(this.searchKey))
+          );
+        })
+        ?.sort((a, b) =>
+          a.seqNumInGroup < b.seqNumInGroup || !b.seqNumInGroup ? -1 : 1
+        ) ?? []
+    );
   }
 
   showLayer(layer: any) {
