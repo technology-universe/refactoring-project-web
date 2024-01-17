@@ -100,6 +100,11 @@ export class MainComponent implements OnInit {
   readonly QUARTERS_OF_YEAR = Array(4)
     .fill(null)
     .map((_, i) => ({ code: (i + 1).toString(), name: (i + 1).toString() }));
+  readonly ALL_ITEM = {
+    code: 'all',
+    value: 'all',
+    name: 'Tất cả',
+  };
 
   //#endregion
 
