@@ -109,7 +109,7 @@ export class MenuPermissionGuard implements CanActivate, CanActivateChild {
           : [parentUrl, currentUrl]?.filter(Boolean)?.join('/');
       return url;
     }
-    if (!route?.parent) return route?.url;
+    if (!route?.parent) return;
     return this.getRootRoute(route?.parent, route?.firstChild);
   }
 }
