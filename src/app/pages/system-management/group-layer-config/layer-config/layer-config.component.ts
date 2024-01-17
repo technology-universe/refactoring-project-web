@@ -78,7 +78,7 @@ export class LayerConfigComponent implements OnInit {
     private _toastrService: ToastrService,
     private _translateService: TranslateService,
     private _location: Location,
-    private _mainService: MainService
+    private _layerListService: LayerListService
   ) {}
 
   //#endregion
@@ -174,7 +174,7 @@ export class LayerConfigComponent implements OnInit {
   //#region Data
 
   private _createObjClassV2(data: ObjClassV2Model) {
-    this._mainService.createObjClassV2(data).subscribe(
+    this._layerListService.createStatusLayer(data).subscribe(
       (rs) => {
         const result = rs as ApiReturnModel;
         if (result.code == 0) {
@@ -195,7 +195,7 @@ export class LayerConfigComponent implements OnInit {
   }
 
   private _updateObjClassV2(data: ObjClassV2Model, action: string) {
-    this._mainService.updateObjClassV2(data).subscribe(
+    this._layerListService.updateStatusLayer(data).subscribe(
       (rs) => {
         const result = rs as ApiReturnModel;
         if (result.code == 0) {
@@ -234,7 +234,7 @@ export class LayerConfigComponent implements OnInit {
   }
 
   private _deleteObjClassV2(layer: any) {
-    this._mainService.updateObjClassV2(layer).subscribe(
+    this._layerListService.updateStatusLayer(layer).subscribe(
       (rs) => {
         let result = rs as ApiReturnModel;
         if (result.code == 0) {
