@@ -6,30 +6,24 @@ import { FieldSurveyRoutingEnum } from './shared/enums/routing.enum';
 const routes: Routes = [
   {
     path: '',
-    canActivateChild: [AuthGuard],
-    children: [
-      {
-        path: '',
-        redirectTo: FieldSurveyRoutingEnum.SURVEY_HISTORY,
-        pathMatch: 'full',
-      },
-      {
-        path: FieldSurveyRoutingEnum.SURVEY_HISTORY,
-        canLoad: [AuthGuard],
-        loadChildren: () =>
-          import('./survey-history/survey-history.module').then(
-            (m) => m.SurveyHistoryModule
-          ),
-      },
-      {
-        path: FieldSurveyRoutingEnum.SURVEY_PLAN,
-        canLoad: [AuthGuard],
-        loadChildren: () =>
-          import('./survey-plan/survey-plan.module').then(
-            (m) => m.SurveyPlanModule
-          ),
-      },
-    ],
+    redirectTo: FieldSurveyRoutingEnum.SURVEY_HISTORY,
+    pathMatch: 'full',
+  },
+  {
+    path: FieldSurveyRoutingEnum.SURVEY_HISTORY,
+    canLoad: [AuthGuard],
+    loadChildren: () =>
+      import('./survey-history/survey-history.module').then(
+        (m) => m.SurveyHistoryModule
+      ),
+  },
+  {
+    path: FieldSurveyRoutingEnum.SURVEY_PLAN,
+    canLoad: [AuthGuard],
+    loadChildren: () =>
+      import('./survey-plan/survey-plan.module').then(
+        (m) => m.SurveyPlanModule
+      ),
   },
 ];
 

@@ -40,16 +40,18 @@ export class AuthGuard
     return await super.canActivate(route, state);
   }
 
-  async canLoad(): Promise<boolean> {
+  canLoad(): boolean {
     const isLogin = this.authService.isLoginUser();
-    if (!isLogin) return this.isAuth();
-    return await super.canLoad();
+    return isLogin;
   }
 
-  async canActivateChild(): Promise<boolean> {
+  async canActivateChild(
+    childRoute: ActivatedRouteSnapshot,
+    state: RouterStateSnapshot
+  ): Promise<boolean> {
     const isLogin = this.authService.isLoginUser();
     if (!isLogin) return this.isAuth();
-    return await super.canActivateChild();
+    return await super.canActivateChild(childRoute, state);
   }
 
   isAuth() {
