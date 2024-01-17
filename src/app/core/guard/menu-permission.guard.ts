@@ -72,16 +72,15 @@ export class MenuPermissionGuard implements CanActivate, CanActivateChild {
     route?: ActivatedRouteSnapshot,
     state?: RouterStateSnapshot
   ): string {
-    // const extractedUrl = this.routerService.getCurrentNavigation().extractedUrl;
-    // const navigateUrl = this.routerService.serializeUrl(extractedUrl);
-    // const urlWithoutParam = navigateUrl.split('?');
-    // const menuArray = urlWithoutParam[0]
-    //   .split('/')
-    //   .filter((element) => element);
-    // const endRouteIndex = menuArray?.length > 2 ? 2 : 1;
-    // const validUrl = menuArray.slice(0, endRouteIndex).join('/');
-    // return validUrl;
-    const url = this.getRootRoute(route);
+    const total = [];
+    this.getFullPath(route, total);
+    const startIndex = 2;
+    const endIndex = 4;
+    const listUrl = total.slice(startIndex, endIndex);
+    const url =
+      listUrl?.[0].indexOf('/') > -1
+        ? listUrl[0]
+        : listUrl?.filter(Boolean)?.join('/');
     return url;
   }
 
@@ -94,22 +93,10 @@ export class MenuPermissionGuard implements CanActivate, CanActivateChild {
     return isOtherRole && isMapPage;
   }
 
-  getRootRoute(
-    route?: ActivatedRouteSnapshot,
-    currentRoute?: ActivatedRouteSnapshot
-  ) {
-    const component = route?.component as Type<PagesComponent>;
-    const componentName = component?.name;
-    if (componentName === 'PagesComponent') {
-      const parentUrl = currentRoute?.parent?.routeConfig?.path;
-      const currentUrl = currentRoute?.routeConfig?.path;
-      const url =
-        parentUrl.indexOf('/') > -1
-          ? parentUrl
-          : [parentUrl, currentUrl]?.filter(Boolean)?.join('/');
-      return url;
-    }
-    if (!route?.parent) return;
-    return this.getRootRoute(route?.parent, route?.firstChild);
+  getFullPath(route?: ActivatedRouteSnapshot, total = []) {
+    const path = route.routeConfig?.path;
+    if (!route?.parent) return path;
+    total.unshift(path);
+    return this.getFullPath(route.parent, total);
   }
 }
