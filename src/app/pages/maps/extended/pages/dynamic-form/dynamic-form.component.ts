@@ -20,12 +20,13 @@ import { ObjectFieldShowType } from '@app/shared/enums/object-field-show-type.en
 import { ObjClassModel, ObjFieldDynModel } from '@app/shared/models/main.model';
 import { tap } from 'rxjs/operators';
 import { combineLatest } from 'rxjs';
-import { FuncModuleCode } from '@app/shared/enums/func-module-code.enum';
 import { FileUploadModalComponent } from '@app/reused/file-upload-modal/file-upload-modal.component';
 import { ImportResultModalComponent } from '@app/reused/import-result-modal/import-result-modal.component';
 import { FilesUploadModelV2 } from '@app/reused/shared/models/reused.model';
 import * as XLSX from 'xlsx';
 import { TableStatus } from '@app/shared/enums/table-status.enum';
+import { DynamicByAreaService } from '@app/core/services/dynamic/dynamic-by-area.service';
+import { ModelType } from '@app/shared/enums/model-type.enum';
 
 @Component({
   selector: 'app-dynamic-form',
@@ -44,8 +45,6 @@ export class DynamicFormComponent implements OnInit {
   //#endregion
 
   //#region Constant
-
-  private readonly _DYN_FUNC_MODULE_CODES = FuncModuleCode.FMITDE;
 
   readonly ROUTE_EXTEND_ROOT = 'data-management/extended';
   readonly ROUTE_DYNAMIC_FORM = this.ROUTE_EXTEND_ROOT + '/dynamic-form';
@@ -96,7 +95,8 @@ export class DynamicFormComponent implements OnInit {
     private _basicService: BasicService,
     private _translateService: TranslateService,
     private _userPermService: UserPermissionService,
-    private _dynamicService: DynamicService
+    private _dynamicService: DynamicService,
+    private _dynamicByAreaService: DynamicByAreaService
   ) {
     this._activatedRoute.queryParams.subscribe((data) => {
       this.page = data.page ? parseInt(data.page) : 1;
@@ -251,14 +251,14 @@ export class DynamicFormComponent implements OnInit {
   //#region Data
 
   private _loadObjClass() {
-    return this._dynamicService
+    return this._dynamicByAreaService
       .getListObjectClass(
         'code',
         'asc',
-        this.dynamicObjClassCode,
+        this.dynamicParentObjClassCode ?? this.dynamicObjClassCode,
         '',
         '',
-        this._DYN_FUNC_MODULE_CODES
+        ModelType.Static
       )
       .pipe(
         tap((rs) => {
@@ -300,9 +300,9 @@ export class DynamicFormComponent implements OnInit {
         this.pageSize,
         this.sortBy,
         this.sort,
-        this.dynamicObjClassCode,
+        this.dynamicObjClassCode ?? this.dynamicParentObjClassCode,
         '',
-        this._DYN_FUNC_MODULE_CODES,
+        '',
         this.searchKey
       )
       .pipe(
@@ -326,7 +326,7 @@ export class DynamicFormComponent implements OnInit {
         'name',
         'asc',
         TableStatus.CreatedAndUpdated,
-        this.dynamicObjClassCode
+        this.dynamicObjClassCode ?? this.dynamicParentObjClassCode
       )
       .pipe(
         tap((rs) => {
@@ -343,12 +343,7 @@ export class DynamicFormComponent implements OnInit {
 
   private _submitDelete(id: string) {
     this._dynamicService
-      .deleteObject(
-        id,
-        this.dynamicObjClassCode,
-        '',
-        this._DYN_FUNC_MODULE_CODES
-      )
+      .deleteObject(id, this.dynamicObjClassCode, '', '')
       .subscribe(
         (rs) => {
           const result = rs as ApiReturnModel;

@@ -10,7 +10,8 @@ import { ObjFieldDynModel } from '@app/shared/models/main.model';
 import { DynamicService } from '@app/core/services/dynamic/dynamic.service';
 import { combineLatest } from 'rxjs';
 import { tap } from 'rxjs/operators';
-import { FuncModuleCode } from '@app/shared/enums/func-module-code.enum';
+import { ModelType } from '@app/shared/enums/model-type.enum';
+import { DynamicByAreaService } from '@app/core/services/dynamic/dynamic-by-area.service';
 
 @Component({
   selector: 'app-detail',
@@ -23,8 +24,6 @@ export class DetailComponent implements OnInit {
   //#endregion
 
   //#region Constant
-
-  private readonly _DYN_FUNC_MODULE_CODES = FuncModuleCode.FMITDE;
 
   readonly ROUTE_EXTEND_ROOT = 'data-management/extended';
   readonly ROUTE_DYNAMIC_FORM = this.ROUTE_EXTEND_ROOT + '/dynamic-form';
@@ -52,7 +51,8 @@ export class DetailComponent implements OnInit {
     private _authService: AuthService,
     private _activatedRoute: ActivatedRoute,
     private _toastrService: ToastrService,
-    private _basicService: BasicService
+    private _basicService: BasicService,
+    private _dynamicByAreaService: DynamicByAreaService
   ) {
     this._activatedRoute.params.subscribe((params) => {
       this.dynamicParentObjClassCode = params.parentCode;
@@ -96,13 +96,14 @@ export class DetailComponent implements OnInit {
   //#region Data
 
   private _loadObjClass() {
-    return this._dynamicService
+    return this._dynamicByAreaService
       .getListObjectClass(
         'code',
         'asc',
-        this.dynamicObjClassCode,
+        this.dynamicParentObjClassCode ?? this.dynamicObjClassCode,
         '',
-        this._DYN_FUNC_MODULE_CODES
+        '',
+        ModelType.Static
       )
       .pipe(
         tap((rs) => {
@@ -119,13 +120,7 @@ export class DetailComponent implements OnInit {
 
   private _loadObjFields() {
     return this._dynamicService
-      .getListObjectField(
-        'seqNum',
-        'asc',
-        this.dynamicObjClassCode,
-        '',
-        this._DYN_FUNC_MODULE_CODES
-      )
+      .getListObjectField('seqNum', 'asc', this.dynamicObjClassCode, '', '')
       .pipe(
         tap((rs) => {
           const result = rs as ApiReturnModel;
@@ -152,12 +147,7 @@ export class DetailComponent implements OnInit {
 
   private _loadData() {
     return this._dynamicService
-      .getObjectById(
-        this.dataId,
-        this.dynamicObjClassCode,
-        '',
-        this._DYN_FUNC_MODULE_CODES
-      )
+      .getObjectById(this.dataId, this.dynamicObjClassCode, '', '')
       .pipe(
         tap((rs) => {
           const result = rs as ApiReturnModel;
