@@ -1,9 +1,6 @@
 import { Component, OnInit, ViewChild } from '@angular/core';
 import { PerfectScrollbarConfigInterface } from 'ngx-perfect-scrollbar';
-import {
-  LayerFieldsModel,
-  LayerListModel,
-} from '@shared/models/layerlist.model';
+import { LayerListModel } from '@shared/models/layerlist.model';
 import { ActivatedRoute, Router } from '@angular/router';
 import { ApiReturnModel, ListPagingModel } from '@shared/models/global.model';
 import { AuthService } from '@app/core/services/auth/auth.service';
@@ -16,7 +13,6 @@ import { Basic } from '@app/core/lib/basic';
 import { UserPermissionService } from '@core/services/permission/services/user-permission.service';
 import { PermissionType } from '@core/services/permission/enums/permission.enum';
 import { DynamicService } from '@app/core/services/dynamic/dynamic.service';
-import { ObjectFieldShowType } from '@app/shared/enums/object-field-show-type.enum';
 import { ObjClassModel, ObjFieldDynModel } from '@app/shared/models/main.model';
 import { tap } from 'rxjs/operators';
 import { combineLatest } from 'rxjs';
@@ -26,7 +22,6 @@ import { FilesUploadModelV2 } from '@app/reused/shared/models/reused.model';
 import * as XLSX from 'xlsx';
 import { TableStatus } from '@app/shared/enums/table-status.enum';
 import { DynamicByAreaService } from '@app/core/services/dynamic/dynamic-by-area.service';
-import { ModelType } from '@app/shared/enums/model-type.enum';
 
 @Component({
   selector: 'app-dynamic-form',
@@ -54,6 +49,7 @@ export class DynamicFormComponent implements OnInit {
   //#region Variable
 
   dynamicParentObjClassCode: string;
+  dynamicParentObjCode: string;
   dynamicObjClassCode: string;
   dynamicObjClass: LayerListModel = new LayerListModel();
   dynamicObjFields: ObjFieldDynModel[] = [];
@@ -106,6 +102,7 @@ export class DynamicFormComponent implements OnInit {
     });
     this._activatedRoute.params.subscribe((params) => {
       this.dynamicParentObjClassCode = params.parentCode;
+      this.dynamicParentObjCode = params.parentObjCode;
       this.dynamicObjClassCode = params.code;
     });
   }
@@ -116,7 +113,7 @@ export class DynamicFormComponent implements OnInit {
 
   ngOnInit(): void {
     const apis = [
-      this._loadObjClass(),
+      // this._loadObjClass(),
       this._loadObjFields(),
       this._loadData(),
       this._loadLinkData(),
@@ -157,6 +154,7 @@ export class DynamicFormComponent implements OnInit {
       [
         this.ROUTE_DYNAMIC_FORM,
         this.dynamicParentObjClassCode,
+        this.dynamicParentObjCode,
         this.dynamicObjClassCode,
         'create',
       ].filter((item) => item !== undefined && item !== null),
@@ -169,6 +167,7 @@ export class DynamicFormComponent implements OnInit {
       [
         this.ROUTE_DYNAMIC_FORM,
         this.dynamicParentObjClassCode,
+        this.dynamicParentObjCode,
         this.dynamicObjClassCode,
         'detail',
         id,
@@ -182,6 +181,7 @@ export class DynamicFormComponent implements OnInit {
       [
         this.ROUTE_DYNAMIC_FORM,
         this.dynamicParentObjClassCode,
+        this.dynamicParentObjCode,
         this.dynamicObjClassCode,
         'update',
         id,
@@ -190,12 +190,16 @@ export class DynamicFormComponent implements OnInit {
     );
   }
 
-  handleGoToLinkPage($event) {
-    const objClassCode = $event.code;
+  handleGoToLinkPage(objClass, object) {
+    const objClassCode = objClass.code;
+    const objCode = object.Code;
     this._routerService.navigate(
-      [this.ROUTE_DYNAMIC_FORM, this.dynamicObjClassCode, objClassCode].filter(
-        (item) => item !== undefined && item !== null
-      ),
+      [
+        this.ROUTE_DYNAMIC_FORM,
+        this.dynamicObjClassCode,
+        objCode,
+        objClassCode,
+      ].filter((item) => item !== undefined && item !== null),
       { queryParams: {} }
     );
   }
@@ -250,29 +254,6 @@ export class DynamicFormComponent implements OnInit {
 
   //#region Data
 
-  private _loadObjClass() {
-    return this._dynamicByAreaService
-      .getListObjectClass(
-        'code',
-        'asc',
-        this.dynamicParentObjClassCode ?? this.dynamicObjClassCode,
-        '',
-        '',
-        ModelType.Static
-      )
-      .pipe(
-        tap((rs) => {
-          let result = rs as ApiReturnModel;
-          if (result.code == 0) {
-            this.dynamicObjClass = result.data[0] as LayerListModel;
-          } else {
-            if (!this._authService.checkInvalidResponse(result))
-              this._toastrService.error(result.message);
-          }
-        })
-      );
-  }
-
   private _loadObjFields() {
     return this._dynamicService
       .getListViewObjectField('seqNum', 'asc', this.dynamicObjClassCode, 'true')
@@ -281,10 +262,6 @@ export class DynamicFormComponent implements OnInit {
           const result = rs as ApiReturnModel;
           if (result.code == 0) {
             this.dynamicObjFields = result.data;
-            // this.dynamicObjFields = this.dynamicObjFields.filter(
-            //   (objField) => objField?.componentUI
-            // );
-            // this.dynamicObjFields = this.dynamicObjFields.filter(objField => objField?.componentUI && objField?.[ObjectFieldShowType.List]);
           } else {
             if (!this._authService.checkInvalidResponse(result))
               this._toastrService.error(result.message);
@@ -294,6 +271,12 @@ export class DynamicFormComponent implements OnInit {
   }
 
   private _loadData() {
+    const queryParams = this.dynamicParentObjClassCode
+      ? {
+          [this.dynamicParentObjClassCode + 'Code']: this.dynamicParentObjCode,
+        }
+      : {};
+
     return this._dynamicService
       .getListPagingObject(
         this.page,
@@ -303,7 +286,8 @@ export class DynamicFormComponent implements OnInit {
         this.dynamicObjClassCode ?? this.dynamicParentObjClassCode,
         '',
         '',
-        this.searchKey
+        this.searchKey,
+        queryParams
       )
       .pipe(
         tap((rs) => {
@@ -365,14 +349,22 @@ export class DynamicFormComponent implements OnInit {
   }
 
   private _exportExcel(objClassCode: string) {
-    this._dynamicService.exportExcelByObjClassCode(objClassCode).subscribe(
-      (rs) => {
-        Basic.exportExcel(rs, objClassCode);
-      },
-      (error) => {
-        this._toastrService.error(error.message);
-      }
-    );
+    const queryParams = this.dynamicObjClassCode
+      ? {
+          [this.dynamicParentObjClassCode + 'Code']: this.dynamicParentObjCode,
+        }
+      : {};
+
+    this._dynamicService
+      .exportExcelByObjClassCode(objClassCode, queryParams)
+      .subscribe(
+        (rs) => {
+          Basic.exportExcel(rs, objClassCode);
+        },
+        (error) => {
+          this._toastrService.error(error.message);
+        }
+      );
   }
 
   private _exportExcelTemplate(objClassCode: string) {

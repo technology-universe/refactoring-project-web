@@ -116,6 +116,14 @@ const routes: Routes = [
         (m) => m.DynamicFormModule
       ),
   },
+  {
+    path: 'dynamic-form/:parentCode/:parentObjCode',
+    canLoad: [AuthGuard],
+    loadChildren: () =>
+      import('./pages/dynamic-form/dynamic-form.module').then(
+        (m) => m.DynamicFormModule
+      ),
+  },
 ];
 
 @NgModule({

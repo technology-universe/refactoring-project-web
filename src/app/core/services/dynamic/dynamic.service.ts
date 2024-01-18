@@ -41,7 +41,13 @@ export class DynamicService {
       .replace('{funcModuleCodes}', funcModuleCodes)
       .replace('{searchKey}', searchKey);
 
-    if (queryParams && Object.keys(queryParams)?.length > 0) {
+    if (
+      queryParams &&
+      Object.keys(queryParams)?.length > 0 &&
+      Object.values(queryParams)?.filter(
+        (value) => value !== undefined && value !== null
+      )?.length > 0
+    ) {
       const urlTree = this._router.createUrlTree([''], {
         queryParams,
       });
@@ -74,7 +80,13 @@ export class DynamicService {
       .replace('{funcModuleCodes}', funcModuleCodes)
       .replace('{searchKey}', searchKey);
 
-    if (queryParams && Object.keys(queryParams)?.length > 0) {
+    if (
+      queryParams &&
+      Object.keys(queryParams)?.length > 0 &&
+      Object.values(queryParams)?.filter(
+        (value) => value !== undefined && value !== null
+      )?.length > 0
+    ) {
       const urlTree = this._router.createUrlTree([''], {
         queryParams,
       });
@@ -177,7 +189,13 @@ export class DynamicService {
       .concat(DynamicConstant.EXPORT_OBJECT)
       .replace('{objClassCode}', objClassCode);
 
-    if (queryParams && Object.keys(queryParams)?.length > 0) {
+    if (
+      queryParams &&
+      Object.keys(queryParams)?.length > 0 &&
+      Object.values(queryParams)?.filter(
+        (value) => value !== undefined && value !== null
+      )?.length > 0
+    ) {
       const urlTree = this._router.createUrlTree([''], {
         queryParams,
       });
