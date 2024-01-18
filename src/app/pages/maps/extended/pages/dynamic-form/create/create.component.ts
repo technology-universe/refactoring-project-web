@@ -12,8 +12,6 @@ import { DynamicService } from '@app/core/services/dynamic/dynamic.service';
 import { AutoFormProcessDynamic } from '@app/core/lib/auto-form-process-dynamic';
 import { combineLatest } from 'rxjs';
 import { tap } from 'rxjs/operators';
-import { ModelType } from '@app/shared/enums/model-type.enum';
-import { DynamicByAreaService } from '@app/core/services/dynamic/dynamic-by-area.service';
 
 @Component({
   selector: 'app-create',
@@ -35,6 +33,7 @@ export class CreateComponent implements OnInit {
   //#region Variable
 
   dynamicParentObjClassCode: string;
+  dynamicParentObjCode: string;
   dynamicObjClassCode: string;
   dynamicObjClass: LayerListModel = new LayerListModel();
   dynamicObjFields: ObjFieldDynModel[] = [];
@@ -56,11 +55,11 @@ export class CreateComponent implements OnInit {
     private _activatedRoute: ActivatedRoute,
     private _toastrService: ToastrService,
     private _basicService: BasicService,
-    private _translateService: TranslateService,
-    private _dynamicByAreaService: DynamicByAreaService
+    private _translateService: TranslateService
   ) {
     this._activatedRoute.params.subscribe((params) => {
       this.dynamicParentObjClassCode = params.parentCode;
+      this.dynamicParentObjCode = params.parentObjCode;
       this.dynamicObjClassCode = params.code;
       this.dataId = params.id;
       this.isCreatePage = !this.dataId;
@@ -74,7 +73,7 @@ export class CreateComponent implements OnInit {
   ngOnInit(): void {
     combineLatest(
       [
-        this._loadObjClass(),
+        // this._loadObjClass(),
         this._loadObjFields(),
         !this.isCreatePage ? this._loadData() : null,
       ].filter(Boolean)
@@ -111,9 +110,9 @@ export class CreateComponent implements OnInit {
         this._returnData
       );
 
-      if (this.dynamicObjClass) {
-        data[this.dynamicObjClass.code + 'Id'] = this.dynamicObjClass.id;
-        data[this.dynamicObjClass.code + 'Code'] = this.dynamicObjClass.code;
+      if (this.dynamicParentObjClassCode) {
+        data[this.dynamicParentObjClassCode + 'Code'] =
+          this.dynamicParentObjCode;
       }
 
       if (this.isCreatePage) this._create(data);
@@ -136,29 +135,6 @@ export class CreateComponent implements OnInit {
 
   //#region Data
 
-  private _loadObjClass() {
-    return this._dynamicByAreaService
-      .getListObjectClass(
-        'code',
-        'asc',
-        this.dynamicParentObjClassCode ?? this.dynamicObjClassCode,
-        '',
-        '',
-        ModelType.Static
-      )
-      .pipe(
-        tap((rs) => {
-          let result = rs as ApiReturnModel;
-          if (result.code == 0) {
-            this.dynamicObjClass = result.data[0] as LayerListModel;
-          } else {
-            if (!this._authService.checkInvalidResponse(result))
-              this._toastrService.error(result.message);
-          }
-        })
-      );
-  }
-
   private _loadObjFields() {
     return this._dynamicService
       .getListObjectField('seqNum', 'asc', this.dynamicObjClassCode, '', '')
@@ -167,14 +143,6 @@ export class CreateComponent implements OnInit {
           const result = rs as ApiReturnModel;
           if (result.code == 0) {
             this.dynamicObjFields = result.data;
-            // this.dynamicObjFields = this.dynamicObjFields.filter(
-            //   (objField) =>
-            //     objField?.[
-            //       this.isCreatePage
-            //         ? ObjectFieldShowType.Create
-            //         : ObjectFieldShowType.Update
-            //     ]
-            // );
           } else {
             if (!this._authService.checkInvalidResponse(result))
               this._toastrService.error(result.message);
@@ -248,6 +216,7 @@ export class CreateComponent implements OnInit {
     const urls = [
       this.ROUTE_DYNAMIC_FORM,
       this.dynamicParentObjClassCode,
+      this.dynamicParentObjCode,
       this.dynamicObjClassCode,
     ];
     this._basicService.backToPreviousPage(

@@ -10,8 +10,6 @@ import { ObjFieldDynModel } from '@app/shared/models/main.model';
 import { DynamicService } from '@app/core/services/dynamic/dynamic.service';
 import { combineLatest } from 'rxjs';
 import { tap } from 'rxjs/operators';
-import { ModelType } from '@app/shared/enums/model-type.enum';
-import { DynamicByAreaService } from '@app/core/services/dynamic/dynamic-by-area.service';
 
 @Component({
   selector: 'app-detail',
@@ -33,6 +31,7 @@ export class DetailComponent implements OnInit {
   //#region Variable
 
   dynamicParentObjClassCode: string;
+  dynamicParentObjCode: string;
   dynamicObjClassCode: string;
   dynamicObjClass: LayerListModel = new LayerListModel();
   dynamicObjFields: ObjFieldDynModel[] = [];
@@ -51,11 +50,11 @@ export class DetailComponent implements OnInit {
     private _authService: AuthService,
     private _activatedRoute: ActivatedRoute,
     private _toastrService: ToastrService,
-    private _basicService: BasicService,
-    private _dynamicByAreaService: DynamicByAreaService
+    private _basicService: BasicService
   ) {
     this._activatedRoute.params.subscribe((params) => {
       this.dynamicParentObjClassCode = params.parentCode;
+      this.dynamicParentObjCode = params.parentObjCode;
       this.dynamicObjClassCode = params.code;
       this.dataId = params.id;
     });
@@ -67,7 +66,7 @@ export class DetailComponent implements OnInit {
 
   ngOnInit(): void {
     combineLatest([
-      this._loadObjClass(),
+      // this._loadObjClass(),
       this._loadObjFields(),
       this._loadData(),
     ]).subscribe(
@@ -95,29 +94,6 @@ export class DetailComponent implements OnInit {
 
   //#region Data
 
-  private _loadObjClass() {
-    return this._dynamicByAreaService
-      .getListObjectClass(
-        'code',
-        'asc',
-        this.dynamicParentObjClassCode ?? this.dynamicObjClassCode,
-        '',
-        '',
-        ModelType.Static
-      )
-      .pipe(
-        tap((rs) => {
-          let result = rs as ApiReturnModel;
-          if (result.code == 0) {
-            this.dynamicObjClass = result.data[0] as LayerListModel;
-          } else {
-            if (!this._authService.checkInvalidResponse(result))
-              this._toastrService.error(result.message);
-          }
-        })
-      );
-  }
-
   private _loadObjFields() {
     return this._dynamicService
       .getListObjectField('seqNum', 'asc', this.dynamicObjClassCode, '', '')
@@ -129,14 +105,6 @@ export class DetailComponent implements OnInit {
             this.dynamicObjFields = this.dynamicObjFields.filter(
               (objField) => objField?.componentUI
             );
-            // this.dynamicObjFields = this.dynamicObjFields.filter(
-            //   (objField) =>
-            //     objField?.[
-            //       this.isCreatePage
-            //         ? ObjectFieldShowType.Create
-            //         : ObjectFieldShowType.Update
-            //     ]
-            // );
           } else {
             if (!this._authService.checkInvalidResponse(result))
               this._toastrService.error(result.message);
@@ -166,6 +134,7 @@ export class DetailComponent implements OnInit {
     const urls = [
       this.ROUTE_DYNAMIC_FORM,
       this.dynamicParentObjClassCode,
+      this.dynamicParentObjCode,
       this.dynamicObjClassCode,
     ];
     this._basicService.backToPreviousPage(
