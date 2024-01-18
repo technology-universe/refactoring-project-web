@@ -571,7 +571,7 @@ export class DynamicByAreaService {
   ) {
     const api =
       modelType === ModelType.Static
-        ? this._layerListService.getListFMITDA('')
+        ? this._layerListService.getObjClassByCodeAndSubCode(code, subCode)
         : this._dynamicService.getListObjectClass(
             sortBy,
             sortOrder,

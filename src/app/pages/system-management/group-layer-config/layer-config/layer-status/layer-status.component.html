@@ -1,9 +1,9 @@
 
 <div class="col-12 text-right">
-    <span class="badge---badge-success"><strong class="font-8">{{'global_amount' | translate }} : {{totalLayerChild}}</strong></span>
+    <span class="badge---badge-success"><strong class="font-8">{{'global_amount' | translate }} : {{layerChild?.length}}</strong></span>
 </div>
 <div class="table-responsive">
-    <perfect-scrollbar [config]="scrollbarConfig" style="height: calc(90vh - 19em);"  *ngIf="totalLayerChild > 0">
+    <perfect-scrollbar [config]="scrollbarConfig" style="height: calc(90vh - 19em);"  *ngIf="layerChild?.length > 0">
         <table class="table table-hover">
             <thead class="table-light">
                 <tr class="header-table-fix text-center">
@@ -14,8 +14,8 @@
                     <th class="action-col">{{'global_action' | translate}}</th>
                 </tr>
             </thead>
-            <tbody *ngIf="totalLayerChild > 0">
-                <tr *ngFor="let layer of layerChild; let i = index " class="text-center" style="height: 50px;">
+            <tbody *ngIf="layerChild?.length > 0">
+                <tr *ngFor="let layer of layerChild | slice: (page-1) * pageSize : page * pageSize; let i = index " class="text-center" style="height: 50px;">
                     <td>
                         {{i + 1}}
                     </td>
@@ -51,13 +51,13 @@
             </tbody>
         </table>
     </perfect-scrollbar>
-    <div class="mt-2" *ngIf="totalLayerChild == 0">
+    <div class="mt-2" *ngIf="layerChild?.length == 0">
         <em class="not-found-content">{{'global_not-found' | translate}}</em>
     </div> 
 </div>
-<div *ngIf="totalLayerChild > 0">
+<div *ngIf="layerChild?.length > 0">
     <ngb-pagination 
-    [(page)]="page" (pageChange)="changePage($event)" [pageSize]="pageSize" [collectionSize]="totalLayerChild" 
+    [(page)]="page" [pageSize]="pageSize" [collectionSize]="layerChild?.length" 
     [boundaryLinks]="true" [maxSize]="3" [rotate]="true" [ellipses]="false"
     aria-label="Default pagination" class="pagination-rounded d-flex justify-content-end"></ngb-pagination>
 </div>

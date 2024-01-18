@@ -12,7 +12,8 @@ import { DynamicService } from '@app/core/services/dynamic/dynamic.service';
 import { AutoFormProcessDynamic } from '@app/core/lib/auto-form-process-dynamic';
 import { combineLatest } from 'rxjs';
 import { tap } from 'rxjs/operators';
-import { FuncModuleCode } from '@app/shared/enums/func-module-code.enum';
+import { ModelType } from '@app/shared/enums/model-type.enum';
+import { DynamicByAreaService } from '@app/core/services/dynamic/dynamic-by-area.service';
 
 @Component({
   selector: 'app-create',
@@ -25,8 +26,6 @@ export class CreateComponent implements OnInit {
   //#endregion
 
   //#region Constant
-
-  private readonly _DYN_FUNC_MODULE_CODES = FuncModuleCode.FMITDE;
 
   readonly ROUTE_EXTEND_ROOT = 'data-management/extended';
   readonly ROUTE_DYNAMIC_FORM = this.ROUTE_EXTEND_ROOT + '/dynamic-form';
@@ -57,7 +56,8 @@ export class CreateComponent implements OnInit {
     private _activatedRoute: ActivatedRoute,
     private _toastrService: ToastrService,
     private _basicService: BasicService,
-    private _translateService: TranslateService
+    private _translateService: TranslateService,
+    private _dynamicByAreaService: DynamicByAreaService
   ) {
     this._activatedRoute.params.subscribe((params) => {
       this.dynamicParentObjClassCode = params.parentCode;
@@ -111,6 +111,11 @@ export class CreateComponent implements OnInit {
         this._returnData
       );
 
+      if (this.dynamicObjClass) {
+        data[this.dynamicObjClass.code + 'Id'] = this.dynamicObjClass.id;
+        data[this.dynamicObjClass.code + 'Code'] = this.dynamicObjClass.code;
+      }
+
       if (this.isCreatePage) this._create(data);
       else this._update(this.dataId, data);
     } else {
@@ -132,13 +137,14 @@ export class CreateComponent implements OnInit {
   //#region Data
 
   private _loadObjClass() {
-    return this._dynamicService
+    return this._dynamicByAreaService
       .getListObjectClass(
         'code',
         'asc',
-        this.dynamicObjClassCode,
+        this.dynamicParentObjClassCode ?? this.dynamicObjClassCode,
         '',
-        this._DYN_FUNC_MODULE_CODES
+        '',
+        ModelType.Static
       )
       .pipe(
         tap((rs) => {
@@ -155,13 +161,7 @@ export class CreateComponent implements OnInit {
 
   private _loadObjFields() {
     return this._dynamicService
-      .getListObjectField(
-        'seqNum',
-        'asc',
-        this.dynamicObjClassCode,
-        '',
-        this._DYN_FUNC_MODULE_CODES
-      )
+      .getListObjectField('seqNum', 'asc', this.dynamicObjClassCode, '', '')
       .pipe(
         tap((rs) => {
           const result = rs as ApiReturnModel;
@@ -185,12 +185,7 @@ export class CreateComponent implements OnInit {
 
   private _loadData() {
     return this._dynamicService
-      .getObjectById(
-        this.dataId,
-        this.dynamicObjClassCode,
-        '',
-        this._DYN_FUNC_MODULE_CODES
-      )
+      .getObjectById(this.dataId, this.dynamicObjClassCode, '', '')
       .pipe(
         tap((rs) => {
           const result = rs as ApiReturnModel;
@@ -203,12 +198,7 @@ export class CreateComponent implements OnInit {
 
   private _create(data) {
     this._dynamicService
-      .createObject(
-        this.dynamicObjClassCode,
-        '',
-        this._DYN_FUNC_MODULE_CODES,
-        data
-      )
+      .createObject(this.dynamicObjClassCode, '', '', data)
       .subscribe(
         (rs) => {
           let result = rs as ApiReturnModel;
@@ -230,13 +220,7 @@ export class CreateComponent implements OnInit {
 
   private _update(id: string, data) {
     this._dynamicService
-      .updateObject(
-        id,
-        this.dynamicObjClassCode,
-        '',
-        this._DYN_FUNC_MODULE_CODES,
-        data
-      )
+      .updateObject(id, this.dynamicObjClassCode, '', '', data)
       .subscribe(
         (rs) => {
           let result = rs as ApiReturnModel;

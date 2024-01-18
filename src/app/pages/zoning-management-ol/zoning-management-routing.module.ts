@@ -7,8 +7,8 @@ import { AuthGuard } from '@app/core/guard/auth.guard';
 
 const routes: Routes = [
   { path: '', redirectTo: 'data', pathMatch: 'full' },
-  { path: 'data', component: MainComponent },
-  { path: 'select', component: SelectboxComponent },
+  { path: 'data', canActivate: [AuthGuard], component: MainComponent },
+  { path: 'select', canActivate: [AuthGuard], component: SelectboxComponent },
   {
     path: 'stage',
     canLoad: [AuthGuard],

@@ -9,36 +9,32 @@ import { AuthGuard } from '@app/core/guard/auth.guard';
 const routes: Routes = [
   {
     path: '',
+    redirectTo: 'detail',
+    pathMatch: 'full',
+  },
+  { path: 'detail', canActivate: [AuthGuard], component: MainComponent },
+  {
+    path: 'schedule',
     canActivate: [AuthGuard],
-    canActivateChild: [AuthGuard],
-    children: [
-      {
-        path: '',
-        redirectTo: 'detail',
-        pathMatch: 'full',
-      },
-      { path: 'detail', component: MainComponent },
-      {
-        path: 'schedule',
-        component: ScheduleComponent,
-      },
-      {
-        path: 'change-password',
-        component: UpdatePwdComponent,
-      },
-      {
-        path: 'update-information',
-        component: UpdateInforComponent,
-      },
-      {
-        path: 'user-agreement',
-        canLoad: [AuthGuard],
-        loadChildren: () =>
-          import(
-            './user-agreement-management/user-agreement-management.module'
-          ).then((m) => m.UserAgreementManagementModule),
-      },
-    ],
+    component: ScheduleComponent,
+  },
+  {
+    path: 'change-password',
+    canActivate: [AuthGuard],
+    component: UpdatePwdComponent,
+  },
+  {
+    path: 'update-information',
+    canActivate: [AuthGuard],
+    component: UpdateInforComponent,
+  },
+  {
+    path: 'user-agreement',
+    canLoad: [AuthGuard],
+    loadChildren: () =>
+      import(
+        './user-agreement-management/user-agreement-management.module'
+      ).then((m) => m.UserAgreementManagementModule),
   },
 ];
 

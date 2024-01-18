@@ -327,6 +327,9 @@ export class ObjClassManagementComponent implements OnInit {
     const pageIndex = this.objClassPagination.pageIndex.toString();
     const pageSize = this.objClassPagination.pageSize.toString();
     const searchKey = this.objClassPagination.searchKey;
+    const funcModuleCodes = this.listFuncModule
+      ?.map((funcModule) => funcModule.code)
+      ?.join(',');
     this._mainService
       .getListPagingObjClassV2(
         groupId,
@@ -334,7 +337,8 @@ export class ObjClassManagementComponent implements OnInit {
         sortOrder,
         pageIndex,
         pageSize,
-        searchKey
+        searchKey,
+        funcModuleCodes
       )
       // this._mainService
       //   .getListPagingObjClass(
@@ -368,13 +372,17 @@ export class ObjClassManagementComponent implements OnInit {
     const pageIndex = this.objClassPagination.pageIndex.toString();
     const pageSize = this.objClassPagination.pageSize.toString();
     const searchKey = this.objClassPagination.searchKey;
+    const funcModuleCodes = this.listFuncModule
+      ?.map((funcModule) => funcModule.code)
+      ?.join(',');
     this._mainService
       .getListPagingObjClassV2ByOtherGroup(
         sortBy,
         sortOrder,
         pageIndex,
         pageSize,
-        searchKey
+        searchKey,
+        funcModuleCodes
       )
       // this._mainService
       //   .getListPagingObjClass(

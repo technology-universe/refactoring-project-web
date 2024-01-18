@@ -1,4 +1,4 @@
-import { Injectable } from '@angular/core';
+import { Injectable, Type } from '@angular/core';
 import {
   ActivatedRouteSnapshot,
   CanActivate,
@@ -11,36 +11,39 @@ import { SystemRoutingEnum } from '@shared/enums/routing.enum';
 import { MainService } from '../services/main/main.service';
 import { ApiReturnModel } from '@app/shared/models/global.model';
 import { AuthService } from '../services/auth/auth.service';
+import { PagesComponent } from '@app/pages/pages.component';
 
 @Injectable({
   providedIn: 'root',
 })
-export class MenuPermissionGuard
-  implements CanActivate, CanLoad, CanActivateChild
-{
+export class MenuPermissionGuard implements CanActivate, CanActivateChild {
   constructor(
     public authService: AuthService,
     public mainService: MainService,
     public routerService: Router
   ) {}
 
-  async canLoad(): Promise<boolean> {
-    return await this.hasPermission();
-  }
-
   async canActivate(
     route: ActivatedRouteSnapshot,
     state: RouterStateSnapshot
   ): Promise<boolean> {
-    return await this.hasPermission();
+    return await this.hasPermission(route, state);
   }
 
-  async canActivateChild(): Promise<boolean> {
-    return await this.hasPermission();
+  async canActivateChild(
+    childRoute: ActivatedRouteSnapshot,
+    state: RouterStateSnapshot
+  ): Promise<boolean> {
+    return await this.hasPermission(childRoute, state);
   }
 
-  async hasPermission() {
-    const validUrl = this.getValidUrl();
+  async hasPermission(
+    route?: ActivatedRouteSnapshot,
+    state?: RouterStateSnapshot
+  ) {
+    const validUrl = this.getValidUrl(route, state);
+    if (!validUrl) return false;
+
     if (
       validUrl.includes(`${SystemRoutingEnum.AUTH}`) ||
       validUrl.includes(`${SystemRoutingEnum.ERROR}`)
@@ -65,16 +68,20 @@ export class MenuPermissionGuard
     return result;
   }
 
-  getValidUrl(): string {
-    const extractedUrl = this.routerService.getCurrentNavigation().extractedUrl;
-    const navigateUrl = this.routerService.serializeUrl(extractedUrl);
-    const urlWithoutParam = navigateUrl.split('?');
-    const menuArray = urlWithoutParam[0]
-      .split('/')
-      .filter((element) => element);
-    const endRouteIndex = menuArray?.length > 2 ? 2 : 1;
-    const validUrl = menuArray.slice(0, endRouteIndex).join('/');
-    return validUrl;
+  getValidUrl(
+    route?: ActivatedRouteSnapshot,
+    state?: RouterStateSnapshot
+  ): string {
+    const total = [];
+    this.getFullPath(route, total);
+    const startIndex = 2;
+    const endIndex = 4;
+    const listUrl = total.slice(startIndex, endIndex);
+    const url =
+      listUrl?.[0].indexOf('/') > -1
+        ? listUrl[0]
+        : listUrl?.filter(Boolean)?.join('/');
+    return url;
   }
 
   navigateDefaultPage(url: string) {
@@ -84,5 +91,12 @@ export class MenuPermissionGuard
       this.routerService.navigate([`${SystemRoutingEnum.USER_PROFILE}`]);
     this.routerService.navigate([`${SystemRoutingEnum.ERROR}/401`]);
     return isOtherRole && isMapPage;
+  }
+
+  getFullPath(route?: ActivatedRouteSnapshot, total = []) {
+    const path = route.routeConfig?.path;
+    if (!route?.parent) return path;
+    total.unshift(path);
+    return this.getFullPath(route.parent, total);
   }
 }

@@ -360,7 +360,7 @@ export class MainService {
     return this.http.delete(url);
   }
 
-  public getListPagingObjClassV2(objClassGroupId = '', sortBy = 'seq', sortOrder = 'asc', pageIndex = '1', pageSize = '10', searchKey = '') {
+  public getListPagingObjClassV2(objClassGroupId = '', sortBy = 'seq', sortOrder = 'asc', pageIndex = '1', pageSize = '10', searchKey = '', funcModuleCodes = '') {
     const url = this.dynamicApiUrl.concat(LayerConstant.OBJ_CLASS_V2_GET_LIST_PAGING)
     .replace('{sortBy}', sortBy)
     .replace('{sortOrder}', sortOrder)
@@ -368,6 +368,7 @@ export class MainService {
     .replace('{pageSize}', pageSize)
     .replace('{searchKey}', searchKey)
     .replace('{objClassGroupId}', objClassGroupId)
+    .replace('{funcModuleCodes}', funcModuleCodes)
     return this.http.get(url);
   }
 
@@ -382,13 +383,14 @@ export class MainService {
     return this.http.get(url);
   }
 
-  public getListPagingObjClassV2ByOtherGroup(sortBy = 'seq', sortOrder = 'asc', pageIndex = '1', pageSize = '10', searchKey = '') {
+  public getListPagingObjClassV2ByOtherGroup(sortBy = 'seq', sortOrder = 'asc', pageIndex = '1', pageSize = '10', searchKey = '', funcModuleCodes = '') {
     const url = this.dynamicApiUrl.concat(LayerConstant.OBJ_CLASS_V2_GET_LIST_OTHER_PAGING)
     .replace('{sortBy}', sortBy)
     .replace('{sortOrder}', sortOrder)
     .replace('{pageIndex}', pageIndex)
     .replace('{pageSize}', pageSize)
-    .replace('{searchKey}', searchKey);
+    .replace('{searchKey}', searchKey)
+    .replace('{funcModuleCodes}', funcModuleCodes);
     return this.http.get(url);
   }
 
