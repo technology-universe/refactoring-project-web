@@ -92,7 +92,10 @@ export class MainComponent implements OnInit {
   readonly LIST_DATE_TYPE: any[];
   readonly YEARS = Array.from(
     { length: new Date().getFullYear() - 1979 },
-    (_, i) => ({ code: (i + 1980).toString(), name: (i + 1980).toString() })
+    (_, i) => ({
+      code: (new Date().getFullYear() - i).toString(),
+      name: (new Date().getFullYear() - i).toString(),
+    })
   );
   readonly MONTHS_OF_YEAR = Array(12)
     .fill(null)
