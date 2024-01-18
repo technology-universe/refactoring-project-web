@@ -142,7 +142,7 @@ export class ListComponent implements OnInit {
     this.changePage();
   }
   back() {
-    this.routerService.navigate(['statistic/data'], { queryParams: {} });
+    this.routerService.navigate(['statistic/data-dynamic'], { queryParams: {} });
     this.dataStatisticIn = null;
 
   }
