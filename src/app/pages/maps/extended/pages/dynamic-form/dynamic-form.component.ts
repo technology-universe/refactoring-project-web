@@ -260,7 +260,7 @@ export class DynamicFormComponent implements OnInit {
       .getListObjectClass(
         'seqNum',
         'asc',
-        this.dynamicObjClassCode,
+        this.dynamicParentObjClassCode ?? this.dynamicObjClassCode,
         '',
         '',
         ModelType.Static
