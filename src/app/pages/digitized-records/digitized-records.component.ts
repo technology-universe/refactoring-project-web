@@ -246,13 +246,13 @@ export class DigitizedRecordsComponent implements OnInit {
         async (rs) => {
           let result = rs as ApiReturnModel;
           if (result.code == 0) {
-            this.listLayers = result.data as LayerListModel[];
-            for (let layer of this.listLayers) {
+            this._listLayers = result.data as LayerListModel[];
+            for (let layer of this._listLayers) {
               if (!await this.checkPermission(layer, this._permissionViewType))
-                this.listLayers = Basic.removeData(this.listLayers, layer);
+                this._listLayers = Basic.removeData(this._listLayers, layer);
             }
 
-            this.objClass = this.listLayers.find(
+            this.objClass = this._listLayers.find(
               (layer) =>
                 (layer.code === this.objClassCode &&
                   layer.subCode === this.objSubClassCode) ||

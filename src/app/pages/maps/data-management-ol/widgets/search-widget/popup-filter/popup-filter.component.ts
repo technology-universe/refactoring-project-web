@@ -8,6 +8,7 @@ import { AuthService } from '@app/core/services/auth/auth.service';
 import { ToastrService } from 'ngx-toastr';
 import { ObjClassModel } from '@app/shared/models/main.model';
 import { environment } from '@env/environment';
+import { ModelType } from '@app/shared/enums/model-type.enum';
 
 @Component({
   selector: 'popup-filter',
@@ -154,7 +155,13 @@ export class PopupFilterComponent implements OnInit {
       .filter((criterion) => criterion.value)
       .map((criterion) => {
         const fieldName = criterion.code;
-        const suffixFieldName = 'Code';
+        const modelType = this.selectedLayer.type;
+        const suffixFieldName =
+          modelType === ModelType.Dynamic
+            ? 'Code'
+            : fieldName?.toLowerCase() === 'status'
+            ? 'Codes'
+            : 'Code';
         return {
           [fieldName + suffixFieldName]: criterion.value,
         };

@@ -22,6 +22,7 @@ import { FilesUploadModelV2 } from '@app/reused/shared/models/reused.model';
 import * as XLSX from 'xlsx';
 import { TableStatus } from '@app/shared/enums/table-status.enum';
 import { DynamicByAreaService } from '@app/core/services/dynamic/dynamic-by-area.service';
+import { ModelType } from '@app/shared/enums/model-type.enum';
 
 @Component({
   selector: 'app-dynamic-form',
@@ -113,7 +114,7 @@ export class DynamicFormComponent implements OnInit {
 
   ngOnInit(): void {
     const apis = [
-      // this._loadObjClass(),
+      this._loadObjClass(),
       this._loadObjFields(),
       this._loadData(),
       this._loadLinkData(),
@@ -253,6 +254,29 @@ export class DynamicFormComponent implements OnInit {
   //#endregion
 
   //#region Data
+
+  private _loadObjClass() {
+    return this._dynamicByAreaService
+      .getListObjectClass(
+        'seqNum',
+        'asc',
+        this.dynamicObjClassCode,
+        '',
+        '',
+        ModelType.Static
+      )
+      .pipe(
+        tap((rs) => {
+          const result = rs as ApiReturnModel;
+          if (result.code == 0) {
+            this.dynamicObjClass = result.data[0];
+          } else {
+            if (!this._authService.checkInvalidResponse(result))
+              this._toastrService.error(result.message);
+          }
+        })
+      );
+  }
 
   private _loadObjFields() {
     return this._dynamicService

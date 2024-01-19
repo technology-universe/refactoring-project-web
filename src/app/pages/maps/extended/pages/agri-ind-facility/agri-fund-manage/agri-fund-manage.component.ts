@@ -2,7 +2,7 @@ import { Component, OnInit, ViewChild } from '@angular/core';
 import { PerfectScrollbarConfigInterface } from 'ngx-perfect-scrollbar';
 import { LayerFieldsModel, LayerListModel } from '@shared/models/layerlist.model';
 import { ActivatedRoute, Router } from "@angular/router";
-import { ApiReturnModel, ChangeURLModel, ListPagingModel } from '@shared/models/global.model';
+import { ApiReturnModel, ListPagingModel } from '@shared/models/global.model';
 import { AuthService } from '@app/core/services/auth/auth.service';
 import { ToastrService } from 'ngx-toastr';
 import { ExtendedDataService } from '../../../shared/services/extended-data.service';
@@ -11,7 +11,6 @@ import { AgriFundManageModel } from '../../../shared/models/extended-data.model'
 import { ConfirmModalComponent } from '@reused/confirm-modal/confirm-modal.component';
 import { TranslateService } from '@ngx-translate/core';
 import { Basic } from '@app/core/lib/basic';
-import { UserPermissionService } from '@core/services/permission/services/user-permission.service';
 import { PermissionType } from '@core/services/permission/enums/permission.enum';
 
 @Component({
@@ -56,7 +55,6 @@ export class AgrialFundManageComponent implements OnInit {
     private authService: AuthService,
     private routerService: Router,
     private activatedRoute: ActivatedRoute,
-    private userPermService: UserPermissionService,
     public toast: ToastrService,
     public basicService: BasicService,
     public translate: TranslateService
@@ -81,10 +79,6 @@ export class AgrialFundManageComponent implements OnInit {
     this.loadObjClassData();
     this.loadObjFieldsData();
     this.loadData(this.extendedCode, this.page, this.sort, this.sortBy, this.searchKey);
-  }
-
-  checkPermission(objClass: LayerListModel, type: PermissionType) {
-    return this.userPermService.checkPermission(objClass, type)
   }
 
   loadObjClassData() {

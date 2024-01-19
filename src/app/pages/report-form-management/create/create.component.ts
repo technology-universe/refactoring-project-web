@@ -57,8 +57,8 @@ export class CreateComponent implements OnInit {
   // file
   file: FilesUploadModelV2;
   fileTemp: File;
-  fileUploadName: string = ""; // name file chosed
-  fileTypeCode: string = "ESRReportForm";
+  fileUploadName: string = ''; // name file chosed
+  fileTypeCode: string = 'ESRReportForm';
   //#endregion
 
   //#region Constructor
@@ -106,13 +106,13 @@ export class CreateComponent implements OnInit {
         if (result.code == 0) {
           this.showingData = result.data;
           this.form.setValue({
-            code: this.showingData.code ? this.showingData.code : '',
-            name: this.showingData.name ? this.showingData.name : '',
-            description: this.showingData.description ? this.showingData.description : '',
-            dueDate: this.showingData.dueDate ? this.showingData.dueDate : '',
-            excelTemplateURL: this.showingData.excelTemplateURL  ? this.showingData.excelTemplateURL : '',
+            code: this.showingData?.code ?? '',
+            name: this.showingData?.name ?? '',
+            description: this.showingData?.description ?? '',
+            // dueDate: this.showingData?.dueDate ?? '',
+            excelTemplateURL: this.showingData?.excelTemplateURL ?? '',
           });
-          this.fileUploadName = this.showingData.excelTemplateURL  ? this.showingData.excelTemplateURL : '',
+          this.fileUploadName = this.showingData?.excelTemplateURL ?? '';
           this.code.disable();
         } else {
           if (!this._authService.checkInvalidResponse(result))
@@ -187,26 +187,32 @@ export class CreateComponent implements OnInit {
   }
 
   handleSubmit() {
-    if(this.fileTemp){
-      this.fileUploadService.uploadFile(this.fileTemp, this.fileTypeCode).subscribe(rs => {
-        let result = rs as ApiReturnModel;
-        if (result.code == 0) {
-          this.file = result.data[0];
-          let fileUrl = this.file.downloadFileURI;
-          this.excelTemplateURL.setValue(fileUrl);
-          const data = this.form.value;
-          if (this.isCreatePage) {
-            this.create(data);
-          } else {
-            this.update(this.dataId, data);
+    if (this.fileTemp) {
+      this.fileUploadService
+        .uploadFile(this.fileTemp, this.fileTypeCode)
+        .subscribe(
+          (rs) => {
+            let result = rs as ApiReturnModel;
+            if (result.code == 0) {
+              this.file = result.data[0];
+              let fileUrl = this.file.downloadFileURI;
+              this.excelTemplateURL.setValue(fileUrl);
+              const data = this.form.value;
+              if (this.isCreatePage) {
+                this.create(data);
+              } else {
+                this.update(this.dataId, data);
+              }
+            } else {
+              if (!this._authService.checkInvalidResponse(result))
+                this._toastService.error(result.message);
+            }
+          },
+          (error) => {
+            this._toastService.error(error.message);
           }
-        } else {
-          if (!this._authService.checkInvalidResponse(result)) this._toastService.error(result.message);
-        }
-      }, error => {
-        this._toastService.error(error.message);
-      })
-    }else{
+        );
+    } else {
       const data = this.form.value;
       if (this.isCreatePage) {
         this.create(data);

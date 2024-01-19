@@ -36,8 +36,7 @@
               <searchbox [id]="'searchFairsEvtForeignId'" [value]="searchKey" (onSearch)="search($event)">
               </searchbox>
             </form>
-            <button class="btn btn-primary" *ngIf="checkPermission(currentLayer, _permissionCreateType)"
-              (click)="create()">
+            <button class="btn btn-primary" (click)="create()">
               <em class="mdi mdi-plus"></em> {{ "global_create" | translate }}
             </button>
           </div>
@@ -82,19 +81,13 @@
                 <tbody *ngIf="showingData?.length">
                   <tr *ngFor="let data of showingData">
                     <td class="text-center">
-                      <button class="btn btn-action" *ngIf="
-                          checkPermission(currentLayer, _permissionViewType)
-                        " title="{{ 'global_detail' | translate }}" (click)="detail(data.id)">
+                      <button class="btn btn-action" title="{{ 'global_detail' | translate }}" (click)="detail(data.id)">
                         <span class="mdi mdi-eye text-success"></span>
                       </button>
-                      <button class="btn btn-action" *ngIf="
-                          checkPermission(currentLayer, _permissionUpdateType)
-                        " title="{{ 'global_edit' | translate }}" (click)="edit(data.id)">
+                      <button class="btn btn-action" title="{{ 'global_edit' | translate }}" (click)="edit(data.id)">
                         <span class="mdi mdi-pencil text-primary"></span>
                       </button>
-                      <button class="btn btn-action" *ngIf="
-                          checkPermission(currentLayer, _permissionDeleteType)
-                        " title="{{ 'global_delete' | translate }}" (click)="delete(data.id)">
+                      <button class="btn btn-action" title="{{ 'global_delete' | translate }}" (click)="delete(data.id)">
                         <span class="mdi mdi-delete text-danger"></span>
                       </button>
                     </td>

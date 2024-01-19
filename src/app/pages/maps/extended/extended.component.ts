@@ -33,7 +33,7 @@ export class ExtendedComponent implements OnInit {
 
   //#region Variable
 
-  searchKey: string;
+  searchKey: string = '';
   listLayers: LayerListModel[] = [];
   listStaticLayers: LayerListModel[] = [];
   listDynamicLayers: LayerListModel[] = [];
@@ -94,7 +94,7 @@ export class ExtendedComponent implements OnInit {
 
   private _loadData() {
     this._layerListService
-      .getListByFuncCode(this._FUNC_MODULE_CODES, 'asc', 'name', '')
+      .getListByFuncCode(this._FUNC_MODULE_CODES, 'asc', 'name', this.searchKey)
       // this._dynamicService
       //   .getListObjectClass(
       //     'name',

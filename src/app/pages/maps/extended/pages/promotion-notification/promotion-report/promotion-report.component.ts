@@ -11,8 +11,6 @@ import { ToastrService } from 'ngx-toastr';
 import { BasicService } from '@core/services/basic/basic.service';
 import { ConfirmModalComponent } from '@reused/confirm-modal/confirm-modal.component';
 import { TranslateService } from '@ngx-translate/core';
-import { UserPermissionService } from '@core/services/permission/services/user-permission.service';
-import { PermissionType } from '@core/services/permission/enums/permission.enum';
 import { Basic } from '@app/core/lib/basic';
 import { ExtendedDataService } from '../../../shared/services/extended-data.service';
 import '../../../../../../core/extensions/string-extension';
@@ -33,10 +31,6 @@ export class PromotionReportComponent implements OnInit {
 
   private readonly PARENT_URL =
     '/data-management/extended/PromotionNotification/';
-  readonly PERMISSION_VIEW_TYPE: PermissionType = PermissionType.view;
-  readonly PERMISSION_UPDATE_TYPE: PermissionType = PermissionType.update;
-  readonly PERMISSION_CREATE_TYPE: PermissionType = PermissionType.create;
-  readonly PERMISSION_DELETE_TYPE: PermissionType = PermissionType.delete;
 
   //#endregion
 
@@ -48,13 +42,7 @@ export class PromotionReportComponent implements OnInit {
   currentMenuRoute: string = Basic.getLocationPathName();
   extendedCode: string = '';
   showingData: any[] = [];
-  notShowingFields: string[] = [
-    'id',
-    'promotioncode',
-    'createdat',
-    'updatedat',
-    'statusupdat',
-  ];
+  notShowingFields: string[] = [];
   totalData: number = 0;
 
   scrollbarConfig: PerfectScrollbarConfigInterface = { suppressScrollX: false };
@@ -84,8 +72,7 @@ export class PromotionReportComponent implements OnInit {
     private _activatedRoute: ActivatedRoute,
     private _toastService: ToastrService,
     private _basicService: BasicService,
-    private _translateService: TranslateService,
-    private _userPermService: UserPermissionService
+    private _translateService: TranslateService
   ) {
     this._activatedRoute.params.subscribe((params) => {
       this.promotionCode = params.code;
@@ -302,10 +289,6 @@ export class PromotionReportComponent implements OnInit {
   //#endregion
 
   //#region Method
-
-  checkPermission(objClass: LayerListModel, type: PermissionType) {
-    return this._userPermService.checkPermission(objClass, type);
-  }
 
   changeUrl() {
     this._basicService.setParamsURL({
