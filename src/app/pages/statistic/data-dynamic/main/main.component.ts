@@ -263,9 +263,9 @@ export class MainComponent implements OnInit {
   callApi(data) {
     const modelType = this.selectionLayer.type;
     const api =
-      modelType === ModelType.Static
-        ? this.statistictService.createReportCtrol(data)
-        : this._dynamicByAreaService.statistic(data);
+      modelType === ModelType.Dynamic
+        ? this._dynamicByAreaService.statistic(data)
+        : this.statistictService.createReportCtrol(data);
     api.subscribe(
       (rs) => {
         let result = rs as ApiReturnModel;

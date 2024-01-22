@@ -385,9 +385,9 @@ export class SearchWidgetComponent implements OnInit {
   resultDataProcessing(item) {
     let obj = {};
     for (let field of this.selectedLayerFields) {
-      let code = this.selectedLayer.type === ModelType.Static
-        ? Basic.lowercaseFirstLetter(field.code)
-        : field.code;
+      let code = this.selectedLayer.type === ModelType.Dynamic
+        ? field.code
+        : Basic.lowercaseFirstLetter(field.code);
       let value = '';
       if (item[code]) {
         if (typeof item[code] === 'object' && code === 'shape')

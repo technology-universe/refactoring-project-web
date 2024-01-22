@@ -204,10 +204,11 @@ export class CreateObjClassComponent implements OnInit {
         : 'obj-field-extended-management_title-update';
 
     this.objClass = objClass;
-    if (objClass?.type === ModelType.Static) {
+    if (objClass?.type === ModelType.Dynamic) this.actionFormGroup.enable();
+    else {
       this.actionFormGroup.disable();
       this.title = 'obj-field-extended-management_title-detail';
-    } else this.actionFormGroup.enable();
+    }
   }
 
   close() {

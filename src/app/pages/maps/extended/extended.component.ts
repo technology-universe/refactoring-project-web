@@ -131,7 +131,7 @@ export class ExtendedComponent implements OnInit {
 
   async generateListByType() {
     this.listStaticLayers = this.listLayers.filter(
-      (layer) => layer.type === ModelType.Static
+      (layer) => layer.type !== ModelType.Dynamic
     );
     for (let layer of this.listStaticLayers) {
       if (!(await this.checkPermission(layer, this._permissionViewType)))
