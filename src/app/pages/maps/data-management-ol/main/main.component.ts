@@ -1300,14 +1300,14 @@ export class MainComponent implements AfterViewInit {
       false,
       modelType,
       (fields) => {
-        modelType === ModelType.Static
-          ? this._popupEditorComponent?.open(
+        modelType === ModelType.Dynamic
+          ? this._popupEditorDynamicComponent.open(
               this._selectedLayerToUpdate,
               fields,
               size,
               data
             )
-          : this._popupEditorDynamicComponent.open(
+          : this._popupEditorComponent?.open(
               this._selectedLayerToUpdate,
               fields,
               size,
@@ -1315,9 +1315,9 @@ export class MainComponent implements AfterViewInit {
             );
 
         const coordinates =
-          modelType === ModelType.Static
-            ? data.shape.coordinates
-            : this._basicService.getDynamicArrayGeoValue(data.Shape);
+          modelType === ModelType.Dynamic
+            ? this._basicService.getDynamicArrayGeoValue(data.Shape)
+            : data.shape.coordinates;
         this._popupEditorComponent?.setCoordinatesFeature(coordinates);
         this._popupEditorDynamicComponent?.setCoordinatesFeature(coordinates);
       }
@@ -1369,15 +1369,7 @@ export class MainComponent implements AfterViewInit {
     const obj = this._dataProcessingForActionObj(data);
 
     const shape = this._coordinateData.shape;
-    if (this._selectedLayerToEditor.type === ModelType.Static) {
-      //create shape
-      obj['shape'] = shape;
-      //create dist/ward
-      if (this._selectedLayerToEditor.shapeType === DrawType.Point) {
-        obj['district'] = this._coordinateData.district;
-        obj['ward'] = this._coordinateData.ward;
-      }
-    } else {
+    if (this._selectedLayerToEditor.type === ModelType.Dynamic) {
       //create shape
       const value = this._basicService.getDynamicStringGeoValue(
         shape.coordinates,
@@ -1388,6 +1380,14 @@ export class MainComponent implements AfterViewInit {
       if (this._selectedLayerToEditor.shapeType === DrawType.Point) {
         obj['District'] = this._coordinateData.district;
         obj['Ward'] = this._coordinateData.ward;
+      }
+    } else {
+      //create shape
+      obj['shape'] = shape;
+      //create dist/ward
+      if (this._selectedLayerToEditor.shapeType === DrawType.Point) {
+        obj['district'] = this._coordinateData.district;
+        obj['ward'] = this._coordinateData.ward;
       }
     }
 
@@ -1443,12 +1443,12 @@ export class MainComponent implements AfterViewInit {
         return;
       }
 
-      if (this._selectedLayerToEditor.type === ModelType.Static) {
-        obj.district = districtProperties;
-        obj.ward = wardProperties;
-      } else {
+      if (this._selectedLayerToEditor.type === ModelType.Dynamic) {
         obj.District = districtProperties;
         obj.Ward = wardProperties;
+      } else {
+        obj.district = districtProperties;
+        obj.ward = wardProperties;
       }
     }
 
@@ -2080,7 +2080,7 @@ export class MainComponent implements AfterViewInit {
             this._exportResultModalComponent.open(
               excelFileData,
               result.data,
-              selectedLayer.type === ModelType.Static ? 1 : 2
+              selectedLayer.type === ModelType.Dynamic ? 2 : 1
             );
           }
 
@@ -2148,22 +2148,7 @@ export class MainComponent implements AfterViewInit {
 
             layer?.vectorImageLayer?.getSource()?.refresh();
 
-            if (this._selectedLayerToEditor.type === ModelType.Static) {
-              const shape = data['shape'];
-              if (!shape) return;
-
-              const type = shape['type'];
-              const coordinates =
-                type === DrawType.Point
-                  ? [...shape['coordinates'], ...shape['coordinates']]
-                  : new Polygon(shape['coordinates']).getExtent();
-              this._mapService.reloadTileByExtent(
-                this._view,
-                this._dataLayer.getSource(),
-                coordinates,
-                type
-              );
-            } else {
+            if (this._selectedLayerToEditor.type === ModelType.Dynamic) {
               const shape = data['Shape'];
               if (!shape) return;
 
@@ -2178,6 +2163,21 @@ export class MainComponent implements AfterViewInit {
                 type === DrawType.Point
                   ? [...coordinateArray, ...coordinateArray]
                   : new Polygon(coordinateArray).getExtent();
+              this._mapService.reloadTileByExtent(
+                this._view,
+                this._dataLayer.getSource(),
+                coordinates,
+                type
+              );
+            } else {
+              const shape = data['shape'];
+              if (!shape) return;
+
+              const type = shape['type'];
+              const coordinates =
+                type === DrawType.Point
+                  ? [...shape['coordinates'], ...shape['coordinates']]
+                  : new Polygon(shape['coordinates']).getExtent();
               this._mapService.reloadTileByExtent(
                 this._view,
                 this._dataLayer.getSource(),
@@ -2306,15 +2306,15 @@ export class MainComponent implements AfterViewInit {
     data: any,
     modelType: ModelType
   ) {
-    if (modelType === ModelType.Static)
-      this._popupDataComponent.open(layerName, data, layerCode, layerSubCode);
-    else
+    if (modelType === ModelType.Dynamic)
       this._popupDataDynamicComponent.open(
         layerName,
         data,
         layerCode,
         layerSubCode
       );
+    else
+      this._popupDataComponent.open(layerName, data, layerCode, layerSubCode);
     this._popupEditorComponent.close();
     this._popupEditorDynamicComponent.close();
     this._popupSummaryComponent.close();
@@ -2335,10 +2335,9 @@ export class MainComponent implements AfterViewInit {
       false,
       layer.type,
       (fields) => {
-        if (layer.type === ModelType.Static)
-          this._popupEditorComponent?.open(layer, fields, PopupSize.MD);
-        else
+        if (layer.type === ModelType.Dynamic)
           this._popupEditorDynamicComponent?.open(layer, fields, PopupSize.MD);
+        else this._popupEditorComponent?.open(layer, fields, PopupSize.MD);
       }
     );
   }

@@ -168,27 +168,7 @@ export class PopupEditorDynamicComponent implements OnInit {
           : null;
       });
 
-      if (this.selectedLayer.type === ModelType.Static) {
-        const shapeType = this.showingData?.shape?.type;
-        const long = this.showingData?.shape?.coordinates?.[0];
-        const lat = this.showingData?.shape?.coordinates?.[1];
-
-        if (
-          shapeType?.toLowerCase() === 'point' &&
-          this.editedLongitude != long &&
-          this.editedLatitude != lat
-        ) {
-          const coord = [
-            parseFloat(this.editedLongitude),
-            parseFloat(this.editedLatitude),
-          ];
-          //edit coordinates
-          editResult['shape'] = {
-            type: this.showingData.shape.type,
-            coordinates: coord,
-          };
-        }
-      } else {
+      if (this.selectedLayer.type === ModelType.Dynamic) {
         const shape = this.showingData?.Shape;
         const shapeType = shape?.startsWith('POINT(')
           ? DrawType.Point
@@ -210,6 +190,26 @@ export class PopupEditorDynamicComponent implements OnInit {
           ];
           //edit coordinates
           editResult['Shape'] = `POINT(${coord.join(' ')})`;
+        }
+      } else {
+        const shapeType = this.showingData?.shape?.type;
+        const long = this.showingData?.shape?.coordinates?.[0];
+        const lat = this.showingData?.shape?.coordinates?.[1];
+
+        if (
+          shapeType?.toLowerCase() === 'point' &&
+          this.editedLongitude != long &&
+          this.editedLatitude != lat
+        ) {
+          const coord = [
+            parseFloat(this.editedLongitude),
+            parseFloat(this.editedLatitude),
+          ];
+          //edit coordinates
+          editResult['shape'] = {
+            type: this.showingData.shape.type,
+            coordinates: coord,
+          };
         }
       }
 
@@ -387,19 +387,20 @@ export class PopupEditorDynamicComponent implements OnInit {
     ) {
       this._notShowingEditorFields = PopupConfig.notShowingEditorFieldsPolygon;
     }
-    this._returnData = this.selectedLayer.type === ModelType.Static
-      ? AutoFormProcess.FormatToShowing(
-          this.showingData,
-          this.isCreatePopup,
-          this.listObjField,
-          this._notShowingEditorFields
-        )
-      : AutoFormProcessDynamic.FormatToShowing(
-          this.showingData,
-          this.isCreatePopup,
-          this.listObjField as any,
-          this._notShowingEditorFields
-        );
+    this._returnData =
+      this.selectedLayer.type === ModelType.Dynamic
+        ? AutoFormProcessDynamic.FormatToShowing(
+            this.showingData,
+            this.isCreatePopup,
+            this.listObjField as any,
+            this._notShowingEditorFields
+          )
+        : AutoFormProcess.FormatToShowing(
+            this.showingData,
+            this.isCreatePopup,
+            this.listObjField,
+            this._notShowingEditorFields
+          );
     this.basicInforData = Basic.sortObjectByArray(
       this._returnData,
       this._basicInforFields
@@ -553,7 +554,8 @@ export class PopupEditorDynamicComponent implements OnInit {
   }
 
   formatObjectData() {
-    if (this.selectedLayer.type !== ModelType.Static && !this.showingData) return;
+    if (this.selectedLayer.type === ModelType.Dynamic && !this.showingData)
+      return;
     this._basicService.convertViewDataToEditData(
       this.showingData,
       this.listObjField
@@ -561,14 +563,14 @@ export class PopupEditorDynamicComponent implements OnInit {
   }
 
   isPoint(data) {
-    const shape = this.selectedLayer.type === ModelType.Static
-      ? data?.shape
-      : data?.Shape;
-    const shapeType = this.selectedLayer.type === ModelType.Static
-      ? shape?.type
-      : shape?.startsWith('POINT(')
-      ? DrawType.Point
-      : '';
+    const shape =
+      this.selectedLayer.type === ModelType.Dynamic ? data?.Shape : data?.shape;
+    const shapeType =
+      this.selectedLayer.type === ModelType.Dynamic
+        ? shape?.startsWith('POINT(')
+          ? DrawType.Point
+          : ''
+        : shape?.type;
     const result = shapeType === DrawType.Point;
     return result;
   }

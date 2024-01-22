@@ -441,9 +441,10 @@ export class PopupDataDynamicComponent implements OnInit {
     this._basicInforData = [];
     this._detailInforData = [];
     for (let field of layerFields) {
-      const code = this.currentLayer.type === ModelType.Static
-        ? Basic.lowercaseFirstLetter(field.code)
-        : field.code;
+      const code =
+        this.currentLayer.type === ModelType.Dynamic
+          ? field.code
+          : Basic.lowercaseFirstLetter(field.code);
       if (this._basicInforFields.includes(field.code.toLowerCase())) {
         this._basicInforData[code] = {
           value: this._data[code],

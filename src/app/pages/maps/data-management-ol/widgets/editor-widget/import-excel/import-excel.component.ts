@@ -76,7 +76,9 @@ export class ImportExcelComponent implements OnInit {
   //#region Event
 
   handleDownloadSampleFile() {
-    if (this.selectedLayer.type === ModelType.Static) {
+    if (this.selectedLayer.type === ModelType.Dynamic) {
+      this._exportExcelTemplate(this.selectedLayer.code);
+    } else {
       const tmp = new Date().getTime();
       let fileName = this.selectedLayer.code + '_';
       if (this.selectedLayer.subCode)
@@ -91,8 +93,6 @@ export class ImportExcelComponent implements OnInit {
       link.download = fileName;
       link.href = url;
       link.click();
-    } else {
-      this._exportExcelTemplate(this.selectedLayer.code);
     }
   }
 
@@ -158,7 +158,7 @@ export class ImportExcelComponent implements OnInit {
     else {
       let check: boolean = true;
       let isHaveCoordFields: boolean = true;
-      const startRow = this.selectedLayer.type === ModelType.Static ? 1 : 2;
+      const startRow = this.selectedLayer.type === ModelType.Dynamic ? 2 : 1;
       const data = this.excelFileData.slice(startRow);
       data?.map((e) => {
         const shapeCoords = e.ShapeCoords;
