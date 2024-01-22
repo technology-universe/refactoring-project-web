@@ -26,6 +26,29 @@ import { ModelType } from '@app/shared/enums/model-type.enum';
 export class LayerListComponent implements OnInit {
   //#region Input, Output
 
+  @Input() set listLayers(value: LayerListModel[]) {
+    this._listLayers = value;
+    this._listLayers.forEach(async (layer) => {
+      if (!(await this.checkPermission(layer, this._permissionViewType)))
+        this.listLayers = Basic.removeObj(this.listLayers, layer);
+    });
+  }
+  get listLayers() {
+    return this._listLayers;
+  }
+  @Input() set layerGroupData(value: LayerGroupModel[]) {
+    this._layerGroupData = value;
+    this._layerGroupData.forEach((group) => {
+      group.childrend.forEach(async (layer) => {
+        if (!(await this.checkPermission(layer, this._permissionViewType)))
+          group.childrend = Basic.removeObj(group.childrend, layer);
+      });
+    });
+  }
+  get layerGroupData() {
+    return this._layerGroupData;
+  }
+
   @Output() onChecked = new EventEmitter<object>();
   @Output() onToggleQHPKSDD = new EventEmitter<boolean>();
   @Output() onZoomToLayer = new EventEmitter<object>();
@@ -42,6 +65,9 @@ export class LayerListComponent implements OnInit {
 
   //#region Variable
 
+  private _listLayers: LayerListModel[] = [];
+  private _layerGroupData: LayerGroupModel[] = [];
+
   //permission
   _permissionViewType: PermissionType = PermissionType.view;
 
@@ -52,11 +78,9 @@ export class LayerListComponent implements OnInit {
   searchKey: string = '';
   isHiddenLayerList: boolean = true;
   isCheckAll: boolean = false;
-  listLayers: LayerListModel[] = [];
   selectedLayers: string[] = [];
   isCollapseDataLayer: boolean = false;
   // currentUri: string = window.location.origin;
-  layerGroupData: LayerGroupModel[] = [];
 
   isCollapseZoningLayer: boolean = false;
   isShowQHPKSDD: boolean = false;
@@ -84,10 +108,7 @@ export class LayerListComponent implements OnInit {
 
   //#region Lifecycle Hook
 
-  ngOnInit(): void {
-    this._loadData();
-    this._loadDataByGroup();
-  }
+  ngOnInit(): void {}
 
   //#endregion
 
@@ -153,94 +174,6 @@ export class LayerListComponent implements OnInit {
   //#endregion
 
   //#region Data
-
-  private _loadData() {
-    const sortBy = 'seqNum';
-    const sortOrder = 'asc';
-    const objClassCode = '';
-    const objClassSubCode = '';
-    const modelType = ModelType.Static;
-
-    this._dynamicByAreaService
-      .getListObjectClass(
-        sortBy,
-        sortOrder,
-        objClassCode,
-        objClassSubCode,
-        this._FUNC_MODULE_CODE,
-        modelType
-      )
-      .subscribe(
-        (rs) => {
-          const result = rs as ApiReturnModel;
-          if (result.code == 0) {
-            this.listLayers = result.data as LayerListModel[];
-            for (const layer of this.listLayers) {
-              if (!this.checkPermission(layer, this._permissionViewType))
-                this.listLayers = Basic.removeObj(this.listLayers, layer);
-            }
-          } else {
-            if (!this._authService.checkInvalidResponse(result))
-              this._toastrService.error(result.message);
-          }
-        },
-        (error) => {
-          this._toastrService.error(error.message);
-        }
-      );
-  }
-
-  private _loadDataByGroup() {
-    const sortBy = 'seqNum';
-    const sortOrder = 'asc';
-    const code = '';
-    const subCode = '';
-    const modelType = ModelType.Static;
-
-    this._dynamicByAreaService
-      .getListObjectClassByGroup(
-        sortBy,
-        sortOrder,
-        code,
-        subCode,
-        this._FUNC_MODULE_CODE,
-        modelType
-      )
-      .subscribe(
-        (rs) => {
-          const result = rs as ApiReturnModel;
-          if (result.code == 0) {
-            this.layerGroupData = result.data as LayerGroupModel[];
-            this.layerGroupData.sort((g1, g2) =>
-              g1.seqNum > g2.seqNum ? 1 : g1.seqNum < g2.seqNum ? -1 : 0
-            );
-            this.layerGroupData = this.layerGroupData.filter(
-              (layerGroup) =>
-                layerGroup.show === undefined || layerGroup.show === '1'
-            );
-            for (const group of this.layerGroupData) {
-              group.childrend.sort((g1, g2) =>
-                g1.seqNumInGroup > g2.seqNumInGroup
-                  ? 1
-                  : g1.seqNumInGroup < g2.seqNumInGroup
-                  ? -1
-                  : 0
-              );
-              for (const child of group.childrend) {
-                if (!this.checkPermission(child, this._permissionViewType))
-                  group.childrend = Basic.removeObj(group.childrend, child);
-              }
-            }
-          } else {
-            if (!this._authService.checkInvalidResponse(result))
-              this._toastrService.error(result.message);
-          }
-        },
-        (error) => {
-          this._toastrService.error(error.message);
-        }
-      );
-  }
 
   //#endregion
 
