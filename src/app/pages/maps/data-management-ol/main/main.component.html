@@ -41,6 +41,8 @@
       (onTrackPosition)="handleTrackPosition($event)"
     ></add-on-widget>
     <layer-list
+      [listLayers]="listLayers"
+      [layerGroupData]="layerGroupData"
       (onChecked)="handleToggleLayer($event)"
       (onClose)="handleCloseLayerlist()"
       (onZoomToLayer)="handleZoomToLayer($event)"

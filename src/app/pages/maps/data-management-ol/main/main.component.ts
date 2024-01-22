@@ -22,6 +22,7 @@ import {
   LayerEditorModel,
   ClickResultModel,
   LayerFieldsModel,
+  LayerGroupModel,
 } from '@shared/models/layerlist.model';
 import { UserPermisisonModel } from '@shared/models/user-permission.model';
 
@@ -77,6 +78,8 @@ import { TableStatus } from '@app/shared/enums/table-status.enum';
 import { FuncModuleCode } from '@app/shared/enums/func-module-code.enum';
 import { ModelType } from '@app/shared/enums/model-type.enum';
 import { PopupEditorDynamicComponent } from '../reused-dynamic/popup-editor/popup-editor.component';
+import { StatusType } from '@app/shared/enums/status.type.enum';
+import { PermissionType } from '@app/core/services/permission/enums/permission.enum';
 
 @Component({
   selector: 'app-main',
@@ -178,6 +181,7 @@ export class MainComponent implements AfterViewInit {
 
   //#region Variable (Layer)
 
+  layerGroupData: LayerGroupModel[] = [];
   listLayers: LayerListModel[] = [];
   sortedListLayers: LayerListModel[] = [];
   selectedLayerFieldsSearch: LayerFieldsModel[];
@@ -274,7 +278,8 @@ export class MainComponent implements AfterViewInit {
     this._registryViewEvent();
     this._registryMapEvent();
     this._registryBaseLayer();
-    this._getListLayer();
+    // this._getListLayer();
+    this._loadDataByGroup();
     this._registryFunctionLayer();
     this._registryFunctionLayerEvent();
   }
@@ -446,7 +451,17 @@ export class MainComponent implements AfterViewInit {
       this._dataLayer = this._mapService.initTileLayer(dataSource);
     }
 
-    for (const item of this.sortedListLayers) {
+    this.sortedListLayers.forEach(async (item) => {
+      if (item?.status?.code !== StatusType.Show) return;
+
+      if (
+        !(await this._userPermService.checkPermission(
+          item,
+          PermissionType.view
+        ))
+      )
+        return;
+
       const vectorSource = this._mapService.initVectorSourceByCode(
         item.codeOnDb
       );
@@ -488,7 +503,7 @@ export class MainComponent implements AfterViewInit {
       });
       this._map.addLayer(vectorImageLayer);
       item.vectorImageLayer = vectorImageLayer;
-    }
+    });
 
     this._map.addLayer(this._dataLayer);
   }
@@ -1863,38 +1878,57 @@ export class MainComponent implements AfterViewInit {
 
   //#region Data
 
-  private _getListLayer() {
-    this._layerListService.getListFMITDA('').subscribe(
-      (rs) => {
-        const result = rs as ApiReturnModel;
-        if (result.code == 0) {
-          this.listLayers = result.data as LayerListModel[];
-          this.listLayers = this.listLayers.filter(
-            (layer) =>
-              layer?.tableStatus?.code === TableStatus.CreatedAndUpdated
-          );
-          this.sortedListLayers = [...this.listLayers].sort((curr, prev) =>
-            curr.shapeType < prev.shapeType
-              ? 1
-              : curr.shapeType > prev.shapeType
-              ? -1
-              : 0
-          );
-          this.sortedListLayers = this.sortedListLayers.map((element) => {
-            const subCode = element.subCode ? '_' + element.subCode : '';
-            element.codeOnDb = element.codeOnDb + subCode;
-            return element;
-          });
-          this._registryDataLayer();
-        } else {
-          if (!this._authService.checkInvalidResponse(result))
-            this._toastrService.error(result.message);
-        }
-      },
-      (error) => {
-        this._toastrService.error(error.message);
-      }
+  private _getListLayer(layers: LayerListModel[]) {
+    this.listLayers = layers.filter(
+      (layer) =>
+        layer?.tableStatus?.code === TableStatus.CreatedAndUpdated &&
+        layer?.status?.code === StatusType.Show
     );
+    this.sortedListLayers = [...this.listLayers].sort((curr, prev) =>
+      curr.shapeType < prev.shapeType
+        ? 1
+        : curr.shapeType > prev.shapeType
+        ? -1
+        : 0
+    );
+    this.sortedListLayers = this.sortedListLayers.map((element) => {
+      const subCode = element.subCode ? '_' + element.subCode : '';
+      element.codeOnDb = element.codeOnDb + subCode;
+      return element;
+    });
+    this._registryDataLayer();
+
+    // this._layerListService.getListFMITDA('').subscribe(
+    //   (rs) => {
+    //     const result = rs as ApiReturnModel;
+    //     if (result.code == 0) {
+    //       this.listLayers = result.data as LayerListModel[];
+    //       this.listLayers = this.listLayers.filter(
+    //         (layer) =>
+    //           layer?.tableStatus?.code === TableStatus.CreatedAndUpdated
+    //       );
+    //       this.sortedListLayers = [...this.listLayers].sort((curr, prev) =>
+    //         curr.shapeType < prev.shapeType
+    //           ? 1
+    //           : curr.shapeType > prev.shapeType
+    //           ? -1
+    //           : 0
+    //       );
+    //       this.sortedListLayers = this.sortedListLayers.map((element) => {
+    //         const subCode = element.subCode ? '_' + element.subCode : '';
+    //         element.codeOnDb = element.codeOnDb + subCode;
+    //         return element;
+    //       });
+    //       this._registryDataLayer();
+    //     } else {
+    //       if (!this._authService.checkInvalidResponse(result))
+    //         this._toastrService.error(result.message);
+    //     }
+    //   },
+    //   (error) => {
+    //     this._toastrService.error(error.message);
+    //   }
+    // );
   }
 
   private _getLayerFields(
@@ -2271,6 +2305,62 @@ export class MainComponent implements AfterViewInit {
 
             // publish add success to Editor Widget
             this._publishAddingSuccess();
+          } else {
+            if (!this._authService.checkInvalidResponse(result))
+              this._toastrService.error(result.message);
+          }
+        },
+        (error) => {
+          this._toastrService.error(error.message);
+        }
+      );
+  }
+
+  private _loadDataByGroup() {
+    const sortBy = 'seqNum';
+    const sortOrder = 'asc';
+    const code = '';
+    const subCode = '';
+    const modelType = ModelType.Static;
+
+    this._dynamicByAreaService
+      .getListObjectClassByGroup(
+        sortBy,
+        sortOrder,
+        code,
+        subCode,
+        this._FUNC_MODULE_CODE,
+        modelType
+      )
+      .subscribe(
+        (rs) => {
+          const result = rs as ApiReturnModel;
+          if (result.code == 0) {
+            this.layerGroupData = result.data as LayerGroupModel[];
+            this.layerGroupData.sort((g1, g2) =>
+              g1.seqNum > g2.seqNum ? 1 : g1.seqNum < g2.seqNum ? -1 : 0
+            );
+            this.layerGroupData = this.layerGroupData.filter(
+              (layerGroup) =>
+                layerGroup.show === undefined || layerGroup.show === '1'
+            );
+            for (const group of this.layerGroupData) {
+              group.childrend = group.childrend.filter(
+                (layer) => layer?.status?.code === StatusType.Show
+              );
+              group.childrend.sort((g1, g2) =>
+                g1.seqNumInGroup > g2.seqNumInGroup
+                  ? 1
+                  : g1.seqNumInGroup < g2.seqNumInGroup
+                  ? -1
+                  : 0
+              );
+            }
+            const layers = [].concat.apply(
+              [],
+              this.layerGroupData.map((group) => group.childrend)
+            );
+            this._getListLayer(layers);
           } else {
             if (!this._authService.checkInvalidResponse(result))
               this._toastrService.error(result.message);
