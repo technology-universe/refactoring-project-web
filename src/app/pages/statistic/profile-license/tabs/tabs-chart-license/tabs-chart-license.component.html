@@ -7,7 +7,7 @@
         <div class="mt-2" *ngIf="title == ''">
             <em class="not-found-content">{{'global_not-found' | translate}}</em>
         </div>
-        <div class="row" >
+        <div class="row w-100 h-100">
                 <div class="chartBox" [ngStyle]="{'height': heightChart}">
                     <canvas id="myChart"  #exportChart></canvas>
                 </div>

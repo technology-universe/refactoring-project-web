@@ -250,9 +250,12 @@ export class TabsChartLicenseComponent implements OnInit {
       }
     }
     else {
-      var canvas = this.exportChart.nativeElement;
+      var canvas = this.exportChart.nativeElement as HTMLCanvasElement;
       var dataURL = canvas.toDataURL();
-      this.doc.addImage(dataURL, 'png', 20, 30, 170, height);
+      const widthA4 = 170;
+      const heightChart = canvas.clientHeight * widthA4 / canvas.clientWidth;
+
+      this.doc.addImage(dataURL, 'png', 20, 30, widthA4, heightChart);
 
     }
 
@@ -355,14 +358,19 @@ export class TabsChartLicenseComponent implements OnInit {
 
     }
     else {
-      let currentCell = `B${currentCellRows - 2}:J${currentCellCols - 2}`;
+      let currentCell = `B${currentCellRows - 2}:K${currentCellCols - 2}`;
       worksheet.mergeCells(currentCell);
       var dataURL = this.myCharts.toBase64Image();
       let logo = this.chartWorkbook.addImage({
         base64: dataURL,
         extension: 'png',
       });
-      worksheet.addImage(logo, currentCell);
+      const chart = this.myCharts as Chart;
+      const widthChart = 640;
+      worksheet.addImage(logo, {
+        tl: { col: 1, row: 9 },
+        ext: { width: widthChart, height: chart.height * widthChart / chart.width }
+      });
     }
 
   }
