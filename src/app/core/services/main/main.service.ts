@@ -439,6 +439,11 @@ export class MainService {
     return this.http.get(url);
   }
 
+  public cloneObjClassV2(data) {
+    const url = this.dynamicApiUrl.concat(LayerConstant.OBJ_CLASS_V2_CLONE);
+    return this.http.post(url, data);
+  }
+
   public createObjClassV2(data: ObjClassV2Model) {
     const url = this.dynamicApiUrl.concat(LayerConstant.OBJ_CLASS_V2_CRUD);
     return this.http.post(url, data);

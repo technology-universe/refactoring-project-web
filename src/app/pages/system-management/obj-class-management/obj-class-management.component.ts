@@ -18,6 +18,7 @@ import { PermissionService } from '../shared/services/permission.service';
 import { FuncModuleModel } from '../shared/models/permission.model';
 import { EFormService } from '@app/pages/major-handling/shared/services/e-form.service';
 import { EFormDataTypeModel } from '@app/pages/major-handling/shared/models/e-form.model';
+import { CopyObjClassComponent } from './obj-class-selection/copy/copy.component';
 
 @Component({
   selector: 'app-obj-class-management',
@@ -31,6 +32,8 @@ export class ObjClassManagementComponent implements OnInit {
   createGroupObjClassModal: CreateGroupObjClassComponent;
   @ViewChild(CreateObjClassComponent)
   createObjClassModal: CreateObjClassComponent;
+  @ViewChild(CopyObjClassComponent)
+  copyObjClassModal: CopyObjClassComponent;
   @ViewChild('deleteGroupObjClassModal')
   deleteGroupObjClassModal: ConfirmModalComponent;
   @ViewChild('deleteObjClassModal') deleteObjClassModal: ConfirmModalComponent;
@@ -191,6 +194,10 @@ export class ObjClassManagementComponent implements OnInit {
     }
   }
 
+  handleCopyObjClass() {
+    this.copyObjClassModal.open();
+  }
+
   handleCreateObjClass() {
     this.createObjClassModal.open('create');
   }
@@ -221,6 +228,15 @@ export class ObjClassManagementComponent implements OnInit {
 
     if (!data.id) this._createObjClassV2(data);
     if (data.id) this._updateObjClassV2(data);
+  }
+
+  handleSubmitCopyObjClass($event) {
+    const data = $event as ObjClassV2Model;
+
+    this.copyObjClassModal.close();
+    if (!data) return;
+
+    this._copyObjClassV2(data);
   }
 
   handleSubmitDeleteObjClass($event) {
@@ -408,6 +424,28 @@ export class ObjClassManagementComponent implements OnInit {
           this._toastrService.error(error.message);
         }
       );
+  }
+
+  private _copyObjClassV2(data: ObjClassV2Model) {
+    this._mainService.cloneObjClassV2(data).subscribe(
+      (rs) => {
+        const result = rs as ApiReturnModel;
+        if (result.code == 0) {
+          if (this.selectedGroupObjClass?.id === 'other') {
+            this._getListObjClassV2ByOtherGroup();
+          } else {
+            this._getListPagingObjClassV2(this.selectedGroupObjClass?.id);
+          }
+          this._toastrService.success(result.message);
+        } else {
+          if (!this._authService.checkInvalidResponse(result))
+            this._toastrService.error(result.message);
+        }
+      },
+      (error) => {
+        this._toastrService.error(error.message);
+      }
+    );
   }
 
   private _createObjClassV2(data: ObjClassV2Model) {

@@ -8,6 +8,7 @@ import { ObjClassSelectionComponent } from './obj-class-selection/obj-class-sele
 import { GroupObjClassSelectionComponent } from './group-obj-class-selection/group-obj-class-selection.component';
 import { CreateComponent as GroupCreateComponent } from './group-obj-class-selection/create/create.component';
 import { CreateObjClassComponent } from './obj-class-selection/create/create.component';
+import { CopyObjClassComponent } from './obj-class-selection/copy/copy.component';
 
 @NgModule({
   declarations: [
@@ -16,6 +17,7 @@ import { CreateObjClassComponent } from './obj-class-selection/create/create.com
     GroupObjClassSelectionComponent,
     GroupCreateComponent,
     CreateObjClassComponent,
+    CopyObjClassComponent
   ],
   imports: [
     CommonModule,

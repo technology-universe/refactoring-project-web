@@ -118,6 +118,7 @@ export const LayerConstant = {
     OBJ_CLASS_V2_GET_LIST_BY_OTHER_GROUP: "DynObjClass?sortBy={sortBy}&sortOrder={sortOrder}&other=true&funcModuleCodes={funcModuleCodes}&searchKey={searchKey}&tableStatus={tableStatus}",
     OBJ_CLASS_V2_CRUD: "DynObjClass",
     OBJ_CLASS_V2_STANDARDIZE: "DynObjClass/Standardize",
+    OBJ_CLASS_V2_CLONE: "DynObjClass/Clone",
 
     // OBJ_FIELD_V2_GET_LIST_PAGING: "objfieldv2/listpaging?sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}&pageIndex={pageIndex}&pageSize={pageSize}&objClassCode={objClassCode}&objClassSubCode={objClassSubCode}",
     // OBJ_FIELD_V2_GET_LIST_PAGING_BY_CODE: "objfieldv2/byCode?sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}&pageIndex={pageIndex}&pageSize={pageSize}&objClassCode={objClassCode}&objClassSubCode={objClassSubCode}&level={level}",

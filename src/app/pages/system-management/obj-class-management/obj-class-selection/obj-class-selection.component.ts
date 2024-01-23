@@ -30,6 +30,7 @@ export class ObjClassSelectionComponent implements OnInit {
   }
   @Input() listFuncModule: FuncModuleModel[];
 
+  @Output() onCopy = new EventEmitter();
   @Output() onCreate = new EventEmitter();
   @Output() onUpdate = new EventEmitter<ObjClassV2Model>();
   @Output() onDelete = new EventEmitter<string>();
@@ -93,6 +94,10 @@ export class ObjClassSelectionComponent implements OnInit {
   handleSearch($event) {
     this.searchKey = decodeURIComponent($event.search_string);
     this.onSearch.emit(this.searchKey);
+  }
+
+  handleCopy() {
+    this.onCopy.emit();
   }
 
   handleCreate() {
