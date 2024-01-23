@@ -18,6 +18,7 @@ import { PermissionService } from '../shared/services/permission.service';
 import { EFormDataTypeModel } from '@app/pages/major-handling/shared/models/e-form.model';
 import { EFormService } from '@app/pages/major-handling/shared/services/e-form.service';
 import { ObjFieldConfigComponent } from './obj-field-config/obj-field-config.component';
+import { CopyObjClassComponent } from './obj-class-extended/copy/copy.component';
 
 
 @Component({
@@ -36,6 +37,8 @@ export class ObjClassExtendManagementComponent implements OnInit {
   ) { }
   @ViewChild(ObjClassExtendedComponent) _objClassExtendedComponent: ObjClassExtendedComponent;
   @ViewChild(ObjFieldConfigComponent) _objFieldConfigComponent: ObjFieldConfigComponent;
+  @ViewChild(CopyObjClassComponent)
+  copyObjClassModal: CopyObjClassComponent;
   @ViewChild('deleteObjClassModal') deleteObjClassModal: ConfirmModalComponent;
   @ViewChild(CreateObjClassComponent)
   createObjClassModal: CreateObjClassComponent;
@@ -93,6 +96,19 @@ export class ObjClassExtendManagementComponent implements OnInit {
     this._getListPagingObjClassV2(this.selectedObjClass.code);
   }
 
+  handleCopyObjClass() {
+    this.copyObjClassModal.open();
+  }
+
+  handleSubmitCopyObjClass($event) {
+    const data = $event as ObjClassV2Model;
+
+    this.copyObjClassModal.close();
+    if (!data) return;
+
+    this._copyObjClassV2(data);
+  }
+
   handleCreateObjClass() {
     this.createObjClassModal.open('create', this.selectedObjClass);
   }
@@ -142,6 +158,25 @@ export class ObjClassExtendManagementComponent implements OnInit {
         const result = rs as ApiReturnModel;
         if (result.code == 0) {
           this.listObjClassPaging = result.data as ListPagingModel;
+        } else {
+          if (!this._authService.checkInvalidResponse(result))
+            this._toastrService.error(result.message);
+        }
+      },
+      (error) => {
+        this._toastrService.error(error.message);
+      }
+    );
+  }
+
+  private _copyObjClassV2(data: ObjClassV2Model) {
+    this._mainService.cloneObjClassV2(data).subscribe(
+      (rs) => {
+        const result = rs as ApiReturnModel;
+        if (result.code == 0) {
+          if (this.selectedObjClass?.id)
+            this._getListPagingObjClassV2(this.selectedObjClass.code);
+          this._toastrService.success(result.message);
         } else {
           if (!this._authService.checkInvalidResponse(result))
             this._toastrService.error(result.message);

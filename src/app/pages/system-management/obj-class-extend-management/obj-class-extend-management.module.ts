@@ -11,6 +11,7 @@ import { ObjFieldConfigComponent } from './obj-field-config/obj-field-config.com
 import { UpdateComponent } from './obj-field-config/update/update.component';
 import { ConstraintConfigComponent } from './obj-field-config/constraint-config/constraint-config.component';
 import { CreateComponent } from './obj-field-config/create/create.component';
+import { CopyObjClassComponent } from './obj-class-extended/copy/copy.component';
 
 @NgModule({
   declarations: [
@@ -22,6 +23,7 @@ import { CreateComponent } from './obj-field-config/create/create.component';
     ConstraintConfigComponent,
     CreateComponent,
     CreateObjClassComponent,
+    CopyObjClassComponent
   ],
   imports: [
     CommonModule,
