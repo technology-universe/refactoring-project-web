@@ -83,7 +83,7 @@ div.location {
     margin: auto;
 }
 div.chartBox canvas#myChart{
-    height: 95%;
+    height: 95% !important;
     position: absolute;
 }
 .card {
