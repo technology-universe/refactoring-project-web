@@ -1,0 +1,17 @@
+<div class="container-scroller">
+  <!-- version 04/06/2022 -->
+  <!-- <app-navbar *ngIf="showNavbar"></app-navbar> -->
+  <div class="container-fluid page-body-wrapper">
+    <div
+      class="main-panel w-100"
+      style="height: 100vh"
+    >
+      <div [ngClass]="'main-content'">
+        <!-- <app-spinner *ngIf="isLoading"></app-spinner> -->
+        <div class="h-100 overflow-auto">
+          <router-outlet></router-outlet>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,35 @@
+<ng-template #LinkTableMapModal let-modal>
+    <div class="modal-body bg-white p-0" style="height: calc(100vh - 6rem);" *ngIf="!loading">
+        <button style="z-index: 1000;" class="btn btn-action" data-dismiss="modal" aria-label="Close" (click)="close()">
+            <span aria-hidden="true">&times;</span>
+        </button>
+
+        <ng-container *ngIf="childData.code === 'IndustrialClusterEnt'">
+            <selection-inside-layer [existShape]="dataShape" [linkData]="childData" [parent]="parent" [isDetail]="true" [industrialClusterEntList]="industrialClusterEntList"></selection-inside-layer>
+        </ng-container>
+        <ng-container *ngIf="childData.code !== 'IndustrialClusterEnt'">
+            <selection-on-map [existShape]="dataShape" [linkData]="childData" [isDetail]="true"></selection-on-map>
+        </ng-container>
+
+        <div class="info-data">
+            <strong>{{"global-infor" | translate}} {{childData.name}}</strong>
+            <perfect-scrollbar style="height: calc(100% - 3rem);" [config]="scrollbarConfig">
+                <div class="container-fluid">
+                    <div class="row align-items-center" *ngFor="let item of showingFields">
+                        <ng-container>
+                            <div class="col-6">
+                                <label class="title">{{item.name}}:</label>
+                            </div>
+                            <div class="col-6">
+                                <app-content-view
+                                  [objField]="item"
+                                  [value]="item.value"
+                                ></app-content-view>
+                            </div>  
+                        </ng-container>
+                    </div>
+                </div>
+            </perfect-scrollbar>
+        </div>
+    </div>
+</ng-template>

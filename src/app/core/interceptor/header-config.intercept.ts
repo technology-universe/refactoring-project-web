@@ -8,7 +8,7 @@ import { environment } from '@env/environment';
 @Injectable()
 export class HeaderConfigInterceptor implements HttpInterceptor {
   intercept(httpRequest: HttpRequest<any>, next: HttpHandler): Observable<HttpEvent<any>> {
-    const token = CacheAll.getCookie(CacheConst.USER_TOKEN);
+    const token = CacheAll.getCookie(CacheConst.USER_TOKEN) ? CacheAll.getCookie(CacheConst.USER_TOKEN) : environment.IOC_TOKEN;
     let clonedRequest;
     /**
      * But when the data of the body is an instance of FormData, we can assume that we are uploading an file.
