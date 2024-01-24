@@ -1,0 +1,105 @@
+<ng-template #copyObjClassModal let-modal>
+  <div class="modal-header bg-white">
+    <h5 class="modal-title">{{ title | translate }}</h5>
+    <button
+      type="button"
+      class="close"
+      data-dismiss="modal"
+      aria-label="Close"
+      (click)="close()"
+    >
+      <span aria-hidden="true">&times;</span>
+    </button>
+  </div>
+  <div class="modal-body bg-white">
+    <form class="form" [formGroup]="actionFormGroup">
+      <div class="row mb-1 pt-0 pb-0">
+        <label for="code" class="col-form-p col-lg-4 col-md-5 mt-2 pt-2"
+          >{{ 'global_code' | translate
+          }}<required-notify></required-notify>:</label
+        >
+        <div class="col-lg-8 col-md-7">
+          <input
+            [autofocus]
+            type="text"
+            class="form-control form-control-lg"
+            id="newObjClassCode"
+            formControlName="newObjClassCode"
+            placeholder="{{ 'global_code' | translate }}"
+          />
+          <div
+            *ngIf="newObjClassCode.invalid && (newObjClassCode.dirty || newObjClassCode.touched)"
+            class="error-status"
+          >
+            <div *ngIf="newObjClassCode.errors.required">
+              {{ 'validate-code_require' | translate }}
+            </div>
+            <div *ngIf="!newObjClassCode.errors.required && newObjClassCode.invalid">
+              {{ 'validate-code_invalid_alphanumeric' | translate }}
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="row mb-1 pt-0 pb-0">
+        <label for="name" class="col-form-p col-lg-4 col-md-5 mt-2 pt-2"
+          >{{ 'global_name' | translate
+          }}<required-notify></required-notify>:</label
+        >
+        <div class="col-lg-8 col-md-7">
+          <input
+            type="text"
+            class="form-control form-control-lg"
+            id="newObjClassName"
+            formControlName="newObjClassName"
+            placeholder="{{ 'global_name' | translate }}"
+          />
+          <div
+            *ngIf="newObjClassName.invalid && (newObjClassName.dirty || newObjClassName.touched)"
+            class="error-status"
+          >
+            <div *ngIf="newObjClassName.errors.required">
+              {{ 'validate-name_require' | translate }}
+            </div>
+            <div *ngIf="!newObjClassName.errors.required && newObjClassName.invalid">
+              {{ 'validate-name_invalid' | translate }}
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="row mb-1 pt-0 pb-0">
+        <label for="name" class="col-form-p col-lg-4 col-md-5 mt-2 pt-2"
+          >{{ 'obj-class-management_field' | translate
+          }}<required-notify></required-notify>:</label
+        >
+        <div class="col-lg-8 col-md-7">
+          <selectbox-w-search
+            #objClassSelectBox
+            [searchId]="'objClassSelectBox'"
+            [data]="listObjClass"
+            title="{{ 'search-widget-selectbox_title' | translate }}"
+            (onSelect)="handleChangeObjClass($event)"
+            class="boxwidth"
+          >
+          </selectbox-w-search>
+        </div>
+      </div>
+    </form>
+  </div>
+  <div class="modal-footer bg-white">
+    <button
+      type="button"
+      class="btn btn-success mr-2 p-2"
+      [disabled]="actionFormGroup.invalid"
+      (click)="handleSubmit()"
+    >
+      {{ 'global_submit' | translate }}
+    </button>
+    <button
+      type="button"
+      class="btn btn-secondary p-2"
+      (click)="modal.close('Save click')"
+    >
+      {{ 'global_cancel' | translate }}
+    </button>
+  </div>
+</ng-template>

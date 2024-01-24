@@ -35,6 +35,7 @@
         [listObjClassPaging]="listObjClassPaging"
         [listFuncModule]="listFuncModule"
         (onSelected)="handleSelectedObjClass($event)"
+        (onCopy)="handleCopyObjClass()"
         (onCreate)="handleCreateObjClass()"
         (onUpdate)="handleUpdateObjClass($event)"
         (onDelete)="handleDeleteObjClass($event)"
@@ -60,6 +61,11 @@
   [listGroupObjClass]="listGroupObjClass"
   (onSubmit)="handleSubmitObjClass($event)"
 ></create-obj-class>
+
+<copy-obj-class
+  id="copyObjClassModal"
+  (onSubmit)="handleSubmitCopyObjClass($event)"
+></copy-obj-class>
 
 <confirm-modal
   #deleteGroupObjClassModal

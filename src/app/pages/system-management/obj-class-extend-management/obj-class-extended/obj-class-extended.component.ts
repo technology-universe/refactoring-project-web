@@ -35,6 +35,7 @@ export class ObjClassExtendedComponent implements OnInit {
   @Input() listFuncModule: FuncModuleModel[];
   @Input() parentObjClass: ObjClassV2Model;
 
+  @Output() onCopy = new EventEmitter();
   @Output() onCreate = new EventEmitter();
   @Output() onUpdate = new EventEmitter<ObjClassV2Model>();
   @Output() onDelete = new EventEmitter<string>();
@@ -89,6 +90,10 @@ export class ObjClassExtendedComponent implements OnInit {
   handleSearch($event) {
     this.searchKey = decodeURIComponent($event.search_string);
     this.onSearch.emit(this.searchKey);
+  }
+
+  handleCopy() {
+    this.onCopy.emit();
   }
 
   handleCreate() {

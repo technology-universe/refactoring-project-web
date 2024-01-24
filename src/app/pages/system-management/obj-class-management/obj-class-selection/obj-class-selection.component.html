@@ -6,6 +6,13 @@
         <div class="group-right-items">
           <button
             class="btn btn-primary"
+            (click)="handleCopy()"
+            title="{{ 'global_copy' | translate }}"
+          >
+            <em class="mdi mdi-content-copy"></em> {{ 'global_copy' | translate }}
+          </button>
+          <button
+            class="btn btn-primary"
             (click)="handleCreate()"
             title="{{ 'global_create' | translate }}"
           >

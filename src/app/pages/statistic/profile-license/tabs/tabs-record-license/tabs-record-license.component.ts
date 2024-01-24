@@ -68,6 +68,11 @@ export class TabsRecordLicenseComponent implements OnInit {
   //#region Variable
 
   private _dataRecord = null;
+  readonly ALL_ITEM = {
+    code: '',
+    value: '',
+    name: 'Tất cả',
+  };
 
   page: number = 1;
   pageSize: number = 10;

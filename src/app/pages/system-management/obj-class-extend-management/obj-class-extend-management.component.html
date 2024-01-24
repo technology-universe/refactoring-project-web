@@ -26,6 +26,7 @@
               [parentObjClass]="selectedObjClass"
               [listObjClassPaging]="listObjClassPaging"
               [listFuncModule]="listFuncModule"
+              (onCopy)="handleCopyObjClass()"
               (onCreate)="handleCreateObjClass()"
               (onUpdate)="handleUpdateObjClass($event)"
               (onDelete)="handleDeleteObjClass($event)"
@@ -36,6 +37,11 @@
           </div>
     </div>
 </div>
+
+<copy-obj-class
+  id="copyObjClassModal"
+  (onSubmit)="handleSubmitCopyObjClass($event)"
+></copy-obj-class>
 
 <create-obj-class
   id="createObjClassModal"

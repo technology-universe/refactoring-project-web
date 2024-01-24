@@ -5,6 +5,13 @@
         <span>{{ 'criteria-object-field-extended_title' | translate }}</span>
         <div class="group-right-items">
           <button
+            class="btn btn-primary"
+            (click)="handleCopy()"
+            title="{{ 'global_copy' | translate }}"
+          >
+            <em class="mdi mdi-content-copy"></em> {{ 'global_copy' | translate }}
+          </button>
+          <button
             *ngIf="parentObjClass?.type === MODEL_TYPE.Dynamic"
             class="btn btn-primary"
             (click)="handleCreate()"

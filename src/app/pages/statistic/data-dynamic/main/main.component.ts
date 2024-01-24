@@ -489,7 +489,7 @@ export class MainComponent implements OnInit {
 
   handleChangeDistrict($event) {
     this.selectionDistrict = $event?.data?.code;
-    this.selectionWard = null;
+    this.selectionWard = this.ALL_ITEM.code;
     this.listWard = [];
     if (!this.selectionDistrict) return;
     this._getListWardOfDistrictCode();

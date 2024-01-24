@@ -42,6 +42,11 @@ export class AuthGuard
 
   canLoad(): boolean {
     const isLogin = this.authService.isLoginUser();
+    if (!isLogin) {
+      const userSession = CacheAll.getCookie(CacheConst.USER_SESSION);
+      if (userSession) CacheAll.deleteCookie(CacheConst.USER_SESSION);
+      this.routerService.navigate([SystemRoutingEnum.AUTH], {});
+    }
     return isLogin;
   }
 
