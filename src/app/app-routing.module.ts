@@ -15,6 +15,13 @@ const routes: Routes = [
       ),
   },
   {
+    path: SystemRoutingEnum.MAP_IOC,
+    loadChildren: () =>
+      import('./pages/maps-ioc/data-management-ol/data-management.module').then(
+        (m) => m.DataManagementModule
+      ),
+  },
+  {
     path: SystemRoutingEnum.AUTH,
     loadChildren: () =>
       import('./pages/auth/auth.module').then((m) => m.AuthModule),
