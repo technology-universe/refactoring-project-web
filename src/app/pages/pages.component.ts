@@ -16,13 +16,6 @@ import { SidebarParent } from '../shared/models/sidebar.model';
 import { ToastrService } from 'ngx-toastr';
 import { MenuStateService } from '../core/services/state/menu-state.service';
 import { PerfectScrollbarConfigInterface } from 'ngx-perfect-scrollbar';
-import {
-  trigger,
-  state,
-  style,
-  transition,
-  animate,
-} from '@angular/animations';
 import { MessageService } from 'primeng/api';
 import { TermsUserLogsService } from '@app/core/services/terms-privacy-policy/terms-user-logs.service';
 import { PrivacyPolicyService } from '@app/core/services/terms-privacy-policy/privacy-policy.service';
@@ -128,7 +121,9 @@ export class PagesComponent implements OnInit {
           this.menu?.length &&
           this.menu.every((element) => !event.url.includes(element.routerLink))
         ) {
-          document.querySelector('.main-panel')?.classList?.add('w-100');
+          if (!event.url.includes('/sharing/lgsp'))
+            document.querySelector('.main-panel')?.classList?.add('w-100');
+          
           document
             .querySelector('.page-body-wrapper')
             ?.classList?.add('full-page-wrapper');
