@@ -6,7 +6,6 @@ import { TabsCountComponent } from './tabs-count/tabs-count.component';
 import { TranslateModule } from '@ngx-translate/core';
 import { ReusedModule } from '@app/reused/reused.module';
 import { SharedModule } from '@app/shared/shared.module';
-import { ChartsModule } from 'ng2-charts';
 import { TabsRecordDynamicComponent } from './tabs-record-dynamic/tabs-record-dynamic.component';
 
 @NgModule({
@@ -20,7 +19,6 @@ import { TabsRecordDynamicComponent } from './tabs-record-dynamic/tabs-record-dy
     CommonModule,
     SharedModule,
     ReusedModule,
-    ChartsModule,
     TranslateModule.forChild(),
   ],
   exports: [

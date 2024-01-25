@@ -6,7 +6,6 @@ import {
   EventEmitter,
   ViewChild,
 } from '@angular/core';
-import { AutoFormProcess } from '@app/core/lib/auto-form-process';
 import { PubSubService } from '@app/core/services/pub-sub/pub-sub.service';
 import { ParentCmbUIModel } from '@app/reused/shared/models/popup.model';
 import { FieldsService } from '@core/services/fields/fields.service';

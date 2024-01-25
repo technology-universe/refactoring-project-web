@@ -1,15 +1,11 @@
-import { Component, OnInit, ViewChild } from '@angular/core';
+import { Component, OnInit } from '@angular/core';
 import { ApiReturnModel } from '@app/shared/models/global.model';
 import { AuthService } from '@app/core/services/auth/auth.service';
 import { ToastrService } from 'ngx-toastr';
-import { ConfirmModalComponent } from '@app/reused/confirm-modal/confirm-modal.component';
 import { UsersModel } from '../shared/models/user.model';
-import { BasicService } from '@app/core/services/basic/basic.service';
-import { TermsUserLogsService } from '@app/core/services/terms-privacy-policy/terms-user-logs.service';
 import { LayerListService } from '@app/core/services/layerlist/layerlist.service';
 import { PopupConfig } from '@app/reused/shared/config/popup.config';
 import { ObjectFieldModel } from '@app/shared/models/main.model';
-import { getFullYear } from 'ngx-bootstrap/chronos';
 
 @Component({
   selector: 'app-user-agreement-management',

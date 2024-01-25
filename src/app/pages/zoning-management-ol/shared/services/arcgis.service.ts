@@ -3,7 +3,6 @@ import { HttpClient, HttpHeaders } from '@angular/common/http'
 import { Constant } from '@core/constant/api-map/Constant';
 import { CacheAll } from '@core/lib/cache';
 import {
-  ResultSearch,
   IndustrialClusterApi,
   IndustrialCluster,
   ListIndustrialClusterApi,
@@ -15,9 +14,8 @@ import {
   ListMallApi,
   PagingMallApi
 } from '../models/menu'
-import { MappingApi } from '../utils/mapping-api'
 import { Observable } from 'rxjs';
-import { map, retry, catchError } from 'rxjs/operators'
+import { map, catchError } from 'rxjs/operators'
 import { GlobalVariables } from '@app/core/constant/global-variables';
 @Injectable({
   providedIn: 'root'

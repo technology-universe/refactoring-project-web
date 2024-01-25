@@ -8,7 +8,6 @@ import { jsPDF } from 'jspdf';
 import { jsPdfTable } from '@app/pages/statistic/shared/sharemodles/font';
 import * as moment from 'moment';
 import * as fs from 'file-saver';
-import 'chartjs-plugin-datalabels';
 import { GlobalVariables } from '@app/core/constant/global-variables';
 
 

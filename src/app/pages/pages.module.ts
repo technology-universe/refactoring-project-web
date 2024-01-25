@@ -1,7 +1,6 @@
 import { NgModule } from '@angular/core';
 import { ClipboardModule } from 'ngx-clipboard';
 import { NgbModule } from '@ng-bootstrap/ng-bootstrap';
-import { HighchartsChartModule } from 'highcharts-angular';
 
 import { FormsModule, ReactiveFormsModule } from '@angular/forms';
 import { ReusedModule } from '@reused/reused.module';
@@ -24,7 +23,6 @@ import { DialogModule } from 'primeng/dialog';
     FormsModule,
     ReactiveFormsModule,
     ClipboardModule,
-    HighchartsChartModule,
     ReusedModule,
     SharedModule,
     ToastModule,
