@@ -22,7 +22,7 @@ import { CreateComponent } from './create/create.component';
 import { ConfirmModalComponent } from '@app/reused/confirm-modal/confirm-modal.component';
 import { ModelType } from '@app/shared/enums/model-type.enum';
 import { TableStatus } from '@app/shared/enums/table-status.enum';
-import { ActionType } from '@app/shared/enums/event-type.enum';
+import { ActionType } from '@app/shared/enums/action-type.enum';
 
 @Component({
   selector: 'obj-field-config',
