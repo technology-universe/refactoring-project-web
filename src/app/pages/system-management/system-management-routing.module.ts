@@ -167,14 +167,6 @@ const routes: Routes = [
       ),
   },
   {
-    path: 'dynamic-config',
-    canLoad: [AuthGuard],
-    loadChildren: () =>
-      import('./dynamic-config/dynamic-config.module').then(
-        (m) => m.DynamicConfigModule
-      ),
-  },
-  {
     path: 'privacy-policy',
     canLoad: [AuthGuard],
     loadChildren: () =>
