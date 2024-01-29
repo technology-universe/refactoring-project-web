@@ -40,14 +40,6 @@ const routes: Routes = [
           ),
       },
       {
-        path: `${SystemRoutingEnum.DATA_MANAGEMENT}-dynamic`,
-        canLoad: [AuthGuard],
-        loadChildren: () =>
-          import(
-            './maps-dynamic/data-management-ol/data-management.module'
-          ).then((m) => m.DataManagementModule),
-      },
-      {
         path: `${SystemRoutingEnum.DATA_MANAGEMENT}/extended`,
         canLoad: [AuthGuard],
         loadChildren: () =>
