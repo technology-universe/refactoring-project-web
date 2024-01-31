@@ -1,255 +1,38 @@
 <div class="card full-height">
-    <div class="card-body">
-        <div class="detail-page">
-
-            <ngb-tabset #tabset="ngbTabset">
-                <ngb-tab id="group">
-                    <ng-template ngbTabTitle>
-                        {{"permission-perm-obj" | translate}}
-                    </ng-template>
-                    <ng-template ngbTabContent>
-                        <div class="mb-2">
-                            <searchbox [id]='"searchPermissionId"' (onSearch)="searchObjClass($event)"></searchbox>
-                        </div>
-                        <div class="col-12 text-right">
-                            <span class="badge---badge-success"><strong class="font-8">{{'global_amount' | translate }} : {{showingData.length}}</strong></span>
-                        </div>
-                        <div class="table-responsive">
-                            <perfect-scrollbar [config]="scrollbarConfig" style="height: calc(100vh - 23.5em);" *ngIf="showingData.length > 0">
-                                <table class="table table-borderless table-hover" *ngIf="showingData.length > 0">
-                                    <thead class="table-light header-table-fix">
-                                        <tr> 
-                                            <th class="p-0">
-                                                <selectbox [selectedId]="''" [data]="listFuncModules" [title]="selectboxFuncModuleTitle" (onSelect)="onSelectFuncModule($event)"></selectbox>
-                                            </th>
-                                            <th class="pl-0 pr-0" style="min-width: 20px;"></th>
-                                            <th class="index-col text-center">{{'global_view_min' | translate}}</th>
-                                            <th class="index-col text-center">{{'global_create_min' | translate}}</th>
-                                            <th class="index-col text-center">{{'global_update_min' | translate}}</th>
-                                            <th class="index-col text-center">{{'global_delete_min' | translate}}</th>
-                                            <!-- <th class="w-80px">Đồng bộ</th>                         -->
-                                        </tr>
-                                    </thead>
-                                    <tbody *ngIf="showingData.length > 0">
-                                        <tr class="all-header">
-                                            <td><strong>{{'global_all' | translate}}</strong></td>   
-                                            <td class="middle-right"></td>                                  
-                                            <td class="text-center">
-                                                <input [disabled]="!groupPermissionId" type="checkbox" class="form-check-input my-auto" 
-                                                #perm_view_all 
-                                                [checked]="Perm_checkboxAll('view')"
-                                                (change)="Perm_onCheckAll('view', perm_view_all.checked)" name="permissionCheckbox">
-                                            </td>
-                                            <td class="text-center">
-                                                <input [disabled]="!groupPermissionId" type="checkbox" class="form-check-input my-auto" 
-                                                #perm_create_all
-                                                [checked]="Perm_checkboxAll('create')"
-                                                (change)="Perm_onCheckAll('create', perm_create_all.checked)" name="permissionCheckbox">
-                                            </td>
-                                            <td class="text-center">
-                                                <input [disabled]="!groupPermissionId" type="checkbox" class="form-check-input my-auto" 
-                                                #perm_update_all
-                                                [checked]="Perm_checkboxAll('update')"
-                                                (change)="Perm_onCheckAll('update', perm_update_all.checked)" name="permissionCheckbox">
-                                            </td>
-                                            <td class="text-center">
-                                                <input [disabled]="!groupPermissionId" type="checkbox" class="form-check-input my-auto" 
-                                                #perm_delete_all
-                                                [checked]="Perm_checkboxAll('delete')"
-                                                (change)="Perm_onCheckAll('delete', perm_delete_all.checked)" name="permissionCheckbox">
-                                            </td>
-                                        </tr>
-                                        <tr style="height: 45px!important;" *ngFor="let perm of showingData | slice: (page-1) * pageSize : page * pageSize">
-                                            <td >
-                                                {{perm.name}} 
-                                                <br>
-                                                <span class="pathname">{{perm.type}}</span>
-                                            </td>   
-                                            <td class="middle-right">
-                                                <button class="btn btn-action hover-show" title="{{'global_edit' | translate}}" (click)="openUpdateObjClassModal(perm.id)"><span class="mdi mdi-pencil text-primary"></span></button>
-                                            </td>                                  
-                                            <td class="text-center">
-                                                <input [disabled]="Perm_disabled(perm, perm.id, 'view')" type="checkbox" class="form-check-input my-auto" 
-                                                [checked]="Perm_checkBox(perm, perm.id, 'view')" #perm_view 
-                                                (change)="Perm_onCheck(perm, perm_view.checked, perm_create.checked, perm_update.checked, perm_delete.checked)" name="permissionCheckbox">
-                                            </td>
-                                            <td class="text-center">
-                                                <input [disabled]="Perm_disabled(perm, perm.id, 'create')" type="checkbox" class="form-check-input my-auto" 
-                                                [checked]="Perm_checkBox(perm, perm.id, 'create')" #perm_create 
-                                                (change)="Perm_onCheck(perm, perm_view.checked, perm_create.checked, perm_update.checked, perm_delete.checked)" name="permissionCheckbox">
-                                            </td>
-                                            <td class="text-center">
-                                                <input [disabled]="Perm_disabled(perm, perm.id, 'update')" type="checkbox" class="form-check-input my-auto" 
-                                                [checked]="Perm_checkBox(perm, perm.id, 'update')" #perm_update 
-                                                (change)="Perm_onCheck(perm, perm_view.checked, perm_create.checked, perm_update.checked, perm_delete.checked)" name="permissionCheckbox">
-                                            </td>
-                                            <td class="text-center">
-                                                <input [disabled]="Perm_disabled(perm, perm.id, 'delete')" type="checkbox" class="form-check-input my-auto" 
-                                                [checked]="Perm_checkBox(perm, perm.id, 'delete')" #perm_delete 
-                                                (change)="Perm_onCheck(perm, perm_view.checked, perm_create.checked, perm_update.checked, perm_delete.checked)" name="permissionCheckbox">
-                                            </td>
-                                            <!-- <td class="text-center">
-                                                <input [disabled]="!groupPermissionId || Perm_disabled(perm.permission_action.sync)" type="checkbox" class="form-check-input my-auto" [checked]="Perm_checkBox(perm.permission_action.sync)" #perm_sync (change)="Perm_onCheck(perm, 'sync', perm_sync.checked)" name="permissionCheckbox">
-                                            </td> -->
-                                        </tr>
-                                    </tbody> 
-                                </table>
-                            </perfect-scrollbar>
-                            <div class="mt-2" *ngIf="showingData.length == 0">
-                                <em class="not-found-content">{{'global_not-found' | translate}}</em>
-                            </div>
-                            <div class="card-footer">
-                                <ngb-pagination [(page)]="page" [pageSize]="pageSize" [collectionSize]="showingData.length" [boundaryLinks]="true" aria-label="Default pagination" class="pt-3 pagination-rounded d-flex justify-content-end"  [maxSize]="3" [rotate]="true" [ellipses]="false" *ngIf="showingData.length > 0"></ngb-pagination> 
-                            </div>
-                        </div>
-                    </ng-template>
-                </ngb-tab>
-                <ngb-tab id="menu">
-                    <ng-template ngbTabTitle>
-                        Menu
-                    </ng-template>
-                    <ng-template ngbTabContent>
-                        <div class="mb-2">
-                            <searchbox [id]='"searchMenuId"' (onSearch)="searchMenu($event)"></searchbox>
-                        </div>
-                        <div class="row">
-                            <div class="col-6 text-left">
-                                <div class="group-left-items">
-                                    <button class="btn btn-primary" (click)="openCreateModal()" title="{{'global_create' | translate}}"><em class="mdi mdi-plus"></em> {{'global_create' | translate}}</button>
-                                </div>
-                            </div>
-                            <div class="col-6 text-right">
-                                <span class="badge---badge-success"><strong class="font-8">{{'global_amount' | translate }} : {{totalMenu}}</strong></span>
-                            </div>
-                        </div>
-                        <p-treeTable #menuTreeTable
-                        [scrollable]="true"
-                        [value]="treeNodes"
-                        [columns]="cols"
-                        [style]="{width:'100%', height: 'calc(100vh - 18.2em)', 'padding-bottom': '3em'}"
-                        [scrollHeight]="'flex'"
-                        [paginator]="true"
-                        [rows]="pageSize"
-                        [alwaysShowPaginator]="false"
-                        selectionMode="checkbox" [(selection)]="selectedNodes"
-                        (onFilter)="onFilterMenu($event)"
-                        dataKey="id"
-                        (onNodeSelect)="nodeSelect($event)" (onNodeUnselect)="nodeUnselect($event)" class="p-treetable-sm">
-                            <ng-template pTemplate="colgroup" let-columns>
-                                <colgroup>
-                                    <col style="width:100px">
-                                    <col *ngFor="let col of columns" [style]="{width:col.size}">
-                                    <col style="width:120px">
-                                    <col style="width:100px">
-                                </colgroup>
-                            </ng-template>
-                            <ng-template pTemplate="header" let-columns>
-                                <tr *ngIf="totalMenu > 0">
-                                    <th class="text-center">{{'hide-show' | translate}}</th>
-                                    <ng-container *ngFor="let col of columns">
-                                        <th class="text-center">
-                                            {{col.header}}
-                                        </th>
-                                    </ng-container>
-                                    <th class="text-center">{{'permission-menu_perm_active_status' | translate}}</th>
-                                    <th class="text-center">{{'global_action' | translate}}</th>
-                                </tr>
-                            </ng-template>
-                            <ng-template pTemplate="body" let-rowNode let-rowData="rowData" let-columns="columns">
-                                <tr *ngIf="totalMenu > 0">
-                                    <td class="text-center">
-                                        <p-treeTableCheckbox [value]="rowNode" [disabled]="rowNode.node.data.allowPerm == 0 || rowNode.node.data.allowPerm == 2 || !groupPermissionId"></p-treeTableCheckbox>
-                                    </td>
-                                    <ng-container *ngFor="let col of columns; let i = index">
-                                        <td [ngClass]="{'text-center': col.field === 'seq'}">
-                                            <p-treeTableToggler [rowNode]="rowNode" *ngIf="i == 0"></p-treeTableToggler>
-                                            {{rowData[col.field]}}
-                                        </td>
-                                    </ng-container>
-                                    <td class="text-center">
-                                        <ng-container *ngIf="rowData && rowData['active'] === 1">
-                                            <button class="btn btn-action" title="{{'permission-menu_perm_active' | translate}}" (click)="handleInactiveMenu(rowNode)">
-                                                <span class="mdi mdi-play text-success"></span>
-                                            </button>
-                                        </ng-container>
-                                        <ng-container *ngIf="rowData && rowData['active'] !== 1">
-                                            <button class="btn btn-action" title="{{'permission-menu_perm_inactive' | translate}}" (click)="handleActiveMenu(rowNode)">
-                                                <span class="mdi mdi-pause text-danger"></span>
-                                            </button>
-                                        </ng-container>
-                                    </td>
-                                    <td class="text-center">
-                                        <button class="btn btn-action" title="{{'global_edit' | translate}}" (click)="editMenu(rowNode)">
-                                            <span class="mdi mdi-pencil text-primary"></span>
-                                        </button>
-                                        <button class="btn btn-action" title="{{'global_delete' | translate}}" (click)="openDeleteModal(rowData.id)">
-                                            <span class="mdi mdi-delete text-danger"></span>
-                                        </button>
-                                    </td>
-                                </tr>
-                            </ng-template>
-                        </p-treeTable>
-                        <div class="mt-2" *ngIf="totalMenu === 0">
-                            <em class="not-found-content">{{'global_not-found' | translate}}</em>
-                        </div>
-                        <!-- <ngb-pagination [(page)]="pageMenu" [pageSize]="pageSize" [collectionSize]="menu.length" [boundaryLinks]="true" aria-label="Default pagination" class="pt-1 pagination-rounded d-flex justify-content-end" [maxSize]="3" [rotate]="true" [ellipses]="false" (pageChange)="onPageChange($event)" *ngIf="menu?.length > 0"></ngb-pagination> -->
-                    </ng-template> 
-                </ngb-tab>
-                <ngb-tab id="area">
-                    <ng-template ngbTabTitle>
-                        {{"permission-perm-area" | translate}}
-                    </ng-template>
-                    <ng-template ngbTabContent>
-                        <div class="mb-2">
-                            <searchbox [id]='"searchPermissionAreaId"' (onSearch)="searchArea($event)"></searchbox>
-                        </div>
-                        <div class="col-12 text-right">
-                            <span class="badge---badge-success"><strong class="font-8">{{'global_amount' | translate }} : {{listArea.length}}</strong></span>
-                        </div>
-                        <div class="table-responsive">
-                            <perfect-scrollbar [config]="scrollbarConfig" style="height: calc(100vh - 23.5em);" *ngIf="listArea.length > 0">
-                                <table class="table table-borderless table-hover" *ngIf="listArea.length > 0">
-                                    <thead class="table-light header-table-fix">
-                                        <tr> 
-                                            <th class="index-col p-0">{{'category-district' | translate}}</th>
-                                            <th class="index-col text-center">{{'global_authorize' | translate}}</th>
-                                        </tr>
-                                    </thead>
-                                    <tbody *ngIf="listArea.length > 0">
-                                        <tr class="all-header">
-                                            <td><strong>{{'global_all' | translate}}</strong></td>
-                                            <td class="text-center">
-                                                <input [disabled]="!groupPermissionId" type="checkbox" class="form-check-input my-auto" 
-                                                #perm_area_view_all 
-                                                [checked]="Perm_area_checkboxAll()"
-                                                (change)="Perm_area_onCheckAll(perm_area_view_all.checked)" name="permissionAreaCheckbox">
-                                            </td>
-                                        </tr>
-                                        <tr style="height: 45px!important;" *ngFor="let area of listArea | slice: (pageArea-1) * pageAreaSize : pageArea * pageAreaSize">
-                                            <td>{{area.name}}</td>
-                                            <td class="text-center">
-                                                <input [disabled]="!this.groupPermissionId" type="checkbox" class="form-check-input my-auto" 
-                                                [checked]="Perm_area_checkBox(area, area.id)" #perm_area_view 
-                                                (change)="Perm_area_onCheck(area, perm_area_view.checked)" name="permissionAreaCheckbox">
-                                            </td>
-                                        </tr>
-                                    </tbody> 
-                                </table>
-                            </perfect-scrollbar>
-                            <div class="mt-2" *ngIf="listArea.length == 0">
-                                <em class="not-found-content">{{'global_not-found' | translate}}</em>
-                            </div>
-                            <div class="card-footer">
-                                <ngb-pagination [(page)]="pageArea" [pageSize]="pageAreaSize" [collectionSize]="listArea.length" [boundaryLinks]="true" aria-label="Default pagination" class="pt-3 pagination-rounded d-flex justify-content-end"  [maxSize]="3" [rotate]="true" [ellipses]="false" *ngIf="listArea.length > 0"></ngb-pagination> 
-                            </div>
-                        </div>
-                    </ng-template>
-                </ngb-tab>
-            </ngb-tabset>
-            
-        </div>
+  <div class="card-body">
+    <div class="detail-page">
+      <ngb-tabset #tabset="ngbTabset">
+        <ngb-tab id="group">
+          <ng-template ngbTabTitle>
+            {{ 'permission-perm-obj' | translate }}
+          </ng-template>
+          <ng-template ngbTabContent>
+            <func-module-permission
+              [selectedGroupPermission]="selectedGroupPermission"
+              [groupPermissionId]="groupPermissionId"
+            ></func-module-permission>
+          </ng-template>
+        </ngb-tab>
+        <ngb-tab id="menu">
+          <ng-template ngbTabTitle> Menu </ng-template>
+          <ng-template ngbTabContent>
+            <menu-permission
+              [groupPermissionId]="groupPermissionId"
+            ></menu-permission>
+          </ng-template>
+        </ngb-tab>
+        <ngb-tab id="area">
+          <ng-template ngbTabTitle>
+            {{ 'permission-perm-area' | translate }}
+          </ng-template>
+          <ng-template ngbTabContent>
+            <area-permission
+              [selectedGroupPermission]="selectedGroupPermission"
+              [groupPermissionId]="groupPermissionId"
+            ></area-permission>
+          </ng-template>
+        </ngb-tab>
+      </ngb-tabset>
     </div>
+  </div>
 </div>
-<create-permission-obj (onClick)="submitActionObjClass($event)"></create-permission-obj>
-<create-menu-permission (onClick)="submitActionMenu($event)" [listMenu]="menu"></create-menu-permission>
-<confirm-modal (onClick)="submitDelete($event)" [title]="title" [content]="subTitle" [type]="modalType"></confirm-modal>

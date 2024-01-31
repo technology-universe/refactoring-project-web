@@ -12,12 +12,19 @@ import { PermissionComponent } from './permission/permission.component';
 import { UserPermissionComponent } from './user-permission/user-permission.component';
 import { TreeModule } from 'primeng/tree';
 import { TreeTableModule } from 'primeng/treetable';
+import { CheckboxModule } from 'primeng/checkbox';
 import { CreateMenuPermissionComponent } from './create-menu-permission/create-menu-permission.component';
 import { DetailUserComponent } from './user-permission/detail-user/detail-user.component';
+import { FuncModulePermissionComponent } from './func-module-permission/func-module-permission.component';
+import { AreaPermissionComponent } from './area-permission/area-permission.component';
+import { MenuPermissionComponent } from './menu-permission/menu-permission.component';
 
 @NgModule({
   declarations: [
     MainComponent,
+    FuncModulePermissionComponent,
+    AreaPermissionComponent,
+    MenuPermissionComponent,
     CreateGroupPermissionComponent,
     CreatePermissionObjComponent,
     GroupPermissionComponent,
@@ -33,6 +40,7 @@ import { DetailUserComponent } from './user-permission/detail-user/detail-user.c
     ReusedModule,
     TreeModule,
     TreeTableModule,
+    CheckboxModule,
   ],
   exports: [
     MainComponent,

@@ -1,0 +1,303 @@
+<div class="mb-2">
+  <searchbox
+    pInputText
+    [id]="'searchPermissionId'"
+    (input)="tt.filterGlobal($event.target.value, 'contains')"
+  ></searchbox>
+</div>
+<div class="col-12 text-right">
+  <button
+    class="btn btn-success float-left"
+    *ngIf="listChangedPermission?.length > 0"
+    (click)="handleSubmit($event)"
+  >
+    <span class="mdi mdi-content-save"></span> {{ 'global_submit' | translate }}
+  </button>
+  <span class="badge---badge-success"
+    ><strong class="font-8"
+      >{{ 'global_amount' | translate }} :
+      {{ calculateTotalRecords(tt) ? calculateTotalRecords(tt) : 0 }}</strong
+    ></span
+  >
+</div>
+<!-- <div class="table-responsive">
+  <perfect-scrollbar
+    [config]="scrollbarConfig"
+    style="height: calc(100vh - 23.5em)"
+    *ngIf="showingData.length > 0"
+  >
+    <table
+      class="table table-borderless table-hover"
+      *ngIf="showingData.length > 0"
+    >
+      <thead class="table-light header-table-fix">
+        <tr>
+          <th class="p-0">
+            <selectbox
+              [selectedId]="''"
+              [data]="listFuncModules"
+              [title]="selectboxFuncModuleTitle"
+              (onSelect)="handleSelectFuncModule($event)"
+            ></selectbox>
+          </th>
+          <th class="pl-0 pr-0" style="min-width: 20px"></th>
+          <th class="index-col text-center">
+            {{ 'global_view_min' | translate }}
+          </th>
+          <th class="index-col text-center">
+            {{ 'global_create_min' | translate }}
+          </th>
+          <th class="index-col text-center">
+            {{ 'global_update_min' | translate }}
+          </th>
+          <th class="index-col text-center">
+            {{ 'global_delete_min' | translate }}
+          </th>
+        </tr>
+      </thead>
+      <tbody *ngIf="showingData.length > 0">
+        <tr class="all-header">
+          <td>
+            <strong>{{ 'global_all' | translate }}</strong>
+          </td>
+          <td class="middle-right"></td>
+          <td class="text-center">
+            <input
+              [disabled]="!groupPermissionId"
+              type="checkbox"
+              class="form-check-input my-auto"
+              #perm_view_all
+              [checked]="isCheckAll(MODAL_TYPE.View)"
+              (change)="handleCheckAll(MODAL_TYPE.View, perm_view_all.checked)"
+              name="permissionCheckbox"
+            />
+          </td>
+          <td class="text-center">
+            <input
+              [disabled]="!groupPermissionId"
+              type="checkbox"
+              class="form-check-input my-auto"
+              #perm_create_all
+              [checked]="isCheckAll(MODAL_TYPE.Create)"
+              (change)="
+                handleCheckAll(MODAL_TYPE.Create, perm_create_all.checked)
+              "
+              name="permissionCheckbox"
+            />
+          </td>
+          <td class="text-center">
+            <input
+              [disabled]="!groupPermissionId"
+              type="checkbox"
+              class="form-check-input my-auto"
+              #perm_update_all
+              [checked]="isCheckAll(MODAL_TYPE.Update)"
+              (change)="
+                handleCheckAll(MODAL_TYPE.Update, perm_update_all.checked)
+              "
+              name="permissionCheckbox"
+            />
+          </td>
+          <td class="text-center">
+            <input
+              [disabled]="!groupPermissionId"
+              type="checkbox"
+              class="form-check-input my-auto"
+              #perm_delete_all
+              [checked]="isCheckAll(MODAL_TYPE.Delete)"
+              (change)="
+                handleCheckAll(MODAL_TYPE.Delete, perm_delete_all.checked)
+              "
+              name="permissionCheckbox"
+            />
+          </td>
+        </tr>
+        <tr
+          style="height: 45px !important"
+          *ngFor="
+            let perm of showingData
+              | slice : (page - 1) * pageSize : page * pageSize
+          "
+        >
+          <td>
+            {{ perm.name }}
+            <br />
+            <span class="pathname">{{ perm.type }}</span>
+          </td>
+          <td class="middle-right">
+            <button
+              class="btn btn-action hover-show"
+              title="{{ 'global_edit' | translate }}"
+              (click)="handleOpenUpdateObjClassModal(perm.id)"
+            >
+              <span class="mdi mdi-pencil text-primary"></span>
+            </button>
+          </td>
+          <td class="text-center">
+            <input
+              [disabled]="isDisable(perm, perm.id, MODAL_TYPE.View)"
+              type="checkbox"
+              class="form-check-input my-auto"
+              [checked]="isCheck(perm, perm.id, MODAL_TYPE.View)"
+              #perm_view
+              (change)="
+                handleCheck(
+                  perm,
+                  perm_view.checked,
+                  perm_create.checked,
+                  perm_update.checked,
+                  perm_delete.checked
+                )
+              "
+              name="permissionCheckbox"
+            />
+          </td>
+          <td class="text-center">
+            <input
+              [disabled]="isDisable(perm, perm.id, MODAL_TYPE.Create)"
+              type="checkbox"
+              class="form-check-input my-auto"
+              [checked]="isCheck(perm, perm.id, MODAL_TYPE.Create)"
+              #perm_create
+              (change)="
+                handleCheck(
+                  perm,
+                  perm_view.checked,
+                  perm_create.checked,
+                  perm_update.checked,
+                  perm_delete.checked
+                )
+              "
+              name="permissionCheckbox"
+            />
+          </td>
+          <td class="text-center">
+            <input
+              [disabled]="isDisable(perm, perm.id, MODAL_TYPE.Update)"
+              type="checkbox"
+              class="form-check-input my-auto"
+              [checked]="isCheck(perm, perm.id, MODAL_TYPE.Update)"
+              #perm_update
+              (change)="
+                handleCheck(
+                  perm,
+                  perm_view.checked,
+                  perm_create.checked,
+                  perm_update.checked,
+                  perm_delete.checked
+                )
+              "
+              name="permissionCheckbox"
+            />
+          </td>
+          <td class="text-center">
+            <input
+              [disabled]="isDisable(perm, perm.id, MODAL_TYPE.Delete)"
+              type="checkbox"
+              class="form-check-input my-auto"
+              [checked]="isCheck(perm, perm.id, MODAL_TYPE.Delete)"
+              #perm_delete
+              (change)="
+                handleCheck(
+                  perm,
+                  perm_view.checked,
+                  perm_create.checked,
+                  perm_update.checked,
+                  perm_delete.checked
+                )
+              "
+              name="permissionCheckbox"
+            />
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </perfect-scrollbar>
+  <div class="mt-2" *ngIf="showingData.length == 0">
+    <em class="not-found-content">{{ 'global_not-found' | translate }}</em>
+  </div>
+  <div class="card-footer">
+    <ngb-pagination
+      [(page)]="page"
+      [pageSize]="pageSize"
+      [collectionSize]="showingData.length"
+      [boundaryLinks]="true"
+      aria-label="Default pagination"
+      class="pt-3 pagination-rounded d-flex justify-content-end"
+      [maxSize]="3"
+      [rotate]="true"
+      [ellipses]="false"
+      *ngIf="showingData.length > 0"
+    ></ngb-pagination>
+  </div>
+</div> -->
+<p-treeTable
+  #tt
+  [value]="listObjClassNode"
+  [columns]="cols"
+  [paginator]="true"
+  [rows]="pageSize"
+>
+  <ng-template pTemplate="colgroup" let-columns>
+    <colgroup>
+      <col *ngFor="let col of columns" [ngStyle]="{ width: col.width }" />
+    </colgroup>
+  </ng-template>
+  <ng-template pTemplate="header" let-columns>
+    <tr>
+      <ng-container *ngFor="let col of columns; let i = index">
+        <th *ngIf="i === 0">
+          <selectbox
+            [selectedId]="''"
+            [data]="listFuncModules"
+            [title]="selectboxFuncModuleTitle"
+            (onSelect)="handleSelectFuncModule($event, tt)"
+          ></selectbox>
+        </th>
+        <th *ngIf="i > 0" class="text-center">
+          {{ col.header }}
+          <p-checkbox
+            *ngIf="col.type === 'checkbox'"
+            binary="true"
+            [disabled]="!groupPermissionId"
+            [ngModel]="checkAll[col.field]"
+            (ngModelChange)="handleCheckAllPermission($event, col.field, tt)"
+          ></p-checkbox>
+        </th>
+      </ng-container>
+    </tr>
+  </ng-template>
+  <ng-template
+    pTemplate="body"
+    let-rowNode
+    let-rowData="rowData"
+    let-columns="columns"
+    let-rowIndex="rowIndex"
+  >
+    <tr>
+      <ng-container *ngFor="let col of columns; let i = index">
+        <td [ngClass]="{ 'text-center': i > 0 }">
+          <ng-container *ngIf="i === 0">
+            <p-treeTableToggler [rowNode]="rowNode"></p-treeTableToggler>
+            <strong>{{ displayRowIndex(rowNode.node, tt) }}.&nbsp;</strong>
+            {{ rowData ? rowData[col.field] : '' }}
+          </ng-container>
+          <ng-container *ngIf="i > 0">
+            <p-checkbox
+              binary="true"
+              [disabled]="!groupPermissionId"
+              [ngModel]="rowData[col.field]"
+              (ngModelChange)="
+                handleCheckPermission($event, col.field, rowNode.node)
+              "
+            ></p-checkbox>
+          </ng-container>
+        </td>
+      </ng-container>
+    </tr>
+  </ng-template>
+</p-treeTable>
+
+<create-permission-obj
+  (onClick)="handleSubmitUpdateObjClass($event)"
+></create-permission-obj>

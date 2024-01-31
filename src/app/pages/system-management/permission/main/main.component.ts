@@ -1,39 +1,30 @@
-import { Component, OnInit, ViewChild } from '@angular/core';
-import { _PermissionModel, GroupPermissionModel } from '../../shared/models/permission.model';
-
-import { PermissionComponent } from '../permission/permission.component';
-import { UserPermissionComponent } from '../user-permission/user-permission.component';
+import { Component, OnInit } from '@angular/core';
+import {
+  _PermissionModel,
+  GroupPermissionModel,
+} from '../../shared/models/permission.model';
 
 @Component({
   selector: 'app-main',
   templateUrl: './main.component.html',
-  styleUrls: ['./main.component.scss']
+  styleUrls: ['./main.component.scss'],
 })
 export class MainComponent implements OnInit {
   //group permission
   groupPermissionId: string;
   selectedGroupPermission: GroupPermissionModel;
 
-  //child component
-  @ViewChild(PermissionComponent) ObjClassPermComp;
-  @ViewChild(UserPermissionComponent) UserPermComp;
+  constructor() {}
 
-  constructor() { }
+  ngOnInit(): void {}
 
-  ngOnInit(): void {
-  }
-
-  onSelectGroupPermission(groupPerm: GroupPermissionModel){    
+  onSelectGroupPermission(groupPerm: GroupPermissionModel) {
     this.selectedGroupPermission = groupPerm;
     this.groupPermissionId = this.selectedGroupPermission.id;
-    this.ObjClassPermComp.onSelectedGroupPermission(groupPerm);
-    this.UserPermComp.onSelectedGroupPermission(groupPerm);
   }
 
-  onDeleteGroupPermission(){
+  onDeleteGroupPermission() {
     this.selectedGroupPermission = null;
-    this.groupPermissionId = "";
-    this.ObjClassPermComp.onDeleteGroupPermission();
-    this.UserPermComp.onDeleteGroupPermission();
+    this.groupPermissionId = '';
   }
 }
