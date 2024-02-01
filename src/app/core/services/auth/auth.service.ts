@@ -114,7 +114,7 @@ export class AuthService {
   }
 
   getCurrentRole(): string {
-    return this.userDetail?.role?.code ?? (environment.IOC_TOKEN ? 'ioc' : undefined);
+    return this.userDetail?.role?.code;
   }
 
   getCurrentUser() {

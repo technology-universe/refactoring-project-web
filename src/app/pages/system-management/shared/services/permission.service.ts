@@ -185,6 +185,11 @@ export class PermissionService {
     const url = this.systemApiUrl.concat(Constant.SM_PERM_UPDATE);    
     return this.http.put(url, data);
   }
+
+  Perm_update_list( data: PermissionActionModel[]){
+    const url = this.systemApiUrl.concat(Constant.SM_PERM_UPDATE_LIST);    
+    return this.http.put(url, data);
+  }
   //#endregion
   //#region UP_User Permission
   UP_getListByGroupPermission(id: string, searchKey: string){

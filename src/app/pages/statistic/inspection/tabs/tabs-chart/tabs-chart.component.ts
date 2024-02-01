@@ -2,13 +2,11 @@ import { Component, ElementRef, Input, OnInit, ViewChild } from '@angular/core';
 import { Workbook } from 'exceljs';
 import { jsPDF } from 'jspdf';
 import { jsPdfTable } from '../../../shared/sharemodles/font';
-import { Label } from 'ng2-charts';
 import * as fs from 'file-saver';
 import { Chart } from 'chart.js';
 import { criteria } from '../../../shared/sharemodles/models';
 import * as moment from 'moment';
 import { PerfectScrollbarConfigInterface } from 'ngx-perfect-scrollbar';
-import 'chartjs-plugin-datalabels';
 import { GlobalVariables } from '@app/core/constant/global-variables';
 
 export const backGroundColor = [
@@ -58,7 +56,7 @@ export class TabsChartComponent implements OnInit {
   titleChart: string;
   dataTable = [];
   allDataTable = [];
-  barChartLabels: Label[] = [];
+  barChartLabels = [];
   barChartData = [];
   statistic = [];
   objectClass: string;

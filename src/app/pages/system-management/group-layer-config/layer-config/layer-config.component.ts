@@ -12,18 +12,17 @@ import {
 import { ToastrService } from 'ngx-toastr';
 import { AuthService } from '@app/core/services/auth/auth.service';
 import { TranslateService } from '@ngx-translate/core';
-import { LayerListService } from '@core/services/layerlist/layerlist.service';
 import { ApiReturnModel } from '@shared/models/global.model';
 import { ConfirmModalComponent } from '@reused/confirm-modal/confirm-modal.component';
 import { PerfectScrollbarConfigInterface } from 'ngx-perfect-scrollbar';
-import { Basic } from '@app/core/lib/basic';
 import { UpdateLayerModalComponent } from './update-layer-modal/update-layer-modal.component';
 import { LayerStatusComponent } from './layer-status/layer-status.component';
-import { Router } from '@angular/router';
 import { Location } from '@angular/common';
-import { collapseTextChangeRangesAcrossMultipleVersions } from 'typescript';
 import { ObjClassV2Model } from '@app/shared/models/main.model';
-import { MainService } from '@app/core/services/main/main.service';
+import { DynamicService } from '@app/core/services/dynamic/dynamic.service';
+import { ActionType } from '@app/shared/enums/action-type.enum';
+import { LayerListService } from '@app/core/services/layerlist/layerlist.service';
+import { StatusType } from '@app/shared/enums/status.type.enum';
 @Component({
   selector: 'layer-config',
   templateUrl: './layer-config.component.html',
@@ -78,6 +77,7 @@ export class LayerConfigComponent implements OnInit {
     private _toastrService: ToastrService,
     private _translateService: TranslateService,
     private _location: Location,
+    private _dynamicService: DynamicService,
     private _layerListService: LayerListService
   ) {}
 
@@ -99,24 +99,24 @@ export class LayerConfigComponent implements OnInit {
   }
 
   async handleChangeTab($event) {
-    this.isShow = $event.nextId == 'show' ? true : false;
+    this.isShow = $event.nextId == ActionType.Show ? true : false;
   }
 
   handleAction(action: any) {
     switch (action.action) {
-      case 'detail':
+      case ActionType.Detail:
         this.handleOpenDetail(action.layer);
         break;
-      case 'update':
+      case ActionType.Update:
         this.handleOpenUpdateModal(action.layer);
         break;
-      case 'delete':
+      case ActionType.Delete:
         this.handleOpenDeleteModal(action.layer);
         break;
-      case 'show':
+      case ActionType.Show:
         this.showLayer(action.layer);
         break;
-      case 'hide':
+      case ActionType.Hide:
         this.hideLayer(action.layer);
         break;
       default:
@@ -125,7 +125,11 @@ export class LayerConfigComponent implements OnInit {
   }
 
   hanelOpenCreateModal() {
-    this._updateLayerModal.open(this.selectedGroup.code, null, 'create');
+    this._updateLayerModal.open(
+      this.selectedGroup.code,
+      null,
+      ActionType.Create
+    );
   }
 
   handleOpenDetail(layer: any) {
@@ -137,7 +141,11 @@ export class LayerConfigComponent implements OnInit {
   }
 
   handleOpenUpdateModal(layer: any) {
-    this._updateLayerModal.open(this.selectedGroup.code, layer, 'update');
+    this._updateLayerModal.open(
+      this.selectedGroup.code,
+      layer,
+      ActionType.Update
+    );
   }
 
   handleOpenDeleteModal(layer: any) {
@@ -149,7 +157,7 @@ export class LayerConfigComponent implements OnInit {
   }
 
   handleSubmitUpdate($event) {
-    if ($event.action == 'create') {
+    if ($event.action == ActionType.Create) {
       this._createObjClassV2($event.layer);
     } else {
       this._updateObjClassV2($event.layer, $event.action);
@@ -165,7 +173,7 @@ export class LayerConfigComponent implements OnInit {
     const layer = $event as ObjClassV2Model;
     if (!layer) return;
 
-    layer.status.code = '2';
+    layer.status.code = StatusType.Deactive;
     this._deleteObjClassV2(layer);
   }
 
@@ -173,8 +181,8 @@ export class LayerConfigComponent implements OnInit {
 
   //#region Data
 
-  private _createObjClassV2(data: ObjClassV2Model) {
-    this._layerListService.createStatusLayer(data).subscribe(
+  private _createObjClassV2(data: any) {
+    this._dynamicService.createObjectClass(data).subscribe(
       (rs) => {
         const result = rs as ApiReturnModel;
         if (result.code == 0) {
@@ -194,25 +202,25 @@ export class LayerConfigComponent implements OnInit {
     );
   }
 
-  private _updateObjClassV2(data: ObjClassV2Model, action: string) {
+  private _updateObjClassV2(data: any, action: string) {
     this._layerListService.updateStatusLayer(data).subscribe(
       (rs) => {
         const result = rs as ApiReturnModel;
         if (result.code == 0) {
-          if (action == 'update') {
+          if (action == ActionType.Update) {
             this._toastrService.success(
               this._translateService.instant('layer-config_update_success')
             );
-            this._updateLayerModal.close(); // lỗi
+            this._updateLayerModal?.close(); // lỗi
           }
-          if (action == 'show') {
+          if (action == ActionType.Show) {
             this._toastrService.success(
               this._translateService.instant(
                 'layer-config_update_on_status_success'
               )
             );
           }
-          if (action == 'hide') {
+          if (action == ActionType.Hide) {
             this._toastrService.success(
               this._translateService.instant(
                 'layer-config_update_off_status_success'
@@ -256,90 +264,6 @@ export class LayerConfigComponent implements OnInit {
     );
   }
 
-  // create(layer: any) {
-  //   this._layerListService.createStatusLayer(layer).subscribe(
-  //     (rs) => {
-  //       let result = rs as ApiReturnModel;
-  //       if (result.code == 0) {
-  //         this._toastrService.success(
-  //           this._translateService.instant('layer-config_create_success')
-  //         );
-  //         this._updateLayerModal.close();
-  //         this.onActionSuccess.emit(this.selectedGroup);
-  //       } else {
-  //         if (!this._authService.checkInvalidResponse(result))
-  //           this._toastrService.error(result.message);
-  //       }
-  //     },
-  //     (error) => {
-  //       this._toastrService.error(error.message);
-  //     }
-  //   );
-  // }
-
-  // update(layer: any, action: string) {
-  //   this._layerListService.updateStatusLayer(layer).subscribe(
-  //     (rs) => {
-  //       let result = rs as ApiReturnModel;
-  //       if (result.code == 0) {
-  //         if (action == 'update') {
-  //           this._toastrService.success(
-  //             this._translateService.instant('layer-config_update_success')
-  //           );
-  //           this._updateLayerModal.close(); // lỗi
-  //         }
-  //         if (action == 'show') {
-  //           this._toastrService.success(
-  //             this._translateService.instant(
-  //               'layer-config_update_on_status_success'
-  //             )
-  //           );
-  //         }
-  //         if (action == 'hide') {
-  //           this._toastrService.success(
-  //             this._translateService.instant(
-  //               'layer-config_update_off_status_success'
-  //             )
-  //           );
-  //         }
-  //         // reload layer
-
-  //         this.onActionSuccess.emit(this.selectedGroup);
-  //       } else {
-  //         if (!this._authService.checkInvalidResponse(result))
-  //           this._toastrService.error(result.message);
-  //       }
-  //     },
-  //     (error) => {
-  //       this._toastrService.error(error.message);
-  //     }
-  //   );
-  // }
-
-  // delete(layer: any) {
-  //   layer.status.code = '2';
-  //   this._layerListService.updateStatusLayer(layer).subscribe(
-  //     (rs) => {
-  //       let result = rs as ApiReturnModel;
-  //       if (result.code == 0) {
-  //         this._toastrService.success(
-  //           this._translateService.instant(
-  //             'group_layer-group_config_delete_success'
-  //           )
-  //         );
-  //         this._deleteModal.close();
-  //         this.onActionSuccess.emit(this.selectedGroup);
-  //       } else {
-  //         if (!this._authService.checkInvalidResponse(result))
-  //           this._toastrService.error(result.message);
-  //       }
-  //     },
-  //     (error) => {
-  //       this._toastrService.error(error.message);
-  //     }
-  //   );
-  // }
-
   //#endregion
 
   //#region Method
@@ -359,7 +283,7 @@ export class LayerConfigComponent implements OnInit {
       this.selectedGroup?.childrend
         ?.filter((item) => {
           return (
-            item?.status?.code == '1' &&
+            item?.status?.code == StatusType.Show &&
             (item?.name?.toLowerCase()?.includes(this.searchKey) ||
               item?.code?.toLowerCase()?.includes(this.searchKey))
           );
@@ -375,7 +299,7 @@ export class LayerConfigComponent implements OnInit {
       this.selectedGroup?.childrend
         ?.filter((item) => {
           return (
-            item?.status?.code != '1' &&
+            item?.status?.code == StatusType.Hide &&
             (item?.name?.toLowerCase()?.includes(this.searchKey) ||
               item?.code?.toLowerCase()?.includes(this.searchKey))
           );
@@ -388,14 +312,14 @@ export class LayerConfigComponent implements OnInit {
 
   showLayer(layer: any) {
     // ẩn lớp dữ liệu - cập nhật status = 1;
-    layer.status.code = '1';
-    this._updateObjClassV2(layer, 'show');
+    layer.status.code = StatusType.Show;
+    this._updateObjClassV2(layer, ActionType.Show);
   }
 
   hideLayer(layer: any) {
     // ẩn lớp dữ liệu - cập nhật status = 0;
-    layer.status.code = '0';
-    this._updateObjClassV2(layer, 'hide');
+    layer.status.code = StatusType.Hide;
+    this._updateObjClassV2(layer, ActionType.Hide);
   }
 
   //#endregion

@@ -8,7 +8,6 @@ import { TranslateService } from '@ngx-translate/core';
 import { ToastrService } from 'ngx-toastr';
 import { Subscription } from 'rxjs';
 import {Location} from '@angular/common'
-import { type } from 'os';
 export let browserRefresh = false;
 
 @Component({

@@ -9,6 +9,7 @@ import { ApiReturnModel } from '@shared/models/global.model';
 import { ObjClassModel, FuncModuleModel } from '../../shared/models/permission.model';
 import { Basic } from '@app/core/lib/basic';
 import { AuthService } from '@app/core/services/auth/auth.service';
+import { FuncModuleCode } from '@app/shared/enums/func-module-code.enum';
 
 @Component({
   selector: 'create-permission-obj',
@@ -23,6 +24,8 @@ export class CreatePermissionObjComponent implements OnInit {
   closeResult: string;
   modalReference: NgbModalRef;
 
+  readonly FUNC_MODULE_CODE = FuncModuleCode;
+
   actionFormGroup: FormGroup;
   isCreateModal: boolean = false;
   actionType: string;
@@ -36,12 +39,9 @@ export class CreatePermissionObjComponent implements OnInit {
     if (!this.actionType) this.actionType = 'update';
     this.actionFormGroup = new FormGroup({
       name: new FormControl('', [Validators.required, Validator.TextValidator]),
-      nameEn: new FormControl('', [Validators.required, Validator.TextValidator]),
       code: new FormControl('', [Validators.required, Validator.ObjClassCodeValidator]),
       subCode: new FormControl('', [Validator.CodeValidator]),
       funcModuleCode: new FormControl('', []),
-      iconUrl: new FormControl('', [Validator.AvatarUrlValidator]),
-      layerUrl: new FormControl('', [Validator.UrlValidator])
     })
   }
 
@@ -52,9 +52,6 @@ export class CreatePermissionObjComponent implements OnInit {
   get name() {
     return this.actionFormGroup.get('name');
   }
-  get nameEn() {
-    return this.actionFormGroup.get('nameEn');
-  }
   get code() {
     return this.actionFormGroup.get('code');
   }
@@ -64,17 +61,10 @@ export class CreatePermissionObjComponent implements OnInit {
   get funcModuleCode() {
     return this.actionFormGroup.get('funcModuleCode');
   }
-  get iconUrl() {
-    return this.actionFormGroup.get('iconUrl');
-  }
-  get layerUrl() {
-    return this.actionFormGroup.get('layerUrl');
-  }
 
   clickLink(){
     let form = this.actionFormGroup.value;
     form.name = Basic.trimAndRemoveDoubleSpace(form.name);
-    form.nameEn = Basic.trimAndRemoveDoubleSpace(form.nameEn);
     form.code = Basic.trimAndRemoveDoubleSpace(form.code);
     let returnData = {
       id: this.id,
@@ -120,12 +110,9 @@ export class CreatePermissionObjComponent implements OnInit {
         this.data = result.data as ObjClassModel;
         this.actionFormGroup.setValue({
           name: this.data.name,
-          nameEn: this.data.nameEn,
           code: this.data.code,
           subCode: this.data.subCode ? this.data.subCode : "",
           funcModuleCode: this.data.funcModuleCode ? this.data.funcModuleCode : "",
-          iconUrl: this.data.iconUrl ? this.data.iconUrl : "",
-          layerUrl: this.data.layerUrl ? this.data.layerUrl : ""
         })
       } else {
         if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
@@ -140,6 +127,7 @@ export class CreatePermissionObjComponent implements OnInit {
       let result = rs as ApiReturnModel;
       if (result.code == 0) {
         this.listFuncModules = result.data;
+        this.listFuncModules = this.listFuncModules?.filter(funcModule => funcModule.code !== FuncModuleCode.FMITDL);
       } else {
         if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
       }

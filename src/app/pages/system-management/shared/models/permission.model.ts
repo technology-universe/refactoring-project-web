@@ -99,6 +99,7 @@ export class ObjClassModel {
   nameEn: string;  ​​
   shapeType: string;  ​​
   subCode: string;
+  parentObjClassCode?: string;
 }
 
 export class ObjClassActionModel {

@@ -87,6 +87,7 @@ export const Constant = {
     SM_PERM_GET_LIST: 'permission',
     SM_PERM_CREATE: 'permission',
     SM_PERM_UPDATE: 'permission',
+    SM_PERM_UPDATE_LIST: 'permission/update',
     //USER PERMISSION
     SM_UP_GET_LIST_BY_GP: 'userPermGroup?permissionGroupId={id}&searchKey={searchKey}',
     SM_UP_GET_LIST_BY_USERID: 'userPermGroup?userId={id}&searchKey={searchKey}',

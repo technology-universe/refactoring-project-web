@@ -31,7 +31,6 @@
               "@babel/runtime-corejs3",
               "moment",
               "raf",
-              "highcharts",
               "file-saver",
               "jspdf-autotable",
               "xlsx",
@@ -40,8 +39,7 @@
               "js-sha256",
               "dagre",
               "webcola",
-              "clone-deep",
-              "chartjs-plugin-datalabels"
+              "clone-deep"
             ],
             "assets": ["src/favicon.ico", "src/assets"],
             "styles": [

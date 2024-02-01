@@ -475,7 +475,7 @@ export class MainComponent implements OnInit {
     if (this._selectboxProcedure != undefined) { this._selectboxProcedure.refresh(); }
     if (this._selectboxTypeObjCert != undefined) { this._selectboxTypeObjCert.refresh(); }
 
-    this.typeLicense = 'null';
+    if (!this.isActiveForVTU()) this.typeLicense = 'null';
     this.selectionDepartmant = null;
     this.data = null;
     this.selectionProcedureId = null;
