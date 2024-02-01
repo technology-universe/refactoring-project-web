@@ -110,8 +110,6 @@ export class FuncModulePermissionComponent implements OnInit {
   searchKey: string = '';
 
   ////permission obj class
-  listObjClassOrigin: ObjClassModel[] = [];
-  listChildObjClassOrigin: ObjClassModel[] = [];
   listObjClass: ObjClassModel[] = [];
   listChildObjClass: ObjClassModel[] = [];
   listObjClassNode: TreeNode<ObjClassModel>[] = [];
@@ -128,7 +126,7 @@ export class FuncModulePermissionComponent implements OnInit {
   selectedFuncModuleCode: string = '';
   selectboxFuncModuleTitle: string =
     'permission-perm_obj_select-funcmodulecode_all';
-  listChangedPermission = [];
+  listChangedPermissionObjClass = [];
 
   //#endregion
 
@@ -142,6 +140,7 @@ export class FuncModulePermissionComponent implements OnInit {
   ) {
     this.cols = [
       { field: 'name', width: '200px', type: 'textbox', header: '' },
+      { field: 'edit', width: '20px', type: 'textbox', header: '' },
       {
         field: PermissionType.AllowView,
         width: '50px',
@@ -181,12 +180,6 @@ export class FuncModulePermissionComponent implements OnInit {
 
   //#region Event
 
-  handleSearch($event) {
-    this.page = 1;
-    this.searchKey = $event.search_string;
-    this._loadObjClass(this.searchKey, this.selectedFuncModuleCode);
-  }
-
   handleSelectFuncModule(data: any, tt: TreeTable) {
     if (data?.data?.code) tt.filter(data.data.code, 'funcModuleCode', 'equals');
     else tt.filter('', 'funcModuleCode', 'contains');
@@ -202,39 +195,6 @@ export class FuncModulePermissionComponent implements OnInit {
     this._updateObjClass($event.id, data);
   }
 
-  handleCheck(
-    objClass: ObjClassModel,
-    checkView: boolean,
-    checkCreate: boolean,
-    checkUpdate: boolean,
-    checkDelete: boolean
-  ) {
-    let data = {
-      allowCreate: checkCreate ? 1 : 0,
-      allowDelete: checkDelete ? 1 : 0,
-      allowUpdate: checkUpdate ? 1 : 0,
-      allowView: checkView ? 1 : 0,
-      objClass: objClass,
-      permissionGroup: this.selectedGroupPermission,
-    } as PermissionActionModel;
-
-    this._update(data);
-  }
-
-  handleCheckAll(action: string, isCheck: boolean) {
-    for (let obj of this.listObjClass) {
-      let data = {
-        objClass: obj,
-        permissionGroup: this.selectedGroupPermission,
-      } as PermissionActionModel;
-      if (action == ActionType.View) data.allowView = isCheck ? 1 : 0;
-      if (action == ActionType.Create) data.allowCreate = isCheck ? 1 : 0;
-      if (action == ActionType.Update) data.allowUpdate = isCheck ? 1 : 0;
-      if (action == ActionType.Delete) data.allowDelete = isCheck ? 1 : 0;
-      this._update(data);
-    }
-  }
-
   handleCheckPermission(
     $event,
     fieldCode: PermissionType,
@@ -245,14 +205,14 @@ export class FuncModulePermissionComponent implements OnInit {
     if (!objClass || isNaN(isChecked)) return;
 
     objClass[fieldCode] = isChecked;
-    this.listChangedPermission.push(objClass);
+    this.listChangedPermissionObjClass.push(objClass);
     objClassNode.children?.forEach((child) => {
       const childObjClass = child.data;
       if (!childObjClass) return;
 
       childObjClass[PermissionType.AllowView] = isChecked;
       childObjClass[fieldCode] = isChecked;
-      this.listChangedPermission.push(childObjClass);
+      this.listChangedPermissionObjClass.push(childObjClass);
     });
 
     if (!isChecked) {
@@ -286,18 +246,18 @@ export class FuncModulePermissionComponent implements OnInit {
     this.checkAll[fieldCode] = isChecked;
     listNode?.forEach((node) => {
       node.data[fieldCode] = isChecked;
-      this.listChangedPermission.push(node.data);
+      this.listChangedPermissionObjClass.push(node.data);
       const listChildNode = node.children as TreeNode<ObjClassModel>[];
 
       listChildNode?.forEach((childNode) => {
         childNode.data[fieldCode] = isChecked;
-        this.listChangedPermission.push(childNode.data);
+        this.listChangedPermissionObjClass.push(childNode.data);
       });
     });
   }
 
   handleSubmit($event) {
-    const setChangedPermission = new Set(this.listChangedPermission);
+    const setChangedPermission = new Set(this.listChangedPermissionObjClass);
     const data = Array.from(setChangedPermission)?.map((permission) => {
       const result = new PermissionActionModel();
       result.allowCreate = permission.allowCreate;
@@ -419,27 +379,7 @@ export class FuncModulePermissionComponent implements OnInit {
         this._toastrService.error(error.message);
       },
       () => {
-        this.listChangedPermission = [];
-      }
-    );
-  }
-
-  private _update(data: PermissionActionModel) {
-    this._permService.Perm_update(data).subscribe(
-      (rs) => {
-        let result = rs as ApiReturnModel;
-        if (result.code == 0) {
-          this._toastrService.success(
-            this._translateService.instant('permission-perm_action_success')
-          );
-          this._loadPermissionByGroup(this.groupPermissionId);
-        } else {
-          if (!this._authService.checkInvalidResponse(result))
-            this._toastrService.error(result.message);
-        }
-      },
-      (error) => {
-        this._toastrService.error(error.message);
+        this.listChangedPermissionObjClass = [];
       }
     );
   }
@@ -462,7 +402,7 @@ export class FuncModulePermissionComponent implements OnInit {
       },
       () => {
         this._loadPermissionByGroup(this.groupPermissionId);
-        this.listChangedPermission = [];
+        this.listChangedPermissionObjClass = [];
       }
     );
   }
@@ -491,114 +431,6 @@ export class FuncModulePermissionComponent implements OnInit {
 
   //#region Method
 
-  isCheck(objClass: ObjClassModel, id: string, action: string) {
-    let check = false;
-    if (!this.groupPermissionId) return false;
-    if (
-      this.categoryFuncModules.includes(objClass.funcModuleCode) &&
-      action == ActionType.View
-    )
-      return true;
-    if (this.Perm_listPermissionByGroup.length == 0) return false;
-    else {
-      for (let item of this.Perm_listPermissionByGroup) {
-        if (item.objClass.id == id) {
-          switch (action) {
-            case ActionType.View:
-              if (item.allowView == 1) check = true;
-              break;
-            case ActionType.Create:
-              if (item.allowCreate == 1) check = true;
-              break;
-            case ActionType.Update:
-              if (item.allowUpdate == 1) check = true;
-              break;
-            case ActionType.Delete:
-              if (item.allowDelete == 1) check = true;
-              break;
-            default:
-              check = false;
-              break;
-          }
-        }
-      }
-    }
-    return check;
-  }
-
-  isDisable(objClass: ObjClassModel, id: string, action: string) {
-    let disabled = false;
-
-    if (!this.groupPermissionId) return true;
-    if (
-      this.categoryFuncModules.includes(objClass.funcModuleCode) &&
-      action == ActionType.View
-    )
-      return true;
-
-    for (let item of this.Perm_listPermissionByGroup) {
-      if (item.objClass.id == id) {
-        switch (action) {
-          case ActionType.View:
-            if (item.allowView == 2) disabled = true;
-            break;
-          case ActionType.Create:
-            if (item.allowCreate == 2) disabled = true;
-            break;
-          case ActionType.Update:
-            if (item.allowUpdate == 2) disabled = true;
-            break;
-          case ActionType.Delete:
-            if (item.allowDelete == 2) disabled = true;
-            break;
-          default:
-            disabled = false;
-            break;
-        }
-      }
-    }
-    return disabled;
-  }
-
-  isCheckAll(action: string) {
-    let check = false;
-    if (this.groupPermissionId) {
-      let arr = [];
-      for (let objClass of this.listObjClass) {
-        for (let perm of this.Perm_listPermissionByGroup) {
-          if (objClass?.id == perm?.objClass?.id) arr.push(perm);
-        }
-      }
-      if (arr.length > 0 && arr.length >= this.listObjClass.length) {
-        if (action == ActionType.View) {
-          check = true;
-          arr.forEach((perm: _PermissionModel) => {
-            if (perm.allowView == 0) check = false;
-          });
-        }
-        if (action == ActionType.Update) {
-          check = true;
-          arr.forEach((perm: _PermissionModel) => {
-            if (perm.allowUpdate == 0) check = false;
-          });
-        }
-        if (action == ActionType.Create) {
-          check = true;
-          arr.forEach((perm: _PermissionModel) => {
-            if (perm.allowCreate == 0) check = false;
-          });
-        }
-        if (action == ActionType.Delete) {
-          check = true;
-          arr.forEach((perm: _PermissionModel) => {
-            if (perm.allowDelete == 0) check = false;
-          });
-        }
-      } else check = false;
-    }
-    return check;
-  }
-
   convertToTreeNode(listObjClass) {
     const result = listObjClass?.map((item) => ({
       data: item,
@@ -608,10 +440,13 @@ export class FuncModulePermissionComponent implements OnInit {
 
   mergePermissionToTreeNode(listObjClass, listPermission) {
     listObjClass?.forEach((item) => {
+      const objClassId = item.id;
       const permission = listPermission?.find(
-        (permission) => permission.objClass?.code === item.code
+        (permission) => permission.objClass?.id === objClassId
       );
       Object.assign(item, this._DEFAULT_PERMISSION, permission);
+      item.permissionId = item.id;
+      item.id = objClassId;
     });
   }
 
