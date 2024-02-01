@@ -37,7 +37,11 @@
     </div>
 
     <div class="col-lg-3 col-md-12 col-12 p-1 stretch-card">
-      <user-permission class="w-100"></user-permission>
+      <user-permission
+        [groupPermissionId]="groupPermissionId"
+        [selectedGroupPermission]="selectedGroupPermission"
+        class="w-100"
+      ></user-permission>
     </div>
   </div>
 </div>
