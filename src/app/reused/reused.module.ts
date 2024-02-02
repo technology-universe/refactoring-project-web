@@ -16,7 +16,6 @@ import { SearchableSelectboxComponent } from './searchable-selectbox/searchable-
 
 import { RoleInfoModalComponent } from './role-info-modal/role-info-modal.component';
 import { ConfirmSyncModalComponent } from './confirm-sync-modal/confirm-sync-modal.component';
-import { SpinnerComponent } from '@app/shared/spinner/spinner.component';
 import { FileUploadComponent } from './file-upload/file-upload.component';
 import { RequiredNotifyComponent } from './required-notify/required-notify.component';
 import { AttachedFileModalComponent } from './attached-file-modal/attached-file-modal.component';
@@ -39,7 +38,6 @@ import { ContentViewComponent } from './content-view/content-view.component';
 import { ImportResultModalComponent } from './import-result-modal/import-result-modal.component';
 import { IconPickerComponent } from './icon-picker/icon-picker.component';
 import { IconPickerModule } from 'ngx-icon-picker';
-// import { SelectboxOperatorComponent } from './selectbox-w-search-operator/selectbox-w-search-operator.component';
 import { DropdownModule } from 'primeng/dropdown';
 import { TagInputModule } from 'ngx-chips';
 
@@ -57,7 +55,6 @@ import { TagInputModule } from 'ngx-chips';
     SearchableSelectboxComponent,
     RoleInfoModalComponent,
     ConfirmSyncModalComponent,
-    SpinnerComponent,
     FileUploadComponent,
     RequiredNotifyComponent,
     AttachedFileModalComponent,
@@ -75,7 +72,6 @@ import { TagInputModule } from 'ngx-chips';
     ContentViewComponent,
     ImportResultModalComponent,
     IconPickerComponent,
-    // SelectboxOperatorComponent,
   ],
   imports: [
     CommonModule,
@@ -101,7 +97,6 @@ import { TagInputModule } from 'ngx-chips';
     ChangeAvatarModalComponent,
     RoleInfoModalComponent,
     ConfirmSyncModalComponent,
-    SpinnerComponent,
     FileUploadComponent,
     RequiredNotifyComponent,
     AttachedFileModalComponent,
@@ -120,7 +115,6 @@ import { TagInputModule } from 'ngx-chips';
     ContentViewComponent,
     ImportResultModalComponent,
     IconPickerComponent,
-    // SelectboxOperatorComponent,
   ],
 })
 export class ReusedModule {}
