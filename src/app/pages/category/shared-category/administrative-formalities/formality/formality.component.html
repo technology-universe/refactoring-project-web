@@ -1,5 +1,4 @@
 <div class="card">
-    <app-spinner *ngIf="isLoading"></app-spinner>
     <div class="row">
         <div class="col-12">
             <div class="group-right-items row">
@@ -15,10 +14,10 @@
         </div>
     </div>
     <div class="col-12 text-right">
-        <span class="badge---badge-success"><strong class="font-8">{{'global_amount' | translate }} : {{listFormality.length}}</strong></span>
+        <span class="badge---badge-success"><strong class="font-8">{{'global_amount' | translate }} : {{listAllAdmstrProceds.length}}</strong></span>
     </div>    
     <div class="table-responsive">
-        <perfect-scrollbar [config]="scrollbarConfig" style="height: calc(100vh - 23.5em);" *ngIf="listFormality.length > 0">
+        <perfect-scrollbar [config]="scrollbarConfig" style="height: calc(100vh - 23.5em);" *ngIf="listAllAdmstrProceds.length > 0">
             <table class="table table-hover">
                 <thead class="table-light header-table-fix">
                     <tr class="text-center">
@@ -32,7 +31,7 @@
                     </tr>
                 </thead>
                 <tbody>
-                    <tr *ngFor="let formality of listFormality | slice: (page-1) * pageSize : page * pageSize">
+                    <tr *ngFor="let formality of listAllAdmstrProceds | slice: (page-1) * pageSize : page * pageSize">
                         <td class="text-center" style="height: 45px;">{{formality.code}}</td>
                         <td>{{formality.name}}</td>
                         <td *ngIf="formality.sectorName" class="text-center">{{formality.sectorName}}</td>
@@ -61,15 +60,15 @@
                 </tbody>
             </table>
         </perfect-scrollbar>
-        <div class="mt-2" *ngIf="listFormality.length == 0">
+        <div class="mt-2" *ngIf="listAllAdmstrProceds.length == 0">
             <em class="not-found-content">{{'global_not-found' | translate}}</em>
         </div>
-        <ngb-pagination *ngIf="listFormality?.length > 0" [(page)]="page" [pageSize]="pageSize" [collectionSize]="listFormality.length"
+        <ngb-pagination *ngIf="listAllAdmstrProceds?.length > 0" [(page)]="page" [pageSize]="pageSize" [collectionSize]="listAllAdmstrProceds.length"
             [boundaryLinks]="true" aria-label="Default pagination"
             class="pt-1 pagination-rounded d-flex justify-content-end" [maxSize]="5" [rotate]="true" [ellipses]="false">
         </ngb-pagination>
     </div>
 </div>
 <app-config-modal (onClick)="updateObjClass()"></app-config-modal>
-<!-- <confirm-sync-modal (onClick)="submit()" [title]="title" [content]="subTitle" [isHide]="isHide"></confirm-sync-modal> -->
+<confirm-sync-modal (onClick)="submit()" [title]="title" [content]="subTitle" [isHide]="isHide"></confirm-sync-modal>
 <attached-file-modal [size]="'lg'"></attached-file-modal>

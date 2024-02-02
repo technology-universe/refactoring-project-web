@@ -39,7 +39,6 @@ export class GenderComponent implements OnInit {
     subTitle: string;
     isHide: boolean
     lgspList: LgspGender[] = []
-    isLoading: boolean;
     isSearch: boolean = false;
     @ViewChild(ConfirmSyncModalComponent) notifyModal;
 
@@ -88,11 +87,9 @@ export class GenderComponent implements OnInit {
                 this.lgspList = rs as LgspGender[]
                 this.notify()
 
-                this.notifyModal.open();
-                this.isLoading = false;    
+                this.notifyModal.open();  
             }
             else {
-                this.isLoading = false;
                 if (!this.authService.checkInvalidResponse(result)) this.toast.error(this.translate.instant('category-sync-error'));
             }
         })
@@ -100,7 +97,6 @@ export class GenderComponent implements OnInit {
         setTimeout(() => {
             if (this.lgspList.length == 0) {
                 sub.unsubscribe()
-                this.isLoading = false;
                 this.toast.error(this.translate.instant('category-sync-error'));
             }
         }, 30000);
@@ -248,7 +244,6 @@ export class GenderComponent implements OnInit {
     }
 
     syncConfig() {
-        this.isLoading = true
         this.getListFromLgspDVC()
     }
 }

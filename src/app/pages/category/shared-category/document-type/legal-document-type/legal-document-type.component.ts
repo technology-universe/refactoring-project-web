@@ -38,7 +38,6 @@ export class LegalDocumentTypeComponent implements OnInit {
     modalType: string;
 
     lgspList: LgspLegalDocType[] = []
-    isLoading: boolean
     isHide: boolean = true
     //
     createCount: number = 0;
@@ -94,10 +93,8 @@ export class LegalDocumentTypeComponent implements OnInit {
                 this.lgspList = JSON.parse(result.data) as LgspLegalDocType[]
                 this.notify()
                 this.notifyModal.open();
-                this.isLoading = false;
             }
             else {
-                this.isLoading = false;
                 if (!this.authService.checkInvalidResponse(result)) this.toast.error(this.translate.instant('category-sync-error'));
             }
         })
@@ -105,7 +102,6 @@ export class LegalDocumentTypeComponent implements OnInit {
         setTimeout(() => {
             if (this.lgspList.length == 0) {
                 sub.unsubscribe()
-                this.isLoading = false;
                 this.toast.error(this.translate.instant('category-sync-error'));
             }
         }, 30000);
@@ -270,8 +266,7 @@ export class LegalDocumentTypeComponent implements OnInit {
         this.updateCount = 0
     }
 
-    syncConfig() { 
-        this.isLoading = true
+    syncConfig() {
         this.getListFromLgspNGSP()
     }
 }

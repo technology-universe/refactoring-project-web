@@ -42,7 +42,6 @@ export class EthnicComponent implements OnInit {
 
     lgspList: LgspEthnic[] = []
     isHide: boolean
-    isLoading: boolean;
     isSearch: boolean = false;
     @ViewChild(ConfirmSyncModalComponent) notifyModal;
 
@@ -107,11 +106,9 @@ export class EthnicComponent implements OnInit {
                 this.lgspList = rs as LgspEthnic[]
                 this.notify()
 
-                this.notifyModal.open();
-                this.isLoading = false;    
+                this.notifyModal.open();  
             }
             else {
-                this.isLoading = false;
                 if (!this.authService.checkInvalidResponse(result)) this.toast.error(this.translate.instant('category-sync-error'));
             }
         })
@@ -119,7 +116,6 @@ export class EthnicComponent implements OnInit {
         setTimeout(() => {
             if (this.lgspList.length == 0) {
                 sub.unsubscribe()
-                this.isLoading = false;
                 this.toast.error(this.translate.instant('category-sync-error'));
             }
         }, 30000);
@@ -267,7 +263,6 @@ export class EthnicComponent implements OnInit {
     }
 
     syncConfig() {
-        this.isLoading = true
         this.getListFromLgspDVC()
     }
 }

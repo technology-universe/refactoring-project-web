@@ -31,7 +31,6 @@ export class EnterpriseComponent implements OnInit {
   sortBy: string = 'code'
   sortOrder: string = 'asc'
   isSearch: boolean = false;
-  isLoading: boolean = false;
 
   // action
   @ViewChild(CreateComponent) _actionModal: CreateComponent;
@@ -127,6 +126,4 @@ export class EnterpriseComponent implements OnInit {
       this.toast.error(error.message);
     })
   }
-  
-  syncConfig() { }
 }

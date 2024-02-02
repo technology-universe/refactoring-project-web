@@ -23,7 +23,6 @@ import { PermissionType } from '@core/services/permission/enums/permission.enum'
 })
 export class MainComponent implements OnInit {
 
-    loading: boolean;
     treeNodes: TreeNode[] = [];
     listDepartment: DepartmentModel[] = [];
     //delete modal
@@ -79,7 +78,6 @@ export class MainComponent implements OnInit {
 
     // tạo TreeTable (PrimeNG)
     loadTreeTable() {
-        this.loading = true;
         this.listDepartment = []
         this.service.getListShow(this.service.userId, this.sortBy, this.sortOrder, this.searchKey).subscribe(async rs => {
             let result = rs as ApiReturnModel;
@@ -108,7 +106,6 @@ export class MainComponent implements OnInit {
         }, error => {
             this.toast.error(error.message);
         })
-        this.loading = false;
     }
 
     onPageChange() {

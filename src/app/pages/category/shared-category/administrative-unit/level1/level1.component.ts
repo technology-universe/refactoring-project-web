@@ -44,7 +44,6 @@ export class Level1Component implements OnInit {
     lgspList: LgspProvince[] = []
     // ẩn nút chi tiết modal
     isHide: boolean
-    isLoading: boolean;
     isSearch: boolean = false;
     @ViewChild(ConfirmSyncModalComponent) notifyModal;
 
@@ -142,11 +141,9 @@ export class Level1Component implements OnInit {
                 this.lgspList = rs as LgspProvince[]
                 this.notify()
 
-                this.notifyModal.open();
-                this.isLoading = false;    
+                this.notifyModal.open();  
             }
             else {
-                this.isLoading = false;
                 if (!this.authService.checkInvalidResponse(result)) this.toast.error(this.translate.instant('category-sync-error'));
             }
         })
@@ -154,7 +151,6 @@ export class Level1Component implements OnInit {
         setTimeout(() => {
             if (this.lgspList.length == 0) {
                 sub.unsubscribe()
-                this.isLoading = false;
                 this.toast.error(this.translate.instant('category-sync-error'));
             }
         }, 30000);
@@ -302,7 +298,6 @@ export class Level1Component implements OnInit {
     }
 
     syncConfig() {
-        this.isLoading = true
         this.getListFromLgspDVC()
     }
     // CRUD

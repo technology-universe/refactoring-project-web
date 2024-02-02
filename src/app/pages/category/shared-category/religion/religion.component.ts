@@ -44,7 +44,6 @@ export class ReligionComponent implements OnInit {
     lgspList: LgspReligion[] = []
     isHide: boolean
     @ViewChild(ConfirmSyncModalComponent) notifyModal;
-    isLoading: boolean;
     isSearch: boolean = false;
     constructor(public authService: AuthService, private router: Router, private service: ReligionService, public toast: ToastrService,
         private basicService: BasicService, public activatedRoute: ActivatedRoute,
@@ -107,11 +106,9 @@ export class ReligionComponent implements OnInit {
                 this.lgspList = rs as LgspReligion[]
                 this.notify()
 
-                this.notifyModal.open();
-                this.isLoading = false;    
+                this.notifyModal.open();   
             }
             else {
-                this.isLoading = false;
                 if (!this.authService.checkInvalidResponse(result)) this.toast.error(this.translate.instant('category-sync-error'));
             }
         })
@@ -119,7 +116,6 @@ export class ReligionComponent implements OnInit {
         setTimeout(() => {
             if (this.lgspList.length == 0) {
                 sub.unsubscribe()
-                this.isLoading = false;
                 this.toast.error(this.translate.instant('category-sync-error'));
             }
         }, 30000);
@@ -267,7 +263,6 @@ export class ReligionComponent implements OnInit {
     }
 
     syncConfig() {
-        this.isLoading = true
         this.getListFromLgspDVC()
     }
 }
