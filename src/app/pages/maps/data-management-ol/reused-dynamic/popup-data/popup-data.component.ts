@@ -93,7 +93,6 @@ export class PopupDataDynamicComponent implements OnInit {
   _permissionDeleteType: PermissionType = PermissionType.delete;
   listLayers: LayerListModel[] = [];
   currentLayer: LayerListModel;
-  linkTable: ChildTableModel[] = [];
   linkTableDynamic: ChildTableModel[] = [];
   //popup
   _data: any = {};
@@ -407,18 +406,9 @@ export class PopupDataDynamicComponent implements OnInit {
       this._layerCode,
       this._layerSubCode
     );
-    this.linkTable = [];
 
     this._getLayerFields(this._layerCode, this._layerSubCode);
 
-    if (Basic.checkValidJSONString(this.currentLayer.extra)) {
-      let extraData = JSON.parse(this.currentLayer.extra);
-      if (extraData.childs) {
-        for (let item of extraData.childs) {
-          this.linkTable.push(this.processAndRenderColorAndIcon(item));
-        }
-      }
-    }
     if (this._basicService.isActiveForVTU())
       this._loadDynamicData(this._layerCode);
   }
@@ -547,74 +537,6 @@ export class PopupDataDynamicComponent implements OnInit {
         ? values.map((value) => '- ' + value).join('<br />')
         : 'Không có dữ liệu';
     return result;
-  }
-
-  processAndRenderColorAndIcon(child: ChildTableModel) {
-    let icon = 'mdi mdi-file-table-box';
-    let color = 'success';
-
-    if (child.name.toLowerCase().includes('sự cố')) {
-      icon = 'mdi mdi-alert-outline';
-      color = 'warning';
-    }
-
-    if (child.name.toLowerCase().includes('sản lượng')) {
-      icon = 'mdi mdi-weight-kilogram';
-      color = 'primary';
-    }
-
-    if (
-      child.name.toLowerCase().includes('thiết bị') &&
-      child.name.toLowerCase().includes('sự cố')
-    ) {
-      icon = 'mdi mdi-fire-extinguisher';
-      color = 'danger';
-    }
-
-    if (child.name.toLowerCase().includes('chi tiết')) {
-      icon = 'mdi mdi-order-alphabetical-ascending'; //mdi-information-outline
-      color = 'success';
-    }
-
-    if (child.name.toLowerCase().includes('doanh thu')) {
-      icon = 'mdi mdi-currency-usd';
-      color = 'warning';
-    }
-
-    if (child.name.toLowerCase().includes('doanh nghiệp thuộc cụm')) {
-      icon = 'mdi mdi-office-building';
-      color = 'danger';
-    }
-
-    if (child.name.toLowerCase().includes('biến động')) {
-      icon = 'mdi mdi-chart-areaspline';
-      color = 'success';
-    }
-
-    if (child.name.toLowerCase().includes('biến động doanh nghiệp')) {
-      icon = 'mdi mdi-chart-box';
-      color = 'warning';
-    }
-
-    if (child.name.toLowerCase().includes('quản lý theo năm')) {
-      icon = 'mdi mdi-av-timer';
-      color = 'warning';
-    }
-
-    if (child.name.toLowerCase().includes('kho chứa')) {
-      icon = 'mdi mdi-diving-scuba-tank-multiple';
-      color = 'info';
-    }
-    // Huấn luyện kỹ thuật an toàn VLNCN
-    if (child.name.toLowerCase().includes('an toàn')) {
-      icon = 'mdi mdi-security';
-      color = 'success';
-    }
-
-    child['iconCode'] = icon;
-    child['btnColor'] = color;
-
-    return child;
   }
 
   //#endregion
