@@ -21,6 +21,10 @@ import { DatePipe, DecimalPipe } from '@angular/common';
 import { LoaderInterceptorProvider } from './core/interceptor/loader.interceptor';
 import { SharedModule } from './shared/shared.module';
 import { NgIdleModule } from '@ng-idle/core';
+import {
+  DefaulTimeoutProvider,
+  TimeoutInterceptorProvider,
+} from './core/interceptor/timeout-config.intercept';
 
 const maskConfig: Partial<IConfig> = {
   allowNegativeNumbers: true,
@@ -58,6 +62,8 @@ const maskConfig: Partial<IConfig> = {
     MenuStateService,
     GlobalVariables,
     HeaderInterceptorProvider,
+    DefaulTimeoutProvider,
+    TimeoutInterceptorProvider,
     ErrorInterceptorProvider,
     LoaderInterceptorProvider,
     { provide: LOCALE_ID, useValue: 'vi' },
