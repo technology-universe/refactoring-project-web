@@ -7,8 +7,6 @@ import { ApiReturnModel } from '@shared/models/global.model';
 import { ToastrService } from 'ngx-toastr';
 import { TranslateService } from '@ngx-translate/core';
 
-import { Tree, TreeModule } from 'primeng/tree';
-import { TreeTableModule } from 'primeng/treetable';
 import { TreeNode } from 'primeng/api';
 import { HideCategoryService } from '@app/pages/category/shared/services/hide-show.service';
 import { TreeService } from '@app/core/services/tree/tree.service';
@@ -17,7 +15,6 @@ import { AuthService } from '@app/core/services/auth/auth.service';
 import { ObjClassModel } from '@app/core/services/permission/models/permission.model';
 import { PermissionType } from '@app/core/services/permission/enums/permission.enum';
 import { UserPermissionService } from '@app/core/services/permission/services/user-permission.service';
-import { ConfirmSyncModalComponent } from '@app/reused/confirm-sync-modal/confirm-sync-modal.component';
 
 @Component({
     selector: 'app-main',
@@ -32,7 +29,6 @@ export class MainComponent implements OnInit {
 
     //delete modal
     @ViewChild(ConfirmModalComponent) deleteModal;
-    @ViewChild(ConfirmSyncModalComponent) notifyModal;
     title: string;
     subTitle: string;
     titleSync: string;
@@ -219,16 +215,5 @@ export class MainComponent implements OnInit {
                 if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
             }
         })
-    }
-
-    openSyncModal() {
-      this.titleSync = "warning-conflict-data";
-      this.subTitleSync = this.translate.instant('no-data-need-sync');
-      this.notifyModal.open();
-    }
-  
-    submitSync() {
-      this.toast.info(this.translate.instant("no-data-need-sync"));
-      this.notifyModal.close();
     }
 }

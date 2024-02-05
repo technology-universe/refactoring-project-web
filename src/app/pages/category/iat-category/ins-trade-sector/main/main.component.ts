@@ -12,7 +12,6 @@ import { UserPermissionService } from '@app/core/services/permission/services/us
 import { PermissionType } from '@app/core/services/permission/enums/permission.enum';
 import { ObjClassModel } from '@app/core/services/permission/models/permission.model';
 import { PerfectScrollbarConfigInterface } from 'ngx-perfect-scrollbar';
-import { ConfirmSyncModalComponent } from '@app/reused/confirm-sync-modal/confirm-sync-modal.component';
 
 @Component({
   selector: 'app-insTradeSector',
@@ -32,7 +31,6 @@ export class MainComponent implements OnInit {
 
   //delete modal
   @ViewChild(ConfirmModalComponent) deleteModal;
-  @ViewChild(ConfirmSyncModalComponent) notifyModal;
   title: string;
   subTitle: string;
   titleSync: string;
@@ -155,16 +153,5 @@ export class MainComponent implements OnInit {
         if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
       }
     })
-  }
-
-  openSyncModal() {
-    this.titleSync = "warning-conflict-data";
-    this.subTitleSync = this.translate.instant('no-data-need-sync');
-    this.notifyModal.open();
-  }
-
-  submitSync() {
-    this.toast.info(this.translate.instant("no-data-need-sync"));
-    this.notifyModal.close();
   }
 }

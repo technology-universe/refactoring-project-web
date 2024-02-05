@@ -145,7 +145,6 @@ const routes: Routes = [
             './iat-category/ins-trade-sector/ins-trade-sector.module'
           ).then((m) => m.InsTradeSectorModule),
       },
-      //{ path: '6', canLoad: [AuthGuard], loadChildren: () => import('./iat-category/ins-trade-target/ins-trade-target.module').then(m => m.InsTradeTargetModule) },
       {
         path: '6',
         canLoad: [AuthGuard],
