@@ -136,12 +136,12 @@ export class StateAgencyComponent implements OnInit {
             }
         }, console.error)
 
-        setTimeout(() => {
-            if (this.lgspList.length == 0) {
-                sub.unsubscribe()
-                this.toast.error(this.translate.instant('category-sync-error'));
-            }
-        }, 5000);
+        // setTimeout(() => {
+        //     if (this.lgspList.length == 0) {
+        //         sub.unsubscribe()
+        //         this.toast.error(this.translate.instant('category-sync-error'));
+        //     }
+        // }, 30000);
     }
 
     notify() {

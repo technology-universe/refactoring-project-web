@@ -111,12 +111,12 @@ export class FileStatusComponent implements OnInit {
             }
         })
 
-        setTimeout(() => {
-            if (this.lgspList.length == 0) {
-                sub.unsubscribe()
-                this.toast.error(this.translate.instant('category-sync-error'));
-            }
-        }, 30000);
+        // setTimeout(() => {
+        //     if (this.lgspList.length == 0) {
+        //         sub.unsubscribe()
+        //         this.toast.error(this.translate.instant('category-sync-error'));
+        //     }
+        // }, 30000);
     }
     // 
     async submit() {
