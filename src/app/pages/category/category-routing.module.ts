@@ -2,7 +2,6 @@ import { NgModule } from '@angular/core';
 import { RouterModule, Routes } from '@angular/router';
 import { CategoryComponent } from './category.component';
 import { SharedCategoryComponent } from './shared-category/shared-category.component';
-import { IatCategoryComponent } from './iat-category/iat-category.component';
 import { AuthGuard } from '@core/guard/auth.guard';
 import { EthnicComponent } from './shared-category/ethnic/ethnic.component';
 import { ReligionComponent } from './shared-category/religion/religion.component';

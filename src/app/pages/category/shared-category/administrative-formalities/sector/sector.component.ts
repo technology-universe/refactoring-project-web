@@ -199,18 +199,19 @@ export class SectorComponent implements OnInit {
             else {
                 let exist = 0
                 for (let sector of this.listSectorSync) {
-                    if (sector.code == lgsp.MALINHVUC) {
+                    if (sector.code == lgsp?.MALINHVUC && sector.name == lgsp?.TENLINHVUC) {
                         exist = 1;
-                        if (!(sector.code == lgsp.MALINHVUC && sector.name == lgsp.TENLINHVUC)) {
-                            await this.service.update(data, sector.id).then(rs => {
-                                if (rs['code'] == 0) {
-                                    updateMes = 0
-                                }
-                                else {
-                                    updateMes = 1
-                                }
-                            })
-                        }
+                        break;
+                    } else if ((sector.code == lgsp?.MALINHVUC && sector.name != lgsp?.TENLINHVUC) || (sector.code != lgsp?.MALINHVUC && sector.name == lgsp?.TENLINHVUC)) {
+                        exist = 1;
+                        await this.service.update(data, sector.id).then(rs => {
+                            if (rs['code'] == 0) {
+                                updateMes = 0
+                            }
+                            else {
+                                updateMes = 1
+                            }
+                        })
                         break
                     }
                     else {
@@ -264,13 +265,19 @@ export class SectorComponent implements OnInit {
             }
             else {
                 for (let sector of this.listSectorSync) {
-                    if (sector.code == lgsp?.MALINHVUC) {
+                    if (sector.code == lgsp?.MALINHVUC && sector.name == lgsp?.TENLINHVUC) {
                         exist = 1;
-                        if (!(sector.code == lgsp?.MALINHVUC && sector.name == lgsp?.TENLINHVUC)) {
-                            this.updateCount++
-                            lgsp.PhanLoai = "Cập nhật"
-                            this.notifyModal.listItem.push(lgsp)
-                        }
+                        break;
+                    } else if ((sector.code == lgsp?.MALINHVUC && sector.name != lgsp?.TENLINHVUC) || (sector.code != lgsp?.MALINHVUC && sector.name == lgsp?.TENLINHVUC)) {
+                        exist = 1;
+                        this.updateCount++
+                        lgsp.PhanLoai = "Cập nhật"
+                        this.notifyModal.listItem.push(lgsp)
+                        // if (!(sector.code == lgsp?.MALINHVUC && sector.name == lgsp?.TENLINHVUC)) {
+                        //     this.updateCount++
+                        //     lgsp.PhanLoai = "Cập nhật"
+                        //     this.notifyModal.listItem.push(lgsp)
+                        // }
                         break
                     }
                     else {
