@@ -130,13 +130,7 @@ export class SelectboxSingleChoiceSearchComponent implements OnInit {
 
   private _loadData() {
     if (!this.url) return;
-    let url = AutoFormProcess.updateQueryStringParameter(
-      this.url,
-      'sortBy',
-      'name'
-    );
-    url = AutoFormProcess.updateQueryStringParameter(url, 'sortOrder', 'asc');
-    this._fieldsService.getSelectboxForPopupEditor(url).subscribe((rs) => {
+    this._fieldsService.getSelectboxForPopupEditor(this.url).subscribe((rs) => {
       let result = rs as ApiReturnModel;
       if (result.code == 0) {
         this.dropdownData = result.data;
