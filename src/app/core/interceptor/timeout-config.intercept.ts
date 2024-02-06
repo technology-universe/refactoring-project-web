@@ -1,5 +1,5 @@
 import { HTTP_INTERCEPTORS } from '@angular/common/http';
-import { Observable, throwError } from 'rxjs';
+import { Observable, TimeoutError, throwError } from 'rxjs';
 import { InjectionToken, Injectable, Inject } from '@angular/core';
 import {
   HttpHandler,
@@ -29,12 +29,14 @@ export class TimeoutInterceptor implements HttpInterceptor {
     return next.handle(req).pipe(
       timeout(timeoutNumber),
       catchError((error) => {
-        this._toastrService.error(
-          `Hệ thống không phản hồi sau ${
-            Math.round(timeoutNumber / 1000 / 60) ?? 0
-          } phút`
-        );
-        return throwError(error);
+        if (error instanceof TimeoutError) {
+          this._toastrService.error(
+            `Hệ thống không phản hồi sau ${
+              Math.round(timeoutNumber / 1000 / 60) ?? 0
+            } phút`
+          );
+          return throwError(error);
+        }
       })
     );
   }
