@@ -144,7 +144,7 @@ export class SortModalComponent implements OnInit {
         let objClassCancel = {
           code: "",
           createdAt: "",
-          funcModuleCode: "",
+          // funcModuleCode: "",
           hasPerm: 1,
           hasShape: 1, 
           iconUrl: "",

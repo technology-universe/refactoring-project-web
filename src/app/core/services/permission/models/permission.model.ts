@@ -1,7 +1,9 @@
+import { FuncModuleCode } from '@app/shared/enums/func-module-code.enum';
+
 export class ObjClassModel {
     ​​​code: string;
     createdAt: string;
-    funcModuleCode: string;
+    funcModuleCode?: FuncModuleCode;
     hasPerm: number; ​​
     hasShape: number;  ​​
     iconUrl: string;  ​​

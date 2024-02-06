@@ -1,3 +1,4 @@
+import { FuncModuleCode } from '../enums/func-module-code.enum';
 import { UserDataModel } from './auth.model';
 import { BaseStepModel } from '@app/pages/system-management/business-process-config/shared/models/bp.model';
 
@@ -30,7 +31,7 @@ export class GroupPermissionModel {
 export class ObjClassModel {
     ​​​code: string;
     createdAt: string;
-    funcModuleCode: string;
+    funcModuleCode?: FuncModuleCode;
     hasPerm: number; ​​
     hasShape: number;  ​​
     iconUrl: string;  ​​
