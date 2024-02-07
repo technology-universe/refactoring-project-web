@@ -1,6 +1,5 @@
 import { Component, OnInit } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router';
-import { BasicService } from '@app/core/services/basic/basic.service';
 
 @Component({
   selector: 'app-preview',

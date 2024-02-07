@@ -10,6 +10,7 @@ import {
 import { PerfectScrollbarConfigInterface } from 'ngx-perfect-scrollbar';
 import { SearchboxComponent } from '@reused/searchbox/searchbox.component';
 import { ObjectFieldModel } from '@app/shared/models/main.model';
+import { ComponentTypeModel } from '@app/shared/models/component.model';
 
 @Component({
   selector: 'multi-obj-field-config',
@@ -68,7 +69,8 @@ export class MultiObjFieldConfigComponent implements OnInit {
       return result;
     });
   }
-
+  @Input() componentType: ComponentTypeModel;
+  @Input() selectedObjClassId: string;
   @Input() listSelectedObjFieldCode: string[];
 
   @Output() onSelectRows = new EventEmitter<ObjectFieldModel[]>();

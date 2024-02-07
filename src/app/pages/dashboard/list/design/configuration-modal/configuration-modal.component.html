@@ -20,7 +20,7 @@
         <div *ngIf="listObjFieldComponent" class="popup-content">
           <div class="container-fluid">
             <div class="row">
-              <div class="col-lg-6 col-12 pr-3">
+              <div class="col-lg-4 col-12 pr-3">
                 <auto-form
                   [data]="_returnData"
                   [isCreatePage]="!dataId"
@@ -42,29 +42,33 @@
                   </div>
                 </div>
               </div>
-              <div class="col-lg-6 col-12">
-                <ng-container *ngIf="componentType">
-                  <obj-class-selection
-                    [listObjClass]="listObjClass"
-                    [selectedObjClassId]="selectedObjClassId"
-                    (onSelectedObjClass)="handleSelectedObjClass($event)"
-                    class="w-100"
-                  ></obj-class-selection>
-                  <obj-field-config
-                    *ngIf="componentType !== 'grid'"
-                    class="w-100"
-                    [listObjField]="listObjField"
-                    [selectedObjFieldId]="selectedObjFieldId"
-                    (onSelectRow)="handleSelectedObjField($event)"
-                  ></obj-field-config>
-                  <multi-obj-field-config
-                    *ngIf="componentType === 'grid'"
-                    class="w-100"
-                    [listObjField]="listObjField"
-                    [listSelectedObjFieldCode]="listSelectedObjFieldCode"
-                    (onSelectRows)="handleSelectedObjFields($event)"
-                  ></multi-obj-field-config>
-                </ng-container>
+              <div class="col-lg-4 col-12">
+                <obj-class-selection
+                  [listObjClass]="listObjClass"
+                  [selectedObjClassId]="selectedObjClassId"
+                  (onSelectedObjClass)="handleSelectedObjClass($event)"
+                  class="w-100"
+                ></obj-class-selection>
+              </div>
+              <div class="col-lg-4 col-12">
+                <obj-field-config
+                  *ngIf="componentType !== 'grid'"
+                  class="w-100"
+                  [componentType]="componentType"
+                  [listObjField]="listObjField"
+                  [selectedObjClassId]="selectedObjClassId"
+                  [selectedObjFieldId]="selectedObjFieldId"
+                  (onSelectRow)="handleSelectedObjField($event)"
+                ></obj-field-config>
+                <multi-obj-field-config
+                  *ngIf="componentType === 'grid'"
+                  class="w-100"
+                  [componentType]="componentType"
+                  [listObjField]="listObjField"
+                  [selectedObjClassId]="selectedObjClassId"
+                  [listSelectedObjFieldCode]="listSelectedObjFieldCode"
+                  (onSelectRows)="handleSelectedObjFields($event)"
+                ></multi-obj-field-config>
               </div>
             </div>
           </div>

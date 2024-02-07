@@ -3,7 +3,6 @@ import { CommonModule, DatePipe } from '@angular/common';
 import { DashboardRoutingModule } from './dashboard-routing.module';
 import { SharedModule } from '@app/shared/shared.module';
 import { ReusedModule } from '@app/reused/reused.module';
-import { IconPickerModule } from 'ngx-icon-picker';
 
 import { DashboardComponent } from './dashboard.component';
 import { ListComponent } from './list/list.component';

@@ -6,12 +6,10 @@ import {
   Output,
   ViewChild,
 } from '@angular/core';
-import { ActivatedRoute } from '@angular/router';
 import { AuthService } from '@app/core/services/auth/auth.service';
 import { DashboardService } from '@app/core/services/dashboard/dashboard.service';
 import { PubSubService } from '@app/core/services/pub-sub/pub-sub.service';
 import { ConfirmModalComponent } from '@app/reused/confirm-modal/confirm-modal.component';
-import { ComponentModelType } from '@app/shared/enums/component-type.enum';
 import { ComponentModel } from '@app/shared/models/component.model';
 import { ApiReturnModel } from '@app/shared/models/global.model';
 import { TranslateService } from '@ngx-translate/core';
@@ -168,12 +166,19 @@ export class LayoutComponent implements OnInit {
 
   //#region Method
 
-  calcWidthSize(type, size) {
+  calcWidthSize(type, sizeCode) {
+    const size = Number(sizeCode) ?? 1;
     return type * size > 12 ? 12 : type * size;
   }
 
-  calcHeightSize(type, size) {
+  calcHeightSize(type, sizeCode) {
+    const size = Number(sizeCode) ?? 1;
     return type * size;
+  }
+
+  convertSizeCodeToSize(sizeCode) {
+    const size = Number(sizeCode) ?? 1;
+    return size;
   }
 
   //#endregion

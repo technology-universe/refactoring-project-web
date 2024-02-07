@@ -2,12 +2,12 @@
   <ng-container *ngFor="let item of data">
     <div
       class="dashboard-element {{ item.type?.code }} grid-lg-{{
-        calcWidthSize(numLgLevel, item.width?.value)
-      }} grid-md-{{ calcWidthSize(numMdLevel, item.width?.value) }} grid-sm-{{
-        calcWidthSize(numSmLevel, item.width?.value)
-      }} grid-{{ calcWidthSize(numLevel, item.width?.value) }}
-      column-{{ item.width?.value }}
-      row-{{ item.height?.value }}"
+        calcWidthSize(numLgLevel, item.width?.code)
+      }} grid-md-{{ calcWidthSize(numMdLevel, item.width?.code) }} grid-sm-{{
+        calcWidthSize(numSmLevel, item.width?.code)
+      }} grid-{{ calcWidthSize(numLevel, item.width?.code) }}
+      column-{{ convertSizeCodeToSize(item.width?.code) }}
+      row-{{ convertSizeCodeToSize(item.height?.code) }}"
     >
       <app-element
         [isConfiguration]="isConfiguration"

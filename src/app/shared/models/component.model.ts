@@ -34,13 +34,11 @@ export interface ComponentModel {
 export interface ComponentSizeModel {
   code: string;
   name: string;
-  value: string;
 }
 
 export interface ComponentColorModel {
   code: string;
   name: string;
-  value: string;
 }
 
 export interface ComponentTypeModel {

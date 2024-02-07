@@ -1,15 +1,9 @@
 import { Component, OnInit, ViewChild } from '@angular/core';
 import { ComponentModelType } from '@app/shared/enums/component-type.enum';
 import {
-  ComponentModel,
   DashboardModel,
   UserDashboardModel,
 } from '@app/shared/models/component.model';
-import { PermissionService } from '../system-management/shared/services/permission.service';
-import {
-  GroupPermissionModel,
-  UserPermissionModel,
-} from '../system-management/shared/models/permission.model';
 import { AuthService } from '@app/core/services/auth/auth.service';
 import { ToastrService } from 'ngx-toastr';
 import { ApiReturnModel } from '@app/shared/models/global.model';
@@ -19,7 +13,6 @@ import { PubSubService } from '@app/core/services/pub-sub/pub-sub.service';
 import { FilterModalComponent } from './filter-modal/filter-modal.component';
 import { Router } from '@angular/router';
 import { DashboardService } from '@app/core/services/dashboard/dashboard.service';
-import { TranslateService } from '@ngx-translate/core';
 import { DatePipe } from '@angular/common';
 
 @Component({
@@ -56,10 +49,8 @@ export class DashboardComponent implements OnInit {
   //#region Constructor
 
   constructor(
-    private _permissionService: PermissionService,
     private _authService: AuthService,
     private _toastrService: ToastrService,
-    private _translateService: TranslateService,
     private _pubSubService: PubSubService,
     private _routerService: Router,
     private _dashboardService: DashboardService,

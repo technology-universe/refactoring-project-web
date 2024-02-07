@@ -3896,6 +3896,8 @@
     "dashboard-component-icon-required": "Biểu tượng là bắt buộc",
     "dashboard-component-permission_group-required": "Nhóm quyền là bắt buộc",
     "dashboard-component-datasource-objclass-title": "Danh sách lớp dữ liệu",
+    "dashboard-component-datasource-objclass-empty_title": "Vui lòng chọn Loại đối tượng",
     "dashboard-component-datasource-objfield-title": "Danh sách trường dữ liệu",
+    "dashboard-component-datasource-objfield-empty_title": "Vui lòng chọn Lớp dữ liệu",
     "dashboard-component-datasource-objfield-aggregate_type-title": "Loại thống kê"
 }

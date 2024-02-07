@@ -147,7 +147,7 @@ export class ChartComponent implements OnInit {
     this.ctx = this.chartHTMLCanvasElement.nativeElement.getContext('2d');
     if (!this.filterCondition) {
       const labels = ['Tháng 1', 'Tháng 2', 'Tháng 3'];
-      const title = 'Dữ liệu';
+      const title = 'Dữ liệu (Mẫu)';
       const data = [5, 15, 10];
       this.renderChart(labels, title, data);
       return;
@@ -274,7 +274,7 @@ export class ChartComponent implements OnInit {
   }
 
   renderChart(labels, title, data) {
-    const theme = this._THEMES[this.data?.color?.value];
+    const theme = this._THEMES[this.data?.color?.code];
     if (this.data.type.code === ComponentModelType.LineChart) {
       this.chart = new Chart(this.ctx, {
         // The type of chart we want to create

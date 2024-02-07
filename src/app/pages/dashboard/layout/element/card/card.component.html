@@ -1,6 +1,6 @@
 <div
-  class="card border-left-{{ data?.color?.value }} border-{{
-    data?.color?.value
+  class="card border-left-{{ data?.color?.code }} border-{{
+    data?.color?.code
   }} h-100 py-2"
   [title]="label + ': ' + value"
 >
@@ -9,10 +9,10 @@
       <div class="col mr-2">
         <div
           class="text-xs font-weight-bold text-{{
-            data?.color?.value
+            data?.color?.code
           }} text-uppercase mb-1"
         >
-          {{ data?.title }}
+          {{ data?.name }}
         </div>
         <div class="h5 mb-0 font-weight-bold text-gray-800">{{ value }}</div>
       </div>

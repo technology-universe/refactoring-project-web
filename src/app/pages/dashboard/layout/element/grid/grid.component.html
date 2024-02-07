@@ -79,25 +79,21 @@
 
 <div
   class="card h-100 py-2 text-gray-{{
-    data?.color?.value === 'light' ? '800' : '100'
-  }} border-{{ data?.color?.value }} bg-{{ data?.color?.value }} mb-3"
+    data?.color?.code === 'light' ? '800' : '100'
+  }} border-{{ data?.color?.code }} bg-{{ data?.color?.code }} mb-3"
 >
   <div class="card-header">
     <span class="font-weight-bold text-uppercase text-lg">{{
-      data.title | uppercase
+      data?.name | uppercase
     }}</span>
     <i class="{{ data?.icon }} fa-2x text-gray-300"></i>
   </div>
   <div class="card-body bg-light">
     <div class="table-responsive h-100">
-      <perfect-scrollbar
-        [config]="scrollbarConfig"
-        style="height: 100%"
-        *ngIf="totalRecords > 0"
-      >
+      <perfect-scrollbar [config]="scrollbarConfig" style="height: 100%">
         <table class="table table-hover fixed-width">
           <thead class="header-table-fix">
-            <tr class="table-{{ data?.color?.value }} text-center">
+            <tr class="table-{{ data?.color?.code }} text-center">
               <th class="index-col">
                 {{ 'global_order_num-min' | translate }}
               </th>
@@ -106,7 +102,7 @@
               </th>
             </tr>
           </thead>
-          <tbody>
+          <tbody *ngIf="totalRecords > 0">
             <tr *ngFor="let item of listData; index as i" class="text-center">
               <td>{{ calcOrderNum(i) }}</td>
               <td
@@ -122,10 +118,12 @@
             </tr>
           </tbody>
         </table>
+        <div class="mt-2" *ngIf="totalRecords === 0">
+          <em class="not-found-content">{{
+            'global_not-found' | translate
+          }}</em>
+        </div>
       </perfect-scrollbar>
-      <div class="mt-2" *ngIf="totalRecords == 0">
-        <em class="not-found-content">{{ 'global_not-found' | translate }}</em>
-      </div>
     </div>
   </div>
   <div class="card-footer pt-0 pb-0">

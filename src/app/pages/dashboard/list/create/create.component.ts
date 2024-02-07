@@ -1,15 +1,9 @@
 import { Component, OnInit } from '@angular/core';
-import { FormGroup, FormControl, Validators } from '@angular/forms';
 import { Router, ActivatedRoute } from '@angular/router';
 import { AutoFormProcess } from '@app/core/lib/auto-form-process';
 import { AuthService } from '@app/core/services/auth/auth.service';
-import { BasicService } from '@app/core/services/basic/basic.service';
 import { DashboardService } from '@app/core/services/dashboard/dashboard.service';
 import { LayerListService } from '@app/core/services/layerlist/layerlist.service';
-import { PubSubService } from '@app/core/services/pub-sub/pub-sub.service';
-import { ReportFormService } from '@app/pages/report-form/shared/services/report-form.service';
-import { MailService } from '@app/pages/system-management/shared/services/mail.service';
-import { PermissionService } from '@app/pages/system-management/shared/services/permission.service';
 import { PopupConfig } from '@app/reused/shared/config/popup.config';
 import { DashboardModel } from '@app/shared/models/component.model';
 import { ApiReturnModel } from '@app/shared/models/global.model';
@@ -51,13 +45,8 @@ export class CreateComponent implements OnInit {
     private _authService: AuthService,
     private _routerService: Router,
     private _activatedRoute: ActivatedRoute,
-    private _mailService: MailService,
     private _toastService: ToastrService,
     private _translateService: TranslateService,
-    private _basicService: BasicService,
-    private _permissionService: PermissionService,
-    private _pubSubService: PubSubService,
-    private _reportFormService: ReportFormService,
     private _layerListService: LayerListService,
     private _dashboardService: DashboardService,
     private _toastrService: ToastrService

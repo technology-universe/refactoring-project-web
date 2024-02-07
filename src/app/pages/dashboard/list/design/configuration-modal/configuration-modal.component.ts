@@ -27,6 +27,9 @@ import { PopupConfig } from '@app/reused/shared/config/popup.config';
 import { LayerListService } from '@app/core/services/layerlist/layerlist.service';
 import { ApiReturnModel } from '@app/shared/models/global.model';
 import { AuthService } from '@app/core/services/auth/auth.service';
+import { ModalSize } from '@app/shared/enums/modal-size.enum';
+import { ModelType } from '@app/shared/enums/model-type.enum';
+import { DynamicService } from '@app/core/services/dynamic/dynamic.service';
 
 @Component({
   selector: 'configuration-modal',
@@ -41,7 +44,7 @@ export class ConfigurationModalComponent implements OnInit {
   _viewAttachFileModal: ViewAttachFileModalComponent;
   @ViewChild(ObjFieldConfigComponent)
   _objFieldConfigComponent: ObjFieldConfigComponent;
-  @Input() size: string = 'xl';
+  @Input() size: string = ModalSize.XL;
   @Input() dashboardId: string = '';
   @Input() dashboardCode: string = '';
 
@@ -104,7 +107,8 @@ export class ConfigurationModalComponent implements OnInit {
     private _authService: AuthService,
     private _modalService: NgbModal,
     private _cdRef: ChangeDetectorRef,
-    private _layerListService: LayerListService
+    private _layerListService: LayerListService,
+    private _dynamicService: DynamicService
   ) {
     if (!this.actionType) this.actionType = 'create';
   }
@@ -149,6 +153,7 @@ export class ConfigurationModalComponent implements OnInit {
     this._getListObjectField(
       this.selectedObjClass.code,
       this.selectedObjClass?.subCode ?? '',
+      this.selectedObjClass.type,
       ''
     );
   }
@@ -168,24 +173,48 @@ export class ConfigurationModalComponent implements OnInit {
   private _getListObjectField(
     layerCode: string,
     layerSubCode: string,
+    objClassType: ModelType,
     searchKey: string
   ) {
-    this._layerListService
-      .getLayerFieldsWithSearch(layerCode, layerSubCode, searchKey)
-      .subscribe(
-        (rs) => {
-          const result = rs as ApiReturnModel;
-          if (result.code == 0) {
-            this.listObjField = result.data as ObjectFieldModel[];
-          } else {
-            if (!this._authService.checkInvalidResponse(result))
-              this._toastrService.error(result.message);
-          }
-        },
-        (error) => {
-          this._toastrService.error(error.message);
+    const api =
+      objClassType === ModelType.Dynamic
+        ? this._dynamicService.getListViewObjectField(
+            'seqNum',
+            'asc',
+            layerCode,
+            'true'
+          )
+        : this._layerListService.getLayerFieldsWithSearch(
+            layerCode,
+            layerSubCode,
+            searchKey
+          );
+    api.subscribe(
+      (rs) => {
+        const result = rs as ApiReturnModel;
+        if (result.code == 0) {
+          this.listObjField = result.data as ObjectFieldModel[];
+          this.listObjField = this.listObjField?.filter((objField) =>
+            [
+              'string',
+              'int',
+              'float',
+              'double',
+              'decimal',
+              'DateTime',
+              'Date',
+              'Time',
+            ].includes(objField?.dataType)
+          );
+        } else {
+          if (!this._authService.checkInvalidResponse(result))
+            this._toastrService.error(result.message);
         }
-      );
+      },
+      (error) => {
+        this._toastrService.error(error.message);
+      }
+    );
   }
 
   //#endregion
@@ -274,6 +303,7 @@ export class ConfigurationModalComponent implements OnInit {
       objClassId: this.selectedObjClass?.id,
       objClassCode: this.selectedObjClass?.code,
       objClassSubCode: this.selectedObjClass?.subCode,
+      objClassType: this.selectedObjClass?.type,
       objFieldId: this.selectedObjField?.id,
       objFieldCode: this.selectedObjField?.code,
       listObjFieldCode: this.selectedObjFields?.map(

@@ -19,9 +19,7 @@ import {
 } from '@angular/animations';
 import { animate as PopmotionAnimate } from 'popmotion';
 import styler, { Styler } from 'stylefire';
-import { GroupPermissionModel } from '@app/shared/models/user-permission.model';
 import { Subscription } from 'rxjs';
-import { BsModalRef, BsModalService } from 'ngx-bootstrap/modal';
 import { PubSubService } from '@app/core/services/pub-sub/pub-sub.service';
 import {
   BsDaterangepickerContainerComponent,

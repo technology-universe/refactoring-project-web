@@ -13,6 +13,7 @@ import { PermissionService } from '@app/pages/system-management/shared/services/
 import { TranslateService } from '@ngx-translate/core';
 import { ToastrService } from 'ngx-toastr';
 import { PopupConfig } from '@app/reused/shared/config/popup.config';
+import { FuncModuleCode } from '@app/shared/enums/func-module-code.enum';
 
 @Component({
   selector: 'app-design',
@@ -126,12 +127,18 @@ export class DesignComponent implements OnInit {
         if (result.code == 0) {
           const listPermission = result.data as _PermissionModel[];
           this.listObjClass = listPermission
-            ?.filter((permission) =>
-              ['FMITDA', 'FMITDAE'].includes(
-                permission?.objClass?.funcModuleCode
-              )
+            ?.filter(
+              (permission) =>
+                [FuncModuleCode.FMITDA, FuncModuleCode.FMITDAE].includes(
+                  permission?.objClass?.funcModuleCode
+                ) && permission.allowView
             )
             ?.map((permission) => permission.objClass);
+
+          // Distince list objClass
+          this.listObjClass = [
+            ...new Set(this.listObjClass.map((i) => JSON.stringify(i))),
+          ].map((i) => JSON.parse(i));
         } else {
           if (!this._authService.checkInvalidResponse(result))
             this._toastrService.error(result.message);
