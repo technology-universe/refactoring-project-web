@@ -1,4 +1,5 @@
 import { FuncModuleCode } from '../enums/func-module-code.enum';
+import { ModelType } from '../enums/model-type.enum';
 import { UserDataModel } from './auth.model';
 import { BaseStepModel } from '@app/pages/system-management/business-process-config/shared/models/bp.model';
 
@@ -41,6 +42,7 @@ export class ObjClassModel {
     nameEn: string;  ​​
     shapeType: string;  ​​
     subCode: string;
+    type?: ModelType;
 }
 
 export class UserBPPermissionModel {
