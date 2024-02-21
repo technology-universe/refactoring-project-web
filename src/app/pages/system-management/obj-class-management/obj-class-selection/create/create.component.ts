@@ -25,7 +25,7 @@ import { ApiReturnModel } from '@app/shared/models/global.model';
 import { TranslateService } from '@ngx-translate/core';
 import { ToastrService } from 'ngx-toastr';
 import { AuthService } from '@app/core/services/auth/auth.service';
-import { DrawType } from '@app/core/map-ol/enums/drawType';
+import { DrawType } from '@app/core/map/enums/drawType';
 import { FuncModuleCode } from '@app/shared/enums/func-module-code.enum';
 
 @Component({

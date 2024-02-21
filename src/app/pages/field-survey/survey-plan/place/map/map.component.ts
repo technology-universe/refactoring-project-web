@@ -24,11 +24,11 @@ import TileSource from 'ol/source/Tile';
 import VectorSource from 'ol/source/Vector';
 import VectorLayer from 'ol/layer/Vector';
 import { Map, Feature, View } from 'ol';
-import { MapOLService } from '@app/core/map-ol/services/map.service';
-import * as StyleConstant from '@app/core/map-ol/constants/style.const';
+import { MapService } from '@app/core/map/services/map.service';
+import * as StyleConstant from '@app/core/map/constants/style.const';
 import { Point, Polygon } from 'ol/geom';
 import { Icon, Style } from 'ol/style';
-import { DrawType } from '@app/core/map-ol/enums/drawType';
+import { DrawType } from '@app/core/map/enums/drawType';
 
 @Component({
   selector: "survey-plan-maps",
@@ -82,7 +82,7 @@ export class MapComponent implements AfterViewInit {
   //#region Constructor
 
   constructor(
-    private _mapService: MapOLService,
+    private _mapService: MapService,
     private _layerListService: LayerListService,
     private _toastService: ToastrService,
     private _authService: AuthService,

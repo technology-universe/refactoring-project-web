@@ -1,19 +1,7 @@
-import { Component, OnInit, Input, Output, EventEmitter, ViewChild } from '@angular/core';
+import { Component, OnInit, Input, ViewChild } from '@angular/core';
 import { NgbModal, ModalDismissReasons, NgbModalRef } from '@ng-bootstrap/ng-bootstrap';
-import { LayerFieldsModel, LayerListModel, ChildTableModel } from '@shared/models/layerlist.model';
-import { LayerListService } from '@core/services/layerlist/layerlist.service';
 import { ToastrService } from 'ngx-toastr';
 import { TranslateService } from '@ngx-translate/core';
-import { PerfectScrollbarConfigInterface } from 'ngx-perfect-scrollbar';
-import { ApiReturnModel, ShapeModel, MapClickedModel } from '@shared/models/global.model';
-import { AuthService } from '@core/services/auth/auth.service';
-import { AutoFormProcess } from "@core/lib/auto-form-process";
-import { AutoFormRegex } from '@core/lib/auto-form-regex';
-import { PubSubService } from '@core/services/pub-sub/pub-sub.service';
-import { MapOLService } from '@app/core/map-ol/services/map.service';
-import { DrawType } from '@app/core/map-ol/enums/drawType';
-import { EnterpriseService } from '@app/pages/category/shared/services/enterprise.service';
-import { ObjClassModel, ObjectFieldModel } from '@app/shared/models/main.model';
 @Component({
   selector: 'app-detail',
   templateUrl: './detail.component.html',

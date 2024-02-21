@@ -6,11 +6,11 @@ import { PopupComponent } from '../popup/popup.component';
 import { ToastrService } from 'ngx-toastr';
 import { AuthService } from '@app/core/services/auth/auth.service';
 import { TranslateService } from '@ngx-translate/core';
-import { MapOLService } from '@app/core/map-ol/services/map.service';
+import { MapService } from '@app/core/map/services/map.service';
 import { Feature } from 'ol';
 import VectorLayer from 'ol/layer/Vector';
 import VectorSource from 'ol/source/Vector';
-import * as StyleConstant from '@app/core/map-ol/constants/style.const';
+import * as StyleConstant from '@app/core/map/constants/style.const';
 import { Point, Polygon } from 'ol/geom';
 
 @Component({
@@ -57,7 +57,7 @@ export class MapComponent implements AfterViewInit {
 
   constructor(
     public authService: AuthService,
-    readonly mapService: MapOLService,
+    readonly mapService: MapService,
     public layerListService: LayerListService,
     private toast: ToastrService,
     public translate: TranslateService) {

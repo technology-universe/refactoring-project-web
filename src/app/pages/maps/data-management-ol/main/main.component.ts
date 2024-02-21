@@ -11,7 +11,7 @@ import { MapLib } from '@app/core/lib/map';
 import { ToastrService } from 'ngx-toastr';
 import { TranslateService } from '@ngx-translate/core';
 import { LayerListService } from '@core/services/layerlist/layerlist.service';
-import { MapOLService } from '@app/core/map-ol/services/map.service';
+import { MapService } from '@app/core/map/services/map.service';
 import { PubSubService } from '@core/services/pub-sub/pub-sub.service';
 import { AuthService } from '@core/services/auth/auth.service';
 import { UserPermissionService } from '@core/services/permission/services/user-permission.service';
@@ -41,11 +41,11 @@ import {
   Polygon,
 } from 'ol/geom';
 
-import * as StyleConstant from '@app/core/map-ol/constants/style.const';
-import { SRID } from '@app/core/map-ol/constants/srid.const';
+import * as StyleConstant from '@app/core/map/constants/style.const';
+import { SRID } from '@app/core/map/constants/srid.const';
 
-import { DrawType } from '@app/core/map-ol/enums/drawType';
-import { MeasureType } from '@app/core/map-ol/enums/measureType';
+import { DrawType } from '@app/core/map/enums/drawType';
+import { MeasureType } from '@app/core/map/enums/measureType';
 
 import { EditorWidgetConfig } from '../shared/configs/editor-widget.config';
 import { PopupSize } from '../shared/configs/popup-size.config';
@@ -61,7 +61,7 @@ import { ExportResultModalComponent } from '../shared/components/export-result-m
 import { WidgetType } from '../shared/configs/widget-type.config';
 import TileSource from 'ol/source/Tile';
 import { NgxCaptureComponent, NgxCaptureService } from 'ngx-capture';
-import { CaptureType } from '@app/core/map-ol/enums/capture-type';
+import { CaptureType } from '@app/core/map/enums/capture-type';
 import html2canvas from 'html2canvas';
 import { BasicService } from '@app/core/services/basic/basic.service';
 import { ActivatedRoute } from '@angular/router';
@@ -69,7 +69,7 @@ import { GlobalVariables } from '@app/core/constant/global-variables';
 import { Subscription, fromEvent } from 'rxjs';
 import { delay } from 'rxjs/operators';
 import { PopupSummaryComponent } from '../reused/popup-summary/popup-summary.component';
-import { BasemapId, BasemapType } from '@app/core/map-ol/enums/basemapId';
+import { BasemapId, BasemapType } from '@app/core/map/enums/basemapId';
 import ImageSource from 'ol/source/Image';
 import ImageLayer from 'ol/layer/Image';
 import { DynamicByAreaService } from '@app/core/services/dynamic/dynamic-by-area.service';
@@ -224,7 +224,7 @@ export class MainComponent implements AfterViewInit {
   //#region Constructor
 
   constructor(
-    private _mapService: MapOLService,
+    private _mapService: MapService,
     private _pubSubService: PubSubService,
     private _toastrService: ToastrService,
     private _translateService: TranslateService,

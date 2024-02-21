@@ -22,7 +22,7 @@ import { MiningMineralService } from '@app/pages/zoning-management-ol/shared/ser
 import { PetrolService } from '@app/pages/zoning-management-ol/shared/services/petrol.service';
 import { SupermarketService } from '@app/pages/zoning-management-ol/shared/services/supermarket.service';
 import { TradeSectorService } from '@app/pages/zoning-management-ol/shared/services/trade-sector.service';
-import { MapOLService } from '@app/core/map-ol/services/map.service';
+import { MapService } from '@app/core/map/services/map.service';
 
 @Component({
   selector: 'selection-header-zoning',
@@ -51,7 +51,7 @@ export class SelectionHeaderZoningComponent implements OnInit {
 
   constructor(
     public authService: AuthService,
-    readonly mapService: MapOLService,
+    readonly mapService: MapService,
     public layerListService: LayerListService,
     private toast: ToastrService,
     private stageService: StageService,

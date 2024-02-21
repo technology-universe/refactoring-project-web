@@ -44,7 +44,7 @@ import ResizeObserver from 'node_modules/resize-observer-polyfill';
 @Injectable({
   providedIn: 'root',
 })
-export class MapOLService {
+export class MapService {
   //#region Constant
 
   private readonly HOST_NAME_API = environment.HOST_NAME_API;

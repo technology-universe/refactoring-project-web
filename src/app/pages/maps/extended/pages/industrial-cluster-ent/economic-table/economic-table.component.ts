@@ -1,19 +1,7 @@
-import { Component, OnInit, Input, ViewChild, Output, EventEmitter } from '@angular/core';
+import { Component, OnInit, Input, ViewChild } from '@angular/core';
 import { NgbModal, ModalDismissReasons, NgbModalRef } from '@ng-bootstrap/ng-bootstrap';
-import { LayerFieldsModel, LayerListModel, ChildTableModel } from '@shared/models/layerlist.model';
-import { LayerListService } from '@core/services/layerlist/layerlist.service';
-import { ToastrService } from 'ngx-toastr';
 import { TranslateService } from '@ngx-translate/core';
 import { PerfectScrollbarConfigInterface } from 'ngx-perfect-scrollbar';
-import { ApiReturnModel, KeyValueModel } from '@shared/models/global.model';
-import { ConfirmModalComponent } from '@reused/confirm-modal/confirm-modal.component';
-import { Basic } from '@app/core/lib/basic';
-import { AuthService } from '@core/services/auth/auth.service';
-import { UserPermissionService } from '@core/services/permission/services/user-permission.service';
-import { PermissionType } from '@core/services/permission/enums/permission.enum';
-import { AutoFormProcess } from '@app/core/lib/auto-form-process';
-import { MapOLService } from '@app/core/map-ol/services/map.service';
-import { DecimalPipe } from '@angular/common';
 @Component({
   selector: 'app-economic-table',
   templateUrl: './economic-table.component.html',

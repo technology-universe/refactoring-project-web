@@ -9,7 +9,7 @@ import { ApiReturnModel } from '@shared/models/global.model';
 import { AuthService } from '@core/services/auth/auth.service';
 import * as XLSX from 'xlsx';
 import { ExportResultModalComponent } from '@app/pages/maps/data-management-ol/shared/components/export-result-modal/export-result-modal.component';
-import { MapOLService } from '@app/core/map-ol/services/map.service';
+import { MapService } from '@app/core/map/services/map.service';
 
 @Component({
   selector: 'import-excel-modal',
@@ -40,7 +40,7 @@ export class ImportExcelComponent implements OnInit {
   excelData: any;
 
   constructor(private modalService: NgbModal, private toast: ToastrService, public translate: TranslateService, private layerListService: LayerListService, 
-    private authService: AuthService, private mapService: MapOLService) { }
+    private authService: AuthService, private mapService: MapService) { }
 
   ngOnInit(): void {
     if (!this.centerPage) this.centerPage = false;

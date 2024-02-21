@@ -4,7 +4,7 @@ import { AutoFormRegex } from '@core/lib/auto-form-regex';
 import { Basic } from '@core/lib/basic';
 import { PubSubService } from '@app/core/services/pub-sub/pub-sub.service';
 import { environment } from '@env/environment';
-import { DrawType } from '@app/core/map-ol/enums/drawType';
+import { DrawType } from '@app/core/map/enums/drawType';
 
 @Component({
   selector: 'auto-form',

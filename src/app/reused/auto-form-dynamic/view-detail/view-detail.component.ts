@@ -3,7 +3,7 @@ import { ObjectFieldModel } from '@shared/models/main.model';
 import { AutoFormProcess } from '@core/lib/auto-form-process';
 import { Basic } from '@core/lib/basic';
 import { ViewAttachFileModalComponent } from '@app/reused/view-attach-file-modal/view-attach-file-modal.component';
-import { DrawType } from '@app/core/map-ol/enums/drawType';
+import { DrawType } from '@app/core/map/enums/drawType';
 import { BasicService } from '@app/core/services/basic/basic.service';
 
 @Component({

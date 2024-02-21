@@ -18,9 +18,7 @@ import { ModalLicenseComponent } from '../../../../modal/modal-license/modal-lic
 import { LinkTableMngForDocComponent } from './link-table-mng/link-table-mng.component';
 import { MapAppraisalComponent } from './map/map.component';
 import { MainService } from "@core/services/main/main.service";
-import { MapOLService } from '@app/core/map-ol/services/map.service';
-import { PubSubService } from '@app/core/services/pub-sub/pub-sub.service';
-import { AutoFormRegex } from '@app/core/lib/auto-form-regex';
+import { MapService } from '@app/core/map/services/map.service';
 
 @Component({
   selector: 'result-appraisal',
@@ -96,7 +94,7 @@ export class ResultAppraisalComponent implements OnInit {
     public toast: ToastrService,
     public authService: AuthService,
     private documentService: DocumentService,
-    readonly mapService: MapOLService,
+    readonly mapService: MapService,
     public activatedRoute: ActivatedRoute,
     private mainService: MainService
   ) {

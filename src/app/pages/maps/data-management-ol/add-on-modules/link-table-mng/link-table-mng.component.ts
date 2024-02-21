@@ -17,7 +17,7 @@ import { ImportExcelComponent } from './tools/import-excel/import-excel.componen
 import { DetailModalComponent } from './tools/detail-modal/detail-modal.component';
 import { ChildsComponent } from './childs/childs.component';
 import { AutoFormProcess } from '@app/core/lib/auto-form-process';
-import { MapOLService } from '@app/core/map-ol/services/map.service';
+import { MapService } from '@app/core/map/services/map.service';
 import { ReportConfirmService } from '@app/pages/report-form/shared/services/report-confirm.service';
 import { RefuseModalComponent } from './refuse-modal/refuse-modal.component';
 import { DecimalPipe } from '@angular/common';
@@ -85,7 +85,7 @@ export class LinkTableMngComponent implements OnInit {
     private translate: TranslateService,
     private layerListService: LayerListService,    
     private authService: AuthService,
-    private mapService: MapOLService,
+    private mapService: MapService,
     private userPermService: UserPermissionService,
     private decimalPipe: DecimalPipe,
     ) { }

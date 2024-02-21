@@ -11,7 +11,7 @@ import { LayerListModel } from '@shared/models/layerlist.model';
 import { ToastrService } from 'ngx-toastr';
 import * as XLSX from 'xlsx';
 import { AuthService } from '@core/services/auth/auth.service';
-import { DrawType } from '@app/core/map-ol/enums/drawType';
+import { DrawType } from '@app/core/map/enums/drawType';
 import { GlobalVariables } from '@app/core/constant/global-variables';
 import { Basic } from '@app/core/lib/basic';
 import { DynamicService } from '@app/core/services/dynamic/dynamic.service';

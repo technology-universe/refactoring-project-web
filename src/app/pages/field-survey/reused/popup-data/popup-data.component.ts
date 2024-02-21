@@ -13,7 +13,7 @@ import { UserPermissionService } from '@core/services/permission/services/user-p
 import { PermissionType } from '@core/services/permission/enums/permission.enum';
 import { LinkTableMngComponent } from '../../add-on-modules/link-table-mng/link-table-mng.component';
 import { AutoFormProcess } from '@app/core/lib/auto-form-process';
-import { MapOLService } from '@app/core/map-ol/services/map.service';
+import { MapService } from '@app/core/map/services/map.service';
 
 @Component({
   selector: 'popup-data',
@@ -78,7 +78,7 @@ export class PopupDataComponent implements OnInit {
   
   constructor(
     public translate: TranslateService, 
-    private mapService: MapOLService, 
+    private mapService: MapService, 
     private toast: ToastrService, 
     private layerListService: LayerListService,     
     private authService: AuthService, 

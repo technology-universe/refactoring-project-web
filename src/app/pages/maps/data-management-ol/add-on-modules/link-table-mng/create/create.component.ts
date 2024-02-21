@@ -4,15 +4,13 @@ import { LayerFieldsModel, LayerListModel, ChildTableModel } from '@shared/model
 import { LayerListService } from '@core/services/layerlist/layerlist.service';
 import { ToastrService } from 'ngx-toastr';
 import { TranslateService } from '@ngx-translate/core';
-import { PerfectScrollbarConfigInterface } from 'ngx-perfect-scrollbar';
 import { ApiReturnModel, ShapeModel, MapClickedModel } from '@shared/models/global.model';
 import { AuthService } from '@core/services/auth/auth.service';
 import { AutoFormProcess } from "@core/lib/auto-form-process";
 import { AutoFormRegex } from '@core/lib/auto-form-regex';
 import { PubSubService } from '@core/services/pub-sub/pub-sub.service';
-import { MapOLService } from '@app/core/map-ol/services/map.service';
-import { SelectionOnMapComponent } from './selection-on-map/selection-on-map.component';
-import { DrawType } from '@app/core/map-ol/enums/drawType';
+import { MapService } from '@app/core/map/services/map.service';
+import { DrawType } from '@app/core/map/enums/drawType';
 import { Basic } from '@app/core/lib/basic';
 import { ObjectFieldShowType } from '@app/shared/enums/object-field-show-type.enum';
 
@@ -73,7 +71,7 @@ export class CreateComponent implements OnInit {
     private layerListService: LayerListService,
 
     private authService: AuthService,
-    private mapService: MapOLService,
+    private mapService: MapService,
     private pubSubService: PubSubService) { }
 
   ngOnInit(): void {

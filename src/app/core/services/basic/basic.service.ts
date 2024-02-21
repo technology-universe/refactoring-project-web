@@ -10,7 +10,7 @@ import { Router, NavigationEnd, ActivatedRoute } from '@angular/router';
 import { ProvinceCode } from '@app/shared/enums/province-code.enum';
 import { environment } from '@env/environment';
 import { HttpClient } from '@angular/common/http';
-import { DrawType } from '@app/core/map-ol/enums/drawType';
+import { DrawType } from '@app/core/map/enums/drawType';
 import { EnvironmentType } from '@app/shared/enums/poc-environment-type.enum';
 
 @Injectable({

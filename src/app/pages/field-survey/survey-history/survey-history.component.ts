@@ -11,15 +11,15 @@ import TileSource from 'ol/source/Tile';
 import VectorSource from 'ol/source/Vector';
 import VectorLayer from 'ol/layer/Vector';
 import { Map, Feature, View, Overlay } from 'ol';
-import { MapOLService } from '@app/core/map-ol/services/map.service';
-import * as StyleConstant from '@app/core/map-ol/constants/style.const';
+import { MapService } from '@app/core/map/services/map.service';
+import * as StyleConstant from '@app/core/map/constants/style.const';
 import { LineString, Point, Polygon } from 'ol/geom';
 import { Icon, Style } from 'ol/style';
-import { DrawType } from '@app/core/map-ol/enums/drawType';
-import { PositionType } from '@app/core/map-ol/enums/positionType';
-import { Subject, Subscription } from 'rxjs';
+import { DrawType } from '@app/core/map/enums/drawType';
+import { PositionType } from '@app/core/map/enums/positionType';
+import { Subscription } from 'rxjs';
 import { PubSubService } from '@app/core/services/pub-sub/pub-sub.service';
-import { debounceTime, delay, distinctUntilChanged } from 'rxjs/operators';
+import { delay } from 'rxjs/operators';
 
 @Component({
   selector: 'app-survey-history',
@@ -86,7 +86,7 @@ export class SurveyHistoryComponent implements AfterViewInit {
   //#region Constructor
 
   constructor(
-    private _mapService: MapOLService,
+    private _mapService: MapService,
     private _layerListService: LayerListService,
     private _toastService: ToastrService,
     private _authService: AuthService,

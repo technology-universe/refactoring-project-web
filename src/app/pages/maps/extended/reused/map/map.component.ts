@@ -12,10 +12,9 @@ import { Tile, VectorImage } from 'ol/layer';
 import VectorLayer from 'ol/layer/Vector';
 import VectorSource from 'ol/source/Vector';
 import TileSource from 'ol/source/Tile';
-import { MapOLService } from '@app/core/map-ol/services/map.service';
+import { MapService } from '@app/core/map/services/map.service';
 import { Feature, Map, View } from 'ol';
-import * as StyleConstant from '@app/core/map-ol/constants/style.const';
-import { DrawType } from '@app/core/map-ol/enums/drawType';
+import * as StyleConstant from '@app/core/map/constants/style.const';
 import { Subscription } from 'rxjs';
 import { Point } from 'ol/geom';
 import { Icon, Style } from 'ol/style';
@@ -73,7 +72,7 @@ export class MapComponent implements OnDestroy, AfterViewInit {
     private _activatedRoute: ActivatedRoute,
     private _toastService: ToastrService,
     private _basicService: BasicService,
-    private _mapService: MapOLService
+    private _mapService: MapService
   ) {
     const activatedRouteSub = this._activatedRoute.params.subscribe(params => {
       this._extendedCode = params.extendedCode;

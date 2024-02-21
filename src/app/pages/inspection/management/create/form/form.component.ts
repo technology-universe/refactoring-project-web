@@ -11,10 +11,10 @@ import { AuthService } from '@core/services/auth/auth.service';
 import { Router } from "@angular/router";
 import { BasicService } from '@core/services/basic/basic.service';
 import { AutoFormProcess } from "@core/lib/auto-form-process";
-import { FilesUploadModel, FilesUploadModelV2 } from '@app/reused/shared/models/reused.model';
+import { FilesUploadModelV2 } from '@app/reused/shared/models/reused.model';
 import { FileUploadModalComponent } from '@app/reused/file-upload-modal/file-upload-modal.component';
 import { PlanService } from '@app/pages/inspection/shared/services/plan.service';
-import { MapOLService } from '@app/core/map-ol/services/map.service';
+import { MapService } from '@app/core/map/services/map.service';
 
 @Component({
   selector: 'extended-form',
@@ -58,7 +58,7 @@ export class FormComponent implements OnInit {
   inspectionScopeStore: any;
   selectedScope: any;
 
-  constructor(public translate: TranslateService, private router: Router, private mapService: MapOLService, private toast: ToastrService,
+  constructor(public translate: TranslateService, private router: Router, private mapService: MapService, private toast: ToastrService,
     private layerListService: LayerListService, private authService: AuthService, private basicService: BasicService,
     private planService: PlanService) {
     this._iscreateByCode = this.router.url.includes("/createByCode")

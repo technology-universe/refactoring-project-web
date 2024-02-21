@@ -1,7 +1,7 @@
 import { Component, AfterViewInit, Output, EventEmitter, ViewChild, Input } from '@angular/core';
 import { NgbModal, ModalDismissReasons, NgbModalRef } from '@ng-bootstrap/ng-bootstrap';
-import { MeasureType } from '@app/core/map-ol/enums/measureType';
-import { CaptureType } from '@app/core/map-ol/enums/capture-type';
+import { MeasureType } from '@app/core/map/enums/measureType';
+import { CaptureType } from '@app/core/map/enums/capture-type';
 import { GlobalVariables } from '@app/core/constant/global-variables';
 import { environment } from '@env/environment';
 
