@@ -1,0 +1,27 @@
+.title-label {
+    font-size: 0.8rem;
+    font-weight: bold;
+}
+
+.middle-vertical {
+    white-space: nowrap;
+    min-width: 5%;
+    text-align: center;
+}
+
+td {
+    p.title {
+        font-size: .8rem;
+        margin-bottom: 0!important;
+    }
+    p.row {
+        span {
+            font-size: .7rem;
+            color: #aaa;
+            &.col-12 {
+                padding-top: 0!important;
+                padding-bottom: 0!important;
+            }
+        }
+    }
+}

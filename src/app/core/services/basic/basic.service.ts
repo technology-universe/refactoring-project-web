@@ -75,6 +75,11 @@ export class BasicService {
     this.location.replaceState(newUrl);
   }
 
+  replaceUrlParamsV2(currentUrl: string, params: ChangeURLModel[]) {
+    const queryParams = Object.assign({}, ...params.map(param => ({[param.key]: param.value})));
+    this.setParamsURL(queryParams);
+  }
+
   replaceUrlAfterSearch(currentUrl, page, sort, sortBy, searchKey) {
     let data = [
       {

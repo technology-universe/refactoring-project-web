@@ -1,0 +1,137 @@
+<div class="card">
+    <div class="card-body">
+        <div class="detail-page">
+            <div class="row pt-0 pb-0">
+                <div class="col-md-6 col-sm-12 pt-0">
+                    <div class="title">
+                        <span>{{'sidebar-menu-inspection_handle_violation' | translate}}</span>
+                    </div>
+                </div>
+
+                <div class="col-md-6 col-sm-12 pt-0">
+                    <div class="group-right-items row">
+                        <div class="mr-2">
+                            <button *ngIf="isShowButtonCreate && isViewDetail" class="btn btn-primary" (click)="handleGoToCreate()"><i class="mdi mdi-plus"></i>
+                                {{ "global_create" | translate }}
+                            </button>
+                            <button *ngIf="!isShowButtonCreate && isViewDetail" class="btn btn-primary" (click)="handleGoToUpdate()"><i class="mdi mdi-pencil"></i>
+                                {{ "global_update" | translate }}
+                            </button>
+                            <button *ngIf="!isShowButtonCreate && isViewDetail" class="btn btn-danger" (click)="handleGoToDelete()"><i class="mdi mdi-delete"></i>
+                                {{ "global_delete" | translate }}
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="table-responsive">
+                <perfect-scrollbar [config]="scrollbarConfig" style="height: calc(100vh - 17.5em);">
+                    <view-detail *ngIf="isViewDetail" [objFields]="objFields" [notShowFields]="notShowingFields" [data]="showingData"></view-detail>
+                    
+                    <div class="row" *ngIf="isViewDetail">
+                        <div class="col-3">
+                            <label class="title">{{'inspection-handle-violation-decision' | translate}}:</label>
+                        </div>
+                        <div class="col-9 pl-3">
+                            <div class="content" *ngIf="listDecisions.length == 0"><i class="not-found-content">{{'global_no-infor' | translate}}</i></div>
+                            <div class="mb-2 content" *ngIf="listDecisions.length > 0">
+                                <table class="table table-hover">
+                                    <thead class="table-light">
+                                        <tr>
+                                            <th class="text-center" scope="col">{{"global_order_num-min" | translate}}</th>
+                                            <th class="text-center" scope="col">{{"global_file-name" | translate}}</th>
+                                            <th class="text-center" scope="col">{{"global_action" | translate}}</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr *ngFor="let item of listDecisions; index as i">
+                                            <th class="text-center">{{ i + 1 }}</th>
+                                            <td class="text-center text-break">{{ item.name }}</td>
+                                            <td class="text-center">
+                                                <a (click)="openDocViewer(item.downloadFileURI)" class="btn btn-action"><i class="mdi mdi-eye text-success"></i></a>
+                                                <a *ngIf="item.downloadFileURI" href="{{ item.downloadFileURI }}" class="btn btn-action">
+                                                    <i class="mdi mdi-download text-info"></i>
+                                                </a>
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="row" *ngIf="isViewDetail">
+                        <div class="col-3">
+                            <label class="title">{{'inspection-handle-violation-report' | translate}}:</label>
+                        </div>
+                        <div class="col-9 pl-3">
+                            <div class="content" *ngIf="listReports.length == 0"><i class="not-found-content">{{'global_no-infor' | translate}}</i></div>
+                            <div class="mb-2 content" *ngIf="listReports.length > 0">
+                                <table class="table table-hover">
+                                    <thead class="table-light">
+                                        <tr>
+                                            <th class="text-center" scope="col">{{"global_order_num-min" | translate}}</th>
+                                            <th class="text-center" scope="col">{{"global_file-name" | translate}}</th>
+                                            <th class="text-center" scope="col">{{"global_action" | translate}}</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr *ngFor="let item of listReports; index as i">
+                                            <th class="text-center">{{ i + 1 }}</th>
+                                            <td class="text-center text-break">{{ item.name }}</td>
+                                            <td class="text-center">
+                                                <a (click)="openDocViewer(item.downloadFileURI)" class="btn btn-action"><i class="mdi mdi-eye text-success"></i></a>
+                                                <a *ngIf="item.downloadFileURI" href="{{ item.downloadFileURI }}" class="btn btn-action">
+                                                    <i class="mdi mdi-download text-info"></i>
+                                                </a>
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                    
+
+                    <auto-form *ngIf="!isViewDetail" [data]="_returnData" [isCreatePage]="isCreatePage" (onFormChange)="onFormChange($event)"></auto-form>
+
+                    <div class="row popup-row align-items-center" *ngIf="!isViewDetail">
+                        <div class="col-5 p-1">
+                            <label class="popup-content-title font-weight-bold">{{'inspection-handle-violation-decision' | translate}}:</label>
+                        </div>
+                        <div class="col-7 p-1">
+                            <span class="content ml-4">{{listDecisions.length}} {{'global_view_uploaded_file' | translate}}</span>
+                            <button class="btn btn-icon text-info" (click)="openDecisionFileModal()" title="{{'digitized-records_upload_file' | translate}}"><i
+                                    class="mdi mdi-upload"></i></button>
+                        </div>
+                    </div>
+                    <div class="row popup-row align-items-center" *ngIf="!isViewDetail">
+                        <div class="col-5 p-1">
+                            <label class="popup-content-title font-weight-bold">{{'inspection-handle-violation-report' | translate}}:</label>
+                        </div>
+                        <div class="col-7 p-1">
+                            <span class="content ml-4">{{listReports.length}} {{'global_view_uploaded_file' | translate}}</span>
+                            <button class="btn btn-icon text-info" (click)="openReportFileModal()" title="{{'digitized-records_upload_file' | translate}}"><i
+                                    class="mdi mdi-upload"></i></button>
+                        </div>
+                    </div>
+
+
+                    <div class="card-footer text-right pr-5" style="height: 4rem;">
+                        <ng-container *ngIf="!isViewDetail">
+                            <button *ngIf="isCreatePage" class="btn btn-success p-2" (click)="submit()"><span class="mdi mdi-content-save"></span> {{'global_submit' | translate}}</button>
+                            <button *ngIf="!isCreatePage" class="btn btn-warning p-2" (click)="submit()"><span class="mdi mdi-check"></span> {{'global_update' | translate}}</button>
+                            <button class="btn btn-secondary p-2 ml-2" (click)="back()"><span class="mdi mdi-cancel"></span> {{'global_cancel' | translate}}</button>
+                        </ng-container>
+                    </div>
+
+                </perfect-scrollbar>
+            </div>
+        </div>
+    </div>
+</div>
+<confirm-modal (onClick)="submitDelete($event)" [title]="title" [content]="subTitle" [type]="modalType"></confirm-modal>
+<view-attach-file-modal [title]="'global_view_attach_file'"></view-attach-file-modal>
+<file-upload-modal-v2 #attachDecisionFile [fileType]="inspectionFileType" [type]="'office'" [fileData]="listDecisions" [multiple]="false" (submit)="submitDecisionFileURL($event)"></file-upload-modal-v2>
+<file-upload-modal-v2 #attachReportFile [fileType]="inspectionFileType" [type]="'office'" [fileData]="listReports" [multiple]="false" (submit)="submitReportFileURL($event)"></file-upload-modal-v2>

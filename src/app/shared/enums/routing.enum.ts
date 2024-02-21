@@ -20,6 +20,7 @@ export enum SystemRoutingEnum {
   DIGITIZED_RECORD = "digitized-records",
   DIGITIZED_RECORD_FOR_CLUSTER = "cluster",
   INSPECTION = "inspection",
+  INSPECTION_V2 = "inspection-v2",
   FIELD_SURVEY = "field-survey",
   INTRODUCE = "introduce",
   DASHBOARD = "dashboard",

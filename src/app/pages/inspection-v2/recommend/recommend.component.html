@@ -1,0 +1,176 @@
+<div class="content-wrapper">
+    <div class="page-header">
+        <h3 class="page-title text-uppercase">
+            <span class="page-title-icon bg-primary text-white mr-2"><i
+                    class="mdi mdi-calendar-check mdi-18px"></i></span>
+            {{ 'sidebar-menu-inspection_recommend' | translate }}
+        </h3>
+        <nav class="breadcrumb-nav" aria-label="breadcrumb">
+            <ol class="breadcrumb">
+                <li class="breadcrumb-item">
+                    <a href="javascript:;" class="cursor-disabled">{{
+                        'sidebar-menu-inspection' | translate
+                        }}</a>
+                </li>
+                <li class="breadcrumb-item active" aria-current="page">
+                    {{ 'sidebar-menu-inspection_recommend' | translate }}
+                </li>
+            </ol>
+        </nav>
+    </div>
+    <div class="card full-height">
+        <div class="card-body">
+            <div class="row">
+                <div class="col-md-7 col-xs-12 pl-2">
+                    <div class="row">
+                        <div class="col-md-4 col-xs-12 pl-2">
+                            <div class="row pt-0 pb-0">
+                                <div class="col-2 pt-0 pb-0 my-auto">
+                                    <label class="title-label">{{'global_year' | translate}}</label>
+                                </div>
+                                <div class="col-10 pt-0 pb-0 pl-2">
+                                    <selectbox-w-search #selectboxYearListId [searchId]="'searchSelectboxYearId'"
+                                        [title]="'inspection-object-recommend-selectbox_year_title'" [data]="yearsList"
+                                        (onSelect)="handleChangeYear($event)">
+                                    </selectbox-w-search>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-4 col-xs-12 pl-2">
+                            <div class="row pt-0 pb-0">
+                                <div class="col-2 pt-0 pb-0 my-auto">
+                                    <label class="title-label">{{'inspection-object-recommend-department' | translate}}</label>
+                                </div>
+                                <div class="col-10 pt-0 pb-0 pl-2">
+                                    <selectbox-w-search #selectboxYearListId [searchId]="'searchSelectboxDepartmentId'"
+                                        [title]="'inspection-object-recommend-selectbox_department_title'" [data]="departmentsList"
+                                        (onSelect)="handleChangeDepartment($event)">
+                                    </selectbox-w-search>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-4 col-xs-12 pl-2">
+                            <div class="row pt-0 pb-0">
+                                <div class="col-2 pt-0 pb-0 my-auto">
+                                    <label class="title-label">{{'inspection-object-recommend-objclass_title' | translate}}</label>
+                                </div>
+                                <div class="col-10 pt-0 pb-0 pl-2">
+                                    <selectbox-w-search #selectboxYearListId [searchId]="'searchSelectboxObjClassId'"
+                                        [title]="'inspection-object-recommend-selectbox_objclass_title'" [data]="ObjClassList"
+                                        (onSelect)="handleChangeObjClass($event)">
+                                    </selectbox-w-search>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-5 col-12 pl-2 pt-0 pb-0">
+                    <div class="group-right-items row">
+                        <span *ngIf="isShowLoading" class="spinner-border spinner-border-sm text-primary mt-2"></span>
+                        <form class="app-search mr-2">
+                            <searchbox [id]="'InspectionTeamSearchId'" [value]="searchKey"
+                                (onSearch)="handleSearch($event)"></searchbox>
+                        </form>
+                        <button class="btn btn-primary" *ngIf="checkPermission(currentObjClass, PERMISSION_CREATE_TYPE)"
+                            (click)="handleGoToCreatePage()">
+                            <i class="mdi mdi-plus"></i> {{ 'global_create' | translate }}
+                        </button>
+                    </div>
+                </div>
+            </div>
+            <div class="row mt-0">
+                <div class="col-12 text-right">
+                    <span class="badge---badge-success"><b class="font-8">{{ 'global_amount' | translate }} : {{
+                            totalData }}</b></span>
+                </div>
+                <div class="col-12 pt-0 pb-0">
+                    <div class="table-responsive">
+                        <perfect-scrollbar [config]="scrollbarConfig" style="height: calc(100vh - 17.5rem)"
+                            *ngIf="totalData > 0">
+                            <table class="table fixed-width table-bordered">
+                                <thead class="header-table-fix">
+                                    <tr class="text-center">
+                                        <th class="middle-vertical" style="min-width: 50px">
+                                            {{ 'global_action' | translate }}
+                                        </th>
+                                        <th class="middle-vertical" style="min-width: 50px">
+                                            {{ 'global_order_num-min' | translate }}
+                                        </th>
+                                        <th class="middle-vertical" style="min-width: 50px">
+                                            {{'global_year' | translate}}
+                                        </th>
+                                        <th class="middle-vertical" style="min-width: 50px">
+                                            {{'inspection-object-recommend-department' | translate}}
+                                        </th>
+                                        <ng-container *ngFor="let objField of objFields">
+                                            <th class="middle-vertical">
+                                                {{ objField.name }}
+                                            </th>
+                                        </ng-container>
+                                    </tr>
+                                </thead>
+                                <tbody *ngIf="totalData > 0">
+                                    <ng-container *ngFor="let data of showingData; let i = index">
+                                        <tr class="text-center">
+                                            <td [attr.rowspan]="
+                                                    data.targets && data.targets.length > 0
+                                                    ? data.targets.length
+                                                    : 1
+                                            ">
+                                                <button class="btn btn-action" *ngIf="checkPermission(currentObjClass, PERMISSION_DELETE_TYPE)" 
+                                                        title="{{ 'global_delete' | translate }}" (click)="handleOpenDeleteModal(data)">
+                                                    <span class="mdi mdi-delete text-danger"></span>
+                                                </button>
+                                            </td>
+
+                                            <td [attr.rowspan]="
+                                                    data.targets && data.targets.length > 0
+                                                    ? data.targets.length
+                                                    : 1
+                                            ">
+                                                <b>{{ calcOrderNum(i) }}</b>
+                                            </td>
+
+                                            <td>{{ data.year }}</td>
+                                            <td>{{ data.department.name }}</td>
+
+                                            <ng-container *ngFor="let objField of objFields">
+                                                <td *ngIf="data[objField.code.toLowerFirstLetter()]">
+                                                    {{
+                                                    renderDisplayValue(
+                                                    data[objField.code.toLowerFirstLetter()],
+                                                    objField.dataType
+                                                    )
+                                                    }}
+                                                </td>
+                                                <td *ngIf="!data[objField.code.toLowerFirstLetter()]"
+                                                    class="not-found-content">
+                                                    <i>{{ 'global_no-infor' | translate }}</i>
+                                                </td>
+                                            </ng-container>
+                                        </tr>
+                                    </ng-container>
+                                </tbody>
+                            </table>
+                        </perfect-scrollbar>
+                        <div class="mt-2" *ngIf="totalData == 0">
+                            <i class="not-found-content">{{
+                                'global_not-found' | translate
+                                }}</i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="card-footer">
+            <div *ngIf="totalData > 0">
+                <ngb-pagination [(page)]="page" (pageChange)="handleChangePage($event)" [pageSize]="pageSize"
+                    [collectionSize]="totalData" [boundaryLinks]="true" [maxSize]="5" [rotate]="true" [ellipses]="false"
+                    aria-label="Default pagination" class="pt-3 pagination-rounded d-flex justify-content-end">
+                </ngb-pagination>
+            </div>
+        </div>
+    </div>
+</div>
+<confirm-modal (onClick)="handleSubmitDelete($event)" [title]="title" [content]="subTitle"
+    [type]="modalType"></confirm-modal>

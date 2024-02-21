@@ -1,0 +1,47 @@
+<div class="card">
+    <div class="card-body">
+        <div class="detail-page">
+            <div class="row pt-0 pb-0">
+                <div class="col-md-6 col-sm-12 pt-0">
+                    <div class="title">
+                        <span>{{'sidebar-menu-inspection_result' | translate}}</span>
+                    </div>
+                </div>
+
+                <div class="col-md-6 col-sm-12 pt-0">
+                    <div class="group-right-items row">
+                        <div class="mr-2">
+                            <button *ngIf="isShowButtonCreate && isViewDetail" class="btn btn-primary" (click)="handleGoToCreate()"><em class="mdi mdi-plus"></em>
+                                {{ "global_create" | translate }}
+                            </button>
+                            <button *ngIf="!isShowButtonCreate && isViewDetail" class="btn btn-primary" (click)="handleGoToUpdate()"><em class="mdi mdi-pencil"></em>
+                                {{ "global_update" | translate }}
+                            </button>
+                            <button *ngIf="!isShowButtonCreate && isViewDetail" class="btn btn-danger" (click)="handleGoToDelete()"><em class="mdi mdi-delete"></em>
+                                {{ "global_delete" | translate }}
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="table-responsive">
+                <perfect-scrollbar [config]="scrollbarConfig" style="height: calc(100vh - 17.5em);">
+                    <view-detail *ngIf="isViewDetail" [objFields]="objFields" [notShowFields]="notShowingFields" [data]="showingData"></view-detail>
+                    
+                    <auto-form *ngIf="!isViewDetail" [data]="_returnData" [isCreatePage]="isCreatePage" (onFormChange)="onFormChange($event)"></auto-form>
+
+                    <div class="card-footer text-right pr-5" style="height: 4rem;">
+                        <ng-container *ngIf="!isViewDetail">
+                            <button *ngIf="isCreatePage" class="btn btn-success p-2" (click)="submit()"><span class="mdi mdi-content-save"></span> {{'global_submit' | translate}}</button>
+                            <button *ngIf="!isCreatePage" class="btn btn-warning p-2" (click)="submit()"><span class="mdi mdi-check"></span> {{'global_update' | translate}}</button>
+                            <button class="btn btn-secondary p-2 ml-2" (click)="back()"><span class="mdi mdi-cancel"></span> {{'global_cancel' | translate}}</button>
+                        </ng-container>
+                    </div>
+
+                </perfect-scrollbar>
+            </div>
+        </div>
+    </div>
+</div>
+<confirm-modal (onClick)="submitDelete($event)" [title]="title" [content]="subTitle" [type]="modalType"></confirm-modal>

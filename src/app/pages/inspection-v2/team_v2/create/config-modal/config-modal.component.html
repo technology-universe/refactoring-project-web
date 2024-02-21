@@ -1,0 +1,117 @@
+<ng-template #addTeamMemberModal let-modal >
+    <div class="modal-header bg-white">
+        <h5 class="modal-title">{{'inspection-team-V2-team_members-add' | translate}}</h5>
+        <button type="button" class="close" data-dismiss="modal" aria-label="Close" (click)="close()">
+          <span aria-hidden="true">&times;</span>
+        </button>
+    </div>
+    <div class="modal-body bg-white">
+        <div class="row">
+            <div class="col-3 pl-2 pr-1">
+                <selectbox #selectboxModeList [selectedId]="''"
+                    [title]="'Tất cả'" [data]="modeList"
+                    (onSelect)="onChangeMode($event)"></selectbox>
+            </div>
+            <div class="col-4 pr-1 pl-1">
+                <!-- <selectbox #selectboxModeList [selectedId]="''"
+                    [title]="'Tất cả'" [data]="listDepartment"
+                    (onSelect)="onChangeDepartment($event)"></selectbox> -->
+                <selectbox-w-search #fieldSelectboxId id="adms" class="select-no-search"
+                    [searchId]="'searchWidgetDepartmentId'" [data]="listDepartment" size="sm"
+                    title="search-widget-selectbox_title-department"
+                    (onSelect)="onChangeDepartment($event)">
+                </selectbox-w-search>
+            </div>
+            <div class="col-5 pr-1">
+                <searchbox [id]='"user_modal_searchId"' (onSearch)="search($event)"></searchbox>
+            </div>
+        </div>
+        <div class="row col-6">
+            <div class="col-3 pl-2 pt-0 pb-0 my-auto">
+                <p class="title">{{ 'inspection-member-type' | translate }}: <required-notify></required-notify></p>
+            </div>
+            <div class="col-9 pt-0 pb-0 my-auto">
+                <selectbox-w-search #fieldSelectboxId id="type" class="select-no-search"
+                        [searchId]="'searchWidgetTypeId'" [data]="listType" size="sm"
+                        title="inspection-member-type-selected"
+                        (onSelect)="onChangeType($event)">
+                </selectbox-w-search>
+            </div>
+        </div>
+        <div class="row col-6">
+            <div class="col-3 pl-2 pt-0 pb-0 my-auto">
+                <p class="title">{{ 'inspection-member-reason' | translate }}: <required-notify></required-notify></p>
+            </div>
+            <div class="col-9 pt-0 pb-0 my-auto">
+                <input type="text" class="form-control form-control-lg" [(ngModel)]="inspectionTeamMemberReason">
+            </div>
+        </div>
+        <div class="card">
+            <div class="card-body">
+                <div class="col-12 text-right">
+                    <span class="badge---badge-success"><b class="font-8">{{'global_amount' | translate }} : {{showingUsers.length}}</b></span>
+                </div>
+                <div class="table table-responsive mt-2">
+                    <p-table #dt [value]="showingUsers | slice: (page-1) * pageSize : page * pageSize" [(selection)]="selectedUsers" [scrollable]="true"
+                            [scrollHeight]="'calc(100vh - 18.5em)'" *ngIf="!loading">
+                                <ng-template pTemplate="header">
+                                    <tr>
+                                        <th style="width: 5%;"></th>                            
+                                        <th style="width: 5%;">#</th>                           
+                                        <th class="pl-1" style="width: 25%;">{{'user-fullname' | translate}}</th>
+                                        <th class="pl-1" style="width: 40%;">{{'deparmant' | translate}}</th>
+                                        <th class="pl-1" class="text-center" style="width: 25%;">{{'user-role' | translate}}</th>
+                                    </tr>
+                                </ng-template>
+                                <ng-template pTemplate="body" let-user>
+                                    <tr> 
+                                        <td style="width: 5%;">
+                                            <p-tableCheckbox [value]="user" [disabled]="!selectedType"></p-tableCheckbox>
+                                        </td>   
+                                        <td style="width: 5%;">
+                                            <img *ngIf="checkAvatarUrl(user.avatarUrl)" src="{{user.avatarUrl}}" class="img-fluid userlist-img" alt="">
+                                            <span *ngIf="!checkAvatarUrl(user.avatarUrl) && user.firstName && user.lastName" class="avatar-title bg-primary">{{user.lastName.charAt(0)}}{{user.firstName.charAt(0)}}</span>
+                                        </td>
+                                        <td style="height: 40px;width: 25%;">
+                                            <label for="{{user.id}}" style="padding-top: 0.2rem;">
+                                                <p class="title mb-0">{{user.lastName}} {{user.firstName}}</p>
+                                                <p class="subtitle mb-0"><i class="mdi mdi-email-outline text-warning"></i> {{user.email}}</p>
+                                            </label>
+                                        </td>
+                                        <td style="width: 40%;">
+                                            {{ user?.department?.name }}
+                                        </td>   
+                                        <td class="text-center" style="width: 25%;">
+                                            <div class="form-group optionbox mb-0">
+                                                <select class="form-control custom-select pl-3" (change)="onChangePosition($event,user.id)" [disabled]="!checkDisabledSelectboxPosition(user.id)">
+                                                    <option class="title" value="" selected disabled>{{ 'user-select_role' | translate}}</option>  
+                                                    <option *ngFor="let item of positionList" [value]="item.code" [selected]="checkSelectedPosition(user.id, item.code)">
+                                                        {{item.name}}
+                                                    </option>                        
+                                                </select>
+                                            </div>
+                                        </td>
+                                    </tr>
+                                </ng-template>
+                            </p-table>
+                    <div class="mt-2" *ngIf="showingUsers.length == 0">
+                        <i class="not-found-content">{{'global_not-found' | translate}}</i>
+                    </div>
+                </div>
+            </div>
+            <div class="card-footer">
+                <div *ngIf="showingUsers.length > 0">
+                    <ngb-pagination [(page)]="page"  [pageSize]="pageSize" (pageChange)="pageChange($event)"
+                        [collectionSize]="showingUsers.length"  [boundaryLinks]="true" [maxSize]="5" [rotate]="true" [ellipses]="false"
+                        aria-label="Default pagination" class="pt-3 pagination-rounded d-flex justify-content-end">
+                    </ngb-pagination>
+                </div>
+            </div>
+        </div>
+        
+    </div>
+    <div class="modal-footer bg-white">
+        <button type="button" class="btn btn-success mr-2 p-2" [disabled]="selectedUsers.length === 0 || !inspectionMemberStatus || !inspectionTeamMemberReason" (click)="clickLink()">{{'global_submit' | translate}}</button>
+        <button type="button" class="btn btn-secondary p-2" (click)="modal.close('Save click')">{{'global_cancel' | translate}}</button>
+    </div>
+</ng-template>

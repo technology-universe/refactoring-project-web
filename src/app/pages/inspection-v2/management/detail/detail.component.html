@@ -1,0 +1,184 @@
+<div class="content-wrapper">
+    <div class="page-header">
+        <h3>
+            <button class="btn btn-exit" title="{{'global_back' | translate}}" (click)="back()"><i
+                    class="mdi mdi-keyboard-backspace"></i></button>
+        </h3>
+        <nav class="breadcrumb-nav" aria-label="breadcrumb">
+            <ol class="breadcrumb">
+                <li class="breadcrumb-item"><a href="javascript:;" class="cursor-disabled">{{"sidebar-menu-inspection" | translate}}</a></li>
+                <li class="breadcrumb-item" aria-current="page"><a routerLink="/inspection-v2/management">{{"sidebar-menu-inspection_management" | translate}}</a></li>
+                <li class="breadcrumb-item active">{{'global_detail' | translate}}</li>
+            </ol>
+        </nav>
+    </div>
+    <div class="card">
+        <div class="card-body">
+            <div class="row">
+                <div class="col-md-6 col-12 pl-2 pr-2">
+                    <div class="group-infor">
+                        <label class="group-label">{{"global_basic_infor" | translate}}</label>
+                        <div class="group-content">
+                            <div class="row">
+                                <div class="col-3">
+                                    <label class="title">{{"category-enterprise-code" | translate}}:</label>
+                                </div>
+                                <div class="col-9">
+                                    <div class="content"><b>{{baseEntData.code}}</b></div>
+                                </div>
+                            </div>
+                            <div class="row">
+                                <div class="col-3">
+                                    <label class="title">{{"extended-management-supported_foreign_name" |
+                                        translate}}:</label>
+                                </div>
+                                <div class="col-9">
+                                    <div class="content">{{baseEntData.name}}</div>
+                                </div>
+                            </div>
+                            <div class="row">
+                                <div class="col-3">
+                                    <label class="title">{{"global_address" | translate}}:</label>
+                                </div>
+                                <div class="col-9">
+                                    <div class="content" *ngIf="baseEntData.address">{{baseEntData.address}}</div>
+                                    <div class="content" *ngIf="!baseEntData.address"><i
+                                            class="not-found-content">{{'global_no-infor' | translate}}</i></div>
+                                </div>
+                            </div>
+                            <div class="row">
+                                <div class="col-3">
+                                    <label class="title">{{"extended-management-data_layer-title" |
+                                        translate}}:</label>
+                                </div>
+                                <div class="col-9">
+                                    <div class="content" *ngIf="baseEntData.objClass">{{baseEntData.objClass.name}}
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="row" *ngIf="attachFiles.length > 0">
+                                <div class="col-3">
+                                    <label class="title">{{'global_attach-file' | translate}}:</label>
+                                </div>
+                                <div class="col-9">
+                                    <table class="table table-hover">
+                                        <thead class="table-light">
+                                            <tr>
+                                                <th class="text-center" scope="col">{{"global_order_num-min" | translate}}</th>
+                                                <th class="text-center" scope="col">{{"global_file-name" | translate}}</th>
+                                                <th class="text-center" scope="col">{{"global_action" | translate}}</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            <tr *ngFor="let item of attachFiles; index as i">
+                                                <th class="text-center">{{ i + 1 }}</th>
+                                                <td class="text-center text-break">{{ item.name }}</td>
+                                                <td class="text-center">
+                                                    <a (click)="openDocViewer(item.fileURL)" class="btn btn-action"><i class="mdi mdi-eye text-success"></i></a>
+                                                    <a *ngIf="item.fileURL" href="{{ item.fileURL }}" class="btn btn-action">
+                                                        <i class="mdi mdi-download text-info"></i>
+                                                    </a>
+                                                </td>
+                                            </tr>
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="group-infor mt-3">
+                        <label class="group-label">{{"extended-management-info_inspection" | translate}}</label>
+                        <div class="group-content" *ngIf="inspectionInfo">
+                            <div class="row">
+                                <div class="col-3">
+                                    <label class="title">{{"extended-management-numEvaluate_inspection" |
+                                        translate}}:</label>
+                                </div>
+                                <div class="col-9">
+                                    <div class="content" *ngIf="inspectionInfo.count">
+                                        {{inspectionInfo.count}}
+                                    </div>
+                                    <div class="content" *ngIf="!inspectionInfo.count"><i
+                                            class="not-found-content">{{'global_no-infor' | translate}}</i></div>
+                                </div>
+                            </div>
+                            <div class="row">
+                                <div class="col-3">
+                                    <label class="title">{{"extended-management-latestTime_inspection" |
+                                        translate}}:</label>
+                                </div>
+                                <div class="col-9">
+                                    <div class="content" *ngIf="inspectionInfo.latestTime">
+                                        {{formatDateTime(inspectionInfo.latestTime)}}</div>
+                                    <div class="content" *ngIf="!inspectionInfo.latestTime"><i
+                                            class="not-found-content">{{'global_no-infor' | translate}}</i></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6 col-12 pl-2 pr-2">
+                    <div class="group-infor">
+                        <div class="row">
+                            <div class="col-9 pt-0 pb-0">
+                                <label class="group-label">{{'extended-management-info_detail-inspection' |
+                                    translate}}</label>
+                            </div>
+                            <div class="col-3 pt-0 pb-0">
+                                <selectbox-w-search #selectboxTimeId [searchId]="'searchSelectboxInspTime'"
+                                    [title]="formatDateTime(curTime)" [data]="listTime"
+                                    [title]="'extended-management-time-inspection-placeholder'"
+                                    (onSelect)="onSelectTime($event)"></selectbox-w-search>
+                            </div>
+                        </div>
+                        <div class="text-right mt-2">
+                            <button class="btn btn-success p-2"
+                                *ngIf="checkPermission(currentLayer, _permissionCreateType)" (click)="createLink()"
+                                title="{{'global_create' | translate}}"><span class="mdi mdi-plus"></span></button>
+                            <button class="btn btn-warning p-2"
+                                *ngIf="checkPermission(currentLayer, _permissionUpdateType)" (click)="updateLink()"
+                                [disabled]="!selectionLinkTime" title="{{'global_edit' | translate}}"><span
+                                    class="mdi mdi-pencil"></span></button>
+                            <button class="btn btn-danger p-2"
+                                *ngIf="checkPermission(currentLayer, _permissionDeleteType)" (click)="deleteLink()"
+                                [disabled]="!selectionLinkTime" title="{{'global_delete' | translate}}"><span
+                                    class="mdi mdi-delete"></span></button>
+                        </div>
+                        <perfect-scrollbar class="scrollView" style="height: calc(100vh - 14rem - 7rem);"
+                            [config]="scrollbarConfig">
+                            <div *ngIf="allFields" class="group-content">
+                                <div class="row" *ngFor="let item of _returnData | keyvalue: orderBySeqNumber">
+                                    <ng-container *ngIf="item.key != 'Code'">
+                                        <div class="col-4">
+                                            <label class="title">{{item.value.name}}:</label>
+                                        </div>
+                                        <div class="col-8">
+                                            <div class="content" *ngIf="item.value.type == 'string'" type="text">
+                                                {{item.value.value}}</div>
+                                            <div class="content"
+                                                *ngIf="item.value.type == 'double' || item.value.type == 'int'"
+                                                type="number">{{item.value.value}}</div>
+                                            <div class="content" *ngIf="item.value.type == 'Date'" type="date">
+                                                {{formatDateTime(item.value.value)}}
+                                            </div>
+                                            <div class="content" *ngIf="item.value.type == 'DateTime'" type="datetime">
+                                                {{formatDateTime(item.value.value)}}</div>
+                                            <div class="content"
+                                                *ngIf="item.value.type == 'ObjType' && item.value.value" type="text">
+                                                {{item.value.value.name}}</div>
+                                            <div class="content" *ngIf="!item.value.value"><i
+                                                    class="not-found-content">{{'global_no-infor' |
+                                                    translate}}</i></div>
+                                        </div>
+                                    </ng-container>
+                                </div>
+                            </div>
+                        </perfect-scrollbar>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<confirm-modal (onClick)="submit($event)" [title]="title" [content]="subTitle" [type]="modalType"></confirm-modal>
+<view-attach-file-modal [title]="'global_view_attach_file'"></view-attach-file-modal>

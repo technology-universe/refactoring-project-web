@@ -1,0 +1,47 @@
+<ng-template #changeDeadline let-modal >
+    <div class="modal-header bg-white">
+        <h5 class="modal-title">{{'inspection-team-V2-config-deadline' | translate}}</h5>
+        <button type="button" class="close" data-dismiss="modal" aria-label="Close" (click)="close()">
+          <span aria-hidden="true">&times;</span>
+        </button>
+    </div>
+    <div class="modal-body bg-white">
+        <div class="row col-12 mt-2">
+            <div class="col-4 pl-2 pt-0 pb-0 my-auto">
+                <p class="title">{{ 'inspection-team-V2' | translate }}:</p>
+            </div>
+            <div class="col-8 pt-0 pb-0 my-auto">
+                <input type="text" class="form-control form-control-lg" disabled="true" [(ngModel)]="inspectionTeamV2.name">
+            </div>
+        </div>
+        <div class="row col-12 mt-2">
+            <div class="col-4 pl-2 pt-0 pb-0 my-auto">
+                <p class="title">{{ 'inspection-team-V2-deadline-now' | translate }}:</p>
+            </div>
+            <div class="col-8 pt-0 pb-0 my-auto">
+                <input type="text" class="form-control form-control-lg" disabled="true" [(ngModel)]="nowDeadline">
+            </div>
+        </div>
+        <div class="row col-12">
+            <div class="col-4 pl-2 pt-0 pb-0 my-auto">
+                <p class="title">{{ 'inspection-team-V2-deadline-change' | translate }}: <required-notify></required-notify></p>
+            </div>
+            <div class="col-8 pt-0 pb-0 my-auto">
+                <input type="date" class="form-control form-control-lg" [(ngModel)]="deadline" [min]="formatDate(nowDeadline)">
+            </div>
+        </div>
+        <div class="row col-12">
+            <div class="col-4 pl-2 pt-0 pb-0 my-auto">
+                <p class="title">{{ 'inspection-team-V2-reason' | translate }}: <required-notify></required-notify></p>
+            </div>
+            <div class="col-8 pt-0 pb-0 my-auto">
+                <textarea class="form-control form-control-lg" [(ngModel)]="reason"></textarea>
+            </div>
+        </div>
+        
+    </div>
+    <div class="modal-footer bg-white">
+        <button type="button" class="btn btn-success mr-2 p-2" [disabled]="disabledButton()" (click)="clickLink()">{{'global_submit' | translate}}</button>
+        <button type="button" class="btn btn-secondary p-2" (click)="modal.close('Save click')">{{'global_cancel' | translate}}</button>
+    </div>
+</ng-template>

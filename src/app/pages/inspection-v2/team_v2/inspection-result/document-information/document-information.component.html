@@ -1,0 +1,52 @@
+<div class="card">
+    <div class="card-body">
+        <div class="detail-page">
+            <div class="row pt-0 pb-0">
+                <div class="col-md-6 col-sm-12 pt-0">
+                    <div class="title">
+                        <span>{{'sidebar-menu-inspection_document' | translate}}</span>
+                    </div>
+                </div>
+
+                <div class="col-md-6 col-sm-12 pt-0">
+                    <div class="group-right-items row">
+                        <div class="mr-2">
+                            <button class="btn btn-primary" (click)="submitFile()"><i class="mdi mdi-content-save"></i>
+                                {{ "global_submit" | translate }}
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="table-responsive">
+                <perfect-scrollbar [config]="scrollbarConfig" style="height: calc(100vh - 17.5em);">
+
+                    <div class="row popup-row align-items-center">
+                        <div class="col-5 p-1">
+                            <label class="popup-content-title font-weight-bold">{{'inspection-inspection-report' | translate}}:</label>
+                        </div>
+                        <div class="col-7 p-1">
+                            <span class="content ml-4">{{listInspectionReports.length}} {{'global_view_uploaded_file' | translate}}</span>
+                            <button class="btn btn-icon text-info" (click)="openInspectionReportFileModal()" title="{{'digitized-records_upload_file' | translate}}"><i
+                                    class="mdi mdi-upload"></i></button>
+                        </div>
+                    </div>
+                    <div class="row popup-row align-items-center">
+                        <div class="col-5 p-1">
+                            <label class="popup-content-title font-weight-bold">{{'inspection-publish-report' | translate}}:</label>
+                        </div>
+                        <div class="col-7 p-1">
+                            <span class="content ml-4">{{listPublishReports.length}} {{'global_view_uploaded_file' | translate}}</span>
+                            <button class="btn btn-icon text-info" (click)="openPublishReportFileModal()" title="{{'digitized-records_upload_file' | translate}}"><i
+                                    class="mdi mdi-upload"></i></button>
+                        </div>
+                    </div>
+
+                </perfect-scrollbar>
+            </div>
+        </div>
+    </div>
+</div>
+<file-upload-modal-v2 #inspectionReportFile [fileType]="inspectionFileType" [type]="'office'" [fileData]="listInspectionReports" [multiple]="false" (submit)="submitInspectionReportFileURL($event)"></file-upload-modal-v2>
+<file-upload-modal-v2 #publishReportFile [fileType]="inspectionFileType" [type]="'office'" [fileData]="listPublishReports" [multiple]="false" (submit)="submitPublishReportFileURL($event)"></file-upload-modal-v2>

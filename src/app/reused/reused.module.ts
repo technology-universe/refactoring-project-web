@@ -40,6 +40,7 @@ import { IconPickerComponent } from './icon-picker/icon-picker.component';
 import { IconPickerModule } from 'ngx-icon-picker';
 import { DropdownModule } from 'primeng/dropdown';
 import { TagInputModule } from 'ngx-chips';
+import { FileUploadModalV2Component } from './file-upload-modal-v2/file-upload-modal.component';
 
 @NgModule({
   declarations: [
@@ -62,6 +63,7 @@ import { TagInputModule } from 'ngx-chips';
     ViewAttachFileModalComponent,
     SelectboxMultiChoiceTableComponent,
     FileUploadModalComponent,
+    FileUploadModalV2Component,
     DynamicSelectboxSingleChoiceComponent,
     DynamicSelectboxMultiChoiceComponent,
     TagsInputVComponent,
@@ -104,6 +106,7 @@ import { TagInputModule } from 'ngx-chips';
     ViewAttachFileModalComponent,
     SelectboxMultiChoiceTableComponent,
     FileUploadModalComponent,
+    FileUploadModalV2Component,
     DynamicSelectboxSingleChoiceComponent,
     DynamicSelectboxMultiChoiceComponent,
     TagsInputVComponent,

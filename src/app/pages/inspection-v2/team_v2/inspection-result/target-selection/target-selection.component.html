@@ -1,0 +1,52 @@
+<div class="card">
+    <div class="card-body">
+        <div class="detail-page">
+            <div class="title">
+                <span>{{'inspection-object' | translate}}</span>
+            </div> 
+            <div class="mb-2">
+                <searchbox [id]='"ObjFields_ObjClassSearchId"' [value]="searchKey" (onSearch)="search($event)"></searchbox>
+            </div>
+            <div class="col-12 text-right">
+                <span class="badge---badge-success"><b class="font-8">{{'global_amount' | translate }} : {{listTargets.length}}</b></span>
+            </div>            
+            <div class="table-responsive">
+                <perfect-scrollbar [config]="scrollbarConfig" style="height: calc(100vh - 19.8em);" *ngIf="listTargets.length > 0">
+                    <table class="table table-borderless table-hover">
+                        <tbody *ngIf="listTargets.length > 0">
+                            <tr *ngFor="let target of listTargets | slice: (page-1) * pageSize : page * pageSize" 
+                                [ngClass]="{ 'active-row' : checkActive(target)}" 
+                                style="cursor: pointer;" 
+                                (click)="onSelect(target)">
+                                <td class="row">
+                                    <div class="col-2">
+                                        <img *ngIf="checkAvatarUrl(target.iconUrl)" src="{{target.iconUrl}}" class="img-fluid targetlist-img" alt="">
+                                        <span *ngIf="!checkAvatarUrl(target.iconUrl)" class="avatar-title bg-primary">{{target.name.charAt(0)}}</span>
+                                    </div>
+                                    <div class="col-10">
+                                        <p class="title text-overflow" title="{{target.name}}">{{target.name}}</p>
+                                        <p class="sub-title" *ngIf="IsSpecialization">{{'inspection-plan-code' | translate}}: {{target.code}}</p>
+                                        <p class="sub-title" *ngIf="target.businessCode && IsSpecialization">{{'inspection-plan-business_code' | translate}}: {{target.businessCode}}</p>
+                                        <p class="sub-title" *ngIf="IsSpecialization">{{'inspection-plan-address' | translate}}: {{target.address}}</p>
+
+                                        <p class="sub-title" *ngIf="!IsSpecialization">{{'inspection-result-target-code' | translate}}: {{target.code}}</p>
+                                        <p class="sub-title" *ngIf="!IsSpecialization">{{'inspection-result-target-address' | translate}}: {{target.address}}</p>
+                                    </div>
+                                </td>                                     
+                            </tr>
+                        </tbody> 
+                    </table>
+                </perfect-scrollbar>
+                <div class="mt-2" *ngIf="listTargets.length == 0">
+                    <i class="not-found-content">{{'global_not-found' | translate}}</i>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="card-footer" *ngIf="listTargets.length">
+        <ngb-pagination 
+            [(page)]="page" (pageChange)="changePage($event)" [pageSize]="pageSize" [collectionSize]="listTargets.length" 
+            [boundaryLinks]="false" [maxSize]="3" [rotate]="true" [ellipses]="false"
+            aria-label="Default pagination" class="pagination-rounded d-flex justify-content-end"></ngb-pagination>
+    </div>
+</div>

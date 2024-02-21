@@ -1,0 +1,4 @@
+export enum InspectionType {
+  SPECIALIZATION = 'SPECIALIZATION',
+  ADMINISTRATIVE = 'ADMINISTRATIVE',
+}

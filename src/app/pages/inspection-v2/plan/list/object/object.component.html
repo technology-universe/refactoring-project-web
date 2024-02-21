@@ -1,0 +1,174 @@
+<div class="content-wrapper">
+  <div class="page-header">
+    <h3 class="page-title text-uppercase">
+      <button class="btn btn-exit" title="{{ 'global_back' | translate }}" (click)="handleBack()">
+        <i class="mdi mdi-keyboard-backspace"></i>
+      </button>
+      {{ 'sidebar-menu-inspection_object' | translate }}
+    </h3>
+    <nav class="breadcrumb-nav" aria-label="breadcrumb">
+      <ol class="breadcrumb">
+        <li class="breadcrumb-item">
+          <a href="javascript:;" class="cursor-disabled">{{
+            'sidebar-menu-inspection' | translate
+            }}</a>
+        </li>
+        <li class="breadcrumb-item">
+          <a href="/inspection-v2/plan">
+            {{ 'sidebar-menu-inspection_plan' | translate }}</a>
+        </li>
+        <li class="breadcrumb-item" aria-current="page">
+          <a routerLink="/inspection-v2/plan/list/{{ planCode }}">{{
+            'inspection-list' | translate
+            }}</a>
+        </li>
+        <li class="breadcrumb-item active" aria-current="page">
+          {{ 'sidebar-menu-inspection_object' | translate }}
+        </li>
+      </ol>
+    </nav>
+  </div>
+  <div class="card full-height">
+    <div class="card-body">
+      <div class="row">
+        <div class="col-md-7 col-xs-12 pl-2">
+          <div class="row">
+            <div class="col-md-6 col-xs-12 pl-2">
+              <div class="row pt-0 pb-0">
+                <div class="col-2 pt-0 pb-0 my-auto">
+                  <label class="title-label">{{'Tiêu chí' | translate}}</label>
+                </div>
+                <div class="col-10 pt-0 pb-0 pl-2">
+                  <selectbox-w-search #selectboxCriteriaListId [searchId]="'searchSelectboxCriteriaId'"
+                    [title]="'inspection-object-filter-selectbox'" [data]="criteriasList"
+                    (onSelect)="handleChangeCriteria($event)">
+                  </selectbox-w-search>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-5 col-12 pl-2">
+          <div class="row group-right-items">
+            <span *ngIf="isShowLoading" class="spinner-border spinner-border-sm text-primary"></span>
+            <form class="app-search mr-2">
+              <searchbox [id]="'InspectionTeamSearchId'" [value]="searchKey" (onSearch)="handleSearch($event)">
+              </searchbox>
+            </form>
+            <button class="btn btn-success" *ngIf="checkPermission(currentObjClass, PERMISSION_UPDATE_TYPE)"
+              [disabled]="!isChanged || isSaving" (click)="handleSave($event)">
+              <i *ngIf="!isSaving" class="mdi mdi-content-save"></i>
+              <i *ngIf="isSaving" class="mdi mdi-spin mdi-loading"></i>
+              {{ 'global_save' | translate }}
+            </button>
+            <button class="btn btn-primary" *ngIf="checkPermission(currentObjClass, PERMISSION_CREATE_TYPE)"
+              (click)="handleGoToCreatePage()">
+              <i class="mdi mdi-plus"></i>
+              {{ 'global_create' | translate }}
+            </button>
+          </div>
+        </div>
+
+      </div>
+
+
+      <div class="table-responsive">
+        <perfect-scrollbar [config]="scrollbarConfig" style="height: calc(100vh - 14.5rem)" *ngIf="totalData > 0">
+          <table class="table table-bordered fixed-width">
+            <thead class="header-table-fix">
+              <tr class="text-center">
+                <th class="middle-vertical index-col">
+                  <input type="checkbox" class="form-check-input my-auto" id="check-all" #checkAll
+                    [checked]="isCheckedAll()" (change)="handleCheckAll(checkAll.checked)" />
+                </th>
+                <th class="middle-vertical index-col">
+                  {{ 'global_order_num-min' | translate }}
+                </th>
+                <th class="middle-vertical action-col">
+                  {{ 'global_action' | translate }}
+                </th>
+                <ng-container *ngFor="let objField of objFields">
+                  <th class="middle-vertical field-col">
+                    {{ objField.name }}
+                  </th>
+                </ng-container>
+              </tr>
+            </thead>
+            <tbody *ngIf="totalData > 0">
+              <ng-container *ngFor="let data of showingData; let i = index">
+                <tr class="text-center">
+                  <td>
+                    <input type="checkbox" class="form-check-input my-auto" id="{{ data.id }}" #checkLayer
+                      [checked]="isChecked(data)" (change)="handleCheck(data, checkLayer.checked)" />
+                  </td>
+                  <td [attr.rowspan]="
+                      data.targets && data.targets.length > 0
+                        ? data.targets.length
+                        : 1
+                    ">
+                    <b>{{ calcOrderNum(i) }}</b>
+                  </td>
+                  <td [attr.rowspan]="
+                      data.targets && data.targets.length > 0
+                        ? data.targets.length
+                        : 1
+                    " class="">
+                    <button class="btn btn-action" *ngIf="
+                        checkPermission(currentObjClass, PERMISSION_VIEW_TYPE)
+                      " title="{{ 'global_detail' | translate }}" (click)="handleGoToDetailPage(data)">
+                      <span class="mdi mdi-eye text-success"></span>
+                    </button>
+                    <button class="btn btn-action" *ngIf="
+                        checkPermission(currentObjClass, PERMISSION_UPDATE_TYPE)
+                      " title="{{ 'global_edit' | translate }}" (click)="handleGoToEditPage(data)">
+                      <span class="mdi mdi-pencil text-primary"></span>
+                    </button>
+                    <button class="btn btn-action" *ngIf="
+                        checkPermission(currentObjClass, PERMISSION_DELETE_TYPE)
+                      " title="{{ 'global_delete' | translate }}" (click)="handleOpenDeleteModal(data)">
+                      <span class="mdi mdi-delete text-danger"></span>
+                    </button>
+                  </td>
+                  <ng-container *ngFor="let objField of objFields">
+                    <td *ngIf="data[objField.code.toLowerFirstLetter()]">
+                      {{
+                      renderDisplayValue(
+                      data[objField.code.toLowerFirstLetter()],
+                      objField.dataType
+                      )
+                      }}
+                    </td>
+                    <td *ngIf="!data[objField.code.toLowerFirstLetter()]" class="not-found-content">
+                      <i>{{ 'global_no-infor' | translate }}</i>
+                    </td>
+                  </ng-container>
+                  
+                </tr>
+                <ng-container *ngFor="let target of data.targets; let i = index">
+                  <tr *ngIf="i != 0">
+                    <td>{{ i + 1 }}</td>
+                    <td>{{ target.name }}</td>
+                  </tr>
+                </ng-container>
+              </ng-container>
+            </tbody>
+          </table>
+        </perfect-scrollbar>
+        <div class="mt-2" *ngIf="totalData == 0">
+          <i class="not-found-content">{{ 'global_not-found' | translate }}</i>
+        </div>
+      </div>
+    </div>
+    <div class="card-footer">
+      <div *ngIf="totalData > 0">
+        <ngb-pagination [(page)]="page" (pageChange)="handleChangePage($event)" [pageSize]="pageSize"
+          [collectionSize]="totalData" [boundaryLinks]="true" [maxSize]="5" [rotate]="true" [ellipses]="false"
+          aria-label="Default pagination" class="pt-3 pagination-rounded d-flex justify-content-end">
+        </ngb-pagination>
+      </div>
+    </div>
+  </div>
+</div>
+
+<confirm-modal (onClick)="handleSubmitDelete($event)" [title]="title" [content]="subTitle"
+  [type]="modalType"></confirm-modal>

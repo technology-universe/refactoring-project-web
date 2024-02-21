@@ -1,0 +1,175 @@
+<div class="content-wrapper">
+    <div class="page-header">
+        <h3 class="page-title text-uppercase">
+            <button class="btn btn-exit" title="{{ 'global_back' | translate }}" (click)="back()">
+                <i class="mdi mdi-keyboard-backspace"></i>
+            </button>
+            {{
+            "sidebar-menu-inspection_team_activity-supervision" | translate
+            }}
+        </h3>
+        <nav class="breadcrumb-nav" aria-label="breadcrumb">
+            <ol class="breadcrumb">
+                <li class="breadcrumb-item">
+                    <a href="javascript:;" class="cursor-disabled">{{
+                        "sidebar-menu-inspection" | translate
+                        }}</a>
+                </li>
+                <li class="breadcrumb-item active" aria-current="page">
+                    <a href="/inspection-v2/team_v2/team">
+                        {{ "sidebar-menu-inspection_team" | translate }}
+                    </a>
+                </li>
+                <li class="breadcrumb-item active" aria-current="page">
+                    {{
+                    "sidebar-menu-inspection_team_activity-supervision"
+                    | translate
+                    }}
+                </li>
+            </ol>
+        </nav>
+    </div>
+    <div class="card full-height">
+        <div class="card-body">
+            <div class="row">
+                <div class="col-12 pt-0 pb-0">
+                    <div class="group-right-items row">
+                        <span *ngIf="isShowLoading" class="spinner-border spinner-border-sm text-primary mt-2"></span>
+                        <form class="app-search mr-2">
+                            <searchbox [id]="'searchFairsEvtForeignId'" [value]="searchKey" (onSearch)="search($event)">
+                            </searchbox>
+                        </form>
+                        <button class="btn btn-primary" *ngIf="
+                                checkPermission(
+                                    currentObjClass,
+                                    _permissionCreateType
+                                )
+                            " (click)="create()">
+                            <i class="mdi mdi-plus"></i>
+                            {{ "global_create" | translate }}
+                        </button>
+                    </div>
+                </div>
+            </div>
+            <div class="row mt-4">
+                <div class="col-12 text-right">
+                    <span class="badge---badge-success"><b class="font-8">{{ "global_amount" | translate }} :
+                            {{ totalData }}</b></span>
+                </div>
+                <div class="col-12 pt-0 pb-0">
+                    <div class="table-responsive">
+                        <perfect-scrollbar [config]="scrollbarConfig" style="height: calc(100vh - 280px)"
+                            *ngIf="totalData > 0">
+                            <table class="table table-hover table-bordered fixed-width">
+                                <thead class="table-light">
+                                    <tr class="header-table-fix">
+                                        <th class="middle-vertical" style="min-width: 50px">
+                                            {{ 'global_order_num-min' | translate }}
+                                        </th>
+
+                                        <ng-container *ngFor="let objField of currentObjFields">
+                                            <th class="middle-vertical">
+                                                {{ objField.name }}
+                                            </th>
+                                        </ng-container>
+
+                                        <th class="text-center middle-vertical" style="width: 100px">
+                                            {{ "global_action" | translate }}
+                                        </th>
+                                    </tr>
+                                </thead>
+                                <tbody *ngIf="totalData > 0">
+                                    <ng-container *ngFor="
+                                            let data of showingData;
+                                            let i = index
+                                        ">
+                                        <tr class="text-center">
+                                            <td>
+                                                <b>{{ calcOrderNum(i) }}</b>
+                                            </td>
+                                            <ng-container *ngFor="
+                                                    let objField of currentObjFields
+                                                ">
+
+                                                <td *ngIf="
+                                                        data[
+                                                            objField.code.toLowerFirstLetter()
+                                                        ]
+                                                    ">
+                                                    {{
+                                                    renderDisplayValue(
+                                                    data[
+                                                    objField.code.toLowerFirstLetter()
+                                                    ],
+                                                    objField.dataType
+                                                    )
+                                                    }}
+                                                </td>
+                                                <td *ngIf="
+                                                        !data[
+                                                            objField.code.toLowerFirstLetter()
+                                                        ]
+                                                    " class="not-found-content">
+                                                    <i>{{"global_no-infor" | translate }}</i>
+                                                </td>
+                                            </ng-container>
+                                            <td class="text-center">
+                                                <button class="btn btn-action" *ngIf="
+                                                        checkPermission(
+                                                            currentObjClass,
+                                                            _permissionViewType
+                                                        )
+                                                    " title="{{
+                                                        'global_detail'
+                                                            | translate
+                                                    }}" (click)="detail(data.id)">
+                                                    <span class="mdi mdi-eye text-success"></span>
+                                                </button>
+                                                <button class="btn btn-action" *ngIf="
+                                                        checkPermission(
+                                                            currentObjClass,
+                                                            _permissionUpdateType
+                                                        )
+                                                    " title="{{
+                                                        'global_edit'
+                                                            | translate
+                                                    }}" (click)="edit(data.id)">
+                                                    <span class="mdi mdi-pencil text-primary"></span>
+                                                </button>
+                                                <button class="btn btn-action" *ngIf="
+                                                        checkPermission(
+                                                            currentObjClass,
+                                                            _permissionDeleteType
+                                                        )
+                                                    " title="{{
+                                                        'global_delete'
+                                                            | translate
+                                                    }}" (click)="delete(data.id)">
+                                                    <span class="mdi mdi-delete text-danger"></span>
+                                                </button>
+                                            </td>
+                                        </tr>
+                                    </ng-container>
+                                </tbody>
+                            </table>
+                        </perfect-scrollbar>
+                        <div class="mt-2" *ngIf="totalData == 0">
+                            <i class="not-found-content">{{
+                                "global_not-found" | translate
+                                }}</i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="card-footer">
+            <div class="mt-2" *ngIf="totalData > 0">
+                <ngb-pagination [(page)]="page" (pageChange)="changePage($event)" [pageSize]="pageSize"
+                    [collectionSize]="totalData" [boundaryLinks]="true" [maxSize]="5" [rotate]="true" [ellipses]="false"
+                    aria-label="Default pagination" class="pt-3 pagination-rounded d-flex justify-content-end">
+                </ngb-pagination>
+            </div>
+        </div>
+    </div>
+</div>
+<confirm-modal (onClick)="submitDelete($event)" [title]="title" [content]="subTitle" [type]="modalType"></confirm-modal>
