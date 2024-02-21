@@ -97,14 +97,14 @@ export class DesignComponent implements OnInit {
   }
 
   handleOpenCreateModal() {
-    const modalTitle = 'Tạo mới đối tượng Dashboard';
+    const modalTitle = 'Tạo mới thành phần bố cục Dashboard';
     const title = '';
     const subTitle = '';
     this._createModal.open(modalTitle, title, subTitle, '');
   }
 
   handleOpenUpdateModal(item) {
-    const modalTitle = 'Chỉnh sửa đối tượng Dashboard';
+    const modalTitle = 'Chỉnh sửa thành phần bố cục Dashboard';
     const title = '';
     const subTitle = '';
     this._createModal.open(modalTitle, title, subTitle, item.id, item);

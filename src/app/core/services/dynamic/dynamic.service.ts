@@ -367,6 +367,28 @@ export class DynamicService {
     return this.http.get(url);
   }
 
+  getViewObjectFieldById(id, queryParams?: any) {
+    let url = this._DYNAMIC_API_URL
+      .concat(DynamicConstant.CRUD_VIEW_OBJECT_FIELD)
+      .concat(`/${id}`);
+
+    if (
+      queryParams &&
+      Object.keys(queryParams)?.length > 0 &&
+      Object.values(queryParams)?.filter(
+        (value) => value !== undefined && value !== null
+      )?.length > 0
+    ) {
+      const urlTree = this._router.createUrlTree([''], {
+        queryParams,
+      });
+      const urlTreeSerialize = this._urlSerializer.serialize(urlTree);
+      url = url.concat(urlTreeSerialize.replace('/?', '?'));
+    }
+
+    return this.http.get(url);
+  }
+
   createViewObjectField(data: ObjFieldDynViewModel) {
     const url = this._DYNAMIC_API_URL.concat(
       DynamicConstant.CRUD_VIEW_OBJECT_FIELD

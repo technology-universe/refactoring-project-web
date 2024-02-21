@@ -6,6 +6,7 @@ import { FuncModuleCode } from '../enums/func-module-code.enum';
 
 export class ObjClassModel {
     code: string;
+    codeOnDb?: string;
     createdAt: string;
     funcModuleCode?: FuncModuleCode;
     hasPerm: number;

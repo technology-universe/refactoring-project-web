@@ -52,10 +52,10 @@ export class ObjFieldConfigComponent implements OnInit {
       const name = element?.name?.toLowerCase();
 
       const result =
-        code.includes(searchKeyLowerCase) ||
-        name.includes(searchKeyLowerCase) ||
-        searchKeyLowerCase.includes(code) ||
-        searchKeyLowerCase.includes(name);
+        code?.includes(searchKeyLowerCase) ||
+        name?.includes(searchKeyLowerCase) ||
+        searchKeyLowerCase?.includes(code) ||
+        searchKeyLowerCase?.includes(name);
       return result;
     });
   }

@@ -168,9 +168,6 @@ export class DashboardComponent implements OnInit {
             this.selectedDashboard
           );
           this._pubSubService.onReloadDataComponent(filterCondition, false);
-        } else {
-          if (!this._authService.checkInvalidResponse(result))
-            this._toastrService.error(result.message);
         }
       },
       (error) => {

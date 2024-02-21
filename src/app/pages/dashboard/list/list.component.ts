@@ -16,6 +16,8 @@ import { PerfectScrollbarConfigInterface } from 'ngx-perfect-scrollbar';
 import { ToastrService } from 'ngx-toastr';
 import '../../../core/extensions/string-extension';
 import { TranslateService } from '@ngx-translate/core';
+import { DetailComponent } from './detail/detail.component';
+import { CreateComponent } from './create/create.component';
 
 @Component({
   selector: 'app-list',
@@ -25,7 +27,9 @@ import { TranslateService } from '@ngx-translate/core';
 export class ListComponent implements OnInit {
   //#region Input, Output
 
-  @ViewChild(ConfirmModalComponent) deleteModal;
+  @ViewChild(ConfirmModalComponent) deleteModal: ConfirmModalComponent;
+  @ViewChild(DetailComponent) detailModal: DetailComponent;
+  @ViewChild(CreateComponent) createModal: CreateComponent;
 
   //#endregion
 
@@ -81,21 +85,21 @@ export class ListComponent implements OnInit {
   //#region Event
 
   handleGoToCreatePage() {
-    this._routerService.navigate(['dashboard/create']);
+    this.createModal.open(this.listObjField, null);
   }
 
   handleGoToEditPage($event) {
     const id = $event.id;
     if (!id) return;
 
-    this._routerService.navigate(['dashboard/update', id]);
+    this.createModal.open(this.listObjField, id);
   }
 
-  handleGoToPreviewPage($event) {
-    const code = $event.code;
-    if (!code) return;
+  handleGoToDetailPage($event) {
+    const id = $event.id;
+    if (!id) return;
 
-    this._routerService.navigate(['dashboard/preview', code]);
+    this.detailModal.open(this.listObjField, id);
   }
 
   handleGoToDesignPage($event) {
@@ -134,6 +138,10 @@ export class ListComponent implements OnInit {
 
   handleBack($event) {
     this._back();
+  }
+
+  handleSubmitSuccess($event) {
+    this._getListPagingDashboard();
   }
 
   //#endregion

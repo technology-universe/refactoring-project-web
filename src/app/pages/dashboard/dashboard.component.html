@@ -17,11 +17,18 @@
     (onSubmit)="handleSubmitFilter($event)"
     (onLoadFilter)="handleLoadFilter($event)"
   ></app-header-banner>
-  <app-layout
-    [isConfiguration]="false"
-    [dashboardCode]="selectedDashboard?.code"
-    [filterCondition]="filterCondition"
-  ></app-layout>
+  <ng-container *ngIf="!filterCondition || !selectedDashboard">
+    <div class="message-center pt-2">
+      Vui lòng chọn loại Dashboard và điều kiện lọc
+    </div>
+  </ng-container>
+  <ng-container *ngIf="filterCondition && selectedDashboard">
+    <app-layout
+      [isConfiguration]="false"
+      [dashboardCode]="selectedDashboard?.code"
+      [filterCondition]="filterCondition"
+    ></app-layout>
+  </ng-container>
 </div>
 
 <!-- <filter-modal

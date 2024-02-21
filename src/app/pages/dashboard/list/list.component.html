@@ -61,7 +61,7 @@
           <div class="table-responsive">
             <perfect-scrollbar
               [config]="scrollbarConfig"
-              style="height: calc(100vh - 255px)"
+              style="height: calc(100vh - 18rem)"
               *ngIf="total > 0"
             >
               <table class="table table-hover fixed-width">
@@ -85,15 +85,6 @@
                   >
                     <td>{{ calcOrderNum(i) }}</td>
                     <td>
-                      <!-- <button
-                        class="btn btn-action"
-                        title="{{ 'global_preview' | translate }}"
-                        (click)="handleGoToPreviewPage(item)"
-                      >
-                        <span
-                          class="mdi mdi-monitor-dashboard text-info"
-                        ></span>
-                      </button> -->
                       <button
                         class="btn btn-action"
                         title="{{ 'global_design' | translate }}"
@@ -102,6 +93,13 @@
                         <span
                           class="mdi mdi-note-plus-outline text-danger"
                         ></span>
+                      </button>
+                      <button
+                        class="btn btn-action"
+                        title="{{ 'global_detail' | translate }}"
+                        (click)="handleGoToDetailPage(item)"
+                      >
+                        <span class="mdi mdi-eye text-success"></span>
                       </button>
                       <button
                         class="btn btn-action"
@@ -165,3 +163,5 @@
   [content]="subTitle"
   type="delete"
 ></confirm-modal>
+<app-detail></app-detail>
+<app-create (onActionSuccess)="handleSubmitSuccess($event)"></app-create>

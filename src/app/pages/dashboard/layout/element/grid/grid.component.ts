@@ -41,8 +41,10 @@ export class GridComponent implements OnInit {
   pageSize = 10;
   sortBy = 'createdAt';
   sortOrder = 'asc';
-  totalRecords = 0;
-  listData: any = [];
+  totalRecords = 3;
+  listData: any = Array(3)
+    .fill(null)
+    .map((x, i) => i + 1);
   title = '';
   subTitle = '';
   searchKey = '';
@@ -109,7 +111,7 @@ export class GridComponent implements OnInit {
   //#region Data
 
   private _loadData() {
-    if (!this.objClassCode) return;
+    if (!this.objClassCode || !this.filterCondition) return;
 
     const api =
       this.objClassType === ModelType.Dynamic

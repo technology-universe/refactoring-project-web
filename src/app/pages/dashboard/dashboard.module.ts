@@ -11,7 +11,7 @@ import { CardComponent } from './layout/element/card/card.component';
 import { ChartComponent } from './layout/element/chart/chart.component';
 import { GridComponent } from './layout/element/grid/grid.component';
 import { LayoutComponent } from './layout/layout.component';
-import { PreviewComponent } from './list/preview/preview.component';
+import { DetailComponent } from './list/detail/detail.component';
 import { DesignComponent } from './list/design/design.component';
 import { ConfigurationModalComponent } from './list/design/configuration-modal/configuration-modal.component';
 import { CreateComponent } from './list/create/create.component';
@@ -36,7 +36,7 @@ defineLocale('vi', viLocale);
     ListComponent,
     CreateComponent,
     DesignComponent,
-    PreviewComponent,
+    DetailComponent,
     ElementComponent,
     CardComponent,
     ChartComponent,

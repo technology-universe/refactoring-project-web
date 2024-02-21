@@ -188,5 +188,12 @@ export class DashboardService {
     return this._http.get(url);
   }
 
+  getDataSourcePostMethod(filterCondition) {
+    const url = this._SYSTEM_API_URL.concat(
+      Constant.DASHBOARD_COMPONENT_GET_DATASOURCE_POST_METHOD
+    );
+    return this._http.post(url, filterCondition);
+  }
+
   //#endregion
 }

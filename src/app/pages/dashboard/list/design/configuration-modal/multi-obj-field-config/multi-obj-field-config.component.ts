@@ -32,6 +32,11 @@ export class MultiObjFieldConfigComponent implements OnInit {
 
   @Input() set listObjField(value: ObjectFieldModel[]) {
     this.refreshSearchBox();
+    if (this.selectedObjClassId !== this.currentObjClassId) {
+      this.page = 1;
+      this._listObjField = value;
+      return;
+    }
 
     const selectedObjFieldCode = this.listSelectedObjFieldCode?.[0];
     const index = value?.findIndex(
@@ -62,15 +67,16 @@ export class MultiObjFieldConfigComponent implements OnInit {
       const name = element?.name?.toLowerCase();
 
       const result =
-        code.includes(searchKeyLowerCase) ||
-        name.includes(searchKeyLowerCase) ||
-        searchKeyLowerCase.includes(code) ||
-        searchKeyLowerCase.includes(name);
+        code?.includes(searchKeyLowerCase) ||
+        name?.includes(searchKeyLowerCase) ||
+        searchKeyLowerCase?.includes(code) ||
+        searchKeyLowerCase?.includes(name);
       return result;
     });
   }
   @Input() componentType: ComponentTypeModel;
   @Input() selectedObjClassId: string;
+  @Input() currentObjClassId: string;
   @Input() listSelectedObjFieldCode: string[];
 
   @Output() onSelectRows = new EventEmitter<ObjectFieldModel[]>();
