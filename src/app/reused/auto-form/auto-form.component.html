@@ -49,6 +49,7 @@
                             [disabled]="isInputDisabled(item)"
                             [apiUrl]="getApiUrlComponent(item)"
                             [formData]="data"
+                            [field]="item.value"
                             [parentCmbUI]="item.value.parentCmbUI"
                             [currentValue]="item.value.value"
                             [valueField]="item.value.valueField"
@@ -92,6 +93,7 @@
                               <auto-form-selectbox-w-search
                               [apiUrl]="unitField.value.apiUrl"
                               [formData]="data"
+                              [field]="item.value"
                               [parentCmbUI]="unitField.value.parentCmbUI"
                               [currentValue]="unitField.value.value"
                               [valueField]="item.value.valueField"

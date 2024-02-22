@@ -14,56 +14,26 @@
   (onChange)="handleSelectRow($event)"
 >
   <ng-template let-data pTemplate="item">
-    <ng-template
-      #itemTemplate
-      let-style="style"
-      let-className="className"
-      let-content="content"
-    >
-      <div
-        [style]="
-          'margin: -0.5rem -1rem; ' +
-          (!content ? 'height: 2.572rem; ' : '') +
-          style
-        "
-        [class]="'pl-3 pr-3 pt-2 pb-2 ' + className"
-      >
-        {{ content }}
-      </div>
-    </ng-template>
     <ng-container
-      *ngIf="renderHTML(data)"
-      [ngTemplateOutlet]="itemTemplate"
-      [ngTemplateOutletContext]="renderHTML(data)"
+      *ngIf="field.extraComponentUi === 'Combobox(SingleChoice)-Color'"
     >
+      <div class="bg-{{ data?.code }}">&nbsp;</div>
     </ng-container>
-    <ng-container *ngIf="!renderHTML(data)">{{ data?.name }}</ng-container>
+    <ng-container
+      *ngIf="field.extraComponentUi !== 'Combobox(SingleChoice)-Color'"
+      >{{ data?.name }}</ng-container
+    >
   </ng-template>
   <ng-template let-data pTemplate="selectedItem">
-    <ng-template
-      #itemTemplate
-      let-style="style"
-      let-className="className"
-      let-content="content"
-    >
-      <div
-        [style]="
-          'margin: -0.5rem -1rem; ' +
-          (!content ? 'height: 2.572rem; ' : '') +
-          style
-        "
-        [class]="'pl-3 pr-3 pt-2 pb-2 ' + className"
-      >
-        {{ content }}
-      </div>
-    </ng-template>
     <ng-container
-      *ngIf="renderHTML(data)"
-      [ngTemplateOutlet]="itemTemplate"
-      [ngTemplateOutletContext]="renderHTML(data)"
+      *ngIf="field.extraComponentUi === 'Combobox(SingleChoice)-Color'"
     >
+      <div class="bg-{{ data?.code }}">&nbsp;</div>
     </ng-container>
-    <ng-container *ngIf="!renderHTML(data)">{{ data?.name }}</ng-container>
+    <ng-container
+      *ngIf="field.extraComponentUi !== 'Combobox(SingleChoice)-Color'"
+      >{{ data?.name }}</ng-container
+    >
   </ng-template>
   <ng-template pTemplate="empty">
     <em class="font-8 not-found-content">{{

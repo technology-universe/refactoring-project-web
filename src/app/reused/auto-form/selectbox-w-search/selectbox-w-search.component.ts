@@ -19,6 +19,7 @@ export class SelectboxSingleChoiceSearchComponent implements OnInit {
   @Input() apiUrl: string;
   @Input() currentValue: string;
   @Input() formData: any;
+  @Input() field: any;
   @Input() parentCmbUI: ParentCmbUIModel;
   @Input() valueField: string;
   @Input() displayField: string;
@@ -153,39 +154,6 @@ export class SelectboxSingleChoiceSearchComponent implements OnInit {
 
   refresh() {
     this.title = this.firstTitle;
-  }
-
-  renderHTML(data: any) {
-    const value = data?.name;
-    const isHTML = value?.startsWith('&html&');
-    if (!isHTML) return;
-
-    const listHTMLConfig = value?.replace('&html&', '')?.split('&');
-
-    const tagName = listHTMLConfig
-      ?.find((HTMLConfig) => HTMLConfig?.startsWith('tag-'))
-      ?.replace('tag-', '');
-    if (!tagName) return;
-
-    const className =
-      listHTMLConfig
-        ?.find((HTMLConfig) => HTMLConfig?.startsWith('class-'))
-        ?.replace('class-', '') ?? '';
-    const style =
-      listHTMLConfig
-        ?.find((HTMLConfig) => HTMLConfig?.startsWith('style-'))
-        ?.replace('style-', '') ?? '';
-    const content =
-      listHTMLConfig
-        ?.find((HTMLConfig) => HTMLConfig?.startsWith('content-'))
-        ?.replace('content-', '') ?? '';
-
-    return {
-      tagName: tagName,
-      className: className,
-      style: style,
-      content: content,
-    };
   }
 
   //#endregion

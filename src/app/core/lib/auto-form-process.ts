@@ -32,6 +32,7 @@ export class AutoFormProcess {
           parentComponentUI: ""
         }
 
+        let componentUI;
         let valueField;
         let filterFields;
         let displayFields;
@@ -43,6 +44,7 @@ export class AutoFormProcess {
           const parentCmbUI = json?.parentCmbUI;
           const isMeasureUnit = json?.isMeasureUnit;
           const parentComponentUI = json?.parentComponentUI;
+          componentUI = json?.componentUI;
           valueField = json?.valueField;
           filterFields = json?.filterFields;
           displayFields = json?.displayFields?.split(',');
@@ -73,6 +75,7 @@ export class AutoFormProcess {
             value: isCreateForm ? null : data[Basic.lowercaseFirstLetter(field.code)],
             apiUrl: field.apiURL ? field.apiURL : "",
             componentUi: field.componentUI ? field.componentUI : "",
+            extraComponentUi: componentUI ? componentUI : "",
             required: typeof field.required == "number" ? field.required : 0,
             parentCode: field.parentCode ? field.parentCode : "",
             parentCondition: field.parentCondition ? field.parentCondition : "",
@@ -102,6 +105,7 @@ export class AutoFormProcess {
             value: value,
             apiUrl: field.apiURL ? field.apiURL : "",
             componentUi: field.componentUI ? field.componentUI : "",
+            extraComponentUi: componentUI ? componentUI : "",
             required: typeof field.required == "number" ? field.required : 0,
             parentCode: field.parentCode ? field.parentCode : "",
             parentCondition: field.parentCondition ? field.parentCondition : "",
@@ -145,6 +149,7 @@ export class AutoFormProcess {
             value: isCreateForm ? null : value, //dạng string[]
             apiUrl: field.apiURL ? field.apiURL : "",
             componentUi: field.componentUI ? field.componentUI : "",
+            extraComponentUi: componentUI ? componentUI : "",
             required: typeof field.required == "number" ? field.required : 0,
             parentCode: field.parentCode ? field.parentCode : "",
             parentCondition: field.parentCondition ? field.parentCondition : "",
@@ -180,6 +185,7 @@ export class AutoFormProcess {
               : data[Basic.lowercaseFirstLetter(field.code)],
             apiUrl: field.apiURL ? field.apiURL : "",
             componentUi: field.componentUI ? field.componentUI : "",
+            extraComponentUi: componentUI ? componentUI : "",
             required: typeof field.required == "number" ? field.required : 0,
             parentCode: field.parentCode ? field.parentCode : "",
             parentCondition: field.parentCondition ? field.parentCondition : "",
@@ -206,6 +212,7 @@ export class AutoFormProcess {
               : data[Basic.lowercaseFirstLetter(field.code)],
             apiUrl: field.apiURL ? field.apiURL : "",
             componentUi: field.componentUI ? field.componentUI : "",
+            extraComponentUi: componentUI ? componentUI : "",
             required: typeof field.required == "number" ? field.required : 0,
             parentCode: field.parentCode ? field.parentCode : "",
             parentCondition: field.parentCondition ? field.parentCondition : "",
@@ -237,6 +244,7 @@ export class AutoFormProcess {
                 ),
             apiUrl: field.apiURL ? field.apiURL : "",
             componentUi: field.componentUI ? field.componentUI : "",
+            extraComponentUi: componentUI ? componentUI : "",
             required: typeof field.required == "number" ? field.required : 0,
             parentCode: field.parentCode ? field.parentCode : "",
             parentCondition: field.parentCondition ? field.parentCondition : "",
