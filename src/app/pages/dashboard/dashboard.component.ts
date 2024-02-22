@@ -96,6 +96,7 @@ export class DashboardComponent implements OnInit {
     const data = $event;
     if (!data) return;
 
+    const refresh = true;
     this.filterCondition = data.timeRange;
     this.selectedDashboard = data.selectedDashboard;
 
@@ -109,7 +110,12 @@ export class DashboardComponent implements OnInit {
       filterCondition: JSON.stringify(this.filterCondition),
     } as UserDashboardModel;
 
-    this._upsert(userDashboard, true);
+    this._pubSubService.onReloadRemoteListComponent(this.selectedDashboard);
+    this._pubSubService.onReloadDataComponent(
+      userDashboard.filterCondition,
+      refresh
+    );
+    this._upsert(userDashboard);
   }
 
   handleGoToListPage($event) {
@@ -176,19 +182,11 @@ export class DashboardComponent implements OnInit {
     );
   }
 
-  private _upsert(data: UserDashboardModel, refresh: boolean) {
+  private _upsert(data: UserDashboardModel) {
     this._dashboardService.upsertUserDashboard(data).subscribe(
       (rs) => {
         const result = rs as ApiReturnModel;
-        if (result.code == 0) {
-          this.selectedDashboard = result?.data?.dashboard;
-          const filterCondition = result?.data?.filterCondition;
-
-          this._pubSubService.onReloadRemoteListComponent(
-            this.selectedDashboard
-          );
-          this._pubSubService.onReloadDataComponent(filterCondition, refresh);
-        } else {
+        if (result.code != 0) {
           if (!this._authService.checkInvalidResponse(result))
             this._toastrService.error(result.message);
         }

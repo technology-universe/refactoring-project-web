@@ -225,58 +225,11 @@ export class ChartComponent implements OnInit {
         if (result.code == 0) {
           const data = result.data;
           const label = data?.label;
-          const aggregateType = data?.aggregateType?.toLowerCase();
           const listKeyValue = data?.data;
 
           const labels = listKeyValue.map((kv) => kv.key);
           const valueRange = listKeyValue.map((kv) => kv.value);
           this.renderChart(labels, label, valueRange);
-
-          // if (aggregateType === AggregateType.Sum) {
-          //   const valueRange = this.dateRange.map((date) => {
-          //     const value =
-          //       listKeyValue.find(
-          //         (kv) => new Date(kv.key).getTime() === date.getTime()
-          //       )?.value ?? 0;
-          //     return value;
-          //   });
-
-          //   const labels = this.dateRange.map((date) =>
-          //     this._datePipe.transform(
-          //       date,
-          //       filterCondition.filterType === ComponentFilterType.Day
-          //         ? 'dd/MM/yyyy'
-          //         : filterCondition.filterType === ComponentFilterType.Month
-          //         ? 'MM/yyyy'
-          //         : 'yyyy'
-          //     )
-          //   );
-          //   this.renderChart(labels, label, valueRange);
-          //   return;
-          // }
-          // if (aggregateType === AggregateType.Count) {
-          //   // const dataSource = this.data?.dataSource
-          //   //   ? JSON.parse(this.data?.dataSource)
-          //   //   : null;
-          //   // const apiURL = dataSource?.apiURL;
-          //   // if (!apiURL) return;
-
-          //   // const response = await this._mainService
-          //   //   .getListByApiUrl(apiURL)
-          //   //   .toPromise();
-          //   // const responseValue = response as ApiReturnModel;
-          //   // const labels = listKeyValue.map((kv) => {
-          //   //   const value = responseValue?.data?.find(
-          //   //     (item) => item.code === kv.key
-          //   //   );
-          //   //   return value?.name ?? '';
-          //   // });
-
-          //   const labels = listKeyValue.map((kv) => kv.key);
-          //   const valueRange = listKeyValue.map((kv) => kv.value);
-          //   this.renderChart(labels, label, valueRange);
-          //   return;
-          // }
         } else {
           if (!this._authService.checkInvalidResponse(result))
             this._toastrService.error(result.message);
