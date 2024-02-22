@@ -49,13 +49,15 @@
         </th>
         <th *ngIf="i > 1" class="text-center">
           {{ col.header }}
-          <p-checkbox
-            *ngIf="col.type === 'checkbox'"
-            binary="true"
-            [disabled]="!groupPermissionId"
-            [ngModel]="checkAll[col.field]"
-            (ngModelChange)="handleCheckAllPermission($event, col.field, tt)"
-          ></p-checkbox>
+          <div>
+            <p-checkbox
+              *ngIf="col.type === 'checkbox'"
+              binary="true"
+              [disabled]="!groupPermissionId"
+              [ngModel]="checkAll[col.field]"
+              (ngModelChange)="handleCheckAllPermission($event, col.field, tt)"
+            ></p-checkbox>
+          </div>
         </th>
       </ng-container>
     </tr>

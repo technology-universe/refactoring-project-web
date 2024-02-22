@@ -139,29 +139,29 @@ export class FuncModulePermissionComponent implements OnInit {
     private _translateService: TranslateService
   ) {
     this.cols = [
-      { field: 'name', width: '200px', type: 'textbox', header: '' },
+      { field: 'name', width: '180px', type: 'textbox', header: '' },
       { field: 'edit', width: '20px', type: 'textbox', header: '' },
       {
         field: PermissionType.AllowView,
-        width: '50px',
+        width: '65px',
         type: 'checkbox',
         header: _translateService.instant('global_view_min'),
       },
       {
         field: PermissionType.AllowCreate,
-        width: '50px',
+        width: '65px',
         type: 'checkbox',
         header: _translateService.instant('global_create_min'),
       },
       {
         field: PermissionType.AllowUpdate,
-        width: '50px',
+        width: '65px',
         type: 'checkbox',
         header: _translateService.instant('global_update_min'),
       },
       {
         field: PermissionType.AllowDelete,
-        width: '50px',
+        width: '65px',
         type: 'checkbox',
         header: _translateService.instant('global_delete_min'),
       },
