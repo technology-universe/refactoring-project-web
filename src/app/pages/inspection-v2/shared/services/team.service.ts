@@ -7,10 +7,8 @@ import { InspectionConstant, InspectionConstantV2 } from '@core/constant/api-mai
     providedIn: 'root'
   })
   export class TeamService {
-    // systemApiUrl = environment.SYSTEM_API_URL;
-    // mainApiUrl = environment.MAIN_API_URL;
-    systemApiUrl = 'http://113.161.160.168:7444/doit-api-system/v1/';
-    mainApiUrl = 'http://113.161.160.168:7444/doit-api-main/v1/';
+    systemApiUrl = environment.SYSTEM_API_URL;
+    mainApiUrl = environment.MAIN_API_URL;
   
     constructor(private http: HttpClient) { }
   
