@@ -12,12 +12,12 @@ import { Constant as ContantDepartment } from '@app/core/constant/api-main/Const
 })
 export class PlanService {
   systemApiUrl = environment.SYSTEM_API_URL;
-  mainApiUrl = environment.MAIN_API_URL;
+  catApiUrl = environment.CAT_API_URL;
 
   constructor(private http: HttpClient) {}
 
   getListInspectionPlans(fieldsCode: string, year: string) {
-    const url = this.mainApiUrl
+    const url = this.catApiUrl
       .concat(InspectionConstant.LIST_INSPECTION_PLAN)
       .replace('{fieldsCode}', fieldsCode)
       .replace('{year}', year);
@@ -33,7 +33,7 @@ export class PlanService {
     year: string,
     extendUrl: string
   ) {
-    const url = this.mainApiUrl
+    const url = this.catApiUrl
       .concat(InspectionConstant.LIST_PAGING_INSPECTION_PLAN)
       .replace('{page}', '' + page)
       .replace('{pageSize}', '' + pageSize)
@@ -46,28 +46,28 @@ export class PlanService {
   }
 
   createInspectionPlan(data: any) {
-    const url = this.mainApiUrl
+    const url = this.catApiUrl
       .concat(InspectionConstant.CRUD_INSPECTION_PLAN)
       .replace('/{id}', '');
     return this.http.post(url, data);
   }
 
   readInspectionPlan(id: string) {
-    const url = this.mainApiUrl
+    const url = this.catApiUrl
       .concat(InspectionConstant.CRUD_INSPECTION_PLAN)
       .replace('{id}', id);
     return this.http.get(url);
   }
 
   updateInspectionPlan(id: string, data: any) {
-    const url = this.mainApiUrl
+    const url = this.catApiUrl
       .concat(InspectionConstant.CRUD_INSPECTION_PLAN)
       .replace('{id}', id);
     return this.http.put(url, data);
   }
 
   deleteInspectionPlan(id: string) {
-    const url = this.mainApiUrl
+    const url = this.catApiUrl
       .concat(InspectionConstant.CRUD_INSPECTION_PLAN)
       .replace('{id}', id);
     return this.http.delete(url);
@@ -85,42 +85,42 @@ export class PlanService {
   }
 
   getListInspectionPlanDoc() {
-    const url = this.mainApiUrl.concat(
+    const url = this.catApiUrl.concat(
       InspectionConstant.LIST_INSPECTION_PLAN_DOC
     );
     return this.http.get(url);
   }
 
   getDocByInspectionPlanCode(inspectionPlanCode: string) {
-    const url = this.mainApiUrl
+    const url = this.catApiUrl
       .concat(InspectionConstant.CRUD_INSPECTION_PLAN_DOC)
       .replace('{inspectionPlanCode}', inspectionPlanCode);
     return this.http.get(url);
   }
 
   getDocByInspectionCode(inspectionCode: string) {
-    const url = this.mainApiUrl
+    const url = this.catApiUrl
       .concat(InspectionConstant.CRUD_INSPECTION_DOC)
       .replace('{inspectionCode}', inspectionCode);
     return this.http.get(url);
   }
 
   getFileInspectionBussiness(ids: string[]) {
-    var url = this.mainApiUrl.concat(
+    var url = this.catApiUrl.concat(
       InspectionConstant.DOWNLOADFILE_INSPECTION
     );
     return this.http.post(url, ids, { responseType: 'blob' });
   }
 
   getScope() {
-    const url = this.mainApiUrl.concat(
+    const url = this.catApiUrl.concat(
       InspectionConstant.LIST_INSPECTION_SCOPE
     );
     return this.http.get(url);
   }
 
   exportExcelPlan() {
-    var url = this.mainApiUrl.concat(
+    var url = this.catApiUrl.concat(
       InspectionConstant.EXPORTEXCEL_INSPECTION_PLAN
     );
     return this.http.get(url, { responseType: 'blob' });
@@ -129,7 +129,7 @@ export class PlanService {
   //#region V2
 
   getListInspectionPlansV2(fieldsCode: string, year: string) {
-    const url = this.mainApiUrl
+    const url = this.catApiUrl
       .concat(InspectionConstantV2.LIST_INSPECTION_PLAN)
       .replace('{fieldsCode}', fieldsCode)
       .replace('{year}', year);
@@ -145,7 +145,7 @@ export class PlanService {
     year: string,
     extendUrl: string
   ) {
-    const url = this.mainApiUrl
+    const url = this.catApiUrl
       .concat(InspectionConstantV2.LIST_PAGING_INSPECTION_PLAN)
       .replace('{page}', '' + page)
       .replace('{pageSize}', '' + pageSize)
@@ -158,28 +158,28 @@ export class PlanService {
   }
 
   createInspectionPlanV2(data: any) {
-    const url = this.mainApiUrl
+    const url = this.catApiUrl
       .concat(InspectionConstantV2.CRUD_INSPECTION_PLAN)
       .replace('/{id}', '');
     return this.http.post(url, data);
   }
 
   readInspectionPlanV2(id: string) {
-    const url = this.mainApiUrl
+    const url = this.catApiUrl
       .concat(InspectionConstantV2.CRUD_INSPECTION_PLAN)
       .replace('{id}', id);
     return this.http.get(url);
   }
 
   updateInspectionPlanV2(id: string, data: any) {
-    const url = this.mainApiUrl
+    const url = this.catApiUrl
       .concat(InspectionConstantV2.CRUD_INSPECTION_PLAN)
       .replace('{id}', id);
     return this.http.put(url, data);
   }
 
   deleteInspectionPlanV2(id: string) {
-    const url = this.mainApiUrl
+    const url = this.catApiUrl
       .concat(InspectionConstantV2.CRUD_INSPECTION_PLAN)
       .replace('{id}', id);
     return this.http.delete(url);
@@ -197,42 +197,42 @@ export class PlanService {
   }
 
   getListInspectionPlanDocV2() {
-    const url = this.mainApiUrl.concat(
+    const url = this.catApiUrl.concat(
       InspectionConstantV2.LIST_INSPECTION_PLAN_DOC
     );
     return this.http.get(url);
   }
 
   getDocByInspectionPlanCodeV2(inspectionPlanCode: string) {
-    const url = this.mainApiUrl
+    const url = this.catApiUrl
       .concat(InspectionConstantV2.CRUD_INSPECTION_PLAN_DOC)
       .replace('{inspectionPlanCode}', inspectionPlanCode);
     return this.http.get(url);
   }
 
   getDocByInspectionCodeV2(inspectionCode: string) {
-    const url = this.mainApiUrl
+    const url = this.catApiUrl
       .concat(InspectionConstantV2.CRUD_INSPECTION_DOC)
       .replace('{inspectionCode}', inspectionCode);
     return this.http.get(url);
   }
 
   getFileInspectionBussinessV2(ids: string[]) {
-    var url = this.mainApiUrl.concat(
+    var url = this.catApiUrl.concat(
       InspectionConstantV2.DOWNLOADFILE_INSPECTION
     );
     return this.http.post(url, ids, { responseType: 'blob' });
   }
 
   getScopeV2() {
-    const url = this.mainApiUrl.concat(
+    const url = this.catApiUrl.concat(
       InspectionConstantV2.LIST_INSPECTION_SCOPE
     );
     return this.http.get(url);
   }
 
   exportExcelPlanV2(queryParams) {
-    var url = this.mainApiUrl.concat(
+    var url = this.catApiUrl.concat(
       InspectionConstantV2.EXPORTEXCEL_INSPECTION_PLAN
     );
 
@@ -256,7 +256,7 @@ export class PlanService {
     searchKey: string,
     extendUrl: string
   ) {
-    const url = this.mainApiUrl
+    const url = this.catApiUrl
       .concat(InspectionConstantV2.LIST_PAGING_INSPECTION)
       .replace('{page}', '' + page)
       .replace('{pageSize}', '' + pageSize)
@@ -268,28 +268,28 @@ export class PlanService {
   }
 
   getDetailInspectionV2(id: string) {
-    const url = this.mainApiUrl
+    const url = this.catApiUrl
       .concat(InspectionConstantV2.CRUD_INSPECTION)
       .replace('{id}', id);
     return this.http.get(url);
   }
 
   createInspectionV2(data: any) {
-    const url = this.mainApiUrl
+    const url = this.catApiUrl
       .concat(InspectionConstantV2.CRUD_INSPECTION)
       .replace('/{id}', '');
     return this.http.post(url, data);
   }
 
   updateInspectionV2(id: string, data: any) {
-    const url = this.mainApiUrl
+    const url = this.catApiUrl
       .concat(InspectionConstantV2.CRUD_INSPECTION)
       .replace('{id}', id);
     return this.http.put(url, data);
   }
 
   deleteInspectionV2(id: string) {
-    const url = this.mainApiUrl
+    const url = this.catApiUrl
       .concat(InspectionConstantV2.CRUD_INSPECTION)
       .replace('{id}', id);
     return this.http.delete(url);
@@ -304,7 +304,7 @@ export class PlanService {
     searchKey: string,
     extendUrl: string
   ) {
-    const url = this.mainApiUrl
+    const url = this.catApiUrl
       .concat(InspectionConstantV2.LIST_INSPECTION_SPECIALIZATION_OBJECT)
       .replace('{sort}', sort)
       .replace('{sortBy}', sortBy)
@@ -320,7 +320,7 @@ export class PlanService {
     searchKey: string,
     extendUrl: string
   ) {
-    const url = this.mainApiUrl
+    const url = this.catApiUrl
       .concat(InspectionConstantV2.LIST_PAGING_INSPECTION_SPECIALIZATION_OBJECT)
       .replace('{page}', '' + page)
       .replace('{pageSize}', '' + pageSize)
@@ -331,25 +331,25 @@ export class PlanService {
     return this.http.get(url);
   }
   getDetailInspectionSpecializationObjectV2(id: string) {
-    const url = this.mainApiUrl
+    const url = this.catApiUrl
       .concat(InspectionConstantV2.CRUD_INSPECTION_SPECIALIZATION_OBJECT)
       .replace('{id}', id);
     return this.http.get(url);
   }
   createInspectionSpecializationObjectV2(data: any) {
-    const url = this.mainApiUrl
+    const url = this.catApiUrl
       .concat(InspectionConstantV2.CRUD_INSPECTION_SPECIALIZATION_OBJECT)
       .replace('/{id}', '');
     return this.http.post(url, data);
   }
   updateInspectionSpecializationObjectV2(id: string, data: any) {
-    const url = this.mainApiUrl
+    const url = this.catApiUrl
       .concat(InspectionConstantV2.CRUD_INSPECTION_SPECIALIZATION_OBJECT)
       .replace('{id}', id);
     return this.http.put(url, data);
   }
   deleteInspectionSpecializationObjectV2(id: string) {
-    const url = this.mainApiUrl
+    const url = this.catApiUrl
       .concat(InspectionConstantV2.CRUD_INSPECTION_SPECIALIZATION_OBJECT)
       .replace('{id}', id);
     return this.http.delete(url);
@@ -363,7 +363,7 @@ export class PlanService {
     searchKey: string,
     extendUrl: string
   ) {
-    const url = this.mainApiUrl
+    const url = this.catApiUrl
       .concat(InspectionConstantV2.LIST_INSPECTION_ADMINISTRATIVE_OBJECT)
       .replace('{sort}', sort)
       .replace('{sortBy}', sortBy)
@@ -379,7 +379,7 @@ export class PlanService {
     searchKey: string,
     extendUrl: string
   ) {
-    const url = this.mainApiUrl
+    const url = this.catApiUrl
       .concat(InspectionConstantV2.LIST_PAGING_INSPECTION_ADMINISTRATIVE_OBJECT)
       .replace('{page}', '' + page)
       .replace('{pageSize}', '' + pageSize)
@@ -390,37 +390,37 @@ export class PlanService {
     return this.http.get(url);
   }
   getDetailInspectionAdministrativeObjectV2(id: string) {
-    const url = this.mainApiUrl
+    const url = this.catApiUrl
       .concat(InspectionConstantV2.CRUD_INSPECTION_ADMINISTRATIVE_OBJECT)
       .replace('{id}', id);
     return this.http.get(url);
   }
   createInspectionAdministrativeObjectV2(data: any) {
-    const url = this.mainApiUrl
+    const url = this.catApiUrl
       .concat(InspectionConstantV2.CRUD_INSPECTION_ADMINISTRATIVE_OBJECT)
       .replace('/{id}', '');
     return this.http.post(url, data);
   }
   updateInspectionAdministrativeObjectV2(id: string, data: any) {
-    const url = this.mainApiUrl
+    const url = this.catApiUrl
       .concat(InspectionConstantV2.CRUD_INSPECTION_ADMINISTRATIVE_OBJECT)
       .replace('{id}', id);
     return this.http.put(url, data);
   }
   deleteInspectionAdministrativeObjectV2(id: string) {
-    const url = this.mainApiUrl
+    const url = this.catApiUrl
       .concat(InspectionConstantV2.CRUD_INSPECTION_ADMINISTRATIVE_OBJECT)
       .replace('{id}', id);
     return this.http.delete(url);
   }
   createInspectionSpecializationObjectObjClassV2(data: any) {
-    const url = this.mainApiUrl
+    const url = this.catApiUrl
       .concat(InspectionConstantV2.CRUD_INSPECTION_SPECIALIZATION_OBJECT_OBJCLASS)
       .replace('/{id}', '');
     return this.http.post(url, data);
   }
   deleteInspectionSpecializationObjectObjClassV2(id: string) {
-    const url = this.mainApiUrl
+    const url = this.catApiUrl
       .concat(InspectionConstantV2.CRUD_INSPECTION_SPECIALIZATION_OBJECT_OBJCLASS)
       .replace('{id}', id);
     return this.http.delete(url);
@@ -431,7 +431,7 @@ export class PlanService {
     searchKey: string,
     extendUrl: string
   ) {
-    const url = this.mainApiUrl
+    const url = this.catApiUrl
       .concat(InspectionConstantV2.LIST_INSPECTION_FIELD)
       .replace('{sort}', sort)
       .replace('{sortBy}', sortBy)
@@ -447,7 +447,7 @@ export class PlanService {
     searchKey: string,
     extendUrl: string
   ) {
-    const url = this.mainApiUrl
+    const url = this.catApiUrl
       .concat(InspectionConstantV2.LIST_PAGING_INSPECTION_FIELD)
       .replace('{page}', '' + page)
       .replace('{pageSize}', '' + pageSize)
@@ -458,25 +458,25 @@ export class PlanService {
     return this.http.get(url);
   }
   getDetailInspectionFieldV2(id: string) {
-    const url = this.mainApiUrl
+    const url = this.catApiUrl
       .concat(InspectionConstantV2.CRUD_INSPECTION_FIELD)
       .replace('{id}', id);
     return this.http.get(url);
   }
   createInspectionFieldV2(data: any) {
-    const url = this.mainApiUrl
+    const url = this.catApiUrl
       .concat(InspectionConstantV2.CRUD_INSPECTION_FIELD)
       .replace('/{id}', '');
     return this.http.post(url, data);
   }
   updateInspectionFieldV2(id: string, data: any) {
-    const url = this.mainApiUrl
+    const url = this.catApiUrl
       .concat(InspectionConstantV2.CRUD_INSPECTION_FIELD)
       .replace('{id}', id);
     return this.http.put(url, data);
   }
   deleteInspectionFieldV2(id: string) {
-    const url = this.mainApiUrl
+    const url = this.catApiUrl
       .concat(InspectionConstantV2.CRUD_INSPECTION_FIELD)
       .replace('{id}', id);
     return this.http.delete(url);
@@ -489,7 +489,7 @@ export class PlanService {
     searchKey: string,
     extendUrl: string
   ) {
-    const url = this.mainApiUrl
+    const url = this.catApiUrl
       .concat(InspectionConstantV2.LIST_INSPECTION_DIARY)
       .replace('{sort}', sort)
       .replace('{sortBy}', sortBy)
@@ -505,7 +505,7 @@ export class PlanService {
     searchKey: string,
     extendUrl: string
   ) {
-    const url = this.mainApiUrl
+    const url = this.catApiUrl
       .concat(InspectionConstantV2.LIST_PAGING_INSPECTION_DIARY)
       .replace('{page}', '' + page)
       .replace('{pageSize}', '' + pageSize)
@@ -516,25 +516,25 @@ export class PlanService {
     return this.http.get(url);
   }
   getDetailInspectionTeamDiaryV2(id: string) {
-    const url = this.mainApiUrl
+    const url = this.catApiUrl
       .concat(InspectionConstantV2.CRUD_INSPECTION_DIARY)
       .replace('{id}', id);
     return this.http.get(url);
   }
   createInspectionTeamDiaryV2(data: any) {
-    const url = this.mainApiUrl
+    const url = this.catApiUrl
       .concat(InspectionConstantV2.CRUD_INSPECTION_DIARY)
       .replace('/{id}', '');
     return this.http.post(url, data);
   }
   updateInspectionTeamDiaryV2(id: string, data: any) {
-    const url = this.mainApiUrl
+    const url = this.catApiUrl
       .concat(InspectionConstantV2.CRUD_INSPECTION_DIARY)
       .replace('{id}', id);
     return this.http.put(url, data);
   }
   deleteInspectionTeamDiaryV2(id: string) {
-    const url = this.mainApiUrl
+    const url = this.catApiUrl
       .concat(InspectionConstantV2.CRUD_INSPECTION_DIARY)
       .replace('{id}', id);
     return this.http.delete(url);
@@ -548,7 +548,7 @@ export class PlanService {
     inspectionTeamId: string,
     extendUrl: string
   ) {
-    const url = this.mainApiUrl
+    const url = this.catApiUrl
       .concat(InspectionConstantV2.LIST_PAGING_INSPECTION_DIARY_BY_TEAM)
       .replace('{page}', '' + page)
       .replace('{pageSize}', '' + pageSize)
