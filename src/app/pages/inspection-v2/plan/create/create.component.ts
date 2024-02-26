@@ -11,8 +11,8 @@ import { MainService } from '@core/services/main/main.service';
 import { InspectionPlanModel } from '../../shared/models/plan.model';
 import { PlanService } from '../../shared/services/plan.service';
 import { ObjectFieldModel } from '@app/shared/models/main.model';
-import { FileUploadModalComponent } from '@app/reused/file-upload-modal/file-upload-modal.component';
 import { FilesUploadModelV2 } from '@app/reused/shared/models/reused.model';
+import { FileUploadModalV2Component } from '@app/reused/file-upload-modal-v2/file-upload-modal.component';
 
 @Component({
   selector: 'app-create',
@@ -22,8 +22,8 @@ import { FilesUploadModelV2 } from '@app/reused/shared/models/reused.model';
 export class CreateComponent implements OnInit {
   //#region Input, Output
 
-  @ViewChild(FileUploadModalComponent)
-  _uploadFileModal: FileUploadModalComponent;
+  @ViewChild(FileUploadModalV2Component)
+  _uploadFileModal: FileUploadModalV2Component;
 
   //#endregion
 

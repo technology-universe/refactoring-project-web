@@ -13,8 +13,8 @@ import { Router } from "@angular/router";
 import { BasicService } from '@core/services/basic/basic.service';
 import { AutoFormProcess } from "@core/lib/auto-form-process";
 import { FilesUploadModel } from '@app/reused/shared/models/reused.model';
-import { FileUploadModalComponent } from '@app/reused/file-upload-modal/file-upload-modal.component';
 import { PlanService } from '@app/pages/inspection-v2/shared/services/plan.service';
+import { FileUploadModalV2Component } from '@app/reused/file-upload-modal-v2/file-upload-modal.component';
 
 @Component({
   selector: 'extended-form',
@@ -45,7 +45,7 @@ export class FormComponent implements OnInit {
   codeField: LayerFieldsModel = new LayerFieldsModel;
 
   //TODO i18ndev
-  @ViewChild(FileUploadModalComponent) _uploadFileModal: FileUploadModalComponent;
+  @ViewChild(FileUploadModalV2Component) _uploadFileModal: FileUploadModalV2Component;
   inspectionFileType: string = "InspectionDoc"
   modalTitle: string = 'Tải tập tin';
   title: string = "";
