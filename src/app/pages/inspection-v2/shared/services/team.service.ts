@@ -9,7 +9,7 @@ import { InspectionConstant, InspectionConstantV2 } from '@core/constant/api-mai
   export class TeamService {
     systemApiUrl = environment.SYSTEM_API_URL;
     mainApiUrl = environment.MAIN_API_URL;
-    itdApiUrl = environment.ITD_API_URL;
+    catApiUrl = environment.CAT_API_URL;
   
     constructor(private http: HttpClient) { }
   
@@ -81,7 +81,7 @@ import { InspectionConstant, InspectionConstantV2 } from '@core/constant/api-mai
     }
 
     getPosition(objClassCode:string){
-        const url = this.itdApiUrl.concat(InspectionConstantV2.LIST_USER_TYPE).replace("{objClassCode}", objClassCode);
+        const url = this.catApiUrl.concat(InspectionConstantV2.LIST_USER_TYPE).replace("{objClassCode}", objClassCode);
         return this.http.get(url);
     }
 
