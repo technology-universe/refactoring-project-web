@@ -13,6 +13,7 @@ import { Constant as ContantDepartment } from '@app/core/constant/api-main/Const
 export class PlanService {
   systemApiUrl = environment.SYSTEM_API_URL;
   mainApiUrl = environment.MAIN_API_URL;
+  itdApiUrl = environment.ITD_API_URL;
 
   constructor(private http: HttpClient) {}
 
@@ -113,7 +114,7 @@ export class PlanService {
   }
 
   getScope() {
-    const url = this.mainApiUrl.concat(
+    const url = this.itdApiUrl.concat(
       InspectionConstant.LIST_INSPECTION_SCOPE
     );
     return this.http.get(url);
@@ -225,7 +226,7 @@ export class PlanService {
   }
 
   getScopeV2() {
-    const url = this.mainApiUrl.concat(
+    const url = this.itdApiUrl.concat(
       InspectionConstantV2.LIST_INSPECTION_SCOPE
     );
     return this.http.get(url);
