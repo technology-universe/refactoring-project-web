@@ -99,7 +99,7 @@
           <div class="col-lg-8 col-md-7">
             <dynamic-form-single-choice [apiUrl]="dataSourceApis[dataSourceType.value]?.apiUrl"
               [currentValue]="dataSourceCode.value"
-              (onSelect)="onChangeSelectbox($event, dataSourceType.value)"></dynamic-form-single-choice>
+              (onSelectItem)="onChangeSelectboxItem($event, dataSourceType.value)"></dynamic-form-single-choice>
           </div>
         </div>
         <!-- End: Combobox Data Source General (0), SCT (1), ObjClass (2) -->
