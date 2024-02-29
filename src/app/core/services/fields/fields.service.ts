@@ -19,6 +19,8 @@ export class FieldsService {
   catApiUrl = environment.CAT_API_URL;
   itdApiUrl = environment.ITD_API_URL;
   pbApiUrl = environment.PB_API_URL;
+  dynamicApiUrl = environment.DYNAMIC_API_URL;
+  hostNameOrigin = environment.HOST_NAME_ORIGIN;
 
   reportApiUrl = environment.REPORT_API_URL;
   dictionary: LayerFieldsModel[] = [];
@@ -64,7 +66,13 @@ export class FieldsService {
     .replace('{ItdApiURL}/', this.itdApiUrl)
     .replace('{ItpApiURL}/', this.itpApiUrl)
     .replace('{PbApiURL}/', this.pbApiUrl)
-    return this.http.get(url);
+    .replace('{DynamicApiURL}/', this.dynamicApiUrl);
+
+    try {
+      return this.http.get(new URL(url).href);
+    } catch (error) {
+      return this.http.get(new URL(this.hostNameOrigin + '/' + url).href);
+    }
   }
 
   getStatusOfReportTemplate(typeCode: string){
