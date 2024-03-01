@@ -17,22 +17,22 @@
     <ng-container
       *ngIf="field.extraComponentUi === 'Combobox(SingleChoice)-Color'"
     >
-      <div class="bg-{{ data?.code }}">&nbsp;</div>
+      <div class="bg-{{ data?.code ? data?.code : data?.Code }}">&nbsp;</div>
     </ng-container>
     <ng-container
       *ngIf="field.extraComponentUi !== 'Combobox(SingleChoice)-Color'"
-      >{{ data?.name }}</ng-container
+      >{{ data?.name ? data?.name : data?.Name }}</ng-container
     >
   </ng-template>
   <ng-template let-data pTemplate="selectedItem">
     <ng-container
       *ngIf="field.extraComponentUi === 'Combobox(SingleChoice)-Color'"
     >
-      <div class="bg-{{ data?.code }}">&nbsp;</div>
+      <div class="bg-{{ data?.code ? data?.code : data?.Code }}">&nbsp;</div>
     </ng-container>
     <ng-container
       *ngIf="field.extraComponentUi !== 'Combobox(SingleChoice)-Color'"
-      >{{ data?.name }}</ng-container
+      >{{ data?.name ? data?.name : data?.Name }}</ng-container
     >
   </ng-template>
   <ng-template pTemplate="empty">

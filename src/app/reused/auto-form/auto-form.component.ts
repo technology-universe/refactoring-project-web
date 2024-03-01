@@ -78,7 +78,7 @@ export class AutoFormComponent implements OnInit {
 
   onSelect($event, item) {
     item.value.object = $event;
-    item.value.value = $event ? $event.code : $event;
+    item.value.value = $event ? ($event.code ?? $event.Code) : $event;
   }
 
   onValidateDateTime(target, item) {
