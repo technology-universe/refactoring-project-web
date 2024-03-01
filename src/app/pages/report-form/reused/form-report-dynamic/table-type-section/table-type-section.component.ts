@@ -49,11 +49,11 @@ export class TableTypeSectionComponent implements OnInit {
   scrollbarConfig: PerfectScrollbarConfigInterface = { suppressScrollX: false };
 
   _notShowingEditorFields: string[] = [
-    'Code',
-    'Name',
-    'BusinessCode',
-    'ReportType',
-    'PeriodCode',
+    'code',
+    'name',
+    'businesscode',
+    'reporttype',
+    'periodcode',
   ];
 
   searchKey: string;
@@ -201,6 +201,13 @@ export class TableTypeSectionComponent implements OnInit {
   //#endregion
 
   //#region Method
+
+  getShowColumns() {
+    return this.objFields?.filter(
+      (objField) =>
+        !this._notShowingEditorFields.includes(objField.code?.toLowerCase())
+    );
+  }
 
   getData() {
     return {

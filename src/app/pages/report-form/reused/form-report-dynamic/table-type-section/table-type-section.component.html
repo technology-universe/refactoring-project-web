@@ -12,7 +12,7 @@
                 <thead class="table-light header-table-fix">
                   <tr class="text-center">
                     <th
-                      *ngFor="let objField of objFields | removeGuidField"
+                      *ngFor="let objField of getShowColumns() | removeGuidField"
                       class="middle-vertical"
                     >
                       {{ objField.name }}
@@ -73,7 +73,9 @@
                       {{ 'global_action' | translate }}
                     </th>
                     <th
-                      *ngFor="let objField of objFields | removeGuidField"
+                      *ngFor="
+                        let objField of getShowColumns() | removeGuidField
+                      "
                       class="middle-vertical"
                     >
                       {{ objField.name }}
