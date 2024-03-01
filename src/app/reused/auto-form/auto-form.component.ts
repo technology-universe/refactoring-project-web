@@ -18,6 +18,7 @@ import { environment } from '@env/environment';
   styleUrls: ['./auto-form.component.scss'],
 })
 export class AutoFormComponent implements OnInit {
+  @Input() disabled: boolean = false;
   @Input() data: object;
   @Input() isCreatePage: boolean;
   @Input() hasPreventEdit: boolean = false;
@@ -47,6 +48,8 @@ export class AutoFormComponent implements OnInit {
   };
 
   isInputDisabled(item) {
+    if (this.disabled) return this.disabled;
+
     if (this.hasPreventEdit) {
       return item.value.preventEdit === 1;
     } else {

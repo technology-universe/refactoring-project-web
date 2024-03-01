@@ -85,6 +85,15 @@
                             ></auto-design-form>
                         </form>
                     </div>
+            
+                    <app-form-report-dynamic
+                    [objClassCode]="objClassCode"
+                    [isView]="false" 
+                    [disabled]="isDisabledForm"
+                    [businessCode]="businessCode"
+                    [reportFormTemplateId]="dataId"
+                    [reportFormTemplateCode]="reportFormTemplateCode"
+                    ></app-form-report-dynamic>
                 </div>
             </div>
         </div>

@@ -6,6 +6,7 @@ import { FormReportLoadComponent } from './form-report-load/form-report-load.com
 import { CreateComponent } from './create/create.component';
 import { DetailComponent } from './detail/detail.component';
 import { AuthGuard } from '@app/core/guard/auth.guard';
+import { FormReportDynamicComponent } from '../reused/form-report-dynamic/form-report-dynamic.component';
 
 const routes: Routes = [
   {
@@ -15,6 +16,10 @@ const routes: Routes = [
       { path: '', component: ManagementComponent },
       { path: 'form-report-design/:id', component: FormReportDesignComponent },
       { path: 'form-report-load/:code', component: FormReportLoadComponent },
+      {
+        path: 'form-report-dynamic/:businessCode',
+        component: FormReportDynamicComponent,
+      },
       { path: 'create', component: CreateComponent },
       { path: 'update/:id', component: CreateComponent },
       { path: 'detail/:id', component: DetailComponent },

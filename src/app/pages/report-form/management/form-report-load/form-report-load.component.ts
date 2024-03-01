@@ -41,6 +41,7 @@ export class FormReportLoadComponent implements OnInit {
   // dataId: string = "";
   reportFormTemplateCode: string = "";
   showingData;
+  reportTemplateId;
   reportTemplate;
   listDataType;
   listComponentUI;
@@ -69,6 +70,10 @@ export class FormReportLoadComponent implements OnInit {
     this.activatedRoute.params.subscribe(params => {
       this.reportFormTemplateCode = params.code;
     })
+    this.activatedRoute.queryParams.subscribe(params => {
+      this.reportTemplateId = params.reportTemplateId;
+      if (this.reportTemplateId) this._loadReportDetailData(this.reportTemplateId);
+    })
   }
 
   //#region Load Form & Data
@@ -92,6 +97,25 @@ export class FormReportLoadComponent implements OnInit {
     this.loadDataType();
     this.loadComponentUI();
     this.loadReportForm();
+  }
+
+  private _loadReportDetailData(reportTemplateId) {
+    this.reportManagementService
+      .getReportTemplateById(reportTemplateId)
+      .subscribe(
+        (rs) => {
+          const result = rs as ApiReturnModel;
+          if (result.code == 0) {
+            this.reportTemplate = result.data;
+          } else {
+            if (!this.authService.checkInvalidResponse(result))
+              this.toast.error(result.message);
+          }
+        },
+        (error) => {
+          this.toast.error(error.message);
+        }
+      );
   }
 
   loadReportForm() {

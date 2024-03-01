@@ -3,6 +3,7 @@ import { ShapeModel } from "./global.model";
 import { LogicType } from '../enums/logic-type.enum';
 import { ModelType } from '../enums/model-type.enum';
 import { FuncModuleCode } from '../enums/func-module-code.enum';
+import { FormType } from '../enums/form-type.enum';
 
 export class ObjClassModel {
     code: string;
@@ -19,7 +20,8 @@ export class ObjClassModel {
     shapeType: string;
     subCode: string;
     extra: string;
-    type?: ModelType
+    type?: ModelType;
+    formType?: FormType;
 }
 
 export class ObjectFieldModel {

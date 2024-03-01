@@ -360,7 +360,7 @@ export class AutoFormProcess {
     let focusInput: string[] = ["string", "double", "int", "float"];
     let focusFieldKey = "";
     for (const [key, value] of Object.entries(data)) {
-      if (focusInput.includes(value["type"].toLowerCase())) {
+      if (focusInput.includes(value["type"]?.toLowerCase())) {
         focusFieldKey = key;
         break;
       }
