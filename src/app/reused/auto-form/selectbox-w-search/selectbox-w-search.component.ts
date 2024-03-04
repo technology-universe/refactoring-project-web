@@ -93,9 +93,6 @@ export class SelectboxSingleChoiceSearchComponent implements OnInit {
     if (!this.searchId) this.searchId = Basic.uuidGenerator();
     else this.searchId = this.searchId + Basic.uuidGenerator();
 
-    this.valueField = this.valueField ?? this.getFieldCode('code');
-    this.displayField = this.displayField ?? this.getFieldCode('name');
-
     if (!this.title) this.title = this.placeholder;
     if (this.currentValue === undefined || this.currentValue === null)
       this.currentValue = '';
@@ -140,6 +137,9 @@ export class SelectboxSingleChoiceSearchComponent implements OnInit {
           ? [this.itemAllValue, ...this.dropdownData]
           : this.dropdownData;
 
+        this.valueField = this.valueField ?? this.getFieldCode('code');
+        this.displayField = this.displayField ?? this.getFieldCode('name');
+
         const selectedItem = this.dropdownData.find(
           (element) =>
             element.code == this.currentValue ||
@@ -159,7 +159,9 @@ export class SelectboxSingleChoiceSearchComponent implements OnInit {
   }
 
   getFieldCode(fieldCode) {
-    const field = Object.keys(this.formData).find(
+    if (!this.dropdownData?.[0]) return;
+
+    const field = Object.keys(this.dropdownData?.[0]).find(
       (key) => key.toLowerCase() === fieldCode
     );
     return field;
