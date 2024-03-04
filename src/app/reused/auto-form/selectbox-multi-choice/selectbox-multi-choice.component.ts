@@ -84,9 +84,11 @@ export class SelectboxMultiChoiceComponent implements OnInit {
   //#region Lifecycle Hook
 
   ngOnInit(): void {
-    this.valueField = this.valueField ?? 'code';
-    this.filterFields = this.filterFields ?? 'code,name';
-    this.displayFields = this.displayFields ?? ['code','name'];
+    const codeField = this.getFieldCode('code');
+    const nameField = this.getFieldCode('name');
+    this.valueField = this.valueField ?? codeField;
+    this.filterFields = this.filterFields ?? [codeField,nameField].join(',');
+    this.displayFields = this.displayFields ?? [codeField,nameField];
     this._loadData();
   }
 
@@ -149,6 +151,13 @@ export class SelectboxMultiChoiceComponent implements OnInit {
   showingCodeOrBusiCode(data) {
     const code = data.businessCode ? data.businessCode : data.code;
     return code;
+  }
+
+  getFieldCode(fieldCode) {
+    const field = Object.keys(this.formData).find(
+      (key) => key.toLowerCase() === fieldCode
+    );
+    return field;
   }
 
   //#endregion
