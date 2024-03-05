@@ -12,7 +12,7 @@
                             [disabled]="isInputDisabled(item)"
                             [autofocus]="checkFirstInputKey(item.key)" [(ngModel)]="item.value.value" (ngModelChange)="onChangeInput()"
                             class="form-control mb-2" type="text">      
-                    <input *ngIf="item.value.componentUi ==='InputText' && (item.value.type ==='double' || item.value.type ==='int' || item.value.type ==='float')" 
+                    <input *ngIf="item.value.componentUi ==='InputText' && (item.value.type ==='double' || item.value.type ==='int' || item.value.type ==='float' || item.value.type ==='decimal')" 
                             [autofocus]="checkFirstInputKey(item.key)" 
                             [ngModel]="item.value.value | number : '1.0-10'"
                             (ngModelChange)="item.value.value = $event"
@@ -53,7 +53,7 @@
                             [parentCmbUI]="item.value.parentCmbUI"
                             [currentValue]="item.value.value"
                             [valueField]="item.value.valueField"
-                            [displayField]="item.value.displayFields"
+                            [displayField]="item.value.displayFields?.join(',')"
                             (onSelect)="onSelect($event, item); onChangeSelectbox()">
                         </auto-form-selectbox-w-search>
                     </div>
@@ -97,7 +97,7 @@
                               [parentCmbUI]="unitField.value.parentCmbUI"
                               [currentValue]="unitField.value.value"
                               [valueField]="item.value.valueField"
-                              [displayField]="item.value.displayFields"
+                              [displayField]="item.value.displayFields?.join(',')"
                               (onSelect)="onSelectUnitField($event, getUnitField(item.key)); onChangeSelectbox()"></auto-form-selectbox-w-search>
                           </div>
                           <div *ngIf="unitField.value.componentUi ==='Combobox(MultiChoice)'" class="mb-2"> 
