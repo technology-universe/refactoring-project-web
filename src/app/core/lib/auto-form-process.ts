@@ -72,7 +72,7 @@ export class AutoFormProcess {
             type: field.dataType,
             name: field.name,
             seqNumber: field.seqNum,
-            value: isCreateForm ? null : data[Basic.lowercaseFirstLetter(field.code)],
+            value: isCreateForm ? null : data?.[Basic.lowercaseFirstLetter(field.code)],
             apiUrl: field.apiURL ? field.apiURL : "",
             componentUi: field.componentUI ? field.componentUI : "",
             extraComponentUi: componentUI ? componentUI : "",
@@ -94,8 +94,8 @@ export class AutoFormProcess {
           let value;
           if (isCreateForm) value = null;
           else
-            value = data[Basic.lowercaseFirstLetter(field.code)]
-              ? data[Basic.lowercaseFirstLetter(field.code)].code
+            value = data?.[Basic.lowercaseFirstLetter(field.code)]
+              ? data?.[Basic.lowercaseFirstLetter(field.code)].code
               : null;
               
           returnData[field.code] = {
@@ -130,8 +130,8 @@ export class AutoFormProcess {
           if (isCreateForm) {
             value = null;
           } else {
-            let currentValue = data[Basic.lowercaseFirstLetter(field.code)]
-              ? data[Basic.lowercaseFirstLetter(field.code)] : null;
+            let currentValue = data?.[Basic.lowercaseFirstLetter(field.code)]
+              ? data?.[Basic.lowercaseFirstLetter(field.code)] : null;
             if (currentValue) {
               value = [];
               for (let item of currentValue) {
@@ -182,7 +182,7 @@ export class AutoFormProcess {
             seqNumber: field.seqNum,
             value: isCreateForm
               ? null
-              : data[Basic.lowercaseFirstLetter(field.code)],
+              : data?.[Basic.lowercaseFirstLetter(field.code)],
             apiUrl: field.apiURL ? field.apiURL : "",
             componentUi: field.componentUI ? field.componentUI : "",
             extraComponentUi: componentUI ? componentUI : "",
@@ -209,7 +209,7 @@ export class AutoFormProcess {
             seqNumber: field.seqNum,
             value: isCreateForm
               ? null
-              : data[Basic.lowercaseFirstLetter(field.code)],
+              : data?.[Basic.lowercaseFirstLetter(field.code)],
             apiUrl: field.apiURL ? field.apiURL : "",
             componentUi: field.componentUI ? field.componentUI : "",
             extraComponentUi: componentUI ? componentUI : "",
@@ -240,7 +240,7 @@ export class AutoFormProcess {
             value: isCreateForm
               ? null
               : Basic.DateTimeToDateTimeLocal(
-                  data[Basic.lowercaseFirstLetter(field.code)]
+                  data?.[Basic.lowercaseFirstLetter(field.code)]
                 ),
             apiUrl: field.apiURL ? field.apiURL : "",
             componentUi: field.componentUI ? field.componentUI : "",

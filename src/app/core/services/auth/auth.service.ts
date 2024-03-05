@@ -74,7 +74,7 @@ export class AuthService {
   }
 
   checkInvalidResponse(data: ApiReturnModel): boolean {
-    if (data.code == 1) {
+    if (data?.code == 1) {
       CacheAll.deleteCookie(CacheConst.USER_TOKEN);
       CacheAll.deleteCookie(CacheConst.USER_ID);
       CacheAll.deleteCookie(CacheConst.USER_IMAGE);
