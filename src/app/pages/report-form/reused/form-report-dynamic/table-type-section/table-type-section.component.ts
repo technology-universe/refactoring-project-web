@@ -1,16 +1,15 @@
-import { Component, Input, OnInit, ViewChild } from '@angular/core';
-import { ActivatedRoute, Router } from '@angular/router';
-import { ApiReturnModel } from '@shared/models/global.model';
+import { Component, EventEmitter, Input, OnInit, Output, ViewChild } from '@angular/core';
+import { Router } from '@angular/router';
+import { ApiReturnModel, ListPagingModel } from '@shared/models/global.model';
 import { AuthService } from '@app/core/services/auth/auth.service';
 import { ToastrService } from 'ngx-toastr';
-import { PopupConfig } from '@reused/shared/config/popup.config';
 import { ObjClassModel, ObjectFieldModel } from '@app/shared/models/main.model';
 import { LayerListService } from '@app/core/services/layerlist/layerlist.service';
-import { ReportFormService } from '@app/pages/report-form/shared/services/report-form.service';
 import { PerfectScrollbarConfigInterface } from 'ngx-perfect-scrollbar';
 import { ConfirmModalComponent } from '@app/reused/confirm-modal/confirm-modal.component';
 import { CreateComponent } from '../../../reused/form-report-dynamic/table-type-section/create/create.component';
-import { Basic } from '@app/core/lib/basic';
+import { DynamicService } from '@app/core/services/dynamic/dynamic.service';
+import { FuncModuleCode } from '@app/shared/enums/func-module-code.enum';
 
 @Component({
   selector: 'app-table-type-section',
@@ -25,9 +24,8 @@ export class TableTypeSectionComponent implements OnInit {
 
   @Input() isView: boolean = true;
   @Input() disabled: boolean = true;
-  @Input() businessCode: string = '';
-  @Input() reportFormTemplateId: string = '';
-  @Input() reportFormTemplateCode: string = '';
+  @Input() reportForm;
+  @Input() reportTemplate;
   @Input() set objClass(value: ObjClassModel) {
     this._objClass = value;
     if (value?.code) this._loadObjFields(value?.code);
@@ -36,9 +34,15 @@ export class TableTypeSectionComponent implements OnInit {
     return this._objClass;
   }
 
+  @Output() onCreate = new EventEmitter();
+  @Output() onUpdate = new EventEmitter();
+  @Output() onDelete = new EventEmitter();
+
   //#endregion
 
   //#region Constant
+
+  private readonly _FUNC_MODULE_CODE = '';
 
   //#endregion
 
@@ -50,13 +54,15 @@ export class TableTypeSectionComponent implements OnInit {
 
   _notShowingEditorFields: string[] = [
     'code',
-    'name',
     'businesscode',
     'reporttype',
     'periodcode',
+    'reporttemplatecode',
+    'objclassitdcode',
+    'reportformtypecode',
   ];
 
-  searchKey: string;
+  searchKey: string = '';
   title: string;
   subTitle: string;
   objFields: ObjectFieldModel[];
@@ -73,11 +79,10 @@ export class TableTypeSectionComponent implements OnInit {
 
   constructor(
     private _authService: AuthService,
-    private _activatedRoute: ActivatedRoute,
     private _toastrService: ToastrService,
     private _layerListService: LayerListService,
-    private _reportFormService: ReportFormService,
-    private _routerService: Router
+    private _routerService: Router,
+    private _dynamicService: DynamicService
   ) {}
 
   //#endregion
@@ -93,13 +98,16 @@ export class TableTypeSectionComponent implements OnInit {
 
   //#region Event
 
-  handleSearch($event) {}
+  handleSearch($event) {
+    this.searchKey = $event;
+    this._loadData();
+  }
 
-  handleGoToCreatePage() {
+  handleOpenCreateModal() {
     this.createModal.open(this.objFields, null, null);
   }
 
-  handleGoToEditPage($event) {
+  handleOpenEditModal($event) {
     this.createModal.open(this.objFields, $event.Id, $event);
   }
 
@@ -116,6 +124,7 @@ export class TableTypeSectionComponent implements OnInit {
 
   handleChangePage($event) {
     this.page = $event as number;
+    this._loadData();
   }
 
   handleOpenDeleteModal($event) {
@@ -128,31 +137,25 @@ export class TableTypeSectionComponent implements OnInit {
   handleSubmitDelete($event) {
     const deletedData = $event;
     this.deleteModal.close();
-    // this._delete($event.id);
-    this._returnData = this._returnData.filter(
-      (currentData) => currentData.Id !== deletedData.Id
-    );
-    this.showingData = this._returnData;
+    this.onDelete.emit(deletedData);
   }
 
   handleCreateSuccess($event) {
     const createdData = $event;
-    const id = Basic.uuidGenerator();
-    createdData.Id = id;
-    createdData.Code = this.reportFormTemplateCode;
-    createdData.BusinessCode = this.businessCode;
-    this._returnData.push(createdData);
-    this.showingData = this._returnData;
+    createdData.BusinessCode = this.reportForm?.businessCode;
+    createdData.ObjclassITDCode = this.reportForm?.objClassITD?.code;
+    createdData.ReportTemplateCode = this.reportTemplate?.code;
+    createdData.ReportFormTypeCode = this.reportTemplate?.reportFormType?.code;
+    this.onCreate.emit(createdData);
   }
 
   handleUpdateSuccess($event) {
     const updatedData = $event;
-    const index = this._returnData.findIndex(
-      (currentData) => currentData.Id === updatedData.Id
-    );
-    if (index > -1) {
-      this._returnData[index] = updatedData;
-    }
+    updatedData.BusinessCode = this.reportForm?.businessCode;
+    updatedData.ObjclassITDCode = this.reportForm?.objClassITD?.code;
+    updatedData.ReportTemplateCode = this.reportTemplate?.code;
+    updatedData.ReportFormTypeCode = this.reportTemplate?.reportFormType?.code;
+    this.onUpdate.emit(updatedData);
   }
 
   //#endregion
@@ -165,7 +168,7 @@ export class TableTypeSectionComponent implements OnInit {
         let result = rs as ApiReturnModel;
         if (result.code == 0) {
           this.objFields = result.data as ObjectFieldModel[];
-          this._loadReportForm(objClassCode, this.businessCode);
+          this._loadData();
         } else {
           if (!this._authService.checkInvalidResponse(result))
             this._toastrService.error(result.message);
@@ -177,14 +180,32 @@ export class TableTypeSectionComponent implements OnInit {
     );
   }
 
-  private _loadReportForm(objClassCode, businessCode) {
-    this._reportFormService
-      .getReportFormData(objClassCode, businessCode)
+  private _loadData() {
+    this.showingData = [];
+    this.totalData = 0;
+    if (!this.objClass?.code) return;
+
+    this._dynamicService
+      .getListPagingObject(
+        this.page,
+        this.pageSize,
+        'createdAt',
+        'asc',
+        this.objClass?.code,
+        '',
+        this._FUNC_MODULE_CODE,
+        this.searchKey,
+        { businessCode: this.reportForm?.businessCode }
+      )
       .subscribe(
         (rs) => {
-          let result = rs as ApiReturnModel;
+          const result = rs as ApiReturnModel;
           if (result.code == 0) {
-            this.showingData = result.data;
+            const data = result.data as ListPagingModel;
+            if (data.content) {
+              this.showingData = data.content;
+              this.totalData = data.totalElements;
+            }
           } else {
             if (!this._authService.checkInvalidResponse(result))
               this._toastrService.error(result.message);
@@ -195,8 +216,6 @@ export class TableTypeSectionComponent implements OnInit {
         }
       );
   }
-
-  private _delete(id) {}
 
   //#endregion
 
@@ -209,11 +228,8 @@ export class TableTypeSectionComponent implements OnInit {
     );
   }
 
-  getData() {
-    return {
-      objClass: this.objClass,
-      data: this._returnData,
-    };
+  refreshData() {
+    this._loadData();
   }
 
   //#endregion

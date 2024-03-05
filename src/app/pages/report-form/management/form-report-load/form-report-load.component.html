@@ -48,9 +48,9 @@
 
             <app-form-report-dynamic
               *ngIf="reportTemplate?.reportFormType"
-              [objClassCode]="reportTemplate?.reportFormType?.objclassCode"
-              [reportFormTemplateId]="reportTemplateId"
-              [reportFormTemplateCode]="reportFormTemplateCode"
+              [disabled]="false"
+              [reportForm]="reportForm"
+              [reportTemplate]="reportTemplate"
             ></app-form-report-dynamic>
           </div>
         </div>

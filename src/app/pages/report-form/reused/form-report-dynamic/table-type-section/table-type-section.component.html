@@ -12,7 +12,9 @@
                 <thead class="table-light header-table-fix">
                   <tr class="text-center">
                     <th
-                      *ngFor="let objField of getShowColumns() | removeGuidField"
+                      *ngFor="
+                        let objField of getShowColumns() | removeGuidField
+                      "
                       class="middle-vertical"
                     >
                       {{ objField.name }}
@@ -44,7 +46,7 @@
             <button
               [disabled]="disabled"
               class="btn btn-primary"
-              (click)="handleGoToCreatePage()"
+              (click)="handleOpenCreateModal()"
             >
               <em class="mdi mdi-plus"></em> {{ 'global_create' | translate }}
             </button>
@@ -89,7 +91,7 @@
                         [disabled]="disabled"
                         class="btn btn-action"
                         title="{{ 'global_edit' | translate }}"
-                        (click)="handleGoToEditPage(data)"
+                        (click)="handleOpenEditModal(data)"
                       >
                         <span class="mdi mdi-pencil text-primary"></span>
                       </button>
@@ -102,7 +104,11 @@
                         <span class="mdi mdi-delete text-danger"></span>
                       </button>
                     </td>
-                    <td *ngFor="let objField of objFields | removeGuidField">
+                    <td
+                      *ngFor="
+                        let objField of getShowColumns() | removeGuidField
+                      "
+                    >
                       <app-content-view
                         [objField]="objField"
                         [data]="data"

@@ -17,6 +17,7 @@ import { BaseEntModel, ObjClassModel } from '@app/shared/models/main.model';
 import { TranslateService } from '@ngx-translate/core';
 import { PerfectScrollbarConfigInterface } from 'ngx-perfect-scrollbar';
 import { ToastrService } from 'ngx-toastr';
+import { tap } from 'rxjs/operators';
 
 const REPORT_FILE_PDF = "ReportDataDigital";
 const REPORT_FILE_SCAN = "ReportDataText";
@@ -55,9 +56,8 @@ export class ExtendedFormComponent implements OnInit, AfterViewChecked {
   isViewerStatus: boolean = false;
   isEnterprise: boolean = true;
 
-  readonly FORM_TYPE = FormType;
-  objClassCode: string;
-  reportData;
+  reportForm;
+  reportTemplate;
 
   constructor(
     private authService: AuthService,
@@ -100,9 +100,9 @@ export class ExtendedFormComponent implements OnInit, AfterViewChecked {
     this.reportFormService.getReportAssignmentById(this.dataId).subscribe(rs => {
       let result = rs as ApiReturnModel;
       if (result.code == 0) {
-        const data = result.data;
+        this.reportForm = result.data;
         if (this.isEnterprise) { // account Enterprise
-          if (data?.status?.code === '0') { 
+          if (this.reportForm?.status?.code === '0') { 
             // edit
             this.isViewerStatus = false;
             this.isEditorStatus = true;
@@ -116,7 +116,7 @@ export class ExtendedFormComponent implements OnInit, AfterViewChecked {
           this.isViewerStatus = true;
           this.isEditorStatus = false;
         }
-        const reportTemplateId = data?.reportTemplate?.id;
+        const reportTemplateId = this.reportForm?.reportTemplate?.id;
         if (reportTemplateId) this._loadReportDetailData(reportTemplateId);
       } else {
         if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
@@ -177,11 +177,8 @@ export class ExtendedFormComponent implements OnInit, AfterViewChecked {
         (rs) => {
           const result = rs as ApiReturnModel;
           if (result.code == 0) {
-            this.reportData = result.data;
-            const reportFormType = this.reportData?.reportFormType;
-            if (reportFormType) {
-              this.objClassCode = reportFormType.objclassCode;
-            }
+            this.reportTemplate = result.data;
+            if (this.reportForm) this.reportForm.reportTemplate = this.reportTemplate;
           } else {
             if (!this.authService.checkInvalidResponse(result))
               this.toast.error(result.message);
@@ -320,16 +317,20 @@ export class ExtendedFormComponent implements OnInit, AfterViewChecked {
   }
 
   onSubmit() {
-    Promise.all([
+    const createDynamicDataApis = this.formReportDynamicComponent?.createData();
+    if (this.isDynamicForm() && !createDynamicDataApis?.length) return;
+    const apis = [
+      ...(createDynamicDataApis?.length > 0 ? createDynamicDataApis : []),
       this.create(),
       this.uploadFile(this.fileScanUpload,this.fileScanUploaded),
       this.uploadFile(this.filePDFUpload,this.filePDFUploaded),
       this.updateReportAssignment('1'),
       ...this.uploadAttachFile()
-    ]).then((response) => {
+    ];
+    Promise.all(apis).then((response) => {
       let successAll = true;
       for (let rs of response) {
-        if (rs) continue;
+        if (!rs) continue;
         let result = rs as ApiReturnModel;
         if (result?.code == 0) {
           // this.toast.success(result.message);
@@ -348,17 +349,20 @@ export class ExtendedFormComponent implements OnInit, AfterViewChecked {
   }
 
   onUpdate() {
-    console.log(this.formReportDynamicComponent.getData());
-
-    Promise.all([
+    const createDynamicDataApis = this.formReportDynamicComponent?.createData();
+    if (this.isDynamicForm() && !createDynamicDataApis?.length) return;
+    const apis = [
+      ...(createDynamicDataApis?.length > 0 ? createDynamicDataApis : []),
       this.create(),
       this.uploadFile(this.fileScanUpload,this.fileScanUploaded),
       this.uploadFile(this.filePDFUpload,this.filePDFUploaded),
       ...this.uploadAttachFile()
-    ]).then((response) => {
+    ];
+
+    Promise.all(apis).then((response) => {
       let successAll = true;
       for (let rs of response) {
-        if (rs) continue;
+        if (!rs) continue;
         let result = rs as ApiReturnModel;
         if (result?.code == 0) {
           // this.toast.success(result.message);
@@ -378,12 +382,16 @@ export class ExtendedFormComponent implements OnInit, AfterViewChecked {
 
   uploadFile(fileUpload, fileUploaded){
     if (fileUpload.length > 0) {
-      const resultScan = this.reportManagementService.uploadFile(fileUpload, this.reportFileType).toPromise();
-      fileUploaded.forEach(fud => {
-        if(!fud.fileURL){
-          fud.fileURL = resultScan['data'].find(rf => rf.name == fud.fileName)?.downloadFileURI;
-        }
-      })
+      const resultScan = this.reportManagementService.uploadFile(fileUpload, this.reportFileType).pipe(tap(response => {
+        const result = response as ApiReturnModel;
+        const file = result?.data?.[0];
+        if (!file) return;
+        fileUploaded?.forEach(fud => {
+          if(!fud.fileURL && file.name === fud.fileName){
+            fud.fileURL = file.downloadFileURI;
+          }
+        })
+      })).toPromise();
       return resultScan;
     }
     return {
@@ -394,6 +402,8 @@ export class ExtendedFormComponent implements OnInit, AfterViewChecked {
   }
 
   create() {
+    if (this.formReportDynamicComponent) return;
+
     if (this.isDisabledForm) {
       this.toast.error("Vui lòng chuyển trạng thái chỉnh sửa");
       return;
@@ -512,5 +522,9 @@ export class ExtendedFormComponent implements OnInit, AfterViewChecked {
       if (elements[i].id === 'dropdownMultiSelectbox') continue;
       elements[i].disabled = disabled;
     }
+  }
+
+  isDynamicForm() {
+    return Object.keys(this._returnData).length === 0;
   }
 }

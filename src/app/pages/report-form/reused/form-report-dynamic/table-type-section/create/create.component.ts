@@ -8,9 +8,6 @@ import {
 } from '@angular/core';
 import { AutoFormProcess } from '@app/core/lib/auto-form-process';
 import { AutoFormProcessDynamic } from '@app/core/lib/auto-form-process-dynamic';
-import { AuthService } from '@app/core/services/auth/auth.service';
-import { DashboardService } from '@app/core/services/dashboard/dashboard.service';
-import { PopupConfig } from '@app/reused/shared/config/popup.config';
 import { ModalSize } from '@app/shared/enums/modal-size.enum';
 import { ObjectFieldModel } from '@app/shared/models/main.model';
 import { GroupPermissionModel } from '@app/shared/models/user-permission.model';
@@ -57,10 +54,12 @@ export class CreateComponent implements OnInit {
 
   _notShowingEditorFields: string[] = [
     'code',
-    'name',
     'businesscode',
     'reporttype',
     'periodcode',
+    'reporttemplatecode',
+    'objclassitdcode',
+    'reportformtypecode',
   ];
 
   //#endregion
@@ -69,10 +68,8 @@ export class CreateComponent implements OnInit {
 
   constructor(
     private _modalService: NgbModal,
-    private _authService: AuthService,
     private _toastrService: ToastrService,
-    private _translateService: TranslateService,
-    private _dashboardService: DashboardService
+    private _translateService: TranslateService
   ) {}
 
   //#endregion
@@ -188,7 +185,7 @@ export class CreateComponent implements OnInit {
       this.data,
       !this.dataId,
       this.listObjField as any,
-      this._notShowingEditorFields
+      []
     );
   }
 

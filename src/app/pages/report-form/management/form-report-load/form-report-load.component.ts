@@ -39,6 +39,7 @@ export class FormReportLoadComponent implements OnInit {
   _notShowingEditorFields: string[] = PopupConfig.notShowingFields;
 
   // dataId: string = "";
+  reportForm;
   reportFormTemplateCode: string = "";
   showingData;
   reportTemplateId;
@@ -122,10 +123,11 @@ export class FormReportLoadComponent implements OnInit {
     this.reportFormService.getReportForm(this.reportFormTemplateCode).subscribe(rs => {
       let result = rs as ApiReturnModel;
       if (result.code == 0) {
-        this.currentObjFields = this.reportFormService.customFieldReportForm(result.data);
+        this.reportForm = result.data;
+        this.currentObjFields = this.reportFormService.customFieldReportForm(this.reportForm);
 
         this.filterNotInputFields();
-        result.data.forEach(element => {
+        this.reportForm.forEach(element => {
           this.reportFormService.customDataReportForm(this._returnData, element);
           const extra = JSON.parse(element.extra);
           this.getDataSource(extra.dataSourceApi, this._returnData[element.code].idFieldParent);

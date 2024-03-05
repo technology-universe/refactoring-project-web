@@ -1,6 +1,6 @@
 <auto-form
   [disabled]="disabled"
   [data]="_returnData"
-  [isCreatePage]="!businessCode"
+  [isCreatePage]="!reportForm?.businessCode"
   (onFormChange)="handleFormChange($event)"
 ></auto-form>

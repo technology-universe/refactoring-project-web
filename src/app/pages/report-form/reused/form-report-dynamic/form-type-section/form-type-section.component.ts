@@ -1,14 +1,17 @@
 import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
-import { ActivatedRoute } from '@angular/router';
 import { ApiReturnModel } from '@shared/models/global.model';
 import { AuthService } from '@app/core/services/auth/auth.service';
 import { ToastrService } from 'ngx-toastr';
-import { PopupConfig } from '@reused/shared/config/popup.config';
 import { AutoFormProcess } from '@core/lib/auto-form-process';
-import { ObjClassModel, ObjectFieldModel } from '@app/shared/models/main.model';
+import {
+  ObjClassModel,
+  ObjFieldDynModel,
+  ObjectFieldModel,
+} from '@app/shared/models/main.model';
 import { LayerListService } from '@app/core/services/layerlist/layerlist.service';
-import { ReportFormService } from '@app/pages/report-form/shared/services/report-form.service';
 import { TranslateService } from '@ngx-translate/core';
+import { DynamicService } from '@app/core/services/dynamic/dynamic.service';
+import { AutoFormProcessDynamic } from '@app/core/lib/auto-form-process-dynamic';
 
 @Component({
   selector: 'app-form-type-section',
@@ -19,9 +22,8 @@ export class FormTypeSectionComponent implements OnInit {
   //#region Input, Output
 
   @Input() disabled: boolean = true;
-  @Input() businessCode: string = '';
-  @Input() reportFormTemplateId: string = '';
-  @Input() reportFormTemplateCode: string = '';
+  @Input() reportForm;
+  @Input() reportTemplate;
   @Input() set objClass(value: ObjClassModel) {
     this._objClass = value;
     if (value?.code) this._loadObjFields(value?.code);
@@ -36,6 +38,8 @@ export class FormTypeSectionComponent implements OnInit {
 
   //#region Constant
 
+  private readonly _FUNC_MODULE_CODE = '';
+
   //#endregion
 
   //#region Variable
@@ -44,15 +48,19 @@ export class FormTypeSectionComponent implements OnInit {
 
   _notShowingEditorFields: string[] = [
     'code',
-    'name',
     'businesscode',
     'reporttype',
     'periodcode',
+    'reporttemplatecode',
+    'objclassitdcode',
+    'reportformtypecode',
   ];
 
-  objFields: ObjectFieldModel[];
+  objFields: ObjFieldDynModel[];
 
   showingData;
+  dataId: string;
+  dataCode: string;
   _returnData: any = {};
 
   //#endregion
@@ -61,11 +69,10 @@ export class FormTypeSectionComponent implements OnInit {
 
   constructor(
     private _authService: AuthService,
-    private _activatedRoute: ActivatedRoute,
     private _toastrService: ToastrService,
     private _layerListService: LayerListService,
-    private _reportFormService: ReportFormService,
     private _translateService: TranslateService,
+    private _dynamicService: DynamicService
   ) {}
 
   //#endregion
@@ -92,9 +99,9 @@ export class FormTypeSectionComponent implements OnInit {
       (rs) => {
         let result = rs as ApiReturnModel;
         if (result.code == 0) {
-          this.objFields = result.data as ObjectFieldModel[];
-          this._loadReportForm(objClassCode, this.businessCode);
-          if (!this.businessCode) this.filterNotInputFields();
+          this.objFields = result.data as ObjFieldDynModel[];
+          this._loadData();
+          if (!this.reportForm?.businessCode) this.filterNotInputFields();
         } else {
           if (!this._authService.checkInvalidResponse(result))
             this._toastrService.error(result.message);
@@ -106,17 +113,26 @@ export class FormTypeSectionComponent implements OnInit {
     );
   }
 
-  private _loadReportForm(objClassCode, businessCode) {
-    this._reportFormService
-      .getReportFormData(objClassCode, businessCode)
+  private _loadData() {
+    if (!this.objClass?.code || !this.reportForm?.businessCode) return;
+
+    this._dynamicService
+      .getListObject(
+        'createdAt',
+        'asc',
+        this.objClass?.code,
+        '',
+        this._FUNC_MODULE_CODE,
+        '',
+        { businessCode: this.reportForm?.businessCode }
+      )
       .subscribe(
         (rs) => {
-          let result = rs as ApiReturnModel;
+          const result = rs as ApiReturnModel;
           if (result.code == 0) {
-            this.showingData = result.data;
-          } else {
-            if (!this._authService.checkInvalidResponse(result))
-              this._toastrService.error(result.message);
+            this.showingData = result?.data?.[0];
+            this.dataId = this.showingData?.Id;
+            this.dataCode = this.showingData?.Code;
           }
         },
         (error) => {
@@ -133,12 +149,12 @@ export class FormTypeSectionComponent implements OnInit {
   //#region Method
 
   getFormData() {
-    const data = AutoFormProcess.ProcessingDataToObject(this._returnData);
+    const data = AutoFormProcessDynamic.ProcessingDataToObjectDynamic(this._returnData);
     return data;
   }
 
   checkDataRequirement() {
-    const result = AutoFormProcess.checkDataRequirement(this._returnData);
+    const result = AutoFormProcessDynamic.checkDataRequirement(this._returnData);
     return result;
   }
 
@@ -148,8 +164,12 @@ export class FormTypeSectionComponent implements OnInit {
     if (requirementData.isValid) {
       data = this.getFormData();
 
-      data['Code'] = this.reportFormTemplateCode;
-      data['BusinessCode'] = this.businessCode;
+      data.Id = this.dataId;
+      data.Code = this.dataCode;
+      data.BusinessCode = this.reportForm?.businessCode;
+      data.ObjclassITDCode = this.reportForm?.objClassITD?.code;
+      data.ReportTemplateCode = this.reportTemplate?.code;
+      data.ReportFormTypeCode = this.reportTemplate?.reportFormType?.code;
     } else {
       const fields = requirementData.invalidFields.join(', ');
       this._toastrService.error(
@@ -158,7 +178,7 @@ export class FormTypeSectionComponent implements OnInit {
           .replace('{fields}', fields)
       );
     }
-  
+
     return {
       objClass: this.objClass,
       data: data,
@@ -166,9 +186,9 @@ export class FormTypeSectionComponent implements OnInit {
   }
 
   filterNotInputFields() {
-    this._returnData = AutoFormProcess.FormatToShowing(
+    this._returnData = AutoFormProcessDynamic.FormatToShowing(
       this.showingData,
-      !this.businessCode,
+      !this.reportForm?.businessCode,
       this.objFields,
       this._notShowingEditorFields,
       true

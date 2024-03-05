@@ -87,12 +87,11 @@
                     </div>
             
                     <app-form-report-dynamic
-                    [objClassCode]="objClassCode"
+                    *ngIf="isDynamicForm()"
                     [isView]="false" 
                     [disabled]="isDisabledForm"
-                    [businessCode]="businessCode"
-                    [reportFormTemplateId]="dataId"
-                    [reportFormTemplateCode]="reportFormTemplateCode"
+                    [reportForm]="reportForm"
+                    [reportTemplate]="reportTemplate"
                     ></app-form-report-dynamic>
                 </div>
             </div>
