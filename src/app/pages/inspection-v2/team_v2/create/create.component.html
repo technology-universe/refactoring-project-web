@@ -234,4 +234,4 @@
 <file-upload-modal-v2 #attachInspectionFile [fileType]="inspectionFileType" [type]="'office'" [fileData]="inspectionFile" [multiple]="false"
     (submit)="submitInspectionFileURL($event)">
 </file-upload-modal-v2>
-<config-modal [inData]="showTeamMembers" (onClick)="outListUser($event)"></config-modal>
+<config-modal [isCreatePage]="isCreatePage" [inData]="showTeamMembers" (onClick)="outListUser($event)"></config-modal>

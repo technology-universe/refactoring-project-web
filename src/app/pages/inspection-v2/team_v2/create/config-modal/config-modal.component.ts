@@ -27,6 +27,7 @@ export class ConfigModalComponent implements OnInit {
 
     @Output() onClick = new EventEmitter<any>();
     @Input() size: string;
+    @Input() isCreatePage: boolean;
     @Input() inData: TeamMembersModelShow[];
 
     @ViewChild('addTeamMemberModal') modal: any;
