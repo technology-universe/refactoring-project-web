@@ -137,6 +137,7 @@ export class CreateComponent implements OnInit {
 
     loadUsersAndPositions() {
         this.teamSupervisors.forEach(t => {
+            if (!t.userId) return;
             this._userService.getUserDetail(t.userId).subscribe(rs => {
                 let result = rs as ApiReturnModel;
                 if (result.code == 0) {
