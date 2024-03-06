@@ -62,18 +62,19 @@ export class LoginComponent implements OnInit {
 
   renderBtnAppDownload() {
     const { androidURL, iosURL } = this._authService.getAppDownloadURL();
-    if (!androidURL || !iosURL) return;
+    if (!androidURL && !iosURL) return;
     const prefixURL = 'itms-services://' + '?action=download-manifest&url=';
-    const appDownloadHTML = `
+    const androidAppDownloadHTML = androidURL ? `
       <a class="download" data-role="button" data-icon="arrow-d" data-mini="true" href="${androidURL}">
         <img class="download-image" src="assets/images/icons/app-android.png">
-      </a>
-      <a class="download" data-role="button" data-icon="arrow-d" data-mini="true" href="${
+      </a>` : '';
+
+    const iOSAppDownloadHTML = iosURL ? `<a class="download" data-role="button" data-icon="arrow-d" data-mini="true" href="${
         prefixURL + iosURL
       }">
         <img class="download-image" src="assets/images/icons/app-ios.png">
-      </a>`;
-    document.getElementById('AppMoblieDownload').innerHTML = appDownloadHTML;
+      </a>` : '';
+    document.getElementById('AppMoblieDownload').innerHTML = androidAppDownloadHTML + iOSAppDownloadHTML;
   }
 
   get Username() {
