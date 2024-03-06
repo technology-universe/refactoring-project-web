@@ -73,6 +73,7 @@ export class DetailComponent implements OnInit {
     loadUsersAndPositions(){
       this.loading = true
       this.teamMembers.forEach(t=>{
+        if (!t.userId) return;
         this.userService.getUserDetail(t.userId).subscribe(rs => {
           let result = rs as ApiReturnModel;
           if (result.code == 0) {

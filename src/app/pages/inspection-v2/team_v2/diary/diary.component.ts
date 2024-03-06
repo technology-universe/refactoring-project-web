@@ -290,6 +290,7 @@ export class DiaryComponent implements OnInit {
     loadUsersAndPositionsTeamMember() {
         this.loading = true
         this.teamMembers.forEach(t => {
+            if (!t.userId) return;
             this._userService.getUserDetail(t.userId).subscribe(rs => {
                 let result = rs as ApiReturnModel;
                 if (result.code == 0) {
@@ -342,6 +343,7 @@ export class DiaryComponent implements OnInit {
     loadUsersAndPositionsTeamSupervisor() {
         this.loading = true
         this.teamSupervisors?.forEach(t => {
+            if (!t.userId) return;
             this._userService.getUserDetail(t.userId).subscribe(rs => {
                 let result = rs as ApiReturnModel;
                 if (result.code == 0) {
