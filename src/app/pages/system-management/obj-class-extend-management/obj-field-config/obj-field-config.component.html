@@ -37,12 +37,20 @@
                                                 <searchbox [id]='"ObjFields_ConfigSearchId"' [value]="searchKey" (onSearch)="search($event)"></searchbox>
                                             </div>
                                         </form>
-                                        <ng-container *ngIf="selectedLayer.type === MODEL_TYPE.Dynamic">
+                                        <ng-container *ngIf="selectedLayer?.type === MODEL_TYPE.Dynamic">
                                             <button class="btn btn-primary btnHeader" (click)="createObjField()" ><em class="mdi mdi-plus"></em>
                                                 {{"global_create" | translate}}
                                             </button>
                                             <button *ngIf="selectedLayerStatusCode && selectedLayerStatusCode != '1'" (click)="handleModal(selectedLayer,'create')" class="btn btn-primary"> 
                                                 {{"obj-class-management_title_table-create" | translate}}
+                                            </button>
+                                            <button
+                                              *ngIf="selectedLayer?.code"
+                                              class="btn btn-primary"
+                                              (click)="handleStandardizeTable($event)"
+                                            >
+                                              <em class="mdi mdi-table-check"></em>
+                                              {{ 'global_standardize' | translate }}
                                             </button>
                                         </ng-container>
                                     </div>
@@ -58,7 +66,7 @@
                         <table class="table table-borderless table-hover">
                             <thead class="table-light header-table-fix">
                                 <tr class="my-auto text-center">
-                                    <th *ngIf="selectedLayer.type === MODEL_TYPE.Dynamic" class="action-col">{{'global_action' | translate}}</th>
+                                    <th *ngIf="selectedLayer?.type === MODEL_TYPE.Dynamic" class="action-col">{{'global_action' | translate}}</th>
                                     <th class="index-col">{{'field_config-field_order' | translate}}</th>                            
                                     <th class="row-w-30-perc">{{'field_config-field_name' | translate}}</th>
                                     <th>{{'field_config-field_code' | translate}}</th>
@@ -68,7 +76,7 @@
                             </thead>
                             <tbody *ngIf="layerAttributes.length > 0">
                                 <tr *ngFor="let attr of layerAttributes | slice: (page-1) * pageSize : page * pageSize" class="text-center">
-                                    <td *ngIf="selectedLayer.type === MODEL_TYPE.Dynamic">
+                                    <td *ngIf="selectedLayer?.type === MODEL_TYPE.Dynamic">
                                         <button class="btn btn-action" title="{{'global_edit' | translate}}" (click)="openUpdateFieldName(attr)"><span class="mdi mdi-pencil text-primary"></span></button>
                                         <button class="btn btn-action" title="{{'global_delete' | translate}}" (click)="handleModal(attr, 'delete')"><span class="mdi mdi-delete text-danger"></span> </button>
                                     </td>  
