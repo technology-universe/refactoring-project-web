@@ -40,7 +40,7 @@
         </div>
         <div class="row col-6">
             <div class="col-3 pl-2 pt-0 pb-0 my-auto">
-                <p class="title">{{ 'inspection-member-reason' | translate }}: <required-notify></required-notify></p>
+                <p class="title">{{ 'inspection-member-reason' | translate }}: </p>
             </div>
             <div class="col-9 pt-0 pb-0 my-auto">
                 <input type="text" class="form-control form-control-lg" [(ngModel)]="inspectionTeamMemberReason">
@@ -111,7 +111,7 @@
         
     </div>
     <div class="modal-footer bg-white">
-        <button type="button" class="btn btn-success mr-2 p-2" [disabled]="selectedUsers.length === 0 || !inspectionMemberStatus || !inspectionTeamMemberReason" (click)="clickLink()">{{'global_submit' | translate}}</button>
+        <button type="button" class="btn btn-success mr-2 p-2" [disabled]="selectedUsers.length === 0 || !inspectionMemberStatus" (click)="clickLink()">{{'global_submit' | translate}}</button>
         <button type="button" class="btn btn-secondary p-2" (click)="modal.close('Save click')">{{'global_cancel' | translate}}</button>
     </div>
 </ng-template>
