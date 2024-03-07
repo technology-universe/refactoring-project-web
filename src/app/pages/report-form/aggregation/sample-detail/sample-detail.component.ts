@@ -58,7 +58,7 @@ export class SampleDetailComponent implements OnInit {
     }
 
     getReportList() {
-        this.reported.getReportList().subscribe((res: ApiReturnModel) => {
+        this.reported.getReportList(this.sortBy, this.sort, this.searchKey).subscribe((res: ApiReturnModel) => {
             if (res.code == 0) {
                 this.allDataTable = res.data;
                 this.dataTableFilter = this.allDataTable;
@@ -108,13 +108,13 @@ export class SampleDetailComponent implements OnInit {
 
     getBusinessSubmittedList(row) {
         this.routerService.navigate(["report-form/aggregation/business-list"], {
-            queryParams: {reportTemplateCode: row.reportTemplateCode},
+            queryParams: {reportTemplateCode: row.reportTemplateCode, reportFormTypeCode: row.reportFormTypeCode},
         });
     }
 
     choseReportAggregation(row) {
         this.routerService.navigate(["report-form/aggregation/aggregation-detail"], {
-            queryParams: {reportTemplateCode: row.reportTemplateCode},
+            queryParams: {reportTemplateCode: row.reportTemplateCode, reportFormTypeCode: row.reportFormTypeCode},
         });
     }
 

@@ -53,6 +53,13 @@ export class ReportFormService {
     return this.http.get(url);
   }
 
+  getReportAssignment(reportTemplateCode: string, businessCode: string) {
+    const url = this.mainApiUrl.concat(BusiProcConstant.ESR_REPORT_ASSIGNMENT)
+      .replace("{reportTemplateCode}", reportTemplateCode)
+      .replace("{businessCode}", businessCode);
+    return this.http.get(url);
+  }
+
   deleteReportAttachFile(id: string) {
     const url = this.mainApiUrl.concat(BusiProcConstant.ESR_CRUD_REPORT_ATTACH_FILE)
       .replace("{id}", id);

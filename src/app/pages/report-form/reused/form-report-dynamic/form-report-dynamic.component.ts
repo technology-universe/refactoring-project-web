@@ -8,11 +8,9 @@ import { ObjClassModel } from '@app/shared/models/main.model';
 import { LayerListService } from '@app/core/services/layerlist/layerlist.service';
 import { FormType } from '@app/shared/enums/form-type.enum';
 import { combineLatest } from 'rxjs';
-import { TableTypeSectionComponent } from './table-type-section/table-type-section.component';
 import { FormTypeSectionComponent } from './form-type-section/form-type-section.component';
 import { DynamicService } from '@app/core/services/dynamic/dynamic.service';
 import { TranslateService } from '@ngx-translate/core';
-import { FuncModuleCode } from '@app/shared/enums/func-module-code.enum';
 
 @Component({
   selector: 'app-form-report-dynamic',

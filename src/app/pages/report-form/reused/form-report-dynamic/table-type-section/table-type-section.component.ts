@@ -1,4 +1,11 @@
-import { Component, EventEmitter, Input, OnInit, Output, ViewChild } from '@angular/core';
+import {
+  Component,
+  EventEmitter,
+  Input,
+  OnInit,
+  Output,
+  ViewChild,
+} from '@angular/core';
 import { Router } from '@angular/router';
 import { ApiReturnModel, ListPagingModel } from '@shared/models/global.model';
 import { AuthService } from '@app/core/services/auth/auth.service';
@@ -9,7 +16,6 @@ import { PerfectScrollbarConfigInterface } from 'ngx-perfect-scrollbar';
 import { ConfirmModalComponent } from '@app/reused/confirm-modal/confirm-modal.component';
 import { CreateComponent } from '../../../reused/form-report-dynamic/table-type-section/create/create.component';
 import { DynamicService } from '@app/core/services/dynamic/dynamic.service';
-import { FuncModuleCode } from '@app/shared/enums/func-module-code.enum';
 
 @Component({
   selector: 'app-table-type-section',
@@ -89,10 +95,7 @@ export class TableTypeSectionComponent implements OnInit {
 
   //#region Lifecycle Hook
 
-  ngOnInit(): void {
-    const objClassCode = this.objClass?.code;
-    if (objClassCode) this._loadObjFields(objClassCode);
-  }
+  ngOnInit(): void {}
 
   //#endregion
 
@@ -195,7 +198,10 @@ export class TableTypeSectionComponent implements OnInit {
         '',
         this._FUNC_MODULE_CODE,
         this.searchKey,
-        { businessCode: this.reportForm?.businessCode }
+        {
+          businessCode: this.reportForm?.businessCode,
+          reportTemplateCode: this.reportTemplate?.code,
+        }
       )
       .subscribe(
         (rs) => {

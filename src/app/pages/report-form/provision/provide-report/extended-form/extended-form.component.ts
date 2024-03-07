@@ -322,10 +322,9 @@ export class ExtendedFormComponent implements OnInit, AfterViewChecked {
     const apis = [
       ...(createDynamicDataApis?.length > 0 ? createDynamicDataApis : []),
       this.create(),
-      this.uploadFile(this.fileScanUpload,this.fileScanUploaded),
-      this.uploadFile(this.filePDFUpload,this.filePDFUploaded),
+      this.uploadFile(this.fileScanUpload,this.fileScanUploaded, REPORT_FILE_SCAN),
+      this.uploadFile(this.filePDFUpload,this.filePDFUploaded, REPORT_FILE_PDF),
       this.updateReportAssignment('1'),
-      ...this.uploadAttachFile()
     ];
     Promise.all(apis).then((response) => {
       let successAll = true;
@@ -354,9 +353,8 @@ export class ExtendedFormComponent implements OnInit, AfterViewChecked {
     const apis = [
       ...(createDynamicDataApis?.length > 0 ? createDynamicDataApis : []),
       this.create(),
-      this.uploadFile(this.fileScanUpload,this.fileScanUploaded),
-      this.uploadFile(this.filePDFUpload,this.filePDFUploaded),
-      ...this.uploadAttachFile()
+      this.uploadFile(this.fileScanUpload,this.fileScanUploaded, REPORT_FILE_SCAN),
+      this.uploadFile(this.filePDFUpload,this.filePDFUploaded, REPORT_FILE_PDF),
     ];
 
     Promise.all(apis).then((response) => {
@@ -380,7 +378,7 @@ export class ExtendedFormComponent implements OnInit, AfterViewChecked {
     })
   }
 
-  uploadFile(fileUpload, fileUploaded){
+  uploadFile(fileUpload, fileUploaded, fileTypeCode){
     if (fileUpload.length > 0) {
       const resultScan = this.reportManagementService.uploadFile(fileUpload, this.reportFileType).pipe(tap(response => {
         const result = response as ApiReturnModel;
@@ -391,6 +389,7 @@ export class ExtendedFormComponent implements OnInit, AfterViewChecked {
             fud.fileURL = file.downloadFileURI;
           }
         })
+        this.uploadAttachFile(fileTypeCode);
       })).toPromise();
       return resultScan;
     }
@@ -448,7 +447,7 @@ export class ExtendedFormComponent implements OnInit, AfterViewChecked {
     }
   }
 
-  uploadAttachFile() {
+  uploadAttachFile(fileTypeCode) {
     let bodyData = {
       "objClassITDCode": this.baseEntData.objClass.code,
       "businessCode": this.baseEntData.businessCode,
@@ -477,8 +476,10 @@ export class ExtendedFormComponent implements OnInit, AfterViewChecked {
         responseUploadList.push(promsieScran);
       }
     };
-    updateAttachFile(this.isNewFileScan, this.fileScanUploaded, REPORT_FILE_SCAN);
-    updateAttachFile(this.isNewFilePDF, this.filePDFUploaded, REPORT_FILE_PDF);
+    if (fileTypeCode === REPORT_FILE_SCAN)
+      updateAttachFile(this.isNewFileScan, this.fileScanUploaded, REPORT_FILE_SCAN);
+    if (fileTypeCode === REPORT_FILE_PDF)
+      updateAttachFile(this.isNewFilePDF, this.filePDFUploaded, REPORT_FILE_PDF);
 
     if (this.filePDFUploaded.length === 0 && this.fileScanUploaded.length === 0) return [];
     return responseUploadList;

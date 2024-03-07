@@ -124,7 +124,10 @@ export class FormTypeSectionComponent implements OnInit {
         '',
         this._FUNC_MODULE_CODE,
         '',
-        { businessCode: this.reportForm?.businessCode }
+        {
+          businessCode: this.reportForm?.businessCode,
+          reportTemplateCode: this.reportTemplate?.code,
+        }
       )
       .subscribe(
         (rs) => {
@@ -149,12 +152,16 @@ export class FormTypeSectionComponent implements OnInit {
   //#region Method
 
   getFormData() {
-    const data = AutoFormProcessDynamic.ProcessingDataToObjectDynamic(this._returnData);
+    const data = AutoFormProcessDynamic.ProcessingDataToObjectDynamic(
+      this._returnData
+    );
     return data;
   }
 
   checkDataRequirement() {
-    const result = AutoFormProcessDynamic.checkDataRequirement(this._returnData);
+    const result = AutoFormProcessDynamic.checkDataRequirement(
+      this._returnData
+    );
     return result;
   }
 

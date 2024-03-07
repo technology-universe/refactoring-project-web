@@ -27,6 +27,9 @@ export class ReportFormComponent implements OnInit, AfterViewChecked {
   businessCode: string = "";
   isDisabledForm: boolean = true;
   dataSourceStore = [];
+  reportFormId;
+  reportForm;
+  reportTemplate;
 
   scrollbarConfig: PerfectScrollbarConfigInterface = { suppressScrollX: false };
 
@@ -47,6 +50,7 @@ export class ReportFormComponent implements OnInit, AfterViewChecked {
     this.activatedRoute.queryParams.subscribe(params => {
       this.reportFormTemplateCode = params.reportFormTemplateCode;
       this.businessCode = params.businessCode;
+      this.reportFormId = params.reportFormId;
     })
   }
   baseEntData: BaseEntModel = new BaseEntModel;
@@ -54,6 +58,7 @@ export class ReportFormComponent implements OnInit, AfterViewChecked {
 
   ngOnInit(): void {
     this.loadData();
+    this.getReportAssignmentData();
   }
 
   ngAfterViewChecked() {    
@@ -121,6 +126,42 @@ export class ReportFormComponent implements OnInit, AfterViewChecked {
     })
   }
 
+  getReportAssignmentData() {
+    if (!this.reportFormId) return;
+    this.reportFormService.getReportAssignmentById(this.reportFormId).subscribe(rs => {
+      let result = rs as ApiReturnModel;
+      if (result.code == 0) {
+        this.reportForm = result.data;
+        const reportTemplateId = this.reportForm?.reportTemplate?.id;
+        if (reportTemplateId) this._loadReportDetailData(reportTemplateId);
+      } else {
+        if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
+      }
+    }, error => {
+      this.toast.error(error.message);
+    })
+  }
+
+  private _loadReportDetailData(reportTemplateId) {
+    this.reportManagementService
+      .getReportTemplateById(reportTemplateId)
+      .subscribe(
+        (rs) => {
+          const result = rs as ApiReturnModel;
+          if (result.code == 0) {
+            this.reportTemplate = result.data;
+            if (this.reportForm) this.reportForm.reportTemplate = this.reportTemplate;
+          } else {
+            if (!this.authService.checkInvalidResponse(result))
+              this.toast.error(result.message);
+          }
+        },
+        (error) => {
+          this.toast.error(error.message);
+        }
+      );
+  }
+
   filterNotInputFields() {
     this._returnData = AutoFormProcess.FormatToShowing({}, true, this.currentObjFields, [], true);
   }
@@ -153,5 +194,9 @@ export class ReportFormComponent implements OnInit, AfterViewChecked {
       if (elements[i].id === 'dropdownMultiSelectbox') continue;
       elements[i].disabled = disabled;
     }
+  }
+
+  isDynamicForm() {
+    return Object.keys(this._returnData).length === 0;
   }
 }

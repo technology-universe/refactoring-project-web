@@ -131,8 +131,11 @@ export class ReportService {
         return this.http.get(url);
     }
 
-    getReportList() {
-        const url = this.mainApiUrl.concat(ConstantReport.ESR_LIST_AGGRE_REPORT);
+    getReportList(sortBy, sort, searchKey) {
+        const url = this.mainApiUrl.concat(ConstantReport.ESR_LIST_AGGRE_REPORT)
+        .replace('{sortBy}', sortBy)
+        .replace('{sort}', sort)
+        .replace('{searchKey}', searchKey);
         return this.http.get(url);
     }
 
