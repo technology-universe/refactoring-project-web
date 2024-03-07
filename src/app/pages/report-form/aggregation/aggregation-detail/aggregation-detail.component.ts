@@ -13,6 +13,7 @@ import { ApiReturnModel, ListPagingModel } from '@app/shared/models/global.model
 import { ObjectFieldModel } from '@app/shared/models/main.model';
 import { DynamicService } from '@app/core/services/dynamic/dynamic.service';
 import { LayerListService } from '@app/core/services/layerlist/layerlist.service';
+import { ObjectFieldShowType } from '@app/shared/enums/object-field-show-type.enum';
 
 @Component({
   selector: 'app-aggregation-detail',
@@ -273,6 +274,7 @@ export class AggregationDetailComponent implements OnInit {
         let result = rs as ApiReturnModel;
         if (result.code == 0) {
           this.objFields = result.data as ObjectFieldModel[];
+          this.objFields = this.objFields.filter(objField => objField?.[ObjectFieldShowType.List]);
           this.getDynamicBusinessList();
         } else {
           if (!this.authService.checkInvalidResponse(result))

@@ -2,16 +2,15 @@ import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
 import { ApiReturnModel } from '@shared/models/global.model';
 import { AuthService } from '@app/core/services/auth/auth.service';
 import { ToastrService } from 'ngx-toastr';
-import { AutoFormProcess } from '@core/lib/auto-form-process';
 import {
   ObjClassModel,
   ObjFieldDynModel,
-  ObjectFieldModel,
 } from '@app/shared/models/main.model';
 import { LayerListService } from '@app/core/services/layerlist/layerlist.service';
 import { TranslateService } from '@ngx-translate/core';
 import { DynamicService } from '@app/core/services/dynamic/dynamic.service';
 import { AutoFormProcessDynamic } from '@app/core/lib/auto-form-process-dynamic';
+import { ObjectFieldShowType } from '@app/shared/enums/object-field-show-type.enum';
 
 @Component({
   selector: 'app-form-type-section',
@@ -100,6 +99,7 @@ export class FormTypeSectionComponent implements OnInit {
         let result = rs as ApiReturnModel;
         if (result.code == 0) {
           this.objFields = result.data as ObjFieldDynModel[];
+          this.objFields = this.objFields.filter(objField => objField?.[ObjectFieldShowType.Update]);
           this._loadData();
           if (!this.reportForm?.businessCode) this.filterNotInputFields();
         } else {

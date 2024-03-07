@@ -16,6 +16,7 @@ import { FilesUploadModel } from '@app/reused/shared/models/reused.model';
 import { DynamicService } from '@app/core/services/dynamic/dynamic.service';
 import { LayerListService } from '@app/core/services/layerlist/layerlist.service';
 import { ObjectFieldModel } from '@app/shared/models/main.model';
+import { ObjectFieldShowType } from '@app/shared/enums/object-field-show-type.enum';
 
 @Component({
   selector: 'business-list',
@@ -117,6 +118,7 @@ export class BusinessListComponent implements OnInit {
         let result = rs as ApiReturnModel;
         if (result.code == 0) {
           this.objFields = result.data as ObjectFieldModel[];
+          this.objFields = this.objFields.filter(objField => objField?.[ObjectFieldShowType.List]);
           this.getDynamicBusinessList();
         } else {
           if (!this.authService.checkInvalidResponse(result))
