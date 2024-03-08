@@ -87,6 +87,9 @@ export class SelectboxSingleChoiceSearchComponent implements OnInit {
   //#region Lifecycle Hook
 
   ngOnInit(): void {
+    this.valueField = this.valueField ?? 'code';
+    this.displayField = this.displayField ?? 'name';
+
     this.placeholder = this._translateService.instant('global_selectbox-title');
     if (typeof this.disabled != 'boolean') this.disabled = false;
     this.firstTitle = this.title;
@@ -137,9 +140,6 @@ export class SelectboxSingleChoiceSearchComponent implements OnInit {
           ? [this.itemAllValue, ...this.dropdownData]
           : this.dropdownData;
 
-        this.valueField = this.valueField ?? this.getFieldCode('code');
-        this.displayField = this.displayField ?? this.getFieldCode('name');
-
         const selectedItem = this.dropdownData.find(
           (element) =>
             element.code == this.currentValue ||
@@ -156,15 +156,6 @@ export class SelectboxSingleChoiceSearchComponent implements OnInit {
 
   refresh() {
     this.title = this.firstTitle;
-  }
-
-  getFieldCode(fieldCode) {
-    if (!this.dropdownData?.[0]) return;
-
-    const field = Object.keys(this.dropdownData?.[0]).find(
-      (key) => key.toLowerCase() === fieldCode
-    );
-    return field;
   }
 
   //#endregion
