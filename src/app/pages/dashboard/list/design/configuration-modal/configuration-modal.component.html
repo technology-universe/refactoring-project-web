@@ -21,6 +21,11 @@
           <div class="container-fluid">
             <div class="row">
               <div class="col-lg-4 col-12 pr-3">
+                <div class="title">
+                  <span class="pt-1">{{
+                    'global_basic_infor' | translate
+                  }}</span>
+                </div>
                 <auto-form
                   [data]="_returnData"
                   [isCreatePage]="!dataId"
@@ -43,14 +48,24 @@
                 </div>
               </div>
               <div class="col-lg-4 col-12">
-                <obj-class-selection
-                  [listObjClass]="listObjClass"
-                  [selectedObjClassId]="selectedObjClassId"
-                  (onSelectedObjClass)="handleSelectedObjClass($event)"
-                  class="w-100"
-                ></obj-class-selection>
+                <div class="title">
+                  <span class="pt-1">{{
+                    'data_sharing-resource_type' | translate
+                  }}</span>
+                </div>
+                <div class="border-left border-secondary">
+                  <obj-class-selection
+                    [listObjClass]="listObjClass"
+                    [selectedObjClassId]="selectedObjClassId"
+                    (onSelectedObjClass)="handleSelectedObjClass($event)"
+                    class="w-100"
+                  ></obj-class-selection>
+                </div>
               </div>
               <div class="col-lg-4 col-12">
+                <div class="title">
+                  <span class="pt-1">&nbsp;</span>
+                </div>
                 <obj-field-config
                   *ngIf="componentType !== 'grid'"
                   class="w-100"
