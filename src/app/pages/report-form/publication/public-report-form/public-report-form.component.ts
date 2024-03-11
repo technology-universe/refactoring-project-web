@@ -39,7 +39,6 @@ export class PublicReportFormComponent implements OnInit {
   };
   selectedAddingMode: string = "handmade";
 
-  isAddingDataByExcel: boolean = false;
   isDisabledSubmitImport: boolean = true;
   elementInputFile: any;
   fileUpload: any;
@@ -194,7 +193,6 @@ export class PublicReportFormComponent implements OnInit {
         this.translate.instant("editor-widget-import_choosing_file");
     }
     this.fileUpload = null;
-    this.isAddingDataByExcel = false;
     this.isDisabledSubmitImport = true;
   }
 
@@ -236,12 +234,10 @@ export class PublicReportFormComponent implements OnInit {
   }
 
   submitImportExcel() {
-    this.isAddingDataByExcel = true;
     this.reportPublicationService
       .importEnterpriseEmailExcel(this.fileUpload.name, this.fileUpload)
       .subscribe(
         (rs) => {
-          this.isAddingDataByExcel = false;
           let result = rs as ApiReturnModel;
           if (!this.authService.checkInvalidResponse(result)) {
             this._resultModal.open(this.excelFileData, result.data);
@@ -249,7 +245,6 @@ export class PublicReportFormComponent implements OnInit {
           }
         },
         (error) => {
-          this.isAddingDataByExcel = false;
           this.toast.error(error.message);
         }
       );

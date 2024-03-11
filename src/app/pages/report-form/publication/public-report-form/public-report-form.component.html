@@ -113,7 +113,6 @@
                                             </div>
 
                                             <div class="text-right mb-2">
-                                                <span *ngIf="isAddingDataByExcel" class="spinner-border spinner-border-sm text-primary mt-2"></span>
                                                 <button class="btn btn-success" [disabled]="isDisabledSubmitImport" (click)="submitImportExcel()" title="{{'global_submit' | translate}}"><em class="mdi mdi-check"></em></button>
                                                 <!-- <button class="btn btn-primary" *ngIf="excelFileData" (click)="reviewImportExcel()" title="{{'editor-widget-import_file_review' | translate}}"><em class="mdi mdi-eye"></em></button> -->
                                                 <button class="btn btn-info" (click)="downloadSampleFile()" title="{{'editor-widget-download_sample_file' | translate}}"><em class="mdi mdi-file-download"></em></button>
