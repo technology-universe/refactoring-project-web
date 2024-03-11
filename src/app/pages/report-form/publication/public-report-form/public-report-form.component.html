@@ -48,7 +48,7 @@
                                                     <span class="popup-content-title font-weight-bold">{{'extended-management-data_layer-title' | translate}}</span><span class="text-danger"> *</span>:
                                                 </div>
                                                 <div class="col-8 p-1">
-                                                    <selectbox-w-search #selectboxObjClassId [data]="objClassList" [title]="'search-widget-selectbox_title'" [searchId]="'selectedFieldsId'" (onSelect)="onSelectDataLayer($event)">
+                                                    <selectbox-w-search #selectboxObjClassId [data]="objClassList" [title]="'search-widget-selectbox_title'" [searchId]="'selectedFieldsId'" [disabled]="!isEditorStatus()" (onSelect)="onSelectDataLayer($event)">
                                                     </selectbox-w-search>
                                                 </div>
                                             </div>
@@ -57,7 +57,7 @@
                                                     <span class="popup-content-title font-weight-bold">{{'extended-management-enterprise-title' | translate}}</span><span class="text-danger"> *</span>:
                                                 </div>
                                                 <div class="col-8 p-1">
-                                                    <selectbox-multi-choice-v1 #selectboxEnterpriseId [dropdownData]="listEnterprises" [currentValue]="selectedEnterprise" [searchId]="'searchSelectboxEnterpriseId'" (onSelect)="onSelectEnterprise($event)"></selectbox-multi-choice-v1>
+                                                    <selectbox-multi-choice-v1 #selectboxEnterpriseId [dropdownData]="listEnterprises" [currentValue]="selectedEnterprise" [searchId]="'searchSelectboxEnterpriseId'" [disabled]="!isEditorStatus()" (onSelect)="onSelectEnterprise($event)"></selectbox-multi-choice-v1>
                                                 </div>
                                             </div>
                                             <div class="row popup-row align-items-center mt-2">
