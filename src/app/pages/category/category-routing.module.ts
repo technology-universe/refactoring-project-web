@@ -326,7 +326,14 @@ const routes: Routes = [
             (m) => m.EnergyFieldModule
           ),
       },
-
+      {
+        path: '29',
+        canLoad: [AuthGuard],
+        loadChildren: () =>
+          import(
+            './iat-category/inspection-field/inspection-field.module'
+          ).then((m) => m.InspectionFieldModule),
+      },
       {
         path: 'dyn/:code',
         canLoad: [AuthGuard],
