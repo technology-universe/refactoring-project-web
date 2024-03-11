@@ -32,6 +32,7 @@
   </div>
   <div class="modal-footer bg-white text-right" style="height: 4rem">
     <button
+      [disabled]="!checkDataRequirement()?.isValid"
       *ngIf="!dataId"
       class="btn btn-success p-2"
       (click)="handleSubmit()"
@@ -39,7 +40,12 @@
       <span class="mdi mdi-content-save"></span>
       {{ 'global_submit' | translate }}
     </button>
-    <button *ngIf="dataId" class="btn btn-warning p-2" (click)="handleSubmit()">
+    <button
+      [disabled]="!checkDataRequirement()?.isValid"
+      *ngIf="dataId"
+      class="btn btn-warning p-2"
+      (click)="handleSubmit()"
+    >
       <span class="mdi mdi-check"></span> {{ 'global_update' | translate }}
     </button>
     <button
