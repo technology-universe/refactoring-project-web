@@ -14,6 +14,7 @@ import { FilterModalComponent } from './filter-modal/filter-modal.component';
 import { Router } from '@angular/router';
 import { DashboardService } from '@app/core/services/dashboard/dashboard.service';
 import { DatePipe } from '@angular/common';
+import { HeaderBannerComponent } from './header-banner/header-banner.component';
 
 @Component({
   selector: 'app-dashboard',
@@ -23,6 +24,8 @@ import { DatePipe } from '@angular/common';
 export class DashboardComponent implements OnInit {
   //#region Input, Output
 
+  @ViewChild(HeaderBannerComponent)
+  _headerBannerModal: HeaderBannerComponent;
   @ViewChild(FilterModalComponent)
   _filterModal: FilterModalComponent;
   @ViewChild('dashboard') dashboardHTMLElement: HTMLElement;
@@ -174,6 +177,22 @@ export class DashboardComponent implements OnInit {
             this.selectedDashboard
           );
           this._pubSubService.onReloadDataComponent(filterCondition, false);
+        } else {
+          this.selectedDashboard = this.listDashboard?.[0];
+          const datepickerType = this._headerBannerModal?.datepickerType;
+          const datepickerValue = this._headerBannerModal?.getDatepickerValue();
+          const filterCondition = {
+            type: datepickerType,
+            value: datepickerValue,
+          };
+
+          this._pubSubService.onReloadRemoteListComponent(
+            this.selectedDashboard
+          );
+          this._pubSubService.onReloadDataComponent(
+            JSON.stringify(filterCondition),
+            false
+          );
         }
       },
       (error) => {
