@@ -132,7 +132,10 @@ export class CreateComponent implements OnInit {
                 this.fieldsApiUrl = field.apiURL;
             }
             if (field.code == "InspSpecObjs") {
-                this.targetsApiUrl = "{MainApiURL}/BaseEnt"; // field.apiURL;
+                const indexQueryParam = field.apiURL.indexOf('?');
+                const apiUrlNoQueryParam = field.apiURL.substring(0, indexQueryParam);
+                this.targetsApiUrl = apiUrlNoQueryParam;
+                // this.targetsApiUrl = "{MainApiURL}/BaseEnt"; // field.apiURL;
             }
         }
     }
