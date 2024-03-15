@@ -30,6 +30,7 @@ import { AuthService } from '@app/core/services/auth/auth.service';
 import { ModalSize } from '@app/shared/enums/modal-size.enum';
 import { ModelType } from '@app/shared/enums/model-type.enum';
 import { DynamicService } from '@app/core/services/dynamic/dynamic.service';
+import { ComponentModelType } from '@app/shared/enums/component-type.enum';
 
 @Component({
   selector: 'configuration-modal',
@@ -222,13 +223,31 @@ export class ConfigurationModalComponent implements OnInit {
   //#region Method
 
   submitData() {
-    if (
-      (this.listObjClass?.length > 0 && !this.selectedObjClass) ||
-      (this.listObjField?.length > 0 &&
-        !(this.selectedObjField || this.selectedObjFields?.length))
-    ) {
-      this._toastrService.error('Vui lòng chọn nguồn dữ liệu !');
-      return;
+    if (this.componentType === ComponentModelType.Grid) {
+      if (
+        (this.listObjClass?.length > 0 && !this.selectedObjClass) ||
+        (this.listObjField?.length > 0 && !this.selectedObjFields?.length) ||
+        (this.listObjField?.length > 0 &&
+          this.selectedObjFields?.length > 0 &&
+          !this.isObjFieldInObjClass(this.selectedObjFields, this.listObjField))
+      ) {
+        this._toastrService.error('Vui lòng chọn nguồn dữ liệu !');
+        return;
+      }
+    } else {
+      if (
+        (this.listObjClass?.length > 0 && !this.selectedObjClass) ||
+        (this.listObjField?.length > 0 && !this.selectedObjField) ||
+        (this.listObjField?.length > 0 &&
+          this.selectedObjField &&
+          !this.isObjFieldInObjClass(
+            [this.selectedObjField],
+            this.listObjField
+          ))
+      ) {
+        this._toastrService.error('Vui lòng chọn nguồn dữ liệu !');
+        return;
+      }
     }
 
     const requirementData = this.checkDataRequirement();
@@ -299,18 +318,25 @@ export class ConfigurationModalComponent implements OnInit {
       id: this.dashboardId,
       code: this.dashboardCode,
     };
-    data['dataSource'] = JSON.stringify({
+
+    const dataSource = {
       objClassId: this.selectedObjClass?.id,
       objClassCode: this.selectedObjClass?.code,
       objClassSubCode: this.selectedObjClass?.subCode,
       objClassType: this.selectedObjClass?.type,
-      objFieldId: this.selectedObjField?.id,
-      objFieldCode: this.selectedObjField?.code,
-      listObjFieldCode: this.selectedObjFields?.map(
-        (objField) => objField.code
-      ),
       apiURL: this.selectedObjField?.apiURL,
-    });
+    };
+
+    if (this.componentType === ComponentModelType.Grid) {
+      dataSource['listObjFieldCode'] = this.selectedObjFields?.map(
+        (objField) => objField.code
+      );
+    } else {
+      dataSource['objFieldId'] = this.selectedObjField?.id;
+      dataSource['objFieldCode'] = this.selectedObjField?.code;
+    }
+
+    data['dataSource'] = JSON.stringify(dataSource);
     data['icon'] = this.icon;
     if (this.dataId) data['id'] = this.dataId;
     return data;
@@ -320,6 +346,7 @@ export class ConfigurationModalComponent implements OnInit {
     this.icon = null;
     this.componentType = null;
     this.selectedObjField = null;
+    this.selectedObjFields = null;
     this.selectedObjFieldId = null;
     this.selectedObjClass = null;
     this.selectedObjClassId = null;
@@ -356,6 +383,18 @@ export class ConfigurationModalComponent implements OnInit {
 
   checkDataRequirement() {
     const result = AutoFormProcess.checkDataRequirement(this._returnData);
+    return result;
+  }
+
+  isObjFieldInObjClass(
+    selectedObjFields: ObjectFieldModel[],
+    listObjField: ObjectFieldModel[]
+  ) {
+    const result = listObjField?.some((objField) =>
+      selectedObjFields?.some(
+        (selectedObjField) => selectedObjField?.id === objField?.id
+      )
+    );
     return result;
   }
 
