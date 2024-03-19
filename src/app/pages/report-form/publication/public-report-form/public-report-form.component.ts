@@ -157,7 +157,8 @@ export class PublicReportFormComponent implements OnInit {
           this.publicEnterpriseData = result.data;
           if (this.hasEnterpriseData()) {
             // set value selectbox 01
-            let objClassItem = this.objClassList.filter(el => el.code === this.publicEnterpriseData[0].objClassITD.code)[0];
+            let objClassItem = this.objClassList.find(el => el.code === this.publicEnterpriseData?.[0]?.objClassITD?.code);
+            if (!objClassItem) return;
             this._selectboxField.selectedRow(objClassItem);
           }
         } else {
@@ -488,7 +489,8 @@ export class PublicReportFormComponent implements OnInit {
         for (let email of emailArray) {
           results.push({ displayValue: email });
         }
-        this.emailTagList[item.businessCode + "_" + item.objClassITD.code] = results;
+        if (!item.objClassITD?.code) continue;
+        this.emailTagList[item.businessCode + "_" + item.objClassITD?.code] = results;
       }
     }
   }
