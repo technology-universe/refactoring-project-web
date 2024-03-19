@@ -130,7 +130,15 @@ export class SelectboxSingleChoiceSearchComponent implements OnInit {
   //#region Data
 
   private _loadData() {
-    if (!this.url) return;
+    if (!this.url) {
+      if (this.field?.type?.toLowerCase() === 'year') {
+        this.dropdownData = this.showingData = this.getYearsList(
+          this.field.minValue,
+          this.field.maxValue
+        );
+      }
+      return;
+    }
     this._fieldsService.getSelectboxForPopupEditor(this.url).subscribe((rs) => {
       let result = rs as ApiReturnModel;
       if (result.code == 0) {
@@ -156,6 +164,27 @@ export class SelectboxSingleChoiceSearchComponent implements OnInit {
 
   refresh() {
     this.title = this.firstTitle;
+  }
+
+  getYearsList(minValue: string, maxValue: string) {
+    const currentYear = Number(minValue);
+    if (isNaN(currentYear)) return;
+
+    const date = new Date();
+    const maxYear = !maxValue?.length
+      ? date.getFullYear()
+      : maxValue.indexOf('{CurrentYear}') > -1
+      ? date.getFullYear() + Number(maxValue.replace('{CurrentYear}', ''))
+      : date.getFullYear() + Number(maxValue);
+
+    const yearsList = Array.from(
+      { length: maxYear - currentYear + 1 },
+      (_, i) => ({
+        code: (currentYear + i).toString(),
+        name: (currentYear + i).toString(),
+      })
+    );
+    return yearsList;
   }
 
   //#endregion

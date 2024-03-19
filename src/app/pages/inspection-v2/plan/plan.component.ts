@@ -395,6 +395,9 @@ export class PlanComponent implements OnInit {
     if (['DateTime', 'Date', 'Time'].includes(type)) {
       return Basic.formatDateTime(date);
     }
+    if (type === 'Year') {
+      return date?.['name'];
+    }
     return date;
   }
 
