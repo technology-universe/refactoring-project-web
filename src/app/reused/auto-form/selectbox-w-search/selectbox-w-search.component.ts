@@ -179,10 +179,13 @@ export class SelectboxSingleChoiceSearchComponent implements OnInit {
 
     const yearsList = Array.from(
       { length: maxYear - currentYear + 1 },
-      (_, i) => ({
-        code: (currentYear + i).toString(),
-        name: (currentYear + i).toString(),
-      })
+      (_, i) => {
+        const value = (maxYear - i).toString();
+        return {
+          code: value,
+          name: value,
+        };
+      }
     );
     return yearsList;
   }
