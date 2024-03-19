@@ -64,15 +64,15 @@
                                                 <table *ngIf="selectedEnterprise.length > 0" class="table">
                                                     <thead class="table-light">
                                                         <tr>
-                                                            <th class="col-md-2 text-center">{{'category-enterprise-code' | translate}}</th>
-                                                            <th class="col-md-3 text-center">{{'category-enterprise-name' | translate}}</th>
-                                                            <th class="col-md-7 text-center">{{'business-report-emails' | translate}}</th>
+                                                            <th class="text-center">{{'category-enterprise-code' | translate}}</th>
+                                                            <th class="text-center">{{'category-enterprise-name' | translate}}</th>
+                                                            <th class="text-center">{{'business-report-emails' | translate}}</th>
                                                         </tr>
                                                     </thead>
                                                     <tbody>
                                                         <tr *ngFor="let item of selectedEnterprise">
-                                                            <td class="text-center">{{item.code}}</td>
-                                                            <td class="text-center">{{item.name}}</td>
+                                                            <td style="width: 160px" class="text-center">{{item.code}}</td>
+                                                            <td style="width: 220px" class="text-center">{{item.name}}</td>
                                                             <td class="">
                                                                 <ng-container *ngIf="!isEditorStatus()">
                                                                     <ng-container *ngFor="let email of item.emailTags">
