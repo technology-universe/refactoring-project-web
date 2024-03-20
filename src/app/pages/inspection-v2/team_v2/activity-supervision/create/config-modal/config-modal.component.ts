@@ -5,13 +5,11 @@ import { ToastrService } from 'ngx-toastr';
 import { TranslateService } from '@ngx-translate/core';
 import { ApiReturnModel } from '@shared/models/global.model';
 import { UsersModel } from '@app/pages/system-management/shared/models/user.model';
-import { Basic } from '@core/lib/basic';
-import { Constant } from '@core/constant/AnyConstant';
 import { AuthService } from '@app/core/services/auth/auth.service';
 import { UserPermissionService } from '@core/services/permission/services/user-permission.service';
 import { DepartmentModel, ObjTypeModel } from '@app/shared/models/layerlist.model';
 import { TeamService } from '@app/pages/inspection-v2/shared/services/team.service';
-import { TeamMembersModelPost, TeamMembersModelShow } from '@app/pages/inspection-v2/shared/models/team.model';
+import { TeamMembersModelGet, TeamMembersModelShow } from '@app/pages/inspection-v2/shared/models/team.model';
 import { DepartmentService } from '@app/pages/category/shared/services/department.service';
 import { MainService } from '@app/core/services/main/main.service';
 import { InspectionMemberTypeEnum, InspectionSupervisorPositionEnum } from '@app/shared/enums/inspection-member-type.enum';
@@ -40,6 +38,7 @@ export class ConfigModalComponent implements OnInit {
     allUsers: UsersModel[] = [];
     showingUsers: UsersModel[] = [];
     selectedUsers: UsersModel[] = [];
+    teamMembers: TeamMembersModelGet[] = [];
     tempData: TeamMembersModelShow[] = [];
     outData: TeamMembersModelShow[] = [];
     positionList: ObjTypeModel[] = [];
@@ -131,7 +130,7 @@ export class ConfigModalComponent implements OnInit {
             }
         })
 
-        if (this.selectedUsers.length > 0) {
+        if (this.teamMembers.length > 0) {
             this.listFilterType = this.listType.filter(x => x.code != InspectionMemberTypeEnum.CREATE)
         }
         else {
@@ -177,7 +176,8 @@ export class ConfigModalComponent implements OnInit {
         else return false;
     }
 
-    open() {
+    open(members) {
+        this.teamMembers = members;
         this.selectedType = false;
         this.modalReference = this.modalService.open(this.modal, {
             ariaLabelledBy: 'modal-basic-title',

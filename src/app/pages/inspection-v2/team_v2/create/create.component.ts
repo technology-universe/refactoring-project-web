@@ -14,12 +14,10 @@ import { PlanService } from '@app/pages/inspection-v2/shared/services/plan.servi
 import { Basic } from '@core/lib/basic';
 import { FileUploadModalComponent } from '@app/reused/file-upload-modal/file-upload-modal.component';
 import { FilesUploadModel } from '@app/reused/shared/models/reused.model';
-import { ObjClassModel } from '@app/shared/models/main.model';
 import { LayerListService } from '@app/core/services/layerlist/layerlist.service';
-import { SelectboxWSearchComponent } from '@app/reused/selectbox-w-search/selectbox-w-search.component';
 import { ConfigModalComponent } from './config-modal/config-modal.component';
-import { InspectionTeamModel, InspectionTeamV2Model,TeamMembersModelPost,TeamMembersModelGet, TeamMembersModelShow } from '@app/pages/inspection-v2/shared/models/team.model';
-import { DepartmentModel, ObjTypeModel } from '@app/shared/models/layerlist.model';
+import { InspectionTeamV2Model,TeamMembersModelPost,TeamMembersModelGet, TeamMembersModelShow } from '@app/pages/inspection-v2/shared/models/team.model';
+import { ObjTypeModel } from '@app/shared/models/layerlist.model';
 import { UserService } from '@app/pages/system-management/shared/services/user.service';
 @Component({
   selector: 'app-create',
@@ -326,7 +324,7 @@ export class CreateComponent implements OnInit {
   //#endregion
 
   openTeamMemberConfig(){
-    this._addTeamMember.open()
+    this._addTeamMember.open(this.teamMembers)
   }
 
   outListUser($event:any){

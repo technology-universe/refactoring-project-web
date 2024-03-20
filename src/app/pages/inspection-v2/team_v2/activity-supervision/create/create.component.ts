@@ -11,8 +11,8 @@ import { MainService } from '@core/services/main/main.service';
 import { TeamService } from '@app/pages/inspection-v2/shared/services/team.service';
 import { ObjectFieldModel } from '@app/shared/models/main.model';
 import { Basic } from '@core/lib/basic';
-import { InspectionTeamModel, InspectionTeamV2Model, TeamMembersModelPost, TeamMembersModelGet, TeamMembersModelShow, InspectionTeamSupervisionModel } from '@app/pages/inspection-v2/shared/models/team.model';
-import { DepartmentModel, ObjTypeModel } from '@app/shared/models/layerlist.model';
+import { TeamMembersModelPost, TeamMembersModelGet, TeamMembersModelShow, InspectionTeamSupervisionModel } from '@app/pages/inspection-v2/shared/models/team.model';
+import { ObjTypeModel } from '@app/shared/models/layerlist.model';
 import { UserService } from '@app/pages/system-management/shared/services/user.service';
 import { ConfigModalComponent } from './config-modal/config-modal.component';
 
@@ -250,7 +250,7 @@ export class CreateComponent implements OnInit {
     //#endregion
 
     openTeamSupervisorsConfig() {
-        this._addTeamSupervisors.open()
+        this._addTeamSupervisors.open(this.teamSupervisors);
     }
 
     outListUser($event: any) {
