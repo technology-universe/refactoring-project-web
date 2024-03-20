@@ -302,6 +302,8 @@ export class CreateComponent implements OnInit {
       }
     }, error => {
       this.toast.error(error.message);
+    }, () => {
+      this.isConfirming = false;
     })
   }
 
@@ -317,6 +319,8 @@ export class CreateComponent implements OnInit {
       }
     }, error => {
       this.toast.error(error.message);
+    }, () => {
+      this.isConfirming = false;
     })
   }
   //#endregion
