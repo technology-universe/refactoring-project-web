@@ -68,15 +68,15 @@ export class HeaderBannerComponent implements OnInit {
     name: '--- Chọn bảng ---',
   } as DashboardModel;
 
-  @HostListener('document:click', ['$event'])
-  clickout(event) {
-    const container = this.eRef.nativeElement.querySelector('.dynamic-island');
-    if (!container?.contains(event.target)) {
-      this.dynamicIslandIsOpen = false;
-      this.resetValue();
-      this.closeDynamicIsland().then(() => {});
-    }
-  }
+  // @HostListener('document:click', ['$event'])
+  // clickout(event) {
+  //   const container = this.eRef.nativeElement.querySelector('.dynamic-island');
+  //   if (!container?.contains(event.target)) {
+  //     this.dynamicIslandIsOpen = false;
+  //     this.resetValue();
+  //     this.closeDynamicIsland().then(() => {});
+  //   }
+  // }
 
   //#endregion
 
