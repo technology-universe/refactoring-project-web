@@ -23,27 +23,48 @@
                     <input *ngIf="item.value.componentUi ==='TextView'" disabled="true"
                             autofocus="false" [(ngModel)]="item.value.value"
                             class="form-control mb-2" type="text">
-                    <input *ngIf="item.value.componentUi ==='Calendar(Date)'"
-                            #datePicker
+                    <ng-container *ngIf="item.value.componentUi ==='Calendar(Date)'">
+                        <input #datePicker
                             [disabled]="isInputDisabled(item)"
                             [max]="getMaxMinDateTime(item.value.maxDateTimeField)"
                             [min]="getMaxMinDateTime(item.value.minDateTimeField)"
-                            [ngModel]="item.value.value" (ngModelChange)="onValidateDateTime(datePicker, item)"
-                            type="date" class="form-control mb-2 pt-0 pb-0">
-                    <input *ngIf="item.value.componentUi ==='Calendar(DateTime)'"
-                            #dateTimePicker
+                            [ngModel]="item.value.value"
+                            (ngModelChange)="onValidateDateTime(datePicker, item)"
+                            (blur)="onValidateDateTime(datePicker, item)"
+                            type="date"
+                            class="form-control mb-2 pt-0 pb-0">
+                        <div *ngIf="getInvalidErrorMessageDateTime(datePicker)" class="error-status">
+                            {{item.value.name}} {{getInvalidErrorMessageDateTime(datePicker)}}
+                        </div>
+                    </ng-container>
+                    <ng-container *ngIf="item.value.componentUi ==='Calendar(DateTime)'">
+                        <input #dateTimePicker
                             [disabled]="isInputDisabled(item)"
                             [max]="getMaxMinDateTime(item.value.maxDateTimeField)"
                             [min]="getMaxMinDateTime(item.value.minDateTimeField)"
-                            [ngModel]="item.value.value" (ngModelChange)="onValidateDateTime(dateTimePicker, item)"
-                            type="datetime-local" class="form-control mb-2 pt-0 pb-0">
-                    <input *ngIf="item.value.componentUi ==='Calendar(Time)'"
-                            #timePicker
-                            [disabled]="isInputDisabled(item)"
-                            [max]="getMaxMinDateTime(item.value.maxDateTimeField)"
-                            [min]="getMaxMinDateTime(item.value.minDateTimeField)"
-                            [ngModel]="item.value.value" (ngModelChange)="onValidateDateTime(timePicker, item)" 
-                            type="time" class="form-control mb-2 pt-0 pb-0">
+                            [ngModel]="item.value.value"
+                            (ngModelChange)="onValidateDateTime(dateTimePicker, item)"
+                            (blur)="onValidateDateTime(dateTimePicker, item)"
+                            type="datetime-local"
+                            class="form-control mb-2 pt-0 pb-0">
+                            <div *ngIf="getInvalidErrorMessageDateTime(dateTimePicker)" class="error-status">
+                                {{item.value.name}} {{getInvalidErrorMessageDateTime(dateTimePicker)}}
+                            </div>
+                        </ng-container>
+                        <ng-container *ngIf="item.value.componentUi ==='Calendar(Time)'">
+                            <input #timePicker
+                                [disabled]="isInputDisabled(item)"
+                                [max]="getMaxMinDateTime(item.value.maxDateTimeField)"
+                                [min]="getMaxMinDateTime(item.value.minDateTimeField)"
+                                [ngModel]="item.value.value"
+                                (ngModelChange)="onValidateDateTime(timePicker, item)"
+                                (blur)="onValidateDateTime(timePicker, item)"
+                                type="time"
+                                class="form-control mb-2 pt-0 pb-0">
+                            <div *ngIf="getInvalidErrorMessageDateTime(timePicker)" class="error-status">
+                                {{item.value.name}} {{getInvalidErrorMessageDateTime(timePicker)}}
+                            </div>
+                        </ng-container>
                     <div *ngIf="item.value.componentUi ==='Combobox(SingleChoice)'" class="mb-2"> 
                         <auto-form-selectbox-w-search
                             [disabled]="isInputDisabled(item)"

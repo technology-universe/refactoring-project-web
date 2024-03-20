@@ -84,9 +84,15 @@ export class AutoFormComponent implements OnInit {
     item.value.value = $event ? ($event.code ?? $event.Code) : $event;
   }
 
-  onValidateDateTime(target, item) {
+  getInvalidErrorMessageDateTime(target: HTMLInputElement) {
+    const isInvalidDateTime = !target.value && target.validationMessage?.length > 0;
+    return isInvalidDateTime ? ' không hợp lệ' : '';
+  }
+
+  onValidateDateTime(target: HTMLInputElement, item) {
     if (!target.value) {
-      item.value.value = target.value;
+      target.value = null;
+      item.value.value = null;
       return;
     }
 
