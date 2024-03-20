@@ -6,6 +6,7 @@
     <em class="mdi mdi-filter"></em>
   </button> -->
   <button
+    *ngIf="isAdmin"
     class="btn btn-info position-fixed btn-fixed"
     title="Quản lý danh sách Dashboard"
     (click)="handleGoToListPage($event)"
