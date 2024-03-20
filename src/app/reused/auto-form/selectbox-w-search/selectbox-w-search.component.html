@@ -6,10 +6,12 @@
   [placeholder]="placeholder"
   [virtualScroll]="true"
   [itemSize]="31"
-  [filter]="true"
+  [filter]="field.extraComponentUi !== 'Combobox(SingleChoice)-Color'"
   [styleClass]="'w-100'"
   [disabled]="disabled"
   [showClear]="currentValue"
+  [appendTo]="'body'"
+  [baseZIndex]="100000"
   class="singleselect-custom-virtual-scroll"
   (onChange)="handleSelectRow($event)"
 >
