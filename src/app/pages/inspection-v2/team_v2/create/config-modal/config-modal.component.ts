@@ -68,6 +68,7 @@ export class ConfigModalComponent implements OnInit {
         show: '1'
     };
     listType: ObjTypeModel[] = [];
+    listFilterType: ObjTypeModel[] = [];
     selectedType: boolean = false;
     inspectionMemberStatus: string
     inspectionTeamMemberReason: string
@@ -132,10 +133,10 @@ export class ConfigModalComponent implements OnInit {
         })
 
         if (this.selectedUsers.length > 0) {
-            this.listType = this.listType.filter(x => x.code != InspectionMemberTypeEnum.CREATE)
+            this.listFilterType = this.listType.filter(x => x.code != InspectionMemberTypeEnum.CREATE)
         }
         else {
-            this.listType = this.listType.filter(x => x.code == InspectionMemberTypeEnum.CREATE)
+            this.listFilterType = this.listType.filter(x => x.code == InspectionMemberTypeEnum.CREATE)
         }
     }
 
