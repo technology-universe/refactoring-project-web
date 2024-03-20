@@ -435,7 +435,7 @@ export class ObjectComponent implements OnInit {
     else {
       let extendUrl = '';
       if (this.detailInspection?.fields) {
-        extendUrl += `&fieldsCode=${this.detailInspection.fields.code}&year=${this.detailInspection.inspectionPlan.year}&criteriaCode=${$event.data.code}`;
+        extendUrl += `&fieldsCode=${this.detailInspection.fields.code}&year=${this.detailInspection?.inspectionPlan?.year?.code}&criteriaCode=${$event.data.code}`;
       }
   
       this.isShowLoading = true;
