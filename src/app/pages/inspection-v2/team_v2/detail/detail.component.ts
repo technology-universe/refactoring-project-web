@@ -139,6 +139,13 @@ export class DetailComponent implements OnInit {
           let maxSeqNum = listDiaries.sort((a,b) => b.seqNum - a.seqNum)[0].seqNum
           // export file
           this.teamService.exportTeamMemberDiary(this.dataId, maxSeqNum).subscribe((rs) => {
+            if (rs.type === 'application/json') {
+              rs.text().then(text => {
+                const result = JSON.parse(text);
+                this.toast.error(result?.message);
+              });
+              return;
+            }
             const date = new Date().getTime();
             const fileName = 'QuyetDinh_' + '_' + date + '.docx';
             saveAs(rs, fileName);
@@ -167,6 +174,13 @@ export class DetailComponent implements OnInit {
           let maxSeqNumId = listDiaries.sort((a,b) => b.seqNum - a.seqNum)[0].id
           // export file
           this.teamService.exportDeadlineDiary(maxSeqNumId).subscribe((rs) => {
+            if (rs.type === 'application/json') {
+              rs.text().then(text => {
+                const result = JSON.parse(text);
+                this.toast.error(result?.message);
+              });
+              return;
+            }
             const date = new Date().getTime();
             const fileName = 'QuyetDinhGiaHan_' + '_' + date + '.docx';
             saveAs(rs, fileName);
