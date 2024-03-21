@@ -24,6 +24,8 @@ export class ObjectCreateComponent implements OnInit {
 
   //#region Constant
 
+  readonly INSPECTION_TYPE = InspectionType;
+
   //#endregion
 
   //#region Variable

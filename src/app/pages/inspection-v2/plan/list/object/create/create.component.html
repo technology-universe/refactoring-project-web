@@ -65,7 +65,7 @@
           }}</span>
         </div>
         <div class="pr-5 pl-5">
-          <div class="group-right-items">
+          <div *ngIf="inspectionType === INSPECTION_TYPE.SPECIALIZATION" class="group-right-items">
             <button class="btn btn-success"
               (click)="handleSyncData()">
               <i class="mdi mdi-sync"></i>
