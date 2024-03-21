@@ -40,20 +40,20 @@
                                     <thead class="table-light">
                                         <tr>
                                             <th class="text-center" scope="col">{{"global_order_num-min" | translate}}</th>
-                                            <th class="text-center" scope="col">{{"global_file-name" | translate}}</th>
                                             <th class="text-center" scope="col">{{"global_action" | translate}}</th>
+                                            <th class="text-center" scope="col">{{"global_file-name" | translate}}</th>
                                         </tr>
                                     </thead>
                                     <tbody>
                                         <tr *ngFor="let item of listDecisions; index as i">
                                             <th class="text-center">{{ i + 1 }}</th>
-                                            <td class="text-center text-break">{{ item.name }}</td>
                                             <td class="text-center">
                                                 <a (click)="openDocViewer(item.downloadFileURI)" class="btn btn-action"><i class="mdi mdi-eye text-success"></i></a>
                                                 <a *ngIf="item.downloadFileURI" href="{{ item.downloadFileURI }}" class="btn btn-action">
                                                     <i class="mdi mdi-download text-info"></i>
                                                 </a>
                                             </td>
+                                            <td class="text-center text-break">{{ item.name }}</td>
                                         </tr>
                                     </tbody>
                                 </table>
@@ -72,20 +72,20 @@
                                     <thead class="table-light">
                                         <tr>
                                             <th class="text-center" scope="col">{{"global_order_num-min" | translate}}</th>
-                                            <th class="text-center" scope="col">{{"global_file-name" | translate}}</th>
                                             <th class="text-center" scope="col">{{"global_action" | translate}}</th>
+                                            <th class="text-center" scope="col">{{"global_file-name" | translate}}</th>
                                         </tr>
                                     </thead>
                                     <tbody>
                                         <tr *ngFor="let item of listReports; index as i">
                                             <th class="text-center">{{ i + 1 }}</th>
-                                            <td class="text-center text-break">{{ item.name }}</td>
                                             <td class="text-center">
                                                 <a (click)="openDocViewer(item.downloadFileURI)" class="btn btn-action"><i class="mdi mdi-eye text-success"></i></a>
                                                 <a *ngIf="item.downloadFileURI" href="{{ item.downloadFileURI }}" class="btn btn-action">
                                                     <i class="mdi mdi-download text-info"></i>
                                                 </a>
                                             </td>
+                                            <td class="text-center text-break">{{ item.name }}</td>
                                         </tr>
                                     </tbody>
                                 </table>

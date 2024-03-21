@@ -42,20 +42,20 @@
                                     <thead class="table-light">
                                         <tr>
                                             <th class="text-center" scope="col">{{"global_order_num-min" | translate}}</th>
-                                            <th class="text-center" scope="col">{{"global_file-name" | translate}}</th>
                                             <th class="text-center" scope="col">{{"global_action" | translate}}</th>
+                                            <th class="text-center" scope="col">{{"global_file-name" | translate}}</th>
                                         </tr>
                                     </thead>
                                     <tbody>
                                         <tr *ngFor="let item of listReports; index as i">
                                             <th class="text-center">{{ i + 1 }}</th>
-                                            <td class="text-center text-break">{{ item.name }}</td>
                                             <td class="text-center">
                                                 <a (click)="openDocViewer(item.downloadFileURI)" class="btn btn-action"><i class="mdi mdi-eye text-success"></i></a>
                                                 <a *ngIf="item.downloadFileURI" href="{{ item.downloadFileURI }}" class="btn btn-action">
                                                     <i class="mdi mdi-download text-info"></i>
                                                 </a>
                                             </td>
+                                            <td class="text-center text-break">{{ item.name }}</td>
                                         </tr>
                                     </tbody>
                                 </table>
@@ -94,17 +94,22 @@
                                     <thead class="table-light">
                                         <tr>
                                             <th class="text-center" scope="col">{{"global_order_num-min" | translate}}</th>
+                                            <th class="text-center" *ngIf="!isViewDetail" scope="col">{{"global_action" | translate}}</th>
                                             <th class="text-center" scope="col">{{"inspection-criminal-sign-doc-name" | translate}}</th>
                                             <th class="text-center" scope="col">{{"inspection-criminal-sign-doc-enacted-date" | translate}}</th>
                                             <th class="text-center" scope="col">{{"inspection-criminal-sign-doc-form" | translate}}</th>
                                             <th class="text-center" scope="col">{{"inspection-criminal-sign-doc-page-number" | translate}}</th>
                                             <th class="text-center" scope="col">{{"inspection-criminal-sign-doc-note" | translate}}</th>
-                                            <th class="text-center" *ngIf="!isViewDetail" scope="col">{{"global_action" | translate}}</th>
                                         </tr>
                                     </thead>
                                     <tbody>
                                         <tr *ngFor="let item of listDocs; index as i">
                                             <th class="text-center">{{ i + 1 }}</th>
+
+                                            <td class="text-center text-break" *ngIf="!isViewDetail">
+                                                <button class="btn btn-action" title="{{'global_delete' | translate}}" (click)="deleteDoc(item)"><span class="mdi mdi-delete text-danger"></span></button>
+                                            </td>
+                                            
                                             <td class="text-center text-break" *ngIf="item.name">{{ item.name }}</td>
                                             <td class="text-center text-break" *ngIf="!item.name"><i class="not-found-content">{{'global_no-infor' | translate}}</i></td>
 
@@ -119,10 +124,6 @@
 
                                             <td class="text-center text-break" *ngIf="item.note">{{ item.note }}</td>
                                             <td class="text-center text-break" *ngIf="!item.note"><i class="not-found-content">{{'global_no-infor' | translate}}</i></td>
-
-                                            <td class="text-center text-break" *ngIf="!isViewDetail">
-                                                <button class="btn btn-action" title="{{'global_delete' | translate}}" (click)="deleteDoc(item)"><span class="mdi mdi-delete text-danger"></span></button>
-                                            </td>
                                         </tr>
                                     </tbody>
                                 </table>

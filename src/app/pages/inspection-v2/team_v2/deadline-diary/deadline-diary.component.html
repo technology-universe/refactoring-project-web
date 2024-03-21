@@ -42,17 +42,23 @@
                                 <thead style="border-bottom: 1px #ccc solid;">
                                     <tr style="background-color: #fafafa;" class="header-table-fix">
                                         <th class="text-center middle-vertical">{{ renderTableNameByCode('SeqNum') }}</th>
+                                        <th class="text-center middle-vertical" style="width: 5%">{{'global_action' | translate}}</th>
                                         <th class="text-center middle-vertical">{{ renderTableNameByCode('InspectionTeamV2') }}</th>
                                         <th class="text-center middle-vertical">{{ renderTableNameByCode('Deadline') }}</th>   
                                         <th class="text-center middle-vertical">{{ renderTableNameByCode('Reason') }}</th>
                                         <th class="text-center middle-vertical">{{ renderTableNameByCode('Action') }}</th>                            
                                         <th class="text-center middle-vertical">{{ renderTableNameByCode('CreatedAt') }}</th>
-                                        <th class="text-center middle-vertical" style="width: 5%">{{'global_action' | translate}}</th>
                                     </tr>
                                 </thead>
                                 <tbody *ngIf="totalData > 0">
                                         <tr *ngFor="let data of showingData; let i = index;">
                                             <td class="text-center" style="height: 45px;">{{ data.seqNum }}</td>
+
+                                            <td *ngIf="data.seqNum != 1" class="text-center">
+                                                <button class="btn btn-action" title="{{'inspection-member-export-doc' | translate}}" (click)="handleExport(data)"><span
+                                                        class="mdi mdi-download text-info"></span></button>
+                                            </td>
+                                            
                                             <td>{{ data.inspectionTeam.name }}</td>
 
                                             <td class="text-center">{{ formatDateTime(data.deadline) }}</td>
@@ -65,11 +71,6 @@
 
                                             <td *ngIf="data.createdAt" class="text-center">{{ formatDateTime(data.createdAt) }}</td>
                                             <td *ngIf="!data.createdAt" class="text-center"><i class="not-found-content">{{'global_no-infor' | translate}}</i></td>
-
-                                            <td *ngIf="data.seqNum != 1" class="text-center">
-                                                <button class="btn btn-action" title="{{'inspection-member-export-doc' | translate}}" (click)="handleExport(data)"><span
-                                                        class="mdi mdi-download text-info"></span></button>
-                                            </td>
                                         </tr>
                                 </tbody> 
                             </table>

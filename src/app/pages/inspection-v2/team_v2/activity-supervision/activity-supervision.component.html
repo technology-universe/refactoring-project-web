@@ -67,15 +67,15 @@
                                             {{ 'global_order_num-min' | translate }}
                                         </th>
 
+                                        <th class="text-center middle-vertical" style="width: 100px">
+                                            {{ "global_action" | translate }}
+                                        </th>
+
                                         <ng-container *ngFor="let objField of currentObjFields">
                                             <th class="middle-vertical">
                                                 {{ objField.name }}
                                             </th>
                                         </ng-container>
-
-                                        <th class="text-center middle-vertical" style="width: 100px">
-                                            {{ "global_action" | translate }}
-                                        </th>
                                     </tr>
                                 </thead>
                                 <tbody *ngIf="totalData > 0">
@@ -87,32 +87,7 @@
                                             <td>
                                                 <b>{{ calcOrderNum(i) }}</b>
                                             </td>
-                                            <ng-container *ngFor="
-                                                    let objField of currentObjFields
-                                                ">
-
-                                                <td *ngIf="
-                                                        data[
-                                                            objField.code.toLowerFirstLetter()
-                                                        ]
-                                                    ">
-                                                    {{
-                                                    renderDisplayValue(
-                                                    data[
-                                                    objField.code.toLowerFirstLetter()
-                                                    ],
-                                                    objField.dataType
-                                                    )
-                                                    }}
-                                                </td>
-                                                <td *ngIf="
-                                                        !data[
-                                                            objField.code.toLowerFirstLetter()
-                                                        ]
-                                                    " class="not-found-content">
-                                                    <i>{{"global_no-infor" | translate }}</i>
-                                                </td>
-                                            </ng-container>
+                                            
                                             <td class="text-center">
                                                 <button class="btn btn-action" *ngIf="
                                                         checkPermission(
@@ -148,6 +123,33 @@
                                                     <span class="mdi mdi-delete text-danger"></span>
                                                 </button>
                                             </td>
+
+                                            <ng-container *ngFor="
+                                                    let objField of currentObjFields
+                                                ">
+
+                                                <td *ngIf="
+                                                        data[
+                                                            objField.code.toLowerFirstLetter()
+                                                        ]
+                                                    ">
+                                                    {{
+                                                    renderDisplayValue(
+                                                    data[
+                                                    objField.code.toLowerFirstLetter()
+                                                    ],
+                                                    objField.dataType
+                                                    )
+                                                    }}
+                                                </td>
+                                                <td *ngIf="
+                                                        !data[
+                                                            objField.code.toLowerFirstLetter()
+                                                        ]
+                                                    " class="not-found-content">
+                                                    <i>{{"global_no-infor" | translate }}</i>
+                                                </td>
+                                            </ng-container>
                                         </tr>
                                     </ng-container>
                                 </tbody>

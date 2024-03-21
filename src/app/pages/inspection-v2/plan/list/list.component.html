@@ -107,6 +107,9 @@
                           <th class="middle-vertical index-col">
                             {{ 'global_order_num-min' | translate }}
                           </th>
+                          <th class="middle-vertical action-col">
+                            {{ 'global_action' | translate }}
+                          </th>
                           <ng-container
                             *ngFor="
                               let objField of filterColumnByInspectionType(
@@ -119,9 +122,6 @@
                               {{ objField.name }}
                             </th>
                           </ng-container>
-                          <th class="middle-vertical action-col">
-                            {{ 'global_action' | translate }}
-                          </th>
                         </tr>
                       </thead>
                       <tbody *ngIf="totalData > 0">
@@ -138,33 +138,6 @@
                             >
                               <b>{{ calcOrderNum(i) }}</b>
                             </td>
-                            <ng-container
-                              *ngFor="
-                                let objField of filterColumnByInspectionType(
-                                  objFields,
-                                  objType.code
-                                )
-                              "
-                            >
-                              <td
-                                *ngIf="data[objField.code.toLowerFirstLetter()]"
-                              >
-                                {{
-                                  renderDisplayValue(
-                                    data[objField.code.toLowerFirstLetter()],
-                                    objField.dataType
-                                  )
-                                }}
-                              </td>
-                              <td
-                                *ngIf="
-                                  !data[objField.code.toLowerFirstLetter()]
-                                "
-                                class="not-found-content"
-                              >
-                                <i>{{ 'global_no-infor' | translate }}</i>
-                              </td>
-                            </ng-container>
                             <td
                               [attr.rowspan]="
                                 data.targets && data.targets.length > 0
@@ -225,6 +198,33 @@
                                 <span class="mdi mdi-delete text-danger"></span>
                               </button>
                             </td>
+                            <ng-container
+                              *ngFor="
+                                let objField of filterColumnByInspectionType(
+                                  objFields,
+                                  objType.code
+                                )
+                              "
+                            >
+                              <td
+                                *ngIf="data[objField.code.toLowerFirstLetter()]"
+                              >
+                                {{
+                                  renderDisplayValue(
+                                    data[objField.code.toLowerFirstLetter()],
+                                    objField.dataType
+                                  )
+                                }}
+                              </td>
+                              <td
+                                *ngIf="
+                                  !data[objField.code.toLowerFirstLetter()]
+                                "
+                                class="not-found-content"
+                              >
+                                <i>{{ 'global_no-infor' | translate }}</i>
+                              </td>
+                            </ng-container>
                           </tr>
                           <ng-container
                             *ngFor="let target of data.targets; let i = index"

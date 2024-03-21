@@ -65,13 +65,13 @@
                                 <table class="table table-bordered fixed-width">
                                     <thead style="border-bottom: 1px #ccc solid;">
                                         <tr style="background-color: #fafafa;" class="header-table-fix">
-                                            <th class="text-center middle-vertical" >{{"global_order_num-min" | translate}}</th>                            
+                                            <th class="text-center middle-vertical" >{{"global_order_num-min" | translate}}</th>
+                                            <th class="text-center middle-vertical">{{'global_action' | translate}}</th>
                                             <!-- <th class="text-left middle-vertical" >{{renderTableNameByCode('Plan')}}</th>                            
                                             <th class="text-center middle-vertical" >{{renderTableNameByCode('Inspection')}}</th> -->
                                             <th class="text-center middle-vertical" >{{renderTableNameByCode('Name')}}</th>   
                                             <th class="text-center middle-vertical" >{{renderTableNameByCode('DecisionDocCode')}}</th>
-                                            <th class="text-center middle-vertical" >{{renderTableNameByCode('References')}}</th>                            
-                                            <th class="text-center middle-vertical">{{'global_action' | translate}}</th>
+                                            <th class="text-center middle-vertical" >{{renderTableNameByCode('References')}}</th>
                                         </tr>
                                     </thead>
                                     <tbody *ngIf="totalData > 0">
@@ -126,12 +126,6 @@
                                         </ng-container> -->
                                         <tr *ngFor="let data of showingData; let i = index">
                                             <td class="text-center font-weight-bold">{{calcOrderNum(i)}}</td>
-                                            <td *ngIf="data.name" style="height: 40px;">{{data.name}}</td>
-                                            <td *ngIf="!data.name" class="not-found-content"><i>{{'global_no-infor' | translate}}</i></td>
-                                            <td *ngIf="data.decisionDocCode" style="height: 40px;">{{data.decisionDocCode}}</td>
-                                            <td *ngIf="!data.decisionDocCode" class="not-found-content"><i>{{'global_no-infor' | translate}}</i></td>
-                                            <td *ngIf="data.references" style="height: 40px;">{{data.references}}</td>
-                                            <td *ngIf="!data.references" class="not-found-content"><i>{{'global_no-infor' | translate}}</i></td>
                                             <td class="text-center">
                                                 <button class="btn btn-action" title="{{ 'sidebar-menu-inspection_result' | translate }}" (click)="handleGoToResultPage(data)">
                                                     <span class="mdi mdi-account-check text-info"></span>
@@ -151,6 +145,12 @@
                                                 <button class="btn btn-action" *ngIf="checkPermission(currentObjClass, _permissionUpdateType)" title="{{'global_edit' | translate}}" (click)="edit(data)"><span class="mdi mdi-pencil text-primary"></span></button>
                                                 <button class="btn btn-action" *ngIf="checkPermission(currentObjClass, _permissionDeleteType)" title="{{'global_delete' | translate}}" (click)="delete(data)"><span class="mdi mdi-delete text-danger"></span></button>
                                             </td>
+                                            <td *ngIf="data.name" style="height: 40px;">{{data.name}}</td>
+                                            <td *ngIf="!data.name" class="not-found-content"><i>{{'global_no-infor' | translate}}</i></td>
+                                            <td *ngIf="data.decisionDocCode" style="height: 40px;">{{data.decisionDocCode}}</td>
+                                            <td *ngIf="!data.decisionDocCode" class="not-found-content"><i>{{'global_no-infor' | translate}}</i></td>
+                                            <td *ngIf="data.references" style="height: 40px;">{{data.references}}</td>
+                                            <td *ngIf="!data.references" class="not-found-content"><i>{{'global_no-infor' | translate}}</i></td>
                                         </tr>
                                     </tbody> 
                                 </table>
