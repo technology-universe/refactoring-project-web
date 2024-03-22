@@ -40,10 +40,10 @@
                     <div class="table-responsive">
                         <perfect-scrollbar [config]="scrollbarConfig" style="height: calc(100vh - 280px);" *ngIf="totalData > 0">
                             <table class="table table-bordered">
-                                <thead style="border-bottom: 1px #ccc solid;">
-                                    <tr style="background-color: #fafafa;" class="header-table-fix">
-                                        <th class="text-center middle-vertical" style="max-width: 5%">{{ 'inspection-member-seq-num' | translate }}</th>
-                                        <th class="text-center middle-vertical" style="width: 5%">{{'global_action' | translate}}</th>
+                                <thead class="header-table-fix" style="border-bottom: 1px #ccc solid;">
+                                    <tr style="background-color: #fafafa;">
+                                        <th class="text-center middle-vertical index-col" style="max-width: 5%">{{ 'inspection-member-seq-num' | translate }}</th>
+                                        <th class="text-center middle-vertical action-col" style="width: 5%">{{'global_action' | translate}}</th>
                                         <th class="text-center middle-vertical" style="max-width: 10%">{{
                                             'inspection-member-time' | translate }}</th>
                                         <th class="text-center middle-vertical">{{'inspection-member-user' | translate}}</th>   
@@ -56,9 +56,8 @@
                                     <ng-container *ngFor="let data of showingData; let i = index;">
                                         <tr>
                                             <td class="text-center" [attr.rowspan]="(data.listData && data.listData.length > 0) ? data.listData.length : 1">{{ data.seqNum }}</td>
-                                            <td [attr.rowspan]="(data.listData && data.listData.length > 0) ? data.listData.length : 1" 
-                                                *ngIf="data.status && data.status.code && data.status.code != 'CREATE'" class="text-center">
-                                                <button class="btn btn-action" title="{{'inspection-member-export-doc' | translate}}" (click)="handleExport(data)"><span
+                                            <td [attr.rowspan]="(data.listData && data.listData.length > 0) ? data.listData.length : 1"  class="text-center">
+                                                <button *ngIf="data.status && data.status.code && data.status.code != 'CREATE'" class="btn btn-action" title="{{'inspection-member-export-doc' | translate}}" (click)="handleExport(data)"><span
                                                         class="mdi mdi-download text-info"></span></button>
                                             </td>
                                             <td class="text-center" [attr.rowspan]="(data.listData && data.listData.length > 0) ? data.listData.length : 1">{{ formatDateTime(data.listData[0].createdAt) }}</td>

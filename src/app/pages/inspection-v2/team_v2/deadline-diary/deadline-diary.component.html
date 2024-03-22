@@ -39,10 +39,10 @@
                     <div class="table-responsive">
                         <perfect-scrollbar [config]="scrollbarConfig" style="height: calc(100vh - 280px);" *ngIf="totalData > 0">
                             <table class="table table-bordered fixed-width">
-                                <thead style="border-bottom: 1px #ccc solid;">
-                                    <tr style="background-color: #fafafa;" class="header-table-fix">
-                                        <th class="text-center middle-vertical">{{ renderTableNameByCode('SeqNum') }}</th>
-                                        <th class="text-center middle-vertical" style="width: 5%">{{'global_action' | translate}}</th>
+                                <thead class="header-table-fix" style="border-bottom: 1px #ccc solid;">
+                                    <tr style="background-color: #fafafa;">
+                                        <th class="text-center middle-vertical index-col">{{ renderTableNameByCode('SeqNum') }}</th>
+                                        <th class="text-center middle-vertical action-col" style="width: 5%">{{'global_action' | translate}}</th>
                                         <th class="text-center middle-vertical">{{ renderTableNameByCode('InspectionTeamV2') }}</th>
                                         <th class="text-center middle-vertical">{{ renderTableNameByCode('Deadline') }}</th>   
                                         <th class="text-center middle-vertical">{{ renderTableNameByCode('Reason') }}</th>
@@ -54,8 +54,8 @@
                                         <tr *ngFor="let data of showingData; let i = index;">
                                             <td class="text-center" style="height: 45px;">{{ data.seqNum }}</td>
 
-                                            <td *ngIf="data.seqNum != 1" class="text-center">
-                                                <button class="btn btn-action" title="{{'inspection-member-export-doc' | translate}}" (click)="handleExport(data)"><span
+                                            <td class="text-center">
+                                                <button *ngIf="data.seqNum != 1" class="btn btn-action" title="{{'inspection-member-export-doc' | translate}}" (click)="handleExport(data)"><span
                                                         class="mdi mdi-download text-info"></span></button>
                                             </td>
                                             
