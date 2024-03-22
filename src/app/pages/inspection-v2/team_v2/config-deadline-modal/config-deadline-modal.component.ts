@@ -127,4 +127,14 @@ export class ConfigDeadlineModalComponent implements OnInit {
         if (this.reason == '') valid = true;
         return valid;
     }
+
+    validateDate(deadlineDatePicker: HTMLInputElement) {
+        const minDate = new Date(deadlineDatePicker.min);
+        const inputDate = new Date(this.deadline);
+        if (inputDate < minDate) {
+            deadlineDatePicker.value = null;
+            this.deadline = null;
+            return;
+        }
+    }
 }

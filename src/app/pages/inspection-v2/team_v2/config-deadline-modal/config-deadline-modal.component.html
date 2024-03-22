@@ -27,7 +27,7 @@
                 <p class="title">{{ 'inspection-team-V2-deadline-change' | translate }}: <required-notify></required-notify></p>
             </div>
             <div class="col-8 pt-0 pb-0 my-auto">
-                <input type="date" class="form-control form-control-lg" [(ngModel)]="deadline" [min]="formatDate(nowDeadline)">
+                <input #deadlineDatePicker type="date" class="form-control form-control-lg" [(ngModel)]="deadline" [min]="formatDate(nowDeadline)" (blur)="validateDate(deadlineDatePicker)">
             </div>
         </div>
         <div class="row col-12">
