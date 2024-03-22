@@ -94,6 +94,9 @@
                                             {{ 'global_order_num-min' | translate }}
                                         </th>
                                         <th class="middle-vertical" style="min-width: 50px">
+                                            {{ 'global_action' | translate }}
+                                        </th>
+                                        <th class="middle-vertical" style="min-width: 50px">
                                             {{'global_year' | translate}}
                                         </th>
                                         <th class="middle-vertical" style="min-width: 50px">
@@ -114,10 +117,7 @@
                                                     ? data.targets.length
                                                     : 1
                                             ">
-                                                <button class="btn btn-action" *ngIf="checkPermission(currentObjClass, PERMISSION_DELETE_TYPE)" 
-                                                        title="{{ 'global_delete' | translate }}" (click)="handleOpenDeleteModal(data)">
-                                                    <span class="mdi mdi-delete text-danger"></span>
-                                                </button>
+                                                <b>{{ calcOrderNum(i) }}</b>
                                             </td>
 
                                             <td [attr.rowspan]="
@@ -125,7 +125,10 @@
                                                     ? data.targets.length
                                                     : 1
                                             ">
-                                                <b>{{ calcOrderNum(i) }}</b>
+                                                <button class="btn btn-action" *ngIf="checkPermission(currentObjClass, PERMISSION_DELETE_TYPE)" 
+                                                        title="{{ 'global_delete' | translate }}" (click)="handleOpenDeleteModal(data)">
+                                                    <span class="mdi mdi-delete text-danger"></span>
+                                                </button>
                                             </td>
 
                                             <td>{{ data.year }}</td>
