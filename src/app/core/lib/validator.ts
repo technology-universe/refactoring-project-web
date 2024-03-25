@@ -245,6 +245,7 @@ export class Validator{
     }
     else return null;
   }
+
   public static CodePlusValidator: ValidatorFn = (control: AbstractControl) => {
     let code = control.value;
     let pattern = new RegExp(/^[a-zA-Z0-9_]+$/);
@@ -252,6 +253,18 @@ export class Validator{
     if (!valid) {
       return  {
         'invalid': { value: 'Invalid CodePlus' }
+      }
+    }
+    else return null;
+  }
+  
+  public static InsensitiveCodeValidator: ValidatorFn = (control: AbstractControl) => {
+    let code = control.value;
+    let pattern = new RegExp(/^[a-zA-Z0-9_-]+$/);
+    let valid =  pattern.test(code);
+    if (!valid) {
+      return  {
+        'invalid': { value: 'Invalid Insensitive Code' }
       }
     }
     else return null;

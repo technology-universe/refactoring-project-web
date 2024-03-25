@@ -1576,6 +1576,7 @@
     "validate-category_name_invalid": "Tên danh mục không hợp lệ (Gợi ý: Tên chỉ chứa chữ (bao gồm in hoa và thường), số và các ký tự '_', '-', '(', ')', '.', ',', ';', '/')",
     "validate-category_code_require": "Vui lòng nhập vào Mã danh mục",
     "validate-category_code_invalid": "Mã danh mục không hợp lệ (Gợi ý: Mã danh mục chứa tối đa 30 ký tự, chỉ chứa chữ in hoa, số và dấu '_')",
+    "validate-category_insensitive_code_invalid": "Mã danh mục không hợp lệ (Gợi ý: Mã danh mục chứa tối đa 30 ký tự, chỉ chứa ký tự thường, ký tự in hoa không dấu, số, gạch dưới _ và gạch ngang -)",
     "validate-category-province_code_invalid": "Mã không hợp lệ (Gợi ý: Mã tỉnh/thành phố chứa tối đa 2 kí tự và là chữ số)",
     "validate-category-district_code_invalid": "Mã không hợp lệ (Gợi ý: Mã quận/huyện chứa tối thiểu 2 ký tự, tối đa 3 ký tự và là chữ số)",
     "validate-category-ward_code_invalid": "Mã không hợp lệ (Gợi ý: Mã phường/xã chứa tối thiểu 2 ký tự, tối đa 5 ký tự và là chữ số)",
