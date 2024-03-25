@@ -81,15 +81,48 @@ export class AutoFormComponent implements OnInit {
 
   onSelect($event, item) {
     item.value.object = $event;
-    item.value.value = $event ? ($event.code ?? $event.Code) : $event;
+    item.value.value = $event ? $event.code ?? $event.Code : $event;
   }
 
   getInvalidErrorMessageDateTime(target: HTMLInputElement) {
-    const isInvalidDateTime = !target.value && target.validationMessage?.length > 0;
+    const isInvalidDateTime =
+      !target.value && target.validationMessage?.length > 0;
     return isInvalidDateTime ? ' không hợp lệ' : '';
   }
 
   onValidateDateTime(target: HTMLInputElement, item) {
+    if (!target.value) {
+      item.value.value = target.value;
+      return;
+    }
+
+    const targetValue = new Date(target.value);
+    if (isNaN(targetValue.getTime())) {
+      target.value = item.value.value;
+      return;
+    }
+
+    if (target.min) {
+      const minValue = new Date(target.min);
+      if (targetValue < minValue) {
+        target.value = item.value.value;
+        return;
+      }
+    }
+
+    if (target.max) {
+      const maxValue = new Date(target.max);
+      if (targetValue > maxValue) {
+        target.value = item.value.value;
+        return;
+      }
+    }
+
+    item.value.value = target.value;
+    this.onFormChange.emit(this.data);
+  }
+
+  onBlurValidateDateTime(target: HTMLInputElement, item) {
     if (!target.value) {
       target.value = null;
       item.value.value = null;
