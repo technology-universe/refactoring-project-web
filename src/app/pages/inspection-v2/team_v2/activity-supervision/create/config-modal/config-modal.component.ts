@@ -294,4 +294,14 @@ export class ConfigModalComponent implements OnInit {
         this.selectedType = true;
         this.inspectionMemberStatus = $event.data.code;
     }
+
+    filterListUserByChangeType() {
+        const teamManager = this.tempData?.find(item => item?.position?.code === InspectionSupervisorPositionEnum.GIAM_SAT_TRUONG);
+        const result =
+            this.inspectionMemberStatus === InspectionMemberTypeEnum.ADD_NEW ||
+            this.inspectionMemberStatus === InspectionMemberTypeEnum.CHANGE_MEMBER ?
+            this.showingUsers?.filter(user => user?.id !== teamManager?.user?.id) :
+            this.showingUsers;
+        return result;
+    }
 }
