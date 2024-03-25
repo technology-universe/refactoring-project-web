@@ -218,6 +218,17 @@ export class CreateComponent implements OnInit {
         let requirementData = AutoFormProcess.checkDataRequirement(
             this._returnData
         );
+
+        if (!this.selectedField) {
+            requirementData.isValid = false;
+            requirementData.invalidFields?.push(this.renderNameByCode("ObjClass"));
+        }
+
+        if (!this.selectedTarget?.length) {
+            requirementData.isValid = false;
+            requirementData.invalidFields?.push(this.renderNameByCode("InspSpecObjs"));
+        }
+
         if (requirementData.isValid) {
             let data = AutoFormProcess.ProcessingDataToObject(this._returnData);
 
@@ -292,7 +303,6 @@ export class CreateComponent implements OnInit {
     }
 
     handleDeleteInspSpecObj(data) {
-        console.log({deleteSelectTarget: this.selectedTarget})
-        console.log({deleteData: data})
+        this.selectedTarget = this.selectedTarget.filter(target => target?.id !== data?.id);
     }
 }
