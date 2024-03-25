@@ -304,4 +304,13 @@ export class ConfigModalComponent implements OnInit {
             this.showingUsers;
         return result;
     }
+
+    filterListPositionByChangeType() {
+        const result =
+            this.inspectionMemberStatus === InspectionMemberTypeEnum.ADD_NEW ||
+            this.inspectionMemberStatus === InspectionMemberTypeEnum.CHANGE_MEMBER ?
+            this.positionList.filter(position => position.code !== InspectionSupervisorPositionEnum.GIAM_SAT_TRUONG) :
+            this.positionList;
+        return result;
+    }
 }

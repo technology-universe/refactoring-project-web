@@ -85,7 +85,7 @@
                                             <div class="form-group optionbox mb-0">
                                                 <select class="form-control custom-select pl-3" (change)="onChangePosition($event,user.id)" [disabled]="!checkDisabledSelectboxPosition(user.id)">
                                                     <option class="title" value="" selected disabled>{{ 'user-select_role' | translate}}</option>  
-                                                    <option *ngFor="let item of positionList" [value]="item.code" [selected]="checkSelectedPosition(user.id, item.code)">
+                                                    <option *ngFor="let item of filterListPositionByChangeType()" [value]="item.code" [selected]="checkSelectedPosition(user.id, item.code)">
                                                         {{item.name}}
                                                     </option>                        
                                                 </select>
