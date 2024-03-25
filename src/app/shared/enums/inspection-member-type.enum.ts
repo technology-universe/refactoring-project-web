@@ -12,7 +12,7 @@ export enum InspectionTeamMemberPositionEnum {
 }
 
 export enum InspectionSupervisorPositionEnum {
-    GIAM_SAT_TRUONG = 'GIAM_SAT_TRUONG',
-    GIAM_SAT_PHO = 'GIAM_SAT_PHO',
-    GIAM_SAT_THANH_VIEN = 'GIAM_SAT_THANH_VIEN'
+    GIAM_SAT_TRUONG = 'A_GIAM_SAT_TRUONG',
+    GIAM_SAT_PHO = 'B_GIAM_SAT_PHO',
+    GIAM_SAT_THANH_VIEN = 'C_GIAM_SAT_THANH_VIEN'
 }
