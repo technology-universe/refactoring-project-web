@@ -174,6 +174,8 @@ export class PopupEditorDynamicComponent implements OnInit {
           ? DrawType.Point
           : shape?.startsWith('POLYGON(')
           ? DrawType.Polygon
+          : shape?.startsWith('LINESTRING(')
+          ? DrawType.LineString
           : '';
         const geoValue = this._basicService.getDynamicArrayGeoValue(shape);
         const lat = geoValue?.[0];
@@ -491,7 +493,7 @@ export class PopupEditorDynamicComponent implements OnInit {
   }
 
   checkDisabledSaveUpdateBtn(lon: string, lat: string) {
-    if (this.selectedLayer.shapeType === DrawType.Polygon) {
+    if (this.selectedLayer.shapeType === DrawType.Polygon || this.selectedLayer.shapeType === DrawType.LineString) {
       return false;
     } else {
       if (

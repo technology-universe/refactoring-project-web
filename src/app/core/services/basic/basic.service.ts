@@ -313,6 +313,13 @@ export class BasicService {
           ?.replace(', ', ',')
           ?.split(',')
           ?.map((coordinate) => coordinate?.split(' ')?.map(Number))
+      : value?.includes('LINESTRING(')
+      ? value
+          ?.replace('LINESTRING(', '')
+          ?.replace(')', '')
+          ?.replace(', ', ',')
+          ?.split(',')
+          ?.map((coordinate) => coordinate?.split(' ')?.map(Number))
       : [];
 
     return geoValue;
@@ -341,6 +348,18 @@ export class BasicService {
       );
       const listFormattedCoordinateStr = listFormattedCoordinate?.join(', ');
       result = `POLYGON((${listFormattedCoordinateStr}))`;
+    } else if (
+      geoType === 'GeoPolyline' ||
+      geoType === 'Shape<double[][]>' ||
+      geoType === DrawType.LineString
+    ) {
+      const listCoordinate = value;
+      if (!listCoordinate?.length) return;
+      const listFormattedCoordinate = listCoordinate?.map((coordinate) =>
+        coordinate?.join(' ')
+      );
+      const listFormattedCoordinateStr = listFormattedCoordinate?.join(', ');
+      result = `LINESTRING(${listFormattedCoordinateStr})`;
     }
     return result;
   }
