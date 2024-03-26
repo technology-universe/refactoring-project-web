@@ -64,6 +64,9 @@ export class ObjTypesListComponent implements OnInit {
   }
 
   loadData(data: CriteriaModel, searchKey: string, sort: string, sortBy: string){
+    this.listObjTypes = [];
+    if (!data.apiURL) return;
+    
     this.isShowLoading = true;
     this.criteriaConfigService.getListObjTypeByUrl(data.apiURL, searchKey, sort, sortBy, data.objClassCode, data.objClassSubCode).subscribe(rs => {
       this.isShowLoading = false;
