@@ -15,6 +15,8 @@ export class CriteriaConfigService {
   catApiUrl = environment.CAT_API_URL;
   systemApiUrl = environment.SYSTEM_API_URL;
   reportApiUrl = environment.REPORT_API_URL;
+  dynamicApiUrl = environment.DYNAMIC_API_URL;
+  hostNameOrigin = environment.HOST_NAME_ORIGIN;
 
   sampleObjType: ObjTypeModel = {
     id: "", 
@@ -44,6 +46,7 @@ export class CriteriaConfigService {
     .replace("{CatApiURL}/", this.catApiUrl)
     .replace("{SystemApiURL}/", this.systemApiUrl)
     .replace("{ReportApiURL}/", this.reportApiUrl)
+    .replace('{DynamicApiURL}/', this.dynamicApiUrl)
     .replace("{objClassCode}", objClassCode)
     .replace("{objClassSubCode}", objClassSubCode ?? "");
     if (url.indexOf("?") == -1)
@@ -53,9 +56,13 @@ export class CriteriaConfigService {
     else
     {
       url = url.concat("&searchKey=", searchKey).concat("&sortOrder=", sort).concat("&sortBy=", sortBy);
+    }    
+
+    try {
+      return this.http.get(new URL(url).href);
+    } catch (error) {
+      return this.http.get(new URL(this.hostNameOrigin + '/' + url).href);
     }
-    
-    return this.http.get(url);
   }
 
   getListCriteriaByObjClass(objClass: string, objSubClass: string, searchKey: string, sort: string, sortBy: string){

@@ -41,7 +41,7 @@ export class CreateComponent implements OnInit {
     if (!this.actionType) this.actionType = 'create';
     this.actionFormGroup = new FormGroup({
       name: new FormControl('', [Validators.required, Validator.TextValidator]),
-      code: new FormControl('', [Validators.required, Validator.CodeValidator, Validators.maxLength(30)]),
+      code: new FormControl('', [Validators.required, Validator.InsensitiveCodeValidator, Validators.maxLength(30)]),
     })
   }
 

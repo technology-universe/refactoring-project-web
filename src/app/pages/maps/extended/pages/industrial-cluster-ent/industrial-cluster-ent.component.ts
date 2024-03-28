@@ -17,7 +17,7 @@ import { PopupConfig } from '@reused/shared/config/popup.config';
 import { SearchService } from '@app/pages/maps/data-management-ol/shared/services/search.service';
 import { MapModalComponent } from './map-modal/map-modal.component';
 import { ChildsComponent } from './childs/childs.component';
-import { MapOLService } from '@app/core/map-ol/services/map.service';
+import { MapService } from '@app/core/map/services/map.service';
 import TileSource from 'ol/source/Tile';
 import { VectorImage, Tile } from 'ol/layer';
 import { PubSubService } from '@core/services/pub-sub/pub-sub.service';
@@ -77,7 +77,7 @@ export class ICEComponent implements OnInit {
   private _singleHighlightLayer: VectorLayer<VectorSource>;
 
   constructor(
-    private pubSubService: PubSubService,private mapService: MapOLService, 
+    private pubSubService: PubSubService,private mapService: MapService, 
     private searchService: SearchService,private extendedDataService: ExtendedDataService, 
     private authService: AuthService, private routerService: Router, private activatedRoute: ActivatedRoute, 
     public toast: ToastrService, public basicService: BasicService, public translate: TranslateService, 

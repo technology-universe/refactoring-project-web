@@ -48,6 +48,7 @@ export class CriteriaSelectionComponent implements OnInit {
       let result = rs as ApiReturnModel;
       if (result.code == 0) {
         this.listCriterias = result.data;
+        this.listCriterias = this.listCriterias?.filter(criteria => criteria.apiURL);
         for (let cri of this.listCriterias) {
           if (cri.code === 'Status') this.listCriterias = Basic.removeObj(this.listCriterias,  cri);
         }

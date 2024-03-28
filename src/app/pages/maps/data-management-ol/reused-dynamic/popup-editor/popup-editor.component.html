@@ -147,7 +147,7 @@
                   <input
                     *ngIf="
                       item.value.componentUi == 'InputText' &&
-                      ['int', 'long', 'double', 'float'].includes(
+                      ['int', 'long', 'double', 'float', 'decimal'].includes(
                         item.value.type
                       )
                     "
@@ -355,7 +355,7 @@
                   <input
                     *ngIf="
                       item.value.componentUi == 'InputText' &&
-                      ['int', 'long', 'double', 'float'].includes(
+                      ['int', 'long', 'double', 'float', 'decimal'].includes(
                         item.value.type
                       )
                     "

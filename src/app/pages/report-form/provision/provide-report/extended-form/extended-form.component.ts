@@ -4,16 +4,20 @@ import { AutoFormProcess } from '@app/core/lib/auto-form-process';
 import { AuthService } from '@app/core/services/auth/auth.service';
 import { BasicService } from '@app/core/services/basic/basic.service';
 import { FieldsService } from '@app/core/services/fields/fields.service';
+import { LayerListService } from '@app/core/services/layerlist/layerlist.service';
+import { FormReportDynamicComponent } from '@app/pages/report-form/reused/form-report-dynamic/form-report-dynamic.component';
 import { ReportFormFieldsModel } from '@app/pages/report-form/shared/models/report-form.model';
 import { ReportFormService } from '@app/pages/report-form/shared/services/report-form.service';
 import { ReportManagementService } from '@app/pages/report-form/shared/services/report-management.service';
 import { FileUploadModalComponent } from '@app/reused/file-upload-modal/file-upload-modal.component';
 import { FilesUploadModel, FilesUploadModelV2 } from '@app/reused/shared/models/reused.model';
+import { FormType } from '@app/shared/enums/form-type.enum';
 import { ApiReturnModel } from '@app/shared/models/global.model';
-import { BaseEntModel } from '@app/shared/models/main.model';
+import { BaseEntModel, ObjClassModel } from '@app/shared/models/main.model';
 import { TranslateService } from '@ngx-translate/core';
 import { PerfectScrollbarConfigInterface } from 'ngx-perfect-scrollbar';
 import { ToastrService } from 'ngx-toastr';
+import { tap } from 'rxjs/operators';
 
 const REPORT_FILE_PDF = "ReportDataDigital";
 const REPORT_FILE_SCAN = "ReportDataText";
@@ -24,6 +28,7 @@ const REPORT_FILE_SCAN = "ReportDataText";
   styleUrls: ['./extended-form.component.scss']
 })
 export class ExtendedFormComponent implements OnInit, AfterViewChecked {
+  @ViewChild(FormReportDynamicComponent) formReportDynamicComponent: FormReportDynamicComponent;
   @ViewChild("fileInfoScanChild") _uploadFileScan: FileUploadModalComponent;
   @ViewChild("fileInfoPdfChild") _uploadFilePdf: FileUploadModalComponent;
   @ViewChild("formInput") _formInput: ElementRef<HTMLElement>;
@@ -51,7 +56,8 @@ export class ExtendedFormComponent implements OnInit, AfterViewChecked {
   isViewerStatus: boolean = false;
   isEnterprise: boolean = true;
 
-  
+  reportForm;
+  reportTemplate;
 
   constructor(
     private authService: AuthService,
@@ -62,6 +68,7 @@ export class ExtendedFormComponent implements OnInit, AfterViewChecked {
     public basicService: BasicService,
     public reportFormService: ReportFormService,
     public reportManagementService: ReportManagementService,
+    private _layerListService: LayerListService
   ) {
     this.activatedRoute.params.subscribe(params => {
       this.dataId = params.id;
@@ -93,8 +100,9 @@ export class ExtendedFormComponent implements OnInit, AfterViewChecked {
     this.reportFormService.getReportAssignmentById(this.dataId).subscribe(rs => {
       let result = rs as ApiReturnModel;
       if (result.code == 0) {
+        this.reportForm = result.data;
         if (this.isEnterprise) { // account Enterprise
-          if (result.data.status.code === '0') { 
+          if (this.reportForm?.status?.code === '0') { 
             // edit
             this.isViewerStatus = false;
             this.isEditorStatus = true;
@@ -108,6 +116,8 @@ export class ExtendedFormComponent implements OnInit, AfterViewChecked {
           this.isViewerStatus = true;
           this.isEditorStatus = false;
         }
+        const reportTemplateId = this.reportForm?.reportTemplate?.id;
+        if (reportTemplateId) this._loadReportDetailData(reportTemplateId);
       } else {
         if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
       }
@@ -159,6 +169,28 @@ export class ExtendedFormComponent implements OnInit, AfterViewChecked {
   back() {
     this.basicService.backToPreviousPage(`report-form/provision`);
   }
+
+  private _loadReportDetailData(reportTemplateId) {
+    this.reportManagementService
+      .getReportTemplateById(reportTemplateId)
+      .subscribe(
+        (rs) => {
+          const result = rs as ApiReturnModel;
+          if (result.code == 0) {
+            this.reportTemplate = result.data;
+            if (this.reportForm) this.reportForm.reportTemplate = this.reportTemplate;
+          } else {
+            if (!this.authService.checkInvalidResponse(result))
+              this.toast.error(result.message);
+          }
+        },
+        (error) => {
+          this.toast.error(error.message);
+        }
+      );
+  }
+
+  handleFormChange($event) {}
 
   openUploadFileScan() {
     let modalTitle = "Tập tin scan";
@@ -285,16 +317,19 @@ export class ExtendedFormComponent implements OnInit, AfterViewChecked {
   }
 
   onSubmit() {
-    Promise.all([
+    const createDynamicDataApis = this.formReportDynamicComponent?.createData();
+    if (this.isDynamicForm() && !createDynamicDataApis?.length) return;
+    const apis = [
+      ...(createDynamicDataApis?.length > 0 ? createDynamicDataApis : []),
       this.create(),
-      this.uploadFile(this.fileScanUpload,this.fileScanUploaded),
-      this.uploadFile(this.filePDFUpload,this.filePDFUploaded),
+      this.uploadFile(this.fileScanUpload,this.fileScanUploaded, REPORT_FILE_SCAN),
+      this.uploadFile(this.filePDFUpload,this.filePDFUploaded, REPORT_FILE_PDF),
       this.updateReportAssignment('1'),
-      ...this.uploadAttachFile()
-    ]).then((response) => {
+    ];
+    Promise.all(apis).then((response) => {
       let successAll = true;
       for (let rs of response) {
-        if (rs) continue;
+        if (!rs) continue;
         let result = rs as ApiReturnModel;
         if (result?.code == 0) {
           // this.toast.success(result.message);
@@ -313,15 +348,19 @@ export class ExtendedFormComponent implements OnInit, AfterViewChecked {
   }
 
   onUpdate() {
-    Promise.all([
+    const createDynamicDataApis = this.formReportDynamicComponent?.createData();
+    if (this.isDynamicForm() && !createDynamicDataApis?.length) return;
+    const apis = [
+      ...(createDynamicDataApis?.length > 0 ? createDynamicDataApis : []),
       this.create(),
-      this.uploadFile(this.fileScanUpload,this.fileScanUploaded),
-      this.uploadFile(this.filePDFUpload,this.filePDFUploaded),
-      ...this.uploadAttachFile()
-    ]).then((response) => {
+      this.uploadFile(this.fileScanUpload,this.fileScanUploaded, REPORT_FILE_SCAN),
+      this.uploadFile(this.filePDFUpload,this.filePDFUploaded, REPORT_FILE_PDF),
+    ];
+
+    Promise.all(apis).then((response) => {
       let successAll = true;
       for (let rs of response) {
-        if (rs) continue;
+        if (!rs) continue;
         let result = rs as ApiReturnModel;
         if (result?.code == 0) {
           // this.toast.success(result.message);
@@ -339,14 +378,19 @@ export class ExtendedFormComponent implements OnInit, AfterViewChecked {
     })
   }
 
-  uploadFile(fileUpload, fileUploaded){
+  uploadFile(fileUpload, fileUploaded, fileTypeCode){
     if (fileUpload.length > 0) {
-      const resultScan = this.reportManagementService.uploadFile(fileUpload, this.reportFileType).toPromise();
-      fileUploaded.forEach(fud => {
-        if(!fud.fileURL){
-          fud.fileURL = resultScan['data'].find(rf => rf.name == fud.fileName)?.downloadFileURI;
-        }
-      })
+      const resultScan = this.reportManagementService.uploadFile(fileUpload, this.reportFileType).pipe(tap(response => {
+        const result = response as ApiReturnModel;
+        const file = result?.data?.[0];
+        if (!file) return;
+        fileUploaded?.forEach(fud => {
+          if(!fud.fileURL && file.name === fud.fileName){
+            fud.fileURL = file.downloadFileURI;
+          }
+        })
+        this.uploadAttachFile(fileTypeCode);
+      })).toPromise();
       return resultScan;
     }
     return {
@@ -357,6 +401,8 @@ export class ExtendedFormComponent implements OnInit, AfterViewChecked {
   }
 
   create() {
+    if (this.formReportDynamicComponent) return;
+
     if (this.isDisabledForm) {
       this.toast.error("Vui lòng chuyển trạng thái chỉnh sửa");
       return;
@@ -401,7 +447,7 @@ export class ExtendedFormComponent implements OnInit, AfterViewChecked {
     }
   }
 
-  uploadAttachFile() {
+  uploadAttachFile(fileTypeCode) {
     let bodyData = {
       "objClassITDCode": this.baseEntData.objClass.code,
       "businessCode": this.baseEntData.businessCode,
@@ -430,8 +476,10 @@ export class ExtendedFormComponent implements OnInit, AfterViewChecked {
         responseUploadList.push(promsieScran);
       }
     };
-    updateAttachFile(this.isNewFileScan, this.fileScanUploaded, REPORT_FILE_SCAN);
-    updateAttachFile(this.isNewFilePDF, this.filePDFUploaded, REPORT_FILE_PDF);
+    if (fileTypeCode === REPORT_FILE_SCAN)
+      updateAttachFile(this.isNewFileScan, this.fileScanUploaded, REPORT_FILE_SCAN);
+    if (fileTypeCode === REPORT_FILE_PDF)
+      updateAttachFile(this.isNewFilePDF, this.filePDFUploaded, REPORT_FILE_PDF);
 
     if (this.filePDFUploaded.length === 0 && this.fileScanUploaded.length === 0) return [];
     return responseUploadList;
@@ -475,5 +523,9 @@ export class ExtendedFormComponent implements OnInit, AfterViewChecked {
       if (elements[i].id === 'dropdownMultiSelectbox') continue;
       elements[i].disabled = disabled;
     }
+  }
+
+  isDynamicForm() {
+    return Object.keys(this._returnData).length === 0;
   }
 }

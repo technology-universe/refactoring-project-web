@@ -13,6 +13,7 @@ import { FilesUploadModel, FilesUploadModelV2 } from "@app/reused/shared/models/
 import { FileUploadModalComponent } from "@app/reused/file-upload-modal/file-upload-modal.component";
 import { ReportManagementService } from "../../shared/services/report-management.service";
 import { FieldsService } from "@app/core/services/fields/fields.service";
+import { tap } from 'rxjs/operators';
 
 @Component({
     selector: 'app-create',
@@ -226,7 +227,15 @@ export class CreateComponent implements OnInit {
         let requirementData = AutoFormProcess.checkDataRequirement(this._returnData);
         if (requirementData.isValid) {
             if (this.fileExcelUpload.length > 0) {
-                const resultExcel = await this.reportManagementService.uploadFile(this.fileExcelUpload, this.reportFileType).toPromise();
+                const resultExcel = await this.reportManagementService.uploadFile(this.fileExcelUpload, this.reportFileType).pipe(tap(rs => {
+                    const result = rs as ApiReturnModel;
+                    if (result?.code !== 0) {
+                        this.toast.error(
+                            this.translate
+                                .instant(result?.message)
+                        );
+                    }
+                })).toPromise();
                 this.fileExcelUploaded.forEach(fud => {
                   if(!fud.fileURL){
                     fud.fileURL = resultExcel['data'].find(rf => rf.name == fud.fileName)?.downloadFileURI;
@@ -234,7 +243,15 @@ export class CreateComponent implements OnInit {
                 })
             }
             if (this.fileWordUpload.length > 0) {
-                const resultWord = await this.reportManagementService.uploadFile(this.fileWordUpload, this.reportFileType).toPromise();
+                const resultWord = await this.reportManagementService.uploadFile(this.fileWordUpload, this.reportFileType).pipe(tap(rs => {
+                    const result = rs as ApiReturnModel;
+                    if (result?.code !== 0) {
+                        this.toast.error(
+                            this.translate
+                                .instant(result?.message)
+                        );
+                    }
+                })).toPromise();
                 this.fileWordUploaded.forEach(fud => {
                   if(!fud.fileURL){
                     fud.fileURL = resultWord['data'].find(rf => rf.name == fud.fileName)?.downloadFileURI;

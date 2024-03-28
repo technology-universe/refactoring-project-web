@@ -19,6 +19,7 @@ export class SelectboxSingleChoiceSearchComponent implements OnInit {
   @Input() apiUrl: string;
   @Input() currentValue: string;
   @Input() formData: any;
+  @Input() field: any;
   @Input() parentCmbUI: ParentCmbUIModel;
   @Input() valueField: string;
   @Input() displayField: string;
@@ -86,14 +87,14 @@ export class SelectboxSingleChoiceSearchComponent implements OnInit {
   //#region Lifecycle Hook
 
   ngOnInit(): void {
+    this.valueField = this.valueField ?? 'code';
+    this.displayField = this.displayField ?? 'name';
+
     this.placeholder = this._translateService.instant('global_selectbox-title');
     if (typeof this.disabled != 'boolean') this.disabled = false;
     this.firstTitle = this.title;
     if (!this.searchId) this.searchId = Basic.uuidGenerator();
     else this.searchId = this.searchId + Basic.uuidGenerator();
-
-    this.valueField = this.valueField ?? 'code';
-    this.displayField = this.displayField ?? 'name';
 
     if (!this.title) this.title = this.placeholder;
     if (this.currentValue === undefined || this.currentValue === null)
@@ -129,14 +130,16 @@ export class SelectboxSingleChoiceSearchComponent implements OnInit {
   //#region Data
 
   private _loadData() {
-    if (!this.url) return;
-    let url = AutoFormProcess.updateQueryStringParameter(
-      this.url,
-      'sortBy',
-      'name'
-    );
-    url = AutoFormProcess.updateQueryStringParameter(url, 'sortOrder', 'asc');
-    this._fieldsService.getSelectboxForPopupEditor(url).subscribe((rs) => {
+    if (!this.url) {
+      if (this.field?.type?.toLowerCase() === 'year') {
+        this.dropdownData = this.showingData = this.getYearsList(
+          this.field.minValue,
+          this.field.maxValue
+        );
+      }
+      return;
+    }
+    this._fieldsService.getSelectboxForPopupEditor(this.url).subscribe((rs) => {
       let result = rs as ApiReturnModel;
       if (result.code == 0) {
         this.dropdownData = result.data;
@@ -146,9 +149,11 @@ export class SelectboxSingleChoiceSearchComponent implements OnInit {
           : this.dropdownData;
 
         const selectedItem = this.dropdownData.find(
-          (element) => element.code == this.currentValue
+          (element) =>
+            element.code == this.currentValue ||
+            element.Code == this.currentValue
         );
-        this.title = selectedItem?.name ?? this.title;
+        this.title = selectedItem?.name ?? selectedItem?.Name ?? this.title;
       }
     });
   }
@@ -161,37 +166,28 @@ export class SelectboxSingleChoiceSearchComponent implements OnInit {
     this.title = this.firstTitle;
   }
 
-  renderHTML(data: any) {
-    const value = data?.name;
-    const isHTML = value?.startsWith('&html&');
-    if (!isHTML) return;
+  getYearsList(minValue: string, maxValue: string) {
+    const currentYear = Number(minValue);
+    if (isNaN(currentYear)) return;
 
-    const listHTMLConfig = value?.replace('&html&', '')?.split('&');
+    const date = new Date();
+    const maxYear = !maxValue?.length
+      ? date.getFullYear()
+      : maxValue.indexOf('{CurrentYear}') > -1
+      ? date.getFullYear() + Number(maxValue.replace('{CurrentYear}', ''))
+      : date.getFullYear() + Number(maxValue);
 
-    const tagName = listHTMLConfig
-      ?.find((HTMLConfig) => HTMLConfig?.startsWith('tag-'))
-      ?.replace('tag-', '');
-    if (!tagName) return;
-
-    const className =
-      listHTMLConfig
-        ?.find((HTMLConfig) => HTMLConfig?.startsWith('class-'))
-        ?.replace('class-', '') ?? '';
-    const style =
-      listHTMLConfig
-        ?.find((HTMLConfig) => HTMLConfig?.startsWith('style-'))
-        ?.replace('style-', '') ?? '';
-    const content =
-      listHTMLConfig
-        ?.find((HTMLConfig) => HTMLConfig?.startsWith('content-'))
-        ?.replace('content-', '') ?? '';
-
-    return {
-      tagName: tagName,
-      className: className,
-      style: style,
-      content: content,
-    };
+    const yearsList = Array.from(
+      { length: maxYear - currentYear + 1 },
+      (_, i) => {
+        const value = (maxYear - i).toString();
+        return {
+          code: value,
+          name: value,
+        };
+      }
+    );
+    return yearsList;
   }
 
   //#endregion

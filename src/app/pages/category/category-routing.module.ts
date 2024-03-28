@@ -2,7 +2,6 @@ import { NgModule } from '@angular/core';
 import { RouterModule, Routes } from '@angular/router';
 import { CategoryComponent } from './category.component';
 import { SharedCategoryComponent } from './shared-category/shared-category.component';
-import { IatCategoryComponent } from './iat-category/iat-category.component';
 import { AuthGuard } from '@core/guard/auth.guard';
 import { EthnicComponent } from './shared-category/ethnic/ethnic.component';
 import { ReligionComponent } from './shared-category/religion/religion.component';
@@ -145,7 +144,6 @@ const routes: Routes = [
             './iat-category/ins-trade-sector/ins-trade-sector.module'
           ).then((m) => m.InsTradeSectorModule),
       },
-      //{ path: '6', canLoad: [AuthGuard], loadChildren: () => import('./iat-category/ins-trade-target/ins-trade-target.module').then(m => m.InsTradeTargetModule) },
       {
         path: '6',
         canLoad: [AuthGuard],
@@ -328,7 +326,14 @@ const routes: Routes = [
             (m) => m.EnergyFieldModule
           ),
       },
-
+      {
+        path: '29',
+        canLoad: [AuthGuard],
+        loadChildren: () =>
+          import(
+            './iat-category/inspection-field/inspection-field.module'
+          ).then((m) => m.InspectionFieldModule),
+      },
       {
         path: 'dyn/:code',
         canLoad: [AuthGuard],

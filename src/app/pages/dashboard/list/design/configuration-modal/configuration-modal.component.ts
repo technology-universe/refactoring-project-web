@@ -27,6 +27,10 @@ import { PopupConfig } from '@app/reused/shared/config/popup.config';
 import { LayerListService } from '@app/core/services/layerlist/layerlist.service';
 import { ApiReturnModel } from '@app/shared/models/global.model';
 import { AuthService } from '@app/core/services/auth/auth.service';
+import { ModalSize } from '@app/shared/enums/modal-size.enum';
+import { ModelType } from '@app/shared/enums/model-type.enum';
+import { DynamicService } from '@app/core/services/dynamic/dynamic.service';
+import { ComponentModelType } from '@app/shared/enums/component-type.enum';
 
 @Component({
   selector: 'configuration-modal',
@@ -41,7 +45,7 @@ export class ConfigurationModalComponent implements OnInit {
   _viewAttachFileModal: ViewAttachFileModalComponent;
   @ViewChild(ObjFieldConfigComponent)
   _objFieldConfigComponent: ObjFieldConfigComponent;
-  @Input() size: string = 'xl';
+  @Input() size: string = ModalSize.XL;
   @Input() dashboardId: string = '';
   @Input() dashboardCode: string = '';
 
@@ -104,7 +108,8 @@ export class ConfigurationModalComponent implements OnInit {
     private _authService: AuthService,
     private _modalService: NgbModal,
     private _cdRef: ChangeDetectorRef,
-    private _layerListService: LayerListService
+    private _layerListService: LayerListService,
+    private _dynamicService: DynamicService
   ) {
     if (!this.actionType) this.actionType = 'create';
   }
@@ -149,6 +154,7 @@ export class ConfigurationModalComponent implements OnInit {
     this._getListObjectField(
       this.selectedObjClass.code,
       this.selectedObjClass?.subCode ?? '',
+      this.selectedObjClass.type,
       ''
     );
   }
@@ -168,24 +174,48 @@ export class ConfigurationModalComponent implements OnInit {
   private _getListObjectField(
     layerCode: string,
     layerSubCode: string,
+    objClassType: ModelType,
     searchKey: string
   ) {
-    this._layerListService
-      .getLayerFieldsWithSearch(layerCode, layerSubCode, searchKey)
-      .subscribe(
-        (rs) => {
-          const result = rs as ApiReturnModel;
-          if (result.code == 0) {
-            this.listObjField = result.data as ObjectFieldModel[];
-          } else {
-            if (!this._authService.checkInvalidResponse(result))
-              this._toastrService.error(result.message);
-          }
-        },
-        (error) => {
-          this._toastrService.error(error.message);
+    const api =
+      objClassType === ModelType.Dynamic
+        ? this._dynamicService.getListViewObjectField(
+            'seqNum',
+            'asc',
+            layerCode,
+            'true'
+          )
+        : this._layerListService.getLayerFieldsWithSearch(
+            layerCode,
+            layerSubCode,
+            searchKey
+          );
+    api.subscribe(
+      (rs) => {
+        const result = rs as ApiReturnModel;
+        if (result.code == 0) {
+          this.listObjField = result.data as ObjectFieldModel[];
+          this.listObjField = this.listObjField?.filter((objField) =>
+            [
+              'string',
+              'int',
+              'float',
+              'double',
+              'decimal',
+              'DateTime',
+              'Date',
+              'Time',
+            ].includes(objField?.dataType)
+          );
+        } else {
+          if (!this._authService.checkInvalidResponse(result))
+            this._toastrService.error(result.message);
         }
-      );
+      },
+      (error) => {
+        this._toastrService.error(error.message);
+      }
+    );
   }
 
   //#endregion
@@ -193,13 +223,31 @@ export class ConfigurationModalComponent implements OnInit {
   //#region Method
 
   submitData() {
-    if (
-      (this.listObjClass?.length > 0 && !this.selectedObjClass) ||
-      (this.listObjField?.length > 0 &&
-        !(this.selectedObjField || this.selectedObjFields?.length))
-    ) {
-      this._toastrService.error('Vui lòng chọn nguồn dữ liệu !');
-      return;
+    if (this.componentType === ComponentModelType.Grid) {
+      if (
+        (this.listObjClass?.length > 0 && !this.selectedObjClass) ||
+        (this.listObjField?.length > 0 && !this.selectedObjFields?.length) ||
+        (this.listObjField?.length > 0 &&
+          this.selectedObjFields?.length > 0 &&
+          !this.isObjFieldInObjClass(this.selectedObjFields, this.listObjField))
+      ) {
+        this._toastrService.error('Vui lòng chọn nguồn dữ liệu !');
+        return;
+      }
+    } else {
+      if (
+        (this.listObjClass?.length > 0 && !this.selectedObjClass) ||
+        (this.listObjField?.length > 0 && !this.selectedObjField) ||
+        (this.listObjField?.length > 0 &&
+          this.selectedObjField &&
+          !this.isObjFieldInObjClass(
+            [this.selectedObjField],
+            this.listObjField
+          ))
+      ) {
+        this._toastrService.error('Vui lòng chọn nguồn dữ liệu !');
+        return;
+      }
     }
 
     const requirementData = this.checkDataRequirement();
@@ -270,17 +318,25 @@ export class ConfigurationModalComponent implements OnInit {
       id: this.dashboardId,
       code: this.dashboardCode,
     };
-    data['dataSource'] = JSON.stringify({
+
+    const dataSource = {
       objClassId: this.selectedObjClass?.id,
       objClassCode: this.selectedObjClass?.code,
       objClassSubCode: this.selectedObjClass?.subCode,
-      objFieldId: this.selectedObjField?.id,
-      objFieldCode: this.selectedObjField?.code,
-      listObjFieldCode: this.selectedObjFields?.map(
-        (objField) => objField.code
-      ),
+      objClassType: this.selectedObjClass?.type,
       apiURL: this.selectedObjField?.apiURL,
-    });
+    };
+
+    if (this.componentType === ComponentModelType.Grid) {
+      dataSource['listObjFieldCode'] = this.selectedObjFields?.map(
+        (objField) => objField.code
+      );
+    } else {
+      dataSource['objFieldId'] = this.selectedObjField?.id;
+      dataSource['objFieldCode'] = this.selectedObjField?.code;
+    }
+
+    data['dataSource'] = JSON.stringify(dataSource);
     data['icon'] = this.icon;
     if (this.dataId) data['id'] = this.dataId;
     return data;
@@ -290,6 +346,7 @@ export class ConfigurationModalComponent implements OnInit {
     this.icon = null;
     this.componentType = null;
     this.selectedObjField = null;
+    this.selectedObjFields = null;
     this.selectedObjFieldId = null;
     this.selectedObjClass = null;
     this.selectedObjClassId = null;
@@ -326,6 +383,18 @@ export class ConfigurationModalComponent implements OnInit {
 
   checkDataRequirement() {
     const result = AutoFormProcess.checkDataRequirement(this._returnData);
+    return result;
+  }
+
+  isObjFieldInObjClass(
+    selectedObjFields: ObjectFieldModel[],
+    listObjField: ObjectFieldModel[]
+  ) {
+    const result = listObjField?.some((objField) =>
+      selectedObjFields?.some(
+        (selectedObjField) => selectedObjField?.id === objField?.id
+      )
+    );
     return result;
   }
 

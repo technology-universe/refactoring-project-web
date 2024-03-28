@@ -1,0 +1,74 @@
+<div class="content-wrapper">
+    <div class="page-header">
+        <h3 class="page-title text-uppercase">
+            <button class="btn btn-exit" title="{{ 'global_back' | translate }}" (click)="back()">
+                <i class="mdi mdi-keyboard-backspace"></i>
+            </button>
+            {{'sidebar-menu-inspection_result' | translate}}
+        </h3>
+        <nav class="breadcrumb-nav" aria-label="breadcrumb">
+            <ol class="breadcrumb">
+                <li class="breadcrumb-item">
+                    <a href="javascript:;" class="cursor-disabled">{{
+                        "sidebar-menu-inspection" | translate
+                        }}</a>
+                </li>
+                <li class="breadcrumb-item active" aria-current="page">
+                    <a href="/inspection-v2/team_v2/team">
+                        {{ "sidebar-menu-inspection_team" | translate }}
+                    </a>
+                </li>
+                <li class="breadcrumb-item active" aria-current="page">{{'sidebar-menu-inspection_result' | translate}}</li>
+            </ol>
+        </nav>
+    </div>
+    <div class="row">
+        <div class="col-lg-4 col-md-6 col-12 p-1 stretch-card">
+            <app-target-selection [inspectionId]="inspectionId" (onSelectedTarget)="onSelectedTarget($event)" class="w-100"></app-target-selection>
+        </div>
+        <div class="col-lg-8 col-md-6 col-12 p-1 stretch-card">
+            <ngb-tabset #tabset="ngbTabset" (tabChange)="changeTab($event)" [destroyOnHide]="false">
+                <ngb-tab id="result">
+                    <ng-template ngbTabTitle>
+                        {{"sidebar-menu-inspection_result" | translate}}
+                    </ng-template>
+                    <ng-template ngbTabContent>
+                        <app-target-result class="w-100"></app-target-result>
+                    </ng-template>
+                </ngb-tab>
+                <ngb-tab id="violation" *ngIf="isSpecialization">
+                    <ng-template ngbTabTitle>
+                        {{"sidebar-menu-inspection_handle_violation" | translate}}
+                    </ng-template>
+                    <ng-template ngbTabContent>
+                        <app-handle-violation class="w-100"></app-handle-violation>
+                    </ng-template>
+                </ngb-tab>
+                <ngb-tab id="discipline" *ngIf="!isSpecialization">
+                    <ng-template ngbTabTitle>
+                        {{"sidebar-menu-inspection_discipline" | translate}}
+                    </ng-template>
+                    <ng-template ngbTabContent>
+                        <app-handle-discipline class="w-100"></app-handle-discipline>
+                    </ng-template>
+                </ngb-tab>
+                <ngb-tab id="criminal">
+                    <ng-template ngbTabTitle>
+                        {{"sidebar-menu-inspection_criminal_sign" | translate}}
+                    </ng-template>
+                    <ng-template ngbTabContent>
+                        <app-handle-criminal class="w-100"></app-handle-criminal>
+                    </ng-template>
+                </ngb-tab>
+                <ngb-tab id="document">
+                    <ng-template ngbTabTitle>
+                        {{"sidebar-menu-inspection_document" | translate}}
+                    </ng-template>
+                    <ng-template ngbTabContent>
+                        <app-document-information class="w-100"></app-document-information>
+                    </ng-template>
+                </ngb-tab>
+            </ngb-tabset>
+        </div> 
+    </div>
+</div>

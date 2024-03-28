@@ -18,7 +18,7 @@ import {
   GroupObjClassModel,
   ObjClassV2Model,
 } from '@app/shared/models/main.model';
-import { DrawType } from '@app/core/map-ol/enums/drawType';
+import { DrawType } from '@app/core/map/enums/drawType';
 import { ModelType } from '@app/shared/enums/model-type.enum';
 
 @Component({

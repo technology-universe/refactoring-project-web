@@ -11,7 +11,7 @@ import { CreateObjClassComponent } from './create/create.component';
 import { ObjClassV2Model } from '@app/shared/models/main.model';
 import { ListPagingModel } from '@app/shared/models/global.model';
 import { FuncModuleModel } from '../../shared/models/permission.model';
-import { DrawType } from '@app/core/map-ol/enums/drawType';
+import { DrawType } from '@app/core/map/enums/drawType';
 
 @Component({
   selector: 'obj-class-selection',

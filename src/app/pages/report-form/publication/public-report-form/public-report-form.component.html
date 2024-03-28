@@ -48,7 +48,7 @@
                                                     <span class="popup-content-title font-weight-bold">{{'extended-management-data_layer-title' | translate}}</span><span class="text-danger"> *</span>:
                                                 </div>
                                                 <div class="col-8 p-1">
-                                                    <selectbox-w-search #selectboxObjClassId [data]="objClassList" [title]="'search-widget-selectbox_title'" [searchId]="'selectedFieldsId'" (onSelect)="onSelectDataLayer($event)">
+                                                    <selectbox-w-search #selectboxObjClassId [data]="objClassList" [title]="'search-widget-selectbox_title'" [searchId]="'selectedFieldsId'" [disabled]="!isEditorStatus()" (onSelect)="onSelectDataLayer($event)">
                                                     </selectbox-w-search>
                                                 </div>
                                             </div>
@@ -57,22 +57,22 @@
                                                     <span class="popup-content-title font-weight-bold">{{'extended-management-enterprise-title' | translate}}</span><span class="text-danger"> *</span>:
                                                 </div>
                                                 <div class="col-8 p-1">
-                                                    <selectbox-multi-choice-v1 #selectboxEnterpriseId [dropdownData]="listEnterprises" [currentValue]="selectedEnterprise" [searchId]="'searchSelectboxEnterpriseId'" (onSelect)="onSelectEnterprise($event)"></selectbox-multi-choice-v1>
+                                                    <selectbox-multi-choice-v1 #selectboxEnterpriseId [dropdownData]="listEnterprises" [currentValue]="selectedEnterprise" [searchId]="'searchSelectboxEnterpriseId'" [disabled]="!isEditorStatus()" (onSelect)="onSelectEnterprise($event)"></selectbox-multi-choice-v1>
                                                 </div>
                                             </div>
                                             <div class="row popup-row align-items-center mt-2">
                                                 <table *ngIf="selectedEnterprise.length > 0" class="table">
                                                     <thead class="table-light">
                                                         <tr>
-                                                            <th class="col-md-2 text-center">{{'category-enterprise-code' | translate}}</th>
-                                                            <th class="col-md-3 text-center">{{'category-enterprise-name' | translate}}</th>
-                                                            <th class="col-md-7 text-center">{{'business-report-emails' | translate}}</th>
+                                                            <th class="text-center">{{'category-enterprise-code' | translate}}</th>
+                                                            <th class="text-center">{{'category-enterprise-name' | translate}}</th>
+                                                            <th class="text-center">{{'business-report-emails' | translate}}</th>
                                                         </tr>
                                                     </thead>
                                                     <tbody>
                                                         <tr *ngFor="let item of selectedEnterprise">
-                                                            <td class="text-center">{{item.code}}</td>
-                                                            <td class="text-center">{{item.name}}</td>
+                                                            <td style="width: 160px" class="text-center">{{item.code}}</td>
+                                                            <td style="width: 220px" class="text-center">{{item.name}}</td>
                                                             <td class="">
                                                                 <ng-container *ngIf="!isEditorStatus()">
                                                                     <ng-container *ngFor="let email of item.emailTags">
@@ -113,7 +113,6 @@
                                             </div>
 
                                             <div class="text-right mb-2">
-                                                <span *ngIf="isAddingDataByExcel" class="spinner-border spinner-border-sm text-primary mt-2"></span>
                                                 <button class="btn btn-success" [disabled]="isDisabledSubmitImport" (click)="submitImportExcel()" title="{{'global_submit' | translate}}"><em class="mdi mdi-check"></em></button>
                                                 <!-- <button class="btn btn-primary" *ngIf="excelFileData" (click)="reviewImportExcel()" title="{{'editor-widget-import_file_review' | translate}}"><em class="mdi mdi-eye"></em></button> -->
                                                 <button class="btn btn-info" (click)="downloadSampleFile()" title="{{'editor-widget-download_sample_file' | translate}}"><em class="mdi mdi-file-download"></em></button>

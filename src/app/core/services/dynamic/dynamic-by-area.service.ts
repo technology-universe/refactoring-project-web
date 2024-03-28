@@ -7,7 +7,7 @@ import {
   ObjFieldDynViewModel,
 } from '@app/shared/models/main.model';
 import { BasicService } from '../basic/basic.service';
-import { MapOLService } from '@app/core/map-ol/services/map.service';
+import { MapService } from '@app/core/map/services/map.service';
 import { DynamicService } from './dynamic.service';
 import { LayerListService } from '../layerlist/layerlist.service';
 import {
@@ -30,7 +30,7 @@ export class DynamicByAreaService {
     private _httpClient: HttpClient,
     private _basicService: BasicService,
     private _dynamicService: DynamicService,
-    private _mapService: MapOLService,
+    private _mapService: MapService,
     private _layerListService: LayerListService,
     private _searchService: SearchService
   ) {

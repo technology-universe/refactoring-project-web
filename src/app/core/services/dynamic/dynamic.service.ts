@@ -277,15 +277,31 @@ export class DynamicService {
     sortOrder = 'asc',
     objClassCode = '',
     objClassSubCode = '',
-    funcModuleCodes = ''
+    funcModuleCodes = '',
+    queryParams?: any
   ) {
-    const url = this._DYNAMIC_API_URL
+    let url = this._DYNAMIC_API_URL
       .concat(DynamicConstant.LIST_OBJECT_FIELD)
       .replace('{sortBy}', sortBy)
       .replace('{sortOrder}', sortOrder)
       .replace('{objClassCode}', objClassCode)
       .replace('{objClassSubCode}', objClassSubCode)
       .replace('{funcModuleCodes}', funcModuleCodes);
+
+    if (
+      queryParams &&
+      Object.keys(queryParams)?.length > 0 &&
+      Object.values(queryParams)?.filter(
+        (value) => value !== undefined && value !== null
+      )?.length > 0
+    ) {
+      const urlTree = this._router.createUrlTree([''], {
+        queryParams,
+      });
+      const urlTreeSerialize = this._urlSerializer.serialize(urlTree);
+      url = url.concat(urlTreeSerialize.replace('/?', '&'));
+    }
+
     return this.http.get(url);
   }
 
@@ -364,6 +380,28 @@ export class DynamicService {
       .replace('{sortOrder}', sortOrder)
       .replace('{enable}', enable)
       .replace('{objClassCode}', objClassCode);
+    return this.http.get(url);
+  }
+
+  getViewObjectFieldById(id, queryParams?: any) {
+    let url = this._DYNAMIC_API_URL
+      .concat(DynamicConstant.CRUD_VIEW_OBJECT_FIELD)
+      .concat(`/${id}`);
+
+    if (
+      queryParams &&
+      Object.keys(queryParams)?.length > 0 &&
+      Object.values(queryParams)?.filter(
+        (value) => value !== undefined && value !== null
+      )?.length > 0
+    ) {
+      const urlTree = this._router.createUrlTree([''], {
+        queryParams,
+      });
+      const urlTreeSerialize = this._urlSerializer.serialize(urlTree);
+      url = url.concat(urlTreeSerialize.replace('/?', '?'));
+    }
+
     return this.http.get(url);
   }
 

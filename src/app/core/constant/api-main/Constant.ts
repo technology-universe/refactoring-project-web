@@ -93,6 +93,8 @@ export const Constant = {
     //STATEAGENCY CATEGORY
     STATEAGENCY_LIST: "StateAgency?sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}",
     STATEAGENCY_DETAIL: 'StateAgency/{id}',
+    STATEAGENCY_CREATE: 'StateAgency',
+    STATEAGENCY_UPDATE: 'StateAgency/{id}',
     STATEAGENCY_GET_BY_PARENTCODE: "StateAgency/of/{id}",
 
     //LEGALDOC CATEGORY

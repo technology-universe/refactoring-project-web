@@ -42,6 +42,14 @@
                             [isDesign]="false"
                         ></auto-design-form>
                     </form>
+            
+                    <app-form-report-dynamic
+                    *ngIf="isDynamicForm()"
+                    [isView]="false" 
+                    [disabled]="isDisabledForm"
+                    [reportForm]="reportForm"
+                    [reportTemplate]="reportTemplate"
+                    ></app-form-report-dynamic>
                 </perfect-scrollbar>
                 <div class="card-footer text-right" style="height: 4rem">
                     <button class="btn btn-secondary p-2 ml-2" (click)="back()">

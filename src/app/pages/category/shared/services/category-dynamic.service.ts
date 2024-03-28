@@ -161,6 +161,11 @@ export class CategoryDynamicService {
       name: "Lĩnh vực năng lượng",
       url: this._PARENT_MENU + "industry-and-trade",
       category: ""
+    },{
+      id: 29,
+      name: "Lĩnh vực thanh tra",
+      url: "category/industry-and-trade",
+      category: ""
     }];
 
     this.dataSharedCategoryMenu = [{

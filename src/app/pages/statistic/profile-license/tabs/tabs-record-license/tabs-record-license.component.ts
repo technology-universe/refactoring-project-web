@@ -211,7 +211,7 @@ export class TabsRecordLicenseComponent implements OnInit {
         ? `certificate/detail/${data.id}`
         : `m-document-management/${data.id}/general-information`;
     const url = this._routerService.serializeUrl(
-      this._routerService.createUrlTree([`major-handling/${suffixUrl}`], {
+      this._routerService.createUrlTree([`statistic/${suffixUrl}`], {
         queryParams: {},
       })
     );

@@ -19,9 +19,7 @@ import {
 } from '@angular/animations';
 import { animate as PopmotionAnimate } from 'popmotion';
 import styler, { Styler } from 'stylefire';
-import { GroupPermissionModel } from '@app/shared/models/user-permission.model';
 import { Subscription } from 'rxjs';
-import { BsModalRef, BsModalService } from 'ngx-bootstrap/modal';
 import { PubSubService } from '@app/core/services/pub-sub/pub-sub.service';
 import {
   BsDaterangepickerContainerComponent,
@@ -70,15 +68,15 @@ export class HeaderBannerComponent implements OnInit {
     name: '--- Chọn bảng ---',
   } as DashboardModel;
 
-  @HostListener('document:click', ['$event'])
-  clickout(event) {
-    const container = this.eRef.nativeElement.querySelector('.dynamic-island');
-    if (!container?.contains(event.target)) {
-      this.dynamicIslandIsOpen = false;
-      this.resetValue();
-      this.closeDynamicIsland().then(() => {});
-    }
-  }
+  // @HostListener('document:click', ['$event'])
+  // clickout(event) {
+  //   const container = this.eRef.nativeElement.querySelector('.dynamic-island');
+  //   if (!container?.contains(event.target)) {
+  //     this.dynamicIslandIsOpen = false;
+  //     this.resetValue();
+  //     this.closeDynamicIsland().then(() => {});
+  //   }
+  // }
 
   //#endregion
 

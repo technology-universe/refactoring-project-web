@@ -24,7 +24,7 @@
                             <td class="text-center text-break">
                                 <ng-container [ngSwitch]="menuRoute">
                                     <ng-container *ngSwitchCase="'/report-form/management'">
-                                        <button *ngIf="proc.status.code == '0'" class="btn btn-action" title="{{'enterprise-simple-report-management-design-report' | translate}}" (click)="designForm(proc)">
+                                        <button *ngIf="!proc?.reportFormType && proc.status.code == '0'" class="btn btn-action" title="{{'enterprise-simple-report-management-design-report' | translate}}" (click)="designForm(proc)">
                                                     <span class="mdi mdi-note-plus-outline text-danger"></span>
                                                 </button>
                                         <button class="btn btn-action" title="{{'enterprise-simple-report-form-designed' | translate}}" (click)="loadForm(proc)">

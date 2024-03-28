@@ -1,4 +1,4 @@
-import { DrawType } from '@app/core/map-ol/enums/drawType';
+import { DrawType } from '@app/core/map/enums/drawType';
 
 export const SearchWidgetConfig = {
   typeOfSearch: {

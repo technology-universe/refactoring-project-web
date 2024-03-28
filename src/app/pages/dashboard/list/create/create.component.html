@@ -1,72 +1,58 @@
-<div class="content-wrapper">
-  <div class="page-header">
-    <h3 class="page-title text-uppercase">
-      <button
-        class="btn btn-exit"
-        title="{{ 'global_back' | translate }}"
-        (click)="handleBack($event)"
-      >
-        <em class="mdi mdi-keyboard-backspace"></em>
-      </button>
-    </h3>
-    <nav class="breadcrumb-nav" aria-label="breadcrumb">
-      <ol class="breadcrumb">
-        <li class="breadcrumb-item">
-          <a [routerLink]="'/dashboard'">{{
-            'sidebar-menu-dashboard' | translate
-          }}</a>
-        </li>
-        <li class="breadcrumb-item">
-          <a [routerLink]="'/dashboard/list'">{{
-            'sidebar-menu-dashboard-list' | translate
-          }}</a>
-        </li>
-        <li class="breadcrumb-item active">
-          {{ (!dataId ? 'global_create' : 'global_update') | translate }}
-        </li>
-      </ol>
-    </nav>
+<ng-template #actionLinkTableMngModal let-modal>
+  <div class="modal-header bg-white" style="height: 4rem">
+    <h5 class="modal-title">
+      {{ (!dataId ? 'global_create' : 'global_edit') | translate }}
+    </h5>
+    <button
+      type="button"
+      class="close"
+      data-dismiss="modal"
+      aria-label="Close"
+      (click)="handleClose()"
+    >
+      <span aria-hidden="true">&times;</span>
+    </button>
   </div>
-  <div class="card">
-    <div class="card-body">
-      <div class="detail-page">
-        <div class="title">
-          <span>{{
-            (!dataId ? 'global_create' : 'global_update') | translate
-          }}</span>
-        </div>
-        <div class="pr-5 pl-5">
-          <div class="row">
-            <div class="col-lg-12 col-md-12 pb-0">
+  <div class="modal-body bg-white p-0">
+    <div class="card">
+      <div class="card-body p-0 pt-3">
+        <div class="detail-page">
+          <div class="pr-5 pl-5">
+            <div *ngIf="listObjField" class="popup-content">
               <auto-form
                 [data]="_returnData"
-                [isCreatePage]="!dataId"
+                [isCreatePage]="dataId"
                 (onFormChange)="handleFormChange($event)"
               ></auto-form>
-            </div>
-          </div>
-          <div class="row mb-3">
-            <p class="col-form-p col-lg-3 col-md-4 font-weight-bold pt-2"></p>
-            <div class="col-lg-8 col-md-7">
-              <button
-                class="btn btn-success p-2"
-                (click)="handleSubmit($event)"
-                [disabled]="!checkDataRequirement().isValid"
-              >
-                <span class="mdi mdi-content-save"></span>
-                {{ 'global_submit' | translate }}
-              </button>
-              <button
-                class="btn btn-secondary p-2 ml-2"
-                (click)="handleBack($event)"
-              >
-                <span class="mdi mdi-cancel"></span>
-                {{ 'global_cancel' | translate }}
-              </button>
             </div>
           </div>
         </div>
       </div>
     </div>
   </div>
-</div>
+  <div class="modal-footer bg-white text-right" style="height: 4rem">
+    <button
+      [disabled]="!checkDataRequirement()?.isValid"
+      *ngIf="!dataId"
+      class="btn btn-success p-2"
+      (click)="handleSubmit()"
+    >
+      <span class="mdi mdi-content-save"></span>
+      {{ 'global_submit' | translate }}
+    </button>
+    <button
+      [disabled]="!checkDataRequirement()?.isValid"
+      *ngIf="dataId"
+      class="btn btn-warning p-2"
+      (click)="handleSubmit()"
+    >
+      <span class="mdi mdi-check"></span> {{ 'global_update' | translate }}
+    </button>
+    <button
+      class="btn btn-secondary p-2 ml-2"
+      (click)="modal.close('Save click')"
+    >
+      <span class="mdi mdi-cancel"></span> {{ 'global_cancel' | translate }}
+    </button>
+  </div>
+</ng-template>

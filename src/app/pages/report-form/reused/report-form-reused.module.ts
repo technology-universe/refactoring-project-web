@@ -11,6 +11,10 @@ import { SelectboxSingleChoiceComponent } from './selectbox-single-choice/select
 import { AutoControlComponent } from "./auto-control/auto-control.component";
 import { AutoDesignFormComponent } from "./auto-form/auto-design-form.component";
 import { CreateInputComponent } from "./create-input/create-input.component";
+import { FormReportDynamicComponent } from './form-report-dynamic/form-report-dynamic.component';
+import { FormTypeSectionComponent } from './form-report-dynamic/form-type-section/form-type-section.component';
+import { TableTypeSectionComponent } from './form-report-dynamic/table-type-section/table-type-section.component';
+import { CreateComponent } from "./form-report-dynamic/table-type-section/create/create.component";
 
 @NgModule({
   declarations: [
@@ -22,6 +26,10 @@ import { CreateInputComponent } from "./create-input/create-input.component";
     AutoDesignFormComponent,
     AutoControlComponent,
     SelectboxSingleChoiceComponent,
+    FormReportDynamicComponent,
+    FormTypeSectionComponent,
+    TableTypeSectionComponent,
+    CreateComponent
   ],
   imports: [
     CommonModule,
@@ -37,7 +45,10 @@ import { CreateInputComponent } from "./create-input/create-input.component";
     CreateInputComponent,
     AutoDesignFormComponent,
     AutoControlComponent,
-    SelectboxSingleChoiceComponent
+    SelectboxSingleChoiceComponent,
+    FormReportDynamicComponent,
+    FormTypeSectionComponent,
+    TableTypeSectionComponent,
   ]
 })
 export class ReportFormReusedModule {}

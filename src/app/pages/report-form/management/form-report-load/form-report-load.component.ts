@@ -39,8 +39,10 @@ export class FormReportLoadComponent implements OnInit {
   _notShowingEditorFields: string[] = PopupConfig.notShowingFields;
 
   // dataId: string = "";
+  reportForm;
   reportFormTemplateCode: string = "";
   showingData;
+  reportTemplateId;
   reportTemplate;
   listDataType;
   listComponentUI;
@@ -69,6 +71,10 @@ export class FormReportLoadComponent implements OnInit {
     this.activatedRoute.params.subscribe(params => {
       this.reportFormTemplateCode = params.code;
     })
+    this.activatedRoute.queryParams.subscribe(params => {
+      this.reportTemplateId = params.reportTemplateId;
+      if (this.reportTemplateId) this._loadReportDetailData(this.reportTemplateId);
+    })
   }
 
   //#region Load Form & Data
@@ -94,14 +100,34 @@ export class FormReportLoadComponent implements OnInit {
     this.loadReportForm();
   }
 
+  private _loadReportDetailData(reportTemplateId) {
+    this.reportManagementService
+      .getReportTemplateById(reportTemplateId)
+      .subscribe(
+        (rs) => {
+          const result = rs as ApiReturnModel;
+          if (result.code == 0) {
+            this.reportTemplate = result.data;
+          } else {
+            if (!this.authService.checkInvalidResponse(result))
+              this.toast.error(result.message);
+          }
+        },
+        (error) => {
+          this.toast.error(error.message);
+        }
+      );
+  }
+
   loadReportForm() {
     this.reportFormService.getReportForm(this.reportFormTemplateCode).subscribe(rs => {
       let result = rs as ApiReturnModel;
       if (result.code == 0) {
-        this.currentObjFields = this.reportFormService.customFieldReportForm(result.data);
+        this.reportForm = result.data;
+        this.currentObjFields = this.reportFormService.customFieldReportForm(this.reportForm);
 
         this.filterNotInputFields();
-        result.data.forEach(element => {
+        this.reportForm.forEach(element => {
           this.reportFormService.customDataReportForm(this._returnData, element);
           const extra = JSON.parse(element.extra);
           this.getDataSource(extra.dataSourceApi, this._returnData[element.code].idFieldParent);

@@ -32,4 +32,14 @@ export class StateAgencyService {
         const url = this.catApiUrl.concat(Constant.STATEAGENCY_GET_BY_PARENTCODE).replace('{id}', parentCode);
         return this.http.get(url);
     }
+
+    create(data: any) {
+        let url = this.catApiUrl.concat(Constant.STATEAGENCY_CREATE);
+        return this.http.post(url, data).toPromise()
+    }
+
+    update(data: any, id: string) {
+        let url = this.catApiUrl.concat(Constant.STATEAGENCY_UPDATE).replace('{id}', id);
+        return this.http.put(url, data).toPromise()
+    }
 }

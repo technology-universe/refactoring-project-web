@@ -1,0 +1,201 @@
+<div class="content-wrapper">
+    <div class="page-header">
+        <h3 class="page-title text-uppercase">
+            <button class="btn btn-exit" title="{{ 'global_back' | translate }}" (click)="handleBack()">
+                <i class="mdi mdi-keyboard-backspace"></i>
+            </button>
+            {{ "sidebar-menu-inspection_team_diary" | translate }}
+        </h3>
+        <nav class="breadcrumb-nav" aria-label="breadcrumb">
+            <ol class="breadcrumb">
+                <li class="breadcrumb-item">
+                    <a href="javascript:;" class="cursor-disabled">{{
+                        "sidebar-menu-inspection" | translate
+                        }}</a>
+                </li>
+                <li class="breadcrumb-item active" aria-current="page">
+                    <a href="/inspection-v2/team_v2">
+                        {{ "sidebar-menu-inspection_team" | translate }}
+                    </a>
+                </li>
+                <li class="breadcrumb-item active" aria-current="page">
+                    {{ "sidebar-menu-inspection_team_diary" | translate }}
+                </li>
+            </ol>
+        </nav>
+    </div>
+    <div class="card full-height">
+        <div class="card-body">
+            <div class="row">
+                <div class="col-5 pl-2 pr-2">
+                    <div class="group-infor">
+                        <label class="group-label">{{"general-information" | translate}}</label>
+                        <div class="group-content">
+                            <div class="row">
+                                <div class="col-4">
+                                    <label class="title">{{'inspection-team-diary-department' | translate}}:</label>
+                                </div>
+                                <div class="col-8 pl-3">
+                                    <div class="content">{{ departmentName | translate }}</div>
+                                </div>
+                            </div>
+                            <div class="row">
+                                <div class="col-4">
+                                    <label class="title">{{'inspection-team-diary-team-name' | translate}}:</label>
+                                </div>
+                                <div class="col-8 pl-3">
+                                    <div *ngIf="teamDetail.name" class="content">{{ teamDetail.name }}</div>
+                                    <div *ngIf="!teamDetail.name" class="content"><i
+                                            class="not-found-content">{{'global_no-infor' | translate}}</i></div>
+                                </div>
+                            </div>
+                            <div class="row">
+                                <div class="col-4">
+                                    <label class="title">{{'inspection-team-diary-team-member-td' | translate}}:</label>
+                                </div>
+                                <div class="col-8 pl-3">
+                                    <div class="content" *ngFor="let td of showTeamMembers_TD"> {{ td.user.lastName }}
+                                        {{ td.user.firstName }}</div>
+                                    <div class="content" *ngIf="showTeamMembers_TD.length == 0"><i
+                                            class="not-found-content">{{'global_no-infor' | translate}}</i></div>
+                                </div>
+                            </div>
+                            <div class="row">
+                                <div class="col-4">
+                                    <label class="title">{{'inspection-team-diary-team-member-pd' | translate}}:</label>
+                                </div>
+                                <div class="col-8 pl-3">
+                                    <div class="content" *ngFor="let pd of showTeamMembers_PD"> {{ pd.user.lastName }}
+                                        {{ pd.user.firstName }}</div>
+                                    <div class="content" *ngIf="showTeamMembers_PD.length == 0"><i
+                                            class="not-found-content">{{'global_no-infor' | translate}}</i></div>
+                                </div>
+                            </div>
+                            <div class="row">
+                                <div class="col-4">
+                                    <label class="title">{{'inspection-team-diary-team-member-tv' | translate}}:</label>
+                                </div>
+                                <div class="col-8 pl-3">
+                                    <div class="content" *ngFor="let tv of showTeamMembers_TV"> {{ tv.user.lastName }}
+                                        {{ tv.user.firstName }}</div>
+                                    <div class="content" *ngIf="showTeamMembers_TV.length == 0"><i
+                                            class="not-found-content">{{'global_no-infor' | translate}}</i></div>
+                                </div>
+                            </div>
+                            <div class="row">
+                                <div class="col-4">
+                                    <label class="title">{{'inspection-team-diary-team-supervisor' |
+                                        translate}}:</label>
+                                </div>
+                                <div class="col-8 pl-3">
+                                    <div class="content" *ngFor="let tv of showteamSupervisors_TD"> {{ tv.user.lastName }}
+                                        {{ tv.user.firstName }}</div>
+                                    <div class="content" *ngIf="showteamSupervisors_TD.length == 0"><i class="not-found-content">{{'global_no-infor' |
+                                            translate}}</i></div>
+                                </div>
+                            </div>
+                            <!-- <view-detail [objFields]="objFields" [notShowFields]="hiddenObjFields" [data]="showingData"></view-detail> -->
+
+                        </div>
+                    </div>
+                </div>
+                <div class="col-7 pl-2 pr-2">
+                    <div class="group-infor">
+                        <label class="group-label">{{"inspection-team-diary-min" | translate}}</label>
+                        <div class="group-right-items">
+                            <button class="btn btn-success" *ngIf="
+                                                    checkPermission(
+                                                        currentObjClass,
+                                                        PERMISSION_CREATE_TYPE
+                                                    )
+                                                " (click)="handleExportReport()">
+                                <i class="mdi mdi-microsoft-excel"></i>
+                                {{ "inspection-team-diary-export-report" | translate }}
+                            </button>
+                            <button class="btn btn-primary" *ngIf="
+                                                    checkPermission(
+                                                        currentObjClass,
+                                                        PERMISSION_CREATE_TYPE
+                                                    )
+                                                " (click)="handleGoToCreatePage()">
+                                <i class="mdi mdi-plus"></i>
+                                {{ "global_create" | translate }}
+                            </button>
+                        </div>
+
+                        <div class="group-content" *ngIf="totalData > 0">
+                            <table class="table table-striped">
+                                <thead>
+                                    <tr>
+                                        <th class="middle-vertical">
+                                            {{ "global_action" | translate }}
+                                        </th>
+                                        <th style="height: 40px; width: 15%;">{{'inspection-team-diary-period' | translate}}</th>
+
+                                        <th>{{'inspection-team-diary-content' | translate}}</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr *ngFor="let data of showingData">
+                                        <td class="middle-vertical">
+                                            <button class="btn btn-action" *ngIf="
+                                                        checkPermission(
+                                                            currentObjClass,
+                                                            PERMISSION_UPDATE_TYPE
+                                                        )
+                                                    " title="{{
+                                                        'global_edit'
+                                                            | translate
+                                                    }}" (click)="
+                                                        handleGoToEditPage(data)
+                                                    ">
+                                                <span class="mdi mdi-pencil text-primary"></span>
+                                            </button>
+                                            <button class="btn btn-action" *ngIf="
+                                                        checkPermission(
+                                                            currentObjClass,
+                                                            PERMISSION_DELETE_TYPE
+                                                        )
+                                                    " title="{{
+                                                        'global_delete'
+                                                            | translate
+                                                    }}" (click)="
+                                                        handleOpenDeleteModal(
+                                                            data
+                                                        )
+                                                    ">
+                                                <span class="mdi mdi-delete text-danger"></span>
+                                            </button>
+                                        </td>
+                                        <td *ngIf="data.inspectionPeriod">{{ data.inspectionPeriod }}</td>
+                                        <td *ngIf="!data.inspectionPeriod"><i class="not-found-content">{{'global_no-infor' | translate}}</i></td>
+
+
+
+                                        <td>
+                                            {{ data.contents }}
+                                        </td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                        <div class="group-content" *ngIf="totalData == 0">
+                            <i class="not-found-content">{{'global_not-found' | translate}}</i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+        </div>
+        <div class="card-footer">
+            <div *ngIf="totalData > 0">
+                <ngb-pagination [(page)]="page" (pageChange)="handleChangePage($event)" [pageSize]="pageSize"
+                    [collectionSize]="totalData" [boundaryLinks]="true" [maxSize]="5" [rotate]="true" [ellipses]="false"
+                    aria-label="Default pagination" class="pt-3 pagination-rounded d-flex justify-content-end">
+                </ngb-pagination>
+            </div>
+        </div>
+    </div>
+</div>
+<confirm-modal (onClick)="handleSubmitDelete($event)" [title]="title" [content]="subTitle"
+    [type]="modalType"></confirm-modal>

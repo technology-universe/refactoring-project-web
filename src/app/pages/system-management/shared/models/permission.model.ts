@@ -1,5 +1,6 @@
 import { DistrictModel } from '@app/shared/models/main.model';
 import { UsersModel } from '../models/user.model';
+import { FuncModuleCode } from '@app/shared/enums/func-module-code.enum';
 
 export class GroupPermissionModel {
   id: string;
@@ -89,7 +90,7 @@ export class UserPermissionActionModel {
 export class ObjClassModel {
   ​​​code: string;
   createdAt: string;
-  funcModuleCode: string;
+  funcModuleCode?: FuncModuleCode;
   hasPerm: number; ​​
   hasShape: number;  ​​
   iconUrl: string;  ​​

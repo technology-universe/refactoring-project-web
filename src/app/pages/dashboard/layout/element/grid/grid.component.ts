@@ -1,18 +1,16 @@
-import { DatePipe, DecimalPipe } from '@angular/common';
+import { DatePipe } from '@angular/common';
 import { Component, Input, OnInit } from '@angular/core';
-import { Basic } from '@app/core/lib/basic';
 import { AuthService } from '@app/core/services/auth/auth.service';
-import { BasicService } from '@app/core/services/basic/basic.service';
+import { DynamicService } from '@app/core/services/dynamic/dynamic.service';
 import { LayerListService } from '@app/core/services/layerlist/layerlist.service';
 import { SearchService } from '@app/pages/maps/data-management-ol/shared/services/search.service';
-import { ObjField } from '@app/pages/report-form/shared/models/bp.model';
-import { ComponentFilterType } from '@app/shared/enums/component-type.enum';
+import { ModelType } from '@app/shared/enums/model-type.enum';
 import { ComponentModel } from '@app/shared/models/component.model';
 import {
   ApiReturnModel,
   ListPagingModel,
 } from '@app/shared/models/global.model';
-import { ObjClassModel, ObjectFieldModel } from '@app/shared/models/main.model';
+import { ObjectFieldModel } from '@app/shared/models/main.model';
 import { PerfectScrollbarConfigInterface } from 'ngx-perfect-scrollbar';
 import { ToastrService } from 'ngx-toastr';
 
@@ -43,14 +41,17 @@ export class GridComponent implements OnInit {
   pageSize = 10;
   sortBy = 'createdAt';
   sortOrder = 'asc';
-  totalRecords = 0;
-  listData: any = [];
+  totalRecords = 3;
+  listData: any = Array(3)
+    .fill(null)
+    .map((x, i) => i + 1);
   title = '';
   subTitle = '';
   searchKey = '';
 
   objClassCode: string;
   objClassSubCode: string;
+  objClassType: ModelType;
   listShowingObjFieldCode: string[] = [];
   fromDateString: string;
   toDateString: string;
@@ -63,9 +64,8 @@ export class GridComponent implements OnInit {
     private _searchService: SearchService,
     private _authService: AuthService,
     private _toastrService: ToastrService,
-    private _basicService: BasicService,
     private _layerListService: LayerListService,
-    private _decimalPipe: DecimalPipe,
+    private _dynamicService: DynamicService,
     private _datePipe: DatePipe
   ) {}
 
@@ -79,6 +79,7 @@ export class GridComponent implements OnInit {
       : null;
     this.objClassCode = dataSource?.objClassCode ?? '';
     this.objClassSubCode = dataSource?.objClassSubCode ?? '';
+    this.objClassType = dataSource?.objClassType;
     this.listShowingObjFieldCode = dataSource?.listObjFieldCode ?? [];
 
     const fromDate = this.filterCondition?.value?.[0];
@@ -110,63 +111,89 @@ export class GridComponent implements OnInit {
   //#region Data
 
   private _loadData() {
-    if (!this.objClassCode) return;
+    if (!this.objClassCode || !this.filterCondition) return;
 
-    this._searchService
-      .searchListPagingFromTo(
-        this.objClassCode,
-        this.objClassSubCode,
-        this.page,
-        this.sortOrder,
-        this.sortBy,
-        this.fromDateString,
-        this.toDateString,
-        this.searchKey
-      )
-      .subscribe(
-        (rs) => {
-          const result = rs as ApiReturnModel;
-          if (result.code === 0) {
-            const data = result.data as ListPagingModel;
-            if (result.code == 0) {
-              this.totalRecords = data.totalElements;
-              this.listData = data.content;
-            } else {
-              if (!this._authService.checkInvalidResponse(result))
-                this._toastrService.error(result.message);
+    const api =
+      this.objClassType === ModelType.Dynamic
+        ? this._dynamicService.getListPagingObject(
+            this.page,
+            this.pageSize,
+            this.sortBy,
+            this.sortOrder,
+            this.objClassCode,
+            this.objClassSubCode,
+            '',
+            this.searchKey,
+            {
+              fromDate: this.fromDateString ?? '',
+              toDate: this.toDateString ?? '',
             }
+          )
+        : this._searchService.searchListPagingFromTo(
+            this.objClassCode,
+            this.objClassSubCode,
+            this.page,
+            this.sortOrder,
+            this.sortBy,
+            this.fromDateString ?? '',
+            this.toDateString ?? '',
+            this.searchKey
+          );
+    api.subscribe(
+      (rs) => {
+        const result = rs as ApiReturnModel;
+        if (result.code === 0) {
+          const data = result.data as ListPagingModel;
+          if (result.code == 0) {
+            this.totalRecords = data.totalElements;
+            this.listData = data.content;
+          } else {
+            if (!this._authService.checkInvalidResponse(result))
+              this._toastrService.error(result.message);
           }
-        },
-        (error) => {
-          this._toastrService.error(error.message);
         }
-      );
+      },
+      (error) => {
+        this._toastrService.error(error.message);
+      }
+    );
   }
 
   private _getListObjectField() {
     if (!this.objClassCode) return;
 
-    this._layerListService
-      .getLayerFieldsWithSearch(this.objClassCode, this.objClassSubCode, '')
-      .subscribe(
-        (rs) => {
-          const result = rs as ApiReturnModel;
-          if (result.code == 0) {
-            this.listObjField = result.data as ObjectFieldModel[];
-            this.listObjField = this.listObjField?.filter((objField) =>
-              this.listShowingObjFieldCode?.includes(objField?.code)
-            );
+    const api =
+      this.objClassType === ModelType.Dynamic
+        ? this._dynamicService.getListViewObjectField(
+            'seqNum',
+            'asc',
+            this.objClassCode,
+            'true'
+          )
+        : this._layerListService.getLayerFieldsWithSearch(
+            this.objClassCode,
+            this.objClassSubCode,
+            ''
+          );
+    api.subscribe(
+      (rs) => {
+        const result = rs as ApiReturnModel;
+        if (result.code == 0) {
+          this.listObjField = result.data as ObjectFieldModel[];
+          this.listObjField = this.listObjField?.filter((objField) =>
+            this.listShowingObjFieldCode?.includes(objField?.code)
+          );
 
-            this._loadData();
-          } else {
-            if (!this._authService.checkInvalidResponse(result))
-              this._toastrService.error(result.message);
-          }
-        },
-        (error) => {
-          this._toastrService.error(error.message);
+          this._loadData();
+        } else {
+          if (!this._authService.checkInvalidResponse(result))
+            this._toastrService.error(result.message);
         }
-      );
+      },
+      (error) => {
+        this._toastrService.error(error.message);
+      }
+    );
   }
 
   //#endregion

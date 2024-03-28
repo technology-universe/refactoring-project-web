@@ -44,7 +44,6 @@ export class FileStatusComponent implements OnInit {
     modalType: string;
     isHide: boolean
     lgspList: LgspFileStatus[] = []
-    isLoading: boolean;
     isSearch: boolean = false;
     @ViewChild(ConfirmSyncModalComponent) notifyModal;
 
@@ -105,22 +104,19 @@ export class FileStatusComponent implements OnInit {
                 this.lgspList = rs as LgspFileStatus[]
                 this.notify()
 
-                this.notifyModal.open();
-                this.isLoading = false;    
+                this.notifyModal.open();  
             }
             else {
-                this.isLoading = false;
                 if (!this.authService.checkInvalidResponse(result)) this.toast.error(this.translate.instant('category-sync-error'));
             }
         })
 
-        setTimeout(() => {
-            if (this.lgspList.length == 0) {
-                sub.unsubscribe()
-                this.isLoading = false;
-                this.toast.error(this.translate.instant('category-sync-error'));
-            }
-        }, 30000);
+        // setTimeout(() => {
+        //     if (this.lgspList.length == 0) {
+        //         sub.unsubscribe()
+        //         this.toast.error(this.translate.instant('category-sync-error'));
+        //     }
+        // }, 30000);
     }
     // 
     async submit() {
@@ -265,7 +261,6 @@ export class FileStatusComponent implements OnInit {
     }
 
     syncConfig() {
-        this.isLoading = true
         this.getListFromLgspDVC()
     }
 }

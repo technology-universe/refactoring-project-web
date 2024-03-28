@@ -2,12 +2,14 @@ import { DatePipe } from '@angular/common';
 import { Component, Input, OnInit } from '@angular/core';
 import { AuthService } from '@app/core/services/auth/auth.service';
 import { DashboardService } from '@app/core/services/dashboard/dashboard.service';
+import { MainService } from '@app/core/services/main/main.service';
 import {
   ComponentDataSourceType,
   ComponentFilterType,
 } from '@app/shared/enums/component-type.enum';
 import { ComponentModel } from '@app/shared/models/component.model';
 import { ApiReturnModel } from '@app/shared/models/global.model';
+import { ObjClassModel } from '@app/shared/models/main.model';
 import { ToastrService } from 'ngx-toastr';
 
 @Component({
@@ -33,6 +35,7 @@ export class CardComponent implements OnInit {
 
   label: string = '';
   value: number = 0;
+  dataSource: any;
 
   //#endregion
 
@@ -42,6 +45,7 @@ export class CardComponent implements OnInit {
     private _dashboardService: DashboardService,
     private _authService: AuthService,
     private _toastrService: ToastrService,
+    private _mainService: MainService,
     private _datePipe: DatePipe
   ) {}
 
@@ -52,32 +56,14 @@ export class CardComponent implements OnInit {
   ngOnInit(): void {
     this.label = this.data?.title;
 
-    const dataSource = this.data?.dataSource
+    this.dataSource = this.data?.dataSource
       ? JSON.parse(this.data?.dataSource)
       : null;
-    const objClassId = dataSource?.objClassId;
-    const objFieldId = dataSource?.objFieldId;
-    const type =
-      this.filterCondition?.type === ComponentFilterType.Date
-        ? ComponentFilterType.Day
-        : this.filterCondition?.type;
-    const fromDate = this.filterCondition?.value?.[0];
-    const toDate = this.filterCondition?.value?.[1];
-    const refresh = this.filterCondition?.refresh ?? false;
+    const objClassId = this.dataSource?.objClassId;
 
-    if (!objClassId || !objFieldId || !type || !fromDate || !toDate) return;
-
-    const fromDateString = this._datePipe.transform(fromDate, 'yyyy/MM/dd');
-    const toDateString = this._datePipe.transform(toDate, 'yyyy/MM/dd');
-
-    this._getCardDataSource(
-      objClassId,
-      objFieldId,
-      type,
-      fromDateString,
-      toDateString,
-      refresh
-    );
+    const componentType = this.data?.type?.code;
+    if (!componentType || !objClassId) return;
+    this._getDetailObjClass(objClassId);
   }
 
   //#endregion
@@ -88,8 +74,46 @@ export class CardComponent implements OnInit {
 
   //#region Data
 
+  private _getDetailObjClass(id) {
+    this._mainService.getDetailObjClass(id).subscribe(
+      (response) => {
+        const result = response as ApiReturnModel;
+        const objClass =
+          result?.code == 0 ? (result.data as ObjClassModel) : null;
+        if (!objClass) return;
+
+        const type =
+          this.filterCondition?.type === ComponentFilterType.Date
+            ? ComponentFilterType.Day
+            : this.filterCondition?.type;
+        const fromDate = this.filterCondition?.value?.[0];
+        const toDate = this.filterCondition?.value?.[1];
+        const refresh = this.filterCondition?.refresh ?? false;
+
+        if (!type || !fromDate || !toDate) return;
+
+        const fromDateString = this._datePipe.transform(fromDate, 'yyyy/MM/dd');
+        const toDateString = this._datePipe.transform(toDate, 'yyyy/MM/dd');
+
+        this._getCardDataSource(
+          id,
+          objClass.type,
+          this.dataSource.objFieldId,
+          type,
+          fromDateString,
+          toDateString,
+          refresh
+        );
+      },
+      (error) => {
+        this._toastrService.error(error.message);
+      }
+    );
+  }
+
   private _getCardDataSource(
     objClassId,
+    objClassType,
     objFieldId,
     filterType,
     fromDate,
@@ -99,6 +123,7 @@ export class CardComponent implements OnInit {
     this._dashboardService
       .getDataSource(
         objClassId,
+        objClassType,
         objFieldId,
         filterType,
         fromDate,

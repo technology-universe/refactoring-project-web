@@ -66,15 +66,6 @@
   <div class="card-body pr-0" [hidden]="_isMinimizePopup">
     <perfect-scrollbar class="scrollView" [config]="scrollbarConfig">
       <div class="text-center">
-        <ng-container *ngFor="let child of linkTable">
-          <button
-            class="btn btn-{{ child.btnColor }} p-1"
-            title="Xem liên kết {{ child.name }}"
-            (click)="handleOpenLinkTableModal(child)"
-          >
-            <span class="{{ child.iconCode }}"></span>
-          </button>
-        </ng-container>
         <ng-container *ngFor="let child of linkTableDynamic">
           <button
             class="btn btn-light p-1"

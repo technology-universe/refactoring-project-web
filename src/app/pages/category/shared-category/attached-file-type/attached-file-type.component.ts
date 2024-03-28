@@ -40,7 +40,6 @@ export class AttachedFileTypeComponent implements OnInit {
     subTitle: string;
     modalType: string;
     modalSize: string
-    isLoading: boolean
     isHide: boolean = true
     isSearch: boolean = false;
     lgspList: any
@@ -111,7 +110,6 @@ export class AttachedFileTypeComponent implements OnInit {
                 token = result.data
             }
             else {
-                this.isLoading = false;
                 if (!this.authService.checkInvalidResponse(result)) this.toast.error(this.translate.instant('category-sync-error'));
             }
         })
@@ -131,14 +129,12 @@ export class AttachedFileTypeComponent implements OnInit {
 
     async getListFromLgspMC_SCT() {
         if (this.listAdmstrProceds) {
-            this.isLoading = true
             this.lgspList = []
             await Promise.all(this.listAdmstrProceds.map(async x => {
                 await this.getListFromLgspWithAdmstrProcedCode(x.code)
             }))
             this.notify()
             this.notifyModal.open();
-            this.isLoading = false;
         }
         
         // setTimeout(() => {
@@ -301,7 +297,6 @@ export class AttachedFileTypeComponent implements OnInit {
     }
 
     syncConfig() {
-        this.isLoading = true
         this.getListFromLgspMC_SCT()
     }
 }

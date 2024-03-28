@@ -14,12 +14,12 @@ import TileSource from 'ol/source/Tile';
 import VectorSource from 'ol/source/Vector';
 import VectorLayer from 'ol/layer/Vector';
 import { Draw } from 'ol/interaction';
-import { MapOLService } from '@app/core/map-ol/services/map.service';
+import { MapService } from '@app/core/map/services/map.service';
 import { MultiPolygon, Point, Polygon } from 'ol/geom';
-import * as StyleConstant from '@app/core/map-ol/constants/style.const';
-import { DrawType } from '@app/core/map-ol/enums/drawType';
+import * as StyleConstant from '@app/core/map/constants/style.const';
+import { DrawType } from '@app/core/map/enums/drawType';
 import { Coordinate } from 'ol/coordinate';
-import { SRID } from '@app/core/map-ol/constants/srid.const';
+import { SRID } from '@app/core/map/constants/srid.const';
 import { MapLib } from '@app/core/lib/map';
 import { TranslateService } from '@ngx-translate/core';
 import { ToastrService } from 'ngx-toastr';
@@ -67,7 +67,7 @@ export class MapComponent implements AfterViewInit {
   //#region Constructor
 
   constructor(
-    private mapService: MapOLService,
+    private mapService: MapService,
     private _translateService: TranslateService,
     private _toastrService: ToastrService
   ) {}

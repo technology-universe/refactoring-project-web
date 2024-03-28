@@ -2,11 +2,14 @@ import { NationalityModel } from "@app/pages/category/shared/models/nationality.
 import { ShapeModel } from "./global.model";
 import { LogicType } from '../enums/logic-type.enum';
 import { ModelType } from '../enums/model-type.enum';
+import { FuncModuleCode } from '../enums/func-module-code.enum';
+import { FormType } from '../enums/form-type.enum';
 
 export class ObjClassModel {
     code: string;
+    codeOnDb?: string;
     createdAt: string;
-    funcModuleCode: string;
+    funcModuleCode?: FuncModuleCode;
     hasPerm: number;
     hasShape: number;
     iconUrl: string;
@@ -17,7 +20,8 @@ export class ObjClassModel {
     shapeType: string;
     subCode: string;
     extra: string;
-    type?: ModelType
+    type?: ModelType;
+    formType?: FormType;
 }
 
 export class ObjectFieldModel {

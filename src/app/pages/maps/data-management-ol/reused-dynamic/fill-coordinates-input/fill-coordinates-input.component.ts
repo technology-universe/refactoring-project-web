@@ -1,7 +1,7 @@
 import { Component, OnInit, Output, EventEmitter } from '@angular/core';
 import { FormControl, FormGroup, Validators } from '@angular/forms';
-import { SRID } from '@app/core/map-ol/constants/srid.const';
-import { MapOLService } from '@app/core/map-ol/services/map.service';
+import { SRID } from '@app/core/map/constants/srid.const';
+import { MapService } from '@app/core/map/services/map.service';
 import { Validator } from '@core/lib/validator';
 import { Coordinate } from 'ol/coordinate';
 
@@ -40,7 +40,7 @@ export class FillCoordinatesInputDynamicComponent implements OnInit {
 
   //#region Constructor
 
-  constructor(private _mapService: MapOLService) {}
+  constructor(private _mapService: MapService) {}
 
   //#endregion
 

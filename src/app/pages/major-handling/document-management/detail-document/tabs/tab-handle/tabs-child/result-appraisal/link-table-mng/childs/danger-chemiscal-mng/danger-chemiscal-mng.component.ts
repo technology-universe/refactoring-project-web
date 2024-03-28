@@ -12,7 +12,7 @@ import { AuthService } from '@core/services/auth/auth.service';
 import { UserPermissionService } from '@core/services/permission/services/user-permission.service';
 import { PermissionType } from '@core/services/permission/enums/permission.enum';
 import { CreateDcForDocComponent } from './create-dc/create-dc.component';
-import { MapOLService } from '@app/core/map-ol/services/map.service';
+import { MapService } from '@app/core/map/services/map.service';
 
 @Component({
   selector: 'danger-chemiscal-mng-modal-for-doc',
@@ -58,7 +58,7 @@ export class DangerChemiscalMngForDocComponent implements OnInit {
   _permissionDeleteType: PermissionType = PermissionType.delete;
 
   constructor(private modalService: NgbModal, private toast: ToastrService, public translate: TranslateService, private layerListService: LayerListService, 
-    private authService: AuthService, private mapService: MapOLService, private userPermService: UserPermissionService) { }
+    private authService: AuthService, private mapService: MapService, private userPermService: UserPermissionService) { }
 
   ngOnInit(): void {
     if (!this.centerPage) this.centerPage = false;

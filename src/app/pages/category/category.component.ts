@@ -724,6 +724,15 @@ export class CategoryComponent implements OnInit {
         this.categorySubTitle = 'category-energy-field-hide-title';
         this.activeUrl = this._PARENT_MENU + 'industry-and-trade/28';
         break;
+      case '/category/industry-and-trade/29':
+        this.categoryTitle = 'category-inspection-field_category_title';
+        this.categorySubTitle = '';
+        break;
+      case '/category/industry-and-trade/29/create':
+        this.categoryTitle = 'category-inspection-field_category_title';
+        this.categorySubTitle = 'category-inspection-field-create';
+        this.activeUrl = '/category/industry-and-trade/29';
+        break;
     }
 
     if (this.activeUrl.includes(this._PARENT_MENU + 'shared/7/update/')) {
@@ -988,6 +997,18 @@ export class CategoryComponent implements OnInit {
       this.categoryTitle = 'category-energy-field_category_title';
       this.categorySubTitle = 'category-energy-field-update';
       this.activeUrl = this._PARENT_MENU + 'industry-and-trade/28';
+    } else if (
+      this.activeUrl.includes('/category/industry-and-trade/29/detail/')
+    ) {
+      this.categoryTitle = 'category-inspection-field_category_title';
+      this.categorySubTitle = 'category-inspection-field-detail';
+      this.activeUrl = '/category/industry-and-trade/29';
+    } else if (
+      this.activeUrl.includes('/category/industry-and-trade/29/update/')
+    ) {
+      this.categoryTitle = 'category-inspection-field_category_title';
+      this.categorySubTitle = 'category-inspection-field-update';
+      this.activeUrl = '/category/industry-and-trade/29';
     }
   }
 

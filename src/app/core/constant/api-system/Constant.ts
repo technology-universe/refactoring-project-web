@@ -191,7 +191,7 @@ export const Constant = {
     DASHBOARD_COMPONENT_GET_LIST_PAGING: 'component/listPaging?pageIndex={pageIndex}&pageSize={pageSize}&sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}',
     DASHBOARD_COMPONENT_GET_BY_DASHBOARD: 'component/bydashboard?dashboardId={dashboardId}',
     DASHBOARD_COMPONENT_CRUD: 'component/{id}',
-    DASHBOARD_COMPONENT_GET_DATASOURCE: 'component/GetDataSource?objClassId={objClassId}&objFieldId={objFieldId}&filterType={filterType}&fromDate={fromDate}&toDate={toDate}&componentType={componentType}&refresh={refresh}',
+    DASHBOARD_COMPONENT_GET_DATASOURCE: 'component/GetDataSource?objClassId={objClassId}&objClassType={objClassType}&objFieldId={objFieldId}&filterType={filterType}&fromDate={fromDate}&toDate={toDate}&componentType={componentType}&refresh={refresh}',
 
     // Component color
     DASHBOARD_COMPONENT_COLOR_GET_LIST: 'componentcolor?code={code}&dashboardCode={dashboardCode}',

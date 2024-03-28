@@ -32,7 +32,6 @@
       style="height: 100vh"
     >
       <div [ngClass]="'main-content'">
-        <!-- <app-spinner *ngIf="isLoading"></app-spinner> -->
         <div contentAnimate *ngIf="!isLoading" class="h-100 overflow-auto">
           <router-outlet></router-outlet>
         </div>

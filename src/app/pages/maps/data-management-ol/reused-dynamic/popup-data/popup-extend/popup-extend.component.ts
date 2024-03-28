@@ -3,7 +3,7 @@ import { animate, style, transition, trigger } from '@angular/animations';
 import { PerfectScrollbarConfigInterface } from 'ngx-perfect-scrollbar';
 import { PopupConfig } from '@reused/shared/config/popup.config';
 import { ApiReturnModel } from '@app/shared/models/global.model';
-import { MapOLService } from '@app/core/map-ol/services/map.service';
+import { MapService } from '@app/core/map/services/map.service';
 import { DynamicService } from '@app/core/services/dynamic/dynamic.service';
 import { FuncModuleCode } from '@app/shared/enums/func-module-code.enum';
 
@@ -42,7 +42,7 @@ export class PopupExtendDynamicComponent implements OnInit {
   _popupPosition: string = 'md';
 
   constructor(
-    private mapService: MapOLService,
+    private mapService: MapService,
     private _dynamicService: DynamicService
   ) {}
 

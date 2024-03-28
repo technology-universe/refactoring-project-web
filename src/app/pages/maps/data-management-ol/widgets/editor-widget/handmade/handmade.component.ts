@@ -2,7 +2,7 @@ import { Component, OnInit, Output, EventEmitter, Input } from '@angular/core';
 import { TranslateService } from '@ngx-translate/core';
 import { LayerListModel } from '@shared/models/layerlist.model';
 import { AuthService } from '@core/services/auth/auth.service';
-import { DrawType } from '@app/core/map-ol/enums/drawType';
+import { DrawType } from '@app/core/map/enums/drawType';
 import { MapClickedModel } from '@app/shared/models/global.model';
 import { Coordinate } from 'ol/coordinate';
 import { GlobalVariables } from '@app/core/constant/global-variables';

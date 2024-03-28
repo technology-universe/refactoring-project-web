@@ -1,15 +1,9 @@
 import { Component, OnInit, ViewChild } from '@angular/core';
 import { ComponentModelType } from '@app/shared/enums/component-type.enum';
 import {
-  ComponentModel,
   DashboardModel,
   UserDashboardModel,
 } from '@app/shared/models/component.model';
-import { PermissionService } from '../system-management/shared/services/permission.service';
-import {
-  GroupPermissionModel,
-  UserPermissionModel,
-} from '../system-management/shared/models/permission.model';
 import { AuthService } from '@app/core/services/auth/auth.service';
 import { ToastrService } from 'ngx-toastr';
 import { ApiReturnModel } from '@app/shared/models/global.model';
@@ -19,8 +13,8 @@ import { PubSubService } from '@app/core/services/pub-sub/pub-sub.service';
 import { FilterModalComponent } from './filter-modal/filter-modal.component';
 import { Router } from '@angular/router';
 import { DashboardService } from '@app/core/services/dashboard/dashboard.service';
-import { TranslateService } from '@ngx-translate/core';
 import { DatePipe } from '@angular/common';
+import { HeaderBannerComponent } from './header-banner/header-banner.component';
 
 @Component({
   selector: 'app-dashboard',
@@ -30,6 +24,8 @@ import { DatePipe } from '@angular/common';
 export class DashboardComponent implements OnInit {
   //#region Input, Output
 
+  @ViewChild(HeaderBannerComponent)
+  _headerBannerModal: HeaderBannerComponent;
   @ViewChild(FilterModalComponent)
   _filterModal: FilterModalComponent;
   @ViewChild('dashboard') dashboardHTMLElement: HTMLElement;
@@ -56,10 +52,8 @@ export class DashboardComponent implements OnInit {
   //#region Constructor
 
   constructor(
-    private _permissionService: PermissionService,
     private _authService: AuthService,
     private _toastrService: ToastrService,
-    private _translateService: TranslateService,
     private _pubSubService: PubSubService,
     private _routerService: Router,
     private _dashboardService: DashboardService,
@@ -105,6 +99,7 @@ export class DashboardComponent implements OnInit {
     const data = $event;
     if (!data) return;
 
+    const refresh = true;
     this.filterCondition = data.timeRange;
     this.selectedDashboard = data.selectedDashboard;
 
@@ -118,7 +113,12 @@ export class DashboardComponent implements OnInit {
       filterCondition: JSON.stringify(this.filterCondition),
     } as UserDashboardModel;
 
-    this._upsert(userDashboard, true);
+    this._pubSubService.onReloadRemoteListComponent(this.selectedDashboard);
+    this._pubSubService.onReloadDataComponent(
+      userDashboard.filterCondition,
+      refresh
+    );
+    this._upsert(userDashboard);
   }
 
   handleGoToListPage($event) {
@@ -178,8 +178,21 @@ export class DashboardComponent implements OnInit {
           );
           this._pubSubService.onReloadDataComponent(filterCondition, false);
         } else {
-          if (!this._authService.checkInvalidResponse(result))
-            this._toastrService.error(result.message);
+          this.selectedDashboard = this.listDashboard?.[0];
+          const datepickerType = this._headerBannerModal?.datepickerType;
+          const datepickerValue = this._headerBannerModal?.getDatepickerValue();
+          const filterCondition = {
+            type: datepickerType,
+            value: datepickerValue,
+          };
+
+          this._pubSubService.onReloadRemoteListComponent(
+            this.selectedDashboard
+          );
+          this._pubSubService.onReloadDataComponent(
+            JSON.stringify(filterCondition),
+            false
+          );
         }
       },
       (error) => {
@@ -188,19 +201,11 @@ export class DashboardComponent implements OnInit {
     );
   }
 
-  private _upsert(data: UserDashboardModel, refresh: boolean) {
+  private _upsert(data: UserDashboardModel) {
     this._dashboardService.upsertUserDashboard(data).subscribe(
       (rs) => {
         const result = rs as ApiReturnModel;
-        if (result.code == 0) {
-          this.selectedDashboard = result?.data?.dashboard;
-          const filterCondition = result?.data?.filterCondition;
-
-          this._pubSubService.onReloadRemoteListComponent(
-            this.selectedDashboard
-          );
-          this._pubSubService.onReloadDataComponent(filterCondition, refresh);
-        } else {
+        if (result.code != 0) {
           if (!this._authService.checkInvalidResponse(result))
             this._toastrService.error(result.message);
         }

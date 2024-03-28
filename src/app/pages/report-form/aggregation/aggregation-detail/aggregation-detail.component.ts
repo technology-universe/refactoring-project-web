@@ -9,6 +9,11 @@ import { ToastrService } from 'ngx-toastr';
 import { ReportService } from '../../shared/services/report.service';
 import { SampleSaveModalComponent } from '../sample-save-modal/sample-save-modal.component';
 import { ViewSampleComponent } from '../view-sample/view-sample.component';
+import { ApiReturnModel, ListPagingModel } from '@app/shared/models/global.model';
+import { ObjectFieldModel } from '@app/shared/models/main.model';
+import { DynamicService } from '@app/core/services/dynamic/dynamic.service';
+import { LayerListService } from '@app/core/services/layerlist/layerlist.service';
+import { ObjectFieldShowType } from '@app/shared/enums/object-field-show-type.enum';
 
 @Component({
   selector: 'app-aggregation-detail',
@@ -26,7 +31,7 @@ export class AggregationDetailComponent implements OnInit {
   objectData = ["businessName", "valueField"];
   page: number = 1;
   pageSize: number = 10;
-  collectionSize: number;
+  collectionSize: number = 0;
   size = 'lg';
   src: any;
   searchKey: string = "";
@@ -35,10 +40,22 @@ export class AggregationDetailComponent implements OnInit {
 
   disableAggregate: boolean = true;
   reportTemplateCode: string = '';
+  reportFormTypeCode: string = '';
   businessCodeArr: string = '';
   dsHeader: any = [];
   dsValue: any = [];
   ds: any = [];
+
+  objFields: ObjectFieldModel[] = [];
+  _notShowingEditorFields: string[] = [
+    'code',
+    'businesscode',
+    'reporttype',
+    'periodcode',
+    'reporttemplatecode',
+    'objclassitdcode',
+    'reportformtypecode',
+  ];
 
   scrollbarBody: PerfectScrollbarConfigInterface = { suppressScrollX: false };
   scrollbarConfig: PerfectScrollbarConfigInterface = { suppressScrollX: false };
@@ -51,18 +68,25 @@ export class AggregationDetailComponent implements OnInit {
     public basicService: BasicService,
     private authService: AuthService,
     public translate: TranslateService,
-    public activatedRoute: ActivatedRoute) {
+    public activatedRoute: ActivatedRoute,
+    private _dynamicService: DynamicService,
+    private _layerListService: LayerListService) {
     this.activatedRoute.queryParams.subscribe(params => {
       this.reportTemplateCode = '';
       this.businessCodeArr = '';
       this.reportTemplateCode = params.reportTemplateCode;
       this.businessCodeArr = params.businessCodeArr;
+      this.reportFormTypeCode = params.reportFormTypeCode;
     });
   }
 
   public ngOnInit() {
-    this.getBusinessList();
-    this.getAggregationDetail();
+    if (!this.reportFormTypeCode) {
+      this.getBusinessList();
+      this.getAggregationDetail();
+    } else {
+      this._loadObjFields();
+    }
   }
 
   openModal(code, name) {
@@ -108,13 +132,25 @@ export class AggregationDetailComponent implements OnInit {
   }
 
   changePage() {
-    this.collectionSize = this.dataTableFilter.length;
-    this.dataTable = this.dataTableFilter.map((user, i) => ({ id: i + 1, ...user }))
-      .slice((this.page - 1) * this.pageSize, (this.page - 1) * this.pageSize + this.pageSize);
+    if (!this.reportFormTypeCode) {
+      this.collectionSize = this.dataTableFilter.length;
+      this.dataTable = this.dataTableFilter.map((user, i) => ({ id: i + 1, ...user }))
+        .slice((this.page - 1) * this.pageSize, (this.page - 1) * this.pageSize + this.pageSize);
+    } else {
+      this.getDynamicBusinessList();
+    }
   }
 
   search(event) {
     let a = decodeURI(event.search_string);
+
+    if (this.reportFormTypeCode) {
+      this.page = 1
+      this.searchKey = a;
+      this.getDynamicBusinessList();
+      return;
+    }
+
     let sear = a.trim().toLowerCase();
     if (a == '') {
       this.dataTableFilter = this.allDataTable;
@@ -211,5 +247,50 @@ export class AggregationDetailComponent implements OnInit {
     //   }
     // }
   }
-  
+
+  getDynamicBusinessList() {
+    this.disableAggregate = false;
+    const businessCodeArrQuery = this.businessCodeArr ? 'businessCode__il__' + this.businessCodeArr?.replace(',', ';') : '';
+    this._dynamicService.getListPagingObject(this.page, this.pageSize, 'code', 'asc', 'InformationReport', '', '', this.searchKey, { reportTemplateCode: this.reportTemplateCode, advancedFilter: businessCodeArrQuery }).subscribe(res => {
+      const rs = res as ApiReturnModel;
+      if (rs.code == 0) {
+        const data = rs.data as ListPagingModel;
+        this.allDataTable = data.content ?? [];
+        this.dataTableFilter = this.allDataTable;
+        this.dataTable = this.dataTableFilter;
+        this.collectionSize = data.totalElements;
+      }
+      else {
+        if (!this.authService.checkInvalidResponse(rs)) this.toast.error(rs.message);
+      }
+    }, error => {
+      this.toast.error(error.message);
+    });
+  }
+
+  private _loadObjFields() {
+    this._layerListService.getLayerFields('InformationReport', '').subscribe(
+      (rs) => {
+        let result = rs as ApiReturnModel;
+        if (result.code == 0) {
+          this.objFields = result.data as ObjectFieldModel[];
+          this.objFields = this.objFields.filter(objField => objField?.[ObjectFieldShowType.List]);
+          this.getDynamicBusinessList();
+        } else {
+          if (!this.authService.checkInvalidResponse(result))
+            this.toast.error(result.message);
+        }
+      },
+      (error) => {
+        this.toast.error(error.message);
+      }
+    );
+  }
+
+  getShowColumns() {
+    return this.objFields?.filter(
+      (objField) =>
+        !this._notShowingEditorFields.includes(objField.code?.toLowerCase())
+    );
+  }
 }

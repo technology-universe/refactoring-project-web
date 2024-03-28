@@ -63,12 +63,12 @@ export class SelectboxMultiChoiceV1Component implements OnInit {
 
   onCheck(data, isCheck: boolean){    
     if (data.code === this.itemAllValue.code) {
-      this.returnData = (isCheck) ? this.showingData.filter(i => this.getBusinessCode(i) != data.code) : [];
+      this.returnData = (isCheck) ? this.showingData.filter(i => i.businessCode != data.businessCode) : [];
     } else {
       if (isCheck) {
         this.returnData.push(data);
       } else {
-        this.returnData = this.returnData.filter(i => this.getBusinessCode(i) != data.code);
+        this.returnData = this.returnData.filter(i => i.businessCode != data.businessCode);
       }
     }
     this.currentValue = this.returnData;
@@ -102,7 +102,8 @@ export class SelectboxMultiChoiceV1Component implements OnInit {
     this.showingData = [];
     for (let item of this.dropdownData){
       let name = item.name as string;
-      if (name.toLowerCase().includes(key.toLowerCase())) this.showingData.push(item);
+      let businessCode = item.businessCode as string;
+      if (name?.toLowerCase()?.includes(key?.toLowerCase()) || businessCode?.toLowerCase()?.includes(key?.toLowerCase())) this.showingData.push(item);
     }
   }
 }

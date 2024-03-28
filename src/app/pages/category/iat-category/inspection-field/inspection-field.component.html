@@ -1,0 +1,76 @@
+<div class="detail-page">
+    <div class="row">
+        <div class="col-12">
+            <div class="group-right-items row">
+                <form class="app-search mr-2">
+                    <div class="position-relative">
+                        <searchbox [id]='"searchfield"' [value]="searchKey" (onSearch)="search($event)"></searchbox>
+                    </div>
+                </form>
+                <button class="btn btn-primary btnHeader" *ngIf="checkPermission(currentObjClass, _permissionCreateType)" (click)="handleCreate()"><i class="mdi mdi-plus"></i>
+                    {{"global_create" |
+                    translate}}</button>
+            </div>
+        </div>
+    </div>
+    
+    <div class="row mt-4">
+        <div class="col-12 text-right">
+            <span class="badge---badge-success"><b class="font-8">{{'global_amount' | translate }} : {{totalData}}</b></span>
+        </div>
+        <div class="col-12">
+            <div class="table-responsive">
+                <perfect-scrollbar [config]="scrollbarConfig" style="height: calc(100vh - 19.5em);" *ngIf="totalData > 0">
+                    <table class="table table-hover fixed-width table-bordered">
+                        <thead class="table-light">
+                            <tr class="header-table-fix">
+                                <th>{{'category-inspection-field-name' | translate}}</th>
+                                <th>{{'category-inspection-field-objclass' | translate}}</th>
+                                <th *ngIf="checkPermission(currentObjClass, _permissionUpdateType) || checkPermission(currentObjClass, _permissionDeleteType)"
+                                    class="text-center row-w-100">{{'global_action' | translate}}</th>
+                            </tr>
+                        </thead>
+                        <tbody *ngIf="inspectionFieldList.length > 0">
+                            <tr *ngFor="let field of inspectionFieldList">
+                                <td *ngIf="field.name" style="height: 45px;">{{field.name}}</td>
+                                <td *ngIf="!field.name" style="height: 45px;" class="not-found-content"><i>{{'global_no-infor' | translate}}</i></td>
+
+                                <td *ngIf="field.objClasses.length > 0">
+                                    <ul>
+                                        <li  *ngFor="let objClass of field.objClasses">
+                                            {{ objClass.name }}
+                                        </li>   
+                                    </ul>
+                                </td>
+                                <td *ngIf="field.objClasses.length == 0" class="not-found-content"><i>{{'global_no-infor' | translate}}</i></td>                                 
+
+                                <td *ngIf="checkPermission(currentObjClass, _permissionUpdateType) || checkPermission(currentObjClass, _permissionDeleteType)"
+                                    class="text-center">
+                                    <button class="btn btn-action" *ngIf="checkPermission(currentObjClass, _permissionUpdateType)"
+                                        title="{{'category-inspection-field-config' | translate}}" 
+                                        (click)="handleConfig(field.id)"><span class="mdi mdi-arrow-right-bold-circle text-warning"></span></button>
+                                    <button class="btn btn-action" *ngIf="checkPermission(currentObjClass, _permissionUpdateType)"
+                                        title="{{'global_edit' | translate}}" (click)="handleEdit(field.id)"><span
+                                            class="mdi mdi-pencil text-primary"></span></button>
+                                    <button class="btn btn-action" *ngIf="checkPermission(currentObjClass, _permissionDeleteType)"
+                                        title="{{'global_delete' | translate}}" (click)="handleDelete(field.id)"><span
+                                            class="mdi mdi-delete text-danger"></span></button>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </perfect-scrollbar>
+                <div class="mt-2" *ngIf="totalData == 0">
+                    <i class="not-found-content">{{'global_not-found' | translate}}</i>
+                </div>
+                <ngb-pagination [(page)]="page" [pageSize]="pageSize" [collectionSize]="totalData"
+                    [boundaryLinks]="true" aria-label="Default pagination"
+                    class="pt-1 pagination-rounded d-flex justify-content-end" [maxSize]="5" [rotate]="true"
+                    [ellipses]="false"
+                    (pageChange)="changePage($event)"></ngb-pagination>
+            </div>
+        </div>
+    </div>
+</div>
+<confirm-modal (onClick)="submit($event)" [title]="title" [content]="subTitle" [type]="modalType"></confirm-modal>
+<app-config-modal (onClick)="updateObjClass()"></app-config-modal>

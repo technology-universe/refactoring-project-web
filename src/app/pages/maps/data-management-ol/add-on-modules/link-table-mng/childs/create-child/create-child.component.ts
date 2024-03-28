@@ -13,7 +13,7 @@ import { ChemistryService } from '@app/pages/category/shared/services/chemistry.
 import { ChemistryModel } from '@app/pages/category/shared/models/category.model';
 import { ConfirmInputModalComponent } from '@reused/confirm-input-modal/confirm-input-modal.component';
 import { Basic } from '@app/core/lib/basic';
-import { MapOLService } from '@app/core/map-ol/services/map.service';
+import { MapService } from '@app/core/map/services/map.service';
 import { ObjectFieldShowType } from '@app/shared/enums/object-field-show-type.enum';
 
 @Component({
@@ -63,7 +63,7 @@ export class CreateChildComponent implements OnInit {
     private layerListService: LayerListService,
     
     private authService: AuthService,
-    private mapService: MapOLService,
+    private mapService: MapService,
     private chemistryService: ChemistryService) { }
 
   ngOnInit(): void {

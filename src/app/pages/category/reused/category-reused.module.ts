@@ -4,11 +4,13 @@ import { SharedModule } from '@shared/shared.module';
 import { ReusedModule } from '@reused/reused.module';
 import { ImportExcelComponent } from './import-excel/import-excel.component'
 import { ExportResultModalComponent } from './export-result-modal/export-result-modal.component'
+import { SelectboxMultiChoiceFieldComponent } from './selectbox-multi-choice-field/selectbox-multi-choice-field.component';
 
 @NgModule({
   declarations: [
     ImportExcelComponent,
-    ExportResultModalComponent
+    ExportResultModalComponent,
+    SelectboxMultiChoiceFieldComponent
   ],
   imports: [
     CommonModule,
@@ -17,7 +19,8 @@ import { ExportResultModalComponent } from './export-result-modal/export-result-
   ], 
   exports: [
     ImportExcelComponent,
-    ExportResultModalComponent
+    ExportResultModalComponent,
+    SelectboxMultiChoiceFieldComponent
   ]
 })
 export class CategoryReusedModule { }

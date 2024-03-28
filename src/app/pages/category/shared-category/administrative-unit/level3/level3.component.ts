@@ -56,7 +56,6 @@ export class Level3Component implements OnInit {
     // ẩn nút chi tiết modal
     isHide: boolean
     // loading
-    isLoading: boolean;
     provinceValue: string
     @ViewChild(ConfirmSyncModalComponent) notifyModal;
     data:any;
@@ -189,21 +188,18 @@ export class Level3Component implements OnInit {
                 this.notify()
 
                 this.notifyModal.open();
-                this.isLoading = false;
             }
             else {
-                this.isLoading = false;
                 if (!this.authService.checkInvalidResponse(result)) this.toast.error(this.translate.instant('category-sync-error'));
             }
         })
 
-        setTimeout(() => {
-            if (this.lgspList.length == 0) {
-                sub.unsubscribe()
-                this.isLoading = false;
-                this.toast.error(this.translate.instant('category-sync-error'));
-            }
-        }, 30000);
+        // setTimeout(() => {
+        //     if (this.lgspList.length == 0) {
+        //         sub.unsubscribe()
+        //         this.toast.error(this.translate.instant('category-sync-error'));
+        //     }
+        // }, 30000);
     }
 
     //
@@ -355,7 +351,6 @@ export class Level3Component implements OnInit {
         this.updateCount = 0
     }
     async syncConfig() {
-        this.isLoading = true
         await this.getAllWard()
         this.getListFromLgspDVC()
     }

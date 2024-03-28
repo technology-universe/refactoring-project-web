@@ -30,6 +30,14 @@ export class TabsRecordDynamicComponent implements OnInit {
     if (data != null) {
       this._statistic = data;
       this._statistic['timeFieldCode'] = data.ColumnDate;
+      this._statistic['districtCode'] =
+        this._statistic?.['districtCode'] === 'all'
+          ? null
+          : this._statistic?.['districtCode'];
+      this._statistic['wardCode'] =
+        this._statistic?.['wardCode'] === 'all'
+          ? null
+          : this._statistic?.['wardCode'];
       this.isShowSelectbox = false;
 
       if (data.criteriaCode) {
@@ -544,6 +552,8 @@ export class TabsRecordDynamicComponent implements OnInit {
     return title;
   }
 
+  //#endregion
+
   // //#region Input, Output
 
   // @Input()
@@ -905,4 +915,5 @@ export class TabsRecordDynamicComponent implements OnInit {
   //     advancedFilter: advancedFilters.join('__AND__'),
   //   };
   // }
+  // //#endregion
 }

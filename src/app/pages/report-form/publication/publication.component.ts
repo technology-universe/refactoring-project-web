@@ -150,8 +150,8 @@ export class PublicationComponent implements OnInit {
         if (result.code == 0) {
           this.layerFields = result.data;
           this.layerFields.forEach((element) => {
-            let convertExtra = JSON.parse(element.extra);
-            if (convertExtra.isColumn > 0) {
+            let convertExtra = element.extra ? JSON.parse(element.extra) : null;
+            if (convertExtra?.isColumn > 0) {
               let objTmp = {
                 code: element.code,
                 name: element.name,

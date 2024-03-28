@@ -12,12 +12,12 @@
 
 <div
   class="card h-100 py-2 text-gray-{{
-    data?.color?.value === 'light' ? '800' : '100'
-  }} border-{{ data?.color?.value }} bg-{{ data?.color?.value }} mb-3"
+    data?.color?.code === 'light' ? '800' : '100'
+  }} border-{{ data?.color?.code }} bg-{{ data?.color?.code }} mb-3"
 >
   <div class="card-header">
     <span class="font-weight-bold text-uppercase text-lg">{{
-      data.title | uppercase
+      data?.name | uppercase
     }}</span>
     <i class="{{ data?.icon }} fa-2x text-gray-300"></i>
   </div>

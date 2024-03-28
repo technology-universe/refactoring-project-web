@@ -13,7 +13,7 @@ import { UserPermissionService } from '@core/services/permission/services/user-p
 import { PermissionType } from '@core/services/permission/enums/permission.enum';
 import { CreateChildComponent } from './create-child/create-child.component';
 import { AutoFormProcess } from '@app/core/lib/auto-form-process';
-import { MapOLService } from '@app/core/map-ol/services/map.service';
+import { MapService } from '@app/core/map/services/map.service';
 import { DecimalPipe } from '@angular/common';
 import { ObjectFieldShowType } from '@app/shared/enums/object-field-show-type.enum';
 
@@ -72,7 +72,7 @@ export class ChildsComponent implements OnInit {
     private translate: TranslateService,
     private layerListService: LayerListService,    
     private authService: AuthService,
-    private mapService: MapOLService,
+    private mapService: MapService,
     private userPermService: UserPermissionService,
     private decimalPipe: DecimalPipe
     ) { }

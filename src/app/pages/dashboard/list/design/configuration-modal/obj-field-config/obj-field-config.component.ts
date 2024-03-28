@@ -10,6 +10,7 @@ import {
 import { PerfectScrollbarConfigInterface } from 'ngx-perfect-scrollbar';
 import { SearchboxComponent } from '@reused/searchbox/searchbox.component';
 import { ObjectFieldModel } from '@app/shared/models/main.model';
+import { ComponentTypeModel } from '@app/shared/models/component.model';
 
 @Component({
   selector: 'obj-field-config',
@@ -51,14 +52,15 @@ export class ObjFieldConfigComponent implements OnInit {
       const name = element?.name?.toLowerCase();
 
       const result =
-        code.includes(searchKeyLowerCase) ||
-        name.includes(searchKeyLowerCase) ||
-        searchKeyLowerCase.includes(code) ||
-        searchKeyLowerCase.includes(name);
+        code?.includes(searchKeyLowerCase) ||
+        name?.includes(searchKeyLowerCase) ||
+        searchKeyLowerCase?.includes(code) ||
+        searchKeyLowerCase?.includes(name);
       return result;
     });
   }
-
+  @Input() componentType: ComponentTypeModel;
+  @Input() selectedObjClassId: string;
   @Input() selectedObjFieldId: string;
 
   @Output() onSelectRow = new EventEmitter<ObjectFieldModel>();

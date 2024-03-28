@@ -11,7 +11,7 @@ import { Basic } from '@app/core/lib/basic';
 import { AuthService } from '@app/core/services/auth/auth.service';
 import { ReportFormService } from '@app/pages/report-form/shared/services/report-form.service';
 import { ReportFormDataTypeModel } from '@app/pages/report-form/shared/models/report-form.model';
-import { RegexType } from '@app/shared/enums/auto-form-regex.enum';
+import { ModelType } from '@app/shared/enums/model-type.enum';
 
 @Component({
   selector: 'create',
@@ -375,7 +375,7 @@ export class CreateComponent implements OnInit {
         return this.apiType2;
       } else {
         const item = this.listApi.find(element => element.code === form.dataSourceCode);
-        return item.api;
+        return item?.api ?? form.dataSourceApi;
       }
     }
     return "";
@@ -486,9 +486,21 @@ export class CreateComponent implements OnInit {
     this.actionFormGroup.get('dataSourceApiL1').setValue('');
     this.actionFormGroup.get('dataSourceCodeL1').setValue('');
   }
-  onChangeSelectbox(event, dataSourceType) {
-    this.actionFormGroup.get('dataSourceCode').setValue(event);
-    this.actionFormGroup.get('dataSourceApi').setValue(`{ReportApiURL}/objField/byCode?classCode=${event}&sortBy=name&level=1`);
+  // onChangeSelectbox(event, dataSourceType) {
+  //   this.actionFormGroup.get('dataSourceCode').setValue(event);
+  //   this.actionFormGroup.get('dataSourceApi').setValue(`{ReportApiURL}/objField/byCode?classCode=${event}&sortBy=name&level=1`);
+  //   this.actionFormGroup.get('dataSourceCodeL1').setValue('');
+  //   this.actionFormGroup.get('dataSourceApiL1').setValue('');
+  // }
+  onChangeSelectboxItem(event, dataSourceType) {
+    const code = event.code;
+    if (event.type === ModelType.Dynamic) {
+      this.actionFormGroup.get('dataSourceCode').setValue(code);
+      this.actionFormGroup.get('dataSourceApi').setValue(`api/doit-api-dynamic/v1/DynamicObj?ObjClassCode=${code}`);
+    } else {
+      this.actionFormGroup.get('dataSourceCode').setValue(code);
+      this.actionFormGroup.get('dataSourceApi').setValue(`{ReportApiURL}/objField/byCode?classCode=${code}&sortBy=name&level=1`);
+    }
     this.actionFormGroup.get('dataSourceCodeL1').setValue('');
     this.actionFormGroup.get('dataSourceApiL1').setValue('');
   }

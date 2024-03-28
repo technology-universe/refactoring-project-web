@@ -46,7 +46,6 @@ export class SectorComponent implements OnInit {
     sortBy: string = 'code'
     sortOrder: string = 'asc'
     isHide: boolean
-    isLoading: boolean;
     isSearch: boolean = false;
     constructor(public authService: AuthService, private routerService: Router, private service: AdmstrProcedSectorService, public toast: ToastrService,
         private basicService: BasicService, public activatedRoute: ActivatedRoute,
@@ -127,36 +126,48 @@ export class SectorComponent implements OnInit {
     }
 
     getListFromLgspDVC() {
-        let sub = this.lgspService.loginDVC_MC().subscribe(res => {
-            let result = res as ApiReturnModel
+        let sub = this.lgspService.getLGSP_DVCQG('LayDanhMucLinhVuc').subscribe(data => {
+            let result = data as ApiReturnModel
             if (result.code == 0) {
-                let body = {
-                    key: "MOTCUA",
-                    secretkey: "AxKENhdZRI/GkWzxmxlOAmGrZdysLUlgyh9p7Y8x5",
-                    DonViID: "3"
-                }
-                this.lgspService.getListFromDVC_MC('WSDanhSachLinhVuc', result.data, body).subscribe(data => {
-                    let result = data["resultObject"]
-                    this.lgspList = JSON.parse(result) as LgspAdmstrProcedSectorModel[]
-                    this.lgspList = this.lgspList.filter(s => s.LinhVucID != '20692')
-                    this.notify()
-                    this.notifyModal.open();
-                    this.isLoading = false;
-                })
+                var rs = JSON.parse(result.data.toString())
+                this.lgspList = rs as LgspAdmstrProcedSectorModel[]
+                this.notify()
+
+                this.notifyModal.open();  
             }
             else {
-                this.isLoading = false;
                 if (!this.authService.checkInvalidResponse(result)) this.toast.error(this.translate.instant('category-sync-error'));
             }
         })
+        // let sub = this.lgspService.loginDVC_MC().subscribe(res => {
+        //     let result = res as ApiReturnModel
+        //     if (result.code == 0) {
+        //         let body = {
+        //             key: "MOTCUA",
+        //             secretkey: "AxKENhdZRI/GkWzxmxlOAmGrZdysLUlgyh9p7Y8x5",
+        //             DonViID: "3"
+        //         }
+        //         this.lgspService.getListFromDVC_MC('WSDanhSachLinhVuc', result.data, body).subscribe(data => {
+        //             let result = data["resultObject"]
+        //             this.lgspList = JSON.parse(result) as LgspAdmstrProcedSectorModel[]
+        //             this.lgspList = this.lgspList.filter(s => s.LinhVucID != '20692')
+        //             this.notify()
+        //             this.notifyModal.open();
+        //             this.isLoading = false;
+        //         })
+        //     }
+        //     else {
+        //         this.isLoading = false;
+        //         if (!this.authService.checkInvalidResponse(result)) this.toast.error(this.translate.instant('category-sync-error'));
+        //     }
+        // })
 
-        setTimeout(() => {
-            if (this.lgspList.length == 0) {
-                sub.unsubscribe()
-                this.isLoading = false;
-                this.toast.error(this.translate.instant('category-sync-error'));
-            }
-        }, 5000);
+        // setTimeout(() => {
+        //     if (this.lgspList.length == 0) {
+        //         sub.unsubscribe()
+        //         this.toast.error(this.translate.instant('category-sync-error'));
+        //     }
+        // }, 30000);
     }
 
     async submit() {
@@ -170,9 +181,8 @@ export class SectorComponent implements OnInit {
         let updateMes = 0
         for (let lgsp of this.lgspList) {
             let data = {
-                'code': lgsp.MaLinhVuc.toString(),
-                'name': lgsp.TenLinhVuc.toString(),
-                'lgspId': lgsp.LinhVucID.toString(),
+                'code': lgsp.MALINHVUC.toString(),
+                'name': lgsp.TENLINHVUC.toString(),
                 'syncStatus': '1',
                 'syncDate': formatDate(new Date(), 'yyyy/MM/dd HH:mm:ss', 'en-US')
             } as AdmstrProcedSectorModel
@@ -189,18 +199,19 @@ export class SectorComponent implements OnInit {
             else {
                 let exist = 0
                 for (let sector of this.listSectorSync) {
-                    if (sector.lgspId == lgsp.LinhVucID) {
+                    if (sector.code == lgsp?.MALINHVUC && sector.name == lgsp?.TENLINHVUC) {
                         exist = 1;
-                        if (!(sector.code == lgsp.MaLinhVuc && sector.name == lgsp.TenLinhVuc)) {
-                            await this.service.update(data, sector.id).then(rs => {
-                                if (rs['code'] == 0) {
-                                    updateMes = 0
-                                }
-                                else {
-                                    updateMes = 1
-                                }
-                            })
-                        }
+                        break;
+                    } else if ((sector.code == lgsp?.MALINHVUC && sector.name != lgsp?.TENLINHVUC) || (sector.code != lgsp?.MALINHVUC && sector.name == lgsp?.TENLINHVUC)) {
+                        exist = 1;
+                        await this.service.update(data, sector.id).then(rs => {
+                            if (rs['code'] == 0) {
+                                updateMes = 0
+                            }
+                            else {
+                                updateMes = 1
+                            }
+                        })
                         break
                     }
                     else {
@@ -230,7 +241,7 @@ export class SectorComponent implements OnInit {
         }
 
         if (this.updateCheck > 0) {
-            if (updateMes == 0 && this.updateCount > 0) {
+            if (updateMes == 0) {
                 this.toast.success(this.translate.instant("category-admstrproced-sector-update-success"));
             }
             else {
@@ -254,13 +265,19 @@ export class SectorComponent implements OnInit {
             }
             else {
                 for (let sector of this.listSectorSync) {
-                    if (sector.lgspId == lgsp.LinhVucID) {
+                    if (sector.code == lgsp?.MALINHVUC && sector.name == lgsp?.TENLINHVUC) {
                         exist = 1;
-                        if (!(sector.code == lgsp.MaLinhVuc && sector.name == lgsp.TenLinhVuc)) {
-                            this.updateCount++
-                            lgsp.PhanLoai = "Cập nhật"
-                            this.notifyModal.listItem.push(lgsp)
-                        }
+                        break;
+                    } else if ((sector.code == lgsp?.MALINHVUC && sector.name != lgsp?.TENLINHVUC) || (sector.code != lgsp?.MALINHVUC && sector.name == lgsp?.TENLINHVUC)) {
+                        exist = 1;
+                        this.updateCount++
+                        lgsp.PhanLoai = "Cập nhật"
+                        this.notifyModal.listItem.push(lgsp)
+                        // if (!(sector.code == lgsp?.MALINHVUC && sector.name == lgsp?.TENLINHVUC)) {
+                        //     this.updateCount++
+                        //     lgsp.PhanLoai = "Cập nhật"
+                        //     this.notifyModal.listItem.push(lgsp)
+                        // }
                         break
                     }
                     else {
@@ -277,10 +294,10 @@ export class SectorComponent implements OnInit {
         }
         this.notifyModal.listItem.sort((a: any, b: any) => (a.PhanLoai < b.PhanLoai ? -1 : 1))
         this.notifyModal.listItem = this.notifyModal.listItem.map(item => ({
-            'ID lĩnh vực': item.LinhVucID,
-            'Mã lĩnh vực': item.MaLinhVuc,
-            'Tên lĩnh vực': item.TenLinhVuc,
-            'Phân loại': item.PhanLoai
+            'Mã lĩnh vực': item?.MALINHVUC,
+            'Tên lĩnh vực': item?.TENLINHVUC,
+            'Mã ngành': item?.MANGANH,
+            'Phân loại': item?.PhanLoai
         }));
         this.title = "warning-conflict-data";
         if (this.createCount == 0 && this.updateCount == 0) {
@@ -298,7 +315,6 @@ export class SectorComponent implements OnInit {
     }
 
     syncConfig() {
-        this.isLoading = true
         this.getListFromLgspDVC()
     }
 }

@@ -11,8 +11,12 @@ import { SampleSaveModalComponent } from '../sample-save-modal/sample-save-modal
 import { ViewSampleComponent } from '../view-sample/view-sample.component';
 import { FileUploadModalComponent } from '@app/reused/file-upload-modal/file-upload-modal.component';
 import { ReportFormService } from '@app/pages/report-form/shared/services/report-form.service';
-import { ApiReturnModel } from '@app/shared/models/global.model';
+import { ApiReturnModel, ListPagingModel } from '@app/shared/models/global.model';
 import { FilesUploadModel } from '@app/reused/shared/models/reused.model';
+import { DynamicService } from '@app/core/services/dynamic/dynamic.service';
+import { LayerListService } from '@app/core/services/layerlist/layerlist.service';
+import { ObjectFieldModel } from '@app/shared/models/main.model';
+import { ObjectFieldShowType } from '@app/shared/enums/object-field-show-type.enum';
 
 @Component({
   selector: 'business-list',
@@ -29,7 +33,7 @@ export class BusinessListComponent implements OnInit {
   objectData = ["name", "businessCode", "businessName", "businessAddress", "legalRep", "address", "email"];
   page: number = 1;
   pageSize: number = 10;
-  collectionSize: number;
+  collectionSize: number = 0;
   size = 'lg';
   src: any;
   searchKey: string = "";
@@ -37,11 +41,24 @@ export class BusinessListComponent implements OnInit {
   sortBy: string = "createdAt";
 
   disableAggregate: boolean = true;
+  reportFormId: string = '';
   reportTemplateCode: string = '';
-  businessCodeArr = '';
+  reportFormTypeCode: string = '';
+  businessCodeArr: string[] = [];
   businessCode: string = "";
   fileInfoScan: FilesUploadModel[] = [];
   fileInfoPDF: FilesUploadModel[] = [];
+
+  objFields: ObjectFieldModel[] = [];
+  _notShowingEditorFields: string[] = [
+    'code',
+    'businesscode',
+    'reporttype',
+    'periodcode',
+    'reporttemplatecode',
+    'objclassitdcode',
+    'reportformtypecode',
+  ];
 
   scrollbarBody: PerfectScrollbarConfigInterface = { suppressScrollX: false };
   scrollbarConfig: PerfectScrollbarConfigInterface = { suppressScrollX: false };
@@ -58,18 +75,67 @@ export class BusinessListComponent implements OnInit {
     public toast: ToastrService,
     public translate: TranslateService,
     public activatedRoute: ActivatedRoute,
-    public reportFormService: ReportFormService) {
+    public reportFormService: ReportFormService,
+    private _dynamicService: DynamicService,
+    private _layerListService: LayerListService) {
     this.activatedRoute.queryParams.subscribe(params => {
       this.reportTemplateCode = params.reportTemplateCode;
+      this.reportFormTypeCode = params.reportFormTypeCode;
     });
   }
 
   public ngOnInit() {
-    this.getBusinessList();
+    if (!this.reportFormTypeCode) this.getBusinessList();
+    else this._loadObjFields();
   }
 
   openModal(code, name) {
     this.saveModal.open(code, name);
+  }
+
+  getDynamicBusinessList() {
+    this.disableAggregate = false;
+    this._dynamicService.getListPagingObject(this.page, this.pageSize, 'code', 'asc', 'InformationReport', '', '', this.searchKey, { reportTemplateCode: this.reportTemplateCode }).subscribe(res => {
+      const rs = res as ApiReturnModel;
+      if (rs.code == 0) {
+        const data = rs.data as ListPagingModel;
+        this.allDataTable = data.content ?? [];
+        this.dataTableFilter = this.allDataTable;
+        this.dataTable = this.dataTableFilter;
+        this.collectionSize = data.totalElements;
+      }
+      else {
+        if (!this.authService.checkInvalidResponse(rs)) this.toast.error(rs.message);
+      }
+    }, error => {
+      this.toast.error(error.message);
+    });
+  }
+
+  private _loadObjFields() {
+    this._layerListService.getLayerFields('InformationReport', '').subscribe(
+      (rs) => {
+        let result = rs as ApiReturnModel;
+        if (result.code == 0) {
+          this.objFields = result.data as ObjectFieldModel[];
+          this.objFields = this.objFields.filter(objField => objField?.[ObjectFieldShowType.List]);
+          this.getDynamicBusinessList();
+        } else {
+          if (!this.authService.checkInvalidResponse(result))
+            this.toast.error(result.message);
+        }
+      },
+      (error) => {
+        this.toast.error(error.message);
+      }
+    );
+  }
+
+  getShowColumns() {
+    return this.objFields?.filter(
+      (objField) =>
+        !this._notShowingEditorFields.includes(objField.code?.toLowerCase())
+    );
   }
 
   getBusinessList() {
@@ -93,13 +159,25 @@ export class BusinessListComponent implements OnInit {
   }
 
   changePage() {
-    this.collectionSize = this.dataTableFilter.length;
-    this.dataTable = this.dataTableFilter.map((user, i) => ({ id: i + 1, ...user }))
+    if (!this.reportFormTypeCode) {
+      this.collectionSize = this.dataTableFilter.length;
+      this.dataTable = this.dataTableFilter.map((user, i) => ({ id: i + 1, ...user }))
       .slice((this.page - 1) * this.pageSize, (this.page - 1) * this.pageSize + this.pageSize);
+    } else {
+      this.getDynamicBusinessList();
+    }
   }
 
   search(event) {
     let a = decodeURI(event.search_string);
+
+    if (this.reportFormTypeCode) {
+      this.page = 1
+      this.searchKey = a;
+      this.getDynamicBusinessList();
+      return;
+    }
+
     let sear = a.trim().toLowerCase();
     if (a == '') {
       this.dataTableFilter = this.allDataTable;
@@ -123,13 +201,32 @@ export class BusinessListComponent implements OnInit {
   }
 
   getBusinessSubmittedList(row) {
-    this.routerService.navigate(["report-form/aggregation/business-list", row.id], {
-      queryParams: { reportFormTemplateCode: this.reportTemplateCode, businessCode: row.businessCode },
-    });
+    const id = row.id ?? row.Id;
+    const businessCode = row.businessCode ?? row.BusinessCode;
+    if (!id || !businessCode) return;
+
+    if (!row.businessCode && row.BusinessCode) {
+      this.loadReportForm(id, businessCode);
+    } else {
+      this.routerService.navigate(["report-form/aggregation/business-list", id], {
+        queryParams: {
+          reportFormTemplateCode: this.reportTemplateCode,
+          businessCode: businessCode
+        },
+      });
+    }
   }
 
   onCheckValue(row, checkValue) {
-    this.businessCodeArr = this.businessCodeArr + ',' + row.businessCode;
+    const businessCode = row.businessCode ?? row.BusinessCode;
+    if (!businessCode) return;
+
+    if (!checkValue) {
+      this.businessCodeArr = this.businessCodeArr.filter(businessCodeItem => businessCodeItem !== businessCode);
+      return;
+    }
+    
+    this.businessCodeArr.push(businessCode);
   }
 
   isCheckValue(val) {
@@ -137,7 +234,11 @@ export class BusinessListComponent implements OnInit {
 
   aggregateData() {
     this.routerService.navigate(["report-form/aggregation/aggregation-detail"], {
-      queryParams: { businessCodeArr: this.businessCodeArr, reportTemplateCode: this.reportTemplateCode },
+      queryParams: {
+        businessCodeArr: this.businessCodeArr?.join(','),
+        reportTemplateCode: this.reportTemplateCode,
+        reportFormTypeCode: this.reportFormTypeCode
+      },
     });
   }
 
@@ -147,13 +248,35 @@ export class BusinessListComponent implements OnInit {
 
   //#region open a attachment file 
   openUploadFileScan(row,checkShow) {
-    this.businessCode = row.code;
+    this.businessCode = row.code ?? row.BusinessCode;
     this.loadAttachFile(checkShow);
   }
 
   openUploadFilePdf(row,checkShow) {
-    this.businessCode = row.code;
+    this.businessCode = row.code ?? row.BusinessCode;
     this.loadAttachFile(checkShow);
+  }
+
+  loadReportForm(id, businessCode) {
+    this.reportFormService.getReportAssignment(this.reportTemplateCode, businessCode).subscribe(rs => {
+      let result = rs as ApiReturnModel;
+      if (result.code == 0) {
+        const data = result.data;
+        this.reportFormId = data?.[0]?.id;
+
+        this.routerService.navigate(["report-form/aggregation/business-list", id], {
+          queryParams: {
+            reportFormTemplateCode: this.reportTemplateCode,
+            businessCode: businessCode,
+            reportFormId: this.reportFormId ?? ''
+          },
+        });
+      } else {
+        if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
+      }
+    }, error => {
+      this.toast.error(error.message);
+    })
   }
 
   loadAttachFile(checkShow) {
@@ -162,6 +285,9 @@ export class BusinessListComponent implements OnInit {
     this.reportFormService.getReportAttachFile(this.reportTemplateCode, this.businessCode).subscribe(rs => {
       let result = rs as ApiReturnModel;
       if (result.code == 0) {
+        const data = result.data;
+        // this.reportFormId = data?.[0]?.id;
+
         let getFileValue = (item) => {
           return {
             id: item.id,
@@ -173,7 +299,7 @@ export class BusinessListComponent implements OnInit {
             name: item.name
           }
         };
-        for (let item of result.data) {
+        for (let item of data) {
           let fileInfo = getFileValue(item);
           if (item.type.code === 'ReportDataText') {
             this.fileInfoScan.push(fileInfo);

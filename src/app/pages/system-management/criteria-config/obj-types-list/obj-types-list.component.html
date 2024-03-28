@@ -20,13 +20,13 @@
                         <tbody *ngIf="listObjTypes.length > 0">
                             <tr *ngFor="let objType of listObjTypes | slice: (page-1) * pageSize : page * pageSize" 
                                 style="cursor: pointer;">
+                                <td *ngIf="isAllowCRUD()" class="middle-right text-center" style="min-width: 60px;max-width: 60px;width: 60px;">
+                                    <button class="btn btn-action" title="{{'global_edit' | translate}}" (click)="openUpdateModal(objType.id)"><span class="mdi mdi-pencil text-primary"></span></button>
+                                    <button class="btn btn-action" title="{{'global_delete' | translate}}" (click)="openDeleteModal(objType.id)" ><span class="mdi mdi-delete text-danger"></span></button>
+                                </td> 
                                 <td>
                                     <p class="title">{{objType.name}}</p>
                                     <p class="sub-title">{{objType.code}}</p>
-                                </td> 
-                                <td *ngIf="isAllowCRUD()" class="middle-right" style="width: 70px;">
-                                    <button class="btn btn-action hover-show" title="{{'global_edit' | translate}}" (click)="openUpdateModal(objType.id)"><span class="mdi mdi-pencil text-primary"></span></button>
-                                    <button class="btn btn-action hover-show" title="{{'global_delete' | translate}}" (click)="openDeleteModal(objType.id)" ><span class="mdi mdi-delete text-danger"></span></button>
                                 </td>                                    
                             </tr>
                         </tbody> 

@@ -1,0 +1,199 @@
+<div class="content-wrapper">
+    <div class="page-header">
+        <h3 class="page-title text-uppercase">
+             <button class="btn btn-exit" title="{{'global_back' | translate}}" (click)="back()"><i class="mdi mdi-keyboard-backspace"></i></button>
+        </h3>
+        <nav class="breadcrumb-nav" aria-label="breadcrumb">
+          <ol class="breadcrumb">
+            <li class="breadcrumb-item"><a href="javascript:;" class="cursor-disabled">{{"sidebar-menu-inspection" | translate}}</a></li>
+            <li class="breadcrumb-item" aria-current="page"><a routerLink="/inspection-v2/team_v2">{{"sidebar-menu-inspection_team" | translate}}</a></li>
+            <li class="breadcrumb-item active" aria-current="page"><a routerLink="/inspection-v2/team_v2/team/{{ inspectionTeamId }}/activitySupervision">{{ "sidebar-menu-inspection_team_activity-supervision" | translate }}</a></li>
+            <li class="breadcrumb-item active" aria-current="page">{{"global_detail" | translate}}</li>
+          </ol>
+        </nav>
+    </div>
+    
+    <div class="card">
+        <div class="card-body">
+            <div class="row" *ngIf="showingData.id">
+                <div class="col-6 pl-2 pr-2">
+                    <div class="group-infor">
+                        <label class="group-label">{{'global-infor_detail' | translate}}</label>
+                        <div class="group-right-items">
+                            <div ngbDropdown class="custom-dropdown">
+                                <button type="button" class="btn btn-success" id="dropdownBasic1" ngbDropdownToggle>
+                                    {{ 'inspection-team-activity-supervision-export-file' | translate }}
+                                </button>
+                                <div ngbDropdownMenu aria-labelledby="dropdownBasic">
+                                    <button ngbDropdownItem class="dropdown-item" (click)="exportFile('ACTIVITY_SUPERVISION_PLAN')">{{ 'inspection-team-activity-supervision-export-plan' | translate }}</button>
+                                    <button ngbDropdownItem class="dropdown-item" (click)="exportFile('ACTIVITY_SUPERVISION_DECISION')">{{ 'inspection-team-activity-supervision-export-decision' | translate }}</button>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="group-content">
+                            <perfect-scrollbar class="scrollView" style="height: calc(100vh - 12rem);" [config]="scrollbarConfig">
+                                <view-detail [objFields]="objFields" [notShowFields]="notShowingFields" [data]="showingData"></view-detail>
+                            </perfect-scrollbar>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-6 pl-2 pr-2">
+                    <div class="group-infor">
+                        <label class="group-label">{{"inspection-team-V2-team_activity-supervision" | translate}}</label>
+                        <div class="group-right-items">
+                            <button class="btn btn-success" (click)="handleGoToTeamMemberDiary()">
+                                <i class="mdi mdi-clipboard-list-outline"></i>
+                                {{ "inspection-team-diary-min" | translate }}
+                            </button>
+                        </div>
+                        <div class="group-content" *ngIf="showTeamSupervisors.length > 0">
+                            <perfect-scrollbar class="scrollView" style="height: calc(100vh - 12rem);" [config]="scrollbarConfig">
+                                <table class="table table-striped">
+                                    <thead>
+                                        <tr>
+                                            <th style="width: 65%; height: 40px;">{{'inspection-team-activity-supervision_user' | translate}}</th>
+                                            <th class="text-center" style="width: 35%;">{{'inspection-team-activity-supervision_position' | translate}}</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr *ngFor="let data of showTeamSupervisors">
+                                            <td class="pl-3">
+                                                <p class="title">{{data.user.lastName}} {{data.user.firstName}}</p>
+                                                <p class="row">
+                                                    <span class="col-12">
+                                                        <span>{{'Email' | translate}}:</span> 
+                                                        <ng-container *ngIf="data.user.email; else elseTemplate">
+                                                            {{data.user.email}}
+                                                        </ng-container>
+                                                        <ng-template #elseTemplate>
+                                                            <span class="not-found-content">{{'global_no-infor' | translate}} </span>
+                                                        </ng-template>
+                                                    </span>
+                                                    <span class="col-12">
+                                                        <span>{{'Phòng ban' | translate}}:</span> 
+                                                        <ng-container *ngIf="data.user.department; else elseTemplate1">
+                                                            {{data.user.department.name}}
+                                                        </ng-container>
+                                                        <ng-template #elseTemplate1>
+                                                            <span class="not-found-content">{{'global_no-infor' | translate}}</span>
+                                                        </ng-template>
+                                                    </span>
+                                                </p>
+                                            </td>
+                                            <td class="text-center">{{data.position.name}}</td>
+                                        </tr>
+                                    </tbody> 
+                                </table>
+                            </perfect-scrollbar>
+                        </div>
+                        <div class="group-content" *ngIf="showTeamSupervisors.length == 0">
+                            <i class="not-found-content">{{'inspection-team-detail_activity-supervision_null' | translate}}</i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="row" *ngIf="showingData.id">
+                <div class="col-6 pl-2 pr-2">
+                    <div class="group-infor">
+                        <label class="group-label">{{'inspection-team-activity-supervision-export-report' | translate}}</label>
+                        <div class="group-right-items">
+                            <button class="btn btn-success" (click)="handleGoToCreateReport()">
+                                <i class="mdi mdi-plus"></i>
+                                {{ "global_create" | translate }}
+                            </button>
+                        </div>
+                        <div class="group-content">
+                            <perfect-scrollbar class="scrollView" style="height: calc(100vh - 12rem);" [config]="{ suppressScrollX: false }" *ngIf="totalData > 0">
+                                <table class="table table-hover table-bordered fixed-width">
+                                    <thead class="table-light header-table-fix">
+                                        <tr>
+                                            <th class="middle-vertical" style="min-width: 50px">
+                                                {{ 'global_order_num-min' | translate }}
+                                            </th>
+                            
+                                            <th class="text-center middle-vertical" style="width: 100px">
+                                                {{ "global_action" | translate }}
+                                            </th>
+                            
+                                            <ng-container *ngFor="let objField of reportDataObjFields">
+                                                <th class="middle-vertical text-center">
+                                                    {{ objField.name }}
+                                                </th>
+                                            </ng-container>
+                                        </tr>
+                                    </thead>
+                                    <tbody *ngIf="totalData > 0">
+                                        <ng-container *ngFor="let data of reportDatas; let i = index">
+                                            <tr class="text-center">
+                                                <td>
+                                                    <b>{{ calcOrderNum(i) }}</b>
+                                                </td>
+                                                
+                                                <td class="text-center">
+                                                    <button class="btn btn-action" title="{{'global_download' | translate }}" (click)="exportReport(data.id)">
+                                                        <span class="mdi mdi-download text-success"></span>
+                                                    </button>
+                                                    <button class="btn btn-action" title="{{'global_update' | translate }}" (click)="handleGoToUpdateReport(data)">
+                                                        <span class="mdi mdi-pencil text-primary"></span>
+                                                    </button>
+                                                    <button class="btn btn-action" title="{{'global_delete' | translate }}" (click)="delete(data.id, 'REPORT')">
+                                                        <span class="mdi mdi-delete text-danger"></span>
+                                                    </button>
+                                                </td>
+
+                                                <ng-container *ngFor="let objField of reportDataObjFields">
+                            
+                                                    <td *ngIf="data[objField.code.toLowerFirstLetter()]">
+                                                        {{ renderDisplayValue(data[objField.code.toLowerFirstLetter()], objField.dataType)}}
+                                                    </td>
+                                                    <td *ngIf="!data[objField.code.toLowerFirstLetter()]" class="not-found-content">
+                                                        <i>{{"global_no-infor" | translate }}</i>
+                                                    </td>
+                                                </ng-container>
+                                            </tr>
+                                        </ng-container>
+                                    </tbody>
+                                </table>
+                            </perfect-scrollbar>
+                            <span *ngIf="totalData == 0" class="not-found-content pt-3"><i>{{"global_no-infor" | translate }}</i></span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-6 pl-2 pr-2">
+                    <div class="group-infor">
+                        <label class="group-label">{{"inspection-team-activity-supervision-export-result" | translate}}</label>
+                        <div class="group-right-items">
+                            <button *ngIf="!resultData" class="btn btn-success" (click)="handleGoToCreateResult()">
+                                <i class="mdi mdi-plus"></i>
+                                {{ "global_create" | translate }}
+                            </button>
+                            <button *ngIf="resultData" class="btn btn-success" (click)="exportResult()">
+                                <i class="mdi mdi-download"></i>
+                                {{ "inspection-team-activity-supervision-export-file" | translate }}
+                            </button>
+                            <button *ngIf="resultData" class="btn btn-primary" (click)="handleGoToUpdateResult()">
+                                <i class="mdi mdi-pencil"></i>
+                                {{ "global_update" | translate }}
+                            </button>
+                            <button *ngIf="resultData" class="btn btn-danger" (click)="delete(resultData.id, 'RESULT')">
+                                <i class="mdi mdi-delete"></i>
+                                {{ "global_delete" | translate }}
+                            </button>
+                        </div>
+                        <div class="group-content">
+                            <perfect-scrollbar class="scrollView" style="height: calc(100vh - 12rem);" [config]="scrollbarConfig">
+                                <view-detail *ngIf="resultData" [objFields]="resultDataObjFields" [notShowFields]="notShowingFields" [data]="resultData"></view-detail>
+                                <span *ngIf="!resultData" class="not-found-content pt-3"><i>{{"global_no-infor" | translate }}</i></span>
+                            </perfect-scrollbar>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<app-create-modal (onClick)="outData($event)"></app-create-modal>
+<confirm-modal (onClick)="submitDelete($event)" [title]="deleteTitle" [content]="deleteSubTitle" [type]="deleteModalType"></confirm-modal>

@@ -27,13 +27,13 @@ import { UserPermissionService } from '@core/services/permission/services/user-p
 import { PermissionType } from '@core/services/permission/enums/permission.enum';
 import { LinkTableMngComponent } from '../../add-on-modules/link-table-mng/link-table-mng.component';
 import { AutoFormProcess } from '@app/core/lib/auto-form-process';
-import { MapOLService } from '@app/core/map-ol/services/map.service';
+import { MapService } from '@app/core/map/services/map.service';
 import { DecimalPipe } from '@angular/common';
 import { MainService } from '@app/core/services/main/main.service';
 import { ObjTypeModel } from '@app/shared/models/main.model';
 import { BasicService } from '@app/core/services/basic/basic.service';
 import { ObjectFieldShowType } from '@app/shared/enums/object-field-show-type.enum';
-import { DrawType } from '@app/core/map-ol/enums/drawType';
+import { DrawType } from '@app/core/map/enums/drawType';
 
 @Component({
   selector: 'popup-data',
@@ -122,7 +122,7 @@ export class PopupDataComponent implements OnInit {
 
   constructor(
     private _translateService: TranslateService,
-    private _mapService: MapOLService,
+    private _mapService: MapService,
     private _toastrService: ToastrService,
     private _layerListService: LayerListService,
     private _mainService: MainService,

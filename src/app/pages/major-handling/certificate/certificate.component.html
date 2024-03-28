@@ -37,6 +37,7 @@
                             <table class="table table-hover fixed-width">
                                 <thead class="table-light header-table-fix">
                                     <tr class="text-center">
+                                        <th class="action-col middle-vertical">{{'global_action' | translate}}</th>
                                         <th class="middle-vertical" style="width: 100px;">{{renderTableNameByCode('CertNumber')}}</th>   
                                         <th class="middle-vertical">{{renderTableNameByCode('Name')}}</th>                                           
                                         <th class="middle-vertical">{{renderTableNameByCode('CertAuthority')}}</th>  
@@ -48,12 +49,14 @@
                                         <th class="middle-vertical" style="width: 150px">{{renderTableNameByCode('LegalRep')}}</th>
                                         <th class="middle-vertical" style="width: 150px">{{renderTableNameByCode('PhoneNumber')}}</th>
                                         <th class="middle-vertical" style="width: 150px">{{renderTableNameByCode('Email')}}</th>              
-                                        <th class="action-col middle-vertical">{{renderTableNameByCode('Status')}}</th>                                    
-                                        <th class="action-col middle-vertical">{{'global_action' | translate}}</th>
+                                        <th class="action-col middle-vertical">{{renderTableNameByCode('Status')}}</th>
                                     </tr>
                                 </thead>
                                 <tbody *ngIf="totalCerts > 0">
                                     <tr *ngFor="let data of listCerts">
+                                        <td class="text-center">
+                                            <a class="mdi mdi-eye text-success" [routerLink]="'./detail/' + data.id"></a>
+                                        </td>
                                         <td *ngIf="data.certNumber" class="text-center">{{data.certNumber}}</td>
                                         <td *ngIf="!data.certNumber" class="text-center not-found-content"><em>{{'global_no-infor' | translate}}</em></td>
                                         <td *ngIf="data.name" class="text-center">{{data.name}}</td>
@@ -84,9 +87,6 @@
                                         <td *ngIf="data.status && data.status.code == '3'" class="text-center"><label class="badge badge-pill badge-bg-danger">{{data.status.name}}</label></td>
                                         <td *ngIf="data.status && data.status.code != '1' && data.status.code != '2' && data.status.code != '3'" class="text-center"><label class="badge badge-pill badge-bg-info">{{data.status.name}}</label></td>
                                         <td *ngIf="!data.status" class="text-center not-found-content"><em>{{'global_no-infor' | translate}}</em></td>
-                                        <td class="text-center">
-                                            <button class="btn btn-action" title="{{'global_detail' | translate}}" (click)="detail(data)"><span class="mdi mdi-eye text-success"></span></button>
-                                        </td>
                                     </tr>
                                 </tbody> 
                             </table>

@@ -10,7 +10,7 @@ import { Router, NavigationEnd, ActivatedRoute } from '@angular/router';
 import { ProvinceCode } from '@app/shared/enums/province-code.enum';
 import { environment } from '@env/environment';
 import { HttpClient } from '@angular/common/http';
-import { DrawType } from '@app/core/map-ol/enums/drawType';
+import { DrawType } from '@app/core/map/enums/drawType';
 import { EnvironmentType } from '@app/shared/enums/poc-environment-type.enum';
 
 @Injectable({
@@ -73,6 +73,11 @@ export class BasicService {
     newUrl = newUrl.replace(/.$/, '');
 
     this.location.replaceState(newUrl);
+  }
+
+  replaceUrlParamsV2(currentUrl: string, params: ChangeURLModel[]) {
+    const queryParams = Object.assign({}, ...params.map(param => ({[param.key]: param.value})));
+    this.setParamsURL(queryParams);
   }
 
   replaceUrlAfterSearch(currentUrl, page, sort, sortBy, searchKey) {
@@ -308,6 +313,13 @@ export class BasicService {
           ?.replace(', ', ',')
           ?.split(',')
           ?.map((coordinate) => coordinate?.split(' ')?.map(Number))
+      : value?.includes('LINESTRING(')
+      ? value
+          ?.replace('LINESTRING(', '')
+          ?.replace(')', '')
+          ?.replace(', ', ',')
+          ?.split(',')
+          ?.map((coordinate) => coordinate?.split(' ')?.map(Number))
       : [];
 
     return geoValue;
@@ -336,6 +348,18 @@ export class BasicService {
       );
       const listFormattedCoordinateStr = listFormattedCoordinate?.join(', ');
       result = `POLYGON((${listFormattedCoordinateStr}))`;
+    } else if (
+      geoType === 'GeoPolyline' ||
+      geoType === 'Shape<double[][]>' ||
+      geoType === DrawType.LineString
+    ) {
+      const listCoordinate = value;
+      if (!listCoordinate?.length) return;
+      const listFormattedCoordinate = listCoordinate?.map((coordinate) =>
+        coordinate?.join(' ')
+      );
+      const listFormattedCoordinateStr = listFormattedCoordinate?.join(', ');
+      result = `LINESTRING(${listFormattedCoordinateStr})`;
     }
     return result;
   }

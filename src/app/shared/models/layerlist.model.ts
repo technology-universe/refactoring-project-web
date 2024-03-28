@@ -3,6 +3,7 @@ import TileSource from 'ol/source/Tile';
 import VectorSource from "ol/source/Vector";
 import { ShapeModel } from "./global.model";
 import { ModelType } from '../enums/model-type.enum';
+import { FuncModuleCode } from '../enums/func-module-code.enum';
 
 export class LayerListModel {
     allowShare: number; // chia sẻ
@@ -10,7 +11,7 @@ export class LayerListModel {
     ​​​code: string;
     codeOnDb: string;
     createdAt: string;
-    funcModuleCode: string;
+    funcModuleCode?: FuncModuleCode;
     hasPerm: number; ​​
     hasShape: number;  ​​
     iconUrl: string;  ​​

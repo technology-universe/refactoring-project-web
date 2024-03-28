@@ -21,6 +21,7 @@ export class MainService {
   itdApiUrl = environment.ITD_API_URL;
   pbApiUrl = environment.PB_API_URL;
   dynamicApiUrl = environment.DYNAMIC_API_URL;
+  hostNameOrigin = environment.HOST_NAME_ORIGIN;
 
   constructor(private http: HttpClient) { }
 
@@ -162,7 +163,13 @@ export class MainService {
     .replace('{ItdApiURL}/', this.itdApiUrl)
     .replace('{ItpApiURL}/', this.itpApiUrl)
     .replace('{PbApiURL}/', this.pbApiUrl)
-    return this.http.get(url);
+    .replace('{DynamicApiURL}/', this.dynamicApiUrl);
+
+    try {
+      return this.http.get(new URL(url).href);
+    } catch (error) {
+      return this.http.get(new URL(this.hostNameOrigin + '/' + url).href);
+    }
   }
   //#endregion
 

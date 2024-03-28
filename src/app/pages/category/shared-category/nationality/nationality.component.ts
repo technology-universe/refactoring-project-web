@@ -42,7 +42,6 @@ export class NationalityComponent implements OnInit {
     lgspList: LgspNationality[] = []
     isHide: boolean
     @ViewChild(ConfirmSyncModalComponent) notifyModal;
-    isLoading: boolean;
     isSearch: boolean = false;
     constructor(public authService: AuthService, private router: Router, private nationalityService: NationalityService,
         public toast: ToastrService, private lgspService: LgspService, 
@@ -88,22 +87,19 @@ export class NationalityComponent implements OnInit {
                 this.lgspList = rs as LgspNationality[]
                 this.notify()
 
-                this.notifyModal.open();
-                this.isLoading = false;    
+                this.notifyModal.open();  
             }
             else {
-                this.isLoading = false;
                 if (!this.authService.checkInvalidResponse(result)) this.toast.error(this.translate.instant('category-sync-error'));
             }
         })
 
-        setTimeout(() => {
-            if (this.lgspList.length == 0) {
-                sub.unsubscribe()
-                this.isLoading = false;
-                this.toast.error(this.translate.instant('category-sync-error'));
-            }
-        }, 30000);
+        // setTimeout(() => {
+        //     if (this.lgspList.length == 0) {
+        //         sub.unsubscribe()
+        //         this.toast.error(this.translate.instant('category-sync-error'));
+        //     }
+        // }, 30000);
     }
     //
     async submit() {
@@ -247,7 +243,6 @@ export class NationalityComponent implements OnInit {
     }
 
     syncConfig() {
-        this.isLoading = true
         this.getListFromLgspDVC()
     }
 }

@@ -1,1 +1,9 @@
 @import '../../../../../../assets/scss/sb-admin-2.css';
+
+.limited-length {
+  display: inline-block;
+  width: 100%;
+  white-space: nowrap;
+  overflow: hidden !important;
+  text-overflow: ellipsis;
+}

@@ -1,0 +1,126 @@
+<div class="content-wrapper">
+    <div class="page-header">
+        <h3 class="page-title text-uppercase">
+            <button class="btn btn-exit" title="{{ 'global_back' | translate }}" (click)="handleBack()">
+                <i class="mdi mdi-keyboard-backspace"></i>
+            </button>
+            {{ "sidebar-menu-inspection_team_member_diary" | translate }}
+        </h3>
+        <nav class="breadcrumb-nav" aria-label="breadcrumb">
+            <ol class="breadcrumb">
+                <li class="breadcrumb-item">
+                    <a href="javascript:;" class="cursor-disabled">{{
+                        "sidebar-menu-inspection" | translate
+                        }}</a>
+                </li>
+                <li class="breadcrumb-item active" aria-current="page">
+                    <a href="/inspection-v2/team_v2">
+                        {{ "sidebar-menu-inspection_team" | translate }}
+                    </a>
+                </li>
+                <li class="breadcrumb-item active" aria-current="page">
+                    <a href="/inspection-v2/team_v2/team/detail/{{inspectionTeamId}}">
+                        {{"global_detail" | translate}}
+                    </a>
+                </li>
+
+                <li class="breadcrumb-item active" aria-current="page">
+                    {{ "sidebar-menu-inspection_team_member_diary" | translate }}
+                </li>
+            </ol>
+        </nav>
+    </div>
+    <div class="card full-height">
+        <div class="card-body">
+            <div class="row">
+                <div class="col-12 text-right">
+                    <span class="badge---badge-success"><b class="font-8">{{'global_amount' | translate }} : {{totalData}}</b></span>
+                </div>
+                <div class="col-12 pt-0 pb-0">
+                    <div class="table-responsive">
+                        <perfect-scrollbar [config]="scrollbarConfig" style="height: calc(100vh - 280px);" *ngIf="totalData > 0">
+                            <table class="table table-bordered">
+                                <thead class="header-table-fix" style="border-bottom: 1px #ccc solid;">
+                                    <tr style="background-color: #fafafa;">
+                                        <th class="text-center middle-vertical index-col" style="max-width: 5%">{{ 'inspection-member-seq-num' | translate }}</th>
+                                        <th class="text-center middle-vertical action-col" style="width: 5%">{{'global_action' | translate}}</th>
+                                        <th class="text-center middle-vertical" style="max-width: 10%">{{
+                                            'inspection-member-time' | translate }}</th>
+                                        <th class="text-center middle-vertical">{{'inspection-member-user' | translate}}</th>   
+                                        <th class="text-center middle-vertical" style="width: 30%">{{'inspection-member-reason' | translate}}</th>                               
+                                        <th class="text-center middle-vertical" style="width: 20%">{{'inspection-member-type' | translate}}</th>
+
+                                    </tr>
+                                </thead>
+                                <tbody *ngIf="totalData > 0">
+                                    <ng-container *ngFor="let data of showingData; let i = index;">
+                                        <tr>
+                                            <td class="text-center" [attr.rowspan]="(data.listData && data.listData.length > 0) ? data.listData.length : 1">{{ data.seqNum }}</td>
+                                            <td [attr.rowspan]="(data.listData && data.listData.length > 0) ? data.listData.length : 1"  class="text-center">
+                                                <button *ngIf="data.status && data.status.code && data.status.code != 'CREATE'" class="btn btn-action" title="{{'inspection-member-export-doc' | translate}}" (click)="handleExport(data)"><span
+                                                        class="mdi mdi-download text-info"></span></button>
+                                            </td>
+                                            <td class="text-center" [attr.rowspan]="(data.listData && data.listData.length > 0) ? data.listData.length : 1">{{ formatDateTime(data.listData[0].createdAt) }}</td>
+
+                                            <td *ngIf="data.listData && data.listData[0]" style="height: 45px;">
+                                                <p class="title">{{ data.listData[0].user.lastName }} {{ data.listData[0].user.firstName }}</p>
+                                                <p class="row">
+                                                    <span class="col-12">
+                                                        <span>{{'inspection-member-position' | translate}}:</span> 
+                                                        <ng-container *ngIf="data.listData[0].position; else elseTemplate">
+                                                            {{data.listData[0].position.name}}
+                                                        </ng-container>
+                                                        <ng-template #elseTemplate>
+                                                            <span class="not-found-content">{{'global_no-infor' | translate}} </span>
+                                                        </ng-template>
+                                                    </span>
+                                                </p>
+                                            
+                                            </td>
+                                            <td [attr.rowspan]="(data.listData && data.listData.length > 0) ? data.listData.length : 1" *ngIf="!data.listData || (data.listData && data.listData.length == 0)" class="text-left pl-3 not-found-content"><i>{{'global_no-infor' | translate}}</i></td>
+                                            
+                                            <td [attr.rowspan]="(data.listData && data.listData.length > 0) ? data.listData.length : 1" *ngIf="data.reason">{{ data.reason }}</td>
+                                            <td [attr.rowspan]="(data.listData && data.listData.length > 0) ? data.listData.length : 1" *ngIf="!data.reason">{{'global_no-infor' | translate}}</td>
+
+                                            <td [attr.rowspan]="(data.listData && data.listData.length > 0) ? data.listData.length : 1" *ngIf="data.status && data.status.code" class="text-center">{{ data.status.name }}</td>
+                                        </tr>
+                                        <ng-container *ngFor="let item of data.listData; let i = index;">
+                                            <tr *ngIf="i!=0" style="height: 45px;">
+                                                <td>
+                                                    <p class="title">{{item.user.lastName}} {{item.user.firstName}}</p>
+                                                    <p class="row">
+                                                        <span class="col-12">
+                                                            <span>{{'inspection-member-position' | translate}}:</span> 
+                                                            <ng-container *ngIf="item.position; else elseTemplate">
+                                                                {{item.position.name}}
+                                                            </ng-container>
+                                                            <ng-template #elseTemplate>
+                                                                <span class="not-found-content">{{'global_no-infor' | translate}} </span>
+                                                            </ng-template>
+                                                        </span>
+                                                    </p>
+                                                </td>
+                                            </tr>
+                                        </ng-container>
+                                    </ng-container>
+                                </tbody> 
+                            </table>
+                        </perfect-scrollbar>
+                        <div class="mt-2" *ngIf="totalData == 0">
+                            <i class="not-found-content">{{'global_not-found' | translate}}</i>
+                        </div>  
+                    </div>
+                </div>
+            </div>
+            
+        </div>
+        <div class="card-footer">
+            <div *ngIf="totalData > 0">
+                <ngb-pagination [(page)]="page" (pageChange)="handleChangePage($event)" [pageSize]="pageSize"
+                    [collectionSize]="totalData" [boundaryLinks]="true" [maxSize]="5" [rotate]="true" [ellipses]="false"
+                    aria-label="Default pagination" class="pt-3 pagination-rounded d-flex justify-content-end">
+                </ngb-pagination>
+            </div>
+        </div>
+    </div>
+</div>

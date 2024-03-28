@@ -37,7 +37,6 @@ export class AdministrativeDocumentTypeComponent implements OnInit {
     modalType: string;
 
     lgspList: LgspAdmstrDocType[] = []
-    isLoading: boolean
     isHide: boolean = true
     //
     createCount: number = 0;
@@ -94,21 +93,18 @@ export class AdministrativeDocumentTypeComponent implements OnInit {
                 this.lgspList = JSON.parse(result.data) as LgspAdmstrDocType[]
                 this.notify()
                 this.notifyModal.open();
-                this.isLoading = false;
             }
             else {
-                this.isLoading = false;
                 if (!this.authService.checkInvalidResponse(result)) this.toast.error(this.translate.instant('category-sync-error'));
             }
         })
 
-        setTimeout(() => {
-            if (this.lgspList.length == 0) {
-                sub.unsubscribe()
-                this.isLoading = false;
-                this.toast.error(this.translate.instant('category-sync-error'));
-            }
-        }, 30000);
+        // setTimeout(() => {
+        //     if (this.lgspList.length == 0) {
+        //         sub.unsubscribe()
+        //         this.toast.error(this.translate.instant('category-sync-error'));
+        //     }
+        // }, 30000);
     }
 
     async submit() {
@@ -271,7 +267,6 @@ export class AdministrativeDocumentTypeComponent implements OnInit {
     }
 
     syncConfig() {
-        this.isLoading = true
         this.getListFromLgspNGSP()
     }
 }

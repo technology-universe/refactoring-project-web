@@ -3,7 +3,6 @@ import { Component, ElementRef, Input, OnInit, ViewChild } from '@angular/core';
 import { AuthService } from '@app/core/services/auth/auth.service';
 import { DashboardService } from '@app/core/services/dashboard/dashboard.service';
 import { MainService } from '@app/core/services/main/main.service';
-import { AggregateType } from '@app/shared/enums/aggregate-type.enum';
 import {
   ComponentDataSourceType,
   ComponentFilterType,
@@ -11,6 +10,7 @@ import {
 } from '@app/shared/enums/component-type.enum';
 import { ComponentModel } from '@app/shared/models/component.model';
 import { ApiReturnModel } from '@app/shared/models/global.model';
+import { ObjClassModel } from '@app/shared/models/main.model';
 import * as Chart from 'chart.js';
 import { ToastrService } from 'ngx-toastr';
 
@@ -33,6 +33,7 @@ export class ChartComponent implements OnInit {
 
   private readonly _COMPONENT_DATASOURCE_TYPE = ComponentDataSourceType.Chart;
   private readonly _THEMES;
+  private readonly _MAX_LENGTH_LABEL = 20;
   private readonly _COLORS = [
     '#0074D9',
     '#FF4136',
@@ -84,6 +85,7 @@ export class ChartComponent implements OnInit {
   chart: Chart;
   ctx;
   dateRange: Date[];
+  dataSource: any;
 
   //#endregion
 
@@ -114,40 +116,21 @@ export class ChartComponent implements OnInit {
   //#region Lifecycle Hook
 
   ngOnInit(): void {
-    const dataSource = this.data?.dataSource
+    this.dataSource = this.data?.dataSource
       ? JSON.parse(this.data?.dataSource)
       : null;
-    const objClassId = dataSource?.objClassId;
-    const objFieldId = dataSource?.objFieldId;
-    const type =
-      this.filterCondition?.type === ComponentFilterType.Date
-        ? ComponentFilterType.Day
-        : this.filterCondition?.type;
-    const fromDate = this.filterCondition?.value?.[0];
-    const toDate = this.filterCondition?.value?.[1];
-    const refresh = this.filterCondition?.refresh ?? false;
+    const objClassId = this.dataSource?.objClassId;
 
-    if (!objClassId || !objFieldId || !type || !fromDate || !toDate) return;
-
-    const fromDateString = this._datePipe.transform(fromDate, 'yyyy/MM/dd');
-    const toDateString = this._datePipe.transform(toDate, 'yyyy/MM/dd');
-    this.dateRange = this.getDatesInRange(type, fromDate, toDate);
-
-    this._getChartDataSource(
-      objClassId,
-      objFieldId,
-      type,
-      fromDateString,
-      toDateString,
-      refresh
-    );
+    const componentType = this.data?.type?.code;
+    if (!componentType || !objClassId) return;
+    this._getDetailObjClass(objClassId);
   }
 
   ngAfterViewInit(): void {
     this.ctx = this.chartHTMLCanvasElement.nativeElement.getContext('2d');
     if (!this.filterCondition) {
-      const labels = ['Tháng 1', 'Tháng 2', 'Tháng 3'];
-      const title = 'Dữ liệu';
+      const labels = ['Đối tượng 1', 'Đối tượng 2', 'Đối tượng 3'];
+      const title = 'Dữ liệu (Mẫu)';
       const data = [5, 15, 10];
       this.renderChart(labels, title, data);
       return;
@@ -162,8 +145,46 @@ export class ChartComponent implements OnInit {
 
   //#region Data
 
+  private _getDetailObjClass(id) {
+    this._mainService.getDetailObjClass(id).subscribe(
+      (response) => {
+        const result = response as ApiReturnModel;
+        const objClass =
+          result?.code == 0 ? (result.data as ObjClassModel) : null;
+        if (!objClass) return;
+
+        const type =
+          this.filterCondition?.type === ComponentFilterType.Date
+            ? ComponentFilterType.Day
+            : this.filterCondition?.type;
+        const fromDate = this.filterCondition?.value?.[0];
+        const toDate = this.filterCondition?.value?.[1];
+        const refresh = this.filterCondition?.refresh ?? false;
+
+        if (!type || !fromDate || !toDate) return;
+
+        const fromDateString = this._datePipe.transform(fromDate, 'yyyy/MM/dd');
+        const toDateString = this._datePipe.transform(toDate, 'yyyy/MM/dd');
+
+        this._getChartDataSource(
+          id,
+          objClass.type,
+          this.dataSource.objFieldId,
+          type,
+          fromDateString,
+          toDateString,
+          refresh
+        );
+      },
+      (error) => {
+        this._toastrService.error(error.message);
+      }
+    );
+  }
+
   private _getChartDataSource(
     objClassId,
+    objClassType,
     objFieldId,
     filterType,
     fromDate,
@@ -173,6 +194,7 @@ export class ChartComponent implements OnInit {
     this._dashboardService
       .getDataSource(
         objClassId,
+        objClassType,
         objFieldId,
         filterType,
         fromDate,
@@ -186,52 +208,11 @@ export class ChartComponent implements OnInit {
           if (result.code == 0) {
             const data = result.data;
             const label = data?.label;
-            const aggregateType = data?.aggregateType?.toLowerCase();
             const listKeyValue = data?.data;
-            if (aggregateType === AggregateType.Sum) {
-              const valueRange = this.dateRange.map((date) => {
-                const value =
-                  listKeyValue.find(
-                    (kv) => new Date(kv.key).getTime() === date.getTime()
-                  )?.value ?? 0;
-                return value;
-              });
 
-              const labels = this.dateRange.map((date) =>
-                this._datePipe.transform(
-                  date,
-                  filterType === ComponentFilterType.Day
-                    ? 'dd/MM/yyyy'
-                    : filterType === ComponentFilterType.Month
-                    ? 'MM/yyyy'
-                    : 'yyyy'
-                )
-              );
-              this.renderChart(labels, label, valueRange);
-              return;
-            }
-            if (aggregateType === AggregateType.Count) {
-              const dataSource = this.data?.dataSource
-                ? JSON.parse(this.data?.dataSource)
-                : null;
-              const apiURL = dataSource?.apiURL;
-              if (!apiURL) return;
-
-              const response = await this._mainService
-                .getListByApiUrl(apiURL)
-                .toPromise();
-              const responseValue = response as ApiReturnModel;
-              const labels = listKeyValue.map((kv) => {
-                const value = responseValue?.data?.find(
-                  (item) => item.code === kv.key
-                );
-                return value?.name ?? '';
-              });
-
-              const valueRange = listKeyValue.map((kv) => kv.value);
-              this.renderChart(labels, label, valueRange);
-              return;
-            }
+            const labels = listKeyValue.map((kv) => kv.key);
+            const valueRange = listKeyValue.map((kv) => kv.value);
+            this.renderChart(labels, label, valueRange);
           } else {
             if (!this._authService.checkInvalidResponse(result))
               this._toastrService.error(result.message);
@@ -274,7 +255,7 @@ export class ChartComponent implements OnInit {
   }
 
   renderChart(labels, title, data) {
-    const theme = this._THEMES[this.data?.color?.value];
+    const theme = this._THEMES[this.data?.color?.code];
     if (this.data.type.code === ComponentModelType.LineChart) {
       this.chart = new Chart(this.ctx, {
         // The type of chart we want to create
@@ -285,7 +266,7 @@ export class ChartComponent implements OnInit {
           labels: labels,
           datasets: [
             {
-              label: title,
+              label: 'Tổng số',
               backgroundColor: theme ?? this._COLORS,
               borderColor: theme ?? this._COLORS,
               data: data,
@@ -296,6 +277,20 @@ export class ChartComponent implements OnInit {
         // Configuration options go here
         options: {
           scales: {
+            xAxes: [
+              {
+                ticks: {
+                  callback: (value, index, values) => {
+                    const label = value?.toString();
+                    const validLabel =
+                      label?.length > this._MAX_LENGTH_LABEL
+                        ? label?.slice(0, this._MAX_LENGTH_LABEL) + '...'
+                        : label;
+                    return validLabel;
+                  },
+                },
+              },
+            ],
             yAxes: [
               {
                 ticks: {
@@ -315,7 +310,7 @@ export class ChartComponent implements OnInit {
           labels: labels,
           datasets: [
             {
-              label: title,
+              label: 'Tổng số',
               data: data,
               borderWidth: 1,
               backgroundColor: theme ?? this._COLORS,
@@ -325,6 +320,20 @@ export class ChartComponent implements OnInit {
         },
         options: {
           scales: {
+            xAxes: [
+              {
+                ticks: {
+                  callback: (value, index, values) => {
+                    const label = value?.toString();
+                    const validLabel =
+                      label?.length > this._MAX_LENGTH_LABEL
+                        ? label?.slice(0, this._MAX_LENGTH_LABEL) + '...'
+                        : label;
+                    return validLabel;
+                  },
+                },
+              },
+            ],
             yAxes: [
               {
                 ticks: {
@@ -339,6 +348,16 @@ export class ChartComponent implements OnInit {
 
     if (this.data.type.code === ComponentModelType.PieChart) {
       // For a pie chart
+      const isDisplayLegend =
+        (labels?.length < 10 &&
+          Number(this.data.height.code) > 1 &&
+          Number(this.data.width.code) > 1) ||
+        (labels?.length < 20 &&
+          Number(this.data.height.code) > 2 &&
+          Number(this.data.width.code) > 2) ||
+        (labels?.length < 30 &&
+          Number(this.data.height.code) > 3 &&
+          Number(this.data.width.code) > 3);
       this.chart = new Chart(this.ctx, {
         type: 'pie',
         data: {
@@ -354,7 +373,19 @@ export class ChartComponent implements OnInit {
         },
         options: {
           legend: {
-            position: 'left',
+            display: isDisplayLegend,
+            position: labels?.length > 10 ? 'bottom' : 'left',
+            labels: {
+              filter: (legendItem, data) => {
+                const label = legendItem.text?.toString();
+                const validLabel =
+                  label?.length > this._MAX_LENGTH_LABEL
+                    ? label?.slice(0, this._MAX_LENGTH_LABEL) + '...'
+                    : label;
+                legendItem.text = validLabel;
+                return legendItem;
+              },
+            },
           },
         },
       });

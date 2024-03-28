@@ -40,7 +40,7 @@ export class PermissionService {
   OC_sampleData: ObjClassModel = {
     code: "",
     createdAt: "",
-    funcModuleCode: "",
+    // funcModuleCode: "",
     hasPerm: 0,
     hasShape: 0,
     iconUrl: "",

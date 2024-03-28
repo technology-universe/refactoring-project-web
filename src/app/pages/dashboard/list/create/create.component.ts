@@ -1,20 +1,25 @@
-import { Component, OnInit } from '@angular/core';
-import { FormGroup, FormControl, Validators } from '@angular/forms';
-import { Router, ActivatedRoute } from '@angular/router';
+import {
+  Component,
+  EventEmitter,
+  Input,
+  OnInit,
+  Output,
+  ViewChild,
+} from '@angular/core';
 import { AutoFormProcess } from '@app/core/lib/auto-form-process';
 import { AuthService } from '@app/core/services/auth/auth.service';
-import { BasicService } from '@app/core/services/basic/basic.service';
 import { DashboardService } from '@app/core/services/dashboard/dashboard.service';
-import { LayerListService } from '@app/core/services/layerlist/layerlist.service';
-import { PubSubService } from '@app/core/services/pub-sub/pub-sub.service';
-import { ReportFormService } from '@app/pages/report-form/shared/services/report-form.service';
-import { MailService } from '@app/pages/system-management/shared/services/mail.service';
-import { PermissionService } from '@app/pages/system-management/shared/services/permission.service';
 import { PopupConfig } from '@app/reused/shared/config/popup.config';
+import { ModalSize } from '@app/shared/enums/modal-size.enum';
 import { DashboardModel } from '@app/shared/models/component.model';
 import { ApiReturnModel } from '@app/shared/models/global.model';
 import { ObjectFieldModel } from '@app/shared/models/main.model';
 import { GroupPermissionModel } from '@app/shared/models/user-permission.model';
+import {
+  ModalDismissReasons,
+  NgbModal,
+  NgbModalRef,
+} from '@ng-bootstrap/ng-bootstrap';
 import { TranslateService } from '@ngx-translate/core';
 import { ToastrService } from 'ngx-toastr';
 
@@ -25,6 +30,13 @@ import { ToastrService } from 'ngx-toastr';
 })
 export class CreateComponent implements OnInit {
   //#region Input, Output
+
+  @ViewChild('actionLinkTableMngModal') modal: any;
+
+  @Input() centerPage: boolean;
+  @Input() size: string;
+
+  @Output() onActionSuccess = new EventEmitter<object>();
 
   //#endregion
 
@@ -37,6 +49,9 @@ export class CreateComponent implements OnInit {
   private _notShowingEditorFields: string[] =
     PopupConfig.notShowingEditorFields;
 
+  closeResult: string;
+  modalReference: NgbModalRef;
+
   dataId: string;
   data: DashboardModel;
   listObjField: ObjectFieldModel[] = [];
@@ -48,31 +63,21 @@ export class CreateComponent implements OnInit {
   //#region Constructor
 
   constructor(
+    private _modalService: NgbModal,
     private _authService: AuthService,
-    private _routerService: Router,
-    private _activatedRoute: ActivatedRoute,
-    private _mailService: MailService,
     private _toastService: ToastrService,
     private _translateService: TranslateService,
-    private _basicService: BasicService,
-    private _permissionService: PermissionService,
-    private _pubSubService: PubSubService,
-    private _reportFormService: ReportFormService,
-    private _layerListService: LayerListService,
     private _dashboardService: DashboardService,
     private _toastrService: ToastrService
-  ) {
-    this._activatedRoute.params.subscribe((params) => {
-      this.dataId = params.id;
-    });
-  }
+  ) {}
 
   //#endregion
 
   //#region Lifecycle Hook
 
   ngOnInit(): void {
-    this._loadListObjField();
+    if (!this.centerPage) this.centerPage = false;
+    if (!this.size) this.size = ModalSize.XL;
   }
 
   //#endregion
@@ -83,11 +88,11 @@ export class CreateComponent implements OnInit {
     this._returnData = $event;
   }
 
-  handleBack($event) {
-    this._back();
+  handleClose() {
+    this.modalReference.close();
   }
 
-  handleSubmit($event) {
+  handleSubmit() {
     const requirementData = this.checkDataRequirement();
     if (requirementData.isValid) {
       const data = this.getFormData() as DashboardModel;
@@ -109,31 +114,6 @@ export class CreateComponent implements OnInit {
   //#endregion
 
   //#region Data
-
-  private _loadListObjField() {
-    this._layerListService.getLayerFields('Dashboard', '').subscribe(
-      (rs) => {
-        const result = rs as ApiReturnModel;
-        if (result.code == 0) {
-          this.listObjField = result.data;
-          this.listObjField = this.listObjField.filter(
-            (objField) =>
-              !this._notShowingEditorFields?.includes(
-                objField?.code?.toLowerCase()
-              )
-          );
-          if (this.dataId) this._getDashboardById();
-          else this.filterNotInputFields();
-        } else {
-          if (!this._authService.checkInvalidResponse(result))
-            this._toastService.error(result.message);
-        }
-      },
-      (error) => {
-        this._toastService.error(error.message);
-      }
-    );
-  }
 
   private _getDashboardById() {
     this._dashboardService.getDashboardById(this.dataId).subscribe(
@@ -161,7 +141,8 @@ export class CreateComponent implements OnInit {
           this._toastService.success(
             this._translateService.instant('global_create_success')
           );
-          this._back();
+          this.close();
+          this.onActionSuccess.emit();
         } else {
           if (!this._authService.checkInvalidResponse(result))
             this._toastService.error(result.message);
@@ -181,7 +162,8 @@ export class CreateComponent implements OnInit {
           this._toastService.success(
             this._translateService.instant('global_update_success')
           );
-          this._back();
+          this.close();
+          this.onActionSuccess.emit();
         } else {
           if (!this._authService.checkInvalidResponse(result))
             this._toastService.error(result.message);
@@ -197,21 +179,6 @@ export class CreateComponent implements OnInit {
 
   //#region Method
 
-  private _back() {
-    this._routerService.navigate(['dashboard/list'], { queryParams: {} });
-  }
-
-  filterNotInputFields() {
-    const isCreatePage = !this.dataId;
-    this._returnData = AutoFormProcess.FormatToShowing(
-      this.data,
-      isCreatePage,
-      this.listObjField,
-      this._notShowingEditorFields,
-      true
-    );
-  }
-
   getFormData() {
     const data = AutoFormProcess.ProcessingDataToObject(this._returnData);
     data['PermissionGroup'] =
@@ -222,6 +189,63 @@ export class CreateComponent implements OnInit {
   checkDataRequirement() {
     const result = AutoFormProcess.checkDataRequirement(this._returnData);
     return result;
+  }
+
+  open(listObjField: ObjectFieldModel[], dashboardId: string) {
+    this.listObjField = undefined;
+    this.dataId = undefined;
+    this.data = undefined;
+
+    if (!listObjField?.length) return;
+
+    this.dataId = dashboardId;
+    this.listObjField = listObjField.filter(
+      (objField) =>
+        !this._notShowingEditorFields?.includes(objField?.code?.toLowerCase())
+    );
+
+    this.openModal();
+    if (this.dataId) this._getDashboardById();
+    else this.filterNotInputFields();
+  }
+
+  private getDismissReason(reason: any): string {
+    if (reason === ModalDismissReasons.ESC) {
+      return 'by pressing ESC';
+    } else if (reason === ModalDismissReasons.BACKDROP_CLICK) {
+      return 'by clicking on a backdrop';
+    } else {
+      return `with: ${reason}`;
+    }
+  }
+
+  openModal() {
+    this.modalReference = this._modalService.open(this.modal, {
+      ariaLabelledBy: 'modal-basic-title',
+      centered: this.centerPage,
+      size: this.size,
+    });
+    this.modalReference.result.then(
+      (result) => {
+        this.closeResult = `Closed with: ${result}`;
+      },
+      (reason) => {
+        this.closeResult = `Dismissed ${this.getDismissReason(reason)}`;
+      }
+    );
+  }
+
+  close() {
+    this.modalReference.close();
+  }
+
+  filterNotInputFields() {
+    this._returnData = AutoFormProcess.FormatToShowing(
+      this.data,
+      !this.dataId,
+      this.listObjField as any,
+      []
+    );
   }
 
   //#endregion

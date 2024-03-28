@@ -86,7 +86,7 @@ export class ObjFieldConfigComponent implements OnInit {
 
   getList(layerCode: string, layerSubCode: string, searchKey: string, modelType: ModelType) {
     this.isShowLoading = true;
-    this._dynamicByAreaService.getListObjectFieldByModelType('seqNum', 'asc', layerCode, layerSubCode, '', true, false, modelType).subscribe(rs => {
+    this._dynamicService.getListObjectField('seqNum', 'asc', layerCode, layerSubCode, '', { searchKey: searchKey }).subscribe(rs => {
       this.isShowLoading = false;
       let result = rs as ApiReturnModel;
       if (result.code == 0) {
@@ -100,7 +100,7 @@ export class ObjFieldConfigComponent implements OnInit {
   }
 
   search($event){
-    this.searchKey = $event.search_string;
+    this.searchKey = decodeURIComponent($event.search_string);
     this.page = 1;
     this.getList(this.selectedLayer.code, this.selectedLayer.subCode, this.searchKey, this.selectedLayer.type);
   }
@@ -236,5 +236,42 @@ export class ObjFieldConfigComponent implements OnInit {
  }
  back(){
   this.basicService.backToPreviousPage('system-management/obj-class-extend-management');
+}
+
+handleStandardizeTable($event) {
+  if (!this.selectedLayer.code) return;
+
+  const data = {
+    mode: 1,
+    objClasses: [
+      {
+        code: this.selectedLayer.code,
+      },
+    ],
+  };
+
+  this._standardizeTable(data);
+}
+
+private _standardizeTable(data: any) {
+  this.layerListService.standardizeTable(data).subscribe(
+    (rs) => {
+      const result = rs as ApiReturnModel;
+      if (result.code == 0) {
+        this.toast.success(
+          this.translate.instant(
+            'obj-class-management_table-standardize_success'
+          )
+        );
+        this.getList(this.selectedLayer.code, this.selectedLayer.subCode, this.searchKey, this.selectedLayer.type);
+      } else {
+        if (!this.authService.checkInvalidResponse(result))
+          this.toast.error(result.message);
+      }
+    },
+    (error) => {
+      this.toast.error(error.message);
+    }
+  );
 }
 }

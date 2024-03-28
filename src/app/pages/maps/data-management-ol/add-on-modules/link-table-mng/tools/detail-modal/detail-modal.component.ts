@@ -8,7 +8,7 @@ import { ApiReturnModel } from '@shared/models/global.model';
 import { AuthService } from '@core/services/auth/auth.service';
 import { PerfectScrollbarConfigInterface } from 'ngx-perfect-scrollbar';
 import { ChemicalEntDetailModel } from '../../shared/models/link-table-mng.model';
-import { MapOLService } from '@app/core/map-ol/services/map.service';
+import { MapService } from '@app/core/map/services/map.service';
 import { ObjectFieldShowType } from '@app/shared/enums/object-field-show-type.enum';
 
 @Component({
@@ -36,7 +36,7 @@ export class DetailModalComponent implements OnInit {
   showingData: ChemicalEntDetailModel[] = [];
 
   constructor(private modalService: NgbModal, private toast: ToastrService, public translate: TranslateService, private layerListService: LayerListService, 
-    private authService: AuthService, private mapService: MapOLService) { 
+    private authService: AuthService, private mapService: MapService) { 
     if (!this.centerPage) this.centerPage = false;
     if (!this.size) this.size = 'lg'; //size: sm, md, lg
   }

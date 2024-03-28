@@ -9,18 +9,17 @@ import TileSource from 'ol/source/Tile';
 import VectorSource from 'ol/source/Vector';
 import VectorLayer from 'ol/layer/Vector';
 import { Draw } from 'ol/interaction';
-import { MapOLService } from '@app/core/map-ol/services/map.service';
-import { Geometry, Point, Polygon } from 'ol/geom';
-import * as StyleConstant from '@app/core/map-ol/constants/style.const';
-import { DrawType } from '@app/core/map-ol/enums/drawType';
+import { MapService } from '@app/core/map/services/map.service';
+import { Point, Polygon } from 'ol/geom';
+import * as StyleConstant from '@app/core/map/constants/style.const';
+import { DrawType } from '@app/core/map/enums/drawType';
 import { LayerListService } from '@app/core/services/layerlist/layerlist.service';
-import { ChildTableModel, LayerListModel } from '@app/shared/models/layerlist.model';
+import { LayerListModel } from '@app/shared/models/layerlist.model';
 import { AuthService } from '@app/core/services/auth/auth.service';
 import { ToastrService } from 'ngx-toastr';
 import { Coordinate } from 'ol/coordinate';
 import { TranslateService } from '@ngx-translate/core';
 import { Circle, Fill, Icon, Stroke, Style } from 'ol/style';
-import LayerRenderer from 'ol/renderer/Layer';
 import { IndustrialClusterEnt } from '@app/pages/maps/extended/shared/models/extended-data.model';
 @Component({
   selector: 'selection-inside-layer',
@@ -83,7 +82,7 @@ export class SelectionInsideLayerComponent implements AfterViewInit {
 
   constructor(
     private pubSubService: PubSubService,
-    private _mapService: MapOLService,
+    private _mapService: MapService,
     private _layerListService: LayerListService,
     private _authService: AuthService,
     private _toastService: ToastrService,

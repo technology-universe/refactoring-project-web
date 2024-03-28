@@ -85,6 +85,14 @@
                             ></auto-design-form>
                         </form>
                     </div>
+            
+                    <app-form-report-dynamic
+                    *ngIf="isDynamicForm()"
+                    [isView]="false" 
+                    [disabled]="isDisabledForm"
+                    [reportForm]="reportForm"
+                    [reportTemplate]="reportTemplate"
+                    ></app-form-report-dynamic>
                 </div>
             </div>
         </div>

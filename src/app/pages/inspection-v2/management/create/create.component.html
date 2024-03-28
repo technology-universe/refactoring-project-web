@@ -1,0 +1,90 @@
+<div class="content-wrapper">
+    <div class="page-header">
+        <h3>
+            <button class="btn btn-exit" title="{{'global_back' | translate}}" (click)="back()"><i
+                    class="mdi mdi-keyboard-backspace"></i></button>
+        </h3>
+        <nav class="breadcrumb-nav" aria-label="breadcrumb">
+            <ol class="breadcrumb">
+                <li class="breadcrumb-item"><a href="javascript:;" class="cursor-disabled">{{"sidebar-menu-inspection" |
+                        translate}}</a></li>
+                <li class="breadcrumb-item" aria-current="page"><a
+                        routerLink="/inspection-v2/management">{{"sidebar-menu-inspection_management" | translate}}</a>
+                </li>
+                <li *ngIf="isCreatePage" class="breadcrumb-item active">{{'global_create' | translate}}</li>
+                <li *ngIf="!isCreatePage" class="breadcrumb-item active">{{'global_edit' | translate}}</li>
+            </ol>
+        </nav>
+    </div>
+    <div class="card">
+        <div class="card-body">
+            <div class="header-selection" [hidden]="!isCreatePage || iscreateByCode">
+                <div class="popup-content px-3">
+                    <div class="row popup-row align-items-center">
+                        <div class="col-5 p-1">
+                            <span class="title">{{'global_year' | translate}}:</span>
+                        </div>
+                        <div class="col-7 p-1">
+                            <selectbox-w-search #selectboxYearListId [searchId]="'searchSelectboxYearId'"
+                                [title]="'inspection-plan-selectbox_year_title'" [data]="yearsList"
+                                (onSelect)="onChangeYear($event)"></selectbox-w-search>
+                        </div>
+                    </div>
+                    <div class="row popup-row align-items-center">
+                        <div class="col-5 p-1">
+                            <span class="title">{{'busi-proc-config-admstr_proced_sector' | translate}}:</span>
+                        </div>
+                        <div class="col-7 p-1">
+                            <selectbox-w-search #selectboxDataLayerId [searchId]="'searchSelectboxDataLayerId'"
+                                [data]="listDataLayers" [title]="'extended-management-data_layer-placeholder'"
+                                (onSelect)="onSelectDataLayer($event)"></selectbox-w-search>
+                        </div>
+                    </div>
+                    <div class="row popup-row align-items-center">
+                        <div class="col-5 p-1">
+                            <span class="title">{{'inspection-plan-title' | translate}}:</span>
+                        </div>
+                        <div class="col-7 p-1">
+                            <selectbox-w-search #selectboxPlanId [searchId]="'selectedPlanId'"
+                                [disabled]="isEmptyObject(selectionDataLayer)"
+                                [data]="listPlans" [title]="'inspection-plan-placeholder'"
+                                (onSelect)="onSelectPlan($event)"></selectbox-w-search>
+                        </div>
+                    </div>
+                    <div class="row popup-row align-items-center">
+                        <div class="col-5 p-1">
+                            <span class="title">{{'inspection-plan-scope' | translate}}:</span>
+                        </div>
+                        <div class="col-7 p-1">
+                            <selectbox-w-search-business #selectboxScopeId
+                                [disabled]="isEmptyObject(selectedPlan)"
+                                [searchId]="'searchScopeId'" [data]="scopeList"
+                                [title]="'global_selectbox-title'"
+                                (onSelect)="onSelectScope($event)"></selectbox-w-search-business>
+                        </div>
+                    </div>
+                    <div class="row popup-row align-items-center">
+                        <div class="col-5 p-1">
+                            <span class="title">{{'extended-management-enterprise-title' | translate}}:</span>
+                        </div>
+                        <div class="col-7 p-1">
+                            <selectbox-w-search-business #selectboxEnterpriseId
+                                [disabled]="isEmptyObject(selectedScope)"
+                                [searchId]="'searchSelectboxEnterpriseId'" [data]="listEnterprises"
+                                [title]="'extended-management-enterprise-placeholder'"
+                                (onSelect)="onSelectEnterprise($event)"></selectbox-w-search-business>
+                        </div>
+                    </div>
+                    <div class="row popup-row align-items-center">
+                        <p *ngIf="!selectionDataLayer.id && !selectionEnterprise.id"
+                            class="text-recommend text-overflow mb-0 col-12 pl-3 pb-0">
+                            {{'extended-management-selection_recommend' | translate}}
+                            {{selectionExtendedLayer.name}}
+                        </p>
+                    </div>
+                </div>
+            </div>
+            <extended-form [hidden]="!isSelectedEnterprise" class="w-100"></extended-form>
+        </div>
+    </div>
+</div>

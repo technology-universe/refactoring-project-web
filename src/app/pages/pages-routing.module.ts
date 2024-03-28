@@ -146,6 +146,14 @@ const routes: Routes = [
           ),
       },
       {
+        path: SystemRoutingEnum.INSPECTION_V2,
+        canLoad: [AuthGuard],
+        loadChildren: () =>
+          import('./inspection-v2/inspection.module').then(
+            (m) => m.InspectionModule
+          ),
+      },
+      {
         path: SystemRoutingEnum.FIELD_SURVEY,
         canLoad: [AuthGuard],
         loadChildren: () =>

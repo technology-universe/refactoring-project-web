@@ -33,7 +33,7 @@ import { TradeSectorService } from '../shared/services/trade-sector.service';
 import { LayerFormService } from '@app/pages/zoning-management-ol/shared/services/layer-form.service'
 
 import { Map, Overlay, View, Geolocation, Feature } from 'ol';
-import { MapOLService } from '@app/core/map-ol/services/map.service';
+import { MapService } from '@app/core/map/services/map.service';
 import VectorLayer from 'ol/layer/Vector';
 import VectorSource from 'ol/source/Vector';
 import { VectorImage, Tile } from 'ol/layer';
@@ -41,12 +41,12 @@ import { Coordinate } from 'ol/coordinate';
 import { Draw, Modify, Snap } from 'ol/interaction';
 import { Circle, Geometry, Point as PointOL, Polygon } from 'ol/geom';
 
-import * as StyleConstant from '@app/core/map-ol/constants/style.const';
+import * as StyleConstant from '@app/core/map/constants/style.const';
 import TileSource from 'ol/source/Tile';
 import { LayerListService } from '../shared/services/layerlist.service';
-import { DrawType } from '@app/core/map-ol/enums/drawType';
-import { CaptureType } from '@app/core/map-ol/enums/capture-type';
-import { MeasureType } from '@app/core/map-ol/enums/measureType';
+import { DrawType } from '@app/core/map/enums/drawType';
+import { CaptureType } from '@app/core/map/enums/capture-type';
+import { MeasureType } from '@app/core/map/enums/measureType';
 import html2canvas from 'html2canvas';
 import { NgxCaptureComponent } from 'ngx-capture';
 import { AddOnWidgetComponent } from '../widgets/add-on-widget/add-on-widget.component';
@@ -216,7 +216,7 @@ export class MainComponent implements AfterViewInit {
   //#region Constructor
 
   constructor(
-    private mapService: MapOLService,
+    private mapService: MapService,
     private layerListService: LayerListService,
     private pubSubService: PubSubService,
     private toast: ToastrService,

@@ -13,16 +13,16 @@
       <ol class="breadcrumb">
         <li class="breadcrumb-item">
           <a href="javascript:;" class="cursor-disabled">{{
-            "sidebar-menu-enterprise_report" | translate
+            'sidebar-menu-enterprise_report' | translate
           }}</a>
         </li>
         <li class="breadcrumb-item" aria-current="page">
           <a routerLink="/data-management/extended">{{
-            "sidebar-menu-major_simple_report_management" | translate
+            'sidebar-menu-major_simple_report_management' | translate
           }}</a>
         </li>
         <li class="breadcrumb-item active" aria-current="page">
-          {{ "global_preview" | translate }}
+          {{ 'global_preview' | translate }}
         </li>
       </ol>
     </nav>
@@ -33,26 +33,33 @@
       <div class="detail-page">
         <div class="title">
           <span
-            >{{ "global_preview" | translate }}
-            {{ "sidebar-menu-enterprise_report" | translate }}</span
+            >{{ 'global_preview' | translate }}
+            {{ 'sidebar-menu-enterprise_report' | translate }}</span
           >
         </div>
         <div class="pr-5 pl-5 row">
-          <div
-            #container
-            class="container col-12"
-          >
+          <div #container class="container col-12">
             <auto-design-form
+              *ngIf="!reportTemplate?.reportFormType"
               [dataSourceStore]="dataSourceStore"
               [data]="_returnData"
               [isDesign]="false"
             ></auto-design-form>
+
+            <app-form-report-dynamic
+              *ngIf="reportTemplate?.reportFormType"
+              [disabled]="false"
+              [reportForm]="reportForm"
+              [reportTemplate]="reportTemplate"
+            ></app-form-report-dynamic>
+          </div>
         </div>
-      </div>
-      <div class="card-footer text-right" style="height: 4rem">
-        <button class="btn btn-secondary p-2 ml-2" (click)="back()">
-          <span class="mdi mdi-cancel"></span> {{ "global_cancel" | translate }}
-        </button>
+        <div class="card-footer text-right" style="height: 4rem">
+          <button class="btn btn-secondary p-2 ml-2" (click)="back()">
+            <span class="mdi mdi-cancel"></span>
+            {{ 'global_cancel' | translate }}
+          </button>
+        </div>
       </div>
     </div>
   </div>

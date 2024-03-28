@@ -86,7 +86,10 @@ export class SelectboxMultiChoiceComponent implements OnInit {
   ngOnInit(): void {
     this.valueField = this.valueField ?? 'code';
     this.filterFields = this.filterFields ?? 'code,name';
-    this.displayFields = this.displayFields ?? ['code','name'];
+    this.displayFields = !this.displayFields?.length
+      ? ['code', 'name']
+      : this.displayFields;
+
     this._loadData();
   }
 

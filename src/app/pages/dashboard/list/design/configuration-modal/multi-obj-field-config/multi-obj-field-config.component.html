@@ -8,7 +8,7 @@
         <span class="badge---badge-success" style="float: right"
           ><strong class="font-8"
             >{{ 'global_amount' | translate }} :
-            {{ listObjField.length }}</strong
+            {{ componentType ? listObjField.length : 0 }}</strong
           ></span
         >
       </div>
@@ -19,41 +19,26 @@
           (onSearch)="handleSearch($event)"
         ></searchbox>
       </div>
-      <div class="table-responsive">
+      <div
+        class="table-responsive"
+        *ngIf="componentType && listObjField.length > 0"
+      >
         <perfect-scrollbar
           [config]="scrollbarConfig"
-          style="height: calc(100vh - 30.8em)"
-          *ngIf="listObjField.length > 0"
+          style="height: calc(100vh - 27rem); min-height: 300px"
         >
           <table #objField class="table table-borderless table-hover">
             <thead class="table-light">
               <tr class="my-auto header-table-fix">
-                <th class="text-center index-col" style="width: 80px">
-                  {{ 'field_config-field_order' | translate }}
-                </th>
                 <th class="text-center" style="width: 150px">
                   {{ 'field_config-field_code' | translate }}
                 </th>
                 <th class="text-center" style="width: 300px">
                   {{ 'field_config-field_name' | translate }}
                 </th>
-                <!-- <th class="text-center row-w-100">{{'field_config-field_allow_statistic' | translate}}</th>
-                                <th class="text-center row-w-170">{{'field_config-field_required' | translate}}</th>
-                                <th class="text-center row-w-100">{{'global_action' | translate}}</th> -->
               </tr>
             </thead>
-            <tbody *ngIf="listObjField.length > 0">
-              <!-- <tr
-                *ngFor="
-                  let objField of listObjField
-                    | slice : (page - 1) * pageSize : page * pageSize
-                "
-                class="text-center draggable-row"
-                pDraggable="layerAttribute"
-                (onDragStart)="dragStart($event, objField)"
-                (onDragEnd)="dragEnd($event)"
-                (click)="handleSelectRow(objField)"
-              > -->
+            <tbody>
               <tr
                 *ngFor="
                   let objField of listObjField
@@ -66,9 +51,6 @@
                 style="cursor: pointer"
                 (click)="handleSelectRow(objField)"
               >
-                <td *ngIf="objField.seqNum">
-                  <p class="mb-1">{{ objField.seqNum }}</p>
-                </td>
                 <td *ngIf="!objField.seqNum" class="not-found-content">
                   <em>{{ 'global_no-infor' | translate }}</em>
                 </td>
@@ -91,45 +73,28 @@
                     {{ objField.nameEn }}
                   </p>
                 </td>
-
-                <!-- <td class="text-center" *ngIf="objField.allowStatistic === 1"><label class="badge badge-pill badge-bg-success">{{'global_true' | translate}}</label></td>
-                                <td class="text-center" *ngIf="objField.allowStatistic === 0"><label class="badge badge-pill badge-bg-danger">{{'global_false' | translate}}</label></td>
-                                <td *ngIf="objField.allowStatistic !== 0 && objField.allowStatistic !== 1" class="not-found-content text-center"><p class="mb-1">{{'global-not_allow' | translate}}</p></td>
-                                <td *ngIf="!objField.required && objField.required != 0" class="not-found-content text-center"><em>{{'global_no-infor' | translate}}</em></td>
-                                <td class="text-center" *ngIf="objField.required === 1 || objField.required === 3"><label class="badge badge-pill badge-bg-danger">{{'global_required' | translate}}</label></td>
-                                <td class="text-center" *ngIf="objField.required === 0 || objField.required === 2"><label class="badge badge-pill badge-bg-success">{{'global_optional' | translate}}</label></td>
-                                <td class="text-center">
-                                    <button class="btn btn-action" title="{{'field_config-field_constraint_title' | translate}}" (click)="openConstraintConfigModal(objField)"><span class="mdi mdi-cog-transfer text-warning"></span></button>
-                                    <button class="btn btn-action" title="{{'global_edit' | translate}}" (click)="openUpdateFieldName(objField)"><span class="mdi mdi-pencil text-primary"></span></button>
-                                </td>         -->
               </tr>
             </tbody>
           </table>
         </perfect-scrollbar>
-        <div
-          class="mt-2"
-          *ngIf="
-            listSelectedObjFieldCode?.length > 0 && listObjField?.length == 0
-          "
-        >
-          <em class="not-found-content">{{
-            'field_config-notify_select_layer' | translate
-          }}</em>
-        </div>
-        <div
-          class="mt-2"
-          *ngIf="
-            listSelectedObjFieldCode?.length === 0 && listObjField?.length == 0
-          "
-        >
-          <em class="not-found-content">{{
-            'global_not-found' | translate
-          }}</em>
-        </div>
+      </div>
+      <div class="mt-2" *ngIf="!componentType || !listObjField?.length">
+        <em class="not-found-content">{{
+          (!componentType
+            ? 'dashboard-component-datasource-objclass-empty_title'
+            : !selectedObjClassId
+            ? 'dashboard-component-datasource-objfield-empty_title'
+            : 'global_not-found'
+          ) | translate
+        }}</em>
       </div>
     </div>
   </div>
-  <div class="card-footer pb-0 pt-0" *ngIf="listObjField.length > 0">
+
+  <div
+    class="card-footer pb-0 pt-0"
+    *ngIf="componentType && listObjField.length > 0"
+  >
     <ngb-pagination
       [(page)]="page"
       [pageSize]="pageSize"

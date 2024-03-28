@@ -19,10 +19,10 @@ export class Error401Component implements OnInit {
   back(){
     let redirectUrl = '';
     if (this.userRole == 'ENTERPRISE') {
-      redirectUrl = SystemRoutingEnum.BUSINESS_REPORT;
+      redirectUrl = SystemRoutingEnum.ENT_ROLE_HOME;
     }
     if (this.userRole == 'ADMIN') {
-      redirectUrl = `${SystemRoutingEnum.DATA_MANAGEMENT}/maps`;
+      redirectUrl = `${SystemRoutingEnum.HOME}`;
     }
     if (!this.userRole) {
       redirectUrl = `${SystemRoutingEnum.AUTH}`;

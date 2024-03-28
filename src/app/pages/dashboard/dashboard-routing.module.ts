@@ -3,9 +3,7 @@ import { RouterModule, Routes } from '@angular/router';
 import { DashboardComponent } from './dashboard.component';
 import { ListComponent } from './list/list.component';
 import { AuthGuard } from '@app/core/guard/auth.guard';
-import { PreviewComponent } from './list/preview/preview.component';
 import { DesignComponent } from './list/design/design.component';
-import { CreateComponent } from './list/create/create.component';
 import { AdminGuard } from '@app/core/guard/admin.guard';
 
 const routes: Routes = [
@@ -21,18 +19,6 @@ const routes: Routes = [
       {
         path: 'list',
         component: ListComponent,
-      },
-      {
-        path: 'create',
-        component: CreateComponent,
-      },
-      {
-        path: 'update/:id',
-        component: CreateComponent,
-      },
-      {
-        path: 'preview/:dashboardCode',
-        component: PreviewComponent,
       },
       {
         path: 'design/:dashboardCode',
