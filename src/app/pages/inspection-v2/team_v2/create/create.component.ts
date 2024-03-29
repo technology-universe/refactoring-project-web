@@ -118,6 +118,7 @@ export class CreateComponent implements OnInit {
         this.showingData = result.data;
         this.filterNotInputFields();
         this.teamMembers = result.data.inspectionTeamMembers;
+        this.showTeamMembers = result.data.inspectionTeamMembers as TeamMembersModelShow[];
         this.getPositionList();
         let decision = result.data.decisionFiles;
         let inspection = result.data.inspectionPlanFiles;
@@ -156,7 +157,7 @@ export class CreateComponent implements OnInit {
       let result = rs as ApiReturnModel;
       if (result.code == 0) {
         this.positionList = result.data;
-        this.loadUsersAndPositions();
+        // this.loadUsersAndPositions();
       } else {
         if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
       }
@@ -164,25 +165,25 @@ export class CreateComponent implements OnInit {
       this.toast.error(error.message);
     })
   }
-  loadUsersAndPositions(){
-    this.teamMembers.forEach(t=>{
-      if (!t.userId) return;
-      this.userService.getUserDetail(t.userId).subscribe(rs => {
-        let result = rs as ApiReturnModel;
-        if (result.code == 0) {
-          let member = {
-            user: result.data,
-            position: this.positionList.find(p=>p.code == t.positionCode)
-          } as TeamMembersModelShow;
-          this.showTeamMembers.push(member)
-        } else {
-          if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
-        }
-      }, error => {
-        this.toast.error(error.message);
-      })
-    })
-  }
+  // loadUsersAndPositions(){
+  //   this.teamMembers.forEach(t=>{
+  //     if (!t.userId) return;
+  //     this.userService.getUserDetail(t.userId).subscribe(rs => {
+  //       let result = rs as ApiReturnModel;
+  //       if (result.code == 0) {
+  //         let member = {
+  //           user: result.data,
+  //           position: this.positionList.find(p=>p.code == t.positionCode)
+  //         } as TeamMembersModelShow;
+  //         this.showTeamMembers.push(member)
+  //       } else {
+  //         if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
+  //       }
+  //     }, error => {
+  //       this.toast.error(error.message);
+  //     })
+  //   })
+  // }
 
   formatTeamMembers(data: TeamMembersModelShow[]){
     let returnData : TeamMembersModelPost[] = [];
