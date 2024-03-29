@@ -23,6 +23,7 @@ import { TeamService } from "../../shared/services/team.service";
 import { InspectionTeamV2Model, TeamMembersModelGet, TeamMembersModelShow } from "../../shared/models/team.model";
 import { UserService } from '@app/pages/system-management/shared/services/user.service';
 import { saveAs } from 'file-saver';
+import { InspectionSupervisorPositionEnum } from '@app/shared/enums/inspection-member-type.enum';
 @Component({
     selector: "app-diary",
     templateUrl: "./diary.component.html",
@@ -350,21 +351,25 @@ export class DiaryComponent implements OnInit {
         this.loading = true
         this.teamSupervisors?.forEach(t => {
             if (!t.userId) return;
-            this._userService.getUserDetail(t.userId).subscribe(rs => {
-                let result = rs as ApiReturnModel;
-                if (result.code == 0) {
-                    let member = {
-                        user: result.data,
-                        position: this.positionTeamSupervisorList.find(p => p.code == t.positionCode)
-                    } as TeamMembersModelShow;
-                    if (t.positionCode == 'GIAM_SAT_TRUONG') this.showteamSupervisors_TD.push(member)
-                    this.loading = false
-                } else {
-                    if (!this._authService.checkInvalidResponse(result)) this._toastService.error(result.message);
-                }
-            }, error => {
-                this._toastService.error(error.message);
-            })
+            if (t.positionCode == InspectionSupervisorPositionEnum.GIAM_SAT_TRUONG) {
+                const leader = t as any;
+                this.showteamSupervisors_TD.push(leader);
+            }
+            // this._userService.getUserDetail(t.userId).subscribe(rs => {
+            //     let result = rs as ApiReturnModel;
+            //     if (result.code == 0) {
+            //         let member = {
+            //             user: result.data,
+            //             position: this.positionTeamSupervisorList.find(p => p.code == t.positionCode)
+            //         } as TeamMembersModelShow;
+            //         if (t.positionCode == 'GIAM_SAT_TRUONG') this.showteamSupervisors_TD.push(member)
+            //         this.loading = false
+            //     } else {
+            //         if (!this._authService.checkInvalidResponse(result)) this._toastService.error(result.message);
+            //     }
+            // }, error => {
+            //     this._toastService.error(error.message);
+            // })
         })
     }
 
