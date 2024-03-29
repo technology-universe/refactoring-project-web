@@ -278,6 +278,12 @@ export class DiaryComponent implements OnInit {
           if (result.code == 0) {
             this.teamDetail = result.data;
             this.teamMembers = result.data.inspectionTeamMembers as TeamMembersModelGet[];
+            this.teamMembers.forEach(t => {
+                const member = t as any;
+                if (t.positionCode == 'TD') this.showTeamMembers_TD.push(member)
+                if (t.positionCode == 'PD') this.showTeamMembers_PD.push(member)
+                if (t.positionCode == 'TV') this.showTeamMembers_TV.push(member)
+            })
             this.getPositionTeamMemberList();
           } else {
             if (!this._authService.checkInvalidResponse(result)) this._toastService.error(result.message);
@@ -287,36 +293,36 @@ export class DiaryComponent implements OnInit {
         })
       }
 
-    loadUsersAndPositionsTeamMember() {
-        this.loading = true
-        this.teamMembers.forEach(t => {
-            if (!t.userId) return;
-            this._userService.getUserDetail(t.userId).subscribe(rs => {
-                let result = rs as ApiReturnModel;
-                if (result.code == 0) {
-                    let member = {
-                        user: result.data,
-                        position: this.positionTeamMemberList.find(p => p.code == t.positionCode)
-                    } as TeamMembersModelShow;
-                    if (t.positionCode == 'TD') this.showTeamMembers_TD.push(member)
-                    if (t.positionCode == 'PD') this.showTeamMembers_PD.push(member)
-                    if (t.positionCode == 'TV') this.showTeamMembers_TV.push(member)
-                    this.loading = false
-                } else {
-                    if (!this._authService.checkInvalidResponse(result)) this._toastService.error(result.message);
-                }
-            }, error => {
-                this._toastService.error(error.message);
-            })
-        })
-    }
+    // loadUsersAndPositionsTeamMember() {
+    //     this.loading = true
+    //     this.teamMembers.forEach(t => {
+    //         if (!t.userId) return;
+    //         this._userService.getUserDetail(t.userId).subscribe(rs => {
+    //             let result = rs as ApiReturnModel;
+    //             if (result.code == 0) {
+    //                 let member = {
+    //                     user: result.data,
+    //                     position: this.positionTeamMemberList.find(p => p.code == t.positionCode)
+    //                 } as TeamMembersModelShow;
+    //                 if (t.positionCode == 'TD') this.showTeamMembers_TD.push(member)
+    //                 if (t.positionCode == 'PD') this.showTeamMembers_PD.push(member)
+    //                 if (t.positionCode == 'TV') this.showTeamMembers_TV.push(member)
+    //                 this.loading = false
+    //             } else {
+    //                 if (!this._authService.checkInvalidResponse(result)) this._toastService.error(result.message);
+    //             }
+    //         }, error => {
+    //             this._toastService.error(error.message);
+    //         })
+    //     })
+    // }
 
     getPositionTeamMemberList() {
         this._teamService.getPosition('InspectionTeamMembers').subscribe(rs => {
             let result = rs as ApiReturnModel;
             if (result.code == 0) {
                 this.positionTeamMemberList = result.data;
-                this.loadUsersAndPositionsTeamMember();
+                // this.loadUsersAndPositionsTeamMember();
             } else {
                 if (!this._authService.checkInvalidResponse(result)) this._toastService.error(result.message);
             }

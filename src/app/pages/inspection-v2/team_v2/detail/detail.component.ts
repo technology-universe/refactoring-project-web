@@ -61,6 +61,7 @@ export class DetailComponent implements OnInit {
           this.decisionFiles = result.data.decisionFiles as FilesUploadModelV2[];
           this.inspectionPlanFiles = result.data.inspectionPlanFiles as FilesUploadModelV2[];
           this.teamMembers = result.data.inspectionTeamMembers as TeamMembersModelGet[];
+          this.showTeamMembers = result.data.inspectionTeamMembers as TeamMembersModelShow[];
           this.getPositionList();
           this.loadObjFields();
         } else {
@@ -70,34 +71,34 @@ export class DetailComponent implements OnInit {
         this.toast.error(error.message);
       })
     }
-    loadUsersAndPositions(){
-      this.loading = true
-      this.teamMembers.forEach(t=>{
-        if (!t.userId) return;
-        this.userService.getUserDetail(t.userId).subscribe(rs => {
-          let result = rs as ApiReturnModel;
-          if (result.code == 0) {
-            let member = {
-              user: result.data,
-              position: this.positionList.find(p=>p.code == t.positionCode)
-            } as TeamMembersModelShow;
-            this.showTeamMembers.push(member)
-            this.loading = false;
-          } else {
-            if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
-          }
-        }, error => {
-          this.toast.error(error.message);
-        })
-      })
-    }
+    // loadUsersAndPositions(){
+    //   this.loading = true
+    //   this.teamMembers.forEach(t=>{
+    //     if (!t.userId) return;
+    //     this.userService.getUserDetail(t.userId).subscribe(rs => {
+    //       let result = rs as ApiReturnModel;
+    //       if (result.code == 0) {
+    //         let member = {
+    //           user: result.data,
+    //           position: this.positionList.find(p=>p.code == t.positionCode)
+    //         } as TeamMembersModelShow;
+    //         this.showTeamMembers.push(member)
+    //         this.loading = false;
+    //       } else {
+    //         if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
+    //       }
+    //     }, error => {
+    //       this.toast.error(error.message);
+    //     })
+    //   })
+    // }
 
     getPositionList(){
       this.teamService.getPosition('InspectionTeamMembers').subscribe(rs=>{
         let result = rs as ApiReturnModel;
         if (result.code == 0) {
           this.positionList = result.data;
-          this.loadUsersAndPositions();
+          // this.loadUsersAndPositions();
         } else {
           if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
         }
