@@ -42,6 +42,9 @@
                         <button class="btn btn-block btn-primary btn-lg font-weight-medium auth-form-btn"
                             [disabled]='loginFormGroup.invalid' (click)="submitLogin()">{{'auth_signin' |
                             translate}}</button>
+                        <a *ngIf="ssoUrl" class="btn btn-block btn-secondary btn-lg font-weight-medium auth-form-btn"
+                            [href]="ssoUrl">{{'auth_signin_sso' |
+                            translate}}</a>
                     </div>
                     <div class="my-2 d-flex justify-content-between align-items-center">
                         <a routerLink="/auth/forget-password" class="auth-link text-black">{{'auth_forget-password' |

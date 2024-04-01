@@ -32,6 +32,9 @@ export class LoginComponent implements OnInit {
   loginData: LoginModel;
   token: string;
   deviceId: string;
+  ssoUrl: string = environment?.LOGIN_SSO_URL?.replace('{domainUrl}', window?.location?.origin ?? '');
+  ssoCode: string;
+  ssoSessionState: string;
 
   redirectUrl: string = '';
   isShowLoading: boolean = false;
@@ -58,23 +61,33 @@ export class LoginComponent implements OnInit {
     this.checkLoginUser();
     this.closeAllModals();
     this.renderBtnAppDownload();
+    this._activatedRoute.queryParams.subscribe((params) => {
+      this.ssoCode = params?.code;
+      this.ssoSessionState = params?.session_state;
+      this.loginSSO(this.ssoCode);
+    });
   }
 
   renderBtnAppDownload() {
     const { androidURL, iosURL } = this._authService.getAppDownloadURL();
     if (!androidURL && !iosURL) return;
     const prefixURL = 'itms-services://' + '?action=download-manifest&url=';
-    const androidAppDownloadHTML = androidURL ? `
+    const androidAppDownloadHTML = androidURL
+      ? `
       <a class="download" data-role="button" data-icon="arrow-d" data-mini="true" href="${androidURL}">
         <img class="download-image" src="assets/images/icons/app-android.png">
-      </a>` : '';
+      </a>`
+      : '';
 
-    const iOSAppDownloadHTML = iosURL ? `<a class="download" data-role="button" data-icon="arrow-d" data-mini="true" href="${
-        prefixURL + iosURL
-      }">
+    const iOSAppDownloadHTML = iosURL
+      ? `<a class="download" data-role="button" data-icon="arrow-d" data-mini="true" href="${
+          prefixURL + iosURL
+        }">
         <img class="download-image" src="assets/images/icons/app-ios.png">
-      </a>` : '';
-    document.getElementById('AppMoblieDownload').innerHTML = androidAppDownloadHTML + iOSAppDownloadHTML;
+      </a>`
+      : '';
+    document.getElementById('AppMoblieDownload').innerHTML =
+      androidAppDownloadHTML + iOSAppDownloadHTML;
   }
 
   get Username() {
@@ -97,6 +110,80 @@ export class LoginComponent implements OnInit {
         CacheAll.setCookie(CacheConst.DEVICE_ID, this.deviceId, TTL.DEVICEID);
       }
     }
+  }
+
+  loginSSO(ssoCode) {
+    if (!ssoCode) return;
+    const data = {
+      code: ssoCode,
+    };
+    this._authService.loginSSO(data).subscribe(
+      async (rs) => {
+        this.isShowLoading = false;
+        const result = rs as ApiReturnModel;
+        // redirect to user if deviceid
+        if (result.code === 0 && result.data) {
+          //check return URL
+          if (!this.checkValidRedirectUrl(this.redirectUrl))
+            this.redirectUrl = SystemRoutingEnum.HOME;
+          const data = result.data as LoginSuccessDataModel;
+          const userId = data.user.id;
+          const isFirst = data.user.isFirst;
+          const loginSession = new Date().getTime();
+
+          CacheAll.setCookie(CacheConst.USER_ID, userId, 0);
+          CacheAll.setCookie(CacheConst.USER_IMAGE, data.user.avatarUrl, 0);
+          CacheAll.setCookie(CacheConst.USER_SESSION, loginSession + '', 0);
+          CacheAll.setCookie(CacheConst.USER_TOKEN, data.accessToken, 0);
+          CacheAll.setCookie(
+            CacheConst.USER_DETAIL,
+            Base64.encode(JSON.stringify(data.user)),
+            0
+          );
+          CacheAll.setCookie(CacheConst.IS_FIRST, JSON.stringify(isFirst), 0);
+
+          if (data.tokenSSO?.access_token)
+            CacheAll.setCookie(
+              CacheConst.USER_TOKEN_SSO,
+              data.tokenSSO?.access_token,
+              0
+            );
+
+          if (data.tokenSSO?.access_token)
+            CacheAll.setCookie(
+              CacheConst.USER_TOKEN_SSO_ID,
+              data.tokenSSO?.id_token,
+              0
+            );
+          //notify and redirect
+          this._toastrService.success(
+            this._translateService.instant('auth_login-success')
+          );
+          if (data?.user?.role?.code === RoleType.Enterprise) {
+            this.redirectUrl = SystemRoutingEnum.ENT_ROLE_HOME;
+          }
+
+          const isPOCEnvironment = this._basicService.isPOCEnvironment();
+          if (!isPOCEnvironment) await this._checkExistTerms(userId);
+
+          this.getListMenu();
+        }
+        // redirect to OTP if !deviceid
+        else if (result.code === 0 && !result.data) {
+          this._routerService.navigate(['auth/verify-account'], {});
+        } else if (!result.data) {
+          this._toastrService.error(result.message);
+        } else {
+          this._toastrService.error(
+            this._translateService.instant('auth_incorrect-user-pass')
+          );
+        }
+      },
+      (error) => {
+        this.isShowLoading = false;
+        this._toastrService.error(error.message);
+      }
+    );
   }
 
   //login

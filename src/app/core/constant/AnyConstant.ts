@@ -15,6 +15,8 @@ export const Constant = {
 export const CacheConst = { 
     DEVICE_ID: "device:id",
     USER_TOKEN: "token",
+    USER_TOKEN_SSO: "tokenSSO",
+    USER_TOKEN_SSO_ID: "tokenSSO:id",
     USER_DETAIL: "user:detail",
     USER_ID: "user_id",
     USER_IMAGE: "user:image_url",

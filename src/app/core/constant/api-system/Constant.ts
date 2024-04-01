@@ -1,5 +1,6 @@
 export const Constant = {
     AUTH_LOGIN: 'login',
+    AUTH_LOGIN_SSO: 'loginsso',
     AUTH_RESET_PASS: 'resetPassword',
     AUTH_LOGOUT: 'logout?uid={user_id}&deid={device_id}',
     AUTH_TOKEN_VALIDATE: 'validateToken',

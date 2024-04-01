@@ -77,7 +77,12 @@ export class AppComponent implements OnInit {
               const result = rs as ApiReturnModel;
               if (result.code == 0) {
                 this._toastrService.warning(warningMessage);
+
+                const idTokenSSO = CacheAll.getCookie(CacheConst.USER_TOKEN_SSO_ID);
+
                 CacheAll.deleteCookie(CacheConst.USER_TOKEN);
+                CacheAll.deleteCookie(CacheConst.USER_TOKEN_SSO);
+                CacheAll.deleteCookie(CacheConst.USER_TOKEN_SSO_ID);
                 CacheAll.deleteCookie(CacheConst.USER_ID);
                 CacheAll.deleteCookie(CacheConst.USER_IMAGE);
                 CacheAll.deleteCookie(CacheConst.USER_DETAIL);
@@ -85,6 +90,13 @@ export class AppComponent implements OnInit {
                 CacheAll.deleteCookie(CacheConst.IS_FIRST);
                 CacheAll.deleteCookie(CacheConst.IS_AGREE);
                 CacheAll.deleteCookie(CacheConst.IS_AGREE_NEW);
+        
+                if (idTokenSSO) {
+                  const logoutSSOUrl = environment?.LOGOUT_SSO_URL?.replace('{domainUrl}', window?.location?.origin ?? '')?.replace('{id_token_hint}', idTokenSSO ?? '');
+                  window.location.href = logoutSSOUrl;
+                  return;
+                }
+
                 this._routerService.navigate(['auth'], { queryParams: {} });
               }
             },

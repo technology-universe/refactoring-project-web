@@ -233,6 +233,7 @@
     "auth_date-of-birth": "Ngày sinh",
     "auth_signup": "ĐĂNG KÝ",
     "auth_signin": "ĐĂNG NHẬP",
+    "auth_signin_sso": "ĐĂNG NHẬP BẰNG SSO",
     "auth_keep-signin": "Giữ tôi luôn đăng nhập",
     "auth_forget-password": "Quên mật khẩu?",
     "auth_not-have-account": "Chưa có tài khoản?",

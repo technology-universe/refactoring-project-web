@@ -270,20 +270,30 @@ export class SidebarComponent implements OnInit {
         // if (result.code != 0) {
         //   this.toast.error(result.message);
         // }
+        const idTokenSSO = CacheAll.getCookie(CacheConst.USER_TOKEN_SSO_ID);
+
+        CacheAll.deleteCookie(CacheConst.USER_TOKEN);
+        CacheAll.deleteCookie(CacheConst.USER_TOKEN_SSO);
+        CacheAll.deleteCookie(CacheConst.USER_TOKEN_SSO_ID);
+        CacheAll.deleteCookie(CacheConst.USER_ID);
+        CacheAll.deleteCookie(CacheConst.USER_IMAGE);
+        CacheAll.deleteCookie(CacheConst.USER_DETAIL);
+        CacheAll.deleteCookie(CacheConst.USER_SESSION);
+        CacheAll.deleteCookie(CacheConst.IS_FIRST);
+        CacheAll.deleteCookie(CacheConst.IS_AGREE);
+        CacheAll.deleteCookie(CacheConst.IS_AGREE_NEW);
+        
+        if (idTokenSSO) {
+          const logoutSSOUrl = environment?.LOGOUT_SSO_URL?.replace('{domainUrl}', window?.location?.origin ?? '')?.replace('{id_token_hint}', idTokenSSO ?? '');
+          window.location.href = logoutSSOUrl;
+          return;
+        }
+        this.routerService.navigate(['auth'], { queryParams: {} });
       },
       (error) => {
         this.toast.error(error.message);
       }
     );
-    CacheAll.deleteCookie(CacheConst.USER_TOKEN);
-    CacheAll.deleteCookie(CacheConst.USER_ID);
-    CacheAll.deleteCookie(CacheConst.USER_IMAGE);
-    CacheAll.deleteCookie(CacheConst.USER_DETAIL);
-    CacheAll.deleteCookie(CacheConst.USER_SESSION);
-    CacheAll.deleteCookie(CacheConst.IS_FIRST);
-    CacheAll.deleteCookie(CacheConst.IS_AGREE);
-    CacheAll.deleteCookie(CacheConst.IS_AGREE_NEW);
-    this.routerService.navigate(['auth'], { queryParams: {} });
   }
 
   hiddenSidebar() {

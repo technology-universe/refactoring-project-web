@@ -70,6 +70,8 @@ export const environment = {
   DISTRICT_LAYER: 'PC_Districts',
   WARD_LAYER: 'DOIT_WARD',
   ENVIRONMENT_TYPE: 'demo',
+  LOGIN_SSO_URL: '',
+  LOGOUT_SSO_URL: '',
   WKT: `PROJCS["EPSG:8439"$ 
       GEOGCS["EPSG:8439"$ 
         DATUM["Vietnam 2000"$ 
