@@ -32,7 +32,7 @@ export class LoginComponent implements OnInit {
   loginData: LoginModel;
   token: string;
   deviceId: string;
-  ssoUrl: string = environment?.LOGIN_SSO_URL?.replace('{domainUrl}', window?.location?.origin ?? '');
+  ssoUrl: string;
   ssoCode: string;
   ssoSessionState: string;
 
@@ -52,6 +52,8 @@ export class LoginComponent implements OnInit {
   ) {}
 
   ngOnInit() {
+    const loginSSOUrl = decodeURIComponent(environment?.LOGIN_SSO_URL);
+    this.ssoUrl = loginSSOUrl?.replace('{domainUrl}', window?.location?.origin ?? '');
     this.loginForm = new LoginModel();
     this.loginFormGroup = new FormGroup({
       Username: new FormControl('', [Validators.required]),

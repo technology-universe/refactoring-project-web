@@ -77,6 +77,7 @@ export class UpdatePwdComponent implements OnInit {
         if (result.code == 0) {
           this.toast.warning('Hệ thống tự động đăng xuất sau 3 giây');
           const idTokenSSO = CacheAll.getCookie(CacheConst.USER_TOKEN_SSO_ID);
+          const logoutSSOUrl = environment?.LOGOUT_SSO_URL;
           CacheAll.deleteCookie(CacheConst.USER_TOKEN);
           CacheAll.deleteCookie(CacheConst.USER_TOKEN_SSO);
           CacheAll.deleteCookie(CacheConst.USER_TOKEN_SSO_ID);
@@ -88,9 +89,12 @@ export class UpdatePwdComponent implements OnInit {
           CacheAll.deleteCookie(CacheConst.IS_AGREE);
           CacheAll.deleteCookie(CacheConst.IS_AGREE_NEW);
           setTimeout(() => {
-            if (idTokenSSO) {
-              const logoutSSOUrl = environment?.LOGOUT_SSO_URL?.replace('{domainUrl}', window?.location?.origin ?? '')?.replace('{id_token_hint}', idTokenSSO ?? '');
-              window.location.href = logoutSSOUrl;
+            if (idTokenSSO && logoutSSOUrl) {
+              const decodeLogoutSSOUrl = decodeURIComponent(logoutSSOUrl);
+              const validLogoutSSOUrl = decodeLogoutSSOUrl
+                ?.replace('{domainUrl}', window?.location?.origin ?? '')
+                ?.replace('{id_token_hint}', idTokenSSO ?? '');
+              window.location.href = validLogoutSSOUrl;
               return;
             }
             this.routerService.navigate(["auth"], { queryParams: {} });

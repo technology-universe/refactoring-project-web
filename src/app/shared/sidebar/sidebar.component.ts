@@ -271,6 +271,7 @@ export class SidebarComponent implements OnInit {
         //   this.toast.error(result.message);
         // }
         const idTokenSSO = CacheAll.getCookie(CacheConst.USER_TOKEN_SSO_ID);
+        const logoutSSOUrl = environment?.LOGOUT_SSO_URL;
 
         CacheAll.deleteCookie(CacheConst.USER_TOKEN);
         CacheAll.deleteCookie(CacheConst.USER_TOKEN_SSO);
@@ -282,10 +283,13 @@ export class SidebarComponent implements OnInit {
         CacheAll.deleteCookie(CacheConst.IS_FIRST);
         CacheAll.deleteCookie(CacheConst.IS_AGREE);
         CacheAll.deleteCookie(CacheConst.IS_AGREE_NEW);
-        
-        if (idTokenSSO) {
-          const logoutSSOUrl = environment?.LOGOUT_SSO_URL?.replace('{domainUrl}', window?.location?.origin ?? '')?.replace('{id_token_hint}', idTokenSSO ?? '');
-          window.location.href = logoutSSOUrl;
+
+        if (idTokenSSO && logoutSSOUrl) {
+          const decodeLogoutSSOUrl = decodeURIComponent(logoutSSOUrl);
+          const validLogoutSSOUrl = decodeLogoutSSOUrl
+            ?.replace('{domainUrl}', window?.location?.origin ?? '')
+            ?.replace('{id_token_hint}', idTokenSSO ?? '');
+          window.location.href = validLogoutSSOUrl;
           return;
         }
         this.routerService.navigate(['auth'], { queryParams: {} });
