@@ -42,7 +42,7 @@
                         <button class="btn btn-block btn-primary btn-lg font-weight-medium auth-form-btn"
                             [disabled]='loginFormGroup.invalid' (click)="submitLogin()">{{'auth_signin' |
                             translate}}</button>
-                        <a *ngIf="ssoUrl" class="btn btn-block btn-secondary btn-lg font-weight-medium auth-form-btn"
+                        <a *ngIf="ssoUrl" class="btn btn-block btn-dark btn-lg font-weight-medium auth-form-btn"
                             [href]="ssoUrl">{{'auth_signin_sso' |
                             translate}}</a>
                     </div>
