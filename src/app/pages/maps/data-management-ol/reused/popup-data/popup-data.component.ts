@@ -378,7 +378,7 @@ export class PopupDataComponent implements OnInit {
   openInfoModal(key: string, title: string, data: any) {
     if (this._currentPopupInfoCode != key) {
       this._currentPopupInfoCode = key;
-      this._popupExtend.open(title, this._popupSize, data);
+      this._popupExtend.open(title, this._popupSize, data, this._layerCode);
     } else {
       this._currentPopupInfoCode = '';
       this._popupExtend.close();

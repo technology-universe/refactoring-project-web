@@ -5,22 +5,21 @@ import { SelecboxMultiChoiceComponent } from './components/selecbox-multi-choice
 import { ExportResultModalComponent } from './components/export-result-modal/export-result-modal.component';
 import { SharedModule } from '@shared/shared.module';
 import { ReusedModule } from '@reused/reused.module';
+import { SelectboxTableComponent } from './components/selectbox-table/selectbox-table.component';
 
 @NgModule({
   declarations: [
-    SelecboxSingleChoiceComponent, 
-    SelecboxMultiChoiceComponent, 
-    ExportResultModalComponent
+    SelecboxSingleChoiceComponent,
+    SelecboxMultiChoiceComponent,
+    ExportResultModalComponent,
+    SelectboxTableComponent,
   ],
-  imports: [
-    CommonModule,
-    SharedModule,
-    ReusedModule,
-  ], 
+  imports: [CommonModule, SharedModule, ReusedModule],
   exports: [
-    SelecboxSingleChoiceComponent, 
-    SelecboxMultiChoiceComponent, 
-    ExportResultModalComponent
-  ]
+    SelecboxSingleChoiceComponent,
+    SelecboxMultiChoiceComponent,
+    ExportResultModalComponent,
+    SelectboxTableComponent,
+  ],
 })
-export class MapSharedModule { }
+export class MapSharedModule {}

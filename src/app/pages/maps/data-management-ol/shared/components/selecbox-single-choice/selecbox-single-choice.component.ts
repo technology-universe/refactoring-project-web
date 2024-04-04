@@ -17,6 +17,7 @@ export class SelecboxSingleChoiceComponent implements OnInit {
   @Input() currentValue: string;
   @Input() disabled: boolean;
   @Output() onSelect = new EventEmitter<any>();
+  @Output() onLoad = new EventEmitter<any>();
 
   dropdownData: any = [];
 
@@ -38,6 +39,7 @@ export class SelecboxSingleChoiceComponent implements OnInit {
       let result = rs as ApiReturnModel;
       if (result.code == 0) {
         this.dropdownData = result.data;
+        this.onLoad.emit(this.dropdownData)
       } 
     })
   }

@@ -131,7 +131,11 @@
                     <tr class="p-1">
                       <ng-container *ngFor="let field of showingLayerFields">
                         <th
-                          *ngIf="field.code !== 'Id' && field.code !== 'id'"
+                          *ngIf="
+                            field.code !== 'ObjectId' &&
+                            field.code !== 'Id' &&
+                            field.code !== 'id'
+                          "
                           class="p-1 center-title"
                         >
                           <p
@@ -152,7 +156,11 @@
                     >
                       <ng-container *ngFor="let field of showingLayerFields">
                         <td
-                          *ngIf="field.code !== 'Id' && field.code !== 'id'"
+                          *ngIf="
+                            field.code !== 'ObjectId' &&
+                            field.code !== 'Id' &&
+                            field.code !== 'id'
+                          "
                           class="search-table-content text-center"
                         >
                           <app-content-view

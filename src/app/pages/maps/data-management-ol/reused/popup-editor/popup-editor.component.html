@@ -158,9 +158,13 @@
                       <input
                         *ngIf="
                           item.value.componentUi == 'InputText' &&
-                          ['int', 'long', 'double', 'float', 'decimal'].includes(
-                            item.value.type
-                          )
+                          [
+                            'int',
+                            'long',
+                            'double',
+                            'float',
+                            'decimal'
+                          ].includes(item.value.type)
                         "
                         [disabled]="
                           !isCreatePopup && item.value.preventEdit == 1
@@ -210,6 +214,7 @@
                           [apiUrl]="getApiUrlComponent(item)"
                           [currentValue]="item.value.value"
                           (onSelect)="item.value.value = $event"
+                          (onLoad)="item.value.dropdownData = $event"
                         >
                         </selecbox-single-choice>
                       </div>
@@ -452,6 +457,7 @@
                         [apiUrl]="getApiUrlComponent(item)"
                         [currentValue]="item.value.value"
                         (onSelect)="item.value.value = $event"
+                        (onLoad)="item.value.dropdownData = $event"
                       >
                       </selecbox-single-choice>
                     </div>
@@ -677,11 +683,15 @@
                         [apiUrl]="item.value.apiUrl"
                         [currentValue]="item.value.value"
                         (onSelect)="item.value.value = $event"
+                        (onLoad)="item.value.dropdownData = $event"
                       >
                       </selecbox-single-choice>
                     </div>
                     <div
-                      *ngIf="item.value.componentUi == 'Combobox(MultiChoice)'"
+                      *ngIf="
+                        item.value.componentUi == 'Combobox(MultiChoice)' &&
+                        item.value.code != 'ElectricPoles'
+                      "
                     >
                       <selecbox-multi-choice
                         [disabled]="
@@ -693,6 +703,13 @@
                       >
                       </selecbox-multi-choice>
                     </div>
+                    <input
+                      *ngIf="item.value.componentUi == 'Buttons'"
+                      (click)="handleClickButton(item)"
+                      type="button"
+                      class="form-control mb-2 pt-0 pb-0"
+                      placeholder="..."
+                    />
                     <div
                       *ngIf="
                         validate(
@@ -773,3 +790,4 @@
   [content]="createContent"
   [type]="type"
 ></confirm-input-modal>
+<map-selectbox-table (onSelect)="submitSelect($event)"></map-selectbox-table>
