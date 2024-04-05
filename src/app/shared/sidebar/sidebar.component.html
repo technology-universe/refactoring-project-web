@@ -126,10 +126,7 @@
           <em class="mdi mdi-calendar-month mr-2 text-info"></em>
           {{ 'auth_user-schedule' | translate }}
         </a>
-        <a
-          class="dropdown-item"
-          (click)="openNotificationCenter()"
-        >
+        <a class="dropdown-item" (click)="openNotificationCenter()">
           <em
             *ngIf="totalNotifications && totalNotifications > 0"
             class="mdi mdi-bell-ring mr-2 text-warning"
@@ -164,68 +161,72 @@
       <!-- <ng-container *ngIf="!isEnt"> -->
       <ng-container *ngIf="isRenderMenu()">
         <div *ngFor="let data of showMenuData">
-          <div *ngIf="data.child.length == 0">
-            <li
-              class="nav-item"
-              *ngIf="isAdmin || (!isAdmin && !data.isAdmin)"
-              [ngClass]="{ active: activeRouterLink(data.routerLink, 1) }"
-            >
-              <a class="nav-link" routerLink="{{ data.routerLink }}">
-                <span class="menu-title">{{ data.name | translate }}</span>
-                <em class="mdi {{ data.icon }} menu-icon"></em>
-              </a>
-            </li>
-          </div>
-          <div *ngIf="data.child.length > 0">
-            <li
-              class="nav-item"
-              *ngIf="isAdmin || (!isAdmin && !data.isAdmin)"
-              [ngClass]="{ active: activeRouterLink(data.routerLink, 1) }"
-            >
-              <a
-                class="nav-link"
-                (click)="data.isExpand = !data.isExpand"
-                [attr.aria-expanded]="data.isExpand"
-                attr.aria-controls="{{ data.icon }}"
+          <ng-container
+            *ngIf="data.routerLink !== 'user' && data.routerLink !== '/user'"
+          >
+            <div *ngIf="data.child.length == 0">
+              <li
+                class="nav-item"
+                *ngIf="isAdmin || (!isAdmin && !data.isAdmin)"
+                [ngClass]="{ active: activeRouterLink(data.routerLink, 1) }"
               >
-                <span class="menu-title overflow-title">{{
-                  data.name | translate
-                }}</span>
-                <em class="menu-arrow"></em>
-                <em class="mdi {{ data.icon }} menu-icon"></em>
-              </a>
-              <div
-                class="collapse"
-                id="{{ data.icon }}"
-                [ngbCollapse]="!data.isExpand"
+                <a class="nav-link" routerLink="{{ data.routerLink }}">
+                  <span class="menu-title">{{ data.name | translate }}</span>
+                  <em class="mdi {{ data.icon }} menu-icon"></em>
+                </a>
+              </li>
+            </div>
+            <div *ngIf="data.child.length > 0">
+              <li
+                class="nav-item"
+                *ngIf="isAdmin || (!isAdmin && !data.isAdmin)"
+                [ngClass]="{ active: activeRouterLink(data.routerLink, 1) }"
               >
-                <ng-container *ngFor="let child of data.child">
-                  <ul
-                    class="nav flex-column sub-menu"
-                    *ngIf="
-                      isAdmin ||
-                      (!isAdmin &&
-                        (!child.isCheckPerm ||
-                          (child.isCheckPerm &&
-                            checkPermission(child.isCheckPerm.objClass))))
-                    "
-                  >
-                    <li class="nav-item">
-                      <a
-                        class="nav-link overflow-link"
-                        title="{{ child.name | translate }}"
-                        routerLink="{{ child.routerLink }}"
-                        [ngClass]="{
-                          active: activeRouterLink(child.routerLink, 2)
-                        }"
-                        >{{ child.name | translate }}</a
-                      >
-                    </li>
-                  </ul>
-                </ng-container>
-              </div>
-            </li>
-          </div>
+                <a
+                  class="nav-link"
+                  (click)="data.isExpand = !data.isExpand"
+                  [attr.aria-expanded]="data.isExpand"
+                  attr.aria-controls="{{ data.icon }}"
+                >
+                  <span class="menu-title overflow-title">{{
+                    data.name | translate
+                  }}</span>
+                  <em class="menu-arrow"></em>
+                  <em class="mdi {{ data.icon }} menu-icon"></em>
+                </a>
+                <div
+                  class="collapse"
+                  id="{{ data.icon }}"
+                  [ngbCollapse]="!data.isExpand"
+                >
+                  <ng-container *ngFor="let child of data.child">
+                    <ul
+                      class="nav flex-column sub-menu"
+                      *ngIf="
+                        isAdmin ||
+                        (!isAdmin &&
+                          (!child.isCheckPerm ||
+                            (child.isCheckPerm &&
+                              checkPermission(child.isCheckPerm.objClass))))
+                      "
+                    >
+                      <li class="nav-item">
+                        <a
+                          class="nav-link overflow-link"
+                          title="{{ child.name | translate }}"
+                          routerLink="{{ child.routerLink }}"
+                          [ngClass]="{
+                            active: activeRouterLink(child.routerLink, 2)
+                          }"
+                          >{{ child.name | translate }}</a
+                        >
+                      </li>
+                    </ul>
+                  </ng-container>
+                </div>
+              </li>
+            </div>
+          </ng-container>
         </div>
       </ng-container>
       <!-- <ng-container *ngIf="isEnt">
@@ -240,73 +241,77 @@
     <div [hidden]="!isCollapsedSidebar" style="height: calc(100vh - 165px)">
       <ng-container *ngIf="!isEnt">
         <div *ngFor="let data of showMenuData">
-          <div *ngIf="data.child.length == 0">
-            <li
-              class="nav-item"
-              *ngIf="isAdmin || (!isAdmin && !data.isAdmin)"
-              [ngClass]="{ active: activeRouterLink(data.routerLink, 1) }"
-            >
-              <a class="nav-link" routerLink="{{ data.routerLink }}">
-                <span class="menu-title">{{ data.name | translate }}</span>
-                <em class="mdi {{ data.icon }} menu-icon"></em>
-              </a>
-            </li>
-          </div>
-          <div *ngIf="data.child.length > 0">
-            <li
-              class="nav-item"
-              *ngIf="isAdmin || (!isAdmin && !data.isAdmin)"
-              [ngClass]="{
-                active: activeRouterLink(data.routerLink, 1),
-                'hover-open': hoverName == data.name
-              }"
-              (mouseover)="hoverName = data.name"
-              (mouseout)="hoverName = ''"
-            >
-              <a
-                class="nav-link"
-                (click)="data.isExpand = !data.isExpand"
-                [attr.aria-expanded]="data.isExpand"
-                attr.aria-controls="{{ data.icon }}"
+          <ng-container
+            *ngIf="data.routerLink !== 'user' && data.routerLink !== '/user'"
+          >
+            <div *ngIf="data.child.length == 0">
+              <li
+                class="nav-item"
+                *ngIf="isAdmin || (!isAdmin && !data.isAdmin)"
+                [ngClass]="{ active: activeRouterLink(data.routerLink, 1) }"
               >
-                <span class="menu-title overflow-title">{{
-                  data.name | translate
-                }}</span>
-                <em class="menu-arrow"></em>
-                <em class="mdi {{ data.icon }} menu-icon"></em>
-              </a>
-              <div
-                class="collapse"
-                id="{{ data.icon }}"
-                [ngbCollapse]="!data.isExpand"
+                <a class="nav-link" routerLink="{{ data.routerLink }}">
+                  <span class="menu-title">{{ data.name | translate }}</span>
+                  <em class="mdi {{ data.icon }} menu-icon"></em>
+                </a>
+              </li>
+            </div>
+            <div *ngIf="data.child.length > 0">
+              <li
+                class="nav-item"
+                *ngIf="isAdmin || (!isAdmin && !data.isAdmin)"
+                [ngClass]="{
+                  active: activeRouterLink(data.routerLink, 1),
+                  'hover-open': hoverName == data.name
+                }"
+                (mouseover)="hoverName = data.name"
+                (mouseout)="hoverName = ''"
               >
-                <ng-container *ngFor="let child of data.child">
-                  <ul
-                    class="nav flex-column sub-menu"
-                    *ngIf="
-                      isAdmin ||
-                      (!isAdmin &&
-                        (!child.isCheckPerm ||
-                          (child.isCheckPerm &&
-                            checkPermission(child.isCheckPerm.objClass))))
-                    "
-                  >
-                    <li class="nav-item">
-                      <a
-                        class="nav-link overflow-link"
-                        title="{{ child.name | translate }}"
-                        routerLink="{{ child.routerLink }}"
-                        [ngClass]="{
-                          active: activeRouterLink(child.routerLink, 2)
-                        }"
-                        >{{ child.name | translate }}</a
-                      >
-                    </li>
-                  </ul>
-                </ng-container>
-              </div>
-            </li>
-          </div>
+                <a
+                  class="nav-link"
+                  (click)="data.isExpand = !data.isExpand"
+                  [attr.aria-expanded]="data.isExpand"
+                  attr.aria-controls="{{ data.icon }}"
+                >
+                  <span class="menu-title overflow-title">{{
+                    data.name | translate
+                  }}</span>
+                  <em class="menu-arrow"></em>
+                  <em class="mdi {{ data.icon }} menu-icon"></em>
+                </a>
+                <div
+                  class="collapse"
+                  id="{{ data.icon }}"
+                  [ngbCollapse]="!data.isExpand"
+                >
+                  <ng-container *ngFor="let child of data.child">
+                    <ul
+                      class="nav flex-column sub-menu"
+                      *ngIf="
+                        isAdmin ||
+                        (!isAdmin &&
+                          (!child.isCheckPerm ||
+                            (child.isCheckPerm &&
+                              checkPermission(child.isCheckPerm.objClass))))
+                      "
+                    >
+                      <li class="nav-item">
+                        <a
+                          class="nav-link overflow-link"
+                          title="{{ child.name | translate }}"
+                          routerLink="{{ child.routerLink }}"
+                          [ngClass]="{
+                            active: activeRouterLink(child.routerLink, 2)
+                          }"
+                          >{{ child.name | translate }}</a
+                        >
+                      </li>
+                    </ul>
+                  </ng-container>
+                </div>
+              </li>
+            </div>
+          </ng-container>
         </div>
       </ng-container>
       <ng-container *ngIf="isEnt">
