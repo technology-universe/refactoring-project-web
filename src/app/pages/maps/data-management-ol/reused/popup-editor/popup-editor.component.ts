@@ -68,10 +68,7 @@ export class PopupEditorComponent implements OnInit {
 
   //#region Constant
 
-  readonly POPUP_SIZE = {
-    MD: PopupSize.MD,
-    LG: PopupSize.LG,
-  };
+  readonly POPUP_SIZE = PopupSize;
 
   //#endregion
 

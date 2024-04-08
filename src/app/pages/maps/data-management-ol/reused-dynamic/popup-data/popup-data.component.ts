@@ -33,6 +33,7 @@ import { DynamicByAreaService } from '@app/core/services/dynamic/dynamic-by-area
 import { DynamicService } from '@app/core/services/dynamic/dynamic.service';
 import { TableStatus } from '@app/shared/enums/table-status.enum';
 import { ModelType } from '@app/shared/enums/model-type.enum';
+import { PopupSize } from '../../shared/configs/popup-size.config';
 
 @Component({
   selector: 'popup-data-dynamic',
@@ -73,6 +74,7 @@ export class PopupDataDynamicComponent implements OnInit {
   //#region Constant
 
   private readonly _FUNC_MODULE_CODE = FuncModuleCode.FMITDA;
+  readonly POPUP_SIZE = PopupSize;
 
   //#endregion
 
@@ -112,7 +114,7 @@ export class PopupDataDynamicComponent implements OnInit {
   _isShowDetailInfor: boolean = true;
   _isMinimizePopup: boolean = false;
 
-  _popupSize: string = 'md';
+  _popupSize: string = PopupSize.MD;
 
   //#endregion
 

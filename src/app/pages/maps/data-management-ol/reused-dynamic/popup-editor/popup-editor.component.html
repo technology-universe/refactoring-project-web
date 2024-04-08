@@ -86,14 +86,16 @@
             </button>
           </span>
         </p>
-        <div [hidden]="!isShowBasicInfor">
-          <div
+        <div class="row" [hidden]="!isShowBasicInfor">
+          <ng-container
             *ngFor="
               let item of basicInforData | keyvalue : orderBySeqNumber;
               let i = index
             "
           >
             <div
+              [class]="popupSize === POPUP_SIZE.LG ? 'col-md-6' : ''"
+              class="p-0 col-12"
               *ngIf="
                 item.value &&
                 item.value.componentUi &&
@@ -229,8 +231,10 @@
                 </div>
               </div>
             </div>
-          </div>
+          </ng-container>
           <div
+            [class]="popupSize === POPUP_SIZE.LG ? 'col-md-6' : ''"
+            class="p-0 col-12"
             *ngIf="!isCreatePopup && isPoint(showingData)"
           >
             <!-- Check thêm type approve only Point -->
@@ -297,11 +301,13 @@
             <em *ngIf="!isShowDetailInfor" class="mdi mdi-chevron-left"></em>
           </button>
         </p>
-        <div [hidden]="!isShowDetailInfor">
-          <div
+        <div class="row" [hidden]="!isShowDetailInfor">
+          <ng-container
             *ngFor="let item of detailInforData | keyvalue : orderBySeqNumber"
           >
             <div
+              [class]="popupSize === POPUP_SIZE.LG ? 'col-md-6' : ''"
+              class="p-0 col-12"
               *ngIf="
                 item &&
                 item.value.componentUi &&
@@ -437,7 +443,7 @@
                 </div>
               </div>
             </div>
-          </div>
+          </ng-container>
         </div>
       </div>
     </perfect-scrollbar>
