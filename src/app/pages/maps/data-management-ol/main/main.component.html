@@ -51,6 +51,7 @@
     <search-widget
       [inputCurrentRole]="currentRole"
       [inputListLayers]="listLayers"
+      [layerGroupData]="layerGroupData"
       [inputSelectedLayerFields]="selectedLayerFieldsSearch"
       (onSelectLayer)="handleSelectLayerSearch($event)"
       (onClickSearchRow)="handleZoomToFeature($event)"
@@ -67,6 +68,7 @@
     ></search-widget>
     <editor-widget
       [inputListLayers]="listLayers"
+      [layerGroupData]="layerGroupData"
       (onSelectLayer)="handleSelectLayerEditor($event)"
       (onSubmit)="handleSubmitEditorWidget($event)"
       (onRefresh)="handleRefreshEditorWidget()"

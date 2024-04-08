@@ -41,6 +41,7 @@ import { IconPickerModule } from 'ngx-icon-picker';
 import { DropdownModule } from 'primeng/dropdown';
 import { TagInputModule } from 'ngx-chips';
 import { FileUploadModalV2Component } from './file-upload-modal-v2/file-upload-modal.component';
+import { SelectboxWSearchLayerComponent } from './selectbox-w-search-layer/selectbox-w-search-layer.component';
 
 @NgModule({
   declarations: [
@@ -74,6 +75,7 @@ import { FileUploadModalV2Component } from './file-upload-modal-v2/file-upload-m
     ContentViewComponent,
     ImportResultModalComponent,
     IconPickerComponent,
+    SelectboxWSearchLayerComponent,
   ],
   imports: [
     CommonModule,
@@ -118,6 +120,7 @@ import { FileUploadModalV2Component } from './file-upload-modal-v2/file-upload-m
     ContentViewComponent,
     ImportResultModalComponent,
     IconPickerComponent,
+    SelectboxWSearchLayerComponent,
   ],
 })
 export class ReusedModule {}

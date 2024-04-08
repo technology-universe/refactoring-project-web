@@ -12,6 +12,7 @@ import { PubSubService } from '@core/services/pub-sub/pub-sub.service';
 import {
   LayerListModel,
   LayerFieldsModel,
+  LayerGroupModel,
 } from '@shared/models/layerlist.model';
 import { Basic } from '@core/lib/basic';
 import { SelectboxWSearchComponent } from '@reused/selectbox-w-search/selectbox-w-search.component';
@@ -31,6 +32,7 @@ import { BasicService } from '@app/core/services/basic/basic.service';
 import { DynamicByAreaService } from '@app/core/services/dynamic/dynamic-by-area.service';
 import { FuncModuleCode } from '@app/shared/enums/func-module-code.enum';
 import { ModelType } from '@app/shared/enums/model-type.enum';
+import { SelectboxWSearchLayerComponent } from '@app/reused/selectbox-w-search-layer/selectbox-w-search-layer.component';
 
 @Component({
   selector: 'search-widget',
@@ -42,6 +44,8 @@ export class SearchWidgetComponent implements OnInit {
   //#region Input, Output
 
   @ViewChild(PopupFilterComponent) _popupFilter: PopupFilterComponent;
+  @ViewChild(SelectboxWSearchLayerComponent)
+  selectboxWSearchLayerComponent: SelectboxWSearchLayerComponent;
 
   @Input() set inputCurrentRole(value: string) {
     this._currentRole = value;
@@ -53,6 +57,19 @@ export class SearchWidgetComponent implements OnInit {
       if (!(await this.checkPermission(layer, this._permissionType)))
         this.listLayers = Basic.removeObj(this.listLayers, layer);
     });
+  }
+
+  @Input() set layerGroupData(value: LayerGroupModel[]) {
+    this._layerGroupData = value;
+    this._layerGroupData.forEach((group) => {
+      group.childrend.forEach(async (layer) => {
+        if (!(await this.checkPermission(layer, this._permissionType)))
+          group.childrend = Basic.removeObj(group.childrend, layer);
+      });
+    });
+  }
+  get layerGroupData() {
+    return this._layerGroupData;
   }
 
   @Input() set inputSelectedLayerFields(value: LayerFieldsModel[]) {
@@ -100,7 +117,8 @@ export class SearchWidgetComponent implements OnInit {
 
   private _currentRole: string;
   private _permissionType: PermissionType = PermissionType.view;
-  private onChangeGISValueSubjectEvent$: Subscription;
+  private onChangeGISValueSubjectEvent$: Subscription;  
+  private _layerGroupData: LayerGroupModel[] = [];
 
   widgetSize: string = 'md';
 
@@ -353,6 +371,7 @@ export class SearchWidgetComponent implements OnInit {
     this.clearAttributesSearch();
     this.handleClearDrawSearch();
     this._popupFilter.close();
+    this.selectboxWSearchLayerComponent?.refresh();
     this.onClose.emit();
   }
 

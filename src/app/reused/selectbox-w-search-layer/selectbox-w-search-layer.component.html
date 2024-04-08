@@ -1,0 +1,37 @@
+<p-dropdown
+  #pDropDown
+  [options]="groupLayers"
+  [group]="true"
+  [filter]="true"
+  [filterBy]="'name'"
+  [optionLabel]="'name'"
+  [optionValue]="'code'"
+  [optionGroupChildren]="'childrend'"
+  [optionGroupLabel]="'layerName'"
+  [appendTo]="'body'"
+  [styleClass]="'w-100'"
+  (onChange)="handleChangeValue($event)"
+  placeholder="{{ 'search-widget-selectbox_title' | translate }}"
+>
+  <ng-template let-group pTemplate="group">
+    <div class="content">
+      <strong>{{ group.layerName }}</strong>
+    </div>
+  </ng-template>
+  <ng-template let-layer pTemplate="selectedItem">
+    <img
+      src="{{ layer.iconUrl }}"
+      class="layer-list-img"
+      alt="{{ layer.name }}"
+    />
+    <span class="layer-list-content"> {{ layer.name }}</span>
+  </ng-template>
+  <ng-template let-layer pTemplate="item">
+    <img
+      src="{{ layer.iconUrl }}"
+      class="layer-list-img"
+      alt="{{ layer.name }}"
+    />
+    <span class="layer-list-content"> {{ layer.name }}</span>
+  </ng-template>
+</p-dropdown>

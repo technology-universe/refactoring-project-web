@@ -32,12 +32,16 @@
   <div class="card-body">
     <perfect-scrollbar class="scrollView" [config]="scrollbarConfig">
       <div class="mb-2">
-        <selectbox-w-search
+        <!-- <selectbox-w-search
           [searchId]="'editorDropdownSearchId'"
           [data]="listLayers"
           [title]="selectboxTitle"
           (onSelect)="handleSelectLayer($event)"
-        ></selectbox-w-search>
+        ></selectbox-w-search> -->
+        <selectbox-w-search-layer
+          [groupLayers]="layerGroupData"
+          (onSelect)="handleSelectLayer($event)"
+        ></selectbox-w-search-layer>
       </div>
       <div class="mb-2 text-center">
         <div class="btn-action-group">

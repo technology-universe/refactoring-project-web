@@ -47,12 +47,16 @@
           </ng-template>
           <ng-template ngbTabContent>
             <div class="mb-2">
-              <selectbox-w-search
+              <!-- <selectbox-w-search
                 [searchId]="'searchWidgetAttributesId'"
                 [data]="listLayers"
                 [title]="selectboxTitle"
                 (onSelect)="handleSelectLayer('search-attributes', $event)"
-              ></selectbox-w-search>
+              ></selectbox-w-search> -->
+              <selectbox-w-search-layer
+                [groupLayers]="layerGroupData"
+                (onSelect)="handleSelectLayer('search-attributes', $event)"
+              ></selectbox-w-search-layer>
             </div>
             <div class="mb-2">
               <searchbox
@@ -206,12 +210,16 @@
           </ng-template>
           <ng-template ngbTabContent>
             <div class="mb-2">
-              <selectbox-w-search
+              <!-- <selectbox-w-search
                 [searchId]="'searchWidgetSpatialId'"
                 [data]="listLayers"
                 [title]="selectboxTitle"
                 (onSelect)="handleSelectLayer('search-spatial', $event)"
-              ></selectbox-w-search>
+              ></selectbox-w-search> -->
+              <selectbox-w-search-layer
+                [groupLayers]="layerGroupData"
+                (onSelect)="handleSelectLayer('search-spatial', $event)"
+              ></selectbox-w-search-layer>
             </div>
             <div class="mb-2 text-center">
               <div class="btn-action-group">
