@@ -52,7 +52,12 @@
             (click)="handleSelectAddingMode(ADDING_MODE.Handmade)"
             title="{{ 'editor-widget-create_by_handmade' | translate }}"
           >
-            <em class="mdi mdi-hand-pointing-up"></em>
+            <em
+              [ngClass]="{
+                'text-primary': selectedAddingMode !== ADDING_MODE.Handmade
+              }"
+              class="mdi mdi-18px mdi-hand-pointing-up"
+            ></em>
             <span class="btn-title">{{
               'editor-widget-add_by_hand' | translate
             }}</span>
@@ -66,7 +71,12 @@
             (click)="handleSelectAddingMode(ADDING_MODE.ImportExcel)"
             title="{{ 'editor-widget-create_by_import' | translate }}"
           >
-            <em class="mdi mdi-microsoft-excel"></em>
+            <em
+              [ngClass]="{
+                'text-success': selectedAddingMode !== ADDING_MODE.ImportExcel
+              }"
+              class="mdi mdi-18px mdi-microsoft-excel"
+            ></em>
             <span class="btn-title">{{
               'editor-widget-add_by_excel' | translate
             }}</span>
