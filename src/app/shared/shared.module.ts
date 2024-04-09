@@ -17,6 +17,8 @@ import { NgxSpinnerModule } from 'ngx-spinner';
 import { CustomTranslatePipe } from './pipes/translate.pipe';
 import { IsPOCEnvironmentDirective } from './directives/is-poc-environment.directive';
 import { RemoveGuidFieldPipe } from './pipes/remove-guid-field.pipe';
+import { PageFrameComponent } from './page-frame/page-frame.component';
+import { RouterModule } from '@angular/router';
 
 const DEFAULT_PERFECT_SCROLLBAR_CONFIG: PerfectScrollbarConfigInterface = {
   suppressScrollX: true,
@@ -35,9 +37,11 @@ export function HttpLoaderFactory(http: HttpClient) {
     LoaderComponent,
     IsPOCEnvironmentDirective,
     RemoveGuidFieldPipe,
+    PageFrameComponent,
   ],
   imports: [
     CommonModule,
+    RouterModule,
     TranslateModule.forChild(),
     NgbModule,
     FormsModule,
@@ -61,6 +65,7 @@ export function HttpLoaderFactory(http: HttpClient) {
     LoaderComponent,
     IsPOCEnvironmentDirective,
     RemoveGuidFieldPipe,
+    PageFrameComponent,
   ],
   providers: [
     {
