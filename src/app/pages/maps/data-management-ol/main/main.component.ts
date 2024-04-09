@@ -191,9 +191,9 @@ export class MainComponent implements AfterViewInit {
   selectedFeatureLayerCode: string;
   selectedFeatureLayerSubCode: string;
 
-  private _isShowLayerList: boolean = false;
-  private _isShowSearchWidget: boolean = false;
-  private _isShowEditorWidget: boolean = false;
+  _isShowLayerList: boolean = false;
+  _isShowSearchWidget: boolean = false;
+  _isShowEditorWidget: boolean = false;
 
   private _coordinateData: MapClickedModel;
   private _selectedLayerToEditor: LayerListModel;
