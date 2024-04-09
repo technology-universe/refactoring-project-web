@@ -452,16 +452,17 @@ export class MainComponent implements AfterViewInit {
       this._dataLayer = this._mapService.initTileLayer(dataSource);
     }
 
-    this.sortedListLayers.forEach(async (item) => {
+    // this.sortedListLayers.forEach(async (item) => {
+    this.sortedListLayers.forEach((item) => {
       if (item?.status?.code !== StatusType.Show) return;
 
-      if (
-        !(await this._userPermService.checkPermission(
-          item,
-          PermissionType.view
-        ))
-      )
-        return;
+      // if (
+      //   !(await this._userPermService.checkPermission(
+      //     item,
+      //     PermissionType.view
+      //   ))
+      // )
+      //   return;
 
       const vectorSource = this._mapService.initVectorSourceByCode(
         item.codeOnDb
@@ -1203,13 +1204,13 @@ export class MainComponent implements AfterViewInit {
             shapeType
           );
           this._map.addInteraction(this._drawCreate);
-  
+
           this._drawCreate.on('drawend', (event) => {
             const geometry = event.feature.getGeometry();
             const lineString = geometry as LineString;
             const coordinatesArray = lineString.getCoordinates();
             const extent = lineString.getExtent();
-  
+
             const result: MapClickedModel = {
               district: null,
               ward: null,
@@ -1218,7 +1219,7 @@ export class MainComponent implements AfterViewInit {
                 coordinates: coordinatesArray,
               },
             };
-  
+
             const coordinatesWGS84 = coordinatesArray?.map((subCoordinates) => {
               const result = this._mapService.transformCoordinate(
                 subCoordinates,
@@ -1227,7 +1228,7 @@ export class MainComponent implements AfterViewInit {
               );
               return result;
             });
-  
+
             // Kiểm tra ngoài tỉnh
             const districtFeatures = this._districtVectorImageLayer
               .getSource()
@@ -1239,7 +1240,7 @@ export class MainComponent implements AfterViewInit {
               const unionDistrictFeature =
                 this._mapService.unionPolygon(unionDistrictPolygon);
               let parentPolygon: Polygon;
-  
+
               if (unionDistrictFeature.getType() === 'MultiPolygon') {
                 const parentMultiPolygon = unionDistrictFeature as MultiPolygon;
                 const parentPolygonCoordinates = parentMultiPolygon
@@ -1255,7 +1256,7 @@ export class MainComponent implements AfterViewInit {
               } else {
                 parentPolygon = unionDistrictFeature as Polygon;
               }
-  
+
               const isFeatureInsideDistrict =
                 this._mapService.isLineStringWithinPolygon(
                   lineString,
@@ -1272,7 +1273,7 @@ export class MainComponent implements AfterViewInit {
             } else {
               result.error = 'editor-widget-add_feature_error';
             }
-  
+
             // Kiểm tra vẽ hình phức tạp
             if (coordinatesWGS84?.length > 0) {
               const isComplex = MapLib.checkComplexPolygon(coordinatesWGS84);
@@ -1280,7 +1281,7 @@ export class MainComponent implements AfterViewInit {
                 result.error = 'editor-widget-error_polygon_complex';
               }
             }
-  
+
             // Kiểm tra điểm/vùng trùng nhau
             const messageError = this._checkIntersectFeature(
               this._selectedLayerToEditor?.vectorImageLayer?.getSource(),
@@ -1290,12 +1291,12 @@ export class MainComponent implements AfterViewInit {
             if (messageError) {
               result.error = messageError;
             }
-  
+
             this._editorWidgetComponent.subscribeDrawEnd(result);
-  
+
             this._map.removeInteraction(this._drawCreate);
           });
-          
+
           return;
         }
 
