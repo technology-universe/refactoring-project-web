@@ -65,19 +65,16 @@
                                                 {{ 'global_order_num-min' | translate }}
                                             </th>
                                             <th class="text-center" scope="col">
-                                                {{ 'global_file-name' | translate }}
+                                                {{ 'global_action' | translate }}
                                             </th>
                                             <th class="text-center" scope="col">
-                                                {{ 'global_action' | translate }}
+                                                {{ 'global_file-name' | translate }}
                                             </th>
                                             </tr>
                                         </thead>
                                         <tbody>
                                             <tr *ngFor="let item of attachFiles; index as i">
                                             <th class="text-center">{{ i + 1 }}</th>
-                                            <td class="text-center text-break">
-                                                {{ item.name }}
-                                            </td>
                                             <td class="text-center">
                                                 <!-- <a
                                             (click)="handleOpenDocViewer(item.fileURL)"
@@ -91,6 +88,9 @@
                                                 >
                                                 <em class="mdi mdi-download text-info"></em>
                                                 </a>
+                                            </td>
+                                            <td class="text-center text-break">
+                                                {{ item.name }}
                                             </td>
                                             </tr>
                                         </tbody>

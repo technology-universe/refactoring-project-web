@@ -120,7 +120,7 @@
                                                 style="min-width: 5%"
                                             >
                                                 {{
-                                                    "global_action"
+                                                    "global_order_num-min"
                                                         | translate
                                                 }}
                                             </th>
@@ -129,7 +129,7 @@
                                                 style="min-width: 5%"
                                             >
                                                 {{
-                                                    "global_order_num-min"
+                                                    "global_action"
                                                         | translate
                                                 }}
                                             </th>
@@ -185,13 +185,13 @@
                                             "
                                         >
                                             <td>
+                                                <b>{{ calcOrderNum(i) }}</b>
+                                            </td>
+                                            <td>
                                                 <button class="btn btn-action"
                                                         title="{{ 'global_delete' | translate }}" (click)="handleDeleteInspSpecObj(item)">
                                                     <span class="mdi mdi-delete text-danger"></span>
                                                 </button>
-                                            </td>
-                                            <td>
-                                                <b>{{ calcOrderNum(i) }}</b>
                                             </td>
                                             <td style="height: 45px">
                                                 {{ item.code }}

@@ -71,6 +71,9 @@
                       <th class="middle-vertical index-col">
                         {{ 'global_order_num-min' | translate }}
                       </th>
+                      <th class="action-col middle-vertical">
+                        {{ 'global_action' | translate }}
+                      </th>
                       <th class="middle-vertical">
                         {{ 'report_form_management-replace_code' | translate }}
                       </th>
@@ -88,9 +91,6 @@
                             | translate
                         }}
                       </th>
-                      <th class="action-col middle-vertical">
-                        {{ 'global_action' | translate }}
-                      </th>
                     </tr>
                   </thead>
                   <tbody *ngIf="totalData > 0">
@@ -103,6 +103,22 @@
                       class="text-center"
                     >
                       <td class="text-center">{{ calcOrderNum(i) }}</td>
+                      <td class="text-center">
+                        <button
+                          class="btn btn-action"
+                          title="{{ 'global_edit' | translate }}"
+                          (click)="handleOpenEditModal(data)"
+                        >
+                          <span class="mdi mdi-pencil text-primary"></span>
+                        </button>
+                        <button
+                          class="btn btn-action"
+                          title="{{ 'global_delete' | translate }}"
+                          (click)="handleOpenDeleteModal(data)"
+                        >
+                          <span class="mdi mdi-delete text-danger"></span>
+                        </button>
+                      </td>
                       <ng-container>
                         <td *ngIf="data.code">
                           {{ data.code }}
@@ -131,22 +147,6 @@
                           <em>{{ 'global_no-infor' | translate }}</em>
                         </td>
                       </ng-container>
-                      <td class="text-center">
-                        <button
-                          class="btn btn-action"
-                          title="{{ 'global_edit' | translate }}"
-                          (click)="handleOpenEditModal(data)"
-                        >
-                          <span class="mdi mdi-pencil text-primary"></span>
-                        </button>
-                        <button
-                          class="btn btn-action"
-                          title="{{ 'global_delete' | translate }}"
-                          (click)="handleOpenDeleteModal(data)"
-                        >
-                          <span class="mdi mdi-delete text-danger"></span>
-                        </button>
-                      </td>
                     </tr>
                   </tbody>
                 </table>

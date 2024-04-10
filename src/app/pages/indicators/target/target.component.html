@@ -42,24 +42,24 @@
                 styleClass="p-treetable-sm" class="p-treetable">
                 <ng-template pTemplate="header">
                     <tr>
+                        <th style="width: 5.5em" class="text-center">{{'global_action' | translate}}</th>
                         <th>{{'indicator-target-name' | translate}}</th>
                         <!-- <th style="width: 15%" class="text-center">{{'global_created-date' | translate}}</th> -->
-                        <th style="width: 5.5em" class="text-center">{{'global_action' | translate}}</th>
                     </tr>
                 </ng-template>
                 <ng-template pTemplate="body" let-rowNode let-rowData="rowData">
                     <tr [ttRow]="rowNode" [ttSelectableRow]="rowNode">
-                        <td>
-                            <p-treeTableToggler [rowNode]="rowNode"></p-treeTableToggler>
-                            {{rowData.name}}
-                        </td>
-                        <!-- <td style="width: 15%" class="text-center">{{rowData.createdAt}}</td> -->
                         <td style="width: 5.5em" class="text-center">
                             <button type="button" class="btn btn-action" title="{{'global_edit' | translate}}"
                                 (click)="editPlanTarget(rowData.id)"><span class="mdi mdi-pencil text-primary"></span></button>
                             <button type="button" class="btn btn-action" title="{{'global_delete' | translate}}"
                                 (click)="deletePlanTarget(rowData.id)"><span class="mdi mdi-delete text-danger"></span></button>
                         </td>
+                        <td>
+                            <p-treeTableToggler [rowNode]="rowNode"></p-treeTableToggler>
+                            {{rowData.name}}
+                        </td>
+                        <!-- <td style="width: 15%" class="text-center">{{rowData.createdAt}}</td> -->
                     </tr>
                 </ng-template>
             </p-treeTable>

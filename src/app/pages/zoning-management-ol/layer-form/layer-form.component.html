@@ -53,16 +53,12 @@
                             <table class="table table-hover">
                                 <thead class="table-light header-table-fix">
                                     <tr class="text-center">
-                                        <th *ngFor="let item of listHeader">{{ item.name }}</th>
                                         <th class="action-col">{{'global_action' | translate}}</th>
+                                        <th *ngFor="let item of listHeader">{{ item.name }}</th>
                                     </tr>
                                 </thead>
                                 <tbody>
                                     <tr *ngFor="let item of listPlanning | slice: (page-1) * pageSize : page * pageSize">
-                                        <ng-container *ngFor="let data of listDataShow">
-                                            <td class="text-center" *ngIf="!['int', 'long', 'float', 'double'].includes(data.dataType)">{{item[data.code]}}</td>
-                                            <td class="text-center" *ngIf="['int', 'long', 'float', 'double'].includes(data.dataType)">{{item[data.code] | number : '1.0-10'}}</td>
-                                        </ng-container>
                                         <td class="text-center">
                                             <button class="btn btn-action" title="{{'global_view-detail' | translate}}" *ngIf="checkPermission(currentObjClass, _permissionViewType)"
                                                 (click)="openDetailComponent(item, 'LayerForm')">
@@ -75,6 +71,10 @@
                                                 (click)="delete(item)"><span
                                                     class="mdi mdi-delete text-danger"></span></button>
                                         </td>
+                                        <ng-container *ngFor="let data of listDataShow">
+                                            <td class="text-center" *ngIf="!['int', 'long', 'float', 'double'].includes(data.dataType)">{{item[data.code]}}</td>
+                                            <td class="text-center" *ngIf="['int', 'long', 'float', 'double'].includes(data.dataType)">{{item[data.code] | number : '1.0-10'}}</td>
+                                        </ng-container>
                                     </tr>
                                 </tbody>
                             </table>

@@ -38,19 +38,16 @@
                     <table class="table table-hover">
                         <thead class="table-light header-table-fix">
                             <tr class="text-center">
+                                <th class="action-col" style="width: 13%">{{'global_action' | translate}}</th>
                                 <th style="width: 15%">{{'category-legal-document-code' | translate}}
                                 </th>
                                 <th style="width: 15%">{{'category-legal-document-promugate-date' |
                                     translate}}</th>
                                 <th>{{'category-legal-document-abstract' | translate}}</th>
-                                <th class="action-col" style="width: 13%">{{'global_action' | translate}}</th>
                             </tr>
                         </thead>
                         <tbody>
                             <tr *ngFor="let doc of listLegalDocs">
-                                <td style="height: 45px;">{{doc.code}}</td>
-                                <td class="text-center">{{doc.promulgateDate}}</td>
-                                <td>{{doc.abstract}}</td>
                                 <td class="text-center">
                                     <button class="btn btn-action" title="{{'global_detail' | translate}}"
                                         (click)="detail(doc.id)"><span class="mdi mdi-eye text-success"></span></button>
@@ -61,6 +58,9 @@
                                         class="btn btn-action" title="{{'global_delete' | translate}}"
                                         (click)="delete(doc.id)"><span class="mdi mdi-delete text-danger"></span></button>
                                 </td>
+                                <td style="height: 45px;">{{doc.code}}</td>
+                                <td class="text-center">{{doc.promulgateDate}}</td>
+                                <td>{{doc.abstract}}</td>
                             </tr>
                         </tbody>
                     </table>

@@ -45,17 +45,12 @@
                                 <table class="table table-hover">
                                     <thead class="table-light header-table-fix">
                                         <tr class="text-center">
-                                            <th *ngFor="let item of listHeader">{{ item.name }}</th>
                                             <th class="action-col">{{'global_action' | translate}}</th>
+                                            <th *ngFor="let item of listHeader">{{ item.name }}</th>
                                         </tr>
                                     </thead>
                                     <tbody>
                                         <tr *ngFor="let item of listPlanningDetail | slice: (page-1) * pageSize : page * pageSize">
-                                            <td *ngFor="let data of listDataShow" class="text-center">
-                                                <span *ngIf="item[data.code] && !['int', 'long', 'float', 'double'].includes(data.dataType)">{{item[data.code]}}</span>
-                                                <span *ngIf="item[data.code] && ['int', 'long', 'float', 'double'].includes(data.dataType)">{{item[data.code] | number : '1.0-10'}}</span>
-                                                <span *ngIf="!item[data.code]" class="not-found-content"><em>{{'global_no-infor' | translate}}</em></span>
-                                            </td>
                                             <td class="text-center">
                                                 <button class="btn btn-action" title="{{'global_view-detail' | translate}}" *ngIf="checkPermission(currentObjClass, _permissionViewType)"
                                                     (click)="openDetailComponent(item.id)">
@@ -67,6 +62,11 @@
                                                 <button class="btn btn-action" title="{{'global_delete' | translate}}" *ngIf="checkPermission(currentObjClass, _permissionDeleteType)"
                                                     (click)="delete(item.id)"><span
                                                         class="mdi mdi-delete text-danger"></span></button>
+                                            </td>
+                                            <td *ngFor="let data of listDataShow" class="text-center">
+                                                <span *ngIf="item[data.code] && !['int', 'long', 'float', 'double'].includes(data.dataType)">{{item[data.code]}}</span>
+                                                <span *ngIf="item[data.code] && ['int', 'long', 'float', 'double'].includes(data.dataType)">{{item[data.code] | number : '1.0-10'}}</span>
+                                                <span *ngIf="!item[data.code]" class="not-found-content"><em>{{'global_no-infor' | translate}}</em></span>
                                             </td>
                                         </tr>
                                     </tbody>

@@ -50,19 +50,15 @@
                 <table class="table table-hover fixed-width">
                     <thead class="header-table-fix">
                         <tr class="text-center">
+                            <th class="action-col">{{'global_action' | translate}}</th>
                             <th>{{'indicator-plan-name' | translate}}</th>
                             <th style="width: 10%">{{'indicator-plan-forecast' | translate}}</th>
                             <th style="width: 10%">{{'indicator-plan-growthRate_label' | translate}}</th>
-                            <th style="width: 10%">{{'indicator-plan-year_label' | translate}}</th>  
-                            <th class="action-col">{{'global_action' | translate}}</th>
+                            <th style="width: 10%">{{'indicator-plan-year_label' | translate}}</th>
                         </tr>
                     </thead>
                     <tbody>
                         <tr *ngFor="let plan of plans | slice: (page-1) * pageSize : page * pageSize">
-                            <td>{{plan.name}}</td>
-                            <td class="text-center" [class.ForecastRow]="plan.forecast" (click)="openForecastModal(plan.id)">{{plan.forecast ? plan.forecast.value : "" }} {{ plan.forecast && plan.forecast.unit ? plan.forecast.unit.name : "" }}</td>
-                            <td class="text-center">{{plan.growthRate}} {{plan.growthRate ? plan.growthRateUnit.name : "" }}</td>
-                            <td class="text-center">{{plan.year}}</td>
                             <td class="text-center">
                                 <button class="btn btn-action" title="{{'indicator-plan_buttonAddTime' | translate}}"
                                     (click)="addTime(plan.id)"><span class="mdi mdi-chart-timeline text-primary"></span></button>
@@ -72,7 +68,10 @@
                                 <button *ngIf="module == 'planning'" class="btn btn-action" title="{{'global_delete' | translate}}"
                                     (click)="delete(plan.id)"><span class="mdi mdi-delete text-danger"></span></button>
                             </td>
-                            <td class="text-center"></td>
+                            <td>{{plan.name}}</td>
+                            <td class="text-center" [class.ForecastRow]="plan.forecast" (click)="openForecastModal(plan.id)">{{plan.forecast ? plan.forecast.value : "" }} {{ plan.forecast && plan.forecast.unit ? plan.forecast.unit.name : "" }}</td>
+                            <td class="text-center">{{plan.growthRate}} {{plan.growthRate ? plan.growthRateUnit.name : "" }}</td>
+                            <td class="text-center">{{plan.year}}</td>
                         </tr>
                     </tbody>
                 </table>

@@ -37,17 +37,21 @@
                             <table class="table table-hover fixed-width">
                                 <thead class="table-light header-table-fix">
                                     <tr class="text-center">
-                                        <th class="index-col">{{'global_order_num-min' | translate}}</th>                            
+                                        <th class="index-col">{{'global_order_num-min' | translate}}</th>
+                                        <th class="action-col">{{'global_action' | translate}}</th>
                                         <th>{{'schedule-day_off_name' | translate}}</th>
                                         <th class="row-w-150">{{'schedule-day_off_start' | translate}}</th>
                                         <th class="row-w-150">{{'schedule-day_off_stop' | translate}}</th>
                                         <th class="row-w-250">{{'schedule-day_off_shift' | translate}}</th>
-                                        <th class="action-col">{{'global_action' | translate}}</th>
                                     </tr>
                                 </thead>
                                 <tbody *ngIf="showingDayOffSchedule.length > 0">
                                     <tr *ngFor="let dayOff of showingDayOffSchedule; let i = index">
                                         <td class="text-center">{{formatIndex(i)}}</td>
+                                        <td class="text-center">
+                                            <button class="btn btn-action" title="{{'global_edit' | translate}}" (click)="update(dayOff)"><span class="mdi mdi-pencil text-primary"></span></button>
+                                            <button class="btn btn-action" title="{{'global_delete' | translate}}" (click)="delete(dayOff)"><span class="mdi mdi-delete text-danger"></span></button>
+                                        </td>
                                         <td>
                                             <p class="font-weight-bold mb-0">{{dayOff.name}}</p>
                                         </td>
@@ -64,10 +68,6 @@
                                                 <span *ngIf="shift === 'A'"><label class="badge badge-pill badge-bg-warning">{{'global-afternoon' | translate}}</label></span>
                                                 <span *ngIf="shift === 'E'"><label class="badge badge-pill badge-bg-dark">{{'global-evening' | translate}}</label></span>
                                             </ng-container>
-                                        </td>
-                                        <td class="text-center">
-                                            <button class="btn btn-action" title="{{'global_edit' | translate}}" (click)="update(dayOff)"><span class="mdi mdi-pencil text-primary"></span></button>
-                                            <button class="btn btn-action" title="{{'global_delete' | translate}}" (click)="delete(dayOff)"><span class="mdi mdi-delete text-danger"></span></button>
                                         </td>
                                     </tr>
                                 </tbody> 

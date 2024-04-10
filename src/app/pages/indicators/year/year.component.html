@@ -33,24 +33,22 @@
                                     <table class="table table-hover">
                                         <thead>
                                             <tr>
+                                                <th style="width: 15%" class="text-center">{{'global_action' | translate}}</th>
                                                 <th class="text-center">Năm</th>
                                                 <th style="width: 5%" class="text-center">{{'hide-show' | translate}}</th>
-                                                <th style="width: 15%" class="text-center">{{'global_action' | translate}}</th>
                                             </tr>
                                         </thead>
                                         <tbody>
                                             <tr *ngFor="let year of years">
-                                                <td class="text-center">{{year.year}}</td>
-                                                <td class="text-center pointerShowHide" *ngIf="year.show == 0" (click)="showHideYear(year.id)"><span class="mdi mdi-eye-off text-danger"></span></td>
-                                                <td class="text-center pointerShowHide" *ngIf="year.show == 1" (click)="showHideYear(year.id)"><span class="mdi mdi-eye text-success"></span></td>
-        
                                                 <td class="text-center">
                                                     <button class="btn btn-action" title="{{'global_edit' | translate}}"
                                                         (click)="editYear(year.id)"><span class="mdi mdi-pencil text-primary"></span></button>
                                                     <button class="btn btn-action" title="{{'global_delete' | translate}}"
                                                         (click)="deleteYear(year.id)"><span class="mdi mdi-delete text-danger"></span></button>
                                                 </td>
-                                                <td class="text-center"></td>
+                                                <td class="text-center">{{year.year}}</td>
+                                                <td class="text-center pointerShowHide" *ngIf="year.show == 0" (click)="showHideYear(year.id)"><span class="mdi mdi-eye-off text-danger"></span></td>
+                                                <td class="text-center pointerShowHide" *ngIf="year.show == 1" (click)="showHideYear(year.id)"><span class="mdi mdi-eye text-success"></span></td>
                                             </tr>
                                         </tbody>
                                     </table>
@@ -79,24 +77,22 @@
                                     <table class="table table-hover">
                                         <thead>
                                             <tr>
+                                                <th style="width: 15%" class="text-center">{{'global_action' | translate}}</th>
                                                 <th class="text-center">Năm</th>
                                                 <th style="width: 5%" class="text-center">{{'hide-show' | translate}}</th>
-                                                <th style="width: 15%" class="text-center">{{'global_action' | translate}}</th>
                                             </tr>
                                         </thead>
                                         <tbody>
                                             <tr *ngFor="let origin of origins">
-                                                <td class="text-center">{{origin.origin}}</td>
-                                                <td class="text-center pointerShowHide" *ngIf="origin.show == 0" (click)="showHideOrigin(origin.id)"><span class="mdi mdi-eye-off text-danger"></span></td>
-                                                <td class="text-center pointerShowHide" *ngIf="origin.show == 1" (click)="showHideOrigin(origin.id)"><span class="mdi mdi-eye text-success"></span></td>
-        
                                                 <td class="text-center">
                                                     <button class="btn btn-action" title="{{'global_edit' | translate}}"
                                                         (click)="editOrigin(origin.id)"><span class="mdi mdi-pencil text-primary"></span></button>
                                                     <button class="btn btn-action" title="{{'global_delete' | translate}}"
                                                         (click)="deleteOrigin(origin.id)"><span class="mdi mdi-delete text-danger"></span></button>
                                                 </td>
-                                                <td class="text-center"></td>
+                                                <td class="text-center">{{origin.origin}}</td>
+                                                <td class="text-center pointerShowHide" *ngIf="origin.show == 0" (click)="showHideOrigin(origin.id)"><span class="mdi mdi-eye-off text-danger"></span></td>
+                                                <td class="text-center pointerShowHide" *ngIf="origin.show == 1" (click)="showHideOrigin(origin.id)"><span class="mdi mdi-eye text-success"></span></td>
                                             </tr>
                                         </tbody>
                                     </table>

@@ -111,6 +111,9 @@
             >
               <ng-template pTemplate="header">
                 <tr class="header-table-fix">
+                  <th class="text-center action-col">
+                    {{ 'global_action' | translate }}
+                  </th>
                   <th style="width: 2rem; text-align: center"></th>
                   <th style="width: 60px; text-align: center;"></th>
                   <th>
@@ -118,9 +121,6 @@
                   </th>
                   <th style="width: 40%">
                     {{ 'group_layer-group_config_layer_code' | translate }}
-                  </th>
-                  <th class="text-center" style="width: 100px">
-                    {{ 'global_action' | translate }}
                   </th>
                 </tr>
               </ng-template>
@@ -131,6 +131,15 @@
                 let-index="rowIndex"
               >
                 <tr [pReorderableRow]="index">
+                  <td class="text-center">
+                    <button
+                      class="btn btn-action"
+                      title="{{ 'global_delete' | translate }}"
+                      (click)="openDeleteModal(rowData)"
+                    >
+                      <span class="mdi mdi-delete text-danger"></span>
+                    </button>
+                  </td>
                   <td style="width: 2rem; text-align: center">
                     <em
                       class="mdi mdi-reorder-horizontal"
@@ -151,15 +160,6 @@
                       {{ rowData.subCode }}
                     </p>
                   </td>
-                  <td class="text-center" style="width: 100px">
-                    <button
-                      class="btn btn-action"
-                      title="{{ 'global_delete' | translate }}"
-                      (click)="openDeleteModal(rowData)"
-                    >
-                      <span class="mdi mdi-delete text-danger"></span>
-                    </button>
-                  </td>
                 </tr>
               </ng-template>
             </p-table>
@@ -173,14 +173,14 @@
               <ng-template pTemplate="header">
                 <tr class="header-table-fix">
                   <th style="width: 60px; text-align: center;"></th>
+                  <th class="text-center" style="width: 100px">
+                    {{ 'global_action' | translate }}
+                  </th>
                   <th>
                     {{ 'group_layer-group_config_layer_name' | translate }}
                   </th>
                   <th style="width: 40%">
                     {{ 'group_layer-group_config_layer_code' | translate }}
-                  </th>
-                  <th class="text-center" style="width: 100px">
-                    {{ 'global_action' | translate }}
                   </th>
                 </tr>
               </ng-template>
@@ -198,13 +198,6 @@
                       alt=""
                     />
                   </td>
-                  <td>{{ rowData.name }}</td>
-                  <td>
-                    <p class="code">{{ rowData.code }}</p>
-                    <p *ngIf="rowData.subCode" class="subcode">
-                      {{ rowData.subCode }}
-                    </p>
-                  </td>
                   <td class="text-center" style="width: 100px">
                     <button
                       class="btn btn-action"
@@ -213,6 +206,13 @@
                     >
                       <span class="mdi mdi-delete text-danger"></span>
                     </button>
+                  </td>
+                  <td>{{ rowData.name }}</td>
+                  <td>
+                    <p class="code">{{ rowData.code }}</p>
+                    <p *ngIf="rowData.subCode" class="subcode">
+                      {{ rowData.subCode }}
+                    </p>
                   </td>
                 </tr>
               </ng-template>

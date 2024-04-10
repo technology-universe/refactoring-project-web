@@ -77,27 +77,18 @@
               <table class="table table-hover fixed-width">
                 <thead class="table-light">
                   <tr class="header-table-fix">
-                    <th *ngFor="let objField of currentObjFields">
-                      {{ objField.name }}
-                    </th>
                     <th
-                      class="text-center middle-vertical"
-                      style="width: 100px"
+                      class="text-center middle-vertical action-col"
                     >
                       {{ 'global_action' | translate }}
+                    </th>
+                    <th *ngFor="let objField of currentObjFields">
+                      {{ objField.name }}
                     </th>
                   </tr>
                 </thead>
                 <tbody *ngIf="showingData.length > 0">
                   <tr *ngFor="let data of showingData" class="text-center">
-                    <ng-container *ngFor="let objField of currentObjFields">
-                      <td>
-                        <app-content-view
-                          [objField]="objField"
-                          [data]="data"
-                        ></app-content-view>
-                      </td>
-                    </ng-container>
                     <td class="text-center">
                       <button
                         class="btn btn-action"
@@ -121,6 +112,14 @@
                         <span class="mdi mdi-delete text-danger"></span>
                       </button>
                     </td>
+                    <ng-container *ngFor="let objField of currentObjFields">
+                      <td>
+                        <app-content-view
+                          [objField]="objField"
+                          [data]="data"
+                        ></app-content-view>
+                      </td>
+                    </ng-container>
                   </tr>
                 </tbody>
               </table>

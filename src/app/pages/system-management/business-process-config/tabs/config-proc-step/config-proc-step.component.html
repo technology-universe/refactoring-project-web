@@ -22,14 +22,18 @@
                         <table class="table table-hover fixed-width">
                             <thead class="table-light header-table-fix">
                                 <tr class="text-center">
+                                    <th class="action-col">{{'global_action' | translate}}</th>
                                     <th class="row-w-50">{{'global_name' | translate}}</th>
                                     <th class="text-center">{{'busi-proc-config-procstep_handling_time' | translate}}</th>
                                     <th class="text-center">{{'busi-proc-config-procstep_exp_warning_time' | translate}}</th>
-                                    <th class="action-col">{{'global_action' | translate}}</th>
                                 </tr>
                             </thead>
                             <tbody *ngIf="showingProcSteps.length > 0">
                                 <tr *ngFor="let procstep of showingProcSteps;">
+                                    <td class="text-center">
+                                        <button class="btn btn-action" title="{{'global_edit' | translate}}" (click)="openUpdateProcStepModal(procstep)"><span class="mdi mdi-pencil text-primary"></span></button>
+                                        <button class="btn btn-action" title="{{'global_delete' | translate}}" (click)="openDeleteProcStepModal(procstep)"><span class="mdi mdi-delete text-danger"></span></button>
+                                    </td>
                                     <td>
                                         <p class="font-weight-bold mb-0">{{procstep.name}}</p>
                                     </td>
@@ -40,10 +44,6 @@
                                     <td class="text-center">
                                         <p *ngIf="!procstep.upcExpWarningTime" class="not-found-content mb-0" >{{'global_no-infor' | translate}}</p>
                                         <p *ngIf="procstep.upcExpWarningTime" class="mb-0">{{procstep.upcExpWarningTime}}</p>
-                                    </td>
-                                    <td class="text-center">
-                                        <button class="btn btn-action" title="{{'global_edit' | translate}}" (click)="openUpdateProcStepModal(procstep)"><span class="mdi mdi-pencil text-primary"></span></button>
-                                        <button class="btn btn-action" title="{{'global_delete' | translate}}" (click)="openDeleteProcStepModal(procstep)"><span class="mdi mdi-delete text-danger"></span></button>
                                     </td>
                                 </tr>
                             </tbody> 

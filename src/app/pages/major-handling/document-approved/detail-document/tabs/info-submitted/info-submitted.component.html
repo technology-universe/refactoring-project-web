@@ -114,6 +114,9 @@
                     <table class="table table-hover fixed-width">
                         <thead class="table-light header-table-fix">
                             <tr class="text-center">
+                                <th class="action-col">
+                                    {{'global_action' | translate}}
+                                </th>
                                 <th style="min-width: 100px;">
                                     {{'document-file-name' | translate}}
                                 </th>
@@ -129,13 +132,18 @@
                                 <th style="min-width: 100px;">
                                     {{'document-file-attachment' | translate}}
                                 </th>
-                                <th class="action-col">
-                                    {{'global_action' | translate}}
-                                </th>
                             </tr>
                         </thead>
                         <tbody>
                             <tr *ngFor="let row of _listAttachment; let i=index;">
+                                <td class="text-center">
+                                    <button class="btn btn-action" title="{{'global_detail' | translate}}"
+                                        (click)="view(row)"><span class="mdi mdi-eye text-success"></span></button>
+                                    <button class="btn btn-action" title="{{'global_download' | translate}}"
+                                        (click)="downLoad(row)"><span
+                                            class="mdi mdi-arrow-down-bold-circle text-primary"></span></button>
+
+                                </td>
                                 <td>
                                     <p *ngIf="row?.name">{{row?.name}}</p>
                                     <p *ngIf="!row?.name" class="not-found-content mb-1">
@@ -170,14 +178,6 @@
                                         <em>{{'global_no-infor' |
                                             translate}}</em>
                                     </p>
-
-                                </td>
-                                <td class="text-center">
-                                    <button class="btn btn-action" title="{{'global_detail' | translate}}"
-                                        (click)="view(row)"><span class="mdi mdi-eye text-success"></span></button>
-                                    <button class="btn btn-action" title="{{'global_download' | translate}}"
-                                        (click)="downLoad(row)"><span
-                                            class="mdi mdi-arrow-down-bold-circle text-primary"></span></button>
 
                                 </td>
                             </tr>

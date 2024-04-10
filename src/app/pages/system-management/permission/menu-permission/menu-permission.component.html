@@ -56,6 +56,7 @@
   </ng-template>
   <ng-template pTemplate="header" let-columns>
     <tr>
+      <th class="text-center">{{ 'global_action' | translate }}</th>
       <th class="text-center">{{ 'hide-show' | translate }}</th>
       <ng-container *ngFor="let col of columns">
         <th class="text-center">
@@ -65,7 +66,6 @@
       <th class="text-center">
         {{ 'permission-menu_perm_active_status' | translate }}
       </th>
-      <th class="text-center">{{ 'global_action' | translate }}</th>
     </tr>
   </ng-template>
   <ng-template
@@ -75,6 +75,22 @@
     let-columns="columns"
   >
     <tr>
+      <td class="text-center">
+        <button
+          class="btn btn-action"
+          title="{{ 'global_edit' | translate }}"
+          (click)="handleEditMenu(rowNode)"
+        >
+          <span class="mdi mdi-pencil text-primary"></span>
+        </button>
+        <button
+          class="btn btn-action"
+          title="{{ 'global_delete' | translate }}"
+          (click)="handleOpenDeleteModal(rowData.id)"
+        >
+          <span class="mdi mdi-delete text-danger"></span>
+        </button>
+      </td>
       <td class="text-center">
         <p-treeTableCheckbox
           [value]="rowNode"
@@ -113,22 +129,6 @@
             <span class="mdi mdi-pause text-danger"></span>
           </button>
         </ng-container>
-      </td>
-      <td class="text-center">
-        <button
-          class="btn btn-action"
-          title="{{ 'global_edit' | translate }}"
-          (click)="handleEditMenu(rowNode)"
-        >
-          <span class="mdi mdi-pencil text-primary"></span>
-        </button>
-        <button
-          class="btn btn-action"
-          title="{{ 'global_delete' | translate }}"
-          (click)="handleOpenDeleteModal(rowData.id)"
-        >
-          <span class="mdi mdi-delete text-danger"></span>
-        </button>
       </td>
     </tr>
   </ng-template>

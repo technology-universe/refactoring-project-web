@@ -38,6 +38,7 @@
                     <thead class="table-light header-table-fix">
                         <tr class="text-center">
                             <th class="index-col">{{'doc-management-index' | translate}}</th>
+                            <th class="action-col">{{'global_action' | translate}}</th>
                             <th class="index-col" scope="col" *ngIf="currentTab=='unassigned'"><input type="checkbox"
                                     [(ngModel)]="isCheckAll" (change)="onCheckAll()" name="docAllCheckbox" /></th>
                             <th>
@@ -62,16 +63,30 @@
                             </th>
                             <th *ngIf="currentTab=='assigned' && assignee!=''" class="text-center">{{ assignee|
                                 translate}}</th>
-
-                            <th class="action-col">
-                                {{'global_action' | translate}}</th>
-
                         </tr>
                     </thead>
                     <tbody *ngIf="totalDocs > 0">
                         <tr *ngFor="let row of _listDocs; let i=index;">
                             <td class="text-center">
                                 <p class="mb-1">{{indexDoc+i}}</p>
+                            </td>
+                            <td class="pl-3 text-center">
+                                <div class="iconwrap">
+                                    <button class="btn btn-action" title="{{'global_detail' | translate}}"
+                                        (click)="detail(row?.document?.id)"><span
+                                            class="mdi mdi-eye text-success"></span></button>
+                                    <div *ngFor="let item of row?.nextProcStepLinks">
+                                        <button class="btn btn-action" (click)="actionDoc(row?.document?.id,item)"
+                                            *ngIf="currentTab=='unassigned' && row?.nextProcStepLinks"
+                                            title="{{item?.name}}"
+                                            [disabled]="isDisableApproveButton(item, row)">
+                                            <span class="{{item?.styleUI?.icon}}"
+                                                [style.color]="item?.styleUI?.backgroundColor"></span></button>
+                                    </div>
+                                    <!-- <button class="btn btn-action" title="{{'document-reject' | translate}}"
+                                    (click)="reject(row?.document?.id)"><span
+                                        class="mdi mdi-close-circle text-danger"></span></button> -->
+                                </div>
                             </td>
                             <td  class="text-center" *ngIf="currentTab=='unassigned'" scope="col"><input type="checkbox"
                                     [checked]="checkBox(row)" #checkRow (change)="onCheck(row, checkRow.checked)"
@@ -178,26 +193,6 @@
                                     <em>{{'global_no-infor' |
                                         translate}}</em>
                                 </p>
-                            </td>
-
-
-                            <td class="pl-3 text-center">
-                                <div class="iconwrap">
-                                    <button class="btn btn-action" title="{{'global_detail' | translate}}"
-                                        (click)="detail(row?.document?.id)"><span
-                                            class="mdi mdi-eye text-success"></span></button>
-                                    <div *ngFor="let item of row?.nextProcStepLinks">
-                                        <button class="btn btn-action" (click)="actionDoc(row?.document?.id,item)"
-                                            *ngIf="currentTab=='unassigned' && row?.nextProcStepLinks"
-                                            title="{{item?.name}}"
-                                            [disabled]="isDisableApproveButton(item, row)">
-                                            <span class="{{item?.styleUI?.icon}}"
-                                                [style.color]="item?.styleUI?.backgroundColor"></span></button>
-                                    </div>
-                                    <!-- <button class="btn btn-action" title="{{'document-reject' | translate}}"
-                                    (click)="reject(row?.document?.id)"><span
-                                        class="mdi mdi-close-circle text-danger"></span></button> -->
-                                </div>
                             </td>
                         </tr>
                     </tbody>

@@ -92,6 +92,8 @@
                                 <table class="table table-hover fixed-width">
                                     <thead class="table-light header-table-fix">
                                         <tr class="text-center">
+                                            <th class="action-col">{{'global_action' | translate}}
+                                            </th>
                                             <th scope="col" style="width: 150px" class="middle-vertical">
                                                 {{"category-enterprise-code" | translate}}
                                             </th>
@@ -113,38 +115,10 @@
                                             </th>
                                             <!-- <th scope="col">{{'global_status' | translate}}</th> -->
                                             <!-- <th scope="col">{{'global_last-updated' | translate}}</th> -->
-                                            <th class="action-col">{{'global_action' | translate}}
-                                            </th>
                                         </tr>
                                     </thead>
                                     <tbody>
                                         <tr *ngFor="let item of listData | slice: (page-1) * pageSize : page * pageSize">
-                                            <td *ngIf="item.code" class="text-left pl-3">{{item.code}}</td>
-                                            <td *ngIf="!item.code" class="text-left pl-3 not-found-content">
-                                                <em>{{'global_no-infor' | translate}}</em>
-                                            </td>
-                                            <td *ngIf="item.name" class="text-left pl-3">{{item.name}}</td>
-                                            <td *ngIf="!item.name" class="text-left pl-3 not-found-content">
-                                                <em>{{'global_no-infor' | translate}}</em>
-                                            </td>
-                                            <td *ngIf="item.objClass" class="text-center">{{item.objClass.name}}</td>
-                                            <td *ngIf="!item.objClass" class="text-center not-found-content">
-                                                <em>{{'global_no-infor' | translate}}</em>
-                                            </td>
-                                            <td *ngIf="item.product" class="text-center">{{item.product.name}}</td>
-                                            <td *ngIf="!item.product" class="text-center not-found-content">
-                                                <em>{{'global_no-infor' | translate}}</em>
-                                            </td>
-                                            <td *ngIf="item.count" class="text-center">{{item.count}}</td>
-                                            <td *ngIf="!item.count" class="text-center not-found-content">
-                                                <em>{{'global_no-infor' | translate}}</em>
-                                            </td>
-                                            <td *ngIf="item.latestTime" class="text-center">
-                                                {{formatDateTime(item.latestTime)}}</td>
-                                            <td *ngIf="!item.latestTime" class="text-center not-found-content">
-                                                <em>{{'global_no-infor' | translate}}</em>
-                                            </td>
-                                            <!-- <td>{{email.updatedAt}}</td> -->
                                             <td class="text-center" ngbDropdown display="static">
                                                 <button class="btn btn-action" title="{{'global_detail' | translate}}"
                                                     (click)="detail(item.code, item.latestId)"><span
@@ -171,6 +145,32 @@
                                                     </a>
                                                 </div>   -->
                                             </td>
+                                            <td *ngIf="item.code" class="text-left pl-3">{{item.code}}</td>
+                                            <td *ngIf="!item.code" class="text-left pl-3 not-found-content">
+                                                <em>{{'global_no-infor' | translate}}</em>
+                                            </td>
+                                            <td *ngIf="item.name" class="text-left pl-3">{{item.name}}</td>
+                                            <td *ngIf="!item.name" class="text-left pl-3 not-found-content">
+                                                <em>{{'global_no-infor' | translate}}</em>
+                                            </td>
+                                            <td *ngIf="item.objClass" class="text-center">{{item.objClass.name}}</td>
+                                            <td *ngIf="!item.objClass" class="text-center not-found-content">
+                                                <em>{{'global_no-infor' | translate}}</em>
+                                            </td>
+                                            <td *ngIf="item.product" class="text-center">{{item.product.name}}</td>
+                                            <td *ngIf="!item.product" class="text-center not-found-content">
+                                                <em>{{'global_no-infor' | translate}}</em>
+                                            </td>
+                                            <td *ngIf="item.count" class="text-center">{{item.count}}</td>
+                                            <td *ngIf="!item.count" class="text-center not-found-content">
+                                                <em>{{'global_no-infor' | translate}}</em>
+                                            </td>
+                                            <td *ngIf="item.latestTime" class="text-center">
+                                                {{formatDateTime(item.latestTime)}}</td>
+                                            <td *ngIf="!item.latestTime" class="text-center not-found-content">
+                                                <em>{{'global_no-infor' | translate}}</em>
+                                            </td>
+                                            <!-- <td>{{email.updatedAt}}</td> -->
                                         </tr>
                                     </tbody>
                                 </table>

@@ -29,28 +29,15 @@
                 class="p-treetable">
                 <ng-template pTemplate="header">
                     <tr>
+                        <th *ngIf="checkPermission(currentObjClass, _permissionUpdateType) || checkPermission(currentObjClass, _permissionDeleteType)" style="width: 5.5em;">{{'global_action' | translate}}</th>
+                        <th style="width: 5em;">{{'hide-show' | translate}}</th>
                         <th>{{'category-price-stabilized-good-code' | translate}}</th>
                         <th>{{'category-price-stabilized-good-name' | translate}}</th>
                         <th class="text-center">{{'category-price-stabilized-good-unit' | translate}}</th>
-                        <th style="width: 5em;">{{'hide-show' | translate}}</th>
-                        <th *ngIf="checkPermission(currentObjClass, _permissionUpdateType) || checkPermission(currentObjClass, _permissionDeleteType)" style="width: 5.5em;">{{'global_action' | translate}}</th>
                     </tr>
                 </ng-template>
                 <ng-template pTemplate="body" let-rowNode let-rowData="rowData">
                     <tr>
-                        <td style="white-space: nowrap;">
-                            <p-treeTableToggler [rowNode]="rowNode"></p-treeTableToggler>{{rowData.code}}
-                        </td>
-                        <td>{{rowData.name}}</td>
-                        
-                        <td *ngIf="rowData.unit" class="text-center">{{rowData.unit.name}}</td>
-                        <td *ngIf="!rowData.unit"></td>
-
-                        <td class="text-center" style="width: 5em;">
-                            <button class="btn btn-action" title="{{'hide' | translate}}" (click)="toggleHide(rowNode)">
-                                <span class="mdi mdi-eye text-success"></span>
-                            </button>
-                        </td>
                         <td class="text-center"
                             *ngIf="checkPermission(currentObjClass, _permissionUpdateType) || checkPermission(currentObjClass, _permissionDeleteType)" style="width: 5.5em;">
                             <button class="btn btn-action"
@@ -62,6 +49,20 @@
                                 title="{{'global_delete' | translate}}" (click)="delete(rowNode)"><span
                                     class="mdi mdi-delete text-danger"></span></button>
                         </td>
+
+                        <td class="text-center" style="width: 5em;">
+                            <button class="btn btn-action" title="{{'hide' | translate}}" (click)="toggleHide(rowNode)">
+                                <span class="mdi mdi-eye text-success"></span>
+                            </button>
+                        </td>
+                        
+                        <td style="white-space: nowrap;">
+                            <p-treeTableToggler [rowNode]="rowNode"></p-treeTableToggler>{{rowData.code}}
+                        </td>
+                        <td>{{rowData.name}}</td>
+                        
+                        <td *ngIf="rowData.unit" class="text-center">{{rowData.unit.name}}</td>
+                        <td *ngIf="!rowData.unit"></td>
                     </tr>
                 </ng-template>
             </p-treeTable>
