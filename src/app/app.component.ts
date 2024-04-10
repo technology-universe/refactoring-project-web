@@ -32,10 +32,7 @@ export class AppComponent implements OnInit {
   ) {
     _translateService.addLangs(['vi']);
     _translateService.setDefaultLang('vi');
-    _titleService.setTitle(
-      'Quản lý Cơ sở dữ liệu ngành Công Thương tỉnh ' +
-        GlobalVariables.provinceName
-    );
+    _titleService.setTitle(decodeURIComponent(environment.WEBSITE_TITLE));
     this.setupIdle();
   }
 

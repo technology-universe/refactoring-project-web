@@ -3,6 +3,7 @@ const hostNameOrigin: string = new URL(hostname).origin;
 const arcgisServerHost: string = 'https://vnptbinhduong.vn:6444';
 export const environment = {
   production: false,
+  WEBSITE_TITLE: 'Quản lý Cơ sở dữ liệu ngành Công Thương tỉnh ...',
   PROVINCE_CODE: '77',
   PROVINCE_NAME: 'Vũng Tàu',
   INFORMATION: {
