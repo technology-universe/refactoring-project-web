@@ -12,7 +12,7 @@
         </nav>
     </div>
     
-    <div class="card full-height" style="min-width: 60rem;">
+    <div class="card full-height">
         <div class="card-body">
             <div class="row">
                 <div class="col-12 pt-0 pb-0">
@@ -22,6 +22,7 @@
                             <searchbox [id]='"searchForUserManagementId"' [value]="searchKey" (onSearch)="search($event)"></searchbox>
                         </form>
                         <button class="btn btn-primary" (click)="create()"><em class="mdi mdi-plus"></em> {{"global_create" | translate}}</button>
+                        <app-import-addon [objClassCode]="'User'" (onImportComplete)="loadData(page, sort, sortBy, searchKey)"></app-import-addon>
                     </div>
                 </div>
             </div>
