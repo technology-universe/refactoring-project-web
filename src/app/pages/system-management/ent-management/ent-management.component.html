@@ -22,6 +22,7 @@
                             <searchbox [id]='"searchForEnterpriseManagementId"' [value]="searchKey" (onSearch)="search($event)"></searchbox>
                         </form>
                         <button class="btn btn-primary" (click)="create()"><em class="mdi mdi-plus"></em> {{"global_create" | translate}}</button>
+                        <app-import-addon [objClassCode]="'Enterprise'" [moduleUrl]="environment.SYSTEM_API_URL + 'user/'" (onImportComplete)="loadData(page, sort, sortBy, searchKey)"></app-import-addon>
                     </div>
                 </div>
             </div>
