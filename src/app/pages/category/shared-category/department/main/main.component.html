@@ -9,6 +9,7 @@
                 </form>
                 <button class="btn btn-info btnHeader" (click)="hide()"><em class="mdi mdi-eye-off"></em> {{'hide' | translate}}</button>
                 <button class="btn btn-primary btnHeader" *ngIf="isAdmin()" (click)="create()"><em class="mdi mdi-plus"></em> {{"global_create" | translate}}</button>
+                <app-import-addon [objClassCode]="objClass" [moduleUrl]="environment.CAT_API_URL" (onImportComplete)="loadTreeTable()"></app-import-addon>
             </div>
         </div>
     </div>

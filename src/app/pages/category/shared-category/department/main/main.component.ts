@@ -15,6 +15,7 @@ import { AuthService } from '@app/core/services/auth/auth.service';
 import { UserPermissionService } from '@core/services/permission/services/user-permission.service';
 import { ObjClassModel } from '@core/services/permission/models/permission.model';
 import { PermissionType } from '@core/services/permission/enums/permission.enum';
+import { environment } from '@env/environment';
 
 @Component({
     selector: 'app-main',
@@ -45,6 +46,7 @@ export class MainComponent implements OnInit {
     _permissionUpdateType: PermissionType = PermissionType.update;
     _permissionDeleteType: PermissionType = PermissionType.delete;
     _permissionCreateType: PermissionType = PermissionType.create;
+    environment = environment;
 
     constructor(public authService: AuthService, public service: DepartmentService, public toast: ToastrService, private routerService: Router,
         public translate: TranslateService, private treeService: TreeService, private hideCateSvc: HideCategoryService,

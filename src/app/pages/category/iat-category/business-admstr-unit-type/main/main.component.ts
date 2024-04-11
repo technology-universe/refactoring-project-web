@@ -12,6 +12,7 @@ import { ObjClassModel } from '@app/core/services/permission/models/permission.m
 import { PermissionType } from '@app/core/services/permission/enums/permission.enum';
 import { UserPermissionService } from '@app/core/services/permission/services/user-permission.service';
 import { PerfectScrollbarConfigInterface } from 'ngx-perfect-scrollbar';
+import { environment } from '@env/environment';
 
 @Component({
   selector: 'app-businessAdmstrUnitType',
@@ -41,6 +42,7 @@ export class MainComponent implements OnInit {
   _permissionCreateType: PermissionType = PermissionType.create;
 
   selectedNodes: any = []
+  environment = environment;
   constructor(public authService: AuthService, private router: Router, private businessAdmstrUnitTypeService: BusinessAdmstrUnitTypeService,
     public toast: ToastrService, private routerService: Router,
     public translate: TranslateService, private hideCateSvc: HideCategoryService,

@@ -29,6 +29,7 @@ export class ImportAddOnComponent implements OnInit {
 
   @Input() fileTypeCode: string = 'DynamicImport';
   @Input() objClassCode: string = '';
+  @Input() moduleUrl: string = '';
 
   @Output() onImportComplete = new EventEmitter();
 
@@ -87,7 +88,7 @@ export class ImportAddOnComponent implements OnInit {
       formData.append('File', file);
     }
     this.readChooseFile();
-    this._importExcelTemplate(this.objClassCode, formData);
+    this._importExcelTemplate(this.objClassCode, formData, this.moduleUrl);
   }
 
   //#endregion
@@ -98,9 +99,9 @@ export class ImportAddOnComponent implements OnInit {
 
   //#region Method
 
-  private _importExcelTemplate(objClassCode: string, formData: FormData) {
+  private _importExcelTemplate(objClassCode: string, formData: FormData, moduleUrl: string) {
     this._importService
-      .importExcelModuleSystem(objClassCode, formData)
+      .importExcelModuleSystem(objClassCode, formData, moduleUrl)
       .subscribe(
         (rs) => {
           const result = rs as ApiReturnModel;
@@ -126,7 +127,7 @@ export class ImportAddOnComponent implements OnInit {
 
   downloadSampleFile() {
     const fileName = `ExcelTemplate_${this.objClassCode}`;
-    const url = `assets/file/ExcelImport_New/ExcelImport_${this.objClassCode}.xlsx`;
+    const url = `assets/file/ExcelImport_New/ExcelTemplate_${this.objClassCode}.xlsx`;
     const link = document.createElement('a');
     link.download = fileName;
     link.href = url;

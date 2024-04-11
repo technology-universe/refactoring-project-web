@@ -13,6 +13,7 @@ import { CacheConst, Constant } from '@core/constant/AnyConstant';
 import { AuthService } from '@app/core/services/auth/auth.service';
 import { CacheAll } from '@app/core/lib/cache';
 import { RestrictStatusType } from '@app/shared/enums/restrict-status-type.enum';
+import { environment } from '@env/environment';
 
 @Component({
   selector: 'app-main',
@@ -45,6 +46,7 @@ export class MainComponent implements OnInit {
   title: string;
   subTitle: string;
   modalType: string;
+  environment = environment;
 
   isPOCEnvironment: boolean = false;
   totalRowOfTable: number = 0;
