@@ -236,7 +236,7 @@ export class Validator{
 
   public static CodeValidator: ValidatorFn = (control: AbstractControl) => {
     let code = control.value;
-    let pattern = new RegExp(/^['A-Z''0-9''_']*$/);
+    let pattern = new RegExp(/^[A-Z0-9_]*$/);
     let valid =  pattern.test(code);
     if (!valid) {
       return  {

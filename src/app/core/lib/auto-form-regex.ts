@@ -99,7 +99,7 @@ export class AutoFormRegex {
         return ' chỉ chứa tối đa ' + maxSize + ' ký tự.';
       }
       //validate regex
-      let pattern = new RegExp(/^['A-Z''0-9''_\-']*$/);
+      let pattern = new RegExp(/^[A-Z0-9_-]*$/);
       let valid =  pattern.test(value);
       if (!valid) {
         return " không hợp lệ. (Gợi ý: Chỉ chứa chữ in hoa, số và dấu '_', '-')";
