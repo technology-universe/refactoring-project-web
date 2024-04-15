@@ -131,13 +131,13 @@ export class AutoFormRegex {
   public static PhoneValidate(value, maxSize?: number, minSize?: number){ 
     if (!value) return null;
     else {
-      //check max-min size
-      if (typeof minSize === "number" && value.length < minSize) {
-        return  ' phải chứa tối thiểu ' + minSize + ' số.';
-      }
-      if (typeof maxSize === "number" && value.length > maxSize) {
-        return  ' chỉ chứa tối đa ' + maxSize + ' số.';
-      }
+      // //check max-min size
+      // if (typeof minSize === "number" && value.length < minSize) {
+      //   return  ' phải chứa tối thiểu ' + minSize + ' số.';
+      // }
+      // if (typeof maxSize === "number" && value.length > maxSize) {
+      //   return  ' chỉ chứa tối đa ' + maxSize + ' số.';
+      // }
       //validate regex
       let pattern = new RegExp(/^(\+84|0)([235789])([0-9]{8,9})\b/);
       let valid =  pattern.test(value);
