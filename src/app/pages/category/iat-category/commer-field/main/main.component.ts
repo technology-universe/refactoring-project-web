@@ -12,6 +12,7 @@ import { UserPermissionService } from '@app/core/services/permission/services/us
 import { PermissionType } from '@app/core/services/permission/enums/permission.enum';
 import { ObjClassModel } from '@app/core/services/permission/models/permission.model';
 import { PerfectScrollbarConfigInterface } from 'ngx-perfect-scrollbar';
+import { environment } from '@env/environment';
 
 @Component({
   selector: 'app-commerfield',
@@ -21,6 +22,7 @@ import { PerfectScrollbarConfigInterface } from 'ngx-perfect-scrollbar';
 export class MainComponent implements OnInit {
   scrollbarConfig: PerfectScrollbarConfigInterface = { suppressScrollX: false };
   listCommerField: CommerFieldModel[] = [];
+  environment = environment;
   isShowLoading: boolean = true;
   page: number = 1;
   pageSize: number = 10;

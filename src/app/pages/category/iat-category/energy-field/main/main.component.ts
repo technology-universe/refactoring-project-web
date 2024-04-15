@@ -12,6 +12,7 @@ import { ObjClassModel } from '@app/core/services/permission/models/permission.m
 import { PerfectScrollbarConfigInterface } from 'ngx-perfect-scrollbar';
 import { EnergyFieldModel } from '@app/pages/category/shared/models/energy-field.model';
 import { EnergyFieldService } from '@app/pages/category/shared/services/energy-field.service';
+import { environment } from '@env/environment';
 
 @Component({
   selector: 'app-energyfield',
@@ -21,6 +22,7 @@ import { EnergyFieldService } from '@app/pages/category/shared/services/energy-f
 export class MainComponent implements OnInit {
   scrollbarConfig: PerfectScrollbarConfigInterface = { suppressScrollX: false };
   listEnergyField: EnergyFieldModel[] = [];
+  environment = environment;
   isShowLoading: boolean = true;
   page: number = 1;
   pageSize: number = 10;
