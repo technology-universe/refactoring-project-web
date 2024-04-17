@@ -75,9 +75,16 @@ export class ExportResultModalComponent implements OnInit {
 
   processDataAllColumn(excelData: any, resultData: ImportExcelResultModel) {
     this.showingColumn = excelData[0];
+
+    if (!this.showingColumn) {
+      this.showingData = [];
+      return;
+    }
+
     if (this.showingColumn?.STT) {
       delete this.showingColumn.STT;
     }
+
     Object.entries(this.showingColumn).forEach(([key, value]) => {
       const index = value?.toString()?.indexOf('\r\n');
       if (index < 0) return;
@@ -107,6 +114,7 @@ export class ExportResultModalComponent implements OnInit {
   }
 
   openModal() {
+    this.page = 1;
     this.modalReference = this.modalService.open(this.modal, {
       ariaLabelledBy: 'modal-basic-title',
       centered: this.centerPage,
