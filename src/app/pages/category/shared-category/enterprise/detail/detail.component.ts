@@ -1,5 +1,6 @@
 import { Component, OnInit } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router';
+import { Location } from '@angular/common';
 import { AuthService } from '@app/core/services/auth/auth.service';
 import { EnterpriseService } from '@app/pages/category/shared/services/enterprise.service';
 import { ApiReturnModel } from '@app/shared/models/global.model';
@@ -18,7 +19,8 @@ export class DetailComponent implements OnInit {
 
   constructor(public authService: AuthService, public service: EnterpriseService, public toast: ToastrService,
     public translate: TranslateService,
-    private routerService: Router, public activatedRoute: ActivatedRoute) {
+    private routerService: Router, public activatedRoute: ActivatedRoute, 
+    private _location: Location) {
     this.activatedRoute.params.subscribe(params => {
       this.enterpriseId = params.id;
     })
@@ -53,6 +55,7 @@ export class DetailComponent implements OnInit {
   }
 
   back() {
-    this.routerService.navigate(['category/shared/9'], { queryParams: {} });
+    // this.routerService.navigate(['category/shared/9'], { queryParams: {} });
+    this._location.back();
   }
 }

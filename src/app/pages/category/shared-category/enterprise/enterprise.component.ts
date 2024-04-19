@@ -23,7 +23,7 @@ export class EnterpriseComponent implements OnInit {
   scrollbarConfig: PerfectScrollbarConfigInterface = { suppressScrollX: false };
 
   //pagination
-  page: number
+  page: number = 1;
   pageSize: number = 10;
   listEnterprise: EnterpriseDpiModel[] = []
   numOfPage: any
@@ -72,6 +72,8 @@ export class EnterpriseComponent implements OnInit {
       }
     }, error => {
       this.toast.error(error.message);
+    }, () => {
+      this.changeUrl();
     })
   }
 
@@ -126,4 +128,13 @@ export class EnterpriseComponent implements OnInit {
       this.toast.error(error.message);
     })
   }
+  
+  changeUrl() {
+    this.basicService.setParamsURL({
+        page: this.page,
+        sort: this.sortOrder,
+        sortBy: this.sortBy,
+        searchKey: this.searchKey
+    });
+  } 
 }
