@@ -47,29 +47,31 @@
                                 </thead>
                                 <tbody *ngIf="listUsers.length > 0">
                                     <tr *ngFor="let user of listUsers">
-                                        <td class="text-center" ngbDropdown display="static">
+                                        <td class="text-center">
                                             <button class="btn btn-action" title="{{'global_detail' | translate}}" (click)="detail(user.id)"><span class="mdi mdi-eye text-success"></span></button>
                                             <button *ngIf="!isLockInformationUser(user) && !isOwnerAccount(user)" class="btn btn-action" title="{{'global_edit' | translate}}" (click)="edit(user.id)"><span class="mdi mdi-pencil text-primary"></span></button>
                                             <button *ngIf="!isOwnerAccount(user)" class="btn btn-action" title="{{'global_delete' | translate}}" (click)="delete(user.id)"><span class="mdi mdi-delete text-danger"></span></button>
-                                            <button *ngIf="!isOwnerAccount(user)" class="btn btn-action" title="{{'global_more' | translate}}" data-boundary="viewport" ngbDropdownToggle><span class="mdi mdi-dots-vertical"></span></button>
-                                            <div class="dropdown-menu dropdown-menu-end navbar-dropdown custom-dropdown" ngbDropdownMenu aria-labelledby="profileDropdown">
-                                                <a *ngIf="user.status && user.status.code === '1'" class="dropdown-item" (click)="toogleActiveUser(false, user.id, user.lastName + ' ' + user.firstName)">
-                                                    <em class="mdi mdi-lock mr-2 text-danger"></em>
-                                                    {{'user-lock' | translate}}
-                                                </a>
-                                                <a *ngIf="user.status && user.status.code === '0'" class="dropdown-item" (click)="toogleActiveUser(true, user.id, user.lastName + ' ' + user.firstName)">
-                                                    <em class="mdi mdi-lock-open mr-2 text-success"></em>
-                                                    {{'user-unlock' | translate}}
-                                                </a>
-                                                <a class="dropdown-item" (click)="openUpdateRoleModal(user.id)">
-                                                    <em class="mdi mdi-account-convert mr-2 text-warning"></em>
-                                                    {{'user-update_role' | translate}}
-                                                </a>
-                                                <a class="dropdown-item" (click)="resetPassword(user.id)">
-                                                    <em class="mdi mdi-lock-reset mr-2 text-primary"></em>
-                                                    {{'user-reset_password' | translate}}
-                                                </a>
-                                            </div>  
+                                            <span ngbDropdown container="body">
+                                                <button *ngIf="!isOwnerAccount(user)" class="btn btn-action" title="{{'global_more' | translate}}" data-boundary="viewport" ngbDropdownToggle><span class="mdi mdi-dots-vertical"></span></button>
+                                                <div class="dropdown-menu dropdown-menu-end navbar-dropdown custom-dropdown" ngbDropdownMenu aria-labelledby="profileDropdown">
+                                                    <button ngbDropdownItem *ngIf="user.status && user.status.code === '1'" class="dropdown-item" (click)="toogleActiveUser(false, user.id, user.lastName + ' ' + user.firstName)">
+                                                        <em class="mdi mdi-lock mr-2 text-danger"></em>
+                                                        {{'user-lock' | translate}}
+                                                    </button>
+                                                    <button ngbDropdownItem *ngIf="user.status && user.status.code === '0'" class="dropdown-item" (click)="toogleActiveUser(true, user.id, user.lastName + ' ' + user.firstName)">
+                                                        <em class="mdi mdi-lock-open mr-2 text-success"></em>
+                                                        {{'user-unlock' | translate}}
+                                                    </button>
+                                                    <button ngbDropdownItem class="dropdown-item" (click)="openUpdateRoleModal(user.id)">
+                                                        <em class="mdi mdi-account-convert mr-2 text-warning"></em>
+                                                        {{'user-update_role' | translate}}
+                                                    </button>
+                                                    <button ngbDropdownItem class="dropdown-item" (click)="resetPassword(user.id)">
+                                                        <em class="mdi mdi-lock-reset mr-2 text-primary"></em>
+                                                        {{'user-reset_password' | translate}}
+                                                    </button>
+                                                </div>
+                                            </span>
                                         </td>
                                         <td *ngIf="checkAvatarUrl(user.avatarUrl)" class="text-center">
                                             <img src="{{user.avatarUrl}}" class="rounded-circle" alt="" width="30" height="30">
