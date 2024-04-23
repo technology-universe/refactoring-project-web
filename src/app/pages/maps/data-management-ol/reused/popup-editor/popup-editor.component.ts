@@ -480,6 +480,7 @@ export class PopupEditorComponent implements OnInit {
         const result = rs as ApiReturnModel;
         if (result.code == 0) {
           this.enterpriseDpiData = result.data as EnterpriseDpiModel;
+          if (this.enterpriseDpiData.id) this.syncData();
         } else {
           if (!this._authService.checkInvalidResponse(result))
             this._toastrService.error(result.message);
