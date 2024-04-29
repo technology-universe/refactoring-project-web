@@ -2,7 +2,7 @@ import { Component, OnInit, ViewEncapsulation } from '@angular/core';
 import { LoaderService } from '@app/core/services/loader/loader.service';
 import { environment } from '@env/environment';
 import { NgxSpinnerService } from 'ngx-spinner';
-import { Subject } from 'rxjs';
+import { Observable, Subscription } from 'rxjs';
 
 @Component({
   selector: 'app-loader',
@@ -11,10 +11,12 @@ import { Subject } from 'rxjs';
   encapsulation: ViewEncapsulation.None,
 })
 export class LoaderComponent implements OnInit {
-  private _isLoading: Subject<boolean> = this._loaderService.isLoading;
+  private _isLoading$: Observable<boolean> = this._loaderService.isLoading$;
+  private _subscription: Subscription;
 
   readonly INFORMATION = environment.INFORMATION;
 
+  name: string = 'spinner';
   title: string = '';
   base64String: string = '';
 
@@ -29,13 +31,14 @@ export class LoaderComponent implements OnInit {
         this.base64String = compressed as string;
       }
     );
-    this._isLoading.subscribe((response) => {
-      if (response) {
-        this._spinnerService.show();
-      } else {
-        this._spinnerService.hide();
-      }
+    this._subscription = this._isLoading$.subscribe((response) => {
+      if (response) this._spinnerService.show(this.name);
+      else this._spinnerService.hide(this.name, 700);
     });
+  }
+
+  ngOnDestroy(): void {
+    this._subscription.unsubscribe();
   }
 
   private _compressImage(src, newX, newY) {
