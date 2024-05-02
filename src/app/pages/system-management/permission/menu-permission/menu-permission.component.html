@@ -49,9 +49,9 @@
   <ng-template pTemplate="colgroup" let-columns>
     <colgroup>
       <col style="width: 100px" />
+      <col style="width: 100px" />
       <col *ngFor="let col of columns" [style]="{ width: col.size }" />
       <col style="width: 120px" />
-      <col style="width: 100px" />
     </colgroup>
   </ng-template>
   <ng-template pTemplate="header" let-columns>
