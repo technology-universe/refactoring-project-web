@@ -1,19 +1,26 @@
 import { Injectable } from '@angular/core';
-import { Subject } from 'rxjs';
+import { Observable, Subject } from 'rxjs';
+import { debounceTime, distinctUntilChanged } from 'rxjs/operators';
 
 @Injectable({
   providedIn: 'root',
 })
 export class LoaderService {
-  isLoading = new Subject<boolean>();
+  private _isLoading = new Subject<boolean>();
+  isLoading$: Observable<boolean>;
 
-  constructor() {}
+  constructor() {
+    this.isLoading$ = this._isLoading.pipe(
+      debounceTime(300),
+      distinctUntilChanged()
+    );
+  }
 
   show() {
-    this.isLoading.next(true);
+    this._isLoading.next(true);
   }
 
   hide() {
-    this.isLoading.next(false);
+    this._isLoading.next(false);
   }
 }
