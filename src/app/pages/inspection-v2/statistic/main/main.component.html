@@ -1,0 +1,92 @@
+<div class="content-wrapper">
+    <div class="page-header">
+        <h3 class="page-title text-uppercase">
+            <span class="page-title-icon bg-primary text-white mr-2"><i
+                    class="mdi mdi-chart-histogram mdi-18px"></i></span>
+            {{"sidebar-menu-statistic_data_inspection" | translate}}
+        </h3>
+        <nav class="breadcrumb-nav" aria-label="breadcrumb">
+            <ol class="breadcrumb">
+                <li class="breadcrumb-item"><a href="javascript:;" class="cursor-disabled">{{"sidebar-menu-inspection" |
+                        translate}}</a></li>
+                <li class="breadcrumb-item active">{{'sidebar-menu-statistic_data_inspection' | translate}}</li>
+            </ol>
+        </nav>
+    </div>
+    <div class="row bodystatistic">
+        <div class="col-xl-3 col-lg-3 col-md-4 col-xs-6 col-12 stretch-card pl-2">
+            <div class="card full-height">
+                <perfect-scrollbar style="max-height: calc(100vh - 6rem);" [config]="scrollbarConfig">
+                    <div class="card-body">
+                        <h4>{{"statistic-infor" | translate }} </h4>
+                        <div class="line mt-3"></div>
+                        <div class="ml-2 mt-3">
+                            <h5>{{"statistic-type-title" | translate }}</h5>
+                            <select class="form-control custom-select mb-0"
+                                (change)="onChangeStatisticType($event)"
+                                [(ngModel)]="selectionStatisticCode">
+                                <option *ngFor="let item of statisticTypeList" value="{{item.code}}">{{item.name}}</option>
+                            </select>
+                        </div>
+                        <div class="ml-2 mt-3">
+                            <h5>{{"statistic-inspection" | translate }}</h5>
+                            <select class="form-control custom-select mb-0"
+                                (change)="onChangeInspectionType($event)"
+                                [(ngModel)]="selectionInspectionTypeCode">
+                                <option *ngFor="let item of inspectionTypeList" value="{{item.code}}">{{item.name}}</option>
+                            </select>
+                        </div>
+                        <div *ngIf="selectionInspectionTypeCode === 1" class="ml-2 mt-3">
+                            <h5>{{"statistic-inspection_layer" | translate }}</h5>
+                            <selectbox-w-search #statisticInspectionField [searchId]="'searchWidgetAttributesIdReport'" [data]="field"
+                                [title]="selectboxTitle" (onSelect)="onSelectField($event)" class="boxwidth">
+                            </selectbox-w-search>
+                        </div>
+                        
+                        <div class="ml-2 mt-3">
+                            <h5>{{"statistic-range" | translate }}</h5>
+                            <div class="pl-2" style="margin-bottom: 0.5rem !important;">
+                                <h6>{{"statistic-range_by_time" | translate }}</h6>
+                                <select class="form-control custom-select" (change)="onChangeRangeByTime($event)"
+                                    [(ngModel)]="statisticByTimeId" [disabled]="isDisabledTime()">
+                                    <option class="title" value="null">{{'statistic-range_by_time-selectbox_title'|
+                                        translate}}</option>
+                                    <option value="Year">{{'statistic-range_by_time-year' | translate}}</option>
+                                </select>
+                                <div class="row" *ngIf="statisticByTimeId === 'Year'">
+                                    <div class="col-md-6 col-12 pr-1">
+                                        <label for="select-year">{{'statistic-range_by_time-year_name' |
+                                            translate}}</label>
+                                        <select class="form-control custom-select" id="select-year"
+                                            (change)="onChangeYear($event)">
+                                            <option class="title" value="null">
+                                                {{'statistic-range_by_time-year_selectbox_title' | translate}}</option>
+                                            <option *ngFor="let item of years" value="{{item}}">
+                                                {{'statistic-range_by_time-year_name' | translate}} {{item}}</option>
+                                        </select>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="card-footer btn-footer">
+                        <button class="btn btn-success ml-2 mb-2 mr-0" (click)="resetStatistic()">
+                            <i class="mdi mdi-refresh"></i> {{"statistic-reset" | translate }}
+                        </button>
+                        <button class="btn btn-primary ml-2 mb-2 mr-0" (click)="statistic()" [disabled]="isDisabledStatisticBtn()">
+                            <i class="mdi mdi-chart-arc"></i> {{"statistic-btn-title" | translate }}
+                        </button>
+                    </div>
+                </perfect-scrollbar>
+            </div>
+        </div>
+        <div class="col-xl-9 col-lg-9 col-md-8 col-xs-6 col-12 pl-2">
+            <div class="card report-detail">
+                <div class="card-body">
+                    <report-detail [data]="dataStatistic" ></report-detail>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<report-save-modal (onClick)="saveStatistic($event)"></report-save-modal>
