@@ -1,317 +1,143 @@
-<!-- <h4>{{'infomation-person-submit' | translate}}</h4>
-<form class="form" [formGroup]='actionFormGroup'>
-    <div class="row">
-        <div class="col-lg-6 col-md-12">
-            <div class="row ">
-                <label for="applicant-name" class="col-form-p col-lg-4 col-md-4 font-weight-bold ">{{'applicant-name' |
-                    translate}}</label>
-                <div class="col-lg-7 col-md-7 boxInput">
-                    <input type="text" class="form-control form-control-lg" id="applicant-name"
-                        formControlName="fullName" placeholder="{{'global_no-infor' | translate}}">
-                </div>
-            </div>
-            <div class="row ">
-                <label for="type-doc" class="col-form-p col-lg-4 col-md-4 font-weight-bold ">{{'type-doc' |
-                    translate}}</label>
-                <div class="col-lg-7 col-md-7 boxInput">
-                    <input type="text" class="form-control form-control-lg" id="type-doc" formControlName="idDocType"
-                        placeholder="{{'global_no-infor' | translate}}">
-                </div>
-            </div>
-            <div class="row ">
-                <label for="id-number" class="col-form-p col-lg-4 col-md-4 font-weight-bold ">{{'id-number' |
-                    translate}}</label>
-                <div class="col-lg-7 col-md-7 boxInput">
-                    <input type="text" class="form-control form-control-lg" id="id-number" formControlName="idNumber"
-                        placeholder="{{'global_no-infor' | translate}}">
-                </div>
-            </div>
-            <div class="row ">
-                <label for="place-issue" class="col-form-p col-lg-4 col-md-4 font-weight-bold ">{{'place-issue' |
-                    translate}}
-                </label>
-                <div class="col-lg-7 col-md-7 boxInput">
-                    <input type="text" class="form-control form-control-lg" id="place-issue"
-                        formControlName="placeIssue" placeholder="{{'global_no-infor' | translate}}">
-                </div>
-            </div>
-            <div class="row ">
-                <label for="issued-date" class="col-form-p col-lg-4 col-md-4 font-weight-bold ">{{'issued-date' |
-                    translate}}
-                </label>
-                <div class="col-lg-7 col-md-7 boxInput">
-                    <input type="text" class="form-control form-control-lg" id="issued-date"
-                        formControlName="issuedDate" placeholder="{{'global_no-infor' | translate}}">
-                </div>
-            </div>
-
-
-        </div>
-        <div class="col-lg-6 col-md-12">
-
-            <div class="row ">
-                <label for="birth-date" class="col-form-p col-lg-4 col-md-4 font-weight-bold ">{{'birth-date' |
-                    translate}}
-                </label>
-                <div class="col-lg-7 col-md-7 boxInput">
-                    <input type="text" class="form-control form-control-lg" id="birth-date" formControlName="birthDate"
-                        placeholder="{{'global_no-infor' | translate}}">
-                </div>
-            </div>
-            <div class="row">
-                <label for="permanent-address"
-                    class="col-form-p col-lg-4 col-md-4 font-weight-bold ">{{'permanent-address'
-                    |
-                    translate}}</label>
-                <div class="col-lg-7 col-md-7 boxInput">
-                    <input type="text" class="form-control form-control-lg" id="permanent-address"
-                        formControlName="permanentAddress" placeholder="{{'global_no-infor' | translate}}">
-                </div>
-            </div>
-
-            <div class="row ">
-                <label for="phone-number" class="col-form-p col-lg-4 col-md-4 font-weight-bold ">{{'phone-number'
-                    |
-                    translate}}</label>
-                <div class="col-lg-7 col-md-7 boxInput">
-                    <input type="text" class="form-control form-control-lg" id="phone-number"
-                        formControlName="phoneNumber" placeholder="{{'global_no-infor' | translate}}">
-                </div>
-            </div>
-            <div class="row ">
-                <label for="landline" class="col-form-p col-lg-4 col-md-4 font-weight-bold ">{{'landline'
-                    |
-                    translate}}</label>
-                <div class="col-lg-7 col-md-7 boxInput">
-                    <input type="text" class="form-control form-control-lg" id="landline" formControlName="landline"
-                        placeholder="{{'global_no-infor' | translate}}">
-                </div>
-            </div>
-            <div class="row ">
-                <label for="submission-date" class="col-form-p col-lg-4 col-md-4 font-weight-bold ">{{'submission-date'
-                    | translate}}</label>
-                <div class="col-lg-7 col-md-7 boxInput">
-                    <input type="text" class="form-control form-control-lg" id="submission-date"
-                        formControlName="submissionDate" placeholder="{{'global_no-infor' | translate}}">
-                </div>
-            </div>
-        </div>
-    </div>
-</form>
-<perfect-scrollbar [config]="scrollbarConfig">
-
-    <h4>{{'file-attach' | translate}}</h4>
-
-    <div class="row">
-
-        <div class="col-12 text-right">
-            <span class="badge---badge-success"><strong class="font-8">{{'global_amount' | translate }} : {{totalAttachment}}</strong></span>
-        </div>
-
-        <div class="col-12">
-            <div class="table-responsive">
-                <perfect-scrollbar [config]="scrollbarConfig" style="height: calc(100vh - 20em);" *ngIf="totalAttachment > 0">
-                    <table class="table table-hover fixed-width">
-                        <thead class="table-light header-table-fix">
-                            <tr class="text-center">
-                                <th class="action-col">
-                                    {{'global_action' | translate}}
-                                </th>
-                                <th style="min-width: 100px;">
-                                    {{'document-file-name' | translate}}
-                                </th>
-                                <th style="min-width: 100px;">
-                                    {{'document-number-of-original' | translate}}
-                                </th>
-                                <th style="min-width: 100px;">
-                                    {{'document-number-of-notarize' | translate}}
-                                </th>
-                                <th style="min-width: 100px;">
-                                    {{'document-number-of-photocopy' | translate}}
-                                </th>
-                                <th style="min-width: 100px;">
-                                    {{'document-file-attachment' | translate}}
-                                </th>
-                            </tr>
-                        </thead>
-                        <tbody>
-                            <tr *ngFor="let row of _listAttachment; let i=index;">
-                                <td class="text-center">
-                                    <button class="btn btn-action" title="{{'global_detail' | translate}}"
-                                        (click)="view(row)"><span class="mdi mdi-eye text-success"></span></button>
-                                    <button class="btn btn-action" title="{{'global_download' | translate}}"
-                                        (click)="downLoad(row)"><span
-                                            class="mdi mdi-arrow-down-bold-circle text-primary"></span></button>
-
-                                </td>
-                                <td>
-                                    <p *ngIf="row?.name">{{row?.name}}</p>
-                                    <p *ngIf="!row?.name" class="not-found-content mb-1">
-                                        <em>{{'global_no-infor' |
-                                            translate}}</em>
-                                    </p>
-                                </td>
-                                <td class="text-center">
-                                    <p *ngIf="row?.numberOfOriginal">{{row?.numberOfOriginal}}</p>
-                                    <p *ngIf="!row?.numberOfOriginal" class="not-found-content mb-1">
-                                        <em>{{'global_no-infor' |
-                                            translate}}</em>
-                                    </p>
-                                </td>
-                                <td class="text-center">
-                                    <p *ngIf="row?.numberOfNotarize">{{row?.numberOfNotarize}}</p>
-                                    <p *ngIf="!row?.numberOfNotarize" class="not-found-content mb-1">
-                                        <em>{{'global_no-infor' |
-                                            translate}}</em>
-                                    </p>
-                                </td>
-                                <td class="text-center">
-                                    <p *ngIf="row?.numberOfPhotocopy">{{row?.numberOfPhotocopy}}</p>
-                                    <p *ngIf="!row?.numberOfPhotocopy" class="not-found-content mb-1">
-                                        <em>{{'global_no-infor' |
-                                            translate}}</em>
-                                    </p>
-                                </td>
-                                <td class="text-center">
-                                    <p *ngIf="row?.fileName">{{row?.fileName | limit35}}</p>
-                                    <p *ngIf="!row?.fileName" class="not-found-content mb-1">
-                                        <em>{{'global_no-infor' |
-                                            translate}}</em>
-                                    </p>
-
-                                </td>
-                            </tr>
-                        </tbody>
-                    </table>
-                </perfect-scrollbar>
-                <div class="mt-2" *ngIf="totalAttachment == 0">
-                    <em class="not-found-content">{{'global_not-found' | translate}}</em>
-                </div>
-            </div>
-        </div>
-    </div>
-</perfect-scrollbar>
-<div class="card-footer">
-    <div class="mt-2" *ngIf="totalAttachment > 0">
-        <ngb-pagination [(page)]="page" (pageChange)="changePage($event)" [pageSize]="pageSize"
-            [collectionSize]="totalAttachment" [boundaryLinks]="true" [maxSize]="5" [rotate]="true" [ellipses]="false"
-            aria-label="Default pagination" class="pt-3 pagination-rounded d-flex justify-content-end">
-        </ngb-pagination>
-    </div>
-</div>
-<modal-license></modal-license>
-<view-attach-file-modal [title]="'global_view_attach_file'"></view-attach-file-modal> -->
-
-<div class="row popup-row">
-  <div class="col-3">
-    <label class="title"
-      >{{
-        'complaint_management-complain_letter_management-label-input_complainant_list_title'
-          | translate
-      }}:</label
-    >
-  </div>
-  <div class="col-9">
-    <div class="group-content" *ngIf="complainantMembers.length > 0">
-      <table class="table table-striped">
-        <tbody>
-          <tr *ngFor="let complainantMember of complainantMembers">
-            <td class="pl-3">
-              <div class="title m-0">
-                {{ complainantMember.full_name }}
+<div class="card">
+  <div class="card-body p-0 pt-3">
+    <div class="detail-page">
+      <div class="pr-5 pl-5">
+        <perfect-scrollbar
+          class="scrollView"
+          style="width: 100%; height: calc(100vh - 16rem)"
+          [config]="scrollbarConfig"
+        >
+          <div *ngIf="filterObjFields()" class="popup-content">
+            <div class="row popup-row align-items-center">
+              <div class="col-2">
+                <label class="title">Đính kèm File:</label>
               </div>
-              <div class="subtitle">
-                <div>
-                  <span>{{ 'auth_phone' | translate }}:</span>
-                  <ng-container
-                    *ngIf="complainantMember.phone; else elseTemplate"
-                  >
-                    {{ complainantMember.phone }}
-                  </ng-container>
-                  <ng-template #elseTemplate>
-                    <span class="not-found-content"
-                      >{{ 'global_no-infor' | translate }}
-                    </span>
-                  </ng-template>
+              <div class="col-10">
+                <table class="table table-striped">
+                  <thead>
+                    <tr>
+                      <th class="text-center" scope="col">
+                        {{ 'global_order_num-min' | translate }}
+                      </th>
+                      <th class="text-center" scope="col">
+                        {{ 'global_file-name' | translate }}
+                      </th>
+                      <th class="text-center" scope="col">
+                        {{ 'global_action' | translate }}
+                      </th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr *ngFor="let item of attachedFiles; index as i">
+                      <th class="text-center" scope="row">{{ i + 1 }}</th>
+                      <td class="text-center text-break">
+                        {{ item.name }}
+                      </td>
+                      <td class="text-center">
+                        <a
+                          *ngIf="item.downloadFileURI"
+                          (click)="handleOpenDocViewer(item.downloadFileURI)"
+                          title="{{ 'global_view-file' | translate }}"
+                          class="btn btn-action"
+                        >
+                          <i class="mdi mdi-eye text-success"></i>
+                        </a>
+                        <a
+                          *ngIf="item.downloadFileURI"
+                          href="{{ item.downloadFileURI }}"
+                          title="{{ 'document-download-license' | translate }}"
+                          class="btn btn-action"
+                        >
+                          <i class="mdi mdi-download text-info"></i>
+                        </a>
+                      </td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+
+            <div class="row popup-row">
+              <div class="col-2">
+                <label class="title"
+                  >{{
+                    'complaint_management-complain_letter_management-label-input_complainant_list_title'
+                      | translate
+                  }}:</label
+                >
+              </div>
+              <div class="col-10">
+                <div
+                  class="group-content"
+                  *ngIf="complainantMembers.length > 0"
+                >
+                  <table class="table table-striped">
+                    <tbody>
+                      <tr *ngFor="let complainantMember of complainantMembers">
+                        <td class="pl-3">
+                          <div class="title m-0">
+                            {{ complainantMember.full_name }}
+                          </div>
+                          <div class="subtitle">
+                            <div>
+                              <span>{{ 'auth_phone' | translate }}:</span>
+                              <ng-container
+                                *ngIf="
+                                  complainantMember.phone;
+                                  else elseTemplate
+                                "
+                              >
+                                {{ complainantMember.phone }}
+                              </ng-container>
+                              <ng-template #elseTemplate>
+                                <span class="not-found-content"
+                                  >{{ 'global_no-infor' | translate }}
+                                </span>
+                              </ng-template>
+                            </div>
+                            <div>
+                              <span>Đơn vị/Tổ chức:</span>
+                              <ng-container
+                                *ngIf="
+                                  complainantMember.organization;
+                                  else elseTemplate1
+                                "
+                              >
+                                {{ complainantMember.organization }}
+                              </ng-container>
+                              <ng-template #elseTemplate1>
+                                <span class="not-found-content">{{
+                                  'global_no-infor' | translate
+                                }}</span>
+                              </ng-template>
+                            </div>
+                          </div>
+                        </td>
+                        <td class="text-center">
+                          {{ complainantMember.position }}
+                        </td>
+                      </tr>
+                    </tbody>
+                  </table>
                 </div>
-                <div>
-                  <span>Đơn vị/Tổ chức:</span>
-                  <ng-container
-                    *ngIf="complainantMember.organization; else elseTemplate1"
-                  >
-                    {{ complainantMember.organization }}
-                  </ng-container>
-                  <ng-template #elseTemplate1>
-                    <span class="not-found-content">{{
-                      'global_no-infor' | translate
-                    }}</span>
-                  </ng-template>
+                <div
+                  class="group-content"
+                  *ngIf="complainantMembers.length == 0"
+                >
+                  <i class="not-found-content">{{
+                    'complaint_management-complain_letter_management-label-input_complainant_list_empty_title'
+                      | translate
+                  }}</i>
                 </div>
               </div>
-            </td>
-            <td class="text-center">
-              {{ complainantMember.position }}
-            </td>
-          </tr>
-        </tbody>
-      </table>
-    </div>
-    <div class="group-content" *ngIf="complainantMembers.length == 0">
-      <i class="not-found-content">{{
-        'complaint_management-complain_letter_management-label-input_complainant_list_empty_title'
-          | translate
-      }}</i>
+            </div>
+          </div>
+        </perfect-scrollbar>
+      </div>
     </div>
   </div>
 </div>
 
-<div class="row popup-row align-items-center">
-  <div class="col-3">
-    <label class="title">Đính kèm File:</label>
-  </div>
-  <div class="col-9">
-    <table class="table table-striped">
-      <thead>
-        <tr>
-          <th class="text-center" scope="col">
-            {{ 'global_order_num-min' | translate }}
-          </th>
-          <th class="text-center" scope="col">
-            {{ 'global_file-name' | translate }}
-          </th>
-          <th class="text-center" scope="col">
-            {{ 'global_action' | translate }}
-          </th>
-        </tr>
-      </thead>
-      <tbody>
-        <tr *ngFor="let item of attachedFiles; index as i">
-          <th class="text-center" scope="row">{{ i + 1 }}</th>
-          <td class="text-center text-break">
-            {{ item.name }}
-          </td>
-          <td class="text-center">
-            <!-- <a
-                *ngIf="item.downloadFileURI"
-                (click)="
-                  handleOpenDocViewer(item.downloadFileURI)
-                "
-                title="{{ 'global_view-file' | translate }}"
-                class="btn btn-action"
-              >
-                <i class="mdi mdi-eye text-success"></i>
-              </a> -->
-            <a
-              *ngIf="item.downloadFileURI"
-              href="{{ item.downloadFileURI }}"
-              title="{{ 'document-download-license' | translate }}"
-              class="btn btn-action"
-            >
-              <i class="mdi mdi-download text-info"></i>
-            </a>
-          </td>
-        </tr>
-      </tbody>
-    </table>
-  </div>
-</div>
+<view-attach-file-modal
+  [title]="'global_view_attach_file'"
+></view-attach-file-modal>

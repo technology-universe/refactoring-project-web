@@ -13,7 +13,6 @@ import { ViewAttachFileModalComponent } from '@app/reused/view-attach-file-modal
 import { ApiReturnModel } from '@app/shared/models/global.model';
 import { ComplaintService } from '@app/core/services/complaint/complaint.service';
 import { ToastrService } from 'ngx-toastr';
-import { BasicService } from '@app/core/services/basic/basic.service';
 import { AuthService } from '@app/core/services/auth/auth.service';
 @Component({
   selector: 'complainan-letter-detail',
@@ -57,8 +56,7 @@ export class DetailComponent implements OnInit {
     private _modalService: NgbModal,
     private _complaintService: ComplaintService,
     private _authService: AuthService,
-    private _toastrService: ToastrService,
-    private _basicService: BasicService
+    private _toastrService: ToastrService
   ) {}
 
   //#endregion

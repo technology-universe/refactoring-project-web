@@ -1,15 +1,10 @@
 import { Component, Input, OnInit } from '@angular/core';
-import { FormControl, FormGroup } from '@angular/forms';
 import { ActivatedRoute } from '@angular/router';
 import { AuthService } from '@app/core/services/auth/auth.service';
 import { ApiReturnModel } from '@app/shared/models/global.model';
 import { PerfectScrollbarConfigInterface } from 'ngx-perfect-scrollbar';
 import { ToastrService } from 'ngx-toastr';
-import { docDetail, listStepDoc, listStepDocLog } from '@app/pages/major-handling/shared/models/document.model';
-import { TranslateService } from '@ngx-translate/core';
 import { FormatDatePipe } from '@app/pages/major-handling/shared/services/format-date.pipe';
-import { saveAs } from 'file-saver';
-import { DocumentService } from '@app/pages/major-handling/shared/services/document.service';
 import { ComplaintService } from '@app/core/services/complaint/complaint.service';
 import { LayerListService } from '@app/core/services/layerlist/layerlist.service';
 import { Basic } from '@app/core/lib/basic';
@@ -19,175 +14,133 @@ import { ObjectFieldShowType } from '@app/shared/enums/object-field-show-type.en
   selector: 'info-general',
   templateUrl: './info-general.component.html',
   styleUrls: ['./info-general.component.scss'],
-  providers: [FormatDatePipe]
+  providers: [FormatDatePipe],
 })
 export class InfoGeneralComponent implements OnInit {
-  @Input() complainLetterId: string;
-  @Input() set documentDetail(value: docDetail) {
-    this.admstrProcedSectorId = value?.admstrProced?.admstrProcedSectorId;
-    this.admstrProced = value?.admstrProced?.id;
-    this.actionFormGroup.setValue({
-      "receiptNumber": value?.receiptNumber ?? "",
-      "fullName": value?.applicantName ?? "",
-      "organization": value?.orgName ?? "",
-      "type": value?.actType?.name ?? "",
-      "address": value?.address ?? "",
-      "status": value?.status?.name ?? "",
-      "otherContent": "",
-      "dateReceipt": value?.receivedDate ? this.pipeDate.transform(value?.receivedDate) : "",
-      "dateReturn": value?.returnedDate ? this.pipeDate.transform(value?.returnedDate) : "",
-      "dateFinish": value?.completedDate ? this.pipeDate.transform(value?.completedDate) : "",
-      "formSubmit": value?.formOfSubm?.name ?? ""
-    });
-  }
-  selectedDocumentId: string = '';
-  actionFormGroup: FormGroup;
-  admstrProcedSectorId: string;
-  admstrProced: string;
-  indexStep: number;
-  listStepDoc: listStepDoc[] = [];
-  listStepDocLog: listStepDocLog[] = [];
-  objClassCode: string = 'ComplainLetter';
-  objFields: any[] = [];
-  showingData: any;
+  //#region Input, Output
 
-  currentStep: string = null;
+  @Input() complainLetterId: string;
+
+  //#endregion
+
+  //#region Constant
+
+  //#endregion
+
+  //#region Variable
 
   scrollbarConfig: PerfectScrollbarConfigInterface = { suppressScrollX: false };
 
+  selectedComplainLetterId: string = '';
+  objClassCode: string = 'ComplainLetter';
+  objFields: any[] = [];
+  showingData: any;
+  complainPBDocProcSteps: any[] = [];
+
+  //#endregion
+
+  //#region Constructor
+
   constructor(
-    public activatedRoute: ActivatedRoute,
-    private documentService: DocumentService,
-    public authService: AuthService,
-    public toast: ToastrService,
-    public translate: TranslateService,
-    private pipeDate: FormatDatePipe,
+    private _activatedRoute: ActivatedRoute,
+    private _authService: AuthService,
+    private _toastrService: ToastrService,
     private _complaintService: ComplaintService,
     private _layerListService: LayerListService
   ) {
-    this.actionFormGroup = new FormGroup({
-      receiptNumber: new FormControl({ value: '', disabled: true }),
-      fullName: new FormControl({ value: '', disabled: true }),
-      organization: new FormControl({ value: '', disabled: true }),
-      type: new FormControl({ value: '', disabled: true }),
-      address: new FormControl({ value: '', disabled: true }),
-      status: new FormControl({ value: '', disabled: true }),
-      otherContent: new FormControl({ value: '', disabled: true }),
-      dateReceipt: new FormControl({ value: '', disabled: true }),
-      dateReturn: new FormControl({ value: '', disabled: true }),
-      dateFinish: new FormControl({ value: '', disabled: true }),
-      formSubmit: new FormControl({ value: '', disabled: true })
+    this._activatedRoute.params.subscribe((params) => {
+      this.selectedComplainLetterId = params.id;
     });
-    this.activatedRoute.params.subscribe(params => {
-      this.selectedDocumentId = params.id;
-    })
   }
+
+  //#endregion
+
+  //#region Lifecycle Hook
 
   ngOnInit(): void {
     this._getObjField();
-    // this.getListDocStep();
   }
-  suscribe() {
-    // this.getListDocStep();
-  }
-  getListDocStep() {
-    this.documentService.getDocsStepByID(this.selectedDocumentId).subscribe(rs => {
-      let result = rs as ApiReturnModel;
-      if (result.code == 0) {
-        this.listStepDocLog = result.data;
-      } else {
-        if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
-      }
-    }, error => {
-      this.toast.error(error.message);
-    })
-  }
+
+  //#endregion
+
+  //#region Event
+
+  //#endregion
+
+  //#region Data
+
   private _getObjField() {
-    this._layerListService
-      .getLayerFields(this.objClassCode, '')
+    this._layerListService.getLayerFields(this.objClassCode, '').subscribe(
+      (rs) => {
+        let result = rs as ApiReturnModel;
+        if (result.code == 0) {
+          this.objFields = result.data;
+          this._getComplainLetter(this.selectedComplainLetterId);
+          this._getListComplainPBDocProcStep(this.selectedComplainLetterId);
+        } else {
+          if (!this._authService.checkInvalidResponse(result))
+            this._toastrService.error(result.message);
+        }
+      },
+      (error) => {
+        this._toastrService.error(error.message);
+      }
+    );
+  }
+
+  private _getComplainLetter(id) {
+    this._complaintService.getComplainLetter(id).subscribe(
+      (rs) => {
+        let result = rs as ApiReturnModel;
+        if (result.code == 0) {
+          this.showingData = result.data;
+        } else {
+          if (!this._authService.checkInvalidResponse(result))
+            this._toastrService.error(result.message);
+        }
+      },
+      (error) => {
+        this._toastrService.error(error.message);
+      }
+    );
+  }
+
+  private _getListComplainPBDocProcStep(id) {
+    this._complaintService
+      .getListComplainPBDocProcStep('assignedAt', 'desc', '', {
+        documentId: id,
+      })
       .subscribe(
         (rs) => {
           let result = rs as ApiReturnModel;
           if (result.code == 0) {
-            this.objFields = result.data;
-            this.getDocumentID(this.selectedDocumentId);
+            this.complainPBDocProcSteps = result.data;
           } else {
-            if (!this.authService.checkInvalidResponse(result))
-              this.toast.error(result.message);
+            if (!this._authService.checkInvalidResponse(result))
+              this._toastrService.error(result.message);
           }
         },
         (error) => {
-          this.toast.error(error.message);
+          this._toastrService.error(error.message);
         }
       );
   }
-  getDocumentID(id) {
-    this._complaintService.getComplainLetter(id).subscribe(rs => {
-        let result = rs as ApiReturnModel;
-        if (result.code == 0) {
-          this.showingData = result.data;
-          // this.documentDetail = result.data;
-          // this.admstrProcedSectorId = this.documentDetail?.admstrProced?.admstrProcedSectorId;
-          // this.admstrProced = this.documentDetail?.admstrProced?.id;
-          // this.actionFormGroup.setValue({
-          //   "receiptNumber": this.documentDetail.receiptNumber ? this.documentDetail.receiptNumber : "",
-          //   "fullName": this.documentDetail.applicantName ? this.documentDetail.applicantName : "",
-          //   "organization": this.documentDetail.orgName ? this.documentDetail.orgName : "",
-          //   "type": this.documentDetail.actType.name ? this.documentDetail.actType.name : "",
-          //   "address": this.documentDetail.address ? this.documentDetail.address : "",
-          //   "status": this.documentDetail.status.name ? this.documentDetail.status.name : "",
-          //   "otherContent": "",
-          //   "dateReceipt": this.documentDetail.receivedDate ? this.pipeDate.transform(this.documentDetail.receivedDate) : "",
-          //   "dateReturn": this.documentDetail.returnedDate ? this.pipeDate.transform(this.documentDetail.returnedDate) : "",
-          //   "dateFinish": this.documentDetail.completedDate ? this.pipeDate.transform(this.documentDetail.completedDate) : "",
-          //   "formSubmit": this.documentDetail.formOfSubm ? this.documentDetail.formOfSubm.name : ""
-          // });
-        } else {
-          if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
-        }
-      }, error => {
-        this.toast.error(error.message);
-      })
-    // this.documentService.getDocsByID(id).subscribe(rs => {
-    //   let result = rs as ApiReturnModel;
-    //   if (result.code == 0) {
-    //     this.documentDetail = result.data;
-    //     this.admstrProcedSectorId = this.documentDetail?.admstrProced?.admstrProcedSectorId;
-    //     this.admstrProced = this.documentDetail?.admstrProced?.id;
-    //     this.actionFormGroup.setValue({
-    //       "receiptNumber": this.documentDetail.receiptNumber ? this.documentDetail.receiptNumber : "",
-    //       "fullName": this.documentDetail.applicantName ? this.documentDetail.applicantName : "",
-    //       "organization": this.documentDetail.orgName ? this.documentDetail.orgName : "",
-    //       "type": this.documentDetail.actType.name ? this.documentDetail.actType.name : "",
-    //       "address": this.documentDetail.address ? this.documentDetail.address : "",
-    //       "status": this.documentDetail.status.name ? this.documentDetail.status.name : "",
-    //       "otherContent": "",
-    //       "dateReceipt": this.documentDetail.receivedDate ? this.pipeDate.transform(this.documentDetail.receivedDate) : "",
-    //       "dateReturn": this.documentDetail.returnedDate ? this.pipeDate.transform(this.documentDetail.returnedDate) : "",
-    //       "dateFinish": this.documentDetail.completedDate ? this.pipeDate.transform(this.documentDetail.completedDate) : "",
-    //       "formSubmit": this.documentDetail.formOfSubm ? this.documentDetail.formOfSubm.name : ""
-    //     });
-    //   } else {
-    //     if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
-    //   }
-    // }, error => {
-    //   this.toast.error(error.message);
-    // })
-  }
 
-  exportExcelProcessingStatus() {
-    // this.documentService.exportExcelProcessingStatus(this.selectedDocumentId).subscribe((blob) => {
-    //   saveAs(blob, "PBDocProcStep_" + new Date().toISOString().slice(0, 10));
-    // }, (error) => {
-    //   this.toast.error(error.message);
-    // })
-  }
+  //#endregion
+
+  //#region Method
 
   filterObjFields() {
     return Basic.filterObjFields(this.objFields, ObjectFieldShowType.View);
   }
 
-  toLowerFirstLetter(code) {
-    return Basic.lowercaseFirstLetter(code);
+  getItem(item, fieldCode) {
+    return item?.[Basic.lowercaseFirstLetter(fieldCode)];
   }
+
+  isNumber(value) {
+    return !isNaN(value);
+  }
+
+  //#endregion
 }
