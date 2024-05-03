@@ -77,6 +77,13 @@ export class ProcStepModel {
   prevProcStepResultValue: string;
 }
 
+export class ProcStepLinkModel {
+  source: ProcStepModel;
+  target: ProcStepModel;
+  name: string;
+  id: string;
+}
+
 export class ActionProcStepModel {
   appliedFields: string[];
   name: string;

@@ -13,6 +13,7 @@ export class PageFrameComponent implements OnInit {
   //#region Input, Output
 
   @Input() title: string;
+  @Input() icon: string;
   @Input() breadcrumb: string;
   @Input() subBreadcrumb: string;
 
@@ -34,6 +35,7 @@ export class PageFrameComponent implements OnInit {
   constructor(private route: ActivatedRoute) {
     this.route.data.pipe(takeUntil(this.destroy$)).subscribe((data) => {
       this.title = data?.title;
+      this.icon = data?.icon ?? 'mdi mdi-format-list-bulleted';
       this.breadcrumb = data?.breadcrumb;
       this.subBreadcrumb = data?.subBreadcrumb;
     });

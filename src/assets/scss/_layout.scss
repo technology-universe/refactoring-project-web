@@ -674,6 +674,14 @@ span.content {
       min-width: 100px;
     }
 
+    &.check-all-col {
+      min-width: unset;
+
+      p, span, div {
+        min-width: unset;
+      }
+    }
+
     p, span, div {
       text-align: center;
       min-width: 200px;

@@ -1,0 +1,181 @@
+<div class="card">
+  <div class="card-body">
+    <div class="row">
+      <div class="d-flex flex-wrap">
+        <h4
+          class="mt-2 tab"
+          [ngClass]="{ activeTab: currentTab == 'unassigned' }"
+          (click)="unassigned()"
+        >
+          {{ nameTab1 | translate }}
+        </h4>
+        <h4
+          class="mt-2 ml-3 tab"
+          [ngClass]="{ activeTab: currentTab == 'assigned' }"
+          (click)="assigned()"
+        >
+          {{ nameTab2 | translate }}
+        </h4>
+      </div>
+      <form class="app-search mr-2 ml-auto">
+        <div class="row">
+          <div *ngFor="let item of renderButtonMulti">
+            <button
+              *ngIf="
+                currentTab == 'unassigned' &&
+                renderButtonMulti &&
+                isShowButtonMulti
+              "
+              class="btn btn-primary mr-2 butRender"
+              (click)="multiDoc(item)"
+              [style.background-color]="item?.styleUI?.backgroundColor"
+            >
+              <em class="{{ item?.styleUI?.icon }}"> </em> {{ item?.name }}
+            </button>
+          </div>
+          <!-- <div>
+                        <button  *ngIf="currentTab=='unassigned' && renderButtonMulti && isShowButtonMulti" (click)="multiRejectDoc()" class="btn btn-primary mr-2 butRender" style="background-color: red;">
+                            <em class="mdi mdi-close-circle"> </em> {{'document-reject' | translate}}</button>
+                    </div> -->
+
+          <searchbox
+            id="searchBaseStepCode"
+            [value]="searchKey"
+            (onSearch)="search($event)"
+          >
+          </searchbox>
+        </div>
+      </form>
+    </div>
+
+    <div class="row mt-2">
+      <div class="col-12 text-right">
+        <span class="badge---badge-success"
+          ><strong class="font-8"
+            >{{ 'global_amount' | translate }} : {{ totalDocs }}</strong
+          ></span
+        >
+      </div>
+
+      <perfect-scrollbar
+        class="scrollView"
+        [config]="scrollbarConfig"
+        style="height: calc(100vh - 24rem)"
+        *ngIf="totalDocs > 0"
+      >
+        <table class="table table-hover">
+          <thead class="table-light header-table-fix">
+            <tr class="text-center">
+              <th class="index-col">
+                {{ 'doc-management-index' | translate }}
+              </th>
+              <th class="action-col">{{ 'global_action' | translate }}</th>
+              <th
+                class="index-col"
+                scope="col"
+                *ngIf="currentTab == 'unassigned'"
+              >
+                <input
+                  type="checkbox"
+                  [(ngModel)]="isCheckAll"
+                  (change)="onCheckAll()"
+                  name="docAllCheckbox"
+                />
+              </th>
+              <ng-container *ngFor="let objField of filterObjFields()">
+                <th class="middle-vertical field-col">
+                  {{ objField.name }}
+                </th>
+              </ng-container>
+            </tr>
+          </thead>
+          <tbody *ngIf="totalDocs > 0">
+            <tr *ngFor="let item of _listDocs; let i = index">
+              <td class="text-center">
+                <p class="mb-1">{{ indexDoc + i }}</p>
+              </td>
+              <td class="pl-3 text-center">
+                <div class="iconwrap">
+                  <button
+                    class="btn btn-action"
+                    title="{{ 'global_detail' | translate }}"
+                    (click)="detail(item?.document?.id)"
+                  >
+                    <span class="mdi mdi-eye text-success"></span>
+                  </button>
+                  <div *ngFor="let item of item?.nextProcStepLinks">
+                    <button
+                      class="btn btn-action"
+                      (click)="actionDoc(item?.document?.id, item)"
+                      *ngIf="
+                        currentTab == 'unassigned' && item?.nextProcStepLinks
+                      "
+                      title="{{ item?.name }}"
+                      [disabled]="isDisableApproveButton(item, item)"
+                    >
+                      <span
+                        class="{{ item?.styleUI?.icon }}"
+                        [style.color]="item?.styleUI?.backgroundColor"
+                      ></span>
+                    </button>
+                  </div>
+                  <!-- <button class="btn btn-action" title="{{'document-reject' | translate}}"
+                                    (click)="reject(row?.document?.id)"><span
+                                        class="mdi mdi-close-circle text-danger"></span></button> -->
+                </div>
+              </td>
+              <td
+                class="text-center"
+                *ngIf="currentTab == 'unassigned'"
+                scope="col"
+              >
+                <input
+                  type="checkbox"
+                  [checked]="checkBox(item)"
+                  #checkRow
+                  (change)="onCheck(item, checkRow.checked)"
+                  name="docCheckbox"
+                />
+              </td>
+              <ng-container *ngFor="let objField of filterObjFields()">
+                <td class="text-center">
+                  <app-content-view
+                    [objField]="objField"
+                    [data]="item"
+                  ></app-content-view>
+                </td>
+              </ng-container>
+            </tr>
+          </tbody>
+        </table>
+      </perfect-scrollbar>
+      <div class="mt-2" *ngIf="totalDocs == 0">
+        <em class="not-found-content">{{ 'global_not-found' | translate }}</em>
+      </div>
+    </div>
+    <div class="card-footer">
+      <div class="mt-2" *ngIf="totalDocs > 0">
+        <ngb-pagination
+          [(page)]="page"
+          (pageChange)="changePage($event)"
+          [pageSize]="pageSize"
+          [collectionSize]="totalDocs"
+          [boundaryLinks]="true"
+          [maxSize]="5"
+          [rotate]="true"
+          [ellipses]="false"
+          aria-label="Default pagination"
+          class="pt-3 pagination-rounded d-flex justify-content-end"
+        >
+        </ngb-pagination>
+      </div>
+    </div>
+  </div>
+</div>
+<app-modal-assign (onClick)="saveAssign($event)"></app-modal-assign>
+<confirm-modal
+  (onClick)="submit($event)"
+  [title]="title"
+  [content]="subTitle"
+  [type]="modalType"
+></confirm-modal>

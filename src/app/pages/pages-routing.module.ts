@@ -53,6 +53,7 @@ const routes: Routes = [
         component: PageFrameComponent,
         data: {
           title: 'ent-management-title',
+          icon: 'mdi mdi-office-building',
           breadcrumb: 'sidebar-menu-data_management',
           subBreadcrumb: 'ent-management-title',
         },
@@ -61,6 +62,14 @@ const routes: Routes = [
           import(
             './category/shared-category/enterprise/enterprise.module'
           ).then((m) => m.EnterpriseModule),
+      },
+      {
+        path: `${SystemRoutingEnum.COMPLAINT_MANAGEMENT}`,
+        canLoad: [AuthGuard],
+        loadChildren: () =>
+          import('./complaint-management/complaint-management.module').then(
+            (m) => m.ComplaintManagementModule
+          ),
       },
       {
         path: SystemRoutingEnum.ZONING_MANAGEMENT,

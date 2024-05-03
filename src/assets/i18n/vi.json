@@ -80,6 +80,8 @@
     "global_status-active": "Hoạt động",
     "global_status-inactive": "Không hoạt động",
     "global_status-delete": "Đã xóa",
+    "global_resolve": "Đã xử lý",
+    "global_unresolve": "Chưa xử lý",
     "global_submit-changes": "Lưu thay đổi",
     "global_submit-all-changes": "Lưu tất cả các thay đổi",
     "global_discard-all-changes": "Hoàn tác",
@@ -4078,5 +4080,36 @@
     "category-inspection-field-delete-success": "Xóa lĩnh vực thanh tra thành công thành công.",
     "category-inspection-field-config": "Cấu hình lớp dữ liệu",
     "category-inspection-field-config-success": "Cấu hình lớp dữ liệu thành công",
-    "notify_change_seqnum": "* Lưu ý: Có thể thay đổi số thử tự bằng cách chọn số thứ tự tương ứng tại cột #"    
+    "notify_change_seqnum": "* Lưu ý: Có thể thay đổi số thử tự bằng cách chọn số thứ tự tương ứng tại cột #",
+
+    "complaint_management-page-title": "Quản lý Khiếu nại",
+    
+    "complaint_management-complainant_management-page-title": "Quản lý Danh sách người đứng đơn",
+    "complaint_management-complainant_management-delete-title": "Xác nhận xóa người đứng đơn",
+    "complaint_management-complainant_management-delete-content": "Sau khi xóa, dữ liệu sẽ không thể khôi phục!",
+
+    "complaint_management-complain_letter_management-page-title": "Quản lý Đơn khiếu nại được tiếp nhận",
+    "complaint_management-complain_letter_management-delete-title": "Xác nhận xóa đơn khiếu nại",
+    "complaint_management-complain_letter_management-delete-content": "Sau khi xóa, dữ liệu sẽ không thể khôi phục!",
+    "complaint_management-complain_letter_management-assign-title": "Trình lãnh đạo",
+    "complaint_management-complain_letter_management-label-input_complainant_list": "Cập nhật Danh sách người đứng đơn",
+    "complaint_management-complain_letter_management-label-input_complainant_list_title": "Danh sách người đứng đơn",
+    "complaint_management-complain_letter_management-label-input_complainant_list_empty_title": "Không có thông tin người đứng đơn",
+
+    "complaint_management-config_proc_step-page-title": "Cấu hình quy trình nghiệp vụ",
+    "complaint_management-config_proc_step-delete-title": "Xác nhận xóa cấu hình quy trình",
+    "complaint_management-config_proc_step-delete-content": "Sau khi xóa, dữ liệu sẽ không thể khôi phục!",
+
+    "complaint_management-config_proc_step-config_user": "Cấu hình xử lý",    
+    "complaint_management-config_proc_step_user-delete-title": "Chắc chắn xóa người dùng khỏi Cấu hình xử lý nghiệp vụ?",
+    "complaint_management-config_proc_step_user-delete-subtitle": "Sau khi xóa, dữ liệu sẽ không thể khôi phục!",
+
+    "complaint_management-submit_to_department_leader-page-title": "Lãnh đạo Sở phân công xử lý",
+    "complaint_management-processing_specialist-page-title": "Chuyên viên xử lý",
+    "complaint_management-resolving_complaint-page-title": "Thụ lý giải quyết khiếu nại",
+    "complaint_management-verification_team_management-page-title": "Quản lý Đoàn/Tổ xác minh",
+    "complaint_management-verify_complaint_content-page-title": "Xác minh nội dung khiếu nại",
+    "complaint_management-dialogue_participant_management-page-title": "Quản lý thành phần tham gia đối thoại",
+    "complaint_management-dialogue_result_management-page-title": "Quản lý kết quả đối thoại",
+    "complaint_management-resolving_decision_management-page-title": "Quản lý quyết định giải quyết"
 }

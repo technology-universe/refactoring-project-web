@@ -26,4 +26,5 @@ export enum SystemRoutingEnum {
   FIELD_SURVEY = "field-survey",
   INTRODUCE = "introduce",
   DASHBOARD = "dashboard",
+  COMPLAINT_MANAGEMENT = "complaint-management",
 }

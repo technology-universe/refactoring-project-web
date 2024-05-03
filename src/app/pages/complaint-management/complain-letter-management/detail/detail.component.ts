@@ -1,0 +1,141 @@
+import { Component, OnInit, Input, ViewChild } from '@angular/core';
+import {
+  NgbModal,
+  ModalDismissReasons,
+  NgbModalRef,
+} from '@ng-bootstrap/ng-bootstrap';
+import { PerfectScrollbarConfigInterface } from 'ngx-perfect-scrollbar';
+import { ModalSize } from '@app/shared/enums/modal-size.enum';
+import { Basic } from '@app/core/lib/basic';
+import { ObjectFieldShowType } from '@app/shared/enums/object-field-show-type.enum';
+import { FileUploadModalComponent } from '@app/reused/file-upload-modal/file-upload-modal.component';
+import { ViewAttachFileModalComponent } from '@app/reused/view-attach-file-modal/view-attach-file-modal.component';
+@Component({
+  selector: 'complainan-letter-detail',
+  templateUrl: './detail.component.html',
+  styleUrls: ['./detail.component.scss'],
+})
+export class DetailComponent implements OnInit {
+  //#region Input, Output
+
+  @ViewChild('actionLinkTableMngModal') modal: any;
+  @ViewChild('attachFileModal') _attachFileModal: FileUploadModalComponent;
+  @ViewChild(ViewAttachFileModalComponent)
+  _viewAttachFileModal: ViewAttachFileModalComponent;
+
+  @Input() centerPage: boolean;
+  @Input() size: string = ModalSize.LG;
+
+  //#endregion
+
+  //#region Constant
+
+  //#endregion
+
+  //#region Variable
+
+  scrollbarConfig: PerfectScrollbarConfigInterface = { suppressScrollX: false };
+  closeResult: string;
+  modalReference: NgbModalRef;
+
+  fileType = 'ComplainLetterFile';
+  showingData: any;
+  objFields: any[] = [];
+  attachedFiles: any[] = [];
+  complainantMembers: any[] = [];
+
+  //#endregion
+
+  //#region Constructor
+
+  constructor(private _modalService: NgbModal) {}
+
+  //#endregion
+
+  //#region Lifecycle Hook
+
+  ngOnInit(): void {
+    if (!this.centerPage) this.centerPage = false;
+  }
+
+  //#endregion
+
+  //#region Event
+
+  handleClose($event) {
+    this.close();
+  }
+
+  handleOpenAttachedFilesModal($event) {
+    const modalTitle = 'Đính kèm file';
+    const title = '';
+    const subTitle = '';
+    this._attachFileModal.open(modalTitle, title, subTitle);
+  }
+
+  handleOpenDocViewer(srcUrl: string) {
+    this._viewAttachFileModal.open(srcUrl);
+  }
+
+  //#endregion
+
+  //#region Data
+
+  //#endregion
+
+  //#region Method
+
+  open(objFields, actionData: any) {
+    this.objFields = objFields;
+    this.showingData = actionData;
+
+    this.attachedFiles =
+      actionData?.files?.map((attachedFile) => ({
+        downloadFileURI: attachedFile.fileURL,
+        fileName: attachedFile.fileName,
+        name: attachedFile.name,
+        type: attachedFile.fileType,
+        fileSize: attachedFile.fileSize,
+      })) ?? [];
+
+    this.complainantMembers = actionData?.complainantMembers ?? [];
+
+    this.openModal();
+  }
+
+  private getDismissReason(reason: any): string {
+    if (reason === ModalDismissReasons.ESC) {
+      return 'by pressing ESC';
+    } else if (reason === ModalDismissReasons.BACKDROP_CLICK) {
+      return 'by clicking on a backdrop';
+    } else {
+      return `with: ${reason}`;
+    }
+  }
+
+  openModal() {
+    this.modalReference = this._modalService.open(this.modal, {
+      ariaLabelledBy: 'modal-basic-title',
+      centered: this.centerPage,
+      size: this.size,
+    });
+    this.modalReference.result.then(
+      (result) => {
+        this.closeResult = `Closed with: ${result}`;
+      },
+      (reason) => {
+        this.closeResult = `Dismissed ${this.getDismissReason(reason)}`;
+      }
+    );
+  }
+
+  close() {
+    this.modalReference.close();
+  }
+
+  filterObjFields() {
+    return Basic.filterObjFields(this.objFields, ObjectFieldShowType.View);
+  }
+
+  //#endregion
+}

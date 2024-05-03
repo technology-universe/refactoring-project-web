@@ -1,0 +1,663 @@
+import { Injectable } from '@angular/core';
+import { environment } from '@env/environment';
+import { HttpClient } from '@angular/common/http';
+import { Constant } from '@core/constant/api-main/Constant';
+import { Router, UrlSerializer } from '@angular/router';
+
+@Injectable({
+  providedIn: 'root',
+})
+export class ComplaintService {
+  mainApiUrl = environment.MAIN_API_URL;
+  pbApiUrl = environment.PB_API_URL;
+
+  constructor(
+    private http: HttpClient,
+    private _router: Router,
+    private _urlSerializer: UrlSerializer
+  ) {}
+
+  //#region Complainant
+
+  getListPagingComplainant(
+    pageIndex: number = 1,
+    pageSize: number = 10,
+    sortBy: string,
+    sortOrder: string,
+    searchKey: string,
+    queryParams?: any
+  ) {
+    let url = this.mainApiUrl
+      .concat(Constant.COMPLAINANT_LIST_PAGING)
+      .replace('{pageIndex}', pageIndex?.toString())
+      .replace('{pageSize}', pageSize?.toString())
+      .replace('{sortBy}', sortBy)
+      .replace('{sortOrder}', sortOrder)
+      .replace('{searchKey}', searchKey);
+
+    if (
+      queryParams &&
+      Object.keys(queryParams)?.length > 0 &&
+      Object.values(queryParams)?.filter(
+        (value) => value !== undefined && value !== null
+      )?.length > 0
+    ) {
+      const urlTree = this._router.createUrlTree([''], {
+        queryParams,
+      });
+      const urlTreeSerialize = this._urlSerializer.serialize(urlTree);
+      url = url.concat(
+        urlTreeSerialize.replace('/?', url.indexOf('?') === -1 ? '?' : '&')
+      );
+    }
+
+    return this.http.get(url);
+  }
+
+  getListComplainant(
+    sortBy: string,
+    sortOrder: string,
+    searchKey: string,
+    queryParams?: any
+  ) {
+    let url = this.mainApiUrl
+      .concat(Constant.COMPLAINANT_CRUD)
+      .replace('/{id}', '')
+      .replace('{sortBy}', sortBy)
+      .replace('{sortOrder}', sortOrder)
+      .replace('{searchKey}', searchKey);
+
+    if (
+      queryParams &&
+      Object.keys(queryParams)?.length > 0 &&
+      Object.values(queryParams)?.filter(
+        (value) => value !== undefined && value !== null
+      )?.length > 0
+    ) {
+      const urlTree = this._router.createUrlTree([''], {
+        queryParams,
+      });
+      const urlTreeSerialize = this._urlSerializer.serialize(urlTree);
+      url = url.concat(
+        urlTreeSerialize.replace('/?', url.indexOf('?') === -1 ? '?' : '&')
+      );
+    }
+
+    return this.http.get(url);
+  }
+
+  createComplainant(data) {
+    const url = this.mainApiUrl
+      .concat(Constant.COMPLAINANT_CRUD)
+      .replace('/{id}', '');
+    return this.http.post(url, data);
+  }
+
+  updateComplainant(id: string, data) {
+    const url = this.mainApiUrl
+      .concat(Constant.COMPLAINANT_CRUD)
+      .replace('{id}', id);
+    return this.http.put(url, data);
+  }
+
+  deleteComplainant(id: string) {
+    const url = this.mainApiUrl
+      .concat(Constant.COMPLAINANT_CRUD)
+      .replace('{id}', id);
+    return this.http.delete(url);
+  }
+
+  //#endregion
+
+  //#region ComplainLetter
+
+  getListPagingComplainLetter(
+    pageIndex: number = 1,
+    pageSize: number = 10,
+    sortBy: string,
+    sortOrder: string,
+    searchKey: string,
+    queryParams?: any
+  ) {
+    let url = this.mainApiUrl
+      .concat(Constant.COMPLAIN_LETTER_LIST_PAGING)
+      .replace('{pageIndex}', pageIndex?.toString())
+      .replace('{pageSize}', pageSize?.toString())
+      .replace('{sortBy}', sortBy)
+      .replace('{sortOrder}', sortOrder)
+      .replace('{searchKey}', searchKey);
+
+    if (
+      queryParams &&
+      Object.keys(queryParams)?.length > 0 &&
+      Object.values(queryParams)?.filter(
+        (value) => value !== undefined && value !== null
+      )?.length > 0
+    ) {
+      const urlTree = this._router.createUrlTree([''], {
+        queryParams,
+      });
+      const urlTreeSerialize = this._urlSerializer.serialize(urlTree);
+      url = url.concat(
+        urlTreeSerialize.replace('/?', url.indexOf('?') === -1 ? '?' : '&')
+      );
+    }
+
+    return this.http.get(url);
+  }
+
+  getListComplainLetter(
+    sortBy: string,
+    sortOrder: string,
+    searchKey: string,
+    queryParams?: any
+  ) {
+    let url = this.mainApiUrl
+      .concat(Constant.COMPLAIN_LETTER_CRUD)
+      .replace('/{id}', '')
+      .replace('{sortBy}', sortBy)
+      .replace('{sortOrder}', sortOrder)
+      .replace('{searchKey}', searchKey);
+
+    if (
+      queryParams &&
+      Object.keys(queryParams)?.length > 0 &&
+      Object.values(queryParams)?.filter(
+        (value) => value !== undefined && value !== null
+      )?.length > 0
+    ) {
+      const urlTree = this._router.createUrlTree([''], {
+        queryParams,
+      });
+      const urlTreeSerialize = this._urlSerializer.serialize(urlTree);
+      url = url.concat(
+        urlTreeSerialize.replace('/?', url.indexOf('?') === -1 ? '?' : '&')
+      );
+    }
+
+    return this.http.get(url);
+  }
+
+  createComplainLetter(data) {
+    const url = this.mainApiUrl
+      .concat(Constant.COMPLAIN_LETTER_CRUD)
+      .replace('/{id}', '');
+    return this.http.post(url, data);
+  }
+
+  updateComplainLetter(id: string, data) {
+    const url = this.mainApiUrl
+      .concat(Constant.COMPLAIN_LETTER_CRUD)
+      .replace('{id}', id);
+    return this.http.put(url, data);
+  }
+
+  deleteComplainLetter(id: string) {
+    const url = this.mainApiUrl
+      .concat(Constant.COMPLAIN_LETTER_CRUD)
+      .replace('{id}', id);
+    return this.http.delete(url);
+  }
+
+  //#endregion
+
+  //#region ComplainPBProcStepLink
+
+  getListPagingComplainPBProcStepLink(
+    pageIndex: number = 1,
+    pageSize: number = 10,
+    sortBy: string,
+    sortOrder: string,
+    searchKey: string,
+    queryParams?: any
+  ) {
+    let url = this.pbApiUrl
+      .concat(Constant.COMPLAIN_PB_PROC_STEP_LINK_LIST_PAGING)
+      .replace('{pageIndex}', pageIndex?.toString())
+      .replace('{pageSize}', pageSize?.toString())
+      .replace('{sortBy}', sortBy)
+      .replace('{sortOrder}', sortOrder)
+      .replace('{searchKey}', searchKey);
+
+    if (
+      queryParams &&
+      Object.keys(queryParams)?.length > 0 &&
+      Object.values(queryParams)?.filter(
+        (value) => value !== undefined && value !== null
+      )?.length > 0
+    ) {
+      const urlTree = this._router.createUrlTree([''], {
+        queryParams,
+      });
+      const urlTreeSerialize = this._urlSerializer.serialize(urlTree);
+      url = url.concat(
+        urlTreeSerialize.replace('/?', url.indexOf('?') === -1 ? '?' : '&')
+      );
+    }
+
+    return this.http.get(url);
+  }
+
+  getListComplainPBProcStepLink(
+    sortBy: string,
+    sortOrder: string,
+    searchKey: string,
+    queryParams?: any
+  ) {
+    let url = this.pbApiUrl
+      .concat(Constant.COMPLAIN_PB_PROC_STEP_LINK_CRUD)
+      .replace('/{id}', '')
+      .replace('{sortBy}', sortBy)
+      .replace('{sortOrder}', sortOrder)
+      .replace('{searchKey}', searchKey);
+
+    if (
+      queryParams &&
+      Object.keys(queryParams)?.length > 0 &&
+      Object.values(queryParams)?.filter(
+        (value) => value !== undefined && value !== null
+      )?.length > 0
+    ) {
+      const urlTree = this._router.createUrlTree([''], {
+        queryParams,
+      });
+      const urlTreeSerialize = this._urlSerializer.serialize(urlTree);
+      url = url.concat(
+        urlTreeSerialize.replace('/?', url.indexOf('?') === -1 ? '?' : '&')
+      );
+    }
+
+    return this.http.get(url);
+  }
+
+  createComplainPBProcStepLink(data) {
+    const url = this.pbApiUrl
+      .concat(Constant.COMPLAIN_PB_PROC_STEP_LINK_CRUD)
+      .replace('/{id}', '');
+    return this.http.post(url, data);
+  }
+
+  updateComplainPBProcStepLink(id: string, data) {
+    const url = this.pbApiUrl
+      .concat(Constant.COMPLAIN_PB_PROC_STEP_LINK_CRUD)
+      .replace('{id}', id);
+    return this.http.put(url, data);
+  }
+
+  deleteComplainPBProcStepLink(id: string) {
+    const url = this.pbApiUrl
+      .concat(Constant.COMPLAIN_PB_PROC_STEP_LINK_CRUD)
+      .replace('{id}', id);
+    return this.http.delete(url);
+  }
+
+  //#endregion
+
+  //#region ComplainPBBaseStep
+
+  getListPagingComplainPBBaseStep(
+    pageIndex: number = 1,
+    pageSize: number = 10,
+    sortBy: string,
+    sortOrder: string,
+    searchKey: string,
+    queryParams?: any
+  ) {
+    let url = this.pbApiUrl
+      .concat(Constant.COMPLAIN_PB_BASE_STEP_LIST_PAGING)
+      .replace('{pageIndex}', pageIndex?.toString())
+      .replace('{pageSize}', pageSize?.toString())
+      .replace('{sortBy}', sortBy)
+      .replace('{sortOrder}', sortOrder)
+      .replace('{searchKey}', searchKey);
+
+    if (
+      queryParams &&
+      Object.keys(queryParams)?.length > 0 &&
+      Object.values(queryParams)?.filter(
+        (value) => value !== undefined && value !== null
+      )?.length > 0
+    ) {
+      const urlTree = this._router.createUrlTree([''], {
+        queryParams,
+      });
+      const urlTreeSerialize = this._urlSerializer.serialize(urlTree);
+      url = url.concat(
+        urlTreeSerialize.replace('/?', url.indexOf('?') === -1 ? '?' : '&')
+      );
+    }
+
+    return this.http.get(url);
+  }
+
+  getListComplainPBBaseStep(
+    sortBy: string,
+    sortOrder: string,
+    searchKey: string,
+    queryParams?: any
+  ) {
+    let url = this.pbApiUrl
+      .concat(Constant.COMPLAIN_PB_BASE_STEP_CRUD)
+      .replace('/{id}', '')
+      .replace('{sortBy}', sortBy)
+      .replace('{sortOrder}', sortOrder)
+      .replace('{searchKey}', searchKey);
+
+    if (
+      queryParams &&
+      Object.keys(queryParams)?.length > 0 &&
+      Object.values(queryParams)?.filter(
+        (value) => value !== undefined && value !== null
+      )?.length > 0
+    ) {
+      const urlTree = this._router.createUrlTree([''], {
+        queryParams,
+      });
+      const urlTreeSerialize = this._urlSerializer.serialize(urlTree);
+      url = url.concat(
+        urlTreeSerialize.replace('/?', url.indexOf('?') === -1 ? '?' : '&')
+      );
+    }
+
+    return this.http.get(url);
+  }
+
+  createComplainPBBaseStep(data) {
+    const url = this.pbApiUrl
+      .concat(Constant.COMPLAIN_PB_BASE_STEP_CRUD)
+      .replace('/{id}', '');
+    return this.http.post(url, data);
+  }
+
+  updateComplainPBBaseStep(id: string, data) {
+    const url = this.pbApiUrl
+      .concat(Constant.COMPLAIN_PB_BASE_STEP_CRUD)
+      .replace('{id}', id);
+    return this.http.put(url, data);
+  }
+
+  deleteComplainPBBaseStep(id: string) {
+    const url = this.pbApiUrl
+      .concat(Constant.COMPLAIN_PB_BASE_STEP_CRUD)
+      .replace('{id}', id);
+    return this.http.delete(url);
+  }
+
+  //#endregion
+
+  //#region ComplainPBBaseStepUser
+
+  getListPagingComplainPBBaseStepUser(
+    pageIndex: number = 1,
+    pageSize: number = 10,
+    sortBy: string,
+    sortOrder: string,
+    searchKey: string,
+    queryParams?: any
+  ) {
+    let url = this.pbApiUrl
+      .concat(Constant.COMPLAIN_PB_PROC_STEP_USER_LIST_PAGING)
+      .replace('{pageIndex}', pageIndex?.toString())
+      .replace('{pageSize}', pageSize?.toString())
+      .replace('{sortBy}', sortBy)
+      .replace('{sortOrder}', sortOrder)
+      .replace('{searchKey}', searchKey);
+
+    if (
+      queryParams &&
+      Object.keys(queryParams)?.length > 0 &&
+      Object.values(queryParams)?.filter(
+        (value) => value !== undefined && value !== null
+      )?.length > 0
+    ) {
+      const urlTree = this._router.createUrlTree([''], {
+        queryParams,
+      });
+      const urlTreeSerialize = this._urlSerializer.serialize(urlTree);
+      url = url.concat(
+        urlTreeSerialize.replace('/?', url.indexOf('?') === -1 ? '?' : '&')
+      );
+    }
+
+    return this.http.get(url);
+  }
+
+  getListComplainPBBaseStepUser(
+    sortBy: string,
+    sortOrder: string,
+    searchKey: string,
+    queryParams?: any
+  ) {
+    let url = this.pbApiUrl
+      .concat(Constant.COMPLAIN_PB_PROC_STEP_USER_CRUD)
+      .replace('/{id}', '')
+      .replace('{sortBy}', sortBy)
+      .replace('{sortOrder}', sortOrder)
+      .replace('{searchKey}', searchKey);
+
+    if (
+      queryParams &&
+      Object.keys(queryParams)?.length > 0 &&
+      Object.values(queryParams)?.filter(
+        (value) => value !== undefined && value !== null
+      )?.length > 0
+    ) {
+      const urlTree = this._router.createUrlTree([''], {
+        queryParams,
+      });
+      const urlTreeSerialize = this._urlSerializer.serialize(urlTree);
+      url = url.concat(
+        urlTreeSerialize.replace('/?', url.indexOf('?') === -1 ? '?' : '&')
+      );
+    }
+
+    return this.http.get(url);
+  }
+
+  createComplainPBBaseStepUser(data) {
+    const url = this.pbApiUrl
+      .concat(Constant.COMPLAIN_PB_PROC_STEP_USER_CRUD)
+      .replace('/{id}', '');
+    return this.http.post(url, data);
+  }
+
+  updateComplainPBBaseStepUser(id: string, data) {
+    const url = this.pbApiUrl
+      .concat(Constant.COMPLAIN_PB_PROC_STEP_USER_CRUD)
+      .replace('{id}', id);
+    return this.http.put(url, data);
+  }
+
+  deleteComplainPBBaseStepUser(id: string) {
+    const url = this.pbApiUrl
+      .concat(Constant.COMPLAIN_PB_PROC_STEP_USER_CRUD)
+      .replace('{id}', id);
+    return this.http.delete(url);
+  }
+
+  //#endregion
+
+  //#region ComplainPBProcStep
+
+  getListPagingComplainPBProcStep(
+    pageIndex: number = 1,
+    pageSize: number = 10,
+    sortBy: string,
+    sortOrder: string,
+    searchKey: string,
+    queryParams?: any
+  ) {
+    let url = this.pbApiUrl
+      .concat(Constant.COMPLAIN_PB_PROC_STEP_LIST_PAGING)
+      .replace('{pageIndex}', pageIndex?.toString())
+      .replace('{pageSize}', pageSize?.toString())
+      .replace('{sortBy}', sortBy)
+      .replace('{sortOrder}', sortOrder)
+      .replace('{searchKey}', searchKey);
+
+    if (
+      queryParams &&
+      Object.keys(queryParams)?.length > 0 &&
+      Object.values(queryParams)?.filter(
+        (value) => value !== undefined && value !== null
+      )?.length > 0
+    ) {
+      const urlTree = this._router.createUrlTree([''], {
+        queryParams,
+      });
+      const urlTreeSerialize = this._urlSerializer.serialize(urlTree);
+      url = url.concat(
+        urlTreeSerialize.replace('/?', url.indexOf('?') === -1 ? '?' : '&')
+      );
+    }
+
+    return this.http.get(url);
+  }
+
+  getListComplainPBProcStep(
+    sortBy: string,
+    sortOrder: string,
+    searchKey: string,
+    queryParams?: any
+  ) {
+    let url = this.pbApiUrl
+      .concat(Constant.COMPLAIN_PB_PROC_STEP_CRUD)
+      .replace('/{id}', '')
+      .replace('{sortBy}', sortBy)
+      .replace('{sortOrder}', sortOrder)
+      .replace('{searchKey}', searchKey);
+
+    if (
+      queryParams &&
+      Object.keys(queryParams)?.length > 0 &&
+      Object.values(queryParams)?.filter(
+        (value) => value !== undefined && value !== null
+      )?.length > 0
+    ) {
+      const urlTree = this._router.createUrlTree([''], {
+        queryParams,
+      });
+      const urlTreeSerialize = this._urlSerializer.serialize(urlTree);
+      url = url.concat(
+        urlTreeSerialize.replace('/?', url.indexOf('?') === -1 ? '?' : '&')
+      );
+    }
+
+    return this.http.get(url);
+  }
+
+  createComplainPBProcStep(data) {
+    const url = this.pbApiUrl
+      .concat(Constant.COMPLAIN_PB_PROC_STEP_CRUD)
+      .replace('/{id}', '');
+    return this.http.post(url, data);
+  }
+
+  updateComplainPBProcStep(id: string, data) {
+    const url = this.pbApiUrl
+      .concat(Constant.COMPLAIN_PB_PROC_STEP_CRUD)
+      .replace('{id}', id);
+    return this.http.put(url, data);
+  }
+
+  deleteComplainPBProcStep(id: string) {
+    const url = this.pbApiUrl
+      .concat(Constant.COMPLAIN_PB_PROC_STEP_CRUD)
+      .replace('{id}', id);
+    return this.http.delete(url);
+  }
+
+  //#endregion
+
+  //#region ComplainPBDocProcStep
+
+  getListPagingComplainPBDocProcStep(
+    pageIndex: number = 1,
+    pageSize: number = 10,
+    sortBy: string,
+    sortOrder: string,
+    searchKey: string,
+    queryParams?: any
+  ) {
+    let url = this.pbApiUrl
+      .concat(Constant.COMPLAIN_PB_DOC_PROC_STEP_LIST_PAGING)
+      .replace('{pageIndex}', pageIndex?.toString())
+      .replace('{pageSize}', pageSize?.toString())
+      .replace('{sortBy}', sortBy)
+      .replace('{sortOrder}', sortOrder)
+      .replace('{searchKey}', searchKey);
+
+    if (
+      queryParams &&
+      Object.keys(queryParams)?.length > 0 &&
+      Object.values(queryParams)?.filter(
+        (value) => value !== undefined && value !== null
+      )?.length > 0
+    ) {
+      const urlTree = this._router.createUrlTree([''], {
+        queryParams,
+      });
+      const urlTreeSerialize = this._urlSerializer.serialize(urlTree);
+      url = url.concat(
+        urlTreeSerialize.replace('/?', url.indexOf('?') === -1 ? '?' : '&')
+      );
+    }
+
+    return this.http.get(url);
+  }
+
+  getListComplainPBDocProcStep(
+    sortBy: string,
+    sortOrder: string,
+    searchKey: string,
+    queryParams?: any
+  ) {
+    let url = this.pbApiUrl
+      .concat(Constant.COMPLAIN_PB_DOC_PROC_STEP_CRUD)
+      .replace('/{id}', '')
+      .replace('{sortBy}', sortBy)
+      .replace('{sortOrder}', sortOrder)
+      .replace('{searchKey}', searchKey);
+
+    if (
+      queryParams &&
+      Object.keys(queryParams)?.length > 0 &&
+      Object.values(queryParams)?.filter(
+        (value) => value !== undefined && value !== null
+      )?.length > 0
+    ) {
+      const urlTree = this._router.createUrlTree([''], {
+        queryParams,
+      });
+      const urlTreeSerialize = this._urlSerializer.serialize(urlTree);
+      url = url.concat(
+        urlTreeSerialize.replace('/?', url.indexOf('?') === -1 ? '?' : '&')
+      );
+    }
+
+    return this.http.get(url);
+  }
+
+  createComplainPBDocProcStep(data) {
+    const url = this.pbApiUrl
+      .concat(Constant.COMPLAIN_PB_DOC_PROC_STEP_CRUD)
+      .replace('/{id}', '');
+    return this.http.post(url, data);
+  }
+
+  updateComplainPBDocProcStep(id: string, data) {
+    const url = this.pbApiUrl
+      .concat(Constant.COMPLAIN_PB_DOC_PROC_STEP_CRUD)
+      .replace('{id}', id);
+    return this.http.put(url, data);
+  }
+
+  deleteComplainPBDocProcStep(id: string) {
+    const url = this.pbApiUrl
+      .concat(Constant.COMPLAIN_PB_DOC_PROC_STEP_CRUD)
+      .replace('{id}', id);
+    return this.http.delete(url);
+  }
+
+  //#endregion
+}

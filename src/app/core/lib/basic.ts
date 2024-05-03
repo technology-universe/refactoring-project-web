@@ -1,5 +1,6 @@
 import { environment } from "@env/environment";
 import { FileSizeType } from "@app/shared/enums/file-size-type.enum";
+import { ObjectFieldShowType } from '@app/shared/enums/object-field-show-type.enum';
 
 export class Basic {
     public static getLocationPathName() {
@@ -403,6 +404,11 @@ export class Basic {
         var encodedString = String.fromCharCode.apply(null, uintArray),
             decodedString = decodeURIComponent(escape(encodedString));
         return decodedString;
+    }
+
+    public static filterObjFields(objFields: any[], objectFieldShowType: ObjectFieldShowType) {
+        const result = objFields.filter(objField => objField?.[objectFieldShowType]);
+        return result;
     }
 }
 
