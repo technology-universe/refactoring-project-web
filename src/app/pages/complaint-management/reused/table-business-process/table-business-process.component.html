@@ -70,7 +70,7 @@
                 {{ 'doc-management-index' | translate }}
               </th>
               <th class="action-col">{{ 'global_action' | translate }}</th>
-              <th
+              <!-- <th
                 class="index-col"
                 scope="col"
                 *ngIf="currentTab == 'unassigned'"
@@ -81,7 +81,7 @@
                   (change)="onCheckAll()"
                   name="docAllCheckbox"
                 />
-              </th>
+              </th> -->
               <ng-container *ngFor="let objField of filterObjFields()">
                 <th class="middle-vertical field-col">
                   {{ objField.name }}
@@ -99,11 +99,11 @@
                   <button
                     class="btn btn-action"
                     title="{{ 'global_detail' | translate }}"
-                    (click)="detail(item?.document?.id)"
+                    (click)="detail(item?.complainLetter?.id)"
                   >
                     <span class="mdi mdi-eye text-success"></span>
                   </button>
-                  <div *ngFor="let item of item?.nextProcStepLinks">
+                  <!-- <div *ngFor="let item of item?.nextProcStepLinks">
                     <button
                       class="btn btn-action"
                       (click)="actionDoc(item?.document?.id, item)"
@@ -118,13 +118,32 @@
                         [style.color]="item?.styleUI?.backgroundColor"
                       ></span>
                     </button>
-                  </div>
+                  </div> -->
                   <!-- <button class="btn btn-action" title="{{'document-reject' | translate}}"
                                     (click)="reject(row?.document?.id)"><span
                                         class="mdi mdi-close-circle text-danger"></span></button> -->
+                  <ng-container *ngIf="currentTab == 'unassigned'">
+                    <ng-container
+                      *ngFor="let nextProcStepLink of item?.nextProcStepLinks"
+                    >
+                      <button
+                        class="btn btn-action"
+                        (click)="
+                          handleOpenAssignModal($event, nextProcStepLink, item)
+                        "
+                        title="{{ nextProcStepLink?.name }}"
+                      >
+                        <span
+                          class="{{
+                            nextProcStepLink?.styleUI?.icon
+                          }} text-success"
+                        ></span>
+                      </button>
+                    </ng-container>
+                  </ng-container>
                 </div>
               </td>
-              <td
+              <!-- <td
                 class="text-center"
                 *ngIf="currentTab == 'unassigned'"
                 scope="col"
@@ -136,12 +155,12 @@
                   (change)="onCheck(item, checkRow.checked)"
                   name="docCheckbox"
                 />
-              </td>
+              </td> -->
               <ng-container *ngFor="let objField of filterObjFields()">
                 <td class="text-center">
                   <app-content-view
                     [objField]="objField"
-                    [data]="item"
+                    [data]="item?.complainLetter"
                   ></app-content-view>
                 </td>
               </ng-container>

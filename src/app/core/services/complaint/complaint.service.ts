@@ -178,6 +178,13 @@ export class ComplaintService {
     return this.http.get(url);
   }
 
+  getComplainLetter(id: string) {
+    const url = this.mainApiUrl
+      .concat(Constant.COMPLAIN_LETTER_CRUD)
+      .replace('{id}', id);
+    return this.http.get(url);
+  }
+
   createComplainLetter(data) {
     const url = this.mainApiUrl
       .concat(Constant.COMPLAIN_LETTER_CRUD)
@@ -657,6 +664,18 @@ export class ComplaintService {
       .concat(Constant.COMPLAIN_PB_DOC_PROC_STEP_CRUD)
       .replace('{id}', id);
     return this.http.delete(url);
+  }
+
+  getAssigneeComplainPBDocProcStep(nextProcStepLinkId: string) {
+    const url = this.pbApiUrl
+      .concat(Constant.COMPLAIN_PB_DOC_PROC_STEP_GET_ASSIGNEES)
+      .replace('{nextProcStepLinkId}', nextProcStepLinkId);
+    return this.http.get(url);
+  }
+
+  assignComplainPBDocProcStep(data) {
+    const url = this.pbApiUrl.concat(Constant.COMPLAIN_PB_DOC_PROC_STEP_ASSIGN);
+    return this.http.post(url, data);
   }
 
   //#endregion

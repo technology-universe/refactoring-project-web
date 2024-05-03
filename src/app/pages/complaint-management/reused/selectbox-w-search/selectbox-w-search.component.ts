@@ -70,9 +70,9 @@ export class ComplaintSelectboxWSearchForDocComponent implements OnInit {
   }
 
   selectedRow(item) {
-    this.title = item?.user?.lastName + ' ' + item?.user?.firstName;
+    this.title = item?.lastName + ' ' + item?.firstName;
     this.onSelect.emit({
-      id: item?.user?.id,
+      id: item?.id,
       data: item,
     });
   }

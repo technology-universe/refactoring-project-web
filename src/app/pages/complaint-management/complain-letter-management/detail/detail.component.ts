@@ -10,6 +10,11 @@ import { Basic } from '@app/core/lib/basic';
 import { ObjectFieldShowType } from '@app/shared/enums/object-field-show-type.enum';
 import { FileUploadModalComponent } from '@app/reused/file-upload-modal/file-upload-modal.component';
 import { ViewAttachFileModalComponent } from '@app/reused/view-attach-file-modal/view-attach-file-modal.component';
+import { ApiReturnModel } from '@app/shared/models/global.model';
+import { ComplaintService } from '@app/core/services/complaint/complaint.service';
+import { ToastrService } from 'ngx-toastr';
+import { BasicService } from '@app/core/services/basic/basic.service';
+import { AuthService } from '@app/core/services/auth/auth.service';
 @Component({
   selector: 'complainan-letter-detail',
   templateUrl: './detail.component.html',
@@ -48,7 +53,13 @@ export class DetailComponent implements OnInit {
 
   //#region Constructor
 
-  constructor(private _modalService: NgbModal) {}
+  constructor(
+    private _modalService: NgbModal,
+    private _complaintService: ComplaintService,
+    private _authService: AuthService,
+    private _toastrService: ToastrService,
+    private _basicService: BasicService
+  ) {}
 
   //#endregion
 
@@ -81,26 +92,44 @@ export class DetailComponent implements OnInit {
 
   //#region Data
 
+  private _getComplainLetter(id) {
+    this._complaintService.getComplainLetter(id).subscribe(
+      (rs) => {
+        let result = rs as ApiReturnModel;
+        if (result.code == 0) {
+          const data = result.data;
+          this.showingData = data;
+
+          this.attachedFiles =
+            data?.files?.map((attachedFile) => ({
+              downloadFileURI: attachedFile.fileURL,
+              fileName: attachedFile.fileName,
+              name: attachedFile.name,
+              type: attachedFile.fileType,
+              fileSize: attachedFile.fileSize,
+            })) ?? [];
+
+          this.complainantMembers = data?.complainantMembers ?? [];
+
+          this.openModal();
+        } else {
+          if (!this._authService.checkInvalidResponse(result))
+            this._toastrService.error(result.message);
+        }
+      },
+      (error) => {
+        this._toastrService.error(error.message);
+      }
+    );
+  }
+
   //#endregion
 
   //#region Method
 
-  open(objFields, actionData: any) {
+  open(objFields, id: any) {
     this.objFields = objFields;
-    this.showingData = actionData;
-
-    this.attachedFiles =
-      actionData?.files?.map((attachedFile) => ({
-        downloadFileURI: attachedFile.fileURL,
-        fileName: attachedFile.fileName,
-        name: attachedFile.name,
-        type: attachedFile.fileType,
-        fileSize: attachedFile.fileSize,
-      })) ?? [];
-
-    this.complainantMembers = actionData?.complainantMembers ?? [];
-
-    this.openModal();
+    this._getComplainLetter(id);
   }
 
   private getDismissReason(reason: any): string {

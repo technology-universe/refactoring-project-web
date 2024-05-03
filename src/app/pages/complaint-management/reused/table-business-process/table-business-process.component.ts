@@ -34,9 +34,12 @@ export class TableBusinessProcessComponent implements OnInit {
 
   @ViewChild(ComplaintModalAssignComponent) ModalAssign;
   @ViewChild(ConfirmModalComponent) rejectModal;
+  @ViewChild(ComplaintModalAssignComponent)
+  assignModal: ComplaintModalAssignComponent;
 
   @Input() currBaseStepCode: string;
   @Input() prevBaseStepCode: string;
+  @Input() currentTab: string = 'unassigned';
 
   //#endregion
 
@@ -47,11 +50,10 @@ export class TableBusinessProcessComponent implements OnInit {
   //#region Variable
 
   objFields: any[] = [];
-  objClassCode: string = 'ComplainPBDocProcStep';
+  objClassCode: string = 'ComplainLetter';
   objClassSubCode: string = '';
   userId: string;
   stepCode: string;
-  currentTab: string = 'unassigned';
   _listDocs: PbDocument[] = [];
   totalDocs: number = 0;
   page: number;
@@ -65,6 +67,7 @@ export class TableBusinessProcessComponent implements OnInit {
   nameTab1: string;
   nameTab2: string;
   assignee: string;
+  assignees: any[] = [];
 
   guidEmpty: string = '00000000-0000-0000-0000-000000000000';
 
@@ -150,8 +153,9 @@ export class TableBusinessProcessComponent implements OnInit {
   }
 
   detail(id) {
+    const currentUrl = this.routerService.url?.split('?')?.[0];
     this.routerService.navigate(
-      [`major-handling/${this.pageDetail}`, id, 'general-information'],
+      [`${currentUrl}/document-management`, id, 'general-information'],
       { queryParams: {} }
     );
   }
@@ -261,6 +265,12 @@ export class TableBusinessProcessComponent implements OnInit {
     this.excecuteReject(this.selectDoc);
   }
 
+  handleOpenAssignModal($event, nextProcStepLink, item) {
+    const id = nextProcStepLink?.id;
+    if (!id) return;
+    this._getAssigneeComplainPBDocProcStep(id, nextProcStepLink, item);
+  }
+
   //#endregion
 
   //#region Data
@@ -274,6 +284,41 @@ export class TableBusinessProcessComponent implements OnInit {
           if (result.code == 0) {
             this.objFields = result.data;
             this._loadData();
+          } else {
+            if (!this._authService.checkInvalidResponse(result))
+              this._toastrService.error(result.message);
+          }
+        },
+        (error) => {
+          this._toastrService.error(error.message);
+        }
+      );
+  }
+
+  private _getAssigneeComplainPBDocProcStep(
+    nextProcStepLinkId,
+    nextProcStepLink,
+    item
+  ) {
+    this._complaintService
+      .getAssigneeComplainPBDocProcStep(nextProcStepLinkId)
+      .subscribe(
+        (rs) => {
+          let result = rs as ApiReturnModel;
+          if (result.code == 0) {
+            this.assignees = result.data;
+            const assignDocs = [
+              {
+                documentId: item?.complainLetter?.id,
+                nextProcStepLinkId: nextProcStepLinkId,
+              },
+            ];
+            this.assignModal.open(
+              nextProcStepLink?.name,
+              assignDocs,
+              item,
+              this.assignees
+            );
           } else {
             if (!this._authService.checkInvalidResponse(result))
               this._toastrService.error(result.message);
@@ -303,6 +348,7 @@ export class TableBusinessProcessComponent implements OnInit {
 
   private _loadData() {
     this.isShowLoading = true;
+    // this.userId = CacheAll.getCookie(CacheConst.USER_ID);
     this._complaintService
       .getListPagingComplainPBDocProcStep(
         this.page,
@@ -371,7 +417,7 @@ export class TableBusinessProcessComponent implements OnInit {
   }
 
   saveAssign(data) {
-    this.documentService.AssignDoc(data).subscribe(
+    this._complaintService.assignComplainPBDocProcStep(data).subscribe(
       (rs) => {
         this.isShowLoading = false;
         let result = rs as ApiReturnModel;
@@ -518,6 +564,11 @@ export class TableBusinessProcessComponent implements OnInit {
 
   filterObjFields() {
     return Basic.filterObjFields(this.objFields, ObjectFieldShowType.List);
+  }
+
+  getIcon(styleUI) {
+    const style = JSON.parse(styleUI);
+    return style?.icon;
   }
 
   //#endregion

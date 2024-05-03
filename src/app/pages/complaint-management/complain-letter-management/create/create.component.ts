@@ -203,28 +203,46 @@ export class CreateComponent implements OnInit {
     );
   }
 
+  private _getComplainLetter(id) {
+    this._complaintService.getComplainLetter(id).subscribe(
+      (rs) => {
+        let result = rs as ApiReturnModel;
+        if (result.code == 0) {
+          const data = result.data;
+          this.showingData = data;
+      
+          this.attachedFiles =
+            data?.files?.map((attachedFile) => ({
+              downloadFileURI: attachedFile.fileURL,
+              fileName: attachedFile.fileName,
+              name: attachedFile.name,
+              type: attachedFile.fileType,
+              fileSize: attachedFile.fileSize,
+            })) ?? [];
+      
+          this.complainantMembers = data?.complainantMembers ?? [];
+          this.checkActionType(this.actionType);
+        } else {
+          if (!this._authService.checkInvalidResponse(result))
+            this._toastrService.error(result.message);
+        }
+      },
+      (error) => {
+        this._toastrService.error(error.message);
+      }
+    );
+  }
+
   //#endregion
 
   //#region Method
 
-  open(objFields, actionData: any, actionType: string) {
+  open(objFields, id: any, actionType: string) {
     //reset data
     this.objFields = objFields;
-    this.showingData = actionData;
-
-    this.attachedFiles =
-      actionData?.files?.map((attachedFile) => ({
-        downloadFileURI: attachedFile.fileURL,
-        fileName: attachedFile.fileName,
-        name: attachedFile.name,
-        type: attachedFile.fileType,
-        fileSize: attachedFile.fileSize,
-      })) ?? [];
-
-    this.complainantMembers = actionData?.complainantMembers ?? [];
-
     this.actionType = actionType;
-    this.checkActionType(this.actionType);
+    if (id) this._getComplainLetter(id);
+    else this.checkActionType(this.actionType);
   }
 
   checkActionType(actionType: string) {

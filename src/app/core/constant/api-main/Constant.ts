@@ -837,4 +837,6 @@ export const Constant = {
     // ComplainPBDocProcStep
     COMPLAIN_PB_DOC_PROC_STEP_LIST_PAGING: "ComplainPBDocProcStep/listPaging?pageIndex={pageIndex}&pageSize={pageSize}&sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}",
     COMPLAIN_PB_DOC_PROC_STEP_CRUD: "ComplainPBDocProcStep/{id}",
+    COMPLAIN_PB_DOC_PROC_STEP_GET_ASSIGNEES: "ComplainPBDocProcStep/getAssignees?nextProcStepLinkId={nextProcStepLinkId}",
+    COMPLAIN_PB_DOC_PROC_STEP_ASSIGN: "ComplainPBDocProcStep/assign",
 }

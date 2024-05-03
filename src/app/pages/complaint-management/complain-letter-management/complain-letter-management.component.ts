@@ -14,6 +14,8 @@ import { ComplaintService } from '@app/core/services/complaint/complaint.service
 import { Basic } from '@app/core/lib/basic';
 import { ObjectFieldShowType } from '@app/shared/enums/object-field-show-type.enum';
 import { DetailComponent } from './detail/detail.component';
+import { CacheAll } from '@app/core/lib/cache';
+import { CacheConst } from '@app/core/constant/AnyConstant';
 
 @Component({
   selector: 'app-complain-letter-management',
@@ -26,7 +28,8 @@ export class ComplainLetterManagementComponent implements OnInit {
   @ViewChild(CreateComponent) actionModal: CreateComponent;
   @ViewChild(DetailComponent) detailModal: DetailComponent;
   @ViewChild(ConfirmModalComponent) deleteModal: ConfirmModalComponent;
-  @ViewChild(ComplaintModalAssignComponent) assignModal: ComplaintModalAssignComponent;
+  @ViewChild(ComplaintModalAssignComponent)
+  assignModal: ComplaintModalAssignComponent;
 
   //#endregion
 
@@ -41,6 +44,7 @@ export class ComplainLetterManagementComponent implements OnInit {
   objClassCode: string = 'ComplainLetter';
   objClassSubCode: string = '';
   objFields: any[] = [];
+  assignees: any[] = [];
 
   //pagination
   page: number = 1;
@@ -50,6 +54,8 @@ export class ComplainLetterManagementComponent implements OnInit {
   searchKey: string = '';
   sortBy: string = 'createdAt';
   sortOrder: string = 'desc';
+  currBaseStepCode: string = 'COMPLAIN_RECEIVE';
+  userId: string = '';
 
   // delete modal
   title: string =
@@ -84,6 +90,7 @@ export class ComplainLetterManagementComponent implements OnInit {
   //#region Lifecycle Hook
 
   ngOnInit(): void {
+    this.userId = CacheAll.getCookie(CacheConst.USER_ID);
     this._getObjField();
   }
 
@@ -107,11 +114,15 @@ export class ComplainLetterManagementComponent implements OnInit {
   }
 
   handleOpenDetailModal($event, data) {
-    this.detailModal.open(this.objFields, data);
+    const id = data?.complainLetter?.id;
+    if (!id) return;
+    this.detailModal.open(this.objFields, id);
   }
 
   handleOpenUpdateModal($event, data) {
-    this.actionModal.open(this.objFields, data, 'update');
+    const id = data?.complainLetter?.id;
+    if (!id) return;
+    this.actionModal.open(this.objFields, id, 'update');
   }
 
   handleActionSuccess($event) {
@@ -139,10 +150,10 @@ export class ComplainLetterManagementComponent implements OnInit {
     this._assign(data);
   }
 
-  handleOpenAssignModal($event, item) {
-    console.log($event, item);
-
-    this.assignModal.open(item.lastName, item.id, item);
+  handleOpenAssignModal($event, nextProcStepLink, item) {
+    const id = nextProcStepLink?.id;
+    if (!id) return;
+    this._getAssigneeComplainPBDocProcStep(id, nextProcStepLink, item);
   }
 
   //#endregion
@@ -169,14 +180,54 @@ export class ComplainLetterManagementComponent implements OnInit {
       );
   }
 
+  private _getAssigneeComplainPBDocProcStep(
+    nextProcStepLinkId,
+    nextProcStepLink,
+    item
+  ) {
+    this._complaintService
+      .getAssigneeComplainPBDocProcStep(nextProcStepLinkId)
+      .subscribe(
+        (rs) => {
+          let result = rs as ApiReturnModel;
+          if (result.code == 0) {
+            this.assignees = result.data;
+            const assignDocs = [
+              {
+                documentId: item?.complainLetter?.id,
+                nextProcStepLinkId: nextProcStepLinkId,
+              },
+            ];
+            this.assignModal.open(
+              nextProcStepLink?.name,
+              assignDocs,
+              item,
+              this.assignees
+            );
+          } else {
+            if (!this._authService.checkInvalidResponse(result))
+              this._toastrService.error(result.message);
+          }
+        },
+        (error) => {
+          this._toastrService.error(error.message);
+        }
+      );
+  }
+
   private _getListPagingComplainLetter() {
     this._complaintService
-      .getListPagingComplainLetter(
+      .getListPagingComplainPBDocProcStep(
         this.page,
         this.pageSize,
         this.sortBy,
         this.sortOrder,
-        this.searchKey
+        this.searchKey,
+        {
+          isLatest: true,
+          currBaseStepCode: this.currBaseStepCode,
+          assigneeId: this.userId,
+        }
       )
       .subscribe(
         (rs) => {
@@ -219,7 +270,26 @@ export class ComplainLetterManagementComponent implements OnInit {
     );
   }
 
-  private _assign(data) {}
+  private _assign(data) {
+    this._complaintService.assignComplainPBDocProcStep(data).subscribe(
+      (rs) => {
+        let result = rs as ApiReturnModel;
+        if (result.code == 0) {
+          this._toastrService.success(result.message);
+          this._getListPagingComplainLetter();
+        } else {
+          if (!this._authService.checkInvalidResponse(result))
+            this._toastrService.error(result.message);
+        }
+      },
+      (error) => {
+        this._toastrService.error(error.message);
+      },
+      () => {
+        this.assignModal.close();
+      }
+    );
+  }
 
   //#endregion
 
@@ -240,6 +310,11 @@ export class ComplainLetterManagementComponent implements OnInit {
 
   filterObjFields() {
     return Basic.filterObjFields(this.objFields, ObjectFieldShowType.List);
+  }
+
+  getIcon(styleUI) {
+    const style = JSON.parse(styleUI);
+    return style?.icon;
   }
 
   //#endregion

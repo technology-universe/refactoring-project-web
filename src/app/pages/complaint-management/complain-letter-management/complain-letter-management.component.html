@@ -94,7 +94,7 @@
                     >
                       <span class="mdi mdi-delete text-danger"></span>
                     </button>
-                    <button
+                    <!-- <button
                       class="btn btn-action"
                       (click)="handleOpenAssignModal($event, item)"
                       title="{{
@@ -103,13 +103,30 @@
                       }}"
                     >
                       <span class="mdi mdi-file-move text-info"></span>
-                    </button>
+                    </button> -->
+                    <ng-container
+                      *ngFor="let nextProcStepLink of item.nextProcStepLinks"
+                    >
+                      <button
+                        class="btn btn-action"
+                        (click)="
+                          handleOpenAssignModal($event, nextProcStepLink, item)
+                        "
+                        title="{{ nextProcStepLink?.name }}"
+                      >
+                        <span
+                          class="{{
+                            getIcon(nextProcStepLink?.styleUI)
+                          }} text-success"
+                        ></span>
+                      </button>
+                    </ng-container>
                   </td>
                   <ng-container *ngFor="let objField of filterObjFields()">
                     <td class="text-center">
                       <app-content-view
                         [objField]="objField"
-                        [data]="item"
+                        [data]="item?.complainLetter"
                       ></app-content-view>
                     </td>
                   </ng-container>

@@ -4104,12 +4104,13 @@
     "complaint_management-config_proc_step_user-delete-title": "Chắc chắn xóa người dùng khỏi Cấu hình xử lý nghiệp vụ?",
     "complaint_management-config_proc_step_user-delete-subtitle": "Sau khi xóa, dữ liệu sẽ không thể khôi phục!",
 
-    "complaint_management-submit_to_department_leader-page-title": "Lãnh đạo Sở phân công xử lý",
+    "complaint_management-submit_department_leader-page-title": "Lãnh đạo Sở phân công xử lý",
     "complaint_management-processing_specialist-page-title": "Chuyên viên xử lý",
     "complaint_management-resolving_complaint-page-title": "Thụ lý giải quyết khiếu nại",
     "complaint_management-verification_team_management-page-title": "Quản lý Đoàn/Tổ xác minh",
     "complaint_management-verify_complaint_content-page-title": "Xác minh nội dung khiếu nại",
     "complaint_management-dialogue_participant_management-page-title": "Quản lý thành phần tham gia đối thoại",
     "complaint_management-dialogue_result_management-page-title": "Quản lý kết quả đối thoại",
-    "complaint_management-resolving_decision_management-page-title": "Quản lý quyết định giải quyết"
+    "complaint_management-resolving_decision_management-page-title": "Quản lý quyết định giải quyết",
+    "complaint_management-document_management-page-title": "Chi tiết hồ sơ khiếu nại"
 }

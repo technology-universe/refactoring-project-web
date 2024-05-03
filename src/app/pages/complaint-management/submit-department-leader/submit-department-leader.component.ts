@@ -15,7 +15,7 @@ export class SubmitDepartmentLeaderComponent implements OnInit {
     this.checkPermission();
   }
 
-	handleChangeTab($event) {}
+  handleChangeTab($event) {}
 
   checkPermission() {
     this._userPermissionService.checkPermissionToAccessBPPage(

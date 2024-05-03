@@ -65,25 +65,26 @@ export class ComplaintModalAssignComponent implements OnInit {
   ngOnInit(): void {
     this.getUsername();
   }
-  getAssignee() {
-    this._complaintService
-      .getListComplainPBBaseStepUser('name', 'asc', '', {
-        baseStepId: this.nextProcStepLinkId,
-      })
-      .subscribe(
-        (rs) => {
-          let result = rs as ApiReturnModel;
-          if (result.code == 0) {
-            this.listAssignee = result.data;
-          } else {
-            if (!this.authService.checkInvalidResponse(result))
-              this.toast.error(result.message);
-          }
-        },
-        (error) => {
-          this.toast.error(error.message);
-        }
-      );
+  getAssignee(assignees) {
+    this.listAssignee = assignees;
+    // this._complaintService
+    //   .getListComplainPBBaseStepUser('name', 'asc', '', {
+    //     baseStepId: this.nextProcStepLinkId,
+    //   })
+    //   .subscribe(
+    //     (rs) => {
+    //       let result = rs as ApiReturnModel;
+    //       if (result.code == 0) {
+    //         this.listAssignee = result.data;
+    //       } else {
+    //         if (!this.authService.checkInvalidResponse(result))
+    //           this.toast.error(result.message);
+    //       }
+    //     },
+    //     (error) => {
+    //       this.toast.error(error.message);
+    //     }
+    //   );
   }
   onChangeAssignee(event) {
     this.assigneeId = event.id;
@@ -107,13 +108,13 @@ export class ComplaintModalAssignComponent implements OnInit {
     return false;
   }
 
-  open(name, documentIdList, item) {
-    this.assignDocs = [];
+  open(name, assignDocs, item, assignees) {
+    this.assignDocs = assignDocs;
     this.title = name;
     this.nextProcStepLinkId = item.id;
     this.note = '';
-    this.getAssignee();
-    this.createAssignDocs(documentIdList);
+    this.getAssignee(assignees);
+    // this.createAssignDocs(documentIdList);
 
     this.modalReference = this.modalService.open(this.modal, {
       ariaLabelledBy: 'modal-basic-title',

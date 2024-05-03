@@ -60,11 +60,11 @@ const routes: Routes = [
     canLoad: [AuthGuard],
     component: PageFrameComponent,
     data: {
-      title: 'complaint_management-submit_to_department_leader-page-title',
+      title: 'complaint_management-submit_department_leader-page-title',
       icon: 'mdi mdi-file-move',
       breadcrumb: 'complaint_management-page-title',
       subBreadcrumb:
-        'complaint_management-submit_to_department_leader-page-title',
+        'complaint_management-submit_department_leader-page-title',
     },
     loadChildren: () =>
       import('./submit-department-leader/submit-department-leader.module').then(
@@ -180,6 +180,14 @@ const routes: Routes = [
       import(
         './resolving-decision-management/resolving-decision-management.module'
       ).then((m) => m.ResolvingDecisionManagementModule),
+  },
+  {
+    path: ':page/document-management',
+    canLoad: [AuthGuard],
+    loadChildren: () =>
+      import('./document-management/document-management.module').then(
+        (m) => m.DocumentManagementModule
+      ),
   },
 ];
 
