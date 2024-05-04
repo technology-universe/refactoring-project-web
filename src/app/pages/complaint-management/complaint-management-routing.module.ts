@@ -98,14 +98,14 @@ const routes: Routes = [
       subBreadcrumb: 'complaint_management-processing_specialist-page-title',
       baseStepCode: 'COMPLAIN_STAFF_EXECUTE',
     },
-    loadChildren: () =>
-      import('./submit-department-leader/submit-department-leader.module').then(
-        (m) => m.SubmitDepartmentLeaderModule
-      ),
     // loadChildren: () =>
-    //   import('./processing-specialist/processing-specialist.module').then(
-    //     (m) => m.ProcessingSpecialistModule
+    //   import('./submit-department-leader/submit-department-leader.module').then(
+    //     (m) => m.SubmitDepartmentLeaderModule
     //   ),
+    loadChildren: () =>
+      import('./processing-specialist/processing-specialist.module').then(
+        (m) => m.ProcessingSpecialistModule
+      ),
   },
   {
     path: 'resolving-complaint',

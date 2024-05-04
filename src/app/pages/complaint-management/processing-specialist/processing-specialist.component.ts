@@ -1,5 +1,7 @@
 import { Component, OnInit } from '@angular/core';
-import { UserPermissionService } from '@core/services/permission/services/user-permission.service';
+import { ActivatedRoute } from '@angular/router';
+import { Subject } from 'rxjs';
+import { takeUntil } from 'rxjs/operators';
 
 @Component({
   selector: 'app-processing-specialist',
@@ -7,19 +9,21 @@ import { UserPermissionService } from '@core/services/permission/services/user-p
   styleUrls: ['./processing-specialist.component.scss'],
 })
 export class ProcessingSpecialistComponent implements OnInit {
-  baseStepCode: string = 'COMPLAIN_RECEIVE';
+  baseStepCode: string = 'COMPLAIN_LEADER_DEPARMENT_COORDINATE';
+  destroy$: Subject<void> = new Subject();
 
-  constructor(private _userPermissionService: UserPermissionService) {}
+  constructor(private route: ActivatedRoute) {
+    this.route.data.pipe(takeUntil(this.destroy$)).subscribe((data) => {
+      this.baseStepCode = data.baseStepCode;
+    });
+  }
 
-  ngOnInit(): void {
-    this.checkPermission();
+  ngOnInit(): void {}
+
+  ngOnDestroy() {
+    this.destroy$.next();
+    this.destroy$.complete();
   }
 
   handleChangeTab($event) {}
-
-  checkPermission() {
-    this._userPermissionService.checkPermissionToAccessBPPage(
-      this.baseStepCode
-    );
-  }
 }

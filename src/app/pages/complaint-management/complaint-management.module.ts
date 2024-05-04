@@ -8,12 +8,14 @@ import { StatusDocIdComponent } from './reused/status-doc-id/status-doc.componen
 import { TableBusinessProcessComponent } from './reused/table-business-process/table-business-process.component';
 import { ComplaintModalAssignComponent } from './reused/modal-assign/modal-assign.component';
 import { ComplaintSelectboxWSearchForDocComponent } from './reused/selectbox-w-search/selectbox-w-search.component';
+import { ComplaintModalAssignCompleteComponent } from './reused/modal-assign-complete/modal-assign-complete.component';
 
 @NgModule({
   declarations: [
     StatusDocIdComponent,
     TableBusinessProcessComponent,
     ComplaintModalAssignComponent,
+    ComplaintModalAssignCompleteComponent,
     ComplaintSelectboxWSearchForDocComponent,
   ],
   imports: [

@@ -1,29 +1,33 @@
-<!-- <div class="card">
+<div class="card">
   <div class="card-body">
-    <div class="mt-4">
+    <!-- <div class="mt-4">
       <status-doc-id></status-doc-id>
-    </div>
+    </div> -->
     <ngb-tabset #tabset="ngbTabset" (tabChange)="handleChangeTab($event)">
-      <ngb-tab id="resolve">
-        <ng-template ngbTabTitle>
-          {{ 'global_resolve' | translate }}
-        </ng-template>
-        <ng-template ngbTabContent>
-          <table-business-process
-            [currBaseStepCode]="baseStepCode"
-          ></table-business-process
-        ></ng-template>
-      </ngb-tab>
-      <ngb-tab id="unresolve">
+      <ngb-tab id="unassigned">
         <ng-template ngbTabTitle>
           {{ 'global_unresolve' | translate }}
         </ng-template>
         <ng-template ngbTabContent>
           <table-business-process
+            [isComplete]="true"
+            [currentTab]="'unassigned'"
+            [currBaseStepCode]="baseStepCode"
+          ></table-business-process
+        ></ng-template>
+      </ngb-tab>
+      <ngb-tab id="assigned">
+        <ng-template ngbTabTitle>
+          {{ 'global_resolve' | translate }}
+        </ng-template>
+        <ng-template ngbTabContent>
+          <table-business-process
+            [isComplete]="true"
+            [currentTab]="'assigned'"
             [prevBaseStepCode]="baseStepCode"
           ></table-business-process
         ></ng-template>
       </ngb-tab>
     </ngb-tabset>
   </div>
-</div> -->
+</div>

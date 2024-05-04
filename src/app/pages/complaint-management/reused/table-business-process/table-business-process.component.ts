@@ -23,6 +23,7 @@ import { ComplaintModalAssignComponent } from '../modal-assign/modal-assign.comp
 import { ComplaintService } from '@app/core/services/complaint/complaint.service';
 import { LayerListService } from '@app/core/services/layerlist/layerlist.service';
 import { ObjectFieldShowType } from '@app/shared/enums/object-field-show-type.enum';
+import { ComplaintModalAssignCompleteComponent } from '../modal-assign-complete/modal-assign-complete.component';
 
 @Component({
   selector: 'table-business-process',
@@ -36,7 +37,10 @@ export class TableBusinessProcessComponent implements OnInit {
   @ViewChild(ConfirmModalComponent) rejectModal;
   @ViewChild(ComplaintModalAssignComponent)
   assignModal: ComplaintModalAssignComponent;
+  @ViewChild(ComplaintModalAssignCompleteComponent)
+  assignCompleteModal: ComplaintModalAssignCompleteComponent;
 
+  @Input() isComplete: boolean = false;
   @Input() currBaseStepCode: string;
   @Input() prevBaseStepCode: string;
   @Input() currentTab: string = 'unassigned';
@@ -319,12 +323,22 @@ export class TableBusinessProcessComponent implements OnInit {
                 nextProcStepLinkId: nextProcStepLinkId,
               },
             ];
-            this.assignModal.open(
-              nextProcStepLink?.name,
-              assignDocs,
-              item,
-              this.assignees
-            );
+
+            if (!this.isComplete) {
+              this.assignModal.open(
+                nextProcStepLink?.name,
+                assignDocs,
+                item,
+                this.assignees
+              );
+            } else {
+              this.assignCompleteModal.open(
+                nextProcStepLink?.name,
+                assignDocs,
+                item,
+                this.assignees
+              );
+            }
           } else {
             if (!this._authService.checkInvalidResponse(result))
               this._toastrService.error(result.message);
