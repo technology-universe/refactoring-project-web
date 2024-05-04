@@ -1,5 +1,4 @@
 import { Component, OnInit } from '@angular/core';
-import { UserPermissionService } from '@core/services/permission/services/user-permission.service';
 
 @Component({
   selector: 'app-submit-department-leader',
@@ -9,17 +8,9 @@ import { UserPermissionService } from '@core/services/permission/services/user-p
 export class SubmitDepartmentLeaderComponent implements OnInit {
   baseStepCode: string = 'COMPLAIN_LEADER_DEPARMENT_COORDINATE';
 
-  constructor(private _userPermissionService: UserPermissionService) {}
+  constructor() {}
 
-  ngOnInit(): void {
-    this.checkPermission();
-  }
+  ngOnInit(): void {}
 
   handleChangeTab($event) {}
-
-  checkPermission() {
-    this._userPermissionService.checkPermissionToAccessBPPage(
-      this.baseStepCode
-    );
-  }
 }
