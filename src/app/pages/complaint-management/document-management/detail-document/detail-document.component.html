@@ -4,7 +4,7 @@
       <button
         class="btn btn-exit"
         title="{{ 'global_back' | translate }}"
-        (click)="back()"
+        (click)="handleBack($event)"
       >
         <em class="mdi mdi-keyboard-backspace"></em>
       </button>
@@ -32,28 +32,10 @@
   </div>
   <div class="card full-height">
     <div class="card-body">
-      <h4 placement="bottom" ngbTooltip="{{ admstrProced?.name }}">
-        {{ admstrProced?.name }}
-        <!-- <h4 placement="bottom" ngbTooltip="{{documentDetail?.code}} - {{documentDetail?.name}}"> {{title | limit35}} -->
-      </h4>
       <div class="row">
         <div class="col-lg-6 col-md-6">
           <div class="row">
             <div class="col-lg-6 col-md-6">
-              <div class="row">
-                <p class="col-form-p col-lg-4 col-md-4">
-                  {{ 'economic-sectors' | translate }} :
-                </p>
-                <div class="col-lg-7 col-md-7 boxInput">
-                  <p
-                    *ngIf="!admstrProcedSector?.name"
-                    class="not-found-content mb-1"
-                  >
-                    <em>{{ 'global_no-infor' | translate }}</em>
-                  </p>
-                  <p>{{ admstrProcedSector?.name }}</p>
-                </div>
-              </div>
               <div class="row">
                 <p class="col-form-p col-lg-4 col-md-4">
                   {{ 'document_assign_1' | translate }} :
@@ -86,27 +68,13 @@
                   {{ 'date-receipt-document' | translate }} :
                 </p>
                 <div class="col-lg-7 col-md-7 boxInput">
-                  <p>{{ documentDetail?.receivedDate | formatDate }}</p>
+                  <p>{{ documentDetail?.assignedAt | formatDate }}</p>
                   <p
-                    *ngIf="!documentDetail?.receivedDate"
+                    *ngIf="!documentDetail?.assignedAt"
                     class="not-found-content mb-1"
                   >
                     <em>{{ 'global_no-infor' | translate }}</em>
                   </p>
-                </div>
-              </div>
-              <div class="row">
-                <p class="col-form-p col-lg-4 col-md-4">
-                  {{ 'date-finish-document' | translate }} :
-                </p>
-                <div class="col-lg-7 col-md-7 boxInput">
-                  <p
-                    *ngIf="!documentDetail?.completedDate"
-                    class="not-found-content mb-1"
-                  >
-                    <em>{{ 'global_no-infor' | translate }}</em>
-                  </p>
-                  <p>{{ documentDetail?.completedDate | formatDate }}</p>
                 </div>
               </div>
               <div class="row">
@@ -150,43 +118,30 @@
         </div>
         <div class="col-lg-6 col-md-6">
           <div class="boxButton">
-            <ng-container *ngFor="let item of buttonRender">
+            <ng-container *ngFor="let nextProcStepLink of nextProcStepLinks">
               <button
-                *ngIf="showTab && moverName == assignee"
                 class="btn btn-primary mb-2 butRender"
-                (click)="actionDoc(item?.id, item)"
-                [disabled]="item.isDisabled"
-                [style.background-color]="item?.styleUI?.backgroundColor"
+                (click)="
+                  handleOpenAssignModal(
+                    $event,
+                    nextProcStepLink,
+                    documentDetail
+                  )
+                "
+                [disabled]="nextProcStepLink.isDisabled"
+                [style.background-color]="
+                  nextProcStepLink?.styleUI?.backgroundColor
+                "
               >
-                <em class="{{ item?.styleUI?.icon }}">&nbsp;</em>
-                {{ item?.name }}
+                <em class="{{ nextProcStepLink?.styleUI?.icon }}">&nbsp;</em>
+                {{ nextProcStepLink?.name }}
               </button>
             </ng-container>
-          </div>
-          <div class="row mb-2">
-            <span class="col-form-p mt-3"
-              >{{ 'document-result' | translate }}:</span
-            >
-            <span class="col-form-p mt-3 ml-2 backColor7" *ngIf="!resultDoc">{{
-              'document-no-result' | translate
-            }}</span>
-            <span
-              class="col-form-p mt-3 ml-2 backColor0"
-              *ngIf="resultDoc?.code == 'PASS'"
-            >
-              {{ resultDoc?.name }}
-            </span>
-            <span
-              class="col-form-p mt-3 ml-2 backColor6"
-              *ngIf="resultDoc?.code == 'FAIL'"
-            >
-              {{ resultDoc?.name }}
-            </span>
           </div>
         </div>
       </div>
       <div class="mt-3">
-        <ngb-tabset #tabset="ngbTabset" (tabChange)="changeTab($event)">
+        <ngb-tabset #tabset="ngbTabset" (tabChange)="handleChangeTab($event)">
           <ngb-tab id="general-information">
             <ng-template ngbTabTitle>
               {{ 'general-information' | translate }}
@@ -213,11 +168,4 @@
     <div class="card-footer"></div>
   </div>
 </div>
-<modal-graph></modal-graph>
-<modal-assign (onClick)="saveAssign($event)"></modal-assign>
-<confirm-modal
-  (onClick)="submit($event)"
-  [title]="titleConfirm"
-  [content]="subTitle"
-  [type]="modalType"
-></confirm-modal>
+<app-modal-assign (onClick)="handleAssign($event)"></app-modal-assign>

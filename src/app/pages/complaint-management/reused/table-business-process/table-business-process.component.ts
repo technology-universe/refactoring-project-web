@@ -152,10 +152,16 @@ export class TableBusinessProcessComponent implements OnInit {
     this.ModalAssign.open(title, docIds, item);
   }
 
-  detail(id) {
+  detail(item) {
     const currentUrl = this.routerService.url?.split('?')?.[0];
+    const complainPBDocProcStepId = item?.id;
+    const complainLetterId = item?.complainLetter?.id;
     this.routerService.navigate(
-      [`${currentUrl}/document-management`, id, 'general-information'],
+      [
+        `${currentUrl}/document-management`,
+        complainPBDocProcStepId,
+        complainLetterId,
+      ],
       { queryParams: {} }
     );
   }
@@ -348,7 +354,7 @@ export class TableBusinessProcessComponent implements OnInit {
 
   private _loadData() {
     this.isShowLoading = true;
-    // this.userId = CacheAll.getCookie(CacheConst.USER_ID);
+    this.userId = CacheAll.getCookie(CacheConst.USER_ID);
     this._complaintService
       .getListPagingComplainPBDocProcStep(
         this.page,

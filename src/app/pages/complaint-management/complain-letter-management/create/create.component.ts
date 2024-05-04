@@ -176,6 +176,8 @@ export class CreateComponent implements OnInit {
       },
       () => {
         this.close();
+        this.attachedFiles = [];
+        this.complainantMembers = [];
       }
     );
   }
@@ -199,6 +201,8 @@ export class CreateComponent implements OnInit {
       },
       () => {
         this.close();
+        this.attachedFiles = [];
+        this.complainantMembers = [];
       }
     );
   }
@@ -210,7 +214,7 @@ export class CreateComponent implements OnInit {
         if (result.code == 0) {
           const data = result.data;
           this.showingData = data;
-      
+
           this.attachedFiles =
             data?.files?.map((attachedFile) => ({
               downloadFileURI: attachedFile.fileURL,
@@ -219,7 +223,7 @@ export class CreateComponent implements OnInit {
               type: attachedFile.fileType,
               fileSize: attachedFile.fileSize,
             })) ?? [];
-      
+
           this.complainantMembers = data?.complainantMembers ?? [];
           this.checkActionType(this.actionType);
         } else {

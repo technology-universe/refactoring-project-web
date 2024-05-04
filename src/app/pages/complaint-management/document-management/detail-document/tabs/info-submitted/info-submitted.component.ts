@@ -50,7 +50,7 @@ export class InfoSubmittedComponent implements OnInit {
     private _toastrService: ToastrService
   ) {
     this._activatedRoute.params.subscribe((params) => {
-      this.selectedComplainLetterId = params.id;
+      this.selectedComplainLetterId = params.id2;
     });
   }
 

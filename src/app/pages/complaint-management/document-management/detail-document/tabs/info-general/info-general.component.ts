@@ -49,7 +49,7 @@ export class InfoGeneralComponent implements OnInit {
     private _layerListService: LayerListService
   ) {
     this._activatedRoute.params.subscribe((params) => {
-      this.selectedComplainLetterId = params.id;
+      this.selectedComplainLetterId = params.id2;
     });
   }
 
@@ -135,7 +135,7 @@ export class InfoGeneralComponent implements OnInit {
   }
 
   getItem(item, fieldCode) {
-    return item?.[Basic.lowercaseFirstLetter(fieldCode)];
+    return item?.[Basic.lowercaseFirstLetter(fieldCode)] ?? '';
   }
 
   isNumber(value) {

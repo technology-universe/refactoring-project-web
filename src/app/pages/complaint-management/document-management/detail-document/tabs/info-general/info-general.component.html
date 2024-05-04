@@ -1,39 +1,45 @@
 <div class="row">
   <div class="col-lg-6 col-md-6 padRow">
     <h4 class="">{{ 'infomation-document' | translate }}</h4>
-    <form class="form">
-      <ng-container *ngFor="let objField of filterObjFields()">
-        <div class="row" *ngIf="objField">
-          <label
-            for="{{ objField?.code }}"
-            class="col-form-p col-lg-4 col-md-4 font-weight-bold"
-            >{{ objField?.name }}</label
-          >
-          <div class="col-lg-7 col-md-7 boxInput">
-            <input
-              type="text"
-              class="form-control form-control-lg"
-              id="{{ objField?.code }}"
-              placeholder="{{ 'global_no-infor' | translate }}"
-              [value]="
-                getItem(showingData, objField?.code)?.name
-                  ? getItem(showingData, objField?.code)?.name
-                  : getItem(showingData, objField?.code)
-              "
-              readonly="true"
-            />
+    <perfect-scrollbar
+      [config]="scrollbarConfig"
+      class="heightscroll"
+      style="height: calc(100vh - 23.5rem)"
+    >
+      <form class="form">
+        <ng-container *ngFor="let objField of filterObjFields()">
+          <div class="row" *ngIf="objField">
+            <label
+              for="{{ objField?.code }}"
+              class="col-form-p col-lg-4 col-md-4 font-weight-bold"
+              >{{ objField?.name }}</label
+            >
+            <div class="col-lg-7 col-md-7 boxInput">
+              <input
+                type="text"
+                class="form-control form-control-lg"
+                id="{{ objField?.code }}"
+                placeholder="{{ 'global_no-infor' | translate }}"
+                [value]="
+                  getItem(showingData, objField?.code)?.name
+                    ? getItem(showingData, objField?.code)?.name
+                    : getItem(showingData, objField?.code)
+                "
+                readonly="true"
+              />
+            </div>
           </div>
-        </div>
-      </ng-container>
-    </form>
+        </ng-container>
+      </form>
+    </perfect-scrollbar>
   </div>
   <div class="col-lg-6 col-md-6 padRow">
-    <div class="row mb-2">
-      <div class="col-md-12">
-        <h4 class="">{{ 'document-processing-process-status' | translate }}</h4>
-      </div>
-    </div>
-    <perfect-scrollbar [config]="scrollbarConfig" class="heightscroll">
+    <h4 class="">{{ 'document-processing-process-status' | translate }}</h4>
+    <perfect-scrollbar
+      [config]="scrollbarConfig"
+      class="heightscroll"
+      style="height: calc(100vh - 23.5rem)"
+    >
       <div class="stepHeader">
         <ng-container
           *ngFor="let item of complainPBDocProcSteps; let i = index"

@@ -1,140 +1,106 @@
-<div class="card">
-  <div class="card-body p-0 pt-3">
-    <div class="detail-page">
-      <div class="pr-5 pl-5">
-        <perfect-scrollbar
-          class="scrollView"
-          style="width: 100%; height: calc(100vh - 16rem)"
-          [config]="scrollbarConfig"
-        >
-          <div *ngIf="filterObjFields()" class="popup-content">
-            <div class="row popup-row align-items-center">
-              <div class="col-2">
-                <label class="title">Đính kèm File:</label>
-              </div>
-              <div class="col-10">
-                <table class="table table-striped">
-                  <thead>
-                    <tr>
-                      <th class="text-center" scope="col">
-                        {{ 'global_order_num-min' | translate }}
-                      </th>
-                      <th class="text-center" scope="col">
-                        {{ 'global_file-name' | translate }}
-                      </th>
-                      <th class="text-center" scope="col">
-                        {{ 'global_action' | translate }}
-                      </th>
-                    </tr>
-                  </thead>
-                  <tbody>
-                    <tr *ngFor="let item of attachedFiles; index as i">
-                      <th class="text-center" scope="row">{{ i + 1 }}</th>
-                      <td class="text-center text-break">
-                        {{ item.name }}
-                      </td>
-                      <td class="text-center">
-                        <a
-                          *ngIf="item.downloadFileURI"
-                          (click)="handleOpenDocViewer(item.downloadFileURI)"
-                          title="{{ 'global_view-file' | translate }}"
-                          class="btn btn-action"
-                        >
-                          <i class="mdi mdi-eye text-success"></i>
-                        </a>
-                        <a
-                          *ngIf="item.downloadFileURI"
-                          href="{{ item.downloadFileURI }}"
-                          title="{{ 'document-download-license' | translate }}"
-                          class="btn btn-action"
-                        >
-                          <i class="mdi mdi-download text-info"></i>
-                        </a>
-                      </td>
-                    </tr>
-                  </tbody>
-                </table>
-              </div>
-            </div>
-
-            <div class="row popup-row">
-              <div class="col-2">
-                <label class="title"
-                  >{{
-                    'complaint_management-complain_letter_management-label-input_complainant_list_title'
-                      | translate
-                  }}:</label
+<div class="row">
+  <div class="col-lg-6 col-md-6 padRow pr-3">
+    <h4 class="">Đính kèm File:</h4>
+    <perfect-scrollbar
+      [config]="scrollbarConfig"
+      class="heightscroll"
+      style="height: calc(100vh - 23.5rem)"
+    >
+      <form *ngIf="attachedFiles?.length > 0" class="form">
+        <table class="table table-striped">
+          <tbody>
+            <tr *ngFor="let item of attachedFiles; index as i">
+              <td class="text-break">
+                {{ item.name }}
+              </td>
+              <td class="text-center index-col">
+                <a
+                  *ngIf="item.downloadFileURI"
+                  (click)="handleOpenDocViewer(item.downloadFileURI)"
+                  title="{{ 'global_view-file' | translate }}"
+                  class="btn btn-action"
                 >
-              </div>
-              <div class="col-10">
-                <div
-                  class="group-content"
-                  *ngIf="complainantMembers.length > 0"
+                  <i class="mdi mdi-eye text-success"></i>
+                </a>
+                <a
+                  *ngIf="item.downloadFileURI"
+                  href="{{ item.downloadFileURI }}"
+                  title="{{ 'document-download-license' | translate }}"
+                  class="btn btn-action"
                 >
-                  <table class="table table-striped">
-                    <tbody>
-                      <tr *ngFor="let complainantMember of complainantMembers">
-                        <td class="pl-3">
-                          <div class="title m-0">
-                            {{ complainantMember.full_name }}
-                          </div>
-                          <div class="subtitle">
-                            <div>
-                              <span>{{ 'auth_phone' | translate }}:</span>
-                              <ng-container
-                                *ngIf="
-                                  complainantMember.phone;
-                                  else elseTemplate
-                                "
-                              >
-                                {{ complainantMember.phone }}
-                              </ng-container>
-                              <ng-template #elseTemplate>
-                                <span class="not-found-content"
-                                  >{{ 'global_no-infor' | translate }}
-                                </span>
-                              </ng-template>
-                            </div>
-                            <div>
-                              <span>Đơn vị/Tổ chức:</span>
-                              <ng-container
-                                *ngIf="
-                                  complainantMember.organization;
-                                  else elseTemplate1
-                                "
-                              >
-                                {{ complainantMember.organization }}
-                              </ng-container>
-                              <ng-template #elseTemplate1>
-                                <span class="not-found-content">{{
-                                  'global_no-infor' | translate
-                                }}</span>
-                              </ng-template>
-                            </div>
-                          </div>
-                        </td>
-                        <td class="text-center">
-                          {{ complainantMember.position }}
-                        </td>
-                      </tr>
-                    </tbody>
-                  </table>
+                  <i class="mdi mdi-download text-info"></i>
+                </a>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </form>
+      <p *ngIf="!attachedFiles?.length" class="not-found-content mb-1">
+        <em>{{ 'global_no-infor' | translate }}</em>
+      </p>
+    </perfect-scrollbar>
+  </div>
+  <div class="col-lg-6 col-md-6 padRow pl-3">
+    <h4 class="">
+      {{
+        'complaint_management-complain_letter_management-label-input_complainant_list_title'
+          | translate
+      }}
+    </h4>
+    <perfect-scrollbar
+      [config]="scrollbarConfig"
+      class="heightscroll"
+      style="height: calc(100vh - 23.5rem)"
+    >
+      <table
+        *ngIf="complainantMembers?.length > 0"
+        class="table table-striped"
+      >
+        <tbody>
+          <tr *ngFor="let complainantMember of complainantMembers">
+            <td class="pl-3">
+              <div class="title m-0">
+                {{ complainantMember.full_name }}
+              </div>
+              <div class="subtitle">
+                <div>
+                  <span>{{ 'auth_phone' | translate }}:</span>
+                  <ng-container
+                    *ngIf="complainantMember.phone; else elseTemplate"
+                  >
+                    {{ complainantMember.phone }}
+                  </ng-container>
+                  <ng-template #elseTemplate>
+                    <span class="not-found-content"
+                      >{{ 'global_no-infor' | translate }}
+                    </span>
+                  </ng-template>
                 </div>
-                <div
-                  class="group-content"
-                  *ngIf="complainantMembers.length == 0"
-                >
-                  <i class="not-found-content">{{
-                    'complaint_management-complain_letter_management-label-input_complainant_list_empty_title'
-                      | translate
-                  }}</i>
+                <div>
+                  <span>Đơn vị/Tổ chức:</span>
+                  <ng-container
+                    *ngIf="complainantMember.organization; else elseTemplate1"
+                  >
+                    {{ complainantMember.organization }}
+                  </ng-container>
+                  <ng-template #elseTemplate1>
+                    <span class="not-found-content">{{
+                      'global_no-infor' | translate
+                    }}</span>
+                  </ng-template>
                 </div>
               </div>
-            </div>
-          </div>
-        </perfect-scrollbar>
-      </div>
-    </div>
+            </td>
+            <td class="text-center">
+              {{ complainantMember.position }}
+            </td>
+          </tr>
+        </tbody>
+      </table>
+      <p *ngIf="!complainantMembers?.length" class="not-found-content mb-1">
+        <em>{{ 'global_no-infor' | translate }}</em>
+      </p>
+    </perfect-scrollbar>
   </div>
 </div>
 

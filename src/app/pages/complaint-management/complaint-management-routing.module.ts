@@ -63,15 +63,30 @@ const routes: Routes = [
       title: 'complaint_management-submit_department_leader-page-title',
       icon: 'mdi mdi-file-move',
       breadcrumb: 'complaint_management-page-title',
-      subBreadcrumb:
-        'complaint_management-submit_department_leader-page-title',
+      subBreadcrumb: 'complaint_management-submit_department_leader-page-title',
+      baseStepCode: 'COMPLAIN_LEADER_DEPARMENT_COORDINATE',
     },
     loadChildren: () =>
       import('./submit-department-leader/submit-department-leader.module').then(
         (m) => m.SubmitDepartmentLeaderModule
       ),
   },
-
+  {
+    path: 'submit-devision-leader',
+    canLoad: [AuthGuard],
+    component: PageFrameComponent,
+    data: {
+      title: 'complaint_management-submit_devision_leader-page-title',
+      icon: 'mdi mdi-file-move',
+      breadcrumb: 'complaint_management-page-title',
+      subBreadcrumb: 'complaint_management-submit_devision_leader-page-title',
+      baseStepCode: 'COMPLAIN_LEADER_DEVISION_COORDINATE',
+    },
+    loadChildren: () =>
+      import('./submit-department-leader/submit-department-leader.module').then(
+        (m) => m.SubmitDepartmentLeaderModule
+      ),
+  },
   {
     path: 'processing-specialist',
     canLoad: [AuthGuard],
@@ -81,11 +96,16 @@ const routes: Routes = [
       icon: 'mdi mdi-file-move',
       breadcrumb: 'complaint_management-page-title',
       subBreadcrumb: 'complaint_management-processing_specialist-page-title',
+      baseStepCode: 'COMPLAIN_STAFF_EXECUTE',
     },
     loadChildren: () =>
-      import('./processing-specialist/processing-specialist.module').then(
-        (m) => m.ProcessingSpecialistModule
+      import('./submit-department-leader/submit-department-leader.module').then(
+        (m) => m.SubmitDepartmentLeaderModule
       ),
+    // loadChildren: () =>
+    //   import('./processing-specialist/processing-specialist.module').then(
+    //     (m) => m.ProcessingSpecialistModule
+    //   ),
   },
   {
     path: 'resolving-complaint',

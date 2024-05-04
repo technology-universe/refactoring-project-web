@@ -8,27 +8,10 @@ import { UpdateComponent } from './update/update.component';
 import { InfoGeneralComponent } from './detail-document/tabs/info-general/info-general.component';
 import { InfoSubmittedComponent } from './detail-document/tabs/info-submitted/info-submitted.component';
 import { DetailDocumentComponent } from './detail-document/detail-document.component';
-import { ModalGraphComponent } from './detail-document/modal/modal-graph/modal-graph.component';
-import { ResultAppraisalComponent } from './detail-document/tabs/tab-handle/tabs-child/result-appraisal/result-appraisal.component';
-import { FileAppraisalComponent } from './detail-document/tabs/tab-handle/tabs-child/file-appraisal/file-appraisal.component';
-import { TabHandleComponent } from './detail-document/tabs/tab-handle/tab-handle.component';
-import { CriteriaChildComponent } from './detail-document/modal/criteria-child/criteria-child.component';
-import { AppraisalComponent } from './detail-document/modal/appraisal/appraisal.component';
-import { SelecboxMultiChoiceDocComponent } from './detail-document/tabs/tab-handle/tabs-child/result-appraisal/selecbox-multi-choice/selecbox-multi-choice.component';
-import { SelecboxSingleChoiceDocComponent } from './detail-document/tabs/tab-handle/tabs-child/result-appraisal/selecbox-single-choice/selecbox-single-choice.component';
-import { MapAppraisalComponent } from './detail-document/tabs/tab-handle/tabs-child/result-appraisal/map/map.component';
-import { MapModalForDocComponent } from './detail-document/tabs/tab-handle/tabs-child/result-appraisal/link-table-mng/map-modal/map-modal.component';
-import { LinkTableMngForDocComponent } from './detail-document/tabs/tab-handle/tabs-child/result-appraisal/link-table-mng/link-table-mng.component';
-import { SelectionOnMapForDocComponent } from './detail-document/tabs/tab-handle/tabs-child/result-appraisal/link-table-mng/create/selection-on-map/selection-on-map.component';
-import { CreateForDocComponent } from './detail-document/tabs/tab-handle/tabs-child/result-appraisal/link-table-mng/create/create.component';
-import { ModalLicenseComponent } from './detail-document/modal/modal-license/modal-license.component';
 import { NgxDocViewerModule } from 'ngx-doc-viewer';
-import { DangerChemiscalMngForDocComponent } from './detail-document/tabs/tab-handle/tabs-child/result-appraisal/link-table-mng/childs/danger-chemiscal-mng/danger-chemiscal-mng.component';
-import { CreateDcForDocComponent } from './detail-document/tabs/tab-handle/tabs-child/result-appraisal/link-table-mng/childs/danger-chemiscal-mng/create-dc/create-dc.component';
-import { EFormResponseComponent } from './detail-document/tabs/tab-handle/tabs-child/result-appraisal/e-form-response/e-form-response.component';
-import { TabDocumentInforComponent } from './detail-document/tabs/tab-document-infor/tab-document-infor.component';
 import { AutoFormModule } from '@app/reused/auto-form/auto-form.module';
 import { MajorHandlingModule } from '@app/pages/major-handling/major-handling.module';
+import { ComplaintManagementModule } from '../complaint-management.module';
 
 @NgModule({
   declarations: [
@@ -37,24 +20,6 @@ import { MajorHandlingModule } from '@app/pages/major-handling/major-handling.mo
     InfoGeneralComponent,
     InfoSubmittedComponent,
     DetailDocumentComponent,
-    ModalGraphComponent,
-    ResultAppraisalComponent,
-    FileAppraisalComponent,
-    TabHandleComponent,
-    CriteriaChildComponent,
-    AppraisalComponent,
-    SelecboxMultiChoiceDocComponent,
-    SelecboxSingleChoiceDocComponent,
-    MapAppraisalComponent,
-    MapModalForDocComponent,
-    LinkTableMngForDocComponent,
-    CreateForDocComponent,
-    SelectionOnMapForDocComponent,
-    ModalLicenseComponent,
-    DangerChemiscalMngForDocComponent,
-    CreateDcForDocComponent,
-    EFormResponseComponent,
-    TabDocumentInforComponent,
   ],
   imports: [
     CommonModule,
@@ -64,16 +29,12 @@ import { MajorHandlingModule } from '@app/pages/major-handling/major-handling.mo
     NgxDocViewerModule,
     AutoFormModule,
     MajorHandlingModule,
+    ComplaintManagementModule,
   ],
   exports: [
     InfoGeneralComponent,
     InfoSubmittedComponent,
     DetailDocumentComponent,
-    ResultAppraisalComponent,
-    FileAppraisalComponent,
-    SelecboxMultiChoiceDocComponent,
-    SelecboxSingleChoiceDocComponent,
-    MapAppraisalComponent,
   ],
 })
 export class DocumentManagementModule {}
