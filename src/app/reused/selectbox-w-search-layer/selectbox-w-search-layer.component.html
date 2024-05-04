@@ -19,19 +19,11 @@
     </div>
   </ng-template>
   <ng-template let-layer pTemplate="selectedItem">
-    <img
-      src="{{ layer.iconUrl }}"
-      class="layer-list-img"
-      alt="{{ layer.name }}"
-    />
+    <img src="{{ layer.iconUrl }}" class="layer-list-img" />
     <span class="layer-list-content"> {{ layer.name }}</span>
   </ng-template>
   <ng-template let-layer pTemplate="item">
-    <img
-      src="{{ layer.iconUrl }}"
-      class="layer-list-img"
-      alt="{{ layer.name }}"
-    />
+    <img src="{{ layer.iconUrl }}" class="layer-list-img" />
     <span class="layer-list-content"> {{ layer.name }}</span>
   </ng-template>
 </p-dropdown>
