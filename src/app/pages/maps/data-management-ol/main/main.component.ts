@@ -2600,30 +2600,21 @@ export class MainComponent implements AfterViewInit {
       }
       //edit coordinates/district/ward
       if (_keyLowerCase === 'shape') {
-        obj['district'] = {
-          code: _value.code,
-        };
+        obj[key] = _value;
       }
       if (_keyLowerCase === 'district') {
-        obj['District'] = {
-          code: _value.value,
+        obj[key] = {
+          code: _value.value ?? _value.code,
         };
       }
       if (_keyLowerCase === 'ward') {
-        obj['Ward'] = {
-          code: _value.value,
+        obj[key] = {
+          code: _value.value ?? _value.code,
         };
-        obj['ward'] = {
-          code: _value.code,
-        };
-      }
-      if (_keyLowerCase === 'shape') {
-        obj['Shape'] = _value;
-        obj['shape'] = _value;
       }
       //applied fields
       if (_keyLowerCase === 'appliedfields') {
-        obj['appliedFields'] = _value;
+        obj[key] = _value;
       }
     }
 
