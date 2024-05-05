@@ -1,5 +1,4 @@
-import { Component, OnInit, ViewChild } from '@angular/core';
-import { ActivatedRoute } from '@angular/router';
+import { Component, Input, OnInit, ViewChild } from '@angular/core';
 import { AuthService } from '@app/core/services/auth/auth.service';
 import { ApiReturnModel } from '@app/shared/models/global.model';
 import { ToastrService } from 'ngx-toastr';
@@ -13,7 +12,7 @@ import { FileUploadModalComponent } from '@app/reused/file-upload-modal/file-upl
 @Component({
   selector: 'info-submitted',
   templateUrl: './info-submitted.component.html',
-  styleUrls: ['./info-submitted.component.scss']
+  styleUrls: ['./info-submitted.component.scss'],
 })
 export class InfoSubmittedComponent implements OnInit {
   //#region Input, Output
@@ -21,6 +20,8 @@ export class InfoSubmittedComponent implements OnInit {
   @ViewChild('attachFileModal') _attachFileModal: FileUploadModalComponent;
   @ViewChild(ViewAttachFileModalComponent)
   _viewAttachFileModal: ViewAttachFileModalComponent;
+
+  @Input() selectedComplainLetterId: string = '';
 
   //#endregion
 
@@ -32,7 +33,6 @@ export class InfoSubmittedComponent implements OnInit {
 
   scrollbarConfig: PerfectScrollbarConfigInterface = { suppressScrollX: false };
 
-  selectedComplainLetterId: string = '';
   fileType = 'ComplainLetterFile';
   showingData: any;
   objFields: any[] = [];
@@ -44,15 +44,10 @@ export class InfoSubmittedComponent implements OnInit {
   //#region Constructor
 
   constructor(
-    private _activatedRoute: ActivatedRoute,
     private _complaintService: ComplaintService,
     private _authService: AuthService,
     private _toastrService: ToastrService
-  ) {
-    this._activatedRoute.params.subscribe((params) => {
-      this.selectedComplainLetterId = params.id2;
-    });
-  }
+  ) {}
 
   //#endregion
 

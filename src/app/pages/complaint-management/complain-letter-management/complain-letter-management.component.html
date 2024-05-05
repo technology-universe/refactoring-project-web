@@ -1,4 +1,4 @@
-<div class="detail-page">
+<div class="detail-modal">
   <div class="row">
     <div class="col-12">
       <div class="group-right-items row">
@@ -116,8 +116,11 @@
                       >
                         <span
                           class="{{
-                            getIcon(nextProcStepLink?.styleUI)
-                          }} text-success"
+                            getStyle(nextProcStepLink?.styleUI)?.icon
+                          }}"
+                          [style.color]="
+                            getStyle(nextProcStepLink?.styleUI)?.backgroundColor
+                          "
                         ></span>
                       </button>
                     </ng-container>

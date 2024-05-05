@@ -277,6 +277,13 @@ export class ComplaintService {
     return this.http.get(url);
   }
 
+  getComplainPBProcStepLink(id: string) {
+    const url = this.pbApiUrl
+      .concat(Constant.COMPLAIN_PB_PROC_STEP_LINK_CRUD)
+      .replace('{id}', id);
+    return this.http.get(url);
+  }
+
   createComplainPBProcStepLink(data) {
     const url = this.pbApiUrl
       .concat(Constant.COMPLAIN_PB_PROC_STEP_LINK_CRUD)

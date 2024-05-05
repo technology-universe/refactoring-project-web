@@ -1,11 +1,12 @@
 import { Component, OnInit, ViewChild } from '@angular/core';
-import { ActivatedRoute } from '@angular/router';
+import { ActivatedRoute, Router } from '@angular/router';
 import { AuthService } from '@app/core/services/auth/auth.service';
 import { ApiReturnModel } from '@app/shared/models/global.model';
 import { ToastrService } from 'ngx-toastr';
 import { ComplaintModalAssignComponent } from '../../reused/modal-assign/modal-assign.component';
 import { ComplaintService } from '@app/core/services/complaint/complaint.service';
 import { BasicService } from '@app/core/services/basic/basic.service';
+import { ComplaintModalAssignCompleteComponent } from '../../reused/modal-assign-complete/modal-assign-complete.component';
 
 @Component({
   selector: 'app-detail-document',
@@ -17,6 +18,8 @@ export class DetailDocumentComponent implements OnInit {
 
   @ViewChild(ComplaintModalAssignComponent)
   assignModal: ComplaintModalAssignComponent;
+  @ViewChild(ComplaintModalAssignCompleteComponent)
+  assignCompleteModal: ComplaintModalAssignCompleteComponent;
 
   //#endregion
 
@@ -29,11 +32,12 @@ export class DetailDocumentComponent implements OnInit {
   complainPBDocProcStep: string = '';
   pageSubTitle: string = '';
   selectedPBProcStepId: string;
-  selectedDocumentId: string;
-  documentDetail: any;
+  selectedComplainLetterId: string;
+  complainPBDocProcStepDetail: any;
   assignee: string;
   assignees: any[] = [];
   nextProcStepLinks: any;
+  isAssigned: boolean = false;
 
   //#endregion
 
@@ -44,14 +48,18 @@ export class DetailDocumentComponent implements OnInit {
     private _authService: AuthService,
     private _toastrService: ToastrService,
     private _complaintService: ComplaintService,
-    private _basicService: BasicService
+    private _basicService: BasicService,
+    private _routerService: Router
   ) {
     this._activatedRoute.params.subscribe((params) => {
       this.complainPBDocProcStep = params.page?.replaceAll('-', '_');
       this.pageSubTitle = `complaint_management-${this.complainPBDocProcStep}-page-title`;
-      this.selectedPBProcStepId = params.id;
-      this.selectedDocumentId = params.id2;
     });
+
+    const routerState = this._routerService.getCurrentNavigation().extras.state;
+    this.selectedPBProcStepId = routerState.complainPBDocProcStepId;
+    this.selectedComplainLetterId = routerState.complainLetterId;
+    this.isAssigned = routerState.isAssigned;
   }
 
   //#endregion
@@ -75,7 +83,7 @@ export class DetailDocumentComponent implements OnInit {
   handleOpenAssignModal($event, nextProcStepLink, item) {
     const id = nextProcStepLink?.id;
     if (!id) return;
-    this._getAssigneeComplainPBDocProcStep(id, nextProcStepLink, item);
+    this._getComplainPBProcStepLink(id, nextProcStepLink, item);
   }
 
   handleAssign(data) {
@@ -87,10 +95,53 @@ export class DetailDocumentComponent implements OnInit {
 
   //#region Data
 
-  private _getAssigneeComplainPBDocProcStep(
+  private _getComplainPBProcStepLink(
     nextProcStepLinkId,
     nextProcStepLink,
     item
+  ) {
+    this._complaintService
+      .getComplainPBProcStepLink(nextProcStepLinkId)
+      .subscribe(
+        (rs) => {
+          let result = rs as ApiReturnModel;
+          if (result.code == 0) {
+            const procStepLink = result.data;
+
+            const assignDocs = [
+              {
+                documentId: item?.complainLetter?.id,
+                nextProcStepLinkId: nextProcStepLinkId,
+              },
+            ];
+
+            if (!procStepLink?.source || !procStepLink?.target) {
+              this.assignCompleteModal.open(nextProcStepLink?.name, assignDocs);
+              return;
+            }
+
+            this._getAssigneeComplainPBDocProcStep(
+              nextProcStepLinkId,
+              nextProcStepLink,
+              item,
+              assignDocs
+            );
+          } else {
+            if (!this._authService.checkInvalidResponse(result))
+              this._toastrService.error(result.message);
+          }
+        },
+        (error) => {
+          this._toastrService.error(error.message);
+        }
+      );
+  }
+
+  private _getAssigneeComplainPBDocProcStep(
+    nextProcStepLinkId,
+    nextProcStepLink,
+    item,
+    assignDocs
   ) {
     this._complaintService
       .getAssigneeComplainPBDocProcStep(nextProcStepLinkId)
@@ -99,13 +150,8 @@ export class DetailDocumentComponent implements OnInit {
           let result = rs as ApiReturnModel;
           if (result.code == 0) {
             this.assignees = result.data;
-            const assignDocs = [
-              {
-                documentId: item?.complainLetter?.id,
-                nextProcStepLinkId: nextProcStepLinkId,
-              },
-            ];
-            this.assignModal?.open(
+
+            this.assignModal.open(
               nextProcStepLink?.name,
               assignDocs,
               item,
@@ -125,13 +171,14 @@ export class DetailDocumentComponent implements OnInit {
   private _assign(data) {
     this._complaintService.assignComplainPBDocProcStep(data).subscribe(
       (rs) => {
-        let result = rs as ApiReturnModel;
+        const result = rs as ApiReturnModel;
         if (result.code == 0) {
           if (result.data.totalElements == 1) {
             this._toastrService.success(result.data.data[0].message);
           } else this._toastrService.success(result.message);
 
-          this.assignModal.close();
+          this.assignModal?.close();
+          this.assignCompleteModal?.close();
           this.back();
         } else {
           if (!this._authService.checkInvalidResponse(result))
@@ -149,16 +196,17 @@ export class DetailDocumentComponent implements OnInit {
       (rs) => {
         let result = rs as ApiReturnModel;
         if (result.code == 0) {
-          this.documentDetail = result.data;
+          this.complainPBDocProcStepDetail = result.data;
 
-          if (this.documentDetail?.assignee?.firstName) {
+          if (this.complainPBDocProcStepDetail?.assignee?.firstName) {
             this.assignee =
-              this.documentDetail?.assignee?.lastName +
+              this.complainPBDocProcStepDetail?.assignee?.lastName +
               ' ' +
-              this.documentDetail?.assignee?.firstName;
+              this.complainPBDocProcStepDetail?.assignee?.firstName;
           }
-          if (this.documentDetail?.nextProcStepLinks) {
-            this.nextProcStepLinks = this.documentDetail?.nextProcStepLinks;
+          if (this.complainPBDocProcStepDetail?.nextProcStepLinks) {
+            this.nextProcStepLinks =
+              this.complainPBDocProcStepDetail?.nextProcStepLinks;
             for (let item of this.nextProcStepLinks) {
               if (item.styleUI) {
                 item.styleUI = JSON.parse(item.styleUI);

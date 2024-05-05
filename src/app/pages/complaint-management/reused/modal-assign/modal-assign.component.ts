@@ -142,7 +142,7 @@ export class ComplaintModalAssignComponent implements OnInit {
   }
 
   close() {
-    this.modalReference.close();
+    this.modalReference?.close();
   }
   clickAssign() {
     let data: Assign = {

@@ -1,5 +1,4 @@
 import { Component, Input, OnInit } from '@angular/core';
-import { ActivatedRoute } from '@angular/router';
 import { AuthService } from '@app/core/services/auth/auth.service';
 import { ApiReturnModel } from '@app/shared/models/global.model';
 import { PerfectScrollbarConfigInterface } from 'ngx-perfect-scrollbar';
@@ -20,6 +19,7 @@ export class InfoGeneralComponent implements OnInit {
   //#region Input, Output
 
   @Input() complainLetterId: string;
+  @Input() selectedComplainLetterId: string = '';
 
   //#endregion
 
@@ -31,7 +31,6 @@ export class InfoGeneralComponent implements OnInit {
 
   scrollbarConfig: PerfectScrollbarConfigInterface = { suppressScrollX: false };
 
-  selectedComplainLetterId: string = '';
   objClassCode: string = 'ComplainLetter';
   objFields: any[] = [];
   showingData: any;
@@ -42,16 +41,11 @@ export class InfoGeneralComponent implements OnInit {
   //#region Constructor
 
   constructor(
-    private _activatedRoute: ActivatedRoute,
     private _authService: AuthService,
     private _toastrService: ToastrService,
     private _complaintService: ComplaintService,
     private _layerListService: LayerListService
-  ) {
-    this._activatedRoute.params.subscribe((params) => {
-      this.selectedComplainLetterId = params.id2;
-    });
-  }
+  ) {}
 
   //#endregion
 

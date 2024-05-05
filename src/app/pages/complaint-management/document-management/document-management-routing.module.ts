@@ -10,7 +10,7 @@ const routes: Routes = [
     canActivateChild: [AuthGuard],
     children: [
       // { path: '', component: DocumentManagementComponent },
-      { path: ':id/:id2', component: DetailDocumentComponent },
+      { path: 'detail', component: DetailDocumentComponent },
     ],
   },
 ];

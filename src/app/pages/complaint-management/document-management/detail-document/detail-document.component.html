@@ -52,9 +52,9 @@
                   {{ 'document-processing-process_id' | translate }} :
                 </p>
                 <div class="col-lg-7 col-md-7 boxInput">
-                  <p>{{ documentDetail?.currProcStep?.name }}</p>
+                  <p>{{ complainPBDocProcStepDetail?.currProcStep?.name }}</p>
                   <p
-                    *ngIf="!documentDetail?.currProcStep?.name"
+                    *ngIf="!complainPBDocProcStepDetail?.currProcStep?.name"
                     class="not-found-content mb-1"
                   >
                     <em>{{ 'global_no-infor' | translate }}</em>
@@ -68,9 +68,11 @@
                   {{ 'date-receipt-document' | translate }} :
                 </p>
                 <div class="col-lg-7 col-md-7 boxInput">
-                  <p>{{ documentDetail?.assignedAt | formatDate }}</p>
+                  <p>
+                    {{ complainPBDocProcStepDetail?.assignedAt | formatDate }}
+                  </p>
                   <p
-                    *ngIf="!documentDetail?.assignedAt"
+                    *ngIf="!complainPBDocProcStepDetail?.assignedAt"
                     class="not-found-content mb-1"
                   >
                     <em>{{ 'global_no-infor' | translate }}</em>
@@ -83,7 +85,7 @@
                 </p>
                 <div class="col-lg-7 col-md-7 boxInput">
                   <p
-                    *ngIf="!documentDetail?.status.name"
+                    *ngIf="!complainPBDocProcStepDetail?.status.name"
                     class="not-found-content mb-1"
                   >
                     <em>{{ 'global_no-infor' | translate }}</em>
@@ -91,25 +93,36 @@
                   <p
                     [ngClass]="{
                       backColor0:
-                        documentDetail?.status.name == 'Đang xử lý' ||
-                        documentDetail?.status.name == 'Đã thanh toán',
+                        complainPBDocProcStepDetail?.status.name ==
+                          'Đang xử lý' ||
+                        complainPBDocProcStepDetail?.status.name ==
+                          'Đã thanh toán',
                       backColor1:
-                        documentDetail?.status.name == 'Đang chờ bổ sung',
+                        complainPBDocProcStepDetail?.status.name ==
+                        'Đang chờ bổ sung',
                       backColor2:
-                        documentDetail?.status.name == 'Chưa xử lý quá hạn',
+                        complainPBDocProcStepDetail?.status.name ==
+                        'Chưa xử lý quá hạn',
                       backColor3:
-                        documentDetail?.status.name == 'Đã xử lý trước hạn',
+                        complainPBDocProcStepDetail?.status.name ==
+                        'Đã xử lý trước hạn',
                       backColor4:
-                        documentDetail?.status.name == 'Đã xử lý đúng hạn',
+                        complainPBDocProcStepDetail?.status.name ==
+                        'Đã xử lý đúng hạn',
                       backColor5:
-                        documentDetail?.status.name == 'Đã xử lý trễ hạn' ||
-                        documentDetail?.status.name == 'Chưa thanh toán',
-                      backColor6: documentDetail?.status.name == 'Hủy',
-                      backColor7: documentDetail?.status.name == 'Tồn',
-                      backColor8: documentDetail?.status.code == '8'
+                        complainPBDocProcStepDetail?.status.name ==
+                          'Đã xử lý trễ hạn' ||
+                        complainPBDocProcStepDetail?.status.name ==
+                          'Chưa thanh toán',
+                      backColor6:
+                        complainPBDocProcStepDetail?.status.name == 'Hủy',
+                      backColor7:
+                        complainPBDocProcStepDetail?.status.name == 'Tồn',
+                      backColor8:
+                        complainPBDocProcStepDetail?.status.code == '8'
                     }"
                   >
-                    {{ documentDetail?.status.name }}
+                    {{ complainPBDocProcStepDetail?.status.name }}
                   </p>
                 </div>
               </div>
@@ -117,7 +130,7 @@
           </div>
         </div>
         <div class="col-lg-6 col-md-6">
-          <div class="boxButton">
+          <div class="boxButton" *ngIf="!isAssigned">
             <ng-container *ngFor="let nextProcStepLink of nextProcStepLinks">
               <button
                 class="btn btn-primary mb-2 butRender"
@@ -125,7 +138,7 @@
                   handleOpenAssignModal(
                     $event,
                     nextProcStepLink,
-                    documentDetail
+                    complainPBDocProcStepDetail
                   )
                 "
                 [disabled]="nextProcStepLink.isDisabled"
@@ -150,7 +163,9 @@
               ></em>
             </ng-template>
             <ng-template ngbTabContent>
-              <info-general></info-general>
+              <info-general
+                [selectedComplainLetterId]="selectedComplainLetterId"
+              ></info-general>
             </ng-template>
           </ngb-tab>
           <ngb-tab id="information-attach">
@@ -159,7 +174,9 @@
               <em class="mdi mdi-file-multiple text-success ml-2"></em>
             </ng-template>
             <ng-template ngbTabContent>
-              <info-submitted></info-submitted>
+              <info-submitted
+                [selectedComplainLetterId]="selectedComplainLetterId"
+              ></info-submitted>
             </ng-template>
           </ngb-tab>
         </ngb-tabset>
@@ -169,3 +186,6 @@
   </div>
 </div>
 <app-modal-assign (onClick)="handleAssign($event)"></app-modal-assign>
+<app-modal-assign-complete
+  (onClick)="handleAssign($event)"
+></app-modal-assign-complete>

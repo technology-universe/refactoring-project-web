@@ -29,6 +29,7 @@ import { ComplaintModalAssignCompleteComponent } from './reused/modal-assign-com
     StatusDocIdComponent,
     TableBusinessProcessComponent,
     ComplaintModalAssignComponent,
+    ComplaintModalAssignCompleteComponent,
     ComplaintSelectboxWSearchForDocComponent,
   ],
 })

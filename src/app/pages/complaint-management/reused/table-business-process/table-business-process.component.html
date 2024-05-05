@@ -1,58 +1,22 @@
 <div class="card">
   <div class="card-body">
-    <div class="row">
-      <div class="d-flex flex-wrap">
-        <h4
-          class="mt-2 tab"
-          [ngClass]="{ activeTab: currentTab == 'unassigned' }"
-          (click)="unassigned()"
+    <form class="app-search mr-2 ml-auto">
+      <div class="row">
+        <searchbox
+          id="searchPBProcStepLink"
+          [value]="searchKey"
+          (onSearch)="handleSearch($event)"
         >
-          {{ nameTab1 | translate }}
-        </h4>
-        <h4
-          class="mt-2 ml-3 tab"
-          [ngClass]="{ activeTab: currentTab == 'assigned' }"
-          (click)="assigned()"
-        >
-          {{ nameTab2 | translate }}
-        </h4>
+        </searchbox>
       </div>
-      <form class="app-search mr-2 ml-auto">
-        <div class="row">
-          <div *ngFor="let item of renderButtonMulti">
-            <button
-              *ngIf="
-                currentTab == 'unassigned' &&
-                renderButtonMulti &&
-                isShowButtonMulti
-              "
-              class="btn btn-primary mr-2 butRender"
-              (click)="multiDoc(item)"
-              [style.background-color]="item?.styleUI?.backgroundColor"
-            >
-              <em class="{{ item?.styleUI?.icon }}"> </em> {{ item?.name }}
-            </button>
-          </div>
-          <!-- <div>
-                        <button  *ngIf="currentTab=='unassigned' && renderButtonMulti && isShowButtonMulti" (click)="multiRejectDoc()" class="btn btn-primary mr-2 butRender" style="background-color: red;">
-                            <em class="mdi mdi-close-circle"> </em> {{'document-reject' | translate}}</button>
-                    </div> -->
-
-          <searchbox
-            id="searchBaseStepCode"
-            [value]="searchKey"
-            (onSearch)="search($event)"
-          >
-          </searchbox>
-        </div>
-      </form>
-    </div>
+    </form>
 
     <div class="row mt-2">
       <div class="col-12 text-right">
         <span class="badge---badge-success"
           ><strong class="font-8"
-            >{{ 'global_amount' | translate }} : {{ totalDocs }}</strong
+            >{{ 'global_amount' | translate }} :
+            {{ totalComplainPBDocProcSteps }}</strong
           ></span
         >
       </div>
@@ -60,28 +24,16 @@
       <perfect-scrollbar
         class="scrollView"
         [config]="scrollbarConfig"
-        style="height: calc(100vh - 24rem)"
-        *ngIf="totalDocs > 0"
+        style="height: calc(100vh - 27.5rem)"
+        *ngIf="totalComplainPBDocProcSteps > 0"
       >
         <table class="table table-hover">
           <thead class="table-light header-table-fix">
             <tr class="text-center">
               <th class="index-col">
-                {{ 'doc-management-index' | translate }}
+                {{ 'global_order_num-min' | translate }}
               </th>
               <th class="action-col">{{ 'global_action' | translate }}</th>
-              <!-- <th
-                class="index-col"
-                scope="col"
-                *ngIf="currentTab == 'unassigned'"
-              >
-                <input
-                  type="checkbox"
-                  [(ngModel)]="isCheckAll"
-                  (change)="onCheckAll()"
-                  name="docAllCheckbox"
-                />
-              </th> -->
               <ng-container *ngFor="let objField of filterObjFields()">
                 <th class="middle-vertical field-col">
                   {{ objField.name }}
@@ -89,39 +41,20 @@
               </ng-container>
             </tr>
           </thead>
-          <tbody *ngIf="totalDocs > 0">
-            <tr *ngFor="let item of _listDocs; let i = index">
+          <tbody *ngIf="totalComplainPBDocProcSteps > 0">
+            <tr *ngFor="let item of listComplainPBDocProcStep; let i = index">
               <td class="text-center">
-                <p class="mb-1">{{ indexDoc + i }}</p>
+                <p class="mb-1">{{ calcOrderNum(i) }}</p>
               </td>
               <td class="pl-3 text-center">
                 <div class="iconwrap">
                   <button
                     class="btn btn-action"
                     title="{{ 'global_detail' | translate }}"
-                    (click)="detail(item)"
+                    (click)="handleGoToDetailPage(item)"
                   >
                     <span class="mdi mdi-eye text-success"></span>
                   </button>
-                  <!-- <div *ngFor="let item of item?.nextProcStepLinks">
-                    <button
-                      class="btn btn-action"
-                      (click)="actionDoc(item?.document?.id, item)"
-                      *ngIf="
-                        currentTab == 'unassigned' && item?.nextProcStepLinks
-                      "
-                      title="{{ item?.name }}"
-                      [disabled]="isDisableApproveButton(item, item)"
-                    >
-                      <span
-                        class="{{ item?.styleUI?.icon }}"
-                        [style.color]="item?.styleUI?.backgroundColor"
-                      ></span>
-                    </button>
-                  </div> -->
-                  <!-- <button class="btn btn-action" title="{{'document-reject' | translate}}"
-                                    (click)="reject(row?.document?.id)"><span
-                                        class="mdi mdi-close-circle text-danger"></span></button> -->
                   <ng-container *ngIf="currentTab == 'unassigned'">
                     <ng-container
                       *ngFor="let nextProcStepLink of item?.nextProcStepLinks"
@@ -135,27 +68,17 @@
                       >
                         <span
                           class="{{
-                            nextProcStepLink?.styleUI?.icon
-                          }} text-success"
+                            getStyle(nextProcStepLink?.styleUI)?.icon
+                          }}"
+                          [style.color]="
+                            getStyle(nextProcStepLink?.styleUI)?.backgroundColor
+                          "
                         ></span>
                       </button>
                     </ng-container>
                   </ng-container>
                 </div>
               </td>
-              <!-- <td
-                class="text-center"
-                *ngIf="currentTab == 'unassigned'"
-                scope="col"
-              >
-                <input
-                  type="checkbox"
-                  [checked]="checkBox(item)"
-                  #checkRow
-                  (change)="onCheck(item, checkRow.checked)"
-                  name="docCheckbox"
-                />
-              </td> -->
               <ng-container *ngFor="let objField of filterObjFields()">
                 <td class="text-center">
                   <app-content-view
@@ -168,17 +91,17 @@
           </tbody>
         </table>
       </perfect-scrollbar>
-      <div class="mt-2" *ngIf="totalDocs == 0">
+      <div class="mt-2" *ngIf="totalComplainPBDocProcSteps == 0">
         <em class="not-found-content">{{ 'global_not-found' | translate }}</em>
       </div>
     </div>
     <div class="card-footer">
-      <div class="mt-2" *ngIf="totalDocs > 0">
+      <div class="mt-2" *ngIf="totalComplainPBDocProcSteps > 0">
         <ngb-pagination
           [(page)]="page"
-          (pageChange)="changePage($event)"
+          (pageChange)="handleChangePage($event)"
           [pageSize]="pageSize"
-          [collectionSize]="totalDocs"
+          [collectionSize]="totalComplainPBDocProcSteps"
           [boundaryLinks]="true"
           [maxSize]="5"
           [rotate]="true"
@@ -191,11 +114,7 @@
     </div>
   </div>
 </div>
-<app-modal-assign (onClick)="saveAssign($event)"></app-modal-assign>
-<app-modal-assign-complete (onClick)="saveAssign($event)"></app-modal-assign-complete>
-<confirm-modal
-  (onClick)="submit($event)"
-  [title]="title"
-  [content]="subTitle"
-  [type]="modalType"
-></confirm-modal>
+<app-modal-assign (onClick)="handleAssign($event)"></app-modal-assign>
+<app-modal-assign-complete
+  (onClick)="handleAssign($event)"
+></app-modal-assign-complete>

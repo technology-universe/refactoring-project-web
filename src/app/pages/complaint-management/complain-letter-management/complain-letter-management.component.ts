@@ -312,9 +312,9 @@ export class ComplainLetterManagementComponent implements OnInit {
     return Basic.filterObjFields(this.objFields, ObjectFieldShowType.List);
   }
 
-  getIcon(styleUI) {
+  getStyle(styleUI) {
     const style = JSON.parse(styleUI);
-    return style?.icon;
+    return style;
   }
 
   //#endregion
