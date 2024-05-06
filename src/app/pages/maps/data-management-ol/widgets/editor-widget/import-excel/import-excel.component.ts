@@ -105,13 +105,14 @@ export class ImportExcelComponent implements OnInit {
     if (
       this.fileUpload.type ===
       'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'
-    )
+    ) {
       this.activeSubmitImport = false;
-    else {
+    } else {
       this._toastrService.error(
         this._translateService.instant('editor-widget-import_invalid_file')
       );
       this.activeSubmitImport = true;
+      return;
     }
 
     //review file name
