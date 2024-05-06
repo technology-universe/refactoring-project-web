@@ -2,7 +2,7 @@
 <div class="content-wrapper">
     <div class="page-header">
         <h3 class="page-title text-uppercase">
-            <span class="page-title-icon bg-primary text-white mr-2"><i class="mdi mdi-chart-gantt mdi-18px"></i></span>
+            <span class="page-title-icon bg-primary text-white mr-2"><em class="mdi mdi-chart-gantt mdi-18px"></em></span>
             {{'sidebar-menu-form_report_data_confirm' | translate}}
         </h3>
         <nav class="breadcrumb-nav" aria-label="breadcrumb">
@@ -46,7 +46,7 @@
             <div class="card">
                 <div class="row mt-1">     
                     <div class="col-12 text-right">
-                        <span class="badge---badge-success"><b class="font-8">{{'global_amount' | translate }} : {{extraFilter?.length ? extraFilter?.length : 0}}</b></span>
+                        <span class="badge---badge-success"><strong class="font-8">{{'global_amount' | translate }} : {{extraFilter?.length ? extraFilter?.length : 0}}</strong></span>
                     </div>
                     <div class="col-12">
                         <div class="table-responsive">
@@ -93,7 +93,7 @@
                                 </table>
                             </perfect-scrollbar>
                             <div class="mt-2" *ngIf="extraFilter.length == 0">
-                                <i class="not-found-content">{{'global_not-found' | translate}}</i>
+                                <em class="not-found-content">{{'global_not-found' | translate}}</em>
                             </div>
                         </div>
             
