@@ -3,7 +3,7 @@
     <button
       class="btn-action-popup"
       [ngClass]="{ active: selectedSRID === srid.VN2000.code }"
-      (click)="handleSelectSRID('VN2000')"
+      (click)="handleSelectSRID(srid.VN2000.code)"
       title="{{ 'editor-widget-srid_vn2000' | translate }}"
     >
       {{ srid.VN2000.name }}
