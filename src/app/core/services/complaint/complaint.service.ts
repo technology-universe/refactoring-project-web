@@ -61,8 +61,7 @@ export class ComplaintService {
     queryParams?: any
   ) {
     let url = this.mainApiUrl
-      .concat(Constant.COMPLAINANT_CRUD)
-      .replace('/{id}', '')
+      .concat(Constant.COMPLAINANT_LIST)
       .replace('{sortBy}', sortBy)
       .replace('{sortOrder}', sortOrder)
       .replace('{searchKey}', searchKey);
@@ -153,8 +152,7 @@ export class ComplaintService {
     queryParams?: any
   ) {
     let url = this.mainApiUrl
-      .concat(Constant.COMPLAIN_LETTER_CRUD)
-      .replace('/{id}', '')
+      .concat(Constant.COMPLAIN_LETTER_LIST)
       .replace('{sortBy}', sortBy)
       .replace('{sortOrder}', sortOrder)
       .replace('{searchKey}', searchKey);
@@ -252,8 +250,7 @@ export class ComplaintService {
     queryParams?: any
   ) {
     let url = this.pbApiUrl
-      .concat(Constant.COMPLAIN_PB_PROC_STEP_LINK_CRUD)
-      .replace('/{id}', '')
+      .concat(Constant.COMPLAIN_PB_PROC_STEP_LINK_LIST)
       .replace('{sortBy}', sortBy)
       .replace('{sortOrder}', sortOrder)
       .replace('{searchKey}', searchKey);
@@ -351,8 +348,7 @@ export class ComplaintService {
     queryParams?: any
   ) {
     let url = this.pbApiUrl
-      .concat(Constant.COMPLAIN_PB_BASE_STEP_CRUD)
-      .replace('/{id}', '')
+      .concat(Constant.COMPLAIN_PB_BASE_STEP_LIST)
       .replace('{sortBy}', sortBy)
       .replace('{sortOrder}', sortOrder)
       .replace('{searchKey}', searchKey);
@@ -443,8 +439,7 @@ export class ComplaintService {
     queryParams?: any
   ) {
     let url = this.pbApiUrl
-      .concat(Constant.COMPLAIN_PB_PROC_STEP_USER_CRUD)
-      .replace('/{id}', '')
+      .concat(Constant.COMPLAIN_PB_PROC_STEP_USER_LIST)
       .replace('{sortBy}', sortBy)
       .replace('{sortOrder}', sortOrder)
       .replace('{searchKey}', searchKey);
@@ -535,8 +530,7 @@ export class ComplaintService {
     queryParams?: any
   ) {
     let url = this.pbApiUrl
-      .concat(Constant.COMPLAIN_PB_PROC_STEP_CRUD)
-      .replace('/{id}', '')
+      .concat(Constant.COMPLAIN_PB_PROC_STEP_LIST)
       .replace('{sortBy}', sortBy)
       .replace('{sortOrder}', sortOrder)
       .replace('{searchKey}', searchKey);
@@ -557,6 +551,13 @@ export class ComplaintService {
       );
     }
 
+    return this.http.get(url);
+  }
+
+  getComplainPBProcStep(id: string) {
+    const url = this.pbApiUrl
+      .concat(Constant.COMPLAIN_PB_PROC_STEP_CRUD)
+      .replace('{id}', id);
     return this.http.get(url);
   }
 
@@ -627,8 +628,7 @@ export class ComplaintService {
     queryParams?: any
   ) {
     let url = this.pbApiUrl
-      .concat(Constant.COMPLAIN_PB_DOC_PROC_STEP_CRUD)
-      .replace('/{id}', '')
+      .concat(Constant.COMPLAIN_PB_DOC_PROC_STEP_LIST)
       .replace('{sortBy}', sortBy)
       .replace('{sortOrder}', sortOrder)
       .replace('{searchKey}', searchKey);
@@ -689,6 +689,25 @@ export class ComplaintService {
 
   assignComplainPBDocProcStep(data) {
     const url = this.pbApiUrl.concat(Constant.COMPLAIN_PB_DOC_PROC_STEP_ASSIGN);
+    return this.http.post(url, data);
+  }
+
+  acceptComplainPBDocProcStep(data) {
+    const url = this.pbApiUrl.concat(Constant.COMPLAIN_PB_DOC_PROC_STEP_ACCEPT);
+    return this.http.post(url, data);
+  }
+
+  confirmedComplainPBDocProcStep(data) {
+    const url = this.pbApiUrl.concat(
+      Constant.COMPLAIN_PB_DOC_PROC_STEP_CONFIRMED
+    );
+    return this.http.post(url, data);
+  }
+
+  unverifiedComplainPBDocProcStep(data) {
+    const url = this.pbApiUrl.concat(
+      Constant.COMPLAIN_PB_DOC_PROC_STEP_UNVERIFIED
+    );
     return this.http.post(url, data);
   }
 

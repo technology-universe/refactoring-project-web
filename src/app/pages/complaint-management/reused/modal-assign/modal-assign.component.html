@@ -20,7 +20,7 @@
         <span class="red">*</span></label
       >
       <div class="col-lg-8 col-md-7 boxInput">
-        <p>{{ dateAssign | date : 'HH:mm:ss dd/MM/yyyy' }}</p>
+        <p>{{ assignedAt | date : 'HH:mm:ss dd/MM/yyyy' }}</p>
       </div>
     </div>
     <div class="row mb-1 pt-0 pb-0">
@@ -30,7 +30,7 @@
         >{{ 'mover-name' | translate }}: <span class="red">*</span></label
       >
       <div class="col-lg-8 col-md-7 boxInput">
-        <p>{{ moverName }}</p>
+        <p>{{ assigner }}</p>
       </div>
     </div>
     <div class="row mb-1 pt-0 pb-0">
@@ -43,7 +43,7 @@
         [searchId]="'searchWidgetAttributesId'"
         [data]="listAssignee"
         title="---{{ 'document-select-assignee' | translate }}---"
-        (onSelect)="onChangeAssignee($event)"
+        (onSelect)="handleChangeAssignee($event)"
         class="col-lg-8 col-md-7 searchbox"
       ></app-selectbox-w-search-doc>
     </div>
@@ -59,7 +59,7 @@
           class="form-control form-control-lg"
           name="note"
           placeholder="{{ 'document-note' | translate }}"
-          [(ngModel)]="note"
+          [(ngModel)]="assignedNote"
         />
       </div>
     </div>
@@ -68,8 +68,8 @@
     <button
       type="button"
       class="btn btn-success mr-2 p-2"
-      (click)="clickAssign()"
-      [disabled]="isDisabled()"
+      (click)="handleAssign($event)"
+      [disabled]="!assigneeId"
     >
       {{ 'global_submit' | translate }}
     </button>

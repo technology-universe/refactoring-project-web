@@ -15,7 +15,6 @@ import {
 import { CacheConst } from '@app/core/constant/AnyConstant';
 import { Base64 } from '@app/core/lib/encode';
 import { formatDate } from '@angular/common';
-import { assignDocs } from '@app/pages/major-handling/shared/models/document.model';
 import { FileUploadModalComponent } from '@app/reused/file-upload-modal/file-upload-modal.component';
 import { ModalSize } from '@app/shared/enums/modal-size.enum';
 
@@ -31,6 +30,7 @@ export class ComplaintModalAssignCompleteComponent implements OnInit {
   @ViewChild('attachFileModal') _attachFileModal: FileUploadModalComponent;
 
   @Output() onClick = new EventEmitter<object>();
+
   @Input() size: ModalSize;
 
   //#endregion
@@ -41,13 +41,14 @@ export class ComplaintModalAssignCompleteComponent implements OnInit {
 
   //#region Variable
 
-  assignDocs: assignDocs[] = [];
+  assignDocs: any[] = [];
   assigner: string;
   assignedAt: string;
   assigneeId: string = '00000000-0000-0000-0000-000000000000';
   assignedNote: string = '';
   attachedFiles: any[] = [];
   fileType = 'ComplainLetterFile';
+  isLatest: boolean = false;
 
   title: string = '';
   closeResult: string;
@@ -87,13 +88,21 @@ export class ComplaintModalAssignCompleteComponent implements OnInit {
         FileURL: attachedFiles.downloadFileURI,
       })) ?? [];
 
-    const data = {
-      assignDocs: this.assignDocs,
-      assigneeId: this.assigneeId,
-      assignedAt: this.assignedAt,
-      assignedNote: this.assignedNote,
-      files: files,
-    };
+    const data = !this.isLatest
+      ? {
+          assignDocs: this.assignDocs,
+          assigneeId: this.assigneeId,
+          assignedAt: this.assignedAt,
+          assignedNote: this.assignedNote,
+          files: files,
+        }
+      : {
+          documentId: this.assignDocs?.[0]?.documentId,
+          assigneeId: this.assigneeId,
+          assignedAt: this.assignedAt,
+          assignedNote: this.assignedNote,
+          files: files,
+        };
     this.onClick.emit(data);
   }
 
@@ -128,10 +137,11 @@ export class ComplaintModalAssignCompleteComponent implements OnInit {
     }
   }
 
-  open(name, assignDocs) {
+  open(name, assignDocs, isLatest: boolean = false) {
     this.title = name;
     this.assignDocs = assignDocs;
     this.assignedNote = '';
+    this.isLatest = isLatest;
 
     this.modalReference = this._modalService.open(this.modal, {
       ariaLabelledBy: 'modal-basic-title',

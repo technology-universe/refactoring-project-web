@@ -4,12 +4,12 @@ import { Subject } from 'rxjs';
 import { takeUntil } from 'rxjs/operators';
 
 @Component({
-  selector: 'app-submit-department-leader',
-  templateUrl: './submit-department-leader.component.html',
-  styleUrls: ['./submit-department-leader.component.scss'],
+  selector: 'app-complain-doc-proc-step',
+  templateUrl: './complain-doc-proc-step.component.html',
+  styleUrls: ['./complain-doc-proc-step.component.scss'],
 })
-export class SubmitDepartmentLeaderComponent implements OnInit {
-  baseStepCode: string = 'COMPLAIN_LEADER_DEPARMENT_COORDINATE';
+export class ComplainDocProcStepComponent implements OnInit {
+  baseStepCode: string = '';
   destroy$: Subject<void> = new Subject();
 
   constructor(private route: ActivatedRoute) {

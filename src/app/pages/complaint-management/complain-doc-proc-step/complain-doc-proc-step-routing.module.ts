@@ -1,13 +1,13 @@
 import { NgModule } from '@angular/core';
 import { RouterModule, Routes } from '@angular/router';
 import { AuthGuard } from '@core/guard/auth.guard';
-import { SubmitDepartmentLeaderComponent } from './submit-department-leader.component';
+import { ComplainDocProcStepComponent } from './complain-doc-proc-step.component';
 
 const routes: Routes = [
   {
     path: '',
     canActivate: [AuthGuard],
-    component: SubmitDepartmentLeaderComponent,
+    component: ComplainDocProcStepComponent,
   },
 ];
 
@@ -15,4 +15,4 @@ const routes: Routes = [
   imports: [RouterModule.forChild(routes)],
   exports: [RouterModule],
 })
-export class SubmitDepartmentLeaderRoutingModule {}
+export class ComplainDocProcStepRoutingModule {}

@@ -3,7 +3,6 @@ import { CommonModule } from '@angular/common';
 import { SharedModule } from '@shared/shared.module';
 import { ReusedModule } from '@reused/reused.module';
 import { DocumentManagementRoutingModule } from './document-management-routing.module';
-import { DocumentManagementComponent } from './document-management.component';
 import { UpdateComponent } from './update/update.component';
 import { InfoGeneralComponent } from './detail-document/tabs/info-general/info-general.component';
 import { InfoSubmittedComponent } from './detail-document/tabs/info-submitted/info-submitted.component';
@@ -15,7 +14,6 @@ import { ComplaintManagementModule } from '../complaint-management.module';
 
 @NgModule({
   declarations: [
-    DocumentManagementComponent,
     UpdateComponent,
     InfoGeneralComponent,
     InfoSubmittedComponent,

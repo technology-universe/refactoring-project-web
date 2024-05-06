@@ -812,31 +812,41 @@ export const Constant = {
 
     // Complainant
     COMPLAINANT_LIST_PAGING: "Complainant/listPaging?pageIndex={pageIndex}&pageSize={pageSize}&sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}",
+    COMPLAINANT_LIST: "Complainant?sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}",
     COMPLAINANT_CRUD: "Complainant/{id}",
 
     // ComplainLetter
     COMPLAIN_LETTER_LIST_PAGING: "ComplainLetter/listPaging?pageIndex={pageIndex}&pageSize={pageSize}&sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}",
+    COMPLAIN_LETTER_LIST: "ComplainLetter?sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}",
     COMPLAIN_LETTER_CRUD: "ComplainLetter/{id}",
 
     // ComplainPBProcStepLink
     COMPLAIN_PB_PROC_STEP_LINK_LIST_PAGING: "ComplainPBProcStepLink/listPaging?pageIndex={pageIndex}&pageSize={pageSize}&sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}",
+    COMPLAIN_PB_PROC_STEP_LINK_LIST: "ComplainPBProcStepLink?sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}",
     COMPLAIN_PB_PROC_STEP_LINK_CRUD: "ComplainPBProcStepLink/{id}",
 
     // ComplainPBBaseStep
     COMPLAIN_PB_BASE_STEP_LIST_PAGING: "ComplainPBBaseStep/listPaging?pageIndex={pageIndex}&pageSize={pageSize}&sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}",
+    COMPLAIN_PB_BASE_STEP_LIST: "ComplainPBBaseStep?sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}",
     COMPLAIN_PB_BASE_STEP_CRUD: "ComplainPBBaseStep/{id}",
 
     // ComplainPBProcStep
     COMPLAIN_PB_PROC_STEP_LIST_PAGING: "ComplainPBProcStep/listPaging?pageIndex={pageIndex}&pageSize={pageSize}&sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}",
+    COMPLAIN_PB_PROC_STEP_LIST: "ComplainPBProcStep?sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}",
     COMPLAIN_PB_PROC_STEP_CRUD: "ComplainPBProcStep/{id}",
 
     // ComplainPBBaseStepUser
     COMPLAIN_PB_PROC_STEP_USER_LIST_PAGING: "ComplainPBBaseStepUser/listPaging?pageIndex={pageIndex}&pageSize={pageSize}&sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}",
+    COMPLAIN_PB_PROC_STEP_USER_LIST: "ComplainPBBaseStepUser?sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}",
     COMPLAIN_PB_PROC_STEP_USER_CRUD: "ComplainPBBaseStepUser/{id}",
 
     // ComplainPBDocProcStep
     COMPLAIN_PB_DOC_PROC_STEP_LIST_PAGING: "ComplainPBDocProcStep/listPaging?pageIndex={pageIndex}&pageSize={pageSize}&sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}",
+    COMPLAIN_PB_DOC_PROC_STEP_LIST: "ComplainPBDocProcStep?sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}",
     COMPLAIN_PB_DOC_PROC_STEP_CRUD: "ComplainPBDocProcStep/{id}",
     COMPLAIN_PB_DOC_PROC_STEP_GET_ASSIGNEES: "ComplainPBDocProcStep/getAssignees?nextProcStepLinkId={nextProcStepLinkId}",
     COMPLAIN_PB_DOC_PROC_STEP_ASSIGN: "ComplainPBDocProcStep/assign",
+    COMPLAIN_PB_DOC_PROC_STEP_ACCEPT: "ComplainPBDocProcStep/accept",
+    COMPLAIN_PB_DOC_PROC_STEP_CONFIRMED: "ComplainPBDocProcStep/confirmed",
+    COMPLAIN_PB_DOC_PROC_STEP_UNVERIFIED: "ComplainPBDocProcStep/unverified",
 }

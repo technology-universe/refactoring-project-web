@@ -5,11 +5,8 @@ import { Basic } from '@app/core/lib/basic';
 import { CacheAll } from '@app/core/lib/cache';
 import { AuthService } from '@app/core/services/auth/auth.service';
 import { BasicService } from '@app/core/services/basic/basic.service';
-import { DocAssignService } from '@app/pages/major-handling/business-process/doc-assign/reused/service/service-doc-assign.service';
-import { DocumentService } from '@app/pages/major-handling/shared/services/document.service';
 import { ConfirmModalComponent } from '@app/reused/confirm-modal/confirm-modal.component';
 import { ApiReturnModel } from '@app/shared/models/global.model';
-import { TranslateService } from '@ngx-translate/core';
 import { PerfectScrollbarConfigInterface } from 'ngx-perfect-scrollbar';
 import { ToastrService } from 'ngx-toastr';
 import { ComplaintModalAssignComponent } from '../modal-assign/modal-assign.component';
@@ -111,25 +108,40 @@ export class TableBusinessProcessComponent implements OnInit {
     const currentUrl = this._routerService.url?.split('?')?.[0];
     const complainPBDocProcStepId = item?.id;
     const complainLetterId = item?.complainLetter?.id;
-    this._routerService.navigate([`${currentUrl}/document-management/detail`], {
-      queryParams: {},
-      state: {
-        complainPBDocProcStepId: complainPBDocProcStepId,
-        complainLetterId: complainLetterId,
-        isAssigned: this.currentTab !== 'unassigned',
-      },
-    });
+    this._routerService.navigate(
+      [
+        currentUrl,
+        'document-management',
+        complainPBDocProcStepId,
+        complainLetterId,
+      ],
+      {
+        queryParams: {
+          isAssigned: this.currentTab !== 'unassigned',
+        },
+      }
+    );
   }
 
   handleOpenAssignModal($event, nextProcStepLink, item) {
-    const id = nextProcStepLink?.id;
-    if (!id) return;
-    this._getComplainPBProcStepLink(id, nextProcStepLink, item);
+    this._getComplainPBProcStepLink(nextProcStepLink, item);
   }
 
   handleAssign($event) {
     const data = $event;
     if (!data) return;
+    this._assign(data);
+  }
+
+  handleAssignComplete($event) {
+    const data = $event;
+    if (!data) return;
+
+    if (data.documentId) {
+      this._accept(data);
+      return;
+    }
+
     this._assign(data);
   }
 
@@ -157,11 +169,10 @@ export class TableBusinessProcessComponent implements OnInit {
       );
   }
 
-  private _getComplainPBProcStepLink(
-    nextProcStepLinkId,
-    nextProcStepLink,
-    item
-  ) {
+  private _getComplainPBProcStepLink(nextProcStepLink, item) {
+    const nextProcStepLinkId = nextProcStepLink?.id;
+    if (!nextProcStepLinkId) return;
+
     this._complaintService
       .getComplainPBProcStepLink(nextProcStepLinkId)
       .subscribe(
@@ -182,8 +193,9 @@ export class TableBusinessProcessComponent implements OnInit {
               return;
             }
 
-            this._getAssigneeComplainPBDocProcStep(
-              nextProcStepLinkId,
+            const procStepId = procStepLink?.target?.id;
+            this._getComplainPBProcStep(
+              procStepId,
               nextProcStepLink,
               item,
               assignDocs
@@ -199,14 +211,52 @@ export class TableBusinessProcessComponent implements OnInit {
       );
   }
 
+  private _getComplainPBProcStep(
+    procStepId,
+    nextProcStepLink,
+    item,
+    assignDocs
+  ) {
+    this._complaintService.getComplainPBProcStep(procStepId).subscribe(
+      (rs) => {
+        let result = rs as ApiReturnModel;
+        if (result.code == 0) {
+          const procStep = result.data;
+          const baseStep = procStep?.baseStep;
+          const isLatest = baseStep?.code === 'COMPLAIN_DONE';
+
+          if (isLatest) {
+            this.assignCompleteModal.open(
+              nextProcStepLink?.name,
+              assignDocs,
+              isLatest
+            );
+            return;
+          }
+
+          this._getAssigneeComplainPBDocProcStep(
+            nextProcStepLink,
+            item,
+            assignDocs
+          );
+        } else {
+          if (!this._authService.checkInvalidResponse(result))
+            this._toastrService.error(result.message);
+        }
+      },
+      (error) => {
+        this._toastrService.error(error.message);
+      }
+    );
+  }
+
   private _getAssigneeComplainPBDocProcStep(
-    nextProcStepLinkId,
     nextProcStepLink,
     item,
     assignDocs
   ) {
     this._complaintService
-      .getAssigneeComplainPBDocProcStep(nextProcStepLinkId)
+      .getAssigneeComplainPBDocProcStep(nextProcStepLink?.id)
       .subscribe(
         (rs) => {
           let result = rs as ApiReturnModel;
@@ -267,6 +317,29 @@ export class TableBusinessProcessComponent implements OnInit {
 
   private _assign(data) {
     this._complaintService.assignComplainPBDocProcStep(data).subscribe(
+      (rs) => {
+        const result = rs as ApiReturnModel;
+        if (result.code == 0) {
+          if (result.data.totalElements == 1) {
+            this._toastrService.success(result.data.data[0].message);
+          } else this._toastrService.success(result.message);
+
+          this.assignModal?.close();
+          this.assignCompleteModal?.close();
+          this._loadData();
+        } else {
+          if (!this._authService.checkInvalidResponse(result))
+            this._toastrService.error(result.message);
+        }
+      },
+      (error) => {
+        this._toastrService.error(error.message);
+      }
+    );
+  }
+
+  private _accept(data) {
+    this._complaintService.acceptComplainPBDocProcStep(data).subscribe(
       (rs) => {
         const result = rs as ApiReturnModel;
         if (result.code == 0) {

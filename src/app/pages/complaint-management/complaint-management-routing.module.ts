@@ -67,8 +67,8 @@ const routes: Routes = [
       baseStepCode: 'COMPLAIN_LEADER_DEPARMENT_COORDINATE',
     },
     loadChildren: () =>
-      import('./submit-department-leader/submit-department-leader.module').then(
-        (m) => m.SubmitDepartmentLeaderModule
+      import('./complain-doc-proc-step/complain-doc-proc-step.module').then(
+        (m) => m.ComplainDocProcStepModule
       ),
   },
   {
@@ -83,8 +83,8 @@ const routes: Routes = [
       baseStepCode: 'COMPLAIN_LEADER_DEVISION_COORDINATE',
     },
     loadChildren: () =>
-      import('./submit-department-leader/submit-department-leader.module').then(
-        (m) => m.SubmitDepartmentLeaderModule
+      import('./complain-doc-proc-step/complain-doc-proc-step.module').then(
+        (m) => m.ComplainDocProcStepModule
       ),
   },
   {
@@ -98,14 +98,14 @@ const routes: Routes = [
       subBreadcrumb: 'complaint_management-processing_specialist-page-title',
       baseStepCode: 'COMPLAIN_STAFF_EXECUTE',
     },
-    // loadChildren: () =>
-    //   import('./submit-department-leader/submit-department-leader.module').then(
-    //     (m) => m.SubmitDepartmentLeaderModule
-    //   ),
     loadChildren: () =>
-      import('./processing-specialist/processing-specialist.module').then(
-        (m) => m.ProcessingSpecialistModule
+      import('./complain-doc-proc-step/complain-doc-proc-step.module').then(
+        (m) => m.ComplainDocProcStepModule
       ),
+    // loadChildren: () =>
+    //   import('./processing-specialist/processing-specialist.module').then(
+    //     (m) => m.ProcessingSpecialistModule
+    //   ),
   },
   {
     path: 'resolving-complaint',
