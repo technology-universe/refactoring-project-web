@@ -247,8 +247,6 @@ export class BackupDataComponent implements OnInit {
             this.data.periodicMinute = this.taskDetail.periodicMinute;
             this.data.weekly_day = '1';
             this.data.monthly_day = this.today;
-            // Thời gian thực thi
-            this.data.time = this.data.time;
           }
 
           this.actionFormGroup.setValue({

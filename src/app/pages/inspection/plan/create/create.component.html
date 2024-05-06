@@ -88,8 +88,8 @@
                                             <span class="ml-4">{{fileUploaded.length}} {{'global_view_uploaded_file' |
                                                 translate}}</span>
                                             <button (click)="openUploadFileModal()" class="btn btn-icon btn-info text-light"
-                                                title="{{'digitized-records_upload_file' | translate}}"><i
-                                                    class="mdi mdi-upload"></i></button>
+                                                title="{{'digitized-records_upload_file' | translate}}"><em
+                                                    class="mdi mdi-upload"></em></button>
                                         </div>
                                     </div>
                             </div>
@@ -101,11 +101,11 @@
                 <div class="d-flex justify-content-center align-items-center">
                     <div class="text-right">
                         <button class="btn btn-primary mb-2" (click)="handleDownloadExcelSample($event)">
-                            <i class="mdi mdi-download"></i>
+                            <em class="mdi mdi-download"></em>
                             {{"create_document_tool-file_management-download_template"| translate}}
                         </button>
                         <button class="btn btn-warning mb-2" (click)="handleClearSelectFile(fileInput)">
-                            <i class="mdi mdi-reload"></i>
+                            <em class="mdi mdi-reload"></em>
                             {{"global_refresh"| translate}}
                         </button>
                     </div>
