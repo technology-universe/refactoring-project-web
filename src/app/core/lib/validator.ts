@@ -311,7 +311,7 @@ export class Validator{
 
   public static CoordinateValidator: ValidatorFn = (control: AbstractControl) => {
     let type = control.value;
-    let valid = !isNaN(parseFloat(type));
+    let valid = !isNaN(Number(type));
     if (!valid) {
       return  {
         'invalid': { value: 'Invalid Coordinates' }
