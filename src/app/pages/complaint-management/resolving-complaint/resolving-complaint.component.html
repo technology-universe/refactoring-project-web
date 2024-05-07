@@ -68,6 +68,13 @@
                   >
                     <button
                       class="btn btn-action"
+                      title="{{ 'global_detail' | translate }}"
+                      (click)="handleOpenDetailModal($event, item)"
+                    >
+                      <span class="mdi mdi-eye text-success"></span>
+                    </button>
+                    <button
+                      class="btn btn-action"
                       (click)="
                         handleOpenAssignModal(
                           $event,
@@ -137,3 +144,4 @@
 <app-modal-assign-by-type
   (onClick)="handleSubmit($event)"
 ></app-modal-assign-by-type>
+<resolving-complaint-detail></resolving-complaint-detail>

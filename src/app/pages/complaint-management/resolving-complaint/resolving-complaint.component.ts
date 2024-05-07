@@ -16,6 +16,7 @@ import { CacheAll } from '@app/core/lib/cache';
 import { CacheConst } from '@app/core/constant/AnyConstant';
 import { ComplainType } from '@app/shared/enums/complain-type.enum';
 import { ComplaintModalAssignByTypeComponent } from '../reused/modal-assign-by-type/modal-assign-by-type.component';
+import { DetailComponent } from './detail/detail.component';
 
 @Component({
   selector: 'app-resolving-complaint',
@@ -25,6 +26,7 @@ import { ComplaintModalAssignByTypeComponent } from '../reused/modal-assign-by-t
 export class ResolvingComplaintComponent implements OnInit {
   //#region Input, Output
 
+  @ViewChild(DetailComponent) detailModal: DetailComponent;
   @ViewChild(ComplaintModalAssignByTypeComponent)
   assignModal: ComplaintModalAssignByTypeComponent;
 
@@ -98,6 +100,12 @@ export class ResolvingComplaintComponent implements OnInit {
   handleChangePage($event) {
     this.page = $event as number;
     this._getListPagingComplainLetter();
+  }
+
+  handleOpenDetailModal($event, data) {
+    const id = data?.id;
+    if (!id) return;
+    this.detailModal.open(this.objFields, id);
   }
 
   handleSubmit($event) {
