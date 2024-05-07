@@ -102,10 +102,6 @@ const routes: Routes = [
       import('./complain-doc-proc-step/complain-doc-proc-step.module').then(
         (m) => m.ComplainDocProcStepModule
       ),
-    // loadChildren: () =>
-    //   import('./processing-specialist/processing-specialist.module').then(
-    //     (m) => m.ProcessingSpecialistModule
-    //   ),
   },
   {
     path: 'resolving-complaint',

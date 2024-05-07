@@ -1,29 +1,139 @@
-<!-- <div class="card">
-  <div class="card-body">
-    <div class="mt-4">
-      <status-doc-id></status-doc-id>
+<div class="detail-modal">
+  <div class="row">
+    <div class="col-12">
+      <div class="group-right-items row">
+        <form class="app-search mr-2">
+          <div class="position-relative">
+            <searchbox
+              [id]="'searchEnterprise'"
+              [value]="searchKey"
+              (onSearch)="handleSearch($event)"
+            ></searchbox>
+          </div>
+        </form>
+      </div>
     </div>
-    <ngb-tabset #tabset="ngbTabset" (tabChange)="handleChangeTab($event)">
-      <ngb-tab id="resolve">
-        <ng-template ngbTabTitle>
-          {{ 'global_resolve' | translate }}
-        </ng-template>
-        <ng-template ngbTabContent>
-          <table-business-process
-            [currBaseStepCode]="baseStepCode"
-          ></table-business-process
-        ></ng-template>
-      </ngb-tab>
-      <ngb-tab id="unresolve">
-        <ng-template ngbTabTitle>
-          {{ 'global_unresolve' | translate }}
-        </ng-template>
-        <ng-template ngbTabContent>
-          <table-business-process
-            [prevBaseStepCode]="baseStepCode"
-          ></table-business-process
-        ></ng-template>
-      </ngb-tab>
-    </ngb-tabset>
   </div>
-</div> -->
+
+  <div class="row">
+    <div class="col-12 text-right">
+      <span class="badge---badge-success"
+        ><strong class="font-8"
+          >{{ 'global_amount' | translate }} : {{ numOfPage }}</strong
+        ></span
+      >
+    </div>
+    <div class="col-12">
+      <div class="table-responsive">
+        <perfect-scrollbar
+          [config]="scrollbarConfig"
+          style="height: calc(100vh - 18em)"
+          *ngIf="data.length > 0"
+        >
+          <table class="table table-hover">
+            <thead class="table-light header-table-fix">
+              <tr class="text-center">
+                <th class="middle-vertical index-col">
+                  {{ 'global_order_num-min' | translate }}
+                </th>
+                <th class="middle-vertical action-col">
+                  {{ 'global_action' | translate }}
+                </th>
+                <ng-container *ngFor="let objField of filterObjFields()">
+                  <th class="middle-vertical field-col">
+                    {{ objField.name }}
+                  </th>
+                </ng-container>
+              </tr>
+            </thead>
+            <tbody>
+              <ng-container *ngFor="let item of data; let i = index">
+                <tr class="text-center">
+                  <td
+                    [attr.rowspan]="
+                      item.targets && item.targets.length > 0
+                        ? item.targets.length
+                        : 1
+                    "
+                  >
+                    <b>{{ calcOrderNum(i) }}</b>
+                  </td>
+                  <td
+                    [attr.rowspan]="
+                      item.targets && item.targets.length > 0
+                        ? item.targets.length
+                        : 1
+                    "
+                    class=""
+                  >
+                    <button
+                      class="btn btn-action"
+                      (click)="
+                        handleOpenAssignModal(
+                          $event,
+                          item,
+                          ComplainType.Confirmed
+                        )
+                      "
+                      title="{{
+                        'complaint_management-resolving_complaint-confirmed_button-title'
+                          | translate
+                      }}"
+                    >
+                      <span class="mdi mdi-file-check text-success"></span>
+                    </button>
+                    <button
+                      class="btn btn-action"
+                      (click)="
+                        handleOpenAssignModal(
+                          $event,
+                          item,
+                          ComplainType.Unverified
+                        )
+                      "
+                      title="{{
+                        'complaint_management-resolving_complaint-unverified_button-title'
+                          | translate
+                      }}"
+                    >
+                      <span class="mdi mdi-file-question text-primary"></span>
+                    </button>
+                  </td>
+                  <ng-container *ngFor="let objField of filterObjFields()">
+                    <td class="text-center">
+                      <app-content-view
+                        [objField]="objField"
+                        [data]="item"
+                      ></app-content-view>
+                    </td>
+                  </ng-container>
+                </tr>
+              </ng-container>
+            </tbody>
+          </table>
+        </perfect-scrollbar>
+        <div class="mt-2" *ngIf="data.length == 0">
+          <em class="not-found-content">{{
+            'global_not-found' | translate
+          }}</em>
+        </div>
+        <ngb-pagination
+          *ngIf="data?.length > 0"
+          [(page)]="page"
+          [pageSize]="pageSize"
+          (pageChange)="handleChangePage($event)"
+          [collectionSize]="numOfPage"
+          [boundaryLinks]="true"
+          aria-label="Default pagination"
+          class="pt-1 pagination-rounded d-flex justify-content-end"
+          [maxSize]="5"
+          [rotate]="true"
+          [ellipses]="false"
+        ></ngb-pagination>
+      </div>
+    </div>
+  </div>
+</div>
+<app-modal-assign-by-type
+  (onClick)="handleSubmit($event)"
+></app-modal-assign-by-type>

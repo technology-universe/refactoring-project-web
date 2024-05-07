@@ -7,6 +7,7 @@ import { AutoFormModule } from '@app/reused/auto-form/auto-form.module';
 import { StatusDocIdComponent } from './reused/status-doc-id/status-doc.component';
 import { TableBusinessProcessComponent } from './reused/table-business-process/table-business-process.component';
 import { ComplaintModalAssignComponent } from './reused/modal-assign/modal-assign.component';
+import { ComplaintModalAssignByTypeComponent } from './reused/modal-assign-by-type/modal-assign-by-type.component';
 import { ComplaintSelectboxWSearchForDocComponent } from './reused/selectbox-w-search/selectbox-w-search.component';
 import { ComplaintModalAssignCompleteComponent } from './reused/modal-assign-complete/modal-assign-complete.component';
 
@@ -16,6 +17,7 @@ import { ComplaintModalAssignCompleteComponent } from './reused/modal-assign-com
     TableBusinessProcessComponent,
     ComplaintModalAssignComponent,
     ComplaintModalAssignCompleteComponent,
+    ComplaintModalAssignByTypeComponent,
     ComplaintSelectboxWSearchForDocComponent,
   ],
   imports: [
@@ -30,6 +32,7 @@ import { ComplaintModalAssignCompleteComponent } from './reused/modal-assign-com
     TableBusinessProcessComponent,
     ComplaintModalAssignComponent,
     ComplaintModalAssignCompleteComponent,
+    ComplaintModalAssignByTypeComponent,
     ComplaintSelectboxWSearchForDocComponent,
   ],
 })
