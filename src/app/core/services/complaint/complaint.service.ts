@@ -711,5 +711,12 @@ export class ComplaintService {
     return this.http.post(url, data);
   }
 
+  discussComplainPBDocProcStep(data) {
+    const url = this.pbApiUrl.concat(
+      Constant.COMPLAIN_PB_DOC_PROC_STEP_DISCUSS
+    );
+    return this.http.post(url, data);
+  }
+
   //#endregion
 }

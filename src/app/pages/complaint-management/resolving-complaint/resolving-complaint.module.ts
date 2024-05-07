@@ -5,11 +5,10 @@ import { ReusedModule } from '@reused/reused.module';
 import { ResolvingComplaintRoutingModule } from './resolving-complaint-routing.module';
 import { ResolvingComplaintComponent } from './resolving-complaint.component';
 import { ComplaintManagementModule } from '../complaint-management.module';
-import { DetailComponent } from './detail/detail.component';
 import { AutoFormModule } from '@app/reused/auto-form/auto-form.module';
 
 @NgModule({
-  declarations: [ResolvingComplaintComponent, DetailComponent],
+  declarations: [ResolvingComplaintComponent],
   imports: [
     CommonModule,
     SharedModule,

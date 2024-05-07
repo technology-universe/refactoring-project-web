@@ -10,11 +10,13 @@ import { ComplaintModalAssignComponent } from './reused/modal-assign/modal-assig
 import { ComplaintModalAssignByTypeComponent } from './reused/modal-assign-by-type/modal-assign-by-type.component';
 import { ComplaintSelectboxWSearchForDocComponent } from './reused/selectbox-w-search/selectbox-w-search.component';
 import { ComplaintModalAssignCompleteComponent } from './reused/modal-assign-complete/modal-assign-complete.component';
+import { ModalDetailComponent } from './reused/modal-detail/modal-detail.component';
 
 @NgModule({
   declarations: [
     StatusDocIdComponent,
     TableBusinessProcessComponent,
+    ModalDetailComponent,
     ComplaintModalAssignComponent,
     ComplaintModalAssignCompleteComponent,
     ComplaintModalAssignByTypeComponent,
@@ -30,6 +32,7 @@ import { ComplaintModalAssignCompleteComponent } from './reused/modal-assign-com
   exports: [
     StatusDocIdComponent,
     TableBusinessProcessComponent,
+    ModalDetailComponent,
     ComplaintModalAssignComponent,
     ComplaintModalAssignCompleteComponent,
     ComplaintModalAssignByTypeComponent,

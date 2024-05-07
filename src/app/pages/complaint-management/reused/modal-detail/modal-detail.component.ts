@@ -15,11 +15,11 @@ import { ComplaintService } from '@app/core/services/complaint/complaint.service
 import { ToastrService } from 'ngx-toastr';
 import { AuthService } from '@app/core/services/auth/auth.service';
 @Component({
-  selector: 'resolving-complaint-detail',
-  templateUrl: './detail.component.html',
-  styleUrls: ['./detail.component.scss'],
+  selector: 'modal-detail',
+  templateUrl: './modal-detail.component.html',
+  styleUrls: ['./modal-detail.component.scss'],
 })
-export class DetailComponent implements OnInit {
+export class ModalDetailComponent implements OnInit {
   //#region Input, Output
 
   @ViewChild('actionLinkTableMngModal') modal: any;

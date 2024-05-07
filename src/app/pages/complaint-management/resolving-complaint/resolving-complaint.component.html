@@ -87,7 +87,7 @@
                           | translate
                       }}"
                     >
-                      <span class="mdi mdi-file-check text-success"></span>
+                      <span class="mdi mdi-file-check text-primary"></span>
                     </button>
                     <button
                       class="btn btn-action"
@@ -103,7 +103,7 @@
                           | translate
                       }}"
                     >
-                      <span class="mdi mdi-file-question text-primary"></span>
+                      <span class="mdi mdi-file-question text-warning"></span>
                     </button>
                   </td>
                   <ng-container *ngFor="let objField of filterObjFields()">
@@ -144,4 +144,4 @@
 <app-modal-assign-by-type
   (onClick)="handleSubmit($event)"
 ></app-modal-assign-by-type>
-<resolving-complaint-detail></resolving-complaint-detail>
+<modal-detail></modal-detail>

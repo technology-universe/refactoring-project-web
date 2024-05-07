@@ -13,9 +13,9 @@ import { ComplaintModalAssignComponent } from '../reused/modal-assign/modal-assi
 import { ComplaintService } from '@app/core/services/complaint/complaint.service';
 import { Basic } from '@app/core/lib/basic';
 import { ObjectFieldShowType } from '@app/shared/enums/object-field-show-type.enum';
-import { DetailComponent } from './detail/detail.component';
 import { CacheAll } from '@app/core/lib/cache';
 import { CacheConst } from '@app/core/constant/AnyConstant';
+import { ModalDetailComponent } from '../reused/modal-detail/modal-detail.component';
 
 @Component({
   selector: 'app-complain-letter-management',
@@ -26,7 +26,7 @@ export class ComplainLetterManagementComponent implements OnInit {
   //#region Input, Output
 
   @ViewChild(CreateComponent) actionModal: CreateComponent;
-  @ViewChild(DetailComponent) detailModal: DetailComponent;
+  @ViewChild(ModalDetailComponent) detailModal: ModalDetailComponent;
   @ViewChild(ConfirmModalComponent) deleteModal: ConfirmModalComponent;
   @ViewChild(ComplaintModalAssignComponent)
   assignModal: ComplaintModalAssignComponent;

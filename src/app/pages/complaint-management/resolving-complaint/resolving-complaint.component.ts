@@ -3,12 +3,9 @@ import { ActivatedRoute } from '@angular/router';
 import { ApiReturnModel, ListPagingModel } from '@shared/models/global.model';
 import { ToastrService } from 'ngx-toastr';
 import { BasicService } from '@core/services/basic/basic.service';
-import { TranslateService } from '@ngx-translate/core';
 import { AuthService } from '@app/core/services/auth/auth.service';
 import { PerfectScrollbarConfigInterface } from 'ngx-perfect-scrollbar';
-import { ConfirmModalComponent } from '@reused/confirm-modal/confirm-modal.component';
 import { LayerListService } from '@app/core/services/layerlist/layerlist.service';
-import { ComplaintModalAssignComponent } from '../reused/modal-assign/modal-assign.component';
 import { ComplaintService } from '@app/core/services/complaint/complaint.service';
 import { Basic } from '@app/core/lib/basic';
 import { ObjectFieldShowType } from '@app/shared/enums/object-field-show-type.enum';
@@ -16,7 +13,7 @@ import { CacheAll } from '@app/core/lib/cache';
 import { CacheConst } from '@app/core/constant/AnyConstant';
 import { ComplainType } from '@app/shared/enums/complain-type.enum';
 import { ComplaintModalAssignByTypeComponent } from '../reused/modal-assign-by-type/modal-assign-by-type.component';
-import { DetailComponent } from './detail/detail.component';
+import { ModalDetailComponent } from '../reused/modal-detail/modal-detail.component';
 
 @Component({
   selector: 'app-resolving-complaint',
@@ -26,7 +23,7 @@ import { DetailComponent } from './detail/detail.component';
 export class ResolvingComplaintComponent implements OnInit {
   //#region Input, Output
 
-  @ViewChild(DetailComponent) detailModal: DetailComponent;
+  @ViewChild(ModalDetailComponent) detailModal: ModalDetailComponent;
   @ViewChild(ComplaintModalAssignByTypeComponent)
   assignModal: ComplaintModalAssignByTypeComponent;
 
@@ -66,7 +63,6 @@ export class ResolvingComplaintComponent implements OnInit {
     private _toastrService: ToastrService,
     private _basicService: BasicService,
     private _activatedRoute: ActivatedRoute,
-    private _translateService: TranslateService,
     private _layerListService: LayerListService,
     private _complaintService: ComplaintService
   ) {
@@ -172,7 +168,7 @@ export class ResolvingComplaintComponent implements OnInit {
         {
           isLatest: true,
           assigneeId: this.userId,
-          status: 6,
+          status: 5,
         }
       )
       .subscribe(

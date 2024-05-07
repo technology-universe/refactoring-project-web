@@ -8,14 +8,12 @@ import { AutoFormModule } from '@app/reused/auto-form/auto-form.module';
 import { CreateComponent } from './create/create.component';
 import { ConfigModalComponent } from './config-modal/config-modal.component';
 import { CheckboxModule } from 'primeng/checkbox';
-import { DetailComponent } from './detail/detail.component';
 import { ComplaintManagementModule } from '../complaint-management.module';
 
 @NgModule({
   declarations: [
     ComplainLetterManagementComponent,
     CreateComponent,
-    DetailComponent,
     ConfigModalComponent,
   ],
   imports: [
