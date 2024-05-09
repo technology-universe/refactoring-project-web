@@ -719,4 +719,103 @@ export class ComplaintService {
   }
 
   //#endregion
+
+  //#region VerificationTeam
+
+  getListPagingVerificationTeam(
+    pageIndex: number = 1,
+    pageSize: number = 10,
+    sortBy: string,
+    sortOrder: string,
+    searchKey: string,
+    queryParams?: any
+  ) {
+    let url = this.mainApiUrl
+      .concat(Constant.VERIFICATION_TEAM_LIST_PAGING)
+      .replace('{pageIndex}', pageIndex?.toString())
+      .replace('{pageSize}', pageSize?.toString())
+      .replace('{sortBy}', sortBy)
+      .replace('{sortOrder}', sortOrder)
+      .replace('{searchKey}', searchKey);
+
+    if (
+      queryParams &&
+      Object.keys(queryParams)?.length > 0 &&
+      Object.values(queryParams)?.filter(
+        (value) => value !== undefined && value !== null
+      )?.length > 0
+    ) {
+      const urlTree = this._router.createUrlTree([''], {
+        queryParams,
+      });
+      const urlTreeSerialize = this._urlSerializer.serialize(urlTree);
+      url = url.concat(
+        urlTreeSerialize.replace('/?', url.indexOf('?') === -1 ? '?' : '&')
+      );
+    }
+
+    return this.http.get(url);
+  }
+
+  getListVerificationTeam(
+    sortBy: string,
+    sortOrder: string,
+    searchKey: string,
+    queryParams?: any
+  ) {
+    let url = this.mainApiUrl
+      .concat(Constant.VERIFICATION_TEAM_CRUD)
+      .replace('/{id}', '')
+      .replace('{sortBy}', sortBy)
+      .replace('{sortOrder}', sortOrder)
+      .replace('{searchKey}', searchKey);
+
+    if (
+      queryParams &&
+      Object.keys(queryParams)?.length > 0 &&
+      Object.values(queryParams)?.filter(
+        (value) => value !== undefined && value !== null
+      )?.length > 0
+    ) {
+      const urlTree = this._router.createUrlTree([''], {
+        queryParams,
+      });
+      const urlTreeSerialize = this._urlSerializer.serialize(urlTree);
+      url = url.concat(
+        urlTreeSerialize.replace('/?', url.indexOf('?') === -1 ? '?' : '&')
+      );
+    }
+
+    return this.http.get(url);
+  }
+
+  getVerificationTeam(id: string) {
+    const url = this.mainApiUrl
+      .concat(Constant.VERIFICATION_TEAM_CRUD)
+      .replace('{id}', id);
+    return this.http.get(url);
+  }
+
+  createVerificationTeam(data) {
+    const url = this.mainApiUrl
+      .concat(Constant.VERIFICATION_TEAM_CRUD)
+      .replace('/{id}', '');
+    return this.http.post(url, data);
+  }
+
+  updateVerificationTeam(id: string, data) {
+    const url = this.mainApiUrl
+      .concat(Constant.VERIFICATION_TEAM_CRUD)
+      .replace('{id}', id);
+    return this.http.put(url, data);
+  }
+
+  deleteVerificationTeam(id: string) {
+    const url = this.mainApiUrl
+      .concat(Constant.VERIFICATION_TEAM_CRUD)
+      .replace('{id}', id);
+    return this.http.delete(url);
+  }
+
+  //#endregion
 }

@@ -4119,6 +4119,8 @@
     "complaint_management-resolving_complaint-unverified_modal-content": "Thực hiện xác nhận khiếu nại cần xác minh",
 
     "complaint_management-verification_team_management-page-title": "Quản lý Đoàn/Tổ xác minh",
+    "complaint_management-verification_team_management-complain_letter_view-label": "Đơn khiếu nại",
+    "complaint_management-verification_team_management-member_view-label": "Thành viên","complaint_management-verification_team_management-member_view-empty_title": "Không có thông tin thành viên",
 
     "complaint_management-verify_complaint_content-page-title": "Xác minh nội dung khiếu nại",
     "complaint_management-verify_complaint_content-move_to_dialogue_button-title": "Chuyển đến màn hình đối thoại",

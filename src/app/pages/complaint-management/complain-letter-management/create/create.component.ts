@@ -281,6 +281,8 @@ export class CreateComponent implements OnInit {
     });
     this.modalReference.result.then(
       (result) => {
+        this.attachedFiles = [];
+        this.complainantMembers = [];
         this.closeResult = `Closed with: ${result}`;
       },
       (reason) => {

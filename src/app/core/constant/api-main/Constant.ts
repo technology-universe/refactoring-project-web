@@ -850,4 +850,8 @@ export const Constant = {
     COMPLAIN_PB_DOC_PROC_STEP_CONFIRMED: "ComplainPBDocProcStep/confirmed",
     COMPLAIN_PB_DOC_PROC_STEP_UNVERIFIED: "ComplainPBDocProcStep/unverified",
     COMPLAIN_PB_DOC_PROC_STEP_DISCUSS: "ComplainPBDocProcStep/discuss",
+
+    // VerificationTeam
+    VERIFICATION_TEAM_LIST_PAGING: "VerificationTeam/listPaging?pageIndex={pageIndex}&pageSize={pageSize}&sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}",
+    VERIFICATION_TEAM_CRUD: "VerificationTeam/{id}",
 }
