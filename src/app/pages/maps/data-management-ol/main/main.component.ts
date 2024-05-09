@@ -60,7 +60,7 @@ import { PopupEditorComponent } from '../reused/popup-editor/popup-editor.compon
 import { ExportResultModalComponent } from '../shared/components/export-result-modal/export-result-modal.component';
 import { WidgetType } from '../shared/configs/widget-type.config';
 import TileSource from 'ol/source/Tile';
-import { NgxCaptureComponent, NgxCaptureService } from 'ngx-capture';
+import { NgxCaptureComponent } from 'ngx-capture';
 import { CaptureType } from '@app/core/map/enums/capture-type';
 import html2canvas from 'html2canvas';
 import { BasicService } from '@app/core/services/basic/basic.service';
@@ -69,7 +69,7 @@ import { GlobalVariables } from '@app/core/constant/global-variables';
 import { Subscription, fromEvent } from 'rxjs';
 import { delay } from 'rxjs/operators';
 import { PopupSummaryComponent } from '../reused/popup-summary/popup-summary.component';
-import { BasemapId, BasemapType } from '@app/core/map/enums/basemapId';
+import { BasemapType } from '@app/core/map/enums/basemapId';
 import ImageSource from 'ol/source/Image';
 import ImageLayer from 'ol/layer/Image';
 import { DynamicByAreaService } from '@app/core/services/dynamic/dynamic-by-area.service';
@@ -79,8 +79,6 @@ import { FuncModuleCode } from '@app/shared/enums/func-module-code.enum';
 import { ModelType } from '@app/shared/enums/model-type.enum';
 import { PopupEditorDynamicComponent } from '../reused-dynamic/popup-editor/popup-editor.component';
 import { StatusType } from '@app/shared/enums/status.type.enum';
-import { PermissionType } from '@app/core/services/permission/enums/permission.enum';
-import TileWMS from 'ol/source/TileWMS';
 
 @Component({
   selector: 'app-main',
@@ -1056,6 +1054,9 @@ export class MainComponent implements AfterViewInit {
           const geometry = event.feature.getGeometry();
           const point = geometry as Point;
           const coordinate = point.getCoordinates();
+          const maxResolution = this._singleHighlightLayer.getMaxResolution();
+          const zoom = this._view.getZoomForResolution(maxResolution);
+          this._mapService.goTo(this._view, coordinate, Math.ceil(zoom));
 
           const districtVectorImageSource =
             this._districtVectorImageLayer.getSource();
@@ -1111,6 +1112,11 @@ export class MainComponent implements AfterViewInit {
           const polygon = geometry as Polygon;
           const coordinatesArray = polygon.getCoordinates();
           const extent = polygon.getExtent();
+          const maxResolution = this._singleHighlightLayer.getMaxResolution();
+          const zoom = this._view.getZoomForResolution(maxResolution);
+          const centerCoordinate =
+            this._mapService.getCenterCoordinateOfPolygon(polygon);
+          this._mapService.goTo(this._view, centerCoordinate, Math.ceil(zoom));
 
           const result: MapClickedModel = {
             district: null,
@@ -1210,6 +1216,15 @@ export class MainComponent implements AfterViewInit {
             const lineString = geometry as LineString;
             const coordinatesArray = lineString.getCoordinates();
             const extent = lineString.getExtent();
+            const maxResolution = this._singleHighlightLayer.getMaxResolution();
+            const zoom = this._view.getZoomForResolution(maxResolution);
+            const centerCoordinate =
+              this._mapService.getCenterCoordinate(extent);
+            this._mapService.goTo(
+              this._view,
+              centerCoordinate,
+              Math.ceil(zoom)
+            );
 
             const result: MapClickedModel = {
               district: null,
