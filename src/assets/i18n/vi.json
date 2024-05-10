@@ -4126,7 +4126,9 @@
     "complaint_management-verification_team_management-complain_letter_view-label": "Đơn khiếu nại",
     "complaint_management-verification_team_management-member_role_edit-title": "Vai trò",
     "complaint_management-verification_team_management-member_role_edit-empty-title": "--- Lựa chọn Vai trò ---",
-    "complaint_management-verification_team_management-member_view-label": "Thành viên","complaint_management-verification_team_management-member_view-empty_title": "Không có thông tin thành viên",
+    "complaint_management-verification_team_management-member_view-label": "Thành viên",
+    "complaint_management-verification_team_management-member_view-empty_title": "Không có thông tin thành viên",
+    "complaint_management-verification_team_management-member_view-invalid_leader_title": "Bắt buộc phải có duy nhất một Trưởng đoàn",
 
     "complaint_management-verify_complaint_content-page-title": "Xác minh nội dung khiếu nại",
     "complaint_management-verify_complaint_content-move_to_dialogue_button-title": "Chuyển đến màn hình đối thoại",

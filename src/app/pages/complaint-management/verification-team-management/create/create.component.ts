@@ -33,7 +33,8 @@ export class CreateComponent implements OnInit {
   //#region Input, Output
 
   @ViewChild('actionLinkTableMngModal') modal: any;
-  @ViewChild(ConfigModalComponent) _addComplainantMembers: ConfigModalComponent;
+  @ViewChild(ConfigModalComponent)
+  _addVerificationMemberModal: ConfigModalComponent;
 
   @Input() centerPage: boolean;
   @Input() size: string = ModalSize.LG;
@@ -94,7 +95,7 @@ export class CreateComponent implements OnInit {
       const verificationMembers =
         this.verificationMembers?.map((verificationMember) => ({
           user: { id: verificationMember?.id },
-          position: { code: verificationMember?.position?.code },
+          position: { code: verificationMember?.verificationMemberRole?.code },
         })) ?? [];
       data['verificationMembers'] = verificationMembers;
 
@@ -121,12 +122,12 @@ export class CreateComponent implements OnInit {
     this._returnData = $event;
   }
 
-  handleOpenComplainantModal($event) {
-    this._addComplainantMembers.open(this.verificationMembers);
+  handleOpenVerificationMemberModal($event) {
+    this._addVerificationMemberModal.open(this.verificationMembers);
   }
 
-  handleSaveComplainantModal($event) {
-    this._addComplainantMembers.close();
+  handleSaveVerificationMemberModal($event) {
+    this._addVerificationMemberModal.close();
     this.verificationMembers = $event;
   }
 
@@ -193,7 +194,7 @@ export class CreateComponent implements OnInit {
           this.verificationMembers =
             data?.verificationMembers?.map((verificationMember) => ({
               ...verificationMember?.user,
-              position: verificationMember?.position,
+              verificationMemberRole: verificationMember?.position,
             })) ?? [];
           this.checkActionType(this.actionType);
         } else {

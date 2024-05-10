@@ -5,6 +5,7 @@ import {
   Output,
   EventEmitter,
   ViewChild,
+  ViewEncapsulation,
 } from '@angular/core';
 import {
   NgbModal,
@@ -18,14 +19,16 @@ import { TeamMembersModelShow } from '@app/pages/inspection-v2/shared/models/tea
 import { Basic } from '@app/core/lib/basic';
 import { ObjectFieldShowType } from '@app/shared/enums/object-field-show-type.enum';
 import { LayerListService } from '@app/core/services/layerlist/layerlist.service';
-import { ComplaintService } from '@app/core/services/complaint/complaint.service';
 import { ModalSize } from '@app/shared/enums/modal-size.enum';
 import { PerfectScrollbarConfigInterface } from 'ngx-perfect-scrollbar';
 import { UserService } from '@app/pages/system-management/shared/services/user.service';
+import { MainService } from '@app/core/services/main/main.service';
+import { TranslateService } from '@ngx-translate/core';
 @Component({
   selector: 'config-modal',
   templateUrl: './config-modal.component.html',
   styleUrls: ['./config-modal.component.scss'],
+  encapsulation: ViewEncapsulation.None,
 })
 export class ConfigModalComponent implements OnInit {
   //#region Input, Output
@@ -58,7 +61,9 @@ export class ConfigModalComponent implements OnInit {
   objClassSubCode: string = '';
   objFields: any[] = [];
   data: any[] = [];
-  selectedComplainantIds: string[] = [];
+  verificationMemberRoles: any[] = [];
+  selectedVerificationMembers: any[] = [];
+  selectedVerificationMemberIds: string[] = [];
 
   //#endregion
 
@@ -67,10 +72,11 @@ export class ConfigModalComponent implements OnInit {
   constructor(
     private _authService: AuthService,
     private _toastrService: ToastrService,
+    private _translateService: TranslateService,
     private _modalService: NgbModal,
     private _layerListService: LayerListService,
-    private _complaintService: ComplaintService,
-    private _userService: UserService
+    private _userService: UserService,
+    private _mainService: MainService
   ) {
     if (!this.size) this.size = ModalSize.LG;
   }
@@ -81,6 +87,7 @@ export class ConfigModalComponent implements OnInit {
 
   ngOnInit(): void {
     this._getObjField();
+    this._getVerificationMemberRole();
   }
 
   //#endregion
@@ -88,21 +95,39 @@ export class ConfigModalComponent implements OnInit {
   //#region Event
 
   handleCheckAll($event) {
-    this.selectedComplainantIds = $event.checked
+    this.selectedVerificationMemberIds = $event.checked
       ? this.data?.map((item) => item.id)
       : [];
   }
 
   handleSubmit($event) {
     const result = this.data?.filter((item) =>
-      this.selectedComplainantIds.includes(item.id)
+      this.selectedVerificationMemberIds.includes(item.id)
     );
+
+    const teamLeader = result?.filter(
+      (item) => item?.verificationMemberRole?.code === 'TD'
+    );
+
+    if (teamLeader?.length !== 1) {
+      this._toastrService.error(
+        this._translateService.instant(
+          'complaint_management-verification_team_management-member_view-invalid_leader_title'
+        )
+      );
+      return;
+    }
+
     this.onSave.emit(result);
   }
 
   handleSearch($event) {
     this.searchKey = $event.search_string;
     this._getListUser();
+  }
+
+  handleSelectVerificationMemberRole($event, item) {
+    item.verificationMemberRole = $event.data;
   }
 
   //#endregion
@@ -129,12 +154,39 @@ export class ConfigModalComponent implements OnInit {
       );
   }
 
+  private _getVerificationMemberRole() {
+    this._mainService
+      .getSortedListObjTypesByObjClass('InspectionTeamMembers', 'code', 'asc')
+      .subscribe(
+        (rs) => {
+          let result = rs as ApiReturnModel;
+          if (result.code == 0) {
+            this.verificationMemberRoles = result.data;
+          } else {
+            if (!this._authService.checkInvalidResponse(result))
+              this._toastrService.error(result.message);
+          }
+        },
+        (error) => {
+          this._toastrService.error(error.message);
+        }
+      );
+  }
+
   private _getListUser() {
     this._userService.getListUsers(this.searchKey).subscribe(
       (rs) => {
         let result = rs as ApiReturnModel;
         if (result.code == 0) {
           this.data = result.data;
+          this.data = this.data.map((item) => {
+            const verificationMember = this.selectedVerificationMembers.find(
+              (selectedVerificationMember) =>
+                item.id === selectedVerificationMember.id
+            );
+            const result = { ...verificationMember, ...item };
+            return result;
+          });
         } else {
           if (!this._authService.checkInvalidResponse(result))
             this._toastrService.error(result.message);
@@ -150,7 +202,7 @@ export class ConfigModalComponent implements OnInit {
 
   //#region Method
 
-  open(selectedComplainants) {
+  open(selectedVerificationMembers) {
     this.modalReference = this._modalService.open(this.modal, {
       ariaLabelledBy: 'modal-basic-title',
       centered: false,
@@ -165,9 +217,10 @@ export class ConfigModalComponent implements OnInit {
       }
     );
     this.searchKey = '';
-    this.selectedComplainantIds =
-      selectedComplainants?.map(
-        (selectedComplainant) => selectedComplainant.id
+    this.selectedVerificationMembers = selectedVerificationMembers;
+    this.selectedVerificationMemberIds =
+      selectedVerificationMembers?.map(
+        (selectedVerificationMember) => selectedVerificationMember.id
       ) ?? [];
     this._getListUser();
   }
@@ -192,6 +245,19 @@ export class ConfigModalComponent implements OnInit {
 
   calcOrderNum(index: number) {
     return this.pageSize * (this.page - 1) + (index + 1);
+  }
+
+  getVerificationMemberRole(item) {
+    const placeholder =
+      'complaint_management-verification_team_management-member_role_edit-empty-title';
+    if (!item?.verificationMemberRole?.code) return placeholder;
+
+    const result = this.verificationMemberRoles.find(
+      (verificationMemberRole) =>
+        verificationMemberRole.code === item.verificationMemberRole.code
+    );
+
+    return result?.name ?? placeholder;
   }
 
   //#endregion
