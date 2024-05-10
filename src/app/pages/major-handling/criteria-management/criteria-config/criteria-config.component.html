@@ -123,12 +123,12 @@
                                                 <p-treeTableToggler [rowNode]="rowNode"></p-treeTableToggler>
                                             </div>
                                             <div *ngIf="!rowNode.node.parent" class="col-10">
-                                                <span class="tree-content">{{rowData.name}}</span> <br>
-                                                <span class="tree-sub-content">{{rowData.appraisalType.name}}</span>
+                                                <span class="tree-content">{{rowData?.name}}</span> <br>
+                                                <span class="tree-sub-content">{{rowData?.appraisalType?.name}}</span>
                                             </div>
                                             <div *ngIf="rowNode.node.parent" class="col-10 pl-4">
-                                                <span class="tree-content">{{rowData.name}}</span> <br>
-                                                <span class="tree-sub-content">{{rowData.appraisalType.name}}</span>
+                                                <span class="tree-content">{{rowData?.name}}</span> <br>
+                                                <span class="tree-sub-content">{{rowData?.appraisalType?.name}}</span>
                                             </div>
                                         </div>
                                     </td>
