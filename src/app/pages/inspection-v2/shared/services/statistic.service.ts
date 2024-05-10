@@ -210,6 +210,15 @@ export class StatisticService {
         return this.http.get(url);
     }
 
+    getInspectionReport(sortBy: string = 'code', sortOrder: string = 'asc', year: string) {
+        const url = `${this.mainApiUrl}${Constant.GET_INSPECTION_REPORT}`
+            .replace('{sortBy}', sortBy)
+            .replace('{sortOrder}', sortOrder)
+            .replace('{year}', year)
+
+        return this.http.get<any>(url)
+    }
+
     generatePdf(table) {
         jsPdfTable.openSanFont();
         jsPdfTable.openSanBold();

@@ -375,6 +375,7 @@
     "sidebar-menu-statistic": "Báo cáo thống kê",
     "sidebar-menu-statistic_data": "Dữ liệu",
     "sidebar-menu-statistic_data_inspection": "Dữ liệu thanh tra",
+    "sidebar-menu-report_data_inspection": "Dữ liệu cuộc thanh tra",
     "sidebar-menu-statistic_profile_license": "Hồ sơ - Giấy phép",
     "sidebar-menu-statistic_sample": "Mẫu báo cáo",
     "sidebar-menu-business_report": "Báo cáo doanh nghiệp",
@@ -4055,6 +4056,7 @@
     "inspection-result-target-code": "Mã đối tượng",
     "inspection-result-target-address": "Địa chỉ",
     "inspection-criminal-sign-report": "Biên bản bàn giao có dấu hiệu tội phạm",
+    "inspection-btn-report": "Xuất báo cáo",
     "inspection-criminal-sign-doc": "Hồ sơ bàn giao",
     "inspection-criminal-sign-doc-add": "Thêm hồ sơ",
     "inspection-criminal-sign-doc-name": "Tên tài liệu",
@@ -4065,6 +4067,8 @@
     "inspection-discipline-doc": "Biên bản kỷ luật",
     "inspection-discipline-user": "Cá nhân bị kỷ luật",
     "inspection-discipline-user-select": "---Chọn cá nhân bị kỷ luật---",
+    "error-export-excel": "Lỗi xuất file excel, vui lòng liên hệ Quản trị viên",
+    
     "category-level-3-select": "--- Chọn Phường/Xã ---",
     "category-inspection-field_category_title": "Lĩnh vực thanh tra",
     "category-inspection-field-name": "Tên lĩnh vực thanh tra",
@@ -4120,6 +4124,8 @@
 
     "complaint_management-verification_team_management-page-title": "Quản lý Đoàn/Tổ xác minh",
     "complaint_management-verification_team_management-complain_letter_view-label": "Đơn khiếu nại",
+    "complaint_management-verification_team_management-member_role_edit-title": "Vai trò",
+    "complaint_management-verification_team_management-member_role_edit-empty-title": "--- Lựa chọn Vai trò ---",
     "complaint_management-verification_team_management-member_view-label": "Thành viên","complaint_management-verification_team_management-member_view-empty_title": "Không có thông tin thành viên",
 
     "complaint_management-verify_complaint_content-page-title": "Xác minh nội dung khiếu nại",

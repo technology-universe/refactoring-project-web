@@ -15,7 +15,10 @@ import { SelectboxWSearchComponent } from '@app/reused/selectbox-w-search/select
 import { NgbDateParserFormatter, NgbDateStruct } from '@ng-bootstrap/ng-bootstrap';
 import { Injectable } from '@angular/core';
 import { StatisticService } from '../../shared/services/statistic.service';
-import { dataCreateApi, inspectionField, layer } from '../../shared/models/models';
+import { dataCreateApi, inspectionField, inspectionReportApi, inspectionReportTitle, layer } from '../../shared/models/models';
+import { Workbook } from 'exceljs';
+import * as fs from 'file-saver';
+import * as XLSX from 'xlsx';
 
 const moment = _moment;
 function padNumber(value: number | null) {
@@ -99,6 +102,10 @@ export class MainComponent implements OnInit {
         {
             code: 1,
             name: "Kết quả thanh tra theo năm"
+        },
+        {
+            code: 2,
+            name: "Kết quả cuộc thanh tra đến năm"
         }
     ];
 
@@ -127,7 +134,9 @@ export class MainComponent implements OnInit {
     areaSatistic: any;
     critrrionSatistic: any;
     showOrHiden: boolean;
-
+    isShowInspectionReport: boolean = false;
+    dataExportReport: inspectionReportApi [];
+    dataInspectionReportTitle: inspectionReportTitle[];
     validAll: boolean = false;
     validFrom = {
         require: false,
@@ -164,6 +173,7 @@ export class MainComponent implements OnInit {
         this.showOrHiden = false;
         this.years = this.getyear();
         this.loadListField();
+        this.loadInspectionReportTitle();
         this.dataStatistic = null;
     }
 
@@ -192,6 +202,107 @@ export class MainComponent implements OnInit {
 
     //#region Data
 
+    loadInspectionReportTitle(){
+        this.dataInspectionReportTitle = [
+            {
+              numberOrder: 1,
+              name: '- Số cuộc',
+              inspectionType: 1,
+              childrent: []
+            },
+            {
+              numberOrder: 2,
+              name: '+ Kế hoạch',
+              inspectionType: 1,
+              childrent: []
+            },
+            {
+              numberOrder: 3,
+              name: '+ Đột xuất',
+              inspectionType: 1,
+              childrent: []
+            },
+            {
+              numberOrder: 4,
+              name: '- Số đối tượng được thanh tra',
+              inspectionType: 1,
+              childrent: []
+            },
+            {
+              numberOrder: 5,
+              name: '+ Lĩnh vực',
+              inspectionType: 1,
+              childrent: []
+            },
+            {
+                numberOrder: 6,
+                name: '- Thủ Dầu Một',
+                inspectionType: 1,
+                childrent: []
+            },
+            {
+                numberOrder: 7,
+                name: '- Bàu Bàng',
+                inspectionType: 1,
+                childrent: []
+            },
+            {
+                numberOrder: 8,
+                name: '- Bến Cát',
+                inspectionType: 1,
+                childrent: []
+            },
+            {
+                numberOrder: 9,
+                name: '- Bắc Tân Uyên',
+                inspectionType: 2,
+                childrent: []
+            },
+            {
+                numberOrder: 10,
+                name: '- Dầu Tiếng',
+                inspectionType: 2,
+                childrent: []
+            },
+            {
+                numberOrder: 11,
+                name: '- Dĩ An',
+                inspectionType: 1,
+                childrent: []
+            },
+            {
+                numberOrder: 12,
+                name: '- Thuận An',
+                inspectionType: 1,
+                childrent: []
+            },
+            {
+                numberOrder: 13,
+                name: '- Phú Giáo',
+                inspectionType: 1,
+                childrent: []
+            },
+            {
+                numberOrder: 14,
+                name: '- Tân uyên',
+                inspectionType: 1,
+                childrent: []
+            },
+            {
+                numberOrder: 15,
+                name: '- Kết quả thanh tra',
+                inspectionType: 2,
+                childrent: []
+            },
+            {
+                numberOrder: 16,
+                name: '- Có lập biên bản vi phạm hành chính',
+                inspectionType: 2,
+                childrent: []
+            }
+          ];
+    }
+
     loadListField() {
         this.statistictService.getListInspectionField().subscribe(rs => {
             let result = rs as ApiReturnModel;
@@ -214,11 +325,11 @@ export class MainComponent implements OnInit {
         let url;
         let layer;
         if (data.inspectionType === 1) { // Thành tra chuyên ngành
-            layer = "InspSpecObjectResult"
+            layer = "inspSpecObjectResult"
             url = `fieldCode=${data.fieldCode}&year=${data.year}`;
         }
         if (data.inspectionType === 2) { // Thanh tra hành chính
-            layer = "InspAdmObjectResult"
+            layer = "inspAdmObjectResult"
             url = `year=${data.year}`;
         }
         this.statistictService.getDataTable(layer, "", "", "", "", url, "").subscribe(rs => {
@@ -243,7 +354,33 @@ export class MainComponent implements OnInit {
         })
     }
 
-    
+    exportReport(){
+        this.check();
+        let years = this.selectionYear == 0 ? null : this.selectionYear.toString();
+
+        // let layer;
+        // if (this.selectionInspectionTypeCode === 1) { // Thành tra chuyên ngành
+        //     layer = "SPECIALIZATION";
+        // }
+        // if (this.selectionInspectionTypeCode === 2) { // Thanh tra hành chính
+        //     layer = "ADMINISTRATIVE";
+        // }
+
+        this.statistictService.getInspectionReport('', '', years).subscribe(rs => {
+            let result = rs as ApiReturnModel;
+            if (result.code == 0) {
+                this.dataExportReport = result.data as inspectionReportApi[];
+                this.toast.success(this.translate.instant("statistic_success"));
+                this.exportReportExcel();
+            } else {
+                if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
+                this.dataExportReport = null;
+            }
+        }, error => {
+            this.toast.error(error.message);
+            this.dataExportReport = null;
+        });
+    }
 
     //#endregion
 
@@ -301,6 +438,7 @@ export class MainComponent implements OnInit {
 
     onChangeStatisticType($event) {
         this.selectionStatisticCode = parseInt($event.target.value);
+        this.isShowInspectionReport = this.selectionStatisticCode == 2 ? true : false;
     }
 
     onChangeInspectionType($event) {
@@ -315,6 +453,137 @@ export class MainComponent implements OnInit {
     //#endregion
 
     //#region Method
+
+    exportReportExcel(){
+        if(this.dataExportReport !== null && this.dataExportReport !== undefined){
+            // const XLSX = require('xlsx');
+           try {
+            const headers = [...this.getDistinctYears(this.dataExportReport)];; // Hàm này sẽ trả về một mảng các năm duy nhất.
+            // Khởi tạo workbook và worksheet.
+            const wb = XLSX.utils.book_new();
+            const ws_data =[]; // Tạo dòng tiêu đề với các năm
+
+            // Tạo một bản đồ lưu giữ các cột dựa trên năm
+            let columnsBasedOnYear = headers.reduce((acc, year) => ({...acc, [year]: []}), {});
+
+            // Đối với mỗi report, xác định dữ liệu và đưa vào cột tương ứng
+            this.dataExportReport.forEach(report => {
+                let rowData = this.getDataWithoutYearAndChildren(report);
+                columnsBasedOnYear[report.year].push(...rowData);
+            });
+
+            // Tối đa hóa số lượng dòng dựa trên cột có nhiều giá trị nhất
+            let maxRows = Math.max(...Object.values(columnsBasedOnYear).map(col => (col as any[]).length));
+            let haftOfMaxRows = maxRows/ 2;
+            
+            // Thêm cột "Tổng cộng" vào cuối
+            console.log(columnsBasedOnYear);
+            ws_data.push(['STT','Nội dung','Số liệu theo chu kỳ']);
+            ws_data.push(['','',...headers, 'Tổng cộng']);
+            // Làm đầy các cột còn thiếu dữ liệu và tạo các hàng dữ liệu
+            for (let i = 0; i < maxRows; i++) {
+                let dataSet: any[] = [];
+                let rowTotal = 0;
+                headers.forEach(elm => {
+                    let value;
+                    // Kiểm tra nếu là thanh tra hành chính
+                    if(columnsBasedOnYear[elm][0] == "ADMINISTRATIVE"){
+                        if(i < haftOfMaxRows){
+                             value = columnsBasedOnYear[elm][i + 1] || null;
+                            
+                        }
+                        if(i > haftOfMaxRows){
+                                // dataSet.push(columnsBasedOnYear[elm][i] || null);
+                            value = columnsBasedOnYear[elm][i] || null;
+                        }
+                    }
+                    // Nếu là thanh tra chuyên ngành
+                    else{
+                        if(i > haftOfMaxRows - 1 && columnsBasedOnYear[elm][0] == "SPECIALIZATION"){
+                                value = columnsBasedOnYear[elm][(i) - haftOfMaxRows] || null;
+                        }
+                        else{
+                            value = '';
+                        }
+                    }
+                    rowTotal += isNaN(parseFloat(value)) ? 0 : parseFloat(value);
+                    dataSet.push(value);
+                });
+                
+                // console.log(...headers.map(year => columnsBasedOnYear[year][0] == "ADMINISTRATIVE" || columnsBasedOnYear[year][15] == "SPECIALIZATION"));
+                if( i == 0){
+                    ws_data.push(['1.','Thanh tra chuyên nghành']);
+                }
+                if(i == haftOfMaxRows + 1){
+                    ws_data.push(['2.','Thanh tra hành chính']);
+                }
+                if(i == 5 || i == (haftOfMaxRows + 6)){
+                    ws_data.push(['','+ Địa chỉ']);
+                }
+                if(i < haftOfMaxRows){
+                    ws_data.push(['', this.getReportTitleByOrderNumber(i+1), ...dataSet, rowTotal.toString()]);
+                }
+                if(i > haftOfMaxRows){
+                        ws_data.push(['', this.getReportTitleByOrderNumber((i) - haftOfMaxRows), ...dataSet, rowTotal.toString()]);
+                }
+            }
+            ws_data.splice(haftOfMaxRows + 3, 1);
+            // Thêm dữ liệu vào sheet
+            const ws = XLSX.utils.aoa_to_sheet(ws_data);
+
+            // Định nghĩa các ô cần merge
+            const merge = [
+                { s: { r: 0, c: 2 }, e: { r: 0, c: headers.length + 2 } }
+            ];
+            
+            // Thêm thông tin merge vào worksheet
+            if(!ws['!merges']) ws['!merges'] = [];
+            merge.forEach(m => ws['!merges'].push(m));
+
+            // Tên cột có thể điều chỉnh được độ rộng nếu cần
+            var wscols = [
+                { width: 10 }, // Cột 'STT' giả sử rằng 10 ký tự
+                { width: 35 }, // Cột 'Nội dung'
+                // Thêm các độ rộng cột khác tại đây nếu cần
+            ];
+            ws['!cols'] = wscols;
+            
+
+            XLSX.utils.book_append_sheet(wb, ws, 'Report');
+            
+            // Xuất file Excel
+            XLSX.writeFile(wb, 'Báo cáo cuộc thanh tra.xlsx');
+            this.toast.success("Xuất file Excel thành công");
+        } 
+        catch (error) {
+            this.toast.error(error.message);
+           }
+        }
+    }
+
+
+getDistinctYears(data) {
+    // Tạo ra danh sách năm để tạo các cột
+    let years: any[];
+    years= [...new Set(data.map(item => item.year))];
+    return years;
+  }
+
+  getDataWithoutYearAndChildren(report) {
+    // Lấy ra tất cả keys của đối tượng, trừ 'year' và 'children'
+    const { year, children, ...dataWithoutYearAndChildren } = report;
+    
+    // Trả về một mảng chứa tất cả giá trị của đối tượng đã loại bỏ 'year' và 'children'
+    return Object.values(dataWithoutYearAndChildren);
+  }
+
+  getReportTitleByOrderNumber(orderNum){
+    try {
+        return this.dataInspectionReportTitle.find(s => s.numberOrder == orderNum).name;
+    } catch (error) {
+        return '';
+    }
+  }
 
     getyear() {
         let startYear = 1980;

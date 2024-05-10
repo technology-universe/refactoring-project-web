@@ -28,7 +28,7 @@
                                 <option *ngFor="let item of statisticTypeList" value="{{item.code}}">{{item.name}}</option>
                             </select>
                         </div>
-                        <div class="ml-2 mt-3">
+                        <div class="ml-2 mt-3" *ngIf="!isShowInspectionReport">
                             <h5>{{"statistic-inspection" | translate }}</h5>
                             <select class="form-control custom-select mb-0"
                                 (change)="onChangeInspectionType($event)"
@@ -36,7 +36,7 @@
                                 <option *ngFor="let item of inspectionTypeList" value="{{item.code}}">{{item.name}}</option>
                             </select>
                         </div>
-                        <div *ngIf="selectionInspectionTypeCode === 1" class="ml-2 mt-3">
+                        <div *ngIf="selectionInspectionTypeCode === 1 && !isShowInspectionReport" class="ml-2 mt-3">
                             <h5>{{"statistic-inspection_layer" | translate }}</h5>
                             <selectbox-w-search #statisticInspectionField [searchId]="'searchWidgetAttributesIdReport'" [data]="field"
                                 [title]="selectboxTitle" (onSelect)="onSelectField($event)" class="boxwidth">
@@ -73,8 +73,11 @@
                         <button class="btn btn-success ml-2 mb-2 mr-0" (click)="resetStatistic()">
                             <i class="mdi mdi-refresh"></i> {{"statistic-reset" | translate }}
                         </button>
-                        <button class="btn btn-primary ml-2 mb-2 mr-0" (click)="statistic()" [disabled]="isDisabledStatisticBtn()">
+                        <button *ngIf="!isShowInspectionReport" class="btn btn-primary ml-2 mb-2 mr-0" (click)="statistic()" [disabled]="isDisabledStatisticBtn()">
                             <i class="mdi mdi-chart-arc"></i> {{"statistic-btn-title" | translate }}
+                        </button>
+                        <button *ngIf="isShowInspectionReport" class="btn btn-primary ml-2 mb-2 mr-0" (click)="exportReport()">
+                            <i class="mdi mdi-chart-arc"></i> {{"inspection-btn-report" | translate }}
                         </button>
                     </div>
                 </perfect-scrollbar>
