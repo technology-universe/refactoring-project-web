@@ -183,6 +183,13 @@ export class ComplaintService {
     return this.http.get(url);
   }
 
+  getComplainLetterByCode(code: string) {
+    const url = this.mainApiUrl
+      .concat(Constant.COMPLAIN_LETTER_GET_BY_CODE)
+      .replace('{code}', code);
+    return this.http.get(url);
+  }
+
   createComplainLetter(data) {
     const url = this.mainApiUrl
       .concat(Constant.COMPLAIN_LETTER_CRUD)
@@ -718,6 +725,13 @@ export class ComplaintService {
     return this.http.post(url, data);
   }
 
+  decisionComplainPBDocProcStep(data) {
+    const url = this.pbApiUrl.concat(
+      Constant.COMPLAIN_PB_DOC_PROC_STEP_DECISION
+    );
+    return this.http.post(url, data);
+  }
+
   //#endregion
 
   //#region VerificationTeam
@@ -813,6 +827,402 @@ export class ComplaintService {
   deleteVerificationTeam(id: string) {
     const url = this.mainApiUrl
       .concat(Constant.VERIFICATION_TEAM_CRUD)
+      .replace('{id}', id);
+    return this.http.delete(url);
+  }
+
+  //#endregion
+
+  //#region ComplainMeetingMinutesDiscuss
+
+  getListPagingComplainMeetingMinutesDiscuss(
+    pageIndex: number = 1,
+    pageSize: number = 10,
+    sortBy: string,
+    sortOrder: string,
+    searchKey: string,
+    queryParams?: any
+  ) {
+    let url = this.mainApiUrl
+      .concat(Constant.COMPLAIN_MEETING_MINUTES_DISCUSS_LIST_PAGING)
+      .replace('{pageIndex}', pageIndex?.toString())
+      .replace('{pageSize}', pageSize?.toString())
+      .replace('{sortBy}', sortBy)
+      .replace('{sortOrder}', sortOrder)
+      .replace('{searchKey}', searchKey);
+
+    if (
+      queryParams &&
+      Object.keys(queryParams)?.length > 0 &&
+      Object.values(queryParams)?.filter(
+        (value) => value !== undefined && value !== null
+      )?.length > 0
+    ) {
+      const urlTree = this._router.createUrlTree([''], {
+        queryParams,
+      });
+      const urlTreeSerialize = this._urlSerializer.serialize(urlTree);
+      url = url.concat(
+        urlTreeSerialize.replace('/?', url.indexOf('?') === -1 ? '?' : '&')
+      );
+    }
+
+    return this.http.get(url);
+  }
+
+  getListComplainMeetingMinutesDiscuss(
+    sortBy: string,
+    sortOrder: string,
+    searchKey: string,
+    queryParams?: any
+  ) {
+    let url = this.mainApiUrl
+      .concat(Constant.COMPLAIN_MEETING_MINUTES_DISCUSS_CRUD)
+      .replace('/{id}', '')
+      .replace('{sortBy}', sortBy)
+      .replace('{sortOrder}', sortOrder)
+      .replace('{searchKey}', searchKey);
+
+    if (
+      queryParams &&
+      Object.keys(queryParams)?.length > 0 &&
+      Object.values(queryParams)?.filter(
+        (value) => value !== undefined && value !== null
+      )?.length > 0
+    ) {
+      const urlTree = this._router.createUrlTree([''], {
+        queryParams,
+      });
+      const urlTreeSerialize = this._urlSerializer.serialize(urlTree);
+      url = url.concat(
+        urlTreeSerialize.replace('/?', url.indexOf('?') === -1 ? '?' : '&')
+      );
+    }
+
+    return this.http.get(url);
+  }
+
+  getComplainMeetingMinutesDiscuss(id: string) {
+    const url = this.mainApiUrl
+      .concat(Constant.COMPLAIN_MEETING_MINUTES_DISCUSS_CRUD)
+      .replace('{id}', id);
+    return this.http.get(url);
+  }
+
+  createComplainMeetingMinutesDiscuss(data) {
+    const url = this.mainApiUrl
+      .concat(Constant.COMPLAIN_MEETING_MINUTES_DISCUSS_CRUD)
+      .replace('/{id}', '');
+    return this.http.post(url, data);
+  }
+
+  updateComplainMeetingMinutesDiscuss(id: string, data) {
+    const url = this.mainApiUrl
+      .concat(Constant.COMPLAIN_MEETING_MINUTES_DISCUSS_CRUD)
+      .replace('{id}', id);
+    return this.http.put(url, data);
+  }
+
+  deleteComplainMeetingMinutesDiscuss(id: string) {
+    const url = this.mainApiUrl
+      .concat(Constant.COMPLAIN_MEETING_MINUTES_DISCUSS_CRUD)
+      .replace('{id}', id);
+    return this.http.delete(url);
+  }
+
+  //#endregion
+
+  //#region ComplainMMDiscussMapUser
+
+  getListPagingComplainMMDiscussMapUser(
+    pageIndex: number = 1,
+    pageSize: number = 10,
+    sortBy: string,
+    sortOrder: string,
+    searchKey: string,
+    queryParams?: any
+  ) {
+    let url = this.mainApiUrl
+      .concat(Constant.COMPLAIN_MEETING_MINUTES_DISCUSS_MAP_USER_LIST_PAGING)
+      .replace('{pageIndex}', pageIndex?.toString())
+      .replace('{pageSize}', pageSize?.toString())
+      .replace('{sortBy}', sortBy)
+      .replace('{sortOrder}', sortOrder)
+      .replace('{searchKey}', searchKey);
+
+    if (
+      queryParams &&
+      Object.keys(queryParams)?.length > 0 &&
+      Object.values(queryParams)?.filter(
+        (value) => value !== undefined && value !== null
+      )?.length > 0
+    ) {
+      const urlTree = this._router.createUrlTree([''], {
+        queryParams,
+      });
+      const urlTreeSerialize = this._urlSerializer.serialize(urlTree);
+      url = url.concat(
+        urlTreeSerialize.replace('/?', url.indexOf('?') === -1 ? '?' : '&')
+      );
+    }
+
+    return this.http.get(url);
+  }
+
+  getListComplainMMDiscussMapUser(
+    sortBy: string,
+    sortOrder: string,
+    searchKey: string,
+    queryParams?: any
+  ) {
+    let url = this.mainApiUrl
+      .concat(Constant.COMPLAIN_MEETING_MINUTES_DISCUSS_MAP_USER_CRUD)
+      .replace('/{id}', '')
+      .replace('{sortBy}', sortBy)
+      .replace('{sortOrder}', sortOrder)
+      .replace('{searchKey}', searchKey);
+
+    if (
+      queryParams &&
+      Object.keys(queryParams)?.length > 0 &&
+      Object.values(queryParams)?.filter(
+        (value) => value !== undefined && value !== null
+      )?.length > 0
+    ) {
+      const urlTree = this._router.createUrlTree([''], {
+        queryParams,
+      });
+      const urlTreeSerialize = this._urlSerializer.serialize(urlTree);
+      url = url.concat(
+        urlTreeSerialize.replace('/?', url.indexOf('?') === -1 ? '?' : '&')
+      );
+    }
+
+    return this.http.get(url);
+  }
+
+  getComplainMMDiscussMapUser(id: string) {
+    const url = this.mainApiUrl
+      .concat(Constant.COMPLAIN_MEETING_MINUTES_DISCUSS_MAP_USER_CRUD)
+      .replace('{id}', id);
+    return this.http.get(url);
+  }
+
+  createComplainMMDiscussMapUser(data) {
+    const url = this.mainApiUrl
+      .concat(Constant.COMPLAIN_MEETING_MINUTES_DISCUSS_MAP_USER_CRUD)
+      .replace('/{id}', '');
+    return this.http.post(url, data);
+  }
+
+  updateComplainMMDiscussMapUser(id: string, data) {
+    const url = this.mainApiUrl
+      .concat(Constant.COMPLAIN_MEETING_MINUTES_DISCUSS_MAP_USER_CRUD)
+      .replace('{id}', id);
+    return this.http.put(url, data);
+  }
+
+  deleteComplainMMDiscussMapUser(id: string) {
+    const url = this.mainApiUrl
+      .concat(Constant.COMPLAIN_MEETING_MINUTES_DISCUSS_MAP_USER_CRUD)
+      .replace('{id}', id);
+    return this.http.delete(url);
+  }
+
+  //#endregion
+
+  //#region ComplainMeetingMinutesDiscussResult
+
+  getListPagingComplainMeetingMinutesDiscussResult(
+    pageIndex: number = 1,
+    pageSize: number = 10,
+    sortBy: string,
+    sortOrder: string,
+    searchKey: string,
+    queryParams?: any
+  ) {
+    let url = this.mainApiUrl
+      .concat(Constant.COMPLAIN_MEETING_MINUTES_DISCUSS_RESULT_LIST_PAGING)
+      .replace('{pageIndex}', pageIndex?.toString())
+      .replace('{pageSize}', pageSize?.toString())
+      .replace('{sortBy}', sortBy)
+      .replace('{sortOrder}', sortOrder)
+      .replace('{searchKey}', searchKey);
+
+    if (
+      queryParams &&
+      Object.keys(queryParams)?.length > 0 &&
+      Object.values(queryParams)?.filter(
+        (value) => value !== undefined && value !== null
+      )?.length > 0
+    ) {
+      const urlTree = this._router.createUrlTree([''], {
+        queryParams,
+      });
+      const urlTreeSerialize = this._urlSerializer.serialize(urlTree);
+      url = url.concat(
+        urlTreeSerialize.replace('/?', url.indexOf('?') === -1 ? '?' : '&')
+      );
+    }
+
+    return this.http.get(url);
+  }
+
+  getListComplainMeetingMinutesDiscussResult(
+    sortBy: string,
+    sortOrder: string,
+    searchKey: string,
+    queryParams?: any
+  ) {
+    let url = this.mainApiUrl
+      .concat(Constant.COMPLAIN_MEETING_MINUTES_DISCUSS_RESULT_CRUD)
+      .replace('/{id}', '')
+      .replace('{sortBy}', sortBy)
+      .replace('{sortOrder}', sortOrder)
+      .replace('{searchKey}', searchKey);
+
+    if (
+      queryParams &&
+      Object.keys(queryParams)?.length > 0 &&
+      Object.values(queryParams)?.filter(
+        (value) => value !== undefined && value !== null
+      )?.length > 0
+    ) {
+      const urlTree = this._router.createUrlTree([''], {
+        queryParams,
+      });
+      const urlTreeSerialize = this._urlSerializer.serialize(urlTree);
+      url = url.concat(
+        urlTreeSerialize.replace('/?', url.indexOf('?') === -1 ? '?' : '&')
+      );
+    }
+
+    return this.http.get(url);
+  }
+
+  getComplainMeetingMinutesDiscussResult(id: string) {
+    const url = this.mainApiUrl
+      .concat(Constant.COMPLAIN_MEETING_MINUTES_DISCUSS_RESULT_CRUD)
+      .replace('{id}', id);
+    return this.http.get(url);
+  }
+
+  createComplainMeetingMinutesDiscussResult(data) {
+    const url = this.mainApiUrl
+      .concat(Constant.COMPLAIN_MEETING_MINUTES_DISCUSS_RESULT_CRUD)
+      .replace('/{id}', '');
+    return this.http.post(url, data);
+  }
+
+  updateComplainMeetingMinutesDiscussResult(id: string, data) {
+    const url = this.mainApiUrl
+      .concat(Constant.COMPLAIN_MEETING_MINUTES_DISCUSS_RESULT_CRUD)
+      .replace('{id}', id);
+    return this.http.put(url, data);
+  }
+
+  deleteComplainMeetingMinutesDiscussResult(id: string) {
+    const url = this.mainApiUrl
+      .concat(Constant.COMPLAIN_MEETING_MINUTES_DISCUSS_RESULT_CRUD)
+      .replace('{id}', id);
+    return this.http.delete(url);
+  }
+
+  //#endregion
+
+  //#region ComplainMeetingMinutesDiscussContent
+
+  getListPagingComplainMeetingMinutesDiscussContent(
+    pageIndex: number = 1,
+    pageSize: number = 10,
+    sortBy: string,
+    sortOrder: string,
+    searchKey: string,
+    queryParams?: any
+  ) {
+    let url = this.mainApiUrl
+      .concat(Constant.COMPLAIN_MEETING_MINUTES_DISCUSS_CONTENT_LIST_PAGING)
+      .replace('{pageIndex}', pageIndex?.toString())
+      .replace('{pageSize}', pageSize?.toString())
+      .replace('{sortBy}', sortBy)
+      .replace('{sortOrder}', sortOrder)
+      .replace('{searchKey}', searchKey);
+
+    if (
+      queryParams &&
+      Object.keys(queryParams)?.length > 0 &&
+      Object.values(queryParams)?.filter(
+        (value) => value !== undefined && value !== null
+      )?.length > 0
+    ) {
+      const urlTree = this._router.createUrlTree([''], {
+        queryParams,
+      });
+      const urlTreeSerialize = this._urlSerializer.serialize(urlTree);
+      url = url.concat(
+        urlTreeSerialize.replace('/?', url.indexOf('?') === -1 ? '?' : '&')
+      );
+    }
+
+    return this.http.get(url);
+  }
+
+  getListComplainMeetingMinutesDiscussContent(
+    sortBy: string,
+    sortOrder: string,
+    searchKey: string,
+    queryParams?: any
+  ) {
+    let url = this.mainApiUrl
+      .concat(Constant.COMPLAIN_MEETING_MINUTES_DISCUSS_CONTENT_CRUD)
+      .replace('/{id}', '')
+      .replace('{sortBy}', sortBy)
+      .replace('{sortOrder}', sortOrder)
+      .replace('{searchKey}', searchKey);
+
+    if (
+      queryParams &&
+      Object.keys(queryParams)?.length > 0 &&
+      Object.values(queryParams)?.filter(
+        (value) => value !== undefined && value !== null
+      )?.length > 0
+    ) {
+      const urlTree = this._router.createUrlTree([''], {
+        queryParams,
+      });
+      const urlTreeSerialize = this._urlSerializer.serialize(urlTree);
+      url = url.concat(
+        urlTreeSerialize.replace('/?', url.indexOf('?') === -1 ? '?' : '&')
+      );
+    }
+
+    return this.http.get(url);
+  }
+
+  getComplainMeetingMinutesDiscussContent(id: string) {
+    const url = this.mainApiUrl
+      .concat(Constant.COMPLAIN_MEETING_MINUTES_DISCUSS_CONTENT_CRUD)
+      .replace('{id}', id);
+    return this.http.get(url);
+  }
+
+  createComplainMeetingMinutesDiscussContent(data) {
+    const url = this.mainApiUrl
+      .concat(Constant.COMPLAIN_MEETING_MINUTES_DISCUSS_CONTENT_CRUD)
+      .replace('/{id}', '');
+    return this.http.post(url, data);
+  }
+
+  updateComplainMeetingMinutesDiscussContent(id: string, data) {
+    const url = this.mainApiUrl
+      .concat(Constant.COMPLAIN_MEETING_MINUTES_DISCUSS_CONTENT_CRUD)
+      .replace('{id}', id);
+    return this.http.put(url, data);
+  }
+
+  deleteComplainMeetingMinutesDiscussContent(id: string) {
+    const url = this.mainApiUrl
+      .concat(Constant.COMPLAIN_MEETING_MINUTES_DISCUSS_CONTENT_CRUD)
       .replace('{id}', id);
     return this.http.delete(url);
   }

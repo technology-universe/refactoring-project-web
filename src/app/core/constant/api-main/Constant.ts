@@ -819,6 +819,7 @@ export const Constant = {
     COMPLAIN_LETTER_LIST_PAGING: "ComplainLetter/listPaging?pageIndex={pageIndex}&pageSize={pageSize}&sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}",
     COMPLAIN_LETTER_LIST: "ComplainLetter?sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}",
     COMPLAIN_LETTER_CRUD: "ComplainLetter/{id}",
+    COMPLAIN_LETTER_GET_BY_CODE: "ComplainLetter?code={code}",
 
     // ComplainPBProcStepLink
     COMPLAIN_PB_PROC_STEP_LINK_LIST_PAGING: "ComplainPBProcStepLink/listPaging?pageIndex={pageIndex}&pageSize={pageSize}&sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}",
@@ -850,8 +851,25 @@ export const Constant = {
     COMPLAIN_PB_DOC_PROC_STEP_CONFIRMED: "ComplainPBDocProcStep/confirmed",
     COMPLAIN_PB_DOC_PROC_STEP_UNVERIFIED: "ComplainPBDocProcStep/unverified",
     COMPLAIN_PB_DOC_PROC_STEP_DISCUSS: "ComplainPBDocProcStep/discuss",
+    COMPLAIN_PB_DOC_PROC_STEP_DECISION: "ComplainPBDocProcStep/decision",
 
     // VerificationTeam
     VERIFICATION_TEAM_LIST_PAGING: "VerificationTeam/listPaging?pageIndex={pageIndex}&pageSize={pageSize}&sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}",
     VERIFICATION_TEAM_CRUD: "VerificationTeam/{id}",
+
+    // ComplainMeetingMinutesDiscuss
+    COMPLAIN_MEETING_MINUTES_DISCUSS_LIST_PAGING: "ComplainMeetingMinutesDiscuss/listPaging?pageIndex={pageIndex}&pageSize={pageSize}&sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}",
+    COMPLAIN_MEETING_MINUTES_DISCUSS_CRUD: "ComplainMeetingMinutesDiscuss/{id}",
+
+    // ComplainMMDiscussMapUser
+    COMPLAIN_MEETING_MINUTES_DISCUSS_MAP_USER_LIST_PAGING: "ComplainMMDiscussMapUser/listPaging?pageIndex={pageIndex}&pageSize={pageSize}&sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}",
+    COMPLAIN_MEETING_MINUTES_DISCUSS_MAP_USER_CRUD: "ComplainMMDiscussMapUser/{id}",
+
+    // ComplainMeetingMinutesDiscussResult
+    COMPLAIN_MEETING_MINUTES_DISCUSS_RESULT_LIST_PAGING: "ComplainMeetingMinutesDiscussResult/listPaging?pageIndex={pageIndex}&pageSize={pageSize}&sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}",
+    COMPLAIN_MEETING_MINUTES_DISCUSS_RESULT_CRUD: "ComplainMeetingMinutesDiscussResult/{id}",
+
+    // ComplainMeetingMinutesDiscussContent
+    COMPLAIN_MEETING_MINUTES_DISCUSS_CONTENT_LIST_PAGING: "ComplainMeetingMinutesDiscussContent/listPaging?pageIndex={pageIndex}&pageSize={pageSize}&sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}",
+    COMPLAIN_MEETING_MINUTES_DISCUSS_CONTENT_CRUD: "ComplainMeetingMinutesDiscussContent/{id}",
 }

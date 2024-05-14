@@ -5,15 +5,33 @@ import { ReusedModule } from '@reused/reused.module';
 import { DialogueParticipantManagementRoutingModule } from './dialogue-participant-management-routing.module';
 import { DialogueParticipantManagementComponent } from './dialogue-participant-management.component';
 import { ComplaintManagementModule } from '../complaint-management.module';
+import { CreateComponent } from './create/create.component';
+import { DetailComponent } from './detail/detail.component';
+import { AutoFormModule } from '@app/reused/auto-form/auto-form.module';
+import { CheckboxModule } from 'primeng/checkbox';
+import { DropdownModule } from 'primeng/dropdown';
+import { CreateMemberComponent } from './create-member/create-member.component';
+import { DetailMemberComponent } from './detail-member/detail-member.component';
 
 @NgModule({
-  declarations: [DialogueParticipantManagementComponent],
+  declarations: [
+    DialogueParticipantManagementComponent,
+    CreateComponent,
+    DetailComponent,
+    CreateMemberComponent,
+    DetailMemberComponent,
+  ],
   imports: [
     CommonModule,
     SharedModule,
     ReusedModule,
     DialogueParticipantManagementRoutingModule,
     ComplaintManagementModule,
+    SharedModule,
+    ReusedModule,
+    AutoFormModule,
+    CheckboxModule,
+    DropdownModule,
   ],
 })
 export class DialogueParticipantManagementModule {}

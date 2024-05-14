@@ -4135,9 +4135,23 @@
     "complaint_management-verify_complaint_content-move_to_dialogue_modal-title": "Chuyển đến màn hình đối thoại",
     "complaint_management-verify_complaint_content-move_to_dialogue_modal-content": "Thực hiện chuyển đến màn hình đối thoại",
 
+    "complaint_management-meeting_minutes_discuss_management-page-title": "Quản lý biên bản",
+    "complaint_management-meeting_minutes_discuss_management-view_detail-title": "Thông tin biên bản",
+    "complaint_management-meeting_minutes_discuss_management-view_detail-complain_letter-title": "Thông tin đơn khiếu nại",
+    "complaint_management-meeting_minutes_discuss_management-view_complain_letter_button-title": "Xem đơn khiếu nại",
+
     "complaint_management-dialogue_participant_management-page-title": "Quản lý thành phần tham gia đối thoại",
+    "complaint_management-dialogue_participant_management-create_label-title": "Thành phần tham gia đối thoại",
+    "complaint_management-dialogue_participant_management-delete-title": "Xác nhận xóa thành viên tham gia đối thoại",
+    "complaint_management-dialogue_participant_management-delete-content": "Sau khi xóa, dữ liệu sẽ không thể khôi phục!",
 
     "complaint_management-dialogue_result_management-page-title": "Quản lý kết quả đối thoại",
+    "complaint_management-dialogue_result_management-modal-title": "Quản lý cuộc đối thoại",
+    "complaint_management-dialogue_result_management-button_content-title": "Quản lý cuộc đối thoại",
+    "complaint_management-dialogue_result_management-delete_result-title": "Xác nhận kết quả đối thoại",
+    "complaint_management-dialogue_result_management-delete_result-content": "Sau khi xóa, dữ liệu sẽ không thể khôi phục!",
+    "complaint_management-dialogue_result_management-delete_content-title": "Xác nhận xóa cuộc đối thoại",
+    "complaint_management-dialogue_result_management-delete_content-content": "Sau khi xóa, dữ liệu sẽ không thể khôi phục!",
 
     "complaint_management-resolving_decision_management-page-title": "Quản lý quyết định giải quyết",
     

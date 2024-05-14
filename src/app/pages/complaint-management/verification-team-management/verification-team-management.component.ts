@@ -172,11 +172,7 @@ export class VerificationTeamManagementComponent implements OnInit {
           let result = rs as ApiReturnModel;
           if (result.code == 0) {
             const data = result.data as ListPagingModel;
-            this.data = data.content?.map((item) => {
-              if (item?.complainLetter)
-                item.complainLetter.name = item.complainLetter?.title;
-              return item;
-            });
+            this.data = data.content;
             this.numOfPage = data.totalElements;
           } else {
             if (!this._authService.checkInvalidResponse(result))

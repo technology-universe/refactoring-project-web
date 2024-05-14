@@ -124,7 +124,7 @@ const routes: Routes = [
     component: PageFrameComponent,
     data: {
       title: 'complaint_management-verification_team_management-page-title',
-      icon: 'mdi mdi-file-move',
+      icon: 'mdi mdi-account-multiple',
       breadcrumb: 'complaint_management-page-title',
       subBreadcrumb:
         'complaint_management-verification_team_management-page-title',
@@ -133,6 +133,22 @@ const routes: Routes = [
       import(
         './verification-team-management/verification-team-management.module'
       ).then((m) => m.VerificationTeamManagementModule),
+  },
+  {
+    path: 'meeting-minutes-discuss-management',
+    canLoad: [AuthGuard],
+    component: PageFrameComponent,
+    data: {
+      title: 'complaint_management-meeting_minutes_discuss_management-page-title',
+      icon: 'mdi mdi-file-document-multiple',
+      breadcrumb: 'complaint_management-page-title',
+      subBreadcrumb:
+        'complaint_management-meeting_minutes_discuss_management-page-title',
+    },
+    loadChildren: () =>
+      import(
+        './meeting-minutes-discuss-management/meeting-minutes-discuss-management.module'
+      ).then((m) => m.MeetingMinutesManagementModule),
   },
   {
     path: 'verify-complaint-content',

@@ -273,7 +273,7 @@ export class BasicService {
           return listItem + overItem;
         }
 
-        return data?.name ?? '';
+        return data?.name ?? data?.title ?? '';
     }
   }
 

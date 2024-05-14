@@ -80,8 +80,9 @@ export class AutoFormComponent implements OnInit {
   }
 
   onSelect($event, item) {
+    const valueField = item?.value?.valueField;
     item.value.object = $event;
-    item.value.value = $event ? $event.code ?? $event.Code : $event;
+    item.value.value = $event ? $event.code ?? $event.Code ?? $event?.[valueField] : $event;
   }
 
   getInvalidErrorMessageDateTime(target: HTMLInputElement) {

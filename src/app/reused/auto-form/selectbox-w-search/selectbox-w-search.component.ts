@@ -151,7 +151,8 @@ export class SelectboxSingleChoiceSearchComponent implements OnInit {
         const selectedItem = this.dropdownData.find(
           (element) =>
             element.code == this.currentValue ||
-            element.Code == this.currentValue
+            element.Code == this.currentValue ||
+            element?.[this.field?.valueField] == this.currentValue
         );
         this.title = selectedItem?.name ?? selectedItem?.Name ?? this.title;
       }
