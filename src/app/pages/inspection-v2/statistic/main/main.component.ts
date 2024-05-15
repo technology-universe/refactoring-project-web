@@ -123,7 +123,7 @@ export class MainComponent implements OnInit {
     selectionToDate: string = null;
     selectionMonth: number = null;
     selectionQuarter: number = null;
-    selectionYear: number = new Date().getFullYear();
+    selectionYear: number = null;
     selectionDistrict: string = null;
     selectionWard: string = null;
     selectionWards: string = null;
@@ -264,39 +264,6 @@ export class MainComponent implements OnInit {
         })
     }
 
-    callApi(data) {
-        let url;
-        let layer;
-        if (data.inspectionType === 1) { // Thành tra chuyên ngành
-            layer = "inspSpecObjectResult"
-            url = `fieldCode=${data.fieldCode}&year=${data.year}`;
-        }
-        if (data.inspectionType === 2) { // Thanh tra hành chính
-            layer = "inspAdmObjectResult"
-            url = `year=${data.year}`;
-        }
-        this.statistictService.getDataTable(layer, "", "", "", "", url, "").subscribe(rs => {
-            let result = rs as ApiReturnModel;
-            if (result.code == 0) {
-                this.data = data;
-
-                this.dataStatistic = {
-                    dataStatistic: result.data,
-                    dataAPI: data
-                }
-
-
-                this.toast.success(this.translate.instant("statistic_success"));
-                this.showOrHiden = true;
-            } else {
-                if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
-
-            }
-        }, error => {
-            this.toast.error(error.message);
-        })
-    }
-
     exportReport(){
         this.check();
         let years = this.selectionYear == 0 ? null : this.selectionYear.toString();
@@ -388,6 +355,7 @@ export class MainComponent implements OnInit {
 
     onChangeInspectionType($event) {
         this.selectionInspectionTypeCode = parseInt($event.target.value);
+        this.selectionDataId = "all";
     }
 
     onChangeYear($event) {
@@ -660,8 +628,6 @@ getDistinctYears(data) {
         this.dataStatistic = {
             dataAPI: data
         }
-
-        //this.callApi(data);
     }
 
     check() {
@@ -678,10 +644,11 @@ getDistinctYears(data) {
     }
 
     isDisabledTime() {
-        if (this.selectionDataId != null) {
-            return false
-        }
-        return true
+        // if (this.selectionDataId != null) {
+        //     return false
+        // }
+        // return true
+        return false
     }
 
     isDisabledZone() {
@@ -692,7 +659,7 @@ getDistinctYears(data) {
     }
 
     isDisabledStatisticBtn() {
-        return !this.selectionDataId;
+        return !this.selectionInspectionTypeCode;
     }
 
     open() {

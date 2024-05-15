@@ -147,7 +147,7 @@ export class TabsRecordComponent implements OnInit {
         let url;
         if (this.statistic.inspectionType === 1) { // Thành tra chuyên ngành
             this.objClassCode = "InspSpecObjectResult"
-            url = `fieldCode=${this.statistic.fieldCode}&year=${this.statistic.year}`;
+            url = `fieldsCode=${this.statistic.fieldCode}&year=${this.statistic.year}`;
         }
         if (this.statistic.inspectionType === 2) { // Thanh tra hành chính
             this.objClassCode = "InspAdmObjectResult"
@@ -171,7 +171,7 @@ export class TabsRecordComponent implements OnInit {
             if (error.statusText && error.statusText == "Unknown Error") {
                 this.toast.error(this.translate.instant("globle_system_error"))
             }
-            else this.toast.error(error.statusText);
+            else this.toast.error(error.message);
         });
     }
 
@@ -179,7 +179,7 @@ export class TabsRecordComponent implements OnInit {
         let url;
         if (this.statistic.inspectionType === 1) { // Thành tra chuyên ngành
             this.objClassCode = "InspSpecObjectResult"
-            url = `fieldCode=${this.statistic.fieldCode}&year=${this.statistic.year}`;
+            url = `fieldsCode=${this.statistic.fieldCode}&year=${this.statistic.year}`;
         }
         if (this.statistic.inspectionType === 2) { // Thanh tra hành chính
             this.objClassCode = "InspAdmObjectResult"
@@ -221,7 +221,7 @@ export class TabsRecordComponent implements OnInit {
     getData() {
         this.objectData = [];
         if (this.allDataTable.length > 0) {
-            const valueToRemove = ["shape", "objectId", "status", "id"];
+            const valueToRemove = ["shape", "objectId", "status", "id", "inspectionResultContent", "inspectionDisciplineContent", "inspectionCriminalSignContent", "inspectionHandleViolationContent", "inspectionFieldName"];
             const dateFormat = ["statusUpdAt", "updatedAt", "createdAt", "certExpDate", "certIssuedDate", "certExpDate", "certIssuedDate", "time", "endingDate", "startingDate", "startingDate", "year"]
             for (let a = 0; a < valueToRemove.length; a++) {
                 this.layerFields = this.layerFields.filter(item => item.code.toLowerCase() !== valueToRemove[a].toLowerCase());
