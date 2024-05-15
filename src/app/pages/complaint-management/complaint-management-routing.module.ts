@@ -198,22 +198,6 @@ const routes: Routes = [
       ).then((m) => m.DialogueResultManagementModule),
   },
   {
-    path: 'resolving-decision-management',
-    canLoad: [AuthGuard],
-    component: PageFrameComponent,
-    data: {
-      title: 'complaint_management-resolving_decision_management-page-title',
-      icon: 'mdi mdi-file-move',
-      breadcrumb: 'complaint_management-page-title',
-      subBreadcrumb:
-        'complaint_management-resolving_decision_management-page-title',
-    },
-    loadChildren: () =>
-      import(
-        './resolving-decision-management/resolving-decision-management.module'
-      ).then((m) => m.ResolvingDecisionManagementModule),
-  },
-  {
     path: ':page/document-management',
     canLoad: [AuthGuard],
     loadChildren: () =>
