@@ -15,10 +15,9 @@ import { SelectboxWSearchComponent } from '@app/reused/selectbox-w-search/select
 import { NgbDateParserFormatter, NgbDateStruct } from '@ng-bootstrap/ng-bootstrap';
 import { Injectable } from '@angular/core';
 import { StatisticService } from '../../shared/services/statistic.service';
-import { dataCreateApi, inspectionField, inspectionReportApi, inspectionReportTitle, layer } from '../../shared/models/models';
+import { dataCreateApi, inspectionField, inspectionReportApi, inspectionReportTargetDetail, inspectionReportTitle, layer } from '../../shared/models/models';
 import { Workbook } from 'exceljs';
 import * as fs from 'file-saver';
-import * as XLSX from 'xlsx';
 
 const moment = _moment;
 function padNumber(value: number | null) {
@@ -207,98 +206,42 @@ export class MainComponent implements OnInit {
             {
               numberOrder: 1,
               name: '- Số cuộc',
-              inspectionType: 1,
-              childrent: []
+              inspectionType: 1
             },
             {
               numberOrder: 2,
               name: '+ Kế hoạch',
-              inspectionType: 1,
-              childrent: []
+              inspectionType: 1
             },
             {
               numberOrder: 3,
               name: '+ Đột xuất',
-              inspectionType: 1,
-              childrent: []
+              inspectionType: 1
             },
             {
               numberOrder: 4,
               name: '- Số đối tượng được thanh tra',
-              inspectionType: 1,
-              childrent: []
+              inspectionType: 1
             },
             {
               numberOrder: 5,
               name: '+ Lĩnh vực',
-              inspectionType: 1,
-              childrent: []
+              inspectionType: 1
             },
             {
                 numberOrder: 6,
-                name: '- Thủ Dầu Một',
-                inspectionType: 1,
-                childrent: []
-            },
+                name: '+ Địa chỉ',
+                inspectionType: 1
+              },
             {
                 numberOrder: 7,
-                name: '- Bàu Bàng',
-                inspectionType: 1,
-                childrent: []
+                name: '- Kết quả thanh tra',
+                inspectionType: 2,
             },
             {
                 numberOrder: 8,
-                name: '- Bến Cát',
-                inspectionType: 1,
-                childrent: []
-            },
-            {
-                numberOrder: 9,
-                name: '- Bắc Tân Uyên',
-                inspectionType: 2,
-                childrent: []
-            },
-            {
-                numberOrder: 10,
-                name: '- Dầu Tiếng',
-                inspectionType: 2,
-                childrent: []
-            },
-            {
-                numberOrder: 11,
-                name: '- Dĩ An',
-                inspectionType: 1,
-                childrent: []
-            },
-            {
-                numberOrder: 12,
-                name: '- Thuận An',
-                inspectionType: 1,
-                childrent: []
-            },
-            {
-                numberOrder: 13,
-                name: '- Phú Giáo',
-                inspectionType: 1,
-                childrent: []
-            },
-            {
-                numberOrder: 14,
-                name: '- Tân uyên',
-                inspectionType: 1,
-                childrent: []
-            },
-            {
-                numberOrder: 15,
-                name: '- Kết quả thanh tra',
-                inspectionType: 2,
-                childrent: []
-            },
-            {
-                numberOrder: 16,
                 name: '- Có lập biên bản vi phạm hành chính',
-                inspectionType: 2,
-                childrent: []
+                inspectionType: 2
             }
           ];
     }
@@ -366,10 +309,12 @@ export class MainComponent implements OnInit {
         //     layer = "ADMINISTRATIVE";
         // }
 
-        this.statistictService.getInspectionReport('', '', years).subscribe(rs => {
+        this.statistictService.getInspectionReport(null, null, years).subscribe(rs => {
             let result = rs as ApiReturnModel;
             if (result.code == 0) {
                 this.dataExportReport = result.data as inspectionReportApi[];
+                console.log(this.dataExportReport);
+                
                 this.toast.success(this.translate.instant("statistic_success"));
                 this.exportReportExcel();
             } else {
@@ -456,111 +401,172 @@ export class MainComponent implements OnInit {
 
     exportReportExcel(){
         if(this.dataExportReport !== null && this.dataExportReport !== undefined){
-            // const XLSX = require('xlsx');
+            
            try {
             const headers = [...this.getDistinctYears(this.dataExportReport)];; // Hàm này sẽ trả về một mảng các năm duy nhất.
-            // Khởi tạo workbook và worksheet.
-            const wb = XLSX.utils.book_new();
-            const ws_data =[]; // Tạo dòng tiêu đề với các năm
+            const districts = [...this.getUniqueDistricts(this.dataExportReport)];; // Hàm này sẽ trả về một mảng các huyện duy nhất.
+            
+            let wb = new Workbook();
+            let worksheet = wb.addWorksheet('sheet 1');
+            const ws_data = [];
 
-            // Tạo một bản đồ lưu giữ các cột dựa trên năm
-            let columnsBasedOnYear = headers.reduce((acc, year) => ({...acc, [year]: []}), {});
+            // Thêm  header
+            const headerArray = ['STT','Nội dung','Số liệu theo chu kỳ'];
+            worksheet.addRow(headerArray);
+            worksheet.addRow(['','',...headers, 'Tổng cộng']);
+            console.log(districts.length);
+            
+            for (let i = 0; i < 14; i++){
+                if(i == 0){
+                    // trừ 2 dòng đầu tiên và i = 0 => cộng 3
+                    worksheet.getRow(i + 3).getCell(1).value = "1.";
+                    worksheet.getRow(i + 3).getCell(2).value = "Thanh tra chuyên ngành";
+                }
+                if(i < 6){
+                    // Trừ dòng loại thanh tra => cộng 4
+                    worksheet.getRow(i + 4).getCell(2).value = this.getReportTitleByOrderNumber(i + 1);
+                    if(i == 5){
+                        districts.forEach((element,index) => {
+                            // index = 0 => Cộng 4 + 1 = 5
+                            worksheet.getRow(i + 5 + index).getCell(2).value = element;
+                        });
 
-            // Đối với mỗi report, xác định dữ liệu và đưa vào cột tương ứng
-            this.dataExportReport.forEach(report => {
-                let rowData = this.getDataWithoutYearAndChildren(report);
-                columnsBasedOnYear[report.year].push(...rowData);
+                        // Ghi dữ liệu cho trường địa chỉ
+                        this.dataExportReport.forEach(item => {
+                            const { year, reportTargetDetail } = item;
+                            reportTargetDetail.forEach(detail => {
+                            const rowIndex = districts.indexOf(detail.district) + 2;
+                            const colIndex = headers.indexOf(year) + 3;
+                            worksheet.getRow(rowIndex + 8).getCell(colIndex).value = detail.countTarget;
+                            });
+                        });
+
+                        // Thêm tổng dữ liệu cho trường địa chỉ
+                        for (let rowIndex = 10; rowIndex < 10 + districts.length; rowIndex++) {
+                            let totalForRow = 0;
+                            for (let colIndex = 3; colIndex < 3 + headers.length; colIndex++) {
+                            const cellValue = worksheet.getRow(rowIndex).getCell(colIndex).value;
+                            if (typeof cellValue === 'number') {
+                                totalForRow += cellValue;
+                            }
+                            }
+                            worksheet.getRow(rowIndex).getCell(3 + headers.length).value = totalForRow;
+                        }
+
+                    }
+                }
+                else if(i < 8){
+                    worksheet.getRow(i + 4 + districts.length).getCell(2).value = this.getReportTitleByOrderNumber(i + 1);
+                    if(i == 7){
+                        worksheet.getRow(i + 5 + districts.length ).getCell(1).value = "2.";
+                        worksheet.getRow(i + 5 + districts.length ).getCell(2).value = "Thanh tra hành chính";
+                    }
+                }
+                else{
+                    if(i < 12){
+                        worksheet.getRow(i + 5 + districts.length).getCell(2).value = this.getReportTitleByOrderNumber(i - 7);
+                    }
+                    else{ 
+                        // Bỏ lĩnh vực và địa chỉ
+                        worksheet.getRow(i + 5 + districts.length).getCell(2).value = this.getReportTitleByOrderNumber(i - 5);
+                    }
+                }
+                
+            }
+
+            // Thêm dữ liệu tổng cho row
+            const getTotalByRow = (rowIndex: number) => {
+                let total = 0;
+                headers.forEach((year, index) => {
+                  const cellValue = worksheet.getRow(rowIndex).getCell(index + 3).value;
+                  if (typeof cellValue === 'number') {
+                    total += cellValue;
+                  }
+                });
+                return total;
+              };
+            
+            // Thêm dữ liệu cho từng row
+            const writeData = (rowIndex, data) => {
+                headers.forEach((year, index) => {
+                if(data[year]){
+                    worksheet.getRow(rowIndex).getCell(index + 3).value = Number(data[year]) || 0;
+                }
+                });
+                const totalValue = getTotalByRow(rowIndex);
+                worksheet.getRow(rowIndex).getCell(headers.length + 3).value = totalValue;
+            };
+
+            // Hàm để ghi dữ liệu vào worksheet
+            const mapDataToWorkSheet = (item: inspectionReportApi) => {
+                let rowIndex = 0;
+                let lastRow = 0;
+                if(item.inspectionType == "SPECIALIZATION"){
+                    rowIndex = 4;
+                    lastRow = districts.length + 1;
+                }
+                else{
+                    rowIndex = 13 + districts.length;
+                }
+                const { year, inspectionType, inspections, inspectionPlan, inspectionIncident, targets, fields, reportTargetDetail, inspectionResults, handleViolations } = item;
+                writeData(rowIndex++, { [year]: inspections });
+                writeData(rowIndex++, { [year]: inspectionPlan });
+                writeData(rowIndex++, { [year]: inspectionIncident });
+                writeData(rowIndex++, { [year]: targets });
+                if(item.inspectionType == "SPECIALIZATION"){
+                    writeData(rowIndex++, { [year]: fields });
+                }
+                writeData(rowIndex++ + lastRow, { [year]: inspectionResults });
+                writeData(rowIndex++ + lastRow, { [year]: handleViolations });
+            };
+
+            // Duyệt qua dữ liệu và ghi vào worksheet
+            this.dataExportReport.forEach(item => {
+                // Ghi dữ liệu cho các trường
+                mapDataToWorkSheet(item);
             });
 
-            // Tối đa hóa số lượng dòng dựa trên cột có nhiều giá trị nhất
-            let maxRows = Math.max(...Object.values(columnsBasedOnYear).map(col => (col as any[]).length));
-            let haftOfMaxRows = maxRows/ 2;
-            
-            // Thêm cột "Tổng cộng" vào cuối
-            console.log(columnsBasedOnYear);
-            ws_data.push(['STT','Nội dung','Số liệu theo chu kỳ']);
-            ws_data.push(['','',...headers, 'Tổng cộng']);
-            // Làm đầy các cột còn thiếu dữ liệu và tạo các hàng dữ liệu
-            for (let i = 0; i < maxRows; i++) {
-                let dataSet: any[] = [];
-                let rowTotal = 0;
-                headers.forEach(elm => {
-                    let value;
-                    // Kiểm tra nếu là thanh tra hành chính
-                    if(columnsBasedOnYear[elm][0] == "ADMINISTRATIVE"){
-                        if(i < haftOfMaxRows){
-                             value = columnsBasedOnYear[elm][i + 1] || null;
-                            
-                        }
-                        if(i > haftOfMaxRows){
-                                // dataSet.push(columnsBasedOnYear[elm][i] || null);
-                            value = columnsBasedOnYear[elm][i] || null;
-                        }
-                    }
-                    // Nếu là thanh tra chuyên ngành
-                    else{
-                        if(i > haftOfMaxRows - 1 && columnsBasedOnYear[elm][0] == "SPECIALIZATION"){
-                                value = columnsBasedOnYear[elm][(i) - haftOfMaxRows] || null;
-                        }
-                        else{
-                            value = '';
-                        }
-                    }
-                    rowTotal += isNaN(parseFloat(value)) ? 0 : parseFloat(value);
-                    dataSet.push(value);
-                });
-                
-                // console.log(...headers.map(year => columnsBasedOnYear[year][0] == "ADMINISTRATIVE" || columnsBasedOnYear[year][15] == "SPECIALIZATION"));
-                if( i == 0){
-                    ws_data.push(['1.','Thanh tra chuyên nghành']);
-                }
-                if(i == haftOfMaxRows + 1){
-                    ws_data.push(['2.','Thanh tra hành chính']);
-                }
-                if(i == 5 || i == (haftOfMaxRows + 6)){
-                    ws_data.push(['','+ Địa chỉ']);
-                }
-                if(i < haftOfMaxRows){
-                    ws_data.push(['', this.getReportTitleByOrderNumber(i+1), ...dataSet, rowTotal.toString()]);
-                }
-                if(i > haftOfMaxRows){
-                        ws_data.push(['', this.getReportTitleByOrderNumber((i) - haftOfMaxRows), ...dataSet, rowTotal.toString()]);
+            // Định dạng tiêu đề
+            worksheet.mergeCells('C1:' + this.numToAlpha(headers.length + 2) + '1');
+            worksheet.getColumn(2).width = 35;
+            worksheet.getRow(1).font = { bold: true };
+            worksheet.getRow(2).font = { bold: true };
+            worksheet.getRow(1).alignment = { vertical: 'middle', horizontal: 'center' };
+            worksheet.getRow(3).getCell(1).font = { bold: true };
+            worksheet.getRow(3).getCell(2).font = { bold: true };
+            worksheet.getRow(12 + districts.length).getCell(1).font = { bold: true };
+            worksheet.getRow(12 + districts.length).getCell(2).font = { bold: true };
+
+            // Thêm border cho toàn bộ dữ liệu
+            const lastRow = worksheet.rowCount;
+            const lastCol = worksheet.columnCount;
+
+            for (let row = 1; row <= lastRow; row++) {
+            for (let col = 1; col <= lastCol; col++) {
+                const cell = worksheet.getRow(row).getCell(col);
+                cell.border = {
+                top: { style: 'thin' },
+                left: { style: 'thin' },
+                bottom: { style: 'thin' },
+                right: { style: 'thin' },
+                };
                 }
             }
-            ws_data.splice(haftOfMaxRows + 3, 1);
-            // Thêm dữ liệu vào sheet
-            const ws = XLSX.utils.aoa_to_sheet(ws_data);
 
-            // Định nghĩa các ô cần merge
-            const merge = [
-                { s: { r: 0, c: 2 }, e: { r: 0, c: headers.length + 2 } }
-            ];
-            
-            // Thêm thông tin merge vào worksheet
-            if(!ws['!merges']) ws['!merges'] = [];
-            merge.forEach(m => ws['!merges'].push(m));
-
-            // Tên cột có thể điều chỉnh được độ rộng nếu cần
-            var wscols = [
-                { width: 10 }, // Cột 'STT' giả sử rằng 10 ký tự
-                { width: 35 }, // Cột 'Nội dung'
-                // Thêm các độ rộng cột khác tại đây nếu cần
-            ];
-            ws['!cols'] = wscols;
-            
-
-            XLSX.utils.book_append_sheet(wb, ws, 'Report');
-            
-            // Xuất file Excel
-            XLSX.writeFile(wb, 'Báo cáo cuộc thanh tra.xlsx');
-            this.toast.success("Xuất file Excel thành công");
+            wb.xlsx.writeBuffer().then((data) => {
+                let blob = new Blob([data], { type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet' });
+                fs.saveAs(blob, `Báo cáo cuộc thanh tra.xlsx`);
+                this.toast.success("Xuất file Excel thành công");
+            })
+            .catch(error => {
+                this.toast.error(error.message);
+            });
         } 
         catch (error) {
             this.toast.error(error.message);
            }
         }
     }
-
 
 getDistinctYears(data) {
     // Tạo ra danh sách năm để tạo các cột
@@ -569,6 +575,19 @@ getDistinctYears(data) {
     return years;
   }
 
+  getUniqueDistricts(inspectionReports: inspectionReportApi[]): string[] {
+    const districts = inspectionReports.reduce((acc: string[], report) => {
+        const targetDetail = report.reportTargetDetail ?? [];
+      if (targetDetail.length > 0) {
+        const districtList = report.reportTargetDetail.map(detail => detail.district);
+        return acc.concat(districtList);
+      }
+      return acc;
+    }, []);
+  console.log(districts);
+  
+    return Array.from(new Set(districts));
+  }
   getDataWithoutYearAndChildren(report) {
     // Lấy ra tất cả keys của đối tượng, trừ 'year' và 'children'
     const { year, children, ...dataWithoutYearAndChildren } = report;
@@ -691,6 +710,15 @@ getDistinctYears(data) {
         this.dataStatistic = null;
         this._selectboxField.selectedRow(this.field[0]);
     }
+
+    numToAlpha(num: number) {
+        let alpha = '';
+        for (; num >= 0; num = parseInt((num / 26).toString(), 10) - 1) {
+          alpha = String.fromCharCode(num % 26 + 0x41) + alpha;
+        }
+    
+        return alpha;
+      }
 
     //#endregion
 }

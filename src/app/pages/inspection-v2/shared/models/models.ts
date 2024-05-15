@@ -141,27 +141,26 @@ export interface inspectionReportApi {
 	year: number,
 	inspectionType: string,
 	inspections: number,
+	inspectionPlan: number,
+	inspectionIncident: number,
 	targets: number,
 	fields: number,
+	reportTargetDetail: inspectionReportTargetDetail[]
 	inspectionResults: number,
 	handleViolations: number,
-	tdm: number,
-	bbg: number,
-	bct: number,
-	btu: number,
-	dtg: number,
-	dan: number,
-	tan: number,
-	pgo: number,
-	tun: number,
-	children: inspectionReportApi[]
 }
 
 export interface inspectionReportTitle {
 	numberOrder: number,
 	name: string, 
-	inspectionType: number,
-	childrent: inspectionReportTitle[]
+	inspectionType: number
+}
+
+export interface inspectionReportTargetDetail {
+	year: number,
+	inspectionType: string, 
+	countTarget: number,
+	district: string
 }
 
 
