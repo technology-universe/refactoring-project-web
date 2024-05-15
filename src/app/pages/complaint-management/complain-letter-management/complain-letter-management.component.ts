@@ -130,9 +130,11 @@ export class ComplainLetterManagementComponent implements OnInit {
   }
 
   handleOpenDeleteModal($event, item) {
+    const complainLetterId = item?.complainLetter?.id;
+    if (!complainLetterId) return;
     const data = {
       type: 'delete',
-      id: item.id,
+      id: complainLetterId,
     };
     this.deleteModal.open(data);
   }
