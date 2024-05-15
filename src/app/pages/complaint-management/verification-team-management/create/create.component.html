@@ -55,7 +55,7 @@
                   <div class="col-5 p-1">
                     <label class="popup-content-title font-weight-bold"
                       >{{
-                        'complaint_management-complain_letter_management-label-input_complainant_list_title'
+                        'complaint_management-verification_team_management-label-input_member_list_title'
                           | translate
                       }}:</label
                     >
@@ -102,9 +102,7 @@
                                       else elseTemplate1
                                     "
                                   >
-                                    {{
-                                      verificationMember?.department?.name
-                                    }}
+                                    {{ verificationMember?.department?.name }}
                                   </ng-container>
                                   <ng-template #elseTemplate1>
                                     <span class="not-found-content">{{
@@ -115,7 +113,9 @@
                               </div>
                             </td>
                             <td class="text-center">
-                              {{ verificationMember?.verificationMemberRole?.name }}
+                              {{
+                                verificationMember?.verificationMemberRole?.name
+                              }}
                             </td>
                           </tr>
                         </tbody>
@@ -126,7 +126,7 @@
                       *ngIf="verificationMembers.length == 0"
                     >
                       <i class="not-found-content">{{
-                        'complaint_management-complain_letter_management-label-input_complainant_list_empty_title'
+                        'complaint_management-verification_team_management-label-input_member_list_empty_title'
                           | translate
                       }}</i>
                     </div>
