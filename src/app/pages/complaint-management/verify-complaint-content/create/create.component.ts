@@ -89,12 +89,6 @@ export class CreateComponent implements OnInit {
       data['complainLetter'] = {
         code: this.complainLetter?.code,
       };
-
-      const discussData = {
-        documentId: this.complainLetter?.id,
-      };
-
-      this._discuss(discussData);
       this._create(data);
     } else {
       let fields = requirementData.invalidFields.join(', ');
@@ -123,6 +117,7 @@ export class CreateComponent implements OnInit {
       (rs) => {
         const result = rs as ApiReturnModel;
         if (result.code == 0) {
+          this._toastrService.success(result.message);
           this.onActionSuccess.emit();
         } else {
           if (!this._authService.checkInvalidResponse(result))
@@ -134,23 +129,6 @@ export class CreateComponent implements OnInit {
       },
       () => {
         this.close();
-      }
-    );
-  }
-
-  private _discuss(data) {
-    this._complaintService.discussComplainPBDocProcStep(data).subscribe(
-      (rs) => {
-        let result = rs as ApiReturnModel;
-        if (result.code == 0) {
-          this._toastrService.success(result.message);
-        } else {
-          if (!this._authService.checkInvalidResponse(result))
-            this._toastrService.error(result.message);
-        }
-      },
-      (error) => {
-        this._toastrService.error(error.message);
       }
     );
   }
