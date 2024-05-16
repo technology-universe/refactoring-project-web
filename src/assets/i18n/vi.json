@@ -4131,12 +4131,18 @@
     "complaint_management-verification_team_management-member_view-invalid_leader_title": "Bắt buộc phải có duy nhất một Trưởng đoàn",
     "complaint_management-verification_team_management-label-input_member_list": "Cập nhật Danh sách thành viên",
     "complaint_management-verification_team_management-label-input_member_list_title": "Danh sách thành viên",
+    "complaint_management-verification_team_management-label-input_member_title": "Thành viên xác minh",
+    "complaint_management-verification_team_management-placeholder-select_team_list_title": "--- Lựa chọn đoàn xác minh ---",
+    "complaint_management-verification_team_management-placeholder-select_member_list_title": "--- Lựa chọn thành viên ---",
     "complaint_management-verification_team_management-label-input_member_list_empty_title": "Không có thông tin thành viên",
 
     "complaint_management-verify_complaint_content-page-title": "Xác minh nội dung khiếu nại",
     "complaint_management-verify_complaint_content-move_to_dialogue_button-title": "Chuyển đến màn hình đối thoại",
     "complaint_management-verify_complaint_content-move_to_dialogue_modal-title": "Chuyển đến màn hình đối thoại",
     "complaint_management-verify_complaint_content-move_to_dialogue_modal-content": "Thực hiện chuyển đến màn hình đối thoại",
+    "complaint_management-verify_complaint_content-decision-title": "Biên bản làm việc về xác minh nội dung khiếu nại",
+    "complaint_management-verify_complaint_content-delete-title": "Xác nhận xóa biên bản khiếu nại",
+    "complaint_management-verify_complaint_content-delete-content": "Sau khi xóa, dữ liệu sẽ không thể khôi phục!",
 
     "complaint_management-meeting_minutes_discuss_management-page-title": "Quản lý biên bản",
     "complaint_management-meeting_minutes_discuss_management-view_detail-title": "Thông tin biên bản",

@@ -91,6 +91,18 @@
                         class="mdi mdi-message-arrow-right text-primary"
                       ></span>
                     </button>
+                    <a
+                      class="btn btn-action"
+                      title="{{
+                        'complaint_management-verify_complaint_content-decision-title'
+                          | translate
+                      }}"
+                      [routerLink]="['./working-document-management', item.code]"
+                    >
+                      <span
+                        class="mdi mdi-file-document-multiple text-info"
+                      ></span>
+                    </a>
                   </td>
                   <ng-container *ngFor="let objField of filterObjFields()">
                     <td class="text-center">

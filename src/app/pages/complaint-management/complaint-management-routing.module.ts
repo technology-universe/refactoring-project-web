@@ -139,7 +139,8 @@ const routes: Routes = [
     canLoad: [AuthGuard],
     component: PageFrameComponent,
     data: {
-      title: 'complaint_management-meeting_minutes_discuss_management-page-title',
+      title:
+        'complaint_management-meeting_minutes_discuss_management-page-title',
       icon: 'mdi mdi-file-document-multiple',
       breadcrumb: 'complaint_management-page-title',
       subBreadcrumb:
@@ -164,6 +165,22 @@ const routes: Routes = [
       import('./verify-complaint-content/verify-complaint-content.module').then(
         (m) => m.VerifyComplaintContentModule
       ),
+  },
+  {
+    path: 'verify-complaint-content/working-document-management',
+    canLoad: [AuthGuard],
+    component: PageFrameComponent,
+    data: {
+      title: 'complaint_management-verify_complaint_content-decision-title',
+      icon: 'mdi mdi-file-document',
+      breadcrumb: 'complaint_management-page-title',
+      subBreadcrumb:
+        'complaint_management-verify_complaint_content-decision-title',
+    },
+    loadChildren: () =>
+      import(
+        './verify-complaint-content/working-document-management/working-document-management.module'
+      ).then((m) => m.WorkingDocumentManagementModule),
   },
   {
     path: 'dialogue-participant-management',

@@ -778,8 +778,7 @@ export class ComplaintService {
     queryParams?: any
   ) {
     let url = this.mainApiUrl
-      .concat(Constant.VERIFICATION_TEAM_CRUD)
-      .replace('/{id}', '')
+      .concat(Constant.VERIFICATION_TEAM_LIST)
       .replace('{sortBy}', sortBy)
       .replace('{sortOrder}', sortOrder)
       .replace('{searchKey}', searchKey);
@@ -827,6 +826,202 @@ export class ComplaintService {
   deleteVerificationTeam(id: string) {
     const url = this.mainApiUrl
       .concat(Constant.VERIFICATION_TEAM_CRUD)
+      .replace('{id}', id);
+    return this.http.delete(url);
+  }
+
+  //#endregion
+
+  //#region VerificationMember
+
+  getListPagingVerificationMember(
+    pageIndex: number = 1,
+    pageSize: number = 10,
+    sortBy: string,
+    sortOrder: string,
+    searchKey: string,
+    queryParams?: any
+  ) {
+    let url = this.mainApiUrl
+      .concat(Constant.VERIFICATION_MEMBER_LIST_PAGING)
+      .replace('{pageIndex}', pageIndex?.toString())
+      .replace('{pageSize}', pageSize?.toString())
+      .replace('{sortBy}', sortBy)
+      .replace('{sortOrder}', sortOrder)
+      .replace('{searchKey}', searchKey);
+
+    if (
+      queryParams &&
+      Object.keys(queryParams)?.length > 0 &&
+      Object.values(queryParams)?.filter(
+        (value) => value !== undefined && value !== null
+      )?.length > 0
+    ) {
+      const urlTree = this._router.createUrlTree([''], {
+        queryParams,
+      });
+      const urlTreeSerialize = this._urlSerializer.serialize(urlTree);
+      url = url.concat(
+        urlTreeSerialize.replace('/?', url.indexOf('?') === -1 ? '?' : '&')
+      );
+    }
+
+    return this.http.get(url);
+  }
+
+  getListVerificationMember(
+    sortBy: string,
+    sortOrder: string,
+    searchKey: string,
+    queryParams?: any
+  ) {
+    let url = this.mainApiUrl
+      .concat(Constant.VERIFICATION_MEMBER_LIST)
+      .replace('{sortBy}', sortBy)
+      .replace('{sortOrder}', sortOrder)
+      .replace('{searchKey}', searchKey);
+
+    if (
+      queryParams &&
+      Object.keys(queryParams)?.length > 0 &&
+      Object.values(queryParams)?.filter(
+        (value) => value !== undefined && value !== null
+      )?.length > 0
+    ) {
+      const urlTree = this._router.createUrlTree([''], {
+        queryParams,
+      });
+      const urlTreeSerialize = this._urlSerializer.serialize(urlTree);
+      url = url.concat(
+        urlTreeSerialize.replace('/?', url.indexOf('?') === -1 ? '?' : '&')
+      );
+    }
+
+    return this.http.get(url);
+  }
+
+  getVerificationMember(id: string) {
+    const url = this.mainApiUrl
+      .concat(Constant.VERIFICATION_MEMBER_CRUD)
+      .replace('{id}', id);
+    return this.http.get(url);
+  }
+
+  createVerificationMember(data) {
+    const url = this.mainApiUrl
+      .concat(Constant.VERIFICATION_MEMBER_CRUD)
+      .replace('/{id}', '');
+    return this.http.post(url, data);
+  }
+
+  updateVerificationMember(id: string, data) {
+    const url = this.mainApiUrl
+      .concat(Constant.VERIFICATION_MEMBER_CRUD)
+      .replace('{id}', id);
+    return this.http.put(url, data);
+  }
+
+  deleteVerificationMember(id: string) {
+    const url = this.mainApiUrl
+      .concat(Constant.VERIFICATION_MEMBER_CRUD)
+      .replace('{id}', id);
+    return this.http.delete(url);
+  }
+
+  //#endregion
+
+  //#region ComplainMeetingMinutes
+
+  getListPagingComplainMeetingMinutes(
+    pageIndex: number = 1,
+    pageSize: number = 10,
+    sortBy: string,
+    sortOrder: string,
+    searchKey: string,
+    queryParams?: any
+  ) {
+    let url = this.mainApiUrl
+      .concat(Constant.COMPLAIN_MEETING_MINUTES_LIST_PAGING)
+      .replace('{pageIndex}', pageIndex?.toString())
+      .replace('{pageSize}', pageSize?.toString())
+      .replace('{sortBy}', sortBy)
+      .replace('{sortOrder}', sortOrder)
+      .replace('{searchKey}', searchKey);
+
+    if (
+      queryParams &&
+      Object.keys(queryParams)?.length > 0 &&
+      Object.values(queryParams)?.filter(
+        (value) => value !== undefined && value !== null
+      )?.length > 0
+    ) {
+      const urlTree = this._router.createUrlTree([''], {
+        queryParams,
+      });
+      const urlTreeSerialize = this._urlSerializer.serialize(urlTree);
+      url = url.concat(
+        urlTreeSerialize.replace('/?', url.indexOf('?') === -1 ? '?' : '&')
+      );
+    }
+
+    return this.http.get(url);
+  }
+
+  getListComplainMeetingMinutes(
+    sortBy: string,
+    sortOrder: string,
+    searchKey: string,
+    queryParams?: any
+  ) {
+    let url = this.mainApiUrl
+      .concat(Constant.COMPLAIN_MEETING_MINUTES_LIST)
+      .replace('{sortBy}', sortBy)
+      .replace('{sortOrder}', sortOrder)
+      .replace('{searchKey}', searchKey);
+
+    if (
+      queryParams &&
+      Object.keys(queryParams)?.length > 0 &&
+      Object.values(queryParams)?.filter(
+        (value) => value !== undefined && value !== null
+      )?.length > 0
+    ) {
+      const urlTree = this._router.createUrlTree([''], {
+        queryParams,
+      });
+      const urlTreeSerialize = this._urlSerializer.serialize(urlTree);
+      url = url.concat(
+        urlTreeSerialize.replace('/?', url.indexOf('?') === -1 ? '?' : '&')
+      );
+    }
+
+    return this.http.get(url);
+  }
+
+  getComplainMeetingMinutes(id: string) {
+    const url = this.mainApiUrl
+      .concat(Constant.COMPLAIN_MEETING_MINUTES_CRUD)
+      .replace('{id}', id);
+    return this.http.get(url);
+  }
+
+  createComplainMeetingMinutes(data) {
+    const url = this.mainApiUrl
+      .concat(Constant.COMPLAIN_MEETING_MINUTES_CRUD)
+      .replace('/{id}', '');
+    return this.http.post(url, data);
+  }
+
+  updateComplainMeetingMinutes(id: string, data) {
+    const url = this.mainApiUrl
+      .concat(Constant.COMPLAIN_MEETING_MINUTES_CRUD)
+      .replace('{id}', id);
+    return this.http.put(url, data);
+  }
+
+  deleteComplainMeetingMinutes(id: string) {
+    const url = this.mainApiUrl
+      .concat(Constant.COMPLAIN_MEETING_MINUTES_CRUD)
       .replace('{id}', id);
     return this.http.delete(url);
   }

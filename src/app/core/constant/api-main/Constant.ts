@@ -855,7 +855,18 @@ export const Constant = {
 
     // VerificationTeam
     VERIFICATION_TEAM_LIST_PAGING: "VerificationTeam/listPaging?pageIndex={pageIndex}&pageSize={pageSize}&sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}",
+    VERIFICATION_TEAM_LIST: "VerificationTeam?sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}",
     VERIFICATION_TEAM_CRUD: "VerificationTeam/{id}",
+
+    // VerificationMembers
+    VERIFICATION_MEMBER_LIST_PAGING: "VerificationMembers/listPaging?pageIndex={pageIndex}&pageSize={pageSize}&sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}",
+    VERIFICATION_MEMBER_LIST: "VerificationMembers?sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}",
+    VERIFICATION_MEMBER_CRUD: "VerificationMembers/{id}",
+
+    // ComplainMeetingMinutes
+    COMPLAIN_MEETING_MINUTES_LIST_PAGING: "ComplainMeetingMinutes/listPaging?pageIndex={pageIndex}&pageSize={pageSize}&sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}",
+    COMPLAIN_MEETING_MINUTES_LIST: "ComplainMeetingMinutes/listPaging?sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}",
+    COMPLAIN_MEETING_MINUTES_CRUD: "ComplainMeetingMinutes/{id}",
 
     // ComplainMeetingMinutesDiscuss
     COMPLAIN_MEETING_MINUTES_DISCUSS_LIST_PAGING: "ComplainMeetingMinutesDiscuss/listPaging?pageIndex={pageIndex}&pageSize={pageSize}&sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}",
