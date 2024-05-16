@@ -54,6 +54,7 @@ export class ComplainLetterManagementComponent implements OnInit {
   searchKey: string = '';
   sortBy: string = 'createdAt';
   sortOrder: string = 'desc';
+  baseStepType: string = 'currBaseStepCode';
   currBaseStepCode: string = 'COMPLAIN_RECEIVE';
   userId: string = '';
 
@@ -158,6 +159,11 @@ export class ComplainLetterManagementComponent implements OnInit {
     this._getAssigneeComplainPBDocProcStep(id, nextProcStepLink, item);
   }
 
+  handleChangeTab($event) {
+    this.baseStepType = $event.nextId;
+    this._getListPagingComplainLetter();
+  }
+
   //#endregion
 
   //#region Data
@@ -227,7 +233,7 @@ export class ComplainLetterManagementComponent implements OnInit {
         this.searchKey,
         {
           isLatest: true,
-          currBaseStepCode: this.currBaseStepCode,
+          [this.baseStepType]: this.currBaseStepCode,
           assigneeId: this.userId,
         }
       )

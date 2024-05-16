@@ -169,14 +169,6 @@ const routes: Routes = [
   {
     path: 'verify-complaint-content/working-document-management',
     canLoad: [AuthGuard],
-    component: PageFrameComponent,
-    data: {
-      title: 'complaint_management-verify_complaint_content-decision-title',
-      icon: 'mdi mdi-file-document',
-      breadcrumb: 'complaint_management-page-title',
-      subBreadcrumb:
-        'complaint_management-verify_complaint_content-decision-title',
-    },
     loadChildren: () =>
       import(
         './verify-complaint-content/working-document-management/working-document-management.module'

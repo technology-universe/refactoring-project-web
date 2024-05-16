@@ -14,6 +14,7 @@ import { CacheConst } from '@app/core/constant/AnyConstant';
 import { ComplainType } from '@app/shared/enums/complain-type.enum';
 import { ComplaintModalAssignByTypeComponent } from '../reused/modal-assign-by-type/modal-assign-by-type.component';
 import { ModalDetailComponent } from '../reused/modal-detail/modal-detail.component';
+import { CreateComponent } from './create/create.component';
 
 @Component({
   selector: 'app-verify-complaint-content',
@@ -23,6 +24,7 @@ import { ModalDetailComponent } from '../reused/modal-detail/modal-detail.compon
 export class VerifyComplaintContentComponent implements OnInit {
   //#region Input, Output
 
+  @ViewChild(CreateComponent) actionModal: CreateComponent;
   @ViewChild(ModalDetailComponent) detailModal: ModalDetailComponent;
   @ViewChild(ComplaintModalAssignByTypeComponent)
   assignModal: ComplaintModalAssignByTypeComponent;
@@ -42,6 +44,7 @@ export class VerifyComplaintContentComponent implements OnInit {
   objClassCode: string = 'ComplainLetter';
   objClassSubCode: string = '';
   objFields: any[] = [];
+  complainMeetingMinutesDiscussObjFields: any[] = [];
   assignees: any[] = [];
 
   //pagination
@@ -81,6 +84,7 @@ export class VerifyComplaintContentComponent implements OnInit {
   ngOnInit(): void {
     this.userId = CacheAll.getCookie(CacheConst.USER_ID);
     this._getObjField();
+    this._getComplainMeetingMinutesDiscussObjField();
   }
 
   //#endregion
@@ -114,15 +118,16 @@ export class VerifyComplaintContentComponent implements OnInit {
     }
   }
 
-  handleOpenAssignModal($event, item, type: ComplainType) {
-    if (!item) return;
+  handleOpenAssignModal($event, data) {
+    if (!data) return;
+    this.actionModal.open(
+      this.complainMeetingMinutesDiscussObjFields,
+      data
+    );
+  }
 
-    const title =
-      'complaint_management-verify_complaint_content-move_to_dialogue_modal-title';
-    const content =
-      'complaint_management-verify_complaint_content-move_to_dialogue_modal-content';
-
-    this.assignModal.open(title, content, item, type);
+  handleActionSuccess($event) {
+    this._getListPagingComplainLetter();
   }
 
   //#endregion
@@ -138,6 +143,25 @@ export class VerifyComplaintContentComponent implements OnInit {
           if (result.code == 0) {
             this.objFields = result.data;
             this._getListPagingComplainLetter();
+          } else {
+            if (!this._authService.checkInvalidResponse(result))
+              this._toastrService.error(result.message);
+          }
+        },
+        (error) => {
+          this._toastrService.error(error.message);
+        }
+      );
+  }
+
+  private _getComplainMeetingMinutesDiscussObjField() {
+    this._layerListService
+      .getLayerFields('ComplainMeetingMinutesDiscuss', this.objClassSubCode)
+      .subscribe(
+        (rs) => {
+          let result = rs as ApiReturnModel;
+          if (result.code == 0) {
+            this.complainMeetingMinutesDiscussObjFields = result.data;
           } else {
             if (!this._authService.checkInvalidResponse(result))
               this._toastrService.error(result.message);

@@ -7,6 +7,7 @@ import { ComplaintModalAssignComponent } from '../../reused/modal-assign/modal-a
 import { ComplaintService } from '@app/core/services/complaint/complaint.service';
 import { BasicService } from '@app/core/services/basic/basic.service';
 import { ComplaintModalAssignCompleteComponent } from '../../reused/modal-assign-complete/modal-assign-complete.component';
+import { LayerListService } from '@app/core/services/layerlist/layerlist.service';
 
 @Component({
   selector: 'app-detail-document',
@@ -29,6 +30,10 @@ export class DetailDocumentComponent implements OnInit {
 
   //#region Variable
 
+  objClassCode: string = 'ComplainLetter';
+  objFields: any[] = [];
+  complainPBDocProcSteps: any[] = [];
+  complainLetter: any;
   complainPBDocProcStep: string = '';
   pageSubTitle: string = '';
   selectedPBProcStepId: string;
@@ -48,13 +53,15 @@ export class DetailDocumentComponent implements OnInit {
     private _authService: AuthService,
     private _toastrService: ToastrService,
     private _complaintService: ComplaintService,
-    private _basicService: BasicService
+    private _basicService: BasicService,
+    private _layerListService: LayerListService
   ) {
     this._activatedRoute.params.subscribe((params) => {
       this.complainPBDocProcStep = params.page?.replaceAll('-', '_');
       this.pageSubTitle = `complaint_management-${this.complainPBDocProcStep}-page-title`;
       this.selectedPBProcStepId = params.complainPBDocProcStepId;
       this.selectedComplainLetterId = params.complainLetterId;
+      this._getComplainLetter(this.selectedComplainLetterId);
     });
 
     this._activatedRoute.queryParams.subscribe((queryParams) => {
@@ -67,6 +74,7 @@ export class DetailDocumentComponent implements OnInit {
   //#region Lifecycle Hook
 
   ngOnInit(): void {
+    this._getObjField();
     this._getComplainPBDocProcStep(this.selectedPBProcStepId);
   }
 
@@ -104,6 +112,62 @@ export class DetailDocumentComponent implements OnInit {
   //#endregion
 
   //#region Data
+
+  private _getObjField() {
+    this._layerListService.getLayerFields(this.objClassCode, '').subscribe(
+      (rs) => {
+        let result = rs as ApiReturnModel;
+        if (result.code == 0) {
+          this.objFields = result.data;
+          this._getListComplainPBDocProcStep(this.selectedComplainLetterId);
+        } else {
+          if (!this._authService.checkInvalidResponse(result))
+            this._toastrService.error(result.message);
+        }
+      },
+      (error) => {
+        this._toastrService.error(error.message);
+      }
+    );
+  }
+
+  private _getListComplainPBDocProcStep(id) {
+    this._complaintService
+      .getListComplainPBDocProcStep('assignedAt', 'desc', '', {
+        documentId: id,
+      })
+      .subscribe(
+        (rs) => {
+          let result = rs as ApiReturnModel;
+          if (result.code == 0) {
+            this.complainPBDocProcSteps = result.data;
+          } else {
+            if (!this._authService.checkInvalidResponse(result))
+              this._toastrService.error(result.message);
+          }
+        },
+        (error) => {
+          this._toastrService.error(error.message);
+        }
+      );
+  }
+
+  private _getComplainLetter(id) {
+    this._complaintService.getComplainLetter(id).subscribe(
+      (rs) => {
+        let result = rs as ApiReturnModel;
+        if (result.code == 0) {
+          this.complainLetter = result.data;
+        } else {
+          if (!this._authService.checkInvalidResponse(result))
+            this._toastrService.error(result.message);
+        }
+      },
+      (error) => {
+        this._toastrService.error(error.message);
+      }
+    );
+  }
 
   private _getComplainPBProcStepLink(nextProcStepLink, item) {
     const nextProcStepLinkId = nextProcStepLink?.id;

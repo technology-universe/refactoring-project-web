@@ -21,6 +21,7 @@ export class InfoSubmittedComponent implements OnInit {
   @ViewChild(ViewAttachFileModalComponent)
   _viewAttachFileModal: ViewAttachFileModalComponent;
 
+  @Input() complainLetter: any;
   @Input() selectedComplainLetterId: string = '';
 
   //#endregion
@@ -33,29 +34,17 @@ export class InfoSubmittedComponent implements OnInit {
 
   scrollbarConfig: PerfectScrollbarConfigInterface = { suppressScrollX: false };
 
-  fileType = 'ComplainLetterFile';
-  showingData: any;
-  objFields: any[] = [];
-  attachedFiles: any[] = [];
-  complainantMembers: any[] = [];
-
   //#endregion
 
   //#region Constructor
 
-  constructor(
-    private _complaintService: ComplaintService,
-    private _authService: AuthService,
-    private _toastrService: ToastrService
-  ) {}
+  constructor() {}
 
   //#endregion
 
   //#region Lifecycle Hook
 
-  ngOnInit(): void {
-    this._getComplainLetter(this.selectedComplainLetterId);
-  }
+  ngOnInit(): void {}
 
   //#endregion
 
@@ -76,41 +65,25 @@ export class InfoSubmittedComponent implements OnInit {
 
   //#region Data
 
-  private _getComplainLetter(id) {
-    this._complaintService.getComplainLetter(id).subscribe(
-      (rs) => {
-        let result = rs as ApiReturnModel;
-        if (result.code == 0) {
-          const data = result.data;
-          this.showingData = data;
-
-          this.attachedFiles =
-            data?.files?.map((attachedFile) => ({
-              downloadFileURI: attachedFile.fileURL,
-              fileName: attachedFile.fileName,
-              name: attachedFile.name,
-              type: attachedFile.fileType,
-              fileSize: attachedFile.fileSize,
-            })) ?? [];
-
-          this.complainantMembers = data?.complainantMembers ?? [];
-        } else {
-          if (!this._authService.checkInvalidResponse(result))
-            this._toastrService.error(result.message);
-        }
-      },
-      (error) => {
-        this._toastrService.error(error.message);
-      }
-    );
-  }
-
   //#endregion
 
   //#region Method
 
-  filterObjFields() {
-    return Basic.filterObjFields(this.objFields, ObjectFieldShowType.View);
+  getComplainAttachFiles() {
+    const attachedFiles =
+      this.complainLetter?.files?.map((attachedFile) => ({
+        downloadFileURI: attachedFile.fileURL,
+        fileName: attachedFile.fileName,
+        name: attachedFile.name,
+        type: attachedFile.fileType,
+        fileSize: attachedFile.fileSize,
+      })) ?? [];
+
+    return attachedFiles;
+  }
+
+  getComplainMembers() {
+    return this.complainLetter?.complainantMembers ?? [];
   }
 
   //#endregion

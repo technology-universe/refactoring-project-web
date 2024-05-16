@@ -6,10 +6,10 @@
       class="heightscroll"
       style="height: calc(100vh - 23.5rem)"
     >
-      <form *ngIf="attachedFiles?.length > 0" class="form">
+      <form *ngIf="getComplainAttachFiles()?.length > 0" class="form">
         <table class="table table-striped">
           <tbody>
-            <tr *ngFor="let item of attachedFiles; index as i">
+            <tr *ngFor="let item of getComplainAttachFiles(); index as i">
               <td class="text-break">
                 {{ item.name }}
               </td>
@@ -35,7 +35,10 @@
           </tbody>
         </table>
       </form>
-      <p *ngIf="!attachedFiles?.length" class="not-found-content mb-1">
+      <p
+        *ngIf="!getComplainAttachFiles()?.length"
+        class="not-found-content mb-1"
+      >
         <em>{{ 'global_no-infor' | translate }}</em>
       </p>
     </perfect-scrollbar>
@@ -53,11 +56,11 @@
       style="height: calc(100vh - 23.5rem)"
     >
       <table
-        *ngIf="complainantMembers?.length > 0"
+        *ngIf="getComplainMembers()?.length > 0"
         class="table table-striped"
       >
         <tbody>
-          <tr *ngFor="let complainantMember of complainantMembers">
+          <tr *ngFor="let complainantMember of getComplainMembers()">
             <td class="pl-3">
               <div class="title m-0">
                 {{ complainantMember.full_name }}
@@ -97,7 +100,7 @@
           </tr>
         </tbody>
       </table>
-      <p *ngIf="!complainantMembers?.length" class="not-found-content mb-1">
+      <p *ngIf="!getComplainMembers()?.length" class="not-found-content mb-1">
         <em>{{ 'global_no-infor' | translate }}</em>
       </p>
     </perfect-scrollbar>

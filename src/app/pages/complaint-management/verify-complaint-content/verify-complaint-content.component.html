@@ -75,13 +75,7 @@
                     </button>
                     <button
                       class="btn btn-action"
-                      (click)="
-                        handleOpenAssignModal(
-                          $event,
-                          item,
-                          ComplainType.Discuss
-                        )
-                      "
+                      (click)="handleOpenAssignModal($event, item)"
                       title="{{
                         'complaint_management-verify_complaint_content-move_to_dialogue_button-title'
                           | translate
@@ -97,7 +91,10 @@
                         'complaint_management-verify_complaint_content-decision-title'
                           | translate
                       }}"
-                      [routerLink]="['./working-document-management', item.code]"
+                      [routerLink]="[
+                        './working-document-management',
+                        item.code
+                      ]"
                     >
                       <span
                         class="mdi mdi-file-document-multiple text-info"
@@ -143,3 +140,4 @@
   (onClick)="handleSubmit($event)"
 ></app-modal-assign-by-type>
 <modal-detail></modal-detail>
+<app-create (onActionSuccess)="handleActionSuccess($event)"></app-create>

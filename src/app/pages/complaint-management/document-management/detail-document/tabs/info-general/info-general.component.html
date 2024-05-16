@@ -21,9 +21,9 @@
                 id="{{ objField?.code }}"
                 placeholder="{{ 'global_no-infor' | translate }}"
                 [value]="
-                  getItem(showingData, objField?.code)?.name
-                    ? getItem(showingData, objField?.code)?.name
-                    : getItem(showingData, objField?.code)
+                  getItem(complainLetter, objField?.code)?.name
+                    ? getItem(complainLetter, objField?.code)?.name
+                    : getItem(complainLetter, objField?.code)
                 "
                 readonly="true"
               />

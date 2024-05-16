@@ -18,8 +18,10 @@ import { ObjectFieldShowType } from '@app/shared/enums/object-field-show-type.en
 export class InfoGeneralComponent implements OnInit {
   //#region Input, Output
 
-  @Input() complainLetterId: string;
+  @Input() complainLetter: any;
+  @Input() objFields: any[] = [];
   @Input() selectedComplainLetterId: string = '';
+  @Input() complainPBDocProcSteps: any[] = [];
 
   //#endregion
 
@@ -31,11 +33,6 @@ export class InfoGeneralComponent implements OnInit {
 
   scrollbarConfig: PerfectScrollbarConfigInterface = { suppressScrollX: false };
 
-  objClassCode: string = 'ComplainLetter';
-  objFields: any[] = [];
-  showingData: any;
-  complainPBDocProcSteps: any[] = [];
-
   //#endregion
 
   //#region Constructor
@@ -43,17 +40,14 @@ export class InfoGeneralComponent implements OnInit {
   constructor(
     private _authService: AuthService,
     private _toastrService: ToastrService,
-    private _complaintService: ComplaintService,
-    private _layerListService: LayerListService
+    private _complaintService: ComplaintService
   ) {}
 
   //#endregion
 
   //#region Lifecycle Hook
 
-  ngOnInit(): void {
-    this._getObjField();
-  }
+  ngOnInit(): void {}
 
   //#endregion
 
@@ -62,63 +56,6 @@ export class InfoGeneralComponent implements OnInit {
   //#endregion
 
   //#region Data
-
-  private _getObjField() {
-    this._layerListService.getLayerFields(this.objClassCode, '').subscribe(
-      (rs) => {
-        let result = rs as ApiReturnModel;
-        if (result.code == 0) {
-          this.objFields = result.data;
-          this._getComplainLetter(this.selectedComplainLetterId);
-          this._getListComplainPBDocProcStep(this.selectedComplainLetterId);
-        } else {
-          if (!this._authService.checkInvalidResponse(result))
-            this._toastrService.error(result.message);
-        }
-      },
-      (error) => {
-        this._toastrService.error(error.message);
-      }
-    );
-  }
-
-  private _getComplainLetter(id) {
-    this._complaintService.getComplainLetter(id).subscribe(
-      (rs) => {
-        let result = rs as ApiReturnModel;
-        if (result.code == 0) {
-          this.showingData = result.data;
-        } else {
-          if (!this._authService.checkInvalidResponse(result))
-            this._toastrService.error(result.message);
-        }
-      },
-      (error) => {
-        this._toastrService.error(error.message);
-      }
-    );
-  }
-
-  private _getListComplainPBDocProcStep(id) {
-    this._complaintService
-      .getListComplainPBDocProcStep('assignedAt', 'desc', '', {
-        documentId: id,
-      })
-      .subscribe(
-        (rs) => {
-          let result = rs as ApiReturnModel;
-          if (result.code == 0) {
-            this.complainPBDocProcSteps = result.data;
-          } else {
-            if (!this._authService.checkInvalidResponse(result))
-              this._toastrService.error(result.message);
-          }
-        },
-        (error) => {
-          this._toastrService.error(error.message);
-        }
-      );
-  }
 
   //#endregion
 

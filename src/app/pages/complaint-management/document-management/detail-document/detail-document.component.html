@@ -85,44 +85,13 @@
                 </p>
                 <div class="col-lg-7 col-md-7 boxInput">
                   <p
-                    *ngIf="!complainPBDocProcStepDetail?.status.name"
+                    *ngIf="!complainLetter?.status.name"
                     class="not-found-content mb-1"
                   >
                     <em>{{ 'global_no-infor' | translate }}</em>
                   </p>
-                  <p
-                    [ngClass]="{
-                      backColor0:
-                        complainPBDocProcStepDetail?.status.name ==
-                          'Đang xử lý' ||
-                        complainPBDocProcStepDetail?.status.name ==
-                          'Đã thanh toán',
-                      backColor1:
-                        complainPBDocProcStepDetail?.status.name ==
-                        'Đang chờ bổ sung',
-                      backColor2:
-                        complainPBDocProcStepDetail?.status.name ==
-                        'Chưa xử lý quá hạn',
-                      backColor3:
-                        complainPBDocProcStepDetail?.status.name ==
-                        'Đã xử lý trước hạn',
-                      backColor4:
-                        complainPBDocProcStepDetail?.status.name ==
-                        'Đã xử lý đúng hạn',
-                      backColor5:
-                        complainPBDocProcStepDetail?.status.name ==
-                          'Đã xử lý trễ hạn' ||
-                        complainPBDocProcStepDetail?.status.name ==
-                          'Chưa thanh toán',
-                      backColor6:
-                        complainPBDocProcStepDetail?.status.name == 'Hủy',
-                      backColor7:
-                        complainPBDocProcStepDetail?.status.name == 'Tồn',
-                      backColor8:
-                        complainPBDocProcStepDetail?.status.code == '8'
-                    }"
-                  >
-                    {{ complainPBDocProcStepDetail?.status.name }}
+                  <p>
+                    {{ complainLetter?.status.name }}
                   </p>
                 </div>
               </div>
@@ -165,6 +134,9 @@
             <ng-template ngbTabContent>
               <info-general
                 [selectedComplainLetterId]="selectedComplainLetterId"
+                [complainLetter]="complainLetter"
+                [objFields]="objFields"
+                [complainPBDocProcSteps]="complainPBDocProcSteps"
               ></info-general>
             </ng-template>
           </ngb-tab>
@@ -176,6 +148,7 @@
             <ng-template ngbTabContent>
               <info-submitted
                 [selectedComplainLetterId]="selectedComplainLetterId"
+                [complainLetter]="complainLetter"
               ></info-submitted>
             </ng-template>
           </ngb-tab>

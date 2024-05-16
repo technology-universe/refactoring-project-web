@@ -96,6 +96,10 @@ export class WorkingDocumentManagementComponent implements OnInit {
 
   //#region Event
 
+  handleBack($event) {
+    this.back();
+  }
+
   handleSearch($event) {
     this.page = 1;
     this.searchKey = $event['search_string'];
@@ -246,6 +250,12 @@ export class WorkingDocumentManagementComponent implements OnInit {
       sortBy: this.sortBy,
       searchKey: this.searchKey,
     });
+  }
+
+  back() {
+    this._basicService.backToPreviousPage(
+      `complaint-management/verify-complaint-content`
+    );
   }
 
   filterObjFields() {

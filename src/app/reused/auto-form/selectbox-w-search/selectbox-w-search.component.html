@@ -8,7 +8,7 @@
   [itemSize]="31"
   [filter]="field.extraComponentUi !== 'Combobox(SingleChoice)-Color'"
   [styleClass]="'w-100'"
-  [disabled]="disabled"
+  [disabled]="disabled || field.preventEdit"
   [showClear]="currentValue"
   [appendTo]="'body'"
   [baseZIndex]="100000"
