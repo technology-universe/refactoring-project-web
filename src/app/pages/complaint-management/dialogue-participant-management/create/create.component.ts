@@ -142,7 +142,6 @@ export class CreateComponent implements OnInit {
 
   handleSubFormChange($event) {
     this._returnSubData = $event;
-    console.log(this._returnSubData);
   }
 
   handleChangeMemberType($event) {
@@ -157,6 +156,7 @@ export class CreateComponent implements OnInit {
             '{MainApiURL}/ComplainUser?letterCode=' + this.complainLetterCode,
           componentUI: 'Combobox(SingleChoice)',
           extra: JSON.stringify({
+            valueField: 'id',
             displayFields: 'firstName',
           }),
         },
@@ -173,6 +173,7 @@ export class CreateComponent implements OnInit {
           apiURL: '{SystemApiURL}/User',
           componentUI: 'Combobox(SingleChoice)',
           extra: JSON.stringify({
+            valueField: 'id',
             displayFields: 'firstName',
           }),
         },
@@ -218,28 +219,26 @@ export class CreateComponent implements OnInit {
   }
 
   private _update(id: string, data) {
-    this._complaintService
-      .updateComplainMMDiscussMapUser(id, data)
-      .subscribe(
-        (rs) => {
-          const result = rs as ApiReturnModel;
-          if (result.code == 0) {
-            this._toastrService.success(
-              this._translateService.instant('global_update_success')
-            );
-            this.onActionSuccess.emit();
-          } else {
-            if (!this._authService.checkInvalidResponse(result))
-              this._toastrService.error(result.message);
-          }
-        },
-        (error) => {
-          this._toastrService.error(error.message);
-        },
-        () => {
-          this.close();
+    this._complaintService.updateComplainMMDiscussMapUser(id, data).subscribe(
+      (rs) => {
+        const result = rs as ApiReturnModel;
+        if (result.code == 0) {
+          this._toastrService.success(
+            this._translateService.instant('global_update_success')
+          );
+          this.onActionSuccess.emit();
+        } else {
+          if (!this._authService.checkInvalidResponse(result))
+            this._toastrService.error(result.message);
         }
-      );
+      },
+      (error) => {
+        this._toastrService.error(error.message);
+      },
+      () => {
+        this.close();
+      }
+    );
   }
 
   private _getComplainMeetingMinutesDiscuss(id) {

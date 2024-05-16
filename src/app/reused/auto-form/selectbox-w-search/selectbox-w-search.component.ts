@@ -118,7 +118,9 @@ export class SelectboxSingleChoiceSearchComponent implements OnInit {
   //#region Event
 
   handleSelectRow($event) {
-    const data = $event.value;
+    const data = $event?.value;
+    if (!data) return;
+
     const selectedItem = this.showingData.find(
       (element) => element?.[this.valueField] === data
     );
