@@ -202,9 +202,6 @@
                       <th class="middle-vertical index-col">
                         {{ 'global_order_num-min' | translate }}
                       </th>
-                      <th class="middle-vertical action-col">
-                        {{ 'global_action' | translate }}
-                      </th>
                       <ng-container *ngFor="let objField of filterObjFields()">
                         <th class="middle-vertical field-col">
                           {{ objField.name }}
@@ -223,73 +220,6 @@
                           "
                         >
                           <b>{{ calcOrderNum(i) }}</b>
-                        </td>
-                        <td
-                          [attr.rowspan]="
-                            item.targets && item.targets.length > 0
-                              ? item.targets.length
-                              : 1
-                          "
-                          class=""
-                        >
-                          <button
-                            class="btn btn-action"
-                            title="{{ 'global_detail' | translate }}"
-                            (click)="handleOpenDetailModal($event, item)"
-                          >
-                            <span class="mdi mdi-eye text-success"></span>
-                          </button>
-                          <button
-                            class="btn btn-action"
-                            title="{{ 'global_edit' | translate }}"
-                            (click)="handleOpenUpdateModal($event, item)"
-                          >
-                            <span class="mdi mdi-pencil text-primary"></span>
-                          </button>
-                          <button
-                            class="btn btn-action"
-                            title="{{ 'global_delete' | translate }}"
-                            (click)="handleOpenDeleteModal($event, item)"
-                          >
-                            <span class="mdi mdi-delete text-danger"></span>
-                          </button>
-                          <!-- <button
-                            class="btn btn-action"
-                            (click)="handleOpenAssignModal($event, item)"
-                            title="{{
-                              'complaint_management-complain_letter_management-assign-title'
-                                | translate
-                            }}"
-                          >
-                            <span class="mdi mdi-file-move text-info"></span>
-                          </button> -->
-                          <ng-container
-                            *ngFor="
-                              let nextProcStepLink of item.nextProcStepLinks
-                            "
-                          >
-                            <button
-                              class="btn btn-action"
-                              (click)="
-                                handleOpenAssignModal(
-                                  $event,
-                                  nextProcStepLink,
-                                  item
-                                )
-                              "
-                              title="{{ nextProcStepLink?.name }}"
-                            >
-                              <span
-                                class="{{
-                                  getStyle(nextProcStepLink?.styleUI)?.icon
-                                }}"
-                                [style.color]="
-                                  getStyle(nextProcStepLink?.styleUI)
-                                    ?.backgroundColor
-                                "
-                              ></span>
-                            </button>
-                          </ng-container>
                         </td>
                         <ng-container
                           *ngFor="let objField of filterObjFields()"
