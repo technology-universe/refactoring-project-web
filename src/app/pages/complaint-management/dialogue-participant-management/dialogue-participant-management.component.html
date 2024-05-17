@@ -33,10 +33,10 @@
           <table class="table table-hover">
             <thead class="table-light header-table-fix">
               <tr class="text-center">
-                <th class="middle-vertical index-col">
+                <th rowspan="2" class="middle-vertical index-col">
                   {{ 'global_order_num-min' | translate }}
                 </th>
-                <th class="middle-vertical action-col">
+                <th rowspan="2" class="middle-vertical action-col">
                   {{ 'global_action' | translate }}
                 </th>
                 <ng-container
@@ -46,32 +46,32 @@
                     )
                   "
                 >
-                  <th class="middle-vertical field-col">
+                  <th rowspan="2" class="middle-vertical field-col">
                     {{ objField.name }}
                   </th>
                 </ng-container>
-                <th class="middle-vertical">Thông tin thành phần tham gia</th>
+                <th colspan="4" class="middle-vertical">
+                  Thông tin thành phần tham gia
+                </th>
+              </tr>
+              <tr class="text-center">
+                <th class="middle-vertical index-col">
+                  {{ 'global_order_num-min' | translate }}
+                </th>
+                <th class="middle-vertical action-col">
+                  {{ 'global_action' | translate }}
+                </th>
+                <th class="middle-vertical">Tên</th>
+                <th class="middle-vertical">Thành phần</th>
               </tr>
             </thead>
             <tbody>
               <ng-container *ngFor="let item of data; let i = index">
                 <tr class="text-center">
-                  <td
-                    [attr.rowspan]="
-                      item.targets && item.targets.length > 0
-                        ? item.targets.length
-                        : 1
-                    "
-                  >
+                  <td [attr.rowspan]="getRowSpan(item['members'])">
                     <b>{{ calcOrderNum(i) }}</b>
                   </td>
-                  <td
-                    [attr.rowspan]="
-                      item.targets && item.targets.length > 0
-                        ? item.targets.length
-                        : 1
-                    "
-                  >
+                  <td [attr.rowspan]="getRowSpan(item['members'])">
                     <button
                       class="btn btn-action"
                       title="{{ 'global_detail' | translate }}"
@@ -82,9 +82,23 @@
                     <button
                       class="btn btn-action"
                       title="{{ 'global_create' | translate }}"
-                      (click)="handleOpenCreateModal($event, item)"
+                      (click)="handleOpenCreateMemberModal($event, item)"
                     >
                       <span class="mdi mdi-plus-circle text-primary"></span>
+                    </button>
+                    <button
+                      class="btn btn-action"
+                      title="{{ 'global_edit' | translate }}"
+                      (click)="handleOpenUpdateModal($event, item)"
+                    >
+                      <span class="mdi mdi-pencil text-primary"></span>
+                    </button>
+                    <button
+                      class="btn btn-action"
+                      title="{{ 'global_delete' | translate }}"
+                      (click)="handleOpenDeleteModal($event, item)"
+                    >
+                      <span class="mdi mdi-delete text-danger"></span>
                     </button>
                   </td>
                   <ng-container
@@ -94,101 +108,58 @@
                       )
                     "
                   >
-                    <td class="text-center">
+                    <td
+                      [attr.rowspan]="getRowSpan(item['members'])"
+                      class="text-center"
+                    >
                       <app-content-view
                         [objField]="objField"
                         [data]="item"
                       ></app-content-view>
                     </td>
                   </ng-container>
-                  <td>
-                    <div class="table-responsive">
-                      <perfect-scrollbar
-                        [config]="scrollbarConfig"
-                        style="height: 12rem; max-height: 20rem"
-                        *ngIf="item['members'].length > 0"
+                </tr>
+
+                <ng-container *ngIf="item['members']?.length > 0">
+                  <tr
+                    class="text-center"
+                    *ngFor="let member of item['members']; let i = index"
+                  >
+                    <td>
+                      <b>{{ calcOrderNum(i) }}</b>
+                    </td>
+                    <td>
+                      <button
+                        class="btn btn-action"
+                        title="{{ 'global_detail' | translate }}"
+                        (click)="handleOpenDetailMemberModal($event, member)"
                       >
-                        <table class="table table-hover">
-                          <thead class="table-light header-table-fix">
-                            <tr class="text-center">
-                              <th class="middle-vertical index-col">
-                                {{ 'global_order_num-min' | translate }}
-                              </th>
-                              <th class="middle-vertical action-col">
-                                {{ 'global_action' | translate }}
-                              </th>
-                              <th class="middle-vertical">Tên</th>
-                              <th class="middle-vertical">Thành phần</th>
-                            </tr>
-                          </thead>
-                          <tbody>
-                            <ng-container
-                              *ngFor="
-                                let member of item['members'];
-                                let i = index
-                              "
-                            >
-                              <tr class="text-center">
-                                <td>
-                                  <b>{{ calcOrderNum(i) }}</b>
-                                </td>
-                                <td>
-                                  <button
-                                    class="btn btn-action"
-                                    title="{{ 'global_detail' | translate }}"
-                                    (click)="
-                                      handleOpenDetailMemberModal(
-                                        $event,
-                                        member
-                                      )
-                                    "
-                                  >
-                                    <span
-                                      class="mdi mdi-eye text-success"
-                                    ></span>
-                                  </button>
-                                  <button
-                                    class="btn btn-action"
-                                    title="{{ 'global_edit' | translate }}"
-                                    (click)="
-                                      handleOpenUpdateMemberModal(
-                                        $event,
-                                        member
-                                      )
-                                    "
-                                  >
-                                    <span
-                                      class="mdi mdi-pencil text-primary"
-                                    ></span>
-                                  </button>
-                                  <button
-                                    class="btn btn-action"
-                                    title="{{ 'global_delete' | translate }}"
-                                    (click)="
-                                      handleOpenDeleteMemberModal(
-                                        $event,
-                                        member
-                                      )
-                                    "
-                                  >
-                                    <span
-                                      class="mdi mdi-delete text-danger"
-                                    ></span>
-                                  </button>
-                                </td>
-                                <td>{{ member.user.full_name }}</td>
-                                <td>{{ member.role.name }}</td>
-                              </tr>
-                            </ng-container>
-                          </tbody>
-                        </table>
-                      </perfect-scrollbar>
-                      <div class="mt-2" *ngIf="!item['members'].length">
-                        <em class="not-found-content">{{
-                          'global_not-found' | translate
-                        }}</em>
-                      </div>
-                    </div>
+                        <span class="mdi mdi-eye text-success"></span>
+                      </button>
+                      <button
+                        class="btn btn-action"
+                        title="{{ 'global_edit' | translate }}"
+                        (click)="handleOpenUpdateMemberModal($event, member)"
+                      >
+                        <span class="mdi mdi-pencil text-primary"></span>
+                      </button>
+                      <button
+                        class="btn btn-action"
+                        title="{{ 'global_delete' | translate }}"
+                        (click)="handleOpenDeleteMemberModal($event, member)"
+                      >
+                        <span class="mdi mdi-delete text-danger"></span>
+                      </button>
+                    </td>
+                    <td>{{ member.user.full_name }}</td>
+                    <td>{{ member.role.name }}</td>
+                  </tr>
+                </ng-container>
+                <tr *ngIf="!item['members']?.length">
+                  <td colspan="4">
+                    <em class="not-found-content">{{
+                      'global_not-found' | translate
+                    }}</em>
                   </td>
                 </tr>
               </ng-container>
@@ -218,15 +189,32 @@
   </div>
 </div>
 <confirm-modal
+  #confirmDeleteMember
+  (onClick)="handleSubmitDeleteMember($event)"
+  [title]="'complaint_management-dialogue_participant_management-delete-title'"
+  [content]="
+    'complaint_management-dialogue_participant_management-delete-content'
+  "
+  [type]="'delete'"
+></confirm-modal>
+<confirm-modal
+  #confirmDeleteDiscuss
   (onClick)="handleSubmitDelete($event)"
-  [title]="title"
-  [content]="subTitle"
-  [type]="modalType"
+  [title]="
+    'complaint_management-meeting_minutes_discuss_management-delete-title'
+  "
+  [content]="
+    'complaint_management-meeting_minutes_discuss_management-delete-content'
+  "
+  [type]="'delete'"
 ></confirm-modal>
 <app-create (onActionSuccess)="handleActionSuccess($event)"></app-create>
 <app-create-member
   (onActionSuccess)="handleActionSuccess($event)"
 ></app-create-member>
+<app-create-discuss
+  (onActionSuccess)="handleActionSuccess($event)"
+></app-create-discuss>
 <app-detail></app-detail>
 <app-detail-member></app-detail-member>
 <modal-detail></modal-detail>

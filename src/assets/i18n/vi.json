@@ -4148,6 +4148,8 @@
     "complaint_management-meeting_minutes_discuss_management-view_detail-title": "Thông tin biên bản",
     "complaint_management-meeting_minutes_discuss_management-view_detail-complain_letter-title": "Thông tin đơn khiếu nại",
     "complaint_management-meeting_minutes_discuss_management-view_complain_letter_button-title": "Xem đơn khiếu nại",
+    "complaint_management-meeting_minutes_discuss_management-delete-title": "Xác nhận xóa biên bản đối thoại",
+    "complaint_management-meeting_minutes_discuss_management-delete-content": "Sau khi xóa, dữ liệu sẽ không thể khôi phục!",
 
     "complaint_management-dialogue_participant_management-page-title": "Quản lý thành phần tham gia đối thoại",
     "complaint_management-dialogue_participant_management-create_label-title": "Thành phần tham gia đối thoại",

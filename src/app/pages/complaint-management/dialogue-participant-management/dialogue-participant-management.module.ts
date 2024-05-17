@@ -12,6 +12,7 @@ import { CheckboxModule } from 'primeng/checkbox';
 import { DropdownModule } from 'primeng/dropdown';
 import { CreateMemberComponent } from './create-member/create-member.component';
 import { DetailMemberComponent } from './detail-member/detail-member.component';
+import { CreateDiscussComponent } from './create-discuss/create-discuss.component';
 
 @NgModule({
   declarations: [
@@ -20,6 +21,7 @@ import { DetailMemberComponent } from './detail-member/detail-member.component';
     DetailComponent,
     CreateMemberComponent,
     DetailMemberComponent,
+    CreateDiscussComponent,
   ],
   imports: [
     CommonModule,

@@ -146,10 +146,14 @@ const routes: Routes = [
       subBreadcrumb:
         'complaint_management-meeting_minutes_discuss_management-page-title',
     },
+    // loadChildren: () =>
+    //   import(
+    //     './meeting-minutes-discuss-management/meeting-minutes-discuss-management.module'
+    //   ).then((m) => m.MeetingMinutesManagementModule),
     loadChildren: () =>
       import(
-        './meeting-minutes-discuss-management/meeting-minutes-discuss-management.module'
-      ).then((m) => m.MeetingMinutesManagementModule),
+        './dialogue-participant-management/dialogue-participant-management.module'
+      ).then((m) => m.DialogueParticipantManagementModule),
   },
   {
     path: 'verify-complaint-content',
@@ -174,22 +178,22 @@ const routes: Routes = [
         './verify-complaint-content/working-document-management/working-document-management.module'
       ).then((m) => m.WorkingDocumentManagementModule),
   },
-  {
-    path: 'dialogue-participant-management',
-    canLoad: [AuthGuard],
-    component: PageFrameComponent,
-    data: {
-      title: 'complaint_management-dialogue_participant_management-page-title',
-      icon: 'mdi mdi-file-move',
-      breadcrumb: 'complaint_management-page-title',
-      subBreadcrumb:
-        'complaint_management-dialogue_participant_management-page-title',
-    },
-    loadChildren: () =>
-      import(
-        './dialogue-participant-management/dialogue-participant-management.module'
-      ).then((m) => m.DialogueParticipantManagementModule),
-  },
+  // {
+  //   path: 'dialogue-participant-management',
+  //   canLoad: [AuthGuard],
+  //   component: PageFrameComponent,
+  //   data: {
+  //     title: 'complaint_management-dialogue_participant_management-page-title',
+  //     icon: 'mdi mdi-file-move',
+  //     breadcrumb: 'complaint_management-page-title',
+  //     subBreadcrumb:
+  //       'complaint_management-dialogue_participant_management-page-title',
+  //   },
+  //   loadChildren: () =>
+  //     import(
+  //       './dialogue-participant-management/dialogue-participant-management.module'
+  //     ).then((m) => m.DialogueParticipantManagementModule),
+  // },
   {
     path: 'dialogue-result-management',
     canLoad: [AuthGuard],

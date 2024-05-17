@@ -19,6 +19,7 @@ import { DetailComponent } from './detail/detail.component';
 import { ModalDetailComponent } from '../reused/modal-detail/modal-detail.component';
 import { CreateMemberComponent } from './create-member/create-member.component';
 import { DetailMemberComponent } from './detail-member/detail-member.component';
+import { CreateDiscussComponent } from './create-discuss/create-discuss.component';
 
 @Component({
   selector: 'app-dialogue-participant-management',
@@ -29,12 +30,14 @@ export class DialogueParticipantManagementComponent implements OnInit {
   //#region Input, Output
 
   @ViewChild(CreateComponent) actionModal: CreateComponent;
+  @ViewChild(CreateDiscussComponent) actionDiscussModal: CreateDiscussComponent;
   @ViewChild(CreateMemberComponent) actionMemberModal: CreateMemberComponent;
   @ViewChild(DetailComponent) detailModal: DetailComponent;
   @ViewChild(DetailMemberComponent) detailMemberModal: DetailMemberComponent;
   @ViewChild(ModalDetailComponent)
   viewComplainLetterModal: ModalDetailComponent;
-  @ViewChild(ConfirmModalComponent) deleteModal: ConfirmModalComponent;
+  @ViewChild('confirmDeleteMember') deleteMemberModal: ConfirmModalComponent;
+  @ViewChild('confirmDeleteDiscuss') deleteDiscussModal: ConfirmModalComponent;
   @ViewChild(ComplaintModalAssignComponent)
   assignModal: ComplaintModalAssignComponent;
 
@@ -119,7 +122,7 @@ export class DialogueParticipantManagementComponent implements OnInit {
     this._getListPagingComplainMeetingMinutesDiscuss();
   }
 
-  handleOpenCreateModal($event, data) {
+  handleOpenCreateMemberModal($event, data) {
     const id = data?.id;
     if (!id) return;
     this.actionModal.open(
@@ -143,23 +146,33 @@ export class DialogueParticipantManagementComponent implements OnInit {
   handleOpenUpdateModal($event, data) {
     const id = data?.id;
     if (!id) return;
-    this.actionModal.open(
-      this.complainMMDiscussMapUserObjFields,
-      '',
-      id,
-      'update'
-    );
+    this.actionDiscussModal.open(this.complainMMDiscussObjFields, id, 'update');
+  }
+
+  handleOpenDeleteModal($event, item) {
+    const data = {
+      type: 'delete',
+      id: item.id,
+    };
+    this.deleteDiscussModal.open(data);
+  }
+
+  handleSubmitDelete($event) {
+    this.deleteDiscussModal.close();
+    const id = $event.id;
+    if (!id) return;
+    this._deleteComplainMeetingMinutesDiscuss(id);
   }
 
   handleActionSuccess($event) {
     this._getListPagingComplainMeetingMinutesDiscuss();
   }
 
-  handleSubmitDelete($event) {
-    this.deleteModal.close();
+  handleSubmitDeleteMember($event) {
+    this.deleteMemberModal.close();
     const id = $event.id;
     if (!id) return;
-    this._delete(id);
+    this._deleteComplainMMDiscussMapUser(id);
   }
 
   handleOpenDetailMemberModal($event, member) {
@@ -185,7 +198,7 @@ export class DialogueParticipantManagementComponent implements OnInit {
       type: 'delete',
       id: id,
     };
-    this.deleteModal.open(data);
+    this.deleteMemberModal.open(data);
   }
 
   //#endregion
@@ -295,7 +308,27 @@ export class DialogueParticipantManagementComponent implements OnInit {
       );
   }
 
-  private _delete(id) {
+  private _deleteComplainMeetingMinutesDiscuss(id) {
+    this._complaintService.deleteComplainMeetingMinutesDiscuss(id).subscribe(
+      (rs) => {
+        let result = rs as ApiReturnModel;
+        if (result.code == 0) {
+          this._toastrService.success(
+            this._translateService.instant('global_delete_success')
+          );
+          this._getListPagingComplainMeetingMinutesDiscuss();
+        } else {
+          if (!this._authService.checkInvalidResponse(result))
+            this._toastrService.error(result.message);
+        }
+      },
+      (error) => {
+        this._toastrService.error(error.message);
+      }
+    );
+  }
+
+  private _deleteComplainMMDiscussMapUser(id) {
     this._complaintService.deleteComplainMMDiscussMapUser(id).subscribe(
       (rs) => {
         let result = rs as ApiReturnModel;
@@ -343,6 +376,11 @@ export class DialogueParticipantManagementComponent implements OnInit {
   getStyle(styleUI) {
     const style = JSON.parse(styleUI);
     return style;
+  }
+
+  getRowSpan(members) {
+    const rowSpan = members && members?.length > 0 ? members?.length : 1;
+    return rowSpan + 1;
   }
 
   //#endregion
