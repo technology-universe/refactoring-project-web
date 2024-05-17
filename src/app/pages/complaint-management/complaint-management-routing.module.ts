@@ -24,6 +24,22 @@ const routes: Routes = [
         (m) => m.ComplainantManagementModule
       ),
   },
+  // {
+  //   path: 'complain-letter-management',
+  //   canLoad: [AuthGuard],
+  //   component: PageFrameComponent,
+  //   data: {
+  //     title: 'complaint_management-complain_letter_management-page-title',
+  //     icon: 'mdi mdi-file-edit',
+  //     breadcrumb: 'complaint_management-page-title',
+  //     subBreadcrumb:
+  //       'complaint_management-complain_letter_management-page-title',
+  //   },
+  //   loadChildren: () =>
+  //     import(
+  //       './complain-letter-management/complain-letter-management.module'
+  //     ).then((m) => m.ComplaintLetterManagementModule),
+  // },
   {
     path: 'complain-letter-management',
     canLoad: [AuthGuard],
@@ -34,7 +50,12 @@ const routes: Routes = [
       breadcrumb: 'complaint_management-page-title',
       subBreadcrumb:
         'complaint_management-complain_letter_management-page-title',
+      baseStepCode: 'COMPLAIN_RECEIVE',
     },
+    // loadChildren: () =>
+    //   import('./complain-doc-proc-step/complain-doc-proc-step.module').then(
+    //     (m) => m.ComplainDocProcStepModule
+    //   ),
     loadChildren: () =>
       import(
         './complain-letter-management/complain-letter-management.module'

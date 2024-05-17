@@ -1,15 +1,22 @@
 <div class="card">
   <div class="card-body">
-    <form class="app-search mr-2 ml-auto">
-      <div class="row">
-        <searchbox
-          id="searchPBProcStepLink"
-          [value]="searchKey"
-          (onSearch)="handleSearch($event)"
-        >
-        </searchbox>
+    <div class="row">
+      <div class="col-12">
+        <div class="group-right-items row">
+          <form class="app-search mr-2 ml-auto">
+            <div class="row">
+              <searchbox
+                id="searchPBProcStepLink"
+                [value]="searchKey"
+                (onSearch)="handleSearch($event)"
+              >
+              </searchbox>
+            </div>
+          </form>
+          <ng-content select="[create-btn]"></ng-content>
+        </div>
       </div>
-    </form>
+    </div>
 
     <div class="row mt-2">
       <div class="col-12 text-right">
@@ -55,6 +62,9 @@
                   >
                     <span class="mdi mdi-eye text-success"></span>
                   </button>
+                  <ng-container *ngTemplateOutlet="itemTemplate; context: { $implicit: item  }">
+                  </ng-container>
+                  <!-- <ng-content select="[custom-btn]"></ng-content> -->
                   <ng-container *ngIf="currentTab == 'unassigned'">
                     <ng-container
                       *ngFor="let nextProcStepLink of item?.nextProcStepLinks"

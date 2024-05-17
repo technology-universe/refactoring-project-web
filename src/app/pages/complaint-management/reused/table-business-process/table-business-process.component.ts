@@ -1,4 +1,11 @@
-import { Component, Input, OnInit, ViewChild } from '@angular/core';
+import {
+  Component,
+  ContentChild,
+  Input,
+  OnInit,
+  TemplateRef,
+  ViewChild,
+} from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router';
 import { CacheConst } from '@app/core/constant/AnyConstant';
 import { Basic } from '@app/core/lib/basic';
@@ -29,6 +36,7 @@ export class TableBusinessProcessComponent implements OnInit {
   @ViewChild(ComplaintModalAssignCompleteComponent)
   assignCompleteModal: ComplaintModalAssignCompleteComponent;
 
+  @Input() itemTemplate: TemplateRef<any>;
   @Input() currBaseStepCode: string;
   @Input() prevBaseStepCode: string;
   @Input() currentTab: string = 'unassigned';

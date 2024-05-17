@@ -161,7 +161,7 @@ export class ComplainLetterManagementComponent implements OnInit {
 
   handleChangeTab($event) {
     this.baseStepType = $event.nextId;
-    this._getListPagingComplainLetter();
+    // this._getListPagingComplainLetter();
   }
 
   //#endregion

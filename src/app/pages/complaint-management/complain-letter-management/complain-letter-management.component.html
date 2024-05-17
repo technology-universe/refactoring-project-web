@@ -1,4 +1,4 @@
-<div class="detail-modal">
+<!-- <div class="detail-modal">
   <div class="row">
     <div class="col-12">
       <div class="group-right-items row">
@@ -100,16 +100,6 @@
                           >
                             <span class="mdi mdi-delete text-danger"></span>
                           </button>
-                          <!-- <button
-                            class="btn btn-action"
-                            (click)="handleOpenAssignModal($event, item)"
-                            title="{{
-                              'complaint_management-complain_letter_management-assign-title'
-                                | translate
-                            }}"
-                          >
-                            <span class="mdi mdi-file-move text-info"></span>
-                          </button> -->
                           <ng-container
                             *ngFor="
                               let nextProcStepLink of item.nextProcStepLinks
@@ -270,4 +260,68 @@
   (onActionSuccess)="handleActionSuccess($event)"
 ></applicant-create>
 <app-modal-assign (onClick)="handleSaveAssign($event)"></app-modal-assign>
-<modal-detail></modal-detail>
+<modal-detail></modal-detail> -->
+
+<div class="card">
+  <div class="card-body">
+    <!-- <div class="mt-4">
+      <status-doc-id></status-doc-id>
+    </div> -->
+    <ngb-tabset #tabset="ngbTabset" (tabChange)="handleChangeTab($event)">
+      <ngb-tab id="currBaseStepCode">
+        <ng-template ngbTabTitle>
+          {{ 'global_unresolve' | translate }}
+        </ng-template>
+        <ng-template ngbTabContent>
+          <table-business-process
+            [currentTab]="'unassigned'"
+            [currBaseStepCode]="currBaseStepCode"
+            [itemTemplate]="itemTmpl"
+          >
+            <button
+              create-btn
+              (click)="handleOpenCreateModal($event)"
+              title="{{ 'category-enterprise-create' | translate }}"
+              class="btn btn-primary"
+            >
+              <em class="mdi mdi-plus"></em> {{ 'global_create' | translate }}
+            </button></table-business-process
+          ></ng-template
+        >
+      </ngb-tab>
+      <ngb-tab id="prevBaseStepCode">
+        <ng-template ngbTabTitle>
+          {{ 'global_resolve' | translate }}
+        </ng-template>
+        <ng-template ngbTabContent>
+          <table-business-process
+            [currentTab]="'assigned'"
+            [prevBaseStepCode]="currBaseStepCode"
+          ></table-business-process
+        ></ng-template>
+      </ngb-tab>
+    </ngb-tabset>
+  </div>
+</div>
+<applicant-create
+  (onActionSuccess)="handleActionSuccess($event)"
+></applicant-create>
+
+<ng-template #itemTmpl let-item>
+  <button
+    custom-btn
+    class="btn btn-action"
+    title="{{ 'global_edit' | translate }}"
+    (click)="handleOpenUpdateModal($event, item)"
+  >
+    <span class="mdi mdi-pencil text-primary"></span>
+  </button>
+  <button
+    custom-btn
+    class="btn btn-action"
+    title="{{ 'global_delete' | translate }}"
+    (click)="handleOpenDeleteModal($event, item)"
+  >
+    <span class="mdi mdi-delete text-danger"></span>
+  </button>
+</ng-template>
