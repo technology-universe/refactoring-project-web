@@ -37,8 +37,7 @@
       <div class="col-12 text-right">
         <span class="badge---badge-success"
           ><strong class="font-8"
-            >{{ 'global_amount' | translate }} :
-            {{ data?.length }}</strong
+            >{{ 'global_amount' | translate }} : {{ data?.length }}</strong
           ></span
         >
       </div>
@@ -79,18 +78,20 @@
                     let i = index
                   "
                 >
-                  <tr class="text-center">
-                    <td>
+                  <tr>
+                    <td class="text-center">
                       <p-checkbox
                         [value]="item.id"
                         [(ngModel)]="selectedComplainantIds"
                       ></p-checkbox>
                     </td>
-                    <td>
+                    <td class="text-center">
                       <strong>{{ calcOrderNum(i) }}</strong>
                     </td>
                     <ng-container *ngFor="let objField of filterObjFields()">
-                      <td>
+                      <td
+                        [ngClass]="{ 'text-center': isNumberField(objField) }"
+                      >
                         <app-content-view
                           [objField]="objField"
                           [data]="item"

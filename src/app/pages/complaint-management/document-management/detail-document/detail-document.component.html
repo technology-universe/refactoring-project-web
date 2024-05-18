@@ -85,13 +85,13 @@
                 </p>
                 <div class="col-lg-7 col-md-7 boxInput">
                   <p
-                    *ngIf="!complainLetter?.status.name"
+                    *ngIf="!complainLetter?.status?.name"
                     class="not-found-content mb-1"
                   >
                     <em>{{ 'global_no-infor' | translate }}</em>
                   </p>
                   <p>
-                    {{ complainLetter?.status.name }}
+                    {{ complainLetter?.status?.name }}
                   </p>
                 </div>
               </div>

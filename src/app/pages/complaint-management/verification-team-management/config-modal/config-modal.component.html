@@ -84,17 +84,17 @@
                     let i = index
                   "
                 >
-                  <tr class="text-center">
-                    <td>
+                  <tr>
+                    <td class="text-center">
                       <p-checkbox
                         [value]="item.id"
                         [(ngModel)]="selectedVerificationMemberIds"
                       ></p-checkbox>
                     </td>
-                    <td>
+                    <td class="text-center">
                       <strong>{{ calcOrderNum(i) }}</strong>
                     </td>
-                    <td>
+                    <td class="text-center">
                       <selectbox-w-search
                         [data]="verificationMemberRoles"
                         [searchId]="'selectedVerificationMemberRole'"
@@ -106,7 +106,9 @@
                       </selectbox-w-search>
                     </td>
                     <ng-container *ngFor="let objField of filterObjFields()">
-                      <td>
+                      <td
+                        [ngClass]="{ 'text-center': isNumberField(objField) }"
+                      >
                         <app-content-view
                           [objField]="objField"
                           [data]="item"

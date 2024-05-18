@@ -80,18 +80,11 @@
                     let i = index
                   "
                 >
-                  <tr class="text-center">
-                    <td>
+                  <tr>
+                    <td class="text-center">
                       <strong>{{ calcOrderNum(i) }}</strong>
                     </td>
-                    <td
-                      [attr.rowspan]="
-                        item.targets && item.targets.length > 0
-                          ? item.targets.length
-                          : 1
-                      "
-                      class=""
-                    >
+                    <td class="text-center">
                       <button
                         class="btn btn-action"
                         title="{{ 'global_edit' | translate }}"
@@ -108,7 +101,9 @@
                       </button>
                     </td>
                     <ng-container *ngFor="let objField of filterObjFields()">
-                      <td>
+                      <td
+                        [ngClass]="{ 'text-center': isNumberField(objField) }"
+                      >
                         <app-content-view
                           [objField]="objField"
                           [data]="item"

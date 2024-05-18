@@ -68,26 +68,10 @@
                             "
                           >
                             <tr>
-                              <td
-                                class="text-center"
-                                [attr.rowspan]="
-                                  showingProcStep.targets &&
-                                  showingProcStep.targets.length > 0
-                                    ? showingProcStep.targets.length
-                                    : 1
-                                "
-                              >
+                              <td class="text-center">
                                 <b>{{ calcOrderNum(i) }}</b>
                               </td>
-                              <td
-                                class="text-center"
-                                [attr.rowspan]="
-                                  showingProcStep.targets &&
-                                  showingProcStep.targets.length > 0
-                                    ? showingProcStep.targets.length
-                                    : 1
-                                "
-                              >
+                              <td class="text-center">
                                 <button
                                   class="btn btn-action"
                                   title="{{ 'global_edit' | translate }}"
@@ -102,20 +86,6 @@
                                     class="mdi mdi-pencil text-primary"
                                   ></span>
                                 </button>
-                                <!-- <button
-                                  class="btn btn-action"
-                                  title="{{ 'global_delete' | translate }}"
-                                  (click)="
-                                    handleOpenDeleteModal(
-                                      $event,
-                                      showingProcStep
-                                    )
-                                  "
-                                >
-                                  <span
-                                    class="mdi mdi-delete text-danger"
-                                  ></span>
-                                </button> -->
                                 <a
                                   class="btn btn-action"
                                   title="{{
@@ -219,9 +189,6 @@
                             <th class="middle-vertical index-col">
                               {{ 'global_order_num-min' | translate }}
                             </th>
-                            <!-- <th class="middle-vertical action-col">
-                              {{ 'global_action' | translate }}
-                            </th> -->
                             <ng-container
                               *ngFor="
                                 let objField of filterObjFields(
@@ -242,55 +209,10 @@
                               let i = index
                             "
                           >
-                            <tr class="text-center">
-                              <td
-                                [attr.rowspan]="
-                                  showingProcStepLink.targets &&
-                                  showingProcStepLink.targets.length > 0
-                                    ? showingProcStepLink.targets.length
-                                    : 1
-                                "
-                              >
+                            <tr>
+                              <td class="text-center">
                                 <b>{{ calcOrderNum(i) }}</b>
                               </td>
-                              <!-- <td
-                                [attr.rowspan]="
-                                  showingProcStepLink.targets &&
-                                  showingProcStepLink.targets.length > 0
-                                    ? showingProcStepLink.targets.length
-                                    : 1
-                                "
-                                class=""
-                              >
-                                <button
-                                  class="btn btn-action"
-                                  title="{{ 'global_edit' | translate }}"
-                                  (click)="
-                                    handleOpenUpdateModal(
-                                      $event,
-                                      showingProcStepLink
-                                    )
-                                  "
-                                >
-                                  <span
-                                    class="mdi mdi-pencil text-primary"
-                                  ></span>
-                                </button>
-                                <button
-                                  class="btn btn-action"
-                                  title="{{ 'global_delete' | translate }}"
-                                  (click)="
-                                    handleOpenDeleteModal(
-                                      $event,
-                                      showingProcStepLink
-                                    )
-                                  "
-                                >
-                                  <span
-                                    class="mdi mdi-delete text-danger"
-                                  ></span>
-                                </button>
-                              </td> -->
                               <ng-container
                                 *ngFor="
                                   let objField of filterObjFields(
@@ -298,7 +220,11 @@
                                   )
                                 "
                               >
-                                <td class="text-center">
+                                <td
+                                  [ngClass]="{
+                                    'text-center': isNumberField(objField)
+                                  }"
+                                >
                                   <app-content-view
                                     [objField]="objField"
                                     [data]="showingProcStepLink"

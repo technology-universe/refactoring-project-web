@@ -260,5 +260,9 @@ export class ConfigModalComponent implements OnInit {
     return result?.name ?? placeholder;
   }
 
+  isNumberField(objField) {
+    return Basic.isNumberField(objField);
+  }
+
   //#endregion
 }

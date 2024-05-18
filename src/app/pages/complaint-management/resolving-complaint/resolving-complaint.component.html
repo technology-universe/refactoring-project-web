@@ -49,24 +49,10 @@
             <tbody>
               <ng-container *ngFor="let item of data; let i = index">
                 <tr>
-                  <td
-                    class="text-center"
-                    [attr.rowspan]="
-                      item.targets && item.targets.length > 0
-                        ? item.targets.length
-                        : 1
-                    "
-                  >
+                  <td class="text-center">
                     <b>{{ calcOrderNum(i) }}</b>
                   </td>
-                  <td
-                    class="text-center"
-                    [attr.rowspan]="
-                      item.targets && item.targets.length > 0
-                        ? item.targets.length
-                        : 1
-                    "
-                  >
+                  <td class="text-center">
                     <button
                       class="btn btn-action"
                       title="{{ 'global_detail' | translate }}"

@@ -194,5 +194,9 @@ export class ConfigModalComponent implements OnInit {
     return this.pageSize * (this.page - 1) + (index + 1);
   }
 
+  isNumberField(objField) {
+    return Basic.isNumberField(objField);
+  }
+
   //#endregion
 }

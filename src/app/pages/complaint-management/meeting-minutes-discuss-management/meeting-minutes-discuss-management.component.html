@@ -56,24 +56,10 @@
             <tbody>
               <ng-container *ngFor="let item of data; let i = index">
                 <tr>
-                  <td
-                    class="text-center"
-                    [attr.rowspan]="
-                      item.targets && item.targets.length > 0
-                        ? item.targets.length
-                        : 1
-                    "
-                  >
+                  <td class="text-center">
                     <b>{{ calcOrderNum(i) }}</b>
                   </td>
-                  <td
-                    class="text-center"
-                    [attr.rowspan]="
-                      item.targets && item.targets.length > 0
-                        ? item.targets.length
-                        : 1
-                    "
-                  >
+                  <td class="text-center">
                     <button
                       class="btn btn-action"
                       title="{{ 'global_detail' | translate }}"
@@ -95,16 +81,6 @@
                     >
                       <span class="mdi mdi-delete text-danger"></span>
                     </button>
-                    <!-- <button
-                      class="btn btn-action"
-                      title="{{
-                        'complaint_management-meeting_minutes_discuss_management-view_complain_letter_button-title'
-                          | translate
-                      }}"
-                      (click)="handleOpenViewComplainLetterModal($event, item)"
-                    >
-                      <span class="mdi mdi-file-search text-info"></span>
-                    </button> -->
                   </td>
                   <ng-container *ngFor="let objField of filterObjFields()">
                     <td [ngClass]="{ 'text-center': isNumberField(objField) }">
