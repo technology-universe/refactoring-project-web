@@ -16,6 +16,7 @@ import { ObjectFieldShowType } from '@app/shared/enums/object-field-show-type.en
 import { CacheAll } from '@app/core/lib/cache';
 import { CacheConst } from '@app/core/constant/AnyConstant';
 import { ModalDetailComponent } from '../reused/modal-detail/modal-detail.component';
+import { TableBusinessProcessComponent } from '../reused/table-business-process/table-business-process.component';
 
 @Component({
   selector: 'app-complain-letter-management',
@@ -25,6 +26,8 @@ import { ModalDetailComponent } from '../reused/modal-detail/modal-detail.compon
 export class ComplainLetterManagementComponent implements OnInit {
   //#region Input, Output
 
+  @ViewChild(TableBusinessProcessComponent)
+  tableBusinessProcessComponent: TableBusinessProcessComponent;
   @ViewChild(CreateComponent) actionModal: CreateComponent;
   @ViewChild(ModalDetailComponent) detailModal: ModalDetailComponent;
   @ViewChild(ConfirmModalComponent) deleteModal: ConfirmModalComponent;
@@ -127,7 +130,8 @@ export class ComplainLetterManagementComponent implements OnInit {
   }
 
   handleActionSuccess($event) {
-    this._getListPagingComplainLetter();
+    this.tableBusinessProcessComponent.refresh();
+    // this._getListPagingComplainLetter();
   }
 
   handleOpenDeleteModal($event, item) {

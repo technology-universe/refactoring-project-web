@@ -31,7 +31,7 @@
       <perfect-scrollbar
         class="scrollView"
         [config]="scrollbarConfig"
-        style="height: calc(100vh - 27.5rem)"
+        style="height: calc(100vh - 28.5rem)"
         *ngIf="totalComplainPBDocProcSteps > 0"
       >
         <table class="table table-hover">
@@ -62,7 +62,12 @@
                   >
                     <span class="mdi mdi-eye text-success"></span>
                   </button>
-                  <ng-container *ngTemplateOutlet="itemTemplate; context: { $implicit: item  }">
+                  <ng-container
+                    *ngTemplateOutlet="
+                      itemTemplate;
+                      context: { $implicit: item }
+                    "
+                  >
                   </ng-container>
                   <!-- <ng-content select="[custom-btn]"></ng-content> -->
                   <ng-container *ngIf="currentTab == 'unassigned'">
@@ -90,7 +95,7 @@
                 </div>
               </td>
               <ng-container *ngFor="let objField of filterObjFields()">
-                <td class="text-center">
+                <td [ngClass]="{ 'text-center': isNumberField(objField) }">
                   <app-content-view
                     [objField]="objField"
                     [data]="item?.complainLetter"

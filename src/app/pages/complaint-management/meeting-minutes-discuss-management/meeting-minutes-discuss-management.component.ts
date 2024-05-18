@@ -306,5 +306,9 @@ export class MeetingMinutesManagementComponent implements OnInit {
     return style;
   }
 
+  isNumberField(objField) {
+    return Basic.isNumberField(objField);
+  }
+
   //#endregion
 }

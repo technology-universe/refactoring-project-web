@@ -22,11 +22,11 @@ import { DetailMemberComponent } from './detail-member/detail-member.component';
 import { CreateDiscussComponent } from './create-discuss/create-discuss.component';
 
 @Component({
-  selector: 'app-dialogue-participant-management',
-  templateUrl: './dialogue-participant-management.component.html',
-  styleUrls: ['./dialogue-participant-management.component.scss'],
+  selector: 'app-meeting-minutes-member-management',
+  templateUrl: './meeting-minutes-member-management.component.html',
+  styleUrls: ['./meeting-minutes-member-management.component.scss'],
 })
-export class DialogueParticipantManagementComponent implements OnInit {
+export class MeetingMinutesMemberManagementComponent implements OnInit {
   //#region Input, Output
 
   @ViewChild(CreateComponent) actionModal: CreateComponent;
@@ -381,6 +381,10 @@ export class DialogueParticipantManagementComponent implements OnInit {
   getRowSpan(members) {
     const rowSpan = members && members?.length > 0 ? members?.length : 1;
     return rowSpan + 1;
+  }
+
+  isNumberField(objField) {
+    return Basic.isNumberField(objField);
   }
 
   //#endregion

@@ -1,13 +1,13 @@
 import { NgModule } from '@angular/core';
 import { RouterModule, Routes } from '@angular/router';
 import { AuthGuard } from '@core/guard/auth.guard';
-import { DialogueParticipantManagementComponent } from './dialogue-participant-management.component';
+import { MeetingMinutesMemberManagementComponent } from './meeting-minutes-member-management.component';
 
 const routes: Routes = [
   {
     path: '',
     canActivate: [AuthGuard],
-    component: DialogueParticipantManagementComponent,
+    component: MeetingMinutesMemberManagementComponent,
   },
 ];
 
@@ -15,4 +15,4 @@ const routes: Routes = [
   imports: [RouterModule.forChild(routes)],
   exports: [RouterModule],
 })
-export class DialogueParticipantManagementRoutingModule {}
+export class MeetingMinutesMemberManagementRoutingModule {}

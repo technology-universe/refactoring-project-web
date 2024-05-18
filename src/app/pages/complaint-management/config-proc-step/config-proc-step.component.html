@@ -67,8 +67,9 @@
                               let i = index
                             "
                           >
-                            <tr class="text-center">
+                            <tr>
                               <td
+                                class="text-center"
                                 [attr.rowspan]="
                                   showingProcStep.targets &&
                                   showingProcStep.targets.length > 0
@@ -79,13 +80,13 @@
                                 <b>{{ calcOrderNum(i) }}</b>
                               </td>
                               <td
+                                class="text-center"
                                 [attr.rowspan]="
                                   showingProcStep.targets &&
                                   showingProcStep.targets.length > 0
                                     ? showingProcStep.targets.length
                                     : 1
                                 "
-                                class=""
                               >
                                 <button
                                   class="btn btn-action"
@@ -138,7 +139,11 @@
                                   )
                                 "
                               >
-                                <td class="text-center">
+                                <td
+                                  [ngClass]="{
+                                    'text-center': isNumberField(objField)
+                                  }"
+                                >
                                   <app-content-view
                                     [objField]="objField"
                                     [data]="showingProcStep"

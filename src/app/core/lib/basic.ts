@@ -410,5 +410,11 @@ export class Basic {
         const result = objFields.filter(objField => objField?.[objectFieldShowType]);
         return result;
     }
+
+    public static isNumberField(objField) {
+        const numberTypes = ['decimal', 'double', 'int', 'float'];
+        const isNumberType = numberTypes.includes(objField?.dataType);
+        return isNumberType;
+    }
 }
 

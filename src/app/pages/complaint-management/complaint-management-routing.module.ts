@@ -24,22 +24,6 @@ const routes: Routes = [
         (m) => m.ComplainantManagementModule
       ),
   },
-  // {
-  //   path: 'complain-letter-management',
-  //   canLoad: [AuthGuard],
-  //   component: PageFrameComponent,
-  //   data: {
-  //     title: 'complaint_management-complain_letter_management-page-title',
-  //     icon: 'mdi mdi-file-edit',
-  //     breadcrumb: 'complaint_management-page-title',
-  //     subBreadcrumb:
-  //       'complaint_management-complain_letter_management-page-title',
-  //   },
-  //   loadChildren: () =>
-  //     import(
-  //       './complain-letter-management/complain-letter-management.module'
-  //     ).then((m) => m.ComplaintLetterManagementModule),
-  // },
   {
     path: 'complain-letter-management',
     canLoad: [AuthGuard],
@@ -52,10 +36,6 @@ const routes: Routes = [
         'complaint_management-complain_letter_management-page-title',
       baseStepCode: 'COMPLAIN_RECEIVE',
     },
-    // loadChildren: () =>
-    //   import('./complain-doc-proc-step/complain-doc-proc-step.module').then(
-    //     (m) => m.ComplainDocProcStepModule
-    //   ),
     loadChildren: () =>
       import(
         './complain-letter-management/complain-letter-management.module'
@@ -173,8 +153,8 @@ const routes: Routes = [
     //   ).then((m) => m.MeetingMinutesManagementModule),
     loadChildren: () =>
       import(
-        './dialogue-participant-management/dialogue-participant-management.module'
-      ).then((m) => m.DialogueParticipantManagementModule),
+        './meeting-minutes-member-management/meeting-minutes-member-management.module'
+      ).then((m) => m.MeetingMinutesMemberManagementModule),
   },
   {
     path: 'verify-complaint-content',
@@ -200,7 +180,7 @@ const routes: Routes = [
       ).then((m) => m.WorkingDocumentManagementModule),
   },
   // {
-  //   path: 'dialogue-participant-management',
+  //   path: 'meeting-minutes-member-management',
   //   canLoad: [AuthGuard],
   //   component: PageFrameComponent,
   //   data: {
@@ -212,11 +192,11 @@ const routes: Routes = [
   //   },
   //   loadChildren: () =>
   //     import(
-  //       './dialogue-participant-management/dialogue-participant-management.module'
+  //       './meeting-minutes-member-management/meeting-minutes-member-management.module'
   //     ).then((m) => m.DialogueParticipantManagementModule),
   // },
   {
-    path: 'dialogue-result-management',
+    path: 'meeting-minutes-result-management',
     canLoad: [AuthGuard],
     component: PageFrameComponent,
     data: {
@@ -228,8 +208,8 @@ const routes: Routes = [
     },
     loadChildren: () =>
       import(
-        './dialogue-result-management/dialogue-result-management.module'
-      ).then((m) => m.DialogueResultManagementModule),
+        './meeting-minutes-result-management/meeting-minutes-result-management.module'
+      ).then((m) => m.MeetingMinutesResultManagementModule),
   },
   {
     path: ':page/document-management',

@@ -55,8 +55,9 @@
             </thead>
             <tbody>
               <ng-container *ngFor="let item of data; let i = index">
-                <tr class="text-center">
+                <tr>
                   <td
+                    class="text-center"
                     [attr.rowspan]="
                       item.targets && item.targets.length > 0
                         ? item.targets.length
@@ -66,12 +67,12 @@
                     <b>{{ calcOrderNum(i) }}</b>
                   </td>
                   <td
+                    class="text-center"
                     [attr.rowspan]="
                       item.targets && item.targets.length > 0
                         ? item.targets.length
                         : 1
                     "
-                    class=""
                   >
                     <button
                       class="btn btn-action"
@@ -106,7 +107,7 @@
                     </button> -->
                   </td>
                   <ng-container *ngFor="let objField of filterObjFields()">
-                    <td class="text-center">
+                    <td [ngClass]="{ 'text-center': isNumberField(objField) }">
                       <app-content-view
                         [objField]="objField"
                         [data]="item"

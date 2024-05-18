@@ -165,16 +165,16 @@ export class FileUploadModalV2Component implements OnInit {
           );
           this.fileUploaded = this.fileUploaded.concat(result.data);
 
+          this.toast.success(
+            `${this.fileUploaded.length} tập tin tải lên thành công.`
+          );
+          this.isDisabledSubmitImport = false;
+
           this.submit.emit({
             files: this.fileUploaded,
             complainLetterCode: this.complainLetterCode,
           });
           this.close();
-
-          this.toast.success(
-            `${this.fileUploaded.length} tập tin tải lên thành công.`
-          );
-          this.isDisabledSubmitImport = false;
         } else if (!this.authService.checkInvalidResponse(result)) {
           this.toast.error(result.message);
           this.isDisabledSubmitImport = false;

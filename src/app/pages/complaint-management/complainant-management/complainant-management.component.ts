@@ -226,5 +226,9 @@ export class ComplainantManagementComponent implements OnInit {
     return Basic.filterObjFields(this.objFields, ObjectFieldShowType.List);
   }
 
+  isNumberField(objField) {
+    return Basic.isNumberField(objField);
+  }
+
   //#endregion
 }

@@ -120,10 +120,7 @@ export class VerifyComplaintContentComponent implements OnInit {
 
   handleOpenAssignModal($event, data) {
     if (!data) return;
-    this.actionModal.open(
-      this.complainMeetingMinutesDiscussObjFields,
-      data
-    );
+    this.actionModal.open(this.complainMeetingMinutesDiscussObjFields, data);
   }
 
   handleActionSuccess($event) {
@@ -253,6 +250,10 @@ export class VerifyComplaintContentComponent implements OnInit {
   getStyle(styleUI) {
     const style = JSON.parse(styleUI);
     return style;
+  }
+
+  isNumberField(objField) {
+    return Basic.isNumberField(objField);
   }
 
   //#endregion

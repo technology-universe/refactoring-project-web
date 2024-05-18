@@ -67,11 +67,17 @@
             </thead>
             <tbody>
               <ng-container *ngFor="let item of data; let i = index">
-                <tr class="text-center">
-                  <td [attr.rowspan]="getRowSpan(item['members'])">
+                <tr>
+                  <td
+                    class="text-center"
+                    [attr.rowspan]="getRowSpan(item['members'])"
+                  >
                     <b>{{ calcOrderNum(i) }}</b>
                   </td>
-                  <td [attr.rowspan]="getRowSpan(item['members'])">
+                  <td
+                    class="text-center"
+                    [attr.rowspan]="getRowSpan(item['members'])"
+                  >
                     <button
                       class="btn btn-action"
                       title="{{ 'global_detail' | translate }}"
@@ -110,7 +116,7 @@
                   >
                     <td
                       [attr.rowspan]="getRowSpan(item['members'])"
-                      class="text-center"
+                      [ngClass]="{ 'text-center': isNumberField(objField) }"
                     >
                       <app-content-view
                         [objField]="objField"
@@ -121,14 +127,11 @@
                 </tr>
 
                 <ng-container *ngIf="item['members']?.length > 0">
-                  <tr
-                    class="text-center"
-                    *ngFor="let member of item['members']; let i = index"
-                  >
-                    <td>
+                  <tr *ngFor="let member of item['members']; let i = index">
+                    <td class="text-center">
                       <b>{{ calcOrderNum(i) }}</b>
                     </td>
-                    <td>
+                    <td class="text-center">
                       <button
                         class="btn btn-action"
                         title="{{ 'global_detail' | translate }}"

@@ -17,11 +17,11 @@ import { ConfigModalComponent } from './content-modal/content-modal.component';
 import { FileUploadModalV2Component } from './file-upload-modal-v2/file-upload-modal.component';
 
 @Component({
-  selector: 'app-dialogue-result-management',
-  templateUrl: './dialogue-result-management.component.html',
-  styleUrls: ['./dialogue-result-management.component.scss'],
+  selector: 'app-meeting-minutes-result-management',
+  templateUrl: './meeting-minutes-result-management.component.html',
+  styleUrls: ['./meeting-minutes-result-management.component.scss'],
 })
-export class DialogueResultManagementComponent implements OnInit {
+export class MeetingMinutesResultManagementComponent implements OnInit {
   //#region Input, Output
 
   @ViewChild(CreateComponent) actionModal: CreateComponent;
@@ -287,9 +287,7 @@ export class DialogueResultManagementComponent implements OnInit {
       (rs) => {
         let result = rs as ApiReturnModel;
         if (result.code == 0) {
-          this._toastrService.success(
-            this._translateService.instant('global_delete_success')
-          );
+          this._toastrService.success(result.message);
         } else {
           if (!this._authService.checkInvalidResponse(result))
             this._toastrService.error(result.message);
@@ -297,6 +295,9 @@ export class DialogueResultManagementComponent implements OnInit {
       },
       (error) => {
         this._toastrService.error(error.message);
+      },
+      () => {
+        this.attachedFiles = [];
       }
     );
   }
@@ -347,6 +348,10 @@ export class DialogueResultManagementComponent implements OnInit {
   getStyle(styleUI) {
     const style = JSON.parse(styleUI);
     return style;
+  }
+
+  isNumberField(objField) {
+    return Basic.isNumberField(objField);
   }
 
   //#endregion

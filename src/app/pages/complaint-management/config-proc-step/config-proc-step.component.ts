@@ -306,5 +306,9 @@ export class ConfigProcStepComponent implements OnInit {
     return Basic.filterObjFields(objFields, ObjectFieldShowType.List);
   }
 
+  isNumberField(objField) {
+    return Basic.isNumberField(objField);
+  }
+
   //#endregion
 }

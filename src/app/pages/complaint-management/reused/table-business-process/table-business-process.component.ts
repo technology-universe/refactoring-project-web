@@ -386,6 +386,10 @@ export class TableBusinessProcessComponent implements OnInit {
     });
   }
 
+  refresh() {
+    this._loadData();
+  }
+
   filterObjFields() {
     return Basic.filterObjFields(this.objFields, ObjectFieldShowType.List);
   }
@@ -393,6 +397,10 @@ export class TableBusinessProcessComponent implements OnInit {
   getStyle(styleUI) {
     const style = JSON.parse(styleUI);
     return style;
+  }
+
+  isNumberField(objField) {
+    return Basic.isNumberField(objField);
   }
 
   //#endregion

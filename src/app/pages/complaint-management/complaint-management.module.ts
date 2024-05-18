@@ -4,7 +4,6 @@ import { SharedModule } from '@shared/shared.module';
 import { ReusedModule } from '@reused/reused.module';
 import { ComplaintManagementRoutingModule } from './complaint-management-routing.module';
 import { AutoFormModule } from '@app/reused/auto-form/auto-form.module';
-import { StatusDocIdComponent } from './reused/status-doc-id/status-doc.component';
 import { TableBusinessProcessComponent } from './reused/table-business-process/table-business-process.component';
 import { ComplaintModalAssignComponent } from './reused/modal-assign/modal-assign.component';
 import { ComplaintModalAssignByTypeComponent } from './reused/modal-assign-by-type/modal-assign-by-type.component';
@@ -14,7 +13,6 @@ import { ModalDetailComponent } from './reused/modal-detail/modal-detail.compone
 
 @NgModule({
   declarations: [
-    StatusDocIdComponent,
     TableBusinessProcessComponent,
     ModalDetailComponent,
     ComplaintModalAssignComponent,
@@ -30,7 +28,6 @@ import { ModalDetailComponent } from './reused/modal-detail/modal-detail.compone
     AutoFormModule,
   ],
   exports: [
-    StatusDocIdComponent,
     TableBusinessProcessComponent,
     ModalDetailComponent,
     ComplaintModalAssignComponent,

@@ -2,8 +2,8 @@ import { NgModule } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { SharedModule } from '@shared/shared.module';
 import { ReusedModule } from '@reused/reused.module';
-import { DialogueParticipantManagementRoutingModule } from './dialogue-participant-management-routing.module';
-import { DialogueParticipantManagementComponent } from './dialogue-participant-management.component';
+import { MeetingMinutesMemberManagementRoutingModule } from './meeting-minutes-member-management-routing.module';
+import { MeetingMinutesMemberManagementComponent } from './meeting-minutes-member-management.component';
 import { ComplaintManagementModule } from '../complaint-management.module';
 import { CreateComponent } from './create/create.component';
 import { DetailComponent } from './detail/detail.component';
@@ -16,7 +16,7 @@ import { CreateDiscussComponent } from './create-discuss/create-discuss.componen
 
 @NgModule({
   declarations: [
-    DialogueParticipantManagementComponent,
+    MeetingMinutesMemberManagementComponent,
     CreateComponent,
     DetailComponent,
     CreateMemberComponent,
@@ -27,7 +27,7 @@ import { CreateDiscussComponent } from './create-discuss/create-discuss.componen
     CommonModule,
     SharedModule,
     ReusedModule,
-    DialogueParticipantManagementRoutingModule,
+    MeetingMinutesMemberManagementRoutingModule,
     ComplaintManagementModule,
     SharedModule,
     ReusedModule,
@@ -36,4 +36,4 @@ import { CreateDiscussComponent } from './create-discuss/create-discuss.componen
     DropdownModule,
   ],
 })
-export class DialogueParticipantManagementModule {}
+export class MeetingMinutesMemberManagementModule {}
