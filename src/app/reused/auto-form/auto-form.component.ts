@@ -11,6 +11,7 @@ import { AutoFormRegex } from '@core/lib/auto-form-regex';
 import { Basic } from '@core/lib/basic';
 import { PubSubService } from '@app/core/services/pub-sub/pub-sub.service';
 import { environment } from '@env/environment';
+import { DatePipe } from '@angular/common';
 
 @Component({
   selector: 'auto-form',
@@ -28,7 +29,10 @@ export class AutoFormComponent implements OnInit {
   dataKeyValuePairs: any = [];
   unitField: any = {};
 
-  constructor(private pubSubService: PubSubService) {}
+  constructor(
+    private pubSubService: PubSubService,
+    private _datePipe: DatePipe
+  ) {}
 
   ngOnInit(): void {
     if (!this.data) this.data = {};
@@ -82,7 +86,9 @@ export class AutoFormComponent implements OnInit {
   onSelect($event, item) {
     const valueField = item?.value?.valueField;
     item.value.object = $event;
-    item.value.value = $event ? $event.code ?? $event.Code ?? $event?.[valueField] : $event;
+    item.value.value = $event
+      ? $event.code ?? $event.Code ?? $event?.[valueField]
+      : $event;
   }
 
   getInvalidErrorMessageDateTime(target: HTMLInputElement) {
@@ -212,6 +218,10 @@ export class AutoFormComponent implements OnInit {
   }
 
   getMaxMinDateTime(maxMinDateTimeField) {
-    return this.data?.[maxMinDateTimeField]?.value ?? null;
+    if (!maxMinDateTimeField) return;
+    return (
+      this.data?.[maxMinDateTimeField]?.value ??
+      this._datePipe.transform(new Date(), 'yyyy-MM-dd')
+    );
   }
 }
