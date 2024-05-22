@@ -139,6 +139,12 @@ export class PopupEditorDynamicComponent implements OnInit {
       this._returnData
     );
     if (requirementData.isValid) {
+      Object.keys(this._returnData).forEach((key, index) => {
+        this._returnData[key].value = this._returnData[key].value
+          ? this._returnData[key].value
+          : null;
+      });
+
       this.onSubmit.emit(this._returnData);
     } else {
       const fields = requirementData.invalidFields.join(', ');
@@ -493,7 +499,10 @@ export class PopupEditorDynamicComponent implements OnInit {
   }
 
   checkDisabledSaveUpdateBtn(lon: string, lat: string) {
-    if (this.selectedLayer.shapeType === DrawType.Polygon || this.selectedLayer.shapeType === DrawType.LineString) {
+    if (
+      this.selectedLayer.shapeType === DrawType.Polygon ||
+      this.selectedLayer.shapeType === DrawType.LineString
+    ) {
       return false;
     } else {
       if (

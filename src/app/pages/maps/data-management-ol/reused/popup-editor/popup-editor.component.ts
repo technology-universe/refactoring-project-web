@@ -150,6 +150,12 @@ export class PopupEditorComponent implements OnInit {
       this._returnData
     );
     if (requirementData.isValid) {
+      Object.keys(this._returnData).forEach((key, index) => {
+        this._returnData[key].value = this._returnData[key].value
+          ? this._returnData[key].value
+          : null;
+      });
+
       if (this.selectedLayer.code == 'ConnectionLine') {
         // if (this._returnData["StartPointObjClass"].value == "SubstationElectric") {
         //   this._returnData["StartPoint"] = this._returnData["StartPointSub"];
@@ -825,7 +831,9 @@ export class PopupEditorComponent implements OnInit {
 
   updateConnectionLineRequired() {
     if (this.selectedLayer.code == 'ConnectionLine') {
-      if (this._returnData['StartPointObjClass'].value == 'SubstationElectric') {
+      if (
+        this._returnData['StartPointObjClass'].value == 'SubstationElectric'
+      ) {
         this._returnData['StartPointPole'].required = 0;
         this._returnData['StartPoint'] = this._returnData['StartPointSub'];
       } else if (
