@@ -87,6 +87,7 @@ export class CreateProcStepComponent implements OnInit {
         Validators.required,
       ]),
       handlingTime: new FormControl('', [
+        Validators.required,
         Validator.NumberValidator,
         Validators.max(8760),
       ]),
