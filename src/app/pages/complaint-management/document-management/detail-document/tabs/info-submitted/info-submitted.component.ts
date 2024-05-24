@@ -1,12 +1,6 @@
 import { Component, Input, OnInit, ViewChild } from '@angular/core';
-import { AuthService } from '@app/core/services/auth/auth.service';
-import { ApiReturnModel } from '@app/shared/models/global.model';
-import { ToastrService } from 'ngx-toastr';
 import { PerfectScrollbarConfigInterface } from 'ngx-perfect-scrollbar';
 import { ViewAttachFileModalComponent } from '@app/reused/view-attach-file-modal/view-attach-file-modal.component';
-import { ComplaintService } from '@app/core/services/complaint/complaint.service';
-import { Basic } from '@app/core/lib/basic';
-import { ObjectFieldShowType } from '@app/shared/enums/object-field-show-type.enum';
 import { FileUploadModalComponent } from '@app/reused/file-upload-modal/file-upload-modal.component';
 
 @Component({

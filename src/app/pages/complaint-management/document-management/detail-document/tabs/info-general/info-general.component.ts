@@ -1,11 +1,6 @@
 import { Component, Input, OnInit } from '@angular/core';
-import { AuthService } from '@app/core/services/auth/auth.service';
-import { ApiReturnModel } from '@app/shared/models/global.model';
 import { PerfectScrollbarConfigInterface } from 'ngx-perfect-scrollbar';
-import { ToastrService } from 'ngx-toastr';
 import { FormatDatePipe } from '@app/pages/major-handling/shared/services/format-date.pipe';
-import { ComplaintService } from '@app/core/services/complaint/complaint.service';
-import { LayerListService } from '@app/core/services/layerlist/layerlist.service';
 import { Basic } from '@app/core/lib/basic';
 import { ObjectFieldShowType } from '@app/shared/enums/object-field-show-type.enum';
 
@@ -37,11 +32,7 @@ export class InfoGeneralComponent implements OnInit {
 
   //#region Constructor
 
-  constructor(
-    private _authService: AuthService,
-    private _toastrService: ToastrService,
-    private _complaintService: ComplaintService
-  ) {}
+  constructor() {}
 
   //#endregion
 

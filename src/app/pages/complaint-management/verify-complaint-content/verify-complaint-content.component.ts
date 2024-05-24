@@ -1,5 +1,5 @@
 import { Component, OnInit, ViewChild } from '@angular/core';
-import { ActivatedRoute } from '@angular/router';
+import { ActivatedRoute, Router } from '@angular/router';
 import { ApiReturnModel, ListPagingModel } from '@shared/models/global.model';
 import { ToastrService } from 'ngx-toastr';
 import { BasicService } from '@core/services/basic/basic.service';
@@ -66,6 +66,7 @@ export class VerifyComplaintContentComponent implements OnInit {
     private _toastrService: ToastrService,
     private _basicService: BasicService,
     private _activatedRoute: ActivatedRoute,
+    private _routerService: Router,
     private _layerListService: LayerListService,
     private _complaintService: ComplaintService
   ) {
@@ -102,10 +103,23 @@ export class VerifyComplaintContentComponent implements OnInit {
     this._getListPagingComplainLetter();
   }
 
-  handleOpenDetailModal($event, data) {
-    const id = data?.id;
-    if (!id) return;
-    this.detailModal.open(this.objFields, id);
+  handleGoToDetailPage($event, item) {
+    const currentUrl = this._routerService.url?.split('?')?.[0];
+    const complainPBDocProcStepId = item?.id;
+    const complainLetterId = item?.id;
+    this._routerService.navigate(
+      [
+        currentUrl,
+        'document-management',
+        complainPBDocProcStepId,
+        complainLetterId,
+      ],
+      {
+        queryParams: {
+          isAssigned: true,
+        },
+      }
+    );
   }
 
   handleSubmit($event) {

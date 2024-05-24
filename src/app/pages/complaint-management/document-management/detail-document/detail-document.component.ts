@@ -1,13 +1,18 @@
 import { Component, OnInit, ViewChild } from '@angular/core';
 import { ActivatedRoute } from '@angular/router';
 import { AuthService } from '@app/core/services/auth/auth.service';
-import { ApiReturnModel } from '@app/shared/models/global.model';
+import {
+  ApiReturnModel,
+  ListPagingModel,
+} from '@app/shared/models/global.model';
 import { ToastrService } from 'ngx-toastr';
 import { ComplaintModalAssignComponent } from '../../reused/modal-assign/modal-assign.component';
 import { ComplaintService } from '@app/core/services/complaint/complaint.service';
 import { BasicService } from '@app/core/services/basic/basic.service';
 import { ComplaintModalAssignCompleteComponent } from '../../reused/modal-assign-complete/modal-assign-complete.component';
 import { LayerListService } from '@app/core/services/layerlist/layerlist.service';
+import { CacheConst } from '@app/core/constant/AnyConstant';
+import { CacheAll } from '@app/core/lib/cache';
 
 @Component({
   selector: 'app-detail-document',
@@ -43,6 +48,7 @@ export class DetailDocumentComponent implements OnInit {
   assignees: any[] = [];
   nextProcStepLinks: any;
   isAssigned: boolean = false;
+  userId: string = '';
 
   //#endregion
 
@@ -56,6 +62,8 @@ export class DetailDocumentComponent implements OnInit {
     private _basicService: BasicService,
     private _layerListService: LayerListService
   ) {
+    this.userId = CacheAll.getCookie(CacheConst.USER_ID);
+
     this._activatedRoute.params.subscribe((params) => {
       this.complainPBDocProcStep = params.page?.replaceAll('-', '_');
       this.pageSubTitle = `complaint_management-${this.complainPBDocProcStep}-page-title`;
@@ -75,7 +83,10 @@ export class DetailDocumentComponent implements OnInit {
 
   ngOnInit(): void {
     this._getObjField();
-    this._getComplainPBDocProcStep(this.selectedPBProcStepId);
+    if (this.selectedPBProcStepId !== this.selectedComplainLetterId)
+      this._getComplainPBDocProcStep(this.selectedPBProcStepId);
+    else
+      this._getListPagingComplainPBDocProcStep(this.selectedComplainLetterId);
   }
 
   //#endregion
@@ -357,6 +368,46 @@ export class DetailDocumentComponent implements OnInit {
         this._toastrService.error(error.message);
       }
     );
+  }
+
+  private _getListPagingComplainPBDocProcStep(documentId) {
+    this._complaintService
+      .getListPagingComplainPBDocProcStep(1, 10, 'id', 'asc', '', {
+        documentId: documentId,
+        isLatest: true,
+        assigneeId: this.userId,
+      })
+      .subscribe(
+        (rs) => {
+          let result = rs as ApiReturnModel;
+          if (result.code == 0) {
+            const data = result.data as ListPagingModel;
+            this.complainPBDocProcStepDetail = data?.content?.[0];
+
+            if (this.complainPBDocProcStepDetail?.assignee?.firstName) {
+              this.assignee =
+                this.complainPBDocProcStepDetail?.assignee?.lastName +
+                ' ' +
+                this.complainPBDocProcStepDetail?.assignee?.firstName;
+            }
+            if (this.complainPBDocProcStepDetail?.nextProcStepLinks) {
+              this.nextProcStepLinks =
+                this.complainPBDocProcStepDetail?.nextProcStepLinks;
+              for (let item of this.nextProcStepLinks) {
+                if (item.styleUI) {
+                  item.styleUI = JSON.parse(item.styleUI);
+                }
+              }
+            }
+          } else {
+            if (!this._authService.checkInvalidResponse(result))
+              this._toastrService.error(result.message);
+          }
+        },
+        (error) => {
+          this._toastrService.error(error.message);
+        }
+      );
   }
 
   //#endregion
