@@ -134,8 +134,20 @@
                       class="btn btn-primary ml-auto"
                       (click)="handleOpenComplainantModal($event)"
                     >
-                      <i class="mdi mdi-pencil"></i>
-                      {{ 'global_edit' | translate }}
+                      <ng-container *ngIf="isCreateModal">
+                        <i class="mdi mdi-plus"></i>
+                        {{
+                          'complaint_management-complain_letter_management-label-create_button_member'
+                            | translate
+                        }}</ng-container
+                      >
+                      <ng-container *ngIf="!isCreateModal">
+                        <i class="mdi mdi-pencil"></i>
+                        {{
+                          'complaint_management-complain_letter_management-label-udpate_button_member'
+                            | translate
+                        }}
+                      </ng-container>
                     </button>
                   </div>
                 </div>
