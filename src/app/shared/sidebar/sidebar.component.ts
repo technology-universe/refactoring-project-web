@@ -154,9 +154,7 @@ export class SidebarComponent implements OnInit {
     this.activeUrl = this.getMainRouterURL();
     this.showMenuData.forEach((menu) => {
       const children = menu.child;
-      menu.isExpand = children.some((child) =>
-        this.activeRouterLink(child.routerLink, 2)
-      );
+      menu.isExpand = children.some((child) => this.activeRouterLink(child, 2));
     });
   }
 
@@ -301,7 +299,7 @@ export class SidebarComponent implements OnInit {
   }
 
   hiddenSidebar() {
-    this.pubSubService.onSidebarClick();
+    this.pubSubService.onSidebarClick(null);
   }
 
   checkIsCollapsed() {
@@ -453,7 +451,10 @@ export class SidebarComponent implements OnInit {
     this.getNotificationLog();
   }
 
-  activeRouterLink(routerLink: string, level: number = 1): boolean {
+  activeRouterLink(menu, level: number = 1): boolean {
+    const routerLink = menu.routerLink;
+    if (!routerLink) return;
+
     const listPartUrl = this.activeUrl.split('/');
     if (!listPartUrl?.length) return false;
     const listValidPartUrl = listPartUrl.filter(
@@ -470,7 +471,9 @@ export class SidebarComponent implements OnInit {
     const activeRouterLink = routerLink.startsWith('/')
       ? routerLink.substring(1)
       : routerLink.substring(0);
+
     const result = url === activeRouterLink;
+    if (result) this.pubSubService.onSidebarClick(menu);
     return result;
   }
 

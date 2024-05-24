@@ -168,7 +168,9 @@
               <li
                 class="nav-item"
                 *ngIf="isAdmin || (!isAdmin && !data.isAdmin)"
-                [ngClass]="{ active: activeRouterLink(data.routerLink, 1) }"
+                [ngClass]="{
+                  active: activeRouterLink(data, 1)
+                }"
               >
                 <a class="nav-link" routerLink="{{ data.routerLink }}">
                   <span class="menu-title">{{ data.name | translate }}</span>
@@ -180,7 +182,9 @@
               <li
                 class="nav-item"
                 *ngIf="isAdmin || (!isAdmin && !data.isAdmin)"
-                [ngClass]="{ active: activeRouterLink(data.routerLink, 1) }"
+                [ngClass]="{
+                  active: activeRouterLink(data, 1)
+                }"
               >
                 <a
                   class="nav-link"
@@ -216,7 +220,7 @@
                           title="{{ child.name | translate }}"
                           routerLink="{{ child.routerLink }}"
                           [ngClass]="{
-                            active: activeRouterLink(child.routerLink, 2)
+                            active: activeRouterLink(child, 2)
                           }"
                           >{{ child.name | translate }}</a
                         >
@@ -248,7 +252,9 @@
               <li
                 class="nav-item"
                 *ngIf="isAdmin || (!isAdmin && !data.isAdmin)"
-                [ngClass]="{ active: activeRouterLink(data.routerLink, 1) }"
+                [ngClass]="{
+                  active: activeRouterLink(data, 1)
+                }"
               >
                 <a class="nav-link" routerLink="{{ data.routerLink }}">
                   <span class="menu-title">{{ data.name | translate }}</span>
@@ -261,7 +267,7 @@
                 class="nav-item"
                 *ngIf="isAdmin || (!isAdmin && !data.isAdmin)"
                 [ngClass]="{
-                  active: activeRouterLink(data.routerLink, 1),
+                  active: activeRouterLink(data, 1),
                   'hover-open': hoverName == data.name
                 }"
                 (mouseover)="hoverName = data.name"
@@ -301,7 +307,7 @@
                           title="{{ child.name | translate }}"
                           routerLink="{{ child.routerLink }}"
                           [ngClass]="{
-                            active: activeRouterLink(child.routerLink, 2)
+                            active: activeRouterLink(child, 2)
                           }"
                           >{{ child.name | translate }}</a
                         >

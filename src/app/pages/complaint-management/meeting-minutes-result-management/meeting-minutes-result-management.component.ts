@@ -43,6 +43,7 @@ export class MeetingMinutesResultManagementComponent implements OnInit {
   objClassCode: string = 'ComplainMeetingMinutesDiscussResult';
   objClassSubCode: string = '';
   objFields: any[] = [];
+  complainLetterObjFields: any[] = [];
   contentObjFields: any[] = [];
   assignees: any[] = [];
 
@@ -91,6 +92,7 @@ export class MeetingMinutesResultManagementComponent implements OnInit {
 
   ngOnInit(): void {
     this._getObjField();
+    this._getComplainLetterObjField();
     this._getComplainMeetingMinutesDiscussContentObjField();
   }
 
@@ -122,7 +124,7 @@ export class MeetingMinutesResultManagementComponent implements OnInit {
   handleOpenDetailModal($event, data) {
     const id = data?.id;
     if (!id) return;
-    this.detailModal.open(this.objFields, id);
+    this.detailModal.open(this.complainLetterObjFields, id);
   }
 
   handleOpenUpdateModal($event, data) {
@@ -201,6 +203,23 @@ export class MeetingMinutesResultManagementComponent implements OnInit {
           this._toastrService.error(error.message);
         }
       );
+  }
+
+  private _getComplainLetterObjField() {
+    this._layerListService.getLayerFields('ComplainLetter', '').subscribe(
+      (rs) => {
+        let result = rs as ApiReturnModel;
+        if (result.code == 0) {
+          this.complainLetterObjFields = result.data;
+        } else {
+          if (!this._authService.checkInvalidResponse(result))
+            this._toastrService.error(result.message);
+        }
+      },
+      (error) => {
+        this._toastrService.error(error.message);
+      }
+    );
   }
 
   private _getComplainMeetingMinutesDiscussContentObjField() {

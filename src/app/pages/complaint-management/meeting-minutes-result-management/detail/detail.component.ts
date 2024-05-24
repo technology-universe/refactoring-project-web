@@ -12,6 +12,7 @@ import { ApiReturnModel } from '@app/shared/models/global.model';
 import { ComplaintService } from '@app/core/services/complaint/complaint.service';
 import { ToastrService } from 'ngx-toastr';
 import { AuthService } from '@app/core/services/auth/auth.service';
+import { ViewAttachFileModalComponent } from '@app/reused/view-attach-file-modal/view-attach-file-modal.component';
 @Component({
   selector: 'app-detail',
   templateUrl: './detail.component.html',
@@ -21,6 +22,8 @@ export class DetailComponent implements OnInit {
   //#region Input, Output
 
   @ViewChild('actionLinkTableMngModal') modal: any;
+  @ViewChild(ViewAttachFileModalComponent)
+  _viewAttachFileModal: ViewAttachFileModalComponent;
 
   @Input() centerPage: boolean;
   @Input() size: string = ModalSize.LG;
@@ -39,6 +42,8 @@ export class DetailComponent implements OnInit {
 
   showingData: any;
   objFields: any[] = [];
+  attachedFiles: any[] = [];
+  complainantMembers: any[] = [];
 
   //#endregion
 
@@ -67,6 +72,10 @@ export class DetailComponent implements OnInit {
     this.close();
   }
 
+  handleOpenDocViewer(srcUrl: string) {
+    this._viewAttachFileModal.open(srcUrl);
+  }
+
   //#endregion
 
   //#region Data
@@ -77,13 +86,40 @@ export class DetailComponent implements OnInit {
         let result = rs as ApiReturnModel;
         if (result.code == 0) {
           const data = result.data;
-          this.showingData = data;
-          if (this.showingData?.complainMeetingMinutesDiscuss) {
-            this.showingData.complainMeetingMinutesDiscuss.name =
-              this.showingData?.complainMeetingMinutesDiscuss?.title;
-          }
-
+          const complainLetterCode =
+            data?.complainMeetingMinutesDiscuss?.complainLetterCode;
+          if (complainLetterCode)
+            this._getComplainLetterByCode(complainLetterCode);
           this.openModal();
+        } else {
+          if (!this._authService.checkInvalidResponse(result))
+            this._toastrService.error(result.message);
+        }
+      },
+      (error) => {
+        this._toastrService.error(error.message);
+      }
+    );
+  }
+
+  private _getComplainLetterByCode(code) {
+    this._complaintService.getComplainLetterByCode(code).subscribe(
+      (rs) => {
+        const result = rs as ApiReturnModel;
+        if (result.code == 0) {
+          const data = result.data;
+          this.showingData = data?.[0];
+
+          this.attachedFiles =
+            this.showingData?.files?.map((attachedFile) => ({
+              downloadFileURI: attachedFile.fileURL,
+              fileName: attachedFile.fileName,
+              name: attachedFile.name,
+              type: attachedFile.fileType,
+              fileSize: attachedFile.fileSize,
+            })) ?? [];
+
+          this.complainantMembers = this.showingData?.complainantMembers ?? [];
         } else {
           if (!this._authService.checkInvalidResponse(result))
             this._toastrService.error(result.message);
@@ -100,6 +136,9 @@ export class DetailComponent implements OnInit {
   //#region Method
 
   open(objFields, id: any) {
+    this.showingData = undefined;
+    this.attachedFiles = [];
+    this.complainantMembers = [];
     this.objFields = objFields;
     this._getComplainMeetingMinutesDiscussResult(id);
   }

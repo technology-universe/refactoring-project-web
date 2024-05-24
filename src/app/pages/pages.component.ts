@@ -24,6 +24,7 @@ import { SystemRoutingEnum } from '@app/shared/enums/routing.enum';
 import { TermsUserService } from '@app/core/services/terms-privacy-policy/terms-user.service';
 import { AgreementType } from '@app/shared/enums/agreement-type.enum';
 import { BasicService } from '@app/core/services/basic/basic.service';
+import { filter } from 'rxjs/operators';
 
 @Component({
   selector: 'app-pages',
@@ -123,7 +124,7 @@ export class PagesComponent implements OnInit {
         ) {
           if (!event.url.includes('/sharing/lgsp'))
             document.querySelector('.main-panel')?.classList?.add('w-100');
-          
+
           document
             .querySelector('.page-body-wrapper')
             ?.classList?.add('full-page-wrapper');
@@ -164,9 +165,11 @@ export class PagesComponent implements OnInit {
       }
     });
 
-    this._pubSubService.onSidebarClickSubjectEvent.subscribe((data) => {
-      this.toggleSidebar();
-    });
+    this._pubSubService.onSidebarClickSubjectEvent
+      .pipe(filter((data) => !data))
+      .subscribe((data) => {
+        this.toggleSidebar();
+      });
 
     this._pubSubService.onToggleFooterSubjectEvent.subscribe((data) => {
       this.showFooter = data;
@@ -195,7 +198,7 @@ export class PagesComponent implements OnInit {
 
     const userId = CacheAll.getCookie(CacheConst.USER_ID);
     if (this.isLoginUser && !this.isPOCEnvironment) {
-      this._checkExistTerms(userId);     
+      this._checkExistTerms(userId);
       this.checkFirstChangePassword();
     }
   }

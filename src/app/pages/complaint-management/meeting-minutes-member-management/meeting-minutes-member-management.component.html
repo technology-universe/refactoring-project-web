@@ -41,9 +41,7 @@
                 </th>
                 <ng-container
                   *ngFor="
-                    let objField of filterComplainMMDiscussObjFields(
-                      filterObjFields(complainMMDiscussObjFields)
-                    )
+                    let objField of filterObjFields(complainMMDiscussObjFields)
                   "
                 >
                   <th rowspan="2" class="middle-vertical field-col">
@@ -87,7 +85,10 @@
                     </button>
                     <button
                       class="btn btn-action"
-                      title="{{ 'global_create' | translate }}"
+                      title="{{
+                        'complaint_management-dialogue_participant_management-label-create_button_member'
+                          | translate
+                      }}"
                       (click)="handleOpenCreateMemberModal($event, item)"
                     >
                       <span class="mdi mdi-plus-circle text-primary"></span>
@@ -109,8 +110,8 @@
                   </td>
                   <ng-container
                     *ngFor="
-                      let objField of filterComplainMMDiscussObjFields(
-                        filterObjFields(complainMMDiscussObjFields)
+                      let objField of filterObjFields(
+                        complainMMDiscussObjFields
                       )
                     "
                   >

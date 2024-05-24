@@ -12,11 +12,11 @@ export class PubSubService {
   constructor() {}
 
   //sidebar click button
-  public onSidebarClickSubject = new Subject<void>();
+  public onSidebarClickSubject = new Subject<any>();
   onSidebarClickSubjectEvent = this.onSidebarClickSubject.asObservable();
 
-  onSidebarClick() {
-    this.onSidebarClickSubject.next();
+  onSidebarClick(data) {
+    this.onSidebarClickSubject.next(data);
   }
 
   //onChange avatar

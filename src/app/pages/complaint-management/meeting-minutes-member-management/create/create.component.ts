@@ -155,9 +155,10 @@ export class CreateComponent implements OnInit {
           apiURL:
             '{MainApiURL}/ComplainUser?letterCode=' + this.complainLetterCode,
           componentUI: 'Combobox(SingleChoice)',
+          required: 1,
           extra: JSON.stringify({
             valueField: 'id',
-            displayFields: 'firstName',
+            displayFields: 'full_name',
           }),
         },
       ];
@@ -172,6 +173,7 @@ export class CreateComponent implements OnInit {
           name: this.complainUserTitle,
           apiURL: '{SystemApiURL}/User',
           componentUI: 'Combobox(SingleChoice)',
+          required: 1,
           extra: JSON.stringify({
             valueField: 'id',
             displayFields: 'firstName',
@@ -411,6 +413,18 @@ export class CreateComponent implements OnInit {
         ? ObjectFieldShowType.Create
         : ObjectFieldShowType.Update
     );
+  }
+
+  isDisabled() {
+    const requirementData = AutoFormProcess.checkDataRequirement(
+      this._returnData
+    );
+    const requirementSubData = AutoFormProcess.checkDataRequirement(
+      this._returnSubData
+    );
+    const result =
+      this.memberType && requirementData.isValid && requirementSubData.isValid;
+    return !result;
   }
 
   //#endregion

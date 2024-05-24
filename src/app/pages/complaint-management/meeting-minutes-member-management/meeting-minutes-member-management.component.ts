@@ -369,10 +369,6 @@ export class MeetingMinutesMemberManagementComponent implements OnInit {
     return Basic.filterObjFields(objFields, ObjectFieldShowType.List);
   }
 
-  filterComplainMMDiscussObjFields(objFields) {
-    return objFields.filter((item) => item.code?.toLowerCase() === 'title');
-  }
-
   getStyle(styleUI) {
     const style = JSON.parse(styleUI);
     return style;

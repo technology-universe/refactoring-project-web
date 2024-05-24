@@ -290,5 +290,12 @@ export class CreateContentComponent implements OnInit {
     );
   }
 
+  isDisabled() {
+    const requirementData = AutoFormProcess.checkDataRequirement(
+      this._returnData
+    );
+    return !requirementData.isValid;
+  }
+
   //#endregion
 }

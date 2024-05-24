@@ -32,7 +32,8 @@
                 <div class="row popup-row align-items-center mb-2">
                   <div class="col-5 p-1 pt-1">
                     <span class="popup-content-title font-weight-bold"
-                      >Thành phần tham gia thảo luận:
+                      >Thành phần tham gia thảo luận<required-notify
+                      ></required-notify>:
                     </span>
                   </div>
                   <div class="col-7 p-1">
@@ -63,6 +64,7 @@
     <button
       *ngIf="isCreateModal"
       class="btn btn-success p-2"
+      [disabled]="isDisabled()"
       (click)="handleSubmit($event)"
     >
       <span class="mdi mdi-content-save"></span>
@@ -71,6 +73,7 @@
     <button
       *ngIf="!isCreateModal"
       class="btn btn-warning p-2"
+      [disabled]="isDisabled()"
       (click)="handleSubmit($event)"
     >
       <span class="mdi mdi-check"></span> {{ 'global_update' | translate }}
