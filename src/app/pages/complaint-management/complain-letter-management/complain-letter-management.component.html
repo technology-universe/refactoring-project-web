@@ -58,3 +58,10 @@
     <span class="mdi mdi-delete text-danger"></span>
   </button>
 </ng-template>
+
+<confirm-modal
+  (onClick)="handleSubmitDelete($event)"
+  [title]="title"
+  [content]="subTitle"
+  [type]="modalType"
+></confirm-modal>

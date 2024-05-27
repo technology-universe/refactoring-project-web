@@ -130,7 +130,7 @@ export class ComplainLetterManagementComponent implements OnInit {
   }
 
   handleActionSuccess($event) {
-    this.tableBusinessProcessComponent.refresh();
+    this.tableBusinessProcessComponent?.refresh();
     // this._getListPagingComplainLetter();
   }
 
@@ -270,7 +270,7 @@ export class ComplainLetterManagementComponent implements OnInit {
           this._toastrService.success(
             this._translateService.instant('global_delete_success')
           );
-          this._getListPagingComplainLetter();
+          this.tableBusinessProcessComponent?.refresh();
         } else {
           if (!this._authService.checkInvalidResponse(result))
             this._toastrService.error(result.message);
