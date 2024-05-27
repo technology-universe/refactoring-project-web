@@ -4,7 +4,7 @@
       <span class="page-title-icon bg-primary text-white mr-2"
         ><em class="mdi {{ icon }} mdi-18px"></em
       ></span>
-      {{ title | translate }}
+      {{ (subBreadcrumb ? subBreadcrumb : title) | translate }}
     </h3>
     <nav class="breadcrumb-nav" aria-label="breadcrumb">
       <ol class="breadcrumb">

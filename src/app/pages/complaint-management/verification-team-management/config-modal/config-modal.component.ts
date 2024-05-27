@@ -28,7 +28,6 @@ import { TranslateService } from '@ngx-translate/core';
   selector: 'config-modal',
   templateUrl: './config-modal.component.html',
   styleUrls: ['./config-modal.component.scss'],
-  encapsulation: ViewEncapsulation.None,
 })
 export class ConfigModalComponent implements OnInit {
   //#region Input, Output
