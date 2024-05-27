@@ -22,6 +22,7 @@
           type="file"
           class="form-control mb-2 custom-file-input"
           [attr.accept]="acceptFilesInput"
+          [(ngModel)]="inputValue"
           multiple
           (change)="onFileSelected($event)"
         />
@@ -31,7 +32,7 @@
           type="file"
           class="form-control mb-2 custom-file-input"
           [attr.accept]="acceptFilesInput"
-          [attr.value]="inputValue"
+          [(ngModel)]="inputValue"
           (change)="onFileSelected($event)"
         />
       </ng-container>
@@ -101,7 +102,7 @@
     <button
       type="button"
       class="btn btn-success mr-2 p-2"
-      [disabled]="isDisabledSubmitImport"
+      [disabled]="!fileUploaded?.length"
       (click)="clickLink()"
     >
       {{ 'global_submit' | translate }}
