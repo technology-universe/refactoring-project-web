@@ -4104,8 +4104,8 @@
     "complaint_management-complain_letter_management-label-input_complainant_list": "Cập nhật Danh sách người đứng đơn",
     "complaint_management-complain_letter_management-label-input_complainant_list_title": "Danh sách người đứng đơn",
     "complaint_management-complain_letter_management-label-input_complainant_list_empty_title": "Không có thông tin người đứng đơn",
-    "complaint_management-complain_letter_management-label-create_button_member": "Thêm mới thành viên",
-    "complaint_management-complain_letter_management-label-udpate_button_member": "Cập nhật thành viên",
+    "complaint_management-complain_letter_management-label-create_button_member": "Thêm mới người đứng đơn",
+    "complaint_management-complain_letter_management-label-udpate_button_member": "Cập nhật người đứng đơn",
 
     "complaint_management-config_proc_step-page-title": "Cấu hình quy trình nghiệp vụ",
     "complaint_management-config_proc_step-delete-title": "Xác nhận xóa cấu hình quy trình",

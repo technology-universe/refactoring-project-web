@@ -335,5 +335,12 @@ export class CreateComponent implements OnInit {
     );
   }
 
+  isDisabled() {
+    const requirementData = AutoFormProcess.checkDataRequirement(
+      this._returnData
+    );
+    return !requirementData.isValid || !this.complainantMembers?.length;
+  }
+
   //#endregion
 }
