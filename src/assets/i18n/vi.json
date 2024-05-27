@@ -4067,6 +4067,11 @@
     "inspection-discipline-doc": "Biên bản kỷ luật",
     "inspection-discipline-user": "Cá nhân bị kỷ luật",
     "inspection-discipline-user-select": "---Chọn cá nhân bị kỷ luật---",
+
+    "inspection-statistic-result": "Kết quả thanh tra",
+    "inspection-statistic-criminal-sign": "Có dấu hiệu tội phạm",
+    "inspection-statistic-discipline": "Xử lý kỷ luật",
+    "inspection-statistic-handle-violation": "Vi phạm hành chính",
     "error-export-excel": "Lỗi xuất file excel, vui lòng liên hệ Quản trị viên",
     
     "category-level-3-select": "--- Chọn Phường/Xã ---",
