@@ -264,10 +264,9 @@
     </div>
   </div>
 </div>
-<create-proc-step
-  [size]="'md'"
-  (onClick)="handleSubmitActionProcStep($event)"
-></create-proc-step>
+<app-create
+  (onActionSuccess)="handleSubmitActionProcStep($event)"
+></app-create>
 <confirm-modal
   (onClick)="handleSubmitDelete($event)"
   [title]="title"

@@ -7,15 +7,14 @@ import { AuthService } from '@app/core/services/auth/auth.service';
 import { ConfirmModalComponent } from '@reused/confirm-modal/confirm-modal.component';
 import {
   ProcStepModel,
-  ActionProcStepModel,
   ProcStepLinkModel,
 } from '@app/pages/major-handling/shared/models/bp.model';
-import { CreateProcStepComponent } from './create-proc-step/create-proc-step.component';
 import { ComplaintService } from '@app/core/services/complaint/complaint.service';
 import { LayerListService } from '@app/core/services/layerlist/layerlist.service';
 import { BasicService } from '@app/core/services/basic/basic.service';
 import { Basic } from '@app/core/lib/basic';
 import { ObjectFieldShowType } from '@app/shared/enums/object-field-show-type.enum';
+import { CreateComponent } from './create/create.component';
 
 @Component({
   selector: 'config-proc-step',
@@ -25,8 +24,8 @@ import { ObjectFieldShowType } from '@app/shared/enums/object-field-show-type.en
 export class ConfigProcStepComponent implements OnInit {
   //#region Input, Output
 
-  @ViewChild(CreateProcStepComponent)
-  _createModal: CreateProcStepComponent;
+  @ViewChild(CreateComponent)
+  _createModal: CreateComponent;
   @ViewChild(ConfirmModalComponent)
   _confirmDeleteModal: ConfirmModalComponent;
 
@@ -116,11 +115,9 @@ export class ConfigProcStepComponent implements OnInit {
   }
 
   handleOpenUpdateModal($event, data: ProcStepModel) {
-    const modalData = {
-      action: 'update',
-      data: data,
-    };
-    this._createModal.open(modalData);
+    const id = data.id;
+    if (!id) return;
+    this._createModal.open(this.complainPBProcStepObjFields, data.id, 'update');
   }
 
   handleOpenDeleteModal($event, data: ProcStepModel) {
@@ -138,21 +135,10 @@ export class ConfigProcStepComponent implements OnInit {
   }
 
   handleSubmitActionProcStep($event) {
-    let form = $event.data;
-    let id = $event.id;
-    let action = $event.action;
-    let actionData = {
-      name: form.name,
-      handlingTime: !isNaN(parseFloat(form.handlingTime))
-        ? parseFloat(form.handlingTime)
-        : null,
-      upcExpWarningTime: !isNaN(parseFloat(form.upcExpWarningTime))
-        ? parseFloat(form.upcExpWarningTime)
-        : null,
-    };
-
-    // if (action === 'create') this._createComplainPBProcStepLink(actionData);
-    if (action === 'update') this._updateComplainPBProcStep(id, actionData);
+    const data = $event?.data;
+    const id = $event?.id;
+    if (!data || !id) return;
+    this._updateComplainPBProcStep(id, data);
   }
 
   //#endregion
