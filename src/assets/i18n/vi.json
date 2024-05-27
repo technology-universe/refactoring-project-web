@@ -4139,6 +4139,8 @@
     "complaint_management-verification_team_management-label-create_button_member": "Thêm mới thành viên",
     "complaint_management-verification_team_management-label-udpate_button_member": "Cập nhật thành viên",
     "complaint_management-verification_team_management-label-input_member_list": "Cập nhật Danh sách thành viên",
+    "complaint_management-verification_team_management-delete-title": "Xác nhận xóa Đoàn/Tổ xác minh",
+    "complaint_management-verification_team_management-delete-content": "Sau khi xóa, dữ liệu sẽ không thể khôi phục!",
     "complaint_management-verification_team_management-label-input_member_list_title": "Danh sách thành viên",
     "complaint_management-verification_team_management-label-input_member_title": "Thành viên xác minh",
     "complaint_management-verification_team_management-placeholder-select_team_list_title": "--- Lựa chọn đoàn xác minh ---",

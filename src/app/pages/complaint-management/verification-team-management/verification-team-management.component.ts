@@ -50,9 +50,9 @@ export class VerificationTeamManagementComponent implements OnInit {
 
   // delete modal
   title: string =
-    'complaint_management-complain_letter_management-delete-title';
+    'complaint_management-verification_team_management-delete-title';
   subTitle: string =
-    'complaint_management-complain_letter_management-delete-content';
+    'complaint_management-verification_team_management-delete-content';
   modalType: string = 'delete';
 
   //#endregion
