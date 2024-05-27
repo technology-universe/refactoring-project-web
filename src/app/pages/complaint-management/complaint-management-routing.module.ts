@@ -13,12 +13,6 @@ const routes: Routes = [
     path: 'complainant-management',
     canLoad: [AuthGuard],
     component: PageFrameComponent,
-    data: {
-      title: 'complaint_management-complainant_management-page-title',
-      icon: 'mdi mdi-account-multiple',
-      breadcrumb: 'complaint_management-page-title',
-      subBreadcrumb: 'complaint_management-complainant_management-page-title',
-    },
     loadChildren: () =>
       import('./complainant-management/complainant-management.module').then(
         (m) => m.ComplainantManagementModule
@@ -29,11 +23,6 @@ const routes: Routes = [
     canLoad: [AuthGuard],
     component: PageFrameComponent,
     data: {
-      title: 'complaint_management-complain_letter_management-page-title',
-      icon: 'mdi mdi-file-edit',
-      breadcrumb: 'complaint_management-page-title',
-      subBreadcrumb:
-        'complaint_management-complain_letter_management-page-title',
       baseStepCode: 'COMPLAIN_RECEIVE',
     },
     loadChildren: () =>
@@ -45,12 +34,6 @@ const routes: Routes = [
     path: 'config-proc-step',
     canLoad: [AuthGuard],
     component: PageFrameComponent,
-    data: {
-      title: 'complaint_management-config_proc_step-page-title',
-      icon: 'mdi mdi-card-bulleted-settings',
-      breadcrumb: 'complaint_management-page-title',
-      subBreadcrumb: 'complaint_management-config_proc_step-page-title',
-    },
     loadChildren: () =>
       import('./config-proc-step/config-proc-step.module').then(
         (m) => m.ConfigProcStepManagementModule
@@ -61,10 +44,6 @@ const routes: Routes = [
     canLoad: [AuthGuard],
     component: PageFrameComponent,
     data: {
-      title: 'complaint_management-submit_department_leader-page-title',
-      icon: 'mdi mdi-file-move',
-      breadcrumb: 'complaint_management-page-title',
-      subBreadcrumb: 'complaint_management-submit_department_leader-page-title',
       baseStepCode: 'COMPLAIN_LEADER_DEPARMENT_COORDINATE',
     },
     loadChildren: () =>
@@ -77,10 +56,6 @@ const routes: Routes = [
     canLoad: [AuthGuard],
     component: PageFrameComponent,
     data: {
-      title: 'complaint_management-submit_devision_leader-page-title',
-      icon: 'mdi mdi-file-move',
-      breadcrumb: 'complaint_management-page-title',
-      subBreadcrumb: 'complaint_management-submit_devision_leader-page-title',
       baseStepCode: 'COMPLAIN_LEADER_DEVISION_COORDINATE',
     },
     loadChildren: () =>
@@ -93,10 +68,6 @@ const routes: Routes = [
     canLoad: [AuthGuard],
     component: PageFrameComponent,
     data: {
-      title: 'complaint_management-processing_specialist-page-title',
-      icon: 'mdi mdi-file-move',
-      breadcrumb: 'complaint_management-page-title',
-      subBreadcrumb: 'complaint_management-processing_specialist-page-title',
       baseStepCode: 'COMPLAIN_STAFF_EXECUTE',
     },
     loadChildren: () =>
@@ -108,12 +79,6 @@ const routes: Routes = [
     path: 'resolving-complaint',
     canLoad: [AuthGuard],
     component: PageFrameComponent,
-    data: {
-      title: 'complaint_management-resolving_complaint-page-title',
-      icon: 'mdi mdi-file-move',
-      breadcrumb: 'complaint_management-page-title',
-      subBreadcrumb: 'complaint_management-resolving_complaint-page-title',
-    },
     loadChildren: () =>
       import('./resolving-complaint/resolving-complaint.module').then(
         (m) => m.ResolvingComplaintModule
@@ -123,13 +88,6 @@ const routes: Routes = [
     path: 'verification-team-management',
     canLoad: [AuthGuard],
     component: PageFrameComponent,
-    data: {
-      title: 'complaint_management-verification_team_management-page-title',
-      icon: 'mdi mdi-account-multiple',
-      breadcrumb: 'complaint_management-page-title',
-      subBreadcrumb:
-        'complaint_management-verification_team_management-page-title',
-    },
     loadChildren: () =>
       import(
         './verification-team-management/verification-team-management.module'
@@ -139,18 +97,6 @@ const routes: Routes = [
     path: 'meeting-minutes-discuss-management',
     canLoad: [AuthGuard],
     component: PageFrameComponent,
-    data: {
-      title:
-        'complaint_management-meeting_minutes_discuss_management-page-title',
-      icon: 'mdi mdi-file-document-multiple',
-      breadcrumb: 'complaint_management-page-title',
-      subBreadcrumb:
-        'complaint_management-meeting_minutes_discuss_management-page-title',
-    },
-    // loadChildren: () =>
-    //   import(
-    //     './meeting-minutes-discuss-management/meeting-minutes-discuss-management.module'
-    //   ).then((m) => m.MeetingMinutesManagementModule),
     loadChildren: () =>
       import(
         './meeting-minutes-member-management/meeting-minutes-member-management.module'
@@ -160,12 +106,6 @@ const routes: Routes = [
     path: 'verify-complaint-content',
     canLoad: [AuthGuard],
     component: PageFrameComponent,
-    data: {
-      title: 'complaint_management-verify_complaint_content-page-title',
-      icon: 'mdi mdi-file-move',
-      breadcrumb: 'complaint_management-page-title',
-      subBreadcrumb: 'complaint_management-verify_complaint_content-page-title',
-    },
     loadChildren: () =>
       import('./verify-complaint-content/verify-complaint-content.module').then(
         (m) => m.VerifyComplaintContentModule
@@ -179,33 +119,10 @@ const routes: Routes = [
         './verify-complaint-content/working-document-management/working-document-management.module'
       ).then((m) => m.WorkingDocumentManagementModule),
   },
-  // {
-  //   path: 'meeting-minutes-member-management',
-  //   canLoad: [AuthGuard],
-  //   component: PageFrameComponent,
-  //   data: {
-  //     title: 'complaint_management-dialogue_participant_management-page-title',
-  //     icon: 'mdi mdi-file-move',
-  //     breadcrumb: 'complaint_management-page-title',
-  //     subBreadcrumb:
-  //       'complaint_management-dialogue_participant_management-page-title',
-  //   },
-  //   loadChildren: () =>
-  //     import(
-  //       './meeting-minutes-member-management/meeting-minutes-member-management.module'
-  //     ).then((m) => m.DialogueParticipantManagementModule),
-  // },
   {
     path: 'meeting-minutes-result-management',
     canLoad: [AuthGuard],
     component: PageFrameComponent,
-    data: {
-      title: 'complaint_management-dialogue_result_management-page-title',
-      icon: 'mdi mdi-file-move',
-      breadcrumb: 'complaint_management-page-title',
-      subBreadcrumb:
-        'complaint_management-dialogue_result_management-page-title',
-    },
     loadChildren: () =>
       import(
         './meeting-minutes-result-management/meeting-minutes-result-management.module'
