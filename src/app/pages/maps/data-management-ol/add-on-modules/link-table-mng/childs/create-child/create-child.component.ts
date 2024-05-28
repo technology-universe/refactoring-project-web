@@ -254,7 +254,7 @@ export class CreateChildComponent implements OnInit {
 
   resetAndSyncData(data: ChemistryModel) {
     let i = 1;
-    for (const [key, value] of Object.entries(this._returnData)) { 
+    for (const [key] of Object.entries(this._returnData)) { 
       this._returnData[key].value = null;
       i++;
       if (i == Object.keys(this._returnData).length) this.syncData(data);

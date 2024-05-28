@@ -3,10 +3,6 @@
         <div class="row box-selectbox">
             <label for="" class="col-md-3 col-lg-3 label-cri">{{nameCri}} :</label>
             <div class="col-lg-7 col-md-7 pl-3">
-                <!-- <select class="form-control custom-select mb-0" (change)="onChangeCriterion($event)" [(ngModel)]="selectionCriterionCode">
-                    <option class="title" value=null>{{'statistic-select-criterion' | translate}}</option>
-                    <option *ngFor="let item of listCriterion" value="{{item.code}}">{{item.name}}</option>
-                </select> -->
                 <selectbox-w-search 
                     [data]="listCriterion"
                     [valueAll]="true"
@@ -17,8 +13,6 @@
                 </selectbox-w-search>
             </div>
             <div class="col-lg-2 col-md-2 pl-3 pt-3 pdt-5">
-                <!-- <p class="h4 bg-success text-white text-center">{{'statistic-count-record' | translate}} : {{countRecord}}
-                </p> -->
                 <span class="badge badge-light bg-success label-cri">
                     {{'statistic-count-record' | translate}}
                     <span class="badge badge-light badge-pill">{{collectionSize}}</span>
@@ -97,11 +91,6 @@
     </div>
     <div class="col-lg-6 col-md-6 col-sm-6 p-0 mr-2">
         <div class="search">
-            <!-- <div class="">
-                <div class=""><em class="mdi mdi-magnify"></em></div>
-            </div> -->
-            <!-- <input class="searchInput" type="text" name="search" [(ngModel)]="searchKey" autocomplete="off"
-                placeholder="Tìm kiếm..." (ngModelChange)="onModelChangeForm($event)"> -->
             <searchbox [id]='"searchInput"' [value]="searchKey" (onSearch)="onModelChangeForm($event)">
                 </searchbox>
         </div>

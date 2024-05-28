@@ -22,7 +22,6 @@
                     <span *ngIf="!isCreatePage">{{'global_edit' | translate}} {{'extended-management-menu_agri_ind_facility' | translate}}</span>
                 </div> 
                 <div class="pr-5 pl-5">
-                    <!-- <perfect-scrollbar class="scrollView" style="height: calc(100vh - 14rem);" [config]="scrollbarConfig"> -->
                     <div class="overflow-auto">
                         <div *ngIf="currentObjFields" class="popup-content">
                             <auto-form [data]="_returnData" [isCreatePage]="isCreatePage" (onFormChange)="onFormChange($event)" (onClickGeoPoint)="onClickGeoPoint()"></auto-form>
@@ -52,8 +51,6 @@
                             </button>
                             </div>
                         </div>
-
-                        <!-- <app-place-agri-ind-facility-integrated [cachedData]="showingData" [isEditCoord]="isEditCoord" (onClick)="onGetCoord($event)"></app-place-agri-ind-facility-integrated> -->
                         <div class="content-wrapper">
                             <div class="row">
                                 <div class="col-md-12 col-12 p-1 stretch-card">
@@ -76,13 +73,6 @@
         </div>
     </div>
 </div>
-
-<!-- <file-upload-modal
-  [fileType]="FILE_TYPE"
-  [type]="'office'"
-  [fileData]="showingData?.files"
-  (submit)="handleUploadFile($event)"
-></file-upload-modal> -->
 
 <file-upload-full-modal
   [fileType]="FILE_TYPE"

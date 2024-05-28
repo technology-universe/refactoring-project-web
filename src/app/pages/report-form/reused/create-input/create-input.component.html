@@ -44,20 +44,6 @@
           </div>
         </div>
       </div>
-      <!-- <div class="row mb-1 pt-0 pb-0">
-              <label for="dataType" class="col-form-p col-lg-4 col-md-5 mt-2 pt-2">{{renderTableNameByCode('InputDataType')}}<required-notify></required-notify>:</label>
-              <div class="col-lg-8 col-md-7">
-                  <select formControlName="dataType" class="form-control custom-select edit-form" name="dataType">
-                      <option value="">{{'busi-proc-e_form_design_select_datatype_placeholder' | translate}}</option> 
-                      <option *ngFor="let item of allDataTypes" value="{{item.code}}">{{item.name | translate}}</option>                
-                  </select> 
-                  <div *ngIf="dataType.invalid && dataType.dirty" class="error-status">
-                      <div *ngIf="dataType.errors.required">
-                          {{'validate_require' | translate}} {{renderTableNameByCode('InputDataType')}}
-                      </div>
-                  </div>
-              </div>
-          </div> -->
       <div
         class="row mb-1 pt-0 pb-0"
         *ngIf="dataType.value === 'int' || dataType.value === 'decimal'"
@@ -208,13 +194,6 @@
               [currentValue]="dataSourceCode.value"
               (onSelect)="onChangeSelectbox($event, dataSourceType.value)"
             ></dynamic-form-single-choice>
-            <!-- <auto-form-single-choice
-            [apiUrl]="item.value.apiUrl"
-            [formData]="data"
-            [parentCmbUI]="item.value.parentCmbUI"
-            [currentValue]="item.value.value"
-            (onSelect)="item.value.value = $event; onChangeSelectbox()"
-          ></auto-form-single-choice> -->
           </div>
         </div>
         <!-- End: Combobox Data Source General (0), SCT (1), ObjClass (2) -->

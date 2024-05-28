@@ -14,33 +14,6 @@
                         <perfect-scrollbar class="scrollView" style="width: 100%; height: calc(100vh - 20rem);" [config]="scrollbarConfig">
                             <div *ngIf="childFields" class="popup-content">
                                 <auto-form [data]="_returnData" [isCreatePage]="isCreateModal" [hasPreventEdit]="true" (onFormChange)="onFormChange($event)"></auto-form>
-                                <!-- <div class="row popup-row" #collapse="ngbCollapse" [(ngbCollapse)]="isCollapsed">
-                                    <div class="col-5 p-1 pt-1">
-                                        <span class="popup-content-title font-weight-bold">{{'enterprise-report-form-reason-refuse'| translate}}</span>: 
-                                    </div>
-                                    <div class="col-7 p-1">
-                                        <input type="text" [(ngModel)]="refuseReason" class="form-control mb-2" id="refuseReason"
-                                        placeholder="{{'enterprise-report-form-reason-refuse'| translate}}">
-                                    </div>
-                                  </div> -->
-                                <!-- <ng-container *ngIf="isShowMap">
-                                    <div class="row">
-                                        <div class="col-5 p-1">
-                                            <span class="popup-content-title font-weight-bold">{{"global_coordinates" | translate}} ({{"global_coordinates_vn2000" | translate}})</span><span class="text-danger"> *</span>:
-                                        </div>
-                                        <div class="col-6 p-1">
-                                            <input type="text" [(ngModel)]="coords" placeholder="{{'popup-info-link_map_input-placeholder' | translate}}" [attr.disabled]="true" class="form-control mb-2">
-                                        </div>
-                                        <div class="col-1 p-1">
-                                            <button class="btn btn-primary p-1" title="{{'editor-widget-fill_input' | translate}}" (click)="toggleFillingInput()"><span class="mdi mdi-pencil-box-outline"></span></button>
-                                        </div>
-                                    </div>
-                                    <div class="text-center" *ngIf="isShowFillingInput">
-                                        <fill-coordinates-input (onSubmit)="onFillingInput($event)"></fill-coordinates-input>
-                                    </div>
-                                    <selection-on-map [fillingInputShape]="fillingInputShape" [existShape]="showData?.shape" (onMapClick)="onMapClicked($event)"></selection-on-map>
-                                </ng-container> -->
-
                             </div>
                         </perfect-scrollbar>
                     </div>

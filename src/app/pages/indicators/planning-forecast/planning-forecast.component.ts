@@ -205,11 +205,7 @@ export class PlanningForecastComponent implements OnInit {
 		let year: number = new Date().getFullYear();
 		this.timeService.createData(year).subscribe(rs => {
 			let result = rs as ApiReturnModel;
-			if (result.code == 0) {
-				
-			} else {
-				this.toast.error(result.message);
-			}
+			if (result.code != 0) this.toast.error(result.message);
 		}, error => {
 			this.toast.error(error.message);
 		})

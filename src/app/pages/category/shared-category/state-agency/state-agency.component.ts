@@ -122,7 +122,7 @@ export class StateAgencyComponent implements OnInit {
     }
 
     getListFromLgspDVC() {
-        let sub = this.lgspService.getLGSP_DVCQG('LayDanhMucCoQuan').subscribe(data => {
+        this.lgspService.getLGSP_DVCQG('LayDanhMucCoQuan').subscribe(data => {
             let result = data as ApiReturnModel
             if (result.code == 0) {
                 var rs = JSON.parse(result.data.toString())

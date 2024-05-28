@@ -165,9 +165,9 @@ export class ObjFieldConfigComponent implements OnInit {
     this.confirmModal.open(data);
   }
 
- submit($event){
-  const data = $event.model as LayerFieldsModel;
-  if (!data) return;
+  submit($event){
+    const data = $event.model as LayerFieldsModel;
+    if (!data) return;
 
     this.confirmModal.close();
     if($event.type == 'create'){ // tạo mới bảng dữ liệu

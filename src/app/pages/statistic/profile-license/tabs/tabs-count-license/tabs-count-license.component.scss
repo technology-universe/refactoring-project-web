@@ -19,7 +19,18 @@ div.location {
 }
 table{
     height: 90%;
-
+    width: 80%;
+    margin: auto;
+    font-size: 0.9rem !important;
+    vertical-align: middle !important;
+    p,td {
+        font-size: 0.9rem !important;
+        margin: 0;
+    }
+    th {
+        font-size: 0.8rem !important;
+        margin: 0;
+    }
 }
 .mrtable {
     margin: auto !important;
@@ -70,23 +81,6 @@ th {
 }
 .row{
     margin-right: 0px;
-}
-table{
-    width: 80%;
-    margin: auto;
-
-}
-table{
-    font-size: 0.9rem !important;
-    vertical-align: middle !important;
-    p,td {
-        font-size: 0.9rem !important;
-        margin: 0;
-    }
-    th {
-        font-size: 0.8rem !important;
-        margin: 0;
-    }
 }
 .cursor-pointer {
     cursor: pointer;

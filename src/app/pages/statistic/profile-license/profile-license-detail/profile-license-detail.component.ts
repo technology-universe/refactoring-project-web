@@ -199,7 +199,7 @@ export class ProfileLicenseDetailComponent implements OnInit {
       for (let u = 0; u < this.criteria.length; u++) {
         let stringCode = code + '_' + this.department[0].code + '_' + this.criteria[u].code;
         stringCode = stringCode.replace(/^\_+/g, '')
-        var value = this.checkValue(stringCode);
+        const value = this.checkValue(stringCode);
         this.dataTableGenerate.push(value);
       }
       this.dataTableGenerateAll.push(this.dataTableGenerate);
@@ -209,7 +209,7 @@ export class ProfileLicenseDetailComponent implements OnInit {
       for (let u = 0; u < this.criteria.length; u++) {
         let stringCode = code + '_' + this.criteria[u].code;
         stringCode = stringCode.replace(/^\_+/g, '')
-        var value = this.checkValue(stringCode);
+        const value = this.checkValue(stringCode);
         this.dataTableGenerate.push(value);
       }
       this.dataTableGenerateAll.push(this.dataTableGenerate);

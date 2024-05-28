@@ -373,10 +373,10 @@ export class TabsRecordComponent implements OnInit {
   //#region Method
 
   FormatDateToDDMMYYY(date) {
+    if (!date) return 'Không có thông tin'
+
     let newDate = "";
     let checkDate = / /.test(date);
-    if (date == undefined) return newDate = 'Không có thông tin'
-
     if (checkDate) {
       let spliTime = date.split(" ");
       let dateArrays = spliTime[0].split("-");

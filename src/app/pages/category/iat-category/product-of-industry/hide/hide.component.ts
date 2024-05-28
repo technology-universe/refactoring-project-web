@@ -130,7 +130,6 @@ export class HideComponent implements OnInit {
                 this.listHide.push(reqObjectData)
             })
         }
-        else { }
 
         // 1. Xóa
         this.hideCateSvc.delete(this.hideCateSvc.userId, this.objClass).subscribe(rs => {
@@ -155,9 +154,6 @@ export class HideComponent implements OnInit {
     }
 
     chooseNode(node) {
-        if (node.parent == null) {}
-        else {
-            this.selectedNodes = this.selectedNodes.filter(s => s.data.id != node.parent.data.id)
-        }
+        if (node.parent) this.selectedNodes = this.selectedNodes.filter(s => s.data.id != node.parent.data.id)
     }
 }

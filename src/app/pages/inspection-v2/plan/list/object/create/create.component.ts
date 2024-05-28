@@ -278,7 +278,6 @@ export class ObjectCreateComponent implements OnInit {
   }
 
   private _syncData() {
-    let districtCode;
     for (const [key, value] of Object.entries(this._returnData)) { 
       Object.keys(this.baseEntDetail).forEach(function(keyObj, index) {
         if (key.toLowerCase() === keyObj.toLowerCase()) value.value = this.baseEntDetail[keyObj];

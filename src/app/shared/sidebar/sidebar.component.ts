@@ -265,12 +265,7 @@ export class SidebarComponent implements OnInit {
   submitLogout() {
     //clear old cookie
     this.authService.logout().subscribe(
-      (rs) => {
-        let result = rs as ApiReturnModel;
-        // if (result.code != 0) {
-        //   this.toast.error(result.message);
-        // }
-      },
+      (rs) => {},
       (error) => {
         this.toast.error(error.message);
       }

@@ -425,8 +425,6 @@ export class DocumentService {
     if (data.typeSubmit != "") {
       url = url + `&formOfSubmCode=${data.typeSubmit}`;
     }
-    if (data.unit != null) {
-    }
     if (data.ward != null) {
       url = url + `&wardCode=${data.ward}`;
     }

@@ -188,13 +188,12 @@ export class ChildsComponent implements OnInit {
       if (key.toLowerCase() === objField.code.toLowerCase()) returnData = value;
     } 
     if (returnData) {
-      let checkTypeReturnString = ["string", "double", "int", "number", "float"];
       if (["string"].includes(objField.dataType))  returnVal = returnData;
       if (["double", "int", "number", "float"].includes(objField.dataType))  returnVal = this.decimalPipe.transform(returnData, '1.0-10');
       if (objField.componentUI == "TextArea") returnVal = AutoFormProcess.formatTextArea(returnData);
       if (objField.componentUI == "Combobox(SingleChoice)") returnVal = returnData.name;
       if (objField.componentUI == "Combobox(MultiChoice)") {
-        if (returnData && returnData.length > 0) {
+        if (returnData.length > 0) {
           returnVal = ""
           for (let data of returnData) {
             if (returnVal == "") returnVal = returnVal.concat(data.name);

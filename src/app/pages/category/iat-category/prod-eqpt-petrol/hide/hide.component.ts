@@ -81,7 +81,6 @@ export class HideComponent implements OnInit {
                 this.listHide.push(reqObjectData)
             })
         }
-        else { }
         this.hideCateSvc.delete(this.hideCateSvc.userId, this.objClass).subscribe(rs => {
             let result = rs as ApiReturnModel;
             if (result.code == 0) {

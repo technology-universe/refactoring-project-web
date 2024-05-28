@@ -77,10 +77,7 @@ export class CriteriaChildComponent implements OnInit {
   getCriteriaChild() {
     this.documentService.getProcStepLinkByID("a", "b").subscribe(rs => {
       let result = rs as ApiReturnModel;
-      if (result.code == 0) {
-      } else {
-        if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
-      }
+      if (result.code != 0 && !this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
     }, error => {
       this.toast.error(error.message);
     })

@@ -538,9 +538,7 @@ export class CreateComponent implements OnInit {
             for(let i = 0 ; i< this.listToDelete.length; ++i) {
                 const target: TargetModel = this.listToDelete[i];
                 const result = <ApiReturnModel>await this.targetService.delete(target.id).toPromise();
-                if (result.code == 0) {
-                    
-                } else {
+                if (result.code != 0) {
                     hasError = true;
                     this.toast.error(result.message);
                 }
@@ -675,9 +673,7 @@ export class CreateComponent implements OnInit {
             let hasError: boolean = false;
             for (let i = 0; i < this.targets.length; ++i) {
                 const result = <ApiReturnModel>await this.targetService.delete(this.targets[i].id).toPromise();
-                if (result.code == 0) {
-
-                } else {
+                if (result.code != 0) {
                     hasError = true;
                     this.toast.error(result.message);
                 }

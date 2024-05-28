@@ -47,10 +47,6 @@
                     <div *ngIf="srcUrl">
                         <div class="modal-header bg-white">
                             <h5 class="modal-title">{{title | translate}}</h5>
-                            <!-- <button type="button" class="close" data-dismiss="modal" aria-label="Close"
-                                (click)="close()">
-                                <span aria-hidden="true">&times;</span>
-                            </button> -->
                         </div>
                         <div class="modal-body bg-white">
                             <div *ngIf="isLoading" class="bg-spinner">
@@ -58,15 +54,10 @@
                             </div>
                             <ngx-doc-viewer *ngIf="srcUrl" [url]="srcUrl" viewer="google" class="file-viewer"
                                 (loaded)="contentLoaded()"></ngx-doc-viewer>
-                            <!-- <div *ngIf="!srcUrl" class="file-viewer">
-                                <p class="not-found-content mb-1"><em>{{notFoundContent | translate}}</em></p>
-                            </div> -->
                         </div>
                         <div class="modal-footer bg-white">
                             <button class="btn btn-primary p-2" (click)="download()"
                                 title="{{'global_download' | translate}}"><em class="mdi mdi-download mr-2"></em>{{'document-download-license' | translate}}</button>
-                            <!-- <button type="button" class="btn btn-secondary p-2" (click)="close()">{{'global_close' |
-                                translate}}</button> -->
                         </div>
                     </div>
                 </perfect-scrollbar>

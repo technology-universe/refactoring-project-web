@@ -5,15 +5,6 @@
         <span>{{
           'group-obj-class-management_title' | translate
         }}</span>
-        <!-- <div class="group-right-items">
-          <button
-            class="btn btn-primary"
-            (click)="handleCreate()"
-            title="{{ 'global_create' | translate }}"
-          >
-            <em class="mdi mdi-plus"></em> {{ 'global_create' | translate }}
-          </button>
-        </div> -->
       </div>
       <div class="mb-2">
         <searchbox
@@ -47,19 +38,6 @@
                 (click)="handleSelect(groupObjClass)"
               >
                 <td class="row">
-                  <!-- <div class="col-2">
-                    <img
-                      *ngIf="layer.iconUrl"
-                      src="{{ layer.iconUrl }}"
-                      class="img-fluid layerlist-img"
-                      alt=""
-                    />
-                    <span
-                      *ngIf="!layer.iconUrl"
-                      class="avatar-title bg-primary"
-                      >{{ layer.name.charAt(0) }}</span
-                    >
-                  </div> -->
                   <div class="col-10">
                     <p class="title text-overflow" title="{{ groupObjClass.name }}">
                       {{ groupObjClass.name }}
@@ -67,20 +45,6 @@
                     <p class="sub-title">{{ groupObjClass.code }}</p>
                   </div>
                   <div class="col-2">
-                    <!-- <button
-                      class="btn btn-action hover-show"
-                      title="{{ 'global_edit' | translate }}"
-                      (click)="handleUpdate(groupObjClass)"
-                    >
-                      <span class="mdi mdi-pencil text-primary"></span>
-                    </button>
-                    <button
-                      class="btn btn-action hover-show"
-                      title="{{ 'global_delete' | translate }}"
-                      (click)="handleDelete(groupObjClass)"
-                    >
-                      <span class="mdi mdi-delete text-danger"></span>
-                    </button> -->
                   </div>
                 </td>
               </tr>

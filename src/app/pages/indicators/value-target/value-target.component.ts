@@ -360,13 +360,12 @@ export class ValueTargetComponent implements OnInit {
 
     async saveData() {
         const form = this.actionFormGroup.value;
-        let data = form as PlanModel;
 
         // Xóa ValueTarget cũ
         for (let i = 0; i < this.valueTargetListTargets.length; ++i) {
             const vt = this.valueTargetListTargets[i];
             if(vt.valueTargetId) {
-                const resultDelete = <ApiReturnModel>await this.valueTargetService.delete(vt.valueTargetId).toPromise();
+                <ApiReturnModel>await this.valueTargetService.delete(vt.valueTargetId).toPromise();
             }
         }
 
@@ -425,9 +424,7 @@ export class ValueTargetComponent implements OnInit {
             }
 
             const result = <ApiReturnModel>await this.valueTargetService.create(reqObjectData).toPromise();
-            if (result.code == 0) {
-
-            } else {
+            if (result.code != 0) {
                 throw new Error(result.message);
             }
         }

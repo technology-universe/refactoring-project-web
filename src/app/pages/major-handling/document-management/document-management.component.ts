@@ -177,7 +177,7 @@ export class DocumentManagementComponent implements OnInit {
     this.objectData = [];
     if (this._listDocs.length > 0) {
       const valueToRemove = ["id", "objectId", "code", "reprName", "email", "createdAt", "statusUpdAt", "updatedAt", "district", "ward",  "DocApplicantId", "CurrDocProcStepId", "PrevProcStep"];
-      const dateFormat = ["receivedDate", , "returnedDate", "completedDate"]
+      const dateFormat = ["receivedDate", "returnedDate", "completedDate"]
       for (let a = 0; a < valueToRemove.length; a++) {
         this.layerFields = this.layerFields.filter(item => item.code.toLowerCase() !== valueToRemove[a].toLowerCase());
       }

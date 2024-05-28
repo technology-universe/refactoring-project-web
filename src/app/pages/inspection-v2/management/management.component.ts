@@ -183,13 +183,12 @@ export class ManagementComponent implements OnInit {
     return Basic.formatDateTime(date);
   }
   formatToDate(dateTime: string) {
-    const [date, time] = dateTime.split(' ');
+    const [date] = dateTime.split(' ');
     const [year, month, day] = date.split('-');
     return `${day}-${month}-${year}`;
   }
   formatToTime(dateTime: string) {
-    const [date, time] = dateTime.split(' ');
-    const [year, month, day] = date.split('-');
+    const time = dateTime?.split(' ')?.[1];
     return `${time}`;
   }
 

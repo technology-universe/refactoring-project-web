@@ -33,8 +33,6 @@
                                 
                                 <div class="col-lg-1 col-md-1"><label for="year" class="align-self-center col-form-p font-weight-bold pt-2 text-right DateTimeInput">Năm: </label></div>
                                 <div class="col-lg-1 col-md-1"><input OnlyNumber="true" type="number" class="form-control" min="1970" max="3000" [(ngModel)]="toYear"></div>
-                                
-                                <!-- <div class="col-lg-1 col-md-1"></div> -->
     
                                 <div class="col-lg-2 col-md-2"><label for="year" class="align-self-center col-form-p font-weight-bold pt-2 text-right DateTimeInput" style="float: right;">Tính Lũy kế từ tháng: </label></div>
                                 <div class="col-lg-1 col-md-1"><input OnlyNumber="true" type="number" class="form-control" min="1" max="12" [(ngModel)]="fromMonth"></div>
@@ -58,8 +56,6 @@
                             <ng-template pTemplate="header">
                                 <tr>
                                     <th style="text-align: center; border-bottom: 1px solid #e9ecef !important;">{{'indicator-target-name' | translate}}</th>
-
-                                    <!-- <th class="MainTable_RowHeader">Số lượng</th> -->
                                     <th class="MainTable_RowHeader">Trị giá</th>
                                     
                                     <th class="MainTable_RowHeader" *ngIf="toMonth != 1">Tháng {{this.toMonth}} so với tháng {{this.toMonth - 1}} của năm báo cáo</th> 
@@ -75,7 +71,6 @@
                                         <img *ngIf="!rowData.iconId" class="targetIcon" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" alt="{{rowData.name}}">
                                         {{rowData.name}}
                                     </td>
-                                    <!-- <td class="MainTable_RowData">{{rowData.amount}}</td> -->
                                     <td class="MainTable_RowData">{{rowData.value}}</td>
 
                                     <td class="MainTable_RowData" *ngIf="toMonth != 1">{{rowData.compare1}}</td>

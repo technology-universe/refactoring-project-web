@@ -185,7 +185,7 @@ export class TabsCountComponent implements OnInit {
             criteriaCode: cri[u].code,
             districtCode: this.location[i].code,
           };
-          var value = this.checkValue(stringCode, extra);
+          const value = this.checkValue(stringCode, extra);
 
           dataTableGenerate.push(value);
         }
@@ -208,7 +208,7 @@ export class TabsCountComponent implements OnInit {
             wardCode: ward[i].code,
           };
 
-          var value = this.checkValue(stringCode, extra);
+          const value = this.checkValue(stringCode, extra);
 
           dataTableGenerate.push(value);
         }
@@ -233,7 +233,7 @@ export class TabsCountComponent implements OnInit {
           districtCode: this.location[i].code,
         };
 
-        var value = this.checkValue(stringCode, extra);
+        const value = this.checkValue(stringCode, extra);
         dataTableGenerate.push(value);
         this.dataTableGenerateAll.push(dataTableGenerate);
       }
@@ -252,7 +252,7 @@ export class TabsCountComponent implements OnInit {
           wardCode: ward[i].code,
         };
 
-        var value = this.checkValue(stringCode, extra);
+        const value = this.checkValue(stringCode, extra);
         dataTableGenerate.push(value);
         this.dataTableGenerateAll.push(dataTableGenerate);
       }
@@ -277,7 +277,7 @@ export class TabsCountComponent implements OnInit {
               districtCode: this.location[i].code,
             }
 
-            var value = this.checkValue(stringCode, extra);
+            const value = this.checkValue(stringCode, extra);
 
             dataTableGenerate.push(value);
           }
@@ -294,7 +294,7 @@ export class TabsCountComponent implements OnInit {
             districtCode: this.location[i].code,
           }
 
-          var value = this.checkValue(stringCode, extra);
+          const value = this.checkValue(stringCode, extra);
 
           dataTableGenerate.push(value);
           this.dataTableGenerateAll.push(dataTableGenerate);
@@ -319,7 +319,7 @@ export class TabsCountComponent implements OnInit {
               wardCode: location[i].code,
             }
 
-            var value = this.checkValue(stringCode, extra);
+            const value = this.checkValue(stringCode, extra);
 
             dataTableGenerate.push(value);
           }
@@ -339,7 +339,7 @@ export class TabsCountComponent implements OnInit {
             wardCode: location[i].code,
           }
 
-          var value = this.checkValue(stringCode, extra);
+          const value = this.checkValue(stringCode, extra);
 
           dataTableGenerate.push(value);
           this.dataTableGenerateAll.push(dataTableGenerate);
@@ -358,7 +358,7 @@ export class TabsCountComponent implements OnInit {
             time: this.times[i].code,
           }
 
-          var value = this.checkValue(stringCode, extra);
+          const value = this.checkValue(stringCode, extra);
 
           dataTableGenerate.push(value);
 
@@ -378,7 +378,7 @@ export class TabsCountComponent implements OnInit {
             criteriaCode: cri[i].code,
           }
 
-          var value = this.checkValue(stringCode, extra);
+          const value = this.checkValue(stringCode, extra);
 
           dataTableGenerate.push(value);
 
@@ -405,7 +405,7 @@ export class TabsCountComponent implements OnInit {
           criteriaCode: cri[u].code,
         }
 
-        var value = this.checkValue(stringCode, extra);
+        const value = this.checkValue(stringCode, extra);
 
         dataTableGenerate.push(value);
       }
@@ -419,7 +419,7 @@ export class TabsCountComponent implements OnInit {
     this.dataTableGenerateAll = [];
     const dataTableGenerate = [];
     dataTableGenerate.push('Tất cả');
-    var value = this.checkValue('_');
+    const value = this.checkValue('_');
     dataTableGenerate.push(value);
     this.dataTableGenerateAll.push(dataTableGenerate);
   }

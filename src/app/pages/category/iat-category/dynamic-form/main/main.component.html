@@ -11,12 +11,6 @@
             ></searchbox>
           </div>
         </form>
-        <!-- <button
-          class="btn btn-info"
-          (click)="handleGoToHidePage($event)"
-        >
-          <em class="mdi mdi-eye-off"></em> {{ 'hide' | translate }}
-        </button> -->
         <button class="btn btn-primary" (click)="handleGoToCreatePage($event)">
           <em class="mdi mdi-plus"></em> {{ 'global_create' | translate }}
         </button>
@@ -67,7 +61,6 @@
             <colgroup>
               <col [style]="'width: 40px'" />
               <col [style]="'width: 100px'" />
-              <!-- <col [style]="'width: 80px'" /> -->
               <ng-container *ngFor="let column of columns | removeGuidField">
                 <col [style]="'width: 200px'" />
               </ng-container>
@@ -79,9 +72,6 @@
               <th class="action-col text-center">
                 {{ 'global_action' | translate }}
               </th>
-              <!-- <th class="action-col text-center">
-                {{ 'hide-show' | translate }}
-              </th> -->
               <th
                 class="text-center"
                 scope="col"
@@ -124,18 +114,8 @@
                   <span class="mdi mdi-delete text-danger"></span>
                 </button>
               </td>
-              <!-- <td class="text-center">
-                <button
-                  class="btn btn-action"
-                  title="{{ 'hide' | translate }}"
-                  (click)="handleToggleHide(rowData)"
-                >
-                  <span class="mdi mdi-eye text-success"></span>
-                </button>
-              </td> -->
               <td
                 class="text-center"
-                scope="col"
                 *ngFor="let column of columns | removeGuidField"
               >
                 <app-content-view

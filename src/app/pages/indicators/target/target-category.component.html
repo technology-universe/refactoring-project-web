@@ -46,7 +46,6 @@
                     <ng-template pTemplate="header">
                         <tr>
                             <th>{{'indicator-target-name' | translate}}</th>
-                            <!-- <th style="width: 15%" class="text-center">{{'global_created-date' | translate}}</th> -->
                             <th style="width: 5.5em" class="text-center">{{'global_action' | translate}}</th>
                         </tr>
                     </ng-template>
@@ -56,7 +55,6 @@
                                 <p-treeTableToggler [rowNode]="rowNode"></p-treeTableToggler>
                                 {{rowData.name}}
                             </td>
-                            <!-- <td style="width: 15%" class="text-center">{{rowData.createdAt}}</td> -->
                             <td style="width: 5.5em" class="text-center">
                                 <button type="button" class="btn btn-action" title="{{'global_edit' | translate}}"
                                     (click)="editPlanTarget(rowData.id)"><span class="mdi mdi-pencil text-primary"></span></button>

@@ -974,7 +974,6 @@ export class MainComponent implements AfterViewInit {
     self.isCropScreen = false;
 
     // Tính toán, trừ kích thước của sidebar
-    const mouseStart = self._ngxCaptureComponent.mouseStart;
     const screenshot = self._mapElementRef.nativeElement;
     const sidebar = document.getElementById('sidebar');
     const sidebarBound = sidebar.getBoundingClientRect();
@@ -1219,10 +1218,7 @@ export class MainComponent implements AfterViewInit {
   //#region Method
 
   abortDrawSearchEvent() {
-    this.mapService.clearInteractionsByType(this._map, this._drawSearch);
-    this._drawSearchLayer.getSource().clear();
-    this._multiHighlightLayer.getSource().clear();
-    this._searchWidgetComponent?.clearAttributesSearch();
+    this._abortDrawSearchEvent();
   }
 
   abortDrawCreateEvent() {
@@ -1311,54 +1307,12 @@ export class MainComponent implements AfterViewInit {
         this._editorWidgetComponent.close();
         break;
       case "industrial-cluster":
-        // this._layerlist.close();
-        this._searchWidgetComponent.close();
-        this._editorWidgetComponent.close();
-        this._popupEditorComponent.close();
-        this._popup.close();
-        break;
       case "industrial-park":
-        // this._layerlist.close();
-        this._searchWidgetComponent.close();
-        this._editorWidgetComponent.close();
-        this._popupEditorComponent.close();
-        this._popup.close();
-        break;
       case "market":
-        // this._layerlist.close();
-        this._searchWidgetComponent.close();
-        this._editorWidgetComponent.close();
-        this._popupEditorComponent.close();
-        this._popup.close();
-        break;
       case "supermarket":
-        // this._layerlist.close();
-        this._searchWidgetComponent.close();
-        this._editorWidgetComponent.close();
-        this._popupEditorComponent.close();
-        this._popup.close();
-        break;
       case "mall":
-        // this._layerlist.close();
-        this._searchWidgetComponent.close();
-        this._editorWidgetComponent.close();
-        this._popupEditorComponent.close();
-        this._popup.close();
-        break;
       case "lpg":
-        // this._layerlist.close();
-        this._searchWidgetComponent.close();
-        this._editorWidgetComponent.close();
-        this._popupEditorComponent.close();
-        this._popup.close();
-        break;
       case "petrol":
-        // this._layerlist.close();
-        this._searchWidgetComponent.close();
-        this._editorWidgetComponent.close();
-        this._popupEditorComponent.close();
-        this._popup.close();
-        break;
       case "tradesector":
         // this._layerlist.close();
         this._searchWidgetComponent.close();
@@ -1419,8 +1373,8 @@ export class MainComponent implements AfterViewInit {
   //#region Main Func
 
   refreshFeatureLayer(code: string, subCode: string) {
-    let featureLayer;
-    if (featureLayer) featureLayer.refresh();
+    // let featureLayer;
+    // if (featureLayer) featureLayer.refresh();
   }
   //#endregion
 
@@ -1643,11 +1597,11 @@ export class MainComponent implements AfterViewInit {
 
   //#region popup create/editor
   openPopupCreateFeature(layer: LayerListModel) {
-    let layerEditor = {
-      name: layer.name,
-      code: layer.code,
-      subCode: layer.subCode
-    } as LayerEditorModel;
+    // let layerEditor = {
+    //   name: layer.name,
+    //   code: layer.code,
+    //   subCode: layer.subCode
+    // } as LayerEditorModel;
     // this._popupEditorComponent.open(layerEditor);
   }
 
@@ -1852,8 +1806,6 @@ export class MainComponent implements AfterViewInit {
 
     this.selectedLayerToUpdate = $event.layer as LayerListModel;
     const data = $event.data;
-    const size = $event.size;
-    const coordinates = data.shape.coordinates;
 
     this._popupEditorComponent.open(this.selectedLayerToUpdate, data);
     // this._popup.close();
@@ -2136,11 +2088,11 @@ export class MainComponent implements AfterViewInit {
             listPlanning = result.data.filter(item => item.stageCode === stage.code)
           }
           else listPlanning = result.data;
-          const objSelectFeature = {
-            type: "single",
-            data: [layer],
-            checked: true
-          }
+          // const objSelectFeature = {
+          //   type: "single",
+          //   data: [layer],
+          //   checked: true
+          // }
           // this.removeVisibleLayer(objSelectFeature.data[0]);
           let expression = parentCode + " = ''";
           if (listPlanning.length > 0) {

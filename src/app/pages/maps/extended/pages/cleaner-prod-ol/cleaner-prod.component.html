@@ -1,9 +1,5 @@
 <div class="content-wrapper">
     <div class="page-header">
-        <!-- <h3 class="page-title text-uppercase">
-            <span class="page-title-icon bg-primary text-white mr-2"><em class="mdi mdi-email mdi-18px"></em></span>
-            {{'extended-management-menu_cleaner_prod' | translate}}
-        </h3> -->
         <h3 class="page-title text-uppercase">
             <button class="btn btn-exit" title="{{'global_back' | translate}}" (click)="back()"><em
                     class="mdi mdi-keyboard-backspace"></em></button>
@@ -68,10 +64,6 @@
                         </div>
                     </div>
                     <div class="col-4 pt-2 pb-0">
-                        <!-- <div class="group-right-items row">
-                            <searchbox [id]='"ExtendedObjClassSearchId"' [value]="searchKey" (onSearch)="search($event)"></searchbox>
-                            <button class="btn btn-primary" (click)="create()"><em class="mdi mdi-plus"></em> {{"global_create" | translate}}</button>
-                        </div> -->
                         <div class="group-right-items row">
                             <form class="app-search mr-2">
                                 <div class="position-relative">
@@ -95,7 +87,6 @@
                                             <th scope="col" style="width: 150px" class="middle-vertical">
                                                 {{"category-enterprise-code" | translate}}
                                             </th>
-                                            <!-- <th scope="col" class="text-center">Tên</th> -->
                                             <th scope="col" style="width: 150px" class="middle-vertical">
                                                 {{"category-enterprise-name" | translate}}
                                             </th>
@@ -111,8 +102,6 @@
                                             <th scope="col" style="width: 130px">
                                                 {{"extended-management-latestTime_cleaner_prod" | translate}}
                                             </th>
-                                            <!-- <th scope="col">{{'global_status' | translate}}</th> -->
-                                            <!-- <th scope="col">{{'global_last-updated' | translate}}</th> -->
                                             <th class="action-col">{{'global_action' | translate}}
                                             </th>
                                         </tr>
@@ -144,7 +133,6 @@
                                             <td *ngIf="!item.latestTime" class="text-center not-found-content">
                                                 <em>{{'global_no-infor' | translate}}</em>
                                             </td>
-                                            <!-- <td>{{email.updatedAt}}</td> -->
                                             <td class="text-center" ngbDropdown display="static">
                                                 <button class="btn btn-action" title="{{'global_detail' | translate}}"
                                                     (click)="detail(item.code, item.latestId)"><span
@@ -153,23 +141,6 @@
                                                     title="{{'extended-management-view_on_map-title' | translate}}"
                                                     (click)="viewMap(item.code)"><span
                                                         class="mdi mdi-earth text-info"></span></button>
-                                                <!-- <button class="btn btn-action" title="{{'global_edit' | translate}}"
-                                                    (click)="update(item.id)"><span
-                                                        class="mdi mdi-pencil text-primary"></span></button> -->
-                                                <!-- <button class="btn btn-action" title="{{'global_delete' | translate}}"
-                                                    (click)="delete(item.id)"><span
-                                                        class="mdi mdi-delete text-danger"></span></button> -->
-                                                <!-- <button class="btn btn-action" title="{{'global_more' | translate}}" ngbDropdownToggle><span class="mdi mdi-dots-vertical"></span></button> -->
-                                                <!-- <div class="dropdown-menu dropdown-menu-end navbar-dropdown custom-dropdown" ngbDropdownMenu aria-labelledby="profileDropdown">
-                                                    <a [ngClass]="{'disabled': email.status === 1 ? true: null, 'cursor-disabled': email.status === 1 ? true: null}" class="dropdown-item" (click)="activateMail(email.id)">
-                                                        <em class="mdi mdi-play mr-2 text-success"></em>
-                                                        {{'mail-active_config' | translate}}
-                                                    </a>
-                                                    <a class="dropdown-item" (click)="changePass(email.id)">
-                                                        <em class="mdi mdi-sync mr-2 text-warning"></em>
-                                                        {{'mail-change_pass' | translate}}
-                                                    </a>
-                                                </div>   -->
                                             </td>
                                         </tr>
                                     </tbody>

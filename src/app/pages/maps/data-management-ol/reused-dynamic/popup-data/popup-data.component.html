@@ -166,7 +166,6 @@
                     >
                       <div *ngIf="item.value.value[0]" class="row w-100">
                         <div class="col-10">
-                          <!-- <span>{{ 'global_true' | translate }}</span> -->
                           <span
                             [innerHTML]="getTitleMultipleCombobox(item.value)"
                           ></span>
@@ -329,7 +328,6 @@
                       >
                         <div *ngIf="item.value.value[0]" class="row w-100">
                           <div class="col-10">
-                            <!-- <span>{{ 'global_true' | translate }}</span> -->
                             <span
                               [innerHTML]="getTitleMultipleCombobox(item.value)"
                             ></span>
@@ -412,7 +410,6 @@
       >
         <em class="mdi mdi-delete"></em>
       </button>
-      <!-- <button class="btn-action-popup text-success" (click)="downloadExcel()" title="{{'global_download' | translate}}"><em class="mdi mdi-download"></em></button> -->
       <button
         class="btn-action-popup text-dark"
         (click)="close()"

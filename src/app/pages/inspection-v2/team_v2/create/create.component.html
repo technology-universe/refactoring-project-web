@@ -64,12 +64,6 @@
                                 <div class="col-7 p-1">
                                     <div class="group-content" *ngIf="showTeamMembers.length > 0">
                                         <table class="table table-striped">
-                                            <!-- <thead class="header-table">
-                                                <tr>
-                                                    <th style="width: 65%; height: 40px;">{{'inspection-team-teammember_user' | translate}}</th>
-                                                    <th class="text-center" style="width: 35%;">{{'inspection-team-teammember_position' | translate}}</th>
-                                                </tr>
-                                            </thead> -->
                                             <tbody>
                                                 <tr *ngFor="let data of showTeamMembers">
                                                     <td class="pl-3">
@@ -96,9 +90,6 @@
                                                         </p>
                                                     </td>
                                                     <td class="text-center">{{data.position.name}}</td>
-                                                    <!-- <td class="text-center">
-                                                        <button class="btn btn-action" (click)="removeMember(data)"><span class="mdi mdi-delete text-danger"></span></button>
-                                                    </td> -->
                                                 </tr>
                                             </tbody> 
                                         </table>

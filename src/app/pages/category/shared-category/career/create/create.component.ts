@@ -49,8 +49,6 @@ export class CreateComponent implements OnInit {
         if (!this.isCreatePage && this._id) {
             this.loadData();
         }
-        else {
-        }
     }
 
     get id() {

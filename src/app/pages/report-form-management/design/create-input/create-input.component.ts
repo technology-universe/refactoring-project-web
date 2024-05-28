@@ -213,7 +213,6 @@ export class CreateInputComponent implements OnInit {
 
   handlePreview() {
     this.previewResult = '';
-    const data = this.form.value;
 
     if (this.tagModels?.length > 0) {
       const firstTagType = this.tagModels[0].type;

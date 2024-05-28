@@ -5,9 +5,6 @@
         </button>
 
         <selection-inside-layer [existShape]="dataShape" [linkData]="childData" [parent]="parent" [isDetail]="true" [industrialClusterEntList]="industrialClusterEntList"></selection-inside-layer>
-        <!-- <ng-container *ngIf="childData.code !== 'IndustrialClusterEnt'">
-            <selection-on-map [existShape]="dataShape" [linkData]="childData" [isDetail]="true"></selection-on-map>
-        </ng-container> -->
 
         <div class="info-data">
             <strong>{{"global-infor" | translate}} {{childData.name}}</strong>
@@ -22,20 +19,6 @@
                                 <div class="content" *ngIf="item.value && (checkType(item.value) === 'string' || checkType(item.value) === 'number')">{{renderDisplayValue(item)}}</div>
                                 <div class="content" *ngIf="item.value && checkType(item.value) === 'object'">{{renderDisplayValue(item)}}</div>
                                  <div class="content" *ngIf="item.value && checkType(item.value) === 'array'">
-                                    <!-- <table class="table">
-                                        <thead>
-                                            <tr>
-                                                <th class="p-0" style="width: 30%;">{{'global_code' | translate}}</th>
-                                                <th class="p-0" style="width: 70%;">{{'global_name' | translate}}</th>
-                                            </tr>
-                                        </thead>
-                                        <tbody>
-                                            <tr *ngFor="let data of item.value">
-                                                <td style="height: 40px;">{{data.code}}</td>
-                                                <td *ngIf="data.name" class="p-1">{{data.name}}</td>
-                                            </tr>
-                                        </tbody>
-                                    </table> -->
                                     <button *ngIf="item.value" (click)="openEconomic(item.value)" class="btn btn-primary conte">
                                         {{item.value.length}} được chọn
                                     </button>

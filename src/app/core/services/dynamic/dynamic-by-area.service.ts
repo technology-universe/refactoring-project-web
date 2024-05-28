@@ -519,19 +519,15 @@ export class DynamicByAreaService {
     sortBy = 'name',
     sortOrder = 'asc',
     searchKey = '',
-    pageIndex = '1',
-    pageSize = '10',
     code = '',
     subCode = '',
     funcModuleCodes = ''
   ) {
     const url = this._DYNAMIC_API_URL
-      .concat(DynamicConstant.LIST_PAGING_OBJECT_CLASS)
+      .concat(DynamicConstant.LIST_OBJECT_CLASS)
       .replace('{sortBy}', sortBy)
       .replace('{sortOrder}', sortOrder)
       .replace('{searchKey}', searchKey)
-      .replace('{pageIndex}', pageIndex)
-      .replace('{pageSize}', pageSize)
       .replace('{code}', code)
       .replace('{subCode}', subCode)
       .replace('{funcModuleCodes}', funcModuleCodes);

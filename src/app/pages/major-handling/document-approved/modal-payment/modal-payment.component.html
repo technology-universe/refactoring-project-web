@@ -34,8 +34,6 @@
             <label for="name" class="col-form-p col-lg-4 col-md-5 mt-2 pt-2 text-center">{{'doc-management-content' |
                 translate}}: <span class="red">*</span></label>
             <div class="col-lg-8 col-md-7 boxInput">
-                <!-- <input type="text" class="form-control form-control-lg" name="content"
-                    placeholder="{{'doc-management-content' | translate}}" [(ngModel)]="content"> -->
                 <textarea [(ngModel)]="content" class="form-control " name="content" placeholder="{{'doc-management-content'
                 | translate}}" maxlength="500"></textarea>
             </div>

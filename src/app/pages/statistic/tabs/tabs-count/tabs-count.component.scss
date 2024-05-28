@@ -20,7 +20,19 @@ div.location {
 }
 table{
     height: 90%;
-
+    font-size: 0.875rem !important;
+    width: 80%;
+    margin: auto;
+    font-size: 0.9rem !important;
+    vertical-align: middle !important;
+    p,td {
+        font-size: 0.9rem !important;
+        margin: 0;
+    }
+    th {
+        font-size: 0.8rem !important;
+        margin: 0;
+    }
 }
 
 .mrtable {
@@ -60,29 +72,11 @@ th {
 .dropdown-menu {
     min-width: 8rem !important;
 }
-table{
-    font-size: 0.875rem !important;
-    width: 80%;
-    margin: auto;
-
-}
 .card{
     height: calc(100vh - 17.2rem);
 }
 .row{
     margin-right: 0px;
-}
-table{
-    font-size: 0.9rem !important;
-    vertical-align: middle !important;
-    p,td {
-        font-size: 0.9rem !important;
-        margin: 0;
-    }
-    th {
-        font-size: 0.8rem !important;
-        margin: 0;
-    }
 }
 .colTotal{
     font-weight: bold;

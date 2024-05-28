@@ -189,9 +189,7 @@ export class TargetPlanningComponent implements OnInit {
             for(let i = 0 ; i< this.listToDelete.length; ++i) {
                 const target: TargetPlanningModel = this.listToDelete[i];
                 const result = <ApiReturnModel>await this.targetPlanningService.delete(target.id).toPromise();
-                if (result.code == 0) {
-                    
-                } else {
+                if (result.code != 0) {
                     hasError = true;
                     this.toast.error(result.message);
                 }

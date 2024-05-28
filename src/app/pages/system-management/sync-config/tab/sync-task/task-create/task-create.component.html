@@ -181,11 +181,6 @@
                                         <div class="col-lg-9 col-md-8 col-12">
                                             <div class="row">
                                                 <div class="col-6 pr-2 pl-2">
-                                                    <!-- <input type="number" step="10" min="10" class="form-control form-control-lg" 
-                                                        placeholder="{{'sync-config-task-periodic' | translate}}"
-                                                        [value]='selectedPeriodicMinute()'
-                                                        (change)="onChangePeriodicMinute($event.target.value)"
-                                                        [attr.disabled]="!checkPeriod('PERIODIC') ? '' : null"> -->
                                                         <select [attr.disabled]="!checkPeriod('PERIODIC') ? '' : null" class="form-control custom-select"
                                                             (change)="onChangePeriodicMinute($event.target.value)" [value]='selectedPeriodicMinute()'>
                                                             <option value="10">10</option>

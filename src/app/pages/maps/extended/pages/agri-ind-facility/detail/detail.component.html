@@ -79,11 +79,6 @@
                                                 {{ item.name }}
                                             </td>
                                             <td class="text-center">
-                                                <!-- <a
-                                            (click)="handleOpenDocViewer(item.fileURL)"
-                                            class="btn btn-action"
-                                            ><em class="mdi mdi-eye text-success"></em
-                                            ></a> -->
                                                 <a
                                                 *ngIf="item.fileURL"
                                                 href="{{ item.fileURL }}"

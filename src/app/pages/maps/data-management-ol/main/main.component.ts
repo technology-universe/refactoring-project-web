@@ -1810,7 +1810,6 @@ export class MainComponent implements AfterViewInit {
     self.isCropScreen = false;
 
     // Tính toán, trừ kích thước của sidebar
-    const mouseStart = self._ngxCaptureComponent.mouseStart;
     const screenshot = self._mapElementRef.nativeElement;
     const sidebar = document.getElementById('sidebar');
     const sidebarBound = sidebar.getBoundingClientRect();

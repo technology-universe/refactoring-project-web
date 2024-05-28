@@ -568,7 +568,7 @@ export class DynamicService {
     funcModuleCodes = ''
   ) {
     const url = this._DYNAMIC_API_URL
-      .concat(DynamicConstant.LIST_PAGING_OBJECT_CLASS)
+      .concat(DynamicConstant.LIST_PAGING_VIEW_OBJECT_CLASS)
       .replace('{sortBy}', sortBy)
       .replace('{sortOrder}', sortOrder)
       .replace('{searchKey}', searchKey)

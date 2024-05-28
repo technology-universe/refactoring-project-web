@@ -33,7 +33,6 @@
         <table class="table table-hover">
           <thead class="table-light header-table-fix">
             <tr class="text-center">
-              <!-- <th class="action-col">{{ 'global_action' | translate }}</th> -->
               <ng-container *ngFor="let objField of listObjField">
                 <th>{{ objField?.name }}</th>
               </ng-container>
@@ -44,15 +43,6 @@
               class="pt-2 text-center"
               *ngFor="let item of showingSysUserLogs"
             >
-              <!-- <td class="text-center">
-                <button
-                  class="btn btn-action"
-                  title="{{ 'global_finish' | translate }}"
-                  (click)="handleFinishTask($event, item.id)"
-                >
-                  <span class="mdi mdi-check text-success"></span>
-                </button>
-              </td> -->
               <ng-container *ngFor="let objField of listObjField">
                 <td *ngIf="renderDisplayValue(objField, item)">
                   <ng-container

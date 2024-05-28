@@ -265,7 +265,6 @@ export class DetailComponent implements OnInit, OnDestroy {
             this._returnData = this.filterNotInputFields(this.allFields, this.dictExtendInfoData[this.curId]);
             this.curEvalType = this.dictExtendInfoData[this.curId]['time'];
           }
-        } else {
         }
       } else {
         if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);

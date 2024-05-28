@@ -22,6 +22,7 @@ export class HideCategoryService {
 
     getList(sortBy: string, sortOrder: string, searchKey: string) {
         const url = this.catApiUrl.concat(Constant.HIDE_CATEGORY_LIST).replace("{sortBy}", sortBy)
+        return this.http.get(url);
     }
 
     create(data: any) {

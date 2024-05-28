@@ -135,7 +135,6 @@ export class HideComponent implements OnInit {
                 this.listHide.push(reqObjectData)
             })
         }
-        else { }
 
         // 1. Xóa
         this.hideCateSvc.delete(this.hideCateSvc.userId, this.objClass).subscribe(rs => {

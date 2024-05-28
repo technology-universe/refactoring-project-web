@@ -1,10 +1,6 @@
 <ng-container *ngIf="_data.type=='polygon'">
 <div *ngFor="let item of _data.coordinates;let index = index">
     <div class="fill-coodinates-input mb-1">
-        <!-- <div class="text-right">
-        <button class="btn btn-success" [disabled]="fillCoodinatesInputFormGroup.invalid" (click)="clickLink()" title="{{'global_submit' | translate}}"><em class="mdi mdi-check"></em></button>
-    </div> -->
-
         <div class="text-left mb-2">
             <span>Tọa độ điểm</span>
         </div>
@@ -17,14 +13,6 @@
                                 required="required" />
                             <label>{{'global_longitude' | translate}}</label>
                         </div>
-                        <!-- <div *ngIf="longitude.invalid && (longitude.dirty || longitude.touched)" class="error-status">
-                            <div *ngIf="longitude.errors.required">
-                                {{'validate-longitude_require' | translate}}
-                            </div>
-                            <div *ngIf="longitude.invalid && !longitude.errors.required">
-                                {{'validate-longitude_invalid' | translate}}
-                            </div>
-                        </div> -->
                     </div>
                 </div>
                 <div class="col-6 p-1">
@@ -34,14 +22,6 @@
                                 required="required" />
                             <label>{{'global_latitude' | translate}}</label>
                         </div>
-                        <!-- <div *ngIf="latitude.invalid && (latitude.dirty || latitude.touched)" class="error-status">
-                            <div *ngIf="latitude.errors.required">
-                                {{'validate-latitude_require' | translate}}
-                            </div>
-                            <div *ngIf="latitude.invalid && !latitude.errors.required">
-                                {{'validate-latitude_invalid' | translate}}
-                            </div>
-                        </div> -->
                     </div>
                 </div>
             </div>
@@ -83,14 +63,6 @@
                                 required="required" />
                             <label>{{'global_latitude' | translate}}</label>
                         </div>
-                        <!-- <div *ngIf="latitude.invalid && (latitude.dirty || latitude.touched)" class="error-status">
-                            <div *ngIf="latitude.errors.required">
-                                {{'validate-latitude_require' | translate}}
-                            </div>
-                            <div *ngIf="latitude.invalid && !latitude.errors.required">
-                                {{'validate-latitude_invalid' | translate}}
-                            </div>
-                        </div> -->
                     </div>
                 </div>
             </div>

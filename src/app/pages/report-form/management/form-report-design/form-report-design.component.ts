@@ -364,7 +364,6 @@ export class FormReportDesignComponent implements OnInit {
 
   onActionSuccess(event) {
     const data = event.data;
-    const actionType = event.actionType;
     const isExist = this.currentObjFields.some(element => element.name === data.inputNameOnFile && element.code !== data.idField);
     if (isExist) {
       this.toast.error("Tên trường dữ liệu đã tồn tại");

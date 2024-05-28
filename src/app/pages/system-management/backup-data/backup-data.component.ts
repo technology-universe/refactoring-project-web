@@ -89,11 +89,7 @@ export class BackupDataComponent implements OnInit {
 
   submit() {
     if (this.data.period != 'PERIODIC') {
-      if (!this.data.time) {
-        return this.toast.error(
-          this.translate.instant('sync-task-datetime-invalid')
-        );
-      } else if (this.data.period == 'MONTHLY' && !this.data.monthly_day) {
+      if (!this.data.time || (this.data.period == 'MONTHLY' && !this.data.monthly_day)) {
         return this.toast.error(
           this.translate.instant('sync-task-datetime-invalid')
         );

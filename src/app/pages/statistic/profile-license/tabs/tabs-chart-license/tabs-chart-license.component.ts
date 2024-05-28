@@ -215,7 +215,7 @@ export class TabsChartLicenseComponent implements OnInit {
     var splitTitle = this.doc.splitTextToSize(this.title, 120, { align: 'center' });
     this.doc.setFont('Open-Sans-Regular', 'normal');
     this.doc.setFontSize(12);
-    var text = this.doc.text(splitTitle, 100, 20, { align: 'center' });
+    this.doc.text(splitTitle, 100, 20, { align: 'center' });
 
     let y = 40;
     var height = this.label.length * 10;
@@ -229,7 +229,7 @@ export class TabsChartLicenseComponent implements OnInit {
             app.loopGetImg(i);
             let splitTitle = app.doc.splitTextToSize(app.titleStatictis[i], 120, { align: 'center' });
             app.doc.setFont('Open-Sans-Regular', 'normal');
-            let text = app.doc.text(splitTitle, 100, y - 5, { align: 'center' });
+            app.doc.text(splitTitle, 100, y - 5, { align: 'center' });
             setTimeout(() => {
               var canvas = app.exportChart.nativeElement;
               var dataURL = canvas.toDataURL();

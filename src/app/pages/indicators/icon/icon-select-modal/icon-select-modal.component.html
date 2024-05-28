@@ -7,7 +7,6 @@
         <div class="row pt-0">
             <div class="col-12 text-center">
                 <strong class="mb-2">Cập nhật biểu tượng cho báo cáo</strong>
-                <!-- <p class="sub-title"></p> -->
             </div>
         </div>
 
@@ -27,7 +26,6 @@
                         <div class="dropdownTree_content" [hidden]="hideIcon">
 
                             <div *ngFor="let icon of icons" class="dropdownTree_item" (click)="onIconSelect(icon.id)">
-                                <!-- <div class="dropdownTree_img"><img src="{{apiUrl + folder + icon.id}}"></div> {{icon.description}} -->
                                 <div class="dropdownTree_img"><img src="{{icon.path}}" alt="{{icon.description}}"></div> {{icon.description}}
                             </div>
 

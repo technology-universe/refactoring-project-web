@@ -263,7 +263,7 @@ export class SupervisorDiaryComponent implements OnInit {
     }
 
     formatDateTime(datetime) {
-        const [date, time] = datetime.split(' ');
+        const [date] = datetime.split(' ');
         return Basic.formatDateTime(date)
     }
     //#endregion

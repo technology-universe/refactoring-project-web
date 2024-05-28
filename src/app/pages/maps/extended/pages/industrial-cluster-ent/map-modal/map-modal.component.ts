@@ -135,7 +135,7 @@ export class MapModalComponent implements OnInit {
         break;
       }
     }
-    let value = item.value;
+    let value = item?.value?.name ?? '';
     const dataType = objField.dataType;    
     switch (dataType) {
       case 'string':
@@ -146,10 +146,6 @@ export class MapModalComponent implements OnInit {
       case 'float':
       case 'double':
         value = this.decimalPipe.transform(item.value, '1.0-10');
-        break;
-    
-      default:
-        value = item.value.name;
         break;
     }
     return value;

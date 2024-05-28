@@ -171,7 +171,6 @@
                             <th>{{ i + 1 }}</th>
                             <td
                               class="text-break"
-                              scope="col"
                               *ngFor="
                                 let objField of currentLevelCertificationObjFields
                               "
@@ -228,11 +227,6 @@
                           <tr *ngFor="let item of attachFiles; index as i">
                             <th class="text-center">{{ i + 1 }}</th>
                             <td class="text-center">
-                              <!-- <a
-                                          (click)="handleOpenDocViewer(item.fileURL)"
-                                          class="btn btn-action"
-                                          ><em class="mdi mdi-eye text-success"></em
-                                        ></a> -->
                               <span
                                 *ngIf="item.fileURL"
                                 (click)="handleDownloadFile(item)"

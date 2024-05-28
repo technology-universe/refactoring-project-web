@@ -90,13 +90,8 @@ export class CriteriaConfigComponent implements OnInit {
 
                 for (let i = 0; i < this.listCriterias.length; ++i) {
                     const value = this.listCriterias[i];
-                    let treeNode = this.json2TreeNode(value, value.id);
-                    if (!value.parent) {
-                        var treeNodeItem = new TreeNodeItem(value.id, '', treeNode);
-                    }
-                    else {
-                        var treeNodeItem = new TreeNodeItem(value.id, value.parent.id, treeNode);
-                    }
+                    const treeNode = this.json2TreeNode(value, value.id);
+                    const treeNodeItem = !value.parent ? new TreeNodeItem(value.id, '', treeNode) : new TreeNodeItem(value.id, value.parent.id, treeNode);
                     this.treeService.nodeArray.push(treeNodeItem);
                 }
                 this.treeService.buildTree();
@@ -121,13 +116,8 @@ export class CriteriaConfigComponent implements OnInit {
                 this.listAdmstrProcedCriterias = result.data;
                 for (let i = 0; i < this.listAdmstrProcedCriterias.length; ++i) {
                     const value = this.listAdmstrProcedCriterias[i].criteria;
-                    let treeNode = this.json2TreeNode(value, this.listAdmstrProcedCriterias[i].id);
-                    if (!value.parent) {
-                        var treeNodeItem = new TreeNodeItem(value.id, '', treeNode);
-                    }
-                    else {
-                        var treeNodeItem = new TreeNodeItem(value.id, value.parent.id, treeNode);
-                    }
+                    const treeNode = this.json2TreeNode(value, this.listAdmstrProcedCriterias[i].id);
+                    const treeNodeItem = !value.parent ? new TreeNodeItem(value.id, '', treeNode) : new TreeNodeItem(value.id, value.parent.id, treeNode);
                     this.treeService.nodeArray.push(treeNodeItem);
                 }
                 this.treeService.buildTree();
@@ -274,13 +264,7 @@ export class CriteriaConfigComponent implements OnInit {
     async create(data: AdmstrProcedCriteriaModel) {
         await this.bpService.createAdmstrProcedCriteria(data).toPromise().then(rs => {
             let result = rs as ApiReturnModel;
-            if (result.code == 0) {
-                //this.toast.success(this.translate.instant("busi-proc-criteria-create-success"));
-            } else if (result.code == 3) {
-
-            } else {
-                if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
-            }
+            if (result.code != 0 && !this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
         }, error => {
             this.toast.error(error.message);
         })
@@ -289,11 +273,7 @@ export class CriteriaConfigComponent implements OnInit {
     async delete(id: string) {
         await this.bpService.deleteAdmstrProcedCriteria(id).toPromise().then(rs => {
             let result = rs as ApiReturnModel;
-            if (result.code == 0) {
-
-            } else {
-                if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
-            }
+            if (result.code != 0 && !this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
         }, error => {
             this.toast.error(error.message);
         })
@@ -303,8 +283,7 @@ export class CriteriaConfigComponent implements OnInit {
         if (node.parent == null) {
             // TODO
             let children = node.node.children
-            if (!children) {}
-            else {
+            if (children) {
                 for (let i = 0; i < children.length; i++) {
                     this.selectedCriterias = this.selectedCriterias.filter(s => s.data.id != children[i].data.id)
                 }

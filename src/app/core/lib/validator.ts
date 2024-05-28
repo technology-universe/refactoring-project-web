@@ -118,11 +118,7 @@ export class Validator{
   public static MailPortValidator: ValidatorFn = (control: AbstractControl) => {
       
     let port = control.value;
-    if (isNaN(port)) {
-      return  {
-        'invalidMailPort': { value: 'Invalid Mail Port' }
-      }
-    } else if (port > 1000) {
+    if (isNaN(port) || port > 1000) {
       return  {
         'invalidMailPort': { value: 'Invalid Mail Port' }
       }

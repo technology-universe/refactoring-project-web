@@ -249,7 +249,7 @@ export class DocumentApprovedComponent implements OnInit {
     this.objectData = [];
     if (this._listDocs.length > 0) {
       const valueToRemove = ["id", "objectId", "code", "reprName", "email", "createdAt", "statusUpdAt", "updatedAt", "district", "ward", "DocApplicantId", "CurrDocProcStepId", "PrevProcStep"];
-      const dateFormat = ["receivedDate", , "returnedDate", "completedDate"]
+      const dateFormat = ["receivedDate", "returnedDate", "completedDate"]
       for (let a = 0; a < valueToRemove.length; a++) {
         this.layerFields = this.layerFields.filter(item => item.code.toLowerCase() !== valueToRemove[a].toLowerCase());
       }
@@ -396,10 +396,7 @@ export class DocumentApprovedComponent implements OnInit {
             data["id"] = result.data.id;
             this.paymentService.submitPayment(data).subscribe(rs => {
               let result = rs as ApiReturnModel;
-              if (result.code == 0) {
-              } else {
-                if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
-              }
+              if (result.code != 0 && !this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
             },
               error => {
                 this.toast.error(error.message);

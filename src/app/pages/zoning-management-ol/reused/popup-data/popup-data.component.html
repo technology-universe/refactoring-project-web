@@ -119,57 +119,6 @@
                         </div>
                     </div>
                 </div>
-                
-                <!-- <div>
-                    <p class="title-group-data bg-title-zoning p-2"> {{'popup-data-title_zoning_decision' | translate}}
-                        <button class="btn btn-action" (click)="toggleZoningInfor()">
-                            <em *ngIf="_isShowZoningInfor" class="mdi mdi-chevron-down"></em>
-                            <em *ngIf="!_isShowZoningInfor" class="mdi mdi-chevron-left"></em>
-                        </button>
-                    </p>
-                    <div *ngFor="let item of _zoningInfoData | keyvalue: orderBySeqNumber"
-                        [hidden]="!_isShowZoningInfor">
-                        <div class="row popup-row align-items-center">
-                            <div class="col-5 p-1">
-                                <span class="popup-content-title">{{item.value.name}}</span>:
-                            </div>
-                            <div class="col-7 p-1">
-                                <span *ngIf="!item.value.value; else valueNotNull"
-                                    class="popup-content-value"><em>{{'global_no-infor' | translate}}</em></span>
-                                <ng-template #valueNotNull>
-                                    <span
-                                        *ngIf="checkType(item.value.value) == 'object' && item.value.value.name; else showArray"
-                                        class="popup-content-value">{{item.value.value.name}}</span>
-                                    <ng-template #showArray>
-                                        <div *ngIf="checkType(item.value.value) == 'object' && item.value.value.length > 0; else showValueOnly"
-                                            class="popup-content-value">
-                                            <div *ngIf="item.value.value[0]" class="row w-100">
-                                                <div class="col-10">
-                                                    <span>{{'global_true' | translate}}</span>
-                                                </div>
-                                                <div class="col-2 pr-3 text-right">
-                                                    <button class="btn btn-success p-1"
-                                                        title="{{'global_view-detail' | translate}}"
-                                                        (click)="openInfoModal(item.value.name, item.value.value)"><em
-                                                            class="mdi mdi-dots-vertical"></em></button>
-                                                </div>
-                                            </div>
-                                            <div *ngIf="!item.value.value[0]" class="row w-100">
-                                                <div class="col-10">
-                                                    <span>{{'global_false' | translate}}</span>
-                                                </div>
-                                            </div>
-                                        </div>
-                                        <ng-template #showValueOnly>
-                                            <span class="popup-content-value">{{item.value.value}}</span>
-                                        </ng-template>
-                                    </ng-template>
-                                </ng-template>
-                            </div>
-                        </div>
-                    </div>
-                </div> -->
-
             </div>
         </perfect-scrollbar>
     </div>

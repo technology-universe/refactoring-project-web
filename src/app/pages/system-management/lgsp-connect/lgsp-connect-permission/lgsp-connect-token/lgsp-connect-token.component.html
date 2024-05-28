@@ -25,7 +25,6 @@
                     <table class="table table-hover table-fixed">
                         <thead class="table-light header-table-fix">
                             <tr>
-                                <!-- <th style="width: 20px;">#</th> -->
                                 <th style="width: 200px;">{{'user-token-jwt' | translate}}</th>
                                 <th style="width: 120px;">{{'user-token-date' | translate}}</th>
                                 <th style="width: 200px;">{{'user-token-note' | translate}}</th>
@@ -35,9 +34,6 @@
                         </thead>
                         <tbody *ngIf="listTokens.length > 0">
                             <tr *ngFor="let token of listTokens | slice: (page-1) * pageSize : page * pageSize">
-                                <!-- <td>
-                                    <p class="mb-1 font-weight-700">{{i+1}}</p>
-                                </td> -->
                                 <td>
                                     <div class="row">
                                         <div class="col-10">
@@ -115,4 +111,3 @@
 <app-create-modal (onClick)="submitFormCreateModal($event)" ></app-create-modal>
 <app-detail-modal></app-detail-modal>
 <confirm-modal #deleteConfirmModal (onClick)="submitConfirm($event)" [title]="title" [content]="subTitle" [type]="modalType"></confirm-modal>
-<!-- <confirm-modal #sendMailConfirmModal (onClick)="submitConfirm($event)" [title]="title" [content]="subTitle" [type]="modalType"></confirm-modal> -->

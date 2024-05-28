@@ -211,9 +211,7 @@ export class TargetCategoryComponent implements OnInit {
 			for(let i = 0 ; i< this.listToDelete.length; ++i) {
 				const planTarget: PlanTargetModel = this.listToDelete[i];
 				const result = <ApiReturnModel>await this.planTargetService.delete(planTarget.id).toPromise();
-				if (result.code == 0) {
-					
-				} else {
+				if (result.code != 0) {
 					hasError = true;
 					this.toast.error(result.message);
 				}

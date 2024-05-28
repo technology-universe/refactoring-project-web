@@ -179,21 +179,22 @@ export class LinkTableMngForDocComponent implements OnInit {
 
   loadData(childCode, parentCode, searchKey) {
     this.isShowLoading = true;
-    if (this.parentLayer.subCode) childCode = childCode + "/" + this.parentLayer.subCode;
-      this.mapService.getLinkTableByCode(childCode, parentCode, searchKey).subscribe(rs => {
-        let result = rs as ApiReturnModel;
-        this.isShowLoading = false;
-        if (result.code == 0) {
-          this.showingData = result.data;
-          this.getLayerFields(this.childData.code, this.childData.subCode);
-        } else {
-          if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
-        }
-      }, error => {
-        this.isShowLoading = false;
-        this.toast.error(error.message);
-      })
-
+    if (this.parentLayer.subCode) {
+      childCode = childCode + "/" + this.parentLayer.subCode;
+    }
+    this.mapService.getLinkTableByCode(childCode, parentCode, searchKey).subscribe(rs => {
+      let result = rs as ApiReturnModel;
+      this.isShowLoading = false;
+      if (result.code == 0) {
+        this.showingData = result.data;
+        this.getLayerFields(this.childData.code, this.childData.subCode);
+      } else {
+        if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
+      }
+    }, error => {
+      this.isShowLoading = false;
+      this.toast.error(error.message);
+    });
   }
 
   // returnFieldData(objField: LayerFieldsModel, data){
@@ -238,7 +239,7 @@ export class LinkTableMngForDocComponent implements OnInit {
       if (objField.componentUI == "TextArea") returnVal = AutoFormProcess.formatTextArea(returnData);
       if (objField.componentUI == "Combobox(SingleChoice)") returnVal = returnData.name;
       if (objField.componentUI == "Combobox(MultiChoice)") {
-        if (returnData && returnData.length > 0) {
+        if (returnData.length > 0) {
           returnVal = ""
           for (let data of returnData) {
             if (returnVal == "") returnVal = returnVal.concat(data.name);
@@ -281,19 +282,20 @@ export class LinkTableMngForDocComponent implements OnInit {
     let id = $event;
     this._deleteModal.close();
     let code = this.childData.code;
-    if (this.parentLayer.subCode) code = code + "/" + this.parentLayer.subCode;
-      this.mapService.deleteFeatureFromLayer(code, this.childData.subCode, id).subscribe(rs => {
-        let result = rs as ApiReturnModel;
-        if (result.code == 0) {
-          this.toast.success(this.translate.instant("global_delete_success"));
-          this.loadData(this.childData.code, this.parentData.code, this.searchKey);
-        } else {
-          if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
-        }
-      }, error => {
-        this.toast.error(error.message);
-      })
-
+    if (this.parentLayer.subCode) {
+      code = code + "/" + this.parentLayer.subCode;
+    }
+    this.mapService.deleteFeatureFromLayer(code, this.childData.subCode, id).subscribe(rs => {
+      let result = rs as ApiReturnModel;
+      if (result.code == 0) {
+        this.toast.success(this.translate.instant("global_delete_success"));
+        this.loadData(this.childData.code, this.parentData.code, this.searchKey);
+      } else {
+        if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
+      }
+    }, error => {
+      this.toast.error(error.message);
+    });
   }
 
   viewMap(data){

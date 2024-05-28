@@ -194,7 +194,7 @@ export class TabsRecordComponent implements OnInit {
   //#region Event
 
   formatToDate(dateTime: string) {
-    const [date, time] = dateTime.split(' ');
+    const [date] = dateTime.split(' ');
     const [year, month, day] = date.split('-');
     return `${day}-${month}-${year}`;
   }

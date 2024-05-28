@@ -147,13 +147,12 @@ export class PopupEditorComponent implements OnInit, AfterViewChecked {
 
     submitCreate() {
         if (this.validate()) {
-            for (const [key, value] of Object.entries(this._returnData)) {
+            for (const [key] of Object.entries(this._returnData)) {
                 if (this._returnData[key].type === 'ArrayObjType' && this._returnData[key].value && this._returnData[key].value.length == 0) {
                     this._returnData[key].value = null;
                 }
             }
             this.onSubmit.emit(this._returnData);
-        } else {
         }
     }
 

@@ -69,9 +69,6 @@
                         'report_form_management-title-description' | translate
                       }}
                     </th>
-                    <!-- <th class="middle-vertical" style="width: 150px">
-                      {{ 'report_form_management-title-due_date' | translate }}
-                    </th> -->
                     <th class="middle-vertical" style="width: 200px">
                       {{ 'report_form_management-title-sample' | translate }}
                     </th>
@@ -113,17 +110,6 @@
                         <em>{{ 'global_no-infor' | translate }}</em>
                       </td>
                     </ng-container>
-                    <!-- <ng-container>
-                      <td *ngIf="data.dueDate">
-                        {{ data.dueDate | date : 'dd/MM/yyyy' }}
-                      </td>
-                      <td
-                        *ngIf="!data.dueDate"
-                        class="not-found-content text-center"
-                      >
-                        <em>{{ 'global_no-infor' | translate }}</em>
-                      </td>
-                    </ng-container> -->
                     <ng-container>
                       <td
                         *ngIf="data.excelTemplateURL"
