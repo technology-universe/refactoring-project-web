@@ -88,8 +88,8 @@ export class AdministrativeDocumentTypeComponent implements OnInit {
 
     getListFromLgspNGSP() {
         let sub = this.lgspService.getListFromNGSP('2').subscribe(rs => {
+            var result = rs as ApiReturnModel
             if (result.code == 0) {
-                var result = rs as ApiReturnModel
                 this.lgspList = JSON.parse(result.data) as LgspAdmstrDocType[]
                 this.notify()
                 this.notifyModal.open();
