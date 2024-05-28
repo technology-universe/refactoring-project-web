@@ -2,7 +2,7 @@
     <div class="page-header">
         <h3 class="page-title text-uppercase">
             <button class="btn btn-exit" title="{{ 'global_back' | translate }}" (click)="handleBack()">
-                <i class="mdi mdi-keyboard-backspace"></i>
+                <em class="mdi mdi-keyboard-backspace"></em>
             </button>
             {{ "sidebar-menu-inspection_team_diary" | translate }}
         </h3>
@@ -45,8 +45,8 @@
                                 </div>
                                 <div class="col-8 pl-3">
                                     <div *ngIf="teamDetail.name" class="content">{{ teamDetail.name }}</div>
-                                    <div *ngIf="!teamDetail.name" class="content"><i
-                                            class="not-found-content">{{'global_no-infor' | translate}}</i></div>
+                                    <div *ngIf="!teamDetail.name" class="content"><em
+                                            class="not-found-content">{{'global_no-infor' | translate}}</em></div>
                                 </div>
                             </div>
                             <div class="row">
@@ -56,8 +56,8 @@
                                 <div class="col-8 pl-3">
                                     <div class="content" *ngFor="let td of showTeamMembers_TD"> {{ td.user.lastName }}
                                         {{ td.user.firstName }}</div>
-                                    <div class="content" *ngIf="showTeamMembers_TD.length == 0"><i
-                                            class="not-found-content">{{'global_no-infor' | translate}}</i></div>
+                                    <div class="content" *ngIf="showTeamMembers_TD.length == 0"><em
+                                            class="not-found-content">{{'global_no-infor' | translate}}</em></div>
                                 </div>
                             </div>
                             <div class="row">
@@ -67,8 +67,8 @@
                                 <div class="col-8 pl-3">
                                     <div class="content" *ngFor="let pd of showTeamMembers_PD"> {{ pd.user.lastName }}
                                         {{ pd.user.firstName }}</div>
-                                    <div class="content" *ngIf="showTeamMembers_PD.length == 0"><i
-                                            class="not-found-content">{{'global_no-infor' | translate}}</i></div>
+                                    <div class="content" *ngIf="showTeamMembers_PD.length == 0"><em
+                                            class="not-found-content">{{'global_no-infor' | translate}}</em></div>
                                 </div>
                             </div>
                             <div class="row">
@@ -78,8 +78,8 @@
                                 <div class="col-8 pl-3">
                                     <div class="content" *ngFor="let tv of showTeamMembers_TV"> {{ tv.user.lastName }}
                                         {{ tv.user.firstName }}</div>
-                                    <div class="content" *ngIf="showTeamMembers_TV.length == 0"><i
-                                            class="not-found-content">{{'global_no-infor' | translate}}</i></div>
+                                    <div class="content" *ngIf="showTeamMembers_TV.length == 0"><em
+                                            class="not-found-content">{{'global_no-infor' | translate}}</em></div>
                                 </div>
                             </div>
                             <div class="row">
@@ -90,8 +90,8 @@
                                 <div class="col-8 pl-3">
                                     <div class="content" *ngFor="let tv of showteamSupervisors_TD"> {{ tv.user.lastName }}
                                         {{ tv.user.firstName }}</div>
-                                    <div class="content" *ngIf="showteamSupervisors_TD.length == 0"><i class="not-found-content">{{'global_no-infor' |
-                                            translate}}</i></div>
+                                    <div class="content" *ngIf="showteamSupervisors_TD.length == 0"><em class="not-found-content">{{'global_no-infor' |
+                                            translate}}</em></div>
                                 </div>
                             </div>
                             <!-- <view-detail [objFields]="objFields" [notShowFields]="hiddenObjFields" [data]="showingData"></view-detail> -->
@@ -109,7 +109,7 @@
                                                         PERMISSION_CREATE_TYPE
                                                     )
                                                 " (click)="handleExportReport()">
-                                <i class="mdi mdi-microsoft-excel"></i>
+                                <em class="mdi mdi-microsoft-excel"></em>
                                 {{ "inspection-team-diary-export-report" | translate }}
                             </button>
                             <button class="btn btn-primary" *ngIf="
@@ -118,7 +118,7 @@
                                                         PERMISSION_CREATE_TYPE
                                                     )
                                                 " (click)="handleGoToCreatePage()">
-                                <i class="mdi mdi-plus"></i>
+                                <em class="mdi mdi-plus"></em>
                                 {{ "global_create" | translate }}
                             </button>
                         </div>
@@ -168,7 +168,7 @@
                                             </button>
                                         </td>
                                         <td *ngIf="data.inspectionPeriod">{{ data.inspectionPeriod }}</td>
-                                        <td *ngIf="!data.inspectionPeriod"><i class="not-found-content">{{'global_no-infor' | translate}}</i></td>
+                                        <td *ngIf="!data.inspectionPeriod"><em class="not-found-content">{{'global_no-infor' | translate}}</em></td>
 
 
 
@@ -180,7 +180,7 @@
                             </table>
                         </div>
                         <div class="group-content" *ngIf="totalData == 0">
-                            <i class="not-found-content">{{'global_not-found' | translate}}</i>
+                            <em class="not-found-content">{{'global_not-found' | translate}}</em>
                         </div>
                     </div>
                 </div>

@@ -1,7 +1,7 @@
 <div class="content-wrapper">
     <div class="page-header">
         <h3 class="page-title text-uppercase">
-             <button class="btn btn-exit" title="{{'global_back' | translate}}" (click)="back()"><i class="mdi mdi-keyboard-backspace"></i></button>
+             <button class="btn btn-exit" title="{{'global_back' | translate}}" (click)="back()"><em class="mdi mdi-keyboard-backspace"></em></button>
         </h3>
         <nav class="breadcrumb-nav" aria-label="breadcrumb">
             <ol class="breadcrumb">
@@ -85,7 +85,7 @@
                                         </table>
                                     </div>
                                     <div class="group-content" *ngIf="showTeamSupervisors.length == 0">
-                                        <i class="not-found-content">{{'inspection-team-detail_activity-supervision_null' | translate}}</i>
+                                        <em class="not-found-content">{{'inspection-team-detail_activity-supervision_null' | translate}}</em>
                                     </div>
                                 </div>
                             </div>
@@ -96,12 +96,12 @@
                                 <div class="col-7 p-1">
                                     <ng-container *ngIf="isCreatePage; else elseTemplate">
                                         <button class="btn btn-primary ml-auto" (click)="openTeamSupervisorsConfig()">
-                                            <i class="mdi mdi-plus"></i> {{"inspection-team-V2-team_activity-supervision-add" | translate}}
+                                            <em class="mdi mdi-plus"></em> {{"inspection-team-V2-team_activity-supervision-add" | translate}}
                                         </button>
                                     </ng-container>
                                     <ng-template #elseTemplate>
                                         <button class="btn btn-primary ml-auto" (click)="openTeamSupervisorsConfig()">
-                                            <i class="mdi mdi-plus"></i> {{"inspection-team-V2-team_activity-supervision-update" | translate}}
+                                            <em class="mdi mdi-plus"></em> {{"inspection-team-V2-team_activity-supervision-update" | translate}}
                                         </button>
                                     </ng-template>
                                 </div>
@@ -115,13 +115,13 @@
             <ng-container *ngIf="isConfirming">
                 <ng-container *ngIf="isCreatePage; else elseTemplate">
                     <button type="button" class="btn btn-success p-2" [disabled]="true">
-                        <i class="mdi mdi-spin mdi-loading"></i>
+                        <em class="mdi mdi-spin mdi-loading"></em>
                         <span style="opacity: 20">{{'global_submit' | translate}}</span>
                       </button>
                 </ng-container>
                 <ng-template #elseTemplate>
                     <button type="button" class="btn btn-warning p-2" [disabled]="true">
-                        <i class="mdi mdi-spin mdi-loading"></i>
+                        <em class="mdi mdi-spin mdi-loading"></em>
                         <span style="opacity: 20">{{'global_update' | translate}}</span>
                       </button>
                 </ng-template>

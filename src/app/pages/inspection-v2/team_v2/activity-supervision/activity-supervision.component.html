@@ -2,7 +2,7 @@
     <div class="page-header">
         <h3 class="page-title text-uppercase">
             <button class="btn btn-exit" title="{{ 'global_back' | translate }}" (click)="back()">
-                <i class="mdi mdi-keyboard-backspace"></i>
+                <em class="mdi mdi-keyboard-backspace"></em>
             </button>
             {{
             "sidebar-menu-inspection_team_activity-supervision" | translate
@@ -45,7 +45,7 @@
                                     _permissionCreateType
                                 )
                             " (click)="create()">
-                            <i class="mdi mdi-plus"></i>
+                            <em class="mdi mdi-plus"></em>
                             {{ "global_create" | translate }}
                         </button>
                     </div>
@@ -53,8 +53,8 @@
             </div>
             <div class="row mt-4">
                 <div class="col-12 text-right">
-                    <span class="badge---badge-success"><b class="font-8">{{ "global_amount" | translate }} :
-                            {{ totalData }}</b></span>
+                    <span class="badge---badge-success"><strong class="font-8">{{ "global_amount" | translate }} :
+                            {{ totalData }}</strong></span>
                 </div>
                 <div class="col-12 pt-0 pb-0">
                     <div class="table-responsive">
@@ -85,7 +85,7 @@
                                         ">
                                         <tr class="text-center">
                                             <td>
-                                                <b>{{ calcOrderNum(i) }}</b>
+                                                <strong>{{ calcOrderNum(i) }}</strong>
                                             </td>
                                             
                                             <td class="text-center">
@@ -147,7 +147,7 @@
                                                             objField.code.toLowerFirstLetter()
                                                         ]
                                                     " class="not-found-content">
-                                                    <i>{{"global_no-infor" | translate }}</i>
+                                                    <em>{{"global_no-infor" | translate }}</em>
                                                 </td>
                                             </ng-container>
                                         </tr>
@@ -156,9 +156,9 @@
                             </table>
                         </perfect-scrollbar>
                         <div class="mt-2" *ngIf="totalData == 0">
-                            <i class="not-found-content">{{
+                            <em class="not-found-content">{{
                                 "global_not-found" | translate
-                                }}</i>
+                                }}</em>
                         </div>
                     </div>
                 </div>

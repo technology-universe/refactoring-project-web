@@ -2,7 +2,7 @@
     <div class="page-header">
         <h3 class="page-title text-uppercase">
             <button class="btn btn-exit" title="{{ 'global_back' | translate }}" (click)="handleBack()">
-                <i class="mdi mdi-keyboard-backspace"></i>
+                <em class="mdi mdi-keyboard-backspace"></em>
             </button>
             {{ "sidebar-menu-inspection_team_deadline_diary" | translate }}
         </h3>
@@ -33,7 +33,7 @@
         <div class="card-body">
             <div class="row">
                 <div class="col-12 text-right">
-                    <span class="badge---badge-success"><b class="font-8">{{'global_amount' | translate }} : {{totalData}}</b></span>
+                    <span class="badge---badge-success"><strong class="font-8">{{'global_amount' | translate }} : {{totalData}}</strong></span>
                 </div>
                 <div class="col-12 pt-0 pb-0">
                     <div class="table-responsive">
@@ -64,19 +64,19 @@
                                             <td class="text-center">{{ formatDateTime(data.deadline) }}</td>
                                             
                                             <td *ngIf="data.reason">{{ data.reason }}</td>
-                                            <td *ngIf="!data.reason"><i class="not-found-content">{{'global_no-infor' | translate}}</i></td>
+                                            <td *ngIf="!data.reason"><em class="not-found-content">{{'global_no-infor' | translate}}</em></td>
 
                                             <td *ngIf="data.action" class="text-center">{{ data.action.name }}</td>
-                                            <td *ngIf="!data.action" class="text-center"><i class="not-found-content">{{'global_no-infor' | translate}}</i></td>
+                                            <td *ngIf="!data.action" class="text-center"><em class="not-found-content">{{'global_no-infor' | translate}}</em></td>
 
                                             <td *ngIf="data.createdAt" class="text-center">{{ formatDateTime(data.createdAt) }}</td>
-                                            <td *ngIf="!data.createdAt" class="text-center"><i class="not-found-content">{{'global_no-infor' | translate}}</i></td>
+                                            <td *ngIf="!data.createdAt" class="text-center"><em class="not-found-content">{{'global_no-infor' | translate}}</em></td>
                                         </tr>
                                 </tbody> 
                             </table>
                         </perfect-scrollbar>
                         <div class="mt-2" *ngIf="totalData == 0">
-                            <i class="not-found-content">{{'global_not-found' | translate}}</i>
+                            <em class="not-found-content">{{'global_not-found' | translate}}</em>
                         </div>  
                     </div>
                 </div>

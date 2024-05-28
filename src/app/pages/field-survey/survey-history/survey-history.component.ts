@@ -162,9 +162,9 @@ export class SurveyHistoryComponent implements AfterViewInit {
 
         const positionTypeTitle =
         positionType === PositionType.End ?
-        '<p class="mb-1 text-danger"><b>Điểm kết thúc khảo sát</b></p>' :
+        '<p class="mb-1 text-danger"><strong>Điểm kết thúc khảo sát</strong></p>' :
         positionType === PositionType.Start ?
-        '<p class="mb-1 text-danger"><b>Điểm bắt đầu khảo sát</b></p>' :
+        '<p class="mb-1 text-danger"><strong>Điểm bắt đầu khảo sát</strong></p>' :
         '';
         const firstNameText = surveyor?.user?.firstName ?? '';
         const lastNameText = surveyor?.user?.lastName ?? '';
@@ -175,10 +175,10 @@ export class SurveyHistoryComponent implements AfterViewInit {
         content.innerHTML = 
         `<div style="font-family: Arial,sans-serif;">
           ${positionTypeTitle}
-          <p class="mb-1"><b>Tên:</b> ${firstNameText} ${lastNameText}</p>
-          <p class="mb-1"><b>Ngày & giờ:</b> ${timeText}</p>
-          <p class="mb-1"><b>Tốc độ:</b> ${speedText}</p>
-          <p class="mb-1"><b>Tọa độ:</b> ${coordinateText}</p>
+          <p class="mb-1"><strong>Tên:</strong> ${firstNameText} ${lastNameText}</p>
+          <p class="mb-1"><strong>Ngày & giờ:</strong> ${timeText}</p>
+          <p class="mb-1"><strong>Tốc độ:</strong> ${speedText}</p>
+          <p class="mb-1"><strong>Tọa độ:</strong> ${coordinateText}</p>
         </div>`;
 
         this._trackingDataPopup.setPosition(coordinate);

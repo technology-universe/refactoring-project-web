@@ -6,7 +6,7 @@
         title="{{ 'global_back' | translate }}"
         (click)="handleBack()"
       >
-        <i class="mdi mdi-keyboard-backspace"></i>
+        <em class="mdi mdi-keyboard-backspace"></em>
       </button>
     </h3>
     <nav class="breadcrumb-nav" aria-label="breadcrumb">
@@ -68,7 +68,7 @@
           <div *ngIf="inspectionType === INSPECTION_TYPE.SPECIALIZATION" class="group-right-items">
             <button class="btn btn-success"
               (click)="handleSyncData()">
-              <i class="mdi mdi-sync"></i>
+              <em class="mdi mdi-sync"></em>
               {{ 'global_sync_data' | translate }}
             </button>            
           </div>

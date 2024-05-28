@@ -11,16 +11,16 @@
                 <div class="col-md-6 col-sm-12 pt-0">
                     <div class="group-right-items row">
                         <div class="mr-2">
-                            <button *ngIf="isShowButtonCreate && isViewDetail" class="btn btn-primary" (click)="handleGoToCreate()"><i class="mdi mdi-plus"></i>
+                            <button *ngIf="isShowButtonCreate && isViewDetail" class="btn btn-primary" (click)="handleGoToCreate()"><em class="mdi mdi-plus"></em>
                                 {{ "global_create" | translate }}
                             </button>
-                            <button *ngIf="!isShowButtonCreate && isViewDetail" class="btn btn-success" (click)="handleExport()"><i class="mdi mdi-download"></i>
+                            <button *ngIf="!isShowButtonCreate && isViewDetail" class="btn btn-success" (click)="handleExport()"><em class="mdi mdi-download"></em>
                                 {{ "document-export-report" | translate }}
                             </button>
-                            <button *ngIf="!isShowButtonCreate && isViewDetail" class="btn btn-primary" (click)="handleGoToUpdate()"><i class="mdi mdi-pencil"></i>
+                            <button *ngIf="!isShowButtonCreate && isViewDetail" class="btn btn-primary" (click)="handleGoToUpdate()"><em class="mdi mdi-pencil"></em>
                                 {{ "global_update" | translate }}
                             </button>
-                            <button *ngIf="!isShowButtonCreate && isViewDetail" class="btn btn-danger" (click)="handleGoToDelete()"><i class="mdi mdi-delete"></i>
+                            <button *ngIf="!isShowButtonCreate && isViewDetail" class="btn btn-danger" (click)="handleGoToDelete()"><em class="mdi mdi-delete"></em>
                                 {{ "global_delete" | translate }}
                             </button>
                         </div>
@@ -36,7 +36,7 @@
                             <label class="title">{{'inspection-criminal-sign-report' | translate}}:</label>
                         </div>
                         <div class="col-9 pl-3">
-                            <div class="content" *ngIf="listReports.length == 0"><i class="not-found-content">{{'global_no-infor' | translate}}</i></div>
+                            <div class="content" *ngIf="listReports.length == 0"><em class="not-found-content">{{'global_no-infor' | translate}}</em></div>
                             <div class="mb-2 content" *ngIf="listReports.length > 0">
                                 <table class="table table-hover">
                                     <thead class="table-light">
@@ -50,9 +50,9 @@
                                         <tr *ngFor="let item of listReports; index as i">
                                             <th class="text-center">{{ i + 1 }}</th>
                                             <td class="text-center">
-                                                <a (click)="openDocViewer(item.downloadFileURI)" class="btn btn-action"><i class="mdi mdi-eye text-success"></i></a>
+                                                <a (click)="openDocViewer(item.downloadFileURI)" class="btn btn-action"><em class="mdi mdi-eye text-success"></em></a>
                                                 <a *ngIf="item.downloadFileURI" href="{{ item.downloadFileURI }}" class="btn btn-action">
-                                                    <i class="mdi mdi-download text-info"></i>
+                                                    <em class="mdi mdi-download text-info"></em>
                                                 </a>
                                             </td>
                                             <td class="text-center text-break">{{ item.name }}</td>
@@ -70,8 +70,8 @@
                         </div>
                         <div class="col-7 p-1">
                             <span class="content ml-4">{{listReports.length}} {{'global_view_uploaded_file' | translate}}</span>
-                            <button class="btn btn-icon text-info" (click)="openReportFileModal()" title="{{'digitized-records_upload_file' | translate}}"><i
-                                    class="mdi mdi-upload"></i></button>
+                            <button class="btn btn-icon text-info" (click)="openReportFileModal()" title="{{'digitized-records_upload_file' | translate}}"><em
+                                    class="mdi mdi-upload"></em></button>
                         </div>
                     </div>
 
@@ -111,19 +111,19 @@
                                             </td>
                                             
                                             <td class="text-center text-break" *ngIf="item.name">{{ item.name }}</td>
-                                            <td class="text-center text-break" *ngIf="!item.name"><i class="not-found-content">{{'global_no-infor' | translate}}</i></td>
+                                            <td class="text-center text-break" *ngIf="!item.name"><em class="not-found-content">{{'global_no-infor' | translate}}</em></td>
 
                                             <td class="text-center text-break" *ngIf="item.enactedDate">{{ item.enactedDate }}</td>
-                                            <td class="text-center text-break" *ngIf="!item.enactedDate"><i class="not-found-content">{{'global_no-infor' | translate}}</i></td>
+                                            <td class="text-center text-break" *ngIf="!item.enactedDate"><em class="not-found-content">{{'global_no-infor' | translate}}</em></td>
 
                                             <td class="text-center text-break" *ngIf="item.documentForm">{{ item.documentForm }}</td>
-                                            <td class="text-center text-break" *ngIf="!item.documentForm"><i class="not-found-content">{{'global_no-infor' | translate}}</i></td>
+                                            <td class="text-center text-break" *ngIf="!item.documentForm"><em class="not-found-content">{{'global_no-infor' | translate}}</em></td>
 
                                             <td class="text-center text-break" *ngIf="item.pageNumber">{{ item.pageNumber }}</td>
-                                            <td class="text-center text-break" *ngIf="!item.pageNumber"><i class="not-found-content">{{'global_no-infor' | translate}}</i></td>
+                                            <td class="text-center text-break" *ngIf="!item.pageNumber"><em class="not-found-content">{{'global_no-infor' | translate}}</em></td>
 
                                             <td class="text-center text-break" *ngIf="item.note">{{ item.note }}</td>
-                                            <td class="text-center text-break" *ngIf="!item.note"><i class="not-found-content">{{'global_no-infor' | translate}}</i></td>
+                                            <td class="text-center text-break" *ngIf="!item.note"><em class="not-found-content">{{'global_no-infor' | translate}}</em></td>
                                         </tr>
                                     </tbody>
                                 </table>

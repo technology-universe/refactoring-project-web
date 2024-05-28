@@ -21,7 +21,6 @@
                         <form class="app-search mr-2">
                             <searchbox [id]='"searchForUserManagementId"' [value]="searchKey" (onSearch)="search($event)"></searchbox>
                         </form>
-                        <!-- <button class="btn btn-primary mr-2" (click)="openCreate()" title="{{ 'global_create' | translate }}"><i class="mdi mdi-plus"></i> {{"global_create" | translate}}</button> -->
                         <button *ngIf="selectedNodes.length > 0" class="btn btn-success mr-2" (click)="openAcceptModal()" title="{{ 'ent-management-confirm' | translate }}">{{"ent-management-confirm" | translate}}</button>
                         <button *ngIf="selectedNodes.length > 0" class="btn btn-danger" (click)="openRefuseModal()" title="{{ 'ent-management-reject' | translate }}">{{"ent-management-reject" | translate}}</button>
                     </div>
