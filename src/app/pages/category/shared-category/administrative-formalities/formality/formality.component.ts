@@ -185,7 +185,7 @@ export class FormalityComponent implements OnInit {
                     if (admstrProceds.code == lgsp.MATTHC) {
                         exist = 1;
                         if (!(admstrProceds.code == lgsp.MATTHC && admstrProceds.name == lgsp.TENTTHC)) {
-                            await this.service.update(data, admstrProceds.id).subscribe(rs => {
+                            this.service.update(data, admstrProceds.id).subscribe(rs => {
                                 if (rs['code'] == 0) {
                                     updateMes = 0
                                 }

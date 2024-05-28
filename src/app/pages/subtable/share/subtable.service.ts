@@ -100,7 +100,7 @@ export class SubtableService {
     }
     if (parentCode) {
       entCode = parentCode + '/' + businessCode
-    } if (!parentCode) { entCode = businessCode; }
+    } else { entCode = businessCode; }
     const url = `${this.itdApiUrl}${code}/byCode/${entCode}?searchKey=${searchKey}`
     return this.http.get(url);
   }

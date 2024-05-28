@@ -403,7 +403,7 @@ export class PagesComponent implements OnInit {
     const result = rs as ApiReturnModel;
     const isExist = result.data;
     CacheAll.setCookie(CacheConst.IS_AGREE_NEW, isExist, 0);
-    if (!isExist) await this._showPopupNotExistNewTerms();
+    if (!isExist) this._showPopupNotExistNewTerms();
     return result;
   }
 

@@ -179,7 +179,7 @@ export class TabsRecordLicenseComponent implements OnInit {
   }
 
   async saveExcel() {
-    let typeExport = await this.checkTypeExport(this.item);
+    let typeExport = this.checkTypeExport(this.item);
     this._reportService
       .exportExcelPBRecord(typeExport.url, typeExport.type)
       .subscribe((res) => {
@@ -247,7 +247,7 @@ export class TabsRecordLicenseComponent implements OnInit {
   }
 
   async getdataPBCert(item) {
-    let url = await this._reportService.checkDataCallApiRecordPBCert(
+    let url = this._reportService.checkDataCallApiRecordPBCert(
       this.static,
       item.code
     );
@@ -282,7 +282,7 @@ export class TabsRecordLicenseComponent implements OnInit {
   }
 
   async getdataPBDoc(item) {
-    let url = await this._reportService.checkDataCallApiRecordPBDoc(
+    let url = this._reportService.checkDataCallApiRecordPBDoc(
       this.static,
       item.code
     );

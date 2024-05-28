@@ -295,7 +295,7 @@ export class DocumentApprovedComponent implements OnInit {
   }
 
   async getAllPayment() {
-    await this.paymentService.getAllPayment().subscribe(rs => {
+    this.paymentService.getAllPayment().subscribe(rs => {
       let result = rs as ApiReturnModel;
       if (result.code == 0) {
         this.paymentList = result.data;
@@ -309,7 +309,7 @@ export class DocumentApprovedComponent implements OnInit {
   }
 
   async checkPayment(rowid) {
-    await this.paymentService.getAllPayment().subscribe(rs => {
+    this.paymentService.getAllPayment().subscribe(rs => {
       let result = rs as ApiReturnModel;
       if (result.code == 0) {
         this.paymentList = result.data;
