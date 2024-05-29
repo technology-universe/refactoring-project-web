@@ -28,16 +28,16 @@
                                         <div class="col-5 p-1">
                                             <span class="popup-content-title font-weight-bold">{{"global_coordinates" | translate}} ({{"global_coordinates_vn2000" | translate}})</span><span class="text-danger"> *</span>:
                                         </div>
-                                        <div class="col-6 p-1">
+                                        <div class="col-7 p-1">
                                             <input type="text" [(ngModel)]="coords" placeholder="{{'popup-info-link_map_input-placeholder' | translate}}" [attr.disabled]="true" class="form-control mb-2">
                                         </div>
-                                        <div class="col-1 p-1">
+                                        <!-- <div class="col-1 p-1">
                                             <button class="btn btn-primary p-1" title="{{'editor-widget-fill_input' | translate}}" (click)="toggleFillingInput()"><span class="mdi mdi-pencil-box-outline"></span></button>
-                                        </div>
+                                        </div> -->
                                     </div>
-                                    <div class="text-center" *ngIf="isShowFillingInput">
+                                    <!-- <div class="text-center" *ngIf="isShowFillingInput">
                                         <fill-coordinates-input (onSubmit)="onFillingInput($event)"></fill-coordinates-input>
-                                    </div>                                    
+                                    </div>-->
 
                                     <ng-container *ngIf="childData.code === 'IndustrialClusterEnt'">
                                         <selection-inside-layer [fillingInputShape]="fillingInputShape" [existShape]="showingData?.shape" [linkData]="childData" [parent]="parent" (onMapClick)="onMapClicked($event)"></selection-inside-layer>
