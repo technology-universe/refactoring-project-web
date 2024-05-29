@@ -161,8 +161,8 @@ export class PlanComponent implements OnInit {
       if (result.code == 0) { // lọc theo đối tượng
         this.targetList = [];
         let allInspectionPlan = result.data as InspectionPlanModel[];
-        allInspectionPlan.filter(itemss=>{
-          itemss.targets.filter(items=>{
+        allInspectionPlan.forEach(itemss=>{
+          itemss.targets.forEach(items=>{
             if(!this.targetList.some(item=>{
               return item.code == items.code;
             })){

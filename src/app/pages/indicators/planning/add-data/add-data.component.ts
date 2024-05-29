@@ -310,7 +310,8 @@ export class AddDataComponent implements OnInit {
             for (let i = 0; i < this.valueTargetListTargets.length; ++i) {
                 const vt = this.valueTargetListTargets[i];
                 if(vt.valueTargetId) {
-                    <ApiReturnModel>await this.valueTargetService.delete(vt.valueTargetId).toPromise();
+                    const resultDelete = <ApiReturnModel>await this.valueTargetService.delete(vt.valueTargetId).toPromise();
+                    if (resultDelete.code != 0) throw new Error(resultDelete.message);
                 }
             }
         } else {
