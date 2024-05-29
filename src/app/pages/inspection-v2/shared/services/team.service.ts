@@ -498,13 +498,7 @@ import { InspectionConstant, InspectionConstantV2 } from '@core/constant/api-mai
     }
 
     getListPagingInspActSupResult(page: number, pageSize: number, sort: string, sortBy:string, searchKey: string, extendUrl: string) {
-        const url = this.mainApiUrl.concat(InspectionConstantV2.LIST_PAGING_INSPECTION_RESULT)
-            .replace("{page}", "" + page)
-            .replace("{pageSize}", "" + pageSize)
-            .replace("{sort}", sort)
-            .replace("{sortBy}", sortBy)
-            .replace("{searchKey}", searchKey).concat(extendUrl)
-        return this.http.get(url);
+        return this.getListPagingInspectionResult(page, pageSize, sort, sortBy, searchKey, extendUrl);
     }
 
     createInspActSupResult(data: any) {

@@ -289,14 +289,7 @@ export class ArcgisService {
     }
   }
   private convertWardForm(data: any): any {
-    if (!data) return {
-      value: "",
-      name: ""
-    }
-    return {
-      value: data['code'],
-      name: data['name']
-    }
+    return this.convertDistrictForm(data);
   }
   private convertShape(data: object): any {
     const result = data["type"] + `(${data['coordinates'].toString()})`
@@ -333,9 +326,6 @@ export class ArcgisService {
   }
   private convertDataModify(data: Object): Object {
     const result = {}
-    const cvtObject = {
-      "shape": () => { return "" }
-    }
     for (const [key, value] of Object.entries(data)) {
       if (["name", "address", "geoLocAdvantages", "functions"].includes(key)) {
         result[key] = value;

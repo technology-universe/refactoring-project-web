@@ -1756,10 +1756,7 @@ export class MainComponent implements AfterViewInit {
         html2canvas(screenshot, config)
           .then(function (canvas) {
             canvas.toBlob(function (blob) {
-              const link = document.createElement('a');
-              link.download = 'screenshot.png';
-              link.href = URL.createObjectURL(blob);
-              link.click();
+              this._captureMap(blob);
             }, 'image/png');
           })
           .catch(console.error)
@@ -1855,10 +1852,7 @@ export class MainComponent implements AfterViewInit {
         html2canvas(screenshot, config)
           .then(function (canvas) {
             canvas.toBlob(function (blob) {
-              const link = document.createElement('a');
-              link.download = 'screenshot.png';
-              link.href = URL.createObjectURL(blob);
-              link.click();
+              this._captureMap(blob);
             }, 'image/png');
             sidebar.removeAttribute('style');
           })
@@ -2639,6 +2633,13 @@ export class MainComponent implements AfterViewInit {
       messageError = undefined;
     }
     return messageError;
+  }
+
+  private _captureMap(blob) {
+    const link = document.createElement('a');
+    link.download = 'screenshot.png';
+    link.href = URL.createObjectURL(blob);
+    link.click();
   }
 
   //#endregion

@@ -67,7 +67,7 @@
                             <td class="text-center">
                                 <p class="mb-1">{{indexDoc+i}}</p>
                             </td>
-                            <td  class="text-center" *ngIf="currentTab=='unassigned'" scope="col"><input type="checkbox"
+                            <td  class="text-center" *ngIf="currentTab=='unassigned'"><input type="checkbox"
                                     [checked]="checkBox(row)" #checkRow (change)="onCheck(row, checkRow.checked)"
                                     name="docCheckbox" /></td>
                             <td class="pl-3 text-center">

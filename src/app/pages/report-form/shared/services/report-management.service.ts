@@ -55,9 +55,7 @@ export class ReportManagementService {
   }
 
   stopReportTemplateById(id, data) {
-    const url = this.mainApiUrl.concat(`${ConstantReport.ESR_CRUD_REPORT_TEMPLATE}`)
-      .replace('{id}', id);
-    return this.http.put(url, data);
+    return this.editReportTemplate(id, data);
   }
 
   getEnterpriseByBussinessCode(businessCode) {
@@ -77,9 +75,7 @@ export class ReportManagementService {
   }
 
   getReportTemplate(id) {
-    const url = this.mainApiUrl.concat(`${ConstantReport.ESR_CRUD_REPORT_TEMPLATE}`)
-      .replace('{id}', id);
-    return this.http.get(url);
+    return this.getReportTemplateById(id);
   }
 
   getTypeByObjClass(type: string) {

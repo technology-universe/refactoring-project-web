@@ -928,10 +928,7 @@ export class MainComponent implements AfterViewInit {
       setTimeout(() => {
         html2canvas(screenshot, config).then(function(canvas) {
           canvas.toBlob(function(blob) {
-            const link = document.createElement("a");
-            link.download = "screenshot.png";
-            link.href = URL.createObjectURL(blob);
-            link.click();
+            this._captureMap(blob);
           },'image/png');
         }).catch(console.error).finally(() => {
           self.isCapturing = false;
@@ -1005,10 +1002,7 @@ export class MainComponent implements AfterViewInit {
       setTimeout(() => {
         html2canvas(screenshot, config).then(function(canvas) {
           canvas.toBlob(function(blob) {
-            const link = document.createElement("a");
-            link.download = "screenshot.png";
-            link.href = URL.createObjectURL(blob);
-            link.click();
+            this._captureMap(blob);
           },'image/png');
           sidebar.removeAttribute('style');
         }).catch(console.error).finally(() => {
@@ -1314,48 +1308,12 @@ export class MainComponent implements AfterViewInit {
       case "lpg":
       case "petrol":
       case "tradesector":
-        // this._layerlist.close();
-        this._searchWidgetComponent.close();
-        this._editorWidgetComponent.close();
-        this._popupEditorComponent.close();
-        this._popup.close();
-        break;
       case "layerform":
-        this._searchWidgetComponent.close();
-        this._editorWidgetComponent.close();
-        this._popupEditorComponent.close();
-        this._popup.close();
-        break;
       case "electricityenergy":
-        this._searchWidgetComponent.close();
-        this._editorWidgetComponent.close();
-        this._popupEditorComponent.close();
-        this._popup.close();
-        break;
       case "logistic":
-        this._searchWidgetComponent.close();
-        this._editorWidgetComponent.close();
-        this._popupEditorComponent.close();
-        this._popup.close();
-        break;
       case "food":
-        this._searchWidgetComponent.close();
-        this._editorWidgetComponent.close();
-        this._popupEditorComponent.close();
-        this._popup.close();
-        break;
       case "mining-mineral":
-        this._searchWidgetComponent.close();
-        this._editorWidgetComponent.close();
-        this._popupEditorComponent.close();
-        this._popup.close();
-        break;
       case "chemistry-explosive":
-        this._searchWidgetComponent.close();
-        this._editorWidgetComponent.close();
-        this._popupEditorComponent.close();
-        this._popup.close();
-        break;
       case "mech-metal":
         this._searchWidgetComponent.close();
         this._editorWidgetComponent.close();
@@ -2215,6 +2173,13 @@ export class MainComponent implements AfterViewInit {
     this._drawMeasurePolygon?.setActive(isActive);
     this._modifyMeasurePolygon?.setActive(isActive);
     this._snapMeasurePolygon?.setActive(isActive);
+  }
+
+  private _captureMap(blob) {
+    const link = document.createElement("a");
+    link.download = "screenshot.png";
+    link.href = URL.createObjectURL(blob);
+    link.click();
   }
 
   //#endregion

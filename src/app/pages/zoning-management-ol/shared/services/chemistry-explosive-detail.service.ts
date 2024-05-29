@@ -110,11 +110,7 @@ export class ChemistryExplosiveDetailService {
     }
 
     getElectricityEnergyDetailType() {
-        const url = this.mainApiUrl.concat(Constant.OBJ_TYPE_GET_LIST)
-            .replace('{sortBy}', 'name')
-            .replace('{sortOrder}', 'asc')
-            .replace('{searchKey}', '')
-        return this.http.get(url);
+        return this.getObjType();
     }
 
     getElectricityEnergyDetailTypeByObjClass(type: string) {

@@ -233,7 +233,7 @@ export class TabsChartLicenseComponent implements OnInit {
             setTimeout(() => {
               var canvas = app.exportChart.nativeElement;
               var dataURL = canvas.toDataURL();
-              var img = app.doc.addImage(dataURL, 'png', 20, y, 170, height);
+              app.doc.addImage(dataURL, 'png', 20, y, 170, height);
             }, 150);
             setTimeout(() => {
               if (i % 2 != 0 && i != 0 && i < app.titleStatictis.length - 1) {

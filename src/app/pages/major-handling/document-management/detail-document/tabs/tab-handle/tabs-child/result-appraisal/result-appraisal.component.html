@@ -25,9 +25,7 @@
                             <div [hidden]="!_isShowBasicInfor">
                                 <div *ngFor="let item of _basicInforData | keyvalue: orderBySeqNumber; let i = index">
                                     <div *ngIf="item.value.componentUi != 'TextView'">
-                                        <!-- [hidden]="!checkConstraintFieldByAnother(item.value.parentCode, item.value.parentCondition)" -->
                                         <div>
-                                            <!-- *ngIf="_isCreateNew || (!_isCreateNew && item.key != 'Code')" -->
                                             <div class="row popup-row align-items-center">
                                                 <div class="col-5 p-1">
                                                     <span class="popup-content-title">{{item.value.name}}</span><span
@@ -71,7 +69,6 @@
                                     </div>
 
                                 </div>
-                                <!-- *ngIf="_isCreateNew || _data && _data.shape.type === 'Point'" -->
                                 <div>
                                     <div class="row popup-row align-items-center">
                                         <div class="col-5 p-1">
@@ -127,7 +124,6 @@
                         <perfect-scrollbar class="scrollView" [config]="scrollbarConfig"
                             [ngClass]="{'scrollViewnone': notBussinessCode}">
                             <div [hidden]="!_isShowDetailInfor">
-                                <!-- *ngIf="_isCreateNew || _data && _data.shape.type === 'Point'" -->
                                 <div class="row popup-row align-items-center">
                                     <div class="col-5 p-1">
                                         <span class="popup-content-title">{{'document-type_license' |
@@ -143,7 +139,6 @@
                                 </div>
                                 <div *ngFor="let item of _detailInforData | keyvalue: orderBySeqNumber">
                                     <div *ngIf="item.value.componentUi != 'TextView'">
-                                        <!-- [hidden]="!checkConstraintFieldByAnother(item.value.parentCode, item.value.parentCondition)" -->
                                         <div>
                                             <div class="row popup-row align-items-center">
                                                 <div class="col-5 p-1">
@@ -213,13 +208,11 @@
         <div *ngIf="_isPass">
             <div class="btn-action-group">
                 <ng-container *ngIf="!isEditingNone">
-                    <!-- [disabled]="checkDisabledSaveUpdateBtn(editedLongitude, editedLatitude)" -->
                     <button *ngIf="_editdata && _isCreateNew" class="btn btn-success mr-2 p-2" (click)="submitCreate()"
                         title="{{'global_submit' | translate}}"
                         [disabled]="!isCheckedEnterprise">
                         <em class="mdi mdi-check mr-2"></em>{{'global_submit' | translate}} (Tạo mới)
                     </button>
-                    <!-- [disabled]="checkDisabledSaveUpdateBtn(editedLongitude, editedLatitude)" -->
                     <button *ngIf="_editdata && !_isCreateNew" class="btn btn-success mr-2 p-2" (click)="submitEdit()"
                         title="{{'global_submit' | translate}}"
                         [disabled]="!isCheckedEnterprise">

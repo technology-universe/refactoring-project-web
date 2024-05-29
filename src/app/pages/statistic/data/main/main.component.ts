@@ -507,10 +507,7 @@ export class MainComponent implements OnInit {
   }
 
   isDisabledZone() {
-    if (this.selectionDataId != null) {
-      return false
-    }
-    return true
+    return this.isDisabledTime();
   }
 
   isDisabledStatisticBtn() {
