@@ -3,7 +3,6 @@ import {
   OnInit,
   Output,
   EventEmitter,
-  ViewChild,
   Input,
 } from '@angular/core';
 import { TranslateService } from '@ngx-translate/core';
@@ -51,7 +50,6 @@ export class ImportExcelComponent implements OnInit {
   excelFileData: any;
 
   activeSubmitImport: boolean = true;
-  activeAddingDataByExcelBox: boolean = false;
 
   //#endregion
 
@@ -135,12 +133,10 @@ export class ImportExcelComponent implements OnInit {
   }
 
   handleSubmitImportExcel() {
-    this.activeAddingDataByExcelBox = true;
     this.onSubmit.emit({
       selectedLayer: this.selectedLayer,
       excelFileData: this.excelFileData,
       fileUpload: this.fileUpload,
-      callback: () => (this.activeAddingDataByExcelBox = false),
     });
   }
 
