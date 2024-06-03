@@ -81,8 +81,8 @@ export class CreateReportComponent implements OnInit {
         this._returnData["EntCode"] = {value: this.businessCode};
       }
       else {
-        this._returnData['Code'] = {value:this.businessCode};
-
+        this._returnData['Code'] = {value:this.code ?? this.businessCode};
+        this._returnData['BusinessCode'] = {value:this.businessCode};
       }
       let data = AutoFormProcess.ProcessingDataToObject(this._returnData);
 
