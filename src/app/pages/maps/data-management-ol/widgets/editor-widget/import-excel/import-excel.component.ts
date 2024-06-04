@@ -96,10 +96,13 @@ export class ImportExcelComponent implements OnInit {
 
   handleChooseFile($event) {
     this.onClear.emit();
-    if (this.fileUpload) this.fileUpload = null;
-
+    
     //get and check file
     this.fileUpload = $event.target.files[0];
+    $event.target.files = undefined;
+    $event.target.value = '';
+    if (!this.fileUpload) return;
+
     if (
       this.fileUpload.type ===
       'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'
