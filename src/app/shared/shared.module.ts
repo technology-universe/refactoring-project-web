@@ -44,6 +44,7 @@ export function HttpLoaderFactory(http: HttpClient) {
     RouterModule,
     TranslateModule.forChild(),
     NgbModule,
+    RouterModule,
     FormsModule,
     ReactiveFormsModule,
     PerfectScrollbarModule,

@@ -11,6 +11,8 @@ export const Constant = {
     GET_BP_PERMISSON_BY_BASE_STEP: 'PBBaseStepUser?sortBy=seqNum&sortOrder=asc&baseStepId={baseStepId}',
     GET_LIST_PAGING_BP_PERMISSON: 'PBBaseStepUser/listPaging?pageIndex={page}&sortOrder={sort}&sortBy={sortBy}&searchKey={searchKey}&userId={userId}&baseStepId={baseStepId}&departmentId={departmentId}',
     CRUD_BP_PERMISSON: 'PBBaseStepUser/{id}',
+    GET_BP_PERMISSON_LETTER_BY_BASE_STEP: 'PBLetterBaseStepUser?sortBy=seqNum&sortOrder=asc&baseStepId={baseStepId}',
+
     //PROFILE USER
     USER_DETAIL: 'user/{user_id}',
     USER_UPDATE: 'user/{user_id}',
@@ -39,6 +41,7 @@ export const Constant = {
     SM_USER_DETAIL: 'user/{user_id}',
     SM_USER_GET_LIST: 'user?searchKey={searchKey}',
     SM_USER_GET_LIST_BY_DEPARTMENT_ID: 'user?searchKey={searchKey}&departmentId={departmentId}',
+    SM_LETTER_USER_GET_LIST_BY_DEPARTMENT_ID: 'PBLetterBaseStepUser/UserExceptBaseStepId/ListPaging?pageIndex={page}&pageSize=10&sortBy=createdAt&sortOrder=desc&searchKey={searchKey}&departmentId={departmentId}&baseStepId={baseStepId}',
     SM_USER_LIST_PAGING: 'user/listPaging?pageIndex={page}&sortOrder={sort}&sortBy={sortBy}&searchKey={searchKey}',
     SM_USER_CHANGE_PASS: 'user/changePassword/{user_id}',
     SM_USER_CHANGE_ROLE: 'user/changeRole/{user_id}',

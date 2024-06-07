@@ -9,6 +9,44 @@ export const Constant = {
     SM_USER_GET_LIST: 'user',
     SM_USER_LIST_PAGING: 'user/listPaging',
     SM_USER_CHANGE_PASS: 'user/changePassword/{user_id}',
+    // LETTER APPLICANT
+    LETTER_APPLICANT_LIST_PAGING: "PBLetterApplicant/listPaging?pageIndex={pageIndex}&pageSize={pageSize}&sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}",
+    LETTER_APPLICANT_LIST: "PBLetterApplicant?sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}",
+    LETTER_APPLICANT_CRUD: "PBLetterApplicant/{id}",
+    // PBLetter
+    PB_LETTER_LIST_PAGING: "PBLetter/listPaging?pageIndex={pageIndex}&pageSize={pageSize}&sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}",
+    PB_LETTER_LIST: "PBLetter?sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}",
+    PB_LETTER_CRUD: "PBLetter/{id}",
+    // PBLetterProcStep
+    PB_LETTER_PROC_STEP_LIST_PAGING: "PBLetterProcStep/listPaging?pageIndex={pageIndex}&pageSize={pageSize}&sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}",
+    PB_LETTER_PROC_STEP_LIST: "PBLetterProcStep?sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}",
+    PB_LETTER_PROC_STEP_CRUD: "PBLetterProcStep/{id}",
+    // PBLetterProcStepLink
+    PB_LETTER_PROC_STEP_LINK_LIST_PAGING: "PBLetterProcStepLink/listPaging?pageIndex={pageIndex}&pageSize={pageSize}&sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}",
+    PB_LETTER_PROC_STEP_LINK_LIST: "PBLetterProcStepLink?sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}",
+    PB_LETTER_PROC_STEP_LINK_CRUD: "PBLetterProcStepLink/{id}",
+    // PBLetterBaseStep
+    PB_LETTER_BASE_STEP_LIST_PAGING: "PBLetterBaseStep/listPaging?pageIndex={pageIndex}&pageSize={pageSize}&sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}",
+    PB_LETTER_BASE_STEP_LIST: "PBBaseStep?searchKey=",
+    PB_LETTER_BASE_STEP_CRUD: "PBLetterBaseStep/{id}",
+    // PBLetterBaseStepLink
+    // PB_LETTER_BASE_STEP_LINK_LIST_PAGING: "PBLetterBaseStepLink/listPaging?pageIndex={pageIndex}&pageSize={pageSize}&sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}",
+    // PB_LETTER_BASE_STEP_LINK_LIST: "PBBaseStepLink?searchKey=",
+    // PB_LETTER_BASE_STEP_LINK_CRUD: "PBLetterBaseStepLink/{id}",
+
+    // PBLetterBaseStepUser
+    PB_LETTER_PROC_STEP_USER_LIST_PAGING: "PBLetterBaseStepUser/listPaging?pageIndex={pageIndex}&pageSize={pageSize}&sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}",
+    PB_LETTER_PROC_STEP_USER_LIST: "PBLetterBaseStepUser?sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}",
+    PB_LETTER_PROC_STEP_USER_CRUD: "PBLetterBaseStepUser/{id}",
+
+    // PBLetterDocProcStep
+    PB_LETTER_DOC_PROC_STEP_LIST_PAGING: "PBLetterDocProcStep/listPaging?pageIndex={pageIndex}&pageSize={pageSize}&sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}",
+    PB_LETTER_DOC_PROC_STEP_LIST: "PBLetterDocProcStep?sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}",
+    PB_LETTER_DOC_PROC_STEP_CRUD: "PBLetterDocProcStep/{id}",
+    PB_LETTER_DOC_PROC_STEP_GET_ASSIGNEES: "PBLetterDocProcStep/getAssignees?nextProcStepLinkId={nextProcStepLinkId}",
+    PB_LETTER_DOC_PROC_STEP_ASSIGN: "PBLetterDocProcStep/assign",
+    PB_LETTER_DOC_PROC_STEP_ACCEPT: "PBLetterDocProcStep/accept",
+
 
     SORT_BY: '?sortBy={sortby}',
     SEARCH_KEY: '?sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}',
@@ -78,12 +116,12 @@ export const Constant = {
     AS_GET_BY_ID: "AdmstrProcedSector/{id}",
     AS_CREATE: 'AdmstrProcedSector',
     AS_UPDATE: 'AdmstrProcedSector/{id}',
-    
+
     //LEGALDOCTYPE CATEGORY
     LEGALDOCTYPE_LIST: "LegalDocType?sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}",
     LEGALDOCTYPE_DETAIL: 'LegalDocType/{id}',
     LEGALDOCTYPE_CRUD: 'LegalDocType/{id}',
-    
+
     //ADMSTRDOCTYPE CATEGORY
     ADMSTRDOCTYPE_LIST: 'AdmstrDocType',
     ADMSTRDOCTYPE_SEARCH: "AdmstrDocType?sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}",
@@ -386,7 +424,7 @@ export const Constant = {
     SYNC_TASK_CREATE: "SyncTask",
     SYNC_TASK_UPDATE: "SyncTask/{id}",
     SYNC_STATUS_GET_LIST: "SyncStatus?sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}",
-    
+
     // SYNC LOGS
     SYNC_LOG_GET_LIST: "SyncLog?sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}",
     SYNC_LOG_GET_BY_ID: "SyncLog/{id}",
@@ -419,7 +457,7 @@ export const Constant = {
     ITP_INDUSTRIAL_CLUSTER_CREATE: "ITPIndustrialCluster",
     ITP_INDUSTRIAL_CLUSTER_UPDATE: "ITPIndustrialCluster/{id}",
     ITP_INDUSTRIAL_CLUSTER_DELETE: "ITPIndustrialCluster/{id}",
-    
+
     // ITP Industrial Park
     ITP_INDUSTRIAL_PARK_LIST: 'ITPIndustrialPark?sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}',
     ITP_INDUSTRIAL_PARK_SEARCH: "ITPIndustrialPark?sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}",
@@ -637,7 +675,7 @@ export const Constant = {
     ITP_TRADE_SECTOR_DET_CREATE: "ITPTradeSectorDetail",
     ITP_TRADE_SECTOR_DET_UPDATE: "ITPTradeSectorDetail/{id}",
     ITP_TRADE_SECTOR_DET_DELETE: "ITPTradeSectorDetail/{id}",
-    
+
     // ITP MALL
     ITP_MALL_DET_LIST: 'ITPMallDetail?sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}&planningCode={planningCode}&planningType={planningType}',
     ITP_MALL_DET_DETAIL: 'ITPMallDetail/{id}',
@@ -657,7 +695,7 @@ export const Constant = {
     ITP_BUSINESS_LPG_DET_CREATE: "ITPBusinessLPGDetail",
     ITP_BUSINESS_LPG_DET_UPDATE: "ITPBusinessLPGDetail/{id}",
     ITP_BUSINESS_LPG_DET_DELETE: "ITPBusinessLPGDetail/{id}",
-    
+
     // ITP Petrol
     ITP_PETROL_LIST: "ITPPetrol?sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}",
     ITP_PETROL_DETAIL: 'ITPPetrol/{id}',
@@ -755,7 +793,7 @@ export const Constant = {
     ITP_CHEMISTRY_EXPLOSIVE_DET_UPDATE: "ITPChemistryExplosiveDetail/{id}",
     ITP_CHEMISTRY_EXPLOSIVE_DET_DELETE: "ITPChemistryExplosiveDetail/{id}",
 
-    // ITP MECH METAL 
+    // ITP MECH METAL
     ITP_MECH_METAL_LIST: "ITPMechMetal?sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}",
     ITP_MECH_METAL_DETAIL: 'ITPMechMetal/{id}',
     ITP_MECH_METAL_CREATE: "ITPMechMetal",
@@ -806,7 +844,7 @@ export const Constant = {
     // PetrolStation
     PETROL_STATION_LIST_PAGING: "PetrolStationTank/listPaging",
     PETROL_STATION_CREATE: "PetrolStationTank",
-    PETROL_STATION_DETAIL: "PetrolStationTank/{id}", 
+    PETROL_STATION_DETAIL: "PetrolStationTank/{id}",
     PETROL_STATION_UPDATE: "PetrolStationTank/{id}",
     PETROL_STATION_DELETE: "PetrolStationTank/{id}",
 

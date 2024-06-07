@@ -43,6 +43,8 @@
     "global_key": "Key",
     "global_public": "Công khai",
     "global_true": "Có",
+    "global_resolve": "Đã xử lý",
+    "global_unresolve": "Chưa xử lý",
     "global_false": "Không",
     "global_action": "Thao tác",
     "global_update": "Cập nhật",
@@ -80,8 +82,6 @@
     "global_status-active": "Hoạt động",
     "global_status-inactive": "Không hoạt động",
     "global_status-delete": "Đã xóa",
-    "global_resolve": "Đã xử lý",
-    "global_unresolve": "Chưa xử lý",
     "global_submit-changes": "Lưu thay đổi",
     "global_submit-all-changes": "Lưu tất cả các thay đổi",
     "global_discard-all-changes": "Hoàn tác",
@@ -695,7 +695,7 @@
     "permission-user_perm_create_success": "Thêm mới người dùng vào nhóm quyền thành công",
     "permission-user_perm_create_fail": "Có lỗi xảy ra trong quá trình lấy thông tin nhóm quyền. Vui lòng tải lại trang và thử lại!",
     "permission-user_perm_obj_class_fail": "Có lỗi xảy ra trong quá trình lấy thông tin phân quyền. Vui lòng liên hệ quản trị viên!",
-    
+
     "permission-menu_perm_delete_title": "Chắc chắn xóa Menu?",
     "permission-menu_perm_delete_subtitle": "Thực hiện xóa Menu hiện tại và các Menu con, sau khi xóa thành công sẽ không thể khôi phục lại được và sẽ không còn hiệu lực nữa.",
     "permission-menu_perm_delete_success": "Xóa Menu thành công",
@@ -3780,7 +3780,7 @@
     "business-report-download": "Tải báo cáo",
     "business-report-form_report": "Mẫu báo cáo",
     "business-report-assignment": "Số lượng doanh nghiệp báo cáo",
-    
+
     "create_document_tool-title": "Công cụ tạo hồ sơ",
     "create_document_tool-form_type": "Phương thức nhập dữ liệu",
     "create_document_tool-form_type-placeholder": "--- Lựa chọn Phương thức nhập dữ liệu ---",
@@ -4182,5 +4182,36 @@
     "complaint_management-document_management-page-title": "Chi tiết hồ sơ khiếu nại",
     
     "legal_management-target_management-selectbox_type-title": "Danh sách Loại tiêu chí",
-    "legal_management-target_management-selectbox_type-placeholder": "--- Chọn Loại tiêu chí ---"
+    "legal_management-target_management-selectbox_type-placeholder": "--- Chọn Loại tiêu chí ---",
+
+    "letter_management-page-title": "Quản lý Đơn thư",
+
+    "letter_management-letter_applicant_management-page-title": "Quản lý Danh sách người nộp đơn",
+    "letter_management-letter_applicant_management-delete-title": "Xác nhận xóa người nộp đơn",
+    "letter_management-letter_applicant_management-delete-content": "Sau khi xóa, dữ liệu sẽ không thể khôi phục!",
+
+    "letter_management-letter_management-page-title": "Quản lý đơn thư được tiếp nhận",
+    "letter_management-letter_management-delete-title": "Xác nhận xóa đơn thư",
+    "letter_management-letter_management-delete-content": "Sau khi xóa, dữ liệu sẽ không thể khôi phục!",
+    "letter_management-letter_management-assign-title": "Trình lãnh đạo",
+    "letter_management-letter_management-label-input_letter_applicant_list": "Cập nhật Danh sách người nộp đơn",
+    "letter_management-letter_management-label-input_letter_applicant_list_title": "Danh sách người nộp đơn",
+    "letter_management-letter_management-label-input_letter_applicant_list_empty_title": "Không có thông tin người nộp đơn",
+    "letter_management-letter_management-create-member": "Thêm mới thành viên",
+
+    "letter_management-config_proc_step-page-title": "Cấu hình quy trình nghiệp vụ",
+    "letter_management-config_proc_step-delete-title": "Xác nhận xóa cấu hình quy trình",
+    "letter_management-config_proc_step-delete-content": "Sau khi xóa, dữ liệu sẽ không thể khôi phục!",
+
+    "letter_management-config_proc_step-config_user": "Cấu hình xử lý",
+    "letter_management-config_proc_step_user-delete-title": "Chắc chắn xóa người dùng khỏi Cấu hình xử lý nghiệp vụ?",
+    "letter_management-config_proc_step_user-delete-subtitle": "Sau khi xóa, dữ liệu sẽ không thể khôi phục!",
+
+    "letter_management-submit_department_leader-page-title": "Lãnh đạo Sở phân công xử lý",
+
+    "letter_management-submit_devision_leader-page-title": "Lãnh đạo Phòng phân công xử lý",
+    "letter_management-document_management-page-title":"Chi tiết hồ sơ đơn thư",
+    "letter_management-letter_handling-page-title": "Phân loại xử lý đơn thư"
+
+
 }
