@@ -64,7 +64,12 @@ export class BaseStepModel {
   resultDataType: string;
   resultValueRange: string;
 }
-
+export class ProcStepLinkModel {
+    source: ProcStepModel;
+    target: ProcStepModel;
+    name: string;
+    id: string;
+}
 export class ProcStepModel {
   id: string;
   createdAt: string;
@@ -99,7 +104,7 @@ export class ActionProcStepModel {
 //#endregion
 
 //Process Management
-export class UpdateProcessModel { 
+export class UpdateProcessModel {
   name: string;
 }
 

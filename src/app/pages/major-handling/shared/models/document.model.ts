@@ -131,14 +131,28 @@ export class Assignee {
 }
 
 export class Assign {
-  assignDocs:
+    Assign?:
     {
       documentId: string,
       nextProcStepLinkId: string
     }[];
-  assigneeId: string;
-  assignedAt: string;
-  assignedNote: string
+    assignDocs?: any[];
+  assigneeId?: string;
+  assignedAt?: string;
+  assignedNote?: string;
+  status?: string;
+}
+export class AssignLetter {
+    assignLetters?:
+    {
+      documentId: string,
+      nextProcStepLinkId: string
+    }[];
+    assignDocs?: any[];
+  assigneeId?: string;
+  assignedAt?: string;
+  assignedNote?: string;
+  status?: string;
 }
 export class DocCriteria {
   value: string;
@@ -208,6 +222,10 @@ export class nextProcStepLinks {
   name: string;
 }
 
+export class assignLetters {
+  documentId: string;
+  nextProcStepLinkId: string;
+}
 export class assignDocs {
   documentId: string;
   nextProcStepLinkId: string;
