@@ -27,4 +27,5 @@ export enum SystemRoutingEnum {
   INTRODUCE = "introduce",
   DASHBOARD = "dashboard",
   COMPLAINT_MANAGEMENT = "complaint-management",
+  LEGAL_MANAGEMENT = "legal-management",
 }

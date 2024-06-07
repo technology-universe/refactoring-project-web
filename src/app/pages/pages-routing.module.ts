@@ -72,6 +72,15 @@ const routes: Routes = [
           ),
       },
       {
+        path: SystemRoutingEnum.LEGAL_MANAGEMENT,
+        component: PageFrameComponent,
+        canLoad: [AuthGuard],
+        loadChildren: () =>
+          import('./legal-management/legal-management.module').then(
+            (m) => m.LegalManagementModule
+          ),
+      },
+      {
         path: SystemRoutingEnum.ZONING_MANAGEMENT,
         canLoad: [AuthGuard],
         loadChildren: () =>
