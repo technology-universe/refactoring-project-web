@@ -81,6 +81,14 @@ const routes: Routes = [
           ),
       },
       {
+        path: SystemRoutingEnum.LETTER,
+        canLoad: [AuthGuard],
+        loadChildren: () =>
+          import('./letter-management/letter-management.module').then(
+            (m) => m.LetterManagementModule
+          ),
+      },
+      {
         path: SystemRoutingEnum.ZONING_MANAGEMENT,
         canLoad: [AuthGuard],
         loadChildren: () =>
