@@ -2,8 +2,8 @@ import { environment } from '@env/environment';
 
 export const SystemRoutingEnum = {
   LANDING_PAGE: 'home',
-  HOME: environment.HOME_PAGE ?? 'data-management',
-  ENT_ROLE_HOME: environment.ENT_HOME_PAGE ?? 'business-report',
+  HOME: environment.HOME_PAGE ? environment.HOME_PAGE : 'data-management',
+  ENT_ROLE_HOME: environment.ENT_HOME_PAGE ? environment.ENT_HOME_PAGE : 'business-report',
   AUTH: 'auth',
   USER_PROFILE: 'user',
   ERROR: 'error',
