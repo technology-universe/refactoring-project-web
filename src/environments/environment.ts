@@ -38,6 +38,8 @@ export const environment = {
     PORT: 8083,
   },
   TRANSLATE_JSON_TEXT: '',
+  HOME_PAGE: '',
+  ENT_HOME_PAGE: '',
   VERSION: 'v1.0.26-local',
   BROWSER_INFO:
     'Vui lòng sử dụng trình duyệt Google Chrome hoặc Microsoft Edge để có trải nghiệm tốt nhất',
