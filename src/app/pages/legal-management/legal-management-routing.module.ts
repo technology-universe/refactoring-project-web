@@ -10,6 +10,14 @@ const routes: Routes = [
     loadChildren: () =>
       import('./target/target.module').then((m) => m.TargetModule),
   },
+  {
+    path: ':formCode',
+    canLoad: [AuthGuard],
+    loadChildren: () =>
+      import('./form-management/form-management.module').then(
+        (m) => m.FormManagementModule
+      ),
+  },
 ];
 
 @NgModule({
