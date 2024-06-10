@@ -11,10 +11,15 @@ import { NgxDocViewerModule } from 'ngx-doc-viewer';
 import { AutoFormModule } from '@app/reused/auto-form/auto-form.module';
 import { MajorHandlingModule } from '@app/pages/major-handling/major-handling.module';
 import { LetterManagementModule } from '@app/pages/letter-management/letter-management.module';
-
+import { InfoTypeComponent } from './detail-document/tabs/info-type/info-type.component';
 
 @NgModule({
-  declarations: [DetailDocumentComponent, InfoGeneralComponent, InfoSubmittedComponent],
+  declarations: [
+    DetailDocumentComponent,
+    InfoGeneralComponent,
+    InfoSubmittedComponent,
+    InfoTypeComponent,
+  ],
   imports: [
     CommonModule,
     DocumentManagementRoutingModule,
@@ -31,4 +36,4 @@ import { LetterManagementModule } from '@app/pages/letter-management/letter-mana
     DetailDocumentComponent,
   ],
 })
-export class DocumentManagementModule { }
+export class DocumentManagementModule {}

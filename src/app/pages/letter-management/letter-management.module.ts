@@ -10,14 +10,26 @@ import { LetterManagementComponentSelectboxWSearchForDocComponent } from '@app/p
 import { TableBusinessProcessComponent } from './reused/table-business-process/table-business-process.component';
 import { LetterModalAssignCompleteComponent } from '@app/pages/letter-management/reused/modal-assign-complete/modal-assign-complete.component';
 @NgModule({
-    declarations: [ModalDetailComponent, LetterModalAssignComponent, LetterManagementComponentSelectboxWSearchForDocComponent, TableBusinessProcessComponent, LetterModalAssignCompleteComponent],
-      imports: [
-        CommonModule,
-        LetterManagementRoutingModule,
-        SharedModule,
-        ReusedModule,
-        AutoFormModule
-    ],
-    exports: [ModalDetailComponent, LetterModalAssignComponent, LetterManagementComponentSelectboxWSearchForDocComponent,TableBusinessProcessComponent,LetterModalAssignCompleteComponent],
+  declarations: [
+    ModalDetailComponent,
+    LetterModalAssignComponent,
+    LetterManagementComponentSelectboxWSearchForDocComponent,
+    TableBusinessProcessComponent,
+    LetterModalAssignCompleteComponent,
+  ],
+  imports: [
+    CommonModule,
+    LetterManagementRoutingModule,
+    SharedModule,
+    ReusedModule,
+    AutoFormModule,
+  ],
+  exports: [
+    ModalDetailComponent,
+    LetterModalAssignComponent,
+    LetterManagementComponentSelectboxWSearchForDocComponent,
+    TableBusinessProcessComponent,
+    LetterModalAssignCompleteComponent,
+  ],
 })
-export class LetterManagementModule { }
+export class LetterManagementModule {}
