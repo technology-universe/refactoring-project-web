@@ -1,104 +1,110 @@
 <div class="card">
   <div class="card-body">
-    <div class="detail-page">
-      <div class="row">
-        <div class="col-12 pt-0 pb-0">
-          <div class="group-right-items row">
-            <form class="app-search mr-2">
-              <div class="position-relative">
-                <searchbox
-                  [id]="'ExtendedObjClassSearchId'"
-                  [value]="searchKey"
-                  (onSearch)="search($event)"
-                ></searchbox>
-              </div>
-            </form>
-            <a
-              class="btn btn-primary"
-              *ngIf="checkPermission(currentLayer, _permissionCreateType)"
-              [routerLink]="'./' + formCode"
-            >
-              <i class="mdi mdi-plus"></i> {{ 'global_create' | translate }}
-            </a>
-            <!-- <button
-              class="btn btn-primary"
-              *ngIf="checkPermission(currentLayer, _permissionCreateType)"
-              (click)="create()"
-            >
-              <i class="mdi mdi-plus"></i> {{ 'global_create' | translate }}
-            </button> -->
-          </div>
-        </div>
-      </div>
-      <div class="row mt-4">
-        <div class="col-12 text-right">
-          <span class="badge---badge-success"
-            ><b class="font-8"
-              >{{ 'global_amount' | translate }} : {{ listData.length }}</b
-            ></span
-          >
-        </div>
-        <div class="col-12 pt-0 pb-0">
-          <div class="table-responsive">
-            <perfect-scrollbar
-              [config]="scrollbarConfig"
-              style="height: calc(100vh - 260px)"
-            >
-              <table class="table table-hover fixed-width">
-                <thead class="table-light header-table-fix">
-                  <tr class="text-center">
-                    <th style="width: 40px" class="middle-vertical">STT</th>
-                    <th scope="col" class="middle-vertical">Ngày tạo</th>
-                    <th scope="col" class="middle-vertical">Thao tác</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  <tr>
-                    <td class="text-center">1</td>
-                    <td class="text-left">2024-05-28</td>
-                    <td class="text-center">
-                      <button class="btn btn-action" title="Tải xuống">
-                        <span class="mdi mdi-download text-success"></span>
-                      </button>
-                      <button class="btn btn-action" title="Cập nhật">
-                        <span class="mdi mdi-pencil text-info"></span>
-                      </button>
-                    </td>
-                  </tr>
-                </tbody>
-              </table>
-            </perfect-scrollbar>
-            <!-- <div class="mt-2" *ngIf="listData.length == 0">
-              <i class="not-found-content">{{
-                'global_not-found' | translate
-              }}</i>
-            </div> -->
-          </div>
+    <div class="row">
+      <div class="col-12">
+        <div class="group-right-items row">
+          <form class="app-search mr-2 ml-auto">
+            <div class="row">
+              <searchbox
+                id="searchLegislationCorruptionDoc"
+                [value]="searchKey"
+                (onSearch)="handleSearch($event)"
+              >
+              </searchbox>
+            </div>
+          </form>
+          <a class="btn btn-primary" [routerLink]="'./form-2'">
+            <em class="mdi mdi-plus"></em> {{ 'global_create' | translate }}
+          </a>
         </div>
       </div>
     </div>
-  </div>
-  <div class="card-footer">
-    <div *ngIf="listData.length > 0">
-      <ngb-pagination
-        [(page)]="page"
-        (pageChange)="changePage($event)"
-        [pageSize]="pageSize"
-        [collectionSize]="listData.length"
-        [boundaryLinks]="true"
-        [maxSize]="5"
-        [rotate]="true"
-        [ellipses]="false"
-        aria-label="Default pagination"
-        class="pt-3 pagination-rounded d-flex justify-content-end"
+
+    <div class="row mt-2">
+      <div class="col-12 text-right">
+        <span class="badge---badge-success"
+          ><strong class="font-8"
+            >{{ 'global_amount' | translate }} :
+            {{ totalComplainPBDocProcSteps }}</strong
+          ></span
+        >
+      </div>
+
+      <perfect-scrollbar
+        class="scrollView"
+        [config]="scrollbarConfig"
+        style="height: calc(100vh - 21rem)"
+        *ngIf="totalComplainPBDocProcSteps > 0"
       >
-      </ngb-pagination>
+        <table class="table table-hover">
+          <thead class="table-light header-table-fix">
+            <tr class="text-center">
+              <th class="index-col">
+                {{ 'global_order_num-min' | translate }}
+              </th>
+              <th class="action-col">{{ 'global_action' | translate }}</th>
+              <ng-container *ngFor="let objField of filterObjFields()">
+                <th class="middle-vertical field-col">
+                  {{ objField.name }}
+                </th>
+              </ng-container>
+            </tr>
+          </thead>
+          <tbody *ngIf="totalComplainPBDocProcSteps > 0">
+            <tr *ngFor="let item of listComplainPBDocProcStep; let i = index">
+              <td class="text-center">
+                <p class="mb-1">{{ calcOrderNum(i) }}</p>
+              </td>
+              <td class="pl-3 text-center">
+                <div class="iconwrap">
+                  <button
+                    class="btn btn-action"
+                    title="{{ 'global_download' | translate }}"
+                    (click)="handleDownload(item)"
+                  >
+                    <span class="mdi mdi-download text-success"></span>
+                  </button>
+                  <a
+                    class="btn btn-action"
+                    title="{{ 'global_edit' | translate }}"
+                    [routerLink]="'./form-2/' + item.id"
+                  >
+                    <span class="mdi mdi-pencil text-primary"></span>
+                  </a>
+                </div>
+              </td>
+              <ng-container *ngFor="let objField of filterObjFields()">
+                <td [ngClass]="{ 'text-center': isNumberField(objField) }">
+                  <app-content-view
+                    [objField]="objField"
+                    [data]="item"
+                  ></app-content-view>
+                </td>
+              </ng-container>
+            </tr>
+          </tbody>
+        </table>
+      </perfect-scrollbar>
+      <div class="mt-2" *ngIf="totalComplainPBDocProcSteps == 0">
+        <em class="not-found-content">{{ 'global_not-found' | translate }}</em>
+      </div>
+    </div>
+    <div class="card-footer">
+      <div class="mt-2" *ngIf="totalComplainPBDocProcSteps > 0">
+        <ngb-pagination
+          [(page)]="page"
+          (pageChange)="handleChangePage($event)"
+          [pageSize]="pageSize"
+          [collectionSize]="totalComplainPBDocProcSteps"
+          [boundaryLinks]="true"
+          [maxSize]="5"
+          [rotate]="true"
+          [ellipses]="false"
+          aria-label="Default pagination"
+          class="pt-3 pagination-rounded d-flex justify-content-end"
+        >
+        </ngb-pagination>
+      </div>
     </div>
   </div>
 </div>
-<confirm-modal
-  (onClick)="submit($event)"
-  [title]="title"
-  [content]="subTitle"
-  [type]="modalType"
-></confirm-modal>

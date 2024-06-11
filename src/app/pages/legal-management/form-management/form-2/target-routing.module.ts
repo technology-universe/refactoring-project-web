@@ -7,7 +7,10 @@ const routes: Routes = [
   {
     path: '',
     canActivateChild: [AuthGuard],
-    children: [{ path: '', component: TargetComponent }],
+    children: [
+      { path: ':id', component: TargetComponent },
+      { path: '', component: TargetComponent },
+    ],
   },
 ];
 

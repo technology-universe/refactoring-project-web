@@ -1,4 +1,10 @@
-import { Component, OnInit, ViewChild } from '@angular/core';
+import {
+  Component,
+  Input,
+  OnInit,
+  TemplateRef,
+  ViewChild,
+} from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router';
 import { TranslateService } from '@ngx-translate/core';
 import { ConfirmModalComponent } from '@reused/confirm-modal/confirm-modal.component';
@@ -10,191 +16,238 @@ import { Basic } from '@core/lib/basic';
 import { AuthService } from '@app/core/services/auth/auth.service';
 import { ApiReturnModel, ChangeURLModel } from '@shared/models/global.model';
 import { BasicService } from '@core/services/basic/basic.service';
-import { LayerFieldsModel, LayerListModel } from '@shared/models/layerlist.model';
+import {
+  LayerFieldsModel,
+  LayerListModel,
+} from '@shared/models/layerlist.model';
 import { PermissionType } from '@core/services/permission/enums/permission.enum';
 import { UserPermissionService } from '@core/services/permission/services/user-permission.service';
 import { PerfectScrollbarConfigInterface } from 'ngx-perfect-scrollbar';
+import { CacheConst } from '@app/core/constant/AnyConstant';
+import { CacheAll } from '@app/core/lib/cache';
+import { LayerListService } from '@app/core/services/layerlist/layerlist.service';
+import { LegalService } from '@app/core/services/legal/legal.service';
+import { ObjectFieldShowType } from '@app/shared/enums/object-field-show-type.enum';
 
 @Component({
   selector: 'app-form-management',
   templateUrl: './form-management.component.html',
-  styleUrls: ['./form-management.component.scss']
+  styleUrls: ['./form-management.component.scss'],
 })
 export class FormManagementComponent implements OnInit {
-  scrollbarConfig: PerfectScrollbarConfigInterface =  { };
-  @ViewChild(ConfirmModalComponent) deleteModal;
-  @ViewChild(NotifyModalComponent) notifyModal;
-  constructor(private router: Router,
-    private extMgntService: ExtendedManagementService,
-    private extendedDataService: ExtendedDataService,
-    private authService: AuthService,
-    private toast: ToastrService,
-    private translate: TranslateService,
-    private userPermService: UserPermissionService, 
-    public activatedRoute: ActivatedRoute, 
-    private basicService: BasicService) {
-      this.activatedRoute.params.subscribe(params => {
-        this.formCode = params.formCode;
-      })
-      this.activatedRoute.queryParams.subscribe(data => {
-        this.page = data.page ? parseInt(data.page) : 1;
-        this.searchKey = data.searchKey ? data.searchKey : "";
-        this.sort = data.sort ? data.sort : "asc";
-        this.sortBy = data.sortBy ? data.sortBy : "code";
-      })
-      this.loadObjFieldsData();
-      this.loadObjClassData();
-      this.getListData(this.layerCode, this.layerSubCode, this.searchKey, "");
-    }
+  //#region Input, Output
 
-  // Delete Modal
-  public title: string;
-  public subTitle: string;
-  public modalType: string;
+  @Input() itemTemplate: TemplateRef<any>;
+  @Input() currBaseStepCode: string;
+  @Input() prevBaseStepCode: string;
+  @Input() currentTab: string = 'unassigned';
 
-  //
-  public layerCode: string = "Inspection";
-  public layerSubCode: string = "";
-  public formCode: string = "";
+  //#endregion
 
-  public page: number = 1;
-  public pageSize: number = 10;
-  public sort: string = "asc";
-  public sortBy: string = "code";
-  public searchKey: string = "";
-  public listData: any = [];
-  public currentObjFields: LayerFieldsModel[] = [];  
-  public currentLayer: LayerListModel = new LayerListModel;
+  //#region Constant
 
-  _permissionViewType: PermissionType = PermissionType.view;
-  _permissionUpdateType: PermissionType = PermissionType.update;
-  _permissionCreateType: PermissionType = PermissionType.create;
-  _permissionDeleteType: PermissionType = PermissionType.delete;
-  
-  ngOnInit(): void {
+  //#endregion
+
+  //#region Variable
+
+  scrollbarConfig: PerfectScrollbarConfigInterface = {
+    suppressScrollX: false,
+  };
+
+  objFields: any[] = [];
+  objClassCode: string = 'LegislationCorruptionDoc';
+  objClassSubCode: string = '';
+  assignees: any[] = [];
+  listComplainPBDocProcStep: any[] = [];
+  totalComplainPBDocProcSteps: number = 0;
+  userId: string;
+  page: number;
+  pageSize: number = 10;
+  searchKey: string = '';
+  sort: string = 'asc';
+  sortBy: string = 'code';
+
+  //#endregion
+
+  //#region Constructor
+
+  constructor(
+    private _authService: AuthService,
+    private _toastrService: ToastrService,
+    private _routerService: Router,
+    private _activatedRoute: ActivatedRoute,
+    private _basicService: BasicService,
+    private _legalService: LegalService,
+    private _layerListService: LayerListService
+  ) {
+    this._activatedRoute.queryParams.subscribe((data) => {
+      this.page = data.page ? parseInt(data.page) : 1;
+      this.searchKey = data.searchKey ? data.searchKey : '';
+      this.sort = data.sort ? data.sort : 'asc';
+      this.sortBy = data.sortBy ? data.sortBy : 'code';
+    });
   }
-  search($event) {
+
+  //#endregion
+
+  //#region Lifecycle Hook
+
+  ngOnInit(): void {
+    this._getObjField();
+  }
+
+  //#endregion
+
+  //#region Event
+
+  handleChangePage($event) {
+    this.page = $event as number;
+    this._loadData();
+    this.changeUrl();
+  }
+
+  handleSearch($event) {
     this.page = 1;
     this.searchKey = $event.search_string;
-    this.getListData(this.layerCode, this.layerSubCode, this.searchKey, "");
-  }
-  changeUrl(){
-    let currentUrl = window.location.pathname;
-    let data = [{
-      key: "page",
-      value: this.page
-    },{
-      key: "sort",
-      value: this.sort
-    },{
-      key: "sortBy",
-      value: this.sortBy
-    },{
-      key: "searchKey",
-      value: this.searchKey
-    }] as ChangeURLModel[];
-    this.basicService.replaceUrlParamsV2(currentUrl, data);
-  }
-  changePage($event) {
-    this.page = $event as number;
-    this.getListData(this.layerCode, this.layerSubCode, this.searchKey, "");
-  }
-  create() {
-    this.router.navigate([`inspection-v2/management/create`]);
-  }
-  detail(code: string, id: string = "") {
-    this.router.navigate([`inspection-v2/management/detail/${code}`],
-      { queryParams: { id: id } });
-  }
-  update(id: string) {
-    this.router.navigate([`inspection-v2/management/update/${id}`]);
-  }
-  delete(id: string) {
-    this.title = "extended-management-delete-title";
-    this.subTitle = "extended-management-delete-confirm";
-    this.modalType = "delete";
-    this.deleteModal.open(id);
-  }
-  submit(event) {
-    this.deleteModal.close();
-    this.extMgntService.deleteData(this.layerCode, this.layerSubCode, event).subscribe(rs => {
-      let result = rs as ApiReturnModel;
-      if (result.code == 0) {
-        this.toast.success(this.translate.instant('mail-delete_success'));
-        this.getListData(this.layerCode, this.layerSubCode, this.searchKey, "");
-      } else {
-        if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
-      }
-    }, error => {
-      this.toast.error(error.message);
-    })
-  }
-  renderTableNameByCode(code: string) {
-    let objField = new LayerFieldsModel;
-    for (let field of this.currentObjFields) {
-      if (field.code === code) {
-        objField = field;
-        break;
-      }
-    }
-    return objField.name;
-  }
-  viewMap(code: string) {
-    this.router.navigate([`data-management/extended/map-viewer`, this.layerCode, code], { queryParams: { returnPage: this.page, returnSearch: this.searchKey } });
-  }
-  getListData(layerCode: string, layerSubCode: string, searchKey: string, code: string) {
-    this.extMgntService.getListEnterprisesGroupCode(layerCode, layerSubCode, searchKey, code)
-        .subscribe(rs => {
-          let result = rs as ApiReturnModel;
-          if (result.code == 0) {
-            this.listData = result.data;
-            this.changeUrl();
-          } else {
-            if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
-          }
-        }, error => {
-          this.toast.error(error.message);
-        })
-  }
-  checkPermission(objClass: LayerListModel, type: PermissionType){
-    return this.userPermService.checkPermission(objClass, type)
-  }
-  loadObjFieldsData() {
-    this.extendedDataService.getListObjFieldsByCode(this.layerCode).subscribe(rs => {
-      let result = rs as ApiReturnModel;
-      if (result.code == 0) {
-        this.currentObjFields = result.data;
-      } else {
-        if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
-      }
-    }, error => {
-      this.toast.error(error.message);
-    })
-  }
-  loadObjClassData(){
-    this.extendedDataService.getExtendedObjClassByCode(this.layerCode).subscribe(rs => {
-      let result = rs as ApiReturnModel;
-      if (result.code == 0) {
-        this.currentLayer = result.data[0] as LayerListModel;
-      } else {
-        if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
-      }
-    }, error => {
-      this.toast.error(error.message);
-    })
-  }
-  formatDateTime(date: string) {
-    return Basic.formatDateTime(date);
-  }
-  formatToDate(dateTime: string) {
-    const [date, time] = dateTime.split(' ');
-    const [year, month, day] = date.split('-');
-    return `${day}-${month}-${year}`;
-  }
-  formatToTime(dateTime: string) {
-    const [date, time] = dateTime.split(' ');
-    const [year, month, day] = date.split('-');
-    return `${time}`;
+    this._loadData();
+    this.changeUrl();
   }
 
+  handleDownload(item) {
+    const currentUrl = this._routerService.url?.split('?')?.[0];
+    const complainPBDocProcStepId = item?.id;
+    const complainLetterId = item?.complainLetter?.id;
+    this._routerService.navigate(
+      [
+        currentUrl,
+        'document-management',
+        complainPBDocProcStepId,
+        complainLetterId,
+      ],
+      {
+        queryParams: {
+          isAssigned: this.currentTab !== 'unassigned',
+        },
+      }
+    );
+  }
+
+  handleGoToEditPage(item) {}
+
+  handleGoToCreatePage() {}
+
+  //#endregion
+
+  //#region Data
+
+  private _getObjField() {
+    this._layerListService
+      .getLayerFields(this.objClassCode, this.objClassSubCode)
+      .subscribe(
+        (rs) => {
+          let result = rs as ApiReturnModel;
+          if (result.code == 0) {
+            this.objFields = result.data;
+            this._loadData();
+          } else {
+            if (!this._authService.checkInvalidResponse(result))
+              this._toastrService.error(result.message);
+          }
+        },
+        (error) => {
+          this._toastrService.error(error.message);
+        }
+      );
+  }
+
+  private _loadData() {
+    this.userId = CacheAll.getCookie(CacheConst.USER_ID);
+    this._legalService
+      .getListPagingLegislationCorruptionDoc(
+        this.page,
+        this.pageSize,
+        this.sortBy,
+        this.sort,
+        this.searchKey,
+        {
+          isLatest: true,
+          currBaseStepCode: this.currBaseStepCode,
+          prevBaseStepCode: this.prevBaseStepCode,
+          assigneeId: this.userId,
+        }
+      )
+      .subscribe(
+        (rs) => {
+          let result = rs as ApiReturnModel;
+          if (result.code == 0) {
+            let data = result.data;
+            this.changeUrl();
+            if (data.content) this.listComplainPBDocProcStep = data.content;
+            this.totalComplainPBDocProcSteps = data.totalElements;
+          } else {
+            if (!this._authService.checkInvalidResponse(result))
+              this._toastrService.error(result.message);
+          }
+        },
+        (error) => {
+          this._toastrService.error(error.message);
+        }
+      );
+  }
+
+  private _create(data) {
+    this._legalService.createLegislationCorruptionDoc(data).subscribe(
+      (rs) => {
+        const result = rs as ApiReturnModel;
+        if (result.code == 0) {
+          if (result.data.totalElements == 1) {
+            this._toastrService.success(result.data.data[0].message);
+          } else this._toastrService.success(result.message);
+          this._loadData();
+        } else {
+          if (!this._authService.checkInvalidResponse(result))
+            this._toastrService.error(result.message);
+        }
+      },
+      (error) => {
+        this._toastrService.error(error.message);
+      }
+    );
+  }
+
+  //#endregion
+
+  //#region Method
+
+  calcOrderNum(index: number) {
+    return this.pageSize * (this.page - 1) + (index + 1);
+  }
+
+  changeUrl() {
+    this._basicService.setParamsURL({
+      page: this.page,
+      sort: this.sort,
+      sortBy: this.sortBy,
+      searchKey: this.searchKey,
+    });
+  }
+
+  refresh() {
+    this._loadData();
+  }
+
+  filterObjFields() {
+    return Basic.filterObjFields(this.objFields, ObjectFieldShowType.List);
+  }
+
+  getStyle(styleUI) {
+    const style = JSON.parse(styleUI);
+    return style;
+  }
+
+  isNumberField(objField) {
+    return Basic.isNumberField(objField);
+  }
+
+  //#endregion
 }

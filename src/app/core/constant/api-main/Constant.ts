@@ -883,4 +883,24 @@ export const Constant = {
     // ComplainMeetingMinutesDiscussContent
     COMPLAIN_MEETING_MINUTES_DISCUSS_CONTENT_LIST_PAGING: "ComplainMeetingMinutesDiscussContent/listPaging?pageIndex={pageIndex}&pageSize={pageSize}&sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}",
     COMPLAIN_MEETING_MINUTES_DISCUSS_CONTENT_CRUD: "ComplainMeetingMinutesDiscussContent/{id}",
+
+    // LegislationCategories
+    LEGISLATION_CATEGORIES_LIST_PAGING: "LegislationCategories/listPaging?pageIndex={pageIndex}&pageSize={pageSize}&sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}",
+    LEGISLATION_CATEGORIES_LIST: "LegislationCategories?sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}",
+    LEGISLATION_CATEGORIES_CRUD: "LegislationCategories/{id}",
+
+    // LegislationCriterias
+    LEGISLATION_CRITERIAS_LIST_PAGING: "LegislationCriterias/listPaging?pageIndex={pageIndex}&pageSize={pageSize}&sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}",
+    LEGISLATION_CRITERIAS_LIST: "LegislationCriterias?sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}",
+    LEGISLATION_CRITERIAS_CRUD: "LegislationCriterias/{id}",
+
+    // LegislationCorruptionDoc
+    LEGISLATION_CORRUPTION_DOC_LIST_PAGING: "LegislationCorruptionDoc/listPaging?pageIndex={pageIndex}&pageSize={pageSize}&sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}",
+    LEGISLATION_CORRUPTION_DOC_LIST: "LegislationCorruptionDoc?sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}",
+    LEGISLATION_CORRUPTION_DOC_CRUD: "LegislationCorruptionDoc/{id}",
+
+    // LegislationCorruptionCases
+    LEGISLATION_CORRUPTION_CASE_LIST_PAGING: "LegislationCorruptionCases/listPaging?pageIndex={pageIndex}&pageSize={pageSize}&sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}",
+    LEGISLATION_CORRUPTION_CASE_LIST: "LegislationCorruptionCases?sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}",
+    LEGISLATION_CORRUPTION_CASE_CRUD: "LegislationCorruptionCases/{id}",
 }
