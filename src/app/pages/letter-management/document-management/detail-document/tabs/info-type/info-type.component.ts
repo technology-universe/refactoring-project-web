@@ -1,9 +1,6 @@
-import { Component, Input, OnInit } from '@angular/core';
+import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
 import { AutoFormProcess } from '@app/core/lib/auto-form-process';
-import { AuthService } from '@app/core/services/auth/auth.service';
-import { LetterService } from '@app/core/services/letter/letter.service';
 import { FormatDatePipe } from '@app/pages/major-handling/shared/services/format-date.pipe';
-import { ApiReturnModel } from '@app/shared/models/global.model';
 import { TranslateService } from '@ngx-translate/core';
 import { PerfectScrollbarConfigInterface } from 'ngx-perfect-scrollbar';
 import { ToastrService } from 'ngx-toastr';
@@ -17,7 +14,9 @@ import { ToastrService } from 'ngx-toastr';
 export class InfoTypeComponent implements OnInit {
   //#region Input, Output
 
-  @Input() selectedLetterId: string = '';
+  @Input() letter: any;
+
+  @Output() onSave = new EventEmitter<object>();
 
   //#endregion
 
@@ -28,19 +27,17 @@ export class InfoTypeComponent implements OnInit {
   //#region Variable
 
   scrollbarConfig: PerfectScrollbarConfigInterface = { suppressScrollX: false };
+  isCreatePage: boolean = false;
   objFields: any[] = [];
   _returnData: object = {};
-  showingData: any;
 
   //#endregion
 
   //#region Constructor
 
   constructor(
-    private _authService: AuthService,
     private _toastrService: ToastrService,
-    private _translateService: TranslateService,
-    private _letterService: LetterService
+    private _translateService: TranslateService
   ) {}
 
   //#endregion
@@ -102,7 +99,17 @@ export class InfoTypeComponent implements OnInit {
   //#region Event
 
   handleFormChange($event) {
-    this._returnData = $event;
+    const data = $event;
+    Object.entries(data).forEach(([key, value]) => {
+      const objField = this.objFields.find((objField) => objField.code === key);
+      if (objField.parentCode) {
+        data[key].value = !data[objField.parentCode].value
+          ? null
+          : value['value'];
+      } else {
+        data[key].value = value['value'];
+      }
+    });
   }
 
   handleSave($event) {
@@ -111,7 +118,7 @@ export class InfoTypeComponent implements OnInit {
     );
     if (requirementData.isValid) {
       let data = this.getFormData();
-      this._update(data);
+      this.onSave.emit(data);
     } else {
       let fields = requirementData.invalidFields.join(', ');
       this._toastrService.error(
@@ -126,28 +133,16 @@ export class InfoTypeComponent implements OnInit {
 
   //#region Data
 
-  private _update(data) {
-    this._letterService.updatePBLetter(this.selectedLetterId, data).subscribe(
-      (rs) => {
-        const result = rs as ApiReturnModel;
-        if (result.code == 0) {
-          if (result.data.totalElements == 1) {
-            this._toastrService.success(result.data.data[0].message);
-          } else this._toastrService.success(result.message);
-        } else {
-          if (!this._authService.checkInvalidResponse(result))
-            this._toastrService.error(result.message);
-        }
-      },
-      (error) => {
-        this._toastrService.error(error.message);
-      }
-    );
-  }
-
   //#endregion
 
   //#region Method
+
+  isDisabled() {
+    const requirementData = AutoFormProcess.checkDataRequirement(
+      this._returnData
+    );
+    return !requirementData.isValid;
+  }
 
   getFormData() {
     const data = AutoFormProcess.ProcessingDataToObject(this._returnData);
@@ -156,8 +151,8 @@ export class InfoTypeComponent implements OnInit {
 
   filterNotInputFields() {
     this._returnData = AutoFormProcess.FormatToShowing(
-      this.showingData,
-      true,
+      this.letter,
+      this.isCreatePage,
       this.objFields,
       []
     );

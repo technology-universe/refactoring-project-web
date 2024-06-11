@@ -2,13 +2,14 @@
 <div *ngIf="objFields" class="popup-content">
   <auto-form
     [data]="_returnData"
-    [isCreatePage]="true"
+    [isCreatePage]="isCreatePage"
     (onFormChange)="handleFormChange($event)"
   ></auto-form>
 </div>
 <button
   class="btn btn-success"
   style="display: block; margin-left: auto"
+  [disabled]="isDisabled()"
   (click)="handleSave($event)"
 >
   <span class="mdi mdi-content-save"></span>
