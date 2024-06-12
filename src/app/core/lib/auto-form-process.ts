@@ -95,7 +95,7 @@ export class AutoFormProcess {
           if (isCreateForm) value = null;
           else
             value = data?.[Basic.lowercaseFirstLetter(field.code)]
-              ? data?.[Basic.lowercaseFirstLetter(field.code)].code
+              ? data?.[Basic.lowercaseFirstLetter(field.code)]?.[valueField ? valueField : 'code']
               : null;
               
           returnData[field.code] = {
@@ -325,7 +325,7 @@ export class AutoFormProcess {
             };
           }else{
             obj[key] = {
-              code: _value.value,
+              [_value?.valueField ? _value?.valueField : 'code']: _value.value,
             };
           }  
         } else {

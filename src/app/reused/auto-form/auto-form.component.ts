@@ -87,7 +87,7 @@ export class AutoFormComponent implements OnInit {
     const valueField = item?.value?.valueField;
     item.value.object = $event;
     item.value.value = $event
-      ? $event.code ?? $event.Code ?? $event?.[valueField]
+      ? $event?.[valueField] ?? $event.code ?? $event.Code
       : $event;
   }
 
