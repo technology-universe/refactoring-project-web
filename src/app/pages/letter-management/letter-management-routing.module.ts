@@ -65,6 +65,8 @@ const routes: Routes = [
       subBreadcrumb:
         'letter_management-submit_department_leader-page-title',
       baseStepCode: 'LTR_LEADER_ASSIGN',
+      baseStepCodeAgain: 'LTR_LEADER_CHECK',
+      ShowPending: true
     },
     loadChildren: () =>
       import('./letter-doc-proc-step/letter-doc-proc-step.module').then(
@@ -97,7 +99,8 @@ const routes: Routes = [
         subBreadcrumb:
           'letter_management-letter_handling-page-title',
         baseStepCode: 'LTR_HANDLE',
-      },
+        showForwardButton: false,
+    },
       loadChildren: () =>
         import('./letter-doc-proc-step/letter-doc-proc-step.module').then(
           (m) => m.LetterDocProcStepModule
