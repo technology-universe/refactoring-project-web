@@ -13,7 +13,7 @@
               </searchbox>
             </div>
           </form>
-          <a class="btn btn-primary" [routerLink]="'./form-2'">
+          <a class="btn btn-primary" [routerLink]="['create']">
             <em class="mdi mdi-plus"></em> {{ 'global_create' | translate }}
           </a>
         </div>
@@ -24,8 +24,7 @@
       <div class="col-12 text-right">
         <span class="badge---badge-success"
           ><strong class="font-8"
-            >{{ 'global_amount' | translate }} :
-            {{ totalComplainPBDocProcSteps }}</strong
+            >{{ 'global_amount' | translate }} : {{ total }}</strong
           ></span
         >
       </div>
@@ -34,7 +33,7 @@
         class="scrollView"
         [config]="scrollbarConfig"
         style="height: calc(100vh - 21rem)"
-        *ngIf="totalComplainPBDocProcSteps > 0"
+        *ngIf="total > 0"
       >
         <table class="table table-hover">
           <thead class="table-light header-table-fix">
@@ -50,8 +49,8 @@
               </ng-container>
             </tr>
           </thead>
-          <tbody *ngIf="totalComplainPBDocProcSteps > 0">
-            <tr *ngFor="let item of listComplainPBDocProcStep; let i = index">
+          <tbody *ngIf="total > 0">
+            <tr *ngFor="let item of data; let i = index">
               <td class="text-center">
                 <p class="mb-1">{{ calcOrderNum(i) }}</p>
               </td>
@@ -67,7 +66,7 @@
                   <a
                     class="btn btn-action"
                     title="{{ 'global_edit' | translate }}"
-                    [routerLink]="'./form-2/' + item.id"
+                    [routerLink]="['update', item.id]"
                   >
                     <span class="mdi mdi-pencil text-primary"></span>
                   </a>
@@ -85,17 +84,17 @@
           </tbody>
         </table>
       </perfect-scrollbar>
-      <div class="mt-2" *ngIf="totalComplainPBDocProcSteps == 0">
+      <div class="mt-2" *ngIf="total == 0">
         <em class="not-found-content">{{ 'global_not-found' | translate }}</em>
       </div>
     </div>
     <div class="card-footer">
-      <div class="mt-2" *ngIf="totalComplainPBDocProcSteps > 0">
+      <div class="mt-2" *ngIf="total > 0">
         <ngb-pagination
           [(page)]="page"
           (pageChange)="handleChangePage($event)"
           [pageSize]="pageSize"
-          [collectionSize]="totalComplainPBDocProcSteps"
+          [collectionSize]="total"
           [boundaryLinks]="true"
           [maxSize]="5"
           [rotate]="true"

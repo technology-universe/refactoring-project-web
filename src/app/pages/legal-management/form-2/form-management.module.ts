@@ -7,9 +7,17 @@ import { FormManagementComponent } from './form-management.component';
 import { SharedModule } from '@shared/shared.module';
 import { ReusedModule } from '@reused/reused.module';
 import { AutoFormModule } from '@reused/auto-form/auto-form.module';
+import { CreateComponent } from './create-page/legislation-corruption-cases/create/create.component';
+import { LegislationCorruptionCasesComponent } from './create-page/legislation-corruption-cases/legislation-corruption-cases.component';
+import { TargetComponent } from './create-page/target.component';
 
 @NgModule({
-  declarations: [FormManagementComponent],
+  declarations: [
+    FormManagementComponent,
+    TargetComponent,
+    LegislationCorruptionCasesComponent,
+    CreateComponent,
+  ],
   imports: [
     CommonModule,
     FormManagementRoutingModule,

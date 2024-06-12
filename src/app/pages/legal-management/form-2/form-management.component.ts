@@ -1,30 +1,11 @@
-import {
-  Component,
-  Input,
-  OnInit,
-  TemplateRef,
-  ViewChild,
-} from '@angular/core';
+import { Component, Input, OnInit, TemplateRef } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router';
-import { TranslateService } from '@ngx-translate/core';
-import { ConfirmModalComponent } from '@reused/confirm-modal/confirm-modal.component';
-import { NotifyModalComponent } from '@reused/notify-modal/notify-modal.component';
-import { ExtendedManagementService } from '@app/pages/maps/extended/shared/services/extended-management.service';
-import { ExtendedDataService } from '@app/pages/maps/extended/shared/services/extended-data.service';
 import { ToastrService } from 'ngx-toastr';
 import { Basic } from '@core/lib/basic';
 import { AuthService } from '@app/core/services/auth/auth.service';
-import { ApiReturnModel, ChangeURLModel } from '@shared/models/global.model';
+import { ApiReturnModel } from '@shared/models/global.model';
 import { BasicService } from '@core/services/basic/basic.service';
-import {
-  LayerFieldsModel,
-  LayerListModel,
-} from '@shared/models/layerlist.model';
-import { PermissionType } from '@core/services/permission/enums/permission.enum';
-import { UserPermissionService } from '@core/services/permission/services/user-permission.service';
 import { PerfectScrollbarConfigInterface } from 'ngx-perfect-scrollbar';
-import { CacheConst } from '@app/core/constant/AnyConstant';
-import { CacheAll } from '@app/core/lib/cache';
 import { LayerListService } from '@app/core/services/layerlist/layerlist.service';
 import { LegalService } from '@app/core/services/legal/legal.service';
 import { ObjectFieldShowType } from '@app/shared/enums/object-field-show-type.enum';
@@ -57,10 +38,8 @@ export class FormManagementComponent implements OnInit {
   objFields: any[] = [];
   objClassCode: string = 'LegislationCorruptionDoc';
   objClassSubCode: string = '';
-  assignees: any[] = [];
-  listComplainPBDocProcStep: any[] = [];
-  totalComplainPBDocProcSteps: number = 0;
-  userId: string;
+  data: any[] = [];
+  total: number = 0;
   page: number;
   pageSize: number = 10;
   searchKey: string = '';
@@ -113,28 +92,7 @@ export class FormManagementComponent implements OnInit {
     this.changeUrl();
   }
 
-  handleDownload(item) {
-    const currentUrl = this._routerService.url?.split('?')?.[0];
-    const complainPBDocProcStepId = item?.id;
-    const complainLetterId = item?.complainLetter?.id;
-    this._routerService.navigate(
-      [
-        currentUrl,
-        'document-management',
-        complainPBDocProcStepId,
-        complainLetterId,
-      ],
-      {
-        queryParams: {
-          isAssigned: this.currentTab !== 'unassigned',
-        },
-      }
-    );
-  }
-
-  handleGoToEditPage(item) {}
-
-  handleGoToCreatePage() {}
+  handleDownload(item) {}
 
   //#endregion
 
@@ -161,20 +119,13 @@ export class FormManagementComponent implements OnInit {
   }
 
   private _loadData() {
-    this.userId = CacheAll.getCookie(CacheConst.USER_ID);
     this._legalService
       .getListPagingLegislationCorruptionDoc(
         this.page,
         this.pageSize,
         this.sortBy,
         this.sort,
-        this.searchKey,
-        {
-          isLatest: true,
-          currBaseStepCode: this.currBaseStepCode,
-          prevBaseStepCode: this.prevBaseStepCode,
-          assigneeId: this.userId,
-        }
+        this.searchKey
       )
       .subscribe(
         (rs) => {
@@ -182,8 +133,8 @@ export class FormManagementComponent implements OnInit {
           if (result.code == 0) {
             let data = result.data;
             this.changeUrl();
-            if (data.content) this.listComplainPBDocProcStep = data.content;
-            this.totalComplainPBDocProcSteps = data.totalElements;
+            if (data.content) this.data = data.content;
+            this.total = data.totalElements;
           } else {
             if (!this._authService.checkInvalidResponse(result))
               this._toastrService.error(result.message);
@@ -193,26 +144,6 @@ export class FormManagementComponent implements OnInit {
           this._toastrService.error(error.message);
         }
       );
-  }
-
-  private _create(data) {
-    this._legalService.createLegislationCorruptionDoc(data).subscribe(
-      (rs) => {
-        const result = rs as ApiReturnModel;
-        if (result.code == 0) {
-          if (result.data.totalElements == 1) {
-            this._toastrService.success(result.data.data[0].message);
-          } else this._toastrService.success(result.message);
-          this._loadData();
-        } else {
-          if (!this._authService.checkInvalidResponse(result))
-            this._toastrService.error(result.message);
-        }
-      },
-      (error) => {
-        this._toastrService.error(error.message);
-      }
-    );
   }
 
   //#endregion

@@ -11,10 +11,16 @@ const routes: Routes = [
       import('./target/target.module').then((m) => m.TargetModule),
   },
   {
-    path: ':formCode',
+    path: 'form-1',
     canLoad: [AuthGuard],
     loadChildren: () =>
-      import('./form-management/form-management.module').then(
+      import('./form-1/target.module').then((m) => m.TargetModule),
+  },
+  {
+    path: 'form-2',
+    canLoad: [AuthGuard],
+    loadChildren: () =>
+      import('./form-2/form-management.module').then(
         (m) => m.FormManagementModule
       ),
   },

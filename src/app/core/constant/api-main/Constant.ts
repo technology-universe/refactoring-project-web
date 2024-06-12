@@ -889,10 +889,10 @@ export const Constant = {
     LEGISLATION_CATEGORIES_LIST: "LegislationCategories?sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}",
     LEGISLATION_CATEGORIES_CRUD: "LegislationCategories/{id}",
 
-    // LegislationCriterias
-    LEGISLATION_CRITERIAS_LIST_PAGING: "LegislationCriterias/listPaging?pageIndex={pageIndex}&pageSize={pageSize}&sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}",
-    LEGISLATION_CRITERIAS_LIST: "LegislationCriterias?sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}",
-    LEGISLATION_CRITERIAS_CRUD: "LegislationCriterias/{id}",
+    // LegislationCriteriaElement
+    LEGISLATION_CRITERIAS_ELEMENT_LIST_PAGING: "LegislationCriteriaElement/listPaging?pageIndex={pageIndex}&pageSize={pageSize}&sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}",
+    LEGISLATION_CRITERIAS_ELEMENT_LIST: "LegislationCriteriaElement?sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}",
+    LEGISLATION_CRITERIAS_ELEMENT_CRUD: "LegislationCriteriaElement/{id}",
 
     // LegislationCorruptionDoc
     LEGISLATION_CORRUPTION_DOC_LIST_PAGING: "LegislationCorruptionDoc/listPaging?pageIndex={pageIndex}&pageSize={pageSize}&sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}",

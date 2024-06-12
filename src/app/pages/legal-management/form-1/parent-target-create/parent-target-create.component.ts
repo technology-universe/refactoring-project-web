@@ -1,32 +1,18 @@
 import {
   Component,
-  Output,
   OnInit,
   TemplateRef,
   ViewChild,
-  EventEmitter,
 } from '@angular/core';
 import { NgbModal, NgbModalRef } from '@ng-bootstrap/ng-bootstrap';
-import { ApiReturnModel } from '@shared/models/global.model';
 import { ToastrService } from 'ngx-toastr';
 import { FormControl, FormGroup, Validators } from '@angular/forms';
 import { TranslateService } from '@ngx-translate/core';
 import { environment } from '@env/environment';
-import { Constant } from '@core/constant/api-main/Constant';
-import { TreeNode } from 'primeng/api';
-import { TreeNodeItem } from '@core/services/tree/tree-node-item';
-import { TreeService } from '@core/services/tree/tree.service';
-import { CacheAll } from '@core/lib/cache';
-import { CacheConst } from '@app/core/constant/AnyConstant';
-import { HttpClient, HttpHeaders } from '@angular/common/http';
-
-import { PlanTargetModel } from '../../../shared/models/plan-target.model';
-import { PlanTargetService } from '../../../shared/services/plan-target.service';
-import { UnitModel } from '../../../../category/shared/models/unit.model';
-import { UnitService } from '../../../../category/shared/services/unit.service';
-import { IconModel } from '../../../shared/models/icon.model';
-import { IconService } from '../../../shared/services/icon.service';
-import { ReportModel } from '../../../shared/models/report.model';
+import { HttpClient } from '@angular/common/http';
+import { UnitService } from '@app/pages/category/shared/services/unit.service';
+import { IconService } from '../../shared/services/icon.service';
+import { PlanTargetService } from '../../shared/services/plan-target.service';
 
 @Component({
   selector: 'app-parent-target-create',

@@ -1,21 +1,24 @@
-import { Component, OnInit, ViewChild } from '@angular/core';
-import { Router } from '@angular/router';
+import {
+  Component,
+  Input,
+  OnInit,
+  TemplateRef,
+  ViewChild,
+} from '@angular/core';
 import { ApiReturnModel } from '@shared/models/global.model';
 import { ToastrService } from 'ngx-toastr';
-import { ConfirmModalComponent } from '@reused/confirm-modal/confirm-modal.component';
-import { TranslateService } from '@ngx-translate/core';
-import { TreeNode } from 'primeng/api';
-import { TreeNodeItem } from '@core/services/tree/tree-node-item';
-import { TreeService } from '@core/services/tree/tree.service';
-import { PlanTargetCreateComponent } from './plan-target-create/plan-target-create.component';
 
-import { PlanTargetModel } from '../shared/models/plan-target.model';
-import { PlanTargetService } from '../shared/services/plan-target.service';
-import { TargetModel } from '../shared/models/target.model';
-import { TargetService } from '../shared/services/target.service';
-import { ReportModel } from '../shared/models/report.model';
-import { ReportService } from '../shared/services/report.service';
-import { ValueTargetService } from '../shared/services/value-target.service';
+import { Router, ActivatedRoute } from '@angular/router';
+import { Basic } from '@app/core/lib/basic';
+import { AuthService } from '@app/core/services/auth/auth.service';
+import { BasicService } from '@app/core/services/basic/basic.service';
+import { LayerListService } from '@app/core/services/layerlist/layerlist.service';
+import { LegalService } from '@app/core/services/legal/legal.service';
+import { ObjectFieldShowType } from '@app/shared/enums/object-field-show-type.enum';
+import { PerfectScrollbarConfigInterface } from 'ngx-perfect-scrollbar';
+import { TargetCreateComponent } from './target-create/target-create.component';
+import { ConfirmModalComponent } from '@app/reused/confirm-modal/confirm-modal.component';
+import { CategoryCreateComponent } from './category-create/category-create.component';
 
 @Component({
   selector: 'app-target',
@@ -23,238 +26,300 @@ import { ValueTargetService } from '../shared/services/value-target.service';
   styleUrls: ['./target.component.scss'],
 })
 export class TargetComponent implements OnInit {
-  planTargets: PlanTargetModel[] = [];
+  //#region Input, Output
 
-  reportId: string;
-  reports: ReportModel[] = [];
+  @ViewChild(TargetCreateComponent)
+  targetCreateComponent: TargetCreateComponent;
+  @ViewChild(CategoryCreateComponent)
+  parentTargetCreateComponent: CategoryCreateComponent;
+  @ViewChild(ConfirmModalComponent) deleteModal: ConfirmModalComponent;
 
-  treeNodePlanTargets: TreeNode[] = [];
-  treeNodeTargets: TreeNode[] = [];
-  treeServicePlanTarget: TreeService;
-  treeServiceTarget: TreeService;
+  @Input() itemTemplate: TemplateRef<any>;
+  @Input() currBaseStepCode: string;
+  @Input() prevBaseStepCode: string;
+  @Input() currentTab: string = 'unassigned';
 
-  @ViewChild('confirmDeleteModal') confirmDeleteModal;
-  title: string;
-  subTitle: string;
-  modalType: string;
+  //#endregion
 
-  @ViewChild(PlanTargetCreateComponent)
-  private planTargetCreateComponent: PlanTargetCreateComponent;
+  //#region Constant
 
-  isLoading: boolean;
-  page: number = 1;
+  //#endregion
+
+  //#region Variable
+
+  scrollbarConfig: PerfectScrollbarConfigInterface = {
+    suppressScrollX: false,
+  };
+
+  objFields: any[] = [];
+  criteriaObjFields: any[] = [];
+  selectedCategory;
+  categories = [];
+  data: any[] = [];
+  total: number = 0;
+  page: number;
   pageSize: number = 10;
   searchKey: string = '';
-  sortBy: string = '';
-  sortOrder: string = 'asc';
-  scrollHeight: string;
+  sort: string = 'asc';
+  sortBy: string = 'code';
+  title: string = 'global_delete_title';
+  subTitle: string = 'global_delete_subtitle';
+  modalType: string = 'delete';
 
-  listToDelete: PlanTargetModel[] = [];
+  //#endregion
+
+  //#region Constructor
 
   constructor(
-    private planTargetService: PlanTargetService,
-    private targetService: TargetService,
-    private reportService: ReportService,
-    private valueTargetService: ValueTargetService,
-
-    private toast: ToastrService,
-    private translate: TranslateService
+    private _authService: AuthService,
+    private _toastrService: ToastrService,
+    private _routerService: Router,
+    private _activatedRoute: ActivatedRoute,
+    private _basicService: BasicService,
+    private _legalService: LegalService,
+    private _layerListService: LayerListService
   ) {
-    this.treeServicePlanTarget = new TreeService();
-    this.treeServicePlanTarget.expandAll = true;
-    this.treeServiceTarget = new TreeService();
-    this.treeServiceTarget.expandAll = true;
-  }
-
-  async ngOnInit() {
-    await this.loadReport();
-  }
-
-  ngAfterViewInit() {
-    this.planTargetCreateComponent.passEntry.subscribe(() => {
-      this.closePlanTarget();
+    this._activatedRoute.queryParams.subscribe((data) => {
+      this.page = data.page ? parseInt(data.page) : 1;
+      this.searchKey = data.searchKey ? data.searchKey : '';
+      this.sort = data.sort ? data.sort : 'asc';
+      this.sortBy = data.sortBy ? data.sortBy : 'code';
     });
-
-    this.scrollHeight = (window.innerHeight - 280).toString() + 'px';
   }
 
-  search($event) {
-    this.page = 1;
-    this.searchKey = $event['search_string'];
-    this.loadNodes(false);
+  //#endregion
+
+  //#region Lifecycle Hook
+
+  ngOnInit(): void {
+    this._getListLegislationCategories();
+    this._getObjField();
+    this._getCriteriaObjField();
   }
 
-  onReportIdChange(id: string) {
-    this.reportId = id;
-    this.loadNodes(true);
+  //#endregion
+
+  //#region Event
+
+  handleOpenEditModal($event, item) {
+    const id = item.id;
+    if (!id) return;
+    this.targetCreateComponent.open(this.criteriaObjFields, id, 'update');
   }
 
-  async loadReport() {
-    try {
-      const result = <ApiReturnModel>(
-        await this.reportService.getList().toPromise()
-      );
-      if (result.code == 0) {
-        this.reports = result.data;
-        this.reportId = this.reports[0].reportId;
-
-        this.loadNodes(true);
-      } else {
-        this.toast.error(result.message);
-      }
-    } catch (error) {
-      this.toast.error(error.message);
-    }
+  handleOpenCreateModal($event) {
+    this.targetCreateComponent.open(this.criteriaObjFields, null, 'create');
   }
 
-  json2TreeNode(jsonNode: any): TreeNode {
-    let newNode: TreeNode = {
-      leaf: jsonNode.childCount == 0,
-      data: {
-        id: jsonNode.id,
-        name: jsonNode.name,
-        description: jsonNode.description,
-        parentId: jsonNode.parentId,
-        createdAt: jsonNode.createdAt,
-      },
+  handleSelectCategory($event) {
+    const { id, data } = $event;
+    this.data = data?.elements;
+    this.total = data?.elements?.length;
+  }
+
+  handleOpenDeleteModal($event, item) {
+    const id = item?.id;
+    if (!id) return;
+    const data = {
+      type: 'delete',
+      id: id,
     };
-    return newNode;
+    this.deleteModal.open(data);
   }
 
-  async loadNodes(showLoading: boolean) {
-    try {
-      if (showLoading) {
-        this.isLoading = true;
-      }
+  handleSubmitDelete($event) {
+    this.deleteModal.close();
+    const id = $event.id;
+    if (!id) return;
+    this._deleteLegislationCriteriaElement(id);
+  }
 
-      let report = !this.reportId || this.reportId == '0' ? '' : this.reportId;
+  handleSubmitTarget($event) {
+    const { id, data } = $event;
+    if (!data) return;
 
-      const result = <ApiReturnModel>(
-        await this.planTargetService
-          .search(this.sortBy, this.sortOrder, this.searchKey, report)
-          .toPromise()
+    if (!id) {
+      this._createLegislationCriteriaElement(data);
+    } else {
+      this._updateLegislationCriteriaElement(id, data);
+    }
+  }
+
+  handleSubmitCategory($event) {
+    const { id, data } = $event;
+    if (!data) return;
+    this._createLegislationCategories(data);
+  }
+
+  handleOpenCreateCategoryModal($event) {
+    this.parentTargetCreateComponent.open(this.objFields, null, 'create');
+  }
+
+  //#endregion
+
+  //#region Data
+
+  private _getObjField() {
+    this._layerListService
+      .getLayerFields('LegislationCategories', '')
+      .subscribe(
+        (rs) => {
+          let result = rs as ApiReturnModel;
+          if (result.code == 0) {
+            this.objFields = result.data;
+          } else {
+            if (!this._authService.checkInvalidResponse(result))
+              this._toastrService.error(result.message);
+          }
+        },
+        (error) => {
+          this._toastrService.error(error.message);
+        }
       );
-      if (result.code == 0) {
-        this.planTargets = result.data;
+  }
 
-        this.treeServicePlanTarget = new TreeService();
-        this.treeServicePlanTarget.expandAll = true;
-        this.planTargets.forEach((x) => {
-          let treeNode = this.json2TreeNode(x);
-          let treeNodeItem = new TreeNodeItem(x.id, x.parentId, treeNode);
-          this.treeServicePlanTarget.nodeArray.push(treeNodeItem);
-        });
-        this.treeServicePlanTarget.buildTree();
+  private _getCriteriaObjField() {
+    this._layerListService
+      .getLayerFields('LegislationCriteriaElement', '')
+      .subscribe(
+        (rs) => {
+          let result = rs as ApiReturnModel;
+          if (result.code == 0) {
+            this.criteriaObjFields = result.data;
+          } else {
+            if (!this._authService.checkInvalidResponse(result))
+              this._toastrService.error(result.message);
+          }
+        },
+        (error) => {
+          this._toastrService.error(error.message);
+        }
+      );
+  }
 
-        this.treeNodePlanTargets = this.treeServicePlanTarget.treeNodes;
-      } else {
-        this.toast.error(result.message);
+  private _getListLegislationCategories() {
+    this._legalService
+      .getListLegislationCategories(this.sortBy, this.sort, '')
+      .subscribe(
+        (rs) => {
+          let result = rs as ApiReturnModel;
+          if (result.code == 0) {
+            this.categories = result.data;
+          } else {
+            if (!this._authService.checkInvalidResponse(result))
+              this._toastrService.error(result.message);
+          }
+        },
+        (error) => {
+          this._toastrService.error(error.message);
+        }
+      );
+  }
+
+  private _createLegislationCategories(data) {
+    this._legalService.createLegislationCategories(data).subscribe(
+      (rs) => {
+        let result = rs as ApiReturnModel;
+        if (result.code == 0) {
+          this._toastrService.success(result.message);
+          this._getListLegislationCategories();
+          this.parentTargetCreateComponent.close();
+          this.targetCreateComponent.refresh();
+        } else {
+          if (!this._authService.checkInvalidResponse(result))
+            this._toastrService.error(result.message);
+        }
+      },
+      (error) => {
+        this._toastrService.error(error.message);
       }
-    } catch (error) {
-      this.toast.error(error.message);
-    }
-
-    if (showLoading) {
-      this.isLoading = false;
-    }
-  }
-
-  closePlanTarget() {
-    this.loadNodes(true);
-  }
-
-  createPlanTarget() {
-    this.planTargetCreateComponent.isCreatePage = true;
-    this.planTargetCreateComponent.open();
-  }
-
-  editPlanTarget(id: string) {
-    this.planTargetCreateComponent.isCreatePage = false;
-    this.planTargetCreateComponent.planTargetId = id;
-    this.planTargetCreateComponent.report = this.reports.find(
-      (x) => (x.id = this.reportId)
     );
-
-    this.planTargetCreateComponent.resetView();
-    this.planTargetCreateComponent.loadIcon();
-    this.planTargetCreateComponent.loadData();
-    this.planTargetCreateComponent.loadNodes();
-    this.planTargetCreateComponent.open();
   }
 
-  deletePlanTarget(id: string) {
-    this.title = 'indicator-target-confirmdelete_title';
-    this.subTitle = 'indicator-target-confirmdelete_subtitle';
-    this.modalType = 'delete';
-    this.confirmDeleteModal.open(id);
-  }
-
-  async submitDelete(planTargetId) {		
-    this.toast.info('Tính năng đang trong quá trình phát triển');
-		return;
-    // try {
-    //   // Tìm tất cả node con cần xóa
-    //   this.listToDelete = [];
-    //   this.listToDelete.push(
-    //     this.planTargets.find((x) => x.id == planTargetId)
-    //   );
-    //   this.submitDelete_search(planTargetId);
-
-    //   // Kiễm tra xem có node con nào đã nhập dữ liệu hay không
-    //   for (let i = 0; i < this.listToDelete.length; ++i) {
-    //     const result = <ApiReturnModel>(
-    //       await this.valueTargetService
-    //         .search('', '', '', '', '', this.listToDelete[i].id, '')
-    //         .toPromise()
-    //     );
-    //     if (result.code == 0) {
-    //       if (result.data.length > 0) {
-    //         //this.toast.error("Chỉ tiêu: \"" + this.listToDelete[i].name + "\" đã nhập dữ liệu báo cáo. Không thể xóa.");
-    //         this.toast.error(
-    //           'Đã nhập dữ liệu báo cáo cho chỉ tiêu. Không thể xóa.'
-    //         );
-    //         this.confirmDeleteModal.close();
-    //         return;
-    //       }
-    //     } else {
-    //       this.toast.error(result.message);
-    //       this.confirmDeleteModal.close();
-    //       return;
-    //     }
-    //   }
-
-    //   // Tiến hành xóa
-    //   let hasError: boolean = false;
-    //   for (let i = 0; i < this.listToDelete.length; ++i) {
-    //     const planTarget: PlanTargetModel = this.listToDelete[i];
-    //     const result = <ApiReturnModel>(
-    //       await this.planTargetService.delete(planTarget.id).toPromise()
-    //     );
-    //     if (result.code == 0) {
-    //     } else {
-    //       hasError = true;
-    //       this.toast.error(result.message);
-    //     }
-    //   }
-
-    //   if (!hasError) {
-    //     this.toast.success(this.translate.instant('delete-success'));
-    //   }
-
-    //   this.loadNodes(true);
-    // } catch (error) {
-    //   this.toast.error(error.message);
-    // }
-
-    // this.confirmDeleteModal.close();
-  }
-
-  submitDelete_search(targetid: string) {
-    this.planTargets.forEach((x) => {
-      if (x.parentId == targetid) {
-        this.listToDelete.push(x);
-        this.submitDelete_search(x.id);
+  private _createLegislationCriteriaElement(data) {
+    this._legalService.createLegislationCriteriaElement(data).subscribe(
+      (rs) => {
+        let result = rs as ApiReturnModel;
+        if (result.code == 0) {
+          this._toastrService.success(result.message);
+          this._getListLegislationCategories();
+          this.targetCreateComponent.close();
+        } else {
+          if (!this._authService.checkInvalidResponse(result))
+            this._toastrService.error(result.message);
+        }
+      },
+      (error) => {
+        this._toastrService.error(error.message);
       }
+    );
+  }
+
+  private _updateLegislationCriteriaElement(id, data) {
+    this._legalService.updateLegislationCriteriaElement(id, data).subscribe(
+      (rs) => {
+        let result = rs as ApiReturnModel;
+        if (result.code == 0) {
+          this._toastrService.success(result.message);
+          this._getListLegislationCategories();
+          this.targetCreateComponent.close();
+        } else {
+          if (!this._authService.checkInvalidResponse(result))
+            this._toastrService.error(result.message);
+        }
+      },
+      (error) => {
+        this._toastrService.error(error.message);
+      }
+    );
+  }
+
+  private _deleteLegislationCriteriaElement(id) {
+    this._legalService.deleteLegislationCriteriaElement(id).subscribe(
+      (rs) => {
+        let result = rs as ApiReturnModel;
+        if (result.code == 0) {
+          this._toastrService.success(result.message);
+          this._getListLegislationCategories();
+          this.deleteModal.close();
+        } else {
+          if (!this._authService.checkInvalidResponse(result))
+            this._toastrService.error(result.message);
+        }
+      },
+      (error) => {
+        this._toastrService.error(error.message);
+      }
+    );
+  }
+
+  //#endregion
+
+  //#region Method
+
+  calcOrderNum(index: number) {
+    return this.pageSize * (this.page - 1) + (index + 1);
+  }
+
+  changeUrl() {
+    this._basicService.setParamsURL({
+      page: this.page,
+      sort: this.sort,
+      sortBy: this.sortBy,
+      searchKey: this.searchKey,
     });
   }
+
+  filterObjFields() {
+    return Basic.filterObjFields(
+      this.criteriaObjFields,
+      ObjectFieldShowType.List
+    );
+  }
+
+  isNumberField(objField) {
+    return Basic.isNumberField(objField);
+  }
+
+  //#endregion
 }

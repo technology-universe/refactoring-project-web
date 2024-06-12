@@ -8,9 +8,9 @@ import { TreeModule } from 'primeng/tree';
 import { TreeTableModule } from 'primeng/treetable';
 
 import { TargetRoutingModule } from './target-routing.module';
-import { TargetComponent } from './target.component';
-import { PlanTargetCreateComponent } from './plan-target-create/plan-target-create.component';
 import { ParentTargetCreateComponent } from './parent-target-create/parent-target-create.component';
+import { PlanTargetCreateComponent } from './plan-target-create/plan-target-create.component';
+import { TargetComponent } from './target.component';
 
 @NgModule({
   declarations: [

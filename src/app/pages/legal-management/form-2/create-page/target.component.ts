@@ -1,10 +1,7 @@
 import {
   Component,
-  EventEmitter,
   Input,
   OnInit,
-  Output,
-  ViewChild,
 } from '@angular/core';
 import { ApiReturnModel } from '@shared/models/global.model';
 import { ToastrService } from 'ngx-toastr';
@@ -16,13 +13,7 @@ import { AuthService } from '@app/core/services/auth/auth.service';
 import { ObjectFieldShowType } from '@app/shared/enums/object-field-show-type.enum';
 import { AutoFormProcess } from '@app/core/lib/auto-form-process';
 import { AutoFormRegex } from '@app/core/lib/auto-form-regex';
-import { ComplaintService } from '@app/core/services/complaint/complaint.service';
 import { ModalSize } from '@app/shared/enums/modal-size.enum';
-import {
-  NgbModalRef,
-  NgbModal,
-  ModalDismissReasons,
-} from '@ng-bootstrap/ng-bootstrap';
 import { LayerListService } from '@app/core/services/layerlist/layerlist.service';
 import { LegalService } from '@app/core/services/legal/legal.service';
 import { ActivatedRoute } from '@angular/router';

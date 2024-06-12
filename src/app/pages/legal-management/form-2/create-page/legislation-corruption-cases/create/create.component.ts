@@ -14,13 +14,12 @@ import {
 import { ToastrService } from 'ngx-toastr';
 import { TranslateService } from '@ngx-translate/core';
 import { PerfectScrollbarConfigInterface } from 'ngx-perfect-scrollbar';
-import { AuthService } from '@core/services/auth/auth.service';
 import { AutoFormProcess } from '@core/lib/auto-form-process';
 import { AutoFormRegex } from '@core/lib/auto-form-regex';
 import { ModalSize } from '@app/shared/enums/modal-size.enum';
 import { Basic } from '@app/core/lib/basic';
 import { ObjectFieldShowType } from '@app/shared/enums/object-field-show-type.enum';
-import { ComplaintService } from '@app/core/services/complaint/complaint.service';
+
 @Component({
   selector: 'legislation-corruption-cases-create',
   templateUrl: './create.component.html',
@@ -61,9 +60,7 @@ export class CreateComponent implements OnInit {
   constructor(
     private _modalService: NgbModal,
     private _toastrService: ToastrService,
-    private _translateService: TranslateService,
-    private _authService: AuthService,
-    private _complaintService: ComplaintService
+    private _translateService: TranslateService
   ) {}
 
   //#endregion

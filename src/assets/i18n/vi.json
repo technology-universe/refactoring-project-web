@@ -4179,5 +4179,8 @@
 
     "complaint_management-resolving_decision_management-page-title": "Quản lý quyết định giải quyết",
     
-    "complaint_management-document_management-page-title": "Chi tiết hồ sơ khiếu nại"
+    "complaint_management-document_management-page-title": "Chi tiết hồ sơ khiếu nại",
+    
+    "legal_management-target_management-selectbox_type-title": "Danh sách Loại tiêu chí",
+    "legal_management-target_management-selectbox_type-placeholder": "--- Chọn Loại tiêu chí ---"
 }

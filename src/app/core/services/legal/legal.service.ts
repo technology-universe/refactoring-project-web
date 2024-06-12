@@ -84,6 +84,13 @@ export class LegalService {
     return this.http.get(url);
   }
 
+  getLegislationCategoryById(id: string) {
+    const url = this.mainApiUrl
+      .concat(Constant.LEGISLATION_CATEGORIES_CRUD)
+      .replace('{id}', id);
+    return this.http.get(url);
+  }
+
   createLegislationCategories(data) {
     const url = this.mainApiUrl
       .concat(Constant.LEGISLATION_CATEGORIES_CRUD)
@@ -107,9 +114,9 @@ export class LegalService {
 
   //#endregion
 
-  //#region LegislationCriterias
+  //#region LegislationCriteriaElement
 
-  getListPagingLegislationCriterias(
+  getListPagingLegislationCriteriaElement(
     pageIndex: number = 1,
     pageSize: number = 10,
     sortBy: string,
@@ -118,7 +125,7 @@ export class LegalService {
     queryParams?: any
   ) {
     let url = this.mainApiUrl
-      .concat(Constant.LEGISLATION_CRITERIAS_LIST_PAGING)
+      .concat(Constant.LEGISLATION_CRITERIAS_ELEMENT_LIST_PAGING)
       .replace('{pageIndex}', pageIndex?.toString())
       .replace('{pageSize}', pageSize?.toString())
       .replace('{sortBy}', sortBy)
@@ -144,14 +151,14 @@ export class LegalService {
     return this.http.get(url);
   }
 
-  getListLegislationCriterias(
+  getListLegislationCriteriaElement(
     sortBy: string,
     sortOrder: string,
     searchKey: string,
     queryParams?: any
   ) {
     let url = this.mainApiUrl
-      .concat(Constant.LEGISLATION_CRITERIAS_LIST)
+      .concat(Constant.LEGISLATION_CRITERIAS_ELEMENT_LIST)
       .replace('{sortBy}', sortBy)
       .replace('{sortOrder}', sortOrder)
       .replace('{searchKey}', searchKey);
@@ -175,30 +182,30 @@ export class LegalService {
     return this.http.get(url);
   }
 
-  getLegislationCriterias(id: string) {
+  getLegislationCriteriaElement(id: string) {
     const url = this.mainApiUrl
-      .concat(Constant.LEGISLATION_CRITERIAS_CRUD)
+      .concat(Constant.LEGISLATION_CRITERIAS_ELEMENT_CRUD)
       .replace('{id}', id);
     return this.http.get(url);
   }
 
-  createLegislationCriterias(data) {
+  createLegislationCriteriaElement(data) {
     const url = this.mainApiUrl
-      .concat(Constant.LEGISLATION_CRITERIAS_CRUD)
+      .concat(Constant.LEGISLATION_CRITERIAS_ELEMENT_CRUD)
       .replace('/{id}', '');
     return this.http.post(url, data);
   }
 
-  updateLegislationCriterias(id: string, data) {
+  updateLegislationCriteriaElement(id: string, data) {
     const url = this.mainApiUrl
-      .concat(Constant.LEGISLATION_CRITERIAS_CRUD)
+      .concat(Constant.LEGISLATION_CRITERIAS_ELEMENT_CRUD)
       .replace('{id}', id);
     return this.http.put(url, data);
   }
 
-  deleteLegislationCriterias(id: string) {
+  deleteLegislationCriteriaElement(id: string) {
     const url = this.mainApiUrl
-      .concat(Constant.LEGISLATION_CRITERIAS_CRUD)
+      .concat(Constant.LEGISLATION_CRITERIAS_ELEMENT_CRUD)
       .replace('{id}', id);
     return this.http.delete(url);
   }

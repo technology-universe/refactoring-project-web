@@ -1,23 +1,19 @@
 import { Component, OnInit, ViewChild } from '@angular/core';
-import { Router } from '@angular/router';
 import { ApiReturnModel } from '@shared/models/global.model';
 import { ToastrService } from 'ngx-toastr';
-import { ConfirmModalComponent } from '@reused/confirm-modal/confirm-modal.component';
 import { TranslateService } from '@ngx-translate/core';
 import { TreeNode } from 'primeng/api';
 import { TreeNodeItem } from '@core/services/tree/tree-node-item';
 import { TreeService } from '@core/services/tree/tree.service';
 import { PlanTargetCreateComponent } from './plan-target-create/plan-target-create.component';
-
-import { PlanTargetModel } from '../../shared/models/plan-target.model';
-import { PlanTargetService } from '../../shared/services/plan-target.service';
-import { TargetModel } from '../../shared/models/target.model';
-import { TargetService } from '../../shared/services/target.service';
-import { ReportModel } from '../../shared/models/report.model';
-import { ReportService } from '../../shared/services/report.service';
-import { ValueTargetService } from '../../shared/services/value-target.service';
 import { ParentTargetCreateComponent } from './parent-target-create/parent-target-create.component';
 import { BasicService } from '@app/core/services/basic/basic.service';
+import { PlanTargetModel } from '../shared/models/plan-target.model';
+import { ReportModel } from '../shared/models/report.model';
+import { PlanTargetService } from '../shared/services/plan-target.service';
+import { ReportService } from '../shared/services/report.service';
+import { TargetService } from '../shared/services/target.service';
+import { ValueTargetService } from '../shared/services/value-target.service';
 
 @Component({
   selector: 'app-target',
@@ -174,7 +170,7 @@ export class TargetComponent implements OnInit {
   createParentTarget() {
     this.parentTargetCreateComponent.open();
   }
-  
+
   createPlanTarget() {
     this.planTargetCreateComponent.isCreatePage = true;
     this.planTargetCreateComponent.open();
@@ -201,9 +197,9 @@ export class TargetComponent implements OnInit {
     this.confirmDeleteModal.open(id);
   }
 
-  async submitDelete(planTargetId) {		
+  async submitDelete(planTargetId) {
     this.toast.info('Tính năng đang trong quá trình phát triển');
-		return;
+    return;
     // try {
     //   // Tìm tất cả node con cần xóa
     //   this.listToDelete = [];
