@@ -59,6 +59,7 @@ assignModal: LetterModalAssignComponent;
   baseStepType: string = 'currBaseStepCode';
   currBaseStepCode: string = 'LTR_RECEIVE';
   userId: string = '';
+  showForwardButton: boolean = true;
 
   // delete modal
   title: string =

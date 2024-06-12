@@ -1,17 +1,37 @@
-<h4 class="">{{ 'information-type' | translate }}</h4>
+<h4 class="">{{ "information-type" | translate }}</h4>
 <div *ngIf="objFields" class="popup-content">
-  <auto-form
-    [data]="_returnData"
-    [isCreatePage]="isCreatePage"
-    (onFormChange)="handleFormChange($event)"
-  ></auto-form>
+    <auto-form
+        [data]="_returnData"
+        [isCreatePage]="isCreatePage"
+        (onFormChange)="handleFormChange($event)"
+    ></auto-form>
 </div>
+<div class="d-flex align-items-center">
 <button
-  class="btn btn-success"
-  style="display: block; margin-left: auto"
-  [disabled]="isDisabled()"
-  (click)="handleSave($event)"
+    class="btn btn-success"
+    style="display: block; margin-left: auto"
+    [disabled]="isDisabled()"
+    (click)="handleSave($event)"
 >
-  <span class="mdi mdi-content-save"></span>
-  {{ 'global_save' | translate }}
+    <span class="mdi mdi-content-save"></span>
+    {{ "global_save" | translate }}
 </button>
+<div class="d-flex align-items-center" *ngIf="checkLetterHandling()">
+    <button
+        class="btn btn-action"
+        (click)="
+            handleOpenAssignModal($event, letter?.nextProcStepLink, letter)
+        "
+        title="{{ letter?.nextProcStepLink?.name }}"
+    >
+        <span
+            class="{{ getStyle(letter?.nextProcStepLink?.styleUI)?.icon }}"
+            [style.color]="
+                getStyle(letter?.nextProcStepLink?.styleUI)?.backgroundColor
+            "
+        ></span>
+    </button>
+</div>
+</div>
+<app-modal-assign (onClick)="handleAssign($event)"></app-modal-assign>
+

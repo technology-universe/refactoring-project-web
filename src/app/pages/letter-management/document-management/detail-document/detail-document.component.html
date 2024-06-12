@@ -89,7 +89,7 @@
                       <em>{{ 'global_no-infor' | translate }}</em>
                     </p> -->
                   <p>
-                    {{ PBLetterDocProcStepDetail?.currProcStep?.name }}
+                    {{ PBLetterDocProcStepDetail?.processStatus?.name }}
                   </p>
                 </div>
               </div>
@@ -152,7 +152,7 @@
               ></app-info-submitted>
             </ng-template>
           </ngb-tab>
-          <ngb-tab id="information-type">
+          <ngb-tab *ngIf="showInformationType" id="information-type">
             <ng-template ngbTabTitle>
               {{ 'information-type' | translate }}
               <em class="mdi mdi-folder-multiple text-info ml-2"></em>

@@ -33,6 +33,7 @@ export class TableBusinessProcessComponent implements OnInit {
   @Input() currBaseStepCode: string;
   @Input() prevBaseStepCode: string;
   @Input() currentTab: string = 'unassigned';
+  @Input() showForwardButton: boolean;
 
   //#endregion
 
@@ -224,7 +225,7 @@ export class TableBusinessProcessComponent implements OnInit {
         if (result.code == 0) {
           const procStep = result.data;
           const baseStep = procStep?.baseStep;
-          const isLatest = baseStep?.code === 'LETTER_DONE';
+          const isLatest = baseStep?.code === 'LTR_DONE';
 
           if (isLatest) {
             this.assignCompleteModal.open(

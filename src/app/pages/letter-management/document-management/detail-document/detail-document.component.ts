@@ -1,5 +1,5 @@
 import { Component, OnInit, ViewChild } from '@angular/core';
-import { ActivatedRoute } from '@angular/router';
+import { ActivatedRoute, Router } from '@angular/router';
 import { CacheConst } from '@app/core/constant/AnyConstant';
 import { CacheAll } from '@app/core/lib/cache';
 import { AuthService } from '@app/core/services/auth/auth.service';
@@ -49,12 +49,14 @@ export class DetailDocumentComponent implements OnInit {
   nextLetterProcStepLinks: any;
   isAssigned: boolean = false;
   userId: string = '';
+  showInformationType: boolean;
 
   //#endregion
 
   //#region Constructor
 
   constructor(
+    private router: Router,
     private _activatedRoute: ActivatedRoute,
     private _authService: AuthService,
     private _toastrService: ToastrService,
@@ -86,6 +88,7 @@ export class DetailDocumentComponent implements OnInit {
     if (this.selectedPBProcStepId !== this.selectedPBLetterId)
       this._getPBLetterDocProcStep(this.selectedPBProcStepId);
     else this._getListPagingPBLetterDocProcStep(this.selectedPBLetterId);
+    this.checkRoute();
   }
 
   //#endregion
@@ -430,6 +433,14 @@ export class DetailDocumentComponent implements OnInit {
     this._basicService.backToPreviousPage(
       `letter-management/${this.PBLetterDocProcStep}`
     );
+  }
+  checkRoute() {
+    const currentRoute = this.router.url;
+    if (currentRoute.startsWith('/letter-management/letter-handling')) {
+      this.showInformationType = true;
+    } else {
+      this.showInformationType = false;
+    }
   }
 
   //#endregion
