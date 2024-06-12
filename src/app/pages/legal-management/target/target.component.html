@@ -129,19 +129,19 @@
       </div>
     </div>
   </div>
-
-  <app-target-create
-    (onOpenCreateCategoryModal)="handleOpenCreateCategoryModal($event)"
-    (onSubmit)="handleSubmitTarget($event)"
-  ></app-target-create>
-  <app-category-create
-    (onSubmit)="handleSubmitCategory($event)"
-  ></app-category-create>
-  <confirm-modal
-    #confirmDeleteModal
-    (onClick)="handleSubmitDelete($event)"
-    [title]="title"
-    [content]="subTitle"
-    [type]="modalType"
-  ></confirm-modal>
 </div>
+
+<app-target-create
+  (onOpenCreateCategoryModal)="handleOpenCreateCategoryModal($event)"
+  (onSubmit)="handleSubmitTarget($event)"
+></app-target-create>
+<app-category-create
+  (onSubmit)="handleSubmitCategory($event)"
+></app-category-create>
+<confirm-modal
+  #confirmDeleteModal
+  (onClick)="handleSubmitDelete($event)"
+  [title]="title"
+  [content]="subTitle"
+  [type]="modalType"
+></confirm-modal>

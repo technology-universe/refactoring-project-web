@@ -1,5 +1,5 @@
 import { Component, Input, OnInit, TemplateRef } from '@angular/core';
-import { ActivatedRoute, Router } from '@angular/router';
+import { ActivatedRoute } from '@angular/router';
 import { ToastrService } from 'ngx-toastr';
 import { Basic } from '@core/lib/basic';
 import { AuthService } from '@app/core/services/auth/auth.service';
@@ -53,7 +53,6 @@ export class FormManagementComponent implements OnInit {
   constructor(
     private _authService: AuthService,
     private _toastrService: ToastrService,
-    private _routerService: Router,
     private _activatedRoute: ActivatedRoute,
     private _basicService: BasicService,
     private _legalService: LegalService,

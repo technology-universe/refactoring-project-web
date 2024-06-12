@@ -97,7 +97,7 @@ export class LegislationCorruptionCasesComponent implements OnInit {
     const id = $event.id;
     if (!id) return;
 
-    const legislationCorruptionCase = this.legislationCorruptionCases.find(
+    const legislationCorruptionCase = this._legislationCorruptionCases.find(
       (item) => item.id === id
     );
     if (legislationCorruptionCase)
@@ -109,14 +109,14 @@ export class LegislationCorruptionCasesComponent implements OnInit {
     if (!data) return;
 
     if (data.isCreated) {
-      this.legislationCorruptionCases?.push(data);
+      this._legislationCorruptionCases.push(data);
       return;
     }
 
-    const index = this.legislationCorruptionCases.findIndex(
+    const index = this._legislationCorruptionCases.findIndex(
       (item) => item.id === data.id
     );
-    if (index > -1) this.legislationCorruptionCases[index] = data;
+    if (index > -1) this._legislationCorruptionCases[index] = data;
   }
 
   //#endregion
