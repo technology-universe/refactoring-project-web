@@ -36,7 +36,7 @@
             ></app-table-business-process
           ></ng-template>
         </ngb-tab>
-        <ngb-tab id="approved">
+        <ngb-tab id="approved" *ngIf="ShowPending == true">
           <ng-template ngbTabTitle>
             {{ 'global_approved' | translate }}
           </ng-template>
