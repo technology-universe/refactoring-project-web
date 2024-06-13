@@ -436,7 +436,7 @@ export class DetailDocumentComponent implements OnInit {
   }
   checkRoute() {
     const currentRoute = this.router.url;
-    if (currentRoute.startsWith('/letter-management/letter-handling')) {
+    if (currentRoute.startsWith('/letter-management/letter-handling') || currentRoute.startsWith('/letter-management/submit-department-leader')) {
       this.showInformationType = true;
     } else {
       this.showInformationType = false;
