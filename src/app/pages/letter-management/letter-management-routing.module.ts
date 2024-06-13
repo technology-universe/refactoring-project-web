@@ -66,7 +66,8 @@ const routes: Routes = [
         'letter_management-submit_department_leader-page-title',
       baseStepCode: 'LTR_LEADER_ASSIGN',
       baseStepCodeAgain: 'LTR_LEADER_CHECK',
-      ShowPending: true
+      ShowPending: true,
+      showForwardFinishButton: true
     },
     loadChildren: () =>
       import('./letter-doc-proc-step/letter-doc-proc-step.module').then(

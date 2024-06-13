@@ -92,6 +92,28 @@
                       </button>
                     </ng-container>
                   </ng-container>
+                  <ng-container *ngIf="showForwardFinishButton == true && currentTab == 'unassigned'">
+                    <ng-container
+                      *ngFor="let nextProcStepLink of item?.nextLetterProcStepLinks"
+                    >
+                      <button
+                        class="btn btn-action"
+                        (click)="
+                        handleOpenAssignFinishModal($event, nextProcStepLink, item)
+                        "
+                        title="{{ nextProcStepLink?.name }}"
+                      >
+                        <span
+                          class="{{
+                            getStyle(nextProcStepLink?.styleUI)?.icon
+                          }}"
+                          [style.color]="
+                            getStyle(nextProcStepLink?.styleUI)?.backgroundColor
+                          "
+                        ></span>
+                      </button>
+                    </ng-container>
+                  </ng-container>
                 </div>
               </td>
               <ng-container *ngFor="let objField of filterObjFields()">
@@ -130,6 +152,7 @@
   </div>
 </div>
 <app-modal-assign (onClick)="handleAssign($event)"></app-modal-assign>
+<app-modal-assign-finish (onClick)="handleAssign($event)"></app-modal-assign-finish>
 <app-modal-assign-complete
   (onClick)="handleAssignComplete($event)"
 ></app-modal-assign-complete>

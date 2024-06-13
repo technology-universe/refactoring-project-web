@@ -9,6 +9,7 @@ import { LetterModalAssignComponent } from './reused/modal-assign/modal-assign.c
 import { LetterManagementComponentSelectboxWSearchForDocComponent } from '@app/pages/letter-management/reused/selectbox-w-search/selectbox-w-search.component';
 import { TableBusinessProcessComponent } from './reused/table-business-process/table-business-process.component';
 import { LetterModalAssignCompleteComponent } from '@app/pages/letter-management/reused/modal-assign-complete/modal-assign-complete.component';
+import { ModalAssignFinishComponent } from './reused/modal-assign-finish/modal-assign-finish.component';
 @NgModule({
   declarations: [
     ModalDetailComponent,
@@ -16,6 +17,7 @@ import { LetterModalAssignCompleteComponent } from '@app/pages/letter-management
     LetterManagementComponentSelectboxWSearchForDocComponent,
     TableBusinessProcessComponent,
     LetterModalAssignCompleteComponent,
+    ModalAssignFinishComponent,
   ],
   imports: [
     CommonModule,
@@ -30,6 +32,7 @@ import { LetterModalAssignCompleteComponent } from '@app/pages/letter-management
     LetterManagementComponentSelectboxWSearchForDocComponent,
     TableBusinessProcessComponent,
     LetterModalAssignCompleteComponent,
+    ModalAssignFinishComponent
   ],
 })
 export class LetterManagementModule {}

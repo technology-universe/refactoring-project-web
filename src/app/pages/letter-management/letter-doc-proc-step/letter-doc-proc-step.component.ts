@@ -15,10 +15,12 @@ export class LetterDocProcStepComponent implements OnInit {
     ShowPending: boolean;
     destroy$: Subject<void> = new Subject();
     showForwardButton: boolean;
+    showForwardFinishButton: boolean;
     constructor(private route: ActivatedRoute) {
       this.route.data.pipe(takeUntil(this.destroy$)).subscribe((data) => {
         this.baseStepCode = data.baseStepCode;
         this.showForwardButton = data.showForwardButton ?? true;
+        this.showForwardFinishButton = data.showForwardFinishButton ?? false;
         this.baseStepCodeAgain = data.baseStepCodeAgain;
         this.ShowPending = data.ShowPending ?? false;
       });

@@ -32,7 +32,18 @@
             <app-table-business-process
               [currentTab]="'unassigned'"
               [currBaseStepCode]="baseStepCodeAgain"
-              [showForwardButton] = "showForwardButton"
+              [showForwardFinishButton] = "showForwardFinishButton"
+            ></app-table-business-process
+          ></ng-template>
+        </ngb-tab>
+        <ngb-tab id="approved">
+          <ng-template ngbTabTitle>
+            {{ 'global_approved' | translate }}
+          </ng-template>
+          <ng-template ngbTabContent>
+            <app-table-business-process
+              [currentTab]="'assigned'"
+              [prevBaseStepCode]="baseStepCodeAgain"
             ></app-table-business-process
           ></ng-template>
         </ngb-tab>

@@ -8,6 +8,7 @@ import { BasicService } from '@app/core/services/basic/basic.service';
 import { LayerListService } from '@app/core/services/layerlist/layerlist.service';
 import { LetterService } from '@app/core/services/letter/letter.service';
 import { LetterModalAssignCompleteComponent } from '@app/pages/letter-management/reused/modal-assign-complete/modal-assign-complete.component';
+import { ModalAssignFinishComponent } from '@app/pages/letter-management/reused/modal-assign-finish/modal-assign-finish.component';
 import { LetterModalAssignComponent } from '@app/pages/letter-management/reused/modal-assign/modal-assign.component';
 import { ConfirmModalComponent } from '@app/reused/confirm-modal/confirm-modal.component';
 import { ApiReturnModel } from '@app/shared/models/global.model';
@@ -26,6 +27,8 @@ export class TableBusinessProcessComponent implements OnInit {
   @ViewChild(ConfirmModalComponent) rejectModal;
   @ViewChild(LetterModalAssignComponent)
   assignModal: LetterModalAssignComponent;
+  @ViewChild(ModalAssignFinishComponent)
+  assignFinishModal: ModalAssignFinishComponent;
   @ViewChild(LetterModalAssignCompleteComponent)
   assignCompleteModal: LetterModalAssignCompleteComponent;
 
@@ -34,6 +37,7 @@ export class TableBusinessProcessComponent implements OnInit {
   @Input() prevBaseStepCode: string;
   @Input() currentTab: string = 'unassigned';
   @Input() showForwardButton: boolean;
+  @Input() showForwardFinishButton: boolean;
 
   //#endregion
 
@@ -128,6 +132,9 @@ export class TableBusinessProcessComponent implements OnInit {
   handleOpenAssignModal($event, nextProcStepLink, item) {
     this._getPBLetterProcStepLink(nextProcStepLink, item);
   }
+  handleOpenAssignFinishModal($event, nextProcStepLink, item) {
+    this._getPBLetterProcStepLinkFinish(nextProcStepLink, item);
+  }
 
   handleAssign($event) {
     const data = $event;
@@ -212,6 +219,47 @@ export class TableBusinessProcessComponent implements OnInit {
         }
       );
   }
+  private _getPBLetterProcStepLinkFinish(nextProcStepLink, item) {
+    const nextProcStepLinkId = nextProcStepLink?.id;
+    if (!nextProcStepLinkId) return;
+
+    this._letterService
+      .getPBLetterProcStepLink(nextProcStepLinkId)
+      .subscribe(
+        (rs) => {
+          let result = rs as ApiReturnModel;
+          if (result.code == 0) {
+            const procStepLink = result.data;
+
+            const assignLetters = [
+              {
+                LetterId: item?.letter?.id,
+                nextProcStepLinkId: nextProcStepLinkId,
+              },
+            ];
+
+            if (!procStepLink?.source || !procStepLink?.target) {
+              this.assignCompleteModal.open(nextProcStepLink?.name, assignLetters);
+              return;
+            }
+
+            const procStepId = procStepLink?.target?.id;
+            this._getPBLetterProcStepFinish(
+              procStepId,
+              nextProcStepLink,
+              item,
+              assignLetters
+            );
+          } else {
+            if (!this._authService.checkInvalidResponse(result))
+              this._toastrService.error(result.message);
+          }
+        },
+        (error) => {
+          this._toastrService.error(error.message);
+        }
+      );
+  }
 
   private _getPBLetterProcStep(
     procStepId,
@@ -251,6 +299,44 @@ export class TableBusinessProcessComponent implements OnInit {
       }
     );
   }
+  private _getPBLetterProcStepFinish(
+    procStepId,
+    nextProcStepLink,
+    item,
+    assignLetters
+  ) {
+    this._letterService.getPBLetterProcStep(procStepId).subscribe(
+      (rs) => {
+        let result = rs as ApiReturnModel;
+        if (result.code == 0) {
+          const procStep = result.data;
+          const baseStep = procStep?.baseStep;
+          const isLatest = baseStep?.code === 'LTR_DONE';
+
+          if (isLatest) {
+            this.assignCompleteModal.open(
+              nextProcStepLink?.name,
+              assignLetters,
+              isLatest
+            );
+            return;
+          }
+
+          this._getAssigneePBLetterDocProcStepFinish(
+            nextProcStepLink,
+            item,
+            assignLetters
+          );
+        } else {
+          if (!this._authService.checkInvalidResponse(result))
+            this._toastrService.error(result.message);
+        }
+      },
+      (error) => {
+        this._toastrService.error(error.message);
+      }
+    );
+  }
 
   private _getAssigneePBLetterDocProcStep(
     nextProcStepLink,
@@ -270,6 +356,46 @@ export class TableBusinessProcessComponent implements OnInit {
               assignLetters,
               item,
               this.assignees
+            );
+          } else {
+            if (!this._authService.checkInvalidResponse(result))
+              this._toastrService.error(result.message);
+          }
+        },
+        (error) => {
+          this._toastrService.error(error.message);
+        }
+      );
+  }
+  private _getAssigneePBLetterDocProcStepFinish(
+    nextProcStepLink,
+    item,
+    assignLetters
+  ) {
+    this._letterService
+    this._letterService
+    .getListPagingPBLetterDocProcStep(
+      this.page,
+      this.pageSize,
+      this.sortBy,
+      this.sort,
+      this.searchKey,
+      {
+        isLatest: true,
+        currBaseStepCode: this.currBaseStepCode,
+        prevBaseStepCode: this.prevBaseStepCode,
+        assigneeId: this.currBaseStepCode ? this.userId : null,
+        assignerId: this.prevBaseStepCode ? this.userId : null,
+      }
+    )
+          .subscribe(
+        (rs) => {
+          let result = rs as ApiReturnModel;
+          if (result.code == 0) {
+            this.assignFinishModal.open(
+              nextProcStepLink?.name,
+              assignLetters,
+              item,
             );
           } else {
             if (!this._authService.checkInvalidResponse(result))
@@ -328,6 +454,7 @@ export class TableBusinessProcessComponent implements OnInit {
           } else this._toastrService.success(result.message);
 
           this.assignModal?.close();
+          this.assignFinishModal?.close();
           this.assignCompleteModal?.close();
           this._loadData();
         } else {
@@ -351,6 +478,7 @@ export class TableBusinessProcessComponent implements OnInit {
           } else this._toastrService.success(result.message);
 
           this.assignModal?.close();
+          this.assignFinishModal?.close();
           this.assignCompleteModal?.close();
           this._loadData();
         } else {

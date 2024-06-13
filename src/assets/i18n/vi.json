@@ -46,6 +46,7 @@
     "global_resolve": "Đã xử lý",
     "global_unresolve": "Chưa xử lý",
     "global_pending": "Chờ duyệt",
+    "global_approved": "Đã duyệt",
     "global_false": "Không",
     "global_action": "Thao tác",
     "global_update": "Cập nhật",
