@@ -9,6 +9,7 @@ import { PerfectScrollbarConfigInterface } from 'ngx-perfect-scrollbar';
 import { LayerListService } from '@app/core/services/layerlist/layerlist.service';
 import { LegalService } from '@app/core/services/legal/legal.service';
 import { ObjectFieldShowType } from '@app/shared/enums/object-field-show-type.enum';
+import { saveAs } from 'file-saver';
 
 @Component({
   selector: 'app-form-management',

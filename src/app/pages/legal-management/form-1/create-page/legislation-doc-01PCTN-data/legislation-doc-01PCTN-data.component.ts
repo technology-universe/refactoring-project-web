@@ -22,11 +22,12 @@ export class LegislationDoc01PCTNDataComponent implements OnInit {
   @ViewChild(ConfirmModalComponent) deleteModal: ConfirmModalComponent;
 
   @Input() isCreatePage: boolean = false;
-  @Input() set legislationDoc01PCTNData(value) {
-    this._legislationDoc01PCTNData = value;
+  @Input() docsCode;
+  @Input() set doc01PCTNData(value) {
+    this._doc01PCTNData = value;
   }
-  get legislationDoc01PCTNData() {
-    return this._legislationDoc01PCTNData?.filter((item) => !item.isDeleted);
+  get doc01PCTNData() {
+    return this._doc01PCTNData?.filter((item) => !item.isDeleted);
   }
 
   //#endregion
@@ -37,7 +38,7 @@ export class LegislationDoc01PCTNDataComponent implements OnInit {
 
   //#region Variable
 
-  private _legislationDoc01PCTNData = [];
+  private _doc01PCTNData = [];
 
   scrollbarConfig: PerfectScrollbarConfigInterface = {
     suppressScrollX: false,
@@ -80,13 +81,15 @@ export class LegislationDoc01PCTNDataComponent implements OnInit {
   //#region Event
 
   handleOpenUpdateModal($event, data) {
-    if (!data) return;
-    const docItem = this.getCriteriaElementWithDocData(data);
+    const { criteriaElement, docItem } = data;
+    if (!criteriaElement) return;
+    // const docItem = this.getCriteriaElementWithDocData(data);
     this.actionModal.open(
       this.objFields,
       docItem,
       docItem ? 'update' : 'create',
-      data
+      criteriaElement,
+      this.docsCode
     );
   }
 
@@ -116,7 +119,7 @@ export class LegislationDoc01PCTNDataComponent implements OnInit {
     const id = $event.id;
     if (!id) return;
 
-    const legislationDoc01PCTNData = this._legislationDoc01PCTNData.find(
+    const legislationDoc01PCTNData = this._doc01PCTNData.find(
       (item) => item.id === id
     );
     if (legislationDoc01PCTNData) legislationDoc01PCTNData['isDeleted'] = true;
@@ -127,12 +130,12 @@ export class LegislationDoc01PCTNDataComponent implements OnInit {
     if (!data) return;
 
     if (data.isCreated) {
-      this._legislationDoc01PCTNData.push(data);
+      this._doc01PCTNData.push(data);
     } else {
-      const index = this._legislationDoc01PCTNData.findIndex(
+      const index = this._doc01PCTNData.findIndex(
         (item) => item.id === data.id
       );
-      if (index > -1) this._legislationDoc01PCTNData[index] = data;
+      if (index > -1) this._doc01PCTNData[index] = data;
     }
   }
 
@@ -232,8 +235,17 @@ export class LegislationDoc01PCTNDataComponent implements OnInit {
     return Basic.filterObjFields(objFields, ObjectFieldShowType.List);
   }
 
+  getListCriteriaElementWithDocData() {
+    return this.criteriaElements.map((criteriaElement) => {
+      const docItem = this.doc01PCTNData.find(
+        (docItem) => docItem.criteriaElement?.id === criteriaElement.id
+      );
+      return { criteriaElement, docItem };
+    });
+  }
+
   getCriteriaElementWithDocData(criteriaElement) {
-    const docItem = this.legislationDoc01PCTNData.find(
+    const docItem = this.doc01PCTNData.find(
       (docItem) => docItem.criteriaElement?.id === criteriaElement.id
     );
     return docItem;
@@ -250,6 +262,10 @@ export class LegislationDoc01PCTNDataComponent implements OnInit {
 
   isNumberField(objField) {
     return Basic.isNumberField(objField);
+  }
+
+  customTrackBy(index, item) {
+    return JSON.stringify(item.docItem);
   }
 
   //#endregion

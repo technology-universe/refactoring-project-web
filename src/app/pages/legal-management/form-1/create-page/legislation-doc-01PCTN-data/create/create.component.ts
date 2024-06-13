@@ -52,6 +52,7 @@ export class CreateComponent implements OnInit {
 
   actionType: string = 'create';
   isCreateModal: boolean = true;
+  docsCode: string;
   showingData: any;
   _returnData: object = {};
   objFields: any[] = [];
@@ -87,14 +88,24 @@ export class CreateComponent implements OnInit {
     );
     if (requirementData.isValid) {
       const data = AutoFormProcess.ProcessingDataToObject(this._returnData);
-      data[this.isCreateModal ? 'isCreated' : 'isUpdated'] = true;
-      data['id'] = this.showingData?.id;
-      data['criteriaElement'] = this.criteriaElement;
+      data['criteriaElement'] = {
+        id: this.criteriaElement?.id,
+      };
       if (this.isCreateModal) {
-        this.onActionSuccess.emit(data);
-        this.close();
+        if (this.docsCode) {
+          data['doc'] = {
+            code: this.docsCode,
+          };
+          this._createLegislationDoc01PCTNData(data);
+        } else {
+          data['isCreated'] = true;
+          this.onActionSuccess.emit(data);
+          this.close();
+        }
       } else {
-        this._updateLegislationDoc01PCTNData(this.showingData?.id, data);
+        const dataId = this.showingData?.id;
+        data['id'] = dataId;
+        this._updateLegislationDoc01PCTNData(dataId, data);
       }
     } else {
       let fields = requirementData.invalidFields.join(', ');
@@ -117,6 +128,25 @@ export class CreateComponent implements OnInit {
   //#endregion
 
   //#region Data
+
+  private _createLegislationDoc01PCTNData(data) {
+    this._legalService.createLegislationDoc01PCTNData(data).subscribe(
+      (rs) => {
+        let result = rs as ApiReturnModel;
+        if (result.code == 0) {
+          this._toastrService.success(result.message);
+          this.onActionSuccess.emit(result.data);
+          this.close();
+        } else {
+          if (!this._authService.checkInvalidResponse(result))
+            this._toastrService.error(result.message);
+        }
+      },
+      (error) => {
+        this._toastrService.error(error.message);
+      }
+    );
+  }
 
   private _updateLegislationDoc01PCTNData(id: string, data) {
     this._legalService.updateLegislationDoc01PCTNData(id, data).subscribe(
@@ -141,11 +171,12 @@ export class CreateComponent implements OnInit {
 
   //#region Method
 
-  open(objFields, data: any, actionType: string, criteriaElement) {
+  open(objFields, data: any, actionType: string, criteriaElement, docsCode) {
     this.objFields = objFields;
     this.actionType = actionType;
     this.showingData = data;
     this.criteriaElement = criteriaElement;
+    this.docsCode = docsCode;
     this.checkActionType(this.actionType);
   }
 
@@ -192,6 +223,10 @@ export class CreateComponent implements OnInit {
       this.filterObjFields(),
       []
     );
+    Object.entries(this._returnData).forEach(([key, value]) => {
+      this._returnData[key.toLowerFirstLetter()] = value;
+      delete this._returnData[key];
+    });
   }
 
   checkFirstInputKey(key: string) {

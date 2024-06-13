@@ -11,7 +11,7 @@ const routes: Routes = [
     children: [
       { path: '', component: FormManagementComponent },
       { path: 'create', component: TargetComponent },
-      { path: 'update/:id', component: TargetComponent },
+      { path: 'update/:code/:id', component: TargetComponent },
     ],
   },
 ];

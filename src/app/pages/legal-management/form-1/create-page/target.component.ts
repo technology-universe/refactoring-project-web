@@ -38,7 +38,8 @@ export class TargetComponent implements OnInit {
   scrollbarConfig: PerfectScrollbarConfigInterface = { suppressScrollX: false };
 
   isCreateModal: boolean = true;
-  dataId: string = '';
+  dataId: string;
+  docsCode: string;
   showingData: any;
   _returnData: object = {};
   objFields: any[] = [];
@@ -60,6 +61,7 @@ export class TargetComponent implements OnInit {
     private _layerListService: LayerListService
   ) {
     this._activatedRoute.params.subscribe((data) => {
+      this.docsCode = data.code;
       this.dataId = data.id;
       this.isCreateModal = !this.dataId;
       this._getObjField();
@@ -192,10 +194,17 @@ export class TargetComponent implements OnInit {
             });
 
           forkJoin(createApis).subscribe(
-            (rs) => {
-              this._toastrService.success(
-                this._translateService.instant('global_create_success')
-              );
+            (responses: ApiReturnModel[]) => {
+              const error = responses.find((response) => response.code !== 0);
+              if (!error) {
+                this._toastrService.success(
+                  this._translateService.instant('global_create_success')
+                );
+              } else {
+                this._toastrService.error(
+                  this._translateService.instant(error.message)
+                );
+              }
               this.back();
             },
             (error) => {
@@ -273,7 +282,7 @@ export class TargetComponent implements OnInit {
   //#region Method
 
   back() {
-    this._basicService.backToPreviousPage('form');
+    this._basicService.backToPreviousPage('form-1');
   }
 
   filterNotInputFields() {

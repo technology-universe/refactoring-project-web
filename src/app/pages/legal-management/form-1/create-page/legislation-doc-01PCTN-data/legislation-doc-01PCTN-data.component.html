@@ -66,8 +66,9 @@
           <tbody *ngIf="criteriaElements?.length > 0">
             <tr
               *ngFor="
-                let item of criteriaElements
+                let item of getListCriteriaElementWithDocData()
                   | slice : (page - 1) * pageSize : page * pageSize;
+                trackBy: customTrackBy;
                 let i = index
               "
             >
@@ -91,8 +92,8 @@
                     [objField]="objField"
                     [data]="
                       mergeCriteriaElementWithDocData(
-                        item,
-                        getCriteriaElementWithDocData(item)
+                        item.criteriaElement,
+                        item.docItem
                       )
                     "
                   ></app-content-view>
