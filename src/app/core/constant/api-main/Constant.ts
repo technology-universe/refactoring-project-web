@@ -884,6 +884,9 @@ export const Constant = {
     COMPLAIN_MEETING_MINUTES_DISCUSS_CONTENT_LIST_PAGING: "ComplainMeetingMinutesDiscussContent/listPaging?pageIndex={pageIndex}&pageSize={pageSize}&sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}",
     COMPLAIN_MEETING_MINUTES_DISCUSS_CONTENT_CRUD: "ComplainMeetingMinutesDiscussContent/{id}",
 
+    // Legislation
+    LEGISLATION_EXPORT: "Legislation?doc={docType}&id={docId}",
+
     // LegislationCategories
     LEGISLATION_CATEGORIES_LIST_PAGING: "LegislationCategories/listPaging?pageIndex={pageIndex}&pageSize={pageSize}&sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}",
     LEGISLATION_CATEGORIES_LIST: "LegislationCategories?sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}",
@@ -903,4 +906,14 @@ export const Constant = {
     LEGISLATION_CORRUPTION_CASE_LIST_PAGING: "LegislationCorruptionCases/listPaging?pageIndex={pageIndex}&pageSize={pageSize}&sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}",
     LEGISLATION_CORRUPTION_CASE_LIST: "LegislationCorruptionCases?sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}",
     LEGISLATION_CORRUPTION_CASE_CRUD: "LegislationCorruptionCases/{id}",
+
+    // LegislationDoc01PCTN
+    LEGISLATION_DOC_01PCTN_LIST_PAGING: "LegislationDoc01PCTN/listPaging?pageIndex={pageIndex}&pageSize={pageSize}&sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}",
+    LEGISLATION_DOC_01PCTN_LIST: "LegislationDoc01PCTN?sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}",
+    LEGISLATION_DOC_01PCTN_CRUD: "LegislationDoc01PCTN/{id}",
+
+    // LegislationDoc01PCTNData
+    LEGISLATION_DOC_01PCTN_DATA_LIST_PAGING: "LegislationDoc01PCTNData/listPaging?pageIndex={pageIndex}&pageSize={pageSize}&sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}",
+    LEGISLATION_DOC_01PCTN_DATA_LIST: "LegislationDoc01PCTNData?sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}",
+    LEGISLATION_DOC_01PCTN_DATA_CRUD: "LegislationDoc01PCTNData/{id}",
 }

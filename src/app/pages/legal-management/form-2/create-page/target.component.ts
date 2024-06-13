@@ -1,8 +1,4 @@
-import {
-  Component,
-  Input,
-  OnInit,
-} from '@angular/core';
+import { Component, Input, OnInit } from '@angular/core';
 import { ApiReturnModel } from '@shared/models/global.model';
 import { ToastrService } from 'ngx-toastr';
 import { TranslateService } from '@ngx-translate/core';
@@ -176,7 +172,6 @@ export class TargetComponent implements OnInit {
 
           forkJoin(createApis).subscribe(
             (rs) => {
-              console.log(rs);
               this._toastrService.success(
                 this._translateService.instant('global_create_success')
               );
@@ -202,32 +197,33 @@ export class TargetComponent implements OnInit {
       (rs) => {
         const result = rs as ApiReturnModel;
         if (result.code == 0) {
-          const updateApis = this.legislationCorruptionCases
-            .filter((item) => item.isUpdated || item.isDeleted)
-            .map((item) => {
-              const id = item?.id;
-              if (item.isUpdated) {
-                delete item.isUpdated;
-                return this._updateLegislationCorruptionCases(id, item);
-              }
-              if (item.isDeleted) {
-                delete item.isDeleted;
-                return this._deleteLegislationCorruptionCases(id);
-              }
-            });
+          this._toastrService.success(result.message);
+          this.back();
+          // const updateApis = this.legislationCorruptionCases
+          //   .filter((item) => item.isUpdated || item.isDeleted)
+          //   .map((item) => {
+          //     const id = item?.id;
+          //     if (item.isUpdated) {
+          //       delete item.isUpdated;
+          //       return this._updateLegislationCorruptionCases(id, item);
+          //     }
+          //     if (item.isDeleted) {
+          //       delete item.isDeleted;
+          //       return this._deleteLegislationCorruptionCases(id);
+          //     }
+          //   });
 
-          forkJoin(updateApis).subscribe(
-            (rs) => {
-              console.log(rs);
-              this._toastrService.success(
-                this._translateService.instant('global_update_success')
-              );
-              this.back();
-            },
-            (error) => {
-              this._toastrService.error(error.message);
-            }
-          );
+          // forkJoin(updateApis).subscribe(
+          //   (rs) => {
+          //     this._toastrService.success(
+          //       this._translateService.instant('global_update_success')
+          //     );
+          //     this.back();
+          //   },
+          //   (error) => {
+          //     this._toastrService.error(error.message);
+          //   }
+          // );
         } else {
           if (!this._authService.checkInvalidResponse(result))
             this._toastrService.error(result.message);
@@ -243,13 +239,13 @@ export class TargetComponent implements OnInit {
     return this._legalService.createLegislationCorruptionCases(data);
   }
 
-  private _updateLegislationCorruptionCases(id: string, data) {
-    return this._legalService.updateLegislationCorruptionCases(id, data);
-  }
+  // private _updateLegislationCorruptionCases(id: string, data) {
+  //   return this._legalService.updateLegislationCorruptionCases(id, data);
+  // }
 
-  private _deleteLegislationCorruptionCases(id: string) {
-    return this._legalService.deleteLegislationCorruptionCases(id);
-  }
+  // private _deleteLegislationCorruptionCases(id: string) {
+  //   return this._legalService.deleteLegislationCorruptionCases(id);
+  // }
 
   //#endregion
 

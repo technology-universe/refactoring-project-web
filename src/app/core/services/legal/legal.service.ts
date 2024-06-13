@@ -9,6 +9,7 @@ import { Router, UrlSerializer } from '@angular/router';
 })
 export class LegalService {
   mainApiUrl = environment.MAIN_API_URL;
+  reportApiUrl = environment.REPORT_API_URL;
 
   constructor(
     private http: HttpClient,
@@ -84,7 +85,7 @@ export class LegalService {
     return this.http.get(url);
   }
 
-  getLegislationCategoryById(id: string) {
+  getLegislationCategory(id: string) {
     const url = this.mainApiUrl
       .concat(Constant.LEGISLATION_CATEGORIES_CRUD)
       .replace('{id}', id);
@@ -308,6 +309,14 @@ export class LegalService {
     return this.http.delete(url);
   }
 
+  exportLegislationCorruptionDoc(docType: string, docId: string) {
+    const url = this.reportApiUrl
+      .concat(Constant.LEGISLATION_EXPORT)
+      .replace('{docType}', docType)
+      .replace('{docId}', docId);
+    return this.http.get(url, { responseType: 'blob' });
+  }
+
   //#endregion
 
   //#region LegislationCorruptionCases
@@ -402,6 +411,202 @@ export class LegalService {
   deleteLegislationCorruptionCases(id: string) {
     const url = this.mainApiUrl
       .concat(Constant.LEGISLATION_CORRUPTION_CASE_CRUD)
+      .replace('{id}', id);
+    return this.http.delete(url);
+  }
+
+  //#endregion
+
+  //#region LegislationDoc01PCTN
+
+  getListPagingLegislationDoc01PCTN(
+    pageIndex: number = 1,
+    pageSize: number = 10,
+    sortBy: string,
+    sortOrder: string,
+    searchKey: string,
+    queryParams?: any
+  ) {
+    let url = this.mainApiUrl
+      .concat(Constant.LEGISLATION_DOC_01PCTN_LIST_PAGING)
+      .replace('{pageIndex}', pageIndex?.toString())
+      .replace('{pageSize}', pageSize?.toString())
+      .replace('{sortBy}', sortBy)
+      .replace('{sortOrder}', sortOrder)
+      .replace('{searchKey}', searchKey);
+
+    if (
+      queryParams &&
+      Object.keys(queryParams)?.length > 0 &&
+      Object.values(queryParams)?.filter(
+        (value) => value !== undefined && value !== null
+      )?.length > 0
+    ) {
+      const urlTree = this._router.createUrlTree([''], {
+        queryParams,
+      });
+      const urlTreeSerialize = this._urlSerializer.serialize(urlTree);
+      url = url.concat(
+        urlTreeSerialize.replace('/?', url.indexOf('?') === -1 ? '?' : '&')
+      );
+    }
+
+    return this.http.get(url);
+  }
+
+  getListLegislationDoc01PCTN(
+    sortBy: string,
+    sortOrder: string,
+    searchKey: string,
+    queryParams?: any
+  ) {
+    let url = this.mainApiUrl
+      .concat(Constant.LEGISLATION_DOC_01PCTN_LIST)
+      .replace('{sortBy}', sortBy)
+      .replace('{sortOrder}', sortOrder)
+      .replace('{searchKey}', searchKey);
+
+    if (
+      queryParams &&
+      Object.keys(queryParams)?.length > 0 &&
+      Object.values(queryParams)?.filter(
+        (value) => value !== undefined && value !== null
+      )?.length > 0
+    ) {
+      const urlTree = this._router.createUrlTree([''], {
+        queryParams,
+      });
+      const urlTreeSerialize = this._urlSerializer.serialize(urlTree);
+      url = url.concat(
+        urlTreeSerialize.replace('/?', url.indexOf('?') === -1 ? '?' : '&')
+      );
+    }
+
+    return this.http.get(url);
+  }
+
+  getLegislationDoc01PCTN(id: string) {
+    const url = this.mainApiUrl
+      .concat(Constant.LEGISLATION_DOC_01PCTN_CRUD)
+      .replace('{id}', id);
+    return this.http.get(url);
+  }
+
+  createLegislationDoc01PCTN(data) {
+    const url = this.mainApiUrl
+      .concat(Constant.LEGISLATION_DOC_01PCTN_CRUD)
+      .replace('/{id}', '');
+    return this.http.post(url, data);
+  }
+
+  updateLegislationDoc01PCTN(id: string, data) {
+    const url = this.mainApiUrl
+      .concat(Constant.LEGISLATION_DOC_01PCTN_CRUD)
+      .replace('{id}', id);
+    return this.http.put(url, data);
+  }
+
+  deleteLegislationDoc01PCTN(id: string) {
+    const url = this.mainApiUrl
+      .concat(Constant.LEGISLATION_DOC_01PCTN_CRUD)
+      .replace('{id}', id);
+    return this.http.delete(url);
+  }
+
+  //#endregion
+
+  //#region LegislationDoc01PCTNData
+
+  getListPagingLegislationDoc01PCTNData(
+    pageIndex: number = 1,
+    pageSize: number = 10,
+    sortBy: string,
+    sortOrder: string,
+    searchKey: string,
+    queryParams?: any
+  ) {
+    let url = this.mainApiUrl
+      .concat(Constant.LEGISLATION_DOC_01PCTN_DATA_LIST_PAGING)
+      .replace('{pageIndex}', pageIndex?.toString())
+      .replace('{pageSize}', pageSize?.toString())
+      .replace('{sortBy}', sortBy)
+      .replace('{sortOrder}', sortOrder)
+      .replace('{searchKey}', searchKey);
+
+    if (
+      queryParams &&
+      Object.keys(queryParams)?.length > 0 &&
+      Object.values(queryParams)?.filter(
+        (value) => value !== undefined && value !== null
+      )?.length > 0
+    ) {
+      const urlTree = this._router.createUrlTree([''], {
+        queryParams,
+      });
+      const urlTreeSerialize = this._urlSerializer.serialize(urlTree);
+      url = url.concat(
+        urlTreeSerialize.replace('/?', url.indexOf('?') === -1 ? '?' : '&')
+      );
+    }
+
+    return this.http.get(url);
+  }
+
+  getListLegislationDoc01PCTNData(
+    sortBy: string,
+    sortOrder: string,
+    searchKey: string,
+    queryParams?: any
+  ) {
+    let url = this.mainApiUrl
+      .concat(Constant.LEGISLATION_DOC_01PCTN_DATA_LIST)
+      .replace('{sortBy}', sortBy)
+      .replace('{sortOrder}', sortOrder)
+      .replace('{searchKey}', searchKey);
+
+    if (
+      queryParams &&
+      Object.keys(queryParams)?.length > 0 &&
+      Object.values(queryParams)?.filter(
+        (value) => value !== undefined && value !== null
+      )?.length > 0
+    ) {
+      const urlTree = this._router.createUrlTree([''], {
+        queryParams,
+      });
+      const urlTreeSerialize = this._urlSerializer.serialize(urlTree);
+      url = url.concat(
+        urlTreeSerialize.replace('/?', url.indexOf('?') === -1 ? '?' : '&')
+      );
+    }
+
+    return this.http.get(url);
+  }
+
+  getLegislationDoc01PCTNData(id: string) {
+    const url = this.mainApiUrl
+      .concat(Constant.LEGISLATION_DOC_01PCTN_DATA_CRUD)
+      .replace('{id}', id);
+    return this.http.get(url);
+  }
+
+  createLegislationDoc01PCTNData(data) {
+    const url = this.mainApiUrl
+      .concat(Constant.LEGISLATION_DOC_01PCTN_DATA_CRUD)
+      .replace('/{id}', '');
+    return this.http.post(url, data);
+  }
+
+  updateLegislationDoc01PCTNData(id: string, data) {
+    const url = this.mainApiUrl
+      .concat(Constant.LEGISLATION_DOC_01PCTN_DATA_CRUD)
+      .replace('{id}', id);
+    return this.http.put(url, data);
+  }
+
+  deleteLegislationDoc01PCTNData(id: string) {
+    const url = this.mainApiUrl
+      .concat(Constant.LEGISLATION_DOC_01PCTN_DATA_CRUD)
       .replace('{id}', id);
     return this.http.delete(url);
   }

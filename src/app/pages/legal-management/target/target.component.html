@@ -19,10 +19,9 @@
             <selectbox-w-search
               [data]="categories"
               [searchId]="'selectedCategoryId'"
+              [valueAll]="true"
               [title]="
-                selectedCategory?.name
-                  ? selectedCategory?.name
-                  : 'legal_management-target_management-selectbox_type-placeholder'
+                selectedCategory?.name ? selectedCategory?.name : 'global_all'
               "
               (onSelect)="handleSelectCategory($event)"
             >

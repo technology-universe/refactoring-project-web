@@ -91,7 +91,11 @@ export class FormManagementComponent implements OnInit {
     this.changeUrl();
   }
 
-  handleDownload(item) {}
+  handleExport($event, item) {
+    const { id, code } = item;
+    if (!id || !code) return;
+    this._export('PCTN02', id, code);
+  }
 
   //#endregion
 
@@ -143,6 +147,20 @@ export class FormManagementComponent implements OnInit {
           this._toastrService.error(error.message);
         }
       );
+  }
+
+  private _export(docType: string, docId: string, docCode: string) {
+    this._legalService.exportLegislationCorruptionDoc(docType, docId).subscribe(
+      (rs) => {
+        const name = `${docType}_${docCode}_${new Date()
+          .toISOString()
+          .slice(0, 10)}`;
+        saveAs(rs, name);
+      },
+      (error) => {
+        this._toastrService.error(error.message);
+      }
+    );
   }
 
   //#endregion

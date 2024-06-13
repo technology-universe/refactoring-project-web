@@ -14,7 +14,9 @@ const routes: Routes = [
     path: 'form-1',
     canLoad: [AuthGuard],
     loadChildren: () =>
-      import('./form-1/target.module').then((m) => m.TargetModule),
+      import('./form-1/form-management.module').then(
+        (m) => m.FormManagementModule
+      ),
   },
   {
     path: 'form-2',

@@ -59,7 +59,7 @@
                   <button
                     class="btn btn-action"
                     title="{{ 'global_download' | translate }}"
-                    (click)="handleDownload(item)"
+                    (click)="handleExport($event, item)"
                   >
                     <span class="mdi mdi-download text-success"></span>
                   </button>

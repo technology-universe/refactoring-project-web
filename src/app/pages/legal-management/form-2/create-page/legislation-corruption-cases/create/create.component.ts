@@ -19,6 +19,9 @@ import { AutoFormRegex } from '@core/lib/auto-form-regex';
 import { ModalSize } from '@app/shared/enums/modal-size.enum';
 import { Basic } from '@app/core/lib/basic';
 import { ObjectFieldShowType } from '@app/shared/enums/object-field-show-type.enum';
+import { LegalService } from '@app/core/services/legal/legal.service';
+import { ApiReturnModel } from '@app/shared/models/global.model';
+import { AuthService } from '@app/core/services/auth/auth.service';
 
 @Component({
   selector: 'legislation-corruption-cases-create',
@@ -60,7 +63,9 @@ export class CreateComponent implements OnInit {
   constructor(
     private _modalService: NgbModal,
     private _toastrService: ToastrService,
-    private _translateService: TranslateService
+    private _translateService: TranslateService,
+    private _legalService: LegalService,
+    private _authService: AuthService
   ) {}
 
   //#endregion
@@ -84,7 +89,11 @@ export class CreateComponent implements OnInit {
       data[this.isCreateModal ? 'isCreated' : 'isUpdated'] = true;
       data['id'] = this.showingData?.id;
       this.onActionSuccess.emit(data);
-      this.close();
+      if (this.isCreateModal) {
+        this.close();
+      } else {
+        this._updateLegislationCorruptionCases(this.showingData?.id, data);
+      }
     } else {
       let fields = requirementData.invalidFields.join(', ');
       this._toastrService.error(
@@ -106,6 +115,26 @@ export class CreateComponent implements OnInit {
   //#endregion
 
   //#region Data
+
+  private _updateLegislationCorruptionCases(id: string, data) {
+    return this._legalService
+      .updateLegislationCorruptionCases(id, data)
+      .subscribe(
+        (rs) => {
+          let result = rs as ApiReturnModel;
+          if (result.code == 0) {
+            this._toastrService.success(result.message);
+            this.close();
+          } else {
+            if (!this._authService.checkInvalidResponse(result))
+              this._toastrService.error(result.message);
+          }
+        },
+        (error) => {
+          this._toastrService.error(error.message);
+        }
+      );
+  }
 
   //#endregion
 

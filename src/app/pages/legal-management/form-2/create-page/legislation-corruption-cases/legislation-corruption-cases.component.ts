@@ -8,6 +8,7 @@ import { LayerListService } from '@app/core/services/layerlist/layerlist.service
 import { ObjectFieldShowType } from '@app/shared/enums/object-field-show-type.enum';
 import { CreateComponent } from './create/create.component';
 import { ConfirmModalComponent } from '@app/reused/confirm-modal/confirm-modal.component';
+import { LegalService } from '@app/core/services/legal/legal.service';
 
 @Component({
   selector: 'app-legislation-corruption-cases',
@@ -58,7 +59,8 @@ export class LegislationCorruptionCasesComponent implements OnInit {
   constructor(
     private _authService: AuthService,
     private _toastrService: ToastrService,
-    private _layerListService: LayerListService
+    private _layerListService: LayerListService,
+    private _legalService: LegalService
   ) {}
 
   //#endregion
@@ -96,6 +98,8 @@ export class LegislationCorruptionCasesComponent implements OnInit {
     this.deleteModal.close();
     const id = $event.id;
     if (!id) return;
+
+    this._deleteLegislationCorruptionCases(id);
 
     const legislationCorruptionCase = this._legislationCorruptionCases.find(
       (item) => item.id === id
@@ -140,6 +144,24 @@ export class LegislationCorruptionCasesComponent implements OnInit {
           this._toastrService.error(error.message);
         }
       );
+  }
+
+  private _deleteLegislationCorruptionCases(id: string) {
+    return this._legalService.deleteLegislationCorruptionCases(id).subscribe(
+      (rs) => {
+        let result = rs as ApiReturnModel;
+        if (result.code == 0) {
+          this._toastrService.success(result.message);
+          this.deleteModal.close();
+        } else {
+          if (!this._authService.checkInvalidResponse(result))
+            this._toastrService.error(result.message);
+        }
+      },
+      (error) => {
+        this._toastrService.error(error.message);
+      }
+    );
   }
 
   //#endregion

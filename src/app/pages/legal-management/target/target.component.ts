@@ -113,6 +113,12 @@ export class TargetComponent implements OnInit {
 
   handleSelectCategory($event) {
     const { id, data } = $event;
+
+    if (!data.code) {
+      this._getListLegislationCriteriaElement();
+      return;
+    }
+
     this.data = data?.elements;
     this.total = data?.elements?.length;
   }
@@ -186,6 +192,7 @@ export class TargetComponent implements OnInit {
           let result = rs as ApiReturnModel;
           if (result.code == 0) {
             this.criteriaObjFields = result.data;
+            this._getListLegislationCriteriaElement();
           } else {
             if (!this._authService.checkInvalidResponse(result))
               this._toastrService.error(result.message);
@@ -205,6 +212,26 @@ export class TargetComponent implements OnInit {
           let result = rs as ApiReturnModel;
           if (result.code == 0) {
             this.categories = result.data;
+          } else {
+            if (!this._authService.checkInvalidResponse(result))
+              this._toastrService.error(result.message);
+          }
+        },
+        (error) => {
+          this._toastrService.error(error.message);
+        }
+      );
+  }
+
+  private _getListLegislationCriteriaElement() {
+    this._legalService
+      .getListLegislationCriteriaElement('name', 'asc', '')
+      .subscribe(
+        (rs) => {
+          let result = rs as ApiReturnModel;
+          if (result.code == 0) {
+            this.data = result.data;
+            this.total = this.data.length;
           } else {
             if (!this._authService.checkInvalidResponse(result))
               this._toastrService.error(result.message);
