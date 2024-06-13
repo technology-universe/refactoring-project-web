@@ -113,6 +113,7 @@ export class TargetComponent implements OnInit {
 
   handleSelectCategory($event) {
     const { id, data } = $event;
+    this.selectedCategory = data;
 
     if (!data.code) {
       this._getListLegislationCriteriaElement();
@@ -212,6 +213,17 @@ export class TargetComponent implements OnInit {
           let result = rs as ApiReturnModel;
           if (result.code == 0) {
             this.categories = result.data;
+
+            const selectedCategoryId = this.selectedCategory?.id;
+            if (!selectedCategoryId) {
+              this._getListLegislationCriteriaElement();
+              return;
+            }
+            const selectedCategory = this.categories.find(
+              (category) => category.id === selectedCategoryId
+            );
+            this.data = selectedCategory?.elements;
+            this.total = selectedCategory?.elements?.length;
           } else {
             if (!this._authService.checkInvalidResponse(result))
               this._toastrService.error(result.message);
