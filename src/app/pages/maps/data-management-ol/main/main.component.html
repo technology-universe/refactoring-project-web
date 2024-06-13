@@ -114,7 +114,7 @@
             </button> -->
       <button
         class="btn btn-action"
-        title="{{ 'map-toogle_to_street' | translate }}"
+        title="{{ 'map-toogle_to_imagery' | translate }}"
         *ngIf="basemapType === BASEMAP_TYPE.Map"
         (click)="handleChangeBasemapType(BASEMAP_TYPE.Satellite)"
       >
@@ -128,7 +128,7 @@
       </button>
       <button
         class="btn btn-action"
-        title="{{ 'map-toogle_to_imagery' | translate }}"
+        title="{{ 'map-toogle_to_street' | translate }}"
         *ngIf="basemapType === BASEMAP_TYPE.Satellite"
         (click)="handleChangeBasemapType(BASEMAP_TYPE.Map)"
       >
