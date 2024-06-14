@@ -36,7 +36,7 @@ export class PageFrameComponent implements OnInit {
     this._pubSubService.onSidebarClickSubjectEvent
       .pipe(
         filter((data) => data),
-        distinct(({ name }) => name),
+        // distinct(({ name }) => name),
         observeOn(asyncScheduler),
         takeUntil(this.destroy$)
       )

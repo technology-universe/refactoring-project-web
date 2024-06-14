@@ -35,17 +35,36 @@ import { RestrictStatusType } from '../enums/restrict-status-type.enum';
   styleUrls: ['./sidebar.component.scss'],
 })
 export class SidebarComponent implements OnInit {
+  //#region Input, Output
+
+  @ViewChild(NotifyModalComponent) _notiModal: NotifyModalComponent;
+  @ViewChild('limitModal') _limitInformationModal: ConfirmModalComponent;
+  @ViewChild('provideModal') _provideInformationModal: ConfirmModalComponent;
+  @ViewChild('againstModal') _againstInformationModal: ConfirmModalComponent;
+  @ViewChild(NotificationCenterComponent)
+  _notificationCenter: NotificationCenterComponent;
+
   @Input() set menu(value: SidebarParent[]) {
     this._showMenuData = value;
     if (this._showMenuData?.length) {
       this.configActiveRouterLink();
+      this.configActiveRouterLinkInformation();
     }
   }
   get showMenuData(): SidebarParent[] {
     return this.searchMenuLocal() ?? [];
   }
 
+  //#endregion
+
+  //#region Constant
+
   readonly ENVIRONMENT = environment;
+
+  //#endregion
+
+  //#region Variable
+
   public uiBasicCollapsed = false;
   public samplePagesCollapsed = false;
   appVersion: string = environment.VERSION;
@@ -74,13 +93,6 @@ export class SidebarComponent implements OnInit {
   type: string = 'warning';
   content: string = '';
   title: string = '';
-  @ViewChild(NotifyModalComponent) _notiModal: NotifyModalComponent;
-  @ViewChild('limitModal') _limitInformationModal: ConfirmModalComponent;
-  @ViewChild('provideModal') _provideInformationModal: ConfirmModalComponent;
-  @ViewChild('againstModal') _againstInformationModal: ConfirmModalComponent;
-
-  @ViewChild(NotificationCenterComponent)
-  _notificationCenter: NotificationCenterComponent;
   totalNotifications: number = null;
   notificationInterval: any;
 
@@ -110,6 +122,10 @@ export class SidebarComponent implements OnInit {
     'Sau khi thực hiện thành công, hệ thống sẽ gửi mail về người quản trị để phản đối Bên Kiểm soát dữ liệu cá nhân nhằm ngăn chặn hoặc hạn chế tiết lộ dữ liệu cá nhân hoặc sử dụng cho mục đích quảng cáo, tiếp thị trong vòng 72 giờ!';
   public againstModalType: string = 'sendmail';
 
+  //#endregion
+
+  //#region Constructor
+
   constructor(
     private routerService: Router,
     public translate: TranslateService,
@@ -124,9 +140,11 @@ export class SidebarComponent implements OnInit {
     @Inject(APP_BASE_HREF) public baseHref: string
   ) {
     this.isPOCEnvironment = basicService.isPOCEnvironment();
+
     this.routerService.events.subscribe((val) => {
       if (val instanceof NavigationEnd) {
         this.configActiveRouterLink();
+        this.configActiveRouterLinkInformation();
       }
     });
 
@@ -150,25 +168,9 @@ export class SidebarComponent implements OnInit {
     );
   }
 
-  configActiveRouterLink() {
-    this.activeUrl = this.getMainRouterURL();
-    this.showMenuData.forEach((menu) => {
-      const children = menu.child;
-      menu.isExpand = children.some((child) => this.activeRouterLink(child, 2));
-    });
-  }
+  //#endregion
 
-  getMainRouterURL() {
-    let activeURL = '';
-    let urlOrigin = location.pathname.replace(this.baseHref, '');
-    let urlArr = urlOrigin.split('/');
-    if (urlArr.length >= 3) {
-      activeURL = `/${urlArr[1]}/${urlArr[2]}`;
-    } else {
-      activeURL = urlOrigin;
-    }
-    return activeURL;
-  }
+  //#region Lifecycle Hook
 
   ngOnInit() {
     this.getAllObjClasses();
@@ -187,312 +189,22 @@ export class SidebarComponent implements OnInit {
     this.setHomeUrl();
   }
 
-  ngAfterViewInit() {}
-
   ngOnDestroy() {
     this.subsFromAvatarChange.unsubscribe();
     this.subsFromCollapseMenu.unsubscribe();
     if (this.notificationInterval) clearInterval(this.notificationInterval);
   }
 
-  setHomeUrl() {
-    if (this.authService.isEnt())
-      this.homeUrl = `/${SystemRoutingEnum.ENT_ROLE_HOME}`;
-    else this.homeUrl = `/${SystemRoutingEnum.HOME}`;
-  }
-
-  //#region Check Permission by ObjClass
-  getAllObjClasses() {
-    this.mainService.getListObjClass('', 'asc', 'name', '', 1).subscribe(
-      (rs) => {
-        let result = rs as ApiReturnModel;
-        if (result.code == 0) {
-          this.listObjClasses = result.data as ObjClassModel[];
-          this.getUserPBPermission();
-        } else {
-          if (!this.authService.checkInvalidResponse(result))
-            this.toast.error(result.message);
-        }
-      },
-      (error) => {
-        this.toast.error(error.message);
-      }
-    );
-  }
-
-  getObjClass(code: string) {
-    let oc = new ObjClassModel();
-    for (let obj of this.listObjClasses) {
-      if (code == obj.code) {
-        oc = obj;
-        break;
-      }
-    }
-    return oc;
-  }
-
-  checkPermission(objClass: ObjClassModel) {
-    return this.userPermService.checkPermission(
-      objClass,
-      this._permissionViewType
-    );
-  }
   //#endregion
 
-  //#region User Action & Detail
-  checkImg() {
-    let imgUrl = CacheAll.getCookie(CacheConst.USER_IMAGE);
-    this.avatarUrl = imgUrl;
-    return this.avatarUrl.toLowerCase().match(/\.(jpeg|jpg|gif|png)$/) != null;
-  }
+  //#region Event
 
-  getUsername() {
-    let json = CacheAll.getCookie(CacheConst.USER_DETAIL);
-    if (json) {
-      let userDetail = JSON.parse(
-        Base64.decode(CacheAll.getCookie(CacheConst.USER_DETAIL))
-      );
-      this.userLastname = userDetail.lastName;
-      this.userFirstname = userDetail.firstName;
-    } else {
-      this.userLastname = 'H';
-      this.userFirstname = 'T';
-    }
-  }
-
-  submitLogout() {
-    //clear old cookie
-    this.authService.logout().subscribe(
-      (rs) => {
-        let result = rs as ApiReturnModel;
-        // if (result.code != 0) {
-        //   this.toast.error(result.message);
-        // }
-        const idTokenSSO = CacheAll.getCookie(CacheConst.USER_TOKEN_SSO_ID);
-        const logoutSSOUrl = environment?.LOGOUT_SSO_URL;
-
-        CacheAll.deleteCookie(CacheConst.USER_TOKEN);
-        CacheAll.deleteCookie(CacheConst.USER_TOKEN_SSO);
-        CacheAll.deleteCookie(CacheConst.USER_TOKEN_SSO_ID);
-        CacheAll.deleteCookie(CacheConst.USER_ID);
-        CacheAll.deleteCookie(CacheConst.USER_IMAGE);
-        CacheAll.deleteCookie(CacheConst.USER_DETAIL);
-        CacheAll.deleteCookie(CacheConst.USER_SESSION);
-        CacheAll.deleteCookie(CacheConst.IS_FIRST);
-        CacheAll.deleteCookie(CacheConst.IS_AGREE);
-        CacheAll.deleteCookie(CacheConst.IS_AGREE_NEW);
-
-        if (idTokenSSO && logoutSSOUrl) {
-          const decodeLogoutSSOUrl = decodeURIComponent(logoutSSOUrl);
-          const validLogoutSSOUrl = decodeLogoutSSOUrl
-            ?.replace('{domainUrl}', window?.location?.origin ?? '')
-            ?.replace('{id_token_hint}', idTokenSSO ?? '');
-          window.location.href = validLogoutSSOUrl;
-          return;
-        }
-        this.routerService.navigate(['auth'], { queryParams: {} });
-      },
-      (error) => {
-        this.toast.error(error.message);
-      }
-    );
+  search($event) {
+    this.searchKey = $event.search_string;
   }
 
   hiddenSidebar() {
     this.pubSubService.onSidebarClick(null);
-  }
-
-  checkIsCollapsed() {
-    let bool = CacheAll.getCookie(CacheConst.SIDEBAR_COLLAPSED);
-    if (bool === 'collapsed') return true;
-    else if (bool === 'non-collapsed') return false;
-    else return false;
-  }
-  //#endregion
-
-  //#region Search Menu
-  // searchMenuLocal(str: string) {
-  //   str = str.toLowerCase();
-  //   let returnData = [] as SidebarParent[];
-  //   for (let data of this.sidebarData) {
-  //     if (data.name.toLowerCase().includes(str)) returnData.push(data);
-  //     else if (data.child.length > 0) {
-  //       for (let child of data.child) {
-  //         if (child.name.toLowerCase().includes(str)) {
-  //           data.isExpand = true;
-  //           returnData.push(data);
-  //           break;
-  //         }
-  //       }
-  //     }
-  //   }
-  //   return returnData;
-  // }
-
-  searchMenuLocal() {
-    const searchKey = this.searchKey.toLowerCase();
-    const returnData = [] as SidebarParent[];
-    for (let data of this._showMenuData) {
-      if (data.name.toLowerCase().includes(searchKey)) returnData.push(data);
-      else if (data.child.length > 0) {
-        for (let child of data.child) {
-          if (child.name.toLowerCase().includes(searchKey)) {
-            data.isExpand = true;
-            returnData.push(data);
-            break;
-          }
-        }
-      }
-    }
-    return returnData;
-  }
-
-  search($event) {
-    this.searchKey = $event.search_string;
-    // this.showMenuData = this.searchMenuLocal(this.searchKey);
-  }
-
-  initSearchMenu(divId) {
-    let searchDom = document.getElementById(divId) as HTMLInputElement;
-    searchDom.addEventListener(
-      'keydown',
-      this.delay(function (e) {
-        this.searchKey = searchDom.value;
-        // if (searchDom.value) {
-        //   this.showMenuData = this.searchMenuLocal(searchDom.value);
-        //   return;
-        // } else {
-        //   this.showMenuData = this.sidebarData;
-        // }
-      }, 300).bind(this)
-    );
-  }
-
-  delay(callback, ms) {
-    var timer;
-    return function () {
-      var context = this,
-        args = arguments;
-      clearTimeout(timer);
-      timer = setTimeout(function () {
-        callback.apply(context, args);
-      }, ms || 0);
-    };
-  }
-
-  //#endregion
-
-  //#region for Business Process Step
-  getUserPBPermission() {
-    this.userPermService.getCurrentUserPBPermissionByUserId().subscribe(
-      (rs) => {
-        let result = rs as ApiReturnModel;
-        if (result.code == 0) {
-          this.userBPPermissionData = result.data as UserBPPermissionModel[];
-          for (let data of this.sidebarData) {
-            if (data.routerLink == '/major-handling') {
-              for (let bpPerm of this.userBPPermissionData) {
-                let routing = bpPerm.baseStep
-                  ? bpPerm.baseStep.code.toLowerCase().replace('_', '-')
-                  : '';
-                if (routing)
-                  data.child.push({
-                    name: bpPerm.baseStep.name,
-                    routerLink: '/major-handling/' + routing,
-                  });
-              }
-            }
-          }
-        } else {
-          if (!this.authService.checkInvalidResponse(result))
-            this.toast.error(result.message);
-        }
-      },
-      (error) => {
-        this.toast.error(error.message);
-      }
-    );
-  }
-  //#endregion
-
-  //#region Notification
-  getNotificationLog() {
-    this.notificationService
-      .getListPagingCurrentUserNotificationLog(1, '0')
-      .subscribe(
-        (rs) => {
-          let result = rs as ApiReturnModel;
-          if (result.code == 0) {
-            let data = result.data as ListPagingModel;
-            this.totalNotifications = data.totalElements;
-          } else {
-            if (!this.authService.checkInvalidResponse(result))
-              this.toast.error(result.message);
-          }
-        },
-        (error) => {
-          this.toast.error(error.message);
-        }
-      );
-  }
-
-  formatNumberOfNotification(numberOfNotifications: number): string {
-    let showNum = '';
-    if (numberOfNotifications <= 100) showNum = numberOfNotifications + '';
-    else showNum = '100+';
-    return showNum;
-  }
-
-  openNotificationCenter() {
-    this._notificationCenter.open();
-  }
-
-  onReadNotification() {
-    this.getNotificationLog();
-  }
-
-  activeRouterLink(menu, level: number = 1): boolean {
-    const routerLink = menu.routerLink;
-    if (!routerLink) return;
-
-    const listPartUrl = this.activeUrl.split('/');
-    if (!listPartUrl?.length) return false;
-    const listValidPartUrl = listPartUrl.filter(
-      (partUrl) => partUrl.length > 0
-    );
-    if (!listValidPartUrl?.length) return false;
-
-    const listUrl = [];
-    for (let index = 0; index < listValidPartUrl.length; index++) {
-      if (index === level) break;
-      listUrl.push(listValidPartUrl[index]);
-    }
-    const url = listUrl.join('/');
-    const activeRouterLink = routerLink.startsWith('/')
-      ? routerLink.substring(1)
-      : routerLink.substring(0);
-
-    const result = url === activeRouterLink;
-    if (result) this.pubSubService.onSidebarClick(menu);
-    return result;
-  }
-
-  applicationInfo() {
-    const browserType = this.basicService.detectBrowser();
-    const result =
-      !browserType.startsWith('Chrome') && !browserType.startsWith('Edg')
-        ? this.ENVIRONMENT.BROWSER_INFO
-        : this.ENVIRONMENT.VERSION;
-    return result;
-  }
-
-  isRenderMenu() {
-    if (this.isPOCEnvironment) return true;
-
-    const cookieValue = CacheAll.getCookie(CacheConst.IS_AGREE);
-    if (!cookieValue) return false;
-    const isAgree = Boolean(JSON.parse(cookieValue));
-    return isAgree;
   }
 
   handleLimitInformation($event) {
@@ -566,6 +278,310 @@ export class SidebarComponent implements OnInit {
         this.toast.error(error.message);
       }
     );
+  }
+
+  //#endregion
+
+  //#region Data
+
+  getAllObjClasses() {
+    this.mainService.getListObjClass('', 'asc', 'name', '', 1).subscribe(
+      (rs) => {
+        let result = rs as ApiReturnModel;
+        if (result.code == 0) {
+          this.listObjClasses = result.data as ObjClassModel[];
+          this.getUserPBPermission();
+        } else {
+          if (!this.authService.checkInvalidResponse(result))
+            this.toast.error(result.message);
+        }
+      },
+      (error) => {
+        this.toast.error(error.message);
+      }
+    );
+  }
+
+  submitLogout() {
+    //clear old cookie
+    this.authService.logout().subscribe(
+      (rs) => {
+        let result = rs as ApiReturnModel;
+        // if (result.code != 0) {
+        //   this.toast.error(result.message);
+        // }
+        const idTokenSSO = CacheAll.getCookie(CacheConst.USER_TOKEN_SSO_ID);
+        const logoutSSOUrl = environment?.LOGOUT_SSO_URL;
+
+        CacheAll.deleteCookie(CacheConst.USER_TOKEN);
+        CacheAll.deleteCookie(CacheConst.USER_TOKEN_SSO);
+        CacheAll.deleteCookie(CacheConst.USER_TOKEN_SSO_ID);
+        CacheAll.deleteCookie(CacheConst.USER_ID);
+        CacheAll.deleteCookie(CacheConst.USER_IMAGE);
+        CacheAll.deleteCookie(CacheConst.USER_DETAIL);
+        CacheAll.deleteCookie(CacheConst.USER_SESSION);
+        CacheAll.deleteCookie(CacheConst.IS_FIRST);
+        CacheAll.deleteCookie(CacheConst.IS_AGREE);
+        CacheAll.deleteCookie(CacheConst.IS_AGREE_NEW);
+
+        if (idTokenSSO && logoutSSOUrl) {
+          const decodeLogoutSSOUrl = decodeURIComponent(logoutSSOUrl);
+          const validLogoutSSOUrl = decodeLogoutSSOUrl
+            ?.replace('{domainUrl}', window?.location?.origin ?? '')
+            ?.replace('{id_token_hint}', idTokenSSO ?? '');
+          window.location.href = validLogoutSSOUrl;
+          return;
+        }
+        this.routerService.navigate(['auth'], { queryParams: {} });
+      },
+      (error) => {
+        this.toast.error(error.message);
+      }
+    );
+  }
+
+  getUserPBPermission() {
+    this.userPermService.getCurrentUserPBPermissionByUserId().subscribe(
+      (rs) => {
+        let result = rs as ApiReturnModel;
+        if (result.code == 0) {
+          this.userBPPermissionData = result.data as UserBPPermissionModel[];
+          for (let data of this.sidebarData) {
+            if (data.routerLink == '/major-handling') {
+              for (let bpPerm of this.userBPPermissionData) {
+                let routing = bpPerm.baseStep
+                  ? bpPerm.baseStep.code.toLowerCase().replace('_', '-')
+                  : '';
+                if (routing)
+                  data.child.push({
+                    name: bpPerm.baseStep.name,
+                    routerLink: '/major-handling/' + routing,
+                  });
+              }
+            }
+          }
+        } else {
+          if (!this.authService.checkInvalidResponse(result))
+            this.toast.error(result.message);
+        }
+      },
+      (error) => {
+        this.toast.error(error.message);
+      }
+    );
+  }
+
+  getNotificationLog() {
+    this.notificationService
+      .getListPagingCurrentUserNotificationLog(1, '0')
+      .subscribe(
+        (rs) => {
+          let result = rs as ApiReturnModel;
+          if (result.code == 0) {
+            let data = result.data as ListPagingModel;
+            this.totalNotifications = data.totalElements;
+          } else {
+            if (!this.authService.checkInvalidResponse(result))
+              this.toast.error(result.message);
+          }
+        },
+        (error) => {
+          this.toast.error(error.message);
+        }
+      );
+  }
+
+  //#endregion
+
+  //#region Method
+
+  configActiveRouterLink() {
+    this.activeUrl = this.getMainRouterURL();
+    this.showMenuData.forEach((menu) => {
+      const children = menu.child;
+      menu.isExpand = children.some((child) => this.activeRouterLink(child, 2));
+    });
+  }
+
+  configActiveRouterLinkInformation() {
+    const url = this.getMainRouterURL();
+
+    for (let data of this._showMenuData) {
+      const link = data.routerLink;
+      if ((link.startsWith('/') && link.substring(1) === url) || link === url)
+        this.pubSubService.onSidebarClick(data);
+      else if (data.child.length > 0) {
+        for (let child of data.child) {
+          const childLink = child.routerLink;
+          if (
+            (childLink.startsWith('/') && childLink.substring(1) === url) ||
+            childLink === url
+          )
+            this.pubSubService.onSidebarClick(child);
+        }
+      }
+    }
+  }
+
+  getMainRouterURL() {
+    const urlTree = this.routerService.parseUrl(this.routerService.url);
+    const urlSegments = urlTree.root.children['primary'].segments.map(
+      (segment) => segment.path
+    );
+    const url = urlSegments
+      .slice(0, urlSegments?.length > 2 ? 2 : urlSegments?.length)
+      .join('/');
+    return url;
+  }
+
+  setHomeUrl() {
+    if (this.authService.isEnt())
+      this.homeUrl = `/${SystemRoutingEnum.ENT_ROLE_HOME}`;
+    else this.homeUrl = `/${SystemRoutingEnum.HOME}`;
+  }
+
+  getObjClass(code: string) {
+    let oc = new ObjClassModel();
+    for (let obj of this.listObjClasses) {
+      if (code == obj.code) {
+        oc = obj;
+        break;
+      }
+    }
+    return oc;
+  }
+
+  checkPermission(objClass: ObjClassModel) {
+    return this.userPermService.checkPermission(
+      objClass,
+      this._permissionViewType
+    );
+  }
+
+  checkImg() {
+    let imgUrl = CacheAll.getCookie(CacheConst.USER_IMAGE);
+    this.avatarUrl = imgUrl;
+    return this.avatarUrl.toLowerCase().match(/\.(jpeg|jpg|gif|png)$/) != null;
+  }
+
+  getUsername() {
+    let json = CacheAll.getCookie(CacheConst.USER_DETAIL);
+    if (json) {
+      let userDetail = JSON.parse(
+        Base64.decode(CacheAll.getCookie(CacheConst.USER_DETAIL))
+      );
+      this.userLastname = userDetail.lastName;
+      this.userFirstname = userDetail.firstName;
+    } else {
+      this.userLastname = 'H';
+      this.userFirstname = 'T';
+    }
+  }
+
+  checkIsCollapsed() {
+    let bool = CacheAll.getCookie(CacheConst.SIDEBAR_COLLAPSED);
+    if (bool === 'collapsed') return true;
+    else if (bool === 'non-collapsed') return false;
+    else return false;
+  }
+
+  searchMenuLocal() {
+    const searchKey = this.searchKey.toLowerCase();
+    const returnData = [] as SidebarParent[];
+    for (let data of this._showMenuData) {
+      if (data.name.toLowerCase().includes(searchKey)) returnData.push(data);
+      else if (data.child.length > 0) {
+        for (let child of data.child) {
+          if (child.name.toLowerCase().includes(searchKey)) {
+            data.isExpand = true;
+            returnData.push(data);
+            break;
+          }
+        }
+      }
+    }
+    return returnData;
+  }
+
+  initSearchMenu(divId) {
+    let searchDom = document.getElementById(divId) as HTMLInputElement;
+    searchDom.addEventListener(
+      'keydown',
+      this.delay(function (e) {
+        this.searchKey = searchDom.value;
+      }, 300).bind(this)
+    );
+  }
+
+  delay(callback, ms) {
+    var timer;
+    return function () {
+      var context = this,
+        args = arguments;
+      clearTimeout(timer);
+      timer = setTimeout(function () {
+        callback.apply(context, args);
+      }, ms || 0);
+    };
+  }
+
+  formatNumberOfNotification(numberOfNotifications: number): string {
+    let showNum = '';
+    if (numberOfNotifications <= 100) showNum = numberOfNotifications + '';
+    else showNum = '100+';
+    return showNum;
+  }
+
+  openNotificationCenter() {
+    this._notificationCenter.open();
+  }
+
+  onReadNotification() {
+    this.getNotificationLog();
+  }
+
+  activeRouterLink(menu, level: number = 1): boolean {
+    const routerLink = menu.routerLink;
+    if (!routerLink) return;
+
+    const listPartUrl = this.activeUrl.split('/');
+    if (!listPartUrl?.length) return false;
+    const listValidPartUrl = listPartUrl.filter(
+      (partUrl) => partUrl.length > 0
+    );
+    if (!listValidPartUrl?.length) return false;
+
+    const listUrl = [];
+    for (let index = 0; index < listValidPartUrl.length; index++) {
+      if (index === level) break;
+      listUrl.push(listValidPartUrl[index]);
+    }
+    const url = listUrl.join('/');
+    const activeRouterLink = routerLink.startsWith('/')
+      ? routerLink.substring(1)
+      : routerLink.substring(0);
+
+    const result = url === activeRouterLink;
+    // if (result) this.pubSubService.onSidebarClick(menu);
+    return result;
+  }
+
+  applicationInfo() {
+    const browserType = this.basicService.detectBrowser();
+    const result =
+      !browserType.startsWith('Chrome') && !browserType.startsWith('Edg')
+        ? this.ENVIRONMENT.BROWSER_INFO
+        : this.ENVIRONMENT.VERSION;
+    return result;
+  }
+
+  isRenderMenu() {
+    if (this.isPOCEnvironment) return true;
+
+    const cookieValue = CacheAll.getCookie(CacheConst.IS_AGREE);
+    if (!cookieValue) return false;
+    const isAgree = Boolean(JSON.parse(cookieValue));
+    return isAgree;
   }
 
   //#endregion
