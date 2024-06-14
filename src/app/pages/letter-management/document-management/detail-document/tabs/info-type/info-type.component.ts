@@ -47,7 +47,7 @@ export class InfoTypeComponent implements OnInit {
     objFields: any[] = [];
     _returnData: object = {};
     assignees: any[] = [];
-
+    showButton: boolean;
     //#endregion
 
     //#region Constructor
@@ -312,8 +312,15 @@ export class InfoTypeComponent implements OnInit {
         }
         return false;
     }
-
-    getStyle(styleUI) {
+    checkRoute() {
+        const currentRoute = this._route.url;
+        if (currentRoute.startsWith('/letter-management/submit-department-leader') || (currentRoute.startsWith('/letter-management/letter-handling') && currentRoute.includes('?isAssigned=true'))) {
+          this.showButton = false;
+        } else {
+          this.showButton = true;
+        }
+        return this.showButton
+      }    getStyle(styleUI) {
         const style = JSON.parse(styleUI);
         return style;
     }
