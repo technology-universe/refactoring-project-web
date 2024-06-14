@@ -95,6 +95,7 @@
                 <ng-container *ngFor="let objField of filterObjFields()">
                   <td [ngClass]="{ 'text-center': isNumberField(objField) }">
                     <app-content-view
+                      [isLimittedContentLength]="false"
                       [objField]="objField"
                       [data]="item"
                     ></app-content-view>

@@ -15,6 +15,7 @@ export class ContentViewComponent implements OnInit {
   @Input() data: any;
   @Input() value: any;
   @Input() isDetailPage: boolean = false;
+  @Input() isLimittedContentLength: boolean = true;
 
   //#endregion
 

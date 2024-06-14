@@ -1,6 +1,9 @@
 <ng-container *ngIf="hasValue()">
   <div
-    [ngClass]="{ 'content-view': true, 'detail-view-page': isDetailPage }"
+    [ngClass]="{
+      'content-view': isLimittedContentLength,
+      'detail-view-page': isDetailPage
+    }"
     [title]="renderDisplayValue()"
     [innerHTML]="renderDisplayValue()"
   ></div>
