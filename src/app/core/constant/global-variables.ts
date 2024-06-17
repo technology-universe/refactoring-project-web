@@ -4,6 +4,24 @@ import { environment } from '@env/environment';
 
 @Injectable()
 export class GlobalVariables {
-  public static provinceCode: string = environment.PROVINCE_CODE;
-  public static provinceName: string = environment.PROVINCE_NAME;
+  public static provinceCode: string = decodeURIComponent(
+    environment.PROVINCE_CODE
+  );
+  public static provinceName: string = decodeURIComponent(
+    environment.PROVINCE_NAME
+  );
+  public static information = {
+    name: decodeURIComponent(environment.INFORMATION.INFO_NAME),
+    address: decodeURIComponent(environment.INFORMATION.INFO_ADDRESS),
+    email: decodeURIComponent(environment.INFORMATION.INFO_EMAIL),
+    phone: decodeURIComponent(environment.INFORMATION.INFO_PHONE),
+    logo: decodeURIComponent(environment.INFORMATION.INFO_LOGO),
+    logoTransparent: decodeURIComponent(
+      environment.INFORMATION.INFO_LOGO_TRANSPARENT
+    ),
+  };
+  public static translateJsonText = decodeURIComponent(
+    environment.TRANSLATE_JSON_TEXT
+  );
+  public static WKT = decodeURIComponent(environment.WKT);
 }

@@ -37,7 +37,7 @@ export class AddOnWidgetComponent implements AfterViewInit {
   closeResult: string;
   modalReference: NgbModalRef;
   provinceName = GlobalVariables.provinceName;
-  INFORMATION = environment.INFORMATION;
+  INFORMATION = GlobalVariables.information;
 
   private _isCapturing: boolean = false;
 

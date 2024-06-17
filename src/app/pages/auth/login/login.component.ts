@@ -17,6 +17,7 @@ import { environment } from '@env/environment';
 import { TermsUserLogsService } from '@app/core/services/terms-privacy-policy/terms-user-logs.service';
 import { RoleType } from '@app/shared/enums/role-type.enum';
 import { BasicService } from '@app/core/services/basic/basic.service';
+import { GlobalVariables } from '@app/core/constant/global-variables';
 
 @Component({
   selector: 'app-login',
@@ -24,7 +25,7 @@ import { BasicService } from '@app/core/services/basic/basic.service';
   styleUrls: ['./login.component.scss'],
 })
 export class LoginComponent implements OnInit {
-  readonly INFORMATION = environment.INFORMATION;
+  readonly INFORMATION = GlobalVariables.information;
 
   //form login
   loginForm: LoginModel;

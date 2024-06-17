@@ -24,6 +24,7 @@ import { MapLib } from '@app/core/lib/map';
 import { TranslateService } from '@ngx-translate/core';
 import { ToastrService } from 'ngx-toastr';
 import { environment } from '@env/environment';
+import { GlobalVariables } from '@app/core/constant/global-variables';
 
 @Component({
   selector: 'map',
@@ -256,7 +257,7 @@ export class MapComponent implements AfterViewInit {
       }
 
       if (msg) {
-        msg = msg.replace('{provinceName}', environment.PROVINCE_NAME);
+        msg = msg.replace('{provinceName}', GlobalVariables.provinceName);
         this._toastrService.warning(msg);
         drawCreateSource.removeFeature(feature);
         return;
