@@ -91,7 +91,13 @@ export class TargetComponent implements OnInit {
     if (requirementData.isValid) {
       const data = AutoFormProcess.ProcessingDataToObject(this._returnData);
       if (this.isCreateModal) {
-        data['doc01PCTNData'] = [];
+        const createDoc01PCTNData = this.doc01PCTNData
+          .filter((item) => item.isCreated)
+          .map((item) => {
+            delete item.isCreated;
+            return item;
+          });
+        data['doc01PCTNData'] = createDoc01PCTNData;
         this._create(data);
       } else {
         this._update(this.dataId, data);
@@ -181,36 +187,36 @@ export class TargetComponent implements OnInit {
       (rs) => {
         const result = rs as ApiReturnModel;
         if (result.code == 0) {
-          const createApis = this.doc01PCTNData
-            .filter((item) => item.isCreated)
-            .map((item) => {
-              if (!item.isCreated) return;
-
-              item.doc = {
-                code: result.data?.code,
-              };
-              delete item.isCreated;
-              return this._createLegislationDoc01PCTNData(item);
-            });
-
-          forkJoin(createApis).subscribe(
-            (responses: ApiReturnModel[]) => {
-              const error = responses.find((response) => response.code !== 0);
-              if (!error) {
-                this._toastrService.success(
-                  this._translateService.instant('global_create_success')
-                );
-              } else {
-                this._toastrService.error(
-                  this._translateService.instant(error.message)
-                );
-              }
-              this.back();
-            },
-            (error) => {
-              this._toastrService.error(error.message);
-            }
-          );
+          this._toastrService.success(result.message);
+          this.back();
+          // const createApis = this.doc01PCTNData
+          //   .filter((item) => item.isCreated)
+          //   .map((item) => {
+          //     if (!item.isCreated) return;
+          //     item.doc = {
+          //       code: result.data?.code,
+          //     };
+          //     delete item.isCreated;
+          //     return this._createLegislationDoc01PCTNData(item);
+          //   });
+          // forkJoin(createApis).subscribe(
+          //   (responses: ApiReturnModel[]) => {
+          //     const error = responses.find((response) => response.code !== 0);
+          //     if (!error) {
+          //       this._toastrService.success(
+          //         this._translateService.instant('global_create_success')
+          //       );
+          //     } else {
+          //       this._toastrService.error(
+          //         this._translateService.instant(error.message)
+          //       );
+          //     }
+          //     this.back();
+          //   },
+          //   (error) => {
+          //     this._toastrService.error(error.message);
+          //   }
+          // );
         } else {
           if (!this._authService.checkInvalidResponse(result))
             this._toastrService.error(result.message);

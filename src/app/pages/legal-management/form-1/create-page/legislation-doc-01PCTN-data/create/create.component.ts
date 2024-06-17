@@ -104,8 +104,14 @@ export class CreateComponent implements OnInit {
         }
       } else {
         const dataId = this.showingData?.id;
-        data['id'] = dataId;
-        this._updateLegislationDoc01PCTNData(dataId, data);
+        if (!dataId) {
+          data['isCreated'] = true;
+          this.onActionSuccess.emit(data);
+          this.close();
+        } else {
+          data['id'] = dataId;
+          this._updateLegislationDoc01PCTNData(dataId, data);
+        }
       }
     } else {
       let fields = requirementData.invalidFields.join(', ');
@@ -134,7 +140,7 @@ export class CreateComponent implements OnInit {
       (rs) => {
         let result = rs as ApiReturnModel;
         if (result.code == 0) {
-          this._toastrService.success(result.message);
+          // this._toastrService.success(result.message);
           this.onActionSuccess.emit(result.data);
           this.close();
         } else {
@@ -153,7 +159,7 @@ export class CreateComponent implements OnInit {
       (rs) => {
         let result = rs as ApiReturnModel;
         if (result.code == 0) {
-          this._toastrService.success(result.message);
+          // this._toastrService.success(result.message);
           this.onActionSuccess.emit(result.data);
           this.close();
         } else {
