@@ -1,6 +1,6 @@
 <h4 class="">{{ "information-type" | translate }}</h4>
 <div *ngIf="objFields" class="popup-content">
-    <auto-form [data]="_returnData" [isCreatePage]="isCreatePage" (onFormChange)="handleFormChange($event)"></auto-form>
+    <auto-form [data]="_returnData" [isCreatePage]="isCreatePage" [isReadOnly]="!showButton" (onFormChange)="handleFormChange($event)"></auto-form>
 </div>
 <div class="d-flex align-items-center" *ngIf="checkRoute()">
     <button class="btn btn-success" style="display: block; margin-left: auto" [disabled]="isDisabled()"

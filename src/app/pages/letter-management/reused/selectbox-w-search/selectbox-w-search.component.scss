@@ -1,6 +1,6 @@
 .custom-dropdown-menu {
     width: 100%;
-    
+
     .dropdown-menu-toggle {
         padding: 8px 8px 8px 10px;
         background-color: #fff;
@@ -13,10 +13,10 @@
         white-space: nowrap;
         width: 100% !important;
         .dropdown-icon {
-            position: absolute; 
-            right: 5px; 
-            top: 20%; 
-            font-size: 1rem!important; 
+            position: absolute;
+            right: 5px;
+            top: 20%;
+            font-size: 1rem!important;
             color: #ccc;
             &:hover {
                 color: black;
@@ -61,11 +61,14 @@
 }
 
 .text-overflow {
-    width: calc(100% - 10px)!important;
+    width: calc(100% - 10px) !important;
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
 }
 
 .perf-scrollbar{
-    max-height: 300px!important; 
+    max-height: 300px!important;
 }
 .mdi{
     line-height: 20px !important;
