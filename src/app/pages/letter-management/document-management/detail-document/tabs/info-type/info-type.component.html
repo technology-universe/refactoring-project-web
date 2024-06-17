@@ -9,7 +9,7 @@
         {{ "global_save" | translate }}
     </button>
     <div *ngIf="checkLetterHandling()">
-            <button class="btn btn-success" style="display: block; margin-left: auto" style="background-color:blue;" (click)="
+            <button class="btn btn-success" style="display: block; margin-left: auto" (click)="
                   handleOpenAssignModal($event, letter?.nextProcStepLink, letter)
                   ">
                   <span
