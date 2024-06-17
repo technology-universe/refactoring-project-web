@@ -8,7 +8,7 @@ import { environment } from "@env/environment";
     providedIn: "root",
 })
 export class LetterService {
-    mainApiUrl = environment.MAIN_API_URL;
+    pbApiUrl = environment.PB_API_URL;
 
     constructor(
         private http: HttpClient,
@@ -26,7 +26,7 @@ export class LetterService {
         searchKey: string,
         queryParams?: any
     ) {
-        let url = this.mainApiUrl
+        let url = this.pbApiUrl
             .concat(Constant.LETTER_APPLICANT_LIST_PAGING)
             .replace("{pageIndex}", pageIndex?.toString())
             .replace("{pageSize}", pageSize?.toString())
@@ -62,7 +62,7 @@ export class LetterService {
         searchKey: string,
         queryParams?: any
     ) {
-        let url = this.mainApiUrl
+        let url = this.pbApiUrl
             .concat(Constant.LETTER_APPLICANT_LIST)
             .replace("{sortBy}", sortBy)
             .replace("{sortOrder}", sortOrder)
@@ -91,21 +91,21 @@ export class LetterService {
     }
 
     createLetterApplicant(data) {
-        const url = this.mainApiUrl
+        const url = this.pbApiUrl
             .concat(Constant.LETTER_APPLICANT_CRUD)
             .replace("/{id}", "");
         return this.http.post(url, data);
     }
 
     updateLetterApplicant(id: string, data) {
-        const url = this.mainApiUrl
+        const url = this.pbApiUrl
             .concat(Constant.LETTER_APPLICANT_CRUD)
             .replace("{id}", id);
         return this.http.put(url, data);
     }
 
     deleteLetterApplicant(id: string) {
-        const url = this.mainApiUrl
+        const url = this.pbApiUrl
             .concat(Constant.LETTER_APPLICANT_CRUD)
             .replace("{id}", id);
         return this.http.delete(url);
@@ -120,7 +120,7 @@ export class LetterService {
         searchKey: string,
         queryParams?: any
     ) {
-        let url = this.mainApiUrl
+        let url = this.pbApiUrl
             .concat(Constant.PB_LETTER_LIST_PAGING)
             .replace("{pageIndex}", pageIndex?.toString())
             .replace("{pageSize}", pageSize?.toString())
@@ -156,7 +156,7 @@ export class LetterService {
         searchKey: string,
         queryParams?: any
     ) {
-        let url = this.mainApiUrl
+        let url = this.pbApiUrl
             .concat(Constant.PB_LETTER_LIST)
             .replace("{sortBy}", sortBy)
             .replace("{sortOrder}", sortOrder)
@@ -185,28 +185,28 @@ export class LetterService {
     }
 
     getPBLetter(id: string) {
-        const url = this.mainApiUrl
+        const url = this.pbApiUrl
             .concat(Constant.PB_LETTER_CRUD)
             .replace("{id}", id);
         return this.http.get(url);
     }
 
     createPBLetter(data) {
-        const url = this.mainApiUrl
+        const url = this.pbApiUrl
             .concat(Constant.PB_LETTER_CRUD)
             .replace("/{id}", "");
         return this.http.post(url, data);
     }
 
     updatePBLetter(id: string, data) {
-        const url = this.mainApiUrl
+        const url = this.pbApiUrl
             .concat(Constant.PB_LETTER_CRUD)
             .replace("{id}", id);
         return this.http.put(url, data);
     }
 
     deletePBLetter(id: string) {
-        const url = this.mainApiUrl
+        const url = this.pbApiUrl
             .concat(Constant.PB_LETTER_CRUD)
             .replace("{id}", id);
         return this.http.delete(url);
@@ -223,7 +223,7 @@ export class LetterService {
         searchKey: string,
         queryParams?: any
     ) {
-        let url = this.mainApiUrl
+        let url = this.pbApiUrl
             .concat(Constant.PB_LETTER_PROC_STEP_LIST_PAGING)
             .replace("{pageIndex}", pageIndex?.toString())
             .replace("{pageSize}", pageSize?.toString())
@@ -259,7 +259,7 @@ export class LetterService {
         searchKey: string,
         queryParams?: any
     ) {
-        let url = this.mainApiUrl
+        let url = this.pbApiUrl
             .concat(Constant.PB_LETTER_PROC_STEP_LIST)
             .replace("{sortBy}", sortBy)
             .replace("{sortOrder}", sortOrder)
@@ -288,28 +288,28 @@ export class LetterService {
     }
 
     getPBLetterProcStep(id: string) {
-        const url = this.mainApiUrl
+        const url = this.pbApiUrl
             .concat(Constant.PB_LETTER_PROC_STEP_CRUD)
             .replace("{id}", id);
         return this.http.get(url);
     }
 
     createPBLetterProcStep(data) {
-        const url = this.mainApiUrl
+        const url = this.pbApiUrl
             .concat(Constant.PB_LETTER_PROC_STEP_CRUD)
             .replace("/{id}", "");
         return this.http.post(url, data);
     }
 
     updatePBLetterProcStep(id: string, data) {
-        const url = this.mainApiUrl
+        const url = this.pbApiUrl
             .concat(Constant.PB_LETTER_PROC_STEP_CRUD)
             .replace("{id}", id);
         return this.http.put(url, data);
     }
 
     deletePBLetterProcStep(id: string) {
-        const url = this.mainApiUrl
+        const url = this.pbApiUrl
             .concat(Constant.PB_LETTER_PROC_STEP_CRUD)
             .replace("{id}", id);
         return this.http.delete(url);
@@ -327,7 +327,7 @@ export class LetterService {
         searchKey: string,
         queryParams?: any
     ) {
-        let url = this.mainApiUrl
+        let url = this.pbApiUrl
             .concat(Constant.PB_LETTER_BASE_STEP_LIST_PAGING)
             .replace("{pageIndex}", pageIndex?.toString())
             .replace("{pageSize}", pageSize?.toString())
@@ -363,7 +363,7 @@ export class LetterService {
         searchKey: string,
         queryParams?: any
     ) {
-        let url = this.mainApiUrl
+        let url = this.pbApiUrl
             .concat(Constant.PB_LETTER_BASE_STEP_LIST)
             .replace("{sortBy}", sortBy)
             .replace("{sortOrder}", sortOrder)
@@ -392,21 +392,21 @@ export class LetterService {
     }
 
     createPBLetterBaseStep(data) {
-        const url = this.mainApiUrl
+        const url = this.pbApiUrl
             .concat(Constant.PB_LETTER_BASE_STEP_CRUD)
             .replace("/{id}", "");
         return this.http.post(url, data);
     }
 
     updatePBLetterBaseStep(id: string, data) {
-        const url = this.mainApiUrl
+        const url = this.pbApiUrl
             .concat(Constant.PB_LETTER_BASE_STEP_CRUD)
             .replace("{id}", id);
         return this.http.put(url, data);
     }
 
     deletePBLetterBaseStep(id: string) {
-        const url = this.mainApiUrl
+        const url = this.pbApiUrl
             .concat(Constant.PB_LETTER_BASE_STEP_CRUD)
             .replace("{id}", id);
         return this.http.delete(url);
@@ -423,7 +423,7 @@ export class LetterService {
         searchKey: string,
         queryParams?: any
     ) {
-        let url = this.mainApiUrl
+        let url = this.pbApiUrl
             .concat(Constant.PB_LETTER_PROC_STEP_LINK_LIST_PAGING)
             .replace("{pageIndex}", pageIndex?.toString())
             .replace("{pageSize}", pageSize?.toString())
@@ -459,7 +459,7 @@ export class LetterService {
         searchKey: string,
         queryParams?: any
     ) {
-        let url = this.mainApiUrl
+        let url = this.pbApiUrl
             .concat(Constant.PB_LETTER_PROC_STEP_LINK_LIST)
             .replace("{sortBy}", sortBy)
             .replace("{sortOrder}", sortOrder)
@@ -488,28 +488,28 @@ export class LetterService {
     }
 
     getPBLetterProcStepLink(id: string) {
-        const url = this.mainApiUrl
+        const url = this.pbApiUrl
             .concat(Constant.PB_LETTER_PROC_STEP_LINK_CRUD)
             .replace("{id}", id);
         return this.http.get(url);
     }
 
     createPBLetterProcStepLink(data) {
-        const url = this.mainApiUrl
+        const url = this.pbApiUrl
             .concat(Constant.PB_LETTER_PROC_STEP_LINK_CRUD)
             .replace("/{id}", "");
         return this.http.post(url, data);
     }
 
     updatePBLetterProcStepLink(id: string, data) {
-        const url = this.mainApiUrl
+        const url = this.pbApiUrl
             .concat(Constant.PB_LETTER_PROC_STEP_LINK_CRUD)
             .replace("{id}", id);
         return this.http.put(url, data);
     }
 
     deletePBLetterProcStepLink(id: string) {
-        const url = this.mainApiUrl
+        const url = this.pbApiUrl
             .concat(Constant.PB_LETTER_PROC_STEP_LINK_CRUD)
             .replace("{id}", id);
         return this.http.delete(url);
@@ -526,7 +526,7 @@ export class LetterService {
         searchKey: string,
         queryParams?: any
     ) {
-        let url = this.mainApiUrl
+        let url = this.pbApiUrl
             .concat(Constant.PB_LETTER_PROC_STEP_USER_LIST_PAGING)
             .replace("{pageIndex}", pageIndex?.toString())
             .replace("{pageSize}", pageSize?.toString())
@@ -562,7 +562,7 @@ export class LetterService {
         searchKey: string,
         queryParams?: any
     ) {
-        let url = this.mainApiUrl
+        let url = this.pbApiUrl
             .concat(Constant.PB_LETTER_PROC_STEP_USER_LIST)
             .replace("{sortBy}", sortBy)
             .replace("{sortOrder}", sortOrder)
@@ -591,21 +591,21 @@ export class LetterService {
     }
 
     createPBLetterBaseStepUser(data) {
-        const url = this.mainApiUrl
+        const url = this.pbApiUrl
             .concat(Constant.PB_LETTER_PROC_STEP_USER_CRUD)
             .replace("/{id}", "");
         return this.http.post(url, data);
     }
 
     updatePBLetterBaseStepUser(id: string, data) {
-        const url = this.mainApiUrl
+        const url = this.pbApiUrl
             .concat(Constant.PB_LETTER_PROC_STEP_USER_CRUD)
             .replace("{id}", id);
         return this.http.put(url, data);
     }
 
     deletePBLetterBaseStepUser(id: string) {
-        const url = this.mainApiUrl
+        const url = this.pbApiUrl
             .concat(Constant.PB_LETTER_PROC_STEP_USER_CRUD)
             .replace("{id}", id);
         return this.http.delete(url);
@@ -622,7 +622,7 @@ export class LetterService {
         searchKey: string,
         queryParams?: any
     ) {
-        let url = this.mainApiUrl
+        let url = this.pbApiUrl
             .concat(Constant.PB_LETTER_DOC_PROC_STEP_LIST_PAGING)
             .replace("{pageIndex}", pageIndex?.toString())
             .replace("{pageSize}", pageSize?.toString())
@@ -658,7 +658,7 @@ export class LetterService {
         searchKey: string,
         queryParams?: any
     ) {
-        let url = this.mainApiUrl
+        let url = this.pbApiUrl
             .concat(Constant.PB_LETTER_DOC_PROC_STEP_LIST)
             .replace("{sortBy}", sortBy)
             .replace("{sortOrder}", sortOrder)
@@ -687,49 +687,49 @@ export class LetterService {
     }
 
     getPBLetterDocProcStep(id: string) {
-        const url = this.mainApiUrl
+        const url = this.pbApiUrl
             .concat(Constant.PB_LETTER_DOC_PROC_STEP_CRUD)
             .replace("{id}", id);
         return this.http.get(url);
     }
 
     createPBLetterDocProcStep(data) {
-        const url = this.mainApiUrl
+        const url = this.pbApiUrl
             .concat(Constant.PB_LETTER_DOC_PROC_STEP_CRUD)
             .replace("/{id}", "");
         return this.http.post(url, data);
     }
 
     updatePBLetterDocProcStep(id: string, data) {
-        const url = this.mainApiUrl
+        const url = this.pbApiUrl
             .concat(Constant.PB_LETTER_DOC_PROC_STEP_CRUD)
             .replace("{id}", id);
         return this.http.put(url, data);
     }
 
     deletePBLetterDocProcStep(id: string) {
-        const url = this.mainApiUrl
+        const url = this.pbApiUrl
             .concat(Constant.PB_LETTER_DOC_PROC_STEP_CRUD)
             .replace("{id}", id);
         return this.http.delete(url);
     }
 
     getAssigneePBLetterDocProcStep(nextProcStepLinkId: string) {
-        const url = this.mainApiUrl
+        const url = this.pbApiUrl
             .concat(Constant.PB_LETTER_DOC_PROC_STEP_GET_ASSIGNEES)
             .replace("{nextProcStepLinkId}", nextProcStepLinkId);
         return this.http.get(url);
     }
 
     assignPBLetterDocProcStep(data) {
-        const url = this.mainApiUrl.concat(
+        const url = this.pbApiUrl.concat(
             Constant.PB_LETTER_DOC_PROC_STEP_ASSIGN
         );
         return this.http.post(url, data);
     }
 
     acceptPBLetterDocProcStep(data) {
-        const url = this.mainApiUrl.concat(
+        const url = this.pbApiUrl.concat(
             Constant.PB_LETTER_DOC_PROC_STEP_ACCEPT
         );
         return this.http.post(url, data);

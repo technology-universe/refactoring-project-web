@@ -1,68 +1,68 @@
 import { Component, Input, OnInit } from '@angular/core';
 import { Basic } from '@app/core/lib/basic';
 import { FormatDatePipe } from '@app/pages/major-handling/shared/services/format-date.pipe';
+import { ObjectFieldShowType } from '@app/shared/enums/object-field-show-type.enum';
 import { PerfectScrollbarConfigInterface } from 'ngx-perfect-scrollbar';
 
 @Component({
   selector: 'app-info-general',
   templateUrl: './info-general.component.html',
   styleUrls: ['./info-general.component.scss'],
-  providers: [FormatDatePipe]
+  providers: [FormatDatePipe],
 })
 export class InfoGeneralComponent implements OnInit {
-//#region Input, Output
+  //#region Input, Output
 
-@Input() letter: any;
-@Input() objFields: any[] = [];
-@Input() selectedLetterId: string = '';
-@Input() PBLetterDocProcSteps: any[] = [];
+  @Input() letter: any;
+  @Input() objFields: any[] = [];
+  @Input() selectedLetterId: string = '';
+  @Input() PBLetterDocProcSteps: any[] = [];
 
-//#endregion
+  //#endregion
 
-//#region Constant
+  //#region Constant
 
-//#endregion
+  //#endregion
 
-//#region Variable
+  //#region Variable
 
-scrollbarConfig: PerfectScrollbarConfigInterface = { suppressScrollX: false };
+  scrollbarConfig: PerfectScrollbarConfigInterface = { suppressScrollX: false };
 
-//#endregion
+  //#endregion
 
-//#region Constructor
+  //#region Constructor
 
-constructor() {}
+  constructor() {}
 
-//#endregion
+  //#endregion
 
-//#region Lifecycle Hook
+  //#region Lifecycle Hook
 
-ngOnInit(): void {}
+  ngOnInit(): void {}
 
-//#endregion
+  //#endregion
 
-//#region Event
+  //#region Event
 
-//#endregion
+  //#endregion
 
-//#region Data
+  //#region Data
 
-//#endregion
+  //#endregion
 
-//#region Method
+  //#region Method
 
-filterObjFields() {
-    let desiredFields = ['Name', 'ReceivedDatetime', 'CreatedDate', 'ContentSummary'];
-  return Basic.filterObjFields(this.objFields, desiredFields);
-}
+  filterObjFields() {
+    return Basic.filterObjFields(this.objFields, ObjectFieldShowType.View);
+  }
 
-getItem(item, fieldCode) {
-  return item?.[Basic.lowercaseFirstLetter(fieldCode)] ?? '';
-}
+  getItem(item, fieldCode) {
+    return item?.[Basic.lowercaseFirstLetter(fieldCode)] ?? '';
+  }
 
-isNumber(value) {
-  return !isNaN(value);
-}
+  isNumber(value) {
+    return !isNaN(value);
+  }
 
-//#endregion
+  //#endregion
 }

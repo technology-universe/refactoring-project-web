@@ -1,4 +1,10 @@
-import { Component, Input, OnInit, TemplateRef, ViewChild } from '@angular/core';
+import {
+  Component,
+  Input,
+  OnInit,
+  TemplateRef,
+  ViewChild,
+} from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router';
 import { CacheConst } from '@app/core/constant/AnyConstant';
 import { Basic } from '@app/core/lib/basic';
@@ -11,6 +17,7 @@ import { LetterModalAssignCompleteComponent } from '@app/pages/letter-management
 import { ModalAssignFinishComponent } from '@app/pages/letter-management/reused/modal-assign-finish/modal-assign-finish.component';
 import { LetterModalAssignComponent } from '@app/pages/letter-management/reused/modal-assign/modal-assign.component';
 import { ConfirmModalComponent } from '@app/reused/confirm-modal/confirm-modal.component';
+import { ObjectFieldShowType } from '@app/shared/enums/object-field-show-type.enum';
 import { ApiReturnModel } from '@app/shared/models/global.model';
 import { PerfectScrollbarConfigInterface } from 'ngx-perfect-scrollbar';
 import { ToastrService } from 'ngx-toastr';
@@ -18,10 +25,9 @@ import { ToastrService } from 'ngx-toastr';
 @Component({
   selector: 'app-table-business-process',
   templateUrl: './table-business-process.component.html',
-  styleUrls: ['./table-business-process.component.scss']
+  styleUrls: ['./table-business-process.component.scss'],
 })
 export class TableBusinessProcessComponent implements OnInit {
-
   //#region Input, Output
 
   @ViewChild(ConfirmModalComponent) rejectModal;
@@ -115,12 +121,7 @@ export class TableBusinessProcessComponent implements OnInit {
     const PBLetterDocProcStepId = item?.id;
     const PBLetterId = item?.letter?.id;
     this._routerService.navigate(
-      [
-        currentUrl,
-        'document-management',
-        PBLetterDocProcStepId,
-        PBLetterId,
-      ],
+      [currentUrl, 'document-management', PBLetterDocProcStepId, PBLetterId],
       {
         queryParams: {
           isAssigned: this.currentTab !== 'unassigned',
@@ -182,83 +183,85 @@ export class TableBusinessProcessComponent implements OnInit {
     const nextProcStepLinkId = nextProcStepLink?.id;
     if (!nextProcStepLinkId) return;
 
-    this._letterService
-      .getPBLetterProcStepLink(nextProcStepLinkId)
-      .subscribe(
-        (rs) => {
-          let result = rs as ApiReturnModel;
-          if (result.code == 0) {
-            const procStepLink = result.data;
+    this._letterService.getPBLetterProcStepLink(nextProcStepLinkId).subscribe(
+      (rs) => {
+        let result = rs as ApiReturnModel;
+        if (result.code == 0) {
+          const procStepLink = result.data;
 
-            const assignLetters = [
-              {
-                LetterId: item?.letter?.id,
-                nextProcStepLinkId: nextProcStepLinkId,
-              },
-            ];
+          const assignLetters = [
+            {
+              LetterId: item?.letter?.id,
+              nextProcStepLinkId: nextProcStepLinkId,
+            },
+          ];
 
-            if (!procStepLink?.source || !procStepLink?.target) {
-              this.assignCompleteModal.open(nextProcStepLink?.name, assignLetters);
-              return;
-            }
-
-            const procStepId = procStepLink?.target?.id;
-            this._getPBLetterProcStep(
-              procStepId,
-              nextProcStepLink,
-              item,
+          if (!procStepLink?.source || !procStepLink?.target) {
+            this.assignCompleteModal.open(
+              nextProcStepLink?.name,
               assignLetters
             );
-          } else {
-            if (!this._authService.checkInvalidResponse(result))
-              this._toastrService.error(result.message);
+            return;
           }
-        },
-        (error) => {
-          this._toastrService.error(error.message);
+
+          const procStepId = procStepLink?.target?.id;
+          this._getPBLetterProcStep(
+            procStepId,
+            nextProcStepLink,
+            item,
+            assignLetters
+          );
+        } else {
+          if (!this._authService.checkInvalidResponse(result))
+            this._toastrService.error(result.message);
         }
-      );
+      },
+      (error) => {
+        this._toastrService.error(error.message);
+      }
+    );
   }
   private _getPBLetterProcStepLinkFinish(nextProcStepLink, item) {
     const nextProcStepLinkId = nextProcStepLink?.id;
     if (!nextProcStepLinkId) return;
 
-    this._letterService
-      .getPBLetterProcStepLink(nextProcStepLinkId)
-      .subscribe(
-        (rs) => {
-          let result = rs as ApiReturnModel;
-          if (result.code == 0) {
-            const procStepLink = result.data;
+    this._letterService.getPBLetterProcStepLink(nextProcStepLinkId).subscribe(
+      (rs) => {
+        let result = rs as ApiReturnModel;
+        if (result.code == 0) {
+          const procStepLink = result.data;
 
-            const assignLetters = [
-              {
-                LetterId: item?.letter?.id,
-                nextProcStepLinkId: nextProcStepLinkId,
-              },
-            ];
+          const assignLetters = [
+            {
+              LetterId: item?.letter?.id,
+              nextProcStepLinkId: nextProcStepLinkId,
+            },
+          ];
 
-            if (!procStepLink?.source || !procStepLink?.target) {
-              this.assignCompleteModal.open(nextProcStepLink?.name, assignLetters);
-              return;
-            }
-
-            const procStepId = procStepLink?.target?.id;
-            this._getPBLetterProcStepFinish(
-              procStepId,
-              nextProcStepLink,
-              item,
+          if (!procStepLink?.source || !procStepLink?.target) {
+            this.assignCompleteModal.open(
+              nextProcStepLink?.name,
               assignLetters
             );
-          } else {
-            if (!this._authService.checkInvalidResponse(result))
-              this._toastrService.error(result.message);
+            return;
           }
-        },
-        (error) => {
-          this._toastrService.error(error.message);
+
+          const procStepId = procStepLink?.target?.id;
+          this._getPBLetterProcStepFinish(
+            procStepId,
+            nextProcStepLink,
+            item,
+            assignLetters
+          );
+        } else {
+          if (!this._authService.checkInvalidResponse(result))
+            this._toastrService.error(result.message);
         }
-      );
+      },
+      (error) => {
+        this._toastrService.error(error.message);
+      }
+    );
   }
 
   private _getPBLetterProcStep(
@@ -372,30 +375,30 @@ export class TableBusinessProcessComponent implements OnInit {
     item,
     assignLetters
   ) {
+    this._letterService;
     this._letterService
-    this._letterService
-    .getListPagingPBLetterDocProcStep(
-      this.page,
-      this.pageSize,
-      this.sortBy,
-      this.sort,
-      this.searchKey,
-      {
-        isLatest: true,
-        currBaseStepCode: this.currBaseStepCode,
-        prevBaseStepCode: this.prevBaseStepCode,
-        assigneeId: this.currBaseStepCode ? this.userId : null,
-        assignerId: this.prevBaseStepCode ? this.userId : null,
-      }
-    )
-          .subscribe(
+      .getListPagingPBLetterDocProcStep(
+        this.page,
+        this.pageSize,
+        this.sortBy,
+        this.sort,
+        this.searchKey,
+        {
+          isLatest: true,
+          currBaseStepCode: this.currBaseStepCode,
+          prevBaseStepCode: this.prevBaseStepCode,
+          assigneeId: this.currBaseStepCode ? this.userId : null,
+          assignerId: this.prevBaseStepCode ? this.userId : null,
+        }
+      )
+      .subscribe(
         (rs) => {
           let result = rs as ApiReturnModel;
           if (result.code == 0) {
             this.assignFinishModal.open(
               nextProcStepLink?.name,
               assignLetters,
-              item,
+              item
             );
           } else {
             if (!this._authService.checkInvalidResponse(result))
@@ -514,8 +517,7 @@ export class TableBusinessProcessComponent implements OnInit {
   }
 
   filterObjFields() {
-    let desiredFields = ['Name', 'ReceivedDatetime', 'CreatedDate', 'ContentSummary'];
-    return Basic.filterObjFields(this.objFields,desiredFields);
+    return Basic.filterObjFields(this.objFields, ObjectFieldShowType.List);
   }
 
   getStyle(styleUI) {

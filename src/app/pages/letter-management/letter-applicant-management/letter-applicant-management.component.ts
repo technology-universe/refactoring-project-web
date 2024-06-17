@@ -8,7 +8,10 @@ import { LetterService } from '@app/core/services/letter/letter.service';
 import { DetailComponent } from './detail/detail.component';
 import { ConfirmModalComponent } from '@app/reused/confirm-modal/confirm-modal.component';
 import { ObjectFieldShowType } from '@app/shared/enums/object-field-show-type.enum';
-import { ApiReturnModel, ListPagingModel } from '@app/shared/models/global.model';
+import {
+  ApiReturnModel,
+  ListPagingModel,
+} from '@app/shared/models/global.model';
 import { TranslateService } from '@ngx-translate/core';
 import { PerfectScrollbarConfigInterface } from 'ngx-perfect-scrollbar';
 import { ToastrService } from 'ngx-toastr';
@@ -17,11 +20,10 @@ import { CreateComponent } from './create/create.component';
 @Component({
   selector: 'app-letter-applicant-management',
   templateUrl: './letter-applicant-management.component.html',
-  styleUrls: ['./letter-applicant-management.component.scss']
+  styleUrls: ['./letter-applicant-management.component.scss'],
 })
 export class LetterApplicantManagementComponent implements OnInit {
-
- //#region Input, Output
+  //#region Input, Output
 
   // action
   @ViewChild(CreateComponent) actionModal: CreateComponent;
@@ -53,8 +55,7 @@ export class LetterApplicantManagementComponent implements OnInit {
 
   // delete modal
   title: string = 'letter_management-letter_management-delete-title';
-  subTitle: string =
-    'letter_management-letter_management-delete-content';
+  subTitle: string = 'letter_management-letter_management-delete-content';
   modalType: string = 'delete';
 
   //#endregion
@@ -223,15 +224,9 @@ export class LetterApplicantManagementComponent implements OnInit {
     });
   }
 
-//   filterObjFields() {
-//     return Basic.filterObjFields(this.objFields, ObjectFieldShowType.List);
-//   }
   filterObjFields() {
-    const desiredFields = ['Fullname', 'Address', 'Organization', 'Phonenumber', 'CitizenCardId'];
-
-    return Basic.filterObjFields(this.objFields, desiredFields);
+    return Basic.filterObjFields(this.objFields, ObjectFieldShowType.List);
   }
-
 
   //#endregion
 }

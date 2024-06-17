@@ -12,7 +12,11 @@ import { LetterModalAssignComponent } from '@app/pages/letter-management/reused/
 import { ModalDetailComponent } from '@app/pages/letter-management/reused/modal-detail/modal-detail.component';
 import { TableBusinessProcessComponent } from '@app/pages/letter-management/reused/table-business-process/table-business-process.component';
 import { ConfirmModalComponent } from '@app/reused/confirm-modal/confirm-modal.component';
-import { ApiReturnModel, ListPagingModel } from '@app/shared/models/global.model';
+import { ObjectFieldShowType } from '@app/shared/enums/object-field-show-type.enum';
+import {
+  ApiReturnModel,
+  ListPagingModel,
+} from '@app/shared/models/global.model';
 import { TranslateService } from '@ngx-translate/core';
 import { PerfectScrollbarConfigInterface } from 'ngx-perfect-scrollbar';
 import { ToastrService } from 'ngx-toastr';
@@ -20,26 +24,26 @@ import { ToastrService } from 'ngx-toastr';
 @Component({
   selector: 'app-letter-management',
   templateUrl: './letter-management.component.html',
-  styleUrls: ['./letter-management.component.scss']
+  styleUrls: ['./letter-management.component.scss'],
 })
 export class LetterManagementComponent implements OnInit {
-//#region Input, Output
+  //#region Input, Output
 
-@ViewChild(TableBusinessProcessComponent)
-tableBusinessProcessComponent: TableBusinessProcessComponent;
-@ViewChild(CreateComponent) actionModal: CreateComponent;
-@ViewChild(ModalDetailComponent) detailModal: ModalDetailComponent;
-@ViewChild(ConfirmModalComponent) deleteModal: ConfirmModalComponent;
-@ViewChild(LetterModalAssignComponent)
-assignModal: LetterModalAssignComponent;
+  @ViewChild(TableBusinessProcessComponent)
+  tableBusinessProcessComponent: TableBusinessProcessComponent;
+  @ViewChild(CreateComponent) actionModal: CreateComponent;
+  @ViewChild(ModalDetailComponent) detailModal: ModalDetailComponent;
+  @ViewChild(ConfirmModalComponent) deleteModal: ConfirmModalComponent;
+  @ViewChild(LetterModalAssignComponent)
+  assignModal: LetterModalAssignComponent;
 
-//#endregion
+  //#endregion
 
-//#region Constant
+  //#region Constant
 
-//#endregion
+  //#endregion
 
-//#region Variable
+  //#region Variable
 
   scrollbarConfig: PerfectScrollbarConfigInterface = { suppressScrollX: false };
 
@@ -62,10 +66,8 @@ assignModal: LetterModalAssignComponent;
   showForwardButton: boolean = true;
 
   // delete modal
-  title: string =
-    'letter_management-letter_management-delete-title';
-  subTitle: string =
-    'letter_management-letter_management-delete-content';
+  title: string = 'letter_management-letter_management-delete-title';
+  subTitle: string = 'letter_management-letter_management-delete-content';
   modalType: string = 'delete';
 
   //#endregion
@@ -321,8 +323,7 @@ assignModal: LetterModalAssignComponent;
   }
 
   filterObjFields() {
-    let desiredFields = ['Name', 'ReceivedDatetime', 'CreatedDate', 'ContentSummary'];
-    return Basic.filterObjFields(this.objFields, desiredFields);
+    return Basic.filterObjFields(this.objFields, ObjectFieldShowType.List);
   }
 
   getStyle(styleUI) {
@@ -332,4 +333,3 @@ assignModal: LetterModalAssignComponent;
 
   //#endregion
 }
-
