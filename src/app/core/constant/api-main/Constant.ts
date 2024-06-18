@@ -29,6 +29,7 @@ export const Constant = {
     PB_LETTER_BASE_STEP_LIST_PAGING: "PBLetterBaseStep/listPaging?pageIndex={pageIndex}&pageSize={pageSize}&sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}",
     PB_LETTER_BASE_STEP_LIST: "PBBaseStep?searchKey=",
     PB_LETTER_BASE_STEP_CRUD: "PBLetterBaseStep/{id}",
+    PB_LETTER_USER_GET_LIST_BY_DEPARTMENT_ID: 'PBLetterBaseStepUser/UserExceptBaseStepId/ListPaging?pageIndex={page}&pageSize=10&sortBy=createdAt&sortOrder=desc&searchKey={searchKey}&departmentId={departmentId}&baseStepId={baseStepId}',
     // PBLetterBaseStepLink
     // PB_LETTER_BASE_STEP_LINK_LIST_PAGING: "PBLetterBaseStepLink/listPaging?pageIndex={pageIndex}&pageSize={pageSize}&sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}",
     // PB_LETTER_BASE_STEP_LINK_LIST: "PBBaseStepLink?searchKey=",

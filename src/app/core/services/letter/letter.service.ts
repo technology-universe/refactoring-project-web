@@ -556,6 +556,19 @@ export class LetterService {
         return this.http.get(url);
     }
 
+    getListLetterUsersByDepartmentId(page: number,searchKey:string, departmentId: string, baseStepId: string){
+      let url = this.pbApiUrl.concat(Constant.PB_LETTER_USER_GET_LIST_BY_DEPARTMENT_ID)
+      .replace("{page}", "" + page)
+      .replace("{searchKey}", searchKey);
+  
+      if (departmentId) url = url.replace("{departmentId}", departmentId);
+      else url = url.replace("&departmentId={departmentId}", "");
+      if (baseStepId) url = url.replace("{baseStepId}", baseStepId);
+      else url = url.replace("&baseStepId={baseStepId}", "");
+  
+      return this.http.get(url);
+    }
+
     getListPBLetterBaseStepUser(
         sortBy: string,
         sortOrder: string,

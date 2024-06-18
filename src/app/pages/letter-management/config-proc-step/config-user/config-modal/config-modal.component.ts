@@ -2,6 +2,7 @@ import { Component, EventEmitter, Input, OnInit, Output, ViewChild } from '@angu
 import { Constant } from '@app/core/constant/AnyConstant';
 import { Basic } from '@app/core/lib/basic';
 import { AuthService } from '@app/core/services/auth/auth.service';
+import { LetterService } from '@app/core/services/letter/letter.service';
 import { UserPermissionService } from '@app/core/services/permission/services/user-permission.service';
 import { BaseStepModel } from '@app/pages/major-handling/shared/models/bp.model';
 import { UsersModel } from '@app/pages/system-management/shared/models/user.model';
@@ -46,10 +47,10 @@ export class ConfigModalComponent implements OnInit {
 
   constructor(
     public authService: AuthService,
-    private userService: UserService,
     public toast: ToastrService,
     public translate: TranslateService,
     private modalService: NgbModal,
+    private _letterService: LetterService
   ) {
     if (!this.size) this.size = 'lg'; //size: sm, md, lg
   }
@@ -101,7 +102,7 @@ export class ConfigModalComponent implements OnInit {
   }
 
   loadData( searchKey: string, departmentId: string,baseStepId: string) {
-    this.userService
+    this._letterService
       .getListLetterUsersByDepartmentId(this.page,searchKey, departmentId, baseStepId)
       .subscribe(
         (rs) => {
