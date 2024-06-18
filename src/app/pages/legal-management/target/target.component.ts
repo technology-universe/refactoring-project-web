@@ -237,7 +237,9 @@ export class TargetComponent implements OnInit {
 
   private _getListLegislationCriteriaElement() {
     this._legalService
-      .getListLegislationCriteriaElement('name', 'asc', '')
+      .getListLegislationCriteriaElement('name', 'asc', '', {
+        statusCode: 'ACTIVE',
+      })
       .subscribe(
         (rs) => {
           let result = rs as ApiReturnModel;
