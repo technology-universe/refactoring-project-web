@@ -4184,8 +4184,11 @@
     
     "complaint_management-document_management-page-title": "Chi tiết hồ sơ khiếu nại",
     
-    "legal_management-target_management-selectbox_type-title": "Danh sách Loại tiêu chí",
+    "legal_management-target_management-selectbox_type-title": "Loại tiêu chí",
     "legal_management-target_management-selectbox_type-placeholder": "--- Chọn Loại tiêu chí ---",
+    
+    "legal_management-target_management-selectbox_element_status-title": "Trạng thái",
+    "legal_management-target_management-selectbox_element_status-placeholder": "--- Chọn Trạng thái ---",
 
     "letter_management-page-title": "Quản lý Đơn thư",
 

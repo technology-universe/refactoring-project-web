@@ -2,7 +2,7 @@
   <div class="card">
     <div class="card-body">
       <div class="row">
-        <div class="col-6" style="display: flex">
+        <div class="col-lg-4 col-12" style="display: flex">
           <label
             style="
               white-space: nowrap;
@@ -28,7 +28,34 @@
             </selectbox-w-search>
           </div>
         </div>
-        <div class="col-6">
+        <div class="col-lg-4 col-12" style="display: flex">
+          <label
+            style="
+              white-space: nowrap;
+              padding: 7px;
+              margin-left: 20px;
+              margin-right: 10px;
+            "
+            >{{
+              'legal_management-target_management-selectbox_element_status-title'
+                | translate
+            }}</label
+          >
+          <div class="w-100">
+            <selectbox-w-search
+              [data]="criteriaElementStatus"
+              [searchId]="'selectedCriteriaElementStatusId'"
+              [title]="
+                selectedCriteriaElementStatus?.name
+                  ? selectedCriteriaElementStatus?.name
+                  : 'legal_management-target_management-selectbox_element_status-placeholder'
+              "
+              (onSelect)="handleSelectCriteriaElementStatus($event)"
+            >
+            </selectbox-w-search>
+          </div>
+        </div>
+        <div class="col-lg-4 col-12">
           <div class="group-right-items row">
             <button
               class="btn btn-primary"

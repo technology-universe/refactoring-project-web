@@ -19,6 +19,7 @@ import { PerfectScrollbarConfigInterface } from 'ngx-perfect-scrollbar';
 import { TargetCreateComponent } from './target-create/target-create.component';
 import { ConfirmModalComponent } from '@app/reused/confirm-modal/confirm-modal.component';
 import { CategoryCreateComponent } from './category-create/category-create.component';
+import { MainService } from '@app/core/services/main/main.service';
 
 @Component({
   selector: 'app-target',
@@ -54,7 +55,9 @@ export class TargetComponent implements OnInit {
   objFields: any[] = [];
   criteriaObjFields: any[] = [];
   selectedCategory;
+  selectedCriteriaElementStatus;
   categories = [];
+  criteriaElementStatus = [];
   data: any[] = [];
   total: number = 0;
   page: number;
@@ -77,7 +80,8 @@ export class TargetComponent implements OnInit {
     private _activatedRoute: ActivatedRoute,
     private _basicService: BasicService,
     private _legalService: LegalService,
-    private _layerListService: LayerListService
+    private _layerListService: LayerListService,
+    private _mainService: MainService
   ) {
     this._activatedRoute.queryParams.subscribe((data) => {
       this.page = data.page ? parseInt(data.page) : 1;
@@ -92,8 +96,9 @@ export class TargetComponent implements OnInit {
   //#region Lifecycle Hook
 
   ngOnInit(): void {
-    this._getListLegislationCategories();
     this._getObjField();
+    this._getListLegislationCriteriaElementStatus();
+    this._getListLegislationCategories();
     this._getCriteriaObjField();
   }
 
@@ -117,11 +122,29 @@ export class TargetComponent implements OnInit {
 
     if (!data.code) {
       this._getListLegislationCriteriaElement();
-      return;
+    } else {
+      this._getListElementByLegislationCategoryId(
+        this.selectedCriteriaElementStatus?.code,
+        this.selectedCategory?.id
+      );
     }
 
-    this.data = data?.elements;
-    this.total = data?.elements?.length;
+    // this.data = data?.elements;
+    // this.total = data?.elements?.length;
+  }
+
+  handleSelectCriteriaElementStatus($event) {
+    const { id, data } = $event;
+    this.selectedCriteriaElementStatus = data;
+
+    if (!this.selectedCategory?.code) {
+      this._getListLegislationCriteriaElement();
+    } else {
+      this._getListElementByLegislationCategoryId(
+        this.selectedCriteriaElementStatus?.code,
+        this.selectedCategory?.id
+      );
+    }
   }
 
   handleOpenDeleteModal($event, item) {
@@ -138,7 +161,12 @@ export class TargetComponent implements OnInit {
     this.deleteModal.close();
     const id = $event.id;
     if (!id) return;
-    this._deleteLegislationCriteriaElement(id);
+    // this._deleteLegislationCriteriaElement(id);
+    this._updateLegislationCriteriaElement(id, {
+      status: {
+        code: 'INACTIVE',
+      },
+    });
   }
 
   handleSubmitTarget($event) {
@@ -205,6 +233,27 @@ export class TargetComponent implements OnInit {
       );
   }
 
+  private _getListLegislationCriteriaElementStatus() {
+    this._mainService
+      .getListObjTypesByObjClass('LegislationCriteriaElementStatus', '')
+      .subscribe(
+        (rs) => {
+          let result = rs as ApiReturnModel;
+          if (result.code == 0) {
+            this.criteriaElementStatus = result.data;
+            this.selectedCriteriaElementStatus =
+              this.criteriaElementStatus?.[0];
+          } else {
+            if (!this._authService.checkInvalidResponse(result))
+              this._toastrService.error(result.message);
+          }
+        },
+        (error) => {
+          this._toastrService.error(error.message);
+        }
+      );
+  }
+
   private _getListLegislationCategories() {
     this._legalService
       .getListLegislationCategories(this.sortBy, this.sort, '')
@@ -217,13 +266,39 @@ export class TargetComponent implements OnInit {
             const selectedCategoryId = this.selectedCategory?.id;
             if (!selectedCategoryId) {
               this._getListLegislationCriteriaElement();
-              return;
+            } else {
+              this._getListElementByLegislationCategoryId(
+                this.selectedCriteriaElementStatus?.code,
+                selectedCategoryId
+              );
             }
-            const selectedCategory = this.categories.find(
-              (category) => category.id === selectedCategoryId
-            );
-            this.data = selectedCategory?.elements;
-            this.total = selectedCategory?.elements?.length;
+          } else {
+            if (!this._authService.checkInvalidResponse(result))
+              this._toastrService.error(result.message);
+          }
+        },
+        (error) => {
+          this._toastrService.error(error.message);
+        }
+      );
+  }
+
+  private _getListElementByLegislationCategoryId(
+    criteriaElementStatusCode = 'ACTIVE',
+    categoryId
+  ) {
+    this._legalService
+      .getListLegislationCategories(this.sortBy, this.sort, '', {
+        criteriaElementStatus: criteriaElementStatusCode,
+        id: categoryId,
+      })
+      .subscribe(
+        (rs) => {
+          let result = rs as ApiReturnModel;
+          if (result.code == 0) {
+            const category = result.data?.[0];
+            this.data = category?.elements ?? [];
+            this.total = category?.elements?.length ?? 0;
           } else {
             if (!this._authService.checkInvalidResponse(result))
               this._toastrService.error(result.message);
@@ -238,7 +313,7 @@ export class TargetComponent implements OnInit {
   private _getListLegislationCriteriaElement() {
     this._legalService
       .getListLegislationCriteriaElement('name', 'asc', '', {
-        statusCode: 'ACTIVE',
+        statusCode: this.selectedCriteriaElementStatus?.code ?? 'ACTIVE',
       })
       .subscribe(
         (rs) => {
