@@ -158,6 +158,14 @@ export class TargetComponent implements OnInit {
       (rs) => {
         const result = rs as ApiReturnModel;
         if (result.code == 0) {
+          if (!this.legislationCorruptionCases?.length) {
+            this._toastrService.success(
+              this._translateService.instant(result.message)
+            );
+            this.back();
+            return;
+          }
+
           const createApis = this.legislationCorruptionCases
             .filter((item) => item.isCreated)
             .map((item) => {
