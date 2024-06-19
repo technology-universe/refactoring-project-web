@@ -256,7 +256,9 @@ export class TargetComponent implements OnInit {
 
   private _getListLegislationCategories() {
     this._legalService
-      .getListLegislationCategories(this.sortBy, this.sort, '')
+      .getListLegislationCategories(this.sortBy, this.sort, '', {
+        status: 'ACTIVE',
+      })
       .subscribe(
         (rs) => {
           let result = rs as ApiReturnModel;
