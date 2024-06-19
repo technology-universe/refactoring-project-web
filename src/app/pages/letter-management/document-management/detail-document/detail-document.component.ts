@@ -75,7 +75,9 @@ export class DetailDocumentComponent implements OnInit {
     });
 
     this._activatedRoute.queryParams.subscribe((queryParams) => {
-      this.isAssigned = queryParams?.isAssigned === 'true' ? true : false;
+      const currentTab = queryParams.currentTab;
+      this.isAssigned = currentTab !== 'unassigned';
+      this.checkRoute(currentTab);
     });
   }
 
@@ -88,7 +90,6 @@ export class DetailDocumentComponent implements OnInit {
     if (this.selectedPBProcStepId !== this.selectedPBLetterId)
       this._getPBLetterDocProcStep(this.selectedPBProcStepId);
     else this._getListPagingPBLetterDocProcStep(this.selectedPBLetterId);
-    this.checkRoute();
   }
 
   //#endregion
@@ -434,10 +435,16 @@ export class DetailDocumentComponent implements OnInit {
       `letter-management/${this.PBLetterDocProcStep}`
     );
   }
-  checkRoute() {
+
+  checkRoute(currentTab) {
     const currentRoute = this.router.url;
-    if (currentRoute.startsWith('/letter-management/letter-handling') || currentRoute.startsWith('/letter-management/submit-department-leader')) {
+    if (currentRoute.startsWith('/letter-management/letter-handling')) {
       this.showInformationType = true;
+    } else if (
+      currentRoute.startsWith('/letter-management/submit-department-leader')
+    ) {
+      this.showInformationType =
+        currentTab !== 'unassigned' && currentTab !== 'assigned';
     } else {
       this.showInformationType = false;
     }
