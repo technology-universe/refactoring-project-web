@@ -124,6 +124,7 @@ export class TableBusinessProcessComponent implements OnInit {
       [currentUrl, 'document-management', PBLetterDocProcStepId, PBLetterId],
       {
         queryParams: {
+          isAssigned: this.currentTab !== 'unassigned',
           currentTab: this.currentTab,
         },
       }
