@@ -5,6 +5,12 @@ import { AuthGuard } from '@core/guard/auth.guard';
 const routes: Routes = [
   { path: '', redirectTo: 'target', pathMatch: 'full' },
   {
+    path: 'category',
+    canLoad: [AuthGuard],
+    loadChildren: () =>
+      import('./category/category.module').then((m) => m.CategoryModule),
+  },
+  {
     path: 'target',
     canLoad: [AuthGuard],
     loadChildren: () =>
