@@ -184,7 +184,9 @@ export class LegislationDoc01PCTNDataComponent implements OnInit {
 
   private _getListLegislationCategories() {
     this._legalService
-      .getListLegislationCategories('name', 'asc', '')
+      .getListLegislationCategories('name', 'asc', '', {
+        status: 'ACTIVE',
+      })
       .subscribe(
         (rs) => {
           let result = rs as ApiReturnModel;

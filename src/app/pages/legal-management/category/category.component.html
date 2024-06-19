@@ -1,6 +1,33 @@
 <div class="detail-page">
   <div class="row">
-    <div class="col-12">
+    <div class="col-6" style="display: flex">
+      <label
+        style="
+          white-space: nowrap;
+          padding: 7px;
+          margin-left: 20px;
+          margin-right: 10px;
+        "
+        >{{
+          'legal_management-target_management-selectbox_element_status-title'
+            | translate
+        }}</label
+      >
+      <div class="w-100">
+        <selectbox-w-search
+          [data]="listStatus"
+          [searchId]="'selectedStatusId'"
+          [title]="
+            selectedStatus?.name
+              ? selectedStatus?.name
+              : 'legal_management-target_management-selectbox_element_status-placeholder'
+          "
+          (onSelect)="handleSelectStatus($event)"
+        >
+        </selectbox-w-search>
+      </div>
+    </div>
+    <div class="col-6">
       <div class="group-right-items row">
         <form class="app-search mr-2">
           <div class="position-relative">

@@ -3,17 +3,16 @@ import { ActivatedRoute } from '@angular/router';
 import { ApiReturnModel, ListPagingModel } from '@shared/models/global.model';
 import { ToastrService } from 'ngx-toastr';
 import { BasicService } from '@core/services/basic/basic.service';
-import { TranslateService } from '@ngx-translate/core';
 import { AuthService } from '@app/core/services/auth/auth.service';
 import { PerfectScrollbarConfigInterface } from 'ngx-perfect-scrollbar';
 import { ConfirmModalComponent } from '@reused/confirm-modal/confirm-modal.component';
 import { CreateComponent } from './create/create.component';
-import { ComplaintService } from '@app/core/services/complaint/complaint.service';
 import { LayerListService } from '@app/core/services/layerlist/layerlist.service';
 import { Basic } from '@app/core/lib/basic';
 import { ObjectFieldShowType } from '@app/shared/enums/object-field-show-type.enum';
 import { DetailComponent } from './detail/detail.component';
 import { LegalService } from '@app/core/services/legal/legal.service';
+import { MainService } from '@app/core/services/main/main.service';
 
 @Component({
   selector: 'app-category',
@@ -50,6 +49,8 @@ export class CategoryComponent implements OnInit {
   searchKey: string = '';
   sortBy: string = 'createdAt';
   sortOrder: string = 'desc';
+  selectedStatus;
+  listStatus = [];
 
   // delete modal
   title: string = 'global_delete_title';
@@ -65,9 +66,9 @@ export class CategoryComponent implements OnInit {
     private _toastrService: ToastrService,
     private _basicService: BasicService,
     private _activatedRoute: ActivatedRoute,
-    private _translateService: TranslateService,
     private _layerListService: LayerListService,
-    private _legalService: LegalService
+    private _legalService: LegalService,
+    private _mainService: MainService
   ) {
     this._activatedRoute.queryParams.subscribe((data) => {
       this.page = data.page ? parseInt(data.page) : 1;
@@ -83,6 +84,7 @@ export class CategoryComponent implements OnInit {
 
   ngOnInit(): void {
     this._getObjField();
+    this._getListLegislationCategoryStatus();
   }
 
   //#endregion
@@ -97,6 +99,12 @@ export class CategoryComponent implements OnInit {
 
   handleChangePage($event) {
     this.page = $event as number;
+    this._getListPagingLegislationCategories();
+  }
+
+  handleSelectStatus($event) {
+    const { data } = $event;
+    this.selectedStatus = data;
     this._getListPagingLegislationCategories();
   }
 
@@ -128,7 +136,7 @@ export class CategoryComponent implements OnInit {
     this.deleteModal.close();
     const id = $event.id;
     if (!id) return;
-    this._delete(id);
+    this._update(id, { status: { code: 'INACTIVE' } });
   }
 
   //#endregion
@@ -155,6 +163,26 @@ export class CategoryComponent implements OnInit {
       );
   }
 
+  private _getListLegislationCategoryStatus() {
+    this._mainService
+      .getListObjTypesByObjClass('LegislationCategoryStatus', '')
+      .subscribe(
+        (rs) => {
+          let result = rs as ApiReturnModel;
+          if (result.code == 0) {
+            this.listStatus = result.data;
+            this.selectedStatus = this.listStatus?.[0];
+          } else {
+            if (!this._authService.checkInvalidResponse(result))
+              this._toastrService.error(result.message);
+          }
+        },
+        (error) => {
+          this._toastrService.error(error.message);
+        }
+      );
+  }
+
   private _getListPagingLegislationCategories() {
     this._legalService
       .getListPagingLegislationCategories(
@@ -162,7 +190,10 @@ export class CategoryComponent implements OnInit {
         this.pageSize,
         this.sortBy,
         this.sortOrder,
-        this.searchKey
+        this.searchKey,
+        {
+          status: this.selectedStatus?.code ?? 'ACTIVE',
+        }
       )
       .subscribe(
         (rs) => {
@@ -185,14 +216,12 @@ export class CategoryComponent implements OnInit {
       );
   }
 
-  private _delete(id) {
-    this._legalService.deleteLegislationCategories(id).subscribe(
+  private _update(id, data) {
+    this._legalService.updateLegislationCategories(id, data).subscribe(
       (rs) => {
         let result = rs as ApiReturnModel;
         if (result.code == 0) {
-          this._toastrService.success(
-            this._translateService.instant('global_delete_success')
-          );
+          this._toastrService.success(result.message);
           this._getListPagingLegislationCategories();
         } else {
           if (!this._authService.checkInvalidResponse(result))
