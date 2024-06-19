@@ -9,6 +9,45 @@ export const Constant = {
     SM_USER_GET_LIST: 'user',
     SM_USER_LIST_PAGING: 'user/listPaging',
     SM_USER_CHANGE_PASS: 'user/changePassword/{user_id}',
+    // LETTER APPLICANT
+    LETTER_APPLICANT_LIST_PAGING: "PBLetterApplicant/listPaging?pageIndex={pageIndex}&pageSize={pageSize}&sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}",
+    LETTER_APPLICANT_LIST: "PBLetterApplicant?sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}",
+    LETTER_APPLICANT_CRUD: "PBLetterApplicant/{id}",
+    // PBLetter
+    PB_LETTER_LIST_PAGING: "PBLetter/listPaging?pageIndex={pageIndex}&pageSize={pageSize}&sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}",
+    PB_LETTER_LIST: "PBLetter?sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}",
+    PB_LETTER_CRUD: "PBLetter/{id}",
+    // PBLetterProcStep
+    PB_LETTER_PROC_STEP_LIST_PAGING: "PBLetterProcStep/listPaging?pageIndex={pageIndex}&pageSize={pageSize}&sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}",
+    PB_LETTER_PROC_STEP_LIST: "PBLetterProcStep?sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}",
+    PB_LETTER_PROC_STEP_CRUD: "PBLetterProcStep/{id}",
+    // PBLetterProcStepLink
+    PB_LETTER_PROC_STEP_LINK_LIST_PAGING: "PBLetterProcStepLink/listPaging?pageIndex={pageIndex}&pageSize={pageSize}&sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}",
+    PB_LETTER_PROC_STEP_LINK_LIST: "PBLetterProcStepLink?sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}",
+    PB_LETTER_PROC_STEP_LINK_CRUD: "PBLetterProcStepLink/{id}",
+    // PBLetterBaseStep
+    PB_LETTER_BASE_STEP_LIST_PAGING: "PBLetterBaseStep/listPaging?pageIndex={pageIndex}&pageSize={pageSize}&sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}",
+    PB_LETTER_BASE_STEP_LIST: "PBBaseStep?searchKey=",
+    PB_LETTER_BASE_STEP_CRUD: "PBLetterBaseStep/{id}",
+    PB_LETTER_USER_GET_LIST_BY_DEPARTMENT_ID: 'PBLetterBaseStepUser/UserExceptBaseStepId/ListPaging?pageIndex={page}&pageSize=10&sortBy=createdAt&sortOrder=desc&searchKey={searchKey}&departmentId={departmentId}&baseStepId={baseStepId}',
+    // PBLetterBaseStepLink
+    // PB_LETTER_BASE_STEP_LINK_LIST_PAGING: "PBLetterBaseStepLink/listPaging?pageIndex={pageIndex}&pageSize={pageSize}&sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}",
+    // PB_LETTER_BASE_STEP_LINK_LIST: "PBBaseStepLink?searchKey=",
+    // PB_LETTER_BASE_STEP_LINK_CRUD: "PBLetterBaseStepLink/{id}",
+
+    // PBLetterBaseStepUser
+    PB_LETTER_PROC_STEP_USER_LIST_PAGING: "PBLetterBaseStepUser/listPaging?pageIndex={pageIndex}&pageSize={pageSize}&sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}",
+    PB_LETTER_PROC_STEP_USER_LIST: "PBLetterBaseStepUser?sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}",
+    PB_LETTER_PROC_STEP_USER_CRUD: "PBLetterBaseStepUser/{id}",
+
+    // PBLetterDocProcStep
+    PB_LETTER_DOC_PROC_STEP_LIST_PAGING: "PBLetterDocProcStep/listPaging?pageIndex={pageIndex}&pageSize={pageSize}&sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}",
+    PB_LETTER_DOC_PROC_STEP_LIST: "PBLetterDocProcStep?sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}",
+    PB_LETTER_DOC_PROC_STEP_CRUD: "PBLetterDocProcStep/{id}",
+    PB_LETTER_DOC_PROC_STEP_GET_ASSIGNEES: "PBLetterDocProcStep/getAssignees?nextProcStepLinkId={nextProcStepLinkId}",
+    PB_LETTER_DOC_PROC_STEP_ASSIGN: "PBLetterDocProcStep/assign",
+    PB_LETTER_DOC_PROC_STEP_ACCEPT: "PBLetterDocProcStep/accept",
+
 
     SORT_BY: '?sortBy={sortby}',
     SEARCH_KEY: '?sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}',
@@ -78,12 +117,12 @@ export const Constant = {
     AS_GET_BY_ID: "AdmstrProcedSector/{id}",
     AS_CREATE: 'AdmstrProcedSector',
     AS_UPDATE: 'AdmstrProcedSector/{id}',
-    
+
     //LEGALDOCTYPE CATEGORY
     LEGALDOCTYPE_LIST: "LegalDocType?sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}",
     LEGALDOCTYPE_DETAIL: 'LegalDocType/{id}',
     LEGALDOCTYPE_CRUD: 'LegalDocType/{id}',
-    
+
     //ADMSTRDOCTYPE CATEGORY
     ADMSTRDOCTYPE_LIST: 'AdmstrDocType',
     ADMSTRDOCTYPE_SEARCH: "AdmstrDocType?sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}",
@@ -386,7 +425,7 @@ export const Constant = {
     SYNC_TASK_CREATE: "SyncTask",
     SYNC_TASK_UPDATE: "SyncTask/{id}",
     SYNC_STATUS_GET_LIST: "SyncStatus?sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}",
-    
+
     // SYNC LOGS
     SYNC_LOG_GET_LIST: "SyncLog?sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}",
     SYNC_LOG_GET_BY_ID: "SyncLog/{id}",
@@ -419,7 +458,7 @@ export const Constant = {
     ITP_INDUSTRIAL_CLUSTER_CREATE: "ITPIndustrialCluster",
     ITP_INDUSTRIAL_CLUSTER_UPDATE: "ITPIndustrialCluster/{id}",
     ITP_INDUSTRIAL_CLUSTER_DELETE: "ITPIndustrialCluster/{id}",
-    
+
     // ITP Industrial Park
     ITP_INDUSTRIAL_PARK_LIST: 'ITPIndustrialPark?sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}',
     ITP_INDUSTRIAL_PARK_SEARCH: "ITPIndustrialPark?sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}",
@@ -637,7 +676,7 @@ export const Constant = {
     ITP_TRADE_SECTOR_DET_CREATE: "ITPTradeSectorDetail",
     ITP_TRADE_SECTOR_DET_UPDATE: "ITPTradeSectorDetail/{id}",
     ITP_TRADE_SECTOR_DET_DELETE: "ITPTradeSectorDetail/{id}",
-    
+
     // ITP MALL
     ITP_MALL_DET_LIST: 'ITPMallDetail?sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}&planningCode={planningCode}&planningType={planningType}',
     ITP_MALL_DET_DETAIL: 'ITPMallDetail/{id}',
@@ -657,7 +696,7 @@ export const Constant = {
     ITP_BUSINESS_LPG_DET_CREATE: "ITPBusinessLPGDetail",
     ITP_BUSINESS_LPG_DET_UPDATE: "ITPBusinessLPGDetail/{id}",
     ITP_BUSINESS_LPG_DET_DELETE: "ITPBusinessLPGDetail/{id}",
-    
+
     // ITP Petrol
     ITP_PETROL_LIST: "ITPPetrol?sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}",
     ITP_PETROL_DETAIL: 'ITPPetrol/{id}',
@@ -755,7 +794,7 @@ export const Constant = {
     ITP_CHEMISTRY_EXPLOSIVE_DET_UPDATE: "ITPChemistryExplosiveDetail/{id}",
     ITP_CHEMISTRY_EXPLOSIVE_DET_DELETE: "ITPChemistryExplosiveDetail/{id}",
 
-    // ITP MECH METAL 
+    // ITP MECH METAL
     ITP_MECH_METAL_LIST: "ITPMechMetal?sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}",
     ITP_MECH_METAL_DETAIL: 'ITPMechMetal/{id}',
     ITP_MECH_METAL_CREATE: "ITPMechMetal",
@@ -806,7 +845,114 @@ export const Constant = {
     // PetrolStation
     PETROL_STATION_LIST_PAGING: "PetrolStationTank/listPaging",
     PETROL_STATION_CREATE: "PetrolStationTank",
-    PETROL_STATION_DETAIL: "PetrolStationTank/{id}", 
+    PETROL_STATION_DETAIL: "PetrolStationTank/{id}",
     PETROL_STATION_UPDATE: "PetrolStationTank/{id}",
     PETROL_STATION_DELETE: "PetrolStationTank/{id}",
+
+    // Complainant
+    COMPLAINANT_LIST_PAGING: "Complainant/listPaging?pageIndex={pageIndex}&pageSize={pageSize}&sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}",
+    COMPLAINANT_LIST: "Complainant?sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}",
+    COMPLAINANT_CRUD: "Complainant/{id}",
+
+    // ComplainLetter
+    COMPLAIN_LETTER_LIST_PAGING: "ComplainLetter/listPaging?pageIndex={pageIndex}&pageSize={pageSize}&sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}",
+    COMPLAIN_LETTER_LIST: "ComplainLetter?sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}",
+    COMPLAIN_LETTER_CRUD: "ComplainLetter/{id}",
+    COMPLAIN_LETTER_GET_BY_CODE: "ComplainLetter?code={code}",
+
+    // ComplainPBProcStepLink
+    COMPLAIN_PB_PROC_STEP_LINK_LIST_PAGING: "ComplainPBProcStepLink/listPaging?pageIndex={pageIndex}&pageSize={pageSize}&sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}",
+    COMPLAIN_PB_PROC_STEP_LINK_LIST: "ComplainPBProcStepLink?sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}",
+    COMPLAIN_PB_PROC_STEP_LINK_CRUD: "ComplainPBProcStepLink/{id}",
+
+    // ComplainPBBaseStep
+    COMPLAIN_PB_BASE_STEP_LIST_PAGING: "ComplainPBBaseStep/listPaging?pageIndex={pageIndex}&pageSize={pageSize}&sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}",
+    COMPLAIN_PB_BASE_STEP_LIST: "ComplainPBBaseStep?sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}",
+    COMPLAIN_PB_BASE_STEP_CRUD: "ComplainPBBaseStep/{id}",
+
+    // ComplainPBProcStep
+    COMPLAIN_PB_PROC_STEP_LIST_PAGING: "ComplainPBProcStep/listPaging?pageIndex={pageIndex}&pageSize={pageSize}&sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}",
+    COMPLAIN_PB_PROC_STEP_LIST: "ComplainPBProcStep?sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}",
+    COMPLAIN_PB_PROC_STEP_CRUD: "ComplainPBProcStep/{id}",
+
+    // ComplainPBBaseStepUser
+    COMPLAIN_PB_PROC_STEP_USER_LIST_PAGING: "ComplainPBBaseStepUser/listPaging?pageIndex={pageIndex}&pageSize={pageSize}&sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}",
+    COMPLAIN_PB_PROC_STEP_USER_LIST: "ComplainPBBaseStepUser?sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}",
+    COMPLAIN_PB_PROC_STEP_USER_CRUD: "ComplainPBBaseStepUser/{id}",
+
+    // ComplainPBDocProcStep
+    COMPLAIN_PB_DOC_PROC_STEP_LIST_PAGING: "ComplainPBDocProcStep/listPaging?pageIndex={pageIndex}&pageSize={pageSize}&sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}",
+    COMPLAIN_PB_DOC_PROC_STEP_LIST: "ComplainPBDocProcStep?sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}",
+    COMPLAIN_PB_DOC_PROC_STEP_CRUD: "ComplainPBDocProcStep/{id}",
+    COMPLAIN_PB_DOC_PROC_STEP_GET_ASSIGNEES: "ComplainPBDocProcStep/getAssignees?nextProcStepLinkId={nextProcStepLinkId}",
+    COMPLAIN_PB_DOC_PROC_STEP_ASSIGN: "ComplainPBDocProcStep/assign",
+    COMPLAIN_PB_DOC_PROC_STEP_ACCEPT: "ComplainPBDocProcStep/accept",
+    COMPLAIN_PB_DOC_PROC_STEP_CONFIRMED: "ComplainPBDocProcStep/confirmed",
+    COMPLAIN_PB_DOC_PROC_STEP_UNVERIFIED: "ComplainPBDocProcStep/unverified",
+    COMPLAIN_PB_DOC_PROC_STEP_DISCUSS: "ComplainPBDocProcStep/discuss",
+    COMPLAIN_PB_DOC_PROC_STEP_DECISION: "ComplainPBDocProcStep/decision",
+
+    // VerificationTeam
+    VERIFICATION_TEAM_LIST_PAGING: "VerificationTeam/listPaging?pageIndex={pageIndex}&pageSize={pageSize}&sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}",
+    VERIFICATION_TEAM_LIST: "VerificationTeam?sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}",
+    VERIFICATION_TEAM_CRUD: "VerificationTeam/{id}",
+
+    // VerificationMembers
+    VERIFICATION_MEMBER_LIST_PAGING: "VerificationMembers/listPaging?pageIndex={pageIndex}&pageSize={pageSize}&sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}",
+    VERIFICATION_MEMBER_LIST: "VerificationMembers?sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}",
+    VERIFICATION_MEMBER_CRUD: "VerificationMembers/{id}",
+
+    // ComplainMeetingMinutes
+    COMPLAIN_MEETING_MINUTES_LIST_PAGING: "ComplainMeetingMinutes/listPaging?pageIndex={pageIndex}&pageSize={pageSize}&sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}",
+    COMPLAIN_MEETING_MINUTES_LIST: "ComplainMeetingMinutes/listPaging?sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}",
+    COMPLAIN_MEETING_MINUTES_CRUD: "ComplainMeetingMinutes/{id}",
+
+    // ComplainMeetingMinutesDiscuss
+    COMPLAIN_MEETING_MINUTES_DISCUSS_LIST_PAGING: "ComplainMeetingMinutesDiscuss/listPaging?pageIndex={pageIndex}&pageSize={pageSize}&sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}",
+    COMPLAIN_MEETING_MINUTES_DISCUSS_CRUD: "ComplainMeetingMinutesDiscuss/{id}",
+
+    // ComplainMMDiscussMapUser
+    COMPLAIN_MEETING_MINUTES_DISCUSS_MAP_USER_LIST_PAGING: "ComplainMMDiscussMapUser/listPaging?pageIndex={pageIndex}&pageSize={pageSize}&sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}",
+    COMPLAIN_MEETING_MINUTES_DISCUSS_MAP_USER_CRUD: "ComplainMMDiscussMapUser/{id}",
+
+    // ComplainMeetingMinutesDiscussResult
+    COMPLAIN_MEETING_MINUTES_DISCUSS_RESULT_LIST_PAGING: "ComplainMeetingMinutesDiscussResult/listPaging?pageIndex={pageIndex}&pageSize={pageSize}&sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}",
+    COMPLAIN_MEETING_MINUTES_DISCUSS_RESULT_CRUD: "ComplainMeetingMinutesDiscussResult/{id}",
+
+    // ComplainMeetingMinutesDiscussContent
+    COMPLAIN_MEETING_MINUTES_DISCUSS_CONTENT_LIST_PAGING: "ComplainMeetingMinutesDiscussContent/listPaging?pageIndex={pageIndex}&pageSize={pageSize}&sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}",
+    COMPLAIN_MEETING_MINUTES_DISCUSS_CONTENT_CRUD: "ComplainMeetingMinutesDiscussContent/{id}",
+
+    // Legislation
+    LEGISLATION_EXPORT: "Legislation?doc={docType}&id={docId}",
+
+    // LegislationCategories
+    LEGISLATION_CATEGORIES_LIST_PAGING: "LegislationCategories/listPaging?pageIndex={pageIndex}&pageSize={pageSize}&sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}",
+    LEGISLATION_CATEGORIES_LIST: "LegislationCategories?sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}",
+    LEGISLATION_CATEGORIES_CRUD: "LegislationCategories/{id}",
+
+    // LegislationCriteriaElement
+    LEGISLATION_CRITERIAS_ELEMENT_LIST_PAGING: "LegislationCriteriaElement/listPaging?pageIndex={pageIndex}&pageSize={pageSize}&sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}",
+    LEGISLATION_CRITERIAS_ELEMENT_LIST: "LegislationCriteriaElement?sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}",
+    LEGISLATION_CRITERIAS_ELEMENT_CRUD: "LegislationCriteriaElement/{id}",
+
+    // LegislationCorruptionDoc
+    LEGISLATION_CORRUPTION_DOC_LIST_PAGING: "LegislationCorruptionDoc/listPaging?pageIndex={pageIndex}&pageSize={pageSize}&sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}",
+    LEGISLATION_CORRUPTION_DOC_LIST: "LegislationCorruptionDoc?sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}",
+    LEGISLATION_CORRUPTION_DOC_CRUD: "LegislationCorruptionDoc/{id}",
+
+    // LegislationCorruptionCases
+    LEGISLATION_CORRUPTION_CASE_LIST_PAGING: "LegislationCorruptionCases/listPaging?pageIndex={pageIndex}&pageSize={pageSize}&sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}",
+    LEGISLATION_CORRUPTION_CASE_LIST: "LegislationCorruptionCases?sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}",
+    LEGISLATION_CORRUPTION_CASE_CRUD: "LegislationCorruptionCases/{id}",
+
+    // LegislationDoc01PCTN
+    LEGISLATION_DOC_01PCTN_LIST_PAGING: "LegislationDoc01PCTN/listPaging?pageIndex={pageIndex}&pageSize={pageSize}&sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}",
+    LEGISLATION_DOC_01PCTN_LIST: "LegislationDoc01PCTN?sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}",
+    LEGISLATION_DOC_01PCTN_CRUD: "LegislationDoc01PCTN/{id}",
+
+    // LegislationDoc01PCTNData
+    LEGISLATION_DOC_01PCTN_DATA_LIST_PAGING: "LegislationDoc01PCTNData/listPaging?pageIndex={pageIndex}&pageSize={pageSize}&sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}",
+    LEGISLATION_DOC_01PCTN_DATA_LIST: "LegislationDoc01PCTNData?sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}",
+    LEGISLATION_DOC_01PCTN_DATA_CRUD: "LegislationDoc01PCTNData/{id}",
 }

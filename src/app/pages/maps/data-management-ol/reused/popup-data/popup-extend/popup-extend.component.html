@@ -25,6 +25,10 @@
                     </thead>
                     <tbody *ngIf="showingData.length > 0">
                         <tr *ngFor="let data of showingData | slice: (page-1) * pageSize : page * pageSize">
+                            <td *ngIf="isConnectionLine" class="p-1">{{data.seqNum}}</td>
+                            <td *ngIf="isConnectionLine" class="p-1">{{data.electricPole.name}}</td>
+                            <td style="height: 40px;" *ngIf="isConnectionLine" class="p-1">{{data.electricPole.code}}</td>
+
                             <td style="height: 40px;">{{data.code}}</td>
                             <td *ngIf="isShowingTime">{{formatDate(data)}}</td>   
                             <td *ngIf="data.name" class="p-1">{{data.name}}</td>

@@ -9,6 +9,10 @@
             <table class="table table-hover fixed-width">
                 <thead class="table-light">
                     <tr class="header-table-fix">
+                        <th class="text-center" style="width: 10%">
+                            {{'global_action' | translate}}
+
+                        </th>
                         <th class="text-center" style="width: 50%">
                             {{'document-appraisal' | translate}}
                         </th>
@@ -20,15 +24,19 @@
                             {{'document-content-appraisal' | translate}}
 
                         </th>
-                        <th class="text-center" style="width: 10%">
-                            {{'global_action' | translate}}
-
-                        </th>
 
                     </tr>
                 </thead>
                 <tbody>
                     <tr *ngFor="let item of listCriteria | slice: (page-1) * pageSize : page * pageSize">
+                        <td class="pl-3 text-center" style="width: 10%">
+                            <button class="btn btn-action" title="{{'global_detail' | translate}}"
+                                (click)="viewChildCriteria(item?.criteria?.id)"><span class="mdi mdi-eye text-success"></span></button>
+                            <button class="btn btn-action" title="{{'global_edit' | translate}}"><span
+                                    class="mdi mdi-pencil text-primary" (click)="openModal(item)"></span></button>
+                            <button (click)="viewLegalDoc()" class="btn btn-action" title="{{'document-view-legal-doc' | translate}}"><span
+                                    class="mdi mdi-file-document text-warning"></span></button>
+                        </td>
                         <td class="pl-3 " style="width: 50%">
                             {{item?.criteria?.name}}
                         </td>
@@ -40,14 +48,6 @@
                             <p *ngIf="item?.mapDoc?.content" >{{item?.mapDoc?.content}}</p>
                             <p *ngIf="!item?.mapDoc?.content" class="not-found-content mb-1"><em>{{'global_no-infor' |
                                 translate}}</em></p>
-                        </td>
-                        <td class="pl-3 text-center" style="width: 10%">
-                            <button class="btn btn-action" title="{{'global_detail' | translate}}"
-                                (click)="viewChildCriteria(item?.criteria?.id)"><span class="mdi mdi-eye text-success"></span></button>
-                            <button class="btn btn-action" title="{{'global_edit' | translate}}"><span
-                                    class="mdi mdi-pencil text-primary" (click)="openModal(item)"></span></button>
-                            <button (click)="viewLegalDoc()" class="btn btn-action" title="{{'document-view-legal-doc' | translate}}"><span
-                                    class="mdi mdi-file-document text-warning"></span></button>
                         </td>
                     </tr>
                 </tbody>

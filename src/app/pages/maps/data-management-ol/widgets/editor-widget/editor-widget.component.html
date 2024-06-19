@@ -32,12 +32,16 @@
   <div class="card-body">
     <perfect-scrollbar class="scrollView" [config]="scrollbarConfig">
       <div class="mb-2">
-        <selectbox-w-search
+        <!-- <selectbox-w-search
           [searchId]="'editorDropdownSearchId'"
           [data]="listLayers"
           [title]="selectboxTitle"
           (onSelect)="handleSelectLayer($event)"
-        ></selectbox-w-search>
+        ></selectbox-w-search> -->
+        <selectbox-w-search-layer
+          [groupLayers]="layerGroupData"
+          (onSelect)="handleSelectLayer($event)"
+        ></selectbox-w-search-layer>
       </div>
       <div class="mb-2 text-center">
         <div class="btn-action-group">
@@ -48,7 +52,12 @@
             (click)="handleSelectAddingMode(ADDING_MODE.Handmade)"
             title="{{ 'editor-widget-create_by_handmade' | translate }}"
           >
-            <em class="mdi mdi-hand-pointing-up"></em>
+            <em
+              [ngClass]="{
+                'text-primary': selectedAddingMode !== ADDING_MODE.Handmade
+              }"
+              class="mdi mdi-18px mdi-hand-pointing-up"
+            ></em>
             <span class="btn-title">{{
               'editor-widget-add_by_hand' | translate
             }}</span>
@@ -62,7 +71,12 @@
             (click)="handleSelectAddingMode(ADDING_MODE.ImportExcel)"
             title="{{ 'editor-widget-create_by_import' | translate }}"
           >
-            <em class="mdi mdi-microsoft-excel"></em>
+            <em
+              [ngClass]="{
+                'text-success': selectedAddingMode !== ADDING_MODE.ImportExcel
+              }"
+              class="mdi mdi-18px mdi-microsoft-excel"
+            ></em>
             <span class="btn-title">{{
               'editor-widget-add_by_excel' | translate
             }}</span>

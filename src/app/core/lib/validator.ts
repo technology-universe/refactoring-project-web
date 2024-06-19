@@ -19,7 +19,7 @@ export class Validator{
       let phone = control.value;
       if (!phone) return null;
       // let pattern = new RegExp(/(\+843|\+847|\+848|\+849|\+841|03|07|08|09|01[2|6|8|9])+([0-9]{8})\b/);
-      let pattern = new RegExp(/^(\+84|0)([235789])([0-9]{8,9})\b/);
+      let pattern = new RegExp(/^((\+84|0)+([3|5|7|8|9]+))([0-9]{8})$/);
       let valid =  pattern.test(phone);
       if (!valid) {
         return  {
@@ -232,7 +232,7 @@ export class Validator{
 
   public static CodeValidator: ValidatorFn = (control: AbstractControl) => {
     let code = control.value;
-    let pattern = new RegExp(/^['A-Z''0-9''_']*$/);
+    let pattern = new RegExp(/^[A-Z0-9_]*$/);
     let valid =  pattern.test(code);
     if (!valid) {
       return  {
@@ -307,7 +307,7 @@ export class Validator{
 
   public static CoordinateValidator: ValidatorFn = (control: AbstractControl) => {
     let type = control.value;
-    let valid = !isNaN(parseFloat(type));
+    let valid = !isNaN(Number(type));
     if (!valid) {
       return  {
         'invalid': { value: 'Invalid Coordinates' }

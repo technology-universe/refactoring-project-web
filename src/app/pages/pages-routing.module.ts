@@ -5,6 +5,7 @@ import { SystemRoutingEnum } from '@shared/enums/routing.enum';
 import { APP_BASE_HREF } from '@angular/common';
 import { environment } from '@env/environment';
 import { PagesComponent } from './pages.component';
+import { PageFrameComponent } from '@app/shared/page-frame/page-frame.component';
 
 const routes: Routes = [
   {
@@ -45,6 +46,46 @@ const routes: Routes = [
         loadChildren: () =>
           import('./maps/extended/extended.module').then(
             (m) => m.ExtendedModule
+          ),
+      },
+      {
+        path: `${SystemRoutingEnum.DATA_MANAGEMENT}/enterprise`,
+        component: PageFrameComponent,
+        data: {
+          title: 'ent-management-title',
+          icon: 'mdi mdi-office-building',
+          breadcrumb: 'sidebar-menu-data_management',
+          subBreadcrumb: 'ent-management-title',
+        },
+        canLoad: [AuthGuard],
+        loadChildren: () =>
+          import(
+            './category/shared-category/enterprise/enterprise.module'
+          ).then((m) => m.EnterpriseModule),
+      },
+      {
+        path: `${SystemRoutingEnum.COMPLAINT_MANAGEMENT}`,
+        canLoad: [AuthGuard],
+        loadChildren: () =>
+          import('./complaint-management/complaint-management.module').then(
+            (m) => m.ComplaintManagementModule
+          ),
+      },
+      {
+        path: SystemRoutingEnum.LEGAL_MANAGEMENT,
+        component: PageFrameComponent,
+        canLoad: [AuthGuard],
+        loadChildren: () =>
+          import('./legal-management/legal-management.module').then(
+            (m) => m.LegalManagementModule
+          ),
+      },
+      {
+        path: SystemRoutingEnum.LETTER,
+        canLoad: [AuthGuard],
+        loadChildren: () =>
+          import('./letter-management/letter-management.module').then(
+            (m) => m.LetterManagementModule
           ),
       },
       {

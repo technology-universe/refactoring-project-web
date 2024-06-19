@@ -13,13 +13,13 @@ import { CreateReportComponent } from './subtable-main/create-report/create-repo
 import { AutoFormModule } from '@app/reused/auto-form/auto-form.module';
 import { ResendComponent } from './subtable-main/resend/resend.component';
 
-
 @NgModule({
   declarations: [
-    SubtableMainComponent, 
-    SelecboxMultiChoiceComponentSubTable, 
-    SelecboxSingleChoiceComponentSubTable, 
-    CreateReportComponent, ResendComponent,
+    SubtableMainComponent,
+    SelecboxMultiChoiceComponentSubTable,
+    SelecboxSingleChoiceComponentSubTable,
+    CreateReportComponent,
+    ResendComponent,
   ],
   imports: [
     AutoFormModule,
@@ -29,6 +29,6 @@ import { ResendComponent } from './subtable-main/resend/resend.component';
     SharedModule,
     ReusedModule,
     TranslateModule.forChild(),
-  ]
+  ],
 })
-export class SubtableModule { }
+export class SubtableModule {}

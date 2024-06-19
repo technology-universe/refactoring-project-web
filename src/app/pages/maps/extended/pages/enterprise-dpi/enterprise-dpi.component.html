@@ -38,16 +38,20 @@
                             <table class="table table-hover fixed-width">
                                 <thead class="table-light header-table-fix">
                                     <tr class="text-center">
+                                        <th class="action-col middle-vertical">{{'global_action' | translate}}</th>
                                         <th class="middle-vertical" style="width: 100px">{{renderTableNameByCode('Code')}}</th>                            
                                         <th class="middle-vertical" style="width: 25%">{{renderTableNameByCode('Name')}}</th>                            
                                         <th class="middle-vertical" style="width: 30%">{{"user-contact" | translate}}</th>
                                         <th class="middle-vertical">{{renderTableNameByCode('MainSector')}}</th>                  
                                         <th class="middle-vertical">{{renderTableNameByCode('GroupLevel2')}}</th>
-                                        <th class="action-col middle-vertical">{{'global_action' | translate}}</th>
                                     </tr>
                                 </thead>
                                 <tbody *ngIf="showingData.length > 0">
                                     <tr *ngFor="let data of showingData">
+                                        <td class="text-center">
+                                            <button class="btn btn-action" *ngIf="checkPermission(currentLayer, _permissionViewType)" title="{{'global_detail' | translate}}" (click)="detail(data.id)"><span class="mdi mdi-eye text-success"></span></button>
+                                            <button class="btn btn-action" *ngIf="checkPermission(currentLayer, _permissionUpdateType)" title="{{'global_edit' | translate}}" (click)="edit(data.id)"><span class="mdi mdi-pencil text-primary"></span></button>
+                                        </td>
                                         <td *ngIf="data.code" class="text-left pl-3">{{data.code}}</td>
                                         <td *ngIf="!data.code" class="text-left pl-3 not-found-content"><em>{{'global_no-infor' | translate}}</em></td>
                                         <td *ngIf="data.name" class="text-left pl-3">{{data.name}}</td>
@@ -62,10 +66,6 @@
                                         <td *ngIf="!data.mainSector" class="text-center not-found-content"><em>{{'global_no-infor' | translate}}</em></td>
                                         <td *ngIf="data.groupLevel2" class="text-left">{{data.groupLevel2.name}}</td>
                                         <td *ngIf="!data.groupLevel2" class="text-center not-found-content"><em>{{'global_no-infor' | translate}}</em></td>
-                                        <td class="text-center">
-                                            <button class="btn btn-action" *ngIf="checkPermission(currentLayer, _permissionViewType)" title="{{'global_detail' | translate}}" (click)="detail(data.id)"><span class="mdi mdi-eye text-success"></span></button>
-                                            <button class="btn btn-action" *ngIf="checkPermission(currentLayer, _permissionUpdateType)" title="{{'global_edit' | translate}}" (click)="edit(data.id)"><span class="mdi mdi-pencil text-primary"></span></button>
-                                        </td>
                                     </tr>
                                 </tbody> 
                             </table>

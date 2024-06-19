@@ -40,6 +40,7 @@ import XYZ from 'ol/source/XYZ';
 import { BasicService } from '@app/core/services/basic/basic.service';
 import { BasemapType } from '../enums/basemapId';
 import ResizeObserver from 'node_modules/resize-observer-polyfill';
+import { GlobalVariables } from '@app/core/constant/global-variables';
 
 @Injectable({
   providedIn: 'root',
@@ -69,8 +70,11 @@ export class MapService {
   private readonly PROJCS_NAME_DEFAULT = SRID.WGS84.project;
   private readonly PROJCS_NAME = SRID.VN2000.project;
   private readonly CENTER_COORDINATES =
-    environment.CENTER_COORDINATES?.split('$')?.length > 1
-      ? environment.CENTER_COORDINATES.split('$').splice(0, 2).map(Number)
+    decodeURIComponent(environment.CENTER_COORDINATES)?.split(',')?.length > 1
+      ? decodeURIComponent(environment.CENTER_COORDINATES)
+          .split(',')
+          .splice(0, 2)
+          .map(Number)
       : [106.7, 11.15];
   private readonly DEFAULT_ZOOM = !isNaN(Number(environment.DEFAULT_ZOOM))
     ? Number(environment.DEFAULT_ZOOM)
@@ -94,7 +98,7 @@ export class MapService {
   private readonly CUSTOM_GRID = environment.CUSTOM_GRID;
   private readonly BLANK_IMAGE_BASE64 =
     'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVQYV2NgYAAAAAMAAWgmWQ0AAAAASUVORK5CYII=';
-  private readonly WKT = environment.WKT.replace(/[$]/g, ',');
+  private readonly WKT = GlobalVariables.WKT;
 
   //#endregion
 
@@ -732,7 +736,7 @@ export class MapService {
       request.open('GET', this.MAPPROXY_WMTS_CAPABILITIES, false);
       request.send(null);
       if (request.status !== 200) return;
-  
+
       const text = request.responseText;
       const parser = new WMTSCapabilities();
       const result = parser.read(text);
@@ -748,7 +752,7 @@ export class MapService {
       request.open('GET', this.GEOSERVER_WMTS_CAPABILITIES, false);
       request.send(null);
       if (request.status !== 200) return;
-  
+
       const text = request.responseText;
       const parser = new WMTSCapabilities();
       const result = parser.read(text);

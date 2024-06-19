@@ -5,7 +5,7 @@ import { ApiReturnModel } from '@app/shared/models/global.model';
 import { ModalDismissReasons, NgbModal, NgbModalRef } from '@ng-bootstrap/ng-bootstrap';
 import { TranslateService } from '@ngx-translate/core';
 import { ToastrService } from 'ngx-toastr';
-import { FilesUploadModel, FilesUploadModelV2 } from '@app/reused/shared/models/reused.model';
+import { FilesUploadModelV2 } from '@app/reused/shared/models/reused.model';
 import { ViewAttachFileModalComponent } from '../view-attach-file-modal/view-attach-file-modal.component';
 import { FileUploadService } from '@app/pages/zoning-management-ol/shared/services/file-upload.service';
 import { FileType } from '@app/reused/shared/models/reused.model';
@@ -27,6 +27,8 @@ export class FileUploadModalComponent implements OnInit {
   @Input() files: File[] = [];
   @Input() multiple: boolean = true;
   @Input() isViewer: boolean = false;
+
+  private _inputFileElement: HTMLInputElement;
 
   actionType: string;
   modalReference: NgbModalRef;
@@ -167,6 +169,10 @@ export class FileUploadModalComponent implements OnInit {
     this.resetAttrValueUpload();
   }
 
+  resetInputFileElement() {
+    if (this._inputFileElement) this._inputFileElement.value = this.inputValue;
+  }
+
   close() {
     this.fileUpload = [];
     this.fileUploaded = [];
@@ -179,7 +185,8 @@ export class FileUploadModalComponent implements OnInit {
     this.fileUpload = this.fileUpload.filter((item => item.name !== fileName));
   }
   
-  onFileSelected($event) {    
+  onFileSelected($event) {
+    this._inputFileElement = $event.target;
     this.isDisabled = true;
     if (!this.multiple) {
         this.refresh();

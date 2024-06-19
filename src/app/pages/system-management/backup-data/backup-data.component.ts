@@ -30,7 +30,10 @@ export class BackupDataComponent implements OnInit {
   // create from job tab
   jobById: string;
 
-  today: string = formatDate(new Date().toISOString(), 'yyyy-MM-dd', 'en-US');
+  date = new Date();
+  firstDay = new Date(this.date.getFullYear(), this.date.getMonth(), 1);
+  today: string = formatDate(this.firstDay.toISOString(), 'yyyy-MM-dd', 'en-US');
+  // today: string = formatDate(new Date().toISOString(), 'yyyy-MM-dd', 'en-US');
   data: SyncDataModel = {
     // Hàng ngày, hàng tháng, hàng năm
     period: 'MONTHLY',

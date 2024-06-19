@@ -13,6 +13,7 @@ import { UserPermissionService } from '@core/services/permission/services/user-p
 import { ObjClassModel } from '@core/services/permission/models/permission.model';
 import { PermissionType } from '@core/services/permission/enums/permission.enum';
 import { PerfectScrollbarConfigInterface } from 'ngx-perfect-scrollbar';
+import { environment } from '@env/environment';
 
 @Component({
   selector: 'app-main',
@@ -39,6 +40,7 @@ export class MainComponent implements OnInit {
   title: string;
   subTitle: string;
   modalType: string;
+  environment = environment;
 
   constructor(public authService: AuthService, private router: Router, private service: PositionService, public toast: ToastrService,
     private routerService: Router, public translate: TranslateService, private hideCateSvc: HideCategoryService,

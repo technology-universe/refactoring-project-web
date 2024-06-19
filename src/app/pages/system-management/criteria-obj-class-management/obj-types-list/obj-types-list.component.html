@@ -36,14 +36,14 @@
           <table class="table table-borderless table-hover">
             <thead class="table-light header-table-fix">
               <tr class="text-center">
+                <th class="action-col">
+                  {{ 'global_action' | translate }}
+                </th>
                 <th>
                   {{ 'obj-class-management-field_code' | translate }}
                 </th>
                 <th>
                   {{ 'obj-class-management-field_name' | translate }}
-                </th>
-                <th class="action-col">
-                  {{ 'global_action' | translate }}
                 </th>
               </tr>
             </thead>
@@ -54,6 +54,22 @@
                     | slice : (pageIndex - 1) * pageSize : pageIndex * pageSize
                 "
               >
+                <td class="text-center">
+                  <button
+                    class="btn btn-action"
+                    title="{{ 'global_edit' | translate }}"
+                    (click)="handleUpdate(objClass)"
+                  >
+                    <span class="mdi mdi-pencil text-primary"></span>
+                  </button>
+                  <button
+                    class="btn btn-action"
+                    title="{{ 'global_delete' | translate }}"
+                    (click)="handleDelete(objClass)"
+                  >
+                    <span class="mdi mdi-delete text-danger"></span>
+                  </button>
+                </td>
                 <td class="text-center">
                   <ng-container *ngIf="objClass.code">
                     {{ objClass.code }}
@@ -73,22 +89,6 @@
                       {{ 'global_no-infor' | translate }}
                     </p>
                   </ng-container>
-                </td>
-                <td class="text-center">
-                  <button
-                    class="btn btn-action"
-                    title="{{ 'global_edit' | translate }}"
-                    (click)="handleUpdate(objClass)"
-                  >
-                    <span class="mdi mdi-pencil text-primary"></span>
-                  </button>
-                  <button
-                    class="btn btn-action"
-                    title="{{ 'global_delete' | translate }}"
-                    (click)="handleDelete(objClass)"
-                  >
-                    <span class="mdi mdi-delete text-danger"></span>
-                  </button>
                 </td>
               </tr>
             </tbody>

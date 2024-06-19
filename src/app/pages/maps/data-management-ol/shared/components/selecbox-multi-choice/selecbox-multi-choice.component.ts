@@ -104,7 +104,7 @@ export class SelecboxMultiChoiceComponent implements OnInit {
   handleViewMultiChoiceList($event) {
     $event.stopPropagation();
     const selectedData = this.dropdownData.filter((item) =>
-      this.currentValue.includes(this.getValueByFieldCode(item))
+      this.currentValue?.includes(this.getValueByFieldCode(item))
     );
     this.multiChoiceListModalComponent.open(selectedData, this.listField);
   }

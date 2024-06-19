@@ -10,6 +10,7 @@ import { ChangePassUserModel } from '../shared/models/user.model';
 import { AuthService } from '@app/core/services/auth/auth.service';
 import { CacheAll } from '@app/core/lib/cache';
 import { CacheConst } from '@app/core/constant/AnyConstant';
+import { environment } from '@env/environment';
 
 @Component({
   selector: 'app-update-pwd',
@@ -75,7 +76,11 @@ export class UpdatePwdComponent implements OnInit {
         let result = rs as ApiReturnModel;
         if (result.code == 0) {
           this.toast.warning('Hệ thống tự động đăng xuất sau 3 giây');
+          const idTokenSSO = CacheAll.getCookie(CacheConst.USER_TOKEN_SSO_ID);
+          const logoutSSOUrl = environment?.LOGOUT_SSO_URL;
           CacheAll.deleteCookie(CacheConst.USER_TOKEN);
+          CacheAll.deleteCookie(CacheConst.USER_TOKEN_SSO);
+          CacheAll.deleteCookie(CacheConst.USER_TOKEN_SSO_ID);
           CacheAll.deleteCookie(CacheConst.USER_ID);
           CacheAll.deleteCookie(CacheConst.USER_IMAGE);
           CacheAll.deleteCookie(CacheConst.USER_DETAIL);
@@ -84,6 +89,14 @@ export class UpdatePwdComponent implements OnInit {
           CacheAll.deleteCookie(CacheConst.IS_AGREE);
           CacheAll.deleteCookie(CacheConst.IS_AGREE_NEW);
           setTimeout(() => {
+            if (idTokenSSO && logoutSSOUrl) {
+              const decodeLogoutSSOUrl = decodeURIComponent(logoutSSOUrl);
+              const validLogoutSSOUrl = decodeLogoutSSOUrl
+                ?.replace('{domainUrl}', window?.location?.origin ?? '')
+                ?.replace('{id_token_hint}', idTokenSSO ?? '');
+              window.location.href = validLogoutSSOUrl;
+              return;
+            }
             this.routerService.navigate(["auth"], { queryParams: {} });
           }, 3000);
         }

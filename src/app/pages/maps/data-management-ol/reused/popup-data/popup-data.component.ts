@@ -34,6 +34,7 @@ import { ObjTypeModel } from '@app/shared/models/main.model';
 import { BasicService } from '@app/core/services/basic/basic.service';
 import { ObjectFieldShowType } from '@app/shared/enums/object-field-show-type.enum';
 import { DrawType } from '@app/core/map/enums/drawType';
+import { PopupSize } from '../../shared/configs/popup-size.config';
 
 @Component({
   selector: 'popup-data',
@@ -73,6 +74,7 @@ export class PopupDataComponent implements OnInit {
   //#region Constant
 
   readonly GEO_TYPES = ['GeoPoint', 'GeoPolygon', 'GeoLineString'];
+  readonly POPUP_SIZE = PopupSize;
 
   //#endregion
 
@@ -108,7 +110,7 @@ export class PopupDataComponent implements OnInit {
   _isShowDetailInfor: boolean = true;
   _isMinimizePopup: boolean = false;
 
-  _popupSize: string = 'md';
+  _popupSize: string = PopupSize.MD;
 
   title: string;
   subTitle: string;
@@ -378,7 +380,7 @@ export class PopupDataComponent implements OnInit {
   openInfoModal(key: string, title: string, data: any) {
     if (this._currentPopupInfoCode != key) {
       this._currentPopupInfoCode = key;
-      this._popupExtend.open(title, this._popupSize, data);
+      this._popupExtend.open(title, this._popupSize, data, this._layerCode);
     } else {
       this._currentPopupInfoCode = '';
       this._popupExtend.close();

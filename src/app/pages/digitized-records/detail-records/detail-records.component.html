@@ -60,18 +60,15 @@
                       <thead class="table-light">
                         <tr>
                           <th class="text-center" scope="col">
-                            {{ 'global_file-name' | translate }}
+                            {{ 'global_action' | translate }}
                           </th>
                           <th class="text-center" scope="col">
-                            {{ 'global_action' | translate }}
+                            {{ 'global_file-name' | translate }}
                           </th>
                         </tr>
                       </thead>
                       <tbody>
                         <tr>
-                          <td class="text-center text-break">
-                            {{ showingData?.fileName }}
-                          </td>
                           <td class="text-center">
                             <a
                               (click)="handleOpenDocViewer(showingData.fileURL)"
@@ -85,6 +82,9 @@
                             >
                               <em class="mdi mdi-download text-info"></em>
                             </span>
+                          </td>
+                          <td class="text-center text-break">
+                            {{ showingData?.fileName }}
                           </td>
                         </tr>
                       </tbody>

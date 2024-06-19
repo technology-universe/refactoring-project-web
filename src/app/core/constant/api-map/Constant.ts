@@ -48,5 +48,7 @@ export const Constant = {
 
     GET_ALL_INDUSTRIAL_PARK: 'IndustrialPark?sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}',
 
-    GET_ENT_INDUSTRIAL_CLUSTER: 'IndustrialClusterEnt/byCode/{code}'
+    GET_ENT_INDUSTRIAL_CLUSTER: 'IndustrialClusterEnt/byCode/{code}',
+
+    GET_INSPECTION_REPORT: 'InspectionReport/listPaging?sortBy={sortBy}&sortOrder={sortOrder}&year={year}'
 }

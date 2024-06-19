@@ -11,16 +11,16 @@
     <div class="col-2 col-sm-1 pt-2" style="margin-top: -0.2rem">
       <p class="text-center">
         <img
-          src="{{ INFORMATION.INFO_LOGO_TRANSPARENT }}"
-          alt="{{ INFORMATION.INFO_NAME }}"
+          src="{{ INFORMATION.logoTransparent }}"
+          alt="{{ INFORMATION.name }}"
           style="height: 48px"
           title="{{
             'Quản lý Cơ sở dữ liệu ngành Công Thương' | uppercase
-          }}&#010;{{ INFORMATION.INFO_NAME }}&#010;{{
-            INFORMATION.INFO_ADDRESS
+          }}&#010;{{ INFORMATION.name }}&#010;{{
+            INFORMATION.address
           }}&#010;{{ 'global_mail' | translate }}: {{
-            INFORMATION.INFO_EMAIL
-          }}&#010;{{ 'auth_phone' | translate }}: {{ INFORMATION.INFO_PHONE }}"
+            INFORMATION.email
+          }}&#010;{{ 'auth_phone' | translate }}: {{ INFORMATION.phone }}"
         />
       </p>
     </div>
@@ -38,8 +38,8 @@
                 }}</span
               >
               <hr style="margin: -0.5rem 0 0.5rem 0; background-color: #eee" />
-              <span title="{{ INFORMATION.INFO_NAME }}">{{
-                INFORMATION.INFO_NAME
+              <span title="{{ INFORMATION.name }}">{{
+                INFORMATION.name
               }}</span>
             </li>
           </ul>
@@ -49,9 +49,9 @@
             <li class="small">
               <span>{{ 'Liên hệ' | uppercase }}</span>
               <hr style="margin: -0.5rem 0 0.5rem 0; background-color: #eee" />
-              <span title="{{ INFORMATION.INFO_ADDRESS }}">
+              <span title="{{ INFORMATION.address }}">
                 <em class="mdi mdi-map-marker-star-outline pr-2"></em
-                >{{ INFORMATION.INFO_ADDRESS }}</span
+                >{{ INFORMATION.address }}</span
               >
             </li>
           </ul>
@@ -61,22 +61,22 @@
             <li class="small">
               <span
                 title="{{ 'global_mail' | translate }}: {{
-                  INFORMATION.INFO_EMAIL
+                  INFORMATION.email
                 }}"
               >
                 <em class="mdi mdi-email-variant pr-2"></em
                 >{{ 'global_mail' | translate }}:
-                {{ INFORMATION.INFO_EMAIL }}</span
+                {{ INFORMATION.email }}</span
               >
               <br />
               <span
                 title="{{ 'auth_phone' | translate }}: {{
-                  INFORMATION.INFO_PHONE
+                  INFORMATION.phone
                 }}"
               >
                 <em class="mdi mdi-phone-outline pr-2"></em
                 >{{ 'auth_phone' | translate }}:
-                {{ INFORMATION.INFO_PHONE }}</span
+                {{ INFORMATION.phone }}</span
               >
             </li>
           </ul>

@@ -91,7 +91,7 @@ export class FileAppraisalComponent implements OnInit {
     })
   }
   checkData(data: admstrProcedCriteria[]) {
-    this.listCriteria = data.filter(item => item.criteria.appraisalType.code == this.appraisalTypeCode && item.criteria.parent == null);
+    this.listCriteria = data.filter(item => item?.criteria?.appraisalType?.code == this.appraisalTypeCode && item?.criteria?.parent == null);
     this.getListDocCriteria();
   }
   getListDocCriteria() {

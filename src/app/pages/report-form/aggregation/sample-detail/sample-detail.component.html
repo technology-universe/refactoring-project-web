@@ -23,6 +23,8 @@
                     <table class="table table-hover" id="exportTable" #exportTable>
                         <thead class="table-light header-table-fix">
                             <tr *ngIf="dataTable.length > 0" class="text-center">
+                                <th class="action-col" scope="col">{{'global_action' |
+                                    translate}}</th>
                                 <th style="min-width: 150px;" scope="col">
                                     {{'business-report-code' | translate}}</th>
                                 <th style="min-width: 150px;" scope="col">
@@ -33,13 +35,21 @@
                                     {{'business-report-assignment' | translate}}</th>
                                 <th style="min-width: 150px;" scope="col">
                                     {{'business-report-submitted' | translate}}</th>
-                                <th class="action-col" scope="col">{{'global_action' |
-                                    translate}}</th>
                             </tr>
                         </thead>
                         <tbody>
                             <tr *ngFor="let row of dataTable">
-                                <td style="min-width: 150px;" >
+                                <td class="text-center" style="max-width: 100px;" height="30">
+                                    <button class="btn btn-action"
+                                        title="{{'business-report-submitted-list' | translate}}"
+                                        (click)="getBusinessSubmittedList(row)"><span class="fa fa-list-ol text-success"
+                                            aria-hidden="true"></span></button>
+                                    <button class="btn btn-action"
+                                        title="{{'business-report-business-aggregation' | translate}}"
+                                        (click)="choseReportAggregation(row)"><span
+                                            class="fa fa-check-square text-primary" aria-hidden="true"></span></button>
+                                </td>
+                                <td style="min-width: 150px;" height="30">
                                     <p *ngIf="row.reportTemplateCode">{{row.reportTemplateCode}}</p>
                                     <p *ngIf="!row.reportTemplateCode" class="not-found-content mb-1">
                                         <em>{{'global_no-infor' | translate}}</em>
@@ -74,16 +84,6 @@
                                         class="not-found-content mb-1">
                                         <em>{{'global_no-infor' | translate}}</em>
                                     </p>
-                                </td>
-                                <td class="text-center" style="max-width: 100px;" >
-                                    <button class="btn btn-action"
-                                        title="{{'business-report-submitted-list' | translate}}"
-                                        (click)="getBusinessSubmittedList(row)"><span class="fa fa-list-ol text-success"
-                                            aria-hidden="true"></span></button>
-                                    <button class="btn btn-action"
-                                        title="{{'business-report-business-aggregation' | translate}}"
-                                        (click)="choseReportAggregation(row)"><span
-                                            class="fa fa-check-square text-primary" aria-hidden="true"></span></button>
                                 </td>
                             </tr>
                         </tbody>

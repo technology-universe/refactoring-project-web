@@ -93,6 +93,8 @@
                                     <tr style="background-color: #fafafa;" class="text-center">
                                         <th class="middle-vertical index-col" style="width: 50px;">
                                             {{'global_order_num-min' | translate}}</th>
+                                        <th class="action-col middle-vertical">{{'global_action' |
+                                            translate}}</th>
                                         <th class="middle-vertical" colspan="2" style="width: 20%">
                                             {{renderTableNameByCode('Targets')}}</th>
                                         <th class="middle-vertical" style="width: 150px;">
@@ -106,14 +108,17 @@
                                             {{renderTableNameByCode('End')}}</th>
                                         <th class="middle-vertical" style="width: 200px">
                                             {{renderTableNameByCode('Content')}}</th>
-                                        <th class="action-col middle-vertical">{{'global_action' |
-                                            translate}}</th>
                                     </tr>
                                 </thead>
                                 <tbody *ngIf="totalData > 0">
                                     <ng-container *ngFor="let data of showingData; let i = index;">
                                         <tr>
                                             <td class="text-center" [attr.rowspan]="(data.targets && data.targets.length > 0) ? data.targets.length : 1"><strong>{{calcOrderNum(i)}}</strong></td>
+                                            <td [attr.rowspan]="(data.targets && data.targets.length > 0) ? data.targets.length : 1" class="text-center">
+                                                <button class="btn btn-action" *ngIf="checkPermission(currentObjClass, _permissionViewType)" title="{{'global_detail' | translate}}" (click)="detail(data)"><span class="mdi mdi-eye text-success"></span></button>
+                                                <button class="btn btn-action" *ngIf="checkPermission(currentObjClass, _permissionUpdateType)" title="{{'global_edit' | translate}}" (click)="edit(data)"><span class="mdi mdi-pencil text-primary"></span></button>
+                                                <button class="btn btn-action" *ngIf="checkPermission(currentObjClass, _permissionDeleteType)" title="{{'global_delete' | translate}}" (click)="delete(data)"><span class="mdi mdi-delete text-danger"></span></button>
+                                            </td>
                                             <ng-container *ngIf="data.targets && data.targets.length > 0">
                                                 <td *ngIf="data.targets && data.targets[0]" style="height: 45px;">1</td>
                                                 <td *ngIf="data.targets && data.targets[0]" style="height: 45px;">
@@ -137,11 +142,6 @@
                                             <td [attr.rowspan]="(data.targets && data.targets.length > 0) ? data.targets.length : 1" *ngIf="!data.end" class="text-center not-found-content"><em>{{'global_no-infor' | translate}}</em></td>
                                             <td [attr.rowspan]="(data.targets && data.targets.length > 0) ? data.targets.length : 1" *ngIf="data.content" class="text-center">{{data.content}}</td>
                                             <td [attr.rowspan]="(data.targets && data.targets.length > 0) ? data.targets.length : 1" *ngIf="!data.content" class="text-center not-found-content"><em>{{'global_no-infor' | translate}}</em></td>
-                                            <td [attr.rowspan]="(data.targets && data.targets.length > 0) ? data.targets.length : 1" class="text-center">
-                                                <button class="btn btn-action" *ngIf="checkPermission(currentObjClass, _permissionViewType)" title="{{'global_detail' | translate}}" (click)="detail(data)"><span class="mdi mdi-eye text-success"></span></button>
-                                                <button class="btn btn-action" *ngIf="checkPermission(currentObjClass, _permissionUpdateType)" title="{{'global_edit' | translate}}" (click)="edit(data)"><span class="mdi mdi-pencil text-primary"></span></button>
-                                                <button class="btn btn-action" *ngIf="checkPermission(currentObjClass, _permissionDeleteType)" title="{{'global_delete' | translate}}" (click)="delete(data)"><span class="mdi mdi-delete text-danger"></span></button>
-                                            </td>
                                         </tr>
                                         <ng-container *ngFor="let target of data.targets; let i = index;">
                                             <tr *ngIf="i!=0">

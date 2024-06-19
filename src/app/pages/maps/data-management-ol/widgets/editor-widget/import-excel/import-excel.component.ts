@@ -3,7 +3,6 @@ import {
   OnInit,
   Output,
   EventEmitter,
-  ViewChild,
   Input,
 } from '@angular/core';
 import { TranslateService } from '@ngx-translate/core';
@@ -51,7 +50,6 @@ export class ImportExcelComponent implements OnInit {
   excelFileData: any;
 
   activeSubmitImport: boolean = true;
-  activeAddingDataByExcelBox: boolean = false;
 
   //#endregion
 
@@ -98,20 +96,24 @@ export class ImportExcelComponent implements OnInit {
 
   handleChooseFile($event) {
     this.onClear.emit();
-    if (this.fileUpload) this.fileUpload = null;
-
+    
     //get and check file
     this.fileUpload = $event.target.files[0];
+    $event.target.files = undefined;
+    $event.target.value = '';
+    if (!this.fileUpload) return;
+
     if (
       this.fileUpload.type ===
       'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'
-    )
+    ) {
       this.activeSubmitImport = false;
-    else {
+    } else {
       this._toastrService.error(
         this._translateService.instant('editor-widget-import_invalid_file')
       );
       this.activeSubmitImport = true;
+      return;
     }
 
     //review file name
@@ -134,12 +136,10 @@ export class ImportExcelComponent implements OnInit {
   }
 
   handleSubmitImportExcel() {
-    this.activeAddingDataByExcelBox = true;
     this.onSubmit.emit({
       selectedLayer: this.selectedLayer,
       excelFileData: this.excelFileData,
       fileUpload: this.fileUpload,
-      callback: () => (this.activeAddingDataByExcelBox = false),
     });
   }
 

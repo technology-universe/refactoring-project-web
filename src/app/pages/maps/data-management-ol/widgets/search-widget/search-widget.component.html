@@ -47,12 +47,16 @@
           </ng-template>
           <ng-template ngbTabContent>
             <div class="mb-2">
-              <selectbox-w-search
+              <!-- <selectbox-w-search
                 [searchId]="'searchWidgetAttributesId'"
                 [data]="listLayers"
                 [title]="selectboxTitle"
                 (onSelect)="handleSelectLayer('search-attributes', $event)"
-              ></selectbox-w-search>
+              ></selectbox-w-search> -->
+              <selectbox-w-search-layer
+                [groupLayers]="layerGroupData"
+                (onSelect)="handleSelectLayer('search-attributes', $event)"
+              ></selectbox-w-search-layer>
             </div>
             <div class="mb-2">
               <searchbox
@@ -131,7 +135,11 @@
                     <tr class="p-1">
                       <ng-container *ngFor="let field of showingLayerFields">
                         <th
-                          *ngIf="field.code !== 'Id' && field.code !== 'id'"
+                          *ngIf="
+                            field.code !== 'ObjectId' &&
+                            field.code !== 'Id' &&
+                            field.code !== 'id'
+                          "
                           class="p-1 center-title"
                         >
                           <p
@@ -152,7 +160,11 @@
                     >
                       <ng-container *ngFor="let field of showingLayerFields">
                         <td
-                          *ngIf="field.code !== 'Id' && field.code !== 'id'"
+                          *ngIf="
+                            field.code !== 'ObjectId' &&
+                            field.code !== 'Id' &&
+                            field.code !== 'id'
+                          "
                           class="search-table-content text-center"
                         >
                           <app-content-view
@@ -198,12 +210,16 @@
           </ng-template>
           <ng-template ngbTabContent>
             <div class="mb-2">
-              <selectbox-w-search
+              <!-- <selectbox-w-search
                 [searchId]="'searchWidgetSpatialId'"
                 [data]="listLayers"
                 [title]="selectboxTitle"
                 (onSelect)="handleSelectLayer('search-spatial', $event)"
-              ></selectbox-w-search>
+              ></selectbox-w-search> -->
+              <selectbox-w-search-layer
+                [groupLayers]="layerGroupData"
+                (onSelect)="handleSelectLayer('search-spatial', $event)"
+              ></selectbox-w-search-layer>
             </div>
             <div class="mb-2 text-center">
               <div class="btn-action-group">

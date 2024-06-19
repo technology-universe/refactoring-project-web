@@ -12,6 +12,7 @@ import { PermissionType } from '@app/core/services/permission/enums/permission.e
 import { UserPermissionService } from '@app/core/services/permission/services/user-permission.service';
 import { ObjClassModel } from '@app/core/services/permission/models/permission.model';
 import { PerfectScrollbarConfigInterface } from 'ngx-perfect-scrollbar';
+import { environment } from '@env/environment';
 
 
 @Component({
@@ -23,6 +24,7 @@ export class MainComponent implements OnInit {
   scrollbarConfig: PerfectScrollbarConfigInterface = { suppressScrollX: false };
 
   allProductQuality: ProductQualityModel[] = [];
+  environment = environment;
 
   page: number = 1;
   pageSize: number = 10;

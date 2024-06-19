@@ -1,5 +1,6 @@
 import { environment } from "@env/environment";
 import { FileSizeType } from "@app/shared/enums/file-size-type.enum";
+import { ObjectFieldShowType } from '@app/shared/enums/object-field-show-type.enum';
 
 export class Basic {
     public static getLocationPathName() {
@@ -34,9 +35,9 @@ export class Basic {
         day = '' + d.getDate(),
         year = d.getFullYear();
 
-        if (month.length < 2) 
+        if (month.length < 2)
             month = '0' + month;
-        if (day.length < 2) 
+        if (day.length < 2)
             day = '0' + day;
 
         return [year, month, day].join('-');
@@ -63,7 +64,7 @@ export class Basic {
                 returnData = arr[0] + " " + arr[1]
             }
             return returnData;
-        } 
+        }
         else return null;
     }
 
@@ -74,7 +75,7 @@ export class Basic {
             if (arr[1]) returnData = arr[0] + "T" + arr[1].replace(":00", "")
             else returnData = arr[0] + "T00:00"
             return returnData;
-        } 
+        }
         else return null;
     }
 
@@ -171,7 +172,7 @@ export class Basic {
     public static isArrayObjIncludesObject(arr, object){
         return arr.some(function(el) {
             return el.id === object.id;
-        }); 
+        });
     }
 
     public static isArrayIncludesObject(arr: string[], object){
@@ -189,7 +190,7 @@ export class Basic {
     public static isExistPermission(arr, object){
         return  arr.some(a => {
             return (a.​​​permObject.id === object.​​​permObject.id && a.​​​permissionGroup.id === object.​​​permissionGroup.id);
-        }); 
+        });
     }
 
     public static returnPermissionId(arr, object){
@@ -204,7 +205,7 @@ export class Basic {
         let isInclude =  false;
         isInclude = target_arr.some(a => {
             return (a.objClass.id === object.objClass.id && a.​​​permissionGroup.id === object.​​​permissionGroup.id);
-        }); 
+        });
         if (isInclude) {
             target_arr = target_arr.map(a => {
                 if (a.objClass.id === object.objClass.id && a.​​​permissionGroup.id === object.​​​permissionGroup.id) return object;
@@ -225,9 +226,9 @@ export class Basic {
     }
 
     public static sortArrayByArray(arrTarget: any, arrSort: string[]) {
-        // arrTarget.sort((a, b) => arrSort.indexOf(a[0].key) - arrSort.indexOf(b[0].key));
+
         let result = [];
-        
+
         arrSort.forEach(function(key) {
             var found = false;
             arrTarget = arrTarget.filter(function(item) {
@@ -235,7 +236,7 @@ export class Basic {
                     result.push(item);
                     found = true;
                     return false;
-                } else 
+                } else
                     return true;
             })
         })
@@ -244,12 +245,12 @@ export class Basic {
     }
 
     public static sortObjectByArray(object: object, arrSort: string[]) {
-        
+
         var objToArr = Object.keys(object).map((key) => [{
             key: key,
             value: object[key]
         }]);
-        
+
         let intersectArr  = this.sortArrayByArray(objToArr, arrSort);
 
         let returnObjIntersect = {}
@@ -331,7 +332,7 @@ export class Basic {
         link.download = fileName;
 
         link.dispatchEvent(new MouseEvent('click', { bubbles: true, cancelable: true, view: window }));
-        
+
         setTimeout(function () {
             window.URL.revokeObjectURL(exportData);
             link.remove();
@@ -403,6 +404,17 @@ export class Basic {
         var encodedString = String.fromCharCode.apply(null, uintArray),
             decodedString = decodeURIComponent(escape(encodedString));
         return decodedString;
+    }
+
+    public static filterObjFields(objFields: any[], objectFieldShowType: ObjectFieldShowType) {
+        const result = objFields.filter(objField => objField?.[objectFieldShowType]);
+        return result;
+    }
+
+    public static isNumberField(objField) {
+        const numberTypes = ['decimal', 'double', 'int', 'float'];
+        const isNumberType = numberTypes.includes(objField?.dataType);
+        return isNumberType;
     }
 }
 

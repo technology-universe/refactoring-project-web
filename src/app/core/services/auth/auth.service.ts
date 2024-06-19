@@ -76,6 +76,8 @@ export class AuthService {
   checkInvalidResponse(data: ApiReturnModel): boolean {
     if (data?.code == 1) {
       CacheAll.deleteCookie(CacheConst.USER_TOKEN);
+      CacheAll.deleteCookie(CacheConst.USER_TOKEN_SSO);
+      CacheAll.deleteCookie(CacheConst.USER_TOKEN_SSO_ID);
       CacheAll.deleteCookie(CacheConst.USER_ID);
       CacheAll.deleteCookie(CacheConst.USER_IMAGE);
       CacheAll.deleteCookie(CacheConst.USER_DETAIL);
@@ -150,6 +152,15 @@ export class AuthService {
 
     const url = this.systemApiUrl.concat(Constant.AUTH_LOGIN);
     this.loginData = data;
+    return this._httpClient.post(url, data, { headers: headers });
+  }
+
+  loginSSO(data) {
+    const headers = new HttpHeaders({
+      'Content-Type': 'application/json',
+    });
+
+    const url = this.systemApiUrl.concat(Constant.AUTH_LOGIN_SSO);
     return this._httpClient.post(url, data, { headers: headers });
   }
 

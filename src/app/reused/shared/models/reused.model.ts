@@ -4,7 +4,12 @@ export class SelectboxModel {
     ser_id: string;
     ser_name: string;
 }
-
+export interface Folder {
+    code: string;
+    name: string;
+    nameAlias: string;
+    id: string;
+}
 export class FilesUploadModel {
     id?: string
     downloadFileURI: string;

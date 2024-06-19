@@ -50,6 +50,7 @@ export class FillCoordinatesInputComponent implements OnInit {
 
   handleSelectSRID(srid: string){
     this.selectedSRID = srid;
+    this.fillCoodinateInputFormGroup.reset();
     if (this.selectedSRID === SRID.VN2000.code) {
       this.placeholderLong = "592216.5515";
       this.placeholderLat = "1238779.5385";

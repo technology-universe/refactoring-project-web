@@ -51,6 +51,7 @@
     <search-widget
       [inputCurrentRole]="currentRole"
       [inputListLayers]="listLayers"
+      [layerGroupData]="layerGroupData"
       [inputSelectedLayerFields]="selectedLayerFieldsSearch"
       (onSelectLayer)="handleSelectLayerSearch($event)"
       (onClickSearchRow)="handleZoomToFeature($event)"
@@ -67,6 +68,7 @@
     ></search-widget>
     <editor-widget
       [inputListLayers]="listLayers"
+      [layerGroupData]="layerGroupData"
       (onSelectLayer)="handleSelectLayerEditor($event)"
       (onSubmit)="handleSubmitEditorWidget($event)"
       (onRefresh)="handleRefreshEditorWidget()"
@@ -78,24 +80,27 @@
       (onSubmitImportExcel)="handleSubmitImportExcelEditorWidget($event)"
       (onReviewImportExcel)="handleReviewImportExcelEditorWidget($event)"
     ></editor-widget>
-    <div class="group-btn">
+    <div class="group-btn btn-action-group">
       <button
-        class="btn btn-action"
+        [ngClass]="{ active: _isShowLayerList }"
+        class="btn btn-action btn-action-popup"
         (click)="handleOpenLayerlist()"
         title="{{ 'map-layer_list' | translate }}"
       >
         <em class="mdi mdi-layers mdi-18px"></em>
       </button>
       <button
-        class="btn btn-action"
+        [ngClass]="{ active: _isShowSearchWidget }"
+        class="btn btn-action btn-action-popup"
         (click)="handleOpenSearchWidget()"
         title="{{ 'map-search_widget' | translate }}"
       >
         <em class="mdi mdi-magnify mdi-18px"></em>
       </button>
       <button
+        [ngClass]="{ active: _isShowEditorWidget }"
         *ngIf="currentRole != 'LGSP'"
-        class="btn btn-action"
+        class="btn btn-action btn-action-popup"
         (click)="handleOpenEditorWidget()"
         title="{{ 'map-editor_widget' | translate }}"
       >
@@ -103,7 +108,7 @@
       </button>
       <button
         class="btn btn-action"
-        title="{{ 'map-toogle_to_street' | translate }}"
+        title="{{ 'map-toogle_to_imagery' | translate }}"
         *ngIf="basemapType === BASEMAP_TYPE.Map"
         (click)="handleChangeBasemapType(BASEMAP_TYPE.Satellite)"
       >
@@ -117,7 +122,7 @@
       </button>
       <button
         class="btn btn-action"
-        title="{{ 'map-toogle_to_imagery' | translate }}"
+        title="{{ 'map-toogle_to_street' | translate }}"
         *ngIf="basemapType === BASEMAP_TYPE.Satellite"
         (click)="handleChangeBasemapType(BASEMAP_TYPE.Map)"
       >

@@ -67,7 +67,7 @@
                     </ng-container>
                     <div *ngIf="item.value.componentUi ==='Combobox(SingleChoice)'" class="mb-2"> 
                         <auto-form-selectbox-w-search
-                            [disabled]="isInputDisabled(item)"
+                            [disabled]="isReadOnly || isInputDisabled(item)"
                             [apiUrl]="getApiUrlComponent(item)"
                             [formData]="data"
                             [field]="item.value"
@@ -97,12 +97,12 @@
                         <input [value]="item?.value?.value?.coordinates?.length ? item.value.value.coordinates[0] : ''"
                                 type="text"
                                 class="form-control mb-2 pt-0 pb-0"
-                                disabled="disabled">                  
+                                disabled="disabled">
                         <span class="popup-content-title font-weight-bold">{{ 'global_latitude' | translate }}: </span>
                         <input [value]="item?.value?.value?.coordinates?.length ? item.value.value.coordinates[1] : ''"
                                 type="text"
                                 class="form-control mb-2 pt-0 pb-0"
-                                disabled="disabled">      
+                                disabled="disabled">
                     </div>
 
                     <div *ngIf="unitField" class="row unit-field">
@@ -137,9 +137,9 @@
 
                     <div *ngIf="validate(item.value.regex, item.value.value, item.value.maxSize, item.value.minSize, item.value.maxValue, item.value.minValue)" class="error-status">
                         {{item.value.name}} {{validate(item.value.regex, item.value.value, item.value.maxSize, item.value.minSize, item.value.maxValue, item.value.minValue)}}
-                    </div> 
+                    </div>
                 </div>
-            </div> 
-        </div> 
+            </div>
+        </div>
     </div>
 </div>

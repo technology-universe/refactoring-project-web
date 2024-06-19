@@ -18,15 +18,24 @@
                 <table class="table table-hover fixed-width">
                     <thead class="table-light header-table-fix">
                         <tr class="text-center">
+                            <th class="action-col">{{'global_action' | translate}}</th>
                             <th>{{'sync-config-task-name' | translate}}</th>
                             <th>{{'sync-config-task-repeat-type' | translate}}</th>
                             <th>{{'sync-config-task-status' | translate}}</th>
                             <th>{{'sync-config-task-status-upd' | translate}}</th>
-                            <th class="action-col">{{'global_action' | translate}}</th>
                         </tr>
                     </thead>
                     <tbody *ngIf="tasks.length > 0">
                         <tr class="pt-2" *ngFor="let item of tasks | slice: (page-1) * pageSize : page * pageSize">
+                            <td class="text-center">
+                                <button class="btn btn-action" title="{{'global_detail' | translate}}"
+                                    (click)="detail(item.id)"><span class="mdi mdi-eye text-success"></span></button>
+                                <button class="btn btn-action" title="{{'global_edit' | translate}}"
+                                    (click)="update(item.id)"><span class="mdi mdi-pencil text-primary"></span></button>
+                                <button class="btn btn-action" title="{{'global_delete' | translate}}"
+                                    (click)="delete(item.id)"><span class="mdi mdi-delete text-danger"></span></button>
+                            </td>
+                            
                             <td style="height: 45px;">{{item.name}}</td>
 
                             <!-- Repeat -->
@@ -46,14 +55,6 @@
                             <td *ngIf="item.statusUpdAt" class="text-center">{{item.statusUpdAt}}</td>
                             <td *ngIf="!item.statusUpdAt" class="text-center not-found-content">{{'global_no-infor' | translate}}</td>
 
-                            <td class="text-center">
-                                <button class="btn btn-action" title="{{'global_detail' | translate}}"
-                                    (click)="detail(item.id)"><span class="mdi mdi-eye text-success"></span></button>
-                                <button class="btn btn-action" title="{{'global_edit' | translate}}"
-                                    (click)="update(item.id)"><span class="mdi mdi-pencil text-primary"></span></button>
-                                <button class="btn btn-action" title="{{'global_delete' | translate}}"
-                                    (click)="delete(item.id)"><span class="mdi mdi-delete text-danger"></span></button>
-                            </td>
                         </tr>
                     </tbody>
                 </table>

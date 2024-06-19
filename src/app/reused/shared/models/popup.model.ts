@@ -18,6 +18,7 @@ export class AutoFormDataModel {
     minValue: string;
     parentCmbUI: ParentCmbUIModel;
     parentMeasureCmbUI: ParentMeasureCmbUIModel;
+    dropdownData?: any;
 }
 
 export class ParentCmbUIModel {

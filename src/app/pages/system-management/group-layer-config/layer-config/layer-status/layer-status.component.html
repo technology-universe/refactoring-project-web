@@ -8,24 +8,16 @@
             <thead class="table-light">
                 <tr class="header-table-fix text-center">
                     <th class="index-col">STT</th>
+                    <th class="action-col">{{'global_action' | translate}}</th>
                     <th class="index-col"></th>
                     <th>{{'group_layer-group_config_layer_name' | translate}}</th>                            
-                    <th style="width: 40%;">{{'group_layer-group_config_layer_code' | translate}}</th>                              
-                    <th class="action-col">{{'global_action' | translate}}</th>
+                    <th style="width: 40%;">{{'group_layer-group_config_layer_code' | translate}}</th>
                 </tr>
             </thead>
             <tbody *ngIf="layerChild?.length > 0">
                 <tr *ngFor="let layer of layerChild | slice: (page-1) * pageSize : page * pageSize; let i = index " class="text-center" style="height: 50px;">
                     <td>
                         {{i + 1}}
-                    </td>
-                    <td>
-                        <img *ngIf="layer.iconUrl" src="{{layer.iconUrl}}" class="img-fluid userlist-img" alt="">
-                    </td>
-                    <td>{{layer.name}}</td>
-                    <td>
-                        <p class="code">{{layer.code}}</p>
-                        <p *ngIf="layer.subCode" class="subcode">{{layer.subCode}}</p>
                     </td>
                     <td ngbDropdown display="static">
                         <button *ngIf="!isShow" class="btn btn-action" title="{{'global_show_min' | translate}}"
@@ -45,6 +37,14 @@
                             </div>                
                         <button *ngIf="isShow"class="btn btn-action" title="{{'global_delete' | translate}}" 
                         (click)="delete(layer)"><span class="mdi mdi-delete text-danger"></span></button>
+                    </td>
+                    <td>
+                        <img *ngIf="layer.iconUrl" src="{{layer.iconUrl}}" class="img-fluid userlist-img" alt="">
+                    </td>
+                    <td>{{layer.name}}</td>
+                    <td>
+                        <p class="code">{{layer.code}}</p>
+                        <p *ngIf="layer.subCode" class="subcode">{{layer.subCode}}</p>
                     </td>
                     
                 </tr>

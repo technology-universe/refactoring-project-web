@@ -17,6 +17,7 @@ import { ObjClassModel } from '@app/shared/models/main.model';
 import { EnterpriseModel } from '../shared/models/enterprise.model';
 import { ApprovalModalComponent } from './approval-modal/approval-modal.component';
 import { RestrictStatusType } from '@app/shared/enums/restrict-status-type.enum';
+import { environment } from '@env/environment';
 
 @Component({
   selector: 'app-ent-management',
@@ -54,6 +55,7 @@ export class EntManagementComponent implements OnInit {
   modalType: string;
 
   entStatus = EnterpriseStatusEnum;
+  environment = environment;
 
   constructor(private entService: EntManagementService, public userService: UserService, public authService: AuthService, private routerService: Router, 
     public activatedRoute: ActivatedRoute, public toast: ToastrService, public translate: TranslateService, public basicService: BasicService,

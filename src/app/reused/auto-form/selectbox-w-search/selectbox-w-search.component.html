@@ -8,7 +8,7 @@
   [itemSize]="31"
   [filter]="field.extraComponentUi !== 'Combobox(SingleChoice)-Color'"
   [styleClass]="'w-100'"
-  [disabled]="disabled"
+  [disabled]="disabled || field.preventEdit"
   [showClear]="currentValue"
   [appendTo]="'body'"
   [baseZIndex]="100000"
@@ -23,7 +23,7 @@
     </ng-container>
     <ng-container
       *ngIf="field.extraComponentUi !== 'Combobox(SingleChoice)-Color'"
-      >{{ data?.name ? data?.name : data?.Name }}</ng-container
+      >{{ data[displayField] ? data[displayField] : data?.Name }}</ng-container
     >
   </ng-template>
   <ng-template let-data pTemplate="selectedItem">
@@ -34,7 +34,7 @@
     </ng-container>
     <ng-container
       *ngIf="field.extraComponentUi !== 'Combobox(SingleChoice)-Color'"
-      >{{ data?.name ? data?.name : data?.Name }}</ng-container
+      >{{ data[displayField] ? data[displayField] : data?.Name }}</ng-container
     >
   </ng-template>
   <ng-template pTemplate="empty">

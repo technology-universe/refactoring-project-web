@@ -33,6 +33,7 @@ if [ ! -z $MIN_RESOLUTION ]; then sed -i "s|MIN_RESOLUTION:[^,|^}]*|MIN_RESOLUTI
 if [ ! -z $MAX_RESOLUTION ]; then sed -i "s|MAX_RESOLUTION:[^,|^}]*|MAX_RESOLUTION:\"$MAX_RESOLUTION\"|" $mainFile; fi
 if [ ! -z $CUSTOM_GRID ]; then sed -i "s|CUSTOM_GRID:[^,|^}]*|CUSTOM_GRID:\"$CUSTOM_GRID\"|" $mainFile; fi
 if [ ! -z $ENVIRONMENT_TYPE ]; then sed -i "s|ENVIRONMENT_TYPE:[^,|^}]*|ENVIRONMENT_TYPE:\"$ENVIRONMENT_TYPE\"|" $mainFile; fi
+if [ ! -z $WEBSITE_TITLE ]; then sed -i "s|WEBSITE_TITLE:[^,|^}]*|WEBSITE_TITLE:\"$WEBSITE_TITLE\"|" $mainFile; fi
 if [ ! -z $PROVINCE_CODE ]; then sed -i "s|PROVINCE_CODE:[^,|^}]*|PROVINCE_CODE:\"$PROVINCE_CODE\"|" $mainFile; fi
 if [ ! -z $PROVINCE_NAME ]; then sed -i "s|PROVINCE_NAME:[^,|^}]*|PROVINCE_NAME:\"$PROVINCE_NAME\"|" $mainFile; fi
 if [ ! -z $DISTRICT_LAYER ]; then sed -i "s|DISTRICT_LAYER:[^,|^}]*|DISTRICT_LAYER:\"$DISTRICT_LAYER\"|" $mainFile; fi
@@ -44,6 +45,10 @@ if [ ! -z $INFO_PHONE ]; then sed -i "s|INFO_PHONE:[^}|,]*|INFO_PHONE:\"$INFO_PH
 if [ ! -z $INFO_LOGO ]; then sed -i "s|INFO_LOGO:[^}|,]*|INFO_LOGO:\"$INFO_LOGO\"|" $mainFile; fi
 if [ ! -z $INFO_LOGO_TRANSPARENT ]; then sed -i "s|INFO_LOGO_TRANSPARENT:[^}|,]*|INFO_LOGO_TRANSPARENT:\"$INFO_LOGO_TRANSPARENT\"|" $mainFile; fi
 if [ ! -z $TRANSLATE_JSON_TEXT ]; then sed -i "s|TRANSLATE_JSON_TEXT:[^,|^}]*|TRANSLATE_JSON_TEXT:\"$TRANSLATE_JSON_TEXT\"|" $mainFile; fi
+if [ ! -z $HOME_PAGE ]; then sed -i "s|HOME_PAGE:[^,|^}]*|HOME_PAGE:\"$HOME_PAGE\"|" $mainFile; fi
+if [ ! -z $ENT_HOME_PAGE ]; then sed -i "s|ENT_HOME_PAGE:[^,|^}]*|ENT_HOME_PAGE:\"$ENT_HOME_PAGE\"|" $mainFile; fi
+if [ ! -z $LOGIN_SSO_URL ]; then sed -i "s|LOGIN_SSO_URL:[^,|^}]*|LOGIN_SSO_URL:\"$LOGIN_SSO_URL\"|" $mainFile; fi
+if [ ! -z $LOGOUT_SSO_URL ]; then sed -i "s|LOGOUT_SSO_URL:[^,|^}]*|LOGOUT_SSO_URL:\"$LOGOUT_SSO_URL\"|" $mainFile; fi
 if [ ! -z $WKT ]; then sed -i "s|WKT:[^,|^}]*|WKT:\"$WKT\"|" $mainFile; fi
 
 # Start nginx

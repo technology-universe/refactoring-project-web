@@ -1,209 +1,360 @@
 <div class="content-wrapper">
-    <div class="page-header">
-        <h3 class="page-title text-uppercase">
-            <span class="page-title-icon bg-primary text-white mr-2"><em class="mdi mdi-chart-gantt mdi-18px"></em></span>
-            {{"subtable-enterprise-input" | translate}}
-        </h3>
-        <nav class="breadcrumb-nav" aria-label="breadcrumb">
-            <ol class="breadcrumb">
-                <li class="breadcrumb-col active"><a class="cursor-disabled">{{"subtable-enterprise-input" | translate}}</a></li>
-            </ol>
-        </nav>
-    </div>
-    <div class="card full-height">
-        <div class="card-body">
-            <div *ngIf="showOrHidenNotify" class="mt-2">
-                <div class="alert alert-success" *ngIf="notify=='subtable-register'">
-                    <span class="mdi mdi-progress-check text-success icon-img"></span>
-                    {{notify | translate}}
-                </div>
-                <div class="alert alert-info" *ngIf="notify=='subtable-wating-accept'">
-                    <span class="mdi mdi-information-outline text-info icon-img"></span>
-                    {{notify | translate}}
-                </div>
-                <div class="alert alert-danger" *ngIf="notify=='subtable-was-rejected'">
-                    <span class="mdi mdi-alert-outline text-danger icon-img"></span> {{notify | translate}}
-                </div>
+  <div class="page-header">
+    <h3 class="page-title text-uppercase">
+      <span class="page-title-icon bg-primary text-white mr-2"
+        ><em class="mdi mdi-chart-gantt mdi-18px"></em
+      ></span>
+      {{ 'subtable-enterprise-input' | translate }}
+    </h3>
+    <nav class="breadcrumb-nav" aria-label="breadcrumb">
+      <ol class="breadcrumb">
+        <li class="breadcrumb-col active">
+          <a class="cursor-disabled">{{
+            'subtable-enterprise-input' | translate
+          }}</a>
+        </li>
+      </ol>
+    </nav>
+  </div>
+  <div class="card full-height">
+    <div class="card-body">
+      <div *ngIf="showOrHidenNotify" class="mt-2">
+        <div class="alert alert-success" *ngIf="notify == 'subtable-register'">
+          <span class="mdi mdi-progress-check text-success icon-img"></span>
+          {{ notify | translate }}
+        </div>
+        <div
+          class="alert alert-info"
+          *ngIf="notify == 'subtable-wating-accept'"
+        >
+          <span class="mdi mdi-information-outline text-info icon-img"></span>
+          {{ notify | translate }}
+        </div>
+        <div
+          class="alert alert-danger"
+          *ngIf="notify == 'subtable-was-rejected'"
+        >
+          <span class="mdi mdi-alert-outline text-danger icon-img"></span>
+          {{ notify | translate }}
+        </div>
+      </div>
+      <div *ngIf="showOrHidenHeader">
+        <div class="row">
+          <div class="col-lg-6 col-md-6 col-sm-12">
+            <div class="row">
+              <label class="col-lg-3 col-md-3 col-sm-12 title-input"
+                >{{ 'subtable-data' | translate
+                }}<span class="require ml-2"> *</span></label
+              >
+              <selectbox-w-search
+                [searchId]="'searchLayer'"
+                [data]="layer"
+                [title]="selectboxTitleLayer"
+                (onSelect)="onSelectLayer($event)"
+                class="col-lg-9 col-md-9 col-sm-12 boxwidth"
+              >
+              </selectbox-w-search>
             </div>
-            <div *ngIf="showOrHidenHeader">
-                <div class="row">
-                    <div class="col-lg-6 col-md-6 col-sm-12">
-                        <div class="row">
-                            <label class="col-lg-3 col-md-3 col-sm-12 title-input">{{"subtable-data" | translate }}<span
-                                    class="require ml-2"> *</span></label>
-                            <selectbox-w-search [searchId]="'searchLayer'" [data]="layer" [title]="selectboxTitleLayer"
-                                (onSelect)="onSelectLayer($event)" class="col-lg-9 col-md-9 col-sm-12 boxwidth">
-                            </selectbox-w-search>
-                        </div>
+          </div>
+          <div class="col-lg-6 col-md-6 col-sm-12">
+            <div class="row" *ngIf="!showIndustry">
+              <label class="col-lg-4 col-md-4 col-sm-12 title-input"
+                >{{ 'subtable-business' | translate
+                }}<span class="require ml-2"> *</span></label
+              >
+              <div class="container-input col-lg-8 col-md-8 col-sm-12">
+                <input
+                  type="text"
+                  [(ngModel)]="businessCode"
+                  placeholder="{{
+                    'subtable-business-code-branch-code' | translate
+                  }}"
+                />
+              </div>
+            </div>
+            <div class="row" *ngIf="showIndustry">
+              <label class="col-lg-4 col-md-4 col-sm-12 title-input"
+                >{{ 'subtable-industrial-cluster' | translate
+                }}<span class="require ml-2"> *</span></label
+              >
+              <selectbox-w-search
+                [searchId]="'searchIndustry'"
+                [data]="industry"
+                [title]="selectboxTitleIndustry"
+                (onSelect)="onSelectIndustry($event)"
+                class="col-lg-8 col-md-8 col-sm-12 boxwidth"
+              >
+              </selectbox-w-search>
+            </div>
+            <div class="row" *ngIf="showIndustry">
+              <label class="col-lg-4 col-md-4 col-sm-12 title-input"
+                >{{ 'subtable-enterprise' | translate
+                }}<span class="require ml-2"> *</span></label
+              >
+              <selectbox-w-search
+                [searchId]="'searchBusinessId'"
+                [data]="enterprise"
+                [title]="selectboxTitleEnterprise"
+                (onSelect)="onSelectEnterprise($event)"
+                class="col-lg-8 col-md-8 col-sm-12 boxwidth"
+                #searchBusinessId
+              >
+              </selectbox-w-search>
+            </div>
+          </div>
+        </div>
 
-                    </div>
-                    <div class="col-lg-6 col-md-6 col-sm-12">
-                        <div class="row" *ngIf="!showIndustry">
-                            <label class="col-lg-4 col-md-4 col-sm-12 title-input">{{"subtable-business" | translate
-                                }}<span class="require ml-2"> *</span></label>
-                            <div class="container-input col-lg-8 col-md-8 col-sm-12">
-                                <input type="text" [(ngModel)]="businessCode"
-                                    placeholder='{{"subtable-business-code-branch-code" | translate}}'>
-                            </div>
+        <div class="container-button">
+          <button
+            class="btn btn-primary mr-2 p-2"
+            (click)="getdataObj()"
+            [disabled]="isDisabled()"
+          >
+            <em class="mdi mdi-magnify"></em>
+            {{ 'subtable-get-infomation-business' | translate }}
+          </button>
+        </div>
+      </div>
+
+      <div *ngIf="showOrHidenCheckEnt">
+        <div class="row">
+          <div class="col-12">
+            <div class="group-infor mt-3">
+              <label class="group-label"
+                >{{ 'global-infor' | translate }}
+                {{ 'subtable-data' | translate }}</label
+              >
+              <div class="group-content">
+                <div *ngIf="showingData">
+                  <div class="row" *ngFor="let col of currentObjFields">
+                    <ng-container *ngIf="!isNotShowData(col.code)">
+                      <div class="col-3">
+                        <label class="title">{{ col.name }}:</label>
+                      </div>
+                      <div class="col-9">
+                        <div
+                          class="content"
+                          *ngIf="
+                            col.value &&
+                            !col.dataType.includes('Date') &&
+                            (checkType(col.value) === 'string' ||
+                              checkType(col.value) === 'number')
+                          "
+                        >
+                          {{ col.value }}
                         </div>
-                        <div class="row" *ngIf="showIndustry">
-                            <label class="col-lg-4 col-md-4 col-sm-12 title-input">{{"subtable-industrial-cluster" |
-                                translate }}<span class="require ml-2"> *</span></label>
-                            <selectbox-w-search [searchId]="'searchIndustry'" [data]="industry"
-                                [title]="selectboxTitleIndustry" (onSelect)="onSelectIndustry($event)"
-                                class="col-lg-8 col-md-8 col-sm-12 boxwidth">
-                            </selectbox-w-search>
+                        <div
+                          class="content"
+                          *ngIf="
+                            col.value &&
+                            checkType(col.value) === 'string' &&
+                              col.dataType.includes('Date')
+                          "
+                        >
+                          {{ formatDateTime(col.value) }}
                         </div>
-                        <div class="row" *ngIf="showIndustry">
-                            <label class="col-lg-4 col-md-4 col-sm-12 title-input">{{"subtable-enterprise" | translate
-                                }}<span class="require ml-2"> *</span></label>
-                            <selectbox-w-search [searchId]="'searchBusinessId'" [data]="enterprise"
-                                [title]="selectboxTitleEnterprise" (onSelect)="onSelectEnterprise($event)"
-                                class="col-lg-8 col-md-8 col-sm-12 boxwidth" #searchBusinessId>
-                            </selectbox-w-search>
+                        <div
+                          class="content"
+                          *ngIf="col.value && checkType(col.value) === 'object'"
+                        >
+                          {{ col.value.name }}
                         </div>
-                    </div>
+                        <div class="content" *ngIf="!col.value">
+                          <em class="not-found-content">{{
+                            'global_no-infor' | translate
+                          }}</em>
+                        </div>
+                      </div>
+                    </ng-container>
+                  </div>
                 </div>
 
-                <div class="container-button">
-                    <button class="btn btn-primary mr-2 p-2" (click)="getdataObj()" [disabled]="isDisabled()">
-                        <em class="mdi mdi-magnify"></em> {{"subtable-get-infomation-business" | translate }}
-                    </button>
+                <div *ngIf="!showingData">
+                  <em class="not-found-content">{{
+                    'global_no-infor' | translate
+                  }}</em>
                 </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="container-button" *ngIf="showOrHidenButton">
+          <button class="btn btn-success mr-2 p-2" (click)="updateUser()">
+            <em class="mdi mdi-check"></em> {{ 'auth_register' | translate }}
+          </button>
+        </div>
+      </div>
+
+      <div *ngIf="showOrHidenSubTable">
+        <div class="row">
+          <div class="group-infor mt-3">
+            <!-- <label class="group-label">{{"subtable-by-year" | translate}}</label> -->
+            <!-- <label class="group-label">{{"subtable-enterprise-input" | translate}}</label>  -->
+            <div class="d-flex flex-wrap justify-content-center col-12">
+              <nav
+                class="nav navTitle"
+                *ngFor="let child of linkTable; let i = index"
+              >
+                <a
+                  class="nav-link border"
+                  (click)="openLinkTableModal(child, i)"
+                  id="backColor0"
+                  [ngClass]="{ colClicked: itemClicked == i }"
+                  >{{ child.name }}</a
+                >
+              </nav>
             </div>
 
-            <div *ngIf="showOrHidenCheckEnt">
-                <div class="row">
-                    <div class="col-12">
-                        <div class="group-infor mt-3">
-                            <label class="group-label">{{"global-infor" | translate}} {{'subtable-data' |
-                                translate}}</label>
-                            <div class="group-content">
-                                <div *ngIf="showingData">
-                                    <div class="row" *ngFor="let col of currentObjFields">
-                                        <ng-container *ngIf="!isNotShowData(col.code)">
-                                            <div class="col-3">
-                                                <label class="title">{{col.name}}:</label>
-                                            </div>
-                                            <div class="col-9">
-                                                <div class="content"
-                                                    *ngIf="col.value && !col.dataType.includes('Date') && (checkType(col.value) === 'string' || checkType(col.value) === 'number')">
-                                                    {{col.value}}</div>
-                                                <div class="content"
-                                                    *ngIf="col.value && (checkType(col.value) === 'string' && col.dataType.includes('Date'))">
-                                                    {{formatDateTime(col.value)}}</div>
-                                                <div class="content"
-                                                    *ngIf="col.value && checkType(col.value) === 'object'">
-                                                    {{col.value.name}}</div>
-                                                <div class="content" *ngIf="!col.value"><em
-                                                        class="not-found-content">{{'global_no-infor' | translate}}</em>
-                                                </div>
-                                            </div>
-                                        </ng-container>
-                                    </div>
-                                </div>
+            <div
+              class="row ml-auto col-lg-6 col-md-6 col-sm-12"
+              *ngIf="showOrHidenCreatReport"
+            >
+              <div class="p-0 mr-2 ml-auto">
+                <div class="search">
+                  <searchbox
+                    [id]="'searchForLinkTableMng'"
+                    [value]="searchKey"
+                    (onSearch)="search($event)"
+                  ></searchbox>
+                </div>
+              </div>
 
-                                <div *ngIf="!showingData">
-                                    <em class="not-found-content">{{'global_no-infor' | translate}}</em>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-                <div class="container-button" *ngIf="showOrHidenButton">
-                    <button class="btn btn-success mr-2 p-2" (click)="updateUser()"><em class="mdi mdi-check"></em> {{"auth_register" | translate }}</button>
-                </div>
+              <button class="btn btn-primary ml-2" (click)="createReport()">
+                <em class="mdi mdi-plus"></em> {{ 'global_create' | translate }}
+              </button>
             </div>
 
-            <div *ngIf="showOrHidenSubTable">
-                <div class="row">
-                    <div class="group-infor mt-3">
-                        <div class="d-flex flex-wrap justify-content-center col-12">
-                            <nav class="nav navTitle" *ngFor="let child of linkTable; let i = index">
-                                <a class="nav-link border" (click)="openLinkTableModal(child,i)" id="backColor0"
-                                    [ngClass]="{'colClicked': itemClicked == i}">{{child.name}}</a>
-                            </nav>
-                        </div>
-
-                        <div class="row ml-auto col-lg-6 col-md-6 col-sm-12" *ngIf="showOrHidenCreatReport">
-                            <div class=" p-0 mr-2 ml-auto">
-                                <div class="search">
-                                    <searchbox [id]='"searchForLinkTableMng"' [value]="searchKey" (onSearch)="search($event)"></searchbox>
-                                </div>
-                            </div>
-
+            <!-- <div class="row btn-create-report" *ngIf="showOrHidenCreatReport">
                             <button class="btn btn-primary ml-2" (click)="createReport()"><em class="mdi mdi-plus"></em>
                                 {{"global_create" | translate}}</button>
-                        </div>
-                        <div class="row mt-4">
-                            <div class="col-12">
-                                <div class="table-responsive">
-                                    <perfect-scrollbar [config]="scrollbarConfig">
-                                        <table class="table table-hover" *ngIf="allDataTable.length > 0">
-                                            <thead class="table-light">
-                                                <tr>
-                                                    <th class="align-middle" *ngFor="let col of objectData">
-                                                        {{col.name}}
-                                                    </th>
-                                                    <th>
-
-                                                    </th>
-                                                </tr>
-                                            </thead>
-                                            <tbody>
-                                                <tr *ngFor="let row of dataTable; let i=index;">
-
-                                                    <td class="pl-3 py-2" *ngFor="let col of objectData">
-                                                        <ng-container *ngIf="returnData(row, col); else elseTemplate">
-                                                            <ng-container *ngIf="col.code == statusSub || col.code == censorshipStatusSub; else elseTemplate1">
-                                                                <label class="badge badge-pill badge-bg-{{returnStatus(row,col.code).backgroundColor}}" 
-                                                                [ngStyle]="{'color':returnStatus(row,col.code).textColor,'background-color':returnStatus(row,col.code).backgroundColor}">
-                                                                    {{returnData(row, col)}}
-                                                                </label>
-                                                            </ng-container>
-                                                            <ng-template #elseTemplate1>
-                                                                <ng-container *ngIf="checkArray(row, col); else elseTemplate2">
-                                                                    <p style="font-size:0.9em;" class="mb-1 pl-1"[innerHTML]="returnData(row, col)"></p>
-                                                                </ng-container>
-                                                                <ng-template #elseTemplate2>
-                                                                    <p style="font-size:0.9em;" class="mb-1 pl-1">{{returnData(row, col)}}</p>
-                                                                </ng-template>
-                                                            </ng-template>  
-                                                        </ng-container>
-                                                        <ng-template #elseTemplate>
-                                                            <span style="font-size:0.9em;" class="not-found-content mb-1 pl-1">
-                                                                <em>{{ "global_no-infor" | translate }}</em>
-                                                            </span>
-                                                        </ng-template>
-                                                    </td>
-                                                    <td>
-                                                        <button *ngIf="checkIsReject(row)" (click)="resend(row)" class="btn btn-action" title="{{'ent-management-resend' | translate}}">
-                                                            <span class="mdi mdi-replay text-primary font-weight-bold" style="font-size: 1.2rem !important"></span>
-                                                        </button>
-                                                    </td>
-                                                </tr>
-                                            </tbody>
-                                        </table>
-                                    </perfect-scrollbar>
-                                    <div class="mt-2" *ngIf="allDataTable.length == 0">
-                                        <em class="not-found-content">{{'global_not-found' | translate}}</em>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
+                        </div> -->
+            <div class="row mt-4">
+              <div class="col-12">
+                <div class="table-responsive">
+                  <perfect-scrollbar [config]="scrollbarConfig">
+                    <table
+                      class="table table-hover"
+                      *ngIf="allDataTable.length > 0"
+                    >
+                      <thead class="table-light">
+                        <tr>
+                          <th
+                            class="align-middle"
+                            *ngFor="let col of objectData"
+                          >
+                            {{ col.name }}
+                          </th>
+                          <th></th>
+                        </tr>
+                      </thead>
+                      <tbody>
+                        <tr *ngFor="let row of dataTable; let i = index">
+                          <td class="pl-3 py-2" *ngFor="let col of objectData">
+                            <ng-container
+                              *ngIf="returnData(row, col); else elseTemplate"
+                            >
+                              <ng-container
+                                *ngIf="
+                                  col.code == statusSub ||
+                                    col.code == censorshipStatusSub;
+                                  else elseTemplate1
+                                "
+                              >
+                                <label
+                                  class="badge badge-pill badge-bg-{{
+                                    returnStatus(row, col.code).backgroundColor
+                                  }}"
+                                  [ngStyle]="{
+                                    color: returnStatus(row, col.code)
+                                      .textColor,
+                                    'background-color': returnStatus(
+                                      row,
+                                      col.code
+                                    ).backgroundColor
+                                  }"
+                                >
+                                  {{ returnData(row, col) }}
+                                </label>
+                              </ng-container>
+                              <ng-template #elseTemplate1>
+                                <ng-container
+                                  *ngIf="
+                                    checkArray(row, col);
+                                    else elseTemplate2
+                                  "
+                                >
+                                  <p
+                                    style="font-size: 0.9em"
+                                    class="mb-1 pl-1"
+                                    [innerHTML]="returnData(row, col)"
+                                  ></p>
+                                </ng-container>
+                                <ng-template #elseTemplate2>
+                                  <p style="font-size: 0.9em" class="mb-1 pl-1">
+                                    {{ returnData(row, col) }}
+                                  </p>
+                                </ng-template>
+                              </ng-template>
+                            </ng-container>
+                            <ng-template #elseTemplate>
+                              <span
+                                style="font-size: 0.9em"
+                                class="not-found-content mb-1 pl-1"
+                              >
+                                <em>{{ 'global_no-infor' | translate }}</em>
+                              </span>
+                            </ng-template>
+                          </td>
+                          <td>
+                            <button
+                              *ngIf="checkIsReject(row)"
+                              (click)="resend(row)"
+                              class="btn btn-action"
+                              title="{{ 'ent-management-resend' | translate }}"
+                            >
+                              <span
+                                class="mdi mdi-replay text-primary font-weight-bold"
+                                style="font-size: 1.2rem !important"
+                              ></span>
+                            </button>
+                          </td>
+                        </tr>
+                      </tbody>
+                    </table>
+                  </perfect-scrollbar>
+                  <div class="mt-2" *ngIf="allDataTable.length == 0">
+                    <em class="not-found-content">{{
+                      'global_not-found' | translate
+                    }}</em>
+                  </div>
                 </div>
+              </div>
             </div>
+          </div>
         </div>
-        <div class="card-footer">
-            <div *ngIf="allDataTable.length" class="foot">
-                <ngb-pagination [(page)]="page" (pageChange)="changePage()" [pageSize]="pageSize"
-                    [collectionSize]="collectionSize" [boundaryLinks]="true" [maxSize]="5" [rotate]="true"
-                    [ellipses]="false" aria-label="Default pagination"
-                    class="pt-3 pagination-rounded d-flex justify-content-end">
-                </ngb-pagination>
-            </div>
-        </div>
+      </div>
     </div>
+    <div class="card-footer">
+      <div *ngIf="allDataTable.length" class="foot">
+        <ngb-pagination
+          [(page)]="page"
+          (pageChange)="changePage()"
+          [pageSize]="pageSize"
+          [collectionSize]="collectionSize"
+          [boundaryLinks]="true"
+          [maxSize]="5"
+          [rotate]="true"
+          [ellipses]="false"
+          aria-label="Default pagination"
+          class="pt-3 pagination-rounded d-flex justify-content-end"
+        >
+        </ngb-pagination>
+      </div>
+    </div>
+  </div>
 </div>
-<app-resend-modal [extraCode]="layerCodeChild" [extraSubCode]="layerSubCodeChild" (onActionSuccess)="onActionSuccess($event)"></app-resend-modal>
+<app-resend-modal
+  [extraCode]="layerCodeChild"
+  [extraSubCode]="layerSubCodeChild"
+  (onActionSuccess)="onActionSuccess($event)"
+></app-resend-modal>

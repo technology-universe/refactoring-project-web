@@ -11,6 +11,7 @@ import { UserPermissionService } from '@app/core/services/permission/services/us
 import { ChemistryModel } from '@app/pages/category/shared/models/category.model';
 import { ChemistryService } from '@app/pages/category/shared/services/chemistry.service';
 import { PerfectScrollbarConfigInterface } from 'ngx-perfect-scrollbar';
+import { environment } from '@env/environment';
 
 
 @Component({
@@ -21,6 +22,7 @@ import { PerfectScrollbarConfigInterface } from 'ngx-perfect-scrollbar';
 export class MainComponent implements OnInit {
 
     listChemistry: ChemistryModel[] = [];
+    environment = environment;
     allPages: number
     page: number = 1;
     pageSize: number = 10;

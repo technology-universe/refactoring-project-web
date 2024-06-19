@@ -43,6 +43,10 @@
     "global_key": "Key",
     "global_public": "Công khai",
     "global_true": "Có",
+    "global_resolve": "Đã xử lý",
+    "global_unresolve": "Chưa xử lý",
+    "global_pending": "Chờ duyệt",
+    "global_approved": "Đã duyệt",
     "global_false": "Không",
     "global_action": "Thao tác",
     "global_update": "Cập nhật",
@@ -233,6 +237,7 @@
     "auth_date-of-birth": "Ngày sinh",
     "auth_signup": "ĐĂNG KÝ",
     "auth_signin": "ĐĂNG NHẬP",
+    "auth_signin_sso": "ĐĂNG NHẬP BẰNG SSO",
     "auth_keep-signin": "Giữ tôi luôn đăng nhập",
     "auth_forget-password": "Quên mật khẩu?",
     "auth_not-have-account": "Chưa có tài khoản?",
@@ -372,7 +377,10 @@
     "sidebar-menu-statistic": "Báo cáo thống kê",
     "sidebar-menu-statistic_data": "Dữ liệu",
     "sidebar-menu-statistic_data_inspection": "Dữ liệu thanh tra",
+    "sidebar-menu-report_data_inspection": "Dữ liệu cuộc thanh tra",
     "sidebar-menu-statistic_profile_license": "Hồ sơ - Giấy phép",
+    "sidebar-menu-statistic_profile": "Hồ sơ",
+    "sidebar-menu-statistic_license": "Giấy phép",
     "sidebar-menu-statistic_sample": "Mẫu báo cáo",
     "sidebar-menu-business_report": "Báo cáo doanh nghiệp",
     "sidebar-menu-business_report_sample": "Mẫu báo cáo",
@@ -691,7 +699,7 @@
     "permission-user_perm_create_success": "Thêm mới người dùng vào nhóm quyền thành công",
     "permission-user_perm_create_fail": "Có lỗi xảy ra trong quá trình lấy thông tin nhóm quyền. Vui lòng tải lại trang và thử lại!",
     "permission-user_perm_obj_class_fail": "Có lỗi xảy ra trong quá trình lấy thông tin phân quyền. Vui lòng liên hệ quản trị viên!",
-    
+
     "permission-menu_perm_delete_title": "Chắc chắn xóa Menu?",
     "permission-menu_perm_delete_subtitle": "Thực hiện xóa Menu hiện tại và các Menu con, sau khi xóa thành công sẽ không thể khôi phục lại được và sẽ không còn hiệu lực nữa.",
     "permission-menu_perm_delete_success": "Xóa Menu thành công",
@@ -1051,6 +1059,7 @@
     "to-date": "Đến ngày",
     "general-information": "Thông tin chung",
     "information-attach": "Thông tin đính kèm",
+    "information-type": "Phân loại xử lý",
     "file-attach": "Hồ sơ đính kèm",
     "infomation-document": "Thông tin hồ sơ",
     "infomation-person-submit": "Thông tin người nộp",
@@ -3776,7 +3785,7 @@
     "business-report-download": "Tải báo cáo",
     "business-report-form_report": "Mẫu báo cáo",
     "business-report-assignment": "Số lượng doanh nghiệp báo cáo",
-    
+
     "create_document_tool-title": "Công cụ tạo hồ sơ",
     "create_document_tool-form_type": "Phương thức nhập dữ liệu",
     "create_document_tool-form_type-placeholder": "--- Lựa chọn Phương thức nhập dữ liệu ---",
@@ -4052,6 +4061,7 @@
     "inspection-result-target-code": "Mã đối tượng",
     "inspection-result-target-address": "Địa chỉ",
     "inspection-criminal-sign-report": "Biên bản bàn giao có dấu hiệu tội phạm",
+    "inspection-btn-report": "Xuất báo cáo",
     "inspection-criminal-sign-doc": "Hồ sơ bàn giao",
     "inspection-criminal-sign-doc-add": "Thêm hồ sơ",
     "inspection-criminal-sign-doc-name": "Tên tài liệu",
@@ -4062,6 +4072,13 @@
     "inspection-discipline-doc": "Biên bản kỷ luật",
     "inspection-discipline-user": "Cá nhân bị kỷ luật",
     "inspection-discipline-user-select": "---Chọn cá nhân bị kỷ luật---",
+
+    "inspection-statistic-result": "Kết quả thanh tra",
+    "inspection-statistic-criminal-sign": "Có dấu hiệu tội phạm",
+    "inspection-statistic-discipline": "Xử lý kỷ luật",
+    "inspection-statistic-handle-violation": "Vi phạm hành chính",
+    "error-export-excel": "Lỗi xuất file excel, vui lòng liên hệ Quản trị viên",
+    
     "category-level-3-select": "--- Chọn Phường/Xã ---",
     "category-inspection-field_category_title": "Lĩnh vực thanh tra",
     "category-inspection-field-name": "Tên lĩnh vực thanh tra",
@@ -4077,5 +4094,132 @@
     "category-inspection-field-delete-success": "Xóa lĩnh vực thanh tra thành công thành công.",
     "category-inspection-field-config": "Cấu hình lớp dữ liệu",
     "category-inspection-field-config-success": "Cấu hình lớp dữ liệu thành công",
-    "notify_change_seqnum": "* Lưu ý: Có thể thay đổi số thử tự bằng cách chọn số thứ tự tương ứng tại cột #"    
+    "notify_change_seqnum": "* Lưu ý: Có thể thay đổi số thử tự bằng cách chọn số thứ tự tương ứng tại cột #",
+
+    "complaint_management-page-title": "Quản lý Khiếu nại",
+    
+    "complaint_management-complainant_management-page-title": "Quản lý Danh sách người đứng đơn",
+    "complaint_management-complainant_management-delete-title": "Xác nhận xóa người đứng đơn",
+    "complaint_management-complainant_management-delete-content": "Sau khi xóa, dữ liệu sẽ không thể khôi phục!",
+
+    "complaint_management-complain_letter_management-page-title": "Quản lý Đơn khiếu nại được tiếp nhận",
+    "complaint_management-complain_letter_management-delete-title": "Xác nhận xóa đơn khiếu nại",
+    "complaint_management-complain_letter_management-delete-content": "Sau khi xóa, dữ liệu sẽ không thể khôi phục!",
+    "complaint_management-complain_letter_management-assign-title": "Trình lãnh đạo",
+    "complaint_management-complain_letter_management-label-input_complainant_list": "Cập nhật Danh sách người đứng đơn",
+    "complaint_management-complain_letter_management-label-input_complainant_list_title": "Danh sách người đứng đơn",
+    "complaint_management-complain_letter_management-label-input_complainant_list_empty_title": "Không có thông tin người đứng đơn",
+    "complaint_management-complain_letter_management-label-create_button_member": "Thêm mới người đứng đơn",
+    "complaint_management-complain_letter_management-label-udpate_button_member": "Cập nhật người đứng đơn",
+
+    "complaint_management-config_proc_step-page-title": "Cấu hình quy trình nghiệp vụ",
+    "complaint_management-config_proc_step-delete-title": "Xác nhận xóa cấu hình quy trình",
+    "complaint_management-config_proc_step-delete-content": "Sau khi xóa, dữ liệu sẽ không thể khôi phục!",
+
+    "complaint_management-config_proc_step-config_user": "Cấu hình xử lý",    
+    "complaint_management-config_proc_step_user-delete-title": "Chắc chắn xóa người dùng khỏi Cấu hình xử lý nghiệp vụ?",
+    "complaint_management-config_proc_step_user-delete-subtitle": "Sau khi xóa, dữ liệu sẽ không thể khôi phục!",
+
+    "complaint_management-submit_department_leader-page-title": "Lãnh đạo Sở phân công xử lý",
+
+    "complaint_management-submit_devision_leader-page-title": "Lãnh đạo Phòng phân công xử lý",
+
+    "complaint_management-processing_specialist-page-title": "Chuyên viên xử lý",
+
+    "complaint_management-resolving_complaint-page-title": "Thụ lý giải quyết khiếu nại",
+    "complaint_management-resolving_complaint-confirmed_button-title": "Khiếu nại đúng",
+    "complaint_management-resolving_complaint-confirmed_modal-title": "Khiếu nại đúng",
+    "complaint_management-resolving_complaint-confirmed_modal-content": "Thực hiện xác nhận khiếu nại đúng",
+    "complaint_management-resolving_complaint-unverified_button-title": "Khiếu nại cần xác minh",
+    "complaint_management-resolving_complaint-unverified_modal-title": "Khiếu nại cần xác minh",
+    "complaint_management-resolving_complaint-unverified_modal-content": "Thực hiện xác nhận khiếu nại cần xác minh",
+
+    "complaint_management-verification_team_management-page-title": "Quản lý Đoàn/Tổ xác minh",
+    "complaint_management-verification_team_management-complain_letter_view-label": "Đơn khiếu nại",
+    "complaint_management-verification_team_management-member_role_edit-title": "Vai trò",
+    "complaint_management-verification_team_management-member_role_edit-empty-title": "--- Lựa chọn Vai trò ---",
+    "complaint_management-verification_team_management-member_view-label": "Thành viên",
+    "complaint_management-verification_team_management-member_view-empty_title": "Không có thông tin thành viên",
+    "complaint_management-verification_team_management-member_view-invalid_leader_title": "Bắt buộc phải có duy nhất một Trưởng đoàn",
+    "complaint_management-verification_team_management-label-create_button_member": "Thêm mới thành viên",
+    "complaint_management-verification_team_management-label-udpate_button_member": "Cập nhật thành viên",
+    "complaint_management-verification_team_management-label-input_member_list": "Cập nhật Danh sách thành viên",
+    "complaint_management-verification_team_management-delete-title": "Xác nhận xóa Đoàn/Tổ xác minh",
+    "complaint_management-verification_team_management-delete-content": "Sau khi xóa, dữ liệu sẽ không thể khôi phục!",
+    "complaint_management-verification_team_management-label-input_member_list_title": "Danh sách thành viên",
+    "complaint_management-verification_team_management-label-input_member_title": "Thành viên xác minh",
+    "complaint_management-verification_team_management-placeholder-select_team_list_title": "--- Lựa chọn đoàn xác minh ---",
+    "complaint_management-verification_team_management-placeholder-select_member_list_title": "--- Lựa chọn thành viên ---",
+    "complaint_management-verification_team_management-label-input_member_list_empty_title": "Không có thông tin thành viên",
+
+    "complaint_management-verify_complaint_content-page-title": "Xác minh nội dung khiếu nại",
+    "complaint_management-verify_complaint_content-move_to_dialogue_button-title": "Đối thoại",
+    "complaint_management-verify_complaint_content-move_to_dialogue_modal-title": "Đối thoại",
+    "complaint_management-verify_complaint_content-move_to_dialogue_modal-content": "Thực hiện chuyển đến màn hình đối thoại",
+    "complaint_management-verify_complaint_content-decision-title": "Biên bản làm việc về xác minh nội dung khiếu nại",
+    "complaint_management-verify_complaint_content-delete-title": "Xác nhận xóa biên bản khiếu nại",
+    "complaint_management-verify_complaint_content-delete-content": "Sau khi xóa, dữ liệu sẽ không thể khôi phục!",
+
+    "complaint_management-meeting_minutes_discuss_management-page-title": "Quản lý biên bản đối thoại",
+    "complaint_management-meeting_minutes_discuss_management-view_detail-title": "Thông tin biên bản",
+    "complaint_management-meeting_minutes_discuss_management-view_detail-complain_letter-title": "Thông tin đơn khiếu nại",
+    "complaint_management-meeting_minutes_discuss_management-view_complain_letter_button-title": "Xem đơn khiếu nại",
+    "complaint_management-meeting_minutes_discuss_management-delete-title": "Xác nhận xóa biên bản đối thoại",
+    "complaint_management-meeting_minutes_discuss_management-delete-content": "Sau khi xóa, dữ liệu sẽ không thể khôi phục!",
+
+    "complaint_management-dialogue_participant_management-page-title": "Quản lý thành phần tham gia đối thoại",
+    "complaint_management-dialogue_participant_management-label-create_button_member": "Thêm mới thành phần tham gia",
+    "complaint_management-dialogue_participant_management-create_label-title": "Thành phần tham gia đối thoại",
+    "complaint_management-dialogue_participant_management-delete-title": "Xác nhận xóa thành viên tham gia đối thoại",
+    "complaint_management-dialogue_participant_management-delete-content": "Sau khi xóa, dữ liệu sẽ không thể khôi phục!",
+
+    "complaint_management-dialogue_result_management-page-title": "Quản lý kết quả đối thoại",
+    "complaint_management-dialogue_result_management-modal-title": "Quản lý cuộc đối thoại",
+    "complaint_management-dialogue_result_management-button_content-title": "Quản lý cuộc đối thoại",
+    "complaint_management-dialogue_result_management-button_upload-title": "Quyết định giải quyết khiếu nại",
+    "complaint_management-dialogue_result_management-delete_result-title": "Xác nhận kết quả đối thoại",
+    "complaint_management-dialogue_result_management-delete_result-content": "Sau khi xóa, dữ liệu sẽ không thể khôi phục!",
+    "complaint_management-dialogue_result_management-delete_content-title": "Xác nhận xóa cuộc đối thoại",
+    "complaint_management-dialogue_result_management-delete_content-content": "Sau khi xóa, dữ liệu sẽ không thể khôi phục!",
+
+    "complaint_management-resolving_decision_management-page-title": "Quản lý quyết định giải quyết",
+    
+    "complaint_management-document_management-page-title": "Chi tiết hồ sơ khiếu nại",
+    
+    "legal_management-target_management-selectbox_type-title": "Loại tiêu chí",
+    "legal_management-target_management-selectbox_type-placeholder": "--- Chọn Loại tiêu chí ---",
+    
+    "legal_management-target_management-selectbox_element_status-title": "Trạng thái",
+    "legal_management-target_management-selectbox_element_status-placeholder": "--- Chọn Trạng thái ---",
+
+    "letter_management-page-title": "Quản lý Đơn thư",
+
+    "letter_management-letter_applicant_management-page-title": "Quản lý Danh sách người nộp đơn",
+    "letter_management-letter_applicant_management-delete-title": "Xác nhận xóa người nộp đơn",
+    "letter_management-letter_applicant_management-delete-content": "Sau khi xóa, dữ liệu sẽ không thể khôi phục!",
+
+    "letter_management-letter_management-page-title": "Quản lý đơn thư được tiếp nhận",
+    "letter_management-letter_management-delete-title": "Xác nhận xóa đơn thư",
+    "letter_management-letter_management-delete-content": "Sau khi xóa, dữ liệu sẽ không thể khôi phục!",
+    "letter_management-letter_management-assign-title": "Trình lãnh đạo",
+    "letter_management-letter_management-label-input_letter_applicant_list": "Cập nhật Danh sách người nộp đơn",
+    "letter_management-letter_management-label-input_letter_applicant_list_title": "Danh sách người nộp đơn",
+    "letter_management-letter_management-label-input_letter_applicant_list_empty_title": "Không có thông tin người nộp đơn",
+    "letter_management-letter_management-create-member": "Thêm mới thành viên",
+
+    "letter_management-config_proc_step-page-title": "Cấu hình quy trình nghiệp vụ",
+    "letter_management-config_proc_step-delete-title": "Xác nhận xóa cấu hình quy trình",
+    "letter_management-config_proc_step-delete-content": "Sau khi xóa, dữ liệu sẽ không thể khôi phục!",
+
+    "letter_management-config_proc_step-config_user": "Cấu hình xử lý",
+    "letter_management-config_proc_step_user-delete-title": "Chắc chắn xóa người dùng khỏi Cấu hình xử lý nghiệp vụ?",
+    "letter_management-config_proc_step_user-delete-subtitle": "Sau khi xóa, dữ liệu sẽ không thể khôi phục!",
+
+    "letter_management-submit_department_leader-page-title": "Lãnh đạo Sở phân công xử lý",
+
+    "letter_management-submit_devision_leader-page-title": "Lãnh đạo Phòng phân công xử lý",
+    "letter_management-document_management-page-title":"Chi tiết hồ sơ đơn thư",
+    "letter_management-letter_handling-page-title": "Phân loại xử lý đơn thư"
+
+
 }

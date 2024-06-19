@@ -12,8 +12,10 @@ import { CacheConst } from '@app/core/constant/AnyConstant';
 })
 export class UserService {
   systemApiUrl = environment.SYSTEM_API_URL;
+  mainApiUrl = environment.MAIN_API_URL;
   //auth
-  
+  userId: string;
+
   userSample: UserDataModel = {
     birthday: "",
     address: "",
@@ -27,7 +29,7 @@ export class UserService {
         id: ""
     },
     updatedAt: "",
-    status: { 
+    status: {
       code: "",
       name: "",
       id: ""
@@ -44,7 +46,7 @@ export class UserService {
       code: "",
       name: "",
       id: ""
-    }, 
+    },
     avatarUrl: "",
     phone: "",
     secondPhone: "",
@@ -79,8 +81,33 @@ export class UserService {
     const formData = new FormData();
     formData.append('files', file);
     formData.append('FileType', 'Avatar');
-    
+
     const url = this.systemApiUrl.concat(Constant.UPLOAD_NEW);
     return this.http.post(url, formData);
+  }
+  getListUsersByDepartmentId(searchKey:string, departmentId: string){
+    let url = this.systemApiUrl.concat(Constant.SM_USER_GET_LIST_BY_DEPARTMENT_ID)
+    .replace("{searchKey}", searchKey);
+
+    if (departmentId) url = url.replace("{departmentId}", departmentId);
+    else url = url.replace("&departmentId={departmentId}", "");
+
+    return this.http.get(url);
+  }
+  getListLetterUsersByDepartmentId(page: number,searchKey:string, departmentId: string, baseStepId: string){
+    let url = this.mainApiUrl.concat(Constant.SM_LETTER_USER_GET_LIST_BY_DEPARTMENT_ID)
+    .replace("{page}", "" + page)
+    .replace("{searchKey}", searchKey);
+
+    if (departmentId) url = url.replace("{departmentId}", departmentId);
+    else url = url.replace("&departmentId={departmentId}", "");
+    if (baseStepId) url = url.replace("{baseStepId}", baseStepId);
+    else url = url.replace("&baseStepId={baseStepId}", "");
+
+    return this.http.get(url);
+  }
+  getListAllUsers(searchKey:string){
+    const url = this.systemApiUrl.concat(Constant.SM_USER_GET_LIST).replace("{searchKey}", searchKey).concat('&isAll=true');
+    return this.http.get(url);
   }
 }

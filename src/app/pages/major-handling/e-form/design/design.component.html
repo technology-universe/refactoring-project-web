@@ -42,18 +42,22 @@
                                 <table class="table table-hover fixed-width">
                                     <thead class="table-light">
                                         <tr class="header-table-fix">
-                                            <th class="middle-vertical index-col" style="width: 50px">{{'global_order_num-min' | translate}}</th>                                           
+                                            <th class="middle-vertical index-col" style="width: 50px">{{'global_order_num-min' | translate}}</th>
+                                            <th class="text-center middle-vertical">{{'global_action' | translate}}</th>
                                             <th class="middle-vertical">{{"busi-proc-e_form_replace_name" | translate}}</th>  
                                             <th class="text-center middle-vertical">{{renderTableNameByCode('InputDataType')}}</th>  
                                             <th class="text-center middle-vertical">{{'global_limit' | translate}}</th>   
                                             <th class="text-center middle-vertical">{{"busi-proc-e_form_requirement" | translate}}</th>  
-                                            <th class="middle-vertical">{{renderTableNameByCode('InputNote')}}</th>  
-                                            <th class="text-center middle-vertical">{{'global_action' | translate}}</th>
+                                            <th class="middle-vertical">{{renderTableNameByCode('InputNote')}}</th>
                                         </tr>
                                     </thead>
                                     <tbody *ngIf="totalData > 0">
                                         <tr *ngFor="let data of showingData | slice: (page-1) * pageSize : page * pageSize; let i = index;">
                                             <td class="text-center">{{calcOrderNum(i)}}</td>
+                                            <td class="text-center">
+                                                <button class="btn btn-action"  title="{{'global_edit' | translate}}" (click)="edit(data)"><span class="mdi mdi-pencil text-primary"></span></button>
+                                                <button class="btn btn-action" title="{{'global_delete' | translate}}" (click)="delete(data)"><span class="mdi mdi-delete text-danger"></span></button>   
+                                            </td>
                                             <td *ngIf="data.inputNameOnFile">{{data.inputNameOnFile}}</td>
                                             <td *ngIf="!data.inputNameOnFile" class="not-found-content"><em>{{'global_no-infor' | translate}}</em></td>
                                             <td  class="text-center" *ngIf="data.inputDataType">{{checkToShowDataType(data.inputDataType)}}</td>
@@ -85,10 +89,6 @@
                                             <td *ngIf="!data.inputRequired" class="not-found-content"><em>{{'global_no-infor' | translate}}</em></td>
                                             <td *ngIf="data.inputNote">{{data.inputNote}}</td>
                                             <td *ngIf="!data.inputNote" class="not-found-content"><em>{{'global_no-infor' | translate}}</em></td>
-                                            <td class="text-center">
-                                                <button class="btn btn-action"  title="{{'global_edit' | translate}}" (click)="edit(data)"><span class="mdi mdi-pencil text-primary"></span></button>
-                                                <button class="btn btn-action" title="{{'global_delete' | translate}}" (click)="delete(data)"><span class="mdi mdi-delete text-danger"></span></button>   
-                                            </td>
                                         </tr>
                                     </tbody> 
                                 </table>

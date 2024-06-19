@@ -12,6 +12,7 @@ import { PermissionType } from '@app/core/services/permission/enums/permission.e
 import { UserPermissionService } from '@app/core/services/permission/services/user-permission.service';
 import { ObjClassModel } from '@app/core/services/permission/models/permission.model';
 import { PerfectScrollbarConfigInterface } from 'ngx-perfect-scrollbar';
+import { environment } from '@env/environment';
 
 @Component({
   selector: 'app-main',
@@ -41,6 +42,7 @@ export class MainComponent implements OnInit {
   _permissionUpdateType: PermissionType = PermissionType.update;
   _permissionDeleteType: PermissionType = PermissionType.delete;
   _permissionCreateType: PermissionType = PermissionType.create;
+  environment = environment;
 
   constructor(public authService: AuthService, private router: Router, private unitService: UnitService, public toast: ToastrService,
     private routerService: Router, public translate: TranslateService, private hideCateSvc: HideCategoryService,

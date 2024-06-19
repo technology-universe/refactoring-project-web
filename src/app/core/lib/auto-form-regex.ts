@@ -60,7 +60,7 @@ export class AutoFormRegex {
       let pattern = new RegExp(/^[0-9a-zA-Z_ÀÁÂÃÈÉÊÌÍÒÓÔÕÙÚĂĐĨŨƠàáâãèéêìíòóôõùúăđĩũơƯĂẠẢẤẦẨẪẬẮẰẲẴẶẸẺẼỀỀỂẾưăạảấầẩẫậắằẳẵặẹẻẽềềểếỄỆỈỊỌỎỐỒỔỖỘỚỜỞỠỢỤỦỨỪễệỉịọỏốồổỗộớờởỡợụủứừỬỮỰỲỴÝỶỸửữựỳỵýỷỹ&\s;,.\/\-–_'\()]+$/);
       let valid =  pattern.test(value);
       if (!valid) {
-        return " không hợp lệ. (Gợi ý: Chỉ chứa chữ (bao gồm in hoa và thường), số và các ký tự '_', '-', '(', ')', '.', ',', ';', '/')";
+        return " không hợp lệ. (Gợi ý: Chỉ chứa chữ (bao gồm in hoa và thường), số và các ký tự '_', '-', '(', ')', '.', ',', ';', '/', ''')";
       }
       return null;
     }
@@ -99,7 +99,7 @@ export class AutoFormRegex {
         return ' chỉ chứa tối đa ' + maxSize + ' ký tự.';
       }
       //validate regex
-      let pattern = new RegExp(/^['A-Z''0-9''_\-']*$/);
+      let pattern = new RegExp(/^[A-Z0-9_-]*$/);
       let valid =  pattern.test(value);
       if (!valid) {
         return " không hợp lệ. (Gợi ý: Chỉ chứa chữ in hoa, số và dấu '_', '-')";
@@ -131,15 +131,15 @@ export class AutoFormRegex {
   public static PhoneValidate(value, maxSize?: number, minSize?: number){ 
     if (!value) return null;
     else {
-      //check max-min size
-      if (typeof minSize === "number" && value.length < minSize) {
-        return  ' phải chứa tối thiểu ' + minSize + ' số.';
-      }
-      if (typeof maxSize === "number" && value.length > maxSize) {
-        return  ' chỉ chứa tối đa ' + maxSize + ' số.';
-      }
+      // //check max-min size
+      // if (typeof minSize === "number" && value.length < minSize) {
+      //   return  ' phải chứa tối thiểu ' + minSize + ' số.';
+      // }
+      // if (typeof maxSize === "number" && value.length > maxSize) {
+      //   return  ' chỉ chứa tối đa ' + maxSize + ' số.';
+      // }
       //validate regex
-      let pattern = new RegExp(/^(\+84|0)([235789])([0-9]{8,9})\b/);
+      let pattern = new RegExp(/^((\+84|0)+([3|5|7|8|9]+))([0-9]{8})$/);
       let valid =  pattern.test(value);
       if (!valid) {
         return  " không hợp lệ. (Gợi ý: Số điện thoại phải bắt đầu bằng đầu số 0 hoặc +84 và có độ dài 10-11 ký tự)";

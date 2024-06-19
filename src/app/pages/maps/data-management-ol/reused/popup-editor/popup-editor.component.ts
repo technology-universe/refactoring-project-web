@@ -31,6 +31,7 @@ import { MainService } from '@app/core/services/main/main.service';
 import { ObjTypeModel } from '@app/shared/models/main.model';
 import { BasicService } from '@app/core/services/basic/basic.service';
 import { ObjectFieldShowType } from '@app/shared/enums/object-field-show-type.enum';
+import { SelectboxTableComponent } from '../../shared/components/selectbox-table/selectbox-table.component';
 
 @Component({
   selector: 'popup-editor',
@@ -61,15 +62,13 @@ export class PopupEditorComponent implements OnInit {
   confirmModalComponent: ConfirmModalComponent;
   @ViewChild(ConfirmInputModalComponent)
   confirmInputModalComponent: ConfirmInputModalComponent;
+  @ViewChild(SelectboxTableComponent) _selectBoxTable: SelectboxTableComponent;
 
   //#endregion
 
   //#region Constant
 
-  readonly POPUP_SIZE = {
-    MD: PopupSize.MD,
-    LG: PopupSize.LG,
-  };
+  readonly POPUP_SIZE = PopupSize;
 
   //#endregion
 
@@ -88,6 +87,7 @@ export class PopupEditorComponent implements OnInit {
   title: string = '';
   basicInforData: object;
   detailInforData: object;
+  apiUrl: string = '';
 
   isShowBasicInfor: boolean = true;
   isShowDetailInfor: boolean = true;
@@ -115,6 +115,9 @@ export class PopupEditorComponent implements OnInit {
 
   appliedFields: string[] = [];
   listFieldType: ObjTypeModel[] = [];
+  selectedData: any;
+  listStartPoint: any;
+  listEndPoint: any;
 
   //#endregion
 
@@ -142,10 +145,63 @@ export class PopupEditorComponent implements OnInit {
   //#region Event
 
   handleSubmitCreate() {
+    this.updateConnectionLineRequired();
     const requirementData = AutoFormProcess.checkDataRequirement(
       this._returnData
     );
     if (requirementData.isValid) {
+      Object.keys(this._returnData).forEach((key, index) => {
+        this._returnData[key].value = this._returnData[key].value
+          ? this._returnData[key].value
+          : null;
+      });
+
+      if (this.selectedLayer.code == 'ConnectionLine') {
+        // if (this._returnData["StartPointObjClass"].value == "SubstationElectric") {
+        //   this._returnData["StartPoint"] = this._returnData["StartPointSub"];
+        // } else if (this._returnData["StartPointObjClass"].value == "ElectricPole") {
+        //   this._returnData["StartPoint"] = this._returnData["StartPointPole"];
+        // }
+        // if (this._returnData["EndPointObjClass"].value == "SubstationElectric") {
+        //   this._returnData["EndPoint"] = this._returnData["EndPointSub"];
+        // } else if (this._returnData["EndPointObjClass"].value == "ElectricPole") {
+        //   this._returnData["EndPoint"] = this._returnData["EndPointPole"];
+        // }
+
+        let startPoint = this._returnData['StartPoint'].dropdownData.filter(
+          (x) => x.code == this._returnData['StartPoint'].value
+        )[0];
+        let startPointCoord = startPoint.shapeCoords.split(',').map(Number);
+
+        let endPoint = this._returnData['EndPoint'].dropdownData.filter(
+          (x) => x.code == this._returnData['EndPoint'].value
+        )[0];
+        let endPointCoord = endPoint.shapeCoords.split(',').map(Number);
+
+        this.selectedData = this._returnData['ElectricPoles'].value;
+        let listPoles;
+        if (this.selectedData) {
+          listPoles = this.selectedData.sort((a, b) => a.seqNum > b.seqNum);
+        }
+
+        let coords = [];
+        coords.push(startPointCoord);
+
+        if (listPoles) {
+          listPoles.forEach((element) => {
+            let coordinates = element.electricPole.shape.coordinates;
+            coords.push(coordinates);
+          });
+        }
+        coords.push(endPointCoord);
+        //edit coordinates
+        this._returnData['shape'] = {
+          type: 'LineString',
+          coordinates: coords,
+        };
+        this._returnData['ElectricPoles'].value = listPoles;
+      }
+
       this.onSubmit.emit(this._returnData);
     } else {
       const fields = requirementData.invalidFields.join(', ');
@@ -164,6 +220,7 @@ export class PopupEditorComponent implements OnInit {
     //delete fields code when update
     //fix edit code fix html & ts
     //--------- delete editResult["Code"];
+    this.updateConnectionLineRequired();
     const requirementData = AutoFormProcess.checkDataRequirement(
       this._returnData
     );
@@ -193,6 +250,55 @@ export class PopupEditorComponent implements OnInit {
           id: this.data.id,
         };
         this.onSave.emit(returnData);
+      } else if (
+        this.data.shape.type === DrawType.LineString &&
+        this.selectedLayer.code === 'ConnectionLine'
+      ) {
+        // Save
+        if (editResult['StartPointObjClass'].value == 'SubstationElectric') {
+          editResult['StartPoint'] = editResult['StartPointSub'];
+        } else if (editResult['StartPointObjClass'].value == 'ElectricPole') {
+          editResult['StartPoint'] = editResult['StartPointPole'];
+        }
+        if (editResult['EndPointObjClass'].value == 'SubstationElectric') {
+          editResult['EndPoint'] = editResult['EndPointSub'];
+        } else if (editResult['EndPointObjClass'].value == 'ElectricPole') {
+          editResult['EndPoint'] = editResult['EndPointPole'];
+        }
+
+        // ConnectionLine coords
+        let startPoint = editResult['StartPoint'].dropdownData.filter(
+          (x) => x.code == editResult['StartPoint'].value
+        )[0];
+        let startPointCoord = startPoint.shapeCoords.split(',').map(Number);
+
+        let endPoint = editResult['EndPoint'].dropdownData.filter(
+          (x) => x.code == editResult['EndPoint'].value
+        )[0];
+        let endPointCoord = endPoint.shapeCoords.split(',').map(Number);
+
+        let listPoles = this.data.electricPoles.sort(
+          (a, b) => a.seqNum > b.seqNum
+        );
+        let coords = [];
+        coords.push(startPointCoord);
+        listPoles.forEach((element) => {
+          let coordinates = element.electricPole.shape.coordinates;
+          coords.push(coordinates);
+        });
+        coords.push(endPointCoord);
+        //edit coordinates
+        editResult['shape'] = {
+          type: this.data.shape.type,
+          coordinates: coords,
+        };
+        editResult['ElectricPoles'].value = listPoles;
+        let returnData = {
+          data: editResult,
+          id: this.data.id,
+        };
+
+        this.onSave.emit(returnData);
       } else {
         // edit Polygon or not change coordinates Point
         const returnData = {
@@ -202,6 +308,55 @@ export class PopupEditorComponent implements OnInit {
         this.onSave.emit(returnData);
       }
       this.isShowLoading = false;
+    } else if (
+      this.data.shape.type === DrawType.LineString &&
+      this.selectedLayer.code === 'ConnectionLine'
+    ) {
+      // Save
+      if (editResult['StartPointObjClass'].value == 'SubstationElectric') {
+        editResult['StartPoint'] = editResult['StartPointSub'];
+      } else if (editResult['StartPointObjClass'].value == 'ElectricPole') {
+        editResult['StartPoint'] = editResult['StartPointPole'];
+      }
+      if (editResult['EndPointObjClass'].value == 'SubstationElectric') {
+        editResult['EndPoint'] = editResult['EndPointSub'];
+      } else if (editResult['EndPointObjClass'].value == 'ElectricPole') {
+        editResult['EndPoint'] = editResult['EndPointPole'];
+      }
+
+      // ConnectionLine coords
+      let startPoint = editResult['StartPoint'].dropdownData.filter(
+        (x) => x.code == editResult['StartPoint'].value
+      )[0];
+      let startPointCoord = startPoint.shapeCoords.split(',').map(Number);
+
+      let endPoint = editResult['EndPoint'].dropdownData.filter(
+        (x) => x.code == editResult['EndPoint'].value
+      )[0];
+      let endPointCoord = endPoint.shapeCoords.split(',').map(Number);
+
+      let listPoles = this.data.electricPoles.sort(
+        (a, b) => a.seqNum > b.seqNum
+      );
+      let coords = [];
+      coords.push(startPointCoord);
+      listPoles.forEach((element) => {
+        let coordinates = element.electricPole.shape.coordinates;
+        coords.push(coordinates);
+      });
+      coords.push(endPointCoord);
+      //edit coordinates
+      editResult['shape'] = {
+        type: this.data.shape.type,
+        coordinates: coords,
+      };
+      editResult['ElectricPoles'].value = listPoles;
+      let returnData = {
+        data: editResult,
+        id: this.data.id,
+      };
+
+      this.onSave.emit(returnData);
     } else {
       const fields = requirementData.invalidFields.join(', ');
       this.isShowLoading = false;
@@ -269,6 +424,58 @@ export class PopupEditorComponent implements OnInit {
     if (this.isMinimizePopup) this.isMinimizePopup = !this.isMinimizePopup;
   }
 
+  handleClickButton($event) {
+    if (this.selectedLayer.code == 'ConnectionLine') {
+      let isOpen: boolean = false;
+      this._selectBoxTable.apiUrl = $event.value.apiUrl;
+      let data;
+      if (this.isCreatePopup) {
+        data = this._returnData['ElectricPoles'].value
+          ? this._returnData['ElectricPoles'].value
+          : [];
+      } else {
+        data = this.data.electricPoles;
+      }
+
+      this.updateConnectionLineRequired();
+      let returnData2 = {
+        StartPointPole: this._returnData['StartPointPole'],
+        StartPointSub: this._returnData['StartPointSub'],
+        EndPointPole: this._returnData['EndPointPole'],
+        EndPointSub: this._returnData['EndPointSub'],
+      };
+      let requirementData = AutoFormProcess.checkDataRequirement(returnData2);
+      if (requirementData.isValid) {
+        let removeList: any[] = [];
+        if (returnData2.StartPointPole.required != 0) {
+          removeList.push(returnData2.StartPointPole.value);
+        }
+        if (returnData2.StartPointSub.required != 0) {
+          removeList.push(returnData2.StartPointSub.value);
+        }
+        if (returnData2.EndPointPole.required != 0) {
+          removeList.push(returnData2.EndPointPole.value);
+        }
+        if (returnData2.EndPointSub.required != 0) {
+          removeList.push(returnData2.EndPointSub.value);
+        }
+        this._selectBoxTable.open(
+          this.selectedLayer.code,
+          'ElectricPole',
+          data,
+          removeList
+        );
+      } else {
+        let fields = requirementData.invalidFields.join(', ');
+        this._toastrService.error(
+          this._translateService
+            .instant('popup-editor-error_required')
+            .replace('{fields}', fields)
+        );
+      }
+    }
+  }
+
   //#endregion
 
   //#region Data
@@ -280,12 +487,6 @@ export class PopupEditorComponent implements OnInit {
         if (result.code == 0) {
           this.enterpriseDpiData = result.data as EnterpriseDpiModel;
           if (this.enterpriseDpiData.id) this.syncData();
-          else
-            this._toastrService.error(
-              this._translateService.instant(
-                'popup-editor-sync_enterprise_DPI_not_found'
-              )
-            );
         } else {
           if (!this._authService.checkInvalidResponse(result))
             this._toastrService.error(result.message);
@@ -371,7 +572,7 @@ export class PopupEditorComponent implements OnInit {
     this.shapeType = undefined;
     this.editedLatitude = undefined;
     this.editedLongitude = undefined;
-    
+
     if (!coordinates) return;
 
     const longitude = coordinates[0];
@@ -419,6 +620,21 @@ export class PopupEditorComponent implements OnInit {
     // if (this.selectedLayer.shapeType === 'Polygon') {
     //   this._notShowingEditorFields = PopupConfig.notShowingEditorFieldsPolygon;
     // }
+    if (!this.isCreatePopup) {
+      if (this.selectedLayer.code == 'ConnectionLine') {
+        if (this.data.startPointObjClass.code == 'SubstationElectric') {
+          this.data['startPointSub'] = this.data.startPoint;
+        } else if (this.data.startPointObjClass.code == 'ElectricPole') {
+          this.data['startPointPole'] = this.data.startPoint;
+        }
+
+        if (this.data.endPointObjClass.code == 'SubstationElectric') {
+          this.data['endPointSub'] = this.data.endPoint;
+        } else if (this.data.endPointObjClass.code == 'ElectricPole') {
+          this.data['endPointPole'] = this.data.endPoint;
+        }
+      }
+    }
     this._returnData = AutoFormProcess.FormatToShowing(
       this.data,
       this.isCreatePopup,
@@ -603,6 +819,37 @@ export class PopupEditorComponent implements OnInit {
     const listValidObjClass = ['IndustrialCluster', 'Market', 'PetrolStation'];
     const result = isActiveForLDG && listValidObjClass.includes(objClassCode);
     return result;
+  }
+
+  submitSelect(data) {
+    if (this.isCreatePopup) {
+      this._returnData['ElectricPoles'].value = data;
+    } else {
+      this.data.electricPoles = data;
+    }
+  }
+
+  updateConnectionLineRequired() {
+    if (this.selectedLayer.code == 'ConnectionLine') {
+      if (
+        this._returnData['StartPointObjClass'].value == 'SubstationElectric'
+      ) {
+        this._returnData['StartPointPole'].required = 0;
+        this._returnData['StartPoint'] = this._returnData['StartPointSub'];
+      } else if (
+        this._returnData['StartPointObjClass'].value == 'ElectricPole'
+      ) {
+        this._returnData['StartPointSub'].required = 0;
+        this._returnData['StartPoint'] = this._returnData['StartPointPole'];
+      }
+      if (this._returnData['EndPointObjClass'].value == 'SubstationElectric') {
+        this._returnData['EndPointPole'].required = 0;
+        this._returnData['EndPoint'] = this._returnData['EndPointSub'];
+      } else if (this._returnData['EndPointObjClass'].value == 'ElectricPole') {
+        this._returnData['EndPointSub'].required = 0;
+        this._returnData['EndPoint'] = this._returnData['EndPointPole'];
+      }
+    }
   }
 
   //#endregion

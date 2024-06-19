@@ -32,6 +32,7 @@ export class PopupExtendComponent implements OnInit {
   isShowingTime: boolean = false;
 
   _popupPosition: string = "md";
+  isConnectionLine: boolean = false;
 
   constructor(private mapService: MapService) { 
   }
@@ -41,13 +42,18 @@ export class PopupExtendComponent implements OnInit {
   }
 
 
-  open(title:string, postion: string, data: any) {
+  open(title:string, postion: string, data: any, objClassCode: string = '') {
     this.page = 1;
     this._popupPosition = postion;
     this.title = title;
     this.showingData = data;
     this.isShowingTime = false;
     this.isHiddenPopup = false;
+    if (objClassCode == 'ConnectionLine') {
+      this.isConnectionLine = true
+    } else {
+      this.isConnectionLine = false
+    }
   }
 
   openByUrl(title:string, tableCode: string, layerCode: string) {

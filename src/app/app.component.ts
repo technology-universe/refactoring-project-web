@@ -32,10 +32,7 @@ export class AppComponent implements OnInit {
   ) {
     _translateService.addLangs(['vi']);
     _translateService.setDefaultLang('vi');
-    _titleService.setTitle(
-      'Quản lý Cơ sở dữ liệu ngành Công Thương tỉnh ' +
-        GlobalVariables.provinceName
-    );
+    _titleService.setTitle(decodeURIComponent(environment.WEBSITE_TITLE));
     this.setupIdle();
   }
 
@@ -77,7 +74,15 @@ export class AppComponent implements OnInit {
               const result = rs as ApiReturnModel;
               if (result.code == 0) {
                 this._toastrService.warning(warningMessage);
+
+                const idTokenSSO = CacheAll.getCookie(
+                  CacheConst.USER_TOKEN_SSO_ID
+                );
+                const logoutSSOUrl = environment?.LOGOUT_SSO_URL;
+
                 CacheAll.deleteCookie(CacheConst.USER_TOKEN);
+                CacheAll.deleteCookie(CacheConst.USER_TOKEN_SSO);
+                CacheAll.deleteCookie(CacheConst.USER_TOKEN_SSO_ID);
                 CacheAll.deleteCookie(CacheConst.USER_ID);
                 CacheAll.deleteCookie(CacheConst.USER_IMAGE);
                 CacheAll.deleteCookie(CacheConst.USER_DETAIL);
@@ -85,6 +90,16 @@ export class AppComponent implements OnInit {
                 CacheAll.deleteCookie(CacheConst.IS_FIRST);
                 CacheAll.deleteCookie(CacheConst.IS_AGREE);
                 CacheAll.deleteCookie(CacheConst.IS_AGREE_NEW);
+
+                if (idTokenSSO && logoutSSOUrl) {
+                  const decodeLogoutSSOUrl = decodeURIComponent(logoutSSOUrl);
+                  const validLogoutSSOUrl = decodeLogoutSSOUrl
+                    ?.replace('{domainUrl}', window?.location?.origin ?? '')
+                    ?.replace('{id_token_hint}', idTokenSSO ?? '');
+                  window.location.href = validLogoutSSOUrl;
+                  return;
+                }
+
                 this._routerService.navigate(['auth'], { queryParams: {} });
               }
             },

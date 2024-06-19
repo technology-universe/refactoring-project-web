@@ -12,6 +12,7 @@
                 <button class="btn btn-primary btnHeader" *ngIf="checkPermission(currentObjClass, _permissionCreateType)" (click)="create()"><em class="mdi mdi-plus"></em>
                     {{"global_create" |
                     translate}}</button>
+                <app-import-addon [objClassCode]="objClass" [moduleUrl]="environment.CAT_API_URL" (onImportComplete)="searchData(sortBy, sortOrder, searchKey)"></app-import-addon>
             </div>
         </div>
     </div>
@@ -26,23 +27,15 @@
                     <table class="table table-hover">
                         <thead class="table-light header-table-fix">
                             <tr class="text-center">
+                                <th *ngIf="checkPermission(currentObjClass, _permissionUpdateType) || checkPermission(currentObjClass, _permissionDeleteType)" style="width: 20%" class="action-col">{{'global_action' | translate}}</th>
+                                <th style="width: 10%" class="action-col">{{'hide-show' | translate}}</th>
                                 <th>{{'category-prod-eqpt-chemical-code_label' | translate}}</th>
                                 <th>{{'category-prod-eqpt-chemical-name_label' | translate}}</th>
-                                <th style="width: 10%" class="action-col">{{'hide-show' | translate}}</th>
-                                <th *ngIf="checkPermission(currentObjClass, _permissionUpdateType) || checkPermission(currentObjClass, _permissionDeleteType)" style="width: 20%" class="action-col">{{'global_action' | translate}}</th>
                             </tr>
                         </thead>
                         <tbody>
                             <tr
                                 *ngFor="let chemical of allProdEqptChemicals | slice: (page-1) * pageSize : page * pageSize">
-                                <td>{{chemical.code}}</td>
-                                <td>{{chemical.name}}</td>
-                                <td class="text-center">
-                                    <button class="btn btn-action" title="{{'hide' | translate}}" 
-                                            (click)="toggleHide(chemical.id)">
-                                        <span class="mdi mdi-eye text-success"></span>
-                                    </button>
-                                </td>
                                 <td *ngIf="checkPermission(currentObjClass, _permissionUpdateType) || checkPermission(currentObjClass, _permissionDeleteType)" class="text-center">
                                     <button class="btn btn-action" *ngIf="checkPermission(currentObjClass, _permissionUpdateType)" title="{{'global_edit' | translate}}"
                                         (click)="edit(chemical.id)"><span
@@ -51,6 +44,14 @@
                                         (click)="delete(chemical.id)"><span
                                             class="mdi mdi-delete text-danger"></span></button>
                                 </td>
+                                <td class="text-center">
+                                    <button class="btn btn-action" title="{{'hide' | translate}}" 
+                                            (click)="toggleHide(chemical.id)">
+                                        <span class="mdi mdi-eye text-success"></span>
+                                    </button>
+                                </td>
+                                <td>{{chemical.code}}</td>
+                                <td>{{chemical.name}}</td>
                             </tr>
                         </tbody>
                     </table>

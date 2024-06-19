@@ -6,11 +6,11 @@ import {
   ViewChild,
   Input,
 } from '@angular/core';
-import { TranslateService } from '@ngx-translate/core';
 import { PerfectScrollbarConfigInterface } from 'ngx-perfect-scrollbar';
 import { PubSubService } from '@core/services/pub-sub/pub-sub.service';
 import {
   LayerFieldsModel,
+  LayerGroupModel,
   LayerListModel,
 } from '@shared/models/layerlist.model';
 import { Basic } from '@core/lib/basic';
@@ -19,13 +19,12 @@ import {
   AddingMode,
   EditorWidgetConfig,
 } from '../../shared/configs/editor-widget.config';
-import { SelectboxWSearchComponent } from '@reused/selectbox-w-search/selectbox-w-search.component';
 import { UserPermissionService } from '@core/services/permission/services/user-permission.service';
 import { PermissionType } from '@core/services/permission/enums/permission.enum';
-import { AuthService } from '@core/services/auth/auth.service';
 import { HandmadeComponent } from './handmade/handmade.component';
 import { WidgetSize } from '@app/pages/maps/data-management-ol/shared/configs/widget-size.config';
 import { Coordinate } from 'ol/coordinate';
+import { SelectboxWSearchLayerComponent } from '@app/reused/selectbox-w-search-layer/selectbox-w-search-layer.component';
 
 @Component({
   selector: 'editor-widget',
@@ -34,9 +33,9 @@ import { Coordinate } from 'ol/coordinate';
 })
 export class EditorWidgetComponent implements OnInit {
   //#region Input, Output
-
-  @ViewChild(SelectboxWSearchComponent)
-  selectboxWSearchComponent: SelectboxWSearchComponent;
+  
+  @ViewChild(SelectboxWSearchLayerComponent)
+  selectboxWSearchLayerComponent: SelectboxWSearchLayerComponent;
   @ViewChild(HandmadeComponent) handmadeComponent: HandmadeComponent;
 
   @Input() set inputListLayers(value: LayerListModel[]) {
@@ -46,6 +45,18 @@ export class EditorWidgetComponent implements OnInit {
       if (!(await this._checkPermission(layer, PermissionType.create)))
         this.listLayers = Basic.removeObj(this.listLayers, layer);
     });
+  }
+  @Input() set layerGroupData(value: LayerGroupModel[]) {
+    this._layerGroupData = value;
+    this._layerGroupData.forEach((group) => {
+      group.childrend.forEach(async (layer) => {
+        if (!(await this._checkPermission(layer, PermissionType.create)))
+          group.childrend = Basic.removeObj(group.childrend, layer);
+      });
+    });
+  }
+  get layerGroupData() {
+    return this._layerGroupData;
   }
 
   @Output() onSelectLayer = new EventEmitter<object>();
@@ -68,6 +79,8 @@ export class EditorWidgetComponent implements OnInit {
   //#endregion
 
   //#region Variable
+  
+  private _layerGroupData: LayerGroupModel[] = [];
 
   widgetSize: WidgetSize = WidgetSize.MD;
 
@@ -136,7 +149,7 @@ export class EditorWidgetComponent implements OnInit {
     this.selectedAddingMode = null;
     this.selectedLayer = null;
     this.clearResultDrawCreate();
-    this.selectboxWSearchComponent?.refresh();
+    this.selectboxWSearchLayerComponent?.refresh();
     this.onCancel.emit();
   }
 
@@ -151,7 +164,11 @@ export class EditorWidgetComponent implements OnInit {
   }
 
   handleCancelHandmade() {
-    this.handleCancelContinueAdding();
+    this.selectedAddingMode = null;
+    this.selectedLayer = null;
+    this.clearResultDrawCreate();
+    this.selectboxWSearchLayerComponent?.refresh();
+    this.onCancel.emit();
   }
 
   handleSubmitHandmade($event) {
@@ -166,7 +183,7 @@ export class EditorWidgetComponent implements OnInit {
   handleCancelImportExcel() {
     this.selectedLayer = null;
     this.selectedAddingMode = null;
-    this.selectboxWSearchComponent?.refresh();
+    this.selectboxWSearchLayerComponent?.refresh();
     this.onCancel.emit();
   }
 
@@ -189,7 +206,7 @@ export class EditorWidgetComponent implements OnInit {
   //#region Method
 
   open() {
-    this.selectboxWSearchComponent?.refresh();
+    this.selectboxWSearchLayerComponent?.refresh();
     this.widgetSize = WidgetSize.MD;
     this.isHiddenEditorWidget = false;
   }

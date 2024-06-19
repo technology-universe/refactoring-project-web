@@ -25,22 +25,14 @@
                     <p-treeTable [scrollable]="true" [scrollHeight]="scrollHeight" [value]="targetTreeNodes" [lazy]="true" [resizableColumns]="true" [autoLayout]="true" columnResizeMode="expand" styleClass="p-treetable-sm" *ngIf="targetTreeNodes.length > 0" class="p-treetable">
                         <ng-template pTemplate="header">
                             <tr>
+                                <th style="width: 10% !important;">{{'global_action' | translate}}</th>
                                 <th>Mã</th>
                                 <th>Tên</th>
                                 <th>Mô tả</th>
-                    
-                                <th style="width: 10% !important;">{{'global_action' | translate}}</th>
                             </tr>
                         </ng-template>
                         <ng-template pTemplate="body" let-rowNode let-rowData="rowData">
                             <tr [ttRow]="rowNode" [ttSelectableRow]="rowNode">
-                                <td>
-                                    <p-treeTableToggler [rowNode]="rowNode"></p-treeTableToggler>
-                                    {{rowData.code}}
-                                </td>
-                                <td>{{rowData.name}}</td>
-                                <td>{{rowData.description}}</td>
-                    
                                 <td style="width: 10% !important;">
                                     <button class="btn btn-action" title="Nhật ký"
                                         (click)="diary(rowData.id)"><span class="mdi mdi-format-list-bulleted text-primary"></span></button>
@@ -50,6 +42,12 @@
                                     <button class="btn btn-action" title="{{'global_delete' | translate}}"
                                         (click)="delete(rowData.id)"><span class="mdi mdi-delete text-danger"></span></button>
                                 </td>
+                                <td>
+                                    <p-treeTableToggler [rowNode]="rowNode"></p-treeTableToggler>
+                                    {{rowData.code}}
+                                </td>
+                                <td>{{rowData.name}}</td>
+                                <td>{{rowData.description}}</td>
                             </tr>
                         </ng-template>
                     </p-treeTable>

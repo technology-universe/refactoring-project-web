@@ -9,6 +9,7 @@ import { PerfectScrollbarConfigInterface } from 'ngx-perfect-scrollbar';
 import { ToastrService } from 'ngx-toastr';
 import { InspectionPlanModel } from '../../share/subtable.model';
 import { SubtableService } from '../../share/subtable.service';
+import { ObjectFieldShowType } from '@app/shared/enums/object-field-show-type.enum';
 
 @Component({
   selector: 'app-create-report',
@@ -24,7 +25,8 @@ export class CreateReportComponent implements OnInit {
   showingData: any;
   businessCode: string
   parentCode: string
-  _notShowingEditorFields: string[] = ["createdat", "updatedat", "id", "district", "ward","code","entcode","censorshipstatus"];
+  // _notShowingEditorFields: string[] = ["createdat", "updatedat", "id", "district", "ward","code","entcode","censorshipstatus"];
+  _notShowingEditorFields: string[] = [];
   scrollbarConfig: PerfectScrollbarConfigInterface = { suppressScrollX: false };
 
   constructor(private routerService: Router,
@@ -69,8 +71,8 @@ export class CreateReportComponent implements OnInit {
     this._returnData = $event;
   }
   filterNotInputFields() {
-    this._returnData = AutoFormProcess.FormatToShowing(this.showingData, this.isCreatePage, this.objFields, this._notShowingEditorFields);
-
+    const validObjField = this.objFields.filter(objField => objField?.[ObjectFieldShowType.Create]);
+    this._returnData = AutoFormProcess.FormatToShowing(this.showingData, this.isCreatePage, validObjField, this._notShowingEditorFields);
   }
   
   submit() {
@@ -81,8 +83,8 @@ export class CreateReportComponent implements OnInit {
         this._returnData["EntCode"] = {value: this.businessCode};
       }
       else {
-        this._returnData['Code'] = {value:this.businessCode};
-
+        this._returnData['Code'] = {value:this.businessCode ?? this.code};
+        this._returnData['BusinessCode'] = {value:this.businessCode};
       }
       let data = AutoFormProcess.ProcessingDataToObject(this._returnData);
 

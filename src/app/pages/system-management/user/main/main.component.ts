@@ -6,13 +6,14 @@ import { UpdateRoleModalComponent } from '../update-role-modal/update-role-modal
 import { ActivatedRoute, Router } from '@angular/router';
 import { ToastrService } from 'ngx-toastr';
 import { TranslateService } from '@ngx-translate/core';
-import { ApiReturnModel, ChangeURLModel, ListPagingModel } from '@shared/models/global.model';
+import { ApiReturnModel, ListPagingModel } from '@shared/models/global.model';
 import { BasicService } from '@core/services/basic/basic.service';
 import { UsersModel } from '../../shared/models/user.model';
 import { CacheConst, Constant } from '@core/constant/AnyConstant';
 import { AuthService } from '@app/core/services/auth/auth.service';
 import { CacheAll } from '@app/core/lib/cache';
 import { RestrictStatusType } from '@app/shared/enums/restrict-status-type.enum';
+import { environment } from '@env/environment';
 
 @Component({
   selector: 'app-main',
@@ -45,6 +46,7 @@ export class MainComponent implements OnInit {
   title: string;
   subTitle: string;
   modalType: string;
+  environment = environment;
 
   isPOCEnvironment: boolean = false;
   totalRowOfTable: number = 0;

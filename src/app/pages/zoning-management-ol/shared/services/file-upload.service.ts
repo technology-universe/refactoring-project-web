@@ -29,7 +29,7 @@ export class FileUploadService {
     const formData = new FormData();
     formData.append('Files', file);
     formData.append('FileType', fileTypeCode);
-    
+
     const url = this.systemApiUrl.concat(Constant.UPLOAD_NEW);
     return this.http.post(url, formData);
   }

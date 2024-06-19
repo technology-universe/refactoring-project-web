@@ -1,4 +1,5 @@
 import { Component, EventEmitter, OnInit, Output } from '@angular/core';
+import { GlobalVariables } from '@app/core/constant/global-variables';
 import { PubSubService } from '@app/core/services/pub-sub/pub-sub.service';
 import { environment } from '@env/environment';
 
@@ -12,7 +13,7 @@ export class FooterComponent implements OnInit {
   
   isShowFooter: boolean = JSON.parse(localStorage.getItem('isShowFooter')) ?? true;
 
-  readonly INFORMATION = environment.INFORMATION;
+  readonly INFORMATION = GlobalVariables.information;
 
   constructor(private _pubSubService: PubSubService) {}
 

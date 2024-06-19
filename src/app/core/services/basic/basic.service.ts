@@ -12,6 +12,7 @@ import { environment } from '@env/environment';
 import { HttpClient } from '@angular/common/http';
 import { DrawType } from '@app/core/map/enums/drawType';
 import { EnvironmentType } from '@app/shared/enums/poc-environment-type.enum';
+import { GlobalVariables } from '@app/core/constant/global-variables';
 
 @Injectable({
   providedIn: 'root',
@@ -39,11 +40,7 @@ export class BasicService {
     });
 
     try {
-      const translateJsonText = environment.TRANSLATE_JSON_TEXT?.replace(
-        /[$]/g,
-        ','
-      );
-      this.TRANSLATE_VALUE = JSON.parse(translateJsonText);
+      this.TRANSLATE_VALUE = JSON.parse(GlobalVariables.translateJsonText);
     } catch (error) {}
   }
 
@@ -76,7 +73,10 @@ export class BasicService {
   }
 
   replaceUrlParamsV2(currentUrl: string, params: ChangeURLModel[]) {
-    const queryParams = Object.assign({}, ...params.map(param => ({[param.key]: param.value})));
+    const queryParams = Object.assign(
+      {},
+      ...params.map((param) => ({ [param.key]: param.value }))
+    );
     this.setParamsURL(queryParams);
   }
 
@@ -273,7 +273,7 @@ export class BasicService {
           return listItem + overItem;
         }
 
-        return data?.name ?? '';
+        return data?.name ?? data?.title ?? '';
     }
   }
 

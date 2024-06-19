@@ -8,7 +8,7 @@
   max-height: 100%;
   box-shadow: 5px 0 5px -2px rgba(0, 0, 0, 0.1) !important;
   &.expand {
-    width: 30rem !important;
+    width: calc(100% - 28rem) !important;
   }
   .card-footer {
     height: 50px !important;
@@ -44,5 +44,5 @@
 }
 
 .btn-title {
-  font-size: 0.7rem;
+  font-size: 0.8rem;
 }

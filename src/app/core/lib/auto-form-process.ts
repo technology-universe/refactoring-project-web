@@ -95,7 +95,7 @@ export class AutoFormProcess {
           if (isCreateForm) value = null;
           else
             value = data?.[Basic.lowercaseFirstLetter(field.code)]
-              ? data?.[Basic.lowercaseFirstLetter(field.code)].code
+              ? data?.[Basic.lowercaseFirstLetter(field.code)]?.[valueField ? valueField : 'code']
               : null;
               
           returnData[field.code] = {
@@ -166,6 +166,47 @@ export class AutoFormProcess {
             valueField: valueField,
             filterFields: filterFields,
             displayFields: displayFields,
+          } as AutoFormDataModel;
+        }
+
+        if (field.componentUI == "Buttons") {
+          let value;
+          if (isCreateForm) {
+            value = null;
+          } else {
+            let currentValue = data[Basic.lowercaseFirstLetter(field.code)]
+              ? data[Basic.lowercaseFirstLetter(field.code)]
+              : null;
+            if (currentValue) {
+              value = [];
+              for (let item of currentValue) {
+                value.push(item.code);
+              }
+            } else {
+              value = null;
+            }
+          }
+          
+          returnData[field.code] = {
+            type: "ArrayObjType",
+            name: field.name,
+            seqNumber: field.seqNum,
+            value: isCreateForm ? null : value, //dạng string[]
+            apiUrl: field.apiURL ? field.apiURL : "",
+            componentUi: field.componentUI ? field.componentUI : "",
+            required: typeof field.required == "number" ? field.required : 0,
+            parentCode: field.parentCode ? field.parentCode : "",
+            parentCondition: field.parentCondition ? field.parentCondition : "",
+            preventEdit:
+              typeof field.preventEdit == "number" ? field.preventEdit : 0,
+            regex: field.validateRegex ? field.validateRegex : "",
+            maxSize: typeof field.maxSize == "number" ? field.maxSize : null,
+            minSize: typeof field.minSize == "number" ? field.minSize : null,
+            maxValue: field.maxValue ? field.maxValue : "",
+            minValue: field.minValue ? field.minValue : "",
+            parentCmbUI: getParentCmbUI,
+            parentMeasureCmbUI: getParentMeasureCmbUI,
+            fieldSize: field.fieldSize,
           } as AutoFormDataModel;
         }
 
@@ -284,7 +325,7 @@ export class AutoFormProcess {
             };
           }else{
             obj[key] = {
-              code: _value.value,
+              [_value?.valueField ? _value?.valueField : 'code']: _value.value,
             };
           }  
         } else {

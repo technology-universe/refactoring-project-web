@@ -55,15 +55,13 @@
             <table class="table table-hover">
                 <thead class="table-light header-table-fix">
                     <tr class="text-center">
+                        <th class="action-col">{{'global_action' | translate}}</th>
                         <th>{{'category-ward-code' | translate}}</th>
                         <th>{{'category-ward-name' | translate}}</th>
-                        <th class="action-col">{{'global_action' | translate}}</th>
                     </tr>
                 </thead>
                 <tbody>
                     <tr *ngFor="let ward of listWard | slice: (page-1) * pageSize : page * pageSize" class="text-center">
-                        <td style="height: 45px;">{{ward.code}}</td>
-                        <td>{{ward.name}}</td>
                         <td>
                             <button class="btn btn-action" title="{{'category-ward-detail' | translate}}"
                             (click)="detail(ward)"><span class="mdi mdi-eye text-success"></span></button>
@@ -72,6 +70,8 @@
                             <button class="btn btn-action" title="{{'category-ward-delete' | translate}}"
                             (click)="delete(ward)"><span class="mdi mdi-delete text-danger"></span></button>
                         </td>
+                        <td style="height: 45px;">{{ward.code}}</td>
+                        <td>{{ward.name}}</td>
                     </tr>
                 </tbody>
             </table>

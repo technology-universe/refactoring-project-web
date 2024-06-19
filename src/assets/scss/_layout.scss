@@ -668,10 +668,20 @@ span.content {
 
     &.index-col {
       min-width: 40px;
+      width: 60px;
     }
 
     &.action-col {
       min-width: 100px;
+      width: 100px;
+    }
+
+    &.check-all-col {
+      min-width: unset;
+
+      p, span, div {
+        min-width: unset;
+      }
     }
 
     p, span, div {
