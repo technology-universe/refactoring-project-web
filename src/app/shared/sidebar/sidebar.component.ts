@@ -397,7 +397,7 @@ export class SidebarComponent implements OnInit {
 
   configActiveRouterLink() {
     this.activeUrl = this.getMainRouterURL();
-    this.showMenuData.forEach((menu) => {
+    this._showMenuData.forEach((menu) => {
       const children = menu.child;
       menu.isExpand = children.some((child) => this.activeRouterLink(child, 2));
     });
@@ -409,7 +409,7 @@ export class SidebarComponent implements OnInit {
     for (let data of this._showMenuData) {
       const link = data.routerLink;
       if ((link.startsWith('/') && link.substring(1) === url) || link === url)
-        this.pubSubService.onSidebarClick(data);
+        this.pubSubService.onSidebarClick({ parent: data });
       else if (data.child.length > 0) {
         for (let child of data.child) {
           const childLink = child.routerLink;
@@ -417,7 +417,7 @@ export class SidebarComponent implements OnInit {
             (childLink.startsWith('/') && childLink.substring(1) === url) ||
             childLink === url
           )
-            this.pubSubService.onSidebarClick(child);
+            this.pubSubService.onSidebarClick({ parent: data, child: child });
         }
       }
     }

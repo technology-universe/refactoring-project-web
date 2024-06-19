@@ -2,7 +2,7 @@ import { Component, Input, OnInit } from '@angular/core';
 import { PubSubService } from '@app/core/services/pub-sub/pub-sub.service';
 import { PerfectScrollbarConfigInterface } from 'ngx-perfect-scrollbar';
 import { Subject, asyncScheduler } from 'rxjs';
-import { distinct, filter, observeOn, takeUntil } from 'rxjs/operators';
+import { filter, observeOn, takeUntil } from 'rxjs/operators';
 
 @Component({
   selector: 'app-page-frame',
@@ -36,15 +36,18 @@ export class PageFrameComponent implements OnInit {
     this._pubSubService.onSidebarClickSubjectEvent
       .pipe(
         filter((data) => data),
-        // distinct(({ name }) => name),
         observeOn(asyncScheduler),
         takeUntil(this.destroy$)
       )
       .subscribe((data) => {
-        this.icon = data?.icon ?? 'mdi-format-list-bulleted';
-        this.title = data?.name;
-        this.breadcrumb = data?.isExpand ? data?.name : this.breadcrumb;
-        this.subBreadcrumb = !data?.isExpand ? data?.name : this.subBreadcrumb;
+        const parentMenu = data.parent;
+        const childMenu = data.child;
+
+        this.icon =
+          childMenu?.icon ?? parentMenu?.icon ?? 'mdi-format-list-bulleted';
+        this.title = childMenu?.name ?? parentMenu?.name;
+        this.breadcrumb = parentMenu?.name ?? this.breadcrumb;
+        this.subBreadcrumb = childMenu?.name ?? this.subBreadcrumb;
       });
   }
 
