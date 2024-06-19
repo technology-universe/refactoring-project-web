@@ -30,7 +30,7 @@
           </ng-template>
           <ng-template ngbTabContent>
             <app-table-business-process
-              [currentTab]="'unassigned'"
+              [currentTab]="'pending'"
               [currBaseStepCode]="baseStepCodeAgain"
               [showForwardFinishButton] = "showForwardFinishButton"
             ></app-table-business-process
@@ -42,7 +42,7 @@
           </ng-template>
           <ng-template ngbTabContent>
             <app-table-business-process
-              [currentTab]="'assigned'"
+              [currentTab]="'approved'"
               [prevBaseStepCode]="baseStepCodeAgain"
             ></app-table-business-process
           ></ng-template>
