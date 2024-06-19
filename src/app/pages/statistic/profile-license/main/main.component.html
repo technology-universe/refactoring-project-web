@@ -4,7 +4,12 @@
       <span class="page-title-icon bg-primary text-white mr-2"
         ><em class="mdi mdi-chart-areaspline mdi-18px"></em
       ></span>
-      {{ 'sidebar-menu-statistic_profile_license' | translate }}
+      {{
+        (typeLicense === TYPE.HS
+          ? 'sidebar-menu-statistic_profile'
+          : 'sidebar-menu-statistic_license'
+        ) | translate
+      }}
     </h3>
     <nav class="breadcrumb-nav" aria-label="breadcrumb">
       <ol class="breadcrumb">
@@ -14,7 +19,12 @@
           }}</a>
         </li>
         <li class="breadcrumb-item active">
-          {{ 'sidebar-menu-statistic_profile_license' | translate }}
+          {{
+            (typeLicense === TYPE.HS
+              ? 'sidebar-menu-statistic_profile'
+              : 'sidebar-menu-statistic_license'
+            ) | translate
+          }}
         </li>
       </ol>
     </nav>
@@ -52,7 +62,7 @@
               </select>
             </div> -->
 
-            <div class="ml-2 mt-3" *ngIf="typeLicense === 'HS'">
+            <div class="ml-2 mt-3" *ngIf="typeLicense === TYPE.HS">
               <h5>{{ 'statistic-result' | translate }}</h5>
               <select
                 class="form-control custom-select mb-0"
@@ -71,7 +81,7 @@
                 </option>
               </select>
             </div>
-            <div class="ml-2 mt-3" *ngIf="typeLicense === 'GP'">
+            <div class="ml-2 mt-3" *ngIf="typeLicense === TYPE.GP">
               <h5>
                 {{ 'statistic-criterion' | translate
                 }}<span class="valid"> *</span>
@@ -272,9 +282,7 @@
                         *ngFor="let quarter of quartersOfYear"
                         value="{{ quarter.id }}"
                       >
-                        {{
-                          'statistic-range_by_time-quarter_name' | translate
-                        }}
+                        {{ 'statistic-range_by_time-quarter_name' | translate }}
                         {{ quarter.value }}
                       </option>
                     </select>
@@ -319,7 +327,7 @@
                 >
                 </selectbox-w-search>
               </div>
-              <div class="ml-2 mt-3" *ngIf="typeLicense === 'HS'">
+              <div class="ml-2 mt-3" *ngIf="typeLicense === TYPE.HS">
                 <h5>{{ 'statistic-procedure' | translate }}</h5>
                 <selectbox-w-search
                   class="selectbox 2 boxwidth"
@@ -332,7 +340,7 @@
                 >
                 </selectbox-w-search>
               </div>
-              <div class="ml-2 mt-3" *ngIf="typeLicense === 'GP'">
+              <div class="ml-2 mt-3" *ngIf="typeLicense === TYPE.GP">
                 <h5>{{ 'statistic-type-object-certificate' | translate }}</h5>
                 <selectbox-w-search
                   class="selectbox 3 boxwidth"

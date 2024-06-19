@@ -88,6 +88,8 @@ export class MainComponent implements OnInit {
 
   //#region Variable
 
+  readonly TYPE = ProfileLicenseType;
+
   destroy$: Subject<void> = new Subject();
   monthsOfYear = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12];
   quartersOfYear: DateTimeModel[] = [];
