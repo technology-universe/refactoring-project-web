@@ -19,10 +19,6 @@
                 </div>
             </div>
 
-            <div class="col-12 text-right">
-                <!-- <span class="badge---badge-success"><b class="font-8">{{'global_amount' | translate }} : {{showingData.length}}</b></span> -->
-            </div>
-
             <div class="col-12">
                 <span class="note-content">{{'notify_change_seqnum' | translate}}</span>
                 <div class="table-responsive mt-2">
@@ -32,7 +28,6 @@
                                 <tr>
                                     <th class="text-center" style="width: 30px"></th>
                                     <th class="text-center" style="width: 30px">#</th>
-                                    <!-- <th class="text-center" style="width: 50px">{{'global_action' | translate}}</th> -->
                                     <th *ngFor="let field of childFields" class="text-center">{{field.name}}</th>
                                 </tr>
                             </thead>
@@ -46,11 +41,6 @@
                                         <span *ngIf="data.seqNum">{{ data.seqNum }}</span>
                                         <span *ngIf="!data.seqNum"></span>
                                     </td>
-                                    <!-- <td class="text-center">
-                                        <button class="btn btn-action"
-                                            title="{{'global_edit' | translate}}" (click)="update($event, data)"><span
-                                                class="mdi mdi-pencil text-primary"></span></button>
-                                    </td>                              -->
                                     <td style="height: 40px; font-size: .8rem;" *ngFor="let field of childFields"
                                         class="text-center">
                                         <span *ngIf="returnFieldData(field, data)" [innerHTML]="returnFieldData(field, data)"></span>
@@ -69,10 +59,5 @@
         </div>
     </div>
     <div class="modal-footer bg-white pt-0 pb-0">
-        <!-- <div *ngIf="showingData.length">
-            <ngb-pagination [(page)]="page" [pageSize]="pageSize" [collectionSize]="totalPage" (pageChange)="changePage($event)"
-                [boundaryLinks]="false" [maxSize]="3" [rotate]="true" [ellipses]="false" aria-label="Default pagination"
-                class="mt-2 pagination-rounded d-flex justify-content-end"></ngb-pagination>
-        </div> -->
     </div>
 </ng-template>

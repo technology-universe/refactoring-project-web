@@ -1,26 +1,4 @@
  <div class="card">
-    <!-- <perfect-scrollbar class="scrollView" [config]="scrollbarConfig"> -->
-        <!-- <div class=""  *ngIf="modelCode == 1 && dataTableGenerateAll.length > 0">
-            <div class="col-12 mrtable">
-                <table class="table table-hover table-striped" #exportTableCount id="exportTableCount">
-                    <thead class="table-light">
-                        <tr *ngIf="objectData.length > 0" class="bg-primary">
-                            <th class="text-center p-2" scope="col">{{'statistic-data-'+ objectData | translate}}
-                            </th>
-                            <th class="text-center p-2" scope="col">{{'statistic-data-sum' | translate}}
-                            </th>
-                        </tr>
-                    </thead>
-                    <tbody >
-                        <tr *ngFor="let row of dataTableGenerateAll">
-                            <td class="text-center p-2" height="30">{{row.value}}</td>
-                            <td class="text-center p-2" height="30">{{row.sum}}</td>
-                        </tr>
-                    </tbody>
-                </table>
-
-            </div>
-        </div> -->
         <div
             class=""
             *ngIf="
@@ -40,7 +18,6 @@
                                 <th
                                     *ngFor="let objectKey of objectData"
                                     scope="col"
-                                    height="30"
                                     class="text-center p-2"
                                 >
                                     {{ objectKey }}
@@ -61,7 +38,6 @@
                                     <!-- Total Row -->
                                     <td
                                         *ngFor="let col of row"
-                                        height="30"
                                         class="text-center p-2"
                                     >
                                         {{ !col.hasOwnProperty('value') ? col : col.value }}
@@ -70,7 +46,6 @@
                                 <ng-container *ngIf="id !== dataTableGenerateAll.length - 1">
                                     <td
                                         *ngFor="let col of row"
-                                        height="30"
                                         class="text-center p-2 cursor-pointer"
                                         (click)="handleViewDetailStatistic(col)"
                                     >
@@ -97,7 +72,6 @@
                                 <th
                                     *ngFor="let objectKey of objectData"
                                     scope="col"
-                                    height="30"
                                     class="text-center p-2"
                                 >
                                     {{ objectKey }}
@@ -118,7 +92,6 @@
                                     <!-- Total Row -->
                                     <td
                                         *ngFor="let col of row"
-                                        height="30"
                                         class="text-center p-2"
                                     >
                                         {{ !col.hasOwnProperty('value') ? col : col.value }}
@@ -127,7 +100,6 @@
                                 <ng-container *ngIf="id !== dataTableGenerateAll.length - 1">
                                     <td
                                         *ngFor="let col of row"
-                                        height="30"
                                         class="text-center p-2 {{ !col.hasOwnProperty('value') ? '' : 'cursor-pointer' }}"
                                         (click)="handleViewDetailStatistic(col)"
                                     >
@@ -145,30 +117,4 @@
                 "global_not-found" | translate
             }}</em>
         </div>
-    <!-- </perfect-scrollbar> -->
 </div>
-
-<!-- <div
-    class="btn-group location d-flex justify-content-end"
-    role="group"
-    *ngIf="show"
->
-    <div ngbDropdown>
-        <button
-            class="btn btn-primary fontDrop"
-            type="button"
-            id="dropdownMenuOutlineButton6"
-            ngbDropdownToggle
-        >
-            <i class="mdi mdi-export-variant mr-2 colorDown"></i>
-
-            {{ "statistic-export" | translate }}
-        </button>
-        <div ngbDropdownMenu aria-labelledby="dropdownMenuOutlineButton2">
-            <a class="dropdown-item fontDrop" (click)="saveExcel()">
-                <i class="mdi mdi-file-excel mr-2 colorExcel"></i>
-                {{ "statistic-export-excel" | translate }}</a
-            >
-        </div>
-    </div>
-</div> -->

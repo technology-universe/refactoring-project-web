@@ -101,20 +101,6 @@
                                       class="mdi mdi-pencil text-primary"
                                     ></span>
                                   </button>
-                                  <!-- <button
-                                    class="btn btn-action"
-                                    title="{{ 'global_delete' | translate }}"
-                                    (click)="
-                                      handleOpenDeleteModal(
-                                        $event,
-                                        showingProcStep
-                                      )
-                                    "
-                                  >
-                                    <span
-                                      class="mdi mdi-delete text-danger"
-                                    ></span>
-                                  </button> -->
                                   <a
                                     class="btn btn-action"
                                     title="{{
@@ -214,9 +200,6 @@
                               <th class="middle-vertical index-col">
                                 {{ 'global_order_num-min' | translate }}
                               </th>
-                              <!-- <th class="middle-vertical action-col">
-                                {{ 'global_action' | translate }}
-                              </th> -->
                               <ng-container
                                 *ngFor="
                                   let objField of filterObjFieldsLink(
@@ -248,44 +231,6 @@
                                 >
                                   <strong>{{ calcOrderNum(i) }}</strong>
                                 </td>
-                                <!-- <td
-                                  [attr.rowspan]="
-                                    showingProcStepLink.targets &&
-                                    showingProcStepLink.targets.length > 0
-                                      ? showingProcStepLink.targets.length
-                                      : 1
-                                  "
-                                  class=""
-                                >
-                                  <button
-                                    class="btn btn-action"
-                                    title="{{ 'global_edit' | translate }}"
-                                    (click)="
-                                      handleOpenUpdateModal(
-                                        $event,
-                                        showingProcStepLink
-                                      )
-                                    "
-                                  >
-                                    <span
-                                      class="mdi mdi-pencil text-primary"
-                                    ></span>
-                                  </button>
-                                  <button
-                                    class="btn btn-action"
-                                    title="{{ 'global_delete' | translate }}"
-                                    (click)="
-                                      handleOpenDeleteModal(
-                                        $event,
-                                        showingProcStepLink
-                                      )
-                                    "
-                                  >
-                                    <span
-                                      class="mdi mdi-delete text-danger"
-                                    ></span>
-                                  </button>
-                                </td> -->
                                 <ng-container
                                   *ngFor="
                                     let objField of filterObjFieldsLink(

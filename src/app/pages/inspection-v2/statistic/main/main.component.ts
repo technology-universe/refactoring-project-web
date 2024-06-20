@@ -476,7 +476,7 @@ export class MainComponent implements OnInit {
                 else{
                     rowIndex = 13 + districts.length;
                 }
-                const { year, inspectionType, inspections, inspectionPlan, inspectionIncident, targets, fields, reportTargetDetail, inspectionResults, handleViolations } = item;
+                const { year, inspections, inspectionPlan, inspectionIncident, targets, fields, inspectionResults, handleViolations } = item;
                 writeData(rowIndex++, { [year]: inspections });
                 writeData(rowIndex++, { [year]: inspectionPlan });
                 writeData(rowIndex++, { [year]: inspectionIncident });
@@ -485,7 +485,7 @@ export class MainComponent implements OnInit {
                     writeData(rowIndex++, { [year]: fields });
                 }
                 writeData(rowIndex++ + lastRow, { [year]: inspectionResults });
-                writeData(rowIndex++ + lastRow, { [year]: handleViolations });
+                writeData(rowIndex + lastRow, { [year]: handleViolations });
             };
 
             // Duyệt qua dữ liệu và ghi vào worksheet

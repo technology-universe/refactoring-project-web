@@ -164,11 +164,7 @@ export class EditorWidgetComponent implements OnInit {
   }
 
   handleCancelHandmade() {
-    this.selectedAddingMode = null;
-    this.selectedLayer = null;
-    this.clearResultDrawCreate();
-    this.selectboxWSearchLayerComponent?.refresh();
-    this.onCancel.emit();
+    this.handleCancelContinueAdding();
   }
 
   handleSubmitHandmade($event) {

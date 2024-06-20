@@ -116,7 +116,7 @@ export class TabsRecordComponent implements OnInit {
     //#region Event
 
     formatToDate(dateTime: string) {
-        const [date, time] = dateTime.split(' ');
+        const [date] = dateTime.split(' ');
         const [year, month, day] = date.split('-');
         return `${day}-${month}-${year}`;
     }
@@ -237,7 +237,6 @@ export class TabsRecordComponent implements OnInit {
                 let _dataDetail = {}
                 for (let key of objectData) {
                     let b = this.layerFields.filter(item => item.code.toLowerCase() == key.toLowerCase());
-                    const obj = this.allDataTable[i][key]; // { type: string, data: any}
                     let a = dateFormat.filter(item => item == key)
                     if (a.length > 0) {
                         this.allDataTable[i][key] = this.FormatDateToDDMMYYY(this.allDataTable[i][key])
@@ -258,7 +257,7 @@ export class TabsRecordComponent implements OnInit {
     FormatDateToDDMMYYY(date) {
         let newDate = "";
         let checkDate = / /.test(date);
-        if (date == undefined) return newDate = 'Không có thông tin'
+        if (date == undefined) return 'Không có thông tin';
 
         if (checkDate) {
             let spliTime = date.split(" ");

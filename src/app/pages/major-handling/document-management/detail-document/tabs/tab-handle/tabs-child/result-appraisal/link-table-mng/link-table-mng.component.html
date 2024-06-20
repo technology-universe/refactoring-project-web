@@ -22,7 +22,6 @@
                      <thead class="table-light">
                         <tr>
                             <th class="text-center" style="width: 100px">{{'global_action' | translate}}</th>
-                            <!-- <th *ngFor="let field of childFields" class="text-center">{{field.name}}</th> -->
                             <ng-container *ngFor="let field of childFields">
                                 <th *ngIf="!checkUnitField(field)" class="text-center">{{field.name}}</th>
                             </ng-container>

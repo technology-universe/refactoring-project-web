@@ -231,8 +231,8 @@ export class TabsChartComponent implements OnInit {
       for (let u = 0; u < countCri; u++) {
         dataTableGenerate = [];
         for (let i = 0; i < ward.length; i++) {
-          let stringCode = index + '_' + codeDis + '_' + ward[i].code + '_' + this.cri.values[u].code;
-          var value = this.checkValue(stringCode);
+          const stringCode = index + '_' + codeDis + '_' + ward[i].code + '_' + this.cri.values[u].code;
+          const value = this.checkValue(stringCode);
 
           dataTableGenerate.push(value);
         }
@@ -264,8 +264,8 @@ export class TabsChartComponent implements OnInit {
 
       this.barChartData = [];
       for (let i = 0; i < ward.length; i++) {
-        let stringCode = index + '_' + codeDis + '_' + ward[i].code;
-        var value = this.checkValue(stringCode);
+        const stringCode = index + '_' + codeDis + '_' + ward[i].code;
+        const value = this.checkValue(stringCode);
 
         this.barChartData.push(value);
       }
@@ -338,8 +338,8 @@ export class TabsChartComponent implements OnInit {
       for (let u = 0; u < countCri; u++) {
         dataTableGenerate = [];
         for (let i = 0; i < location.length; i++) {
-          let stringCode = location[i].code + '_' + this.cri.values[u].code;
-          var value = this.checkValue(stringCode);
+          const stringCode = location[i].code + '_' + this.cri.values[u].code;
+          const value = this.checkValue(stringCode);
 
           dataTableGenerate.push(value);
         }
@@ -352,8 +352,8 @@ export class TabsChartComponent implements OnInit {
       for (let u = 0; u < countCri; u++) {
         dataTableGenerate = [];
         for (let i = 0; i < location.length; i++) {
-          let stringCode = this.location[0].code + '_' + location[i].code + '_' + this.cri.values[u].code;
-          var value = this.checkValue(stringCode);
+          const stringCode = this.location[0].code + '_' + location[i].code + '_' + this.cri.values[u].code;
+          const value = this.checkValue(stringCode);
 
           dataTableGenerate.push(value);
         }
@@ -378,8 +378,8 @@ export class TabsChartComponent implements OnInit {
         let cri = this.cri.values
         this.barChartData = [];
         for (let i = 0; i < cri.length; i++) {
-          let stringCode = cri[i].code;
-          var value = this.checkValue(stringCode);
+          const stringCode = cri[i].code;
+          const value = this.checkValue(stringCode);
 
           this.barChartData.push(value);
         }
@@ -391,8 +391,8 @@ export class TabsChartComponent implements OnInit {
 
       this.barChartData = [];
       for (let i = 0; i < this.location.length; i++) {
-        let stringCode = this.location[i].code;
-        var value = this.checkValue(stringCode);
+        const stringCode = this.location[i].code;
+        const value = this.checkValue(stringCode);
 
         this.barChartData.push(value);
       }
@@ -402,8 +402,8 @@ export class TabsChartComponent implements OnInit {
       let ward = this.location[0].wards;
       this.barChartData = [];
       for (let i = 0; i < ward.length; i++) {
-        let stringCode = this.location[0].code + '_' + ward[i].code;
-        var value = this.checkValue(stringCode);
+        const stringCode = this.location[0].code + '_' + ward[i].code;
+        const value = this.checkValue(stringCode);
 
         this.barChartData.push(value);
       }
@@ -534,7 +534,7 @@ export class TabsChartComponent implements OnInit {
     var splitTitle = this.doc.splitTextToSize(this.title, 120, { align: 'center' });
     this.doc.setFont('Open-Sans-Regular', 'normal');
     this.doc.setFontSize(12);
-    var text = this.doc.text(splitTitle, 100, 20, { align: 'center' });
+    this.doc.text(splitTitle, 100, 20, { align: 'center' });
 
     let y = 40;
 
@@ -546,12 +546,12 @@ export class TabsChartComponent implements OnInit {
             app.loopGetImg(app.titleStatictis[i], i);
             let splitTitle = app.doc.splitTextToSize(app.titleStatictis[i].name, 120, { align: 'center' });
             app.doc.setFont('Open-Sans-Regular', 'normal');
-            let text = app.doc.text(splitTitle, 100, y - 5, { align: 'center' });
+            app.doc.text(splitTitle, 100, y - 5, { align: 'center' });
 
             setTimeout(() => {
               var canvas = app.exportChart.nativeElement;
               var dataURL = canvas.toDataURL();
-              var img = app.doc.addImage(dataURL, 'png', 20, y, 170, 90);
+              app.doc.addImage(dataURL, 'png', 20, y, 170, 90);
             }, 150);
             setTimeout(() => {
               if (i % 2 != 0 && i != 0 && i < app.titleStatictis.length - 1) {

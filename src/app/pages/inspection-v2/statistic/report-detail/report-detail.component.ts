@@ -122,13 +122,10 @@ export class ReportDetailComponent implements OnInit {
 
     handleTabChange(event) {
         this.activeTab = event.nextId;
-        if (this.activeTab !== this.DATA_TABLE_ID) {
-        }
     }
 
     handleViewDetailStatistic(event) {
         this.ngbNav.select(this.DATA_TABLE_ID);
-
     }
 
     //#endregion
@@ -149,7 +146,6 @@ export class ReportDetailComponent implements OnInit {
     checkCurrentSelect() {
         if (this.titleStatictis.length > 1) {
             if (this._statisticAPI.timeType == "Quarter") {
-
                 const data = {
                     objClassCode: this._statisticAPI.objClassCode,
                     objClassSubCode: this._statisticAPI.objClassSubCode,
@@ -180,9 +176,6 @@ export class ReportDetailComponent implements OnInit {
                     criteriaCode: this._statisticAPI.criteriaCode
                 }
                 this.statisticAPI = data;
-            }
-            if (this._statisticAPI.timeType == "Year") {
-
             }
         }
     }

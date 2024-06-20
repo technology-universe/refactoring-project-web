@@ -94,7 +94,7 @@ export class LegislationDoc01PCTNDataComponent implements OnInit {
   }
 
   handleSelectCategory($event) {
-    const { id, data } = $event;
+    const { data } = $event;
 
     if (!data.code) {
       this._getListLegislationCriteriaElement();

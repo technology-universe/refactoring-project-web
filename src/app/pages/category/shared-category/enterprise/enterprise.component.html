@@ -34,8 +34,6 @@
                                 *ngFor="let enterprise of listEnterprise">
                                 <td class="text-center">
                                     <a class="btn btn-action" title="{{'category-enterprise-detail' | translate}}" [routerLink]="['./detail', enterprise.id]"><span class="mdi mdi-eye text-success"></span></a>
-                                    <!-- <button class="btn btn-action" title="{{'category-enterprise-detail' | translate}}"
-                                    (click)="detail(enterprise.id)"><span class="mdi mdi-eye text-success"></span></button> -->
                                     <button class="btn btn-action" title="{{'category-enterprise-update' | translate}}"
                                     (click)="update(enterprise.id, enterprise)"><span class="mdi mdi-pencil text-warning"></span></button>
                                     <button class="btn btn-action" title="{{'category-enterprise-delete' | translate}}"

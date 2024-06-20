@@ -77,7 +77,6 @@
                                     (click)="delete(plan.id)"><span class="mdi mdi-delete text-danger"></span></button>
                             </td>
                             <td>{{plan.name}}</td>
-                            <!-- <td class="text-center" [class.ForecastRow]="plan.forecast" (click)="openForecastModal(plan.id)">{{plan.forecast ? plan.forecast.value : "" }} {{ plan.forecast && plan.forecast.unit ? plan.forecast.unit.name : "" }}</td> -->
                             <td class="text-center">{{plan.growthRate}} {{plan.growthRate ? plan.growthRateUnit.name : "" }}</td>
                             <td *ngIf="year != '0' && year != ''" class="text-center">{{plan.year}}</td>
                         </tr>

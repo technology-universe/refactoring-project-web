@@ -44,7 +44,6 @@
                     <tr>
                         <th style="width: 5.5em" class="text-center">{{'global_action' | translate}}</th>
                         <th>{{'indicator-target-name' | translate}}</th>
-                        <!-- <th style="width: 15%" class="text-center">{{'global_created-date' | translate}}</th> -->
                     </tr>
                 </ng-template>
                 <ng-template pTemplate="body" let-rowNode let-rowData="rowData">
@@ -59,7 +58,6 @@
                             <p-treeTableToggler [rowNode]="rowNode"></p-treeTableToggler>
                             {{rowData.name}}
                         </td>
-                        <!-- <td style="width: 15%" class="text-center">{{rowData.createdAt}}</td> -->
                     </tr>
                 </ng-template>
             </p-treeTable>

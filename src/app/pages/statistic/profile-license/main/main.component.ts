@@ -744,10 +744,7 @@ export class MainComponent implements OnInit {
   }
 
   isDisabledTypeObjCert() {
-    if (this.selectionDepartmant != null) {
-      return false;
-    }
-    return true;
+    return this.isDisabledProcedure();
   }
 
   isActiveForVTU() {

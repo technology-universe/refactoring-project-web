@@ -117,7 +117,7 @@ export class TargetComponent implements OnInit {
   }
 
   handleSelectCategory($event) {
-    const { id, data } = $event;
+    const { data } = $event;
     this.selectedCategory = data;
 
     if (!data.code) {
@@ -134,7 +134,7 @@ export class TargetComponent implements OnInit {
   }
 
   handleSelectCriteriaElementStatus($event) {
-    const { id, data } = $event;
+    const { data } = $event;
     this.selectedCriteriaElementStatus = data;
 
     if (!this.selectedCategory?.code) {
@@ -181,7 +181,7 @@ export class TargetComponent implements OnInit {
   }
 
   handleSubmitCategory($event) {
-    const { id, data } = $event;
+    const { data } = $event;
     if (!data) return;
     this._createLegislationCategories(data);
   }

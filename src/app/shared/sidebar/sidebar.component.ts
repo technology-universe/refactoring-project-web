@@ -23,7 +23,6 @@ import { BasicService } from '@app/core/services/basic/basic.service';
 import { ObjClassModel } from '../models/main.model';
 import { PermissionType } from '@core/services/permission/enums/permission.enum';
 import { SystemRoutingEnum } from '@shared/enums/routing.enum';
-import { FieldSurveyRoutingEnum } from '@app/pages/field-survey/shared/enums/routing.enum';
 import { APP_BASE_HREF } from '@angular/common';
 import { ConfirmModalComponent } from '@app/reused/confirm-modal/confirm-modal.component';
 import { UserService } from '@app/core/services/user/user.service';
@@ -306,10 +305,6 @@ export class SidebarComponent implements OnInit {
     //clear old cookie
     this.authService.logout().subscribe(
       (rs) => {
-        let result = rs as ApiReturnModel;
-        // if (result.code != 0) {
-        //   this.toast.error(result.message);
-        // }
         const idTokenSSO = CacheAll.getCookie(CacheConst.USER_TOKEN_SSO_ID);
         const logoutSSOUrl = environment?.LOGOUT_SSO_URL;
 
