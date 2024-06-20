@@ -49,7 +49,6 @@ export class TabHandleComponent implements OnInit {
     let url = this.routerService.parseUrl(this.routerService.url);
     url.queryParams = {};
     let arrData = url.toString();
-    let arr = arrData.split('/');
     this.baseUrl = arrData;
   }
 

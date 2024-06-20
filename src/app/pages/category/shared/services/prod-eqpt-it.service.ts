@@ -21,11 +21,6 @@ export class ProdEqptITService {
     }
 
     getDetail(id: string) {
-        const headers = new HttpHeaders({
-            'Content-Type': 'application/json',
-            'Authorization': 'Bearer ' + this.token
-        });
-
         const url = this.catApiUrl.concat(Constant.PRODEQPTIT_DETAIL).replace('{id}', id);
         return this.http.get(url);
     }

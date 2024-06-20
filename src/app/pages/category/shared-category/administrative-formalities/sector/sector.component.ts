@@ -126,7 +126,7 @@ export class SectorComponent implements OnInit {
     }
 
     getListFromLgspDVC() {
-        let sub = this.lgspService.getLGSP_DVCQG('LayDanhMucLinhVuc').subscribe(data => {
+        this.lgspService.getLGSP_DVCQG('LayDanhMucLinhVuc').subscribe(data => {
             let result = data as ApiReturnModel
             if (result.code == 0) {
                 var rs = JSON.parse(result.data.toString())
@@ -139,7 +139,7 @@ export class SectorComponent implements OnInit {
                 if (!this.authService.checkInvalidResponse(result)) this.toast.error(this.translate.instant('category-sync-error'));
             }
         })
-        // let sub = this.lgspService.loginDVC_MC().subscribe(res => {
+        // this.lgspService.loginDVC_MC().subscribe(res => {
         //     let result = res as ApiReturnModel
         //     if (result.code == 0) {
         //         let body = {

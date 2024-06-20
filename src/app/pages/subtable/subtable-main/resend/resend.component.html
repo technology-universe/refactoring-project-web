@@ -15,15 +15,6 @@
                             <div *ngIf="childFields" class="popup-content">
                                 <auto-form [data]="_returnData" [isCreatePage]="isCreateModal" (onFormChange)="onFormChange($event)"></auto-form>
                                 <hr/>
-                                <!-- <div class="row popup-row">
-                                    <div class="col-5 p-1 pt-1">
-                                        <span class="popup-content-title font-weight-bold">{{'enterprise-report-form-reason-refuse'| translate}}</span>: 
-                                    </div>
-                                    <div class="col-7 p-1">
-                                        <input type="text" disabled [(ngModel)]="refuseReason" class="form-control mb-2" id="refuseReason"
-                                        placeholder="{{'enterprise-report-form-reason-refuse'| translate}}">
-                                    </div>
-                                  </div> -->
                             </div>
                         </perfect-scrollbar>
                     </div>

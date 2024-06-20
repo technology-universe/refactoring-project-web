@@ -51,13 +51,13 @@
                             <form class="app-search mr-2">
                                 <searchbox [id]='"InspectionTeamSearchId"' [value]="searchKey" (onSearch)="search($event)"></searchbox>
                             </form>
-                            <button class="btn btn-primary mr-0" *ngIf="checkPermission(currentObjClass, _permissionCreateType)" (click)="create()"><i class="mdi mdi-plus"></i> {{"global_create" | translate}}</button>
+                            <button class="btn btn-primary mr-0" *ngIf="checkPermission(currentObjClass, _permissionCreateType)" (click)="create()"><em class="mdi mdi-plus"></em> {{"global_create" | translate}}</button>
                         </div>
                     </div>
                 </div>
                 <div class="row">
                     <div class="col-12 text-right">
-                        <span class="badge---badge-success"><b class="font-8">{{'global_amount' | translate }} : {{totalData}}</b></span>
+                        <span class="badge---badge-success"><strong class="font-8">{{'global_amount' | translate }} : {{totalData}}</strong></span>
                     </div>
                     <div class="col-12 pt-0 pb-0">
                         <div class="table-responsive">
@@ -67,63 +67,12 @@
                                         <tr style="background-color: #fafafa;">
                                             <th class="text-center middle-vertical index-col" >{{"global_order_num-min" | translate}}</th>
                                             <th class="text-center middle-vertical action-col">{{'global_action' | translate}}</th>
-                                            <!-- <th class="text-left middle-vertical" >{{renderTableNameByCode('Plan')}}</th>                            
-                                            <th class="text-center middle-vertical" >{{renderTableNameByCode('Inspection')}}</th> -->
                                             <th class="text-center middle-vertical" >{{renderTableNameByCode('Name')}}</th>   
                                             <th class="text-center middle-vertical" >{{renderTableNameByCode('DecisionDocCode')}}</th>
                                             <th class="text-center middle-vertical" >{{renderTableNameByCode('References')}}</th>
                                         </tr>
                                     </thead>
                                     <tbody *ngIf="totalData > 0">
-                                        <!-- <ng-container *ngFor="let data of showingDataCustom; let i = index;">
-                                            <tr>
-                                                <td class="text-center font-weight-bold" [attr.rowspan]="(data.targets && data.targets.length > 0) ? data.targets.length : 1">{{calcOrderNum(i)}}</td>
-            
-                                                <td [attr.rowspan]="(data.targets && data.targets.length > 0) ? data.targets.length : 1" *ngIf="data.plan">{{data.plan.name}}</td>
-                                                <td [attr.rowspan]="(data.targets && data.targets.length > 0) ? data.targets.length : 1" *ngIf="!data.plan" class="not-found-content"><i>{{'global_no-infor' | translate}}</i></td>
-                                                
-                                                <td *ngIf="data.targets && data.targets[0] && data.targets[0].inspection" style="height: 40px;">{{data.targets[0].inspection.name}}</td>
-                                                <td *ngIf="!data.targets[0].inspection || (data.targets && data.targets.length == 0)" class="not-found-content"><i>{{'global_no-infor' | translate}}</i></td>       
-                                                
-                                                <td *ngIf="data.targets && data.targets[0] && data.targets[0].name" style="height: 40px;">{{data.targets[0].name}}</td>
-                                                <td *ngIf="!data.targets[0] || (data.targets && data.targets.length == 0) || !data.targets[0].name" class="not-found-content"><i>{{'global_no-infor' | translate}}</i></td>       
-                                                
-                                                <td *ngIf="data.targets && data.targets[0] && data.targets[0].decisionDocCode"  style="height: 40px;">{{data.targets[0].decisionDocCode}}</td>
-                                                <td *ngIf="!data.targets[0] || (data.targets && data.targets.length == 0) || !data.targets[0].decisionDocCode" class="not-found-content"><i>{{'global_no-infor' | translate}}</i></td> 
-                                                
-                                                <td *ngIf="data.targets && data.targets[0] && data.targets[0].references" style="height: 40px;">{{data.targets[0].references}}</td>
-                                                <td *ngIf="!data.targets[0] || (data.targets && data.targets.length == 0) || !data.targets[0].references" class="not-found-content"><i>{{'global_no-infor' | translate}}</i></td> 
-                                                
-                                                <td *ngIf="data.targets && data.targets[0]" class="text-center">
-                                                    <button class="btn btn-action" title="{{ 'inspection-team-diary' | translate }}" (click)="handleGoToDiaryPage(data.targets[0])">
-                                                        <span class="mdi mdi-clipboard-list-outline text-info"></span>
-                                                    </button>            
-                                                    <button class="btn btn-action" *ngIf="checkPermission(currentObjClass, _permissionViewType)" title="{{'global_detail' | translate}}" (click)="detail(data.targets[0])"><span class="mdi mdi-eye text-success"></span></button>
-                                                    <button class="btn btn-action" *ngIf="checkPermission(currentObjClass, _permissionUpdateType)" title="{{'global_edit' | translate}}" (click)="edit(data.targets[0])"><span class="mdi mdi-pencil text-primary"></span></button>
-                                                    <button class="btn btn-action" *ngIf="checkPermission(currentObjClass, _permissionDeleteType)" title="{{'global_delete' | translate}}" (click)="delete(data.targets[0])"><span class="mdi mdi-delete text-danger"></span></button>
-                                                </td>
-                                            </tr>
-                                            <ng-container *ngFor="let target of data.targets; let i = index;">
-                                                <tr *ngIf="i!=0">
-                                                    <td *ngIf="target.inspection" style="height: 40px;">{{target.inspection.name}}</td>
-                                                    <td *ngIf="!target.inspection" class="not-found-content"><i>{{'global_no-infor' | translate}}</i></td>
-                                                    <td *ngIf="target.name" style="height: 40px;">{{target.name}}</td>
-                                                    <td *ngIf="!target.name" class="not-found-content"><i>{{'global_no-infor' | translate}}</i></td>
-                                                    <td *ngIf="target.decisionDocCode" style="height: 40px;">{{target.decisionDocCode}}</td>
-                                                    <td *ngIf="!target.decisionDocCode" class="not-found-content"><i>{{'global_no-infor' | translate}}</i></td>
-                                                    <td *ngIf="target.references" style="height: 40px;">{{target.references}}</td>
-                                                    <td *ngIf="!target.references" class="not-found-content"><i>{{'global_no-infor' | translate}}</i></td>
-                                                    <td class="text-center">
-                                                        <button class="btn btn-action" title="{{ 'inspection-team-diary' | translate }}" (click)="handleGoToDiaryPage(target)">
-                                                            <span class="mdi mdi-clipboard-list-outline text-info"></span>
-                                                        </button>                
-                                                        <button class="btn btn-action" *ngIf="checkPermission(currentObjClass, _permissionViewType)" title="{{'global_detail' | translate}}" (click)="detail(target)"><span class="mdi mdi-eye text-success"></span></button>
-                                                        <button class="btn btn-action" *ngIf="checkPermission(currentObjClass, _permissionUpdateType)" title="{{'global_edit' | translate}}" (click)="edit(target)"><span class="mdi mdi-pencil text-primary"></span></button>
-                                                        <button class="btn btn-action" *ngIf="checkPermission(currentObjClass, _permissionDeleteType)" title="{{'global_delete' | translate}}" (click)="delete(target)"><span class="mdi mdi-delete text-danger"></span></button>
-                                                    </td>
-                                                </tr>
-                                            </ng-container> 
-                                        </ng-container> -->
                                         <tr *ngFor="let data of showingData; let i = index">
                                             <td class="text-center font-weight-bold">{{calcOrderNum(i)}}</td>
                                             <td class="text-center">
@@ -146,17 +95,17 @@
                                                 <button class="btn btn-action" *ngIf="checkPermission(currentObjClass, _permissionDeleteType)" title="{{'global_delete' | translate}}" (click)="delete(data)"><span class="mdi mdi-delete text-danger"></span></button>
                                             </td>
                                             <td *ngIf="data.name" style="height: 40px;">{{data.name}}</td>
-                                            <td *ngIf="!data.name" class="not-found-content"><i>{{'global_no-infor' | translate}}</i></td>
+                                            <td *ngIf="!data.name" class="not-found-content"><em>{{'global_no-infor' | translate}}</em></td>
                                             <td *ngIf="data.decisionDocCode" style="height: 40px;">{{data.decisionDocCode}}</td>
-                                            <td *ngIf="!data.decisionDocCode" class="not-found-content"><i>{{'global_no-infor' | translate}}</i></td>
+                                            <td *ngIf="!data.decisionDocCode" class="not-found-content"><em>{{'global_no-infor' | translate}}</em></td>
                                             <td *ngIf="data.references" style="height: 40px;">{{data.references}}</td>
-                                            <td *ngIf="!data.references" class="not-found-content"><i>{{'global_no-infor' | translate}}</i></td>
+                                            <td *ngIf="!data.references" class="not-found-content"><em>{{'global_no-infor' | translate}}</em></td>
                                         </tr>
                                     </tbody> 
                                 </table>
                             </perfect-scrollbar>
                             <div class="mt-2" *ngIf="totalData == 0">
-                                <i class="not-found-content">{{'global_not-found' | translate}}</i>
+                                <em class="not-found-content">{{'global_not-found' | translate}}</em>
                             </div>  
                         </div>
                     </div>

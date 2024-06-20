@@ -158,7 +158,6 @@
       [config]="scrollbarConfigSidebar"
       style="height: calc(100vh - 165px) !important"
     >
-      <!-- <ng-container *ngIf="!isEnt"> -->
       <ng-container *ngIf="isRenderMenu()">
         <div *ngFor="let data of showMenuData">
           <ng-container
@@ -233,14 +232,6 @@
           </ng-container>
         </div>
       </ng-container>
-      <!-- <ng-container *ngIf="isEnt">
-                    <li class="nav-item" [ngClass]="{'active': activeUrl==sidebarEntData.routerLink)}">
-                        <a class="nav-link" routerLink="{{sidebarEntData.routerLink}}">
-                            <span class="menu-title">{{sidebarEntData.name | translate}}</span>
-                            <em class="mdi {{sidebarEntData.icon}} menu-icon"></em>
-                        </a>
-                    </li>
-                </ng-container> -->
     </perfect-scrollbar>
     <div [hidden]="!isCollapsedSidebar" style="height: calc(100vh - 165px)">
       <ng-container *ngIf="!isEnt">

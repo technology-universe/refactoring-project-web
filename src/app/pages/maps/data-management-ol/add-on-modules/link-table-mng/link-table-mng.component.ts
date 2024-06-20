@@ -213,7 +213,7 @@ export class LinkTableMngComponent implements OnInit {
       if (objField.componentUI == "TextArea") returnVal = AutoFormProcess.formatTextArea(returnData);
       if (objField.componentUI == "Combobox(SingleChoice)") returnVal = returnData.name;
       if (objField.componentUI == "Combobox(MultiChoice)") {
-        if (returnData && returnData.length > 0) {
+        if (returnData.length > 0) {
           returnVal = ""
           for (let data of returnData) {
             if (returnVal == "") returnVal = returnVal.concat(data.name);

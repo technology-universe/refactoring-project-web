@@ -37,15 +37,6 @@
                                             <option *ngFor="let option of control.options" [value]="option.code">
                                                 {{option.name}}</option>
                                         </select>
-                                        <!-- <selecbox-single-choice [formControlName]="control.key" [id]="control.key" *ngIf="control.componentUI == 'Combobox(SingleChoice)'"
-                                            [apiUrl]="control.apiURL" [currentValue]="control.value" style="width: 100%;"
-                                            (onSelect)="onChange($event,control.key,control)">
-                                        </selecbox-single-choice> -->
-                                        <!-- <p-multiSelect *ngIf="control.componentUI == 'Combobox(MultiChoice)'"
-                                            formControlName="control.key" placeholder="control.label"
-                                            [options]="control.value" [(ngModel)]="control.value" optionLabel="name"
-                                            [style]="{'width': '100%'}">
-                                        </p-multiSelect> -->
                                         <selecbox-multi-choice [formControlName]="control.key" [id]="control.key"
                                             *ngIf="control.componentUI == 'Combobox(MultiChoice)'"
                                             [apiUrl]="control.apiURL" [currentValue]="control.value"
@@ -103,15 +94,6 @@
                                             <option *ngFor="let option of control.options" [value]="option.code">
                                                 {{option.name}}</option>
                                         </select>
-                                        <!-- <selecbox-single-choice [formControlName]="control.key" [id]="control.key" *ngIf="control.componentUI == 'Combobox(SingleChoice)'"
-                                            [apiUrl]="control.apiURL" [currentValue]="control.value" style="width: 100%;"
-                                            (onSelect)="onChange($event,control.key,control)">
-                                        </selecbox-single-choice> -->
-                                        <!-- <p-multiSelect *ngIf="control.componentUI == 'Combobox(MultiChoice)'"
-                                            formControlName="control.key" placeholder="control.label"
-                                            [options]="control.value" [(ngModel)]="control.value" optionLabel="name"
-                                            [style]="{'width': '100%'}">
-                                        </p-multiSelect> -->
                                         <selecbox-multi-choice [formControlName]="control.key" [id]="control.key"
                                             *ngIf="control.componentUI == 'Combobox(MultiChoice)'"
                                             [apiUrl]="control.apiURL" [currentValue]="control.value"

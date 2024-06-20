@@ -18,6 +18,15 @@
     flex-direction: column;
     &:not(.sub-menu) {
       padding-bottom: 10px;
+      > .nav-item {
+        &:hover {
+          &:not(.nav-category):not(.nav-profile) {
+            > .nav-link {
+              color: $sidebar-menu-hover-color;
+            }
+          }
+        }
+      }
     }
 
     .nav-item {
@@ -174,18 +183,7 @@
         }
       }
     }
-
-    &:not(.sub-menu) {
-      > .nav-item {
-        &:hover {
-          &:not(.nav-category):not(.nav-profile) {
-            > .nav-link {
-              color: $sidebar-menu-hover-color;
-            }
-          }
-        }
-      }
-    }
+    
     &.sub-menu {
       margin-bottom: 5px;
       margin-top:0;

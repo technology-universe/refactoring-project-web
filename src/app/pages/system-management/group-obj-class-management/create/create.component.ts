@@ -363,8 +363,6 @@ export class CreateComponent implements OnInit {
   private _getListObjClassV2(groupId: string) {
     const sortBy = this.objClassPagination.sortBy;
     const sortOrder = this.objClassPagination.sortOrder;
-    const pageIndex = this.objClassPagination.pageIndex.toString();
-    const pageSize = this.objClassPagination.pageSize.toString();
     const searchKey = this.objClassPagination.searchKey;
     this._mainService
       .getListObjClassV2ByParentCode(groupId, sortBy, sortOrder, searchKey)

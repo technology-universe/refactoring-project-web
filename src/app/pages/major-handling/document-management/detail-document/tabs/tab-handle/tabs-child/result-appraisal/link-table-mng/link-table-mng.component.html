@@ -36,10 +36,6 @@
                                 <button class="btn btn-action" *ngIf="checkPermission(parentLayer, _permissionUpdateType)" title="{{'global_edit' | translate}}" (click)="update(data)"><span class="mdi mdi-pencil text-primary"></span></button>
                                 <button class="btn btn-action" *ngIf="checkPermission(parentLayer, _permissionDeleteType)" title="{{'global_delete' | translate}}" (click)="delete(data)"><span class="mdi mdi-delete text-danger"></span></button>    
                             </td>
-                            <!-- <td style="height: 40px; font-size: .8rem;" *ngFor="let field of childFields" class="text-center">
-                                <span *ngIf="returnFieldData(field, data)" [innerHTML]="returnFieldData(field, data)"></span>
-                                <em class="not-found-content" *ngIf="!returnFieldData(field, data)"> {{'global_no-infor'| translate}} </em>    
-                            </td> -->
                             <ng-container *ngFor="let field of childFields">
                                 <td style="height: 40px; font-size: .8rem;" *ngIf="!checkUnitField(field)" class="text-center">
                                     <ng-container *ngIf="returnFieldData(field, data)">

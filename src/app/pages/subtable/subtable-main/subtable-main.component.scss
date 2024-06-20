@@ -28,6 +28,7 @@ input{
 //     padding: 7.2px 0;
 // }
 label{
+    margin: 0;
     font-size: 0.8rem;
 }
 
@@ -75,10 +76,6 @@ div.search input.searchInput{
     background-color: #f3f3f9;
     border-bottom-right-radius: 20px;
     border-top-right-radius: 20px;
-    font-size: 0.8rem;
-}
-label{
-    margin: 0;
     font-size: 0.8rem;
 }
 .text-red{

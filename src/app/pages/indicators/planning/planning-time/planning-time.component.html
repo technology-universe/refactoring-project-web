@@ -45,12 +45,6 @@
             </div>
             <perfect-scrollbar class="scrollView" [config]="scrollbarConfig" style="height: calc(100vh - 21em);" *ngIf="times.length > 0">
                 <table class="table table-hover fixed-width">
-                    <!-- <thead>
-                        <tr>
-                            <th>{{'indicator-time' | translate}}</th>
-                            <th style="width: 10%" class="text-center">{{'global_action' | translate}}</th>
-                        </tr>
-                    </thead> -->
                     <tbody>
                         <tr *ngFor="let time of times | slice: (page-1) * pageSize : page * pageSize">
                             <td>{{time.name}}</td>

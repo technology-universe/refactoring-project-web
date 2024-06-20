@@ -537,7 +537,6 @@ export class CreateComponent implements OnInit {
       );
       this.headDataFileUpload = this.dataFileUpload[0];
       this.dataFileUpload = this.dataFileUpload.slice(1); // remove first header record
-      const ws2: XLSX.WorkSheet = wb.Sheets[wb.SheetNames[1]];
     };
     reader.readAsBinaryString(file);
   }

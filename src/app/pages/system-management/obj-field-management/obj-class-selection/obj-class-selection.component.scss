@@ -23,7 +23,7 @@ td {
 }
 
 .text-overflow{
-    width: 95%!important;
+    width: calc(100% - 10px)!important;
 }
 @media screen and (min-width: 1024px) {
     .text-overflow{
@@ -96,11 +96,6 @@ td {
 .dropdown-menu.show{
     margin-top: 0;
     width: 100%;
-}
-
-.text-overflow {
-    // width: 250px!important;
-    width: calc(100% - 10px)!important;
 }
 
 .perf-scrollbar{

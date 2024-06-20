@@ -77,7 +77,6 @@ export class FileUploadComponent implements OnInit {
       let fileName = Basic.removeAllSpaces(file.name);
       let nextSibling = $event.target.nextElementSibling;
           nextSibling.innerText = fileName;
-      let sizeInMB = Basic.formatFileSize(size, FileSizeType.mb);
       //check file extension + size
       const fileExtension = file?.name?.split('.')?.pop();
       const uploadSize = Number(this.fileType.uploadSize);

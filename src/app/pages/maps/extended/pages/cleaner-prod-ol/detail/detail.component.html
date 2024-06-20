@@ -153,15 +153,6 @@
 											<div class="content"
 												*ngIf="item.value.type == 'ObjType' && item.value.value" type="text">
 												{{item.value.value.name}}</div>
-											<!-- <div *ngIf="item.value.type == 'ArrayObjType' && item.value.componentUi == 'Combobox(MultiChoice)'"
-                                                                    class="mb-2">
-                                                                    <selecbox-multi-choice
-                                                                        [searchId]="'searchForSelectMultiChoice'"
-                                                                        [apiUrl]="item.value.apiUrl"
-                                                                        [currentValue]="item.value.value"
-                                                                        (onSelect)="item.value.value = $event">
-                                                                    </selecbox-multi-choice>
-                                                                </div> -->
 											<div class="content" *ngIf="!item.value.value"><em
 													class="not-found-content">{{'global_no-infor' |
 													translate}}</em></div>

@@ -70,12 +70,7 @@ export class TargetSelectionComponent implements OnInit {
                     this.listTargets = this.inspectionDetail.specializationTargets
                     this.IsSpecialization = true
                 }
-                // filter
-                if (searchKey) {
-                    this.listTargets = this.listTargets
-                }
-
-                //
+                
                 if (this.listTargets[0]) {
                     this.selectedTarget  = this.listTargets[0]
                     this.selectedTargetId = this.selectedTarget.id

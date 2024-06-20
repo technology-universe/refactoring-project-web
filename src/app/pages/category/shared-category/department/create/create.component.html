@@ -49,48 +49,6 @@
                                 </div>
                             </div>
                         </div>
-
-                        <!-- <div class="row mb-3">
-                            <label for="code"
-                                class="col-form-p col-lg-3 col-md-4 font-weight-bold pt-2">{{'category-department-parent'
-                                | translate}}:</label>
-                            <div class="col-lg-8 col-md-7">
-                                <div class="dropdownTree_container">
-                                    <input type="text" class="form-control form-control-lg dropdownTree_placeholder"
-                                        formControlName="parentText" autocomplete="off" (click)="hideTree = !hideTree"
-                                        readonly>
-                                    <div class="dropdownTree_delete" (click)="deleteNodeSelect()"><span
-                                            class="mdi mdi-close text-primary"></span></div>
-                                    <div class="dropdownTree_content" [hidden]="hideTree">
-                                        <p-treeTable styleClass="p-treetable-sm" [value]="treeNodes"
-                                            [(selection)]="selectedNode" [lazy]="true" [loading]="loading"
-                                            [resizableColumns]="true" [autoLayout]="true" columnResizeMode="expand"
-                                            selectionMode="single"
-                                            (onNodeSelect)="onNodeSelect($event)"
-                                            (onNodeUnselect)="onNodeUnselect($event)"
-                                            [scrollable]="true" scrollHeight="calc(40vh)">
-                                            <ng-template pTemplate="header">
-                                                <tr>
-                                                    <th style="width: 100px;">{{'category-department-code' | translate}}
-                                                    </th>
-                                                    <th>{{'category-department-name' | translate}}</th>
-                                                </tr>
-                                            </ng-template>
-                                            <ng-template pTemplate="body" let-rowNode let-rowData="rowData">
-                                                <tr [ttRow]="rowNode" [ttSelectableRow]="rowNode">
-                                                    <td style="white-space: nowrap;">
-                                                        <p-treeTableToggler [rowNode]="rowNode"></p-treeTableToggler>
-                                                        {{rowData.code}}
-                                                    </td>
-                                                    <td>{{rowData.name}}</td>
-                                                </tr>
-                                            </ng-template>
-                                        </p-treeTable>
-                                    </div>
-                                </div>
-                            </div>
-                        </div> -->
-
                     </form>
                     <div class="row mb-3">
                         <p class="col-form-p col-lg-3 col-md-4 font-weight-bold pt-2"></p>

@@ -210,11 +210,8 @@ export class SampleSaveModalComponent implements OnInit {
     this.reported.deleteReport(this.urlDelete).subscribe(
       (res) => {
         let result = res as ApiReturnModel;
-        if (result.code == 0) {
-        } else {
-          if (!this.authService.checkInvalidResponse(result))
-            this.toast.error(result.message);
-        }
+        if (result.code != 0 && !this.authService.checkInvalidResponse(result))
+          this.toast.error(result.message);
       },
       (error) => {
         this.toast.error(error.message);

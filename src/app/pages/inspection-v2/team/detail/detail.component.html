@@ -1,7 +1,7 @@
 <div class="content-wrapper">
     <div class="page-header">
         <h3 class="page-title text-uppercase">
-             <button class="btn btn-exit" title="{{'global_back' | translate}}" (click)="back()"><i class="mdi mdi-keyboard-backspace"></i></button>
+             <button class="btn btn-exit" title="{{'global_back' | translate}}" (click)="back()"><em class="mdi mdi-keyboard-backspace"></em></button>
         </h3>
         <nav class="breadcrumb-nav" aria-label="breadcrumb">
           <ol class="breadcrumb">
@@ -43,9 +43,9 @@
                                         <tr *ngFor="let item of attachFiles; index as i">
                                             <th class="text-center">{{ i + 1 }}</th>
                                             <td class="text-center">
-                                                <a (click)="openDocViewer(item.fileURL)" class="btn btn-action"><i class="mdi mdi-eye text-success"></i></a>
+                                                <a (click)="openDocViewer(item.fileURL)" class="btn btn-action"><em class="mdi mdi-eye text-success"></em></a>
                                                 <a *ngIf="item.fileURL" href="{{ item.fileURL }}" class="btn btn-action">
-                                                    <i class="mdi mdi-download text-info"></i>
+                                                    <em class="mdi mdi-download text-info"></em>
                                                 </a>
                                             </td>
                                             <td class="text-center text-break">{{ item.name }}</td>
@@ -87,7 +87,7 @@
                             </table>
                         </div>
                         <div class="group-content" *ngIf="targets.length == 0">
-                            <i class="not-found-content">{{'inspection-plan-detail_targets_null' | translate}}</i>
+                            <em class="not-found-content">{{'inspection-plan-detail_targets_null' | translate}}</em>
                         </div>
                     </div>
                 </div>

@@ -187,14 +187,7 @@ export class PlanService {
   }
 
   uploadFileV2(files, fileType) {
-    const formData = new FormData();
-    for (let file of files) {
-      formData.append('Files', file);
-    }
-    formData.append('FileType', fileType);
-
-    const url = this.systemApiUrl.concat(ContantDepartment.UPLOAD_DOC_FILE_OLD);
-    return this.http.post(url, formData);
+    return this.uploadFile(files, fileType);
   }
 
   getListInspectionPlanDocV2() {

@@ -11,13 +11,11 @@ export class MapLib {
                     edge.push(coordinates[0]);
                     edge.push(coordinates[coordinates.length - 1]);
                     edges.push(edge);
-                    edge = [];
                     break;
                 }
                 edge.push(coordinates[i]);
                 edge.push(coordinates[i + 1]);
                 edges.push(edge);
-                edge = [];
             }
             return edges;
         }

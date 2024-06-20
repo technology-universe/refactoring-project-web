@@ -190,8 +190,6 @@ export class SelectionHeaderZoningComponent implements OnInit {
       }, error => {
         this.toast.error(error.message);
       });
-    } else if (this.statisticType == 3) {
-
     }
 
   }

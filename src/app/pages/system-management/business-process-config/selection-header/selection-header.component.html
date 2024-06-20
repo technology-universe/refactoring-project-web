@@ -13,8 +13,6 @@
                                     <p class="mb-0"><em class="text-recommend">{{'busi-proc-config-selection_recommend' | translate}}</em></p>
                                 </div>
                                 <div *ngIf="selectedAdmstrProcedSector.name">
-                                    <!-- <p class="mb-2" *ngIf="!selectedAdmstrProced.name"><span class="text-recommend">{{'busi-proc-config-selection_admstr_proced_sector' | translate}}</span></p>
-                                    <p class="mb-2" *ngIf="selectedAdmstrProced.name"><span class="text-recommend">{{'busi-proc-config-selection_admstr_proced' | translate}}</span></p> -->
                                     <p class="mb-0">
                                         <span class="title">
                                             {{'busi-proc-config-admstr_proced_sector' | translate}} 
@@ -31,24 +29,6 @@
                             </div>
                         </div>
                     </div>
-                    <!-- <div class="col-md-3 col-8 align-self-center">
-                        <div class="text-lg-center mt-4 mt-lg-0" *ngIf="!selectedAdmstrProcedSector.name">
-                            <div class="row">
-                                <div class="col-6">
-                                    <div>
-                                        <p class="text-muted text-truncate mb-2">{{'busi-proc-config-admstr_proced_sector_total' | translate}}</p>
-                                        <h5 class="mb-0 font-weight-bold">{{_totalAdmstrProcedSectors.length}}</h5>
-                                    </div>
-                                </div>
-                                <div class="col-6">
-                                    <div>
-                                        <p class="text-muted text-truncate mb-2">{{'busi-proc-config-admstr_proced_total' | translate}}</p>
-                                        <h5 class="mb-0 font-weight-bold">{{_totalAdmstrProceds.length}}</h5>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                    </div> -->
                     <div class="col-md-4 col-4 text-right my-auto">
                         <button class="btn btn-primary" (click)="openSelectionModal()" title="{{'busi-proc-config-selection_modal-title' | translate}}"><em class="mdi mdi-cog mdi-24px"></em></button>
                     </div>

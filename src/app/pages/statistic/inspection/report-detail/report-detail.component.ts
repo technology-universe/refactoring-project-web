@@ -185,9 +185,6 @@ export class ReportDetailComponent implements OnInit {
         }
         this.statisticAPI = data;
       }
-      if (this._statisticAPI.timeType == "Year") {
-
-      }
     }
   }
 

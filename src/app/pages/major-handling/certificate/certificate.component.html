@@ -43,7 +43,6 @@
                                         <th class="middle-vertical">{{renderTableNameByCode('CertAuthority')}}</th>  
                                         <th class="middle-vertical" style="width: 200px">{{renderTableNameByCode('CertType')}}</th>  
                                         <th class="middle-vertical" style="width: 100px">{{renderTableNameByCode('ActType')}}</th>
-                                        <!-- <th class="middle-vertical" style="width: 150px">{{renderTableNameByCode('Active')}}</th>                                     -->
                                         <th class="middle-vertical" style="width: 150px">{{renderTableNameByCode('CertIssuedDate')}}</th>  
                                         <th class="middle-vertical" style="width: 150px">{{renderTableNameByCode('CertExpDate')}}</th>
                                         <th class="middle-vertical" style="width: 150px">{{renderTableNameByCode('LegalRep')}}</th>
@@ -70,8 +69,6 @@
                                         <td *ngIf="data.actType && data.actType.code == 'LIC_NEW'" class="text-center"><label class="badge badge-pill badge-bg-success">{{data.actType.name}}</label></td>
                                         <td *ngIf="data.actType && data.actType.code != 'LIC_CHANGE' && data.actType.code != 'LIC_RE' && data.actType.code != 'LIC_NEW'" class="text-center"><label class="badge badge-pill badge-bg-info">{{data.actType.name}}</label></td>
                                         <td *ngIf="!data.actType" class="text-center not-found-content"><em>{{'global_no-infor' | translate}}</em></td>
-                                        <!-- <td *ngIf="data.active" class="text-center">{{data.active.name}}</td>
-                                        <td *ngIf="!data.active" class="text-center not-found-content"><em>{{'global_no-infor' | translate}}</em></td> -->
                                         <td *ngIf="data.certIssuedDate" class="text-center">{{formatDate(data.certIssuedDate)}}</td>
                                         <td *ngIf="!data.certIssuedDate" class="text-center not-found-content"><em>{{'global_no-infor' | translate}}</em></td>
                                         <td *ngIf="data.certExpDate" class="text-center">{{formatDate(data.certExpDate)}}</td>

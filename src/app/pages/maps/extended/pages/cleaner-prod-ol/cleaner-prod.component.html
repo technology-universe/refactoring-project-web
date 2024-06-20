@@ -1,9 +1,5 @@
 <div class="content-wrapper">
     <div class="page-header">
-        <!-- <h3 class="page-title text-uppercase">
-            <span class="page-title-icon bg-primary text-white mr-2"><em class="mdi mdi-email mdi-18px"></em></span>
-            {{'extended-management-menu_cleaner_prod' | translate}}
-        </h3> -->
         <h3 class="page-title text-uppercase">
             <button class="btn btn-exit" title="{{'global_back' | translate}}" (click)="back()"><em
                     class="mdi mdi-keyboard-backspace"></em></button>
@@ -68,10 +64,6 @@
                         </div>
                     </div>
                     <div class="col-4 pt-2 pb-0">
-                        <!-- <div class="group-right-items row">
-                            <searchbox [id]='"ExtendedObjClassSearchId"' [value]="searchKey" (onSearch)="search($event)"></searchbox>
-                            <button class="btn btn-primary" (click)="create()"><em class="mdi mdi-plus"></em> {{"global_create" | translate}}</button>
-                        </div> -->
                         <div class="group-right-items row">
                             <form class="app-search mr-2">
                                 <div class="position-relative">
@@ -97,7 +89,6 @@
                                             <th scope="col" style="width: 150px" class="middle-vertical">
                                                 {{"category-enterprise-code" | translate}}
                                             </th>
-                                            <!-- <th scope="col" class="text-center">Tên</th> -->
                                             <th scope="col" style="width: 150px" class="middle-vertical">
                                                 {{"category-enterprise-name" | translate}}
                                             </th>
@@ -145,32 +136,6 @@
                                                     </a>
                                                 </div>   -->
                                             </td>
-                                            <td *ngIf="item.code" class="text-left pl-3">{{item.code}}</td>
-                                            <td *ngIf="!item.code" class="text-left pl-3 not-found-content">
-                                                <em>{{'global_no-infor' | translate}}</em>
-                                            </td>
-                                            <td *ngIf="item.name" class="text-left pl-3">{{item.name}}</td>
-                                            <td *ngIf="!item.name" class="text-left pl-3 not-found-content">
-                                                <em>{{'global_no-infor' | translate}}</em>
-                                            </td>
-                                            <td *ngIf="item.objClass" class="text-center">{{item.objClass.name}}</td>
-                                            <td *ngIf="!item.objClass" class="text-center not-found-content">
-                                                <em>{{'global_no-infor' | translate}}</em>
-                                            </td>
-                                            <td *ngIf="item.product" class="text-center">{{item.product.name}}</td>
-                                            <td *ngIf="!item.product" class="text-center not-found-content">
-                                                <em>{{'global_no-infor' | translate}}</em>
-                                            </td>
-                                            <td *ngIf="item.count" class="text-center">{{item.count}}</td>
-                                            <td *ngIf="!item.count" class="text-center not-found-content">
-                                                <em>{{'global_no-infor' | translate}}</em>
-                                            </td>
-                                            <td *ngIf="item.latestTime" class="text-center">
-                                                {{formatDateTime(item.latestTime)}}</td>
-                                            <td *ngIf="!item.latestTime" class="text-center not-found-content">
-                                                <em>{{'global_no-infor' | translate}}</em>
-                                            </td>
-                                            <!-- <td>{{email.updatedAt}}</td> -->
                                         </tr>
                                     </tbody>
                                 </table>

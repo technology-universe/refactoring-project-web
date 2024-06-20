@@ -15,12 +15,6 @@
                             [style.background-color]="item?.styleUI?.backgroundColor">
                             <em class="{{item?.styleUI?.icon}}"> </em> {{item?.name}}</button>
                     </div>
-                    <!-- <div>
-                        <button  *ngIf="currentTab=='unassigned' && renderButtonMulti && isShowButtonMulti" (click)="multiRejectDoc()" class="btn btn-primary mr-2 butRender" style="background-color: red;">
-                            <em class="mdi mdi-close-circle"> </em> {{'document-reject' | translate}}</button>
-                    </div> -->
-
-
                     <searchbox id='{{baseStepCode}}' [value]="searchKey" (onSearch)="search($event)">
                     </searchbox>
                 </div>

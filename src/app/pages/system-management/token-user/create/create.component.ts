@@ -98,11 +98,7 @@ export class CreateComponent implements OnInit {
   }
 
   disabledEditButton(){
-    if (
-      this.firstName.valid && this.lastName.valid && this.email.valid
-      && (!this.phone.value || (this.phone.value && this.phone.valid))
-    ) return false;
-    else return true;
+    return this.disabledCreateButton();
   }
 
   checkUrl(){

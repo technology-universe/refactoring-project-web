@@ -66,23 +66,6 @@
           </div>
         </div>
       </div>
-      <!-- <div class="row mb-1 pt-0 pb-0">
-                <label for="required" class="col-form-p col-lg-4 col-md-5 mt-2 pt-2">{{'data_sharing-required' | translate}}<required-notify></required-notify>:</label>
-                <div class="col-lg-8 col-md-7">
-                    <select formControlName="required" class="form-control custom-select edit-form" name="required" [attr.disabled]="(data.required == 2 || data.required == 3) ? true : null">
-                        <option value="">{{'data_sharing-select_required' | translate}}</option> 
-                        <option value="0">{{'global_optional' | translate}}</option>
-                        <option value="1">{{'global_required' | translate}}</option>       
-                        <option [hidden]="data.required === 0 || data.required === 1" value="2">{{'global_optional' | translate}}</option>
-                        <option [hidden]="data.required === 0 || data.required === 1" value="3">{{'global_required' | translate}}</option>                     
-                    </select>
-                    <div *ngIf="required.invalid && (required.dirty || required.touched)" class="error-status">
-                        <div *ngIf="required.errors.required">
-                            {{'validate-required_require' | translate}}
-                        </div>
-                    </div>
-                </div>
-            </div> -->
       <div class="row mb-1 pt-0 pb-0">
         <label
           for="objClassGroupId"
@@ -245,20 +228,6 @@
           </select>
         </div>
       </div>
-      <!-- <div class="row mb-1 pt-0 pb-0">
-                <label for="seq" class="col-form-p col-lg-4 col-md-5 mt-2 pt-2">{{'data_sharing-seq_numnber' | translate}}<required-notify></required-notify>:</label>
-                <div class="col-lg-8 col-md-7">
-                    <input type="number" class="form-control form-control-lg" id="seq" formControlName="seq" placeholder="{{'data_sharing-seq_numnber' | translate}}">
-                    <div *ngIf="seq.invalid && (seq.dirty || seq.touched)" class="error-status">
-                        <div *ngIf="seq.errors.required">
-                            {{'validate-seq_numnber_require' | translate}}
-                        </div>
-                        <div *ngIf="!seq.errors.required && seq.invalid">
-                            {{'validate-seq_numnber_invalid' | translate}}
-                        </div>
-                    </div>
-                </div>
-            </div> -->
       <div class="row mb-1 pt-0 pb-0">
         <label for="status" class="col-form-p col-lg-4 col-md-5 mt-2 pt-2"
           >{{ 'layer_config_icon' | translate }}:</label

@@ -80,7 +80,7 @@ export class NationalityComponent implements OnInit {
     }
 
     getListFromLgspDVC() {
-        let sub = this.lgspService.getLGSP_DVCQG('LayDanhMucQuocGia').subscribe(data => {
+        this.lgspService.getLGSP_DVCQG('LayDanhMucQuocGia').subscribe(data => {
             let result = data as ApiReturnModel
             if (result.code == 0) {
                 var rs = JSON.parse(result.data.toString())

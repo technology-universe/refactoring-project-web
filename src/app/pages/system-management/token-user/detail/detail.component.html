@@ -26,14 +26,7 @@
                                         <span *ngIf="userDetail.firstName || userDetail.lastName" class="font-weight-bold">{{userDetail.lastName}} {{userDetail.firstName}}</span>
                                         <span *ngIf="!(userDetail.firstName || userDetail.lastName)"><em>{{'global_no-infor' | translate}}</em></span>
                                     </div>
-                                </div> 
-                                <!-- <div class="row mb-1">
-                                    <p class="col-form-p col-lg-3 col-md-4 col-4 font-weight-bold">{{'global_avatar' | translate}}:</p>
-                                    <div class="col-lg-9 col-md-8 col-8">
-                                        <img *ngIf="checkAvatarUrl(userDetail.avatarUrl)" src="{{userDetail.avatarUrl}}" class="rounded-circle" alt="" width="150" height="150">
-                                        <span *ngIf="!checkAvatarUrl(userDetail.avatarUrl)" class="avatar-title user-default-avt bg-primary">{{userDetail.lastName.charAt(0)}}{{userDetail.firstName.charAt(0)}}</span>
-                                    </div>
-                                </div> -->
+                                </div>
                                 <div class="row mb-1">
                                     <p class="col-form-p col-lg-3 col-md-4 col-4 font-weight-bold">{{'user-contact' | translate}}:</p>
                                     <div class="col-lg-9 col-md-8 col-8">

@@ -410,7 +410,7 @@ export class LayerFormCreateComponent implements OnInit {
   //#region stage, file, target
   async getStage() {
     this.liststageCodes = [];
-    await this.stageService.getList('fromDate', 'desc', '').subscribe(rs => {
+    this.stageService.getList('fromDate', 'desc', '').subscribe(rs => {
       let result = rs as ApiReturnModel;
       if (result.code == 0) {
         this.liststageCodes = result.data;

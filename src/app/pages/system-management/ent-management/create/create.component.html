@@ -171,7 +171,6 @@
                         </div>                      
                     </form>
                     <div class="row mb-3">
-                        <!-- <p class="col-form-p col-lg-3 col-md-4 font-weight-bold pt-2"></p> -->
                         <div class="col-12 text-right">
                             <button *ngIf="isCreatePage" class="btn btn-success p-2" [disabled]="disabledCreateButton()" (click)="submit()"><span class="mdi mdi-content-save"></span> {{'global_submit' | translate}}</button>
                             <button *ngIf="!isCreatePage" class="btn btn-success p-2" [disabled]="disabledEditButton()" (click)="submit()"><span class="mdi mdi-content-save"></span> {{'global_submit' | translate}}</button>

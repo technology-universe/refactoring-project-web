@@ -1,12 +1,4 @@
 <div class="card">
-    <!-- <perfect-scrollbar class="scrollView" [config]="scrollbarConfig">
-        <div *ngIf="titleStatictis.length >1" class="d-flex flex-wrap justify-content-center">
-            <nav class="nav navTitle" *ngFor="let item of titleStatictis let id = index;">
-                <a class="nav-link border" (click)="selectItem(item,id)" id="{{ 'backColor' + id }}"
-                    [ngClass]="{'itemClicked': itemClicked == id }">{{item.name}} ({{item.value}})</a>
-            </nav>
-        </div>
-    </perfect-scrollbar> -->
     <ng-container *ngIf="titleStatictis.length > 1">
         <div class="card-selectbox">
             <div class="row box-selectbox">
@@ -98,11 +90,6 @@
     </div>
     <div class="col-lg-6 col-md-6 col-sm-6 p-0 mr-2">
         <div class="search">
-            <!-- <div class="">
-                <div class=""><em class="mdi mdi-magnify"></em></div>
-            </div> -->
-            <!-- <input class="searchInput" type="text" name="search" [(ngModel)]="searchKey" autocomplete="off"
-                placeholder="Tìm kiếm..." (ngModelChange)="onModelChangeForm($event)"> -->
             <searchbox [id]='"searchInput"' [value]="searchKey" (onSearch)="handleModelChangeForm($event)">
                     </searchbox>
         </div>

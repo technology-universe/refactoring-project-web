@@ -2,7 +2,7 @@
     <div class="page-header">
         <h3 class="page-title text-uppercase">
             <button class="btn btn-exit" title="{{ 'global_back' | translate }}" (click)="handleBack()">
-                <i class="mdi mdi-keyboard-backspace"></i>
+                <em class="mdi mdi-keyboard-backspace"></em>
             </button>
             {{ "sidebar-menu-inspection_team_member_diary" | translate }}
         </h3>
@@ -34,7 +34,7 @@
         <div class="card-body">
             <div class="row">
                 <div class="col-12 text-right">
-                    <span class="badge---badge-success"><b class="font-8">{{'global_amount' | translate }} : {{totalData}}</b></span>
+                    <span class="badge---badge-success"><strong class="font-8">{{'global_amount' | translate }} : {{totalData}}</strong></span>
                 </div>
                 <div class="col-12 pt-0 pb-0">
                     <div class="table-responsive">
@@ -77,7 +77,7 @@
                                                 </p>
                                             
                                             </td>
-                                            <td [attr.rowspan]="(data.listData && data.listData.length > 0) ? data.listData.length : 1" *ngIf="!data.listData || (data.listData && data.listData.length == 0)" class="text-left pl-3 not-found-content"><i>{{'global_no-infor' | translate}}</i></td>
+                                            <td [attr.rowspan]="(data.listData && data.listData.length > 0) ? data.listData.length : 1" *ngIf="!data.listData || (data.listData && data.listData.length == 0)" class="text-left pl-3 not-found-content"><em>{{'global_no-infor' | translate}}</em></td>
                                             
                                             <td [attr.rowspan]="(data.listData && data.listData.length > 0) ? data.listData.length : 1" *ngIf="data.reason">{{ data.reason }}</td>
                                             <td [attr.rowspan]="(data.listData && data.listData.length > 0) ? data.listData.length : 1" *ngIf="!data.reason">{{'global_no-infor' | translate}}</td>
@@ -107,7 +107,7 @@
                             </table>
                         </perfect-scrollbar>
                         <div class="mt-2" *ngIf="totalData == 0">
-                            <i class="not-found-content">{{'global_not-found' | translate}}</i>
+                            <em class="not-found-content">{{'global_not-found' | translate}}</em>
                         </div>  
                     </div>
                 </div>

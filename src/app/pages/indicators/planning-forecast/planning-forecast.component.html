@@ -64,7 +64,6 @@
                         <tr>
                             <th style="width: 10%" class="text-center">{{'global_action' | translate}}</th>
                             <th>{{type == "1" ? "Giai đoạn" : "Chỉ tiêu"}}</th>
-                            <!-- <th style="width: 10%" class="text-center">{{'indicator-plan-forecast' | translate}}</th> -->
                             <th style="width: 10%" class="text-center">{{'indicator-plan-growthRate_label' | translate}}</th>
                             <th *ngIf="year != '0' && year != ''" style="width: 10%" class="text-center">{{'indicator-plan-year_label' | translate}}</th>
                         </tr>
@@ -125,7 +124,6 @@
                     <thead>
                         <tr>
                             <th>Dự báo</th>
-                            <!-- <th style="width: 10%" class="text-center">{{'indicator-plan-forecast' | translate}}</th> -->
                             <th class="text-center">Quý 1</th>
                             <th class="text-center">Quý 2</th>
                             <th class="text-center">Quý 3</th>
@@ -135,7 +133,6 @@
                     <tbody>
                         <tr *ngFor="let plan of plans | slice: (page-1) * pageSize : page * pageSize">
                             <td>{{plan.name}}</td>
-                            <!-- <td class="text-center" [class.ForecastRow]="plan.forecast" (click)="openForecastModal(plan.id)">{{plan.forecast ? plan.forecast.value : "" }} {{ plan.forecast && plan.forecast.unit ? plan.forecast.unit.name : "" }}</td> -->
                             <td class="text-center" [class.ForecastRow]="plan.forecast" (click)="openForecastModal(plan.id)">{{plan.forecast ? plan.forecast.q1 : "" }} {{ plan.forecast && plan.forecast.unit ? plan.forecast.unit.name : "" }}</td>
                             <td class="text-center" [class.ForecastRow]="plan.forecast" (click)="openForecastModal(plan.id)">{{plan.forecast ? plan.forecast.q2 : "" }} {{ plan.forecast && plan.forecast.unit ? plan.forecast.unit.name : "" }}</td>
                             <td class="text-center" [class.ForecastRow]="plan.forecast" (click)="openForecastModal(plan.id)">{{plan.forecast ? plan.forecast.q3 : "" }} {{ plan.forecast && plan.forecast.unit ? plan.forecast.unit.name : "" }}</td>

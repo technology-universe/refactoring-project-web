@@ -282,7 +282,7 @@ export class TeamMemberDiaryComponent implements OnInit {
 
     //#endregion
     formatDateTime(datetime) {
-        const [date, time] = datetime.split(' ');
+        const [date] = datetime.split(' ');
         return Basic.formatDateTime(date)
     }
 }

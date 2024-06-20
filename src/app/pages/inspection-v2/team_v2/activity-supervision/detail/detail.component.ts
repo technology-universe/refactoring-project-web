@@ -218,9 +218,6 @@ export class DetailComponent implements OnInit {
             let result = rs as ApiReturnModel;
             if (result.code == 0) {
                 this.resultData = result.data;
-            }
-            else if (result.code == 4) {
-                
             } else {
                 if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
             }
@@ -370,7 +367,7 @@ export class DetailComponent implements OnInit {
     private formatShowingData(dateTime: string){
 
         const [date, time] = dateTime.split(' ');
-        const [hour, minute, second] = time.split(':');
+        const [hour, minute] = time.split(':');
         const [year, month, day] = date.split('-');
         if (time) return `${hour}:${minute} ${day}-${month}-${year}`;
         else return `${day}-${month}-${year}`;

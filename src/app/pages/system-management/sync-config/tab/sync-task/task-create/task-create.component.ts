@@ -71,8 +71,7 @@ export class TaskCreateComponent implements OnInit {
             syncJob: new FormControl(''),
             syncStatus: new FormControl(''),
         })
-        if (this.taskService.createFromJobId == '') {} 
-        else {
+        if (this.taskService.createFromJobId != '') {
             this.actionFormGroup.patchValue({
                 syncJob: this.taskService.createFromJobId,
             })

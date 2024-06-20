@@ -1,7 +1,7 @@
 <div class="content-wrapper">
     <div class="page-header">
         <h3 class="page-title text-uppercase">
-             <button class="btn btn-exit" title="{{'global_back' | translate}}" (click)="back()"><i class="mdi mdi-keyboard-backspace"></i></button>
+             <button class="btn btn-exit" title="{{'global_back' | translate}}" (click)="back()"><em class="mdi mdi-keyboard-backspace"></em></button>
         </h3>
         <nav class="breadcrumb-nav" aria-label="breadcrumb">
           <ol class="breadcrumb">
@@ -20,11 +20,11 @@
                         <label class="group-label">{{"global-infor_detail" | translate}}</label>
                         <div class="group-right-items">
                             <button class="btn btn-success" (click)="exportLatestDeadlineDiary()">
-                                <i class="mdi mdi-download"></i>
+                                <em class="mdi mdi-download"></em>
                                 {{ "inspection-team-V2-config-deadline-export" | translate }}
                             </button>
                             <button class="btn btn-success" (click)="handleGoToDeadlineDiary()">
-                                <i class="mdi mdi-clipboard-list-outline"></i>
+                                <em class="mdi mdi-clipboard-list-outline"></em>
                                 {{ "inspection-team-V2-config-deadline-diary" | translate }}
                             </button>
                         </div>
@@ -36,7 +36,7 @@
                                         <label class="title">{{'File quyết định đoàn thanh tra' | translate}}:</label>
                                     </div>
                                     <div class="col-9 pl-3">
-                                        <div class="content" *ngIf="decisionFiles.length == 0"><i class="not-found-content">{{'global_no-infor' | translate}}</i></div>
+                                        <div class="content" *ngIf="decisionFiles.length == 0"><em class="not-found-content">{{'global_no-infor' | translate}}</em></div>
                                     </div>
                             </div>
                             <div class="mb-2" *ngIf="decisionFiles.length > 0">
@@ -52,9 +52,9 @@
                                         <tr *ngFor="let item of decisionFiles; index as i">
                                             <th class="text-center">{{ i + 1 }}</th>
                                             <td class="text-center">
-                                                <a (click)="openDocViewer(item.fileURL)" class="btn btn-action"><i class="mdi mdi-eye text-success"></i></a>
+                                                <a (click)="openDocViewer(item.fileURL)" class="btn btn-action"><em class="mdi mdi-eye text-success"></em></a>
                                                 <a *ngIf="item.fileURL" href="{{ item.fileURL }}" class="btn btn-action">
-                                                    <i class="mdi mdi-download text-info"></i>
+                                                    <em class="mdi mdi-download text-info"></em>
                                                 </a>
                                             </td>
                                             <td class="text-center text-break">{{ item.name }}</td>
@@ -67,7 +67,7 @@
                                     <label class="title">{{'File văn bản quyết định thành lập đoàn thanh/kiểm tra' | translate}}:</label>
                                 </div>
                                 <div class="col-9 pl-3">
-                                    <div class="content" *ngIf="inspectionPlanFiles.length == 0"><i class="not-found-content">{{'global_no-infor' | translate}}</i></div>
+                                    <div class="content" *ngIf="inspectionPlanFiles.length == 0"><em class="not-found-content">{{'global_no-infor' | translate}}</em></div>
                                 </div>
                             </div>
                             <div class="mb-2" *ngIf="inspectionPlanFiles.length > 0">
@@ -83,9 +83,9 @@
                                         <tr *ngFor="let item of inspectionPlanFiles; index as i">
                                             <th class="text-center">{{ i + 1 }}</th>
                                             <td class="text-center">
-                                                <a (click)="openDocViewer(item.fileURL)" class="btn btn-action"><i class="mdi mdi-eye text-success"></i></a>
+                                                <a (click)="openDocViewer(item.fileURL)" class="btn btn-action"><em class="mdi mdi-eye text-success"></em></a>
                                                 <a *ngIf="item.fileURL" href="{{ item.fileURL }}" class="btn btn-action">
-                                                    <i class="mdi mdi-download text-info"></i>
+                                                    <em class="mdi mdi-download text-info"></em>
                                                 </a>
                                             </td>
                                             <td class="text-center text-break">{{ item.name }}</td>
@@ -102,11 +102,11 @@
                         <label class="group-label">{{"Thành viên thuộc đoàn thanh tra" | translate}}</label>
                         <div class="group-right-items">
                             <button class="btn btn-success" (click)="exportLatestMemberDiary()">
-                                <i class="mdi mdi-download"></i>
+                                <em class="mdi mdi-download"></em>
                                 {{ "inspection-member-export-latest-doc" | translate }}
                             </button>
                             <button class="btn btn-success" (click)="handleGoToTeamMemberDiary()">
-                                <i class="mdi mdi-clipboard-list-outline"></i>
+                                <em class="mdi mdi-clipboard-list-outline"></em>
                                 {{ "inspection-team-diary-title" | translate }}
                             </button>
                         </div>
@@ -149,7 +149,7 @@
                             </table>
                         </div>
                         <div class="group-content" *ngIf="showTeamMembers.length == 0">
-                            <i class="not-found-content">{{'inspection-team-detail_teammember_null' | translate}}</i>
+                            <em class="not-found-content">{{'inspection-team-detail_teammember_null' | translate}}</em>
                         </div>
                     </div>
                 </div>

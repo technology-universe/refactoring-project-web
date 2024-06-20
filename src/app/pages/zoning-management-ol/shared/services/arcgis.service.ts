@@ -95,17 +95,6 @@ export class ArcgisService {
       "mall": `${this.apiURl}/${Constant.GET_MALL}`,
       "market": `${this.apiURl}/${Constant.GET_MARKET}`
     };
-    const hashReturn = {
-      "industrial-cluster": () => {
-        return this.http.get<IndustrialCluster>(url, { headers: headers });
-      },
-      "mall": () => {
-        return this.http.get<any>(url, { headers: headers });
-      },
-      "market": () => {
-        return this.http.get<any>(url, { headers: headers });
-      }
-    }
 
     if (!(layer in hashLayerUrl)) return new Observable((observer) => {
       return {
@@ -300,14 +289,7 @@ export class ArcgisService {
     }
   }
   private convertWardForm(data: any): any {
-    if (!data) return {
-      value: "",
-      name: ""
-    }
-    return {
-      value: data['code'],
-      name: data['name']
-    }
+    return this.convertDistrictForm(data);
   }
   private convertShape(data: object): any {
     const result = data["type"] + `(${data['coordinates'].toString()})`
@@ -344,9 +326,6 @@ export class ArcgisService {
   }
   private convertDataModify(data: Object): Object {
     const result = {}
-    const cvtObject = {
-      "shape": () => { return "" }
-    }
     for (const [key, value] of Object.entries(data)) {
       if (["name", "address", "geoLocAdvantages", "functions"].includes(key)) {
         result[key] = value;
@@ -383,17 +362,6 @@ export class ArcgisService {
       'Content-Type': 'application/json',
       'Authorization': 'Bearer ' + this.token
     });
-    const hashReturn = {
-      "industrial-cluster": (bag): Observable<IndustrialClusterApi> => {
-        return this.http.post<IndustrialClusterApi>(url, bag, { headers: headers });
-      },
-      "mall": (bag): Observable<MallApi> => {
-        return this.http.post<MallApi>(url, bag, { headers: headers });
-      },
-      "market": (bag): Observable<MarketApi> => {
-        return this.http.post<MarketApi>(url, bag, { headers: headers });
-      }
-    }
     const hashURL = {
       "industrial-cluster": `${this.apiURl}/${Constant.CREATE_INDUSTRIAL_CLUSTER}`,
       "mall": `${this.apiURl}/${Constant.CREATE_MALL}`,

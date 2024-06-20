@@ -304,7 +304,6 @@ export class AddDataComponent implements OnInit {
 
     async saveData() {
         const form = this.actionFormGroup.value;
-        let data = form as PlanModel;
 
         if (this.timeId) {
             // Xóa ValueTarget cũ
@@ -312,6 +311,7 @@ export class AddDataComponent implements OnInit {
                 const vt = this.valueTargetListTargets[i];
                 if(vt.valueTargetId) {
                     const resultDelete = <ApiReturnModel>await this.valueTargetService.delete(vt.valueTargetId).toPromise();
+                    if (resultDelete.code != 0) throw new Error(resultDelete.message);
                 }
             }
         } else {
@@ -377,11 +377,7 @@ export class AddDataComponent implements OnInit {
             }
 
             const result = <ApiReturnModel>await this.valueTargetService.create(reqObjectData).toPromise();
-            if (result.code == 0) {
-
-            } else {
-                throw new Error(result.message);
-            }
+            if (result.code != 0) throw new Error(result.message);
         }
     }
 

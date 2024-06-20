@@ -74,6 +74,15 @@ main {
             &.fontColor6 {
               color: $orange;
             }
+            
+            img {
+              height: 0.6em;
+              width: 0.6em;
+              position: absolute;
+              top: 0.2em;
+              left: 0.2em;
+              transition: all 0.4s;
+            }
           }
 
           .coverWrap {
@@ -140,17 +149,6 @@ main {
               line-height: 1.5em;
               color: var(--font-secondary-color);
               transition: $transition;
-            }
-          }
-
-          .number {
-            img {
-              height: 0.6em;
-              width: 0.6em;
-              position: absolute;
-              top: 0.2em;
-              left: 0.2em;
-              transition: all 0.4s;
             }
           }
 

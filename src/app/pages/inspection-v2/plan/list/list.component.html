@@ -6,7 +6,7 @@
         title="{{ 'global_back' | translate }}"
         (click)="handleBack()"
       >
-        <i class="mdi mdi-keyboard-backspace"></i>
+        <em class="mdi mdi-keyboard-backspace"></em>
       </button>
       {{ 'sidebar-menu-inspection_list' | translate }}
     </h3>
@@ -47,7 +47,7 @@
           *ngIf="checkPermission(currentObjClass, PERMISSION_CREATE_TYPE)"
           (click)="handleGoToCreatePage()"
         >
-          <i class="mdi mdi-plus"></i>
+          <em class="mdi mdi-plus"></em>
           {{ 'global_create' | translate }}
         </button>
       </div>
@@ -88,8 +88,8 @@
                 </div>
                 <div class="col-6 text-right">
                   <span class="badge---badge-success"
-                    ><b class="font-8"
-                      >{{ 'global_amount' | translate }} : {{ totalData }}</b
+                    ><strong class="font-8"
+                      >{{ 'global_amount' | translate }} : {{ totalData }}</strong
                     ></span
                   >
                 </div>
@@ -136,7 +136,7 @@
                                   : 1
                               "
                             >
-                              <b>{{ calcOrderNum(i) }}</b>
+                              <strong>{{ calcOrderNum(i) }}</strong>
                             </td>
                             <td
                               [attr.rowspan]="
@@ -222,7 +222,7 @@
                                 "
                                 class="not-found-content"
                               >
-                                <i>{{ 'global_no-infor' | translate }}</i>
+                                <em>{{ 'global_no-infor' | translate }}</em>
                               </td>
                             </ng-container>
                           </tr>
@@ -239,9 +239,9 @@
                     </table>
                   </perfect-scrollbar>
                   <div class="mt-2" *ngIf="totalData == 0">
-                    <i class="not-found-content">{{
+                    <em class="not-found-content">{{
                       'global_not-found' | translate
-                    }}</i>
+                    }}</em>
                   </div>
                 </div>
               </div>

@@ -134,15 +134,6 @@ export class SelectionInsideLayerComponent implements AfterViewInit {
     vectorImageLayer.setMaxResolution(this._dataLayer.getMaxResolution());
     if (!this.parent?.parentData) return;
     if(this.parent?.parentData.id){
-      const $event = {
-        data: {
-          id: {
-            value: this.parent?.parentData.id,
-          }
-        },
-        layer: this.parent?.parentLayer,
-      };
-      // this.handleZoomToFeature($event);
       this.pubSubService.onSelectLayerPub( this.parent?.parentLayer);
     }
     

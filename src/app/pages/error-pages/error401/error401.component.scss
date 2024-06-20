@@ -65,15 +65,13 @@
     
 @media only screen and (max-width:480px){
     .notfound {
-        text-align:center
+        text-align:center;
+        padding-left:15px;
+        padding-right:15px
     }
     .notfound .notfound-404 {
         position:relative;
         margin: auto;
         margin-bottom:15px
-    }
-    .notfound {
-        padding-left:15px;
-        padding-right:15px
     }
 }

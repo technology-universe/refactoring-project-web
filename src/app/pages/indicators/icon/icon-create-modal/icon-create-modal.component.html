@@ -8,7 +8,6 @@
             <div class="col-12 text-center">
                 <strong class="mb-2" *ngIf="isCreatePage">Tạo biểu tượng mới</strong>
                 <strong class="mb-2" *ngIf="!isCreatePage">Cập nhật thông tin biểu tượng</strong>
-                <!-- <p class="sub-title"></p> -->
             </div>
         </div>
 
@@ -59,13 +58,6 @@
                     <button *ngIf="isUpload" type="button" class="btn btn-danger p-2 ml-1" style="padding: 0.7rem !important" (click)="onFileDelete()"><em class="mdi mdi-delete"></em></button>
                 </div>
             </div>
-
-            <!-- <div class="row ml-2">
-                <label for="path" class="col-form-p col-lg-3 col-md-4 font-weight-bold pt-3">Path:</label>
-                <div class="col-lg-8 col-md-7">
-                    <input type="text" class="form-control" id="path" formControlName="path">
-                </div>
-            </div> -->
 
             <div class="row ml-2">
                 <label for="code" class="col-form-p col-lg-3 col-md-4 font-weight-bold pt-3">{{'hide-show' | translate}}:</label>

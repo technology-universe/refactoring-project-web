@@ -3,65 +3,62 @@
         <h4>{{'field-survey-survey-plan-places_title' | translate}}</h4> 
         <button *ngIf="_widgetSize == 'md'" class="btn-toggle-size right-btn" title="{{'global_maximize' | translate}}" (click)="toggleWidgetSize('lg')"><em class="mdi mdi-arrow-expand mdi-18px"></em></button>
         <button *ngIf="_widgetSize == 'lg'" class="btn-toggle-size right-btn" title="{{'global_maximize' | translate}}" (click)="toggleWidgetSize('md')"><em class="mdi mdi-arrow-collapse mdi-18px"></em></button>
-        <!-- <button class="btn-close" title="{{'global_close' | translate}}" (click)="close()"><em class="mdi mdi-window-close mdi-18px"></em></button> -->
     </div>
     <div class="card-body">
-        <!-- <perfect-scrollbar [config]="scrollbarBody"> -->
-            <div class="row mt-0 item-center">
-                <label for="sectors" class="col-lg-4 col-md-4 font-weight-bold text-size mb-0">
-                    {{"field-survey-survey-plan-survey_label" | translate}}:
-                </label>
-                <div class="col-lg-7 col-md-7 px-2">
-                    <span class="text-size">{{selectedSurvey.name}}</span> 
-                </div>
+        <div class="row mt-0 item-center">
+            <label for="sectors" class="col-lg-4 col-md-4 font-weight-bold text-size mb-0">
+                {{"field-survey-survey-plan-survey_label" | translate}}:
+            </label>
+            <div class="col-lg-7 col-md-7 px-2">
+                <span class="text-size">{{selectedSurvey.name}}</span> 
             </div>
-            <div class="row mt-0 item-center">
-                <label for="sectors" class="col-lg-4 col-md-4 font-weight-bold text-size mb-0">
-                    {{"field-survey-survey-plan-data_class_label" | translate}}:
-                </label>
-                <div class="col-lg-7 col-md-7 px-2">
-                    <span class="text-size">{{selectedLayer.name}}</span>    
-                </div>
+        </div>
+        <div class="row mt-0 item-center">
+            <label for="sectors" class="col-lg-4 col-md-4 font-weight-bold text-size mb-0">
+                {{"field-survey-survey-plan-data_class_label" | translate}}:
+            </label>
+            <div class="col-lg-7 col-md-7 px-2">
+                <span class="text-size">{{selectedLayer.name}}</span>    
             </div>
-            <ngb-tabset #tabset="ngbTabset" (tabChange)="changeTab($event)">
-                <ngb-tab id="currentData">
-                    <ng-template ngbTabTitle>
-                        <span class="title"> {{"field-survey-survey-plan-tab_current_data" | translate}}</span>
-                    </ng-template>
-                    <ng-template ngbTabContent>
-                        <survey-data-table 
-                            [searchId] = "'searchIdCurrentSurveyData'"
-                            [searchKey] = "searchKey.currentSurveyTab"
-                            [selectedLayer] = "selectedLayer"
-                            [selectedLayerFields] = "selectedLayerFields"
-                            [isSearching]="isSearching"
-                            [allResults]="allResults"
-                            [showingResults] = "showingResults"
-                            (onSubmitSearch) = "submitSearchAttributes($event)"
-                            (onClickRow)="onClickRowTableData($event)">
-                        </survey-data-table>
-                    </ng-template>
-                </ngb-tab>
-                <ngb-tab id="surveyData">
-                    <ng-template ngbTabTitle>
-                        <span class="title"> {{"field-survey-survey-plan-tab_survey_data" | translate}}</span>
-                    </ng-template>
-                    <ng-template ngbTabContent>
-                        <survey-data-table 
-                            [searchId] = "'searchIdSurveyData'"
-                            [searchKey]="searchKey.surveyDataTab"
-                            [selectedLayer] = "selectedLayer"
-                            [selectedLayerFields] = "selectedLayerFields"
-                            [isSearching]="isSearching"
-                            [allResults]="allResults"
-                            [showingResults] = "showingResults"
-                            (onSubmitSearch) = "submitSearchAttributes($event)"
-                            (onClickRow)="onClickRowTableData($event)">
-                        </survey-data-table>
-                    </ng-template>
-                </ngb-tab>
-            </ngb-tabset>
-        <!-- </perfect-scrollbar> -->
+        </div>
+        <ngb-tabset #tabset="ngbTabset" (tabChange)="changeTab($event)">
+            <ngb-tab id="currentData">
+                <ng-template ngbTabTitle>
+                    <span class="title"> {{"field-survey-survey-plan-tab_current_data" | translate}}</span>
+                </ng-template>
+                <ng-template ngbTabContent>
+                    <survey-data-table 
+                        [searchId] = "'searchIdCurrentSurveyData'"
+                        [searchKey] = "searchKey.currentSurveyTab"
+                        [selectedLayer] = "selectedLayer"
+                        [selectedLayerFields] = "selectedLayerFields"
+                        [isSearching]="isSearching"
+                        [allResults]="allResults"
+                        [showingResults] = "showingResults"
+                        (onSubmitSearch) = "submitSearchAttributes($event)"
+                        (onClickRow)="onClickRowTableData($event)">
+                    </survey-data-table>
+                </ng-template>
+            </ngb-tab>
+            <ngb-tab id="surveyData">
+                <ng-template ngbTabTitle>
+                    <span class="title"> {{"field-survey-survey-plan-tab_survey_data" | translate}}</span>
+                </ng-template>
+                <ng-template ngbTabContent>
+                    <survey-data-table 
+                        [searchId] = "'searchIdSurveyData'"
+                        [searchKey]="searchKey.surveyDataTab"
+                        [selectedLayer] = "selectedLayer"
+                        [selectedLayerFields] = "selectedLayerFields"
+                        [isSearching]="isSearching"
+                        [allResults]="allResults"
+                        [showingResults] = "showingResults"
+                        (onSubmitSearch) = "submitSearchAttributes($event)"
+                        (onClickRow)="onClickRowTableData($event)">
+                    </survey-data-table>
+                </ng-template>
+            </ngb-tab>
+        </ngb-tabset>
     </div>
     <div class="card-footer text-right">
         <div *ngIf="allResults > 0">

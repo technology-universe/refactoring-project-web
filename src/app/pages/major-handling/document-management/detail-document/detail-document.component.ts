@@ -126,7 +126,6 @@ export class DetailDocumentComponent implements OnInit {
       let userDetail = JSON.parse(Base64.decode(CacheAll.getCookie(CacheConst.USER_DETAIL)));
       this.moverName = userDetail.lastName + ' ' + userDetail.firstName;
 
-    } else {
     }
   }
 

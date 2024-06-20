@@ -55,20 +55,20 @@
                                         <em>{{'global_no-infor' | translate}}</em>
                                     </p>
                                 </td>
-                                <td style="min-width: 150px;" height="30">
+                                <td style="min-width: 150px;" >
                                     <p *ngIf="row.reportTemplateName">{{row.reportTemplateName}}</p>
                                     <p *ngIf="!row.reportTemplateName" class="not-found-content mb-1">
                                         <em>{{'global_no-infor' | translate}}</em>
                                     </p>
                                 </td>
-                                <td class="text-center" style="min-width: 150px;" height="30">
+                                <td class="text-center" style="min-width: 150px;" >
                                     <p *ngIf="row.description">{{row.description}}</p>
                                     <p *ngIf="!row.description" class="not-found-content mb-1">
                                         <em>{{'global_no-infor' | translate}}</em>
                                     </p>
                                 </td>
                                 <td class="text-center text-success font-weight-bold" style="min-width: 150px;"
-                                    height="30">
+                                    >
                                     <p *ngIf="row.assingmentAmount === 0" class="text-danger">{{row.assingmentAmount}}</p>
                                     <p *ngIf="row.assingmentAmount">{{row.assingmentAmount}}</p>
                                     <p *ngIf="!row.assingmentAmount && row.assingmentAmount !== 0"
@@ -77,7 +77,7 @@
                                     </p>
                                 </td>
                                 <td class="text-center text-success font-weight-bold" style="min-width: 150px;"
-                                    height="30">
+                                    >
                                     <p *ngIf="row.reportedAmount === 0" class="text-danger">{{row.reportedAmount}}</p>
                                     <p *ngIf="row.reportedAmount">{{row.reportedAmount}}</p>
                                     <p *ngIf="!row.reportedAmount && row.reportedAmount !== 0"

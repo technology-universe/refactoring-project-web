@@ -6,7 +6,7 @@
                 title="{{ 'global_back' | translate }}"
                 (click)="back()"
             >
-                <i class="mdi mdi-keyboard-backspace"></i>
+                <em class="mdi mdi-keyboard-backspace"></em>
             </button>
         </h3>
         <nav class="breadcrumb-nav" aria-label="breadcrumb">
@@ -105,9 +105,9 @@
                         <div>
                             <div class="col-12 text-right">
                                 <span class="badge---badge-success"
-                                    ><b class="font-8"
+                                    ><strong class="font-8"
                                         >{{ "global_amount" | translate }} :
-                                        {{ selectedTarget.length }}</b
+                                        {{ selectedTarget.length }}</strong
                                     ></span
                                 >
                             </div>
@@ -221,9 +221,9 @@
                                     class="mt-2"
                                     *ngIf="selectedTarget.length == 0"
                                 >
-                                    <i class="not-found-content">{{
+                                    <em class="not-found-content">{{
                                         "global_not-found" | translate
-                                    }}</i>
+                                    }}</em>
                                 </div>
                             </div>
                         </div>

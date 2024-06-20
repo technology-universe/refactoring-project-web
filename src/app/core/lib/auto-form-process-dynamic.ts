@@ -492,7 +492,7 @@ export class AutoFormProcessDynamic {
   public static checkDataRequirement(data: object) {
     let isValidData = true;
     let invalidFields = [];
-    for (const [key, value] of Object.entries(data)) {
+    for (const value of Object.values(data)) {
       let _value = value as any;
       if (
         (_value.required == 1 || _value.required == 3) &&

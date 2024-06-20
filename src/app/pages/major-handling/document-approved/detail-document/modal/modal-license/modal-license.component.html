@@ -6,21 +6,10 @@
         </button>
     </div>
     <div class="modal-body bg-white">
-        <!-- <div class="mb-2 custom-file" *ngIf="isShow">
-            <input type="file" class="form-control mb-2 custom-file-input" id="fileInput" (change)="onFileSelected($event)" accept="application/vnd.openxmlformats-officedocument.wordprocessingml.document">
-            <label class="custom-file-label" for="fileInput">{{"appraisal_license_choosing_file" | translate}}</label>
-        </div> -->
-
         <div class="row view">
-            <!-- <div *ngIf="isLoading" class="backSpin">
-                <div class="spinner-border spiner text-primary"></div>
-            </div> -->
             <ngx-doc-viewer *ngIf="srcUrl" (loaded)="contentLoaded()" [url]="srcUrl" viewer="google" style="width:100%;height:65vh;"></ngx-doc-viewer>
         </div>
         <div class="row justify-content-end" *ngIf="isShow">
-            <!-- <button [disabled]="isDisabledSubmitImport" class="btn btn-primary mr-2 p-2" (click)="upload()"
-                title="{{'document-upload-license' | translate}}"><em
-                    class="mdi mdi-cloud-upload mr-2"></em>{{'document-upload-license' | translate}}</button> -->
             <button [disabled]="!srcUrl" class="btn btn-primary mr-2 p-2" (click)="download()"
                 title="{{'document-download-license' | translate}}"><em
                     class="mdi mdi-cloud-download mr-2"></em>{{'document-download-license' | translate}}</button>

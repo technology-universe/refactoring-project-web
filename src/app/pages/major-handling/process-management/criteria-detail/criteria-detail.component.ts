@@ -108,13 +108,8 @@ export class CriteriaDetailComponent implements OnInit {
             // criteria
             const value = listItem[i].criteria;
             //
-            let treeNode = this.json2TreeNode(value, value.id);
-            if (!value.parent) {
-                var treeNodeItem = new TreeNodeItem(value.id, '', treeNode);
-            }
-            else {
-                var treeNodeItem = new TreeNodeItem(value.id, value.parent.id, treeNode);
-            }
+            const treeNode = this.json2TreeNode(value, value.id);
+            const treeNodeItem = !value.parent ? new TreeNodeItem(value.id, '', treeNode) : new TreeNodeItem(value.id, value.parent.id, treeNode);
             this.treeService.nodeArray.push(treeNodeItem);
         }
         this.treeService.buildTree();

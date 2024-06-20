@@ -546,14 +546,12 @@ export class CreateComponent implements OnInit {
             // this.viewFileModal.open(this._detail.code)
             let extensionArr = this.fileUrl.split(".");
             let extension = extensionArr[extensionArr.length - 1];
-            let fileType = 'application/pdf';
             let blob = await fetch(this.fileUrl).then(r => r.blob());
             let url = '';
             if (extension.toLowerCase() === 'doc' || extension.toLocaleLowerCase() === 'docx') {
-                fileType = 'application/octet-stream';
                 url = 'https://docs.google.com/viewerng/viewer?url=' + this.fileUrl;
             } else {
-                fileType = 'application/pdf';
+                const fileType = 'application/pdf';
                 const file = new Blob([blob], { type: fileType });
                 url = URL.createObjectURL(file);
             }

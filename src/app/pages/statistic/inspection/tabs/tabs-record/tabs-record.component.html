@@ -1,14 +1,6 @@
 <div class="card">
     <div *ngIf="isShowSelectbox && listCriterion?.length">
         <div class="row">
-            <!-- <label for="" class="col-md-3 col-lg-3 label-cri">{{nameCri}} :</label>
-            <div class="col-lg-7 col-md-7 pl-3">
-                <selectbox-w-search #inspectionType [data]="listCriterion"
-                        [searchId]="'titleStatictisId'"
-                        [title]="getTitleSelectTitleStatictis(selectionCriterionCode) | translate"
-                        (onSelect)="onSelectTitleStatictis($event)">
-                    </selectbox-w-search>
-            </div> -->
             <div class="col-lg-10 col-md-10 pl-3"></div>
             <div class="col-lg-2 col-md-2 pl-3 pt-3 pdt-5">
                 <span class="badge badge-light bg-success label-cri">
@@ -93,11 +85,6 @@
     </div>
     <div class="col-lg-6 col-md-6 col-sm-6 p-0 mr-2">
         <div class="search">
-            <!-- <div class="">
-                <div class=""><em class="mdi mdi-magnify"></em></div>
-            </div> -->
-            <!-- <input class="searchInput" type="text" name="search" [(ngModel)]="searchKey" autocomplete="off"
-                placeholder="Tìm kiếm..." (ngModelChange)="onModelChangeForm($event)"> -->
             <searchbox [id]='"searchInput"' [value]="searchKey" (onSearch)="onModelChangeForm($event)">
                     </searchbox>
         </div>

@@ -150,7 +150,6 @@ export class TableBusinessProcessComponent implements OnInit {
 				this.stepCode
 			);
 			this.changeIndex();
-		} else {
 		}
 	}
 	loadData(

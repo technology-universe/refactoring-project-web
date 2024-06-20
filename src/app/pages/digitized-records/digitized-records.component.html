@@ -67,13 +67,6 @@
           >
             <em class="mdi mdi-plus"></em> {{ 'global_create' | translate }}
           </button>
-          <!-- <button
-            class="btn btn-success ml-2 pt-2"
-            (click)="handleSelectAllCompany()"
-          >
-            <em class="mdi mdi-eye"></em>
-            {{ 'digitized-records-view-all_file' | translate }}
-          </button> -->
         </div>
       </div>
 
@@ -151,7 +144,6 @@
                           </td>
                           <td
                             class="text-break"
-                            scope="col"
                             *ngFor="
                               let objField of listObjField | removeGuidField
                             "
@@ -263,7 +255,6 @@
                           </td>
                           <td
                             class="text-break"
-                            scope="col"
                             *ngFor="
                               let objField of listObjField | removeGuidField
                             "

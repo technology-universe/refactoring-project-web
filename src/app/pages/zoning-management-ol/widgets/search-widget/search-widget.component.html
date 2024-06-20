@@ -1,8 +1,6 @@
 <div class="card stretch-card search-widget" [hidden]="isHiddenSearchWidget" [ngClass]="{'expand': widgetSize == 'lg'}">
     <div class="card-header">
-        <h4>{{'map-search_widget' | translate}}</h4> 
-        <!-- <button *ngIf="widgetSize == 'md'" class="btn-toggle-size" title="{{'global_maximize' | translate}}" (click)="toggleWidgetSize('lg')"><em class="mdi mdi-arrow-expand mdi-18px"></em></button>
-        <button *ngIf="widgetSize == 'lg'" class="btn-toggle-size" title="{{'global_maximize' | translate}}" (click)="toggleWidgetSize('md')"><em class="mdi mdi-arrow-collapse mdi-18px"></em></button> -->
+        <h4>{{'map-search_widget' | translate}}</h4>
         <button class="btn-close" title="{{'global_close' | translate}}" (click)="close()"><em class="mdi mdi-window-close mdi-18px"></em></button>
     </div>
     <div class="card-body">

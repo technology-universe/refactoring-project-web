@@ -35,33 +35,6 @@
                             <perfect-scrollbar [config]="scrollbarConfig">
                                 <div class="row" *ngIf="totalData > 0">
                                     <div class="col-12 pl-2 pr-2">
-                                        <!-- <div class="group-infor">
-                                            <label class="group-label">{{"busi-proc-e_form_design_view" | translate}}</label>
-                                            <div class="group-content">
-                                                <div class="row" *ngFor="let item of showingData">
-                                                    <ng-container>
-                                                        <div class="col-3">
-                                                            <label class="title">{{item.inputNameOnFile}}: <span *ngIf="item.inputRequired === '1'" class="text-danger"> *</span></label>
-                                                        </div>
-                                                        <div class="col-9 pl-3">
-                                                            <input *ngIf="item.inputComponentUI == 'InputText'" 
-                                                                    type="text" class="form-control mb-2" placeholder="{{item.inputNote}}"
-                                                                    [(ngModel)]="item.value">
-                                                            <input *ngIf="item.inputComponentUI == 'Calendar(Date)'" 
-                                                                    [(ngModel)]="item.value" 
-                                                                    type="date" class="form-control mb-2 pt-0 pb-0" placeholder="{{item.inputNote}}">
-                                                            <input *ngIf="item.inputComponentUI == 'Calendar(Time)'" 
-                                                                    [(ngModel)]="item.value" 
-                                                                    type="time" class="form-control mb-2 pt-0 pb-0" placeholder="{{item.inputNote}}">
-                                                            <div *ngIf="validate(item.inputValidateRegex, item.value, item.inputMaxSize, item.inputMinSize, item.inputMaxValue, item.inputMinValue)" class="error-status">
-                                                                {{item.inputNameOnFile}} {{validate(item.inputValidateRegex, item.value, item.inputMaxSize, item.inputMinSize, item.inputMaxValue, item.inputMinValue)}}
-                                                            </div> 
-                                                        </div>  
-                                                    </ng-container>
-                                                </div>
-                                            </div>
-                                        </div> -->
-                                        <!-- <p class="title">{{"busi-proc-e_form_design_view_fill_input" | translate}}</p> -->
                                         <div class="row" *ngFor="let item of showingData">
                                             <div class="col-3">
                                                 <p class="input-title">{{item.inputNameOnFile}}: <span *ngIf="item.inputRequired === '1'" class="text-danger"> *</span></p>

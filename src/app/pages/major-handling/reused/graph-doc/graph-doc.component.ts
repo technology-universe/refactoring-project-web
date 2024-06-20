@@ -79,9 +79,7 @@ export class GraphDocComponent implements OnInit {
 
   scrollbarConfig: PerfectScrollbarConfigInterface = { suppressScrollX: false };
 
-  public ngOnInit(): void {
-    var app = this;
-  }
+  public ngOnInit(): void {}
 
   showGraph() {
     this.hierarchialGraph.nodes = this.nodeProc;

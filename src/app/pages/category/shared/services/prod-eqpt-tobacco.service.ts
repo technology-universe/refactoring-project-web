@@ -21,11 +21,6 @@ export class ProdEqptTobaccoService {
     }
 
     getDetail(id: string) {
-        const headers = new HttpHeaders({
-            'Content-Type': 'application/json',
-            'Authorization': 'Bearer ' + this.token
-        });
-
         const url = this.catApiUrl.concat(Constant.PRODEQPTTOBACCO_DETAIL).replace('{id}', id);
         return this.http.get(url);
     }

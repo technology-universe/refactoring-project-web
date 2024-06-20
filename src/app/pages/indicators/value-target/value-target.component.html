@@ -52,9 +52,6 @@
 
                                     <th style="width: 10% !important" class="text-center">{{'indicator-plan-unit_label' | translate}}</th>
                                     <th style="width: 10% !important" class="text-center">{{'indicator-valuetarget-value' | translate}}</th>
-
-                                    <!-- <th class="text-center">{{'indicator-valuetarget-amountUnit' | translate}}</th>
-                                    <th class="text-center">{{'indicator-valuetarget-amount' | translate}}</th> -->
                                 </tr>
                             </ng-template>
                             <ng-template pTemplate="body" let-rowNode let-rowData="rowData">
@@ -63,9 +60,6 @@
 
                                     <td style="width: 10% !important" class="text-center">{{ rowData.valueUnitName }}</td>
                                     <td style="width: 10% !important" class="text-center"><input OnlyNumber="true" [formControlName]="'valueTarget-value-' + rowData.id" type="text" class="form-control form-control-lg"></td>
-
-                                    <!-- <td class="text-center">{{ rowData.amountUnitName }}</td>
-                                    <td class="text-center"><input OnlyNumber="true" [formControlName]="'valueTarget-amount-' + rowData.id" type="text" class="form-control form-control-lg"></td> -->
                             </ng-template>
                         </p-treeTable>
                     </div>

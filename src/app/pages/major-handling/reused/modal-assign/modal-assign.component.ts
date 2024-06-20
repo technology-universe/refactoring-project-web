@@ -77,7 +77,6 @@ export class ModalAssignComponent implements OnInit {
       this.moverName = userDetail.lastName + ' ' + userDetail.firstName;
       this.dateAssign = formatDate(new Date(), 'YYYY-MM-dd HH:mm:ss', 'en');
 
-    } else {
     }
   }
   isDisabled() {

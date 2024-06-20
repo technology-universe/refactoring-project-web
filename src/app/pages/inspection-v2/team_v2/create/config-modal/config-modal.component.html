@@ -13,9 +13,6 @@
                     (onSelect)="onChangeMode($event)"></selectbox>
             </div>
             <div class="col-4 pr-1 pl-1">
-                <!-- <selectbox #selectboxModeList [selectedId]="''"
-                    [title]="'Tất cả'" [data]="listDepartment"
-                    (onSelect)="onChangeDepartment($event)"></selectbox> -->
                 <selectbox-w-search #fieldSelectboxId id="adms" class="select-no-search"
                     [searchId]="'searchWidgetDepartmentId'" [data]="listDepartment" size="sm"
                     title="search-widget-selectbox_title-department"
@@ -49,7 +46,7 @@
         <div class="card">
             <div class="card-body">
                 <div class="col-12 text-right">
-                    <span class="badge---badge-success"><b class="font-8">{{'global_amount' | translate }} : {{filterListUserByChangeType().length}}</b></span>
+                    <span class="badge---badge-success"><strong class="font-8">{{'global_amount' | translate }} : {{filterListUserByChangeType().length}}</strong></span>
                 </div>
                 <div class="table table-responsive mt-2">
                     <p-table #dt [value]="filterListUserByChangeType() | slice: (page-1) * pageSize : page * pageSize" [(selection)]="selectedUsers" [scrollable]="true"
@@ -75,7 +72,7 @@
                                         <td style="height: 40px;width: 25%;">
                                             <label for="{{user.id}}" style="padding-top: 0.2rem;">
                                                 <p class="title mb-0">{{user.lastName}} {{user.firstName}}</p>
-                                                <p class="subtitle mb-0"><i class="mdi mdi-email-outline text-warning"></i> {{user.email}}</p>
+                                                <p class="subtitle mb-0"><em class="mdi mdi-email-outline text-warning"></em> {{user.email}}</p>
                                             </label>
                                         </td>
                                         <td style="width: 40%;">
@@ -95,7 +92,7 @@
                                 </ng-template>
                             </p-table>
                     <div class="mt-2" *ngIf="filterListUserByChangeType().length == 0">
-                        <i class="not-found-content">{{'global_not-found' | translate}}</i>
+                        <em class="not-found-content">{{'global_not-found' | translate}}</em>
                     </div>
                 </div>
             </div>

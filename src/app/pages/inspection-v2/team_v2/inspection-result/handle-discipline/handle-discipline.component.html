@@ -15,7 +15,7 @@
                             <searchbox [id]='"InspectionDisciplineId"' [value]="searchKey" (onSearch)="search($event)">
                             </searchbox>
                         </form>
-                        <button class="btn btn-primary mr-0" (click)="handleGoToCreate()"><i class="mdi mdi-plus"></i>
+                        <button class="btn btn-primary mr-0" (click)="handleGoToCreate()"><em class="mdi mdi-plus"></em>
                             {{"global_create" | translate}}</button>
                     </div>
                 </div>
@@ -37,8 +37,8 @@
                     </div>
                     <div class="col-7 p-1">
                         <span class="content ml-4">{{listReports.length}} {{'global_view_uploaded_file' | translate}}</span>
-                        <button class="btn btn-icon text-info" (click)="openReportFileModal()" title="{{'digitized-records_upload_file' | translate}}"><i
-                                class="mdi mdi-upload"></i></button>
+                        <button class="btn btn-icon text-info" (click)="openReportFileModal()" title="{{'digitized-records_upload_file' | translate}}"><em
+                                class="mdi mdi-upload"></em></button>
                     </div>
                 </div>    
             </div>
@@ -66,11 +66,11 @@
                             <ng-container *ngFor="let data of showingData; let i = index">
                                 <tr class="text-center">
                                     <td>
-                                        <b>{{ calcOrderNum(i) }}</b>
+                                        <strong>{{ calcOrderNum(i) }}</strong>
                                     </td>
                                     <td>
                                         <span *ngIf="data.inspectionDisciplineDoc?.fileURL" (click)="handleDownloadFile(data)" class="btn btn-action">
-                                            <i class="mdi mdi-download text-info"></i>
+                                            <em class="mdi mdi-download text-info"></em>
                                         </span>
                                         <button class="btn btn-action" title="{{'global_edit' | translate}}" (click)="handleGoToEdit(data)"><span class="mdi mdi-pencil text-primary"></span></button>
                                         <button class="btn btn-action" title="{{'global_delete' | translate}}" (click)="handleGoToDelete(data)"><span class="mdi mdi-delete text-danger"></span></button>
@@ -85,7 +85,7 @@
                                             }}
                                         </td>
                                         <td *ngIf="!data[objField.code.toLowerFirstLetter()]" class="not-found-content">
-                                            <i>{{ 'global_no-infor' | translate }}</i>
+                                            <em>{{ 'global_no-infor' | translate }}</em>
                                         </td>
                                     </ng-container>
                                 </tr>
@@ -94,7 +94,7 @@
                     </table>
                 </perfect-scrollbar>
                 <div class="mt-2" *ngIf="totalData == 0">
-                    <i class="not-found-content">{{'global_not-found' | translate}}</i>
+                    <em class="not-found-content">{{'global_not-found' | translate}}</em>
                 </div>  
             </div>
 

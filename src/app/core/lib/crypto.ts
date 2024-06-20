@@ -39,7 +39,7 @@ export class Crypto {
     public static decodeUrl (string: string) {
         string = string.replace(/\[i\]/g, '/')
         let rsData = Crypto.decode(string) as string;
-        let rs = rsData.split('&&')
+        return rsData?.split('&&');
     }
 }
 

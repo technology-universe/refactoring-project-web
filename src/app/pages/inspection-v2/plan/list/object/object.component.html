@@ -2,7 +2,7 @@
   <div class="page-header">
     <h3 class="page-title text-uppercase">
       <button class="btn btn-exit" title="{{ 'global_back' | translate }}" (click)="handleBack()">
-        <i class="mdi mdi-keyboard-backspace"></i>
+        <em class="mdi mdi-keyboard-backspace"></em>
       </button>
       {{ 'sidebar-menu-inspection_object' | translate }}
     </h3>
@@ -57,13 +57,13 @@
             </form>
             <button class="btn btn-success" *ngIf="checkPermission(currentObjClass, PERMISSION_UPDATE_TYPE)"
               [disabled]="!isChanged || isSaving" (click)="handleSave($event)">
-              <i *ngIf="!isSaving" class="mdi mdi-content-save"></i>
-              <i *ngIf="isSaving" class="mdi mdi-spin mdi-loading"></i>
+              <em *ngIf="!isSaving" class="mdi mdi-content-save"></em>
+              <em *ngIf="isSaving" class="mdi mdi-spin mdi-loading"></em>
               {{ 'global_save' | translate }}
             </button>
             <button class="btn btn-primary" *ngIf="checkPermission(currentObjClass, PERMISSION_CREATE_TYPE)"
               (click)="handleGoToCreatePage()">
-              <i class="mdi mdi-plus"></i>
+              <em class="mdi mdi-plus"></em>
               {{ 'global_create' | translate }}
             </button>
           </div>
@@ -106,7 +106,7 @@
                         ? data.targets.length
                         : 1
                     ">
-                    <b>{{ calcOrderNum(i) }}</b>
+                    <strong>{{ calcOrderNum(i) }}</strong>
                   </td>
                   <td [attr.rowspan]="
                       data.targets && data.targets.length > 0
@@ -139,7 +139,7 @@
                       }}
                     </td>
                     <td *ngIf="!data[objField.code.toLowerFirstLetter()]" class="not-found-content">
-                      <i>{{ 'global_no-infor' | translate }}</i>
+                      <em>{{ 'global_no-infor' | translate }}</em>
                     </td>
                   </ng-container>
                   
@@ -155,7 +155,7 @@
           </table>
         </perfect-scrollbar>
         <div class="mt-2" *ngIf="totalData == 0">
-          <i class="not-found-content">{{ 'global_not-found' | translate }}</i>
+          <em class="not-found-content">{{ 'global_not-found' | translate }}</em>
         </div>
       </div>
     </div>

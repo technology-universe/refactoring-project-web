@@ -1,151 +1,128 @@
  <div class="card">
-    <!-- <perfect-scrollbar class="scrollView" [config]="scrollbarConfig"> -->
-        <!-- <div class=""  *ngIf="modelCode == 1 && dataTableGenerateAll.length > 0">
-            <div class="col-12 mrtable">
-                <table class="table table-hover table-striped" #exportTableCount id="exportTableCount">
-                    <thead class="table-light">
-                        <tr *ngIf="objectData.length > 0" class="bg-primary">
-                            <th class="text-center p-2" scope="col">{{'statistic-data-'+ objectData | translate}}
-                            </th>
-                            <th class="text-center p-2" scope="col">{{'statistic-data-sum' | translate}}
+    <div
+        class=""
+        *ngIf="
+            modelCode == 3 ||
+            (modelCode == 4 && dataTableGenerateAll.length > 0)
+        "
+    >
+        <div class="col=12 mrtable">
+            <perfect-scrollbar class="scrollView" [config]="scrollbarConfig" style="height: calc(100vh - 18.5rem);" *ngIf="dataTableGenerateAll.length > 0">
+                <table
+                    class="table-bordered table-hover table-striped"
+                    #exportTableCount
+                    id="exportTableCount"
+                >
+                    <thead class="header-table-fix">
+                        <tr class="bg-primary">
+                            <th
+                                *ngFor="let objectKey of objectData"
+                                scope="col"
+                                
+                                class="text-center p-2"
+                            >
+                                {{ objectKey }}
                             </th>
                         </tr>
                     </thead>
-                    <tbody >
-                        <tr *ngFor="let row of dataTableGenerateAll">
-                            <td class="text-center p-2" height="30">{{row.value}}</td>
-                            <td class="text-center p-2" height="30">{{row.sum}}</td>
+                    <tbody>
+                        <tr
+                            *ngFor="
+                                let row of dataTableGenerateAll;
+                                let id = index
+                            "
+                            [ngClass]="{
+                                colTotal: id == dataTableGenerateAll.length - 1
+                            }"
+                        >
+                            <ng-container *ngIf="id === dataTableGenerateAll.length - 1">
+                                <!-- Total Row -->
+                                <td
+                                    *ngFor="let col of row"
+                                    
+                                    class="text-center p-2"
+                                >
+                                    {{ !col.hasOwnProperty('value') ? col : col.value }}
+                                </td>
+                            </ng-container>
+                            <ng-container *ngIf="id !== dataTableGenerateAll.length - 1">
+                                <td
+                                    *ngFor="let col of row"
+                                    
+                                    class="text-center p-2 cursor-pointer"
+                                    (click)="handleViewDetailStatistic(col)"
+                                >
+                                    {{ !col.hasOwnProperty('value') ? col : col.value }}
+                                </td>
+                            </ng-container>
                         </tr>
                     </tbody>
                 </table>
-
-            </div>
-        </div> -->
-        <div
-            class=""
-            *ngIf="
-                modelCode == 3 ||
-                (modelCode == 4 && dataTableGenerateAll.length > 0)
-            "
-        >
-            <div class="col=12 mrtable">
-                <perfect-scrollbar class="scrollView" [config]="scrollbarConfig" style="height: calc(100vh - 18.5rem);" *ngIf="dataTableGenerateAll.length > 0">
-                    <table
-                        class="table-bordered table-hover table-striped"
-                        #exportTableCount
-                        id="exportTableCount"
-                    >
-                        <thead class="header-table-fix">
-                            <tr class="bg-primary">
-                                <th
-                                    *ngFor="let objectKey of objectData"
-                                    scope="col"
-                                    height="30"
+            </perfect-scrollbar>
+        </div>
+    </div>
+    <div class="" *ngIf="modelCode == 2 && dataTableGenerateAll.length > 0">
+        <div class="col=12 mt-2 mrtable">
+            <!-- table-hover -->
+            <perfect-scrollbar class="scrollView" [config]="scrollbarConfig" style="height: calc(100vh - 18.5rem);" *ngIf="dataTableGenerateAll.length > 0">
+                <table
+                    class="table-bordered table-striped"
+                    #exportTableCount
+                    id="exportTableCount"
+                >
+                    <thead class="header-table-fix">
+                        <tr class="bg-primary">
+                            <th
+                                *ngFor="let objectKey of objectData"
+                                scope="col"
+                                
+                                class="text-center p-2"
+                            >
+                                {{ objectKey }}
+                            </th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr
+                            *ngFor="
+                                let row of dataTableGenerateAll;
+                                let id = index
+                            "
+                            [ngClass]="{
+                                colTotal: id == dataTableGenerateAll.length - 1
+                            }"
+                        >
+                            <ng-container *ngIf="id === dataTableGenerateAll.length - 1">
+                                <!-- Total Row -->
+                                <td
+                                    *ngFor="let col of row"
+                                    
                                     class="text-center p-2"
                                 >
-                                    {{ objectKey }}
-                                </th>
-                            </tr>
-                        </thead>
-                        <tbody>
-                            <tr
-                                *ngFor="
-                                    let row of dataTableGenerateAll;
-                                    let id = index
-                                "
-                                [ngClass]="{
-                                    colTotal: id == dataTableGenerateAll.length - 1
-                                }"
-                            >
-                                <ng-container *ngIf="id === dataTableGenerateAll.length - 1">
-                                    <!-- Total Row -->
-                                    <td
-                                        *ngFor="let col of row"
-                                        height="30"
-                                        class="text-center p-2"
-                                    >
-                                        {{ !col.hasOwnProperty('value') ? col : col.value }}
-                                    </td>
-                                </ng-container>
-                                <ng-container *ngIf="id !== dataTableGenerateAll.length - 1">
-                                    <td
-                                        *ngFor="let col of row"
-                                        height="30"
-                                        class="text-center p-2 cursor-pointer"
-                                        (click)="handleViewDetailStatistic(col)"
-                                    >
-                                        {{ !col.hasOwnProperty('value') ? col : col.value }}
-                                    </td>
-                                </ng-container>
-                            </tr>
-                        </tbody>
-                    </table>
-                </perfect-scrollbar>
-            </div>
-        </div>
-        <div class="" *ngIf="modelCode == 2 && dataTableGenerateAll.length > 0">
-            <div class="col=12 mt-2 mrtable">
-                <!-- table-hover -->
-                <perfect-scrollbar class="scrollView" [config]="scrollbarConfig" style="height: calc(100vh - 18.5rem);" *ngIf="dataTableGenerateAll.length > 0">
-                    <table
-                        class="table-bordered table-striped"
-                        #exportTableCount
-                        id="exportTableCount"
-                    >
-                        <thead class="header-table-fix">
-                            <tr class="bg-primary">
-                                <th
-                                    *ngFor="let objectKey of objectData"
-                                    scope="col"
-                                    height="30"
-                                    class="text-center p-2"
+                                    {{ !col.hasOwnProperty('value') ? col : col.value }}
+                                </td>
+                            </ng-container>
+                            <ng-container *ngIf="id !== dataTableGenerateAll.length - 1">
+                                <td
+                                    *ngFor="let col of row"
+                                    
+                                    class="text-center p-2 {{ !col.hasOwnProperty('value') ? '' : 'cursor-pointer' }}"
+                                    (click)="handleViewDetailStatistic(col)"
                                 >
-                                    {{ objectKey }}
-                                </th>
-                            </tr>
-                        </thead>
-                        <tbody>
-                            <tr
-                                *ngFor="
-                                    let row of dataTableGenerateAll;
-                                    let id = index
-                                "
-                                [ngClass]="{
-                                    colTotal: id == dataTableGenerateAll.length - 1
-                                }"
-                            >
-                                <ng-container *ngIf="id === dataTableGenerateAll.length - 1">
-                                    <!-- Total Row -->
-                                    <td
-                                        *ngFor="let col of row"
-                                        height="30"
-                                        class="text-center p-2"
-                                    >
-                                        {{ !col.hasOwnProperty('value') ? col : col.value }}
-                                    </td>
-                                </ng-container>
-                                <ng-container *ngIf="id !== dataTableGenerateAll.length - 1">
-                                    <td
-                                        *ngFor="let col of row"
-                                        height="30"
-                                        class="text-center p-2 {{ !col.hasOwnProperty('value') ? '' : 'cursor-pointer' }}"
-                                        (click)="handleViewDetailStatistic(col)"
-                                    >
-                                        {{ !col.hasOwnProperty('value') ? col : col.value }}
-                                    </td>
-                                </ng-container>
-                            </tr>
-                        </tbody>
-                    </table>
-                </perfect-scrollbar>
-            </div>
+                                    {{ !col.hasOwnProperty('value') ? col : col.value }}
+                                </td>
+                            </ng-container>
+                        </tr>
+                    </tbody>
+                </table>
+            </perfect-scrollbar>
         </div>
-        <div class="mt-2" *ngIf="dataTableGenerateAll.length == 0">
-            <em class="not-found-content">{{
-                "global_not-found" | translate
-            }}</em>
-        </div>
-    <!-- </perfect-scrollbar> -->
+    </div>
+    <div class="mt-2" *ngIf="dataTableGenerateAll.length == 0">
+        <em class="not-found-content">{{
+            "global_not-found" | translate
+        }}</em>
+    </div>
 </div>
 
 <div

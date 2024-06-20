@@ -23,7 +23,6 @@
     <div class="card full-height">
         <div class="card-body">
             <h4 placement="bottom" ngbTooltip="{{admstrProced?.name}}"> {{admstrProced?.name}}
-                <!-- <h4 placement="bottom" ngbTooltip="{{documentDetail?.code}} - {{documentDetail?.name}}"> {{title | limit35}} -->
             </h4>
             <div class="row">
                 <div class="col-lg-6 col-md-6">
@@ -107,18 +106,8 @@
                     <div class="boxButton">
                         <button class="btn btn-primary mb-2" (click)="openGraph()"><em class="mdi mdi-brightness-7">&nbsp;</em>
                             {{"document-processing-process_id" | translate}}</button>
-                        <!-- <button class="btn btn-primary mb-2"><em class="mdi mdi-file-export"></em>
-                            {{"document-export-report" | translate}}</button> -->
                         <button class="btn btn-primary mb-2" (click)="downloadCriterial()"><em class="mdi mdi-file-export">&nbsp;</em>
                             {{"document-export-appraisal-minutes" | translate}}</button>
-                        <!-- <button *ngIf="documentDetail.status.code !== '8'" class="btn btn-danger mb-2" (click)="rejectDoc()"><em class="mdi mdi-close-circle"></em>
-                            {{"document-reject" | translate}}</button> -->
-                        <!-- <div *ngIf="processingStepStatus" class="row">
-                            <p class="col-form-p col-lg-4 col-md-4  ">{{'global_status' | translate}} :</p>
-                            <div class="col-lg-7 col-md-7 boxInput">
-                                <button [ngClass]="classStepStatusButton" title="Trạng thái" (click)="setStepStatus()" [disabled]="isDisabledStepStatusButton">{{stepStatusName}}</button>
-                            </div>
-                        </div> -->
                         <button *ngIf="processingStepStatus" [ngClass]="classStepStatusButton" title="Trạng thái" (click)="setStepStatus()" [disabled]="isDisabledStepStatusButton">{{stepStatusName}}</button>    
                         <ng-container *ngFor="let item of buttonRender">
                             <button *ngIf="showTab && moverName == assignee" class="btn btn-primary mb-2 butRender"

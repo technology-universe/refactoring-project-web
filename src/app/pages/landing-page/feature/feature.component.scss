@@ -62,6 +62,21 @@ $content-selector: '~ .content > section';
   min-width: #{$tab-count * 60px};
   input[name='tab-control'] {
     display: none;
+    
+    @include tabs {
+      > label {
+        cursor: default;
+        color: $accent;
+
+        svg {
+          fill: $accent;
+        }
+
+        @media (max-width: map-get($breakpoints, small)) {
+          background: rgba(0, 0, 0, 0.08);
+        }
+      }
+    }
   }
 
   .content section h2,
@@ -189,23 +204,6 @@ $content-selector: '~ .content > section';
         background-repeat: no-repeat;
         background-position: center;
         padding-bottom: 28rem;
-      }
-    }
-  }
-
-  input[name='tab-control'] {
-    @include tabs {
-      > label {
-        cursor: default;
-        color: $accent;
-
-        svg {
-          fill: $accent;
-        }
-
-        @media (max-width: map-get($breakpoints, small)) {
-          background: rgba(0, 0, 0, 0.08);
-        }
       }
     }
   }

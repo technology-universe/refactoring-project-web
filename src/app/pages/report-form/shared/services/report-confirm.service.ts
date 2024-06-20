@@ -61,9 +61,6 @@ export class ReportConfirmService {
         return this.http.put(url,data);
     }
     deleteReportConfirm(code: string, subCode: string, data:any) {
-        const url = this.reportConfirmAPI.concat(LayerConstant.ENTERPRISE_POST_UPDATE_LIST_STATUS)
-        .replace('{extraCode}',code)
-        .replace('/{extraSubCode}',subCode == null || !subCode ? '' : "/"+ subCode)
-        return this.http.put(url,data);
+        return this.updateListStatusReportConfirm(code, subCode, data);
     }
 }

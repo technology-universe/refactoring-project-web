@@ -29,7 +29,6 @@
                 <td>{{ calcOrderNum(i) }}</td>
                 <td
                   class="text-break"
-                  scope="col"
                   *ngFor="let objField of listObjField"
                 >
                   {{ objField?.name }} {{ item }}
@@ -55,7 +54,6 @@
                 <td>{{ calcOrderNum(i) }}</td>
                 <td
                   class="text-break"
-                  scope="col"
                   *ngFor="let objField of listObjField"
                 >
                   <app-content-view

@@ -259,7 +259,7 @@ export class LayerFormDetailCreateComponent implements OnInit {
         }
         // add value combobox type
         this.controls.forEach(control => {
-            for (const [key, value] of Object.entries(reqObjectData)) {
+            for (const [key] of Object.entries(reqObjectData)) {
                 if (control.code.toLowerCase() === key.toLocaleLowerCase()) {
                     if (control.componentUI === "Combobox(SingleChoice)") {
                         reqObjectData[key] = { code: reqObjectData[key] };

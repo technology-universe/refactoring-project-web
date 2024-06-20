@@ -33,10 +33,6 @@ td {
 .group-infor {
     max-height: 45vh !important;
 
-    perfect-scrollbar {
-        max-height: calc(45vh - 6rem) !important;
-    }
-
     table {
         max-height: calc(45vh - 6rem) !important;
     }

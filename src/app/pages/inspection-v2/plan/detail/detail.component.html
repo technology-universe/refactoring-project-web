@@ -6,7 +6,7 @@
         title="{{ 'global_back' | translate }}"
         (click)="handleBack()"
       >
-        <i class="mdi mdi-keyboard-backspace"></i>
+        <em class="mdi mdi-keyboard-backspace"></em>
       </button>
     </h3>
     <nav class="breadcrumb-nav" aria-label="breadcrumb">
@@ -66,11 +66,6 @@
                     <tr *ngFor="let item of attachFiles; index as i">
                       <th class="text-center">{{ i + 1 }}</th>
                       <td class="text-center">
-                        <!-- <a
-                          (click)="handleOpenDocViewer(item.fileURL)"
-                          class="btn btn-action"
-                          ><em class="mdi mdi-eye text-success"></em
-                        ></a> -->
                         <a
                           *ngIf="item.fileURL"
                           href="{{ item.fileURL }}"
