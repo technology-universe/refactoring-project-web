@@ -54,8 +54,8 @@ export class LetterApplicantManagementComponent implements OnInit {
   sortOrder: string = 'desc';
 
   // delete modal
-  title: string = 'letter_management-letter_management-delete-title';
-  subTitle: string = 'letter_management-letter_management-delete-content';
+  title: string = 'letter_management-letter_applicant_management-delete-title';
+  subTitle: string = 'letter_management-letter_applicant_management-delete-content';
   modalType: string = 'delete';
 
   //#endregion
