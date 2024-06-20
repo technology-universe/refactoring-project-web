@@ -130,12 +130,12 @@ export class LoginComponent implements OnInit {
           if (!this.checkValidRedirectUrl(this.redirectUrl))
             this.redirectUrl = SystemRoutingEnum.HOME;
           const data = result.data as LoginSuccessDataModel;
-          const userId = data.user.id;
-          const isFirst = data.user.isFirst;
+          const userId = data.user?.id;
+          const isFirst = data.user?.isFirst;
           const loginSession = new Date().getTime();
 
           CacheAll.setCookie(CacheConst.USER_ID, userId, 0);
-          CacheAll.setCookie(CacheConst.USER_IMAGE, data.user.avatarUrl, 0);
+          CacheAll.setCookie(CacheConst.USER_IMAGE, data.user?.avatarUrl, 0);
           CacheAll.setCookie(CacheConst.USER_SESSION, loginSession + '', 0);
           CacheAll.setCookie(CacheConst.USER_TOKEN, data.accessToken, 0);
           CacheAll.setCookie(
@@ -226,12 +226,12 @@ export class LoginComponent implements OnInit {
           if (!this.checkValidRedirectUrl(this.redirectUrl))
             this.redirectUrl = SystemRoutingEnum.HOME;
           const data = result.data as LoginSuccessDataModel;
-          const userId = data.user.id;
-          const isFirst = data.user.isFirst;
+          const userId = data.user?.id;
+          const isFirst = data.user?.isFirst;
           const loginSession = new Date().getTime();
 
           CacheAll.setCookie(CacheConst.USER_ID, userId, 0);
-          CacheAll.setCookie(CacheConst.USER_IMAGE, data.user.avatarUrl, 0);
+          CacheAll.setCookie(CacheConst.USER_IMAGE, data.user?.avatarUrl, 0);
           CacheAll.setCookie(CacheConst.USER_SESSION, loginSession + '', 0);
           CacheAll.setCookie(CacheConst.USER_TOKEN, data.accessToken, 0);
           CacheAll.setCookie(

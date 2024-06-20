@@ -263,7 +263,7 @@ export class CreateComponent implements OnInit {
 
     // // remove members
     removeMember(data: TeamMembersModelShow) {
-        let index = this.showTeamSupervisors.findIndex(s => s.user.id == data.user.id)
+        let index = this.showTeamSupervisors.findIndex(s => s.user?.id == data.user?.id)
         this.showTeamSupervisors.splice(index, 1)
     }
 

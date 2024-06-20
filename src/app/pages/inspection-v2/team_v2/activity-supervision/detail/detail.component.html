@@ -59,12 +59,12 @@
                                     <tbody>
                                         <tr *ngFor="let data of showTeamSupervisors">
                                             <td class="pl-3">
-                                                <p class="title">{{data.user.lastName}} {{data.user.firstName}}</p>
+                                                <p class="title">{{data.user?.lastName}} {{data.user?.firstName}}</p>
                                                 <p class="row">
                                                     <span class="col-12">
                                                         <span>{{'Email' | translate}}:</span> 
-                                                        <ng-container *ngIf="data.user.email; else elseTemplate">
-                                                            {{data.user.email}}
+                                                        <ng-container *ngIf="data.user?.email; else elseTemplate">
+                                                            {{data.user?.email}}
                                                         </ng-container>
                                                         <ng-template #elseTemplate>
                                                             <span class="not-found-content">{{'global_no-infor' | translate}} </span>
@@ -72,8 +72,8 @@
                                                     </span>
                                                     <span class="col-12">
                                                         <span>{{'Phòng ban' | translate}}:</span> 
-                                                        <ng-container *ngIf="data.user.department; else elseTemplate1">
-                                                            {{data.user.department.name}}
+                                                        <ng-container *ngIf="data.user?.department; else elseTemplate1">
+                                                            {{data.user?.department.name}}
                                                         </ng-container>
                                                         <ng-template #elseTemplate1>
                                                             <span class="not-found-content">{{'global_no-infor' | translate}}</span>
@@ -81,7 +81,7 @@
                                                     </span>
                                                 </p>
                                             </td>
-                                            <td class="text-center">{{data.position.name}}</td>
+                                            <td class="text-center">{{data.position?.name}}</td>
                                         </tr>
                                     </tbody> 
                                 </table>
