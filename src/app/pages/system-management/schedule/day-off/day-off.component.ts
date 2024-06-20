@@ -214,7 +214,7 @@ export class DayOffComponent implements OnInit {
   }
 
   formatIndex(i: number) :number{
-    let index = 0 as number;
+    let index = 0;
     if (this.page == 1) index = i + 1;
     if (this.page > 1) index = (this.page - 1) * 10 + i + 1;
     return index;

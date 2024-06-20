@@ -21,7 +21,7 @@ export class MainComponent implements OnInit {
   }
 
   onSelectedObjClass(data: ObjClassEvent) {
-    this.selectedObjClass = data.objClass as LayerListModel;
+    this.selectedObjClass = data.objClass;
     this.publishEventToCriteria(this.selectedObjClass);
   }
 

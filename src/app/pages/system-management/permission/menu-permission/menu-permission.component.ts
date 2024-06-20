@@ -156,7 +156,7 @@ export class MenuPermissionComponent implements OnInit {
     );
 
     node.data.allowDelete =
-      node.data.allowDelete === false
+      !node.data.allowDelete
         ? node.data.allowDelete
         : node.data?.allowPerm != 0 && node.data?.allowPerm != 2;
     listSelectedNode.push(node);
@@ -525,11 +525,11 @@ export class MenuPermissionComponent implements OnInit {
       total.push(current);
       if (current.children?.length) this.flatArrayUnselectEvent(current, total);
       current.data.allowDelete =
-        current.data.allowDelete === false
+        !current.data.allowDelete
           ? current.data.allowDelete
           : current.data?.allowPerm != 0 && current.data?.allowPerm != 2;
       node.data.allowDelete =
-        node.data.allowDelete === false
+        !node.data.allowDelete
           ? node.data.allowDelete
           : current.data.allowDelete;
       return total;

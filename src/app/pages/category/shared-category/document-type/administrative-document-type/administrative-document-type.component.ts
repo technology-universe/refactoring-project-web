@@ -69,7 +69,7 @@ export class AdministrativeDocumentTypeComponent implements OnInit {
             let result = rs as ApiReturnModel;
             if (result.code == 0) {
                 this.allAdministrativeDocumentTypes = result.data;
-                if (this.isSearch == false) {
+                if (!this.isSearch) {
                     this.listAdmstrDocTypeSync = this.allAdministrativeDocumentTypes
                 }
             } else {

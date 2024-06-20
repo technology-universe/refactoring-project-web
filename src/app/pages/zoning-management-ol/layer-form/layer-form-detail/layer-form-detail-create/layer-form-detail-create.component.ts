@@ -410,7 +410,7 @@ export class LayerFormDetailCreateComponent implements OnInit {
         this.subTitleDelete = data.subTitleDelete;
         this.formCall = data.formCall;
         this.initFormGroup(this.layerFields);
-        this.isCreatePage = data.isCreatePage === 1 ? true : false;
+        this.isCreatePage = data.isCreatePage === 1;
         this.objClass = data.layerCode;
         this.currentObjClass = data.currentObjClass;
     }

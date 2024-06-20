@@ -421,7 +421,7 @@ export class FormReportDesignComponent implements OnInit {
   onEditField(id) {
     if (id) {
       const editField = this.currentObjFields.find(element => element.code === id);
-      const data = (editField as ReportFormFieldsModel).inputField;
+      const data = editField.inputField;
       this.selectedDataType = { name: editField.name, code: editField.dataType };
       if (data) {
         this._actionModal.open(data, null, null, "update", id, this.reportFormService.convertToNumber(editField.seqNum));

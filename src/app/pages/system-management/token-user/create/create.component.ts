@@ -122,7 +122,7 @@ export class CreateComponent implements OnInit {
           "phone": this.userDetail.phone ? this.userDetail.phone : "",
           "email": this.userDetail.email ? this.userDetail.email : "",
           "note": this.userDetail.not ? this.userDetail.not : "",
-          "status": parseInt(this.userDetail.status) ? true : false,
+          "status": !!parseInt(this.userDetail.status),
         });
       } else {
         if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);

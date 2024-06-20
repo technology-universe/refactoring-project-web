@@ -387,7 +387,7 @@ export class DetailComponent implements OnInit {
             id: this.dataId
         }
 
-        if (isCreatePage == true) {
+        if (isCreatePage) {
             this.create(data, type);
         }
         else {

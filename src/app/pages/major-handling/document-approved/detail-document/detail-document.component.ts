@@ -92,7 +92,7 @@ export class DetailDocumentComponent implements OnInit {
     this.getDocumentID(this.selectedDocumentId);
     this.getListButton();
     this.documentService.refesDocumentDetailObservable.subscribe(res => {
-      if (res == true) {
+      if (res) {
         this.getDocumentID(this.selectedDocumentId);
       }
     });

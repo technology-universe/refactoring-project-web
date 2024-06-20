@@ -1039,13 +1039,13 @@ export class MapService {
       polygon.getType() === DrawType.Polygon
     ) {
       const turfLineString = turf.lineString(
-        (lineString as LineString).getCoordinates()
+        lineString.getCoordinates()
       );
       const turfPolygon = turf.polygon((polygon as Polygon).getCoordinates());
       isInside = turf.booleanWithin(turfLineString, turfPolygon);
     } else {
       const turfLineString = turf.lineString(
-        (lineString as LineString).getCoordinates()
+        lineString.getCoordinates()
       );
       const turfMultiPolygon = turf.multiPolygon(
         (polygon as MultiPolygon).getCoordinates()

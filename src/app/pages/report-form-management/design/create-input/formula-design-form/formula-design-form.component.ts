@@ -189,7 +189,7 @@ export class FormulaDesignFormComponent implements OnInit {
   //#region Event
 
   handleSelectedObjClass(data: ObjClassEvent) {
-    this.selectedObjClass = data.objClass as LayerListModel;
+    this.selectedObjClass = data.objClass;
     this.publishEventToObjFieldConfig(this.selectedObjClass);
   }
 

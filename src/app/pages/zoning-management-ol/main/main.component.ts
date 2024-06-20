@@ -329,7 +329,7 @@ export class MainComponent implements AfterViewInit {
     const scaleLineControl = this.mapService.initScaleLine(scaleLineHTMLElement);
     this._map.addControl(scaleLineControl);
 
-    const innerScaleLineHTMLElement = scaleLineHTMLElement.querySelector('.ol-scale-line-inner') as HTMLElement;
+    const innerScaleLineHTMLElement = scaleLineHTMLElement.querySelector<HTMLElement>('.ol-scale-line-inner');
     this.mapService.setStyleScaleLine(innerScaleLineHTMLElement);
 
     this._userPosition = this.mapService.initTrackPosition(this._view);
@@ -941,7 +941,7 @@ export class MainComponent implements AfterViewInit {
         sidebar.style.position = 'relative';
         sidebar.style.zIndex = '10002';
       }
-      const captureScreen = document.querySelector('.wrapper-crop-screen .overlay') as HTMLElement;
+      const captureScreen = document.querySelector<HTMLElement>('.wrapper-crop-screen .overlay');
       if (captureScreen) {
         captureScreen.style.cursor = 'crosshair';
       }

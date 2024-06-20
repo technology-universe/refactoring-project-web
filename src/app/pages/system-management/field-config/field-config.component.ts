@@ -19,7 +19,7 @@ export class FieldConfigComponent implements OnInit {
   }
 
   onSelectedObjClass(data: ObjClassEvent) {
-    this.selectedObjClass = data.objClass as LayerListModel;
+    this.selectedObjClass = data.objClass;
     this.publishEventToObjFieldConfig(this.selectedObjClass);
   }
 

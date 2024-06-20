@@ -247,7 +247,7 @@ export class FuncModulePermissionComponent implements OnInit {
     listNode?.forEach((node) => {
       node.data[fieldCode] = isChecked;
       this.listChangedPermissionObjClass.push(node.data);
-      const listChildNode = node.children as TreeNode<ObjClassModel>[];
+      const listChildNode = node.children;
 
       listChildNode?.forEach((childNode) => {
         childNode.data[fieldCode] = isChecked;
@@ -498,7 +498,7 @@ export class FuncModulePermissionComponent implements OnInit {
     const parentNode = currentNode.parent;
     const parentNodeIndex = this.displayRowIndex(parentNode, tt);
 
-    const listChildNode = parentNode.children as TreeNode<ObjClassModel>[];
+    const listChildNode = parentNode.children;
     const childIndex = listChildNode.findIndex(
       (node) =>
         node.data?.code === currentNode.data?.code &&

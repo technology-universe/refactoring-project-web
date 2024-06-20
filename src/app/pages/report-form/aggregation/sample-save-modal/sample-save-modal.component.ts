@@ -191,7 +191,7 @@ export class SampleSaveModalComponent implements OnInit {
     });
   }
   getValue() {
-    let data = this.checklist.filter(item => item.isSelected == true)
+    let data = this.checklist.filter(item => item.isSelected)
     if(data){
       this.typeReport= data[0]?.code
     }

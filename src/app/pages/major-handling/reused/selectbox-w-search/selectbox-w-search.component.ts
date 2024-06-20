@@ -82,7 +82,7 @@ export class SelectboxWSearchForDocComponent implements OnInit {
   searchData(key: string) {
     this.showingData = [];
     for (let item of this.dataBox) {
-      let name =  item?.lastName + ' ' + item?.firstName  as string;
+      let name =  item?.lastName + ' ' + item?.firstName;
       if (name.toLowerCase().includes(key.toLowerCase())) this.showingData.push(item);
     }
   }

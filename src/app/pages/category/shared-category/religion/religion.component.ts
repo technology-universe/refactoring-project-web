@@ -70,7 +70,7 @@ export class ReligionComponent implements OnInit {
             let result = data as ApiReturnModel
             if (result.code === 0) {
                 this.listReligion = result['data']
-                if (this.isSearch == false) {
+                if (!this.isSearch) {
                     this.listReligionSync = this.listReligion
                 }
             }

@@ -138,7 +138,7 @@ export class CreateComponent implements OnInit {
         if (!this.isCreatePage && this.planId) {
             this.loadData();
         } else {
-            const currentYearString: String = (new Date()).getFullYear().toString();
+            const currentYearString = (new Date()).getFullYear().toString();
             let currentYear: YearModel = this.years.find(x => x.year == currentYearString)
 
             this.actionFormGroup.patchValue({

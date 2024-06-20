@@ -493,7 +493,7 @@ export class AutoFormProcessDynamic {
     let isValidData = true;
     let invalidFields = [];
     for (const value of Object.values(data)) {
-      let _value = value as any;
+      let _value = value;
       if (
         (_value.required == 1 || _value.required == 3) &&
         ((typeof _value.value != 'number' && !_value.value) ||

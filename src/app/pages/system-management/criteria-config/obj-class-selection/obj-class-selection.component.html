@@ -20,7 +20,7 @@
                                 (click)="onSelect(layer)">
                                 <td class="row">
                                     <div class="col-2">
-                                        <img *ngIf="checkAvatarUrl(layer.iconUrl) === true" src="{{layer.iconUrl}}" class="img-fluid layerlist-img" alt="">
+                                        <img *ngIf="checkAvatarUrl(layer.iconUrl)" src="{{layer.iconUrl}}" class="img-fluid layerlist-img" alt="">
                                         <span *ngIf="checkAvatarUrl(layer.iconUrl) === false" class="avatar-title">
                                             <em class="{{layer.iconUrl}} text-dark display-4"></em>
                                         </span>

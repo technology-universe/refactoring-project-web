@@ -1,13 +1,10 @@
-import { Component, OnInit,Input, Output, EventEmitter, ViewChild } from '@angular/core';
+import { Component, OnInit,Output, EventEmitter, ViewChild } from '@angular/core';
 import { NgbModal, ModalDismissReasons, NgbModalRef } from '@ng-bootstrap/ng-bootstrap';
 import { ToastrService } from 'ngx-toastr';
 import { TranslateService } from '@ngx-translate/core';
 import { ApiReturnModel } from '@shared/models/global.model';
-import { RoleModel } from "@shared/models/auth.model";
-import { FormControl, FormGroup, Validators } from '@angular/forms';
+import { FormGroup } from '@angular/forms';
 import { AuthService } from '@app/core/services/auth/auth.service';
-import { NavigationEnd, Router } from '@angular/router';
-import { LgspService } from '@app/pages/system-management/shared/services/lgsp.service';
 import { LayerListService } from '@app/core/services/layerlist/layerlist.service';
 import { DepartmentModel, LayerListModel } from '@app/shared/models/layerlist.model';
 import { AdmstrProcedService } from '@app/pages/category/shared/services/admstr-proced.service';
@@ -281,7 +278,7 @@ export class ConfigModalComponent implements OnInit {
   searchObjClassData(key: string){
     this.showObjData = [];
     for (let item of this.listObjClass){
-      let name = this.removeAccents(item.name) as string;
+      let name = this.removeAccents(item.name);
       if (name.toLowerCase().includes(this.removeAccents(key.toLowerCase()))) 
         this.showObjData.push(item);
     }
@@ -289,7 +286,7 @@ export class ConfigModalComponent implements OnInit {
   searchDepartmentData(key: string){
     this.showDepData = [];
     for (let item of this.listDepartment){
-      let name = this.removeAccents(item.name) as string;
+      let name = this.removeAccents(item.name);
       if (name.toLowerCase().includes(this.removeAccents(key.toLowerCase()))) 
         this.showDepData.push(item);
     }

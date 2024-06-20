@@ -127,7 +127,7 @@ export class TeamComponent implements OnInit {
     }
     if (this.selectedField?.code) { 
       extendUrl += `&fieldsCode=${this.selectedField.code}`
-    };
+    }
     this.loadData(this.page, this.pageSize, this.sort, this.sortBy, this.searchKey, extendUrl);
   }
 
@@ -139,7 +139,7 @@ export class TeamComponent implements OnInit {
     }
     if (this.selectedField?.code) { 
       extendUrl += `&fieldsCode=${this.selectedField.code}`
-    };
+    }
     this.loadData(this.page, this.pageSize, this.sort, this.sortBy, this.searchKey, extendUrl);
   }
 

@@ -171,7 +171,7 @@ export class EntManagementComponent implements OnInit {
   }
 
   onApproval($event){
-    let isApproval = $event.accept == "1" ? true : false;
+    let isApproval = $event.accept == "1";
     this.approvalModal.close();
     this.entService.acceptEnterpriseUser($event).subscribe(rs => {
       let result = rs as ApiReturnModel;

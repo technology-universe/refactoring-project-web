@@ -88,8 +88,8 @@ export class SelectboxMultiChoiceFieldComponent implements OnInit {
   searchData(key: string){
     this.showingData = [];
     for (let item of this.dropdownData){
-      let name = item.name as string;
-      let code = item.code as string;
+      let name = item.name;
+      let code = item.code;
 
       if (name.toLowerCase().includes(key.toLowerCase()) || 
           code.toLowerCase().includes(key.toLowerCase())) this.showingData.push(item);

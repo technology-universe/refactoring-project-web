@@ -135,10 +135,10 @@ export class CreateDigitizedRecordComponent implements OnInit {
     if(this.fileUrl && (!this.fileAttach || this.fileAttach.trim() == "")){
       check = false;
     }
-    if (requirementData.isValid && check == true) {
+    if (requirementData.isValid && check) {
       this.handleCreate();
     } else {
-      if(check == false){
+      if(!check){
         requirementData.invalidFields.push('Tên file đính kèm');
       }
       let fields = requirementData.invalidFields.join(', ');

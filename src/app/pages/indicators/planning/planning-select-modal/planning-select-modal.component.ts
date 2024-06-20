@@ -58,7 +58,7 @@ export class PlanningSelectModalComponent implements OnInit {
       if (result.code == 0) {
         this.years = result.data;
 
-        let currentYearString: String = (new Date()).getFullYear().toString();
+        let currentYearString = (new Date()).getFullYear().toString();
         let currentYearModel = this.years.find(x => x.year == currentYearString);
         if(currentYearModel) {
           this.year = currentYearModel.year;

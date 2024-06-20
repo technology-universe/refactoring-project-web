@@ -70,7 +70,7 @@ export class EthnicComponent implements OnInit {
             let result = data as ApiReturnModel
             if (result.code === 0) {
                 this.listEthnic = result['data']
-                if (this.isSearch == false) {
+                if (!this.isSearch) {
                     this.listEthnicSync = this.listEthnic
                 }
             }

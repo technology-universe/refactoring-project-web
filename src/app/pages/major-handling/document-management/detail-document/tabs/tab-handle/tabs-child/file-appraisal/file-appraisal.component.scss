@@ -40,7 +40,7 @@ $b: 1;
     } @else if $i == 6 {
         background-color: hsla(0, 89%, 62%, $opa);
     } @else {
-        background-color: hsla(220, 100%, 59%, $opa);;
+        background-color: hsla(220, 100%, 59%, $opa);
     }
 }
 @for $i from 0 through 8 {

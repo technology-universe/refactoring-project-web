@@ -73,7 +73,7 @@ export class DetailDocumentComponent implements OnInit {
     });
 
     this._activatedRoute.queryParams.subscribe((queryParams) => {
-      this.isAssigned = queryParams?.isAssigned === 'true' ? true : false;
+      this.isAssigned = queryParams?.isAssigned === 'true';
     });
   }
 

@@ -7,12 +7,12 @@
     </div>
     <div class="modal-body bg-white">
         <div *ngIf="!isViewer" class="mb-2 custom-file">
-            <ng-container *ngIf="multiple === true">
+            <ng-container *ngIf="multiple">
                 <input type="file" class="form-control mb-2 custom-file-input"
                 [attr.accept] = "acceptFilesInput"
                 multiple (change)="onFileSelected($event)">
             </ng-container>
-            <ng-container *ngIf="multiple === false">
+            <ng-container *ngIf="!multiple">
                 <input type="file" class="form-control mb-2 custom-file-input"
                 [attr.accept] = "acceptFilesInput"
                 [attr.value] = "inputValue"

@@ -289,7 +289,7 @@ export class CreateComponent implements OnInit {
             let checkAdmstrProcedSector = this.listAdmstrProcedSector.some(function (el) {
                 return el.code == sele[i].code;
             });
-            if (checkAdmstrProcedSector == true) {
+            if (checkAdmstrProcedSector) {
                 admstrProcedSectorsValue.push(sele[i])
             }
             else {

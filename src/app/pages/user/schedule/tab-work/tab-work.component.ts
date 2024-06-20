@@ -81,7 +81,7 @@ export class TabWorkComponent implements OnInit {
       shiftM: new ShowingScheduleModel,
       shiftA: new ShowingScheduleModel,
       shiftE: new ShowingScheduleModel
-    };;
+    };
     let dataCN = {
       dayOfWeek: 1,
       shiftM: new ShowingScheduleModel,

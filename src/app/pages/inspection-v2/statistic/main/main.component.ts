@@ -350,7 +350,7 @@ export class MainComponent implements OnInit {
 
     onChangeStatisticType($event) {
         this.selectionStatisticCode = parseInt($event.target.value);
-        this.isShowInspectionReport = this.selectionStatisticCode == 2 ? true : false;
+        this.isShowInspectionReport = this.selectionStatisticCode == 2;
     }
 
     onChangeInspectionType($event) {
@@ -371,8 +371,8 @@ export class MainComponent implements OnInit {
         if(this.dataExportReport !== null && this.dataExportReport !== undefined){
             
            try {
-            const headers = [...this.getDistinctYears(this.dataExportReport)];; // Hàm này sẽ trả về một mảng các năm duy nhất.
-            const districts = [...this.getUniqueDistricts(this.dataExportReport)];; // Hàm này sẽ trả về một mảng các huyện duy nhất.
+            const headers = [...this.getDistinctYears(this.dataExportReport)]; // Hàm này sẽ trả về một mảng các năm duy nhất.
+            const districts = [...this.getUniqueDistricts(this.dataExportReport)]; // Hàm này sẽ trả về một mảng các huyện duy nhất.
             
             let wb = new Workbook();
             let worksheet = wb.addWorksheet('sheet 1');

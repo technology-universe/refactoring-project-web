@@ -54,7 +54,7 @@ export class DatabaseComponent implements OnInit {
         this.sort = data.sort ? data.sort : "desc";
         this.sortBy = data.sortBy ? data.sortBy : "createdAt";
         this.fromDate = data.fromDate ? data.fromDate : DateLib.beforeToDate(7, "YYYYMMDD");
-        this.toDate = data.toDate ? data.toDate :   DateLib.afterToDate(1, "YYYYMMDD");;
+        this.toDate = data.toDate ? data.toDate :   DateLib.afterToDate(1, "YYYYMMDD");
         this.filterMode = data.filter ? data.filter : "week";
         this.selectionObjClassToFilter.code = data.code ? data.code : "";
         this.selectionObjClassToFilter.subCode = data.subCode ? data.subCode : "";

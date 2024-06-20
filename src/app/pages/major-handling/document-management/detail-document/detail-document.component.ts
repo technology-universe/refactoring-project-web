@@ -91,7 +91,7 @@ export class DetailDocumentComponent implements OnInit {
     this.getDocumentID(this.selectedDocumentId);
     this.getListButton();
     this.documentService.refesDocumentDetailObservable.subscribe(res => {
-      if (res == true) {
+      if (res) {
         this.getDocumentID(this.selectedDocumentId);
       }
     })
@@ -253,7 +253,7 @@ export class DetailDocumentComponent implements OnInit {
         if (this.processingStepStatus) {
           this.stepStatusId = result.data[0].id;
           this.stepStatusName = this.processingStepStatus[processingStepStatusCode];
-          this.isDisabledStepStatusButton = (processingStepStatusCode === 1) ? true : false; // (*) // button Trạng thái
+          this.isDisabledStepStatusButton = processingStepStatusCode === 1; // (*) // button Trạng thái
           this.classStepStatusButton = (processingStepStatusCode === 0) ? "btn btn-danger mb-2 btn-status" : "btn btn-success mb-2 btn-status"; 
           // (*) disable Trình lãnh đạo phòng button.
         } else {

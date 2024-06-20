@@ -295,7 +295,7 @@ export class UserPermissionComponent implements OnInit {
         'lastName',
         mode ? 'asc' : 'desc'
       );
-      this.ascInfo = mode ? false : true;
+      this.ascInfo = mode;
       this.ascCheck = false;
     } else {
       const ids = this.userInPermGroup.map((item) => item.user.id);
@@ -305,7 +305,7 @@ export class UserPermissionComponent implements OnInit {
         'id',
         mode ? 'desc' : 'asc'
       );
-      this.ascCheck = mode ? false : true;
+      this.ascCheck = mode;
       this.ascInfo = false;
     }
   }

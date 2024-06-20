@@ -101,8 +101,8 @@ export class SelectboxMultiChoiceV1Component implements OnInit {
   searchData(key: string){
     this.showingData = [];
     for (let item of this.dropdownData){
-      let name = item.name as string;
-      let businessCode = item.businessCode as string;
+      let name = item.name;
+      let businessCode = item.businessCode;
       if (name?.toLowerCase()?.includes(key?.toLowerCase()) || businessCode?.toLowerCase()?.includes(key?.toLowerCase())) this.showingData.push(item);
     }
   }

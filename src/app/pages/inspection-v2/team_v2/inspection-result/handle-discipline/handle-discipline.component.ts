@@ -319,7 +319,7 @@ export class HandleDisciplineComponent implements OnInit {
         this.userService.getListUsers("").subscribe(rs => {
             let result = rs as ApiReturnModel;
             if (result.code == 0) {
-                this.listUsers = this.transformUserDataForSelectBox(result.data) as UserListModel[];
+                this.listUsers = this.transformUserDataForSelectBox(result.data);
                 
             } else {
               if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);

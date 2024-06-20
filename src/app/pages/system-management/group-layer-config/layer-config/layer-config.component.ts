@@ -99,7 +99,7 @@ export class LayerConfigComponent implements OnInit {
   }
 
   async handleChangeTab($event) {
-    this.isShow = $event.nextId == ActionType.Show ? true : false;
+    this.isShow = $event.nextId == ActionType.Show;
   }
 
   handleAction(action: any) {

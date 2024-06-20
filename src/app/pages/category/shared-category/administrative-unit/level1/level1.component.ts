@@ -84,7 +84,7 @@ export class Level1Component implements OnInit {
             let result = data as ApiReturnModel
             if (result.code === 0) {
                 this.listProvince = result['data']
-                if (this.isSearch == false) {
+                if (!this.isSearch) {
                     this.listProvinceSync = this.listProvince
                 }
             }

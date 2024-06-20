@@ -795,7 +795,7 @@ export class ResultAppraisalComponent implements OnInit {
       this.updateContent = this.translate.instant("popup-editor-sync_enterprise_DPI_confirm").replace("{code}", this._data.code);
       this._confirmSync.open(this._data.code);
       this._isShowConfirmInputModal = false;
-    };
+    }
   }
   submitSync($event) {
     let code = "";

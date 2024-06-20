@@ -76,7 +76,7 @@ export class SectorComponent implements OnInit {
             let result = data as ApiReturnModel
             if (result.code === 0) {
                 this.listSector = result['data']
-                if (this.isSearch == false) {
+                if (!this.isSearch) {
                     this.listSectorSync = this.listSector
                 }
             }

@@ -137,7 +137,7 @@ export class TeamV2Component implements OnInit {
     }
     if (this.selectedPlan?.code) { 
       extendUrl += `&planCode=${this.selectedPlan.code}`
-    };
+    }
     this.extendUrl = extendUrl;
     this.loadData(this.page, this.pageSize, this.sort, this.sortBy, this.searchKey, extendUrl);
   }
@@ -150,7 +150,7 @@ export class TeamV2Component implements OnInit {
     }
     if (this.selectedPlan?.code) { 
       extendUrl += `&planCode=${this.selectedPlan.code}`
-    };
+    }
     this.extendUrl = extendUrl;
     this.loadData(this.page, this.pageSize, this.sort, this.sortBy, this.searchKey, extendUrl);
   }

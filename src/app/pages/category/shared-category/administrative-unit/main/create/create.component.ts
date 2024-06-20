@@ -2,8 +2,7 @@ import { Component, OnInit, Input, Output, EventEmitter, ViewChild } from '@angu
 import { NgbModal, ModalDismissReasons, NgbModalRef } from '@ng-bootstrap/ng-bootstrap';
 import { ToastrService } from 'ngx-toastr';
 import { TranslateService } from '@ngx-translate/core';
-import { PerfectScrollbarConfigInterface } from 'ngx-perfect-scrollbar';
-import { ApiReturnModel, ShapeModel, MapClickedModel } from '@shared/models/global.model';
+import { ApiReturnModel } from '@shared/models/global.model';
 import { AuthService } from '@core/services/auth/auth.service';
 import { FormControl, FormGroup, Validators } from '@angular/forms';
 import { BasicService } from '@app/core/services/basic/basic.service';
@@ -134,7 +133,7 @@ export class CreateComponent implements OnInit {
   async open(data:any,provinceCode:string,districtCode:string,type:string, active:string){
     this.data = data;
     this.active = active;
-    this.isCreateModal = type == 'create' ? true : false;
+    this.isCreateModal = type == 'create';
     if(provinceCode){
       await this.getListProvince();
     }

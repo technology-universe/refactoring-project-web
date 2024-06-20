@@ -503,4 +503,4 @@ export class IndustrialClusterEnt {
   };
   createdAt: string;
   updatedAt: string;
-};
+}

@@ -60,7 +60,7 @@ export class GenderComponent implements OnInit {
             let result = rs as ApiReturnModel;
             if (result.code == 0) {
                 this.allGenders = result.data;
-                if (this.isSearch == false) {
+                if (!this.isSearch) {
                     this.listGenderSync = this.allGenders
                 }
             } else {

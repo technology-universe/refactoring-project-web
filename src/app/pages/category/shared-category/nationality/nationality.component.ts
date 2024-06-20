@@ -60,7 +60,7 @@ export class NationalityComponent implements OnInit {
             let result = rs as ApiReturnModel;
             if (result.code == 0) {
                 this.allNationalitys = result.data;
-                if (this.isSearch == false) {
+                if (!this.isSearch) {
                     this.listNationalitySync = this.allNationalitys
                 }
             } else {

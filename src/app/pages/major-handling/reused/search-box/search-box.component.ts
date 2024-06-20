@@ -19,7 +19,7 @@ export class SearchBoxDocumentComponent implements OnInit {
   districtName: any[] = [];
   wardNames: any[] = [];
   department: department[] = [];
-  selectionDistrict: string = '';;
+  selectionDistrict: string = '';
   selectionWard: string = null;
   selectionDepartmant: string;
   selectionFromDate: string = null;

@@ -115,7 +115,7 @@ export class CreateModalComponent implements OnInit {
           startDate: (tokenInfo.startDate) ? tokenInfo.startDate : '',
           expiredDate: (tokenInfo.expiredDate) ? tokenInfo.expiredDate : '',
           note: (tokenInfo.note) ? tokenInfo.note : '',
-          status: (parseInt(tokenInfo.statusCode)) ? true : false
+          status: !!parseInt(tokenInfo.statusCode)
         });
 
       } else {

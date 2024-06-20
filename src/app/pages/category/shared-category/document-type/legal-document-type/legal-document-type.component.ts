@@ -69,7 +69,7 @@ export class LegalDocumentTypeComponent implements OnInit {
             let result = rs as ApiReturnModel;
             if (result.code == 0) {
                 this.allLegalDocumentTypes = result.data;
-                if (this.isSearch == false) {
+                if (!this.isSearch) {
                     this.listLegalDocTypeSync = this.allLegalDocumentTypes
                 }
             } else {

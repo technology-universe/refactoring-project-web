@@ -151,7 +151,7 @@ export class HistoryViewerComponent implements OnInit {
       (rs) => {
         let result = rs as ApiReturnModel;
         if (result.code == 0) {
-          this.listSurveyors = this.transformSurveyorDataForSelectBox(result.data) as UserListModel[];
+          this.listSurveyors = this.transformSurveyorDataForSelectBox(result.data);
           this.listSurveyors.unshift({
             id: undefined,
             name: "Tất cả",

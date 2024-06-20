@@ -31,7 +31,7 @@ export class ReportDetailComponent implements OnInit {
       // this.cri = data.dataStatistic?.structure?.criteria;
       this.cri = data.dataStatistic?.structure?.inspectionTypeObj;
       this.times = data.dataStatistic.structure.times;
-      this.objectClass = (data.dataStatistic.structure.objClass?.name) ? data.dataStatistic.structure.objClass.name : null;;
+      this.objectClass = (data.dataStatistic.structure.objClass?.name) ? data.dataStatistic.structure.objClass.name : null;
 
       // this.checkDisOrWard(this.location);
       this.generateTitle();
