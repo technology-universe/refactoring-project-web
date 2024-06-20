@@ -95,10 +95,10 @@
                                 class="group-content"
                                 *ngIf="!verificationMembers?.position?.name"
                               >
-                                <i class="not-found-content">{{
+                                <em class="not-found-content">{{
                                   'complaint_management-complain_letter_management-label-input_complainant_list_empty_title'
                                     | translate
-                                }}</i>
+                                }}</em>
                               </div>
                             </td>
                           </tr>
@@ -109,10 +109,10 @@
                       class="group-content"
                       *ngIf="!verificationMembers || !user"
                     >
-                      <i class="not-found-content">{{
+                      <em class="not-found-content">{{
                         'complaint_management-complain_letter_management-label-input_complainant_list_empty_title'
                           | translate
-                      }}</i>
+                      }}</em>
                     </div>
                   </div>
                 </div>
@@ -151,7 +151,7 @@
                               title="{{ 'global_view-file' | translate }}"
                               class="btn btn-action"
                             >
-                              <i class="mdi mdi-eye text-success"></i>
+                              <em class="mdi mdi-eye text-success"></em>
                             </a>
                             <a
                               *ngIf="item.downloadFileURI"
@@ -161,7 +161,7 @@
                               }}"
                               class="btn btn-action"
                             >
-                              <i class="mdi mdi-download text-info"></i>
+                              <em class="mdi mdi-download text-info"></em>
                             </a>
                           </td>
                         </tr>

@@ -45,7 +45,7 @@
                                             class="mdi mdi-delete text-danger"></span></button>
                                 </td>
                                 <td *ngIf="field.name" style="height: 45px;">{{field.name}}</td>
-                                <td *ngIf="!field.name" style="height: 45px;" class="not-found-content"><i>{{'global_no-infor' | translate}}</i></td>
+                                <td *ngIf="!field.name" style="height: 45px;" class="not-found-content"><em>{{'global_no-infor' | translate}}</em></td>
 
                                 <td *ngIf="field.objClasses.length > 0">
                                     <ul>
@@ -54,7 +54,7 @@
                                         </li>   
                                     </ul>
                                 </td>
-                                <td *ngIf="field.objClasses.length == 0" class="not-found-content"><i>{{'global_no-infor' | translate}}</i></td>
+                                <td *ngIf="field.objClasses.length == 0" class="not-found-content"><em>{{'global_no-infor' | translate}}</em></td>
                             </tr>
                         </tbody>
                     </table>

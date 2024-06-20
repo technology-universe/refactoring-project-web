@@ -376,7 +376,6 @@ export class TableBusinessProcessComponent implements OnInit {
     item,
     assignLetters
   ) {
-    this._letterService;
     this._letterService
       .getListPagingPBLetterDocProcStep(
         this.page,

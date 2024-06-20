@@ -46,7 +46,7 @@
                       (click)="handleOpenAttachedFilesModal($event)"
                       title="{{ 'digitized-records_upload_file' | translate }}"
                     >
-                      <i class="mdi mdi-upload"></i>
+                      <em class="mdi mdi-upload"></em>
                     </button>
                   </div>
                 </div>
@@ -120,10 +120,10 @@
                       class="group-content"
                       *ngIf="complainantMembers.length == 0"
                     >
-                      <i class="not-found-content">{{
+                      <em class="not-found-content">{{
                         'complaint_management-complain_letter_management-label-input_complainant_list_empty_title'
                           | translate
-                      }}</i>
+                      }}</em>
                     </div>
                   </div>
                 </div>
@@ -135,14 +135,14 @@
                       (click)="handleOpenComplainantModal($event)"
                     >
                       <ng-container *ngIf="isCreateModal">
-                        <i class="mdi mdi-plus"></i>
+                        <em class="mdi mdi-plus"></em>
                         {{
                           'complaint_management-complain_letter_management-label-create_button_member'
                             | translate
                         }}</ng-container
                       >
                       <ng-container *ngIf="!isCreateModal">
-                        <i class="mdi mdi-pencil"></i>
+                        <em class="mdi mdi-pencil"></em>
                         {{
                           'complaint_management-complain_letter_management-label-udpate_button_member'
                             | translate

@@ -30,7 +30,7 @@
         <div class="card">
             <div class="card-body">
                 <div class="col-12 text-right">
-                    <span class="badge---badge-success"><b class="font-8">{{'global_amount' | translate }} : {{totalElements}}</b></span>
+                    <span class="badge---badge-success"><strong class="font-8">{{'global_amount' | translate }} : {{totalElements}}</strong></span>
                 </div>
                 <div class="table-responsive mt-2">
                     <table class="table table-borderless table-hover">
@@ -55,7 +55,7 @@
                                 <td style="height: 40px;">
                                     <label for="{{user.id}}">
                                         <p class="title mb-0">{{user.lastName}} {{user.firstName}}</p>
-                                        <p class="subtitle mb-0"><i class="mdi mdi-email-outline text-warning"></i> {{user.email}}</p>
+                                        <p class="subtitle mb-0"><em class="mdi mdi-email-outline text-warning"></em> {{user.email}}</p>
                                     </label>
                                 </td>
                                 <td class="text-center">
@@ -87,7 +87,7 @@
                         </tbody>
                     </table>
                     <div class="mt-2" *ngIf="totalElements == 0">
-                        <i class="not-found-content">{{'global_not-found' | translate}}</i>
+                        <em class="not-found-content">{{'global_not-found' | translate}}</em>
                     </div>
                 </div>
             </div>

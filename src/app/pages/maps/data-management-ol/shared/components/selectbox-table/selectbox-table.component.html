@@ -15,7 +15,7 @@
                         </searchbox>
                     </form>
                     <button class="btn btn-success"
-                        (click)="save()"><i class="mdi mdi-content-save"></i> {{"global_save" | translate}}</button>
+                        (click)="save()"><em class="mdi mdi-content-save"></em> {{"global_save" | translate}}</button>
                 </div>
             </div>
 
@@ -54,14 +54,14 @@
                                     <td style="height: 40px; font-size: .8rem;" *ngFor="let field of childFields"
                                         class="text-center">
                                         <span *ngIf="returnFieldData(field, data)" [innerHTML]="returnFieldData(field, data)"></span>
-                                        <i class="not-found-content" *ngIf="!returnFieldData(field, data)"> {{'global_no-infor'|
-                                            translate}} </i>
+                                        <em class="not-found-content" *ngIf="!returnFieldData(field, data)"> {{'global_no-infor'|
+                                            translate}} </em>
                                     </td>
                                 </tr>
                             </tbody>
                         </table>
                         <div class="mt-2" *ngIf="showingData.length == 0">
-                            <i class="not-found-content">{{'global_not-found' | translate}}</i>
+                            <em class="not-found-content">{{'global_not-found' | translate}}</em>
                         </div>
                     </perfect-scrollbar>
                 </div>

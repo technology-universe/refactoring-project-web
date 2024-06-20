@@ -104,10 +104,10 @@
                       class="group-content"
                       *ngIf="verificationMembers.length == 0"
                     >
-                      <i class="not-found-content">{{
+                      <em class="not-found-content">{{
                         'complaint_management-verification_team_management-label-input_member_list_empty_title'
                           | translate
-                      }}</i>
+                      }}</em>
                     </div>
                   </div>
                 </div>
@@ -119,14 +119,14 @@
                       (click)="handleOpenVerificationMemberModal($event)"
                     >
                       <ng-container *ngIf="isCreateModal">
-                        <i class="mdi mdi-plus"></i>
+                        <em class="mdi mdi-plus"></em>
                         {{
                           'complaint_management-verification_team_management-label-create_button_member'
                             | translate
                         }}</ng-container
                       >
                       <ng-container *ngIf="!isCreateModal">
-                        <i class="mdi mdi-pencil"></i>
+                        <em class="mdi mdi-pencil"></em>
                         {{
                           'complaint_management-verification_team_management-label-udpate_button_member'
                             | translate

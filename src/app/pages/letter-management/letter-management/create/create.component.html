@@ -46,7 +46,7 @@
                       (click)="handleOpenAttachedFilesModal($event)"
                       title="{{ 'digitized-records_upload_file' | translate }}"
                     >
-                      <i class="mdi mdi-upload"></i>
+                      <em class="mdi mdi-upload"></em>
                     </button>
                   </div>
                 </div>
@@ -117,10 +117,10 @@
                       class="group-content"
                       *ngIf="letterApplicants.length == 0"
                     >
-                      <i class="not-found-content">{{
+                      <em class="not-found-content">{{
                         'letter_management-letter_management-label-input_letter_applicant_list_empty_title'
                           | translate
-                      }}</i>
+                      }}</em>
                     </div>
                   </div>
                 </div>
@@ -131,7 +131,7 @@
                       class="btn btn-primary ml-auto"
                       (click)="handleOpenletterModal($event)"
                     >
-                      <i class="mdi mdi-pencil"></i>
+                      <em class="mdi mdi-pencil"></em>
                       {{ 'letter_management-letter_management-create-member' | translate }}
                     </button>
                   </div>

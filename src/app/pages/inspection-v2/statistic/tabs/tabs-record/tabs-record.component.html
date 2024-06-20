@@ -27,7 +27,7 @@
                     </tr>
                 </thead>
                 <div class="mt-2" *ngIf="dataTable.length == 0">
-                    <i class="not-found-content">{{'global_not-found' | translate}}</i>
+                    <em class="not-found-content">{{'global_not-found' | translate}}</em>
                 </div>
                 <tbody *ngIf="dataTable.length > 0 && objectData.length > 0">
                     <tr *ngFor="let row of dataTable">
@@ -44,19 +44,19 @@
                         </td>
 
                         <td *ngIf="row.inspectionResult" style="min-width: 250px; min-height: 45px; white-space: pre-line;">{{ tranformDataResult(row.inspectionResult) }}</td>
-                        <td *ngIf="!row.inspectionResult" style="min-width: 250px; min-height: 45px;"><i class="not-found-content">{{'global_no-infor' | translate}}</i></td>
+                        <td *ngIf="!row.inspectionResult" style="min-width: 250px; min-height: 45px;"><em class="not-found-content">{{'global_no-infor' | translate}}</em></td>
 
                         <td *ngIf="row.inspectionCriminalSign" style="min-width: 250px; min-height: 45px; white-space: pre-line;">{{ tranformDataCriminalSign(row.inspectionCriminalSign) }}</td>
-                        <td *ngIf="!row.inspectionCriminalSign" style="min-width: 250px; min-height: 45px;"><i class="not-found-content">{{'global_no-infor' | translate}}</i></td>
+                        <td *ngIf="!row.inspectionCriminalSign" style="min-width: 250px; min-height: 45px;"><em class="not-found-content">{{'global_no-infor' | translate}}</em></td>
                         
                         <td *ngIf="statistic.inspectionType === 2 && row.inspectionDisciplines" style="min-width: 250px; min-height: 45px; white-space: pre-line;">{{ tranformDataDiscipline(row.inspectionDisciplines) }}</td>
-                        <td *ngIf="statistic.inspectionType === 2 && row.inspectionDisciplines == null" style="min-width: 250px; min-height: 45px;"><i class="not-found-content">{{'global_no-infor' | translate}}</i></td>
+                        <td *ngIf="statistic.inspectionType === 2 && row.inspectionDisciplines == null" style="min-width: 250px; min-height: 45px;"><em class="not-found-content">{{'global_no-infor' | translate}}</em></td>
 
                         <td *ngIf="statistic.inspectionType === 1 && row.inspectionHandleViolation" style="min-width: 250px; min-height: 45px; white-space: pre-line;">{{ tranformDataViolation(row.inspectionHandleViolation) }}</td>
-                        <td *ngIf="statistic.inspectionType === 1 && row.inspectionHandleViolation == null" style="min-width: 250px; min-height: 45px;"><i class="not-found-content">{{'global_no-infor' | translate}}</i></td>
+                        <td *ngIf="statistic.inspectionType === 1 && row.inspectionHandleViolation == null" style="min-width: 250px; min-height: 45px;"><em class="not-found-content">{{'global_no-infor' | translate}}</em></td>
 
                         <td *ngIf="statistic.inspectionType === 1 && row.inspectionField" style="min-width: 250px; min-height: 45px; white-space: pre-line;">{{ row.inspectionField.name }}</td>
-                        <td *ngIf="statistic.inspectionType === 1 && row.inspectionField == null" style="min-width: 250px; min-height: 45px;"><i class="not-found-content">{{'global_no-infor' | translate}}</i></td>
+                        <td *ngIf="statistic.inspectionType === 1 && row.inspectionField == null" style="min-width: 250px; min-height: 45px;"><em class="not-found-content">{{'global_no-infor' | translate}}</em></td>
 
                     </tr>
                 </tbody>
@@ -77,12 +77,12 @@
     <div ngbDropdown>
         <div class="col-lg-3 col-md-3 col-sm-3 p-0">
             <button class="btn btn-primary fontDrop" type="button" id="dropdownMenuOutlineButton6" ngbDropdownToggle>
-                <i class="mdi mdi-export-variant mr-2 colorDown"></i>
+                <em class="mdi mdi-export-variant mr-2 colorDown"></em>
                 {{"statistic-export" | translate}}
             </button>
             <div ngbDropdownMenu aria-labelledby="dropdownMenuOutlineButton2">
                 <a class="dropdown-item fontDrop" (click)="saveExcel()">
-                    <i class="mdi mdi-file-excel mr-2 colorExcel"></i>
+                    <em class="mdi mdi-file-excel mr-2 colorExcel"></em>
                     {{"statistic-export-excel" | translate}}</a>
             </div>
         </div>

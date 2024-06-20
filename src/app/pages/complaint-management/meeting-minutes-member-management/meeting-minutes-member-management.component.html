@@ -70,7 +70,7 @@
                     class="text-center"
                     [attr.rowspan]="getRowSpan(item['members'])"
                   >
-                    <b>{{ calcOrderNum(i) }}</b>
+                    <strong>{{ calcOrderNum(i) }}</strong>
                   </td>
                   <td
                     class="text-center"
@@ -130,7 +130,7 @@
                 <ng-container *ngIf="item['members']?.length > 0">
                   <tr *ngFor="let member of item['members']; let i = index">
                     <td class="text-center">
-                      <b>{{ calcOrderNum(i) }}</b>
+                      <strong>{{ calcOrderNum(i) }}</strong>
                     </td>
                     <td class="text-center">
                       <button
