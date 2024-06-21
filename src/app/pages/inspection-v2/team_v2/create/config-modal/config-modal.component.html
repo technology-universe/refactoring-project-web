@@ -54,7 +54,7 @@
                                 <ng-template pTemplate="header">
                                     <tr>
                                         <th style="width: 5%;"></th>                            
-                                        <th style="width: 5%;">#</th>                           
+                                        <th class="text-center" style="width: 8%;">#</th>                           
                                         <th class="pl-1" style="width: 25%;">{{'user-fullname' | translate}}</th>
                                         <th class="pl-1" style="width: 40%;">{{'deparmant' | translate}}</th>
                                         <th class="pl-1" class="text-center" style="width: 25%;">{{'user-role' | translate}}</th>
@@ -65,7 +65,7 @@
                                         <td style="width: 5%;">
                                             <p-tableCheckbox [value]="user" [disabled]="!selectedType"></p-tableCheckbox>
                                         </td>   
-                                        <td style="width: 5%;">
+                                        <td style="width: 8%;">
                                             <img *ngIf="checkAvatarUrl(user.avatarUrl)" src="{{user.avatarUrl}}" class="img-fluid userlist-img" alt="">
                                             <span *ngIf="!checkAvatarUrl(user.avatarUrl) && user.firstName && user.lastName" class="avatar-title bg-primary">{{user.lastName.charAt(0)}}{{user.firstName.charAt(0)}}</span>
                                         </td>

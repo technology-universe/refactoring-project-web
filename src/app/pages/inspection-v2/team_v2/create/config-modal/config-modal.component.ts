@@ -126,8 +126,8 @@ export class ConfigModalComponent implements OnInit {
         this.selectedUsers = [];
         this.tempData = [...this.inData];
         this.tempData.forEach(u => {
-            if (this.showingUsers.some(s => s.id == u.user.id)) {
-                this.selectedUsers.push(this.showingUsers.find(f => f.id == u.user.id));
+            if (this.showingUsers.some(s => s.id == u.user?.id)) {
+                this.selectedUsers.push(this.showingUsers.find(f => f.id == u.user?.id));
             }
         })
 
@@ -141,8 +141,8 @@ export class ConfigModalComponent implements OnInit {
 
     clickLink() {
         let listSelected = this.tempData.filter(o => 
-            o.user.id == (this.selectedUsers.find(u => u.id == o.user.id) ?
-                this.selectedUsers.find(u => u.id == o.user.id).id : '')
+            o.user?.id == (this.selectedUsers.find(u => u.id == o.user?.id) ?
+                this.selectedUsers.find(u => u.id == o.user?.id).id : '')
         )
 
         if (this.tempData.length < this.selectedUsers.length) {
@@ -155,8 +155,8 @@ export class ConfigModalComponent implements OnInit {
         else {
             if (this.tempData.length > this.selectedUsers.length) {
                 this.tempData = this.tempData.filter(o => {
-                    return o.user.id == (this.selectedUsers.find(u => u.id == o.user.id) ?
-                        this.selectedUsers.find(u => u.id == o.user.id).id : '');
+                    return o.user?.id == (this.selectedUsers.find(u => u.id == o.user?.id) ?
+                        this.selectedUsers.find(u => u.id == o.user?.id).id : '');
                 })
             }
 
@@ -280,8 +280,8 @@ export class ConfigModalComponent implements OnInit {
             user: this.showingUsers.find(x => x.id == userId),
             position: this.positionList.find(p => p.code == $event.target.value)
         }
-        if (this.tempData.some(o => o.user.id == userId)) {
-            let index = this.tempData.findIndex(f => f.user.id == userId);
+        if (this.tempData.some(o => o.user?.id == userId)) {
+            let index = this.tempData.findIndex(f => f.user?.id == userId);
             this.tempData.splice(index, 1);
             this.tempData.splice(index, 0, data)
         } else {
