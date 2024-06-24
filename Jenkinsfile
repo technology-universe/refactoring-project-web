@@ -2,6 +2,7 @@ def remoteUrl = env.remoteRepo
 def gitCredentials = "SCM"
 def service = "doit"
 def project = "vnptit.kv2.doit.web_v2"
+def sonarProject = "IT.KV2.GP2.DMIT.WEB"
 def agentLabel = "gp2"
 
 pipeline {
@@ -10,6 +11,7 @@ pipeline {
     environment {
         SERVICE_NAME = "${service}"
         PROJECT_NAME = "${project}"
+        SQ_PROJ_NAME = "${sonarProject}"
     }
     stages {
         stage('Prepare') {
@@ -34,39 +36,51 @@ pipeline {
         stage('SonarQube Analysic') {
             steps {
                 script{
-                    if (env.BRANCH_NAME == 'test' || env.BRANCH_NAME == 'master') {
-                        if (fileExists('src/test.ts')) {
-                            docker.image('gp2vnptit2/node-coverage:14.21.3').inside('-v ${WORKSPACE}:/app') {
-                                sh '''#!/bin/bash
-                                    npm install
-                                    npm install karma-coverage karma-sonarqube-reporter karma-coverage-istanbul-reporter --no-save
-                                    ng test --code-coverage || true
-                                '''
+                    
+                }
+            }
+        }
+        stage('Unit Test & SonarQube Analysic') {
+            steps {
+                withSonarQubeEnv(installationName: 'VNPTIT.SHARED.SONARQUBE') {
+                    script{
+                        if (env.BRANCH_NAME == 'test' || env.BRANCH_NAME == 'master') {
+                            if (fileExists('src/test.ts')) {
+                                docker.image('gp2vnptit2/node-coverage:14.21.3').inside('-v ${WORKSPACE}:/app') {
+                                    sh '''#!/bin/bash
+                                        npm install
+                                        npm install karma-coverage karma-sonarqube-reporter karma-coverage-istanbul-reporter --no-save
+                                        ng test --code-coverage || true
+                                    '''
+                                }
                             }
+                            sh '''#!/bin/bash
+                                if [ -f "reports/coverage.xml" ] && [ -f "reports/lcov.info" ]; then
+                                    ${SONAR_BIN} -Dsonar.projectKey=${SQ_PROJ_NAME} -Dsonar.projectVersion=${BRANCH_NAME} -Dsonar.host.url=${SONAR_HOST_URL} -Dsonar.login=${SONAR_TOKEN} \
+                                        -Dsonar.sources=src -Dsonar.exclusions="**/node_modules/**, src/assets/**, dist/**" -Dsonar.tests=src -Dsonar.test.inclusions=**/*.spec.ts \
+                                        -Dsonar.testExecutionReportPaths="reports/coverage.xml" -Dsonar.typescript.lcov.reportPaths=reports/lcov.info
+                                else
+                                    ${SONAR_BIN} -Dsonar.projectKey=${SQ_PROJ_NAME} -Dsonar.projectVersion=${BRANCH_NAME} -Dsonar.host.url=${SONAR_HOST_URL} -Dsonar.login=${SONAR_TOKEN} \
+                                        -Dsonar.sources=src -Dsonar.exclusions="**/node_modules/**, src/assets/**, dist/**"
+                                fi
+                            '''
                         }
-                        sh '''#!/bin/bash
-                            if [ -f "reports/coverage.xml" ] && [ -f "reports/lcov.info" ]; then
-                                ${SONAR_BIN} -Dsonar.projectKey=${PROJECT_NAME} -Dsonar.projectVersion=${BRANCH_NAME} -Dsonar.host.url=${SONAR_HOST_URL} -Dsonar.login=${SONAR_TOKEN} \
-                                    -Dsonar.sources=src -Dsonar.exclusions="**/node_modules/**, src/assets/**, dist/**" -Dsonar.tests=src -Dsonar.test.inclusions=**/*.spec.ts \
-                                    -Dsonar.testExecutionReportPaths="reports/coverage.xml" -Dsonar.typescript.lcov.reportPaths=reports/lcov.info
-                            else
-                                ${SONAR_BIN} -Dsonar.projectKey=${PROJECT_NAME} -Dsonar.projectVersion=${BRANCH_NAME} -Dsonar.host.url=${SONAR_HOST_URL} -Dsonar.login=${SONAR_TOKEN} \
-                                    -Dsonar.sources=src -Dsonar.exclusions="**/node_modules/**, src/assets/**, dist/**"
-                            fi
-                        '''
+                    }
+                }
+            }
+        }
+        stage('Quality Gate') {
+            steps {
+                timeout(time: 10, unit: 'MINUTES') {
+                    script {
+                        if (env.QUALITY_GATE != 'null') { waitForQualityGate abortPipeline: env.QUALITY_GATE }
+                        else { waitForQualityGate abortPipeline: true }
                     }
                 }
             }
         }
         stage('Build Docker') {
             steps {
-                // script{
-                //     sh '''#! /bin/bash
-                //         echo "Build binary release"
-                //         docker run --rm -v ${WORKSPACE}:/app node:12-alpine /bin/sh -c "cd /app;npm install;npm run build --dev --aot=true --output-hashing=all --source-map=false"
-                //         DOCKER_BUILDKIT=1 docker build -f Dockerfile -t ${PROJECT_NAME}:${VERSION} .
-                //     '''
-                // }
                 script {
                     if (env.BRANCH_NAME == 'dev') {
                         sh '''
@@ -122,13 +136,46 @@ pipeline {
         stage('Re-Deploy') {
             steps {
                 script {
-                    echo "Skip deploy!"
+                    if ( env.remoteRepo != null) {
+                        dir('_imports'){
+                            echo "Download deploy info from " + env.remoteRepo + " - " + "${service}"
+                            try {
+                                checkout([
+                                    $class: 'GitSCM', branches: [[name: '*/master']],
+                                    doGenerateSubmoduleConfigurations: false,
+                                    extensions: [[$class: 'SparseCheckoutPaths', sparseCheckoutPaths: [[path: "${service}/deploy.csv"], [path: "${service}/deploy.sh"]]]],
+                                    submoduleCfg: [],
+                                    userRemoteConfigs: [[credentialsId: gitCredentials, url: env.remoteRepo]]
+                                ])
+                            } catch (e) {
+                                echo 'Deploy ERROR:' + e
+                            }
+                            sh "cp -a ${service}/deploy.csv ${service}/deploy.sh ../ || true"
+                        }
+                        sh "rm -r _imports _imports@tmp || true"
+                        echo 'Re-Deploy ' + env.BRANCH_NAME + ' branch ...'
+                        def buildFile = fileExists './deploy.sh'
+                        if ( buildFile ) {
+                            sh "/bin/bash ./deploy.sh deploy.csv"
+                        } else {
+                            echo "Can not found ./deploy.sh file"
+                        }
+                    } else {
+                        echo "Skip deploy!"
+                    }
                 }
             }
         }
-        stage('Test') {
+        stage("UFT Testing") {
             steps {
-                echo "Skip test stage!"
+                script {
+                    try {
+                        sseBuildAndPublish almDomain: 'ITKV2', almEntityId: '1', almProject: 'VNPTDMIT', almServerName: 'ITKV2_ALM', archiveTestResultsMode: 'ONLY_ARCHIVE_FAILED_TESTS_REPORT', clientType: '', credentialsId: 'ITKV2_ALM', description: '', environmentConfigurationId: '', runType: 'TEST_SET', timeslotDuration: '30'
+                    } catch (e) {
+                        echo e
+                        UFTRunSuccess = '0'
+                    }
+                }
             }
         }
         stage('Push Message') {
