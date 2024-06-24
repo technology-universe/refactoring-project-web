@@ -33,13 +33,6 @@ pipeline {
                 }
             }
         }
-        stage('SonarQube Analysic') {
-            steps {
-                script{
-                    
-                }
-            }
-        }
         stage('Unit Test & SonarQube Analysic') {
             steps {
                 withSonarQubeEnv(installationName: 'VNPTIT.SHARED.SONARQUBE') {
