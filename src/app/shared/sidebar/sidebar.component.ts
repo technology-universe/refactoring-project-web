@@ -48,6 +48,7 @@ export class SidebarComponent implements OnInit {
     if (this._showMenuData?.length) {
       this.configActiveRouterLink();
       this.configActiveRouterLinkInformation();
+      this.configMajorHandlingMenu();
     }
   }
   get showMenuData(): SidebarParent[] {
@@ -289,7 +290,6 @@ export class SidebarComponent implements OnInit {
         let result = rs as ApiReturnModel;
         if (result.code == 0) {
           this.listObjClasses = result.data as ObjClassModel[];
-          this.getUserPBPermission();
         } else {
           if (!this.authService.checkInvalidResponse(result))
             this.toast.error(result.message);
@@ -415,6 +415,15 @@ export class SidebarComponent implements OnInit {
             this.pubSubService.onSidebarClick({ parent: data, child: child });
         }
       }
+    }
+  }
+
+  configMajorHandlingMenu() {
+    const url = 'major-handling';
+    for (let data of this._showMenuData) {
+      const link = data.routerLink;
+      if ((link.startsWith('/') && link.substring(1) === url) || link === url)
+        this.getUserPBPermission();
     }
   }
 
