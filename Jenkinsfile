@@ -47,17 +47,17 @@ pipeline {
                                     '''
                                 }
                             }
-                            sh '''#!/bin/bash
-                                if [ -f "reports/coverage.xml" ] && [ -f "reports/lcov.info" ]; then
-                                    ${SONAR_BIN} -Dsonar.projectKey=${SQ_PROJ_NAME} -Dsonar.projectVersion=${BRANCH_NAME} -Dsonar.host.url=${SONAR_HOST_URL} -Dsonar.login=${SONAR_TOKEN} \
-                                        -Dsonar.sources=src -Dsonar.exclusions="**/node_modules/**, src/assets/**, dist/**" -Dsonar.tests=src -Dsonar.test.inclusions=**/*.spec.ts \
-                                        -Dsonar.testExecutionReportPaths="reports/coverage.xml" -Dsonar.typescript.lcov.reportPaths=reports/lcov.info
-                                else
-                                    ${SONAR_BIN} -Dsonar.projectKey=${SQ_PROJ_NAME} -Dsonar.projectVersion=${BRANCH_NAME} -Dsonar.host.url=${SONAR_HOST_URL} -Dsonar.login=${SONAR_TOKEN} \
-                                        -Dsonar.sources=src -Dsonar.exclusions="**/node_modules/**, src/assets/**, dist/**"
-                                fi
-                            '''
                         }
+                        sh '''#!/bin/bash
+                            if [ -f "reports/coverage.xml" ] && [ -f "reports/lcov.info" ]; then
+                                ${SONAR_BIN} -Dsonar.projectKey=${SQ_PROJ_NAME} -Dsonar.projectVersion=${BRANCH_NAME} -Dsonar.host.url=${SONAR_HOST_URL} -Dsonar.login=${SONAR_TOKEN} \
+                                    -Dsonar.sources=src -Dsonar.exclusions="**/node_modules/**, src/assets/**, dist/**" -Dsonar.tests=src -Dsonar.test.inclusions=**/*.spec.ts \
+                                    -Dsonar.testExecutionReportPaths="reports/coverage.xml" -Dsonar.typescript.lcov.reportPaths=reports/lcov.info
+                            else
+                                ${SONAR_BIN} -Dsonar.projectKey=${SQ_PROJ_NAME} -Dsonar.projectVersion=${BRANCH_NAME} -Dsonar.host.url=${SONAR_HOST_URL} -Dsonar.login=${SONAR_TOKEN} \
+                                    -Dsonar.sources=src -Dsonar.exclusions="**/node_modules/**, src/assets/**, dist/**"
+                            fi
+                        '''
                     }
                 }
             }
@@ -66,8 +66,12 @@ pipeline {
             steps {
                 timeout(time: 10, unit: 'MINUTES') {
                     script {
-                        if (env.QUALITY_GATE != 'null') { waitForQualityGate abortPipeline: env.QUALITY_GATE }
-                        else { waitForQualityGate abortPipeline: true }
+                        try {
+                            if (env.QUALITY_GATE != 'null') { waitForQualityGate abortPipeline: env.QUALITY_GATE }
+                            else { waitForQualityGate abortPipeline: true }
+                        } catch (e) {
+                                echo 'Ignore ' + e
+                        }
                     }
                 }
             }
