@@ -117,6 +117,31 @@
                                                     (click)="viewMap(item.code)"><span
                                                         class="mdi mdi-earth text-info"></span></button>
                                             </td>
+                                            <td *ngIf="item.code" class="text-left pl-3">{{item.code}}</td>
+                                            <td *ngIf="!item.code" class="text-left pl-3 not-found-content">
+                                                <em>{{'global_no-infor' | translate}}</em>
+                                            </td>
+                                            <td *ngIf="item.name" class="text-left pl-3">{{item.name}}</td>
+                                            <td *ngIf="!item.name" class="text-left pl-3 not-found-content">
+                                                <em>{{'global_no-infor' | translate}}</em>
+                                            </td>
+                                            <td *ngIf="item.objClass" class="text-center">{{item.objClass.name}}</td>
+                                            <td *ngIf="!item.objClass" class="text-center not-found-content">
+                                                <em>{{'global_no-infor' | translate}}</em>
+                                            </td>
+                                            <td *ngIf="item.product" class="text-center">{{item.product.name}}</td>
+                                            <td *ngIf="!item.product" class="text-center not-found-content">
+                                                <em>{{'global_no-infor' | translate}}</em>
+                                            </td>
+                                            <td *ngIf="item.count" class="text-center">{{item.count}}</td>
+                                            <td *ngIf="!item.count" class="text-center not-found-content">
+                                                <em>{{'global_no-infor' | translate}}</em>
+                                            </td>
+                                            <td *ngIf="item.latestTime" class="text-center">
+                                                {{formatDateTime(item.latestTime)}}</td>
+                                            <td *ngIf="!item.latestTime" class="text-center not-found-content">
+                                                <em>{{'global_no-infor' | translate}}</em>
+                                            </td>
                                         </tr>
                                     </tbody>
                                 </table>
