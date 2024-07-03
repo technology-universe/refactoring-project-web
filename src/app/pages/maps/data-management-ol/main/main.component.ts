@@ -310,9 +310,8 @@ export class MainComponent implements AfterViewInit {
       this._mapService.initScaleLine(scaleLineHTMLElement);
     this._map.addControl(scaleLineControl);
 
-    const innerScaleLineHTMLElement = scaleLineHTMLElement.querySelector<HTMLElement>(
-      '.ol-scale-line-inner'
-    );
+    const innerScaleLineHTMLElement =
+      scaleLineHTMLElement.querySelector<HTMLElement>('.ol-scale-line-inner');
     this._mapService.setStyleScaleLine(innerScaleLineHTMLElement);
 
     this._userPosition = this._mapService.initTrackPosition(this._view);
@@ -2193,6 +2192,7 @@ export class MainComponent implements AfterViewInit {
                 this._selectedLayerToEditor.name
             );
 
+            this._coordinateData = undefined;
             this._searchWidgetComponent?.refreshDataSearch();
 
             const layer = this.listLayers.find(
@@ -2216,6 +2216,8 @@ export class MainComponent implements AfterViewInit {
 
               const type = shape.startsWith('POINT(')
                 ? DrawType.Point
+                : shape.startsWith('LINESTRING(')
+                ? DrawType.LineString
                 : shape.startsWith('POLYGON(')
                 ? DrawType.Polygon
                 : DrawType.Point;
@@ -2224,6 +2226,8 @@ export class MainComponent implements AfterViewInit {
               const coordinates =
                 type === DrawType.Point
                   ? [...coordinateArray, ...coordinateArray]
+                  : type === DrawType.LineString
+                  ? new LineString(shape['coordinates']).getExtent()
                   : new Polygon(coordinateArray).getExtent();
               this._mapService.reloadTileByExtent(
                 this._view,
@@ -2239,6 +2243,8 @@ export class MainComponent implements AfterViewInit {
               const coordinates =
                 type === DrawType.Point
                   ? [...shape['coordinates'], ...shape['coordinates']]
+                  : type === DrawType.LineString
+                  ? new LineString(shape['coordinates']).getExtent()
                   : new Polygon(shape['coordinates']).getExtent();
               this._mapService.reloadTileByExtent(
                 this._view,
