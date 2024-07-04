@@ -2296,9 +2296,13 @@ export class MainComponent implements AfterViewInit {
 
             this._searchWidgetComponent?.refreshDataSearch();
 
+            this._map.removeInteraction(this._modify);
+            this._modify = undefined;
+            const dataLayerSource = this._dataLayer.getSource();
+
             if (layer.shapeType === DrawType.LineString) {
               layer?.vectorImageLayer?.getSource()?.refresh();
-              this._dataLayer?.getSource()?.refresh();
+              // dataLayerSource?.refresh();
 
               this._popupDataComponent.close();
               this._popupDataDynamicComponent.close();
@@ -2308,33 +2312,38 @@ export class MainComponent implements AfterViewInit {
               return;
             }
 
-            this._map.removeInteraction(this._modify);
-            this._modify = undefined;
-            const dataLayerSource = this._dataLayer.getSource();
+            const showingLayers = (dataLayerSource as any)?.getParams()?.LAYERS;
+            const hasLineStringLayer = this.listLayers.some(
+              (layer) =>
+                showingLayers?.split(',')?.includes(layer.codeOnDb) &&
+                layer.shapeType === DrawType.LineString
+            );
+            if (hasLineStringLayer) dataLayerSource?.refresh();
+            else {
+              const feature = this._mapService.getFirstOrDefaultFeature(
+                this._singleHighlightLayer?.getSource()
+              );
+              const geometry = feature.getGeometry();
+              const extent = geometry.getExtent();
+              this._mapService.reloadTileByExtent(
+                this._view,
+                dataLayerSource,
+                extent,
+                geometry.getType() as DrawType
+              );
 
-            const feature = this._mapService.getFirstOrDefaultFeature(
-              this._singleHighlightLayer?.getSource()
-            );
-            const geometry = feature.getGeometry();
-            const extent = geometry.getExtent();
-            this._mapService.reloadTileByExtent(
-              this._view,
-              dataLayerSource,
-              extent,
-              geometry.getType() as DrawType
-            );
-
-            const featureModify = this._mapService.getFirstOrDefaultFeature(
-              this._modifyLayer?.getSource()
-            );
-            const geometryModify = featureModify.getGeometry();
-            const extentModify = geometryModify.getExtent();
-            this._mapService.reloadTileByExtent(
-              this._view,
-              dataLayerSource,
-              extentModify,
-              geometryModify.getType() as DrawType
-            );
+              const featureModify = this._mapService.getFirstOrDefaultFeature(
+                this._modifyLayer?.getSource()
+              );
+              const geometryModify = featureModify.getGeometry();
+              const extentModify = geometryModify.getExtent();
+              this._mapService.reloadTileByExtent(
+                this._view,
+                dataLayerSource,
+                extentModify,
+                geometryModify.getType() as DrawType
+              );
+            }
 
             this._mapService.removeFeature(
               this._singleHighlightLayer?.getSource()
