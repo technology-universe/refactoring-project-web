@@ -470,8 +470,13 @@ export class MapService {
     source.refresh();
   }
 
-  public toggleLayer(layer: Layer, isVisible: boolean) {
-    layer?.setVisible(isVisible);
+  public toggleLayer(map: Map, layer: Layer, isVisible: boolean) {
+    const isExisted = map.getAllLayers().some(mapLayer => mapLayer === layer);
+    if (!isExisted) {
+      map.addLayer(layer);
+    } else {
+      layer?.setVisible(isVisible);
+    }
   }
 
   public getListShowLayerCode(layer: Layer) {

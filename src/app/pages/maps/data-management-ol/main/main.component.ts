@@ -467,7 +467,7 @@ export class MainComponent implements AfterViewInit {
       const vectorImageLayer =
         this._mapService.initVectorImageLayer(vectorSource);
       vectorSource.once('featuresloadend', (event) => {
-        vectorImageLayer.setVisible(false);
+        // vectorImageLayer.setVisible(false);
         vectorImageLayer.setMaxResolution(this._dataLayer.getMaxResolution());
 
         if (!this.selectedFeatureId || !this.selectedFeatureLayerCode) return;
@@ -500,7 +500,7 @@ export class MainComponent implements AfterViewInit {
         this.handleZoomToFeature($event);
         this._pubSubService.onSelectLayerPub(selectedLayer);
       });
-      this._map.addLayer(vectorImageLayer);
+      // this._map.addLayer(vectorImageLayer);
       item.vectorImageLayer = vectorImageLayer;
     });
 
@@ -630,7 +630,7 @@ export class MainComponent implements AfterViewInit {
       );
       if (!layer) return;
 
-      this._mapService.toggleLayer(layer.vectorImageLayer, isVisible);
+      this._mapService.toggleLayer(this._map, layer.vectorImageLayer, isVisible);
 
       const listLayerCode = this.sortedListLayers.map(
         (element) => element.codeOnDb
@@ -669,7 +669,7 @@ export class MainComponent implements AfterViewInit {
         );
         if (!layer) return;
 
-        this._mapService.toggleLayer(layer.vectorImageLayer, isVisible);
+        this._mapService.toggleLayer(this._map, layer.vectorImageLayer, isVisible);
       });
 
       if (!isVisible) {

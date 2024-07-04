@@ -201,8 +201,8 @@ export class MapComponent implements AfterViewInit {
   handleToggleLayer($event) {
     this.sortedListLayers.forEach(layer => {
       const isVisible = layer.code === $event?.code;
-      this.mapService.toggleLayer(layer.tileLayer, isVisible);
-      this.mapService.toggleLayer(layer.vectorImageLayer, isVisible);
+      this.mapService.toggleLayer(this._map, layer.tileLayer, isVisible);
+      this.mapService.toggleLayer(this._map, layer.vectorImageLayer, isVisible);
     });
   }
 
