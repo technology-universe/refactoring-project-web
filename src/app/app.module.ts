@@ -1,5 +1,5 @@
 import { BrowserModule } from '@angular/platform-browser';
-import { LOCALE_ID, NgModule } from '@angular/core';
+import { Injectable, LOCALE_ID, NgModule } from '@angular/core';
 import { AppRoutingModule } from './app-routing.module';
 import { BrowserAnimationsModule } from '@angular/platform-browser/animations';
 import { ToastrModule } from 'ngx-toastr';
@@ -8,7 +8,6 @@ import { IConfig, NgxMaskModule } from 'ngx-mask';
 import { AppComponent } from './app.component';
 import { FormsModule } from '@angular/forms';
 import { TranslateLoader, TranslateModule } from '@ngx-translate/core';
-import { TranslateHttpLoader } from '@ngx-translate/http-loader';
 import { HttpClient, HttpClientModule } from '@angular/common/http';
 
 import { AuthService } from '@core/services/auth/auth.service';
@@ -25,12 +24,25 @@ import {
   DefaulTimeoutProvider,
   TimeoutInterceptorProvider,
 } from './core/interceptor/timeout-config.intercept';
+import { Observable, of } from 'rxjs';
+import { map } from 'rxjs/operators';
+import * as en from '@assets/i18n/en.json';
+import * as vi from '@assets/i18n/vi.json';
 
 const maskConfig: Partial<IConfig> = {
   allowNegativeNumbers: true,
   thousandSeparator: '.',
   decimalMarker: ',',
 };
+
+@Injectable()
+export class CustomTranslateLoader implements TranslateLoader {
+  constructor(private http: HttpClient) {}
+
+  getTranslation(lang: string): Observable<any> {
+    return of(lang === 'vi' ? vi : en).pipe(map((item) => item['default']));
+  }
+}
 
 @NgModule({
   declarations: [AppComponent],
@@ -43,9 +55,11 @@ const maskConfig: Partial<IConfig> = {
     TranslateModule.forRoot({
       loader: {
         provide: TranslateLoader,
-        useFactory: httpTranslateLoader,
+        useClass: CustomTranslateLoader,
         deps: [HttpClient],
       },
+      defaultLanguage: 'vi',
+      useDefaultLang: true,
     }),
     ToastrModule.forRoot({
       positionClass: 'toast-bottom-right',
@@ -73,8 +87,3 @@ const maskConfig: Partial<IConfig> = {
   bootstrap: [AppComponent],
 })
 export class AppModule {}
-
-// AOT compilation support
-export function httpTranslateLoader(http: HttpClient) {
-  return new TranslateHttpLoader(http, './assets/i18n/', '.json');
-}
