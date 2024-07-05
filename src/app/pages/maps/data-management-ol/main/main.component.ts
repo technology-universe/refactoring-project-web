@@ -479,26 +479,7 @@ export class MainComponent implements AfterViewInit {
         );
         if (!result) return;
 
-        const selectedLayer = this.sortedListLayers.find(
-          (layer) =>
-            layer.code === this.selectedFeatureLayerCode &&
-            (!this.selectedFeatureLayerSubCode ||
-              (this.selectedFeatureLayerSubCode &&
-                layer.subCode === this.selectedFeatureLayerSubCode))
-        );
-
-        if (!selectedLayer) return;
-
-        const $event = {
-          data: {
-            id: {
-              value: this.selectedFeatureId,
-            },
-          },
-          layer: selectedLayer,
-        };
-        this.handleZoomToFeature($event);
-        this._pubSubService.onSelectLayerPub(selectedLayer);
+        this._zoomToFeatureByUrl();
       });
       // this._map.addLayer(vectorImageLayer);
       item.vectorImageLayer = vectorImageLayer;
@@ -630,7 +611,11 @@ export class MainComponent implements AfterViewInit {
       );
       if (!layer) return;
 
-      this._mapService.toggleLayer(this._map, layer.vectorImageLayer, isVisible);
+      this._mapService.toggleLayer(
+        this._map,
+        layer.vectorImageLayer,
+        isVisible
+      );
 
       const listLayerCode = this.sortedListLayers.map(
         (element) => element.codeOnDb
@@ -669,7 +654,11 @@ export class MainComponent implements AfterViewInit {
         );
         if (!layer) return;
 
-        this._mapService.toggleLayer(this._map, layer.vectorImageLayer, isVisible);
+        this._mapService.toggleLayer(
+          this._map,
+          layer.vectorImageLayer,
+          isVisible
+        );
       });
 
       if (!isVisible) {
@@ -1924,6 +1913,7 @@ export class MainComponent implements AfterViewInit {
       return element;
     });
     this._registryDataLayer();
+    this._toggleLayerByUrl();
 
     // this._layerListService.getListFMITDA('').subscribe(
     //   (rs) => {
@@ -2313,13 +2303,15 @@ export class MainComponent implements AfterViewInit {
             }
 
             const showingLayers = (dataLayerSource as any)?.getParams()?.LAYERS;
-            const hasLineStringLayer = this.listLayers.some(
+            const lineStringLayer = this.listLayers.find(
               (layer) =>
                 showingLayers?.split(',')?.includes(layer.codeOnDb) &&
                 layer.shapeType === DrawType.LineString
             );
-            if (hasLineStringLayer) dataLayerSource?.refresh();
-            else {
+            if (lineStringLayer) {
+              dataLayerSource?.refresh();
+              lineStringLayer.vectorImageLayer?.getSource()?.refresh();
+            } else {
               const feature = this._mapService.getFirstOrDefaultFeature(
                 this._singleHighlightLayer?.getSource()
               );
@@ -2693,6 +2685,50 @@ export class MainComponent implements AfterViewInit {
     link.download = 'screenshot.png';
     link.href = URL.createObjectURL(blob);
     link.click();
+  }
+
+  private _toggleLayerByUrl() {
+    const selectedLayer = this.sortedListLayers.find(
+      (layer) =>
+        layer.code === this.selectedFeatureLayerCode &&
+        (!this.selectedFeatureLayerSubCode ||
+          (this.selectedFeatureLayerSubCode &&
+            layer.subCode === this.selectedFeatureLayerSubCode))
+    );
+
+    if (!selectedLayer) return;
+
+    const toggleEvent = {
+      type: 'single',
+      isVisible: true,
+      data: [selectedLayer],
+    };
+
+    this.handleToggleLayer(toggleEvent);
+  }
+
+  private _zoomToFeatureByUrl() {
+    const selectedLayer = this.sortedListLayers.find(
+      (layer) =>
+        layer.code === this.selectedFeatureLayerCode &&
+        (!this.selectedFeatureLayerSubCode ||
+          (this.selectedFeatureLayerSubCode &&
+            layer.subCode === this.selectedFeatureLayerSubCode))
+    );
+
+    if (!selectedLayer) return;
+
+    const zoomEvent = {
+      data: {
+        id: {
+          value: this.selectedFeatureId,
+        },
+      },
+      layer: selectedLayer,
+    };
+    this.handleZoomToFeature(zoomEvent);
+
+    this._pubSubService.onSelectLayerPub(selectedLayer);
   }
 
   //#endregion
