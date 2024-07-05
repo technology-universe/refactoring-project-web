@@ -4,4 +4,5 @@ export enum ProvinceCode {
   LDG = '68',
   BDG = '74',
   VTU = '77',
+  STG = '94',
 }

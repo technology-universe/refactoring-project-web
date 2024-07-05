@@ -636,6 +636,7 @@
   <div class="card-footer text-right" [hidden]="_isMinimizePopup">
     <div class="btn-action-group">
       <button
+        *hiddenToSTGSite
         class="btn-action-popup text-primary"
         (click)="handleShareLink()"
         title="{{ 'global_share' | translate }}"
@@ -643,6 +644,7 @@
         <em class="mdi mdi-link-variant"></em>
       </button>
       <button
+        *hiddenToSTGSite
         class="btn-action-popup text-warning"
         (click)="handleRedirectToAttachFile()"
         title="{{ 'global_view_attach_file' | translate }}"

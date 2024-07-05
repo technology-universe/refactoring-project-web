@@ -19,6 +19,7 @@ import { IsPOCEnvironmentDirective } from './directives/is-poc-environment.direc
 import { RemoveGuidFieldPipe } from './pipes/remove-guid-field.pipe';
 import { PageFrameComponent } from './page-frame/page-frame.component';
 import { RouterModule } from '@angular/router';
+import { HiddenToSTGSiteDirective } from './directives/hidden-to-stg-site.directive';
 
 const DEFAULT_PERFECT_SCROLLBAR_CONFIG: PerfectScrollbarConfigInterface = {
   suppressScrollX: true,
@@ -36,6 +37,7 @@ export function HttpLoaderFactory(http: HttpClient) {
     CustomTranslatePipe,
     LoaderComponent,
     IsPOCEnvironmentDirective,
+    HiddenToSTGSiteDirective,
     RemoveGuidFieldPipe,
     PageFrameComponent,
   ],
@@ -65,6 +67,7 @@ export function HttpLoaderFactory(http: HttpClient) {
     CustomTranslatePipe,
     LoaderComponent,
     IsPOCEnvironmentDirective,
+    HiddenToSTGSiteDirective,
     RemoveGuidFieldPipe,
     PageFrameComponent,
   ],
