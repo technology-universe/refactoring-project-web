@@ -123,6 +123,7 @@ export class CreateComponent implements OnInit {
             this._translateService.instant('global_create_success')
           );
           this.onActionSuccess.emit();
+          this.close();
         } else {
           if (!this._authService.checkInvalidResponse(result))
             this._toastrService.error(result.message);
@@ -130,9 +131,6 @@ export class CreateComponent implements OnInit {
       },
       (error) => {
         this._toastrService.error(error.message);
-      },
-      () => {
-        this.close();
       }
     );
   }
@@ -146,6 +144,7 @@ export class CreateComponent implements OnInit {
             this._translateService.instant('global_update_success')
           );
           this.onActionSuccess.emit();
+          this.close();
         } else {
           if (!this._authService.checkInvalidResponse(result))
             this._toastrService.error(result.message);
@@ -153,9 +152,6 @@ export class CreateComponent implements OnInit {
       },
       (error) => {
         this._toastrService.error(error.message);
-      },
-      () => {
-        this.close();
       }
     );
   }
