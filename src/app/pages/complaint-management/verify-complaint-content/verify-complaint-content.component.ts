@@ -225,6 +225,7 @@ export class VerifyComplaintContentComponent implements OnInit {
         let result = rs as ApiReturnModel;
         if (result.code == 0) {
           this._toastrService.success(result.message);
+          this.assignModal.close();
           this._getListPagingComplainLetter();
         } else {
           if (!this._authService.checkInvalidResponse(result))
@@ -233,9 +234,6 @@ export class VerifyComplaintContentComponent implements OnInit {
       },
       (error) => {
         this._toastrService.error(error.message);
-      },
-      () => {
-        this.assignModal.close();
       }
     );
   }

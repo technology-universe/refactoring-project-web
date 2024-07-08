@@ -212,6 +212,7 @@ export class ResolvingComplaintComponent implements OnInit {
         let result = rs as ApiReturnModel;
         if (result.code == 0) {
           this._toastrService.success(result.message);
+          this.assignModal.close();
           this._getListPagingComplainLetter();
         } else {
           if (!this._authService.checkInvalidResponse(result))
@@ -220,9 +221,6 @@ export class ResolvingComplaintComponent implements OnInit {
       },
       (error) => {
         this._toastrService.error(error.message);
-      },
-      () => {
-        this.assignModal.close();
       }
     );
   }
@@ -233,6 +231,7 @@ export class ResolvingComplaintComponent implements OnInit {
         let result = rs as ApiReturnModel;
         if (result.code == 0) {
           this._toastrService.success(result.message);
+          this.assignModal.close();
           this._getListPagingComplainLetter();
         } else {
           if (!this._authService.checkInvalidResponse(result))
@@ -241,9 +240,6 @@ export class ResolvingComplaintComponent implements OnInit {
       },
       (error) => {
         this._toastrService.error(error.message);
-      },
-      () => {
-        this.assignModal.close();
       }
     );
   }

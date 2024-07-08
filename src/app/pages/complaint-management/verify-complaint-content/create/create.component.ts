@@ -119,6 +119,7 @@ export class CreateComponent implements OnInit {
         if (result.code == 0) {
           this._toastrService.success(result.message);
           this.onActionSuccess.emit();
+          this.close();
         } else {
           if (!this._authService.checkInvalidResponse(result))
             this._toastrService.error(result.message);
@@ -126,9 +127,6 @@ export class CreateComponent implements OnInit {
       },
       (error) => {
         this._toastrService.error(error.message);
-      },
-      () => {
-        this.close();
       }
     );
   }
