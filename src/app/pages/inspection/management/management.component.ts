@@ -14,6 +14,7 @@ import { LayerFieldsModel, LayerListModel } from '@shared/models/layerlist.model
 import { PermissionType } from '@core/services/permission/enums/permission.enum';
 import { UserPermissionService } from '@core/services/permission/services/user-permission.service';
 import { PerfectScrollbarConfigInterface } from 'ngx-perfect-scrollbar';
+import { saveAs } from 'file-saver';
 
 @Component({
   selector: 'app-management',
