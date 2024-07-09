@@ -16,6 +16,13 @@ import '@angular/common/locales/global/vi';
 import { Observable, of } from 'rxjs';
 import { map } from 'rxjs/operators';
 import * as vi from '@assets/i18n/vi.json';
+import { LoaderInterceptorProvider } from './core/interceptor/loader.interceptor';
+import {
+  DefaulTimeoutProvider,
+  TimeoutInterceptorProvider,
+} from './core/interceptor/timeout-config.intercept';
+import { NgIdleModule } from '@ng-idle/core';
+import { IConfig, NgxMaskModule } from 'ngx-mask';
 
 @Injectable()
 export class CustomTranslateLoader implements TranslateLoader {
@@ -26,6 +33,12 @@ export class CustomTranslateLoader implements TranslateLoader {
     // return of(lang === 'vi' ? vi : en).pipe(map((item) => item['default']));
   }
 }
+
+const maskConfig: Partial<IConfig> = {
+  allowNegativeNumbers: true,
+  thousandSeparator: '.',
+  decimalMarker: ',',
+};
 
 @NgModule({
   declarations: [AppComponent],
@@ -49,6 +62,8 @@ export class CustomTranslateLoader implements TranslateLoader {
       maxOpened: 5,
       autoDismiss: true,
     }),
+    NgIdleModule.forRoot(),
+    NgxMaskModule.forRoot(maskConfig),
   ],
   providers: [
     GlobalVariables,
@@ -57,6 +72,9 @@ export class CustomTranslateLoader implements TranslateLoader {
     { provide: LOCALE_ID, useValue: 'vi' },
     { provide: DecimalPipe },
     { provide: DatePipe },
+    DefaulTimeoutProvider,
+    TimeoutInterceptorProvider,
+    LoaderInterceptorProvider,
   ],
   bootstrap: [AppComponent],
 })
