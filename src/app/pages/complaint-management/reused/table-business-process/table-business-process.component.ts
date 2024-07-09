@@ -57,8 +57,8 @@ export class TableBusinessProcessComponent implements OnInit {
   objClassCode: string = 'ComplainLetter';
   objClassSubCode: string = '';
   assignees: any[] = [];
-  listComplainPBDocProcStep: any[] = [];
-  totalComplainPBDocProcSteps: number = 0;
+  listRecord: any[] = [];
+  totalRecords: number = 0;
   userId: string;
   page: number;
   pageSize: number = 10;
@@ -310,8 +310,8 @@ export class TableBusinessProcessComponent implements OnInit {
           if (result.code == 0) {
             let data = result.data;
             this.changeUrl();
-            if (data.content) this.listComplainPBDocProcStep = data.content;
-            this.totalComplainPBDocProcSteps = data.totalElements;
+            if (data.content) this.listRecord = data.content;
+            this.totalRecords = data.totalElements;
           } else {
             if (!this._authService.checkInvalidResponse(result))
               this._toastrService.error(result.message);

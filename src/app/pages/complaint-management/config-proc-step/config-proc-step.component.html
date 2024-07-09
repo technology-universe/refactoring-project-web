@@ -128,13 +128,13 @@
                   </div>
                 </div>
               </div>
-              <div class="mt-2" *ngIf="!showingProcSteps?.length">
+              <div class="mt-2" *ngIf="!numOfPageProcStep">
                 <em class="not-found-content">{{
                   'global_not-found' | translate
                 }}</em>
               </div>
               <ngb-pagination
-                *ngIf="showingProcSteps?.length > 0"
+                *ngIf="numOfPageProcStep > 0"
                 [(page)]="page"
                 [pageSize]="pageSize"
                 (pageChange)="handleChangePageComplainPBProcStep($event)"
@@ -239,13 +239,13 @@
                   </div>
                 </div>
               </div>
-              <div class="mt-2" *ngIf="!showingProcStepLinks?.length">
+              <div class="mt-2" *ngIf="!numOfPageProcStepLink">
                 <em class="not-found-content">{{
                   'global_not-found' | translate
                 }}</em>
               </div>
               <ngb-pagination
-                *ngIf="showingProcStepLinks?.length > 0"
+                *ngIf="numOfPageProcStepLink > 0"
                 [(page)]="page"
                 [pageSize]="pageSize"
                 (pageChange)="handleChangePageComplainPBProcStepLink($event)"

@@ -205,6 +205,7 @@ export class VerifyComplaintContentComponent implements OnInit {
             const data = result.data as ListPagingModel;
             this.data = data.content;
             this.numOfPage = data.totalElements;
+            this.changeUrl();
           } else {
             if (!this._authService.checkInvalidResponse(result))
               this._toastrService.error(result.message);
@@ -212,9 +213,6 @@ export class VerifyComplaintContentComponent implements OnInit {
         },
         (error) => {
           this._toastrService.error(error.message);
-        },
-        () => {
-          this.changeUrl();
         }
       );
   }
