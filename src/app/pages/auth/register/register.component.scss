@@ -1,28 +1,42 @@
-.header-register{
-    font-weight: bold;
-    font-size: 1rem;
+.header-register {
+  font-weight: bold;
+  font-size: 1rem;
 }
-.form-control{
-    border: solid 1px rgb(207, 207, 207);
-    border-radius: 10px !important;
+
+.form-control {
+  border: solid 1px rgb(207, 207, 207);
+  border-radius: 10px !important;
 }
-.form-control:focus{
-    border: solid 1px rgb(0, 140, 255);
-    border-radius: 10px !important;
+
+.form-control:focus {
+  border: solid 1px rgb(0, 140, 255);
+  border-radius: 10px !important;
 }
-input{
-    font-size: 0.9rem !important;
+
+input {
+  font-size: 0.9rem !important;
 }
+
 label {
-    font-size: .8rem !important;
+  font-size: 0.8rem !important;
 }
 
 .bottom-line {
-    border-bottom: 1px solid #198ae3; 
-    padding-bottom: 0.3rem; 
-    font-size: 0.8rem;
+  border-bottom: 1px solid #198ae3;
+  padding-bottom: 0.3rem;
+  font-size: 0.8rem;
 }
+
 .link {
-    color: #0091FE;
-    cursor: pointer;
+  color: #0091fe;
+  cursor: pointer;
+}
+
+.p-field-checkbox {
+  display: flex;
+  align-items: center;
+
+  input[type='checkbox'] {
+    min-width: 17px;
+  }
 }

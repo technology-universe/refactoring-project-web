@@ -1,7 +1,6 @@
 import { Component, OnInit, ViewChild } from '@angular/core';
 import { TranslateService } from '@ngx-translate/core';
 import { FormControl, FormGroup, Validators } from '@angular/forms';
-import { Router } from '@angular/router';
 import { ToastrService } from 'ngx-toastr';
 import { AuthService } from '@core/services/auth/auth.service';
 import { ResetPassModel } from '@shared/models/auth.model';
@@ -15,7 +14,7 @@ import { environment } from '@env/environment';
 @Component({
   selector: 'app-forget-password',
   templateUrl: './forget-password.component.html',
-  styleUrls: ['./forget-password.component.scss']
+  styleUrls: ['./forget-password.component.scss'],
 })
 export class ForgetPasswordComponent implements OnInit {
   readonly INFORMATION = environment.INFORMATION;
@@ -24,39 +23,48 @@ export class ForgetPasswordComponent implements OnInit {
   resetData: ResetPassModel;
   //notify modal
   @ViewChild(NotifyModalComponent) notifyModal;
-  type: string = "success";
-  title: string = "auth_forget-pass-notify-title";
-  content: string = "auth_forget-pass-notify-content";
+  title: string = 'auth_forget-pass-notify-title';
+  content: string = 'auth_forget-pass-notify-content';
 
-  constructor(public authService: AuthService, public translate: TranslateService, private routerService: Router, public toast: ToastrService) { }
+  constructor(private authService: AuthService, private toast: ToastrService) {}
 
   ngOnInit() {
     this.forgetPassFormGroup = new FormGroup({
-      forget_pass_mail: new FormControl('', [Validators.required, Validator.EmailValidator]),
+      forget_pass_mail: new FormControl('', [
+        Validators.required,
+        Validator.EmailValidator,
+      ]),
     });
   }
 
-  get forget_pass_mail(){
+  get forget_pass_mail() {
     return this.forgetPassFormGroup.get('forget_pass_mail');
   }
 
-  submit(){
+  submit() {
     const form = this.forgetPassFormGroup.value;
-    CacheAll.setCookie(CacheConst.RESETPASS_MAIL, form.forget_pass_mail, TTL.TOKEN);
+    CacheAll.setCookie(
+      CacheConst.RESETPASS_MAIL,
+      form.forget_pass_mail,
+      TTL.TOKEN
+    );
     this.resetData = {
       email: form.forget_pass_mail,
       secretCode: null,
-      newPassword: null
-    }
-    this.authService.resetPassword(this.resetData).subscribe(rs => {
-      let result = rs as ApiReturnModel;
-      if (result.code === 0) {
-        this.notifyModal.open();
-      } else {
-        this.toast.error(result.message);
+      newPassword: null,
+    };
+    this.authService.resetPassword(this.resetData).subscribe(
+      (rs) => {
+        let result = rs as ApiReturnModel;
+        if (result.code === 0) {
+          this.notifyModal.open();
+        } else {
+          this.toast.error(result.message);
+        }
+      },
+      (error) => {
+        this.toast.error(error.message);
       }
-    }, error => {
-      this.toast.error(error.message);
-    })
+    );
   }
 }

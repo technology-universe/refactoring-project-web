@@ -215,15 +215,8 @@
               </div>
             </div>
           </div>
-          <div
-            *isPOCEnvironment
-            class="p-field-checkbox"
-          >
-            <p-checkbox
-              formControlName="isAgree"
-              binary="true"
-              inputId="binary"
-            ></p-checkbox>
+          <div *ngIf="!isPOCEnvironment" class="p-field-checkbox">
+            <input type="checkbox" formControlName="isAgree" class="mr-2" />
             <span for="binary"
               >Đồng ý với
               <span class="link" (click)="handleModal(0)"
@@ -266,12 +259,7 @@
   [resizable]="false"
   [maximizable]="true"
 >
-  <app-terms-of-use
-    *ngIf="modalType === 0"
-    [content]="terms?.content ? terms.content : ''"
-  ></app-terms-of-use>
-  <app-privacy-policy
-    *ngIf="modalType === 1"
-    [content]="privacyPolicy?.content ? privacyPolicy.content : ''"
-  ></app-privacy-policy>
+  <div class="ckanext-pages-content">
+    <div #contentContainer></div>
+  </div>
 </p-dialog>

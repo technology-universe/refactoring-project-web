@@ -1,0 +1,18 @@
+<ng-template #confirmModal let-modal>
+  <div class="modal-header m-auto">
+    <span class="mdi mdi-progress-check text-success icon-img"></span>
+  </div>
+  <div class="modal-body text-center">
+    <strong class="mb-2">{{ title | translate }}</strong>
+    <p class="sub-title">{{ content | translate }}</p>
+    <div class="mx-auto">
+      <button
+        type="button"
+        class="btn btn-light p-2"
+        (click)="modal.close('Save click')"
+      >
+        {{ 'global_back' | translate }}
+      </button>
+    </div>
+  </div>
+</ng-template>

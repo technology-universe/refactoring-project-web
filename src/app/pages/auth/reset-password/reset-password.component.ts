@@ -13,11 +13,11 @@ import { environment } from '@env/environment';
 @Component({
   selector: 'app-reset-password',
   templateUrl: './reset-password.component.html',
-  styleUrls: ['./reset-password.component.scss']
+  styleUrls: ['./reset-password.component.scss'],
 })
 export class ResetPasswordComponent implements OnInit {
   readonly INFORMATION = environment.INFORMATION;
-  
+
   securedId: string;
   email: string;
   resetData: ResetPassModel;
@@ -27,60 +27,75 @@ export class ResetPasswordComponent implements OnInit {
   //form
   resetPassFormGroup: FormGroup;
 
-  constructor(public authService: AuthService, public translate: TranslateService, public toast: ToastrService, private routerService: Router, 
-    public activatedRoute: ActivatedRoute, private formBuilder: FormBuilder) { 
-
-    this.activatedRoute.params.subscribe(params => {
+  constructor(
+    private authService: AuthService,
+    private translate: TranslateService,
+    private toast: ToastrService,
+    private routerService: Router,
+    private activatedRoute: ActivatedRoute,
+    private formBuilder: FormBuilder
+  ) {
+    this.activatedRoute.params.subscribe((params) => {
       this.securedId = params.id;
       this.email = params.email;
+    });
+    let key =
+      'Y6XrqcqSNQy83eeAgZ6ABECPm4i1UfRyxuY9p4ZjWS[i]U1[i]j[i]G[i]tH0C3PsXkOVd60XLUHWmOSVYzAbA8Zrn598uAxcFcp5O8zSQbly2C0pzXYXXGWSslSt8gKEMOesqK+';
+    Crypto.decodeUrl(key);
 
-    })    
-    let key = "Y6XrqcqSNQy83eeAgZ6ABECPm4i1UfRyxuY9p4ZjWS[i]U1[i]j[i]G[i]tH0C3PsXkOVd60XLUHWmOSVYzAbA8Zrn598uAxcFcp5O8zSQbly2C0pzXYXXGWSslSt8gKEMOesqK+";
-    Crypto.decodeUrl(key)
-    
     if (!this.email || !this.securedId) {
       this.toast.error(this.translate.instant('auth_forget-pass-notify-url'));
-      this.routerService.navigate(['auth/forget-password'], {queryParams: {}})
+      this.routerService.navigate(['auth/forget-password'], {
+        queryParams: {},
+      });
     }
   }
 
   ngOnInit() {
-    this.resetPassFormGroup = this.formBuilder.group({
-      newPassword: ['', [Validators.required, Validator.Password]],
-      confirmPassword: ['', [Validators.required]],
-    },{
-      validator: MustMatch('newPassword', 'confirmPassword')
-    });
+    this.resetPassFormGroup = this.formBuilder.group(
+      {
+        newPassword: ['', [Validators.required, Validator.Password]],
+        confirmPassword: ['', [Validators.required]],
+      },
+      {
+        validator: MustMatch('newPassword', 'confirmPassword'),
+      }
+    );
   }
 
-  get f() { return this.resetPassFormGroup.controls; }
+  get f() {
+    return this.resetPassFormGroup.controls;
+  }
 
-  toggleNewPassword(){
+  toggleNewPassword() {
     this.isShowNewPassword = !this.isShowNewPassword;
   }
 
-  toggleConfirmPassword(){
+  toggleConfirmPassword() {
     this.isShowConfirmPassword = !this.isShowConfirmPassword;
   }
 
-  submit(){
+  submit() {
     const form = this.resetPassFormGroup.value;
-    
+
     this.resetData = {
       email: this.email,
       secretCode: this.securedId,
-      newPassword: this.authService.encryptedPassword(form.newPassword)
-    }
-    this.authService.resetPassword(this.resetData).subscribe(rs => {
-      let result = rs as ApiReturnModel;
-      if (result.code === 0) {
-        this.toast.success(this.translate.instant('auth_reset-pass-success'));
-        this.routerService.navigate(['auth'], {queryParams: {}})
-      } else {
-        this.toast.error(result.message);
+      newPassword: this.authService.encryptedPassword(form.newPassword),
+    };
+    this.authService.resetPassword(this.resetData).subscribe(
+      (rs) => {
+        let result = rs as ApiReturnModel;
+        if (result.code === 0) {
+          this.toast.success(this.translate.instant('auth_reset-pass-success'));
+          this.routerService.navigate(['auth'], { queryParams: {} });
+        } else {
+          this.toast.error(result.message);
+        }
+      },
+      (error) => {
+        this.toast.error(error.message);
       }
-    }, error => {
-      this.toast.error(error.message);
-    })
+    );
   }
 }

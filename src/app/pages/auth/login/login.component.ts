@@ -12,11 +12,8 @@ import { TTL, CacheConst } from '@app/core/constant/AnyConstant';
 import { Base64 } from '@core/lib/encode';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { SystemRoutingEnum } from '@shared/enums/routing.enum';
-import { MainService } from '@app/core/services/main/main.service';
 import { environment } from '@env/environment';
-import { TermsUserLogsService } from '@app/core/services/terms-privacy-policy/terms-user-logs.service';
 import { RoleType } from '@app/shared/enums/role-type.enum';
-import { BasicService } from '@app/core/services/basic/basic.service';
 import { GlobalVariables } from '@app/core/constant/global-variables';
 
 @Component({
@@ -41,20 +38,20 @@ export class LoginComponent implements OnInit {
   isShowLoading: boolean = false;
 
   constructor(
-    private _mainService: MainService,
     private _authService: AuthService,
     private _toastrService: ToastrService,
     private _routerService: Router,
     private _translateService: TranslateService,
     private _activatedRoute: ActivatedRoute,
-    private _modalService: NgbModal,
-    private _termsUserLog: TermsUserLogsService,
-    private _basicService: BasicService
+    private _modalService: NgbModal
   ) {}
 
   ngOnInit() {
     const loginSSOUrl = decodeURIComponent(environment?.LOGIN_SSO_URL);
-    this.ssoUrl = loginSSOUrl?.replace('{domainUrl}', window?.location?.origin ?? '');
+    this.ssoUrl = loginSSOUrl?.replace(
+      '{domainUrl}',
+      window?.location?.origin ?? ''
+    );
     this.loginForm = new LoginModel();
     this.loginFormGroup = new FormGroup({
       Username: new FormControl('', [Validators.required]),
@@ -165,11 +162,7 @@ export class LoginComponent implements OnInit {
           if (data?.user?.role?.code === RoleType.Enterprise) {
             this.redirectUrl = SystemRoutingEnum.ENT_ROLE_HOME;
           }
-
-          const isPOCEnvironment = this._basicService.isPOCEnvironment();
-          if (!isPOCEnvironment) await this._checkExistTerms(userId);
-
-          this.getListMenu();
+          this._routerService.navigate([this.redirectUrl], {});
         }
         // redirect to OTP if !deviceid
         else if (result.code === 0 && !result.data) {
@@ -247,11 +240,7 @@ export class LoginComponent implements OnInit {
           if (data?.user?.role?.code === RoleType.Enterprise) {
             this.redirectUrl = SystemRoutingEnum.ENT_ROLE_HOME;
           }
-
-          const isPOCEnvironment = this._basicService.isPOCEnvironment();
-          if (!isPOCEnvironment) await this._checkExistTerms(userId);
-
-          this.getListMenu();
+          this._routerService.navigate([this.redirectUrl], {});
         }
         // redirect to OTP if !deviceid
         else if (result.code === 0 && !result.data) {
@@ -266,23 +255,6 @@ export class LoginComponent implements OnInit {
       },
       (error) => {
         this.isShowLoading = false;
-        this._toastrService.error(error.message);
-      }
-    );
-  }
-
-  getListMenu() {
-    this._mainService.getListMenuByToken().subscribe(
-      (rs) => {
-        const result = rs as ApiReturnModel;
-        if (result.code == 0) {
-          this._routerService.navigate([this.redirectUrl], {});
-        } else {
-          if (!this._authService.checkInvalidResponse(result))
-            this._toastrService.error(result.message);
-        }
-      },
-      (error) => {
         this._toastrService.error(error.message);
       }
     );
@@ -307,22 +279,5 @@ export class LoginComponent implements OnInit {
 
   closeAllModals() {
     this._modalService.dismissAll();
-  }
-
-  private async _checkExistTerms(userId) {
-    const rs = await this._termsUserLog.checkExist(userId).toPromise();
-    const result = rs as ApiReturnModel;
-    const isExist = result.data;
-    CacheAll.setCookie(CacheConst.IS_AGREE, isExist, 0);
-    if (isExist) await this._checkExistNewTerms(userId);
-    return result;
-  }
-
-  private async _checkExistNewTerms(userId) {
-    const rs = await this._termsUserLog.checkExistNew(userId).toPromise();
-    const result = rs as ApiReturnModel;
-    const isExist = result.data;
-    CacheAll.setCookie(CacheConst.IS_AGREE_NEW, isExist, 0);
-    return result;
   }
 }

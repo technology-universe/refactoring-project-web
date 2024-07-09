@@ -4,7 +4,6 @@ import { HttpClient, HttpHeaders } from '@angular/common/http';
 import { Constant } from '@core/constant/api-system/Constant';
 import {
   LoginModel,
-  UserDataModel,
   ResetPassModel,
 } from '@shared/models/auth.model';
 import { Router } from '@angular/router';

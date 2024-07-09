@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, ElementRef, OnInit, ViewChild } from '@angular/core';
 import { Router } from '@angular/router';
 import { FormControl, FormGroup, Validators } from '@angular/forms';
 import { ApiReturnModel } from '@shared/models/global.model';
@@ -14,7 +14,6 @@ import { PrivacyPolicyService } from '@app/core/services/terms-privacy-policy/pr
 import { TermsService } from '@app/core/services/terms-privacy-policy/terms.service';
 import { environment } from '@env/environment';
 import { EnvironmentType } from '@app/shared/enums/poc-environment-type.enum';
-import { BasicService } from '@app/core/services/basic/basic.service';
 
 @Component({
   selector: 'app-register',
@@ -22,6 +21,8 @@ import { BasicService } from '@app/core/services/basic/basic.service';
   styleUrls: ['./register.component.scss'],
 })
 export class RegisterComponent implements OnInit {
+  @ViewChild('contentContainer') contentContainer: ElementRef;
+
   readonly EnvironmentType = EnvironmentType;
   readonly INFORMATION = environment.INFORMATION;
   isPOCEnvironment: boolean = false;
@@ -39,13 +40,13 @@ export class RegisterComponent implements OnInit {
 
   terms: any;
   privacyPolicy: any;
+  content: string;
 
   constructor(
-    public authService: AuthService,
-    public basicService: BasicService,
-    public _toastrService: ToastrService,
-    public routerService: Router,
-    public translate: TranslateService,
+    private authService: AuthService,
+    private _toastrService: ToastrService,
+    private routerService: Router,
+    private translate: TranslateService,
     private _termsService: TermsService,
     private _privacyPolicyService: PrivacyPolicyService
   ) {}
@@ -77,7 +78,8 @@ export class RegisterComponent implements OnInit {
       ]),
     });
 
-    this.isPOCEnvironment = this.basicService.isPOCEnvironment();
+    this.isPOCEnvironment =
+      environment.ENVIRONMENT_TYPE === EnvironmentType.POC;
     if (!this.isPOCEnvironment) {
       this.registerFormGroup.addControl(
         'isAgree',
@@ -187,15 +189,15 @@ export class RegisterComponent implements OnInit {
   handleModal($event) {
     this.displayModal = true;
     this.modalType = $event as number;
-    if (this.modalType === 0) {
-      this.modalHeader = 'Điều khoản sử dụng';
-      return;
+
+    if (this.contentContainer?.nativeElement) {
+      const content =
+        this.modalType === 0 ? this.terms.content : this.privacyPolicy.content;
+      this.contentContainer.nativeElement.innerHTML = content;
     }
 
-    if (this.modalType === 1) {
-      this.modalHeader = 'Chính sách bảo mật';
-      return;
-    }
+    this.modalHeader =
+      this.modalType === 0 ? 'Điều khoản sử dụng' : 'Chính sách bảo mật';
   }
 
   private _getTermsNew() {

@@ -25,6 +25,8 @@ import { TermsUserService } from '@app/core/services/terms-privacy-policy/terms-
 import { AgreementType } from '@app/shared/enums/agreement-type.enum';
 import { BasicService } from '@app/core/services/basic/basic.service';
 import { filter } from 'rxjs/operators';
+import { Idle, DEFAULT_INTERRUPTSOURCES } from '@ng-idle/core';
+import { environment } from '@env/environment';
 
 @Component({
   selector: 'app-pages',
@@ -64,6 +66,11 @@ export class PagesComponent implements OnInit {
 
   //#region Variable
 
+  // some fields to store our state so we can display it in the UI
+  idleState = 'NOT_STARTED';
+  countdown?: number = null;
+  lastPing?: Date = null;
+
   scrollbarConfig: PerfectScrollbarConfigInterface = { suppressScrollX: false };
   menu: SidebarParent[] = [];
   showSidebar: boolean = true;
@@ -92,7 +99,7 @@ export class PagesComponent implements OnInit {
   constructor(
     private _routerService: Router,
     private _translateService: TranslateService,
-    private _ref: ChangeDetectorRef,
+    private _cd: ChangeDetectorRef,
     private _mainService: MainService,
     private _pubSubService: PubSubService,
     private _toastrService: ToastrService,
@@ -103,10 +110,12 @@ export class PagesComponent implements OnInit {
     private _termsUser: TermsUserService,
     private _termsService: TermsService,
     private _privacyPolicyService: PrivacyPolicyService,
-    private _termsUserLog: TermsUserLogsService
+    private _termsUserLog: TermsUserLogsService,
+    private _idle: Idle
   ) {
-    _translateService.addLangs(['vi']);
-    _translateService.setDefaultLang('vi');
+    // _translateService.addLangs(['vi']);
+    // _translateService.setDefaultLang('vi');
+    this.setupIdle();
 
     // Removing Sidebar, Navbar, Footer for Documentation, Error and Auth pages
     this.isLoginUser = this._authService.isLoginUser();
@@ -152,7 +161,7 @@ export class PagesComponent implements OnInit {
             ?.classList?.remove('auth', 'auth-img-bg');
           document.querySelector('.main-content')?.classList?.remove('p-0');
         }
-        this._ref.detectChanges();
+        this._cd.detectChanges();
       }
     });
 
@@ -186,6 +195,9 @@ export class PagesComponent implements OnInit {
   //#region Lifecycle Hook
 
   ngOnInit() {
+    // right when the component initializes, start reset state and start watching
+    this.reset();
+
     // Scroll to top after route change
     this._routerService.events.subscribe((evt) => {
       if (!(evt instanceof NavigationEnd)) {
@@ -462,6 +474,90 @@ export class PagesComponent implements OnInit {
       detail:
         'Điều khoản sử dụng và Chính sách bảo mật đã cập nhật phiên bản mới. Vui lòng kiểm tra và đồng ý',
     });
+  }
+
+  setupIdle() {
+    // set idle parameters
+    this._idle.setIdle(3600); // how long can they be inactive before considered idle, in seconds
+    this._idle.setTimeout(5); // how long can they be idle before considered timed out, in seconds
+    this._idle.setInterrupts(DEFAULT_INTERRUPTSOURCES); // provide sources that will "interrupt" aka provide events indicating the user is active
+
+    // do something when the user becomes idle
+    this._idle.onIdleStart.subscribe(() => {
+      this.idleState = 'IDLE';
+    });
+    // do something when the user is no longer idle
+    this._idle.onIdleEnd.subscribe(() => {
+      this.idleState = 'NOT_IDLE';
+      this.countdown = null;
+      this._cd.detectChanges(); // how do i avoid this kludge?
+    });
+    // do something when the user has timed out
+    this._idle.onTimeout.subscribe(() => {
+      this.idleState = 'TIMED_OUT';
+      const visibilityState = document.visibilityState;
+      if (visibilityState === 'visible') {
+        const token = CacheAll.getCookie(CacheConst.USER_TOKEN);
+        const warningMessage =
+          'Hệ thống tự động đăng xuất sau 1 giờ khi người dùng không thực hiện bất kỳ thao tác nào !';
+        if (token) {
+          this._authService.logout().subscribe(
+            (rs) => {
+              const result = rs as ApiReturnModel;
+              if (result.code == 0) {
+                this._toastrService.warning(warningMessage);
+
+                const idTokenSSO = CacheAll.getCookie(
+                  CacheConst.USER_TOKEN_SSO_ID
+                );
+                const logoutSSOUrl = environment?.LOGOUT_SSO_URL;
+
+                CacheAll.deleteCookie(CacheConst.USER_TOKEN);
+                CacheAll.deleteCookie(CacheConst.USER_TOKEN_SSO);
+                CacheAll.deleteCookie(CacheConst.USER_TOKEN_SSO_ID);
+                CacheAll.deleteCookie(CacheConst.USER_ID);
+                CacheAll.deleteCookie(CacheConst.USER_IMAGE);
+                CacheAll.deleteCookie(CacheConst.USER_DETAIL);
+                CacheAll.deleteCookie(CacheConst.USER_SESSION);
+                CacheAll.deleteCookie(CacheConst.IS_FIRST);
+                CacheAll.deleteCookie(CacheConst.IS_AGREE);
+                CacheAll.deleteCookie(CacheConst.IS_AGREE_NEW);
+
+                if (idTokenSSO && logoutSSOUrl) {
+                  const decodeLogoutSSOUrl = decodeURIComponent(logoutSSOUrl);
+                  const validLogoutSSOUrl = decodeLogoutSSOUrl
+                    ?.replace('{domainUrl}', window?.location?.origin ?? '')
+                    ?.replace('{id_token_hint}', idTokenSSO ?? '');
+                  window.location.href = validLogoutSSOUrl;
+                  return;
+                }
+
+                this._routerService.navigate(['auth'], { queryParams: {} });
+              }
+            },
+            (error) => {
+              this._toastrService.error(error.message);
+            }
+          );
+        } else {
+          this._toastrService.warning(warningMessage);
+          this._routerService.navigate(['auth'], { queryParams: {} });
+        }
+      }
+    });
+    // do something as the timeout countdown does its thing
+    this._idle.onTimeoutWarning.subscribe(
+      (seconds) => (this.countdown = seconds)
+    );
+  }
+
+  reset() {
+    // we'll call this method when we want to start/reset the idle process
+    // reset any component state and be sure to call idle.watch()
+    this._idle.watch();
+    this.idleState = 'NOT_IDLE';
+    this.countdown = null;
+    this.lastPing = null;
   }
 
   //#endregion
