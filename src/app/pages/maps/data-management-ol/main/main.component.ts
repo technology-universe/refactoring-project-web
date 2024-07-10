@@ -1503,12 +1503,6 @@ export class MainComponent implements AfterViewInit {
 
     this._searchWidgetComponent?.refreshDataSearch();
 
-    const layer = this.listLayers.find(
-      (element) =>
-        element.code === layerCode && element.subCode === layerSubCode
-    );
-    layer?.vectorImageLayer?.getSource()?.refresh();
-
     const feature = this._singleHighlightLayer.getSource().getFeatures()[0];
     const geometry = feature.getGeometry();
     const extent = geometry.getExtent();
@@ -1518,6 +1512,14 @@ export class MainComponent implements AfterViewInit {
       extent,
       geometry.getType() as DrawType
     );
+
+    this._zoomToFeatureByExtent(extent);
+
+    const layer = this.listLayers.find(
+      (element) =>
+        element.code === layerCode && element.subCode === layerSubCode
+    );
+    layer?.vectorImageLayer?.getSource()?.refresh();
   }
 
   handleClosePopupData() {
@@ -2197,8 +2199,7 @@ export class MainComponent implements AfterViewInit {
 
             this._map.removeInteraction(this._drawCreate);
             this._drawCreate = undefined;
-
-            layer?.vectorImageLayer?.getSource()?.refresh();
+            let coordinates;
 
             if (this._selectedLayerToEditor.type === ModelType.Dynamic) {
               const shape = data['Shape'];
@@ -2213,7 +2214,7 @@ export class MainComponent implements AfterViewInit {
                 : DrawType.Point;
               const coordinateArray =
                 this._basicService.getDynamicArrayGeoValue(shape);
-              const coordinates =
+              coordinates =
                 type === DrawType.Point
                   ? [...coordinateArray, ...coordinateArray]
                   : type === DrawType.LineString
@@ -2230,7 +2231,7 @@ export class MainComponent implements AfterViewInit {
               if (!shape) return;
 
               const type = shape['type'];
-              const coordinates =
+              coordinates =
                 type === DrawType.Point
                   ? [...shape['coordinates'], ...shape['coordinates']]
                   : type === DrawType.LineString
@@ -2243,6 +2244,9 @@ export class MainComponent implements AfterViewInit {
                 type
               );
             }
+
+            this._zoomToFeatureByExtent(coordinates);
+            layer?.vectorImageLayer?.getSource()?.refresh();
           } else {
             if (!this._authService.checkInvalidResponse(result))
               this._toastrService.error(result.message);
@@ -2302,6 +2306,18 @@ export class MainComponent implements AfterViewInit {
               return;
             }
 
+            const feature = this._mapService.getFirstOrDefaultFeature(
+              this._singleHighlightLayer?.getSource()
+            );
+            const geometry = feature.getGeometry();
+            const extent = geometry.getExtent();
+
+            const featureModify = this._mapService.getFirstOrDefaultFeature(
+              this._modifyLayer?.getSource()
+            );
+            const geometryModify = featureModify.getGeometry();
+            const extentModify = geometryModify.getExtent();
+
             const showingLayers = (dataLayerSource as any)?.getParams()?.LAYERS;
             const lineStringLayer = this.listLayers.find(
               (layer) =>
@@ -2310,13 +2326,7 @@ export class MainComponent implements AfterViewInit {
             );
             if (lineStringLayer) {
               dataLayerSource?.refresh();
-              lineStringLayer.vectorImageLayer?.getSource()?.refresh();
             } else {
-              const feature = this._mapService.getFirstOrDefaultFeature(
-                this._singleHighlightLayer?.getSource()
-              );
-              const geometry = feature.getGeometry();
-              const extent = geometry.getExtent();
               this._mapService.reloadTileByExtent(
                 this._view,
                 dataLayerSource,
@@ -2324,11 +2334,6 @@ export class MainComponent implements AfterViewInit {
                 geometry.getType() as DrawType
               );
 
-              const featureModify = this._mapService.getFirstOrDefaultFeature(
-                this._modifyLayer?.getSource()
-              );
-              const geometryModify = featureModify.getGeometry();
-              const extentModify = geometryModify.getExtent();
               this._mapService.reloadTileByExtent(
                 this._view,
                 dataLayerSource,
@@ -2336,6 +2341,10 @@ export class MainComponent implements AfterViewInit {
                 geometryModify.getType() as DrawType
               );
             }
+            
+            this._zoomToFeatureByExtent(extentModify);
+            layer?.vectorImageLayer?.getSource()?.refresh();
+            lineStringLayer.vectorImageLayer?.getSource()?.refresh();
 
             this._mapService.removeFeature(
               this._singleHighlightLayer?.getSource()
@@ -2344,8 +2353,6 @@ export class MainComponent implements AfterViewInit {
               this._singleHighlightModifyLayer?.getSource()
             );
             this._mapService.removeFeature(this._modifyLayer?.getSource());
-
-            layer.vectorImageLayer.getSource().refresh();
 
             this._popupDataComponent.close();
             this._popupDataDynamicComponent.close();
@@ -2729,6 +2736,13 @@ export class MainComponent implements AfterViewInit {
     this.handleZoomToFeature(zoomEvent);
 
     this._pubSubService.onSelectLayerPub(selectedLayer);
+  }
+
+  private _zoomToFeatureByExtent(extent) {
+    if (!extent) return;
+    const maxResolution = this._singleHighlightLayer.getMaxResolution();
+    const zoom = this._view.getZoomForResolution(maxResolution);
+    this._mapService.goTo(this._view, extent, Math.ceil(zoom));
   }
 
   //#endregion
