@@ -1,47 +1,100 @@
 <p-dropdown
-  [options]="showingData"
+  [options]="showingDataByGroup"
   [optionValue]="valueField"
-  [optionLabel]="displayField"
   [(ngModel)]="currentValue"
   [placeholder]="placeholder"
   [virtualScroll]="true"
   [itemSize]="31"
   [filter]="field.extraComponentUi !== 'Combobox(SingleChoice)-Color'"
+  [filterBy]="displayFields?.join(',')"
   [styleClass]="'w-100'"
   [disabled]="disabled || field.preventEdit"
   [showClear]="currentValue"
   [appendTo]="'body'"
   [baseZIndex]="100000"
+  [group]="true"
   class="singleselect-custom-virtual-scroll"
   (onChange)="handleSelectRow($event)"
 >
+  <ng-template let-group pTemplate="group">
+    <table *ngIf="group.headers?.length > 0" class="table table-borderless">
+      <thead class="bg-secondary">
+        <tr style="display: flex; gap: 10px">
+          <th
+            *ngFor="let header of group.headers"
+            style="width: min(120px, 100%)"
+          >
+            {{ header }}
+          </th>
+        </tr>
+      </thead>
+    </table>
+  </ng-template>
+
   <ng-template let-data pTemplate="item">
     <ng-container
       *ngIf="field.extraComponentUi === 'Combobox(SingleChoice)-Color'"
     >
-      <div class="bg-{{ data?.code ? data?.code : data?.Code }}">&nbsp;</div>
+      <div
+        *ngFor="let displayField of displayFields"
+        class="bg-{{ data[displayField] ? data[displayField] : data?.Code }}"
+      >
+        &nbsp;
+      </div>
     </ng-container>
     <ng-container
       *ngIf="field.extraComponentUi !== 'Combobox(SingleChoice)-Color'"
-      >{{ data[displayField] ? data[displayField] : data?.Name }}</ng-container
+    >
+      <table class="table table-borderless">
+        <tbody>
+          <tr style="display: flex; gap: 10px">
+            <td
+              *ngFor="let displayField of displayFields"
+              style="width: min(120px, 100%)"
+            >
+              {{ data[displayField] ? data[displayField] : data?.Name }}
+            </td>
+          </tr>
+        </tbody>
+      </table></ng-container
     >
   </ng-template>
+
   <ng-template let-data pTemplate="selectedItem">
     <ng-container
       *ngIf="field.extraComponentUi === 'Combobox(SingleChoice)-Color'"
     >
-      <div class="bg-{{ data?.code ? data?.code : data?.Code }}">&nbsp;</div>
+      <div
+        *ngFor="let displayField of displayFields"
+        class="bg-{{ data[displayField] ? data[displayField] : data?.Code }}"
+      >
+        &nbsp;
+      </div>
     </ng-container>
     <ng-container
       *ngIf="field.extraComponentUi !== 'Combobox(SingleChoice)-Color'"
-      >{{ data[displayField] ? data[displayField] : data?.Name }}</ng-container
+    >
+      <table class="table table-borderless">
+        <tbody>
+          <tr style="display: flex; gap: 10px">
+            <td
+              *ngFor="let displayField of displayFields"
+              style="width: min(120px, 100%)"
+            >
+              {{ data[displayField] ? data[displayField] : data?.Name }}
+            </td>
+          </tr>
+        </tbody>
+      </table></ng-container
     >
   </ng-template>
+
   <ng-template pTemplate="empty">
     <em class="font-8 not-found-content">{{
       'global_not-found' | translate
     }}</em>
   </ng-template>
+
   <ng-template pTemplate="emptyfilter">
     <em class="font-8 not-found-content">{{
       'global_not-found' | translate

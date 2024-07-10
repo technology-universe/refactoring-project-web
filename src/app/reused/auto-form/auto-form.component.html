@@ -74,7 +74,8 @@
                             [parentCmbUI]="item.value.parentCmbUI"
                             [currentValue]="item.value.value"
                             [valueField]="item.value.valueField"
-                            [displayField]="item.value.displayFields?.join(',')"
+                            [displayFields]="item.value.displayFields"
+                            [headerFields]="item.value.headerFields"
                             (onSelect)="onSelect($event, item); onChangeSelectbox()">
                         </auto-form-selectbox-w-search>
                     </div>
@@ -118,7 +119,8 @@
                               [parentCmbUI]="unitField.value.parentCmbUI"
                               [currentValue]="unitField.value.value"
                               [valueField]="item.value.valueField"
-                              [displayField]="item.value.displayFields?.join(',')"
+                              [displayFields]="item.value.displayFields"
+                              [headerFields]="item.value.headerFields"
                               (onSelect)="onSelectUnitField($event, getUnitField(item.key)); onChangeSelectbox()"></auto-form-selectbox-w-search>
                           </div>
                           <div *ngIf="unitField.value.componentUi ==='Combobox(MultiChoice)'" class="mb-2"> 

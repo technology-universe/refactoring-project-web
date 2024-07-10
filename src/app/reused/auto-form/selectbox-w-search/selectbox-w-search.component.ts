@@ -5,7 +5,6 @@ import { PubSubService } from '@app/core/services/pub-sub/pub-sub.service';
 import { ParentCmbUIModel } from '@app/reused/shared/models/popup.model';
 import { ApiReturnModel } from '@app/shared/models/global.model';
 import { Subscription } from 'rxjs';
-import { AutoFormProcess } from '@app/core/lib/auto-form-process';
 import { TranslateService } from '@ngx-translate/core';
 
 @Component({
@@ -22,7 +21,8 @@ export class SelectboxSingleChoiceSearchComponent implements OnInit {
   @Input() field: any;
   @Input() parentCmbUI: ParentCmbUIModel;
   @Input() valueField: string;
-  @Input() displayField: string;
+  @Input() displayFields: string[];
+  @Input() headerFields: string[];
 
   @Input() searchId: any;
   @Input() placeholder: string;
@@ -47,6 +47,7 @@ export class SelectboxSingleChoiceSearchComponent implements OnInit {
 
   private _subscription: Subscription;
 
+  showingDataByGroup: any = [];
   showingData: any = [];
   firstTitle: string = '';
 
@@ -88,7 +89,7 @@ export class SelectboxSingleChoiceSearchComponent implements OnInit {
 
   ngOnInit(): void {
     this.valueField = this.valueField ?? 'code';
-    this.displayField = this.displayField ?? 'name';
+    this.displayFields = this.displayFields ?? ['name'];
 
     this.placeholder = this._translateService.instant('global_selectbox-title');
     if (typeof this.disabled != 'boolean') this.disabled = false;
@@ -149,6 +150,13 @@ export class SelectboxSingleChoiceSearchComponent implements OnInit {
         this.showingData = this.valueAll
           ? [this.itemAllValue, ...this.dropdownData]
           : this.dropdownData;
+
+        this.showingDataByGroup = [
+          {
+            headers: this.headerFields,
+            items: this.showingData,
+          },
+        ];
 
         const selectedItem = this.dropdownData.find(
           (element) =>
