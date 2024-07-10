@@ -11,9 +11,11 @@ import { DialogModule } from 'primeng/dialog';
 import { NotifyModalComponent } from './forget-password/notify-modal/notify-modal.component';
 import { ReactiveFormsModule } from '@angular/forms';
 import { TranslateModule } from '@ngx-translate/core';
+import { AuthComponent } from './auth.component';
 
 @NgModule({
   declarations: [
+    AuthComponent,
     LoginComponent,
     RegisterComponent,
     ForgetPasswordComponent,

@@ -1,71 +1,91 @@
-<div class="d-flex align-items-center auth px-0">
-    <div class="row w-100 mx-0">
-        <div class="col-lg-4 col-md-6 col-sm-8 mx-auto pr-0 pl-0">
-            <div class="auth-form-light text-left py-5 px-4 px-sm-5">
-                <div class="brand-logo">
-                    <img class="mx-auto d-block" src="{{INFORMATION.logo}}" height="150" width="150"
-                        alt="logo">
-                </div>
-                <h3 class="text-center text-primary">{{'auth_login' | translate}}</h3>
-                <form class="form pt-3" [formGroup]='loginFormGroup'>
-                    <div class="form-group">
-                        <div class="app-search nav-profile-text">
-                            <div class="position-relative">
-                                <input type="text" [autofocus] class="form-control form-control-lg border-solid"
-                                    formControlName="Username"
-                                    placeholder="{{'auth_username_placeholder' | translate}}">
-                                <span class="mdi mdi-account-outline"></span>
-                            </div>
-                        </div>
-                        <div *ngIf="Username.invalid && (Username.dirty || Username.touched)" class="error-status">
-                            <div *ngIf="Username.errors.required">
-                                {{'validate-username-mail-phone_require' | translate}}
-                            </div>
-                        </div>
-                    </div>
-                    <div class="form-group">
-                        <div class="app-search nav-profile-text">
-                            <div class="position-relative">
-                                <input type="password" class="form-control form-control-lg border-solid"
-                                    formControlName="Password" placeholder="{{'auth_password' | translate}}">
-                                <span class="mdi mdi-lock-outline "></span>
-                            </div>
-                        </div>
-                        <div *ngIf="Password.invalid && (Password.dirty || Password.touched)" class="error-status">
-                            <div *ngIf="Password.errors.required">
-                                {{'validate-password_require' | translate}}
-                            </div>
-                        </div>
-                    </div>
-                    <div id="loginStatus"></div>
-                    <div class="mt-5">
-                        <button class="btn btn-block btn-primary btn-lg font-weight-medium auth-form-btn"
-                            [disabled]='loginFormGroup.invalid' (click)="submitLogin()">{{'auth_signin' |
-                            translate}}</button>
-                        <a *ngIf="ssoUrl" class="btn btn-block btn-dark btn-lg font-weight-medium auth-form-btn"
-                            [href]="ssoUrl">{{'auth_signin_sso' |
-                            translate}}</a>
-                    </div>
-                    <div class="my-2 d-flex justify-content-between align-items-center">
-                        <a routerLink="/auth/forget-password" class="auth-link text-black">{{'auth_forget-password' |
-                            translate}}</a>
-                    </div>
-                    <div class="text-center mt-4 font-weight-light">
-                        <p class="mb-0 not-have-acc">{{'auth_not-have-account' | translate}}
-                            <br> <span class="font-size-sm">({{'auth_contact-admin' | translate}})</span>
-                            <br><a routerLink="/auth/register">{{'auth_register' |
-                                translate}}</a>{{'auth_create_ent_user' | translate}}
-                        </p>
-                    </div>
-                    <p id="AppMoblieDownload" class="text-center" [innerHTML]=""></p>
-                </form>
-                <div class="content">
-                    <p class="text-center subtitle mb-3">{{INFORMATION.name}}</p>
-                    <p class="infor"><em class="mdi mdi-map-marker-star-outline pr-2"></em>{{INFORMATION.address}}</p>
-                    <p class="infor"><em class="mdi mdi-email-variant pr-2"></em>{{"global_mail" | translate}}: {{INFORMATION.email}}</p>
-                    <p class="infor"><em class="mdi mdi-phone-outline pr-2"></em>{{"auth_phone" | translate}}: {{INFORMATION.phone}}</p>                    
-                </div>
-            </div>
-        </div>
+<h3 class="text-center text-primary">{{ 'auth_login' | translate }}</h3>
+<form class="form pt-3" [formGroup]="loginFormGroup">
+  <div class="form-group">
+    <div class="app-search nav-profile-text">
+      <div class="position-relative">
+        <input
+          type="text"
+          [autofocus]
+          class="form-control form-control-lg border-solid"
+          formControlName="Username"
+          placeholder="{{ 'auth_username_placeholder' | translate }}"
+        />
+        <span class="mdi mdi-account-outline"></span>
+      </div>
     </div>
+    <div
+      *ngIf="Username.invalid && (Username.dirty || Username.touched)"
+      class="error-status"
+    >
+      <div *ngIf="Username.errors.required">
+        {{ 'validate-username-mail-phone_require' | translate }}
+      </div>
+    </div>
+  </div>
+  <div class="form-group">
+    <div class="app-search nav-profile-text">
+      <div class="position-relative">
+        <input
+          type="password"
+          class="form-control form-control-lg border-solid"
+          formControlName="Password"
+          placeholder="{{ 'auth_password' | translate }}"
+        />
+        <span class="mdi mdi-lock-outline"></span>
+      </div>
+    </div>
+    <div
+      *ngIf="Password.invalid && (Password.dirty || Password.touched)"
+      class="error-status"
+    >
+      <div *ngIf="Password.errors.required">
+        {{ 'validate-password_require' | translate }}
+      </div>
+    </div>
+  </div>
+  <div id="loginStatus"></div>
+  <div class="mt-5">
+    <button
+      class="btn btn-block btn-primary btn-lg font-weight-medium auth-form-btn"
+      [disabled]="loginFormGroup.invalid"
+      (click)="submitLogin()"
+    >
+      {{ 'auth_signin' | translate }}
+    </button>
+    <a
+      *ngIf="ssoUrl"
+      class="btn btn-block btn-dark btn-lg font-weight-medium auth-form-btn"
+      [href]="ssoUrl"
+      >{{ 'auth_signin_sso' | translate }}</a
+    >
+  </div>
+  <div class="my-2 d-flex justify-content-between align-items-center">
+    <a routerLink="/auth/forget-password" class="auth-link text-black">{{
+      'auth_forget-password' | translate
+    }}</a>
+  </div>
+  <div class="text-center mt-4 font-weight-light">
+    <p class="mb-0 not-have-acc">
+      {{ 'auth_not-have-account' | translate }} <br />
+      <span class="font-size-sm">({{ 'auth_contact-admin' | translate }})</span>
+      <br /><a routerLink="/auth/register">{{ 'auth_register' | translate }}</a
+      >{{ 'auth_create_ent_user' | translate }}
+    </p>
+  </div>
+  <p id="AppMoblieDownload" class="text-center" [innerHTML]=""></p>
+</form>
+<div class="content">
+  <p class="text-center subtitle mb-3">{{ INFORMATION.name }}</p>
+  <p class="infor">
+    <em class="mdi mdi-map-marker-star-outline pr-2"></em
+    >{{ INFORMATION.address }}
+  </p>
+  <p class="infor">
+    <em class="mdi mdi-email-variant pr-2"></em>{{ 'global_mail' | translate }}:
+    {{ INFORMATION.email }}
+  </p>
+  <p class="infor">
+    <em class="mdi mdi-phone-outline pr-2"></em>{{ 'auth_phone' | translate }}:
+    {{ INFORMATION.phone }}
+  </p>
 </div>
