@@ -38,6 +38,7 @@ const maskConfig: Partial<IConfig> = {
   allowNegativeNumbers: true,
   thousandSeparator: '.',
   decimalMarker: ',',
+  separatorLimit: '1000000000000000'
 };
 
 @NgModule({
