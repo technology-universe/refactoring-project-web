@@ -1,9 +1,15 @@
-import { Basic } from "@core/lib/basic";
-import { AutoFormDataModel, ParentCmbUIModel, ParentMeasureCmbUIModel } from "@reused/shared/models/popup.model";
+import { DatePipe } from '@angular/common';
+import { inject } from '@angular/core';
+import { Basic } from '@core/lib/basic';
+import {
+  AutoFormDataModel,
+  ParentCmbUIModel,
+  ParentMeasureCmbUIModel,
+} from '@reused/shared/models/popup.model';
 import {
   LayerFieldsModel,
   DataRequirementResultModel,
-} from "@shared/models/layerlist.model";
+} from '@shared/models/layerlist.model';
 
 export class AutoFormProcess {
   public static FormatToShowing(
@@ -16,21 +22,22 @@ export class AutoFormProcess {
     let returnData = {};
     for (let field of objFields) {
       if (notShowingTextView) {
-        if (field.componentUI === "TextView") {
+        if (field.componentUI === 'TextView') {
           notShowingFields.push(field.code.toLowerCase());
         }
       }
       if (checkShowingField(field.code, notShowingFields)) {
-              
+        const datePipe = new DatePipe('vi');
+
         let getParentCmbUI: ParentCmbUIModel = {
-          code: "",
-          queryParam: "",
+          code: '',
+          queryParam: '',
         };
 
         let getParentMeasureCmbUI: ParentMeasureCmbUIModel = {
           isMeasureUnit: false,
-          parentComponentUI: ""
-        }
+          parentComponentUI: '',
+        };
 
         let componentUI;
         let valueField;
@@ -40,6 +47,7 @@ export class AutoFormProcess {
         let maxDateTimeField;
         let minDateTimeField;
         let preventInput;
+        let defaultValue;
 
         if (Basic.checkValidJSONString(field.extra)) {
           const json = JSON.parse(field.extra);
@@ -49,11 +57,16 @@ export class AutoFormProcess {
           componentUI = json?.componentUI;
           valueField = json?.valueField;
           filterFields = json?.filterFields;
-          displayFields = Array.isArray(json?.displayFields) ? json?.displayFields : json?.displayFields?.split(',');
-          headerFields = Array.isArray(json?.headerFields) ? json?.headerFields : json?.headerFields?.split(',');
+          displayFields = Array.isArray(json?.displayFields)
+            ? json?.displayFields
+            : json?.displayFields?.split(',');
+          headerFields = Array.isArray(json?.headerFields)
+            ? json?.headerFields
+            : json?.headerFields?.split(',');
           maxDateTimeField = json?.maxDateTimeField;
           minDateTimeField = json?.minDateTimeField;
           preventInput = json?.preventInput;
+          defaultValue = json?.defaultValue;
 
           if (parentCmbUI) {
             getParentCmbUI = parentCmbUI;
@@ -63,63 +76,71 @@ export class AutoFormProcess {
             getParentMeasureCmbUI = {
               isMeasureUnit: isMeasureUnit,
               parentComponentUI: parentComponentUI,
-            }
+            };
           }
-
         }
 
-        if (field.dataType === "string" ||
-            field.dataType === "code" ||
-            field.dataType === "mail" ||
-            field.dataType === "phone")
+        if (
+          field.dataType === 'string' ||
+          field.dataType === 'code' ||
+          field.dataType === 'mail' ||
+          field.dataType === 'phone'
+        )
           returnData[field.code] = {
             type: field.dataType,
             name: field.name,
             seqNumber: field.seqNum,
-            value: isCreateForm ? null : data?.[Basic.lowercaseFirstLetter(field.code)],
-            apiUrl: field.apiURL ? field.apiURL : "",
-            componentUi: field.componentUI ? field.componentUI : "",
-            extraComponentUi: componentUI ? componentUI : "",
-            required: typeof field.required == "number" ? field.required : 0,
-            parentCode: field.parentCode ? field.parentCode : "",
-            parentCondition: field.parentCondition ? field.parentCondition : "",
-            preventEdit: typeof field.preventEdit == "number" ? field.preventEdit : 0,
-            regex: field.validateRegex ? field.validateRegex : field.code.toUpperCase(),
-            maxSize: typeof field.maxSize == "number" ? field.maxSize : null,
-            minSize: typeof field.minSize == "number" ? field.minSize : null,
-            maxValue: field.maxValue ? field.maxValue : "",
-            minValue: field.minValue ? field.minValue : "",
+            value: isCreateForm
+              ? null
+              : data?.[Basic.lowercaseFirstLetter(field.code)],
+            apiUrl: field.apiURL ? field.apiURL : '',
+            componentUi: field.componentUI ? field.componentUI : '',
+            extraComponentUi: componentUI ? componentUI : '',
+            required: typeof field.required == 'number' ? field.required : 0,
+            parentCode: field.parentCode ? field.parentCode : '',
+            parentCondition: field.parentCondition ? field.parentCondition : '',
+            preventEdit:
+              typeof field.preventEdit == 'number' ? field.preventEdit : 0,
+            regex: field.validateRegex
+              ? field.validateRegex
+              : field.code.toUpperCase(),
+            maxSize: typeof field.maxSize == 'number' ? field.maxSize : null,
+            minSize: typeof field.minSize == 'number' ? field.minSize : null,
+            maxValue: field.maxValue ? field.maxValue : '',
+            minValue: field.minValue ? field.minValue : '',
             parentCmbUI: getParentCmbUI,
             parentMeasureCmbUI: getParentMeasureCmbUI,
             fieldSize: field.fieldSize,
           } as AutoFormDataModel;
 
-        if (field.componentUI == "Combobox(SingleChoice)") {
+        if (field.componentUI == 'Combobox(SingleChoice)') {
           let value;
           if (isCreateForm) value = null;
           else
             value = data?.[Basic.lowercaseFirstLetter(field.code)]
-              ? data?.[Basic.lowercaseFirstLetter(field.code)]?.[valueField ? valueField : 'code']
+              ? data?.[Basic.lowercaseFirstLetter(field.code)]?.[
+                  valueField ? valueField : 'code'
+                ]
               : null;
-              
+
           returnData[field.code] = {
             type: field.dataType,
             name: field.name,
             seqNumber: field.seqNum,
             value: value,
-            apiUrl: field.apiURL ? field.apiURL : "",
-            componentUi: field.componentUI ? field.componentUI : "",
-            extraComponentUi: componentUI ? componentUI : "",
-            required: typeof field.required == "number" ? field.required : 0,
-            parentCode: field.parentCode ? field.parentCode : "",
-            parentCondition: field.parentCondition ? field.parentCondition : "",
+            apiUrl: field.apiURL ? field.apiURL : '',
+            componentUi: field.componentUI ? field.componentUI : '',
+            extraComponentUi: componentUI ? componentUI : '',
+            required: typeof field.required == 'number' ? field.required : 0,
+            parentCode: field.parentCode ? field.parentCode : '',
+            parentCondition: field.parentCondition ? field.parentCondition : '',
             preventEdit:
-              typeof field.preventEdit == "number" ? field.preventEdit : 0,
-            regex: field.validateRegex ? field.validateRegex : "",
-            maxSize: typeof field.maxSize == "number" ? field.maxSize : null,
-            minSize: typeof field.minSize == "number" ? field.minSize : null,
-            maxValue: field.maxValue ? field.maxValue : "",
-            minValue: field.minValue ? field.minValue : "",
+              typeof field.preventEdit == 'number' ? field.preventEdit : 0,
+            regex: field.validateRegex ? field.validateRegex : '',
+            maxSize: typeof field.maxSize == 'number' ? field.maxSize : null,
+            minSize: typeof field.minSize == 'number' ? field.minSize : null,
+            maxValue: field.maxValue ? field.maxValue : '',
+            minValue: field.minValue ? field.minValue : '',
             parentCmbUI: getParentCmbUI,
             parentMeasureCmbUI: getParentMeasureCmbUI,
             fieldSize: field.fieldSize,
@@ -130,13 +151,14 @@ export class AutoFormProcess {
           } as AutoFormDataModel;
         }
 
-        if (field.componentUI == "Combobox(MultiChoice)") {
+        if (field.componentUI == 'Combobox(MultiChoice)') {
           let value;
           if (isCreateForm) {
             value = null;
           } else {
             let currentValue = data?.[Basic.lowercaseFirstLetter(field.code)]
-              ? data?.[Basic.lowercaseFirstLetter(field.code)] : null;
+              ? data?.[Basic.lowercaseFirstLetter(field.code)]
+              : null;
             if (currentValue) {
               value = [];
               for (let item of currentValue) {
@@ -146,25 +168,25 @@ export class AutoFormProcess {
               value = null;
             }
           }
-          
+
           returnData[field.code] = {
-            type: "ArrayObjType",
+            type: 'ArrayObjType',
             name: field.name,
             seqNumber: field.seqNum,
             value: isCreateForm ? null : value, //dạng string[]
-            apiUrl: field.apiURL ? field.apiURL : "",
-            componentUi: field.componentUI ? field.componentUI : "",
-            extraComponentUi: componentUI ? componentUI : "",
-            required: typeof field.required == "number" ? field.required : 0,
-            parentCode: field.parentCode ? field.parentCode : "",
-            parentCondition: field.parentCondition ? field.parentCondition : "",
+            apiUrl: field.apiURL ? field.apiURL : '',
+            componentUi: field.componentUI ? field.componentUI : '',
+            extraComponentUi: componentUI ? componentUI : '',
+            required: typeof field.required == 'number' ? field.required : 0,
+            parentCode: field.parentCode ? field.parentCode : '',
+            parentCondition: field.parentCondition ? field.parentCondition : '',
             preventEdit:
-              typeof field.preventEdit == "number" ? field.preventEdit : 0,
-            regex: field.validateRegex ? field.validateRegex : "",
-            maxSize: typeof field.maxSize == "number" ? field.maxSize : null,
-            minSize: typeof field.minSize == "number" ? field.minSize : null,
-            maxValue: field.maxValue ? field.maxValue : "",
-            minValue: field.minValue ? field.minValue : "",
+              typeof field.preventEdit == 'number' ? field.preventEdit : 0,
+            regex: field.validateRegex ? field.validateRegex : '',
+            maxSize: typeof field.maxSize == 'number' ? field.maxSize : null,
+            minSize: typeof field.minSize == 'number' ? field.minSize : null,
+            maxValue: field.maxValue ? field.maxValue : '',
+            minValue: field.minValue ? field.minValue : '',
             parentCmbUI: getParentCmbUI,
             parentMeasureCmbUI: getParentMeasureCmbUI,
             fieldSize: field.fieldSize,
@@ -175,7 +197,7 @@ export class AutoFormProcess {
           } as AutoFormDataModel;
         }
 
-        if (field.componentUI == "Buttons") {
+        if (field.componentUI == 'Buttons') {
           let value;
           if (isCreateForm) {
             value = null;
@@ -192,24 +214,24 @@ export class AutoFormProcess {
               value = null;
             }
           }
-          
+
           returnData[field.code] = {
-            type: "ArrayObjType",
+            type: 'ArrayObjType',
             name: field.name,
             seqNumber: field.seqNum,
             value: isCreateForm ? null : value, //dạng string[]
-            apiUrl: field.apiURL ? field.apiURL : "",
-            componentUi: field.componentUI ? field.componentUI : "",
-            required: typeof field.required == "number" ? field.required : 0,
-            parentCode: field.parentCode ? field.parentCode : "",
-            parentCondition: field.parentCondition ? field.parentCondition : "",
+            apiUrl: field.apiURL ? field.apiURL : '',
+            componentUi: field.componentUI ? field.componentUI : '',
+            required: typeof field.required == 'number' ? field.required : 0,
+            parentCode: field.parentCode ? field.parentCode : '',
+            parentCondition: field.parentCondition ? field.parentCondition : '',
             preventEdit:
-              typeof field.preventEdit == "number" ? field.preventEdit : 0,
-            regex: field.validateRegex ? field.validateRegex : "",
-            maxSize: typeof field.maxSize == "number" ? field.maxSize : null,
-            minSize: typeof field.minSize == "number" ? field.minSize : null,
-            maxValue: field.maxValue ? field.maxValue : "",
-            minValue: field.minValue ? field.minValue : "",
+              typeof field.preventEdit == 'number' ? field.preventEdit : 0,
+            regex: field.validateRegex ? field.validateRegex : '',
+            maxSize: typeof field.maxSize == 'number' ? field.maxSize : null,
+            minSize: typeof field.minSize == 'number' ? field.minSize : null,
+            maxValue: field.maxValue ? field.maxValue : '',
+            minValue: field.minValue ? field.minValue : '',
             parentCmbUI: getParentCmbUI,
             parentMeasureCmbUI: getParentMeasureCmbUI,
             fieldSize: field.fieldSize,
@@ -217,11 +239,11 @@ export class AutoFormProcess {
         }
 
         if (
-          field.dataType === "Shape<double[]>" ||
-          field.dataType === "decimal" ||
-          field.dataType === "double" ||
-          field.dataType === "int" ||
-          field.dataType === "float"
+          field.dataType === 'Shape<double[]>' ||
+          field.dataType === 'decimal' ||
+          field.dataType === 'double' ||
+          field.dataType === 'int' ||
+          field.dataType === 'float'
         )
           returnData[field.code] = {
             type: field.dataType,
@@ -230,46 +252,52 @@ export class AutoFormProcess {
             value: isCreateForm
               ? null
               : data?.[Basic.lowercaseFirstLetter(field.code)],
-            apiUrl: field.apiURL ? field.apiURL : "",
-            componentUi: field.componentUI ? field.componentUI : "",
-            extraComponentUi: componentUI ? componentUI : "",
-            required: typeof field.required == "number" ? field.required : 0,
-            parentCode: field.parentCode ? field.parentCode : "",
-            parentCondition: field.parentCondition ? field.parentCondition : "",
+            apiUrl: field.apiURL ? field.apiURL : '',
+            componentUi: field.componentUI ? field.componentUI : '',
+            extraComponentUi: componentUI ? componentUI : '',
+            required: typeof field.required == 'number' ? field.required : 0,
+            parentCode: field.parentCode ? field.parentCode : '',
+            parentCondition: field.parentCondition ? field.parentCondition : '',
             preventEdit:
-              typeof field.preventEdit == "number" ? field.preventEdit : 0,
-            regex: field.validateRegex ? field.validateRegex : "",
-            maxSize: typeof field.maxSize == "number" ? field.maxSize : null,
-            minSize: typeof field.minSize == "number" ? field.minSize : null,
-            maxValue: field.maxValue ? field.maxValue : "",
-            minValue: field.minValue ? field.minValue : "",
+              typeof field.preventEdit == 'number' ? field.preventEdit : 0,
+            regex: field.validateRegex ? field.validateRegex : '',
+            maxSize: typeof field.maxSize == 'number' ? field.maxSize : null,
+            minSize: typeof field.minSize == 'number' ? field.minSize : null,
+            maxValue: field.maxValue ? field.maxValue : '',
+            minValue: field.minValue ? field.minValue : '',
             parentCmbUI: getParentCmbUI,
             parentMeasureCmbUI: getParentMeasureCmbUI,
             fieldSize: field.fieldSize,
           } as AutoFormDataModel;
 
-        if (field.dataType === "Date" ||
-            field.dataType === "date")
+        if (field.dataType === 'Date' || field.dataType === 'date') {
+          const value =
+            defaultValue === undefined
+              ? null
+              : defaultValue === true
+              ? datePipe.transform(new Date(), 'yyyy-MM-dd')
+              : datePipe.transform(new Date(defaultValue), 'yyyy-MM-dd');
+
           returnData[field.code] = {
             type: field.dataType,
             name: field.name,
             seqNumber: field.seqNum,
             value: isCreateForm
-              ? null
+              ? value
               : data?.[Basic.lowercaseFirstLetter(field.code)],
-            apiUrl: field.apiURL ? field.apiURL : "",
-            componentUi: field.componentUI ? field.componentUI : "",
-            extraComponentUi: componentUI ? componentUI : "",
-            required: typeof field.required == "number" ? field.required : 0,
-            parentCode: field.parentCode ? field.parentCode : "",
-            parentCondition: field.parentCondition ? field.parentCondition : "",
+            apiUrl: field.apiURL ? field.apiURL : '',
+            componentUi: field.componentUI ? field.componentUI : '',
+            extraComponentUi: componentUI ? componentUI : '',
+            required: typeof field.required == 'number' ? field.required : 0,
+            parentCode: field.parentCode ? field.parentCode : '',
+            parentCondition: field.parentCondition ? field.parentCondition : '',
             preventEdit:
-              typeof field.preventEdit == "number" ? field.preventEdit : 0,
-            regex: field.validateRegex ? field.validateRegex : "",
-            maxSize: typeof field.maxSize == "number" ? field.maxSize : null,
-            minSize: typeof field.minSize == "number" ? field.minSize : null,
-            maxValue: field.maxValue ? field.maxValue : "",
-            minValue: field.minValue ? field.minValue : "",
+              typeof field.preventEdit == 'number' ? field.preventEdit : 0,
+            regex: field.validateRegex ? field.validateRegex : '',
+            maxSize: typeof field.maxSize == 'number' ? field.maxSize : null,
+            minSize: typeof field.minSize == 'number' ? field.minSize : null,
+            maxValue: field.maxValue ? field.maxValue : '',
+            minValue: field.minValue ? field.minValue : '',
             parentCmbUI: getParentCmbUI,
             parentMeasureCmbUI: getParentMeasureCmbUI,
             fieldSize: field.fieldSize,
@@ -277,32 +305,46 @@ export class AutoFormProcess {
             minDateTimeField: minDateTimeField,
             preventInput: preventInput,
           } as AutoFormDataModel;
+        }
 
-        if (field.dataType === "DateTime" ||
-            field.dataType === "time" ||
-            field.dataType === "Time")
+        if (
+          field.dataType === 'DateTime' ||
+          field.dataType === 'time' ||
+          field.dataType === 'Time'
+        ) {
+          const format =
+            field.dataType?.toLowerCase() === 'time'
+              ? 'HH:mm:ss'
+              : 'yyyy-MM-dd HH:mm:ss';
+          const value =
+            defaultValue === undefined
+              ? null
+              : defaultValue === true
+              ? datePipe.transform(new Date(), format)
+              : datePipe.transform(new Date(defaultValue), format);
+
           returnData[field.code] = {
             type: field.dataType,
             name: field.name,
             seqNumber: field.seqNum,
             value: isCreateForm
-              ? null
+              ? value
               : Basic.DateTimeToDateTimeLocal(
                   data?.[Basic.lowercaseFirstLetter(field.code)]
                 ),
-            apiUrl: field.apiURL ? field.apiURL : "",
-            componentUi: field.componentUI ? field.componentUI : "",
-            extraComponentUi: componentUI ? componentUI : "",
-            required: typeof field.required == "number" ? field.required : 0,
-            parentCode: field.parentCode ? field.parentCode : "",
-            parentCondition: field.parentCondition ? field.parentCondition : "",
+            apiUrl: field.apiURL ? field.apiURL : '',
+            componentUi: field.componentUI ? field.componentUI : '',
+            extraComponentUi: componentUI ? componentUI : '',
+            required: typeof field.required == 'number' ? field.required : 0,
+            parentCode: field.parentCode ? field.parentCode : '',
+            parentCondition: field.parentCondition ? field.parentCondition : '',
             preventEdit:
-              typeof field.preventEdit == "number" ? field.preventEdit : 0,
-            regex: field.validateRegex ? field.validateRegex : "",
-            maxSize: typeof field.maxSize == "number" ? field.maxSize : null,
-            minSize: typeof field.minSize == "number" ? field.minSize : null,
-            maxValue: field.maxValue ? field.maxValue : "",
-            minValue: field.minValue ? field.minValue : "",
+              typeof field.preventEdit == 'number' ? field.preventEdit : 0,
+            regex: field.validateRegex ? field.validateRegex : '',
+            maxSize: typeof field.maxSize == 'number' ? field.maxSize : null,
+            minSize: typeof field.minSize == 'number' ? field.minSize : null,
+            maxValue: field.maxValue ? field.maxValue : '',
+            minValue: field.minValue ? field.minValue : '',
             parentCmbUI: getParentCmbUI,
             parentMeasureCmbUI: getParentMeasureCmbUI,
             fieldSize: field.fieldSize,
@@ -310,6 +352,7 @@ export class AutoFormProcess {
             minDateTimeField: minDateTimeField,
             preventInput: preventInput,
           } as AutoFormDataModel;
+        }
       }
     }
     return returnData;
@@ -324,24 +367,24 @@ export class AutoFormProcess {
     let obj = {};
     for (const [key, value] of Object.entries(data)) {
       let _value = value as any;
-      if (_value.componentUi == "Combobox(SingleChoice)") {
+      if (_value.componentUi == 'Combobox(SingleChoice)') {
         if (_value.value) {
-          if(key.toLowerCase() == 'nationality'){
+          if (key.toLowerCase() == 'nationality') {
             obj[key] = {
               code: _value.value,
-              code2: _value.value
+              code2: _value.value,
             };
-          }else{
+          } else {
             obj[key] = {
               [_value?.valueField ? _value?.valueField : 'code']: _value.value,
             };
-          }  
+          }
         } else {
           obj[key] = null;
         }
       } else if (
-        _value.type == "ArrayObjType" &&
-        _value.componentUi == "Combobox(MultiChoice)"
+        _value.type == 'ArrayObjType' &&
+        _value.componentUi == 'Combobox(MultiChoice)'
       ) {
         if (_value.value) {
           let stringArr = _value.value as string[];
@@ -355,9 +398,9 @@ export class AutoFormProcess {
         } else {
           obj[key] = null;
         }
-      } else if (_value.type == "string" && _value.componentUi == "InputText") {
+      } else if (_value.type == 'string' && _value.componentUi == 'InputText') {
         obj[key] = Basic.trimAndRemoveDoubleSpace(_value.value);
-      } else if (_value.type == "DateTime") {
+      } else if (_value.type == 'DateTime') {
         obj[key] = Basic.DateTimeLocalToDateTime(_value.value);
       } else {
         // obj[key] = _value.value ? _value.value + "" : "";
@@ -366,20 +409,20 @@ export class AutoFormProcess {
     }
     return obj;
   }
-  
+
   public static ProcessingDataToObjectReportForm(data) {
     let obj = {};
     for (const [key, value] of Object.entries(data)) {
       let _value = value as any;
-      if (_value.componentUi == "Combobox(SingleChoice)") {
+      if (_value.componentUi == 'Combobox(SingleChoice)') {
         if (_value.value) {
           obj[key] = _value.value;
         } else {
           obj[key] = null;
         }
       } else if (
-        _value.type == "ArrayObjType" &&
-        _value.componentUi == "Combobox(MultiChoice)"
+        _value.type == 'ArrayObjType' &&
+        _value.componentUi == 'Combobox(MultiChoice)'
       ) {
         if (_value.value) {
           let stringArr = _value.value as string[];
@@ -393,9 +436,9 @@ export class AutoFormProcess {
         } else {
           obj[key] = null;
         }
-      } else if (_value.type == "string" && _value.componentUi == "InputText") {
+      } else if (_value.type == 'string' && _value.componentUi == 'InputText') {
         obj[key] = Basic.trimAndRemoveDoubleSpace(_value.value);
-      } else if (_value.type == "DateTime") {
+      } else if (_value.type == 'DateTime') {
         obj[key] = Basic.DateTimeLocalToDateTime(_value.value);
       } else {
         // obj[key] = _value.value ? _value.value + "" : "";
@@ -406,10 +449,10 @@ export class AutoFormProcess {
   }
 
   public static checkFirstInputKey(key: string, data: any) {
-    let focusInput: string[] = ["string", "double", "int", "float"];
-    let focusFieldKey = "";
+    let focusInput: string[] = ['string', 'double', 'int', 'float'];
+    let focusFieldKey = '';
     for (const [key, value] of Object.entries(data)) {
-      if (focusInput.includes(value["type"]?.toLowerCase())) {
+      if (focusInput.includes(value['type']?.toLowerCase())) {
         focusFieldKey = key;
         break;
       }
@@ -425,8 +468,8 @@ export class AutoFormProcess {
       let _value = value;
       if (
         (_value.required == 1 || _value.required == 3) &&
-        ((typeof _value.value != "number" && !_value.value) ||
-          (typeof _value.value == "number" && _value.value == null))
+        ((typeof _value.value != 'number' && !_value.value) ||
+          (typeof _value.value == 'number' && _value.value == null))
       ) {
         isValidData = false;
         invalidFields.push(_value.name);
@@ -440,17 +483,16 @@ export class AutoFormProcess {
   }
 
   public static formatTextArea(text: string) {
-    return text.replace(/\r?\n/g, "<br />");
+    return text.replace(/\r?\n/g, '<br />');
   }
 
   public static updateQueryStringParameter(uri, key, value) {
-    var re = new RegExp("([?&])" + key + "=.*?(&|$)", "i");
-    var separator = uri.indexOf('?') !== -1 ? "&" : "?";
+    var re = new RegExp('([?&])' + key + '=.*?(&|$)', 'i');
+    var separator = uri.indexOf('?') !== -1 ? '&' : '?';
     if (uri.match(re)) {
-      return uri.replace(re, '$1' + key + "=" + value + '$2');
-    }
-    else {
-      return uri + separator + key + "=" + value;
+      return uri.replace(re, '$1' + key + '=' + value + '$2');
+    } else {
+      return uri + separator + key + '=' + value;
     }
   }
 }
