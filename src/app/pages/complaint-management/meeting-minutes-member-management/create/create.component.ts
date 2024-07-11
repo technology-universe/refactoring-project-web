@@ -354,8 +354,8 @@ export class CreateComponent implements OnInit {
     });
     this.modalReference.result.then(
       (result) => {
-        this._returnData = undefined;
-        this._returnSubData = undefined;
+        this._returnData = {};
+        this._returnSubData = {};
         this.memberType = undefined;
         this.closeResult = `Closed with: ${result}`;
       },
