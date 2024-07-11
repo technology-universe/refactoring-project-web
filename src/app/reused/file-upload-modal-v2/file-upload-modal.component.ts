@@ -42,7 +42,7 @@ export class FileUploadModalV2Component implements OnInit {
   actionType: string;
   modalReference: NgbModalRef;
   closeResult: string;
-  isDisabledSubmitImport: boolean = false;
+  isDisabledSubmitImport: boolean = true;
 
   modalTitle: string;
   title: string;
@@ -234,6 +234,7 @@ export class FileUploadModalV2Component implements OnInit {
   }
 
   onFileSelected($event) {
+    this.isDisabledSubmitImport = false;
     if (!this.multiple) {
       this.refresh();
       // this.resetAttrValueUpload();
@@ -258,6 +259,7 @@ export class FileUploadModalV2Component implements OnInit {
             .instant('digitized-records-import_invalid_file')
             .replace('{extension}', extension)
         );
+        this.isDisabledSubmitImport = true;
         return;
       }
 
@@ -268,6 +270,7 @@ export class FileUploadModalV2Component implements OnInit {
             .instant('digitized-records-import_invalid_file_size')
             .replace('{uploadSize}', uploadSize)
         );
+        this.isDisabledSubmitImport = true;
         return;
       }
 
