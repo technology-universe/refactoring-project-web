@@ -271,12 +271,11 @@ export class AutoFormProcess {
           } as AutoFormDataModel;
 
         if (field.dataType === 'Date' || field.dataType === 'date') {
-          const value =
-            defaultValue === undefined
-              ? null
-              : defaultValue === true
-              ? datePipe.transform(new Date(), 'yyyy-MM-dd')
-              : datePipe.transform(new Date(defaultValue), 'yyyy-MM-dd');
+          const value = !defaultValue
+            ? null
+            : defaultValue === true
+            ? datePipe.transform(new Date(), 'yyyy-MM-dd')
+            : datePipe.transform(new Date(defaultValue), 'yyyy-MM-dd');
 
           returnData[field.code] = {
             type: field.dataType,
@@ -316,12 +315,11 @@ export class AutoFormProcess {
             field.dataType?.toLowerCase() === 'time'
               ? 'HH:mm:ss'
               : 'yyyy-MM-dd HH:mm:ss';
-          const value =
-            defaultValue === undefined
-              ? null
-              : defaultValue === true
-              ? datePipe.transform(new Date(), format)
-              : datePipe.transform(new Date(defaultValue), format);
+          const value = !defaultValue
+            ? null
+            : defaultValue === true
+            ? datePipe.transform(new Date(), format)
+            : datePipe.transform(new Date(defaultValue), format);
 
           returnData[field.code] = {
             type: field.dataType,
