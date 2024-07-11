@@ -39,6 +39,7 @@ export class AutoFormProcess {
         let headerFields;
         let maxDateTimeField;
         let minDateTimeField;
+        let preventInput;
 
         if (Basic.checkValidJSONString(field.extra)) {
           const json = JSON.parse(field.extra);
@@ -52,6 +53,7 @@ export class AutoFormProcess {
           headerFields = Array.isArray(json?.headerFields) ? json?.headerFields : json?.headerFields?.split(',');
           maxDateTimeField = json?.maxDateTimeField;
           minDateTimeField = json?.minDateTimeField;
+          preventInput = json?.preventInput;
 
           if (parentCmbUI) {
             getParentCmbUI = parentCmbUI;
@@ -273,6 +275,7 @@ export class AutoFormProcess {
             fieldSize: field.fieldSize,
             maxDateTimeField: maxDateTimeField,
             minDateTimeField: minDateTimeField,
+            preventInput: preventInput,
           } as AutoFormDataModel;
 
         if (field.dataType === "DateTime" ||
@@ -305,6 +308,7 @@ export class AutoFormProcess {
             fieldSize: field.fieldSize,
             maxDateTimeField: maxDateTimeField,
             minDateTimeField: minDateTimeField,
+            preventInput: preventInput,
           } as AutoFormDataModel;
       }
     }
