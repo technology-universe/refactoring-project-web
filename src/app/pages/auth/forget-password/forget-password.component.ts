@@ -1,5 +1,4 @@
 import { Component, OnInit, ViewChild } from '@angular/core';
-import { TranslateService } from '@ngx-translate/core';
 import { FormControl, FormGroup, Validators } from '@angular/forms';
 import { ToastrService } from 'ngx-toastr';
 import { AuthService } from '@core/services/auth/auth.service';
@@ -8,8 +7,8 @@ import { ApiReturnModel } from '@shared/models/global.model';
 import { Validator } from '@core/lib/validator';
 import { CacheAll } from '@core/lib/cache';
 import { CacheConst, TTL } from '@app/core/constant/AnyConstant';
-import { NotifyModalComponent } from '@reused/notify-modal/notify-modal.component';
 import { environment } from '@env/environment';
+import { NotifyModalComponent } from './notify-modal/notify-modal.component';
 
 @Component({
   selector: 'app-forget-password',
