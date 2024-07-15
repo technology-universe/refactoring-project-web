@@ -64,7 +64,7 @@
       'auth_forget-password' | translate
     }}</a>
   </div>
-  <div class="text-center mt-4 font-weight-light">
+  <div *ngIf="!isSTGSite" class="text-center mt-4 font-weight-light">
     <p class="mb-0 not-have-acc">
       {{ 'auth_not-have-account' | translate }} <br />
       <span class="font-size-sm">({{ 'auth_contact-admin' | translate }})</span>
