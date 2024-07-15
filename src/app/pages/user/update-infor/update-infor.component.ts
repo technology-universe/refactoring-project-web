@@ -103,7 +103,10 @@ export class UpdateInforComponent implements OnInit {
     this.routerService.navigate(['/user'], {});
   }
 
-  submit(){
+  submit($event){
+    const disableBtn = $event.target;
+    disableBtn.disabled = true;
+    
     const form = this.actionFormGroup.value;
     let data = form as UpdateUserModel;
     data = this.checkAndReplaceNull(data);
@@ -128,6 +131,8 @@ export class UpdateInforComponent implements OnInit {
       }
     }, error => {
       this.toast.error(error.message);
+    }, () => {
+      disableBtn.disabled = false;
     })
   }
   openChangeAvtModal(){
