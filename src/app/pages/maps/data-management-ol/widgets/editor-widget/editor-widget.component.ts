@@ -33,26 +33,22 @@ import { SelectboxWSearchLayerComponent } from '@app/reused/selectbox-w-search-l
 })
 export class EditorWidgetComponent implements OnInit {
   //#region Input, Output
-  
+
   @ViewChild(SelectboxWSearchLayerComponent)
   selectboxWSearchLayerComponent: SelectboxWSearchLayerComponent;
   @ViewChild(HandmadeComponent) handmadeComponent: HandmadeComponent;
 
   @Input() set inputListLayers(value: LayerListModel[]) {
-    this.listLayers = value;
-    if (!value) return;
-    this.listLayers.forEach(async (layer) => {
-      if (!(await this._checkPermission(layer, PermissionType.create)))
-        this.listLayers = Basic.removeObj(this.listLayers, layer);
-    });
+    this.listLayers = value?.filter(
+      async (layer) => await this._checkPermission(layer, PermissionType.create)
+    );
   }
   @Input() set layerGroupData(value: LayerGroupModel[]) {
-    this._layerGroupData = value;
-    this._layerGroupData.forEach((group) => {
-      group.childrend.forEach(async (layer) => {
-        if (!(await this._checkPermission(layer, PermissionType.create)))
-          group.childrend = Basic.removeObj(group.childrend, layer);
-      });
+    this._layerGroupData = value?.map((group) => {
+      const validChildren = group.childrend.filter((layer) =>
+        this._checkPermission(layer, PermissionType.create)
+      );
+      return { ...group, childrend: validChildren };
     });
   }
   get layerGroupData() {
@@ -79,7 +75,7 @@ export class EditorWidgetComponent implements OnInit {
   //#endregion
 
   //#region Variable
-  
+
   private _layerGroupData: LayerGroupModel[] = [];
 
   widgetSize: WidgetSize = WidgetSize.MD;
@@ -228,11 +224,8 @@ export class EditorWidgetComponent implements OnInit {
     this.handmadeComponent?.showAddingContinueConfirmBox();
   }
 
-  private async _checkPermission(
-    objClass: LayerListModel,
-    type: PermissionType
-  ) {
-    return await this._userPermService.checkPermissionForMap(objClass, type);
+  private _checkPermission(objClass: LayerListModel, type: PermissionType) {
+    return this._userPermService.checkPermissionForMap(objClass, type);
   }
 
   //#endregion

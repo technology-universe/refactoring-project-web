@@ -52,20 +52,17 @@ export class SearchWidgetComponent implements OnInit {
   }
 
   @Input() set inputListLayers(value: LayerListModel[]) {
-    this.listLayers = value;
-    this.listLayers.forEach(async (layer) => {
-      if (!(await this.checkPermission(layer, this._permissionType)))
-        this.listLayers = Basic.removeObj(this.listLayers, layer);
-    });
+    this.listLayers = value?.filter((layer) =>
+      this.checkPermission(layer, this._permissionType)
+    );
   }
 
   @Input() set layerGroupData(value: LayerGroupModel[]) {
-    this._layerGroupData = value;
-    this._layerGroupData.forEach((group) => {
-      group.childrend.forEach(async (layer) => {
-        if (!(await this.checkPermission(layer, this._permissionType)))
-          group.childrend = Basic.removeObj(group.childrend, layer);
-      });
+    this._layerGroupData = value?.map((group) => {
+      const validChildren = group.childrend.filter((layer) =>
+        this.checkPermission(layer, this._permissionType)
+      );
+      return { ...group, childrend: validChildren };
     });
   }
   get layerGroupData() {
@@ -117,7 +114,7 @@ export class SearchWidgetComponent implements OnInit {
 
   private _currentRole: string;
   private _permissionType: PermissionType = PermissionType.view;
-  private onChangeGISValueSubjectEvent$: Subscription;  
+  private onChangeGISValueSubjectEvent$: Subscription;
   private _layerGroupData: LayerGroupModel[] = [];
 
   widgetSize: string = 'md';
@@ -351,8 +348,8 @@ export class SearchWidgetComponent implements OnInit {
       );
   }
 
-  async checkPermission(objClass: LayerListModel, type: PermissionType) {
-    return await this._userPermService.checkPermissionForMap(objClass, type);
+  checkPermission(objClass: LayerListModel, type: PermissionType) {
+    return this._userPermService.checkPermissionForMap(objClass, type);
   }
 
   //#endregion
@@ -404,9 +401,10 @@ export class SearchWidgetComponent implements OnInit {
   resultDataProcessing(item) {
     let obj = {};
     for (let field of this.selectedLayerFields) {
-      let code = this.selectedLayer.type === ModelType.Dynamic
-        ? field.code
-        : Basic.lowercaseFirstLetter(field.code);
+      let code =
+        this.selectedLayer.type === ModelType.Dynamic
+          ? field.code
+          : Basic.lowercaseFirstLetter(field.code);
       let value = '';
       if (item[code]) {
         if (typeof item[code] === 'object' && code === 'shape')
@@ -421,7 +419,7 @@ export class SearchWidgetComponent implements OnInit {
           typeof item[code] === 'string' ||
           typeof item[code] === 'number'
         )
-          value = item[code];
+          value = item[code]?.toString();
 
         if (['int', 'long', 'float', 'double'].includes(field.dataType))
           value = this._decimalPipe.transform(item[code], '1.0-10');

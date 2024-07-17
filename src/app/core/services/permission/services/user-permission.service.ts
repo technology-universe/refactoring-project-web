@@ -26,6 +26,7 @@ export class UserPermissionService {
 
   constructor(private http: HttpClient, private authService: AuthService, private routerService: Router) { 
     this.userId = CacheAll.getCookie(CacheConst.USER_ID);
+    this.loadListLayerPermission();
   }
 
   isAdmin(){
@@ -67,36 +68,41 @@ export class UserPermissionService {
     return this.http.get(url);
   }
 
-  async checkPermissionForMap(objClass: ObjClassModel, type: PermissionType): Promise<boolean> {
+  loadListLayerPermission() {
+    this.getUserPermissionByToken().subscribe(rs => {
+      const result = rs as ApiReturnModel;
+        if (result.code == 0) {
+          this._isGetPerm = true;
+          this._currentPermission = result.data;
+        }
+    })
+  }
+
+  checkPermissionForMap(objClass: ObjClassModel, type: PermissionType): boolean {
     const currentRole = this.getCurrentRole();
     if (this.isAdmin()) return true;
     else if (currentRole && currentRole != "ADMIN") {
       if (this._currentPermission.length == 0 && !this._isGetPerm) {
-        const rs = await this.getUserPermissionByToken().toPromise();
-        let result = rs as ApiReturnModel;
-        if (result.code == 0) {
-          this._isGetPerm = true;
-          this._currentPermission = result.data;
-          let allValidPerm = [] as UserPermisisonModel[];
-          let permToCheck;
-          let isHavePerm;
-          for (let perm of this._currentPermission) {
-            if (perm?.objClass?.id === objClass?.id) allValidPerm.push(perm);
-          }
-          if (allValidPerm.length > 0) {
-            permToCheck = this.mergePermission(allValidPerm);
-            if (permToCheck) {
-              isHavePerm = this.checkByType(permToCheck, type)
-            } else {
-              isHavePerm = false;
-            }
+        this._isGetPerm = true;
+        let allValidPerm = [] as UserPermisisonModel[];
+        let permToCheck;
+        let isHavePerm;
+        for (let perm of this._currentPermission) {
+          if (perm?.objClass?.id === objClass?.id) allValidPerm.push(perm);
+        }
+        if (allValidPerm.length > 0) {
+          permToCheck = this.mergePermission(allValidPerm);
+          if (permToCheck) {
+            isHavePerm = this.checkByType(permToCheck, type)
           } else {
             isHavePerm = false;
           }
-          //--- Specialized for "LGSP" Role --- 
-          if (currentRole == "LGSP" && type != PermissionType.view) isHavePerm = false;
-          return isHavePerm;
+        } else {
+          isHavePerm = false;
         }
+        //--- Specialized for "LGSP" Role --- 
+        if (currentRole == "LGSP" && type != PermissionType.view) isHavePerm = false;
+        return isHavePerm;
       } else {
         let allValidPerm = [] as UserPermisisonModel[];
         let permToCheck;

@@ -27,22 +27,19 @@ export class LayerListComponent implements OnInit {
   //#region Input, Output
 
   @Input() set listLayers(value: LayerListModel[]) {
-    this._listLayers = value;
-    this._listLayers.forEach(async (layer) => {
-      if (!(await this.checkPermission(layer, this._permissionViewType)))
-        this.listLayers = Basic.removeObj(this.listLayers, layer);
-    });
+    this._listLayers = value?.filter((layer) =>
+      this.checkPermission(layer, this._permissionViewType)
+    );
   }
   get listLayers() {
     return this._listLayers;
   }
   @Input() set layerGroupData(value: LayerGroupModel[]) {
-    this._layerGroupData = value;
-    this._layerGroupData.forEach((group) => {
-      group.childrend.forEach(async (layer) => {
-        if (!(await this.checkPermission(layer, this._permissionViewType)))
-          group.childrend = Basic.removeObj(group.childrend, layer);
-      });
+    this._layerGroupData = value?.map((group) => {
+      const validChildren = group.childrend.filter((layer) =>
+        this.checkPermission(layer, this._permissionViewType)
+      );
+      return { ...group, childrend: validChildren };
     });
   }
   get layerGroupData() {
@@ -190,7 +187,7 @@ export class LayerListComponent implements OnInit {
   }
 
   checkPermission(objClass: LayerListModel, type: PermissionType) {
-    return this._userPermService.checkPermission(objClass, type);
+    return this._userPermService.checkPermissionForMap(objClass, type);
   }
 
   initCheckbox(item) {
