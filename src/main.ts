@@ -1,4 +1,10 @@
 window.onload = () => {
+  import('./environments/environment').then((env) => {
+    if (env.environment?.production) {
+      import('@angular/core').then((core) => core.enableProdMode());
+    }
+  });
+
   import('rxjs').then((operators) => {
     const load$ = operators
       .combineLatest([
