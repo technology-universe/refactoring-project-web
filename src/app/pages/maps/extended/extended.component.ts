@@ -105,11 +105,11 @@ export class ExtendedComponent implements OnInit {
       //     this._FUNC_MODULE_CODES
       //   )
       .subscribe(
-        async (rs) => {
+        (rs) => {
           let result = rs as ApiReturnModel;
           if (result.code == 0) {
             this.listLayers = result.data as LayerListModel[];
-            await this.generateListByType();
+            this.generateListByType();
           } else {
             if (!this._authService.checkInvalidResponse(result))
               this._toastrService.error(result.message);
