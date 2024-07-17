@@ -1,13 +1,18 @@
-import { enableProdMode } from '@angular/core';
-import { platformBrowserDynamic } from '@angular/platform-browser-dynamic';
-
-import { AppModule } from './app/app.module';
-import { environment } from './environments/environment';
-
-if (environment.production) {
-  enableProdMode();
-}
-import 'zone.js'; //Added for lazy module error in firefox,safari in server.
-
-platformBrowserDynamic().bootstrapModule(AppModule)
-  .catch((err) => {});
+window.onload = () => {
+  import('rxjs').then((operators) => {
+    const load$ = operators
+      .combineLatest([
+        import('./app/app.module'),
+        import('@angular/platform-browser-dynamic'),
+      ])
+      .subscribe(([module, platform]) => {
+        platform
+          .platformBrowserDynamic()
+          .bootstrapModule(module.AppModule)
+          .catch((err) => {})
+          .finally(() => {
+            load$.unsubscribe();
+          });
+      });
+  });
+};
