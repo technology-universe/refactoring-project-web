@@ -47,7 +47,7 @@ export class SelectboxWSearchLayerComponent implements OnInit {
     const value = $event.value;
     if (!value) return;
 
-    const selectedLayer = this._layers.find((layer) => layer.code === value);
+    const selectedLayer = this._layers.find((layer) => layer.id === value);
     if (!selectedLayer) return;
 
     this.onSelect.emit({
