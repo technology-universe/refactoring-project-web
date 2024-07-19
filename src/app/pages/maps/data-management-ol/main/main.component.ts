@@ -638,9 +638,7 @@ export class MainComponent implements AfterViewInit {
         });
       }
     } else if (type === 'all') {
-      const listLayerCode = this.sortedListLayers.map(
-        (element) => element.codeOnDb
-      );
+      const listLayerCode = data.map((element) => element.codeOnDb);
       this._mapService.toggleListTileLayer(
         this._dataLayer,
         isVisible,
@@ -2341,7 +2339,7 @@ export class MainComponent implements AfterViewInit {
                 geometryModify.getType() as DrawType
               );
             }
-            
+
             this._zoomToFeatureByExtent(extentModify);
             layer?.vectorImageLayer?.getSource()?.refresh();
             lineStringLayer.vectorImageLayer?.getSource()?.refresh();
