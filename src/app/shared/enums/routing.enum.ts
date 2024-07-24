@@ -28,5 +28,6 @@ export const SystemRoutingEnum = {
   DASHBOARD: 'dashboard',
   COMPLAINT_MANAGEMENT: 'complaint-management',
   LEGAL_MANAGEMENT: 'legal-management',
+  RECEIVING_CITIZENS: 'receiving-citizens',
   LETTER: "letter-management"
 };

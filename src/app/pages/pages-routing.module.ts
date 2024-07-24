@@ -81,6 +81,15 @@ const routes: Routes = [
           ),
       },
       {
+        path: SystemRoutingEnum.RECEIVING_CITIZENS,
+        component: PageFrameComponent,
+        canLoad: [AuthGuard],
+        loadChildren: () =>
+          import('./receiving-citizens/receiving-citizens.module').then(
+            (m) => m.ReceivingCitizensModule
+          ),
+      },
+      {
         path: SystemRoutingEnum.LETTER,
         canLoad: [AuthGuard],
         loadChildren: () =>

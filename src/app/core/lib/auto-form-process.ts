@@ -80,6 +80,11 @@ export class AutoFormProcess {
           }
         }
 
+        const normalFieldName = field.code;
+        const camelCaseFieldName = Basic.lowercaseFirstLetter(field.code);
+        const validValue =
+          data?.[normalFieldName] ?? data?.[camelCaseFieldName];
+
         if (
           field.dataType === 'string' ||
           field.dataType === 'code' ||
@@ -90,9 +95,7 @@ export class AutoFormProcess {
             type: field.dataType,
             name: field.name,
             seqNumber: field.seqNum,
-            value: isCreateForm
-              ? null
-              : data?.[Basic.lowercaseFirstLetter(field.code)],
+            value: isCreateForm ? null : validValue,
             apiUrl: field.apiURL ? field.apiURL : '',
             componentUi: field.componentUI ? field.componentUI : '',
             extraComponentUi: componentUI ? componentUI : '',
@@ -117,10 +120,8 @@ export class AutoFormProcess {
           let value;
           if (isCreateForm) value = null;
           else
-            value = data?.[Basic.lowercaseFirstLetter(field.code)]
-              ? data?.[Basic.lowercaseFirstLetter(field.code)]?.[
-                  valueField ? valueField : 'code'
-                ]
+            value = validValue
+              ? validValue?.[valueField ? valueField : 'code']
               : null;
 
           returnData[field.code] = {
@@ -156,9 +157,7 @@ export class AutoFormProcess {
           if (isCreateForm) {
             value = null;
           } else {
-            let currentValue = data?.[Basic.lowercaseFirstLetter(field.code)]
-              ? data?.[Basic.lowercaseFirstLetter(field.code)]
-              : null;
+            let currentValue = validValue ? validValue : null;
             if (currentValue) {
               value = [];
               for (let item of currentValue) {
@@ -249,9 +248,7 @@ export class AutoFormProcess {
             type: field.dataType,
             name: field.name,
             seqNumber: field.seqNum,
-            value: isCreateForm
-              ? null
-              : data?.[Basic.lowercaseFirstLetter(field.code)],
+            value: isCreateForm ? null : validValue,
             apiUrl: field.apiURL ? field.apiURL : '',
             componentUi: field.componentUI ? field.componentUI : '',
             extraComponentUi: componentUI ? componentUI : '',
@@ -281,9 +278,7 @@ export class AutoFormProcess {
             type: field.dataType,
             name: field.name,
             seqNumber: field.seqNum,
-            value: isCreateForm
-              ? value
-              : data?.[Basic.lowercaseFirstLetter(field.code)],
+            value: isCreateForm ? value : validValue,
             apiUrl: field.apiURL ? field.apiURL : '',
             componentUi: field.componentUI ? field.componentUI : '',
             extraComponentUi: componentUI ? componentUI : '',
@@ -327,9 +322,7 @@ export class AutoFormProcess {
             seqNumber: field.seqNum,
             value: isCreateForm
               ? value
-              : Basic.DateTimeToDateTimeLocal(
-                  data?.[Basic.lowercaseFirstLetter(field.code)]
-                ),
+              : Basic.DateTimeToDateTimeLocal(validValue),
             apiUrl: field.apiURL ? field.apiURL : '',
             componentUi: field.componentUI ? field.componentUI : '',
             extraComponentUi: componentUI ? componentUI : '',
