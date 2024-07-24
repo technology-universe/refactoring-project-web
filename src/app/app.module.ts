@@ -23,6 +23,7 @@ import {
 } from './core/interceptor/timeout-config.intercept';
 import { NgIdleModule } from '@ng-idle/core';
 import { IConfig, NgxMaskModule } from 'ngx-mask';
+import { ParameterInterceptorProvider } from './core/interceptor/parameter-config.intercept';
 
 @Injectable()
 export class CustomTranslateLoader implements TranslateLoader {
@@ -69,6 +70,7 @@ const maskConfig: Partial<IConfig> = {
   providers: [
     GlobalVariables,
     HeaderInterceptorProvider,
+    ParameterInterceptorProvider,
     ErrorInterceptorProvider,
     { provide: LOCALE_ID, useValue: 'vi' },
     { provide: DecimalPipe },
