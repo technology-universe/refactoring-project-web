@@ -59,9 +59,7 @@ export class FileUploadModalComponent implements OnInit {
     if (!this.actionType) this.actionType = 'create';
   }
 
-  ngOnInit(): void {
-    this.getExtension();
-  }
+  ngOnInit(): void {}
 
   validateFileType() {
     const fileTypeDict = {
@@ -100,7 +98,7 @@ export class FileUploadModalComponent implements OnInit {
         let result = rs as ApiReturnModel;
         if (result.code == 0) {
           this.fileType = result.data.find(d => d?.code?.toLowerCase() == this?.fileTypeCode?.toLowerCase());
-          this.acceptFilesInput = this.fileType.fileExtensions;
+          this.acceptFilesInput = this.fileType?.fileExtensions ?? this.acceptFilesInput;
         } else {
           if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
         }
@@ -150,6 +148,7 @@ export class FileUploadModalComponent implements OnInit {
     if(this.type){
       this.validateFileType();
     }
+    this.getExtension();  
   }
 
   private getDismissReason(reason: any): string {

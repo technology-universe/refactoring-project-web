@@ -10,7 +10,6 @@ import { MapLib } from '@app/core/lib/map';
 
 import { ToastrService } from 'ngx-toastr';
 import { TranslateService } from '@ngx-translate/core';
-import { LayerListService } from '@core/services/layerlist/layerlist.service';
 import { MapService } from '@app/core/map/services/map.service';
 import { PubSubService } from '@core/services/pub-sub/pub-sub.service';
 import { AuthService } from '@core/services/auth/auth.service';
@@ -23,6 +22,7 @@ import {
   ClickResultModel,
   LayerFieldsModel,
   LayerGroupModel,
+  ObjTypeModel,
 } from '@shared/models/layerlist.model';
 import { UserPermisisonModel } from '@shared/models/user-permission.model';
 
@@ -73,12 +73,12 @@ import { BasemapType } from '@app/core/map/enums/basemapId';
 import ImageSource from 'ol/source/Image';
 import ImageLayer from 'ol/layer/Image';
 import { DynamicByAreaService } from '@app/core/services/dynamic/dynamic-by-area.service';
-import { DynamicService } from '@app/core/services/dynamic/dynamic.service';
 import { TableStatus } from '@app/shared/enums/table-status.enum';
 import { FuncModuleCode } from '@app/shared/enums/func-module-code.enum';
 import { ModelType } from '@app/shared/enums/model-type.enum';
 import { PopupEditorDynamicComponent } from '../reused-dynamic/popup-editor/popup-editor.component';
 import { StatusType } from '@app/shared/enums/status.type.enum';
+import { MainService } from '@app/core/services/main/main.service';
 
 @Component({
   selector: 'app-main',
@@ -184,6 +184,7 @@ export class MainComponent implements AfterViewInit {
   listLayers: LayerListModel[] = [];
   sortedListLayers: LayerListModel[] = [];
   selectedLayerFieldsSearch: LayerFieldsModel[];
+  listFieldType: ObjTypeModel[] = [];
 
   selectedFeatureId: string;
   selectedFeatureLayerCode: string;
@@ -232,8 +233,7 @@ export class MainComponent implements AfterViewInit {
     private _basicService: BasicService,
     private _activatedRoute: ActivatedRoute,
     private _dynamicByAreaService: DynamicByAreaService,
-    private _dynamicService: DynamicService,
-    private _layerListService: LayerListService
+    private _mainService: MainService
   ) {
     //check permission
     this._isAdmin = this._authService.isAdmin();
@@ -269,6 +269,10 @@ export class MainComponent implements AfterViewInit {
   //#endregion
 
   //#region Lifecycle Hook
+
+  ngOnInit(): void {
+    this._loadFieldType();
+  }
 
   ngAfterViewInit(): void {
     this._registryView();
@@ -2413,6 +2417,27 @@ export class MainComponent implements AfterViewInit {
               this.layerGroupData.map((group) => group.childrend)
             );
             this._getListLayer(layers);
+          } else {
+            if (!this._authService.checkInvalidResponse(result))
+              this._toastrService.error(result.message);
+          }
+        },
+        (error) => {
+          this._toastrService.error(error.message);
+        }
+      );
+  }
+
+  private _loadFieldType() {
+    if (!this._basicService.isActiveForLDG()) return;
+
+    this._mainService
+      .getSortedListObjTypesByObjClass('FieldType', 'seqNum', 'asc')
+      .subscribe(
+        (rs) => {
+          let result = rs as ApiReturnModel;
+          if (result.code == 0) {
+            this.listFieldType = result.data as ObjTypeModel[];
           } else {
             if (!this._authService.checkInvalidResponse(result))
               this._toastrService.error(result.message);

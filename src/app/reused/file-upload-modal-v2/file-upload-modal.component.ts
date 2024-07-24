@@ -69,7 +69,6 @@ export class FileUploadModalV2Component implements OnInit {
 
   ngOnInit(): void {
     this.validateFileType();
-    this.getExtension();
   }
 
   validateFileType() {
@@ -116,7 +115,7 @@ export class FileUploadModalV2Component implements OnInit {
             this.fileTypeModel = result.data.find(
               (d) => d?.code?.toLowerCase() == this.fileType?.toLowerCase()
             );
-            this.acceptFilesInput = this.fileTypeModel.fileExtensions;
+            this.acceptFilesInput = this.fileTypeModel?.fileExtensions ?? this.acceptFilesInput;
           } else {
             if (!this.authService.checkInvalidResponse(result))
               this.toast.error(result.message);
@@ -199,6 +198,7 @@ export class FileUploadModalV2Component implements OnInit {
       this.fileUploaded = [...this.fileData];
       this.filesUpload = [];
     }
+    this.getExtension();
   }
 
   private getDismissReason(reason: any): string {

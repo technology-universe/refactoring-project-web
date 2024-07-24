@@ -3,6 +3,7 @@
     <popup-data
       [position]="'top-right'"
       [inputListLayers]="listLayers"
+      [listFieldType]="listFieldType"
       (onClose)="handleClosePopupData()"
       (onDeleteFeature)="handleDeleteFeature($event)"
       (onUpdateFeature)="handleOpenPopupUpdateFeature($event)"
@@ -16,6 +17,7 @@
     ></popup-data-dynamic>
     <popup-editor
       [position]="'top-right'"
+      [listFieldType]="listFieldType"
       (onSubmit)="handleSubmitPopupCreate($event)"
       (onSave)="handleSavePopupUpdate($event)"
       (onClose)="handleClosePopupUpdate()"

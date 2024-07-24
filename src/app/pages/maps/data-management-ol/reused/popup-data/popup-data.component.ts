@@ -29,7 +29,6 @@ import { LinkTableMngComponent } from '../../add-on-modules/link-table-mng/link-
 import { AutoFormProcess } from '@app/core/lib/auto-form-process';
 import { MapService } from '@app/core/map/services/map.service';
 import { DecimalPipe } from '@angular/common';
-import { MainService } from '@app/core/services/main/main.service';
 import { ObjTypeModel } from '@app/shared/models/main.model';
 import { BasicService } from '@app/core/services/basic/basic.service';
 import { ObjectFieldShowType } from '@app/shared/enums/object-field-show-type.enum';
@@ -64,6 +63,7 @@ export class PopupDataComponent implements OnInit {
   @Input() set inputListLayers(v: LayerListModel[]) {
     this.listLayers = v;
   }
+  @Input() listFieldType: ObjTypeModel[] = [];
 
   @Output() onClose = new EventEmitter<object>();
   @Output() onDeleteFeature = new EventEmitter<object>();
@@ -116,8 +116,6 @@ export class PopupDataComponent implements OnInit {
   subTitle: string;
   modalType: string;
 
-  listFieldType: ObjTypeModel[] = [];
-
   //#endregion
 
   //#region Constructor
@@ -127,7 +125,6 @@ export class PopupDataComponent implements OnInit {
     private _mapService: MapService,
     private _toastrService: ToastrService,
     private _layerListService: LayerListService,
-    private _mainService: MainService,
     private _basicService: BasicService,
     private _authService: AuthService,
     private _userPermService: UserPermissionService,
@@ -142,7 +139,6 @@ export class PopupDataComponent implements OnInit {
     //check permission
     this._isAdmin = this._authService.isAdmin();
     this._currentRole = this._authService.getCurrentRole();
-    this._loadFieldType();
 
     if (!PopupConfig.position.includes(this.position))
       this.position = 'top-left';
@@ -224,25 +220,6 @@ export class PopupDataComponent implements OnInit {
 
   //#region Data
 
-  private _loadFieldType() {
-    this._mainService
-      .getSortedListObjTypesByObjClass('FieldType', 'seqNum', 'asc')
-      .subscribe(
-        (rs) => {
-          let result = rs as ApiReturnModel;
-          if (result.code == 0) {
-            this.listFieldType = result.data as ObjTypeModel[];
-          } else {
-            if (!this._authService.checkInvalidResponse(result))
-              this._toastrService.error(result.message);
-          }
-        },
-        (error) => {
-          this._toastrService.error(error.message);
-        }
-      );
-  }
-
   reloadPopupData() {
     this._mapService
       .getFeatureOfLayerById(this._data.id, this._layerCode, this._layerSubCode)
@@ -270,7 +247,8 @@ export class PopupDataComponent implements OnInit {
         if (result.code == 0) {
           this._currentLayerFields = result.data as LayerFieldsModel[];
           this._currentLayerFields = this._currentLayerFields.filter(
-            (objField) => objField?.componentUI && objField?.[ObjectFieldShowType.View]
+            (objField) =>
+              objField?.componentUI && objField?.[ObjectFieldShowType.View]
           );
           this.checkNotSharingFields(this._currentLayerFields);
         } else {
@@ -509,13 +487,17 @@ export class PopupDataComponent implements OnInit {
     }
 
     if (drawType === DrawType.Polygon) {
-      const polygonCoordinates = coordinates.map(coordinate => coordinate.join('<br/>'));
+      const polygonCoordinates = coordinates.map((coordinate) =>
+        coordinate.join('<br/>')
+      );
       const result = polygonCoordinates ?? nullMessage;
       return result;
     }
 
     if (drawType === DrawType.LineString) {
-      const lineStringCoordinates = coordinates.map(coordinate => coordinate.join(','))?.join('<br/>');
+      const lineStringCoordinates = coordinates
+        .map((coordinate) => coordinate.join(','))
+        ?.join('<br/>');
       const result = lineStringCoordinates ?? nullMessage;
       return result;
     }
@@ -544,7 +526,8 @@ export class PopupDataComponent implements OnInit {
   isValid() {
     const isActiveForLDG = this._basicService.isActiveForLDG();
     const listValidObjClass = ['IndustrialCluster', 'Market', 'PetrolStation'];
-    const result = isActiveForLDG && listValidObjClass.includes(this._layerCode);
+    const result =
+      isActiveForLDG && listValidObjClass.includes(this._layerCode);
     return result;
   }
 

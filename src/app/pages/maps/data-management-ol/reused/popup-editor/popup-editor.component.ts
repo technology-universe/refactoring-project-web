@@ -27,7 +27,6 @@ import { MapService } from '@app/core/map/services/map.service';
 import { PopupSize } from '../../shared/configs/popup-size.config';
 import { DrawType } from '@app/core/map/enums/drawType';
 import { environment } from '@env/environment';
-import { MainService } from '@app/core/services/main/main.service';
 import { ObjTypeModel } from '@app/shared/models/main.model';
 import { BasicService } from '@app/core/services/basic/basic.service';
 import { ObjectFieldShowType } from '@app/shared/enums/object-field-show-type.enum';
@@ -53,6 +52,7 @@ export class PopupEditorComponent implements OnInit {
   //#region Input, Output
 
   @Input() position: string;
+  @Input() listFieldType: ObjTypeModel[] = [];
 
   @Output() onClose = new EventEmitter<object>();
   @Output() onSubmit = new EventEmitter<object>();
@@ -114,7 +114,6 @@ export class PopupEditorComponent implements OnInit {
   shapeType: string;
 
   appliedFields: string[] = [];
-  listFieldType: ObjTypeModel[] = [];
   selectedData: any;
   listStartPoint: any;
   listEndPoint: any;
@@ -125,7 +124,6 @@ export class PopupEditorComponent implements OnInit {
 
   constructor(
     private _authService: AuthService,
-    private _mainService: MainService,
     private _basicService: BasicService,
     private _translateService: TranslateService,
     private _toastrService: ToastrService,
@@ -136,9 +134,7 @@ export class PopupEditorComponent implements OnInit {
 
   //#region Lifecycle Hook
 
-  ngOnInit(): void {
-    this._loadFieldType();
-  }
+  ngOnInit(): void {}
 
   //#endregion
 
@@ -496,25 +492,6 @@ export class PopupEditorComponent implements OnInit {
         this._toastrService.error(error.message);
       }
     );
-  }
-
-  private _loadFieldType() {
-    this._mainService
-      .getSortedListObjTypesByObjClass('FieldType', 'seqNum', 'asc')
-      .subscribe(
-        (rs) => {
-          let result = rs as ApiReturnModel;
-          if (result.code == 0) {
-            this.listFieldType = result.data as ObjTypeModel[];
-          } else {
-            if (!this._authService.checkInvalidResponse(result))
-              this._toastrService.error(result.message);
-          }
-        },
-        (error) => {
-          this._toastrService.error(error.message);
-        }
-      );
   }
 
   //#endregion
