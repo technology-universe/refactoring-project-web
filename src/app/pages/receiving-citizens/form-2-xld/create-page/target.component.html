@@ -13,11 +13,12 @@
             (onFormChange)="handleFormChange($event)"
           ></auto-form>
         </perfect-scrollbar>
-        <app-legislation-corruption-cases
+        <app-receiving-citizens-02xld-data
           [docCode]="docCode"
           [isCreatePage]="isCreateModal"
           [receivingCitizens02XLDData]="receivingCitizens02XLDData"
-        ></app-legislation-corruption-cases>
+          (onActionSuccess)="handleActionSuccess($event)"
+        ></app-receiving-citizens-02xld-data>
       </div>
       <div class="modal-footer bg-white text-right" style="height: 4rem">
         <button

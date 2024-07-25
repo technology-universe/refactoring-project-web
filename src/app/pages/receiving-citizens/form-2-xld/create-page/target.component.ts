@@ -12,7 +12,6 @@ import { AutoFormRegex } from '@app/core/lib/auto-form-regex';
 import { ModalSize } from '@app/shared/enums/modal-size.enum';
 import { LayerListService } from '@app/core/services/layerlist/layerlist.service';
 import { ActivatedRoute } from '@angular/router';
-import { forkJoin } from 'rxjs';
 import { BasicService } from '@app/core/services/basic/basic.service';
 import { ReceivingCitizensService } from '@app/core/services/receiving-citizens/receiving-citizens.service';
 
@@ -94,9 +93,13 @@ export class TargetComponent implements OnInit {
       const data = AutoFormProcess.ProcessingDataToObject(this._returnData);
       if (this.isCreateModal) {
         data['receivingCitizens02XLDData'] =
-          this.receivingCitizens02XLDData?.filter((item) => !item.id);
+          this.receivingCitizens02XLDData?.filter(
+            (item) => !item.isDeleted && (item.isCreated || item.isUpdated)
+          );
         this._create(data);
       } else {
+        delete data['Code'];
+        delete data['code'];
         this._update(this.dataId, data);
       }
     } else {
@@ -111,6 +114,10 @@ export class TargetComponent implements OnInit {
 
   handleFormChange($event) {
     this._returnData = $event;
+  }
+
+  handleActionSuccess($event) {
+    this._getListReceivingCitizens02XLDData();
   }
 
   //#endregion
@@ -166,7 +173,7 @@ export class TargetComponent implements OnInit {
         this.sort,
         this.searchKey,
         {
-          doc: { code: this.docCode },
+          docsCode: this.docCode,
         }
       )
       .subscribe(

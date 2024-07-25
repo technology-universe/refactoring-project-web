@@ -1,4 +1,11 @@
-import { Component, Input, OnInit, ViewChild } from '@angular/core';
+import {
+  Component,
+  EventEmitter,
+  Input,
+  OnInit,
+  Output,
+  ViewChild,
+} from '@angular/core';
 import { ToastrService } from 'ngx-toastr';
 import { Basic } from '@core/lib/basic';
 import { AuthService } from '@app/core/services/auth/auth.service';
@@ -9,17 +16,23 @@ import { ObjectFieldShowType } from '@app/shared/enums/object-field-show-type.en
 import { CreateComponent } from './create/create.component';
 import { ConfirmModalComponent } from '@app/reused/confirm-modal/confirm-modal.component';
 import { ReceivingCitizensService } from '@app/core/services/receiving-citizens/receiving-citizens.service';
+import { CreateByUpdateModeComponent } from './create-by-update-mode/create.component';
+import { TranslateService } from '@ngx-translate/core';
 
 @Component({
-  selector: 'app-legislation-corruption-cases',
-  templateUrl: './legislation-corruption-cases.component.html',
-  styleUrls: ['./legislation-corruption-cases.component.scss'],
+  selector: 'app-receiving-citizens-02xld-data',
+  templateUrl: './receiving-citizens-02xld-data.component.html',
+  styleUrls: ['./receiving-citizens-02xld-data.component.scss'],
 })
 export class ReceivingCitizens02XLDDataComponent implements OnInit {
   //#region Input, Output
 
   @ViewChild(CreateComponent) actionModal: CreateComponent;
-  @ViewChild(ConfirmModalComponent) deleteModal: ConfirmModalComponent;
+  @ViewChild(CreateByUpdateModeComponent)
+  actionByUpdateModeModal: CreateByUpdateModeComponent;
+  @ViewChild('deleteModal') deleteModal: ConfirmModalComponent;
+  @ViewChild('deleteByUpdateModeModal')
+  deleteByUpdateModeModal: ConfirmModalComponent;
 
   @Input() docCode: string;
   @Input() isCreatePage: boolean = false;
@@ -29,6 +42,8 @@ export class ReceivingCitizens02XLDDataComponent implements OnInit {
   get receivingCitizens02XLDData() {
     return this._receivingCitizens02XLDData?.filter((item) => !item.isDeleted);
   }
+
+  @Output() onActionSuccess = new EventEmitter<object>();
 
   //#endregion
 
@@ -60,6 +75,7 @@ export class ReceivingCitizens02XLDDataComponent implements OnInit {
   constructor(
     private _authService: AuthService,
     private _toastrService: ToastrService,
+    private _translateService: TranslateService,
     private _layerListService: LayerListService,
     private _receivingCitizensService: ReceivingCitizensService
   ) {}
@@ -77,12 +93,19 @@ export class ReceivingCitizens02XLDDataComponent implements OnInit {
   //#region Event
 
   handleOpenCreateModal($event) {
-    this.actionModal.open(this.objFields, null, 'create');
+    const modal = !this.docCode
+      ? this.actionModal
+      : this.actionByUpdateModeModal;
+    modal?.open(this.objFields, null, 'create');
   }
 
   handleOpenUpdateModal($event, data) {
     if (!data) return;
-    this.actionModal.open(this.objFields, data, 'update');
+
+    const modal = !this.docCode
+      ? this.actionModal
+      : this.actionByUpdateModeModal;
+    modal.open(this.objFields, data, 'update');
   }
 
   handleOpenDeleteModal($event, item) {
@@ -92,21 +115,36 @@ export class ReceivingCitizens02XLDDataComponent implements OnInit {
       type: 'delete',
       id: id,
     };
-    this.deleteModal.open(data);
+    const modal = !this.docCode
+      ? this.deleteModal
+      : this.deleteByUpdateModeModal;
+    modal?.open(data);
   }
 
   handleSubmitDelete($event) {
-    this.deleteModal.close();
+    const modal = !this.docCode
+      ? this.deleteModal
+      : this.deleteByUpdateModeModal;
+    modal.close();
+
     const id = $event.id;
     if (!id) return;
-
-    this._deleteReceivingCitizens02XLDData(id);
 
     const receivingCitizens02XLDData = this._receivingCitizens02XLDData.find(
       (item) => item.id === id
     );
-    if (receivingCitizens02XLDData)
+    if (receivingCitizens02XLDData) {
       receivingCitizens02XLDData['isDeleted'] = true;
+      this._toastrService.success(
+        this._translateService.instant('global_success')
+      );
+    }
+  }
+
+  handleSubmitDeleteUpdateMode($event) {
+    const id = $event.id;
+    if (!id) return;
+    this._deleteReceivingCitizens02XLDData(id);
   }
 
   handleActionSuccess($event) {
@@ -115,13 +153,25 @@ export class ReceivingCitizens02XLDDataComponent implements OnInit {
 
     if (data.isCreated) {
       this._receivingCitizens02XLDData.push(data);
+      this._toastrService.success(
+        this._translateService.instant('global_success')
+      );
       return;
     }
 
     const index = this._receivingCitizens02XLDData.findIndex(
       (item) => item.id === data.id
     );
-    if (index > -1) this._receivingCitizens02XLDData[index] = data;
+    if (index > -1) {
+      this._receivingCitizens02XLDData[index] = data;
+      this._toastrService.success(
+        this._translateService.instant('global_success')
+      );
+    }
+  }
+
+  handleActionUpdateModeSuccess($event) {
+    this.onActionSuccess.emit();
   }
 
   //#endregion
@@ -148,14 +198,18 @@ export class ReceivingCitizens02XLDDataComponent implements OnInit {
   }
 
   private _deleteReceivingCitizens02XLDData(id: string) {
-    return this._receivingCitizensService
+    this._receivingCitizensService
       .deleteReceivingCitizens02XLDData(id)
       .subscribe(
         (rs) => {
           let result = rs as ApiReturnModel;
           if (result.code == 0) {
             this._toastrService.success(result.message);
-            this.deleteModal.close();
+            this.onActionSuccess.emit();
+            const modal = !this.docCode
+              ? this.deleteModal
+              : this.deleteByUpdateModeModal;
+            modal.close();
           } else {
             if (!this._authService.checkInvalidResponse(result))
               this._toastrService.error(result.message);

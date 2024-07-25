@@ -19,12 +19,9 @@ import { AutoFormRegex } from '@core/lib/auto-form-regex';
 import { ModalSize } from '@app/shared/enums/modal-size.enum';
 import { Basic } from '@app/core/lib/basic';
 import { ObjectFieldShowType } from '@app/shared/enums/object-field-show-type.enum';
-import { ApiReturnModel } from '@app/shared/models/global.model';
-import { AuthService } from '@app/core/services/auth/auth.service';
-import { ReceivingCitizensService } from '@app/core/services/receiving-citizens/receiving-citizens.service';
 
 @Component({
-  selector: 'legislation-corruption-cases-create',
+  selector: 'receiving-citizens-02xld-data-create',
   templateUrl: './create.component.html',
   styleUrls: ['./create.component.scss'],
 })
@@ -35,7 +32,6 @@ export class CreateComponent implements OnInit {
 
   @Input() centerPage: boolean;
   @Input() size: string = ModalSize.LG;
-  @Input() docCode: string;
 
   @Output() onActionSuccess = new EventEmitter<object>();
 
@@ -64,9 +60,7 @@ export class CreateComponent implements OnInit {
   constructor(
     private _modalService: NgbModal,
     private _toastrService: ToastrService,
-    private _translateService: TranslateService,
-    private _authService: AuthService,
-    private _receivingCitizensService: ReceivingCitizensService
+    private _translateService: TranslateService
   ) {}
 
   //#endregion
@@ -87,21 +81,18 @@ export class CreateComponent implements OnInit {
     );
     if (requirementData.isValid) {
       const data = AutoFormProcess.ProcessingDataToObject(this._returnData);
-      data[this.isCreateModal ? 'isCreated' : 'isUpdated'] = true;
-      data['id'] = this.showingData?.id;
-      this.onActionSuccess.emit(data);
-      if (this.isCreateModal) {
-        if (!this.docCode) {
-          this.close();
-        } else {
-          data['doc'] = {
-            code: this.docCode,
-          };
-          this._createReceivingCitizens02XLDData(data);
+
+      Object.entries(data).forEach(([k, v]) => {
+        if (this._returnData[k].componentUi === 'Combobox(SingleChoice)') {
+          data[k] = this._returnData[k].object;
         }
-      } else {
-        this._updateReceivingCitizens02XLDData(this.showingData?.id, data);
-      }
+      });
+
+      data[this.isCreateModal ? 'isCreated' : 'isUpdated'] = true;
+      data['id'] = this.showingData?.id ?? Basic.uuidGenerator();
+
+      this.onActionSuccess.emit(data);
+      this.close();
     } else {
       let fields = requirementData.invalidFields.join(', ');
       this._toastrService.error(
@@ -123,47 +114,6 @@ export class CreateComponent implements OnInit {
   //#endregion
 
   //#region Data
-
-  private _updateReceivingCitizens02XLDData(id: string, data) {
-    return this._receivingCitizensService
-      .updateReceivingCitizens02XLDData(id, data)
-      .subscribe(
-        (rs) => {
-          let result = rs as ApiReturnModel;
-          if (result.code == 0) {
-            this._toastrService.success(result.message);
-            this.close();
-          } else {
-            if (!this._authService.checkInvalidResponse(result))
-              this._toastrService.error(result.message);
-          }
-        },
-        (error) => {
-          this._toastrService.error(error.message);
-        }
-      );
-  }
-
-  private _createReceivingCitizens02XLDData(data) {
-    return this._receivingCitizensService
-      .createReceivingCitizens02XLDData(data)
-      .subscribe(
-        (rs) => {
-          let result = rs as ApiReturnModel;
-          if (result.code == 0) {
-            data.id = result.data.id;
-            this._toastrService.success(result.message);
-            this.close();
-          } else {
-            if (!this._authService.checkInvalidResponse(result))
-              this._toastrService.error(result.message);
-          }
-        },
-        (error) => {
-          this._toastrService.error(error.message);
-        }
-      );
-  }
 
   //#endregion
 
