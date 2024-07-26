@@ -15,4 +15,14 @@ export const Constant = {
 
   // ReceivingCitizens02XLDReport
   RECEIVING_CITIZENS_02_XLD_REPORT: 'ReceivingCitizens02XLD?doc={doc}',
+
+  //RECEIVING CITIZENS COMPOSITE
+  COMPOSITE_LIST_PAGING:
+    'ReceivingCitizensComposite/listPaging?pageIndex={pageIndex}&pageSize={pageSize}&sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}',
+  COMPOSITE_CRUD: 'ReceivingCitizensComposite/{id}',
+  CASENUMBER_CRUD: 'ReceivingCitizensCaseNumber/{id}',
+  GROUPPEOPLE_CRUD: 'ReceivingCitizensGroupPeople/{id}',
+  RESULT_CRUD: 'ReceivingCitizensResult/{id}',
+  MEET_CRUD: 'ReceivingCitizensMeet/{id}',
+  COMPOSITE_EXPORT: 'ReceivingCitizensComposite?id={docId}',
 };
