@@ -2294,7 +2294,7 @@ export class MainComponent implements AfterViewInit {
 
             this._map.removeInteraction(this._modify);
             this._modify = undefined;
-            const dataLayerSource = this._dataLayer.getSource();
+            const dataLayerSource: any = this._dataLayer.getSource();
 
             if (layer.shapeType === DrawType.LineString) {
               layer?.vectorImageLayer?.getSource()?.refresh();
@@ -2320,7 +2320,7 @@ export class MainComponent implements AfterViewInit {
             const geometryModify = featureModify.getGeometry();
             const extentModify = geometryModify.getExtent();
 
-            const showingLayers = (dataLayerSource as any)?.getParams()?.LAYERS;
+            const showingLayers = dataLayerSource?.getParams()?.LAYERS;
             const lineStringLayer = this.listLayers.find(
               (layer) =>
                 showingLayers?.split(',')?.includes(layer.codeOnDb) &&
