@@ -282,7 +282,7 @@ export class CreateComponent implements OnInit {
         MeetFirstTime: form.tiepLanDauThuongXuyenCapHuyen || '0',
         MeetManyTime: form.tiepNhieuLanThuongXuyenCapHuyen || '0'
       };
-      await this.getId(this.dataComposite, "MEET_OFTEN", "DISTRICT_LEVEL");
+      this.getId(this.dataComposite, "MEET_OFTEN", "DISTRICT_LEVEL");
       await this._updateCaseNumber(this.caseNumberId, data);
       data2 = {
         MeetFirstTime: form.soDoanTiepLanDauThuongXuyenCapHuyen || '0',
@@ -307,7 +307,7 @@ export class CreateComponent implements OnInit {
         MeetFirstTime: form2.tiepLanDauThuTruongCapHuyen || '0',
         MeetManyTime: form2.tiepNhieuLanThuTruongCapHuyen || '0'
       };
-      await this.getId(this.dataComposite, "CHIEF_MEET", "DISTRICT_LEVEL");
+      this.getId(this.dataComposite, "CHIEF_MEET", "DISTRICT_LEVEL");
       await this._updateCaseNumber(this.caseNumberId, data3);
       data4 = {
         MeetFirstTime: form2.soDoanTiepLanDauThuTruongCapHuyen || '0',
@@ -333,7 +333,7 @@ export class CreateComponent implements OnInit {
         MeetFirstTime: form3.tiepLanDauUyQuyenCapHuyen || '0',
         MeetManyTime: form3.tiepNhieuLanUyQuyenCapHuyen || '0'
       };
-      await this.getId(this.dataComposite, "AUTHORIZATION_MEET", "DISTRICT_LEVEL");
+      this.getId(this.dataComposite, "AUTHORIZATION_MEET", "DISTRICT_LEVEL");
       await this._updateCaseNumber(this.caseNumberId, data5);
       data6 = {
         MeetFirstTime: form3.soDoanTiepLanDauUyQuyenCapHuyen || '0',
@@ -368,7 +368,7 @@ export class CreateComponent implements OnInit {
           }
         ]
       };
-      await this.getResultId(this.dataComposite, "DISTRICT_LEVEL");
+      this.getResultId(this.dataComposite, "DISTRICT_LEVEL");
       await this._updateResult(this.resultId1, districtLevelResult)
     }
 
@@ -476,7 +476,7 @@ export class CreateComponent implements OnInit {
         MeetFirstTime: form4.tiepLanDauThuongXuyenSoNganh || '0',
         MeetManyTime: form4.tiepNhieuLanThuongXuyenSoNganh || '0'
       };
-      await this.getId(this.dataComposite, "MEET_OFTEN", "DEPARTMENT");
+      this.getId(this.dataComposite, "MEET_OFTEN", "DEPARTMENT");
       await this._updateCaseNumber(this.caseNumberId, data);
       data2 = {
         MeetFirstTime: form4.soDoanTiepLanDauThuongXuyenSoNganh || '0',
@@ -501,7 +501,7 @@ export class CreateComponent implements OnInit {
         MeetFirstTime: form5.tiepLanDauThuTruongSoNganh || '0',
         MeetManyTime: form5.tiepNhieuLanThuTruongSoNganh || '0'
       };
-      await this.getId(this.dataComposite, "CHIEF_MEET", "DEPARTMENT");
+      this.getId(this.dataComposite, "CHIEF_MEET", "DEPARTMENT");
       await this._updateCaseNumber(this.caseNumberId, data3);
       data4 = {
         MeetFirstTime: form5.soDoanTiepLanDauThuTruongSoNganh || '0',
@@ -527,7 +527,7 @@ export class CreateComponent implements OnInit {
         MeetFirstTime: form6.tiepLanDauUyQuyenSoNganh || '0',
         MeetManyTime: form6.tiepNhieuLanUyQuyenSoNganh || '0'
       };
-      await this.getId(this.dataComposite, "AUTHORIZATION_MEET", "DEPARTMENT");
+      this.getId(this.dataComposite, "AUTHORIZATION_MEET", "DEPARTMENT");
       await this._updateCaseNumber(this.caseNumberId, data5);
       data6 = {
         MeetFirstTime: form6.soDoanTiepLanDauUyQuyenSoNganh || '0',
@@ -562,7 +562,7 @@ export class CreateComponent implements OnInit {
           }
         ]
       };
-      await this.getResultId(this.dataComposite, "DEPARTMENT");
+      this.getResultId(this.dataComposite, "DEPARTMENT");
       await this._updateResult(this.resultId2, districtLevelResult)
     }
   }
