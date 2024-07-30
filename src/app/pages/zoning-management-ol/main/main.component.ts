@@ -417,7 +417,7 @@ export class MainComponent implements AfterViewInit {
   }
 
   registryBaseLayer() {
-    this._WMTSCapabilities = this._mapService.getMapproxyWMTSCapabilities();
+    this._WMTSCapabilities = this._mapService.getWMTS();
     this._districtTileLayer = this._mapService.initDistrictTileLayerByWMTSCapabilities(WMTSCapabilities);
     // this._districtTileLayer = this.mapServiceOL.initDistrictTileLayer();
     // this._wardTileLayer = this.mapServiceOL.initWardTileLayerByWMTSCapabilities(WMTSCapabilities);

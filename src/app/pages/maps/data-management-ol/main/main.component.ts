@@ -412,9 +412,7 @@ export class MainComponent implements AfterViewInit {
   }
 
   private _registryBaseLayer() {
-    const WMTSCapabilities = this._basicService.isActiveForVTU()
-      ? this._mapService.getArcGisWMTSCapabilities()
-      : this._mapService.getMapproxyWMTSCapabilities();
+    const WMTSCapabilities = this._mapService.getWMTS();
     this._districtTileLayer = this._basicService.isActiveForVTU()
       ? this._mapService.initDistrictTileLayerByArcGisWMTSCapabilities(
           WMTSCapabilities

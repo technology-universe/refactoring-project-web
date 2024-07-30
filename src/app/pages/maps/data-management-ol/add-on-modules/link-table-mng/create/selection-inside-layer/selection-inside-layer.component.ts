@@ -116,7 +116,7 @@ export class SelectionInsideLayerComponent implements AfterViewInit {
   }
 
   private _registryBaseLayer() {
-    const WMTSCapabilities = this._mapService.getMapproxyWMTSCapabilities();
+    const WMTSCapabilities = this._mapService.getWMTS();
     this._districtTileLayer = this._mapService.initDistrictTileLayerByWMTSCapabilities(WMTSCapabilities);
 
     this._districtVectorImageLayer = this._mapService.initDistrictVectorImageLayer();

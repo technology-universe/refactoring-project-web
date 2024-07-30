@@ -100,6 +100,8 @@ export class MapService {
     'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVQYV2NgYAAAAAMAAWgmWQ0AAAAASUVORK5CYII=';
   private readonly WKT = GlobalVariables.WKT;
 
+  private _WMTS: any;
+
   //#endregion
 
   //#region Variable
@@ -116,10 +118,14 @@ export class MapService {
   constructor(private http: HttpClient, private basicService: BasicService) {
     proj4.defs(this.PROJCS_NAME, this.WKT);
     register(proj4);
-    const wmts = this.getGeoserverWMTSCapabilities();
-    this._validObjectLayers = wmts?.Contents?.Layer?.map(
-      (layer) => layer.Identifier
-    );
+
+    this.getWMTSCapabilities().subscribe((response) => {
+      const parser = new WMTSCapabilities();
+      this._WMTS = parser.read(response);
+      this._validObjectLayers = this._WMTS?.Contents?.Layer?.map(
+        (layer) => layer.Identifier
+      );
+    });
   }
 
   //#endregion
@@ -471,7 +477,7 @@ export class MapService {
   }
 
   public toggleLayer(map: Map, layer: Layer, isVisible: boolean) {
-    const isExisted = map.getAllLayers().some(mapLayer => mapLayer === layer);
+    const isExisted = map.getAllLayers().some((mapLayer) => mapLayer === layer);
     if (!isExisted) {
       map.addLayer(layer);
     } else {
@@ -735,52 +741,18 @@ export class MapService {
 
   //#region Format
 
-  public getMapproxyWMTSCapabilities(): any {
-    try {
-      const request = new XMLHttpRequest();
-      request.open('GET', this.MAPPROXY_WMTS_CAPABILITIES, false);
-      request.send(null);
-      if (request.status !== 200) return;
-
-      const text = request.responseText;
-      const parser = new WMTSCapabilities();
-      const result = parser.read(text);
-      return result;
-    } catch (error) {
-      console.error(error);
-    }
+  getWMTS() {
+    return this._WMTS;
   }
 
-  public getGeoserverWMTSCapabilities(): any {
-    try {
-      const request = new XMLHttpRequest();
-      request.open('GET', this.GEOSERVER_WMTS_CAPABILITIES, false);
-      request.send(null);
-      if (request.status !== 200) return;
-
-      const text = request.responseText;
-      const parser = new WMTSCapabilities();
-      const result = parser.read(text);
-      return result;
-    } catch (error) {
-      return this.getMapproxyWMTSCapabilities();
-    }
-  }
-
-  public getArcGisWMTSCapabilities(): any {
-    try {
-      const request = new XMLHttpRequest();
-      request.open('GET', this.ARCGIS_WMTS_CAPABILITIES, false);
-      request.send(null);
-      if (request.status !== 200) return;
-
-      const text = request.responseText;
-      const parser = new WMTSCapabilities();
-      const result = parser.read(text);
-      return result;
-    } catch (error) {
-      return this.getGeoserverWMTSCapabilities();
-    }
+  getWMTSCapabilities() {
+    const url =
+      this.ARCGIS_WMTS_CAPABILITIES?.length > 0
+        ? this.ARCGIS_WMTS_CAPABILITIES
+        : this.GEOSERVER_WMTS_CAPABILITIES?.length > 0
+        ? this.GEOSERVER_WMTS_CAPABILITIES
+        : this.MAPPROXY_WMTS_CAPABILITIES;
+    return this.http.get(url, { responseType: 'text' });
   }
 
   //#endregion
@@ -1043,15 +1015,11 @@ export class MapService {
       lineString.getType() === DrawType.LineString &&
       polygon.getType() === DrawType.Polygon
     ) {
-      const turfLineString = turf.lineString(
-        lineString.getCoordinates()
-      );
+      const turfLineString = turf.lineString(lineString.getCoordinates());
       const turfPolygon = turf.polygon((polygon as Polygon).getCoordinates());
       isInside = turf.booleanWithin(turfLineString, turfPolygon);
     } else {
-      const turfLineString = turf.lineString(
-        lineString.getCoordinates()
-      );
+      const turfLineString = turf.lineString(lineString.getCoordinates());
       const turfMultiPolygon = turf.multiPolygon(
         (polygon as MultiPolygon).getCoordinates()
       );
