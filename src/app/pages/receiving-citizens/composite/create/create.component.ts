@@ -655,11 +655,8 @@ export class CreateComponent implements OnInit {
     try {
       const rs = await this._compositeService.updateCaseNumber(id, data).toPromise();
       const result = rs as ApiReturnModel;
-      if (result.code === 0) {
-      } else {
-        if (!this._authService.checkInvalidResponse(result)) {
-          this._toastrService.error(result.message);
-        }
+      if (result.code !== 0 && !this._authService.checkInvalidResponse(result)) {
+        this._toastrService.error(result.message);
       }
     } catch (error) {
       this._toastrService.error(error.message);
@@ -688,11 +685,8 @@ export class CreateComponent implements OnInit {
     try {
       const rs = await this._compositeService.updateGroupPeople(id, data).toPromise();
       const result = rs as ApiReturnModel;
-      if (result.code === 0) {
-      } else {
-        if (!this._authService.checkInvalidResponse(result)) {
-          this._toastrService.error(result.message);
-        }
+      if (result.code !== 0 && !this._authService.checkInvalidResponse(result)) {
+        this._toastrService.error(result.message);
       }
     } catch (error) {
       this._toastrService.error(error.message);
@@ -729,11 +723,8 @@ export class CreateComponent implements OnInit {
     try {
       const rs = await this._compositeService.updateMeet(id, data).toPromise();
       const result = rs as ApiReturnModel;
-      if (result.code === 0) {
-      } else {
-        if (!this._authService.checkInvalidResponse(result)) {
-          this._toastrService.error(result.message);
-        }
+      if (result.code !== 0 && !this._authService.checkInvalidResponse(result)) {
+        this._toastrService.error(result.message);
       }
     } catch (error) {
       this._toastrService.error(error.message);
@@ -767,11 +758,8 @@ export class CreateComponent implements OnInit {
     try {
       const rs = await this._compositeService.updateResult(id, data).toPromise();
       const result = rs as ApiReturnModel;
-      if (result.code === 0) {
-      } else {
-        if (!this._authService.checkInvalidResponse(result)) {
-          this._toastrService.error(result.message);
-        }
+      if (result.code !== 0 && !this._authService.checkInvalidResponse(result)) {
+        this._toastrService.error(result.message);
       }
     } catch (error) {
       this._toastrService.error(error.message);
