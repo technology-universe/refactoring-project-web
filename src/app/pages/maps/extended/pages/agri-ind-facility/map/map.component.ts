@@ -78,15 +78,16 @@ export class MapComponent implements AfterViewInit {
   }
 
   private _registryBaseLayer() {
-    const WMTSCapabilities = this.mapService.getWMTS();
-    this._districtTileLayer = this.mapService.initDistrictTileLayerByWMTSCapabilities(WMTSCapabilities);
+    this.mapService.getWMTS(WMTSCapabilities => {
+      this._districtTileLayer = this.mapService.initDistrictTileLayerByWMTSCapabilities(WMTSCapabilities);
 
-    this._districtVectorImageLayer = this.mapService.initDistrictVectorImageLayer();
-    this._wardVectorImageLayer = this.mapService.initWardVectorImageLayer();
+      this._districtVectorImageLayer = this.mapService.initDistrictVectorImageLayer();
+      this._wardVectorImageLayer = this.mapService.initWardVectorImageLayer();
 
-    this._map.addLayer(this._districtTileLayer);
-    this._map.addLayer(this._districtVectorImageLayer);
-    this._map.addLayer(this._wardVectorImageLayer);
+      this._map.addLayer(this._districtTileLayer);
+      this._map.addLayer(this._districtVectorImageLayer);
+      this._map.addLayer(this._wardVectorImageLayer);
+    });
   }
 
   private _registryFunctionLayer() {

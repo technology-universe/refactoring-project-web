@@ -203,15 +203,16 @@ export class SurveyHistoryComponent implements AfterViewInit {
   }
 
   private _registryBaseLayer() {
-    const WMTSCapabilities = this._mapService.getWMTS();
-    this._districtTileLayer = this._mapService.initDistrictTileLayerByWMTSCapabilities(WMTSCapabilities);
-
-    this._districtVectorImageLayer = this._mapService.initDistrictVectorImageLayer();
-    this._wardVectorImageLayer = this._mapService.initWardVectorImageLayer();
-
-    this._map.addLayer(this._districtTileLayer);
-    this._map.addLayer(this._districtVectorImageLayer);
-    this._map.addLayer(this._wardVectorImageLayer);
+    this._mapService.getWMTS(WMTSCapabilities => {
+      this._districtTileLayer = this._mapService.initDistrictTileLayerByWMTSCapabilities(WMTSCapabilities);
+  
+      this._districtVectorImageLayer = this._mapService.initDistrictVectorImageLayer();
+      this._wardVectorImageLayer = this._mapService.initWardVectorImageLayer();
+  
+      this._map.addLayer(this._districtTileLayer);
+      this._map.addLayer(this._districtVectorImageLayer);
+      this._map.addLayer(this._wardVectorImageLayer);
+    });
   }
 
   private _registryFunctionLayer() {

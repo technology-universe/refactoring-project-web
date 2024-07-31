@@ -118,14 +118,6 @@ export class MapService {
   constructor(private http: HttpClient, private basicService: BasicService) {
     proj4.defs(this.PROJCS_NAME, this.WKT);
     register(proj4);
-
-    this.getWMTSCapabilities().subscribe((response) => {
-      const parser = new WMTSCapabilities();
-      this._WMTS = parser.read(response);
-      this._validObjectLayers = this._WMTS?.Contents?.Layer?.map(
-        (layer) => layer.Identifier
-      );
-    });
   }
 
   //#endregion
@@ -741,8 +733,21 @@ export class MapService {
 
   //#region Format
 
-  getWMTS() {
-    return this._WMTS;
+  getWMTS(callback: (wmts: WMTSCapabilities) => void) {
+    if (this._WMTS) {
+      if (callback instanceof Function) callback(this._WMTS);
+      return;
+    }
+
+    this.getWMTSCapabilities().subscribe((response) => {
+      const parser = new WMTSCapabilities();
+      this._WMTS = parser.read(response);
+      this._validObjectLayers = this._WMTS?.Contents?.Layer?.map(
+        (layer) => layer.Identifier
+      );
+
+      if (callback instanceof Function) callback(this._WMTS);
+    });
   }
 
   getWMTSCapabilities() {
