@@ -15,7 +15,7 @@ import { CompositeService } from '@app/core/services/receiving-citizens/composit
 import { ModalSize } from '@app/shared/enums/modal-size.enum';
 import { ObjectFieldShowType } from '@app/shared/enums/object-field-show-type.enum';
 import { ApiReturnModel } from '@app/shared/models/global.model';
-import { CaseNumberModel, CaseNumberReferenceModel, CompositeModel, DataType, GroupPeopleModel, GroupPeopleReferenceModel, MeetModel, MeetTypeModel, ResultModel, UnitModel } from '@app/shared/models/receivingCitizens.model';
+import { CaseNumberModel, CompositeModel, DataType, GroupPeopleModel, MeetModel, MeetTypeModel, ResultModel, UnitModel } from '@app/shared/models/receivingCitizens.model';
 import {
   ModalDismissReasons,
   NgbModal,
@@ -63,22 +63,34 @@ export class CreateComponent implements OnInit {
   isCreateModal: boolean = true;
   updateDataId: string = '';
   showingData: any;
+  caseNumberMeetOftenDistrictLevelId: any;
+  caseNumberChiefMeetDistrictLevelId: any;
+  caseNumberAuthorizationMeetDistrictLevelId: any;
+  groupPeopleMeetOftenDistrictLevelId: any;
+  groupPeopleChiefMeetDistrictLevelId: any;
+  groupPeopleAuthorizationMeetDistrictLevelId: any;
+  caseNumberMeetOftenDepartmentId: any;
+  caseNumberChiefMeetDepartmentId: any;
+  caseNumberAuthorizationMeetDepartmentId: any;
+  groupPeopleMeetOftenDepartmentId: any;
+  groupPeopleChiefMeetDepartmentId: any;
+  groupPeopleAuthorizationMeetDepartmentId: any;
+  meetOftenDistrictLevelId: any;
+  meetOftenDepartmentId: any;
+  chiefMeetDistrictLevelId: any;
+  chiefMeetDepartmentId: any;
+  authorizationMeetDistrictLevelId: any;
+  authorizationMeetDepartmentId: any;
+  resultDistrictLevelId: any;
+  resultDepartmentId: any;
+  dataComposite: any;
   caseNumberId: any;
   groupPeopleId: any;
-  meetId: any;
-  meetId1: any;
-  meetId2: any;
-  meetId3: any;
-  resultId1: any;
-  resultId2: any;
-  dataComposite: any;
   _returnData: object = {};
   objFields: any[] = [];
   caseNumbers: CaseNumberModel[] = [];
   groupPeople: GroupPeopleModel[] = [];
   meetTypes: MeetTypeModel[] = [];
-  caseNumberReferences: CaseNumberReferenceModel[] = [];
-  groupPeopleReferences: GroupPeopleReferenceModel[] = [];
   meets: MeetModel[] = [];
   units: UnitModel[] = [];
   results: ResultModel[] = [];
@@ -180,403 +192,20 @@ export class CreateComponent implements OnInit {
   //#endregion
 
   //#region Event
-  async handleSubmit1() {
-    if (this.isCreateModal) {
-      const form = this.formGroup1.value;
-      let data: CaseNumberModel;
-      let data2: GroupPeopleModel;
-      data = {
-        MeetFirstTime: form.tiepLanDauThuongXuyenCapHuyen || '0',
-        MeetManyTime: form.tiepNhieuLanThuongXuyenCapHuyen || '0'
-      };
-      await this._createCaseNumber(data);
-      data2 = {
-        MeetFirstTime: form.soDoanTiepLanDauThuongXuyenCapHuyen || '0',
-        MeetManyTime: form.soDoanTiepNhieuLanThuongXuyenCapHuyen || '0',
-        NumberPeopleMeet: form.soNguoiTrongDoanDuocTiepThuongXuyenCapHuyen || '0',
-        NumberGroupMeet: form.soDoanDuocTiepThuongXuyenCapHuyen || '0',
-      };
-      await this._createGroupPeople(data2);
-      let meetOftenData: MeetModel = {
-        MeetType: { code: "MEET_OFTEN", objClass: "MeetType" },
-        CaseNumber: { id: this.caseNumberId },
-        GroupPeople: { id: this.groupPeopleId },
-        NumberMeet: form.soLuotTiepThuongXuyenCapHuyen || '0',
-        NumberPeopleMeet: form.soNguoiDuocTiepThuongXuyenCapHuyen || '0',
-        NumberPeriodsMeet: "" || '0'
-      };
-      await this._createMeet(meetOftenData);
-      const form2 = this.formGroup2.value;
-      let data3: CaseNumberModel;
-      let data4: GroupPeopleModel;
-      data3 = {
-        MeetFirstTime: form2.tiepLanDauThuTruongCapHuyen || '0',
-        MeetManyTime: form2.tiepNhieuLanThuTruongCapHuyen || '0'
-      };
-      await this._createCaseNumber(data3);
-      data4 = {
-        MeetFirstTime: form2.soDoanTiepLanDauThuTruongCapHuyen || '0',
-        MeetManyTime: form2.soDoanTiepNhieuLanThuTruongCapHuyen || '0',
-        NumberPeopleMeet: form2.soNguoiTrongDoanDuocTiepThuTruongCapHuyen || '0',
-        NumberGroupMeet: form2.soDoanDuocTiepThuTruongCapHuyen || '0',
-      };
-      await this._createGroupPeople(data4);
-      let chiefMeetData: MeetModel = {
-        MeetType: { code: "CHIEF_MEET", objClass: "MeetType" },
-        CaseNumber: { id: this.caseNumberId },
-        GroupPeople: { id: this.groupPeopleId },
-        NumberMeet: form2.soLuotTiepThuTruongCapHuyen || '0',
-        NumberPeopleMeet: form2.soNguoiDuocTiepThuTruongCapHuyen || '0',
-        NumberPeriodsMeet: form2.soKyTiepThuTruongCapHuyen || '0'
-      };
-      await this._createMeet(chiefMeetData);
 
-
-      const form3 = this.formGroup3.value;
-      let data5: CaseNumberModel;
-      let data6: GroupPeopleModel;
-      data5 = {
-        MeetFirstTime: form3.tiepLanDauUyQuyenCapHuyen || '0',
-        MeetManyTime: form3.tiepNhieuLanUyQuyenCapHuyen || '0'
-      };
-      await this._createCaseNumber(data5);
-      data6 = {
-        MeetFirstTime: form3.soDoanTiepLanDauUyQuyenCapHuyen || '0',
-        MeetManyTime: form3.soDoanTiepNhieuLanUyQuyenCapHuyen || '0',
-        NumberPeopleMeet: form3.soNguoiTrongDoanDuocTiepUyQuyenCapHuyen || '0',
-        NumberGroupMeet: form3.soDoanDuocTiepUyQuyenCapHuyen || '0',
-      };
-      await this._createGroupPeople(data6);
-      let authorizationMeetData: MeetModel = {
-        MeetType: { code: "AUTHORIZATION_MEET", objClass: "MeetType" },
-        CaseNumber: { id: this.caseNumberId },
-        GroupPeople: { id: this.groupPeopleId },
-        NumberMeet: form3.soLuotTiepUyQuyenCapHuyen || '0',
-        NumberPeopleMeet: form3.soNguoiDuocTiepUyQuyenCapHuyen || '0',
-        NumberPeriodsMeet: form3.soKyTiepUyQuyenCapHuyen || '0'
-      };
-      await this._createMeet(authorizationMeetData);
-      let districtLevelResult: ResultModel = {
-        unit: {
-          code: "DISTRICT_LEVEL",
-          objClass: "Unit"
-        },
-        Meets: [
-          {
-            id: this.meetId1,
-          },
-          {
-            id: this.meetId2,
-          },
-          {
-            id: this.meetId3,
-          }
-        ]
-      };
-      await this._createResult(districtLevelResult)
-    }else {
-      const form = this.formGroup1.value;
-      let data: CaseNumberModel;
-      let data2: GroupPeopleModel;
-      data = {
-        MeetFirstTime: form.tiepLanDauThuongXuyenCapHuyen || '0',
-        MeetManyTime: form.tiepNhieuLanThuongXuyenCapHuyen || '0'
-      };
-      this.getId(this.dataComposite, "MEET_OFTEN", "DISTRICT_LEVEL");
-      await this._updateCaseNumber(this.caseNumberId, data);
-      data2 = {
-        MeetFirstTime: form.soDoanTiepLanDauThuongXuyenCapHuyen || '0',
-        MeetManyTime: form.soDoanTiepNhieuLanThuongXuyenCapHuyen || '0',
-        NumberPeopleMeet: form.soNguoiTrongDoanDuocTiepThuongXuyenCapHuyen || '0',
-        NumberGroupMeet: form.soDoanDuocTiepThuongXuyenCapHuyen || '0',
-      };
-      await this._updateGroupPeople(this.groupPeopleId, data2);
-      let meetOftenData: MeetModel = {
-        MeetType: { code: "MEET_OFTEN", objClass: "MeetType" },
-        CaseNumber: { id: this.caseNumberId },
-        GroupPeople: { id: this.groupPeopleId },
-        NumberMeet: form.soLuotTiepThuongXuyenCapHuyen || '0',
-        NumberPeopleMeet: form.soNguoiDuocTiepThuongXuyenCapHuyen || '0',
-        NumberPeriodsMeet: "" || '0'
-      };
-      await this._updateMeet(this.meetId, meetOftenData);
-      const form2 = this.formGroup2.value;
-      let data3: CaseNumberModel;
-      let data4: GroupPeopleModel;
-      data3 = {
-        MeetFirstTime: form2.tiepLanDauThuTruongCapHuyen || '0',
-        MeetManyTime: form2.tiepNhieuLanThuTruongCapHuyen || '0'
-      };
-      this.getId(this.dataComposite, "CHIEF_MEET", "DISTRICT_LEVEL");
-      await this._updateCaseNumber(this.caseNumberId, data3);
-      data4 = {
-        MeetFirstTime: form2.soDoanTiepLanDauThuTruongCapHuyen || '0',
-        MeetManyTime: form2.soDoanTiepNhieuLanThuTruongCapHuyen || '0',
-        NumberPeopleMeet: form2.soNguoiTrongDoanDuocTiepThuTruongCapHuyen || '0',
-        NumberGroupMeet: form2.soDoanDuocTiepThuTruongCapHuyen || '0',
-      };
-      await this._updateGroupPeople(this.groupPeopleId, data4);
-      let chiefMeetData: MeetModel = {
-        MeetType: { code: "CHIEF_MEET", objClass: "MeetType" },
-        CaseNumber: { id: this.caseNumberId },
-        GroupPeople: { id: this.groupPeopleId },
-        NumberMeet: form2.soLuotTiepThuTruongCapHuyen || '0',
-        NumberPeopleMeet: form2.soNguoiDuocTiepThuTruongCapHuyen || '0',
-        NumberPeriodsMeet: form2.soKyTiepThuTruongCapHuyen || '0'
-      };
-      await this._updateMeet(this.meetId, chiefMeetData);
-
-      const form3 = this.formGroup3.value;
-      let data5: CaseNumberModel;
-      let data6: GroupPeopleModel;
-      data5 = {
-        MeetFirstTime: form3.tiepLanDauUyQuyenCapHuyen || '0',
-        MeetManyTime: form3.tiepNhieuLanUyQuyenCapHuyen || '0'
-      };
-      this.getId(this.dataComposite, "AUTHORIZATION_MEET", "DISTRICT_LEVEL");
-      await this._updateCaseNumber(this.caseNumberId, data5);
-      data6 = {
-        MeetFirstTime: form3.soDoanTiepLanDauUyQuyenCapHuyen || '0',
-        MeetManyTime: form3.soDoanTiepNhieuLanUyQuyenCapHuyen || '0',
-        NumberPeopleMeet: form3.soNguoiTrongDoanDuocTiepUyQuyenCapHuyen || '0',
-        NumberGroupMeet: form3.soDoanDuocTiepUyQuyenCapHuyen || '0',
-      };
-      await this._updateGroupPeople(this.groupPeopleId, data6);
-      let authorizationMeetData: MeetModel = {
-        MeetType: { code: "AUTHORIZATION_MEET", objClass: "MeetType" },
-        CaseNumber: { id: this.caseNumberId },
-        GroupPeople: { id: this.groupPeopleId },
-        NumberMeet: form3.soLuotTiepUyQuyenCapHuyen || '0',
-        NumberPeopleMeet: form3.soNguoiDuocTiepUyQuyenCapHuyen || '0',
-        NumberPeriodsMeet: form3.soKyTiepUyQuyenCapHuyen || '0'
-      };
-      await this._updateMeet(this.meetId, authorizationMeetData);
-      let districtLevelResult: ResultModel = {
-        unit: {
-          code: "DISTRICT_LEVEL",
-          objClass: "Unit"
-        },
-        Meets: [
-          {
-            id: this.meetId1,
-          },
-          {
-            id: this.meetId2,
-          },
-          {
-            id: this.meetId3,
-          }
-        ]
-      };
-      this.getResultId(this.dataComposite, "DISTRICT_LEVEL");
-      await this._updateResult(this.resultId1, districtLevelResult)
-    }
-
-
-  }
-  async handleSubmit2() {
-    if (this.isCreateModal) {
-      const form4 = this.formGroup4.value;
-      let data: CaseNumberModel;
-      let data2: GroupPeopleModel;
-      data = {
-        MeetFirstTime: form4.tiepLanDauThuongXuyenSoNganh || '0',
-        MeetManyTime: form4.tiepNhieuLanThuongXuyenSoNganh || '0'
-      };
-      await this._createCaseNumber(data);
-      data2 = {
-        MeetFirstTime: form4.soDoanTiepLanDauThuongXuyenSoNganh || '0',
-        MeetManyTime: form4.soDoanTiepNhieuLanThuongXuyenSoNganh || '0',
-        NumberPeopleMeet: form4.soNguoiTrongDoanDuocTiepThuongXuyenSoNganh || '0',
-        NumberGroupMeet: form4.soDoanDuocTiepThuongXuyenSoNganh || '0',
-      };
-      await this._createGroupPeople(data2);
-      let meetOftenData: MeetModel = {
-        MeetType: { code: "MEET_OFTEN", objClass: "MeetType" },
-        CaseNumber: { id: this.caseNumberId },
-        GroupPeople: { id: this.groupPeopleId },
-        NumberMeet: form4.soLuotTiepThuongXuyenSoNganh || '0',
-        NumberPeopleMeet: form4.soNguoiDuocTiepThuongXuyenSoNganh || '0',
-        NumberPeriodsMeet: "0"
-      };
-      await this._createMeet(meetOftenData);
-      const form5 = this.formGroup5.value;
-      let data3: CaseNumberModel;
-      let data4: GroupPeopleModel;
-      data3 = {
-        MeetFirstTime: form5.tiepLanDauThuTruongSoNganh || '0',
-        MeetManyTime: form5.tiepNhieuLanThuTruongSoNganh || '0'
-      };
-      await this._createCaseNumber(data3);
-      data4 = {
-        MeetFirstTime: form5.soDoanTiepLanDauThuTruongSoNganh || '0',
-        MeetManyTime: form5.soDoanTiepNhieuLanThuTruongSoNganh || '0',
-        NumberPeopleMeet: form5.soNguoiTrongDoanDuocTiepThuTruongSoNganh || '0',
-        NumberGroupMeet: form5.soDoanDuocTiepThuTruongSoNganh || '0',
-      };
-      await this._createGroupPeople(data4);
-      let chiefMeetData: MeetModel = {
-        MeetType: { code: "CHIEF_MEET", objClass: "MeetType" },
-        CaseNumber: { id: this.caseNumberId },
-        GroupPeople: { id: this.groupPeopleId },
-        NumberMeet: form5.soLuotTiepThuTruongSoNganh || '0',
-        NumberPeopleMeet: form5.soNguoiDuocTiepThuTruongSoNganh || '0',
-        NumberPeriodsMeet: form5.soKyTiepThuTruongSoNganh || '0'
-      };
-      await this._createMeet(chiefMeetData);
-
-
-      const form6 = this.formGroup6.value;
-      let data5: CaseNumberModel;
-      let data6: GroupPeopleModel;
-      data5 = {
-        MeetFirstTime: form6.tiepLanDauUyQuyenSoNganh || '0',
-        MeetManyTime: form6.tiepNhieuLanUyQuyenSoNganh || '0'
-      };
-      await this._createCaseNumber(data5);
-      data6 = {
-        MeetFirstTime: form6.soDoanTiepLanDauUyQuyenSoNganh || '0',
-        MeetManyTime: form6.soDoanTiepNhieuLanUyQuyenSoNganh || '0',
-        NumberPeopleMeet: form6.soNguoiTrongDoanDuocTiepUyQuyenSoNganh || '0',
-        NumberGroupMeet: form6.soDoanDuocTiepUyQuyenSoNganh || '0',
-      };
-      await this._createGroupPeople(data6);
-      let authorizationMeetData: MeetModel = {
-        MeetType: { code: "AUTHORIZATION_MEET", objClass: "MeetType" },
-        CaseNumber: { id: this.caseNumberId },
-        GroupPeople: { id: this.groupPeopleId },
-        NumberMeet: form6.soLuotTiepUyQuyenSoNganh || '0',
-        NumberPeopleMeet: form6.soNguoiDuocTiepUyQuyenSoNganh || '0',
-        NumberPeriodsMeet: form6.soKyTiepUyQuyenSoNganh || '0'
-      };
-      await this._createMeet(authorizationMeetData);
-      let departmentResult: ResultModel = {
-        unit: {
-          code: "DEPARTMENT",
-          objClass: "Unit"
-        },
-        Meets: [
-          {
-            id: this.meetId1,
-          },
-          {
-            id: this.meetId2,
-          },
-          {
-            id: this.meetId3,
-          }
-        ]
-      };
-      await this._createResult(departmentResult)
-    } else {
-      const form4 = this.formGroup4.value;
-      let data: CaseNumberModel;
-      let data2: GroupPeopleModel;
-      data = {
-        MeetFirstTime: form4.tiepLanDauThuongXuyenSoNganh || '0',
-        MeetManyTime: form4.tiepNhieuLanThuongXuyenSoNganh || '0'
-      };
-      this.getId(this.dataComposite, "MEET_OFTEN", "DEPARTMENT");
-      await this._updateCaseNumber(this.caseNumberId, data);
-      data2 = {
-        MeetFirstTime: form4.soDoanTiepLanDauThuongXuyenSoNganh || '0',
-        MeetManyTime: form4.soDoanTiepNhieuLanThuongXuyenSoNganh || '0',
-        NumberPeopleMeet: form4.soNguoiTrongDoanDuocTiepThuongXuyenSoNganh || '0',
-        NumberGroupMeet: form4.soDoanDuocTiepThuongXuyenSoNganh || '0',
-      };
-      await this._updateGroupPeople(this.groupPeopleId, data2);
-      let meetOftenData: MeetModel = {
-        MeetType: { code: "MEET_OFTEN", objClass: "MeetType" },
-        CaseNumber: { id: this.caseNumberId },
-        GroupPeople: { id: this.groupPeopleId },
-        NumberMeet: form4.soLuotTiepThuongXuyenSoNganh || '0',
-        NumberPeopleMeet: form4.soNguoiDuocTiepThuongXuyenSoNganh || '0',
-        NumberPeriodsMeet: "" || '0'
-      };
-      await this._updateMeet(this.meetId, meetOftenData);
-      const form5 = this.formGroup5.value;
-      let data3: CaseNumberModel;
-      let data4: GroupPeopleModel;
-      data3 = {
-        MeetFirstTime: form5.tiepLanDauThuTruongSoNganh || '0',
-        MeetManyTime: form5.tiepNhieuLanThuTruongSoNganh || '0'
-      };
-      this.getId(this.dataComposite, "CHIEF_MEET", "DEPARTMENT");
-      await this._updateCaseNumber(this.caseNumberId, data3);
-      data4 = {
-        MeetFirstTime: form5.soDoanTiepLanDauThuTruongSoNganh || '0',
-        MeetManyTime: form5.soDoanTiepNhieuLanThuTruongSoNganh || '0',
-        NumberPeopleMeet: form5.soNguoiTrongDoanDuocTiepThuTruongSoNganh || '0',
-        NumberGroupMeet: form5.soDoanDuocTiepThuTruongSoNganh || '0',
-      };
-      await this._updateGroupPeople(this.groupPeopleId, data4);
-      let chiefMeetData: MeetModel = {
-        MeetType: { code: "CHIEF_MEET", objClass: "MeetType" },
-        CaseNumber: { id: this.caseNumberId },
-        GroupPeople: { id: this.groupPeopleId },
-        NumberMeet: form5.soLuotTiepThuTruongSoNganh || '0',
-        NumberPeopleMeet: form5.soNguoiDuocTiepThuTruongSoNganh || '0',
-        NumberPeriodsMeet: form5.soKyTiepThuTruongSoNganh || '0'
-      };
-      await this._updateMeet(this.meetId, chiefMeetData);
-
-      const form6 = this.formGroup6.value;
-      let data5: CaseNumberModel;
-      let data6: GroupPeopleModel;
-      data5 = {
-        MeetFirstTime: form6.tiepLanDauUyQuyenSoNganh || '0',
-        MeetManyTime: form6.tiepNhieuLanUyQuyenSoNganh || '0'
-      };
-      this.getId(this.dataComposite, "AUTHORIZATION_MEET", "DEPARTMENT");
-      await this._updateCaseNumber(this.caseNumberId, data5);
-      data6 = {
-        MeetFirstTime: form6.soDoanTiepLanDauUyQuyenSoNganh || '0',
-        MeetManyTime: form6.soDoanTiepNhieuLanUyQuyenSoNganh || '0',
-        NumberPeopleMeet: form6.soNguoiTrongDoanDuocTiepUyQuyenSoNganh || '0',
-        NumberGroupMeet: form6.soDoanDuocTiepUyQuyenSoNganh || '0',
-      };
-      await this._updateGroupPeople(this.groupPeopleId, data6);
-      let authorizationMeetData: MeetModel = {
-        MeetType: { code: "AUTHORIZATION_MEET", objClass: "MeetType" },
-        CaseNumber: { id: this.caseNumberId },
-        GroupPeople: { id: this.groupPeopleId },
-        NumberMeet: form6.soLuotTiepUyQuyenSoNganh || '0',
-        NumberPeopleMeet: form6.soNguoiDuocTiepUyQuyenSoNganh || '0',
-        NumberPeriodsMeet: form6.soKyTiepUyQuyenSoNganh || '0'
-      };
-      await this._updateMeet(this.meetId, authorizationMeetData);
-      let districtLevelResult: ResultModel = {
-        unit: {
-          code: "DEPARTMENT",
-          objClass: "Unit"
-        },
-        Meets: [
-          {
-            id: this.meetId1,
-          },
-          {
-            id: this.meetId2,
-          },
-          {
-            id: this.meetId3,
-          }
-        ]
-      };
-      this.getResultId(this.dataComposite, "DEPARTMENT");
-      await this._updateResult(this.resultId2, districtLevelResult)
-    }
-  }
-  async handleSubmit3() {
-    await this.handleSubmit1()
-    await this.handleSubmit2()
-  }
   async handleSubmit($event) {
     let requirementData = AutoFormProcess.checkDataRequirement(this._returnData);
     if (requirementData.isValid) {
-      let data  = AutoFormProcess.ProcessingDataToObject(this._returnData) as DataType;
+      let data = AutoFormProcess.ProcessingDataToObject(this._returnData) as DataType;
       if (this.isCreateModal) {
-        await this.handleSubmit3()
+        const form1 = this.formGroup1.value;
+        const form2 = this.formGroup2.value;
+        const form3 = this.formGroup3.value;
+        const form4 = this.formGroup4.value;
+        const form5 = this.formGroup5.value;
+        const form6 = this.formGroup6.value;
         let data1: CompositeModel = {
+          Id: null,
           Name: data.Name,
           ReportFinishAt: data.ReportFinishAt,
           ReportNumber: data.ReportNumber,
@@ -584,18 +213,151 @@ export class CreateComponent implements OnInit {
           ReportTime: data.ReportTime,
           Results: [
             {
-              id: this.resultId1
+              Id: null,
+              unit: {
+                code: "DISTRICT_LEVEL",
+                objClass: "Unit"
+              },
+              Meets: [
+                {
+                  Id: null,
+                  MeetType: { code: "MEET_OFTEN", objClass: "MeetType" },
+                  CaseNumber: {
+                    Id: null,
+                    MeetFirstTime: form1.tiepLanDauThuongXuyenCapHuyen || '0',
+                    MeetManyTime: form1.tiepNhieuLanThuongXuyenCapHuyen || '0'
+                  },
+                  GroupPeople: {
+                    Id: null,
+                    MeetFirstTime: form1.soDoanTiepLanDauThuongXuyenCapHuyen || '0',
+                    MeetManyTime: form1.soDoanTiepNhieuLanThuongXuyenCapHuyen || '0',
+                    NumberPeopleMeet: form1.soNguoiTrongDoanDuocTiepThuongXuyenCapHuyen || '0',
+                    NumberGroupMeet: form1.soDoanDuocTiepThuongXuyenCapHuyen || '0',
+                  },
+                  NumberMeet: form1.soLuotTiepThuongXuyenCapHuyen || '0',
+                  NumberPeopleMeet: form1.soNguoiDuocTiepThuongXuyenCapHuyen || '0',
+                  NumberPeriodsMeet: "" || '0'
+                },
+                {
+                  Id: null,
+                  MeetType: { code: "CHIEF_MEET", objClass: "MeetType" },
+                  CaseNumber: {
+                    Id: null,
+                    MeetFirstTime: form2.tiepLanDauThuTruongCapHuyen || '0',
+                    MeetManyTime: form2.tiepNhieuLanThuTruongCapHuyen || '0'
+                  },
+                  GroupPeople: {
+                    Id: null,
+                    MeetFirstTime: form2.soDoanTiepLanDauThuTruongCapHuyen || '0',
+                    MeetManyTime: form2.soDoanTiepNhieuLanThuTruongCapHuyen || '0',
+                    NumberPeopleMeet: form2.soNguoiTrongDoanDuocTiepThuTruongCapHuyen || '0',
+                    NumberGroupMeet: form2.soDoanDuocTiepThuTruongCapHuyen || '0',
+                  },
+                  NumberMeet: form2.soLuotTiepThuTruongCapHuyen || '0',
+                  NumberPeopleMeet: form2.soNguoiDuocTiepThuTruongCapHuyen || '0',
+                  NumberPeriodsMeet: form2.soKyTiepThuTruongCapHuyen || '0'
+                },
+                {
+                  Id: null,
+                  MeetType: { code: "AUTHORIZATION_MEET", objClass: "MeetType" },
+                  CaseNumber: {
+                    Id: null,
+                    MeetFirstTime: form3.tiepLanDauUyQuyenCapHuyen || '0',
+                    MeetManyTime: form3.tiepNhieuLanUyQuyenCapHuyen || '0'
+                  },
+                  GroupPeople: {
+                    Id: null,
+                    MeetFirstTime: form3.soDoanTiepLanDauUyQuyenCapHuyen || '0',
+                    MeetManyTime: form3.soDoanTiepNhieuLanUyQuyenCapHuyen || '0',
+                    NumberPeopleMeet: form3.soNguoiTrongDoanDuocTiepUyQuyenCapHuyen || '0',
+                    NumberGroupMeet: form3.soDoanDuocTiepUyQuyenCapHuyen || '0',
+                  },
+                  NumberMeet: form3.soLuotTiepUyQuyenCapHuyen || '0',
+                  NumberPeopleMeet: form3.soNguoiDuocTiepUyQuyenCapHuyen || '0',
+                  NumberPeriodsMeet: form3.soKyTiepUyQuyenCapHuyen || '0'
+                }
+              ]
             },
             {
-              id: this.resultId2
+              Id: null,
+              unit: {
+                code: "DEPARTMENT",
+                objClass: "Unit"
+              },
+              Meets: [
+                {
+                  Id: null,
+                  MeetType: { code: "MEET_OFTEN", objClass: "MeetType" },
+                  CaseNumber: {
+                    Id: null,
+                    MeetFirstTime: form4.tiepLanDauThuongXuyenSoNganh || '0',
+                    MeetManyTime: form4.tiepNhieuLanThuongXuyenSoNganh || '0'
+                  },
+                  GroupPeople: {
+                    Id: null,
+                    MeetFirstTime: form4.soDoanTiepLanDauThuongXuyenSoNganh || '0',
+                    MeetManyTime: form4.soDoanTiepNhieuLanThuongXuyenSoNganh || '0',
+                    NumberPeopleMeet: form4.soNguoiTrongDoanDuocTiepThuongXuyenSoNganh || '0',
+                    NumberGroupMeet: form4.soDoanDuocTiepThuongXuyenSoNganh || '0',
+                  },
+                  NumberMeet: form4.soLuotTiepThuongXuyenSoNganh || '0',
+                  NumberPeopleMeet: form4.soNguoiDuocTiepThuongXuyenSoNganh || '0',
+                  NumberPeriodsMeet: "" || '0'
+                },
+                {
+                  Id: null,
+                  MeetType: { code: "CHIEF_MEET", objClass: "MeetType" },
+                  CaseNumber: {
+                    Id: null,
+                    MeetFirstTime: form5.tiepLanDauThuTruongSoNganh || '0',
+                    MeetManyTime: form5.tiepNhieuLanThuTruongSoNganh || '0'
+                  },
+                  GroupPeople: {
+                    Id: null,
+                    MeetFirstTime: form5.soDoanTiepLanDauThuTruongSoNganh || '0',
+                    MeetManyTime: form5.soDoanTiepNhieuLanThuTruongSoNganh || '0',
+                    NumberPeopleMeet: form5.soNguoiTrongDoanDuocTiepThuTruongSoNganh || '0',
+                    NumberGroupMeet: form5.soDoanDuocTiepThuTruongSoNganh || '0',
+                  },
+                  NumberMeet: form5.soLuotTiepThuTruongSoNganh || '0',
+                  NumberPeopleMeet: form5.soNguoiDuocTiepThuTruongSoNganh || '0',
+                  NumberPeriodsMeet: form5.soKyTiepThuTruongSoNganh || '0'
+                },
+                {
+                  Id: null,
+                  MeetType: { code: "AUTHORIZATION_MEET", objClass: "MeetType" },
+                  CaseNumber: {
+                    Id: null,
+                    MeetFirstTime: form6.tiepLanDauUyQuyenSoNganh || '0',
+                    MeetManyTime: form6.tiepNhieuLanUyQuyenSoNganh || '0'
+                  },
+                  GroupPeople: {
+                    Id: null,
+                    MeetFirstTime: form6.soDoanTiepLanDauUyQuyenSoNganh || '0',
+                    MeetManyTime: form6.soDoanTiepNhieuLanUyQuyenSoNganh || '0',
+                    NumberPeopleMeet: form6.soNguoiTrongDoanDuocTiepUyQuyenSoNganh || '0',
+                    NumberGroupMeet: form6.soDoanDuocTiepUyQuyenSoNganh || '0',
+                  },
+                  NumberMeet: form6.soLuotTiepUyQuyenSoNganh || '0',
+                  NumberPeopleMeet: form6.soNguoiDuocTiepUyQuyenSoNganh || '0',
+                  NumberPeriodsMeet: form6.soKyTiepUyQuyenSoNganh || '0'
+                }
+              ]
             }
           ]
         }
         await this._createComposite(data1);
       }
       if (!this.isCreateModal) {
-        this.handleSubmit3()
+        await this.getId(this.dataComposite)
+        const form1 = this.formGroup1.value;
+        const form2 = this.formGroup2.value;
+        const form3 = this.formGroup3.value;
+        const form4 = this.formGroup4.value;
+        const form5 = this.formGroup5.value;
+        const form6 = this.formGroup6.value;
         let data1: CompositeModel = {
+          Id: this.dataComposite.id,
           Name: data.Name,
           ReportFinishAt: data.ReportFinishAt,
           ReportNumber: data.ReportNumber,
@@ -603,10 +365,136 @@ export class CreateComponent implements OnInit {
           ReportTime: data.ReportTime,
           Results: [
             {
-              id: this.resultId1
+              Id: this.resultDistrictLevelId,
+              unit: {
+                code: "DISTRICT_LEVEL",
+                objClass: "Unit"
+              },
+              Meets: [
+                {
+                  Id: this.meetOftenDistrictLevelId,
+                  MeetType: { code: "MEET_OFTEN", objClass: "MeetType" },
+                  CaseNumber: {
+                    Id: this.caseNumberMeetOftenDistrictLevelId,
+                    MeetFirstTime: form1.tiepLanDauThuongXuyenCapHuyen || '0',
+                    MeetManyTime: form1.tiepNhieuLanThuongXuyenCapHuyen || '0'
+                  },
+                  GroupPeople: {
+                    Id: this.groupPeopleMeetOftenDistrictLevelId,
+                    MeetFirstTime: form1.soDoanTiepLanDauThuongXuyenCapHuyen || '0',
+                    MeetManyTime: form1.soDoanTiepNhieuLanThuongXuyenCapHuyen || '0',
+                    NumberPeopleMeet: form1.soNguoiTrongDoanDuocTiepThuongXuyenCapHuyen || '0',
+                    NumberGroupMeet: form1.soDoanDuocTiepThuongXuyenCapHuyen || '0',
+                  },
+                  NumberMeet: form1.soLuotTiepThuongXuyenCapHuyen || '0',
+                  NumberPeopleMeet: form1.soNguoiDuocTiepThuongXuyenCapHuyen || '0',
+                  NumberPeriodsMeet: "" || '0'
+                },
+                {
+                  Id: this.chiefMeetDistrictLevelId,
+                  MeetType: { code: "CHIEF_MEET", objClass: "MeetType" },
+                  CaseNumber: {
+                    Id: this.caseNumberChiefMeetDistrictLevelId,
+                    MeetFirstTime: form2.tiepLanDauThuTruongCapHuyen || '0',
+                    MeetManyTime: form2.tiepNhieuLanThuTruongCapHuyen || '0'
+                  },
+                  GroupPeople: {
+                    Id: this.groupPeopleChiefMeetDistrictLevelId,
+                    MeetFirstTime: form2.soDoanTiepLanDauThuTruongCapHuyen || '0',
+                    MeetManyTime: form2.soDoanTiepNhieuLanThuTruongCapHuyen || '0',
+                    NumberPeopleMeet: form2.soNguoiTrongDoanDuocTiepThuTruongCapHuyen || '0',
+                    NumberGroupMeet: form2.soDoanDuocTiepThuTruongCapHuyen || '0',
+                  },
+                  NumberMeet: form2.soLuotTiepThuTruongCapHuyen || '0',
+                  NumberPeopleMeet: form2.soNguoiDuocTiepThuTruongCapHuyen || '0',
+                  NumberPeriodsMeet: form2.soKyTiepThuTruongCapHuyen || '0'
+                },
+                {
+                  Id: this.authorizationMeetDistrictLevelId,
+                  MeetType: { code: "AUTHORIZATION_MEET", objClass: "MeetType" },
+                  CaseNumber: {
+                    Id: this.caseNumberAuthorizationMeetDistrictLevelId,
+                    MeetFirstTime: form3.tiepLanDauUyQuyenCapHuyen || '0',
+                    MeetManyTime: form3.tiepNhieuLanUyQuyenCapHuyen || '0'
+                  },
+                  GroupPeople: {
+                    Id: this.groupPeopleAuthorizationMeetDistrictLevelId,
+                    MeetFirstTime: form3.soDoanTiepLanDauUyQuyenCapHuyen || '0',
+                    MeetManyTime: form3.soDoanTiepNhieuLanUyQuyenCapHuyen || '0',
+                    NumberPeopleMeet: form3.soNguoiTrongDoanDuocTiepUyQuyenCapHuyen || '0',
+                    NumberGroupMeet: form3.soDoanDuocTiepUyQuyenCapHuyen || '0',
+                  },
+                  NumberMeet: form3.soLuotTiepUyQuyenCapHuyen || '0',
+                  NumberPeopleMeet: form3.soNguoiDuocTiepUyQuyenCapHuyen || '0',
+                  NumberPeriodsMeet: form3.soKyTiepUyQuyenCapHuyen || '0'
+                }
+              ]
             },
             {
-              id: this.resultId2
+              Id: this.resultDepartmentId,
+              unit: {
+                code: "DEPARTMENT",
+                objClass: "Unit"
+              },
+              Meets: [
+                {
+                  Id: this.meetOftenDepartmentId,
+                  MeetType: { code: "MEET_OFTEN", objClass: "MeetType" },
+                  CaseNumber: {
+                    Id: this.caseNumberMeetOftenDepartmentId,
+                    MeetFirstTime: form4.tiepLanDauThuongXuyenSoNganh || '0',
+                    MeetManyTime: form4.tiepNhieuLanThuongXuyenSoNganh || '0'
+                  },
+                  GroupPeople: {
+                    Id: this.groupPeopleMeetOftenDepartmentId,
+                    MeetFirstTime: form4.soDoanTiepLanDauThuongXuyenSoNganh || '0',
+                    MeetManyTime: form4.soDoanTiepNhieuLanThuongXuyenSoNganh || '0',
+                    NumberPeopleMeet: form4.soNguoiTrongDoanDuocTiepThuongXuyenSoNganh || '0',
+                    NumberGroupMeet: form4.soDoanDuocTiepThuongXuyenSoNganh || '0',
+                  },
+                  NumberMeet: form4.soLuotTiepThuongXuyenSoNganh || '0',
+                  NumberPeopleMeet: form4.soNguoiDuocTiepThuongXuyenSoNganh || '0',
+                  NumberPeriodsMeet: "" || '0'
+                },
+                {
+                  Id: this.chiefMeetDepartmentId,
+                  MeetType: { code: "CHIEF_MEET", objClass: "MeetType" },
+                  CaseNumber: {
+                    Id: this.caseNumberChiefMeetDepartmentId,
+                    MeetFirstTime: form5.tiepLanDauThuTruongSoNganh || '0',
+                    MeetManyTime: form5.tiepNhieuLanThuTruongSoNganh || '0'
+                  },
+                  GroupPeople: {
+                    Id: this.groupPeopleChiefMeetDepartmentId,
+                    MeetFirstTime: form5.soDoanTiepLanDauThuTruongSoNganh || '0',
+                    MeetManyTime: form5.soDoanTiepNhieuLanThuTruongSoNganh || '0',
+                    NumberPeopleMeet: form5.soNguoiTrongDoanDuocTiepThuTruongSoNganh || '0',
+                    NumberGroupMeet: form5.soDoanDuocTiepThuTruongSoNganh || '0',
+                  },
+                  NumberMeet: form5.soLuotTiepThuTruongSoNganh || '0',
+                  NumberPeopleMeet: form5.soNguoiDuocTiepThuTruongSoNganh || '0',
+                  NumberPeriodsMeet: form5.soKyTiepThuTruongSoNganh || '0'
+                },
+                {
+                  Id: this.authorizationMeetDepartmentId,
+                  MeetType: { code: "AUTHORIZATION_MEET", objClass: "MeetType" },
+                  CaseNumber: {
+                    Id: this.caseNumberAuthorizationMeetDepartmentId,
+                    MeetFirstTime: form6.tiepLanDauUyQuyenSoNganh || '0',
+                    MeetManyTime: form6.tiepNhieuLanUyQuyenSoNganh || '0'
+                  },
+                  GroupPeople: {
+                    Id: this.groupPeopleAuthorizationMeetDepartmentId,
+                    MeetFirstTime: form6.soDoanTiepLanDauUyQuyenSoNganh || '0',
+                    MeetManyTime: form6.soDoanTiepNhieuLanUyQuyenSoNganh || '0',
+                    NumberPeopleMeet: form6.soNguoiTrongDoanDuocTiepUyQuyenSoNganh || '0',
+                    NumberGroupMeet: form6.soDoanDuocTiepUyQuyenSoNganh || '0',
+                  },
+                  NumberMeet: form6.soLuotTiepUyQuyenSoNganh || '0',
+                  NumberPeopleMeet: form6.soNguoiDuocTiepUyQuyenSoNganh || '0',
+                  NumberPeriodsMeet: form6.soKyTiepUyQuyenSoNganh || '0'
+                }
+              ]
             }
           ]
         }
@@ -633,139 +521,6 @@ export class CreateComponent implements OnInit {
   //#endregion
 
   //#region Data
-  // create CaseNumber
-  async _createCaseNumber(data: CaseNumberModel) {
-    try {
-      const rs = await this._compositeService.createCaseNumber(data).toPromise();
-      const result = rs as ApiReturnModel;
-      if (result.code === 0) {
-        this.caseNumberId = result.data.id;
-      } else {
-        if (!this._authService.checkInvalidResponse(result)) {
-          this._toastrService.error(result.message);
-        }
-      }
-    } catch (error) {
-      this._toastrService.error(error.message);
-    }
-  }
-
-  // update CaseNumber
-  async _updateCaseNumber(id: string, data: CaseNumberModel) {
-    try {
-      const rs = await this._compositeService.updateCaseNumber(id, data).toPromise();
-      const result = rs as ApiReturnModel;
-      if (result.code !== 0 && !this._authService.checkInvalidResponse(result)) {
-        this._toastrService.error(result.message);
-      }
-    } catch (error) {
-      this._toastrService.error(error.message);
-    }
-  }
-
-  // create GroupPeople
-  async _createGroupPeople(data: GroupPeopleModel) {
-    try {
-      const rs = await this._compositeService.createGroupPeople(data).toPromise();
-      const result = rs as ApiReturnModel;
-      if (result.code === 0) {
-        this.groupPeopleId = result.data.id;
-      } else {
-        if (!this._authService.checkInvalidResponse(result)) {
-          this._toastrService.error(result.message);
-        }
-      }
-    } catch (error) {
-      this._toastrService.error(error.message);
-    }
-  }
-
-  // update GroupPeople
-  async _updateGroupPeople(id: string, data: GroupPeopleModel) {
-    try {
-      const rs = await this._compositeService.updateGroupPeople(id, data).toPromise();
-      const result = rs as ApiReturnModel;
-      if (result.code !== 0 && !this._authService.checkInvalidResponse(result)) {
-        this._toastrService.error(result.message);
-      }
-    } catch (error) {
-      this._toastrService.error(error.message);
-    }
-  }
-
-  // create Meet
-  async _createMeet(data: MeetModel) {
-    try {
-      const rs = await this._compositeService.createMeet(data).toPromise();
-      const result = rs as ApiReturnModel;
-      if (result.code === 0) {
-        if (result.data.meetType.code === "MEET_OFTEN") {
-          this.meetId1 = result.data.id;
-        }
-        if (result.data.meetType.code === "CHIEF_MEET") {
-          this.meetId2 = result.data.id;
-        }
-        if (result.data.meetType.code === "AUTHORIZATION_MEET") {
-          this.meetId3 = result.data.id;
-        }
-      } else {
-        if (!this._authService.checkInvalidResponse(result)) {
-          this._toastrService.error(result.message);
-        }
-      }
-    } catch (error) {
-      this._toastrService.error(error.message);
-    }
-  }
-
-  // update Meet
-  async _updateMeet(id: string, data: MeetModel) {
-    try {
-      const rs = await this._compositeService.updateMeet(id, data).toPromise();
-      const result = rs as ApiReturnModel;
-      if (result.code !== 0 && !this._authService.checkInvalidResponse(result)) {
-        this._toastrService.error(result.message);
-      }
-    } catch (error) {
-      this._toastrService.error(error.message);
-    }
-  }
-
-  // create Result
-  async _createResult(data: ResultModel) {
-    try {
-      const rs = await this._compositeService.createResult(data).toPromise();
-      const result = rs as ApiReturnModel;
-      if (result.code === 0) {
-        if (result.data.unit.code === "DISTRICT_LEVEL") {
-          this.resultId1 = result.data.id;
-        }
-        if (result.data.unit.code === "DEPARTMENT") {
-          this.resultId2 = result.data.id;
-        }
-      } else {
-        if (!this._authService.checkInvalidResponse(result)) {
-          this._toastrService.error(result.message);
-        }
-      }
-    } catch (error) {
-      this._toastrService.error(error.message);
-    }
-  }
-
-  // update Result
-  async _updateResult(id: string, data: ResultModel) {
-    try {
-      const rs = await this._compositeService.updateResult(id, data).toPromise();
-      const result = rs as ApiReturnModel;
-      if (result.code !== 0 && !this._authService.checkInvalidResponse(result)) {
-        this._toastrService.error(result.message);
-      }
-    } catch (error) {
-      this._toastrService.error(error.message);
-    }
-  }
-
   private async _createComposite(data) {
     try {
       const rs = await this._compositeService.createComposite(data).toPromise();
@@ -907,7 +662,7 @@ export class CreateComponent implements OnInit {
     this.showingData = actionData;
     this.actionType = actionType;
     this.checkActionType(this.actionType);
-    if(!this.isCreateModal){
+    if (!this.isCreateModal) {
       this.loadData()
     }
   }
@@ -995,30 +750,51 @@ export class CreateComponent implements OnInit {
         : ObjectFieldShowType.Update
     );
   }
-  getId(data: any, meetTypeCode: any, unitCode: any){
-    if (data.results) {
+  getId(data: any) {
+    if (data && data.results) {
       data.results.forEach((result: any) => {
-        if (result.unit.code === unitCode) {
+        if (result.unit.code === "DISTRICT_LEVEL") {
+          this.resultDistrictLevelId = result.id
           result.meets.forEach((meet: any) => {
-            if (meet.meetType.code === meetTypeCode) {
-              this.caseNumberId = meet.caseNumber.id;
-              this.groupPeopleId = meet.groupPeople.id;
-              this.meetId = meet.id;
+            if (meet.meetType.code === "MEET_OFTEN") {
+              this.caseNumberMeetOftenDistrictLevelId = meet.caseNumber.id;
+              this.groupPeopleMeetOftenDistrictLevelId = meet.groupPeople.id;
+              this.meetOftenDistrictLevelId = meet.id;
+            }
+            if (meet.meetType.code === "CHIEF_MEET") {
+              this.caseNumberChiefMeetDistrictLevelId = meet.caseNumber.id;
+              this.groupPeopleChiefMeetDistrictLevelId = meet.groupPeople.id;
+              this.chiefMeetDistrictLevelId = meet.id;
+            }
+            if (meet.meetType.code === "AUTHORIZATION_MEET") {
+              this.caseNumberAuthorizationMeetDistrictLevelId = meet.caseNumber.id;
+              this.groupPeopleAuthorizationMeetDistrictLevelId = meet.groupPeople.id;
+              this.authorizationMeetDistrictLevelId = meet.id
+            }
+          });
+        } else if (result.unit.code === "DEPARTMENT") {
+          this.resultDepartmentId = result.id
+          result.meets.forEach((meet: any) => {
+            if (meet.meetType.code === "MEET_OFTEN") {
+              this.caseNumberMeetOftenDepartmentId = meet.caseNumber.id;
+              this.groupPeopleMeetOftenDepartmentId = meet.groupPeople.id;
+              this.meetOftenDepartmentId = meet.id;
+            }
+            if (meet.meetType.code === "CHIEF_MEET") {
+              this.caseNumberChiefMeetDepartmentId = meet.caseNumber.id;
+              this.groupPeopleChiefMeetDepartmentId = meet.groupPeople.id;
+              this.chiefMeetDepartmentId = meet.id;
+            }
+            if (meet.meetType.code === "AUTHORIZATION_MEET") {
+              this.caseNumberAuthorizationMeetDepartmentId = meet.caseNumber.id;
+              this.groupPeopleAuthorizationMeetDepartmentId = meet.groupPeople.id;
+              this.authorizationMeetDepartmentId = meet.id
             }
           });
         }
       });
     }
   }
-  getResultId(data: any, unitCode: any){
-    if (data.results) {
-      data.results.forEach((result: any) => {
-        if (result.unit.code === unitCode) {
-          if(unitCode == "DISTRICT_LEVEL") this.resultId1 = result.id
-          if(unitCode == "DEPARTMENT") this.resultId2 = result.id
-        }
-      });
-    }
-  }
+
   //#endregion
 }

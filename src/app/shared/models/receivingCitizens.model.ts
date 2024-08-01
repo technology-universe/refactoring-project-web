@@ -1,11 +1,13 @@
 // case-number.model.ts
 export interface CaseNumberModel {
+  Id: any;
   MeetFirstTime: string;
   MeetManyTime: string;
 }
 
 // group-people.model.ts
 export interface GroupPeopleModel {
+  Id: any;
   MeetFirstTime: string;
   MeetManyTime: string;
   NumberGroupMeet: string;
@@ -17,27 +19,11 @@ export interface MeetTypeModel {
   code: string;
   objClass: string;
 }
-
-// case-number-reference.model.ts
-export interface CaseNumberReferenceModel {
-  id: any;
-}
-
-// group-people-reference.model.ts
-export interface GroupPeopleReferenceModel {
-  id: any;
-}
-export interface MeetReferenceModel {
-  id: any;
-}
-export interface ResultReferenceModel {
-  id: any;
-}
-// meet.model.ts
 export interface MeetModel {
+  Id: any;
   MeetType: MeetTypeModel;
-  CaseNumber: CaseNumberReferenceModel;
-  GroupPeople: GroupPeopleReferenceModel;
+  CaseNumber: CaseNumberModel;
+  GroupPeople: GroupPeopleModel;
   NumberMeet: string;
   NumberPeopleMeet: string;
   NumberPeriodsMeet: string;
@@ -51,18 +37,20 @@ export interface UnitModel {
 
 // result.model.ts
 export interface ResultModel {
+  Id: any;
   unit: UnitModel;
-  Meets: MeetReferenceModel[];
+  Meets: MeetModel[];
 }
 
 // composite.model.ts
 export interface CompositeModel {
+  Id: any;
   Name: any;
   ReportFinishAt: any;
   ReportNumber: any;
   ReportStartAt: any;
   ReportTime: any;
-  Results: ResultReferenceModel[];
+  Results: ResultModel[];
 }
 export interface DataType {
   Name: any;
