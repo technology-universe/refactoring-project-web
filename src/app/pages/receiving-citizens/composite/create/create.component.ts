@@ -349,7 +349,7 @@ export class CreateComponent implements OnInit {
         await this._createComposite(data1);
       }
       if (!this.isCreateModal) {
-        await this.getId(this.dataComposite)
+        this.getId(this.dataComposite)
         const form1 = this.formGroup1.value;
         const form2 = this.formGroup2.value;
         const form3 = this.formGroup3.value;
