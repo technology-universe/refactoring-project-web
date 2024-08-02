@@ -23,13 +23,22 @@
               style="width: 100%; height: calc(100vh - 16rem)"
               [config]="scrollbarConfig"
             >
-              <div *ngIf="filterObjFields()" class="popup-content">
-                <auto-form
-                  [data]="_returnData"
-                  [isCreatePage]="isCreateModal"
-                  (onFormChange)="handleFormChange($event)"
-                ></auto-form>
-              </div>
+              <ng-container
+                *ngFor="
+                  let objField of groupObjFields[0];
+                  trackBy: identify;
+                  let i = index
+                "
+              >
+                <ng-container
+                  [ngTemplateOutlet]="autoFormTemplate"
+                  [ngTemplateOutletContext]="{
+                    objField: objField,
+                    level: 0,
+                    parentIndex: i + 1
+                  }"
+                ></ng-container>
+              </ng-container>
             </perfect-scrollbar>
           </div>
         </div>
@@ -61,4 +70,39 @@
       <span class="mdi mdi-cancel"></span> {{ 'global_cancel' | translate }}
     </button>
   </div>
+</ng-template>
+
+<ng-template
+  #autoFormTemplate
+  let-objField="objField"
+  let-level="level"
+  let-parentIndex="parentIndex"
+  let-childIndex="childIndex"
+>
+  <h4 class="pl-{{ level + 2 }} mb-0 mt-2">
+    {{ filterIndex([parentIndex, childIndex])?.join('.') }}.
+    {{ objField?.name }}
+  </h4>
+  <div style="background-color: #ebedf2">
+    <auto-form
+      *ngIf="objField?.autoForm"
+      [data]="objField?.autoForm"
+      [isCreatePage]="isCreateModal"
+      (onFormChange)="handleFormChange($event, objField)"
+    ></auto-form>
+  </div>
+  <ng-container *ngIf="objField?.children?.length > 0">
+    <ng-container *ngFor="let child of objField.children; let i = index">
+      <ng-container
+        *ngIf="child?.autoForm"
+        [ngTemplateOutlet]="autoFormTemplate"
+        [ngTemplateOutletContext]="{
+          objField: child,
+          level: level + 1,
+          parentIndex: filterIndex([parentIndex, childIndex])?.join('.'),
+          childIndex: i + 1
+        }"
+      ></ng-container>
+    </ng-container>
+  </ng-container>
 </ng-template>

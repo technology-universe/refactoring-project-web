@@ -45,7 +45,7 @@ export class AutoFormComponent implements OnInit {
   }
 
   orderBySeqNumber = (old, nw) => {
-    if (old.value.seqNumber > nw.value.seqNumber) {
+    if (old.value?.seqNumber > nw.value?.seqNumber) {
       return 1;
     } else {
       return -1;

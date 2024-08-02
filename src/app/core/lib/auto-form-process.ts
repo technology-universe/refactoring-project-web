@@ -349,6 +349,7 @@ export class AutoFormProcess {
     return returnData;
 
     function checkShowingField(field: string, notShowingFields: string[]) {
+      if (!field) return;
       if (notShowingFields.includes(field.toLowerCase())) return false;
       else return true;
     }

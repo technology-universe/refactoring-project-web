@@ -17,8 +17,6 @@ import { PerfectScrollbarConfigInterface } from 'ngx-perfect-scrollbar';
 import { AutoFormProcess } from '@core/lib/auto-form-process';
 import { AutoFormRegex } from '@core/lib/auto-form-regex';
 import { ModalSize } from '@app/shared/enums/modal-size.enum';
-import { Basic } from '@app/core/lib/basic';
-import { ObjectFieldShowType } from '@app/shared/enums/object-field-show-type.enum';
 import { ApiReturnModel } from '@app/shared/models/global.model';
 import { AuthService } from '@app/core/services/auth/auth.service';
 import { ReceivingCitizensService } from '@app/core/services/receiving-citizens/receiving-citizens.service';
@@ -54,8 +52,8 @@ export class CreateByUpdateModeComponent implements OnInit {
   actionType: string = 'create';
   isCreateModal: boolean = true;
   showingData: any;
-  _returnData: object = {};
-  objFields: any[] = [];
+  groupObjFields: any[] = [];
+  mainGroupObjFields: any[] = [];
 
   //#endregion
 
@@ -82,11 +80,10 @@ export class CreateByUpdateModeComponent implements OnInit {
   //#region Event
 
   handleSubmit($event) {
-    const requirementData = AutoFormProcess.checkDataRequirement(
-      this._returnData
-    );
+    const autoForm = this.getAutoForm(this.mainGroupObjFields);
+    const requirementData = AutoFormProcess.checkDataRequirement(autoForm);
     if (requirementData.isValid) {
-      const data = AutoFormProcess.ProcessingDataToObject(this._returnData);
+      const data = AutoFormProcess.ProcessingDataToObject(autoForm);
       data['doc'] = {
         code: this.docCode,
       };
@@ -109,8 +106,8 @@ export class CreateByUpdateModeComponent implements OnInit {
     this.close();
   }
 
-  handleFormChange($event) {
-    this._returnData = $event;
+  handleFormChange($event, objField) {
+    objField.autoForm = $event;
   }
 
   //#endregion
@@ -165,16 +162,46 @@ export class CreateByUpdateModeComponent implements OnInit {
 
   //#region Method
 
-  open(objFields, data: any, actionType: string) {
-    this.objFields = objFields;
+  open(groupObjFields, data: any, actionType: string) {
+    this.groupObjFields = groupObjFields;
+    this.mainGroupObjFields = groupObjFields[0];
     this.actionType = actionType;
     this.showingData = data;
     this.checkActionType(this.actionType);
+
+    for (const objField of this.mainGroupObjFields) {
+      if (objField.code) {
+        const result = this.filterNotInputFieldsByCustomObjFields([objField]);
+        objField.autoForm = result;
+        continue;
+      }
+      this.generateAutoForm(objField);
+    }
+
+    const noChildObjFields = this.mainGroupObjFields.filter(
+      (group) => !group.children?.length
+    );
+    const result = this.filterNotInputFieldsByCustomObjFields(noChildObjFields);
+
+    noChildObjFields.forEach((noChildObjField) => {
+      noChildObjField.autoForm = {
+        [noChildObjField.code]: result?.[noChildObjField.code],
+      };
+    });
+
+    const interval = setInterval(() => {
+      const input = document.querySelector<HTMLInputElement>(
+        'div[role="document"] input'
+      );
+      if (input) {
+        input?.focus();
+        clearInterval(interval);
+      }
+    }, 10);
   }
 
   checkActionType(actionType: string) {
     this.isCreateModal = actionType === 'create';
-    this.filterNotInputFields();
     this.openModal();
   }
 
@@ -208,17 +235,20 @@ export class CreateByUpdateModeComponent implements OnInit {
     this.modalReference.close();
   }
 
-  filterNotInputFields() {
-    this._returnData = AutoFormProcess.FormatToShowing(
+  filterNotInputFieldsByCustomObjFields(objFields) {
+    if (!objFields) return null;
+    const result = AutoFormProcess.FormatToShowing(
       this.showingData,
       this.isCreateModal,
-      this.filterObjFields(),
+      objFields,
       []
     );
+    return Object.keys(result)?.length > 0 ? result : null;
   }
 
   checkFirstInputKey(key: string) {
-    return AutoFormProcess.checkFirstInputKey(key, this._returnData);
+    const autoForm = this.getAutoForm(this.mainGroupObjFields);
+    return AutoFormProcess.checkFirstInputKey(key, autoForm);
   }
 
   validate(
@@ -239,20 +269,42 @@ export class CreateByUpdateModeComponent implements OnInit {
     );
   }
 
-  filterObjFields() {
-    return Basic.filterObjFields(
-      this.objFields,
-      this.isCreateModal
-        ? ObjectFieldShowType.Create
-        : ObjectFieldShowType.Update
-    );
+  isDisabled() {
+    const autoForm = this.getAutoForm(this.mainGroupObjFields);
+    const requirementData = AutoFormProcess.checkDataRequirement(autoForm);
+    return !requirementData.isValid;
   }
 
-  isDisabled() {
-    const requirementData = AutoFormProcess.checkDataRequirement(
-      this._returnData
+  identify(index, item) {
+    return item.name;
+  }
+
+  generateAutoForm(objField) {
+    if (!objField) return;
+
+    if (objField?.children?.length > 0) {
+      for (const child of objField.children) {
+        this.generateAutoForm(child);
+      }
+    }
+    const result = this.filterNotInputFieldsByCustomObjFields(
+      objField?.children
     );
-    return !requirementData.isValid;
+    objField.autoForm = result;
+  }
+
+  getAutoForm(objFields) {
+    const result = objFields.reduce((previous, current) => {
+      if (current?.autoForm) previous = { ...previous, ...current.autoForm };
+      if (current?.children?.length > 0)
+        previous = { ...previous, ...this.getAutoForm(current.children) };
+      return previous;
+    }, {});
+    return result;
+  }
+
+  filterIndex(array) {
+    return array?.filter((item) => item) ?? [];
   }
 
   //#endregion

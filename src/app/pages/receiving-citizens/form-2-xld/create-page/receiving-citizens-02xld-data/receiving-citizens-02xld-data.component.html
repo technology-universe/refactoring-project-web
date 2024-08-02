@@ -34,15 +34,24 @@
       >
         <table class="table table-hover">
           <thead class="table-light header-table-fix">
-            <tr class="text-center">
-              <th class="index-col">
-                {{ 'global_order_num-min' | translate }}
-              </th>
-              <th class="action-col">
-                {{ 'global_action' | translate }}
-              </th>
-              <ng-container *ngFor="let objField of filterObjFields()">
-                <th class="middle-vertical field-col">
+            <tr
+              *ngFor="let group of groupObjFields; let i = index"
+              class="text-center"
+            >
+              <ng-container *ngIf="i === 0">
+                <th class="middle-vertical index-col" rowspan="3">
+                  {{ 'global_order_num-min' | translate }}
+                </th>
+                <th class="middle-vertical action-col" rowspan="3">
+                  {{ 'global_action' | translate }}
+                </th>
+              </ng-container>
+              <ng-container *ngFor="let objField of group">
+                <th
+                  class="middle-vertical field-col"
+                  [colSpan]="objField.colspan"
+                  [rowSpan]="objField.rowspan"
+                >
                   {{ objField.name }}
                 </th>
               </ng-container>
@@ -56,10 +65,8 @@
                 let i = index
               "
             >
+              <td class="text-center">{{ calcOrderNum(i) }}</td>
               <td class="text-center">
-                <p class="mb-1">{{ calcOrderNum(i) }}</p>
-              </td>
-              <td class="pl-3 text-center">
                 <div class="iconwrap">
                   <button
                     class="btn btn-action"

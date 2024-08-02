@@ -1,5 +1,5 @@
 <div *ngFor="let item of data | keyvalue: orderBySeqNumber">
-    <div *ngIf="!item?.value?.parentMeasureCmbUI?.isMeasureUnit && item.value.componentUi">
+    <div *ngIf="item.value && !item?.value?.parentMeasureCmbUI?.isMeasureUnit && item.value.componentUi">
         <div [hidden]="!checkConstraintFieldByAnother(item.value.parentCode, item.value.parentCondition)">
             <div *ngIf="isCreatePage || (!isCreatePage && (item.key != 'Code' || item.key != 'code'))" class="row popup-row align-items-center">
                 <div class="col-5 p-1 pt-1">

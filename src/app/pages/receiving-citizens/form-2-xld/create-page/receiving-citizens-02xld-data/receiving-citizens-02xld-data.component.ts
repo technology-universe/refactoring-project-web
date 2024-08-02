@@ -60,6 +60,9 @@ export class ReceivingCitizens02XLDDataComponent implements OnInit {
   };
 
   objFields: any[] = [];
+  groupObjFields: any[] = [];
+  groupObjFieldsByCreateMode: any[] = [];
+  groupObjFieldsByUpdateMode: any[] = [];
   objClassCode: string = 'ReceivingCitizens02XLDData';
   objClassSubCode: string = '';
   page: number = 1;
@@ -96,7 +99,7 @@ export class ReceivingCitizens02XLDDataComponent implements OnInit {
     const modal = !this.docCode
       ? this.actionModal
       : this.actionByUpdateModeModal;
-    modal?.open(this.objFields, null, 'create');
+    modal?.open(this.groupObjFieldsByCreateMode, null, 'create');
   }
 
   handleOpenUpdateModal($event, data) {
@@ -105,7 +108,7 @@ export class ReceivingCitizens02XLDDataComponent implements OnInit {
     const modal = !this.docCode
       ? this.actionModal
       : this.actionByUpdateModeModal;
-    modal.open(this.objFields, data, 'update');
+    modal.open(this.groupObjFieldsByUpdateMode, data, 'update');
   }
 
   handleOpenDeleteModal($event, item) {
@@ -186,6 +189,11 @@ export class ReceivingCitizens02XLDDataComponent implements OnInit {
           let result = rs as ApiReturnModel;
           if (result.code == 0) {
             this.objFields = result.data;
+            this.groupObjFields = this.getGroupObjFields();
+            this.groupObjFieldsByCreateMode =
+              this.getGroupObjFieldsByCreateMode(ObjectFieldShowType.Create);
+            this.groupObjFieldsByUpdateMode =
+              this.getGroupObjFieldsByCreateMode(ObjectFieldShowType.Update);
           } else {
             if (!this._authService.checkInvalidResponse(result))
               this._toastrService.error(result.message);
@@ -240,6 +248,103 @@ export class ReceivingCitizens02XLDDataComponent implements OnInit {
 
   isNumberField(objField) {
     return Basic.isNumberField(objField);
+  }
+
+  getGroupObjFields() {
+    const objFields = this.filterObjFields();
+    objFields.sort();
+    const splitObjFields = objFields.map((objField) =>
+      objField.name.split('-')
+    );
+
+    if (!splitObjFields?.length) return;
+
+    const maxRowSpan = Math.max(
+      ...splitObjFields.map((objField) => objField.length)
+    );
+
+    splitObjFields.forEach((objFields) => {
+      const validObjFields = objFields.filter((objField) => objField);
+
+      const rowSpan = maxRowSpan - validObjFields.length + 1;
+      for (let index = 0; index < validObjFields.length; index++) {
+        const objField = objFields[index];
+        if (!objField) continue;
+        objFields[index] = {
+          name: objField,
+          rowspan: index === validObjFields.length - 1 ? rowSpan : 1,
+        };
+      }
+    });
+
+    const result = [];
+    for (let index = 0; index < maxRowSpan; index++) {
+      const validObjFields = splitObjFields
+        .map((objFields) => objFields?.[index])
+        .filter((objField) => objField);
+
+      const colSpanObjFields = validObjFields.reduce((previous, current) => {
+        const index = previous.findIndex((a) => a.name === current.name);
+        if (index > -1 && index === previous.length - 1) {
+          const findAcc = previous[index];
+          findAcc.colspan += 1;
+        } else previous.push({ ...current, colspan: 1 });
+        return previous;
+      }, []);
+      result.push(colSpanObjFields);
+    }
+    return result;
+  }
+
+  getGroupObjFieldsByCreateMode(modeType: ObjectFieldShowType) {
+    const objFields = Basic.filterObjFields(this.objFields, modeType);
+    objFields.sort();
+    const splitObjFields = objFields.map((objField) => {
+      const names = objField.name.split('-');
+      const result = names.map((name, index) => ({
+        ...(index === names.length - 1 ? objField : undefined),
+        name: name,
+      }));
+      return result;
+    });
+
+    if (!splitObjFields?.length) return;
+
+    const maxRowSpan = Math.max(
+      ...splitObjFields.map((objField) => objField.length)
+    );
+
+    const result = [];
+    for (let index = 0; index < maxRowSpan; index++) {
+      const validObjFields = splitObjFields
+        .map((objFields) => objFields?.[index])
+        .filter((objField) => objField);
+
+      const groupObjFields = validObjFields.reduce((previous, current) => {
+        const findIndex = previous.findIndex((a) => a.name === current.name);
+        const childObjFields = splitObjFields
+          .filter((objFields) => objFields?.[index]?.name === current.name)
+          .map((objFields) => ({
+            ...objFields?.[index + 1],
+            children: objFields?.[index + 2]
+              ? [objFields?.[index + 2]]
+              : undefined,
+          }))
+          .filter((objField) => objField)
+          .reduce((acc, obj) => {
+            const findIndex = acc.findIndex((a) => a.name === obj.name);
+            if (findIndex === -1) acc.push(obj);
+            else acc[findIndex].children?.push(...obj?.children);
+            return acc;
+          }, []);
+
+        if (findIndex === -1)
+          previous.push({ ...current, children: childObjFields });
+        return previous;
+      }, []);
+      result.push(groupObjFields);
+    }
+    return result;
   }
 
   //#endregion
