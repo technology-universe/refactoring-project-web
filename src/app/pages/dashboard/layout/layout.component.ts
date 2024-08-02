@@ -60,6 +60,7 @@ export class LayoutComponent implements OnInit {
   numSmLevel = 6;
   numLevel = 12;
   data: ComponentModel[] = [];
+  loading = false;
 
   // Delete Modal
   public title: string;
@@ -143,6 +144,7 @@ export class LayoutComponent implements OnInit {
 
   private _getListComponent() {
     this.data = [];
+    this.loading = true;
     if (!this.dashboardCode) return;
     this._dashboardService
       .getListComponent('', this.dashboardCode, 'seq', 'asc')
@@ -158,6 +160,9 @@ export class LayoutComponent implements OnInit {
         },
         (error) => {
           this._toastrService.error(error.message);
+        },
+        () => {
+          this.loading = false;
         }
       );
   }

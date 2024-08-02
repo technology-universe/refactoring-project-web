@@ -23,6 +23,7 @@ export class GridComponent implements OnInit {
   //#region Input, Output
 
   @Input() data: ComponentModel;
+  @Input() loading: boolean;
   @Input() filterCondition: any;
   @Input() listObjField: ObjectFieldModel[];
 
@@ -33,7 +34,8 @@ export class GridComponent implements OnInit {
   //#endregion
 
   //#region Variable
-
+  
+  loadingData = false;
   scrollbarConfig: PerfectScrollbarConfigInterface = {
     suppressScrollX: false,
   };
@@ -113,6 +115,7 @@ export class GridComponent implements OnInit {
   private _loadData() {
     if (!this.objClassCode || !this.filterCondition) return;
 
+    this.loadingData = true;
     const api =
       this.objClassType === ModelType.Dynamic
         ? this._dynamicService.getListPagingObject(
@@ -155,6 +158,9 @@ export class GridComponent implements OnInit {
       },
       (error) => {
         this._toastrService.error(error.message);
+      },
+      () => {
+        this.loadingData = false;
       }
     );
   }
@@ -162,18 +168,25 @@ export class GridComponent implements OnInit {
   private _getListObjectField() {
     if (!this.objClassCode) return;
 
+    this.loadingData = true;
     const api =
       this.objClassType === ModelType.Dynamic
         ? this._dynamicService.getListViewObjectField(
             'seqNum',
             'asc',
             this.objClassCode,
-            'true'
+            'true',
+            {
+              noLoad: true,
+            }
           )
         : this._layerListService.getLayerFieldsWithSearch(
             this.objClassCode,
             this.objClassSubCode,
-            ''
+            '',
+            {
+              noLoad: true,
+            }
           );
     api.subscribe(
       (rs) => {
@@ -192,6 +205,9 @@ export class GridComponent implements OnInit {
       },
       (error) => {
         this._toastrService.error(error.message);
+      },
+      () => {
+        this.loadingData = false;
       }
     );
   }

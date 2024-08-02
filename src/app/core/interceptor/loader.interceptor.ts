@@ -15,6 +15,9 @@ export class LoaderInterceptor implements HttpInterceptor {
   private readonly NOT_SHOW_LOADER_URL = [
     'NotificationLog/ofMine/listPaging',
     'assets/i18n/vi.json',
+    'Component',
+    'Dashboard',
+    'UserDashboard',
   ];
   requestEventCount = 0;
 
@@ -24,10 +27,16 @@ export class LoaderInterceptor implements HttpInterceptor {
     request: HttpRequest<unknown>,
     next: HttpHandler
   ): Observable<HttpEvent<unknown>> {
-    const isNotShowLoader = this.NOT_SHOW_LOADER_URL.some((url) =>
-      request.url.includes(url)
+    const urlWithParams = new URL(request.urlWithParams);
+    const params = urlWithParams.searchParams;
+    const noload = Array.from<[string, string]>(params as any)?.some(
+      ([key, value]) => key?.toLowerCase() === 'noload'
     );
-    if (isNotShowLoader) return next.handle(request);
+
+    const isNotShowLoader = this.NOT_SHOW_LOADER_URL.some((url) =>
+      request.url?.toLowerCase()?.includes(url?.toLowerCase())
+    );
+    if (isNotShowLoader || noload) return next.handle(request);
     this._loaderService.show();
     this.requestEventCount++;
 

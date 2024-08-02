@@ -5,6 +5,7 @@ import { UpdateObjFieldModel, LayerFieldsModel, CreateLayerGroupModel, CreateObj
 import { LayerConstant } from '@core/constant/api-main/Layer_Constant';
 import { Constant } from '@core/constant/api-system/Constant';
 import { FSTConstant } from '@app/core/constant/api-fst/Constant';
+import { Router, UrlSerializer } from '@angular/router';
 
 @Injectable({
   providedIn: 'root'
@@ -41,7 +42,7 @@ export class LayerListService {
     extra: ""
   }
 
-  constructor(private http: HttpClient) { }
+  constructor(private http: HttpClient, private _router: Router, private _urlSerializer: UrlSerializer) { }
 
   getListByFuncCode(funcCode: string, sort: string, sortBy: string, searchKey: string) {
     const url = this.systemApiUrl.concat(LayerConstant.LAYER_LIST_GET_LIST)
@@ -87,12 +88,27 @@ export class LayerListService {
     return this.http.get(url);
   }
 
-  getLayerFieldsWithSearch(layerCode: string, layerSubCode: string, searchKey: string) {
+  getLayerFieldsWithSearch(layerCode: string, layerSubCode: string, searchKey: string, queryParams?) {
     if (!layerSubCode) layerSubCode = ""
 
-    const url = this.systemApiUrl.concat(LayerConstant.LAYER_GET_FIELDS_WITH_SEARCH).replace("{layer_code}", layerCode)
+    let url = this.systemApiUrl.concat(LayerConstant.LAYER_GET_FIELDS_WITH_SEARCH).replace("{layer_code}", layerCode)
       .replace("{layer_subCode}", layerSubCode)
       .replace("{searchKey}", searchKey);
+
+    if (
+      queryParams &&
+      Object.keys(queryParams)?.length > 0 &&
+      Object.values(queryParams)?.filter(
+        (value) => value !== undefined && value !== null
+      )?.length > 0
+    ) {
+      const urlTree = this._router.createUrlTree([''], {
+        queryParams,
+      });
+      const urlTreeSerialize = this._urlSerializer.serialize(urlTree);
+      url = url.concat(urlTreeSerialize.replace('/?', '&'));
+    }
+
     return this.http.get(url);
   }
 

@@ -1,4 +1,5 @@
 <div class="dashboard-wrapper row" #dashboard>
+  <div *ngIf="loading" class="initial-loader"></div>
   <ng-container *ngFor="let item of data">
     <div
       class="dashboard-element {{ item.type?.code }} grid-lg-{{
@@ -12,6 +13,7 @@
       <app-element
         [isConfiguration]="isConfiguration"
         [data]="item"
+        [loading]="loading"
         [filterCondition]="filterCondition"
         (onEdit)="handleEdit($event)"
         (onDelete)="handleDelete($event)"

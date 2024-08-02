@@ -70,6 +70,7 @@ const maskConfig: Partial<IConfig> = {
   providers: [
     GlobalVariables,
     HeaderInterceptorProvider,
+    LoaderInterceptorProvider,
     ParameterInterceptorProvider,
     ErrorInterceptorProvider,
     { provide: LOCALE_ID, useValue: 'vi' },
@@ -77,7 +78,6 @@ const maskConfig: Partial<IConfig> = {
     { provide: DatePipe },
     DefaulTimeoutProvider,
     TimeoutInterceptorProvider,
-    LoaderInterceptorProvider,
   ],
   bootstrap: [AppComponent],
 })

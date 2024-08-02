@@ -4,13 +4,22 @@
   }} border-{{ data?.color?.code }} bg-{{ data?.color?.code }} mb-3"
 >
   <div class="card-header">
-    <span class="font-weight-bold text-uppercase text-lg">{{
-      data?.name | uppercase
-    }}</span>
-    <em class="{{ data?.icon }} fa-2x text-gray-300"></em>
+    <p-skeleton *ngIf="loading" styleClass="p-mb-2"></p-skeleton>
+    <ng-container *ngIf="!loading">
+      <span class="font-weight-bold text-uppercase text-lg">{{
+        data?.name | uppercase
+      }}</span>
+      <em class="{{ data?.icon }} fa-2x text-gray-300"></em
+    ></ng-container>
   </div>
   <div class="card-body bg-light">
-    <div class="table-responsive h-100">
+    <p-skeleton
+      *ngIf="loadingData"
+      width="calc(100% - 2rem)"
+      height="calc(100% - 2rem)"
+      styleClass="m-3"
+    ></p-skeleton>
+    <div *ngIf="!loadingData" class="table-responsive h-100">
       <perfect-scrollbar [config]="scrollbarConfig" style="height: 100%">
         <ng-container *ngIf="!filterCondition">
           <table class="table table-hover fixed-width">
@@ -27,10 +36,7 @@
             <tbody>
               <tr *ngFor="let item of listData; index as i" class="text-center">
                 <td>{{ calcOrderNum(i) }}</td>
-                <td
-                  class="text-break"
-                  *ngFor="let objField of listObjField"
-                >
+                <td class="text-break" *ngFor="let objField of listObjField">
                   {{ objField?.name }} {{ item }}
                 </td>
               </tr>
@@ -52,10 +58,7 @@
             <tbody>
               <tr *ngFor="let item of listData; index as i" class="text-center">
                 <td>{{ calcOrderNum(i) }}</td>
-                <td
-                  class="text-break"
-                  *ngFor="let objField of listObjField"
-                >
+                <td class="text-break" *ngFor="let objField of listObjField">
                   <app-content-view
                     [objField]="objField"
                     [data]="item"
@@ -74,7 +77,13 @@
     </div>
   </div>
   <div class="card-footer pt-0 pb-0">
-    <div class="row align-items-center pt-0 pb-0">
+    <p-skeleton
+      *ngIf="loadingData"
+      width="100%"
+      height="2rem"
+      styleClass="mt-2 mb-2"
+    ></p-skeleton>
+    <div *ngIf="!loadingData" class="row align-items-center pt-0 pb-0">
       <div class="col-md-2 col-12 pt-0 pb-0">
         <span class="badge---badge-success"
           ><strong class="font-8 text-gray-900"

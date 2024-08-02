@@ -20,7 +20,7 @@ export class ParameterConfigInterceptor implements HttpInterceptor {
     const urlWithParams = new URL(httpRequest.urlWithParams);
     const params = urlWithParams.searchParams;
     const validParams = Array.from<[string, string]>(params as any)
-      ?.filter(([key, value]) => key && value)
+      ?.filter(([key, value]) => key && value && key?.toLowerCase() !== 'noload')
       ?.reduce((params, [key, value]) => ({ ...params, [key]: value }), {});
 
     const urlTree = this._router.createUrlTree([''], {

@@ -28,6 +28,8 @@ import { defineLocale } from 'ngx-bootstrap/chronos';
 import { viLocale } from 'ngx-bootstrap/locale';
 import { MultiObjFieldConfigComponent } from './list/design/configuration-modal/multi-obj-field-config/multi-obj-field-config.component';
 import { HeaderBannerComponent } from './header-banner/header-banner.component';
+import { SkeletonModule } from 'primeng/skeleton';
+import { CountUpDirective } from '@app/shared/directives/count-up.directive';
 defineLocale('vi', viLocale);
 
 @NgModule({
@@ -48,6 +50,7 @@ defineLocale('vi', viLocale);
     ObjFieldConfigComponent,
     MultiObjFieldConfigComponent,
     HeaderBannerComponent,
+    CountUpDirective,
   ],
   imports: [
     CommonModule,
@@ -58,6 +61,7 @@ defineLocale('vi', viLocale);
     NgbModule,
     ModalModule.forRoot(),
     BsDatepickerModule.forRoot(),
+    SkeletonModule,
   ],
   providers: [
     DatePipe,

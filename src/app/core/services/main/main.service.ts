@@ -9,6 +9,7 @@ import { ConstantReport } from '@app/core/constant/api-report/Constant';
 import { CacheConst } from '@app/core/constant/AnyConstant';
 import { CacheAll } from '@app/core/lib/cache';
 import { Constant } from '@app/core/constant/api-map/Constant';
+import { Router, UrlSerializer } from '@angular/router';
 
 @Injectable({
   providedIn: 'root'
@@ -23,7 +24,7 @@ export class MainService {
   dynamicApiUrl = environment.DYNAMIC_API_URL;
   hostNameOrigin = environment.HOST_NAME_ORIGIN;
 
-  constructor(private http: HttpClient) { }
+  constructor(private http: HttpClient, private _router: Router, private _urlSerializer: UrlSerializer) { }
 
   //#region Object Class
   getListObjClass(funcCode: string, sort: string, sortBy: string, searchKey:string, hasPerm?: number, tableStatus = '', type = ''){    
@@ -57,8 +58,24 @@ export class MainService {
     return this.http.get(url);
   }
 
-  getDetailObjClass(id: string){
-    const url = this.systemApiUrl.concat(LayerConstant.LAYER_LIST_GET_DETAIL).replace("{layer_id}", id);
+  getDetailObjClass(id: string, queryParams?){
+    let url = this.systemApiUrl.concat(LayerConstant.LAYER_LIST_GET_DETAIL).replace("{layer_id}", id);
+
+    if (
+      queryParams &&
+      Object.keys(queryParams)?.length > 0 &&
+      Object.values(queryParams)?.filter(
+        (value) => value !== undefined && value !== null
+      )?.length > 0
+    ) {
+      const urlTree = this._router.createUrlTree([''], {
+        queryParams,
+      });
+      const urlTreeSerialize = this._urlSerializer.serialize(urlTree);
+      const params: any = (new URL(url)).searchParams;
+      url = url.concat(urlTreeSerialize.replace('/?', params?.size > 0 ? '&' : '?'));
+    }
+
     return this.http.get(url);
   }
 

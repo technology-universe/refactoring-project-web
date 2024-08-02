@@ -372,14 +372,30 @@ export class DynamicService {
     sortBy = 'seqNum',
     sortOrder = 'asc',
     objClassCode = '',
-    enable = ''
+    enable = '',
+    queryParams?
   ) {
-    const url = this._DYNAMIC_API_URL
+    let url = this._DYNAMIC_API_URL
       .concat(DynamicConstant.GET_LIST_VIEW_OBJECT_FIELD)
       .replace('{sortBy}', sortBy)
       .replace('{sortOrder}', sortOrder)
       .replace('{enable}', enable)
       .replace('{objClassCode}', objClassCode);
+
+    if (
+      queryParams &&
+      Object.keys(queryParams)?.length > 0 &&
+      Object.values(queryParams)?.filter(
+        (value) => value !== undefined && value !== null
+      )?.length > 0
+    ) {
+      const urlTree = this._router.createUrlTree([''], {
+        queryParams,
+      });
+      const urlTreeSerialize = this._urlSerializer.serialize(urlTree);
+      url = url.concat(urlTreeSerialize.replace('/?', '&'));
+    }
+
     return this.http.get(url);
   }
 

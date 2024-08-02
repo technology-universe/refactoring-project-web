@@ -25,6 +25,7 @@ export class ChartComponent implements OnInit {
   @ViewChild('myChart') chartHTMLCanvasElement: ElementRef<HTMLCanvasElement>;
 
   @Input() data: ComponentModel;
+  @Input() loading: boolean;
   @Input() filterCondition: any;
 
   //#endregion
@@ -81,7 +82,8 @@ export class ChartComponent implements OnInit {
   //#endregion
 
   //#region Variable
-
+  
+  loadingData = false;
   chart: Chart;
   ctx;
   dateRange: Date[];
@@ -146,40 +148,51 @@ export class ChartComponent implements OnInit {
   //#region Data
 
   private _getDetailObjClass(id) {
-    this._mainService.getDetailObjClass(id).subscribe(
-      (response) => {
-        const result = response as ApiReturnModel;
-        const objClass =
-          result?.code == 0 ? (result.data as ObjClassModel) : null;
-        if (!objClass) return;
+    this.loadingData = true;
+    this._mainService
+      .getDetailObjClass(id, {
+        noLoad: true,
+      })
+      .subscribe(
+        (response) => {
+          const result = response as ApiReturnModel;
+          const objClass =
+            result?.code == 0 ? (result.data as ObjClassModel) : null;
+          if (!objClass) return;
 
-        const type =
-          this.filterCondition?.type === ComponentFilterType.Date
-            ? ComponentFilterType.Day
-            : this.filterCondition?.type;
-        const fromDate = this.filterCondition?.value?.[0];
-        const toDate = this.filterCondition?.value?.[1];
-        const refresh = this.filterCondition?.refresh ?? false;
+          const type =
+            this.filterCondition?.type === ComponentFilterType.Date
+              ? ComponentFilterType.Day
+              : this.filterCondition?.type;
+          const fromDate = this.filterCondition?.value?.[0];
+          const toDate = this.filterCondition?.value?.[1];
+          const refresh = this.filterCondition?.refresh ?? false;
 
-        if (!type || !fromDate || !toDate) return;
+          if (!type || !fromDate || !toDate) return;
 
-        const fromDateString = this._datePipe.transform(fromDate, 'yyyy/MM/dd');
-        const toDateString = this._datePipe.transform(toDate, 'yyyy/MM/dd');
+          const fromDateString = this._datePipe.transform(
+            fromDate,
+            'yyyy/MM/dd'
+          );
+          const toDateString = this._datePipe.transform(toDate, 'yyyy/MM/dd');
 
-        this._getChartDataSource(
-          id,
-          objClass.type,
-          this.dataSource.objFieldId,
-          type,
-          fromDateString,
-          toDateString,
-          refresh
-        );
-      },
-      (error) => {
-        this._toastrService.error(error.message);
-      }
-    );
+          this._getChartDataSource(
+            id,
+            objClass.type,
+            this.dataSource.objFieldId,
+            type,
+            fromDateString,
+            toDateString,
+            refresh
+          );
+        },
+        (error) => {
+          this._toastrService.error(error.message);
+        },
+        () => {
+          this.loadingData = false;
+        }
+      );
   }
 
   private _getChartDataSource(
@@ -191,6 +204,7 @@ export class ChartComponent implements OnInit {
     toDate,
     refresh = false
   ) {
+    this.loadingData = true;
     this._dashboardService
       .getDataSource(
         objClassId,
@@ -220,6 +234,9 @@ export class ChartComponent implements OnInit {
         },
         (error) => {
           this._toastrService.error(error.message);
+        },
+        () => {
+          this.loadingData = false;
         }
       );
   }

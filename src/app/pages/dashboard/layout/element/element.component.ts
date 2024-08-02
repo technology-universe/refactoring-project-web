@@ -1,8 +1,6 @@
 import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
 import { ComponentModelType } from '@app/shared/enums/component-type.enum';
-import {
-  ComponentModel,
-} from '@app/shared/models/component.model';
+import { ComponentModel } from '@app/shared/models/component.model';
 
 @Component({
   selector: 'app-element',
@@ -13,6 +11,7 @@ export class ElementComponent implements OnInit {
   //#region Input, Output
 
   @Input() data: ComponentModel;
+  @Input() loading: boolean;
   @Input() chartType: string;
   @Input() isConfiguration: boolean;
   @Input() filterCondition: any;
