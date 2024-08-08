@@ -3,7 +3,9 @@ import { environment } from '@env/environment';
 export const SystemRoutingEnum = {
   LANDING_PAGE: 'home',
   HOME: environment.HOME_PAGE ? environment.HOME_PAGE : 'data-management',
-  ENT_ROLE_HOME: environment.ENT_HOME_PAGE ? environment.ENT_HOME_PAGE : 'business-report',
+  ENT_ROLE_HOME: environment.ENT_HOME_PAGE
+    ? environment.ENT_HOME_PAGE
+    : 'business-report',
   AUTH: 'auth',
   USER_PROFILE: 'user',
   ERROR: 'error',
@@ -28,6 +30,7 @@ export const SystemRoutingEnum = {
   DASHBOARD: 'dashboard',
   COMPLAINT_MANAGEMENT: 'complaint-management',
   LEGAL_MANAGEMENT: 'legal-management',
+  LETTER: 'letter-management',
   RECEIVING_CITIZENS: 'receiving-citizens',
-  LETTER: "letter-management"
+  DENOUNCE_MANAGEMENT: 'denounce-management',
 };

@@ -72,6 +72,14 @@ const routes: Routes = [
           ),
       },
       {
+        path: `${SystemRoutingEnum.DENOUNCE_MANAGEMENT}`,
+        canLoad: [AuthGuard],
+        loadChildren: () =>
+          import('./denounce-management/denounce-management.module').then(
+            (m) => m.DenounceManagementModule
+          ),
+      },
+      {
         path: SystemRoutingEnum.LEGAL_MANAGEMENT,
         component: PageFrameComponent,
         canLoad: [AuthGuard],
@@ -81,20 +89,19 @@ const routes: Routes = [
           ),
       },
       {
-        path: SystemRoutingEnum.RECEIVING_CITIZENS,
-        component: PageFrameComponent,
-        canLoad: [AuthGuard],
-        loadChildren: () =>
-          import('./receiving-citizens/receiving-citizens.module').then(
-            (m) => m.ReceivingCitizensModule
-          ),
-      },
-      {
         path: SystemRoutingEnum.LETTER,
         canLoad: [AuthGuard],
         loadChildren: () =>
           import('./letter-management/letter-management.module').then(
             (m) => m.LetterManagementModule
+          ),
+      },
+      {
+        path: SystemRoutingEnum.RECEIVING_CITIZENS,
+        canLoad: [AuthGuard],
+        loadChildren: () =>
+          import('./receiving-citizens/receiving-citizens.module').then(
+            (m) => m.ReceivingCitizensModule
           ),
       },
       {

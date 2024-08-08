@@ -9,6 +9,15 @@ export const Constant = {
     SM_USER_GET_LIST: 'user',
     SM_USER_LIST_PAGING: 'user/listPaging',
     SM_USER_CHANGE_PASS: 'user/changePassword/{user_id}',
+    //RECEIVING CITIZENS COMPOSITE
+    COMPOSITE_LIST_PAGING: "ReceivingCitizensComposite/listPaging?pageIndex={pageIndex}&pageSize={pageSize}&sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}",
+    COMPOSITE_CRUD: "ReceivingCitizensComposite/{id}",
+    CASENUMBER_CRUD: "ReceivingCitizensCaseNumber/{id}",
+    GROUPPEOPLE_CRUD: "ReceivingCitizensGroupPeople/{id}",
+    RESULT_CRUD: "ReceivingCitizensResult/{id}",
+    MEET_CRUD: "ReceivingCitizensMeet/{id}",
+    COMPOSITE_EXPORT: "ReceivingCitizensComposite?id={docId}",
+
     // LETTER APPLICANT
     LETTER_APPLICANT_LIST_PAGING: "PBLetterApplicant/listPaging?pageIndex={pageIndex}&pageSize={pageSize}&sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}",
     LETTER_APPLICANT_LIST: "PBLetterApplicant?sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}",
@@ -955,4 +964,79 @@ export const Constant = {
     LEGISLATION_DOC_01PCTN_DATA_LIST_PAGING: "LegislationDoc01PCTNData/listPaging?pageIndex={pageIndex}&pageSize={pageSize}&sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}",
     LEGISLATION_DOC_01PCTN_DATA_LIST: "LegislationDoc01PCTNData?sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}",
     LEGISLATION_DOC_01PCTN_DATA_CRUD: "LegislationDoc01PCTNData/{id}",
-}
+
+    // ApplicantDenounce
+    APPLICANT_DENOUNCE_LIST_PAGING: "ApplicantDenounce/listPaging?pageIndex={pageIndex}&pageSize={pageSize}&sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}",
+    APPLICANT_DENOUNCE_LIST: "ApplicantDenounce?sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}",
+    APPLICANT_DENOUNCE_CRUD: "ApplicantDenounce/{id}",
+
+    // DenounceLetter
+    DENOUNCE_LETTER_LIST_PAGING: "DenounceLetter/listPaging?pageIndex={pageIndex}&pageSize={pageSize}&sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}",
+    DENOUNCE_LETTER_LIST: "DenounceLetter?sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}",
+    DENOUNCE_LETTER_CRUD: "DenounceLetter/{id}",
+    DENOUNCE_LETTER_GET_BY_CODE: "DenounceLetter?code={code}",
+
+    // DenouncePBProcStepLink
+    DENOUNCE_PB_PROC_STEP_LINK_LIST_PAGING: "DenouncePBProcStepLink/listPaging?pageIndex={pageIndex}&pageSize={pageSize}&sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}",
+    DENOUNCE_PB_PROC_STEP_LINK_LIST: "DenouncePBProcStepLink?sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}",
+    DENOUNCE_PB_PROC_STEP_LINK_CRUD: "DenouncePBProcStepLink/{id}",
+
+    // DenouncePBBaseStep
+    DENOUNCE_PB_BASE_STEP_LIST_PAGING: "DenouncePBBaseStep/listPaging?pageIndex={pageIndex}&pageSize={pageSize}&sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}",
+    DENOUNCE_PB_BASE_STEP_LIST: "DenouncePBBaseStep?sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}",
+    DENOUNCE_PB_BASE_STEP_CRUD: "DenouncePBBaseStep/{id}",
+
+    // DenouncePBProcStep
+    DENOUNCE_PB_PROC_STEP_LIST_PAGING: "DenouncePBProcStep/listPaging?pageIndex={pageIndex}&pageSize={pageSize}&sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}",
+    DENOUNCE_PB_PROC_STEP_LIST: "DenouncePBProcStep?sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}",
+    DENOUNCE_PB_PROC_STEP_CRUD: "DenouncePBProcStep/{id}",
+
+    // DenouncePBBaseStepUser
+    DENOUNCE_PB_PROC_STEP_USER_LIST_PAGING: "DenouncePBBaseStepUser/listPaging?pageIndex={pageIndex}&pageSize={pageSize}&sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}",
+    DENOUNCE_PB_PROC_STEP_USER_LIST: "DenouncePBBaseStepUser?sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}",
+    DENOUNCE_PB_PROC_STEP_USER_CRUD: "DenouncePBBaseStepUser/{id}",
+
+    // DenouncePBDocProcStep
+    DENOUNCE_PB_DOC_PROC_STEP_LIST_PAGING: "DenouncePBDocProcStep/listPaging?pageIndex={pageIndex}&pageSize={pageSize}&sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}",
+    DENOUNCE_PB_DOC_PROC_STEP_LIST: "DenouncePBDocProcStep?sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}",
+    DENOUNCE_PB_DOC_PROC_STEP_CRUD: "DenouncePBDocProcStep/{id}",
+    DENOUNCE_PB_DOC_PROC_STEP_GET_ASSIGNEES: "DenouncePBDocProcStep/getAssignees?nextProcStepLinkId={nextProcStepLinkId}",
+    DENOUNCE_PB_DOC_PROC_STEP_ASSIGN: "DenouncePBDocProcStep/assign",
+    DENOUNCE_PB_DOC_PROC_STEP_ACCEPT: "DenouncePBDocProcStep/accept",
+    DENOUNCE_PB_DOC_PROC_STEP_CONFIRMED: "DenouncePBDocProcStep/confirmed",
+    DENOUNCE_PB_DOC_PROC_STEP_UNVERIFIED: "DenouncePBDocProcStep/unverified",
+    DENOUNCE_PB_DOC_PROC_STEP_DISCUSS: "DenouncePBDocProcStep/discuss",
+    DENOUNCE_PB_DOC_PROC_STEP_DECISION: "DenouncePBDocProcStep/decision",
+
+    // DenounceVerificationTeam
+    DENOUNCE_VERIFICATION_TEAM_LIST_PAGING: "DenounceVerificationTeam/listPaging?pageIndex={pageIndex}&pageSize={pageSize}&sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}",
+    DENOUNCE_VERIFICATION_TEAM_LIST: "DenounceVerificationTeam?sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}",
+    DENOUNCE_VERIFICATION_TEAM_CRUD: "DenounceVerificationTeam/{id}",
+
+    // DenounceVerificationMembers
+    DENOUNCE_VERIFICATION_MEMBER_LIST_PAGING: "DenounceVerificationMembers/listPaging?pageIndex={pageIndex}&pageSize={pageSize}&sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}",
+    DENOUNCE_VERIFICATION_MEMBER_LIST: "DenounceVerificationMembers?sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}",
+    DENOUNCE_VERIFICATION_MEMBER_CRUD: "DenounceVerificationMembers/{id}",
+
+    // DenounceMeetingMinutes
+    DENOUNCE_MEETING_MINUTES_LIST_PAGING: "DenounceMeetingMinutes/listPaging?pageIndex={pageIndex}&pageSize={pageSize}&sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}",
+    DENOUNCE_MEETING_MINUTES_LIST: "DenounceMeetingMinutes/listPaging?sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}",
+    DENOUNCE_MEETING_MINUTES_CRUD: "DenounceMeetingMinutes/{id}",
+
+    // DenounceMeetingMinutesDiscuss
+    DENOUNCE_MEETING_MINUTES_DISCUSS_LIST_PAGING: "DenounceMeetingMinutesDiscuss/listPaging?pageIndex={pageIndex}&pageSize={pageSize}&sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}",
+    DENOUNCE_MEETING_MINUTES_DISCUSS_CRUD: "DenounceMeetingMinutesDiscuss/{id}",
+
+    // DenounceMMDiscussMapUser
+    DENOUNCE_MEETING_MINUTES_DISCUSS_MAP_USER_LIST_PAGING: "DenounceMMDiscussMapUser/listPaging?pageIndex={pageIndex}&pageSize={pageSize}&sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}",
+    DENOUNCE_MEETING_MINUTES_DISCUSS_MAP_USER_CRUD: "DenounceMMDiscussMapUser/{id}",
+
+    // DenounceMeetingMinutesDiscussResult
+    DENOUNCE_MEETING_MINUTES_DISCUSS_RESULT_LIST_PAGING: "DenounceMeetingMinutesDiscussResult/listPaging?pageIndex={pageIndex}&pageSize={pageSize}&sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}",
+    DENOUNCE_MEETING_MINUTES_DISCUSS_RESULT_CRUD: "DenounceMeetingMinutesDiscussResult/{id}",
+
+    // DenounceMeetingMinutesDiscussContent
+    DENOUNCE_MEETING_MINUTES_DISCUSS_CONTENT_LIST_PAGING: "DenounceMeetingMinutesDiscussContent/listPaging?pageIndex={pageIndex}&pageSize={pageSize}&sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}",
+    DENOUNCE_MEETING_MINUTES_DISCUSS_CONTENT_CRUD: "DenounceMeetingMinutesDiscussContent/{id}",
+
+  }

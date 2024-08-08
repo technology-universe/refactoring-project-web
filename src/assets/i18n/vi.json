@@ -204,8 +204,8 @@
     "global_show-tracking": "Hiển thị hành trình",
     "global_records-choosing-file": "Chọn file tải lên",
     "global_delete-file": "Xóa tập tin",
-    "global_view-file": "Xem tập tin đính kèm", 
-    "global_selectbox-status": "Chọn trạng thái", 
+    "global_view-file": "Xem tập tin đính kèm",
+    "global_selectbox-status": "Chọn trạng thái",
     "global_selectbox-objclass": "Chọn đối tượng",
     "global_share_copy_link_success": "Sao chép địa chỉ liên kết thành công",
     "global_no_data": "Không tồn tại dữ liệu",
@@ -326,19 +326,19 @@
     "sidebar-menu-privacy_policy": "Quản lý Chính sách bảo mật",
     "sidebar-menu-terms_of_use": "Quản lý Điều khoản sử dụng",
     "sidebar-menu-user_agreement": "Quản lý Thỏa thuận người dùng",
-    
+
     "privacy_policy-management_title": "Chính sách bảo mật",
     "privacy_policy-management_title-create": "Tạo mới Chính sách bảo mật",
     "privacy_policy-management_title-update": "Cập nhật Chính sách bảo mật",
     "privacy_policy-management_delete_title": "Chắc chắn xóa Chính sách bảo mật?",
     "privacy_policy-management_delete_subtitle": "Sau khi xóa thành công sẽ không thể khôi phục lại được và sẽ không còn hiệu lực nữa.",
-    
+
     "terms_of_use-management_title": "Điều khoản sử dụng",
     "terms_of_use-management_title-create": "Tạo mới Điều khoản sử dụng",
     "terms_of_use-management_title-update": "Cập nhật Điều khoản sử dụng",
     "terms_of_use-management_delete_title": "Chắc chắn xóa Điều khoản sử dụng?",
     "terms_of_use-management_delete_subtitle": "Sau khi xóa thành công sẽ không thể khôi phục lại được và sẽ không còn hiệu lực nữa.",
-    
+
     "user_agreement-management_title": "Thỏa thuận người dùng",
     "user_agreement-management_title-create": "Tạo mới Thỏa thuận người dùng",
     "user_agreement-management_title-update": "Cập nhật Thỏa thuận người dùng",
@@ -619,7 +619,7 @@
     "layer_config_allowstatistic": "Thống kê",
     "layer_config_seqnum": "Số thứ tự",
     "layer_config_status": "Trạng thái",
-    "layer_config_icon": "Icon",         
+    "layer_config_icon": "Icon",
     "layer_config_select-layergroup": "--- Chọn nhóm dữ liệu ---",
     "layer_config_select-icon": "Chọn icon",
     "layer_config_icon_error-filetype": "File icon không đúng định dạng",
@@ -645,7 +645,7 @@
     "group_layer-create_success": "Tạo mới nhóm dữ liệu thành công",
     "group_layer-update_title": "Chỉnh sửa nhóm dữ liệu",
 
-    
+
     "group_layer-update_success": "Chỉnh sửa nhóm dữ liệu thành công",
     "group_layer-show_success": "Hiển thị nhóm dữ liệu thành công",
     "group_layer-hide_success": "Ẩn nhóm dữ liệu thành công",
@@ -1281,7 +1281,7 @@
     "extended-management-ent_dpi_filter-type-placeholder": "--- Lựa chọn loại doanh nghiệp ---",
     "extended-management-promotion_notification-title-code-incorrect": "Mã thông báo khuyến mãi là bắt buộc!",
     "extended-management-promotion_notification-title-tax_code-incorrect": "Mã số thuế là bắt buộc!",
-    
+
     "extended-management-menu_agri_manage_product-change_avatar": "Đổi ảnh đại diện",
     "extended-management-menu_agri_manage_product-change_avatar-title": "Đổi ảnh đại diện sản phẩm",
     "extended-management-menu_agri_manage_product-change_avatar-btn_title": "Tải lên ảnh đại diện",
@@ -1393,7 +1393,7 @@
     "criteria_config-title": "Cấu hình tiêu chí",
     "criteria_config-objclass_title": "Danh sách lớp dữ liệu",
     "criteria_config-object-class_title": "Danh sách lớp đối tượng",
-    
+
     "criteria_config-criteria_title": "Danh sách tiêu chí",
     "criteria_config-selected_object_class_tips": "Vui lòng chọn Lớp dữ liệu để xem danh sách tiêu chí tương ứng.",
     "criteria_config-selected_criteria_tips": "Vui lòng chọn Tiêu chí để xem danh mục tương ứng.",
@@ -1506,9 +1506,9 @@
     "obj-class-management-field_constraint_success": "Cấu hình ràng buộc thành công",
     "obj-class-management-notify_select_layer": "Vui lòng chọn Lớp dữ liệu để cấu hình",
 
-    "obj-class-management-field_shape_type-point": "Điểm",   
-    "obj-class-management-field_shape_type-polyline": "Đường",   
-    "obj-class-management-field_shape_type-polygon": "Vùng",   
+    "obj-class-management-field_shape_type-point": "Điểm",
+    "obj-class-management-field_shape_type-polyline": "Đường",
+    "obj-class-management-field_shape_type-polygon": "Vùng",
 
     "dynamic_config-title": "Cấu hình dữ liệu lớp đối tượng",
     "dynamic_config-title-create": "Tạo mới",
@@ -2248,7 +2248,7 @@
     "category-ins-field-code_require": "Vui lòng nhập vào mã lĩnh vực công nghiệp",
     "category-ins-field-name_require": "Vui lòng nhập vào tên lĩnh vực công nghiệp",
     "category-ins-field-hide-title": "Ẩn danh mục lĩnh vực công nghiệp",
-    
+
     "category-commer-field_category_title": "Lĩnh vực thương mại",
     "category-commer-field-name": "Tên",
     "category-commer-field-code": "Mã",
@@ -3857,7 +3857,7 @@
     "report_form_management-title-sample": "File",
     "report_form_management-title-export_no_file": "File không tồn tại. Vui lòng cập nhật File cho biểu mẫu!",
     "report_form_management-button-export_file": "Xuất file biểu mẫu",
-    
+
     "report_form_management": "Biểu mẫu",
     "report_form_management-design": "Cấu hình trường công thức của Biểu mẫu",
     "report_form_management-create_title": "Tạo mới Biểu mẫu",
@@ -4078,7 +4078,7 @@
     "inspection-statistic-discipline": "Xử lý kỷ luật",
     "inspection-statistic-handle-violation": "Vi phạm hành chính",
     "error-export-excel": "Lỗi xuất file excel, vui lòng liên hệ Quản trị viên",
-    
+
     "category-level-3-select": "--- Chọn Phường/Xã ---",
     "category-inspection-field_category_title": "Lĩnh vực thanh tra",
     "category-inspection-field-name": "Tên lĩnh vực thanh tra",
@@ -4097,7 +4097,7 @@
     "notify_change_seqnum": "* Lưu ý: Có thể thay đổi số thử tự bằng cách chọn số thứ tự tương ứng tại cột #",
 
     "complaint_management-page-title": "Quản lý Khiếu nại",
-    
+
     "complaint_management-complainant_management-page-title": "Quản lý Danh sách người đứng đơn",
     "complaint_management-complainant_management-delete-title": "Xác nhận xóa người đứng đơn",
     "complaint_management-complainant_management-delete-content": "Sau khi xóa, dữ liệu sẽ không thể khôi phục!",
@@ -4116,7 +4116,7 @@
     "complaint_management-config_proc_step-delete-title": "Xác nhận xóa cấu hình quy trình",
     "complaint_management-config_proc_step-delete-content": "Sau khi xóa, dữ liệu sẽ không thể khôi phục!",
 
-    "complaint_management-config_proc_step-config_user": "Cấu hình xử lý",    
+    "complaint_management-config_proc_step-config_user": "Cấu hình xử lý",
     "complaint_management-config_proc_step_user-delete-title": "Chắc chắn xóa người dùng khỏi Cấu hình xử lý nghiệp vụ?",
     "complaint_management-config_proc_step_user-delete-subtitle": "Sau khi xóa, dữ liệu sẽ không thể khôi phục!",
 
@@ -4183,12 +4183,12 @@
     "complaint_management-dialogue_result_management-delete_content-content": "Sau khi xóa, dữ liệu sẽ không thể khôi phục!",
 
     "complaint_management-resolving_decision_management-page-title": "Quản lý quyết định giải quyết",
-    
+
     "complaint_management-document_management-page-title": "Chi tiết hồ sơ khiếu nại",
-    
+
     "legal_management-target_management-selectbox_type-title": "Loại tiêu chí",
     "legal_management-target_management-selectbox_type-placeholder": "--- Chọn Loại tiêu chí ---",
-    
+
     "legal_management-target_management-selectbox_element_status-title": "Trạng thái",
     "legal_management-target_management-selectbox_element_status-placeholder": "--- Chọn Trạng thái ---",
 
@@ -4219,7 +4219,95 @@
 
     "letter_management-submit_devision_leader-page-title": "Lãnh đạo Phòng phân công xử lý",
     "letter_management-document_management-page-title":"Chi tiết hồ sơ đơn thư",
-    "letter_management-letter_handling-page-title": "Phân loại xử lý đơn thư"
+    "letter_management-letter_handling-page-title": "Phân loại xử lý đơn thư",
 
+    "denounce_management-page-title": "Quản lý tố cáo",
 
+    "denounce_management-applicant_denounce_management-page-title": "Quản lý Danh sách người đứng đơn",
+    "denounce_management-applicant_denounce_management-delete-title": "Xác nhận xóa người đứng đơn",
+    "denounce_management-applicant_denounce_management-delete-content": "Sau khi xóa, dữ liệu sẽ không thể khôi phục!",
+
+    "denounce_management-denounce_letter_management-page-title": "Quản lý Đơn tố cáo được tiếp nhận",
+    "denounce_management-denounce_letter_management-delete-title": "Xác nhận xóa đơn tố cáo",
+    "denounce_management-denounce_letter_management-delete-content": "Sau khi xóa, dữ liệu sẽ không thể khôi phục!",
+    "denounce_management-denounce_letter_management-assign-title": "Trình lãnh đạo",
+    "denounce_management-denounce_letter_management-label-input_applicant_denounce_list": "Cập nhật Danh sách người đứng đơn",
+    "denounce_management-denounce_letter_management-label-input_applicant_denounce_list_title": "Danh sách người đứng đơn",
+    "denounce_management-denounce_letter_management-label-input_applicant_denounce_list_empty_title": "Không có thông tin người đứng đơn",
+    "denounce_management-denounce_letter_management-label-create_button_member": "Thêm mới người đứng đơn",
+    "denounce_management-denounce_letter_management-label-udpate_button_member": "Cập nhật người đứng đơn",
+
+    "denounce_management-config_proc_step-page-title": "Cấu hình quy trình nghiệp vụ",
+    "denounce_management-config_proc_step-delete-title": "Xác nhận xóa cấu hình quy trình",
+    "denounce_management-config_proc_step-delete-content": "Sau khi xóa, dữ liệu sẽ không thể khôi phục!",
+
+    "denounce_management-config_proc_step-config_user": "Cấu hình xử lý",
+    "denounce_management-config_proc_step_user-delete-title": "Chắc chắn xóa người dùng khỏi Cấu hình xử lý nghiệp vụ?",
+    "denounce_management-config_proc_step_user-delete-subtitle": "Sau khi xóa, dữ liệu sẽ không thể khôi phục!",
+
+    "denounce_management-submit_department_leader-page-title": "Lãnh đạo Sở phân công xử lý",
+
+    "denounce_management-submit_devision_leader-page-title": "Lãnh đạo Phòng phân công xử lý",
+
+    "denounce_management-processing_specialist-page-title": "Chuyên viên xử lý",
+
+    "denounce_management-resolving_denounce-page-title": "Thụ lý giải quyết tố cáo",
+    "denounce_management-resolving_denounce-confirmed_button-title": "tố cáo đúng",
+    "denounce_management-resolving_denounce-confirmed_modal-title": "tố cáo đúng",
+    "denounce_management-resolving_denounce-confirmed_modal-content": "Thực hiện xác nhận tố cáo đúng",
+    "denounce_management-resolving_denounce-unverified_button-title": "tố cáo cần xác minh",
+    "denounce_management-resolving_denounce-unverified_modal-title": "tố cáo cần xác minh",
+    "denounce_management-resolving_denounce-unverified_modal-content": "Thực hiện xác nhận tố cáo cần xác minh",
+
+    "denounce_management-verification_team_management-page-title": "Quản lý Đoàn/Tổ xác minh",
+    "denounce_management-verification_team_management-denounce_letter_view-label": "Đơn tố cáo",
+    "denounce_management-verification_team_management-member_role_edit-title": "Vai trò",
+    "denounce_management-verification_team_management-member_role_edit-empty-title": "--- Lựa chọn Vai trò ---",
+    "denounce_management-verification_team_management-member_view-label": "Thành viên",
+    "denounce_management-verification_team_management-member_view-empty_title": "Không có thông tin thành viên",
+    "denounce_management-verification_team_management-member_view-invalid_leader_title": "Bắt buộc phải có duy nhất một Trưởng đoàn",
+    "denounce_management-verification_team_management-label-create_button_member": "Thêm mới thành viên",
+    "denounce_management-verification_team_management-label-udpate_button_member": "Cập nhật thành viên",
+    "denounce_management-verification_team_management-label-input_member_list": "Cập nhật Danh sách thành viên",
+    "denounce_management-verification_team_management-delete-title": "Xác nhận xóa Đoàn/Tổ xác minh",
+    "denounce_management-verification_team_management-delete-content": "Sau khi xóa, dữ liệu sẽ không thể khôi phục!",
+    "denounce_management-verification_team_management-label-input_member_list_title": "Danh sách thành viên",
+    "denounce_management-verification_team_management-label-input_member_title": "Thành viên xác minh",
+    "denounce_management-verification_team_management-placeholder-select_team_list_title": "--- Lựa chọn đoàn xác minh ---",
+    "denounce_management-verification_team_management-placeholder-select_member_list_title": "--- Lựa chọn thành viên ---",
+    "denounce_management-verification_team_management-label-input_member_list_empty_title": "Không có thông tin thành viên",
+
+    "denounce_management-verify_denounce_content-page-title": "Xác minh nội dung tố cáo",
+    "denounce_management-verify_denounce_content-move_to_dialogue_button-title": "Đối thoại",
+    "denounce_management-verify_denounce_content-move_to_dialogue_modal-title": "Đối thoại",
+    "denounce_management-verify_denounce_content-move_to_dialogue_modal-content": "Thực hiện chuyển đến màn hình đối thoại",
+    "denounce_management-verify_denounce_content-decision-title": "Biên bản làm việc về xác minh nội dung tố cáo",
+    "denounce_management-verify_denounce_content-delete-title": "Xác nhận xóa biên bản tố cáo",
+    "denounce_management-verify_denounce_content-delete-content": "Sau khi xóa, dữ liệu sẽ không thể khôi phục!",
+
+    "denounce_management-meeting_minutes_discuss_management-page-title": "Quản lý biên bản đối thoại",
+    "denounce_management-meeting_minutes_discuss_management-view_detail-title": "Thông tin biên bản",
+    "denounce_management-meeting_minutes_discuss_management-view_detail-denounce_letter-title": "Thông tin đơn tố cáo",
+    "denounce_management-meeting_minutes_discuss_management-view_denounce_letter_button-title": "Xem đơn tố cáo",
+    "denounce_management-meeting_minutes_discuss_management-delete-title": "Xác nhận xóa biên bản đối thoại",
+    "denounce_management-meeting_minutes_discuss_management-delete-content": "Sau khi xóa, dữ liệu sẽ không thể khôi phục!",
+
+    "denounce_management-dialogue_participant_management-page-title": "Quản lý thành phần tham gia đối thoại",
+    "denounce_management-dialogue_participant_management-label-create_button_member": "Thêm mới thành phần tham gia",
+    "denounce_management-dialogue_participant_management-create_label-title": "Thành phần tham gia đối thoại",
+    "denounce_management-dialogue_participant_management-delete-title": "Xác nhận xóa thành viên tham gia đối thoại",
+    "denounce_management-dialogue_participant_management-delete-content": "Sau khi xóa, dữ liệu sẽ không thể khôi phục!",
+
+    "denounce_management-dialogue_result_management-page-title": "Quản lý kết quả đối thoại",
+    "denounce_management-dialogue_result_management-modal-title": "Quản lý cuộc đối thoại",
+    "denounce_management-dialogue_result_management-button_content-title": "Quản lý cuộc đối thoại",
+    "denounce_management-dialogue_result_management-button_upload-title": "Quyết định giải quyết tố cáo",
+    "denounce_management-dialogue_result_management-delete_result-title": "Xác nhận kết quả đối thoại",
+    "denounce_management-dialogue_result_management-delete_result-content": "Sau khi xóa, dữ liệu sẽ không thể khôi phục!",
+    "denounce_management-dialogue_result_management-delete_content-title": "Xác nhận xóa cuộc đối thoại",
+    "denounce_management-dialogue_result_management-delete_content-content": "Sau khi xóa, dữ liệu sẽ không thể khôi phục!",
+
+    "denounce_management-resolving_decision_management-page-title": "Quản lý quyết định giải quyết",
+
+    "denounce_management-document_management-page-title": "Chi tiết hồ sơ tố cáo"
 }
