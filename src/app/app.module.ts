@@ -70,14 +70,14 @@ const maskConfig: Partial<IConfig> = {
   providers: [
     GlobalVariables,
     HeaderInterceptorProvider,
-    LoaderInterceptorProvider,
     ParameterInterceptorProvider,
+    DefaulTimeoutProvider,
+    TimeoutInterceptorProvider,
     ErrorInterceptorProvider,
+    LoaderInterceptorProvider,
     { provide: LOCALE_ID, useValue: 'vi' },
     { provide: DecimalPipe },
     { provide: DatePipe },
-    DefaulTimeoutProvider,
-    TimeoutInterceptorProvider,
   ],
   bootstrap: [AppComponent],
 })
