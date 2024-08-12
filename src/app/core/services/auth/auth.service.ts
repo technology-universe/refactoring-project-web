@@ -104,7 +104,7 @@ export class AuthService {
 
   isAdmin(): boolean {
     const role = this.userDetail?.role?.code;
-    const isAdmin = role === RoleType.Admin;
+    const isAdmin = role === RoleType.Admin || role === RoleType.SuperAdmin;
     return isAdmin;
   }
 
