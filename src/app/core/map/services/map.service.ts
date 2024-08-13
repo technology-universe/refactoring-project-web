@@ -656,43 +656,45 @@ export class MapService {
     extent: number[],
     type: DrawType
   ) {
-    if (!view || !source || !extent || !type) return;
-    if (source instanceof ImageSource) {
-      source.refresh();
-      return;
-    }
+    source?.refresh();
+    
+    // if (!view || !source || !extent || !type) return;
+    // if (source instanceof ImageSource) {
+    //   source.refresh();
+    //   return;
+    // }
 
-    const tileCache = source['tileCache'];
-    if (!tileCache) return;
+    // const tileCache = source['tileCache'];
+    // if (!tileCache) return;
 
-    const projection = view.getProjection();
-    const tileGrid = source.getTileGridForProjection(projection);
-    const resolutions = tileGrid.getResolutions();
-    const cellSide = 20 * view.getResolution();
+    // const projection = view.getProjection();
+    // const tileGrid = source.getTileGridForProjection(projection);
+    // const resolutions = tileGrid.getResolutions();
+    // const cellSide = 20 * view.getResolution();
 
-    let bbox = extent as any;
-    if (type === DrawType.Point) {
-      const circle = new Circle(extent, cellSide);
-      bbox = circle.getExtent();
-    }
+    // let bbox = extent as any;
+    // if (type === DrawType.Point) {
+    //   const circle = new Circle(extent, cellSide);
+    //   bbox = circle.getExtent();
+    // }
 
-    const grid = turf.pointGrid(bbox, cellSide);
-    grid.features.forEach((feature) => {
-      const coordinates = feature.geometry.coordinates;
-      resolutions.forEach((resolution) => {
-        const tileKeys = tileGrid.getTileCoordForCoordAndResolution(
-          coordinates,
-          resolution
-        );
-        const key = tileKeys[0] + '/' + tileKeys[1] + '/' + tileKeys[2];
-        if (tileCache?.containsKey(key)) {
-          const imageTile = tileCache.get(key) as ImageTile;
-          tileCache.remove(key);
-          imageTile.setState(TileState.ERROR);
-          imageTile.load();
-        }
-      });
-    });
+    // const grid = turf.pointGrid(bbox, cellSide);
+    // grid.features.forEach((feature) => {
+    //   const coordinates = feature.geometry.coordinates;
+    //   resolutions.forEach((resolution) => {
+    //     const tileKeys = tileGrid.getTileCoordForCoordAndResolution(
+    //       coordinates,
+    //       resolution
+    //     );
+    //     const key = tileKeys[0] + '/' + tileKeys[1] + '/' + tileKeys[2];
+    //     if (tileCache?.containsKey(key)) {
+    //       const imageTile = tileCache.get(key) as ImageTile;
+    //       tileCache.remove(key);
+    //       imageTile.setState(TileState.ERROR);
+    //       imageTile.load();
+    //     }
+    //   });
+    // });
   }
 
   //#endregion
