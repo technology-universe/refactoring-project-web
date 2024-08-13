@@ -37,8 +37,8 @@
         </div>
     </div>
     <div class="modal-footer bg-white  text-right" style="height: 4rem;">
-        <button *ngIf="isCreateModal" class="btn btn-success p-2" (click)="submit()"><span class="mdi mdi-content-save"></span> {{'global_submit' | translate}}</button>
-        <button *ngIf="!isCreateModal" class="btn btn-warning p-2" (click)="submit()"><span class="mdi mdi-check"></span> {{'global_update' | translate}}</button>
+        <button *ngIf="isCreateModal" class="btn btn-success p-2" [disabled]="isDisabled()" (click)="submit()"><span class="mdi mdi-content-save"></span> {{'global_submit' | translate}}</button>
+        <button *ngIf="!isCreateModal" class="btn btn-warning p-2" [disabled]="isDisabled()" (click)="submit()"><span class="mdi mdi-check"></span> {{'global_update' | translate}}</button>
         <button class="btn btn-secondary p-2 ml-2" (click)="modal.close('Save click')"><span class="mdi mdi-cancel"></span> {{'global_cancel' | translate}}</button>
     </div>
   </ng-template>

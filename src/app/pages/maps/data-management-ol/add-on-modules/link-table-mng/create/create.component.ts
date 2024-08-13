@@ -336,5 +336,10 @@ export class CreateComponent implements OnInit {
   validate(type: string, value, maxSize: number, minSize: number, maxValue: string, minValue: string) {
     return AutoFormRegex.AutoValidate(type, value, maxSize, minSize, maxValue, minValue);
   }
+  
+  isDisabled() {
+    const requirementData = AutoFormProcess.checkDataRequirement(this._returnData);
+    return !requirementData.isValid || (this.childData.code === 'IndustrialClusterEnt' && !this.coords);
+  }
   //#endregion
 }
