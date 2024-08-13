@@ -2345,7 +2345,7 @@ export class MainComponent implements AfterViewInit {
 
             this._zoomToFeatureByExtent(extentModify);
             layer?.vectorImageLayer?.getSource()?.refresh();
-            lineStringLayer.vectorImageLayer?.getSource()?.refresh();
+            lineStringLayer?.vectorImageLayer?.getSource()?.refresh();
 
             this._mapService.removeFeature(
               this._singleHighlightLayer?.getSource()
