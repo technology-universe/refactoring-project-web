@@ -120,7 +120,15 @@ export class SelectboxSingleChoiceSearchComponent implements OnInit {
 
   handleSelectRow($event) {
     const data = $event?.value;
-    if (!data) return;
+    if (this.valueAll && this.itemAllValue.code === data) {
+      this.onSelect.emit(this.itemAllValue);
+      return;
+    }
+
+    if (!data) {
+      this.onSelect.emit(data);
+      return;
+    }
 
     const selectedItem = this.showingData.find(
       (element) => element?.[this.valueField] === data
