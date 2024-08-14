@@ -12,6 +12,7 @@ import { DynamicService } from '@app/core/services/dynamic/dynamic.service';
 import { AutoFormProcessDynamic } from '@app/core/lib/auto-form-process-dynamic';
 import { combineLatest } from 'rxjs';
 import { tap } from 'rxjs/operators';
+import { AutoFormProcess } from '@app/core/lib/auto-form-process';
 
 @Component({
   selector: 'app-create',
@@ -118,12 +119,7 @@ export class CreateComponent implements OnInit {
       if (this.isCreatePage) this._create(data);
       else this._update(this.dataId, data);
     } else {
-      const fields = requirementData.invalidFields.join(', ');
-      this._toastrService.error(
-        this._translateService
-          .instant('popup-editor-error_required')
-          .replace('{fields}', fields)
-      );
+      AutoFormProcess.showFieldErrors(requirementData, this._toastrService, this._translateService);
     }
   }
 

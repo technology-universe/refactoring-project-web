@@ -225,8 +225,7 @@ export class FormComponent implements OnInit {
       if (this._isCreateExtened) this.createExtend(data)
       else this.updateExtend(this._data.id, data);
     } else {
-      let fields = requirementData.invalidFields.join(", ");
-      this.toast.error(this.translate.instant("popup-editor-error_required").replace('{fields}', fields));
+      AutoFormProcess.showFieldErrors(requirementData, this.toast, this.translate);;
     }
     if (this._returnData['InspectionScope']) {
       delete this._returnData['InspectionScope'];

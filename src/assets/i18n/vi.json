@@ -1824,6 +1824,7 @@
     "popup-editor-update_title": "Cập nhật dữ liệu",
     "popup-editor-multi_select_title": " dữ liệu đang được chọn",
     "popup-editor-error_required": "Thông tin {fields} là bắt buộc!",
+    "popup-editor-error_invalid": "Thông tin {fields} không hợp lệ!",
     "popup-editor-coordinates_lon": "Kinh độ",
     "popup-editor-coordinates_lat": "Vĩ độ",
     "popup-editor-coordinates_recommend": "(Có thể kéo/thả điểm trên bản đồ đến vị trí mong muốn)",

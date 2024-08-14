@@ -11,6 +11,7 @@ import { TranslateService } from '@ngx-translate/core';
 import { DynamicService } from '@app/core/services/dynamic/dynamic.service';
 import { AutoFormProcessDynamic } from '@app/core/lib/auto-form-process-dynamic';
 import { ObjectFieldShowType } from '@app/shared/enums/object-field-show-type.enum';
+import { AutoFormProcess } from '@app/core/lib/auto-form-process';
 
 @Component({
   selector: 'app-form-type-section',
@@ -178,12 +179,7 @@ export class FormTypeSectionComponent implements OnInit {
       data.ReportTemplateCode = this.reportTemplate?.code;
       data.ReportFormTypeCode = this.reportTemplate?.reportFormType?.code;
     } else {
-      const fields = requirementData.invalidFields.join(', ');
-      this._toastrService.error(
-        this._translateService
-          .instant('popup-editor-error_required')
-          .replace('{fields}', fields)
-      );
+      AutoFormProcess.showFieldErrors(requirementData, this._toastrService, this._translateService);
     }
 
     return {

@@ -168,8 +168,7 @@ export class TargetResultComponent implements OnInit {
             else this.update(this.showingData.id, data);
 
         } else {
-            let fields = requirementData.invalidFields.join(", ");
-            this.toast.error(this.translateService.instant("popup-editor-error_required").replace('{fields}', fields))
+            AutoFormProcess.showFieldErrors(requirementData, this.toast, this.translateService);
         }
     }
 

@@ -97,12 +97,7 @@ export class CreateContentComponent implements OnInit {
         this._update(this.updateDataId, data);
       }
     } else {
-      let fields = requirementData.invalidFields.join(', ');
-      this._toastrService.error(
-        this._translateService
-          .instant('popup-editor-error_required')
-          .replace('{fields}', fields)
-      );
+      AutoFormProcess.showFieldErrors(requirementData, this._toastrService, this._translateService);
     }
   }
 

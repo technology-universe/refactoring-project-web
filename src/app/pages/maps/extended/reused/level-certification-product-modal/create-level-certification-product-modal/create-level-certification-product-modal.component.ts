@@ -208,12 +208,7 @@ export class CreateLevelCertificationProductModalComponent implements OnInit {
       if (this.isCreatePage) this._create(data);
       else this._update(this.dataId, data);
     } else {
-      let fields = requirementData.invalidFields.join(', ');
-      this._toastService.error(
-        this._translateService
-          .instant('popup-editor-error_required')
-          .replace('{fields}', fields)
-      );
+      AutoFormProcess.showFieldErrors(requirementData, this._toastService, this._translateService);
     }
   }
 

@@ -139,14 +139,13 @@ export class CreateDigitizedRecordComponent implements OnInit {
       this.handleCreate();
     } else {
       if(!check){
-        requirementData.invalidFields.push('Tên file đính kèm');
+        this._toastService.error(
+          this._translateService
+            .instant('popup-editor-error_required')
+            .replace('{fields}', 'Tên file đính kèm')
+        );
       }
-      let fields = requirementData.invalidFields.join(', ');
-      this._toastService.error(
-        this._translateService
-          .instant('popup-editor-error_required')
-          .replace('{fields}', fields)
-      );
+      AutoFormProcess.showFieldErrors(requirementData, this._toastService, this._translateService);
     }
   }
 

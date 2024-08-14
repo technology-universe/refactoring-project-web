@@ -239,8 +239,7 @@ export class FormComponent implements OnInit {
         this.submitData();
       }
     } else {
-      let fields = requirementData.invalidFields.join(", ");
-      this.toast.error(this.translate.instant("popup-editor-error_required").replace('{fields}', fields));
+      AutoFormProcess.showFieldErrors(requirementData, this.toast, this.translate);;
     }
   }
 

@@ -580,12 +580,7 @@ export class ResultAppraisalComponent implements OnInit {
 
     let requirementData = AutoFormProcess.checkDataRequirement(this._returnData);
     if (!requirementData.isValid) {
-      let fields = requirementData.invalidFields.join(", ");
-      this.toast.error(
-        this.translate
-          .instant("popup-editor-error_required")
-          .replace("{fields}", fields)
-      );
+      AutoFormProcess.showFieldErrors(requirementData, this.toast, this.translate);
     }
     return requirementData.isValid;
   }

@@ -1,5 +1,5 @@
 import { DatePipe } from '@angular/common';
-import { inject } from '@angular/core';
+import { inject, Injectable, InjectionToken, Injector } from '@angular/core';
 import { Basic } from '@core/lib/basic';
 import {
   AutoFormDataModel,
@@ -10,6 +10,9 @@ import {
   LayerFieldsModel,
   DataRequirementResultModel,
 } from '@shared/models/layerlist.model';
+import { AutoFormRegex } from './auto-form-regex';
+import { ToastrService } from 'ngx-toastr';
+import { TranslateService } from '@ngx-translate/core';
 
 export class AutoFormProcess {
   public static FormatToShowing(
@@ -453,24 +456,41 @@ export class AutoFormProcess {
     else return false;
   }
 
-  public static checkDataRequirement(data: object) {
+  public static checkDataRequirement(
+    data: object
+  ) {
     let isValidData = true;
-    let invalidFields = [];
+    const requiredFields = [];
+    const invalidFields = [];
     for (const value of Object.values(data)) {
-      let _value = value;
       if (
-        (_value.required == 1 || _value.required == 3) &&
-        ((typeof _value.value != 'number' && !_value.value) ||
-          (typeof _value.value == 'number' && _value.value == null))
+        (value.required == 1 || value.required == 3) &&
+        ((typeof value.value != 'number' && !value.value) ||
+          (typeof value.value == 'number' && value.value == null))
       ) {
         isValidData = false;
-        invalidFields.push(_value.name);
+        requiredFields.push(value.name);
+      }
+
+      const errorMessage = AutoFormRegex.AutoValidate(
+        value.regex,
+        value.value,
+        value.maxSize,
+        value.minSize,
+        value.maxValue,
+        value.minValue
+      );
+      if (errorMessage) {
+        isValidData = false;
+        invalidFields.push(value.name);
       }
     }
-    let returnData = {
+    const returnData = {
       isValid: isValidData,
       invalidFields: invalidFields,
+      requiredFields: requiredFields,
     } as DataRequirementResultModel;
+
     return returnData;
   }
 
@@ -486,5 +506,23 @@ export class AutoFormProcess {
     } else {
       return uri + separator + key + '=' + value;
     }
+  }
+
+  public static showFieldErrors(returnData, toastrService: ToastrService, translateService: TranslateService) {
+    const requiredFieldNames = returnData?.requiredFields?.join(', ');
+    if (requiredFieldNames)
+      toastrService.error(
+        translateService
+          .instant('popup-editor-error_required')
+          .replace('{fields}', requiredFieldNames)
+      );
+
+    const invalidFieldNames = returnData?.invalidFields?.join(', ');
+    if (invalidFieldNames)
+      toastrService.error(
+        translateService
+          .instant('popup-editor-error_invalid')
+          .replace('{fields}', invalidFieldNames)
+      );
   }
 }

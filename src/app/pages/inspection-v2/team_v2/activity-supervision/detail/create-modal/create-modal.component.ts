@@ -57,8 +57,7 @@ export class CreateModalComponent implements OnInit {
             let outData = JSON.parse(JSON.stringify(emit));
             this.onClick.emit(outData);
         } else {
-            let fields = requirementData.invalidFields.join(", ");
-            this.toast.error(this.translate.instant("popup-editor-error_required").replace('{fields}', fields))
+            AutoFormProcess.showFieldErrors(requirementData, this.toast, this.translate);
         }
     }
 

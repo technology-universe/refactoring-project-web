@@ -200,12 +200,8 @@ export class PopupEditorComponent implements OnInit {
 
       this.onSubmit.emit(this._returnData);
     } else {
-      const fields = requirementData.invalidFields.join(', ');
-      this._toastrService.error(
-        this._translateService
-          .instant('popup-editor-error_required')
-          .replace('{fields}', fields)
-      );
+      this.isShowLoading = false;
+      AutoFormProcess.showFieldErrors(requirementData, this._toastrService, this._translateService);
     }
   }
 
@@ -354,13 +350,8 @@ export class PopupEditorComponent implements OnInit {
 
       this.onSave.emit(returnData);
     } else {
-      const fields = requirementData.invalidFields.join(', ');
       this.isShowLoading = false;
-      this._toastrService.error(
-        this._translateService
-          .instant('popup-editor-error_required')
-          .replace('{fields}', fields)
-      );
+      AutoFormProcess.showFieldErrors(requirementData, this._toastrService, this._translateService);
     }
   }
 
@@ -462,12 +453,7 @@ export class PopupEditorComponent implements OnInit {
           removeList
         );
       } else {
-        let fields = requirementData.invalidFields.join(', ');
-        this._toastrService.error(
-          this._translateService
-            .instant('popup-editor-error_required')
-            .replace('{fields}', fields)
-        );
+        AutoFormProcess.showFieldErrors(requirementData, this._toastrService, this._translateService);
       }
     }
   }

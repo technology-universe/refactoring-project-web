@@ -147,12 +147,7 @@ export class PopupEditorDynamicComponent implements OnInit {
 
       this.onSubmit.emit(this._returnData);
     } else {
-      const fields = requirementData.invalidFields.join(', ');
-      this._toastrService.error(
-        this._translateService
-          .instant('popup-editor-error_required')
-          .replace('{fields}', fields)
-      );
+      AutoFormProcess.showFieldErrors(requirementData, this._toastrService, this._translateService);
     }
   }
 
@@ -229,13 +224,8 @@ export class PopupEditorDynamicComponent implements OnInit {
 
       this.isShowLoading = false;
     } else {
-      const fields = requirementData.invalidFields.join(', ');
       this.isShowLoading = false;
-      this._toastrService.error(
-        this._translateService
-          .instant('popup-editor-error_required')
-          .replace('{fields}', fields)
-      );
+      AutoFormProcess.showFieldErrors(requirementData, this._toastrService, this._translateService);
     }
   }
 
