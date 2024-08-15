@@ -1,4 +1,5 @@
 import { RegexType } from '@shared/enums/auto-form-regex.enum';
+import { validate as uuidValidate } from 'uuid';
 export class AutoFormRegex {
 
   public static AutoValidate(type: string, value, maxSize?: number, minSize?: number, maxValue?: string, minValue?: string){
@@ -69,21 +70,8 @@ export class AutoFormRegex {
   public static UuidValidate(value){ 
     if (!value) return null;
     else {
-      const uuidLength = 32;
-      //check length
-      if (value?.length !== uuidLength) {
-        return ' phải có đúng 32 ký tự.';
-      }
-
-      //validate regex
-      let pattern = new RegExp(/^[a-z,0-9]{8}[a-z,0-9]{4}[a-z,0-9]{4}[a-z,0-9]{4}[a-z,0-9]{12}$/);
-      let valid = pattern.test(value);
-      
-      let patternWithDash = new RegExp(/^[a-z,0-9]{8}-[a-z,0-9]{4}-[a-z,0-9]{4}-[a-z,0-9]{4}-[a-z,0-9]{12}$/);
-      let validWithDash = patternWithDash.test(value);
-      if (!valid && !validWithDash) {
-        return " không hợp lệ. (Gợi ý: Phải có đúng 32 ký tự gồm chữ, số)";
-      }
+      const isValid = uuidValidate(value);
+      if (!isValid) return " không hợp lệ. (Gợi ý: Phải có đúng 32 ký tự gồm chữ, số)";
       return null;
     }
   }

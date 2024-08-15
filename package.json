@@ -54,6 +54,7 @@
     "jspdf-autotable": "^3.5.14",
     "ng-image-slider": "^2.8.0",
     "ng-spy": "^3.0.0",
+    "ng2-charts": "^2.2.3",
     "ngx-bootstrap": "^7.1.2",
     "ngx-capture": "^0.12.2",
     "ngx-chips": "^2.2.2",
@@ -76,9 +77,9 @@
     "rxjs": "~6.6.3",
     "stylefire": "^7.0.3",
     "tslib": "^2.4.0",
+    "uuid": "^10.0.0",
     "xlsx": "^0.17.0",
-    "zone.js": "~0.11.3",
-    "ng2-charts": "^2.2.3"
+    "zone.js": "~0.11.3"
   },
   "devDependencies": {
     "@angular-devkit/build-angular": "~0.1101.1",
