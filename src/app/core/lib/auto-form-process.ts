@@ -456,17 +456,16 @@ export class AutoFormProcess {
     else return false;
   }
 
-  public static checkDataRequirement(
-    data: object
-  ) {
+  public static checkDataRequirement(data: object) {
     let isValidData = true;
     const requiredFields = [];
     const invalidFields = [];
     for (const value of Object.values(data)) {
+      const type = typeof value.value;
+      const val = type === 'string' ? value.value?.trim() : value.value;
       if (
-        (value.required == 1 || value.required == 3) &&
-        ((typeof value.value != 'number' && !value.value) ||
-          (typeof value.value == 'number' && value.value == null))
+        (value.required === 1 || value.required === 3) &&
+        ((type !== 'number' && !val) || (type === 'number' && val == null))
       ) {
         isValidData = false;
         requiredFields.push(value.name);
@@ -474,7 +473,7 @@ export class AutoFormProcess {
 
       const errorMessage = AutoFormRegex.AutoValidate(
         value.regex,
-        value.value,
+        val,
         value.maxSize,
         value.minSize,
         value.maxValue,
@@ -508,7 +507,11 @@ export class AutoFormProcess {
     }
   }
 
-  public static showFieldErrors(returnData, toastrService: ToastrService, translateService: TranslateService) {
+  public static showFieldErrors(
+    returnData,
+    toastrService: ToastrService,
+    translateService: TranslateService
+  ) {
     const requiredFieldNames = returnData?.requiredFields?.join(', ');
     if (requiredFieldNames)
       toastrService.error(
