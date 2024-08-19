@@ -966,9 +966,9 @@ export const Constant = {
     LEGISLATION_DOC_01PCTN_DATA_CRUD: "LegislationDoc01PCTNData/{id}",
 
     // ApplicantDenounce
-    APPLICANT_DENOUNCE_LIST_PAGING: "Denouncer/listPaging?pageIndex={pageIndex}&pageSize={pageSize}&sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}",
-    APPLICANT_DENOUNCE_LIST: "Denouncer?sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}",
-    APPLICANT_DENOUNCE_CRUD: "Denouncer/{id}",
+    APPLICANT_DENOUNCE_LIST_PAGING: "ApplicantDenounce/listPaging?pageIndex={pageIndex}&pageSize={pageSize}&sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}",
+    APPLICANT_DENOUNCE_LIST: "ApplicantDenounce?sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}",
+    APPLICANT_DENOUNCE_CRUD: "ApplicantDenounce/{id}",
 
     // DenounceLetter
     DENOUNCE_LETTER_LIST_PAGING: "DenounceLetter/listPaging?pageIndex={pageIndex}&pageSize={pageSize}&sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}",
