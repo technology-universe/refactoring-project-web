@@ -11,6 +11,7 @@ export class DenounceService {
   mainApiUrl = environment.MAIN_API_URL;
   pbApiUrl = environment.PB_API_URL;
 
+
   constructor(
     private http: HttpClient,
     private _router: Router,
@@ -745,7 +746,7 @@ export class DenounceService {
     queryParams?: any
   ) {
     let url = this.mainApiUrl
-      .concat(Constant.VERIFICATION_TEAM_LIST_PAGING)
+      .concat(Constant.DENOUNCE_VERIFICATION_TEAM_LIST_PAGING)
       .replace('{pageIndex}', pageIndex?.toString())
       .replace('{pageSize}', pageSize?.toString())
       .replace('{sortBy}', sortBy)
@@ -778,7 +779,7 @@ export class DenounceService {
     queryParams?: any
   ) {
     let url = this.mainApiUrl
-      .concat(Constant.VERIFICATION_TEAM_LIST)
+      .concat(Constant.DENOUNCE_VERIFICATION_TEAM_LIST)
       .replace('{sortBy}', sortBy)
       .replace('{sortOrder}', sortOrder)
       .replace('{searchKey}', searchKey);
@@ -804,28 +805,28 @@ export class DenounceService {
 
   getVerificationTeam(id: string) {
     const url = this.mainApiUrl
-      .concat(Constant.VERIFICATION_TEAM_CRUD)
+      .concat(Constant.DENOUNCE_VERIFICATION_TEAM_CRUD)
       .replace('{id}', id);
     return this.http.get(url);
   }
 
   createVerificationTeam(data) {
     const url = this.mainApiUrl
-      .concat(Constant.VERIFICATION_TEAM_CRUD)
+      .concat(Constant.DENOUNCE_VERIFICATION_TEAM_CRUD)
       .replace('/{id}', '');
     return this.http.post(url, data);
   }
 
   updateVerificationTeam(id: string, data) {
     const url = this.mainApiUrl
-      .concat(Constant.VERIFICATION_TEAM_CRUD)
+      .concat(Constant.DENOUNCE_VERIFICATION_TEAM_CRUD)
       .replace('{id}', id);
     return this.http.put(url, data);
   }
 
   deleteVerificationTeam(id: string) {
     const url = this.mainApiUrl
-      .concat(Constant.VERIFICATION_TEAM_CRUD)
+      .concat(Constant.DENOUNCE_VERIFICATION_TEAM_CRUD)
       .replace('{id}', id);
     return this.http.delete(url);
   }
@@ -843,7 +844,7 @@ export class DenounceService {
     queryParams?: any
   ) {
     let url = this.mainApiUrl
-      .concat(Constant.VERIFICATION_MEMBER_LIST_PAGING)
+      .concat(Constant.DENOUNCE_VERIFICATION_MEMBER_LIST_PAGING)
       .replace('{pageIndex}', pageIndex?.toString())
       .replace('{pageSize}', pageSize?.toString())
       .replace('{sortBy}', sortBy)
@@ -876,7 +877,7 @@ export class DenounceService {
     queryParams?: any
   ) {
     let url = this.mainApiUrl
-      .concat(Constant.VERIFICATION_MEMBER_LIST)
+      .concat(Constant.DENOUNCE_VERIFICATION_MEMBER_LIST)
       .replace('{sortBy}', sortBy)
       .replace('{sortOrder}', sortOrder)
       .replace('{searchKey}', searchKey);
@@ -902,28 +903,28 @@ export class DenounceService {
 
   getVerificationMember(id: string) {
     const url = this.mainApiUrl
-      .concat(Constant.VERIFICATION_MEMBER_CRUD)
+      .concat(Constant.DENOUNCE_VERIFICATION_MEMBER_CRUD)
       .replace('{id}', id);
     return this.http.get(url);
   }
 
   createVerificationMember(data) {
     const url = this.mainApiUrl
-      .concat(Constant.VERIFICATION_MEMBER_CRUD)
+      .concat(Constant.DENOUNCE_VERIFICATION_MEMBER_CRUD)
       .replace('/{id}', '');
     return this.http.post(url, data);
   }
 
   updateVerificationMember(id: string, data) {
     const url = this.mainApiUrl
-      .concat(Constant.VERIFICATION_MEMBER_CRUD)
+      .concat(Constant.DENOUNCE_VERIFICATION_MEMBER_CRUD)
       .replace('{id}', id);
     return this.http.put(url, data);
   }
 
   deleteVerificationMember(id: string) {
     const url = this.mainApiUrl
-      .concat(Constant.VERIFICATION_MEMBER_CRUD)
+      .concat(Constant.DENOUNCE_VERIFICATION_MEMBER_CRUD)
       .replace('{id}', id);
     return this.http.delete(url);
   }

@@ -36,7 +36,7 @@ export class VerificationTeamManagementComponent implements OnInit {
 
   scrollbarConfig: PerfectScrollbarConfigInterface = { suppressScrollX: false };
 
-  objClassCode: string = 'VerificationTeam';
+  objClassCode: string = 'DenounceVerificationTeam';
   objClassSubCode: string = '';
   objFields: any[] = [];
 
