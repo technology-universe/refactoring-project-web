@@ -115,7 +115,7 @@ export class TableBusinessProcessComponent implements OnInit {
   handleGoToDetailPage(item) {
     const currentUrl = this._routerService.url?.split('?')?.[0];
     const DenouncePBDocProcStepId = item?.id;
-    const DenounceLetterId = item?.DenounceLetter?.id;
+    const DenounceLetterId = item?.denounceLetter?.id;
     this._routerService.navigate(
       [
         currentUrl,
@@ -191,7 +191,7 @@ export class TableBusinessProcessComponent implements OnInit {
 
             const assignDocs = [
               {
-                documentId: item?.DenounceLetter?.id,
+                documentId: item?.denounceLetter?.id,
                 nextProcStepLinkId: nextProcStepLinkId,
               },
             ];
