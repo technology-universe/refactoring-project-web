@@ -223,6 +223,7 @@ export class SearchWidgetComponent implements OnInit {
 
   handleKeyUpSearch($event) {
     this.searchKey = $event.search_string;
+    this.handleSubmitSearchAttributes();
   }
 
   handleOpenFilterPopup() {
