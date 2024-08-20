@@ -114,7 +114,7 @@ export class ImportExcelComponent implements OnInit {
       const ws: XLSX.WorkSheet = wb.Sheets[wsname];
       const data = XLSX.utils.sheet_to_json(ws);
       this.excelData = data;
-      this.excelData.shift();
+      // this.excelData.shift();
     };
   }
 
@@ -137,8 +137,7 @@ export class ImportExcelComponent implements OnInit {
       this.isShowLoading = false;
       let result = rs as ApiReturnModel;
       if (!this.authService.checkInvalidResponse(result)) {
-        if (result.data && result.data.data && (result.data.data.length === this.excelData.length)) this._resultModal.open(this.excelData, result.data, 1);
-        else this.toast.error(result.message);
+        this._resultModal.open(this.excelData, result.data, 1);
         this.onActionSuccess.emit();
         this.close();
       }

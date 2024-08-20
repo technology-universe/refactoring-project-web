@@ -58,7 +58,7 @@ export class ExportResultModalComponent implements OnInit {
     this.showingData = validExcelData.map((excelRow, index) => {
       const item = {
         index: index + 1,
-        result: resultData.data[index],
+        result: resultData?.data?.[index],
         ...excelRow,
       };
       return item;
