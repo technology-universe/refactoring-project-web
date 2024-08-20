@@ -258,7 +258,7 @@ export class MapService {
 
   public getCenterCoordinateOfPolygon(polygon: Polygon) {
     const coordinates = polygon.getCoordinates();
-    const turfPolygon = turf.polygon(coordinates);
+    const turfPolygon = turf.polygon(coordinates as any);
     const center = turf.centerOfMass(turfPolygon);
     const centerCoordinates = center.geometry.coordinates;
     return centerCoordinates;
@@ -657,7 +657,7 @@ export class MapService {
     type: DrawType
   ) {
     source?.refresh();
-    
+
     // if (!view || !source || !extent || !type) return;
     // if (source instanceof ImageSource) {
     //   source.refresh();

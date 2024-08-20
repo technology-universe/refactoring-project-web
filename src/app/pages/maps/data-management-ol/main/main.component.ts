@@ -79,6 +79,7 @@ import { ModelType } from '@app/shared/enums/model-type.enum';
 import { PopupEditorDynamicComponent } from '../reused-dynamic/popup-editor/popup-editor.component';
 import { StatusType } from '@app/shared/enums/status.type.enum';
 import { MainService } from '@app/core/services/main/main.service';
+import { environment } from '@env/environment';
 
 @Component({
   selector: 'app-main',
@@ -121,6 +122,11 @@ export class MainComponent implements AfterViewInit {
 
   //#region Constant
 
+  private readonly DEFAULT_ZOOM_RESOLUTION = !isNaN(
+    Number(environment.DEFAULT_ZOOM_RESOLUTION)
+  )
+    ? Number(environment.DEFAULT_ZOOM_RESOLUTION)
+    : 2;
   private readonly _PROVINCE_NAME = GlobalVariables.provinceName;
   private readonly _FUNC_MODULE_CODE = FuncModuleCode.FMITDA;
 
@@ -282,7 +288,7 @@ export class MainComponent implements AfterViewInit {
     this._registryMapEvent();
     this._registryBaseLayer();
     // this._getListLayer();
-    this._loadDataByGroup();
+    // this._loadDataByGroup();
     this._registryFunctionLayer();
     this._registryFunctionLayerEvent();
   }
@@ -412,7 +418,7 @@ export class MainComponent implements AfterViewInit {
   }
 
   private _registryBaseLayer() {
-    this._mapService.getWMTS(WMTSCapabilities => {
+    this._mapService.getWMTS((WMTSCapabilities) => {
       this._districtTileLayer = this._basicService.isActiveForVTU()
         ? this._mapService.initDistrictTileLayerByArcGisWMTSCapabilities(
             WMTSCapabilities
@@ -434,6 +440,7 @@ export class MainComponent implements AfterViewInit {
       // this._map.addLayer(this._wardTileLayer);
       this._map.addLayer(this._districtVectorImageLayer);
       this._map.addLayer(this._wardVectorImageLayer);
+      this._loadDataByGroup();
     });
   }
 
@@ -688,10 +695,21 @@ export class MainComponent implements AfterViewInit {
 
     const feature = features[0];
     const geometry = feature.getGeometry();
-    const coordinates = (geometry as Point | Polygon).getFirstCoordinate();
-    const maxResolution = this._singleHighlightLayer.getMaxResolution();
-    const zoom = this._view.getZoomForResolution(maxResolution);
-    this._mapService.goTo(this._view, coordinates, Math.ceil(zoom));
+
+    if (geometry instanceof Point) {
+      const coordinates = geometry.getCoordinates();
+      const resolution = this.DEFAULT_ZOOM_RESOLUTION;
+      const zoom = this._view.getZoomForResolution(resolution);
+      this._mapService.goTo(this._view, coordinates, Math.ceil(zoom));
+    }
+
+    if (geometry instanceof Polygon) {
+      const extent = geometry.getExtent();
+      const center = this._mapService.getCenterCoordinateOfPolygon(geometry);
+      const resolution = this._view.getResolutionForExtent(extent);
+      const zoom = this._view.getZoomForResolution(resolution);
+      this._mapService.goTo(this._view, center, Math.ceil(zoom));
+    }
   }
 
   handleOpenSummaryModal($event) {
@@ -1043,7 +1061,7 @@ export class MainComponent implements AfterViewInit {
           const geometry = event.feature.getGeometry();
           const point = geometry as Point;
           const coordinate = point.getCoordinates();
-          const maxResolution = this._singleHighlightLayer.getMaxResolution();
+          const maxResolution = this.DEFAULT_ZOOM_RESOLUTION;
           const zoom = this._view.getZoomForResolution(maxResolution);
           this._mapService.goTo(this._view, coordinate, Math.ceil(zoom));
 
@@ -1101,8 +1119,8 @@ export class MainComponent implements AfterViewInit {
           const polygon = geometry as Polygon;
           const coordinatesArray = polygon.getCoordinates();
           const extent = polygon.getExtent();
-          const maxResolution = this._singleHighlightLayer.getMaxResolution();
-          const zoom = this._view.getZoomForResolution(maxResolution);
+          const resolution = this._view.getResolutionForExtent(extent);
+          const zoom = this._view.getZoomForResolution(resolution);
           const centerCoordinate =
             this._mapService.getCenterCoordinateOfPolygon(polygon);
           this._mapService.goTo(this._view, centerCoordinate, Math.ceil(zoom));
@@ -1205,8 +1223,8 @@ export class MainComponent implements AfterViewInit {
             const lineString = geometry as LineString;
             const coordinatesArray = lineString.getCoordinates();
             const extent = lineString.getExtent();
-            const maxResolution = this._singleHighlightLayer.getMaxResolution();
-            const zoom = this._view.getZoomForResolution(maxResolution);
+            const resolution = this._view.getResolutionForExtent(extent);
+            const zoom = this._view.getZoomForResolution(resolution);
             const centerCoordinate =
               this._mapService.getCenterCoordinate(extent);
             this._mapService.goTo(
@@ -1566,10 +1584,21 @@ export class MainComponent implements AfterViewInit {
     singleHighlightSource.addFeature(feature);
 
     const geometry = feature.getGeometry();
-    const coordinates = (geometry as Point | Polygon).getFirstCoordinate();
-    const maxResolution = this._singleHighlightLayer.getMaxResolution();
-    const zoom = this._view.getZoomForResolution(maxResolution);
-    this._mapService.goTo(this._view, coordinates, Math.ceil(zoom));
+
+    if (geometry instanceof Point) {
+      const coordinates = geometry.getCoordinates();
+      const resolution = this.DEFAULT_ZOOM_RESOLUTION;
+      const zoom = this._view.getZoomForResolution(resolution);
+      this._mapService.goTo(this._view, coordinates, Math.ceil(zoom));
+    }
+
+    if (geometry instanceof Polygon) {
+      const extent = geometry.getExtent();
+      const center = this._mapService.getCenterCoordinateOfPolygon(geometry);
+      const resolution = this._view.getResolutionForExtent(extent);
+      const zoom = this._view.getZoomForResolution(resolution);
+      this._mapService.goTo(this._view, center, Math.ceil(zoom));
+    }
   }
 
   handleZoom($event) {
@@ -2762,8 +2791,8 @@ export class MainComponent implements AfterViewInit {
 
   private _zoomToFeatureByExtent(extent) {
     if (!extent) return;
-    const maxResolution = this._singleHighlightLayer.getMaxResolution();
-    const zoom = this._view.getZoomForResolution(maxResolution);
+    const resolution = this._view.getResolutionForExtent(extent);
+    const zoom = this._view.getZoomForResolution(resolution);
     this._mapService.goTo(this._view, extent, Math.ceil(zoom));
   }
 
