@@ -656,6 +656,7 @@ export class MapService {
     extent: number[],
     type: DrawType
   ) {
+    if (source instanceof TileSource) source.clear();
     source?.refresh();
 
     // if (!view || !source || !extent || !type) return;
