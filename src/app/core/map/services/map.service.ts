@@ -1254,14 +1254,14 @@ export class MapService {
     const layers = url.searchParams.get('LAYERS');
     if (layers === '') {
       imageTile.getImage()['src'] = this.BLANK_IMAGE_BASE64;
-      return;
     } else {
-      const browserType = this.basicService.detectBrowser();
-      if (!browserType.startsWith('Chrome') && !browserType.startsWith('Edg')) {
-        imageTile.getImage()['src'] = src + '&seq=' + new Date().getTime();
-      } else {
-        imageTile.getImage()['src'] = src;
-      }
+      imageTile.getImage()['src'] = src + '&seq=' + new Date().getTime();
+      // const browserType = this.basicService.detectBrowser();
+      // if (!browserType.startsWith('Chrome') && !browserType.startsWith('Edg')) {
+      //   imageTile.getImage()['src'] = src + '&seq=' + new Date().getTime();
+      // } else {
+      //   imageTile.getImage()['src'] = src;
+      // }
     }
   }
 
