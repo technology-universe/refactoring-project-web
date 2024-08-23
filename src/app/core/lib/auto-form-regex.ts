@@ -22,6 +22,8 @@ export class AutoFormRegex {
         return this.IntegerValidate(value, maxValue, minValue);
       case RegexType.NUM_DEC:
         return this.DecimalValidate(value, maxValue, minValue);
+      case RegexType.URL:
+        return this.URLValidate(value);
       default:
         return null;
     }
@@ -64,6 +66,18 @@ export class AutoFormRegex {
         return " không hợp lệ. (Gợi ý: Chỉ chứa chữ (bao gồm in hoa và thường), số và các ký tự '_', '-', '(', ')', '.', ',', ';', '/', ''')";
       }
       return null;
+    }
+  }
+
+  public static URLValidate(value){
+    if (!value) return;
+    
+    const errorMessage = ' phải là chuỗi kiểu đường dẫn URL!';
+    try {
+      const url = new URL(value);
+      return !url ? errorMessage : null;
+    } catch (error) {
+      return errorMessage;
     }
   }
 

@@ -9,5 +9,6 @@ export enum RegexType {
   NUM_DEC = "DECIMAL",
   DATE = "DATE",
   DATE_TIME = "DATE_TIME",
+  URL = "URL",
   NONE = ""
 }
