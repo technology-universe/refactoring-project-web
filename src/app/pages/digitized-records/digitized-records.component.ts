@@ -14,7 +14,10 @@ import { ViewRecordComponent } from './reused/view-record/view-record.component'
 import { DataOld, department } from './share/modal/model';
 import { ServiceDigitizedRecordsService } from './share/service/service-digitized-records.service';
 import { ConfirmModalComponent } from '@reused/confirm-modal/confirm-modal.component';
-import { LayerListModel } from '@shared/models/layerlist.model';
+import {
+  LayerGroupModel,
+  LayerListModel,
+} from '@shared/models/layerlist.model';
 import { LayerListService } from '@core/services/layerlist/layerlist.service';
 import { UserPermissionService } from '@core/services/permission/services/user-permission.service';
 import { PermissionType } from '@core/services/permission/enums/permission.enum';
@@ -27,6 +30,12 @@ import {
   ObjClassModel,
   ObjectFieldModel,
 } from '@app/shared/models/main.model';
+import { DynamicByAreaService } from '@app/core/services/dynamic/dynamic-by-area.service';
+import { StatusType } from '@app/shared/enums/status.type.enum';
+import { TableStatus } from '@app/shared/enums/table-status.enum';
+import { ModelType } from '@app/shared/enums/model-type.enum';
+import { ProvinceCode } from '@app/shared/enums/province-code.enum';
+import { environment } from '@env/environment';
 
 @Component({
   selector: 'app-digitized-records',
@@ -145,7 +154,8 @@ export class DigitizedRecordsComponent implements OnInit {
     private _routerService: Router,
     private _activatedRoute: ActivatedRoute,
     private _basicService: BasicService,
-    private _mainService: MainService
+    private _mainService: MainService,
+    private _dynamicByAreaService: DynamicByAreaService
   ) {
     this._activatedRoute.queryParams.subscribe((data) => {
       this.page = data.docPage ? parseInt(data.docPage) : 1;
@@ -167,7 +177,9 @@ export class DigitizedRecordsComponent implements OnInit {
 
   ngOnInit(): void {
     this.loadData();
-    this._loadLayerList();
+    environment.PROVINCE_CODE === ProvinceCode.STG
+      ? this._loadDataByGroup()
+      : this._loadLayerList();
     this._loadListObjField();
   }
 
@@ -226,7 +238,12 @@ export class DigitizedRecordsComponent implements OnInit {
   }
 
   handleGoToCreatePage() {
-    this._routerService.navigate(['/digitized-records/create'], {queryParams: {objClassCode: this.objClassCode,businessCode: this.businessCode}});
+    this._routerService.navigate(['/digitized-records/create'], {
+      queryParams: {
+        objClassCode: this.objClassCode,
+        businessCode: this.businessCode,
+      },
+    });
   }
 
   handleChangeTab($event) {
@@ -238,6 +255,76 @@ export class DigitizedRecordsComponent implements OnInit {
   //#endregion
 
   //#region Data
+
+  private _loadDataByGroup() {
+    const sortBy = 'seqNum';
+    const sortOrder = 'asc';
+    const code = '';
+    const subCode = '';
+    const modelType = ModelType.Static;
+
+    this._dynamicByAreaService
+      .getListObjectClassByGroup(
+        sortBy,
+        sortOrder,
+        code,
+        subCode,
+        'FMITDA,FMITDAE',
+        modelType
+      )
+      .subscribe(
+        (rs) => {
+          const result = rs as ApiReturnModel;
+          if (result.code == 0) {
+            let layerGroupData = result.data as LayerGroupModel[];
+            layerGroupData.sort((g1, g2) =>
+              g1.seqNum > g2.seqNum ? 1 : g1.seqNum < g2.seqNum ? -1 : 0
+            );
+            layerGroupData = layerGroupData.filter(
+              (layerGroup) =>
+                layerGroup.show === undefined || layerGroup.show === '1'
+            );
+            for (const group of layerGroupData) {
+              group.childrend = group.childrend.filter(
+                (layer) => layer?.status?.code === StatusType.Show
+              );
+              group.childrend.sort((g1, g2) =>
+                g1.seqNumInGroup > g2.seqNumInGroup
+                  ? 1
+                  : g1.seqNumInGroup < g2.seqNumInGroup
+                  ? -1
+                  : 0
+              );
+            }
+            const layers = [].concat.apply(
+              [],
+              layerGroupData.map((group) => group.childrend)
+            );
+
+            this._listLayers = layers.filter(
+              (layer) =>
+                layer?.tableStatus?.code === TableStatus.CreatedAndUpdated &&
+                layer?.status?.code === StatusType.Show
+            );
+
+            this.objClass = this._listLayers.find(
+              (layer) =>
+                (layer.code === this.objClassCode &&
+                  layer.subCode === this.objSubClassCode) ||
+                layer.code === this.objClassCode
+            );
+
+            if (this.objClass) {
+              this._loadListBaseEnt();
+            } else if (!this._authService.checkInvalidResponse(result))
+              this._toastService.error(result.message);
+          }
+        },
+        (error) => {
+          this._toastService.error(error.message);
+        }
+      );
+  }
 
   private _loadLayerList() {
     this._layerListService
