@@ -13,6 +13,19 @@
                     <div class="pr-5 pl-5">
                             <div *ngIf="childFields" class="popup-content">
                                 <auto-form [data]="_returnData" [isCreatePage]="isCreateModal" (onFormChange)="onFormChange($event)"></auto-form>
+                                <div *ngIf="this.fileType.includes('Postinspec')" class="row popup-row align-items-center">
+                                    <div class="col-5 p-1">
+                                        <span
+                                            class="popup-content-title font-weight-bold">Tệp đính kèm:</span>
+                                    </div>
+                                    <div class="col-6 p-1">
+                                        <span class="ml-4">{{fileInfoUploaded.length}} {{'global_view_uploaded_file' |
+                                            translate}}</span>
+                                        <button (click)="openUploadFileModal()" class="btn btn-icon text-info"
+                                            title="{{'digitized-records_upload_file' | translate}}"><em
+                                                class="mdi mdi-upload"></em></button>
+                                    </div>
+                                </div>
                                 <ng-container *ngIf="isShowMap">
                                     <div class="row">
                                         <div class="col-5 p-1">
@@ -42,3 +55,6 @@
         <button class="btn btn-secondary p-2 ml-2" (click)="modal.close('Save click')"><span class="mdi mdi-cancel"></span> {{'global_cancel' | translate}}</button>
     </div>
   </ng-template>
+
+  <file-upload-modal-v2 [fileType]="fileType" [type]="'office'" [fileData]="fileInfoUploaded" [multiple]="false"
+  (submit)="updateURL($event)"></file-upload-modal-v2>

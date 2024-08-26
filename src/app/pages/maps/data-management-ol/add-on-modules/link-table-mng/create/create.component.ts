@@ -13,6 +13,8 @@ import { MapService } from '@app/core/map/services/map.service';
 import { DrawType } from '@app/core/map/enums/drawType';
 import { Basic } from '@app/core/lib/basic';
 import { ObjectFieldShowType } from '@app/shared/enums/object-field-show-type.enum';
+import { FileUploadModalV2Component } from '@app/reused/file-upload-modal-v2/file-upload-modal.component';
+import { FilesUploadModel } from '@app/reused/shared/models/reused.model';
 
 @Component({
   selector: 'action-link-table',
@@ -64,6 +66,13 @@ export class CreateComponent implements OnInit {
   mapClicked: MapClickedModel = new MapClickedModel;
   _returnData: object = {};
 
+  @ViewChild(FileUploadModalV2Component) _uploadFileModal: FileUploadModalV2Component;
+  modalTitle: string = "Tải tập tin";
+  title: string = "";
+  subTitle: string = "";
+  fileInfoUploaded: FilesUploadModel[] = [];
+  fileType: string = ""
+
   constructor(
     private modalService: NgbModal,
     private toast: ToastrService,
@@ -81,6 +90,8 @@ export class CreateComponent implements OnInit {
 
   open(data: ChildTableModel, actionType: string, actionData: any, parent: any) {
     this.parent = parent;
+    
+    this.fileType = data.code
 
     const parentCode = parent.parentData.code;
     const parentBusinessCode = parent.parentData.businessCode;
@@ -132,6 +143,8 @@ export class CreateComponent implements OnInit {
   }
 
   checkActionType(actionType) {
+    this.fileInfoUploaded = []
+
     if (actionType == "create") {
       this.isCreateModal = true;
       this.notShowingField = this.notShowingFieldCreate;
@@ -141,6 +154,15 @@ export class CreateComponent implements OnInit {
       this.notShowingField = this.notShowingFieldUpdate;
       this.isCreateModal = false;
       if (this.showingData) this.updateDataId = this.showingData.id;
+      if (this.fileType.includes("Postinspec") && this.showingData?.fileURL){
+        this.fileInfoUploaded.push({
+          downloadFileURI: this.showingData.fileURL,
+          fileName: this.showingData.fileName,
+          name: this.showingData.fileName,
+          type: this.showingData.fileType,
+          fileSize: this.showingData.fileSize,
+        });
+      }
     }
     this.getCurrentObjClass(this.childData.code, this.childData.subCode);
     this.getLayerFields(this.childData.code, this.childData.subCode);
@@ -250,6 +272,15 @@ export class CreateComponent implements OnInit {
         }
       }
       
+      if (this.fileType.includes("Postinspec")){
+        if (this.fileInfoUploaded[0]){
+          data["FileName"] = this.fileInfoUploaded[0].fileName
+          data["FileSize"] = this.fileInfoUploaded[0].fileSize.toString()
+          data["FileType"] = this.fileType
+          data["FileURL"] = this.fileInfoUploaded[0].downloadFileURI
+        }
+      }
+      
       if (this.isCreateModal) {
         data[this.censorshipStatusCodeSub] = '1';
         this.create(data)
@@ -339,6 +370,14 @@ export class CreateComponent implements OnInit {
   isDisabled() {
     const requirementData = AutoFormProcess.checkDataRequirement(this._returnData);
     return !requirementData.isValid || (this.childData.code === 'IndustrialClusterEnt' && !this.coords);
+  }
+
+  openUploadFileModal() {
+    this._uploadFileModal.open(this.modalTitle, this.title, this.subTitle);
+  }
+
+  updateURL($event) {
+    this.fileInfoUploaded = [...$event];
   }
   //#endregion
 }

@@ -22,6 +22,7 @@ import { ReportConfirmService } from '@app/pages/report-form/shared/services/rep
 import { RefuseModalComponent } from './refuse-modal/refuse-modal.component';
 import { DecimalPipe } from '@angular/common';
 import { ObjectFieldShowType } from '@app/shared/enums/object-field-show-type.enum';
+import { saveAs } from 'file-saver';
 
 @Component({
   selector: 'link-table-mng',
@@ -399,6 +400,14 @@ export class LinkTableMngComponent implements OnInit {
 
   openDetailModal(){
     this._detailModal.open(this.childData, this.parentData)
+  }
+
+  downloadFile(row) {
+    if (row.fileName){
+      saveAs(row.fileURL, row.fileName);
+    } else {
+      this.toast.error(this.translate.instant("global_attach_file_not_found"));
+    }
   }
   //#endregion
 }
