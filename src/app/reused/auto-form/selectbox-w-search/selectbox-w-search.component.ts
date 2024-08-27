@@ -153,7 +153,9 @@ export class SelectboxSingleChoiceSearchComponent implements OnInit {
     this._fieldsService.getSelectboxForPopupEditor(this.url).subscribe((rs) => {
       let result = rs as ApiReturnModel;
       if (result.code == 0) {
-        this.dropdownData = result.data;
+        this.dropdownData = result.data?.map((item) =>
+          this.flatNestedObject(item)
+        );
 
         this.showingData = this.valueAll
           ? [this.itemAllValue, ...this.dropdownData]
@@ -173,6 +175,7 @@ export class SelectboxSingleChoiceSearchComponent implements OnInit {
             element?.[this.field?.valueField] == this.currentValue
         );
         this.title = selectedItem?.name ?? selectedItem?.Name ?? this.title;
+        this.onSelect.emit(selectedItem);
       }
     });
   }
@@ -207,6 +210,24 @@ export class SelectboxSingleChoiceSearchComponent implements OnInit {
       }
     );
     return yearsList;
+  }
+
+  flatNestedObject(object) {
+    return Object.assign(
+      {},
+      ...(function _flatten(o, parentKey) {
+        return [].concat(
+          ...Object.keys(o).map((k) => {
+            const validKey = parentKey ? parentKey + '_' + k : k;
+            const result =
+              typeof o[k] === 'object'
+                ? _flatten(o[k], validKey)
+                : { [validKey]: o[k] };
+            return result;
+          })
+        );
+      })(object)
+    );
   }
 
   //#endregion

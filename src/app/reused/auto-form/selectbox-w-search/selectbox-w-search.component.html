@@ -1,5 +1,5 @@
 <p-dropdown
-  [options]="showingDataByGroup"
+  [options]="headerFields?.length > 0 ? showingDataByGroup : showingData"
   [optionValue]="valueField"
   [(ngModel)]="currentValue"
   [placeholder]="placeholder"
@@ -12,7 +12,7 @@
   [showClear]="currentValue"
   [appendTo]="'body'"
   [baseZIndex]="100000"
-  [group]="true"
+  [group]="headerFields?.length > 0"
   class="singleselect-custom-virtual-scroll"
   (onChange)="handleSelectRow($event)"
 >
@@ -22,7 +22,9 @@
         <tr style="display: flex; gap: 10px">
           <th
             *ngFor="let header of group.headers"
-            style="width: min(120px, 100%)"
+            [ngStyle]="{
+              width: group.headers?.length > 1 ? 'min(120px, 100%)' : ''
+            }"
           >
             {{ header }}
           </th>
@@ -50,7 +52,10 @@
           <tr style="display: flex; gap: 10px">
             <td
               *ngFor="let displayField of displayFields"
-              style="width: min(120px, 100%)"
+              [ngStyle]="{
+                width: displayFields?.length > 1 ? 'min(120px, 100%)' : ''
+              }"
+              style="text-wrap: balance"
             >
               {{ data[displayField] ? data[displayField] : data?.Name }}
             </td>

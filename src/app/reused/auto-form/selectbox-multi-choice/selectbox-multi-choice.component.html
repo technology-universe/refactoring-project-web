@@ -1,21 +1,42 @@
 <p-multiSelect
   #multipleDropdownData
-  [options]="filterDropdownData"
+  [options]="headerFields?.length > 0 ? showingDataByGroup : filterDropdownData"
   [showToggleAll]="true"
   [(ngModel)]="currentValue"
   [virtualScroll]="true"
   [optionValue]="valueField"
   [filterBy]="filterFields"
   [filter]="true"
-  [itemSize]="34"
   [styleClass]="'w-100'"
   [disabled]="disabled"
+  [appendTo]="'body'"
+  [baseZIndex]="100000"
+  [group]="headerFields?.length > 0"
   defaultLabel="{{ currentValue?.length ? currentValue?.length : 0 }}{{
     'popup-editor-multi_select_title' | translate
   }}"
   class="multiselect-custom-virtual-scroll"
   (onChange)="handleCheckRow($event)"
+  display="chip"
 >
+  <ng-template let-group pTemplate="group">
+    <table *ngIf="group.headers?.length > 0" class="table table-borderless">
+      <thead class="bg-secondary">
+        <tr style="display: flex; gap: 10px">
+          <th style="width: 47.2px"></th>
+          <th
+            *ngFor="let header of group.headers"
+            [ngStyle]="{
+              width: group.headers?.length > 1 ? 'min(120px, 100%)' : ''
+            }"
+          >
+            {{ header }}
+          </th>
+        </tr>
+      </thead>
+    </table>
+  </ng-template>
+
   <ng-template let-value pTemplate="selectedItems">
     <span
       class="text-overflow pl-09"
@@ -26,20 +47,31 @@
       }}{{ 'popup-editor-multi_select_title' | translate }}</span
     >
   </ng-template>
+
   <ng-template let-item pTemplate="item">
-    <div class="row ml-2 dropdown-items w-100 align-items-center flex-nowrap">
-      <ng-container *ngFor="let displayField of displayFields">
-        <span class="item-content" title="{{ item[displayField] }}">{{
-          item[displayField]
-        }}</span>
-      </ng-container>
-    </div>
+    <table class="table table-borderless">
+      <tbody>
+        <tr style="display: flex; gap: 10px">
+          <td
+            *ngFor="let displayField of displayFields"
+            [ngStyle]="{
+              width: displayFields?.length > 1 ? 'min(120px, 100%)' : ''
+            }"
+            style="text-wrap: balance"
+          >
+            {{ item[displayField] ? item[displayField] : item?.Name }}
+          </td>
+        </tr>
+      </tbody>
+    </table>
   </ng-template>
+
   <ng-template pTemplate="empty">
     <em class="font-8 not-found-content">{{
       'global_not-found' | translate
     }}</em>
   </ng-template>
+
   <ng-template pTemplate="emptyfilter">
     <em class="font-8 not-found-content">{{
       'global_not-found' | translate

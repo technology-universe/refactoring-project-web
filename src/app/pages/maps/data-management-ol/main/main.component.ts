@@ -2644,6 +2644,7 @@ export class MainComponent implements AfterViewInit {
         if (_value.value) {
           obj[key] = {
             code: _value.value,
+            ..._value.object,
           };
         } else {
           obj[key] = null;
@@ -2652,7 +2653,9 @@ export class MainComponent implements AfterViewInit {
         _value.type == 'ArrayObjType' &&
         _value.componentUi == 'Combobox(MultiChoice)'
       ) {
-        if (_value.value) {
+        if (_value.objects) {
+          obj[key] = _value.objects;
+        } else if (_value.value) {
           let stringArr = _value.value as string[];
           let arr = [];
           for (let i of stringArr) {

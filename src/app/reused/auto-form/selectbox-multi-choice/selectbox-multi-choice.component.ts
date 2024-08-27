@@ -39,8 +39,10 @@ export class SelectboxMultiChoiceComponent implements OnInit {
   @Input() valueField: string;
   @Input() filterFields: string;
   @Input() displayFields: string[];
+  @Input() headerFields: string[];
 
   @Output() onSelect = new EventEmitter<any>();
+  @Output() onSelectObject = new EventEmitter<any>();
 
   //#endregion
 
@@ -54,6 +56,7 @@ export class SelectboxMultiChoiceComponent implements OnInit {
 
   dropdownData: any = [];
   filterDropdownData: any = [];
+  showingDataByGroup: any = [];
 
   //#endregion
 
@@ -104,6 +107,11 @@ export class SelectboxMultiChoiceComponent implements OnInit {
   handleCheckRow($event) {
     const data = $event.value;
     this.onSelect.emit(data);
+
+    const selectedItems = this.dropdownData.filter((element) =>
+      data.includes(element?.[this.valueField])
+    );
+    this.onSelectObject.emit(selectedItems);
   }
 
   //#endregion
@@ -116,8 +124,22 @@ export class SelectboxMultiChoiceComponent implements OnInit {
       .subscribe((rs) => {
         const result = rs as ApiReturnModel;
         if (result.code == 0) {
-          this.dropdownData = result.data;
-          this.filterDropdownData = result.data;
+          this.dropdownData = result.data?.map((item) =>
+            this.flatNestedObject(item)
+          );
+          this.filterDropdownData = this.dropdownData;
+
+          this.showingDataByGroup = [
+            {
+              headers: this.headerFields,
+              items: this.dropdownData,
+            },
+          ];
+
+          const selectedItems = this.dropdownData.filter((element) =>
+            this.currentValue.includes(element?.[this.valueField])
+          );
+          this.onSelectObject.emit(selectedItems);
         }
       });
   }
@@ -152,6 +174,24 @@ export class SelectboxMultiChoiceComponent implements OnInit {
   showingCodeOrBusiCode(data) {
     const code = data.businessCode ? data.businessCode : data.code;
     return code;
+  }
+
+  flatNestedObject(object) {
+    return Object.assign(
+      {},
+      ...(function _flatten(o, parentKey) {
+        return [].concat(
+          ...Object.keys(o).map((k) => {
+            const validKey = parentKey ? parentKey + '_' + k : k;
+            const result =
+              typeof o[k] === 'object'
+                ? _flatten(o[k], validKey)
+                : { [validKey]: o[k] };
+            return result;
+          })
+        );
+      })(object)
+    );
   }
 
   //#endregion

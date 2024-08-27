@@ -815,5 +815,13 @@ export class PopupEditorComponent implements OnInit {
     }
   }
 
+  onSelect($event, item) {
+    const valueField = item?.value?.valueField;
+    item.value.object = $event;
+    item.value.value = $event
+      ? $event?.[valueField] ?? $event.code ?? $event.Code
+      : $event;
+  }
+
   //#endregion
 }
