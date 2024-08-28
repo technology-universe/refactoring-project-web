@@ -36,6 +36,7 @@ export class SelectboxSingleChoiceSearchComponent implements OnInit {
   }
 
   @Output() onSelect = new EventEmitter<any>();
+  @Output() onSelectObject = new EventEmitter<any>();
 
   //#endregion
 
@@ -122,11 +123,13 @@ export class SelectboxSingleChoiceSearchComponent implements OnInit {
     const data = $event?.value;
     if (this.valueAll && this.itemAllValue.code === data) {
       this.onSelect.emit(this.itemAllValue);
+      this.onSelectObject.emit(this.itemAllValue);
       return;
     }
 
     if (!data) {
       this.onSelect.emit(data);
+      this.onSelectObject.emit(data);
       return;
     }
 
@@ -134,6 +137,7 @@ export class SelectboxSingleChoiceSearchComponent implements OnInit {
       (element) => element?.[this.valueField] === data
     );
     this.onSelect.emit(selectedItem);
+    this.onSelectObject.emit(selectedItem);
   }
 
   //#endregion
@@ -175,7 +179,7 @@ export class SelectboxSingleChoiceSearchComponent implements OnInit {
             element?.[this.field?.valueField] == this.currentValue
         );
         this.title = selectedItem?.name ?? selectedItem?.Name ?? this.title;
-        this.onSelect.emit(selectedItem);
+        this.onSelectObject.emit(selectedItem);
       }
     });
   }
