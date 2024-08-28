@@ -1844,10 +1844,11 @@ export class MainComponent implements AfterViewInit {
 
   //#region change type
   openZoningForm() {
-    const layer = this.sortedListLayers.find(element => element.tileLayer?.getVisible());
-    if (this._layerlist.getSelectedLayers().length === 1) {
-      this.openLayerForm(layer.code, layer.subCode);
-    } else if (this._layerlist.getSelectedLayers().length === 0) {
+    const selectedLayerIds = this._layerlist.getSelectedLayers();
+    if (selectedLayerIds?.length === 1) {
+      const layer = this.sortedListLayers.find(element => selectedLayerIds.includes(element.id));
+      if (layer) this.openLayerForm(layer.code, layer.subCode);
+    } else if (selectedLayerIds?.length === 0) {
       this.toast.warning(this.translate.instant("zoning-management-chose-no-layer"));
     } else {
       this.toast.warning(this.translate.instant("zoning-management-chose-many-layer"));
