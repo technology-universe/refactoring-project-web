@@ -7,6 +7,7 @@ import { TranslateService } from "@ngx-translate/core";
 import { Constant as ContantDepartment } from "@app/core/constant/api-main/Constant";
 import { LayerConstant } from "@core/constant/api-main/Layer_Constant";
 import { BusiProcConstant } from "@app/core/constant/api-main/BusiProcConstant";
+import { isSTG } from '@app/core/lib/check-province-code';
 
 @Injectable({
   providedIn: "root",
@@ -19,7 +20,7 @@ export class ServiceDigitizedRecordsService {
   }
   systemApiUrl = environment.SYSTEM_API_URL;
   mainApiUrl = environment.MAIN_API_URL;
-  pbApiUrl = environment.PB_API_URL;
+  pbApiUrl = isSTG ? environment.MAIN_API_URL : environment.PB_API_URL;
   reportAPI = environment.REPORT_API_URL;
   catApiUrl = environment.CAT_API_URL;
 
