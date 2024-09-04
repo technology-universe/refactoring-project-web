@@ -13,6 +13,12 @@ export class ExtendedManagementService {
   itdApiUrl = environment.ITD_API_URL;
 
   constructor(private http: HttpClient) { }
+  getEnterprisePromotionRegistrationById(id: string){
+    const url = this.itdApiUrl.concat(LayerConstant.ENTERPRISE_PROMOTION_REGISTRATION_GET_DETAIL_BY_ID).replace("{id}", id);
+
+    return this.http.get(url);
+  }
+
   //#region BaseEnt
   getAllBaseEnt(){
     let url = this.itdApiUrl.concat(LayerConstant.BASE_ENT_GET_LIST).replace("objClassCode={layer_code}&objClassSubCode={layer_subCode}&", "");
@@ -28,7 +34,7 @@ export class ExtendedManagementService {
     let url = this.itdApiUrl.concat(LayerConstant.BASE_ENT_GET_LIST).replace("{layer_code}", layerCode);
     if (layerSubCode) url = url.replace("{layer_subCode}", layerSubCode);
     else url = url.replace("&objClassSubCode={layer_subCode}", "");
-    
+
     return this.http.get(url);
   }
 
@@ -54,7 +60,7 @@ export class ExtendedManagementService {
 
   getBaseEntByBusinessCode(businessCode: string){
     const url = this.itdApiUrl.concat(LayerConstant.BASE_ENT_GET_DETAIL_BY_BUSINESS_CODE).replace("{businessCode}", businessCode);
-    
+
     return this.http.get(url);
   }
   //#endregion
@@ -92,7 +98,7 @@ export class ExtendedManagementService {
 
     if (layerSubCode) url = url.replace("{layer_subCode}", layerSubCode);
     else url = url.replace("/{layer_subCode}", "");
-    
+
     return this.http.get(url);
   }
   //#endregion
@@ -116,7 +122,7 @@ export class ExtendedManagementService {
 
     if (layerSubCode) url = url.replace("{layer_subCode}", layerSubCode);
     else url = url.replace("/{layer_subCode}", "");
-    
+
     return this.http.get(url);
   }
 
@@ -124,16 +130,16 @@ export class ExtendedManagementService {
     let url = this.itdApiUrl.concat(LayerConstant.LAYER_GET_LIST_DATA_BY_CODE)
       .replace("{layer_code}", layerCode)
       .replace("{code}", code);
-    
+
     if (layerSubCode) url = url.replace("{layer_subCode}", layerSubCode);
     else url = url.replace("/{layer_subCode}", "");
-    
+
     return this.http.get(url);
   }
   exportExcel(isDetail : boolean) {
     const url = this.itdApiUrl.concat(InspectionConstant.EXPORTEXCEL_INSPECTION_MANAGEMENT)
                                         .replace("{isDetail}", "" + isDetail);
-                                
+
     return this.http.get(url, { responseType: 'blob' } );
 }
   ///#endregion

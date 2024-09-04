@@ -53,7 +53,7 @@ export class CompositeComponent implements OnInit {
   sortOrder: string = 'desc';
 
   // delete modal
-  title: string = 'letter_management-letter_applicant_management-delete-title';
+  title: string = 'receiving_citizens-composite-delete-title';
   subTitle: string = 'letter_management-letter_applicant_management-delete-content';
   modalType: string = 'delete';
 

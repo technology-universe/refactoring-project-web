@@ -1186,6 +1186,7 @@
     "schedule-day_off_delete_success": "Xóa lịch nghỉ thành công",
     "schedule-day_off_invalid_input_start_stop": "Ngày bắt đầu và ngày kết thúc không hợp lệ (Gợi ý: Ngày kết thúc không thể diễn ra trước ngày bắt đầu)",
 
+    "extended-management-menu_enterprise_promotion_registration": "Doanh nghiệp đăng ký khuyến mại",
     "extended-management-info_detail": "Thông tin chi tiết",
     "extended-management-info_detail-inspection": "Thông tin chi tiết thanh tra - kiểm tra",
     "extended-management-info_detail-cleaner_ent": "Thông tin chi tiết cơ sở sản xuất sạch hơn",
@@ -4310,5 +4311,8 @@
 
     "denounce_management-resolving_decision_management-page-title": "Quản lý quyết định giải quyết",
 
-    "denounce_management-document_management-page-title": "Chi tiết hồ sơ tố cáo"
+    "denounce_management-document_management-page-title": "Chi tiết hồ sơ tố cáo",
+
+    "receiving_citizens-composite-delete-title": "Xác nhận xóa biểu mẫu 01/TCD",
+    "enterprise_promotion_registration_short_name": "Tên viết tắt"
 }

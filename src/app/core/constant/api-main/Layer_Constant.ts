@@ -88,7 +88,7 @@ export const LayerConstant = {
     OBJ_TYPE_GET_LIST_BY_OBJ_CLASSS: "ObjType/byObjClass/{objClass}?searchKey={searchKey}",
     GET_LIST_SAMPLE_CERTIFICATE:"ManageCertSample",
     IMPORT_CERT_SAMPLE: "ManageCertSample/import",
-    
+
     MENU_CRUD: "menu",
     MENU_ACTIVE: "menu/hide",
     MENU_LIST_TREE: "menu/listtree",
@@ -140,4 +140,7 @@ export const LayerConstant = {
     INDUSTRIAL_CLUSTER_ENT_GET_LIST: "IndustrialClusterEnt?sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}",
     INDUSTRIAL_CLUSTER_ENT_CRUD: "IndustrialClusterEnt/{id}",
     INDUSTRIAL_CLUSTER_ENT_GET_LIST_BY_CODE: 'IndustrialClusterEnt/byCode/{code}?searchKey={searchKey}',
+
+    ENTERPRISE_PROMOTION_REGISTRATION_GET_DETAIL_BY_ID: "EnterprisePromotionRegistration/{id}"
+
 }

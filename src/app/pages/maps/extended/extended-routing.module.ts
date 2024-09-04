@@ -77,6 +77,14 @@ const routes: Routes = [
       ).then((m) => m.PromotionNotificationModule),
   },
   {
+    path: 'EnterprisePromotionRegistration',
+    canLoad: [AuthGuard],
+    loadChildren: () =>
+      import(
+        './pages/enterprise-promotion-registration/enterprise-promotion-registration.module'
+      ).then((m) => m.EnterprisePromotionRegistrationModule),
+  },
+  {
     path: 'SailorManage',
     canLoad: [AuthGuard],
     loadChildren: () =>
