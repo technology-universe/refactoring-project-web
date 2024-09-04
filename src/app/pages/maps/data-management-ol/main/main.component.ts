@@ -708,7 +708,7 @@ export class MainComponent implements AfterViewInit {
       const center = this._mapService.getCenterCoordinateOfPolygon(geometry);
       const resolution = this._view.getResolutionForExtent(extent);
       const zoom = this._view.getZoomForResolution(resolution);
-      this._mapService.goTo(this._view, center, Math.ceil(zoom));
+      this._mapService.goTo(this._view, center, Math.ceil(zoom) - 1);
     }
   }
 
@@ -1123,7 +1123,7 @@ export class MainComponent implements AfterViewInit {
           const zoom = this._view.getZoomForResolution(resolution);
           const centerCoordinate =
             this._mapService.getCenterCoordinateOfPolygon(polygon);
-          this._mapService.goTo(this._view, centerCoordinate, Math.ceil(zoom));
+          this._mapService.goTo(this._view, centerCoordinate, Math.ceil(zoom) - 1);
 
           const result: MapClickedModel = {
             district: null,
@@ -1230,7 +1230,7 @@ export class MainComponent implements AfterViewInit {
             this._mapService.goTo(
               this._view,
               centerCoordinate,
-              Math.ceil(zoom)
+              Math.ceil(zoom) - 1
             );
 
             const result: MapClickedModel = {
@@ -1597,7 +1597,7 @@ export class MainComponent implements AfterViewInit {
       const center = this._mapService.getCenterCoordinateOfPolygon(geometry);
       const resolution = this._view.getResolutionForExtent(extent);
       const zoom = this._view.getZoomForResolution(resolution);
-      this._mapService.goTo(this._view, center, Math.ceil(zoom));
+      this._mapService.goTo(this._view, center, Math.ceil(zoom) - 1);
     }
   }
 
@@ -2796,7 +2796,7 @@ export class MainComponent implements AfterViewInit {
     if (!extent) return;
     const resolution = this._view.getResolutionForExtent(extent);
     const zoom = this._view.getZoomForResolution(resolution);
-    this._mapService.goTo(this._view, extent, Math.ceil(zoom));
+    this._mapService.goTo(this._view, extent, Math.ceil(zoom) - 1);
   }
 
   //#endregion
