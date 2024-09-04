@@ -335,6 +335,15 @@ export class SearchWidgetComponent implements OnInit {
             //     this.showingResults.push(obj);
             //   }
             // }
+
+            const layer = this.selectedLayer?.vectorImageLayer;
+            if (!layer) return;
+            const maxResolution = layer.getMaxResolution();
+            layer.unset('maxResolution');
+            layer.getSource()?.once('featuresloadend', (event) => {
+              layer.setMaxResolution(maxResolution);
+            });
+            layer.getSource()?.refresh();
           } else {
             if (!this._authService.checkInvalidResponse(result))
               this._toastrService.error(result.message);
