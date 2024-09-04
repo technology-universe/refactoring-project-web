@@ -6,9 +6,9 @@ import { LayerFieldsModel } from '@app/shared/models/layerlist.model';
 import { PerfectScrollbarConfigInterface } from 'ngx-perfect-scrollbar';
 import { ToastrService } from 'ngx-toastr';
 import { ReportService } from '../../../shared/services/report.service';
-import { TranslateService } from '@ngx-translate/core';
 import { Basic } from '@app/core/lib/basic';
 import { Router } from '@angular/router';
+import { SystemRoutingEnum } from '@app/shared/enums/routing.enum';
 
 @Component({
   selector: 'app-tabs-record-license',
@@ -208,10 +208,10 @@ export class TabsRecordLicenseComponent implements OnInit {
   handleGoToDetailPage(data: any) {
     const suffixUrl =
       this.type === 'GP'
-        ? `certificate/detail/${data.id}`
-        : `m-document-management/${data.id}/general-information`;
+        ? `${SystemRoutingEnum.STATISTIC}/certificate/detail/${data.id}`
+        : `${SystemRoutingEnum.BUSINESS_PROCESS}/m-document-management/${data.id}/general-information`;
     const url = this._routerService.serializeUrl(
-      this._routerService.createUrlTree([`statistic/${suffixUrl}`], {
+      this._routerService.createUrlTree([`${suffixUrl}`], {
         queryParams: {},
       })
     );
