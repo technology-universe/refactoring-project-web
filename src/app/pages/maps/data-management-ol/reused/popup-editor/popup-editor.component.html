@@ -227,6 +227,7 @@
                             [valueField]="item.value.valueField"
                             [displayFields]="item.value.displayFields"
                             [headerFields]="item.value.headerFields"
+                            (onLoad)="item.value.dropdownData = $event"
                             (onSelectObject)="onSelect($event, item)"
                           >
                           </auto-form-selectbox-w-search>
@@ -519,6 +520,7 @@
                           [valueField]="item.value.valueField"
                           [displayFields]="item.value.displayFields"
                           [headerFields]="item.value.headerFields"
+                          (onLoad)="item.value.dropdownData = $event"
                           (onSelectObject)="onSelect($event, item)"
                         >
                         </auto-form-selectbox-w-search>
@@ -800,6 +802,7 @@
                           [valueField]="item.value.valueField"
                           [displayFields]="item.value.displayFields"
                           [headerFields]="item.value.headerFields"
+                          (onLoad)="item.value.dropdownData = $event"
                           (onSelectObject)="onSelect($event, item)"
                         >
                         </auto-form-selectbox-w-search>

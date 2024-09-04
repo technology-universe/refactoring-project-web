@@ -36,6 +36,7 @@ export class SelectboxSingleChoiceSearchComponent implements OnInit {
   }
 
   @Output() onSelect = new EventEmitter<any>();
+  @Output() onLoad = new EventEmitter<any>();
   @Output() onSelectObject = new EventEmitter<any>();
 
   //#endregion
@@ -180,6 +181,7 @@ export class SelectboxSingleChoiceSearchComponent implements OnInit {
         );
         this.title = selectedItem?.name ?? selectedItem?.Name ?? this.title;
         this.onSelectObject.emit(selectedItem);
+        this.onLoad.emit(this.dropdownData)
       }
     });
   }
