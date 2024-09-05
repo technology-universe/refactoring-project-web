@@ -90,6 +90,7 @@ export class SearchWidgetComponent implements OnInit {
   }
 
   @Output() onClose = new EventEmitter<any>();
+  @Output() onSearch = new EventEmitter<any>();
   @Output() onSelectLayer = new EventEmitter<object>();
   @Output() onClickSearchRow = new EventEmitter<object>();
   @Output() onDrawSearch = new EventEmitter<object>();
@@ -337,13 +338,7 @@ export class SearchWidgetComponent implements OnInit {
             // }
 
             const layer = this.selectedLayer?.vectorImageLayer;
-            if (!layer) return;
-            const maxResolution = layer.getMaxResolution();
-            layer.unset('maxResolution');
-            layer.getSource()?.once('featuresloadend', (event) => {
-              layer.setMaxResolution(maxResolution);
-            });
-            layer.getSource()?.refresh();
+            this.onSearch.emit(layer);
           } else {
             if (!this._authService.checkInvalidResponse(result))
               this._toastrService.error(result.message);

@@ -1123,7 +1123,11 @@ export class MainComponent implements AfterViewInit {
           const zoom = this._view.getZoomForResolution(resolution);
           const centerCoordinate =
             this._mapService.getCenterCoordinateOfPolygon(polygon);
-          this._mapService.goTo(this._view, centerCoordinate, Math.ceil(zoom) - 1);
+          this._mapService.goTo(
+            this._view,
+            centerCoordinate,
+            Math.ceil(zoom) - 1
+          );
 
           const result: MapClickedModel = {
             district: null,
@@ -1653,6 +1657,19 @@ export class MainComponent implements AfterViewInit {
   handleCloseEditorWidget() {
     this._isShowEditorWidget = false;
     this._abortDrawCreateEvent();
+  }
+
+  handleSearch($event) {
+    const layer = $event;
+    if (!layer) return;
+    const maxResolution = layer.getMaxResolution();
+    layer.unset('maxResolution');
+    layer.getSource()?.once('featuresloadend', (event) => {
+      layer.setMaxResolution(maxResolution);
+    });
+    layer.getSource()?.refresh();
+
+    this._dataLayer?.getSource()?.refresh();
   }
 
   //#endregion
