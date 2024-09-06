@@ -15,7 +15,15 @@ const routes: Routes = [
       },
       { path: 'create', component: CreateComponent },
       { path: 'update/:id', component: CreateComponent },
-      { path: 'detail/:id', component: DetailComponent }
+      { path: 'detail/:id', component: DetailComponent },
+      {
+        path: ':code/LocalPromotion',
+        canLoad: [AuthGuard],
+        loadChildren: () =>
+          import('./local-promotion/local-promotion.module').then(
+            (m) => m.LocalPromotionModule
+          ),
+      },
     ],
   },
 ];

@@ -17,6 +17,7 @@ export const PopupConfig = {
     notShowingExtendedFieldsAgriProductManageMain: ["id", "statusupdat", "updatedat", "createdat", "status", "censorshipstatus", "avatarurl"],
     notShowingExtendedFieldsPromotionNotification: ["id", "taxcode", "statusupdat", "updatedat", "createdat"],
     notShowingExtendedFieldsPromotionReport: ["id", "promotioncode", "statusupdat", "updatedat", "createdat"],
+    notShowingExtendedFieldsLocalPromotion: ["id", "enterprisecode", "updatedat", "createdat"],
     notShowingExtendedSailorManage: ["id", "statusupdat", "updatedat", "createdat", "status", "numofentparticipate", "objectid"],
     notShowingExtendedIndustrialCluster: ["id","code","entcode","currlogid", "statusupdat", "updatedat", "createdat", "objectid", "shape"],
     notShowingDigitizedRecordFields: ["objectid", "id", "shape", "statusUpdAt", "districtcode", "wardcode", "parentcode", "idbaseent", "updatedat", "createdat", "fileurl", "filesize", "filetype", "filename", "businesscode", "businessname"],

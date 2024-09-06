@@ -91,6 +91,18 @@
                     <td class="text-center">
                       <button
                         class="btn btn-action"
+                        title="{{
+                          'extended-management-menu_local-promotion'
+                            | translate
+                        }}"
+                        (click)="handleGoToLocalPromotionPage(data.code)"
+                      >
+                        <span
+                          class="mdi mdi-file-document-multiple-outline text-info"
+                        ></span>
+                      </button>
+                      <button
+                        class="btn btn-action"
                         *ngIf="
                           checkPermission(currentLayer, PERMISSION_VIEW_TYPE)
                         "

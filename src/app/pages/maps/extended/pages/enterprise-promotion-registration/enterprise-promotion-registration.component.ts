@@ -194,7 +194,12 @@ export class EnterprisePromotionRegistrationComponent implements OnInit {
       queryParams: {},
     });
   }
-
+  handleGoToLocalPromotionPage(code: string) {
+    this._routerService.navigate(
+      [`data-management/extended/${this.extendedCode}/${code}/LocalPromotion`],
+      { queryParams: {} }
+    );
+  }
   handleChangePage($event) {
     this.page = $event as number;
     this.loadData(
