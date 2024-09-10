@@ -39,7 +39,7 @@ export class CompositeComponent implements OnInit {
 
   scrollbarConfig: PerfectScrollbarConfigInterface = { suppressScrollX: false };
 
-  objClassCode: string = 'RCComposite';
+  objClassCode: string = 'ReceivingCitizensComposite';
   objClassSubCode: string = '';
   objFields: any[] = [];
 
