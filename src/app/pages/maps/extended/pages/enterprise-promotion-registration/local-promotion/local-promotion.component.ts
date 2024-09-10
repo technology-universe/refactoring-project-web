@@ -14,6 +14,7 @@ import { TranslateService } from '@ngx-translate/core';
 import { Basic } from '@app/core/lib/basic';
 import { ExtendedDataService } from '../../../shared/services/extended-data.service';
 import '../../../../../../core/extensions/string-extension';
+import { ObjectFieldShowType } from '@app/shared/enums/object-field-show-type.enum';
 
 @Component({
   selector: 'app-local-promotion',
@@ -136,11 +137,7 @@ export class LocalPromotionComponent implements OnInit {
         (rs) => {
           let result = rs as ApiReturnModel;
           if (result.code == 0) {
-            this.currentObjFields = result.data;
-            this.currentObjFields = this.currentObjFields.filter(
-              (objField) =>
-                !this.notShowingFields.includes(objField.code.toLowerCase())
-            );
+            this.currentObjFields = result.data.filter((field) => field.code !== 'Id');
           } else {
             if (!this._authService.checkInvalidResponse(result))
               this._toastService.error(result.message);
@@ -298,6 +295,5 @@ export class LocalPromotionComponent implements OnInit {
       searchKey: this.searchKey,
     });
   }
-
   //#endregion
 }
