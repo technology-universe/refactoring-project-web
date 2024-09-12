@@ -33,4 +33,5 @@ export const SystemRoutingEnum = {
   LETTER: 'letter-management',
   RECEIVING_CITIZENS: 'receiving-citizens',
   DENOUNCE_MANAGEMENT: 'denounce-management',
+  VIOLATION: 'violation-management',
 };

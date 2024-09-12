@@ -235,6 +235,13 @@ const routes: Routes = [
           ),
       },
       {
+        path: SystemRoutingEnum.VIOLATION,
+        loadChildren: () =>
+          import('./violation-management/violation-management.module').then(
+            (m) => m.ViolationManagementModule
+          ),
+      },
+      {
         path: SystemRoutingEnum.INTRODUCE,
         canLoad: [AuthGuard],
         loadChildren: () =>

@@ -150,4 +150,9 @@ export const BusiProcConstant = {
     PB_DOCUMENT_RESULT: '/PBOfficeResult/{code}',
     PB_DOCUMENT_EGOV_RESULT: 'PBOfficeResult/egov/{code}',
     PB_LIST_DOC: 'PBDocument/createMany',
+
+    // Violation
+    LIST_VIOLATION_INSPECTIONTEAM: 'Violation',
+    LIST_PAGING_VIOLATION_INSPECTIONTEAM: 'Violation/listPaging?pageIndex={page}&pageSize={pageSize}&sortOrder={sort}&sortBy={sortBy}&searchKey={searchKey}',
+    CRUD_VIOLATION_INSPECTIONTEAM: 'Violation/{id}',
 }

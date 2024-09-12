@@ -1,0 +1,108 @@
+<div class="content-wrapper">
+    <div class="page-header">
+        <h3 class="page-title text-uppercase">
+            <span class="page-title-icon bg-primary text-white mr-2"><em class="mdi mdi-form-textbox mdi-18px"></em></span>
+            {{"sidebar-menu-inspectionteam-inspect" | translate}}
+        </h3>
+        <nav class="breadcrumb-nav" aria-label="breadcrumb">
+            <ol class="breadcrumb">
+                <li class="breadcrumb-item"><a href="javascript:;" class="cursor-disabled">{{'sidebar-menu-violation-management' | translate}}</a></li>
+                <li class="breadcrumb-item active">{{'sidebar-menu-inspectionteam-inspect' | translate}}</li>
+            </ol>
+        </nav>
+    </div>
+    <div class="card full-height">
+        <div class="card-body">
+            <div class="row">
+                <div class="col-12 pt-0 pb-0">
+                    <div class="group-right-items row">
+                        <span *ngIf="isShowLoading" class="spinner-border spinner-border-sm text-primary mt-2"></span>
+                        <form class="app-search mr-2">
+                            <searchbox [id]='"searchViolation"' [value]="searchKey" (onSearch)="search($event)"></searchbox>
+                        </form>
+                        <button class="btn btn-primary" (click)="create()"><em class="mdi mdi-plus"></em> {{"global_create" | translate}}</button>
+                    </div>
+                </div>
+            </div>
+            <div class="row mt-4">
+
+                <div class="col-12 text-right">
+                    <span class="badge---badge-success"><strong class="font-8">{{'global_amount' | translate }} : {{numOfPage}}</strong></span>
+                </div>
+        
+                <div class="col-12 pt-0 pb-0">
+                    <div class="table-responsive">
+                        <perfect-scrollbar class="scrollView" [config]="scrollbarConfig" style="height: calc(100vh - 18em);" *ngIf="numOfPage > 0">
+                            <table class="table table-hover fixed-width">
+                                <thead class="table-light">
+                                    <tr class="header-table-fix">
+                                        <th class="middle-vertical" style="width: 200px">{{renderTableNameByCode('MakingRecordPlace')}}</th>                                           
+                                        <th class="middle-vertical">{{renderTableNameByCode('MakingRecordReason')}}</th>  
+                                        <th class="middle-vertical">{{renderTableNameByCode('Person')}}/{{renderTableNameByCode('Organization')}}</th>  
+                                        <th class="middle-vertical">{{renderTableNameByCode('Behavior')}}</th>  
+                                        <th class="middle-vertical">{{renderTableNameByCode('SufferDamageTarget')}}</th>  
+                                        <th class="middle-vertical">{{renderTableNameByCode('ExplainForm')}}</th>  
+                                        <th class="middle-vertical">{{renderTableNameByCode('HandOverDate')}}</th>  
+                                        <th class="middle-vertical">{{renderTableNameByCode('DataSource')}}</th>                          
+                                        <th class="text-center middle-vertical" style="width: 100px">{{'global_action' | translate}}</th>
+                                    </tr>
+                                </thead>
+                                <tbody *ngIf="numOfPage > 0">
+                                    <tr *ngFor="let data of listData">
+
+                                        <td *ngIf="data.makingRecordPlace">{{data.makingRecordPlace}}</td>
+                                        <td *ngIf="!data.makingRecordPlace" class="not-found-content"><em>{{'global_no-infor' | translate}}</em></td>
+
+                                        <td *ngIf="data.makingRecordReason">{{data.makingRecordReason}}</td>
+                                        <td *ngIf="!data.makingRecordReason" class="not-found-content"><em>{{'global_no-infor' | translate}}</em></td>
+
+                                        <td *ngIf="data.targetType.code !== 'Personal' && data.organization">{{data.organization.bussinessName}}</td>
+                                        <td *ngIf="data.targetType.code !== 'Personal' && !data.organization" class="not-found-content"><em>{{'global_no-infor' | translate}}</em></td>
+
+                                        <td *ngIf="data.targetType.code == 'Personal' && data.person">{{data.person.name}}</td>
+                                        <td *ngIf="data.targetType.code == 'Personal' && !data.person" class="not-found-content"><em>{{'global_no-infor' | translate}}</em></td>
+
+                                        <td *ngIf="data.behavior">{{data.behavior}}</td>
+                                        <td *ngIf="!data.behavior" class="not-found-content"><em>{{'global_no-infor' | translate}}</em></td>
+
+                                        <td *ngIf="data.sufferDamageTarget">{{data.sufferDamageTarget}}</td>
+                                        <td *ngIf="!data.sufferDamageTarget" class="not-found-content"><em>{{'global_no-infor' | translate}}</em></td>
+
+                                        <td *ngIf="data.explainForm">{{data.explainForm.name}}</td>
+                                        <td *ngIf="!data.explainForm" class="not-found-content"><em>{{'global_no-infor' | translate}}</em></td>
+
+                                        <td *ngIf="data.handOverDate">{{formatDateTime(data.handOverDate)}}</td>
+                                        <td *ngIf="!data.handOverDate" class="not-found-content"><em>{{'global_no-infor' | translate}}</em></td>
+
+                                        <td *ngIf="data.dataSource">{{data.dataSource.name}}</td>
+                                        <td *ngIf="!data.dataSource" class="not-found-content"><em>{{'global_no-infor' | translate}}</em></td>
+                                        
+                                        <td class="text-center">
+                                            <button class="btn btn-action"  title="{{'global_detail' | translate}}" (click)="detail(data.id)"><span class="mdi mdi-eye text-primary"></span></button>
+                                            <button class="btn btn-action"  title="{{'global_edit' | translate}}" (click)="edit(data)"><span class="mdi mdi-pencil text-primary"></span></button>
+                                            <button class="btn btn-action" title="{{'global_delete' | translate}}" (click)="delete(data)"><span class="mdi mdi-delete text-danger"></span></button>   
+                                        </td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </perfect-scrollbar>
+                        <div class="mt-2" *ngIf="numOfPage == 0">
+                            <em class="not-found-content">{{'global_not-found' | translate}}</em>
+                        </div>  
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="card-footer">
+            <div *ngIf="numOfPage > 0">
+                <ngb-pagination [(page)]="page" (pageChange)="changePage($event)" [pageSize]="pageSize"
+                    [collectionSize]="numOfPage" [boundaryLinks]="true" [maxSize]="5" [rotate]="true"
+                    [ellipses]="false" aria-label="Default pagination"
+                    class="pt-3 pagination-rounded d-flex justify-content-end">
+                </ngb-pagination>
+            </div>
+        </div>
+    </div>
+</div>
+<!-- <view-attach-file-modal [title]="'busi-proc-e_form_file_viewer_title'"></view-attach-file-modal>
+<confirm-modal (onClick)="submitDelete($event)" [title]="title" [content]="subTitle" [type]="modalType"></confirm-modal> -->
