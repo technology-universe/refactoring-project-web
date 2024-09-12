@@ -26,7 +26,7 @@ export class DetailComponent implements OnInit {
 
   scrollbarConfig: PerfectScrollbarConfigInterface = { };
 
-  objClassCode: string = 'HAVViolationInspectionteam';
+  objClassCode: string = 'HAV_Violations';
   objClassCodePerson: string = 'HAVViolationPerson';
   objClassCodeOrganization: string = 'HAVViolationOrganization';
 

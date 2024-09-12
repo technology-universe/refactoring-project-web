@@ -28,7 +28,7 @@ export class CreateComponent implements OnInit {
 
   //#region Variable
   objClassSubCode: string = '';
-  objClassCode: string = 'HAVViolationInspectionteam';
+  objClassCode: string = 'HAV_Violations';
   objClassCodePerson: string = 'HAVViolationPerson';
   objClassCodeOrganization: string = 'HAVViolationOrganization';
   objFields: ObjectFieldModel[] = [];

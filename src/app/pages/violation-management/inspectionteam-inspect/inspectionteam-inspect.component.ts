@@ -21,7 +21,7 @@ export class InspectionteamInspectComponent implements OnInit {
   //#region Variables
 
   // objectField
-  objClassCode: string = 'HAVViolationInspectionteam';
+  objClassCode: string = 'HAV_Violations';
   objClassSubCode: string = '';
   objFields: any[] = [];
 
