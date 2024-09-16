@@ -152,7 +152,7 @@ export const BusiProcConstant = {
     PB_LIST_DOC: 'PBDocument/createMany',
 
     // Violation
-    LIST_VIOLATION_INSPECTIONTEAM: 'Violation',
-    LIST_PAGING_VIOLATION_INSPECTIONTEAM: 'Violation/listPaging?pageIndex={page}&pageSize={pageSize}&sortOrder={sort}&sortBy={sortBy}&searchKey={searchKey}',
-    CRUD_VIOLATION_INSPECTIONTEAM: 'Violation/{id}',
+    LIST_VIOLATION_INSPECTIONTEAM: 'HAV_Violations',
+    LIST_PAGING_VIOLATION_INSPECTIONTEAM: 'HAV_Violations/listPaging?pageIndex={page}&pageSize={pageSize}&sortOrder={sort}&sortBy={sortBy}&searchKey={searchKey}',
+    CRUD_VIOLATION_INSPECTIONTEAM: 'HAV_Violations/{id}',
 }
