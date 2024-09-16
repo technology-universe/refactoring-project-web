@@ -4324,5 +4324,8 @@
     "violation-inspectionteam-object-detail_title" : "Thông tin chi tiết đối tượng vi phạm",
     "violation-inspectionteam-detail_title" : "Thông tin chi tiết xử lý vi phạm",
     "violation-inspectionteam-members-add" : "Thêm người tham gia",
-    "violation-inspectionteam-members-update" : "Cập nhật người tham gia"
+    "violation-inspectionteam-members-update" : "Cập nhật người tham gia",
+
+    "violation_management-violator_administrative_management-delete-title": "Xác nhận đối tượng vi phạm hành chính",
+    "violation_management-violator_administrative_management-delete-content": "Sau khi xóa, dữ liệu sẽ không thể khôi phục!"
 }

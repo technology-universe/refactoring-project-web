@@ -51,7 +51,7 @@ export const BusiProcConstant = {
     LIST_PROC_STEP_DOCID_EXCEL: 'PBDocProcStep/exportExcel?documentId={documentId}&sortBy=assignedAt&sortOrder=desc',
     LIST_BUTTON_DOC: 'PBDocProcStep?documentId={documentId}&sortBy=assignedAt&sortOrder=desc&isLatest=true',
     LIST_DOCUMENT: 'PBDocument?searchKey={searchKey}',
-    LIST_DOCUMENT_PROC_STEP: 'PBDocProcStep/listPaging?pageIndex={pageIndex}&pageSize={pageSize}&sortBy=code&sortOrder=desc&isLatest=true&searchKey={searchKey}', 
+    LIST_DOCUMENT_PROC_STEP: 'PBDocProcStep/listPaging?pageIndex={pageIndex}&pageSize={pageSize}&sortBy=code&sortOrder=desc&isLatest=true&searchKey={searchKey}',
     LIST_DOCUMENT_PROC_STEP_NO_PAGGING: 'PBDocProcStep?sortBy=code&sortOrder=desc&isLatest=true&searchKey={searchKey}',
     LIST_DOCUMENT_PROC_STEP_STATISTIC: 'PBDocProcStep/Statistic?pageIndex={pageIndex}&pageSize={pageSize}&sortBy=code&sortOrder=desc&isLatest=true&searchKey={searchKey}',
 
@@ -155,4 +155,9 @@ export const BusiProcConstant = {
     LIST_VIOLATION_INSPECTIONTEAM: 'HAV_Violations',
     LIST_PAGING_VIOLATION_INSPECTIONTEAM: 'HAV_Violations/listPaging?pageIndex={page}&pageSize={pageSize}&sortOrder={sort}&sortBy={sortBy}&searchKey={searchKey}',
     CRUD_VIOLATION_INSPECTIONTEAM: 'HAV_Violations/{id}',
+
+    // ViolatorAdministrative
+    LIST_VIOLATOR_ADMINISTRATIVE: 'ViolatorAdministrative',
+    LIST_PAGING_VIOLATOR_ADMINISTRATIVE: 'ViolatorAdministrative/listPaging?pageIndex={page}&pageSize={pageSize}&sortOrder={sort}&sortBy={sortBy}&searchKey={searchKey}',
+    CRUD_VIOLATOR_ADMINISTRATIVE: 'ViolatorAdministrative/{id}',
 }

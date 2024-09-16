@@ -111,7 +111,7 @@ export class CreateComponent implements OnInit {
   }
 
   filterNotInputFields() {
-    console.log(this.showingData);
+    // console.log(this.showingData);
     
     this._returnDataViolation = AutoFormProcess.FormatToShowing(this.showingData, this.isCreatePage, this.objFields, this._notShowingEditorViolation);
   }
@@ -122,24 +122,25 @@ export class CreateComponent implements OnInit {
 
   submit(){
     let data = AutoFormProcess.ProcessingDataToObject(this._returnDataViolation);
-    console.log('đây là dữ liệu');
+    // console.log('đây là dữ liệu');
     
-    console.log(data);
+    // console.log(data);
     
-    // if (this.isCreatePage) {
-    //   if (!this.selectedProcStep.id) this.toast.error(this.translate.instant("busi-proc-config-selection_required"));
-    //   else {
-    //     data["FileTemplateUrl"] = this.fileUrl;
-    //     data["ProcStep"] = {
-    //       id: this.selectedProcStep.id
-    //     }
-    //     this.create(data);
-    //   }
-    // }
-    // else {
-    //   data["FileTemplateUrl"] = this.fileUrl;
-    //   this.update(this.dataId, data)
-    // }
+    if (this.isCreatePage) {
+      // if (!this.selectedProcStep.id) this.toast.error(this.translate.instant("busi-proc-config-selection_required"));
+      // else {
+      //   data["FileTemplateUrl"] = this.fileUrl;
+      //   data["ProcStep"] = {
+      //     id: this.selectedProcStep.id
+      //   }
+      //   this.create(data);
+      // }
+      this.create(data);
+    }
+    else {
+      // data["FileTemplateUrl"] = this.fileUrl;
+      this.update(this.dataId, data)
+    }
   }
 
   create(data){
