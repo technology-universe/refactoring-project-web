@@ -326,8 +326,8 @@
     "sidebar-menu-privacy_policy": "Quản lý Chính sách bảo mật",
     "sidebar-menu-terms_of_use": "Quản lý Điều khoản sử dụng",
     "sidebar-menu-user_agreement": "Quản lý Thỏa thuận người dùng",
-    "sidebar-menu-violation-management": "Quản lý thông tin vi phạm",
-    "sidebar-menu-inspectionteam-inspect": "Đoàn thanh tra đi thanh tra",
+    "sidebar-menu-violation-management": "Xử lý vi phạm hành chính",
+    "sidebar-menu-inspectionteam-inspect": "Quản lý thông tin vi phạm",
 
     "privacy_policy-management_title": "Chính sách bảo mật",
     "privacy_policy-management_title-create": "Tạo mới Chính sách bảo mật",
@@ -4323,6 +4323,7 @@
     "violation-inspectionteam-per-detail_title" : "Thông tin chi tiết cá nhân vi phạm",
     "violation-inspectionteam-object-detail_title" : "Thông tin chi tiết đối tượng vi phạm",
     "violation-inspectionteam-detail_title" : "Thông tin chi tiết xử lý vi phạm",
+    "violation-inspectionteam-members-label" : "Người tham gia",
     "violation-inspectionteam-members-add" : "Thêm người tham gia",
     "violation-inspectionteam-members-update" : "Cập nhật người tham gia",
 

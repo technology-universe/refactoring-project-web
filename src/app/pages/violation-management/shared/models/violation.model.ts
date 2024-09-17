@@ -46,7 +46,7 @@ export class HAVViolationModel{
     targetType: ObjTypeViolation;
     organization: Organization;
     person?: Persion;
-    participants: string;
+    participants: Participants[];
     behavior: string;
     specified: string;
     sufferDamageTarget: string;

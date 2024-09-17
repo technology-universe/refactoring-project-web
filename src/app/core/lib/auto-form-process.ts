@@ -363,6 +363,11 @@ export class AutoFormProcess {
     for (const [key, value] of Object.entries(data)) {
       let _value = value as any;
       if (_value.componentUi == 'Combobox(SingleChoice)') {
+        if (_value.object) {
+          obj[key] = _value.object;
+          continue;
+        }
+
         if (_value.value) {
           if (key.toLowerCase() == 'nationality') {
             obj[key] = {

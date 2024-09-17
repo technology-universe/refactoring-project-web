@@ -18,13 +18,13 @@ import { TeammemberModalComponent } from './teammember-modal/teammember-modal/te
 @Component({
   selector: 'app-create',
   templateUrl: './create.component.html',
-  styleUrls: ['./create.component.scss']
+  styleUrls: ['./create.component.scss'],
 })
 export class CreateComponent implements OnInit {
-
-//#region I/O
-@ViewChild(TeammemberModalComponent) _addParticipants: TeammemberModalComponent;
-//#endregion
+  //#region I/O
+  @ViewChild(TeammemberModalComponent)
+  _addParticipants: TeammemberModalComponent;
+  //#endregion
 
   //#region Variable
   objClassSubCode: string = '';
@@ -39,18 +39,43 @@ export class CreateComponent implements OnInit {
   scrollbarConfig: PerfectScrollbarConfigInterface = {};
   _returnDataTarget: object = {};
   _returnDataViolation: object = {};
-  _notShowingEditorPerson: string[] = ["id","violation","createdAt","updatedAt","appliedFields"];
-  _notShowingEditorViolation: string[] = ["id","targettype","organization","person","participants","inspectionteam","inspection","createdat","updatedat", "appliedFields"];
-  dataId: string = "";
-  showingData: HAVViolationModel = new HAVViolationModel;
-  //#region 
+  _notShowingEditorPerson: string[] = [
+    'id',
+    'violation',
+    'createdAt',
+    'updatedAt',
+    'appliedFields',
+  ];
+  _notShowingEditorViolation: string[] = [
+    'id',
+    'targettype',
+    'organization',
+    'person',
+    'participants',
+    'inspectionteam',
+    'inspection',
+    'createdat',
+    'updatedat',
+    'appliedFields',
+  ];
+  dataId: string = '';
+  showingData: HAVViolationModel = new HAVViolationModel();
+  members: any[] = [];
+  //#region
 
-  constructor(private mainService: MainService, private authService: AuthService, private activatedRoute: ActivatedRoute, 
-    public toast: ToastrService, public basicService: BasicService, public translate: TranslateService, private violationService: ViolationInspectionTeamService) { 
-      this.activatedRoute.params.subscribe(params => {
-        this.dataId = params.id;
-      })
-    }
+  constructor(
+    private mainService: MainService,
+    private authService: AuthService,
+    private activatedRoute: ActivatedRoute,
+    public toast: ToastrService,
+    public basicService: BasicService,
+    public translate: TranslateService,
+    private violationService: ViolationInspectionTeamService
+  ) {
+    this.activatedRoute.params.subscribe((params) => {
+      this.dataId = params.id;
+    });
+  }
   //#region  Life cycle hook
   ngOnInit(): void {
     this.checkPageType();
@@ -58,40 +83,50 @@ export class CreateComponent implements OnInit {
   //#endregion
 
   //#region Data
-  checkPageType(){
+  checkPageType() {
     if (this.dataId) this.isCreatePage = false;
     else this.isCreatePage = true;
     this.loadObjFields();
   }
 
-  async loadObjFields(){
-   this.objFields = await this._getObjFieldAsync(this.objClassCode, this.objClassSubCode);
-   if (this.isCreatePage) {
-    this.showingData = new HAVViolationModel;
-    this.filterNotInputFields();
-  }
-  else {
-    this.loadData(this.dataId);
-  }
+  async loadObjFields() {
+    this.objFields = await this._getObjFieldAsync(
+      this.objClassCode,
+      this.objClassSubCode
+    );
+    if (this.isCreatePage) {
+      this.showingData = new HAVViolationModel();
+      this.filterNotInputFields();
+    } else {
+      this.loadData(this.dataId);
+    }
   }
 
   loadData(id: string) {
-    this.violationService.readViolationInpectionTeam(id).subscribe(rs => {
-      let result = rs as ApiReturnModel;
-      if (result.code == 0) {
-        this.showingData = result.data;
-        this.filterNotInputFields();
-      } else {
-        if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
+    this.violationService.readViolationInpectionTeam(id).subscribe(
+      (rs) => {
+        let result = rs as ApiReturnModel;
+        if (result.code == 0) {
+          this.showingData = result.data;
+          this.members = this.showingData.participants;
+          this.filterNotInputFields();
+        } else {
+          if (!this.authService.checkInvalidResponse(result))
+            this.toast.error(result.message);
+        }
+      },
+      (error) => {
+        this.toast.error(error.message);
       }
-    }, error => {
-      this.toast.error(error.message);
-    })
+    );
   }
 
-  private _getObjFieldAsync(objClassCode: string, objClassSubCode: string): Promise<any> {
+  private _getObjFieldAsync(
+    objClassCode: string,
+    objClassSubCode: string
+  ): Promise<any> {
     return this.mainService
-      .getListObjFields(objClassCode, objClassSubCode, "")
+      .getListObjFields(objClassCode, objClassSubCode, '')
       .pipe(
         map((rs: ApiReturnModel) => {
           if (rs.code === 0) {
@@ -107,71 +142,77 @@ export class CreateComponent implements OnInit {
           this.toast.error(error.message);
           return throwError(error);
         })
-      ).toPromise();
+      )
+      .toPromise();
   }
 
   filterNotInputFields() {
-    // console.log(this.showingData);
-    
-    this._returnDataViolation = AutoFormProcess.FormatToShowing(this.showingData, this.isCreatePage, this.objFields, this._notShowingEditorViolation);
+    this._returnDataViolation = AutoFormProcess.FormatToShowing(
+      this.showingData,
+      this.isCreatePage,
+      this.objFields,
+      this._notShowingEditorViolation
+    );
   }
 
   //#endregion
 
   //#region Event
 
-  submit(){
-    let data = AutoFormProcess.ProcessingDataToObject(this._returnDataViolation);
-    // console.log('đây là dữ liệu');
-    
-    // console.log(data);
-    
+  submit() {
+    let data = AutoFormProcess.ProcessingDataToObject(
+      this._returnDataViolation
+    );
+
     if (this.isCreatePage) {
-      // if (!this.selectedProcStep.id) this.toast.error(this.translate.instant("busi-proc-config-selection_required"));
-      // else {
-      //   data["FileTemplateUrl"] = this.fileUrl;
-      //   data["ProcStep"] = {
-      //     id: this.selectedProcStep.id
-      //   }
-      //   this.create(data);
-      // }
+      data['participants'] = this.members;
       this.create(data);
-    }
-    else {
-      // data["FileTemplateUrl"] = this.fileUrl;
-      this.update(this.dataId, data)
+    } else {
+      this.update(this.dataId, data);
     }
   }
 
-  create(data){
-    this.violationService.createvViolationInpectionTeam(data).subscribe(rs => {
-      let result = rs as ApiReturnModel;
-      if (result.code == 0) {
-        this.toast.success(this.translate.instant("busi-proc-e_form_create_success"));
-        this.back();
-      } else {
-        if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
+  create(data) {
+    this.violationService.createvViolationInpectionTeam(data).subscribe(
+      (rs) => {
+        let result = rs as ApiReturnModel;
+        if (result.code == 0) {
+          this.toast.success(
+            this.translate.instant('global_create_success')
+          );
+          this.back();
+        } else {
+          if (!this.authService.checkInvalidResponse(result))
+            this.toast.error(result.message);
+        }
+      },
+      (error) => {
+        this.toast.error(error.message);
       }
-    }, error => {
-      this.toast.error(error.message);
-    })
+    );
   }
 
-  update(id: string, data){
-    this.violationService.uơdatevViolationInpectionTeam(id, data).subscribe(rs => {
-      let result = rs as ApiReturnModel;
-      if (result.code == 0) {
-        this.toast.success(this.translate.instant("busi-proc-e_form_update_success"));
-        this.back();
-      } else {
-        if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
+  update(id: string, data) {
+    this.violationService.uơdatevViolationInpectionTeam(id, data).subscribe(
+      (rs) => {
+        let result = rs as ApiReturnModel;
+        if (result.code == 0) {
+          this.toast.success(
+            this.translate.instant('global_update_success')
+          );
+          this.back();
+        } else {
+          if (!this.authService.checkInvalidResponse(result))
+            this.toast.error(result.message);
+        }
+      },
+      (error) => {
+        this.toast.error(error.message);
       }
-    }, error => {
-      this.toast.error(error.message);
-    })
+    );
   }
 
-  openParticipantConfig(){
+  openParticipantConfig() {
     this._addParticipants.open();
   }
 
@@ -182,10 +223,42 @@ export class CreateComponent implements OnInit {
   onFormChangeViolation($event) {
     this._returnDataViolation = $event;
   }
-  
-  public back(){
-    this.basicService.backToPreviousPage(`violation-management/inspectionteam-inspect`);
-  }
-  //#region 
 
+  public back() {
+    this.basicService.backToPreviousPage(
+      `violation-management/inspectionteam-inspect`
+    );
+  }
+
+  handleCreateTeamMember($event) {
+    const member = $event;
+    if (!member) return;
+    this.members.push(member);
+  }
+
+  handleUpdateTeamMember($event) {
+    const updateMember = $event;
+    if (!updateMember) return;
+
+    const index = this.members.findIndex(
+      (member) => member.id === updateMember.id
+    );
+    this.members[index] = updateMember;
+  }
+
+  handleEditMember($event) {
+    const editMember = $event;
+    if (!editMember) return;
+    this._addParticipants.open(editMember);
+  }
+
+  handleDeleteMember($event) {
+    const deleteMember = $event;
+    if (!deleteMember) return;
+
+    this.members = this.members.filter(
+      (member) => member.id !== deleteMember.id
+    );
+  }
+  //#region
 }

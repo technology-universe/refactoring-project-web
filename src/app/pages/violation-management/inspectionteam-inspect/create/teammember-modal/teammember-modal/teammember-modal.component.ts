@@ -1,4 +1,11 @@
-import { Component, Input, OnInit, ViewChild } from '@angular/core';
+import {
+  Component,
+  EventEmitter,
+  Input,
+  OnInit,
+  Output,
+  ViewChild,
+} from '@angular/core';
 import { ActivatedRoute } from '@angular/router';
 import { AutoFormProcess } from '@app/core/lib/auto-form-process';
 import { AuthService } from '@app/core/services/auth/auth.service';
@@ -18,15 +25,16 @@ import { catchError, map } from 'rxjs/operators';
 @Component({
   selector: 'app-teammember-modal',
   templateUrl: './teammember-modal.component.html',
-  styleUrls: ['./teammember-modal.component.scss']
+  styleUrls: ['./teammember-modal.component.scss'],
 })
 export class TeammemberModalComponent implements OnInit {
-
-//#region  I/O
+  //#region  I/O
   @ViewChild('addParticipantModal') modal: any;
   @Input() isCreateModal: boolean = true;
   @Input() size: ModalSize;
-//#region 
+  @Output() onCreate = new EventEmitter();
+  @Output() onUpdate = new EventEmitter();
+  //#region
 
   //#region  Variable
   scrollbarConfig: PerfectScrollbarConfigInterface = {};
@@ -37,31 +45,54 @@ export class TeammemberModalComponent implements OnInit {
   _returnData: object = {};
   objFields: ObjectFieldModel[] = [];
 
-  showingData: Participants = new Participants;
-  _notShowingEditor: string[] = ["id","violation","createdAt","updatedAt","appliedFields"];
+  showingData: Participants = new Participants();
+  _notShowingEditor: string[] = [
+    'id',
+    'violation',
+    'createdAt',
+    'updatedAt',
+    'appliedFields',
+  ];
   //#endregion
 
-  constructor(private mainService: MainService, private authService: AuthService, private activatedRoute: ActivatedRoute, 
-    public toast: ToastrService, public basicService: BasicService, public translate: TranslateService, private _modalService: NgbModal) { 
-      if (!this.size) this.size = ModalSize.MD;
-    }
+  constructor(
+    private mainService: MainService,
+    private authService: AuthService,
+    private activatedRoute: ActivatedRoute,
+    public toast: ToastrService,
+    public basicService: BasicService,
+    public translate: TranslateService,
+    private _modalService: NgbModal
+  ) {
+    if (!this.size) this.size = ModalSize.MD;
+  }
 
   //#region  life Cycle
-  ngOnInit(): void {
-  }
+  ngOnInit(): void {}
 
   //#endregion
 
   //#region  Data
 
-  async loadObjFields(){
-    this.objFields = await this._getObjFieldAsync(this.objClassCode, this.objClassSubCode);
-    this._returnData = AutoFormProcess.FormatToShowing(this.showingData, this.isCreateModal, this.objFields, this._notShowingEditor);
-   }
+  async loadObjFields() {
+    this.objFields = await this._getObjFieldAsync(
+      this.objClassCode,
+      this.objClassSubCode
+    );
+    this._returnData = AutoFormProcess.FormatToShowing(
+      this.showingData,
+      this.isCreateModal,
+      this.objFields,
+      this._notShowingEditor
+    );
+  }
 
-  private _getObjFieldAsync(objClassCode: string, objClassSubCode: string): Promise<any> {
+  private _getObjFieldAsync(
+    objClassCode: string,
+    objClassSubCode: string
+  ): Promise<any> {
     return this.mainService
-      .getListObjFields(objClassCode, objClassSubCode, "")
+      .getListObjFields(objClassCode, objClassSubCode, '')
       .pipe(
         map((rs: ApiReturnModel) => {
           if (rs.code === 0) {
@@ -77,12 +108,17 @@ export class TeammemberModalComponent implements OnInit {
           this.toast.error(error.message);
           return throwError(error);
         })
-      ).toPromise();
+      )
+      .toPromise();
   }
 
   filterNotInputFields() {
-    console.log(this.showingData);
-    this._returnData = AutoFormProcess.FormatToShowing(this.showingData, this.isCreateModal, this.objFields, this._notShowingEditor);
+    this._returnData = AutoFormProcess.FormatToShowing(
+      this.showingData,
+      this.isCreateModal,
+      this.objFields,
+      this._notShowingEditor
+    );
   }
 
   //#endregion
@@ -93,18 +129,41 @@ export class TeammemberModalComponent implements OnInit {
     this._returnData = $event;
   }
 
-  open() {
+  handleSubmit($event) {
+    let requirementData = AutoFormProcess.checkDataRequirement(
+      this._returnData
+    );
+    if (requirementData.isValid) {
+      let data = AutoFormProcess.ProcessingDataToObject(this._returnData);
+      if (this.isCreateModal) {
+        this.onCreate.emit(data);
+      } else {
+        data['id'] = this.showingData.id;
+        this.onUpdate.emit(data);
+      }
+      this.modalReference.close();
+    } else {
+      AutoFormProcess.showFieldErrors(
+        requirementData,
+        this.toast,
+        this.translate
+      );
+    }
+  }
+
+  open(data?) {
+    this.showingData = data;
+    this.isCreateModal = !data;
     this.modalReference = this._modalService.open(this.modal, {
       ariaLabelledBy: 'modal-basic-title',
       centered: false,
       size: this.size,
     });
     this.loadObjFields();
-}
+  }
 
-  closeModal() {
+  handleClose($event) {
     this.modalReference.close();
   }
   //#endregion
-  
 }
