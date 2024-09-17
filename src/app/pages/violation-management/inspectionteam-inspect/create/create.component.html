@@ -100,8 +100,13 @@
                                     <div class="title m-0">
                                       {{
                                         member.Name ? member.Name : member.name
-                                      }}<em *ngIf="member.ParticipantType"
-                                        > ({{
+                                      }}<em
+                                        *ngIf="
+                                          member.ParticipantType ||
+                                          member.participantType
+                                        "
+                                      >
+                                        ({{
                                           member.ParticipantType
                                             ? member.ParticipantType?.name
                                             : member.participantType?.name
