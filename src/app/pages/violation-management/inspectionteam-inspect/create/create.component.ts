@@ -164,8 +164,8 @@ export class CreateComponent implements OnInit {
       this._returnDataViolation
     );
 
+    data['participants'] = this.members?.length > 0 ? this.members : undefined;
     if (this.isCreatePage) {
-      data['participants'] = this.members;
       this.create(data);
     } else {
       this.update(this.dataId, data);
