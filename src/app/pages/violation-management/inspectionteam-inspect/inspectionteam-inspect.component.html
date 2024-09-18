@@ -59,40 +59,40 @@
               <table class="table table-hover">
                 <thead class="table-light">
                   <tr class="header-table-fix">
-                    <th class="text-center middle-vertical action-col">
+                    <th class="text-center action-col">
                       {{ 'global_action' | translate }}
                     </th>
-                    <th class="middle-vertical" style="width: 200px">
+                    <th class="text-left">
                       {{ renderTableNameByCode('MakingRecordPlace') }}
                     </th>
-                    <th class="middle-vertical">
+                    <th class="text-left">
                       {{ renderTableNameByCode('MakingRecordReason') }}
                     </th>
-                    <th class="middle-vertical">
+                    <th class="text-left">
                       {{ renderTableNameByCode('Person') }}/{{
                         renderTableNameByCode('Organization')
                       }}
                     </th>
-                    <th class="middle-vertical">
+                    <th class="text-left">
                       {{ renderTableNameByCode('Behavior') }}
                     </th>
-                    <th class="middle-vertical">
+                    <th class="text-left">
                       {{ renderTableNameByCode('SufferDamageTarget') }}
                     </th>
-                    <th class="middle-vertical">
+                    <th class="text-left">
                       {{ renderTableNameByCode('ExplainForm') }}
                     </th>
-                    <th class="middle-vertical">
+                    <th class="text-left">
                       {{ renderTableNameByCode('HandOverDate') }}
                     </th>
-                    <th class="middle-vertical">
+                    <th class="text-left">
                       {{ renderTableNameByCode('DataSource') }}
                     </th>
                   </tr>
                 </thead>
                 <tbody *ngIf="numOfPage > 0">
                   <tr *ngFor="let data of listData">
-                    <td class="text-center">
+                    <td class="text-center pl-0 pr-0">
                       <button
                         class="btn btn-action"
                         title="{{ 'global_detail' | translate }}"
@@ -236,4 +236,9 @@
     </div>
   </div>
 </div>
-<confirm-modal (onClick)="submitDelete($event)" [title]="title" [content]="subTitle" [type]="modalType"></confirm-modal>
+<confirm-modal
+  (onClick)="submitDelete($event)"
+  [title]="title"
+  [content]="subTitle"
+  [type]="modalType"
+></confirm-modal>
