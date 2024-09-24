@@ -101,7 +101,6 @@ export class CreateComponent implements OnInit {
       this.loadData(this.dataId);
     }
   }
-
   loadData(id: string) {
     this.violationService.readViolationInpectionTeam(id).subscribe(
       (rs) => {
@@ -193,7 +192,7 @@ export class CreateComponent implements OnInit {
   }
 
   update(id: string, data) {
-    this.violationService.uơdatevViolationInpectionTeam(id, data).subscribe(
+    this.violationService.updateViolationInpectionTeam(id, data).subscribe(
       (rs) => {
         let result = rs as ApiReturnModel;
         if (result.code == 0) {

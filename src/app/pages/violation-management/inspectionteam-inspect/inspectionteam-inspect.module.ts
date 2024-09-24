@@ -9,16 +9,19 @@ import { SharedModule } from '@app/shared/shared.module';
 import { AutoFormModule } from '@app/reused/auto-form/auto-form.module';
 import { DetailComponent } from './detail/detail.component';
 import { TeammemberModalComponent } from './create/teammember-modal/teammember-modal/teammember-modal.component';
+import { ViolationManagementModule } from '@app/pages/violation-management/violation-management.module';
 
 
 @NgModule({
   declarations: [InspectionteamInspectComponent,CreateComponent, DetailComponent, TeammemberModalComponent],
   imports: [
     CommonModule,
+    InspectionteamInspectRoutingModule,
     SharedModule,
     ReusedModule,
     AutoFormModule,
-    InspectionteamInspectRoutingModule
+    ViolationManagementModule
+
   ]
 })
 export class InspectionteamInspectModule { }

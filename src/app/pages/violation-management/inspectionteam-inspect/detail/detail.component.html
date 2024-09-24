@@ -11,7 +11,7 @@
           </ol>
         </nav>
     </div>
-    
+
     <div class="card">
         <div class="card-body">
             <div class="row" *ngIf="showingData.id">
@@ -29,12 +29,12 @@
                                             <div class="content" *ngIf="item.value && (item.componentUI === 'InputText' || item.componentUI === 'TextView')">{{item.value}}</div>
                                             <div class="content" *ngIf="item.value && item.componentUI === 'TextArea'" [innerHTML]="item.value"></div>
                                             <div class="content" *ngIf="item.value && (item.componentUI === 'Calendar(Date)' || item.componentUI === 'Calendar(DateTime)' || item.code === 'CreatedAt' || item.code === 'UpdatedAt')">{{formatDateTime(item.value)}}</div>
-                                            
+
                                             <div class="content" *ngIf="item.value && item.componentUI === 'Combobox(MultiChoice)'">
                                                 <table class="table">
                                                     <thead>
                                                         <tr>
-                                                            <th class="p-0" style="width: 30%;">{{'extended-management-economic_sectors_code' | translate}}</th>   
+                                                            <th class="p-0" style="width: 30%;">{{'extended-management-economic_sectors_code' | translate}}</th>
                                                             <th class="p-0" style="width: 70%;">{{'extended-management-economic_sectors_name' | translate}}</th>
                                                         </tr>
                                                     </thead>
@@ -43,11 +43,11 @@
                                                             <td style="height: 40px;">{{data.code}}</td>
                                                             <td *ngIf="data.name" class="p-1">{{data.name}}</td>
                                                         </tr>
-                                                    </tbody> 
+                                                    </tbody>
                                                 </table>
                                             </div>
                                             <div class="content" *ngIf="!item.value"><em class="not-found-content">{{'global_no-infor' | translate}}</em></div>
-                                        </div>  
+                                        </div>
                                 </div>
                             </perfect-scrollbar>
                         </div>
@@ -57,10 +57,10 @@
                     <div class="group-infor">
                         <label class="group-label">{{"violation-inspectionteam-detail_title" | translate}}</label>
                         <div class="group-content">
-                            <perfect-scrollbar class="scrollView" [config]="scrollbarConfig" style="height: calc(100vh - 11em);">
-                                <div class="row" *ngFor="let item of objFields">
-                                    <ng-container *ngIf="getViolationFields(item.code)">
-                                        <div class="col-3">
+                              <perfect-scrollbar class="scrollView" [config]="scrollbarConfig" style="height: calc(100vh - 11em);">
+                                  <div class="row" *ngFor="let item of objFields">
+                                      <ng-container *ngIf="getViolationFields(item.code)">
+                                          <div class="col-3">
                                             <label class="title">{{item.name}}:</label>
                                         </div>
                                         <div class="col-9 pl-3">
@@ -69,7 +69,7 @@
                                             <div class="content" *ngIf="item.value && (item.componentUI === 'Calendar(Date)' || item.componentUI === 'Calendar(DateTime)' || item.code === 'CreatedAt' || item.code === 'UpdatedAt')">{{formatDateTime(item.value)}}</div>
                                             <div class="content" *ngIf="item.value && item.componentUI === 'Combobox(SingleChoice)'">{{item.value.name}}</div>
                                             <div class="content" *ngIf="!item.value"><em class="not-found-content">{{'global_no-infor' | translate}}</em></div>
-                                        </div>  
+                                        </div>
                                     </ng-container>
 
                                     <ng-container *ngIf="item.code == 'Participants'">
@@ -79,7 +79,7 @@
                                         <div class="col-9 pl-3">
                                             <div class="content" *ngIf="item.value" [innerHTML]="tranformParticipantsData(item.value)"></div>
                                             <div class="content" *ngIf="!item.value"><em class="not-found-content">{{'global_no-infor' | translate}}</em></div>
-                                        </div>  
+                                        </div>
                                     </ng-container>
 
                                     <ng-container *ngIf="item.code == 'ExplainForm' || item.code == 'DataSource'">
@@ -89,7 +89,7 @@
                                         <div class="col-9 pl-3">
                                             <div class="content" *ngIf="item.value">{{item.value.name}}</div>
                                             <div class="content" *ngIf="!item.value"><em class="not-found-content">{{'global_no-infor' | translate}}</em></div>
-                                        </div>  
+                                        </div>
                                     </ng-container>
                                 </div>
                             </perfect-scrollbar>

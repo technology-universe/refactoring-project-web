@@ -391,7 +391,7 @@ export class AutoFormProcess {
           let arr = [];
           for (let i of stringArr) {
             arr.push({
-              code: i,
+              [_value?.valueField ? _value?.valueField : 'code']: i,
             });
           }
           obj[key] = arr;

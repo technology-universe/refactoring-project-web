@@ -76,7 +76,7 @@
                           >
                         </div>
                         <div class="col-7 p-1">
-                          <div class="group-content" *ngIf="members.length > 0">
+                          <div class="group-content" *ngIf="members?.length > 0">
                             <table class="table table-striped">
                               <tbody>
                                 <tr *ngFor="let member of members">
@@ -166,7 +166,7 @@
                           </div>
                           <div
                             class="group-content"
-                            *ngIf="members.length == 0"
+                            *ngIf="members?.length == 0"
                           >
                             <em class="not-found-content">{{
                               'complaint_management-complain_letter_management-label-input_complainant_list_empty_title'

@@ -59,3 +59,16 @@ export class CreateUserBPPermissionModel {
         id: string
     };
 }
+export class UserViolationBPPermissionModel {
+  user: UserDataModel;
+  admstrViolationBaseStep: BaseStepModel;
+  id: string;
+}
+export class CreateUserViolationBPPermissionModel {
+  user: {
+      id: string;
+  };
+  admstrViolationBaseStep: {
+      id: string
+  };
+}

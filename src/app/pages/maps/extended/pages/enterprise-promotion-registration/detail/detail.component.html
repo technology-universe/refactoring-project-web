@@ -58,7 +58,7 @@
                 </div>
                 <div class="col-8 pl-3">
                   <div class="content">
-                    <strong>{{ enterprisePromotionRegistrationData.code }}</strong>
+                    <strong>{{ enterprisePromotionRegistrationData?.code }}</strong>
                   </div>
                 </div>
               </div>
@@ -71,7 +71,7 @@
                   >
                 </div>
                 <div class="col-8 pl-3">
-                  <div class="content">{{ enterprisePromotionRegistrationData.name }}</div>
+                  <div class="content">{{ enterprisePromotionRegistrationData?.name }}</div>
                 </div>
               </div>
               <div class="row align-items-center">
@@ -79,10 +79,10 @@
                   <label class="title">{{ 'enterprise_promotion_registration_short_name' | translate }}:</label>
                 </div>
                 <div class="col-8 pl-3">
-                  <div class="content" *ngIf="showingData.shortName">
-                    {{ showingData.shortName }}
+                  <div class="content" *ngIf="showingData?.shortName">
+                    {{ showingData?.shortName }}
                   </div>
-                  <div class="content" *ngIf="!showingData.shortName">
+                  <div class="content" *ngIf="!showingData?.shortName">
                     <em class="not-found-content">{{
                       'global_no-infor' | translate
                     }}</em>
@@ -96,10 +96,10 @@
                   >
                 </div>
                 <div class="col-8 pl-3">
-                  <div class="content" *ngIf="enterprisePromotionRegistrationData.address">
-                    {{ enterprisePromotionRegistrationData.address }}
+                  <div class="content" *ngIf="enterprisePromotionRegistrationData?.address">
+                    {{ enterprisePromotionRegistrationData?.address }}
                   </div>
-                  <div class="content" *ngIf="!enterprisePromotionRegistrationData.address">
+                  <div class="content" *ngIf="!enterprisePromotionRegistrationData?.address">
                     <em class="not-found-content">{{
                       'global_no-infor' | translate
                     }}</em>
@@ -111,10 +111,10 @@
                   <label class="title">{{ 'auth_phone' | translate }}:</label>
                 </div>
                 <div class="col-8 pl-3">
-                  <div class="content" *ngIf="showingData.phone">
-                    {{ showingData.phone }}
+                  <div class="content" *ngIf="showingData?.phone">
+                    {{ showingData?.phone }}
                   </div>
-                  <div class="content" *ngIf="!showingData.phone">
+                  <div class="content" *ngIf="!showingData?.phone">
                     <em class="not-found-content">{{
                       'global_no-infor' | translate
                     }}</em>
@@ -126,10 +126,10 @@
                   <label class="title">{{ 'auth_email' | translate }}:</label>
                 </div>
                 <div class="col-8 pl-3">
-                  <div class="content" *ngIf="showingData.email">
-                    {{ showingData.email }}
+                  <div class="content" *ngIf="showingData?.email">
+                    {{ showingData?.email }}
                   </div>
-                  <div class="content" *ngIf="!showingData.email">
+                  <div class="content" *ngIf="!showingData?.email">
                     <em class="not-found-content">{{
                       'global_no-infor' | translate
                     }}</em>

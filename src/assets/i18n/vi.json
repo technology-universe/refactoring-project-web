@@ -326,8 +326,8 @@
     "sidebar-menu-privacy_policy": "Quản lý Chính sách bảo mật",
     "sidebar-menu-terms_of_use": "Quản lý Điều khoản sử dụng",
     "sidebar-menu-user_agreement": "Quản lý Thỏa thuận người dùng",
-    "sidebar-menu-violation-management": "Xử lý vi phạm hành chính",
-    "sidebar-menu-inspectionteam-inspect": "Quản lý thông tin vi phạm",
+    "sidebar-menu-violation-management": "Quản lý thông tin vi phạm",
+    "sidebar-menu-inspectionteam-inspect": "Đoàn thanh tra đi thanh tra",
 
     "privacy_policy-management_title": "Chính sách bảo mật",
     "privacy_policy-management_title-create": "Tạo mới Chính sách bảo mật",
@@ -1062,6 +1062,7 @@
     "general-information": "Thông tin chung",
     "information-attach": "Thông tin đính kèm",
     "information-type": "Phân loại xử lý",
+    "violation-information-type": "Xử lý vi phạm",
     "file-attach": "Hồ sơ đính kèm",
     "infomation-document": "Thông tin hồ sơ",
     "infomation-person-submit": "Thông tin người nộp",
@@ -4323,10 +4324,35 @@
     "violation-inspectionteam-per-detail_title" : "Thông tin chi tiết cá nhân vi phạm",
     "violation-inspectionteam-object-detail_title" : "Thông tin chi tiết đối tượng vi phạm",
     "violation-inspectionteam-detail_title" : "Thông tin chi tiết xử lý vi phạm",
-    "violation-inspectionteam-members-label" : "Người tham gia",
     "violation-inspectionteam-members-add" : "Thêm người tham gia",
     "violation-inspectionteam-members-update" : "Cập nhật người tham gia",
 
     "violation_management-violator_administrative_management-delete-title": "Xác nhận đối tượng vi phạm hành chính",
-    "violation_management-violator_administrative_management-delete-content": "Sau khi xóa, dữ liệu sẽ không thể khôi phục!"
+    "violation_management-violator_administrative_management-delete-content": "Sau khi xóa, dữ liệu sẽ không thể khôi phục!",
+    "violation_management-violation_letter_handling-page-title": "Phân loại xử lý đơn vi phạm hành chính",
+
+    "violation_management-page-title": "Quản lý xử lý vi phạm hành chính",
+
+    "violation_management-violation_letter_management-page-title": "Quản lý đơn vi phạm hành chính được tiếp nhận",
+    "violation_management-violation_letter_management-delete-title": "Xác nhận xóa đơn vi phạm hành chính",
+    "violation_management-violation_letter_management-delete-content": "Sau khi xóa, dữ liệu sẽ không thể khôi phục!",
+    "violation_management-violation_letter_management-assign-title": "Trình lãnh đạo",
+    "violation_management-violation_letter_management-label-input_violator_administrative_list": "Cập nhật Danh sách đối tượng vi phạm hành chính",
+    "violation_management-violation_letter_management-label-input_violator_administrative_list_title": "Danh sách đối tượng vi phạm hành chính",
+    "violation_management-violation_letter_management-label-input_violator_administrative_list_empty_title": "Không có thông tin đối tượng vi phạm hành chính",
+    "violation_management-violation_letter_management-create-member": "Thêm mới thành viên",
+
+    "violation_management-config_proc_step-page-title": "Cấu hình quy trình nghiệp vụ",
+    "violation_management-config_proc_step-delete-title": "Xác nhận xóa cấu hình quy trình",
+    "violation_management-config_proc_step-delete-content": "Sau khi xóa, dữ liệu sẽ không thể khôi phục!",
+
+    "violation_management-config_proc_step-config_user": "Cấu hình xử lý",
+    "violation_management-config_proc_step_user-delete-title": "Chắc chắn xóa người dùng khỏi Cấu hình xử lý nghiệp vụ?",
+    "violation_management-config_proc_step_user-delete-subtitle": "Sau khi xóa, dữ liệu sẽ không thể khôi phục!",
+
+    "violation_management-submit_department_leader-page-title": "Lãnh đạo Sở phân công xử lý",
+
+    "violation_management-submit_devision_leader-page-title": "Lãnh đạo Phòng phân công xử lý",
+    "violation_management-document_management-page-title":"Chi tiết hồ sơ đơn thư",
+    "violation-inspectionteam-members-label": "Người tham gia"
 }

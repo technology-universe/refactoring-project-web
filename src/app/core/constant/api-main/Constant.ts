@@ -9,6 +9,41 @@ export const Constant = {
     SM_USER_GET_LIST: 'user',
     SM_USER_LIST_PAGING: 'user/listPaging',
     SM_USER_CHANGE_PASS: 'user/changePassword/{user_id}',
+    // AdmstrViolationPB
+    ADMSTR_VIOLATION_PB_LIST_PAGING: "AdmstrViolationPB/listPaging?pageIndex={pageIndex}&pageSize={pageSize}&sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}",
+    ADMSTR_VIOLATION_PB_LIST: "AdmstrViolationPB?sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}",
+    ADMSTR_VIOLATION_PB_CRUD: "AdmstrViolationPB/{id}",
+    // AdmstrViolationPBProcStep
+    ADMSTR_VIOLATION_PB_PROC_STEP_LIST_PAGING: "AdmstrViolationPBProcStep/listPaging?pageIndex={pageIndex}&pageSize={pageSize}&sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}",
+    ADMSTR_VIOLATION_PB_PROC_STEP_LIST: "AdmstrViolationPBProcStep?sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}",
+    ADMSTR_VIOLATION_PB_PROC_STEP_CRUD: "AdmstrViolationPBProcStep/{id}",
+    // AdmstrViolationPBProcStepLink
+    ADMSTR_VIOLATION_PB_PROC_STEP_LINK_LIST_PAGING: "AdmstrViolationPBProcStepLink/listPaging?pageIndex={pageIndex}&pageSize={pageSize}&sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}",
+    ADMSTR_VIOLATION_PB_PROC_STEP_LINK_LIST: "AdmstrViolationPBProcStepLink?sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}",
+    ADMSTR_VIOLATION_PB_PROC_STEP_LINK_CRUD: "AdmstrViolationPBProcStepLink/{id}",
+    // AdmstrViolationPBBaseStep
+    ADMSTR_VIOLATION_PB_BASE_STEP_LIST_PAGING: "AdmstrViolationPBBaseStep/listPaging?pageIndex={pageIndex}&pageSize={pageSize}&sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}",
+    ADMSTR_VIOLATION_PB_BASE_STEP_LIST: "AdmstrViolationPBBaseStep?searchKey=",
+    ADMSTR_VIOLATION_PB_BASE_STEP_CRUD: "AdmstrViolationPBBaseStep/{id}",
+    ADMSTR_VIOLATION_PB_USER_GET_LIST_BY_DEPARTMENT_ID: 'AdmstrViolationPBBaseStepUser/UserExceptBaseStepId/ListPaging?pageIndex={page}&pageSize=10&sortBy=createdAt&sortOrder=desc&searchKey={searchKey}&departmentId={departmentId}&baseStepId={baseStepId}',
+    // AdmstrViolationPBBaseStepLink
+    // ADMSTR_VIOLATION_PB_BASE_STEP_LINK_LIST_PAGING: "AdmstrViolationPBBaseStepLink/listPaging?pageIndex={pageIndex}&pageSize={pageSize}&sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}",
+    // ADMSTR_VIOLATION_PB_BASE_STEP_LINK_LIST: "PBBaseStepLink?searchKey=",
+    // ADMSTR_VIOLATION_PB_BASE_STEP_LINK_CRUD: "AdmstrViolationPBBaseStepLink/{id}",
+
+    // AdmstrViolationPBBaseStepUser
+    ADMSTR_VIOLATION_PB_PROC_STEP_USER_LIST_PAGING: "AdmstrViolationPBBaseStepUser/listPaging?pageIndex={pageIndex}&pageSize={pageSize}&sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}",
+    ADMSTR_VIOLATION_PB_PROC_STEP_USER_LIST: "AdmstrViolationPBBaseStepUser?sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}",
+    ADMSTR_VIOLATION_PB_PROC_STEP_USER_CRUD: "AdmstrViolationPBBaseStepUser/{id}",
+
+    // AdmstrViolationPBDocProcStep
+    ADMSTR_VIOLATION_PB_DOC_PROC_STEP_LIST_PAGING: "AdmstrViolationPBDocProcStep/listPaging?pageIndex={pageIndex}&pageSize={pageSize}&sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}",
+    ADMSTR_VIOLATION_PB_DOC_PROC_STEP_LIST: "AdmstrViolationPBDocProcStep?sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}",
+    ADMSTR_VIOLATION_PB_DOC_PROC_STEP_CRUD: "AdmstrViolationPBDocProcStep/{id}",
+    ADMSTR_VIOLATION_PB_DOC_PROC_STEP_GET_ASSIGNEES: "AdmstrViolationPBDocProcStep/getAssignees?nextProcStepLinkId={nextProcStepLinkId}",
+    ADMSTR_VIOLATION_PB_DOC_PROC_STEP_ASSIGN: "AdmstrViolationPBDocProcStep/assign",
+    ADMSTR_VIOLATION_PB_DOC_PROC_STEP_ACCEPT: "AdmstrViolationPBDocProcStep/accept",
+
     //RECEIVING CITIZENS COMPOSITE
     COMPOSITE_LIST_PAGING: "ReceivingCitizensComposite/listPaging?pageIndex={pageIndex}&pageSize={pageSize}&sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}",
     COMPOSITE_CRUD: "ReceivingCitizensComposite/{id}",

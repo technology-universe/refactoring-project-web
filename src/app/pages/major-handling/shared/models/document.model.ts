@@ -142,8 +142,8 @@ export class Assign {
   assignedNote?: string;
   status?: string;
 }
-export class AssignLetter {
-    assignLetters?:
+export class AssignHandleViolation {
+  AssignHandleViolations?:
     {
       documentId: string,
       nextProcStepLinkId: string
@@ -153,6 +153,18 @@ export class AssignLetter {
   assignedAt?: string;
   assignedNote?: string;
   status?: string;
+}
+export class AssignLetter {
+  assignLetters?:
+  {
+    documentId: string,
+    nextProcStepLinkId: string
+  }[];
+  assignDocs?: any[];
+assigneeId?: string;
+assignedAt?: string;
+assignedNote?: string;
+status?: string;
 }
 export class DocCriteria {
   value: string;
