@@ -40,6 +40,7 @@ if [ ! -z $PROVINCE_NAME ]; then sed -i "s|PROVINCE_NAME:[^,|^}]*|PROVINCE_NAME:
 if [ ! -z $DISTRICT_LAYER ]; then sed -i "s|DISTRICT_LAYER:[^,|^}]*|DISTRICT_LAYER:\"$DISTRICT_LAYER\"|" $mainFile; fi
 if [ ! -z $WARD_LAYER ]; then sed -i "s|WARD_LAYER:[^,|^}]*|WARD_LAYER:\"$WARD_LAYER\"|" $mainFile; fi
 if [ ! -z $INFO_NAME ]; then sed -i "s|INFO_NAME:[^}|,]*|INFO_NAME:\"$INFO_NAME\"|" $mainFile; fi
+if [ ! -z $INFO_FOOTER_TITLE ]; then sed -i "s|INFO_FOOTER_TITLE:[^}|,]*|INFO_FOOTER_TITLE:\"$INFO_FOOTER_TITLE\"|" $mainFile; fi
 if [ ! -z $INFO_ADDRESS ]; then sed -i "s|INFO_ADDRESS:[^}|,]*|INFO_ADDRESS:\"$INFO_ADDRESS\"|" $mainFile; fi
 if [ ! -z $INFO_EMAIL ]; then sed -i "s|INFO_EMAIL:[^}|,]*|INFO_EMAIL:\"$INFO_EMAIL\"|" $mainFile; fi
 if [ ! -z $INFO_PHONE ]; then sed -i "s|INFO_PHONE:[^}|,]*|INFO_PHONE:\"$INFO_PHONE\"|" $mainFile; fi

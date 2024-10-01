@@ -8,6 +8,7 @@ export const environment = {
   PROVINCE_NAME: 'Bình Dương',
   INFORMATION: {
     INFO_NAME: 'Sở công thương tỉnh ...',
+    INFO_FOOTER_TITLE: 'Quản lý Cơ sở dữ liệu ngành Công Thương',
     INFO_ADDRESS: 'Trung tâm Hành chính tỉnh ...',
     INFO_EMAIL: 'soct@dev.gov.vn',
     INFO_PHONE: '(+84) 012 3456789',

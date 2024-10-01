@@ -12,6 +12,7 @@ export class GlobalVariables {
   );
   public static information = {
     name: decodeURIComponent(environment.INFORMATION.INFO_NAME),
+    footer: decodeURIComponent(environment.INFORMATION.INFO_FOOTER_TITLE),
     address: decodeURIComponent(environment.INFORMATION.INFO_ADDRESS),
     email: decodeURIComponent(environment.INFORMATION.INFO_EMAIL),
     phone: decodeURIComponent(environment.INFORMATION.INFO_PHONE),
