@@ -242,6 +242,13 @@ const routes: Routes = [
           ),
       },
       {
+        path: SystemRoutingEnum.PROMOTION_MANAGEMENT,
+        loadChildren: () =>
+          import('./promotion-management/promotion-management.module').then(
+            (m) => m.PromotionManagementModule
+          ),
+      },
+      {
         path: SystemRoutingEnum.INTRODUCE,
         canLoad: [AuthGuard],
         loadChildren: () =>
