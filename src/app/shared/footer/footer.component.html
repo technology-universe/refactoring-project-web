@@ -11,6 +11,7 @@
     <div class="col-2 col-sm-1 pt-2" style="margin-top: -0.2rem">
       <p class="text-center">
         <img
+          *ngIf="!isSTG"
           src="{{ INFORMATION.logoTransparent }}"
           alt="{{ INFORMATION.name }}"
           style="height: 48px"

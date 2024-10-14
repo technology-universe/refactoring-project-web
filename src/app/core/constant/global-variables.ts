@@ -17,6 +17,7 @@ export class GlobalVariables {
     email: decodeURIComponent(environment.INFORMATION.INFO_EMAIL),
     phone: decodeURIComponent(environment.INFORMATION.INFO_PHONE),
     logo: decodeURIComponent(environment.INFORMATION.INFO_LOGO),
+    logoAlt: decodeURIComponent(environment.INFORMATION.INFO_LOGO_ALT),
     logoTransparent: decodeURIComponent(
       environment.INFORMATION.INFO_LOGO_TRANSPARENT
     ),
