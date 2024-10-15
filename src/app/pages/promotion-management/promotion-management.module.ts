@@ -16,6 +16,11 @@ import { TableBusinessProcessComponent } from './reused/table-business-process/t
 import { SelectboxWSearchForDocComponent } from './reused/selectbox-w-search/selectbox-w-search.component';
 import { PromotionManagementRoutingModule } from '@app/pages/promotion-management/promotion-management-routing.module';
 import { PromotionManagementComponent } from '@app/pages/promotion-management/promotion-management.component';
+import { ModalDetailComponent } from '@app/pages/promotion-management/reused/modal-detail/modal-detail.component';
+import { TableBusinessProcessV2Component } from '@app/pages/promotion-management/reused/table-business-process-v2/table-business-process-v2.component';
+import { PromotionProgramModalAssignV2Component } from '@app/pages/promotion-management/reused/modal-assign-v2/modal-assign-v2.component';
+import { PromotionProgramModalAssignByTypeComponent } from '@app/pages/promotion-management/reused/modal-assign-by-type/modal-assign-by-type.component';
+import { PromotionProgramModalAssignCompleteComponent } from '@app/pages/promotion-management/reused/modal-assign-complete/modal-assign-complete.component';
 
 @NgModule({
   declarations: [PromotionManagementComponent,
@@ -29,8 +34,13 @@ import { PromotionManagementComponent } from '@app/pages/promotion-management/pr
     ModalAssignComponent,
     TableBusinessProcessComponent,
     LimitText35,
-    SelectboxWSearchForDocComponent
+    SelectboxWSearchForDocComponent,
 
+    TableBusinessProcessV2Component,
+    ModalDetailComponent,
+    PromotionProgramModalAssignV2Component,
+    PromotionProgramModalAssignCompleteComponent,
+    PromotionProgramModalAssignByTypeComponent,
   ],
   imports: [
     CommonModule,
@@ -51,7 +61,12 @@ import { PromotionManagementComponent } from '@app/pages/promotion-management/pr
     LimitText35,
     ModalAssignComponent,
     TableBusinessProcessComponent,
-    // SelectboxWSearchForDocComponent
+    TableBusinessProcessV2Component,
+    ModalDetailComponent,
+    PromotionProgramModalAssignV2Component,
+    PromotionProgramModalAssignCompleteComponent,
+    PromotionProgramModalAssignByTypeComponent,
+    SelectboxWSearchForDocComponent
   ]
 })
 export class PromotionManagementModule { }
