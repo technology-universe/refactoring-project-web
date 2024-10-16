@@ -2,6 +2,7 @@ import { NgModule } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { SharedModule } from '@shared/shared.module';
 import { ReusedModule } from '@reused/reused.module';
+import { AutoFormModule } from '@app/reused/auto-form/auto-form.module';
 import { ProcessStepperComponent } from './reused/process-stepper/process-stepper.component';
 import { DocsStatusComponent } from './reused/docs-status/docs-status.component';
 import { StatusDocIdComponent } from './reused/status-doc-id/status-doc.component';
@@ -16,6 +17,11 @@ import { TableBusinessProcessComponent } from './reused/table-business-process/t
 import { SelectboxWSearchForDocComponent } from './reused/selectbox-w-search/selectbox-w-search.component';
 import { PromotionManagementRoutingModule } from '@app/pages/promotion-management/promotion-management-routing.module';
 import { PromotionManagementComponent } from '@app/pages/promotion-management/promotion-management.component';
+import { ModalDetailComponent } from '@app/pages/promotion-management/reused/modal-detail/modal-detail.component';
+import { TableBusinessProcessV2Component } from '@app/pages/promotion-management/reused/table-business-process-v2/table-business-process-v2.component';
+import { PromotionProgramModalAssignV2Component } from '@app/pages/promotion-management/reused/modal-assign-v2/modal-assign-v2.component';
+import { PromotionProgramModalAssignByTypeComponent } from '@app/pages/promotion-management/reused/modal-assign-by-type/modal-assign-by-type.component';
+import { PromotionProgramModalAssignCompleteComponent } from '@app/pages/promotion-management/reused/modal-assign-complete/modal-assign-complete.component';
 
 @NgModule({
   declarations: [PromotionManagementComponent,
@@ -29,14 +35,20 @@ import { PromotionManagementComponent } from '@app/pages/promotion-management/pr
     ModalAssignComponent,
     TableBusinessProcessComponent,
     LimitText35,
-    SelectboxWSearchForDocComponent
+    SelectboxWSearchForDocComponent,
 
+    TableBusinessProcessV2Component,
+    ModalDetailComponent,
+    PromotionProgramModalAssignV2Component,
+    PromotionProgramModalAssignCompleteComponent,
+    PromotionProgramModalAssignByTypeComponent,
   ],
   imports: [
     CommonModule,
     PromotionManagementRoutingModule,
     SharedModule,
     ReusedModule,
+    AutoFormModule,
     NgxChartsModule,
     NgxGraphModule,
   ],
@@ -51,7 +63,12 @@ import { PromotionManagementComponent } from '@app/pages/promotion-management/pr
     LimitText35,
     ModalAssignComponent,
     TableBusinessProcessComponent,
-    // SelectboxWSearchForDocComponent
+    TableBusinessProcessV2Component,
+    ModalDetailComponent,
+    PromotionProgramModalAssignV2Component,
+    PromotionProgramModalAssignCompleteComponent,
+    PromotionProgramModalAssignByTypeComponent,
+    SelectboxWSearchForDocComponent
   ]
 })
 export class PromotionManagementModule { }
