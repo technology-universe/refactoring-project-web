@@ -23,7 +23,7 @@ import { DenounceModalAssignCompleteComponent } from '@app/pages/denounce-manage
 import { DenounceService } from '@app/core/services/denounce/denounce.service';
 
 @Component({
-  selector: 'table-business-process',
+  selector: 'table-business-process-v2',
   templateUrl: './table-business-process-v2.component.html',
   styleUrls: ['./table-business-process-v2.component.scss'],
 })

@@ -5,8 +5,8 @@ import { takeUntil } from 'rxjs/operators';
 
 @Component({
   selector: 'app-promotionprogram-doc-proc-step',
-  templateUrl: './promotionprogram-doc-proc-step.component.html',
-  styleUrls: ['./promotionprogram-doc-proc-step.component.scss']
+  templateUrl: './promotion-program-doc-proc-step.component.html',
+  styleUrls: ['./promotion-program-doc-proc-step.component.scss']
 })
 export class PromotionProgramDocProcStepComponent implements OnInit {
   baseStepCode: string = '';

@@ -6,10 +6,10 @@
           {{ 'global_unresolve' | translate }}
         </ng-template>
         <ng-template ngbTabContent>
-          <table-business-process
+          <table-business-process-v2
             [currentTab]="'unassigned'"
             [currBaseStepCode]="baseStepCode"
-          ></table-business-process
+          ></table-business-process-v2
         ></ng-template>
       </ngb-tab>
       <ngb-tab id="assigned">
@@ -17,10 +17,10 @@
           {{ 'global_resolve' | translate }}
         </ng-template>
         <ng-template ngbTabContent>
-          <table-business-process
+          <table-business-process-v2
             [currentTab]="'assigned'"
             [prevBaseStepCode]="baseStepCode"
-          ></table-business-process
+          ></table-business-process-v2
         ></ng-template>
       </ngb-tab>
     </ngb-tabset>

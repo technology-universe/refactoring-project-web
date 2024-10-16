@@ -20,8 +20,8 @@ import { ModalSize } from '@app/shared/enums/modal-size.enum';
 
 @Component({
   selector: 'app-modal-assign',
-  templateUrl: './modal-assign.component.html',
-  styleUrls: ['./modal-assign.component.scss'],
+  templateUrl: './modal-assign-v2.component.html',
+  styleUrls: ['./modal-assign-v2.component.scss'],
 })
 export class PromotionProgramModalAssignV2Component implements OnInit {
   //#region Input, Output
