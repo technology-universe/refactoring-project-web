@@ -4,7 +4,7 @@
             <em class="not-found-content">{{'global_not-found' | translate}}</em>
         </div>
         <div>
-            <div class="chartBox " [style]="{height: (dataChartGenerateAll.length * 14) + 'px'}">
+            <div class="chartBox " [style]="{height: (dataChartGenerateAll.length * 14 > 300 ? dataChartGenerateAll.length * 14 : 300) + 'px'}">
                 <canvas id="myChart" #exportChart></canvas>
             </div>
         </div>
