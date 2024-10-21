@@ -1,31 +1,35 @@
-<div class="card">
-    <perfect-scrollbar class="scrollView" [config]="scrollbarConfig">
-        <div class="mt-2" *ngIf="title == ''">
-            <em class="not-found-content">{{'global_not-found' | translate}}</em>
-        </div>
-        <div class="row w-100 h-100">
-                <div class="chartBox" [ngStyle]="{'height': heightChart}">
-                    <canvas id="myChart"  #exportChart></canvas>
-                </div>
-
-        </div>
-    </perfect-scrollbar>
-
-</div>
-
-<div class="btn-group location" role="group" *ngIf="show">
-    <div ngbDropdown>
-        <button class="btn btn-primary fontDrop" type="button" id="dropdownMenuOutlineButton6" ngbDropdownToggle>
-            <em class="mdi mdi-export-variant mr-2 colorDown"></em>
-            {{"statistic-export" | translate}}
-        </button>
-        <div ngbDropdownMenu aria-labelledby="dropdownMenuOutlineButton2">
-            <a class="dropdown-item fontDrop" (click)="saveExcel()">
-                <em class="mdi mdi-file-excel mr-2 colorExcel"></em>
-                {{"statistic-export-excel" | translate}}</a>
-            <a class="dropdown-item fontDrop" (click)="SavePDF()">
-                <em class="mdi mdi-file-pdf mr-2 colorPdf"></em>
-                {{"statistic-export-pdf"| translate}}</a>
-        </div>
+<div class="text-right mb-2" role="group" *ngIf="show">
+  <div ngbDropdown>
+    <button
+      class="btn btn-primary fontDrop"
+      type="button"
+      id="dropdownMenuOutlineButton6"
+      ngbDropdownToggle
+    >
+      <em class="mdi mdi-export-variant mr-2 colorDown"></em>
+      {{ 'statistic-export' | translate }}
+    </button>
+    <div ngbDropdownMenu aria-labelledby="dropdownMenuOutlineButton2">
+      <a class="dropdown-item fontDrop" (click)="saveExcel()">
+        <em class="mdi mdi-file-excel mr-2 colorExcel"></em>
+        {{ 'statistic-export-excel' | translate }}</a
+      >
+      <a class="dropdown-item fontDrop" (click)="SavePDF()">
+        <em class="mdi mdi-file-pdf mr-2 colorPdf"></em>
+        {{ 'statistic-export-pdf' | translate }}</a
+      >
     </div>
+  </div>
+</div>
+<div class="card">
+  <perfect-scrollbar class="scrollView" [config]="scrollbarConfig">
+    <div class="mt-2" *ngIf="title == ''">
+      <em class="not-found-content">{{ 'global_not-found' | translate }}</em>
+    </div>
+    <div class="row w-100 h-100">
+      <div class="chartBox" [ngStyle]="{ height: heightChart }">
+        <canvas id="myChart" #exportChart></canvas>
+      </div>
+    </div>
+  </perfect-scrollbar>
 </div>

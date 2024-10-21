@@ -1,97 +1,146 @@
 <div class="card">
-    <ng-container *ngIf="titleStatictis.length > 1">
-        <div class="card-selectbox">
-            <div class="row box-selectbox">
-                <label for="" class="col-md-3 col-lg-3 label-cri">Tiêu chí :</label>
-                <div class="col-lg-7 col-md-7 pl-3">
-                    <selectbox-w-search
-                        [valueAll]="true"
-                        [inputAllValue]="ALL_ITEM"
-                        [data]="titleStatictis"
-                        [searchId]="'titleStatictisId'"
-                        [title]="item?.name"
-                        (onSelect)="handleSelectTitleStatictis($event)">
-                    </selectbox-w-search>
-                </div>
-                <div class="col-lg-2 col-md-2 pl-3 pt-3 pdt-5">
-                    <span class="badge badge-light bg-success label-cri">
-                        {{'statistic-count-record' | translate}}
-                        <span class="badge badge-light badge-pill">{{collectionSize}}</span>
-                    </span>
-                </div>
-            </div>
-            <div class="row box-selectbox" *ngIf="checkCertExpDateForQLCN()">
-                <label for="" class="col-md-3 col-lg-3 label-cri">Thời hạn :</label>
-                <div class="col-lg-7 col-md-7 pl-3">
-                    <selectbox-w-search
-                        [data]="listCertExpDate"
-                        [searchId]="'listCertExpDateId'"
-                        [title]="typeOfCertExpDate?.name"
-                        (onSelect)="handleSelectTypeOfCertExpDate($event)">
-                    </selectbox-w-search>
-                </div>
-            </div>
-        </div>
-    </ng-container>
-    <perfect-scrollbar class="scrollView" [config]="scrollbarConfig">
-        <div class="">
-            <table class="table table-hover" id="exportTable" #exportTable>
-                <thead class="table-light header-table-fix">
-                    <tr *ngIf="objectData.length > 0">
-                        <th class="action-col middle-vertical">{{'global_action' | translate}}</th>
-                        <th *ngFor="let item of objectData" class="text-center" style="min-width: 150px;" scope="col">
-                            {{item.name}}</th>
-                    </tr>
-                </thead>
-                <div class="mt-2" *ngIf="dataTable.length == 0">
-                    <em class="not-found-content">{{'global_not-found' | translate}}</em>
-                </div>
-                <tbody *ngIf="dataTable.length > 0">
-                    <ng-container *ngFor="let row of dataTable">
-                        <tr [ngClass]="fillColorToCertExpDate(row)">
-                            <td class="text-center">
-                                <button class="btn btn-action" title="{{'global_detail' | translate}}" (click)="handleGoToDetailPage(row)"><span class="mdi mdi-eye text-success"></span></button>
-                            </td>
-                            <td *ngFor="let col of objectData" class="text-center"
-                                style="min-width: 150px;min-height: 30px;">
-                                <p *ngIf="!row[col.code]" class="not-found-content mb-1">{{'global_no-infor' | translate}}</p>
-                                <p *ngIf="row[col.code]">{{row[col.code]}}</p>
-                            </td>
-                        </tr>
-                    </ng-container>
-                </tbody>
-            </table>
-        </div>
-    </perfect-scrollbar>
-    <div *ngIf="collectionSize">
-        <ngb-pagination [(page)]="page" (pageChange)="handleChangePage($event)" [pageSize]="pageSize"
-            [collectionSize]="collectionSize" [boundaryLinks]="true" [maxSize]="5" [rotate]="true" [ellipses]="false"
-            aria-label="Default pagination" class="pt-3 pagination-rounded d-flex justify-content-end">
-        </ngb-pagination>
-    </div>
+  <div style="gap: 5px; flex-wrap: nowrap; display: flex; align-items: center">
+    <ng-container *ngIf="show">
+      <div class="col-lg-10 col-md-10">
+        <searchbox
+          [id]="'searchInput'"
+          [value]="searchKey"
+          (onSearch)="handleModelChangeForm($event)"
+        >
+        </searchbox>
+      </div>
 
-</div>
+      <div class="col-lg-2 col-md-2">
+        <div ngbDropdown>
+          <div class="col-lg-3 col-md-3 col-sm-3 p-0">
+            <button
+              class="btn btn-primary fontDrop"
+              type="button"
+              id="dropdownMenuOutlineButton6"
+              ngbDropdownToggle
+            >
+              <em class="mdi mdi-export-variant mr-2 colorDown"></em>
 
-
-<div class="btn-group location d-flex flex-row-reverse" role="group" *ngIf="show">
-    <div ngbDropdown>
-        <div class="col-lg-3 col-md-3 col-sm-3 p-0">
-            <button class="btn btn-primary fontDrop" type="button" id="dropdownMenuOutlineButton6" ngbDropdownToggle>
-                <em class="mdi mdi-export-variant mr-2 colorDown"></em>
-
-                {{"statistic-export" | translate}}
+              {{ 'statistic-export' | translate }}
             </button>
             <div ngbDropdownMenu aria-labelledby="dropdownMenuOutlineButton2">
-                <a class="dropdown-item fontDrop" (click)="saveExcel()">
-                    <em class="mdi mdi-file-excel mr-2 colorExcel"></em>
-                    {{"statistic-export-excel" | translate}}</a>
+              <a class="dropdown-item fontDrop" (click)="saveExcel()">
+                <em class="mdi mdi-file-excel mr-2 colorExcel"></em>
+                {{ 'statistic-export-excel' | translate }}</a
+              >
             </div>
+          </div>
         </div>
-    </div>
-    <div class="col-lg-6 col-md-6 col-sm-6 p-0 mr-2">
-        <div class="search">
-            <searchbox [id]='"searchInput"' [value]="searchKey" (onSearch)="handleModelChangeForm($event)">
-                    </searchbox>
+      </div></ng-container
+    >
+  </div>
+  <div
+    style="
+      gap: 5px;
+      flex-wrap: nowrap;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    "
+  >
+    <ng-container *ngIf="titleStatictis.length > 1">
+      <div class="col-md-6 col-lg-6">
+        <label for="" class="label-cri">Tiêu chí :</label>
+        <selectbox-w-search
+          [valueAll]="true"
+          [inputAllValue]="ALL_ITEM"
+          [data]="titleStatictis"
+          [searchId]="'titleStatictisId'"
+          [title]="item?.name"
+          (onSelect)="handleSelectTitleStatictis($event)"
+        >
+        </selectbox-w-search>
+      </div>
+      <div class="col-md-6 col-lg-6" *ngIf="checkCertExpDateForQLCN()">
+        <label for="" class="col-md-3 col-lg-3 label-cri">Thời hạn :</label>
+        <div class="col-lg-7 col-md-7">
+          <selectbox-w-search
+            [data]="listCertExpDate"
+            [searchId]="'listCertExpDateId'"
+            [title]="typeOfCertExpDate?.name"
+            (onSelect)="handleSelectTypeOfCertExpDate($event)"
+          >
+          </selectbox-w-search>
         </div>
+      </div>
+    </ng-container>
+  </div>
+  <div class="text-right">
+    <span *ngIf="collectionSize > 0" class="badge---badge-success">
+      <strong class="font-8">
+        {{ 'statistic-count-record' | translate }}: {{ collectionSize }}</strong
+      >
+    </span>
+  </div>
+  <perfect-scrollbar class="scrollView" [config]="scrollbarConfig">
+    <div class="">
+      <table class="table table-hover" id="exportTable" #exportTable>
+        <thead class="table-light header-table-fix">
+          <tr *ngIf="objectData.length > 0">
+            <th class="action-col middle-vertical">
+              {{ 'global_action' | translate }}
+            </th>
+            <th
+              *ngFor="let item of objectData"
+              class="text-center"
+              style="min-width: 150px"
+              scope="col"
+            >
+              {{ item.name }}
+            </th>
+          </tr>
+        </thead>
+        <div class="mt-2" *ngIf="dataTable.length == 0">
+          <em class="not-found-content">{{
+            'global_not-found' | translate
+          }}</em>
+        </div>
+        <tbody *ngIf="dataTable.length > 0">
+          <ng-container *ngFor="let row of dataTable">
+            <tr [ngClass]="fillColorToCertExpDate(row)">
+              <td class="text-center">
+                <button
+                  class="btn btn-action"
+                  title="{{ 'global_detail' | translate }}"
+                  (click)="handleGoToDetailPage(row)"
+                >
+                  <span class="mdi mdi-eye text-success"></span>
+                </button>
+              </td>
+              <td
+                *ngFor="let col of objectData"
+                class="text-center"
+                style="min-width: 150px; min-height: 30px"
+              >
+                <p *ngIf="!row[col.code]" class="not-found-content mb-1">
+                  {{ 'global_no-infor' | translate }}
+                </p>
+                <p *ngIf="row[col.code]">{{ row[col.code] }}</p>
+              </td>
+            </tr>
+          </ng-container>
+        </tbody>
+      </table>
     </div>
+  </perfect-scrollbar>
+  <div *ngIf="collectionSize">
+    <ngb-pagination
+      [(page)]="page"
+      (pageChange)="handleChangePage($event)"
+      [pageSize]="pageSize"
+      [collectionSize]="collectionSize"
+      [boundaryLinks]="true"
+      [maxSize]="5"
+      [rotate]="true"
+      [ellipses]="false"
+      aria-label="Default pagination"
+      class="pt-3 pagination-rounded d-flex justify-content-end"
+    >
+    </ngb-pagination>
+  </div>
 </div>
