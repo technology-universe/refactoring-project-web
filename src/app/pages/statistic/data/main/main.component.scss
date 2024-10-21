@@ -86,3 +86,7 @@ label {
 .bodystatistic{
     padding-top: 0 !important;
 }
+select {
+    white-space: nowrap;
+    text-overflow: ellipsis;
+}

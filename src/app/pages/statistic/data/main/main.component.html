@@ -28,11 +28,11 @@
                         </div>
                         <div class="ml-2 mt-3">
                             <h5>{{"statistic-criterion" | translate }}</h5>
-                            <select class="form-control custom-select mb-0"
+                            <select #selectCriterion class="form-control custom-select mb-0"
                                 [attr.disabled]="selectionDataId ? null : true" (change)="onChangeCriterion($event)"
-                                [(ngModel)]="selectionCriterionId">
+                                [(ngModel)]="selectionCriterionId" [title]="selectCriterion.selectedIndex > -1 ? selectCriterion.options[selectCriterion.selectedIndex].text : ''">
                                 <option class="title" value=null>{{'statistic-select-criterion' | translate}}</option>
-                                <option *ngFor="let item of listCriterion" value="{{item.code}}">{{item.name}}</option>
+                                <option *ngFor="let item of listCriterion" value="{{item.code}}" title="{{item.name}}">{{item.name}}</option>
                             </select>
                         </div>
                         <div class="ml-2 mt-3">
