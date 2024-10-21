@@ -445,7 +445,7 @@ export class TabsChartComponent implements OnInit {
         plugins: {
           datalabels: {
             display: function (context) {
-              return context.dataset.data[context.dataIndex] > 0; 
+              return (context.dataset.data[context.dataIndex] as any) > 0; 
             },
             color: '#black',
             align: 'top',
