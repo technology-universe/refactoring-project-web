@@ -51,9 +51,14 @@
                             <p *ngIf="!row[col.code]" class="not-found-content mb-1">{{'global_no-infor' | translate}}
                             </p>
                             <p *ngIf="row[col.code] && !row[col.code].type">{{row[col.code]}}</p>
-                            <ng-container *ngIf="row[col.code] && row[col.code].type?.toLowerCase() === 'array' && row[col.code].data?.length">
-                                <ng-container *ngFor="let item of row[col.code].data;"> 
-                                    <p>- {{item.name}}</p>
+                            <ng-container *ngIf="row[col.code] && row[col.code].type?.toLowerCase() === 'array'">
+                                <ng-container *ngIf="row[col.code].data?.length">
+                                    <ng-container *ngFor="let item of row[col.code].data;"> 
+                                        <p>- {{item.name}}</p>
+                                    </ng-container>
+                                </ng-container>
+                                <ng-container *ngIf="row[col.code]?.data?.coordinates?.length">
+                                    <p>{{row[col.code]?.data?.coordinates?.join(', ')}}</p>
                                 </ng-container>
                             </ng-container>
                         </td>
