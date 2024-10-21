@@ -53,7 +53,7 @@
                                         <label for="from-date" class="labeld2d">{{'statistic-range_by_time-d2d_from' |
                                             translate}}</label>
                                         <div class="input-group col-md-8 col-8">
-                                            <input class="form-control custom-date-select padInput"
+                                            <input class="form-control custom-date-select padInput" onkeydown="return false"
                                                 [(ngModel)]="selectionFromDate" placeholder="dd/mm/yyyy"
                                                 type="date" ngbDatepicker (ngModelChange)="onModelChangeForm($event)"
                                                 #d="ngbDatepicker" [ngClass]="validFrom.require || validFrom.format ||validAll ? 'red' : ''">
@@ -70,7 +70,7 @@
                                         <label class="labeld2d" for="to-date">{{'statistic-range_by_time-d2d_to' |
                                             translate}}</label>
                                         <div class="input-group col-md-8 col-8">
-                                            <input class="form-control custom-date-select padInput"
+                                            <input class="form-control custom-date-select padInput" onkeydown="return false"
                                                 [(ngModel)]="selectionToDate" placeholder="dd/mm/yyyy"
                                                 type="date" ngbDatepicker (ngModelChange)="onModelChangeTo($event)"
                                                 #d="ngbDatepicker" [ngClass]="validTo.require || validTo.format ||validAll ? 'red' : ''">
