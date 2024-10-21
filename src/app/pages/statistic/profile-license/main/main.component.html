@@ -118,6 +118,7 @@
                         class="form-control custom-date-select padInput"
                         [(ngModel)]="selectionFromDate"
                         type="date"
+                        onkeydown="return false"
                         ngbDatepicker
                         (ngModelChange)="onModelChangeForm($event)"
                         #d="ngbDatepicker"
@@ -147,6 +148,7 @@
                         [(ngModel)]="selectionToDate"
                         placeholder="dd/mm/yyyy"
                         type="date"
+                        onkeydown="return false"
                         ngbDatepicker
                         (ngModelChange)="onModelChangeTo($event)"
                         #d="ngbDatepicker"
