@@ -11,11 +11,13 @@ import { TranslateService } from '@ngx-translate/core';
 import { listCri } from '../../shared/sharemodles/models';
 import { Basic } from '@app/core/lib/basic';
 import { ObjectFieldShowType } from '@app/shared/enums/object-field-show-type.enum';
+import { NgbDropdown } from '@ng-bootstrap/ng-bootstrap';
 
 @Component({
   selector: 'stats-tabs-record',
   templateUrl: './tabs-record.component.html',
-  styleUrls: ['./tabs-record.component.scss']
+  styleUrls: ['./tabs-record.component.scss'],
+  providers: [NgbDropdown]
 })
 
 export class TabsRecordComponent implements OnInit {
