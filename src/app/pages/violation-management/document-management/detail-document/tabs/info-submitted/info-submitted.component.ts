@@ -64,7 +64,6 @@ export class InfoSubmittedComponent implements OnInit {
    //#region Method
 
    getViolationAttachFiles() {
-    debugger
      const attachedFiles =
        this.violation?.files?.map((attachedFile) => ({
          downloadFileURI: attachedFile.fileURL,
