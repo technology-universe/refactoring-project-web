@@ -1,4 +1,4 @@
-<div *ngIf="!isLoading" class="content-wrapper">
+<div class="content-wrapper">
     <div class="page-header">
         <h3 class="page-title text-uppercase">
             <span class="page-title-icon bg-primary text-white mr-2"><em class="mdi mdi-gauge mdi-18px"></em></span>
@@ -22,7 +22,7 @@
                     <span *ngIf="!isCreatePage">{{'indicator-plan-update' | translate}}</span>
                 </div>
                 
-                <form class="form" [formGroup]='actionFormGroup' (submit)="submit()">
+                <form class="form" [formGroup]='actionFormGroup'>
                     <div class="pr-5 pl-5">
                         <input type="hidden" formControlName="id">
 
