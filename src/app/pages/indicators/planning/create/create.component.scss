@@ -19,6 +19,7 @@ select {
     border-left: 1px solid #e9ecef !important;
     border-bottom: 1px solid #e9ecef !important;
     width: 10% !important;
+    font-family: inherit;
 }
 
 .report2 {
@@ -34,6 +35,7 @@ select {
     padding-top: 0px !important;
     padding-bottom: 0px !important;
     height: 30px !important;
+    font-family: inherit;
 }
 
 /* :host ::ng-deep {
