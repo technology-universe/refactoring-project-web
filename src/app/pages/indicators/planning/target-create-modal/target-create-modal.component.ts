@@ -420,39 +420,41 @@ export class TargetCreateModalComponent implements OnInit {
   }
 
   loadNodes() {
-    this.targetService.search('', '', '', '', this.planId).subscribe(
-      (rs) => {
-        let result = rs as ApiReturnModel;
-        if (result.code == 0) {
-          this.targets = result.data;
+    this.planTargetService
+      .search('', '', '', this.report?.reportId ?? '')
+      .subscribe(
+        (rs) => {
+          let result = rs as ApiReturnModel;
+          if (result.code == 0) {
+            this.targets = result.data;
 
-          // Loại bỏ chính Target khỏi danh sách Cha-Con
-          if (!this.isCreatePage) {
-            let exitsTarget = this.targets.find(
-              (x) => x.id == this.targetDetail?.id
-            );
-            this.targets.splice(this.targets.indexOf(exitsTarget), 1);
+            // Loại bỏ chính Target khỏi danh sách Cha-Con
+            if (!this.isCreatePage) {
+              let exitsTarget = this.targets.find(
+                (x) => x.id == this.targetDetail?.id
+              );
+              this.targets.splice(this.targets.indexOf(exitsTarget), 1);
+            }
+
+            this.treeService = new TreeService();
+            this.treeService.showOrphan = false;
+            this.treeService.expandAll = false;
+            this.targets.forEach((x) => {
+              let treeNode = this.json2TreeNode(x);
+              let treeNodeItem = new TreeNodeItem(x.id, x.parentId, treeNode);
+              this.treeService.nodeArray.push(treeNodeItem);
+            });
+            this.treeService.buildTree();
+
+            this.treeNodes = this.treeService.treeNodes;
+          } else {
+            this.toast.error(result.message);
           }
-
-          this.treeService = new TreeService();
-          this.treeService.showOrphan = false;
-          this.treeService.expandAll = false;
-          this.targets.forEach((x) => {
-            let treeNode = this.json2TreeNode(x);
-            let treeNodeItem = new TreeNodeItem(x.id, x.parentId, treeNode);
-            this.treeService.nodeArray.push(treeNodeItem);
-          });
-          this.treeService.buildTree();
-
-          this.treeNodes = this.treeService.treeNodes;
-        } else {
-          this.toast.error(result.message);
+        },
+        (error) => {
+          this.toast.error(error.message);
         }
-      },
-      (error) => {
-        this.toast.error(error.message);
-      }
-    );
+      );
   }
 
   // Dropdown ParentText
