@@ -63,10 +63,10 @@
             </div>
             <div class="dropdownTree_content" [hidden]="hideTree">
               <p-treeTable
+                #tt
                 styleClass="p-treetable-sm"
                 [value]="treeNodes"
                 [(selection)]="selectedNode"
-                [lazy]="true"
                 [resizableColumns]="true"
                 [autoLayout]="true"
                 columnResizeMode="expand"
@@ -79,6 +79,18 @@
                   <tr>
                     <th style="width: 100px">
                       {{ 'indicator-target-name' | translate }}
+                    </th>
+                  </tr>
+                  <tr>
+                    <th>
+                      <input
+                        pInputText
+                        type="text"
+                        class="w-100"
+                        (input)="
+                          tt.filter($event.target.value, 'name', 'contains')
+                        "
+                      />
                     </th>
                   </tr>
                 </ng-template>
