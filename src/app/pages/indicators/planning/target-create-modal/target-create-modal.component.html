@@ -1,191 +1,444 @@
-<ng-template #targetCreateModal style="position: relative;">
-    <div class="modal-header m-auto">
-        <span class="mdi mdi-shape-circle-plus text-primary icon-img"></span>
+<ng-template #targetCreateModal style="position: relative">
+  <div class="modal-header m-auto">
+    <span class="mdi mdi-shape-circle-plus text-primary icon-img"></span>
+  </div>
+  <button
+    style="position: absolute; top: 0.5em; right: 0.5em; opacity: 0.5"
+    type="button"
+    class="close"
+    (click)="close()"
+  >
+    <span>×</span>
+  </button>
+  <div class="modal-body">
+    <div class="row pt-0">
+      <div class="col-12 text-center">
+        <strong class="mb-2" *ngIf="isCreatePage">{{
+          'indicator-target-create' | translate
+        }}</strong>
+        <strong class="mb-2" *ngIf="!isCreatePage">{{
+          'indicator-target-update' | translate
+        }}</strong>
+      </div>
     </div>
-    <button style="position: absolute; top: 0.5em; right: 0.5em; opacity: 0.5;" type="button" class="close" (click)="close()"><span>×</span></button>
-    <div class="modal-body">
-        <div class="row pt-0">
-            <div class="col-12 text-center">
-                <strong class="mb-2" *ngIf="isCreatePage">{{'indicator-target-create' | translate}}</strong>
-                <strong class="mb-2" *ngIf="!isCreatePage">{{'indicator-target-update' | translate}}</strong>
+
+    <form class="form" [formGroup]="actionFormGroup">
+      <input type="hidden" formControlName="id" />
+      <input type="hidden" formControlName="order" />
+
+      <div class="row ml-2">
+        <label class="col-form-p col-lg-3 col-md-4 font-weight-bold pt-3"
+          >{{ 'indicator-target-parent_label' | translate }}:</label
+        >
+        <div class="col-lg-8 col-md-7">
+          <div class="dropdownTree_container">
+            <input
+              type="text"
+              class="form-control dropdownTree_placeholder"
+              formControlName="parentText"
+              autocomplete="off"
+              (click)="hideTree = !hideTree"
+              readonly
+            />
+            <div
+              class="dropdownTree_delete"
+              *ngIf="parentText.value"
+              (click)="deleteNodeSelect()"
+            >
+              <span class="pi pi-times"></span>
             </div>
+            <div
+              class="dropdownTree_down"
+              *ngIf="!parentText.value"
+              (click)="hideTree = !hideTree"
+            >
+              <span class="pi pi-chevron-down"></span>
+            </div>
+            <div
+              class="dropdownTree_up"
+              *ngIf="!hideTree"
+              (click)="hideTree = !hideTree"
+            >
+              <span class="pi pi-chevron-up"></span>
+            </div>
+            <div class="dropdownTree_content" [hidden]="hideTree">
+              <p-treeTable
+                styleClass="p-treetable-sm"
+                [value]="treeNodes"
+                [(selection)]="selectedNode"
+                [lazy]="true"
+                [resizableColumns]="true"
+                [autoLayout]="true"
+                columnResizeMode="expand"
+                selectionMode="single"
+                (onNodeSelect)="onNodeSelect($event)"
+                (onNodeUnselect)="onNodeUnselect($event)"
+                class="p-treetable"
+              >
+                <ng-template pTemplate="header">
+                  <tr>
+                    <th style="width: 100px">
+                      {{ 'indicator-target-name' | translate }}
+                    </th>
+                  </tr>
+                </ng-template>
+                <ng-template pTemplate="body" let-rowNode let-rowData="rowData">
+                  <tr [ttRow]="rowNode" [ttSelectableRow]="rowNode">
+                    <td style="white-space: nowrap">
+                      <p-treeTableToggler
+                        [rowNode]="rowNode"
+                      ></p-treeTableToggler>
+                      {{ rowData.name }}
+                    </td>
+                  </tr>
+                </ng-template>
+              </p-treeTable>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="row ml-2">
+        <label
+          for="name"
+          class="col-form-p col-lg-3 col-md-4 font-weight-bold pt-3"
+          >{{ 'indicator-target-name' | translate }}:
+          <span style="color: red">*</span></label
+        >
+        <div class="col-lg-8 col-md-7">
+          <input
+            type="text"
+            class="form-control"
+            id="name"
+            formControlName="name"
+          />
+          <div
+            *ngIf="
+              actionFormGroupComtrol.name.invalid &&
+              (actionFormGroupComtrol.name.dirty ||
+                actionFormGroupComtrol.name.touched)
+            "
+            class="error-status"
+          >
+            <div *ngIf="actionFormGroupComtrol.name.errors.required">
+              {{ 'indicator-target-name_require' | translate }}
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="row ml-2">
+        <label
+          for="description"
+          class="col-form-p col-lg-3 col-md-4 font-weight-bold pt-3"
+          >{{ 'indicator-target-description' | translate }}:</label
+        >
+        <div class="col-lg-8 col-md-7">
+          <input
+            type="text"
+            class="form-control"
+            id="description"
+            formControlName="description"
+          />
+        </div>
+      </div>
+
+      <div class="row ml-2">
+        <label
+          for="iconId"
+          class="col-form-p col-lg-3 col-md-4 font-weight-bold pt-3"
+          >{{ 'indicator-target-icon' | translate }}:</label
+        >
+        <div class="col-lg-6 col-md-6" *ngIf="!isUpload">
+          <div class="dropdownTree_container dropdownTree_icon">
+            <input
+              type="text"
+              class="form-control dropdownTree_placeholder"
+              formControlName="iconImage"
+              autocomplete="off"
+              (click)="hideIcon = !hideIcon"
+              readonly
+            />
+            <div
+              class="dropdownTree_delete"
+              *ngIf="iconId.value"
+              (click)="deleteIconSelect()"
+            >
+              <span class="pi pi-times"></span>
+            </div>
+            <div
+              class="dropdownTree_down"
+              *ngIf="!iconId.value"
+              (click)="hideIcon = !hideIcon"
+            >
+              <span class="pi pi-chevron-down"></span>
+            </div>
+            <div
+              class="dropdownTree_up"
+              *ngIf="!hideIcon"
+              (click)="hideIcon = !hideIcon"
+            >
+              <span class="pi pi-chevron-up"></span>
+            </div>
+            <div class="dropdownTree_content" [hidden]="hideIcon">
+              <div
+                *ngFor="let icon of icons"
+                class="dropdownTree_item"
+                (click)="onIconSelect(icon.id)"
+              >
+                <div class="dropdownTree_img">
+                  <img
+                    src="{{ apiUrl + folder + icon.id }}"
+                    alt="{{ icon.description }}"
+                  />
+                </div>
+                {{ icon.description }}
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="col-lg-6 col-md-6" *ngIf="isUpload">
+          {{ file.name }}
+        </div>
+        <div class="col-lg-2 col-md-1" style="text-align: right">
+          <button
+            *ngIf="isUpload"
+            type="button"
+            class="btn btn-danger p-2 ml-1"
+            style="padding: 0.7rem !important"
+            (click)="onFileDelete()"
+          >
+            <em class="mdi mdi-delete"></em>
+          </button>
+          <input
+            type="file"
+            class="form-control mb-2 custom-file-input"
+            #fileInput
+            (change)="onFileSelected($event)"
+            (click)="onFileClick($event)"
+            style="display: none"
+            accept="image/*"
+          />
+          <button
+            *ngIf="!isUpload"
+            type="button"
+            class="btn btn-success p-2"
+            style="padding: 0.7rem !important"
+            (click)="fileInput.click()"
+          >
+            <em class="mdi mdi-upload"></em>
+          </button>
+        </div>
+      </div>
+
+      <div class="row ml-2">
+        <label
+          style="height: 0px !important"
+          class="col-form-p col-lg-3 col-md-4 font-weight-bold pt-3"
+        ></label>
+        <div
+          style="position: relative; padding: 0px !important"
+          class="col-lg-8 col-md-7"
+        >
+          <hr style="border-top: 1px solid #8c8b8b" />
+          <span
+            style="
+              position: absolute;
+              background: #f8f8fb;
+              padding: 10px;
+              top: 0px;
+              left: 40%;
+            "
+            class="mb-2"
+            >{{ 'indicator-target-targetValue' | translate }}</span
+          >
+        </div>
+      </div>
+
+      <div class="row ml-2">
+        <label
+          for="valueUnitId"
+          class="col-form-p col-lg-3 col-md-4 font-weight-bold pt-3"
+          >{{ 'category-exim-good-unit' | translate }}:
+          <span style="color: red">*</span></label
+        >
+        <div class="col-lg-8 col-md-7">
+          <select
+            class="form-control custom-select"
+            formControlName="valueUnitId"
+            (change)="onValueUnitChange($event.target.value)"
+          >
+            <option *ngFor="let unit of units" [value]="unit.id">
+              {{ unit.name }}
+            </option>
+          </select>
+        </div>
+      </div>
+
+      <div class="row ml-2">
+        <label
+          for="targetValue"
+          class="col-form-p col-lg-3 col-md-4 font-weight-bold pt-3"
+          >{{ 'indicator-target-targetValue' | translate }}:</label
+        >
+        <div class="col-lg-4 col-md-3">
+          <input
+            [mask]="'separator'"
+            type="text"
+            class="form-control"
+            id="valueTarget"
+            formControlName="valueTarget"
+          />
+        </div>
+        <div class="col-lg-1 col-md-1"></div>
+        <div class="col-lg-3 col-md-3">
+          <input
+            type="text"
+            class="form-control"
+            [value]="valueUnitName"
+            disabled
+          />
+        </div>
+      </div>
+
+      <div class="row ml-2">
+        <label
+          for="forecast"
+          class="col-form-p col-lg-3 col-md-4 font-weight-bold pt-3"
+          >{{ 'indicator-target-forecast' | translate }}:</label
+        >
+        <div class="col-lg-4 col-md-3">
+          <input
+            [mask]="'separator'"
+            type="text"
+            class="form-control"
+            id="valueForecast"
+            formControlName="valueForecast"
+          />
+        </div>
+        <div class="col-lg-1 col-md-1"></div>
+        <div class="col-lg-3 col-md-3">
+          <input
+            type="text"
+            class="form-control"
+            [value]="valueUnitName"
+            disabled
+          />
+        </div>
+      </div>
+
+      <ng-container *ngIf="report.reportType == '2'">
+        <div class="row ml-2">
+          <label
+            style="height: 0px !important"
+            class="col-form-p col-lg-3 col-md-4 font-weight-bold pt-3"
+          ></label>
+          <div
+            style="position: relative; padding: 0px !important"
+            class="col-lg-8 col-md-7"
+          >
+            <hr style="border-top: 1px solid #8c8b8b" />
+            <span
+              style="
+                position: absolute;
+                background: #f8f8fb;
+                padding: 10px;
+                top: 0px;
+                left: 40%;
+              "
+              class="mb-2"
+              >{{ 'indicator-target-amount' | translate }}</span
+            >
+          </div>
         </div>
 
-        <form class="form" [formGroup]='actionFormGroup'>
+        <div class="row ml-2">
+          <label
+            for="amountUnitId"
+            class="col-form-p col-lg-3 col-md-4 font-weight-bold pt-3"
+            >{{ 'category-exim-good-unit' | translate }}:</label
+          >
+          <div class="col-lg-8 col-md-7">
+            <select
+              class="form-control custom-select"
+              formControlName="amountUnitId"
+              (change)="onAmountUnitChange($event.target.value)"
+            >
+              <option *ngFor="let unit of units" [value]="unit.id">
+                {{ unit.name }}
+              </option>
+            </select>
+          </div>
+        </div>
 
-            <input type="hidden" formControlName="id">
-            <input type="hidden" formControlName="order">
+        <div class="row ml-2">
+          <label
+            for="targetValue"
+            class="col-form-p col-lg-3 col-md-4 font-weight-bold pt-3"
+            >{{ 'indicator-target-targetValue' | translate }}:</label
+          >
+          <div class="col-lg-4 col-md-3">
+            <input
+              [mask]="'separator'"
+              type="text"
+              class="form-control"
+              id="amountTarget"
+              formControlName="amountTarget"
+            />
+          </div>
+          <div class="col-lg-1 col-md-1"></div>
+          <div class="col-lg-3 col-md-3">
+            <input
+              type="text"
+              class="form-control"
+              [value]="amountUnitName"
+              disabled
+            />
+          </div>
+        </div>
 
-            <div class="row ml-2">
-                <label class="col-form-p col-lg-3 col-md-4 font-weight-bold pt-3">{{'indicator-target-parent_label' | translate}}:</label>
-                <div class="col-lg-8 col-md-7">
-                    <div class="dropdownTree_container">
-                        <input type="text" class="form-control dropdownTree_placeholder" formControlName="parentText"
-                            autocomplete="off" (click)="hideTree = !hideTree" readonly>
-                        <div class="dropdownTree_delete" *ngIf="parentText.value" (click)="deleteNodeSelect()"><span class="pi pi-times"></span></div>
-                        <div class="dropdownTree_down" *ngIf="!parentText.value" (click)="hideTree = !hideTree"><span class="pi pi-chevron-down"></span></div>
-                        <div class="dropdownTree_up" *ngIf="!hideTree" (click)="hideTree = !hideTree"><span class="pi pi-chevron-up"></span></div>
-                        <div class="dropdownTree_content" [hidden]="hideTree">
+        <div class="row ml-2">
+          <label
+            for="forecast"
+            class="col-form-p col-lg-3 col-md-4 font-weight-bold pt-3"
+            >{{ 'indicator-target-forecast' | translate }}:</label
+          >
+          <div class="col-lg-4 col-md-3">
+            <input
+              [mask]="'separator'"
+              type="text"
+              class="form-control"
+              id="amountForecast"
+              formControlName="amountForecast"
+            />
+          </div>
+          <div class="col-lg-1 col-md-1"></div>
+          <div class="col-lg-3 col-md-3">
+            <input
+              type="text"
+              class="form-control"
+              [value]="amountUnitName"
+              disabled
+            />
+          </div>
+        </div>
+      </ng-container>
 
-                            <p-treeTable styleClass="p-treetable-sm" [value]="treeNodes" [(selection)]="selectedNode" [lazy]="true" [resizableColumns]="true" [autoLayout]="true" columnResizeMode="expand" selectionMode="single"
-                                (onNodeSelect)="onNodeSelect($event)" (onNodeUnselect)="onNodeUnselect($event)" class="p-treetable">
-                                <ng-template pTemplate="header">
-                                    <tr>
-                                        <th style="width: 100px;">{{'indicator-target-name' | translate}}</th>
-                                    </tr>
-                                </ng-template>
-                                <ng-template pTemplate="body" let-rowNode let-rowData="rowData">
-                                    <tr [ttRow]="rowNode" [ttSelectableRow]="rowNode">
-                                        <td style="white-space: nowrap;">
-                                            <p-treeTableToggler [rowNode]="rowNode"></p-treeTableToggler>
-                                            {{rowData.name}}
-                                        </td>
-                                    </tr>
-                                </ng-template>
-                            </p-treeTable>
-
-                        </div>
-                    </div>
-                </div>
-            </div>
-
-            <div class="row ml-2">
-                <label for="name" class="col-form-p col-lg-3 col-md-4 font-weight-bold pt-3">{{'indicator-target-name' | translate}}: <span style="color: red;">*</span></label>
-                <div class="col-lg-8 col-md-7">
-                    <input type="text" class="form-control" id="name" formControlName="name">
-                    <div *ngIf="actionFormGroupComtrol.name.invalid && (actionFormGroupComtrol.name.dirty || actionFormGroupComtrol.name.touched)" class="error-status">
-                        <div *ngIf="actionFormGroupComtrol.name.errors.required">
-                            {{'indicator-target-name_require' | translate}}
-                        </div>
-                    </div>
-                </div>
-            </div>
-
-            <div class="row ml-2">
-                <label for="description" class="col-form-p col-lg-3 col-md-4 font-weight-bold pt-3">{{'indicator-target-description' | translate}}:</label>
-                <div class="col-lg-8 col-md-7">
-                    <input type="text" class="form-control" id="description" formControlName="description">
-                </div>
-            </div>
-            
-            <div class="row ml-2">
-                <label for="iconId" class="col-form-p col-lg-3 col-md-4 font-weight-bold pt-3">{{'indicator-target-icon' | translate}}:</label>
-                <div class="col-lg-6 col-md-6" *ngIf="!isUpload">
-
-                    <div class="dropdownTree_container dropdownTree_icon">
-                        <input type="text" class="form-control dropdownTree_placeholder" formControlName="iconImage"
-                            autocomplete="off" (click)="hideIcon = !hideIcon" readonly>
-                        <div class="dropdownTree_delete" *ngIf="iconId.value" (click)="deleteIconSelect()"><span class="pi pi-times"></span></div>
-                        <div class="dropdownTree_down" *ngIf="!iconId.value" (click)="hideIcon = !hideIcon"><span class="pi pi-chevron-down"></span></div>
-                        <div class="dropdownTree_up" *ngIf="!hideIcon" (click)="hideIcon = !hideIcon"><span class="pi pi-chevron-up"></span></div>
-                        <div class="dropdownTree_content" [hidden]="hideIcon">
-
-                            <div *ngFor="let icon of icons" class="dropdownTree_item" (click)="onIconSelect(icon.id)">
-                                <div class="dropdownTree_img"><img src="{{apiUrl + folder + icon.id}}" alt="{{icon.description}}"></div> {{icon.description}}
-                            </div>
-
-                        </div>
-                    </div>
-                    
-                </div>
-                <div class="col-lg-6 col-md-6" *ngIf="isUpload">
-                    {{file.name}}
-                </div>
-                <div class="col-lg-2 col-md-1" style="text-align: right;">
-                    <button *ngIf="isUpload" type="button" class="btn btn-danger p-2 ml-1" style="padding: 0.7rem !important" (click)="onFileDelete()"><em class="mdi mdi-delete"></em></button>
-                    <input type="file" class="form-control mb-2 custom-file-input" #fileInput (change)="onFileSelected($event)" (click)="onFileClick($event);" style="display: none;" accept="image/*">
-                    <button *ngIf="!isUpload" type="button" class="btn btn-success p-2" style="padding: 0.7rem !important" (click)="fileInput.click();"><em class="mdi mdi-upload"></em></button>
-                </div>
-            </div>
-
-            <div class="row ml-2">
-                <label style="height: 0px !important;" class="col-form-p col-lg-3 col-md-4 font-weight-bold pt-3"></label>
-                <div style="position: relative; padding: 0px !important;" class="col-lg-8 col-md-7">
-                    <hr style="border-top: 1px solid #8c8b8b">
-                    <span style="position: absolute; background: #f8f8fb; padding: 10px; top: 0px; left: 40%;" class="mb-2">{{'indicator-target-targetValue' | translate}}</span>
-                </div>                
-            </div>
-
-            <div class="row ml-2">
-                <label for="valueUnitId" class="col-form-p col-lg-3 col-md-4 font-weight-bold pt-3">{{'category-exim-good-unit' | translate}}: <span style="color: red;">*</span></label>
-                <div class="col-lg-8 col-md-7">
-                    <select class="form-control custom-select" formControlName="valueUnitId" (change)="onValueUnitChange($event.target.value)">
-                        <option *ngFor="let unit of units" [value]="unit.id">{{unit.name}}</option>
-                    </select>
-                </div>
-            </div>
-
-            <div class="row ml-2">
-                <label for="targetValue" class="col-form-p col-lg-3 col-md-4 font-weight-bold pt-3">{{'indicator-target-targetValue' | translate}}:</label>
-                <div class="col-lg-4 col-md-3">
-                    <input OnlyNumber="true" type="text" class="form-control" id="valueTarget" formControlName="valueTarget">
-                </div>
-                <div class="col-lg-1 col-md-1"></div>
-                <div class="col-lg-3 col-md-3">
-                    <input type="text" class="form-control" [value]="valueUnitName" disabled>
-                </div>
-            </div>
-
-            <div class="row ml-2">
-                <label for="forecast" class="col-form-p col-lg-3 col-md-4 font-weight-bold pt-3">{{'indicator-target-forecast' | translate}}:</label>
-                <div class="col-lg-4 col-md-3">
-                    <input OnlyNumber="true" type="text" class="form-control" id="valueForecast" formControlName="valueForecast">
-                </div>
-                <div class="col-lg-1 col-md-1"></div>
-                <div class="col-lg-3 col-md-3">
-                    <input type="text" class="form-control" [value]="valueUnitName" disabled>
-                </div>
-            </div>
-
-            <ng-container *ngIf="report.reportType == '2'" >
-
-            <div class="row ml-2">
-                <label style="height: 0px !important;" class="col-form-p col-lg-3 col-md-4 font-weight-bold pt-3"></label>
-                <div style="position: relative; padding: 0px !important;" class="col-lg-8 col-md-7">
-                    <hr style="border-top: 1px solid #8c8b8b">
-                    <span style="position: absolute; background: #f8f8fb; padding: 10px; top: 0px; left: 40%;" class="mb-2">{{'indicator-target-amount' | translate}}</span>
-                </div>                
-            </div>
-
-            <div class="row ml-2">
-                <label for="amountUnitId" class="col-form-p col-lg-3 col-md-4 font-weight-bold pt-3">{{'category-exim-good-unit' | translate}}:</label>
-                <div class="col-lg-8 col-md-7">
-                    <select class="form-control custom-select" formControlName="amountUnitId" (change)="onAmountUnitChange($event.target.value)">
-                        <option *ngFor="let unit of units" [value]="unit.id">{{unit.name}}</option>
-                    </select>
-                </div>
-            </div>
-
-            <div class="row ml-2">
-                <label for="targetValue" class="col-form-p col-lg-3 col-md-4 font-weight-bold pt-3">{{'indicator-target-targetValue' | translate}}:</label>
-                <div class="col-lg-4 col-md-3">
-                    <input OnlyNumber="true" type="text" class="form-control" id="amountTarget" formControlName="amountTarget">
-                </div>
-                <div class="col-lg-1 col-md-1"></div>
-                <div class="col-lg-3 col-md-3">
-                    <input type="text" class="form-control" [value]="amountUnitName" disabled>
-                </div>
-            </div>
-
-            <div class="row ml-2">
-                <label for="forecast" class="col-form-p col-lg-3 col-md-4 font-weight-bold pt-3">{{'indicator-target-forecast' | translate}}:</label>
-                <div class="col-lg-4 col-md-3">
-                    <input OnlyNumber="true" type="text" class="form-control" id="amountForecast" formControlName="amountForecast">
-                </div>
-                <div class="col-lg-1 col-md-1"></div>
-                <div class="col-lg-3 col-md-3">
-                    <input type="text" class="form-control" [value]="amountUnitName" disabled>
-                </div>
-            </div>
-
-            </ng-container>
-
-            <div class="row">
-                <div class="col-12 text-center">
-                    <button type="button" class="btn btn-success mr-2 p-2" (click)="submit()"><span class="mdi mdi-content-save"></span> {{'global_submit' | translate}}</button>
-                    <button type="button" class="btn btn-secondary p-2" (click)="close()">{{'global_cancel' | translate}}</button>
-                </div>
-            </div>
-        </form>
+      <div class="row">
+        <div class="col-12 text-center">
+          <button
+            type="button"
+            class="btn btn-success mr-2 p-2"
+            (click)="submit()"
+          >
+            <span class="mdi mdi-content-save"></span>
+            {{ 'global_submit' | translate }}
+          </button>
+          <button type="button" class="btn btn-secondary p-2" (click)="close()">
+            {{ 'global_cancel' | translate }}
+          </button>
+        </div>
+      </div>
+    </form>
   </div>
 </ng-template>

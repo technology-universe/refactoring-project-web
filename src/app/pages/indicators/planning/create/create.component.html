@@ -1,218 +1,510 @@
 <div class="content-wrapper">
-    <div class="page-header">
-        <h3 class="page-title text-uppercase">
-            <span class="page-title-icon bg-primary text-white mr-2"><em class="mdi mdi-gauge mdi-18px"></em></span>
-            {{'sidebar-menu-indicators' | translate}}
-        </h3>
-        <nav class="breadcrumb-nav" aria-label="breadcrumb">
-            <ol class="breadcrumb">
-                <li class="breadcrumb-item"><a href="javascript:;" class="cursor-disabled">{{'sidebar-menu-indicators' | translate}}</a></li>
-                <li class="breadcrumb-item" aria-current="page"><a routerLink="/indicators/planning">{{'sidebar-menu-indicators_planning' | translate}}</a></li>
-                <li *ngIf="isCreatePage" class="breadcrumb-item" aria-current="page">{{'indicator-plan-create' | translate}}</li>
-                <li *ngIf="!isCreatePage" class="breadcrumb-item active" aria-current="page">{{'indicator-plan-update' | translate}}</li>
-            </ol>
-        </nav>
-    </div>
-    <div class="card">
-        <div class="card-body">
-            <div class="detail-page">
-                <div class="title">
-                    <button class="btn btn-exit" title="{{'global_back' | translate}}" (click)="back()"><em class="mdi mdi-keyboard-backspace"></em></button>
-                    <span *ngIf="isCreatePage">{{'indicator-plan-create' | translate}}</span>
-                    <span *ngIf="!isCreatePage">{{'indicator-plan-update' | translate}}</span>
-                </div>
-                
-                <form class="form" [formGroup]='actionFormGroup'>
-                    <div class="pr-5 pl-5">
-                        <input type="hidden" formControlName="id">
-
-                        <div class="row">
-                            <label for="report" class="align-self-center col-form-p col-lg-2 col-md-3 font-weight-bold pt-2">{{'indicator-plan-report' | translate}}: <span style="color: red;">*</span></label>
-                            <div class="col-lg-8 col-md-8">
-                                <select class="form-control custom-select" style="padding-right: 1.375rem !important; padding-left: 1.375rem !important;" formControlName="reportId" (change)="onReportChange($event.target.value)">
-                                    <option *ngFor="let report of reports" [value]="report.reportId">{{report.name}}</option>
-                                </select>
-                            </div>
-                        </div>
-
-                        <div class="row">
-                            <label for="name" class="align-self-center col-form-p col-lg-2 col-md-3 font-weight-bold pt-2">{{'indicator-plan-name' | translate}}: <span style="color: red;">*</span></label>
-                            <div class="col-lg-8 col-md-8">
-                                <input type="text" class="form-control" id="name" formControlName="name">
-                                <div *ngIf="actionFormGroupComtrol.name.invalid && (actionFormGroupComtrol.name.dirty || actionFormGroupComtrol.name.touched)" class="error-status">
-                                    <div *ngIf="actionFormGroupComtrol.name.errors.required">
-                                        {{'indicator-plan-name_require' | translate}}
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-
-                        <div class="row">
-                            <!-- Forecast -->
-                            <label for="year" class="align-self-center col-form-p col-lg-2 col-md-3 font-weight-bold pt-2">{{'indicator-plan-forecast' | translate}}:</label>
-                            <div class="col-lg-1 col-md-1"><input OnlyNumber="true" type="text" class="form-control" id="forecast" formControlName="forecast"></div>
-                            
-                            <!-- Forecast UnitId -->
-                            
-                            <div class="col-lg-2 col-md-2">
-                                <table style="width: 100%;" class="TableForecast">
-                                    <tr>
-                                        <td>
-                                            <label for="year" class="align-self-center col-form-p font-weight-bold pt-2 text-right" style="padding-right: 0.75rem !important; padding-left: 0.75rem !important;">{{'indicator-plan-unit_label' | translate}}: </label>
-                                        </td>
-                                        <td style="width: 100%">
-                                            <select class="form-control custom-select" formControlName="forecastUnitId" style="padding-left: 0.75rem !important;">
-                                                <option *ngFor="let unit of units" [value]="unit.id">{{unit.name}}</option>
-                                            </select>
-                                        </td>
-                                        <td>
-                                            <button type="button" style="height: 33px; margin: 0px; margin-left: 3px;" class="btn btn-primary" (click)="openForecastModal()"><span class="mdi mdi-history"></span></button>
-                                        </td>
-                                    </tr>
-                                </table>
-                            </div>
-
-                            <div class="col-lg-1 col-md-1"></div>
-
-                            <!-- Growth Rate -->
-                            <label for="growthRate" class="align-self-center col-form-p col-lg-1 col-md-1 font-weight-bold pt-2">{{'indicator-plan-growthRate' | translate}}:</label>
-                            <div class="col-lg-1 col-md-1"><input OnlyNumber="true" type="text" class="form-control" id="growthRate" formControlName="growthRate"></div>
-                            
-                            <!-- Growth Rate UnitId -->
-                            <label for="growthRateUnitId" class="align-self-center col-form-p col-lg-1 col-md-1 font-weight-bold pt-2 text-right" style="padding-right: 0.75rem !important">{{'indicator-plan-unit_label' | translate}}: </label>
-                            <div class="col-lg-1 col-md-1">
-                                <select class="form-control custom-select" style="padding-right: 0.75rem !important; padding-left: 0.75rem !important;" formControlName="growthRateUnitId">
-                                    <option *ngFor="let unit of units" [value]="unit.id">{{unit.name}}</option>
-                                </select>
-                            </div>
-                        </div>
-
-                        <div class="row">
-                            <label for="year" class="align-self-center col-form-p col-lg-2 col-md-3 font-weight-bold pt-2">{{'indicator-plan-year' | translate}}: <span style="color: red;">*</span></label>
-                            <div class="col-lg-3 col-md-3">
-                                <select class="form-control custom-select" style="padding-right: 1.375rem !important; padding-left: 1.375rem !important;" formControlName="year">
-                                    <option *ngFor="let year of years" [value]="year.year">{{year.year}}</option>
-                                </select>
-                            </div>
-
-                            <ng-container *ngIf="showOrigin">
-                            <div class="col-lg-1 col-md-1"></div>
-
-                            <label for="origin" class="align-self-center col-form-p col-lg-1 col-md-1 font-weight-bold pt-2">{{'indicator-plan-origin' | translate}}: <span style="color: red;">*</span></label>
-                            <div class="col-lg-3 col-md-3">
-                                <select class="form-control custom-select" style="padding-right: 1.375rem !important; padding-left: 1.375rem !important;" formControlName="origin">
-                                    <option *ngFor="let origin of origins" [value]="origin.origin">{{origin.origin}}</option>
-                                </select>
-                            </div>
-                            </ng-container>
-                        </div>
-
-                        <div class="row" *ngIf="planId">
-                            <label class="col-form-p col-lg-2 col-md-3 font-weight-bold pt-2">{{'indicator-plan-target' | translate}}</label>
-                            <div class="col-lg-8 col-md-8">
-
-                                <button type="button" class="btn btn-primary p-2" (click)="openTargetModal()"><span class="mdi mdi-plus"></span> {{'indicator-target-create' | translate}}</button>
-                                <button type="button" class="btn btn-primary p-2" (click)="openPlanModal()"><span class="mdi mdi-plus"></span> Nhập chỉ tiêu từ kế hoạch</button>
-
-                                <button type="button" class="btn btn-danger p-2" (click)="targetDeleteAll()"><span class="mdi mdi-delete"></span> Xóa tất cả chỉ tiêu</button>
-
-                            </div>
-
-                            <div class="col-lg-2 col-md-1">
-                                <form class="app-search">
-                                    <div class="position-relative">
-                                        <searchbox [id]='"searchTarget"' [value]="searchKey" (onSearch)="search($event)"></searchbox>
-                                    </div>
-                                </form>
-                            </div>
-                        </div>
-                    </div>
-
-
-                    <div class="{{planDetail && planDetail.report.reportType == '2' ? 'pl-5 pr-0' : 'pl-5 pr-5'}}" *ngIf="planId">
-                        <div class="row mb-3">
-                            <p-treeTable [scrollable]="true" [scrollHeight]="scrollHeight" [value]="treeNodes" [lazy]="true" [loading]="isLoading" [resizableColumns]="true" [autoLayout]="true" columnResizeMode="expand"
-                                selectionMode="checkbox" [(selection)]="treeService.selectedNode"
-                                styleClass="p-treetable-sm" class="p-treetable">
-                                <ng-template pTemplate="header">
-                                    <tr *ngIf="planDetail && planDetail.report.reportType != '2'">
-                                        <th>{{'indicator-target-name' | translate}}</th>
-
-                                        <th class="MainTable_RowHeader">{{'indicator-target-targetValue' | translate}}</th>
-                                        <th class="MainTable_RowHeader">{{'indicator-target-forecast' | translate}}</th>
-                                        <th class="MainTable_RowHeader">{{'indicator-target-unit_short' | translate}}</th>
-
-                                        <th class="MainTable_RowHeader">{{'global_action' | translate}}</th>
-                                    </tr>
-                                    <tr *ngIf="planDetail && planDetail.report.reportType == '2'">
-                                        <th rowspan="2">{{'indicator-target-name' | translate}}</th>
-                                        <th colspan="3" class="MainTable_RowHeader2">Trị giá</th>
-                                        <th colspan="3" class="MainTable_RowHeader2">Số lượng</th>
-                                        <th rowspan="2" class="MainTable_RowHeader">{{'global_action' | translate}}</th>
-                                    </tr>
-                                    <tr *ngIf="planDetail && planDetail.report.reportType == '2'">
-                                        <th class="MainTable_RowHeader">{{'indicator-target-targetValue' | translate}}</th>
-                                        <th class="MainTable_RowHeader">{{'indicator-target-forecast' | translate}}</th>
-                                        <th class="MainTable_RowHeader">{{'indicator-target-unit_short' | translate}}</th>
-
-                                        <th class="MainTable_RowHeader">{{'indicator-target-amount' | translate}}</th>
-                                        <th class="MainTable_RowHeader">{{'indicator-target-forecast' | translate}}</th>
-                                        <th class="MainTable_RowHeader">{{'indicator-target-unit_short' | translate}}</th>
-                                    </tr>
-                                </ng-template>
-                                <ng-template pTemplate="body" let-rowNode let-rowData="rowData">
-                                    <tr [ttRow]="rowNode" [ttSelectableRow]="rowNode">
-                                        <td>
-                                            <p-treeTableToggler [rowNode]="rowNode"></p-treeTableToggler>
-                                            {{rowData.name}}
-                                        </td>
-
-                                        <ng-container *ngIf="planDetail && planDetail.report.reportType != '2'">
-                                        <td class="MainTable_RowData">{{rowData.valueTarget}}</td>
-                                        <td class="MainTable_RowData">{{rowData.valueForecast}}</td>
-                                        <td class="MainTable_RowData">{{rowData.valueUnitName}}</td>
-                                        </ng-container>
-
-                                        <ng-container *ngIf="planDetail && planDetail.report.reportType == '2'">
-                                        <td class="MainTable_RowData stripedRow0">{{rowData.valueTarget}}</td>
-                                        <td class="MainTable_RowData stripedRow0">{{rowData.valueForecast}}</td>
-                                        <td class="MainTable_RowData stripedRow0">{{rowData.valueUnitName}}</td>
-                                        
-                                        <td class="MainTable_RowData stripedRow1">{{rowData.amountTarget}}</td>
-                                        <td class="MainTable_RowData stripedRow1">{{rowData.amountForecast}}</td>
-                                        <td class="MainTable_RowData stripedRow1">{{rowData.amountUnitName}}</td>
-                                        </ng-container>
-                                        <td class="MainTable_RowData">
-                                            <button type="button" class="btn btn-action" title="{{'global_edit' | translate}}"
-                                                (click)="targetEdit(rowData.id)"><span class="mdi mdi-pencil text-primary"></span></button>
-                                            <button type="button" class="btn btn-action" title="{{'global_delete' | translate}}"
-                                                (click)="targetDelete(rowData.id)"><span class="mdi mdi-delete text-danger"></span></button>
-                                        </td>
-                                    </tr>
-                                </ng-template>
-                            </p-treeTable>
-                        </div>
-                    </div>
-
-                    <div class="pl-5 pr-5">
-                        <div class="row mb-3" style="margin-top: 0px !important; margin-bottom: 0px !important;">
-                            <p class="col-form-p col-lg-2 col-md-3 font-weight-bold pt-2"></p>
-                            <div class="col-lg-8 col-md-7">
-                                <button type="submit" class="btn btn-success p-2" [disabled]="actionFormGroup.invalid" (click)="submit()"><span class="mdi mdi-content-save"></span> {{'global_submit' | translate}}</button>
-                                <button type="button" class="btn btn-secondary p-2 ml-2" (click)="back()"><span class="mdi mdi-cancel"></span> {{'global_cancel' | translate}}</button>
-                            </div>
-                        </div>
-                    </div>
-                </form>
-            </div>
+  <div class="page-header">
+    <h3 class="page-title text-uppercase">
+      <span class="page-title-icon bg-primary text-white mr-2"
+        ><em class="mdi mdi-gauge mdi-18px"></em
+      ></span>
+      {{ 'sidebar-menu-indicators' | translate }}
+    </h3>
+    <nav class="breadcrumb-nav" aria-label="breadcrumb">
+      <ol class="breadcrumb">
+        <li class="breadcrumb-item">
+          <a href="javascript:;" class="cursor-disabled">{{
+            'sidebar-menu-indicators' | translate
+          }}</a>
+        </li>
+        <li class="breadcrumb-item" aria-current="page">
+          <a routerLink="/indicators/planning">{{
+            'sidebar-menu-indicators_planning' | translate
+          }}</a>
+        </li>
+        <li *ngIf="isCreatePage" class="breadcrumb-item" aria-current="page">
+          {{ 'indicator-plan-create' | translate }}
+        </li>
+        <li
+          *ngIf="!isCreatePage"
+          class="breadcrumb-item active"
+          aria-current="page"
+        >
+          {{ 'indicator-plan-update' | translate }}
+        </li>
+      </ol>
+    </nav>
+  </div>
+  <div class="card">
+    <div class="card-body">
+      <div class="detail-page">
+        <div class="title">
+          <button
+            class="btn btn-exit"
+            title="{{ 'global_back' | translate }}"
+            (click)="back()"
+          >
+            <em class="mdi mdi-keyboard-backspace"></em>
+          </button>
+          <span *ngIf="isCreatePage">{{
+            'indicator-plan-create' | translate
+          }}</span>
+          <span *ngIf="!isCreatePage">{{
+            'indicator-plan-update' | translate
+          }}</span>
         </div>
+
+        <form class="form" [formGroup]="actionFormGroup">
+          <div class="pr-5 pl-5">
+            <input type="hidden" formControlName="id" />
+
+            <div class="row">
+              <label
+                for="report"
+                class="align-self-center col-form-p col-lg-2 col-md-3 font-weight-bold pt-2"
+                >{{ 'indicator-plan-report' | translate }}:
+                <span style="color: red">*</span></label
+              >
+              <div class="col-lg-8 col-md-8">
+                <select
+                  class="form-control custom-select"
+                  style="
+                    padding-right: 1.375rem !important;
+                    padding-left: 1.375rem !important;
+                  "
+                  formControlName="reportId"
+                  (change)="onReportChange($event.target.value)"
+                >
+                  <option
+                    *ngFor="let report of reports"
+                    [value]="report.reportId"
+                  >
+                    {{ report.name }}
+                  </option>
+                </select>
+              </div>
+            </div>
+
+            <div class="row">
+              <label
+                for="name"
+                class="align-self-center col-form-p col-lg-2 col-md-3 font-weight-bold pt-2"
+                >{{ 'indicator-plan-name' | translate }}:
+                <span style="color: red">*</span></label
+              >
+              <div class="col-lg-8 col-md-8">
+                <input
+                  type="text"
+                  class="form-control"
+                  id="name"
+                  formControlName="name"
+                />
+                <div
+                  *ngIf="
+                    actionFormGroupComtrol.name.invalid &&
+                    (actionFormGroupComtrol.name.dirty ||
+                      actionFormGroupComtrol.name.touched)
+                  "
+                  class="error-status"
+                >
+                  <div *ngIf="actionFormGroupComtrol.name.errors.required">
+                    {{ 'indicator-plan-name_require' | translate }}
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="row">
+              <!-- Forecast -->
+              <label
+                for="year"
+                class="align-self-center col-form-p col-lg-2 col-md-3 font-weight-bold pt-2"
+                >{{ 'indicator-plan-forecast' | translate }}:</label
+              >
+              <div class="col-lg-1 col-md-1">
+                <input
+                  [mask]="'separator'"
+                  type="text"
+                  class="form-control"
+                  id="forecast"
+                  formControlName="forecast"
+                />
+              </div>
+
+              <!-- Forecast UnitId -->
+
+              <div class="col-lg-2 col-md-2">
+                <table style="width: 100%" class="TableForecast">
+                  <tr>
+                    <td>
+                      <label
+                        for="year"
+                        class="align-self-center col-form-p font-weight-bold pt-2 text-right"
+                        style="
+                          padding-right: 0.75rem !important;
+                          padding-left: 0.75rem !important;
+                        "
+                        >{{ 'indicator-plan-unit_label' | translate }}:
+                      </label>
+                    </td>
+                    <td style="width: 100%">
+                      <select
+                        class="form-control custom-select"
+                        formControlName="forecastUnitId"
+                        style="padding-left: 0.75rem !important"
+                      >
+                        <option *ngFor="let unit of units" [value]="unit.id">
+                          {{ unit.name }}
+                        </option>
+                      </select>
+                    </td>
+                    <td>
+                      <button
+                        type="button"
+                        style="height: 33px; margin: 0px; margin-left: 3px"
+                        class="btn btn-primary"
+                        (click)="openForecastModal()"
+                      >
+                        <span class="mdi mdi-history"></span>
+                      </button>
+                    </td>
+                  </tr>
+                </table>
+              </div>
+
+              <div class="col-lg-1 col-md-1"></div>
+
+              <!-- Growth Rate -->
+              <label
+                for="growthRate"
+                class="align-self-center col-form-p col-lg-1 col-md-1 font-weight-bold pt-2"
+                >{{ 'indicator-plan-growthRate' | translate }}:</label
+              >
+              <div class="col-lg-1 col-md-1">
+                <input
+                  [mask]="'separator'"
+                  type="text"
+                  class="form-control"
+                  id="growthRate"
+                  formControlName="growthRate"
+                />
+              </div>
+
+              <!-- Growth Rate UnitId -->
+              <label
+                for="growthRateUnitId"
+                class="align-self-center col-form-p col-lg-1 col-md-1 font-weight-bold pt-2 text-right"
+                style="padding-right: 0.75rem !important"
+                >{{ 'indicator-plan-unit_label' | translate }}:
+              </label>
+              <div class="col-lg-1 col-md-1">
+                <select
+                  class="form-control custom-select"
+                  style="
+                    padding-right: 0.75rem !important;
+                    padding-left: 0.75rem !important;
+                  "
+                  formControlName="growthRateUnitId"
+                >
+                  <option *ngFor="let unit of units" [value]="unit.id">
+                    {{ unit.name }}
+                  </option>
+                </select>
+              </div>
+            </div>
+
+            <div class="row">
+              <label
+                for="year"
+                class="align-self-center col-form-p col-lg-2 col-md-3 font-weight-bold pt-2"
+                >{{ 'indicator-plan-year' | translate }}:
+                <span style="color: red">*</span></label
+              >
+              <div class="col-lg-3 col-md-3">
+                <select
+                  class="form-control custom-select"
+                  style="
+                    padding-right: 1.375rem !important;
+                    padding-left: 1.375rem !important;
+                  "
+                  formControlName="year"
+                >
+                  <option *ngFor="let year of years" [value]="year.year">
+                    {{ year.year }}
+                  </option>
+                </select>
+              </div>
+
+              <ng-container *ngIf="showOrigin">
+                <div class="col-lg-1 col-md-1"></div>
+
+                <label
+                  for="origin"
+                  class="align-self-center col-form-p col-lg-1 col-md-1 font-weight-bold pt-2"
+                  >{{ 'indicator-plan-origin' | translate }}:
+                  <span style="color: red">*</span></label
+                >
+                <div class="col-lg-3 col-md-3">
+                  <select
+                    class="form-control custom-select"
+                    style="
+                      padding-right: 1.375rem !important;
+                      padding-left: 1.375rem !important;
+                    "
+                    formControlName="origin"
+                  >
+                    <option
+                      *ngFor="let origin of origins"
+                      [value]="origin.origin"
+                    >
+                      {{ origin.origin }}
+                    </option>
+                  </select>
+                </div>
+              </ng-container>
+            </div>
+
+            <div class="row" *ngIf="planId">
+              <label
+                class="col-form-p col-lg-2 col-md-3 font-weight-bold pt-2"
+                >{{ 'indicator-plan-target' | translate }}</label
+              >
+              <div class="col-lg-8 col-md-8">
+                <button
+                  type="button"
+                  class="btn btn-primary p-2"
+                  (click)="openTargetModal()"
+                >
+                  <span class="mdi mdi-plus"></span>
+                  {{ 'indicator-target-create' | translate }}
+                </button>
+                <button
+                  type="button"
+                  class="btn btn-primary p-2"
+                  (click)="openPlanModal()"
+                >
+                  <span class="mdi mdi-plus"></span> Nhập chỉ tiêu từ kế hoạch
+                </button>
+
+                <button
+                  type="button"
+                  class="btn btn-danger p-2"
+                  (click)="targetDeleteAll()"
+                >
+                  <span class="mdi mdi-delete"></span> Xóa tất cả chỉ tiêu
+                </button>
+              </div>
+
+              <div class="col-lg-2 col-md-1">
+                <form class="app-search">
+                  <div class="position-relative">
+                    <searchbox
+                      [id]="'searchTarget'"
+                      [value]="searchKey"
+                      (onSearch)="search($event)"
+                    ></searchbox>
+                  </div>
+                </form>
+              </div>
+            </div>
+          </div>
+
+          <div
+            class="{{
+              planDetail && planDetail.report.reportType == '2'
+                ? 'pl-5 pr-0'
+                : 'pl-5 pr-5'
+            }}"
+            *ngIf="planId"
+          >
+            <div class="row mb-3">
+              <p-treeTable
+                [scrollable]="true"
+                [scrollHeight]="scrollHeight"
+                [value]="treeNodes"
+                [lazy]="true"
+                [loading]="isLoading"
+                [resizableColumns]="true"
+                [autoLayout]="true"
+                columnResizeMode="expand"
+                selectionMode="checkbox"
+                [(selection)]="treeService.selectedNode"
+                styleClass="p-treetable-sm"
+                class="p-treetable"
+              >
+                <ng-template pTemplate="header">
+                  <tr *ngIf="planDetail && planDetail.report.reportType != '2'">
+                    <th>{{ 'indicator-target-name' | translate }}</th>
+
+                    <th class="MainTable_RowHeader">
+                      {{ 'indicator-target-targetValue' | translate }}
+                    </th>
+                    <th class="MainTable_RowHeader">
+                      {{ 'indicator-target-forecast' | translate }}
+                    </th>
+                    <th class="MainTable_RowHeader">
+                      {{ 'indicator-target-unit_short' | translate }}
+                    </th>
+
+                    <th class="MainTable_RowHeader">
+                      {{ 'global_action' | translate }}
+                    </th>
+                  </tr>
+                  <tr *ngIf="planDetail && planDetail.report.reportType == '2'">
+                    <th rowspan="2">
+                      {{ 'indicator-target-name' | translate }}
+                    </th>
+                    <th colspan="3" class="MainTable_RowHeader2">Trị giá</th>
+                    <th colspan="3" class="MainTable_RowHeader2">Số lượng</th>
+                    <th rowspan="2" class="MainTable_RowHeader">
+                      {{ 'global_action' | translate }}
+                    </th>
+                  </tr>
+                  <tr *ngIf="planDetail && planDetail.report.reportType == '2'">
+                    <th class="MainTable_RowHeader">
+                      {{ 'indicator-target-targetValue' | translate }}
+                    </th>
+                    <th class="MainTable_RowHeader">
+                      {{ 'indicator-target-forecast' | translate }}
+                    </th>
+                    <th class="MainTable_RowHeader">
+                      {{ 'indicator-target-unit_short' | translate }}
+                    </th>
+
+                    <th class="MainTable_RowHeader">
+                      {{ 'indicator-target-amount' | translate }}
+                    </th>
+                    <th class="MainTable_RowHeader">
+                      {{ 'indicator-target-forecast' | translate }}
+                    </th>
+                    <th class="MainTable_RowHeader">
+                      {{ 'indicator-target-unit_short' | translate }}
+                    </th>
+                  </tr>
+                </ng-template>
+                <ng-template pTemplate="body" let-rowNode let-rowData="rowData">
+                  <tr [ttRow]="rowNode" [ttSelectableRow]="rowNode">
+                    <td>
+                      <p-treeTableToggler
+                        [rowNode]="rowNode"
+                      ></p-treeTableToggler>
+                      {{ rowData.name }}
+                    </td>
+
+                    <ng-container
+                      *ngIf="planDetail && planDetail.report.reportType != '2'"
+                    >
+                      <td class="MainTable_RowData">
+                        {{ rowData.valueTarget }}
+                      </td>
+                      <td class="MainTable_RowData">
+                        {{ rowData.valueForecast }}
+                      </td>
+                      <td class="MainTable_RowData">
+                        {{ rowData.valueUnitName }}
+                      </td>
+                    </ng-container>
+
+                    <ng-container
+                      *ngIf="planDetail && planDetail.report.reportType == '2'"
+                    >
+                      <td class="MainTable_RowData stripedRow0">
+                        {{ rowData.valueTarget }}
+                      </td>
+                      <td class="MainTable_RowData stripedRow0">
+                        {{ rowData.valueForecast }}
+                      </td>
+                      <td class="MainTable_RowData stripedRow0">
+                        {{ rowData.valueUnitName }}
+                      </td>
+
+                      <td class="MainTable_RowData stripedRow1">
+                        {{ rowData.amountTarget }}
+                      </td>
+                      <td class="MainTable_RowData stripedRow1">
+                        {{ rowData.amountForecast }}
+                      </td>
+                      <td class="MainTable_RowData stripedRow1">
+                        {{ rowData.amountUnitName }}
+                      </td>
+                    </ng-container>
+                    <td class="MainTable_RowData">
+                      <button
+                        type="button"
+                        class="btn btn-action"
+                        title="{{ 'global_edit' | translate }}"
+                        (click)="targetEdit(rowData.id)"
+                      >
+                        <span class="mdi mdi-pencil text-primary"></span>
+                      </button>
+                      <button
+                        type="button"
+                        class="btn btn-action"
+                        title="{{ 'global_delete' | translate }}"
+                        (click)="targetDelete(rowData.id)"
+                      >
+                        <span class="mdi mdi-delete text-danger"></span>
+                      </button>
+                    </td>
+                  </tr>
+                </ng-template>
+              </p-treeTable>
+            </div>
+          </div>
+
+          <div class="pl-5 pr-5">
+            <div
+              class="row mb-3"
+              style="margin-top: 0px !important; margin-bottom: 0px !important"
+            >
+              <p class="col-form-p col-lg-2 col-md-3 font-weight-bold pt-2"></p>
+              <div class="col-lg-8 col-md-7">
+                <button
+                  type="submit"
+                  class="btn btn-success p-2"
+                  [disabled]="actionFormGroup.invalid"
+                  (click)="submit()"
+                >
+                  <span class="mdi mdi-content-save"></span>
+                  {{ 'global_submit' | translate }}
+                </button>
+                <button
+                  type="button"
+                  class="btn btn-secondary p-2 ml-2"
+                  (click)="back()"
+                >
+                  <span class="mdi mdi-cancel"></span>
+                  {{ 'global_cancel' | translate }}
+                </button>
+              </div>
+            </div>
+          </div>
+        </form>
+      </div>
     </div>
+  </div>
 </div>
 
-<confirm-modal #confirmTargetDeleteModal (onClick)="submitTargetDelete($event)" [title]="title" [content]="subTitle" [type]="modalType"></confirm-modal>
-<confirm-modal #confirmTargetDeleteAllModal (onClick)="submitTargetDeleteAll()" [title]="title" [content]="subTitle" [type]="modalType"></confirm-modal>
-<confirm-modal #confirmPlanSelectModal (onClick)="submitPlanSelect($event)" [title]="title" [content]="subTitle" [type]="modalType"></confirm-modal>
+<confirm-modal
+  #confirmTargetDeleteModal
+  (onClick)="submitTargetDelete($event)"
+  [title]="title"
+  [content]="subTitle"
+  [type]="modalType"
+></confirm-modal>
+<confirm-modal
+  #confirmTargetDeleteAllModal
+  (onClick)="submitTargetDeleteAll()"
+  [title]="title"
+  [content]="subTitle"
+  [type]="modalType"
+></confirm-modal>
+<confirm-modal
+  #confirmPlanSelectModal
+  (onClick)="submitPlanSelect($event)"
+  [title]="title"
+  [content]="subTitle"
+  [type]="modalType"
+></confirm-modal>
 
 <app-target-create-modal #targetCreateModal></app-target-create-modal>
 <app-planning-select-modal #PlanningSelectModal></app-planning-select-modal>
-<app-planning-forecast-modal #PlanningForecastModal></app-planning-forecast-modal>
+<app-planning-forecast-modal
+  #PlanningForecastModal
+></app-planning-forecast-modal>
