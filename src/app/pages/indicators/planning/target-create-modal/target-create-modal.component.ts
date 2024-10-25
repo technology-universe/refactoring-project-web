@@ -488,6 +488,22 @@ export class TargetCreateModalComponent implements OnInit {
     this.deleteNodeSelect();
   }
 
+  handleToggleTargetSelectBox($event: Event) {
+    $event.stopPropagation();
+    this.hideTree = !this.hideTree;
+    this.hideIcon = true;
+  }
+
+  handleToggleIconSelectBox($event: Event) {
+    $event.stopPropagation();
+    this.hideIcon = !this.hideIcon;
+    this.hideTree = true;
+  }
+
+  handleToggleNode($event: any) {
+    $event.originalEvent.stopPropagation();
+  }
+
   deleteNodeSelect() {
     this.actionFormGroup.patchValue({
       parentId: '',

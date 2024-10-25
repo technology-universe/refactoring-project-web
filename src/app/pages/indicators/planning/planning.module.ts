@@ -24,10 +24,11 @@ import { Report1FullComponent } from './view-report/report1/report1-full.compone
 import { Report2FullComponent } from './view-report/report2/report2-full.component';
 import { Report3FullComponent } from './view-report/report3/report3-full.component';
 import { Report4FullComponent } from './view-report/report4/report4-full.component';
-
+import { InputTextModule } from 'primeng/inputtext';
 
 @NgModule({
-  declarations: [PlanningComponent,
+  declarations: [
+    PlanningComponent,
     CreateComponent,
     AddDataComponent,
     TargetCreateModalComponent,
@@ -41,18 +42,18 @@ import { Report4FullComponent } from './view-report/report4/report4-full.compone
     Report1FullComponent,
     Report2FullComponent,
     Report3FullComponent,
-    Report4FullComponent
-    
+    Report4FullComponent,
   ],
   imports: [
     CommonModule,
     PlanningRoutingModule,
     SharedModule,
     ReusedModule,
+    InputTextModule,
 
     TreeModule,
     TreeTableModule,
-    UtilsModule
-  ]
+    UtilsModule,
+  ],
 })
-export class PlanningModule { }
+export class PlanningModule {}
