@@ -38,14 +38,16 @@ import { LayerFormDetailDetailComponent } from './layer-form/layer-form-detail/l
 import { DetailLayerFormComponent } from './layer-form/detail-layer-form/detail-layer-form.component';
 import { DropdownFieldComponent } from './reused/popup-editor/dropdown-field/dropdown-field.component';
 import { NgxCaptureModule } from 'ngx-capture';
+import { LayerListGroupComponent } from './widgets/layer-list-group/layer-list-group.component';
 
 @NgModule({
   declarations: [
     MainComponent,
     DynamicMenuDirective,
-    AddOnWidgetComponent, 
-    LayerListComponent, 
-    SearchWidgetComponent, 
+    AddOnWidgetComponent,
+    LayerListComponent,
+    LayerListGroupComponent,
+    SearchWidgetComponent,
     EditorWidgetComponent,
     SelectboxComponent,
     PopupEditorComponent,
@@ -68,7 +70,7 @@ import { NgxCaptureModule } from 'ngx-capture';
     LayerFormDetailCreateComponent,
     LayerFormDetailDetailComponent,
     DetailLayerFormComponent,
-    DropdownFieldComponent
+    DropdownFieldComponent,
   ],
   imports: [
     CommonModule,
@@ -79,10 +81,8 @@ import { NgxCaptureModule } from 'ngx-capture';
     TreeModule,
     TreeTableModule,
     MultiSelectModule,
-    NgxCaptureModule
+    NgxCaptureModule,
   ],
-  exports: [
-    SelectboxWSearchComponent
-  ]
+  exports: [SelectboxWSearchComponent],
 })
-export class ZoningManagementModule { }
+export class ZoningManagementModule {}

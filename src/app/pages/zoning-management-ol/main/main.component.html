@@ -21,9 +21,17 @@
       (onTrackPosition)="handleTrackPosition($event)"
     ></add-on-widget>
     <layer-list
+      #layerList
+      *ngIf="!isBNH"
       (onChecked)="handleToggleLayer($event)"
       (onClose)="closeLayerlist()"
     ></layer-list>
+    <layer-list-group
+      #layerList
+      *ngIf="isBNH"
+      (onChecked)="handleToggleLayer($event)"
+      (onClose)="closeLayerlist()"
+    ></layer-list-group>
     <search-widget
       [inputListLayers]="listLayers"
       [inputSelectedLayerFields]="selectedLayerFieldsSearch"
@@ -96,11 +104,21 @@
         <em class="mdi mdi-pencil mdi-18px"></em>
       </button>
     </div>
-  </div>  
-  <ng-container>  
-    <div class="wrapper" #wrapper [style.display]="!isCropScreen ? 'none' : 'block'"></div>
-    <div class="wrapper-crop-screen" [style.display]="!isCropScreen ? 'none' : 'block'">
-      <ngx-capture [target]="map" (resultImage)="handleSaveImage($event)"></ngx-capture>
+  </div>
+  <ng-container>
+    <div
+      class="wrapper"
+      #wrapper
+      [style.display]="!isCropScreen ? 'none' : 'block'"
+    ></div>
+    <div
+      class="wrapper-crop-screen"
+      [style.display]="!isCropScreen ? 'none' : 'block'"
+    >
+      <ngx-capture
+        [target]="map"
+        (resultImage)="handleSaveImage($event)"
+      ></ngx-capture>
     </div>
   </ng-container>
 </div>

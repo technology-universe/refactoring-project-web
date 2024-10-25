@@ -1,0 +1,220 @@
+<div class="card full-height">
+  <div class="card-body">
+    <div class="detail-page">
+      <div class="title">
+        <span>{{ 'group_layer-title' | translate }}</span>
+        <div class="group-right-items">
+          <button
+            *ngIf="isActiveByProvinceCode()"
+            class="btn btn-primary"
+            (click)="handleToggleGroupLayerReorderMode()"
+            title="{{ 'global_reorder' | translate }}"
+          >
+            <em *ngIf="!isGroupLayerReorderMode" class="mdi mdi-sort"></em>
+            <em
+              *ngIf="isGroupLayerReorderMode"
+              class="mdi mdi-content-save-edit"
+            ></em>
+          </button>
+          <button
+            class="btn btn-primary"
+            (click)="handleOpenCreateModal()"
+            title="{{ 'global_create' | translate }}"
+          >
+            <em class="mdi mdi-plus"></em>
+          </button>
+        </div>
+      </div>
+      <div class="mb-2">
+        <searchbox
+          [id]="'GroupLayerConfigSearchId'"
+          [value]="searchKey"
+          (onSearch)="handleSearch($event)"
+        ></searchbox>
+      </div>
+      <div class="col-12 text-right">
+        <span class="badge---badge-success"
+          ><strong class="font-8"
+            >{{ 'global_amount' | translate }} : {{ totalGroups }}</strong
+          ></span
+        >
+      </div>
+      <div class="table-responsive">
+        <ng-container *ngIf="totalGroups > 0">
+          <ng-container *ngIf="isGroupLayerReorderMode">
+            <p-table
+              [value]="listReorderGroups"
+              [scrollable]="true"
+              scrollHeight="{{ isActiveByProvinceCode() ? '380px' : '400px' }}"
+              class="p-table"
+            >
+              <ng-template pTemplate="header" *ngIf="isActiveByProvinceCode()">
+                <tr>
+                  <th
+                    class="text-center"
+                    style="width: 2rem; position: relative"
+                    pTooltip="{{ 'hide-show' | translate }}"
+                  ></th>
+                  <th>
+                    {{ 'group_layer-group_config_layer_name' | translate }}
+                  </th>
+                  <th></th>
+                </tr>
+              </ng-template>
+              <ng-template
+                pTemplate="body"
+                let-rowData
+                let-columns="columns"
+                let-index="rowIndex"
+              >
+                <tr [pReorderableRow]="index" [pSelectableRow]="rowData">
+                  <td style="width: 2rem; text-align: center">
+                    <em
+                      class="mdi mdi-reorder-horizontal"
+                      pReorderableRowHandle
+                    ></em>
+                  </td>
+                  <td class="row" *ngIf="rowData.isFolder">
+                    <div class="col-12 pl-2">
+                      <p
+                        class="title text-overflow"
+                        title="{{ rowData.layerName }}"
+                      >
+                        {{ rowData.layerName }}
+                      </p>
+                      <p
+                        *ngIf="rowData.code"
+                        class="sub-title text-overflow"
+                        title="{{ rowData.code }}"
+                      >
+                        {{ rowData.code }}
+                      </p>
+                    </div>
+                  </td>
+                  <td class="middle-right" style="width: 50px">
+                    <button
+                      class="btn btn-action hover-show"
+                      title="{{ 'global_edit' | translate }}"
+                      (click)="handleOpenUpdateModal(rowData)"
+                    >
+                      <span class="mdi mdi-pencil text-primary"></span>
+                    </button>
+                    <button
+                      class="btn btn-action hover-show"
+                      title="{{ 'global_delete' | translate }}"
+                      (click)="handleOpenDeleteModal(rowData)"
+                    >
+                      <span class="mdi mdi-delete text-danger"></span>
+                    </button>
+                  </td>
+                </tr>
+              </ng-template>
+            </p-table>
+          </ng-container>
+          <ng-container *ngIf="!isGroupLayerReorderMode">
+            <p-table
+              [value]="listReorderGroups"
+              [scrollable]="true"
+              scrollHeight="{{ isActiveByProvinceCode() ? '380px' : '400px' }}"
+              (onRowSelect)="handleSelectRow($event)"
+              (onRowUnselect)="handleUnselectRow($event)"
+              [(selection)]="listShowGroup"
+              class="p-table"
+            >
+              <ng-template pTemplate="header" *ngIf="isActiveByProvinceCode()">
+                <tr>
+                  <th
+                    class="text-center"
+                    style="width: 2rem; position: relative"
+                    pTooltip="{{ 'hide-show' | translate }}"
+                  >
+                    <em class="mdi mdi-eye text-success label-hide-show"></em>
+                  </th>
+                  <th>
+                    {{ 'group_layer-group_config_layer_name' | translate }}
+                  </th>
+                  <th></th>
+                </tr>
+              </ng-template>
+              <ng-template
+                pTemplate="body"
+                let-rowData
+                let-columns="columns"
+                let-index="rowIndex"
+              >
+                <tr
+                  (click)="handleSelect(rowData)"
+                  [ngClass]="{ active: selectedGroupId === rowData.id }"
+                >
+                  <td
+                    *ngIf="isActiveByProvinceCode()"
+                    style="width: 2rem; text-align: center"
+                  >
+                    <p-tableCheckbox [value]="rowData"></p-tableCheckbox>
+                  </td>
+                  <td class="row" *ngIf="rowData.isFolder">
+                    <div class="col-12 pl-2">
+                      <p
+                        class="title text-overflow"
+                        title="{{ rowData.layerName }}"
+                      >
+                        {{ rowData.layerName }}
+                      </p>
+                      <p
+                        *ngIf="rowData.code"
+                        class="sub-title text-overflow"
+                        title="{{ rowData.code }}"
+                      >
+                        {{ rowData.code }}
+                      </p>
+                    </div>
+                  </td>
+                  <td class="middle-right" style="width: 50px">
+                    <button
+                      class="btn btn-action hover-show"
+                      title="{{ 'global_edit' | translate }}"
+                      (click)="handleOpenUpdateModal(rowData)"
+                    >
+                      <span class="mdi mdi-pencil text-primary"></span>
+                    </button>
+                    <button
+                      class="btn btn-action hover-show"
+                      title="{{ 'global_delete' | translate }}"
+                      (click)="handleOpenDeleteModal(rowData)"
+                    >
+                      <span class="mdi mdi-delete text-danger"></span>
+                    </button>
+                  </td>
+                </tr>
+              </ng-template>
+            </p-table>
+          </ng-container>
+        </ng-container>
+        <div class="mt-2" *ngIf="totalGroups == 0">
+          <em class="not-found-content">{{
+            'global_not-found' | translate
+          }}</em>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+<create-group-modal
+  (onSubmit)="handleSubmitAction($event)"
+></create-group-modal>
+<confirm-modal
+  (onClick)="delete($event)"
+  [title]="title"
+  [content]="subTitle"
+  [type]="modalType"
+  #deleteConfirmModal
+></confirm-modal>
+
+<confirm-modal
+  (onClick)="handleConfirmReorder($event)"
+  (onClose)="handleCloseReorder($event)"
+  [title]="reorderTitle"
+  [content]="reorderSubTitle"
+  [type]="reorderModalType"
+  #reorderConfirmModal
+></confirm-modal>

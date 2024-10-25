@@ -1,0 +1,122 @@
+<ng-template #addLayerToGroupModal let-modal>
+  <div class="modal-header bg-white">
+    <h5 class="modal-title">
+      {{ 'group_layer-group_config_add_layer' | translate }}
+    </h5>
+    <button
+      type="button"
+      class="close"
+      data-dismiss="modal"
+      aria-label="Close"
+      (click)="close()"
+    >
+      <span aria-hidden="true">&times;</span>
+    </button>
+  </div>
+  <div class="modal-body bg-white p-0">
+    <div class="col-12 text-right">
+      <span class="badge---badge-success"
+        ><strong class="font-8"
+          >{{ 'global_amount' | translate }} :
+          {{ showingLayers.length }}</strong
+        ></span
+      >
+    </div>
+    <div class="card">
+      <div class="card-body">
+        <div class="table-responsive mt-2">
+          <table class="table table-borderless table-hover">
+            <thead class="table-light">
+              <tr>
+                <th style="width: 30px">{{ 'hide-show' | translate }}</th>
+                <th style="width: 50px"></th>
+                <th>{{ 'group_layer-group_config_layer_name' | translate }}</th>
+                <th style="width: 30%">
+                  {{ 'group_layer-group_config_layer_code' | translate }}
+                </th>
+              </tr>
+            </thead>
+            <tbody *ngIf="showingLayers.length > 0">
+              <tr
+                *ngFor="
+                  let layer of showingLayers
+                    | slice : (page - 1) * pageSize : page * pageSize
+                "
+              >
+                <td style="height: 50px" class="text-center">
+                  <input
+                    type="checkbox"
+                    class="form-check-input my-auto"
+                    id="{{ layer.id }}"
+                    #checkLayer
+                    [checked]="checkBox(layer)"
+                    (change)="handleCheck(layer, checkLayer.checked)"
+                  />
+                </td>
+                <td>
+                  <img
+                    src="{{ layer.iconUrl }}"
+                    class="img-fluid userlist-img"
+                    alt=""
+                  />
+                </td>
+                <td>
+                  <label for="{{ layer.id }}">{{ layer.name }}</label>
+                </td>
+                <td>
+                  <label for="{{ layer.id }}">
+                    <p class="code">{{ layer.code }}</p>
+                    <p *ngIf="layer.subCode" class="subcode">
+                      {{ layer.subCode }}
+                    </p>
+                  </label>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+          <div class="mt-2" *ngIf="showingLayers.length == 0">
+            <em class="not-found-content">{{
+              'global_not-found' | translate
+            }}</em>
+          </div>
+        </div>
+      </div>
+      <div class="card-footer">
+        <div *ngIf="showingLayers.length">
+          <ngb-pagination
+            [(page)]="page"
+            [pageSize]="pageSize"
+            [collectionSize]="showingLayers.length"
+            [boundaryLinks]="true"
+            [maxSize]="3"
+            [rotate]="true"
+            [ellipses]="false"
+            aria-label="Default pagination"
+            class="pt-3 pagination-rounded d-flex justify-content-end"
+          ></ngb-pagination>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="modal-footer bg-white">
+    <span
+      *ngIf="isShowLoading"
+      class="spinner-border spinner-border-sm text-primary mt-2"
+    ></span>
+    <button
+      type="button"
+      class="btn btn-success mr-2 p-2"
+      [disabled]="selectionLayers.length === 0"
+      (click)="handleClickLink()"
+    >
+      {{ 'global_submit' | translate }}
+    </button>
+    <button
+      type="button"
+      class="btn btn-secondary p-2"
+      (click)="modal.close('Save click')"
+    >
+      {{ 'global_cancel' | translate }}
+    </button>
+  </div>
+</ng-template>

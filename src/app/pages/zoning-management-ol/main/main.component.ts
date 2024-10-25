@@ -56,6 +56,8 @@ import { GlobalVariables } from '@app/core/constant/global-variables';
 import { debounceTime, delay, distinctUntilChanged } from 'rxjs/operators';
 import { Subject, Subscription, fromEvent } from 'rxjs';
 import WMTSCapabilities from 'ol/format/WMTSCapabilities';
+import { LayerListGroupComponent } from '../widgets/layer-list-group/layer-list-group.component';
+import { isBNH } from '@app/core/lib/check-province-code';
 
 @Component({
   selector: 'app-main',
@@ -70,7 +72,7 @@ export class MainComponent implements AfterViewInit {
   _mapElementRef?: ElementRef;
   @ViewChild('scaleLine') _scaleLineElementRef?: ElementRef;
   @ViewChild(PopupDataComponent) _popup: PopupDataComponent;
-  @ViewChild(LayerListComponent) _layerlist: LayerListComponent;
+  @ViewChild('layerList') _layerlist: LayerListComponent | LayerListGroupComponent;
   @ViewChild(SearchWidgetComponent) _searchWidgetComponent: SearchWidgetComponent;
   @ViewChild(EditorWidgetComponent) _editorWidgetComponent: EditorWidgetComponent;
   @ViewChild(PopupEditorComponent) _popupEditorComponent: PopupEditorComponent;
@@ -210,6 +212,8 @@ export class MainComponent implements AfterViewInit {
   private _mouseCaptureEnd;
   // valueEmitter = new Subject<any>();
   // valueEmitted$ = this.valueEmitter.asObservable();
+
+  isBNH = isBNH;
 
   //#endregion
   

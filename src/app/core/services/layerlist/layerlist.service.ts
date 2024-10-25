@@ -204,6 +204,11 @@ export class LayerListService {
     return this.http.get(url);
   }
 
+  getListGroupByFuncCode(searchKey: string, funcCode: string) {
+    const url = this.systemApiUrl.concat(LayerConstant.LAYER_LIST_BY_GROUP).replace("{searchKey}", searchKey).replace("{funcCode}", funcCode);
+    return this.http.get(url);
+  }
+
   createGroupLayer(data: CreateLayerGroupModel) {
     const url = this.catApiUrl.concat(LayerConstant.GROUP_LAYER_CRUD).replace("/{id}", "");
     return this.http.post(url, data);
