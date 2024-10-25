@@ -568,6 +568,7 @@ export class CreateComponent implements OnInit {
 
     openPlanModal() {
         this.planningSelectModal.planId = this.planId;
+        this.planningSelectModal.reportId = this.planDetail.reportId;
         this.planningSelectModal.selectedPlanId = null;
 
         this.planningSelectModal.loadData();
