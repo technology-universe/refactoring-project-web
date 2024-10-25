@@ -142,6 +142,11 @@ export class IconCreateModalComponent implements OnInit {
 	}
 
 	async submit() {
+		if (!this.file || !this.isUpload) {
+      this.toast.error('Hình ảnh biểu tượng là bắt buộc');
+			return;
+		}
+
 		const form = this.actionFormGroup.value;
 		let data = form as IconModel;
 		data.fileName = this.isUpload ? this.file.name : null;
@@ -203,8 +208,29 @@ export class IconCreateModalComponent implements OnInit {
 	}
 
 	onFileSelected($event) {
-		this.file = $event.target.files[0] as File;
-		this.isUpload = true;
+    const file = $event.target.files[0] as File;
+    if (!file.type.startsWith('image/')) {
+      this.toast.error('Vui lòng chọn file hình ảnh');
+      return;
+    }
+
+    if (file.size > 10_000_000) {
+      this.toast.error('Vui lòng chọn file hình ảnh dung lượng nhỏ hơn 10MB');
+      return;
+    }
+
+    const img = new Image();
+    img.src = window.URL.createObjectURL(file);
+    img.onerror = (error) => {
+      this.toast.error('Vui lòng chọn file hình ảnh');
+    };
+    img.onload = () => {
+      // var width = img.naturalWidth,
+      //   height = img.naturalHeight;
+      // window.URL.revokeObjectURL(img.src);
+      this.file = file;
+      this.isUpload = true;
+    };
 	}
 
 	onFileDelete() {
