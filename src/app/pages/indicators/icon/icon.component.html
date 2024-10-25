@@ -141,6 +141,6 @@
     </div>
 </div>
 
-<app-icon-create-modal></app-icon-create-modal>
+<app-icon-create-modal (onSubmitSuccess)="handleSubmitSuccess($event)"></app-icon-create-modal>
 <app-icon-select-modal></app-icon-select-modal>
 <confirm-modal (onClick)="submitIconDelete($event)" [title]="title" [content]="subTitle" [type]="modalType"></confirm-modal>

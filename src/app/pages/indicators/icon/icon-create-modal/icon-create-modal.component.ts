@@ -25,6 +25,7 @@ export class IconCreateModalComponent implements OnInit {
 	@ViewChild('modalIcon') private modalContent: TemplateRef<IconCreateModalComponent>;
 	private modalRef: NgbModalRef
 	@Output() passEntry: EventEmitter<any> = new EventEmitter();
+	@Output() onSubmitSuccess: EventEmitter<any> = new EventEmitter();
 
 	iconId: string;
 	fileType: string = "Indicator";
@@ -165,7 +166,7 @@ export class IconCreateModalComponent implements OnInit {
 					this.iconId = this.iconDetail.id;
 
 					this.uploadFile(this.iconDetail);
-
+					this.onSubmitSuccess.emit();
 					this.toast.success(this.translate.instant("create-success"));
 					this.close();
 				} else {
@@ -183,6 +184,7 @@ export class IconCreateModalComponent implements OnInit {
 						const data = result.data;
 						this.toast.success(this.translate.instant("update-success"));
 						this.uploadFile(data);
+						this.onSubmitSuccess.emit();
 						this.close();
 					} else {
 						this.toast.error(result.message);

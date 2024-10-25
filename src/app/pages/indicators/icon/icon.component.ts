@@ -143,6 +143,10 @@ export class IconComponent implements OnInit {
 		this.deleteIconModal.open(id);
 	}
 
+	handleSubmitSuccess($event) {
+		this.loadData();
+	}
+
 	submitIconDelete($event) {
 		this.iconService.delete($event).subscribe(rs => {
 			let result = rs as ApiReturnModel;
