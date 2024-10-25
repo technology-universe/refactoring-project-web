@@ -1,79 +1,145 @@
 <div class="content-wrapper">
-    <div class="page-header">
-        <h3 class="page-title text-uppercase">
-            <span class="page-title-icon bg-primary text-white mr-2"><em class="mdi mdi-gauge mdi-18px"></em></span>
-            {{'sidebar-menu-indicators' | translate}}
-        </h3>
-        <nav class="breadcrumb-nav" aria-label="breadcrumb">
-            <ol class="breadcrumb">
-                <li class="breadcrumb-item"><a href="javascript:;" class="cursor-disabled">{{'sidebar-menu-indicators' | translate}}</a></li>
-                <li class="breadcrumb-item active" aria-current="page">{{'indicator-target' | translate}}</li>
-            </ol>
-        </nav>
-    </div>
-    <div class="card">
-        <div class="card-body">
-
-            <div class="detail-page">
-
-                <div class="row">
-                    <div class="col" style="display: flex">
-                        <label style="white-space: nowrap; padding: 7px; margin-left: 20px; margin-right: 10px;">{{'indicator-plan-report' | translate}}</label>
-                        <select class="form-control custom-select" style="padding-right: 1.375rem !important; padding-left: 1.375rem !important;" (change)="onReportIdChange($event.target.value)">
-                            <option *ngFor="let report of reports" [value]="report.reportId">{{report.name}}</option>
-                        </select>
-                    </div>
-                    <div class="col">
-                        <div class="col-12">
-                            <div class="group-right-items row">
-                                <form class="app-search mr-2">
-                                    <div class="position-relative">
-                                        <searchbox [id]='"searchPlan"' [value]="searchKey" (onSearch)="search($event)"></searchbox>
-                                    </div>
-                                </form>
-                                <button class="btn btn-primary" (click)="createPlanTarget()"><em class="mdi mdi-plus"></em> {{"global_create" | translate}}</button>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-    
-                <div class="col-12 text-right">
-                    <span class="badge---badge-success"><strong class="font-8">{{'global_amount' | translate }} : {{treeNodePlanTargets.length}}</strong></span>
-                </div>      
-                <p-treeTable [scrollable]="true" [scrollHeight]="scrollHeight" [value]="treeNodePlanTargets" [lazy]="true" [loading]="isLoading" [resizableColumns]="true" [autoLayout]="true" columnResizeMode="expand"
-                    selectionMode="checkbox"
-                    styleClass="p-treetable-sm" *ngIf="treeNodePlanTargets.length > 0" class="p-treetable">
-                    <ng-template pTemplate="header">
-                        <tr>
-                            <th style="width: 5.5em" class="text-center">{{'global_action' | translate}}</th>
-                            <th>{{'indicator-target-name' | translate}}</th>
-                        </tr>
-                    </ng-template>
-                    <ng-template pTemplate="body" let-rowNode let-rowData="rowData">
-                        <tr [ttRow]="rowNode" [ttSelectableRow]="rowNode">
-                            <td style="width: 5.5em" class="text-center">
-                                <button type="button" class="btn btn-action" title="{{'global_edit' | translate}}"
-                                    (click)="editPlanTarget(rowData.id)"><span class="mdi mdi-pencil text-primary"></span></button>
-                                <button type="button" class="btn btn-action" title="{{'global_delete' | translate}}"
-                                    (click)="deletePlanTarget(rowData.id)"><span class="mdi mdi-delete text-danger"></span></button>
-                            </td>
-                            <td>
-                                <p-treeTableToggler [rowNode]="rowNode"></p-treeTableToggler>
-                                {{rowData.name}}
-                            </td>
-                        </tr>
-                    </ng-template>
-                </p-treeTable>
-
-                <div class="mt-2" *ngIf="treeNodePlanTargets.length == 0">
-                    <em class="not-found-content">{{'global_not-found' | translate}}</em>
-                </div>
-                
+  <div class="page-header">
+    <h3 class="page-title text-uppercase">
+      <span class="page-title-icon bg-primary text-white mr-2"
+        ><em class="mdi mdi-gauge mdi-18px"></em
+      ></span>
+      {{ 'sidebar-menu-indicators' | translate }}
+    </h3>
+    <nav class="breadcrumb-nav" aria-label="breadcrumb">
+      <ol class="breadcrumb">
+        <li class="breadcrumb-item">
+          <a href="javascript:;" class="cursor-disabled">{{
+            'sidebar-menu-indicators' | translate
+          }}</a>
+        </li>
+        <li class="breadcrumb-item active" aria-current="page">
+          {{ 'indicator-target' | translate }}
+        </li>
+      </ol>
+    </nav>
+  </div>
+  <div class="card">
+    <div class="card-body">
+      <div class="detail-page">
+        <div class="row">
+          <div class="col" style="display: flex">
+            <label
+              style="
+                white-space: nowrap;
+                padding: 7px;
+                margin-left: 20px;
+                margin-right: 10px;
+              "
+              >{{ 'indicator-plan-report' | translate }}</label
+            >
+            <select
+              class="form-control custom-select"
+              style="
+                padding-right: 1.375rem !important;
+                padding-left: 1.375rem !important;
+              "
+              (change)="onReportIdChange($event.target.value)"
+            >
+              <option *ngFor="let report of reports" [value]="report.reportId">
+                {{ report.name }}
+              </option>
+            </select>
+          </div>
+          <div class="col">
+            <div class="col-12">
+              <div class="group-right-items row">
+                <form class="app-search mr-2">
+                  <div class="position-relative">
+                    <searchbox
+                      [id]="'searchPlan'"
+                      [value]="searchKey"
+                      (onSearch)="search($event)"
+                    ></searchbox>
+                  </div>
+                </form>
+                <button class="btn btn-primary" (click)="createPlanTarget()">
+                  <em class="mdi mdi-plus"></em>
+                  {{ 'global_create' | translate }}
+                </button>
+              </div>
             </div>
-            
+          </div>
         </div>
+
+        <div class="col-12 text-right">
+          <span class="badge---badge-success"
+            ><strong class="font-8"
+              >{{ 'global_amount' | translate }} :
+              {{ treeNodePlanTargets.length }}</strong
+            ></span
+          >
+        </div>
+        <p-treeTable
+          [scrollable]="true"
+          [scrollHeight]="scrollHeight"
+          [value]="treeNodePlanTargets"
+          [lazy]="true"
+          [loading]="isLoading"
+          [resizableColumns]="true"
+          [autoLayout]="true"
+          columnResizeMode="expand"
+          selectionMode="checkbox"
+          styleClass="p-treetable-sm"
+          *ngIf="treeNodePlanTargets.length > 0"
+          class="p-treetable"
+        >
+          <ng-template pTemplate="header">
+            <tr>
+              <th style="width: 5.5em" class="text-center">
+                {{ 'global_action' | translate }}
+              </th>
+              <th>{{ 'indicator-target-name' | translate }}</th>
+            </tr>
+          </ng-template>
+          <ng-template pTemplate="body" let-rowNode let-rowData="rowData">
+            <tr [ttRow]="rowNode" [ttSelectableRow]="rowNode">
+              <td style="width: 5.5em" class="text-center">
+                <button
+                  type="button"
+                  class="btn btn-action"
+                  title="{{ 'global_edit' | translate }}"
+                  (click)="editPlanTarget(rowData.id)"
+                >
+                  <span class="mdi mdi-pencil text-primary"></span>
+                </button>
+                <button
+                  type="button"
+                  class="btn btn-action"
+                  title="{{ 'global_delete' | translate }}"
+                  (click)="deletePlanTarget(rowData.id)"
+                >
+                  <span class="mdi mdi-delete text-danger"></span>
+                </button>
+              </td>
+              <td>
+                <p-treeTableToggler [rowNode]="rowNode"></p-treeTableToggler>
+                {{ rowData.name }}
+              </td>
+            </tr>
+          </ng-template>
+        </p-treeTable>
+
+        <div class="mt-2" *ngIf="treeNodePlanTargets.length == 0">
+          <em class="not-found-content">{{
+            'global_not-found' | translate
+          }}</em>
+        </div>
+      </div>
     </div>
+  </div>
 </div>
 
-<app-plan-target-create></app-plan-target-create>
-<confirm-modal #confirmDeleteModal (onClick)="submitDelete($event)" [title]="title" [content]="subTitle" [type]="modalType"></confirm-modal>
+<app-plan-target-create [reportId]="reportId"></app-plan-target-create>
+<confirm-modal
+  #confirmDeleteModal
+  (onClick)="submitDelete($event)"
+  [title]="title"
+  [content]="subTitle"
+  [type]="modalType"
+></confirm-modal>

@@ -6,25 +6,29 @@ import { ReusedModule } from '@reused/reused.module';
 
 import { TreeModule } from 'primeng/tree';
 import { TreeTableModule } from 'primeng/treetable';
-import { TreeNode } from 'primeng/api';
 
 import { TargetRoutingModule } from './target-routing.module';
 import { TargetComponent } from './target.component';
 import { PlanTargetCreateComponent } from './plan-target-create/plan-target-create.component';
 import { TargetCategoryComponent } from './target-category.component';
-
+import { InputTextModule } from 'primeng/inputtext';
 
 @NgModule({
-  declarations: [TargetComponent, PlanTargetCreateComponent, TargetCategoryComponent],
+  declarations: [
+    TargetComponent,
+    PlanTargetCreateComponent,
+    TargetCategoryComponent,
+  ],
   imports: [
     CommonModule,
+    InputTextModule,
 
     TargetRoutingModule,
     SharedModule,
     ReusedModule,
 
     TreeModule,
-    TreeTableModule
-  ]
+    TreeTableModule,
+  ],
 })
-export class TargetModule { }
+export class TargetModule {}

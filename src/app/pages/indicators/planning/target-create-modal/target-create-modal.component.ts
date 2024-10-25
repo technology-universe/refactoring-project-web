@@ -1,6 +1,5 @@
 import {
   Component,
-  Injectable,
   Output,
   OnInit,
   TemplateRef,
@@ -11,7 +10,6 @@ import { NgbModal, NgbModalRef } from '@ng-bootstrap/ng-bootstrap';
 import { ApiReturnModel } from '@shared/models/global.model';
 import { ToastrService } from 'ngx-toastr';
 import { FormControl, FormGroup, Validators } from '@angular/forms';
-import { Validator } from '@core/lib/validator';
 import { TranslateService } from '@ngx-translate/core';
 import { TreeNode } from 'primeng/api';
 import { TreeNodeItem } from '@core/services/tree/tree-node-item';
@@ -24,7 +22,6 @@ import { HttpClient, HttpHeaders } from '@angular/common/http';
 
 import { TargetModel } from '../../shared/models/target.model';
 import { TargetService } from '../../shared/services/target.service';
-import { PlanTargetModel } from '../../shared/models/plan-target.model';
 import { PlanTargetService } from '../../shared/services/plan-target.service';
 import { UnitModel } from '../../../category/shared/models/unit.model';
 import { UnitService } from '../../../category/shared/services/unit.service';

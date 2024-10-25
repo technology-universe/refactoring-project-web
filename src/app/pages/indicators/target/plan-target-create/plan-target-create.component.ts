@@ -1,4 +1,4 @@
-import { Component, Output, OnInit, TemplateRef, ViewChild, EventEmitter } from '@angular/core'
+import { Component, Output, OnInit, TemplateRef, ViewChild, EventEmitter, Input } from '@angular/core'
 import { NgbModal, NgbModalRef } from '@ng-bootstrap/ng-bootstrap'
 import { ApiReturnModel } from '@shared/models/global.model';
 import { ToastrService } from 'ngx-toastr';
@@ -33,6 +33,7 @@ export class PlanTargetCreateComponent implements OnInit {
 	@ViewChild('modalPlanTarget') private modalContent: TemplateRef<PlanTargetCreateComponent>;
 	private modalRef: NgbModalRef
 	@Output() passEntry: EventEmitter<any> = new EventEmitter();
+	@Input() reportId: string;
 
 	isCreatePage: boolean;
 	actionFormGroup: FormGroup;
@@ -163,7 +164,7 @@ export class PlanTargetCreateComponent implements OnInit {
 
 	async loadIcon() {
 		try {
-			const result = <ApiReturnModel>await this.iconService.search("2", this.report.reportId ? this.report.reportId : "description", "asc", "", "").toPromise();
+			const result = <ApiReturnModel>await this.iconService.search("2", this.reportId ?? "description", "asc", "", "").toPromise();
 			if (result.code == 0) {
 				this.icons = result.data.filter(x => x.show == "1");
 			} else {
@@ -337,7 +338,7 @@ export class PlanTargetCreateComponent implements OnInit {
 
 	loadNodes() {
 		try {
-			this.planTargetService.search(this.sortOrder, this.sortBy, this.searchKey, this.report.reportId).subscribe(rs => {
+			this.planTargetService.search(this.sortOrder, this.sortBy, this.searchKey, this.reportId).subscribe(rs => {
 				let result = rs as ApiReturnModel;
 				if (result.code == 0) {
 					this.planTargets = result.data;
@@ -402,6 +403,22 @@ export class PlanTargetCreateComponent implements OnInit {
 	onNodeUnselect(event) {
 		this.deleteNodeSelect();
 	}
+
+  handleToggleTargetSelectBox($event: Event) {
+    $event.stopPropagation();
+    this.hideTree = !this.hideTree;
+    this.hideIcon = true;
+  }
+
+  handleToggleIconSelectBox($event: Event) {
+    $event.stopPropagation();
+    this.hideIcon = !this.hideIcon;
+    this.hideTree = true;
+  }
+
+  handleToggleNode($event: any) {
+    $event.originalEvent.stopPropagation();
+  }
 
 	deleteNodeSelect() {
 		this.actionFormGroup.patchValue({
