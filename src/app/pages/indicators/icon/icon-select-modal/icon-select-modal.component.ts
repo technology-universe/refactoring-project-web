@@ -1,5 +1,12 @@
-import { Component, Output, OnInit, TemplateRef, ViewChild, EventEmitter } from '@angular/core'
-import { NgbModal, NgbModalRef } from '@ng-bootstrap/ng-bootstrap'
+import {
+  Component,
+  Output,
+  OnInit,
+  TemplateRef,
+  ViewChild,
+  EventEmitter,
+} from '@angular/core';
+import { NgbModal, NgbModalRef } from '@ng-bootstrap/ng-bootstrap';
 import { ApiReturnModel } from '@shared/models/global.model';
 import { ToastrService } from 'ngx-toastr';
 import { FormControl, FormGroup } from '@angular/forms';
@@ -18,113 +25,126 @@ import { ReportService } from '../../shared/services/report.service';
 @Component({
   selector: 'app-icon-select-modal',
   templateUrl: './icon-select-modal.component.html',
-  styleUrls: ['./icon-select-modal.component.scss']
+  styleUrls: ['./icon-select-modal.component.scss'],
 })
 export class IconSelectModalComponent implements OnInit {
-	apiUrl = environment.MAIN_API_URL;
-	folder = Constant.INDICATOR_ICON_DOWNLOAD.replace("{id}", "");
+  apiUrl = environment.MAIN_API_URL;
+  folder = Constant.INDICATOR_ICON_DOWNLOAD.replace('{id}', '');
 
-	@ViewChild('modalIconReport') private modalContent: TemplateRef<IconSelectModalComponent>;
-	private modalRef: NgbModalRef
-	@Output() passEntry: EventEmitter<any> = new EventEmitter();
+  @ViewChild('modalIconReport')
+  private modalContent: TemplateRef<IconSelectModalComponent>;
+  private modalRef: NgbModalRef;
+  @Output() passEntry: EventEmitter<any> = new EventEmitter();
 
-	report: ReportModel;
-	
-	actionFormGroup: FormGroup;
+  report: ReportModel;
 
-	icons: IconModel[] = [];
+  actionFormGroup: FormGroup;
 
-	treeNodes: TreeNode[] = [];
-	treeService: TreeService;
-	hideIcon: boolean;
-	selectedNode: TreeNode;
+  icons: IconModel[] = [];
 
-	constructor(private modalService: NgbModal
-		, private iconService: IconService
-		, public reportService: ReportService
+  treeNodes: TreeNode[] = [];
+  treeService: TreeService;
+  hideIcon: boolean;
+  selectedNode: TreeNode;
 
-		, public toast: ToastrService
-		, public translate: TranslateService) { }
+  constructor(
+    private modalService: NgbModal,
+    private iconService: IconService,
+    public reportService: ReportService,
 
-	ngOnInit(): void {
-		this.hideIcon = true;
+    public toast: ToastrService,
+    public translate: TranslateService
+  ) {}
 
-		this.actionFormGroup = new FormGroup({
-			id: new FormControl(''),
-			iconId: new FormControl(''),
-			iconImage: new FormControl(''),
-		});
-	}
+  ngOnInit(): void {
+    this.hideIcon = true;
 
-	open() {
-		this.modalRef = this.modalService.open(this.modalContent)
-		this.modalRef.result.then()
-	}
+    this.actionFormGroup = new FormGroup({
+      id: new FormControl(''),
+      iconId: new FormControl(''),
+      iconImage: new FormControl(''),
+    });
+  }
 
-	close() {
-		this.modalRef.close();
-		this.passEntry.emit();
-	}
+  open() {
+    this.hideIcon = true;
+    this.modalRef = this.modalService.open(this.modalContent);
+    this.modalRef.result.then();
+  }
 
-	get id() {
-		return this.actionFormGroup.get('id');
-	}
+  close() {
+    this.modalRef.close();
+    this.passEntry.emit();
+  }
 
-	get iconId() {
-		return this.actionFormGroup.get('iconId');
-	}
-	
-	get actionFormGroupComtrol() {
-		return this.actionFormGroup.controls;
-	}
+  get id() {
+    return this.actionFormGroup.get('id');
+  }
 
-	async loadIcon() {        
-		const result = <ApiReturnModel>await this.iconService.search("1", this.report.reportId, "", "", "").toPromise();
-		if (result.code == 0) {
-			this.icons = result.data?.filter(x => x.show == "1");
-			if (!this.icons?.length) return;
+  get iconId() {
+    return this.actionFormGroup.get('iconId');
+  }
 
-			const icon = this.icons.find(x => x.id == this.report.iconId);
+  get actionFormGroupComtrol() {
+    return this.actionFormGroup.controls;
+  }
 
-			this.actionFormGroup.patchValue({
-				"iconId": icon.id,
-				"iconImage": icon.description
-			});
+  async loadIcon() {
+    this.actionFormGroup.reset();
+    const result = <ApiReturnModel>(
+      await this.iconService
+        .search('1', this.report.reportId, '', '', '')
+        .toPromise()
+    );
+    if (result.code == 0) {
+      this.icons = result.data?.filter((x) => x.show == '1');
+      if (!this.icons?.length) return;
 
-		} else {
-			this.toast.error(result.message);
-		}
-	}
+      const icon = this.icons.find((x) => x.id == this.report.iconId);
 
-	async submit() {
-		this.report.iconId = this.iconId.value;
-		this.reportService.update(this.report).subscribe(rs => {
-			let result = rs as ApiReturnModel;
-			if (result.code == 0) {
-				this.toast.success(this.translate.instant("update-success"));
-				this.close();
-			} else {
-				this.toast.error(result.message);
-			}
-		}, error => {
-			this.toast.error(error.message);
-		})
-	}
+      this.actionFormGroup.patchValue({
+        iconId: icon.id,
+        iconImage: icon.description,
+      });
+    } else {
+      this.toast.error(result.message);
+    }
+  }
 
-	onIconSelect(id: string) {
-		this.actionFormGroup.patchValue({
-			"iconId": id,
-			"iconImage": this.icons.find(x => x.id == id).description
-		});
+  async submit() {
+    this.report.iconId = this.iconId.value;
+    this.reportService.update(this.report).subscribe(
+      (rs) => {
+        let result = rs as ApiReturnModel;
+        if (result.code == 0) {
+          this.toast.success(this.translate.instant('update-success'));
+          this.close();
+        } else {
+          this.toast.error(result.message);
+        }
+      },
+      (error) => {
+        this.toast.error(error.message);
+      }
+    );
+  }
 
-		this.hideIcon = true;
-	}
+  onIconSelect($event: Event, id: string) {
+    $event.stopPropagation();
+    this.actionFormGroup.patchValue({
+      iconId: id,
+      iconImage: this.icons.find((x) => x.id == id).description,
+    });
 
-	deleteIconSelect() {
-		this.actionFormGroup.patchValue({
-			"iconId": "",
-			"iconImage": ""
-		});
-		this.hideIcon = true;
-	}
+    this.hideIcon = true;
+  }
+
+  deleteIconSelect($event: Event) {
+    $event.stopPropagation();
+    this.actionFormGroup.patchValue({
+      iconId: '',
+      iconImage: '',
+    });
+    this.hideIcon = true;
+  }
 }
