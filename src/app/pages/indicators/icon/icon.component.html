@@ -1,146 +1,273 @@
 <div *ngIf="!isLoading" class="content-wrapper">
-    <div class="page-header">
-        <h3 class="page-title text-uppercase">
-            <span class="page-title-icon bg-primary text-white mr-2"><em class="mdi mdi-gauge mdi-18px"></em></span>
-            {{'sidebar-menu-indicators' | translate}}
-        </h3>
-        <nav class="breadcrumb-nav" aria-label="breadcrumb">
-            <ol class="breadcrumb">
-                <li class="breadcrumb-item"><a href="javascript:;" class="cursor-disabled">{{'sidebar-menu-indicators' | translate}}</a></li>
-                <li class="breadcrumb-item active" aria-current="page">{{'sidebar-menu-indicators_icon' | translate}}</li>
-            </ol>
-        </nav>
-    </div>
-    <div class="row">
-        <div class="col-12 p-1 stretch-card">
-            <div class="card">
-                <div class="card-body">
-                    <ngb-tabset #tabset="ngbTabset" (tabChange)="changeTab($event)">
-                        <ngb-tab id="iconTab">
-                            <ng-template ngbTabTitle>
-                                Danh sách biểu tượng
-                            </ng-template>
-                            <ng-template ngbTabContent>
-                                <div class="title mb-3">
-                                    <span>&nbsp;</span>
-            
-                                    <div class="group-right-items row">
-                                        <button class="btn btn-primary" (click)="createIcon()"><em class="mdi mdi-plus"></em> Thêm biểu tượng</button>
-                                    </div>
-                                </div>
+  <div class="page-header">
+    <h3 class="page-title text-uppercase">
+      <span class="page-title-icon bg-primary text-white mr-2"
+        ><em class="mdi mdi-gauge mdi-18px"></em
+      ></span>
+      {{ 'sidebar-menu-indicators' | translate }}
+    </h3>
+    <nav class="breadcrumb-nav" aria-label="breadcrumb">
+      <ol class="breadcrumb">
+        <li class="breadcrumb-item">
+          <a href="javascript:;" class="cursor-disabled">{{
+            'sidebar-menu-indicators' | translate
+          }}</a>
+        </li>
+        <li class="breadcrumb-item active" aria-current="page">
+          {{ 'sidebar-menu-indicators_icon' | translate }}
+        </li>
+      </ol>
+    </nav>
+  </div>
+  <div class="row">
+    <div class="col-12 p-1 stretch-card">
+      <div class="card">
+        <div class="card-body">
+          <ngb-tabset #tabset="ngbTabset" (tabChange)="changeTab($event)">
+            <ngb-tab id="iconTab">
+              <ng-template ngbTabTitle> Danh sách biểu tượng </ng-template>
+              <ng-template ngbTabContent>
+                <div class="title mb-3">
+                  <span>&nbsp;</span>
 
-                                <form class="form pl-5 pr-5">
-                                    <div class="row">
-                                        <label for="type" class="align-self-center col-form-p col-lg-2 col-md-3 font-weight-bold pt-2">Loại:</label>
-                                        <div class="col-lg-8 col-md-7">
-                                            <select class="form-control custom-select" style="padding-right: 1.375rem !important; padding-left: 1.375rem !important;" (change)="onTypeChange($event.target.value)" [value]="type">
-                                                <option value="">(Tất cả)</option>
-                                                <option value="1">Báo cáo</option>
-                                                <option value="2">Chỉ tiêu</option>
-                                            </select>
-                                        </div>
-                                    </div>
-                        
-                                    <div class="row">
-                                        <label for="reportId" class="align-self-center col-form-p col-lg-2 col-md-3 font-weight-bold pt-2">Báo cáo:</label>
-                                        <div class="col-lg-8 col-md-7">
-                                            <select class="form-control custom-select" style="padding-right: 1.375rem !important; padding-left: 1.375rem !important;" (change)="onReportIdChange($event.target.value)" [value]="reportId">
-                                                <option value="">(Tất cả)</option>
-                                                <option *ngFor="let report of reports" [value]="report.reportId" [selected]="report.reportId === reportId">{{report.name}}</option>
-                                            </select>
-                                        </div>
-                                    </div>
-                                </form>
-
-                                <div class="col-12 text-right">
-                                    <span class="badge---badge-success"><strong class="font-8">{{'global_amount' | translate }} : {{icons.length}}</strong></span>
-                                </div>
-                                <div class="table-responsive">
-                                    <perfect-scrollbar class="scrollView" [config]="scrollbarConfig" style="height: calc(100vh - 27.5em);" *ngIf="icons.length > 0">
-                                        <table class="table table-hover">
-                                            <thead class="header-table-fix">
-                                                <tr class="text-center">
-                                                    <th class="action-col">{{'global_action' | translate}}</th>
-                                                    <th class="action-col">{{'hide-show' | translate}}</th>
-                                                    <th class="index-col">Biểu tượng</th>
-                                                    <th>Mô tả</th>
-                                                    <th style="width: 15%">{{'global_created-date' | translate}}</th>
-                                                </tr>
-                                            </thead>
-                                            <tbody>
-                                                <tr *ngFor="let icon of icons | slice: (page-1) * pageSize : page * pageSize">
-                                                    <td class="text-center">
-                                                        <button class="btn btn-action" title="{{'global_edit' | translate}}"
-                                                            (click)="editIcon(icon.id)"><span class="mdi mdi-pencil text-primary"></span></button>
-                                                        <button class="btn btn-action" title="{{'global_delete' | translate}}"
-                                                            (click)="deleteIcon(icon.id)"><span class="mdi mdi-delete text-danger"></span></button>
-                                                    </td>
-                                                    <td class="text-center pointerShowHide" *ngIf="icon.show == 0" (click)="showHideIcon(icon.id)"><span class="mdi mdi-eye-off text-danger"></span></td>
-                                                    <td class="text-center pointerShowHide" *ngIf="icon.show == 1" (click)="showHideIcon(icon.id)"><span class="mdi mdi-eye text-success"></span></td>
-                                                    <td class="text-center"><img [src]="icon?.path" alt="{{icon.description}}"></td>
-                                                    <td>{{icon.description}}</td>
-                                                    <td class="text-center">{{icon.createdAt}}</td>
-                                                </tr>
-                                            </tbody>
-                                        </table>
-                                    </perfect-scrollbar>
-                                    <div class="mt-2" *ngIf="icons.length == 0">
-                                        <em class="not-found-content">{{'global_not-found' | translate}}</em>
-                                    </div>
-                                    <ngb-pagination [(page)]="page" [pageSize]="pageSize" [collectionSize]="icons.length" [boundaryLinks]="true"
-                                    aria-label="Default pagination" class="pt-1 pagination-rounded d-flex justify-content-end" [maxSize]="5"
-                                    [rotate]="true" [ellipses]="false" *ngIf="icons.length > 0"></ngb-pagination>
-                                </div>
-                            </ng-template>
-                        </ngb-tab>
-                        <ngb-tab id="iconReportTab">
-                            <ng-template ngbTabTitle>
-                                Biểu tượng báo cáo
-                            </ng-template>
-                            <ng-template ngbTabContent>
-                                <div class="title">
-                                    <span>&nbsp;</span>
-                                </div>
-                                <div class="col-12 text-right">
-                                    <span class="badge---badge-success"><strong class="font-8">{{'global_amount' | translate }} : {{reports.length}}</strong></span>
-                                </div>       
-                                <div class="table-responsive">
-                                    <perfect-scrollbar class="scrollView" [config]="scrollbarConfig" style="height: calc(100vh - 17em);" *ngIf="reports.length > 0">
-                                        <table class="table table-hover">
-                                            <thead class="header-table-fix">
-                                                <tr class="text-center">
-                                                    <th class="action-col">{{'global_action' | translate}}</th>
-                                                    <th class="index-col">Biểu tượng</th>
-                                                    <th>Báo cáo</th>
-                                                </tr>
-                                            </thead>
-                                            <tbody>
-                                                <tr *ngFor="let report of reports">
-                                                    <td class="text-center">
-                                                        <button class="btn btn-action" title="{{'global_edit' | translate}}" (click)="editReport(report.id)"><span class="mdi mdi-pencil text-primary"></span></button>
-                                                    </td>
-                                                    <td class="text-center"><img *ngIf="report.icon" [src]="report?.icon?.path" alt="{{report.name}}"></td>
-                                                    <td>{{report.name}}</td>
-                                                </tr>
-                                            </tbody>
-                                        </table>
-                                    </perfect-scrollbar>
-                                    <div class="mt-2" *ngIf="reports.length == 0">
-                                        <em class="not-found-content">{{'global_not-found' | translate}}</em>
-                                    </div>
-                                </div>
-
-                            </ng-template>
-                        </ngb-tab>
-                    </ngb-tabset>
-
-
+                  <div class="group-right-items row">
+                    <button class="btn btn-primary" (click)="createIcon()">
+                      <em class="mdi mdi-plus"></em> Thêm biểu tượng
+                    </button>
+                  </div>
                 </div>
-            </div>
+
+                <form class="form pl-5 pr-5">
+                  <div class="row">
+                    <label
+                      for="type"
+                      class="align-self-center col-form-p col-lg-2 col-md-3 font-weight-bold pt-2"
+                      >Loại:</label
+                    >
+                    <div class="col-lg-8 col-md-7">
+                      <select
+                        class="form-control custom-select"
+                        style="
+                          padding-right: 1.375rem !important;
+                          padding-left: 1.375rem !important;
+                        "
+                        (change)="onTypeChange($event.target.value)"
+                        [value]="type"
+                      >
+                        <option value="">(Tất cả)</option>
+                        <option value="1">Báo cáo</option>
+                        <option value="2">Chỉ tiêu</option>
+                      </select>
+                    </div>
+                  </div>
+
+                  <div class="row">
+                    <label
+                      for="reportId"
+                      class="align-self-center col-form-p col-lg-2 col-md-3 font-weight-bold pt-2"
+                      >Báo cáo:</label
+                    >
+                    <div class="col-lg-8 col-md-7">
+                      <select
+                        class="form-control custom-select"
+                        style="
+                          padding-right: 1.375rem !important;
+                          padding-left: 1.375rem !important;
+                        "
+                        (change)="onReportIdChange($event.target.value)"
+                        [value]="reportId"
+                      >
+                        <option value="">(Tất cả)</option>
+                        <option
+                          *ngFor="let report of reports"
+                          [value]="report.reportId"
+                          [selected]="report.reportId === reportId"
+                        >
+                          {{ report.name }}
+                        </option>
+                      </select>
+                    </div>
+                  </div>
+                </form>
+
+                <div class="col-12 text-right">
+                  <span class="badge---badge-success"
+                    ><strong class="font-8"
+                      >{{ 'global_amount' | translate }} :
+                      {{ icons.length }}</strong
+                    ></span
+                  >
+                </div>
+                <div class="table-responsive">
+                  <perfect-scrollbar
+                    class="scrollView"
+                    [config]="scrollbarConfig"
+                    style="height: calc(100vh - 27.5em)"
+                    *ngIf="icons.length > 0"
+                  >
+                    <table class="table table-hover">
+                      <thead class="header-table-fix">
+                        <tr class="text-center">
+                          <th class="action-col">
+                            {{ 'global_action' | translate }}
+                          </th>
+                          <th class="action-col">
+                            {{ 'hide-show' | translate }}
+                          </th>
+                          <th class="index-col">Biểu tượng</th>
+                          <th>Mô tả</th>
+                          <th style="width: 15%">
+                            {{ 'global_created-date' | translate }}
+                          </th>
+                        </tr>
+                      </thead>
+                      <tbody>
+                        <tr
+                          *ngFor="
+                            let icon of icons
+                              | slice : (page - 1) * pageSize : page * pageSize
+                          "
+                        >
+                          <td class="text-center">
+                            <button
+                              class="btn btn-action"
+                              title="{{ 'global_edit' | translate }}"
+                              (click)="editIcon(icon.id)"
+                            >
+                              <span class="mdi mdi-pencil text-primary"></span>
+                            </button>
+                            <button
+                              class="btn btn-action"
+                              title="{{ 'global_delete' | translate }}"
+                              (click)="deleteIcon(icon.id)"
+                            >
+                              <span class="mdi mdi-delete text-danger"></span>
+                            </button>
+                          </td>
+                          <td
+                            class="text-center pointerShowHide"
+                            *ngIf="icon.show == 0"
+                            (click)="showHideIcon(icon.id)"
+                            title="{{ 'global_show_min' | translate }} biểu tượng"
+                          >
+                            <span class="mdi mdi-eye-off text-danger"></span>
+                          </td>
+                          <td
+                            class="text-center pointerShowHide"
+                            *ngIf="icon.show == 1"
+                            (click)="showHideIcon(icon.id)"
+                            title="{{ 'global_hide_min' | translate }} biểu tượng"
+                          >
+                            <span class="mdi mdi-eye text-success"></span>
+                          </td>
+                          <td class="text-center">
+                            <img
+                              [src]="icon?.path"
+                              alt="{{ icon.description }}"
+                            />
+                          </td>
+                          <td>{{ icon.description }}</td>
+                          <td class="text-center">{{ icon.createdAt }}</td>
+                        </tr>
+                      </tbody>
+                    </table>
+                  </perfect-scrollbar>
+                  <div class="mt-2" *ngIf="icons.length == 0">
+                    <em class="not-found-content">{{
+                      'global_not-found' | translate
+                    }}</em>
+                  </div>
+                  <ngb-pagination
+                    [(page)]="page"
+                    [pageSize]="pageSize"
+                    [collectionSize]="icons.length"
+                    [boundaryLinks]="true"
+                    aria-label="Default pagination"
+                    class="pt-1 pagination-rounded d-flex justify-content-end"
+                    [maxSize]="5"
+                    [rotate]="true"
+                    [ellipses]="false"
+                    *ngIf="icons.length > 0"
+                  ></ngb-pagination>
+                </div>
+              </ng-template>
+            </ngb-tab>
+            <ngb-tab id="iconReportTab">
+              <ng-template ngbTabTitle> Biểu tượng báo cáo </ng-template>
+              <ng-template ngbTabContent>
+                <div class="title">
+                  <span>&nbsp;</span>
+                </div>
+                <div class="col-12 text-right">
+                  <span class="badge---badge-success"
+                    ><strong class="font-8"
+                      >{{ 'global_amount' | translate }} :
+                      {{ reports.length }}</strong
+                    ></span
+                  >
+                </div>
+                <div class="table-responsive">
+                  <perfect-scrollbar
+                    class="scrollView"
+                    [config]="scrollbarConfig"
+                    style="height: calc(100vh - 17em)"
+                    *ngIf="reports.length > 0"
+                  >
+                    <table class="table table-hover">
+                      <thead class="header-table-fix">
+                        <tr class="text-center">
+                          <th class="action-col">
+                            {{ 'global_action' | translate }}
+                          </th>
+                          <th class="index-col">Biểu tượng</th>
+                          <th>Báo cáo</th>
+                        </tr>
+                      </thead>
+                      <tbody>
+                        <tr *ngFor="let report of reports">
+                          <td class="text-center">
+                            <button
+                              class="btn btn-action"
+                              title="{{ 'global_edit' | translate }}"
+                              (click)="editReport(report.id)"
+                            >
+                              <span class="mdi mdi-pencil text-primary"></span>
+                            </button>
+                          </td>
+                          <td class="text-center">
+                            <img
+                              *ngIf="report.icon"
+                              [src]="report?.icon?.path"
+                              alt="{{ report.name }}"
+                            />
+                          </td>
+                          <td>{{ report.name }}</td>
+                        </tr>
+                      </tbody>
+                    </table>
+                  </perfect-scrollbar>
+                  <div class="mt-2" *ngIf="reports.length == 0">
+                    <em class="not-found-content">{{
+                      'global_not-found' | translate
+                    }}</em>
+                  </div>
+                </div>
+              </ng-template>
+            </ngb-tab>
+          </ngb-tabset>
         </div>
+      </div>
     </div>
+  </div>
 </div>
 
-<app-icon-create-modal (onSubmitSuccess)="handleSubmitSuccess($event)"></app-icon-create-modal>
+<app-icon-create-modal
+  (onSubmitSuccess)="handleSubmitSuccess($event)"
+></app-icon-create-modal>
 <app-icon-select-modal></app-icon-select-modal>
-<confirm-modal (onClick)="submitIconDelete($event)" [title]="title" [content]="subTitle" [type]="modalType"></confirm-modal>
+<confirm-modal
+  (onClick)="submitIconDelete($event)"
+  [title]="title"
+  [content]="subTitle"
+  [type]="modalType"
+></confirm-modal>
