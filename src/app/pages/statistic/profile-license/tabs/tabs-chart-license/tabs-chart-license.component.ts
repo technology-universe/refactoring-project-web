@@ -138,7 +138,7 @@ export class TabsChartLicenseComponent implements OnInit {
         },
         legend: {
           display: true,
-          position: 'right',
+          position: 'top',
           labels: {
             boxWidth: 10,
             usePointStyle: true,
