@@ -55,6 +55,17 @@ export class DocumentService {
     return this.http.get(url);
   }
 
+  listPagingAdmstrDocsByAdmstrProcedCode(pageSize: number, page: number, sort: string, sortBy: string, searchKey: string, urlJoint: string) {
+    var url = `${this.pbApiUrl}${BusiProcConstant.LIST_PAGING_DOCUMENT_SIZE_BY_ADMSTR_PROCED_CODE}${urlJoint}`
+      .replace("{page}", "" + page)
+      .replace("{sort}", sort)
+      .replace("{sortBy}", sortBy)
+      .replace("{searchKey}", searchKey)
+      .replace("{pageSize}", "" + pageSize);
+    url = url.replace(/&+/g, '&')
+    return this.http.get(url);
+  }
+
   getDocsByID(id: string) {
     const url = `${this.pbApiUrl}${BusiProcConstant.CRUD_DOCUMENT}`
       .replace("{id}", id);
@@ -70,9 +81,9 @@ export class DocumentService {
   exportExcelProcessingStatus(id: string) {
     const url = `${this.pbApiUrl}${BusiProcConstant.LIST_PROC_STEP_DOCID_EXCEL}`
       .replace("{documentId}", id);
-    return this.http.get(url, { responseType: 'blob' }); 
+    return this.http.get(url, { responseType: 'blob' });
   }
-  
+
   setProcessStatusDocsStepById(id: string) {
     const url = `${this.pbApiUrl}${BusiProcConstant.UPDATE_PROC_STEP_PROCESS_STATUS_DOCID}`.replace('{id}', id);
     return this.http.put(url, null);
@@ -347,7 +358,7 @@ export class DocumentService {
       .replace('{procStepEFormId}', id)
     return this.http.get(url);
   }
-    
+
   downloadProcStepEform(url: string): Observable<Blob> {
     return this.http.get(url, {
       responseType: "blob"
@@ -388,7 +399,7 @@ export class DocumentService {
     const url = `${this.pbApiUrl}${BusiProcConstant.GET_EFORM_PATH}/${path}`;
     return url;
     // return this.http.get(url);
-    
+
   }
   checkDataCallApiRecordPBDoc(data) {
     var url = "";
