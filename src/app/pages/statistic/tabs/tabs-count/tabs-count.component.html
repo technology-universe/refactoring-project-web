@@ -62,7 +62,7 @@
               <ng-container *ngIf="id === dataTableGenerateAll.length - 1">
                 <!-- Total Row -->
                 <td *ngFor="let col of row" class="text-center p-2">
-                  {{ !col.hasOwnProperty('value') ? col : col.value }}
+                  {{ !col?.hasOwnProperty('value') ? col : col.value }}
                 </td>
               </ng-container>
               <ng-container *ngIf="id !== dataTableGenerateAll.length - 1">
@@ -71,7 +71,7 @@
                   class="text-center p-2 cursor-pointer"
                   (click)="handleViewDetailStatistic(col)"
                 >
-                  {{ !col.hasOwnProperty('value') ? col : col.value }}
+                  {{ !col?.hasOwnProperty('value') ? col : col.value }}
                 </td>
               </ng-container>
             </tr>
@@ -115,18 +115,18 @@
               <ng-container *ngIf="id === dataTableGenerateAll.length - 1">
                 <!-- Total Row -->
                 <td *ngFor="let col of row" class="text-center p-2">
-                  {{ !col.hasOwnProperty('value') ? col : col.value }}
+                  {{ !col?.hasOwnProperty('value') ? col : col.value }}
                 </td>
               </ng-container>
               <ng-container *ngIf="id !== dataTableGenerateAll.length - 1">
                 <td
                   *ngFor="let col of row"
                   class="text-center p-2 {{
-                    !col.hasOwnProperty('value') ? '' : 'cursor-pointer'
+                    !col?.hasOwnProperty('value') ? '' : 'cursor-pointer'
                   }}"
                   (click)="handleViewDetailStatistic(col)"
                 >
-                  {{ !col.hasOwnProperty('value') ? col : col.value }}
+                  {{ !col?.hasOwnProperty('value') ? col : col.value }}
                 </td>
               </ng-container>
             </tr>

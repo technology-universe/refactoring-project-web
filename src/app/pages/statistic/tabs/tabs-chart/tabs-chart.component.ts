@@ -438,7 +438,7 @@ export class TabsChartComponent implements OnInit {
     if (this.barChartLabels.length == 0 || data.length == 0) return;
 
     this.myCharts = new Chart('myChart', {
-      type: 'bar',
+      type: 'horizontalBar',
       options: {
         responsive: true,
         maintainAspectRatio: false,
@@ -468,7 +468,7 @@ export class TabsChartComponent implements OnInit {
         },
       },
       data: {
-        labels: this.barChartLabels,
+        labels: this.barChartLabels.map(label => label?.match(/.{1,30}(?:\s|$)/g)),
         datasets: data,
       },
 
@@ -481,7 +481,7 @@ export class TabsChartComponent implements OnInit {
     }
     if (this.barChartLabels.length == 0 || this.barChartData.length == 0) return;
     this.myCharts = new Chart('myChart', {
-      type: 'bar',
+      type: 'horizontalBar',
       options: {
         responsive: true,
         maintainAspectRatio: false,
@@ -513,7 +513,7 @@ export class TabsChartComponent implements OnInit {
         }
       },
       data: {
-        labels: this.barChartLabels,
+        labels: this.barChartLabels.map(label => label?.match(/.{1,30}(?:\s|$)/g)),
         datasets: [{
           data: this.barChartData,
           backgroundColor: backGroundColor,

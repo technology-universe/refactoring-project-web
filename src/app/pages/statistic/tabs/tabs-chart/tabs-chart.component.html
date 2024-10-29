@@ -31,11 +31,17 @@
     </div>
     <div>
       <div
-        class="chartBox"
+        class="chartBox pr-2"
         [style]="{
           height:
-            (dataChartGenerateAll.length * 14 > 300
-              ? dataChartGenerateAll.length * 14
+            ((dataChartGenerateAll?.length > 0
+              ? dataChartGenerateAll.length
+              : barChartLabels.length) *
+              14 >
+            300
+              ? (dataChartGenerateAll?.length > 0
+                  ? dataChartGenerateAll.length
+                  : barChartLabels.length) * 14
               : 300) + 'px'
         }"
       >
