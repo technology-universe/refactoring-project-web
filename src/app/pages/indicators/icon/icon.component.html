@@ -148,7 +148,9 @@
                             class="text-center pointerShowHide"
                             *ngIf="icon.show == 0"
                             (click)="showHideIcon(icon.id)"
-                            title="{{ 'global_show_min' | translate }} biểu tượng"
+                            title="{{
+                              'global_show_min' | translate
+                            }} biểu tượng"
                           >
                             <span class="mdi mdi-eye-off text-danger"></span>
                           </td>
@@ -156,13 +158,21 @@
                             class="text-center pointerShowHide"
                             *ngIf="icon.show == 1"
                             (click)="showHideIcon(icon.id)"
-                            title="{{ 'global_hide_min' | translate }} biểu tượng"
+                            title="{{
+                              'global_hide_min' | translate
+                            }} biểu tượng"
                           >
                             <span class="mdi mdi-eye text-success"></span>
                           </td>
                           <td class="text-center">
                             <img
+                              *ngIf="icon?.path"
                               [src]="icon?.path"
+                              alt="{{ icon?.description }}"
+                            />
+                            <img
+                              *ngIf="!icon?.path"
+                              src="{{ apiUrl + folder + icon.id }}"
                               alt="{{ icon.description }}"
                             />
                           </td>
@@ -235,10 +245,20 @@
                             </button>
                           </td>
                           <td class="text-center">
-                            <img
+                            <!-- <img
                               *ngIf="report.icon"
                               [src]="report?.icon?.path"
                               alt="{{ report.name }}"
+                            /> -->
+                            <img
+                              *ngIf="report?.icon?.path"
+                              [src]="report?.icon?.path"
+                              alt="{{ report?.icon?.description }}"
+                            />
+                            <img
+                              *ngIf="!report?.icon?.path"
+                              src="{{ apiUrl + folder + report?.icon?.id }}"
+                              alt="{{ report?.icon?.description }}"
                             />
                           </td>
                           <td>{{ report.name }}</td>

@@ -64,7 +64,16 @@
                 (click)="onIconSelect($event, icon.id)"
               >
                 <div class="dropdownTree_img">
-                  <img src="{{ icon.path }}" alt="{{ icon.description }}" />
+                  <img
+                    *ngIf="icon?.path"
+                    [src]="icon?.path"
+                    alt="{{ icon?.description }}"
+                  />
+                  <img
+                    *ngIf="!icon?.path"
+                    src="{{ apiUrl + folder + icon.id }}"
+                    alt="{{ icon.description }}"
+                  />
                 </div>
                 {{ icon.description }}
               </div>

@@ -146,6 +146,7 @@ export class Report2Component implements OnInit {
 				name: jsonNode.name,
 				description: jsonNode.description,
 				iconId: jsonNode.iconId,
+				iconPath: jsonNode.iconPath,
 
 				valueUnitId: jsonNode.valueUnitId,
 				valueUnitName: jsonNode.valueUnitName,

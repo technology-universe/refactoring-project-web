@@ -206,6 +206,12 @@
                 >
                   <div class="dropdownTree_img">
                     <img
+                      *ngIf="icon?.path"
+                      [src]="icon?.path"
+                      alt="{{ icon?.description }}"
+                    />
+                    <img
+                      *ngIf="!icon?.path"
                       src="{{ apiUrl + folder + icon.id }}"
                       alt="{{ icon.description }}"
                     />
