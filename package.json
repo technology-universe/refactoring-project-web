@@ -44,7 +44,6 @@
     "chartjs-plugin-datalabels": "^0.6.0",
     "compass-mixins": "^0.12.10",
     "crypto-js": "^4.0.0",
-    "csdl-congthuong-binhduong": "file:",
     "exceljs": "^1.12.0",
     "file-saver": "^2.0.5",
     "font-awesome": "^4.7.0",
