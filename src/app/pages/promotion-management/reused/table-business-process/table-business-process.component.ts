@@ -95,7 +95,7 @@ export class TableBusinessProcessComponent implements OnInit {
 		url.queryParams = {};
 		let arrData = url.toString();
 
-		arrData = arrData.replace("/major-handling/", "");
+		arrData = arrData.replace("/promotion-management/", "");
 		this.pageDetail = arrData;
 		arrData = arrData.replace("-", "_");
 
@@ -115,7 +115,7 @@ export class TableBusinessProcessComponent implements OnInit {
 			this.nameTab1 = "document-not-process";
 			this.nameTab2 = "document-have-handle";
 			this.assignee = "document_received_person"; // "document--department-leader"; // "Lãnh Đạo Phòng"
-			localStorage.removeItem("major-handling-tab");
+			localStorage.removeItem("promotion-management-tab");
 		}
 		if (this.baseStepCode == "DOC_CHECK") {
 			this.nameTab1 = "document-unchecked";
@@ -265,7 +265,7 @@ export class TableBusinessProcessComponent implements OnInit {
 
 	detail(id) {
 		this.routerService.navigate(
-			[`major-handling/${this.pageDetail}`, id, "general-information"],
+			[`promotion-management/${this.pageDetail}`, id, "general-information"],
 			{ queryParams: {} }
 		);
 	}
@@ -328,7 +328,7 @@ export class TableBusinessProcessComponent implements OnInit {
 
 	unassigned() {
 
-		localStorage.removeItem("major-handling-tab");
+		localStorage.removeItem("promotion-management-tab");
 		this.page = 1;
 		this.currentTab = "unassigned";
 		this.stepCode = `&currBaseStepCode=${this.baseStepCode}&assigneeId=${this.userId}`;
@@ -337,19 +337,19 @@ export class TableBusinessProcessComponent implements OnInit {
 	assigned() {
 
 		if (this.baseStepCode == "DOC_ASSIGN") {
-			localStorage.setItem("major-handling-tab", "");
+			localStorage.setItem("promotion-management-tab", "");
 		}
 		if (this.baseStepCode == "DOC_HANDLE") {
-			localStorage.setItem("major-handling-tab", "EDITING_NONE");
+			localStorage.setItem("promotion-management-tab", "EDITING_NONE");
 		}
 		if (this.baseStepCode == "DOC_CHECK") {
-			localStorage.setItem("major-handling-tab", "");
+			localStorage.setItem("promotion-management-tab", "");
 		}
 		if (this.baseStepCode == "DOC_APPROVE") {
-			localStorage.setItem("major-handling-tab", "EDITING_NONE");
+			localStorage.setItem("promotion-management-tab", "EDITING_NONE");
 		}
 		if (this.baseStepCode == "DOC_RETURN") {
-			localStorage.setItem("major-handling-tab", "");
+			localStorage.setItem("promotion-management-tab", "");
 		}
 		this.page = 1;
 		this.currentTab = "assigned";

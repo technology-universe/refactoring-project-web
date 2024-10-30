@@ -15,7 +15,7 @@ import {
 import { CacheConst } from '@app/core/constant/AnyConstant';
 import { Base64 } from '@app/core/lib/encode';
 import { formatDate } from '@angular/common';
-import { Assign } from '@app/pages/major-handling/shared/models/document.model';
+import { Assign } from '@app/pages/promotion-management/shared/models/document.model';
 import { ModalSize } from '@app/shared/enums/modal-size.enum';
 
 @Component({

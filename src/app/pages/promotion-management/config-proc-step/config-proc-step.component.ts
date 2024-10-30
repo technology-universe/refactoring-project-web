@@ -9,7 +9,7 @@ import { ConfirmModalComponent } from '@reused/confirm-modal/confirm-modal.compo
 import {
   ProcStepModel,
   ProcStepLinkModel,
-} from '@app/pages/major-handling/shared/models/bp.model';
+} from '@app/pages/promotion-management/shared/models/bp.model';
 import { LayerListService } from '@app/core/services/layerlist/layerlist.service';
 import { BasicService } from '@app/core/services/basic/basic.service';
 import { Basic } from '@app/core/lib/basic';

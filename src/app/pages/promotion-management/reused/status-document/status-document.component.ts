@@ -2,8 +2,8 @@ import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
 import { AuthService } from '@app/core/services/auth/auth.service';
 import { ApiReturnModel } from '@app/shared/models/global.model';
 import { ToastrService } from 'ngx-toastr';
-import { statisticPBDoc } from '@app/pages/major-handling/shared/models/document.model';
-import { DocumentService } from '@app/pages/major-handling/shared/services/document.service';
+import { statisticPBDoc } from '@app/pages/promotion-management/shared/models/document.model';
+import { DocumentService } from '@app/pages/promotion-management/shared/services/document.service';
 import { TranslateService } from '@ngx-translate/core';
 
 @Component({
@@ -17,7 +17,7 @@ export class StatusDocumentComponent implements OnInit {
   constructor(
     public authService: AuthService,
     public toast: ToastrService,
-    public translate: TranslateService, 
+    public translate: TranslateService,
     private documentService: DocumentService
   ) { }
 
@@ -49,7 +49,7 @@ export class StatusDocumentComponent implements OnInit {
       }
     }, error => {
       this.toast.error(error.message);
-      
+
     })
   }
   genderDataHeader(cri, data) {

@@ -33,7 +33,7 @@ export class StatusDocIdComponent implements OnInit {
   }
   checkUrl() {
     let url = this.routerService.url;
-    url = url.replace('/major-handling/', "");
+    url = url.replace('/promotion-management/', "");
     url = url.replace('-', "_");
 
     let arr = url.split('?');

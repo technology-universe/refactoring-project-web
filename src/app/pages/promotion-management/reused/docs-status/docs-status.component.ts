@@ -14,7 +14,7 @@ import { TranslateService } from '@ngx-translate/core';
 export class DocsStatusComponent implements OnInit {
   header: any;
 
-  constructor( public authService: AuthService, public toast: ToastrService, private documentService: DocumentService, public translate: TranslateService ) { 
+  constructor( public authService: AuthService, public toast: ToastrService, private documentService: DocumentService, public translate: TranslateService ) {
 
   }
 
@@ -28,7 +28,7 @@ export class DocsStatusComponent implements OnInit {
       toDate: null,
       departmentCode: null,
       criteriaCode: "status",
-      admstrProcedCode: null, 
+      admstrProcedCode: "6471,6469,6466,5870,6467,6472",
     }
     this.getAPIDoc(data);
 

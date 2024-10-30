@@ -6,7 +6,7 @@ import { ApiReturnModel, ChangeURLModel, ListPagingModel } from '@app/shared/mod
 import { LayerFieldsModel } from '@app/shared/models/layerlist.model';
 import { PerfectScrollbarConfigInterface } from 'ngx-perfect-scrollbar';
 import { ToastrService } from 'ngx-toastr';
-import { AdmstrDocModel } from '@app/pages/major-handling/shared/models/document.model';
+import { AdmstrDocModel } from '@app/pages/promotion-management/shared/models/document.model';
 import { DocumentService } from '../shared/services/document.service';
 import { TranslateService } from '@ngx-translate/core';
 import { animate, style, transition, trigger } from '@angular/animations';
@@ -169,7 +169,7 @@ export class DocumentManagementComponent implements OnInit {
 
 
   selectCert(id, idx) {
-    this.routerService.navigate(['major-handling/m-document-management', id,'general-information']);
+    this.routerService.navigate(['promotion-management/m-document-management', id,'general-information']);
   }
 
   getData() {

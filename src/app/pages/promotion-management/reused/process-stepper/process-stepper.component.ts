@@ -20,7 +20,7 @@ export class ProcessStepperComponent implements OnInit {
     public authService: AuthService,
     private bpService: BPService,
     public toast: ToastrService,
-    public translate: TranslateService, 
+    public translate: TranslateService,
     private routerService: Router,
     public activatedRoute: ActivatedRoute,
   ) { }
@@ -32,7 +32,7 @@ export class ProcessStepperComponent implements OnInit {
 
   checkUrl() {
     let url = this.routerService.url;
-    url = url.replace('/major-handling/', "");
+    url = url.replace('/promotion-management/', "");
     url = url.replace('-', "_");
 
     let arr = url.split('?');

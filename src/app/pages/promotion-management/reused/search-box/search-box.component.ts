@@ -4,8 +4,8 @@ import { AuthService } from '@app/core/services/auth/auth.service';
 import { ApiReturnModel } from '@app/shared/models/global.model';
 import * as moment from 'moment';
 import { ToastrService } from 'ngx-toastr';
-import { department, formOfSubm } from '@app/pages/major-handling/shared/models/document.model';
-import { DocumentService } from '@app/pages/major-handling/shared/services/document.service';
+import { department, formOfSubm } from '@app/pages/promotion-management/shared/models/document.model';
+import { DocumentService } from '@app/pages/promotion-management/shared/services/document.service';
 import { TranslateService } from '@ngx-translate/core';
 
 @Component({
@@ -51,9 +51,9 @@ export class SearchBoxDocumentComponent implements OnInit {
     public authService: AuthService,
     public toast: ToastrService,
     private documentService: DocumentService,
-    public translate: TranslateService, 
+    public translate: TranslateService,
 
-    
+
   ) {
     this.actionFormGroup = new FormGroup({
       unit: new FormControl({value: 'Sở công thương', disabled: true}),
@@ -227,7 +227,7 @@ export class SearchBoxDocumentComponent implements OnInit {
       }
     }, error => {
       this.toast.error(error.message);
-      
+
     })
   }
   onChangeDistrict(event) {
@@ -247,7 +247,7 @@ export class SearchBoxDocumentComponent implements OnInit {
         }
       }, error => {
         this.toast.error(error.message);
-        
+
       })
     }
   }
@@ -262,7 +262,7 @@ export class SearchBoxDocumentComponent implements OnInit {
       }
     }, error => {
       this.toast.error(error.message);
-      
+
     })
   }
   onChangeWard(event) {
@@ -294,7 +294,7 @@ export class SearchBoxDocumentComponent implements OnInit {
       }
     }, error => {
       this.toast.error(error.message);
-      
+
     })
   }
 }

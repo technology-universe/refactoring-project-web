@@ -10,7 +10,7 @@ import {
   CreateUserBPPermissionModel,
 } from '@shared/models/user-permission.model';
 import { Constant } from '@core/constant/AnyConstant';
-import { BaseStepModel } from '@app/pages/major-handling/shared/models/bp.model';
+import { BaseStepModel } from '@app/pages/promotion-management/shared/models/bp.model';
 import { ConfigModalComponent } from './config-modal/config-modal.component';
 import { ConfirmModalComponent } from '@reused/confirm-modal/confirm-modal.component';
 import { UsersModel } from '@app/pages/system-management/shared/models/user.model';

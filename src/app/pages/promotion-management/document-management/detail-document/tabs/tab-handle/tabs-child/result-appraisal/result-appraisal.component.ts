@@ -102,7 +102,7 @@ export class ResultAppraisalComponent implements OnInit {
       this.documentId = params.id;
       // this.activeTab = params.id2;
     });
-    this.isEditingNone = (localStorage.getItem("major-handling-tab") === "EDITING_NONE");
+    this.isEditingNone = (localStorage.getItem("promotion-management-tab") === "EDITING_NONE");
   }
 
   ngOnInit(): void {
