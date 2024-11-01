@@ -117,6 +117,14 @@ export class RegisterComponent implements OnInit {
   //register new acc
   onSubmit() {
     const form = this.registerFormGroup.value;
+
+    if (this.isWeakPassword(form)) {
+      this._toastrService.error(
+        'Mật khẩu không hợp lệ. Mật khẩu không được chứa thông tin trùng với dữ liệu của các trường dữ liệu khác hoặc có chứa dãy số đi liền nhau'
+      );
+      return;
+    }
+
     let registerData = {
       username: form.username.toLowerCase(),
       password: this.authService.encryptedPassword(form.password),
@@ -238,5 +246,68 @@ export class RegisterComponent implements OnInit {
         this._toastrService.error(error.message);
       }
     );
+  }
+
+  isWeakPassword(
+    value: any
+  ) {
+    const password = value.password?.toLowerCase();
+    const username = value.username?.toLowerCase();
+    const firstName = value.firstName?.toLowerCase();
+    const lastName = value.lastName?.toLowerCase();
+    const email = value.email?.toLowerCase();
+    const phone = value.phone?.toLowerCase();
+
+    if (password) {
+      const isInvalidPassword = [
+        '012',
+        '123',
+        '234',
+        '345',
+        '456',
+        '567',
+        '678',
+        '789',
+        '987',
+        '876',
+        '765',
+        '654',
+        '543',
+        '432',
+        '321',
+        '210',
+      ].some((num) => password.includes(num));
+      if (isInvalidPassword) {
+        this.registerFormGroup.controls.password.setErrors({
+          weakPassword: true,
+        });
+        return true;
+      }
+
+      const weakPassword =
+        (isInvalidPassword &&
+          username &&
+          username.length > 2 &&
+          (password.includes(username) || username.includes(password))) ||
+        (firstName &&
+          firstName.length > 2 &&
+          (password.includes(firstName) || firstName.includes(password))) ||
+        (lastName &&
+          lastName.length > 2 &&
+          (password.includes(lastName) || lastName.includes(password))) ||
+        (email &&
+          email.length > 2 &&
+          (password.includes(email) || email.includes(password))) ||
+        (phone &&
+          phone.length > 2 &&
+          (password.includes(phone) || phone.includes(password)));
+      if (weakPassword) {
+        this.registerFormGroup.controls.password.setErrors({
+          weakPassword: weakPassword,
+        });
+        return true;
+      }
+    }
+    return false;
   }
 }

@@ -282,7 +282,7 @@
     "auth_email-require": "Vui lòng nhập Email",
     "auth_phone-require": "Vui lòng nhập số điện thoại",
     "auth_username-invalid": "Tài khoản chứa tối thiểu 3 ký tự, tối đa 30 ký tự, bắt đầu bằng chữ và chỉ chứa chữ (bao gồm in hoa và thường), số và các ký tự '_', '-'",
-    "auth_password-invalid": "Mật khẩu phải có ít nhất 8 ký tự và phải chứa ít nhất một chữ hoa, một chữ thường, một số và một ký tự đặc biệt",
+    "auth_password-invalid": "Mật khẩu phải có độ dài ít nhất 8 ký tự và phải chứa ít nhất 1 ký tự thường, 1 ký tự in hoa, 1 chữ số và 1 ký tự đặc biệt",
     "auth_email-invalid": "Email không hợp lệ",
     "auth_phone-invalid": "Số điện thoại không hợp lệ (Gợi ý: Số điện thoại phải bắt đầu bằng đầu số 0 hoặc +84 và có độ dài 10-11 ký tự)",
 
@@ -1547,7 +1547,7 @@
     "validate-username-mail-phone_require": "Vui lòng nhập vào Tài khoản hoặc Số điện thoại hoặc Email",
     "validate-username_invalid": "Tài khoản chứa tối thiểu 3 ký tự, tối đa 30 ký tự, bắt đầu bằng chữ và chỉ chứa chữ (bao gồm in hoa và thường), số và các ký tự '_', '-', '.'",
     "validate-password_require": "Vui lòng nhập vào Mật khẩu",
-    "validate-password_invalid": "Mật khẩu phải có ít nhất 8 ký tự và phải chứa ít nhất một chữ hoa, một chữ thường, một số và một ký tự đặc biệt",
+    "validate-password_invalid": "Mật khẩu phải có độ dài ít nhất 8 ký tự và phải chứa ít nhất 1 ký tự thường, 1 ký tự in hoa, 1 chữ số và 1 ký tự đặc biệt",
     "validate-phone_require": "Vui lòng nhập vào Số điện thoại",
     "validate-phone_invalid": "Số điện thoại không hợp lệ (Gợi ý: Số điện thoại phải bắt đầu bằng đầu số 0 hoặc +84 và có độ dài 10-11 ký tự)",
     "validate-secondphone_require": "Vui lòng nhập vào Số điện thoại khác",

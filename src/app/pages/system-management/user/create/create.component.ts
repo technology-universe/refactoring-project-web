@@ -6,8 +6,12 @@ import { ApiReturnModel } from '@shared/models/global.model';
 import { TranslateService } from '@ngx-translate/core';
 import { Validator } from '@core/lib/validator';
 import { UserService } from '../../shared/services/user.service';
-import { UsersModel, CreateUserModel, UpdateUserModel } from '../../shared/models/user.model';
-import { RoleModel } from "@shared/models/auth.model";
+import {
+  UsersModel,
+  CreateUserModel,
+  UpdateUserModel,
+} from '../../shared/models/user.model';
+import { RoleModel } from '@shared/models/auth.model';
 import { ChangeAvatarModalComponent } from '@reused/change-avatar-modal/change-avatar-modal.component';
 import { RoleInfoModalComponent } from '@reused/role-info-modal/role-info-modal.component';
 import { Basic } from '@app/core/lib/basic';
@@ -19,7 +23,7 @@ import { RestrictStatusType } from '@app/shared/enums/restrict-status-type.enum'
 @Component({
   selector: 'app-create',
   templateUrl: './create.component.html',
-  styleUrls: ['./create.component.scss']
+  styleUrls: ['./create.component.scss'],
 })
 export class CreateComponent implements OnInit {
   userDetail: UsersModel;
@@ -27,7 +31,7 @@ export class CreateComponent implements OnInit {
   //show/hide pass
   isShowPassword: boolean = false;
   //check url
-  activeUrl: string = "";
+  activeUrl: string = '';
   isCreatePage: boolean;
   //form
   actionFormGroup: FormGroup;
@@ -37,24 +41,31 @@ export class CreateComponent implements OnInit {
   listDepartments: RoleModel[] = [];
   //date to check birthday
   today: Date = new Date();
-   //change avt modal
-   @ViewChild(ChangeAvatarModalComponent) changeAvtModal;
-   //role infor modal
-   @ViewChild(RoleInfoModalComponent) roleInforModal;
-   isPOCEnvironment: boolean = false;
+  //change avt modal
+  @ViewChild(ChangeAvatarModalComponent) changeAvtModal;
+  //role infor modal
+  @ViewChild(RoleInfoModalComponent) roleInforModal;
+  isPOCEnvironment: boolean = false;
 
-  constructor(public authService: AuthService, public toast: ToastrService, public translate: TranslateService, private userService: UserService,
-    private routerService: Router, public activatedRoute: ActivatedRoute, public basicService: BasicService) { 
-    this.activatedRoute.params.subscribe(params => {
-      this.userId = params.id
-    })
+  constructor(
+    public authService: AuthService,
+    public toast: ToastrService,
+    public translate: TranslateService,
+    private userService: UserService,
+    private routerService: Router,
+    public activatedRoute: ActivatedRoute,
+    public basicService: BasicService
+  ) {
+    this.activatedRoute.params.subscribe((params) => {
+      this.userId = params.id;
+    });
     this.routerService.events.subscribe((val) => {
-      if(val instanceof NavigationEnd){
+      if (val instanceof NavigationEnd) {
         this.activeUrl = val.url;
-        if (this.activeUrl.includes("/create")) this.isCreatePage = true;
+        if (this.activeUrl.includes('/create')) this.isCreatePage = true;
         else this.isCreatePage = false;
       }
-    })
+    });
   }
 
   ngOnInit(): void {
@@ -62,24 +73,41 @@ export class CreateComponent implements OnInit {
     this.actionFormGroup = new FormGroup({
       username: new FormControl('', [Validators.required, Validator.Username]),
       password: new FormControl('', [Validators.required, Validator.Password]),
-      firstName: new FormControl('', [Validators.required, Validators.maxLength(50), Validator.TextValidator]),
-      lastName: new FormControl('', [Validators.required, Validators.maxLength(50), Validator.TextValidator]),
-      email: new FormControl('', [Validators.required, Validator.EmailValidator]),
+      firstName: new FormControl('', [
+        Validators.required,
+        Validators.maxLength(50),
+        Validator.TextValidator,
+      ]),
+      lastName: new FormControl('', [
+        Validators.required,
+        Validators.maxLength(50),
+        Validator.TextValidator,
+      ]),
+      email: new FormControl('', [
+        Validators.required,
+        Validator.EmailValidator,
+      ]),
       phone: new FormControl('', [Validator.PhoneValidator]),
       secondPhone: new FormControl('', [Validator.PhoneValidator]),
-      avatarUrl: new FormControl('', [Validators.maxLength(500), Validator.AvatarUrlValidator]),
-      address: new FormControl('', [Validators.maxLength(500), Validator.TextValidator]),
+      avatarUrl: new FormControl('', [
+        Validators.maxLength(500),
+        Validator.AvatarUrlValidator,
+      ]),
+      address: new FormControl('', [
+        Validators.maxLength(500),
+        Validator.TextValidator,
+      ]),
       birthday: new FormControl('', []),
       gender: new FormControl('', []),
       role: new FormControl('', [Validators.required]),
       position: new FormControl('', []),
-      department: new FormControl('', [])
+      department: new FormControl('', []),
     });
     this.checkUrl();
     this.getListRoles();
     this.getListPositions();
     this.getListDepartments();
-    if (!this.isCreatePage && this.userId){
+    if (!this.isCreatePage && this.userId) {
       this.loadData();
     }
   }
@@ -127,75 +155,115 @@ export class CreateComponent implements OnInit {
     return this.actionFormGroup.get('department');
   }
 
-  disabledCreateButton(){
+  disabledCreateButton() {
     if (
-      this.firstName.valid && this.lastName.valid && this.email.valid && this.password.valid && this.username.valid && this.role.valid
-      && (!this.phone.value || (this.phone.value && this.phone.valid))
-      && (!this.secondPhone.value || (this.secondPhone.value && this.secondPhone.valid))
-      && (!this.avatarUrl.value || (this.avatarUrl.value && this.avatarUrl.valid))
-      && (!this.address.value || (this.address.value && this.address.valid))
-      && (!this.birthday.value || (this.birthday.value && !this.isSelectFutureDate(this.birthday.value)))
-    ) return false;
+      this.firstName.valid &&
+      this.lastName.valid &&
+      this.email.valid &&
+      this.password.valid &&
+      this.username.valid &&
+      this.role.valid &&
+      (!this.phone.value || (this.phone.value && this.phone.valid)) &&
+      (!this.secondPhone.value ||
+        (this.secondPhone.value && this.secondPhone.valid)) &&
+      (!this.avatarUrl.value ||
+        (this.avatarUrl.value && this.avatarUrl.valid)) &&
+      (!this.address.value || (this.address.value && this.address.valid)) &&
+      (!this.birthday.value ||
+        (this.birthday.value && !this.isSelectFutureDate(this.birthday.value)))
+    )
+      return false;
     else return true;
   }
 
-  disabledEditButton(){
+  disabledEditButton() {
     if (
-      this.firstName.valid && this.lastName.valid && this.email.valid
-      && (!this.phone.value || (this.phone.value && this.phone.valid))
-      && (!this.secondPhone.value || (this.secondPhone.value && this.secondPhone.valid))
-      && (!this.avatarUrl.value || (this.avatarUrl.value && this.avatarUrl.valid))
-      && (!this.address.value || (this.address.value && this.address.valid))
-      && (!this.birthday.value || (this.birthday.value && !this.isSelectFutureDate(this.birthday.value)))
-    ) return false;
+      this.firstName.valid &&
+      this.lastName.valid &&
+      this.email.valid &&
+      (!this.phone.value || (this.phone.value && this.phone.valid)) &&
+      (!this.secondPhone.value ||
+        (this.secondPhone.value && this.secondPhone.valid)) &&
+      (!this.avatarUrl.value ||
+        (this.avatarUrl.value && this.avatarUrl.valid)) &&
+      (!this.address.value || (this.address.value && this.address.valid)) &&
+      (!this.birthday.value ||
+        (this.birthday.value && !this.isSelectFutureDate(this.birthday.value)))
+    )
+      return false;
     else return true;
   }
 
-  checkUrl(){
+  checkUrl() {
     this.activeUrl = this.routerService.url;
-    if (this.activeUrl.includes("/create")) this.isCreatePage = true;
+    if (this.activeUrl.includes('/create')) this.isCreatePage = true;
     else this.isCreatePage = false;
   }
 
-  loadData(){
-    this.userService.getUserDetail(this.userId).subscribe(rs => {
-      let result = rs as ApiReturnModel;
-      if (result.code == 0) {
-        this.userDetail = result.data;
-        this.actionFormGroup.setValue({
-          "username": "",
-          "password": "",
-          "firstName":this.userDetail.firstName ? this.userDetail.firstName : "",
-          "lastName":this.userDetail.lastName ? this.userDetail.lastName : "",
-          "phone":this.userDetail.phone ? this.userDetail.phone : "",
-          "secondPhone":this.userDetail.secondPhone ? this.userDetail.secondPhone : "",
-          "email":this.userDetail.email ? this.userDetail.email : "",
-          "avatarUrl":this.userDetail.avatarUrl ? this.userDetail.avatarUrl : "",
-          "address":this.userDetail.address ? this.userDetail.address : "",
-          "birthday":this.userDetail.birthday ? this.userDetail.birthday : "",
-          "gender":this.userDetail.gender ? this.userDetail.gender.code : "",
-          "role":this.userDetail.role ? this.userDetail.role.code : "",
-          "position":this.userDetail.position ? this.userDetail.position.code : "",
-          "department":this.userDetail.department ? this.userDetail.department.code : ""
-        });
-        if (!this.isPOCEnvironment && this.userDetail?.restrictStatus?.code === RestrictStatusType.Limit) {
-          this.actionFormGroup.disable();
+  loadData() {
+    this.userService.getUserDetail(this.userId).subscribe(
+      (rs) => {
+        let result = rs as ApiReturnModel;
+        if (result.code == 0) {
+          this.userDetail = result.data;
+          this.actionFormGroup.setValue({
+            username: '',
+            password: '',
+            firstName: this.userDetail.firstName
+              ? this.userDetail.firstName
+              : '',
+            lastName: this.userDetail.lastName ? this.userDetail.lastName : '',
+            phone: this.userDetail.phone ? this.userDetail.phone : '',
+            secondPhone: this.userDetail.secondPhone
+              ? this.userDetail.secondPhone
+              : '',
+            email: this.userDetail.email ? this.userDetail.email : '',
+            avatarUrl: this.userDetail.avatarUrl
+              ? this.userDetail.avatarUrl
+              : '',
+            address: this.userDetail.address ? this.userDetail.address : '',
+            birthday: this.userDetail.birthday ? this.userDetail.birthday : '',
+            gender: this.userDetail.gender ? this.userDetail.gender.code : '',
+            role: this.userDetail.role ? this.userDetail.role.code : '',
+            position: this.userDetail.position
+              ? this.userDetail.position.code
+              : '',
+            department: this.userDetail.department
+              ? this.userDetail.department.code
+              : '',
+          });
+          if (
+            !this.isPOCEnvironment &&
+            this.userDetail?.restrictStatus?.code === RestrictStatusType.Limit
+          ) {
+            this.actionFormGroup.disable();
+          }
+        } else {
+          if (!this.authService.checkInvalidResponse(result))
+            this.toast.error(result.message);
         }
-      } else {
-        if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
+      },
+      (error) => {
+        this.toast.error(error.message);
       }
-    }, error => {
-      this.toast.error(error.message);
-    })
+    );
   }
 
-  back(){
+  back() {
     this.basicService.backToPreviousPage('system-management/user');
   }
 
-  submit(){
+  submit() {
     const form = this.actionFormGroup.value;
-    if (this.isCreatePage){
+
+    if (this.isWeakPassword(form)) {
+      this.toast.error(
+        'Mật khẩu không hợp lệ. Mật khẩu không được chứa thông tin trùng với dữ liệu của các trường dữ liệu khác hoặc có chứa dãy số đi liền nhau'
+      );
+      return;
+    }
+
+    if (this.isCreatePage) {
       let data: CreateUserModel;
       data = {
         username: form.username.toLowerCase(),
@@ -205,26 +273,28 @@ export class CreateComponent implements OnInit {
         lastName: Basic.trimAndRemoveDoubleSpace(form.lastName),
         email: form.email.toLowerCase(),
         birthday: form.birthday ? form.birthday : null,
-        address: form.address ? Basic.trimAndRemoveDoubleSpace(form.address) : null,
+        address: form.address
+          ? Basic.trimAndRemoveDoubleSpace(form.address)
+          : null,
         avatarUrl: form.avatarUrl ? form.avatarUrl : null,
         phone: form.phone ? form.phone : null,
         secondPhone: form.secondPhone ? form.secondPhone : null,
         gender: {
-          code: form.gender ? form.gender : null
-        },              
+          code: form.gender ? form.gender : null,
+        },
         role: {
-          code: form.role
+          code: form.role,
         },
         department: {
-          code: form.department ? form.department : null
+          code: form.department ? form.department : null,
         },
         position: {
-          code: form.position ? form.position : null
+          code: form.position ? form.position : null,
         },
         status: {
-          code: "1"
-        }
-      }
+          code: '1',
+        },
+      };
       this.createUser(data);
     } else {
       let data: UpdateUserModel;
@@ -234,112 +304,224 @@ export class CreateComponent implements OnInit {
         lastName: Basic.trimAndRemoveDoubleSpace(form.lastName),
         email: form.email.toLowerCase(),
         birthday: form.birthday ? form.birthday : null,
-        address: form.address ? Basic.trimAndRemoveDoubleSpace(form.address) : null,
+        address: form.address
+          ? Basic.trimAndRemoveDoubleSpace(form.address)
+          : null,
         avatarUrl: form.avatarUrl ? form.avatarUrl : null,
         phone: form.phone ? form.phone : null,
         secondPhone: form.secondPhone ? form.secondPhone : null,
         gender: {
-          code: form.gender ? form.gender : null
-        },             
+          code: form.gender ? form.gender : null,
+        },
         department: {
-          code: form.department ? form.department : null
+          code: form.department ? form.department : null,
         },
         position: {
-          code: form.position ? form.position : null
-        }
-      }
+          code: form.position ? form.position : null,
+        },
+      };
       this.updateUser(this.userId, data);
     }
   }
 
-  togglePassword(){
+  togglePassword() {
     this.isShowPassword = !this.isShowPassword;
   }
 
   //get list data
-  getListRoles(){
-    this.userService.getListRoles().subscribe(rs => {
-      let result = rs as ApiReturnModel;
-      if (result.code == 0) {
-        this.listRoles = result.data as RoleModel[];
-      } else {
-        if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
+  getListRoles() {
+    this.userService.getListRoles().subscribe(
+      (rs) => {
+        let result = rs as ApiReturnModel;
+        if (result.code == 0) {
+          this.listRoles = result.data as RoleModel[];
+        } else {
+          if (!this.authService.checkInvalidResponse(result))
+            this.toast.error(result.message);
+        }
+      },
+      (error) => {
+        this.toast.error(error.message);
       }
-    }, error => {
-      this.toast.error(error.message);
-    })
+    );
   }
-  getListPositions(){
-    this.userService.getListPositions().subscribe(rs => {
-      let result = rs as ApiReturnModel;
-      if (result.code == 0) {
-        this.listPositions = result.data as RoleModel[];
-      } else {
-        if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
+  getListPositions() {
+    this.userService.getListPositions().subscribe(
+      (rs) => {
+        let result = rs as ApiReturnModel;
+        if (result.code == 0) {
+          this.listPositions = result.data as RoleModel[];
+        } else {
+          if (!this.authService.checkInvalidResponse(result))
+            this.toast.error(result.message);
+        }
+      },
+      (error) => {
+        this.toast.error(error.message);
       }
-    }, error => {
-      this.toast.error(error.message);
-    })
+    );
   }
-  getListDepartments(){
-    this.userService.getListDepartments().subscribe(rs => {
-      let result = rs as ApiReturnModel;
-      if (result.code == 0) {
-        this.listDepartments = result.data as RoleModel[];
-      } else {
-        if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
+  getListDepartments() {
+    this.userService.getListDepartments().subscribe(
+      (rs) => {
+        let result = rs as ApiReturnModel;
+        if (result.code == 0) {
+          this.listDepartments = result.data as RoleModel[];
+        } else {
+          if (!this.authService.checkInvalidResponse(result))
+            this.toast.error(result.message);
+        }
+      },
+      (error) => {
+        this.toast.error(error.message);
       }
-    }, error => {
-      this.toast.error(error.message);
-    })
+    );
   }
   //create user
-  createUser(data: CreateUserModel){
-    this.userService.createUser(data).subscribe(rs => {
-      let result = rs as ApiReturnModel;
-      if (result.code == 0) {
-        this.toast.success(this.translate.instant("user-create-success"));
-        this.routerService.navigate(['system-management/user'], {queryParams: {}});
-      } else {
-        if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
+  createUser(data: CreateUserModel) {
+    this.userService.createUser(data).subscribe(
+      (rs) => {
+        let result = rs as ApiReturnModel;
+        if (result.code == 0) {
+          this.toast.success(this.translate.instant('user-create-success'));
+          this.routerService.navigate(['system-management/user'], {
+            queryParams: {},
+          });
+        } else {
+          if (!this.authService.checkInvalidResponse(result))
+            this.toast.error(result.message);
+        }
+      },
+      (error) => {
+        this.toast.error(error.message);
       }
-    }, error => {
-      this.toast.error(error.message);
-    })
+    );
   }
   //update user
-  updateUser(id:string, data: UpdateUserModel){
-    this.userService.updateUser(id, data).subscribe(rs => {
-      let result = rs as ApiReturnModel;
-      if (result.code == 0) {
-        this.toast.success(this.translate.instant("user-edit-success"));
-        this.back();
-      } else {
-        if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
+  updateUser(id: string, data: UpdateUserModel) {
+    this.userService.updateUser(id, data).subscribe(
+      (rs) => {
+        let result = rs as ApiReturnModel;
+        if (result.code == 0) {
+          this.toast.success(this.translate.instant('user-edit-success'));
+          this.back();
+        } else {
+          if (!this.authService.checkInvalidResponse(result))
+            this.toast.error(result.message);
+        }
+      },
+      (error) => {
+        this.toast.error(error.message);
       }
-    }, error => {
-      this.toast.error(error.message);
-    })
+    );
   }
 
-  openChangeAvtModal(){
-    if (!this.isPOCEnvironment && this.userDetail?.restrictStatus?.code === RestrictStatusType.Limit) return;
+  openChangeAvtModal() {
+    if (
+      !this.isPOCEnvironment &&
+      this.userDetail?.restrictStatus?.code === RestrictStatusType.Limit
+    )
+      return;
     this.changeAvtModal.open();
   }
 
-  openRoleInforModal(){
+  openRoleInforModal() {
     this.roleInforModal.open();
   }
 
-  submitChangeAvt($event){
+  submitChangeAvt($event) {
     if ($event) {
       this.actionFormGroup.controls.avatarUrl.setValue($event);
       this.changeAvtModal.close();
     }
   }
 
-  isSelectFutureDate(date: string){
+  isSelectFutureDate(date: string) {
     const x = new Date(date);
     return x >= this.today;
+  }
+
+  isWeakPassword(value: any) {
+    const password = value.password?.toLowerCase();
+    const username = value.username?.toLowerCase();
+    const firstName = value.firstName?.toLowerCase();
+    const lastName = value.lastName?.toLowerCase();
+    const email = value.email?.toLowerCase();
+    const phone = value.phone?.toLowerCase();
+    const birthday = value.birthday?.toLowerCase();
+    const birthdayArray = birthday?.split('-');
+
+
+    if (password) {
+      const isInvalidPassword = [
+        '012',
+        '123',
+        '234',
+        '345',
+        '456',
+        '567',
+        '678',
+        '789',
+        '987',
+        '876',
+        '765',
+        '654',
+        '543',
+        '432',
+        '321',
+        '210',
+      ].some((num) => password.includes(num));
+      if (isInvalidPassword) {
+        this.actionFormGroup.controls.password.setErrors({
+          weakPassword: true,
+        });
+        return true;
+      }
+
+      const weakPassword =
+        (isInvalidPassword &&
+          username &&
+          username.length > 2 &&
+          (password.includes(username) || username.includes(password))) ||
+        (firstName &&
+          firstName.length > 2 &&
+          (password.includes(firstName) || firstName.includes(password))) ||
+        (lastName &&
+          lastName.length > 2 &&
+          (password.includes(lastName) || lastName.includes(password))) ||
+        (email &&
+          email.length > 2 &&
+          (password.includes(email) || email.includes(password))) ||
+        (phone &&
+          phone.length > 2 &&
+          (password.includes(phone) || phone.includes(password))) ||
+        (birthday &&
+          birthday.length > 2 &&
+          (password.includes(birthday) || birthday.includes(password)));
+      if (weakPassword) {
+        this.actionFormGroup.controls.password.setErrors({
+          weakPassword: weakPassword,
+        });
+        return true;
+      }
+
+      if (birthdayArray?.length) {
+        const weakPassword =
+          password.includes(birthdayArray?.[0]) ||
+          birthdayArray?.[0]?.includes(password) ||
+          password.includes(birthdayArray?.[1] + birthdayArray?.[2]) ||
+          (birthdayArray?.[1] + birthdayArray?.[2])?.includes(password) ||
+          password.includes(birthdayArray?.[2] + birthdayArray?.[1]) ||
+          (birthdayArray?.[2] + birthdayArray?.[1])?.includes(password);
+          
+        if (weakPassword) {
+          this.actionFormGroup.controls.password.setErrors({
+            weakPassword: weakPassword,
+          });
+          return true;
+        }
+      }
+    }
+    return false;
   }
 }

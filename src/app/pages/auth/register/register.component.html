@@ -200,7 +200,7 @@
   <div class="mt-5">
     <button
       class="btn btn-block btn-primary btn-lg font-weight-medium auth-form-btn"
-      [disabled]="registerFormGroup.invalid"
+      [disabled]="registerFormGroup.invalid || isWeakPassword(registerFormGroup.value)"
       (click)="onSubmit()"
     >
       {{ 'auth_signup' | translate }}
