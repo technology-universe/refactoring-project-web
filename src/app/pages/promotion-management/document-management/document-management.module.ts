@@ -29,6 +29,7 @@ import { EFormResponseComponent } from './detail-document/tabs/tab-handle/tabs-c
 import { TabDocumentInforComponent } from './detail-document/tabs/tab-document-infor/tab-document-infor.component';
 import { AutoFormModule } from '@app/reused/auto-form/auto-form.module';
 import { PromotionManagementModule } from '@app/pages/promotion-management/promotion-management.module';
+import { MoreInfoComponent } from './detail-document/tabs/more-info/more-info.component';
 
 @NgModule({
   declarations: [
@@ -54,7 +55,8 @@ import { PromotionManagementModule } from '@app/pages/promotion-management/promo
     DangerChemiscalMngForDocComponent,
     CreateDcForDocComponent,
     EFormResponseComponent,
-    TabDocumentInforComponent
+    TabDocumentInforComponent,
+    MoreInfoComponent
   ],
   imports: [
     CommonModule,
@@ -73,7 +75,8 @@ import { PromotionManagementModule } from '@app/pages/promotion-management/promo
     FileAppraisalComponent,
     SelecboxMultiChoiceDocComponent,
     SelecboxSingleChoiceDocComponent,
-    MapAppraisalComponent
+    MapAppraisalComponent,
+    MoreInfoComponent
   ]
 })
 export class DocumentManagementModule { }
