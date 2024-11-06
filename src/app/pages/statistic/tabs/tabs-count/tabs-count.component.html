@@ -19,7 +19,7 @@
         <em class="mdi mdi-file-excel mr-2 colorExcel"></em>
         {{ 'statistic-export-excel' | translate }}</a
       >
-      <a class="dropdown-item fontDrop" (click)="saveWord()">
+      <a *ngIf="isBNH" class="dropdown-item fontDrop" (click)="saveWord()">
         <em class="mdi mdi-file-word mr-2 color-word"></em>
         {{ 'statistic-export-word' | translate }}</a
       >

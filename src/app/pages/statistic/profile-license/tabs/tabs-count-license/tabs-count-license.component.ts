@@ -2,6 +2,7 @@ import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
 import { PerfectScrollbarConfigInterface } from 'ngx-perfect-scrollbar';
 import { ToastrService } from 'ngx-toastr';
 import { ReportService } from '../../../shared/services/report.service';
+import { isBNH } from '@app/core/lib/check-province-code';
 
 @Component({
   selector: 'app-tabs-count-license',
@@ -32,6 +33,12 @@ export class TabsCountLicenseComponent implements OnInit {
       this.show = false;
     }
   }
+
+  //#endregion
+
+  //#region Const
+
+  readonly isBNH = isBNH;
 
   //#endregion
 
