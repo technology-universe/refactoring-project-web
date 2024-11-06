@@ -31,6 +31,12 @@ export class DocumentService {
   pbApiUrl = environment.PB_API_URL;
   downloadFileApiUrl = environment.DOWNLOAD_FILE_API_URL;
 
+  getPromotionDetailByCode(code: string) {
+    const url = `${this.pbApiUrl}${BusiProcConstant.GET_PROMOTION_DETAIL_BY_CODE}`
+      .replace("{code}", code);
+    return this.http.get(url);
+  }
+
   sharedocumentDetail(data) {
     this.documentDetail.next(data);
   }

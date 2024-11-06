@@ -1,0 +1,285 @@
+<div class="col-lg col-md padRow">
+  <h4 class="">{{ "infomation-document" | translate }}</h4>
+
+  <form class="form action-form" [formGroup]="actionFormGroup">
+    <div class="row">
+      <label
+        for="fullName"
+        class="col-form-p col-lg-4 col-md-4 font-weight-bold"
+        >{{ "full_name" | translate }}</label
+      >
+
+      <div
+        class="col boxInput"
+        placement="bottom"
+        ngbTooltip="{{ data?.fullName || ('global_no-infor' | translate) }}"
+      >
+        <span class="form-control form-control-lg">{{
+          data?.fullName || ("global_no-infor" | translate)
+        }}</span>
+      </div>
+    </div>
+
+    <div class="row">
+      <label
+        for="taxCode"
+        class="col-form-p col-lg-4 col-md-4 font-weight-bold"
+        >{{ "tax-code" | translate }}</label
+      >
+
+      <div
+        class="col boxInput"
+        placement="bottom"
+        ngbTooltip="{{ data?.taxCode || ('global_no-infor' | translate) }}"
+      >
+        <span class="form-control form-control-lg">{{
+          data?.taxCode || ("global_no-infor" | translate)
+        }}</span>
+      </div>
+    </div>
+
+    <div class="row">
+      <label for="code" class="col-form-p col-lg-4 col-md-4 font-weight-bold">{{
+        "code" | translate
+      }}</label>
+
+      <div
+        class="col boxInput"
+        placement="bottom"
+        ngbTooltip="{{ data?.code || ('global_no-infor' | translate) }}"
+      >
+        <span class="form-control form-control-lg">{{
+          data?.code || ("global_no-infor" | translate)
+        }}</span>
+      </div>
+    </div>
+
+    <div class="row">
+      <label for="product" class="col-form-p col-lg-4 col-md-4 font-weight-bold"
+        >{{ "product" | translate }}
+      </label>
+
+      <div
+        class="col boxInput"
+        placement="bottom"
+        ngbTooltip="{{ data?.product || ('global_no-infor' | translate) }}"
+      >
+        <span class="form-control form-control-lg">{{
+          data?.product || ("global_no-infor" | translate)
+        }}</span>
+      </div>
+    </div>
+
+    <div class="row">
+      <label
+        for="totalValue"
+        class="col-form-p col-lg-4 col-md-4 font-weight-bold"
+        >{{ "total_value" | translate }}
+      </label>
+
+      <div
+        class="col boxInput"
+        placement="bottom"
+        ngbTooltip="{{ data?.totalValue || ('global_no-infor' | translate) }}"
+      >
+        <span class="form-control form-control-lg">{{
+          data?.totalValue || ("global_no-infor" | translate)
+        }}</span>
+      </div>
+    </div>
+
+    <div class="row">
+      <label
+        for="bussinessMans"
+        class="col-form-p col-lg-4 col-md-4 font-weight-bold"
+        >{{ "bussinessMans" | translate }}
+      </label>
+
+      <div
+        class="col boxInput"
+        placement="bottom"
+        ngbTooltip="{{
+          data?.bussinessMans || ('global_no-infor' | translate)
+        }}"
+      >
+        <span class="form-control form-control-lg">{{
+          data?.bussinessMans || ("global_no-infor" | translate)
+        }}</span>
+      </div>
+    </div>
+
+    <div class="row">
+      <label
+        for="contactPerson"
+        class="col-form-p col-lg-4 col-md-4 font-weight-bold"
+        >{{ "contact-person" | translate }}
+      </label>
+
+      <div
+        class="col boxInput"
+        placement="bottom"
+        ngbTooltip="{{
+          data?.contactPerson || ('global_no-infor' | translate)
+        }}"
+      >
+        <span class="form-control form-control-lg">{{
+          data?.contactPerson || ("global_no-infor" | translate)
+        }}</span>
+      </div>
+    </div>
+
+    <div class="row">
+      <label
+        for="promotionName"
+        class="col-form-p col-lg-4 col-md-4 font-weight-bold"
+        >{{ "promotion-name" | translate }}</label
+      >
+
+      <div
+        class="col boxInput"
+        placement="bottom"
+        ngbTooltip="{{
+          data?.promotionName || ('global_no-infor' | translate)
+        }}"
+      >
+        <span class="form-control form-control-lg">{{
+          data?.promotionName || ("global_no-infor" | translate)
+        }}</span>
+      </div>
+    </div>
+
+    <div class="row">
+      <label
+        for="productQuantity"
+        class="col-form-p col-lg-4 col-md-4 font-weight-bold"
+        >{{ "product-quantity" | translate }}</label
+      >
+
+      <div
+        class="col boxInput"
+        placement="bottom"
+        ngbTooltip="{{
+          data?.productQuantity || ('global_no-infor' | translate)
+        }}"
+      >
+        <span class="form-control form-control-lg">{{
+          data?.productQuantity || ("global_no-infor" | translate)
+        }}</span>
+      </div>
+    </div>
+
+    <div class="row">
+      <label
+        for="registerNumber"
+        class="col-form-p col-lg-4 col-md-4 font-weight-bold"
+        >{{ "register-number" | translate }}</label
+      >
+
+      <div
+        class="col boxInput"
+        placement="bottom"
+        ngbTooltip="{{
+          data?.registerNumber || ('global_no-infor' | translate)
+        }}"
+      >
+        <span class="form-control form-control-lg">{{
+          data?.registerNumber || ("global_no-infor" | translate)
+        }}</span>
+      </div>
+    </div>
+
+    <div class="row">
+      <label
+        for="customer"
+        class="col-form-p col-lg-4 col-md-4 font-weight-bold"
+        >{{ "customer" | translate }}</label
+      >
+
+      <div
+        class="col boxInput"
+        placement="bottom"
+        ngbTooltip="{{ data?.customer || ('global_no-infor' | translate) }}"
+      >
+        <span class="form-control form-control-lg">{{
+          data?.customer || ("global_no-infor" | translate)
+        }}</span>
+      </div>
+    </div>
+
+    <div class="row">
+      <label
+        for="structure"
+        class="col-form-p col-lg-4 col-md-4 font-weight-bold"
+        >{{ "structure" | translate }}</label
+      >
+
+      <div
+        class="col boxInput"
+        placement="bottom"
+        ngbTooltip="{{ data?.structure || ('global_no-infor' | translate) }}"
+      >
+        <span class="form-control form-control-lg">{{
+          data?.structure || ("global_no-infor" | translate)
+        }}</span>
+      </div>
+    </div>
+
+    <div class="row">
+      <label
+        for="contactPersonNumber"
+        class="col-form-p col-lg-4 col-md-4 font-weight-bold"
+        >{{ "contact-person-number" | translate }}</label
+      >
+
+      <div
+        class="col boxInput"
+        placement="bottom"
+        ngbTooltip="{{
+          data?.contactPersonNumber || ('global_no-infor' | translate)
+        }}"
+      >
+        <span class="form-control form-control-lg">{{
+          data?.contactPersonNumber || ("global_no-infor" | translate)
+        }}</span>
+      </div>
+    </div>
+
+    <div class="row">
+      <label
+        for="promotionMethod"
+        class="col-form-p col-lg-4 col-md-4 font-weight-bold"
+        >{{ "promotion-method" | translate }}</label
+      >
+
+      <div
+        class="col boxInput"
+        placement="bottom"
+        ngbTooltip="{{
+          data?.promotionMethod || ('global_no-infor' | translate)
+        }}"
+      >
+        <span class="form-control form-control-lg">{{
+          data?.promotionMethod || ("global_no-infor" | translate)
+        }}</span>
+      </div>
+    </div>
+
+    <div class="row">
+      <label
+        for="details"
+        class="col-form-p col-lg-4 col-md-4 font-weight-bold"
+        >{{ "details" | translate }}</label
+      >
+
+      <div
+        class="col boxInput"
+        placement="bottom"
+        ngbTooltip="{{ data?.details || ('global_no-infor' | translate) }}"
+      >
+        <span class="form-control form-control-lg">{{
+          data?.details || ("global_no-infor" | translate)
+        }}</span>
+      </div>
+    </div>
+  </form>
+</div>

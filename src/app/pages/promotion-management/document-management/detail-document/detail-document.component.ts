@@ -28,6 +28,7 @@ export class DetailDocumentComponent implements OnInit {
   baseUrl: string;
   selectedDocumentId: string;
   documentDetail: docDetail;
+  receiptNumber: any;
   admstrProcedSectorId: string;
   currentStep: string;
   admstrProcedSector: admstrProcedSector;
@@ -194,6 +195,7 @@ export class DetailDocumentComponent implements OnInit {
     this.documentService.getDocsByID(id).subscribe(rs => {
       let result = rs as ApiReturnModel;
       if (result.code == 0) {
+        this.receiptNumber = result.data.receiptNumber;
         this.documentDetail = result.data;
         this.admstrProcedSectorId = this.documentDetail.admstrProced.admstrProcedSectorId;
         this.admstrProced = this.documentDetail.admstrProced;

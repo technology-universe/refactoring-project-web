@@ -4356,5 +4356,20 @@
 
     "violation_management-submit_devision_leader-page-title": "Lãnh đạo Phòng phân công xử lý",
     "violation_management-document_management-page-title":"Chi tiết hồ sơ đơn thư",
-    "violation-inspectionteam-members-label": "Người tham gia"
+    "violation-inspectionteam-members-label": "Người tham gia",
+    "full_name":"Tên thương nhân",
+    "code":"Số biên nhận",
+    "product":"Hàng hóa dịch vụ khuyến mại",
+    "total_value":"Tổng giá trị hàng hóa",
+    "bussinessMans":"Tên các thương nhân cùng thực hiện",
+    "contact-person":"Người liên hệ",
+    "product-quantity":"Số lượng hàng hóa",
+    "structure":"Cơ cấu giải thưởng",
+    "promotion-name":"Tên chương trình khuyến mại",
+    "contact-person-number":"Số điện thoại",
+    "promotion-method":"Hình thức khuyến mại",
+    "details":"Nội dung chi tiết",
+    "register-number":"Số văn bản",
+    "customer":"Khách hàng",
+    "tax_code":"Mã số thuế"
 }
