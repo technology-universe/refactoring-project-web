@@ -1,4 +1,4 @@
-import { Component, Input, OnInit } from '@angular/core';
+import { Component, Input, OnInit, SimpleChanges } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router';
 import { AuthService } from '@app/core/services/auth/auth.service';
 import { DocumentService } from '@app/pages/promotion-management/shared/services/document.service';
@@ -47,7 +47,12 @@ export class MoreInfoComponent implements OnInit {
    }
 
   ngOnInit(): void {
-    this.getPromotionDetailByCode(this.receiptNumber);
+  }
+
+  ngOnChanges(changes: SimpleChanges) {
+    if (changes.receiptNumber && changes.receiptNumber.currentValue) {
+      this.getPromotionDetailByCode(this.receiptNumber);
+    }
   }
 
   getPromotionDetailByCode(code) {
