@@ -102,6 +102,10 @@ export class ReportService {
         const url = this.reportAPI.concat(ConstantReport.STATISTIC_GET_CREATEEXCEL);
         return this.http.post(url, data, { responseType: 'blob' });
     }
+    callWord(data: any) {
+        const url = this.reportAPI.concat(ConstantReport.STATISTIC_GET_CREATEWORD);
+        return this.http.post(url, data, { responseType: 'blob' });
+    }
     exportExcelPBRecord(urlj, type) {
         const url = `${this.pbApiUrl}${(Constant.EXPORT_RECORD_BY_PBDOC)}?${urlj}`
             .replace('{type}', type);
@@ -110,6 +114,14 @@ export class ReportService {
     }
     exportExcelPB(data: any, type) {
         const url = this.reportAPI.concat(ConstantReport.STATISTIC_GET_CREATEEXCEL_PB).replace('{type}', type);
+        return this.http.post(url, data, { responseType: 'blob' });
+    }
+    exportWordPB(data: any, type) {
+        const url = this.reportAPI.concat(ConstantReport.STATISTIC_GET_CREATEWORD_PB).replace('{type}', type);
+        return this.http.post(url, data, { responseType: 'blob' });
+    }
+    exportWordInspection(data: any) {
+        const url = this.reportAPI.concat(ConstantReport.STATISTIC_GET_INSPECTIONREPORT_EXPORT_WORD);
         return this.http.post(url, data, { responseType: 'blob' });
     }
 

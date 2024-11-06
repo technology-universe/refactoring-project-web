@@ -1,13 +1,16 @@
 export const ConstantReport = {
   STATISTIC_GET_CREATEREPORT: "statistic",
   STATISTIC_GET_INSPECTIONREPORT: "statisticInspection",
+  STATISTIC_GET_INSPECTIONREPORT_EXPORT_WORD: "statisticInspection/exportWord",
   STATISTIC_GET_CREATEREPORTPBCERT: "StatisticPBCert",
   STATISTIC_GET_CREATEREPORTPBDOC: "StatisticPBDoc",
 
   STATISTIC_GET_DOCPROCSTEP: "PBDocProcStep",
 
   STATISTIC_GET_CREATEEXCEL: "statistic/exportExcel",
+  STATISTIC_GET_CREATEWORD: "statistic/exportWord",
   STATISTIC_GET_CREATEEXCEL_PB: "{type}/exportExcel",
+  STATISTIC_GET_CREATEWORD_PB: "{type}/exportWord",
   STATISTIC_GET_CREATEPDF_PB: "{type}/exportPdf",
 
   STATISTIC_GET_RESULT_DOC : "ObjType/byObjClass/PBAppraisalResultOfDoc",

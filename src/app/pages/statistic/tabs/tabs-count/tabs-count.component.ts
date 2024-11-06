@@ -652,6 +652,26 @@ export class TabsCountComponent implements OnInit {
     });
   }
 
+  saveWord() {
+    this.reported.callWord(this.dataStatistic).subscribe(res => {
+      var file = new File([res], 'word.docx', { type: res.type });
+      const url = window.URL.createObjectURL(file);
+      var link = document.createElement('a');
+      link.href = url;
+      link.download = this.title;
+
+      link.dispatchEvent(new MouseEvent('click', { bubbles: true, cancelable: true, view: window }));
+
+      setTimeout(() => {
+        window.URL.revokeObjectURL(url);
+        link.remove();
+
+      }, 100)
+    }, error => {
+      this.toast.error(error.message);
+    });
+  }
+
   addTotal(data) {
     if (!data?.length) return;
     
