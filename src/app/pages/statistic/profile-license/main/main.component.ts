@@ -20,6 +20,9 @@ import { ProfileLicenseType } from '@app/shared/enums/profile-license.enum';
 import { ActivatedRoute } from '@angular/router';
 import { Subject } from 'rxjs';
 import { takeUntil } from 'rxjs/operators';
+import { isBNH } from '@app/core/lib/check-province-code';
+import { PermissionService } from '@app/pages/system-management/shared/services/permission.service';
+import { MainService } from '@app/core/services/main/main.service';
 
 const moment = _moment;
 function padNumber(value: number | null) {
@@ -84,6 +87,8 @@ export class MainComponent implements OnInit {
   readonly SELECTBOX_TITLE_TYPE_OBJ_CERT: string =
     'statistic-select-type-object-certificate';
 
+  readonly isBNH = isBNH;
+
   //#endregion
 
   //#region Variable
@@ -100,6 +105,7 @@ export class MainComponent implements OnInit {
 
   procedure: any[] = [];
   selectionCriterionId: string = null;
+  selectionCriterionActTypeId: string = null;
   statisticByTimeId: string = null;
   selectionFromDate: string = null;
   selectionToDate: string = null;
@@ -114,6 +120,7 @@ export class MainComponent implements OnInit {
   selectObjClassSubCode: string = null;
 
   listCriterion = [];
+  listCriterionActType = [];
 
   data: any;
   typeObjCert = [];
@@ -136,6 +143,8 @@ export class MainComponent implements OnInit {
   constructor(
     public baseService: BasicService,
     public statistictService: ReportService,
+    public mainService: MainService,
+    public permissionService: PermissionService,
     public toast: ToastrService,
     private authService: AuthService,
     public translate: TranslateService,
@@ -337,6 +346,34 @@ export class MainComponent implements OnInit {
     );
   }
 
+  getObjClassByAdmstrProcedId(id: string) {
+    this.permissionService.OC_getByAdmstrProcedId(id).subscribe(
+      (rs) => {
+        let result = rs as ApiReturnModel;
+        if (result.code == 0) {
+          let newArr = result.data;
+          let dataNull = {
+            name: '--- Chọn đối tượng cấp phép ---',
+            code: null,
+          };
+          let dataAll = {
+            name: 'Tất cả đối tượng cấp phép',
+            code: 'all',
+          };
+          newArr.unshift(dataAll);
+          newArr.unshift(dataNull);
+          this.typeObjCert = newArr;
+        } else {
+          if (!this.authService.checkInvalidResponse(result))
+            this.toast.error(result.message);
+        }
+      },
+      (error) => {
+        this.toast.error(error.message);
+      }
+    );
+  }
+
   //#endregion
 
   //#region Event
@@ -401,6 +438,10 @@ export class MainComponent implements OnInit {
 
   onChangeProcedure(e) {
     this.selectionProcedureId = e.data.code;
+
+    if (this.isBNH && e.data.id) {
+      this.getObjClassByAdmstrProcedId(e.data.id);
+    }
   }
 
   openSaveStatisticModal() {}
@@ -420,17 +461,23 @@ export class MainComponent implements OnInit {
       this.selectObjClassSubCode = null;
     }
 
+    if (this.isBNH) {
+      this.getProcedure($event.data.code ?? '');
+      return;
+    }
     if (this.typeLicense == ProfileLicenseType.GP) {
-      this.getTypeObjCert($event.data.code);
+      this.getTypeObjCert($event.data.code ?? '');
+      return;
     }
     if (this.typeLicense == ProfileLicenseType.HS) {
-      this.getProcedure($event.data.code);
+      this.getProcedure($event.data.code ?? '');
     }
   }
 
   onChangeCriterion(e) {
     this.selectionCriterionId = e.target.value;
     if (this.selectionCriterionId == 'null') this.selectionCriterionId = null;
+    if (this.selectionCriterionId == 'ActType') this.getListCriterionActType();
   }
 
   onChangeProfileLicense($event) {
@@ -451,6 +498,23 @@ export class MainComponent implements OnInit {
   //#endregion
 
   //#region Method
+
+  getListCriterionActType() {
+    this.mainService.getListActType().subscribe(
+      (rs) => {
+        let result = rs as ApiReturnModel;
+        if (result.code == 0) {
+          this.listCriterionActType = result.data;
+        } else {
+          if (!this.authService.checkInvalidResponse(result))
+            this.toast.error(result.message);
+        }
+      },
+      (error) => {
+        this.toast.error(error.message);
+      }
+    );
+  }
 
   getProfileLicense(typeLicense) {
     if (typeLicense == ProfileLicenseType.GP) {
@@ -605,6 +669,14 @@ export class MainComponent implements OnInit {
         objClassCode: this.selectObjClassCode,
         objClassSubCode: this.selectObjClassSubCode,
       };
+
+      if (isBNH) {
+        data['criteriaValue'] =
+          this.selectionCriterionActTypeId === 'null'
+            ? undefined
+            : this.selectionCriterionActTypeId;
+      }
+
       this.getAPICert(data);
       return;
     }

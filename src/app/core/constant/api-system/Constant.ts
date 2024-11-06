@@ -83,6 +83,7 @@ export const Constant = {
     OBJECT_CLASS_DETAIL: 'objClass/{id}',
     OBJECT_CLASS_UPDATE: 'objClass/{id}',
     OBJECT_CLASS_EXPORT_EXCEL: 'objClass/exportExcel',
+    OBJECT_CLASS_ADMSTR_PROCED: 'objClass/AdmstrProcedId/{id}',
     //FUNC MODULE
     FUNC_MODULE_GET_LIST: 'funcModule?sortBy=name',
     FUNC_MODULE_CRUD: 'funcModule/{id}',
