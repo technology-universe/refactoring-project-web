@@ -32,3 +32,11 @@ form{
     font-weight: bold !important;
   }
 }
+
+::ng-deep .tooltip-inner {
+  width: auto !important;
+  max-width: 36rem !important;
+  white-space: normal !important;
+  word-wrap: break-word !important;
+}
+
