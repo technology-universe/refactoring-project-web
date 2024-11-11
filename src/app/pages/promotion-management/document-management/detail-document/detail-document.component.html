@@ -108,9 +108,8 @@
                             {{"document-processing-process_id" | translate}}</button>
                         <button class="btn btn-primary mb-2" (click)="downloadCriterial()"><em class="mdi mdi-file-export">&nbsp;</em>
                             {{"document-export-appraisal-minutes" | translate}}</button>
-                        <button *ngIf="processingStepStatus" [ngClass]="classStepStatusButton" title="Trạng thái" (click)="setStepStatus()" [disabled]="isDisabledStepStatusButton">{{stepStatusName}}</button>
                         <ng-container *ngFor="let item of buttonRender">
-                            <button *ngIf="showTab && moverName == assignee" class="btn btn-primary mb-2 butRender"
+                            <button *ngIf="showTab" class="btn btn-primary mb-2 butRender"
                                 (click)="actionDoc(item?.id,item)"
                                 [disabled]="item.isDisabled"
                                 [style.background-color]="item?.styleUI?.backgroundColor">

@@ -58,6 +58,14 @@ const routes: Routes = [
         (m) => m.PromotionProgramDocProcStepModule
       ),
   },
+  {
+    path: 'doc-handle',
+    canLoad: [AuthGuard],
+    loadChildren: () =>
+      import('./business-process/doc-handle/doc-handle.module').then(
+        (m) => m.DocHandleModule
+      ),
+  },
 ];
 
 @NgModule({
