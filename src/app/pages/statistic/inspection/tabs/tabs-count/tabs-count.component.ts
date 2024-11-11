@@ -9,6 +9,7 @@ import { ToastrService } from 'ngx-toastr';
 import { ReportService } from '../../../shared/services/report.service';
 import { criteria } from '../../../shared/sharemodles/models';
 import { GlobalVariables } from '@app/core/constant/global-variables';
+import { isBNH } from '@app/core/lib/check-province-code';
 
 @Component({
   selector: 'stats-tabs-count',
@@ -100,6 +101,8 @@ export class TabsCountComponent implements OnInit {
   //#endregion
 
   //#region Const
+
+  readonly isBNH = isBNH;
 
   //#endregion
 

@@ -10,6 +10,7 @@ import { CacheConst } from '@app/core/constant/AnyConstant';
 import { CacheAll } from '@app/core/lib/cache';
 import { Constant } from '@app/core/constant/api-map/Constant';
 import { Router, UrlSerializer } from '@angular/router';
+import { BusiProcConstant } from '@app/core/constant/api-main/BusiProcConstant';
 
 @Injectable({
   providedIn: 'root'
@@ -109,6 +110,11 @@ export class MainService {
   getListObjTypes(searchKey: string){
     const url = this.catApiUrl.concat(LayerConstant.OBJ_TYPE_GET_LIST)
                                 .replace("{searchKey}", searchKey);
+    return this.http.get(url);
+  }
+
+  getListActType(){
+    const url = this.catApiUrl.concat(BusiProcConstant.GET_OBJTYPE_BY_OBJCLASS);
     return this.http.get(url);
   }
 

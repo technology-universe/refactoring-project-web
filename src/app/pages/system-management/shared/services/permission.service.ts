@@ -164,6 +164,11 @@ export class PermissionService {
     const url = this.systemApiUrl.concat(Constant.FUNC_MODULE_GET_LIST);    
     return this.http.get(url);
   }
+
+  OC_getByAdmstrProcedId(id: string){
+    const url = this.systemApiUrl.concat(Constant.OBJECT_CLASS_ADMSTR_PROCED).replace("{id}", id);
+    return this.http.get(url);
+  }
   //#endregion
   //#region Perm_Permission
   Perm_getListByGroupPermission(id: string){
