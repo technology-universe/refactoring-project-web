@@ -127,7 +127,7 @@ export class PromotionResultComponent implements OnInit {
       .getListPagingPromotionResult(
         this.pageSize,
         this.page,
-        this.sortOrder,      
+        this.sortOrder,
         this.sortBy,
         this.searchKey
       )
@@ -168,6 +168,21 @@ export class PromotionResultComponent implements OnInit {
       sortBy: this.sortBy,
       searchKey: this.searchKey,
     });
+  }
+  changePage($event) {
+    this.page = $event as number;
+    this._getPromotionResult();
+  }
+  search($event) {
+    this.page = 1;
+    this.searchKey = $event.search_string;
+    this._getPromotionResult();
+  }
+
+  formatToDate(dateTime: string) {
+    const [date] = dateTime.split(' ');
+    const [year, month, day] = date.split('-');
+    return `${day}-${month}-${year}`;
   }
 
   filterObjFields() {

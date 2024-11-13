@@ -286,7 +286,8 @@
     "auth_email-invalid": "Email không hợp lệ",
     "auth_phone-invalid": "Số điện thoại không hợp lệ (Gợi ý: Số điện thoại phải bắt đầu bằng đầu số 0 hoặc +84 và có độ dài 10-11 ký tự)",
 
-    "sidebar-menu-system_management": "Quản trị hệ thống",
+    "sidebar-menu-promotinon_result": "Quản lý kết quả",
+    "sidebar-menu-promotinon": "Quản lý khuyến mại",
     "sidebar-menu-system_management_user": "Quản trị người dùng",
     "sidebar-menu-system_management_user_token": "Quản trị người dùng token",
     "sidebar-menu-system_management_lgsp": "Quản trị thông tin kết nối trục",
@@ -4359,6 +4360,14 @@
     "violation_management-submit_devision_leader-page-title": "Lãnh đạo Phòng phân công xử lý",
     "violation_management-document_management-page-title":"Chi tiết hồ sơ đơn thư",
     "violation-inspectionteam-members-label": "Người tham gia",
+
+    "promotion-result_note": "Ghi chú",
+    "promotion-result_synchronize_name": "Kết quả đồng bộ",
+    "promotion-result_promotion_result_name": "Kết quả hồ sơ",
+    "promotion-result_document_name": "Tên hồ sơ",
+    "promotion-result_user_name": "Người phê duyệt",
+    "promotion-result_create_date": "Ngày tạo",
+
     "full_name":"Tên thương nhân",
     "code":"Số biên nhận",
     "product":"Hàng hóa dịch vụ khuyến mại",
