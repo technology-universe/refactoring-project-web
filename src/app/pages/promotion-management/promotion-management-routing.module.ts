@@ -66,6 +66,14 @@ const routes: Routes = [
         (m) => m.DocHandleModule
       ),
   },
+  {
+    path: 'promotion-result',
+    canLoad: [AuthGuard],
+    loadChildren: () =>
+      import('./promotion-result/promotion-result.module').then(
+        (m) => m.PromotionResultModule
+      ),
+  },
 ];
 
 @NgModule({

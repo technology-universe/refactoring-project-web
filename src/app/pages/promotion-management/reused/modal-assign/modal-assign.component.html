@@ -16,6 +16,15 @@
 
         </div>
         <div class="row mb-1 pt-0 pb-0">
+          <label for="name" class="col-form-p col-lg-4 col-md-5 mt-2 pt-2 text-center">{{'promotion-result' | translate}}: <span class="red">*</span></label>
+          <div class="col-lg-8 col-md-7">
+            <select class="form-control" (change)="onChangePromotionResult($event.target.value)">
+              <option value="">{{'choose-promotion-result' | translate}}</option>
+              <option *ngFor="let option of promotionResult" [value]="option.code">{{ option.name }}</option>
+            </select>
+          </div>
+        </div>
+        <div class="row mb-1 pt-0 pb-0">
             <label for="name" class="col-form-p col-lg-4 col-md-5 mt-2 pt-2 text-center">{{'mover-name' |
                 translate}}: <span class="red">*</span></label>
             <div class="col-lg-8 col-md-7 boxInput">

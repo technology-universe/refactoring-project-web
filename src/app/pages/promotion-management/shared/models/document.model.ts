@@ -141,6 +141,7 @@ export class Assign {
   assignedAt?: string;
   assignedNote?: string;
   status?: string;
+  promotionResultCode?: string;
 }
 export class AssignHandleViolation {
   AssignHandleViolations?:

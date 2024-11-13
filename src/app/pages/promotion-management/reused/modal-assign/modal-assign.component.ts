@@ -22,8 +22,10 @@ export class ModalAssignComponent implements OnInit {
   note: string = '';
   title: string = "";
   listAssignee: Assignee[] = [];
+  promotionResult: any;
   selectAssignee: Assignee;
   assigneeId: string = '';
+  promotionResultCode: string = '';
   nextProcStepLinkId: string;
   assignDocs: assignDocs[] = [];
   @Output() onClick = new EventEmitter<object>();
@@ -46,7 +48,7 @@ export class ModalAssignComponent implements OnInit {
 
 
   ) {
-    if (!this.size) this.size = 'md'; 
+    if (!this.size) this.size = 'md';
     if (!this.actionType) this.actionType = 'create';
   }
 
@@ -66,8 +68,24 @@ export class ModalAssignComponent implements OnInit {
         this.toast.error(error.message);
       })
   }
+  getPromotionResult() {
+    this.documentService.getPromotionResult().subscribe(rs => {
+      let result = rs as ApiReturnModel;
+      if (result.code == 0) {
+        this.promotionResult = result.data;
+      } else {
+        if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
+      }
+    },
+      error => {
+        this.toast.error(error.message);
+      })
+  }
   onChangeAssignee(event) {
     this.assigneeId = event.id;
+  }
+  onChangePromotionResult(code: string) {
+    this.promotionResultCode = code;
   }
   getUsername() {
     let json = CacheAll.getCookie(CacheConst.USER_DETAIL);
@@ -80,7 +98,8 @@ export class ModalAssignComponent implements OnInit {
     }
   }
   isDisabled() {
-    if (this.assigneeId == '') {
+    if(!this.assigneeId || !this.note || !this.promotionResultCode)
+    {
       return true
     }
     return false
@@ -92,8 +111,9 @@ export class ModalAssignComponent implements OnInit {
     this.nextProcStepLinkId = item.id;
     this.note = "";
     this.getAssignee();
+    this.getPromotionResult();
     this.createAssignDocs(documentIdList);
-   
+
     this.modalReference = this.modalService.open(this.modal, {
       ariaLabelledBy: 'modal-basic-title',
       centered: false,
@@ -125,6 +145,7 @@ export class ModalAssignComponent implements OnInit {
       assigneeId: this.assigneeId,
       assignedAt: this.dateAssign,
       assignedNote: this.note,
+      promotionResultCode: this.promotionResultCode
     }
     this.onClick.emit(data);
   }

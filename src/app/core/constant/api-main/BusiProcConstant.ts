@@ -46,6 +46,8 @@ export const BusiProcConstant = {
     LIST_PAGING_DOC_CRITERIA: 'PBDocCriteria/listPaging?pageIndex={page}&sortOrder={sort}&sortBy={sortBy}&searchKey={searchKey}',
     CRUD_DOC_CRITERIA: 'PBDocCriteria/{id}',
     // Hồ sơ
+    GET_PROMOTION_RESULT:'ObjType/byObjClass/PromotionResults',
+    LIST_PAGING_PROMOTION_RESULT: 'PromotionResult/listPaging?pageIndex={page}&pageSize={pageSize}&sortOrder={sort}&sortBy={sortBy}&searchKey={searchKey}',
     UPDATE_PROC_STEP_PROCESS_STATUS_DOCID: 'PBDocProcStep/{id}',
     LIST_PROC_STEP_DOCID: 'PBDocProcStep?documentId={documentId}&sortBy=assignedAt&sortOrder=desc',
     LIST_PROC_STEP_DOCID_EXCEL: 'PBDocProcStep/exportExcel?documentId={documentId}&sortBy=assignedAt&sortOrder=desc',
@@ -67,6 +69,7 @@ export const BusiProcConstant = {
     GET_PROC_STEP_LINK_BY_ID: 'PBProcStepLink?admstrProcedId={admstrProcedId}&admstrProcedSectorId={admstrProcedSectorId}',
     GET_LIST_ASSIGNEE: 'PBDocProcStep/getAssignees?nextProcStepLinkId={nextProcStepLinkId}',
     ASSIGN_DOCUMENT: 'PBDocProcStep/assign',
+    PROMOTION_ASSIGN_DOCUMENT: 'PBDocProcStep/PromotionAssign',
     POST_APPRAISAL_DOCUMENT: 'PBDocCriteria',
     PUT_APPRAISAL_DOCUMENT: 'PBDocCriteria/{id}',
     UPDATE_DOCUMENT: 'PBDocument/{id}',

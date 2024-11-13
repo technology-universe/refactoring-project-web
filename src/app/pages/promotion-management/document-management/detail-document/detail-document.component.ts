@@ -131,7 +131,7 @@ export class DetailDocumentComponent implements OnInit {
   changeUrl() {
     // let currentUrl = window.location.pathname;
     // let data = [{
-    //   key: "currentTab",
+    //   key: "currentTab",,
     //   value: this.currentTab
     // }] as ChangeURLModel[];
     // this.basicService.replaceUrlParams(currentUrl, data);

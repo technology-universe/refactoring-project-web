@@ -151,8 +151,28 @@ export class DocumentService {
       .replace('{nextProcStepLinkId}', nextProcStepLinkId)
     return this.http.get(url);
   }
+
+  getPromotionResult(){
+    const url = `${this.catApiUrl}${BusiProcConstant.GET_PROMOTION_RESULT}`
+  return this.http.get(url);
+  }
+
+  getListPagingPromotionResult(pageSize: number, page: number, sort: string, sortBy: string, searchKey: string) {
+    var url = `${this.pbApiUrl}${BusiProcConstant.LIST_PAGING_PROMOTION_RESULT}`
+      .replace("{page}", "" + page)
+      .replace("{sort}", sort)
+      .replace("{sortBy}", sortBy)
+      .replace("{searchKey}", searchKey)
+      .replace("{pageSize}", "" + pageSize);
+    url = url.replace(/&+/g, '&')
+    return this.http.get(url);
+  }
   AssignDoc(data) {
     const url = this.pbApiUrl.concat(BusiProcConstant.ASSIGN_DOCUMENT);
+    return this.http.post(url, data);
+  }
+  PromotionAssignDoc(data) {
+    const url = this.pbApiUrl.concat(BusiProcConstant.PROMOTION_ASSIGN_DOCUMENT);
     return this.http.post(url, data);
   }
 

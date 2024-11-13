@@ -42,8 +42,8 @@ export class TableBusinessProcessComponent implements OnInit {
 	pageSize: number = 10;
 	searchKey: string = "";
 	indexDoc: number = 1;
-	sort: string = "asc";
-	sortBy: string = "code";
+	sort: string = "desc";
+	sortBy: string = "documentReceivedDate";
 	isShowLoading: boolean = false;
 	pageDetail: string;
 	nameTab1: string;
@@ -357,7 +357,7 @@ export class TableBusinessProcessComponent implements OnInit {
 		this.loadData(this.page, this.searchKey, this.pageSize, this.stepCode);
 	}
 	saveAssign(data) {
-		this.documentService.AssignDoc(data).subscribe(
+		this.documentService.PromotionAssignDoc(data).subscribe(
 			(rs) => {
 				this.isShowLoading = false;
 				let result = rs as ApiReturnModel;
@@ -440,13 +440,7 @@ export class TableBusinessProcessComponent implements OnInit {
 	}
 
 	multiRejectDoc() {
-		// let idLst  = [];
 
-		// this.selectDoc.forEach(element => {
-		//     idLst.push(element);
-
-		// });
-		// this.reject(idLst);
 		this.excecuteReject(this.selectDoc);
 	}
 }
