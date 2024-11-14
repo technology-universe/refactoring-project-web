@@ -370,6 +370,8 @@
     "sidebar-menu-field_survey_plan": "Kế hoạch khảo sát",
     "sidebar-menu-field_survey_history": "Lịch sử khảo sát",
 
+    "sidebar-menu-promotion-management_doc_handle": "Xử lý hồ sơ",
+
     "sidebar-menu-zoning": "Quản lý Quy hoạch",
     "sidebar-menu-indicators": "Quản lý chỉ tiêu",
     "sidebar-menu-indicators_planning": "Quản lý kế hoạch",
@@ -880,6 +882,13 @@
     "process-management-detail_criteria-appraisal-actual": "Tiêu chí thẩm định thực tế",
     "process-management-detail_criteria_title": "Chi tiết tiêu chí thẩm định",
 
+    "promotion-detail-admstrProced": "Loại hồ sơ",
+    "promotion-detail-user": "Người phê duyệt",
+    "promotion-detail-note": "Ghi chú",
+    "promotion-detail-created-date": "Ngày phê duyệt",
+    "promotion-detail-synchronize-result": "Kết quả đồng bộ",
+    "promotion-detail-synchronize-date": "Ngày đồng bộ",
+    "promotion-detail-result": "Kết quả",
 
     "enterprise-simple-report-management-code": "Mã báo cáo",
     "enterprise-simple-report-management-name": "Tên báo cáo",

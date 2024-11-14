@@ -167,6 +167,12 @@ export class DocumentService {
     url = url.replace(/&+/g, '&')
     return this.http.get(url);
   }
+
+  getPromotionResultById(id: string) {
+    const url = `${this.pbApiUrl}${BusiProcConstant.GET_PROMOTION_RESULT_BY_ID}`
+      .replace("{id}", id)
+    return this.http.get(url);
+  }
   AssignDoc(data) {
     const url = this.pbApiUrl.concat(BusiProcConstant.ASSIGN_DOCUMENT);
     return this.http.post(url, data);
@@ -471,6 +477,13 @@ export class DocumentService {
   downloadCriterial(docmentId) {
     const url = `${this.pbApiUrl}${Constant.DOWNLOAD_CRITERIAL}`
       .replace('{docmentId}', docmentId)
+
+    return this.http.get(url, { responseType: 'blob'});
+  }
+
+  downloadPromotionResult(promotionResultId) {
+    const url = `${this.pbApiUrl}${Constant.DOWNLOAD_PROMOTION_RESULT}`
+      .replace('{promotionResultId}', promotionResultId)
 
     return this.http.get(url, { responseType: 'blob'});
   }

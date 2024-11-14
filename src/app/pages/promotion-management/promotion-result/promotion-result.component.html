@@ -45,6 +45,9 @@
                                               {{"global_order_num" | translate}}
                                           </th>
                                           <th scope="col" class="middle-vertical">
+                                            {{"global_action" | translate}}
+                                          </th>
+                                          <th scope="col" class="middle-vertical">
                                             {{"promotion-result_document_name" | translate}}
                                           </th>
                                           <th scope="col" class="middle-vertical">
@@ -67,6 +70,16 @@
                                   <tbody>
                                       <tr *ngFor="let item of data | slice: (page-1) * pageSize : page * pageSize; let i = index">
                                           <td class="text-center">{{ (page - 1) * pageSize + i + 1 }}</td>
+                                          <td class="text-center" ngbDropdown display="static">
+                                            <button class="btn btn-action" title="{{'global_detail' | translate}}"
+                                                (click)="detail(item.document.id, item.id)"><span
+                                                    class="mdi mdi-eye text-success"></span></button>
+                                            <button *ngIf="item.document.admstrProced.code == '6466'" class="btn btn-action"
+                                                title="{{'document-export-appraisal-minutes' | translate}}"
+                                                (click)="downloadPromotionResult(item.id)"
+                                                ><span
+                                                    class="mdi mdi-file-export"></span></button>
+                                          </td>
                                           <td *ngIf="item.document.name" class="text-center">{{item.document.name}}</td>
                                           <td *ngIf="!item.document.name" class="text-center not-found-content">
                                               <em>{{'global_no-infor' | translate}}</em>
@@ -75,6 +88,7 @@
                                           <td *ngIf="!item.promotionResults.name" class="text-center not-found-content">
                                               <em>{{'global_no-infor' | translate}}</em>
                                           </td>
+
                                           <td *ngIf="item.synchronize.name" class="text-center">{{item.synchronize.name}}</td>
                                           <td *ngIf="!item.synchronize.name" class="text-center not-found-content">
                                               <em>{{'global_no-infor' | translate}}</em>

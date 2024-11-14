@@ -112,8 +112,8 @@ export class TableBusinessProcessComponent implements OnInit {
 			this.assignee = "document_received_person"; // "document_assigned_person"; // "Người được phân công"
 		}
 		if (this.baseStepCode == "DOC_HANDLE") {
-			this.nameTab1 = "document-not-process";
-			this.nameTab2 = "document-have-handle";
+			this.nameTab1 = "global_unresolve";
+			this.nameTab2 = "global_resolve";
 			this.assignee = "document_received_person"; // "document--department-leader"; // "Lãnh Đạo Phòng"
 			localStorage.removeItem("promotion-management-tab");
 		}

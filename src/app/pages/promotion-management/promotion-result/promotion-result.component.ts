@@ -1,5 +1,5 @@
 import { Component, OnInit, ViewChild } from '@angular/core';
-import { ActivatedRoute } from '@angular/router';
+import { ActivatedRoute, Router } from '@angular/router';
 import { Basic } from '@app/core/lib/basic';
 import { AuthService } from '@app/core/services/auth/auth.service';
 import { BasicService } from '@app/core/services/basic/basic.service';
@@ -13,7 +13,7 @@ import {
 import { TranslateService } from '@ngx-translate/core';
 import { PerfectScrollbarConfigInterface } from 'ngx-perfect-scrollbar';
 import { ToastrService } from 'ngx-toastr';
-
+import { saveAs } from 'file-saver';
 @Component({
   selector: 'app-promotion-result',
   templateUrl: './promotion-result.component.html',
@@ -59,7 +59,8 @@ export class PromotionResultComponent implements OnInit {
     private _activatedRoute: ActivatedRoute,
     private _translateService: TranslateService,
     private _documentService: DocumentService,
-    private _layerListService: LayerListService
+    private _layerListService: LayerListService,
+    private router: Router
   ) {
     this._activatedRoute.queryParams.subscribe((data) => {
       this.page = data.page ? parseInt(data.page) : 1;
@@ -96,6 +97,14 @@ export class PromotionResultComponent implements OnInit {
 
   handleActionSuccess($event) {
     this._getPromotionResult();
+  }
+
+  downloadPromotionResult(id:string) {
+    this._documentService.downloadPromotionResult(id).subscribe(res => {
+      saveAs(res, "PromotionResult-" + new Date().toISOString().slice(0, 10));
+    }, error => {
+      this._toastrService.error(error.message);
+    });
   }
 
   //#endregion
@@ -189,5 +198,11 @@ export class PromotionResultComponent implements OnInit {
     return Basic.filterObjFields(this.objFields, ObjectFieldShowType.List);
   }
 
+  detail(id, id2) {
+		this.router.navigate(
+			[`promotion-management/promotion-result/`, id, "general-information"],
+			{ queryParams: {id2} }
+		);
+	}
   //#endregion
 }
