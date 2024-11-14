@@ -93,6 +93,14 @@ const routes: Routes = [
       ),
   },
   {
+    path: 'Artist',
+    canLoad: [AuthGuard],
+    loadChildren: () =>
+      import('./pages/artist-manage/artist-manage.module').then(
+        (m) => m.ArtistManageModule
+      ),
+  },
+  {
     path: 'AgrialProductManage',
     canLoad: [AuthGuard],
     loadChildren: () =>

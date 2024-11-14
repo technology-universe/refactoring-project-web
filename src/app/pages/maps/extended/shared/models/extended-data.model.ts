@@ -173,6 +173,19 @@ export class SailorManageModel {
   "certExpDate": string;
 }
 
+export class ArtistManageModel {
+  "id": string;
+  "name": string;
+  "code": string;
+  "businessCode": string;
+  "address": string;
+  "objectId": string;
+  "certAuthority": string;
+  "certIssuedDate": string;
+  "certPlace": string;
+  "certExpDate": string;
+}
+
 export class FairsEvtForeignModel {
   "id": string;
   "name": string;
