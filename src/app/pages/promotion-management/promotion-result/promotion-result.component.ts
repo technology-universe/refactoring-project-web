@@ -45,6 +45,10 @@ export class PromotionResultComponent implements OnInit {
   searchKey: string = '';
   sortBy: string = 'createdAt';
   sortOrder: string = 'desc';
+  promotionResult: any;
+  synchronize: any;
+  promotionResultCode: string = 'HL';
+  synchronizeCode: string = '';
 
   // delete modal
 
@@ -76,6 +80,9 @@ export class PromotionResultComponent implements OnInit {
 
   ngOnInit(): void {
     this._getObjField();
+    this.getPromotionResult();
+    this.getSynchronize();
+    // this.setDefaultPromotionResult();
   }
 
   //#endregion
@@ -105,6 +112,48 @@ export class PromotionResultComponent implements OnInit {
     }, error => {
       this._toastrService.error(error.message);
     });
+  }
+  // setDefaultPromotionResult() {
+  //   const defaultOption = this.synchronize.find(option => option.code === this.promotionResultCode);
+  //   if (defaultOption) {
+  //     this.promotionResultCode = defaultOption.code;
+  //   }
+  // }
+  onChangePromotionResult(code: string) {
+    this.promotionResultCode = code;
+    this._getPromotionResult();
+  }
+
+  onChangeSynchronize(code: string) {
+    this.synchronizeCode = code;
+    this._getPromotionResult();
+  }
+
+  getPromotionResult() {
+    this._documentService.getPromotionResult().subscribe(rs => {
+      let result = rs as ApiReturnModel;
+      if (result.code == 0) {
+        this.promotionResult = result.data;
+      } else {
+        if (!this._authService.checkInvalidResponse(result)) this._toastrService.error(result.message);
+      }
+    },
+      error => {
+        this._toastrService.error(error.message);
+      })
+  }
+  getSynchronize() {
+    this._documentService.getSynchronize().subscribe(rs => {
+      let result = rs as ApiReturnModel;
+      if (result.code == 0) {
+        this.synchronize = result.data;
+      } else {
+        if (!this._authService.checkInvalidResponse(result)) this._toastrService.error(result.message);
+      }
+    },
+      error => {
+        this._toastrService.error(error.message);
+      })
   }
 
   //#endregion
@@ -138,7 +187,9 @@ export class PromotionResultComponent implements OnInit {
         this.page,
         this.sortOrder,
         this.sortBy,
-        this.searchKey
+        this.searchKey,
+        this.promotionResultCode,
+        this.synchronizeCode
       )
       .subscribe(
         (rs) => {
