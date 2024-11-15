@@ -1,10 +1,4 @@
-import {
-  Component,
-  OnInit,
-  Output,
-  EventEmitter,
-  Input,
-} from '@angular/core';
+import { Component, OnInit, Output, EventEmitter, Input } from '@angular/core';
 import { TranslateService } from '@ngx-translate/core';
 import { LayerListModel } from '@shared/models/layerlist.model';
 import { ToastrService } from 'ngx-toastr';
@@ -16,6 +10,7 @@ import { Basic } from '@app/core/lib/basic';
 import { DynamicService } from '@app/core/services/dynamic/dynamic.service';
 import { BasicService } from '@app/core/services/basic/basic.service';
 import { ModelType } from '@app/shared/enums/model-type.enum';
+import { isBNH } from '@app/core/lib/check-province-code';
 
 @Component({
   selector: 'import-excel',
@@ -83,10 +78,12 @@ export class ImportExcelComponent implements OnInit {
         fileName += this.selectedLayer.subCode + '_';
       fileName += tmp;
       // const url = "assets/file/DOIT_ExcelImport/"+this.selectedLayer.code+"_import.xlsx"
+      const layerCode =
+        this.selectedLayer.code === 'KeyEnergy' && isBNH
+          ? this.selectedLayer.code + '_BNH'
+          : this.selectedLayer.code;
       const url =
-        'assets/file/ExcelImport_New/ExcelImport_' +
-        this.selectedLayer.code +
-        '.xlsx';
+        'assets/file/ExcelImport_New/ExcelImport_' + layerCode + '.xlsx';
       const link = document.createElement('a');
       link.download = fileName;
       link.href = url;
@@ -96,7 +93,7 @@ export class ImportExcelComponent implements OnInit {
 
   handleChooseFile($event) {
     this.onClear.emit();
-    
+
     //get and check file
     this.fileUpload = $event.target.files[0];
     $event.target.files = undefined;
