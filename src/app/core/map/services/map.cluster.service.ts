@@ -95,7 +95,7 @@ export class MapClusterService {
     const layer = this.layers.find((layer) => layer.codeOnDb === layerCodeOnDb);
     const layerIcon = new Icon({
       src: layer.iconUrl,
-      scale: 0.08,
+      // scale: 0.08,
     });
 
     return new Style({
