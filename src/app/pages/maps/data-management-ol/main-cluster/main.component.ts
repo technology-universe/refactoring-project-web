@@ -1398,7 +1398,9 @@ export class MainClusterComponent implements AfterViewInit {
     if (!features?.length) return;
 
     const modifyFeature = features[0];
-    const modifyFeatureId = modifyFeature.getId().toString();
+    const modifyFeatureId =
+      modifyFeature?.getId()?.toString() ??
+      modifyFeature?.getProperties()?.['features']?.[0].getProperties()?.['Id'];
     const layerCode = modifyFeatureId.split('.')?.length
       ? modifyFeatureId.split('.')[0]
       : undefined;
