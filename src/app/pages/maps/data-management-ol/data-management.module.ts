@@ -28,6 +28,8 @@ import { PopupDataDynamicComponent } from './reused-dynamic/popup-data/popup-dat
 import { PopupExtendDynamicComponent } from './reused-dynamic/popup-data/popup-extend/popup-extend.component';
 import { PopupEditorDynamicComponent } from './reused-dynamic/popup-editor/popup-editor.component';
 import { LinkTableMngDynamicModule } from './add-on-modules/link-table-mng-dynamic/link-table-mng.module';
+import { MainClusterComponent } from './main-cluster/main.component';
+import { LayerListClusterComponent } from './widgets/layer-list-cluster/layer-list.component';
 
 @NgModule({
   declarations: [
@@ -49,6 +51,9 @@ import { LinkTableMngDynamicModule } from './add-on-modules/link-table-mng-dynam
     PopupDataDynamicComponent,
     PopupExtendDynamicComponent,
     PopupEditorDynamicComponent,
+
+    MainClusterComponent,
+    LayerListClusterComponent,
   ],
   imports: [
     CommonModule,
