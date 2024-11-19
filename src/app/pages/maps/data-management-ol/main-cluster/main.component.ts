@@ -1397,10 +1397,12 @@ export class MainClusterComponent implements AfterViewInit {
     const features = this._singleHighlightLayer?.getSource()?.getFeatures();
     if (!features?.length) return;
 
-    const modifyFeature = features[0];
-    const modifyFeatureId =
-      modifyFeature?.getId()?.toString() ??
-      modifyFeature?.getProperties()?.['features']?.[0].getProperties()?.['Id'];
+    const modifyFeatures = features?.[0]?.getProperties()?.['features'];
+
+    const modifyFeature = !modifyFeatures?.length
+      ? features?.[0]
+      : modifyFeatures?.[0];
+    const modifyFeatureId = modifyFeature?.getId()?.toString();
     const layerCode = modifyFeatureId.split('.')?.length
       ? modifyFeatureId.split('.')[0]
       : undefined;
