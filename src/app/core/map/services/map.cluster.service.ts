@@ -235,6 +235,7 @@ export class MapClusterService {
   clusterHulls = new VectorLayer({
     source: this.clusterSource,
     style: this.clusterHullStyle.bind(this),
+    zIndex: 10000
   });
 
   // Layer displaying the clusters and individual features.
@@ -243,12 +244,14 @@ export class MapClusterService {
     style: this.clusterStyle.bind(this),
     maxResolution: this.MAX_RESOLUTION,
     // minResolution: this.MIN_RESOLUTION,
+    zIndex: 10000
   });
 
   // Layer displaying the expanded view of overlapping cluster members.
   clusterCircles = new VectorLayer({
     source: this.clusterSource,
     style: this.clusterCircleStyle.bind(this),
+    zIndex: 10000
   });
 
   resetClusterSource(layerCodes: string[]) {
