@@ -113,6 +113,7 @@ export class MainComponent implements OnInit {
   selectionQuarter: number = null;
   selectionYear: number = null;
   selectionProcedureId: string = null;
+  selectionProcedureCode: string = null;
   selectionDepartmant: string = null;
   selectionTyprOrStituation: string = 'type';
   selectionDepartmantName: string = null;
@@ -437,11 +438,11 @@ export class MainComponent implements OnInit {
   }
 
   onChangeProcedure(e) {
-    this.selectionProcedureId = e.data.code;
-    const id = e.data.id ?? this.selectionProcedureId;
+    this.selectionProcedureId = e.data.id ?? e.data.code;
+    this.selectionProcedureCode = e.data.code;
 
     if (this.isBNH) {
-      this.getObjClassByAdmstrProcedId(id);
+      this.getObjClassByAdmstrProcedId(this.selectionProcedureId);
     }
   }
 
@@ -455,6 +456,7 @@ export class MainComponent implements OnInit {
     if (this._selectboxProcedure != undefined) {
       this._selectboxProcedure.refresh();
       this.selectionProcedureId = null;
+      this.selectionProcedureCode = null;
     }
     if (this._selectboxTypeObjCert != undefined) {
       this._selectboxTypeObjCert.refresh();
@@ -573,6 +575,7 @@ export class MainComponent implements OnInit {
     this.selectionDepartmant = null;
     this.data = null;
     this.selectionProcedureId = null;
+    this.selectionProcedureCode = null;
     this.selectObjClassCode = null;
     this.selectObjClassSubCode = null;
   }
@@ -628,6 +631,7 @@ export class MainComponent implements OnInit {
     this.selectionDepartmant = null;
     this.data = null;
     this.selectionProcedureId = null;
+    this.selectionProcedureCode = null;
     this.selectObjClassCode = null;
     this.selectObjClassSubCode = null;
   }
@@ -676,6 +680,7 @@ export class MainComponent implements OnInit {
           this.selectionCriterionActTypeId === 'null'
             ? undefined
             : this.selectionCriterionActTypeId;
+        data.admstrProcedId = this.selectionProcedureId;
       }
 
       this.getAPICert(data);
@@ -692,7 +697,7 @@ export class MainComponent implements OnInit {
         toDate: this.selectionToDate,
         departmentCode: this.selectionDepartmant,
         criteriaCode: 'status',
-        admstrProcedCode: this.selectionProcedureId,
+        admstrProcedCode: this.selectionProcedureCode,
         resultCode: this.selectionCriterionId,
       };
 
