@@ -438,9 +438,10 @@ export class MainComponent implements OnInit {
 
   onChangeProcedure(e) {
     this.selectionProcedureId = e.data.code;
+    const id = e.data.id ?? this.selectionProcedureId;
 
-    if (this.isBNH && e.data.id) {
-      this.getObjClassByAdmstrProcedId(e.data.id);
+    if (this.isBNH) {
+      this.getObjClassByAdmstrProcedId(id);
     }
   }
 
