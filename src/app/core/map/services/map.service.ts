@@ -822,7 +822,7 @@ export class MapService {
         new Style({
           image: new Icon({
             src: iconUrl,
-            scale: 0.08,
+            // scale: 0.08,
           }),
         })
     );
