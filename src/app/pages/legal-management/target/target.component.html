@@ -141,17 +141,18 @@
       <div class="card-footer">
         <div class="mt-2" *ngIf="total > 0">
           <ngb-pagination
-            [(page)]="page"
-            [pageSize]="pageSize"
-            [collectionSize]="total"
-            [boundaryLinks]="true"
-            [maxSize]="5"
-            [rotate]="true"
-            [ellipses]="false"
-            aria-label="Default pagination"
-            class="pt-3 pagination-rounded d-flex justify-content-end"
-          >
-          </ngb-pagination>
+          [(page)]="page"
+          (pageChange)="handleChangePage($event)"
+          [pageSize]="pageSize"
+          [collectionSize]="total"
+          [boundaryLinks]="true"
+          [maxSize]="5"
+          [rotate]="true"
+          [ellipses]="false"
+          aria-label="Default pagination"
+          class="pt-3 pagination-rounded d-flex justify-content-end"
+        >
+        </ngb-pagination>
         </div>
       </div>
     </div>

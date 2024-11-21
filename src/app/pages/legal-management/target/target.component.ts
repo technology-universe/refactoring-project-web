@@ -121,7 +121,7 @@ export class TargetComponent implements OnInit {
     this.selectedCategory = data;
 
     if (!data.code) {
-      this._getListLegislationCriteriaElement();
+      this._getListPagingLegislationCriteriaElement();
     } else {
       this._getListElementByLegislationCategoryId(
         this.selectedCriteriaElementStatus?.code,
@@ -138,7 +138,7 @@ export class TargetComponent implements OnInit {
     this.selectedCriteriaElementStatus = data;
 
     if (!this.selectedCategory?.code) {
-      this._getListLegislationCriteriaElement();
+      this._getListPagingLegislationCriteriaElement();
     } else {
       this._getListElementByLegislationCategoryId(
         this.selectedCriteriaElementStatus?.code,
@@ -190,6 +190,12 @@ export class TargetComponent implements OnInit {
     this.parentTargetCreateComponent.open(this.objFields, null, 'create');
   }
 
+  handleChangePage($event) {
+    this.page = $event as number;
+    this._getListPagingLegislationCriteriaElement();
+    this.changeUrl();
+  }
+
   //#endregion
 
   //#region Data
@@ -221,7 +227,7 @@ export class TargetComponent implements OnInit {
           let result = rs as ApiReturnModel;
           if (result.code == 0) {
             this.criteriaObjFields = result.data;
-            this._getListLegislationCriteriaElement();
+            this._getListPagingLegislationCriteriaElement();
           } else {
             if (!this._authService.checkInvalidResponse(result))
               this._toastrService.error(result.message);
@@ -267,7 +273,7 @@ export class TargetComponent implements OnInit {
 
             const selectedCategoryId = this.selectedCategory?.id;
             if (!selectedCategoryId) {
-              this._getListLegislationCriteriaElement();
+              this._getListPagingLegislationCriteriaElement();
             } else {
               this._getListElementByLegislationCategoryId(
                 this.selectedCriteriaElementStatus?.code,
@@ -312,17 +318,17 @@ export class TargetComponent implements OnInit {
       );
   }
 
-  private _getListLegislationCriteriaElement() {
+  private _getListPagingLegislationCriteriaElement() {
     this._legalService
-      .getListLegislationCriteriaElement('name', 'asc', '', {
+      .getListPagingLegislationCriteriaElement(this.page,this.pageSize,'name', 'asc', '', {
         statusCode: this.selectedCriteriaElementStatus?.code ?? 'ACTIVE',
       })
       .subscribe(
         (rs) => {
           let result = rs as ApiReturnModel;
           if (result.code == 0) {
-            this.data = result.data;
-            this.total = this.data.length;
+            this.data = result.data.content;
+            this.total = result.data.totalElements;
           } else {
             if (!this._authService.checkInvalidResponse(result))
               this._toastrService.error(result.message);
@@ -333,7 +339,28 @@ export class TargetComponent implements OnInit {
         }
       );
   }
-
+  // private _getListLegislationCriteriaElement() {
+  //   this._legalService
+  //     .getListLegislationCriteriaElement('name', 'asc', '', {
+  //       statusCode: this.selectedCriteriaElementStatus?.code ?? 'ACTIVE',
+  //     })
+  //     .subscribe(
+  //       (rs) => {
+  //         let result = rs as ApiReturnModel;
+  //         if (result.code == 0) {
+  //           this.data = result.data;
+  //           this.total = this.data.length;
+  //         } else {
+  //           if (!this._authService.checkInvalidResponse(result))
+  //             this._toastrService.error(result.message);
+  //         }
+  //       },
+  //       (error) => {
+  //         this._toastrService.error(error.message);
+  //       }
+  //     );
+  // }
+  
   private _createLegislationCategories(data) {
     this._legalService.createLegislationCategories(data).subscribe(
       (rs) => {
