@@ -204,7 +204,7 @@ export class SearchBoxDocumentComponent implements OnInit {
         return;
       }
     }
-    form.deparmant = this.selectionDepartmant;
+    // form.deparmant = this.selectionDepartmant;
     this.submitDataOut.emit(form);
   }
   getListDepartment() {
@@ -213,11 +213,11 @@ export class SearchBoxDocumentComponent implements OnInit {
         let result = rs as ApiReturnModel;
         if (result.code == 0) {
           let newArr = result.data;
-          let dataNull = {
-            name: '--- Chọn phòng ban ---',
-            code: '',
-          };
-          newArr.unshift(dataNull);
+          // let dataNull = {
+          //   name: '--- Chọn phòng ban ---',
+          //   code: '',
+          // };
+          // newArr.unshift(dataNull);
           this.department = newArr;
         } else {
           if (!this.authService.checkInvalidResponse(result))

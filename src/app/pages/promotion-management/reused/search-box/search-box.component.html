@@ -1,4 +1,4 @@
-<form class="form" [formGroup]="actionFormGroup">
+<form class="form" [formGroup]="actionFormGroup" (ngSubmit)="clickLink()">
   <div class="row">
     <div class="col-lg-6 col-md-12">
       <div class="row">
@@ -100,14 +100,27 @@
           class="col-form-p col-lg-3 col-md-4 font-weight-bold"
           >{{ 'deparmant' | translate }}</label
         >
-        <selectbox-w-search
+        <select
+          class="form-control custom-select col-lg-8 col-md-7 pl-3"
+          formControlName="deparmant"
+        >
+          <option class="title" value="">---Chọn phòng ban---</option>
+          <option
+            *ngFor="let item of department"
+            value="{{ item.code }}"
+            title="{{ item.name }}"
+          >
+            {{ truncate(item.name, 50) }}
+          </option>
+        </select>
+        <!-- <selectbox-w-search
           class="selectbox col-lg-8 col-md-7 boxwidth"
           [searchId]="'searchWidgetAttributesId'"
           [data]="department"
           [title]="selectboxTitle"
           (onSelect)="onChangeDepartment($event)"
         >
-        </selectbox-w-search>
+        </selectbox-w-search> -->
       </div>
       <div class="row">
         <label
@@ -288,14 +301,13 @@
       </div>
     </div>
   </div>
+  <div class="modal-footer bg-white">
+    <button
+      type="submit"
+      class="btn btn-success mr-2 p-2"
+      [disabled]="actionFormGroup.invalid"
+    >
+      {{ 'global_search' | translate }}
+    </button>
+  </div>
 </form>
-<div class="modal-footer bg-white">
-  <button
-    type="button"
-    class="btn btn-success mr-2 p-2"
-    [disabled]="actionFormGroup.invalid"
-    (click)="clickLink()"
-  >
-    {{ 'global_search' | translate }}
-  </button>
-</div>
