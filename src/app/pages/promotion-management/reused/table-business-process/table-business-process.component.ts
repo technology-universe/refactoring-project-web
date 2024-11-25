@@ -141,7 +141,7 @@ export class TableBusinessProcessComponent implements OnInit {
 			);
 
 			this.userId = userDetail.id;
-			this.stepCode = `&currBaseStepCode=${this.baseStepCode}&admstrProcedCode=6471,6469,6466,5870,6467,6472`;
+			this.stepCode = `&currBaseStepCode=${this.baseStepCode}&assigneeId=${this.userId}&admstrProcedCode=6469,6466,5870,6467`;
 
 			this.loadData(
 				this.page,
@@ -331,7 +331,7 @@ export class TableBusinessProcessComponent implements OnInit {
 		localStorage.removeItem("promotion-management-tab");
 		this.page = 1;
 		this.currentTab = "unassigned";
-		this.stepCode = `&currBaseStepCode=${this.baseStepCode}&admstrProcedCode=6471,6469,6466,5870,6467,6472`;
+		this.stepCode = `&currBaseStepCode=${this.baseStepCode}&assigneeId=${this.userId}&admstrProcedCode=6469,6466,5870,6467`;
 		this.loadData(this.page, this.searchKey, this.pageSize, this.stepCode);
 	}
 	assigned() {
@@ -353,7 +353,7 @@ export class TableBusinessProcessComponent implements OnInit {
 		}
 		this.page = 1;
 		this.currentTab = "assigned";
-		this.stepCode = `&prevBaseStepCode=${this.baseStepCode}&admstrProcedCode=6471,6469,6466,5870,6467,6472`;
+		this.stepCode = `&prevBaseStepCode=${this.baseStepCode}&assignerId=${this.userId}&admstrProcedCode=6469,6466,5870,6467`;
 		this.loadData(this.page, this.searchKey, this.pageSize, this.stepCode);
 	}
 	saveAssign(data) {

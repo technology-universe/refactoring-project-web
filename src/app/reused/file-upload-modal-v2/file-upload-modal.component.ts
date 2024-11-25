@@ -49,6 +49,8 @@ export class FileUploadModalV2Component implements OnInit {
   subTitle: string;
   uploadElement: any;
   inputValue: string = '';
+  private _inputFileElement: HTMLInputElement;
+
 
   fileTypeModel: FileType;
   acceptFilesInput: string;
@@ -215,6 +217,7 @@ export class FileUploadModalV2Component implements OnInit {
     this.filesUpload = [];
     this.fileUploaded = [];
     this.resetAttrValueUpload();
+    this.resetInputFileElement()
   }
 
   close() {
@@ -231,9 +234,12 @@ export class FileUploadModalV2Component implements OnInit {
     this.filesUpload = this.filesUpload.filter(
       (item) => item.name !== fileName
     );
+    this.resetAttrValueUpload();
+    this.resetInputFileElement()
   }
 
   onFileSelected($event) {
+    this._inputFileElement = $event.target;
     this.isDisabledSubmitImport = false;
     if (!this.multiple) {
       this.refresh();
@@ -317,7 +323,9 @@ export class FileUploadModalV2Component implements OnInit {
     }
     this.resetAttrValueUpload();
   }
-
+  resetInputFileElement() {
+    if (this._inputFileElement) this._inputFileElement.value = this.inputValue;
+  }
   resetAttrValueUpload() {
     this.inputValue = '';
   }
