@@ -28,7 +28,7 @@ export class DocsStatusComponent implements OnInit {
       toDate: null,
       departmentCode: null,
       criteriaCode: "status",
-      admstrProcedCode: "6471,6469,6466,5870,6467,6472",
+      admstrProcedCode: "6469,6466,5870,6467",
     }
     this.getAPIDoc(data);
 
