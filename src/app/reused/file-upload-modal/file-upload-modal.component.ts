@@ -10,7 +10,7 @@ import { ViewAttachFileModalComponent } from '../view-attach-file-modal/view-att
 import { FileUploadService } from '@app/pages/zoning-management-ol/shared/services/file-upload.service';
 import { FileType } from '@app/reused/shared/models/reused.model';
 import { Basic } from '@app/core/lib/basic';
-@Component({ 
+@Component({
   selector: 'file-upload-modal',
   templateUrl: './file-upload-modal.component.html',
   styleUrls: ['./file-upload-modal.component.scss']
@@ -54,7 +54,7 @@ export class FileUploadModalComponent implements OnInit {
     private modalService: NgbModal,
     private planService: PlanService,
     private authService: AuthService,
-    public fileUploadService: FileUploadService, 
+    public fileUploadService: FileUploadService,
   ) {
     if (!this.actionType) this.actionType = 'create';
   }
@@ -108,7 +108,7 @@ export class FileUploadModalComponent implements OnInit {
     }else{
       this.fileType = null;
     }
-    
+
   }
 
   clickLink() {
@@ -140,7 +140,7 @@ export class FileUploadModalComponent implements OnInit {
     this.resetAttrValueUpload();
     this.fileUploaded = [...this.fileData];
     this.fileUpload = [...this.files];
-// nếu đã chọn file nhưng chưa bấm xác nhận.
+    // nếu đã chọn file nhưng chưa bấm xác nhận.
     if(this.fileUploaded.length > 0){
       this.isDisabled = false;
     }
@@ -148,7 +148,7 @@ export class FileUploadModalComponent implements OnInit {
     if(this.type){
       this.validateFileType();
     }
-    this.getExtension();  
+    this.getExtension();
   }
 
   private getDismissReason(reason: any): string {
@@ -166,6 +166,7 @@ export class FileUploadModalComponent implements OnInit {
     this.fileUpload = [];
     this.fileUploaded = [];
     this.resetAttrValueUpload();
+    this.resetInputFileElement();
   }
 
   resetInputFileElement() {
@@ -182,8 +183,10 @@ export class FileUploadModalComponent implements OnInit {
     this.isDisabled = false;
     this.fileUploaded = this.fileUploaded.filter((item) => item.fileName !== fileName);
     this.fileUpload = this.fileUpload.filter((item => item.name !== fileName));
+    this.resetAttrValueUpload()
+    this.resetInputFileElement()
   }
-  
+
   onFileSelected($event) {
     this._inputFileElement = $event.target;
     this.isDisabled = true;

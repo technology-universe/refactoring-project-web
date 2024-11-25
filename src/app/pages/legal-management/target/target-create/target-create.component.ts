@@ -148,9 +148,19 @@ export class TargetCreateComponent implements OnInit {
   checkActionType(actionType: string) {
     this.isCreateModal = actionType === 'create';
     if (this.isCreateModal) {
+      this.objFields.forEach((field: any) => {
+        if (field.code === 'Category') {
+          field.preventEdit = 0;
+        }
+    });
       this.filterNotInputFields();
       this.openModal();
     } else {
+      this.objFields.forEach((field: any) => {
+        if (field.code === 'Category') {
+          field.preventEdit = 1;
+        }
+    });
       this._getLegislationCriteriaElement(this.updateDataId);
     }
   }
