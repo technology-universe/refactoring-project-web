@@ -4,7 +4,10 @@ import { AuthService } from '@app/core/services/auth/auth.service';
 import { ApiReturnModel } from '@app/shared/models/global.model';
 import * as moment from 'moment';
 import { ToastrService } from 'ngx-toastr';
-import { department, formOfSubm } from '@app/pages/major-handling/shared/models/document.model';
+import {
+  department,
+  formOfSubm,
+} from '@app/pages/major-handling/shared/models/document.model';
 import { DocumentService } from '@app/pages/major-handling/shared/services/document.service';
 import { TranslateService } from '@ngx-translate/core';
 
@@ -12,7 +15,6 @@ import { TranslateService } from '@ngx-translate/core';
   selector: 'search-box',
   templateUrl: './search-box.component.html',
   styleUrls: ['./search-box.component.scss'],
-
 })
 export class SearchBoxDocumentComponent implements OnInit {
   actionFormGroup: FormGroup;
@@ -26,37 +28,33 @@ export class SearchBoxDocumentComponent implements OnInit {
   selectionToDate: string = null;
   actTypeCode: any[] = [];
   admProcedSector: any[] = [];
-  formOfSubm:formOfSubm[]=[];
-  selectionEconomic:string='';
-  isHidden: boolean ;
-  selectionAdmstrProced:string='';
-  admstrProced:any[]=[];
+  formOfSubm: formOfSubm[] = [];
+  selectionEconomic: string = '';
+  isHidden: boolean;
+  selectionAdmstrProced: string = '';
+  admstrProced: any[] = [];
   validAll: boolean = false;
   validFrom = {
-    require : false,
-    format : false
-  }
+    require: false,
+    format: false,
+  };
   validTo = {
-    require : false,
-    format : false
-  }
-
+    require: false,
+    format: false,
+  };
 
   @Output() submitDataOut = new EventEmitter<object>();
 
-
-  selectboxTitle: string = "search-widget-selectbox_title-department";
+  selectboxTitle: string = 'search-widget-selectbox_title-department';
 
   constructor(
     public authService: AuthService,
     public toast: ToastrService,
     private documentService: DocumentService,
-    public translate: TranslateService, 
-
-    
+    public translate: TranslateService
   ) {
     this.actionFormGroup = new FormGroup({
-      unit: new FormControl({value: 'Sở công thương', disabled: true}),
+      unit: new FormControl({ value: 'Sở công thương', disabled: true }),
       sectors: new FormControl(''),
       type: new FormControl(''),
       deparmant: new FormControl(''),
@@ -68,7 +66,7 @@ export class SearchBoxDocumentComponent implements OnInit {
       organization: new FormControl(''),
       typeSubmit: new FormControl(''),
       toDate: new FormControl(''),
-      admstrProced:new FormControl('')
+      admstrProced: new FormControl(''),
     });
   }
 
@@ -78,19 +76,21 @@ export class SearchBoxDocumentComponent implements OnInit {
     this.getListObjType();
     this.getListAdmPrcedSector();
     this.getListFormOfSub();
-
   }
   ngDoCheck() {
     let form = this.actionFormGroup.value;
 
-    if ( moment(form.fromDate, 'YYYY-MM-DD', true).isValid()) {
+    if (moment(form.fromDate, 'YYYY-MM-DD', true).isValid()) {
       this.validFrom.format = false;
     }
 
-    if ( moment(form.toDate, 'YYYY-MM-DD', true).isValid()) {
+    if (moment(form.toDate, 'YYYY-MM-DD', true).isValid()) {
       this.validTo.format = false;
     }
-    if (form.fromDate == '' && form.toDate == '' || form.fromDate != '' && form.toDate != '') {
+    if (
+      (form.fromDate == '' && form.toDate == '') ||
+      (form.fromDate != '' && form.toDate != '')
+    ) {
       this.validTo.require = false;
       this.validFrom.require = false;
     }
@@ -99,18 +99,18 @@ export class SearchBoxDocumentComponent implements OnInit {
     }
   }
   onModelChangeForm($event) {
-    if ( !moment($event, 'YYYY-MM-DD', true).isValid()) {
+    if (!moment($event, 'YYYY-MM-DD', true).isValid()) {
       this.validFrom.format = true;
     }
-    if ( $event =='') {
+    if ($event == '') {
       this.validFrom.format = false;
     }
   }
   onModelChangeTo($event) {
-    if ( !moment($event, 'YYYY-MM-DD', true).isValid()) {
+    if (!moment($event, 'YYYY-MM-DD', true).isValid()) {
       this.validTo.format = true;
     }
-    if ( $event =='') {
+    if ($event == '') {
       this.validTo.format = false;
     }
   }
@@ -149,86 +149,101 @@ export class SearchBoxDocumentComponent implements OnInit {
     return this.actionFormGroup.get('namePersonSubmit');
   }
   getListObjType() {
-    this.documentService.getListObjType().subscribe(rs => {
-      let result = rs as ApiReturnModel;
-      if (result.code == 0) {
-        this.actTypeCode = result.data;
-      } else {
-        if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
+    this.documentService.getListObjType().subscribe(
+      (rs) => {
+        let result = rs as ApiReturnModel;
+        if (result.code == 0) {
+          this.actTypeCode = result.data;
+        } else {
+          if (!this.authService.checkInvalidResponse(result))
+            this.toast.error(result.message);
+        }
+      },
+      (error) => {
+        this.toast.error(error.message);
       }
-    }, error => {
-      this.toast.error(error.message);
-    })
+    );
   }
   getListFormOfSub() {
-    this.documentService.getFormOfSubm().subscribe(rs => {
-      let result = rs as ApiReturnModel;
-      if (result.code == 0) {
-          this.formOfSubm =result.data;
-      } else {
-        if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
+    this.documentService.getFormOfSubm().subscribe(
+      (rs) => {
+        let result = rs as ApiReturnModel;
+        if (result.code == 0) {
+          this.formOfSubm = result.data;
+        } else {
+          if (!this.authService.checkInvalidResponse(result))
+            this.toast.error(result.message);
+        }
+      },
+      (error) => {
+        this.toast.error(error.message);
       }
-    }, error => {
-      this.toast.error(error.message);
-    })
+    );
   }
   clickLink() {
     let form = this.actionFormGroup.value;
     if (form.fromDate != '' && form.toDate == '') {
       this.validTo.require = true;
-      return
+      return;
     }
     if (form.fromDate == '' && form.toDate != '') {
       this.validFrom.require = true;
-      return
+      return;
     }
     if (form.fromDate != '' && form.toDate != '') {
       if (!moment(form.fromDate, 'YYYY-MM-DD', true).isValid()) {
         this.validFrom.format = true;
-        return
+        return;
       }
-      if (!moment(form.toDate, 'YYYY-MM-DD',true).isValid()) {
+      if (!moment(form.toDate, 'YYYY-MM-DD', true).isValid()) {
         this.validTo.format = true;
-        return
+        return;
       }
       if (form.fromDate > form.toDate) {
         this.validAll = true;
-        return
+        return;
       }
     }
-    form.deparmant = this.selectionDepartmant;
+    // form.deparmant = this.selectionDepartmant;
     this.submitDataOut.emit(form);
   }
   getListDepartment() {
-    this.documentService.getListDepartment().subscribe(rs => {
-      let result = rs as ApiReturnModel;
-      if (result.code == 0) {
-        let newArr = result.data;
-        let dataNull = {
-          name: "--- Chọn phòng ban ---",
-          code: ""
+    this.documentService.getListDepartment().subscribe(
+      (rs) => {
+        let result = rs as ApiReturnModel;
+        if (result.code == 0) {
+          let newArr = result.data;
+          // let dataNull = {
+          //   name: "--- Chọn phòng ban ---",
+          //   code: ""
+          // }
+          // newArr.unshift(dataNull);
+          this.department = newArr;
+        } else {
+          if (!this.authService.checkInvalidResponse(result))
+            this.toast.error(result.message);
         }
-        newArr.unshift(dataNull);
-        this.department = newArr;
-      } else {
-        if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
+      },
+      (error) => {
+        this.toast.error(error.message);
       }
-    }, error => {
-      this.toast.error(error.message);
-    })
+    );
   }
   loadListDistrict() {
-    this.documentService.getListDistrict("").subscribe(rs => {
-      let result = rs as ApiReturnModel;
-      if (result.code == 0) {
-        this.districtName = result.data;
-      } else {
-        if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
+    this.documentService.getListDistrict('').subscribe(
+      (rs) => {
+        let result = rs as ApiReturnModel;
+        if (result.code == 0) {
+          this.districtName = result.data;
+        } else {
+          if (!this.authService.checkInvalidResponse(result))
+            this.toast.error(result.message);
+        }
+      },
+      (error) => {
+        this.toast.error(error.message);
       }
-    }, error => {
-      this.toast.error(error.message);
-      
-    })
+    );
   }
   onChangeDistrict(event) {
     this.selectionDistrict = event.target.value;
@@ -238,32 +253,40 @@ export class SearchBoxDocumentComponent implements OnInit {
       this.selectionDistrict = null;
     }
     if (this.selectionDistrict != null && this.selectionDistrict != '') {
-      this.documentService.getListWardOfDistrictCode(this.selectionDistrict).subscribe(rs => {
-        let result = rs as ApiReturnModel;
-        if (result.code == 0) {
-          this.wardNames = result.data;
-        } else {
-          if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
-        }
-      }, error => {
-        this.toast.error(error.message);
-        
-      })
+      this.documentService
+        .getListWardOfDistrictCode(this.selectionDistrict)
+        .subscribe(
+          (rs) => {
+            let result = rs as ApiReturnModel;
+            if (result.code == 0) {
+              this.wardNames = result.data;
+            } else {
+              if (!this.authService.checkInvalidResponse(result))
+                this.toast.error(result.message);
+            }
+          },
+          (error) => {
+            this.toast.error(error.message);
+          }
+        );
     }
   }
 
   getListAdmPrcedSector() {
-    this.documentService.getListAdmProcedSector().subscribe(rs => {
-      let result = rs as ApiReturnModel;
-      if (result.code == 0) {
-        this.admProcedSector = result.data;
-      } else {
-        if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
+    this.documentService.getListAdmProcedSector().subscribe(
+      (rs) => {
+        let result = rs as ApiReturnModel;
+        if (result.code == 0) {
+          this.admProcedSector = result.data;
+        } else {
+          if (!this.authService.checkInvalidResponse(result))
+            this.toast.error(result.message);
+        }
+      },
+      (error) => {
+        this.toast.error(error.message);
       }
-    }, error => {
-      this.toast.error(error.message);
-      
-    })
+    );
   }
   onChangeWard(event) {
     this.selectionWard = event.target.value;
@@ -273,28 +296,32 @@ export class SearchBoxDocumentComponent implements OnInit {
   }
 
   onChangeDepartment($event) {
-
     this.selectionDepartmant = $event.data.code;
-
   }
-  selectEconomic($event){
+  selectEconomic($event) {
     this.selectionEconomic = $event.target.value;
-    if(this.selectionEconomic != ''){
+    if (this.selectionEconomic != '') {
       this.getAdmstrProced(this.selectionEconomic);
-
     }
   }
-  getAdmstrProced(admstrProcedSectorId){
-    this.documentService.getAdmstrProced(admstrProcedSectorId).subscribe(rs => {
-      let result = rs as ApiReturnModel;
-      if (result.code == 0) {
-        this.admstrProced = result.data;
-      } else {
-        if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
+  getAdmstrProced(admstrProcedSectorId) {
+    this.documentService.getAdmstrProced(admstrProcedSectorId).subscribe(
+      (rs) => {
+        let result = rs as ApiReturnModel;
+        if (result.code == 0) {
+          this.admstrProced = result.data;
+        } else {
+          if (!this.authService.checkInvalidResponse(result))
+            this.toast.error(result.message);
+        }
+      },
+      (error) => {
+        this.toast.error(error.message);
       }
-    }, error => {
-      this.toast.error(error.message);
-      
-    })
+    );
+  }
+
+  truncate(str, n) {
+    return str.length > n ? str.substr(0, n - 1) + '...' : str;
   }
 }
