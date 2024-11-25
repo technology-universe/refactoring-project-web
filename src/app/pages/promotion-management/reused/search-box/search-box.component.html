@@ -19,7 +19,7 @@
                     formControlName="sectors"  (change)="selectEconomic($event)" [(ngModel)]="selectionEconomic">
                     <option class="title" value="">---{{'economic-sectors' | translate}}---
                     </option>
-                    <option *ngFor="let item of admProcedSector " value="{{item.id}}">{{item.name}}
+                    <option *ngFor="let item of admProcedSector " value="{{item.id}}" title="{{item.name}}">{{truncate(item.name, 50)}}
                     </option>
                 </select>
 
@@ -32,7 +32,7 @@
                     formControlName="admstrProced" [(ngModel)]="selectionAdmstrProced" [attr.disabled]="(selectionEconomic==null || selectionEconomic == '') ? true : null" >
                     <option class="title" value="">---{{'name-admstr-proced' | translate}}---
                     </option>
-                    <option *ngFor="let item of admstrProced " value="{{item.code}}">{{item.name}}
+                    <option *ngFor="let item of admstrProced " value="{{item.code}}" title="{{item.name}}">{{truncate(item.name, 50)}}
                     </option>
                 </select>
             </div>
@@ -44,7 +44,7 @@
                     formControlName="type">
                     <option class="title" value="">---{{'document-type_license' | translate}}---
                     </option>
-                    <option *ngFor="let item of actTypeCode " value="{{item.code}}">{{item.name}}
+                    <option *ngFor="let item of actTypeCode " value="{{item.code}}" title="{{item.name}}">{{truncate(item.name, 50)}}
                     </option>
                 </select>
 
@@ -83,7 +83,7 @@
                     (change)="onChangeDistrict($event)" [(ngModel)]="selectionDistrict" formControlName="district">
                     <option class="title" value="">{{'statistic-range_by_zone-district' | translate}}
                     </option>
-                    <option *ngFor="let item of districtName " value="{{item.code}}">{{item.name}}
+                    <option *ngFor="let item of districtName " value="{{item.code}}" title="{{item.name}}">{{truncate(item.name, 50)}}
                     </option>
                 </select>
             </div>
@@ -94,7 +94,7 @@
                     [attr.disabled]="(selectionDistrict==null || selectionDistrict == '') ? true : null"
                     (change)="onChangeWard($event)" [(ngModel)]="selectionWard" formControlName="ward">
                     <option value=null>{{'statistic-range_by_zone-ward-all' | translate}}</option>
-                    <option *ngFor="let item of wardNames" value="{{item.code}}">{{item.name}}</option>
+                    <option *ngFor="let item of wardNames" value="{{item.code}}" title="{{item.name}}">{{truncate(item.name, 50)}}</option>
                 </select>
             </div>
             <div class="row ">
@@ -113,7 +113,7 @@
                 <select class="custom-select form-control mb-0 col-lg-8 col-md-7 pl-3"
                      formControlName="typeSubmit">
                     <option value="">{{'document-range_form_of_submit' | translate}}</option>
-                    <option *ngFor="let item of formOfSubm" value="{{item.code}}">{{item.name}}</option>
+                    <option *ngFor="let item of formOfSubm" value="{{item.code}}" title="{{item.name}}">{{truncate(item.name, 50)}}</option>
                 </select>
             </div>
             <div class="row ">
