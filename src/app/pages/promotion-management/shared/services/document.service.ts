@@ -162,7 +162,7 @@ export class DocumentService {
   return this.http.get(url);
   }
 
-  getListPagingPromotionResult(pageSize: number, page: number, sort: string, sortBy: string, searchKey: string, prCode: string, synchronizeCode: string) {
+  getListPagingPromotionResult(pageSize: number, page: number, sort: string, sortBy: string, searchKey: string, prCode: string, synchronizeCode: string,userId: string) {
     var url = `${this.pbApiUrl}${BusiProcConstant.LIST_PAGING_PROMOTION_RESULT}`
       .replace("{page}", "" + page)
       .replace("{sort}", sort)
@@ -170,7 +170,8 @@ export class DocumentService {
       .replace("{searchKey}", searchKey)
       .replace("{pageSize}", "" + pageSize)
       .replace("{prCode}", "" + prCode)
-      .replace("{synchronizeCode}", "" + synchronizeCode);
+      .replace("{synchronizeCode}", "" + synchronizeCode)
+      .replace("{userId}", "" + userId);
     url = url.replace(/&+/g, '&')
     return this.http.get(url);
   }

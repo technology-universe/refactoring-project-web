@@ -14,6 +14,8 @@ import { TranslateService } from '@ngx-translate/core';
 import { PerfectScrollbarConfigInterface } from 'ngx-perfect-scrollbar';
 import { ToastrService } from 'ngx-toastr';
 import { saveAs } from 'file-saver';
+import { CacheAll } from '@app/core/lib/cache';
+import { CacheConst } from '@app/core/constant/AnyConstant';
 @Component({
   selector: 'app-promotion-result',
   templateUrl: './promotion-result.component.html',
@@ -49,6 +51,7 @@ export class PromotionResultComponent implements OnInit {
   synchronize: any;
   promotionResultCode: string = 'HL';
   synchronizeCode: string = '';
+  userId: string;
 
   // delete modal
 
@@ -79,6 +82,7 @@ export class PromotionResultComponent implements OnInit {
   //#region Lifecycle Hook
 
   ngOnInit(): void {
+    this.userId = CacheAll.getCookie(CacheConst.USER_ID);
     this._getObjField();
     this.getPromotionResult();
     this.getSynchronize();
@@ -189,7 +193,8 @@ export class PromotionResultComponent implements OnInit {
         this.sortBy,
         this.searchKey,
         this.promotionResultCode,
-        this.synchronizeCode
+        this.synchronizeCode,
+        this.userId
       )
       .subscribe(
         (rs) => {

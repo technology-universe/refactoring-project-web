@@ -48,7 +48,7 @@ export const BusiProcConstant = {
     // Hồ sơ
     GET_PROMOTION_RESULT:'ObjType/byObjClass/PromotionResults',
     GET_SYNCHRONIZE:'ObjType/byObjClass/SynchronizeResult',
-    LIST_PAGING_PROMOTION_RESULT: 'PromotionResult/listPaging?pageIndex={page}&pageSize={pageSize}&sortOrder={sort}&sortBy={sortBy}&searchKey={searchKey}&prCode={prCode}&synchronizeCode={synchronizeCode}',
+    LIST_PAGING_PROMOTION_RESULT: 'PromotionResult/listPaging?pageIndex={page}&pageSize={pageSize}&sortOrder={sort}&sortBy={sortBy}&searchKey={searchKey}&prCode={prCode}&synchronizeCode={synchronizeCode}&userId={userId}',
     GET_PROMOTION_RESULT_BY_ID: 'PromotionResult//{id}',
     UPDATE_PROC_STEP_PROCESS_STATUS_DOCID: 'PBDocProcStep/{id}',
     LIST_PROC_STEP_DOCID: 'PBDocProcStep?documentId={documentId}&sortBy=assignedAt&sortOrder=desc',
