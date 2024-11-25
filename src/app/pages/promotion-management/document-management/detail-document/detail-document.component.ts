@@ -164,9 +164,9 @@ export class DetailDocumentComponent implements OnInit {
     this.documentService.PromotionAssignDoc(data).subscribe(rs => {
       let result = rs as ApiReturnModel;
       if (result.code == 0) {
-        if (this.processingStepStatus && !this.isDisabledStepStatusButton) { // nếu không phải trạng thái: Đang xử lý
-          this.setStepStatus();
-        }
+        // if (this.processingStepStatus && !this.isDisabledStepStatusButton) { // nếu không phải trạng thái: Đang xử lý
+        //   this.setStepStatus();
+        // }
         if (result.data.totalElements == 1) {
           this.toast.success(result.data.data[0].message);
         }
