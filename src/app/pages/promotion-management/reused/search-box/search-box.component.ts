@@ -280,6 +280,10 @@ export class SearchBoxDocumentComponent implements OnInit {
           this.admProcedSector = result.data.filter(
             (item) => item.code === 'G02-CT23'
           );
+          if (this.admProcedSector?.length > 0) {
+            this.selectionEconomic = this.admProcedSector[0].id;
+            this.getAdmstrProced(this.selectionEconomic);
+          }
         } else {
           if (!this.authService.checkInvalidResponse(result))
             this.toast.error(result.message);
@@ -325,7 +329,7 @@ export class SearchBoxDocumentComponent implements OnInit {
     );
   }
 
-  truncate(str, n){
-    return (str.length > n) ? str.substr(0, n-1) + '...' : str;
-  };
+  truncate(str, n) {
+    return str.length > n ? str.substr(0, n - 1) + '...' : str;
+  }
 }
