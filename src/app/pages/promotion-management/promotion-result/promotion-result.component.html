@@ -4,17 +4,17 @@
       <span class="page-title-icon bg-primary text-white mr-2"
         ><em class="mdi mdi-account-check mdi-18px"></em
       ></span>
-      {{ "sidebar-menu-promotinon_result" | translate }}
+      {{ 'sidebar-menu-promotinon_result' | translate }}
     </h3>
     <nav class="breadcrumb-nav" aria-label="breadcrumb">
       <ol class="breadcrumb">
         <li class="breadcrumb-item">
           <a href="javascript:;" class="cursor-disabled">{{
-            "sidebar-menu-promotinon" | translate
+            'sidebar-menu-promotinon' | translate
           }}</a>
         </li>
         <li class="breadcrumb-item active" aria-current="page">
-          {{ "sidebar-menu-promotinon_result" | translate }}
+          {{ 'sidebar-menu-promotinon_result' | translate }}
         </li>
       </ol>
     </nav>
@@ -32,7 +32,7 @@
                   margin-left: 20px;
                   margin-right: 10px;
                 "
-                >{{ "promotion-result" | translate }}</label
+                >{{ 'promotion-result' | translate }}</label
               >
               <div class="w-100">
                 <select
@@ -41,7 +41,7 @@
                   (change)="onChangePromotionResult($event.target.value)"
                 >
                   <option value="">
-                    {{ "statistic-range-all" | translate }}
+                    {{ 'statistic-range-all' | translate }}
                   </option>
                   <option
                     *ngFor="let option of promotionResult"
@@ -60,7 +60,7 @@
                   margin-left: 20px;
                   margin-right: 10px;
                 "
-                >{{ "promotion-synchronize-result" | translate }}</label
+                >{{ 'promotion-synchronize-result' | translate }}</label
               >
               <div class="w-100">
                 <select
@@ -69,7 +69,7 @@
                   (change)="onChangeSynchronize($event.target.value)"
                 >
                   <option value="">
-                    {{ "statistic-range-all" | translate }}
+                    {{ 'statistic-range-all' | translate }}
                   </option>
                   <option
                     *ngFor="let option of synchronize"
@@ -80,7 +80,9 @@
                 </select>
               </div>
             </div>
-            <div class="col-lg-4 col-12 group-right-items row justify-content-end">
+            <div
+              class="col-lg-4 col-12 group-right-items row justify-content-end"
+            >
               <form class="app-search mr-2">
                 <div class="position-relative">
                   <searchbox
@@ -94,10 +96,7 @@
           </div>
           <div class="col-12 text-right">
             <span class="badge---badge-success"
-              ><strong class="font-8"
-                >{{ "global_amount" | translate }} : {{ numOfPage }}</strong
-              ></span
-            >
+              ><strong class="font-8">{{ "global_amount" | translate }} : {{ numOfPage }}</strong>
           </div>
           <div class="col-12 pt-0 pb-0">
             <div class="table-responsive">
@@ -108,35 +107,41 @@
               >
                 <table class="table table-hover fixed-width">
                   <thead class="table-light header-table-fix">
-                    <tr class="text-center">
-                      <th scope="col" class="middle-vertical">
-                        {{ "global_order_num" | translate }}
+                    <tr>
+                      <th
+                        scope="col"
+                        class="text-left middle-vertical index-col"
+                      >
+                        {{ 'global_order_num' | translate }}
                       </th>
-                      <th scope="col" class="middle-vertical">
-                        {{ "global_action" | translate }}
+                      <th
+                        scope="col"
+                        class="text-left middle-vertical action-col"
+                      >
+                        {{ 'global_action' | translate }}
                       </th>
-                      <th scope="col" class="middle-vertical">
-                        {{ "promotion-result_document_name" | translate }}
+                      <th scope="col" class="text-left middle-vertical">
+                        {{ 'promotion-result_document_name' | translate }}
                       </th>
-                      <th scope="col" class="middle-vertical">
+                      <th scope="col" class="text-left middle-vertical">
                         {{
-                          "promotion-result_promotion_result_name" | translate
+                          'promotion-result_promotion_result_name' | translate
                         }}
                       </th>
-                      <th scope="col" class="middle-vertical">
-                        {{ "promotion-result_synchronize_name" | translate }}
+                      <th scope="col" class="text-left middle-vertical">
+                        {{ 'promotion-result_synchronize_name' | translate }}
                       </th>
-                      <th scope="col" class="middle-vertical">
-                        {{ "promotion-result_note" | translate }}
+                      <th scope="col" class="text-left middle-vertical">
+                        {{ 'promotion-result_note' | translate }}
                       </th>
-                      <th scope="col" class="middle-vertical">
-                        {{ "promotion-result_user_name" | translate }}
+                      <th scope="col" class="text-left middle-vertical">
+                        {{ 'promotion-result_user_name' | translate }}
                       </th>
-                      <th scope="col" class="middle-vertical">
-                        {{ "promotion-result_create_date" | translate }}
+                      <th scope="col" class="text-left middle-vertical">
+                        {{ 'promotion-result_create_date' | translate }}
                       </th>
-                      <th scope="col" class="middle-vertical">
-                        {{ "promotion-result_synchronize_date" | translate }}
+                      <th scope="col" class="text-left middle-vertical">
+                        {{ 'promotion-result_synchronize_date' | translate }}
                       </th>
                     </tr>
                   </thead>
@@ -150,7 +155,7 @@
                       <td class="text-center">
                         {{ (page - 1) * pageSize + i + 1 }}
                       </td>
-                      <td class="text-center" ngbDropdown display="static">
+                      <td ngbDropdown display="static">
                         <button
                           class="btn btn-action"
                           title="{{ 'global_detail' | translate }}"
@@ -169,76 +174,61 @@
                           <span class="mdi mdi-file-export"></span>
                         </button>
                       </td>
-                      <td *ngIf="item.document.name" class="text-center">
+                      <td *ngIf="item.document.name">
                         {{ item.document.name }}
                       </td>
-                      <td
-                        *ngIf="!item.document.name"
-                        class="text-center not-found-content"
-                      >
-                        <em>{{ "global_no-infor" | translate }}</em>
+                      <td *ngIf="!item.document.name" class="not-found-content">
+                        <em>{{ 'global_no-infor' | translate }}</em>
                       </td>
-                      <td
-                        *ngIf="item.promotionResults.name"
-                        class="text-center"
-                      >
+                      <td *ngIf="item.promotionResults.name">
                         {{ item.promotionResults.name }}
                       </td>
                       <td
                         *ngIf="!item.promotionResults.name"
-                        class="text-center not-found-content"
+                        class="not-found-content"
                       >
-                        <em>{{ "global_no-infor" | translate }}</em>
+                        <em>{{ 'global_no-infor' | translate }}</em>
                       </td>
 
-                      <td *ngIf="item.synchronize.name" class="text-center">
+                      <td *ngIf="item.synchronize.name">
                         {{ item.synchronize.name }}
                       </td>
                       <td
                         *ngIf="!item.synchronize.name"
-                        class="text-center not-found-content"
+                        class="not-found-content"
                       >
-                        <em>{{ "global_no-infor" | translate }}</em>
+                        <em>{{ 'global_no-infor' | translate }}</em>
                       </td>
 
-                      <td *ngIf="item.note" class="text-center">
+                      <td *ngIf="item.note">
                         {{ item.note }}
                       </td>
-                      <td
-                        *ngIf="!item.note"
-                        class="text-center not-found-content"
-                      >
-                        <em>{{ "global_no-infor" | translate }}</em>
+                      <td *ngIf="!item.note" class="not-found-content">
+                        <em>{{ 'global_no-infor' | translate }}</em>
                       </td>
-                      <td
-                        *ngIf="item.user.firstName || item.user.lastName"
-                        class="text-center"
-                      >
+                      <td *ngIf="item.user.firstName || item.user.lastName">
                         {{ item.user.firstName }} {{ item.user.lastName }}
                       </td>
                       <td
                         *ngIf="!item.user.firstName && !item.user.lastName"
-                        class="text-center not-found-content"
+                        class="not-found-content"
                       >
-                        <em>{{ "global_no-infor" | translate }}</em>
+                        <em>{{ 'global_no-infor' | translate }}</em>
                       </td>
-                      <td *ngIf="item.createdDate" class="text-center">
+                      <td *ngIf="item.createdDate">
                         {{ formatToDate(item.createdDate) }}
                       </td>
-                      <td
-                        *ngIf="!item.createdDate"
-                        class="text-center not-found-content"
-                      >
-                        <em>{{ "global_no-infor" | translate }}</em>
+                      <td *ngIf="!item.createdDate" class="not-found-content">
+                        <em>{{ 'global_no-infor' | translate }}</em>
                       </td>
-                      <td *ngIf="item.synchronizeDate" class="text-center">
+                      <td *ngIf="item.synchronizeDate">
                         {{ formatToDate(item.synchronizeDate) }}
                       </td>
                       <td
                         *ngIf="!item.synchronizeDate"
-                        class="text-center not-found-content"
+                        class="not-found-content"
                       >
-                        <em>{{ "global_no-infor" | translate }}</em>
+                        <em>{{ 'global_no-infor' | translate }}</em>
                       </td>
                     </tr>
                   </tbody>
@@ -246,7 +236,7 @@
               </perfect-scrollbar>
               <div class="mt-2" *ngIf="numOfPage == 0">
                 <em class="not-found-content">{{
-                  "global_not-found" | translate
+                  'global_not-found' | translate
                 }}</em>
               </div>
             </div>
