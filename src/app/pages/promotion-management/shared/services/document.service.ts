@@ -61,8 +61,8 @@ export class DocumentService {
     return this.http.get(url);
   }
 
-  listPagingAdmstrDocsByAdmstrProcedCode(pageSize: number, page: number, sort: string, sortBy: string, searchKey: string, urlJoint: string) {
-    var url = `${this.pbApiUrl}${BusiProcConstant.LIST_PAGING_DOCUMENT_SIZE_BY_ADMSTR_PROCED_CODE}${urlJoint}`
+  listPagingPromotion(pageSize: number, page: number, sort: string, sortBy: string, searchKey: string, urlJoint: string) {
+    var url = `${this.pbApiUrl}${BusiProcConstant.LIST_PAGING_PROMOTION}${urlJoint}`
       .replace("{page}", "" + page)
       .replace("{sort}", sort)
       .replace("{sortBy}", sortBy)

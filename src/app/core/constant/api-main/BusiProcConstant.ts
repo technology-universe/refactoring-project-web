@@ -62,7 +62,7 @@ export const BusiProcConstant = {
     LIST_PAGING_DOCUMENT: 'PBDocument/listPaging?pageIndex={page}&sortOrder={sort}&sortBy={sortBy}&searchKey={searchKey}',
     GET_LIST_APPRAISAL_RESULT: 'ObjType/byObjClass/PBAppraisalResult',
     LIST_PAGING_DOCUMENT_SIZE: 'PBDocument/listPaging?pageIndex={page}&pageSize={pageSize}&sortOrder={sort}&sortBy={sortBy}&searchKey={searchKey}',
-    LIST_PAGING_DOCUMENT_SIZE_BY_ADMSTR_PROCED_CODE: 'PBDocument/listPaging?pageIndex={page}&pageSize={pageSize}&sortOrder={sort}&sortBy={sortBy}&searchKey={searchKey}&admstrProcedCode=6469,6466,5870,6467',
+    LIST_PAGING_PROMOTION: 'Promotion/listPaging?pageIndex={page}&pageSize={pageSize}&sortOrder={sort}&sortBy={sortBy}&searchKey={searchKey}',
     CRUD_DOCUMENT: 'PBDocument/{id}',
     UPLOAD_PBDOCUMENT_FILE: 'PBDocument/importExcelExtension',
     PBDOCUMENT_DELETE_BY_LIST_CODE: 'PBDocument/deleteByCodes',
