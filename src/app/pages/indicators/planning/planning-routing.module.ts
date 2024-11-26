@@ -8,11 +8,13 @@ import { PlanningTimeComponent } from './planning-time/planning-time.component';
 import { Report1Component } from './view-report/report1/report1.component';
 import { Report2Component } from './view-report/report2/report2.component';
 import { Report3Component } from './view-report/report3/report3.component';
+import { Report4Component } from './view-report/report4/report4.component';
 import { Report1FullComponent } from './view-report/report1/report1-full.component';
 import { Report2FullComponent } from './view-report/report2/report2-full.component';
 import { Report3FullComponent } from './view-report/report3/report3-full.component';
-import { Report4Component } from './view-report/report4/report4.component';
 import { Report4FullComponent } from './view-report/report4/report4-full.component';
+import { Report1FullComponent as Report1FullComponentBNH } from './view-report/report1-bnh/report1-full.component';
+import { isBNH } from '@app/core/lib/check-province-code';
 
 const routes: Routes = [
   {
@@ -28,7 +30,10 @@ const routes: Routes = [
       { path: 'view-report/report2', component: Report2Component },
       { path: 'view-report/report3', component: Report3Component },
       { path: 'view-report/report4', component: Report4Component },
-      { path: 'view-report/report1full', component: Report1FullComponent },
+      {
+        path: 'view-report/report1full',
+        component: isBNH ? Report1FullComponentBNH : Report1FullComponent,
+      },
       { path: 'view-report/report2full', component: Report2FullComponent },
       { path: 'view-report/report3full', component: Report3FullComponent },
       { path: 'view-report/report4full', component: Report4FullComponent },
