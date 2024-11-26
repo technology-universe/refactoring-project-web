@@ -259,6 +259,8 @@
             id="fromDate"
             formControlName="fromDate"
             (ngModelChange)="onModelChangeForm($event)"
+            (keyup)="onModelChangeForm($event)"
+            (blur)="onBlurFromDate($event)"
             [ngClass]="
               validFrom.require || validFrom.format || validAll ? 'red' : ''
             "
@@ -284,6 +286,8 @@
             id="toDate"
             formControlName="toDate"
             (ngModelChange)="onModelChangeTo($event)"
+            (keyup)="onModelChangeTo($event)"
+            (blur)="onBlurToDate($event)"
             [ngClass]="
               validTo.require || validTo.format || validAll ? 'red' : ''
             "

@@ -99,6 +99,13 @@ export class SearchBoxDocumentComponent implements OnInit {
     }
   }
   onModelChangeForm($event) {
+    if (
+      $event instanceof KeyboardEvent &&
+      $event.key === 'Tab' &&
+      !this.fromDate?.value
+    )
+      return;
+
     if (!moment($event, 'YYYY-MM-DD', true).isValid()) {
       this.validFrom.format = true;
     }
@@ -107,10 +114,29 @@ export class SearchBoxDocumentComponent implements OnInit {
     }
   }
   onModelChangeTo($event) {
+    if (
+      $event instanceof KeyboardEvent &&
+      $event.key === 'Tab' &&
+      !this.toDate?.value
+    )
+      return;
+
     if (!moment($event, 'YYYY-MM-DD', true).isValid()) {
       this.validTo.format = true;
     }
     if ($event == '') {
+      this.validTo.format = false;
+    }
+  }
+  onBlurFromDate($event) {
+    if (!this.fromDate?.value) {
+      $event.target.value = undefined;
+      this.validFrom.format = false;
+    }
+  }
+  onBlurToDate($event) {
+    if (!this.toDate?.value) {
+      $event.target.value = undefined;
       this.validTo.format = false;
     }
   }
