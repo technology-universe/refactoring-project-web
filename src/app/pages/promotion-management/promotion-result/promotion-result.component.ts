@@ -49,7 +49,7 @@ export class PromotionResultComponent implements OnInit {
   sortOrder: string = 'desc';
   promotionResult: any;
   synchronize: any;
-  promotionResultCode: string = 'HL';
+  promotionResultCode: string = '';
   synchronizeCode: string = '';
   userId: string;
 
