@@ -33,8 +33,8 @@
                         <tr class="text-center">
                             <th class="index-col">{{'doc-management-index' | translate}}</th>
                             <th class="action-col">{{'global_action' | translate}}</th>
-                            <th class="index-col" scope="col" *ngIf="currentTab=='unassigned'"><input type="checkbox"
-                                    [(ngModel)]="isCheckAll" (change)="onCheckAll()" name="docAllCheckbox" /></th>
+                            <!-- <th class="index-col" scope="col" *ngIf="currentTab=='unassigned'"><input type="checkbox"
+                                    [(ngModel)]="isCheckAll" (change)="onCheckAll()" name="docAllCheckbox" /></th> -->
                             <th>
                                 {{'doc-management-code' | translate}}
                             </th>
@@ -79,9 +79,9 @@
                                     </div>
                                 </div>
                             </td>
-                            <td  class="text-center" *ngIf="currentTab=='unassigned'"><input type="checkbox"
+                            <!-- <td  class="text-center" *ngIf="currentTab=='unassigned'"><input type="checkbox"
                                     [checked]="checkBox(row)" #checkRow (change)="onCheck(row, checkRow.checked)"
-                                    name="docCheckbox" /></td>
+                                    name="docCheckbox" /></td> -->
                             <td class="pl-3 text-center">
                                 <p *ngIf="row?.document?.code">
                                     {{row?.document?.code}}
