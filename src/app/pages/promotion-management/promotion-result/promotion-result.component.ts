@@ -102,6 +102,7 @@ export class PromotionResultComponent implements OnInit {
   handleChangePage($event) {
     this.page = $event as number;
     this._getPromotionResult();
+    this.changeUrl();
   }
 
 
@@ -233,10 +234,6 @@ export class PromotionResultComponent implements OnInit {
       sortBy: this.sortBy,
       searchKey: this.searchKey,
     });
-  }
-  changePage($event) {
-    this.page = $event as number;
-    this._getPromotionResult();
   }
   search($event) {
     this.page = 1;

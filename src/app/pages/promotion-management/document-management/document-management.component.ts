@@ -135,7 +135,7 @@ export class DocumentManagementComponent implements OnInit {
   }
   loadData(pageSize: number, page: number, sort: string, sortBy: string, searchKey: string, url: string) {
     this.isShowLoading = true;
-    this.documentService.listPagingAdmstrDocsByAdmstrProcedCode(pageSize, page, 'desc', 'createdAt', searchKey, url).subscribe(rs => {
+    this.documentService.listPagingPromotion(pageSize, page, 'desc', 'createdAt', searchKey, url).subscribe(rs => {
       this.isShowLoading = false;
       let result = rs as ApiReturnModel;
       if (result.code == 0) {
