@@ -1,0 +1,72 @@
+.detail-page .title {
+    margin-bottom: 0.4rem !important;
+}
+
+.report {
+    
+    th, td {
+        width: 120px !important;
+    }
+
+    .SubHeader th {
+        font-weight: initial !important;
+        font-size: 0.8em !important;
+    }
+
+    .YearHeader {
+        padding-top: 0px !important;
+        padding-bottom: 0px !important;
+        height: 30px !important;
+    }
+
+    input {
+        padding: 12px !important;
+    }
+
+    .stripedRow {
+        background-color: #f4f5f7 !important;
+    }
+}
+
+.content-wrapper {
+    .card-body {
+        padding-bottom: 0px !important;
+    }
+}
+
+.MainTable_RowData {
+    text-align: center !important;
+    border-left: 1px solid #e9ecef !important;
+    // width: 10% !important;
+}
+
+.MainTable_RowHeader {
+    text-align: center !important;
+    border-left: 1px solid #e9ecef !important;
+    border-bottom: 1px solid #e9ecef !important;
+    // width: 10% !important;
+}
+
+/* .p-treetable-scrollable-body {
+    margin-right: -8px !important;
+}    
+
+.p-treetable-scrollable-body::-webkit-scrollbar {
+    width: 25px !important;
+    height: 25px !important;
+} */
+.p-treetable-frozen-view .p-treetable-scrollable-body {
+    overflow-x: scroll !important;
+    > div {
+        // Fix lỗi lệch dòng khi: data ít dẫn đến không hiện scrollbar
+        height: 0px !important;
+    }
+}
+
+.p-treetable-frozen-view .p-treetable-scrollable-header .p-treetable-scrollable-header-table {
+    height: 130px !important;
+}
+
+.p-treetable-unfrozen-view .p-treetable-scrollable-header .p-treetable-scrollable-header-table {
+    height: 130px !important;
+}

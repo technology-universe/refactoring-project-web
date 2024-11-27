@@ -4,6 +4,7 @@ import { AuthGuard } from '@core/guard/auth.guard';
 import { PlanningComponent } from './planning.component';
 import { CreateComponent } from './create/create.component';
 import { AddDataComponent } from './add-data/add-data.component';
+import { AddDataComponent as AddDataComponentBNH } from './add-data-bnh/add-data.component';
 import { PlanningTimeComponent } from './planning-time/planning-time.component';
 import { Report1Component } from './view-report/report1/report1.component';
 import { Report2Component } from './view-report/report2/report2.component';
@@ -26,7 +27,10 @@ const routes: Routes = [
       { path: '', component: PlanningComponent },
       { path: 'create', component: CreateComponent },
       { path: 'update/:id', component: CreateComponent },
-      { path: 'add-data/:id', component: AddDataComponent },
+      {
+        path: 'add-data/:id',
+        component: isBNH ? AddDataComponentBNH : AddDataComponent,
+      },
       { path: 'time/:id', component: PlanningTimeComponent },
       { path: 'view-report/report1', component: Report1Component },
       { path: 'view-report/report2', component: Report2Component },

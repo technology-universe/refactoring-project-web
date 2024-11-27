@@ -12,6 +12,7 @@ import { PlanningRoutingModule } from './planning-routing.module';
 import { PlanningComponent } from './planning.component';
 import { CreateComponent } from './create/create.component';
 import { AddDataComponent } from './add-data/add-data.component';
+import { AddDataComponent as AddDataComponentBNH } from './add-data-bnh/add-data.component';
 import { TargetCreateModalComponent } from './target-create-modal/target-create-modal.component';
 import { PlanningSelectModalComponent } from './planning-select-modal/planning-select-modal.component';
 import { PlanningForecastModalComponent } from './planning-forecast-modal/planning-forecast-modal.component';
@@ -37,6 +38,7 @@ import { InputTextModule } from 'primeng/inputtext';
     PlanningComponent,
     CreateComponent,
     AddDataComponent,
+    AddDataComponentBNH,
     TargetCreateModalComponent,
     PlanningSelectModalComponent,
     PlanningForecastModalComponent,
