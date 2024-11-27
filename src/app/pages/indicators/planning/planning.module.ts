@@ -26,8 +26,10 @@ import { Report3FullComponent } from './view-report/report3/report3-full.compone
 import { Report4FullComponent } from './view-report/report4/report4-full.component';
 import { Report1Component as Report1ComponentBNH } from './view-report/report1-bnh/report1.component';
 import { Report2Component as Report2ComponentBNH } from './view-report/report2-bnh/report2.component';
+import { Report3Component as Report3ComponentBNH } from './view-report/report3-bnh/report3.component';
 import { Report1FullComponent as Report1FullComponentBNH } from './view-report/report1-bnh/report1-full.component';
 import { Report2FullComponent as Report2FullComponentBNH } from './view-report/report2-bnh/report2-full.component';
+import { Report3FullComponent as Report3FullComponentBNH } from './view-report/report3-bnh/report3-full.component';
 import { InputTextModule } from 'primeng/inputtext';
 
 @NgModule({
@@ -49,8 +51,10 @@ import { InputTextModule } from 'primeng/inputtext';
     Report4FullComponent,
     Report1ComponentBNH,
     Report2ComponentBNH,
+    Report3ComponentBNH,
     Report1FullComponentBNH,
     Report2FullComponentBNH,
+    Report3FullComponentBNH,
   ],
   imports: [
     CommonModule,
