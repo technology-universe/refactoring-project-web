@@ -124,6 +124,9 @@
                         {{ "global_action" | translate }}
                       </th>
                       <th scope="col" class="text-left middle-vertical">
+                        {{ "promotion-result_document_code" | translate }}
+                      </th>
+                      <th scope="col" class="text-left middle-vertical">
                         {{ "promotion-result_document_name" | translate }}
                       </th>
                       <th scope="col" class="text-left middle-vertical">
@@ -172,6 +175,14 @@
                           <span class="mdi mdi-file-export"></span>
                         </button>
                       </td>
+                      
+                      <td *ngIf="item.document.code">
+                        {{ item.document.code }}
+                      </td>
+                      <td *ngIf="!item.document.code" class="not-found-content">
+                        <em>{{ "global_no-infor" | translate }}</em>
+                      </td>
+
                       <td *ngIf="item.document.name">
                         {{ item.document.name }}
                       </td>
