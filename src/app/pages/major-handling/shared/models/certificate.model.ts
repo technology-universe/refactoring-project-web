@@ -1,5 +1,8 @@
-
-import { ObjTypeModel, DistrictModel, WardModel } from "@app/shared/models/main.model";
+import {
+  ObjTypeModel,
+  DistrictModel,
+  WardModel,
+} from '@app/shared/models/main.model';
 
 export class CertificateModel {
   admstrProcedId: string;
@@ -11,19 +14,19 @@ export class CertificateModel {
 }
 
 export class BPCertModel {
-  "businessCode": string;
-  "certType": ObjTypeModel;
-  "certNumber": string;
-  "certAuthority": string;
-  "certIssuedDate": string;
-  "certExpDate": string;
-  "actType": ObjTypeModel;
-  "active": ObjTypeModel;
-  "status": ObjTypeModel;
-  "statusUpdAt": string;
-  "createdAt": string;
-  "updatedAt": string;
-  "id": string;
+  businessCode: string;
+  certType: ObjTypeModel;
+  certNumber: string;
+  certAuthority: string;
+  certIssuedDate: string;
+  certExpDate: string;
+  actType: ObjTypeModel;
+  active: ObjTypeModel;
+  status: ObjTypeModel;
+  statusUpdAt: string;
+  createdAt: string;
+  updatedAt: string;
+  id: string;
   name: string;
   abbrName: string;
   address: string;
@@ -40,8 +43,17 @@ export class FilterCertificateModel {
   active: string;
   status: string;
 }
+
+export class FilterLicenseHistoryModel {
+  business: string;
+  department: string;
+  objClass: string;
+  actType: string;
+  admstrProced: string;
+}
+
 export class fileUpload {
   downloadFileURI: string;
-  fileName: string
-  fileSize: number
+  fileName: string;
+  fileSize: number;
 }

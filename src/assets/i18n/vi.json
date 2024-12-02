@@ -321,6 +321,7 @@
     "sidebar-menu-data_management_maps": "Khai thác dữ liệu",
     "sidebar-menu-data_management_extended": "Quản lý dữ liệu mở rộng",
     "sidebar-menu-data_management_extended-inspection": "Thanh tra - kiểm tra",
+    "sidebar-menu-data_management_license-history": "Quản lý lịch sử cấp phép",
     "sidebar-menu-major_handling": "Xử lý nghiệp vụ",
     "sidebar-menu-group_obj_class": "Quản lý Nhóm lớp đối tượng",
     "sidebar-menu-obj_class": "Quản lý Lớp đối tượng",
@@ -4399,5 +4400,7 @@
     "details":"Nội dung chi tiết",
     "register-number":"Số văn bản",
     "customer":"Khách hàng",
-    "tax_code":"Mã số thuế"
+    "tax_code":"Mã số thuế",
+
+    "button-data_management_license-history": "Lịch sử cấp phép"
 }

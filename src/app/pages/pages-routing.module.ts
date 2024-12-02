@@ -49,6 +49,14 @@ const routes: Routes = [
           ),
       },
       {
+        path: `${SystemRoutingEnum.DATA_MANAGEMENT}/certificate-log`,
+        canLoad: [AuthGuard],
+        loadChildren: () =>
+          import('./maps/license-history/license-history.module').then(
+            (m) => m.LicenseHistoryModule
+          ),
+      },
+      {
         path: `${SystemRoutingEnum.DATA_MANAGEMENT}/enterprise`,
         component: PageFrameComponent,
         data: {

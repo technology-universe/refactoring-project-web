@@ -636,6 +636,14 @@
   <div class="card-footer text-right" [hidden]="_isMinimizePopup">
     <div class="btn-action-group">
       <button
+        *ngIf="isShowCertificateLogButton(currentLayer)"
+        class="btn-action-popup text-info"
+        (click)="handleGoToCertificateLog(currentLayer)"
+        title="{{ 'button-data_management_license-history' | translate }}"
+      >
+        <em class="mdi mdi-certificate"></em>
+      </button>
+      <button
         *hiddenToSTGSite
         class="btn-action-popup text-primary"
         (click)="handleShareLink()"

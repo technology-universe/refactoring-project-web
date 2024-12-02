@@ -34,6 +34,7 @@ import { BasicService } from '@app/core/services/basic/basic.service';
 import { ObjectFieldShowType } from '@app/shared/enums/object-field-show-type.enum';
 import { DrawType } from '@app/core/map/enums/drawType';
 import { PopupSize } from '../../shared/configs/popup-size.config';
+import { Router } from '@angular/router';
 
 @Component({
   selector: 'popup-data',
@@ -128,7 +129,8 @@ export class PopupDataComponent implements OnInit {
     private _basicService: BasicService,
     private _authService: AuthService,
     private _userPermService: UserPermissionService,
-    private _decimalPipe: DecimalPipe
+    private _decimalPipe: DecimalPipe,
+    private _router: Router
   ) {}
 
   //#endregion
@@ -214,6 +216,16 @@ export class PopupDataComponent implements OnInit {
       'global_share_copy_link_success'
     );
     this._toastrService.success(message);
+  }
+
+  handleGoToCertificateLog(currentLayer: LayerListModel) {
+    const businessCode = this._data.code;
+    this._router.navigate(['data-management', 'certificate-log'], {
+      queryParams: {
+        objClassCode: currentLayer.code,
+        businessCode: businessCode,
+      },
+    });
   }
 
   //#endregion
@@ -597,6 +609,41 @@ export class PopupDataComponent implements OnInit {
     child['btnColor'] = color;
 
     return child;
+  }
+
+  isShowCertificateLogButton(currentLayer: LayerListModel) {
+    return [
+      'ElectricalConsulting',
+      'ChemicalEnt',
+      'CraftWineProEnt',
+      'Elec3MWEnt',
+      'ElecDistriEnt',
+      'ElectricityUnderRetailEnt',
+      'FDIOrganization',
+      'FoodCompany',
+      'FoodProTraEstabt',
+      'GasDepot',
+      'GasEnt',
+      'GasStation',
+      'GasStore',
+      'IndExplosivesEnt',
+      'IndustryWineProEnt',
+      'MinimartCVS',
+      'MultiLevelSaleEnt',
+      'PetrolEnts',
+      'PetrolStation',
+      'RepOffice',
+      'RetailEstabEcoOrgFIC',
+      'RetailProd',
+      'RetailStore',
+      'Supermarket',
+      'SupportIndProdEnt',
+      'TobaccoProduceEnt',
+      'TobaccoWhlsRetailer',
+      'TobaccoWhlsRetailer',
+      'WineEnt',
+      'WineEnt',
+    ].includes(currentLayer.code);
   }
 
   //#endregion

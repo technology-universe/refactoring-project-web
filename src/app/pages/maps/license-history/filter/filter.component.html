@@ -1,0 +1,40 @@
+<div class="bg-white" *ngIf="!isHidden" @slideRight>
+  <div class="row">
+    <ng-container *ngFor="let item of filterObjFields">
+      <div class="col-6 pr-3 pt-0 pb-0">
+        <div class="row pt-0 pb-0">
+          <div class="col-4 my-auto">
+            <label class="title-label">{{ item.name }}</label>
+          </div>
+          <div class="col-8 pl-2">
+            <auto-form-single-choice
+              [apiUrl]="item.apiURL"
+              [formData]="null"
+              [parentCmbUI]="''"
+              [currentValue]="item.value"
+              (onSelect)="item.value = $event; onSelect(item)"
+            ></auto-form-single-choice>
+          </div>
+        </div>
+      </div>
+    </ng-container>
+  </div>
+  <div class="text-center w-100">
+    <button
+      type="button"
+      *ngIf="checkShowingResetBtn()"
+      class="btn btn-light mr-2 p-2"
+      (click)="reset()"
+    >
+      <em class="mdi mdi-refresh"></em> {{ 'global_reset' | translate }}
+    </button>
+    <button
+      type="button"
+      class="btn btn-success mr-2 p-2"
+      (click)="clickLink()"
+    >
+      <em class="mdi mdi-filter-outline"></em>
+      {{ 'global_filter' | translate }}
+    </button>
+  </div>
+</div>

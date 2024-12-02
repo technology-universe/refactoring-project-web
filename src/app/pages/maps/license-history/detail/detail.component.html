@@ -1,0 +1,62 @@
+<div class="content-wrapper">
+  <div class="page-header">
+    <h3 class="page-title text-uppercase">
+      <button
+        class="btn btn-exit"
+        title="{{ 'global_back' | translate }}"
+        (click)="back()"
+      >
+        <em class="mdi mdi-keyboard-backspace"></em>
+      </button>
+    </h3>
+    <nav class="breadcrumb-nav" aria-label="breadcrumb">
+      <ol class="breadcrumb">
+        <li class="breadcrumb-item">
+          <a href="javascript:;" class="cursor-disabled">{{
+            'sidebar-menu-major_handling' | translate
+          }}</a>
+        </li>
+        <li class="breadcrumb-item" aria-current="page">
+          <a routerLink="/major-handling/certificate">{{
+            'sidebar-menu-major_handling_certificate' | translate
+          }}</a>
+        </li>
+        <li class="breadcrumb-item active" aria-current="page">
+          {{ 'global_detail' | translate }}
+        </li>
+      </ol>
+    </nav>
+  </div>
+
+  <div class="card">
+    <div class="card-body">
+      <div class="row" *ngIf="showingData?.id">
+        <div class="group-infor">
+          <label class="group-label">{{
+            'certificate-detail_title' | translate
+          }}</label>
+          <div class="group-content">
+            <perfect-scrollbar
+              class="scrollView"
+              [config]="scrollbarConfig"
+              style="height: calc(100vh - 11em)"
+            >
+              <view-detail
+                *ngIf="showingData?.cert"
+                [objFields]="filterObjFields(PBCerfiticateObjFields)"
+                [notShowFields]="[]"
+                [data]="showingData?.cert"
+              ></view-detail>
+              <view-detail
+                *ngIf="showingData"
+                [objFields]="filterObjFields(objFields)"
+                [notShowFields]="['cert']"
+                [data]="showingData"
+              ></view-detail>
+            </perfect-scrollbar>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
