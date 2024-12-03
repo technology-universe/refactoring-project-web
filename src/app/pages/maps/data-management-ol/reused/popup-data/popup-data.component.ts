@@ -35,6 +35,7 @@ import { ObjectFieldShowType } from '@app/shared/enums/object-field-show-type.en
 import { DrawType } from '@app/core/map/enums/drawType';
 import { PopupSize } from '../../shared/configs/popup-size.config';
 import { Router } from '@angular/router';
+import { isBNH } from '@app/core/lib/check-province-code';
 
 @Component({
   selector: 'popup-data',
@@ -76,6 +77,7 @@ export class PopupDataComponent implements OnInit {
 
   readonly GEO_TYPES = ['GeoPoint', 'GeoPolygon', 'GeoLineString'];
   readonly POPUP_SIZE = PopupSize;
+  readonly isBNH = isBNH;
 
   //#endregion
 
@@ -612,38 +614,40 @@ export class PopupDataComponent implements OnInit {
   }
 
   isShowCertificateLogButton(currentLayer: LayerListModel) {
-    return [
-      'ElectricalConsulting',
-      'ChemicalEnt',
-      'CraftWineProEnt',
-      'Elec3MWEnt',
-      'ElecDistriEnt',
-      'ElectricityUnderRetailEnt',
-      'FDIOrganization',
-      'FoodCompany',
-      'FoodProTraEstabt',
-      'GasDepot',
-      'GasEnt',
-      'GasStation',
-      'GasStore',
-      'IndExplosivesEnt',
-      'IndustryWineProEnt',
-      'MinimartCVS',
-      'MultiLevelSaleEnt',
-      'PetrolEnts',
-      'PetrolStation',
-      'RepOffice',
-      'RetailEstabEcoOrgFIC',
-      'RetailProd',
-      'RetailStore',
-      'Supermarket',
-      'SupportIndProdEnt',
-      'TobaccoProduceEnt',
-      'TobaccoWhlsRetailer',
-      'TobaccoWhlsRetailer',
-      'WineEnt',
-      'WineEnt',
-    ].includes(currentLayer.code);
+    return (
+      [
+        'ElectricalConsulting',
+        'ChemicalEnt',
+        'CraftWineProEnt',
+        'Elec3MWEnt',
+        'ElecDistriEnt',
+        'ElectricityUnderRetailEnt',
+        'FDIOrganization',
+        'FoodCompany',
+        'FoodProTraEstabt',
+        'GasDepot',
+        'GasEnt',
+        'GasStation',
+        'GasStore',
+        'IndExplosivesEnt',
+        'IndustryWineProEnt',
+        'MinimartCVS',
+        'MultiLevelSaleEnt',
+        'PetrolEnts',
+        'PetrolStation',
+        'RepOffice',
+        'RetailEstabEcoOrgFIC',
+        'RetailProd',
+        'RetailStore',
+        'Supermarket',
+        'SupportIndProdEnt',
+        'TobaccoProduceEnt',
+        'TobaccoWhlsRetailer',
+        'TobaccoWhlsRetailer',
+        'WineEnt',
+        'WineEnt',
+      ].includes(currentLayer.code) && this.isBNH
+    );
   }
 
   //#endregion
