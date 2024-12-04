@@ -16,6 +16,7 @@ import { AuthService } from '@app/core/services/auth/auth.service';
 import { SelectboxWSearchComponent } from '@app/reused/selectbox-w-search/selectbox-w-search.component';
 import { NgbDateParserFormatter, NgbDateStruct } from '@ng-bootstrap/ng-bootstrap';
 import { Injectable } from '@angular/core';
+import { isBNH } from '@app/core/lib/check-province-code';
 
 const moment = _moment;
 function padNumber(value: number | null) {
@@ -341,6 +342,7 @@ export class MainComponent implements OnInit {
   onChangeCriterion($event) {
     this.selectionCriterionId = $event.target.value;
     if (this.selectionCriterionId == 'null') { this.selectionCriterionId = null }
+    if (this.isBNHStatistic()) this.statisticByTimeId = 'Year';
   }
 
   onChangeMonth($event) {
@@ -562,6 +564,10 @@ export class MainComponent implements OnInit {
     this._selectbox.refresh();
     this.selectionDataId = null;
     this.dataStatistic = null;
+  }
+
+  isBNHStatistic() {
+    return isBNH && ['ReportStatus', 'PlanReportStatus', 'EnergyConsReportStatus', 'Stat5YearPlanReport'].includes(this.selectionCriterionId);
   }
 
   //#endregion

@@ -40,7 +40,7 @@
                             <div class="pl-2" style="margin-bottom: 0.5rem !important;">
                                 <h6>{{"statistic-range_by_time" | translate }}</h6>
                                 <select #selectRangeByTime class="form-control custom-select" (change)="onChangeRangeByTime($event)"
-                                    [(ngModel)]="statisticByTimeId" [disabled]="isDisabledTime()" [title]="selectRangeByTime.selectedIndex > -1 ? selectRangeByTime.options[selectRangeByTime.selectedIndex].text : ''">
+                                    [(ngModel)]="statisticByTimeId" [disabled]="isDisabledTime() || isBNHStatistic()" [title]="selectRangeByTime.selectedIndex > -1 ? selectRangeByTime.options[selectRangeByTime.selectedIndex].text : ''">
                                     <option class="title" value="null">{{'statistic-range_by_time-selectbox_title'|
                                         translate}}</option>
                                     <option value="Date2Date">{{'statistic-range_by_time-d2d' | translate}}</option>
