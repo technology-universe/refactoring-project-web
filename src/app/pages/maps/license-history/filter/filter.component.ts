@@ -109,8 +109,8 @@ export class FilterComponent implements OnInit {
     this.isHidden = true;
   }
 
-  onSelect(objField: ObjectFieldModel) {
-    this.filterData[Basic.lowercaseFirstLetter(objField.code)] = objField.value;
+  onSelect($event, objField: ObjectFieldModel) {
+    this.filterData[Basic.lowercaseFirstLetter(objField.code)] = $event;
   }
 
   reset() {

@@ -2,18 +2,23 @@
   <div class="row">
     <ng-container *ngFor="let item of filterObjFields">
       <div class="col-6 pr-3 pt-0 pb-0">
-        <div class="row pt-0 pb-0">
+        <div class="row pt-0 pb-0 align-items-center">
           <div class="col-4 my-auto">
-            <label class="title-label">{{ item.name }}</label>
+            <label class="title-label m-0 p-0">{{ item.name }}</label>
           </div>
           <div class="col-8 pl-2">
-            <auto-form-single-choice
+            <auto-form-selectbox-w-search
               [apiUrl]="item.apiURL"
               [formData]="null"
+              [field]="item.value"
               [parentCmbUI]="''"
               [currentValue]="item.value"
-              (onSelect)="item.value = $event; onSelect(item)"
-            ></auto-form-single-choice>
+              [valueField]="item.valueField"
+              [displayFields]="item.displayFields"
+              [headerFields]="item.headerFields"
+              (onSelectByValueField)="onSelect($event, item)"
+            >
+            </auto-form-selectbox-w-search>
           </div>
         </div>
       </div>
