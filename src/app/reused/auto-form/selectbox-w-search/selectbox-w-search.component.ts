@@ -35,8 +35,9 @@ export class SelectboxSingleChoiceSearchComponent implements OnInit {
     }
   }
 
-  @Output() onSelect = new EventEmitter<any>();
   @Output() onLoad = new EventEmitter<any>();
+  @Output() onSelect = new EventEmitter<any>();
+  @Output() onSelectByValueField = new EventEmitter<any>();
   @Output() onSelectObject = new EventEmitter<any>();
 
   //#endregion
@@ -124,12 +125,14 @@ export class SelectboxSingleChoiceSearchComponent implements OnInit {
     const data = $event?.value;
     if (this.valueAll && this.itemAllValue.code === data) {
       this.onSelect.emit(this.itemAllValue);
+      this.onSelectByValueField.emit(this.itemAllValue?.[this.valueField]);
       this.onSelectObject.emit(this.itemAllValue);
       return;
     }
 
     if (!data) {
       this.onSelect.emit(data);
+      this.onSelectByValueField.emit(data);
       this.onSelectObject.emit(data);
       return;
     }
@@ -138,6 +141,7 @@ export class SelectboxSingleChoiceSearchComponent implements OnInit {
       (element) => element?.[this.valueField] === data
     );
     this.onSelect.emit(selectedItem);
+    this.onSelectByValueField.emit(selectedItem?.[this.valueField]);
     this.onSelectObject.emit(selectedItem);
   }
 
@@ -181,7 +185,8 @@ export class SelectboxSingleChoiceSearchComponent implements OnInit {
         );
         this.title = selectedItem?.name ?? selectedItem?.Name ?? this.title;
         this.onSelectObject.emit(selectedItem);
-        this.onLoad.emit(this.dropdownData)
+        this.onSelectByValueField.emit(selectedItem?.[this.valueField]);
+        this.onLoad.emit(this.dropdownData);
       }
     });
   }
