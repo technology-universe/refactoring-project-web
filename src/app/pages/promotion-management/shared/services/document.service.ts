@@ -233,6 +233,14 @@ export class DocumentService {
     return this.http.get(url);
   }
 
+  getAttachmentByFileType(fileType: string) {
+    const url = `${this.pbApiUrl}${BusiProcConstant.GET_ATTACHMENT_BY_FILE_TYPE}`
+      .replace("{fileType}", fileType)
+
+
+    return this.http.get(url);
+  }
+
   downloadAttachmentByID(id: string) {
     const url = `${this.pbApiUrl}${BusiProcConstant.DOWNLOAD_ATTACHMENT_BY_ID}`
       .replace("{id}", id);
@@ -242,6 +250,13 @@ export class DocumentService {
 
   generateAttachmentURL(fileName: string) {
     const url = `${this.downloadFileApiUrl}${BusiProcConstant.DOWNLOAD_ATTACHMENT_BY_FILENAME}`
+      .replace("{fileName}", fileName);
+
+    return url;
+  }
+
+  generateLegalAttachmentURL(fileName: string) {
+    const url = `${this.downloadFileApiUrl}${BusiProcConstant.DOWNLOAD_LEGAL_BY_FILENAME}`
       .replace("{fileName}", fileName);
 
     return url;

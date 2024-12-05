@@ -30,10 +30,12 @@ import { EFormResponseComponent } from './detail-document/tabs/tab-handle/tabs-c
 import { TabDocumentInforComponent } from './detail-document/tabs/tab-document-infor/tab-document-infor.component';
 import { MoreInfoComponent } from './detail-document/tabs/more-info/more-info.component';
 import { NgxDocViewerModule } from 'ngx-doc-viewer';
+import { InfoLegalComponent } from '@app/pages/promotion-management/promotion-result/detail-document/tabs/info-legal/info-legal.component';
 
 @NgModule({
   declarations: [PromotionResultComponent,
     InfoGeneralComponent,
+    InfoLegalComponent,
     InfoSubmittedComponent,
     DetailDocumentComponent,
     ModalGraphComponent,
@@ -69,6 +71,7 @@ import { NgxDocViewerModule } from 'ngx-doc-viewer';
   exports: [
     InfoGeneralComponent,
     InfoSubmittedComponent,
+    InfoLegalComponent,
     DetailDocumentComponent,
     ResultAppraisalComponent,
     FileAppraisalComponent,

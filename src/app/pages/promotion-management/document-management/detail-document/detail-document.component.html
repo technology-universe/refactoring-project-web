@@ -237,6 +237,15 @@
               <tab-more-info [receiptNumber]="receiptNumber"></tab-more-info>
             </ng-template>
           </ngb-tab>
+          <ngb-tab id="information-legal">
+            <ng-template ngbTabTitle>
+              {{ "information-legal" | translate }}
+              <em class="mdi mdi-file-multiple text-success ml-2"></em>
+            </ng-template>
+            <ng-template ngbTabContent>
+              <info-legal></info-legal>
+            </ng-template>
+          </ngb-tab>
         </ngb-tabset>
       </div>
     </div>

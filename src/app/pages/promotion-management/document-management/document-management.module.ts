@@ -30,6 +30,7 @@ import { TabDocumentInforComponent } from './detail-document/tabs/tab-document-i
 import { AutoFormModule } from '@app/reused/auto-form/auto-form.module';
 import { PromotionManagementModule } from '@app/pages/promotion-management/promotion-management.module';
 import { MoreInfoComponent } from './detail-document/tabs/more-info/more-info.component';
+import { InfoLegalComponent } from '@app/pages/promotion-management/document-management/detail-document/tabs/info-legal/info-legal.component';
 
 @NgModule({
   declarations: [
@@ -37,6 +38,7 @@ import { MoreInfoComponent } from './detail-document/tabs/more-info/more-info.co
     UpdateComponent,
     InfoGeneralComponent,
     InfoSubmittedComponent,
+    InfoLegalComponent,
     DetailDocumentComponent,
     ModalGraphComponent,
     ResultAppraisalComponent,
@@ -70,6 +72,7 @@ import { MoreInfoComponent } from './detail-document/tabs/more-info/more-info.co
   exports: [
     InfoGeneralComponent,
     InfoSubmittedComponent,
+    InfoLegalComponent,
     DetailDocumentComponent,
     ResultAppraisalComponent,
     FileAppraisalComponent,
