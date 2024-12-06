@@ -172,7 +172,8 @@ export class DetailDocumentComponent implements OnInit {
     }
     this.routerService.navigate([this.baseUrl, this.selectedDocumentId, this.activeTab], {
       queryParams: {
-        "currentTab": this.currentTab
+        "currentTab": this.currentTab,
+        "id2": this.idPromotionResult
       }
     });
   }
