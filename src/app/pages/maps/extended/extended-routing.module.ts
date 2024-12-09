@@ -101,6 +101,14 @@ const routes: Routes = [
       ),
   },
   {
+    path: 'Price',
+    canLoad: [AuthGuard],
+    loadChildren: () =>
+      import('./pages/price-manage/price-manage.module').then(
+        (m) => m.PriceManageModule
+      ),
+  },
+  {
     path: 'AgrialProductManage',
     canLoad: [AuthGuard],
     loadChildren: () =>

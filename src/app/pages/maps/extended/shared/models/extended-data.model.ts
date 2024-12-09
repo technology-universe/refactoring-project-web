@@ -186,6 +186,30 @@ export class ArtistManageModel {
   "certExpDate": string;
 }
 
+export class PriceManageModel {
+  "id": string;
+  "businessName": string;
+  "note": string;
+  "projectName": string;
+  "contractType": {
+    "code": string;
+    "name": string;
+    "objClass": string;
+    "id": string;
+  };
+  "address": string;
+  "issueType": {
+    "code": string;
+    "name": string;
+    "objClass": string;
+    "id": string;
+  };
+  "number": string;
+  "legalRepresentative": string;
+  "issueDate": string;
+  "phone": string;
+}
+
 export class FairsEvtForeignModel {
   "id": string;
   "name": string;
@@ -307,7 +331,7 @@ export class UpdateEntDPIModel {
 }
 //#endregion
 
-//#region 
+//#region
 export class AgriIndFacilityModel {
   createdAt: string;
   updatedAt: string;
