@@ -448,9 +448,9 @@ export class CreateComponent implements OnInit {
     const lastName = value.lastName?.toLowerCase();
     const email = value.email?.toLowerCase();
     const phone = value.phone?.toLowerCase();
-    const birthday = value.birthday?.toLowerCase();
-    const birthdayArray = birthday?.split('-');
-
+    const birthday = value.birthday?.toLowerCase() as string;
+    const birthdayArray =
+      birthday.indexOf('-') > -1 ? birthday?.split('-') : [];
 
     if (password) {
       const isInvalidPassword = [
@@ -513,7 +513,7 @@ export class CreateComponent implements OnInit {
           (birthdayArray?.[1] + birthdayArray?.[2])?.includes(password) ||
           password.includes(birthdayArray?.[2] + birthdayArray?.[1]) ||
           (birthdayArray?.[2] + birthdayArray?.[1])?.includes(password);
-          
+
         if (weakPassword) {
           this.actionFormGroup.controls.password.setErrors({
             weakPassword: weakPassword,
