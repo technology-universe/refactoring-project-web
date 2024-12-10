@@ -109,6 +109,14 @@ const routes: Routes = [
       ),
   },
   {
+    path: 'SampleContract',
+    canLoad: [AuthGuard],
+    loadChildren: () =>
+      import('./pages/sample-contract-manage/sample-contract-manage.module').then(
+        (m) => m.SampleContractManageModule
+      ),
+  },
+  {
     path: 'AgrialProductManage',
     canLoad: [AuthGuard],
     loadChildren: () =>

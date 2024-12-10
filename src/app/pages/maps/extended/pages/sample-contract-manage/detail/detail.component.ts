@@ -8,7 +8,7 @@ import { TranslateService } from '@ngx-translate/core';
 import { ExtendedDataService } from '../../../shared/services/extended-data.service';
 import { ExtendedManagementService } from '../../../shared/services/extended-management.service';
 import { BasicService } from '@core/services/basic/basic.service';
-import { PriceManageModel } from '../../../shared/models/extended-data.model';
+import { SampleContractManageModel } from '../../../shared/models/extended-data.model';
 import { Basic } from '@app/core/lib/basic';
 import { PopupConfig } from '@reused/shared/config/popup.config';
 @Component({
@@ -18,7 +18,7 @@ import { PopupConfig } from '@reused/shared/config/popup.config';
 })
 export class DetailComponent implements OnInit {
   dataId: string = "";
-  showingData: PriceManageModel = new PriceManageModel;
+  showingData: SampleContractManageModel = new SampleContractManageModel;
   currentObjFields: LayerFieldsModel[] = [];
   currentMenuRoute: string = Basic.getLocationPathName();
   extendedCode: string = "";

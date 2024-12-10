@@ -188,6 +188,38 @@ export class ArtistManageModel {
 
 export class PriceManageModel {
   "id": string;
+  "name": string;
+  "note": string;
+  "productName": string;
+  "priceType": {
+    "code": string;
+    "name": string;
+    "objClass": string;
+    "id": string;
+  };
+  "address": string;
+  "priceClassification": {
+    "code": string;
+    "name": string;
+    "objClass": string;
+    "id": string;
+  };
+  "unit": {
+    "code": string;
+    "name": string;
+    "id": string;
+  };
+  "description": string;
+  "currentPrice": string;
+  "newPrice": string;
+  "priceChange": string;
+  "percentChange": string;
+  "receivedDate": string;
+  "phone": string;
+}
+
+export class SampleContractManageModel {
+  "id": string;
   "businessName": string;
   "note": string;
   "projectName": string;

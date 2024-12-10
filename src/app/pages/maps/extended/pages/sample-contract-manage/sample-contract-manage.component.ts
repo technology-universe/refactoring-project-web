@@ -7,7 +7,7 @@ import { AuthService } from '@app/core/services/auth/auth.service';
 import { ToastrService } from 'ngx-toastr';
 import { ExtendedDataService } from '../../shared/services/extended-data.service';
 import { BasicService } from '@core/services/basic/basic.service';
-import { PriceManageModel } from '../../shared/models/extended-data.model';
+import { SampleContractManageModel } from '../../shared/models/extended-data.model';
 import { ConfirmModalComponent } from '@reused/confirm-modal/confirm-modal.component';
 import { TranslateService } from '@ngx-translate/core';
 import { Basic } from '@app/core/lib/basic';
@@ -15,17 +15,17 @@ import { UserPermissionService } from '@core/services/permission/services/user-p
 import { PermissionType } from '@core/services/permission/enums/permission.enum';
 import { PopupConfig } from '@reused/shared/config/popup.config';
 @Component({
-  selector: 'app-price-manage',
-  templateUrl: './price-manage.component.html',
-  styleUrls: ['./price-manage.component.scss']
+  selector: 'app-sample-contract-manage',
+  templateUrl: './sample-contract-manage.component.html',
+  styleUrls: ['./sample-contract-manage.component.scss']
 })
-export class PriceManageComponent implements OnInit {
+export class SampleContractManageComponent implements OnInit {
   currentLayer: LayerListModel = new LayerListModel;
   currentObjFields: LayerFieldsModel[] = [];
   headers: any[] = [];
   currentMenuRoute: string = Basic.getLocationPathName();
   extendedCode: string = this.currentMenuRoute.replace("/data-management/extended/", "");
-  showingData: PriceManageModel[] = [];
+  showingData: SampleContractManageModel[] = [];
   totalData: number = 0;
 
   scrollbarConfig: PerfectScrollbarConfigInterface =  { suppressScrollX: false };

@@ -1,6 +1,6 @@
 import { NgModule } from '@angular/core';
 import { RouterModule, Routes } from '@angular/router';
-import { PriceManageComponent } from './price-manage.component';
+import { SampleContractManageComponent } from './sample-contract-manage.component';
 import { DetailComponent } from './detail/detail.component';
 import { CreateComponent } from './create/create.component';
 import { AuthGuard } from '@core/guard/auth.guard';
@@ -10,7 +10,7 @@ const routes: Routes = [
     path: '',
     canActivateChild: [AuthGuard],
     children: [
-      { path: '', component: PriceManageComponent },
+      { path: '', component: SampleContractManageComponent },
       { path: 'create', component: CreateComponent },
       { path: 'update/:id', component: CreateComponent },
       { path: 'detail/:id', component: DetailComponent },
@@ -22,4 +22,4 @@ const routes: Routes = [
   imports: [RouterModule.forChild(routes)],
   exports: [RouterModule],
 })
-export class PriceManageRoutingModule {}
+export class SampleContractManageRoutingModule {}

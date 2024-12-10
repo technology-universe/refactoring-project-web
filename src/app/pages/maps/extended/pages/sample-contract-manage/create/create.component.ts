@@ -8,7 +8,7 @@ import { PerfectScrollbarConfigInterface } from 'ngx-perfect-scrollbar';
 import { TranslateService } from '@ngx-translate/core';
 import { ExtendedDataService } from '../../../shared/services/extended-data.service';
 import { BasicService } from '@core/services/basic/basic.service';
-import { PriceManageModel } from '../../../shared/models/extended-data.model';
+import { SampleContractManageModel } from '../../../shared/models/extended-data.model';
 import { PopupConfig } from '@reused/shared/config/popup.config';
 import { AutoFormProcess } from "@core/lib/auto-form-process";
 import { FieldsService } from '@core/services/fields/fields.service';
@@ -28,7 +28,7 @@ export class CreateComponent implements OnInit {
   _notShowingEditorFields: string[] = PopupConfig.notShowingExtendedSailorManage;
 
   dataId: string = "";
-  showingData: PriceManageModel = new PriceManageModel;
+  showingData: SampleContractManageModel = new SampleContractManageModel;
   currentObjFields: LayerFieldsModel[] = [];
   entsData: BaseEntModel[] = [];
   currentMenuRoute: string = Basic.getLocationPathName();
@@ -64,7 +64,7 @@ export class CreateComponent implements OnInit {
         this.currentObjFields = result.data;
 
         if (this.isCreatePage) {
-          this.showingData = new PriceManageModel;
+          this.showingData = new SampleContractManageModel;
           this.filterNotInputFields();
         }
         else {
