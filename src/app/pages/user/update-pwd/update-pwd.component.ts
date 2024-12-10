@@ -167,7 +167,8 @@ export class UpdatePwdComponent implements OnInit {
     const email = userDetail.email?.toLowerCase();
     const phone = userDetail.phone?.toLowerCase();
     const birthday = userDetail.birthday?.toLowerCase();
-    const birthdayArray = birthday?.split('-');
+    const birthdayArray =
+      birthday?.indexOf('-') > -1 ? birthday?.split('-') : [];
 
     if (password) {
       const isInvalidPassword = [
@@ -196,8 +197,7 @@ export class UpdatePwdComponent implements OnInit {
       }
 
       const weakPassword =
-        (isInvalidPassword &&
-          username &&
+        (username &&
           username.length > 2 &&
           (password.includes(username) || username.includes(password))) ||
         (firstName &&

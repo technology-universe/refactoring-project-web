@@ -450,7 +450,7 @@ export class CreateComponent implements OnInit {
     const phone = value.phone?.toLowerCase();
     const birthday = value.birthday?.toLowerCase() as string;
     const birthdayArray =
-      birthday.indexOf('-') > -1 ? birthday?.split('-') : [];
+      birthday?.indexOf('-') > -1 ? birthday?.split('-') : [];
 
     if (password) {
       const isInvalidPassword = [
@@ -479,8 +479,7 @@ export class CreateComponent implements OnInit {
       }
 
       const weakPassword =
-        (isInvalidPassword &&
-          username &&
+        (username &&
           username.length > 2 &&
           (password.includes(username) || username.includes(password))) ||
         (firstName &&
