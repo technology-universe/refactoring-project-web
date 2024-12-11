@@ -184,6 +184,15 @@ export class AuthService {
     return this._httpClient.post(url, data, { headers: headers });
   }
 
+  resetPasswordV2(data: ResetPassModel) {
+    const headers = new HttpHeaders({
+      'Content-Type': 'application/json',
+    });
+
+    const url = this.systemApiUrl.concat(Constant.AUTH_RESET_PASS + 'V2');
+    return this._httpClient.post(url, data, { headers: headers });
+  }
+
   checkValidToken(token: string) {
     const headers = new HttpHeaders({
       'Content-Type': 'application/json',

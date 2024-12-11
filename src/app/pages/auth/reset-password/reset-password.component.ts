@@ -7,7 +7,7 @@ import { ToastrService } from 'ngx-toastr';
 import { ResetPassModel } from '@shared/models/auth.model';
 import { ApiReturnModel } from '@shared/models/global.model';
 import { AuthService } from '@core/services/auth/auth.service';
-import { Crypto } from '@core/lib/crypto';
+import { AES, Crypto } from '@core/lib/crypto';
 import { environment } from '@env/environment';
 
 @Component({
@@ -81,9 +81,14 @@ export class ResetPasswordComponent implements OnInit {
     this.resetData = {
       email: this.email,
       secretCode: this.securedId,
-      newPassword: this.authService.encryptedPassword(form.newPassword),
+      newPassword: AES.encode(form.newPassword),
+      // newPassword: this.authService.encryptedPassword(form.newPassword),
     };
-    this.authService.resetPassword(this.resetData).subscribe(
+    const api = this.securedId
+      ? this.authService.resetPasswordV2(this.resetData)
+      : this.authService.resetPassword(this.resetData);
+
+    api.subscribe(
       (rs) => {
         let result = rs as ApiReturnModel;
         if (result.code === 0) {
