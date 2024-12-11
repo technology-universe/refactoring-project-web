@@ -248,9 +248,7 @@ export class RegisterComponent implements OnInit {
     );
   }
 
-  isWeakPassword(
-    value: any
-  ) {
+  isWeakPassword(value: any) {
     const password = value.password?.toLowerCase();
     const username = value.username?.toLowerCase();
     const firstName = value.firstName?.toLowerCase();
@@ -285,8 +283,7 @@ export class RegisterComponent implements OnInit {
       }
 
       const weakPassword =
-        (isInvalidPassword &&
-          username &&
+        (username &&
           username.length > 2 &&
           (password.includes(username) || username.includes(password))) ||
         (firstName &&
