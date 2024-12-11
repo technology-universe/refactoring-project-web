@@ -24,6 +24,7 @@ export class ForgetPasswordComponent implements OnInit {
   @ViewChild(NotifyModalComponent) notifyModal;
   title: string = 'auth_forget-pass-notify-title';
   content: string = 'auth_forget-pass-notify-content';
+  isLoading = false;
 
   constructor(private authService: AuthService, private toast: ToastrService) {}
 
@@ -52,6 +53,7 @@ export class ForgetPasswordComponent implements OnInit {
       secretCode: null,
       newPassword: null,
     };
+    this.isLoading = true;
     this.authService.resetPassword(this.resetData).subscribe(
       (rs) => {
         let result = rs as ApiReturnModel;
@@ -62,7 +64,11 @@ export class ForgetPasswordComponent implements OnInit {
         }
       },
       (error) => {
+        this.isLoading = false;
         this.toast.error(error.message);
+      },
+      () => {
+        this.isLoading = false;
       }
     );
   }
