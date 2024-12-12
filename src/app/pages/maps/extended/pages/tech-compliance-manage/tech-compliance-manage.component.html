@@ -1,0 +1,84 @@
+<div class="content-wrapper">
+    <div class="page-header">
+        <h3 class="page-title text-uppercase">
+            <button class="btn btn-exit" title="{{'global_back' | translate}}" (click)="back()"><em class="mdi mdi-keyboard-backspace"></em></button>
+            {{'extended-management-menu_tech_compliance_manage' | translate}}
+        </h3>
+        <nav class="breadcrumb-nav" aria-label="breadcrumb">
+            <ol class="breadcrumb">
+                <li class="breadcrumb-item"><a href="javascript:;" class="cursor-disabled">{{"sidebar-menu-data_management" | translate}}</a></li>
+                <li class="breadcrumb-item" aria-current="page"><a routerLink="/data-management/extended">{{"sidebar-menu-data_management_extended" | translate}}</a></li>
+                <li class="breadcrumb-item active breadcrumb-overflow" title="{{'extended-management-menu_tech_compliance_manage' | translate}}" aria-current="page">{{'extended-management-menu_tech_compliance_manage' | translate}}</li>
+            </ol>
+        </nav>
+    </div>
+    <div class="card full-height">
+        <div class="card-body">
+            <div class="row">
+                <div class="col-12 pt-0 pb-0">
+                    <div class="group-right-items row">
+                        <span *ngIf="isShowLoading" class="spinner-border spinner-border-sm text-primary mt-2"></span>
+                        <form class="app-search mr-2">
+                            <searchbox [id]='"searchFairsEvtDomesticId"' [value]="searchKey" (onSearch)="search($event)"></searchbox>
+                        </form>
+                        <button class="btn btn-primary" *ngIf="checkPermission(currentLayer, _permissionCreateType)" (click)="create()"><em class="mdi mdi-plus"></em> {{"global_create" | translate}}</button>
+                    </div>
+                </div>
+            </div>
+            <div class="row mt-4">
+                <div class="col-12 text-right">
+                    <span class="badge---badge-success"><strong class="font-8">{{'global_amount' | translate }} : {{totalData}}</strong></span>
+                </div>
+                <div class="col-12 pt-0 pb-0">
+                    <div class="table-responsive">
+                        <perfect-scrollbar [config]="scrollbarConfig" style="height: calc(100vh - 280px);" *ngIf="totalData > 0">
+                            <table class="table table-hover fixed-width">
+                                <thead class="table-light header-table-fix">
+                                    <tr class="text-center">
+                                        <th class="action-col middle-vertical">{{'global_action' | translate}}</th>
+                                        <th *ngFor="let header of headers" class="middle-vertical">{{header.name}}</th>
+                                    </tr>
+                                </thead>
+                                <tbody *ngIf="showingData.length > 0">
+                                    <tr *ngFor="let data of showingData" class="text-center">
+                                        <td class="text-center">
+                                            <button class="btn btn-action" *ngIf="checkPermission(currentLayer, _permissionViewType)" title="{{'global_detail' | translate}}" (click)="detail(data.id)"><span class="mdi mdi-eye text-success"></span></button>
+                                            <button class="btn btn-action" *ngIf="checkPermission(currentLayer, _permissionUpdateType)" title="{{'global_edit' | translate}}" (click)="edit(data.id)"><span class="mdi mdi-pencil text-primary"></span></button>
+                                            <button class="btn btn-action" *ngIf="checkPermission(currentLayer, _permissionDeleteType)" title="{{'global_delete' | translate}}" (click)="delete(data.id)"><span class="mdi mdi-delete text-danger"></span></button>    
+                                        </td>
+                                        <td *ngFor="let header of headers">
+                                            <ng-container *ngIf="renderValueByHeader(header,data); else elseTemplate">
+                                                <ng-container *ngIf="checkArray(header, data); else elseTemplate2">
+                                                    <p style="font-size:0.975em;"class="mb-1 pl-3"[innerHTML]="renderValueByHeader(header,data)"></p>
+                                                </ng-container>
+                                                <ng-template #elseTemplate2>
+                                                    <p style="font-size:0.975em;"class="mb-1 pl-3">{{renderValueByHeader(header,data)}}</p>
+                                                </ng-template>
+                                            </ng-container>
+                                            <ng-template #elseTemplate>
+                                                <p style="font-size:0.9em;" class="not-found-content mb-1 pl-3">{{'global_no-infor' | translate}}</p>
+                                            </ng-template> 
+                                        </td>
+                                    </tr>
+                                </tbody> 
+                            </table>
+                        </perfect-scrollbar>
+                        <div class="mt-2" *ngIf="totalData == 0">
+                            <em class="not-found-content">{{'global_not-found' | translate}}</em>
+                        </div>  
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="card-footer">
+            <div class="mt-2" *ngIf="totalData > 0">
+                <ngb-pagination 
+                    [(page)]="page" (pageChange)="changePage($event)"
+                    [pageSize]="pageSize" [collectionSize]="totalData" [boundaryLinks]="true" [maxSize]="5" [rotate]="true" [ellipses]="false"
+                    aria-label="Default pagination" class="pt-3 pagination-rounded d-flex justify-content-end">
+                </ngb-pagination> 
+            </div>  
+        </div>
+    </div>
+</div>
+<confirm-modal (onClick)="submitDelete($event)" [title]="title" [content]="subTitle" [type]="modalType"></confirm-modal>

@@ -117,6 +117,14 @@ const routes: Routes = [
       ),
   },
   {
+    path: 'TechCompliance',
+    canLoad: [AuthGuard],
+    loadChildren: () =>
+      import('./pages/tech-compliance-manage/tech-compliance-manage.module').then(
+        (m) => m.TechComplianceManageModule
+      ),
+  },
+  {
     path: 'AgrialProductManage',
     canLoad: [AuthGuard],
     loadChildren: () =>

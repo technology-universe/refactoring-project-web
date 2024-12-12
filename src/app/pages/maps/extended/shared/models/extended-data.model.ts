@@ -218,6 +218,38 @@ export class PriceManageModel {
   "phone": string;
 }
 
+export class TechComplianceManageModel {
+  "id": string;
+  "businessName": string;
+  "phone": string;
+  "address": string;
+  "productType": {
+    "code": string;
+    "name": string;
+    "objClass": string;
+    "id": string;
+  };
+  "publicationCode": string;
+  "activeType": {
+    "code": string;
+    "name": string;
+    "objClass": string;
+    "id": string;
+  };
+  "publicationNumber": string;
+  "notificationNumber": string;
+  "notificationDate": string;
+  "publicationDate": string;
+  "email": string;
+  "code": string;
+  "entryDate": string;
+  "fax": string;
+  "productQuantity": string;
+  "note": string;
+  "appliedStandards": string;
+  "unit": string;
+  "taxCode": string;
+}
 export class SampleContractManageModel {
   "id": string;
   "businessName": string;

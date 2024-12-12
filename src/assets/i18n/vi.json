@@ -1237,6 +1237,8 @@
     "extended-management-menu_sailor_manage": "Quản lý danh sách thuyền viên",
     "extended-management-menu_artist_manage": "Quản lý danh sách nghệ nhân",
     "extended-management-info_artist_manage": "Nghệ nhân",
+    "extended-management-menu_tech_compliance_manage": "Quản lý Khoa học – công nghệ - Doanh nghiệp công bố sản phẩm hàng hóa nhóm 2 phù hợp với quy chuẩn kỹ thuật tương ứng ( KT-ATMT)",
+    "extended-management-info_tech_compliance_manage": "Khoa học – công nghệ - Doanh nghiệp công bố sản phẩm hàng hóa nhóm 2 phù hợp với quy chuẩn kỹ thuật tương ứng ( KT-ATMT)",
     "extended-management-menu_sample_contract_manage": "Quản lý hợp đồng mẫu",
     "extended-management-info_sample_contract_manage": "Hợp đồng mẫu",
     "extended-management-menu_price_manage": "Quản lý giá",
