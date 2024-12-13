@@ -1,8 +1,19 @@
-import { Component, EventEmitter, Input, OnInit, Output, ViewChild } from '@angular/core';
+import {
+  Component,
+  EventEmitter,
+  Input,
+  OnInit,
+  Output,
+  ViewChild,
+} from '@angular/core';
 import { AuthService } from '@app/core/services/auth/auth.service';
 import { PlanService } from '@app/pages/inspection/shared/services/plan.service';
 import { ApiReturnModel } from '@app/shared/models/global.model';
-import { ModalDismissReasons, NgbModal, NgbModalRef } from '@ng-bootstrap/ng-bootstrap';
+import {
+  ModalDismissReasons,
+  NgbModal,
+  NgbModalRef,
+} from '@ng-bootstrap/ng-bootstrap';
 import { TranslateService } from '@ngx-translate/core';
 import { ToastrService } from 'ngx-toastr';
 import { FilesUploadModelV2 } from '@app/reused/shared/models/reused.model';
@@ -13,16 +24,17 @@ import { Basic } from '@app/core/lib/basic';
 @Component({
   selector: 'file-upload-modal',
   templateUrl: './file-upload-modal.component.html',
-  styleUrls: ['./file-upload-modal.component.scss']
+  styleUrls: ['./file-upload-modal.component.scss'],
 })
 export class FileUploadModalComponent implements OnInit {
   // TODO i18ndev
   @ViewChild('multiUploadFileModal') modalLicense: any;
-  @ViewChild(ViewAttachFileModalComponent) _viewAttachFileModal: ViewAttachFileModalComponent;
+  @ViewChild(ViewAttachFileModalComponent)
+  _viewAttachFileModal: ViewAttachFileModalComponent;
   @Output() submit = new EventEmitter<any>();
-  @Input() size: string = "md";
-  @Input() fileTypeCode: string = "";
-  @Input() type: string = "";
+  @Input() size: string = 'md';
+  @Input() fileTypeCode: string = '';
+  @Input() type: string = '';
   @Input() fileData: FilesUploadModelV2[] = [];
   @Input() files: File[] = [];
   @Input() multiple: boolean = true;
@@ -35,11 +47,11 @@ export class FileUploadModalComponent implements OnInit {
   closeResult: string;
   isDisabledSubmitImport: boolean = false;
 
-  modalTitle:string;
-  title:string;
-  subTitle:string;
+  modalTitle: string;
+  title: string;
+  subTitle: string;
   uploadElement: any;
-  inputValue: string = "";
+  inputValue: string = '';
 
   acceptFilesInput: string;
   allowedFileList: string[] = [];
@@ -54,7 +66,7 @@ export class FileUploadModalComponent implements OnInit {
     private modalService: NgbModal,
     private planService: PlanService,
     private authService: AuthService,
-    public fileUploadService: FileUploadService,
+    public fileUploadService: FileUploadService
   ) {
     if (!this.actionType) this.actionType = 'create';
   }
@@ -63,89 +75,98 @@ export class FileUploadModalComponent implements OnInit {
 
   validateFileType() {
     const fileTypeDict = {
-      "office" : [
-        "application/pdf",
-        "application/msword",
-        "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
-        "application/vnd.ms-excel",
-        "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"
+      office: [
+        'application/pdf',
+        'application/msword',
+        'application/vnd.openxmlformats-officedocument.wordprocessingml.document',
+        'application/vnd.ms-excel',
+        'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',
       ],
-      "word": [
-        "application/msword",
-        "application/vnd.openxmlformats-officedocument.wordprocessingml.document"
+      word: [
+        'application/msword',
+        'application/vnd.openxmlformats-officedocument.wordprocessingml.document',
       ],
-      "excel": [
-        "application/vnd.ms-excel",
-        "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"
+      excel: [
+        'application/vnd.ms-excel',
+        'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',
       ],
-      "pdf": [
-        "application/pdf",
-      ],
-      "imageTypes": ["image/jpeg", "image/jpg", "image/png", "image/gif"],
-      "videoTypes": ["video/mp4", "video/webm"]
+      pdf: ['application/pdf'],
+      imageTypes: ['image/jpeg', 'image/jpg', 'image/png', 'image/gif'],
+      videoTypes: ['video/mp4', 'video/webm'],
     };
     let typeList = this.type.split(',');
     this.allowedFileList = [];
     for (const fileType of typeList) {
-      this.allowedFileList = this.allowedFileList.concat(fileTypeDict[fileType]);
+      this.allowedFileList = this.allowedFileList.concat(
+        fileTypeDict[fileType]
+      );
     }
     this.acceptFilesInput = this.allowedFileList.toString();
   }
 
-  getExtension(){
-    if(this.fileTypeCode){
-      this.fileUploadService.getExtension(this.fileTypeCode).subscribe(rs=>{
-        let result = rs as ApiReturnModel;
-        if (result.code == 0) {
-          this.fileType = result.data.find(d => d?.code?.toLowerCase() == this?.fileTypeCode?.toLowerCase());
-          this.acceptFilesInput = this.fileType?.fileExtensions ?? this.acceptFilesInput;
-        } else {
-          if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
+  getExtension() {
+    if (this.fileTypeCode) {
+      this.fileUploadService.getExtension(this.fileTypeCode).subscribe(
+        (rs) => {
+          let result = rs as ApiReturnModel;
+          if (result.code == 0) {
+            this.fileType = result.data.find(
+              (d) => d?.code?.toLowerCase() == this?.fileTypeCode?.toLowerCase()
+            );
+            this.acceptFilesInput =
+              this.fileType?.fileExtensions ?? this.acceptFilesInput;
+          } else {
+            if (!this.authService.checkInvalidResponse(result))
+              this.toast.error(result.message);
+          }
+        },
+        (error) => {
+          this.toast.error(error.message);
         }
-      }, error => {
-        this.toast.error(error.message);
-      })
-    }else{
+      );
+    } else {
       this.fileType = null;
     }
-
   }
 
   clickLink() {
     const data = {
       fileUpload: this.fileUpload,
       fileUploaded: this.fileUploaded,
-    }
+    };
     this.submit.emit(data);
     this.close();
   }
 
-  open(modalTitle, title = "", subTitle = "") {
+  open(modalTitle, title = '', subTitle = '') {
     this.isDisabled = true;
     this.isReset = false;
     this.modalTitle = modalTitle;
     this.title = title;
-    this.subTitle = subTitle
+    this.subTitle = subTitle;
     this.modalReference = this.modalService.open(this.modalLicense, {
       ariaLabelledBy: 'modal-basic-title',
       centered: false,
-      size: this.size
+      size: this.size,
     });
-    this.modalReference.result.then((result) => {
-      this.closeResult = `Closed with: ${result}`;
-    }, (reason) => {
-      this.closeResult = `Dismissed ${this.getDismissReason(reason)}`;
-    });
+    this.modalReference.result.then(
+      (result) => {
+        this.closeResult = `Closed with: ${result}`;
+      },
+      (reason) => {
+        this.closeResult = `Dismissed ${this.getDismissReason(reason)}`;
+      }
+    );
 
     this.resetAttrValueUpload();
     this.fileUploaded = [...this.fileData];
     this.fileUpload = [...this.files];
     // nếu đã chọn file nhưng chưa bấm xác nhận.
-    if(this.fileUploaded.length > 0){
+    if (this.fileUploaded.length > 0) {
       this.isDisabled = false;
     }
 
-    if(this.type){
+    if (this.type) {
       this.validateFileType();
     }
     this.getExtension();
@@ -181,18 +202,23 @@ export class FileUploadModalComponent implements OnInit {
 
   deleteFile(fileName: string) {
     this.isDisabled = false;
-    this.fileUploaded = this.fileUploaded.filter((item) => item.fileName !== fileName);
-    this.fileUpload = this.fileUpload.filter((item => item.name !== fileName));
-    this.resetAttrValueUpload()
-    this.resetInputFileElement()
+    this.fileUploaded = this.fileUploaded.filter(
+      (item) => item.fileName !== fileName
+    );
+    this.fileUpload = this.fileUpload.filter((item) => item.name !== fileName);
+    this.resetAttrValueUpload();
+    this.resetInputFileElement();
   }
 
   onFileSelected($event) {
     this._inputFileElement = $event.target;
     this.isDisabled = true;
     if (!this.multiple) {
-        this.refresh();
-        // this.resetAttrValueUpload();
+      // this.refresh();
+      // // this.resetAttrValueUpload();
+      this.isReset = true;
+      this.fileUpload = [];
+      this.fileUploaded = [];
     }
     for (let item of $event.target.files) {
       let type = item?.type;
@@ -202,25 +228,38 @@ export class FileUploadModalComponent implements OnInit {
       //check file extension + size
       const fileExtension = item?.name?.split('.')?.pop();
       const uploadSize = Number(this.fileType.uploadSize);
-      if(this.type){
+      if (this.type) {
         if (!this.allowedFileList.includes(item.type)) {
-          this.toast.error(this.translate.instant("file-upload-invalid_type_by_name")
-          .replace('{name}', fileName)
-          .replace('{extension}', this.type));
+          this.toast.error(
+            this.translate
+              .instant('file-upload-invalid_type_by_name')
+              .replace('{name}', fileName)
+              .replace('{extension}', this.type)
+          );
           return;
         }
-      }else{
-        if(!this.fileType.fileExtensions.toLowerCase().includes(fileExtension.toLowerCase())){
-          this.toast.error(this.translate.instant("file-upload-invalid_type_by_name")
-          .replace('{name}', fileName)
-          .replace('{extension}', this.fileType.fileExtensions));
+      } else {
+        if (
+          !this.fileType.fileExtensions
+            .toLowerCase()
+            .includes(fileExtension.toLowerCase())
+        ) {
+          this.toast.error(
+            this.translate
+              .instant('file-upload-invalid_type_by_name')
+              .replace('{name}', fileName)
+              .replace('{extension}', this.fileType.fileExtensions)
+          );
           return;
         }
       }
-      if (!isNaN(uploadSize) && (size / 1024) > uploadSize) {
-        this.toast.error(this.translate.instant("file-upload-invalid_size_by_name")
-        .replace('{name}', fileName)
-        .replace('{uploadSize}', uploadSize));
+      if (!isNaN(uploadSize) && size / 1024 > uploadSize) {
+        this.toast.error(
+          this.translate
+            .instant('file-upload-invalid_size_by_name')
+            .replace('{name}', fileName)
+            .replace('{uploadSize}', uploadSize)
+        );
         return;
       }
 
@@ -230,17 +269,21 @@ export class FileUploadModalComponent implements OnInit {
         fileName: this.randomId() + '_' + fileName.replace(/\s/g, '_'),
         type: type,
         name: fileName.replace(/\s/g, '_'),
-        fileSize: item.size
+        fileSize: item.size,
       } as FilesUploadModelV2;
       this.fileUploaded.push(fileInfo);
       this.fileUpload.push(new File([item], fileInfo.fileName, { type: type }));
     }
     this.isDisabled = false;
-    this.resetAttrValueUpload();
+    // this.resetAttrValueUpload();
+    if (!this.multiple) {
+      this.resetAttrValueUpload();
+      this.resetInputFileElement();
+    }
   }
 
   resetAttrValueUpload() {
-    this.inputValue = "";
+    this.inputValue = '';
   }
 
   // generate unique id
