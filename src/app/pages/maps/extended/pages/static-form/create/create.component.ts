@@ -12,6 +12,8 @@ import { combineLatest } from 'rxjs';
 import { tap } from 'rxjs/operators';
 import { AutoFormProcess } from '@app/core/lib/auto-form-process';
 import { ExtendedDataService } from '../../../shared/services/extended-data.service';
+import { Basic } from '@app/core/lib/basic';
+import { ObjectFieldShowType } from '@app/shared/enums/object-field-show-type.enum';
 
 @Component({
   selector: 'app-create',
@@ -128,7 +130,7 @@ export class CreateComponent implements OnInit {
         tap((rs) => {
           const result = rs as ApiReturnModel;
           if (result.code == 0) {
-            this.objFields = result.data;
+            this.objFields = this.filterObjFields(result.data);
           } else {
             if (!this._authService.checkInvalidResponse(result))
               this._toastrService.error(result.message);
@@ -207,6 +209,15 @@ export class CreateComponent implements OnInit {
       this.isCreatePage,
       this.objFields,
       []
+    );
+  }
+
+  filterObjFields(objFields) {
+    return Basic.filterObjFields(
+      objFields,
+      this.isCreatePage
+        ? ObjectFieldShowType.Create
+        : ObjectFieldShowType.Update
     );
   }
 

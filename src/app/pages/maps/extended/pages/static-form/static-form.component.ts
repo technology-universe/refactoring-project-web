@@ -14,6 +14,8 @@ import { PermissionType } from '@core/services/permission/enums/permission.enum'
 import { tap } from 'rxjs/operators';
 import { combineLatest } from 'rxjs';
 import { ExtendedDataService } from '../../shared/services/extended-data.service';
+import { ObjectFieldModel } from '@app/shared/models/main.model';
+import { ObjectFieldShowType } from '@app/shared/enums/object-field-show-type.enum';
 
 @Component({
   selector: 'app-static-form',
@@ -37,7 +39,7 @@ export class StaticFormComponent implements OnInit {
 
   objClassCode: string;
   objClass: LayerListModel = new LayerListModel();
-  objFields: any[] = [];
+  objFields: ObjectFieldModel[] = [];
   showingData: any[] = [];
   totalData: number = 0;
 
@@ -192,7 +194,9 @@ export class StaticFormComponent implements OnInit {
         tap((rs) => {
           const result = rs as ApiReturnModel;
           if (result.code == 0) {
-            this.objFields = result.data;
+            this.objFields = result.data.filter(
+              (item: ObjectFieldModel) => item?.[ObjectFieldShowType.List]
+            );
           } else {
             if (!this._authService.checkInvalidResponse(result))
               this._toastrService.error(result.message);

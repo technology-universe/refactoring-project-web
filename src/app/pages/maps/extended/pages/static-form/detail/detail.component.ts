@@ -7,10 +7,10 @@ import { ToastrService } from 'ngx-toastr';
 import { PerfectScrollbarConfigInterface } from 'ngx-perfect-scrollbar';
 import { BasicService } from '@core/services/basic/basic.service';
 import { ObjFieldDynModel } from '@app/shared/models/main.model';
-import { DynamicService } from '@app/core/services/dynamic/dynamic.service';
 import { combineLatest } from 'rxjs';
 import { tap } from 'rxjs/operators';
 import { ExtendedDataService } from '../../../shared/services/extended-data.service';
+import { ObjectFieldShowType } from '@app/shared/enums/object-field-show-type.enum';
 
 @Component({
   selector: 'app-detail',
@@ -95,7 +95,8 @@ export class DetailComponent implements OnInit {
           if (result.code == 0) {
             this.objFields = result.data;
             this.objFields = this.objFields.filter(
-              (objField) => objField?.componentUI
+              (objField) =>
+                objField?.componentUI && objField?.[ObjectFieldShowType.View]
             );
           } else {
             if (!this._authService.checkInvalidResponse(result))
