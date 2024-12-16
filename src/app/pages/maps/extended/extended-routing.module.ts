@@ -112,17 +112,17 @@ const routes: Routes = [
     path: 'SampleContract',
     canLoad: [AuthGuard],
     loadChildren: () =>
-      import('./pages/sample-contract-manage/sample-contract-manage.module').then(
-        (m) => m.SampleContractManageModule
-      ),
+      import(
+        './pages/sample-contract-manage/sample-contract-manage.module'
+      ).then((m) => m.SampleContractManageModule),
   },
   {
     path: 'TechCompliance',
     canLoad: [AuthGuard],
     loadChildren: () =>
-      import('./pages/tech-compliance-manage/tech-compliance-manage.module').then(
-        (m) => m.TechComplianceManageModule
-      ),
+      import(
+        './pages/tech-compliance-manage/tech-compliance-manage.module'
+      ).then((m) => m.TechComplianceManageModule),
   },
   {
     path: 'AgrialProductManage',
@@ -162,6 +162,14 @@ const routes: Routes = [
     loadChildren: () =>
       import('./pages/dynamic-form/dynamic-form.module').then(
         (m) => m.DynamicFormModule
+      ),
+  },
+  {
+    path: ':code',
+    canLoad: [AuthGuard],
+    loadChildren: () =>
+      import('./pages/static-form/static-form.module').then(
+        (m) => m.StaticFormModule
       ),
   },
 ];
