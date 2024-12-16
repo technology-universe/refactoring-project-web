@@ -1,6 +1,7 @@
-<div *ngFor="let item of data | keyvalue: orderBySeqNumber">
-    <div *ngIf="item.value && !item?.value?.parentMeasureCmbUI?.isMeasureUnit && item.value.componentUi">
-        <div [hidden]="!checkConstraintFieldByAnother(item.value.parentCode, item.value.parentCondition)">
+<div [ngClass]="{row: dualColumn}">
+<ng-container *ngFor="let item of data | keyvalue: orderBySeqNumber">
+    <ng-container *ngIf="item.value && !item?.value?.parentMeasureCmbUI?.isMeasureUnit && item.value.componentUi">
+        <div [hidden]="!checkConstraintFieldByAnother(item.value.parentCode, item.value.parentCondition)" [ngClass]="{'col-6': dualColumn, 'pl-2': dualColumn, 'pr-2': dualColumn}">
             <div *ngIf="isCreatePage || (!isCreatePage && (item.key != 'Code' || item.key != 'code'))" class="row popup-row align-items-center">
                 <div class="col-5 p-1 pt-1">
                     <span class="popup-content-title font-weight-bold">{{item.value.name}}</span><span *ngIf="item.value.required === 1 || item.value.required === 3" class="text-danger"> *</span>: 
@@ -68,7 +69,7 @@
                             {{item.value.name}} {{getInvalidErrorMessageDateTime(timePicker)}}
                         </div>
                     </ng-container>
-                    <div *ngIf="item.value.componentUi ==='Combobox(SingleChoice)'" class="mb-2"> 
+                    <div *ngIf="item.value.componentUi ==='Combobox(SingleChoice)'"> 
                         <auto-form-selectbox-w-search
                             [disabled]="isReadOnly || isInputDisabled(item)"
                             [apiUrl]="getApiUrlComponent(item)"
@@ -82,7 +83,7 @@
                             (onSelect)="onSelect($event, item); onChangeSelectbox()">
                         </auto-form-selectbox-w-search>
                     </div>
-                    <div *ngIf="item.value.componentUi ==='Combobox(MultiChoice)'" class="mb-2"> 
+                    <div *ngIf="item.value.componentUi ==='Combobox(MultiChoice)'"> 
                         <auto-form-multi-choice 
                             [disabled]="isInputDisabled(item)"
                             [searchId]="'searchForSelectMultiChoice'"
@@ -114,7 +115,7 @@
                           <span class="popup-content-title font-weight-bold">{{unitField.value.name}}</span><span *ngIf="unitField.value.required === 1 || unitField.value.required === 3" class="text-danger"> *</span>:
                       </div>
                       <div class="col-7 p-1">
-                          <div *ngIf="unitField.value.componentUi ==='Combobox(SingleChoice)'" class="mb-2"> 
+                          <div *ngIf="unitField.value.componentUi ==='Combobox(SingleChoice)'"> 
                               <auto-form-selectbox-w-search
                               [apiUrl]="unitField.value.apiUrl"
                               [formData]="data"
@@ -126,7 +127,7 @@
                               [headerFields]="item.value.headerFields"
                               (onSelect)="onSelectUnitField($event, getUnitField(item.key)); onChangeSelectbox()"></auto-form-selectbox-w-search>
                           </div>
-                          <div *ngIf="unitField.value.componentUi ==='Combobox(MultiChoice)'" class="mb-2"> 
+                          <div *ngIf="unitField.value.componentUi ==='Combobox(MultiChoice)'"> 
                               <auto-form-multi-choice 
                                   [searchId]="'searchForSelectMultiChoice'"
                                   [apiUrl]="unitField.value.apiUrl"
@@ -146,5 +147,6 @@
                 </div>
             </div>
         </div>
-    </div>
+    </ng-container>
+</ng-container>
 </div>

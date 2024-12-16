@@ -5,9 +5,9 @@ import { AuthService } from '@app/core/services/auth/auth.service';
 import { MainService } from '@core/services/main/main.service';
 import { animate, style, transition, trigger } from '@angular/animations';
 import { ObjectFieldModel } from '@app/shared/models/main.model';
-import { Basic } from '@app/core/lib/basic';
 import { FilterLicenseHistoryModel } from '@app/pages/major-handling/shared/models/certificate.model';
 import { ObjectFieldShowType } from '@app/shared/enums/object-field-show-type.enum';
+import { AutoFormProcess } from '@app/core/lib/auto-form-process';
 
 @Component({
   selector: 'filter',
@@ -32,12 +32,22 @@ import { ObjectFieldShowType } from '@app/shared/enums/object-field-show-type.en
   ],
 })
 export class FilterComponent implements OnInit {
+  //#region Input, Output
+
+  @Output() onFilter = new EventEmitter<object>();
+
+  //#endregion
+
+  //#region Constant
+
+  //#endregion
+
+  //#region Variable
+
   code: string = 'PBCertLog';
   subCode: string = '';
   objFields: ObjectFieldModel[] = [];
   filterObjFields: ObjectFieldModel[] = [];
-
-  @Output() onFilter = new EventEmitter<object>();
 
   filterData: FilterLicenseHistoryModel = {
     business: '',
@@ -46,8 +56,13 @@ export class FilterComponent implements OnInit {
     actType: '',
     admstrProced: '',
   };
+  _returnData: object = {};
 
   isHidden: boolean = true;
+
+  //#endregion
+
+  //#region Constructor
 
   constructor(
     private authService: AuthService,
@@ -55,9 +70,47 @@ export class FilterComponent implements OnInit {
     private mainService: MainService
   ) {}
 
+  //#endregion
+
+  //#region Lifecycle Hook
+
   ngOnInit(): void {
     this.loadObjFields();
   }
+
+  //#endregion
+
+  //#region Event
+
+  handleFormChange($event) {
+    this._returnData = $event;
+  }
+
+  handleSubmit($event) {
+    const data = AutoFormProcess.ProcessingDataToObject(this._returnData);
+    Object.entries(data).forEach(([k, v]) => {
+      const key = k.toLowerFirstLetter();
+      this.filterData[key] = v?.['code'];
+    });
+    this.onFilter.emit(this.filterData);
+  }
+
+  handleResetFilter() {
+    this.filterData = {
+      business: '',
+      department: '',
+      objClass: '',
+      actType: '',
+      admstrProced: '',
+    };
+    this.setValue(this.filterData);
+    this.checkActionType();
+    this.onFilter.emit(this.filterData);
+  }
+
+  //#endregion
+
+  //#region Data
 
   loadObjFields() {
     this.mainService.getListObjFields(this.code, this.subCode, '').subscribe(
@@ -72,8 +125,14 @@ export class FilterComponent implements OnInit {
             if (
               objField.componentUI === 'Combobox(SingleChoice)' &&
               objField.code.toLowerCase() != 'active'
-            )
+            ) {
+              if (objField.extra) {
+                const extra = JSON.parse(objField.extra);
+                this.filterObjFields.push({ ...objField, ...extra });
+                continue;
+              }
               this.filterObjFields.push(objField);
+            }
           }
         } else {
           if (!this.authService.checkInvalidResponse(result))
@@ -86,6 +145,40 @@ export class FilterComponent implements OnInit {
     );
   }
 
+  //#endregion
+
+  //#region Method
+
+  checkActionType() {
+    const data = Object.entries(this.filterData).reduce(
+      (accumulator, [k, v]) => ({
+        ...accumulator,
+        [k]: {
+          code: v,
+        },
+      }),
+      {}
+    );
+    this._returnData = this.filterNotInputFields(
+      data,
+      this.getFilterObjFields()
+    );
+  }
+
+  filterNotInputFields(data, objFields) {
+    const result = AutoFormProcess.FormatToShowing(data, false, objFields, []);
+
+    return result;
+  }
+
+  getFilterObjFields() {
+    return this.objFields.filter(
+      (objField) =>
+        objField.componentUI === 'Combobox(SingleChoice)' &&
+        objField.code.toLowerCase() != 'active'
+    );
+  }
+
   setValue(data: FilterLicenseHistoryModel) {
     for (let item of this.filterObjFields) {
       for (const [key, value] of Object.entries(data)) {
@@ -95,33 +188,15 @@ export class FilterComponent implements OnInit {
     }
   }
 
-  clickLink() {
-    this.onFilter.emit(this.filterData);
-  }
-
   show(filterData: FilterLicenseHistoryModel) {
     this.filterData = filterData;
     this.setValue(this.filterData);
     this.isHidden = false;
+    this.checkActionType();
   }
 
   hide() {
     this.isHidden = true;
-  }
-
-  onSelect($event, objField: ObjectFieldModel) {
-    this.filterData[Basic.lowercaseFirstLetter(objField.code)] = $event;
-  }
-
-  reset() {
-    this.filterData = {
-      business: '',
-      department: '',
-      objClass: '',
-      actType: '',
-      admstrProced: '',
-    };
-    this.setValue(this.filterData);
   }
 
   checkShowingResetBtn() {
@@ -132,4 +207,6 @@ export class FilterComponent implements OnInit {
     if (this.filterData.admstrProced) return true;
     return false;
   }
+
+  //#endregion
 }
