@@ -9,6 +9,7 @@ import { ListComponent } from './list/list.component';
 import { ElementComponent } from './layout/element/element.component';
 import { CardComponent } from './layout/element/card/card.component';
 import { ChartComponent } from './layout/element/chart/chart.component';
+import { ChartStatisticComponent } from './chart-statistic/chart-statistic.component';
 import { GridComponent } from './layout/element/grid/grid.component';
 import { LayoutComponent } from './layout/layout.component';
 import { DetailComponent } from './list/detail/detail.component';
@@ -30,6 +31,10 @@ import { MultiObjFieldConfigComponent } from './list/design/configuration-modal/
 import { HeaderBannerComponent } from './header-banner/header-banner.component';
 import { SkeletonModule } from 'primeng/skeleton';
 import { CountUpDirective } from '@app/shared/directives/count-up.directive';
+import { TabViewModule } from 'primeng/tabview';
+import { ChartModule } from 'primeng/chart';
+import { DropdownModule } from 'primeng/dropdown';
+import { ListboxModule } from 'primeng/listbox';
 defineLocale('vi', viLocale);
 
 @NgModule({
@@ -42,6 +47,7 @@ defineLocale('vi', viLocale);
     ElementComponent,
     CardComponent,
     ChartComponent,
+    ChartStatisticComponent,
     GridComponent,
     LayoutComponent,
     ConfigurationModalComponent,
@@ -62,6 +68,10 @@ defineLocale('vi', viLocale);
     ModalModule.forRoot(),
     BsDatepickerModule.forRoot(),
     SkeletonModule,
+    TabViewModule,
+    ChartModule,
+    DropdownModule,
+    ListboxModule,
   ],
   providers: [
     DatePipe,

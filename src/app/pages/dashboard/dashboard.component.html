@@ -1,28 +1,66 @@
-<div class="container-fluid">
-  <button
-    *ngIf="isAdmin"
-    class="btn btn-info position-fixed btn-fixed"
-    title="Quản lý danh sách Dashboard"
-    (click)="handleGoToListPage($event)"
-  >
-    <em class="mdi mdi-playlist-edit"></em>
-  </button>
-  <app-header-banner
-    [listDashboard]="listDashboard"
-    [selectedDashboard]="selectedDashboard"
-    (onSubmit)="handleSubmitFilter($event)"
-    (onLoadFilter)="handleLoadFilter($event)"
-  ></app-header-banner>
-  <ng-container *ngIf="!filterCondition || !selectedDashboard">
-    <div class="message-center pt-2">
-      Vui lòng chọn loại Dashboard và điều kiện lọc
-    </div>
-  </ng-container>
-  <ng-container *ngIf="filterCondition && selectedDashboard">
-    <app-layout
-      [isConfiguration]="false"
-      [dashboardCode]="selectedDashboard?.code"
-      [filterCondition]="filterCondition"
-    ></app-layout>
-  </ng-container>
-</div>
+<ng-container *ngIf="!isBNH" [ngTemplateOutlet]="dashboard"> </ng-container>
+<ng-container *ngIf="isBNH">
+  <p-tabView (onChange)="handleTabChange($event)">
+    <p-tabPanel header="Chỉ tiêu ngành công thương">
+      <div class="text-center">
+        <label for="year" class="font-weight-bold">Năm báo cáo</label>
+        <p-dropdown
+          [options]="years"
+          [(ngModel)]="year"
+          optionLabel="year"
+          optionValue="year"
+          (ngModelChange)="handleYearChange($event)"
+        ></p-dropdown>
+      </div>
+      <app-chart-statistic
+        *ngIf="planReportId1"
+        [planReportId]="planReportId1"
+      ></app-chart-statistic>
+      <app-chart-statistic
+        *ngIf="planReportId2"
+        [planReportId]="planReportId2"
+      ></app-chart-statistic>
+      <app-chart-statistic
+        *ngIf="planReportId4"
+        [planReportId]="planReportId4"
+      ></app-chart-statistic>
+    </p-tabPanel>
+    <p-tabPanel header="Dữ liệu ngành công thương">
+      <ng-container
+        *ngIf="tabIndex === 1 || isChanged"
+        [ngTemplateOutlet]="dashboard"
+      ></ng-container>
+    </p-tabPanel>
+  </p-tabView>
+</ng-container>
+
+<ng-template #dashboard>
+  <div class="container-fluid">
+    <button
+      *ngIf="isAdmin"
+      class="btn btn-info position-fixed btn-fixed"
+      title="Quản lý danh sách Dashboard"
+      (click)="handleGoToListPage($event)"
+    >
+      <em class="mdi mdi-playlist-edit"></em>
+    </button>
+    <app-header-banner
+      [listDashboard]="listDashboard"
+      [selectedDashboard]="selectedDashboard"
+      (onSubmit)="handleSubmitFilter($event)"
+      (onLoadFilter)="handleLoadFilter($event)"
+    ></app-header-banner>
+    <ng-container *ngIf="!filterCondition || !selectedDashboard">
+      <div class="message-center pt-2">
+        Vui lòng chọn loại Dashboard và điều kiện lọc
+      </div>
+    </ng-container>
+    <ng-container *ngIf="filterCondition && selectedDashboard">
+      <app-layout
+        [isConfiguration]="false"
+        [dashboardCode]="selectedDashboard?.code"
+        [filterCondition]="filterCondition"
+      ></app-layout>
+    </ng-container>
+  </div>
+</ng-template>
