@@ -221,7 +221,7 @@ export class PopupDataComponent implements OnInit {
   }
 
   handleGoToCertificateLog(currentLayer: LayerListModel) {
-    const businessCode = this._data.businessCode;
+    const businessCode = this._data.businessCode ?? this._data.code;
     this._router.navigate(['data-management', 'certificate-log'], {
       queryParams: {
         objClassCode: currentLayer.code,
