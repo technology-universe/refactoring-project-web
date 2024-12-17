@@ -24,7 +24,7 @@ export class AutoFormComponent implements OnInit {
   @Input() isCreatePage: boolean;
   @Input() hasPreventEdit: boolean = false;
   @Input() isReadOnly: boolean = false;
-  @Input() dualColumn: boolean = false;
+  @Input() numberOfColumns: number = 1;
   @Output() onFormChange = new EventEmitter<object>();
   @Output() onClickGeoPoint = new EventEmitter<object>();
 
