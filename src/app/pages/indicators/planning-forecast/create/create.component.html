@@ -50,7 +50,7 @@
                         <div class="row">
                             <label for="year" class="align-self-center col-form-p col-lg-2 col-md-3 font-weight-bold pt-2">Kế hoạch:</label>
                             <!-- Growth Rate -->
-                            <div class="col-lg-1 col-md-1"><input OnlyNumber="true" type="text" class="form-control" id="growthRate" formControlName="growthRate"></div>
+                            <div class="col-lg-1 col-md-1"><input [mask]="'separator'" type="text" class="form-control" id="growthRate" formControlName="growthRate"></div>
                             
                             <!-- Growth Rate UnitId -->
                             <label for="growthRateUnitId" class="align-self-center col-form-p col-lg-1 col-md-1 font-weight-bold pt-2 text-right" style="padding-right: 0.75rem !important">{{'indicator-plan-unit_label' | translate}}: </label>
@@ -66,7 +66,7 @@
                         <div *ngIf="type == '2'" class="row">
                             <label for="year" class="align-self-center col-form-p col-lg-2 col-md-3 font-weight-bold pt-2">{{'indicator-plan-year' | translate}}: <span style="color: red;">*</span></label>
                             <div class="col-lg-3 col-md-3">
-                                <input type="number" OnlyNumber="true" class="form-control" formControlName="year">
+                                <input type="number" [mask]="'separator'" class="form-control" formControlName="year">
                             </div>
 
                             <ng-container *ngIf="showOrigin">
@@ -74,7 +74,7 @@
 
                             <label for="origin" class="align-self-center col-form-p col-lg-1 col-md-1 font-weight-bold pt-2">{{'indicator-plan-origin' | translate}}: <span style="color: red;">*</span></label>
                             <div class="col-lg-3 col-md-3">
-                                <input type="number" OnlyNumber="true" class="form-control" formControlName="origin">
+                                <input type="number" [mask]="'separator'" class="form-control" formControlName="origin">
                             </div>
                             </ng-container>
                         </div>
@@ -82,14 +82,14 @@
                         <div *ngIf="type == '1'" class="row">
                             <label for="year" class="align-self-center col-form-p col-lg-2 col-md-3 font-weight-bold pt-2">Giai đoạn từ năm: <span style="color: red;">*</span></label>
                             <div class="col-lg-3 col-md-3">
-                                <input type="number" OnlyNumber="true" class="form-control" formControlName="fromYear">
+                                <input type="number" [mask]="'separator'" class="form-control" formControlName="fromYear">
                             </div>
 
                             <div class="col-lg-1 col-md-1"></div>
 
                             <label for="origin" class="align-self-center col-form-p col-lg-1 col-md-1 font-weight-bold pt-2">Đến năm: <span style="color: red;">*</span></label>
                             <div class="col-lg-3 col-md-3">
-                                <input type="number" OnlyNumber="true" class="form-control" formControlName="toYear">
+                                <input type="number" [mask]="'separator'" class="form-control" formControlName="toYear">
                             </div>
                         </div>
 
@@ -115,12 +115,12 @@
                             <div class="row">
                                 <label class="align-self-center col-form-p col-lg-2 col-md-3 font-weight-bold pt-2">Dự báo Quý 1:</label>
                                 <div class="col-lg-1 col-md-1">
-                                    <input OnlyNumber="true" type="text" class="form-control" formControlName="q1">
+                                    <input [mask]="'separator'" type="text" class="form-control" formControlName="q1">
                                 </div>
 
                                 <label class="align-self-center col-form-p col-lg-1 col-md-1 font-weight-bold pt-2 text-right" style="padding-right: 0.75rem !important">Quý 2:</label>
                                 <div class="col-lg-1 col-md-1">
-                                    <input OnlyNumber="true" type="text" class="form-control" formControlName="q2">
+                                    <input [mask]="'separator'" type="text" class="form-control" formControlName="q2">
                                 </div>
                             </div>
 
@@ -128,12 +128,12 @@
                             <div class="row">
                                 <label class="align-self-center col-form-p col-lg-2 col-md-3 font-weight-bold pt-2">Dự báo Quý 3:</label>
                                 <div class="col-lg-1 col-md-1">
-                                    <input OnlyNumber="true" type="text" class="form-control" formControlName="q3">
+                                    <input [mask]="'separator'" type="text" class="form-control" formControlName="q3">
                                 </div>
 
                                 <label class="align-self-center col-form-p col-lg-1 col-md-1 font-weight-bold pt-2 text-right" style="padding-right: 0.75rem !important">Quý 4:</label>
                                 <div class="col-lg-1 col-md-1">
-                                    <input OnlyNumber="true" type="text" class="form-control" formControlName="q4">
+                                    <input [mask]="'separator'" type="text" class="form-control" formControlName="q4">
                                 </div>
                             </div>
 

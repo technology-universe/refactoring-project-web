@@ -33,6 +33,14 @@ const routes: Routes = [
           ),
       },
       {
+        path: `${SystemRoutingEnum.DATA_MANAGEMENT}/e-maps`,
+        canLoad: [AuthGuard],
+        loadChildren: () =>
+          import('./e-maps/data-management.module').then(
+            (m) => m.DataManagementModule
+          ),
+      },
+      {
         path: SystemRoutingEnum.DATA_MANAGEMENT,
         canLoad: [AuthGuard],
         loadChildren: () =>

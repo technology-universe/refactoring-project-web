@@ -142,7 +142,7 @@ export class AutoFormRegex {
       // }
       //validate regex
       // let pattern = new RegExp(/^((\+84|0){1}([3|5|7|8|9]+))([0-9]{8})$/);
-      let pattern = new RegExp(/^((\+84|0)+([0-9]{1}))([0-9]{8})$/);
+      let pattern = new RegExp(/^((\+84|0)+([235789]{1}))([0-9]{8,9})$/);
       let valid =  pattern.test(value);
       if (!valid) {
         return  " không hợp lệ. (Gợi ý: Số điện thoại phải bắt đầu bằng đầu số 0 hoặc +84 và có độ dài 10-11 ký tự)";

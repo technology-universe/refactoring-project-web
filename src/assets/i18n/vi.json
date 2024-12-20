@@ -1878,6 +1878,9 @@
     "layer-list-zoom_to_layer": "Phóng tới lớp dữ liệu",
     "layer-list-open_summary_modal": "Xem thông tin tổng hợp",
     "layer-list-qhpksdd_layer": "Quy hoạch phân khu - Sử dụng đất",
+    "emaps-layer-list-data_layer": "Hiện trạng",
+    "emaps-layer-list-zoning_layer": "Quy hoạch",
+    "emaps-layer-list-all_layers": "Tất cả dữ liệu",
 
 
     "search-widget-attributes": "Thuộc tính",

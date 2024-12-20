@@ -1,0 +1,66 @@
+<ng-template #linkTableChildMngModal let-modal>
+    <div class="modal-header bg-white">
+        <h5 class="modal-title">{{childLayer.name}}</h5>
+        <button type="button" class="close" data-dismiss="modal" aria-label="Close" (click)="close()">
+          <span aria-hidden="true">&times;</span>
+        </button>
+    </div>
+    <div class="modal-body bg-white">
+        <div class="row">
+            <div class="col-12">
+                <div class="group-right-items row pt-0">
+                    <span *ngIf="isShowLoading" class="spinner-border spinner-border-sm text-primary mt-2"></span>
+                    <form class="app-search mr-2">
+                        <searchbox [id]='"searchForLinkTableChildMng"' [value]="searchKey" (onSearch)="search($event)"></searchbox>
+                    </form>
+                    <button class="btn btn-primary" *ngIf="checkPermission(grandLayer, _permissionCreateType)" (click)="create()"><em class="mdi mdi-plus"></em> {{"global_create" | translate}}</button>
+                </div>
+            </div>
+
+            <div class="col-12 text-right">
+                <span class="badge---badge-success"><strong class="font-8">{{'global_amount' | translate }} : {{showingData.length}}</strong></span>
+            </div>
+
+            <div class="col-12">
+                <div class="table-responsive mt-2">
+                    <perfect-scrollbar class="scrollView" style="width: 100%; height: calc(100vh - 23.5rem);" [config]="scrollbarConfig">
+                        <table class="table table-borderless table-hover" style="width: max-content; min-width: 100%;">
+                            <thead class="table-light">
+                                <tr>
+                                    <th class="text-center" style="width: 100px">{{'global_action' | translate}}</th>
+                                    <th *ngFor="let field of showingFields" class="text-center">{{field.name}}</th>
+                                </tr>
+                            </thead>
+                            <tbody *ngIf="showingData.length > 0">
+                                <tr *ngFor="let data of showingData | slice: (page-1) * pageSize : page * pageSize">
+                                    <td class="text-center">
+                                        <button class="btn btn-action" *ngIf="checkPermission(grandLayer, _permissionUpdateType)" title="{{'global_edit' | translate}}" (click)="update(data)"><span class="mdi mdi-pencil text-primary"></span></button>
+                                        <button class="btn btn-action" *ngIf="checkPermission(grandLayer, _permissionDeleteType)" title="{{'global_delete' | translate}}" (click)="delete(data)"><span class="mdi mdi-delete text-danger"></span></button>    
+                                    </td>
+                                    <td style="height: 40px; font-size: .8rem;" *ngFor="let field of showingFields" class="text-center">
+                                        <span *ngIf="returnFieldData(field, data)" [innerHTML]="returnFieldData(field, data)"></span>
+                                        <em class="not-found-content" *ngIf="!returnFieldData(field, data)"> {{'global_no-infor'| translate}} </em>    
+                                    </td>
+                                </tr>
+                            </tbody> 
+                        </table>
+                        <div class="mt-2" *ngIf="showingData.length == 0">
+                            <em class="not-found-content">{{'global_not-found' | translate}}</em>
+                        </div>   
+                    </perfect-scrollbar>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="modal-footer bg-white pt-0 pb-0">
+        <div *ngIf="showingData.length">
+            <ngb-pagination 
+                [(page)]="page" 
+                [pageSize]="pageSize" [collectionSize]="showingData.length" [boundaryLinks]="true" [maxSize]="3" [rotate]="true" [ellipses]="false"
+                aria-label="Default pagination" class="mt-2 pagination-rounded d-flex justify-content-end"  
+            ></ngb-pagination>
+        </div> 
+    </div>
+  </ng-template>
+  <action-child-modal (onActionSuccess)="onActionSuccess()"></action-child-modal>
+  <confirm-modal (onClick)="deleteData($event)" [title]="title" [content]="subTitle" [type]="modalType"></confirm-modal>

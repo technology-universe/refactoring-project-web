@@ -15,6 +15,12 @@ import { Router } from '@angular/router';
 import { DashboardService } from '@app/core/services/dashboard/dashboard.service';
 import { DatePipe } from '@angular/common';
 import { HeaderBannerComponent } from './header-banner/header-banner.component';
+import { isBNH } from '@app/core/lib/check-province-code';
+import { YearModel } from '../indicators/shared/models/year.model';
+import { ValueTargetService } from '../indicators/shared/services/value-target.service';
+import { YearService } from '../indicators/shared/services/year.service';
+import { PlanModel } from '../indicators/shared/models/plan.model';
+import { PlanService } from '../indicators/shared/services/plan.service';
 
 @Component({
   selector: 'app-dashboard',
@@ -28,8 +34,6 @@ export class DashboardComponent implements OnInit {
   _headerBannerModal: HeaderBannerComponent;
   @ViewChild(FilterModalComponent)
   _filterModal: FilterModalComponent;
-  @ViewChild('dashboard') dashboardHTMLElement: HTMLElement;
-  @ViewChild('component') componentHTMLElement: HTMLElement;
 
   //#endregion
 
@@ -39,6 +43,8 @@ export class DashboardComponent implements OnInit {
 
   //#region Variable
 
+  tabIndex = 0;
+  isChanged = false;
   componentModelTypes;
   userId: string = '';
   isAdmin: boolean = false;
@@ -46,6 +52,14 @@ export class DashboardComponent implements OnInit {
   listDashboard: DashboardModel[];
   selectedDashboard: DashboardModel;
   filterCondition: any;
+  isBNH = isBNH;
+
+  years: YearModel[] = [];
+  year: string;
+
+  planReportId1: PlanModel;
+  planReportId2: PlanModel;
+  planReportId4: PlanModel;
 
   //#endregion
 
@@ -57,7 +71,9 @@ export class DashboardComponent implements OnInit {
     private _pubSubService: PubSubService,
     private _routerService: Router,
     private _dashboardService: DashboardService,
-    private _datePipe: DatePipe
+    private _datePipe: DatePipe,
+    private _yearService: YearService,
+    private _planService: PlanService
   ) {}
 
   //#endregion
@@ -65,6 +81,7 @@ export class DashboardComponent implements OnInit {
   //#region Lifecycle Hook
 
   ngOnInit(): void {
+    this._loadYear();
     this.componentModelTypes = Object.keys(ComponentModelType).filter((v) =>
       isNaN(Number(v))
     );
@@ -123,6 +140,15 @@ export class DashboardComponent implements OnInit {
 
   handleGoToListPage($event) {
     this._routerService.navigate(['dashboard/list']);
+  }
+
+  handleYearChange($event) {
+    this._loadPlan();
+  }
+
+  handleTabChange($event) {
+    this.tabIndex = $event.index;
+    this.isChanged = true;
   }
 
   //#endregion
@@ -214,6 +240,46 @@ export class DashboardComponent implements OnInit {
         this._toastrService.error(error.message);
       }
     );
+  }
+
+  private _loadYear() {
+    this._yearService
+      .search('', 'desc', '')
+      .subscribe((res: ApiReturnModel) => {
+        if (res.code == 0) {
+          this.years = res.data.filter((x) => x.show == '1');
+
+          let currentYearString = new Date().getFullYear().toString();
+          let currentYearModel: YearModel = this.years.find(
+            (x) => x.year == currentYearString
+          );
+          this.year = currentYearModel ? currentYearModel.year : '0';
+          this._loadPlan();
+        } else {
+          this._toastrService.error(res.message);
+        }
+      });
+  }
+
+  private _loadPlan() {
+    if (!this.year) return;
+
+    this.planReportId1 = undefined;
+    this.planReportId2 = undefined;
+    this.planReportId4 = undefined;
+
+    this._planService
+      .search('name', 'asc', '', '', '', this.year)
+      .subscribe((res: ApiReturnModel) => {
+        if (res.code == 0) {
+          const plans = res.data as PlanModel[];
+          this.planReportId1 = plans.find((item) => item.reportId === '1');
+          this.planReportId2 = plans.find((item) => item.reportId === '2');
+          this.planReportId4 = plans.find((item) => item.reportId === '4');
+        } else {
+          this._toastrService.error(res.message);
+        }
+      });
   }
 
   //#endregion

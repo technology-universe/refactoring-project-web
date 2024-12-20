@@ -1,0 +1,95 @@
+<div
+  class="card stretch-card layer-list"
+  [hidden]="isHiddenLayerList"
+  [ngClass]="{ expand: _widgetSize == WIDGET_SIZE.LG }"
+>
+  <div class="card-header">
+    <h4>{{ 'map-layer_list' | translate }}</h4>
+    <button
+      *ngIf="_widgetSize == WIDGET_SIZE.MD"
+      class="btn-toggle-size"
+      title="{{ 'global_maximize' | translate }}"
+      (click)="handleToggleWidgetSize(WIDGET_SIZE.LG)"
+    >
+      <em class="mdi mdi-arrow-expand mdi-18px"></em>
+    </button>
+    <button
+      *ngIf="_widgetSize == WIDGET_SIZE.LG"
+      class="btn-toggle-size"
+      title="{{ 'global_maximize' | translate }}"
+      (click)="handleToggleWidgetSize(WIDGET_SIZE.MD)"
+    >
+      <em class="mdi mdi-arrow-collapse mdi-18px"></em>
+    </button>
+    <button
+      class="btn-close"
+      title="{{ 'global_close' | translate }}"
+      (click)="close()"
+    >
+      <em class="mdi mdi-window-close mdi-18px"></em>
+    </button>
+  </div>
+  <div class="card-body">
+    <perfect-scrollbar class="scrollView" [config]="scrollbarConfig">
+      <div class="group-layers">
+        <div class="title">
+          <a
+            class="cursor-pointer"
+            (click)="isCollapsePlanningDataLayer = !isCollapsePlanningDataLayer"
+          >
+            <em
+              *ngIf="isCollapsePlanningDataLayer"
+              class="mdi mdi-folder text-warning pr-2"
+            ></em>
+            <em
+              *ngIf="!isCollapsePlanningDataLayer"
+              class="mdi mdi-folder-open text-warning pr-2"
+            ></em>
+            {{ 'emaps-layer-list-zoning_layer' | translate }}
+          </a>
+        </div>
+        <div class="detail" [hidden]="isCollapsePlanningDataLayer">
+          <layer-item
+            [layers]="listPlanningLayer"
+            [layerGroupData]="layerPlanningGroup"
+            (onSelect)="handleToggleLayer($event, true)"
+            (onUnselect)="handleToggleLayer($event, false)"
+            (onZoomToLayer)="onZoomToLayer.emit($event)"
+          ></layer-item>
+        </div>
+      </div>
+      <div class="group-layers">
+        <div class="title">
+          <a
+            class="cursor-pointer"
+            (click)="isCollapseDataLayer = !isCollapseDataLayer"
+          >
+            <em
+              *ngIf="isCollapseDataLayer"
+              class="mdi mdi-folder text-warning pr-2"
+            ></em>
+            <em
+              *ngIf="!isCollapseDataLayer"
+              class="mdi mdi-folder-open text-warning pr-2"
+            ></em>
+            {{ 'emaps-layer-list-data_layer' | translate }}
+          </a>
+        </div>
+        <div class="detail" [hidden]="isCollapseDataLayer">
+          <layer-item
+            [layers]="listLayer"
+            [layerGroupData]="layerGroup"
+            (onSelect)="handleToggleLayer($event, true)"
+            (onUnselect)="handleToggleLayer($event, false)"
+            (onZoomToLayer)="onZoomToLayer.emit($event)"
+          ></layer-item>
+        </div>
+      </div>
+    </perfect-scrollbar>
+  </div>
+  <div class="card-footer text-right">
+    <button type="button" class="btn btn-light" (click)="close()">
+      <em class="mdi mdi-cancel"></em> {{ 'global_close' | translate }}
+    </button>
+  </div>
+</div>

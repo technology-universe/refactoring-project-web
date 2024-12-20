@@ -93,7 +93,7 @@ export class StaticFormComponent implements OnInit {
     const apis = [
       this._loadObjClass(),
       this._loadObjFields(),
-      this._loadData(),
+      this._loadExtendedData(),
     ].filter(Boolean);
     combineLatest(apis).subscribe(
       (rs) => {
@@ -205,8 +205,8 @@ export class StaticFormComponent implements OnInit {
       );
   }
 
-  private _loadData(queryParams = {}) {
-    this._extendedDataService
+  private _loadExtendedData(queryParams = {}) {
+    return this._extendedDataService
       .getListPagingByQueryParams(
         this.objClassCode ?? '',
         this.page,
@@ -215,23 +215,29 @@ export class StaticFormComponent implements OnInit {
         this.searchKey,
         queryParams
       )
-      .subscribe(
-        (rs) => {
-          let result = rs as ApiReturnModel;
-          if (result.code === 0) {
-            let data = result.data as ListPagingModel;
-            this.showingData = data.content;
-            this.totalData = data.totalElements;
-            this.changeUrl();
-          } else {
-            if (!this._authService.checkInvalidResponse(result))
-              this._toastrService.error(result.message);
+      .pipe(
+        tap(
+          (rs) => {
+            let result = rs as ApiReturnModel;
+            if (result.code === 0) {
+              let data = result.data as ListPagingModel;
+              this.showingData = data.content;
+              this.totalData = data.totalElements;
+              this.changeUrl();
+            } else {
+              if (!this._authService.checkInvalidResponse(result))
+                this._toastrService.error(result.message);
+            }
+          },
+          (error) => {
+            this._toastrService.error(error.message);
           }
-        },
-        (error) => {
-          this._toastrService.error(error.message);
-        }
+        )
       );
+  }
+
+  private _loadData(queryParams = {}) {
+    this._loadExtendedData(queryParams).subscribe();
   }
 
   private _submitDelete(id: string) {

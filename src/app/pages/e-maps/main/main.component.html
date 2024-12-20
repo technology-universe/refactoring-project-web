@@ -1,0 +1,225 @@
+<div class="esri-view">
+  <div class="map-view" #map>
+    <popup-data
+      [position]="'top-right'"
+      [inputListLayers]="listLayers"
+      [listFieldType]="listFieldType"
+      (onClose)="handleClosePopupData()"
+      (onDeleteFeature)="handleDeleteFeature($event)"
+      (onUpdateFeature)="handleOpenPopupUpdateFeature($event)"
+    ></popup-data>
+    <popup-editor
+      [position]="'top-right'"
+      [listFieldType]="listFieldType"
+      (onSubmit)="handleSubmitPopupCreate($event)"
+      (onSave)="handleSavePopupUpdate($event)"
+      (onClose)="handleClosePopupUpdate()"
+    ></popup-editor>
+    <popup-summary
+      [position]="'top-right'"
+      (onSubmit)="handleSubmitPopupCreate($event)"
+      (onSave)="handleSavePopupUpdate($event)"
+      (onClose)="handleClosePopupUpdate()"
+    ></popup-summary>
+    <add-on-widget
+      [isCapturing]="isCapturing"
+      (onCapture)="handleCapture($event)"
+      (onMeasure)="handleMeasure($event)"
+      (onZoom)="handleZoom($event)"
+      (onGoToHome)="handleGoToHome($event)"
+      (onTrackPosition)="handleTrackPosition($event)"
+    ></add-on-widget>
+    <layer-list
+      [listLayers]="listLayers"
+      [layerGroupData]="layerGroupData"
+      (onChecked)="handleToggleLayer($event)"
+      (onClose)="handleCloseLayerlist()"
+      (onZoomToLayer)="handleZoomToLayer($event)"
+    ></layer-list>
+    <search-widget
+      [inputCurrentRole]="currentRole"
+      [inputListLayers]="listLayers"
+      [layerGroupData]="layerGroupData"
+      [inputSelectedLayerFields]="selectedLayerFieldsSearch"
+      (onSelectLayer)="handleSelectLayerSearch($event)"
+      (onClickSearchRow)="handleZoomToFeature($event)"
+      (onDrawSearch)="handleDrawSearch($event)"
+      (onClearDrawSearch)="handleClearDrawSearch($event)"
+      (onRefreshDrawSearch)="handleRefreshDrawSearch($event)"
+      (onExportDataDrawSearchToExcel)="
+        handleExportDataDrawSearchToExcel($event)
+      "
+      (onExportDataAttributeSearchToExcel)="
+        handleExportDataAttributeSearchToExcel($event)
+      "
+      (onSearch)="handleSearch($event)"
+      (onClose)="handleCloseSearchWidget()"
+    ></search-widget>
+    <editor-widget
+      [inputListLayers]="listLayers"
+      [layerGroupData]="layerGroupData"
+      (onSelectLayer)="handleSelectLayerEditor($event)"
+      (onSubmit)="handleSubmitEditorWidget($event)"
+      (onRefresh)="handleRefreshEditorWidget()"
+      (onCancel)="handleCancelEditorWidget()"
+      (onClose)="handleCloseEditorWidget()"
+      (onSubmitInputCoordinate)="
+        handleSubmitInputCoordinateEditorWidget($event)
+      "
+      (onSubmitImportExcel)="handleSubmitImportExcelEditorWidget($event)"
+      (onReviewImportExcel)="handleReviewImportExcelEditorWidget($event)"
+    ></editor-widget>
+    <div class="group-btn btn-action-group">
+      <p-multiSelect
+        [options]="phases"
+        [(ngModel)]="selectedPhases"
+        (ngModelChange)="handleSelectPhase($event)"
+        defaultLabel="Chọn giai đoạn"
+        optionLabel="name"
+        [style]="{ width: '250px' }"
+        [emptyMessage]="'global_no-infor' | translate"
+        [emptyFilterMessage]="'global_not-found' | translate"
+      >
+        <ng-template let-value pTemplate="selectedItems">
+          <div
+            class="align-items-center"
+            style="display: flex; gap: 10px"
+            *ngFor="let option of selectedPhases"
+          >
+            <em
+              *ngIf="option.hexColor"
+              class="mdi mdi-vector-polyline"
+              [style]="{ color: option.hexColor }"
+            ></em>
+            <div>{{ option.name }}</div>
+          </div>
+          <div
+            *ngIf="!selectedPhases || selectedPhases.length === 0"
+            class="country-placeholder"
+          >
+            Chọn giai đoạn
+          </div>
+        </ng-template>
+        <ng-template let-phase pTemplate="item">
+          <div class="align-items-center" style="display: flex; gap: 10px">
+            <em
+              *ngIf="phase.hexColor"
+              class="mdi mdi-vector-polyline"
+              [style]="{ color: phase.hexColor }"
+            ></em>
+            <div>{{ phase.name }}</div>
+          </div>
+        </ng-template>
+      </p-multiSelect>
+
+      <!-- <p-dropdown
+        [options]="phases"
+        [(ngModel)]="selectedPhase"
+        (ngModelChange)="handleSelectPhase($event)"
+        optionLabel="name"
+        [filter]="true"
+        filterBy="name"
+        [placeholder]="allPhase.name"
+        [style]="{ width: '250px' }"
+        [emptyMessage]="'global_no-infor' | translate"
+        [emptyFilterMessage]="'global_not-found' | translate"
+      >
+        <ng-template pTemplate="selectedItem">
+          <div
+            *ngIf="selectedPhase"
+            class="align-items-center"
+            style="display: flex; gap: 10px"
+          >
+            <em
+              *ngIf="selectedPhase.hexColor"
+              class="mdi mdi-vector-polyline"
+              [style]="{ color: selectedPhase.hexColor }"
+            ></em>
+            <div>{{ selectedPhase.name }}</div>
+          </div>
+        </ng-template>
+        <ng-template let-phase pTemplate="item">
+          <div class="align-items-center" style="display: flex; gap: 10px">
+            <em
+              *ngIf="phase.hexColor"
+              class="mdi mdi-vector-polyline"
+              [style]="{ color: phase.hexColor }"
+            ></em>
+            <div>{{ phase.name }}</div>
+          </div>
+        </ng-template>
+      </p-dropdown> -->
+      <button
+        [ngClass]="{ active: _isShowLayerList }"
+        class="btn btn-action btn-action-popup"
+        (click)="handleOpenLayerlist()"
+        title="{{ 'map-layer_list' | translate }}"
+      >
+        <em class="mdi mdi-layers mdi-18px"></em>
+      </button>
+      <button
+        [ngClass]="{ active: _isShowSearchWidget }"
+        class="btn btn-action btn-action-popup"
+        (click)="handleOpenSearchWidget()"
+        title="{{ 'map-search_widget' | translate }}"
+      >
+        <em class="mdi mdi-magnify mdi-18px"></em>
+      </button>
+      <button
+        [ngClass]="{ active: _isShowEditorWidget }"
+        *ngIf="currentRole != 'LGSP'"
+        class="btn btn-action btn-action-popup"
+        (click)="handleOpenEditorWidget()"
+        title="{{ 'map-editor_widget' | translate }}"
+      >
+        <em class="mdi mdi-pencil mdi-18px"></em>
+      </button>
+      <button
+        class="btn btn-action"
+        title="{{ 'map-toogle_to_imagery' | translate }}"
+        *ngIf="basemapType === BASEMAP_TYPE.Map"
+        (click)="handleChangeBasemapType(BASEMAP_TYPE.Satellite)"
+      >
+        <img
+          src="assets/icon-layer/basemap/map_streets.png"
+          style="border-radius: 50%"
+          alt=""
+          width="18"
+          height="18"
+        />
+      </button>
+      <button
+        class="btn btn-action"
+        title="{{ 'map-toogle_to_street' | translate }}"
+        *ngIf="basemapType === BASEMAP_TYPE.Satellite"
+        (click)="handleChangeBasemapType(BASEMAP_TYPE.Map)"
+      >
+        <img
+          src="assets/icon-layer/basemap/map_sat.png"
+          style="border-radius: 50%"
+          alt=""
+          width="18"
+          height="18"
+        />
+      </button>
+    </div>
+  </div>
+  <ng-container>
+    <div
+      class="wrapper"
+      #wrapper
+      [style.display]="!isCropScreen ? 'none' : 'block'"
+    ></div>
+    <div
+      class="wrapper-crop-screen"
+      [style.display]="!isCropScreen ? 'none' : 'block'"
+    >
+      <ngx-capture
+        [target]="map"
+        (resultImage)="handleSaveImage($event)"
+      ></ngx-capture>
+    </div>
+  </ng-container>
+</div>
+<div class="ol-scale-line ol-unselectable" #scaleLine></div>
+<export-result-modal></export-result-modal>

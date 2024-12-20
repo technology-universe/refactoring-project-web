@@ -59,7 +59,7 @@
                                     <td style="width: 300px !important"><p-treeTableToggler [rowNode]="rowNode"></p-treeTableToggler>{{rowData.name}}</td>
 
                                     <td style="width: 10% !important" class="text-center">{{ rowData.valueUnitName }}</td>
-                                    <td style="width: 10% !important" class="text-center"><input OnlyNumber="true" [formControlName]="'valueTarget-value-' + rowData.id" type="text" class="form-control form-control-lg"></td>
+                                    <td style="width: 10% !important" class="text-center"><input [mask]="'separator'" [formControlName]="'valueTarget-value-' + rowData.id" type="text" class="form-control form-control-lg"></td>
                             </ng-template>
                         </p-treeTable>
                     </div>

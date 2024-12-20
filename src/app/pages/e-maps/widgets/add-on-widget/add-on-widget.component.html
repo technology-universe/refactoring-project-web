@@ -1,0 +1,98 @@
+<div class="d-flex align-items-end flex-column-reverse custom-widget">
+    <div class="widget">
+        <div class="p-0">
+            <button class="btn btn-light top-button" title="{{'map-zoom_in' | translate}}" (click)="setZoomMap('up')">
+                <em class="mdi mdi-plus mdi-18px"></em>
+            </button>
+        </div>
+        <div class="p-0">
+            <button class="btn btn-light bottom-button" title="{{'map-zoom_out' | translate}}" (click)="setZoomMap('down')">
+                <em class="mdi mdi-minus mdi-18px customIcon"></em>
+            </button>
+        </div>
+        
+    </div>
+
+    <div class="widget">
+        <div class="p-0">
+            <button class="btn btn-light top-button" *ngIf="!isLocate" title="{{'map-locate' | translate}}" (click)="locate()">
+                <em class="mdi mdi-map-marker mdi-18px" aria-hidden="true"></em>
+            </button>
+            <button class="btn btn-light top-button" *ngIf="isLocate" title="{{'map-locate_cancel' | translate}}" (click)="cancelLocate()">
+                <em class="mdi mdi-image-filter-tilt-shift mdi-18px" aria-hidden="true"></em>
+            </button>
+        </div>
+        <div class="p-0">
+            <button class="btn btn-light between-button" title="{{'map-back_to_home' | translate}}" (click)="backToHome()">
+                <em class="mdi mdi-home-map-marker mdi-18px" aria-hidden="true"></em>
+            </button>
+        </div>
+        <div class="p-0">
+            <button class="btn btn-light bottom-button" title="{{'map-infor' | translate}}" (click)="openIntroInfoModal()">
+                <em class="mdi mdi-information-outline mdi-18px" aria-hidden="true"></em>
+            </button>
+        </div>
+    </div>
+
+    <div class="widget">
+        <div class="p-0">
+            <button  class="btn btn-light alone-button" (click)="toggleCaptureWidget()">
+                <em *ngIf="!isCapturing && isShowCaptureTool" class="mdi mdi-menu-right-outline mdi-18px" title="{{'global_capture-cancel' | translate}}" aria-hidden="true"></em>
+                <em *ngIf="!isCapturing && !isShowCaptureTool" class="mdi mdi-camera mdi-18px" title="{{'global_capture' | translate}}" aria-hidden="true"></em>
+                <em *ngIf="isCapturing" class="mdi mdi-spin mdi-loading mdi-18px" title="{{'global_capturing' | translate}}" aria-hidden="true"></em>
+            </button>
+            <div class="measure-tool" [hidden]="isCapturing || !isShowCaptureTool">
+                <button  class="btn btn-light left-button" [ngClass]="{'active': currentCaptureAction === CAPTURE_TYPE.CropScreen}" (click)="handleCapture(CAPTURE_TYPE.CropScreen)" title="{{'global_capture-crop_screen' | translate}}">
+                    <em class="mdi mdi-crop mdi-18px" aria-hidden="true"></em>
+                </button>
+                <button  class="btn btn-light right-button" [ngClass]="{'active': currentCaptureAction === CAPTURE_TYPE.FullScreen}" (click)="handleCapture(CAPTURE_TYPE.FullScreen)" title="{{'global_capture-full_screen' | translate}}">
+                    <em class="mdi mdi-crop-free mdi-18px" aria-hidden="true"></em>
+                </button>
+            </div>
+        </div>
+    </div>
+    
+    <div class="widget">
+        <div class="p-0">
+            <button  class="btn btn-light alone-button" (click)="toggleMeasurementWidget()">
+                <em *ngIf="isShowMeasureTool" class="mdi mdi-menu-right-outline mdi-18px" title="{{'global_measure-cancel' | translate}}" aria-hidden="true"></em>
+                <em *ngIf="!isShowMeasureTool" class="mdi mdi-ruler-square mdi-18px" title="{{'global_measure' | translate}}" aria-hidden="true"></em>
+            </button>
+            <div class="measure-tool" [hidden]="!isShowMeasureTool">
+                <button  class="btn btn-light left-button" [ngClass]="{'active': currentMeasureAction === MEASURE_TYPE.Distance}" (click)="actionMeasure(MEASURE_TYPE.Distance)" title="{{'global_measure-distance' | translate}}">
+                    <em class="mdi mdi-ruler mdi-18px" aria-hidden="true"></em>
+                </button>
+                <button  class="btn btn-light middle-button" [ngClass]="{'active': currentMeasureAction === MEASURE_TYPE.Area}" (click)="actionMeasure(MEASURE_TYPE.Area)" title="{{'global_measure-area' | translate}}">
+                    <em class="mdi mdi-set-square mdi-18px" aria-hidden="true"></em>
+                </button>
+                <button  class="btn btn-light middle-button" [hidden]="currentMeasureAction !== MEASURE_TYPE.Distance && currentMeasureAction !== MEASURE_TYPE.Area" (click)="actionMeasure(MEASURE_TYPE.Refresh)" title="{{'global_measure-refresh' | translate}}">
+                    <em class="mdi mdi-refresh mdi-18px" aria-hidden="true"></em>
+                </button>
+                <button  class="btn btn-light right-button" (click)="actionMeasure(MEASURE_TYPE.Delete)" title="{{'global_delete' | translate}}">
+                    <em class="mdi mdi-delete mdi-18px" aria-hidden="true"></em>
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+<ng-template #productInfoModal let-modal >
+    <div class="modal-body bg-white project-infor">
+        <button type="button" class="close" data-dismiss="modal" aria-label="Close" (click)="closeIntroInfoModal()">
+            <span aria-hidden="true">&times;</span>
+        </button>
+        
+        <p class="text-center title">{{"map-infor_project_infor" | translate| replace:'{provinceName}':provinceName}}</p>
+
+        <div class="text-center p-3">
+            <img src="{{INFORMATION.logoTransparent}}" class="img-fluid" alt="" width="120" height="120">
+        </div>
+
+        <div class="content">
+            <p class="text-center title mb-1">{{"map-infor_investor_title" | translate}}</p>
+            <p class="text-center subtitle mb-3">{{INFORMATION.name}}</p>
+            <p class="infor"><em class="mdi mdi-map-marker-star-outline pr-2"></em>{{INFORMATION.address}}</p>
+            <p class="infor"><em class="mdi mdi-email-variant pr-2"></em>{{"global_mail" | translate}}: {{INFORMATION.email}}</p>
+            <p class="infor"><em class="mdi mdi-phone-outline pr-2"></em>{{"auth_phone" | translate}}: {{INFORMATION.phone}}</p>            
+        </div>
+    </div>
+</ng-template>

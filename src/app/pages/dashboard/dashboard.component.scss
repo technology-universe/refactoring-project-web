@@ -30,3 +30,7 @@
   flex-direction: column;
   align-items: center;
 }
+
+::ng-deep .p-tabview-nav {
+  justify-content: center;
+}

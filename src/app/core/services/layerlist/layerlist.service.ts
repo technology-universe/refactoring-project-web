@@ -199,8 +199,8 @@ export class LayerListService {
   }
 
   //#region Group Layer
-  getListByGroup(searchKey: string) {
-    const url = this.systemApiUrl.concat(LayerConstant.LAYER_LIST_BY_GROUP).replace("{searchKey}", searchKey).replace("{funcCode}", "FMITDA,FMITDAE");
+  getListByGroup(searchKey: string, funcCode: string = "FMITDA,FMITDAE") {
+    const url = this.systemApiUrl.concat(LayerConstant.LAYER_LIST_BY_GROUP).replace("{searchKey}", searchKey).replace("{funcCode}", funcCode);
     return this.http.get(url);
   }
 

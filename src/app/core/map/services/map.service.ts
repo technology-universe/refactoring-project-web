@@ -264,6 +264,14 @@ export class MapService {
     return centerCoordinates;
   }
 
+  public getCenterCoordinateOfPolyline(polyline: LineString) {
+    const coordinates = polyline.getCoordinates();
+    const turfPolyline = turf.lineString(coordinates as any);
+    const center = turf.centerOfMass(turfPolyline);
+    const centerCoordinates = center.geometry.coordinates;
+    return centerCoordinates;
+  }
+
   //#endregion
 
   //#region Layer
@@ -468,12 +476,21 @@ export class MapService {
     source.refresh();
   }
 
-  public toggleLayer(map: Map, layer: Layer, isVisible: boolean) {
+  public toggleLayer(
+    map: Map,
+    layer: Layer,
+    isVisible: boolean,
+    isPlanning: boolean = false
+  ) {
     const isExisted = map.getAllLayers().some((mapLayer) => mapLayer === layer);
     if (!isExisted) {
       map.addLayer(layer);
     } else {
       layer?.setVisible(isVisible);
+      if (isPlanning) {
+        const opacity = layer.getOpacity();
+        layer.setOpacity(opacity === 1 ? 0 : 1);
+      }
     }
   }
 
