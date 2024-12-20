@@ -1,0 +1,180 @@
+<div class="content-wrapper">
+    <div class="page-header">
+        <h3 class="page-title text-uppercase">
+            <span class="page-title-icon bg-primary text-white mr-2"><em class="mdi mdi-gauge mdi-18px"></em></span>
+            {{'sidebar-menu-indicators' | translate}}
+        </h3>
+        <nav class="breadcrumb-nav" aria-label="breadcrumb">
+            <ol class="breadcrumb">
+                <li class="breadcrumb-item"><a href="javascript:;" class="cursor-disabled">{{'sidebar-menu-indicators' | translate}}</a></li>
+
+                <li *ngIf="module == 'planning'" class="breadcrumb-item" aria-current="page"><a routerLink="/indicators/planning">{{'sidebar-menu-indicators_planning' | translate}}</a></li>
+                <li *ngIf="module == 'value'" class="breadcrumb-item" aria-current="page"><a routerLink="/indicators/value-target">{{'sidebar-menu-indicators_valuetarget' | translate}}</a></li>
+                <li *ngIf="module == 'report'" class="breadcrumb-item" aria-current="page"><a routerLink="/indicators/report">{{'sidebar-menu-indicators_report' | translate}}</a></li>
+
+                <li class="breadcrumb-item" aria-current="page"><a routerLink="{{'/indicators/planning/time/' + planId}}" [queryParams]="{Module: module}">{{'indicator-time' | translate}}</a></li>
+                <li class="breadcrumb-item active" aria-current="page">{{'indicator-plan_buttonViewReport' | translate}}</li>
+            </ol>
+        </nav>
+    </div>
+    <div class="row">
+        <div class="col-12 stretch-card">
+            <div class="card">
+                <div class="card-body">
+                    <div class="detail-page">
+                        <div class="title">
+                            <button class="btn btn-exit" title="{{'global_back' | translate}}" (click)="back()"><em class="mdi mdi-keyboard-backspace"></em></button>
+                            <span>{{'indicator-report' | translate}}</span>
+
+                            <div class="group-right-items row">
+                                <button class="btn btn-primary" (click)="printReport()"><em class="mdi mdi-printer"></em> {{"indicator-report-print" | translate}}</button>
+                                <button class="btn btn-primary" (click)="exportExcel()"><em class="mdi mdi-file-excel"></em> {{"indicator-report-export" | translate}}</button>
+                                <button class="btn btn-primary" (click)="exportExcelFull()"><em class="mdi mdi-file-excel"></em> {{"indicator-report-exportFull" | translate}}</button>
+                            </div>
+                        </div>
+
+
+
+                    <div #report class="MainReport">
+                    <table style="width: 100%; font-style: italic">
+                        <tr>
+                            <td style="width: 50%">Biểu số 12/SCT-BCT</td>
+                            <td style="text-align:center; padding-left:13pt">Đơn vị báo cáo: Sở Công Thương tỉnh, tp {{ provinceName }}</td>
+                        </tr>
+                        <tr>
+                            <td>Ban hành kèm theo Thông tư số 34/2022/TT-BCT</td>
+                            <td style="text-align:center;">Đơn vị nhận báo cáo: Cục Thương mại điện tử và Kinh tế số</td>
+                        </tr>
+                        <tr>
+                            <td>ngày 20 tháng 12 năm 2022 của Bộ trưởng Bộ Công Thương</td>
+                            <td></td>
+                        </tr>
+                        <tr>
+                            <td>Ngày nhận báo cáo: Ngày 15 tháng 3 năm có số tận cùng là 0, 2, 4, 6, 8</td>
+                            <td></td>
+                        </tr>
+                    </table>
+                    <br />
+                    <h2 style="text-align:center">{{planDetail?.name | uppercase}}</h2>
+                    <h3 style="text-align:center">Năm {{planDetail?.year}}</h3>
+
+                    <h4 style="text-align:right"></h4>
+
+                    <table class="MainTable" style="width:100%">
+                        <tr class="MainTable_Header">
+                          <td rowspan="3">TT</td>
+                          <td rowspan="3">Chỉ tiêu</td>
+                          <td rowspan="3">Mã số</td>
+                          <td colspan="6">Năm trước năm báo cáo</td>
+                          <td colspan="6">Năm báo cáo</td>
+                        </tr>
+                        <tr class="MainTable_Header">
+                          <td rowspan="2">Tổng số</td>
+                          <td colspan="4">Khu vực kinh tế</td>
+                          <td rowspan="2">Loại hình khác</td>
+                          <td rowspan="2">Tổng số</td>
+                          <td colspan="4">Khu vực kinh tế</td>
+                          <td rowspan="2">Loại hình khác</td>
+                        </tr>
+                        <tr class="MainTable_Header">
+                          <td>Tổng số</td>
+                          <td>Nhà nước</td>
+                          <td>Ngoài nhà nước</td>
+                          <td>Có vốn đầu tư trực tiếp nước ngoài</td>
+                          <td>Tổng số</td>
+                          <td>Nhà nước</td>
+                          <td>Ngoài nhà nước</td>
+                          <td>Có vốn đầu tư trực tiếp nước ngoài</td>
+                        </tr>
+                        <ng-container>
+                          <tr class="MainTable_Row">
+                              <td>A</td>
+                              <td>B</td>
+                              <td>C</td>
+                              <td>1=2+6</td>
+                              <td>2=3+4+5</td>
+                              <td>3</td>
+                              <td>4</td>
+                              <td>5</td>
+                              <td>6</td>
+                              <td>7=8+12</td>
+                              <td>8=9+10+11</td>
+                              <td>9</td>
+                              <td>10</td>
+                              <td>11</td>
+                              <td>12</td>
+                          </tr>
+                        </ng-container>
+                        <ng-container *ngFor="let vl of currentValueModel; let i = index">
+                            <tr class="MainTable_Row">
+                                <td>{{ i + 1 }}</td>
+                                <td class="MainTable_RowName" *ngIf="vl?.parentId">{{vl?.name}}</td>
+                                <td class="MainTable_RowName" *ngIf="!vl?.parentId"><strong>{{vl?.name}}</strong></td>
+
+                                <td *ngIf="currentValueModel">{{ currentValueModel[i]?.data1Value }}</td>
+                                <td *ngIf="currentValueModel">{{ currentValueModel[i]?.data2Value }}</td>
+                                <td *ngIf="currentValueModel">{{ currentValueModel[i]?.data3Value }}</td>
+                                <td *ngIf="currentValueModel">{{ currentValueModel[i]?.data4Value }}</td>
+                                <td *ngIf="currentValueModel">{{ currentValueModel[i]?.data5Value }}</td>
+                                <td *ngIf="currentValueModel">{{ currentValueModel[i]?.data1Amount}}</td>
+                                <td *ngIf="currentValueModel">{{ currentValueModel[i]?.data2Amount}}</td>
+                                <td *ngIf="currentValueModel">{{ currentValueModel[i]?.data3Amount}}</td>
+                                <td *ngIf="currentValueModel">{{ currentValueModel[i]?.data4Amount}}</td>
+                                <td *ngIf="currentValueModel">{{ currentValueModel[i]?.data5Amount}}</td>
+
+                                <td *ngIf="currentValueModel">{{ currentValueModel[i]?.compare1 }}</td>
+                                <td *ngIf="currentValueModel">{{ currentValueModel[i]?.compare2 }}</td>
+                                <td *ngIf="currentValueModel">{{ currentValueModel[i]?.compare3 }}</td>
+                            </tr>
+                        </ng-container>
+                    </table>
+
+                    <br /><br />
+
+                    <table style="width:100%">
+                        <tr>
+                            <td style="text-align:center; font-size:13pt"> &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; </td>
+                            <td style="text-align:center; font-size:13pt"> &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; </td>
+                            <td style="text-align:center; font-size:13pt">..., ngày ... tháng ... năm ...</td>
+                        </tr>
+                        <tr>
+                            <td style="text-align:center; font-size:13pt"><strong>Người lập biểu</strong></td>
+                            <td style="text-align:center; font-size:13pt"><strong>Người kiểm tra biểu</strong></td>
+                            <td style="text-align:center; font-size:13pt"><strong>Thủ trưởng đơn vị</strong></td>
+                        </tr>
+                        <tr>
+                            <td style="text-align:center; font-size:13pt">(Ký, ghi rõ họ tên)</td>
+                            <td style="text-align:center; font-size:13pt">(Ký, ghi rõ họ tên)</td>
+                            <td style="text-align:center; font-size:13pt">(Ký, họ và tên, đóng dấu)</td>
+                        </tr>
+                        <tr>
+                            <td>&nbsp;</td>
+                            <td>&nbsp;</td>
+                            <td>&nbsp;</td>
+                        </tr>
+                        <tr>
+                            <td>&nbsp;</td>
+                            <td>&nbsp;</td>
+                            <td>&nbsp;</td>
+                        </tr>
+                        <tr>
+                            <td>&nbsp;</td>
+                            <td>&nbsp;</td>
+                            <td>&nbsp;</td>
+                        </tr>
+                        <tr>
+                            <td>&nbsp;</td>
+                            <td>&nbsp;</td>
+                            <td>&nbsp;</td>
+                        </tr>
+                    </table>
+                    </div>
+
+
+
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

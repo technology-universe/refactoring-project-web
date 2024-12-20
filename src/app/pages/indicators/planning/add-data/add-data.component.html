@@ -12,7 +12,7 @@
                 <li *ngIf="module == 'value'" class="breadcrumb-item" aria-current="page"><a routerLink="/indicators/value-target">{{'sidebar-menu-indicators_valuetarget' | translate}}</a></li>
 
                 <li class="breadcrumb-item" aria-current="page"><a routerLink="{{'/indicators/planning/time/' + planId}}" [queryParams]="{Module: module}">{{'indicator-time' | translate}}</a></li>
-                
+
                 <li *ngIf="isCreatePage" class="breadcrumb-item active" aria-current="page">{{'indicator-report-addData' | translate}}</li>
                 <li *ngIf="!isCreatePage" class="breadcrumb-item active" aria-current="page">{{'indicator-report-editData' | translate}}</li>
             </ol>
@@ -61,7 +61,7 @@
 
                                     <th class="text-center">{{'indicator-valuetarget-valueUnit' | translate}}</th>
                                     <th class="text-center">{{'indicator-valuetarget-value' | translate}}</th>
-                                    
+
                                     <th>{{'indicator-valuetarget-compare1' | translate}}</th>
                                     <th>{{'indicator-valuetarget-compare2' | translate}}</th>
                                     <th>{{'indicator-valuetarget-compare3' | translate}}</th>
@@ -80,7 +80,7 @@
                                 </tr>
                             </ng-template>
                         </p-treeTable>
-                        
+
 
                         <p-treeTable *ngIf="planDetail && planDetail.report.reportType == '2'" class="p-treetable report report2" frozenWidth="300px" [scrollable]="true" [scrollHeight]="scrollHeight" [value]="treeNodes" [lazy]="true" [loading]="isLoading" [resizableColumns]="true" [autoLayout]="true" columnResizeMode="expand" styleClass="p-treetable-sm">
                             <ng-template pTemplate="frozencolgroup" let-columns>
@@ -101,7 +101,7 @@
                             <ng-template pTemplate="header">
                                 <tr>
                                     <th rowspan="2" colspan="2" style="width: 240px !important;" class="MainTable_RowHeader">{{'indicator-valuetarget-value' | translate}}</th>
-                                    
+
                                     <th colspan="6" style="width: 720px !important;" class="MainTable_RowHeader YearHeader">Năm báo cáo</th>
                                     <th colspan="4" style="width: 480px !important;" class="MainTable_RowHeader YearHeader">Năm trước</th>
                                     <th colspan="6" style="width: 720px !important;" class="MainTable_RowHeader YearHeader">Tỷ lệ (%)</th>
@@ -112,7 +112,7 @@
                                     <th colspan="2" style="width: 240px !important;" class="MainTable_RowHeader">{{'indicator-valuetarget-data3' | translate}}</th>
                                     <th colspan="2" style="width: 240px !important;" class="MainTable_RowHeader stripedRow">{{'indicator-valuetarget-data4' | translate}}</th>
                                     <th colspan="2" style="width: 240px !important;" class="MainTable_RowHeader">{{'indicator-valuetarget-data5' | translate}}</th>
-                                    
+
                                     <th colspan="2" style="width: 240px !important;" class="MainTable_RowHeader stripedRow">{{'indicator-valuetarget-compare1' | translate}}</th>
                                     <th colspan="2" style="width: 240px !important;" class="MainTable_RowHeader">{{'indicator-valuetarget-compare2' | translate}}</th>
                                     <th colspan="2" style="width: 240px !important;" class="MainTable_RowHeader stripedRow">{{'indicator-valuetarget-compare3' | translate}}</th>
@@ -131,7 +131,7 @@
                                     <th class="MainTable_RowHeader stripedRow">Trị giá <br> {{valueUnitName}}</th>
                                     <th class="MainTable_RowHeader">Số lượng <br > {{amountUnitName}}</th>
                                     <th class="MainTable_RowHeader">Trị giá <br> {{valueUnitName}}</th>
-                                    
+
                                     <th class="MainTable_RowHeader stripedRow">Số lượng</th>
                                     <th class="MainTable_RowHeader stripedRow">Trị giá</th>
                                     <th class="MainTable_RowHeader">Số lượng</th>
@@ -162,7 +162,7 @@
                                     <td class="stripedRow"><input OnlyNumber="true" [formControlName]="'valueTarget-data4Value-' + rowData.id" type="text" class="form-control form-control-lg"></td>
                                     <td><input OnlyNumber="true" [formControlName]="'valueTarget-data5Amount-' + rowData.id" type="text" class="form-control form-control-lg"></td>
                                     <td><input OnlyNumber="true" [formControlName]="'valueTarget-data5Value-' + rowData.id" type="text" class="form-control form-control-lg"></td>
-                                    
+
                                     <td class="stripedRow"><input OnlyNumber="true" [formControlName]="'valueTarget-compare1Amount-' + rowData.id" type="text" class="form-control form-control-lg"></td>
                                     <td class="stripedRow"><input OnlyNumber="true" [formControlName]="'valueTarget-compare1-' + rowData.id" type="text" class="form-control form-control-lg"></td>
                                     <td><input OnlyNumber="true" [formControlName]="'valueTarget-compare2Amount-' + rowData.id" type="text" class="form-control form-control-lg"></td>
@@ -172,7 +172,7 @@
                                 </tr>
                             </ng-template>
                         </p-treeTable>
-                        
+
 
                         <p-treeTable *ngIf="planDetail && planDetail.report.reportType == '3'" class="p-treetable report report3" frozenWidth="300px" [scrollable]="true" [scrollHeight]="scrollHeight" [value]="treeNodes" [lazy]="true" [loading]="isLoading" [resizableColumns]="true" [autoLayout]="true" columnResizeMode="expand" styleClass="p-treetable-sm">
                             <ng-template pTemplate="frozencolgroup" let-columns>
@@ -226,7 +226,7 @@
                                     <td><input OnlyNumber="true" [formControlName]="'valueTarget-data3Value-' + rowData.id" type="text" class="form-control form-control-lg"></td>
                                     <td class="stripedRow"><input OnlyNumber="true" [formControlName]="'valueTarget-data4Value-' + rowData.id" type="text" class="form-control form-control-lg"></td>
                                     <td><input OnlyNumber="true" [formControlName]="'valueTarget-data5Value-' + rowData.id" type="text" class="form-control form-control-lg"></td>
-                                    
+
                                     <td class="stripedRow"><input OnlyNumber="true" [formControlName]="'valueTarget-compare1-' + rowData.id" type="text" class="form-control form-control-lg"></td>
                                     <td><input OnlyNumber="true" [formControlName]="'valueTarget-compare2-' + rowData.id" type="text" class="form-control form-control-lg"></td>
                                     <td class="stripedRow"><input OnlyNumber="true" [formControlName]="'valueTarget-compare3-' + rowData.id" type="text" class="form-control form-control-lg"></td>
@@ -288,16 +288,94 @@
                                     <td class="stripedRow"><input OnlyNumber="true" [formControlName]="'valueTarget-data2Value-' + rowData.id" type="text" class="form-control form-control-lg"></td>
                                     <td><input OnlyNumber="true" [formControlName]="'valueTarget-data3Value-' + rowData.id" type="text" class="form-control form-control-lg"></td>
                                     <td><input OnlyNumber="true" [formControlName]="'valueTarget-data4Value-' + rowData.id" type="text" class="form-control form-control-lg"></td>
-                                    
+
                                     <td class="stripedRow"><input OnlyNumber="true" [formControlName]="'valueTarget-compare1-' + rowData.id" type="text" class="form-control form-control-lg"></td>
                                     <td><input OnlyNumber="true" [formControlName]="'valueTarget-compare2-' + rowData.id" type="text" class="form-control form-control-lg"></td>
                                     <td class="stripedRow"><input OnlyNumber="true" [formControlName]="'valueTarget-compare3-' + rowData.id" type="text" class="form-control form-control-lg"></td>
                                 </tr>
                             </ng-template>
                         </p-treeTable>
+
+                        <p-treeTable *ngIf="planDetail && planDetail.report.reportType == '6'" class="p-treetable report report4" frozenWidth="300px" [scrollable]="true" [scrollHeight]="scrollHeight" [value]="treeNodes" [lazy]="true" [loading]="isLoading" [resizableColumns]="true" [autoLayout]="true" columnResizeMode="expand" styleClass="p-treetable-sm">
+                          <ng-template pTemplate="frozencolgroup" let-columns>
+                              <colgroup>
+                                  <col style="width: 700px !important; ">
+                              </colgroup>
+                          </ng-template>
+                          <ng-template pTemplate="colgroup" let-columns>
+                              <colgroup>
+                                  <col style="width:150px">
+                                  <col style="width:150px">
+                                  <col style="width:150px">
+                                  <col style="width:150px">
+                                  <col style="width:150px">
+                                  <col style="width:150px">
+                                  <col style="width:150px">
+                                  <col style="width:150px">
+                                  <col style="width:150px">
+                                  <col style="width:150px">
+                                  <col style="width:150px">
+                                  <col style="width:150px">
+                                  <col style="width:150px">
+                              </colgroup>
+                          </ng-template>
+                          <ng-template pTemplate="frozenheader" let-columns>
+                              <tr>
+                                  <th rowspan="3" style="height: 111px !important; width: 300px !important; text-align: left; padding-left:20px; border-bottom: 1px solid #e9ecef !important;">{{'indicator-target-name' | translate}}</th>
+                              </tr>
+                          </ng-template>
+                          <ng-template pTemplate="header">
+                              <tr>
+                                  <td rowspan="3" class="MainTable_RowHeader">Mã số</td>
+                                  <td colspan="6" class="MainTable_RowHeader YearHeader">Năm trước năm báo cáo</td>
+                                  <td colspan="6" class="MainTable_RowHeader YearHeader">Năm báo cáo</td>
+                              </tr>
+                              <tr>
+                                  <td rowspan="2" class="MainTable_RowHeader">Tổng số</td>
+                                  <td colspan="4" class="MainTable_RowHeader stripedRow">Khu vực kinh tế</td>
+                                  <td rowspan="2" class="MainTable_RowHeader">Loại hình khác</td>
+                                  <td rowspan="2" class="MainTable_RowHeader stripedRow">Tổng số</td>
+                                  <td colspan="4" class="MainTable_RowHeader">Khu vực kinh tế</td>
+                                  <td rowspan="2" class="MainTable_RowHeader stripedRow">Loại hình khác</td>
+                              </tr>
+                              <tr>
+                                <td class="MainTable_RowHeader">Tổng số</td>
+                                <td class="MainTable_RowHeader">Nhà nước</td>
+                                <td class="MainTable_RowHeader">Ngoài nhà nước</td>
+                                <td class="MainTable_RowHeader">Có vốn đầu tư trực tiếp nước ngoài</td>
+                                <td class="MainTable_RowHeader">Tổng số</td>
+                                <td class="MainTable_RowHeader">Nhà nước</td>
+                                <td class="MainTable_RowHeader">Ngoài nhà nước</td>
+                                <td class="MainTable_RowHeader">Có vốn đầu tư trực tiếp nước ngoài</td>
+                              </tr>
+                          </ng-template>
+                          <ng-template pTemplate="frozenbody" let-rowNode let-rowData="rowData">
+                              <tr>
+                                  <td style="width: 700px !important;"><p-treeTableToggler [rowNode]="rowNode"></p-treeTableToggler>{{rowData.name}}</td>
+                              </tr>
+                          </ng-template>
+                          <ng-template pTemplate="body" let-rowNode let-rowData="rowData">
+                              <tr>
+                                  <td><input [formControlName]="'valueTarget-data1Value-' + rowData.id" type="text" class="form-control form-control-lg"></td>
+                                  <td><input OnlyNumber="true" [formControlName]="'valueTarget-data2Value-' + rowData.id" type="text" class="form-control form-control-lg"></td>
+                                  <td><input OnlyNumber="true" [formControlName]="'valueTarget-data3Value-' + rowData.id" type="text" class="form-control form-control-lg"></td>
+                                  <td><input OnlyNumber="true" [formControlName]="'valueTarget-data4Value-' + rowData.id" type="text" class="form-control form-control-lg"></td>
+                                  <td><input OnlyNumber="true" [formControlName]="'valueTarget-data5Value-' + rowData.id" type="text" class="form-control form-control-lg"></td>
+                                  <td><input OnlyNumber="true" [formControlName]="'valueTarget-data1Amount-' + rowData.id" type="text" class="form-control form-control-lg"></td>
+                                  <td><input OnlyNumber="true" [formControlName]="'valueTarget-data2Amount-' + rowData.id" type="text" class="form-control form-control-lg"></td>
+                                  <td><input OnlyNumber="true" [formControlName]="'valueTarget-data3Amount-' + rowData.id" type="text" class="form-control form-control-lg"></td>
+                                  <td><input OnlyNumber="true" [formControlName]="'valueTarget-data4Amount-' + rowData.id" type="text" class="form-control form-control-lg"></td>
+                                  <td><input OnlyNumber="true" [formControlName]="'valueTarget-data5Amount-' + rowData.id" type="text" class="form-control form-control-lg"></td>
+
+                                  <td><input OnlyNumber="true" [formControlName]="'valueTarget-compare1-' + rowData.id" type="text" class="form-control form-control-lg"></td>
+                                  <td><input OnlyNumber="true" [formControlName]="'valueTarget-compare2-' + rowData.id" type="text" class="form-control form-control-lg"></td>
+                                  <td><input OnlyNumber="true" [formControlName]="'valueTarget-compare3-' + rowData.id" type="text" class="form-control form-control-lg"></td>
+                              </tr>
+                          </ng-template>
+                      </p-treeTable>
                     </div>
                 </form>
-                
+
                 <div class="row mb-3">
                     <p class="col-form-p col-lg-3 col-md-4 font-weight-bold pt-2"></p>
                     <div class="col-lg-8 col-md-7">
