@@ -24,6 +24,8 @@ export class AutoFormRegex {
         return this.DecimalValidate(value, maxValue, minValue);
       case RegexType.URL:
         return this.URLValidate(value);
+      case RegexType.HEX_COLOR:
+        return this.HexColorValidate(value);
       default:
         return null;
     }
@@ -146,6 +148,18 @@ export class AutoFormRegex {
       let valid =  pattern.test(value);
       if (!valid) {
         return  " không hợp lệ. (Gợi ý: Số điện thoại phải bắt đầu bằng đầu số 0 hoặc +84 và có độ dài 10-11 ký tự)";
+      }
+      return null;
+    }
+  }
+
+  public static HexColorValidate(value, maxSize?: number, minSize?: number){ 
+    if (!value) return null;
+    else {
+      let pattern = new RegExp(/^#([0-9a-f]{6}|[0-9a-f]{3})$/);
+      let valid =  pattern.test(value);
+      if (!valid) {
+        return  " không hợp lệ.";
       }
       return null;
     }

@@ -13,6 +13,7 @@ import { HttpClient } from '@angular/common/http';
 import { DrawType } from '@app/core/map/enums/drawType';
 import { EnvironmentType } from '@app/shared/enums/poc-environment-type.enum';
 import { GlobalVariables } from '@app/core/constant/global-variables';
+import { DomSanitizer } from '@angular/platform-browser';
 
 @Injectable({
   providedIn: 'root',
@@ -31,7 +32,8 @@ export class BasicService {
     private routerService: Router,
     private _datePipe: DatePipe,
     private _decimalPipe: DecimalPipe,
-    private http: HttpClient
+    private http: HttpClient,
+    private _sanitizer: DomSanitizer
   ) {
     this.historyEvt = this.routerService.events.subscribe((event) => {
       if (event instanceof NavigationEnd) {
@@ -252,6 +254,13 @@ export class BasicService {
       case 'geopoint':
       case 'geopolygon':
         return this.getDynamicArrayGeoValue(data);
+
+      case 'stringcolor':
+        return this._sanitizer.bypassSecurityTrustHtml(
+          `<div class='p-2 pl-4 pr-4' style='background-color: ${data}; border-radius: 5px'>
+            <span class='pl-1 pr-1' style='background-color: white'>${data}</span>
+          </div>`
+        );
 
       default:
         if (lowerCaseDataType?.startsWith('list<')) {

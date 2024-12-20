@@ -127,6 +127,22 @@
             class="form-control mb-2 pt-0 pb-0"
           />
           <div
+            *ngIf="item.value.componentUi === 'ColorPicker'"
+            style="display: flex"
+          >
+            <p-colorPicker
+              [(ngModel)]="item.value.value"
+              [disabled]="isInputDisabled(item)"
+            ></p-colorPicker>
+
+            <input
+              [(ngModel)]="item.value.value"
+              class="form-control mb-2"
+              type="text"
+              [disabled]="isInputDisabled(item)"
+            />
+          </div>
+          <div
             *ngIf="item.value.componentUi === 'Combobox(SingleChoice)'"
             class="mb-2"
           >

@@ -74,6 +74,11 @@ export class ContentViewComponent implements OnInit {
     return result;
   }
 
+  renderDisplayTitle() {
+    const value = this.renderDisplayValue();
+    return this.objField.componentUI === 'ColorPicker' ? '' : value;
+  }
+
   getDisplayValue() {
     const objFieldCode = this.objField.code;
     const upperFirstLetterValue = this.data[objFieldCode];
@@ -82,7 +87,10 @@ export class ContentViewComponent implements OnInit {
   }
 
   formatDisplayValue() {
-    const dataType = this.objField.dataType;
+    const dataType =
+      this.objField.componentUI === 'ColorPicker'
+        ? this.objField.dataType + 'color'
+        : this.objField.dataType;
     const displayValue = this._basicService.formatDisplayValue(
       dataType,
       this.value,

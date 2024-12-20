@@ -27,6 +27,41 @@ export class ELayerListService {
     return this.http.get<ApiReturnModel>(fullUrl);
   }
 
+  loadPhaseListPaging(pageIndex, pageSize, sortBy?, sortOrder?, queryParams?) {
+    const url = [
+      this.itdApiUrl.concat(E_MAP_CONSTANT.PHASE),
+      'listpaging',
+    ].join('/');
+    const fullUrl = this.setQueryParams(url, {
+      pageIndex,
+      pageSize,
+      sortBy,
+      sortOrder,
+      ...queryParams,
+    });
+    return this.http.get<ApiReturnModel>(fullUrl);
+  }
+
+  getById(id) {
+    const url = [this.itdApiUrl.concat(E_MAP_CONSTANT.PHASE), id].join('/');
+    return this.http.get<ApiReturnModel>(url);
+  }
+
+  create(data) {
+    const url = this.itdApiUrl.concat(E_MAP_CONSTANT.PHASE);
+    return this.http.post<ApiReturnModel>(url, data);
+  }
+
+  update(id, data) {
+    const url = [this.itdApiUrl.concat(E_MAP_CONSTANT.PHASE), id].join('/');
+    return this.http.put<ApiReturnModel>(url, data);
+  }
+
+  delete(id) {
+    const url = [this.itdApiUrl.concat(E_MAP_CONSTANT.PHASE), id].join('/');
+    return this.http.delete<ApiReturnModel>(url);
+  }
+
   setQueryParams(url, queryParams) {
     if (
       queryParams &&

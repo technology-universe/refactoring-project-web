@@ -9,7 +9,7 @@ import { ApiReturnModel } from '@shared/models/global.model';
 import { AuthService } from '@core/services/auth/auth.service';
 import * as XLSX from 'xlsx';
 import { MapService } from '@app/core/map/services/map.service';
-import { ExportResultModalComponent } from '@app/pages/e-maps/shared/components/export-result-modal/export-result-modal.component';
+import { ExportResultModalComponent } from '@app/pages/e-maps/data-management/shared/components/export-result-modal/export-result-modal.component';
 
 @Component({
   selector: 'import-excel-modal',

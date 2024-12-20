@@ -30,6 +30,19 @@ export class Validator{
       else return null;
   };
 
+  public static HexColorValidator: ValidatorFn = (control: AbstractControl) => {
+      let hexCode = control.value;
+      if (!hexCode) return null;
+      let pattern = new RegExp(/^#([0-9a-f]{6}|[0-9a-f]{3})$/);
+      let valid =  pattern.test(hexCode);
+      if (!valid) {
+        return  {
+          'invalidPhone': { value: 'Invalid hex code' }
+        }
+      }
+      else return null;
+  };
+
   public static TextValidator: ValidatorFn = (control: AbstractControl) => {
       
     let text = control.value;

@@ -44,6 +44,7 @@ import { FileUploadModalV2Component } from './file-upload-modal-v2/file-upload-m
 import { SelectboxWSearchLayerComponent } from './selectbox-w-search-layer/selectbox-w-search-layer.component';
 import { ExportResultModalComponent } from './export-result-modal/export-result-modal.component';
 import { ImportAddOnComponent } from './import-addon/import-addon.component';
+import { ColorPickerModule } from 'primeng/colorpicker';
 
 @NgModule({
   declarations: [
@@ -91,6 +92,7 @@ import { ImportAddOnComponent } from './import-addon/import-addon.component';
     IconPickerModule,
     DropdownModule,
     TagInputModule,
+    ColorPickerModule,
   ],
   exports: [
     ConfirmModalComponent,
@@ -127,6 +129,7 @@ import { ImportAddOnComponent } from './import-addon/import-addon.component';
     SelectboxWSearchLayerComponent,
     ExportResultModalComponent,
     ImportAddOnComponent,
+    ColorPickerModule,
   ],
 })
 export class ReusedModule {}
