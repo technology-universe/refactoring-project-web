@@ -589,7 +589,7 @@ export class DynamicByAreaService {
   ) {
     const api =
       modelType === ModelType.Static
-        ? this._layerListService.getListByGroup('')
+        ? this._layerListService.getListByGroup('', funcModuleCodes)
         : this._dynamicService
             .getListObjectClassByGroup(
               sortBy,

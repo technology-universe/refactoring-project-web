@@ -17,6 +17,9 @@ export enum FuncModuleCode {
   // Phân hệ quản trị dữ liệu Công Thương
   FMITDA = 'FMITDA',
 
+  // Phân hệ bản đồ điện
+  FMELM = 'FMELM',
+
   // Phân hệ thanh tra kiểm tra
   FMINSP = 'FMINSP',
 

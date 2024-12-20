@@ -1,0 +1,63 @@
+<ng-template #selectBoxTableModal let-modal>
+    <div class="modal-header bg-white">
+        <h5 class="modal-title">{{title | translate}}</h5>
+        <button type="button" class="close" data-dismiss="modal" aria-label="Close" (click)="close()">
+            <span aria-hidden="true">&times;</span>
+        </button>
+    </div>
+    <div class="modal-body bg-white">
+        <div class="row">
+            <div class="col-12">
+                <div class="group-right-items row pt-0">
+                    <span *ngIf="isShowLoading" class="spinner-border spinner-border-sm text-primary mt-2"></span>
+                    <form class="app-search mr-2">
+                        <searchbox [id]='searchId' [value]="searchKey" (onSearch)="search($event)">
+                        </searchbox>
+                    </form>
+                    <button class="btn btn-success"
+                        (click)="save()"><em class="mdi mdi-content-save"></em> {{"global_save" | translate}}</button>
+                </div>
+            </div>
+
+            <div class="col-12">
+                <span class="note-content">{{'notify_change_seqnum' | translate}}</span>
+                <div class="table-responsive mt-2">
+                    <perfect-scrollbar class="scrollView" style="width: 100%; height: calc(100vh - 23.5rem);" [config]="scrollbarConfig">
+                        <table class="table table-borderless table-hover" style="width: max-content; min-width: 100%;">
+                            <thead class="table-light">
+                                <tr>
+                                    <th class="text-center" style="width: 30px"></th>
+                                    <th class="text-center" style="width: 30px">#</th>
+                                    <th *ngFor="let field of childFields" class="text-center">{{field.name}}</th>
+                                </tr>
+                            </thead>
+                            <tbody *ngIf="showingData.length > 0">
+                                <tr *ngFor="let data of showingData">
+                                    <td class="text-center">
+                                        <input type="checkbox" class="form-check-input my-auto" id="{{ data.id }}" #checkObject
+                                          [checked]="isChecked(data)" (change)="handleCheck(data, checkObject.checked)" />
+                                    </td>
+                                    <td class="text-center" [contentEditable]="data.seqNum ? 'true' : 'false'" (blur)="update($event, data)">
+                                        <span *ngIf="data.seqNum">{{ data.seqNum }}</span>
+                                        <span *ngIf="!data.seqNum"></span>
+                                    </td>
+                                    <td style="height: 40px; font-size: .8rem;" *ngFor="let field of childFields"
+                                        class="text-center">
+                                        <span *ngIf="returnFieldData(field, data)" [innerHTML]="returnFieldData(field, data)"></span>
+                                        <em class="not-found-content" *ngIf="!returnFieldData(field, data)"> {{'global_no-infor'|
+                                            translate}} </em>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                        <div class="mt-2" *ngIf="showingData.length == 0">
+                            <em class="not-found-content">{{'global_not-found' | translate}}</em>
+                        </div>
+                    </perfect-scrollbar>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="modal-footer bg-white pt-0 pb-0">
+    </div>
+</ng-template>
