@@ -487,7 +487,6 @@ export class MainComponent implements AfterViewInit {
                   (phase) => phase.code === phaseCode
                 );
                 if (!phase?.hexColor) return;
-                console.log(item);
 
                 return new Style({
                   stroke: new Stroke({
@@ -634,7 +633,13 @@ export class MainComponent implements AfterViewInit {
 
   handleSelectPhase(phases: Phase[]) {
     this.activeLayers.forEach((layer) => {
-      const features = layer.vectorImageLayer.getSource().getFeatures();
+      const vectorImageLayer = layer.vectorImageLayer;
+      if (!vectorImageLayer) return;
+
+      const layerSource = layer.vectorImageLayer?.getSource();
+      if (!layerSource) return;
+
+      const features = layerSource.getFeatures();
       features.forEach((feature) => {
         const source = this._singleHighlightLayer?.getSource();
         const featureId = feature.getId();
@@ -642,11 +647,14 @@ export class MainComponent implements AfterViewInit {
         if (removeFeature) {
           this._popupDataComponent?.close();
           this._popupEditorComponent?.close();
+          source.removeFeature(removeFeature);
         }
-
-        this._mapService.removeFeature(source, featureId);
       });
-      layer?.vectorImageLayer?.getSource()?.refresh();
+      layer.vectorImageLayer?.unset('maxResolution');
+      layerSource.once('featuresloadend', (event) => {
+        vectorImageLayer.setMaxResolution(this._dataLayer.getMaxResolution());
+      });
+      layerSource.refresh();
     });
   }
 
@@ -691,9 +699,8 @@ export class MainComponent implements AfterViewInit {
         if (removeFeature) {
           this._popupDataComponent?.close();
           this._popupEditorComponent?.close();
+          source.removeFeature(removeFeature);
         }
-
-        this._mapService.removeFeature(source, featureId);
       });
     });
 
@@ -730,8 +737,8 @@ export class MainComponent implements AfterViewInit {
       return;
     }
 
-    const feature = features[0];
-    const geometry = feature.getGeometry();
+    let feature = features[0];
+    let geometry = feature.getGeometry();
 
     if (geometry instanceof Point) {
       const coordinates = geometry.getCoordinates();
@@ -749,8 +756,35 @@ export class MainComponent implements AfterViewInit {
     }
 
     if (geometry instanceof LineString) {
+      if (layer.extra) {
+        const extra = JSON.parse(layer.extra);
+        if (extra?.isPlaning) {
+          for (let index = 0; index < features.length; index++) {
+            feature = features[index];
+            geometry = feature.getGeometry();
+            const phaseCode = feature.get('PhaseCode');
+            const phase = this.selectedPhases?.find(
+              (selectedPhase) => selectedPhase.code === phaseCode
+            );
+
+            if (!phase) {
+              if (index === features.length - 1) {
+                const errorMessage = this._translateService.instant(
+                  'map-layer-list-no-phase'
+                );
+                this._toastrService.warning(errorMessage);
+                return;
+              }
+              continue;
+            }
+          }
+        }
+      }
+
       const extent = geometry.getExtent();
-      const center = this._mapService.getCenterCoordinateOfPolyline(geometry);
+      const center = this._mapService.getCenterCoordinateOfPolyline(
+        geometry as LineString
+      );
       const resolution = this._view.getResolutionForExtent(extent);
       const zoom = this._view.getZoomForResolution(resolution);
       this._mapService.goTo(this._view, center, Math.ceil(zoom) - 1);
@@ -1633,6 +1667,13 @@ export class MainComponent implements AfterViewInit {
     }
 
     if (geometry instanceof LineString) {
+      if (layer.extra) {
+        const extra = JSON.parse(layer.extra);
+        if (extra?.isPlaning) {
+          const phaseCode = feature.get('PhaseCode');
+          this.selectPhase(phaseCode);
+        }
+      }
       const extent = geometry.getExtent();
       const center = this._mapService.getCenterCoordinateOfPolyline(geometry);
       const resolution = this._view.getResolutionForExtent(extent);
@@ -2866,6 +2907,23 @@ export class MainComponent implements AfterViewInit {
     const resolution = this._view.getResolutionForExtent(extent);
     const zoom = this._view.getZoomForResolution(resolution);
     this._mapService.goTo(this._view, extent, Math.ceil(zoom) - 1);
+  }
+
+  private selectPhase(phaseCode, showError = true) {
+    const phase = this.phases?.find((phase) => phase.code === phaseCode);
+    if (!phase) {
+      if (showError) {
+        const errorMessage = this._translateService.instant(
+          'map-layer-list-no-phase'
+        );
+        this._toastrService.warning(errorMessage);
+      }
+      return false;
+    }
+    this.selectedPhases = this.selectedPhases.includes(phase)
+      ? this.selectedPhases
+      : [...this.selectedPhases, phase];
+    return true;
   }
 
   //#endregion

@@ -1980,6 +1980,7 @@
     "map-basemap": "Lớp bản đồ nền",
     "map-layer-list": "Lớp bản đồ chuyên đề",
     "map-layer-list-no-marker": "Không có điểm dữ liệu",
+    "map-layer-list-no-phase": "Không có dữ liệu giai đoạn",
     "map-search": "Tìm kiếm",
     "map-search-attr": "Thuộc tính",
     "map-search-area": "Không gian",

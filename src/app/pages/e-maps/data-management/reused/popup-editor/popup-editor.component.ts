@@ -31,6 +31,7 @@ import { ObjTypeModel } from '@app/shared/models/main.model';
 import { BasicService } from '@app/core/services/basic/basic.service';
 import { ObjectFieldShowType } from '@app/shared/enums/object-field-show-type.enum';
 import { SelectboxTableComponent } from '../../shared/components/selectbox-table/selectbox-table.component';
+import { PubSubService } from '@app/core/services/pub-sub/pub-sub.service';
 
 @Component({
   selector: 'popup-editor',
@@ -127,7 +128,8 @@ export class PopupEditorComponent implements OnInit {
     private _basicService: BasicService,
     private _translateService: TranslateService,
     private _toastrService: ToastrService,
-    private _mapService: MapService
+    private _mapService: MapService,
+    private _pubSubService: PubSubService
   ) {}
 
   //#endregion
@@ -201,7 +203,11 @@ export class PopupEditorComponent implements OnInit {
       this.onSubmit.emit(this._returnData);
     } else {
       this.isShowLoading = false;
-      AutoFormProcess.showFieldErrors(requirementData, this._toastrService, this._translateService);
+      AutoFormProcess.showFieldErrors(
+        requirementData,
+        this._toastrService,
+        this._translateService
+      );
     }
   }
 
@@ -351,7 +357,11 @@ export class PopupEditorComponent implements OnInit {
       this.onSave.emit(returnData);
     } else {
       this.isShowLoading = false;
-      AutoFormProcess.showFieldErrors(requirementData, this._toastrService, this._translateService);
+      AutoFormProcess.showFieldErrors(
+        requirementData,
+        this._toastrService,
+        this._translateService
+      );
     }
   }
 
@@ -453,7 +463,11 @@ export class PopupEditorComponent implements OnInit {
           removeList
         );
       } else {
-        AutoFormProcess.showFieldErrors(requirementData, this._toastrService, this._translateService);
+        AutoFormProcess.showFieldErrors(
+          requirementData,
+          this._toastrService,
+          this._translateService
+        );
       }
     }
   }
@@ -515,6 +529,7 @@ export class PopupEditorComponent implements OnInit {
       ? JSON.parse(this.selectedLayer.extra)
       : { isEnt: false };
     this.isEnt = typeof isEnt.isEnt === 'boolean' ? isEnt.isEnt : false;
+    console.log(this.basicInforData, this.detailInforData);
   }
 
   close() {
@@ -793,25 +808,21 @@ export class PopupEditorComponent implements OnInit {
   }
 
   updateConnectionLineRequired() {
-    if (this.selectedLayer.code == 'ConnectionLine') {
-      if (
-        this._returnData['StartPointObjClass'].value == 'SubstationElectric'
-      ) {
-        this._returnData['StartPointPole'].required = 0;
-        this._returnData['StartPoint'] = this._returnData['StartPointSub'];
-      } else if (
-        this._returnData['StartPointObjClass'].value == 'ElectricPole'
-      ) {
-        this._returnData['StartPointSub'].required = 0;
-        this._returnData['StartPoint'] = this._returnData['StartPointPole'];
-      }
-      if (this._returnData['EndPointObjClass'].value == 'SubstationElectric') {
-        this._returnData['EndPointPole'].required = 0;
-        this._returnData['EndPoint'] = this._returnData['EndPointSub'];
-      } else if (this._returnData['EndPointObjClass'].value == 'ElectricPole') {
-        this._returnData['EndPointSub'].required = 0;
-        this._returnData['EndPoint'] = this._returnData['EndPointPole'];
-      }
+    if (this.selectedLayer.shapeType !== DrawType.LineString) return;
+
+    if (this._returnData['StartPointObjClass'].value == 'SubstationElectric') {
+      this._returnData['StartPointPole'].required = 0;
+      this._returnData['StartPoint'] = this._returnData['StartPointSub'];
+    } else if (this._returnData['StartPointObjClass'].value == 'ElectricPole') {
+      this._returnData['StartPointSub'].required = 0;
+      this._returnData['StartPoint'] = this._returnData['StartPointPole'];
+    }
+    if (this._returnData['EndPointObjClass'].value == 'SubstationElectric') {
+      this._returnData['EndPointPole'].required = 0;
+      this._returnData['EndPoint'] = this._returnData['EndPointSub'];
+    } else if (this._returnData['EndPointObjClass'].value == 'ElectricPole') {
+      this._returnData['EndPointSub'].required = 0;
+      this._returnData['EndPoint'] = this._returnData['EndPointPole'];
     }
   }
 
@@ -821,6 +832,14 @@ export class PopupEditorComponent implements OnInit {
     item.value.value = $event
       ? $event?.[valueField] ?? $event.code ?? $event.Code
       : $event;
+  }
+
+  onChangeSelectbox() {
+    this._pubSubService.onSelectSelectboxPub(this.getFullModifyData());
+  }
+
+  getFullModifyData() {
+    return { ...this.basicInforData, ...this.detailInforData };
   }
 
   //#endregion

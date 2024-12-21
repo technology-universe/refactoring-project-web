@@ -220,7 +220,7 @@
                               !isCreatePopup && item.value.preventEdit == 1
                             "
                             [apiUrl]="getApiUrlComponent(item)"
-                            [formData]="data"
+                            [formData]="getFullModifyData()"
                             [field]="item.value"
                             [parentCmbUI]="item.value.parentCmbUI"
                             [currentValue]="item.value.value"
@@ -229,6 +229,7 @@
                             [headerFields]="item.value.headerFields"
                             (onLoad)="item.value.dropdownData = $event"
                             (onSelectObject)="onSelect($event, item)"
+                            (onSelect)="onChangeSelectbox()"
                           >
                           </auto-form-selectbox-w-search>
                         </div>
@@ -252,7 +253,7 @@
                             "
                             [searchId]="'searchForSelectMultiChoice'"
                             [apiUrl]="getApiUrlComponent(item)"
-                            [formData]="data"
+                            [formData]="getFullModifyData()"
                             [parentCmbUI]="item.value.parentCmbUI"
                             [currentValue]="item.value.value"
                             [valueField]="item.value.valueField"
@@ -513,7 +514,7 @@
                             !isCreatePopup && item.value.preventEdit == 1
                           "
                           [apiUrl]="getApiUrlComponent(item)"
-                          [formData]="data"
+                          [formData]="getFullModifyData()"
                           [field]="item.value"
                           [parentCmbUI]="item.value.parentCmbUI"
                           [currentValue]="item.value.value"
@@ -521,7 +522,9 @@
                           [displayFields]="item.value.displayFields"
                           [headerFields]="item.value.headerFields"
                           (onLoad)="item.value.dropdownData = $event"
-                          (onSelectObject)="onSelect($event, item)"
+                          (onSelect)="
+                            onSelect($event, item); onChangeSelectbox()
+                          "
                         >
                         </auto-form-selectbox-w-search>
                       </div>
@@ -545,7 +548,7 @@
                           "
                           [searchId]="'searchForSelectMultiChoice'"
                           [apiUrl]="getApiUrlComponent(item)"
-                          [formData]="data"
+                          [formData]="getFullModifyData()"
                           [parentCmbUI]="item.value.parentCmbUI"
                           [currentValue]="item.value.value"
                           [valueField]="item.value.valueField"
@@ -795,7 +798,7 @@
                             !isCreatePopup && item.value.preventEdit == 1
                           "
                           [apiUrl]="getApiUrlComponent(item)"
-                          [formData]="data"
+                          [formData]="getFullModifyData()"
                           [field]="item.value"
                           [parentCmbUI]="item.value.parentCmbUI"
                           [currentValue]="item.value.value"
@@ -803,7 +806,9 @@
                           [displayFields]="item.value.displayFields"
                           [headerFields]="item.value.headerFields"
                           (onLoad)="item.value.dropdownData = $event"
-                          (onSelectObject)="onSelect($event, item)"
+                          (onSelect)="
+                            onSelect($event, item); onChangeSelectbox()
+                          "
                         >
                         </auto-form-selectbox-w-search>
                       </div>
@@ -828,7 +833,7 @@
                           "
                           [searchId]="'searchForSelectMultiChoice'"
                           [apiUrl]="getApiUrlComponent(item)"
-                          [formData]="data"
+                          [formData]="getFullModifyData()"
                           [parentCmbUI]="item.value.parentCmbUI"
                           [currentValue]="item.value.value"
                           [valueField]="item.value.valueField"

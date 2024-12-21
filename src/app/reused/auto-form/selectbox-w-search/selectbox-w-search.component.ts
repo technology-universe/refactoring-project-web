@@ -76,10 +76,10 @@ export class SelectboxSingleChoiceSearchComponent implements OnInit {
       this._pubSubService.onSelectSelectboxSubjectEvent.subscribe((data) => {
         this.formData = data;
         this.url = this.apiUrl;
-        if (this.parentCmbUI?.code && this.formData[this.parentCmbUI?.code]) {
+        if (this.parentCmbUI?.code && this.formData?.[this.parentCmbUI?.code]) {
           this.url = this.apiUrl.replace(
             `{${this.parentCmbUI?.queryParam}}`,
-            this.formData[this.parentCmbUI?.code].value
+            this.formData[this.parentCmbUI?.code]?.value ?? ''
           );
           this._loadData();
         }
@@ -104,10 +104,10 @@ export class SelectboxSingleChoiceSearchComponent implements OnInit {
     if (this.currentValue === undefined || this.currentValue === null)
       this.currentValue = '';
     this.url = this.apiUrl;
-    if (this.parentCmbUI?.code && this.formData[this.parentCmbUI?.code]) {
+    if (this.parentCmbUI?.code && this.formData?.[this.parentCmbUI?.code]) {
       this.url = this.apiUrl.replace(
         `{${this.parentCmbUI?.queryParam}}`,
-        this.formData[this.parentCmbUI?.code].value
+        this.formData[this.parentCmbUI?.code]?.value ?? ''
       );
     }
     this._loadData();
@@ -177,12 +177,14 @@ export class SelectboxSingleChoiceSearchComponent implements OnInit {
           },
         ];
 
-        const selectedItem = this.dropdownData.find(
-          (element) =>
-            element.code == this.currentValue ||
-            element.Code == this.currentValue ||
-            element?.[this.field?.valueField] == this.currentValue
-        );
+        const selectedItem = !this.currentValue
+          ? undefined
+          : this.dropdownData.find(
+              (element) =>
+                element.code === this.currentValue ||
+                element.Code === this.currentValue ||
+                element?.[this.field?.valueField] === this.currentValue
+            );
         this.title = selectedItem?.name ?? selectedItem?.Name ?? this.title;
         this.onSelectObject.emit(selectedItem);
         this.onSelectByValueField.emit(selectedItem?.[this.valueField]);

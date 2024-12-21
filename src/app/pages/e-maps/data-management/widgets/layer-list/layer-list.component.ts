@@ -1,15 +1,13 @@
 import { Component, OnInit, Output, EventEmitter, Input } from '@angular/core';
 import { PerfectScrollbarConfigInterface } from 'ngx-perfect-scrollbar';
-import { PubSubService } from '@core/services/pub-sub/pub-sub.service';
 import {
   LayerListModel,
   LayerGroupModel,
 } from '@shared/models/layerlist.model';
-import { Basic } from '@core/lib/basic';
 import { UserPermissionService } from '@core/services/permission/services/user-permission.service';
 import { PermissionType } from '@core/services/permission/enums/permission.enum';
 import { WidgetSize } from '../../shared/configs/widget-size.config';
-import { Phase } from '@app/shared/models/e-laylerlist.model';
+import { PubSubService } from '@app/core/services/pub-sub/pub-sub.service';
 
 @Component({
   selector: 'layer-list',
@@ -40,7 +38,6 @@ export class LayerListComponent implements OnInit {
   get layerGroupData() {
     return this._layerGroupData;
   }
-  @Input() phases: Phase[] = [];
 
   @Output() onChecked = new EventEmitter<object>();
   @Output() onZoomToLayer = new EventEmitter<object>();
@@ -83,7 +80,17 @@ export class LayerListComponent implements OnInit {
 
   //#region Constructor
 
-  constructor(private _userPermService: UserPermissionService) {}
+  constructor(
+    private _pubSubService: PubSubService,
+    private _userPermService: UserPermissionService
+  ) {
+    //subcribes when search select layer and turn layer visible
+    this._pubSubService.onSelectLayerSubjectEvent.subscribe(
+      (data: LayerListModel) => {
+        this.handleToggleLayer([data], true);
+      }
+    );
+  }
 
   //#endregion
 
