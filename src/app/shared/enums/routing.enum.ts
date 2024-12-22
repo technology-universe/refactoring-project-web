@@ -11,6 +11,7 @@ export const SystemRoutingEnum = {
   ERROR: 'error',
   SYSTEM_MANAGEMENT: 'system-management',
   DATA_MANAGEMENT: 'data-management',
+  E_DATA_MANAGEMENT: 'e-data-management',
   ZONING_MANAGEMENT: 'zoning-management',
   CATEGORY: 'category',
   REPORT_FORM: 'report-form',

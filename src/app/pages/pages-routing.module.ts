@@ -33,7 +33,7 @@ const routes: Routes = [
           ),
       },
       {
-        path: `${SystemRoutingEnum.DATA_MANAGEMENT}/e-maps`,
+        path: `${SystemRoutingEnum.E_DATA_MANAGEMENT}/maps`,
         canLoad: [AuthGuard],
         loadChildren: () =>
           import('./e-maps/data-management/data-management.module').then(
@@ -41,7 +41,7 @@ const routes: Routes = [
           ),
       },
       {
-        path: `${SystemRoutingEnum.DATA_MANAGEMENT}/phase`,
+        path: `${SystemRoutingEnum.E_DATA_MANAGEMENT}/phase`,
         canLoad: [AuthGuard],
         loadChildren: () =>
           import('./e-maps/phase/phase.module').then(
