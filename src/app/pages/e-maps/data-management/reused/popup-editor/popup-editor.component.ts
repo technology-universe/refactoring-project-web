@@ -154,7 +154,7 @@ export class PopupEditorComponent implements OnInit {
           : null;
       });
 
-      if (this.selectedLayer.code == 'ConnectionLine') {
+      if (this._returnData?.['StartPoint'] && this._returnData?.['EndPoint'] && this._returnData?.['ElectricPoles']) {
         // if (this._returnData["StartPointObjClass"].value == "SubstationElectric") {
         //   this._returnData["StartPoint"] = this._returnData["StartPointSub"];
         // } else if (this._returnData["StartPointObjClass"].value == "ElectricPole") {
@@ -249,8 +249,7 @@ export class PopupEditorComponent implements OnInit {
         };
         this.onSave.emit(returnData);
       } else if (
-        this.data.shape.type === DrawType.LineString &&
-        this.selectedLayer.code === 'ConnectionLine'
+        this.data.shape.type === DrawType.LineString
       ) {
         // Save
         if (editResult['StartPointObjClass'].value == 'SubstationElectric') {
@@ -306,55 +305,6 @@ export class PopupEditorComponent implements OnInit {
         this.onSave.emit(returnData);
       }
       this.isShowLoading = false;
-    } else if (
-      this.data.shape.type === DrawType.LineString &&
-      this.selectedLayer.code === 'ConnectionLine'
-    ) {
-      // Save
-      if (editResult['StartPointObjClass'].value == 'SubstationElectric') {
-        editResult['StartPoint'] = editResult['StartPointSub'];
-      } else if (editResult['StartPointObjClass'].value == 'ElectricPole') {
-        editResult['StartPoint'] = editResult['StartPointPole'];
-      }
-      if (editResult['EndPointObjClass'].value == 'SubstationElectric') {
-        editResult['EndPoint'] = editResult['EndPointSub'];
-      } else if (editResult['EndPointObjClass'].value == 'ElectricPole') {
-        editResult['EndPoint'] = editResult['EndPointPole'];
-      }
-
-      // ConnectionLine coords
-      let startPoint = editResult['StartPoint'].dropdownData.filter(
-        (x) => x.code == editResult['StartPoint'].value
-      )[0];
-      let startPointCoord = startPoint.shapeCoords.split(',').map(Number);
-
-      let endPoint = editResult['EndPoint'].dropdownData.filter(
-        (x) => x.code == editResult['EndPoint'].value
-      )[0];
-      let endPointCoord = endPoint.shapeCoords.split(',').map(Number);
-
-      let listPoles = this.data.electricPoles.sort(
-        (a, b) => a.seqNum > b.seqNum
-      );
-      let coords = [];
-      coords.push(startPointCoord);
-      listPoles.forEach((element) => {
-        let coordinates = element.electricPole.shape.coordinates;
-        coords.push(coordinates);
-      });
-      coords.push(endPointCoord);
-      //edit coordinates
-      editResult['shape'] = {
-        type: this.data.shape.type,
-        coordinates: coords,
-      };
-      editResult['ElectricPoles'].value = listPoles;
-      let returnData = {
-        data: editResult,
-        id: this.data.id,
-      };
-
-      this.onSave.emit(returnData);
     } else {
       this.isShowLoading = false;
       AutoFormProcess.showFieldErrors(
@@ -422,7 +372,7 @@ export class PopupEditorComponent implements OnInit {
   }
 
   handleClickButton($event) {
-    if (this.selectedLayer.code == 'ConnectionLine') {
+    if (this.data.shape.type === DrawType.LineString) {
       let isOpen: boolean = false;
       this._selectBoxTable.apiUrl = $event.value.apiUrl;
       let data;
@@ -599,7 +549,7 @@ export class PopupEditorComponent implements OnInit {
     //   this._notShowingEditorFields = PopupConfig.notShowingEditorFieldsPolygon;
     // }
     if (!this.isCreatePopup) {
-      if (this.selectedLayer.code == 'ConnectionLine') {
+      if (this.data.shape.type === DrawType.LineString) {
         if (this.data.startPointObjClass.code == 'SubstationElectric') {
           this.data['startPointSub'] = this.data.startPoint;
         } else if (this.data.startPointObjClass.code == 'ElectricPole') {
