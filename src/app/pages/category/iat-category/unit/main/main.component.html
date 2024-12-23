@@ -29,8 +29,8 @@
                             <tr class="text-center">
                                 <th *ngIf="checkPermission(currentObjClass, _permissionUpdateType) || checkPermission(currentObjClass, _permissionDeleteType)" style="width: 10%" class="action-col">{{'global_action' | translate}}</th>
                                 <th style="width: 8%" class="action-col">{{'hide-show' | translate}}</th>
-                                <th>{{'category-unit-code' | translate}}</th>
-                                <th>{{'category-unit-name' | translate}}</th>
+                                <th class="text-left">{{'category-unit-code' | translate}}</th>
+                                <th class="text-left">{{'category-unit-name' | translate}}</th>
                             </tr>
                         </thead>
                         <tbody>

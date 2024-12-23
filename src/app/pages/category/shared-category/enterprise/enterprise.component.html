@@ -23,10 +23,10 @@
                         <thead class="table-light header-table-fix">
                             <tr class="text-center">
                                 <th class="action-col">{{'global_action' | translate}}</th>
-                                <th style="width: 20%;">{{'category-enterprise-code' | translate}}
+                                <th class="text-left">{{'category-enterprise-code' | translate}}
                                 </th>
-                                <th style="width: 35%;">{{'category-enterprise-name' | translate}}</th>
-                                <th style="width: 35%;">{{'category-enterprise-address' | translate}}</th>
+                                <th class="text-left">{{'category-enterprise-name' | translate}}</th>
+                                <th class="text-left">{{'category-enterprise-address' | translate}}</th>
                             </tr>
                         </thead>
                         <tbody>
@@ -39,7 +39,7 @@
                                     <button class="btn btn-action" title="{{'category-enterprise-delete' | translate}}"
                                     (click)="delete(enterprise.id)"><span class="mdi mdi-delete text-danger"></span></button>
                                 </td>
-                                <td class="text-center" style="height: 45px;">{{enterprise.code}}</td>
+                                <td style="height: 45px;">{{enterprise.code}}</td>
                                 <td>{{enterprise.name}}</td>
                                 <td>{{enterprise.address}}</td>
                             </tr>

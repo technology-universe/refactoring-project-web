@@ -25,9 +25,9 @@
                     <table class="table table-hover">
                         <thead class="table-light header-table-fix">
                             <tr class="text-center">
-                                <th *ngIf="checkPermission(currentObjClass, _permissionUpdateType) || checkPermission(currentObjClass, _permissionDeleteType)" style="width: 20%" class="action-col">{{'global_action' | translate}}</th>
-                                <th>{{'category-promulgate-agency-code' | translate}}</th>
-                                <th>{{'category-promulgate-agency-name' | translate}}</th>
+                                <th *ngIf="checkPermission(currentObjClass, _permissionUpdateType) || checkPermission(currentObjClass, _permissionDeleteType)" class="action-col">{{'global_action' | translate}}</th>
+                                <th class="text-left">{{'category-promulgate-agency-code' | translate}}</th>
+                                <th class="text-left">{{'category-promulgate-agency-name' | translate}}</th>
                             </tr>
                         </thead>
                         <tbody>

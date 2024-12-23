@@ -22,7 +22,7 @@
                     <table class="table table-hover">
                         <thead class="table-light">
                             <tr class="header-table-fix">
-                                <th style="width: 30%;" class="text-center">{{'category-religion-code' | translate}}
+                                <th class="text-center">{{'category-religion-code' | translate}}
                                 </th>
                                 <th>{{'category-religion-name' | translate}}</th>
                                 
@@ -32,7 +32,7 @@
                             <tr
                                 *ngFor="let religion of listReligion | slice: (page-1) * pageSize : page * pageSize">
                                 <td class="text-center" style="height: 45px;">{{religion.code}}</td>
-                                <td>{{religion.name}}</td>
+                                <td class="text-center">{{religion.name}}</td>
                             </tr>
                         </tbody>
                     </table>

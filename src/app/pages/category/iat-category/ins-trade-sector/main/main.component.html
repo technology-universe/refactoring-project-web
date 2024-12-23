@@ -27,10 +27,10 @@
                     <table class="table table-hover">
                         <thead class="table-light header-table-fix">
                             <tr class="text-center">
-                                <th *ngIf="checkPermission(currentObjClass, _permissionUpdateType) || checkPermission(currentObjClass, _permissionDeleteType)" style="width: 10%" class="action-col">{{'global_action' | translate}}</th>
-                                <th style="width: 8%" class="action-col">{{'hide-show' | translate}}</th>
-                                <th>{{'category-ins-trade-sector-code' | translate}}</th>
-                                <th>{{'category-ins-trade-sector-name' | translate}}</th>
+                                <th *ngIf="checkPermission(currentObjClass, _permissionUpdateType) || checkPermission(currentObjClass, _permissionDeleteType)" class="action-col" style="width: 10%">{{'global_action' | translate}}</th>
+                                <th class="action-col" style="width: 8%">{{'hide-show' | translate}}</th>
+                                <th class="text-left action-col">{{'category-ins-trade-sector-code' | translate}}</th>
+                                <th class="text-left">{{'category-ins-trade-sector-name' | translate}}</th>
                             </tr>
                         </thead>
                         <tbody>

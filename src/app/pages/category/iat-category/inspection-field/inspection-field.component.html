@@ -26,8 +26,8 @@
                             <tr class="header-table-fix">
                                 <th *ngIf="checkPermission(currentObjClass, _permissionUpdateType) || checkPermission(currentObjClass, _permissionDeleteType)"
                                     class="text-center row-w-100">{{'global_action' | translate}}</th>
-                                <th>{{'category-inspection-field-name' | translate}}</th>
-                                <th>{{'category-inspection-field-objclass' | translate}}</th>
+                                <th class="text-left">{{'category-inspection-field-name' | translate}}</th>
+                                <th class="text-left">{{'category-inspection-field-objclass' | translate}}</th>
                             </tr>
                         </thead>
                         <tbody *ngIf="inspectionFieldList.length > 0">
