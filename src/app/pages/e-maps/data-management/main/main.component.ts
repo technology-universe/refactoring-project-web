@@ -80,7 +80,7 @@ import { MainService } from '@app/core/services/main/main.service';
 import { environment } from '@env/environment';
 import { ELayerListService } from '@app/core/services/layerlist/e-laylerlist.service';
 import { Phase } from '@app/shared/models/e-laylerlist.model';
-import { Style, Stroke } from 'ol/style';
+import { Style, Stroke, Text } from 'ol/style';
 
 @Component({
   selector: 'app-main',
@@ -492,6 +492,9 @@ export class MainComponent implements AfterViewInit {
                   stroke: new Stroke({
                     color: phase?.hexColor,
                     width: 2,
+                  }),
+                  text: new Text({
+                    text: phase.name,
                   }),
                 });
               },
