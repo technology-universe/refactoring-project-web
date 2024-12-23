@@ -32,7 +32,7 @@ export class PhaseComponent implements OnInit {
 
   //#region Constant
 
-  readonly ROUTE_EXTEND_ROOT = 'data-management/phase';
+  readonly ROUTE_EXTEND_ROOT = 'e-data-management/phase';
 
   //#endregion
 
