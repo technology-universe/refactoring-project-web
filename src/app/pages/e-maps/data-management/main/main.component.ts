@@ -2592,17 +2592,6 @@ export class MainComponent implements AfterViewInit {
 
   //#region Method
 
-  private _openPopupSummary(
-    layerName: string,
-    layerCode: string,
-    layerSubCode: string,
-    data: any
-  ) {
-    this._popupSummaryComponent.open(layerName, data, layerCode, layerSubCode);
-    this._popupDataComponent.close();
-    this._popupEditorComponent.close();
-  }
-
   private _openPopupData(
     layerName: string,
     layerCode: string,

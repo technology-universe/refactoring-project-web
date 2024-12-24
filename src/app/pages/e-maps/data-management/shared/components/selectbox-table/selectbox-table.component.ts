@@ -202,7 +202,7 @@ export class SelectboxTableComponent implements OnInit {
     isChecked(data) {
         const id = data.id;
         if (!id) return;
-        if (this.childObjClassCode == 'ElectricPole') {
+        if (this.childObjClassCode.includes('ElectricPole')) {
             if (this.selectedData.find((element) => element.electricPole.id === id)) {
                 data.seqNum = this.selectedData.find((element) => element.electricPole.id === id).seqNum
             }
@@ -220,7 +220,7 @@ export class SelectboxTableComponent implements OnInit {
         this.isChanged = true;
         if (isChecked) {
             data.seqNum = max + 1;
-            if (this.childObjClassCode == 'ElectricPole') {
+            if (this.childObjClassCode.includes('ElectricPole')) {
                 let item = {
                     seqNum: data.seqNum.toString(),
                     electricPole: data
@@ -232,7 +232,7 @@ export class SelectboxTableComponent implements OnInit {
             }
         } else {
             // let oldSeqNum = data.seqNum;
-            if (this.childObjClassCode == 'ElectricPole') {
+            if (this.childObjClassCode.includes('ElectricPole')) {
                 this.selectedData = this.selectedData.filter(
                     (selectedItem) => selectedItem.electricPole.id !== data.id
                 );

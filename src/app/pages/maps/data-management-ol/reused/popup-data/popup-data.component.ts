@@ -423,15 +423,73 @@ export class PopupDataComponent implements OnInit {
         if (field.allowShare === 0 && this._currentRole === 'LGSP')
           delete this._basicInforData[Basic.lowercaseFirstLetter(field.code)];
       } else {
-        this._detailInforData[Basic.lowercaseFirstLetter(field.code)] = {
-          value: this._data[Basic.lowercaseFirstLetter(field.code)],
-          name: field.name,
-          seqNumber: field.seqNum,
-          dataType: field.dataType,
-          parentCode: field.parentCode ? field.parentCode : '',
-          parentCondition: field.parentCondition ? field.parentCondition : '',
-          componentUi: field.componentUI ? field.componentUI : '',
-        };
+        if (field?.code === 'StartPointSub') {
+          if (this._data.startPointObjClass.code == 'Substation') {
+            this._detailInforData[Basic.lowercaseFirstLetter(field.code)] = {
+              value: this._data.startPoint,
+              name: field.name,
+              seqNumber: field.seqNum,
+              dataType: field.dataType,
+              parentCode: field.parentCode ? field.parentCode : '',
+              parentCondition: field.parentCondition
+                ? field.parentCondition
+                : '',
+              componentUi: field.componentUI ? field.componentUI : '',
+            };
+          }
+        } else if (field?.code === 'StartPointPole') {
+          if (this._data.startPointObjClass?.code?.includes('ElectricPole')) {
+            this._detailInforData[Basic.lowercaseFirstLetter(field.code)] = {
+              value: this._data.startPoint,
+              name: field.name,
+              seqNumber: field.seqNum,
+              dataType: field.dataType,
+              parentCode: field.parentCode ? field.parentCode : '',
+              parentCondition: field.parentCondition
+                ? field.parentCondition
+                : '',
+              componentUi: field.componentUI ? field.componentUI : '',
+            };
+          }
+        } else if (field?.code === 'EndPointSub') {
+          if (this._data.endPointObjClass?.code?.includes('Substation')) {
+            this._detailInforData[Basic.lowercaseFirstLetter(field.code)] = {
+              value: this._data.endPoint,
+              name: field.name,
+              seqNumber: field.seqNum,
+              dataType: field.dataType,
+              parentCode: field.parentCode ? field.parentCode : '',
+              parentCondition: field.parentCondition
+                ? field.parentCondition
+                : '',
+              componentUi: field.componentUI ? field.componentUI : '',
+            };
+          }
+        } else if (field?.code === 'EndPointPole') {
+          if (this._data.endPointObjClass?.code?.includes('ElectricPole')) {
+            this._detailInforData[Basic.lowercaseFirstLetter(field.code)] = {
+              value: this._data.endPoint,
+              name: field.name,
+              seqNumber: field.seqNum,
+              dataType: field.dataType,
+              parentCode: field.parentCode ? field.parentCode : '',
+              parentCondition: field.parentCondition
+                ? field.parentCondition
+                : '',
+              componentUi: field.componentUI ? field.componentUI : '',
+            };
+          }
+        } else {
+          this._detailInforData[Basic.lowercaseFirstLetter(field.code)] = {
+            value: this._data[Basic.lowercaseFirstLetter(field.code)],
+            name: field.name,
+            seqNumber: field.seqNum,
+            dataType: field.dataType,
+            parentCode: field.parentCode ? field.parentCode : '',
+            parentCondition: field.parentCondition ? field.parentCondition : '',
+            componentUi: field.componentUI ? field.componentUI : '',
+          };
+        }
         if (field.allowShare === 0 && this._currentRole === 'LGSP')
           delete this._detailInforData[Basic.lowercaseFirstLetter(field.code)];
       }
