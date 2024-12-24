@@ -179,6 +179,7 @@
                             !isCreatePopup && item.value.preventEdit == 1
                           "
                           [(ngModel)]="item.value.value"
+                          (keydown)="$event.preventDefault()"
                           type="date"
                           class="form-control mb-2 pt-0 pb-0"
                         />
@@ -188,6 +189,7 @@
                             !isCreatePopup && item.value.preventEdit == 1
                           "
                           [(ngModel)]="item.value.value"
+                          (keydown)="$event.preventDefault()"
                           type="time"
                           class="form-control mb-2 pt-0 pb-0"
                         />
@@ -197,6 +199,7 @@
                             !isCreatePopup && item.value.preventEdit == 1
                           "
                           [(ngModel)]="item.value.value"
+                          (keydown)="$event.preventDefault()"
                           type="datetime-local"
                           class="form-control mb-2 pt-0 pb-0"
                         />
@@ -473,6 +476,7 @@
                           !isCreatePopup && item.value.preventEdit == 1
                         "
                         [(ngModel)]="item.value.value"
+                        (keydown)="$event.preventDefault()"
                         type="date"
                         class="form-control mb-2 pt-0 pb-0"
                       />
@@ -482,6 +486,7 @@
                           !isCreatePopup && item.value.preventEdit == 1
                         "
                         [(ngModel)]="item.value.value"
+                        (keydown)="$event.preventDefault()"
                         type="time"
                         class="form-control mb-2 pt-0 pb-0"
                       />
@@ -491,6 +496,7 @@
                           !isCreatePopup && item.value.preventEdit == 1
                         "
                         [(ngModel)]="item.value.value"
+                        (keydown)="$event.preventDefault()"
                         type="datetime-local"
                         class="form-control mb-2 pt-0 pb-0"
                       />
@@ -757,6 +763,7 @@
                           !isCreatePopup && item.value.preventEdit == 1
                         "
                         [(ngModel)]="item.value.value"
+                        (keydown)="$event.preventDefault()"
                         type="date"
                         class="form-control mb-2 pt-0 pb-0"
                       />
@@ -766,6 +773,7 @@
                           !isCreatePopup && item.value.preventEdit == 1
                         "
                         [(ngModel)]="item.value.value"
+                        (keydown)="$event.preventDefault()"
                         type="time"
                         class="form-control mb-2 pt-0 pb-0"
                       />
@@ -775,6 +783,7 @@
                           !isCreatePopup && item.value.preventEdit == 1
                         "
                         [(ngModel)]="item.value.value"
+                        (keydown)="$event.preventDefault()"
                         type="datetime-local"
                         class="form-control mb-2 pt-0 pb-0"
                       />
