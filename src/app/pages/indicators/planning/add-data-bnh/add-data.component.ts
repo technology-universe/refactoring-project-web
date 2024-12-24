@@ -110,7 +110,7 @@ export class AddDataComponent implements OnInit {
         await this.loadUnit();
         await this.loadData();
         await this.loadNodes();
-
+        await this.setDefaultTimeId();
         this.router.routeReuseStrategy.shouldReuseRoute = () => false;
     }
 
@@ -441,7 +441,12 @@ export class AddDataComponent implements OnInit {
     fixNumber(src: number) {
         return Number(src.toFixed(10));
     }
-
+    setDefaultTimeId(): void {
+      const matchingTime = this.times.find(time => time.name === `Cả năm ${this.planDetail.year}`);
+      if (matchingTime) {
+        this.actionFormGroup.get('timeId')?.setValue(matchingTime.id);
+      }
+    }
     async submitCreateData($event) {
         this.creaetDataModal.close();
 

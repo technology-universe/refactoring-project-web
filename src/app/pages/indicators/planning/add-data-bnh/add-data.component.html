@@ -33,7 +33,7 @@
           }}</a>
         </li>
 
-        <li class="breadcrumb-item" aria-current="page">
+        <li *ngIf="planDetail && planDetail.report.reportType != '6'" class="breadcrumb-item" aria-current="page">
           <a
             routerLink="{{ '/indicators/planning/time/' + planId }}"
             [queryParams]="{ Module: module }"
@@ -106,8 +106,8 @@
                 </div>
               </div>
             </div>
-
-            <div class="row">
+            <br>
+            <div *ngIf="planDetail && planDetail.report.reportType != '6'" class="row">
               <label
                 for="time"
                 class="col-form-p col-lg-3 col-md-4 font-weight-bold pt-2"
@@ -750,16 +750,16 @@
                       <col style="width:150px">
                       <col style="width:150px">
                       <col style="width:150px">
+                      <col style="width:150px">
                   </colgroup>
               </ng-template>
               <ng-template pTemplate="frozenheader" let-columns>
                   <tr>
-                      <th style="height: 111px !important; width: 300px !important; text-align: left; padding-left:20px; border-bottom: 1px solid #e9ecef !important;">{{'indicator-target-name' | translate}}</th>
+                      <th rowspan="3" style="height: 111px !important; width: 300px !important; text-align: left; padding-left:20px; border-bottom: 1px solid #e9ecef !important;">{{'indicator-target-name' | translate}}</th>
                   </tr>
               </ng-template>
               <ng-template pTemplate="header">
                   <tr>
-                      <td rowspan="3" class="MainTable_RowHeader">Chỉ tiêu</td>
                       <td rowspan="3" class="MainTable_RowHeader">Mã số</td>
                       <td colspan="6" class="MainTable_RowHeader YearHeader">Năm trước năm báo cáo</td>
                       <td colspan="6" class="MainTable_RowHeader YearHeader">Năm báo cáo</td>
@@ -790,8 +790,6 @@
               </ng-template>
               <ng-template pTemplate="body" let-rowNode let-rowData="rowData">
                   <tr>
-                      <td class="text-center">{{ rowData.valueUnitName }}</td>
-
                       <td><input [formControlName]="'valueTarget-data1Value-' + rowData.id" type="text" class="form-control form-control-lg"></td>
                       <td><input OnlyNumber="true" [formControlName]="'valueTarget-data2Value-' + rowData.id" type="text" class="form-control form-control-lg"></td>
                       <td><input OnlyNumber="true" [formControlName]="'valueTarget-data3Value-' + rowData.id" type="text" class="form-control form-control-lg"></td>

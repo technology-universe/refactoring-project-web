@@ -11,7 +11,7 @@
                 <li *ngIf="module == 'planning'" class="breadcrumb-item" aria-current="page"><a routerLink="/indicators/planning">{{'sidebar-menu-indicators_planning' | translate}}</a></li>
                 <li *ngIf="module == 'value'" class="breadcrumb-item" aria-current="page"><a routerLink="/indicators/value-target">{{'sidebar-menu-indicators_valuetarget' | translate}}</a></li>
 
-                <li class="breadcrumb-item" aria-current="page"><a routerLink="{{'/indicators/planning/time/' + planId}}" [queryParams]="{Module: module}">{{'indicator-time' | translate}}</a></li>
+                <li *ngIf="planDetail && planDetail.report.reportType != '6'" class="breadcrumb-item" aria-current="page"><a routerLink="{{'/indicators/planning/time/' + planId}}" [queryParams]="{Module: module}">{{'indicator-time' | translate}}</a></li>
 
                 <li *ngIf="isCreatePage" class="breadcrumb-item active" aria-current="page">{{'indicator-report-addData' | translate}}</li>
                 <li *ngIf="!isCreatePage" class="breadcrumb-item active" aria-current="page">{{'indicator-report-editData' | translate}}</li>
@@ -41,8 +41,8 @@
                                 </div>
                             </div>
                         </div>
-
-                        <div class="row">
+                        <br>
+                        <div *ngIf="planDetail && planDetail.report.reportType != '6'" class="row">
                             <label for="time" class="col-form-p col-lg-3 col-md-4 font-weight-bold pt-2">{{'indicator-time' | translate}}</label>
                             <div class="col-lg-8 col-md-7">
                                 <select class="form-control custom-select" style="width: 25%;" formControlName="timeId" (change)="onTimeIdChange($event.target.value)">
@@ -314,6 +314,7 @@
                                   <col style="width:150px">
                                   <col style="width:150px">
                                   <col style="width:150px">
+                                  <col style="width:150px">
                               </colgroup>
                           </ng-template>
                           <ng-template pTemplate="frozenheader" let-columns>
@@ -372,9 +373,10 @@
                       </p-treeTable>
                     </div>
                 </form>
-
+                <br>
                 <div class="row mb-3">
                     <p class="col-form-p col-lg-3 col-md-4 font-weight-bold pt-2"></p>
+                    <br>
                     <div class="col-lg-8 col-md-7">
                         <button class="btn btn-success p-2" (click)="submit(true)"><span class="mdi mdi-content-save"></span> Lưu</button>
                         <button *ngIf="isCreatePage" class="btn btn-success p-2" (click)="submit(false)"><span class="mdi mdi-content-save"></span> Lưu  & Thêm mới </button>

@@ -42,7 +42,7 @@ export class AddDataComponent implements OnInit {
     units: UnitModel[] = [];
     times: TimeModel[] = [];
     currentTimeId: string;
-    
+
     valueTargetListTargets: ValueTargetListTargetModel[];
     valueUnitName: string = "";
     amountUnitName: string = "";
@@ -57,7 +57,7 @@ export class AddDataComponent implements OnInit {
     modalType: string;
 
     frozenheaderHeight: string;
-    
+
     constructor(public planService: PlanService
         , private valueTargetService: ValueTargetService
         , private timeService: TimeService
@@ -110,7 +110,7 @@ export class AddDataComponent implements OnInit {
         await this.loadUnit();
         await this.loadData();
         await this.loadNodes();
-
+        this.setDefaultTimeId();
         this.router.routeReuseStrategy.shouldReuseRoute = () => false;
     }
 
@@ -156,7 +156,7 @@ export class AddDataComponent implements OnInit {
     get name() {
         return this.actionFormGroup.get('name');
     }
-    
+
     get actionFormGroupComtrol() {
         return this.actionFormGroup.controls;
     }
@@ -245,7 +245,7 @@ export class AddDataComponent implements OnInit {
                 valueUnitName: jsonNode.valueUnitName,
                 amountUnitId: jsonNode.amountUnitId,
                 amountUnitName: jsonNode.amountUnitName,
-                
+
                 amount: jsonNode.amount,
                 value: jsonNode.value,
                 compare1: jsonNode.compare1,
@@ -394,19 +394,19 @@ export class AddDataComponent implements OnInit {
                 } else {
                     this.toast.success(this.translate.instant("update-success"));
                 }
-                
+
                 if(isRedirect) {
                     this.router.navigate(['/indicators/planning/time', this.planId], { queryParams: { Module: this.module } });
                 } else {
                     this.router.navigated = false;
-                    this.router.navigate(['indicators/planning/add-data', this.planId], { queryParams: { Module: this.module } });  
-                }                
+                    this.router.navigate(['indicators/planning/add-data', this.planId], { queryParams: { Module: this.module } });
+                }
             }
             this.isLoading = false;
         } catch (error) {
             this.toast.error(error);
             this.isLoading = false;
-        }    
+        }
     }
 
     async onTimeIdChange(id: string) {
@@ -419,7 +419,12 @@ export class AddDataComponent implements OnInit {
             this.isCreateData = false;
         }
     }
-
+    setDefaultTimeId(): void {
+      const matchingTime = this.times.find(time => time.name === `Cả năm ${this.planDetail.year}`);
+      if (matchingTime) {
+        this.actionFormGroup.get('timeId')?.setValue(matchingTime.id);
+      }
+    }
     createData() {
         this.title = "Tổng hợp dữ liệu năm";
         this.subTitle = "Bạn có chắc chắn muốn tạo dữ liệu bằng các tổng hợp các tháng trong năm? Dữ liệu đã nhập bên dưới sẽ được ghi đè.";
@@ -537,7 +542,7 @@ export class AddDataComponent implements OnInit {
 
                 for (let i = 0; i < this.valueTargetListTargets.length; ++i) {
                     const node = this.valueTargetListTargets[i];
-                    
+
                     this.actionFormGroup.controls["valueTarget-amount-" + node.id].setValue(node.amount);
                     this.actionFormGroup.controls["valueTarget-value-" + node.id].setValue(node.value);
 
@@ -566,6 +571,6 @@ export class AddDataComponent implements OnInit {
     }
 
     createMonthData() {
-        
+
     }
 }
