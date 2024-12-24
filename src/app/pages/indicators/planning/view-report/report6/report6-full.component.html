@@ -56,7 +56,7 @@
                     </table>
                     <br />
                     <h2 style="text-align:center">{{planDetail?.name | uppercase}}</h2>
-                    <h3 style="text-align:center">Năm {{planDetail?.year}}</h3>
+                    <h3 style="text-align:center">(Đến 31 tháng 12 năm {{planDetail?.year}})</h3>
 
                     <h4 style="text-align:right"></h4>
 
@@ -128,7 +128,11 @@
                             </tr>
                         </ng-container>
                     </table>
-
+                    <table style="width: 100%; font-style: italic">
+                      <tr>
+                          <td>Ghi chú: Năm báo cáo là năm có số tận cùng là 1, 3, 5, 7, 9.</td>
+                      </tr>
+                    </table>
                     <br /><br />
 
                     <table style="width:100%">
