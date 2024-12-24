@@ -142,6 +142,10 @@ export class ReportService {
         const url = this.systemApiUrl.concat(LayerConstant.LAYER_LIST_GET_ALL).replace("{searchKey}", searchKey).replace("{funcCode}", "FMITDA,FMITDE,FMITDAE");
         return this.http.get(url);
     }
+    getListAllowStatistic(searchKey: string) {
+        const url = this.systemApiUrl.concat(LayerConstant.LAYER_LIST_GET_ALL).replace("{searchKey}", searchKey).replace("{funcCode}", "FMITDA,FMITDE,FMITDAE").concat('&allowStatistic=1');
+        return this.http.get(url);
+    }
     saveReportCtrol(data: any) {
         const url = this.reportAPI.concat(ConstantReport.STATISTIC_GET_REPORT);
         return this.http.post(url, data);
