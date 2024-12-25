@@ -110,7 +110,7 @@ export class AddDataComponent implements OnInit {
         await this.loadUnit();
         await this.loadData();
         await this.loadNodes();
-        await this.setDefaultTimeId();
+        this.setDefaultTimeId();
         this.router.routeReuseStrategy.shouldReuseRoute = () => false;
     }
 
