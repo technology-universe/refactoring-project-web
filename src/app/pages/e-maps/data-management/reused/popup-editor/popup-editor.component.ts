@@ -154,7 +154,11 @@ export class PopupEditorComponent implements OnInit {
           : null;
       });
 
-      if (this._returnData?.['StartPoint'] && this._returnData?.['EndPoint'] && this._returnData?.['ElectricPoles']) {
+      if (
+        this._returnData?.['StartPoint'] &&
+        this._returnData?.['EndPoint'] &&
+        this._returnData?.['ElectricPoles']
+      ) {
         // if (this._returnData["StartPointObjClass"].value == "SubstationElectric") {
         //   this._returnData["StartPoint"] = this._returnData["StartPointSub"];
         // } else if (this._returnData["StartPointObjClass"].value == "ElectricPole") {
@@ -230,7 +234,7 @@ export class PopupEditorComponent implements OnInit {
           : null;
       });
       if (
-        this.data.shape.type === 'Point' &&
+        this.data.shape.type === DrawType.Point &&
         this.editedLongitude != this.data.shape.coordinates[0] &&
         this.editedLatitude != this.data.shape.coordinates[1]
       ) {
@@ -248,18 +252,26 @@ export class PopupEditorComponent implements OnInit {
           id: this.data.id,
         };
         this.onSave.emit(returnData);
-      } else if (
-        this.data.shape.type === DrawType.LineString
-      ) {
+      } else if (this.data.shape.type === DrawType.LineString) {
         // Save
-        if (editResult['StartPointObjClass']?.value?.includes('SubstationElectric')) {
+        if (
+          editResult['StartPointObjClass']?.value?.includes(
+            'SubstationElectric'
+          )
+        ) {
           editResult['StartPoint'] = editResult['StartPointSub'];
-        } else if (editResult['StartPointObjClass']?.value?.includes('ElectricPole')) {
+        } else if (
+          editResult['StartPointObjClass']?.value?.includes('ElectricPole')
+        ) {
           editResult['StartPoint'] = editResult['StartPointPole'];
         }
-        if (editResult['EndPointObjClass']?.value?.includes('SubstationElectric')) {
+        if (
+          editResult['EndPointObjClass']?.value?.includes('SubstationElectric')
+        ) {
           editResult['EndPoint'] = editResult['EndPointSub'];
-        } else if (editResult['EndPointObjClass']?.value?.includes('ElectricPole')) {
+        } else if (
+          editResult['EndPointObjClass']?.value?.includes('ElectricPole')
+        ) {
           editResult['EndPoint'] = editResult['EndPointPole'];
         }
 
@@ -372,53 +384,51 @@ export class PopupEditorComponent implements OnInit {
   }
 
   handleClickButton($event) {
-    if (this.data.shape.type === DrawType.LineString) {
-      let isOpen: boolean = false;
-      this._selectBoxTable.apiUrl = $event.value.apiUrl;
-      let data;
-      if (this.isCreatePopup) {
-        data = this._returnData['ElectricPoles'].value
-          ? this._returnData['ElectricPoles'].value
-          : [];
-      } else {
-        data = this.data.electricPoles;
-      }
+    let isOpen: boolean = false;
+    this._selectBoxTable.apiUrl = $event.value.apiUrl;
+    let data;
+    if (this.isCreatePopup) {
+      data = this._returnData['ElectricPoles'].value
+        ? this._returnData['ElectricPoles'].value
+        : [];
+    } else {
+      data = this.data.electricPoles;
+    }
 
-      this.updateConnectionLineRequired();
-      let returnData2 = {
-        StartPointPole: this._returnData['StartPointPole'],
-        StartPointSub: this._returnData['StartPointSub'],
-        EndPointPole: this._returnData['EndPointPole'],
-        EndPointSub: this._returnData['EndPointSub'],
-      };
-      let requirementData = AutoFormProcess.checkDataRequirement(returnData2);
-      if (requirementData.isValid) {
-        let removeList: any[] = [];
-        if (returnData2.StartPointPole.required != 0) {
-          removeList.push(returnData2.StartPointPole.value);
-        }
-        if (returnData2.StartPointSub.required != 0) {
-          removeList.push(returnData2.StartPointSub.value);
-        }
-        if (returnData2.EndPointPole.required != 0) {
-          removeList.push(returnData2.EndPointPole.value);
-        }
-        if (returnData2.EndPointSub.required != 0) {
-          removeList.push(returnData2.EndPointSub.value);
-        }
-        this._selectBoxTable.open(
-          this.selectedLayer.code,
-          'ITP_ElectricPole',
-          data,
-          removeList
-        );
-      } else {
-        AutoFormProcess.showFieldErrors(
-          requirementData,
-          this._toastrService,
-          this._translateService
-        );
+    this.updateConnectionLineRequired();
+    let returnData2 = {
+      StartPointPole: this._returnData['StartPointPole'],
+      StartPointSub: this._returnData['StartPointSub'],
+      EndPointPole: this._returnData['EndPointPole'],
+      EndPointSub: this._returnData['EndPointSub'],
+    };
+    let requirementData = AutoFormProcess.checkDataRequirement(returnData2);
+    if (requirementData.isValid) {
+      let removeList: any[] = [];
+      if (returnData2.StartPointPole.required != 0) {
+        removeList.push(returnData2.StartPointPole.value);
       }
+      if (returnData2.StartPointSub.required != 0) {
+        removeList.push(returnData2.StartPointSub.value);
+      }
+      if (returnData2.EndPointPole.required != 0) {
+        removeList.push(returnData2.EndPointPole.value);
+      }
+      if (returnData2.EndPointSub.required != 0) {
+        removeList.push(returnData2.EndPointSub.value);
+      }
+      this._selectBoxTable.open(
+        this.selectedLayer.code,
+        'ITP_ElectricPole',
+        data,
+        removeList
+      );
+    } else {
+      AutoFormProcess.showFieldErrors(
+        requirementData,
+        this._toastrService,
+        this._translateService
+      );
     }
   }
 
@@ -550,9 +560,13 @@ export class PopupEditorComponent implements OnInit {
     // }
     if (!this.isCreatePopup) {
       if (this.data.shape.type === DrawType.LineString) {
-        if (this.data.startPointObjClass?.code?.includes('SubstationElectric')) {
+        if (
+          this.data.startPointObjClass?.code?.includes('SubstationElectric')
+        ) {
           this.data['startPointSub'] = this.data.startPoint;
-        } else if (this.data.startPointObjClass?.code?.includes('ElectricPole')) {
+        } else if (
+          this.data.startPointObjClass?.code?.includes('ElectricPole')
+        ) {
           this.data['startPointPole'] = this.data.startPoint;
         }
 
@@ -760,17 +774,29 @@ export class PopupEditorComponent implements OnInit {
   updateConnectionLineRequired() {
     if (this.selectedLayer.shapeType !== DrawType.LineString) return;
 
-    if (this._returnData['StartPointObjClass']?.value?.includes('SubstationElectric')) {
+    if (
+      this._returnData['StartPointObjClass']?.value?.includes(
+        'SubstationElectric'
+      )
+    ) {
       this._returnData['StartPointPole'].required = 0;
       this._returnData['StartPoint'] = this._returnData['StartPointSub'];
-    } else if (this._returnData['StartPointObjClass']?.value?.includes('ElectricPole')) {
+    } else if (
+      this._returnData['StartPointObjClass']?.value?.includes('ElectricPole')
+    ) {
       this._returnData['StartPointSub'].required = 0;
       this._returnData['StartPoint'] = this._returnData['StartPointPole'];
     }
-    if (this._returnData['EndPointObjClass']?.value?.includes('SubstationElectric')) {
+    if (
+      this._returnData['EndPointObjClass']?.value?.includes(
+        'SubstationElectric'
+      )
+    ) {
       this._returnData['EndPointPole'].required = 0;
       this._returnData['EndPoint'] = this._returnData['EndPointSub'];
-    } else if (this._returnData['EndPointObjClass']?.value?.includes('ElectricPole')) {
+    } else if (
+      this._returnData['EndPointObjClass']?.value?.includes('ElectricPole')
+    ) {
       this._returnData['EndPointSub'].required = 0;
       this._returnData['EndPoint'] = this._returnData['EndPointPole'];
     }
