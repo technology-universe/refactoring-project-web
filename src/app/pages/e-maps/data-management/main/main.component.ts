@@ -494,7 +494,8 @@ export class MainComponent implements AfterViewInit {
                     width: 2,
                   }),
                   text: new Text({
-                    text: phase.name,
+                    text: phase?.name?.toUpperCase(),
+                    font: 'bold 14px sans-serif',
                   }),
                 });
               },
