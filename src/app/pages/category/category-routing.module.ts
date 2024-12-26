@@ -103,7 +103,7 @@ const routes: Routes = [
     canActivateChild: [AuthGuard],
     component: CategoryComponent,
     children: [
-      { path: '', redirectTo: '1', pathMatch: 'full' },
+      { path: '', redirectTo: '22', pathMatch: 'full' },
       {
         path: '1',
         canLoad: [AuthGuard],

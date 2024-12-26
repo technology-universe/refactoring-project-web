@@ -20,6 +20,11 @@ export class CategoryService {
 
   constructor(private http: HttpClient) {
     this.dataIatCategoryMenu = [{
+      id: 22,
+      name: "Văn bản quy phạm pháp luật",
+      url: "category/industry-and-trade",
+      category: ""
+    }, {
       id: 1,
       name: "Ngành kinh tế",
       url: "category/industry-and-trade",
@@ -122,11 +127,6 @@ export class CategoryService {
     }, {
       id: 21,
       name: "Cơ quan ban hành văn bản",
-      url: "category/industry-and-trade",
-      category: ""
-    }, {
-      id: 22,
-      name: "Văn bản quy phạm pháp luật",
       url: "category/industry-and-trade",
       category: ""
     }, {
