@@ -110,6 +110,7 @@ export class ChartStatisticComponent implements OnInit {
           },
         },
       },
+      // spanGaps: true,
     };
     this.generateChartData();
   }
@@ -178,7 +179,6 @@ export class ChartStatisticComponent implements OnInit {
                   key: dataset.key,
                   value: Number(item?.[dataset.key]),
                 }))
-                ?.filter((result) => !isNaN(result.value)),
             };
           });
           return targetConfig;
