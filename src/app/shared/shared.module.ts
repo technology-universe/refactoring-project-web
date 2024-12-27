@@ -18,6 +18,7 @@ import { RemoveGuidFieldPipe } from './pipes/remove-guid-field.pipe';
 import { PageFrameComponent } from './page-frame/page-frame.component';
 import { RouterModule } from '@angular/router';
 import { HiddenToSTGSiteDirective } from './directives/hidden-to-stg-site.directive';
+import { DefaultImageOnErrorDirective } from './directives/default-image-on-error.directive';
 
 const DEFAULT_PERFECT_SCROLLBAR_CONFIG: PerfectScrollbarConfigInterface = {
   suppressScrollX: true,
@@ -34,6 +35,7 @@ const DEFAULT_PERFECT_SCROLLBAR_CONFIG: PerfectScrollbarConfigInterface = {
     HiddenToSTGSiteDirective,
     RemoveGuidFieldPipe,
     PageFrameComponent,
+    DefaultImageOnErrorDirective,
   ],
   imports: [
     CommonModule,
@@ -64,6 +66,7 @@ const DEFAULT_PERFECT_SCROLLBAR_CONFIG: PerfectScrollbarConfigInterface = {
     HiddenToSTGSiteDirective,
     RemoveGuidFieldPipe,
     PageFrameComponent,
+    DefaultImageOnErrorDirective,
   ],
   providers: [
     {
