@@ -221,22 +221,23 @@ export class CreateObjClassComponent implements OnInit {
       let fileName = Basic.removeAllSpaces(file.name);
       let sizeInMB = Basic.formatFileSize(size, FileSizeType.mb);
       if (this.type_icon.includes(type)) {
-        if (sizeInMB <= 15) {
-          this.imgUrl = null;
-          //convert new file
-          let blob = file.slice(0, size, type);
-          this.fileUpload = new File([blob], fileName, { type: type });
-          //review avatar
-          const reader = new FileReader();
-          reader.onload = (e) => (this.imgUrl = reader.result);
-          reader.readAsDataURL(this.fileUpload);
-          // get the link
-          this.isUploading = true;
-          await this.getLinkIcon();
-        } else
-          this.toast.error(
-            this.translate.instant('layer_config_icon_error-filesize')
-          );
+        // if (sizeInMB <= 15) {
+        this.imgUrl = null;
+        this.iconUrl = null;
+        //convert new file
+        let blob = file.slice(0, size, type);
+        this.fileUpload = new File([blob], fileName, { type: type });
+        // //review avatar
+        // const reader = new FileReader();
+        // reader.onload = (e) => (this.imgUrl = reader.result);
+        // reader.readAsDataURL(this.fileUpload);
+        // get the link
+        this.isUploading = true;
+        await this.getLinkIcon();
+        // } else
+        //   this.toast.error(
+        //     this.translate.instant('layer_config_icon_error-filesize')
+        //   );
       } else
         this.toast.error(
           this.translate.instant('layer_config_icon_error-filetype')
@@ -273,6 +274,7 @@ export class CreateObjClassComponent implements OnInit {
         let result = rs as ApiReturnModel;
         if (result.code == 0) {
           this.iconUrl = result.data[0].downloadFileURI;
+          this.imgUrl = result.data[0].downloadFileURI;
           this.isUploading = false;
         } else {
           if (!this.authService.checkInvalidResponse(result))
