@@ -76,6 +76,10 @@ export class CreateObjClassComponent implements OnInit {
   //#region Constant
 
   readonly DRAW_TYPE = DrawType;
+  readonly NOT_STATISTIC_FUNC_MODULE_CODE = [
+    FuncModuleCode.FMCCA,
+    FuncModuleCode.FMITCA,
+  ];
 
   //#endregion
 
@@ -248,7 +252,10 @@ export class CreateObjClassComponent implements OnInit {
   handleFuncModuleComboboxChange($event) {
     const funcModuleCode = this.funcModuleCode.value;
     this.hasShape?.enable();
-    if (funcModuleCode === FuncModuleCode.FMITCA || funcModuleCode === FuncModuleCode.FMCCA) {
+    if (
+      funcModuleCode === FuncModuleCode.FMITCA ||
+      funcModuleCode === FuncModuleCode.FMCCA
+    ) {
       this.hasShape?.setValue('0');
       this.hasShape?.disable();
       return;
@@ -339,7 +346,9 @@ export class CreateObjClassComponent implements OnInit {
 
     if (!data) return;
 
-    const lockHasShapeField = (data.funcModuleCode === FuncModuleCode.FMITCA || data.funcModuleCode === FuncModuleCode.FMCCA);
+    const lockHasShapeField =
+      data.funcModuleCode === FuncModuleCode.FMITCA ||
+      data.funcModuleCode === FuncModuleCode.FMCCA;
     if (lockHasShapeField) this.hasShape?.disable();
 
     this.actionFormGroup.setValue({
@@ -352,7 +361,7 @@ export class CreateObjClassComponent implements OnInit {
       funcModuleCode: data.funcModuleCode ? data.funcModuleCode : '',
       hasPerm: data?.hasPerm ?? '1',
       hasTimestamp: data?.hasTimestamp ?? '0',
-      hasShape: lockHasShapeField ? '0' : (data?.hasShape ?? null),
+      hasShape: lockHasShapeField ? '0' : data?.hasShape ?? null,
       shapeType: data?.shapeType ?? DrawType.Point,
       allowShare: data?.allowShare ?? '',
       allowStatistic: data?.allowStatistic ?? '',

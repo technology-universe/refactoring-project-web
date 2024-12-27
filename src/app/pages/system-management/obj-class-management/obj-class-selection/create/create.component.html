@@ -129,8 +129,7 @@
       </div>
       <div class="row mb-1 pt-0 pb-0">
         <label for="hasTimestamp" class="col-form-p col-lg-4 col-md-5 mt-2 pt-2"
-          >{{ 'obj-class-management-field_has_timestamp' | translate
-          }}:</label
+          >{{ 'obj-class-management-field_has_timestamp' | translate }}:</label
         >
         <div class="col-lg-8 col-md-7">
           <select
@@ -206,7 +205,10 @@
           </select>
         </div>
       </div>
-      <div class="row mb-1 pt-0 pb-0">
+      <div
+        *ngIf="!NOT_STATISTIC_FUNC_MODULE_CODE.includes(funcModuleCode?.value)"
+        class="row mb-1 pt-0 pb-0"
+      >
         <label
           for="allowStatistic"
           class="col-form-p col-lg-4 col-md-5 mt-2 pt-2"
