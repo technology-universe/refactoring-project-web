@@ -11,10 +11,6 @@ export const TABLE_STATUS = [
     name: 'Tất cả',
   },
   {
-    code: TableStatus.NotCreated,
-    name: 'Chưa tạo bảng',
-  },
-  {
     code: TableStatus.CreatedAndUpdated,
     name: 'Đã tạo bảng',
   },
