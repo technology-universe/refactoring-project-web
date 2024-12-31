@@ -184,7 +184,7 @@ export class CreateObjClassComponent implements OnInit {
       hasShape: new FormControl(null, [Validators.required]),
       shapeType: new FormControl(DrawType.Point, [Validators.required]),
       allowShare: new FormControl(null, [Validators.required]),
-      allowStatistic: new FormControl(null, [Validators.required]),
+      allowStatistic: new FormControl(null),
     });
   }
 
