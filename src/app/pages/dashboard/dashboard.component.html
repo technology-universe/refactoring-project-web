@@ -15,14 +15,17 @@
       <app-chart-statistic
         *ngIf="planReportId1"
         [planReportId]="planReportId1"
+        [unitText]="'%'"
       ></app-chart-statistic>
       <app-chart-statistic
         *ngIf="planReportId2"
         [planReportId]="planReportId2"
+        [unitText]="'%'"
       ></app-chart-statistic>
       <app-chart-statistic
         *ngIf="planReportId4"
         [planReportId]="planReportId4"
+        [unitText]="'Tỷ đồng'"
       ></app-chart-statistic>
     </p-tabPanel>
     <p-tabPanel header="Dữ liệu ngành công thương">

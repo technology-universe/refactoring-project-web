@@ -4,7 +4,7 @@ import { TargetModel } from '@app/pages/indicators/shared/models/target.model';
 import { TimeModel } from '@app/pages/indicators/shared/models/time.model';
 import { ValueTargetService } from '@app/pages/indicators/shared/services/value-target.service';
 import { ApiReturnModel } from '@app/shared/models/global.model';
-import { ChartOptions } from 'chart.js';
+import { ChartData, ChartOptions, ChartTooltipItem } from 'chart.js';
 import { ToastrService } from 'ngx-toastr';
 import { UIChart } from 'primeng/chart';
 import { Dropdown } from 'primeng/dropdown';
@@ -23,6 +23,7 @@ export class ChartStatisticComponent implements OnInit {
   @ViewChild(Dropdown) dropdown: Dropdown;
   @ViewChild(Listbox) listbox: Listbox;
 
+  @Input() unitText: string;
   @Input() set planReportId(value: PlanModel) {
     this._planReportId = value;
     this.reportConfigs = [];
@@ -99,14 +100,20 @@ export class ChartStatisticComponent implements OnInit {
           {
             ticks: {
               fontColor: '#495057',
+              beginAtZero: true,
             },
           },
         ],
       },
+      title: {
+        text: `Đơn vị (${this.unitText ?? ''})`,
+        display: true,
+        position: 'bottom',
+      },
       tooltips: {
         callbacks: {
-          label: function (context) {
-            return context.value + '%';
+          label: function (tooltipItem: ChartTooltipItem, data: ChartData) {
+            return tooltipItem.value;
           },
         },
       },
@@ -174,11 +181,10 @@ export class ChartStatisticComponent implements OnInit {
             return {
               target: item,
               time: time,
-              data: config.datasets
-                ?.map((dataset) => ({
-                  key: dataset.key,
-                  value: Number(item?.[dataset.key]),
-                }))
+              data: config.datasets?.map((dataset) => ({
+                key: dataset.key,
+                value: Number(item?.[dataset.key]),
+              })),
             };
           });
           return targetConfig;
@@ -233,21 +239,24 @@ export class ChartStatisticComponent implements OnInit {
             label: 'Tháng hiện tại so với tháng trước của năm báo cáo',
             data: [],
             fill: false,
-            borderColor: '#42A5F5',
+            backgroundColor: '#42A5F5',
+            // borderColor: '#42A5F5',
           },
           {
             key: 'compare2',
             label: 'Tháng hiện tại so với tháng cùng kỳ năm trước',
             data: [],
             fill: false,
-            borderColor: '#FFA726',
+            backgroundColor: '#FFA726',
+            // borderColor: '#FFA726',
           },
           {
             key: 'compare3',
             label: 'Lũy kế đến tháng hiện tại so với lũy kế cùng kỳ năm trước',
             data: [],
             fill: false,
-            borderColor: '#00bb7e',
+            backgroundColor: '#00bb7e',
+            // borderColor: '#00bb7e',
           },
         ],
       },
@@ -260,7 +269,8 @@ export class ChartStatisticComponent implements OnInit {
             label: 'Ước tính tháng báo cáo so với thực hiện tháng trước',
             data: [],
             fill: false,
-            borderColor: '#42A5F5',
+            backgroundColor: '#42A5F5',
+            // borderColor: '#42A5F5',
           },
           {
             key: 'compare2Amount',
@@ -268,7 +278,8 @@ export class ChartStatisticComponent implements OnInit {
               'Ước tính tháng báo cáo so với thực hiện tháng cùng kỳ năm trước',
             data: [],
             fill: false,
-            borderColor: '#FFA726',
+            backgroundColor: '#FFA726',
+            // borderColor: '#FFA726',
           },
           {
             key: 'compare3Amount',
@@ -276,7 +287,8 @@ export class ChartStatisticComponent implements OnInit {
               'Lũy kế đến cuối tháng báo cáo so với cộng dồn cùng kỳ năm trước',
             data: [],
             fill: false,
-            borderColor: '#00bb7e',
+            backgroundColor: '#00bb7e',
+            // borderColor: '#00bb7e',
           },
         ],
       },
@@ -285,28 +297,44 @@ export class ChartStatisticComponent implements OnInit {
         labels: [],
         datasets: [
           {
-            key: 'compare1',
-            label: 'Ước tính tháng báo cáo so với thực hiện tháng trước',
+            key: 'data1Value',
+            label: 'Thực hiện tháng trước',
             data: [],
             fill: false,
-            borderColor: '#42A5F5',
+            backgroundColor: '#42A5F5',
+            // borderColor: '#42A5F5',
           },
           {
-            key: 'compare2',
-            label:
-              'Ước tính tháng báo cáo so với thực hiện tháng cùng kỳ năm trước',
+            key: 'data2Value',
+            label: 'Ước tính tháng báo cáo',
             data: [],
             fill: false,
-            borderColor: '#FFA726',
+            backgroundColor: '#FFA726',
+            // borderColor: '#FFA726',
           },
-          {
-            key: 'compare3',
-            label:
-              'Cộng dồn từ đầu năm đến cuối tháng báo cáo so với cùng kỳ năm trước',
-            data: [],
-            fill: false,
-            borderColor: '#00bb7e',
-          },
+          // {
+          //   key: 'compare1',
+          //   label: 'Ước tính tháng báo cáo so với thực hiện tháng trước',
+          //   data: [],
+          //   fill: false,
+          //   borderColor: '#42A5F5',
+          // },
+          // {
+          //   key: 'compare2',
+          //   label:
+          //     'Ước tính tháng báo cáo so với thực hiện tháng cùng kỳ năm trước',
+          //   data: [],
+          //   fill: false,
+          //   borderColor: '#FFA726',
+          // },
+          // {
+          //   key: 'compare3',
+          //   label:
+          //     'Cộng dồn từ đầu năm đến cuối tháng báo cáo so với cùng kỳ năm trước',
+          //   data: [],
+          //   fill: false,
+          //   borderColor: '#00bb7e',
+          // },
         ],
       },
     ];
