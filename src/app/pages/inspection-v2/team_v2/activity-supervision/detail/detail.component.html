@@ -31,7 +31,7 @@
                             </div>
                         </div>
                         <div class="group-content">
-                            <perfect-scrollbar class="scrollView" style="height: calc(100vh - 12rem);" [config]="scrollbarConfig">
+                            <perfect-scrollbar class="scrollView" style="height: 100%;" [config]="scrollbarConfig">
                                 <view-detail [objFields]="objFields" [notShowFields]="notShowingFields" [data]="showingData"></view-detail>
                             </perfect-scrollbar>
                         </div>
@@ -48,7 +48,7 @@
                             </button>
                         </div>
                         <div class="group-content" *ngIf="showTeamSupervisors.length > 0">
-                            <perfect-scrollbar class="scrollView" style="height: calc(100vh - 12rem);" [config]="scrollbarConfig">
+                            <perfect-scrollbar class="scrollView" style="height: 100%;" [config]="scrollbarConfig">
                                 <table class="table table-striped">
                                     <thead>
                                         <tr>
@@ -104,8 +104,8 @@
                                 {{ "global_create" | translate }}
                             </button>
                         </div>
-                        <div class="group-content">
-                            <perfect-scrollbar class="scrollView" style="height: calc(100vh - 12rem);" [config]="{ suppressScrollX: false }" *ngIf="totalData > 0">
+                        <div class="group-content" *ngIf="totalData > 0">
+                            <perfect-scrollbar class="scrollView" style="height: 100%;" [config]="{ suppressScrollX: false }" *ngIf="totalData > 0">
                                 <table class="table table-hover table-bordered fixed-width">
                                     <thead class="table-light header-table-fix">
                                         <tr>
@@ -184,7 +184,7 @@
                             </button>
                         </div>
                         <div class="group-content">
-                            <perfect-scrollbar class="scrollView" style="height: calc(100vh - 12rem);" [config]="scrollbarConfig">
+                            <perfect-scrollbar class="scrollView" style="height: 100%;" [config]="scrollbarConfig">
                                 <view-detail *ngIf="resultData" [objFields]="resultDataObjFields" [notShowFields]="notShowingFields" [data]="resultData"></view-detail>
                                 <span *ngIf="!resultData" class="not-found-content pt-3"><em>{{"global_no-infor" | translate }}</em></span>
                             </perfect-scrollbar>

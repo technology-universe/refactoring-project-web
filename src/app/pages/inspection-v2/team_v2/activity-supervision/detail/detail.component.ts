@@ -359,7 +359,7 @@ export class DetailComponent implements OnInit {
             return this.formatShowingData(data);
         }
         if (['Supervisor'].includes(type)) {
-            return `${data.user?.lastName} ${data.user?.firstName}` 
+            return `${data.user?.lastName ?? ''} ${data.user?.firstName ?? ''}` 
         }
         return data;
     }
