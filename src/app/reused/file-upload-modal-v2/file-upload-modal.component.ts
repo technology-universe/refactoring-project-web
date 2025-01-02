@@ -51,7 +51,6 @@ export class FileUploadModalV2Component implements OnInit {
   inputValue: string = '';
   private _inputFileElement: HTMLInputElement;
 
-
   fileTypeModel: FileType;
   acceptFilesInput: string;
   allowedFileList: string[] = [];
@@ -117,7 +116,8 @@ export class FileUploadModalV2Component implements OnInit {
             this.fileTypeModel = result.data.find(
               (d) => d?.code?.toLowerCase() == this.fileType?.toLowerCase()
             );
-            this.acceptFilesInput = this.fileTypeModel?.fileExtensions ?? this.acceptFilesInput;
+            this.acceptFilesInput =
+              this.fileTypeModel?.fileExtensions ?? this.acceptFilesInput;
           } else {
             if (!this.authService.checkInvalidResponse(result))
               this.toast.error(result.message);
@@ -217,7 +217,7 @@ export class FileUploadModalV2Component implements OnInit {
     this.filesUpload = [];
     this.fileUploaded = [];
     this.resetAttrValueUpload();
-    this.resetInputFileElement()
+    this.resetInputFileElement();
   }
 
   close() {
@@ -235,15 +235,17 @@ export class FileUploadModalV2Component implements OnInit {
       (item) => item.name !== fileName
     );
     this.resetAttrValueUpload();
-    this.resetInputFileElement()
+    this.resetInputFileElement();
   }
 
   onFileSelected($event) {
     this._inputFileElement = $event.target;
     this.isDisabledSubmitImport = false;
     if (!this.multiple) {
-      this.refresh();
+      // this.refresh();
       // this.resetAttrValueUpload();
+      this.filesUpload = [];
+      this.fileUploaded = [];
     }
     for (let item of $event.target.files) {
       const file = item;
@@ -321,7 +323,10 @@ export class FileUploadModalV2Component implements OnInit {
         new File([item], fileInfo.fileName, { type: fileInfo.type })
       );
     }
-    this.resetAttrValueUpload();
+    if (!this.multiple) {
+      this.resetAttrValueUpload();
+      this.resetInputFileElement();
+    }
   }
   resetInputFileElement() {
     if (this._inputFileElement) this._inputFileElement.value = this.inputValue;
