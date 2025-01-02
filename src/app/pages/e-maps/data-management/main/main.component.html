@@ -79,8 +79,9 @@
         [style]="{ width: '250px' }"
         [emptyMessage]="'global_no-infor' | translate"
         [emptyFilterMessage]="'global_not-found' | translate"
+        selectedItemsLabel="Đã chọn {0} giai đoạn"
       >
-        <ng-template let-value pTemplate="selectedItems">
+        <!-- <ng-template let-value pTemplate="selectedItems">
           <div
             class="align-items-center"
             style="display: flex; gap: 10px"
@@ -99,7 +100,7 @@
           >
             Chọn giai đoạn
           </div>
-        </ng-template>
+        </ng-template> -->
         <ng-template let-phase pTemplate="item">
           <div class="align-items-center" style="display: flex; gap: 10px">
             <em
