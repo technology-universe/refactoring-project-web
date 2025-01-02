@@ -72,7 +72,7 @@ export class PlanComponent implements OnInit {
   searchKey: string = '';
   //sort
   sort: string = 'desc';
-  sortBy: string = 'start';
+  sortBy: string = 'year';
 
   //delete modal
   title: string;
@@ -103,7 +103,7 @@ export class PlanComponent implements OnInit {
       this.page = data.page ? parseInt(data.page) : 1;
       this.searchKey = data.searchKey ? data.searchKey : '';
       this.sort = data.sort ? data.sort : 'desc';
-      this.sortBy = data.sortBy ? data.sortBy : 'start';
+      this.sortBy = data.sortBy ? data.sortBy : 'year';
       this.yearValue = data.year ? data.year : '';
     });
   }
