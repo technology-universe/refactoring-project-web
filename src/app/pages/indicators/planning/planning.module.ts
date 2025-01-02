@@ -34,6 +34,10 @@ import { Report3FullComponent as Report3FullComponentBNH } from './view-report/r
 import { InputTextModule } from 'primeng/inputtext';
 import { Report6FullComponent } from '@app/pages/indicators/planning/view-report/report6/report6-full.component';
 import { Report6Component } from '@app/pages/indicators/planning/view-report/report6/report6.component';
+import { Report7FullComponentBNH } from '@app/pages/indicators/planning/view-report/report7-bnh/report7-full.component';
+import { Report7ComponentBNH } from '@app/pages/indicators/planning/view-report/report7-bnh/report7.component';
+import { Report7FullComponent } from '@app/pages/indicators/planning/view-report/report7/report7-full.component';
+import { Report7Component } from '@app/pages/indicators/planning/view-report/report7/report7.component';
 
 @NgModule({
   declarations: [
@@ -50,17 +54,21 @@ import { Report6Component } from '@app/pages/indicators/planning/view-report/rep
     Report3Component,
     Report4Component,
     Report6Component,
+    Report7Component,
     Report1FullComponent,
     Report2FullComponent,
     Report3FullComponent,
     Report4FullComponent,
     Report6FullComponent,
+    Report7FullComponent,
     Report1ComponentBNH,
     Report2ComponentBNH,
     Report3ComponentBNH,
+    Report7ComponentBNH,
     Report1FullComponentBNH,
     Report2FullComponentBNH,
     Report3FullComponentBNH,
+    Report7FullComponentBNH,
   ],
   imports: [
     CommonModule,

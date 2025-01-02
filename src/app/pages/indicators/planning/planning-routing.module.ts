@@ -20,6 +20,9 @@ import { Report3FullComponent as Report3FullComponentBNH } from './view-report/r
 import { isBNH } from '@app/core/lib/check-province-code';
 import { Report6FullComponent } from '@app/pages/indicators/planning/view-report/report6/report6-full.component';
 import { Report6Component } from '@app/pages/indicators/planning/view-report/report6/report6.component';
+import { Report7Component } from '@app/pages/indicators/planning/view-report/report7/report7.component';
+import { Report7FullComponentBNH } from '@app/pages/indicators/planning/view-report/report7-bnh/report7-full.component';
+import { Report7FullComponent } from '@app/pages/indicators/planning/view-report/report7/report7-full.component';
 
 const routes: Routes = [
   {
@@ -39,6 +42,7 @@ const routes: Routes = [
       { path: 'view-report/report3', component: Report3Component },
       { path: 'view-report/report4', component: Report4Component },
       { path: 'view-report/report6', component: Report6Component },
+      { path: 'view-report/report7', component: Report7Component },
       {
         path: 'view-report/report1full',
         component: isBNH ? Report1FullComponentBNH : Report1FullComponent,
@@ -53,6 +57,10 @@ const routes: Routes = [
       },
       { path: 'view-report/report4full', component: Report4FullComponent },
       { path: 'view-report/report6full', component: Report6FullComponent },
+      {
+        path: 'view-report/report7full',
+        component: isBNH ? Report7FullComponentBNH : Report7FullComponent,
+      },
     ],
   },
 ];
