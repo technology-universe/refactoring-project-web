@@ -80,7 +80,7 @@ import { MainService } from '@app/core/services/main/main.service';
 import { environment } from '@env/environment';
 import { ELayerListService } from '@app/core/services/layerlist/e-laylerlist.service';
 import { Phase } from '@app/shared/models/e-laylerlist.model';
-import { Style, Stroke, Text } from 'ol/style';
+import { Style, Stroke, Text, Fill } from 'ol/style';
 
 @Component({
   selector: 'app-main',
@@ -496,6 +496,9 @@ export class MainComponent implements AfterViewInit {
                   text: new Text({
                     text: phase?.name?.toUpperCase(),
                     font: 'bold 14px sans-serif',
+                    backgroundFill: new Fill({
+                      color: '#fff',
+                    }),
                   }),
                 });
               },
