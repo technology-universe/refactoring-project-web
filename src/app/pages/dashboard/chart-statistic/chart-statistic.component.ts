@@ -359,8 +359,6 @@ export class ChartStatisticComponent implements OnInit {
           // },
         ],
       },
-<<<<<<< HEAD
-=======
       {
         key: '7',
         labels: [],
@@ -387,7 +385,6 @@ export class ChartStatisticComponent implements OnInit {
           },
         ],
       },
->>>>>>> eabcf4f4b82e08ec0fc77c434616741292b3ccc2
     ];
     this.reportConfig = this.reportConfigs.find(
       (reportConfig) => reportConfig.key === this.planReportId?.reportId
