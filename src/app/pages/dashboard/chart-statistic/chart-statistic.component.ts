@@ -10,6 +10,7 @@ import { UIChart } from 'primeng/chart';
 import { Dropdown } from 'primeng/dropdown';
 import { Listbox } from 'primeng/listbox';
 import { map } from 'rxjs/operators';
+import annotationPlugin from 'chartjs-plugin-annotation';
 
 @Component({
   selector: 'app-chart-statistic',
@@ -58,7 +59,7 @@ export class ChartStatisticComponent implements OnInit {
   reportConfigs: any[] = [];
   reportConfig: any;
 
-  basicOptions: ChartOptions;
+  basicOptions: ChartOptions & { [key: string]: any };
   data: any[] = [];
 
   //#endregion
@@ -75,6 +76,20 @@ export class ChartStatisticComponent implements OnInit {
   //#region Lifecycle Hook
 
   ngOnInit(): void {
+    const redLine =
+      this.unitText === '%'
+        ? {
+            drawTime: 'afterDraw',
+            id: 'a-line-1',
+            type: 'line',
+            mode: 'horizontal',
+            scaleID: 'y-axis-0',
+            value: '100',
+            borderColor: 'red',
+            borderWidth: 2,
+            borderDash: [10, 10],
+          }
+        : {};
     this.basicOptions = {
       responsive: false,
       maintainAspectRatio: false,
@@ -108,7 +123,7 @@ export class ChartStatisticComponent implements OnInit {
       title: {
         text: `Đơn vị (${this.unitText ?? ''})`,
         display: true,
-        position: 'bottom',
+        position: 'left',
       },
       tooltips: {
         callbacks: {
@@ -116,6 +131,13 @@ export class ChartStatisticComponent implements OnInit {
             return tooltipItem.value;
           },
         },
+      },
+      plugins: { annotation: annotationPlugin },
+      annotation: {
+        drawTime: 'afterDatasetsDraw',
+        events: ['click'],
+        dblClickSpeed: 350,
+        annotations: [redLine],
       },
       // spanGaps: true,
     };
