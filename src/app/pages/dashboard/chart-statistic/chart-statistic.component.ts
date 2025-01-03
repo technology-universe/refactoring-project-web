@@ -359,6 +359,32 @@ export class ChartStatisticComponent implements OnInit {
           // },
         ],
       },
+      {
+        key: '7',
+        labels: [],
+        datasets: [
+          {
+            key: 'compare1',
+            label: 'Kim ngạch USD',
+            data: [],
+            fill: false,
+            backgroundColor: '#42A5F5',
+          },
+        ],
+      },
+      {
+        key: '8',
+        labels: [],
+        datasets: [
+          {
+            key: 'compare1',
+            label: 'Kim ngạch USD',
+            data: [],
+            fill: false,
+            backgroundColor: '#42A5F5',
+          },
+        ],
+      },
     ];
     this.reportConfig = this.reportConfigs.find(
       (reportConfig) => reportConfig.key === this.planReportId?.reportId
