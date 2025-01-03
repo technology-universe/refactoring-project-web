@@ -60,6 +60,7 @@ export class DashboardComponent implements OnInit {
   planReportId1: PlanModel;
   planReportId2: PlanModel;
   planReportId4: PlanModel;
+  planReportId7: PlanModel;
 
   //#endregion
 
@@ -267,6 +268,7 @@ export class DashboardComponent implements OnInit {
     this.planReportId1 = undefined;
     this.planReportId2 = undefined;
     this.planReportId4 = undefined;
+    this.planReportId7 = undefined;
 
     this._planService
       .search('name', 'asc', '', '', '', this.year)
@@ -276,6 +278,7 @@ export class DashboardComponent implements OnInit {
           this.planReportId1 = plans.find((item) => item.reportId === '1');
           this.planReportId2 = plans.find((item) => item.reportId === '2');
           this.planReportId4 = plans.find((item) => item.reportId === '4');
+          this.planReportId7 = plans.find((item) => item.reportId === '7');
         } else {
           this._toastrService.error(res.message);
         }

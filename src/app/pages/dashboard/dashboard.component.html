@@ -27,6 +27,11 @@
         [planReportId]="planReportId4"
         [unitText]="'Tỷ đồng'"
       ></app-chart-statistic>
+      <app-chart-statistic
+        *ngIf="planReportId7"
+        [planReportId]="planReportId7"
+        [unitText]="'USD'"
+      ></app-chart-statistic>
     </p-tabPanel>
     <p-tabPanel header="Dữ liệu ngành công thương">
       <ng-container
