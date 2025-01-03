@@ -33,6 +33,8 @@ export class Report1FullComponent implements OnInit {
 	year: number;
 
 	data: any[] = [];
+  resetFlag: boolean = false;
+  currentIndex: number = 0;
 
 	module: string;
 
@@ -160,33 +162,33 @@ export class Report1FullComponent implements OnInit {
         @page { margin: 0; }
         body { margin: 1.6cm; }
       }
-      
+
       table, h2, h3, h4 {
           font-family: 'Times New Roman', Times, serif !important;
       }
-      
+
       .MainTable td{
           border: 1px solid black;
           padding: 10px !important;
       }
-      
+
       .MainTable_Header td{
           text-align: center;
           font-weight: bold;
       }
-      
+
       .MainTable_SubHeader td{
           text-align: center;
       }
-      
+
       .MainTable_Row td{
           text-align: center;
       }
-      
+
       .MainTable_Row td:nth-child(2){
           text-align: left;
       }
-      
+
       .MainTable_RowName {
           min-width: 150px;
       }</style>`);
@@ -203,4 +205,15 @@ export class Report1FullComponent implements OnInit {
 		printWindow.print();
 		printWindow.close();
 	}
+  getCustomIndex(i: number, name: string): string | number {
+    if (name === 'Toàn ngành công nghiệp') {
+      this.resetFlag = true;
+      return 'I';
+    }
+    if(this.resetFlag){
+      return i;
+    } else {
+      return i+1;
+    }
+  }
 }
