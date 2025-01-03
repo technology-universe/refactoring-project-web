@@ -250,9 +250,9 @@ export class DashboardComponent implements OnInit {
           this.years = res.data.filter((x) => x.show == '1');
 
           let currentYearString = new Date().getFullYear().toString();
-          let currentYearModel: YearModel = this.years.find(
-            (x) => x.year == currentYearString
-          );
+          let currentYearModel: YearModel =
+            this.years.find((x) => x.year == currentYearString) ??
+            this.years?.[0];
           this.year = currentYearModel ? currentYearModel.year : '0';
           this._loadPlan();
         } else {
