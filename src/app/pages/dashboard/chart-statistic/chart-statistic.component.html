@@ -11,6 +11,8 @@
         (ngModelChange)="handleTargetChange($event)"
         optionLabel="name"
         styleClass="w-100"
+        [emptyMessage]="'Không có dữ liệu'"
+        [emptyFilterMessage]="'Không có dữ liệu'"
       ></p-dropdown>
     </div>
     <div class="mt-3">
@@ -24,6 +26,8 @@
         optionLabel="name"
         styleClass="w-100"
         [listStyle]="{ 'max-height': '180px' }"
+        [emptyMessage]="'Không có dữ liệu'"
+        [emptyFilterMessage]="'Không có dữ liệu'"
       ></p-listbox>
     </div>
   </div>
