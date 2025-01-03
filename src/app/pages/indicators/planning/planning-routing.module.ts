@@ -23,6 +23,9 @@ import { Report6Component } from '@app/pages/indicators/planning/view-report/rep
 import { Report7Component } from '@app/pages/indicators/planning/view-report/report7/report7.component';
 import { Report7FullComponentBNH } from '@app/pages/indicators/planning/view-report/report7-bnh/report7-full.component';
 import { Report7FullComponent } from '@app/pages/indicators/planning/view-report/report7/report7-full.component';
+import { Report8Component } from '@app/pages/indicators/planning/view-report/report8/report8.component';
+import { Report8FullComponentBNH } from '@app/pages/indicators/planning/view-report/report8-bnh/report8-full.component';
+import { Report8FullComponent } from '@app/pages/indicators/planning/view-report/report8/report8-full.component';
 
 const routes: Routes = [
   {
@@ -43,6 +46,7 @@ const routes: Routes = [
       { path: 'view-report/report4', component: Report4Component },
       { path: 'view-report/report6', component: Report6Component },
       { path: 'view-report/report7', component: Report7Component },
+      { path: 'view-report/report8', component: Report8Component },
       {
         path: 'view-report/report1full',
         component: isBNH ? Report1FullComponentBNH : Report1FullComponent,
@@ -60,6 +64,10 @@ const routes: Routes = [
       {
         path: 'view-report/report7full',
         component: isBNH ? Report7FullComponentBNH : Report7FullComponent,
+      },
+      {
+        path: 'view-report/report8full',
+        component: isBNH ? Report8FullComponentBNH : Report8FullComponent,
       },
     ],
   },

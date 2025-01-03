@@ -38,6 +38,10 @@ import { Report7FullComponentBNH } from '@app/pages/indicators/planning/view-rep
 import { Report7ComponentBNH } from '@app/pages/indicators/planning/view-report/report7-bnh/report7.component';
 import { Report7FullComponent } from '@app/pages/indicators/planning/view-report/report7/report7-full.component';
 import { Report7Component } from '@app/pages/indicators/planning/view-report/report7/report7.component';
+import { Report8Component } from '@app/pages/indicators/planning/view-report/report8/report8.component';
+import { Report8FullComponent } from '@app/pages/indicators/planning/view-report/report8/report8-full.component';
+import { Report8ComponentBNH } from '@app/pages/indicators/planning/view-report/report8-bnh/report8.component';
+import { Report8FullComponentBNH } from '@app/pages/indicators/planning/view-report/report8-bnh/report8-full.component';
 
 @NgModule({
   declarations: [
@@ -55,20 +59,24 @@ import { Report7Component } from '@app/pages/indicators/planning/view-report/rep
     Report4Component,
     Report6Component,
     Report7Component,
+    Report8Component,
     Report1FullComponent,
     Report2FullComponent,
     Report3FullComponent,
     Report4FullComponent,
     Report6FullComponent,
     Report7FullComponent,
+    Report8FullComponent,
     Report1ComponentBNH,
     Report2ComponentBNH,
     Report3ComponentBNH,
     Report7ComponentBNH,
+    Report8ComponentBNH,
     Report1FullComponentBNH,
     Report2FullComponentBNH,
     Report3FullComponentBNH,
     Report7FullComponentBNH,
+    Report8FullComponentBNH,
   ],
   imports: [
     CommonModule,

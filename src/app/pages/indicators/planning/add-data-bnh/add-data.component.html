@@ -789,25 +789,25 @@
               </ng-template>
               <ng-template pTemplate="body" let-rowNode let-rowData="rowData">
                   <tr>
-                      <td><input [formControlName]="'valueTarget-data1Value-' + rowData.id" type="text" class="form-control form-control-lg"></td>
-                      <td><input OnlyNumber="true" [formControlName]="'valueTarget-data2Value-' + rowData.id" type="text" class="form-control form-control-lg"></td>
-                      <td><input OnlyNumber="true" [formControlName]="'valueTarget-data3Value-' + rowData.id" type="text" class="form-control form-control-lg"></td>
-                      <td><input OnlyNumber="true" [formControlName]="'valueTarget-data4Value-' + rowData.id" type="text" class="form-control form-control-lg"></td>
-                      <td><input OnlyNumber="true" [formControlName]="'valueTarget-data5Value-' + rowData.id" type="text" class="form-control form-control-lg"></td>
-                      <td><input OnlyNumber="true" [formControlName]="'valueTarget-data1Amount-' + rowData.id" type="text" class="form-control form-control-lg"></td>
-                      <td><input OnlyNumber="true" [formControlName]="'valueTarget-data2Amount-' + rowData.id" type="text" class="form-control form-control-lg"></td>
-                      <td><input OnlyNumber="true" [formControlName]="'valueTarget-data3Amount-' + rowData.id" type="text" class="form-control form-control-lg"></td>
-                      <td><input OnlyNumber="true" [formControlName]="'valueTarget-data4Amount-' + rowData.id" type="text" class="form-control form-control-lg"></td>
-                      <td><input OnlyNumber="true" [formControlName]="'valueTarget-data5Amount-' + rowData.id" type="text" class="form-control form-control-lg"></td>
+                      <td><input [mask]="'separator'" [formControlName]="'valueTarget-data1Value-' + rowData.id" type="text" class="form-control form-control-lg"></td>
+                      <td><input [mask]="'separator'" OnlyNumber="true" [formControlName]="'valueTarget-data2Value-' + rowData.id" type="text" class="form-control form-control-lg"></td>
+                      <td><input [mask]="'separator'" OnlyNumber="true" [formControlName]="'valueTarget-data3Value-' + rowData.id" type="text" class="form-control form-control-lg"></td>
+                      <td><input [mask]="'separator'" OnlyNumber="true" [formControlName]="'valueTarget-data4Value-' + rowData.id" type="text" class="form-control form-control-lg"></td>
+                      <td><input [mask]="'separator'" OnlyNumber="true" [formControlName]="'valueTarget-data5Value-' + rowData.id" type="text" class="form-control form-control-lg"></td>
+                      <td><input [mask]="'separator'" OnlyNumber="true" [formControlName]="'valueTarget-data1Amount-' + rowData.id" type="text" class="form-control form-control-lg"></td>
+                      <td><input [mask]="'separator'" OnlyNumber="true" [formControlName]="'valueTarget-data2Amount-' + rowData.id" type="text" class="form-control form-control-lg"></td>
+                      <td><input [mask]="'separator'" OnlyNumber="true" [formControlName]="'valueTarget-data3Amount-' + rowData.id" type="text" class="form-control form-control-lg"></td>
+                      <td><input [mask]="'separator'" OnlyNumber="true" [formControlName]="'valueTarget-data4Amount-' + rowData.id" type="text" class="form-control form-control-lg"></td>
+                      <td><input [mask]="'separator'" OnlyNumber="true" [formControlName]="'valueTarget-data5Amount-' + rowData.id" type="text" class="form-control form-control-lg"></td>
 
-                      <td><input OnlyNumber="true" [formControlName]="'valueTarget-compare1-' + rowData.id" type="text" class="form-control form-control-lg"></td>
-                      <td><input OnlyNumber="true" [formControlName]="'valueTarget-compare2-' + rowData.id" type="text" class="form-control form-control-lg"></td>
-                      <td><input OnlyNumber="true" [formControlName]="'valueTarget-compare3-' + rowData.id" type="text" class="form-control form-control-lg"></td>
+                      <td><input [mask]="'separator'" OnlyNumber="true" [formControlName]="'valueTarget-compare1-' + rowData.id" type="text" class="form-control form-control-lg"></td>
+                      <td><input [mask]="'separator'" OnlyNumber="true" [formControlName]="'valueTarget-compare2-' + rowData.id" type="text" class="form-control form-control-lg"></td>
+                      <td><input [mask]="'separator'" OnlyNumber="true" [formControlName]="'valueTarget-compare3-' + rowData.id" type="text" class="form-control form-control-lg"></td>
                   </tr>
               </ng-template>
           </p-treeTable>
           <p-treeTable
-              *ngIf="planDetail && planDetail.report.reportType == '7'"
+              *ngIf="planDetail && (planDetail.report.reportType == '7' || planDetail.report.reportType == '8')"
               class="p-treetable report report2"
               frozenWidth="300px"
               [scrollable]="true"
@@ -849,47 +849,37 @@
                   >
                     {{ "indicator-target-name" | translate }}
                   </th>
+                  <th class="MainTable_RowHeader YearHeader">
+                    Mã số
+                  </th>
                 </tr>
               </ng-template>
               <ng-template pTemplate="header">
                 <tr>
-                  <th colspan="3" class="MainTable_RowHeader YearHeader">
+                  <th rowspan="2" class="MainTable_RowHeader YearHeader">
+                    Mã số
+                  </th>
+                  <th colspan="5" class="MainTable_RowHeader YearHeader">
+                    Năm trước năm báo cáo
+                  </th>
+                  <th colspan="5" class="MainTable_RowHeader YearHeader">
                     Năm báo cáo
-                  </th>
-                  <th colspan="2" class="MainTable_RowHeader YearHeader">
-                    Năm trước
-                  </th>
-                  <th colspan="3" class="MainTable_RowHeader YearHeader">
-                    Tỷ lệ (%)
                   </th>
                 </tr>
                 <tr>
-                  <th class="MainTable_RowHeader">
-                    {{ "indicator-valuetarget-data1" | translate }}
-                  </th>
-                  <th class="MainTable_RowHeader stripedRow">
-                    {{ "indicator-valuetarget-data2" | translate }}
-                  </th>
-                  <th class="MainTable_RowHeader">
-                    {{ "indicator-valuetarget-data3" | translate }}
-                  </th>
-                  <th class="MainTable_RowHeader stripedRow">
-                    {{ "indicator-valuetarget-data4" | translate }}
-                  </th>
-                  <th class="MainTable_RowHeader">
-                    {{ "indicator-valuetarget-data5" | translate }}
-                  </th>
+                  <th style="width: 240px !important;" class="MainTable_RowHeader">Tổng số</th>
+                  <th style="width: 240px !important;" class="MainTable_RowHeader stripedRow">Mã Nhóm</th>
+                  <th style="width: 240px !important;" class="MainTable_RowHeader">Kim ngạch USD</th>
+                  <th style="width: 240px !important;" class="MainTable_RowHeader stripedRow">Trọng Lượng</th>
+                  <th style="width: 240px !important;" class="MainTable_RowHeader">Số kiện</th>
 
-                  <th class="MainTable_RowHeader stripedRow">
-                    {{ "indicator-valuetarget-compare1" | translate }}
-                  </th>
-                  <th class="MainTable_RowHeader">
-                    {{ "indicator-valuetarget-compare2" | translate }}
-                  </th>
-                  <th class="MainTable_RowHeader stripedRow">
-                    {{ "indicator-valuetarget-compare3" | translate }}
-                  </th>
-                </tr>
+                  <th style="width: 240px !important;" class="MainTable_RowHeader stripedRow">Tổng số</th>
+                  <th style="width: 240px !important;" class="MainTable_RowHeader">Mã Nhóm</th>
+                  <th style="width: 240px !important;" class="MainTable_RowHeader stripedRow">Kim ngạch USD</th>
+                  <th style="width: 240px !important;" class="MainTable_RowHeader">Trọng lượng</th>
+                  <th style="width: 240px !important;" class="MainTable_RowHeader stripedRow">Số kiện</th>
+
+              </tr>
               </ng-template>
               <ng-template
                 pTemplate="frozenbody"
@@ -981,6 +971,36 @@
                       [mask]="'separator'"
                       [formControlName]="
                         'valueTarget-compare3Amount-' + rowData.id
+                      "
+                      type="text"
+                      class="form-control form-control-lg"
+                    />
+                  </td>
+                  <td>
+                    <input
+                      [mask]="'separator'"
+                      [formControlName]="
+                        'valueTarget-compare1-' + rowData.id
+                      "
+                      type="text"
+                      class="form-control form-control-lg"
+                    />
+                  </td>
+                  <td class="stripedRow">
+                    <input
+                      [mask]="'separator'"
+                      [formControlName]="
+                        'valueTarget-compare2-' + rowData.id
+                      "
+                      type="text"
+                      class="form-control form-control-lg"
+                    />
+                  </td>
+                  <td>
+                    <input
+                      [mask]="'separator'"
+                      [formControlName]="
+                        'valueTarget-compare3-' + rowData.id
                       "
                       type="text"
                       class="form-control form-control-lg"

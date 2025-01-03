@@ -1,0 +1,263 @@
+<div class="content-wrapper">
+  <div class="page-header">
+    <h3 class="page-title text-uppercase">
+      <span class="page-title-icon bg-primary text-white mr-2"
+        ><em class="mdi mdi-gauge mdi-18px"></em
+      ></span>
+      {{ 'sidebar-menu-indicators' | translate }}
+    </h3>
+    <nav class="breadcrumb-nav" aria-label="breadcrumb">
+      <ol class="breadcrumb">
+        <li class="breadcrumb-item">
+          <a href="javascript:;" class="cursor-disabled">{{
+            'sidebar-menu-indicators' | translate
+          }}</a>
+        </li>
+
+        <li
+          *ngIf="module == 'planning'"
+          class="breadcrumb-item"
+          aria-current="page"
+        >
+          <a routerLink="/indicators/planning">{{
+            'sidebar-menu-indicators_planning' | translate
+          }}</a>
+        </li>
+        <li
+          *ngIf="module == 'value'"
+          class="breadcrumb-item"
+          aria-current="page"
+        >
+          <a routerLink="/indicators/value-target">{{
+            'sidebar-menu-indicators_valuetarget' | translate
+          }}</a>
+        </li>
+        <li
+          *ngIf="module == 'report'"
+          class="breadcrumb-item"
+          aria-current="page"
+        >
+          <a routerLink="/indicators/report">{{
+            'sidebar-menu-indicators_report' | translate
+          }}</a>
+        </li>
+
+        <li class="breadcrumb-item" aria-current="page">
+          <a
+            routerLink="{{ '/indicators/planning/time/' + planId }}"
+            [queryParams]="{ Module: module }"
+            >{{ 'indicator-time' | translate }}</a
+          >
+        </li>
+        <li class="breadcrumb-item active" aria-current="page">
+          {{ 'indicator-plan_buttonViewReport' | translate }}
+        </li>
+      </ol>
+    </nav>
+  </div>
+  <div class="row">
+    <div class="col-12 stretch-card">
+      <div class="card">
+        <div class="card-body">
+          <div class="detail-page">
+            <div class="title">
+              <button
+                class="btn btn-exit"
+                title="{{ 'global_back' | translate }}"
+                (click)="back()"
+              >
+                <em class="mdi mdi-keyboard-backspace"></em>
+              </button>
+              <span>{{ 'indicator-report' | translate }}</span>
+
+              <!-- <div class="group-right-items row">
+                <button class="btn btn-primary" (click)="printReport()">
+                  <em class="mdi mdi-printer"></em>
+                  {{ 'indicator-report-print' | translate }}
+                </button>
+                <button class="btn btn-primary" (click)="exportExcel()">
+                  <em class="mdi mdi-file-excel"></em>
+                  {{ 'indicator-report-export' | translate }}
+                </button>
+                <button class="btn btn-primary" (click)="exportExcelFull()">
+                  <em class="mdi mdi-file-excel"></em>
+                  {{ 'indicator-report-exportFull' | translate }}
+                </button>
+              </div> -->
+            </div>
+
+            <div #report class="MainReport">
+              <table style="width: 100%; font-style: italic">
+                <tr>
+                  <td style="width: 50%"></td>
+                  <td style="text-align: center; padding-left: 13pt">
+                    Đơn vị báo cáo: Sở Công Thương Tỉnh {{ provinceName }}
+                  </td>
+                </tr>
+                <tr>
+                  <td></td>
+                  <td style="text-align: center">
+                    Đơn vị nhận báo cáo: Cục Xuất nhập khẩu
+                  </td>
+                </tr>
+                <tr>
+                  <td></td>
+                  <td></td>
+                </tr>
+              </table>
+              <br />
+              <h2 style="text-align: center">
+                BÁO CÁO KIM NGẠCH XUẤT KHẨU
+              </h2>
+              <h3 style="text-align: center">
+                Tháng {{ this.month }} năm {{ this.year }}
+              </h3>
+
+              <table class="MainTable" style="width: 100%">
+                <tr class="MainTable_Header">
+                  <td rowspan="2">TT</td>
+                  <td rowspan="2">Chỉ tiêu</td>
+                  <td rowspan="2">Mã số</td>
+                  <td colspan="5">Năm trước năm báo cáo</td>
+                  <td colspan="5">Năm báo cáo</td>
+                </tr>
+                <tr class="MainTable_Header">
+                  <td>Tổng số</td>
+                  <td>Mã Nhóm</td>
+                  <td>Kim ngạch USD</td>
+                  <td>Trọng Lượng</td>
+                  <td>Số kiện</td>
+                  <td>Tổng số</td>
+                  <td>Mã Nhóm</td>
+                  <td>Kim ngạch USD</td>
+                  <td>Trọng lượng</td>
+                  <td>Số kiện</td>
+                </tr>
+                <tr class="MainTable_SubHeader">
+                  <td>A</td>
+                  <td>B</td>
+                  <td>C</td>
+                  <td>1=3+4+5</td>
+                  <td>2</td>
+                  <td>3</td>
+                  <td>4</td>
+                  <td>5</td>
+                  <td>6=8+9+10</td>
+                  <td>7</td>
+                  <td>8</td>
+                  <td>9</td>
+                  <td>10</td>
+                </tr>
+                <ng-container
+                  *ngFor="let vl of currentValueModel; let i = index"
+                >
+                  <tr class="MainTable_Row">
+                    <td>{{ i + 1 }}</td>
+                    <td class="MainTable_RowName" *ngIf="vl.parentId">
+                      {{ vl.name }}
+                    </td>
+                    <td class="MainTable_RowName" *ngIf="!vl.parentId">
+                      <strong>{{ vl.name }}</strong>
+                    </td>
+                    <td *ngIf="currentValueModel">
+                      {{ currentValueModel[i].data1Amount }}
+                    </td>
+                    <td *ngIf="currentValueModel">
+                      {{ currentValueModel[i].data2Amount }}
+                    </td>
+                    <td *ngIf="currentValueModel">
+                      {{ currentValueModel[i].data3Amount }}
+                    </td>
+                    <td *ngIf="currentValueModel">
+                      {{ currentValueModel[i].data4Amount }}
+                    </td>
+                    <td *ngIf="currentValueModel">
+                      {{ currentValueModel[i].data5Amount }}
+                    </td>
+
+                    <td *ngIf="currentValueModel">
+                      {{ currentValueModel[i].compare1Amount }}
+                    </td>
+                    <td *ngIf="currentValueModel">
+                      {{ currentValueModel[i].compare2Amount }}
+                    </td>
+                    <td *ngIf="currentValueModel">
+                      {{ currentValueModel[i].compare3Amount }}
+                    </td>
+                    <td *ngIf="currentValueModel">
+                      {{ currentValueModel[i].compare1 }}
+                    </td>
+                    <td *ngIf="currentValueModel">
+                      {{ currentValueModel[i].compare2 }}
+                    </td>
+                    <td *ngIf="currentValueModel">
+                      {{ currentValueModel[i].compare3 }}
+                    </td>
+                  </tr>
+                </ng-container>
+              </table>
+
+              <br /><br />
+
+              <table style="width: 100%">
+                <tr>
+                  <td style="text-align: center; font-size: 13pt">
+                    &nbsp; &nbsp; &nbsp; &nbsp; &nbsp;
+                  </td>
+                  <td style="text-align: center; font-size: 13pt">
+                    &nbsp; &nbsp; &nbsp; &nbsp; &nbsp;
+                  </td>
+                  <td style="text-align: center; font-size: 13pt">
+                    ..., ngày ... tháng ... năm ...
+                  </td>
+                </tr>
+                <tr>
+                  <td style="text-align: center; font-size: 13pt">
+                    <strong>Người lập biểu</strong>
+                  </td>
+                  <td style="text-align: center; font-size: 13pt">
+                    <strong>Người kiểm tra biểu</strong>
+                  </td>
+                  <td style="text-align: center; font-size: 13pt">
+                    <strong>Thủ trưởng đơn vị</strong>
+                  </td>
+                </tr>
+                <tr>
+                  <td style="text-align: center; font-size: 13pt">
+                    (Ký, họ và tên)
+                  </td>
+                  <td style="text-align: center; font-size: 13pt">
+                    (Ký, họ và tên)
+                  </td>
+                  <td style="text-align: center; font-size: 13pt">
+                    (Ký, họ và tên, đóng dấu)
+                  </td>
+                </tr>
+                <tr>
+                  <td>&nbsp;</td>
+                  <td>&nbsp;</td>
+                  <td>&nbsp;</td>
+                </tr>
+                <tr>
+                  <td>&nbsp;</td>
+                  <td>&nbsp;</td>
+                  <td>&nbsp;</td>
+                </tr>
+                <tr>
+                  <td>&nbsp;</td>
+                  <td>&nbsp;</td>
+                  <td>&nbsp;</td>
+                </tr>
+                <tr>
+                  <td>&nbsp;</td>
+                  <td>&nbsp;</td>
+                  <td>&nbsp;</td>
+                </tr>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
