@@ -70,7 +70,7 @@
               </button>
               <span>{{ 'indicator-report' | translate }}</span>
 
-              <div class="group-right-items row">
+              <!-- <div class="group-right-items row">
                 <button class="btn btn-primary" (click)="printReport()">
                   <em class="mdi mdi-printer"></em>
                   {{ 'indicator-report-print' | translate }}
@@ -83,25 +83,25 @@
                   <em class="mdi mdi-file-excel"></em>
                   {{ 'indicator-report-exportFull' | translate }}
                 </button>
-              </div>
+              </div> -->
             </div>
 
             <div #report class="MainReport">
               <table style="width: 100%; font-style: italic">
                 <tr>
-                  <td style="width: 50%">Biểu số 06/SCT-BCT</td>
+                  <td style="width: 50%"></td>
                   <td style="text-align: center; padding-left: 13pt">
                     Đơn vị báo cáo: Sở Công Thương Tỉnh {{ provinceName }}
                   </td>
                 </tr>
                 <tr>
-                  <td>Ban hành kèm theo Thông tư số 41/2016/TT-BCT</td>
+                  <td></td>
                   <td style="text-align: center">
                     Đơn vị nhận báo cáo: Cục Xuất nhập khẩu
                   </td>
                 </tr>
                 <tr>
-                  <td>Ngày nhận báo cáo: Ngày 29 hàng tháng</td>
+                  <td></td>
                   <td></td>
                 </tr>
               </table>
@@ -117,43 +117,36 @@
                 <tr class="MainTable_Header">
                   <td rowspan="2">TT</td>
                   <td rowspan="2">Chỉ tiêu</td>
-                  <td colspan="3">Năm báo cáo</td>
-                  <td colspan="2">Năm trước</td>
-                  <td colspan="3">Tỷ lệ (%)</td>
+                  <td rowspan="2">Mã số</td>
+                  <td colspan="5">Năm trước năm báo cáo</td>
+                  <td colspan="5">Năm báo cáo</td>
                 </tr>
                 <tr class="MainTable_Header">
-                  <td style="min-width: 80px">Thực hiện tháng trước</td>
-                  <td style="min-width: 80px">Ước tính tháng báo cáo</td>
-                  <td style="min-width: 80px">
-                    Cộng dồn từ đầu năm đến cuối tháng báo cáo
-                  </td>
-                  <td style="min-width: 80px">Thực hiện tháng báo cáo</td>
-                  <td style="min-width: 80px">
-                    Cộng dồn từ đầu năm đến cuối tháng báo cáo
-                  </td>
-                  <td style="min-width: 80px">
-                    Ước tính tháng báo cáo so với thực hiện tháng trước
-                  </td>
-                  <td style="min-width: 80px">
-                    Ước tính tháng báo cáo so với thực hiện tháng cùng kỳ năm
-                    trước
-                  </td>
-                  <td style="min-width: 80px">
-                    Lũy kế đến cuối tháng báo cáo so với cộng dồn cùng kỳ năm
-                    trước
-                  </td>
+                  <td>Tổng số</td>
+                  <td>Mã Nhóm</td>
+                  <td>Kim ngạch USD</td>
+                  <td>Trọng Lượng</td>
+                  <td>Số kiện</td>
+                  <td>Tổng số</td>
+                  <td>Mã Nhóm</td>
+                  <td>Kim ngạch USD</td>
+                  <td>Trọng lượng</td>
+                  <td>Số kiện</td>
                 </tr>
                 <tr class="MainTable_SubHeader">
                   <td>A</td>
                   <td>B</td>
-                  <td>1</td>
+                  <td>C</td>
+                  <td>1=3+4+5</td>
                   <td>2</td>
                   <td>3</td>
                   <td>4</td>
                   <td>5</td>
-                  <td>6=2/1</td>
-                  <td>7=2/4</td>
-                  <td>8=3/5</td>
+                  <td>6=8+9+10</td>
+                  <td>7</td>
+                  <td>8</td>
+                  <td>9</td>
+                  <td>10</td>
                 </tr>
                 <ng-container
                   *ngFor="let vl of currentValueModel; let i = index"
@@ -166,11 +159,6 @@
                     <td class="MainTable_RowName" *ngIf="!vl.parentId">
                       <strong>{{ vl.name }}</strong>
                     </td>
-                    <td>
-                      {{ vl.valueUnitName }}
-                    </td>
-                    <td>{{ vl.code }}</td>
-
                     <td *ngIf="currentValueModel">
                       {{ currentValueModel[i].data1Amount }}
                     </td>
@@ -195,6 +183,15 @@
                     </td>
                     <td *ngIf="currentValueModel">
                       {{ currentValueModel[i].compare3Amount }}
+                    </td>
+                    <td *ngIf="currentValueModel">
+                      {{ currentValueModel[i].compare1 }}
+                    </td>
+                    <td *ngIf="currentValueModel">
+                      {{ currentValueModel[i].compare2 }}
+                    </td>
+                    <td *ngIf="currentValueModel">
+                      {{ currentValueModel[i].compare3 }}
                     </td>
                   </tr>
                 </ng-container>

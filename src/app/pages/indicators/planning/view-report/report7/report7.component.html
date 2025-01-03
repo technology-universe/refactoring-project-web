@@ -1,115 +1,124 @@
 <div class="content-wrapper">
-    <div class="page-header">
-        <h3 class="page-title text-uppercase">
-            <span class="page-title-icon bg-primary text-white mr-2"><em class="mdi mdi-gauge mdi-18px"></em></span>
-            {{'sidebar-menu-indicators' | translate}}
-        </h3>
-        <nav class="breadcrumb-nav" aria-label="breadcrumb">
-            <ol class="breadcrumb">
-                <li class="breadcrumb-item"><a href="javascript:;" class="cursor-disabled">{{'sidebar-menu-indicators' | translate}}</a></li>
+  <div class="page-header">
+      <h3 class="page-title text-uppercase">
+          <span class="page-title-icon bg-primary text-white mr-2"><em class="mdi mdi-gauge mdi-18px"></em></span>
+          {{'sidebar-menu-indicators' | translate}}
+      </h3>
+      <nav class="breadcrumb-nav" aria-label="breadcrumb">
+          <ol class="breadcrumb">
+              <li class="breadcrumb-item"><a href="javascript:;" class="cursor-disabled">{{'sidebar-menu-indicators' | translate}}</a></li>
 
-                <li *ngIf="module == 'planning'" class="breadcrumb-item" aria-current="page"><a routerLink="/indicators/planning">{{'sidebar-menu-indicators_planning' | translate}}</a></li>
-                <li *ngIf="module == 'value'" class="breadcrumb-item" aria-current="page"><a routerLink="/indicators/value-target">{{'sidebar-menu-indicators_valuetarget' | translate}}</a></li>
-                <li *ngIf="module == 'report'" class="breadcrumb-item" aria-current="page"><a routerLink="/indicators/report">{{'sidebar-menu-indicators_report' | translate}}</a></li>
+              <li *ngIf="module == 'planning'" class="breadcrumb-item" aria-current="page"><a routerLink="/indicators/planning">{{'sidebar-menu-indicators_planning' | translate}}</a></li>
+              <li *ngIf="module == 'value'" class="breadcrumb-item" aria-current="page"><a routerLink="/indicators/value-target">{{'sidebar-menu-indicators_valuetarget' | translate}}</a></li>
+              <li *ngIf="module == 'report'" class="breadcrumb-item" aria-current="page"><a routerLink="/indicators/report">{{'sidebar-menu-indicators_report' | translate}}</a></li>
 
-                <li class="breadcrumb-item" aria-current="page"><a routerLink="{{'/indicators/planning/time/' + planId}}" [queryParams]="{Module: module}">{{'indicator-time' | translate}}</a></li>
-                <li class="breadcrumb-item active" aria-current="page">{{'indicator-plan_buttonViewData' | translate}}</li>
-            </ol>
-        </nav>
-    </div>
-    <div class="row">
-        <div class="col-12 stretch-card">
-            <div class="card">
-                <div class="card-body">
-                    <div class="detail-page">
-                        <div class="title">
-                            <button class="btn btn-exit" title="{{'global_back' | translate}}" (click)="back()"><em class="mdi mdi-keyboard-backspace"></em></button>
-                            <span>{{'indicator-valuetarget' | translate}}</span>
+              <li class="breadcrumb-item" aria-current="page"><a routerLink="{{'/indicators/planning/time/' + planId}}" [queryParams]="{Module: module}">{{'indicator-time' | translate}}</a></li>
+              <li class="breadcrumb-item active" aria-current="page">{{'indicator-plan_buttonViewData' | translate}}</li>
+          </ol>
+      </nav>
+  </div>
+  <div class="row">
+      <div class="col-12 stretch-card">
+          <div class="card">
+              <div class="card-body">
+                  <div class="detail-page">
+                      <div class="title">
+                          <button class="btn btn-exit" title="{{'global_back' | translate}}" (click)="back()"><em class="mdi mdi-keyboard-backspace"></em></button>
+                          <span>{{'indicator-valuetarget' | translate}}</span>
 
-                            <div class="group-right-items row">
-                                <button class="btn btn-primary" (click)="openForecastModal()"><em class="mdi mdi-chart-line"></em> Dự báo năm</button>
+                          <!-- <div class="group-right-items row">
+                              <button class="btn btn-primary" (click)="openForecastModal()"><em class="mdi mdi-chart-line"></em> Dự báo năm</button>
 
-                                <button class="btn btn-primary" (click)="exportExcel()"><em class="mdi mdi-file-excel"></em> {{"indicator-report-export" | translate}}</button>
-                                <button class="btn btn-primary" (click)="exportExcelFull()"><em class="mdi mdi-file-excel"></em> {{"indicator-report-exportFull" | translate}}</button>
-                            </div>
-                        </div>
+                              <button class="btn btn-primary" (click)="exportExcel()"><em class="mdi mdi-file-excel"></em> {{"indicator-report-export" | translate}}</button>
+                              <button class="btn btn-primary" (click)="exportExcelFull()"><em class="mdi mdi-file-excel"></em> {{"indicator-report-exportFull" | translate}}</button>
+                          </div> -->
+                      </div>
 
-                        <p-treeTable [scrollable]="true" [scrollHeight]="'calc(100vh - 21rem)'" [value]="treeNodes" [lazy]="true" [loading]="loading" [resizableColumns]="true" [autoLayout]="true" columnResizeMode="expand" styleClass="p-treetable-sm" class="p-treetable" [style]="{'min-width':'100%'}">
-                            <ng-template pTemplate="colgroup" let-columns>
-                                <colgroup>
-                                    <col style="width:150px">
-                                    <col style="width:150px">
-                                    <col style="width:150px">
-                                    <col style="width:150px">
-                                    <col style="width:150px">
-                                    <col style="width:150px">
-                                    <col style="width:150px">
-                                    <col style="width:150px">
-                                    <col style="width:150px">
-                                </colgroup>
-                            </ng-template>
-                            <ng-template pTemplate="header">
-                                <tr>
-                                    <th rowspan="2" style="text-align: center; border-bottom: 1px solid #e9ecef !important;">{{'indicator-target-name' | translate}}</th>
-                                    <th colspan="2" class="MainTable_RowHeader">Năm báo cáo ({{valueUnitName}})</th>
-                                    <th colspan="3" class="MainTable_RowHeader">Năm trước ({{valueUnitName}})</th>
-                                    <th colspan="3" class="MainTable_RowHeader">Tỷ lệ (%)</th>
-                                </tr>
-                                <tr>
-                                    <th class="MainTable_RowHeader">Thực hiện tháng trước</th>
-                                    <th class="MainTable_RowHeader">Ước tính tháng báo cáo</th>
-                                    <th class="MainTable_RowHeader">Cộng dồn từ đầu năm đến cuối tháng báo cáo</th>
-                                    <th class="MainTable_RowHeader">Thực hiện tháng báo cáo</th>
-                                    <th class="MainTable_RowHeader">Cộng dồn từ đầu năm đến cuối tháng báo cáo</th>
-                                    <th class="MainTable_RowHeader">Ước tính tháng báo cáo so với thực hiện tháng trước (%)</th>
-                                    <th class="MainTable_RowHeader">Ước tính tháng báo cáo so với thực hiện tháng cùng kỳ năm trước (%)</th>
-                                    <th class="MainTable_RowHeader">Cộng dồn từ đầu năm đến cuối tháng báo cáo so với cùng kỳ năm trước (%)</th>
-                                </tr>
+                      <p-treeTable [scrollable]="true" [scrollHeight]="'calc(100vh - 21rem)'" [value]="treeNodes" [lazy]="true" [loading]="loading" [resizableColumns]="true" [autoLayout]="true" columnResizeMode="expand" styleClass="p-treetable-sm" class="p-treetable" [style]="{'min-width':'100%'}">
+                          <ng-template pTemplate="colgroup" let-columns>
+                              <colgroup>
+                                  <col style="width:150px">
+                                  <col style="width:150px">
+                                  <col style="width:150px">
+                                  <col style="width:150px">
+                                  <col style="width:150px">
+                                  <col style="width:150px">
+                                  <col style="width:150px">
+                                  <col style="width:150px">
+                                  <col style="width:150px">
+                                  <col style="width:150px">
+                                  <col style="width:150px">
+                                  <col style="width:150px">
+                              </colgroup>
+                          </ng-template>
+                          <ng-template pTemplate="header">
+                              <tr>
+                                  <th rowspan="2" style="text-align: center; border-bottom: 1px solid #e9ecef !important;">{{'indicator-target-name' | translate}}</th>
+                                  <th rowspan="2" class="MainTable_RowHeader">Mã số</th>
+                                  <th colspan="5" class="MainTable_RowHeader">Năm trước năm báo cáo</th>
+                                  <th colspan="5" class="MainTable_RowHeader">Năm báo cáo</th>
+                              </tr>
+                              <tr>
+                                  <th class="MainTable_RowHeader">Tổng số</th>
+                                  <th class="MainTable_RowHeader">Mã Nhóm</th>
+                                  <th class="MainTable_RowHeader">Kim ngạch USD</th>
+                                  <th class="MainTable_RowHeader">Trọng Lượng</th>
+                                  <th class="MainTable_RowHeader">Số kiện</th>
 
-                            </ng-template>
-                            <ng-template pTemplate="body" let-rowNode let-rowData="rowData">
-                                <tr [ttRow]="rowNode" [ttSelectableRow]="rowNode">
-                                    <td>
-                                        <p-treeTableToggler [rowNode]="rowNode"></p-treeTableToggler>
+                                  <th class="MainTable_RowHeader">Tổng số</th>
+                                  <th class="MainTable_RowHeader">Mã Nhóm</th>
+                                  <th class="MainTable_RowHeader">Kim ngạch USD</th>
+                                  <th class="MainTable_RowHeader">Trọng lượng</th>
+                                  <th class="MainTable_RowHeader">Số kiện</th>
+                              </tr>
 
-                                        <img
-                                          *ngIf="rowData?.iconPath"
-                                          class="targetIcon"
-                                          [src]="rowData?.iconPath"
-                                          alt="{{ rowData?.description }}"
-                                        />
-                                        <img
-                                          *ngIf="!rowData?.iconPath && rowData.iconId"
-                                          class="targetIcon"
-                                          src="{{ apiUrl + folder + rowData?.iconId }}"
-                                          alt="{{ rowData?.description }}"
-                                        />
-                                        <!-- <img *ngIf="rowData.iconId" class="targetIcon" src="{{apiUrl + folder + rowData.iconId}}" alt="{{rowData.name}}"> -->
-                                        <img *ngIf="!rowData?.iconPath && !rowData.iconId" class="targetIcon" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" alt="{{rowData.name}}">
-                                        {{rowData.name}}
+                          </ng-template>
+                          <ng-template pTemplate="body" let-rowNode let-rowData="rowData">
+                              <tr [ttRow]="rowNode" [ttSelectableRow]="rowNode">
+                                  <td>
+                                      <p-treeTableToggler [rowNode]="rowNode"></p-treeTableToggler>
 
-                                        <!-- <img *ngIf="rowData.iconId" class="targetIcon" src="{{apiUrl + folder + rowData.iconId}}" alt="{{rowData.name}}">
-                                        <img *ngIf="!rowData.iconId" class="targetIcon" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" alt="{{rowData.name}}">
-                                        {{rowData.name}} -->
-                                    </td>
-                                    <td class="MainTable_RowData">{{rowData.data1Amount}}</td>
-                                    <td class="MainTable_RowData">{{rowData.data2Amount}}</td>
-                                    <td class="MainTable_RowData">{{rowData.data3Amount}}</td>
-                                    <td class="MainTable_RowData">{{rowData.data4Amount}}</td>
-                                    <td class="MainTable_RowData">{{rowData.data5Amount}}</td>
+                                      <img
+                                        *ngIf="rowData?.iconPath"
+                                        class="targetIcon"
+                                        [src]="rowData?.iconPath"
+                                        alt="{{ rowData?.description }}"
+                                      />
+                                      <img
+                                        *ngIf="!rowData?.iconPath && rowData.iconId"
+                                        class="targetIcon"
+                                        src="{{ apiUrl + folder + rowData?.iconId }}"
+                                        alt="{{ rowData?.description }}"
+                                      />
+                                      <!-- <img *ngIf="rowData.iconId" class="targetIcon" src="{{apiUrl + folder + rowData.iconId}}" alt="{{rowData.name}}"> -->
+                                      <img *ngIf="!rowData?.iconPath && !rowData.iconId" class="targetIcon" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" alt="{{rowData.name}}">
+                                      {{rowData.name}}
 
-                                    <td class="MainTable_RowData">{{rowData.compare1Amount}}</td>
-                                    <td class="MainTable_RowData">{{rowData.compare2Amount}}</td>
-                                    <td class="MainTable_RowData">{{rowData.compare3Amount}}</td>
-                                </tr>
-                            </ng-template>
-                        </p-treeTable>
+                                      <!-- <img *ngIf="rowData.iconId" class="targetIcon" src="{{apiUrl + folder + rowData.iconId}}" alt="{{rowData.name}}">
+                                      <img *ngIf="!rowData.iconId" class="targetIcon" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" alt="{{rowData.name}}">
+                                      {{rowData.name}} -->
+                                  </td>
+                                  <td class="MainTable_RowData">{{rowData.data1Amount}}</td>
+                                  <td class="MainTable_RowData">{{rowData.data2Amount}}</td>
+                                  <td class="MainTable_RowData">{{rowData.data3Amount}}</td>
+                                  <td class="MainTable_RowData">{{rowData.data4Amount}}</td>
+                                  <td class="MainTable_RowData">{{rowData.data5Amount}}</td>
 
-                    </div>
-                </div>
-            </div>
-        </div>
-    </div>
+                                  <td class="MainTable_RowData">{{rowData.compare1Amount}}</td>
+                                  <td class="MainTable_RowData">{{rowData.compare2Amount}}</td>
+                                  <td class="MainTable_RowData">{{rowData.compare3Amount}}</td>
+                                  <td class="MainTable_RowData">{{rowData.compare1}}</td>
+                                  <td class="MainTable_RowData">{{rowData.compare2}}</td>
+                                  <td class="MainTable_RowData">{{rowData.compare3}}</td>
+                              </tr>
+                          </ng-template>
+                      </p-treeTable>
+
+                  </div>
+              </div>
+          </div>
+      </div>
+  </div>
 </div>
 
 <app-planning-forecast-modal #PlanningForecastModal></app-planning-forecast-modal>
