@@ -442,10 +442,11 @@ export class AddDataComponent implements OnInit {
         return Number(src.toFixed(10));
     }
     setDefaultTimeId(): void {
-      const matchingTime = this.times.find(time => time.name === `Cả năm ${this.planDetail.year}`);
-      if (matchingTime) {
-        this.actionFormGroup.get('timeId')?.setValue(matchingTime.id);
-      }
+        if (this.planDetail.reportId !== '6') return;
+        const matchingTime = this.times.find(time => time.name === `Cả năm ${this.planDetail.year}`);
+        if (matchingTime) {
+            this.actionFormGroup.get('timeId')?.setValue(matchingTime.id);
+        }
     }
     async submitCreateData($event) {
         this.creaetDataModal.close();
