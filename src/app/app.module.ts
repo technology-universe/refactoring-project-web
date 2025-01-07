@@ -24,6 +24,7 @@ import {
 import { NgIdleModule } from '@ng-idle/core';
 import { IConfig, NgxMaskModule } from 'ngx-mask';
 import { ParameterInterceptorProvider } from './core/interceptor/parameter-config.intercept';
+import { isBNH } from './core/lib/check-province-code';
 
 @Injectable()
 export class CustomTranslateLoader implements TranslateLoader {
@@ -37,9 +38,9 @@ export class CustomTranslateLoader implements TranslateLoader {
 
 const maskConfig: Partial<IConfig> = {
   allowNegativeNumbers: true,
-  thousandSeparator: '.',
-  decimalMarker: ',',
-  separatorLimit: '1000000000000000'
+  thousandSeparator: isBNH ? ',' : '.',
+  decimalMarker: isBNH ? '.' : ',',
+  separatorLimit: '1000000000000000',
 };
 
 @NgModule({
