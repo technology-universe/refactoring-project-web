@@ -51,7 +51,7 @@ export class AutoFormRegex {
     }
   }
 
-  public static TextValidate(value, maxSize?: number, minSize?: number){ 
+  public static TextValidate(value, maxSize?: number, minSize?: number){
     if (!value) return null;
     else {
       //check max-min size
@@ -73,7 +73,7 @@ export class AutoFormRegex {
 
   public static URLValidate(value){
     if (!value) return;
-    
+
     const errorMessage = ' phải là chuỗi kiểu đường dẫn URL!';
     try {
       const url = new URL(value);
@@ -83,7 +83,7 @@ export class AutoFormRegex {
     }
   }
 
-  public static UuidValidate(value){ 
+  public static UuidValidate(value){
     if (!value) return null;
     else {
       const isValid = uuidValidate(value);
@@ -92,7 +92,7 @@ export class AutoFormRegex {
     }
   }
 
-  public static CodeValidate(value, maxSize?: number, minSize?: number){ 
+  public static CodeValidate(value, maxSize?: number, minSize?: number){
     if (!value) return null;
     else {
       //check max-min size
@@ -112,7 +112,7 @@ export class AutoFormRegex {
     }
   }
 
-  public static MailValidate(value, maxSize?: number, minSize?: number){ 
+  public static MailValidate(value, maxSize?: number, minSize?: number){
     if (!value) return null;
     else {
       //check max-min size
@@ -132,7 +132,7 @@ export class AutoFormRegex {
     }
   }
 
-  public static PhoneValidate(value, maxSize?: number, minSize?: number){ 
+  public static PhoneValidate(value, maxSize?: number, minSize?: number){
     if (!value) return null;
     else {
       // //check max-min size
@@ -153,7 +153,7 @@ export class AutoFormRegex {
     }
   }
 
-  public static HexColorValidate(value, maxSize?: number, minSize?: number){ 
+  public static HexColorValidate(value, maxSize?: number, minSize?: number){
     if (!value) return null;
     else {
       let pattern = new RegExp(/^#([0-9a-f]{6}|[0-9a-f]{3})$/);
@@ -165,20 +165,25 @@ export class AutoFormRegex {
     }
   }
 
-  public static DateValidate(value){ 
+  public static DateValidate(value: string) {
     if (!value) return null;
-    else {
-      //validate regex
-      let pattern = new RegExp(/([12]\d{3}-(0[1-9]|1[0-2])-(0[1-9]|[12]\d|3[01]))/);
-      let valid =  pattern.test(value);
-      if (!valid) {
-        return  " không hợp lệ.";
-      }
-      return null;
+
+    let pattern = new RegExp(/^(?!0)\d{4}-(0[1-9]|1[0-2])-(0[1-9]|[12]\d|3[01])$/);
+    if (!pattern.test(value)) {
+        return " không hợp lệ (Năm gồm 4 chữ số từ 1 đến 9).";
     }
+
+    let [year, month, day] = value.split("-").map(Number);
+    let date = new Date(year, month - 1, day);
+
+    if (date.getFullYear() !== year || date.getMonth() + 1 !== month || date.getDate() !== day) {
+        return " không hợp lệ (Năm gồm 4 chữ số từ 1 đến 9).";
+    }
+
+    return null;
   }
 
-  public static IntegerValidate(value, maxValue?: string, minValue?: string){ 
+  public static IntegerValidate(value, maxValue?: string, minValue?: string){
     if (!value) return null;
     else {
       //check max-min size
@@ -198,7 +203,7 @@ export class AutoFormRegex {
     }
   }
 
-  public static DecimalValidate(value, maxValue?: string, minValue?: string){ 
+  public static DecimalValidate(value, maxValue?: string, minValue?: string){
     if (!value) return null;
     else {
       //check max-min size
