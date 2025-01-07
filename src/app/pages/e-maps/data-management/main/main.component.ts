@@ -2260,6 +2260,11 @@ export class MainComponent implements AfterViewInit {
           if (callback instanceof Function) callback();
 
           const result = rs as ApiReturnModel;
+          if (result.code !== 0) {
+            this._toastrService.error(result.message);
+            return;
+          }
+
           if (!this._authService.checkInvalidResponse(result)) {
             this._exportResultModalComponent.open(
               excelFileData,

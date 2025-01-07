@@ -240,6 +240,12 @@ export class PublicReportFormComponent implements OnInit {
       .subscribe(
         (rs) => {
           let result = rs as ApiReturnModel;
+
+          if (result.code !== 0) {
+            this.toast.error(result.message);
+            return;
+          }
+
           if (!this.authService.checkInvalidResponse(result)) {
             this._resultModal.open(this.excelFileData, result.data);
             this.isDisabledPublic = false;

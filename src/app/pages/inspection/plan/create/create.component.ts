@@ -598,17 +598,19 @@ export class CreateComponent implements OnInit {
     formData.append('File', file);
     this.planService.importExcelPlan(formData).subscribe(
       (response) => {
-        const result = response as ApiReturnModel;        
-        this._exportResultModalComponent.openExceptColumns(
-          this.excelFileData,
-          result.data,
-          ['#'],
-          1
-        );
+        const result = response as ApiReturnModel;
         if (result.code == 0) {
           this.toast.success(
             this.translate.instant('inspection-plan-import-excel_success')
           );
+          
+          this._exportResultModalComponent.openExceptColumns(
+            this.excelFileData,
+            result.data,
+            ['#'],
+            1
+          );
+
           this.back();
         } else {
           if (!this.authService.checkInvalidResponse(result))
