@@ -24,6 +24,7 @@ export class PlanningTimeComponent implements OnInit {
 	planId: string;
 	planDetail: PlanModel;
 
+	year: string = '';
 	times: TimeModel[] = [];
 
 	page: number = 1;
@@ -62,6 +63,10 @@ export class PlanningTimeComponent implements OnInit {
 
 		this.activatedRoute.params.subscribe(params => {
 			this.planId = params.id;
+		});
+
+		this.activatedRoute.queryParams.subscribe(params => {
+				this.year = params['year'];
 		});
 
 		if (this.module == "report") { this.allowEdit = false } else { this.allowEdit = true }
@@ -109,11 +114,11 @@ export class PlanningTimeComponent implements OnInit {
 	}
 
 	create() {
-		this.router.navigate(['indicators/' + this.module + '/add-data', this.planId], { queryParams: { Module: this.module } });
+		this.router.navigate(['indicators/' + this.module + '/add-data', this.planId], { queryParams: { Module: this.module, year: this.year } });
 	}
 
 	edit(id: string) {
-		this.router.navigate(['indicators/' + this.module + '/add-data', this.planId], { queryParams: { TimeId: id } });
+		this.router.navigate(['indicators/' + this.module + '/add-data', this.planId], { queryParams: { TimeId: id, year: this.year } });
 	}
 
 	delete(id: string) {

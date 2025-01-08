@@ -28,6 +28,7 @@ import { PlanForecastService } from '../../shared/services/plan-forecast.service
 })
 export class AddDataComponent implements OnInit {
 
+    year: string = '';
     planId: string;
     planDetail: PlanModel;
     timeId: string;
@@ -82,6 +83,7 @@ export class AddDataComponent implements OnInit {
 
         this.activatedRoute.queryParams.subscribe(params => {
             this.timeId = params['TimeId'];
+            this.year = params['year'];
         });
 
         if (this.timeId) { this.isCreatePage = false; } else { this.isCreatePage = true; }
@@ -199,7 +201,8 @@ export class AddDataComponent implements OnInit {
 
     async loadTime() {
         try {
-            const result = <ApiReturnModel>await this.timeService.getList().toPromise();
+            const result = <ApiReturnModel>await this.timeService.search('', '', '', '', this.year ?? '', '').toPromise();
+            // const result = <ApiReturnModel>await this.timeService.getList().toPromise();
             if (result.code == 0) {
                 this.times = result.data.filter(x => x.show == "1");
 
@@ -299,7 +302,7 @@ export class AddDataComponent implements OnInit {
     }
 
     back() {
-        this.router.navigate(['indicators/' + this.module + '/time', this.planId], { queryParams: { } });
+        this.router.navigate(['indicators/' + this.module + '/time', this.planId], { queryParams: { year: this.year } });
     }
 
     async saveData() {
