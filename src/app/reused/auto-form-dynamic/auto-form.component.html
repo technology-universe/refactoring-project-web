@@ -109,6 +109,7 @@
             (ngModelChange)="onChangeInput()"
             type="date"
             class="form-control mb-2 pt-0 pb-0"
+            (keydown)="false"
           />
           <input
             *ngIf="item.value.componentUi === 'Calendar(DateTime)'"
@@ -117,6 +118,7 @@
             (ngModelChange)="onChangeInput()"
             type="datetime-local"
             class="form-control mb-2 pt-0 pb-0"
+            (keydown)="false"
           />
           <input
             *ngIf="item.value.componentUi === 'Calendar(Time)'"
@@ -125,6 +127,7 @@
             (ngModelChange)="onChangeInput()"
             type="time"
             class="form-control mb-2 pt-0 pb-0"
+            (keydown)="false"
           />
           <div
             *ngIf="item.value.componentUi === 'ColorPicker'"
