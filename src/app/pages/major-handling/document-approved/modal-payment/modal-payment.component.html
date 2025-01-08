@@ -27,7 +27,7 @@
                 translate}}: <span class="red">*</span></label>
             <div class="col-lg-8 col-md-7 boxInput">
                 <input type="text" class="form-control form-control-lg" name="money"
-                    placeholder="{{'doc-management-money' | translate}}" [ngModel]="money | number : '1.0-10'" (ngModelChange)="money = $event" [mask]="'separator'">
+                    placeholder="{{'doc-management-money' | translate}}" [ngModel]="money" (ngModelChange)="money = $event" [mask]="'separator'">
             </div>
         </div>
         <div class="row mb-1 pt-0 pb-0">

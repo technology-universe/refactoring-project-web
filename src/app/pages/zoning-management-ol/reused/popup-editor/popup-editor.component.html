@@ -47,7 +47,7 @@
                                 <input *ngIf="item.value.type == 'string'" type="text" [(ngModel)]="item.value.value"
                                     class="form-control mb-2">
                                 <input *ngIf="item.value.type == 'double' || item.value.type == 'int'"
-                                    [ngModel]="item.value.value | number : '1.0-10'" (ngModelChange)="item.value.value = $event" type="text" class="form-control mb-2" [mask]="'separator'">
+                                    [ngModel]="item.value.value" (ngModelChange)="item.value.value = $event" type="text" class="form-control mb-2" [mask]="'separator'">
                                 <input *ngIf="item.value.type == 'Date'" [(ngModel)]="item.value.value" type="date"
                                     class="form-control mb-2">
                                 <input *ngIf="item.value.type == 'DateTime'" [(ngModel)]="item.value.value"
@@ -111,7 +111,7 @@
                                 <input *ngIf="item.value.type == 'string' && item.value.componentUi !== 'PopupExtend'"
                                     type="text" [(ngModel)]="item.value.value" class="form-control mb-2">
                                 <input *ngIf="item.value.type == 'double' || item.value.type == 'int'"
-                                    [ngModel]="item.value.value | number : '1.0-10'" (ngModelChange)="item.value.value = $event" type="text" class="form-control mb-2" [mask]="'separator'">
+                                    [ngModel]="item.value.value" (ngModelChange)="item.value.value = $event" type="text" class="form-control mb-2" [mask]="'separator'">
                                 <input *ngIf="item.value.type == 'Date'" [(ngModel)]="item.value.value" type="date"
                                     class="form-control mb-2">
                                 <input *ngIf="item.value.type == 'DateTime'" [(ngModel)]="item.value.value"

@@ -167,7 +167,7 @@
                           [disabled]="
                             !isCreatePopup && item.value.preventEdit == 1
                           "
-                          [ngModel]="item.value.value | number : '1.0-10'"
+                          [ngModel]="item.value.value"
                           (ngModelChange)="item.value.value = $event"
                           type="text"
                           class="form-control mb-2"
@@ -463,7 +463,7 @@
                         [disabled]="
                           !isCreatePopup && item.value.preventEdit == 1
                         "
-                        [ngModel]="item.value.value | number : '1.0-10'"
+                        [ngModel]="item.value.value"
                         (ngModelChange)="item.value.value = $event"
                         type="text"
                         class="form-control mb-2"
@@ -748,7 +748,7 @@
                         [disabled]="
                           !isCreatePopup && item.value.preventEdit == 1
                         "
-                        [ngModel]="item.value.value | number : '1.0-10'"
+                        [ngModel]="item.value.value"
                         (ngModelChange)="item.value.value = $event"
                         type="text"
                         class="form-control mb-2"
