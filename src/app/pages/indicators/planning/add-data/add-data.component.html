@@ -42,15 +42,50 @@
                             </div>
                         </div>
                         <br>
-                        <div *ngIf="planDetail && planDetail.report.reportType != '6'" class="row">
-                            <label for="time" class="col-form-p col-lg-3 col-md-4 font-weight-bold pt-2">{{'indicator-time' | translate}}</label>
-                            <div class="col-lg-8 col-md-7">
-                                <select class="form-control custom-select" style="width: 25%;" formControlName="timeId" (change)="onTimeIdChange($event.target.value)">
-                                    <option *ngFor="let time of times" [value]="time.id">{{time.name}}</option>
-                                </select>
-                                <button *ngIf="isCreateData" class="btn btn-primary p-2" (click)="createData()" style="margin-left: 8px; height: 36px"> Tạo dữ liệu 6T/năm </button>
-                                <!-- <button class="btn btn-primary p-2" (click)="createMonthData()" style="margin-left: 8px; height: 33px"><span class="mdi mdi-calculator"></span> Tính dữ liệu tháng </button> -->
-                            </div>
+                        <div *ngIf="planDetail" class="row">
+                          <label for="time" class="col-form-p col-lg-3 col-md-4 font-weight-bold pt-2">
+                            <ng-container *ngIf="planDetail.report.reportType !== '6'; else reportYear">
+                              {{ 'indicator-time' | translate }}
+                            </ng-container>
+                            <ng-template #reportYear>
+                              Năm báo cáo
+                            </ng-template>
+                          </label>
+
+                          <div *ngIf="planDetail.report.reportType !== '6'" class="col-lg-8 col-md-7">
+                            <select
+                              class="form-control custom-select"
+                              style="width: 25%;"
+                              formControlName="timeId"
+                              (change)="onTimeIdChange($event.target.value)"
+                              >
+                              <option *ngFor="let time of times" [value]="time.id">{{time.name}}</option>
+                            </select>
+                            <button
+                              *ngIf="isCreateData"
+                              class="btn btn-primary p-2"
+                              (click)="createData()"
+                              style="margin-left: 8px; height: 36px">
+                              Tạo dữ liệu 6T/năm
+                            </button>
+                          </div>
+                          <div *ngIf="planDetail.report.reportType === '6'" class="col-lg-8 col-md-7">
+                            <input
+                              type="text"
+                              class="form-control"
+                              style="width: 25%;"
+                              [value]="year"
+                              [disabled]="true"
+                            >
+
+                            <button
+                              *ngIf="isCreateData"
+                              class="btn btn-primary p-2"
+                              (click)="createData()"
+                              style="margin-left: 8px; height: 36px">
+                              Tạo dữ liệu 6T/năm
+                            </button>
+                          </div>
                         </div>
                     </div>
                     <div class="pr-5 pl-5" style="padding-right: 0px !important;">

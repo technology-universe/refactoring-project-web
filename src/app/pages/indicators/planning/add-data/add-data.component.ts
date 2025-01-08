@@ -321,7 +321,8 @@ export class AddDataComponent implements OnInit {
             let resultCheck = <ApiReturnModel> await this.valueTargetService.getTimeList(this.planId).toPromise();
             if (resultCheck.code == 0) {
                 let checker = resultCheck.data.find(x => x.id == this.actionFormGroup.value["timeId"]);
-                if(checker) { throw new Error("Dữ liệu chỉ tiêu của tháng này đã tồn tại.") }
+                if(checker && this.planDetail.report.reportType !== '6') { throw new Error("Dữ liệu chỉ tiêu của tháng này đã tồn tại.") }
+                else{{ throw new Error("Dữ liệu chỉ tiêu của năm này đã tồn tại.") }}
             } else { throw new Error(resultCheck.message); }
         }
 
