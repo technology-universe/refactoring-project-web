@@ -1,97 +1,206 @@
 <div class="card">
-    <div *ngIf="show">
-        <div class="row">
-            <div class="col-lg-10 col-md-10 pl-3"></div>
-            <div class="col-lg-2 col-md-2 pl-3 pt-3 pdt-5">
-                <span class="badge badge-light bg-success label-cri">
-                    {{'statistic-count-record' | translate}}
-                    <span class="badge badge-light badge-pill">{{collectionSize}}</span>
-                </span>
-            </div>
+  <div *ngIf="show">
+    <div class="row">
+      <div class="col-xl-8 col-lg-12 pl-3">
+        <div class="search">
+          <searchbox
+            [id]="'searchInput'"
+            [value]="searchKey"
+            (onSearch)="onModelChangeForm($event)"
+          >
+          </searchbox>
         </div>
-    </div>
-    <perfect-scrollbar class="scrollView" [config]="scrollbarConfig">
-        <div class="" *ngIf="show">
-            
-            <table class="table table-hover" id="exportTable" #exportTable>
-                <thead class="table-light header-table-fix">
-                    <tr *ngIf="objectData.length > 0">
-                        <th *ngFor="let item of objectData" class="text-center" style="min-width: 150px;" scope="col">
-                            {{item.name}}</th>
-                        <th>{{'inspection-statistic-result' | translate}}</th>
-                        <th>{{'inspection-statistic-criminal-sign' | translate}}</th>
-                        <th *ngIf="statistic.inspectionType === 2">{{'inspection-statistic-discipline' | translate}}</th>
-                        <th *ngIf="statistic.inspectionType === 1">{{'inspection-statistic-handle-violation' | translate}}</th>
-                        <th *ngIf="statistic.inspectionType === 1">{{'category-inspection-field_category_title' | translate}}</th>
-
-                    </tr>
-                </thead>
-                <div class="mt-2" *ngIf="dataTable.length == 0">
-                    <em class="not-found-content">{{'global_not-found' | translate}}</em>
-                </div>
-                <tbody *ngIf="dataTable.length > 0 && objectData.length > 0">
-                    <tr *ngFor="let row of dataTable">
-                        <td *ngFor="let col of objectData" class="text-center"
-                            style="min-width: 150px;min-height: 30px;">
-                            <p *ngIf="!row[col.code]" class="not-found-content mb-1">{{'global_no-infor' | translate}}
-                            </p>
-                            <p *ngIf="row[col.code] && !row[col.code].type">{{row[col.code]}}</p>
-                            <ng-container *ngIf="row[col.code] && row[col.code].type?.toLowerCase() === 'array' && row[col.code].data?.length">
-                                <ng-container *ngFor="let item of row[col.code].data;"> 
-                                    <p>- {{item.name}}</p>
-                                </ng-container>
-                            </ng-container>
-                        </td>
-
-                        <td *ngIf="row.inspectionResult" style="min-width: 250px; min-height: 45px; white-space: pre-line;">{{ tranformDataResult(row.inspectionResult) }}</td>
-                        <td *ngIf="!row.inspectionResult" style="min-width: 250px; min-height: 45px;"><em class="not-found-content">{{'global_no-infor' | translate}}</em></td>
-
-                        <td *ngIf="row.inspectionCriminalSign" style="min-width: 250px; min-height: 45px; white-space: pre-line;">{{ tranformDataCriminalSign(row.inspectionCriminalSign) }}</td>
-                        <td *ngIf="!row.inspectionCriminalSign" style="min-width: 250px; min-height: 45px;"><em class="not-found-content">{{'global_no-infor' | translate}}</em></td>
-                        
-                        <td *ngIf="statistic.inspectionType === 2 && row.inspectionDisciplines" style="min-width: 250px; min-height: 45px; white-space: pre-line;">{{ tranformDataDiscipline(row.inspectionDisciplines) }}</td>
-                        <td *ngIf="statistic.inspectionType === 2 && row.inspectionDisciplines == null" style="min-width: 250px; min-height: 45px;"><em class="not-found-content">{{'global_no-infor' | translate}}</em></td>
-
-                        <td *ngIf="statistic.inspectionType === 1 && row.inspectionHandleViolation" style="min-width: 250px; min-height: 45px; white-space: pre-line;">{{ tranformDataViolation(row.inspectionHandleViolation) }}</td>
-                        <td *ngIf="statistic.inspectionType === 1 && row.inspectionHandleViolation == null" style="min-width: 250px; min-height: 45px;"><em class="not-found-content">{{'global_no-infor' | translate}}</em></td>
-
-                        <td *ngIf="statistic.inspectionType === 1 && row.inspectionField" style="min-width: 250px; min-height: 45px; white-space: pre-line;">{{ row.inspectionField.name }}</td>
-                        <td *ngIf="statistic.inspectionType === 1 && row.inspectionField == null" style="min-width: 250px; min-height: 45px;"><em class="not-found-content">{{'global_no-infor' | translate}}</em></td>
-
-                    </tr>
-                </tbody>
-            </table>
-        </div>
-    </perfect-scrollbar>
-    <div *ngIf="collectionSize" class="foot">
-        <ngb-pagination [(page)]="page" (pageChange)="changePage($event)" [pageSize]="pageSize"
-            [collectionSize]="collectionSize" [boundaryLinks]="true" [maxSize]="5" [rotate]="true" [ellipses]="false"
-            aria-label="Default pagination" class="pt-3 pagination-rounded d-flex justify-content-end">
-        </ngb-pagination>
-    </div>
-
-</div>
-
-
-<div class="btn-group location d-flex flex-row-reverse" role="group" *ngIf="show">
-    <div ngbDropdown>
-        <div class="col-lg-3 col-md-3 col-sm-3 p-0">
-            <button class="btn btn-primary fontDrop" type="button" id="dropdownMenuOutlineButton6" ngbDropdownToggle>
-                <em class="mdi mdi-export-variant mr-2 colorDown"></em>
-                {{"statistic-export" | translate}}
+      </div>
+      <div class="col-xl-4 col-lg-12 pl-3 pt-3 pdt-5">
+        <div style="display: flex" class="justify-content-end">
+          <div ngbDropdown>
+            <button
+              class="btn btn-primary fontDrop h-100"
+              type="button"
+              id="dropdownMenuOutlineButton6"
+              ngbDropdownToggle
+            >
+              <em class="mdi mdi-export-variant mr-2 colorDown"></em>
+              {{ 'statistic-export' | translate }}
             </button>
             <div ngbDropdownMenu aria-labelledby="dropdownMenuOutlineButton2">
-                <a class="dropdown-item fontDrop" (click)="saveExcel()">
-                    <em class="mdi mdi-file-excel mr-2 colorExcel"></em>
-                    {{"statistic-export-excel" | translate}}</a>
+              <a class="dropdown-item fontDrop" (click)="saveExcel()">
+                <em class="mdi mdi-file-excel mr-2 colorExcel"></em>
+                {{ 'statistic-export-excel' | translate }}</a
+              >
             </div>
+          </div>
+          <span class="badge badge-light bg-success label-cri">
+            {{ 'statistic-count-record' | translate }}
+            <span class="badge badge-light badge-pill">{{
+              collectionSize
+            }}</span>
+          </span>
         </div>
+      </div>
     </div>
-    <div class="col-lg-6 col-md-6 col-sm-6 p-0 mr-2">
-        <div class="search">
+  </div>
+  <perfect-scrollbar class="scrollView" [config]="scrollbarConfig">
+    <div class="" *ngIf="show">
+      <table class="table table-hover" id="exportTable" #exportTable>
+        <thead class="table-light header-table-fix">
+          <tr *ngIf="objectData.length > 0">
+            <th
+              *ngFor="let item of objectData"
+              class="text-center"
+              style="min-width: 150px"
+              scope="col"
+            >
+              {{ item.name }}
+            </th>
+            <th>{{ 'inspection-statistic-result' | translate }}</th>
+            <th>{{ 'inspection-statistic-criminal-sign' | translate }}</th>
+            <th *ngIf="statistic.inspectionType === 2">
+              {{ 'inspection-statistic-discipline' | translate }}
+            </th>
+            <th *ngIf="statistic.inspectionType === 1">
+              {{ 'inspection-statistic-handle-violation' | translate }}
+            </th>
+            <th *ngIf="statistic.inspectionType === 1">
+              {{ 'category-inspection-field_category_title' | translate }}
+            </th>
+          </tr>
+        </thead>
+        <div class="mt-2" *ngIf="dataTable.length == 0">
+          <em class="not-found-content">{{
+            'global_not-found' | translate
+          }}</em>
+        </div>
+        <tbody *ngIf="dataTable.length > 0 && objectData.length > 0">
+          <tr *ngFor="let row of dataTable">
+            <td
+              *ngFor="let col of objectData"
+              class="text-center"
+              style="min-width: 150px; min-height: 30px"
+            >
+              <p *ngIf="!row[col.code]" class="not-found-content mb-1">
+                {{ 'global_no-infor' | translate }}
+              </p>
+              <p *ngIf="row[col.code] && !row[col.code].type">
+                {{ row[col.code] }}
+              </p>
+              <ng-container
+                *ngIf="
+                  row[col.code] &&
+                  row[col.code].type?.toLowerCase() === 'array' &&
+                  row[col.code].data?.length
+                "
+              >
+                <ng-container *ngFor="let item of row[col.code].data">
+                  <p>- {{ item.name }}</p>
+                </ng-container>
+              </ng-container>
+            </td>
 
-            <searchbox [id]='"searchInput"' [value]="searchKey" (onSearch)="onModelChangeForm($event)">
-            </searchbox>
-        </div>
+            <td
+              *ngIf="row.inspectionResult"
+              style="min-width: 250px; min-height: 45px; white-space: pre-line"
+            >
+              {{ tranformDataResult(row.inspectionResult) }}
+            </td>
+            <td
+              *ngIf="!row.inspectionResult"
+              style="min-width: 250px; min-height: 45px"
+            >
+              <em class="not-found-content">{{
+                'global_no-infor' | translate
+              }}</em>
+            </td>
+
+            <td
+              *ngIf="row.inspectionCriminalSign"
+              style="min-width: 250px; min-height: 45px; white-space: pre-line"
+            >
+              {{ tranformDataCriminalSign(row.inspectionCriminalSign) }}
+            </td>
+            <td
+              *ngIf="!row.inspectionCriminalSign"
+              style="min-width: 250px; min-height: 45px"
+            >
+              <em class="not-found-content">{{
+                'global_no-infor' | translate
+              }}</em>
+            </td>
+
+            <td
+              *ngIf="
+                statistic.inspectionType === 2 && row.inspectionDisciplines
+              "
+              style="min-width: 250px; min-height: 45px; white-space: pre-line"
+            >
+              {{ tranformDataDiscipline(row.inspectionDisciplines) }}
+            </td>
+            <td
+              *ngIf="
+                statistic.inspectionType === 2 &&
+                row.inspectionDisciplines == null
+              "
+              style="min-width: 250px; min-height: 45px"
+            >
+              <em class="not-found-content">{{
+                'global_no-infor' | translate
+              }}</em>
+            </td>
+
+            <td
+              *ngIf="
+                statistic.inspectionType === 1 && row.inspectionHandleViolation
+              "
+              style="min-width: 250px; min-height: 45px; white-space: pre-line"
+            >
+              {{ tranformDataViolation(row.inspectionHandleViolation) }}
+            </td>
+            <td
+              *ngIf="
+                statistic.inspectionType === 1 &&
+                row.inspectionHandleViolation == null
+              "
+              style="min-width: 250px; min-height: 45px"
+            >
+              <em class="not-found-content">{{
+                'global_no-infor' | translate
+              }}</em>
+            </td>
+
+            <td
+              *ngIf="statistic.inspectionType === 1 && row.inspectionField"
+              style="min-width: 250px; min-height: 45px; white-space: pre-line"
+            >
+              {{ row.inspectionField.name }}
+            </td>
+            <td
+              *ngIf="
+                statistic.inspectionType === 1 && row.inspectionField == null
+              "
+              style="min-width: 250px; min-height: 45px"
+            >
+              <em class="not-found-content">{{
+                'global_no-infor' | translate
+              }}</em>
+            </td>
+          </tr>
+        </tbody>
+      </table>
     </div>
+  </perfect-scrollbar>
+  <div *ngIf="collectionSize" class="foot">
+    <ngb-pagination
+      [(page)]="page"
+      (pageChange)="changePage($event)"
+      [pageSize]="pageSize"
+      [collectionSize]="collectionSize"
+      [boundaryLinks]="true"
+      [maxSize]="5"
+      [rotate]="true"
+      [ellipses]="false"
+      aria-label="Default pagination"
+      class="pt-3 pagination-rounded d-flex justify-content-end"
+    >
+    </ngb-pagination>
+  </div>
 </div>
