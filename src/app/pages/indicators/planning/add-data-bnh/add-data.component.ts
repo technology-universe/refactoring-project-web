@@ -120,29 +120,29 @@ export class AddDataComponent implements OnInit {
         for (let i = 0; i < this.valueTargetListTargets.length; ++i) {
             const node = this.valueTargetListTargets[i];
 
-            this.actionFormGroup.addControl("valueTarget-valueUnitId-" + node.id, new FormControl(node.valueUnitId));
-            this.actionFormGroup.addControl("valueTarget-valueUnitName-" + node.id, new FormControl(node.valueUnitName));
-            this.actionFormGroup.addControl("valueTarget-amountUnitId-" + node.id, new FormControl(node.amountUnitId));
-            this.actionFormGroup.addControl("valueTarget-amountUnitName-" + node.id, new FormControl(node.amountUnitName));
+            this.actionFormGroup.addControl("valueTarget-valueUnitId-" + node.id, new FormControl((node.valueUnitId)?.trim()));
+            this.actionFormGroup.addControl("valueTarget-valueUnitName-" + node.id, new FormControl((node.valueUnitName)?.trim()));
+            this.actionFormGroup.addControl("valueTarget-amountUnitId-" + node.id, new FormControl((node.amountUnitId)?.trim()));
+            this.actionFormGroup.addControl("valueTarget-amountUnitName-" + node.id, new FormControl((node.amountUnitName)?.trim()));
 
-            this.actionFormGroup.addControl("valueTarget-amount-" + node.id, new FormControl(node.amount));
-            this.actionFormGroup.addControl("valueTarget-value-" + node.id, new FormControl(node.value));
-            this.actionFormGroup.addControl("valueTarget-compare1-" + node.id, new FormControl(node.compare1));
-            this.actionFormGroup.addControl("valueTarget-compare1Amount-" + node.id, new FormControl(node.compare1Amount));
-            this.actionFormGroup.addControl("valueTarget-compare2-" + node.id, new FormControl(node.compare2));
-            this.actionFormGroup.addControl("valueTarget-compare2Amount-" + node.id, new FormControl(node.compare2Amount));
-            this.actionFormGroup.addControl("valueTarget-compare3-" + node.id, new FormControl(node.compare3));
-            this.actionFormGroup.addControl("valueTarget-compare3Amount-" + node.id, new FormControl(node.compare3Amount));
-            this.actionFormGroup.addControl("valueTarget-data1Value-" + node.id, new FormControl(node.data1Value));
-            this.actionFormGroup.addControl("valueTarget-data1Amount-" + node.id, new FormControl(node.data1Amount));
-            this.actionFormGroup.addControl("valueTarget-data2Value-" + node.id, new FormControl(node.data2Value));
-            this.actionFormGroup.addControl("valueTarget-data2Amount-" + node.id, new FormControl(node.data2Amount));
-            this.actionFormGroup.addControl("valueTarget-data3Value-" + node.id, new FormControl(node.data3Value));
-            this.actionFormGroup.addControl("valueTarget-data3Amount-" + node.id, new FormControl(node.data3Amount));
-            this.actionFormGroup.addControl("valueTarget-data4Value-" + node.id, new FormControl(node.data4Value));
-            this.actionFormGroup.addControl("valueTarget-data4Amount-" + node.id, new FormControl(node.data4Amount));
-            this.actionFormGroup.addControl("valueTarget-data5Value-" + node.id, new FormControl(node.data5Value));
-            this.actionFormGroup.addControl("valueTarget-data5Amount-" + node.id, new FormControl(node.data5Amount));
+            this.actionFormGroup.addControl("valueTarget-amount-" + node.id, new FormControl((node.amount)?.trim()));
+            this.actionFormGroup.addControl("valueTarget-value-" + node.id, new FormControl((node.value)?.trim()));
+            this.actionFormGroup.addControl("valueTarget-compare1-" + node.id, new FormControl((node.compare1)?.trim()));
+            this.actionFormGroup.addControl("valueTarget-compare1Amount-" + node.id, new FormControl((node.compare1Amount)?.trim()));
+            this.actionFormGroup.addControl("valueTarget-compare2-" + node.id, new FormControl((node.compare2)?.trim()));
+            this.actionFormGroup.addControl("valueTarget-compare2Amount-" + node.id, new FormControl((node.compare2Amount)?.trim()));
+            this.actionFormGroup.addControl("valueTarget-compare3-" + node.id, new FormControl((node.compare3)?.trim()));
+            this.actionFormGroup.addControl("valueTarget-compare3Amount-" + node.id, new FormControl((node.compare3Amount)?.trim()));
+            this.actionFormGroup.addControl("valueTarget-data1Value-" + node.id, new FormControl((node.data1Value)?.trim()));
+            this.actionFormGroup.addControl("valueTarget-data1Amount-" + node.id, new FormControl((node.data1Amount)?.trim()));
+            this.actionFormGroup.addControl("valueTarget-data2Value-" + node.id, new FormControl((node.data2Value)?.trim()));
+            this.actionFormGroup.addControl("valueTarget-data2Amount-" + node.id, new FormControl((node.data2Amount)?.trim()));
+            this.actionFormGroup.addControl("valueTarget-data3Value-" + node.id, new FormControl((node.data3Value)?.trim()));
+            this.actionFormGroup.addControl("valueTarget-data3Amount-" + node.id, new FormControl((node.data3Amount)?.trim()));
+            this.actionFormGroup.addControl("valueTarget-data4Value-" + node.id, new FormControl((node.data4Value)?.trim()));
+            this.actionFormGroup.addControl("valueTarget-data4Amount-" + node.id, new FormControl((node.data4Amount)?.trim()));
+            this.actionFormGroup.addControl("valueTarget-data5Value-" + node.id, new FormControl((node.data5Value)?.trim()));
+            this.actionFormGroup.addControl("valueTarget-data5Amount-" + node.id, new FormControl((node.data5Amount)?.trim()));
         }
 
         if(this.valueTargetListTargets.length > 0) {
@@ -432,14 +432,15 @@ export class AddDataComponent implements OnInit {
     }
 
     string2Number(src: string) {
-        src = src.replace(",", "");
-        src = src.replace(" ", "");
-        //src = src.replace(".", ",");
+        // src = src.replace(",", "");
+        // src = src.replace(" ", "");
+        // //src = src.replace(".", ",");
         return Number(src);
     }
 
     number2String(src: number) {
-        return src.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ",");
+        return src.toString();
+        // return src.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ",");
     }
 
     fixNumber(src: number) {
@@ -548,25 +549,25 @@ export class AddDataComponent implements OnInit {
                 for (let i = 0; i < this.valueTargetListTargets.length; ++i) {
                     const node = this.valueTargetListTargets[i];
 
-                    this.actionFormGroup.controls["valueTarget-amount-" + node.id].setValue(node.amount);
-                    this.actionFormGroup.controls["valueTarget-value-" + node.id].setValue(node.value);
+                    this.actionFormGroup.controls["valueTarget-amount-" + node.id].setValue((node.amount)?.trim());
+                    this.actionFormGroup.controls["valueTarget-value-" + node.id].setValue((node.value)?.trim());
 
-                    this.actionFormGroup.controls["valueTarget-compare1-" + node.id].setValue(node.compare1);
-                    this.actionFormGroup.controls["valueTarget-compare1Amount-" + node.id].setValue(node.compare1Amount);
-                    this.actionFormGroup.controls["valueTarget-compare2-" + node.id].setValue(node.compare2);
-                    this.actionFormGroup.controls["valueTarget-compare2Amount-" + node.id].setValue(node.compare2Amount);
-                    this.actionFormGroup.controls["valueTarget-compare3-" + node.id].setValue(node.compare3);
-                    this.actionFormGroup.controls["valueTarget-compare3Amount-" + node.id].setValue(node.compare3Amount);
-                    this.actionFormGroup.controls["valueTarget-data1Value-" + node.id].setValue(node.data1Value);
-                    this.actionFormGroup.controls["valueTarget-data1Amount-" + node.id].setValue(node.data1Amount);
-                    this.actionFormGroup.controls["valueTarget-data2Value-" + node.id].setValue(node.data2Value);
-                    this.actionFormGroup.controls["valueTarget-data2Amount-" + node.id].setValue(node.data2Amount);
-                    this.actionFormGroup.controls["valueTarget-data3Value-" + node.id].setValue(node.data3Value);
-                    this.actionFormGroup.controls["valueTarget-data3Amount-" + node.id].setValue(node.data3Amount);
-                    this.actionFormGroup.controls["valueTarget-data4Value-" + node.id].setValue(node.data4Value);
-                    this.actionFormGroup.controls["valueTarget-data4Amount-" + node.id].setValue(node.data4Amount);
-                    this.actionFormGroup.controls["valueTarget-data5Value-" + node.id].setValue(node.data5Value);
-                    this.actionFormGroup.controls["valueTarget-data5Amount-" + node.id].setValue(node.data5Amount);
+                    this.actionFormGroup.controls["valueTarget-compare1-" + node.id].setValue((node.compare1)?.trim());
+                    this.actionFormGroup.controls["valueTarget-compare1Amount-" + node.id].setValue((node.compare1Amount)?.trim());
+                    this.actionFormGroup.controls["valueTarget-compare2-" + node.id].setValue((node.compare2)?.trim());
+                    this.actionFormGroup.controls["valueTarget-compare2Amount-" + node.id].setValue((node.compare2Amount)?.trim());
+                    this.actionFormGroup.controls["valueTarget-compare3-" + node.id].setValue((node.compare3)?.trim());
+                    this.actionFormGroup.controls["valueTarget-compare3Amount-" + node.id].setValue((node.compare3Amount)?.trim());
+                    this.actionFormGroup.controls["valueTarget-data1Value-" + node.id].setValue((node.data1Value)?.trim());
+                    this.actionFormGroup.controls["valueTarget-data1Amount-" + node.id].setValue((node.data1Amount)?.trim());
+                    this.actionFormGroup.controls["valueTarget-data2Value-" + node.id].setValue((node.data2Value)?.trim());
+                    this.actionFormGroup.controls["valueTarget-data2Amount-" + node.id].setValue((node.data2Amount)?.trim());
+                    this.actionFormGroup.controls["valueTarget-data3Value-" + node.id].setValue((node.data3Value)?.trim());
+                    this.actionFormGroup.controls["valueTarget-data3Amount-" + node.id].setValue((node.data3Amount)?.trim());
+                    this.actionFormGroup.controls["valueTarget-data4Value-" + node.id].setValue((node.data4Value)?.trim());
+                    this.actionFormGroup.controls["valueTarget-data4Amount-" + node.id].setValue((node.data4Amount)?.trim());
+                    this.actionFormGroup.controls["valueTarget-data5Value-" + node.id].setValue((node.data5Value)?.trim());
+                    this.actionFormGroup.controls["valueTarget-data5Amount-" + node.id].setValue((node.data5Amount)?.trim());
                 }
             }
         } else {
