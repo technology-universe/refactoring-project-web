@@ -163,24 +163,25 @@ export class ReportFormService {
     return data;
   }
   getReportFormDataTypeV2(){
-    var data1 = [{
-      name: 'global_datatype_point',
-      code: 'GeoPoint',
-      componentUi: 'GeoPoint',
-      validateRegex: RegexType.TEXT,
-      draggable: true,
-      classIcon: 'mdi mdi-pencil',
-    },] as ReportFormDataTypeModel[];
-    var data2 = [{
-      name: 'global_datatype_polygon',
-      code: 'GeoPolygon',
-      componentUi: 'GeoPolygon',
-      validateRegex: RegexType.TEXT,
-      draggable: true,
-      classIcon: 'mdi mdi-penci',
-    }] as ReportFormDataTypeModel[];
-    var ls = data1.concat(this.getReportFormDataType().concat(data2));
-    return ls;
+    return this.getReportFormDataType();
+    // var data1 = [{
+    //   name: 'global_datatype_point',
+    //   code: 'GeoPoint',
+    //   componentUi: 'GeoPoint',
+    //   validateRegex: RegexType.TEXT,
+    //   draggable: true,
+    //   classIcon: 'mdi mdi-pencil',
+    // },] as ReportFormDataTypeModel[];
+    // var data2 = [{
+    //   name: 'global_datatype_polygon',
+    //   code: 'GeoPolygon',
+    //   componentUi: 'GeoPolygon',
+    //   validateRegex: RegexType.TEXT,
+    //   draggable: true,
+    //   classIcon: 'mdi mdi-penci',
+    // }] as ReportFormDataTypeModel[];
+    // var ls = data1.concat(this.getReportFormDataType().concat(data2));
+    // return ls;
   }
   
   getDynamicFormDataType() {
