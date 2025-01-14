@@ -70,10 +70,16 @@ export class UpdateComponent implements OnInit {
   get dataType() {
     return this.actionFormGroup.get('dataType');
   }
+  get dataTypeCode() {
+    return this.actionFormGroup.get('dataTypeCode');
+  }
 
   isCreateModal: boolean = false;
   actionType: string;
   listDataType: any = [];
+
+  dataTypeSingleCombobox = 'single-combobox';
+  dataTypeMultiCombobox = 'multi-combobox';
 
   id: string;
   data: LayerFieldsModel = this._layerListService.sampleLayerField;
@@ -106,6 +112,7 @@ export class UpdateComponent implements OnInit {
       required: new FormControl('', [Validators.required]),
       allowStatistic: new FormControl('', []),
       dataType: new FormControl('', []),
+      dataTypeCode: new FormControl({ value: '', disabled: true }, []),
     });
   }
 
@@ -204,6 +211,7 @@ export class UpdateComponent implements OnInit {
   }
 
   setData() {
+    const componentUI = this.data.componentUI;
     this.actionFormGroup.reset();
     this.actionFormGroup.setValue({
       code: this.data.code ? this.data.code : '',
@@ -216,6 +224,12 @@ export class UpdateComponent implements OnInit {
           ? this.data.allowStatistic
           : null,
       dataType: this.data.dataType,
+      dataTypeCode:
+        componentUI === 'Combobox(SingleChoice)'
+          ? this.dataTypeSingleCombobox
+          : componentUI === 'Combobox(MultiChoice)'
+          ? this.dataTypeMultiCombobox
+          : this.data.dataType,
     });
   }
 

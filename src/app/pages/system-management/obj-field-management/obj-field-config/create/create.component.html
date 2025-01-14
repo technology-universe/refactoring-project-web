@@ -1,85 +1,157 @@
 <ng-template #createNameModal let-modal>
   <div class="modal-header bg-white">
-    <h5 class="modal-title">{{'data_sharing-create_fields' | translate}}</h5>
-    <button type="button" class="close" data-dismiss="modal" aria-label="Close" (click)="close()">
+    <h5 class="modal-title">{{ 'data_sharing-create_fields' | translate }}</h5>
+    <button
+      type="button"
+      class="close"
+      data-dismiss="modal"
+      aria-label="Close"
+      (click)="close()"
+    >
       <span aria-hidden="true">&times;</span>
     </button>
   </div>
   <div class="modal-body bg-white">
-
-    <form class="form" [formGroup]='actionFormGroup'>
+    <form class="form" [formGroup]="actionFormGroup">
       <div class="row mb-1 pt-0 pb-0">
-        <label for="code" class="col-form-p col-lg-4 col-md-5 mt-2 pt-2">{{'global_code' |
-          translate}}<required-notify></required-notify>:</label>
+        <label for="code" class="col-form-p col-lg-4 col-md-5 mt-2 pt-2"
+          >{{ 'global_code' | translate
+          }}<required-notify></required-notify>:</label
+        >
         <div class="col-lg-8 col-md-7">
-          <input [autofocus] type="text" class="form-control form-control-lg" id="code" formControlName="code"
-            placeholder="{{'global_code' | translate}}">
-          <div *ngIf="code.invalid && (code.dirty || code.touched)" class="error-status">
+          <input
+            [autofocus]
+            type="text"
+            class="form-control form-control-lg"
+            id="code"
+            formControlName="code"
+            placeholder="{{ 'global_code' | translate }}"
+          />
+          <div
+            *ngIf="code.invalid && (code.dirty || code.touched)"
+            class="error-status"
+          >
             <div *ngIf="code.errors.required">
-              {{'validate-code_require' | translate}}
+              {{ 'validate-code_require' | translate }}
             </div>
             <div *ngIf="!code.errors.required && code.invalid">
-              {{'validate-code_invalid_codeplus' | translate}}
+              {{ 'validate-code_invalid_codeplus' | translate }}
             </div>
           </div>
         </div>
       </div>
       <div class="row mb-1 pt-0 pb-0">
-        <label for="name" class="col-form-p col-lg-4 col-md-5 mt-2 pt-2">{{'global_name' |
-          translate}}<required-notify></required-notify>:</label>
+        <label for="name" class="col-form-p col-lg-4 col-md-5 mt-2 pt-2"
+          >{{ 'global_name' | translate
+          }}<required-notify></required-notify>:</label
+        >
         <div class="col-lg-8 col-md-7">
-          <input type="text" class="form-control form-control-lg" id="name" formControlName="name"
-            placeholder="{{'global_name' | translate}}">
-          <div *ngIf="name.invalid && (name.dirty || name.touched)" class="error-status">
+          <input
+            type="text"
+            class="form-control form-control-lg"
+            id="name"
+            formControlName="name"
+            placeholder="{{ 'global_name' | translate }}"
+          />
+          <div
+            *ngIf="name.invalid && (name.dirty || name.touched)"
+            class="error-status"
+          >
             <div *ngIf="name.errors.required">
-              {{'validate-name_require' | translate}}
+              {{ 'validate-name_require' | translate }}
             </div>
             <div *ngIf="!name.errors.required && name.invalid">
-              {{'validate-name_invalid' | translate}}
+              {{ 'validate-name_invalid' | translate }}
             </div>
           </div>
         </div>
       </div>
       <div class="row mb-1 pt-0 pb-0">
-        <label for="dataType" for="SelectedParentField"
-          class="col-lg-4 col-md-5">{{'obj-class-management-field_data_type' |
-          translate}}<required-notify></required-notify>:</label>
+        <label
+          for="dataType"
+          for="SelectedParentField"
+          class="col-lg-4 col-md-5"
+          >{{ 'obj-class-management-field_data_type' | translate
+          }}<required-notify></required-notify>:</label
+        >
         <div class="col-lg-8 col-md-7">
-          <select formControlName="dataType" class="form-control custom-select" (change)="onSelectDataTypeField($event.target.value)"
-            name="dataType" id="dataType">
-            <option [value]="''">{{'busi-proc-e_form_design_select_datatype_placeholder' | translate}}</option>
-            <option *ngFor="let field of listDataType" [value]="field.code"
-              [selected]="selectedDataTypeFieldCode == field.code">{{field.name | translate}}</option>
+          <select
+            formControlName="dataType"
+            class="form-control custom-select"
+            (change)="onSelectDataTypeField($event.target.value)"
+            name="dataType"
+            id="dataType"
+          >
+            <option [value]="''">
+              {{
+                'busi-proc-e_form_design_select_datatype_placeholder'
+                  | translate
+              }}
+            </option>
+            <option
+              *ngFor="let field of listDataType"
+              [value]="field.code"
+              [selected]="selectedDataTypeFieldCode == field.code"
+            >
+              {{ field.name | translate }}
+            </option>
           </select>
         </div>
       </div>
-      <div class="row mb-1 pt-0 pb-0" #collapse="ngbCollapse" [(ngbCollapse)]="isCollapsed">
-      <!-- max length -->
-      <label for="dataType" for="SelectedParentField" class="col-lg-4 col-md-5">
-        {{'obj-class-management-field_maxlength' | translate}}:
-      </label>
-      <div class="col-lg-8 col-md-7">
-        <input type="number" class="form-control form-control-lg" id="maxLength"
-          formControlName="maxLength" placeholder="{{'obj-class-management-field_maxlength' | translate}}">
-        <div *ngIf="maxLength.invalid" class="error-status">
-          {{'validate-maxlength_invalid' | translate}}
+      <div
+        class="row mb-1 pt-0 pb-0"
+        #collapse="ngbCollapse"
+        [(ngbCollapse)]="isCollapsed"
+      >
+        <!-- max length -->
+        <label
+          for="dataType"
+          for="SelectedParentField"
+          class="col-lg-4 col-md-5"
+        >
+          {{ 'obj-class-management-field_maxlength' | translate }}:
+        </label>
+        <div class="col-lg-8 col-md-7">
+          <input
+            type="number"
+            class="form-control form-control-lg"
+            id="maxLength"
+            formControlName="maxLength"
+            placeholder="{{
+              'obj-class-management-field_maxlength' | translate
+            }}"
+          />
+          <div *ngIf="maxLength.invalid" class="error-status">
+            {{ 'validate-maxlength_invalid' | translate }}
+          </div>
         </div>
       </div>
-      </div>
       <!-- Begin: Combobox -->
-      <ng-container *ngIf="
-        dataType.value === dataTypeSingleCombobox ||
-        dataType.value === dataTypeMultiCombobox">
-
+      <ng-container
+        *ngIf="
+          dataType.value === dataTypeSingleCombobox ||
+          dataType.value === dataTypeMultiCombobox
+        "
+      >
         <!-- Begin: Combobox Data Source Type -->
         <div class="row mb-1 pt-0 pb-0">
-          <label for="dataSourceType" class="col-form-p col-lg-4 col-md-5 mt-2 pt-2">{{ "data_sharing-resource_type" |
-            translate }}<required-notify></required-notify>:</label>
+          <label
+            for="dataSourceType"
+            class="col-form-p col-lg-4 col-md-5 mt-2 pt-2"
+            >{{ 'data_sharing-resource_type' | translate
+            }}<required-notify></required-notify>:</label
+          >
           <div class="col-lg-8 col-md-7">
-            <select formControlName="dataSourceType" class="form-control custom-select edit-form" name="dataSourceType"
-              (change)="onChangeSelectboxResourceType($event, dataSourceType.value)">
+            <select
+              formControlName="dataSourceType"
+              class="form-control custom-select edit-form"
+              name="dataSourceType"
+              (change)="
+                onChangeSelectboxResourceType($event, dataSourceType.value)
+              "
+            >
               <option value="">
-                {{ "data_sharing-select_resource_type" | translate }}
+                {{ 'data_sharing-select_resource_type' | translate }}
               </option>
               <ng-container *ngFor="let dataSourceApi of dataSourceApis">
                 <option [value]="dataSourceApi.id">
@@ -92,82 +164,146 @@
         <!-- End: Combobox Data Source Type -->
 
         <!-- Begin: Combobox Data Source General (0), SCT (1), ObjClass (2) -->
-        <div class="row mb-1 pt-0 pb-0"
-          *ngIf="dataSourceType && dataSourceType.value !== '' && dataSourceType.value !== '3'">
-          <label class="col-form-p col-lg-4 col-md-5 mt-2 pt-2">{{dataSourceApis[dataSourceType.value]?.name | translate
-            }}<required-notify></required-notify>:</label>
+        <div
+          class="row mb-1 pt-0 pb-0"
+          *ngIf="
+            dataSourceType &&
+            dataSourceType.value !== '' &&
+            dataSourceType.value !== '3'
+          "
+        >
+          <label class="col-form-p col-lg-4 col-md-5 mt-2 pt-2"
+            >{{ dataSourceApis[dataSourceType.value]?.name | translate
+            }}<required-notify></required-notify>:</label
+          >
           <div class="col-lg-8 col-md-7">
-            <dynamic-form-single-choice [apiUrl]="dataSourceApis[dataSourceType.value]?.apiUrl"
+            <dynamic-form-single-choice
+              [apiUrl]="dataSourceApis[dataSourceType.value]?.apiUrl"
               [currentValue]="dataSourceCode.value"
-              (onSelectItem)="onChangeSelectboxItem($event, dataSourceType.value)"></dynamic-form-single-choice>
+              (onSelectItem)="
+                onChangeSelectboxItem($event, dataSourceType.value)
+              "
+            ></dynamic-form-single-choice>
           </div>
         </div>
         <!-- End: Combobox Data Source General (0), SCT (1), ObjClass (2) -->
 
         <!-- Begin: Combobox Data Source ObjClass (2) -->
-        <div class="row mb-1 pt-0 pb-0" *ngIf="dataSourceType.value === '2' && dataSourceApi.value">
-          <label class="col-form-p col-lg-4 col-md-5 mt-2 pt-2">{{ 'global_resource_type_criteria' | translate
-            }}:</label>
+        <div
+          class="row mb-1 pt-0 pb-0"
+          *ngIf="dataSourceType.value === '2' && dataSourceApi.value"
+        >
+          <label class="col-form-p col-lg-4 col-md-5 mt-2 pt-2"
+            >{{ 'global_resource_type_criteria' | translate }}:</label
+          >
           <div class="col-lg-8 col-md-7">
-            <dynamic-form-single-choice [apiUrl]="dataSourceApi.value" [currentValue]="dataSourceCodeL1.value"
-              (onSelectItem)="onChangeSelectboxL1($event)"></dynamic-form-single-choice>
+            <dynamic-form-single-choice
+              [apiUrl]="dataSourceApi.value"
+              [currentValue]="dataSourceCodeL1.value"
+              (onSelectItem)="onChangeSelectboxL1($event)"
+            ></dynamic-form-single-choice>
           </div>
         </div>
         <!-- End: Combobox Data Source ObjClass (2) -->
       </ng-container>
       <!-- End: Combobox -->
       <div class="row mb-1 pt-0 pb-0">
-        <label for="required" class="col-form-p col-lg-4 col-md-5 mt-2 pt-2">{{'data_sharing-required' |
-          translate}}<required-notify></required-notify>:</label>
+        <label for="required" class="col-form-p col-lg-4 col-md-5 mt-2 pt-2"
+          >{{ 'data_sharing-required' | translate
+          }}<required-notify></required-notify>:</label
+        >
         <div class="col-lg-8 col-md-7">
-          <select formControlName="required" class="form-control custom-select" name="required" id="required">
-            <option value="-1" [selected]="checkSelectRequired(-1)">{{'data_sharing-select_required' | translate}}
+          <select
+            formControlName="required"
+            class="form-control custom-select"
+            name="required"
+            id="required"
+          >
+            <option value="-1" [selected]="checkSelectRequired(-1)">
+              {{ 'data_sharing-select_required' | translate }}
             </option>
-            <option value="0" [selected]="checkSelectRequired(0)">{{'global_optional' | translate}}</option>
-            <option value="1" [selected]="checkSelectRequired(1)">{{'global_required' | translate}}</option>
-
+            <option value="0" [selected]="checkSelectRequired(0)">
+              {{ 'global_optional' | translate }}
+            </option>
+            <option value="1" [selected]="checkSelectRequired(1)">
+              {{ 'global_required' | translate }}
+            </option>
           </select>
-          <div *ngIf="required.invalid && (required.dirty || required.touched)" class="error-status">
+          <div
+            *ngIf="required.invalid && (required.dirty || required.touched)"
+            class="error-status"
+          >
             <div *ngIf="required.errors.required">
-              {{'validate-required_require' | translate}}
+              {{ 'validate-required_require' | translate }}
             </div>
           </div>
         </div>
       </div>
       <div class="row mb-1 pt-0 pb-0">
-        <label for="allowShare"
-          class="col-form-p col-lg-4 col-md-5 mt-2 pt-2">{{'global_share' | translate}}<required-notify></required-notify>:</label>
+        <label for="allowShare" class="col-form-p col-lg-4 col-md-5 mt-2 pt-2"
+          >{{ 'global_share' | translate
+          }}<required-notify></required-notify>:</label
+        >
         <div class="col-lg-8 col-md-7">
-          <select formControlName="allowShare" class="form-control custom-select edit-form" name="allowShare">
-            <option value="1">{{'global_true' | translate}}</option>
-            <option value="0">{{'global_false' | translate}}</option>
+          <select
+            formControlName="allowShare"
+            class="form-control custom-select edit-form"
+            name="allowShare"
+          >
+            <option value="1">{{ 'global_true' | translate }}</option>
+            <option value="0">{{ 'global_false' | translate }}</option>
+          </select>
+        </div>
+      </div>
+      <div
+        *ngIf="
+          dataType.value === dataTypeSingleCombobox ||
+          dataType.value === dataTypeMultiCombobox
+        "
+        class="row mb-1 pt-0 pb-0"
+      >
+        <label
+          for="allowStatistic"
+          class="col-form-p col-lg-4 col-md-5 mt-2 pt-2"
+          >{{ 'field_config-field_allow_statistic' | translate }}:</label
+        >
+        <div class="col-lg-8 col-md-7">
+          <select
+            formControlName="allowStatistic"
+            class="form-control custom-select edit-form"
+            name="allowStatistic"
+            [attr.disabled]="data.allowStatistic == 2 ? true : null"
+          >
+            <option [hidden]="data.allowStatistic != 2" value="2">
+              {{ 'global-not_allow' | translate }}
+            </option>
+            <option value="1">{{ 'global_true' | translate }}</option>
+            <option value="0">{{ 'global_false' | translate }}</option>
           </select>
         </div>
       </div>
       <div class="row mb-1 pt-0 pb-0">
-        <label for="allowStatistic"
-          class="col-form-p col-lg-4 col-md-5 mt-2 pt-2">{{'field_config-field_allow_statistic' | translate}}:</label>
+        <label for="seqNum" class="col-form-p col-lg-4 col-md-5 mt-2 pt-2"
+          >{{ 'data_sharing-seq_numnber' | translate
+          }}<required-notify></required-notify>:</label
+        >
         <div class="col-lg-8 col-md-7">
-          <select formControlName="allowStatistic" class="form-control custom-select edit-form" name="allowStatistic"
-            [attr.disabled]="data.allowStatistic == 2 ? true : null">
-            <option [hidden]="data.allowStatistic != 2" value="2">{{'global-not_allow' | translate}}</option>
-            <option value="1">{{'global_true' | translate}}</option>
-            <option value="0">{{'global_false' | translate}}</option>
-          </select>
-        </div>
-      </div>
-      <div class="row mb-1 pt-0 pb-0">
-        <label for="seqNum" class="col-form-p col-lg-4 col-md-5 mt-2 pt-2">{{'data_sharing-seq_numnber' |
-          translate}}<required-notify></required-notify>:</label>
-        <div class="col-lg-8 col-md-7">
-          <input type="number" class="form-control form-control-lg" id="seqNum" formControlName="seqNum"
-            placeholder="{{'data_sharing-seq_numnber' | translate}}">
-          <div *ngIf="seqNum.invalid && (seqNum.dirty || seqNum.touched)" class="error-status">
+          <input
+            type="number"
+            class="form-control form-control-lg"
+            id="seqNum"
+            formControlName="seqNum"
+            placeholder="{{ 'data_sharing-seq_numnber' | translate }}"
+          />
+          <div
+            *ngIf="seqNum.invalid && (seqNum.dirty || seqNum.touched)"
+            class="error-status"
+          >
             <div *ngIf="seqNum.errors.required">
-              {{'validate-seq_numnber_require' | translate}}
+              {{ 'validate-seq_numnber_require' | translate }}
             </div>
             <div *ngIf="!seqNum.errors.required && seqNum.invalid">
-              {{'validate-seq_numnber_invalid' | translate}}
+              {{ 'validate-seq_numnber_invalid' | translate }}
             </div>
           </div>
         </div>
@@ -175,9 +311,20 @@
     </form>
   </div>
   <div class="modal-footer bg-white">
-    <button type="button" class="btn btn-success mr-2 p-2" [disabled]="isEnableConfirm()"
-      (click)="clickLink()">{{'global_submit' | translate}}</button>
-    <button type="button" class="btn btn-secondary p-2" (click)="modal.close('Save click')">{{'global_cancel' |
-      translate}}</button>
+    <button
+      type="button"
+      class="btn btn-success mr-2 p-2"
+      [disabled]="isEnableConfirm()"
+      (click)="clickLink()"
+    >
+      {{ 'global_submit' | translate }}
+    </button>
+    <button
+      type="button"
+      class="btn btn-secondary p-2"
+      (click)="modal.close('Save click')"
+    >
+      {{ 'global_cancel' | translate }}
+    </button>
   </div>
 </ng-template>
