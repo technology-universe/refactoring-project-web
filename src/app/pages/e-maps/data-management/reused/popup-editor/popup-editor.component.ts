@@ -489,7 +489,6 @@ export class PopupEditorComponent implements OnInit {
       ? JSON.parse(this.selectedLayer.extra)
       : { isEnt: false };
     this.isEnt = typeof isEnt.isEnt === 'boolean' ? isEnt.isEnt : false;
-    console.log(this.basicInforData, this.detailInforData);
   }
 
   close() {

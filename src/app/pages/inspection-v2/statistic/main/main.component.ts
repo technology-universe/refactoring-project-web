@@ -280,8 +280,6 @@ export class MainComponent implements OnInit {
             let result = rs as ApiReturnModel;
             if (result.code == 0) {
                 this.dataExportReport = result.data as inspectionReportApi[];
-                console.log(this.dataExportReport);
-                
                 this.toast.success(this.translate.instant("statistic_success"));
                 this.exportReportExcel();
             } else {
@@ -382,7 +380,6 @@ export class MainComponent implements OnInit {
             const headerArray = ['STT','Nội dung','Số liệu theo chu kỳ'];
             worksheet.addRow(headerArray);
             worksheet.addRow(['','',...headers, 'Tổng cộng']);
-            console.log(districts.length);
             
             for (let i = 0; i < 14; i++){
                 if(i == 0){
@@ -552,7 +549,6 @@ getDistinctYears(data) {
       }
       return acc;
     }, []);
-  console.log(districts);
   
     return Array.from(new Set(districts));
   }

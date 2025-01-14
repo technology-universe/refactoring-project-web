@@ -133,7 +133,6 @@ export class ObjectCreateComponent implements OnInit {
         let result = rs as ApiReturnModel;
         if (result.code == 0) {
           this.showingData = result.data;
-          console.log({showingData: this.showingData})
           this.filterNotInputFields();
         } else {
           if (!this._authService.checkInvalidResponse(result))

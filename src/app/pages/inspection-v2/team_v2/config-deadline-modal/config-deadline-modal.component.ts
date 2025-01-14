@@ -95,9 +95,6 @@ export class ConfigDeadlineModalComponent implements OnInit {
         }, (reason) => {
             this.closeResult = `Dismissed ${this.getDismissReason(reason)}`;
         });
-
-
-        console.log(this.reason)
     }
 
     private getDismissReason(reason: any): string {

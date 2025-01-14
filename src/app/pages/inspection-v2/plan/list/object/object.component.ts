@@ -168,7 +168,6 @@ export class ObjectComponent implements OnInit {
     let result = rs as ApiReturnModel;
     if (result.code == 0) {
       this.detailInspection = result.data;
-      console.log({detailInspection: this.detailInspection})
       if (this.inspectionType === InspectionType.SPECIALIZATION) {
         this.selectedData = this.detailInspection.specializationTargets;
       } else if (this.inspectionType === InspectionType.ADMINISTRATIVE) {

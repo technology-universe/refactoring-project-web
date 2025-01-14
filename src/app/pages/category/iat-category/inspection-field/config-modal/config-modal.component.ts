@@ -84,8 +84,6 @@ export class ConfigModalComponent implements OnInit {
     submit() {
         // update
         this.inspectionFieldDetail.objClasses = this.selectedObjClass
-
-        console.log(this.inspectionFieldDetail)
         this._planService
             .updateInspectionFieldV2(this.inspectionFieldId, this.inspectionFieldDetail)
             .subscribe(

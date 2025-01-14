@@ -458,15 +458,12 @@ handleZoomToFeature($event) {
   // private _zoomToParentFeature(parentData, parentLayer) {
   //   const data = parentData;
   //   const layer = parentLayer as LayerListModel;
-  //   console.log(data,layer)
   //   if (!data || !layer) return;
 
   //   const dataId = data.id;
   //   const source = layer.vectorImageLayer.getSource();
   //   if (!dataId || !source) return;
-  //   console.log(source)
   //   const features = source.getFeatures();
-  //   console.log(features)
   //   if (!features?.length) return;
   //   const feature = features.find(element => element.get('Id') === dataId);
   //   if (!feature) return;
@@ -476,7 +473,6 @@ handleZoomToFeature($event) {
   //   const maxResolution = layer?.vectorImageLayer?.getMaxResolution();
   
   //   const zoom = this._view.getZoomForResolution(maxResolution);
-  //   console.log(zoom)
   //   this._mapService.goTo(this._view, coordinates, Math.ceil(zoom) + 2);
   // }
 

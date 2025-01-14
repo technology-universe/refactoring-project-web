@@ -62,7 +62,6 @@ export class SelectboxMultiChoiceFieldComponent implements OnInit {
       this.returnData = this.returnData.filter(item => !(item.subCode == itemData.subCode && item.code == itemData.code))
     }
     this.currentValue = this.returnData;
-    console.log(this.returnData)
     this.onSelect.emit(this.returnData);
   }
 

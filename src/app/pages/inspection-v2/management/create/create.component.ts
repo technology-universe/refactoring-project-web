@@ -183,7 +183,6 @@ export class CreateComponent implements OnInit {
       this.selectedPlan = new InspectionPlanModel;
     }
     this.listEnterprises = this.selectedPlan.targets;
-    // console.log("listEnterprises", this.listEnterprises);
     this._selectboxScopeList.refresh();
   }
 

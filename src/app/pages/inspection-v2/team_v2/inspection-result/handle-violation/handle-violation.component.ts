@@ -271,7 +271,6 @@ export class HandleViolationComponent implements OnInit {
     }
 
     openDocViewer(srcUrl: string) {
-        console.log(srcUrl)
         this._viewAttachFileModal.open(srcUrl);
     }
 
