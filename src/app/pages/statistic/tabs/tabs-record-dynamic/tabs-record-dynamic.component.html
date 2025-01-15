@@ -1,8 +1,10 @@
 <div class="card">
-  <div *ngIf="isShowSelectbox && listCriterion?.length" class="card-selectbox">
-    <div class="row box-selectbox">
-      <label for="" class="col-md-3 col-lg-3 label-cri">{{ nameCri }} :</label>
-      <div class="col-lg-7 col-md-7 pl-3">
+  <ng-container *ngIf="isShowSelectbox && listCriterion?.length">
+    <div
+      style="gap: 5px; flex-wrap: nowrap; display: flex; align-items: center"
+    >
+      <div class="col-md-5 col-lg-5">
+        <label for="" class="label-cri">{{ nameCri }} :</label>
         <selectbox-w-search
           [data]="listCriterion"
           [valueAll]="true"
@@ -15,33 +17,81 @@
         >
         </selectbox-w-search>
       </div>
-      <div class="col-lg-2 col-md-2 pl-3 pt-3 pdt-5">
-        <span class="badge badge-light bg-success label-cri">
-          {{ 'statistic-count-record' | translate }}
-          <span class="badge badge-light badge-pill">{{ collectionSize }}</span>
-        </span>
+      <div class="col-lg-5 col-md-5">
+        <searchbox
+          [id]="'searchInput'"
+          [value]="searchKey"
+          (onSearch)="onModelChangeForm($event)"
+        >
+        </searchbox>
+      </div>
+      <div class="col-lg-2 col-md-2 text-right">
+        <button
+          class="btn btn-primary fontDrop"
+          type="button"
+          id="dropdownMenuOutlineButton6"
+          ngbDropdownToggle
+        >
+          <em class="mdi mdi-export-variant mr-2 colorDown"></em>
+
+          {{ 'statistic-export' | translate }}
+        </button>
+        <div ngbDropdownMenu aria-labelledby="dropdownMenuOutlineButton2">
+          <a class="dropdown-item fontDrop" (click)="saveExcel()">
+            <em class="mdi mdi-file-excel mr-2 colorExcel"></em>
+            {{ 'statistic-export-excel' | translate }}</a
+          >
+        </div>
       </div>
     </div>
-  </div>
-  <div
-    *ngIf="!(isShowSelectbox && listCriterion?.length) && collectionSize > 0"
-    class="card-selectbox"
+  </ng-container>
+  <ng-container
+    *ngIf="!(isShowSelectbox && listCriterion?.length)"
   >
-    <div class="row box-selectbox">
-      <div class="col-lg-10 col-md-10 pl-3"></div>
-      <div class="col-lg-2 col-md-2 pl-3 pt-3 pdt-5">
-        <span class="badge badge-light bg-success label-cri">
-          {{ 'statistic-count-record' | translate }}
-          <span class="badge badge-light badge-pill">{{ collectionSize }}</span>
-        </span>
+    <div
+      style="gap: 5px; flex-wrap: nowrap; display: flex; align-items: center"
+    >
+      <div class="col-lg-10 col-md-10">
+        <searchbox
+          [id]="'searchInput'"
+          [value]="searchKey"
+          (onSearch)="onModelChangeForm($event)"
+        >
+        </searchbox>
+      </div>
+      <div class="col-lg-2 col-md-2 text-right">
+        <button
+          class="btn btn-primary fontDrop"
+          type="button"
+          id="dropdownMenuOutlineButton6"
+          ngbDropdownToggle
+        >
+          <em class="mdi mdi-export-variant mr-2 colorDown"></em>
+
+          {{ 'statistic-export' | translate }}
+        </button>
+        <div ngbDropdownMenu aria-labelledby="dropdownMenuOutlineButton2">
+          <a class="dropdown-item fontDrop" (click)="saveExcel()">
+            <em class="mdi mdi-file-excel mr-2 colorExcel"></em>
+            {{ 'statistic-export-excel' | translate }}</a
+          >
+        </div>
       </div>
     </div>
-  </div>
-  <perfect-scrollbar class="scrollView" [config]="scrollbarConfig">
-    <div class="">
+    <div class="text-right">
+      <span class="badge---badge-success">
+        <strong class="font-8">
+          {{ 'statistic-count-record' | translate }}:
+          {{ collectionSize }}</strong
+        >
+      </span>
+    </div>
+  </ng-container>
+  <ng-container *ngIf="dataTable.length > 0">
+    <perfect-scrollbar class="scrollView" [config]="scrollbarConfig">
       <table class="table table-hover" id="exportTable" #exportTable>
         <thead class="table-light header-table-fix">
-          <tr *ngIf="objFields?.length > 0">
+          <tr>
             <th
               *ngFor="let objField of objFields | removeGuidField"
               class="text-center"
@@ -67,58 +117,24 @@
           </tr>
         </tbody>
       </table>
-    </div>
-  </perfect-scrollbar>
-  <div *ngIf="collectionSize" class="foot">
-    <ngb-pagination
-      [(page)]="page"
-      (pageChange)="changePage($event)"
-      [pageSize]="pageSize"
-      [collectionSize]="collectionSize"
-      [boundaryLinks]="true"
-      [maxSize]="5"
-      [rotate]="true"
-      [ellipses]="false"
-      aria-label="Default pagination"
-      class="pt-3 pagination-rounded d-flex justify-content-end"
-    >
-    </ngb-pagination>
-  </div>
-</div>
-
-<div
-  class="btn-group location d-flex flex-row-reverse"
-  role="group"
-  *ngIf="show"
->
-  <div ngbDropdown>
-    <div class="col-lg-3 col-md-3 col-sm-3 p-0">
-      <button
-        class="btn btn-primary fontDrop"
-        type="button"
-        id="dropdownMenuOutlineButton6"
-        ngbDropdownToggle
+    </perfect-scrollbar>
+    <div *ngIf="collectionSize" class="foot">
+      <ngb-pagination
+        [(page)]="page"
+        (pageChange)="changePage($event)"
+        [pageSize]="pageSize"
+        [collectionSize]="collectionSize"
+        [boundaryLinks]="true"
+        [maxSize]="5"
+        [rotate]="true"
+        [ellipses]="false"
+        aria-label="Default pagination"
+        class="pt-3 pagination-rounded d-flex justify-content-end"
       >
-        <em class="mdi mdi-export-variant mr-2 colorDown"></em>
-
-        {{ 'statistic-export' | translate }}
-      </button>
-      <div ngbDropdownMenu aria-labelledby="dropdownMenuOutlineButton2">
-        <a class="dropdown-item fontDrop" (click)="saveExcel()">
-          <em class="mdi mdi-file-excel mr-2 colorExcel"></em>
-          {{ 'statistic-export-excel' | translate }}</a
-        >
-      </div>
+      </ngb-pagination>
     </div>
-  </div>
-  <div class="col-lg-6 col-md-6 col-sm-6 p-0 mr-2">
-    <div class="search">
-      <searchbox
-        [id]="'searchInput'"
-        [value]="searchKey"
-        (onSearch)="onModelChangeForm($event)"
-      >
-      </searchbox>
-    </div>
+  </ng-container>
+  <div class="mt-2" *ngIf="dataTable.length == 0">
+    <em class="not-found-content">{{ 'global_not-found' | translate }}</em>
   </div>
 </div>

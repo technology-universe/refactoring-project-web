@@ -10,14 +10,15 @@ import { LayerFieldsModel } from '@app/shared/models/layerlist.model';
 import { TranslateService } from '@ngx-translate/core';
 import { listCri } from '../../shared/sharemodles/models';
 import { Basic } from '@app/core/lib/basic';
-import { ObjectFieldShowType } from '@app/shared/enums/object-field-show-type.enum';
 import { DynamicByAreaService } from '@app/core/services/dynamic/dynamic-by-area.service';
 import { ModelType } from '@app/shared/enums/model-type.enum';
+import { NgbDropdown } from '@ng-bootstrap/ng-bootstrap';
 
 @Component({
   selector: 'tabs-record-dynamic',
   templateUrl: './tabs-record-dynamic.component.html',
   styleUrls: ['./tabs-record-dynamic.component.scss'],
+  providers: [NgbDropdown],
 })
 export class TabsRecordDynamicComponent implements OnInit {
   //#region Input, Output
