@@ -1,5 +1,5 @@
 <div class="card">
-  <div *ngIf="isShowSelectbox && listCriterion?.length">
+  <ng-container *ngIf="isShowSelectbox && listCriterion?.length">
     <div
       style="gap: 5px; flex-wrap: nowrap; display: flex; align-items: center"
     >
@@ -44,8 +44,8 @@
         </div>
       </div>
     </div>
-  </div>
-  <div
+  </ng-container>
+  <ng-container
     *ngIf="!(isShowSelectbox && listCriterion?.length) && collectionSize > 0"
   >
     <div
@@ -78,76 +78,79 @@
         </div>
       </div>
     </div>
-  </div>
-  <div class="text-right">
-    <span *ngIf="collectionSize > 0" class="badge---badge-success">
-      <strong class="font-8">
-        {{ 'statistic-count-record' | translate }}: {{ collectionSize }}</strong
-      >
-    </span>
-  </div>
-  <perfect-scrollbar class="scrollView" [config]="scrollbarConfig">
-    <table class="table table-hover" id="exportTable" #exportTable>
-      <thead class="table-light header-table-fix">
-        <tr *ngIf="objectData.length > 0">
-          <th
-            *ngFor="let item of objectData"
-            class="text-center"
-            style="min-width: 150px"
-            scope="col"
-          >
-            {{ item.name }}
-          </th>
-        </tr>
-      </thead>
-      <div class="mt-2" *ngIf="dataTable.length == 0">
-        <em class="not-found-content">{{ 'global_not-found' | translate }}</em>
-      </div>
-      <tbody *ngIf="dataTable.length > 0 && objectData.length > 0">
-        <tr *ngFor="let row of dataTable">
-          <td
-            *ngFor="let col of objectData"
-            class="text-center"
-            style="min-width: 150px; min-height: 30px"
-          >
-            <p *ngIf="!row[col.code]" class="not-found-content mb-1">
-              {{ 'global_no-infor' | translate }}
-            </p>
-            <p *ngIf="row[col.code] && !row[col.code].type">
-              {{ row[col.code] }}
-            </p>
-            <ng-container
-              *ngIf="
-                row[col.code] && row[col.code].type?.toLowerCase() === 'array'
-              "
+    <div class="text-right">
+      <span class="badge---badge-success">
+        <strong class="font-8">
+          {{ 'statistic-count-record' | translate }}:
+          {{ collectionSize }}</strong
+        >
+      </span>
+    </div>
+  </ng-container>
+  <ng-container *ngIf="dataTable.length > 0 && objectData.length > 0">
+    <perfect-scrollbar class="scrollView" [config]="scrollbarConfig">
+      <table class="table table-hover" id="exportTable" #exportTable>
+        <thead class="table-light header-table-fix">
+          <tr>
+            <th
+              *ngFor="let item of objectData"
+              class="text-center"
+              style="min-width: 150px"
+              scope="col"
             >
-              <ng-container *ngIf="row[col.code].data?.length">
-                <ng-container *ngFor="let item of row[col.code].data">
-                  <p>- {{ item.name }}</p>
+              {{ item.name }}
+            </th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let row of dataTable">
+            <td
+              *ngFor="let col of objectData"
+              class="text-center"
+              style="min-width: 150px; min-height: 30px"
+            >
+              <p *ngIf="!row[col.code]" class="not-found-content mb-1">
+                {{ 'global_no-infor' | translate }}
+              </p>
+              <p *ngIf="row[col.code] && !row[col.code].type">
+                {{ row[col.code] }}
+              </p>
+              <ng-container
+                *ngIf="
+                  row[col.code] && row[col.code].type?.toLowerCase() === 'array'
+                "
+              >
+                <ng-container *ngIf="row[col.code].data?.length">
+                  <ng-container *ngFor="let item of row[col.code].data">
+                    <p>- {{ item.name }}</p>
+                  </ng-container>
+                </ng-container>
+                <ng-container *ngIf="row[col.code]?.data?.coordinates?.length">
+                  <p>{{ row[col.code]?.data?.coordinates?.join(', ') }}</p>
                 </ng-container>
               </ng-container>
-              <ng-container *ngIf="row[col.code]?.data?.coordinates?.length">
-                <p>{{ row[col.code]?.data?.coordinates?.join(', ') }}</p>
-              </ng-container>
-            </ng-container>
-          </td>
-        </tr>
-      </tbody>
-    </table>
-  </perfect-scrollbar>
-  <div *ngIf="collectionSize" class="foot">
-    <ngb-pagination
-      [(page)]="page"
-      (pageChange)="changePage($event)"
-      [pageSize]="pageSize"
-      [collectionSize]="collectionSize"
-      [boundaryLinks]="true"
-      [maxSize]="5"
-      [rotate]="true"
-      [ellipses]="false"
-      aria-label="Default pagination"
-      class="pt-3 pagination-rounded d-flex justify-content-end"
-    >
-    </ngb-pagination>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </perfect-scrollbar>
+    <div *ngIf="collectionSize" class="foot">
+      <ngb-pagination
+        [(page)]="page"
+        (pageChange)="changePage($event)"
+        [pageSize]="pageSize"
+        [collectionSize]="collectionSize"
+        [boundaryLinks]="true"
+        [maxSize]="5"
+        [rotate]="true"
+        [ellipses]="false"
+        aria-label="Default pagination"
+        class="pt-3 pagination-rounded d-flex justify-content-end"
+      >
+      </ngb-pagination>
+    </div>
+  </ng-container>
+  <div class="mt-2" *ngIf="dataTable.length == 0">
+    <em class="not-found-content">{{ 'global_not-found' | translate }}</em>
   </div>
 </div>
