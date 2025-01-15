@@ -100,30 +100,30 @@ const routes: Routes = [
         (m) => m.ArtistManageModule
       ),
   },
-  {
-    path: 'Price',
-    canLoad: [AuthGuard],
-    loadChildren: () =>
-      import('./pages/price-manage/price-manage.module').then(
-        (m) => m.PriceManageModule
-      ),
-  },
-  {
-    path: 'SampleContract',
-    canLoad: [AuthGuard],
-    loadChildren: () =>
-      import(
-        './pages/sample-contract-manage/sample-contract-manage.module'
-      ).then((m) => m.SampleContractManageModule),
-  },
-  {
-    path: 'TechCompliance',
-    canLoad: [AuthGuard],
-    loadChildren: () =>
-      import(
-        './pages/tech-compliance-manage/tech-compliance-manage.module'
-      ).then((m) => m.TechComplianceManageModule),
-  },
+  // {
+  //   path: 'Price',
+  //   canLoad: [AuthGuard],
+  //   loadChildren: () =>
+  //     import('./pages/price-manage/price-manage.module').then(
+  //       (m) => m.PriceManageModule
+  //     ),
+  // },
+  // {
+  //   path: 'SampleContract',
+  //   canLoad: [AuthGuard],
+  //   loadChildren: () =>
+  //     import(
+  //       './pages/sample-contract-manage/sample-contract-manage.module'
+  //     ).then((m) => m.SampleContractManageModule),
+  // },
+  // {
+  //   path: 'TechCompliance',
+  //   canLoad: [AuthGuard],
+  //   loadChildren: () =>
+  //     import(
+  //       './pages/tech-compliance-manage/tech-compliance-manage.module'
+  //     ).then((m) => m.TechComplianceManageModule),
+  // },
   {
     path: 'AgrialProductManage',
     canLoad: [AuthGuard],
