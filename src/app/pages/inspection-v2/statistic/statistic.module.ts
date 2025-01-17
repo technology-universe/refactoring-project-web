@@ -10,13 +10,14 @@ import { ListComponent } from './list/list.component';
 import { NgbDateParserFormatter } from '@ng-bootstrap/ng-bootstrap';
 import { TabshareModule } from './tabs/tabshare.module';
 import { StatisticRoutingModule } from './statistic-routing.module';
+import { ReportDetailInspectionComponent } from './report-detail-inspection/report-detail-inspection.component';
 
 @NgModule({
   declarations: [
     MainComponent, 
     ReportDetailComponent, 
     ReportSaveModalComponent, 
-    ListComponent,
+    ListComponent, ReportDetailInspectionComponent,
 ],
   imports: [
     CommonModule,

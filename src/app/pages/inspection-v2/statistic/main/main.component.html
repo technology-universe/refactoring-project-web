@@ -73,11 +73,11 @@
                         <button class="btn btn-success ml-2 mb-2 mr-0" (click)="resetStatistic()">
                             <em class="mdi mdi-refresh"></em> {{"statistic-reset" | translate }}
                         </button>
-                        <button *ngIf="!isShowInspectionReport" class="btn btn-primary ml-2 mb-2 mr-0" (click)="statistic()" [disabled]="isDisabledStatisticBtn()">
+                        <button class="btn btn-primary ml-2 mb-2 mr-0" (click)="statistic()">
                             <em class="mdi mdi-chart-arc"></em> {{"statistic-btn-title" | translate }}
                         </button>
-                        <button *ngIf="isShowInspectionReport" class="btn btn-primary ml-2 mb-2 mr-0" (click)="exportReport()">
-                            <em class="mdi mdi-chart-arc"></em> {{"inspection-btn-report" | translate }}
+                        <button *ngIf="isShowInspectionReport" class="btn btn-primary ml-2 mb-2 mr-0" (click)="exportReportExcel()">
+                            <em class="mdi mdi-chart-arc"></em> {{"statistic-export-inspection" | translate }}
                         </button>
                     </div>
                 </perfect-scrollbar>
@@ -86,7 +86,8 @@
         <div class="col-xl-9 col-lg-9 col-md-8 col-xs-6 col-12 pl-2">
             <div class="card report-detail">
                 <div class="card-body">
-                    <report-detail [data]="dataStatistic" ></report-detail>
+                    <report-detail *ngIf="!isStatisticInspection" [data]="dataStatistic" ></report-detail>
+                    <report-detail-inspection *ngIf="isStatisticInspection" [dataInspection]="dataExportReport" [year]="selectionYear" ></report-detail-inspection>
                 </div>
             </div>
         </div>

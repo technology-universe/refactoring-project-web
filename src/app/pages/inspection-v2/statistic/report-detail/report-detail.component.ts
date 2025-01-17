@@ -21,17 +21,14 @@ export class ReportDetailComponent implements OnInit {
         if (data != null) {
             this.statisticAPI = data.dataAPI
             this._statisticAPI = data.dataAPI;
-            // this._statisticData = data.dataStatistic;
+            this._statisticData = data.dataStatistic;
             this.titleStatictis = [];
             this.currentSelect = 0;
-            // this.statistic = data.dataStatistic.statistic;
-            // this.location = data.dataStatistic.structure.districts;
-            // // this.cri = data.dataStatistic?.structure?.criteria;
-            // this.cri = data.dataStatistic?.structure?.inspectionTypeObj;
-            // this.times = data.dataStatistic.structure.times;
-            // this.objectClass = (data.dataStatistic.structure.objClass?.name) ? data.dataStatistic.structure.objClass.name : null;
+            this.statistic = data.dataStatistic.statistic;
+            this.cri = data.dataStatistic?.structure?.criteria;
+            this.times = data.dataStatistic.structure.times;
+      
 
-            // this.checkDisOrWard(this.location);
             this.generateTitle();
             if (this.cri != null && this.location != null && this.times != null || this.cri == null && this.location != null && this.times != null) {
                 this.titleStatictis = this.times;
@@ -43,7 +40,7 @@ export class ReportDetailComponent implements OnInit {
                 this.outData = {
                     item: this.currentSelect,
                     id: this.currentSelect,
-                    // dataStatistic: this._statisticData,
+                    dataStatistic: this._statisticData,
                     statistic: this.statisticAPI,
                     title: this.title
                 }
@@ -86,7 +83,7 @@ export class ReportDetailComponent implements OnInit {
     currentSelect: number = 0;
     statisticAPI: dataCreateApi = null;
     _statisticAPI: dataCreateApi = null;
-    // _statisticData: any = null;
+    _statisticData: any = null;
 
     //#endregion
 

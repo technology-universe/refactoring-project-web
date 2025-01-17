@@ -15,6 +15,7 @@ import * as moment from 'moment';
 import { LayerConstant } from '@app/core/constant/api-main/Layer_Constant';
 import { jsPdfTable } from '../models/font';
 import { InspectionConstantV2 } from '@app/core/constant/api-main/inspection.const';
+import { inspectionsByYear, inspectionsCountType } from '../models/models';
 
 
 @Injectable({
@@ -215,6 +216,18 @@ export class StatisticService {
             .replace('{sortBy}', sortBy)
             .replace('{sortOrder}', sortOrder)
             .replace('{year}', year)
+
+        return this.http.get<any>(url)
+    }
+
+    getInspectionReportDetail(year: string, searchKey: string = '', sortBy: string = 'code', sortOrder: string = 'asc', pageIndex: number, pageSize: number) {
+        const url = `${this.mainApiUrl}${Constant.GET_INSPECTION_REPORT_DETAIL}`
+            .replace('{sortBy}', sortBy)
+            .replace('{sortOrder}', sortOrder)
+            .replace('{year}', year)
+            .replace('{searchKey}', searchKey)
+            .replace('{pageIndex}', pageIndex.toString())
+            .replace('{pageSize}', pageSize.toString())
 
         return this.http.get<any>(url)
     }
@@ -429,4 +442,48 @@ export class StatisticService {
         const url = this.mainApiUrl.concat(InspectionConstantV2.LIST_INSPECTION_FIELD);
         return this.http.get(url);
       }
+
+    getInspectionStatistic(fieldsCode: string, timeType: string, year: string, inspectionTypeCode: string, statisticType: string) {
+        const url = `${this.mainApiUrl}`.concat(InspectionConstantV2.INSPECTION_STATISTIC)
+            .replace("{fieldsCode}", fieldsCode)
+            .replace("{timeType}", timeType)
+            .replace("{year}", year)
+            .replace("{inspectionTypeCode}", inspectionTypeCode)
+            .replace("{statisticType}", statisticType)
+        return this.http.get(url);
+    }
+
+    getDistinctYears(data) {
+        let years: any[];
+        years= [...new Set(data.map(item => item.year))];
+        return years;
+    }
+
+    // Hàm chuyển đổi dữ liệu
+ transformInspectionData(data: any[]): inspectionsByYear[] {
+    // Tạo một đối tượng tạm thời để nhóm dữ liệu theo năm
+    const groupedData = data.reduce((acc, element) => {
+        const year = parseInt(element.year, 10); // Chuyển đổi year sang số nguyên
+        const inspectionCountType: inspectionsCountType = {
+            inspectionType: element.inspectionType,
+            inspectionCount: parseInt(element.inspections, 10) // Chuyển đổi inspections sang số nguyên
+        };
+  
+        // Nếu acc chưa có key là năm này, khởi tạo một mảng mới
+        if (!acc[year]) {
+            acc[year] = {
+                year: year,
+                inspectionsCountType: []
+            };
+        }
+  
+        // Thêm inspectionsCountType vào mảng tương ứng với năm
+        acc[year].inspectionsCountType.push(inspectionCountType);
+        
+        return acc;
+    }, {} as { [key: number]: inspectionsByYear });
+  
+    // Chuyển đổi đối tượng tạm thời thành một mảng
+    return Object.values(groupedData);
+  }
 }

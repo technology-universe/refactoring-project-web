@@ -1,0 +1,87 @@
+div.location {
+  position: fixed;
+  top: 5rem;
+  right: 1.5rem;
+}
+@media screen and (max-width: 980px) {
+  div.location {
+    position: fixed;
+    top: 5.1rem;
+    right: 1.5rem;
+  }
+}
+
+.highlighted {
+  background: none;
+}
+.list {
+  display: inline;
+}
+table {
+  height: 90%;
+}
+
+.mrtable {
+  margin: auto !important;
+}
+th {
+  width: 300px;
+  color: white;
+}
+.dropdown .dropdown-menu {
+  margin-top: 0 !important;
+}
+.navTitle {
+  cursor: pointer;
+  padding-right: 0.5rem;
+  font-size: 0.8rem;
+}
+.border {
+  border: 1.4px solid #ebedf2 !important;
+  border-radius: 20px !important;
+  margin-bottom: 0.5rem;
+}
+.fontDrop {
+  font-size: 0.8rem;
+}
+.dropdown .dropdown-menu .dropdown-item {
+  font-size: 0.8rem !important;
+  padding: 0.25rem;
+}
+.colorDown {
+  color: white;
+}
+.colorExcel {
+  color: rgb(56, 161, 56);
+}
+.dropdown-menu {
+  min-width: 8rem !important;
+}
+table {
+  font-size: 0.875rem !important;
+  width: 80%;
+  margin: auto;
+}
+.card {
+  height: calc(100vh - 15.2rem);
+}
+.row {
+  margin-right: 0px;
+}
+table {
+  font-size: 0.9rem !important;
+  vertical-align: middle !important;
+  p,
+  td {
+    font-size: 0.9rem !important;
+    margin: 0;
+  }
+  th {
+    font-size: 0.8rem !important;
+    margin: 0;
+  }
+}
+.colTotal {
+  font-weight: bold;
+  color: #0091fe;
+}

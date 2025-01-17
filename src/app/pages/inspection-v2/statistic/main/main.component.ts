@@ -16,7 +16,7 @@ import { NgbDateParserFormatter, NgbDateStruct } from '@ng-bootstrap/ng-bootstra
 import { Injectable } from '@angular/core';
 import { StatisticService } from '../../shared/services/statistic.service';
 import { dataCreateApi, inspectionField, inspectionReportApi, inspectionReportTargetDetail, inspectionReportTitle, layer } from '../../shared/models/models';
-import { Workbook } from 'exceljs';
+import * as ExcelJS from 'exceljs';
 import * as fs from 'file-saver';
 
 const moment = _moment;
@@ -100,11 +100,11 @@ export class MainComponent implements OnInit {
     statisticTypeList: any[] = [
         {
             code: 1,
-            name: "Kết quả thanh tra theo năm"
+            name: "Đối tượng thanh tra theo năm"
         },
         {
             code: 2,
-            name: "Kết quả cuộc thanh tra đến năm"
+            name: "Cuộc thanh tra theo năm"
         }
     ];
 
@@ -137,6 +137,7 @@ export class MainComponent implements OnInit {
     dataExportReport: inspectionReportApi [];
     dataInspectionReportTitle: inspectionReportTitle[];
     validAll: boolean = false;
+    isStatisticInspection: boolean = false;
     validFrom = {
         require: false,
         format: false
@@ -175,6 +176,7 @@ export class MainComponent implements OnInit {
         this.loadInspectionReportTitle();
         this.dataStatistic = null;
     }
+
 
     ngDoCheck() {
         if (moment(this.selectionFromDate, 'YYYY-MM-DD', true).isValid()) {
@@ -264,32 +266,36 @@ export class MainComponent implements OnInit {
         })
     }
 
-    exportReport(){
-        this.check();
-        let years = this.selectionYear == 0 ? null : this.selectionYear.toString();
-
-        // let layer;
-        // if (this.selectionInspectionTypeCode === 1) { // Thành tra chuyên ngành
-        //     layer = "SPECIALIZATION";
-        // }
-        // if (this.selectionInspectionTypeCode === 2) { // Thanh tra hành chính
-        //     layer = "ADMINISTRATIVE";
-        // }
-
-        this.statistictService.getInspectionReport(null, null, years).subscribe(rs => {
+    callApi(data) {
+        let inspectionTypeCode;
+        if (data.inspectionType === 1) { // Thành tra chuyên ngành
+            inspectionTypeCode = "SPECIALIZATION"
+        }
+        if (data.inspectionType === 2) { // Thanh tra hành chính
+            inspectionTypeCode = "ADMINISTRATIVE"
+        }
+        this.statistictService.getInspectionStatistic(data.fieldCode, this.statisticByTimeId, this.selectionYear.toString(), inspectionTypeCode, this.selectionStatisticCode.toString()).subscribe(rs => {
             let result = rs as ApiReturnModel;
             if (result.code == 0) {
-                this.dataExportReport = result.data as inspectionReportApi[];
+                this.data = data;
+
+                this.dataStatistic = {
+                    dataStatistic: result.data,
+                    dataAPI: data
+                }
+
+                console.log("🚀 ~ MainComponent ~ this.statistictService.getInspectionStatistic ~ this.dataStatistic:", this.dataStatistic)
+
+
                 this.toast.success(this.translate.instant("statistic_success"));
-                this.exportReportExcel();
+                this.showOrHiden = true;
             } else {
                 if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
-                this.dataExportReport = null;
+
             }
         }, error => {
             this.toast.error(error.message);
-            this.dataExportReport = null;
-        });
+        })
     }
 
     //#endregion
@@ -348,7 +354,10 @@ export class MainComponent implements OnInit {
 
     onChangeStatisticType($event) {
         this.selectionStatisticCode = parseInt($event.target.value);
-        this.isShowInspectionReport = this.selectionStatisticCode == 2;
+        this.isShowInspectionReport = this.selectionStatisticCode == 2 ? true : false;
+        if(this.selectionStatisticCode == 1){
+            this.resetStatistic();
+        }
     }
 
     onChangeInspectionType($event) {
@@ -365,14 +374,16 @@ export class MainComponent implements OnInit {
 
     //#region Method
 
-    exportReportExcel(){
+    async exportReportExcel(){
+        await this.staticInspection();
+        
         if(this.dataExportReport !== null && this.dataExportReport !== undefined){
-            
            try {
             const headers = [...this.getDistinctYears(this.dataExportReport)]; // Hàm này sẽ trả về một mảng các năm duy nhất.
-            const districts = [...this.getUniqueDistricts(this.dataExportReport)]; // Hàm này sẽ trả về một mảng các huyện duy nhất.
+            const districts = [...this.getUniqueDistricts(this.dataExportReport)];// Hàm này sẽ trả về một mảng các huyện duy nhất.
+            const fieldList = [...this.getUniqueFields(this.dataExportReport)];// Hàm này sẽ trả về một mảng các lĩnh vực duy nhất.
             
-            let wb = new Workbook();
+            let wb = new ExcelJS.Workbook();
             let worksheet = wb.addWorksheet('sheet 1');
             const ws_data = [];
 
@@ -388,26 +399,27 @@ export class MainComponent implements OnInit {
                     worksheet.getRow(i + 3).getCell(2).value = "Thanh tra chuyên ngành";
                 }
                 if(i < 6){
-                    // Trừ dòng loại thanh tra => cộng 4
-                    worksheet.getRow(i + 4).getCell(2).value = this.getReportTitleByOrderNumber(i + 1);
-                    if(i == 5){
-                        districts.forEach((element,index) => {
+
+                    // Ghi dữ liệu động lĩnh vực
+                    if(i==4){
+                        worksheet.getRow(i + 4).getCell(2).value = this.getReportTitleByOrderNumber(i + 1);
+                        fieldList.forEach((element,index) => {
                             // index = 0 => Cộng 4 + 1 = 5
                             worksheet.getRow(i + 5 + index).getCell(2).value = element;
                         });
 
-                        // Ghi dữ liệu cho trường địa chỉ
+                        // Ghi dữ liệu cho trường lĩnh vực
                         this.dataExportReport.forEach(item => {
-                            const { year, reportTargetDetail } = item;
-                            reportTargetDetail.forEach(detail => {
-                            const rowIndex = districts.indexOf(detail.district) + 2;
+                            const { year, reportFieldDetail } = item;
+                            reportFieldDetail.forEach(detail => {
+                            const rowIndex = fieldList.indexOf(detail.fieldName) + 2;
                             const colIndex = headers.indexOf(year) + 3;
-                            worksheet.getRow(rowIndex + 8).getCell(colIndex).value = detail.countTarget;
+                            worksheet.getRow(rowIndex + 7).getCell(colIndex).value = detail.countField;
                             });
                         });
 
-                        // Thêm tổng dữ liệu cho trường địa chỉ
-                        for (let rowIndex = 10; rowIndex < 10 + districts.length; rowIndex++) {
+                        // Thêm tổng dữ liệu cho trường lĩnh vực
+                        for (let rowIndex = 9; rowIndex < 9 + fieldList.length; rowIndex++) {
                             let totalForRow = 0;
                             for (let colIndex = 3; colIndex < 3 + headers.length; colIndex++) {
                             const cellValue = worksheet.getRow(rowIndex).getCell(colIndex).value;
@@ -417,23 +429,61 @@ export class MainComponent implements OnInit {
                             }
                             worksheet.getRow(rowIndex).getCell(3 + headers.length).value = totalForRow;
                         }
-
                     }
+                    else{
+                        
+                        // Ghi dữ liệu động địa chỉ
+                        if(i == 5){
+                            worksheet.getRow(i + 4 + fieldList.length).getCell(2).value = this.getReportTitleByOrderNumber(i + 1);
+                            districts.forEach((element,index) => {
+                                // index = 0 => Cộng 4 + 1 = 5
+                                worksheet.getRow(i + 5 + index + fieldList.length).getCell(2).value = element;
+                            });
+    
+                            // Ghi dữ liệu cho trường địa chỉ
+                            this.dataExportReport.forEach(item => {
+                                const { year, reportTargetDetail } = item;
+                                reportTargetDetail.forEach(detail => {
+                                const rowIndex = districts.indexOf(detail.district) + 2;
+                                const colIndex = headers.indexOf(year) + 3;
+                                worksheet.getRow(rowIndex + 8 + fieldList.length).getCell(colIndex).value = detail.countTarget;
+                                });
+                            });
+    
+                            // Thêm tổng dữ liệu cho trường địa chỉ
+                            for (let rowIndex = 10 + fieldList.length; rowIndex < 10 + districts.length + fieldList.length; rowIndex++) {
+                                let totalForRow = 0;
+                                for (let colIndex = 3; colIndex < 3 + headers.length; colIndex++) {
+                                const cellValue = worksheet.getRow(rowIndex).getCell(colIndex).value;
+                                if (typeof cellValue === 'number') {
+                                    totalForRow += cellValue;
+                                }
+                                }
+                                worksheet.getRow(rowIndex).getCell(3 + headers.length).value = totalForRow;
+                            }
+    
+                        }
+                        else{
+                            worksheet.getRow(i + 4).getCell(2).value = this.getReportTitleByOrderNumber(i + 1);
+                        }
+                    }
+                    
+                    
                 }
                 else if(i < 8){
-                    worksheet.getRow(i + 4 + districts.length).getCell(2).value = this.getReportTitleByOrderNumber(i + 1);
+                    worksheet.getRow(i + 4 + districts.length + fieldList.length).getCell(2).value = this.getReportTitleByOrderNumber(i + 1);
                     if(i == 7){
-                        worksheet.getRow(i + 5 + districts.length ).getCell(1).value = "2.";
-                        worksheet.getRow(i + 5 + districts.length ).getCell(2).value = "Thanh tra hành chính";
+                        worksheet.getRow(i + 5 + districts.length + fieldList.length).getCell(1).value = "2.";
+                        worksheet.getRow(i + 5 + districts.length + fieldList.length).getCell(2).value = "Thanh tra hành chính";
                     }
                 }
                 else{
                     if(i < 12){
-                        worksheet.getRow(i + 5 + districts.length).getCell(2).value = this.getReportTitleByOrderNumber(i - 7);
+                        worksheet.getRow(i + 5 + districts.length + fieldList.length).getCell(2).value = this.getReportTitleByOrderNumber(i - 7);
                     }
                     else{ 
                         // Bỏ lĩnh vực và địa chỉ
-                        worksheet.getRow(i + 5 + districts.length).getCell(2).value = this.getReportTitleByOrderNumber(i - 5);
+                        worksheet.getRow(i + 5 + districts.length + fieldList.length).getCell(2).value = this.getReportTitleByOrderNumber(i - 5);
                     }
                 }
                 
@@ -468,21 +518,21 @@ export class MainComponent implements OnInit {
                 let lastRow = 0;
                 if(item.inspectionType == "SPECIALIZATION"){
                     rowIndex = 4;
-                    lastRow = districts.length + 1;
+                    lastRow = districts.length + 2 + fieldList.length;
                 }
                 else{
-                    rowIndex = 13 + districts.length;
+                    rowIndex = 13 + districts.length + fieldList.length ;
                 }
-                const { year, inspections, inspectionPlan, inspectionIncident, targets, fields, inspectionResults, handleViolations } = item;
+                const { year, inspectionType, inspections, inspectionPlan, inspectionIncident, targets, fields, reportTargetDetail, inspectionResults, handleViolations } = item;
                 writeData(rowIndex++, { [year]: inspections });
                 writeData(rowIndex++, { [year]: inspectionPlan });
                 writeData(rowIndex++, { [year]: inspectionIncident });
                 writeData(rowIndex++, { [year]: targets });
-                if(item.inspectionType == "SPECIALIZATION"){
-                    writeData(rowIndex++, { [year]: fields });
-                }
+                // if(item.inspectionType == "SPECIALIZATION"){
+                //     writeData(rowIndex++, { [year]: fields });
+                // }
                 writeData(rowIndex++ + lastRow, { [year]: inspectionResults });
-                writeData(rowIndex + lastRow, { [year]: handleViolations });
+                writeData(rowIndex++ + lastRow, { [year]: handleViolations });
             };
 
             // Duyệt qua dữ liệu và ghi vào worksheet
@@ -493,15 +543,24 @@ export class MainComponent implements OnInit {
 
             // Định dạng tiêu đề
             worksheet.mergeCells('C1:' + this.numToAlpha(headers.length + 2) + '1');
-            worksheet.getColumn(2).width = 35;
-            worksheet.getRow(1).font = { bold: true };
-            worksheet.getRow(2).font = { bold: true };
             worksheet.getRow(1).alignment = { vertical: 'middle', horizontal: 'center' };
-            worksheet.getRow(3).getCell(1).font = { bold: true };
-            worksheet.getRow(3).getCell(2).font = { bold: true };
-            worksheet.getRow(12 + districts.length).getCell(1).font = { bold: true };
-            worksheet.getRow(12 + districts.length).getCell(2).font = { bold: true };
+            worksheet.getColumn(2).width = 35;
 
+            // Format Bold and Italic
+            for(let i = 1; i <= 18; i++){
+                if(i <= 3){
+                    this.formatRowExcelStyleBold(worksheet.getRow(i));
+                }
+                if(i == 12){
+                    this.formatRowExcelStyleBold(worksheet.getRow(i + districts.length + fieldList.length));
+                }
+                if(i == 4 || i == 7){
+                    this.formatCellExcelStyleBoldItalic(worksheet.getRow(i).getCell(2));
+                }
+                if(i == 10 || i == 11 || i == 13 || (i >= 16 && i <= 18)){
+                    this.formatCellExcelStyleBoldItalic(worksheet.getRow(i + districts.length + fieldList.length).getCell(2));
+                }
+            }
             // Thêm border cho toàn bộ dữ liệu
             const lastRow = worksheet.rowCount;
             const lastCol = worksheet.columnCount;
@@ -521,52 +580,76 @@ export class MainComponent implements OnInit {
             wb.xlsx.writeBuffer().then((data) => {
                 let blob = new Blob([data], { type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet' });
                 fs.saveAs(blob, `Báo cáo cuộc thanh tra.xlsx`);
-                this.toast.success("Xuất file Excel thành công");
+                this.toast.success(this.translate.instant("success-export-excel"));
             })
             .catch(error => {
                 this.toast.error(error.message);
             });
-        } 
+        }
         catch (error) {
             this.toast.error(error.message);
            }
+        }else{
+            this.toast.success(this.translate.instant("global_not-found"));
         }
     }
 
-getDistinctYears(data) {
-    // Tạo ra danh sách năm để tạo các cột
-    let years: any[];
-    years= [...new Set(data.map(item => item.year))];
-    return years;
-  }
+    formatRowExcelStyleBold(row: ExcelJS.Row){
+        row.font = { bold: true };
+    }
 
-  getUniqueDistricts(inspectionReports: inspectionReportApi[]): string[] {
-    const districts = inspectionReports.reduce((acc: string[], report) => {
-        const targetDetail = report.reportTargetDetail ?? [];
-      if (targetDetail.length > 0) {
-        const districtList = report.reportTargetDetail.map(detail => detail.district);
-        return acc.concat(districtList);
-      }
-      return acc;
-    }, []);
+    formatCellExcelStyleBoldItalic(cell: ExcelJS.Cell){
+        cell.font = { bold: true, italic: true};
+    }
+
+    getDistinctYears(data) {
+        // Tạo ra danh sách năm để tạo các cột
+        let years: any[];
+        years= [...new Set(data.map(item => item.year))];
+        return years;
+    }
+
+    getUniqueDistricts(inspectionReports: inspectionReportApi[]): string[] {
+        const districts = inspectionReports.reduce((acc: string[], report) => {
+            const targetDetail = report.reportTargetDetail ?? [];
+        if (targetDetail.length > 0) {
+            const districtList = report.reportTargetDetail.map(detail => detail.district);
+            return acc.concat(districtList);
+        }
+        return acc;
+        }, []);
   
     return Array.from(new Set(districts));
   }
-  getDataWithoutYearAndChildren(report) {
-    // Lấy ra tất cả keys của đối tượng, trừ 'year' và 'children'
-    const { year, children, ...dataWithoutYearAndChildren } = report;
-    
-    // Trả về một mảng chứa tất cả giá trị của đối tượng đã loại bỏ 'year' và 'children'
-    return Object.values(dataWithoutYearAndChildren);
-  }
 
-  getReportTitleByOrderNumber(orderNum){
-    try {
-        return this.dataInspectionReportTitle.find(s => s.numberOrder == orderNum).name;
-    } catch (error) {
-        return '';
+  getUniqueFields(inspectionReports: inspectionReportApi[]): string[] {
+    const fields = inspectionReports.reduce((acc: string[], report) => {
+        const fieldDetail = report.reportFieldDetail ?? [];
+    if (fieldDetail.length > 0) {
+        const fieldList = report.reportFieldDetail.map(detail => detail.fieldName);
+        return acc.concat(fieldList);
     }
-  }
+    return acc;
+    }, []);
+
+return Array.from(new Set(fields));
+}
+
+    getDataWithoutYearAndChildren(report) {
+        // Lấy ra tất cả keys của đối tượng, trừ 'year' và 'children'
+        const { year, children, ...dataWithoutYearAndChildren } = report;
+        
+        // Trả về một mảng chứa tất cả giá trị của đối tượng đã loại bỏ 'year' và 'children'
+        return Object.values(dataWithoutYearAndChildren);
+    }
+
+    getReportTitleByOrderNumber(orderNum){
+        try {
+            return this.dataInspectionReportTitle.find(s => s.numberOrder == orderNum).name;
+        } catch (error) {
+            return '';
+        }
+    }
 
     getyear() {
         let startYear = 1980;
@@ -588,42 +671,71 @@ getDistinctYears(data) {
         this.resetStatistic();
     }
 
-    statistic() {
-        if (this.statisticByTimeId == 'Date2Date') {
-            if (!moment(this.selectionFromDate, 'YYYY-MM-DD', true).isValid()) {
-                this.validFrom.format = true;
-                return
+    async statistic() {
+        if(this.selectionStatisticCode == 1){
+            this.isStatisticInspection = false;
+            if (this.statisticByTimeId == 'Date2Date') {
+                if (!moment(this.selectionFromDate, 'YYYY-MM-DD', true).isValid()) {
+                    this.validFrom.format = true;
+                    return
+                }
+                if (!moment(this.selectionToDate, 'YYYY-MM-DD', true).isValid()) {
+                    this.validTo.format = true;
+                    return
+                }
+                if (this.selectionFromDate == null || this.selectionFromDate == '') {
+                    this.validFrom.require = true;
+                    return
+                }
+                if (this.selectionToDate == null || this.selectionToDate == '') {
+                    this.validTo.require = true;
+                    return
+                }
+                if (this.selectionFromDate > this.selectionToDate) {
+                    this.validAll = true;
+                    return
+                }
             }
-            if (!moment(this.selectionToDate, 'YYYY-MM-DD', true).isValid()) {
-                this.validTo.format = true;
-                return
+            this.check();
+            const data = {
+                fieldCode: this.selectionDataId,
+                timeType: this.statisticByTimeId,
+                year: this.selectionYear,
+                inspectionType: this.selectionInspectionTypeCode,
+                statisticType: this.selectionStatisticCode
+                // criteriaCode: this.selectionCriterionId
             }
-            if (this.selectionFromDate == null || this.selectionFromDate == '') {
-                this.validFrom.require = true;
-                return
-            }
-            if (this.selectionToDate == null || this.selectionToDate == '') {
-                this.validTo.require = true;
-                return
-            }
-            if (this.selectionFromDate > this.selectionToDate) {
-                this.validAll = true;
-                return
-            }
+            this.callApi(data);
         }
-        this.check();
-        const data = {
-            fieldCode: this.selectionDataId,
-            timeType: this.statisticByTimeId,
-            year: this.selectionYear,
-            inspectionType: this.selectionInspectionTypeCode,
-            statisticType: this.selectionStatisticCode
-            // criteriaCode: this.selectionCriterionId
+        else
+        {
+            await this.staticInspection();
+            this.isStatisticInspection = true;
         }
+    }
 
-        this.dataStatistic = {
-            dataAPI: data
-        }
+
+    async staticInspection(): Promise<void> {
+        return new Promise((resolve) => {
+            setTimeout(() => {
+                this.check();
+                let years = this.selectionYear == 0 ? null : this.selectionYear.toString();
+                this.statistictService.getInspectionReport(null, null, years).subscribe(rs => {
+                    let result = rs as ApiReturnModel;
+                    if (result.code == 0) {
+                        this.dataExportReport = result.data as inspectionReportApi[];
+                    } else {
+                        if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
+                        this.dataExportReport = null;
+                    }
+                    resolve();
+                }, error => {
+                    this.dataExportReport = null;
+                    resolve();
+                });
+            }, 1000);
+        },
+    );
     }
 
     check() {
@@ -654,24 +766,25 @@ getDistinctYears(data) {
         return true
     }
 
-    isDisabledStatisticBtn() {
-        return !this.selectionInspectionTypeCode;
-    }
-
     open() {
         this._selectbox.refresh();
         this.isHiddenEditorWidget = false;
     }
 
     resetStatistic() {
-        this.showOrHiden = false;
-        this.statisticByTimeId = null;
-        this.selectionYear = null;
-        this.selectionInspectionTypeCode = 0;
-        this._selectbox.refresh();
-        this.selectionDataId = null;
-        this.dataStatistic = null;
-        this._selectboxField.selectedRow(this.field[0]);
+        if(!this.isShowInspectionReport){
+            this.showOrHiden = false;
+            this.statisticByTimeId = null;
+            this.selectionInspectionTypeCode = 1;
+            this.selectionDataId = null;
+            this.dataStatistic = null;
+            this._selectbox.refresh();
+            this._selectboxField.selectedRow(this.field[0]);
+        }
+        else{
+            this.dataExportReport = null;
+            this.selectionYear = 0;
+        }
     }
 
     numToAlpha(num: number) {

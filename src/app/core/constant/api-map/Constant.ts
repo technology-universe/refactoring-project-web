@@ -50,5 +50,6 @@ export const Constant = {
 
     GET_ENT_INDUSTRIAL_CLUSTER: 'IndustrialClusterEnt/byCode/{code}',
 
-    GET_INSPECTION_REPORT: 'InspectionReport/listPaging?sortBy={sortBy}&sortOrder={sortOrder}&year={year}'
+    GET_INSPECTION_REPORT: 'InspectionReport/listPaging?sortBy={sortBy}&sortOrder={sortOrder}&year={year}',
+    GET_INSPECTION_REPORT_DETAIL: 'InspectionReport/InspectionReportDetail?sortBy={sortBy}&sortOrder={sortOrder}&year={year}&pageIndex={pageIndex}&pageSize={pageSize}&searchKey={searchKey}'
 }

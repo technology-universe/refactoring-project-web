@@ -1,0 +1,15 @@
+<div class="card">
+  <perfect-scrollbar class="scrollView" [config]="scrollbarConfig">
+    <div
+      class="mt-2"
+      *ngIf="myCharts === undefined || barChartLabels.length == 0"
+    >
+      <em class="not-found-content">{{ 'global_not-found' | translate }}</em>
+    </div>
+    <div>
+      <div class="chartBox">
+        <canvas id="myChart" #exportChart></canvas>
+      </div>
+    </div>
+  </perfect-scrollbar>
+</div>

@@ -7,13 +7,19 @@ import { ChartsModule } from 'ng2-charts';
 import { TabsChartComponent } from './tabs-chart/tabs-chart.component';
 import { TabsCountComponent } from './tabs-count/tabs-count.component';
 import { TabsRecordComponent } from './tabs-record/tabs-record.component';
+import { TabsChartInspectionComponent } from './tabs-chart-inspection/tabs-chart-inspection.component';
+import { TabsCountInspectionComponent } from './tabs-count-inspection/tabs-count-inspection.component';
+import { TabsRecordInspectionComponent } from './tabs-record-inspection/tabs-record-inspection.component';
 
 @NgModule({
-  declarations: [  
-    TabsChartComponent, 
-    TabsRecordComponent, 
-    TabsCountComponent
-   ],
+  declarations: [
+    TabsChartComponent,
+    TabsRecordComponent,
+    TabsCountComponent,
+    TabsChartInspectionComponent,
+    TabsCountInspectionComponent,
+    TabsRecordInspectionComponent,
+  ],
   imports: [
     CommonModule,
     SharedModule,
@@ -21,10 +27,13 @@ import { TabsRecordComponent } from './tabs-record/tabs-record.component';
     ChartsModule,
     TranslateModule.forChild(),
   ],
-  exports:[
-    TabsChartComponent, 
-    TabsRecordComponent, 
+  exports: [
+    TabsChartComponent,
+    TabsRecordComponent,
     TabsCountComponent,
-  ]
+    TabsChartInspectionComponent,
+    TabsCountInspectionComponent,
+    TabsRecordInspectionComponent,
+  ],
 })
-export class TabshareModule { }
+export class TabshareModule {}

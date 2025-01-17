@@ -87,16 +87,15 @@ export class TabsChartComponent implements OnInit {
   get data(): any { return this._data; }
   set data(data: any) {
     if (data != null) {
-      // this.cri = data.dataStatistic.structure.criteria;
-      this.cri = data.dataStatistic.structure.inspectionTypeObj;
-      this.location = data.dataStatistic.structure.districts;
+      this.cri = data.dataStatistic.structure.criteria;
+      this.location = null;
       this.statistic = data.dataStatistic.statistic;
       this.maxValue = 0;
       this.checkMaxValue(this.statistic)
 
 
       this.time = data.dataStatistic.structure.times;
-      this.objectClass = (data.dataStatistic.structure.objClass?.name) ? data.dataStatistic.structure.objClass.name : null;
+      this.objectClass = null
       this.typeLocation = '';
       this.title = data.title;
       this.titleStatictis = [];
@@ -447,7 +446,8 @@ export class TabsChartComponent implements OnInit {
         plugins: {
           datalabels: {
             display: function (context) {
-              return context.dataset.data[context.dataIndex] > 0; 
+              const value = context.dataset.data[context.dataIndex] as any;
+              return value > 0; 
             },
             color: '#black',
             align: 'top',

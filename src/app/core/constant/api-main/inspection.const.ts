@@ -125,4 +125,6 @@ export const InspectionConstantV2 = {
     CRUD_INSPECTION_ACTIVITY_SUPERVISION_RESULT: "InspectionTeamActivitySupervisionResult/{id}",
     GET_BY_INSPECTION_ACTIVITY_SUPERVISION_RESULT: "InspectionTeamActivitySupervisionResult/bySupervisionId/{supervisionId}",
     EXPORT_INSPECTION_ACTIVITY_SUPERVISION_RESULT : "InspectionTeamActivitySupervisionResult/exportReport/{id}",
+
+    INSPECTION_STATISTIC: "InspectionStatistic/statistic?fieldsCode={fieldsCode}&timeType={timeType}&year={year}&inspectionTypeCode={inspectionTypeCode}&statisticType={statisticType}"
 }

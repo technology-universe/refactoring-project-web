@@ -1,0 +1,67 @@
+<div class="card">
+  <div class="" *ngIf="rowsValues.length > 0">
+    <div class="col=12 mt-2 mrtable">
+      <perfect-scrollbar
+        class="scrollView"
+        [config]="scrollbarConfig"
+        style="height: calc(100vh - 17em)"
+      >
+        <!-- table-hover -->
+        <table
+          class="table-bordered table-striped"
+          #exportTableCount
+          id="exportTableCount"
+        >
+          <thead class="header-table-fix">
+            <tr class="bg-primary">
+              <th
+                *ngFor="let item of headerTitle"
+                scope="col"
+                class="text-center p-2"
+              >
+                {{ item }}
+              </th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr *ngFor="let row of rowsValues; let id = index">
+              <ng-container>
+                <td class="text-center p-2">
+                  {{ row.year }}
+                </td>
+                <td class="text-center p-2">
+                  {{
+                    getInspectionCount(
+                      row.inspectionsCountType,
+                      'ADMINISTRATIVE'
+                    )
+                  }}
+                </td>
+                <td class="text-center p-2">
+                  {{
+                    getInspectionCount(
+                      row.inspectionsCountType,
+                      'SPECIALIZATION'
+                    )
+                  }}
+                </td>
+              </ng-container>
+            </tr>
+            <tr>
+              <td class="text-center p-2">Tổng</td>
+              <td class="text-center p-2">
+                {{ getTotalInspectionCount('ADMINISTRATIVE') }}
+              </td>
+              <td class="text-center p-2">
+                {{ getTotalInspectionCount('SPECIALIZATION') }}
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </perfect-scrollbar>
+    </div>
+  </div>
+  <div class="mt-2" *ngIf="rowsValues.length == 0">
+    <em class="not-found-content">{{ 'global_not-found' | translate }}</em>
+  </div>
+</div>

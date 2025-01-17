@@ -1,0 +1,36 @@
+<ngb-tabset #tabset="ngbTabset" (tabChange)="handleTabChange($event)">
+  <ngb-tab [id]="COUNT_DATA_ID">
+    <ng-template ngbTabTitle>
+      {{ 'statistic-count-record' | translate }}
+      <em class="mdi mdi-chart-line-variant text-danger ml-2 colorCount"></em>
+    </ng-template>
+    <ng-template ngbTabContent>
+      <stats-tabs-count-inspection
+        [data]="outData"
+      ></stats-tabs-count-inspection>
+    </ng-template>
+  </ngb-tab>
+  <ngb-tab [id]="CHART_ID">
+    <ng-template ngbTabTitle>
+      {{ 'statistic-chart' | translate }}
+      <em class="mdi mdi-chart-bar text-success ml-2"></em>
+    </ng-template>
+    <ng-template ngbTabContent>
+      <stats-tabs-chart-inspection
+        [data]="outData"
+      ></stats-tabs-chart-inspection>
+    </ng-template>
+  </ngb-tab>
+
+  <ngb-tab [id]="DATA_TABLE_ID">
+    <ng-template ngbTabTitle>
+      {{ 'statistic-record' | translate }}
+      <em class="mdi mdi-table-large text-info ml-2 colorrecord"></em>
+    </ng-template>
+    <ng-template ngbTabContent>
+      <stats-tabs-record-inspection
+        [data]="selectionYear"
+      ></stats-tabs-record-inspection>
+    </ng-template>
+  </ngb-tab>
+</ngb-tabset>

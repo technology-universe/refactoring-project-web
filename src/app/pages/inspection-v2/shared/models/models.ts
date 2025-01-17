@@ -145,7 +145,8 @@ export interface inspectionReportApi {
 	inspectionIncident: number,
 	targets: number,
 	fields: number,
-	reportTargetDetail: inspectionReportTargetDetail[]
+	reportTargetDetail: inspectionReportTargetDetail[],
+	reportFieldDetail: inspectionReportFieldDetail[]
 	inspectionResults: number,
 	handleViolations: number,
 }
@@ -163,5 +164,19 @@ export interface inspectionReportTargetDetail {
 	district: string
 }
 
+export interface inspectionReportFieldDetail {
+	year: number,
+	inspectionType: string, 
+	countField: number,
+	fieldName: string
+}
 
+export interface inspectionsCountType {
+	inspectionType: string, 
+	inspectionCount: number
+}
 
+export interface inspectionsByYear {
+	year: number,
+	inspectionsCountType: inspectionsCountType [];
+}

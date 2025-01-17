@@ -1,0 +1,109 @@
+.locationSearch {
+  position: absolute;
+  top: 1rem;
+  right: 1rem;
+}
+.w-10 {
+  width: 30% !important;
+}
+.table-responsive {
+  height: 100%;
+}
+.tableStyle {
+  margin-right: 0px;
+}
+div.location {
+  position: fixed;
+  top: 5rem;
+  right: 1.5rem;
+}
+@media screen and (max-width: 980px) {
+  div.location {
+    position: fixed;
+    top: 5.1rem;
+    right: 1.5rem;
+  }
+}
+.fontDrop {
+  font-size: 0.8rem;
+}
+.dropdown .dropdown-menu .dropdown-item {
+  font-size: 0.8rem !important;
+  padding: 0.25rem;
+}
+.colorDown {
+  color: white;
+}
+.colorExcel {
+  color: rgb(56, 161, 56);
+}
+.dropdown-menu {
+  min-width: 8rem !important;
+}
+.dropdown .dropdown-menu {
+  margin-top: 0 !important;
+}
+table.table thead th {
+  vertical-align: middle !important;
+}
+table.table {
+  font-size: 0.9rem !important;
+  vertical-align: middle !important;
+  p {
+    font-size: 0.9rem !important;
+    margin: 0;
+  }
+}
+div.tab-content {
+  height: 400px;
+}
+.card {
+  height: calc(100vh - 15.2rem);
+}
+
+.foot {
+  width: 100%;
+  float: right;
+}
+.search {
+  padding: 0;
+  padding-left: 5px;
+  background-color: #f3f3f9;
+  border-radius: 20px;
+  display: flex;
+  align-items: center;
+  height: 100%;
+}
+div.search input.searchInput {
+  width: 100%;
+  border: none;
+  background-color: #f3f3f9;
+  border-bottom-right-radius: 20px;
+  border-top-right-radius: 20px;
+  font-size: 0.8rem;
+}
+
+.label-cri {
+  margin: 0 !important;
+  font-size: 0.8rem;
+  font-weight: bold;
+}
+.pdt-5 {
+  padding-top: 0.5rem !important;
+}
+.badge span {
+  font-size: 1rem;
+}
+.box-selectbox {
+  display: flex;
+  align-items: center;
+}
+.card-selectbox {
+  width: 80%;
+  margin: auto;
+}
+.tabs-record__small-text {
+  font-size: 0.7rem;
+  margin-bottom: 0;
+  align-items: left;
+}

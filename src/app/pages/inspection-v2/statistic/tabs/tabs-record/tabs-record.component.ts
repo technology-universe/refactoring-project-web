@@ -146,11 +146,11 @@ export class TabsRecordComponent implements OnInit {
 
         let url;
         if (this.statistic.inspectionType === 1) { // Thành tra chuyên ngành
-            this.objClassCode = "InspSpecObjectResult"
+            this.objClassCode = "inspSpecObjectResult"
             url = `fieldsCode=${this.statistic.fieldCode}&year=${this.statistic.year}`;
         }
         if (this.statistic.inspectionType === 2) { // Thanh tra hành chính
-            this.objClassCode = "InspAdmObjectResult"
+            this.objClassCode = "inspAdmObjectResult"
             url = `year=${this.statistic.year}`;
         }
 
@@ -178,11 +178,11 @@ export class TabsRecordComponent implements OnInit {
     saveExcel() {
         let url;
         if (this.statistic.inspectionType === 1) { // Thành tra chuyên ngành
-            this.objClassCode = "InspSpecObjectResult"
+            this.objClassCode = "inspSpecObjectResult"
             url = `fieldsCode=${this.statistic.fieldCode}&year=${this.statistic.year}`;
         }
         if (this.statistic.inspectionType === 2) { // Thanh tra hành chính
-            this.objClassCode = "InspAdmObjectResult"
+            this.objClassCode = "inspAdmObjectResult"
             url = `year=${this.statistic.year}`;
         }
         this.reported.getDataExcel(this.objClassCode, "", "", "", this.searchKey, url, "").subscribe(res => {
@@ -255,9 +255,9 @@ export class TabsRecordComponent implements OnInit {
     }
 
     FormatDateToDDMMYYY(date) {
+        if (date == undefined) return 'Không có thông tin';
         let newDate = "";
         let checkDate = / /.test(date);
-        if (date == undefined) return 'Không có thông tin';
 
         if (checkDate) {
             let spliTime = date.split(" ");

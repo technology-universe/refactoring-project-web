@@ -26,18 +26,16 @@ export class TabsCountComponent implements OnInit {
       this.typeLocation = '';
       this.title = '';
       this.dataStatistic = data.statistic;
+      this.location = null
       this.statistic = data.dataStatistic.statistic;
-      this.location = data.dataStatistic.structure.districts;
-      // this.cri = data.dataStatistic.structure.criteria;
-      this.cri = data.dataStatistic.structure.inspectionTypeObj;
-      this.times = data.dataStatistic.structure.times; 
-      this.objectClass = (data.dataStatistic.structure.objClass?.name) ? data.dataStatistic.structure.objClass.name : null;
+      this.cri = data.dataStatistic.structure.criteria;
+      this.times = data.dataStatistic.structure.times;
       this.show = true;
       
       if (this.cri != null && this.location != null && this.times != null) {
         this.modelCode = 4;
         this.titleStatictis = this.times;
-        // this.checkDisOrWard(this.location);
+        this.checkDisOrWard(this.location);
         this.getObjectKey(this.cri);
         this.selectItem(data.item, data.id);
 
@@ -45,7 +43,7 @@ export class TabsCountComponent implements OnInit {
       if (this.cri == null && this.location != null && this.times != null) {
         this.modelCode = 3;
         this.titleStatictis = data.dataStatistic.structure.times;
-        // this.checkDisOrWard(this.location);
+        this.checkDisOrWard(this.location);
         this.getObjectKey(this.cri);
         this.selectItem(data.item, data.id);
 
@@ -57,7 +55,7 @@ export class TabsCountComponent implements OnInit {
       }
       if (this.cri != null && this.location != null && this.times == null) {
         this.modelCode = 2;
-        // this.checkDisOrWard(this.location);
+        this.checkDisOrWard(this.location);
         this.getObjectKey(this.cri);
         this.generateData21();
       }
@@ -68,7 +66,7 @@ export class TabsCountComponent implements OnInit {
       }
       if (this.cri == null && this.location != null && this.times == null) {
         this.modelCode = 2;
-        // this.checkDisOrWard(this.location);
+        this.checkDisOrWard(this.location);
         this.getObjectKey(this.cri);
         this.generateData21();
       }
@@ -256,89 +254,89 @@ export class TabsCountComponent implements OnInit {
   generateData21() {
     let dataTableGenerate = [];
     this.dataTableGenerateAll = [];
-    if (this.typeLocation == 'district') {
-      if (this.cri != null) {
-        let cri = this.cri.values;
-        for (let i = 0; i < this.location.length; i++) {
-          dataTableGenerate = [];
-          dataTableGenerate.push(this.location[i].name);
-          for (let u = 0; u < cri.length; u++) {
-            let stringCode = this.location[i].code + '_' + cri[u].code;
+    // if (this.typeLocation == 'district') {
+    //   if (this.cri != null) {
+    //     let cri = this.cri.values;
+    //     for (let i = 0; i < this.location.length; i++) {
+    //       dataTableGenerate = [];
+    //       dataTableGenerate.push(this.location[i].name);
+    //       for (let u = 0; u < cri.length; u++) {
+    //         let stringCode = this.location[i].code + '_' + cri[u].code;
 
-            const extra = {
-              inspectionTypeCode: cri[u].code,
-              districtCode: this.location[i].code,
-            }
+    //         const extra = {
+    //           inspectionTypeCode: cri[u].code,
+    //           districtCode: this.location[i].code,
+    //         }
 
-            const value = this.checkValue(stringCode, extra);
+    //         var value = this.checkValue(stringCode, extra);
 
-            dataTableGenerate.push(value);
-          }
-          this.dataTableGenerateAll.push(dataTableGenerate);
-        }
-      }
-      else {
-        for (let i = 0; i < this.location.length; i++) {
-          dataTableGenerate = [];
-          dataTableGenerate.push(this.location[i].name);
-          let stringCode = this.location[i].code;
+    //         dataTableGenerate.push(value);
+    //       }
+    //       this.dataTableGenerateAll.push(dataTableGenerate);
+    //     }
+    //   }
+    //   else {
+    //     for (let i = 0; i < this.location.length; i++) {
+    //       dataTableGenerate = [];
+    //       dataTableGenerate.push(this.location[i].name);
+    //       let stringCode = this.location[i].code;
 
-          const extra = {
-            districtCode: this.location[i].code,
-          }
+    //       const extra = {
+    //         districtCode: this.location[i].code,
+    //       }
 
-          const value = this.checkValue(stringCode, extra);
+    //       var value = this.checkValue(stringCode, extra);
 
-          dataTableGenerate.push(value);
-          this.dataTableGenerateAll.push(dataTableGenerate);
-        }
-      }
+    //       dataTableGenerate.push(value);
+    //       this.dataTableGenerateAll.push(dataTableGenerate);
+    //     }
+    //   }
 
-    }
-    if (this.typeLocation == 'ward') {
-      if (this.cri != null) {
-        let cri = this.cri.values;
-        let location = this.location[0].wards;
-        let disCode = this.location[0].code;
-        for (let i = 0; i < location.length; i++) {
-          dataTableGenerate = [];
-          dataTableGenerate.push(location[i].name);
-          for (let u = 0; u < cri.length; u++) {
-            let stringCode = disCode + '_' + location[i].code + '_' + cri[u].code;
+    // }
+    // if (this.typeLocation == 'ward') {
+    //   if (this.cri != null) {
+    //     let cri = this.cri.values;
+    //     let location = this.location[0].wards;
+    //     let disCode = this.location[0].code;
+    //     for (let i = 0; i < location.length; i++) {
+    //       dataTableGenerate = [];
+    //       dataTableGenerate.push(location[i].name);
+    //       for (let u = 0; u < cri.length; u++) {
+    //         let stringCode = disCode + '_' + location[i].code + '_' + cri[u].code;
 
-            const extra = {
-              inspectionTypeCode: cri[u].code,
-              districtCode: disCode,
-              wardCode: location[i].code,
-            }
+    //         const extra = {
+    //           inspectionTypeCode: cri[u].code,
+    //           districtCode: disCode,
+    //           wardCode: location[i].code,
+    //         }
 
-            const value = this.checkValue(stringCode, extra);
+    //         var value = this.checkValue(stringCode, extra);
 
-            dataTableGenerate.push(value);
-          }
-          this.dataTableGenerateAll.push(dataTableGenerate);
-        }
-      }
-      else {
-        let location = this.location[0].wards;
-        let disCode = this.location[0].code;
-        for (let i = 0; i < location.length; i++) {
-          dataTableGenerate = [];
-          dataTableGenerate.push(location[i].name);
-          let stringCode = disCode + '_' + location[i].code;
+    //         dataTableGenerate.push(value);
+    //       }
+    //       this.dataTableGenerateAll.push(dataTableGenerate);
+    //     }
+    //   }
+    //   else {
+    //     let location = this.location[0].wards;
+    //     let disCode = this.location[0].code;
+    //     for (let i = 0; i < location.length; i++) {
+    //       dataTableGenerate = [];
+    //       dataTableGenerate.push(location[i].name);
+    //       let stringCode = disCode + '_' + location[i].code;
 
-          const extra = {
-            districtCode: disCode,
-            wardCode: location[i].code,
-          }
+    //       const extra = {
+    //         districtCode: disCode,
+    //         wardCode: location[i].code,
+    //       }
 
-          const value = this.checkValue(stringCode, extra);
+    //       var value = this.checkValue(stringCode, extra);
 
-          dataTableGenerate.push(value);
-          this.dataTableGenerateAll.push(dataTableGenerate);
-        }
-      }
-    }
+    //       dataTableGenerate.push(value);
+    //       this.dataTableGenerateAll.push(dataTableGenerate);
+    //     }
+    //   }
+    // }
     if (this.typeLocation == '') {
       if (this.cri == null) {
         for (let i = 0; i < this.times.length; i++) {
@@ -572,10 +570,11 @@ export class TabsCountComponent implements OnInit {
     for (let i = 0; i < this.statistic.length; i++) {
       if (this.statistic[i].code == stringCode) {
         this.statistic[i].extra = detailStatistic;
-        // return this.statistic[i].value
-        return this.statistic[i];
+        return this.statistic[i].value
+        // return this.statistic[i];
       }
     }
+    return 0;
   }
 
   selectItem(time, idx) {
@@ -646,8 +645,8 @@ export class TabsCountComponent implements OnInit {
       let total = 0;
       for (let u = 0; u < data.length; u++) {
         let b = data[u]
-        // total = total + b[i]
-        total = total + b[i].value;
+        total = total + b[i]
+        // total = total + b[i].value;
       }
       dataTableGenerate.push(total);
     }
