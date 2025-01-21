@@ -136,6 +136,15 @@
                   style="margin-left: 8px; height: 36px">
                   Tạo dữ liệu 6T/năm
                 </button>
+                <ng-container *ngIf="['1', '2', '4'].includes(planDetail?.report?.reportType)">
+                  <button
+                    class="btn btn-secondary p-2"
+                    (click)="handleDownloadTemplateImportData()"
+                    style="margin-left: 8px; height: 36px">
+                    <em class="mdi mdi-file-download"></em>
+                    Tải mẫu báo cáo
+                  </button>
+                </ng-container>
               </div>
               <div *ngIf="planDetail.report.reportType === '6'" class="col-lg-8 col-md-7">
                 <input

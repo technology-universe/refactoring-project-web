@@ -19,6 +19,7 @@ import { UnitModel } from '../../../category/shared/models/unit.model';
 import { UnitService } from '../../../category/shared/services/unit.service';
 import { PlanForecastModel } from '../../shared/models/plan-forecast.model';
 import { PlanForecastService } from '../../shared/services/plan-forecast.service';
+import { Basic } from '@app/core/lib/basic';
 
 @Component({
     selector: 'app-create',
@@ -422,6 +423,26 @@ export class AddDataComponent implements OnInit {
         } else {
             this.isCreateData = false;
         }
+    }
+
+    handleDownloadTemplateImportData() {
+        this.valueTargetService
+            .downloadTemplate(this.planId)
+            .subscribe(
+                (rs) => {
+                    if (rs.type === 'application/json') {
+                        rs.text().then(text => {
+                            const response = JSON.parse(text) as ApiReturnModel;
+                            this.toast.error(response.message);
+                        });
+                        return;
+                    }
+                    Basic.exportExcelTemplate(rs, this.planDetail.name);
+                },
+                (error) => {
+                    this.toast.error(error.message);
+                }
+            );
     }
 
     createData() {

@@ -644,6 +644,7 @@ export const Constant = {
     INDICATOR_VALUETARGET_EXPORTREPORT_FROMTO: "IndicatorValueTarget/ExportReportFromTo?planId={planId}&fromTimeId={fromTimeId}&toTimeId={toTimeId}",
     INDICATOR_VALUETARGET_EXPORTREPORTFULL: "IndicatorValueTarget/ExportReportFull?planId={planId}&timeId={timeId}",
     INDICATOR_VALUETARGET_EXPORTREPORTFULL_FROMTO: "IndicatorValueTarget/ExportReportFullFromTo?planId={planId}&fromTimeId={fromTimeId}&toTimeId={toTimeId}",
+    INDICATOR_VALUETARGET_DOWNLOAD_TEMPLATE: "IndicatorValueTarget/exportSampleImportExcel?planId={planId}",
 
     // ITP_STAGE
     STAGE_LIST: 'Stage?sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}',
