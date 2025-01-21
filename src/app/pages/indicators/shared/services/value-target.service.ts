@@ -147,6 +147,11 @@ export class ValueTargetService {
         return this.http.get(url, { headers: headers, responseType: 'blob' });
     }
 
+    importReport(planId: string, timeId: string, formData: FormData) {
+        const url = this.apiUrl.concat(Constant.INDICATOR_VALUETARGET_IMPORT_EXCEL).replace('{planId}', planId).replace('{timeId}', timeId);
+        return this.http.post(url, formData);
+    }
+
     exportReportFull(planId: string, timeId: string) {
         const headers = new HttpHeaders({
             'Content-Type': 'application/json',

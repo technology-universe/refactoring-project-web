@@ -42,6 +42,7 @@ import { Report8Component } from '@app/pages/indicators/planning/view-report/rep
 import { Report8FullComponent } from '@app/pages/indicators/planning/view-report/report8/report8-full.component';
 import { Report8ComponentBNH } from '@app/pages/indicators/planning/view-report/report8-bnh/report8.component';
 import { Report8FullComponentBNH } from '@app/pages/indicators/planning/view-report/report8-bnh/report8-full.component';
+import { AutoFormDynamicModule } from '@app/reused/auto-form-dynamic/auto-form.module';
 
 @NgModule({
   declarations: [
@@ -84,7 +85,7 @@ import { Report8FullComponentBNH } from '@app/pages/indicators/planning/view-rep
     SharedModule,
     ReusedModule,
     InputTextModule,
-
+    AutoFormDynamicModule,
     TreeModule,
     TreeTableModule,
     UtilsModule,
