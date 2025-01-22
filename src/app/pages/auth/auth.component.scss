@@ -1,6 +1,7 @@
 .auth-page {
   min-height: 100vh;
-  background-image: url(../../../assets/images/background/SmartCity_3.jpg);
+  // background-image: url(../../../assets/images/background/SmartCity_3.jpg);
+  background-image: url(../../../assets/images/background/happy-new-year-bg.jpg);
   background-position: center;
   background-repeat: no-repeat;
   background-size: cover;
@@ -11,4 +12,11 @@
   font-weight: 600;
   text-transform: uppercase;
   color: #c0780b;
+}
+
+.auth-form-light {
+  background-image: url(../../../assets/images/background/Fireworks.png);
+  background-size: contain;
+  background-position: top;
+  background-repeat: no-repeat;
 }
