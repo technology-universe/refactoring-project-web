@@ -22,7 +22,19 @@ export class AutoFormProcess {
     notShowingFields: string[],
     notShowingTextView: boolean = false
   ) {
-    let returnData = {};
+    let returnData = {
+      applyFields:
+        objFields
+          ?.filter(
+            (field) =>
+              field.required != 1 &&
+              field.required != 3 &&
+              field.code != 'Ward' &&
+              field.code != 'District'
+          )
+          ?.map((field) => field.code) ?? [],
+    };
+
     for (let field of objFields) {
       if (notShowingTextView) {
         if (field.componentUI === 'TextView') {
@@ -359,7 +371,7 @@ export class AutoFormProcess {
   }
 
   public static ProcessingDataToObject(data) {
-    let obj = {};
+    const obj = {};
     for (const [key, value] of Object.entries(data)) {
       let _value = value as any;
       if (_value.componentUi == 'Combobox(SingleChoice)') {
@@ -399,7 +411,7 @@ export class AutoFormProcess {
           obj[key] = null;
         }
       } else if (_value.type == 'string' && _value.componentUi == 'InputText') {
-        obj[key] = Basic.trimAndRemoveDoubleSpace(_value.value);
+        obj[key] = _value.value?.length > 0 ? Basic.trimAndRemoveDoubleSpace(_value.value) : null;
       } else if (_value.type == 'DateTime') {
         obj[key] = Basic.DateTimeLocalToDateTime(_value.value);
       } else {
@@ -407,6 +419,7 @@ export class AutoFormProcess {
         obj[key] = _value.value;
       }
     }
+    obj['applyFields'] = data?.applyFields;
     return obj;
   }
 
