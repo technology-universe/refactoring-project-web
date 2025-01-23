@@ -13,12 +13,23 @@
       href="assets/images/logo/logo-mini.png"
     />
     <script type="text/javascript">
-      if (location.origin === 'https://doit-demo.vnptit.vn') {
+      const app_keys = {
+        'https://doit-demo.vnptit.vn':
+          '313587f23b2801586357f5b68242fab8a96be032',
+        'https://csdlcongthuongbacninh.vnpt.vn':
+          '34faadb0ee3aeb4e755e72e5fdd144ae1fab1431',
+        'https://congthuong.vienthonglangson.vn':
+          '3b6bf443d7753ac00f25065e28b3a7922e9295d2',
+        'https://csdlcongthuong.baria-vungtau.gov.vn':
+          '079062a5b2856e6d09bcda3c7d40d2f754b0d97e',
+      };
+      const app_key = app_keys?.[location.origin];
+      if (app_key) {
         try {
           var VNPT = VNPT || {};
           VNPT.q = VNPT.q || [];
 
-          VNPT.app_key = '313587f23b2801586357f5b68242fab8a96be032';
+          VNPT.app_key = app_keys?.[location.origin];
 
           VNPT.url = 'https://console-smartux.vnpt.vn';
 
@@ -36,11 +47,11 @@
               'https://console-smartux.vnpt.vn/sdk/web/core-track.js',
               'https://console-smartux.vnpt.vn/sdk/web/minify.min.js',
             ];
-            for (let i in paths) {
+            paths.forEach((path, i) => {
               var cly = document.createElement('script');
               cly.type = 'text/javascript';
               cly.async = true;
-              cly.src = paths[i];
+              cly.src = path;
               cly.onload =
                 i == 0
                   ? function () {
@@ -49,138 +60,18 @@
                   : function () {
                       window.minify = require('html-minifier').minify;
                     };
-              var s = document.getElementsByTagName('script')[0];
-              s.parentNode.insertBefore(cly, s);
-            }
-          })();
-        } catch (error) {}
-      }
-      if (location.origin === 'https://csdlcongthuongbacninh.vnpt.vn') {
-        // BNH
-        try {
-          var VNPT = VNPT || {};
-          VNPT.q = VNPT.q || [];
-
-          VNPT.app_key = '34faadb0ee3aeb4e755e72e5fdd144ae1fab1431';
-
-          VNPT.url = 'https://console-smartux.vnpt.vn';
-
-          VNPT.q.push(['track_sessions']);
-          VNPT.q.push(['track_pageview']);
-          VNPT.q.push(['track_clicks']);
-          VNPT.q.push(['track_scrolls']);
-          VNPT.q.push(['track_errors']);
-          VNPT.q.push(['track_links']);
-          VNPT.q.push(['track_forms']);
-          VNPT.q.push(['collect_from_forms']);
-
-          (function () {
-            const paths = [
-              'https://console-smartux.vnpt.vn/sdk/web/core-track.js',
-              'https://console-smartux.vnpt.vn/sdk/web/minify.min.js',
-            ];
-            for (let i in paths) {
-              var cly = document.createElement('script');
-              cly.type = 'text/javascript';
-              cly.async = true;
-              cly.src = paths[i];
-              cly.onload =
-                i == 0
-                  ? function () {
-                      VNPT.init();
-                    }
-                  : function () {
-                      window.minify = require('html-minifier').minify;
-                    };
-              var s = document.getElementsByTagName('script')[0];
-              s.parentNode.insertBefore(cly, s);
-            }
-          })();
-        } catch (error) {}
-      }
-      if (location.origin === 'https://congthuong.vienthonglangson.vn') {
-        // LSN
-        try {
-          var VNPT = VNPT || {};
-          VNPT.q = VNPT.q || [];
-
-          VNPT.app_key = '3b6bf443d7753ac00f25065e28b3a7922e9295d2';
-
-          VNPT.url = 'https://console-smartux.vnpt.vn';
-
-          VNPT.q.push(['track_sessions']);
-          VNPT.q.push(['track_pageview']);
-          VNPT.q.push(['track_clicks']);
-          VNPT.q.push(['track_scrolls']);
-          VNPT.q.push(['track_errors']);
-          VNPT.q.push(['track_links']);
-          VNPT.q.push(['track_forms']);
-          VNPT.q.push(['collect_from_forms']);
-
-          (function () {
-            const paths = [
-              'https://console-smartux.vnpt.vn/sdk/web/core-track.js',
-              'https://console-smartux.vnpt.vn/sdk/web/minify.min.js',
-            ];
-            for (let i in paths) {
-              var cly = document.createElement('script');
-              cly.type = 'text/javascript';
-              cly.async = true;
-              cly.src = paths[i];
-              cly.onload =
-                i == 0
-                  ? function () {
-                      VNPT.init();
-                    }
-                  : function () {
-                      window.minify = require('html-minifier').minify;
-                    };
-              var s = document.getElementsByTagName('script')[0];
-              s.parentNode.insertBefore(cly, s);
-            }
-          })();
-        } catch (error) {}
-      }
-      if (location.origin === 'https://csdlcongthuong.baria-vungtau.gov.vn') {
-        // VTU
-        try {
-          var VNPT = VNPT || {};
-          VNPT.q = VNPT.q || [];
-
-          VNPT.app_key = '079062a5b2856e6d09bcda3c7d40d2f754b0d97e';
-
-          VNPT.url = 'https://console-smartux.vnpt.vn';
-
-          VNPT.q.push(['track_sessions']);
-          VNPT.q.push(['track_pageview']);
-          VNPT.q.push(['track_clicks']);
-          VNPT.q.push(['track_scrolls']);
-          VNPT.q.push(['track_errors']);
-          VNPT.q.push(['track_links']);
-          VNPT.q.push(['track_forms']);
-          VNPT.q.push(['collect_from_forms']);
-
-          (function () {
-            const paths = [
-              'https://console-smartux.vnpt.vn/sdk/web/core-track.js',
-              'https://console-smartux.vnpt.vn/sdk/web/minify.min.js',
-            ];
-            for (let i in paths) {
-              var cly = document.createElement('script');
-              cly.type = 'text/javascript';
-              cly.async = true;
-              cly.src = paths[i];
-              cly.onload =
-                i == 0
-                  ? function () {
-                      VNPT.init();
-                    }
-                  : function () {
-                      window.minify = require('html-minifier').minify;
-                    };
-              var s = document.getElementsByTagName('script')[0];
-              s.parentNode.insertBefore(cly, s);
-            }
+                    
+              const isFirefox = navigator.userAgent.includes('Firefox');
+              if (isFirefox) {
+                setTimeout(() => {
+                  var s = document.getElementsByTagName('script')?.[0];
+                  s?.parentNode?.insertBefore(cly, s);
+                }, 500);
+              } else {
+                var s = document.getElementsByTagName('script')?.[0];
+                s?.parentNode?.insertBefore(cly, s);
+              }
+            });
           })();
         } catch (error) {}
       }
