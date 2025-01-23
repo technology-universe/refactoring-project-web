@@ -2271,7 +2271,7 @@ export class MainComponent implements AfterViewInit {
                   ? [...coordinateArray, ...coordinateArray]
                   : type === DrawType.LineString
                   ? new LineString(shape['coordinates']).getExtent()
-                  : new Polygon(coordinateArray).getExtent();
+                  : new Polygon([coordinateArray]).getExtent();
               this._mapService.reloadTileByExtent(
                 this._view,
                 this._dataLayer.getSource(),

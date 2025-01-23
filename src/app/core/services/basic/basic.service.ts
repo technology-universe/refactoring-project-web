@@ -314,19 +314,19 @@ export class BasicService {
     if (!value) return;
 
     const geoValue = value?.includes('POINT(')
-      ? value?.replace('POINT(', '')?.replace(')', '')?.split(' ').map(Number)
+      ? value?.replaceAll('POINT(', '')?.replaceAll(')', '')?.split(' ').map(Number)
       : value?.includes('POLYGON((')
       ? value
-          ?.replace('POLYGON((', '')
-          ?.replace('))', '')
-          ?.replace(', ', ',')
+          ?.replaceAll('POLYGON((', '')
+          ?.replaceAll('))', '')
+          ?.replaceAll(', ', ',')
           ?.split(',')
           ?.map((coordinate) => coordinate?.split(' ')?.map(Number))
       : value?.includes('LINESTRING(')
       ? value
-          ?.replace('LINESTRING(', '')
-          ?.replace(')', '')
-          ?.replace(', ', ',')
+          ?.replaceAll('LINESTRING(', '')
+          ?.replaceAll(')', '')
+          ?.replaceAll(', ', ',')
           ?.split(',')
           ?.map((coordinate) => coordinate?.split(' ')?.map(Number))
       : [];
