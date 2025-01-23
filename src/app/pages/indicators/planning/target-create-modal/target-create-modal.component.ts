@@ -153,6 +153,10 @@ export class TargetCreateModalComponent implements OnInit {
     return this.actionFormGroup.get('iconId');
   }
 
+  get order() {
+    return this.actionFormGroup.get('order');
+  }
+
   get actionFormGroupComtrol() {
     return this.actionFormGroup.controls;
   }
@@ -179,7 +183,7 @@ export class TargetCreateModalComponent implements OnInit {
           .search(
             '2',
             this.report.reportId ? this.report.reportId : 'description',
-            'asc',
+            '',
             '',
             ''
           )
@@ -317,7 +321,7 @@ export class TargetCreateModalComponent implements OnInit {
           name: data.name,
           description: data.description ?? '',
           show: '1',
-          order: '1000',
+          order: this.order.value ?? new Date().getTime().toString(),
 
           valueUnitId: data.valueUnitId,
           valueTarget: data.valueTarget,
@@ -346,7 +350,7 @@ export class TargetCreateModalComponent implements OnInit {
             name: data.name,
             description: data.description ?? '',
             show: '1',
-            order: '1000',
+            order: this.order.value ?? new Date().getTime().toString(),
 
             valueUnitId: data.valueUnitId,
             valueTarget: data.valueTarget,

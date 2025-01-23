@@ -421,6 +421,7 @@ export class CreateComponent implements OnInit {
             data: {
                 id: jsonNode.id,
                 name: jsonNode.name,
+                order: jsonNode.order,
                 description: jsonNode.description,
 
                 valueUnitId: jsonNode.valueUnitId,
@@ -445,7 +446,7 @@ export class CreateComponent implements OnInit {
         try {
             if(showLoading) { this.isLoading = true; }
             
-            this.targetService.search("", "asc", this.searchKey, "", this.planId).subscribe(rs => {
+            this.targetService.search("order", "asc", this.searchKey, "", this.planId).subscribe(rs => {
                 let result = rs as ApiReturnModel;
                 if (result.code == 0) {
                     this.targets = result.data;

@@ -330,6 +330,9 @@
               >
                 <ng-template pTemplate="header">
                   <tr *ngIf="planDetail && planDetail.report.reportType != '2'">
+                    <th class="MainTable_RowHeader">
+                      {{ 'global_order' | translate }}
+                    </th>
                     <th>{{ 'indicator-target-name' | translate }}</th>
 
                     <th class="MainTable_RowHeader">
@@ -347,6 +350,9 @@
                     </th>
                   </tr>
                   <tr *ngIf="planDetail && planDetail.report.reportType == '2'">
+                    <th rowspan="2" class="MainTable_RowHeader">
+                      {{ 'global_order' | translate }}
+                    </th>
                     <th rowspan="2">
                       {{ 'indicator-target-name' | translate }}
                     </th>
@@ -380,6 +386,9 @@
                 </ng-template>
                 <ng-template pTemplate="body" let-rowNode let-rowData="rowData">
                   <tr [ttRow]="rowNode" [ttSelectableRow]="rowNode">
+                    <td class="MainTable_RowData">
+                      {{ rowData.order }}
+                    </td>
                     <td>
                       <p-treeTableToggler
                         [rowNode]="rowNode"
