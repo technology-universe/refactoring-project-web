@@ -13,6 +13,7 @@ import { AutoFormProcessDynamic } from '@app/core/lib/auto-form-process-dynamic'
 import { combineLatest } from 'rxjs';
 import { tap } from 'rxjs/operators';
 import { AutoFormProcess } from '@app/core/lib/auto-form-process';
+import { ObjectFieldShowType } from '@app/shared/enums/object-field-show-type.enum';
 
 @Component({
   selector: 'app-create',
@@ -119,7 +120,11 @@ export class CreateComponent implements OnInit {
       if (this.isCreatePage) this._create(data);
       else this._update(this.dataId, data);
     } else {
-      AutoFormProcess.showFieldErrors(requirementData, this._toastrService, this._translateService);
+      AutoFormProcess.showFieldErrors(
+        requirementData,
+        this._toastrService,
+        this._translateService
+      );
     }
   }
 
@@ -138,7 +143,11 @@ export class CreateComponent implements OnInit {
         tap((rs) => {
           const result = rs as ApiReturnModel;
           if (result.code == 0) {
-            this.dynamicObjFields = result.data;
+            this.dynamicObjFields = result.data.filter(
+              (item) =>
+                (this.isCreatePage && item?.[ObjectFieldShowType.Create]) ||
+                (!this.isCreatePage && item?.[ObjectFieldShowType.Update])
+            );
           } else {
             if (!this._authService.checkInvalidResponse(result))
               this._toastrService.error(result.message);

@@ -10,6 +10,7 @@ import { ObjFieldDynModel } from '@app/shared/models/main.model';
 import { DynamicService } from '@app/core/services/dynamic/dynamic.service';
 import { combineLatest } from 'rxjs';
 import { tap } from 'rxjs/operators';
+import { ObjectFieldShowType } from '@app/shared/enums/object-field-show-type.enum';
 
 @Component({
   selector: 'app-detail',
@@ -103,7 +104,8 @@ export class DetailComponent implements OnInit {
           if (result.code == 0) {
             this.dynamicObjFields = result.data;
             this.dynamicObjFields = this.dynamicObjFields.filter(
-              (objField) => objField?.componentUI
+              (objField) =>
+                objField?.componentUI && objField?.[ObjectFieldShowType.View]
             );
           } else {
             if (!this._authService.checkInvalidResponse(result))

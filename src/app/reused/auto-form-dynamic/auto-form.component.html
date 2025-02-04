@@ -65,7 +65,7 @@
               item.value.type === 'int'
             "
             [autofocus]="checkFirstInputKey(item.key)"
-            [ngModel]="item.value.value | number : '1.0-0'"
+            [ngModel]="item.value.value"
             (ngModelChange)="item.value.value = $event"
             type="text"
             class="form-control mb-2"
