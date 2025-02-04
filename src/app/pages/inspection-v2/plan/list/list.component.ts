@@ -34,7 +34,8 @@ import { InspectionType } from '@app/shared/enums/inspection-type.enum';
 export class ListComponent implements OnInit {
   //#region Input, Output
 
-  @ViewChild('selectboxInspectionField') _selectboxInspectionField: SelectboxWSearchComponent;
+  @ViewChild('selectboxInspectionField')
+  _selectboxInspectionField: SelectboxWSearchComponent;
   @ViewChild(ConfirmModalComponent) _deleteModal: ConfirmModalComponent;
 
   //#endregion
@@ -142,7 +143,7 @@ export class ListComponent implements OnInit {
       this._mainService.getObjClassByCodeAndSubCode(this.code, this.subCode),
 
       this._planService.getListInspectionFieldV2('name', 'asc', '', ''),
-      
+
       this._bpService.listAdmstrProcedSectors(''),
       this._mainService.getListObjFields(this.code, this.subCode, ''),
       this._mainService.getListObjTypesByObjClass('InspectionTypeV2', '')
@@ -354,7 +355,9 @@ export class ListComponent implements OnInit {
     this._routerService.navigate(
       [`inspection-v2/plan/list/${this.planCode}/create`],
       {
-        queryParams: {},
+        queryParams: {
+          inspectionType: this.selectedType.code,
+        },
       }
     );
   }

@@ -31,6 +31,7 @@ export class ListCreateComponent implements OnInit {
 
   code: string = 'InspectionV2';
   subCode: string = '';
+  inspectionType: string = '';
   objClassData: any = {
     code: '',
     subCode: '',
@@ -52,7 +53,7 @@ export class ListCreateComponent implements OnInit {
     'id',
     'status',
     'statusupdat',
-    'code'
+    'code',
   ];
 
   dataId: string = '';
@@ -79,6 +80,7 @@ export class ListCreateComponent implements OnInit {
     this._activatedRoute.queryParams.subscribe((params) => {
       this.objClassData.code = params.objClassCode;
       this.objClassData.subCode = params.objClassSubCode;
+      this.inspectionType = params.inspectionType;
     });
   }
 
@@ -199,7 +201,11 @@ export class ListCreateComponent implements OnInit {
       if (this.isCreatePage) this._create(data);
       else this._update(this.dataId, data);
     } else {
-      AutoFormProcess.showFieldErrors(requirementData, this._toastService, this._translateService);
+      AutoFormProcess.showFieldErrors(
+        requirementData,
+        this._toastService,
+        this._translateService
+      );
     }
   }
 
@@ -217,12 +223,23 @@ export class ListCreateComponent implements OnInit {
   }
 
   filterNotInputFields() {
+    if ((this.inspectionType && this.isCreatePage) || !this.isCreatePage) {
+      const objField = this.objFields.find(
+        (objField) => objField.code === 'InspectionType'
+      );
+      if (objField) objField.preventEdit = 1;
+    }
+
     this._returnData = AutoFormProcess.FormatToShowing(
       this.showingData,
       this.isCreatePage,
       this.objFields,
       this._notShowingEditorFields
     );
+
+    if (this.isCreatePage) {
+      this._returnData['InspectionType'].value = this.inspectionType;
+    }
   }
 
   filterNotInputFieldsByInspectionType() {
