@@ -622,35 +622,35 @@ export class AddDataComponent implements OnInit {
       const ws: XLSX.WorkSheet = wb.Sheets[wsname];
       const data = XLSX.utils.sheet_to_json(ws);
       this.excelFileData = data;
-      // this.excelFileData.shift();
+      if (['2', '4'].includes(this.planDetail?.report?.reportId)) {
+        this.excelFileData.shift();
+      }
     };
   }
 
   private _importExcelTemplate(data: FormData) {
     const timeId = this.actionFormGroup.value['timeId'];
-    this.valueTargetService
-      .importReport(this.planId, timeId, data)
-      .subscribe(
-        (rs) => {
-          const result = rs as ApiReturnModel;
-          if (result.code === 0 || result.code === 6) {
-            this._exportResultModalComponent.openAllColumn(
-              this.excelFileData,
-              result.data
-            );            
-            if (result?.data?.totalFail === 0) this.back();
-            return;
-          }
-          this.toast.error(result.message);
-        },
-        (error) => {
-          this.toast.error(error.message);
-        },
-        () => {
-          this.fileUpload = [];
-          this.fileUploaded = [];
+    this.valueTargetService.importReport(this.planId, timeId, data).subscribe(
+      (rs) => {
+        const result = rs as ApiReturnModel;
+        if (result.code === 0 || result.code === 6) {
+          this._exportResultModalComponent.openAllColumn(
+            this.excelFileData,
+            result.data
+          );
+          if (result?.data?.totalFail === 0) this.back();
+          return;
         }
-      );
+        this.toast.error(result.message);
+      },
+      (error) => {
+        this.toast.error(error.message);
+      },
+      () => {
+        this.fileUpload = [];
+        this.fileUploaded = [];
+      }
+    );
   }
 
   createData() {
