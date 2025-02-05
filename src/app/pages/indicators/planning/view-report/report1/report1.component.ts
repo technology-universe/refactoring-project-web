@@ -223,7 +223,7 @@ export class Report1Component implements OnInit {
 	}
 
 	back() {
-		this.router.navigate(['indicators/' + this.module + '/time', this.planId], { queryParams: { } });
+		this.router.navigate(['indicators/' + this.module + '/time', this.planId], { queryParams: { year: this.year } });
 	}
 
 	openForecastModal() {

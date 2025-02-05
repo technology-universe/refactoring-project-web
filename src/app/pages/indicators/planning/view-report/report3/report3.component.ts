@@ -190,7 +190,7 @@ export class Report3Component implements OnInit {
 	}
 
 	back() {
-		this.router.navigate(['indicators/' + this.module + '/time', this.planId], { queryParams: { Module: this.module } });
+		this.router.navigate(['indicators/' + this.module + '/time', this.planId], { queryParams: { Module: this.module, year: this.year } });
 	}
 
 	openForecastModal() {

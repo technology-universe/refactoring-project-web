@@ -150,7 +150,7 @@ export class Report1FullComponent implements OnInit {
 	}
 
 	back() {
-		this.routerService.navigate(['indicators/' + this.module + '/time', this.planId], { queryParams: { Module: this.module } });
+		this.routerService.navigate(['indicators/' + this.module + '/time', this.planId], { queryParams: { Module: this.module, year: this.year } });
 	}
 
 	printReport() {
