@@ -542,12 +542,12 @@ export class AddDataComponent implements OnInit {
 
         if (isRedirect) {
           this.router.navigate(['/indicators/planning/time', this.planId], {
-            queryParams: { Module: this.module },
+            queryParams: { Module: this.module, year: this.year },
           });
         } else {
           this.router.navigated = false;
           this.router.navigate(['indicators/planning/add-data', this.planId], {
-            queryParams: { Module: this.module },
+            queryParams: { Module: this.module, year: this.year },
           });
         }
       }
