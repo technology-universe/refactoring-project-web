@@ -210,7 +210,7 @@ export class LinkTableMngComponent implements OnInit {
     if (returnData) {
       // let checkTypeReturnString = ["string", "double", "int", "number", "float"];
       if (["string"].includes(objField.dataType))  returnVal = returnData;
-      if (["double", "int", "number", "float"].includes(objField.dataType))  returnVal = this.decimalPipe.transform(returnData, '1.0-10');
+      if (["double", "int", "number", "float"].includes(objField.dataType))  returnVal = returnData;
       if (objField.componentUI == "TextArea") returnVal = AutoFormProcess.formatTextArea(returnData);
       if (objField.componentUI == "Combobox(SingleChoice)") returnVal = returnData.name;
       if (objField.componentUI == "Combobox(MultiChoice)") {
