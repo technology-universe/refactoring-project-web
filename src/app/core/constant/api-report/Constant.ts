@@ -13,6 +13,8 @@ export const ConstantReport = {
   STATISTIC_GET_CREATEWORD_PB: "{type}/exportWord",
   STATISTIC_GET_CREATEPDF_PB: "{type}/exportPdf",
 
+  STATISTIC_EXPORT_FILE: "SampleReport",
+
   STATISTIC_GET_RESULT_DOC : "ObjType/byObjClass/PBAppraisalResultOfDoc",
 
   STATISTIC_GET_CRITERION: 'ObjField/byCode?classCode={code}&classSubCode={subCode}',

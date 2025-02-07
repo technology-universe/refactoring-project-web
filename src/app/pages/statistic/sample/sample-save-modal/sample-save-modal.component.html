@@ -1,31 +1,115 @@
 <ng-template #saveSampleModal let-modal>
-    <div class="modal-header bg-white">
-        <h5 class="modal-title">{{'statistic-save-sample' | translate}}</h5>
-        <button type="button" class="close" data-dismiss="modal" aria-label="Close" (click)="close()">
-            <span aria-hidden="true">&times;</span>
+  <div class="modal-header bg-white">
+    <h5 class="modal-title">{{ 'statistic-save-sample' | translate }}</h5>
+    <button
+      type="button"
+      class="close"
+      data-dismiss="modal"
+      aria-label="Close"
+      (click)="close()"
+    >
+      <span aria-hidden="true">&times;</span>
+    </button>
+  </div>
+  <div class="modal-body bg-white">
+    <perfect-scrollbar
+      class="scrollView"
+      [config]="scrollbarConfig"
+      style="height: 62vh; min-height: 300px"
+    >
+      <div *ngIf="objFields" class="popup-content container-fluid">
+        <auto-form
+          [data]="_returnData"
+          [isCreatePage]="isCreatePage"
+          (onFormChange)="onFormChange($event)"
+        ></auto-form>
+      </div>
+      <div class="row view">
+        <ngx-doc-viewer
+          *ngIf="srcUrl"
+          (loaded)="contentLoaded()"
+          [url]="srcUrl"
+          viewer="google"
+          style="width: 100%; height: 60vh"
+        ></ngx-doc-viewer>
+      </div>
+    </perfect-scrollbar>
+    <div class="d-flex justify-content-end mt-2">
+      <button
+        class="btn btn-primary mr-5 p-2"
+        (click)="view()"
+        title="{{ 'statistic-view-sample-report' | translate }}"
+      >
+        <em class="mdi mdi-file-cloud mr-2"></em>
+        {{ 'statistic-view-sample-report' | translate }}
+      </button>
+      <ng-container
+        *ngIf="
+          ![
+            'REPORT_PETROLENT_002',
+            'REPORT_MALL_SUPERMKT_001',
+            'REPORT_MARKET_001'
+          ].includes(this.fileCode)
+        "
+      >
+        <button
+          [disabled]="!srcUrl"
+          class="btn btn-primary p-2"
+          (click)="download()"
+          title="{{ 'document-download-license' | translate }}"
+        >
+          <em class="mdi mdi-cloud-download mr-2"></em>
+          {{ 'document-download-license' | translate }}
         </button>
-    </div>
-    <div class="modal-body bg-white">
-        <perfect-scrollbar class="scrollView" [config]="scrollbarConfig" style="height: 62vh; min-height: 300px">
-            <div *ngIf="objFields" class="popup-content container-fluid">
-                <auto-form [data]="_returnData" [isCreatePage]="isCreatePage" (onFormChange)="onFormChange($event)"></auto-form>
-            </div>
-            <div class="row view">
-                <ngx-doc-viewer *ngIf="srcUrl" (loaded)="contentLoaded()" [url]="srcUrl" viewer="google"
-                    style="width:100%;height:60vh;"></ngx-doc-viewer>
-            </div>
-        </perfect-scrollbar>
-        <div class="d-flex justify-content-end mt-2">
-            <button class="btn btn-primary mr-5 p-2" (click)="view()"
-                title="{{'statistic-view-sample-report' | translate}}"><em
-                    class="mdi mdi-file-cloud mr-2"></em>{{'statistic-view-sample-report' | translate}}</button>
-            <button [disabled]="!srcUrl" class="btn btn-primary p-2" (click)="download()"
-                title="{{'document-download-license' | translate}}"><em
-                    class="mdi mdi-cloud-download mr-2"></em>{{'document-download-license' | translate}}</button>
+      </ng-container>
+      <ng-container
+        *ngIf="
+          [
+            'REPORT_PETROLENT_002',
+            'REPORT_MALL_SUPERMKT_001',
+            'REPORT_MARKET_001'
+          ].includes(this.fileCode)
+        "
+      >
+        <div ngbDropdown container="body" class="text-right">
+          <button
+            [disabled]="!srcUrl"
+            class="btn btn-primary p-2"
+            title="{{ 'document-download-license' | translate }}"
+            ngbDropdownToggle
+          >
+            <em class="mdi mdi-cloud-download mr-2"></em>
+            {{ 'document-download-license' | translate }}
+          </button>
+          <div ngbDropdownMenu aria-labelledby="dropdownMenuOutlineButton2">
+            <button
+              ngbDropdownItem
+              class="dropdown-item fontDrop"
+              (click)="exportFile('Word')"
+            >
+              <em class="mdi mdi-file-word mr-2 colorWord"></em>
+              {{ 'statistic-export-word' | translate }}
+            </button>
+            <button
+              ngbDropdownItem
+              class="dropdown-item fontDrop"
+              (click)="exportFile('Excel')"
+            >
+              <em class="mdi mdi-file-excel mr-2 colorExcel"></em>
+              {{ 'statistic-export-excel' | translate }}
+            </button>
+          </div>
         </div>
+      </ng-container>
     </div>
-    <div class="modal-footer bg-white">
-        <button type="button" class="btn btn-secondary p-2" (click)="modal.close('Save click')">{{'global_close' |
-            translate}}</button>
-    </div>
+  </div>
+  <div class="modal-footer bg-white">
+    <button
+      type="button"
+      class="btn btn-secondary p-2"
+      (click)="modal.close('Save click')"
+    >
+      {{ 'global_close' | translate }}
+    </button>
+  </div>
 </ng-template>

@@ -1,28 +1,30 @@
-import { Component, Input, OnInit, ViewChild } from "@angular/core";
-import { AuthService } from "@app/core/services/auth/auth.service";
-import { ApiReturnModel } from "@app/shared/models/global.model";
+import { Component, Input, OnInit, ViewChild } from '@angular/core';
+import { AuthService } from '@app/core/services/auth/auth.service';
+import { ApiReturnModel } from '@app/shared/models/global.model';
 import {
   ModalDismissReasons,
+  NgbDropdown,
   NgbModal,
   NgbModalRef,
-} from "@ng-bootstrap/ng-bootstrap";
-import { TranslateService } from "@ngx-translate/core";
-import { ToastrService } from "ngx-toastr";
-import { ReportService } from "../../shared/services/report.service";
-import { saveAs } from "file-saver";
-import { MainService } from "@app/core/services/main/main.service";
-import { ObjectFieldModel } from "@app/shared/models/main.model";
-import { PerfectScrollbarConfigInterface } from "ngx-perfect-scrollbar";
-import { AutoFormProcess } from "@app/core/lib/auto-form-process";
+} from '@ng-bootstrap/ng-bootstrap';
+import { TranslateService } from '@ngx-translate/core';
+import { ToastrService } from 'ngx-toastr';
+import { ReportService } from '../../shared/services/report.service';
+import { saveAs } from 'file-saver';
+import { MainService } from '@app/core/services/main/main.service';
+import { ObjectFieldModel } from '@app/shared/models/main.model';
+import { PerfectScrollbarConfigInterface } from 'ngx-perfect-scrollbar';
+import { AutoFormProcess } from '@app/core/lib/auto-form-process';
 
 @Component({
-  selector: "sample-save-modal",
-  templateUrl: "./sample-save-modal.component.html",
-  styleUrls: ["./sample-save-modal.component.scss"],
+  selector: 'sample-save-modal',
+  templateUrl: './sample-save-modal.component.html',
+  styleUrls: ['./sample-save-modal.component.scss'],
+  providers: [NgbDropdown],
 })
 export class SampleSaveModalComponent implements OnInit {
-  layerCode: string = "SampleReportRes";
-  layerSubCode: string = "";
+  layerCode: string = 'SampleReportRes';
+  layerSubCode: string = '';
   objFields: ObjectFieldModel[] = [];
   isCreatePage: boolean = true;
 
@@ -33,7 +35,7 @@ export class SampleSaveModalComponent implements OnInit {
 
   @Input() size: string;
   isLoading: boolean = false;
-  srcUrl: string = "";
+  srcUrl: string = '';
   urlDelete: string;
   listIndustryCluster: any[] = [];
   fileCode: string;
@@ -42,7 +44,7 @@ export class SampleSaveModalComponent implements OnInit {
   checklist: any[];
   code: string;
 
-  @ViewChild("saveSampleModal") modal: any;
+  @ViewChild('saveSampleModal') modal: any;
   closeResult: string;
   modalReference: NgbModalRef;
 
@@ -57,7 +59,7 @@ export class SampleSaveModalComponent implements OnInit {
   years: number[] = [];
   typeReport: any;
   industryClusterTitle: string =
-    "search-widget-selectbox-title-industry-cluster";
+    'search-widget-selectbox-title-industry-cluster';
 
   constructor(
     public toast: ToastrService,
@@ -67,8 +69,8 @@ export class SampleSaveModalComponent implements OnInit {
     private authService: AuthService,
     private mainService: MainService
   ) {
-    if (!this.size) this.size = "lg";
-    if (!this.actionType) this.actionType = "create";
+    if (!this.size) this.size = 'lg';
+    if (!this.actionType) this.actionType = 'create';
   }
 
   ngOnInit(): void {
@@ -83,27 +85,31 @@ export class SampleSaveModalComponent implements OnInit {
       this.filterNotInputFields();
       return;
     }
-    let showField = requiredColumn.split(";").filter(item => item !== "");
-    this.mainService.getListObjFields(this.layerCode, this.layerSubCode, "").subscribe(
-      (rs) => {
-        let result = rs as ApiReturnModel;
-        if (result.code == 0) {
-          this.objFields = [...result.data];
-          let tempList = [];
-          showField.forEach(code => {
-            tempList = tempList.concat(this.objFields.filter(item => item.code === code));
-          });
-          this.objFields = [...tempList];
-          this.filterNotInputFields();
-        } else {
-          if (!this.authService.checkInvalidResponse(result))
-            this.toast.error(result.message);
+    let showField = requiredColumn.split(';').filter((item) => item !== '');
+    this.mainService
+      .getListObjFields(this.layerCode, this.layerSubCode, '')
+      .subscribe(
+        (rs) => {
+          let result = rs as ApiReturnModel;
+          if (result.code == 0) {
+            this.objFields = [...result.data];
+            let tempList = [];
+            showField.forEach((code) => {
+              tempList = tempList.concat(
+                this.objFields.filter((item) => item.code === code)
+              );
+            });
+            this.objFields = [...tempList];
+            this.filterNotInputFields();
+          } else {
+            if (!this.authService.checkInvalidResponse(result))
+              this.toast.error(result.message);
+          }
+        },
+        (error) => {
+          this.toast.error(error.message);
         }
-      },
-      (error) => {
-        this.toast.error(error.message);
-      }
-    );
+      );
   }
 
   //#region Auto Form
@@ -137,8 +143,8 @@ export class SampleSaveModalComponent implements OnInit {
 
   refesCheckList() {
     this.checklist = [
-      { id: 1, value: "6 tháng", code: "6MONTH", isSelected: false },
-      { id: 2, value: "1 năm", code: "1YEAR", isSelected: false },
+      { id: 1, value: '6 tháng', code: '6MONTH', isSelected: false },
+      { id: 2, value: '1 năm', code: '1YEAR', isSelected: false },
     ];
   }
 
@@ -151,19 +157,19 @@ export class SampleSaveModalComponent implements OnInit {
       return true;
     }
     if (
-      this.fileCode == "REPORT_INDUSTRIALCLUSTERS_001" &&
+      this.fileCode == 'REPORT_INDUSTRIALCLUSTERS_001' &&
       this.businessCode == null
     ) {
       return true;
     }
     if (
-      this.fileCode == "REPORT_INDUSTRIALCLUSTERS_002" &&
+      this.fileCode == 'REPORT_INDUSTRIALCLUSTERS_002' &&
       this.businessCode == null
     ) {
       return true;
     }
     if (
-      this.fileCode == "REPORT_INDUSTRIALCLUSTERS_003" &&
+      this.fileCode == 'REPORT_INDUSTRIALCLUSTERS_003' &&
       this.selectionDistrict == null
     ) {
       return true;
@@ -172,8 +178,8 @@ export class SampleSaveModalComponent implements OnInit {
   }
 
   open(code, name, requiredColumn) {
-    this.srcUrl = "";
-    this.urlDelete = "";
+    this.srcUrl = '';
+    this.urlDelete = '';
     this.refesCheckList();
     this.typeReport = null;
     this.selectionDistrict = null;
@@ -186,7 +192,7 @@ export class SampleSaveModalComponent implements OnInit {
 
     this.isLoading = false;
     this.modalReference = this.modalService.open(this.modal, {
-      ariaLabelledBy: "modal-basic-title",
+      ariaLabelledBy: 'modal-basic-title',
       centered: false,
       size: this.size,
     });
@@ -221,9 +227,9 @@ export class SampleSaveModalComponent implements OnInit {
 
   private getDismissReason(reason: any): string {
     if (reason === ModalDismissReasons.ESC) {
-      return "by pressing ESC";
+      return 'by pressing ESC';
     } else if (reason === ModalDismissReasons.BACKDROP_CLICK) {
-      return "by clicking on a backdrop";
+      return 'by clicking on a backdrop';
     } else {
       return `with: ${reason}`;
     }
@@ -238,18 +244,24 @@ export class SampleSaveModalComponent implements OnInit {
   }
 
   view() {
-    let requirementData = AutoFormProcess.checkDataRequirement(this._returnData);
+    let requirementData = AutoFormProcess.checkDataRequirement(
+      this._returnData
+    );
 
     if (requirementData.isValid) {
       let data = AutoFormProcess.ProcessingDataToObject(this._returnData);
-      let getValueByKey = (key) => (data[key]) ? data[key] : null;
-      data["FileCode"] = this.fileCode;
-      data["FileName"] = this.fileName;
-      data["YearReport"] = getValueByKey("YearReport");
-      
+      let getValueByKey = (key) => (data[key] ? data[key] : null);
+      data['FileCode'] = this.fileCode;
+      data['FileName'] = this.fileName;
+      data['YearReport'] = getValueByKey('YearReport');
+
       this.viewReportSample(data);
     } else {
-      AutoFormProcess.showFieldErrors(requirementData, this.toast, this.translate);
+      AutoFormProcess.showFieldErrors(
+        requirementData,
+        this.toast,
+        this.translate
+      );
     }
   }
 
@@ -297,7 +309,7 @@ export class SampleSaveModalComponent implements OnInit {
   }
 
   loadListDistrict() {
-    this.reported.getListDistrict("").subscribe(
+    this.reported.getListDistrict('').subscribe(
       (rs) => {
         let result = rs as ApiReturnModel;
         if (result.code == 0) {
@@ -336,5 +348,45 @@ export class SampleSaveModalComponent implements OnInit {
 
   onSelectIndustryCluster($event) {
     this.businessCode = $event.data.code;
+  }
+
+  exportFile(fileType: 'Word' | 'Excel') {
+    let requirementData = AutoFormProcess.checkDataRequirement(
+      this._returnData
+    );
+
+    if (requirementData.isValid) {
+      let data = AutoFormProcess.ProcessingDataToObject(this._returnData);
+      let getValueByKey = (key) => (data[key] ? data[key] : null);
+      data['FileCode'] = this.fileCode;
+      data['FileName'] = this.fileName;
+      data['YearReport'] = getValueByKey('YearReport');
+      data['ExportType'] = fileType;
+
+      this.reported.exportFile(data).subscribe(
+        (res: ApiReturnModel) => {
+          const url = res?.data?.url;
+          if (url) {
+            const fileUrl = this.reported.viewReport(url);
+            saveAs(
+              fileUrl,
+              res?.data?.name ??
+                (this.fileName + fileType === 'Word' ? '.docx' : '.xlsx')
+            );
+          } else {
+            this.toast.error(res.message);
+          }
+        },
+        (error) => {
+          this.toast.error(error.message);
+        }
+      );
+    } else {
+      AutoFormProcess.showFieldErrors(
+        requirementData,
+        this.toast,
+        this.translate
+      );
+    }
   }
 }

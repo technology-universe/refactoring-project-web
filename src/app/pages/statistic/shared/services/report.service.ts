@@ -98,6 +98,10 @@ export class ReportService {
 
         return this.http.get<any>(url)
     }
+    exportFile(data: any) {
+        const url = this.reportAPI.concat(ConstantReport.STATISTIC_EXPORT_FILE);
+        return this.http.post(url, data);
+    }
     callExcel(data: any) {
         const url = this.reportAPI.concat(ConstantReport.STATISTIC_GET_CREATEEXCEL);
         return this.http.post(url, data, { responseType: 'blob' });
