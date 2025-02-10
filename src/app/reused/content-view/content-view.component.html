@@ -5,7 +5,8 @@
       'detail-view-page': isDetailPage
     }"
     [title]="renderDisplayTitle()"
-    [innerHTML]="renderDisplayValue()"
+    [innerHTML]="objField.componentUI === 'ColorPicker' ? renderDisplayValue() : ''"
+    [innerText]="objField.componentUI !== 'ColorPicker' ? renderDisplayValue() : ''"
   ></div>
 </ng-container>
 <ng-container *ngIf="!hasValue()">
