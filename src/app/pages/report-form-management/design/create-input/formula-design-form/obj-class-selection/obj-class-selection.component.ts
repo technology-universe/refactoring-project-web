@@ -83,7 +83,7 @@ export class ObjClassSelectionComponent implements OnInit {
   loadData(searchKey) {
     this._layerListService
       .getListByFuncCode(
-        'FMITDE,FMITDA,FMITDL,FMINSP',
+        'FMITDE,FMITDA,FMITDL,FMINSP,FMELM',
         'asc',
         'funcModuleCode',
         searchKey

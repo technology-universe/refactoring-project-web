@@ -33,7 +33,7 @@ export class CreateInputComponent implements OnInit, OnChanges {
   dataSourceApis = [
     { id: "0", name: "global_resource_type_general", apiUrl: "{SystemApiURL}/objClass?funcModuleCodes=FMCCA&sortBy=name" },
     { id: "1", name: "global_resource_type_sct", apiUrl: "{SystemApiURL}/objClass?funcModuleCodes=FMITCA&sortBy=name" },
-    { id: "2", name: "global_resource_type_objClass", apiUrl: "{SystemApiURL}/objClass?funcModuleCodes=FMITDE,FMITDA,FMITDL,FMINSP&sortOrder=asc&sortBy=funcModuleCode" },
+    { id: "2", name: "global_resource_type_objClass", apiUrl: "{SystemApiURL}/objClass?funcModuleCodes=FMITDE,FMITDA,FMITDL,FMINSP,FMELM&sortOrder=asc&sortBy=funcModuleCode" },
     { id: "3", name: "global_resource_type_custom", apiUrl: "" },
   ];
 

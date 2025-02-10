@@ -20,7 +20,7 @@ export class ObjClassSelectionComponent implements OnInit {
   @Output() onSelectedObjClass = new EventEmitter<ObjClassEvent>();
 
   listLayers: LayerListModel[] = [];
-  
+
   selectedLayerId: string = "";
   selectedLayer: LayerListModel;
   selectedCriteria: string = "";
@@ -36,10 +36,10 @@ export class ObjClassSelectionComponent implements OnInit {
   sort: string = "asc";
   sortBy: string = "name";
 
-  constructor(private authService: AuthService, 
+  constructor(private authService: AuthService,
     public routerService: Router,
-    public activatedRoute: ActivatedRoute, public toast: ToastrService, private basicService: BasicService, 
-    public layerListService:LayerListService, public translate: TranslateService) { 
+    public activatedRoute: ActivatedRoute, public toast: ToastrService, private basicService: BasicService,
+    public layerListService:LayerListService, public translate: TranslateService) {
       this.activatedRoute.queryParams.subscribe(data => {
         this.searchKey = data.searchKey ? data.searchKey : "";
         this.page = data.page ? data.page : 1;
@@ -67,7 +67,7 @@ export class ObjClassSelectionComponent implements OnInit {
       sortBy: this.sortBy,
       searchKey: this.searchKey
     });
-      
+
   }
 
   checkActiveLayerlist(layer: LayerListModel){
@@ -83,7 +83,7 @@ export class ObjClassSelectionComponent implements OnInit {
   }
 
   loadData(searchKey){
-    this.layerListService.getListByFuncCode("FMITDE,FMITDA,FMITDL,FMINSP", "asc", "funcModuleCode", searchKey).subscribe(rs => {
+    this.layerListService.getListByFuncCode("FMITDE,FMITDA,FMITDL,FMINSP,FMELM", "asc", "funcModuleCode", searchKey).subscribe(rs => {
       let result = rs as ApiReturnModel;
       if (result.code == 0) {
         this.listLayers = result.data as LayerListModel[];
