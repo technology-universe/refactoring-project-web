@@ -1,7 +1,7 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, ViewChild } from '@angular/core';
 import { LayerListModel } from '@shared/models/layerlist.model';
 import { ActivatedRoute } from '@angular/router';
-import { ApiReturnModel } from '@shared/models/global.model';
+import { ApiReturnModel, ShapeModel } from '@shared/models/global.model';
 import { AuthService } from '@app/core/services/auth/auth.service';
 import { ToastrService } from 'ngx-toastr';
 import { PerfectScrollbarConfigInterface } from 'ngx-perfect-scrollbar';
@@ -11,6 +11,8 @@ import { combineLatest } from 'rxjs';
 import { tap } from 'rxjs/operators';
 import { ExtendedDataService } from '../../../shared/services/extended-data.service';
 import { ObjectFieldShowType } from '@app/shared/enums/object-field-show-type.enum';
+import { MapComponent } from '../map/map.component';
+import { DrawType } from '@app/core/map/enums/drawType';
 
 @Component({
   selector: 'app-detail',
@@ -19,6 +21,8 @@ import { ObjectFieldShowType } from '@app/shared/enums/object-field-show-type.en
 })
 export class DetailComponent implements OnInit {
   //#region Input, Output
+
+  @ViewChild(MapComponent) _mapComponent: MapComponent;
 
   //#endregion
 
@@ -114,6 +118,11 @@ export class DetailComponent implements OnInit {
           const result = rs as ApiReturnModel;
           if (result.code == 0) {
             this.showingData = result.data;
+            const mapShape: ShapeModel = this.showingData?.baseEnt?.shape ?? {
+              coordinates: this.showingData?.baseEnt?.shapeCoords,
+              type: DrawType.Point,
+            };
+            this._mapComponent.showPoint(mapShape);
           }
         })
       );
