@@ -118,10 +118,11 @@ export class DetailComponent implements OnInit {
           const result = rs as ApiReturnModel;
           if (result.code == 0) {
             this.showingData = result.data;
-            const mapShape: ShapeModel = this.showingData?.baseEnt?.shape ?? {
-              coordinates: this.showingData?.baseEnt?.shapeCoords,
-              type: DrawType.Point,
-            };
+            const mapShape: ShapeModel = this.showingData?.shape ??
+              this.showingData?.baseEnt?.shape ?? {
+                coordinates: this.showingData?.baseEnt?.shapeCoords,
+                type: DrawType.Point,
+              };
             this._mapComponent.showPoint(mapShape);
           }
         })
