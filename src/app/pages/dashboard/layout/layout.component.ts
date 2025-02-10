@@ -10,6 +10,7 @@ import { AuthService } from '@app/core/services/auth/auth.service';
 import { DashboardService } from '@app/core/services/dashboard/dashboard.service';
 import { PubSubService } from '@app/core/services/pub-sub/pub-sub.service';
 import { ConfirmModalComponent } from '@app/reused/confirm-modal/confirm-modal.component';
+import { ComponentModelType } from '@app/shared/enums/component-type.enum';
 import { ComponentModel } from '@app/shared/models/component.model';
 import { ApiReturnModel } from '@app/shared/models/global.model';
 import { TranslateService } from '@ngx-translate/core';
@@ -33,12 +34,6 @@ export class LayoutComponent implements OnInit {
   get dashboardId(): string {
     return this._dashboardId ?? '';
   }
-  @Input() set dashboardCode(value: string) {
-    this._dashboardCode = value;
-  }
-  get dashboardCode(): string {
-    return this._dashboardCode ?? '';
-  }
   @Input() filterCondition: any;
 
   @Output() onEdit = new EventEmitter<object>();
@@ -52,8 +47,11 @@ export class LayoutComponent implements OnInit {
   //#region Variable
 
   private _dashboardId: string = '';
-  private _dashboardCode: string = '';
   private _onReloadRemoteListComponentSubjectEvent$: Subscription;
+
+  readonly LINE_CHART_ELEMENT = ComponentModelType.LineChart;
+  readonly BAR_CHART_ELEMENT = ComponentModelType.BarChart;
+  readonly PIE_CHART_ELEMENT = ComponentModelType.PieChart;
 
   numLgLevel = 3;
   numMdLevel = 4;
@@ -81,7 +79,6 @@ export class LayoutComponent implements OnInit {
     this._onReloadRemoteListComponentSubjectEvent$ =
       this._pubSubService.onReloadRemoteListComponentSubjectEvent.subscribe(
         (dashboard) => {
-          this.dashboardCode = dashboard?.code ?? this.dashboardCode;
           this._getListComponent();
         }
       );
@@ -145,9 +142,9 @@ export class LayoutComponent implements OnInit {
   private _getListComponent() {
     this.data = [];
     this.loading = true;
-    if (!this.dashboardCode) return;
+    if (!this.dashboardId) return;
     this._dashboardService
-      .getListComponent('', this.dashboardCode, 'seq', 'asc')
+      .getListComponent(this.dashboardId, 'seq', 'asc')
       .subscribe(
         (rs) => {
           const result = rs as ApiReturnModel;

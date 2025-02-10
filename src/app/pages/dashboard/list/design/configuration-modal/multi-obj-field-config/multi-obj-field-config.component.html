@@ -30,10 +30,7 @@
           <table #objField class="table table-borderless table-hover">
             <thead class="table-light">
               <tr class="my-auto header-table-fix">
-                <th class="text-center" style="width: 150px">
-                  {{ 'field_config-field_code' | translate }}
-                </th>
-                <th class="text-center" style="width: 300px">
+                <th style="width: 300px">
                   {{ 'field_config-field_name' | translate }}
                 </th>
               </tr>
@@ -47,18 +44,11 @@
                 [ngClass]="{
                   'active-row obj-field': checkActiveObjField(objField)
                 }"
-                class="text-center"
                 style="cursor: pointer"
                 (click)="handleSelectRow(objField)"
               >
                 <td *ngIf="!objField.seqNum" class="not-found-content">
                   <em>{{ 'global_no-infor' | translate }}</em>
-                </td>
-
-                <td>
-                  <p class="mb-1 text-overflow" title="{{ objField.code }}">
-                    {{ objField.code }}
-                  </p>
                 </td>
 
                 <td>

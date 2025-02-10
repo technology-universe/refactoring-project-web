@@ -101,15 +101,13 @@ export class DashboardService {
   //#region Component
 
   getListComponent(
-    code: string,
-    dashboardCode: string,
+    dashboardId: string,
     sortBy: string,
     sortOrder: string
   ) {
     const url = this._DYNAMIC_API_URL
       .concat(Constant.DASHBOARD_COMPONENT_GET_LIST)
-      .replace('{code}', code)
-      .replace('{dashboardCode}', dashboardCode)
+      .replace('{dashboardId}', dashboardId)
       .replace('{sortBy}', sortBy)
       .replace('{sortOrder}', sortOrder);
     return this._http.get(url);

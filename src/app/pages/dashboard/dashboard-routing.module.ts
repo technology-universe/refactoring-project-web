@@ -21,7 +21,7 @@ const routes: Routes = [
         component: ListComponent,
       },
       {
-        path: 'design/:dashboardCode',
+        path: 'design/:dashboardId',
         component: DesignComponent,
       },
     ],

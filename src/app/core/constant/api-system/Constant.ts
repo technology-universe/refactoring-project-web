@@ -181,7 +181,7 @@ export const Constant = {
     SYS_TOKEN_LGSP_CONNECTION_CRUD_BY_LGSP_ID:'SysThirdPartyToken/{id}',
 
     // Dashboard
-    DASHBOARD_GET_LIST: 'dashboard?code={code}&permissionGroupCode={permissionGroupCode}',
+    DASHBOARD_GET_LIST: 'dashboard?permissionGroupCode={permissionGroupCode}',
     DASHBOARD_GET_LIST_BY_USER_ID: 'dashboard/ByUser?userId={userId}',
     DASHBOARD_GET_LIST_PAGING: 'dashboard/listPaging?pageIndex={pageIndex}&pageSize={pageSize}&sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}',
     DASHBOARD_GET_BY_GROUP: 'dashboard/bygroup?permissionGroupId={permissionGroupId}',
@@ -192,26 +192,11 @@ export const Constant = {
     USER_DASHBOARD_UPSERT: 'UserDashboard/upsert',
 
     // Component
-    DASHBOARD_COMPONENT_GET_LIST: 'component?code={code}&dashboardCode={dashboardCode}&sortBy={sortBy}&sortOrder={sortOrder}',
+    DASHBOARD_COMPONENT_GET_LIST: 'component?dashboardId={dashboardId}&sortBy={sortBy}&sortOrder={sortOrder}',
     DASHBOARD_COMPONENT_GET_LIST_PAGING: 'component/listPaging?pageIndex={pageIndex}&pageSize={pageSize}&sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}',
     DASHBOARD_COMPONENT_GET_BY_DASHBOARD: 'component/bydashboard?dashboardId={dashboardId}',
     DASHBOARD_COMPONENT_CRUD: 'component/{id}',
     DASHBOARD_COMPONENT_GET_DATASOURCE: 'component/GetDataSource?objClassId={objClassId}&objClassType={objClassType}&objFieldId={objFieldId}&filterType={filterType}&fromDate={fromDate}&toDate={toDate}&componentType={componentType}&refresh={refresh}',
-
-    // Component color
-    DASHBOARD_COMPONENT_COLOR_GET_LIST: 'componentcolor?code={code}&dashboardCode={dashboardCode}',
-    DASHBOARD_COMPONENT_COLOR_GET_LIST_PAGING: 'componentcolor/listPaging?pageIndex={pageIndex}&pageSize={pageSize}&sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}',
-    DASHBOARD_COMPONENT_COLOR_CRUD: 'componentcolor/{id}',
-
-    // Component type
-    DASHBOARD_COMPONENT_TYPE_GET_LIST: 'componenttype?code={code}&dashboardCode={dashboardCode}',
-    DASHBOARD_COMPONENT_TYPE_GET_LIST_PAGING: 'componenttype/listPaging?pageIndex={pageIndex}&pageSize={pageSize}&sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}',
-    DASHBOARD_COMPONENT_TYPE_CRUD: 'componenttype/{id}',
-
-    // Component size
-    DASHBOARD_COMPONENT_SIZE_GET_LIST: 'componentsize?code={code}&dashboardCode={dashboardCode}',
-    DASHBOARD_COMPONENT_SIZE_GET_LIST_PAGING: 'componentsize/listPaging?pageIndex={pageIndex}&pageSize={pageSize}&sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}',
-    DASHBOARD_COMPONENT_SIZE_CRUD: 'componentsize/{id}',
 
     // Terms
     TERMS_GET_LIST: 'terms?sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}',

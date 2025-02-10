@@ -47,7 +47,6 @@ export class ConfigurationModalComponent implements OnInit {
   _objFieldConfigComponent: ObjFieldConfigComponent;
   @Input() size: string = ModalSize.XL;
   @Input() dashboardId: string = '';
-  @Input() dashboardCode: string = '';
 
   @Input() selectedObjClass: ObjClassModel;
   @Input() selectedObjField: ObjectFieldModel;
@@ -260,7 +259,11 @@ export class ConfigurationModalComponent implements OnInit {
         this.onUpdateSubmit.emit(data);
       }
     } else {
-      AutoFormProcess.showFieldErrors(requirementData, this._toastrService, this._translateService);
+      AutoFormProcess.showFieldErrors(
+        requirementData,
+        this._toastrService,
+        this._translateService
+      );
     }
   }
 
@@ -311,7 +314,6 @@ export class ConfigurationModalComponent implements OnInit {
 
     data['dashboard'] = {
       id: this.dashboardId,
-      code: this.dashboardCode,
     };
 
     const dataSource = {

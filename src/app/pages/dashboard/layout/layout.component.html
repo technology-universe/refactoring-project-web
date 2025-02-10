@@ -1,24 +1,32 @@
 <div class="dashboard-wrapper row" #dashboard>
   <div *ngIf="loading" class="initial-loader"></div>
   <ng-container *ngFor="let item of data">
-    <div
-      class="dashboard-element {{ item.type?.code }} grid-lg-{{
-        calcWidthSize(numLgLevel, item.width?.code)
-      }} grid-md-{{ calcWidthSize(numMdLevel, item.width?.code) }} grid-sm-{{
-        calcWidthSize(numSmLevel, item.width?.code)
-      }} grid-{{ calcWidthSize(numLevel, item.width?.code) }}
+    <ng-container
+      *ngIf="
+        item?.type?.code !== LINE_CHART_ELEMENT &&
+        item?.type?.code !== BAR_CHART_ELEMENT &&
+        item?.type?.code !== PIE_CHART_ELEMENT
+      "
+    >
+      <div
+        class="dashboard-element {{ item.type?.code }} grid-lg-{{
+          calcWidthSize(numLgLevel, item.width?.code)
+        }} grid-md-{{ calcWidthSize(numMdLevel, item.width?.code) }} grid-sm-{{
+          calcWidthSize(numSmLevel, item.width?.code)
+        }} grid-{{ calcWidthSize(numLevel, item.width?.code) }}
       column-{{ convertSizeCodeToSize(item.width?.code) }}
       row-{{ convertSizeCodeToSize(item.height?.code) }}"
-    >
-      <app-element
-        [isConfiguration]="isConfiguration"
-        [data]="item"
-        [loading]="loading"
-        [filterCondition]="filterCondition"
-        (onEdit)="handleEdit($event)"
-        (onDelete)="handleDelete($event)"
-      ></app-element>
-    </div>
+      >
+        <app-element
+          [isConfiguration]="isConfiguration"
+          [data]="item"
+          [loading]="loading"
+          [filterCondition]="filterCondition"
+          (onEdit)="handleEdit($event)"
+          (onDelete)="handleDelete($event)"
+        ></app-element>
+      </div>
+    </ng-container>
   </ng-container>
 </div>
 

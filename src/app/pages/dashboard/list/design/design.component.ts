@@ -43,7 +43,6 @@ export class DesignComponent implements OnInit {
 
   isShowLoading: boolean = false;
   dashboardId: string = '';
-  dashboardCode: string = '';
   permissionGroupId: string = '';
 
   listObjClass: ObjClassModel[] = [];
@@ -65,10 +64,9 @@ export class DesignComponent implements OnInit {
     private _dashboardService: DashboardService
   ) {
     this._activatedRoute.params.subscribe((params) => {
-      this.dashboardCode = params.dashboardCode;
+      this.dashboardId = params.dashboardId;
     });
     this._activatedRoute.queryParams.subscribe((params) => {
-      this.dashboardId = params.dbId;
       this.permissionGroupId = params.pgId;
     });
   }

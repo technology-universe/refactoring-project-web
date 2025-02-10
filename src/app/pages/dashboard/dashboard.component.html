@@ -71,7 +71,7 @@
     <ng-container *ngIf="filterCondition && selectedDashboard">
       <app-layout
         [isConfiguration]="false"
-        [dashboardCode]="selectedDashboard?.code"
+        [dashboardId]="selectedDashboard?.id"
         [filterCondition]="filterCondition"
       ></app-layout>
     </ng-container>

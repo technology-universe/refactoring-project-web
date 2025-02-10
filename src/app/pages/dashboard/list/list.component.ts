@@ -55,7 +55,6 @@ export class ListComponent implements OnInit {
   title = '';
   subTitle = '';
   searchKey = '';
-  dashboardCode: string = '';
 
   //#endregion
 
@@ -103,13 +102,12 @@ export class ListComponent implements OnInit {
   }
 
   handleGoToDesignPage($event) {
-    const code = $event.code;
     const id = $event.id;
     const permissionGroupId = $event?.permissionGroup?.id;
-    if (!code || !permissionGroupId) return;
+    if (!id || !permissionGroupId) return;
 
-    this._routerService.navigate(['dashboard/design', code], {
-      queryParams: { dbId: id, pgId: permissionGroupId },
+    this._routerService.navigate(['dashboard/design', id], {
+      queryParams: { pgId: permissionGroupId },
     });
   }
 

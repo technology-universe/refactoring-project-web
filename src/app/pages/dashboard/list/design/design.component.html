@@ -14,14 +14,13 @@
 
   <app-layout
     [isConfiguration]="true"
-    [dashboardCode]="dashboardCode"
+    [dashboardId]="dashboardId"
     (onEdit)="handleOpenUpdateModal($event)"
   ></app-layout>
 </div>
 
 <configuration-modal
   [dashboardId]="dashboardId"
-  [dashboardCode]="dashboardCode"
   [listObjClass]="listObjClass"
   [listObjFieldComponent]="listObjFieldComponent"
   (onCreateSubmit)="handleCreateSubmit($event)"
