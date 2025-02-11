@@ -137,7 +137,7 @@ export class SelectboxMultiChoiceComponent implements OnInit {
           ];
 
           const selectedItems = this.dropdownData.filter((element) =>
-            this.currentValue.includes(element?.[this.valueField])
+            this.currentValue?.includes(element?.[this.valueField])
           );
           this.onSelectObject.emit(selectedItems);
         }
