@@ -12,7 +12,7 @@ import { ConfirmModalComponent } from '@reused/confirm-modal/confirm-modal.compo
 import { TranslateService } from '@ngx-translate/core';
 import { Basic } from '@app/core/lib/basic';
 import { PermissionType } from '@core/services/permission/enums/permission.enum';
-
+import { environment } from '@env/environment';
 @Component({
   selector: 'app-agri-product-manage',
   templateUrl: './agri-product-manage.component.html',
@@ -39,6 +39,7 @@ export class AgrialProductManageComponent implements OnInit {
   //sort
   sort: string = "desc";
   sortBy: string = "createdAt";
+  environment = environment;
 
   @ViewChild(ConfirmModalComponent) _deleteModal: ConfirmModalComponent;
   title: string;
@@ -71,7 +72,7 @@ export class AgrialProductManageComponent implements OnInit {
       this.extendedCode = pathName.substring(pathName.lastIndexOf('/') + 1);
 
       const pathParentName = pathName.replace('/' + this.extendedCode, '');
-      this.extendedParentCode = pathParentName.substring(pathParentName.lastIndexOf('/') + 1);      
+      this.extendedParentCode = pathParentName.substring(pathParentName.lastIndexOf('/') + 1);
     })
   }
 
@@ -148,7 +149,7 @@ export class AgrialProductManageComponent implements OnInit {
       sort: this.sort,
       sortBy: this.sortBy,
       searchKey: this.searchKey
-    });    
+    });
   }
 
   back() {

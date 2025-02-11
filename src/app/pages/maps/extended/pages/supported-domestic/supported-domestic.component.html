@@ -22,7 +22,8 @@
                             <searchbox [id]='"searchCapacityManagForeignId"' [value]="searchKey" (onSearch)="search($event)"></searchbox>
                         </form>
                         <button class="btn btn-primary" *ngIf="checkPermission(currentLayer, _permissionCreateType)" (click)="create()"><em class="mdi mdi-plus"></em> {{"global_create" | translate}}</button>
-                    </div>
+                        <app-import-extended [objClassCode]="extendedCode" [moduleUrl]="environment.ITD_API_URL" (onImportComplete)="loadData(extendedCode, page, sort, sortBy, searchKey)"></app-import-extended>
+                      </div>
                 </div>
             </div>
             <div class="row mt-4">
@@ -36,11 +37,11 @@
                                 <thead class="table-light header-table-fix">
                                     <tr class="text-center">
                                         <th class="action-col middle-vertical">{{'global_action' | translate}}</th>
-                                        <th class="middle-vertical" style="width: 150px">{{renderTableNameByCode('Code')}}</th>                            
-                                        <th class="middle-vertical" style="width: 150px">{{renderTableNameByCode('Name')}}</th>                            
+                                        <th class="middle-vertical" style="width: 150px">{{renderTableNameByCode('Code')}}</th>
+                                        <th class="middle-vertical" style="width: 150px">{{renderTableNameByCode('Name')}}</th>
                                         <th class="middle-vertical">{{renderTableNameByCode('Product')}}</th>
                                         <th class="middle-vertical">{{renderTableNameByCode('BusinessType')}}</th>
-                                        <th class="middle-vertical">{{renderTableNameByCode('DistSystem')}}</th>                  
+                                        <th class="middle-vertical">{{renderTableNameByCode('DistSystem')}}</th>
                                         <th class="middle-vertical" style="width: 150px">{{renderTableNameByCode('QualityStandards')}}</th>
                                         <th class="middle-vertical">{{renderTableNameByCode('MajorMarket')}}</th>
                                     </tr>
@@ -51,7 +52,7 @@
                                             <button class="btn btn-action" *ngIf="checkPermission(currentLayer, _permissionViewType)" title="{{'global_detail' | translate}}" (click)="detail(data.id)"><span class="mdi mdi-eye text-success"></span></button>
                                             <button class="btn btn-action" *ngIf="checkPermission(currentLayer, _permissionViewType)" title="{{'extended-management-view_on_map-title' | translate}}" (click)="viewMap(data)"><span class="mdi mdi-earth text-info"></span></button>
                                             <button class="btn btn-action" *ngIf="checkPermission(currentLayer, _permissionUpdateType)" title="{{'global_edit' | translate}}" (click)="edit(data.id)"><span class="mdi mdi-pencil text-primary"></span></button>
-                                            <button class="btn btn-action" *ngIf="checkPermission(currentLayer, _permissionDeleteType)" title="{{'global_delete' | translate}}" (click)="delete(data.id)"><span class="mdi mdi-delete text-danger"></span></button>    
+                                            <button class="btn btn-action" *ngIf="checkPermission(currentLayer, _permissionDeleteType)" title="{{'global_delete' | translate}}" (click)="delete(data.id)"><span class="mdi mdi-delete text-danger"></span></button>
                                         </td>
                                         <td *ngIf="data.code" class="text-left pl-3">{{data.code}}</td>
                                         <td *ngIf="!data.code" class="text-left pl-3 not-found-content"><em>{{'global_no-infor' | translate}}</em></td>
@@ -68,24 +69,24 @@
                                         <td *ngIf="data.majorMarket" class="text-center">{{data.majorMarket.name}}</td>
                                         <td *ngIf="!data.majorMarket" class="text-center not-found-content"><em>{{'global_no-infor' | translate}}</em></td>
                                     </tr>
-                                </tbody> 
+                                </tbody>
                             </table>
                         </perfect-scrollbar>
                         <div class="mt-2" *ngIf="totalData == 0">
                             <em class="not-found-content">{{'global_not-found' | translate}}</em>
-                        </div>  
+                        </div>
                     </div>
                 </div>
             </div>
         </div>
         <div class="card-footer">
             <div class="mt-2" *ngIf="totalData > 0">
-                <ngb-pagination 
+                <ngb-pagination
                     [(page)]="page" (pageChange)="changePage($event)"
                     [pageSize]="pageSize" [collectionSize]="totalData" [boundaryLinks]="true" [maxSize]="5" [rotate]="true" [ellipses]="false"
                     aria-label="Default pagination" class="pt-3 pagination-rounded d-flex justify-content-end">
-                </ngb-pagination> 
-            </div>  
+                </ngb-pagination>
+            </div>
         </div>
     </div>
 </div>

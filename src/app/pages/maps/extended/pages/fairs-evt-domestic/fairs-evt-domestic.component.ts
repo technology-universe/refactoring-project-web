@@ -13,7 +13,7 @@ import { TranslateService } from '@ngx-translate/core';
 import { Basic } from '@app/core/lib/basic';
 import { UserPermissionService } from '@core/services/permission/services/user-permission.service';
 import { PermissionType } from '@core/services/permission/enums/permission.enum';
-
+import { environment } from '@env/environment';
 @Component({
   selector: 'app-fairs-evt-domestic',
   templateUrl: './fairs-evt-domestic.component.html',
@@ -37,6 +37,7 @@ export class FairsEvtDomesticComponent implements OnInit {
   //sort
   sort: string = "desc";
   sortBy: string = "createdAt";
+  environment = environment;
 
   @ViewChild(ConfirmModalComponent) _deleteModal: ConfirmModalComponent;
   title: string;
@@ -48,8 +49,8 @@ export class FairsEvtDomesticComponent implements OnInit {
   _permissionCreateType: PermissionType = PermissionType.create;
   _permissionDeleteType: PermissionType = PermissionType.delete;
 
-  constructor(private extendedDataService: ExtendedDataService, private authService: AuthService, private routerService: Router, private activatedRoute: ActivatedRoute, 
-    public toast: ToastrService, public basicService: BasicService, public translate: TranslateService, private userPermService: UserPermissionService) { 
+  constructor(private extendedDataService: ExtendedDataService, private authService: AuthService, private routerService: Router, private activatedRoute: ActivatedRoute,
+    public toast: ToastrService, public basicService: BasicService, public translate: TranslateService, private userPermService: UserPermissionService) {
       this.activatedRoute.queryParams.subscribe(data => {
         this.page = data.page ? parseInt(data.page) : 1;
         this.searchKey = data.searchKey ? data.searchKey : "";
@@ -136,7 +137,7 @@ export class FairsEvtDomesticComponent implements OnInit {
       sortBy: this.sortBy,
       searchKey: this.searchKey
     });
-      
+
   }
 
   back(){

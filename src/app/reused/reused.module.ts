@@ -45,6 +45,7 @@ import { SelectboxWSearchLayerComponent } from './selectbox-w-search-layer/selec
 import { ExportResultModalComponent } from './export-result-modal/export-result-modal.component';
 import { ImportAddOnComponent } from './import-addon/import-addon.component';
 import { ColorPickerModule } from 'primeng/colorpicker';
+import { ImportExtendedComponent } from '@app/reused/import-extended/import-extended.component';
 
 @NgModule({
   declarations: [
@@ -81,6 +82,7 @@ import { ColorPickerModule } from 'primeng/colorpicker';
     SelectboxWSearchLayerComponent,
     ExportResultModalComponent,
     ImportAddOnComponent,
+    ImportExtendedComponent
   ],
   imports: [
     CommonModule,
@@ -129,6 +131,7 @@ import { ColorPickerModule } from 'primeng/colorpicker';
     SelectboxWSearchLayerComponent,
     ExportResultModalComponent,
     ImportAddOnComponent,
+    ImportExtendedComponent,
     ColorPickerModule,
   ],
 })
