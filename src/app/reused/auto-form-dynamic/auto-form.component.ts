@@ -7,11 +7,11 @@ import { environment } from '@env/environment';
 import { DrawType } from '@app/core/map/enums/drawType';
 
 @Component({
-  selector: 'auto-form',
+  selector: 'dynamic-auto-form',
   templateUrl: './auto-form.component.html',
   styleUrls: ['./auto-form.component.scss']
 })
-export class AutoFormComponent implements OnInit {
+export class DynamicAutoFormComponent implements OnInit {
   @Input() data: object;
   @Input() isCreatePage: boolean;
   @Input() hasPreventEdit: boolean = false;

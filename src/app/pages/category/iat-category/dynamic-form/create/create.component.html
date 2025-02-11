@@ -19,11 +19,11 @@
             }}</span>
           </div>
           <div class="pr-5 pl-5">
-            <auto-form
+            <dynamic-auto-form
               [data]="_returnData"
               [isCreatePage]="!dataId"
               (onFormChange)="handleFormChange($event)"
-            ></auto-form>
+            ></dynamic-auto-form>
           </div>
           <div class="pt-3 d-flex justify-content-end mr-2">
             <button
