@@ -33,6 +33,7 @@
               [attr.accept]="acceptFilesInput"
               [attr.value]="inputValue"
               (change)="handleSelectFile($event)"
+              title="Yêu cầu các tập tin là: {{ acceptFilesLabel }}"
             />
             <label class="custom-file-label">
               {{ fileUploaded.length }}
