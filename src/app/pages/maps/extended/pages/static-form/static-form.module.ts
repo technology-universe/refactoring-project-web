@@ -7,10 +7,9 @@ import { CreateComponent } from './create/create.component';
 import { SharedModule } from '@app/shared/shared.module';
 import { ReusedModule } from '@app/reused/reused.module';
 import { AutoFormDynamicModule } from '@app/reused/auto-form-dynamic/auto-form.module';
-import { MapComponent } from './map/map.component';
 
 @NgModule({
-  declarations: [StaticFormComponent, DetailComponent, CreateComponent, MapComponent],
+  declarations: [StaticFormComponent, DetailComponent, CreateComponent],
   imports: [
     CommonModule,
     StaticFormRoutingModule,
