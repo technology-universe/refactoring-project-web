@@ -13,6 +13,7 @@ import { TranslateService } from '@ngx-translate/core';
 import { Basic } from '@app/core/lib/basic';
 import { UserPermissionService } from '@core/services/permission/services/user-permission.service';
 import { PermissionType } from '@core/services/permission/enums/permission.enum';
+import { environment } from '@env/environment';
 
 @Component({
   selector: 'app-agri-ind-facility',
@@ -43,6 +44,7 @@ export class AgrialIndustrialFacilityComponent implements OnInit {
   title: string;
   subTitle: string;
   modalType: string;
+  environment = environment;
 
   _permissionViewType: PermissionType = PermissionType.view;
   _permissionUpdateType: PermissionType = PermissionType.update;

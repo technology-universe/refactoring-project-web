@@ -51,6 +51,7 @@
             >
               <em class="mdi mdi-plus"></em> {{ 'global_create' | translate }}
             </button>
+            <app-import-extended [objClassCode]="objClassCode" [moduleUrl]="environment.ITD_API_URL" (onImportComplete)="onImportCompleteHandler()"></app-import-extended>
             <!-- <button class="btn btn-success" (click)="handleExportExcel($event)">
               <em class="mdi mdi-file-excel"></em>
               {{ 'global_export_excel' | translate }}

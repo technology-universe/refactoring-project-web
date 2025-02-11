@@ -16,7 +16,7 @@ import { combineLatest } from 'rxjs';
 import { ExtendedDataService } from '../../shared/services/extended-data.service';
 import { ObjectFieldModel } from '@app/shared/models/main.model';
 import { ObjectFieldShowType } from '@app/shared/enums/object-field-show-type.enum';
-
+import { environment } from '@env/environment';
 @Component({
   selector: 'app-static-form',
   templateUrl: './static-form.component.html',
@@ -50,6 +50,7 @@ export class StaticFormComponent implements OnInit {
   searchKey: string = '';
   sort: string = 'desc';
   sortBy: string = 'createdAt';
+  environment = environment;
 
   title: string;
   subTitle: string;
@@ -235,7 +236,9 @@ export class StaticFormComponent implements OnInit {
         )
       );
   }
-
+  public onImportCompleteHandler() {
+    this._loadData();
+  }
   private _loadData(queryParams = {}) {
     this._loadExtendedData(queryParams).subscribe();
   }
