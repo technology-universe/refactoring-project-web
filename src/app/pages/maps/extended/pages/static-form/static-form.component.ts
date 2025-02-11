@@ -168,6 +168,15 @@ export class StaticFormComponent implements OnInit {
     this.back();
   }
 
+  handleGoToMapPage(baseEntCode: string) {
+    this._routerService.navigate(
+      [`data-management/extended/map-viewer`, this.objClassCode, baseEntCode],
+      {
+        queryParams: { returnPage: this.page, returnSearch: this.searchKey },
+      }
+    );
+  }
+
   //#endregion
 
   //#region Data
