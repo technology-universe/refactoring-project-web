@@ -62,11 +62,11 @@
             [config]="scrollbarConfig"
           >
             <div *ngIf="objFields?.length > 0" class="popup-content">
-              <auto-form
+              <dynamic-auto-form
                 [data]="_returnData"
                 [isCreatePage]="isCreatePage"
                 (onFormChange)="handleFormChange($event)"
-              ></auto-form>
+              ></dynamic-auto-form>
             </div>
           </perfect-scrollbar>
         </div>

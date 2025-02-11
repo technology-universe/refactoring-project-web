@@ -51,7 +51,11 @@
             >
               <em class="mdi mdi-plus"></em> {{ 'global_create' | translate }}
             </button>
-            <app-import-extended [objClassCode]="objClassCode" [moduleUrl]="environment.ITD_API_URL" (onImportComplete)="onImportCompleteHandler()"></app-import-extended>
+            <app-import-extended
+              [objClassCode]="objClassCode"
+              [moduleUrl]="environment.ITD_API_URL"
+              (onImportComplete)="onImportCompleteHandler()"
+            ></app-import-extended>
             <!-- <button class="btn btn-success" (click)="handleExportExcel($event)">
               <em class="mdi mdi-file-excel"></em>
               {{ 'global_export_excel' | translate }}
@@ -105,6 +109,16 @@
                 <tbody *ngIf="showingData.length > 0">
                   <tr *ngFor="let data of showingData" class="text-center">
                     <td class="text-center">
+                      <button
+                        *ngIf="data?.shape"
+                        class="btn btn-action"
+                        title="{{
+                          'extended-management-view_on_map-title' | translate
+                        }}"
+                        (click)="handleGoToMapPage(data?.baseEnt?.code)"
+                      >
+                        <span class="mdi mdi-earth text-info"></span>
+                      </button>
                       <button
                         class="btn btn-action"
                         *ngIf="checkPermission(objClass, _permissionViewType)"

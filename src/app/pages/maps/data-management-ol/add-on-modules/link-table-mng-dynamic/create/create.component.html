@@ -22,11 +22,11 @@
         <div class="detail-page">
           <div class="pr-5 pl-5">
             <div *ngIf="childFields" class="popup-content">
-              <auto-form
+              <dynamic-auto-form
                 [data]="_returnData"
                 [isCreatePage]="isCreateModal"
                 (onFormChange)="handleFormChange($event)"
-              ></auto-form>
+              ></dynamic-auto-form>
             </div>
           </div>
         </div>

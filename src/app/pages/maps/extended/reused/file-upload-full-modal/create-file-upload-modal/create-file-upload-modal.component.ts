@@ -82,7 +82,8 @@ export class CreateFileUploadModalComponent implements OnInit {
   inputValue: string = '';
 
   acceptFilesInput: string;
-  allowedFileList: string[] = [];
+  acceptFilesLabel: string;
+  allowedFileList: any[] = [];
   filesUpload: any[] = [];
   fileUploaded: FilesUploadModelV2[] = [];
 
@@ -120,7 +121,10 @@ export class CreateFileUploadModalComponent implements OnInit {
 
     //----
     for (let item of this.filesUpload) {
-      if (item?.type && !this.allowedFileList.includes(item.type)) {
+      if (
+        item?.type &&
+        this.allowedFileList?.every((file) => !file.value?.includes(item.type))
+      ) {
         this._toastService.error(`Tập tin ${item.name} chưa đúng định dạng.`);
         return;
       }
@@ -313,39 +317,66 @@ export class CreateFileUploadModalComponent implements OnInit {
       if (this.isCreatePage) this._create(data);
       else this._update(this.dataId, data);
     } else {
-      AutoFormProcess.showFieldErrors(requirementData, this._toastService, this._translateService);
+      AutoFormProcess.showFieldErrors(
+        requirementData,
+        this._toastService,
+        this._translateService
+      );
     }
   }
 
   validateFileType() {
     const fileTypeDict = {
-      office: [
-        'application/pdf',
-        'application/msword',
-        'application/vnd.openxmlformats-officedocument.wordprocessingml.document',
-        'application/vnd.ms-excel',
-        'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',
-      ],
-      word: [
-        'application/msword',
-        'application/vnd.openxmlformats-officedocument.wordprocessingml.document',
-      ],
-      excel: [
-        'application/vnd.ms-excel',
-        'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',
-      ],
-      pdf: ['application/pdf'],
-      imageTypes: ['image/jpeg', 'image/jpg', 'image/png', 'image/gif'],
-      videoTypes: ['video/mp4', 'video/webm'],
+      office: {
+        label: 'Word, Excel, PDF',
+        value: [
+          'application/pdf',
+          'application/msword',
+          'application/vnd.openxmlformats-officedocument.wordprocessingml.document',
+          'application/vnd.ms-excel',
+          'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',
+        ],
+      },
+      word: {
+        label: 'Word',
+        value: [
+          'application/msword',
+          'application/vnd.openxmlformats-officedocument.wordprocessingml.document',
+        ],
+      },
+      excel: {
+        label: 'Excel',
+        value: [
+          'application/vnd.ms-excel',
+          'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',
+        ],
+      },
+      pdf: {
+        label: 'PDF',
+        value: ['application/pdf'],
+      },
+      imageTypes: {
+        label: 'Hình ảnh',
+        value: ['image/jpeg', 'image/jpg', 'image/png', 'image/gif'],
+      },
+      videoTypes: {
+        label: 'Video',
+        value: ['video/mp4', 'video/webm'],
+      },
     };
     let typeList = this.type.split(',');
     this.allowedFileList = [];
     for (const fileType of typeList) {
       this.allowedFileList = this.allowedFileList.concat(
-        fileTypeDict[fileType]
+        fileTypeDict?.[fileType]
       );
     }
-    this.acceptFilesInput = this.allowedFileList.toString();
+    this.acceptFilesInput = this.allowedFileList
+      ?.map((file) => file.value)
+      ?.toString();
+    this.acceptFilesLabel = this.allowedFileList
+      ?.map((file) => file.label)
+      ?.toString();
   }
 
   open(modalTitle, title = '', subTitle = '', id, data = null) {
@@ -395,6 +426,9 @@ export class CreateFileUploadModalComponent implements OnInit {
     this.fileUploaded = [];
     if (this._returnData['FileName']) {
       this._returnData['FileName'].value = null;
+    }
+    if (this._returnData['Name']) {
+      this._returnData['Name'].value = null;
     }
     this.resetAttrValueUpload();
   }
