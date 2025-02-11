@@ -11,6 +11,7 @@ import { PopupConfig } from '@reused/shared/config/popup.config';
 import { LayerListService } from '@core/services/layerlist/layerlist.service';
 import { AuthService } from '@core/services/auth/auth.service';
 import { ExtendedDataService } from '../../../shared/services/extended-data.service';
+import { ObjectFieldShowType } from '@app/shared/enums/object-field-show-type.enum';
 
 @Component({
   selector: 'popup-extended',
@@ -135,6 +136,7 @@ export class PopupComponent implements OnInit {
       let result = rs as ApiReturnModel;
       if (result.code == 0) {
         let layerFields = result.data as LayerFieldsModel[];
+        layerFields = layerFields.filter(field => field?.[ObjectFieldShowType.View]);
         this.checkNotSharingFields(layerFields);
       } else {
         if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
@@ -147,28 +149,39 @@ export class PopupComponent implements OnInit {
   checkNotSharingFields(layerFields: LayerFieldsModel[]) {
     if (!this._detailInforData) return;
 
-    for (const [key, value] of Object.entries(this._detailInforData)) {
-      this._detailInforData[key] = {
-        value: value,
-        name: key
-      }
-      for (let field of layerFields){ 
-        if (key.toLowerCase() == field.code.toLowerCase()) {
-          if (this.checkNotShowingField(field.​​​code)) {
-            delete this._detailInforData[key];
-          } 
-          else {
-            this._detailInforData[key] = {
-              value: value,
-              name: field.name,
-              seqNumber: field.seqNum,
-              dataType: field.dataType
-            }
-          }
-        } 
-        // else if (key.toLowerCase() == field.code.toLowerCase() && field.allowShare === 0)  delete this._detailInforData[key];
-      }
-    }
+    this._detailInforData = layerFields
+      .map((field) => ({
+        [field.code.toLowerFirstLetter()]: {
+          value: this._detailInforData?.[field.code.toLowerFirstLetter()],
+          name: field.name,
+          seqNumber: field.seqNum,
+          dataType: field.dataType,
+        },
+      }))
+      .reduce((accum, curr) => ({ ...accum, ...curr }), {});
+
+    // for (const [key, value] of Object.entries(this._detailInforData)) {
+    //   this._detailInforData[key] = {
+    //     value: value,
+    //     name: key
+    //   }
+    //   for (let field of layerFields){ 
+    //     if (key.toLowerCase() == field.code.toLowerCase()) {
+    //       if (this.checkNotShowingField(field.​​​code)) {
+    //         delete this._detailInforData[key];
+    //       } 
+    //       else {
+    //         this._detailInforData[key] = {
+    //           value: value,
+    //           name: field.name,
+    //           seqNumber: field.seqNum,
+    //           dataType: field.dataType
+    //         }
+    //       }
+    //     } 
+    //     // else if (key.toLowerCase() == field.code.toLowerCase() && field.allowShare === 0)  delete this._detailInforData[key];
+    //   }
+    // }
   } 
 
   checkType(value){

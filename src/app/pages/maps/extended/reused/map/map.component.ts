@@ -229,7 +229,7 @@ export class MapComponent implements OnDestroy, AfterViewInit {
     singleSelectedFeature.setStyle(new Style({
       image: new Icon({
         src: layer.iconUrl,
-        scale: 0.08,
+        scale: layer.funcModuleCode === 'FMITDA' ? 1 : 0.08,
       }),
     }));
     singleHighlightLayerSource.addFeature(singleHighlightFeature);
