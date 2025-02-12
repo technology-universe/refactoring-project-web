@@ -189,7 +189,7 @@ export class MainComponent implements OnInit {
   }
 
   handleExportExcel($event) {
-    this._exportExcel(this.objClassCode);
+    this._exportExcel(this.objClassCode, this.searchKey);
   }
 
   handleExportExcelTemplate($event) {
@@ -315,8 +315,8 @@ export class MainComponent implements OnInit {
       );
   }
 
-  private _exportExcel(objClassCode: string) {
-    this._dynamicService.exportExcelByObjClassCode(objClassCode).subscribe(
+  private _exportExcel(objClassCode: string, searchKey: string) {
+    this._dynamicService.exportExcelByObjClassCode(objClassCode, searchKey).subscribe(
       (rs) => {
         Basic.exportExcel(rs, objClassCode);
       },

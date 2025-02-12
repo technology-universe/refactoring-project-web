@@ -223,7 +223,7 @@ export class DynamicFormComponent implements OnInit {
   }
 
   handleExportExcel($event) {
-    this._exportExcel(this.dynamicObjClassCode);
+    this._exportExcel(this.dynamicObjClassCode, this.searchKey);
   }
 
   handleExportExcelTemplate($event) {
@@ -372,7 +372,7 @@ export class DynamicFormComponent implements OnInit {
       );
   }
 
-  private _exportExcel(objClassCode: string) {
+  private _exportExcel(objClassCode: string, searchKey: string) {
     const queryParams = this.dynamicObjClassCode
       ? {
           [this.dynamicParentObjClassCode + 'Code']: this.dynamicParentObjCode,
@@ -380,7 +380,7 @@ export class DynamicFormComponent implements OnInit {
       : {};
 
     this._dynamicService
-      .exportExcelByObjClassCode(objClassCode, queryParams)
+      .exportExcelByObjClassCode(objClassCode, searchKey, queryParams)
       .subscribe(
         (rs) => {
           Basic.exportExcel(rs, objClassCode);

@@ -32,6 +32,7 @@ export class ImportExtendedComponent implements OnInit {
   @Input() fileTypeCode: string = 'DynamicImport';
   @Input() objClassCode: string = '';
   @Input() moduleUrl: string = '';
+  @Input() searchKey: string = '';
 
   @Output() onImportComplete = new EventEmitter();
 
@@ -69,7 +70,7 @@ export class ImportExtendedComponent implements OnInit {
 
   //#region Event
   handleExportExcel($event) {
-    this._exportExcel(this.objClassCode, this.moduleUrl);
+    this._exportExcel(this.objClassCode, this.moduleUrl, this.searchKey);
   }
 
   handleExportExcelTemplate($event) {
@@ -158,8 +159,8 @@ export class ImportExtendedComponent implements OnInit {
     };
   }
 
-  private _exportExcel(objClassCode: string, moduleUrl: string) {
-      this._exportService.exportExcel(objClassCode,moduleUrl).subscribe(
+  private _exportExcel(objClassCode: string, moduleUrl: string, searchKey: string) {
+      this._exportService.exportExcel(objClassCode,moduleUrl,searchKey).subscribe(
         (rs) => {
           Basic.exportExcel(rs, objClassCode);
         },

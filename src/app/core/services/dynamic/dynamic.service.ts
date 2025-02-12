@@ -184,10 +184,11 @@ export class DynamicService {
     return this.http.post(url, data, { responseType: 'blob' });
   }
 
-  exportExcelByObjClassCode(objClassCode, queryParams?: any) {
+  exportExcelByObjClassCode(objClassCode, searchKey, queryParams?: any) {
     let url = this._DYNAMIC_API_URL
       .concat(DynamicConstant.EXPORT_OBJECT)
-      .replace('{objClassCode}', objClassCode);
+      .replace('{objClassCode}', objClassCode)
+      .replace('{searchKey}', searchKey);
 
     if (
       queryParams &&
