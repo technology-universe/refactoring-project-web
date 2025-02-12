@@ -93,3 +93,9 @@
     width: 100% !important;
   }
 }
+
+.cell {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}

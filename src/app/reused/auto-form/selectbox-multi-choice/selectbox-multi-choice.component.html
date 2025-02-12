@@ -22,13 +22,14 @@
   <ng-template let-group pTemplate="group">
     <table *ngIf="group.headers?.length > 0" class="table table-borderless">
       <thead class="bg-secondary">
-        <tr style="display: flex; gap: 10px">
-          <th style="width: 47.2px"></th>
+        <tr
+          class="row align-items-center pt-0 pb-0"
+          style="padding-left: 47.2px"
+        >
           <th
-            *ngFor="let header of group.headers"
-            [ngStyle]="{
-              width: group.headers?.length > 1 ? 'min(120px, 100%)' : ''
-            }"
+            *ngFor="let header of group.headers; index as i"
+            class="cell pl-1 pr-1 col-{{ listColClass[i] }}"
+            [title]="header"
           >
             {{ header }}
           </th>
@@ -51,13 +52,12 @@
   <ng-template let-item pTemplate="item">
     <table class="table table-borderless">
       <tbody>
-        <tr style="display: flex; gap: 10px">
+        <tr class="row align-items-center pt-0 pb-0">
           <td
-            *ngFor="let displayField of displayFields"
-            [ngStyle]="{
-              width: displayFields?.length > 1 ? 'min(120px, 100%)' : ''
-            }"
+            *ngFor="let displayField of displayFields; index as i"
             style="text-wrap: balance"
+            class="cell pl-1 pr-1 col-{{ listColClass[i] }}"
+            [title]="item[displayField] ? item[displayField] : item?.Name"
           >
             {{ item[displayField] ? item[displayField] : item?.Name }}
           </td>

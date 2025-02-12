@@ -57,6 +57,7 @@ export class SelectboxMultiChoiceComponent implements OnInit {
   dropdownData: any = [];
   filterDropdownData: any = [];
   showingDataByGroup: any = [];
+  listColClass: number[] = [];
 
   //#endregion
 
@@ -136,6 +137,8 @@ export class SelectboxMultiChoiceComponent implements OnInit {
             },
           ];
 
+          this.listColClass = this.getColClass(this.displayFields?.length);
+
           const selectedItems = this.dropdownData.filter((element) =>
             this.currentValue?.includes(element?.[this.valueField])
           );
@@ -181,17 +184,30 @@ export class SelectboxMultiChoiceComponent implements OnInit {
       {},
       ...(function _flatten(o, parentKey) {
         return [].concat(
-          ...Object.keys(o).map((k) => {
-            const validKey = parentKey ? parentKey + '_' + k : k;
-            const result =
-              typeof o[k] === 'object'
-                ? _flatten(o[k], validKey)
-                : { [validKey]: o[k] };
-            return result;
-          })
+          ...(!o
+            ? []
+            : Object.keys(o).map((k) => {
+                const validKey = parentKey ? parentKey + '_' + k : k;
+                const result =
+                  typeof o[k] === 'object'
+                    ? _flatten(o[k], validKey)
+                    : { [validKey]: o[k] };
+                return result;
+              }))
         );
       })(object)
     );
+  }
+
+  getColClass(size = 1, result = Array(size).fill(0), total = 12) {
+    if (!size) return result;
+    for (let index = 0; index < size; index++) {
+      if (total <= 0) return result;
+      result[index]++;
+      total--;
+    }
+    if (total > 0) this.getColClass(size, result, total);
+    return result;
   }
 
   //#endregion

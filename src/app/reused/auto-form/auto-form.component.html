@@ -94,6 +94,7 @@
                             [valueField]="item.value.valueField"
                             [filterFields]="item.value.filterFields"
                             [displayFields]="item.value.displayFields"
+                            [headerFields]="item.value.headerFields"
                             (onSelect)="item.value.value = $event; onChangeInput()">
                         </auto-form-multi-choice>
                     </div>
@@ -135,6 +136,7 @@
                                   [valueField]="item.value.valueField"
                                   [filterFields]="item.value.filterFields"
                                   [displayFields]="item.value.displayFields"
+                                  [headerFields]="item.value.headerFields"
                                   (onSelect)="onSelectUnitField($event, getUnitField(item.key)); onChangeInput()">
                               </auto-form-multi-choice>
                           </div>
