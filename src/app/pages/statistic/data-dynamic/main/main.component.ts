@@ -204,8 +204,8 @@ export class MainComponent implements OnInit {
 
   ngOnInit(): void {
     this.showOrHiden = false;
-    // this.loadListLayer();
-    this._loadDataByGroup();
+    this._loadListLayer();
+    // this._loadDataByGroup();
     this.loadListDistrict();
     this.dataStatistic = null;
   }
@@ -233,61 +233,74 @@ export class MainComponent implements OnInit {
 
   //#region Data
 
-  private _loadDataByGroup() {
-    const sortBy = 'seqNum';
-    const sortOrder = 'asc';
-    const code = '';
-    const subCode = '';
-    const modelType = ModelType.Static;
-
-    this._dynamicByAreaService
-      .getListObjectClassByGroup(
-        sortBy,
-        sortOrder,
-        code,
-        subCode,
-        '',
-        modelType
-      )
-      .subscribe(
-        (rs) => {
-          const result = rs as ApiReturnModel;
-          if (result.code == 0) {
-            this.layerGroupData = result.data as LayerGroupModel[];
-            this.layerGroupData.sort((g1, g2) =>
-              g1.seqNum > g2.seqNum ? 1 : g1.seqNum < g2.seqNum ? -1 : 0
-            );
-            this.layerGroupData = this.layerGroupData.filter(
-              (layerGroup) =>
-                layerGroup.show === undefined || layerGroup.show === '1'
-            );
-            for (const group of this.layerGroupData) {
-              // group.childrend = group.childrend.filter(
-              //   (layer) => layer?.status?.code === StatusType.Show
-              // );
-              group.childrend.sort((g1, g2) =>
-                g1.seqNumInGroup > g2.seqNumInGroup
-                  ? 1
-                  : g1.seqNumInGroup < g2.seqNumInGroup
-                  ? -1
-                  : 0
-              );
-            }
-            const layers = [].concat.apply(
-              [],
-              this.layerGroupData.map((group) => group.childrend)
-            );
-            this._getListLayer(layers);
-          } else {
-            if (!this.authService.checkInvalidResponse(result))
-              this.toast.error(result.message);
-          }
-        },
-        (error) => {
-          this.toast.error(error.message);
-        }
-      );
+  private _loadListLayer() {
+    this.statistictService.getListAllowStatistic("").subscribe(rs => {
+      let result = rs as ApiReturnModel;
+      if (result.code == 0) {
+        this.listLayer = result.data;
+      } else {
+        if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
+      }
+    }, error => {
+      this.toast.error(error.message);
+    })
   }
+
+  // private _loadDataByGroup() {
+  //   const sortBy = 'seqNum';
+  //   const sortOrder = 'asc';
+  //   const code = '';
+  //   const subCode = '';
+  //   const modelType = ModelType.Static;
+
+  //   this._dynamicByAreaService
+  //     .getListObjectClassByGroup(
+  //       sortBy,
+  //       sortOrder,
+  //       code,
+  //       subCode,
+  //       '',
+  //       modelType
+  //     )
+  //     .subscribe(
+  //       (rs) => {
+  //         const result = rs as ApiReturnModel;
+  //         if (result.code == 0) {
+  //           this.layerGroupData = result.data as LayerGroupModel[];
+  //           this.layerGroupData.sort((g1, g2) =>
+  //             g1.seqNum > g2.seqNum ? 1 : g1.seqNum < g2.seqNum ? -1 : 0
+  //           );
+  //           this.layerGroupData = this.layerGroupData.filter(
+  //             (layerGroup) =>
+  //               layerGroup.show === undefined || layerGroup.show === '1'
+  //           );
+  //           for (const group of this.layerGroupData) {
+  //             // group.childrend = group.childrend.filter(
+  //             //   (layer) => layer?.status?.code === StatusType.Show
+  //             // );
+  //             group.childrend.sort((g1, g2) =>
+  //               g1.seqNumInGroup > g2.seqNumInGroup
+  //                 ? 1
+  //                 : g1.seqNumInGroup < g2.seqNumInGroup
+  //                 ? -1
+  //                 : 0
+  //             );
+  //           }
+  //           const layers = [].concat.apply(
+  //             [],
+  //             this.layerGroupData.map((group) => group.childrend)
+  //           );
+  //           this._getListLayer(layers);
+  //         } else {
+  //           if (!this.authService.checkInvalidResponse(result))
+  //             this.toast.error(result.message);
+  //         }
+  //       },
+  //       (error) => {
+  //         this.toast.error(error.message);
+  //       }
+  //     );
+  // }
 
   private _getListLayer(layers: LayerListModel[]) {
     this.listLayer = layers.filter(
