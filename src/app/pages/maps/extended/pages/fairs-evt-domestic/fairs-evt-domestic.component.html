@@ -22,7 +22,7 @@
                             <searchbox [id]='"searchFairsEvtDomesticId"' [value]="searchKey" (onSearch)="search($event)"></searchbox>
                         </form>
                         <button class="btn btn-primary" *ngIf="checkPermission(currentLayer, _permissionCreateType)" (click)="create()"><em class="mdi mdi-plus"></em> {{"global_create" | translate}}</button>
-                        <app-import-extended [objClassCode]="extendedCode" [moduleUrl]="environment.ITD_API_URL" (onImportComplete)="loadData(extendedCode, page, sort, sortBy, searchKey)" [searchKey] = "searchKey"></app-import-extended>
+                        <!-- <app-import-extended [objClassCode]="extendedCode" [moduleUrl]="environment.ITD_API_URL" (onImportComplete)="loadData(extendedCode, page, sort, sortBy, searchKey)" [searchKey] = "searchKey"></app-import-extended> -->
                     </div>
                 </div>
             </div>
