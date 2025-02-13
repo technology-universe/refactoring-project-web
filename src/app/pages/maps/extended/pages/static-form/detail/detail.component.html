@@ -55,6 +55,50 @@
                 [data]="showingData"
               ></view-detail-dynamic>
             </div>
+            <div *ngIf="checkObjClassCode(objClassCode)" class="popup-content">
+              <h4 class="">File đính kèm:</h4>
+              <perfect-scrollbar
+                [config]="scrollbarConfig"
+                class="heightscroll"
+                style="height: calc(100vh - 23.5rem); width: 30vw;"
+                >
+                <form *ngIf="getAttachFiles()?.length > 0" class="form">
+                  <table class="table table-striped">
+                    <tbody>
+                      <tr *ngFor="let item of getAttachFiles(); index as i">
+                        <td class="text-break pl-3">
+                          {{ item.name }}
+                        </td>
+                        <td class="text-center index-col">
+                          <a
+                            *ngIf="item.downloadFileURI"
+                            (click)="handleOpenDocViewer(item.downloadFileURI)"
+                            title="{{ 'global_view-file' | translate }}"
+                            class="btn btn-action"
+                          >
+                            <em class="mdi mdi-eye text-success"></em>
+                          </a>
+                          <a
+                            *ngIf="item.downloadFileURI"
+                            href="{{ item.downloadFileURI }}"
+                            title="{{ 'document-download-license' | translate }}"
+                            class="btn btn-action"
+                          >
+                            <em class="mdi mdi-download text-info"></em>
+                          </a>
+                        </td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </form>
+                <p
+                  *ngIf="!getAttachFiles().length"
+                  class="not-found-content mb-1"
+                >
+                  <em>{{ 'global_no-infor' | translate }}</em>
+                </p>
+              </perfect-scrollbar>
+            </div>
           </perfect-scrollbar>
         </div>
       </div>
@@ -66,3 +110,6 @@
     </div>
   </div>
 </div>
+<view-attach-file-modal
+  [title]="'global_view_attach_file'"
+></view-attach-file-modal>

@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, ViewChild } from '@angular/core';
 import { LayerListModel } from '@shared/models/layerlist.model';
 import { ActivatedRoute } from '@angular/router';
 import { ApiReturnModel } from '@shared/models/global.model';
@@ -11,7 +11,7 @@ import { combineLatest } from 'rxjs';
 import { tap } from 'rxjs/operators';
 import { ExtendedDataService } from '../../../shared/services/extended-data.service';
 import { ObjectFieldShowType } from '@app/shared/enums/object-field-show-type.enum';
-
+import { ViewAttachFileModalComponent } from '@app/reused/view-attach-file-modal/view-attach-file-modal.component';
 @Component({
   selector: 'app-detail',
   templateUrl: './detail.component.html',
@@ -19,6 +19,8 @@ import { ObjectFieldShowType } from '@app/shared/enums/object-field-show-type.en
 })
 export class DetailComponent implements OnInit {
   //#region Input, Output
+  @ViewChild(ViewAttachFileModalComponent)
+   _viewAttachFileModal: ViewAttachFileModalComponent;
 
   //#endregion
 
@@ -81,7 +83,9 @@ export class DetailComponent implements OnInit {
   handleBack($event) {
     this.back();
   }
-
+  handleOpenDocViewer(srcUrl: string) {
+    this._viewAttachFileModal.open(srcUrl);
+  }
   //#endregion
 
   //#region Data
@@ -118,6 +122,18 @@ export class DetailComponent implements OnInit {
         })
       );
   }
+  getAttachFiles() {
+    const attachedFiles =
+      this.showingData?.files?.map((attachedFile) => ({
+        downloadFileURI: attachedFile.fileURL,
+        fileName: attachedFile.fileName,
+        name: attachedFile.name,
+        type: attachedFile.fileType,
+        fileSize: attachedFile.fileSize,
+      })) ?? [];
+
+    return attachedFiles;
+  }
 
   //#endregion
 
@@ -129,6 +145,10 @@ export class DetailComponent implements OnInit {
       urls?.filter((item) => item !== undefined && item !== null)?.join('/')
     );
   }
-
+  checkObjClassCode(code: string){
+    if(code == "NewRuralCriteria04")
+      return true;
+    return false;
+  }
   //#endregion
 }

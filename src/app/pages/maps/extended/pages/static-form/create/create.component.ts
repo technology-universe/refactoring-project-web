@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, ViewChild } from '@angular/core';
 import { LayerListModel } from '@shared/models/layerlist.model';
 import { ActivatedRoute } from '@angular/router';
 import { ApiReturnModel } from '@shared/models/global.model';
@@ -14,6 +14,7 @@ import { AutoFormProcess } from '@app/core/lib/auto-form-process';
 import { ExtendedDataService } from '../../../shared/services/extended-data.service';
 import { Basic } from '@app/core/lib/basic';
 import { ObjectFieldShowType } from '@app/shared/enums/object-field-show-type.enum';
+import { FileUploadModalComponent } from '@app/reused/file-upload-modal/file-upload-modal.component';
 
 @Component({
   selector: 'app-create',
@@ -22,6 +23,7 @@ import { ObjectFieldShowType } from '@app/shared/enums/object-field-show-type.en
 })
 export class CreateComponent implements OnInit {
   //#region Input, Output
+  @ViewChild('attachFileModal') _attachFileModal: FileUploadModalComponent;
 
   //#endregion
 
@@ -40,7 +42,8 @@ export class CreateComponent implements OnInit {
   isCreatePage: boolean = true;
   scrollbarConfig: PerfectScrollbarConfigInterface = { suppressScrollX: false };
   _returnData: object = {};
-
+  fileType = 'NewRuralCriteria04';
+  attachedFiles: any[] = [];
   dataId: string = '';
   showingData: any;
 
@@ -103,7 +106,17 @@ export class CreateComponent implements OnInit {
     );
     if (requirementData.isValid) {
       const data = AutoFormProcess.ProcessingDataToObject(this._returnData);
-
+      if(this.checkObjClassCode(this.objClassCode)){
+        const files =
+        this.attachedFiles?.map((attachedFiles) => ({
+          FileName: attachedFiles.fileName,
+          Name: attachedFiles.name,
+          FileSize: attachedFiles.fileSize.toString(),
+          FileType: this.fileType,
+          FileURL: attachedFiles.downloadFileURI,
+        })) ?? [];
+        data['files'] = files;
+      }
       if (this.isCreatePage) this._create(data);
       else this._update(this.dataId, data);
     } else {
@@ -118,6 +131,17 @@ export class CreateComponent implements OnInit {
   handleBack($event) {
     this.back();
   }
+  handleOpenAttachedFilesModal($event) {
+    const modalTitle = 'Đính kèm file';
+    const title = '';
+    const subTitle = '';
+    this._attachFileModal.open(modalTitle, title, subTitle);
+  }
+
+  handleSubmitAttachedFiles($event) {
+    this.attachedFiles = [...$event];
+  }
+
 
   //#endregion
 
@@ -161,6 +185,7 @@ export class CreateComponent implements OnInit {
             this._translateService.instant('global_create_success')
           );
           this.back();
+          this.attachedFiles = [];
         } else {
           if (!this._authService.checkInvalidResponse(result))
             this._toastrService.error(result.message);
@@ -181,6 +206,7 @@ export class CreateComponent implements OnInit {
             this._translateService.instant('global_update_success')
           );
           this.back();
+          this.attachedFiles = [];
         } else {
           if (!this._authService.checkInvalidResponse(result))
             this._toastrService.error(result.message);
@@ -219,6 +245,12 @@ export class CreateComponent implements OnInit {
         ? ObjectFieldShowType.Create
         : ObjectFieldShowType.Update
     );
+  }
+
+  checkObjClassCode(code: string){
+    if(code == "NewRuralCriteria04")
+      return true;
+    return false;
   }
 
   //#endregion

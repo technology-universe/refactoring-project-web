@@ -68,6 +68,26 @@
                 (onFormChange)="handleFormChange($event)"
               ></dynamic-auto-form>
             </div>
+            <div *ngIf="checkObjClassCode(objClassCode)" class="row popup-row align-items-center">
+              <div class="col-5 p-1">
+                <label class="popup-content-title font-weight-bold"
+                  >Đính kèm File:</label
+                >
+              </div>
+              <div class="col-7 p-1">
+                <span class="content ml-4"
+                  >{{ attachedFiles?.length }}
+                  {{ 'global_view_uploaded_file' | translate }}</span
+                >
+                <button
+                  class="btn btn-icon text-info"
+                  (click)="handleOpenAttachedFilesModal($event)"
+                  title="{{ 'digitized-records_upload_file' | translate }}"
+                >
+                  <em class="mdi mdi-upload"></em>
+                </button>
+              </div>
+            </div>
           </perfect-scrollbar>
         </div>
       </div>
@@ -94,3 +114,11 @@
     </div>
   </div>
 </div>
+<file-upload-modal-v2
+  #attachFileModal
+  [fileType]="fileType"
+  [type]="'office'"
+  [fileData]="attachedFiles"
+  (submit)="handleSubmitAttachedFiles($event)"
+>
+</file-upload-modal-v2>
