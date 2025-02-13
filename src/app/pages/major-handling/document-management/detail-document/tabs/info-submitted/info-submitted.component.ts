@@ -113,13 +113,13 @@ export class InfoSubmittedComponent implements OnInit {
     // let res = <HttpResponse<Blob>>await this.documentService.downloadAttachmentByID(row.fileName).toPromise();
     // var blobURL = URL.createObjectURL(res.body);
     // window.open(blobURL);
-    const url = this.documentService.generateAttachmentURL(row.fileName);
-    this._viewAttachFileModal.open(url);
+    // const url = this.documentService.generateAttachmentURL(row.fileURL);
+    this._viewAttachFileModal.open(row.fileURL);
   }
   async downLoad(row:fileAttach) {
     // let res = <HttpResponse<Blob>>await this.documentService.downloadAttachmentByID(row.fileName).toPromise();
-    // saveAs(res.body, row.fileName);    
-    const url = this.documentService.generateAttachmentURL(row.fileName);
-    window.open(url);
+    saveAs(row.fileURL, row.fileName);
+    // const url = this.documentService.generateAttachmentURL(row.fileURL);
+    // window.open(url);
   }
 }
