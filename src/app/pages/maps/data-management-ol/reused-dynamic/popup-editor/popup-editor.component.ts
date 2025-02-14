@@ -147,7 +147,11 @@ export class PopupEditorDynamicComponent implements OnInit {
 
       this.onSubmit.emit(this._returnData);
     } else {
-      AutoFormProcess.showFieldErrors(requirementData, this._toastrService, this._translateService);
+      AutoFormProcess.showFieldErrors(
+        requirementData,
+        this._toastrService,
+        this._translateService
+      );
     }
   }
 
@@ -225,7 +229,11 @@ export class PopupEditorDynamicComponent implements OnInit {
       this.isShowLoading = false;
     } else {
       this.isShowLoading = false;
-      AutoFormProcess.showFieldErrors(requirementData, this._toastrService, this._translateService);
+      AutoFormProcess.showFieldErrors(
+        requirementData,
+        this._toastrService,
+        this._translateService
+      );
     }
   }
 
@@ -278,6 +286,14 @@ export class PopupEditorDynamicComponent implements OnInit {
 
   handleHeaderClick() {
     if (this.isMinimizePopup) this.isMinimizePopup = !this.isMinimizePopup;
+  }
+
+  handleUploadFile($event, target) {
+    target.value = $event?.[0]?.downloadFileURI;
+  }
+
+  handleDeleteFile($event, target) {
+    target.value = null;
   }
 
   //#endregion

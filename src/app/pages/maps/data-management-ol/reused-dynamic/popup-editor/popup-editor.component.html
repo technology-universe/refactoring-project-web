@@ -403,6 +403,47 @@
                     >
                     </selecbox-multi-choice>
                   </div>
+
+                  <div *ngIf="item.value.componentUi === 'FileUI'">
+                    <span>
+                      {{ !item.value.value ? 0 : 1 }}
+                      {{ 'global_view_uploaded_file_short' | translate }}
+                    </span>
+                    <button
+                      (click)="
+                        fileUploadModal.open(
+                          'Tải tập tin ' + item.value.name,
+                          '',
+                          ''
+                        )
+                      "
+                      class="btn btn-icon text-info"
+                      title="{{ 'global_upload' | translate }}"
+                    >
+                      <em class="mdi mdi-upload"></em>
+                    </button>
+                    <file-upload-modal-v2
+                      #fileUploadModal
+                      [fileData]="
+                        !item?.value?.value
+                          ? []
+                          : [
+                              {
+                                downloadFileURI: item?.value?.value,
+                                name: item?.value?.value?.split('/')?.pop()
+                              }
+                            ]
+                      "
+                      [multiple]="false"
+                      [fileSize]="item.value.maxSize * 1024"
+                      [fileType]="'DynamicImport'"
+                      [type]="'office'"
+                      (submit)="handleUploadFile($event, item.value)"
+                      (onDelete)="handleDeleteFile($event, item.value)"
+                      (onReset)="handleDeleteFile($event, item.value)"
+                    ></file-upload-modal-v2>
+                  </div>
+
                   <div
                     *ngIf="
                       validate(

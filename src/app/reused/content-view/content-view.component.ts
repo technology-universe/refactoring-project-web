@@ -1,7 +1,14 @@
-import { ChangeDetectorRef, Component, Input, OnInit } from '@angular/core';
+import {
+  ChangeDetectorRef,
+  Component,
+  Input,
+  OnInit,
+  ViewChild,
+} from '@angular/core';
 import { BasicService } from '@app/core/services/basic/basic.service';
 import { ObjectFieldModel } from '@app/shared/models/main.model';
 import '@app/core/extensions/string-extension';
+import { ViewAttachFileModalComponent } from '../view-attach-file-modal/view-attach-file-modal.component';
 
 @Component({
   selector: 'app-content-view',
@@ -10,6 +17,9 @@ import '@app/core/extensions/string-extension';
 })
 export class ContentViewComponent implements OnInit {
   //#region Input, Output
+
+  @ViewChild(ViewAttachFileModalComponent)
+  _viewAttachFileModal: ViewAttachFileModalComponent;
 
   @Input() objField: ObjectFieldModel;
   @Input() data: any;
@@ -47,6 +57,10 @@ export class ContentViewComponent implements OnInit {
   //#endregion
 
   //#region Event
+
+  openDocViewer(srcUrl: string) {
+    this._viewAttachFileModal.open(srcUrl);
+  }
 
   //#endregion
 

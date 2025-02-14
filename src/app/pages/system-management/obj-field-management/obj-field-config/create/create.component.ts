@@ -47,6 +47,7 @@ export class CreateComponent implements OnInit {
   dataTypeMail = "mail";
   dataTypePhone = "phone";
   dataTypeString = "string";
+  dataTypeFile = "file";
 
   dataTypeUUI = "uuid";
   apiType2 = "{{SystemApiURL}}/objfieldv2/byCode?objClassCode=InspectionTeam&sortBy=name&level=1";
@@ -461,11 +462,17 @@ export class CreateComponent implements OnInit {
   }
 
   onSelectDataTypeField(eventMaxLength) {
-    if(eventMaxLength == this.dataTypeString || eventMaxLength == this.dataTypeMail || eventMaxLength == this.dataTypePhone){
+    if(eventMaxLength == this.dataTypeString ||
+      eventMaxLength == this.dataTypeMail ||
+      eventMaxLength == this.dataTypePhone){
       this.isCollapsed = false;
       if(!this.actionFormGroup.controls['maxLength'].valid){
         this.actionFormGroup.controls['maxLength'].setValue('255');
       }
+    }
+    else if(eventMaxLength == this.dataTypeFile){
+      this.isCollapsed = true;
+      this.actionFormGroup.controls['maxLength'].setValue('1000');
     }
     else{
       this.isCollapsed = true;

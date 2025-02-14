@@ -59,7 +59,8 @@ export class AutoFormProcessDynamic {
           field.dataType === 'string' ||
           field.dataType === 'code' ||
           field.dataType === 'mail' ||
-          field.dataType === 'phone'
+          field.dataType === 'phone' ||
+          field.dataType === 'file'
         )
           returnData[fieldCode] = {
             type: field.dataType,

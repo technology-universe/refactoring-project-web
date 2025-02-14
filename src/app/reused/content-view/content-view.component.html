@@ -1,16 +1,49 @@
 <ng-container *ngIf="hasValue()">
-  <div
-    [ngClass]="{
-      'content-view': isLimittedContentLength,
-      'detail-view-page': isDetailPage
-    }"
-    [title]="renderDisplayTitle()"
-    [innerHTML]="objField.componentUI === 'ColorPicker' ? renderDisplayValue() : ''"
-    [innerText]="objField.componentUI !== 'ColorPicker' ? renderDisplayValue() : ''"
-  ></div>
+  <ng-container *ngIf="objField.dataType === 'file'">
+    <div
+      [ngClass]="{
+        'content-view': isLimittedContentLength,
+        'detail-view-page': isDetailPage
+      }"
+    >
+      <a
+        (click)="openDocViewer(value)"
+        title="{{ 'global_view-file' | translate }}"
+        class="btn btn-action"
+      >
+        <em class="mdi mdi-eye text-success"></em>
+      </a>
+      <a
+        href="{{ value }}"
+        title="{{ 'document-download-license' | translate }}"
+        class="btn btn-action"
+      >
+        <em class="mdi mdi-download text-info"></em>
+      </a>
+    </div>
+  </ng-container>
+  <ng-container *ngIf="objField.componentUI !== 'FileUI'">
+    <div
+      [ngClass]="{
+        'content-view': isLimittedContentLength,
+        'detail-view-page': isDetailPage
+      }"
+      [title]="renderDisplayTitle()"
+      [innerHTML]="
+        objField.componentUI === 'ColorPicker' ? renderDisplayValue() : ''
+      "
+      [innerText]="
+        objField.componentUI !== 'ColorPicker' ? renderDisplayValue() : ''
+      "
+    ></div>
+  </ng-container>
 </ng-container>
 <ng-container *ngIf="!hasValue()">
   <div class="text-truncate text-gray text-small">
     <em>{{ 'global_no-infor' | translate }}</em>
   </div>
 </ng-container>
+
+<view-attach-file-modal
+  [title]="'global_view_attach_file'"
+></view-attach-file-modal>

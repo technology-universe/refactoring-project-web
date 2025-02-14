@@ -262,18 +262,45 @@
                         else valueNotNull
                       "
                       class="popup-content-value"
-                      ><em>{{ 'global_no-infor' | translate }}</em></span
                     >
+                      <em>{{ 'global_no-infor' | translate }}</em>
+                    </span>
                     <ng-template #valueNotNull>
                       <span
                         *ngIf="
-                          checkType(item.value.value) == 'object' &&
-                            item.value.value.name;
-                          else checkShowTime
+                          item?.value?.dataType === 'file';
+                          else checkShowValue
                         "
                         class="popup-content-value"
-                        >{{ item.value.value.name }}</span
                       >
+                        <a
+                          *ngIf="item.value.value"
+                          (click)="openDocViewer(item.value.value)"
+                          title="{{ 'global_view-file' | translate }}"
+                          class="btn btn-action"
+                        >
+                          <em class="mdi mdi-eye text-success"></em>
+                        </a>
+                        <a
+                          *ngIf="item.value.value"
+                          href="{{ item.value.value }}"
+                          title="{{ 'document-download-license' | translate }}"
+                          class="btn btn-action"
+                        >
+                          <em class="mdi mdi-download text-info"></em>
+                        </a>
+                      </span>
+                      <ng-template #checkShowValue>
+                        <span
+                          *ngIf="
+                            checkType(item.value.value) == 'object' &&
+                              item.value.value.name;
+                            else checkShowTime
+                          "
+                          class="popup-content-value"
+                          >{{ item.value.value.name }}</span
+                        >
+                      </ng-template>
                       <ng-template #checkShowTime>
                         <span
                           *ngIf="
@@ -453,3 +480,7 @@
 <link-table-mng-dynamic
   (onActionLinkTable)="handleActionLinkTable()"
 ></link-table-mng-dynamic>
+
+<view-attach-file-modal
+  [title]="'global_view_attach_file'"
+></view-attach-file-modal>

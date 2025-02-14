@@ -120,4 +120,12 @@ export class DynamicAutoFormComponent implements OnInit {
     }
     return item.value.apiUrl;
   }
+
+  handleUploadFile($event, target) {
+    target.value = $event?.[0]?.downloadFileURI;
+  }
+
+  handleDeleteFile($event, target) {
+    target.value = null;
+  }
 }

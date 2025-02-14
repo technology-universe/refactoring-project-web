@@ -34,6 +34,7 @@ import { DynamicService } from '@app/core/services/dynamic/dynamic.service';
 import { TableStatus } from '@app/shared/enums/table-status.enum';
 import { ModelType } from '@app/shared/enums/model-type.enum';
 import { PopupSize } from '../../shared/configs/popup-size.config';
+import { ViewAttachFileModalComponent } from '@app/reused/view-attach-file-modal/view-attach-file-modal.component';
 
 @Component({
   selector: 'popup-data-dynamic',
@@ -68,6 +69,8 @@ export class PopupDataDynamicComponent implements OnInit {
   _popupExtend: PopupExtendDynamicComponent;
   @ViewChild(ConfirmModalComponent) deleteModal: ConfirmModalComponent;
   @ViewChild(LinkTableMngComponent) _linkTableModal: LinkTableMngComponent;
+  @ViewChild(ViewAttachFileModalComponent)
+  _viewAttachFileModal: ViewAttachFileModalComponent;
 
   //#endregion
 
@@ -439,6 +442,7 @@ export class PopupDataDynamicComponent implements OnInit {
           : Basic.lowercaseFirstLetter(field.code);
       if (this._basicInforFields.includes(field.code.toLowerCase())) {
         this._basicInforData[code] = {
+          code: code,
           value: this._data[code],
           name: field.name,
           seqNumber: field.seqNum,
@@ -451,6 +455,7 @@ export class PopupDataDynamicComponent implements OnInit {
           delete this._basicInforData[code];
       } else {
         this._detailInforData[code] = {
+          code: code,
           value: this._data[code],
           name: field.name,
           seqNumber: field.seqNum,
@@ -539,6 +544,10 @@ export class PopupDataDynamicComponent implements OnInit {
         ? values.map((value) => '- ' + value).join('<br />')
         : 'Không có dữ liệu';
     return result;
+  }
+
+  openDocViewer(srcUrl: string) {
+    this._viewAttachFileModal.open(srcUrl);
   }
 
   //#endregion

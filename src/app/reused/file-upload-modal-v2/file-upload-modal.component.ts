@@ -32,7 +32,9 @@ export class FileUploadModalV2Component implements OnInit {
   _viewAttachFileModal: ViewAttachFileModalComponent;
   @Output() submit = new EventEmitter<any>();
   @Output() onDelete = new EventEmitter<any>();
+  @Output() onReset = new EventEmitter<any>();
   @Input() size: string = 'md';
+  @Input() fileSize: number = 0;
   @Input() fileType: string = '';
   @Input() type: string = '';
   @Input() fileData: FilesUploadModel[] = [];
@@ -214,6 +216,7 @@ export class FileUploadModalV2Component implements OnInit {
   }
 
   refresh() {
+    this.onReset.emit(this.fileUploaded);
     this.filesUpload = [];
     this.fileUploaded = [];
     this.resetAttrValueUpload();
@@ -241,12 +244,6 @@ export class FileUploadModalV2Component implements OnInit {
   onFileSelected($event) {
     this._inputFileElement = $event.target;
     this.isDisabledSubmitImport = false;
-    if (!this.multiple) {
-      // this.refresh();
-      // this.resetAttrValueUpload();
-      this.filesUpload = [];
-      this.fileUploaded = [];
-    }
     for (let item of $event.target.files) {
       const file = item;
       const nextSibling = $event?.target?.nextElementSibling;
@@ -257,7 +254,9 @@ export class FileUploadModalV2Component implements OnInit {
       if (!file) return;
 
       const extension = this.fileTypeModel.fileExtensions;
-      const uploadSize = Number(this.fileTypeModel.uploadSize);
+      const uploadSize = this.fileSize
+        ? this.fileSize
+        : Number(this.fileTypeModel.uploadSize);
 
       // Check File extension
       const fileExtension = file?.name?.split('.')?.pop();
@@ -268,6 +267,10 @@ export class FileUploadModalV2Component implements OnInit {
             .replace('{extension}', extension)
         );
         this.isDisabledSubmitImport = true;
+        if (!this.multiple) {
+          this.resetInputFileElement();
+          this.resetAttrValueUpload();
+        }
         return;
       }
 
@@ -279,38 +282,22 @@ export class FileUploadModalV2Component implements OnInit {
             .replace('{uploadSize}', uploadSize)
         );
         this.isDisabledSubmitImport = true;
+        if (!this.multiple) {
+          this.resetInputFileElement();
+          this.resetAttrValueUpload();
+        }
         return;
       }
+    }
+    
+    if (!this.multiple) {
+      // this.refresh();
+      // this.resetAttrValueUpload();
+      this.filesUpload = [];
+      this.fileUploaded = [];
+    }
 
-      // let type = item?.type;
-      // let size = item?.size;
-      // //rename input
-      // let fileName = Basic.removeAllSpaces(item.name);
-      // //check file extension + size
-      // const fileExtension = item?.name?.split('.')?.pop();
-      // const uploadSize = Number(this.fileTypeModel.uploadSize);
-      // if(this.type){
-      //   if (!this.allowedFileList.includes(item.type)) {
-      //     this.toast.error(this.translate.instant("file-upload-invalid_type_by_name")
-      //     .replace('{name}', fileName)
-      //     .replace('{extension}', this.type));
-      //     return;
-      //   }
-      // }else{
-      //   if(!this.fileTypeModel.fileExtensions.toLowerCase().includes(fileExtension.toLowerCase())){
-      //     this.toast.error(this.translate.instant("file-upload-invalid_type_by_name")
-      //     .replace('{name}', fileName)
-      //     .replace('{extension}', this.fileTypeModel.fileExtensions));
-      //     return;
-      //   }
-      // }
-      // if (!isNaN(uploadSize) && (size / 1024) > uploadSize) {
-      //   this.toast.error(this.translate.instant("file-upload-invalid_size_by_name")
-      //   .replace('{name}', fileName)
-      //   .replace('{uploadSize}', uploadSize));
-      //   return;
-      // }
-
+    for (let item of $event.target.files) {
       let fileInfo = {
         downloadFileURI: null,
         fileName: this.randomId() + '_' + item.name.replace(/\s/g, '_'),

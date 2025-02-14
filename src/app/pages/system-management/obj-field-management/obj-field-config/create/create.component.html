@@ -70,7 +70,7 @@
         <label
           for="dataType"
           for="SelectedParentField"
-          class="col-lg-4 col-md-5"
+          class="col-lg-4 col-md-5 mt-2"
           >{{ 'obj-class-management-field_data_type' | translate
           }}<required-notify></required-notify>:</label
         >
@@ -88,11 +88,7 @@
                   | translate
               }}
             </option>
-            <option
-              *ngFor="let field of listDataType"
-              [value]="field.code"
-              [selected]="selectedDataTypeFieldCode == field.code"
-            >
+            <option *ngFor="let field of listDataType" [value]="field.code">
               {{ field.name | translate }}
             </option>
           </select>
@@ -107,9 +103,11 @@
         <label
           for="dataType"
           for="SelectedParentField"
-          class="col-lg-4 col-md-5"
+          class="col-lg-4 col-md-5 mt-2"
         >
-          {{ 'obj-class-management-field_maxlength' | translate }}:
+          {{
+            'obj-class-management-field_maxlength' | translate
+          }}:
         </label>
         <div class="col-lg-8 col-md-7">
           <input

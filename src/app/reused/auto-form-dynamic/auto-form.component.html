@@ -216,54 +216,106 @@
             class="form-control mb-2 pt-0 pb-0"
           ></textarea>
 
-          <div *ngIf="unitField" class="row unit-field">
-            <div class="col-5 p-1">
-              <span class="popup-content-title font-weight-bold">{{
-                unitField.value.name
-              }}</span
-              ><span
-                *ngIf="
-                  unitField.value.required === 1 ||
-                  unitField.value.required === 3
-                "
-                class="text-danger"
-              >
-                *</span
-              >:
-            </div>
-            <div class="col-7 p-1">
-              <div
-                *ngIf="unitField.value.componentUi === 'Combobox(SingleChoice)'"
-                class="mb-2"
-              >
-                <auto-form-selectbox-w-search
-                  [apiUrl]="unitField.value.apiUrl"
-                  [formData]="data"
-                  [parentCmbUI]="unitField.value.parentCmbUI"
-                  [currentValue]="unitField.value.value"
-                  (onSelect)="
-                    onSelectUnitField($event, getUnitField(item.key));
-                    onChangeSelectbox()
-                  "
-                ></auto-form-selectbox-w-search>
-              </div>
-              <div
-                *ngIf="unitField.value.componentUi === 'Combobox(MultiChoice)'"
-                class="mb-2"
-              >
-                <auto-form-multi-choice
-                  [searchId]="'searchForSelectMultiChoice'"
-                  [apiUrl]="unitField.value.apiUrl"
-                  [currentValue]="unitField.value.value"
-                  (onSelect)="
-                    onSelectUnitField($event, getUnitField(item.key));
-                    onChangeInput()
-                  "
-                >
-                </auto-form-multi-choice>
-              </div>
-            </div>
+          <div *ngIf="item.value.componentUi === 'FileUI'">
+            <span>
+              {{ !item.value.value ? 0 : 1 }}
+              {{ 'global_view_uploaded_file_short' | translate }}
+            </span>
+            <button
+              (click)="
+                fileUploadModal.open(
+                  'Tải tập tin ' + item.value.name,
+                  '',
+                  ''
+                )
+              "
+              class="btn btn-icon text-info"
+              title="{{ 'global_upload' | translate }}"
+            >
+              <em class="mdi mdi-upload"></em>
+            </button>
+            <file-upload-modal-v2
+              #fileUploadModal
+              [fileData]="
+                !item?.value?.value
+                  ? []
+                  : [
+                      {
+                        downloadFileURI: item?.value?.value,
+                        name: item?.value?.value?.split('/')?.pop()
+                      }
+                    ]
+              "
+              [multiple]="false"
+              [fileSize]="item.value.maxSize * 1024"
+              [fileType]="'DynamicImport'"
+              [type]="'office'"
+              (submit)="handleUploadFile($event, item.value)"
+              (onDelete)="handleDeleteFile($event, item.value)"
+              (onReset)="handleDeleteFile($event, item.value)"
+            ></file-upload-modal-v2>
           </div>
+          
+          <ng-container *ngIf="unitField?.value">
+            <div
+              *ngIf="
+                unitField.value.componentUi === 'Combobox(SingleChoice)' ||
+                unitField.value.componentUi === 'Combobox(MultiChoice)'
+              "
+              class="row unit-field"
+            >
+              <div class="col-5 p-1">
+                <span class="popup-content-title font-weight-bold">{{
+                  unitField.value.name
+                }}</span
+                ><span
+                  *ngIf="
+                    unitField.value.required === 1 ||
+                    unitField.value.required === 3
+                  "
+                  class="text-danger"
+                >
+                  *</span
+                >:
+              </div>
+              <div class="col-7 p-1">
+                <div
+                  *ngIf="
+                    unitField.value.componentUi === 'Combobox(SingleChoice)'
+                  "
+                  class="mb-2"
+                >
+                  <auto-form-selectbox-w-search
+                    [apiUrl]="unitField.value.apiUrl"
+                    [formData]="data"
+                    [parentCmbUI]="unitField.value.parentCmbUI"
+                    [currentValue]="unitField.value.value"
+                    (onSelect)="
+                      onSelectUnitField($event, getUnitField(item.key));
+                      onChangeSelectbox()
+                    "
+                  ></auto-form-selectbox-w-search>
+                </div>
+                <div
+                  *ngIf="
+                    unitField.value.componentUi === 'Combobox(MultiChoice)'
+                  "
+                  class="mb-2"
+                >
+                  <auto-form-multi-choice
+                    [searchId]="'searchForSelectMultiChoice'"
+                    [apiUrl]="unitField.value.apiUrl"
+                    [currentValue]="unitField.value.value"
+                    (onSelect)="
+                      onSelectUnitField($event, getUnitField(item.key));
+                      onChangeInput()
+                    "
+                  >
+                  </auto-form-multi-choice>
+                </div>
+              </div>
+            </div>
+          </ng-container>
 
           <div
             *ngIf="
