@@ -5,6 +5,7 @@ import { Basic } from '@core/lib/basic';
 import { PubSubService } from '@app/core/services/pub-sub/pub-sub.service';
 import { environment } from '@env/environment';
 import { DrawType } from '@app/core/map/enums/drawType';
+import { isHGI } from '@app/core/lib/check-province-code';
 
 @Component({
   selector: 'dynamic-auto-form',
@@ -17,6 +18,7 @@ export class DynamicAutoFormComponent implements OnInit {
   @Input() hasPreventEdit: boolean = false;
   @Output() onFormChange = new EventEmitter<object>();
   
+  isHGI = isHGI;
   drawType = DrawType;
   dataKeyValuePairs: any = [];
   unitField: any = {};

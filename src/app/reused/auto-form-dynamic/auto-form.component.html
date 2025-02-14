@@ -109,7 +109,7 @@
             (ngModelChange)="onChangeInput()"
             type="date"
             class="form-control mb-2 pt-0 pb-0"
-            (keydown)="false"
+            (keydown)="$event.keyCode === 9 || isHGI"
           />
           <input
             *ngIf="item.value.componentUi === 'Calendar(DateTime)'"
@@ -118,7 +118,7 @@
             (ngModelChange)="onChangeInput()"
             type="datetime-local"
             class="form-control mb-2 pt-0 pb-0"
-            (keydown)="false"
+            (keydown)="$event.keyCode === 9 || isHGI"
           />
           <input
             *ngIf="item.value.componentUi === 'Calendar(Time)'"
@@ -127,7 +127,7 @@
             (ngModelChange)="onChangeInput()"
             type="time"
             class="form-control mb-2 pt-0 pb-0"
-            (keydown)="false"
+            (keydown)="$event.keyCode === 9 || isHGI"
           />
           <div
             *ngIf="item.value.componentUi === 'ColorPicker'"

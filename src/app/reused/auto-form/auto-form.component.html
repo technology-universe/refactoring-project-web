@@ -33,7 +33,7 @@
                             (ngModelChange)="onValidateDateTime(datePicker, item)"
                             (blur)="onBlurValidateDateTime(datePicker, item)"
                             type="date"
-                            (keydown)="false"
+                            (keydown)="$event.keyCode === 9 || isHGI"
                             class="form-control mb-2 pt-0 pb-0">
                         <div *ngIf="getInvalidErrorMessageDateTime(datePicker)" class="error-status">
                             {{item.value.name}} {{getInvalidErrorMessageDateTime(datePicker)}}
@@ -48,7 +48,7 @@
                             (ngModelChange)="onValidateDateTime(dateTimePicker, item)"
                             (blur)="onBlurValidateDateTime(dateTimePicker, item)"
                             type="datetime-local"
-                            (keydown)="false"
+                            (keydown)="$event.keyCode === 9 || isHGI"
                             class="form-control mb-2 pt-0 pb-0">
                             <div *ngIf="getInvalidErrorMessageDateTime(dateTimePicker)" class="error-status">
                                 {{item.value.name}} {{getInvalidErrorMessageDateTime(dateTimePicker)}}
@@ -63,7 +63,7 @@
                             (ngModelChange)="onValidateDateTime(timePicker, item)"
                             (blur)="onBlurValidateDateTime(timePicker, item)"
                             type="time"
-                            (keydown)="false"
+                            (keydown)="$event.keyCode === 9 || isHGI"
                             class="form-control mb-2 pt-0 pb-0">
                         <div *ngIf="getInvalidErrorMessageDateTime(timePicker)" class="error-status">
                             {{item.value.name}} {{getInvalidErrorMessageDateTime(timePicker)}}

@@ -12,6 +12,7 @@ import { Basic } from '@core/lib/basic';
 import { PubSubService } from '@app/core/services/pub-sub/pub-sub.service';
 import { environment } from '@env/environment';
 import { DatePipe } from '@angular/common';
+import { isHGI } from '@app/core/lib/check-province-code';
 
 @Component({
   selector: 'auto-form',
@@ -28,6 +29,7 @@ export class AutoFormComponent implements OnInit {
   @Output() onFormChange = new EventEmitter<object>();
   @Output() onClickGeoPoint = new EventEmitter<object>();
 
+  isHGI = isHGI;
   dataKeyValuePairs: any = [];
   unitField: any = {};
 
