@@ -8,3 +8,4 @@ export const isBDG = environment.PROVINCE_CODE === ProvinceCode.BDG;
 export const isVTU = environment.PROVINCE_CODE === ProvinceCode.VTU;
 export const isSTG = environment.PROVINCE_CODE === ProvinceCode.STG;
 export const isBNH = environment.PROVINCE_CODE === ProvinceCode.BNH;
+export const isHGI = environment.PROVINCE_CODE === ProvinceCode.HGI;

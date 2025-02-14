@@ -104,9 +104,9 @@
                 </div>
                 <div class="col-lg-6 col-md-6">
                     <div class="boxButton">
-                        <button class="btn btn-primary mb-2" (click)="openGraph()"><em class="mdi mdi-brightness-7">&nbsp;</em>
+                        <button *ngIf="!isHGI" class="btn btn-primary mb-2" (click)="openGraph()"><em class="mdi mdi-brightness-7">&nbsp;</em>
                             {{"document-processing-process_id" | translate}}</button>
-                        <button class="btn btn-primary mb-2" (click)="downloadCriterial()"><em class="mdi mdi-file-export">&nbsp;</em>
+                        <button *ngIf="!isHGI" class="btn btn-primary mb-2" (click)="downloadCriterial()"><em class="mdi mdi-file-export">&nbsp;</em>
                             {{"document-export-appraisal-minutes" | translate}}</button>
                         <button *ngIf="processingStepStatus" [ngClass]="classStepStatusButton" title="Trạng thái" (click)="setStepStatus()" [disabled]="isDisabledStepStatusButton">{{stepStatusName}}</button>    
                         <ng-container *ngFor="let item of buttonRender">
@@ -160,7 +160,7 @@
                             <tab-handle></tab-handle>
                         </ng-template>
                     </ngb-tab>
-                    <ngb-tab id="document-information" *ngIf="isShowStepHandling">
+                    <ngb-tab id="document-information" *ngIf="isShowStepHandling && !isHGI">
                         <ng-template ngbTabTitle>
                             {{"document-information" | translate}}
                             <em class="mdi mdi-file-check text-success ml-2"></em>

@@ -10,6 +10,7 @@ import { DocumentService } from '../../../../shared/services/document.service';
 import { TranslateService } from '@ngx-translate/core';
 import { FormatDatePipe } from '@app/pages/major-handling/shared/services/format-date.pipe';
 import { saveAs } from 'file-saver';
+import { isHGI } from '@app/core/lib/check-province-code';
 
 @Component({
   selector: 'info-general',
@@ -18,6 +19,8 @@ import { saveAs } from 'file-saver';
   providers: [FormatDatePipe]
 })
 export class InfoGeneralComponent implements OnInit {
+  isHGI = isHGI;
+
   @Input() set documentDetail(value: docDetail) {
     this.admstrProcedSectorId = value?.admstrProced?.admstrProcedSectorId;
     this.admstrProced = value?.admstrProced?.id;

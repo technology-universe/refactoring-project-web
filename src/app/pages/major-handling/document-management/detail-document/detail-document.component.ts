@@ -17,6 +17,7 @@ import { formatDate } from '@angular/common';
 import { ConfirmModalComponent } from '@app/reused/confirm-modal/confirm-modal.component';
 import { DocAssignService } from '../../business-process/doc-assign/reused/service/service-doc-assign.service';
 import { saveAs } from 'file-saver';
+import { isHGI } from '@app/core/lib/check-province-code';
 
 @Component({
   selector: 'app-detail-document',
@@ -24,6 +25,7 @@ import { saveAs } from 'file-saver';
   styleUrls: ['./detail-document.component.scss']
 })
 export class DetailDocumentComponent implements OnInit {
+  isHGI = isHGI;
   activeTab: string;
   baseUrl: string;
   selectedDocumentId: string;
