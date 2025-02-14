@@ -417,6 +417,7 @@ export class DynamicFormComponent implements OnInit {
               [],
               2
             );
+            this.loadData();
             return;
           }
           this._toastrService.error(result.message);
