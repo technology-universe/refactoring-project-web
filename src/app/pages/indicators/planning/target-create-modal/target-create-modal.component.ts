@@ -256,6 +256,8 @@ export class TargetCreateModalComponent implements OnInit {
             (x) => x.id == this.targetDetail.amountUnitId
           ).name;
         }
+
+        this.loadNodes();
       } else {
         this.toast.error(result.message);
       }
@@ -448,6 +450,8 @@ export class TargetCreateModalComponent implements OnInit {
             this.treeService.buildTree();
 
             this.treeNodes = this.treeService.treeNodes;
+            this.selectedNode = this.treeNodes.find(node => node.data.id === this.parentId.value);
+            this.parentText.setValue(this.selectedNode?.data?.name);
           } else {
             this.toast.error(result.message);
           }
