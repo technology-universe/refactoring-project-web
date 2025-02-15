@@ -49,7 +49,7 @@
                             </td>
                             <td style="height: 40px; font-size: .8rem;" *ngFor="let field of showingFields" class="pl-3">
                                 <ng-container *ngIf="field.code != statusSub && field.code != censorshipStatusSub ; else elseTemplate">
-                                    <span *ngIf="returnFieldData(field, data)" [innerHTML]="!['double', 'int', 'number', 'float'].includes(field.dataType) ? returnFieldData(field, data) : (returnFieldData(field, data) | mask: 'separator')"></span>
+                                    <span *ngIf="returnFieldData(field, data)" [innerHTML]="!['double', 'int', 'number', 'float'].includes(field.dataType) ? returnFieldData(field, data) : (returnFieldData(field, data) | number | mask: 'separator')"></span>
                                     <em class="not-found-content" *ngIf="!returnFieldData(field, data)"> {{'global_no-infor'| translate}} </em> 
                                 </ng-container>
                                 <ng-template #elseTemplate>
