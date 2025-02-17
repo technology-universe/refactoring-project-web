@@ -10,6 +10,7 @@ import {
 } from '@app/pages/major-handling/shared/models/document.model';
 import { DocumentService } from '@app/pages/major-handling/shared/services/document.service';
 import { TranslateService } from '@ngx-translate/core';
+import { isHGI } from '@app/core/lib/check-province-code';
 
 @Component({
   selector: 'search-box',
@@ -17,6 +18,7 @@ import { TranslateService } from '@ngx-translate/core';
   styleUrls: ['./search-box.component.scss'],
 })
 export class SearchBoxDocumentComponent implements OnInit {
+  isHGI = isHGI;
   actionFormGroup: FormGroup;
   districtName: any[] = [];
   wardNames: any[] = [];
