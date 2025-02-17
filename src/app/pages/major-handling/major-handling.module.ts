@@ -12,14 +12,19 @@ import { SearchBoxDocumentComponent } from './reused/search-box/search-box.compo
 import { StatusDocumentComponent } from './reused/status-document/status-document.component';
 import { NgxGraphModule } from '@swimlane/ngx-graph';
 import { NgxChartsModule } from '@swimlane/ngx-charts';
-import { FormatDatePipe, LimitText35 } from './shared/services/format-date.pipe';
+import {
+  FormatDatePipe,
+  LimitText35,
+} from './shared/services/format-date.pipe';
 import { ModalAssignComponent } from './reused/modal-assign/modal-assign.component';
 import { TableBusinessProcessComponent } from './reused/table-business-process/table-business-process.component';
 import { SelectboxWSearchForDocComponent } from './reused/selectbox-w-search/selectbox-w-search.component';
+import { SelectboxWSearchFilterComponent } from './reused/selectbox-w-search-filter/selectbox-w-search-filter.component';
 
 @NgModule({
-  declarations: [MajorHandlingComponent, 
-    ProcessStepperComponent, 
+  declarations: [
+    MajorHandlingComponent,
+    ProcessStepperComponent,
     DocsStatusComponent,
     StatusDocIdComponent,
     GraphDocComponent,
@@ -29,8 +34,8 @@ import { SelectboxWSearchForDocComponent } from './reused/selectbox-w-search/sel
     ModalAssignComponent,
     TableBusinessProcessComponent,
     LimitText35,
-    SelectboxWSearchForDocComponent
-
+    SelectboxWSearchForDocComponent,
+    SelectboxWSearchFilterComponent,
   ],
   imports: [
     CommonModule,
@@ -51,7 +56,6 @@ import { SelectboxWSearchForDocComponent } from './reused/selectbox-w-search/sel
     LimitText35,
     ModalAssignComponent,
     TableBusinessProcessComponent,
-    // SelectboxWSearchForDocComponent
-  ]
+  ],
 })
-export class MajorHandlingModule { }
+export class MajorHandlingModule {}
