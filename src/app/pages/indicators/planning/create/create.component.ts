@@ -435,6 +435,7 @@ export class CreateComponent implements OnInit {
                 amountForecast: jsonNode.amountForecast,
 
                 parentId: jsonNode.parentId,
+                planTargetId: jsonNode.planTargetId,
             }
         }
         return newNode;
@@ -455,7 +456,7 @@ export class CreateComponent implements OnInit {
                     this.treeService.expandAll = true;
                     this.targets.forEach(x => {
                         let treeNode = this.json2TreeNode(x);
-                        let treeNodeItem = new TreeNodeItem(x.id, x.parentId, treeNode);
+                        let treeNodeItem = new TreeNodeItem(x.planTargetId, x.parentId, treeNode);
                         this.treeService.nodeArray.push(treeNodeItem);
                     });
                     this.treeService.buildTree();
@@ -499,7 +500,7 @@ export class CreateComponent implements OnInit {
 
         this.targetCreateModal.resetView();
         this.targetCreateModal.loadData();
-        this.targetCreateModal.loadNodes();
+        // this.targetCreateModal.loadNodes();
         this.targetCreateModal.open();
     }
 

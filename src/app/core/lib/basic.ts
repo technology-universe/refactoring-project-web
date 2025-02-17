@@ -384,7 +384,7 @@ export class Basic {
             str = str.trim();
             str = str.replace(/\s+/g, ' ');
         }
-        return str;
+        return !str?.length ? null : str;
     }
 
     public static removeAllSpaces(str: string) :string{
