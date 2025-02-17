@@ -24,19 +24,15 @@
           class="col-form-p col-lg-3 col-md-4 font-weight-bold"
           >{{ 'economic-sectors' | translate }}
         </label>
-        <select
-          class="form-control custom-select col-lg-8 col-md-7 pl-3"
-          formControlName="sectors"
-          (change)="selectEconomic($event)"
-          [(ngModel)]="selectionEconomic"
-        >
-          <option class="title" value="">
-            ---{{ 'economic-sectors' | translate }}---
-          </option>
-          <option *ngFor="let item of admProcedSector" value="{{ item.id }}">
-            {{ truncate(item.name, 50) }}
-          </option>
-        </select>
+        <div class="p-0 mb-0 col-lg-8 col-md-7">
+          <selectbox-w-search-filter
+            #selectboxEconomicListId
+            [searchId]="'searchSelectboxEconomicId'"
+            [title]="'economic-sectors-placeholder'"
+            [data]="admProcedSector"
+            (onSelect)="selectEconomic($event)"
+          ></selectbox-w-search-filter>
+        </div>
       </div>
       <div class="row">
         <label
@@ -44,37 +40,30 @@
           class="col-form-p col-lg-3 col-md-4 font-weight-bold"
           >{{ 'name-admstr-proced' | translate }}</label
         >
-        <select
-          class="form-control custom-select col-lg-8 col-md-7 pl-3"
-          formControlName="admstrProced"
-          [(ngModel)]="selectionAdmstrProced"
-          [attr.disabled]="
-            selectionEconomic == null || selectionEconomic == '' ? true : null
-          "
-        >
-          <option class="title" value="">
-            ---{{ 'name-admstr-proced' | translate }}---
-          </option>
-          <option *ngFor="let item of admstrProced" value="{{ item.code }}">
-            {{ truncate(item.name, 50) }}
-          </option>
-        </select>
+        <div class="p-0 mb-0 col-lg-8 col-md-7">
+          <selectbox-w-search-filter
+            #selectboxProcedureListId
+            [searchId]="'searchSelectboxProcedureId'"
+            [title]="'name-admstr-proced-placeholder'"
+            [data]="admstrProced"
+            [disabled]="!selectionEconomic"
+            (onSelect)="selectAdmstrProced($event)"
+          ></selectbox-w-search-filter>
+        </div>
       </div>
       <div class="row">
         <label for="type" class="col-form-p col-lg-3 col-md-4 font-weight-bold"
           >{{ 'document-type_license' | translate }}
         </label>
-        <select
-          class="form-control custom-select col-lg-8 col-md-7 pl-3"
-          formControlName="type"
-        >
-          <option class="title" value="">
-            ---{{ 'document-type_license' | translate }}---
-          </option>
-          <option *ngFor="let item of actTypeCode" value="{{ item.code }}">
-            {{ truncate(item.name, 50) }}
-          </option>
-        </select>
+        <div class="p-0 mb-0 col-lg-8 col-md-7">
+          <selectbox-w-search-filter
+            #selectboxLicenseListId
+            [searchId]="'searchSelectboxLicenseId'"
+            [title]="'document-type_license-placeholder'"
+            [data]="actTypeCode"
+            (onSelect)="onChangeLicense($event)"
+          ></selectbox-w-search-filter>
+        </div>
       </div>
       <div *ngIf="!isHGI" class="row">
         <label
@@ -82,19 +71,15 @@
           class="col-form-p col-lg-3 col-md-4 font-weight-bold"
           >{{ 'deparmant' | translate }}</label
         >
-        <select
-          class="form-control custom-select col-lg-8 col-md-7 pl-3"
-          formControlName="deparmant"
-        >
-          <option class="title" value="">---Chọn phòng ban---</option>
-          <option
-            *ngFor="let item of department"
-            value="{{ item.code }}"
-            title="{{ item.name }}"
-          >
-            {{ truncate(item.name, 50) }}
-          </option>
-        </select>
+        <div class="p-0 mb-0 col-lg-8 col-md-7">
+          <selectbox-w-search-filter
+            #selectboxDepartmentListId
+            [searchId]="'searchSelectboxDepartmentId'"
+            [title]="'---Chọn phòng ban---'"
+            [data]="department"
+            (onSelect)="onChangeDepartment($event)"
+          ></selectbox-w-search-filter>
+        </div>
       </div>
       <div class="row">
         <label
@@ -120,19 +105,15 @@
           class="col-form-p col-lg-3 col-md-4 font-weight-bold"
           >{{ 'district' | translate }}</label
         >
-        <select
-          class="form-control custom-select col-lg-8 col-md-7 pl-3"
-          (change)="onChangeDistrict($event)"
-          [(ngModel)]="selectionDistrict"
-          formControlName="district"
-        >
-          <option class="title" value="">
-            {{ 'statistic-range_by_zone-district' | translate }}
-          </option>
-          <option *ngFor="let item of districtName" value="{{ item.code }}">
-            {{ truncate(item.name, 50) }}
-          </option>
-        </select>
+        <div class="p-0 mb-0 col-lg-8 col-md-7">
+          <selectbox-w-search-filter
+            #selectboxDistrictListId
+            [searchId]="'searchSelectboxDistrictId'"
+            [title]="'statistic-range_by_zone-district'"
+            [data]="districtName"
+            (onSelect)="onChangeDistrict($event)"
+          ></selectbox-w-search-filter>
+        </div>
       </div>
       <div *ngIf="!isHGI" class="row">
         <label
@@ -140,22 +121,16 @@
           class="col-form-p col-lg-3 col-md-4 font-weight-bold"
           >{{ 'ward' | translate }}</label
         >
-        <select
-          class="custom-select form-control mb-0 col-lg-8 col-md-7 pl-3"
-          [attr.disabled]="
-            selectionDistrict == null || selectionDistrict == '' ? true : null
-          "
-          (change)="onChangeWard($event)"
-          [(ngModel)]="selectionWard"
-          formControlName="ward"
-        >
-          <option value="null">
-            {{ 'statistic-range_by_zone-ward-all' | translate }}
-          </option>
-          <option *ngFor="let item of wardNames" value="{{ item.code }}">
-            {{ truncate(item.name, 50) }}
-          </option>
-        </select>
+        <div class="p-0 mb-0 col-lg-8 col-md-7">
+          <selectbox-w-search-filter
+            #selectboxWardListId
+            [disabled]="!selectionDistrict"
+            [searchId]="'searchSelectboxWardId'"
+            [title]="'statistic-range_by_zone-ward-all'"
+            [data]="wardNames"
+            (onSelect)="onChangeWard($event)"
+          ></selectbox-w-search-filter>
+        </div>
       </div>
       <div class="row">
         <label
@@ -196,17 +171,15 @@
           class="col-form-p col-lg-3 col-md-4 font-weight-bold"
           >{{ 'type-submit' | translate }}</label
         >
-        <select
-          class="custom-select form-control mb-0 col-lg-8 col-md-7 pl-3"
-          formControlName="typeSubmit"
-        >
-          <option value="">
-            {{ 'document-range_form_of_submit' | translate }}
-          </option>
-          <option *ngFor="let item of formOfSubm" value="{{ item.code }}">
-            {{ truncate(item.name, 50) }}
-          </option>
-        </select>
+        <div class="p-0 mb-0 col-lg-8 col-md-7">
+          <selectbox-w-search-filter
+            #selectboxSubmitTypeListId
+            [searchId]="'searchSelectboxSubmitTypeId'"
+            [title]="'document-range_form_of_submit'"
+            [data]="formOfSubm"
+            (onSelect)="onChangeSubmitType($event)"
+          ></selectbox-w-search-filter>
+        </div>
       </div>
       <div class="row">
         <label

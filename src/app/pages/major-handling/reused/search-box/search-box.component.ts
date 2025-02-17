@@ -273,8 +273,9 @@ export class SearchBoxDocumentComponent implements OnInit {
       }
     );
   }
-  onChangeDistrict(event) {
-    this.selectionDistrict = event.target.value;
+  onChangeDistrict($event) {
+    this.selectionDistrict = $event?.data?.code;
+    this.actionFormGroup.controls.district.setValue($event?.data?.code);
     this.selectionWard = null;
     this.wardNames = [];
     if (this.selectionDistrict == 'null') {
@@ -316,22 +317,45 @@ export class SearchBoxDocumentComponent implements OnInit {
       }
     );
   }
-  onChangeWard(event) {
-    this.selectionWard = event.target.value;
+  onChangeWard($event) {
+    this.selectionWard = $event?.data?.code;
+    this.actionFormGroup.controls.ward.setValue($event?.data?.code);
     if (this.selectionWard == 'null') {
       this.selectionWard = null;
     }
   }
 
   onChangeDepartment($event) {
-    this.selectionDepartmant = $event.data.code;
+    // this.selectionDepartmant = $event.data.code;
+    this.actionFormGroup.controls.deparmant.setValue($event?.data?.code);
   }
+
+  onChangeLicense($event) {
+    // this.selectionDepartmant = $event.data.code;
+    this.actionFormGroup.controls.type.setValue($event?.data?.code);
+  }
+
+  onChangeSubmitType($event) {
+    // this.selectionDepartmant = $event.data.code;
+    this.actionFormGroup.controls.typeSubmit.setValue($event?.data?.code);
+  }
+  
   selectEconomic($event) {
-    this.selectionEconomic = $event.target.value;
+    this.selectionEconomic = $event?.id;
+    this.actionFormGroup.controls.sectors.setValue($event?.id);
+    this.selectionAdmstrProced = null;
+    this.actionFormGroup.controls.admstrProced.reset();
+    this.admstrProced = [];
     if (this.selectionEconomic != '') {
       this.getAdmstrProced(this.selectionEconomic);
     }
   }
+
+  selectAdmstrProced($event) {
+    this.selectionAdmstrProced = $event?.data?.code;
+    this.actionFormGroup.controls.admstrProced.setValue($event?.data?.code);
+  }
+
   getAdmstrProced(admstrProcedSectorId) {
     this.documentService.getAdmstrProced(admstrProcedSectorId).subscribe(
       (rs) => {
