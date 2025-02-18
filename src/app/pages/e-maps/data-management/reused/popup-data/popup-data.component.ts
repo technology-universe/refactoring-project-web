@@ -34,6 +34,7 @@ import { BasicService } from '@app/core/services/basic/basic.service';
 import { ObjectFieldShowType } from '@app/shared/enums/object-field-show-type.enum';
 import { DrawType } from '@app/core/map/enums/drawType';
 import { PopupSize } from '../../shared/configs/popup-size.config';
+import { ViewAttachFileModalComponent } from '@app/reused/view-attach-file-modal/view-attach-file-modal.component';
 
 @Component({
   selector: 'popup-data',
@@ -58,6 +59,8 @@ export class PopupDataComponent implements OnInit {
   @ViewChild(PopupExtendComponent) _popupExtend: PopupExtendComponent;
   @ViewChild(ConfirmModalComponent) deleteModal;
   @ViewChild(LinkTableMngComponent) _linkTableModal: LinkTableMngComponent;
+    @ViewChild(ViewAttachFileModalComponent)
+    _viewAttachFileModal: ViewAttachFileModalComponent;
 
   @Input() position: string;
   @Input() set inputListLayers(v: LayerListModel[]) {
@@ -294,6 +297,10 @@ export class PopupDataComponent implements OnInit {
   //#endregion
 
   //#region Method
+
+  openDocViewer(srcUrl: string) {
+    this._viewAttachFileModal.open(srcUrl);
+  }
 
   getCurrentLayerForPopup(code: string, subCode: string) {
     for (let item of this.listLayers) {
