@@ -27,6 +27,8 @@ import { APP_BASE_HREF } from '@angular/common';
 import { ConfirmModalComponent } from '@app/reused/confirm-modal/confirm-modal.component';
 import { UserService } from '@app/core/services/user/user.service';
 import { RestrictStatusType } from '../enums/restrict-status-type.enum';
+import { isHGI } from '@app/core/lib/check-province-code';
+import { GlobalVariables } from '@app/core/constant/global-variables';
 
 @Component({
   selector: 'app-sidebar',
@@ -60,6 +62,7 @@ export class SidebarComponent implements OnInit {
   //#region Constant
 
   readonly ENVIRONMENT = environment;
+  readonly information = GlobalVariables.information;
 
   //#endregion
 
@@ -78,6 +81,7 @@ export class SidebarComponent implements OnInit {
   avatarUrl: string;
   isAdmin: boolean = false;
   isEnt: boolean = false;
+  isHGI = isHGI;
   userLastname: string = 'H';
   userFirstname: string = 'T';
   isCollapsedSidebar: boolean = false;

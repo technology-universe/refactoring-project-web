@@ -1,14 +1,25 @@
 <nav class="sidebar sidebar-offcanvas" id="sidebar">
-  <div class="navbar" style="padding: 2.5rem 0; border-bottom: 1px #eee solid">
+  <div
+    class="navbar"
+    style="
+      padding: 2.5rem 0;
+      border-bottom: 1px #eee solid;
+      background-image: url(assets/images/logo/sidebar-background.png);
+      background-size: cover;
+      background-repeat: no-repeat;
+      background-position: center;
+    "
+  >
     <div
       class="text-center navbar-brand-wrapper d-flex align-items-center justify-content-center"
     >
-      <a class="navbar-brand brand-logo" routerLink="{{ homeUrl }}"
-        ><img
-          src="assets/images/logo/csdl_bg_text.jpg"
-          alt=""
-          class="img-fluid"
-      /></a>
+      <a class="navbar-brand brand-logo" routerLink="{{ homeUrl }}">
+        <ng-container *ngIf="isHGI">
+          <div style="font-size: 0.9rem; color: #ddd; font-weight: 600">
+            {{ information.sidebar }}
+          </div>
+        </ng-container>
+      </a>
       <a class="navbar-brand brand-logo-mini" routerLink="{{ homeUrl }}"
         ><img
           src="{{ ENVIRONMENT.INFORMATION.INFO_LOGO_TRANSPARENT }}"
