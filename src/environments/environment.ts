@@ -14,7 +14,8 @@ export const environment = {
     INFO_PHONE: '(+84) 012 3456789',
     INFO_LOGO: '/assets/images/logo/logo-mini.png',
     INFO_LOGO_TRANSPARENT: '/assets/images/logo/logo.png',
-    INFO_LOGO_ALT: 'S%E1%BB%9E%20C%C3%94NG%20TH%C6%AF%C6%A0NG%3Cbr%20%2F%3ET%E1%BB%88NH%20S%C3%93C%20TR%C4%82NG'
+    INFO_LOGO_ALT: 'S%E1%BB%9E%20C%C3%94NG%20TH%C6%AF%C6%A0NG%3Cbr%20%2F%3ET%E1%BB%88NH%20S%C3%93C%20TR%C4%82NG',
+    INFO_SIDEBAR_TITLE: 'Hệ thống thông tin ngành Công Thương'
   },
   HOST_NAME_API: hostname,
   HOST_NAME_ORIGIN: hostNameOrigin,

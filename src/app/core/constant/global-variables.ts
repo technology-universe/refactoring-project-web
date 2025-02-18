@@ -21,6 +21,7 @@ export class GlobalVariables {
     logoTransparent: decodeURIComponent(
       environment.INFORMATION.INFO_LOGO_TRANSPARENT
     ),
+    sidebar: decodeURIComponent(environment.INFORMATION.INFO_SIDEBAR_TITLE),
   };
   public static translateJsonText = decodeURIComponent(
     environment.TRANSLATE_JSON_TEXT
