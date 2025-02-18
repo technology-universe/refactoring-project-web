@@ -9,6 +9,12 @@
       <div class="custom-file">
         <input type="file" class="form-control mb-2 custom-file-input" id="fileInput" (change)="onFileSelected($event)" accept="{{fileType?.fileExtensions}}">
         <label class="custom-file-label" for="fileInput">{{"file-upload-choose-file" | translate}}</label>
+        <small *ngIf="fileType?.fileExtensions">
+            <em>
+                Yêu cầu loại tập tin là:
+                <strong>{{ fileType?.fileExtensions }}</strong>
+            </em>
+        </small>
       </div>
       <div class="mx-auto pt-3">
         <button type="button" class="btn btn-success mr-2 p-2" [disabled]="isDisabled" (click)="clickLink()">{{'global_submit' | translate}}</button>
