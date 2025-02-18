@@ -104,7 +104,8 @@ export class AutoFormProcess {
           field.dataType === 'string' ||
           field.dataType === 'code' ||
           field.dataType === 'mail' ||
-          field.dataType === 'phone'
+          field.dataType === 'phone' ||
+          field.dataType === 'file'
         )
           returnData[field.code] = {
             type: field.dataType,

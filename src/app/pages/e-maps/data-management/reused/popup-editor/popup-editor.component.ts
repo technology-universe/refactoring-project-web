@@ -432,6 +432,14 @@ export class PopupEditorComponent implements OnInit {
     }
   }
 
+  handleUploadFile($event, target) {
+    target.value = $event?.[0]?.downloadFileURI;
+  }
+
+  handleDeleteFile($event, target) {
+    target.value = null;
+  }
+
   //#endregion
 
   //#region Data

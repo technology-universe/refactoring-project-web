@@ -21,6 +21,12 @@
             <label class="custom-file-label">
                 {{fileUploaded.length}} {{"global_selected-file-name" | translate}}
             </label>
+            <small *ngIf="acceptFilesInput?.length > 0">
+                <em>
+                    Yêu cầu loại tập tin là:
+                    <strong>{{ acceptFilesInput }}</strong>
+                </em>
+            </small>
         </div>
         <div class="mb-2" *ngIf="fileUploaded.length > 0">
             <table class="table table-striped">

@@ -22,9 +22,9 @@
 
         <div class="row popup-row align-items-center">
           <div class="col-5 p-1 pt-1">
-            <span class="popup-content-title font-weight-bold"
-              >{{ 'global_attach-file' | translate }}:</span
-            >
+            <span class="popup-content-title font-weight-bold">
+              {{ 'global_attach-file' | translate }}:
+            </span>
           </div>
           <div class="col-7 p-1">
             <input
@@ -33,12 +33,17 @@
               [attr.accept]="acceptFilesInput"
               [attr.value]="inputValue"
               (change)="handleSelectFile($event)"
-              title="Yêu cầu các tập tin là: {{ acceptFilesLabel }}"
             />
             <label class="custom-file-label">
               {{ fileUploaded.length }}
               {{ 'global_selected-file-name' | translate }}
             </label>
+            <small *ngIf="acceptFilesLabel?.length > 0">
+              <em>
+                Yêu cầu loại tập tin là:
+                <strong>{{ acceptFilesLabel }}</strong>
+              </em>
+            </small>
           </div>
         </div>
       </div>
