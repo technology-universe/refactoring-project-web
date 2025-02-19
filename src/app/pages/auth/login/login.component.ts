@@ -15,7 +15,7 @@ import { SystemRoutingEnum } from '@shared/enums/routing.enum';
 import { environment } from '@env/environment';
 import { RoleType } from '@app/shared/enums/role-type.enum';
 import { GlobalVariables } from '@app/core/constant/global-variables';
-import { ProvinceCode } from '@app/shared/enums/province-code.enum';
+import { isHGI, isSTG } from '@app/core/lib/check-province-code';
 
 @Component({
   selector: 'app-login',
@@ -25,7 +25,8 @@ import { ProvinceCode } from '@app/shared/enums/province-code.enum';
 export class LoginComponent implements OnInit {
   readonly INFORMATION = GlobalVariables.information;
 
-  isSTGSite = environment.PROVINCE_CODE === ProvinceCode.STG;
+  isSTG = isSTG;
+  isHGI = isHGI;
 
   //form login
   loginForm: LoginModel;

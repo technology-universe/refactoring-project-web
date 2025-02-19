@@ -64,12 +64,17 @@
       'auth_forget-password' | translate
     }}</a>
   </div>
-  <div *ngIf="!isSTGSite" class="text-center mt-4 font-weight-light">
+  <div class="text-center mt-4 font-weight-light">
     <p class="mb-0 not-have-acc">
       {{ 'auth_not-have-account' | translate }} <br />
       <span class="font-size-sm">({{ 'auth_contact-admin' | translate }})</span>
-      <br /><a routerLink="/auth/register">{{ 'auth_register' | translate }}</a
-      >{{ 'auth_create_ent_user' | translate }}
+      <br />
+      <ng-container *ngIf="!isSTG && !isHGI">
+        <a routerLink="/auth/register">
+          {{ 'auth_register' | translate }}
+        </a>
+        {{ 'auth_create_ent_user' | translate }}
+      </ng-container>
     </p>
   </div>
   <p id="AppMoblieDownload" class="text-center" [innerHTML]=""></p>
