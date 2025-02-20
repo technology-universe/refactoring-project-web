@@ -11,7 +11,7 @@ import {
 } from 'ol/style';
 import ClusterSource from 'ol/source/Cluster';
 import VectorSource from 'ol/source/Vector';
-import { LineString, Point, Polygon } from 'ol/geom';
+import { Geometry, LineString, Point, Polygon } from 'ol/geom';
 import { Vector as VectorLayer } from 'ol/layer';
 import { createEmpty, extend, getHeight, getWidth, isEmpty } from 'ol/extent';
 import monotoneChainConvexHull from 'monotone-chain-convex-hull';
@@ -235,7 +235,7 @@ export class MapClusterService {
   clusterHulls = new VectorLayer({
     source: this.clusterSource,
     style: this.clusterHullStyle.bind(this),
-    zIndex: 10000
+    zIndex: 10000,
   });
 
   // Layer displaying the clusters and individual features.
@@ -244,14 +244,14 @@ export class MapClusterService {
     style: this.clusterStyle.bind(this),
     maxResolution: this.MAX_RESOLUTION,
     // minResolution: this.MIN_RESOLUTION,
-    zIndex: 10000
+    zIndex: 10000,
   });
 
   // Layer displaying the expanded view of overlapping cluster members.
   clusterCircles = new VectorLayer({
     source: this.clusterSource,
     style: this.clusterCircleStyle.bind(this),
-    zIndex: 10000
+    zIndex: 10000,
   });
 
   resetClusterSource(layerCodes: string[]) {
@@ -340,5 +340,15 @@ export class MapClusterService {
         }
       });
     });
+  }
+
+  getFeatureById(id: string) {
+    let feature: Feature<Geometry>;
+    for (const element of this.clusterSource.getFeatures()) {
+      const features = element.getProperties()?.features as Feature<Geometry>[];
+      feature = features.find((element) => element.get('Id') === id);
+      if (feature) break;
+    }
+    return feature;
   }
 }

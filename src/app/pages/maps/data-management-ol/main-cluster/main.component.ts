@@ -1603,10 +1603,11 @@ export class MainClusterComponent implements AfterViewInit {
     const singleHighlightSource = this._singleHighlightLayer.getSource();
     if (!dataId || !source || !singleHighlightSource) return;
 
-    const features = source.getFeatures();
-    if (!features?.length) return;
+    // const features = source.getFeatures();
+    // if (!features?.length) return;
 
-    const feature = features.find((element) => element.get('Id') === dataId);
+    // const feature = features.find((element) => element.get('Id') === dataId);
+    const feature = this._mapClusterService.getFeatureById(dataId);
     if (!feature) return;
 
     this._getDataSingleHighlightFeature(dataId, layer);
