@@ -417,7 +417,7 @@ export class PopupDataComponent implements OnInit {
           delete this._basicInforData[Basic.lowercaseFirstLetter(field.code)];
       } else {
         if (field?.code === 'StartPointSub') {
-          if (this._data.startPointObjClass.code == 'Substation') {
+          if (this._data.startPointObjClass?.code?.includes('Substation')) {
             this._detailInforData[Basic.lowercaseFirstLetter(field.code)] = {
               value: this._data.startPoint,
               name: field.name,
