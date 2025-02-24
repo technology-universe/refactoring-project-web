@@ -1,0 +1,238 @@
+<div
+  class="card stretch-card popup-data"
+  *ngIf="!isHiddenPopup"
+  [@popupAnimations]="isHiddenPopup ? 'close' : 'open'"
+  [ngClass]="{
+    minimize: _isMinimizePopup,
+    maximize: !_isMinimizePopup,
+    expand: _popupSize == POPUP_SIZE.LG && !_isMinimizePopup,
+    'top-right': position === 'top-right',
+    'top-left': position === 'top-left'
+  }"
+>
+  <div class="card-header">
+    <div class="row p-0 pl-3">
+      <div class="col-11 pt-1 text-center" (click)="handleHeaderClick()">
+        <strong>{{ title }}</strong>
+      </div>
+      <div class="col-1">
+        <button
+          *ngIf="!_isMinimizePopup"
+          class="btn-minimize"
+          title="{{ 'global_minimize' | translate }}"
+          (click)="handleTogglePopupMinimize()"
+        >
+          <em class="mdi mdi-window-minimize mdi-18px"></em>
+        </button>
+        <button
+          *ngIf="_isMinimizePopup"
+          class="btn-minimize"
+          title="{{ 'global_maximize' | translate }}"
+          (click)="handleTogglePopupMinimize()"
+        >
+          <em class="mdi mdi-window-maximize mdi-18px"></em>
+        </button>
+        <button
+          *ngIf="_popupSize == POPUP_SIZE.MD"
+          class="btn-toggle-size"
+          title="{{ 'global_maximize' | translate }}"
+          (click)="handleTogglePopupSize(POPUP_SIZE.LG)"
+        >
+          <em class="mdi mdi-arrow-expand mdi-18px"></em>
+        </button>
+        <button
+          *ngIf="_popupSize == POPUP_SIZE.LG"
+          class="btn-toggle-size"
+          title="{{ 'global_minimize' | translate }}"
+          (click)="handleTogglePopupSize(POPUP_SIZE.MD)"
+        >
+          <em class="mdi mdi-arrow-collapse mdi-18px"></em>
+        </button>
+        <button
+          class="btn-close"
+          title="{{ 'global_close' | translate }}"
+          (click)="close()"
+        >
+          <em class="mdi mdi-window-close mdi-18px"></em>
+        </button>
+      </div>
+    </div>
+  </div>
+  <div class="card-body pr-0" [hidden]="_isMinimizePopup">
+    <perfect-scrollbar class="scrollView" [config]="scrollbarConfig">
+      <p-accordion [activeIndex]="0">
+        <ng-container *ngFor="let event of timeline">
+          <p-accordionTab
+            *ngIf="event.objClass; let objClass"
+            header="{{ event.Timestamp | date }} ({{ objClass.name }} - {{
+              convertActionName(event.Action)
+            }})"
+          >
+            <div *ngIf="event.Content; let data" class="popup-content">
+              <div class="row">
+                <ng-container
+                  *ngFor="
+                    let item of event.objFields | keyvalue : orderBySeqNumber
+                  "
+                >
+                  <div
+                    [class]="_popupSize === POPUP_SIZE.LG ? 'col-md-6' : ''"
+                    class="p-0 col-12"
+                  >
+                    <div
+                      class="row popup-row align-items-center"
+                      *ngIf="
+                        checkConstraintFieldByAnother(
+                          data,
+                          item.value.parentCode,
+                          item.value.parentCondition
+                        )
+                      "
+                    >
+                      <div class="col-5 p-1">
+                        <span class="popup-content-title">{{
+                          item.value.name
+                        }}</span
+                        >:
+                      </div>
+                      <div class="col-7 p-1">
+                        <span
+                          *ngIf="
+                            !item.value.value || item.value.value.length === 0;
+                            else valueNotNull
+                          "
+                          class="popup-content-value"
+                          ><em>{{ 'global_no-infor' | translate }}</em></span
+                        >
+                        <ng-template #valueNotNull>
+                          <span
+                            *ngIf="
+                              checkType(item.value.value) == 'object' &&
+                                item.value.value.name;
+                              else checkShowTime
+                            "
+                            class="popup-content-value"
+                            >{{ item.value.value.name }}</span
+                          >
+                          <ng-template #checkShowTime>
+                            <span
+                              *ngIf="
+                                checkType(item.value.value) == 'object' &&
+                                  item.value.value.time;
+                                else checkShowIncident
+                              "
+                              class="popup-content-value"
+                              >{{
+                                checkAndFormatValue(
+                                  item.value,
+                                  item.value.value.time
+                                )
+                              }}</span
+                            >
+                          </ng-template>
+                          <ng-template #checkShowIncident>
+                            <span
+                              *ngIf="
+                                checkType(item.value.value) == 'object' &&
+                                  item.value.value.incidentType &&
+                                  item.value.value.incidentDate;
+                                else showArray
+                              "
+                              class="popup-content-value"
+                            >
+                              {{ 'global-time' | translate }}:
+                              {{
+                                checkAndFormatValue(
+                                  item.value,
+                                  item.value.value.incidentDate
+                                )
+                              }}<br />
+                              {{ 'global-incident' | translate }}:
+                              {{ item.value.value.incidentType.name }}
+                            </span>
+                          </ng-template>
+                          <ng-template #showArray>
+                            <div
+                              *ngIf="
+                                checkType(item.value.value) == 'object' &&
+                                  item.value.value.length > 0;
+                                else showValueOnly
+                              "
+                              class="popup-content-value"
+                            >
+                              <div
+                                *ngIf="item.value.value[0]"
+                                class="row w-100"
+                              >
+                                <div class="col-10">
+                                  <span>{{ 'global_true' | translate }}</span>
+                                </div>
+                                <div class="col-2 pr-3 text-right">
+                                  <button
+                                    class="btn btn-success p-1"
+                                    title="{{
+                                      'global_view-detail' | translate
+                                    }}"
+                                    (click)="
+                                      openInfoModal(
+                                        item.key,
+                                        item.value.name,
+                                        item.value.value
+                                      )
+                                    "
+                                  >
+                                    <em class="mdi mdi-dots-vertical"></em>
+                                  </button>
+                                </div>
+                              </div>
+                              <div
+                                *ngIf="!item.value.value[0]"
+                                class="row w-100"
+                              >
+                                <div class="col-10">
+                                  <span>{{ 'global_false' | translate }}</span>
+                                </div>
+                              </div>
+                            </div>
+                            <ng-template #showValueOnly>
+                              <span
+                                *ngIf="item.value.componentUi != 'TextArea'"
+                                class="popup-content-value"
+                                >{{
+                                  checkAndFormatValue(
+                                    item.value,
+                                    item.value.value
+                                  )
+                                }}</span
+                              >
+                              <div
+                                *ngIf="item.value.componentUi == 'TextArea'"
+                                class="popup-content-value"
+                                [innerHTML]="formatTextArea(item.value.value)"
+                              ></div>
+                            </ng-template>
+                          </ng-template>
+                        </ng-template>
+                      </div>
+                    </div></div
+                ></ng-container>
+              </div>
+            </div>
+          </p-accordionTab>
+        </ng-container>
+      </p-accordion>
+    </perfect-scrollbar>
+  </div>
+  <div class="card-footer text-right" [hidden]="_isMinimizePopup">
+    <div class="btn-action-group">
+      <button
+        type="button"
+        class="btn-action-popup text-dark"
+        (click)="close()"
+        title="{{ 'global_close' | translate }}"
+      >
+        <em class="mdi mdi-cancel"></em>
+      </button>
+    </div>
+  </div>
+</div>

@@ -14,6 +14,7 @@ import { DrawType } from '@app/core/map/enums/drawType';
 import { EnvironmentType } from '@app/shared/enums/poc-environment-type.enum';
 import { GlobalVariables } from '@app/core/constant/global-variables';
 import { DomSanitizer } from '@angular/platform-browser';
+import { ObjClassModel } from '@app/shared/models/main.model';
 
 @Injectable({
   providedIn: 'root',
@@ -21,6 +22,7 @@ import { DomSanitizer } from '@angular/platform-browser';
 export class BasicService {
   history: string[] = [];
   historyEvt: Subscription;
+  listObjClass: ObjClassModel[];
 
   readonly EnvironmentType = EnvironmentType;
   readonly ENVIRONMENT_TYPE = environment.ENVIRONMENT_TYPE;

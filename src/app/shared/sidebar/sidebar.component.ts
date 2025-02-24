@@ -294,6 +294,7 @@ export class SidebarComponent implements OnInit {
         let result = rs as ApiReturnModel;
         if (result.code == 0) {
           this.listObjClasses = result.data as ObjClassModel[];
+          this.basicService.listObjClass = this.listObjClasses;
         } else {
           if (!this.authService.checkInvalidResponse(result))
             this.toast.error(result.message);

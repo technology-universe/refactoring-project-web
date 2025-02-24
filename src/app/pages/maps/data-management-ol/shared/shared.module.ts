@@ -6,6 +6,11 @@ import { ExportResultModalComponent } from './components/export-result-modal/exp
 import { SharedModule } from '@shared/shared.module';
 import { ReusedModule } from '@reused/reused.module';
 import { SelectboxTableComponent } from './components/selectbox-table/selectbox-table.component';
+import { PopupLogComponent } from './components/popup-log/popup-log.component';
+import { TimelineModule } from 'primeng/timeline';
+import { CardModule } from 'primeng/card';
+import { ButtonModule } from 'primeng/button';
+import { AccordionModule } from 'primeng/accordion';
 
 @NgModule({
   declarations: [
@@ -13,13 +18,23 @@ import { SelectboxTableComponent } from './components/selectbox-table/selectbox-
     SelecboxMultiChoiceComponent,
     ExportResultModalComponent,
     SelectboxTableComponent,
+    PopupLogComponent,
   ],
-  imports: [CommonModule, SharedModule, ReusedModule],
+  imports: [
+    CommonModule,
+    SharedModule,
+    ReusedModule,
+    TimelineModule,
+    CardModule,
+    ButtonModule,
+    AccordionModule,
+  ],
   exports: [
     SelecboxSingleChoiceComponent,
     SelecboxMultiChoiceComponent,
     ExportResultModalComponent,
     SelectboxTableComponent,
+    PopupLogComponent,
   ],
 })
 export class MapSharedModule {}

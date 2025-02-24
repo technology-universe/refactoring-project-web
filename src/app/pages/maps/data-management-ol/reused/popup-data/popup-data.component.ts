@@ -36,6 +36,7 @@ import { DrawType } from '@app/core/map/enums/drawType';
 import { PopupSize } from '../../shared/configs/popup-size.config';
 import { Router } from '@angular/router';
 import { isBNH } from '@app/core/lib/check-province-code';
+import { PopupLogComponent } from '../../shared/components/popup-log/popup-log.component';
 
 @Component({
   selector: 'popup-data',
@@ -60,6 +61,7 @@ export class PopupDataComponent implements OnInit {
   @ViewChild(PopupExtendComponent) _popupExtend: PopupExtendComponent;
   @ViewChild(ConfirmModalComponent) deleteModal;
   @ViewChild(LinkTableMngComponent) _linkTableModal: LinkTableMngComponent;
+  @ViewChild(PopupLogComponent) _popupLog: PopupLogComponent;
 
   @Input() position: string;
   @Input() set inputListLayers(v: LayerListModel[]) {
@@ -228,6 +230,15 @@ export class PopupDataComponent implements OnInit {
         businessCode: businessCode,
       },
     });
+  }
+
+  handleOpenPopupLog($event) {
+    this._popupLog?.open(
+      $event,
+      PopupSize.MD,
+      null,
+      this._currentLayerFields
+    );
   }
 
   //#endregion
