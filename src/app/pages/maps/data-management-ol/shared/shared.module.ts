@@ -11,6 +11,7 @@ import { TimelineModule } from 'primeng/timeline';
 import { CardModule } from 'primeng/card';
 import { ButtonModule } from 'primeng/button';
 import { AccordionModule } from 'primeng/accordion';
+import { BadgeModule } from 'primeng/badge';
 
 @NgModule({
   declarations: [
@@ -28,6 +29,7 @@ import { AccordionModule } from 'primeng/accordion';
     CardModule,
     ButtonModule,
     AccordionModule,
+    BadgeModule,
   ],
   exports: [
     SelecboxSingleChoiceComponent,

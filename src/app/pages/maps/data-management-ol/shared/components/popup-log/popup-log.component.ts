@@ -590,5 +590,18 @@ export class PopupLogComponent implements OnInit {
     }
   }
 
+  convertActionType(actionType: ActionType) {
+    switch (actionType?.toLowerCase()) {
+      case ActionType.Insert:
+        return 'success';
+      case ActionType.Update:
+        return 'primary';
+      case ActionType.Delete:
+        return 'danger';
+      default:
+        return 'secondary';
+    }
+  }
+
   //#endregion
 }

@@ -114,3 +114,47 @@
 .text-overflow {
   width: 90% !important;
 }
+
+::ng-deep a[role='tab']:hover {
+  text-decoration: unset;
+}
+
+::ng-deep .p-accordion .p-accordion-header .p-accordion-header-link {
+  background-color: unset;
+  border: unset;
+  margin-left: 1.5rem;
+  padding-left: 0;
+}
+
+::ng-deep .p-accordion .p-accordion-content {
+  background-color: #f8f9fa;
+  border: unset;
+  margin-left: 1.5rem !important;
+  padding-left: 0;
+}
+
+::ng-deep
+  .p-accordion
+  .p-accordion-header
+  .p-accordion-header-link
+  .p-accordion-toggle-icon {
+  margin-left: -0.5rem;
+  z-index: 2;
+  background-color: #f8f9fa;
+
+  &::before {
+    color: #888;
+  }
+}
+
+.card-body::after {
+  content: '';
+  border: 3px solid #888;
+  border-radius: 5px;
+  height: 88.5%;
+  display: block;
+  position: absolute;
+  top: 50px;
+  left: 37.5px;
+  z-index: 1;
+}
