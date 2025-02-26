@@ -80,6 +80,7 @@ export class PopupDataComponent implements OnInit {
   readonly GEO_TYPES = ['GeoPoint', 'GeoPolygon', 'GeoLineString'];
   readonly POPUP_SIZE = PopupSize;
   readonly isBNH = isBNH;
+  readonly isAdmin = this._authService.isAdmin();
 
   //#endregion
 
