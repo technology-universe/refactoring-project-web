@@ -17,6 +17,7 @@ import { PermissionType } from '@core/services/permission/enums/permission.enum'
 import { Basic } from '@app/core/lib/basic';
 import '../../../../../core/extensions/string-extension';
 import { DatePipe, DecimalPipe } from '@angular/common';
+import { environment } from '@env/environment';
 
 @Component({
   selector: 'app-enterprise-promotion-registration',
@@ -70,6 +71,7 @@ export class EnterprisePromotionRegistrationComponent implements OnInit {
   subTitle: string;
   modalType: string;
 
+  environment = environment;
   //#endregion
 
   //#region Constructor

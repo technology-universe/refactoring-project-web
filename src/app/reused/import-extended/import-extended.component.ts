@@ -15,6 +15,7 @@ import { ImportService } from '@app/core/services/import/import.service';
 import { ApiReturnModel } from '@app/shared/models/global.model';
 import { Basic } from '@app/core/lib/basic';
 import { ExportService } from '@app/core/services/export/export.service';
+import { environment } from '@env/environment';
 
 @Component({
   selector: 'app-import-extended',
@@ -33,6 +34,7 @@ export class ImportExtendedComponent implements OnInit {
   @Input() objClassCode: string = '';
   @Input() moduleUrl: string = '';
   @Input() searchKey: string = '';
+  @Input() code: string = '';
 
   @Output() onImportComplete = new EventEmitter();
 
@@ -47,7 +49,7 @@ export class ImportExtendedComponent implements OnInit {
   fileUpload: File[] = [];
   fileUploaded: FilesUploadModelV2[] = [];
   excelFileData: any;
-
+  systemApiUrl = environment.SYSTEM_API_URL;
   //#endregion
 
   //#region Constructor
@@ -70,11 +72,11 @@ export class ImportExtendedComponent implements OnInit {
 
   //#region Event
   handleExportExcel($event) {
-    this._exportExcel(this.objClassCode, this.moduleUrl, this.searchKey);
+    this._exportExcel(this.objClassCode, this.moduleUrl, this.searchKey, this.code);
   }
 
   handleExportExcelTemplate($event) {
-    this.downloadSampleFile();
+    this.downloadFile(this.objClassCode);
   }
 
   handleOpenImportExcelModal($event) {
@@ -132,13 +134,17 @@ export class ImportExtendedComponent implements OnInit {
       );
   }
 
-  downloadSampleFile() {
-    const fileName = `ExcelExtended_${this.objClassCode}`;
-    const url = `assets/file/ExcelImport_New/ExcelExtended_${this.objClassCode}.xlsx`;
-    const link = document.createElement('a');
-    link.download = fileName;
-    link.href = url;
-    link.click();
+  downloadFile(objClassCode: string) {
+    this._exportService
+      .downloadFile(objClassCode)
+      .subscribe(
+        (rs) => {
+          Basic.exportExcel(rs, objClassCode);
+        },
+        (error) => {
+          this._toastrService.error(error.message);
+        }
+      );
   }
 
   readChooseFile() {
@@ -159,8 +165,8 @@ export class ImportExtendedComponent implements OnInit {
     };
   }
 
-  private _exportExcel(objClassCode: string, moduleUrl: string, searchKey: string) {
-      this._exportService.exportExcel(objClassCode,moduleUrl,searchKey).subscribe(
+  private _exportExcel(objClassCode: string, moduleUrl: string, searchKey: string, code: string) {
+      this._exportService.exportExcel(objClassCode,moduleUrl,searchKey,code).subscribe(
         (rs) => {
           Basic.exportExcel(rs, objClassCode);
         },

@@ -16,6 +16,7 @@ import { BasicService } from "@app/core/services/basic/basic.service";
 import { SelectboxWSearchComponent } from "@app/reused/selectbox-w-search/selectbox-w-search.component";
 import { LayerListService } from "@app/core/services/layerlist/layerlist.service";
 import { PerfectScrollbarConfigInterface } from 'ngx-perfect-scrollbar';
+import { environment } from "@env/environment";
 
 @Component({
   selector: "app-cleaner-prod",
@@ -27,8 +28,8 @@ export class CleanerProdComponent implements OnInit {
   @ViewChild(NotifyModalComponent) notifyModal;
   @ViewChild("selectboxYearListId") _selectboxYearList: SelectboxWSearchComponent;
   @ViewChild("selectboxEvaluationTypeId") _selectboxEvalType: SelectboxWSearchComponent;
-  @ViewChild("selectboxDataLayerId") _selectboxDataLayer: SelectboxWSearchComponent; 
-  
+  @ViewChild("selectboxDataLayerId") _selectboxDataLayer: SelectboxWSearchComponent;
+
   constructor(
     private router: Router,
     private extMgntService: ExtendedManagementService,
@@ -40,7 +41,7 @@ export class CleanerProdComponent implements OnInit {
     private basicService: BasicService,
     public layerListService: LayerListService
   ) {}
-  
+
   scrollbarConfig: PerfectScrollbarConfigInterface = { suppressScrollX: false };
 
   // filter
@@ -58,6 +59,7 @@ export class CleanerProdComponent implements OnInit {
 
   public layerCode: string = "CleanerProdEnt";
   public layerSubCode: string = "";
+  public code: string = "";
 
   public page: number = 1;
   public pageSize: number = 10;
@@ -67,6 +69,7 @@ export class CleanerProdComponent implements OnInit {
   public searchKey: string = "";
   public listData: any = [];
   public currentLayer: LayerListModel = new LayerListModel();
+  environment = environment;
 
   _permissionViewType: PermissionType = PermissionType.view;
   _permissionUpdateType: PermissionType = PermissionType.update;
