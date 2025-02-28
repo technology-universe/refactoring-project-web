@@ -31,6 +31,8 @@ export class SampleDetailComponent implements OnInit {
   searchKey: string = "";
   sort: string = "desc";
   sortBy: string = "createdAt";
+  typeCode: string = 'EGOV';
+
 
   scrollbarBody: PerfectScrollbarConfigInterface = { suppressScrollX: false };
   scrollbarConfig: PerfectScrollbarConfigInterface = { suppressScrollX: false };
@@ -48,14 +50,14 @@ export class SampleDetailComponent implements OnInit {
   ) { }
 
   public ngOnInit() {
-    this.getListSample();
+    this.getListSample(this.typeCode);
 
   }
   openModal(code, name, requiredColumn) {
     this.saveModal.open(code, name, requiredColumn);
   }
-  getListSample() {
-    this.reported.getListSample().subscribe((res: ApiReturnModel) => {
+  getListSample(typeCode: string) {
+    this.reported.getListSample(typeCode).subscribe((res: ApiReturnModel) => {
       if (res.code == 0) {
         this.allDataTable = res.data;
         this.dataTableFilter = res.data;
@@ -102,4 +104,8 @@ export class SampleDetailComponent implements OnInit {
     }
     this.changePage();
   }
+  handleChangeTab($event) {
+    this.typeCode = $event.nextId;
+    this.getListSample(this.typeCode);
+}
 }

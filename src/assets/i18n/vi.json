@@ -213,6 +213,9 @@
     "global_no_data": "Không tồn tại dữ liệu",
     "global_order": "Thứ tự",
 
+    "report_egov": "Báo cáo chính phủ",
+    "report_local": "Báo cáo địa phương",
+
     "footer_copyright": "Bản quyền bởi",
     "footer_company-name": "Trung tâm Công nghệ thông tin VNPT - Khu vực 2",
     "footer_company-subname": "Thành viên của VNPT",
@@ -2644,6 +2647,7 @@
     "category-legal-document-replace-doc": "Văn bản được thay thế",
     "category-legal-document-replace-doc-select": "--- Chọn văn bản được thay thế ---",
     "category-import-excel": "Nhập excel",
+    "category-export-excel": "Xuất excel",
 
     "category-promulgate-agency-title": "Cơ quan ban hành văn bản",
     "category-promulgate-agency-create-title": "Tạo mới cơ quan ban hành văn bản",

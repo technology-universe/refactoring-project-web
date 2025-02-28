@@ -13,7 +13,7 @@
                 <button class="btn btn-primary btnHeader" *ngIf="checkPermission(currentObjClass, _permissionCreateType)" (click)="create()"><em class="mdi mdi-plus"></em>
                     {{"global_create" |
                     translate}}</button>
-                <app-import-addon [objClassCode]="currentObjClass?.code" [moduleUrl]="environment.CAT_API_URL" (onImportComplete)="searchData(sortBy, sortOrder, searchKey)"></app-import-addon>
+                <app-import-addon [objClassCode]="currentObjClass?.code" [moduleUrl]="environment.CAT_API_URL" (onImportComplete)="searchData(sortBy, sortOrder, searchKey)" [searchKey]="searchKey"></app-import-addon>
             </div>
         </div>
     </div>
@@ -21,7 +21,7 @@
     <div class="row mt-4">
         <div class="col-12 text-right">
             <span class="badge---badge-success"><strong class="font-8">{{'global_amount' | translate }} : {{listInsField.length}}</strong></span>
-        </div>        
+        </div>
         <div class="col-12">
             <div class="table-responsive">
                 <perfect-scrollbar [config]="scrollbarConfig" style="height: calc(100vh - 19.5em);" *ngIf="listInsField.length > 0">
@@ -43,7 +43,7 @@
                                         (click)="delete(dataRow.id)"><span class="mdi mdi-delete text-danger"></span></button>
                                 </td>
                                 <td class="text-center">
-                                    <button class="btn btn-action" title="{{'hide' | translate}}" 
+                                    <button class="btn btn-action" title="{{'hide' | translate}}"
                                             (click)="toggleHide(dataRow.id)">
                                         <span class="mdi mdi-eye text-success"></span>
                                     </button>
