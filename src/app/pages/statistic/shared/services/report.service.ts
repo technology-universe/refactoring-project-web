@@ -165,8 +165,8 @@ export class ReportService {
         const url = this.reportAPI.concat(ConstantReport.STATISTIC_DELETE_REPORT).replace("{id}", id);
         return this.http.delete(url);
     }
-    getListSample() {
-        const url = this.reportAPI.concat(ConstantReport.STATISTIC_GET_LIST_SAMPLE);
+    getListSample(typeCode: string) {
+        const url = this.reportAPI.concat(ConstantReport.STATISTIC_GET_LIST_SAMPLE).replace("{typeCode}", typeCode);
         return this.http.get(url);
     }
 

@@ -12,7 +12,10 @@
   <em class="mdi mdi-file-upload"></em>
   {{ 'global_import_excel' | translate }}
 </button>
-
+<button class="btn btn-success h-100 m-0" (click)="handleExportExcel($event)">
+  <em class="mdi mdi-file-excel"></em>
+  {{ 'global_export_excel' | translate }}
+</button>
 <file-upload-modal
   [fileTypeCode]="fileTypeCode"
   [files]="fileUpload"

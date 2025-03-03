@@ -13,6 +13,8 @@ import { FilesUploadModelV2 } from '../shared/models/reused.model';
 import { ToastrService } from 'ngx-toastr';
 import { ImportService } from '@app/core/services/import/import.service';
 import { ApiReturnModel } from '@app/shared/models/global.model';
+import { Basic } from '@app/core/lib/basic';
+import { ExportService } from '@app/core/services/export/export.service';
 
 @Component({
   selector: 'app-import-addon',
@@ -30,6 +32,8 @@ export class ImportAddOnComponent implements OnInit {
   @Input() fileTypeCode: string = 'DynamicImport';
   @Input() objClassCode: string = '';
   @Input() moduleUrl: string = '';
+  @Input() searchKey: string = '';
+  @Input() code: string = '';
 
   @Output() onImportComplete = new EventEmitter();
 
@@ -51,7 +55,8 @@ export class ImportAddOnComponent implements OnInit {
 
   constructor(
     private _toastrService: ToastrService,
-    private _importService: ImportService
+    private _importService: ImportService,
+    private _exportService: ExportService,
   ) {}
 
   //#endregion
@@ -65,6 +70,9 @@ export class ImportAddOnComponent implements OnInit {
   //#endregion
 
   //#region Event
+  handleExportExcel($event) {
+    this._exportExcel(this.objClassCode, this.moduleUrl, this.searchKey, this.code);
+  }
 
   handleExportExcelTemplate($event) {
     this.downloadSampleFile();
@@ -151,6 +159,15 @@ export class ImportAddOnComponent implements OnInit {
       // this.excelFileData.shift();
     };
   }
-
+  private _exportExcel(objClassCode: string, moduleUrl: string, searchKey: string, code: string) {
+      this._exportService.exportExcel(objClassCode,moduleUrl,searchKey,code).subscribe(
+        (rs) => {
+          Basic.exportExcel(rs, objClassCode);
+        },
+        (error) => {
+          this._toastrService.error(error.message);
+        }
+      );
+    }
   //#endregion
 }
