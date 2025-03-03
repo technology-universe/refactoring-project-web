@@ -2,6 +2,8 @@ import { Component, OnInit } from '@angular/core';
 import { TranslateService } from '@ngx-translate/core';
 import { Title } from '@angular/platform-browser';
 import { environment } from '@env/environment';
+import { NavigationEnd, Router } from '@angular/router';
+
 @Component({
   selector: 'app-root',
   templateUrl: './app.component.html',
@@ -10,11 +12,30 @@ import { environment } from '@env/environment';
 export class AppComponent implements OnInit {
   constructor(
     private _translateService: TranslateService,
-    private _titleService: Title
+    private _titleService: Title,
+    private _router: Router
   ) {
     _translateService.addLangs(['vi']);
     _translateService.setDefaultLang('vi');
     _titleService.setTitle(decodeURIComponent(environment.WEBSITE_TITLE));
+    _router.events.subscribe((event) => {
+      if (event instanceof NavigationEnd) {
+        const chatbotAIBtn = document.getElementById(
+          'vnpt_ai_livechat_button'
+        ) as HTMLButtonElement;
+        if (!chatbotAIBtn) return;
+        chatbotAIBtn.hidden = !_router.url
+          .toString()
+          ?.includes('/data-management/maps');
+
+        if (!chatbotAIBtn.hidden) {
+          if (!chatbotAIBtn.style.bottom)
+            chatbotAIBtn.style.cssText += 'bottom: 35px !important;';
+          if (!chatbotAIBtn.style.right)
+            chatbotAIBtn.style.cssText += 'right: 20px !important;';
+        }
+      }
+    });
   }
 
   ngOnInit(): void {
