@@ -1,7 +1,15 @@
 import { Component, OnInit, Input, Output, EventEmitter, ViewChild } from '@angular/core';
+import { FormControl } from '@angular/forms';
+import { MatAutocompleteSelectedEvent } from '@angular/material/autocomplete';
+import { ActivatedRoute } from '@angular/router';
 import { Basic } from '@app/core/lib/basic';
-import {NgbModal, ModalDismissReasons, NgbModalRef} from '@ng-bootstrap/ng-bootstrap';
-
+import { AuthService } from '@app/core/services/auth/auth.service';
+import { BasicService } from '@app/core/services/basic/basic.service';
+import { ExtendedDataService } from '@app/pages/maps/extended/shared/services/extended-data.service';
+import { ApiReturnModel, ListPagingModel } from '@app/shared/models/global.model';
+import { EnterpriseDpiModel } from '@app/shared/models/main.model';
+import { NgbModal, ModalDismissReasons, NgbModalRef } from '@ng-bootstrap/ng-bootstrap';
+import { ToastrService } from 'ngx-toastr';
 @Component({
   selector: 'confirm-input-modal',
   templateUrl: './confirm-input-modal.component.html',
@@ -10,23 +18,48 @@ import {NgbModal, ModalDismissReasons, NgbModalRef} from '@ng-bootstrap/ng-boots
 export class ConfirmInputModalComponent implements OnInit {
 
   @Output() onClick = new EventEmitter<object>();
-  @Input() type:string;
-  @Input() title:string;
-  @Input() content:string;
-  @Input() centerPage:boolean;
+  @Input() type: string;
+  @Input() title: string;
+  @Input() content: string;
+  @Input() centerPage: boolean;
   @Input() size: string;
   @Input() inputValue: string;
   firstInput: string = "";
+  data: EnterpriseDpiModel[] = [];
+  @Input() companies: any;
+  totalData: number = 0;
+
+  page: number;
+  pageSize: number = 10;
+  searchKey: string = "";
+  sort: string = "asc";
+  sortBy: string = "code";
+  searchCtrl = new FormControl('');
 
   @ViewChild('confirmModal') modal: any;
-  
+
   closeResult: string;
   modalReference: NgbModalRef;
   confirmData: any;
 
-  constructor(private modalService: NgbModal) { }
+  constructor(private modalService: NgbModal, private activatedRoute: ActivatedRoute, private extendedDataService: ExtendedDataService, private authService: AuthService, public toast: ToastrService, public basicService: BasicService) {
+    this.activatedRoute.queryParams.subscribe(data => {
+      this.page = data.page ? parseInt(data.page) : 1;
+      this.searchKey = data.searchKey ? data.searchKey : "";
+      this.sort = data.sort ? data.sort : "asc";
+      this.sortBy = data.sortBy ? data.sortBy : "code";
+    })
+  }
 
   ngOnInit(): void {
+    this.searchCtrl.setValue(this.searchKey);
+    this.loadData(this.page, this.sort, this.sortBy, this.searchKey);
+    this.searchCtrl.valueChanges.subscribe((value) => {
+      if (value !== this.searchKey) {
+        this.searchKey = value;
+        this.loadData(this.page, this.sort, this.sortBy, this.searchKey);
+      }
+    });
     if (!this.type) this.type = 'normal'; // type: normal, insert, update, delete
     if (!this.centerPage) this.centerPage = false;
     if (!this.size) this.size = 'md'; //size: sm, md, lg
@@ -38,17 +71,52 @@ export class ConfirmInputModalComponent implements OnInit {
     this.firstInput = this.inputValue;
   }
 
-  clickLink(){
+  clickLink() {
     let returnData = {
       data: this.confirmData,
       inputValue: Basic.trimAndRemoveDoubleSpace(this.inputValue)
     }
     this.onClick.emit(returnData);
   }
+  loadData(page: number, sort: string, sortBy: string, searchKey: string) {
+    this.extendedDataService.getListPagingMinEntDPI(
+      page, sort, sortBy, searchKey
+    ).subscribe(rs => {
+      let result = rs as ApiReturnModel;
+      if (result.code == 0) {
+        let data = result.data as ListPagingModel;
+        this.companies = data.content.map(company => ({
+          code: company.code,
+          name: company.name
+        }));
+        this.totalData = data.totalElements;
+        this.changeUrl();
+      } else {
+        if (!this.authService.checkInvalidResponse(result)) {
+          this.toast.error(result.message);
+        }
+      }
+    }, error => {
+      this.toast.error(error.message);
+    });
+  }
 
+  changeUrl() {
+    this.basicService.setParamsURL({
+      page: this.page,
+      sort: this.sort,
+      sortBy: this.sortBy,
+      searchKey: this.searchKey
+    });
+
+  }
+  changePage($event) {
+    this.page = $event as number;
+    this.loadData(this.page, this.sort, this.sortBy, this.searchCtrl.value || '');
+  }
   open(data) {
     this.modalReference = this.modalService.open(this.modal, {
-      ariaLabelledBy: 'modal-basic-title', 
+      ariaLabelledBy: 'modal-basic-title',
       centered: this.centerPage,
       size: this.size
     });
@@ -67,11 +135,11 @@ export class ConfirmInputModalComponent implements OnInit {
     } else if (reason === ModalDismissReasons.BACKDROP_CLICK) {
       return 'by clicking on a backdrop';
     } else {
-      return  `with: ${reason}`;
+      return `with: ${reason}`;
     }
   }
 
-  close(){
+  close() {
     this.modalReference.close();
   }
 

@@ -46,7 +46,6 @@ import { ExportResultModalComponent } from './export-result-modal/export-result-
 import { ImportAddOnComponent } from './import-addon/import-addon.component';
 import { ColorPickerModule } from 'primeng/colorpicker';
 import { ImportExtendedComponent } from '@app/reused/import-extended/import-extended.component';
-
 @NgModule({
   declarations: [
     ConfirmModalComponent,
