@@ -53,7 +53,7 @@
     padding-top: 0.2rem;
     .popup-subtitle {
       font-size: 0.7rem;
-      color: #888;
+      color: #a6d5fa;
       font-weight: 600;
       margin-bottom: 0.5rem;
     }
@@ -143,13 +143,13 @@
   background-color: #f8f9fa;
 
   &::before {
-    color: #888;
+    color: #a6d5fa;
   }
 }
 
 .card-body::after {
   content: '';
-  border: 3px solid #888;
+  border: 3px solid #a6d5fa;
   border-radius: 5px;
   height: 88.5%;
   display: block;

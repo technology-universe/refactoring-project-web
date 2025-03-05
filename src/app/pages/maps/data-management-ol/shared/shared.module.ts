@@ -9,9 +9,15 @@ import { SelectboxTableComponent } from './components/selectbox-table/selectbox-
 import { PopupLogComponent } from './components/popup-log/popup-log.component';
 import { TimelineModule } from 'primeng/timeline';
 import { CardModule } from 'primeng/card';
+import { InputTextModule } from 'primeng/inputtext';
 import { ButtonModule } from 'primeng/button';
+import { RippleModule } from 'primeng/ripple';
 import { AccordionModule } from 'primeng/accordion';
 import { BadgeModule } from 'primeng/badge';
+import { DropdownModule } from 'primeng/dropdown';
+import { OverlayPanelModule } from 'primeng/overlaypanel';
+import { CalendarModule } from 'primeng/calendar';
+import { TooltipModule } from 'primeng/tooltip';
 
 @NgModule({
   declarations: [
@@ -27,9 +33,15 @@ import { BadgeModule } from 'primeng/badge';
     ReusedModule,
     TimelineModule,
     CardModule,
+    InputTextModule,
     ButtonModule,
+    RippleModule,
     AccordionModule,
     BadgeModule,
+    DropdownModule,
+    OverlayPanelModule,
+    CalendarModule,
+    TooltipModule,
   ],
   exports: [
     SelecboxSingleChoiceComponent,

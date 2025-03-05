@@ -7,44 +7,34 @@ import {
   ViewChild,
 } from '@angular/core';
 import { animate, style, transition, trigger } from '@angular/animations';
-import { TranslateService } from '@ngx-translate/core';
 import { PerfectScrollbarConfigInterface } from 'ngx-perfect-scrollbar';
 import {
   ChildTableModel,
   LayerListModel,
   PopupDataModel,
 } from '@shared/models/layerlist.model';
-import {
-  LayerFieldsModel,
-  EnterpriseDpiModel,
-} from '@shared/models/layerlist.model';
+import { LayerFieldsModel } from '@shared/models/layerlist.model';
 import { Basic } from '@core/lib/basic';
 import { ToastrService } from 'ngx-toastr';
 import { ApiReturnModel, ShapeModel } from '@shared/models/global.model';
 import { PopupConfig } from '@reused/shared/config/popup.config';
 import { AuthService } from '@core/services/auth/auth.service';
-import { ConfirmInputModalComponent } from '@app/reused/confirm-input-modal/confirm-input-modal.component';
 import { ConfirmModalComponent } from '@app/reused/confirm-modal/confirm-modal.component';
 import { AutoFormProcess } from '@core/lib/auto-form-process';
-import { AutoFormRegex } from '@core/lib/auto-form-regex';
-import { MapService } from '@app/core/map/services/map.service';
 import { PopupSize } from '../../configs/popup-size.config';
 import { DrawType } from '@app/core/map/enums/drawType';
-import { environment } from '@env/environment';
 import { ObjTypeModel } from '@app/shared/models/main.model';
 import { BasicService } from '@app/core/services/basic/basic.service';
 import { ObjectFieldShowType } from '@app/shared/enums/object-field-show-type.enum';
-import { SelectboxTableComponent } from '../selectbox-table/selectbox-table.component';
 import { DecimalPipe } from '@angular/common';
-import { Router } from '@angular/router';
 import { isBNH } from '@app/core/lib/check-province-code';
 import { LayerListService } from '@app/core/services/layerlist/layerlist.service';
 import { UserPermissionService } from '@app/core/services/permission/services/user-permission.service';
-import { LinkTableMngComponent } from '../../../add-on-modules/link-table-mng/link-table-mng.component';
-import { PopupExtendComponent } from '../../../reused/popup-data/popup-extend/popup-extend.component';
 import { PermissionType } from '@app/core/services/permission/enums/permission.enum';
 import { LogService } from '@app/core/services/basic/log.service';
 import { ActionType } from '@app/shared/enums/action-type.enum';
+import { OrderType } from '@app/shared/enums/order-type.enum';
+import { FormControl, FormGroup } from '@angular/forms';
 
 @Component({
   selector: 'popup-log',
@@ -117,6 +107,20 @@ export class PopupLogComponent implements OnInit {
   _isMinimizePopup: boolean = false;
 
   _popupSize: string = PopupSize.MD;
+  listActionType = [
+    ActionType.Insert,
+    ActionType.Update,
+    ActionType.Delete,
+  ].map((type) => ({
+    code: type.toUpperCase(),
+    name: this.convertActionName(type),
+  }));
+  listOrderType = [
+    { code: OrderType.Ascending, name: 'Sớm nhất' },
+    { code: OrderType.Descending, name: 'Muộn nhất' },
+  ];
+  filterForm: FormGroup;
+  hasValueFilter: boolean;
 
   //#endregion
 
@@ -143,6 +147,13 @@ export class PopupLogComponent implements OnInit {
 
     if (!PopupConfig.position.includes(this.position))
       this.position = 'top-left';
+
+    this.filterForm = new FormGroup({
+      keySearch: new FormControl(undefined, []),
+      actionType: new FormControl(undefined, []),
+      orderType: new FormControl(undefined, []),
+      range: new FormControl(undefined, []),
+    });
   }
 
   //#endregion
@@ -174,6 +185,13 @@ export class PopupLogComponent implements OnInit {
   handleHeaderClick() {
     if (this._isMinimizePopup) this._isMinimizePopup = !this._isMinimizePopup;
   }
+
+  handleSubmitFilterForm($event) {
+    const value = this.filterForm.getRawValue();
+    this.hasValueFilter = this.hasFilter();
+  }
+
+  handleExportExcel($event) {}
 
   //#endregion
 
@@ -601,6 +619,12 @@ export class PopupLogComponent implements OnInit {
       default:
         return 'secondary';
     }
+  }
+
+  hasFilter() {
+    const value = this.filterForm.getRawValue();
+    const hasValue = Object.values(value).some(Boolean);
+    return hasValue;
   }
 
   //#endregion
