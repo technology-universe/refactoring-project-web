@@ -20,7 +20,7 @@
               (ngSubmit)="handleSubmitFilterForm($event); op.hide()"
             >
               <div class="p-fluid p-grid">
-                <div class="p-field p-col-12 p-2 pt-3">
+                <!-- <div class="p-field p-col-12 p-2 pt-3">
                   <span class="p-float-label p-input-icon-right">
                     <i class="pi pi-search"></i>
                     <input
@@ -31,7 +31,7 @@
                     />
                     <label for="inputtext-right">Tìm kiếm</label>
                   </span>
-                </div>
+                </div> -->
 
                 <div class="p-field p-col-12 p-2 pt-4">
                   <span class="p-float-label">
@@ -224,16 +224,7 @@
                     [class]="_popupSize === POPUP_SIZE.LG ? 'col-md-6' : ''"
                     class="p-0 col-12"
                   >
-                    <div
-                      class="row popup-row align-items-center"
-                      *ngIf="
-                        checkConstraintFieldByAnother(
-                          beforeData,
-                          item?.value?.parentCode,
-                          item?.value?.parentCondition
-                        )
-                      "
-                    >
+                    <div class="row popup-row align-items-center">
                       <div class="col-5 p-1">
                         <span class="popup-content-title">{{
                           item?.value?.name
@@ -252,47 +243,31 @@
                         >
                         <ng-template #valueNotNull>
                           <span
-                            *ngIf="
-                              checkType(item?.value?.value) == 'object' &&
-                                item?.value?.value.name;
-                              else checkShowTime
-                            "
+                            *ngIf="item?.value?.value?.name; else checkShowTime"
                             class="popup-content-value"
                             >{{ item?.value?.value.name }}</span
                           >
                           <ng-template #checkShowTime>
                             <span
                               *ngIf="
-                                checkType(item?.value?.value) == 'object' &&
-                                  item?.value?.value.time;
+                                item?.value?.value?.time;
                                 else checkShowIncident
                               "
                               class="popup-content-value"
-                              >{{
-                                checkAndFormatValue(
-                                  item?.value,
-                                  item?.value?.value.time
-                                )
-                              }}</span
+                              >{{ item?.value?.value.time }}</span
                             >
                           </ng-template>
                           <ng-template #checkShowIncident>
                             <span
                               *ngIf="
-                                checkType(item?.value?.value) == 'object' &&
-                                  item?.value?.value.incidentType &&
-                                  item?.value?.value.incidentDate;
+                                item?.value?.value?.incidentType &&
+                                  item?.value?.value?.incidentDate;
                                 else showArray
                               "
                               class="popup-content-value"
                             >
                               {{ 'global-time' | translate }}:
-                              {{
-                                checkAndFormatValue(
-                                  item?.value,
-                                  item?.value?.value.incidentDate
-                                )
-                              }}<br />
+                              {{ item?.value?.value.incidentDate }}<br />
                               {{ 'global-incident' | translate }}:
                               {{ item?.value?.value.incidentType.name }}
                             </span>
@@ -300,8 +275,8 @@
                           <ng-template #showArray>
                             <div
                               *ngIf="
-                                checkType(item?.value?.value) == 'object' &&
-                                  item?.value?.value.length > 0;
+                                checkType(item?.value?.value) === 'object' &&
+                                  item?.value?.value?.length > 0;
                                 else showValueOnly
                               "
                               class="popup-content-value"
@@ -344,12 +319,7 @@
                               <span
                                 *ngIf="item?.value?.componentUi != 'TextArea'"
                                 class="popup-content-value"
-                                >{{
-                                  checkAndFormatValue(
-                                    item?.value,
-                                    item?.value?.value
-                                  )
-                                }}</span
+                                >{{ item?.value?.value }}</span
                               >
                               <div
                                 *ngIf="item?.value?.componentUi == 'TextArea'"
@@ -383,20 +353,9 @@
                     [class]="_popupSize === POPUP_SIZE.LG ? 'col-md-6' : ''"
                     class="p-0 col-12"
                   >
-                    <div
-                      *ngIf="
-                        checkConstraintFieldByAnother(
-                          item,
-                          item.value.parentCode,
-                          item.value.parentCondition
-                        )
-                      "
-                    >
+                    <div>
                       <div
-                        *ngIf="
-                          checkNotShowingField(item.key) &&
-                          item.value.componentUi
-                        "
+                        *ngIf="item.value.componentUi"
                         class="row popup-row align-items-center"
                       >
                         <div class="col-5 p-1">
@@ -418,8 +377,7 @@
                           <ng-template #valueNotNull>
                             <span
                               *ngIf="
-                                checkType(item.value.value) == 'object' &&
-                                  item.value.value.name;
+                                item?.value?.value?.name;
                                 else checkShowTime
                               "
                               class="popup-content-value"
@@ -428,25 +386,18 @@
                             <ng-template #checkShowTime>
                               <span
                                 *ngIf="
-                                  checkType(item.value.value) == 'object' &&
-                                    item.value.value.time;
+                                  item?.value?.value?.time;
                                   else checkShowIncident
                                 "
                                 class="popup-content-value"
-                                >{{
-                                  checkAndFormatValue(
-                                    item.value,
-                                    item.value.value.time
-                                  )
-                                }}</span
+                                >{{ item.value.value.time }}</span
                               >
                             </ng-template>
                             <ng-template #checkShowIncident>
                               <div
                                 *ngIf="
-                                  checkType(item.value.value) == 'object' &&
-                                    item.value.value.incidentType &&
-                                    item.value.value.incidentDate;
+                                  item?.value?.value?.incidentType &&
+                                    item?.value?.value?.incidentDate;
                                   else showArray
                                 "
                                 class="popup-content-value"
@@ -478,8 +429,8 @@
                             <ng-template #showArray>
                               <div
                                 *ngIf="
-                                  checkType(item.value.value) == 'object' &&
-                                    item.value.value.length > 0;
+                                  checkType(item?.value?.value) === 'object' &&
+                                    item?.value?.value?.length > 0;
                                   else showValueOnly
                                 "
                                 class="popup-content-value"
@@ -527,12 +478,7 @@
                                     !GEO_TYPES.includes(item.value.componentUi)
                                   "
                                   class="popup-content-value"
-                                  >{{
-                                    checkAndFormatValue(
-                                      item.value,
-                                      item.value.value
-                                    )
-                                  }}</span
+                                  >{{ item.value.value }}</span
                                 >
                                 <div
                                   *ngIf="item.value.componentUi === 'TextArea'"

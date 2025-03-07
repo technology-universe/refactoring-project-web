@@ -421,6 +421,8 @@ export class PopupLogComponent implements OnInit {
         _data[Basic.lowercaseFirstLetter(field.code)] ?? _data[field.code];
       if (!value) continue;
 
+      value = this.checkAndFormatValue(field, value);
+
       if (this._basicInforFields.includes(field.code.toLowerCase())) {
         data[Basic.lowercaseFirstLetter(field.code)] = {
           value: value,
@@ -535,7 +537,7 @@ export class PopupLogComponent implements OnInit {
     }
   }
 
-  checkAndFormatValue(data: PopupDataModel, value: string) {
+  checkAndFormatValue(data: PopupDataModel | any, value: any) {
     if (data.dataType == 'Date') {
       const [year, month, day] = value.split('-');
       return `${day}-${month}-${year}`;
@@ -552,7 +554,7 @@ export class PopupLogComponent implements OnInit {
         : value;
       return number;
     } else {
-      return value;
+      return value?.Name ?? value?.name ?? value.Title ?? value?.title ?? value;
     }
   }
 
