@@ -18,6 +18,7 @@ import { DropdownModule } from 'primeng/dropdown';
 import { OverlayPanelModule } from 'primeng/overlaypanel';
 import { CalendarModule } from 'primeng/calendar';
 import { TooltipModule } from 'primeng/tooltip';
+import { DividerModule } from 'primeng/divider';
 
 @NgModule({
   declarations: [
@@ -42,6 +43,7 @@ import { TooltipModule } from 'primeng/tooltip';
     OverlayPanelModule,
     CalendarModule,
     TooltipModule,
+    DividerModule,
   ],
   exports: [
     SelecboxSingleChoiceComponent,
