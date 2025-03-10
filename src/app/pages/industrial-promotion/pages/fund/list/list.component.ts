@@ -12,7 +12,7 @@ import { AuthService } from '@app/core/services/auth/auth.service';
 import { ToastrService } from 'ngx-toastr';
 import { PerfectScrollbarConfigInterface } from 'ngx-perfect-scrollbar';
 import { BasicService } from '@core/services/basic/basic.service';
-import { ObjFieldDynModel } from '@app/shared/models/main.model';
+import { BaseEntModel, ObjFieldDynModel } from '@app/shared/models/main.model';
 import { combineLatest } from 'rxjs';
 import { tap } from 'rxjs/operators';
 import { ObjectFieldShowType } from '@app/shared/enums/object-field-show-type.enum';
@@ -57,6 +57,8 @@ export class ListComponent implements OnInit {
   objFields: ObjFieldDynModel[] = [];
   listObjFields: ObjFieldDynModel[] = [];
 
+  listBaseEnt: BaseEntModel[] = [];
+  selectedBaseEnt: BaseEntModel;
   showingData: any[] = [];
   totalData: number = 0;
 
@@ -67,7 +69,6 @@ export class ListComponent implements OnInit {
   searchKey: string = '';
   sort: string = 'desc';
   sortBy: string = 'createdAt';
-  environment = environment;
 
   dataId: string = '';
 
@@ -92,6 +93,7 @@ export class ListComponent implements OnInit {
   //#region Lifecycle Hook
 
   ngOnInit(): void {
+    if (this.objClassCode === 'IPM_AgriIndClusCollabFund') this._loadBaseEnt();
     this.executeMultipleApi([this._loadObjFields(), this._loadData()]);
   }
 
@@ -142,6 +144,10 @@ export class ListComponent implements OnInit {
     this.onActionSuccess.emit();
   }
 
+  handleChangeIndustrialCluster($event) {
+    this.executeMultipleApi([this._loadData()]);
+  }
+
   //#endregion
 
   //#region Data
@@ -173,7 +179,10 @@ export class ListComponent implements OnInit {
         this.sort,
         this.sortBy,
         this.searchKey,
-        { year: this.selectedYear.name }
+        {
+          year: this.selectedYear.name,
+          indClusterCode: this.selectedBaseEnt?.code,
+        }
       )
       .pipe(
         tap((rs) => {
@@ -207,6 +216,20 @@ export class ListComponent implements OnInit {
         this._toastrService.error(error.message);
       }
     );
+  }
+
+  private _loadBaseEnt() {
+    return this._extendedDataService
+      .getListByQueryParams('BaseEnt', '', {
+        sortBy: 'name',
+        objClassCode: 'IndustrialCluster',
+      })
+      .subscribe((rs) => {
+        const result = rs as ApiReturnModel;
+        if (result.code == 0) {
+          this.listBaseEnt = result.data;
+        }
+      });
   }
 
   //#endregion

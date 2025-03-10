@@ -104,6 +104,7 @@ export class FundComponent implements OnInit {
   sortBy: string = 'createdAt';
   years: any[] = [];
   selectedYear: any;
+  selectedTab: number = 0;
 
   title: string;
   subTitle: string;
@@ -187,9 +188,6 @@ export class FundComponent implements OnInit {
   }
 
   private _loadExtendedData(queryParams = {}) {
-    this.showingData = [];
-    this.totalData = 0;
-
     return this._extendedDataService
       .getListPagingByQueryParams(
         this.objClassCode ?? '',
@@ -205,14 +203,18 @@ export class FundComponent implements OnInit {
             let result = rs as ApiReturnModel;
             if (result.code === 0) {
               let data = result.data as ListPagingModel;
-              this.showingData = data.content[0] ? [data.content[0]] : [];
+              this.showingData = data.content?.[0] ? [data.content?.[0]] : [];
               this.totalData = data.totalElements;
             } else {
+              this.showingData = [];
+              this.totalData = 0;
               if (!this._authService.checkInvalidResponse(result))
                 this._toastrService.error(result.message);
             }
           },
           (error) => {
+            this.showingData = [];
+            this.totalData = 0;
             this._toastrService.error(error.message);
           }
         )

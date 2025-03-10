@@ -22,6 +22,7 @@ import { ModalSize } from '@app/shared/enums/modal-size.enum';
 import { Basic } from '@app/core/lib/basic';
 import { ObjectFieldShowType } from '@app/shared/enums/object-field-show-type.enum';
 import { ExtendedDataService } from '@app/pages/industrial-promotion/shared/services/extended-data.service';
+import { BaseEntModel } from '@app/shared/models/main.model';
 
 @Component({
   selector: 'app-create',
@@ -36,6 +37,7 @@ export class CreateComponent implements OnInit {
   @Input() centerPage: boolean;
   @Input() size: string = ModalSize.LG;
   @Input() selectedYear: any;
+  @Input() selectedBaseEnt: BaseEntModel;
 
   @Output() onActionSuccess = new EventEmitter<object>();
 
@@ -90,6 +92,14 @@ export class CreateComponent implements OnInit {
     if (requirementData.isValid) {
       const data = AutoFormProcess.ProcessingDataToObject(this._returnData);
       data['Year'] = this.selectedYear?.name;
+
+      if (!data['IndustrialCluster'])
+        data['IndustrialCluster'] = this.selectedBaseEnt;
+      if (!data['IndClusterCode'])
+        data['IndClusterCode'] = this.selectedBaseEnt?.code;
+      if (!data['IndClusterName'])
+        data['IndClusterName'] = this.selectedBaseEnt?.name;
+      if (!data['Address']) data['Address'] = this.selectedBaseEnt?.address;
 
       if (this.isCreateModal) {
         this._create(data);
@@ -227,6 +237,11 @@ export class CreateComponent implements OnInit {
       objFields,
       []
     );
+
+    result['IndustrialCluster'].value = this.selectedBaseEnt;
+    result['IndClusterCode'].value = this.selectedBaseEnt?.code;
+    result['IndClusterName'].value = this.selectedBaseEnt?.name;
+    result['Address'].value = this.selectedBaseEnt?.address;
 
     return result;
   }

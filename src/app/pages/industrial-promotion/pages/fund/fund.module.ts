@@ -11,6 +11,7 @@ import { AccordionModule } from 'primeng/accordion';
 import { TabViewModule } from 'primeng/tabview';
 import { DividerModule } from 'primeng/divider';
 import { DropdownModule } from 'primeng/dropdown';
+import { FieldsetModule } from 'primeng/fieldset';
 import { DetailComponent } from './detail/detail.component';
 
 @NgModule({
@@ -30,6 +31,7 @@ import { DetailComponent } from './detail/detail.component';
     TabViewModule,
     DividerModule,
     DropdownModule,
+    FieldsetModule,
   ],
 })
 export class FundModule {}

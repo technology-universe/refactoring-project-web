@@ -1,4 +1,29 @@
 <div class="row">
+  <div
+    *ngIf="objClassCode === 'IPM_AgriIndClusCollabFund'"
+    class="col-12 pt-0 pb-2"
+  >
+    <p-fieldset [legend]="'Thông tin cụm công nghiệp'">
+      <div class="row">
+        <div class="col-md-6 col-12">
+          <p-dropdown
+            [options]="listBaseEnt"
+            [(ngModel)]="selectedBaseEnt"
+            optionLabel="name"
+            [filter]="true"
+            filterBy="name"
+            [showClear]="true"
+            placeholder="Chọn cụm công nghiệp"
+            (ngModelChange)="handleChangeIndustrialCluster($event)"
+          >
+          </p-dropdown>
+        </div>
+        <div class="col-md-6 col-12 row align-items-center">
+          <strong>Địa chỉ:</strong>&nbsp;{{ selectedBaseEnt?.address }}
+        </div>
+      </div>
+    </p-fieldset>
+  </div>
   <div class="col-12 pt-0 pb-0">
     <div class="group-right-items row">
       <form class="app-search mr-2">
@@ -110,6 +135,7 @@
 ></confirm-modal>
 
 <app-create
+  [selectedBaseEnt]="selectedBaseEnt"
   [selectedYear]="selectedYear"
   (onActionSuccess)="handleActionSuccess($event)"
 ></app-create>
