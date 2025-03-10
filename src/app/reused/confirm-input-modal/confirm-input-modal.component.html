@@ -21,29 +21,14 @@
   <div class="modal-body text-center">
     <strong>{{ title | translate }}</strong>
     <p class="sub-title mt-2">{{ content | translate }}</p>
-    <div class="form-group">
-      <input type="text" class="form-control" [formControl]="searchCtrl" placeholder="Tìm kiếm ...">
-      <select class="form-control" id="companySelect" [(ngModel)]="inputValue" placeholder="---Vui lòng chọn doanh nghiệp---">
-        <option *ngFor="let company of companies" [ngValue]="company.code">
-          {{ company.code }} - {{ company.name }}
-        </option>
-      </select>
-    </div>
-      <div *ngIf="totalData > 0">
-        <ngb-pagination
-          [(page)]="page"
-          (pageChange)="changePage($event)"
-          [pageSize]="pageSize"
-          [collectionSize]="totalData"
-          [boundaryLinks]="true"
-          [maxSize]="5"
-          [rotate]="true"
-          [ellipses]="false"
-          aria-label="Default pagination"
-          class="pagination-rounded d-flex justify-content-end"
-        >
-        </ngb-pagination>
-      </div>
+    <selectbox-w-search-edpi
+      [searchId]="'searchWidgetAttributesEnterpriseCode'"
+      [data]="companies"
+      [title]="SELECTBOX_TITLE"
+      (onSelect)="onSelectCompany($event)"
+      class="boxwidth"
+    >
+    </selectbox-w-search-edpi>
     <div class="mx-auto">
       <button
         type="button"

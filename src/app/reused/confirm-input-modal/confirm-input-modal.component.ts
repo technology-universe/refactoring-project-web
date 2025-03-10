@@ -10,6 +10,7 @@ import { ApiReturnModel, ListPagingModel } from '@app/shared/models/global.model
 import { EnterpriseDpiModel } from '@app/shared/models/main.model';
 import { NgbModal, ModalDismissReasons, NgbModalRef } from '@ng-bootstrap/ng-bootstrap';
 import { ToastrService } from 'ngx-toastr';
+import { forkJoin } from 'rxjs';
 @Component({
   selector: 'confirm-input-modal',
   templateUrl: './confirm-input-modal.component.html',
@@ -41,6 +42,8 @@ export class ConfirmInputModalComponent implements OnInit {
   closeResult: string;
   modalReference: NgbModalRef;
   confirmData: any;
+  readonly SELECTBOX_TITLE: string = "search-widget-selectbox_title_enterprise";
+
 
   constructor(private modalService: NgbModal, private activatedRoute: ActivatedRoute, private extendedDataService: ExtendedDataService, private authService: AuthService, public toast: ToastrService, public basicService: BasicService) {
     this.activatedRoute.queryParams.subscribe(data => {
@@ -53,11 +56,11 @@ export class ConfirmInputModalComponent implements OnInit {
 
   ngOnInit(): void {
     this.searchCtrl.setValue(this.searchKey);
-    this.loadData(this.page, this.sort, this.sortBy, this.searchKey);
+    this.loadData(this.sort, this.sortBy, this.searchKey);
     this.searchCtrl.valueChanges.subscribe((value) => {
       if (value !== this.searchKey) {
         this.searchKey = value;
-        this.loadData(this.page, this.sort, this.sortBy, this.searchKey);
+        this.loadData(this.sort, this.sortBy, this.searchKey);
       }
     });
     if (!this.type) this.type = 'normal'; // type: normal, insert, update, delete
@@ -78,42 +81,46 @@ export class ConfirmInputModalComponent implements OnInit {
     }
     this.onClick.emit(returnData);
   }
-  loadData(page: number, sort: string, sortBy: string, searchKey: string) {
-    this.extendedDataService.getListPagingMinEntDPI(
-      page, sort, sortBy, searchKey
-    ).subscribe(rs => {
-      let result = rs as ApiReturnModel;
-      if (result.code == 0) {
-        let data = result.data as ListPagingModel;
-        this.companies = data.content.map(company => ({
-          code: company.code,
-          name: company.name
-        }));
-        this.totalData = data.totalElements;
-        this.changeUrl();
-      } else {
-        if (!this.authService.checkInvalidResponse(result)) {
-          this.toast.error(result.message);
+  onSelectCompany($event) {
+    this.inputValue = $event.data.code;
+  }
+  loadData(sort: string, sortBy: string, searchKey: string) {
+    this.companies = [];
+    this.extendedDataService.getListPagingMinEntDPI(1, sort, sortBy, searchKey)
+      .subscribe(rs => {
+        let result = rs as ApiReturnModel;
+        if (result.code == 0) {
+          let data = result.data as ListPagingModel;
+          let totalPages = Math.ceil(data.totalElements / data.content.length);
+
+          let requests = [];
+          for (let page = 1; page <= totalPages; page++) {
+            requests.push(this.extendedDataService.getListPagingMinEntDPI(page, sort, sortBy, searchKey));
+          }
+
+          forkJoin(requests).subscribe(responses => {
+            responses.forEach(response => {
+              let res = response as ApiReturnModel;
+              if (res.code == 0) {
+                let pageData = res.data as ListPagingModel;
+                this.companies.push(...pageData.content.map(company => ({
+                  code: company.code,
+                  name: company.name
+                })));
+              }
+            });
+            this.totalData = this.companies.length;
+          });
+        } else {
+          if (!this.authService.checkInvalidResponse(result)) {
+            this.toast.error(result.message);
+          }
         }
-      }
-    }, error => {
-      this.toast.error(error.message);
-    });
+      }, error => {
+        this.toast.error(error.message);
+      });
   }
 
-  changeUrl() {
-    this.basicService.setParamsURL({
-      page: this.page,
-      sort: this.sort,
-      sortBy: this.sortBy,
-      searchKey: this.searchKey
-    });
-
-  }
-  changePage($event) {
-    this.page = $event as number;
-    this.loadData(this.page, this.sort, this.sortBy, this.searchCtrl.value || '');
-  }
   open(data) {
     this.modalReference = this.modalService.open(this.modal, {
       ariaLabelledBy: 'modal-basic-title',

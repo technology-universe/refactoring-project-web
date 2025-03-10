@@ -1,0 +1,20 @@
+<div ngbDropdown container="body" class="d-inline-block custom-dropdown-menu">
+    <button class="dropdown-menu-toggle" id="dropdownSelectbox" [disabled]="disabled" (click)="onClickDropdown()" ngbDropdownToggle>
+        <span class="text-overflow pl-3" title="{{ title | translate}}">{{ title | translate}}</span>
+        <em class="mdi mdi-chevron-down dropdown-icon"></em>
+    </button>
+    <div ngbDropdownMenu aria-labelledby="dropdownSelectbox">
+        <div class="dropdown-input pl-2 pr-2 mb-2">
+            <searchbox [id]='searchId' [value]="searchKey" (onSearch)="onKeyUpSearch($event)"></searchbox>
+        </div>
+        <perfect-scrollbar class="scrollView perf-scrollbar" fxFlex="auto" [config]="scrollbarConfig">
+            <div *ngFor="let item of showingData">
+                <div ngbDropdownItem class="row ml-2 dropdown-items" (click)="selectedRow(item)">
+                    <div class="col-12 text-overflow" title="{{item.name}} - {{item.name}}">
+                      {{item.name}} - {{item.name}}
+                    </div>
+                </div>
+            </div>
+        </perfect-scrollbar>
+    </div>
+</div>
