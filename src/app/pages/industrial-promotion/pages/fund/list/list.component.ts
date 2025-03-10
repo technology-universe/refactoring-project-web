@@ -197,6 +197,7 @@ export class ListComponent implements OnInit {
           );
           this._deleteModal.close();
           this._loadData();
+          this.onActionSuccess.emit();
         } else {
           if (!this._authService.checkInvalidResponse(result))
             this._toastrService.error(result.message);
