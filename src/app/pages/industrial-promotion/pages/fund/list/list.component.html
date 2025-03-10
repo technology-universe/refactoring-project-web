@@ -36,7 +36,7 @@
                 {{ 'global_action' | translate }}
               </th>
               <th
-                *ngFor="let objField of objFields | removeGuidField"
+                *ngFor="let objField of listObjFields | removeGuidField"
                 class="middle-vertical"
               >
                 {{ objField.name }}
@@ -68,7 +68,7 @@
                   <span class="mdi mdi-delete text-danger"></span>
                 </button>
               </td>
-              <td *ngFor="let objField of objFields | removeGuidField">
+              <td *ngFor="let objField of listObjFields | removeGuidField">
                 <app-content-view
                   [objField]="objField"
                   [data]="data"
