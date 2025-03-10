@@ -10,8 +10,8 @@
         <perfect-scrollbar class="scrollView perf-scrollbar" fxFlex="auto" [config]="scrollbarConfig">
             <div *ngFor="let item of showingData">
                 <div ngbDropdownItem class="row ml-2 dropdown-items" (click)="selectedRow(item)">
-                    <div class="col-12 text-overflow" title="{{item.name}} - {{item.name}}">
-                      {{item.name}} - {{item.name}}
+                    <div class="col-12 text-overflow" title="{{item.code}} - {{item.name}}">
+                      {{item.code}} - {{item.name}}
                     </div>
                 </div>
             </div>
