@@ -26,7 +26,7 @@ import { DrawType } from '@app/core/map/enums/drawType';
 import { ObjTypeModel } from '@app/shared/models/main.model';
 import { BasicService } from '@app/core/services/basic/basic.service';
 import { ObjectFieldShowType } from '@app/shared/enums/object-field-show-type.enum';
-import { DecimalPipe } from '@angular/common';
+import { DecimalPipe, DatePipe } from '@angular/common';
 import { isBNH } from '@app/core/lib/check-province-code';
 import { LayerListService } from '@app/core/services/layerlist/layerlist.service';
 import { UserPermissionService } from '@app/core/services/permission/services/user-permission.service';
@@ -61,6 +61,7 @@ export class PopupLogComponent implements OnInit {
   @Input() position: string;
   @Input() title: string;
   @Input() listFieldType: ObjTypeModel[] = [];
+  @Input() currentLayer: LayerListModel;
 
   @Output() onClose = new EventEmitter<object>();
   @Output() onDeleteFeature = new EventEmitter<object>();
@@ -82,6 +83,10 @@ export class PopupLogComponent implements OnInit {
   content: string = '';
   isHiddenPopup: boolean = true;
   timeline = [];
+  actionDetail: {
+    before: any;
+    after: any;
+  };
 
   _isAdmin: boolean = false;
   _currentRole: string = '';
@@ -107,6 +112,7 @@ export class PopupLogComponent implements OnInit {
   _isMinimizePopup: boolean = false;
 
   _popupSize: string = PopupSize.MD;
+  actionType = ActionType;
   listActionType = [
     ActionType.Insert,
     ActionType.Update,
@@ -133,6 +139,7 @@ export class PopupLogComponent implements OnInit {
     private _authService: AuthService,
     private _userPermService: UserPermissionService,
     private _decimalPipe: DecimalPipe,
+    private _datePipe: DatePipe,
     private _logService: LogService
   ) {}
 
@@ -149,9 +156,9 @@ export class PopupLogComponent implements OnInit {
       this.position = 'top-left';
 
     this.filterForm = new FormGroup({
-      keySearch: new FormControl(undefined, []),
-      actionType: new FormControl(undefined, []),
-      orderType: new FormControl(undefined, []),
+      searchKey: new FormControl(undefined, []),
+      action: new FormControl(undefined, []),
+      sort: new FormControl(undefined, []),
       range: new FormControl(undefined, []),
     });
   }
@@ -187,77 +194,111 @@ export class PopupLogComponent implements OnInit {
   }
 
   handleSubmitFilterForm($event) {
-    const value = this.filterForm.getRawValue();
     this.hasValueFilter = this.hasFilter();
+    this.loadLog();
   }
 
   handleExportExcel($event) {}
+
+  hangleOpenTab($event) {
+    const index = $event.index;
+    const item = this.timeline?.[index];
+    const docId = item?.DocId;
+    this.actionDetail = undefined;
+    if (!docId) return;
+
+    this._logService
+      .getActionLog({ id: docId })
+      .subscribe((response: ApiReturnModel) => {
+        if (response.code !== 1) return;
+        this.actionDetail = response?.data?.[0]?.content;
+        this.getLayerFields(
+          this.actionDetail,
+          this.currentLayer?.code,
+          this.currentLayer?.subCode
+        );
+      });
+  }
 
   //#endregion
 
   //#region Data
 
   loadLog() {
-    this._logService.getListActionLog().subscribe((rs: any[]) => {
-      this.timeline = rs;
+    const value = this.filterForm.getRawValue();
+    const queryParams = {
+      table: this.currentLayer.codeOnDb,
+      searchKey: value.searchKey,
+      action: value.action,
+      sort: value.sort,
+      start: value?.range?.[0]
+        ? this._datePipe.transform(value?.range?.[0], 'yyyy-MM-dd')
+        : undefined,
+      end: value?.range?.[1]
+        ? this._datePipe.transform(value?.range?.[1], 'yyyy-MM-dd')
+        : undefined,
+    };
 
-      this.timeline.forEach(async (event) => {
-        event.Content = this.convertToLowerCaseField(event.Content);
-        const objClass = this.getObjClassByDBCode(event.TableName);
-        event['objClass'] = objClass;
-        event['objFields'] = await this.getLayerFields(
-          event.Content,
-          objClass?.code,
-          objClass?.subCode,
-          event.Action?.toLowerCase()
-        );
+    this._logService
+      .getListActionLog(queryParams)
+      .subscribe((rs: ApiReturnModel) => {
+        if (rs.code !== 1) return;
+        this.timeline = rs.data;
+
+        this.timeline.forEach(async (event) => {
+          event.Content = this.convertToLowerCaseField(event.Content);
+          const objClass = this.getObjClassByDBCode(event.TableName);
+          event['objClass'] = objClass;
+          // event['objFields'] = await this.getLayerFields(
+          //   event.Content,
+          //   objClass?.code,
+          //   objClass?.subCode
+          // );
+        });
+        // if (rs.code == 0) {
+        //   this.timeline = rs.data;
+
+        //   this.timeline.forEach(async (event) => {
+        //     event.Content = this.convertToLowerCaseField(event.Content);
+        //     const objClass = this.getObjClassByDBCode(event.TableName);
+        //     event['objClass'] = objClass;
+        //     event['objFields'] = await this.getLayerFields(
+        //       event.Content,
+        //       objClass?.code,
+        //       objClass?.subCode
+        //     );
+        //   });
+        // } else {
+        //   if (!this._authService.checkInvalidResponse(rs))
+        //     this._toastrService.error(rs.message);
+        // }
       });
-      // if (rs.code == 0) {
-      //   this.timeline = rs.data;
-
-      //   this.timeline.forEach(async (event) => {
-      //     event.Content = this.convertToLowerCaseField(event.Content);
-      //     const objClass = this.getObjClassByDBCode(event.TableName);
-      //     event['objClass'] = objClass;
-      //     event['objFields'] = await this.getLayerFields(
-      //       event.Content,
-      //       objClass?.code,
-      //       objClass?.subCode
-      //     );
-      //   });
-      // } else {
-      //   if (!this._authService.checkInvalidResponse(rs))
-      //     this._toastrService.error(rs.message);
-      // }
-    });
   }
 
-  async getLayerFields(
-    _data,
-    layerCode,
-    layerSubCode,
-    actionLogType: ActionType
-  ) {
-    const rs = await this._layerListService
+  getLayerFields(_data, layerCode, layerSubCode) {
+    this._layerListService
       .getLayerFields(layerCode, layerSubCode)
-      .toPromise();
-    let result = rs as ApiReturnModel;
-    if (result.code == 0) {
-      this._currentLayerFields = result.data as LayerFieldsModel[];
-      this._currentLayerFields = this._currentLayerFields.filter(
-        (objField) =>
-          objField?.componentUI && objField?.[ObjectFieldShowType.View]
-      );
-      return this.checkNotSharingFields(
-        _data,
-        this._currentLayerFields,
-        actionLogType
-      );
-    } else {
-      if (!this._authService.checkInvalidResponse(result))
-        this._toastrService.error(result.message);
-    }
-    return;
+      .subscribe((rs) => {
+        let result = rs as ApiReturnModel;
+        if (result.code == 0) {
+          this._currentLayerFields = result.data as LayerFieldsModel[];
+          this._currentLayerFields = this._currentLayerFields.filter(
+            (objField) =>
+              objField?.componentUI && objField?.[ObjectFieldShowType.View]
+          );
+          _data.before = this.checkNotSharingFields(
+            _data.before,
+            this._currentLayerFields
+          );
+          _data.after = this.checkNotSharingFields(
+            _data.after,
+            this._currentLayerFields
+          );
+        } else {
+          if (!this._authService.checkInvalidResponse(result))
+            this._toastrService.error(result.message);
+        }
+      });
   }
 
   //#endregion
@@ -285,7 +326,7 @@ export class PopupLogComponent implements OnInit {
   }
 
   orderBySeqNumber = (old, nw) => {
-    if (old.value.seqNumber > nw.value.seqNumber) {
+    if (old?.value?.seqNumber > nw?.value?.seqNumber) {
       return 1;
     } else {
       return -1;
@@ -367,28 +408,20 @@ export class PopupLogComponent implements OnInit {
     return result;
   }
 
-  checkNotSharingFields(
-    _data,
-    layerFields: LayerFieldsModel[],
-    actionLogType: ActionType
-  ) {
-    if (!layerFields?.length) return;
+  checkNotSharingFields(_data, layerFields: LayerFieldsModel[]) {
+    if (!_data || !layerFields?.length) return;
     //showing all layerfields & check basic || detail data
     // this._basicInforData = [];
     // this._detailInforData = [];
     const data = [];
     for (let field of layerFields) {
+      if (!field) continue;
+
       let value =
         _data[Basic.lowercaseFirstLetter(field.code)] ?? _data[field.code];
-      if (!value) {
-        if (actionLogType !== ActionType.Delete) continue;
-      } else {
-        if (value.before || value.after) {
-          const valueBefore = value.before ? value.before : 'Không có dữ liệu';
-          const valueAfter = value.after ? value.after : 'Không có dữ liệu';
-          value = valueBefore + ' > ' + valueAfter;
-        }
-      }
+      if (!value) continue;
+
+      value = this.checkAndFormatValue(field, value);
 
       if (this._basicInforFields.includes(field.code.toLowerCase())) {
         data[Basic.lowercaseFirstLetter(field.code)] = {
@@ -482,7 +515,7 @@ export class PopupLogComponent implements OnInit {
     parent: string,
     condition: string
   ): boolean {
-    if (!parent) return true;
+    if (!parent || !condition) return true;
     else {
       let checkValueArr = [];
       if (Basic.checkValidJSONString(condition))
@@ -504,7 +537,7 @@ export class PopupLogComponent implements OnInit {
     }
   }
 
-  checkAndFormatValue(data: PopupDataModel, value: string) {
+  checkAndFormatValue(data: PopupDataModel | any, value: any) {
     if (data.dataType == 'Date') {
       const [year, month, day] = value.split('-');
       return `${day}-${month}-${year}`;
@@ -521,7 +554,7 @@ export class PopupLogComponent implements OnInit {
         : value;
       return number;
     } else {
-      return value;
+      return value?.Name ?? value?.name ?? value.Title ?? value?.title ?? value;
     }
   }
 
@@ -617,7 +650,7 @@ export class PopupLogComponent implements OnInit {
       case ActionType.Delete:
         return 'danger';
       default:
-        return 'secondary';
+        return 'info';
     }
   }
 
@@ -625,6 +658,10 @@ export class PopupLogComponent implements OnInit {
     const value = this.filterForm.getRawValue();
     const hasValue = Object.values(value).some(Boolean);
     return hasValue;
+  }
+
+  getKeyValue(value) {
+    return value ? Object.entries(value) : [];
   }
 
   //#endregion
