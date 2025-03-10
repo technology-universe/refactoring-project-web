@@ -110,7 +110,7 @@ export class ListComponent implements OnInit {
   }
 
   handleOpenCreateModal() {
-    this.actionModal.open(this.objFields, null, 'create');
+    this.actionModal.open(this.objFields, null, 'create', this.objClassCode);
   }
 
   handleOpenDetailModal($event, data) {
@@ -120,7 +120,7 @@ export class ListComponent implements OnInit {
 
   handleOpenEditModal($event, data) {
     if (!data) return;
-    this.actionModal.open(this.objFields, data, 'update');
+    this.actionModal.open(this.objFields, data, 'update', this.objClassCode);
   }
 
   handleOpenDeleteModal(id: string) {

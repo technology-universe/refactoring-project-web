@@ -21,7 +21,7 @@ import { AutoFormRegex } from '@core/lib/auto-form-regex';
 import { ModalSize } from '@app/shared/enums/modal-size.enum';
 import { Basic } from '@app/core/lib/basic';
 import { ObjectFieldShowType } from '@app/shared/enums/object-field-show-type.enum';
-import { ComplaintService } from '@app/core/services/complaint/complaint.service';
+import { ExtendedDataService } from '@app/pages/industrial-promotion/shared/services/extended-data.service';
 
 @Component({
   selector: 'app-create',
@@ -52,6 +52,7 @@ export class CreateComponent implements OnInit {
   modalReference: NgbModalRef;
 
   actionType: string = 'create';
+  objClassCode: string;
   isCreateModal: boolean = true;
   updateDataId: string = '';
   showingData: any;
@@ -67,7 +68,7 @@ export class CreateComponent implements OnInit {
     private _toastrService: ToastrService,
     private _translateService: TranslateService,
     private _authService: AuthService,
-    private _complaintService: ComplaintService
+    private _extendedDataService: ExtendedDataService
   ) {}
 
   //#endregion
@@ -117,7 +118,7 @@ export class CreateComponent implements OnInit {
   //#region Data
 
   private _create(data) {
-    this._complaintService.createComplainMMDiscussMapUser(data).subscribe(
+    this._extendedDataService.createData(this.objClassCode, data).subscribe(
       (rs) => {
         const result = rs as ApiReturnModel;
         if (result.code == 0) {
@@ -138,7 +139,7 @@ export class CreateComponent implements OnInit {
   }
 
   private _update(id: string, data) {
-    this._complaintService.updateComplainMMDiscussMapUser(id, data).subscribe(
+    this._extendedDataService.updateData(this.objClassCode, id, data).subscribe(
       (rs) => {
         const result = rs as ApiReturnModel;
         if (result.code == 0) {
@@ -162,9 +163,10 @@ export class CreateComponent implements OnInit {
 
   //#region Method
 
-  open(objFields, data: any, actionType: string) {
+  open(objFields, data: any, actionType: string, objClassCode: string) {
     //reset data
     this.objFields = this.filterObjFields(objFields);
+    this.objClassCode = objClassCode;
     this.actionType = actionType;
     this.showingData = data;
     this.checkActionType(this.actionType);
