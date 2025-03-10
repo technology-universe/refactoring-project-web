@@ -62,6 +62,19 @@ export class ExtendedDataService {
     return this.http.get(url);
   }
 
+  public getListByQueryParams(layerCode: string, searchKey: string, queryParams: {[key: string]: any} = null) {
+    let url = this.itdApiUrl.concat(LayerConstant.LAYER_GET_LIST_DATA)
+                                        .replace("{layer_code}", layerCode)
+                                        .replace("/{layer_subCode}", "")
+                                        .replace("{searchKey}", searchKey);
+    if (queryParams) {
+      const queryParamsString = Object.entries(queryParams).map(([k,v]) => `${k}=${v}`).join('&');
+      url += '&' + queryParamsString;
+    }
+
+    return this.http.get(url);
+  }
+
   public getListPagingByQueryParams(layerCode: string, page: number, sort: string, sortBy: string, searchKey: string, queryParams: {[key: string]: any} = null) {
     let url = this.itdApiUrl.concat(LayerConstant.LAYER_GET_LIST_PAGING_DATA)
                                         .replace("{layer_code}", layerCode)
