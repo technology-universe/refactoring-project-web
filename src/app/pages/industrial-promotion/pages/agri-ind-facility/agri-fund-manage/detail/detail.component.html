@@ -1,0 +1,51 @@
+<div class="content-wrapper">
+    <div class="page-header">
+        <h3 class="page-title text-uppercase">
+            <button class="btn btn-exit" title="{{'global_back' | translate}}" (click)="back()"><em
+                    class="mdi mdi-keyboard-backspace"></em></button>
+        </h3>
+        <nav class="breadcrumb-nav" aria-label="breadcrumb">
+            <ol class="breadcrumb">
+                <li class="breadcrumb-item"><a href="javascript:;"
+                        class="cursor-disabled">{{"sidebar-menu-data_management" | translate}}</a></li>
+                <li class="breadcrumb-item" aria-current="page"><a
+                        routerLink="/data-management/extended">{{"sidebar-menu-data_management_extended" |
+                        translate}}</a></li>
+                <li class="breadcrumb-item breadcrumb-overflow"
+                    title="{{'extended-management-menu_agri_ind_facility-manage_fund' | translate}}" aria-current="page"><a
+                        routerLink="/data-management/extended/{{extendedCode}}">{{'extended-management-menu_agri_ind_facility-manage_fund'
+                        | translate}}</a></li>
+                <li class="breadcrumb-item active" aria-current="page">{{"global_detail" | translate}}</li>
+            </ol>
+        </nav>
+    </div>
+
+    <div class="card">
+        <div class="card-body">
+            <div class="row">
+                <div class="col-md-12 col-12 pl-2 pr-2">
+                    <div class="group-infor mt-3">
+                        <label class="group-label">{{"global-infor" | translate}}
+                            {{'extended-management-menu_agri_ind_facility-manage_fund' | translate}}</label>
+                        <div class="group-content">
+                            <div class="row" *ngFor="let item of showingData | keyvalue">
+                                <ng-container *ngIf="isShowData(item.key)">
+                                    <div class="col-3">
+                                        <label class="title">{{renderTableNameByCode(item.key)}}:</label>
+                                    </div>
+                                    <div class="col-9">
+                                        <app-content-view
+                                          [objField]="item"
+                                          [value]="item.value"
+                                          [isDetailPage]="true"
+                                        ></app-content-view>
+                                    </div>
+                                </ng-container>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

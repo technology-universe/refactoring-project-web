@@ -26,7 +26,7 @@ export class ViewDetailComponent implements OnInit {
   ngOnInit(): void {}
 
   ngOnChanges(): void {
-    if (this.objFields.length > 0 && this.data) this.setValue();
+    if (this.objFields?.length > 0 && this.data) this.setValue();
   }
 
   setValue() {
