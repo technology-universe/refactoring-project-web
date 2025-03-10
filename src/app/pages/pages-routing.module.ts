@@ -88,6 +88,14 @@ const routes: Routes = [
           ).then((m) => m.EnterpriseModule),
       },
       {
+        path: `${SystemRoutingEnum.INDUSTRIAL_PROMOTION}`,
+        canLoad: [AuthGuard],
+        loadChildren: () =>
+          import('./industrial-promotion/extended.module').then(
+            (m) => m.ExtendedModule
+          ),
+      },
+      {
         path: `${SystemRoutingEnum.COMPLAINT_MANAGEMENT}`,
         canLoad: [AuthGuard],
         loadChildren: () =>

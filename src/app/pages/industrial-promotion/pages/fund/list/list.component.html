@@ -1,0 +1,113 @@
+<div class="row">
+  <div class="col-12 pt-0 pb-0">
+    <div class="group-right-items row">
+      <form class="app-search mr-2">
+        <searchbox
+          [id]="'searchformId'"
+          [value]="searchKey"
+          (onSearch)="handleSearch($event)"
+        ></searchbox>
+      </form>
+      <button class="btn btn-primary" (click)="handleOpenCreateModal()">
+        <em class="mdi mdi-plus"></em> {{ 'global_create' | translate }}
+      </button>
+    </div>
+  </div>
+</div>
+
+<div class="row mt-4">
+  <div class="col-12 text-right">
+    <span class="badge---badge-success"
+      ><strong class="font-8"
+        >{{ 'global_amount' | translate }} : {{ totalData }}</strong
+      ></span
+    >
+  </div>
+  <div class="col-12 pt-0 pb-0">
+    <div class="table-responsive">
+      <perfect-scrollbar
+        [config]="scrollbarConfig"
+        style="height: calc(100vh - 500px)"
+      >
+        <table class="table table-hover fixed-width" *ngIf="totalData > 0">
+          <thead class="table-light header-table-fix">
+            <tr class="text-center">
+              <th class="action-col middle-vertical">
+                {{ 'global_action' | translate }}
+              </th>
+              <th
+                *ngFor="let objField of objFields | removeGuidField"
+                class="middle-vertical"
+              >
+                {{ objField.name }}
+              </th>
+            </tr>
+          </thead>
+          <tbody *ngIf="showingData.length > 0">
+            <tr *ngFor="let data of showingData" class="text-center">
+              <td class="text-center">
+                <button
+                  class="btn btn-action"
+                  title="{{ 'global_detail' | translate }}"
+                  (click)="handleOpenDetailModal(data.id, data)"
+                >
+                  <span class="mdi mdi-eye text-success"></span>
+                </button>
+                <button
+                  class="btn btn-action"
+                  title="{{ 'global_edit' | translate }}"
+                  (click)="handleOpenEditModal(data.id, data)"
+                >
+                  <span class="mdi mdi-pencil text-primary"></span>
+                </button>
+                <button
+                  class="btn btn-action"
+                  title="{{ 'global_delete' | translate }}"
+                  (click)="handleOpenDeleteModal(data.id)"
+                >
+                  <span class="mdi mdi-delete text-danger"></span>
+                </button>
+              </td>
+              <td *ngFor="let objField of objFields | removeGuidField">
+                <app-content-view
+                  [objField]="objField"
+                  [data]="data"
+                ></app-content-view>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+        <div class="mt-2" *ngIf="totalData == 0">
+          <em class="not-found-content">{{
+            'global_not-found' | translate
+          }}</em>
+        </div>
+      </perfect-scrollbar>
+    </div>
+  </div>
+</div>
+<div class="mt-2" *ngIf="totalData > 0">
+  <ngb-pagination
+    [(page)]="page"
+    (pageChange)="handleChangePage($event)"
+    [pageSize]="pageSize"
+    [collectionSize]="totalData"
+    [boundaryLinks]="true"
+    [maxSize]="5"
+    [rotate]="true"
+    [ellipses]="false"
+    aria-label="Default pagination"
+    class="pt-3 pagination-rounded d-flex justify-content-end"
+  >
+  </ngb-pagination>
+</div>
+
+<confirm-modal
+  (onClick)="handleSubmitDelete($event)"
+  [title]="title"
+  [content]="subTitle"
+  [type]="modalType"
+></confirm-modal>
+
+<app-create (onActionSuccess)="handleActionSuccess($event)"></app-create>
+<app-detail></app-detail>

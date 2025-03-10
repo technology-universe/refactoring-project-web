@@ -1,0 +1,122 @@
+<div class="content-wrapper">
+  <div class="page-header">
+    <h3 class="page-title text-uppercase">
+      <span class="page-title-icon bg-primary text-white mr-2"
+        ><em class="mdi mdi-layers-plus mdi-18px"></em
+      ></span>
+      {{ 'sidebar-menu-data_management_extended' | translate }}
+    </h3>
+    <nav class="breadcrumb-nav" aria-label="breadcrumb">
+      <ol class="breadcrumb">
+        <li class="breadcrumb-item">
+          <a href="javascript:;" class="cursor-disabled">{{
+            'sidebar-menu-data_management' | translate
+          }}</a>
+        </li>
+        <li class="breadcrumb-item active" aria-current="page">
+          {{ 'sidebar-menu-data_management_extended' | translate }}
+        </li>
+      </ol>
+    </nav>
+  </div>
+  <div class="row">
+    <div class="col-12 pt-0 pb-0">
+      <div class="group-right-items row">
+        <form class="app-search mr-2">
+          <searchbox
+            [id]="'searchExtendObjClass'"
+            [value]="searchKey"
+            (onSearch)="handleSearch($event)"
+          >
+          </searchbox>
+        </form>
+      </div>
+    </div>
+  </div>
+  <div class="row" *ngIf="listStaticLayers.length > 0">
+    <ng-container *ngFor="let layer of listStaticLayers">
+      <div class="col-xl-4 col-sm-6 col-12 p-2 stretch-card">
+        <div class="card">
+          <div class="card-body">
+            <div class="row h-100">
+              <div class="col-xl-5 my-auto border-end">
+                <div class="text-center p-4">
+                  <img
+                    src="{{ layer.iconUrl }}"
+                    class="img-fluid"
+                    height="80"
+                    width="80"
+                    alt=""
+                  />
+                </div>
+              </div>
+              <div class="col-xl-7">
+                <div class="p-4 h-100 content-wrapper">
+                  <div class="intro">
+                    <p class="title">{{ layer.name }}</p>
+                    <p class="sub-title">{{ layer.nameEn }}</p>
+                  </div>
+                  <div class="mt-4 view-detail">
+                    <label
+                      class="badge badge-pill badge-bg-primary"
+                      title="{{ 'global_view-detail-placeholder' | translate }}"
+                      (click)="handleGoToDetailPage(layer)"
+                    >
+                      {{ 'global_view-detail' | translate }}
+                      <em class="mdi mdi-arrow-right"></em>
+                    </label>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </ng-container>
+  </div>
+  <hr *ngIf="listStaticLayers.length > 0 && listDynamicLayers.length > 0" />
+  <div class="row" *ngIf="listDynamicLayers.length > 0">
+    <ng-container *ngFor="let layer of listDynamicLayers">
+      <div class="col-xl-4 col-sm-6 col-12 p-2 stretch-card">
+        <div class="card">
+          <div class="card-body">
+            <div class="row h-100">
+              <div class="col-xl-5 my-auto border-end">
+                <div class="text-center p-4">
+                  <img
+                    src="{{ layer.iconUrl }}"
+                    class="img-fluid"
+                    height="80"
+                    width="80"
+                    alt=""
+                  />
+                </div>
+              </div>
+              <div class="col-xl-7">
+                <div class="p-4 h-100 content-wrapper">
+                  <div class="intro">
+                    <p class="title">{{ layer.name }}</p>
+                    <p class="sub-title">{{ layer.nameEn }}</p>
+                  </div>
+                  <div class="mt-4 view-detail">
+                    <label
+                      class="badge badge-pill badge-bg-primary"
+                      title="{{ 'global_view-detail-placeholder' | translate }}"
+                      (click)="handleGoToDynamicDetailPage(layer)"
+                    >
+                      {{ 'global_view-detail' | translate }}
+                      <em class="mdi mdi-arrow-right"></em>
+                    </label>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </ng-container>
+  </div>
+  <div class="row" *ngIf="listLayers.length == 0">
+    <em class="not-found-content pl-3">{{ 'global_not-found' | translate }}</em>
+  </div>
+</div>

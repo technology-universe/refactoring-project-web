@@ -1,0 +1,69 @@
+<div class="card stretch-card popup-data" [@popupAnimations]="isHiddenPopup ? 'close' : 'open'"
+    [ngClass]="{'minimize': _isMinimizePopup, 'maximize': !_isMinimizePopup, 'top-right': position === 'top-right', 'top-left': position === 'top-left'}" 
+    *ngIf="!isHiddenPopup"
+>
+    <div class="card-header pr-1">
+        <div class="row p-0 pl-3">
+            <div class="col-10 pt-1" (click)="headerClick()">
+                <p class="mb-0 pb-0 text-primary text-center text-overflow"><strong>{{selectionExtendedLayer.name}}</strong></p> 
+                <span title="{{selectionDataLayer.name}}" class="popup-subtitle text-overflow text-center">{{'extended-management-data_layer-title' | translate}}: {{selectionDataLayer.name}}</span>
+            </div>
+            <div class="col-2">
+                <button *ngIf="!_isMinimizePopup" class="btn-minimize" title="{{'global_minimize' | translate}}" (click)="tooglePopupSize()"><em class="mdi mdi-window-minimize mdi-18px"></em></button>
+                <button *ngIf="_isMinimizePopup" class="btn-minimize" title="{{'global_maximize' | translate}}" (click)="tooglePopupSize()"><em class="mdi mdi-window-maximize mdi-18px"></em></button>
+                <button class="btn-close" title="{{'global_close' | translate}}" (click)="close()"><em class="mdi mdi-window-close mdi-18px"></em></button>
+            </div>
+        </div>
+    </div>
+    <div class="card-body pr-0 mt-4" [hidden]="_isMinimizePopup">
+        <div *ngIf="!_data" class="popup-content">
+            <p class="text-recommend">{{'extended-management-no_infor' | translate}}</p>
+        </div>
+        <perfect-scrollbar *ngIf="_data" class="scrollView" [config]="scrollbarConfig">
+            <div class="popup-content">
+                <div *ngFor="let item of _detailInforData | keyvalue: orderBySeqNumber">
+                    <div class="row popup-row align-items-center">
+                        <div class="col-5 p-1">
+                            <span class="popup-content-title">{{item.value.name}}</span>:
+                        </div>
+                        <div class="col-7 p-1">
+                            <span *ngIf="!item.value.value || item.value.value.length === 0; else valueNotNull" class="popup-content-value"><em>{{'global_no-infor' | translate}}</em></span>
+                            <ng-template #valueNotNull>
+                                <span *ngIf="item.key == 'shape'; else checkNext" class="popup-content-value">
+                                    <div class="content geo-point-grid">
+                                        <span>{{ 'global_longitude' | translate }}: </span><span>{{ item.value.value.coordinates[0] }}</span>
+                                        <span>{{ 'global_latitude' | translate }}: </span><span>{{ item.value.value.coordinates[1] }}</span>
+                                    </div>
+                                </span>
+                                <ng-template #checkNext>
+                                    <span *ngIf="item.key != 'shape' && checkType(item.value.value) == 'object' && item.value.value.name; else checkShowTime" class="popup-content-value">{{item.value.value.name}}</span>
+                                    <ng-template #checkShowTime>
+                                        <span *ngIf="checkType(item.value.value) == 'object' && item.value.value.time; else showArray" class="popup-content-value">{{checkAndFormatValue(item.value, item.value.value.time)}}</span>
+                                    </ng-template>
+                                    <ng-template #showArray>
+                                        <div *ngIf="checkType(item.value.value) == 'object' && item.value.value.length >= 0; else showValueOnly" class="popup-content-value">
+                                            <div *ngIf="item.value.value[0]" class="row w-100">
+                                                <span>{{'global_true' | translate}}</span>
+                                            </div>
+                                            <div *ngIf="!item.value.value[0]" class="row w-100">
+                                                <span>{{'global_false' | translate}}</span>
+                                            </div>
+                                        </div>
+                                        <ng-template #showValueOnly>
+                                            <span class="popup-content-value">{{checkAndFormatValue(item.value, item.value.value)}}</span>
+                                        </ng-template>
+                                    </ng-template>
+                                </ng-template>
+                            </ng-template>
+                        </div>
+                    </div> 
+                </div>
+            </div>
+        </perfect-scrollbar>
+    </div>
+    <div class="card-footer text-right" [hidden]="_isMinimizePopup">
+        <div class="btn-action-group">
+            <button  class="btn-action-popup text-dark" (click)="close()" title="{{'global_close' | translate}}"><em class="mdi mdi-cancel"></em></button>
+        </div>
+    </div>
+</div>

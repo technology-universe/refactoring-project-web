@@ -1,0 +1,142 @@
+<div class="content-wrapper">
+    <div class="page-header">
+        <h3 class="page-title text-uppercase">
+            <button class="btn btn-exit" title="{{'global_back' | translate}}" (click)="back()"><em
+                    class="mdi mdi-keyboard-backspace"></em></button>
+        </h3>
+        <nav class="breadcrumb-nav" aria-label="breadcrumb">
+            <ol class="breadcrumb">
+                <li class="breadcrumb-item"><a href="javascript:;"
+                        class="cursor-disabled">{{"sidebar-menu-data_management" | translate}}</a></li>
+                <li class="breadcrumb-item" aria-current="page"><a
+                        routerLink="/data-management/extended">{{"sidebar-menu-data_management_extended" |
+                        translate}}</a></li>
+                <li class="breadcrumb-item breadcrumb-overflow"
+                    title="{{'extended-management-menu_agri_ind_facility' | translate}}" aria-current="page"><a
+                        routerLink="/data-management/extended/{{extendedCode}}">{{'extended-management-menu_agri_ind_facility'
+                        | translate}}</a></li>
+                <li class="breadcrumb-item active" aria-current="page">{{"global_detail" | translate}}</li>
+            </ol>
+        </nav>
+    </div>
+
+    <div class="card">
+        <div class="card-body">
+            <div class="row">
+                <div class="col-md-6 col-12 pl-2 pr-2">
+                    <div class="group-infor mt-3">
+                        <label class="group-label">{{"global-infor" | translate}}
+                            {{'extended-management-menu_agri_ind_facility' | translate}}</label>
+                            <div class="group-content">
+                                <div class="row" *ngFor="let item of showingData | keyvalue">
+                                    <ng-container *ngIf="isShowData(item.key)">
+                                        <div class="col-3">
+                                            <label class="title">{{renderTableNameByCode(item.key)}}:</label>
+                                        </div>
+                                        <div class="col-9">
+                                            <div class="content geo-point-grid"
+                                                *ngIf="item?.value && checkType(item.value) === 'object' && item.key === 'shape' && item?.value?.coordinates?.length">
+                                                <span>{{ 'global_longitude' | translate }}: </span><span>{{ item.value.coordinates[0] }}</span>
+                                                <span>{{ 'global_latitude' | translate }}: </span><span>{{ item.value.coordinates[1] }}</span>
+                                            </div>
+                                            <div class="content"
+                                                *ngIf="item.value && (checkType(item.value) === 'string' || checkType(item.value) === 'number')">
+                                                {{item.value}}</div>
+                                            <div class="content" *ngIf="item.value && checkType(item.value) === 'object'">
+                                                {{item.value.name}}</div>
+                                            <div class="content" *ngIf="!item.value"><em
+                                                    class="not-found-content">{{'global_no-infor' | translate}}</em></div>
+                                        </div>
+                                    </ng-container>
+                                </div>
+                                
+                                <div class="mb-2" *ngIf="attachFiles.length > 0">
+                                    <div class="row">
+                                    <div class="col-3">
+                                        <label class="title"
+                                        >{{ 'global_attach-file' | translate }}:</label
+                                        >
+                                    </div>
+                                    <div class="col-12">
+                                        <table class="table table-hover">
+                                        <thead class="table-light">
+                                            <tr>
+                                            <th class="text-center index-col" scope="col">
+                                                {{ 'global_order_num-min' | translate }}
+                                            </th>
+                                            <th class="text-center" scope="col">
+                                                {{ 'global_action' | translate }}
+                                            </th>
+                                            <th class="text-center" scope="col">
+                                                {{ 'global_file-name' | translate }}
+                                            </th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            <tr *ngFor="let item of attachFiles; index as i">
+                                            <th class="text-center">{{ i + 1 }}</th>
+                                            <td class="text-center">
+                                                <a
+                                                *ngIf="item.fileURL"
+                                                href="{{ item.fileURL }}"
+                                                class="btn btn-action"
+                                                >
+                                                <em class="mdi mdi-download text-info"></em>
+                                                </a>
+                                            </td>
+                                            <td class="text-center text-break">
+                                                {{ item.name }}
+                                            </td>
+                                            </tr>
+                                        </tbody>
+                                        </table>
+                                    </div>
+                                    </div>
+                                </div>
+                            </div>
+                    </div>
+                </div>
+                <div class="col-md-6 col-12 pl-2 pr-2">
+                    <div class="group-infor mt-3">
+                        <label class="group-label">{{"global-infor" | translate}}
+                            {{'extended-management-economic_sectors' | translate}}</label>
+                        <div class="group-content">
+                            <div *ngIf="showingData?.economicSectors?.length">
+                                <div class="row">
+                                    <div class="col-12">
+                                        <label class="title">{{renderTableNameByCode("economicSectors")}}:</label>
+                                    </div>
+                                    <div class="col-12 pl-2 pr-2">
+                                        <table class="table">
+                                            <thead>
+                                                <tr>
+                                                    <th class="p-0" style="width: 30%;">
+                                                        {{'extended-management-economic_code' | translate}}</th>
+                                                    <th class="p-0" style="width: 70%;">
+                                                        {{'extended-management-economic_name' | translate}}</th>
+                                                </tr>
+                                            </thead>
+                                            <tbody>
+                                                <tr *ngFor="let data of showingData.economicSectors">
+                                                    <td style="height: 40px;">{{data.code}}</td>
+                                                    <td *ngIf="data.name" class="p-1">{{data.name}}</td>
+                                                </tr>
+                                            </tbody>
+                                        </table>
+                                    </div>
+                                </div>
+                            </div>
+                            <div *ngIf="!showingData?.economicSectors?.length">
+                                <em class="not-found-content">{{'global_no-infor' | translate}}</em>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <view-attach-file-modal
+      [title]="'global_view_attach_file'"
+    ></view-attach-file-modal>
+</div>
