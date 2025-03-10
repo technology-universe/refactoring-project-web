@@ -55,6 +55,7 @@ export class ListComponent implements OnInit {
 
   objClass: LayerListModel = new LayerListModel();
   objFields: ObjFieldDynModel[] = [];
+  listObjFields: ObjFieldDynModel[] = [];
 
   showingData: any[] = [];
   totalData: number = 0;
@@ -152,7 +153,8 @@ export class ListComponent implements OnInit {
         tap((rs) => {
           const result = rs as ApiReturnModel;
           if (result.code == 0) {
-            this.objFields = result.data?.filter(
+            this.objFields = result.data;
+            this.listObjFields = result.data?.filter(
               (objField) => objField?.[ObjectFieldShowType.List]
             );
           } else {
