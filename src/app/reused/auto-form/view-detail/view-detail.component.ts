@@ -16,6 +16,7 @@ export class ViewDetailComponent implements OnInit {
   @Input() objFields: ObjectFieldModel[];
   @Input() notShowFields: string[];
   @Input() data;
+  @Input() numberOfColumns: number = 1;
 
   constructor() {}
 

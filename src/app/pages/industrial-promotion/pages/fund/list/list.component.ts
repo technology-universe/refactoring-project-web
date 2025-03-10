@@ -7,7 +7,6 @@ import {
   ViewChild,
 } from '@angular/core';
 import { LayerListModel } from '@shared/models/layerlist.model';
-import { ActivatedRoute } from '@angular/router';
 import { ApiReturnModel, ListPagingModel } from '@shared/models/global.model';
 import { AuthService } from '@app/core/services/auth/auth.service';
 import { ToastrService } from 'ngx-toastr';
@@ -24,6 +23,7 @@ import { ConfirmModalComponent } from '@app/reused/confirm-modal/confirm-modal.c
 import { TranslateService } from '@ngx-translate/core';
 import { CreateComponent } from '../create/create.component';
 import { DetailComponent } from '../detail/detail.component';
+
 @Component({
   selector: 'app-list',
   templateUrl: './list.component.html',
