@@ -1,0 +1,228 @@
+import {
+  Component,
+  EventEmitter,
+  Input,
+  OnInit,
+  Output,
+  ViewChild,
+} from '@angular/core';
+import { LayerListModel } from '@shared/models/layerlist.model';
+import { ActivatedRoute } from '@angular/router';
+import { ApiReturnModel, ListPagingModel } from '@shared/models/global.model';
+import { AuthService } from '@app/core/services/auth/auth.service';
+import { ToastrService } from 'ngx-toastr';
+import { PerfectScrollbarConfigInterface } from 'ngx-perfect-scrollbar';
+import { BasicService } from '@core/services/basic/basic.service';
+import { ObjFieldDynModel } from '@app/shared/models/main.model';
+import { combineLatest } from 'rxjs';
+import { tap } from 'rxjs/operators';
+import { ObjectFieldShowType } from '@app/shared/enums/object-field-show-type.enum';
+import { ViewAttachFileModalComponent } from '@app/reused/view-attach-file-modal/view-attach-file-modal.component';
+import { ExtendedDataService } from '@app/pages/industrial-promotion/shared/services/extended-data.service';
+import { environment } from '@env/environment';
+import { ConfirmModalComponent } from '@app/reused/confirm-modal/confirm-modal.component';
+import { TranslateService } from '@ngx-translate/core';
+import { CreateComponent } from '../create/create.component';
+import { DetailComponent } from '../detail/detail.component';
+@Component({
+  selector: 'app-list',
+  templateUrl: './list.component.html',
+  styleUrls: ['./list.component.scss'],
+})
+export class ListComponent implements OnInit {
+  //#region Input, Output
+  @ViewChild(ViewAttachFileModalComponent)
+  _viewAttachFileModal: ViewAttachFileModalComponent;
+
+  @ViewChild(ConfirmModalComponent) _deleteModal: ConfirmModalComponent;
+  @ViewChild(CreateComponent) actionModal: CreateComponent;
+  @ViewChild(DetailComponent) detailModal: DetailComponent;
+
+  @Input() objClassCode: string;
+  @Input() selectedYear: any;
+
+  @Output() onActionSuccess = new EventEmitter<object>();
+
+  //#endregion
+
+  //#region Constant
+
+  readonly ROUTE_EXTEND_ROOT = 'data-management/extended';
+
+  //#endregion
+
+  //#region Variable
+
+  objClass: LayerListModel = new LayerListModel();
+  objFields: ObjFieldDynModel[] = [];
+
+  showingData: any[] = [];
+  totalData: number = 0;
+
+  scrollbarConfig: PerfectScrollbarConfigInterface = { suppressScrollX: false };
+
+  page: number = 1;
+  pageSize: number = 10;
+  searchKey: string = '';
+  sort: string = 'desc';
+  sortBy: string = 'createdAt';
+  environment = environment;
+
+  dataId: string = '';
+
+  title: string;
+  subTitle: string;
+  modalType: string;
+
+  //#endregion
+
+  //#region Constructor
+
+  constructor(
+    private _authService: AuthService,
+    private _toastrService: ToastrService,
+    private _basicService: BasicService,
+    private _extendedDataService: ExtendedDataService,
+    private _translateService: TranslateService
+  ) {}
+
+  //#endregion
+
+  //#region Lifecycle Hook
+
+  ngOnInit(): void {
+    this.executeMultipleApi([this._loadObjFields(), this._loadData()]);
+  }
+
+  //#endregion
+
+  //#region Event
+
+  handleChangePage($event) {
+    this.page = $event as number;
+    this.executeMultipleApi([this._loadData()]);
+  }
+
+  handleSearch($event) {
+    this.page = 1;
+    this.searchKey = $event.search_string;
+    this.executeMultipleApi([this._loadData()]);
+  }
+
+  handleOpenCreateModal() {
+    this.actionModal.open(this.objFields, null, 'create');
+  }
+
+  handleOpenDetailModal($event, data) {
+    if (!data) return;
+    this.detailModal.open(this.objFields, data);
+  }
+
+  handleOpenEditModal($event, data) {
+    if (!data) return;
+    this.actionModal.open(this.objFields, data, 'update');
+  }
+
+  handleOpenDeleteModal(id: string) {
+    this.title = 'global_delete_title';
+    this.subTitle = 'global_delete_subtitle';
+    this.modalType = 'delete';
+    this._deleteModal.open(id);
+  }
+
+  handleSubmitDelete($event) {
+    const id = $event;
+    if (!id) return;
+    this._submitDelete(id);
+  }
+
+  handleActionSuccess($event) {
+    this.executeMultipleApi([this._loadData()]);
+    this.onActionSuccess.emit();
+  }
+
+  //#endregion
+
+  //#region Data
+
+  private _loadObjFields() {
+    return this._extendedDataService
+      .getListObjFieldsByCode(this.objClassCode)
+      .pipe(
+        tap((rs) => {
+          const result = rs as ApiReturnModel;
+          if (result.code == 0) {
+            this.objFields = result.data?.filter(
+              (objField) => objField?.[ObjectFieldShowType.List]
+            );
+          } else {
+            if (!this._authService.checkInvalidResponse(result))
+              this._toastrService.error(result.message);
+          }
+        })
+      );
+  }
+
+  private _loadData() {
+    return this._extendedDataService
+      .getListPagingByQueryParams(
+        this.objClassCode,
+        this.page,
+        this.sort,
+        this.sortBy,
+        this.searchKey,
+        { year: this.selectedYear.name }
+      )
+      .pipe(
+        tap((rs) => {
+          const result = rs as ApiReturnModel;
+          if (result.code == 0) {
+            let data = result.data as ListPagingModel;
+            this.showingData = data.content;
+            this.totalData = data.totalElements;
+          }
+        })
+      );
+  }
+
+  private _submitDelete(id: string) {
+    this._extendedDataService.deleteData(this.objClassCode, id).subscribe(
+      (rs) => {
+        const result = rs as ApiReturnModel;
+        if (result.code == 0) {
+          this._toastrService.success(
+            this._translateService.instant('global_delete_success')
+          );
+          this._deleteModal.close();
+          this._loadData();
+        } else {
+          if (!this._authService.checkInvalidResponse(result))
+            this._toastrService.error(result.message);
+        }
+      },
+      (error) => {
+        this._toastrService.error(error.message);
+      }
+    );
+  }
+
+  //#endregion
+
+  //#region Method
+
+  executeMultipleApi(apis) {
+    combineLatest(apis).subscribe(
+      (rs) => {
+        this._basicService.convertViewDataToEditData(
+          this.showingData,
+          this.objFields
+        );
+      },
+      (error) => {
+        this._toastrService.error(error.message);
+      }
+    );
+  }
+
+  //#endregion
+}

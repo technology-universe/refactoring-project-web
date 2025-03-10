@@ -1,0 +1,31 @@
+.border-end {
+  border-right: 1px solid #eff2f7 !important;
+}
+
+.content-wrapper {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  .intro {
+    .title {
+      font-weight: bold;
+      font-size: 1rem;
+      margin-bottom: 0.5rem !important;
+    }
+    .sub-title {
+      font-size: 0.9rem;
+      color: #aaa;
+    }
+  }
+}
+
+.view-detail {
+  label {
+    font-size: 0.7rem;
+    text-decoration: none;
+    &:hover {
+      // color: #0091FE!important;
+      cursor: pointer;
+    }
+  }
+}
