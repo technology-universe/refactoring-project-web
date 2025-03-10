@@ -22,8 +22,7 @@ import { ModalSize } from '@app/shared/enums/modal-size.enum';
 import { Basic } from '@app/core/lib/basic';
 import { ObjectFieldShowType } from '@app/shared/enums/object-field-show-type.enum';
 import { ComplaintService } from '@app/core/services/complaint/complaint.service';
-import { MainService } from '@app/core/services/main/main.service';
-import { LayerListService } from '@app/core/services/layerlist/layerlist.service';
+
 @Component({
   selector: 'app-create',
   templateUrl: './create.component.html',
@@ -36,6 +35,7 @@ export class CreateComponent implements OnInit {
 
   @Input() centerPage: boolean;
   @Input() size: string = ModalSize.LG;
+  @Input() selectedYear: any;
 
   @Output() onActionSuccess = new EventEmitter<object>();
 
@@ -67,9 +67,7 @@ export class CreateComponent implements OnInit {
     private _toastrService: ToastrService,
     private _translateService: TranslateService,
     private _authService: AuthService,
-    private _complaintService: ComplaintService,
-    private _mainService: MainService,
-    private _layerListService: LayerListService
+    private _complaintService: ComplaintService
   ) {}
 
   //#endregion
@@ -90,6 +88,7 @@ export class CreateComponent implements OnInit {
     );
     if (requirementData.isValid) {
       const data = AutoFormProcess.ProcessingDataToObject(this._returnData);
+      data['Year'] = this.selectedYear?.name;
 
       if (this.isCreateModal) {
         this._create(data);

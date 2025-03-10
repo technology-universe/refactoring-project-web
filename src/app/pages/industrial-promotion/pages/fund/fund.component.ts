@@ -10,6 +10,7 @@ import { combineLatest } from 'rxjs';
 import { ExtendedDataService } from '../../shared/services/extended-data.service';
 import { ObjectFieldModel } from '@app/shared/models/main.model';
 import { ObjectFieldShowType } from '@app/shared/enums/object-field-show-type.enum';
+
 @Component({
   selector: 'app-fund',
   templateUrl: './fund.component.html',

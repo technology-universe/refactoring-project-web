@@ -1,4 +1,18 @@
 .fairs-small-text {
-    font-size: .7rem; 
-    margin-bottom: 0;
+  font-size: 0.7rem;
+  margin-bottom: 0;
+}
+
+::ng-deep a[role='tab']:hover {
+  text-decoration: unset;
+}
+
+::ng-deep .p-accordion .p-accordion-header .p-accordion-header-link {
+  background-color: unset;
+  border: unset;
+}
+
+::ng-deep .p-accordion .p-accordion-content {
+  background-color: #f8f9fa;
+  border: unset;
 }

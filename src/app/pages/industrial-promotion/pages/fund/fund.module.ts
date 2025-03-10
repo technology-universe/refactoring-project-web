@@ -6,7 +6,7 @@ import { ListComponent } from './list/list.component';
 import { CreateComponent } from './create/create.component';
 import { SharedModule } from '@app/shared/shared.module';
 import { ReusedModule } from '@app/reused/reused.module';
-import { AutoFormDynamicModule } from '@app/reused/auto-form-dynamic/auto-form.module';
+import { AutoFormModule } from '@app/reused/auto-form/auto-form.module';
 import { AccordionModule } from 'primeng/accordion';
 import { TabViewModule } from 'primeng/tabview';
 import { DividerModule } from 'primeng/divider';
@@ -25,7 +25,7 @@ import { DetailComponent } from './detail/detail.component';
     FundRoutingModule,
     SharedModule,
     ReusedModule,
-    AutoFormDynamicModule,
+    AutoFormModule,
     AccordionModule,
     TabViewModule,
     DividerModule,
