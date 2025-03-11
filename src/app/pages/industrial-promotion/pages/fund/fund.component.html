@@ -57,6 +57,7 @@
               <ng-template pTemplate="header">
                 <span class="flex align-items-center gap-2 w-full w-100">
                   <view-detail
+                    [isSpecialPage]="true"
                     [objFields]="[fundObjField]"
                     [notShowFields]="[]"
                     [data]="cloneObject(data)"
@@ -75,6 +76,7 @@
                     <ng-template pTemplate="header">
                       <span class="flex align-items-center gap-2 w-full w-100">
                         <view-detail
+                          [isSpecialPage]="true"
                           [objFields]="[childFundObjField]"
                           [notShowFields]="[]"
                           [data]="cloneObject(data)"
@@ -84,12 +86,43 @@
                     <p class="m-0">
                       <p-tabView>
                         <p-tabPanel [header]="'Tổng quát'">
-                          <view-detail
-                            [numberOfColumns]="3"
-                            [objFields]="childFundObjField.children"
-                            [notShowFields]="[]"
-                            [data]="cloneObject(data)"
-                          ></view-detail>
+                          <div class="row">
+                            <ng-container
+                              *ngFor="let child of childFundObjField.group"
+                            >
+                              <div
+                                class="pl-2 pr-2 col-{{
+                                  !childFundObjField.group?.length
+                                    ? 0
+                                    : 12 / childFundObjField.group?.length
+                                }}"
+                              >
+                                <p-divider align="left" type="solid">
+                                  <h3>{{ child.prefix }}</h3>
+                                </p-divider>
+                                <div
+                                  class="row align-items-center mt-2 mb-2"
+                                  *ngFor="let item of child.data"
+                                  style="
+                                    background-color: #428bff22;
+                                    border-radius: 16px;
+                                  "
+                                >
+                                  <div class="col-9 p-3">
+                                    <strong>{{ item.name }}</strong>
+                                  </div>
+                                  <div class="col-3 p-3">
+                                    {{ data[item.code.toLowerFirstLetter()] }}
+                                  </div>
+                                </div>
+                                <!-- <view-detail
+                                  [objFields]="child.data"
+                                  [notShowFields]="[]"
+                                  [data]="cloneObject(data)"
+                                ></view-detail> -->
+                              </div>
+                            </ng-container>
+                          </div>
                         </p-tabPanel>
                         <p-tabPanel [header]="'Chi tiết'">
                           <app-list

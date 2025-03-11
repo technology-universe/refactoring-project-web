@@ -9,11 +9,20 @@
     >
       <div
         class="w-100 p-1 pt-1"
-        [ngClass]="{ 'col-3': numberOfColumns === 1 }"
+        [ngClass]="{
+          'col-3': numberOfColumns === 1 && !isSpecialPage,
+          'col-9': isSpecialPage
+        }"
       >
         <label class="title">{{ item.name }}:</label>
       </div>
-      <div class="w-100 p-1" [ngClass]="{ 'col-9': numberOfColumns === 1 }">
+      <div
+        class="w-100 p-1"
+        [ngClass]="{
+          'col-9': numberOfColumns === 1 && !isSpecialPage,
+          'col-3': isSpecialPage
+        }"
+      >
         <div
           class="content"
           *ngIf="

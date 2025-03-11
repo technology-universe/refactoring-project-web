@@ -17,6 +17,7 @@ export class ViewDetailComponent implements OnInit {
   @Input() notShowFields: string[];
   @Input() data;
   @Input() numberOfColumns: number = 1;
+  @Input() isSpecialPage: boolean = false;
 
   constructor() {}
 
