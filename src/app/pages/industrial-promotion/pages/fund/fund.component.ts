@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, QueryList, ViewChildren } from '@angular/core';
 import { PerfectScrollbarConfigInterface } from 'ngx-perfect-scrollbar';
 import { LayerListModel } from '@shared/models/layerlist.model';
 import { ApiReturnModel, ListPagingModel } from '@shared/models/global.model';
@@ -10,6 +10,7 @@ import { combineLatest } from 'rxjs';
 import { ExtendedDataService } from '../../shared/services/extended-data.service';
 import { ObjectFieldModel } from '@app/shared/models/main.model';
 import { ObjectFieldShowType } from '@app/shared/enums/object-field-show-type.enum';
+import { ListComponent } from './list/list.component';
 
 @Component({
   selector: 'app-fund',
@@ -18,6 +19,8 @@ import { ObjectFieldShowType } from '@app/shared/enums/object-field-show-type.en
 })
 export class FundComponent implements OnInit {
   //#region Input, Output
+
+  @ViewChildren(ListComponent) listComponents: QueryList<ListComponent>;
 
   //#endregion
 
@@ -93,7 +96,6 @@ export class FundComponent implements OnInit {
     },
   ];
   showingData: any[] = [];
-  totalData: number = 0;
 
   scrollbarConfig: PerfectScrollbarConfigInterface = { suppressScrollX: false };
 
@@ -142,6 +144,9 @@ export class FundComponent implements OnInit {
 
   handleChangeYear($event) {
     this.executeMultipleApi([this._loadExtendedData()]);
+    this.listComponents?.forEach((component) => {
+      component?.refreshData(this.selectedYear);
+    });
   }
 
   handleActionSuccess($event) {
@@ -203,18 +208,26 @@ export class FundComponent implements OnInit {
             let result = rs as ApiReturnModel;
             if (result.code === 0) {
               let data = result.data as ListPagingModel;
-              this.showingData = data.content?.[0] ? [data.content?.[0]] : [];
-              this.totalData = data.totalElements;
+              const content = data.content?.[0];
+              if (!content) {
+                this.showingData = [];
+                return;
+              }
+              if (this.showingData?.length > 0) {
+                Object.entries(content)?.forEach(([key, value]) => {
+                  if (this.showingData?.[0]) this.showingData[0][key] = value;
+                });
+                return;
+              }
+              this.showingData = [content];
             } else {
               this.showingData = [];
-              this.totalData = 0;
               if (!this._authService.checkInvalidResponse(result))
                 this._toastrService.error(result.message);
             }
           },
           (error) => {
             this.showingData = [];
-            this.totalData = 0;
             this._toastrService.error(error.message);
           }
         )
@@ -251,6 +264,10 @@ export class FundComponent implements OnInit {
         this._toastrService.error(error.message);
       }
     );
+  }
+
+  cloneObject(obj) {
+    return { ...obj };
   }
 
   //#endregion
