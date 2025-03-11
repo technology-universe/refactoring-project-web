@@ -24,6 +24,12 @@ const routes: Routes = [
     loadChildren: () =>
       import('./pages/fund/fund.module').then((m) => m.FundModule),
   },
+  {
+    path: 'IPM_IndSupportPlan',
+    canLoad: [AuthGuard],
+    loadChildren: () =>
+      import('./pages/ind-support-plan/ind-support-plan.module').then((m) => m.IndSupportPlanModule),
+  },
 ];
 
 @NgModule({

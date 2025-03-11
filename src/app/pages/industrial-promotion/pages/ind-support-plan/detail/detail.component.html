@@ -1,0 +1,91 @@
+<div class="content-wrapper">
+  <div class="page-header">
+    <h3 class="page-title text-uppercase">
+      <button
+        class="btn btn-exit"
+        title="{{ 'global_back' | translate }}"
+        (click)="back()"
+      >
+        <em class="mdi mdi-keyboard-backspace"></em>
+      </button>
+    </h3>
+    <nav class="breadcrumb-nav" aria-label="breadcrumb">
+      <ol class="breadcrumb">
+        <li class="breadcrumb-item">
+          <a href="javascript:;" class="cursor-disabled">{{
+            'sidebar-menu-industrial_promotion' | translate
+          }}</a>
+        </li>
+        <li class="breadcrumb-item" aria-current="page">
+          <a routerLink="/industrial-promotion/{{ extendedCode }}">{{
+            'extended-management-menu_ind_support_plan' | translate
+          }}</a>
+        </li>
+        <li class="breadcrumb-item active" aria-current="page">
+          {{ 'global_detail' | translate }}
+        </li>
+      </ol>
+    </nav>
+  </div>
+  <div class="card">
+    <div class="card-body">
+      <ng-container *ngIf="showingData">
+        <div class="group-infor mt-3">
+          <label class="group-label">
+            {{ 'global-infor' | translate }}
+            {{ 'extended-management-menu_ind_support_plan' | translate }}
+          </label>
+          <div class="group-content">
+            <ng-container *ngFor="let header of headers">
+              <div class="row">
+                <div class="col-3">
+                  <label class="title">{{ header.name }}:</label>
+                </div>
+                <div class="col-9">
+                  <div class="content">
+                    <ng-container
+                      *ngIf="
+                        renderValueByHeader(header, showingData);
+                        else elseTemplate
+                      "
+                    >
+                      <ng-container
+                        *ngIf="
+                          checkArray(header, showingData);
+                          else elseTemplate2
+                        "
+                      >
+                        <p
+                          class="mb-3"
+                          [innerHTML]="renderValueByHeader(header, showingData)"
+                        ></p>
+                      </ng-container>
+                      <ng-template #elseTemplate2>
+                        <p class="mb-3">
+                          {{ renderValueByHeader(header, showingData) }}
+                        </p>
+                      </ng-template>
+                    </ng-container>
+                    <ng-template #elseTemplate>
+                      <p
+                        style="font-size: 0.9em"
+                        class="not-found-content mb-3"
+                      >
+                        {{ 'global_no-infor' | translate }}
+                      </p>
+                    </ng-template>
+                  </div>
+                </div>
+              </div>
+            </ng-container>
+          </div>
+        </div>
+        <div class="w-100 mt-3 text-center">
+          <button class="btn btn-secondary p-2 mt-2" (click)="back()">
+            <span class="mdi mdi-close"></span> {{ 'global_close' | translate }}
+          </button>
+        </div>
+      </ng-container>
+    </div>
+  </div>
+</div>
