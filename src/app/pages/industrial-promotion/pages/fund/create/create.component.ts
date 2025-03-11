@@ -238,10 +238,14 @@ export class CreateComponent implements OnInit {
       []
     );
 
-    result['IndustrialCluster'].value = this.selectedBaseEnt;
-    result['IndClusterCode'].value = this.selectedBaseEnt?.code;
-    result['IndClusterName'].value = this.selectedBaseEnt?.name;
-    result['Address'].value = this.selectedBaseEnt?.address;
+    if (result['IndustrialCluster'])
+      result['IndustrialCluster'].value = this.selectedBaseEnt;
+    if (result['IndClusterCode'])
+      result['IndClusterCode'].value = this.selectedBaseEnt?.code;
+    if (result['IndClusterName'])
+      result['IndClusterName'].value = this.selectedBaseEnt?.name;
+    if (result['Address'])
+      result['Address'].value = this.selectedBaseEnt?.address;
 
     return result;
   }
