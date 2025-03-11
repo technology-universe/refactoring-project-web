@@ -24,11 +24,12 @@
               [config]="scrollbarConfig"
             >
               <div *ngIf="objFields" class="popup-content">
-                <dynamic-auto-form
+                <auto-form
+                  [numberOfColumns]="3"
                   [data]="_returnData"
                   [isCreatePage]="isCreateModal"
                   (onFormChange)="handleFormChange($event)"
-                ></dynamic-auto-form>
+                ></auto-form>
               </div>
             </perfect-scrollbar>
           </div>

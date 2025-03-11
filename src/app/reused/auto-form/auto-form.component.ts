@@ -4,7 +4,6 @@ import {
   Input,
   Output,
   EventEmitter,
-  ViewChild,
 } from '@angular/core';
 import { AutoFormProcess } from '@core/lib/auto-form-process';
 import { AutoFormRegex } from '@core/lib/auto-form-regex';

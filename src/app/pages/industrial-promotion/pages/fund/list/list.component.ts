@@ -7,13 +7,12 @@ import {
   ViewChild,
 } from '@angular/core';
 import { LayerListModel } from '@shared/models/layerlist.model';
-import { ActivatedRoute } from '@angular/router';
 import { ApiReturnModel, ListPagingModel } from '@shared/models/global.model';
 import { AuthService } from '@app/core/services/auth/auth.service';
 import { ToastrService } from 'ngx-toastr';
 import { PerfectScrollbarConfigInterface } from 'ngx-perfect-scrollbar';
 import { BasicService } from '@core/services/basic/basic.service';
-import { ObjFieldDynModel } from '@app/shared/models/main.model';
+import { BaseEntModel, ObjFieldDynModel } from '@app/shared/models/main.model';
 import { combineLatest } from 'rxjs';
 import { tap } from 'rxjs/operators';
 import { ObjectFieldShowType } from '@app/shared/enums/object-field-show-type.enum';
@@ -24,6 +23,7 @@ import { ConfirmModalComponent } from '@app/reused/confirm-modal/confirm-modal.c
 import { TranslateService } from '@ngx-translate/core';
 import { CreateComponent } from '../create/create.component';
 import { DetailComponent } from '../detail/detail.component';
+
 @Component({
   selector: 'app-list',
   templateUrl: './list.component.html',
@@ -55,7 +55,10 @@ export class ListComponent implements OnInit {
 
   objClass: LayerListModel = new LayerListModel();
   objFields: ObjFieldDynModel[] = [];
+  listObjFields: ObjFieldDynModel[] = [];
 
+  listBaseEnt: BaseEntModel[] = [];
+  selectedBaseEnt: BaseEntModel;
   showingData: any[] = [];
   totalData: number = 0;
 
@@ -66,7 +69,6 @@ export class ListComponent implements OnInit {
   searchKey: string = '';
   sort: string = 'desc';
   sortBy: string = 'createdAt';
-  environment = environment;
 
   dataId: string = '';
 
@@ -91,6 +93,7 @@ export class ListComponent implements OnInit {
   //#region Lifecycle Hook
 
   ngOnInit(): void {
+    if (this.objClassCode === 'IPM_AgriIndClusCollabFund') this._loadBaseEnt();
     this.executeMultipleApi([this._loadObjFields(), this._loadData()]);
   }
 
@@ -110,7 +113,7 @@ export class ListComponent implements OnInit {
   }
 
   handleOpenCreateModal() {
-    this.actionModal.open(this.objFields, null, 'create');
+    this.actionModal.open(this.objFields, null, 'create', this.objClassCode);
   }
 
   handleOpenDetailModal($event, data) {
@@ -120,7 +123,7 @@ export class ListComponent implements OnInit {
 
   handleOpenEditModal($event, data) {
     if (!data) return;
-    this.actionModal.open(this.objFields, data, 'update');
+    this.actionModal.open(this.objFields, data, 'update', this.objClassCode);
   }
 
   handleOpenDeleteModal(id: string) {
@@ -141,6 +144,10 @@ export class ListComponent implements OnInit {
     this.onActionSuccess.emit();
   }
 
+  handleChangeIndustrialCluster($event) {
+    this.executeMultipleApi([this._loadData()]);
+  }
+
   //#endregion
 
   //#region Data
@@ -152,7 +159,8 @@ export class ListComponent implements OnInit {
         tap((rs) => {
           const result = rs as ApiReturnModel;
           if (result.code == 0) {
-            this.objFields = result.data?.filter(
+            this.objFields = result.data;
+            this.listObjFields = result.data?.filter(
               (objField) => objField?.[ObjectFieldShowType.List]
             );
           } else {
@@ -171,7 +179,10 @@ export class ListComponent implements OnInit {
         this.sort,
         this.sortBy,
         this.searchKey,
-        { year: this.selectedYear.name }
+        {
+          year: this.selectedYear.name,
+          indClusterCode: this.selectedBaseEnt?.code,
+        }
       )
       .pipe(
         tap((rs) => {
@@ -195,6 +206,7 @@ export class ListComponent implements OnInit {
           );
           this._deleteModal.close();
           this._loadData();
+          this.onActionSuccess.emit();
         } else {
           if (!this._authService.checkInvalidResponse(result))
             this._toastrService.error(result.message);
@@ -204,6 +216,20 @@ export class ListComponent implements OnInit {
         this._toastrService.error(error.message);
       }
     );
+  }
+
+  private _loadBaseEnt() {
+    return this._extendedDataService
+      .getListByQueryParams('BaseEnt', '', {
+        sortBy: 'name',
+        objClassCode: 'IndustrialCluster',
+      })
+      .subscribe((rs) => {
+        const result = rs as ApiReturnModel;
+        if (result.code == 0) {
+          this.listBaseEnt = result.data;
+        }
+      });
   }
 
   //#endregion

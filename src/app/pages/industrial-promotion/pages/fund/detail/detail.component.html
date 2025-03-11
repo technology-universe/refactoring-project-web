@@ -24,11 +24,12 @@
               [config]="scrollbarConfig"
             >
               <div *ngIf="objFields" class="popup-content">
-                <view-detail-dynamic
+                <view-detail
+                  [numberOfColumns]="3"
                   [objFields]="objFields"
                   [notShowFields]="[]"
                   [data]="showingData"
-                ></view-detail-dynamic>
+                ></view-detail>
               </div>
             </perfect-scrollbar>
           </div>
