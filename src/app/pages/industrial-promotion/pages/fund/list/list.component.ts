@@ -57,8 +57,8 @@ export class ListComponent implements OnInit {
   objFields: ObjFieldDynModel[] = [];
   listObjFields: ObjFieldDynModel[] = [];
 
-  listBaseEnt: BaseEntModel[] = [];
-  selectedBaseEnt: BaseEntModel;
+  // listBaseEnt: BaseEntModel[] = [];
+  // selectedBaseEnt: BaseEntModel;
   showingData: any[] = [];
   totalData: number = 0;
 
@@ -93,8 +93,10 @@ export class ListComponent implements OnInit {
   //#region Lifecycle Hook
 
   ngOnInit(): void {
-    if (this.objClassCode === 'IPM_AgriIndClusCollabFund') this._loadBaseEnt();
-    this.executeMultipleApi([this._loadObjFields(), this._loadData()]);
+    const apis = [this._loadObjFields(), this._loadData()];
+    // if (this.objClassCode === 'IPM_AgriIndClusCollabFund')
+    //   apis.unshift(this._loadBaseEnt());
+    this.executeMultipleApi(apis);
   }
 
   //#endregion
@@ -181,7 +183,7 @@ export class ListComponent implements OnInit {
         this.searchKey,
         {
           year: this.selectedYear.name,
-          indClusterCode: this.selectedBaseEnt?.code,
+          // indClusterCode: this.selectedBaseEnt?.code,
         }
       )
       .pipe(
@@ -218,19 +220,22 @@ export class ListComponent implements OnInit {
     );
   }
 
-  private _loadBaseEnt() {
-    return this._extendedDataService
-      .getListByQueryParams('BaseEnt', '', {
-        sortBy: 'name',
-        objClassCode: 'IndustrialCluster',
-      })
-      .subscribe((rs) => {
-        const result = rs as ApiReturnModel;
-        if (result.code == 0) {
-          this.listBaseEnt = result.data;
-        }
-      });
-  }
+  // private _loadBaseEnt() {
+  //   return this._extendedDataService
+  //     .getListByQueryParams('BaseEnt', '', {
+  //       sortBy: 'name',
+  //       objClassCode: 'IndustrialCluster',
+  //     })
+  //     .pipe(
+  //       tap((rs) => {
+  //         const result = rs as ApiReturnModel;
+  //         if (result.code == 0) {
+  //           this.listBaseEnt = result.data;
+  //           this.selectedBaseEnt = this.listBaseEnt?.[0];
+  //         }
+  //       })
+  //     );
+  // }
 
   //#endregion
 
