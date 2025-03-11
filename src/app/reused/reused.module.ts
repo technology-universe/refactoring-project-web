@@ -46,7 +46,7 @@ import { ExportResultModalComponent } from './export-result-modal/export-result-
 import { ImportAddOnComponent } from './import-addon/import-addon.component';
 import { ColorPickerModule } from 'primeng/colorpicker';
 import { ImportExtendedComponent } from '@app/reused/import-extended/import-extended.component';
-
+import { SelectboxWSearchEdpiComponent } from '@app/reused/selectbox-w-search-edpi/selectbox-w-search-edpi.component';
 @NgModule({
   declarations: [
     ConfirmModalComponent,
@@ -57,6 +57,7 @@ import { ImportExtendedComponent } from '@app/reused/import-extended/import-exte
     ConfirmInputModalComponent,
     ChangeAvatarModalComponent,
     SelectboxWSearchComponent,
+    SelectboxWSearchEdpiComponent,
     SelectboxWSearchUserComponent,
     SearchableSelectboxComponent,
     RoleInfoModalComponent,
@@ -102,6 +103,7 @@ import { ImportExtendedComponent } from '@app/reused/import-extended/import-exte
     NotifyModalComponent,
     SearchboxComponent,
     SelectboxWSearchComponent,
+    SelectboxWSearchEdpiComponent,
     SelectboxWSearchUserComponent,
     SearchableSelectboxComponent,
     CollapseListComponent,

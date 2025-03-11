@@ -16,7 +16,7 @@ import {
 } from '@shared/models/layerlist.model';
 import { Basic } from '@core/lib/basic';
 import { ToastrService } from 'ngx-toastr';
-import { ApiReturnModel } from '@shared/models/global.model';
+import { ApiReturnModel, ListPagingModel } from '@shared/models/global.model';
 import { PopupConfig } from '@reused/shared/config/popup.config';
 import { AuthService } from '@core/services/auth/auth.service';
 import { ConfirmInputModalComponent } from '@app/reused/confirm-input-modal/confirm-input-modal.component';
@@ -31,6 +31,7 @@ import { ObjTypeModel } from '@app/shared/models/main.model';
 import { BasicService } from '@app/core/services/basic/basic.service';
 import { ObjectFieldShowType } from '@app/shared/enums/object-field-show-type.enum';
 import { SelectboxTableComponent } from '../../shared/components/selectbox-table/selectbox-table.component';
+import { ExtendedDataService } from '@app/pages/maps/extended/shared/services/extended-data.service';
 
 @Component({
   selector: 'popup-editor',
@@ -118,6 +119,8 @@ export class PopupEditorComponent implements OnInit {
   listStartPoint: any;
   listEndPoint: any;
 
+  companies: any[]=[];
+
   //#endregion
 
   //#region Constructor
@@ -127,7 +130,8 @@ export class PopupEditorComponent implements OnInit {
     private _basicService: BasicService,
     private _translateService: TranslateService,
     private _toastrService: ToastrService,
-    private _mapService: MapService
+    private _mapService: MapService,
+    private extendedDataService: ExtendedDataService
   ) {}
 
   //#endregion
@@ -364,6 +368,7 @@ export class PopupEditorComponent implements OnInit {
   }
 
   handleSyncDataFromEnterpriseDPI() {
+    this.loadData(1, "asc", "code", "");
     let code = this.basicInforData['Code'].value;
     if (this.isCreatePopup && !code) {
       this.confirmInputModalComponent.open('');
@@ -479,6 +484,26 @@ export class PopupEditorComponent implements OnInit {
       }
     );
   }
+  loadData(page: number, sort: string, sortBy: string, searchKey: string) {
+      this.extendedDataService.getListPagingMinEntDPI(
+        page, sort, sortBy, searchKey
+      ).subscribe(rs => {
+        let result = rs as ApiReturnModel;
+        if (result.code == 0) {
+          let data = result.data as ListPagingModel;
+          this.companies = data.content.map(company => ({
+            code: company.code,
+            name: company.name
+          }));
+        } else {
+          if (!this._authService.checkInvalidResponse(result)) {
+            this._toastrService.error(result.message);
+          }
+        }
+      }, error => {
+        this._toastrService.error(error.message);
+      });
+    }
 
   //#endregion
 

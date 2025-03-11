@@ -12,14 +12,14 @@ export class ExtendedDataService {
   mainApiUrl = environment.MAIN_API_URL;
   catApiUrl = environment.CAT_API_URL;
   itdApiUrl = environment.ITD_API_URL;
-  
+
   constructor(private http: HttpClient) { }
 
   public getExtendedObjClassByCode(layerCode: string) {
     let url = this.systemApiUrl.concat(LayerConstant.LAYER_LIST_GET_LIST_BY_CODE)
                               .replace("{code}", layerCode)
                               .replace("&subCode={subCode}", "")
-    
+
     return this.http.get(url);
   }
 
@@ -29,15 +29,15 @@ export class ExtendedDataService {
 
     if (layerSubCode) url = url.replace("{subCode}", layerSubCode)
     else url = url.replace("&subCode={subCode}", "")
-    
+
     return this.http.get(url);
   }
 
-  public getListObjFieldsByCode(layerCode: string) {    
+  public getListObjFieldsByCode(layerCode: string) {
     let url = this.systemApiUrl.concat(LayerConstant.LAYER_GET_FIELDS)
                               .replace("{layer_code}", layerCode)
                               .replace("&objClassSubCode={layer_subCode}", "")
-    
+
     return this.http.get(url);
   }
 
@@ -46,7 +46,7 @@ export class ExtendedDataService {
                               .replace("{layer_code}", layerCode)
                               .replace("/{layer_subCode}", "")
                               .replace("{searchKey}", searchKey);
-    
+
     return this.http.get(url);
   }
 
@@ -57,7 +57,7 @@ export class ExtendedDataService {
                                         .replace("{page}", "" + page)
                                         .replace("{sort}", sort)
                                         .replace("{sortBy}", sortBy)
-                                        .replace("{searchKey}", searchKey);    
+                                        .replace("{searchKey}", searchKey);
 
     return this.http.get(url);
   }
@@ -86,7 +86,7 @@ export class ExtendedDataService {
                                         .replace("{page}", "" + page)
                                         .replace("{sort}", sort)
                                         .replace("{sortBy}", sortBy)
-                                        .replace("{searchKey}", searchKey);    
+                                        .replace("{searchKey}", searchKey);
 
     return this.http.get(url);
   }
@@ -96,14 +96,14 @@ export class ExtendedDataService {
                              .replace("{layer_code}", layerCode)
                              .replace("/{layer_subCode}", "")
                              .replace("{data_id}", id);
-                             
-    
+
+
     return this.http.get(url);
   }
 
   public createData(layerCode: string, data) {
     let url = this.itdApiUrl.concat(LayerConstant.LAYER_CREATE_DATA)
-                              .replace("{layer_code}", layerCode)                             
+                              .replace("{layer_code}", layerCode)
                               .replace("/{layer_subCode}", "");
 
     return this.http.post(url, data);
@@ -134,12 +134,12 @@ export class ExtendedDataService {
                               .replace("{code}", code);
     if (sort) url = url.concat("&sortOrder=" + sort);
     if (sortBy) url = url.concat("&sortBy=" + sortBy);
-    
+
     return this.http.get(url);
   }
 
   //#region Enterprise DPI
-  public getListPagingEntDPI(page: number, sort: string, sortBy: string, searchKey: string, 
+  public getListPagingEntDPI(page: number, sort: string, sortBy: string, searchKey: string,
                             minCharterCapital: number, maxCharterCapital: number,
                             typeCode: string, nationalityCode: string, mainSectorCode: string, supportIndustryId: string,
                             group1: string, group2: string) {
@@ -155,12 +155,20 @@ export class ExtendedDataService {
                                         .replace("{mainSectorCode}", mainSectorCode)
                                         .replace("{supportIndustryId}", supportIndustryId)
                                         .replace("{group1}", group1)
-                                        .replace("{group2}", group2);    
+                                        .replace("{group2}", group2);
 
     return this.http.get(url);
   }
+  public getListPagingMinEntDPI(page: number, sort: string, sortBy: string, searchKey: string) {
+  let url = this.itdApiUrl.concat(LayerConstant.ENTERPRISE_DPI_LIST_PAGING_MIN)
+                  .replace("{page}", "" + page)
+                  .replace("{sort}", sort)
+                  .replace("{sortBy}", sortBy)
+                  .replace("{searchKey}", searchKey);
+  return this.http.get(url);
+  }
 
-  public exportExcelEntDPI(searchKey: string, 
+  public exportExcelEntDPI(searchKey: string,
     minCharterCapital: number, maxCharterCapital: number,
     typeCode: string, nationalityCode: string, mainSectorCode: string, supportIndustryId: string,
     group1: string, group2: string) {
@@ -173,7 +181,7 @@ export class ExtendedDataService {
                     .replace("{mainSectorCode}", mainSectorCode)
                     .replace("{supportIndustryId}", supportIndustryId)
                     .replace("{group1}", group1)
-                    .replace("{group2}", group2);    
+                    .replace("{group2}", group2);
 
     return this.http.get(url, {responseType: 'blob'});
   }
@@ -182,18 +190,18 @@ export class ExtendedDataService {
     let url = this.itdApiUrl.concat(LayerConstant.ENTERPRISE_DPI_AUTO_GROUPING);
     return this.http.get(url);
   }
-  //#endregion  
+  //#endregion
 
-  //#region Level Certification   
+  //#region Level Certification
 
-  getListObjTypeByCriteria(criteria: string, searchKey: string, sort: string, sortBy: string){    
+  getListObjTypeByCriteria(criteria: string, searchKey: string, sort: string, sortBy: string){
     const url = this.catApiUrl.concat(Constant.OBJECT_TYPE_GET_LIST_BY_OBJ_CLASS)
                                 .replace("{searchKey}", searchKey)
                                 .replace("{sort}", sort)
                                 .replace("{sortBy}", sortBy)
                                 .replace("{objClass}", criteria);
     return this.http.get(url);
-  } 
+  }
 
   getListLevelCertification(sortBy: string, sortOrder: string, extendUrl: string) {
     const url = this.itdApiUrl.concat(LayerConstant.LEVEL_CERTIFICATION_GET_LIST)
@@ -239,7 +247,7 @@ export class ExtendedDataService {
 
   //#endregion
   //#region Industrial Cluster Ent
-  
+
   public getIndClusEntByCode(code:string,searchkey:string, sortBy:string = 'createdAt',sortOrder:string = 'desc') {
     let url = this.itdApiUrl.concat(LayerConstant.INDUSTRIAL_CLUSTER_ENT_GET_LIST_BY_CODE)
                               .replace("{code}", code)
@@ -267,14 +275,14 @@ export class ExtendedDataService {
   //                            .replace("{layer_code}", layerCode)
   //                            .replace("/{layer_subCode}", "")
   //                            .replace("{data_id}", id);
-                             
-    
+
+
   //   return this.http.get(url);
   // }
 
   // public createData(layerCode: string, data) {
   //   let url = this.itdApiUrl.concat(LayerConstant.LAYER_CREATE_DATA)
-  //                             .replace("{layer_code}", layerCode)                             
+  //                             .replace("{layer_code}", layerCode)
   //                             .replace("/{layer_subCode}", "");
 
   //   return this.http.post(url, data);
@@ -299,5 +307,5 @@ export class ExtendedDataService {
   // }
 
   //#endregion
-  
+
 }
