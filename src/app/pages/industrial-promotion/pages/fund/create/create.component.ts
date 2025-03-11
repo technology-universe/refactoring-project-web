@@ -37,7 +37,7 @@ export class CreateComponent implements OnInit {
   @Input() centerPage: boolean;
   @Input() size: string = ModalSize.LG;
   @Input() selectedYear: any;
-  @Input() selectedBaseEnt: BaseEntModel;
+  // @Input() selectedBaseEnt: BaseEntModel;
 
   @Output() onActionSuccess = new EventEmitter<object>();
 
@@ -93,13 +93,13 @@ export class CreateComponent implements OnInit {
       const data = AutoFormProcess.ProcessingDataToObject(this._returnData);
       data['Year'] = this.selectedYear?.name;
 
-      if (!data['IndustrialCluster'])
-        data['IndustrialCluster'] = this.selectedBaseEnt;
-      if (!data['IndClusterCode'])
-        data['IndClusterCode'] = this.selectedBaseEnt?.code;
-      if (!data['IndClusterName'])
-        data['IndClusterName'] = this.selectedBaseEnt?.name;
-      if (!data['Address']) data['Address'] = this.selectedBaseEnt?.address;
+      // if (!data['IndustrialCluster'])
+      //   data['IndustrialCluster'] = this.selectedBaseEnt;
+      // if (!data['IndClusterCode'])
+      //   data['IndClusterCode'] = this.selectedBaseEnt?.code;
+      // if (!data['IndClusterName'])
+      //   data['IndClusterName'] = this.selectedBaseEnt?.name;
+      // if (!data['Address']) data['Address'] = this.selectedBaseEnt?.address;
 
       if (this.isCreateModal) {
         this._create(data);
@@ -121,6 +121,14 @@ export class CreateComponent implements OnInit {
 
   handleFormChange($event) {
     this._returnData = $event;
+
+    const selectedBaseEnt = this._returnData?.['IndustrialCluster']?.object;
+    if (this._returnData['IndClusterCode'])
+      this._returnData['IndClusterCode'].value = selectedBaseEnt?.code;
+    if (this._returnData['IndClusterName'])
+      this._returnData['IndClusterName'].value = selectedBaseEnt?.name;
+    if (this._returnData['Address'])
+      this._returnData['Address'].value = selectedBaseEnt?.address;
   }
 
   //#endregion
@@ -238,14 +246,14 @@ export class CreateComponent implements OnInit {
       []
     );
 
-    if (result['IndustrialCluster'])
-      result['IndustrialCluster'].value = this.selectedBaseEnt;
-    if (result['IndClusterCode'])
-      result['IndClusterCode'].value = this.selectedBaseEnt?.code;
-    if (result['IndClusterName'])
-      result['IndClusterName'].value = this.selectedBaseEnt?.name;
-    if (result['Address'])
-      result['Address'].value = this.selectedBaseEnt?.address;
+    // if (result['IndustrialCluster'])
+    //   result['IndustrialCluster'].value = this.selectedBaseEnt;
+    // if (result['IndClusterCode'])
+    //   result['IndClusterCode'].value = this.selectedBaseEnt?.code;
+    // if (result['IndClusterName'])
+    //   result['IndClusterName'].value = this.selectedBaseEnt?.name;
+    // if (result['Address'])
+    //   result['Address'].value = this.selectedBaseEnt?.address;
 
     return result;
   }
