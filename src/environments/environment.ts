@@ -1,4 +1,4 @@
-const hostname: string = 'https://10.70.123.107/api';
+const hostname: string = 'https://10.70.123.107/dmit/api';
 const hostNameOrigin: string = new URL(hostname).origin;
 const arcgisServerHost: string = 'https://vnptbinhduong.vn:6444';
 export const environment = {
