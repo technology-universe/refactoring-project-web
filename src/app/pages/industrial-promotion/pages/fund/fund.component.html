@@ -46,19 +46,20 @@
             'global_not-found' | translate
           }}</em>
         </div>
-        <ng-container *ngFor="let data of showingData">
-          <p-accordion
-            [activeIndex]="0"
-            expandIcon="pi pi-plus"
-            collapseIcon="pi pi-minus"
-          >
-            <p-accordionTab *ngFor="let fundObjField of fundObjFields">
+        <p-accordion
+          *ngIf="showingData?.length > 0"
+          [activeIndex]="0"
+          expandIcon="pi pi-plus"
+          collapseIcon="pi pi-minus"
+        >
+          <p-accordionTab *ngFor="let fundObjField of fundObjFields">
+            <ng-container *ngFor="let data of showingData">
               <ng-template pTemplate="header">
                 <span class="flex align-items-center gap-2 w-full w-100">
                   <view-detail
                     [objFields]="[fundObjField]"
                     [notShowFields]="[]"
-                    [data]="data"
+                    [data]="cloneObject(data)"
                   ></view-detail>
                 </span>
               </ng-template>
@@ -76,7 +77,7 @@
                         <view-detail
                           [objFields]="[childFundObjField]"
                           [notShowFields]="[]"
-                          [data]="data"
+                          [data]="cloneObject(data)"
                         ></view-detail>
                       </span>
                     </ng-template>
@@ -87,7 +88,7 @@
                             [numberOfColumns]="3"
                             [objFields]="childFundObjField.children"
                             [notShowFields]="[]"
-                            [data]="data"
+                            [data]="cloneObject(data)"
                           ></view-detail>
                         </p-tabPanel>
                         <p-tabPanel [header]="'Chi tiết'">
@@ -102,9 +103,9 @@
                   </p-accordionTab>
                 </p-accordion>
               </p>
-            </p-accordionTab>
-          </p-accordion>
-        </ng-container>
+            </ng-container>
+          </p-accordionTab>
+        </p-accordion>
       </perfect-scrollbar>
     </div>
     <div class="card-footer"></div>

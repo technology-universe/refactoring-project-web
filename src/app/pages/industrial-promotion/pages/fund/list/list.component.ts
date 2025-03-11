@@ -12,13 +12,12 @@ import { AuthService } from '@app/core/services/auth/auth.service';
 import { ToastrService } from 'ngx-toastr';
 import { PerfectScrollbarConfigInterface } from 'ngx-perfect-scrollbar';
 import { BasicService } from '@core/services/basic/basic.service';
-import { BaseEntModel, ObjFieldDynModel } from '@app/shared/models/main.model';
+import { ObjFieldDynModel } from '@app/shared/models/main.model';
 import { combineLatest } from 'rxjs';
 import { tap } from 'rxjs/operators';
 import { ObjectFieldShowType } from '@app/shared/enums/object-field-show-type.enum';
 import { ViewAttachFileModalComponent } from '@app/reused/view-attach-file-modal/view-attach-file-modal.component';
 import { ExtendedDataService } from '@app/pages/industrial-promotion/shared/services/extended-data.service';
-import { environment } from '@env/environment';
 import { ConfirmModalComponent } from '@app/reused/confirm-modal/confirm-modal.component';
 import { TranslateService } from '@ngx-translate/core';
 import { CreateComponent } from '../create/create.component';
@@ -253,6 +252,11 @@ export class ListComponent implements OnInit {
         this._toastrService.error(error.message);
       }
     );
+  }
+
+  refreshData(selectedYear?: any) {
+    this.selectedYear = selectedYear;
+    this.executeMultipleApi([this._loadData()]);
   }
 
   //#endregion
