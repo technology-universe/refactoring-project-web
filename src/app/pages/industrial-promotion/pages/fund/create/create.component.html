@@ -25,6 +25,7 @@
             >
               <div *ngIf="objFields" class="popup-content">
                 <auto-form
+                  [hasPreventEdit]="!isCreateModal"
                   [numberOfColumns]="3"
                   [data]="_returnData"
                   [isCreatePage]="isCreateModal"
