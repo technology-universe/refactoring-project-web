@@ -115,18 +115,18 @@
   width: 90% !important;
 }
 
-::ng-deep a[role='tab']:hover {
+::ng-deep .popup-log a[role='tab']:hover {
   text-decoration: unset;
 }
 
-::ng-deep .p-accordion .p-accordion-header .p-accordion-header-link {
+::ng-deep .popup-log .p-accordion .p-accordion-header .p-accordion-header-link {
   background-color: unset;
   border: unset;
   margin-left: 1.5rem;
   padding-left: 0;
 }
 
-::ng-deep .p-accordion .p-accordion-content {
+::ng-deep .popup-log .p-accordion .p-accordion-content {
   background-color: #f8f9fa;
   border: unset;
   margin-left: 1.5rem !important;
@@ -134,6 +134,7 @@
 }
 
 ::ng-deep
+  .popup-log
   .p-accordion
   .p-accordion-header
   .p-accordion-header-link
