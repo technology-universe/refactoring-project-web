@@ -1,11 +1,14 @@
 import { Injectable } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { Router, UrlSerializer } from '@angular/router';
+import { environment } from '@env/environment';
 
 @Injectable({
   providedIn: 'root',
 })
 export class LogService {
+  DRT_API_URL = environment.DRT_API_URL;
+
   constructor(
     private _http: HttpClient,
     private _router: Router,
@@ -13,7 +16,7 @@ export class LogService {
   ) {}
 
   getListActionLog(queryParams?: any) {
-    let url = 'http://10.70.123.107:30075/api/v1/logs';
+    let url = this.DRT_API_URL + 'logs';
 
     if (
       queryParams &&
@@ -35,7 +38,7 @@ export class LogService {
   }
 
   getActionLog(queryParams?: any) {
-    let url = 'http://10.70.123.107:30075/api/v1/log/detail';
+    let url = this.DRT_API_URL + 'logs/detail';
 
     if (
       queryParams &&

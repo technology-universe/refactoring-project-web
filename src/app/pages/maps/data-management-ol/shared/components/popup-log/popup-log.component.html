@@ -288,23 +288,6 @@
                                 <div class="col-10">
                                   <span>{{ 'global_true' | translate }}</span>
                                 </div>
-                                <div class="col-2 pr-3 text-right">
-                                  <button
-                                    class="btn btn-success p-1"
-                                    title="{{
-                                      'global_view-detail' | translate
-                                    }}"
-                                    (click)="
-                                      openInfoModal(
-                                        item.key,
-                                        item?.value?.name,
-                                        item?.value?.value
-                                      )
-                                    "
-                                  >
-                                    <em class="mdi mdi-dots-vertical"></em>
-                                  </button>
-                                </div>
                               </div>
                               <div
                                 *ngIf="!item?.value?.value[0]"
@@ -441,23 +424,6 @@
                                 >
                                   <div class="col-10">
                                     <span>{{ 'global_true' | translate }}</span>
-                                  </div>
-                                  <div class="col-2 pr-3 text-right">
-                                    <button
-                                      class="btn btn-success p-1"
-                                      title="{{
-                                        'global_view-detail' | translate
-                                      }}"
-                                      (click)="
-                                        openInfoModal(
-                                          item.key,
-                                          item.value.name,
-                                          item.value.value
-                                        )
-                                      "
-                                    >
-                                      <em class="mdi mdi-dots-vertical"></em>
-                                    </button>
                                   </div>
                                 </div>
                                 <div
