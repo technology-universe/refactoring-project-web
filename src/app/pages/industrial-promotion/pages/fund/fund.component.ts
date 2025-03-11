@@ -128,7 +128,12 @@ export class FundComponent implements OnInit {
   //#region Lifecycle Hook
 
   ngOnInit(): void {
-    this.years = this._basicService.getYearsList(false);
+    const year = new Date().getFullYear() + 1;
+    for (let index = 2000; index < year; index++) {
+      const name = index.toString();
+      this.years.unshift({ id: name, name: name });
+    }
+    // this.years = this._basicService.getYearsList(false);
     this.selectedYear = this.years?.[0];
     const apis = [
       this._loadObjClass(),
@@ -250,6 +255,10 @@ export class FundComponent implements OnInit {
         this.mergeFullFundObjField(fundObjField.children);
       const fullFundObjField = this.getFullFundObjField(fundObjField);
       Object.assign(fundObjField, fullFundObjField);
+      if (fundObjField?.children?.every((child) => !child?.children?.length)) {
+        const group = this.groupBy(fundObjField.children);
+        fundObjField.group = group;
+      }
     });
   }
 
@@ -264,6 +273,20 @@ export class FundComponent implements OnInit {
         this._toastrService.error(error.message);
       }
     );
+  }
+
+  groupBy(array) {
+    const result = array?.reduce((total, currentItem) => {
+      const prefix = currentItem?.name?.split(' ')?.[0];
+      if (isNaN(Number(prefix?.[0]))) return total;
+      currentItem.name = currentItem?.name?.replace(prefix, '')?.trim();
+
+      const existedItem = total.find((item) => item.prefix === prefix);
+      if (existedItem) existedItem.data.push(currentItem);
+      else total.push({ prefix: prefix, data: [currentItem] });
+      return total;
+    }, []);
+    return result;
   }
 
   cloneObject(obj) {
