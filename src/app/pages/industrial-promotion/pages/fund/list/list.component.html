@@ -91,7 +91,18 @@
                     <span class="mdi mdi-delete text-danger"></span>
                   </button>
                 </td>
-                <td *ngFor="let objField of listObjFields | removeGuidField">
+                <td
+                  [ngClass]="{
+                    'text-left': ![
+                      'int',
+                      'long',
+                      'double',
+                      'float',
+                      'decimal'
+                    ].includes(objField.dataType)
+                  }"
+                  *ngFor="let objField of listObjFields | removeGuidField"
+                >
                   <app-content-view
                     [objField]="objField"
                     [data]="data"
