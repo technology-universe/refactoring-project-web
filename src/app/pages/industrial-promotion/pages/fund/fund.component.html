@@ -62,9 +62,11 @@
                     </div>
                     <div class="col-3 p-3">
                       {{
-                        data[fundObjField.code.toLowerFirstLetter()]
-                          | number
-                          | mask : 'separator'
+                        !data[fundObjField.code.toLowerFirstLetter()]
+                          ? 0
+                          : (data[fundObjField.code.toLowerFirstLetter()]
+                            | number
+                            | mask : 'separator')
                       }}
                     </div>
                   </div>
@@ -93,9 +95,13 @@
                           </div>
                           <div class="col-3 p-3">
                             {{
-                              data[childFundObjField.code.toLowerFirstLetter()]
-                                | number
-                                | mask : 'separator'
+                              !data[childFundObjField.code.toLowerFirstLetter()]
+                                ? 0
+                                : (data[
+                                    childFundObjField.code.toLowerFirstLetter()
+                                  ]
+                                  | number
+                                  | mask : 'separator')
                             }}
                           </div>
                         </div>
@@ -148,7 +154,10 @@
                             </ng-container>
                           </div>
                         </p-tabPanel>
-                        <p-tabPanel [header]="'Chi tiết'">
+                        <p-tabPanel
+                          [header]="'Chi tiết'"
+                          *ngIf="childFundObjField.fundObjClassCode"
+                        >
                           <app-list
                             [objClassCode]="childFundObjField.fundObjClassCode"
                             [selectedYear]="selectedYear"
