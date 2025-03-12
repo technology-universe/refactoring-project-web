@@ -206,7 +206,7 @@ export class ListComponent implements OnInit {
             this._translateService.instant('global_delete_success')
           );
           this._deleteModal.close();
-          this._loadData();
+          this.executeMultipleApi([this._loadData()]);
           this.onActionSuccess.emit();
         } else {
           if (!this._authService.checkInvalidResponse(result))
