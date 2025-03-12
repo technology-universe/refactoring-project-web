@@ -3,6 +3,21 @@
   margin-bottom: 0;
 }
 
+h4 {
+  color: #0091fecc;
+}
+
+.wrapper-item {
+  background-color: #0091fecc;
+  border-radius: 16px;
+  height: calc(100% - 70px);
+
+  strong,
+  div {
+    color: whitesmoke;
+  }
+}
+
 ::ng-deep a[role='tab']:hover {
   text-decoration: unset;
 }
