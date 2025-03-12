@@ -122,14 +122,14 @@
 ::ng-deep .popup-log .p-accordion .p-accordion-header .p-accordion-header-link {
   background-color: unset;
   border: unset;
-  margin-left: 1.5rem;
+  margin-left: 1.25rem;
   padding-left: 0;
 }
 
 ::ng-deep .popup-log .p-accordion .p-accordion-content {
   background-color: #f8f9fa;
   border: unset;
-  margin-left: 1.5rem !important;
+  margin-left: 1.25rem !important;
   padding-left: 0;
 }
 
@@ -139,7 +139,7 @@
   .p-accordion-header
   .p-accordion-header-link
   .p-accordion-toggle-icon {
-  margin-left: -0.5rem;
+  margin-left: -0.568rem;
   z-index: 2;
   background-color: #f8f9fa;
 
@@ -156,6 +156,6 @@
   display: block;
   position: absolute;
   top: 50px;
-  left: 37.5px;
+  left: 2rem;
   z-index: 1;
 }

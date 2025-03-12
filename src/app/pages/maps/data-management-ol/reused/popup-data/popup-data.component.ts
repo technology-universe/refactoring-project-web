@@ -235,7 +235,7 @@ export class PopupDataComponent implements OnInit {
 
   handleOpenPopupLog($event) {
     this._popupLog?.open(
-      $event,
+      this._data.id,
       PopupSize.MD,
       null,
       this._currentLayerFields

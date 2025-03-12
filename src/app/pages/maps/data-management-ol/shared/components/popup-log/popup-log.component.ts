@@ -127,6 +127,7 @@ export class PopupLogComponent implements OnInit {
   ];
   filterForm: FormGroup;
   hasValueFilter: boolean;
+  id: string;
 
   //#endregion
 
@@ -228,6 +229,7 @@ export class PopupLogComponent implements OnInit {
     const value = this.filterForm.getRawValue();
     const queryParams = {
       table: this.currentLayer.codeOnDb,
+      id: this.id,
       searchKey: value.searchKey,
       action: value.action,
       sort: value.sort,
@@ -333,7 +335,7 @@ export class PopupLogComponent implements OnInit {
     }
   };
 
-  open(data: object, code: string, subCode: string, objFields) {
+  open(id: string, code: string, subCode: string, objFields) {
     // this._popupExtend.close();
     this.isHiddenPopup = false;
     this._isMinimizePopup = false;
@@ -341,6 +343,7 @@ export class PopupLogComponent implements OnInit {
     this._currentPopupInfoCode = '';
 
     // this._data = data;
+    this.id = id;
     this._layerCode = code;
     this._layerSubCode = subCode;
     this._isShowBasicInfor = true;

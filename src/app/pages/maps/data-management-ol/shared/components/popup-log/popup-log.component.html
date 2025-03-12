@@ -187,22 +187,54 @@
                 class="align-items-center gap-2 w-100"
               >
                 <div>
+                  <!-- <p-tag
+                    severity="{{ convertActionType(event.Action) }}"
+                    value="{{ convertActionName(event.Action) }}"
+                    [rounded]="true"
+                  ></p-tag> -->
+                  <!-- <button
+                    pButton
+                    pRipple
+                    type="button"
+                    icon="pi pi-circle-fill"
+                    class="p-button-rounded p-button-{{
+                      convertActionType(event.Action)
+                    }}"
+                    styleClass="p-button-sm"
+                    pTooltip="Xóa"
+                    [tooltipPosition]="'bottom'"
+                    (click)="filterForm.reset()"
+                  ></button> -->
+                  <!-- <p-badge
+                    class="ml-auto mr-2"
+                    value="{{ convertActionName(event.Action) }}"
+                    severity="{{ convertActionType(event.Action) }}"
+                  ></p-badge> -->
                   <div>
                     <span class="font-bold white-space-nowrap">{{
                       objClass.name
                     }}</span>
                   </div>
                   <div>
-                    <small>{{
-                      event.Timestamp | date : 'yyyy-MM-dd HH:mm:ss'
-                    }}</small>
+                    <small style="display: flex; align-items: center">
+                      <button
+                        pButton
+                        icon="pi pi-circle-fill"
+                        class="p-button-rounded p-button-{{
+                          convertActionType(event.Action)
+                        }}"
+                        style="scale: 0.3"
+                        styleClass="p-button-sm"
+                        pTooltip="Xóa"
+                        [tooltipPosition]="'bottom'"
+                      ></button>
+                      {{ convertActionName(event.Action) }}&nbsp;
+                      <em>
+                        ({{ event.Timestamp | date : 'yyyy-MM-dd HH:mm:ss' }})
+                      </em>
+                    </small>
                   </div>
                 </div>
-                <p-badge
-                  class="ml-auto mr-2"
-                  value="{{ convertActionName(event.Action) }}"
-                  severity="{{ convertActionType(event.Action) }}"
-                ></p-badge>
               </span>
             </ng-template>
             <p-divider
