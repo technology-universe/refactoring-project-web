@@ -37,6 +37,7 @@ export class FundComponent implements OnInit {
     {
       code: 'TotalFund',
       children: [
+        { code: 'TC1' },
         {
           code: 'TypicalProductFundingTotal',
           fundObjClassCode: 'IPM_AgriIndProductFund',
@@ -92,6 +93,11 @@ export class FundComponent implements OnInit {
             { code: 'UpdatedAt' },
           ],
         },
+        { code: 'TC5' },
+        { code: 'TC6' },
+        { code: 'TC7' },
+        { code: 'TC8' },
+        { code: 'TC9' },
       ],
     },
   ];
