@@ -175,6 +175,7 @@ export class PopupDataComponent implements OnInit {
 
   handleTogglePopupSize(size: string) {
     this._popupSize = size;
+    if (this._popupSize === this.POPUP_SIZE.LG) this._popupLog.close();
   }
 
   handleHeaderClick() {
@@ -234,6 +235,7 @@ export class PopupDataComponent implements OnInit {
   }
 
   handleOpenPopupLog($event) {
+    this._popupSize = this.POPUP_SIZE.MD;
     this._popupLog?.open(
       this._data.id,
       PopupSize.MD,
