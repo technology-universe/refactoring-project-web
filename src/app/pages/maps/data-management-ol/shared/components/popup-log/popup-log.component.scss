@@ -42,11 +42,6 @@
     }
   }
 
-  .card-footer {
-    height: 50px !important;
-    padding-left: 1rem;
-    padding-right: 0.5rem;
-  }
   .card-header {
     height: 50px !important;
     padding-left: 1rem;
@@ -58,11 +53,50 @@
       margin-bottom: 0.5rem;
     }
   }
+
   .card-body {
     padding: 0 0.5rem 0 1rem !important;
     height: calc(100% - 100px);
     max-height: calc(100% - 100px);
-    overflow: auto;
+    overflow: hidden; /* Đổi thành hidden để .scroll-view quản lý cuộn */
+
+    .scroll-view {
+      height: 100%; /* Kế thừa chiều cao từ .card-body */
+      max-height: 100%;
+      overflow-y: auto; /* Cho phép cuộn dọc */
+      position: relative; /* Để định vị các phần tử con như loading */
+      min-height: 100px;
+      
+      .loading {
+        text-align: center;
+        padding: 10px;
+        color: #666;
+        font-size: 0.9rem;
+        background-color: rgba(255, 255, 255, 0.8);
+        position: sticky; /* Giữ loading cố định khi cuộn */
+        z-index: 10;
+        &.top {
+          top: 0;
+        }
+        &.bottom {
+          bottom: 0;
+        }
+      }
+
+      .no-more {
+        text-align: center;
+        padding: 15px;
+        color: #999;
+        font-size: 0.9rem;
+        background-color: #f8f9fa;
+      }
+
+      .p-accordion {
+        .p-accordion-tab {
+          margin-bottom: 0.5rem;
+        }
+      }
+    }
 
     .basic-infor {
       border: 1px #ccc solid;
@@ -85,20 +119,30 @@
         border-radius: 5px;
       }
     }
+
     .popup-content-value {
       font-size: 0.8rem;
     }
+
     .popup-content-title {
       font-size: 0.8rem;
       font-weight: 600;
     }
+
     .popup-row {
       margin-left: 0.5rem;
       min-height: 30px;
     }
+
     .popup-row:hover {
       background-color: azure;
     }
+  }
+
+  .card-footer {
+    height: 50px !important;
+    padding-left: 1rem;
+    padding-right: 0.5rem;
   }
 }
 
