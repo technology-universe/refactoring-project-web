@@ -1,0 +1,174 @@
+<div class="content-wrapper">
+  <div class="page-header">
+    <h3 class="page-title text-uppercase">
+      <span class="page-title-icon bg-primary text-white mr-2"
+        ><em class="mdi mdi-certificate mdi-18px"></em
+      ></span>
+      Báo cáo EGOV
+    </h3>
+    <nav class="breadcrumb-nav" aria-label="breadcrumb">
+      <ol class="breadcrumb">
+        <li class="breadcrumb-item">
+          <a href="javascript:;" class="cursor-disabled">{{
+            'sidebar-menu-data_management_maps' | translate
+          }}</a>
+        </li>
+        <li class="breadcrumb-item active">
+          Báo cáo EGOV
+        </li>
+      </ol>
+    </nav>
+  </div>
+  <div class="card full-height">
+    <div class="card-body">
+      <div class="row">
+        <div class="col-12 pt-0 pb-0">
+          <p-dropdown
+            [options]="listProvince"
+            [(ngModel)]="selectedProvince"
+            optionLabel="name"
+            optionValue="code"
+            [filter]="true"
+            (ngModelChange)="handleChangeProvince($event)"
+          ></p-dropdown>
+          <div class="group-right-items row">
+            <form class="app-search mr-2">
+              <searchbox
+                [id]="'PBCertLogSearchId'"
+                [value]="searchKey"
+                (onSearch)="handleSearch($event)"
+              ></searchbox>
+            </form>
+            <button
+              (click)="handleOpenCreateModal($event)"
+              title="{{ 'global_create' | translate }}"
+              class="btn btn-primary"
+            >
+              <em class="mdi mdi-plus"></em> {{ 'global_create' | translate }}
+            </button>
+          </div>
+        </div>
+      </div>
+      <div class="row mt-4">
+        <div class="col-12 pt-0 pb-0">
+          <div class="text-right">
+            <span class="badge---badge-success">
+              <strong class="font-8">
+                {{ 'global_amount' | translate }} : {{ totalReport }}
+              </strong>
+            </span>
+          </div>
+
+          <div class="table-responsive">
+            <perfect-scrollbar
+              [config]="scrollbarConfig"
+              style="height: calc(100vh - 45rem)"
+            >
+              <table
+                *ngIf="totalReport > 0"
+                class="table table-hover fixed-width"
+              >
+                <thead class="header-table-fix">
+                  <tr>
+                    <th class="index-col">
+                      {{ 'global_order_num-min' | translate }}
+                    </th>
+                    <th class="middle-vertical action-col">
+                      {{ 'global_action' | translate }}
+                    </th>
+                    <th *ngFor="let objField of listObjFields">
+                      {{ objField.name }}
+                    </th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr
+                    *ngFor="
+                      let item of listReport
+                        | slice : (page - 1) * pageSize : page * pageSize;
+                      track: item;
+                      index as i
+                    "
+                    class="text-center"
+                  >
+                    <td>{{ calcOrderNum(i) }}</td>
+                    <td class="text-center">
+                      <button
+                        class="btn btn-action"
+                        title="{{ 'global_detail' | translate }}"
+                        (click)="handleOpenDetailModal($event, item)"
+                      >
+                        <span class="mdi mdi-eye text-success"></span>
+                      </button>
+                      <button
+                        class="btn btn-action"
+                        title="{{ 'global_edit' | translate }}"
+                        (click)="handleOpenUpdateModal($event, item)"
+                      >
+                        <span class="mdi mdi-pencil text-primary"></span>
+                      </button>
+                      <button
+                        class="btn btn-action"
+                        title="Cập nhật số liệu"
+                        (click)="
+                          handleOpenUpdateEgovObjectValuesModal($event, item)
+                        "
+                      >
+                        <span class="mdi mdi-pencil-box text-info"></span>
+                      </button>
+                      <button
+                        class="btn btn-action"
+                        title="Xem log số liệu"
+                        (click)="
+                          handleOpenListEgovObjectValuesModal($event, item)
+                        "
+                      >
+                        <span
+                          class="mdi mdi-clipboard-list text-info"
+                        ></span>
+                      </button>
+                    </td>
+                    <td
+                      class="text-break"
+                      *ngFor="let objField of listObjFields"
+                    >
+                      {{ renderDisplayValue(objField, item) }}
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+              <div *ngIf="totalReport > 0">
+                <ngb-pagination
+                  [(page)]="page"
+                  [pageSize]="pageSize"
+                  [collectionSize]="totalReport"
+                  [boundaryLinks]="true"
+                  [maxSize]="5"
+                  [rotate]="true"
+                  [ellipses]="false"
+                  aria-label="Default pagination"
+                  class="pt-3 pagination-rounded d-flex justify-content-end"
+                >
+                </ngb-pagination>
+              </div>
+              <div class="mt-2" *ngIf="!totalReport">
+                <em class="not-found-content">{{
+                  'global_not-found' | translate
+                }}</em>
+              </div>
+            </perfect-scrollbar>
+          </div>
+        </div>
+
+        <div class="col-12 pt-0 pb-0">
+          <h4>Nhật ký cập nhật số liệu</h4>
+          <app-logs></app-logs>
+        </div>
+      </div>
+    </div>
+    <div class="card-footer"></div>
+  </div>
+</div>
+
+<app-create (onActionSuccess)="handleActionSuccess($event)"></app-create>
+<app-detail></app-detail>

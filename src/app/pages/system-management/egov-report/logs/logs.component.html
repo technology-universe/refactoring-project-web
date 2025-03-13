@@ -1,0 +1,75 @@
+<div class="text-right">
+  <span class="badge---badge-success">
+    <strong class="font-8">
+      {{ 'global_amount' | translate }} : {{ totalReport }}
+    </strong>
+  </span>
+</div>
+
+<div class="table-responsive">
+  <perfect-scrollbar
+    [config]="scrollbarConfig"
+    style="height: calc(100vh - 35rem)"
+  >
+    <table *ngIf="totalReport > 0" class="table table-hover fixed-width">
+      <thead class="header-table-fix">
+        <tr>
+          <th class="index-col">
+            {{ 'global_order_num-min' | translate }}
+          </th>
+          <th class="middle-vertical action-col">
+            {{ 'global_action' | translate }}
+          </th>
+          <th *ngFor="let objField of listObjFields">
+            {{ objField.name }}
+          </th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr
+          *ngFor="
+            let item of listReport
+              | slice : (page - 1) * pageSize : page * pageSize;
+            track: item;
+            index as i
+          "
+          class="text-center"
+        >
+          <td>{{ calcOrderNum(i) }}</td>
+          <td class="text-center">
+            <button
+              class="btn btn-action"
+              title="{{ 'global_detail' | translate }}"
+              (click)="handleOpenDetailModal($event, item)"
+            >
+              <span class="mdi mdi-eye text-success"></span>
+            </button>
+          </td>
+          <td class="text-break" *ngFor="let objField of listObjFields">
+            {{ renderDisplayValue(objField, item) }}
+          </td>
+        </tr>
+      </tbody>
+    </table>
+    <div *ngIf="totalReport > 0">
+      <ngb-pagination
+        [(page)]="page"
+        [pageSize]="pageSize"
+        [collectionSize]="totalReport"
+        [boundaryLinks]="true"
+        [maxSize]="5"
+        [rotate]="true"
+        [ellipses]="false"
+        aria-label="Default pagination"
+        class="pt-3 pagination-rounded d-flex justify-content-end"
+      >
+      </ngb-pagination>
+    </div>
+    <div class="mt-2" *ngIf="!totalReport">
+      <em class="not-found-content">{{ 'global_not-found' | translate }}</em>
+    </div>
+  </perfect-scrollbar>
+</div>
+
+<app-create-value (onActionSuccess)="handleActionSuccess($event)"></app-create-value>
+<app-detail></app-detail>
