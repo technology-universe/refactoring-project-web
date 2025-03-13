@@ -35,6 +35,7 @@ export const LayerConstant = {
 
     LAYER_GET_ALL_FIELDS: 'objField',
     LAYER_GET_FIELDS: 'objField?objClassCode={layer_code}&objClassSubCode={layer_subCode}&sortOrder=asc&sortBy=seqNum',
+    LAYER_GET_FIELDS_OF_CODE: 'objField/of/{layer_code}?sortOrder=asc&sortBy=seqNum',
     LAYER_GET_FIELDS_WITH_SEARCH: 'objField?objClassCode={layer_code}&objClassSubCode={layer_subCode}&searchKey={searchKey}&sortOrder=asc&sortBy=seqNum',
     LAYER_GET_FIELDS_BY_DATATYPE: 'objField?objClassCode={layer_code}&objClassSubCode={layer_subCode}&searchKey={searchKey}&sortOrder=asc&sortBy=seqNum&dataType={dataType}',
     LAYER_GET_FIELDS_DETAILS: 'objField/{field_id}',

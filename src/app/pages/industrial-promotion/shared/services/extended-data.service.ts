@@ -41,6 +41,13 @@ export class ExtendedDataService {
     return this.http.get(url);
   }
 
+  public getListObjFieldsOfCode(layerCode: string) {    
+    let url = this.systemApiUrl.concat(LayerConstant.LAYER_GET_FIELDS_OF_CODE)
+                              .replace("{layer_code}", layerCode);
+    
+    return this.http.get(url);
+  }
+
   public getList(layerCode: string, searchKey: string) {
     let url = this.mainApiUrl.concat(LayerConstant.LAYER_GET_LIST_DATA)
                               .replace("{layer_code}", layerCode)
