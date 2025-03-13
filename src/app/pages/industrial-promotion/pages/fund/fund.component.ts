@@ -186,7 +186,7 @@ export class FundComponent implements OnInit {
 
   private _loadObjFields() {
     return this._extendedDataService
-      .getListObjFieldsByCode(this.objClassCode)
+      .getListObjFieldsOfCode(this.objClassCode)
       .pipe(
         tap((rs) => {
           const result = rs as ApiReturnModel;
