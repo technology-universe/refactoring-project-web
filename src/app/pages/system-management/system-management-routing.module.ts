@@ -190,6 +190,14 @@ const routes: Routes = [
         './user-agreement-management/user-agreement-management.module'
       ).then((m) => m.UserAgreementManagementModule),
   },
+  {
+    path: 'egov-report',
+    canLoad: [AuthGuard],
+    loadChildren: () =>
+      import('./egov-report/egov-report.module').then(
+        (m) => m.EgovReportModule
+      ),
+  },
 ];
 
 @NgModule({

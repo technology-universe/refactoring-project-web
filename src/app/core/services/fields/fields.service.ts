@@ -61,12 +61,14 @@ export class FieldsService {
   getSelectboxForPopupEditor(apiUrl: string){
     let url = apiUrl.replace('{MainApiURL}/', this.mainApiUrl)
     .replace('{SystemApiURL}/', this.systemApiUrl)
+    .replace('{SysApiURL}/', this.systemApiUrl)
     .replace('{ReportApiURL}/', this.reportApiUrl)
     .replace('{CatApiURL}/', this.catApiUrl)
     .replace('{ItdApiURL}/', this.itdApiUrl)
     .replace('{ItpApiURL}/', this.itpApiUrl)
     .replace('{PbApiURL}/', this.pbApiUrl)
-    .replace('{DynamicApiURL}/', this.dynamicApiUrl);
+    .replace('{DynamicApiURL}/', this.dynamicApiUrl)
+    .replace('{provinceCode}', environment.PROVINCE_CODE);
 
     try {
       return this.http.get(new URL(url).href);

@@ -121,8 +121,8 @@ export class AutoFormProcess {
             preventEdit:
               typeof field.preventEdit == 'number' ? field.preventEdit : 0,
             regex: field.validateRegex
-              ? field.validateRegex
-              : field.code.toUpperCase(),
+              ? field.validateRegex : '',
+              // : field.code.toUpperCase(),
             maxSize: typeof field.maxSize == 'number' ? field.maxSize : null,
             minSize: typeof field.minSize == 'number' ? field.minSize : null,
             maxValue: field.maxValue ? field.maxValue : '',
