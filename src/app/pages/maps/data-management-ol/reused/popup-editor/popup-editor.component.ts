@@ -119,7 +119,8 @@ export class PopupEditorComponent implements OnInit {
   listStartPoint: any;
   listEndPoint: any;
 
-  companies: any[]=[];
+  companies: any[] = [];
+  hasOCRPopup: boolean = false;
 
   //#endregion
 
@@ -143,6 +144,12 @@ export class PopupEditorComponent implements OnInit {
   //#endregion
 
   //#region Event
+
+  handleOpenOCR() {
+    this.hasOCRPopup = !this.hasOCRPopup;
+    if (this.popupSize === this.POPUP_SIZE.MD)
+      this.popupSize = this.POPUP_SIZE.LG;
+  }
 
   handleSubmitCreate() {
     this.updateConnectionLineRequired();
@@ -205,7 +212,11 @@ export class PopupEditorComponent implements OnInit {
       this.onSubmit.emit(this._returnData);
     } else {
       this.isShowLoading = false;
-      AutoFormProcess.showFieldErrors(requirementData, this._toastrService, this._translateService);
+      AutoFormProcess.showFieldErrors(
+        requirementData,
+        this._toastrService,
+        this._translateService
+      );
     }
   }
 
@@ -355,7 +366,11 @@ export class PopupEditorComponent implements OnInit {
       this.onSave.emit(returnData);
     } else {
       this.isShowLoading = false;
-      AutoFormProcess.showFieldErrors(requirementData, this._toastrService, this._translateService);
+      AutoFormProcess.showFieldErrors(
+        requirementData,
+        this._toastrService,
+        this._translateService
+      );
     }
   }
 
@@ -368,7 +383,7 @@ export class PopupEditorComponent implements OnInit {
   }
 
   handleSyncDataFromEnterpriseDPI() {
-    this.loadData(1, "asc", "code", "");
+    this.loadData(1, 'asc', 'code', '');
     let code = this.basicInforData['Code'].value;
     if (this.isCreatePopup && !code) {
       this.confirmInputModalComponent.open('');
@@ -458,7 +473,11 @@ export class PopupEditorComponent implements OnInit {
           removeList
         );
       } else {
-        AutoFormProcess.showFieldErrors(requirementData, this._toastrService, this._translateService);
+        AutoFormProcess.showFieldErrors(
+          requirementData,
+          this._toastrService,
+          this._translateService
+        );
       }
     }
   }
@@ -485,25 +504,28 @@ export class PopupEditorComponent implements OnInit {
     );
   }
   loadData(page: number, sort: string, sortBy: string, searchKey: string) {
-      this.extendedDataService.getListPagingMinEntDPI(
-        page, sort, sortBy, searchKey
-      ).subscribe(rs => {
-        let result = rs as ApiReturnModel;
-        if (result.code == 0) {
-          let data = result.data as ListPagingModel;
-          this.companies = data.content.map(company => ({
-            code: company.code,
-            name: company.name
-          }));
-        } else {
-          if (!this._authService.checkInvalidResponse(result)) {
-            this._toastrService.error(result.message);
+    this.extendedDataService
+      .getListPagingMinEntDPI(page, sort, sortBy, searchKey)
+      .subscribe(
+        (rs) => {
+          let result = rs as ApiReturnModel;
+          if (result.code == 0) {
+            let data = result.data as ListPagingModel;
+            this.companies = data.content.map((company) => ({
+              code: company.code,
+              name: company.name,
+            }));
+          } else {
+            if (!this._authService.checkInvalidResponse(result)) {
+              this._toastrService.error(result.message);
+            }
           }
+        },
+        (error) => {
+          this._toastrService.error(error.message);
         }
-      }, error => {
-        this._toastrService.error(error.message);
-      });
-    }
+      );
+  }
 
   //#endregion
 

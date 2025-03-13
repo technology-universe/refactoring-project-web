@@ -1,0 +1,17 @@
+<div class="card flex justify-content-center">
+  <p-fileUpload
+    mode="basic"
+    chooseLabel="Tải file văn bản"
+    chooseIcon="pi pi-upload"
+    method="post"
+    name="file"
+    [multiple]="false"
+    [auto]="true"
+    [url]="DRT_API_URL + 'ocr'"
+    (onUpload)="onUpload($event)"
+  ></p-fileUpload>
+</div>
+<canvas id="canvas" #canvas style="border: 1px solid #ccc;"></canvas>
+<!-- <ng-container *ngFor="let documentData of listDocumentData">
+  <document-canvas [documentData]="documentData"></document-canvas
+></ng-container> -->

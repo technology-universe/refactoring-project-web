@@ -7,7 +7,8 @@
     maximize: !isMinimizePopup,
     expand: popupSize == POPUP_SIZE.LG && !isMinimizePopup,
     'top-right': position === 'top-right',
-    'top-left': position === 'top-left'
+    'top-left': position === 'top-left',
+    ocr: hasOCRPopup
   }"
 >
   <div class="card-header">
@@ -67,148 +68,162 @@
     </div>
   </div>
   <div class="card-body pr-0" [hidden]="isMinimizePopup">
-    <perfect-scrollbar class="scrollView" [config]="scrollbarConfig">
-      <div *ngIf="layerFields" class="popup-content">
-        <ng-container *ngIf="isValid()">
-          <div *ngFor="let fieldType of listFieldType">
-            <ng-container
-              *ngIf="
-                hasValueByFieldType(checkNotSharingFieldByObjType(fieldType))
-              "
-            >
-              <p class="title-group-data bg-title-basic p-2">
-                {{ fieldType?.name }}
-                <button
-                  class="btn btn-action"
-                  (click)="handleToggleInfor(fieldType)"
-                >
-                  <em
-                    *ngIf="fieldType?.show == '1'"
-                    class="mdi mdi-chevron-down"
-                  ></em>
-                  <em
-                    *ngIf="fieldType?.show == '0'"
-                    class="mdi mdi-chevron-left"
-                  ></em>
-                </button>
-              </p>
-              <div class="row">
+    <div [ngClass]="{ row: hasOCRPopup }">
+      <div [ngClass]="{ 'col-9': hasOCRPopup }">
+        <ng-container *ngIf="hasOCRPopup"><popup-ocr></popup-ocr></ng-container>
+      </div>
+      <div [ngClass]="{ 'col-3': hasOCRPopup }">
+        <perfect-scrollbar class="scrollView" [config]="scrollbarConfig">
+          <div *ngIf="layerFields" class="popup-content">
+            <ng-container *ngIf="isValid()">
+              <div *ngFor="let fieldType of listFieldType">
                 <ng-container
-                  *ngFor="
-                    let item of checkNotSharingFieldByObjType(fieldType)
-                      | keyvalue : orderBySeqNumber
+                  *ngIf="
+                    hasValueByFieldType(
+                      checkNotSharingFieldByObjType(fieldType)
+                    )
                   "
                 >
-                  <div
-                    [class]="popupSize === POPUP_SIZE.LG ? 'col-md-6' : ''"
-                    class="p-0 col-12"
-                    *ngIf="
-                      item.value.componentUi &&
-                      item.value.componentUi != 'TextView'
-                    "
-                    [hidden]="fieldType?.show == '0'"
-                  >
-                    <div
-                      class="row popup-row align-items-center"
-                      [hidden]="
-                        !checkConstraintFieldByAnother(
-                          item.value.parentCode,
-                          item.value.parentCondition
-                        )
+                  <p class="title-group-data bg-title-basic p-2">
+                    {{ fieldType?.name }}
+                    <button
+                      class="btn btn-action"
+                      (click)="handleToggleInfor(fieldType)"
+                    >
+                      <em
+                        *ngIf="fieldType?.show == '1'"
+                        class="mdi mdi-chevron-down"
+                      ></em>
+                      <em
+                        *ngIf="fieldType?.show == '0'"
+                        class="mdi mdi-chevron-left"
+                      ></em>
+                    </button>
+                  </p>
+                  <div class="row">
+                    <ng-container
+                      *ngFor="
+                        let item of checkNotSharingFieldByObjType(fieldType)
+                          | keyvalue : orderBySeqNumber
                       "
                     >
-                      <div class="col-5 p-1">
-                        <span class="popup-content-title">{{
-                          item.value.name
-                        }}</span
-                        ><span
-                          *ngIf="
-                            item.value.required === 1 ||
-                            item.value.required === 3
-                          "
-                          class="text-danger"
-                        >
-                          *</span
-                        >:
-                      </div>
-                      <div class="col-7 p-1">
-                        <textarea
-                          *ngIf="item.value.componentUi == 'TextArea'"
-                          [disabled]="
-                            !isCreatePopup && item.value.preventEdit == 1
-                          "
-                          [(ngModel)]="item.value.value"
-                          class="form-control mb-2"
-                          rows="4"
-                        ></textarea>
-                        <input
-                          *ngIf="
-                            item.value.componentUi == 'InputText' &&
-                            item.value.type === 'string'
-                          "
-                          [disabled]="
-                            !isCreatePopup && item.value.preventEdit == 1
-                          "
-                          [(ngModel)]="item.value.value"
-                          type="text"
-                          class="form-control mb-2"
-                        />
-                        <input
-                          *ngIf="
-                            item.value.componentUi == 'InputText' &&
-                            [
-                              'int',
-                              'long',
-                              'double',
-                              'float',
-                              'decimal'
-                            ].includes(item.value.type)
-                          "
-                          [disabled]="
-                            !isCreatePopup && item.value.preventEdit == 1
-                          "
-                          [ngModel]="item.value.value"
-                          (ngModelChange)="item.value.value = $event"
-                          type="text"
-                          class="form-control mb-2"
-                          [mask]="'separator'"
-                        />
-                        <input
-                          *ngIf="item.value.componentUi == 'Calendar(Date)'"
-                          [disabled]="
-                            !isCreatePopup && item.value.preventEdit == 1
-                          "
-                          [(ngModel)]="item.value.value"
-                          (keydown)="$event.preventDefault()"
-                          type="date"
-                          class="form-control mb-2 pt-0 pb-0"
-                        />
-                        <input
-                          *ngIf="item.value.componentUi == 'Calendar(Time)'"
-                          [disabled]="
-                            !isCreatePopup && item.value.preventEdit == 1
-                          "
-                          [(ngModel)]="item.value.value"
-                          (keydown)="$event.preventDefault()"
-                          type="time"
-                          class="form-control mb-2 pt-0 pb-0"
-                        />
-                        <input
-                          *ngIf="item.value.componentUi == 'Calendar(DateTime)'"
-                          [disabled]="
-                            !isCreatePopup && item.value.preventEdit == 1
-                          "
-                          [(ngModel)]="item.value.value"
-                          (keydown)="$event.preventDefault()"
-                          type="datetime-local"
-                          class="form-control mb-2 pt-0 pb-0"
-                        />
+                      <div
+                        [class]="
+                          popupSize === POPUP_SIZE.LG && !hasOCRPopup
+                            ? 'col-md-6'
+                            : ''
+                        "
+                        class="p-0 col-12"
+                        *ngIf="
+                          item.value.componentUi &&
+                          item.value.componentUi != 'TextView'
+                        "
+                        [hidden]="fieldType?.show == '0'"
+                      >
                         <div
-                          *ngIf="
-                            item.value.componentUi == 'Combobox(SingleChoice)'
+                          class="row popup-row align-items-center"
+                          [hidden]="
+                            !checkConstraintFieldByAnother(
+                              item.value.parentCode,
+                              item.value.parentCondition
+                            )
                           "
                         >
-                          <!-- <selecbox-single-choice
+                          <div class="col-5 p-1">
+                            <span class="popup-content-title">{{
+                              item.value.name
+                            }}</span
+                            ><span
+                              *ngIf="
+                                item.value.required === 1 ||
+                                item.value.required === 3
+                              "
+                              class="text-danger"
+                            >
+                              *</span
+                            >:
+                          </div>
+                          <div class="col-7 p-1">
+                            <textarea
+                              *ngIf="item.value.componentUi == 'TextArea'"
+                              [disabled]="
+                                !isCreatePopup && item.value.preventEdit == 1
+                              "
+                              [(ngModel)]="item.value.value"
+                              class="form-control mb-2"
+                              rows="4"
+                            ></textarea>
+                            <input
+                              *ngIf="
+                                item.value.componentUi == 'InputText' &&
+                                item.value.type === 'string'
+                              "
+                              [disabled]="
+                                !isCreatePopup && item.value.preventEdit == 1
+                              "
+                              [(ngModel)]="item.value.value"
+                              type="text"
+                              class="form-control mb-2"
+                            />
+                            <input
+                              *ngIf="
+                                item.value.componentUi == 'InputText' &&
+                                [
+                                  'int',
+                                  'long',
+                                  'double',
+                                  'float',
+                                  'decimal'
+                                ].includes(item.value.type)
+                              "
+                              [disabled]="
+                                !isCreatePopup && item.value.preventEdit == 1
+                              "
+                              [ngModel]="item.value.value"
+                              (ngModelChange)="item.value.value = $event"
+                              type="text"
+                              class="form-control mb-2"
+                              [mask]="'separator'"
+                            />
+                            <input
+                              *ngIf="item.value.componentUi == 'Calendar(Date)'"
+                              [disabled]="
+                                !isCreatePopup && item.value.preventEdit == 1
+                              "
+                              [(ngModel)]="item.value.value"
+                              (keydown)="$event.preventDefault()"
+                              type="date"
+                              class="form-control mb-2 pt-0 pb-0"
+                            />
+                            <input
+                              *ngIf="item.value.componentUi == 'Calendar(Time)'"
+                              [disabled]="
+                                !isCreatePopup && item.value.preventEdit == 1
+                              "
+                              [(ngModel)]="item.value.value"
+                              (keydown)="$event.preventDefault()"
+                              type="time"
+                              class="form-control mb-2 pt-0 pb-0"
+                            />
+                            <input
+                              *ngIf="
+                                item.value.componentUi == 'Calendar(DateTime)'
+                              "
+                              [disabled]="
+                                !isCreatePopup && item.value.preventEdit == 1
+                              "
+                              [(ngModel)]="item.value.value"
+                              (keydown)="$event.preventDefault()"
+                              type="datetime-local"
+                              class="form-control mb-2 pt-0 pb-0"
+                            />
+                            <div
+                              *ngIf="
+                                item.value.componentUi ==
+                                'Combobox(SingleChoice)'
+                              "
+                            >
+                              <!-- <selecbox-single-choice
                             [disabled]="
                               !isCreatePopup && item.value.preventEdit == 1
                             "
@@ -218,29 +233,30 @@
                             (onLoad)="item.value.dropdownData = $event"
                           >
                           </selecbox-single-choice> -->
-                          <auto-form-selectbox-w-search
-                            [disabled]="
-                              !isCreatePopup && item.value.preventEdit == 1
-                            "
-                            [apiUrl]="getApiUrlComponent(item)"
-                            [formData]="data"
-                            [field]="item.value"
-                            [parentCmbUI]="item.value.parentCmbUI"
-                            [currentValue]="item.value.value"
-                            [valueField]="item.value.valueField"
-                            [displayFields]="item.value.displayFields"
-                            [headerFields]="item.value.headerFields"
-                            (onLoad)="item.value.dropdownData = $event"
-                            (onSelectObject)="onSelect($event, item)"
-                          >
-                          </auto-form-selectbox-w-search>
-                        </div>
-                        <div
-                          *ngIf="
-                            item.value.componentUi == 'Combobox(MultiChoice)'
-                          "
-                        >
-                          <!-- <selecbox-multi-choice
+                              <auto-form-selectbox-w-search
+                                [disabled]="
+                                  !isCreatePopup && item.value.preventEdit == 1
+                                "
+                                [apiUrl]="getApiUrlComponent(item)"
+                                [formData]="data"
+                                [field]="item.value"
+                                [parentCmbUI]="item.value.parentCmbUI"
+                                [currentValue]="item.value.value"
+                                [valueField]="item.value.valueField"
+                                [displayFields]="item.value.displayFields"
+                                [headerFields]="item.value.headerFields"
+                                (onLoad)="item.value.dropdownData = $event"
+                                (onSelectObject)="onSelect($event, item)"
+                              >
+                              </auto-form-selectbox-w-search>
+                            </div>
+                            <div
+                              *ngIf="
+                                item.value.componentUi ==
+                                'Combobox(MultiChoice)'
+                              "
+                            >
+                              <!-- <selecbox-multi-choice
                             [disabled]="
                               !isCreatePopup && item.value.preventEdit == 1
                             "
@@ -249,352 +265,57 @@
                             (onSelect)="item.value.value = $event"
                           >
                           </selecbox-multi-choice> -->
-                          <auto-form-multi-choice
-                            [disabled]="
-                              !isCreatePopup && item.value.preventEdit == 1
+                              <auto-form-multi-choice
+                                [disabled]="
+                                  !isCreatePopup && item.value.preventEdit == 1
+                                "
+                                [searchId]="'searchForSelectMultiChoice'"
+                                [apiUrl]="getApiUrlComponent(item)"
+                                [formData]="data"
+                                [parentCmbUI]="item.value.parentCmbUI"
+                                [currentValue]="item.value.value"
+                                [valueField]="item.value.valueField"
+                                [filterFields]="item.value.filterFields"
+                                [displayFields]="item.value.displayFields"
+                                [headerFields]="item.value.headerFields"
+                                (onSelect)="item.value.value = $event"
+                                (onSelectObject)="item.value.objects = $event"
+                              >
+                              </auto-form-multi-choice>
+                            </div>
+                          </div>
+                          <div
+                            *ngIf="
+                              validate(
+                                item.value.regex,
+                                item.value.value,
+                                item.value.maxSize,
+                                item.value.minSize,
+                                item.value.maxValue,
+                                item.value.minValue
+                              )
                             "
-                            [searchId]="'searchForSelectMultiChoice'"
-                            [apiUrl]="getApiUrlComponent(item)"
-                            [formData]="data"
-                            [parentCmbUI]="item.value.parentCmbUI"
-                            [currentValue]="item.value.value"
-                            [valueField]="item.value.valueField"
-                            [filterFields]="item.value.filterFields"
-                            [displayFields]="item.value.displayFields"
-                            [headerFields]="item.value.headerFields"
-                            (onSelect)="item.value.value = $event"
-                            (onSelectObject)="item.value.objects = $event"
+                            class="error-status"
                           >
-                          </auto-form-multi-choice>
+                            {{ item.value.name }}
+                            {{
+                              validate(
+                                item.value.regex,
+                                item.value.value,
+                                item.value.maxSize,
+                                item.value.minSize,
+                                item.value.maxValue,
+                                item.value.minValue
+                              )
+                            }}
+                          </div>
                         </div>
                       </div>
-                      <div
-                        *ngIf="
-                          validate(
-                            item.value.regex,
-                            item.value.value,
-                            item.value.maxSize,
-                            item.value.minSize,
-                            item.value.maxValue,
-                            item.value.minValue
-                          )
-                        "
-                        class="error-status"
-                      >
-                        {{ item.value.name }}
-                        {{
-                          validate(
-                            item.value.regex,
-                            item.value.value,
-                            item.value.maxSize,
-                            item.value.minSize,
-                            item.value.maxValue,
-                            item.value.minValue
-                          )
-                        }}
-                      </div>
-                    </div>
+                    </ng-container>
                   </div>
                 </ng-container>
               </div>
-            </ng-container>
-          </div>
-          <div
-            *ngIf="
-              (!isCreatePopup && data?.shape?.type === 'Point') ||
-              (isCreatePopup &&
-                editedLongitude &&
-                editedLatitude &&
-                shapeType === 'Point')
-            "
-          >
-            <!-- Check thêm type approve only Point -->
-            <div class="row popup-row align-items-center">
-              <div class="col-5 p-1">
-                <span class="popup-content-title">{{
-                  'popup-editor-coordinates_lon' | translate
-                }}</span
-                ><span class="text-danger"> *</span>:
-              </div>
-              <div class="col-7 p-1">
-                <input
-                  type="text"
-                  [(ngModel)]="editedLongitude"
-                  class="form-control mb-2"
-                  [readOnly]="isCreatePopup"
-                />
-                <div *ngIf="!editedLongitude" class="error-status ml-0">
-                  {{ 'validate-longitude_require' | translate }}
-                </div>
-                <div
-                  *ngIf="
-                    editedLongitude && !isValidCoordinates(editedLongitude)
-                  "
-                  class="error-status ml-0"
-                >
-                  {{ 'validate-longitude_invalid' | translate }}
-                </div>
-              </div>
-            </div>
-
-            <div class="row popup-row align-items-center">
-              <div class="col-5 p-1">
-                <span class="popup-content-title">{{
-                  'popup-editor-coordinates_lat' | translate
-                }}</span
-                ><span class="text-danger"> *</span>:
-              </div>
-              <div class="col-7 p-1">
-                <input
-                  type="text"
-                  [(ngModel)]="editedLatitude"
-                  class="form-control mb-2"
-                  [readOnly]="isCreatePopup"
-                />
-                <div *ngIf="!editedLatitude" class="error-status ml-0">
-                  {{ 'validate-latitude_require' | translate }}
-                </div>
-                <div
-                  *ngIf="editedLatitude && !isValidCoordinates(editedLatitude)"
-                  class="error-status ml-0"
-                >
-                  {{ 'validate-latitude_invalid' | translate }}
-                </div>
-              </div>
-            </div>
-            <p
-              *ngIf="!isCreatePopup"
-              class="popup-content-noti text-primary p-1"
-            >
-              {{ 'popup-editor-coordinates_recommend' | translate }}
-            </p>
-          </div>
-        </ng-container>
-
-        <ng-container *ngIf="!isValid()">
-          <p class="title-group-data bg-title-basic p-2">
-            {{ 'popup-data-title_basic' | translate }}
-            <button class="btn btn-action" (click)="handleToggleBasicInfor()">
-              <em *ngIf="isShowBasicInfor" class="mdi mdi-chevron-down"></em>
-              <em *ngIf="!isShowBasicInfor" class="mdi mdi-chevron-left"></em>
-            </button>
-            <span class="text-right">
-              <button
-                *ngIf="isEnt"
-                (click)="handleSyncDataFromEnterpriseDPI()"
-                class="btn btn-primary btn-rounded float-right p-1"
-                title="{{ 'popup-editor-sync_enterprise_DPI' | translate }}"
-              >
-                <em class="mdi mdi-sync"></em>
-              </button>
-            </span>
-          </p>
-          <div [hidden]="!isShowBasicInfor">
-            <div class="row">
-              <ng-container
-                *ngFor="
-                  let item of basicInforData | keyvalue : orderBySeqNumber;
-                  let i = index
-                "
-              >
-                <div
-                  [class]="popupSize === POPUP_SIZE.LG ? 'col-md-6' : ''"
-                  class="p-0 col-12"
-                  *ngIf="
-                    item.value.componentUi &&
-                    item.value.componentUi != 'TextView'
-                  "
-                >
-                  <div
-                    class="row popup-row align-items-center"
-                    [hidden]="
-                      !checkConstraintFieldByAnother(
-                        item.value.parentCode,
-                        item.value.parentCondition
-                      )
-                    "
-                  >
-                    <div class="col-5 p-1">
-                      <span class="popup-content-title">{{
-                        item.value.name
-                      }}</span
-                      ><span
-                        *ngIf="
-                          item.value.required === 1 || item.value.required === 3
-                        "
-                        class="text-danger"
-                      >
-                        *</span
-                      >:
-                    </div>
-                    <div class="col-7 p-1">
-                      <textarea
-                        *ngIf="item.value.componentUi == 'TextArea'"
-                        [disabled]="
-                          !isCreatePopup && item.value.preventEdit == 1
-                        "
-                        [(ngModel)]="item.value.value"
-                        class="form-control mb-2"
-                        rows="4"
-                      ></textarea>
-                      <input
-                        *ngIf="
-                          item.value.componentUi == 'InputText' &&
-                          item.value.type === 'string'
-                        "
-                        [disabled]="
-                          !isCreatePopup && item.value.preventEdit == 1
-                        "
-                        [(ngModel)]="item.value.value"
-                        type="text"
-                        class="form-control mb-2"
-                      />
-                      <input
-                        *ngIf="
-                          item.value.componentUi == 'InputText' &&
-                          [
-                            'int',
-                            'long',
-                            'double',
-                            'float',
-                            'decimal'
-                          ].includes(item.value.type)
-                        "
-                        [disabled]="
-                          !isCreatePopup && item.value.preventEdit == 1
-                        "
-                        [ngModel]="item.value.value"
-                        (ngModelChange)="item.value.value = $event"
-                        type="text"
-                        class="form-control mb-2"
-                        [mask]="'separator'"
-                      />
-                      <input
-                        *ngIf="item.value.componentUi == 'Calendar(Date)'"
-                        [disabled]="
-                          !isCreatePopup && item.value.preventEdit == 1
-                        "
-                        [(ngModel)]="item.value.value"
-                        (keydown)="$event.preventDefault()"
-                        type="date"
-                        class="form-control mb-2 pt-0 pb-0"
-                      />
-                      <input
-                        *ngIf="item.value.componentUi == 'Calendar(Time)'"
-                        [disabled]="
-                          !isCreatePopup && item.value.preventEdit == 1
-                        "
-                        [(ngModel)]="item.value.value"
-                        (keydown)="$event.preventDefault()"
-                        type="time"
-                        class="form-control mb-2 pt-0 pb-0"
-                      />
-                      <input
-                        *ngIf="item.value.componentUi == 'Calendar(DateTime)'"
-                        [disabled]="
-                          !isCreatePopup && item.value.preventEdit == 1
-                        "
-                        [(ngModel)]="item.value.value"
-                        (keydown)="$event.preventDefault()"
-                        type="datetime-local"
-                        class="form-control mb-2 pt-0 pb-0"
-                      />
-                      <div
-                        *ngIf="
-                          item.value.componentUi == 'Combobox(SingleChoice)'
-                        "
-                      >
-                        <!-- <selecbox-single-choice
-                          [disabled]="
-                            !isCreatePopup && item.value.preventEdit == 1
-                          "
-                          [apiUrl]="getApiUrlComponent(item)"
-                          [currentValue]="item.value.value"
-                          (onSelect)="item.value.value = $event"
-                          (onLoad)="item.value.dropdownData = $event"
-                        >
-                        </selecbox-single-choice> -->
-                        <auto-form-selectbox-w-search
-                          [disabled]="
-                            !isCreatePopup && item.value.preventEdit == 1
-                          "
-                          [apiUrl]="getApiUrlComponent(item)"
-                          [formData]="data"
-                          [field]="item.value"
-                          [parentCmbUI]="item.value.parentCmbUI"
-                          [currentValue]="item.value.value"
-                          [valueField]="item.value.valueField"
-                          [displayFields]="item.value.displayFields"
-                          [headerFields]="item.value.headerFields"
-                          (onLoad)="item.value.dropdownData = $event"
-                          (onSelectObject)="onSelect($event, item)"
-                        >
-                        </auto-form-selectbox-w-search>
-                      </div>
-                      <div
-                        *ngIf="
-                          item.value.componentUi == 'Combobox(MultiChoice)'
-                        "
-                      >
-                        <!-- <selecbox-multi-choice
-                          [disabled]="
-                            !isCreatePopup && item.value.preventEdit == 1
-                          "
-                          [apiUrl]="getApiUrlComponent(item)"
-                          [currentValue]="item.value.value"
-                          (onSelect)="item.value.value = $event"
-                        >
-                        </selecbox-multi-choice> -->
-                        <auto-form-multi-choice
-                          [disabled]="
-                            !isCreatePopup && item.value.preventEdit == 1
-                          "
-                          [searchId]="'searchForSelectMultiChoice'"
-                          [apiUrl]="getApiUrlComponent(item)"
-                          [formData]="data"
-                          [parentCmbUI]="item.value.parentCmbUI"
-                          [currentValue]="item.value.value"
-                          [valueField]="item.value.valueField"
-                          [filterFields]="item.value.filterFields"
-                          [displayFields]="item.value.displayFields"
-                          [headerFields]="item.value.headerFields"
-                          (onSelect)="item.value.value = $event"
-                          (onSelectObject)="item.value.objects = $event"
-                        >
-                        </auto-form-multi-choice>
-                      </div>
-                    </div>
-                    <div
-                      *ngIf="
-                        validate(
-                          item.value.regex,
-                          item.value.value,
-                          item.value.maxSize,
-                          item.value.minSize,
-                          item.value.maxValue,
-                          item.value.minValue
-                        )
-                      "
-                      class="error-status"
-                    >
-                      {{ item.value.name }}
-                      {{
-                        validate(
-                          item.value.regex,
-                          item.value.value,
-                          item.value.maxSize,
-                          item.value.minSize,
-                          item.value.maxValue,
-                          item.value.minValue
-                        )
-                      }}
-                    </div>
-                  </div>
-                </div>
-              </ng-container>
               <div
-                [class]="popupSize === POPUP_SIZE.LG ? 'col-md-6' : ''"
-                class="p-0 col-12"
                 *ngIf="
                   (!isCreatePopup && data?.shape?.type === 'Point') ||
                   (isCreatePopup &&
@@ -666,130 +387,465 @@
                   {{ 'popup-editor-coordinates_recommend' | translate }}
                 </p>
               </div>
-            </div>
-          </div>
-          <p class="title-group-data bg-title-detail p-2">
-            {{ 'popup-data-title_detail' | translate }}
-            <button class="btn btn-action" (click)="handleToggleDetailInfor()">
-              <em *ngIf="isShowDetailInfor" class="mdi mdi-chevron-down"></em>
-              <em *ngIf="!isShowDetailInfor" class="mdi mdi-chevron-left"></em>
-            </button>
-          </p>
-          <div [hidden]="!isShowDetailInfor">
-            <div class="row">
-              <ng-container
-                *ngFor="
-                  let item of detailInforData | keyvalue : orderBySeqNumber
-                "
-              >
-                <div
-                  [class]="popupSize === POPUP_SIZE.LG ? 'col-md-6' : ''"
-                  class="p-0 col-12"
-                  *ngIf="
-                    item.value.componentUi &&
-                    item.value.componentUi != 'TextView'
-                  "
+            </ng-container>
+
+            <ng-container *ngIf="!isValid()">
+              <p class="title-group-data bg-title-basic p-2">
+                {{ 'popup-data-title_basic' | translate }}
+                <button
+                  class="btn btn-action"
+                  (click)="handleToggleBasicInfor()"
                 >
-                  <div
-                    class="row popup-row align-items-center"
-                    [hidden]="
-                      !checkConstraintFieldByAnother(
-                        item.value.parentCode,
-                        item.value.parentCondition
-                      )
+                  <em
+                    *ngIf="isShowBasicInfor"
+                    class="mdi mdi-chevron-down"
+                  ></em>
+                  <em
+                    *ngIf="!isShowBasicInfor"
+                    class="mdi mdi-chevron-left"
+                  ></em>
+                </button>
+                <span class="text-right">
+                  <button
+                    *ngIf="isEnt"
+                    (click)="handleSyncDataFromEnterpriseDPI()"
+                    class="btn btn-primary btn-rounded float-right p-1"
+                    title="{{ 'popup-editor-sync_enterprise_DPI' | translate }}"
+                  >
+                    <em class="mdi mdi-sync"></em>
+                  </button>
+                </span>
+              </p>
+              <div [hidden]="!isShowBasicInfor">
+                <div class="row">
+                  <ng-container
+                    *ngFor="
+                      let item of basicInforData | keyvalue : orderBySeqNumber;
+                      let i = index
                     "
                   >
-                    <div class="col-5 p-1">
-                      <span class="popup-content-title">{{
-                        item.value.name
-                      }}</span
-                      ><span
-                        *ngIf="
-                          item.value.required === 1 || item.value.required === 3
-                        "
-                        class="text-danger"
-                      >
-                        *</span
-                      >:
-                    </div>
-                    <div class="col-7 p-1">
-                      <textarea
-                        *ngIf="item.value.componentUi == 'TextArea'"
-                        [disabled]="
-                          !isCreatePopup && item.value.preventEdit == 1
-                        "
-                        [(ngModel)]="item.value.value"
-                        class="form-control mb-2"
-                        rows="4"
-                      ></textarea>
-                      <input
-                        *ngIf="
-                          item.value.componentUi == 'InputText' &&
-                          item.value.type === 'string'
-                        "
-                        [disabled]="
-                          !isCreatePopup && item.value.preventEdit == 1
-                        "
-                        [(ngModel)]="item.value.value"
-                        type="text"
-                        class="form-control mb-2"
-                      />
-                      <input
-                        *ngIf="
-                          item.value.componentUi == 'InputText' &&
-                          [
-                            'int',
-                            'long',
-                            'double',
-                            'float',
-                            'decimal'
-                          ].includes(item.value.type)
-                        "
-                        [disabled]="
-                          !isCreatePopup && item.value.preventEdit == 1
-                        "
-                        [ngModel]="item.value.value"
-                        (ngModelChange)="item.value.value = $event"
-                        type="text"
-                        class="form-control mb-2"
-                        [mask]="'separator'"
-                      />
-                      <input
-                        *ngIf="item.value.componentUi == 'Calendar(Date)'"
-                        [disabled]="
-                          !isCreatePopup && item.value.preventEdit == 1
-                        "
-                        [(ngModel)]="item.value.value"
-                        (keydown)="$event.preventDefault()"
-                        type="date"
-                        class="form-control mb-2 pt-0 pb-0"
-                      />
-                      <input
-                        *ngIf="item.value.componentUi == 'Calendar(Time)'"
-                        [disabled]="
-                          !isCreatePopup && item.value.preventEdit == 1
-                        "
-                        [(ngModel)]="item.value.value"
-                        (keydown)="$event.preventDefault()"
-                        type="time"
-                        class="form-control mb-2 pt-0 pb-0"
-                      />
-                      <input
-                        *ngIf="item.value.componentUi == 'Calendar(DateTime)'"
-                        [disabled]="
-                          !isCreatePopup && item.value.preventEdit == 1
-                        "
-                        [(ngModel)]="item.value.value"
-                        (keydown)="$event.preventDefault()"
-                        type="datetime-local"
-                        class="form-control mb-2 pt-0 pb-0"
-                      />
+                    <div
+                      [class]="
+                        popupSize === POPUP_SIZE.LG && !hasOCRPopup
+                          ? 'col-md-6'
+                          : ''
+                      "
+                      class="p-0 col-12"
+                      *ngIf="
+                        item.value.componentUi &&
+                        item.value.componentUi != 'TextView'
+                      "
+                    >
                       <div
-                        *ngIf="
-                          item.value.componentUi == 'Combobox(SingleChoice)'
+                        class="row popup-row align-items-center"
+                        [hidden]="
+                          !checkConstraintFieldByAnother(
+                            item.value.parentCode,
+                            item.value.parentCondition
+                          )
                         "
                       >
-                        <!-- <selecbox-single-choice
+                        <div class="col-5 p-1">
+                          <span class="popup-content-title">{{
+                            item.value.name
+                          }}</span
+                          ><span
+                            *ngIf="
+                              item.value.required === 1 ||
+                              item.value.required === 3
+                            "
+                            class="text-danger"
+                          >
+                            *</span
+                          >:
+                        </div>
+                        <div class="col-7 p-1">
+                          <textarea
+                            *ngIf="item.value.componentUi == 'TextArea'"
+                            [disabled]="
+                              !isCreatePopup && item.value.preventEdit == 1
+                            "
+                            [(ngModel)]="item.value.value"
+                            class="form-control mb-2"
+                            rows="4"
+                          ></textarea>
+                          <input
+                            *ngIf="
+                              item.value.componentUi == 'InputText' &&
+                              item.value.type === 'string'
+                            "
+                            [disabled]="
+                              !isCreatePopup && item.value.preventEdit == 1
+                            "
+                            [(ngModel)]="item.value.value"
+                            type="text"
+                            class="form-control mb-2"
+                          />
+                          <input
+                            *ngIf="
+                              item.value.componentUi == 'InputText' &&
+                              [
+                                'int',
+                                'long',
+                                'double',
+                                'float',
+                                'decimal'
+                              ].includes(item.value.type)
+                            "
+                            [disabled]="
+                              !isCreatePopup && item.value.preventEdit == 1
+                            "
+                            [ngModel]="item.value.value"
+                            (ngModelChange)="item.value.value = $event"
+                            type="text"
+                            class="form-control mb-2"
+                            [mask]="'separator'"
+                          />
+                          <input
+                            *ngIf="item.value.componentUi == 'Calendar(Date)'"
+                            [disabled]="
+                              !isCreatePopup && item.value.preventEdit == 1
+                            "
+                            [(ngModel)]="item.value.value"
+                            (keydown)="$event.preventDefault()"
+                            type="date"
+                            class="form-control mb-2 pt-0 pb-0"
+                          />
+                          <input
+                            *ngIf="item.value.componentUi == 'Calendar(Time)'"
+                            [disabled]="
+                              !isCreatePopup && item.value.preventEdit == 1
+                            "
+                            [(ngModel)]="item.value.value"
+                            (keydown)="$event.preventDefault()"
+                            type="time"
+                            class="form-control mb-2 pt-0 pb-0"
+                          />
+                          <input
+                            *ngIf="
+                              item.value.componentUi == 'Calendar(DateTime)'
+                            "
+                            [disabled]="
+                              !isCreatePopup && item.value.preventEdit == 1
+                            "
+                            [(ngModel)]="item.value.value"
+                            (keydown)="$event.preventDefault()"
+                            type="datetime-local"
+                            class="form-control mb-2 pt-0 pb-0"
+                          />
+                          <div
+                            *ngIf="
+                              item.value.componentUi == 'Combobox(SingleChoice)'
+                            "
+                          >
+                            <!-- <selecbox-single-choice
+                          [disabled]="
+                            !isCreatePopup && item.value.preventEdit == 1
+                          "
+                          [apiUrl]="getApiUrlComponent(item)"
+                          [currentValue]="item.value.value"
+                          (onSelect)="item.value.value = $event"
+                          (onLoad)="item.value.dropdownData = $event"
+                        >
+                        </selecbox-single-choice> -->
+                            <auto-form-selectbox-w-search
+                              [disabled]="
+                                !isCreatePopup && item.value.preventEdit == 1
+                              "
+                              [apiUrl]="getApiUrlComponent(item)"
+                              [formData]="data"
+                              [field]="item.value"
+                              [parentCmbUI]="item.value.parentCmbUI"
+                              [currentValue]="item.value.value"
+                              [valueField]="item.value.valueField"
+                              [displayFields]="item.value.displayFields"
+                              [headerFields]="item.value.headerFields"
+                              (onLoad)="item.value.dropdownData = $event"
+                              (onSelectObject)="onSelect($event, item)"
+                            >
+                            </auto-form-selectbox-w-search>
+                          </div>
+                          <div
+                            *ngIf="
+                              item.value.componentUi == 'Combobox(MultiChoice)'
+                            "
+                          >
+                            <!-- <selecbox-multi-choice
+                          [disabled]="
+                            !isCreatePopup && item.value.preventEdit == 1
+                          "
+                          [apiUrl]="getApiUrlComponent(item)"
+                          [currentValue]="item.value.value"
+                          (onSelect)="item.value.value = $event"
+                        >
+                        </selecbox-multi-choice> -->
+                            <auto-form-multi-choice
+                              [disabled]="
+                                !isCreatePopup && item.value.preventEdit == 1
+                              "
+                              [searchId]="'searchForSelectMultiChoice'"
+                              [apiUrl]="getApiUrlComponent(item)"
+                              [formData]="data"
+                              [parentCmbUI]="item.value.parentCmbUI"
+                              [currentValue]="item.value.value"
+                              [valueField]="item.value.valueField"
+                              [filterFields]="item.value.filterFields"
+                              [displayFields]="item.value.displayFields"
+                              [headerFields]="item.value.headerFields"
+                              (onSelect)="item.value.value = $event"
+                              (onSelectObject)="item.value.objects = $event"
+                            >
+                            </auto-form-multi-choice>
+                          </div>
+                        </div>
+                        <div
+                          *ngIf="
+                            validate(
+                              item.value.regex,
+                              item.value.value,
+                              item.value.maxSize,
+                              item.value.minSize,
+                              item.value.maxValue,
+                              item.value.minValue
+                            )
+                          "
+                          class="error-status"
+                        >
+                          {{ item.value.name }}
+                          {{
+                            validate(
+                              item.value.regex,
+                              item.value.value,
+                              item.value.maxSize,
+                              item.value.minSize,
+                              item.value.maxValue,
+                              item.value.minValue
+                            )
+                          }}
+                        </div>
+                      </div>
+                    </div>
+                  </ng-container>
+                  <div
+                    [class]="
+                      popupSize === POPUP_SIZE.LG && !hasOCRPopup
+                        ? 'col-md-6'
+                        : ''
+                    "
+                    class="p-0 col-12"
+                    *ngIf="
+                      (!isCreatePopup && data?.shape?.type === 'Point') ||
+                      (isCreatePopup &&
+                        editedLongitude &&
+                        editedLatitude &&
+                        shapeType === 'Point')
+                    "
+                  >
+                    <!-- Check thêm type approve only Point -->
+                    <div class="row popup-row align-items-center">
+                      <div class="col-5 p-1">
+                        <span class="popup-content-title">{{
+                          'popup-editor-coordinates_lon' | translate
+                        }}</span
+                        ><span class="text-danger"> *</span>:
+                      </div>
+                      <div class="col-7 p-1">
+                        <input
+                          type="text"
+                          [(ngModel)]="editedLongitude"
+                          class="form-control mb-2"
+                          [readOnly]="isCreatePopup"
+                        />
+                        <div *ngIf="!editedLongitude" class="error-status ml-0">
+                          {{ 'validate-longitude_require' | translate }}
+                        </div>
+                        <div
+                          *ngIf="
+                            editedLongitude &&
+                            !isValidCoordinates(editedLongitude)
+                          "
+                          class="error-status ml-0"
+                        >
+                          {{ 'validate-longitude_invalid' | translate }}
+                        </div>
+                      </div>
+                    </div>
+
+                    <div class="row popup-row align-items-center">
+                      <div class="col-5 p-1">
+                        <span class="popup-content-title">{{
+                          'popup-editor-coordinates_lat' | translate
+                        }}</span
+                        ><span class="text-danger"> *</span>:
+                      </div>
+                      <div class="col-7 p-1">
+                        <input
+                          type="text"
+                          [(ngModel)]="editedLatitude"
+                          class="form-control mb-2"
+                          [readOnly]="isCreatePopup"
+                        />
+                        <div *ngIf="!editedLatitude" class="error-status ml-0">
+                          {{ 'validate-latitude_require' | translate }}
+                        </div>
+                        <div
+                          *ngIf="
+                            editedLatitude &&
+                            !isValidCoordinates(editedLatitude)
+                          "
+                          class="error-status ml-0"
+                        >
+                          {{ 'validate-latitude_invalid' | translate }}
+                        </div>
+                      </div>
+                    </div>
+                    <p
+                      *ngIf="!isCreatePopup"
+                      class="popup-content-noti text-primary p-1"
+                    >
+                      {{ 'popup-editor-coordinates_recommend' | translate }}
+                    </p>
+                  </div>
+                </div>
+              </div>
+              <p class="title-group-data bg-title-detail p-2">
+                {{ 'popup-data-title_detail' | translate }}
+                <button
+                  class="btn btn-action"
+                  (click)="handleToggleDetailInfor()"
+                >
+                  <em
+                    *ngIf="isShowDetailInfor"
+                    class="mdi mdi-chevron-down"
+                  ></em>
+                  <em
+                    *ngIf="!isShowDetailInfor"
+                    class="mdi mdi-chevron-left"
+                  ></em>
+                </button>
+              </p>
+              <div [hidden]="!isShowDetailInfor">
+                <div class="row">
+                  <ng-container
+                    *ngFor="
+                      let item of detailInforData | keyvalue : orderBySeqNumber
+                    "
+                  >
+                    <div
+                      [class]="
+                        popupSize === POPUP_SIZE.LG && !hasOCRPopup
+                          ? 'col-md-6'
+                          : ''
+                      "
+                      class="p-0 col-12"
+                      *ngIf="
+                        item.value.componentUi &&
+                        item.value.componentUi != 'TextView'
+                      "
+                    >
+                      <div
+                        class="row popup-row align-items-center"
+                        [hidden]="
+                          !checkConstraintFieldByAnother(
+                            item.value.parentCode,
+                            item.value.parentCondition
+                          )
+                        "
+                      >
+                        <div class="col-5 p-1">
+                          <span class="popup-content-title">{{
+                            item.value.name
+                          }}</span
+                          ><span
+                            *ngIf="
+                              item.value.required === 1 ||
+                              item.value.required === 3
+                            "
+                            class="text-danger"
+                          >
+                            *</span
+                          >:
+                        </div>
+                        <div class="col-7 p-1">
+                          <textarea
+                            *ngIf="item.value.componentUi == 'TextArea'"
+                            [disabled]="
+                              !isCreatePopup && item.value.preventEdit == 1
+                            "
+                            [(ngModel)]="item.value.value"
+                            class="form-control mb-2"
+                            rows="4"
+                          ></textarea>
+                          <input
+                            *ngIf="
+                              item.value.componentUi == 'InputText' &&
+                              item.value.type === 'string'
+                            "
+                            [disabled]="
+                              !isCreatePopup && item.value.preventEdit == 1
+                            "
+                            [(ngModel)]="item.value.value"
+                            type="text"
+                            class="form-control mb-2"
+                          />
+                          <input
+                            *ngIf="
+                              item.value.componentUi == 'InputText' &&
+                              [
+                                'int',
+                                'long',
+                                'double',
+                                'float',
+                                'decimal'
+                              ].includes(item.value.type)
+                            "
+                            [disabled]="
+                              !isCreatePopup && item.value.preventEdit == 1
+                            "
+                            [ngModel]="item.value.value"
+                            (ngModelChange)="item.value.value = $event"
+                            type="text"
+                            class="form-control mb-2"
+                            [mask]="'separator'"
+                          />
+                          <input
+                            *ngIf="item.value.componentUi == 'Calendar(Date)'"
+                            [disabled]="
+                              !isCreatePopup && item.value.preventEdit == 1
+                            "
+                            [(ngModel)]="item.value.value"
+                            (keydown)="$event.preventDefault()"
+                            type="date"
+                            class="form-control mb-2 pt-0 pb-0"
+                          />
+                          <input
+                            *ngIf="item.value.componentUi == 'Calendar(Time)'"
+                            [disabled]="
+                              !isCreatePopup && item.value.preventEdit == 1
+                            "
+                            [(ngModel)]="item.value.value"
+                            (keydown)="$event.preventDefault()"
+                            type="time"
+                            class="form-control mb-2 pt-0 pb-0"
+                          />
+                          <input
+                            *ngIf="
+                              item.value.componentUi == 'Calendar(DateTime)'
+                            "
+                            [disabled]="
+                              !isCreatePopup && item.value.preventEdit == 1
+                            "
+                            [(ngModel)]="item.value.value"
+                            (keydown)="$event.preventDefault()"
+                            type="datetime-local"
+                            class="form-control mb-2 pt-0 pb-0"
+                          />
+                          <div
+                            *ngIf="
+                              item.value.componentUi == 'Combobox(SingleChoice)'
+                            "
+                          >
+                            <!-- <selecbox-single-choice
                           [disabled]="
                             !isCreatePopup && item.value.preventEdit == 1
                           "
@@ -799,30 +855,31 @@
                           (onLoad)="item.value.dropdownData = $event"
                         >
                         </selecbox-single-choice> -->
-                        <auto-form-selectbox-w-search
-                          [disabled]="
-                            !isCreatePopup && item.value.preventEdit == 1
-                          "
-                          [apiUrl]="getApiUrlComponent(item)"
-                          [formData]="data"
-                          [field]="item.value"
-                          [parentCmbUI]="item.value.parentCmbUI"
-                          [currentValue]="item.value.value"
-                          [valueField]="item.value.valueField"
-                          [displayFields]="item.value.displayFields"
-                          [headerFields]="item.value.headerFields"
-                          (onLoad)="item.value.dropdownData = $event"
-                          (onSelectObject)="onSelect($event, item)"
-                        >
-                        </auto-form-selectbox-w-search>
-                      </div>
-                      <div
-                        *ngIf="
-                          item.value.componentUi == 'Combobox(MultiChoice)' &&
-                          item.value.code != 'ElectricPoles'
-                        "
-                      >
-                        <!-- <selecbox-multi-choice
+                            <auto-form-selectbox-w-search
+                              [disabled]="
+                                !isCreatePopup && item.value.preventEdit == 1
+                              "
+                              [apiUrl]="getApiUrlComponent(item)"
+                              [formData]="data"
+                              [field]="item.value"
+                              [parentCmbUI]="item.value.parentCmbUI"
+                              [currentValue]="item.value.value"
+                              [valueField]="item.value.valueField"
+                              [displayFields]="item.value.displayFields"
+                              [headerFields]="item.value.headerFields"
+                              (onLoad)="item.value.dropdownData = $event"
+                              (onSelectObject)="onSelect($event, item)"
+                            >
+                            </auto-form-selectbox-w-search>
+                          </div>
+                          <div
+                            *ngIf="
+                              item.value.componentUi ==
+                                'Combobox(MultiChoice)' &&
+                              item.value.code != 'ElectricPoles'
+                            "
+                          >
+                            <!-- <selecbox-multi-choice
                           [disabled]="
                             !isCreatePopup && item.value.preventEdit == 1
                           "
@@ -831,72 +888,77 @@
                           (onSelect)="item.value.value = $event"
                         >
                         </selecbox-multi-choice> -->
-                        <auto-form-multi-choice
-                          [disabled]="
-                            !isCreatePopup && item.value.preventEdit == 1
-                          "
-                          [searchId]="'searchForSelectMultiChoice'"
-                          [apiUrl]="getApiUrlComponent(item)"
-                          [formData]="data"
-                          [parentCmbUI]="item.value.parentCmbUI"
-                          [currentValue]="item.value.value"
-                          [valueField]="item.value.valueField"
-                          [filterFields]="item.value.filterFields"
-                          [displayFields]="item.value.displayFields"
-                          [headerFields]="item.value.headerFields"
-                          (onSelect)="item.value.value = $event"
-                          (onSelectObject)="item.value.objects = $event"
-                        >
-                        </auto-form-multi-choice>
-                      </div>
-                      <input
-                        *ngIf="item.value.componentUi == 'Buttons'"
-                        (click)="handleClickButton(item)"
-                        type="button"
-                        class="form-control mb-2 pt-0 pb-0"
-                        placeholder="..."
-                      />
-                      <div
-                        *ngIf="
-                          validate(
-                            item.value.regex,
-                            item.value.value,
-                            item.value.maxSize,
-                            item.value.minSize,
-                            item.value.maxValue,
-                            item.value.minValue
-                          )
-                        "
-                        class="error-status"
-                      >
-                        {{ item.value.name }}
-                        {{
-                          validate(
-                            item.value.regex,
-                            item.value.value,
-                            item.value.maxSize,
-                            item.value.minSize,
-                            item.value.maxValue,
-                            item.value.minValue
-                          )
-                        }}
+                            <auto-form-multi-choice
+                              [disabled]="
+                                !isCreatePopup && item.value.preventEdit == 1
+                              "
+                              [searchId]="'searchForSelectMultiChoice'"
+                              [apiUrl]="getApiUrlComponent(item)"
+                              [formData]="data"
+                              [parentCmbUI]="item.value.parentCmbUI"
+                              [currentValue]="item.value.value"
+                              [valueField]="item.value.valueField"
+                              [filterFields]="item.value.filterFields"
+                              [displayFields]="item.value.displayFields"
+                              [headerFields]="item.value.headerFields"
+                              (onSelect)="item.value.value = $event"
+                              (onSelectObject)="item.value.objects = $event"
+                            >
+                            </auto-form-multi-choice>
+                          </div>
+                          <input
+                            *ngIf="item.value.componentUi == 'Buttons'"
+                            (click)="handleClickButton(item)"
+                            type="button"
+                            class="form-control mb-2 pt-0 pb-0"
+                            placeholder="..."
+                          />
+                          <div
+                            *ngIf="
+                              validate(
+                                item.value.regex,
+                                item.value.value,
+                                item.value.maxSize,
+                                item.value.minSize,
+                                item.value.maxValue,
+                                item.value.minValue
+                              )
+                            "
+                            class="error-status"
+                          >
+                            {{ item.value.name }}
+                            {{
+                              validate(
+                                item.value.regex,
+                                item.value.value,
+                                item.value.maxSize,
+                                item.value.minSize,
+                                item.value.maxValue,
+                                item.value.minValue
+                              )
+                            }}
+                          </div>
+                        </div>
                       </div>
                     </div>
-                  </div>
+                  </ng-container>
                 </div>
-              </ng-container>
-            </div>
+              </div>
+            </ng-container>
           </div>
-        </ng-container>
+        </perfect-scrollbar>
       </div>
-    </perfect-scrollbar>
+    </div>
   </div>
   <div class="card-footer text-right" [hidden]="isMinimizePopup">
     <div class="btn-action-group">
-      <span
-        *ngIf="isShowLoading"
-        class="spinner-border spinner-border-sm text-primary"
-      ></span>
+      <button
+        class="btn-action-popup text-info"
+        (click)="handleOpenOCR()"
+        title="OCR văn bản"
+      >
+        <em class="mdi mdi-ocr"></em>
+      </button>
       <button
         *ngIf="isCreatePopup"
         class="btn-action-popup text-primary"
@@ -936,6 +998,6 @@
   [title]="modalTitle"
   [content]="createContent"
   [type]="type"
-  [companies] = "companies"
+  [companies]="companies"
 ></confirm-input-modal>
 <map-selectbox-table (onSelect)="submitSelect($event)"></map-selectbox-table>
