@@ -57,6 +57,7 @@ export class CreateValueComponent implements OnInit {
   _returnData: object = {};
   objFields: any[] = [];
   objClassCode: string;
+  provinceCode: string;
   reportData: string;
 
   //#endregion
@@ -90,10 +91,9 @@ export class CreateValueComponent implements OnInit {
     if (requirementData.isValid) {
       let data = AutoFormProcess.ProcessingDataToObject(this._returnData);
       data['Code'] = this.reportData;
+      data['ProvinceCode'] = this.provinceCode;
       if (this.isCreateModal) {
         this._create(data);
-      } else {
-        this._update(this.updateDataId, data);
       }
     } else {
       AutoFormProcess.showFieldErrors(
@@ -137,29 +137,6 @@ export class CreateValueComponent implements OnInit {
     );
   }
 
-  private _update(id: string, data) {
-    this._egovReportService
-      .update(this.objClassCode, id, data)
-      .subscribe(
-        (rs) => {
-          let result = rs as ApiReturnModel;
-          if (result.code == 0) {
-            this._toastrService.success(
-              this._translateService.instant('global_update_success')
-            );
-            this.onActionSuccess.emit();
-            this.close();
-          } else {
-            if (!this._authService.checkInvalidResponse(result))
-              this._toastrService.error(result.message);
-          }
-        },
-        (error) => {
-          this._toastrService.error(error.message);
-        }
-      );
-  }
-
   //#endregion
 
   //#region Method
@@ -169,7 +146,8 @@ export class CreateValueComponent implements OnInit {
     objFields,
     actionData: any,
     actionType: string,
-    reportData: string
+    reportData: string,
+    provinceCode: string
   ) {
     //reset data
     this.objClassCode = objClassCode;
@@ -177,6 +155,7 @@ export class CreateValueComponent implements OnInit {
     this.showingData = actionData;
     this.actionType = actionType;
     this.reportData = reportData;
+    this.provinceCode = provinceCode;
     this.checkActionType(this.actionType);
   }
 
@@ -191,6 +170,8 @@ export class CreateValueComponent implements OnInit {
       if (this.showingData) this.updateDataId = this.showingData.id;
     }
     this.filterNotInputFields();
+    if (this._returnData['Code'])
+      this._returnData['Code'].value = this.reportData;
     this.openModal();
   }
 

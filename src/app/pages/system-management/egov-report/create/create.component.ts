@@ -52,11 +52,11 @@ export class CreateComponent implements OnInit {
 
   actionType: string = 'create';
   isCreateModal: boolean = true;
-  updateDataId: string = '';
   showingData: any;
   _returnData: object = {};
   objFields: any[] = [];
   objClassCode: string;
+  provinceCode: string;
 
   //#endregion
 
@@ -88,10 +88,11 @@ export class CreateComponent implements OnInit {
     );
     if (requirementData.isValid) {
       let data = AutoFormProcess.ProcessingDataToObject(this._returnData);
+      data['ProvinceCode'] = this.provinceCode;
       if (this.isCreateModal) {
         this._create(data);
       } else {
-        this._update(this.updateDataId, data);
+        this._update(data);
       }
     } else {
       AutoFormProcess.showFieldErrors(
@@ -135,9 +136,9 @@ export class CreateComponent implements OnInit {
     );
   }
 
-  private _update(id: string, data) {
+  private _update(data) {
     this._egovReportService
-      .update(this.objClassCode, id, data)
+      .update(this.objClassCode, data)
       .subscribe(
         (rs) => {
           let result = rs as ApiReturnModel;
@@ -162,12 +163,13 @@ export class CreateComponent implements OnInit {
 
   //#region Method
 
-  open(objClassCode, objFields, actionData: any, actionType: string) {
+  open(objClassCode, objFields, actionData: any, actionType: string, provinceCode: string) {
     //reset data
     this.objClassCode = objClassCode;
     this.objFields = objFields;
     this.showingData = actionData;
     this.actionType = actionType;
+    this.provinceCode = provinceCode;
     this.checkActionType(this.actionType);
   }
 
@@ -179,7 +181,6 @@ export class CreateComponent implements OnInit {
 
     if (actionType == 'update') {
       this.isCreateModal = false;
-      if (this.showingData) this.updateDataId = this.showingData.id;
     }
     this.filterNotInputFields();
     this.openModal();

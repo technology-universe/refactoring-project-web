@@ -83,12 +83,11 @@ export class EgovReportService {
     return this._http.post(url, data);
   }
 
-  update(objClassCode: string, id: string, data: any) {
+  update(objClassCode: string, data: any) {
     const url = this.systemApiUrl.concat(
       EGOV_REPORT.CRUD,
       '/',
-      objClassCode,
-      id
+      objClassCode
     );
     return this._http.put(url, data);
   }

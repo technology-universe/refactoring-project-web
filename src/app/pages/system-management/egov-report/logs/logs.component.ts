@@ -46,6 +46,7 @@ export class LogComponent implements OnInit {
   sort: string = 'desc';
   sortBy: string = 'createdAt';
   reportCode: string;
+  provinceCode: string;
 
   //#endregion
 
@@ -88,7 +89,8 @@ export class LogComponent implements OnInit {
       this.objFields,
       null,
       'create',
-      this.reportCode
+      this.reportCode,
+      this.provinceCode
     );
   }
 
@@ -102,7 +104,8 @@ export class LogComponent implements OnInit {
       this.objFields,
       data,
       'update',
-      this.reportCode
+      this.reportCode,
+      this.provinceCode
     );
   }
 
@@ -166,14 +169,16 @@ export class LogComponent implements OnInit {
 
   //#region Operator
 
-  openUpdateModal(reportCode) {
+  openUpdateModal(reportCode, provinceCode) {
     this.reportCode = reportCode;
+    this.provinceCode = provinceCode;
     this.actionModal.open(
       this.code,
       this.objFields,
       null,
       'create',
-      this.reportCode
+      this.reportCode,
+      this.provinceCode
     );
   }
 

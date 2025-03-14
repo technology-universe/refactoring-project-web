@@ -23,8 +23,12 @@
               style="width: 100%; height: calc(100vh - 16rem)"
               [config]="scrollbarConfig"
             >
-              <div *ngIf="filterObjFields()" class="popup-content create-gov-value">
+              <div
+                *ngIf="filterObjFields()"
+                class="popup-content create-gov-value"
+              >
                 <auto-form
+                  [hasPreventEdit]="!isCreateModal"
                   [data]="_returnData"
                   [isCreatePage]="isCreateModal"
                   (onFormChange)="handleFormChange($event)"

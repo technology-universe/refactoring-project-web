@@ -105,7 +105,13 @@ export class EgovReportComponent implements OnInit {
   }
 
   handleOpenCreateModal($event) {
-    this.actionModal.open(this.code, this.objFields, null, 'create');
+    this.actionModal.open(
+      this.code,
+      this.objFields,
+      null,
+      'create',
+      this.selectedProvince
+    );
   }
 
   handleOpenDetailModal($event, data) {
@@ -113,12 +119,18 @@ export class EgovReportComponent implements OnInit {
   }
 
   handleOpenUpdateModal($event, data) {
-    this.actionModal.open(this.code, this.objFields, data, 'update');
+    this.actionModal.open(
+      this.code,
+      this.objFields,
+      data,
+      'update',
+      this.selectedProvince
+    );
   }
 
   handleOpenUpdateEgovObjectValuesModal($event, data) {
     this.reportCode = data.code;
-    this.logTable.openUpdateModal(this.reportCode);
+    this.logTable.openUpdateModal(this.reportCode, this.selectedProvince);
   }
 
   handleOpenListEgovObjectValuesModal($event, data) {
