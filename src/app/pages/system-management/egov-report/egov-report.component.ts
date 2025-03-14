@@ -8,13 +8,13 @@ import { ToastrService } from 'ngx-toastr';
 import { MainService } from '@core/services/main/main.service';
 import { EgovReportService } from '@core/services/report/egov.report.service';
 import { ObjectFieldModel } from '@app/shared/models/main.model';
-import { FilterLicenseHistoryModel } from '@app/pages/major-handling/shared/models/certificate.model';
 import { ObjectFieldShowType } from '@app/shared/enums/object-field-show-type.enum';
 import { environment } from '@env/environment';
 import { CreateComponent } from './create/create.component';
 import { DetailComponent } from './detail/detail.component';
 import { LogComponent } from './logs/logs.component';
 import { AdministrativeUnitService } from '@app/pages/category/shared/services/administrative-unit.service';
+import '@app/core/extensions/string-extension';
 
 @Component({
   selector: 'app-egov-report',
@@ -96,6 +96,7 @@ export class EgovReportComponent implements OnInit {
   }
 
   handleChangeProvince($event) {
+    this._loadObjFields();
     this._loadData(this.page, this.sort, this.sortBy, this.searchKey);
   }
 
@@ -130,22 +131,20 @@ export class EgovReportComponent implements OnInit {
   //#region Remote
 
   private _loadProvince() {
-    this.administrativeUnitService
-      .getProvince('name', 'asc', '')
-      .subscribe(
-        (rs) => {
-          let result = rs as ApiReturnModel;
-          if (result.code == 0) {
-            this.listProvince = result.data;
-          } else {
-            if (!this.authService.checkInvalidResponse(result))
-              this.toast.error(result.message);
-          }
-        },
-        (error) => {
-          this.toast.error(error.message);
+    this.administrativeUnitService.getProvince('name', 'asc', '').subscribe(
+      (rs) => {
+        let result = rs as ApiReturnModel;
+        if (result.code == 0) {
+          this.listProvince = result.data;
+        } else {
+          if (!this.authService.checkInvalidResponse(result))
+            this.toast.error(result.message);
         }
-      );
+      },
+      (error) => {
+        this.toast.error(error.message);
+      }
+    );
   }
 
   private _loadData(
@@ -184,7 +183,14 @@ export class EgovReportComponent implements OnInit {
       (rs) => {
         let result = rs as ApiReturnModel;
         if (result.code == 0) {
-          this.objFields = result.data;
+          this.objFields = result.data.map((objField) => {
+            if (objField.apiURL)
+              objField.apiURL = objField.apiURL.replace(
+                '{provinceCode}',
+                this.selectedProvince
+              );
+            return objField;
+          });
           this.listObjFields = result.data.filter(
             (item) => item?.[ObjectFieldShowType.List]
           );
@@ -217,11 +223,11 @@ export class EgovReportComponent implements OnInit {
   }
 
   renderDisplayValue(objField, data) {
-    const objFieldCode = objField.code.toLowerFirstLetter();
+    const objFieldCode = objField?.code?.toLowerFirstLetter();
     const item = data?.[objFieldCode];
-    const dataType = objField.dataType;
+    const dataType = objField?.dataType;
 
-    if (dataType.toLowerCase() === 'objtype') {
+    if (dataType?.toLowerCase() === 'objtype') {
       return item?.name;
     }
 

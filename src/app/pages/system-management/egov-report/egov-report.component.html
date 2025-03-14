@@ -2,9 +2,9 @@
   <div class="page-header">
     <h3 class="page-title text-uppercase">
       <span class="page-title-icon bg-primary text-white mr-2"
-        ><em class="mdi mdi-certificate mdi-18px"></em
+        ><em class="mdi mdi-file-document mdi-18px"></em
       ></span>
-      Báo cáo EGOV
+      Báo cáo thành phần triển khai
     </h3>
     <nav class="breadcrumb-nav" aria-label="breadcrumb">
       <ol class="breadcrumb">
@@ -13,9 +13,7 @@
             'sidebar-menu-data_management_maps' | translate
           }}</a>
         </li>
-        <li class="breadcrumb-item active">
-          Báo cáo EGOV
-        </li>
+        <li class="breadcrumb-item active">Báo cáo thành phần triển khai</li>
       </ol>
     </nav>
   </div>
@@ -123,9 +121,7 @@
                           handleOpenListEgovObjectValuesModal($event, item)
                         "
                       >
-                        <span
-                          class="mdi mdi-clipboard-list text-info"
-                        ></span>
+                        <span class="mdi mdi-clipboard-list text-info"></span>
                       </button>
                     </td>
                     <td
@@ -161,7 +157,9 @@
         </div>
 
         <div class="col-12 pt-0 pb-0">
-          <h4>Nhật ký cập nhật số liệu</h4>
+          <p-divider align="center" type="dotted">
+            <b>Nhật ký cập nhật số liệu</b>
+          </p-divider>
           <app-logs></app-logs>
         </div>
       </div>

@@ -10,6 +10,7 @@ import { CreateComponent } from './create/create.component';
 import { LogComponent } from './logs/logs.component';
 import { DropdownModule } from 'primeng/dropdown';
 import { CreateValueComponent } from './create-value/create-value.component';
+import { DividerModule } from 'primeng/divider';
 
 @NgModule({
   declarations: [
@@ -26,6 +27,7 @@ import { CreateValueComponent } from './create-value/create-value.component';
     ReusedModule,
     AutoFormModule,
     DropdownModule,
+    DividerModule,
   ],
 })
 export class EgovReportModule {}
