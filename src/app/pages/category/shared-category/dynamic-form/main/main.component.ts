@@ -8,7 +8,7 @@ import { ConfirmModalComponent } from '@app/reused/confirm-modal/confirm-modal.c
 import { AuthService } from '@app/core/services/auth/auth.service';
 import { PerfectScrollbarConfigInterface } from 'ngx-perfect-scrollbar';
 import { MainService } from '@app/core/services/main/main.service';
-import { ObjFieldV2Model } from '@app/shared/models/main.model';
+import { ObjectFieldModel, ObjFieldV2Model } from '@app/shared/models/main.model';
 import { PopupConfig } from '@app/reused/shared/config/popup.config';
 import { DynamicService } from '@app/core/services/dynamic/dynamic.service';
 import { Subscription, combineLatest } from 'rxjs';
@@ -19,6 +19,7 @@ import { FilesUploadModelV2 } from '@app/reused/shared/models/reused.model';
 import { FileUploadModalComponent } from '@app/reused/file-upload-modal/file-upload-modal.component';
 import { ExportResultModalComponent } from '@app/pages/category/reused/export-result-modal/export-result-modal.component';
 import * as XLSX from 'xlsx';
+import { ObjFieldModel } from '@app/pages/maps/extended/shared/models/extended-data.model';
 
 @Component({
   selector: 'app-main',
@@ -64,7 +65,7 @@ export class MainComponent implements OnInit {
   objClassCode: string = '';
   objClassSubCode: string = '';
 
-  listObjField: ObjFieldV2Model[] = [];
+  listObjField: ObjectFieldModel[] = [];
   listData = [];
   totalRecords = 0;
 

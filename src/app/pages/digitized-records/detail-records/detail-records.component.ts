@@ -10,7 +10,7 @@ import { ViewAttachFileModalComponent } from '@app/reused/view-attach-file-modal
 import { FilesUploadModelV2 } from '@app/reused/shared/models/reused.model';
 import { PerfectScrollbarConfigInterface } from 'ngx-perfect-scrollbar';
 import { saveAs } from 'file-saver';
-import { BaseEntModel } from '@app/shared/models/main.model';
+import { BaseEntModel, ObjectFieldModel } from '@app/shared/models/main.model';
 import { ServiceDigitizedRecordsService } from '../share/service/service-digitized-records.service';
 import { LayerListService } from '@app/core/services/layerlist/layerlist.service';
 import { PopupConfig } from '@app/reused/shared/config/popup.config';
@@ -40,7 +40,7 @@ export class DetailRecordsComponent implements OnInit {
   dataId: string = '';
   avatarUrl: string = '';
   showingData: any;
-  listObjField: LayerFieldsModel[] = [];
+  listObjField: ObjectFieldModel[] = [];
   baseEntsData: BaseEntModel[] = [];
   attachFiles: FilesUploadModelV2[] = [];
 
