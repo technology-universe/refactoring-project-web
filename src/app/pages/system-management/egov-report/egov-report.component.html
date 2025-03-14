@@ -60,7 +60,7 @@
           <div class="table-responsive">
             <perfect-scrollbar
               [config]="scrollbarConfig"
-              style="height: calc(100vh - 45rem)"
+              style="height: calc(100vh - 45rem); min-height: 150px"
             >
               <table
                 *ngIf="totalReport > 0"
@@ -133,26 +133,26 @@
                   </tr>
                 </tbody>
               </table>
-              <div *ngIf="totalReport > 0">
-                <ngb-pagination
-                  [(page)]="page"
-                  [pageSize]="pageSize"
-                  [collectionSize]="totalReport"
-                  [boundaryLinks]="true"
-                  [maxSize]="5"
-                  [rotate]="true"
-                  [ellipses]="false"
-                  aria-label="Default pagination"
-                  class="pt-3 pagination-rounded d-flex justify-content-end"
-                >
-                </ngb-pagination>
-              </div>
               <div class="mt-2" *ngIf="!totalReport">
                 <em class="not-found-content">{{
                   'global_not-found' | translate
                 }}</em>
               </div>
             </perfect-scrollbar>
+            <div *ngIf="totalReport > 0">
+              <ngb-pagination
+                [(page)]="page"
+                [pageSize]="pageSize"
+                [collectionSize]="totalReport"
+                [boundaryLinks]="true"
+                [maxSize]="5"
+                [rotate]="true"
+                [ellipses]="false"
+                aria-label="Default pagination"
+                class="pt-3 pagination-rounded d-flex justify-content-end"
+              >
+              </ngb-pagination>
+            </div>
           </div>
         </div>
 
