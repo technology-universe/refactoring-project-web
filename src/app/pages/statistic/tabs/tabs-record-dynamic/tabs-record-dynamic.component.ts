@@ -13,6 +13,7 @@ import { Basic } from '@app/core/lib/basic';
 import { DynamicByAreaService } from '@app/core/services/dynamic/dynamic-by-area.service';
 import { ModelType } from '@app/shared/enums/model-type.enum';
 import { NgbDropdown } from '@ng-bootstrap/ng-bootstrap';
+import { ObjectFieldModel } from '@app/shared/models/main.model';
 
 @Component({
   selector: 'tabs-record-dynamic',
@@ -135,7 +136,7 @@ export class TabsRecordDynamicComponent implements OnInit {
 
   newData = [];
 
-  objFields: LayerFieldsModel[];
+  objFields: ObjectFieldModel[];
   scrollbarBody: PerfectScrollbarConfigInterface = { suppressScrollX: false };
   scrollbarConfig: PerfectScrollbarConfigInterface = { suppressScrollX: false };
   searchKey: string = '';
@@ -349,7 +350,7 @@ export class TabsRecordDynamicComponent implements OnInit {
         (rs) => {
           let result = rs as ApiReturnModel;
           if (result.code == 0) {
-            this.objFields = result.data as LayerFieldsModel[];
+            this.objFields = result.data as ObjectFieldModel[];
             // this.getData();
           } else {
             if (!this.authService.checkInvalidResponse(result))

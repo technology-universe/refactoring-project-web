@@ -12,7 +12,7 @@ import { AuthService } from '@app/core/services/auth/auth.service';
 import { ToastrService } from 'ngx-toastr';
 import { PerfectScrollbarConfigInterface } from 'ngx-perfect-scrollbar';
 import { BasicService } from '@core/services/basic/basic.service';
-import { ObjFieldDynModel } from '@app/shared/models/main.model';
+import { ObjectFieldModel, ObjFieldDynModel } from '@app/shared/models/main.model';
 import { combineLatest } from 'rxjs';
 import { tap } from 'rxjs/operators';
 import { ObjectFieldShowType } from '@app/shared/enums/object-field-show-type.enum';
@@ -54,7 +54,7 @@ export class ListComponent implements OnInit {
 
   objClass: LayerListModel = new LayerListModel();
   objFields: ObjFieldDynModel[] = [];
-  listObjFields: ObjFieldDynModel[] = [];
+  listObjFields: ObjectFieldModel[] = [];
 
   // listBaseEnt: BaseEntModel[] = [];
   // selectedBaseEnt: BaseEntModel;
