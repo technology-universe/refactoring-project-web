@@ -33,6 +33,7 @@ import { MainClusterComponent } from './main-cluster/main.component';
 import { LayerListClusterComponent } from './widgets/layer-list-cluster/layer-list.component';
 import { PopupOCRComponent } from './reused/popup-ocr/popup-ocr.component';
 import { DocumentCanvasComponent } from './reused/document-canvas/document-canvas.component';
+import { ConfirmDialogModule } from 'primeng/confirmdialog';
 
 @NgModule({
   declarations: [
@@ -72,6 +73,7 @@ import { DocumentCanvasComponent } from './reused/document-canvas/document-canva
     NgxCaptureModule,
     AutoFormModule,
     FileUploadModule,
+    ConfirmDialogModule,
   ],
 })
 export class DataManagementModule {}

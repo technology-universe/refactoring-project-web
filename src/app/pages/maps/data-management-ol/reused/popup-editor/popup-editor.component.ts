@@ -32,11 +32,13 @@ import { BasicService } from '@app/core/services/basic/basic.service';
 import { ObjectFieldShowType } from '@app/shared/enums/object-field-show-type.enum';
 import { SelectboxTableComponent } from '../../shared/components/selectbox-table/selectbox-table.component';
 import { ExtendedDataService } from '@app/pages/maps/extended/shared/services/extended-data.service';
+import { ConfirmationService } from 'primeng/api';
 
 @Component({
   selector: 'popup-editor',
   templateUrl: './popup-editor.component.html',
   styleUrls: ['./popup-editor.component.scss'],
+  providers: [ConfirmationService],
   animations: [
     trigger('popupAnimations', [
       transition(':enter', [
@@ -132,7 +134,8 @@ export class PopupEditorComponent implements OnInit {
     private _translateService: TranslateService,
     private _toastrService: ToastrService,
     private _mapService: MapService,
-    private extendedDataService: ExtendedDataService
+    private extendedDataService: ExtendedDataService,
+    private confirmationService: ConfirmationService
   ) {}
 
   //#endregion
@@ -146,9 +149,29 @@ export class PopupEditorComponent implements OnInit {
   //#region Event
 
   handleOpenOCR() {
-    this.hasOCRPopup = !this.hasOCRPopup;
-    if (this.popupSize === this.POPUP_SIZE.MD)
-      this.popupSize = this.POPUP_SIZE.LG;
+    if (this.hasOCRPopup) {
+      this.confirmationService.confirm({
+        target: event.target as EventTarget,
+        message: 'Sau khi thực hiện sẽ hủy bỏ kết quả OCR',
+        header: 'Xác nhận tắt tính năng OCR',
+        icon: 'pi pi-exclamation-triangle',
+        acceptIcon: 'none',
+        acceptLabel: 'Đồng ý',
+        rejectIcon: 'none',
+        rejectLabel: 'Hủy bỏ',
+        rejectButtonStyleClass: 'p-button-text',
+        accept: () => {
+          this.hasOCRPopup = !this.hasOCRPopup;
+          if (this.popupSize === this.POPUP_SIZE.MD)
+            this.popupSize = this.POPUP_SIZE.LG;
+        },
+        reject: () => {},
+      });
+    } else {
+      this.hasOCRPopup = !this.hasOCRPopup;
+      if (this.popupSize === this.POPUP_SIZE.MD)
+        this.popupSize = this.POPUP_SIZE.LG;
+    }
   }
 
   handleSubmitCreate() {
@@ -566,6 +589,7 @@ export class PopupEditorComponent implements OnInit {
 
   close() {
     this.isHiddenPopup = true;
+    this.hasOCRPopup = false;
     this.resetPopup();
     this.onClose.emit();
   }

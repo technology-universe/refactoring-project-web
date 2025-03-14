@@ -1,17 +1,24 @@
-<div class="card flex justify-content-center">
+<div class="ocr-popup card flex justify-content-center mb-2 align-items-center">
   <p-fileUpload
     mode="basic"
-    chooseLabel="Tải file văn bản"
+    chooseLabel="Tải file văn bản PDF"
     chooseIcon="pi pi-upload"
     method="post"
     name="file"
+    accept="application/pdf"
+    invalidFileTypeMessageSummary="Không đúng định dạng văn bản yêu cầu"
+    invalidFileTypeMessageDetail="Vui lòng chọn loại văn bản phù hợp"
     [multiple]="false"
     [auto]="true"
     [url]="DRT_API_URL + 'ocr'"
     (onUpload)="onUpload($event)"
   ></p-fileUpload>
 </div>
-<canvas id="canvas" #canvas style="border: 1px solid #ccc;"></canvas>
-<!-- <ng-container *ngFor="let documentData of listDocumentData">
-  <document-canvas [documentData]="documentData"></document-canvas
-></ng-container> -->
+
+<perfect-scrollbar
+  class="scrollView"
+  [config]="scrollbarConfig"
+  style="height: calc(100vh - 320px)"
+>
+  <canvas id="canvas" #canvas style="border: 1px solid #ccc"></canvas
+></perfect-scrollbar>

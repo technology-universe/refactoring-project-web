@@ -68,12 +68,19 @@
     </div>
   </div>
   <div class="card-body pr-0" [hidden]="isMinimizePopup">
-    <div [ngClass]="{ row: hasOCRPopup }">
-      <div [ngClass]="{ 'col-9': hasOCRPopup }">
+    <div [ngClass]="{ row: hasOCRPopup && popupSize === POPUP_SIZE.LG }">
+      <div
+        [ngClass]="{ 'col-9': hasOCRPopup && popupSize === POPUP_SIZE.LG }"
+        [style]="popupSize === POPUP_SIZE.MD ? 'display: none' : ''"
+      >
         <ng-container *ngIf="hasOCRPopup"><popup-ocr></popup-ocr></ng-container>
       </div>
-      <div [ngClass]="{ 'col-3': hasOCRPopup }">
-        <perfect-scrollbar class="scrollView" [config]="scrollbarConfig">
+      <div [ngClass]="{ 'col-3': hasOCRPopup && popupSize === POPUP_SIZE.LG }">
+        <perfect-scrollbar
+          class="scrollView"
+          [config]="scrollbarConfig"
+          style="height: calc(100vh - 270px)"
+        >
           <div *ngIf="layerFields" class="popup-content">
             <ng-container *ngIf="isValid()">
               <div *ngFor="let fieldType of listFieldType">
@@ -1001,3 +1008,4 @@
   [companies]="companies"
 ></confirm-input-modal>
 <map-selectbox-table (onSelect)="submitSelect($event)"></map-selectbox-table>
+<p-confirmDialog></p-confirmDialog>

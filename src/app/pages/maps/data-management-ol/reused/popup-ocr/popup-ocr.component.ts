@@ -1,7 +1,10 @@
 import { HttpResponse } from '@angular/common/http';
-import { Component, ElementRef, Input, OnInit, ViewChild } from '@angular/core';
+import { Component, ElementRef, OnInit, ViewChild } from '@angular/core';
 import { environment } from '@env/environment';
+import * as copy from 'copy-to-clipboard';
 import { fabric } from 'fabric';
+import { PerfectScrollbarConfigInterface } from 'ngx-perfect-scrollbar';
+import { ToastrService } from 'ngx-toastr';
 
 interface UploadEvent {
   originalEvent: HttpResponse<any>;
@@ -20,12 +23,13 @@ export class PopupOCRComponent implements OnInit {
   DRT_API_URL = environment.DRT_API_URL;
 
   // Canvas dimensions (can be adjusted based on needs)
-  private canvasWidth = 1000;
-  private canvasHeight = 1500; // Adjust based on maximum page height
+  canvasWidth = 1000;
+  canvasHeight = 1500; // Adjust based on maximum page height
+  scrollbarConfig: PerfectScrollbarConfigInterface = { suppressScrollX: false };
 
   listDocumentData: any[] = [];
 
-  constructor() {}
+  constructor(private _toastrService: ToastrService) {}
 
   ngOnInit(): void {}
 
@@ -43,18 +47,6 @@ export class PopupOCRComponent implements OnInit {
     this.canvasRef.nativeElement.height =
       this.canvasHeight * ocrData.num_of_pages;
 
-    // const documentCanvasJSON = ocrData.phrases.map((phrase) => ({
-    //   version: '5.3.0',
-    //   objects: phrase.cells.map((cell) => ({
-    //     type: cell.type?.toLowerCase() === 'phrase' ? 'text' : cell.type,
-    //     ...this.spreadBBox(Object.values(cell.bboxes)[0]),
-    //     text: cell.text,
-    //     ...this.spreadFontStyles(cell.font_styles),
-    //     fontSize: 20,
-    //     fill: '#000000',
-    //     page_id: cell.page_id,
-    //   })),
-    // }));
     const documentCanvasJSON = {
       version: '5.3.0',
       objects: [
@@ -86,37 +78,34 @@ export class PopupOCRComponent implements OnInit {
           .flat(),
       ],
     };
-    // this.listDocumentData = documentCanvasJSON;
-    console.log(documentCanvasJSON);
-
     const canvas = new fabric.Canvas('canvas', {
-      // renderOnAddRemove: true,
-      // preserveObjectStacking: true,
-      // selection: false,
+      selection: false,
     });
-    canvas.loadFromJSON(
-      documentCanvasJSON,
-      // {
-      //   version: '5.3.0',
-      //   objects: [
-      //     {
-      //       type: 'text',
-      //       left: 137.68,
-      //       top: 141.09,
-      //       width: 75.48,
-      //       height: 12.4,
-      //       text: 'VNPT',
-      //       fontSize: 20,
-      //       fontWeight: 'bold',
-      //       fill: '#000000',
-      //       page_id: 1,
-      //     },
-      //   ],
-      // },
-      function () {
-        canvas.renderAll();
-      }
-    );
+    canvas.loadFromJSON(documentCanvasJSON, () => {
+      canvas.renderAll();
+
+      // Optionally, loop through objects and lock movement
+      canvas.getObjects().forEach((obj) => {
+        obj.lockMovementX = true;
+        obj.lockMovementY = true;
+        obj.lockRotation = true;
+        obj.lockScalingFlip = true;
+        obj.lockScalingX = true;
+        obj.lockScalingY = true;
+        obj.lockSkewingX = true;
+        obj.lockSkewingY = true;
+        obj.selectable = true; // Prevents selection entirely
+      });
+      canvas.on('mouse:down', (opt) => {
+        if (opt?.target?.type === 'text') {
+          copy(opt?.target?.text);
+          this._toastrService.info(
+            'Thực hiện sao chép',
+            'Đã sao chép "' + opt?.target?.text + '" vào bộ nhớ tạm'
+          );
+        }
+      });
+    });
   }
 
   spreadBBox(bbox, index) {
