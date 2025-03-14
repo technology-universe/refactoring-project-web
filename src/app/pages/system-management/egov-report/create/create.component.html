@@ -25,6 +25,7 @@
             >
               <div *ngIf="filterObjFields()" class="popup-content">
                 <auto-form
+                  [hasPreventEdit]="!isCreateModal"
                   [data]="_returnData"
                   [isCreatePage]="isCreateModal"
                   (onFormChange)="handleFormChange($event)"
