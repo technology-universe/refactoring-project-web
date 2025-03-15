@@ -192,9 +192,9 @@ export class FundComponent implements OnInit {
           const result = rs as ApiReturnModel;
           if (result.code == 0) {
             this.objFields = result.data.filter(
-              (item: ObjectFieldModel) => item?.[ObjectFieldShowType.List] && item?.code == "TotalFund"
+              (item: ObjectFieldModel) => item?.[ObjectFieldShowType.List]
             );
-            //this.mergeFullFundObjField(this.fundObjFields);
+            this.mergeFullFundObjField(this.fundObjFields);
           } else {
             if (!this._authService.checkInvalidResponse(result))
               this._toastrService.error(result.message);
@@ -297,11 +297,6 @@ export class FundComponent implements OnInit {
 
   cloneObject(obj) {
     return { ...obj };
-  }
-
-  getExtra(extra) {
-    if(extra != null) return JSON.parse(extra)?.refObjClassCode;
-    return null;
   }
 
   //#endregion
