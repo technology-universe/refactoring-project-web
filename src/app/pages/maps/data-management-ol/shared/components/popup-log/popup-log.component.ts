@@ -128,6 +128,13 @@ export class PopupLogComponent implements OnInit {
   filterForm: FormGroup;
   hasValueFilter: boolean;
   id: string;
+  pageSize = 10;
+  currentPage = 1;
+  loadingUp = false;
+  loadingDown = false;
+  hasPreviousPage = false;
+  hasNextPage = true;
+  loadedPages: number[] = [];
 
   //#endregion
 
@@ -196,7 +203,7 @@ export class PopupLogComponent implements OnInit {
 
   handleSubmitFilterForm($event) {
     this.hasValueFilter = this.hasFilter();
-    this.loadLog();
+    this.loadLog(this.currentPage);
   }
 
   handleExportExcel($event) {}
@@ -225,56 +232,91 @@ export class PopupLogComponent implements OnInit {
 
   //#region Data
 
-  loadLog() {
+  async loadLog(page: number) {
+    if (
+      (page < this.currentPage && (!this.hasPreviousPage || this.loadingUp)) ||
+      (page > this.currentPage && (!this.hasNextPage || this.loadingDown))) {
+      return;
+    }
+
+    const isScrollingUp = page < this.currentPage;
+    if (isScrollingUp) {
+      this.loadingUp = true;
+    } else {
+      this.loadingDown = true;
+    }
+
+    this.currentPage = page;
+
+    if (!this.loadedPages.includes(page)) {
+      await this.loadedPages.push(page);
+    }
+
     const value = this.filterForm.getRawValue();
     const queryParams = {
+      pageIndex: this.currentPage,
+      pageSize: this.pageSize,
       table: this.currentLayer.codeOnDb,
       id: this.id,
       searchKey: value.searchKey,
       action: value.action,
       sort: value.sort,
       start: value?.range?.[0]
-        ? this._datePipe.transform(value?.range?.[0], 'yyyy-MM-dd')
+        ? this._datePipe.transform(value.range[0], 'yyyy-MM-dd')
         : undefined,
       end: value?.range?.[1]
-        ? this._datePipe.transform(value?.range?.[1], 'yyyy-MM-dd')
+        ? this._datePipe.transform(value.range[1], 'yyyy-MM-dd')
         : undefined,
     };
 
-    this._logService
-      .getListActionLog(queryParams)
-      .subscribe((rs: ApiReturnModel) => {
-        if (rs.code !== 1) return;
-        this.timeline = rs.data;
+    this._logService.getListActionLog(queryParams).subscribe({
+      next: (rs: ApiReturnModel) => {
+        if (rs.code !== 1) {
+          if (!this._authService.checkInvalidResponse(rs)) {
+            this._toastrService.error(rs.message);
+          }
+          this.loadingUp = false;
+          this.loadingDown = false;
+          return;
+        }
 
-        this.timeline.forEach(async (event) => {
+        const newData = rs.data.map(event => {
           event.Content = this.convertToLowerCaseField(event.Content);
           const objClass = this.getObjClassByDBCode(event.TableName);
           event['objClass'] = objClass;
-          // event['objFields'] = await this.getLayerFields(
-          //   event.Content,
-          //   objClass?.code,
-          //   objClass?.subCode
-          // );
+          return event;
         });
-        // if (rs.code == 0) {
-        //   this.timeline = rs.data;
 
-        //   this.timeline.forEach(async (event) => {
-        //     event.Content = this.convertToLowerCaseField(event.Content);
-        //     const objClass = this.getObjClassByDBCode(event.TableName);
-        //     event['objClass'] = objClass;
-        //     event['objFields'] = await this.getLayerFields(
-        //       event.Content,
-        //       objClass?.code,
-        //       objClass?.subCode
-        //     );
-        //   });
-        // } else {
-        //   if (!this._authService.checkInvalidResponse(rs))
-        //     this._toastrService.error(rs.message);
-        // }
-      });
+        if (isScrollingUp) {
+          this.timeline = [...newData, ...this.timeline];
+        } else {
+          this.timeline = [...this.timeline, ...newData];
+        }
+
+        if (rs.pagination) {
+          this.hasNextPage = rs.pagination.hasNextPage || (this.currentPage < rs.pagination.totalPages);
+          this.hasPreviousPage = rs.pagination.hasPreviousPage || (this.currentPage > 1);
+        }
+        const maxPages = 3;
+        if (this.loadedPages.length > maxPages) {
+          if (isScrollingUp) {
+            this.timeline.splice(-this.pageSize);
+            this.loadedPages.pop();
+          } else {
+            this.timeline.splice(0, this.pageSize);
+            this.loadedPages.shift();
+          }
+        }
+
+        this.loadingUp = false;
+        this.loadingDown = false;
+      },
+      error: (err) => {
+        this._toastrService.error('Không thể tải dữ liệu!');
+        this.loadingUp = false;
+        this.loadingDown = false;
+      }
+    });
   }
 
   getLayerFields(_data, layerCode, layerSubCode) {
@@ -302,7 +344,17 @@ export class PopupLogComponent implements OnInit {
         }
       });
   }
+  async onScrollDown() {
+    if (!this.hasNextPage || this.loadingDown) return;
+    const newPage = this.currentPage + 1;
+    await this.loadLog(newPage);
+  }
 
+  async onScrollUp() {
+    if (!this.hasPreviousPage || this.loadingUp) return;
+    const newPage = Math.max(1, this.currentPage - 1);
+    await this.loadLog(newPage);
+  }
   //#endregion
 
   //#region Method
@@ -349,7 +401,7 @@ export class PopupLogComponent implements OnInit {
     this._isShowBasicInfor = true;
     this._isShowDetailInfor = true;
 
-    this.loadLog();
+    this.loadLog(this.currentPage);
 
     // this.getLayerFields(this._layerCode, this._layerSubCode);
 

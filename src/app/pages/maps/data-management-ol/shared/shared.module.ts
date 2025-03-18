@@ -19,6 +19,7 @@ import { OverlayPanelModule } from 'primeng/overlaypanel';
 import { CalendarModule } from 'primeng/calendar';
 import { TooltipModule } from 'primeng/tooltip';
 import { DividerModule } from 'primeng/divider';
+import { InfiniteScrollModule } from 'ngx-infinite-scroll';
 
 @NgModule({
   declarations: [
@@ -44,6 +45,7 @@ import { DividerModule } from 'primeng/divider';
     CalendarModule,
     TooltipModule,
     DividerModule,
+    InfiniteScrollModule
   ],
   exports: [
     SelecboxSingleChoiceComponent,

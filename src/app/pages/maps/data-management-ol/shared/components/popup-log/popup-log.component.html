@@ -20,19 +20,6 @@
               (ngSubmit)="handleSubmitFilterForm($event); op.hide()"
             >
               <div class="p-fluid p-grid">
-                <!-- <div class="p-field p-col-12 p-2 pt-3">
-                  <span class="p-float-label p-input-icon-right">
-                    <i class="pi pi-search"></i>
-                    <input
-                      type="text"
-                      id="inputtext-right"
-                      pInputText
-                      formControlName="searchKey"
-                    />
-                    <label for="inputtext-right">Tìm kiếm</label>
-                  </span>
-                </div> -->
-
                 <div class="p-field p-col-12 p-2 pt-4">
                   <span class="p-float-label">
                     <p-dropdown
@@ -76,17 +63,6 @@
                 </div>
 
                 <div class="p-field p-col-12 p-2 pt-4 text-center">
-                  <!-- <button
-                    pButton
-                    pRipple
-                    type="button"
-                    icon="pi pi-file-excel"
-                    class="p-button-rounded p-button-success"
-                    styleClass="p-button-sm"
-                    pTooltip="Xuất Excel"
-                    [tooltipPosition]="'bottom'"
-                    (click)="handleExportExcel($event)"
-                  ></button> -->
                   <button
                     pButton
                     pRipple
@@ -173,7 +149,20 @@
     </div>
   </div>
   <div class="card-body pr-0" [hidden]="_isMinimizePopup">
-    <perfect-scrollbar class="scrollView" [config]="scrollbarConfig">
+    <div
+      class="scroll-view"
+      infiniteScroll
+      [infiniteScrollDistance]="0.5"
+      [infiniteScrollThrottle]="50"
+      [scrollWindow]="false"
+      [infiniteScrollUpDistance]="0.5"
+      (scrolled)="onScrollDown()"
+      (scrolledUp)="onScrollUp()"
+    >
+      <div class="loading top" *ngIf="loadingUp">
+        <p>Đang tải thêm...</p>
+      </div>
+
       <p-accordion
         expandIcon="pi pi-circle-off"
         collapseIcon="pi pi-circle-on"
@@ -187,29 +176,6 @@
                 class="align-items-center gap-2 w-100"
               >
                 <div>
-                  <!-- <p-tag
-                    severity="{{ convertActionType(event.Action) }}"
-                    value="{{ convertActionName(event.Action) }}"
-                    [rounded]="true"
-                  ></p-tag> -->
-                  <!-- <button
-                    pButton
-                    pRipple
-                    type="button"
-                    icon="pi pi-circle-fill"
-                    class="p-button-rounded p-button-{{
-                      convertActionType(event.Action)
-                    }}"
-                    styleClass="p-button-sm"
-                    pTooltip="Xóa"
-                    [tooltipPosition]="'bottom'"
-                    (click)="filterForm.reset()"
-                  ></button> -->
-                  <!-- <p-badge
-                    class="ml-auto mr-2"
-                    value="{{ convertActionName(event.Action) }}"
-                    severity="{{ convertActionType(event.Action) }}"
-                  ></p-badge> -->
                   <div>
                     <span class="font-bold white-space-nowrap">{{
                       objClass.name
@@ -228,7 +194,7 @@
                         pTooltip="Xóa"
                         [tooltipPosition]="'bottom'"
                       ></button>
-                      {{ convertActionName(event.Action) }}&nbsp;
+                      {{ convertActionName(event.Action) }}
                       <em>
                         ({{ event.Timestamp | date : 'yyyy-MM-dd HH:mm:ss' }})
                       </em>
@@ -241,8 +207,7 @@
               *ngIf="event.Action?.toLowerCase() === actionType.Update"
               align="center"
               type="dotted"
-              ><b>TRƯỚC</b>
-            </p-divider>
+            ><b>TRƯỚC</b></p-divider>
             <div
               *ngIf="actionDetail?.before; let beforeData"
               class="popup-content"
@@ -345,16 +310,16 @@
                           </ng-template>
                         </ng-template>
                       </div>
-                    </div></div
-                ></ng-container>
+                    </div>
+                  </div>
+                </ng-container>
               </div>
             </div>
             <p-divider
               *ngIf="event.Action?.toLowerCase() === actionType.Update"
               align="center"
               type="dotted"
-              ><b>SAU</b>
-            </p-divider>
+            ><b>SAU</b></p-divider>
             <div
               *ngIf="actionDetail?.after; let afterData"
               class="popup-content"
@@ -503,7 +468,17 @@
           </p-accordionTab>
         </ng-container>
       </p-accordion>
-    </perfect-scrollbar>
+
+      <!-- Hiển thị loading khi cuộn xuống -->
+      <div class="loading bottom" *ngIf="loadingDown">
+        <p>Đang tải thêm...</p>
+      </div>
+
+      <!-- Thông báo khi không còn dữ liệu -->
+      <div class="no-more" *ngIf="!hasNextPage && !hasPreviousPage && timeline.length > 0">
+        <p>Đã hết dữ liệu để hiển thị!</p>
+      </div>
+    </div>
   </div>
   <div class="card-footer text-right" [hidden]="_isMinimizePopup">
     <div class="btn-action-group">
