@@ -66,6 +66,7 @@
     "ngx-daterangepicker-material": "^4.0.1",
     "ngx-doc-viewer": "^2.0.4",
     "ngx-icon-picker": "^1.7.0",
+    "ngx-infinite-scroll": "^10.0.1",
     "ngx-mask": "^11.1.5",
     "ngx-perfect-scrollbar": "^10.1.0",
     "ngx-spinner": "^11.0.2",

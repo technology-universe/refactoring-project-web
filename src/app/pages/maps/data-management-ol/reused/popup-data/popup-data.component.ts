@@ -37,6 +37,7 @@ import { PopupSize } from '../../shared/configs/popup-size.config';
 import { Router } from '@angular/router';
 import { isBNH } from '@app/core/lib/check-province-code';
 import { PopupLogComponent } from '../../shared/components/popup-log/popup-log.component';
+import { PopupLogLeftComponent } from './popup-log-left/popup-log-left.component';
 
 @Component({
   selector: 'popup-data',
@@ -62,6 +63,7 @@ export class PopupDataComponent implements OnInit {
   @ViewChild(ConfirmModalComponent) deleteModal;
   @ViewChild(LinkTableMngComponent) _linkTableModal: LinkTableMngComponent;
   @ViewChild(PopupLogComponent) _popupLog: PopupLogComponent;
+  @ViewChild(PopupLogLeftComponent) _popupLogLeft: PopupLogLeftComponent;
 
   @Input() position: string;
   @Input() set inputListLayers(v: LayerListModel[]) {
@@ -241,6 +243,18 @@ export class PopupDataComponent implements OnInit {
       PopupSize.MD,
       null,
       this._currentLayerFields
+    );
+  }
+
+  handleOpenPopupLogLeft($event) {
+    let objClassCode = this.currentLayer?.code ?? '';
+    this._popupSize = this.POPUP_SIZE.MD;
+    this._popupLogLeft?.open(
+      this._data.id,
+      PopupSize.MD,
+      null,
+      this.currentLayer,
+      objClassCode
     );
   }
 

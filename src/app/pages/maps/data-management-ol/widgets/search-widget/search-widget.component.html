@@ -397,6 +397,14 @@
     </perfect-scrollbar>
   </div>
   <div class="card-footer text-right">
+    <button
+      *ngIf="isShowHistory"
+      class="btn btn-light"
+      (click)="handleOpenPopupLog(currentLayer)"
+      title="Lịch sử thay đổi"
+    >
+      <em class="mdi mdi-history"></em>
+    </button>
     <button type="button" class="btn btn-light" (click)="close()">
       <em class="mdi mdi-cancel"></em> {{ 'global_close' | translate }}
     </button>
@@ -409,3 +417,14 @@
   (onFilter)="handleFilter($event)"
   (onSelect)="handleSelectFilter($event)"
 ></popup-filter>
+
+<popup-log-right
+  [position]="'top-left'"
+  [listFieldType]="listFieldType"
+  [title]="'Lịch sử thay đổi'"
+  [currentLayer]="currentLayer"
+  [pagination]="pagination"
+  [fields]="fields"
+  [dataLog]="dataLog"
+  (filterSubmitted)="loadLog($event)"
+></popup-log-right>
