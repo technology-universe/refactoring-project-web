@@ -58,4 +58,11 @@ export class LogService {
 
     return this._http.get(url);
   }
+
+  getLogData(data) {
+    let url =
+      this.DRT_API_URL +
+      `logs?objclass=${data.layer.code}&action=${data.filterData.action}&start=${data.filterData.fromDate}&end=${data.filterData.toDate}&sort=${data.filterData.type}`;
+    return this._http.get(url);
+  }
 }

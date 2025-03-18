@@ -19,6 +19,10 @@ import { OverlayPanelModule } from 'primeng/overlaypanel';
 import { CalendarModule } from 'primeng/calendar';
 import { TooltipModule } from 'primeng/tooltip';
 import { DividerModule } from 'primeng/divider';
+// import { PopupLogComponent } from '../widgets/search-widget/popup-log/popup-log.component';
+import { PopupLogRightComponent } from '../widgets/search-widget/popup-log-right/popup-log-right.component';
+import { PopupLogLeftComponent } from '../reused/popup-data/popup-log-left/popup-log-left.component';
+import { InfiniteScrollModule } from 'ngx-infinite-scroll';
 
 @NgModule({
   declarations: [
@@ -27,6 +31,8 @@ import { DividerModule } from 'primeng/divider';
     ExportResultModalComponent,
     SelectboxTableComponent,
     PopupLogComponent,
+    PopupLogRightComponent,
+    PopupLogLeftComponent,
   ],
   imports: [
     CommonModule,
@@ -44,6 +50,7 @@ import { DividerModule } from 'primeng/divider';
     CalendarModule,
     TooltipModule,
     DividerModule,
+    InfiniteScrollModule,
   ],
   exports: [
     SelecboxSingleChoiceComponent,
@@ -51,6 +58,8 @@ import { DividerModule } from 'primeng/divider';
     ExportResultModalComponent,
     SelectboxTableComponent,
     PopupLogComponent,
+    PopupLogRightComponent,
+    PopupLogLeftComponent,
   ],
 })
 export class MapSharedModule {}
