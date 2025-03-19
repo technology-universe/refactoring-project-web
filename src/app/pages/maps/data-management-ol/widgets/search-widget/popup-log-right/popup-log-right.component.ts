@@ -4,15 +4,11 @@ import {
   Output,
   Input,
   EventEmitter,
-  ViewChild, OnChanges, SimpleChanges
+  ViewChild,
 } from '@angular/core';
 import { animate, style, transition, trigger } from '@angular/animations';
 import { PerfectScrollbarConfigInterface } from 'ngx-perfect-scrollbar';
-import {
-  ChildTableModel,
-  LayerListModel,
-  PopupDataModel,
-} from '@shared/models/layerlist.model';
+import { LayerListModel, PopupDataModel } from '@shared/models/layerlist.model';
 import { LayerFieldsModel } from '@shared/models/layerlist.model';
 import { Basic } from '@core/lib/basic';
 import { ToastrService } from 'ngx-toastr';
@@ -21,7 +17,6 @@ import { PopupConfig } from '@reused/shared/config/popup.config';
 import { AuthService } from '@core/services/auth/auth.service';
 import { ConfirmModalComponent } from '@app/reused/confirm-modal/confirm-modal.component';
 import { AutoFormProcess } from '@core/lib/auto-form-process';
-// import { PopupSize } from '../../configs/popup-size.config';
 import { PopupSize } from '../../../shared/configs/popup-size.config';
 import { DrawType } from '@app/core/map/enums/drawType';
 import { ObjTypeModel } from '@app/shared/models/main.model';
@@ -36,6 +31,7 @@ import { LogService } from '@app/core/services/basic/log.service';
 import { ActionType } from '@app/shared/enums/action-type.enum';
 import { OrderType } from '@app/shared/enums/order-type.enum';
 import { FormControl, FormGroup } from '@angular/forms';
+import { Severity } from '@app/shared/enums/severity.enum';
 
 @Component({
   selector: 'popup-log-right',
@@ -53,7 +49,7 @@ import { FormControl, FormGroup } from '@angular/forms';
     ]),
   ],
 })
-export class PopupLogRightComponent implements OnInit, OnChanges  {
+export class PopupLogRightComponent implements OnInit {
   //#region Input, Output
 
   @ViewChild(ConfirmModalComponent) deleteModal;
@@ -67,10 +63,6 @@ export class PopupLogRightComponent implements OnInit, OnChanges  {
   @Output() onClose = new EventEmitter<object>();
   @Output() onDeleteFeature = new EventEmitter<object>();
   @Output() onUpdateFeature = new EventEmitter<object>();
-
-  @Input() pagination: any;
-  @Input() fields: any[];
-  @Input() dataLog: any[];
 
   //#endregion
 
@@ -93,37 +85,21 @@ export class PopupLogRightComponent implements OnInit, OnChanges  {
     after: any;
   };
 
-  _isAdmin: boolean = false;
   _currentRole: string = '';
-  _permissionUpdateType: PermissionType = PermissionType.update;
-  _permissionDeleteType: PermissionType = PermissionType.delete;
-  linkTable: ChildTableModel[] = [];
-  //popup
-  // _data: any = {};
-  _dic: LayerFieldsModel[] = [];
-  _sortDic: LayerFieldsModel[] = [];
   _layerCode: string = '';
   _layerSubCode: string = '';
   _basicInforFields: string[] = PopupConfig.basicInforFields;
-  // _notShowingFields: string[] = PopupConfig.notShowingFields;
   _notShowingFields: string[] = [];
-  // _basicInforData: object = {};
-  // _detailInforData: object = {};
   _currentLayerFields: LayerFieldsModel[] = [];
   _currentPopupInfoCode: string = '';
-
-  _isShowBasicInfor: boolean = true;
-  _isShowDetailInfor: boolean = true;
   _isMinimizePopup: boolean = false;
 
   _popupSize: string = PopupSize.MD;
   actionType = ActionType;
-  listActionType = [
-    ActionType.Insert,
-    ActionType.Delete,
-  ].map((type) => ({
+  listActionType = [ActionType.Insert, ActionType.Delete].map((type) => ({
     code: type.toUpperCase(),
     name: this.convertActionName(type),
+    severity: this.convertActionType(type),
   }));
   listOrderType = [
     { code: OrderType.Ascending, name: 'Sớm nhất' },
@@ -132,12 +108,21 @@ export class PopupLogRightComponent implements OnInit, OnChanges  {
   filterForm: FormGroup;
   hasValueFilter: boolean;
   id: string;
-  // dataLog: any = []
-  // fields: any = []
-  // pagination: any
+  dataLog: any = [];
+  fields: any = [];
+  pagination: {
+    currentPage: number;
+    hasNextPage: boolean;
+    hasPreviousPage: boolean;
+    pageSize: number;
+    totalPages: number;
+    totalRecords: number;
+  };
+  pageIndex = 1;
+  pageSize = 10;
 
-  fromDate: any
-  toDate: any
+  fromDate: any;
+  toDate: any;
 
   //#endregion
 
@@ -158,10 +143,8 @@ export class PopupLogRightComponent implements OnInit, OnChanges  {
 
   //#region Lifecycle Hook
 
-
   ngOnInit(): void {
     //check permission
-    this._isAdmin = this._authService.isAdmin();
     this._currentRole = this._authService.getCurrentRole();
 
     if (!PopupConfig.position.includes(this.position))
@@ -175,32 +158,14 @@ export class PopupLogRightComponent implements OnInit, OnChanges  {
     });
 
     this.filterForm.get('range').valueChanges.subscribe((value: Date[]) => {
-      if (value && value.length === 2) {
+      if (!value) {
+        this.fromDate = undefined;
+        this.toDate = undefined;
+      } else if (value.length === 2) {
         this.fromDate = this.formatDateNg(value[0]);
         this.toDate = this.formatDateNg(value[1]);
       }
     });
-
-    
-
-    // this._logService.getLogData().subscribe((response:any) => {
-    //   if(response.code == 1){
-    //     this.pagination = response.pagination
-
-
-    //     response.fields.forEach(item => {
-    //       this.fields.push(item)
-    //     })
-
-
-    //     response.data.forEach(item => {
-    //       item.Timestamp = this.convertToGMT7(item.Timestamp)
-    //       this.dataLog.push(item)
-    //     })
-    //   }
-    // });
-
-
   }
 
   formatDateNg(date: Date): string {
@@ -210,7 +175,7 @@ export class PopupLogRightComponent implements OnInit, OnChanges  {
   isObject(value: any): boolean {
     return value && typeof value === 'object' && !Array.isArray(value);
   }
-  
+
   isArray(value: any): boolean {
     return Array.isArray(value);
   }
@@ -218,7 +183,7 @@ export class PopupLogRightComponent implements OnInit, OnChanges  {
   convertToGMT7(utcDateStr) {
     let date = new Date(utcDateStr);
     date.setHours(date.getHours() + 7);
-    return date.toLocaleString("vi-VN", { timeZone: "Asia/Ho_Chi_Minh" });
+    return date.toLocaleString('vi-VN', { timeZone: 'Asia/Ho_Chi_Minh' });
   }
 
   //#endregion
@@ -226,26 +191,14 @@ export class PopupLogRightComponent implements OnInit, OnChanges  {
   //#region Event
 
   onScrollDown(ev) {
-    console.log("scrolled down!!", ev);
-    console.log(this.pagination)
-  }
-
-  onUp(ev) {
-    console.log("scrolled up!", ev);
-    console.log(this.pagination)
+    if (this.pageIndex >= this.pagination.totalPages) return;
+    this.pageIndex++;
+    this.loadLog(null);
   }
 
   handleToggleInfor($event) {
     const fieldType = $event as ObjTypeModel;
     fieldType.show = fieldType.show == '1' ? '0' : '1';
-  }
-
-  handleToggleBasicInfor() {
-    this._isShowBasicInfor = !this._isShowBasicInfor;
-  }
-
-  handleToggleDetailInfor() {
-    this._isShowDetailInfor = !this._isShowDetailInfor;
   }
 
   handleTogglePopupMinimize() {
@@ -261,54 +214,11 @@ export class PopupLogRightComponent implements OnInit, OnChanges  {
     if (this._isMinimizePopup) this._isMinimizePopup = !this._isMinimizePopup;
   }
 
-  selectedAction: any
-  selectedType: any
-  selectedTime: any;
-
-
-  handleActionChange(event: any) {
-    this.selectedAction = event.value
-  }
-  
-  handleTypeChange(event: any) {
-    this.selectedType = event.value
-  }
-
-  @Output() filterSubmitted = new EventEmitter(); // Gửi sự kiện lên cha
-
-  localPagination: any;
-  localFields: any[] = [];
-  localDataLog: any[] = [];
-
-  ngOnChanges(changes: SimpleChanges) {
-    if (changes['pagination']) {
-      this.localPagination = changes['pagination'].currentValue;
-    }
-    if (changes['fields']) {
-      this.localFields = [...changes['fields'].currentValue];
-    }
-    if (changes['dataLog']) {
-      this.localDataLog = [...changes['dataLog'].currentValue];
-    }
-  }
-
-
   handleSubmitFilterForm($event) {
     this.hasValueFilter = this.hasFilter();
-    console.log('click')
-    console.log('this.selectedAction ', this.selectedAction)
-    console.log('this.selectedType ', this.selectedType)
-    console.log('date ', this.fromDate, this.toDate)
-
-    const filterData = {
-      action: this.selectedAction,
-      type: this.selectedType,
-      fromDate: this.fromDate,
-      toDate: this.toDate,
-    };
-
-    this.filterSubmitted.emit(filterData);
-    
+    this.pageIndex = 1;
+    this.dataLog = [];
+    this.loadLog(null);
   }
 
   handleExportExcel($event) {}
@@ -337,57 +247,46 @@ export class PopupLogRightComponent implements OnInit, OnChanges  {
 
   //#region Data
 
-  // loadLog() {
-  //   const value = this.filterForm.getRawValue();
-  //   const queryParams = {
-  //     table: this.currentLayer.codeOnDb,
-  //     id: this.id,
-  //     searchKey: value.searchKey,
-  //     action: value.action,
-  //     sort: value.sort,
-  //     start: value?.range?.[0]
-  //       ? this._datePipe.transform(value?.range?.[0], 'yyyy-MM-dd')
-  //       : undefined,
-  //     end: value?.range?.[1]
-  //       ? this._datePipe.transform(value?.range?.[1], 'yyyy-MM-dd')
-  //       : undefined,
-  //   };
+  loadLog(callback: Function) {
+    const filterValue = this.filterForm.getRawValue();
+    const body = {
+      sort: filterValue.sort,
+      action: filterValue.action,
+      start: this.fromDate,
+      end: this.toDate,
+      objclass: this.currentLayer.code,
+      pageIndex: this.pageIndex,
+      pageSize: this.pagination?.pageSize ?? this.pageSize,
+    };
 
-  //   this._logService
-  //     .getListActionLog(queryParams)
-  //     .subscribe((rs: ApiReturnModel) => {
-  //       if (rs.code !== 1) return;
-  //       this.timeline = rs.data;
+    this._logService.getLogData(body).subscribe((response: any) => {
+      if (response.code == 1) {
+        if (response.data.length > 0) {
+          if (callback instanceof Function) callback();
+        } else {
+          this._toastrService.error(
+            `Lớp dữ liệu "${this.currentLayer.name}" không có thông tin lịch sử thay đổi`
+          );
+        }
 
-  //       this.timeline.forEach(async (event) => {
-  //         event.Content = this.convertToLowerCaseField(event.Content);
-  //         const objClass = this.getObjClassByDBCode(event.TableName);
-  //         event['objClass'] = objClass;
-  //         // event['objFields'] = await this.getLayerFields(
-  //         //   event.Content,
-  //         //   objClass?.code,
-  //         //   objClass?.subCode
-  //         // );
-  //       });
-  //       // if (rs.code == 0) {
-  //       //   this.timeline = rs.data;
-
-  //       //   this.timeline.forEach(async (event) => {
-  //       //     event.Content = this.convertToLowerCaseField(event.Content);
-  //       //     const objClass = this.getObjClassByDBCode(event.TableName);
-  //       //     event['objClass'] = objClass;
-  //       //     event['objFields'] = await this.getLayerFields(
-  //       //       event.Content,
-  //       //       objClass?.code,
-  //       //       objClass?.subCode
-  //       //     );
-  //       //   });
-  //       // } else {
-  //       //   if (!this._authService.checkInvalidResponse(rs))
-  //       //     this._toastrService.error(rs.message);
-  //       // }
-  //     });
-  // }
+        this.pagination = response.pagination;
+        this.pageIndex = this.pagination.currentPage;
+        this.fields = [...response.fields];
+        const newDataLog = response.data.map((item) => ({
+          ...item,
+          Timestamp: this.convertToGMT7(item.Timestamp),
+          tableLabel: this.currentLayer.name,
+          actionLabel: this.listActionType?.find(
+            (actionType) => item.Action === actionType.code
+          )?.name,
+          actionSeverity: this.listActionType?.find(
+            (actionType) => item.Action === actionType.code
+          )?.severity,
+        }));
+        this.dataLog = [...this.dataLog, ...newDataLog];
+      }
+    });
+  }
 
   getLayerFields(_data, layerCode, layerSubCode) {
     this._layerListService
@@ -419,12 +318,6 @@ export class PopupLogRightComponent implements OnInit, OnChanges  {
 
   //#region Method
 
-  // getObjClassByDBCode(code) {
-  //   return this._basicService.listObjClass?.find(
-  //     (objClass) => objClass.codeOnDb === code
-  //   );
-  // }
-
   getCurrentLayerForPopup(code: string, subCode: string) {
     for (let item of this._basicService.listObjClass) {
       if (item.code === code && item.subCode === subCode) return item;
@@ -447,61 +340,42 @@ export class PopupLogRightComponent implements OnInit, OnChanges  {
     }
   };
 
-  open(id: string, code: string, subCode: string, objFields) {
-    // this._popupExtend.close();
-    this.isHiddenPopup = false;
-    this._isMinimizePopup = false;
+  open(id: string, code: string, subCode: string, objFields, objClass) {
+    if (!objClass) {
+      this._toastrService.error(
+        'Vui lòng chọn lớp dữ liệu để xem thông tin lịch sử thay đổi'
+      );
+      return;
+    }
+
     this._currentLayerFields = objFields;
     this._currentPopupInfoCode = '';
 
-    // this._data = data;
     this.id = id;
     this._layerCode = code;
     this._layerSubCode = subCode;
-    this._isShowBasicInfor = true;
-    this._isShowDetailInfor = true;
+    this.currentLayer = objClass;
+    this.pageIndex = 1;
+    this.dataLog = [];
 
-    // this.loadLog();
-
-    // this.getLayerFields(this._layerCode, this._layerSubCode);
-
-    // this.currentLayer = this.getCurrentLayerForPopup(
-    //   this._layerCode,
-    //   this._layerSubCode
-    // );
-    // this.linkTable = [];
-    // if (Basic.checkValidJSONString(this.currentLayer.extra)) {
-    //   let extraData = JSON.parse(this.currentLayer.extra);
-    //   if (extraData.childs) {
-    //     for (let item of extraData.childs) {
-    //       this.linkTable.push(this.processAndRenderColorAndIcon(item));
-    //     }
-    //   }
-    // }
+    this.loadLog(() => {
+      this.isHiddenPopup = false;
+      this._isMinimizePopup = false;
+    });
   }
 
   close() {
     this.isHiddenPopup = true;
-    // this.pubSubService.onClosedPopupData();
-    // this._popupExtend.close();
     this.onClose.emit();
   }
 
   openInfoModal(key: string, title: string, data: any) {
     if (this._currentPopupInfoCode != key) {
       this._currentPopupInfoCode = key;
-      // this._popupExtend.open(title, this._popupSize, data, this._layerCode);
     } else {
       this._currentPopupInfoCode = '';
-      // this._popupExtend.close();
     }
   }
-
-  // refreshData(data: object) {
-  //   if (!data) return;
-  //   this._data = data;
-  //   this.checkNotSharingFields(this._currentLayerFields);
-  // }
 
   checkNotSharingFieldByObjType(_data, fieldType: ObjTypeModel) {
     const result = {};
@@ -525,9 +399,6 @@ export class PopupLogRightComponent implements OnInit, OnChanges  {
 
   checkNotSharingFields(_data, layerFields: LayerFieldsModel[]) {
     if (!_data || !layerFields?.length) return;
-    //showing all layerfields & check basic || detail data
-    // this._basicInforData = [];
-    // this._detailInforData = [];
     const data = [];
     for (let field of layerFields) {
       if (!field) continue;
@@ -759,13 +630,13 @@ export class PopupLogRightComponent implements OnInit, OnChanges  {
   convertActionType(actionType: ActionType) {
     switch (actionType?.toLowerCase()) {
       case ActionType.Insert:
-        return 'success';
+        return Severity.Success;
       case ActionType.Update:
-        return 'primary';
+        return Severity.Primary;
       case ActionType.Delete:
-        return 'danger';
+        return Severity.Danger;
       default:
-        return 'info';
+        return Severity.Info;
     }
   }
 

@@ -398,9 +398,8 @@
   </div>
   <div class="card-footer text-right">
     <button
-      *ngIf="isShowHistory"
       class="btn btn-light"
-      (click)="handleOpenPopupLog(currentLayer)"
+      (click)="handleOpenPopupLog($event)"
       title="Lịch sử thay đổi"
     >
       <em class="mdi mdi-history"></em>
@@ -422,9 +421,4 @@
   [position]="'top-left'"
   [listFieldType]="listFieldType"
   [title]="'Lịch sử thay đổi'"
-  [currentLayer]="currentLayer"
-  [pagination]="pagination"
-  [fields]="fields"
-  [dataLog]="dataLog"
-  (filterSubmitted)="loadLog($event)"
 ></popup-log-right>

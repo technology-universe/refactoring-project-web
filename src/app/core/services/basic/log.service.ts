@@ -16,7 +16,7 @@ export class LogService {
   ) {}
 
   getListActionLog(queryParams?: any) {
-    let url = this.DRT_API_URL + 'logs';
+    let url = this.DRT_API_URL + 'auth/logs';
 
     if (
       queryParams &&
@@ -38,7 +38,7 @@ export class LogService {
   }
 
   getActionLog(queryParams?: any) {
-    let url = this.DRT_API_URL + 'logs/detail';
+    let url = this.DRT_API_URL + 'auth/logs/detail';
 
     if (
       queryParams &&
@@ -59,10 +59,25 @@ export class LogService {
     return this._http.get(url);
   }
 
-  getLogData(data) {
-    let url =
-      this.DRT_API_URL +
-      `logs?objclass=${data.layer.code}&action=${data.filterData.action}&start=${data.filterData.fromDate}&end=${data.filterData.toDate}&sort=${data.filterData.type}`;
+  getLogData(queryParams?: any) {
+    let url = this.DRT_API_URL + 'auth/logs';
+
+    if (
+      queryParams &&
+      Object.keys(queryParams)?.length > 0 &&
+      Object.values(queryParams)?.filter(
+        (value) => value !== undefined && value !== null
+      )?.length > 0
+    ) {
+      const urlTree = this._router.createUrlTree([''], {
+        queryParams,
+      });
+      const urlTreeSerialize = this._urlSerializer.serialize(urlTree);
+      url = url.concat(
+        urlTreeSerialize.replace('/?', url.indexOf('?') === -1 ? '?' : '&')
+      );
+    }
+
     return this._http.get(url);
   }
 }

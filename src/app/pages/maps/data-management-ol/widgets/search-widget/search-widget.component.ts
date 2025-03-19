@@ -157,13 +157,6 @@ export class SearchWidgetComponent implements OnInit {
   _popupSize: string = PopupSize.MD;
   _data: any = {};
   _currentLayerFields: LayerFieldsModel[] = [];
-  currentLayer: LayerListModel;
-
-  dataLog: any = [];
-  fields: any = [];
-  pagination: any;
-
-  isShowHistory: boolean = false;
 
   //#endregion
 
@@ -211,7 +204,8 @@ export class SearchWidgetComponent implements OnInit {
       this._data.id,
       PopupSize.MD,
       null,
-      this._currentLayerFields
+      this._currentLayerFields,
+      this.selectedLayer
     );
   }
 
@@ -228,7 +222,6 @@ export class SearchWidgetComponent implements OnInit {
   }
 
   handleSelectLayer(typeOfSearch, $event) {
-    this.isShowHistory = false;
     this.clearAttributesSearch();
     this.handleClearDrawSearch();
     this._popupFilter.close();
@@ -281,50 +274,6 @@ export class SearchWidgetComponent implements OnInit {
   handleSubmitSearchAttributes() {
     this.page = 1;
     if (this.selectedLayer) this._loadSearchData();
-    let layer = this.selectedLayer;
-    let filterData = {
-      action: '',
-      fromDate: '',
-      toDate: '',
-      type: '',
-    };
-    let body = { filterData, layer };
-
-    this._logService.getLogData(body).subscribe((response: any) => {
-      if (response.code == 1) {
-        if (response.data.length > 0) {
-          this.isShowHistory = true;
-        }
-
-        this.pagination = response.pagination;
-
-        this.fields = [...response.fields];
-        this.dataLog = response.data.map((item) => ({
-          ...item,
-          Timestamp: this.convertToGMT7(item.Timestamp),
-        }));
-      }
-    });
-  }
-
-  loadLog(filterData: any) {
-    let layer = this.selectedLayer;
-    let body = { filterData, layer };
-
-    this._logService.getLogData(body).subscribe((response: any) => {
-      if (response.code == 1) {
-        if (response.data.length > 0) {
-          this.isShowHistory = true;
-        }
-
-        this.pagination = response.pagination;
-        this.fields = [...response.fields];
-        this.dataLog = response.data.map((item) => ({
-          ...item,
-          Timestamp: this.convertToGMT7(item.Timestamp),
-        }));
-      }
-    });
   }
 
   convertToGMT7(utcDateStr) {

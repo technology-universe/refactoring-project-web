@@ -23,6 +23,9 @@ import { DividerModule } from 'primeng/divider';
 import { PopupLogRightComponent } from '../widgets/search-widget/popup-log-right/popup-log-right.component';
 import { PopupLogLeftComponent } from '../reused/popup-data/popup-log-left/popup-log-left.component';
 import { InfiniteScrollModule } from 'ngx-infinite-scroll';
+import { PopupLogRightContentComponent } from '../widgets/search-widget/popup-log-right-content/popup-log-right-content.component';
+import { FieldsetModule } from 'primeng/fieldset';
+import { TagModule } from 'primeng/tag';
 
 @NgModule({
   declarations: [
@@ -33,6 +36,7 @@ import { InfiniteScrollModule } from 'ngx-infinite-scroll';
     PopupLogComponent,
     PopupLogRightComponent,
     PopupLogLeftComponent,
+    PopupLogRightContentComponent,
   ],
   imports: [
     CommonModule,
@@ -51,6 +55,8 @@ import { InfiniteScrollModule } from 'ngx-infinite-scroll';
     TooltipModule,
     DividerModule,
     InfiniteScrollModule,
+    FieldsetModule,
+    TagModule,
   ],
   exports: [
     SelecboxSingleChoiceComponent,
