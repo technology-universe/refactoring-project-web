@@ -253,7 +253,7 @@ export class PopupDataComponent implements OnInit {
       this._data.id,
       PopupSize.MD,
       null,
-      this.currentLayer,
+      this._currentLayerFields,
       objClassCode
     );
   }

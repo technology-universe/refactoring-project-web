@@ -1,7 +1,7 @@
 .card.popup-data {
   position: absolute;
   z-index: 1000;
-  width: auto;
+  width: 30rem;
   min-width: 20rem;
   background-color: white;
   box-shadow: 5px 0 5px -2px rgba(0, 0, 0, 0.1) !important;
@@ -150,7 +150,7 @@
 }
 
 .card-body::after {
-  content: '';
+  // content: '';
   border: 3px solid #a6d5fa;
   border-radius: 5px;
   height: 88.5%;
@@ -164,7 +164,9 @@
 .scroll-data{
   // max-height: 200px;
   overflow-y: scroll;
-  // height: 100vh;
+  height: 100%;
+  padding-top: 5px;
+  padding-bottom: 5px;
 }
 
 .timeline-item {

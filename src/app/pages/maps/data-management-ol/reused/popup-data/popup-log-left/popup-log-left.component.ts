@@ -4,7 +4,9 @@ import {
   Output,
   Input,
   EventEmitter,
-  ViewChild, OnChanges, SimpleChanges
+  ViewChild,
+  OnChanges,
+  SimpleChanges,
 } from '@angular/core';
 import { animate, style, transition, trigger } from '@angular/animations';
 import { PerfectScrollbarConfigInterface } from 'ngx-perfect-scrollbar';
@@ -68,7 +70,7 @@ export class PopupLogLeftComponent implements OnInit, OnChanges {
   @Output() onDeleteFeature = new EventEmitter<object>();
   @Output() onUpdateFeature = new EventEmitter<object>();
 
-  @Input() pagination: any;
+  // @Input() pagination: any;
   // @Input() fields: any[];
   // @Input() dataLog: any[];
 
@@ -123,9 +125,11 @@ export class PopupLogLeftComponent implements OnInit, OnChanges {
   listActionType = [
     ActionType.Insert,
     ActionType.Delete,
+    ActionType.Update,
   ].map((type) => ({
     code: type.toUpperCase(),
     name: this.convertActionName(type),
+    severity: this.convertActionType(type),
   }));
   listOrderType = [
     { code: OrderType.Ascending, name: 'Sớm nhất' },
@@ -138,8 +142,18 @@ export class PopupLogLeftComponent implements OnInit, OnChanges {
   // fields: any = []
   // pagination: any
 
-  fromDate: any
-  toDate: any
+  fromDate: any;
+  toDate: any;
+  pagination: {
+    currentPage: number;
+    hasNextPage: boolean;
+    hasPreviousPage: boolean;
+    pageSize: number;
+    totalPages: number;
+    totalRecords: number;
+  };
+  pageIndex = 1;
+  pageSize = 10;
 
   //#endregion
 
@@ -154,12 +168,11 @@ export class PopupLogLeftComponent implements OnInit, OnChanges {
     private _decimalPipe: DecimalPipe,
     private _datePipe: DatePipe,
     private _logService: LogService
-  ) { }
+  ) {}
 
   //#endregion
 
   //#region Lifecycle Hook
-
 
   ngOnInit(): void {
     //check permission
@@ -183,17 +196,13 @@ export class PopupLogLeftComponent implements OnInit, OnChanges {
       }
     });
 
-
-
     // this._logService.getLogData().subscribe((response:any) => {
     //   if(response.code == 1){
     //     this.pagination = response.pagination
 
-
     //     response.fields.forEach(item => {
     //       this.fields.push(item)
     //     })
-
 
     //     response.data.forEach(item => {
     //       item.Timestamp = this.convertToGMT7(item.Timestamp)
@@ -201,8 +210,6 @@ export class PopupLogLeftComponent implements OnInit, OnChanges {
     //     })
     //   }
     // });
-
-
   }
 
   formatDateNg(date: Date): string {
@@ -232,40 +239,40 @@ export class PopupLogLeftComponent implements OnInit, OnChanges {
   returnArrayV2(data: any, field: any) {
     let value = data[field];
     return value;
-
   }
   checkHaveValue(data: any, field: any) {
     let value = data[field];
-    let check = value && value != "" && value != null && value != undefined ? true : false;
+    let check =
+      value && value != '' && value != null && value != undefined
+        ? true
+        : false;
     return check;
   }
 
   returnObjValueInsert(data: any, field: any) {
     let value = data[field];
     return value.Name;
-
   }
 
   convertToGMT7(utcDateStr) {
     let date = new Date(utcDateStr);
     date.setHours(date.getHours() + 7);
-    return date.toLocaleString("vi-VN", { timeZone: "Asia/Ho_Chi_Minh" });
+    return date.toLocaleString('vi-VN', { timeZone: 'Asia/Ho_Chi_Minh' });
   }
-
-
 
   //#endregion
 
   //#region Event
 
   onScrollDown(ev) {
-    console.log("scrolled down!!", ev);
-    console.log(this.pagination)
+    if (this.pageIndex >= this.pagination.totalPages) return;
+    this.pageIndex++;
+    this.loadLog(null);
   }
 
   onUp(ev) {
-    console.log("scrolled up!", ev);
-    console.log(this.pagination)
+    console.log('scrolled up!', ev);
+    console.log(this.pagination);
   }
 
   handleToggleInfor($event) {
@@ -294,17 +301,16 @@ export class PopupLogLeftComponent implements OnInit, OnChanges {
     if (this._isMinimizePopup) this._isMinimizePopup = !this._isMinimizePopup;
   }
 
-  selectedAction: any
-  selectedType: any
+  selectedAction: any;
+  selectedType: any;
   selectedTime: any;
 
-
   handleActionChange(event: any) {
-    this.selectedAction = event.value
+    this.selectedAction = event.value;
   }
 
   handleTypeChange(event: any) {
-    this.selectedType = event.value
+    this.selectedType = event.value;
   }
 
   @Output() filterSubmitted = new EventEmitter(); // Gửi sự kiện lên cha
@@ -325,10 +331,8 @@ export class PopupLogLeftComponent implements OnInit, OnChanges {
     }
   }
 
-
   handleSubmitFilterForm($event) {
     this.hasValueFilter = this.hasFilter();
-
 
     const filterData = {
       action: this.selectedAction,
@@ -338,10 +342,9 @@ export class PopupLogLeftComponent implements OnInit, OnChanges {
     };
 
     this.filterSubmitted.emit(filterData);
-
   }
 
-  handleExportExcel($event) { }
+  handleExportExcel($event) {}
 
   hangleOpenTab($event) {
     const index = $event.index;
@@ -478,17 +481,17 @@ export class PopupLogLeftComponent implements OnInit, OnChanges {
   };
 
   getValue(fieldCode: string): any {
-
     if (!fieldCode || !this.dataLog || this.dataLog.length === 0) {
       return 'N/A';
     }
 
     // Giả sử dataLog có dữ liệu tương ứng
-    const record = this.dataLog.find(item => item.Content?.after?.[fieldCode] !== undefined);
+    const record = this.dataLog.find(
+      (item) => item.Content?.after?.[fieldCode] !== undefined
+    );
 
     return record ? record.Content.after[fieldCode] : 'Không có dữ liệu';
   }
-
 
   isFieldAvailable(data: any, field: any): boolean {
     let result = data.hasOwnProperty(field);
@@ -498,10 +501,56 @@ export class PopupLogLeftComponent implements OnInit, OnChanges {
   getFieldsForTable(tableName: string) {
     let lsField = this.fields[tableName];
     // Lọc bỏ các phần tử có Code là "CreatedAt" hoặc "UpdatedAt"
-    lsField = lsField.filter(field => field.Code !== "CreatedAt" && field.Code !== "UpdatedAt" && field.Code !== "StatusUpdAt");
+    lsField = lsField.filter(
+      (field) =>
+        field.Code !== 'CreatedAt' &&
+        field.Code !== 'UpdatedAt' &&
+        field.Code !== 'StatusUpdAt'
+    );
     return lsField || [];
   }
 
+  loadLog(callback: Function) {
+    const filterValue = this.filterForm.getRawValue();
+    const body = {
+      id: this.id,
+      sort: filterValue.sort,
+      action: filterValue.action,
+      start: this.fromDate,
+      end: this.toDate,
+      objclass: this.currentLayer.code,
+      pageIndex: this.pageIndex,
+      pageSize: this.pagination?.pageSize ?? this.pageSize,
+    };
+
+    this._logService.getLogData(body).subscribe((response: any) => {
+      if (response.code == 1) {
+        if (response.data.length > 0) {
+          if (callback instanceof Function) callback();
+        } else {
+          this._toastrService.error(
+            `Lớp dữ liệu "${this.currentLayer.name}" không có thông tin lịch sử thay đổi`
+          );
+        }
+
+        this.pagination = response.pagination;
+        this.pageIndex = this.pagination.currentPage;
+        this.fields = response.fields;
+        const newDataLog = response.data.map((item) => ({
+          ...item,
+          Timestamp: this.convertToGMT7(item.Timestamp),
+          tableLabel: this.currentLayer.name,
+          actionLabel: this.listActionType?.find(
+            (actionType) => item.Action === actionType.code
+          )?.name,
+          actionSeverity: this.listActionType?.find(
+            (actionType) => item.Action === actionType.code
+          )?.severity,
+        }));
+        this.dataLog = [...this.dataLog, ...newDataLog];
+      }
+    });
+  }
 
   loadLogNew(objclass) {
     const value = this.filterForm.getRawValue();
@@ -519,47 +568,70 @@ export class PopupLogLeftComponent implements OnInit, OnChanges {
         : undefined,
     };
 
-    this._logService
-      .getListActionLog(queryParams)
-      .subscribe((rs: any) => {
-        if (rs.code !== 1) return;
-        this.dataLog = rs.data;
-        this.fields = rs.fields;
+    this._logService.getListActionLog(queryParams).subscribe((rs: any) => {
+      if (rs.code !== 1) return;
+      this.dataLog = rs.data;
+      this.fields = rs.fields;
 
-
-      });
+      const newDataLog = rs.data.map((item) => ({
+        ...item,
+        Timestamp: this.convertToGMT7(item.Timestamp),
+        tableLabel: this.currentLayer.name,
+        actionLabel: this.listActionType?.find(
+          (actionType) => item.Action === actionType.code
+        )?.name,
+        actionSeverity: this.listActionType?.find(
+          (actionType) => item.Action === actionType.code
+        )?.severity,
+      }));
+      this.dataLog = [...this.dataLog, ...newDataLog];
+    });
   }
   mergFieldsForUpdate(data: any) {
     let tblName = data.TableName;
     let lsField = this.fields[tblName];
-    lsField = lsField.filter(field => field.Code !== "CreatedAt" && field.Code !== "UpdatedAt" && field.Code !== "StatusUpdAt");
-
+    lsField = lsField.filter(
+      (field) =>
+        field.Code !== 'CreatedAt' &&
+        field.Code !== 'UpdatedAt' &&
+        field.Code !== 'StatusUpdAt'
+    );
 
     // Lấy danh sách các key của object a
     let keysUpdate = Object.keys(data.Content.after);
 
-
     // Lọc các phần tử trong b có CodeOnDb trùng với key trong a
-    lsField = lsField.filter(item => keysUpdate.includes(item.CodeOnDb));
-    let result = this.compareChanges(lsField, data.Content.before, data.Content.after);
+    lsField = lsField.filter((item) => keysUpdate.includes(item.CodeOnDb));
+    let result = this.compareChanges(
+      lsField,
+      data.Content.before,
+      data.Content.after
+    );
     return result;
   }
 
   compareChanges(field: any[], before: any, after: any) {
     return field
-      .filter(f => before[f.CodeOnDb] !== undefined || after[f.CodeOnDb] !== undefined)
-      .map(f => ({
+      .filter(
+        (f) =>
+          before[f.CodeOnDb] !== undefined || after[f.CodeOnDb] !== undefined
+      )
+      .map((f) => ({
         Code: f.Code,
-        CodeOnDb:f.CodeOnDb,
+        CodeOnDb: f.CodeOnDb,
         Name: f.Name,
         before: before[f.CodeOnDb] || null,
-        after: after[f.CodeOnDb] || null
+        after: after[f.CodeOnDb] || null,
       }));
   }
 
-  open(id: string, code: string, subCode: string, objFields: any, objClassCode: any) {
-
-
+  open(
+    id: string,
+    code: string,
+    subCode: string,
+    objFields: any,
+    objClassCode: any
+  ) {
     // this._popupExtend.close();
     this.isHiddenPopup = false;
     this._isMinimizePopup = false;
@@ -572,8 +644,10 @@ export class PopupLogLeftComponent implements OnInit, OnChanges {
     this._layerSubCode = subCode;
     this._isShowBasicInfor = true;
     this._isShowDetailInfor = true;
+    this.pageIndex = 1;
+    this.dataLog = [];
 
-    this.loadLogNew(objClassCode);
+    this.loadLog(objClassCode);
 
     // this.getLayerFields(this._layerCode, this._layerSubCode);
 
@@ -867,7 +941,6 @@ export class PopupLogLeftComponent implements OnInit, OnChanges {
         return 'Không rõ';
     }
   }
-
 
   convertActionType(actionType: ActionType) {
     switch (actionType?.toLowerCase()) {
