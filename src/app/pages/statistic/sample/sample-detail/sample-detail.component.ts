@@ -105,6 +105,7 @@ export class SampleDetailComponent implements OnInit {
     this.changePage();
   }
   handleChangeTab($event) {
+    this.page = 1;
     this.typeCode = $event.nextId;
     this.getListSample(this.typeCode);
 }

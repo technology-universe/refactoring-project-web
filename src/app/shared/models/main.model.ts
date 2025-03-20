@@ -33,6 +33,7 @@ export class ObjectFieldModel {
     dataType: string;
     id: string;
     name: string;
+    displayName?: string;
     nameEn: string;
     objClassCode: string;
     objClassSubCode: string;
@@ -53,6 +54,7 @@ export class ObjectFieldModel {
     filterType?: string;
     filterValues?: any;
     logicType?: LogicType;
+    children: ObjectFieldModel[];
 }
 
 export class ObjTypeModel {
@@ -212,6 +214,7 @@ export class ObjFieldV2Model {
     dataType: string;
     id: string;
     name: string;
+    displayName?: string;
     nameEn: string;
     objClassCode: string;
     objClassSubCode: string;
@@ -228,6 +231,7 @@ export class ObjFieldV2Model {
     maxValue?: string;
     validateRegex?: string;
     extra: string;
+    children?: ObjFieldV2Model[];
 }
 
 export class ObjFieldDynModel {

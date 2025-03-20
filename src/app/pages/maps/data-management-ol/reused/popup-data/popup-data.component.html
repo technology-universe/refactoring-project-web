@@ -638,7 +638,7 @@
       <button
         *ngIf="isAdmin"
         class="btn-action-popup text-info"
-        (click)="handleOpenPopupLog(currentLayer)"
+        (click)="handleOpenPopupLogLeft(currentLayer)"
         title="Lịch sử thay đổi"
       >
         <em class="mdi mdi-history"></em>
@@ -707,3 +707,10 @@
   [title]="'Lịch sử thay đổi'"
   [currentLayer]="currentLayer"
 ></popup-log>
+
+<popup-log-left
+  [position]="'top-right'"
+  [listFieldType]="listFieldType"
+  [title]="'Lịch sử thay đổi'"
+  [currentLayer]="currentLayer"
+></popup-log-left>

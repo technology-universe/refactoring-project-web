@@ -37,6 +37,7 @@ import { PopupSize } from '../../shared/configs/popup-size.config';
 import { Router } from '@angular/router';
 import { isBNH } from '@app/core/lib/check-province-code';
 import { PopupLogComponent } from '../../shared/components/popup-log/popup-log.component';
+import { PopupLogLeftComponent } from './popup-log-left/popup-log-left.component';
 
 @Component({
   selector: 'popup-data',
@@ -62,6 +63,7 @@ export class PopupDataComponent implements OnInit {
   @ViewChild(ConfirmModalComponent) deleteModal;
   @ViewChild(LinkTableMngComponent) _linkTableModal: LinkTableMngComponent;
   @ViewChild(PopupLogComponent) _popupLog: PopupLogComponent;
+  @ViewChild(PopupLogLeftComponent) _popupLogLeft: PopupLogLeftComponent;
 
   @Input() position: string;
   @Input() set inputListLayers(v: LayerListModel[]) {
@@ -171,6 +173,7 @@ export class PopupDataComponent implements OnInit {
   handleTogglePopupMinimize() {
     this._isMinimizePopup = !this._isMinimizePopup;
     this._popupExtend.close();
+    this._popupLogLeft.close();
   }
 
   handleTogglePopupSize(size: string) {
@@ -191,6 +194,7 @@ export class PopupDataComponent implements OnInit {
 
   handleUpdateFeature() {
     this._popupExtend.close();
+    this._popupLogLeft.close();
     this.onUpdateFeature.emit({
       layer: this.currentLayer,
       data: this._data,
@@ -241,6 +245,18 @@ export class PopupDataComponent implements OnInit {
       PopupSize.MD,
       null,
       this._currentLayerFields
+    );
+  }
+
+  handleOpenPopupLogLeft($event) {
+    let objClassCode = this.currentLayer?.code ?? '';
+    this._popupSize = this.POPUP_SIZE.MD;
+    this._popupLogLeft?.open(
+      this._data.id,
+      PopupSize.MD,
+      null,
+      this._currentLayerFields,
+      objClassCode
     );
   }
 
@@ -347,6 +363,7 @@ export class PopupDataComponent implements OnInit {
 
   open(title: string, data: object, code: string, subCode: string) {
     this._popupExtend.close();
+    this._popupLogLeft.close();
     this.isHiddenPopup = false;
     this._isMinimizePopup = false;
     this._currentLayerFields = [];
@@ -380,6 +397,7 @@ export class PopupDataComponent implements OnInit {
     this.isHiddenPopup = true;
     // this.pubSubService.onClosedPopupData();
     this._popupExtend.close();
+    this._popupLogLeft.close();
     this.onClose.emit();
   }
 
@@ -390,6 +408,7 @@ export class PopupDataComponent implements OnInit {
     } else {
       this._currentPopupInfoCode = '';
       this._popupExtend.close();
+      this._popupLogLeft.close();
     }
   }
 

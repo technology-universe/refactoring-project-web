@@ -109,6 +109,7 @@ export class LayerFieldsModel {
     dataType: string;
     id: string;
     name: string;
+    displayName?: string;
     nameEn: string;
     objClassCode: string;
     objClassSubCode: string;
@@ -127,6 +128,7 @@ export class LayerFieldsModel {
     extra: string;
     fieldSize?: number;
     fieldType?: ObjTypeModel;
+    children?: LayerFieldsModel[];
 }
 
 
