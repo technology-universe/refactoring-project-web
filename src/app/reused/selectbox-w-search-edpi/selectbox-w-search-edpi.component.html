@@ -1,18 +1,24 @@
-<div ngbDropdown container="body" class="d-inline-block custom-dropdown-menu">
-    <button class="dropdown-menu-toggle" id="dropdownSelectbox" [disabled]="disabled" (click)="onClickDropdown()" ngbDropdownToggle>
-        <span class="text-overflow pl-3" title="{{ title | translate}}">{{ title | translate}}</span>
+<div ngbDropdown container="body" class="d-inline-block custom-dropdown">
+    <!-- Nút mở dropdown -->
+    <button class="dropdown-toggle" id="dropdownSelectbox" [disabled]="disabled" (click)="onClickDropdown()" ngbDropdownToggle>
+        <span class="text-overflow" title="{{ title | translate }}">{{ title | translate }}</span>
         <em class="mdi mdi-chevron-down dropdown-icon"></em>
     </button>
-    <div ngbDropdownMenu aria-labelledby="dropdownSelectbox">
-        <div class="dropdown-input pl-2 pr-2 mb-2">
-            <searchbox [id]='searchId' [value]="searchKey" (onSearch)="onKeyUpSearch($event)"></searchbox>
+
+    <!-- Nội dung dropdown -->
+    <div ngbDropdownMenu class="dropdown-menu" aria-labelledby="dropdownSelectbox">
+        <!-- Ô tìm kiếm -->
+        <div class="dropdown-input">
+            <searchbox [id]="searchId" [value]="searchKey" (onSearch)="onKeyUpSearch($event)"></searchbox>
         </div>
-        <perfect-scrollbar *ngIf = "searchKey.length > 0" class="dropdown-menu-toggle" fxFlex="auto" [config]="scrollbarConfig">
+
+        <!-- Danh sách mục chọn -->
+        <perfect-scrollbar *ngIf="searchKey.length > 0" class="scroll-view" fxFlex="auto" [config]="scrollbarConfig">
             <div *ngFor="let item of showingData">
-                <div ngbDropdownItem class="row ml-2 dropdown-items" (click)="selectedRow(item)">
-                    <div class="col-12 text-overflow" title="{{item.code}} - {{item.name}}">
-                      {{item.code}} - {{item.name}}
-                    </div>
+                <div ngbDropdownItem class="dropdown-item" (click)="selectedRow(item)">
+                    <span class="text-overflow" title="{{ item.code }} - {{ item.name }}">
+                        {{ item.code }} - {{ item.name }}
+                    </span>
                 </div>
             </div>
         </perfect-scrollbar>
