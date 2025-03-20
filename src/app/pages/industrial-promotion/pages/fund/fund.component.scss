@@ -31,3 +31,9 @@ h4 {
   background-color: #f8f9fa;
   border: unset;
 }
+h4 {
+  max-width: 50%;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}

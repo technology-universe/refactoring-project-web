@@ -120,12 +120,9 @@
                             <ng-container
                               *ngFor="let child of childFundObjField.children"
                             >
-                              <div
-                                class="pl-2 pr-2 col-{{
-                                  childFundObjField.children?.length > 1 ? 6 : 12
-                                }}"
-                              >
-                                <p-divider align="left" type="solid">
+                            <div class="pl-2 pr-2 col-{{ childFundObjField.children?.length > 1 ? 6 : 12 }}" style="max-width: 50%;">
+                                <p-divider align="left" type="solid"     title="{{ child.displayName }}"
+                                >
                                   <h4>{{ child.displayName }}</h4>
                                 </p-divider>
                                 <div class="wrapper-item">
