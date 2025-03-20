@@ -16,6 +16,7 @@
   </ng-template>
   <ng-template pTemplate="content" let-data>
     <p-fieldset
+      psdFieldset
       [toggleable]="true"
       [collapsed]="true"
       [legend]="data.Timestamp + ' - ' + data.actionLabel"
@@ -29,7 +30,7 @@
               class="mb-0"
               *ngIf="checkHaveValue(data?.Content?.after, field.CodeOnDb)"
             >
-              {{ field.Name }} :
+              <strong>{{ field.Name }}: </strong>
               <ng-container
                 *ngIf="
                   isObjectV2(data?.Content?.after, field.CodeOnDb);
@@ -46,17 +47,19 @@
                     else rawValueAfter
                   "
                 >
-                  <span
-                    *ngFor="
-                      let item of returnArrayV2(
-                        data?.Content?.after,
-                        field.CodeOnDb
-                      );
-                      let last = last
-                    "
-                  >
-                    {{ item.Name }}{{ last ? '' : ', ' }}
-                  </span>
+                  <ul>
+                    <li
+                      *ngFor="
+                        let item of returnArrayV2(
+                          data?.Content?.after,
+                          field.CodeOnDb
+                        );
+                        let last = last
+                      "
+                    >
+                      {{ item.Name }}
+                    </li>
+                  </ul>
                 </ng-container>
                 <ng-template #rawValueAfter>
                   {{ data.Content.after[field.CodeOnDb] }}
@@ -70,7 +73,7 @@
               class="mb-0"
               *ngIf="checkHaveValue(data?.Content?.before, field.CodeOnDb)"
             >
-              {{ field.Name }} :
+              <strong>{{ field.Name }}: </strong>
               <ng-container
                 *ngIf="
                   isObjectV2(data?.Content?.before, field.CodeOnDb);
@@ -89,17 +92,19 @@
                     else rawValueAfter
                   "
                 >
-                  <span
-                    *ngFor="
-                      let item of returnArrayV2(
-                        data?.Content?.before,
-                        field.CodeOnDb
-                      );
-                      let last = last
-                    "
-                  >
-                    {{ item.Name }}{{ last ? '' : ', ' }}
-                  </span>
+                  <ul>
+                    <li
+                      *ngFor="
+                        let item of returnArrayV2(
+                          data?.Content?.before,
+                          field.CodeOnDb
+                        );
+                        let last = last
+                      "
+                    >
+                      {{ item.Name }}
+                    </li>
+                  </ul>
                 </ng-container>
                 <ng-template #rawValueAfter>
                   {{ data.Content.before[field.CodeOnDb] }}
@@ -112,7 +117,7 @@
       <ng-container *ngIf="data.Action === 'UPDATE'">
         <ng-container *ngFor="let field of mergFieldsForUpdate(data)">
           <p class="mb-0">
-            {{ field.Name }}:
+            <strong>{{ field.Name }}: </strong>
             <ng-container
               *ngIf="
                 isObjectV2(data?.Content?.before, field.CodeOnDb);
@@ -128,17 +133,19 @@
                   else rawValueBefore
                 "
               >
-                <span
-                  *ngFor="
-                    let item of returnArrayV2(
-                      data?.Content?.before,
-                      field.CodeOnDb
-                    );
-                    let last = last
-                  "
-                >
-                  {{ item.Name }}{{ last ? '' : ', ' }}
-                </span>
+                <ul>
+                  <li
+                    *ngFor="
+                      let item of returnArrayV2(
+                        data?.Content?.before,
+                        field.CodeOnDb
+                      );
+                      let last = last
+                    "
+                  >
+                    {{ item.Name }}
+                  </li>
+                </ul>
               </ng-container>
               <ng-template #rawValueBefore>
                 <ng-container
@@ -171,17 +178,19 @@
                   else rawValueAfter
                 "
               >
-                <span
-                  *ngFor="
-                    let item of returnArrayV2(
-                      data?.Content?.after,
-                      field.CodeOnDb
-                    );
-                    let last = last
-                  "
-                >
-                  {{ item.Name }}{{ last ? '' : ', ' }}
-                </span>
+                <ul>
+                  <li
+                    *ngFor="
+                      let item of returnArrayV2(
+                        data?.Content?.after,
+                        field.CodeOnDb
+                      );
+                      let last = last
+                    "
+                  >
+                    {{ item.Name }}
+                  </li>
+                </ul>
               </ng-container>
               <ng-template #rawValueAfter>
                 <ng-container

@@ -173,6 +173,7 @@ export class PopupDataComponent implements OnInit {
   handleTogglePopupMinimize() {
     this._isMinimizePopup = !this._isMinimizePopup;
     this._popupExtend.close();
+    this._popupLogLeft.close();
   }
 
   handleTogglePopupSize(size: string) {
@@ -193,6 +194,7 @@ export class PopupDataComponent implements OnInit {
 
   handleUpdateFeature() {
     this._popupExtend.close();
+    this._popupLogLeft.close();
     this.onUpdateFeature.emit({
       layer: this.currentLayer,
       data: this._data,
@@ -361,6 +363,7 @@ export class PopupDataComponent implements OnInit {
 
   open(title: string, data: object, code: string, subCode: string) {
     this._popupExtend.close();
+    this._popupLogLeft.close();
     this.isHiddenPopup = false;
     this._isMinimizePopup = false;
     this._currentLayerFields = [];
@@ -394,6 +397,7 @@ export class PopupDataComponent implements OnInit {
     this.isHiddenPopup = true;
     // this.pubSubService.onClosedPopupData();
     this._popupExtend.close();
+    this._popupLogLeft.close();
     this.onClose.emit();
   }
 
@@ -404,6 +408,7 @@ export class PopupDataComponent implements OnInit {
     } else {
       this._currentPopupInfoCode = '';
       this._popupExtend.close();
+      this._popupLogLeft.close();
     }
   }
 

@@ -333,15 +333,9 @@ export class PopupLogLeftComponent implements OnInit, OnChanges {
 
   handleSubmitFilterForm($event) {
     this.hasValueFilter = this.hasFilter();
-
-    const filterData = {
-      action: this.selectedAction,
-      type: this.selectedType,
-      fromDate: this.fromDate,
-      toDate: this.toDate,
-    };
-
-    this.filterSubmitted.emit(filterData);
+    this.dataLog = [];
+    this.pageIndex = 1;
+    this.loadLog(null);
   }
 
   handleExportExcel($event) {}
@@ -529,7 +523,7 @@ export class PopupLogLeftComponent implements OnInit, OnChanges {
           if (callback instanceof Function) callback();
         } else {
           this._toastrService.error(
-            `Lớp dữ liệu "${this.currentLayer.name}" không có thông tin lịch sử thay đổi`
+            `Doanh nghiệp không có thông tin lịch sử thay đổi`
           );
         }
 
