@@ -31,9 +31,14 @@ h4 {
   background-color: #f8f9fa;
   border: unset;
 }
-h4 {
-  max-width: 50%;
-  white-space: nowrap;
+.title-multiline {
+  display: -webkit-box;
+  -webkit-line-clamp: 2; 
+  -webkit-box-orient: vertical;
   overflow: hidden;
   text-overflow: ellipsis;
+  height: 2.7em; 
+  line-height: 1.35em;   
+  word-break: break-word; 
+  text-align: left;
 }
