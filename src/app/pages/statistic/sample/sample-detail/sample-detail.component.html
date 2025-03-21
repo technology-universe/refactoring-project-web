@@ -1,39 +1,35 @@
 <div class="card">
   <div class="card-body">
     <ngb-tabset #tabset="ngbTabset" (tabChange)="handleChangeTab($event)">
+      <!-- Tab EGOV -->
       <ngb-tab id="EGOV">
         <ng-template ngbTabTitle>
           {{ "report_egov" | translate }}
         </ng-template>
         <ng-template ngbTabContent>
-          <div
-            class="btn-group location d-flex justify-content-end"
-            role="group"
-          >
+          <div class="btn-group location d-flex justify-content-end" role="group">
             <div class="col-lg-4 col-md-4 col-sm-2 p-0">
-              <div class="">
-                <form class="app-search mr-2">
-                  <div>
-                    <searchbox
-                      [id]="'searchReportId'"
-                      [value]="searchKey"
-                      (onSearch)="search($event)"
-                    >
-                    </searchbox>
-                  </div>
-                </form>
-              </div>
+              <form class="app-search mr-2">
+                <div>
+                  <searchbox
+                    [id]="'searchReportId'"
+                    [value]="searchKey"
+                    (onSearch)="search($event)"
+                  >
+                  </searchbox>
+                </div>
+              </form>
             </div>
           </div>
+
           <div class="card">
             <div class="row mt-1">
               <div class="col-12 text-right">
-                <span class="badge---badge-success"
-                  ><strong class="font-8"
-                    >{{ "global_amount" | translate }} :
-                    {{ collectionSize }}</strong
-                  ></span
-                >
+                <span class="badge---badge-success">
+                  <strong class="font-8">
+                    {{ "global_amount" | translate }} : {{ collectionSize }}
+                  </strong>
+                </span>
               </div>
 
               <div class="col-12">
@@ -42,136 +38,112 @@
                     class="scrollView"
                     [config]="scrollbarConfig"
                     style="height: calc(100vh - 17.5em)"
-                    *ngIf="dataTable.length > 0"
+                    *ngIf="hasGroupedData"
                   >
-                    <table
-                      class="table table-hover"
-                      id="exportTable"
-                      #exportTable
-                    >
+                    <table class="table table-hover">
                       <thead class="table-light header-table-fix">
-                        <tr class="text-center">
-                          <th class="action-col" scope="col">
+                        <tr>
+                          <th class="action-col text-center" scope="col">
                             {{ "global_action" | translate }}
                           </th>
-                          <th style="min-width: 150px" scope="col">
+                          <th style="min-width: 150px" class="text-left" scope="col">
                             {{ "statistic-name-sample" | translate }}
                           </th>
-                          <th style="min-width: 150px" scope="col">
+                          <th style="min-width: 150px" class="text-left" scope="col">
                             {{ "statistic-decription" | translate }}
                           </th>
                         </tr>
                       </thead>
                       <tbody>
-                        <tr *ngFor="let row of dataTable">
-                          <td class="text-center" style="max-width: 100px">
-                            <button
-                              class="btn btn-action"
-                              title="{{ 'global_detail' | translate }}"
-                              (click)="detailSample(row)"
-                            >
-                              <span class="mdi mdi-eye text-success"></span>
-                            </button>
-                            <button
-                              class="btn btn-action"
-                              title="{{ 'statistic-export' | translate }}"
-                              (click)="
-                                openModal(
-                                  row.code,
-                                  row.name,
-                                  row.requiredColumn
-                                )
-                              "
-                            >
-                              <span
-                                class="mdi mdi-download text-primary"
-                              ></span>
-                            </button>
-                          </td>
-                          <td style="min-width: 150px">
-                            <p *ngIf="row.name">{{ row.name }}</p>
-                            <p *ngIf="!row.name" class="not-found-content mb-1">
-                              <em>{{ "global_no-infor" | translate }}</em>
-                            </p>
-                          </td>
-                          <td class="text-center" style="min-width: 150px">
-                            <p *ngIf="row.decription">{{ row.decription }}</p>
-                            <p
-                              *ngIf="!row.decription"
-                              class="not-found-content mb-1"
-                            >
-                              <em>{{ "global_no-infor" | translate }}</em>
-                            </p>
-                          </td>
-                        </tr>
+                        <ng-container *ngFor="let group of groupedData | keyvalue">
+                          <tr
+                            class="group-header"
+                            [ngClass]="{ 'expanded': expandedGroups[group.key] }"
+                            (click)="toggleGroup(group.key)"
+                          >
+                            <td class="text-center">
+                            </td>
+                            <td style="min-width: 150px">
+                              <strong>{{ group.key }}</strong>
+                            </td>
+                            <td class="text-center">
+                            </td>
+                          </tr>
+                          <ng-container *ngIf="expandedGroups[group.key]">
+                            <tr *ngFor="let row of group.value">
+                              <td class="text-center" style="max-width: 100px">
+                                <button
+                                  class="btn btn-action"
+                                  title="{{ 'global_detail' | translate }}"
+                                  (click)="detailSample(row)"
+                                >
+                                  <span class="mdi mdi-eye text-success"></span>
+                                </button>
+                                <button
+                                  class="btn btn-action"
+                                  title="{{ 'statistic-export' | translate }}"
+                                  (click)="openModal(row.code, row.name, row.requiredColumn)"
+                                >
+                                  <span class="mdi mdi-download text-primary"></span>
+                                </button>
+                              </td>
+                              <td style="min-width: 150px">
+                                <p *ngIf="row.name">{{ row.name }}</p>
+                                <p *ngIf="!row.name" class="not-found-content mb-1">
+                                  <em>{{ "global_no-infor" | translate }}</em>
+                                </p>
+                              </td>
+                              <td class="text-left" style="min-width: 150px">
+                                <p *ngIf="row.decription">{{ row.decription }}</p>
+                                <p *ngIf="!row.decription" class="not-found-content mb-1">
+                                  <em>{{ "global_no-infor" | translate }}</em>
+                                </p>
+                              </td>
+                            </tr>
+                          </ng-container>
+                        </ng-container>
                       </tbody>
                     </table>
-                    <div class="mt-2" *ngIf="dataTable.length == 0">
-                      <em class="not-found-content">{{
-                        "global_not-found" | translate
-                      }}</em>
-                    </div>
                   </perfect-scrollbar>
-                </div>
-                <div class="mt-2" *ngIf="dataTable.length == 0">
-                  <em class="not-found-content">{{
-                    "global_not-found" | translate
-                  }}</em>
+                  <div class="mt-2" *ngIf="!hasGroupedData">
+                    <em class="not-found-content">{{ "global_not-found" | translate }}</em>
+                  </div>
                 </div>
               </div>
             </div>
           </div>
-          <div class="card-footer border-top text-center">
-            <div *ngIf="dataTable.length">
-              <ngb-pagination
-                [(page)]="page"
-                (pageChange)="changePage()"
-                [pageSize]="pageSize"
-                [collectionSize]="collectionSize"
-                [boundaryLinks]="true"
-                [maxSize]="5"
-                [rotate]="true"
-                [ellipses]="false"
-                aria-label="Default pagination"
-                class="pt-3 pagination-rounded d-flex justify-content-end"
-              >
-              </ngb-pagination>
-            </div></div
-        ></ng-template>
+        </ng-template>
       </ngb-tab>
+
+      <!-- Tab LOCAL -->
       <ngb-tab id="LOCAL">
         <ng-template ngbTabTitle>
           {{ "report_local" | translate }}
         </ng-template>
         <ng-template ngbTabContent>
-          <div
-            class="btn-group location d-flex justify-content-end"
-            role="group"
-          >
+          <div class="btn-group location d-flex justify-content-end" role="group">
             <div class="col-lg-4 col-md-4 col-sm-2 p-0">
-              <div class="">
-                <form class="app-search mr-2">
-                  <div>
-                    <searchbox
-                      [id]="'searchReportId'"
-                      [value]="searchKey"
-                      (onSearch)="search($event)"
-                    >
-                    </searchbox>
-                  </div>
-                </form>
-              </div>
+              <form class="app-search mr-2">
+                <div>
+                  <searchbox
+                    [id]="'searchReportId'"
+                    [value]="searchKey"
+                    (onSearch)="search($event)"
+                  >
+                  </searchbox>
+                </div>
+              </form>
             </div>
           </div>
+
           <div class="card">
             <div class="row mt-1">
               <div class="col-12 text-right">
-                <span class="badge---badge-success"
-                  ><strong class="font-8"
-                    >{{ "global_amount" | translate }} :
-                    {{ collectionSize }}</strong
-                  ></span
-                >
+                <span class="badge---badge-success">
+                  <strong class="font-8">
+                    {{ "global_amount" | translate }} : {{ collectionSize }}
+                  </strong>
+                </span>
               </div>
 
               <div class="col-12">
@@ -180,106 +152,84 @@
                     class="scrollView"
                     [config]="scrollbarConfig"
                     style="height: calc(100vh - 17.5em)"
-                    *ngIf="dataTable.length > 0"
+                    *ngIf="hasGroupedData"
                   >
-                    <table
-                      class="table table-hover"
-                      id="exportTable"
-                      #exportTable
-                    >
-                      <thead class="table-light header-table-fix">
-                        <tr class="text-center">
-                          <th class="action-col" scope="col">
-                            {{ "global_action" | translate }}
-                          </th>
-                          <th style="min-width: 150px" scope="col">
-                            {{ "statistic-name-sample" | translate }}
-                          </th>
-                          <th style="min-width: 150px" scope="col">
-                            {{ "statistic-decription" | translate }}
-                          </th>
-                        </tr>
-                      </thead>
-                      <tbody>
-                        <tr *ngFor="let row of dataTable">
-                          <td class="text-center" style="max-width: 100px">
-                            <button
-                              class="btn btn-action"
-                              title="{{ 'global_detail' | translate }}"
-                              (click)="detailSample(row)"
-                            >
-                              <span class="mdi mdi-eye text-success"></span>
-                            </button>
-                            <button
-                              class="btn btn-action"
-                              title="{{ 'statistic-export' | translate }}"
-                              (click)="
-                                openModal(
-                                  row.code,
-                                  row.name,
-                                  row.requiredColumn
-                                )
-                              "
-                            >
-                              <span
-                                class="mdi mdi-download text-primary"
-                              ></span>
-                            </button>
+                  <table class="table table-hover">
+                    <thead class="table-light header-table-fix">
+                      <tr>
+                        <th class="action-col text-center" scope="col">
+                          {{ "global_action" | translate }}
+                        </th>
+                        <th style="min-width: 150px" class="text-left" scope="col">
+                          {{ "statistic-name-sample" | translate }}
+                        </th>
+                        <th style="min-width: 150px" class="text-left" scope="col">
+                          {{ "statistic-decription" | translate }}
+                        </th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <ng-container *ngFor="let group of groupedData | keyvalue">
+                        <tr
+                          class="group-header"
+                          [ngClass]="{ 'expanded': expandedGroups[group.key] }"
+                          (click)="toggleGroup(group.key)"
+                        >
+                          <td class="text-center">
                           </td>
                           <td style="min-width: 150px">
-                            <p *ngIf="row.name">{{ row.name }}</p>
-                            <p *ngIf="!row.name" class="not-found-content mb-1">
-                              <em>{{ "global_no-infor" | translate }}</em>
-                            </p>
+                            <strong>{{ group.key }}</strong>
                           </td>
-                          <td class="text-center" style="min-width: 150px">
-                            <p *ngIf="row.decription">{{ row.decription }}</p>
-                            <p
-                              *ngIf="!row.decription"
-                              class="not-found-content mb-1"
-                            >
-                              <em>{{ "global_no-infor" | translate }}</em>
-                            </p>
+                          <td class="text-center">
                           </td>
                         </tr>
-                      </tbody>
-                    </table>
-                    <div class="mt-2" *ngIf="dataTable.length == 0">
-                      <em class="not-found-content">{{
-                        "global_not-found" | translate
-                      }}</em>
-                    </div>
+                        <ng-container *ngIf="expandedGroups[group.key]">
+                          <tr *ngFor="let row of group.value">
+                            <td class="text-center" style="max-width: 100px">
+                              <button
+                                class="btn btn-action"
+                                title="{{ 'global_detail' | translate }}"
+                                (click)="detailSample(row)"
+                              >
+                                <span class="mdi mdi-eye text-success"></span>
+                              </button>
+                              <button
+                                class="btn btn-action"
+                                title="{{ 'statistic-export' | translate }}"
+                                (click)="openModal(row.code, row.name, row.requiredColumn)"
+                              >
+                                <span class="mdi mdi-download text-primary"></span>
+                              </button>
+                            </td>
+                            <td style="min-width: 150px">
+                              <p *ngIf="row.name">{{ row.name }}</p>
+                              <p *ngIf="!row.name" class="not-found-content mb-1">
+                                <em>{{ "global_no-infor" | translate }}</em>
+                              </p>
+                            </td>
+                            <td class="text-left" style="min-width: 150px">
+                              <p *ngIf="row.decription">{{ row.decription }}</p>
+                              <p *ngIf="!row.decription" class="not-found-content mb-1">
+                                <em>{{ "global_no-infor" | translate }}</em>
+                              </p>
+                            </td>
+                          </tr>
+                        </ng-container>
+                      </ng-container>
+                    </tbody>
+                  </table>
                   </perfect-scrollbar>
-                </div>
-                <div class="mt-2" *ngIf="dataTable.length == 0">
-                  <em class="not-found-content">{{
-                    "global_not-found" | translate
-                  }}</em>
+                  <div class="mt-2" *ngIf="!hasGroupedData">
+                    <em class="not-found-content">{{ "global_not-found" | translate }}</em>
+                  </div>
                 </div>
               </div>
             </div>
           </div>
-          <div class="card-footer border-top text-center">
-            <div *ngIf="dataTable.length">
-              <ngb-pagination
-                [(page)]="page"
-                (pageChange)="changePage()"
-                [pageSize]="pageSize"
-                [collectionSize]="collectionSize"
-                [boundaryLinks]="true"
-                [maxSize]="5"
-                [rotate]="true"
-                [ellipses]="false"
-                aria-label="Default pagination"
-                class="pt-3 pagination-rounded d-flex justify-content-end"
-              >
-              </ngb-pagination>
-            </div></div
-        ></ng-template>
+        </ng-template>
       </ngb-tab>
     </ngb-tabset>
   </div>
 </div>
 <sample-save-modal></sample-save-modal>
-
 <view-sample [size]="size"></view-sample>

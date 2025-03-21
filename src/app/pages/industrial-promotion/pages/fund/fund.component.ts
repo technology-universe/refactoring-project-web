@@ -112,7 +112,7 @@ export class FundComponent implements OnInit {
   sortBy: string = 'createdAt';
   years: any[] = [];
   selectedYear: any;
-  selectedTab: number = 1;
+  selectedTab: number[] = [];
 
   title: string;
   subTitle: string;

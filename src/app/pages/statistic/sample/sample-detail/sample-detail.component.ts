@@ -22,7 +22,8 @@ export class SampleDetailComponent implements OnInit {
   dataTableFilter = [];
   filterData = [];
   groupedData: { [key: string]: ManagementFileReport[] } = {};
-
+  expandedGroups: { [key: string]: boolean } = {};
+  hasGroupedData: boolean = false;
   boolen = false;
   objectData = ["name","decription"];
   page: number = 1;
@@ -58,6 +59,15 @@ export class SampleDetailComponent implements OnInit {
   openModal(code, name, requiredColumn) {
     this.saveModal.open(code, name, requiredColumn);
   }
+  initializeExpandedGroups() {
+    Object.keys(this.groupedData).forEach(key => {
+      this.expandedGroups[key] = false; 
+    });
+  }
+
+  toggleGroup(baseName: string) {
+    this.expandedGroups[baseName] = !this.expandedGroups[baseName];
+  }
   getListSample(typeCode: string) {
     this.reported.getListSample(typeCode).subscribe((res: ApiReturnModel) => {
       if (res.code == 0) {
@@ -71,7 +81,9 @@ export class SampleDetailComponent implements OnInit {
           acc[baseName].push(current);
           return acc;
         }, {});
-        debugger;
+        this.hasGroupedData = Object.keys(this.groupedData).length > 0;
+        this.collectionSize = Object.values(this.groupedData).reduce((sum, group) => sum + group.length, 0);
+        this.initializeExpandedGroups();
         this.changePage();
       }
       else {
