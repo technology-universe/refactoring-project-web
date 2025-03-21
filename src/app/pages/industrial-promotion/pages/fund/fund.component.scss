@@ -10,7 +10,7 @@ h4 {
 .wrapper-item {
   background-color: #0091fecc;
   border-radius: 16px;
-  height: calc(100% - 60px);
+  height: calc(100% - 70px);
 
   strong,
   div {
@@ -37,8 +37,11 @@ h4 {
   -webkit-box-orient: vertical;
   overflow: hidden;
   text-overflow: ellipsis;
-  height: 2.7em; 
-  line-height: 1.35em;   
+  height: 3.2em; 
+  line-height: 1.6em;   
   word-break: break-word; 
   text-align: left;
+}
+h4 {
+  margin-bottom: 0 !important;
 }
