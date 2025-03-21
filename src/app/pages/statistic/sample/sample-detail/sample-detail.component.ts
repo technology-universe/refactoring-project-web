@@ -9,6 +9,7 @@ import { ToastrService } from 'ngx-toastr';
 import { ReportService } from '../../shared/services/report.service';
 import { SampleSaveModalComponent } from '../sample-save-modal/sample-save-modal.component';
 import { ViewSampleComponent } from '../view-sample/view-sample.component';
+import { ManagementFileReport } from '../../shared/sharemodles/models';
 
 @Component({
   selector: 'sample-detail',
@@ -20,6 +21,7 @@ export class SampleDetailComponent implements OnInit {
   allDataTable = [];
   dataTableFilter = [];
   filterData = [];
+  groupedData: { [key: string]: ManagementFileReport[] } = {};
 
   boolen = false;
   objectData = ["name","decription"];
@@ -61,6 +63,15 @@ export class SampleDetailComponent implements OnInit {
       if (res.code == 0) {
         this.allDataTable = res.data;
         this.dataTableFilter = res.data;
+        this.groupedData = this.allDataTable.reduce((acc, current) => {
+          const baseName = current.baseName;
+          if (!acc[baseName]) {
+            acc[baseName] = [];
+          }
+          acc[baseName].push(current);
+          return acc;
+        }, {});
+        debugger;
         this.changePage();
       }
       else {

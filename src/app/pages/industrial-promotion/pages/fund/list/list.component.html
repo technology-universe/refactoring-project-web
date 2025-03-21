@@ -55,32 +55,23 @@
           <table class="table table-hover fixed-width table-bordered" *ngIf="totalData > 0">
             <thead class="table-light header-table-fix">
               <tr class="text-center">
-                <th class="action-col middle-vertical separator">
+                <th class="action-col middle-vertical separator" rowspan="2">
                   {{ 'global_action' | translate }}
                 </th>
                 <ng-container *ngFor="let objField of listObjFields | removeGuidField">
-                  <ng-container *ngIf="objField.children.length > 0">
-                    <th class="middle-vertical separator" [attr.colspan]="objField.children.length">
-                      {{ objField.name }}
-                    </th>
-                  </ng-container>
-                  <ng-container *ngIf="objField.children.length === 0">
-                    <th class="middle-vertical separator">
-                      {{ objField.name }}
-                    </th>
-                  </ng-container>
+                  <th class="middle-vertical separator" 
+                      [attr.colspan]="objField.children.length > 0 ? objField.children.length : null" 
+                      [attr.rowspan]="objField.children.length === 0 ? 2 : null">
+                    {{ objField.name }}
+                  </th>
                 </ng-container>
               </tr>
               <tr class="text-center" *ngIf="hasChildren()">
-                <th class="action-col middle-vertical separator"></th>
                 <ng-container *ngFor="let objField of listObjFields | removeGuidField">
                   <ng-container *ngIf="objField.children.length > 0">
                     <th *ngFor="let child of objField.children" class="middle-vertical separator">
                       {{ child.displayName }}
                     </th>
-                  </ng-container>
-                  <ng-container *ngIf="objField.children.length === 0">
-                    <th class="middle-vertical separator"></th>
                   </ng-container>
                 </ng-container>
               </tr>
