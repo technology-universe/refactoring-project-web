@@ -46,7 +46,6 @@
     "compass-mixins": "^0.12.10",
     "copy-to-clipboard": "^3.3.3",
     "crypto-js": "^4.0.0",
-    "csdl-congthuong-binhduong": "file:",
     "exceljs": "^1.12.0",
     "fabric": "^5.5.1",
     "file-saver": "^2.0.5",
