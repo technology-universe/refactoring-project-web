@@ -148,6 +148,9 @@ export class ListComponent implements OnInit {
   handleChangeIndustrialCluster($event) {
     this.executeMultipleApi([this._loadData()]);
   }
+  hasChildren(): boolean {
+    return this.listObjFields.some(field => field.children.length > 0);
+  }
 
   //#endregion
 

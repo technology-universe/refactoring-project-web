@@ -117,38 +117,27 @@
                       <p-tabView>
                         <p-tabPanel [header]="'Tổng quát'">
                           <div class="row">
-                            <ng-container
-                              *ngFor="let child of childFundObjField.children"
-                            >
-                              <div
-                                class="pl-2 pr-2 col-{{
-                                  childFundObjField.children?.length > 1 ? 6 : 12
-                                }}"
-                              >
+                            <ng-container *ngFor="let child of childFundObjField.children">
+                              <div class="pl-2 pr-2 col-{{ childFundObjField.children?.length > 1 ? 6 : 12 }}">
                                 <p-divider align="left" type="solid">
-                                  <h4>{{ child.displayName }}</h4>
-                                </p-divider>
+                                  <h4 class="title-multiline" [title]="child.displayName">
+                                    {{ child.displayName }}
+                                  </h4>
+                                </p-divider>                              
                                 <div class="wrapper-item">
-                                  <div
-                                    class="row align-items-center mt-2 mb-2"
-                                    *ngFor="let item of child.children"
-                                  >
-                                    <div class="col-9 p-3">
+                                  <div class="row align-items-center mt-2 mb-2" *ngFor="let item of child.children">
+                                    <div class="col-12 d-flex justify-content-between align-items-center p-3">
                                       <strong>{{ item.displayName }}</strong>
-                                    </div>
-                                    <div class="col-3 p-3 w-100 h-100">
-                                      {{
-                                        data[item.code.toLowerFirstLetter()]
-                                          | number
-                                          | mask : 'separator'
-                                      }}
+                                      <span>{{
+                                        data[item.code.toLowerFirstLetter()] | number | mask: 'separator'
+                                      }}</span>
                                     </div>
                                   </div>
                                   <!-- <view-detail
-                                  [objFields]="child.data"
-                                  [notShowFields]="[]"
-                                  [data]="cloneObject(data)"
-                                ></view-detail> -->
+                                    [objFields]="child.data"
+                                    [notShowFields]="[]"
+                                    [data]="cloneObject(data)"
+                                  ></view-detail> -->
                                 </div>
                               </div>
                             </ng-container>
