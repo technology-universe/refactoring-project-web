@@ -83,6 +83,7 @@
                   [(activeIndex)]="selectedTab"
                   expandIcon="pi pi-plus"
                   collapseIcon="pi pi-minus"
+                  [multiple]="true"
                 >
                   <p-accordionTab
                     *ngFor="let childFundObjField of fundObjField.children"

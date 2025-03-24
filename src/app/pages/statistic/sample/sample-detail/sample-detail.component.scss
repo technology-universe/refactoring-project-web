@@ -8,3 +8,48 @@ td {
 table th {
     font-size: 0.8rem;
 }
+.group-header {
+    font-size: 1.25rem !important;
+    font-weight: 500 !important;
+    cursor: pointer !important;
+  
+    td {
+      position: relative !important;
+      padding-right: 15px !important;
+    }
+  
+    td:first-child {
+      text-align: center !important;
+      vertical-align: middle !important;
+    }
+  
+    td:nth-child(2) {
+      border-radius: 5px !important; 
+      padding: 10px 15px !important; 
+      transition: background-color 0.3s ease !important;
+    }
+  
+    td:first-child::after {
+      content: '\f0140'; 
+      font-family: 'Material Design Icons' !important;
+      font-size: 12px !important;
+      color: #666 !important;
+      position: absolute !important;
+      left: 50% !important;
+      top: 50% !important;
+      transform: translate(-50%, -50%) !important;
+      transition: transform 0.3s ease !important;
+    }
+  
+    &.expanded {
+      td:first-child::after {
+        transform: translate(-50%, -50%) rotate(180deg) !important;
+      }
+    }
+  }
+  
+  .table-hover {
+    tbody tr:not(.group-header):hover {
+      background-color: #f8f9fa !important;
+    }
+  }

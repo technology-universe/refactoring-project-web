@@ -99,7 +99,7 @@ export class ContentViewComponent implements OnInit {
     const lowerFirstLetterValue = this.data[objFieldCode.toLowerFirstLetter()];
     const value = upperFirstLetterValue ?? lowerFirstLetterValue;
   
-    if (!isNaN(Number(value)) && value !== null && value !== undefined) {
+    if (!isNaN(Number(value)) && value !== null && value !== undefined && objFieldCode != "Year") {
       const formattedValue = new Intl.NumberFormat('vi-VN', { minimumFractionDigits: 0, maximumFractionDigits: 2 }).format(Number(value));
   
       return formattedValue.replace(/,00$/, '');
