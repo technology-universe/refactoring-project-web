@@ -74,6 +74,8 @@ export class PopupDataComponent implements OnInit {
   @Output() onClose = new EventEmitter<object>();
   @Output() onDeleteFeature = new EventEmitter<object>();
   @Output() onUpdateFeature = new EventEmitter<object>();
+  @Output() onMoveToCoordinates = new EventEmitter<object>();
+  @Output() onClosePopupLog = new EventEmitter<object>();
 
   //#endregion
 

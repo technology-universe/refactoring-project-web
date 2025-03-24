@@ -104,6 +104,8 @@ export class SearchWidgetComponent implements OnInit {
   @Output() onClearDrawSearch = new EventEmitter<object>();
   @Output() onExportDataDrawSearchToExcel = new EventEmitter<object>();
   @Output() onExportDataAttributeSearchToExcel = new EventEmitter<object>();
+  @Output() onMoveToCoordinates = new EventEmitter<object>();
+  @Output() onClosePopupLog = new EventEmitter<object>();
 
   // @ViewChild(SelectboxWSearchComponent)
   // selectboxWSearchComponent: SelectboxWSearchComponent;

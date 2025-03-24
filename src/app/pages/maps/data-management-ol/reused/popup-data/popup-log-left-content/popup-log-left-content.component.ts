@@ -1,4 +1,11 @@
-import { Component, OnInit, Input, ViewEncapsulation } from '@angular/core';
+import {
+  Component,
+  OnInit,
+  Input,
+  ViewEncapsulation,
+  EventEmitter,
+  Output,
+} from '@angular/core';
 
 @Component({
   selector: 'popup-log-left-content',
@@ -11,6 +18,8 @@ export class PopupLogLeftContentComponent implements OnInit {
 
   @Input() dataLog: any = [];
   @Input() fields: any = [];
+
+  @Output() onMoveToCoordinates = new EventEmitter<object>();
 
   //#endregion
 
@@ -35,6 +44,10 @@ export class PopupLogLeftContentComponent implements OnInit {
   //#endregion
 
   //#region Event
+
+  handleMoveToCoordinates(shape) {
+    this.onMoveToCoordinates.emit(shape);
+  }
 
   //#endregion
 
@@ -131,6 +144,10 @@ export class PopupLogLeftContentComponent implements OnInit {
 
   isArray(value: any): boolean {
     return Array.isArray(value);
+  }
+
+  isShape(value: any) {
+    return value?.coordinates && value?.type;
   }
 
   //#endregion
