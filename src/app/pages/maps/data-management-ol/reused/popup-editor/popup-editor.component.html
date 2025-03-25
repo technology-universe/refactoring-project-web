@@ -67,15 +67,22 @@
       </div>
     </div>
   </div>
-  <div class="card-body pr-0" [hidden]="isMinimizePopup">
-    <div [ngClass]="{ row: hasOCRPopup && popupSize === POPUP_SIZE.LG }">
+  <div class="card-body pr-0 h-100" [hidden]="isMinimizePopup">
+    <div
+      [ngClass]="{ row: hasOCRPopup && popupSize === POPUP_SIZE.LG }"
+      class="h-100"
+    >
       <div
         [ngClass]="{ 'col-9': hasOCRPopup && popupSize === POPUP_SIZE.LG }"
         [style]="popupSize === POPUP_SIZE.MD ? 'display: none' : ''"
+        style="height: 89%"
       >
         <ng-container *ngIf="hasOCRPopup"><popup-ocr></popup-ocr></ng-container>
       </div>
-      <div [ngClass]="{ 'col-3': hasOCRPopup && popupSize === POPUP_SIZE.LG }">
+      <div
+        [ngClass]="{ 'col-3': hasOCRPopup && popupSize === POPUP_SIZE.LG }"
+        class="h-100"
+      >
         <perfect-scrollbar
           class="scrollView"
           [config]="scrollbarConfig"
