@@ -204,6 +204,7 @@ export class CreateComponent implements OnInit {
       this.showingData,
       this.objFields
     );
+    this._returnData = this.flattenData(this._returnData);
     this.openModal();
   }
 
@@ -295,6 +296,58 @@ export class CreateComponent implements OnInit {
     );
     return !requirementData;
   }
-
+  flattenData(data: any): { [key: string]: any } {
+    const flatData: { [key: string]: any } = {};
+    const validKeys = Object.keys(data).filter(
+      key => key !== 'applyFields' && typeof data[key] === 'object' && data[key] !== null
+    );
+  
+    validKeys.forEach(key => {
+      const item = data[key];
+      // Chuẩn hóa componentUi/componentUI cho trường cấp cao
+      const componentUi = item.componentUi || item.componentUI || this.inferComponentUi(item.dataType || item.type);
+      flatData[key] = {
+        ...item,
+        value: item.value || null,
+        componentUi: componentUi,
+        parentCode: item.parentCode || '',
+        parentCondition: item.parentCondition || '',
+        seqNum: item.seqNum || item.seqNumber || 0
+      };
+  
+      if (item.children && item.children.length > 0) {
+        item.children.forEach((child: any) => {
+          // Chuẩn hóa componentUi/componentUI và đổi dataType thành type cho child
+          const childComponentUi = child.componentUi || child.componentUI || this.inferComponentUi(child.dataType || child.type);
+          flatData[child.code] = {
+            ...child,
+            type: child.dataType || child.type || 'string', // Đổi dataType thành type, mặc định là 'string' nếu không có
+            value: child.value || null,
+            componentUi: childComponentUi,
+            parentCode: child.parentCode || '',
+            parentCondition: child.parentCondition || '',
+            seqNum: child.seqNum || child.seqNumber || 0
+          };
+          // Xóa dataType nếu không muốn giữ lại
+          delete flatData[child.code].dataType;
+        });
+      }
+    });
+  
+    return flatData;
+  }
+  
+  inferComponentUi(dataType: string): string {
+    switch (dataType) {
+      case 'ObjType':
+        return 'Combobox(SingleChoice)';
+      case 'string':
+        return 'InputText';
+      case 'DateTime':
+        return 'Calendar(DateTime)';
+      default:
+        return 'InputText';
+    }
+  }
   //#endregion
 }
