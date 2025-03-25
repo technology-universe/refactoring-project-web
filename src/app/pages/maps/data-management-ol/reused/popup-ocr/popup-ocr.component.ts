@@ -23,6 +23,7 @@ export class PopupOCRComponent implements OnInit {
   DRT_API_URL = environment.DRT_API_URL;
 
   // Canvas dimensions (can be adjusted based on needs)
+  canvas;
   canvasWidth = 1000;
   canvasHeight = 1500; // Adjust based on maximum page height
   scrollbarConfig: PerfectScrollbarConfigInterface = { suppressScrollX: false };
@@ -44,8 +45,22 @@ export class PopupOCRComponent implements OnInit {
     if (body.code !== 1) return;
     const ocrData = body.ocrData;
 
+    const context = this.canvasRef.nativeElement.getContext('2d');
+    context.setTransform(1, 0, 0, 1, 0, 0);
+    context.clearRect(
+      0,
+      0,
+      this.canvasRef.nativeElement.width,
+      this.canvasRef.nativeElement.height
+    );
+    context.restore();
+
+    this.canvas?.dispose();
     this.canvasRef.nativeElement.height =
       this.canvasHeight * ocrData.num_of_pages;
+    this.canvas = new fabric.Canvas('canvas', {
+      selection: false,
+    });
 
     const documentCanvasJSON = {
       version: '5.3.0',
@@ -78,14 +93,12 @@ export class PopupOCRComponent implements OnInit {
           .flat(),
       ],
     };
-    const canvas = new fabric.Canvas('canvas', {
-      selection: false,
-    });
-    canvas.loadFromJSON(documentCanvasJSON, () => {
-      canvas.renderAll();
+    
+    this.canvas.loadFromJSON(documentCanvasJSON, () => {
+      this.canvas.renderAll();
 
       // Optionally, loop through objects and lock movement
-      canvas.getObjects().forEach((obj) => {
+      this.canvas.getObjects().forEach((obj) => {
         obj.lockMovementX = true;
         obj.lockMovementY = true;
         obj.lockRotation = true;
@@ -96,7 +109,7 @@ export class PopupOCRComponent implements OnInit {
         obj.lockSkewingY = true;
         obj.selectable = true; // Prevents selection entirely
       });
-      canvas.on('mouse:down', (opt) => {
+      this.canvas.on('mouse:down', (opt) => {
         if (opt?.target?.type === 'text') {
           copy(opt?.target?.text);
           this._toastrService.info(
