@@ -50,7 +50,7 @@
                 #criterionSelectBox
                 [searchId]="'selectboxCriterionIdStatistic'"
                 [data]="listCriterion"
-                title="{{ 'statistic-select-criterion-all' | translate }}"
+                title="{{ 'global_all' | translate }}"
                 (onSelect)="handleChangeCriterion($event)"
                 class="boxwidth"
                 [valueAll]="true"
@@ -266,7 +266,7 @@
                   <selectbox-w-search
                     [searchId]="'selectboxDistrictStatistic'"
                     [data]="listDistrict"
-                    title="{{ 'statistic-range_by_zone-district-all' | translate }}"
+                    title="{{ 'global_all' | translate }}"
                     (onSelect)="handleChangeDistrict($event)"
                     class="boxwidth"
                     [valueAll]="true"
@@ -278,7 +278,7 @@
                   <selectbox-w-search
                     [searchId]="'selectboxWardStatistic'"
                     [data]="listWard"
-                    title="{{ 'statistic-range_by_zone-ward-all' | translate }}"
+                    title="{{ 'global_all' | translate }}"
                     (onSelect)="handleChangeWard($event)"
                     class="boxwidth"
                     [disabled]="!selectionDistrict"

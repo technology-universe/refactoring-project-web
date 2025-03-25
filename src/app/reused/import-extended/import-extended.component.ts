@@ -1,5 +1,6 @@
 import {
   Component,
+  ElementRef,
   EventEmitter,
   Input,
   OnInit,
@@ -37,6 +38,7 @@ export class ImportExtendedComponent implements OnInit {
   @Input() code: string = '';
 
   @Output() onImportComplete = new EventEmitter();
+  @ViewChild('dropdownMenu', { static: false }) dropdownMenu!: ElementRef;
 
   //#endregion
 
@@ -50,6 +52,9 @@ export class ImportExtendedComponent implements OnInit {
   fileUploaded: FilesUploadModelV2[] = [];
   excelFileData: any;
   systemApiUrl = environment.SYSTEM_API_URL;
+  isDropdownOpen = false;
+  dropdownDirection = 'ltr';
+
   //#endregion
 
   //#region Constructor
@@ -71,6 +76,24 @@ export class ImportExtendedComponent implements OnInit {
   //#endregion
 
   //#region Event
+  toggleDropdown() {
+    this.isDropdownOpen = !this.isDropdownOpen;
+    if (this.isDropdownOpen) {
+      setTimeout(() => this.adjustDropdownPosition(), 0); 
+    }
+  }
+
+  adjustDropdownPosition() {
+    const menu = this.dropdownMenu.nativeElement as HTMLElement;
+    const rect = menu.getBoundingClientRect();
+    const viewportWidth = window.innerWidth;
+
+    if (rect.right > viewportWidth) {
+      this.dropdownDirection = 'rtl'; 
+    } else {
+      this.dropdownDirection = 'ltr'; 
+    }
+  }
   handleExportExcel($event) {
     this._exportExcel(this.objClassCode, this.moduleUrl, this.searchKey, this.code);
   }
