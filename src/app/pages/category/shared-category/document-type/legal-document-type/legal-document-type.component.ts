@@ -12,7 +12,7 @@ import { TranslateService } from '@ngx-translate/core';
 import { LgspLegalDocType } from '@app/pages/category/shared/models/lgsp.model';
 import { formatDate } from '@angular/common';
 import { PerfectScrollbarConfigInterface } from 'ngx-perfect-scrollbar';
-
+import { environment } from '@env/environment';
 @Component({
     selector: 'app-legal-document-type',
     templateUrl: './legal-document-type.component.html',
@@ -36,7 +36,8 @@ export class LegalDocumentTypeComponent implements OnInit {
     title: string;
     subTitle: string;
     modalType: string;
-
+    environment = environment;
+    legalDocumentType = "LegalDocType"
     lgspList: LgspLegalDocType[] = []
     isHide: boolean = true
     //

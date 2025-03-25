@@ -14,3 +14,12 @@
     </button>
   </div>
 </div>
+<file-upload-modal
+  [fileTypeCode]="fileTypeCode"
+  [files]="fileUpload"
+  [fileData]="fileUploaded"
+  [multiple]="false"
+  (submit)="handleSubmitUploadFile($event)"
+></file-upload-modal>
+
+<app-export-result-modal></app-export-result-modal>

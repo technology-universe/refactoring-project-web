@@ -13,7 +13,7 @@ import { ConfirmSyncModalComponent } from '@app/reused/confirm-sync-modal/confir
 import { AuthService } from '@app/core/services/auth/auth.service';
 import { UserPermissionService } from '@app/core/services/permission/services/user-permission.service';
 import { PerfectScrollbarConfigInterface } from 'ngx-perfect-scrollbar';
-
+import { environment } from '@env/environment';
 
 @Component({
     selector: 'app-file-status',
@@ -46,6 +46,8 @@ export class FileStatusComponent implements OnInit {
     lgspList: LgspFileStatus[] = []
     isSearch: boolean = false;
     @ViewChild(ConfirmSyncModalComponent) notifyModal;
+    environment = environment;
+    fileStatus = "FileStatus"
 
     constructor(public authService: AuthService, private router: Router, private service: FileStatusService, public toast: ToastrService,
         private basicService: BasicService, public activatedRoute: ActivatedRoute,

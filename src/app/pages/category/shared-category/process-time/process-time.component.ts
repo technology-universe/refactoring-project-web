@@ -10,7 +10,7 @@ import { AuthService } from '@app/core/services/auth/auth.service';
 import { UserPermissionService } from '@app/core/services/permission/services/user-permission.service';
 import { TranslateService } from '@ngx-translate/core';
 import { PerfectScrollbarConfigInterface } from 'ngx-perfect-scrollbar';
-
+import { environment } from '@env/environment';
 @Component({
   selector: 'app-process-time',
   templateUrl: './process-time.component.html',
@@ -27,6 +27,8 @@ export class ProcessTimeComponent implements OnInit {
   sortBy: string = 'code'
   sortOrder: string = 'asc'
   differ: any
+  environment = environment;
+  processTime = "ProcessTime"
 
   constructor(public authService: AuthService, private router: Router, private service: ProcessTimeService, public toast: ToastrService,
     private basicService: BasicService, public activatedRoute: ActivatedRoute, public translate: TranslateService,

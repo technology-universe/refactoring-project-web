@@ -9,8 +9,9 @@
                         </div>
                     </form>
                 </form>
-            </div>
-        </div>
+                <app-category-export-excel *ngIf="isAdmin()" [objClassCode]="attachedFileType" [moduleUrl]="environment.CAT_API_URL" [searchKey] = "searchKey"></app-category-export-excel>
+            </div> 
+        </div>  
     </div>
 
     <div class="row">

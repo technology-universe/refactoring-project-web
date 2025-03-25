@@ -47,6 +47,7 @@ import { ImportAddOnComponent } from './import-addon/import-addon.component';
 import { ColorPickerModule } from 'primeng/colorpicker';
 import { ImportExtendedComponent } from '@app/reused/import-extended/import-extended.component';
 import { SelectboxWSearchEdpiComponent } from '@app/reused/selectbox-w-search-edpi/selectbox-w-search-edpi.component';
+import { CategoryExportExcelComponent } from './category-export-excel/category-export-excel.component';
 @NgModule({
   declarations: [
     ConfirmModalComponent,
@@ -83,7 +84,8 @@ import { SelectboxWSearchEdpiComponent } from '@app/reused/selectbox-w-search-ed
     SelectboxWSearchLayerComponent,
     ExportResultModalComponent,
     ImportAddOnComponent,
-    ImportExtendedComponent
+    ImportExtendedComponent,
+    CategoryExportExcelComponent
   ],
   imports: [
     CommonModule,
@@ -135,6 +137,7 @@ import { SelectboxWSearchEdpiComponent } from '@app/reused/selectbox-w-search-ed
     ImportAddOnComponent,
     ImportExtendedComponent,
     ColorPickerModule,
+    CategoryExportExcelComponent
   ],
 })
 export class ReusedModule {}

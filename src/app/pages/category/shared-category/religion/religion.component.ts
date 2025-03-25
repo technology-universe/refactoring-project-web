@@ -13,6 +13,7 @@ import { ConfirmSyncModalComponent } from '@app/reused/confirm-sync-modal/confir
 import { AuthService } from '@app/core/services/auth/auth.service';
 import { UserPermissionService } from '@app/core/services/permission/services/user-permission.service';
 import { PerfectScrollbarConfigInterface } from 'ngx-perfect-scrollbar';
+import { environment } from '@env/environment';
 
 @Component({
     selector: 'app-religion',
@@ -40,6 +41,8 @@ export class ReligionComponent implements OnInit {
     title: string;
     subTitle: string;
     modalType: string;
+    environment = environment;
+    Religion = "Religion"
 
     lgspList: LgspReligion[] = []
     isHide: boolean

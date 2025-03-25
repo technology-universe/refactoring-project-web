@@ -129,9 +129,7 @@
                                   <div class="row align-items-center mt-2 mb-2" *ngFor="let item of child.children">
                                     <div class="col-12 d-flex justify-content-between align-items-center p-3">
                                       <strong>{{ item.displayName }}</strong>
-                                      <span>{{
-                                        data[item.code.toLowerFirstLetter()] | number | mask: 'separator'
-                                      }}</span>
+                                      <span>{{ formatValue(data[item.code.toLowerFirstLetter()], item.code) }}</span>
                                     </div>
                                   </div>
                                   <!-- <view-detail

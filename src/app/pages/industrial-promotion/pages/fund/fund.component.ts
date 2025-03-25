@@ -303,6 +303,18 @@ export class FundComponent implements OnInit {
     if(extra != null) return JSON.parse(extra)?.refObjClassCode;
     return null;
   }
+  formatValue(value: any, objFieldCode: string): string {
+    if (!isNaN(Number(value)) && value !== null && value !== undefined && objFieldCode !== "Year") {
+      const formattedValue = new Intl.NumberFormat('vi-VN', { 
+        minimumFractionDigits: 0, 
+        maximumFractionDigits: 2 
+      }).format(Number(value));
+  
+      return formattedValue.replace(/,00$/, ''); 
+    }
+    return value; 
+  }
+  
 
   //#endregion
 }

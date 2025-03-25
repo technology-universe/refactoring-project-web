@@ -1,5 +1,6 @@
 import {
   Component,
+  ElementRef,
   EventEmitter,
   Input,
   OnInit,
@@ -28,6 +29,8 @@ export class ImportAddOnComponent implements OnInit {
   _uploadFileModal: FileUploadModalComponent;
   @ViewChild(ExportResultModalComponent)
   private _exportResultModalComponent: ExportResultModalComponent;
+  @ViewChild('dropdownMenu', { static: false }) dropdownMenu!: ElementRef;
+
 
   @Input() fileTypeCode: string = 'DynamicImport';
   @Input() objClassCode: string = '';
@@ -48,6 +51,8 @@ export class ImportAddOnComponent implements OnInit {
   fileUpload: File[] = [];
   fileUploaded: FilesUploadModelV2[] = [];
   excelFileData: any;
+  isDropdownOpen = false;
+  dropdownDirection = 'ltr';
 
   //#endregion
 
@@ -70,6 +75,24 @@ export class ImportAddOnComponent implements OnInit {
   //#endregion
 
   //#region Event
+  toggleDropdown() {
+    this.isDropdownOpen = !this.isDropdownOpen;
+    if (this.isDropdownOpen) {
+      setTimeout(() => this.adjustDropdownPosition(), 0); 
+    }
+  }
+
+  adjustDropdownPosition() {
+    const menu = this.dropdownMenu.nativeElement as HTMLElement;
+    const rect = menu.getBoundingClientRect();
+    const viewportWidth = window.innerWidth;
+
+    if (rect.right > viewportWidth) {
+      this.dropdownDirection = 'rtl'; 
+    } else {
+      this.dropdownDirection = 'ltr'; 
+    }
+  }
   handleExportExcel($event) {
     this._exportExcel(this.objClassCode, this.moduleUrl, this.searchKey, this.code);
   }
