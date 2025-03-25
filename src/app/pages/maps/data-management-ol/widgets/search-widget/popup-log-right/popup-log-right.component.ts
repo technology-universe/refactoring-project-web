@@ -63,6 +63,7 @@ export class PopupLogRightComponent implements OnInit {
   @Output() onClose = new EventEmitter<object>();
   @Output() onDeleteFeature = new EventEmitter<object>();
   @Output() onUpdateFeature = new EventEmitter<object>();
+  @Output() onMoveToCoordinates = new EventEmitter<object>();
 
   //#endregion
 
@@ -180,12 +181,6 @@ export class PopupLogRightComponent implements OnInit {
     return Array.isArray(value);
   }
 
-  convertToGMT7(utcDateStr) {
-    let date = new Date(utcDateStr);
-    date.setHours(date.getHours() + 7);
-    return date.toLocaleString('vi-VN', { timeZone: 'Asia/Ho_Chi_Minh' });
-  }
-
   //#endregion
 
   //#region Event
@@ -274,7 +269,6 @@ export class PopupLogRightComponent implements OnInit {
         this.fields = [...response.fields];
         const newDataLog = response.data.map((item) => ({
           ...item,
-          Timestamp: this.convertToGMT7(item.Timestamp),
           tableLabel: this.currentLayer.name,
           actionLabel: this.listActionType?.find(
             (actionType) => item.Action === actionType.code

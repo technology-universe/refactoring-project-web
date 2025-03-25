@@ -713,4 +713,6 @@
   [listFieldType]="listFieldType"
   [title]="'Lịch sử thay đổi'"
   [currentLayer]="currentLayer"
+  (onMoveToCoordinates)="onMoveToCoordinates.emit($event)"
+  (onClose)="onClosePopupLog.emit($event)"
 ></popup-log-left>

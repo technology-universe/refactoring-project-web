@@ -69,6 +69,7 @@ export class PopupLogLeftComponent implements OnInit, OnChanges {
   @Output() onClose = new EventEmitter<object>();
   @Output() onDeleteFeature = new EventEmitter<object>();
   @Output() onUpdateFeature = new EventEmitter<object>();
+  @Output() onMoveToCoordinates = new EventEmitter<object>();
 
   // @Input() pagination: any;
   // @Input() fields: any[];
@@ -252,12 +253,6 @@ export class PopupLogLeftComponent implements OnInit, OnChanges {
   returnObjValueInsert(data: any, field: any) {
     let value = data[field];
     return value.Name;
-  }
-
-  convertToGMT7(utcDateStr) {
-    let date = new Date(utcDateStr);
-    date.setHours(date.getHours() + 7);
-    return date.toLocaleString('vi-VN', { timeZone: 'Asia/Ho_Chi_Minh' });
   }
 
   //#endregion
@@ -532,7 +527,6 @@ export class PopupLogLeftComponent implements OnInit, OnChanges {
         this.fields = response.fields;
         const newDataLog = response.data.map((item) => ({
           ...item,
-          Timestamp: this.convertToGMT7(item.Timestamp),
           tableLabel: this.currentLayer.name,
           actionLabel: this.listActionType?.find(
             (actionType) => item.Action === actionType.code
@@ -569,7 +563,6 @@ export class PopupLogLeftComponent implements OnInit, OnChanges {
 
       const newDataLog = rs.data.map((item) => ({
         ...item,
-        Timestamp: this.convertToGMT7(item.Timestamp),
         tableLabel: this.currentLayer.name,
         actionLabel: this.listActionType?.find(
           (actionType) => item.Action === actionType.code

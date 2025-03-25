@@ -85,7 +85,8 @@ export class LoginComponent implements OnInit {
 
     const iOSAppDownloadHTML = iosURL
       ? `<a class="download" data-role="button" data-icon="arrow-d" data-mini="true" href="${
-          prefixURL + iosURL
+          // prefixURL + iosURL
+          iosURL
         }">
         <img class="download-image" src="assets/images/icons/app-ios.png">
       </a>`

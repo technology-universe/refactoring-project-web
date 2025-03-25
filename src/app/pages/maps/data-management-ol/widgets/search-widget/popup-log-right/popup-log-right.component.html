@@ -77,7 +77,7 @@
                 </div>
 
                 <div class="p-field p-col-12 p-2 pt-4 text-center">
-                  <!-- <button
+                  <button
                     pButton
                     pRipple
                     type="button"
@@ -87,7 +87,7 @@
                     pTooltip="Xuất Excel"
                     [tooltipPosition]="'bottom'"
                     (click)="handleExportExcel($event)"
-                  ></button> -->
+                  ></button>
                   <button
                     pButton
                     pRipple
@@ -185,6 +185,7 @@
       <popup-log-right-content
         [dataLog]="dataLog"
         [fields]="fields"
+        (onMoveToCoordinates)="onMoveToCoordinates.emit($event)"
       ></popup-log-right-content>
     </div>
   </div>
