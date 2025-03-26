@@ -31,6 +31,7 @@ export class SelectboxWSearchEdpiComponent implements OnInit {
   scrollbarConfig: PerfectScrollbarConfigInterface = { suppressScrollX: false };
   showingData: any = [];
   firstTitle: string = '';
+  isNoData: boolean = false;
 
   itemAllValue = {
     code: null,
@@ -89,6 +90,7 @@ export class SelectboxWSearchEdpiComponent implements OnInit {
       if (name.toLowerCase().includes(key.toLowerCase()))
         this.showingData.push(item);
     }
+    this.isNoData = this.showingData.length === 0;
   }
 
   refresh() {
