@@ -68,6 +68,17 @@ export class ExtendedDataService {
 
     return this.http.get(url);
   }
+  public getListPagingSysParam(layerCode: string, page: number, sort: string, sortBy: string, searchKey: string) {
+    let url = this.systemApiUrl.concat(LayerConstant.LAYER_GET_LIST_PAGING_DATA)
+                                        .replace("{layer_code}", layerCode)
+                                        .replace("/{layer_subCode}", "")
+                                        .replace("{page}", "" + page)
+                                        .replace("{sort}", sort)
+                                        .replace("{sortBy}", sortBy)
+                                        .replace("{searchKey}", searchKey);    
+
+    return this.http.get(url);
+  }
 
   public getListByQueryParams(layerCode: string, searchKey: string, queryParams: {[key: string]: any} = null) {
     let url = this.itdApiUrl.concat(LayerConstant.LAYER_GET_LIST_DATA)
@@ -120,6 +131,15 @@ export class ExtendedDataService {
     
     return this.http.get(url);
   }
+  public getDetailByIdSysParam(layerCode: string, id: string) {
+    let url = this.systemApiUrl.concat(LayerConstant.LAYER_DETAIL_DATA)
+                             .replace("{layer_code}", layerCode)
+                             .replace("/{layer_subCode}", "")
+                             .replace("{data_id}", id);
+                             
+    
+    return this.http.get(url);
+  }
 
   public createData(layerCode: string, data) {
     let url = this.itdApiUrl.concat(LayerConstant.LAYER_CREATE_DATA)
@@ -140,6 +160,32 @@ export class ExtendedDataService {
 
   public deleteData(layerCode: string, id: string) {
     let url = this.itdApiUrl.concat(LayerConstant.LAYER_DELETE_DATA)
+                              .replace("{layer_code}", layerCode)
+                              .replace("{data_id}", id)
+                              .replace("/{layer_subCode}", "");
+
+    return this.http.delete(url);
+  }
+
+  public createDataSysParam(layerCode: string, data) {
+    let url = this.systemApiUrl.concat(LayerConstant.LAYER_CREATE_DATA)
+                              .replace("{layer_code}", layerCode)                             
+                              .replace("/{layer_subCode}", "");
+
+    return this.http.post(url, data);
+  }
+
+  public updateDataSysParam(layerCode: string, id: string, data) {
+    let url = this.systemApiUrl.concat(LayerConstant.LAYER_UPDATE_DATA)
+                            .replace("{layer_code}", layerCode)
+                            .replace("{data_id}", id)
+                            .replace("/{layer_subCode}", "");
+
+    return this.http.put(url, data);
+  }
+
+  public deleteDataSysParam(layerCode: string, id: string) {
+    let url = this.systemApiUrl.concat(LayerConstant.LAYER_DELETE_DATA)
                               .replace("{layer_code}", layerCode)
                               .replace("{data_id}", id)
                               .replace("/{layer_subCode}", "");

@@ -28,6 +28,7 @@ export const SystemRoutingEnum = {
   INSPECTION_V2: 'inspection-v2',
   FIELD_SURVEY: 'field-survey',
   INTRODUCE: 'introduce',
+  SYS_PARAM: 'sys-param',
   DASHBOARD: 'dashboard',
   COMPLAINT_MANAGEMENT: 'complaint-management',
   LEGAL_MANAGEMENT: 'legal-management',
