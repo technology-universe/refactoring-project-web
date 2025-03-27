@@ -1,26 +1,39 @@
 <div ngbDropdown container="body" class="d-inline-block custom-dropdown">
-    <!-- Nút mở dropdown -->
-    <button class="dropdown-toggle" id="dropdownSelectbox" [disabled]="disabled" (click)="onClickDropdown()" ngbDropdownToggle>
-        <span class="text-overflow" title="{{ title | translate }}">{{ title | translate }}</span>
-        <em class="mdi mdi-chevron-down dropdown-icon"></em>
+    <button
+      class="dropdown-toggle"
+      id="dropdownSelectbox"
+      [disabled]="disabled"
+      (click)="onClickDropdown()"
+      ngbDropdownToggle
+    >
+      <span class="text-overflow" title="{{ title | translate }}">{{ title | translate }}</span>
+      <em class="mdi mdi-chevron-down dropdown-icon"></em>
     </button>
-
-    <!-- Nội dung dropdown -->
+  
     <div ngbDropdownMenu class="dropdown-menu" aria-labelledby="dropdownSelectbox">
-        <!-- Ô tìm kiếm -->
-        <div class="dropdown-input">
-            <searchbox [id]="searchId" [value]="searchKey" (onSearch)="onKeyUpSearch($event)"></searchbox>
-        </div>
-
-        <!-- Danh sách mục chọn -->
-        <perfect-scrollbar *ngIf="searchKey.length > 0" class="scroll-view" fxFlex="auto" [config]="scrollbarConfig">
-            <div *ngFor="let item of showingData">
-                <div ngbDropdownItem class="dropdown-item" (click)="selectedRow(item)">
-                    <span class="text-overflow" title="{{ item.code }} - {{ item.name }}">
-                        {{ item.code }} - {{ item.name }}
-                    </span>
-                </div>
+      <div class="dropdown-input">
+        <searchbox
+          [id]="searchId"
+          [value]="searchKey"
+          (onSearch)="onKeyUpSearch($event)"
+        ></searchbox>
+      </div>
+      <perfect-scrollbar *ngIf="searchKey.length > 0" class="scroll-view" fxFlex="auto" [config]="scrollbarConfig">
+        <div *ngIf="!isNoData; else noDataTemplate">
+          <div *ngFor="let item of showingData">
+            <div ngbDropdownItem class="dropdown-item" (click)="selectedRow(item)">
+              <span class="text-overflow" title="{{ item.code }} - {{ item.name }}">
+                {{ item.code }} - {{ item.name }}
+              </span>
             </div>
-        </perfect-scrollbar>
+          </div>
+        </div>
+  
+        <ng-template #noDataTemplate>
+          <div class="text-truncate text-gray text-small">
+            <em>{{ 'global_no-infor' | translate }}</em>
+          </div>
+        </ng-template>
+      </perfect-scrollbar>
     </div>
-</div>
+  </div>

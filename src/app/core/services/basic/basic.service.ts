@@ -227,6 +227,11 @@ export class BasicService {
   isActiveForDynamic() {
     return true;
   }
+  private isVietnameseNumberFormat(value: any): boolean {
+    if (typeof value !== 'string') return false;
+    const vietnameseNumberPattern = /^\d{1,3}(\.\d{3})*(,\d{1,2})?$/;
+    return vietnameseNumberPattern.test(value);
+  }
 
   formatDisplayValue(dataType, data, detailPage: boolean = false) {
     const lowerCaseDataType = dataType?.toLowerCase();
@@ -236,8 +241,12 @@ export class BasicService {
       case 'float':
       case 'double':
       case 'decimal':
-        return this._decimalPipe.transform(data, '1.0-10');
-
+        if (this.isVietnameseNumberFormat(data)) {
+          return data; 
+        }
+        const formattedValue = this._decimalPipe.transform(data, '1.0-10');
+        
+        return formattedValue;
       case 'date':
         return this._datePipe.transform(data, 'dd/MM/yyyy');
 

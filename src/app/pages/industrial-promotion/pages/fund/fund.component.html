@@ -64,12 +64,11 @@
                       {{
                         !data[fundObjField.code.toLowerFirstLetter()]
                           ? 0
-                          : (data[fundObjField.code.toLowerFirstLetter()]
-                            | number
-                            | mask : 'separator')
+                          : formatValue(data[fundObjField.code.toLowerFirstLetter()], fundObjField.code)
                       }}
                     </div>
                   </div>
+                  
                   <!-- <view-detail
                     [isSpecialPage]="true"
                     [objFields]="[fundObjField]"
@@ -95,15 +94,11 @@
                             <strong>{{ childFundObjField.displayName }}</strong>
                           </div>
                           <div class="col-3 p-3">
-                            {{
+                            <span>{{
                               !data[childFundObjField.code.toLowerFirstLetter()]
                                 ? 0
-                                : (data[
-                                    childFundObjField.code.toLowerFirstLetter()
-                                  ]
-                                  | number
-                                  | mask : 'separator')
-                            }}
+                                : formatValue(data[childFundObjField.code.toLowerFirstLetter()], childFundObjField.code)
+                            }}</span>
                           </div>
                         </div>
                         <!-- <view-detail

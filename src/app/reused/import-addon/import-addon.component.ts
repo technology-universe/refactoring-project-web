@@ -2,6 +2,7 @@ import {
   Component,
   ElementRef,
   EventEmitter,
+  HostListener,
   Input,
   OnInit,
   Output,
@@ -91,6 +92,18 @@ export class ImportAddOnComponent implements OnInit {
       this.dropdownDirection = 'rtl'; 
     } else {
       this.dropdownDirection = 'ltr'; 
+    }
+  }
+  @HostListener('document:click', ['$event'])
+  onDocumentClick(event: MouseEvent) {
+    const target = event.target as HTMLElement;
+    const dropdownToggle = (event.target as HTMLElement).closest('.dropdown-toggle');
+    const dropdownMenu = this.dropdownMenu?.nativeElement.contains(target);
+
+    // Nếu nhấp ngoài dropdown và modal, đóng dropdown
+    if (!dropdownToggle && !dropdownMenu) {
+      
+      this.isDropdownOpen = false;
     }
   }
   handleExportExcel($event) {
