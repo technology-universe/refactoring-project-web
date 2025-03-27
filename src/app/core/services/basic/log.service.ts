@@ -16,52 +16,38 @@ export class LogService {
   ) {}
 
   getListActionLog(queryParams?: any) {
-    let url = this.DRT_API_URL + 'auth/logs';
-
-    if (
-      queryParams &&
-      Object.keys(queryParams)?.length > 0 &&
-      Object.values(queryParams)?.filter(
-        (value) => value !== undefined && value !== null
-      )?.length > 0
-    ) {
-      const urlTree = this._router.createUrlTree([''], {
-        queryParams,
-      });
-      const urlTreeSerialize = this._urlSerializer.serialize(urlTree);
-      url = url.concat(
-        urlTreeSerialize.replace('/?', url.indexOf('?') === -1 ? '?' : '&')
-      );
-    }
-
+    const url = this.addQueryParams(
+      this.DRT_API_URL + 'auth/logs',
+      queryParams
+    );
     return this._http.get(url);
   }
 
   getActionLog(queryParams?: any) {
-    let url = this.DRT_API_URL + 'auth/logs/detail';
-
-    if (
-      queryParams &&
-      Object.keys(queryParams)?.length > 0 &&
-      Object.values(queryParams)?.filter(
-        (value) => value !== undefined && value !== null
-      )?.length > 0
-    ) {
-      const urlTree = this._router.createUrlTree([''], {
-        queryParams,
-      });
-      const urlTreeSerialize = this._urlSerializer.serialize(urlTree);
-      url = url.concat(
-        urlTreeSerialize.replace('/?', url.indexOf('?') === -1 ? '?' : '&')
-      );
-    }
-
+    const url = this.addQueryParams(
+      this.DRT_API_URL + 'auth/logs/detail',
+      queryParams
+    );
     return this._http.get(url);
   }
 
   getLogData(queryParams?: any) {
-    let url = this.DRT_API_URL + 'auth/logs';
+    const url = this.addQueryParams(
+      this.DRT_API_URL + 'auth/logs',
+      queryParams
+    );
+    return this._http.get(url);
+  }
 
+  exportExcel(queryParams?: any) {
+    const url = this.addQueryParams(
+      this.DRT_API_URL + 'auth/logs/export',
+      queryParams
+    );
+    return this._http.get(url);
+  }
+
+  addQueryParams(url: string, queryParams?: any) {
     if (
       queryParams &&
       Object.keys(queryParams)?.length > 0 &&
@@ -77,7 +63,6 @@ export class LogService {
         urlTreeSerialize.replace('/?', url.indexOf('?') === -1 ? '?' : '&')
       );
     }
-
-    return this._http.get(url);
+    return url;
   }
 }
