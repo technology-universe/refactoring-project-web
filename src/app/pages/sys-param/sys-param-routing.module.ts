@@ -13,12 +13,12 @@ const routes: Routes = [
     canLoad: [AuthGuard],
     loadChildren: () => import('./type-param/type-param.module').then((m) => m.TypeParamModule),
   },
-  // {
-  //   path: 'SysParam',
-  //   canLoad: [AuthGuard],
-  //   loadChildren: () =>
-  //     import('./param/param.module').then((m) => m.ParamModule),
-  // }
+  {
+    path: 'SysParam',
+    canLoad: [AuthGuard],
+    loadChildren: () =>
+      import('./param/param.module').then((m) => m.ParamModule),
+  }
 ];
 
 @NgModule({

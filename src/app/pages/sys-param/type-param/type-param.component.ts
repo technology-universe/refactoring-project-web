@@ -106,7 +106,7 @@ export class TypeParamComponent implements OnInit {
 
   loadData(layerCode: string, page: number, sort: string, sortBy: string, searchKey: string) {
     this.isShowLoading = true;
-    this.extendedDataService.getListPagingSysParam
+    this.extendedDataService.getListPagingSysCatParam
     (layerCode, page, sort, sortBy, searchKey).subscribe(rs => {
       this.isShowLoading = false;
       let result = rs as ApiReturnModel;

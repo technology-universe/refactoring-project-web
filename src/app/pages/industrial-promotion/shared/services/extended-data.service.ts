@@ -65,18 +65,36 @@ export class ExtendedDataService {
                                         .replace("{sort}", sort)
                                         .replace("{sortBy}", sortBy)
                                         .replace("{searchKey}", searchKey);    
-
     return this.http.get(url);
   }
-  public getListPagingSysParam(layerCode: string, page: number, sort: string, sortBy: string, searchKey: string) {
+  public getListPagingSysCatParam(layerCode: string, page: number, sort: string, sortBy: string, searchKey: string) {
     let url = this.systemApiUrl.concat(LayerConstant.LAYER_GET_LIST_PAGING_DATA)
                                         .replace("{layer_code}", layerCode)
                                         .replace("/{layer_subCode}", "")
                                         .replace("{page}", "" + page)
                                         .replace("{sort}", sort)
                                         .replace("{sortBy}", sortBy)
-                                        .replace("{searchKey}", searchKey);    
+                                        .replace("{searchKey}", searchKey)
 
+    return this.http.get(url);
+  }
+  public getListPagingSysParam(layerCode: string, page: number, sort: string, sortBy: string, searchKey: string, groupByField: string) {
+    let url = this.systemApiUrl.concat(LayerConstant.LAYER_GET_LIST_PAGING_DATA_SYS_PARAM)
+                                        .replace("{layer_code}", layerCode)
+                                        .replace("/{layer_subCode}", "")
+                                        .replace("{page}", "" + page)
+                                        .replace("{sort}", sort)
+                                        .replace("{sortBy}", sortBy)
+                                        .replace("{searchKey}", searchKey)
+                                        .replace("{groupByField}", groupByField);    
+
+    return this.http.get(url);
+  }
+  public getListSysParam(layerCode: string, groupByField: string) {
+    let url = this.systemApiUrl.concat(LayerConstant.LAYER_GET_LIST_DATA_SYS_PARAM)
+                                        .replace("{layer_code}", layerCode)
+                                        .replace("/{layer_subCode}", "")
+                                        .replace("{groupByField}", groupByField);    
     return this.http.get(url);
   }
 

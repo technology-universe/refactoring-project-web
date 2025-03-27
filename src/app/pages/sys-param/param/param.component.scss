@@ -1,0 +1,21 @@
+.group-header {
+    background-color: #f8f9fa; 
+    cursor: pointer;
+  }
+  
+  .group-header:hover {
+    background-color: #e9ecef; 
+  }
+  
+  .group-header .mdi {
+    font-size: 18px; 
+  }
+  
+  .action-col {
+    width: 120px; 
+    text-align: center;
+  }
+  
+  .middle-vertical {
+    vertical-align: middle !important;
+  }
