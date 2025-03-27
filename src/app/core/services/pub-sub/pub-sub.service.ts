@@ -1,15 +1,20 @@
+import { HttpClient } from '@angular/common/http';
 import { Injectable } from '@angular/core';
+import { Constant } from '@app/core/constant/api-system/Constant';
 import {
   ComponentModel,
   DashboardModel,
 } from '@app/shared/models/component.model';
+import { environment } from '@env/environment';
 import { Subject } from 'rxjs';
 
 @Injectable({
   providedIn: 'root',
 })
 export class PubSubService {
-  constructor() {}
+  systemApiUrl = environment.SYSTEM_API_URL;
+
+  constructor(private _httpClient: HttpClient) {}
 
   //sidebar click button
   public onSidebarClickSubject = new Subject<any>();
@@ -107,6 +112,11 @@ export class PubSubService {
     const listComponentJSON = localStorage.getItem('listComponent');
     const listComponent = JSON.parse(listComponentJSON) ?? [];
     return listComponent;
+  }
+  getSysParam(code: string) {
+    let url = this.systemApiUrl.concat(Constant.GET_SYS_PARAM)
+                             .replace("{code}", code)                                 
+    return this._httpClient.get(url);
   }
 
   getListComponentByDashboardId(dashboardId: string): ComponentModel[] {

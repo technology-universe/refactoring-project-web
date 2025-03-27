@@ -37,6 +37,10 @@ export class LoginComponent implements OnInit {
   ssoUrl: string;
   ssoCode: string;
   ssoSessionState: string;
+  data: any;
+  host: string;
+  parsedValue: any;
+  isRemind: boolean = false;
 
   redirectUrl: string = '';
   isShowLoading: boolean = false;
@@ -70,8 +74,19 @@ export class LoginComponent implements OnInit {
       this.ssoSessionState = params?.session_state;
       this.loginSSO(this.ssoCode);
     });
+    this.host = window.location.hostname;
+    this.getSysParamNoAuth(this.host);
   }
-
+  getSysParamNoAuth(code: string) {
+    this._authService.getSysParamNoAuth(code).subscribe((rs:any) => {
+      this.data = rs.data;
+      if(this.data) {
+        this.parsedValue = JSON.parse(this.data.value);
+      }else {
+        this.parsedValue = null;
+      }
+    });
+  }
   renderBtnAppDownload() {
     const { androidURL, iosURL } = this._authService.getAppDownloadURL();
     if (!androidURL && !iosURL) return;
@@ -227,6 +242,7 @@ export class LoginComponent implements OnInit {
           const userId = data.user?.id;
           const isFirst = data.user?.isFirst;
           const loginSession = new Date().getTime();
+          this.isRemind = data.isRemind;
 
           CacheAll.setCookie(CacheConst.USER_ID, userId, 0);
           CacheAll.setCookie(CacheConst.USER_IMAGE, data.user?.avatarUrl, 0);
@@ -238,6 +254,16 @@ export class LoginComponent implements OnInit {
             0
           );
           CacheAll.setCookie(CacheConst.IS_FIRST, JSON.stringify(isFirst), 0);
+          //notify license
+          if (this.isRemind) {
+            this._toastrService.warning(
+              this._translateService.instant(result.message),
+              '',
+              {
+                timeOut: 10000
+              }
+            );
+          }
           //notify and redirect
           this._toastrService.success(
             this._translateService.instant('auth_login-success')

@@ -1,4 +1,4 @@
-<h3 class="text-center text-primary">{{ 'auth_login' | translate }}</h3>
+<h3 class="text-center text-primary">{{ "auth_login" | translate }}</h3>
 <form class="form pt-3" [formGroup]="loginFormGroup">
   <div class="form-group">
     <div class="app-search nav-profile-text">
@@ -18,7 +18,7 @@
       class="error-status"
     >
       <div *ngIf="Username.errors.required">
-        {{ 'validate-username-mail-phone_require' | translate }}
+        {{ "validate-username-mail-phone_require" | translate }}
       </div>
     </div>
   </div>
@@ -39,7 +39,7 @@
       class="error-status"
     >
       <div *ngIf="Password.errors.required">
-        {{ 'validate-password_require' | translate }}
+        {{ "validate-password_require" | translate }}
       </div>
     </div>
   </div>
@@ -50,47 +50,69 @@
       [disabled]="loginFormGroup.invalid"
       (click)="submitLogin()"
     >
-      {{ 'auth_signin' | translate }}
+      {{ "auth_signin" | translate }}
     </button>
     <a
       *ngIf="ssoUrl"
       class="btn btn-block btn-dark btn-lg font-weight-medium auth-form-btn"
       [href]="ssoUrl"
-      >{{ 'auth_signin_sso' | translate }}</a
+      >{{ "auth_signin_sso" | translate }}</a
     >
   </div>
   <div class="my-2 d-flex justify-content-between align-items-center">
     <a routerLink="/auth/forget-password" class="auth-link text-black">{{
-      'auth_forget-password' | translate
+      "auth_forget-password" | translate
     }}</a>
   </div>
   <div class="text-center mt-4 font-weight-light">
     <p class="mb-0 not-have-acc">
-      {{ 'auth_not-have-account' | translate }} <br />
-      <span class="font-size-sm">({{ 'auth_contact-admin' | translate }})</span>
+      {{ "auth_not-have-account" | translate }} <br />
+      <span class="font-size-sm">({{ "auth_contact-admin" | translate }})</span>
       <br />
       <ng-container *ngIf="!isSTG && !isHGI">
         <a routerLink="/auth/register">
-          {{ 'auth_register' | translate }}
+          {{ "auth_register" | translate }}
         </a>
-        {{ 'auth_create_ent_user' | translate }}
+        {{ "auth_create_ent_user" | translate }}
       </ng-container>
     </p>
   </div>
   <p id="AppMoblieDownload" class="text-center" [innerHTML]=""></p>
 </form>
 <div class="content">
-  <p class="text-center subtitle mb-3">{{ INFORMATION.name }}</p>
-  <p class="infor">
-    <em class="mdi mdi-map-marker-star-outline pr-2"></em
-    >{{ INFORMATION.address }}
-  </p>
-  <p class="infor">
-    <em class="mdi mdi-email-variant pr-2"></em>{{ 'global_mail' | translate }}:
-    {{ INFORMATION.email }}
-  </p>
-  <p class="infor">
-    <em class="mdi mdi-phone-outline pr-2"></em>{{ 'auth_phone' | translate }}:
-    {{ INFORMATION.phone }}
-  </p>
+  <ng-container *ngIf="data && parsedValue; else fallbackInfo">
+    <p class="text-center subtitle mb-3">{{ parsedValue.Name }}</p>
+    <p class="infor">
+      <em class="mdi mdi-map-marker-star-outline pr-2"></em
+      >{{ parsedValue.Address }}
+    </p>
+    <p class="infor">
+      <em class="mdi mdi-email-variant pr-2"></em
+      >{{ "global_mail" | translate }}:
+      {{ parsedValue.Email }}
+    </p>
+    <p class="infor">
+      <em class="mdi mdi-phone-outline pr-2"></em
+      >{{ "auth_phone" | translate }}:
+      {{ parsedValue.Phone }}
+    </p>
+  </ng-container>
+
+  <ng-template #fallbackInfo>
+    <p class="text-center subtitle mb-3">{{ INFORMATION.name }}</p>
+    <p class="infor">
+      <em class="mdi mdi-map-marker-star-outline pr-2"></em
+      >{{ INFORMATION.address }}
+    </p>
+    <p class="infor">
+      <em class="mdi mdi-email-variant pr-2"></em
+      >{{ "global_mail" | translate }}:
+      {{ INFORMATION.email }}
+    </p>
+    <p class="infor">
+      <em class="mdi mdi-phone-outline pr-2"></em
+      >{{ "auth_phone" | translate }}:
+      {{ INFORMATION.phone }}
+    </p>
+  </ng-template>
 </div>

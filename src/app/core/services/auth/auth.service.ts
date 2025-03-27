@@ -42,6 +42,11 @@ export class AuthService {
     private _toastrService: ToastrService,
     private _translateService: TranslateService
   ) {}
+  getSysParamNoAuth(code: string) {
+    let url = this.systemApiUrl.concat(Constant.GET_SYS_PARAM_NO_AUTH)
+                             .replace("{code}", code)                                 
+    return this._httpClient.get(url);
+  }
 
   getAppDownloadURL() {
     const results = {
