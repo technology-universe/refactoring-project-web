@@ -168,7 +168,7 @@ export class SelectboxSingleChoiceSearchComponent implements OnInit {
         if (this.url.includes('{CatApiURL}/Province')) {
           this.dropdownData = [{
             id: "00000000-0000-0000-0000-000000000000",
-            code: "GENERAL",
+            code: "GR",
             name: "Chung"
           },
           ...this.dropdownData
