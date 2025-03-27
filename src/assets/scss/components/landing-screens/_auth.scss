@@ -15,7 +15,8 @@
 	}
 	.auth-form-light {
 		// background: $white;
-		background: rgba(255,255,255, .95);
+		//background: rgba(255,255,255, .95);
+		backdrop-filter: blur(8px);
 		border-radius: 10px;
 		select {
 			color: $input-placeholder-color;
@@ -42,7 +43,7 @@
 				font-size: .8125rem;
 			}
 			.form-control {
-				background: transparent;
+				//background: transparent;
 				border-radius: 0;
 				font-size: .9375rem;
 			}
@@ -53,6 +54,8 @@
 		}
 		.auth-link {
 			font-size: $default-font-size;
+			color: lime;
+			text-decoration: underline;
 			&:hover {
 				color: initial;
 			}
