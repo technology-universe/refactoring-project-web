@@ -5,8 +5,24 @@
 
 .not-have-acc {
     font-size: .9rem; 
-    color: #aaa; 
+    color: #fff; 
     word-wrap: break-word;
+}
+
+h3 {
+    color: lime;
+}
+
+a {
+    color: lime;
+    text-decoration: underline;
+    &:hover {
+        color: initial;
+    }
+}
+
+input {
+    background-color: #fff;
 }
 
 .font-size-sm {
