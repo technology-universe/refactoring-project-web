@@ -32,6 +32,7 @@ import { ActionType } from '@app/shared/enums/action-type.enum';
 import { OrderType } from '@app/shared/enums/order-type.enum';
 import { FormControl, FormGroup } from '@angular/forms';
 import { Severity } from '@app/shared/enums/severity.enum';
+import { saveAs } from 'file-saver';
 
 @Component({
   selector: 'popup-log-right',
@@ -216,7 +217,31 @@ export class PopupLogRightComponent implements OnInit {
     this.loadLog(null);
   }
 
-  handleExportExcel($event) {}
+  handleExportExcel($event) {
+    const filterValue = this.filterForm.getRawValue();
+    const body = {
+      sort: filterValue.sort,
+      action: filterValue.action,
+      start: this.fromDate,
+      end: this.toDate,
+      objclass: this.currentLayer.code,
+    };
+
+    this._logService.exportExcel(body).subscribe(
+      (blob: Blob) => {
+        saveAs(
+          blob,
+          'Log_' +
+            this.currentLayer.code +
+            '_' +
+            new Date().toISOString().slice(0, 10)
+        );
+      },
+      (error) => {
+        this._toastrService.error(error.message);
+      }
+    );
+  }
 
   hangleOpenTab($event) {
     const index = $event.index;
