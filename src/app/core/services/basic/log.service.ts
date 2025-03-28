@@ -44,7 +44,7 @@ export class LogService {
       this.DRT_API_URL + 'auth/logs/export',
       queryParams
     );
-    return this._http.get(url);
+    return this._http.get(url, { responseType: 'blob' });
   }
 
   addQueryParams(url: string, queryParams?: any) {
