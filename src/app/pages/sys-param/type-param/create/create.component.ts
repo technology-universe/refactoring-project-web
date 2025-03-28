@@ -13,6 +13,7 @@ import { FieldsService } from '@core/services/fields/fields.service';
 import { BaseEntModel } from '@app/shared/models/main.model';
 import { Basic } from '@app/core/lib/basic';
 import { ExtendedDataService } from '@app/pages/industrial-promotion/shared/services/extended-data.service';
+import { ObjectFieldShowType } from '@app/shared/enums/object-field-show-type.enum';
 @Component({
   selector: 'app-create',
   templateUrl: './create.component.html',
@@ -99,7 +100,7 @@ export class CreateComponent implements OnInit {
 
   //#region Auto Form
   filterNotInputFields() {
-    this._returnData = AutoFormProcess.FormatToShowing(this.showingData, this.isCreatePage, this.currentObjFields, this._notShowingEditorFields);
+    this._returnData = AutoFormProcess.FormatToShowing(this.showingData, this.isCreatePage, this.filterObjFields(), this._notShowingEditorFields);
   }
 
   onFormChange($event) {
@@ -146,6 +147,14 @@ export class CreateComponent implements OnInit {
     }, error => {
       this.toast.error(error.message);
     })
+  }
+  filterObjFields() {
+    return Basic.filterObjFields(
+      this.currentObjFields,
+      this.isCreatePage
+        ? ObjectFieldShowType.Create
+        : ObjectFieldShowType.Update
+    );
   }
   //#endregion
 
