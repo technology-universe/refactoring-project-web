@@ -3,7 +3,7 @@
     <em class="mdi mdi-dots-vertical"></em>
   </button>
   <div #dropdownMenu class="dropdown-menu" [attr.dir]="dropdownDirection" *ngIf="isDropdownOpen">
-    <button class="btn btn-success" (click)="handleExportExcel($event)">
+    <button class="btn btn-primary" (click)="handleExportExcel($event)">
       <em class="mdi mdi-file-excel"></em> {{ 'global_export_excel' | translate }}
     </button>
     <button class="btn btn-info h-100 m-0" (click)="handleExportExcelTemplate($event)">
