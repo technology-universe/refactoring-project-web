@@ -1,9 +1,10 @@
 .auth-page {
   min-height: 100vh;
+  background-repeat: repeat;
   //background-image: url(../../../assets/images/background/SmartCity_3.jpg);
-  background-position: center;
-  background-repeat: no-repeat;
-  background-size: cover;
+  // background-position: center;
+  // background-repeat: no-repeat;
+  // background-size: cover;
   //transition: background-position 0.5s ease-in-out;
   //animation: 100s ppb_kenburns linear infinite alternate;
 }
@@ -22,11 +23,11 @@
   left: 0;
   bottom: 0;
   overflow: hidden;
-
   transition: background-position 0.5s ease-in-out;
   background-size: contain;
   background-position: right;
-  background-image: url(../../../assets/images/background/SmartCity_3.jpg);
+  background-image: url(../../../assets/images/background/tech-bg-02.jpg);
+  background-repeat: repeat;
 }
 
 .image-wrap {
