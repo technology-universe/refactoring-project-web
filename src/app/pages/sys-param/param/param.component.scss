@@ -1,3 +1,29 @@
+.table-responsive {
+  overflow-x: auto !important;
+  width: 100%;
+}
+
+perfect-scrollbar {
+  display: block;
+  width: 100%;
+  overflow-x: auto !important;
+}
+
+.table.fixed-width {
+  table-layout: auto !important;
+  width: auto !important;
+  min-width: 100%;
+}
+
+.table th,
+.table td {
+  white-space: nowrap;
+}
+
+.table {
+  visibility: visible !important;
+}
+
 .group-header {
   background-color: #f8f9fa; 
   cursor: pointer;
@@ -25,5 +51,5 @@
 }
 
 .group-header td:nth-child(2) {
-  width: auto; 
+  width: auto;
 }
