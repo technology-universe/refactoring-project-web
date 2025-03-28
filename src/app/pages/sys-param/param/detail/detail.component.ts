@@ -9,6 +9,7 @@ import { BasicService } from '@core/services/basic/basic.service';
 import { Basic } from '@app/core/lib/basic';
 import { PopupConfig } from '@reused/shared/config/popup.config';
 import { ExtendedDataService } from '@app/pages/industrial-promotion/shared/services/extended-data.service';
+import { ObjectFieldShowType } from '@app/shared/enums/object-field-show-type.enum';
 @Component({
   selector: 'app-detail',
   templateUrl: './detail.component.html',
@@ -59,6 +60,7 @@ export class DetailComponent implements OnInit {
       let result = rs as ApiReturnModel;
       if (result.code == 0) {
         this.currentObjFields = result.data;
+        this.currentObjFields = this.filterObjFields();
         this.customHeader();
       } else {
         if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
@@ -121,6 +123,10 @@ export class DetailComponent implements OnInit {
 
   back(){
     this.basicService.backToPreviousPage(`sys-param/${this.extendedCode}`);
+  }
+
+  filterObjFields() {
+    return Basic.filterObjFields(this.currentObjFields, ObjectFieldShowType.View);
   }
 
 }
