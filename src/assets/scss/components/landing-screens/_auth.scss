@@ -18,6 +18,7 @@
 		//background: rgba(255,255,255, .95);
 		backdrop-filter: blur(8px);
 		border-radius: 10px;
+		border: 1px solid #ccc;
 		select {
 			color: $input-placeholder-color;
 		}
@@ -57,7 +58,7 @@
 			color: lime;
 			text-decoration: underline;
 			&:hover {
-				color: initial;
+				color: #92ff2f;
 			}
 		}
 	}

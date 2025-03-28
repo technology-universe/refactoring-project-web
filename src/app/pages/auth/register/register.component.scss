@@ -38,7 +38,7 @@ label {
   text-decoration: underline;
   cursor: pointer;
   &:hover {
-      color: initial;
+      color: #92ff2f;
   }
 }
 
@@ -46,7 +46,7 @@ a {
   color: lime;
   text-decoration: underline;
   &:hover {
-      color: initial;
+      color: #92ff2f;
   }
 }
 
@@ -69,4 +69,8 @@ span {
 
 .row {
   padding: 0;
+}
+
+.error-status {
+  color: #fff02f !important;
 }
