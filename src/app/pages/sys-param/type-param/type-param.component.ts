@@ -13,6 +13,7 @@ import { UserPermissionService } from '@core/services/permission/services/user-p
 import { PermissionType } from '@core/services/permission/enums/permission.enum';
 import { environment } from '@env/environment';
 import { ExtendedDataService } from '@app/pages/industrial-promotion/shared/services/extended-data.service';
+import { ObjectFieldShowType } from '@app/shared/enums/object-field-show-type.enum';
 
 @Component({
   selector: 'app-type-param',
@@ -25,7 +26,7 @@ export class TypeParamComponent implements OnInit {
   currentMenuRoute: string = Basic.getLocationPathName();
   extendedCode: string = this.currentMenuRoute.replace("/sys-param/", "");
   showingData: any[] = [];
-  showingFields : any[] = ["code", "name"];
+  showingFields : any[] = [];
   totalData: number = 0;
 
   scrollbarConfig: PerfectScrollbarConfigInterface = { suppressScrollX: false };
@@ -96,6 +97,7 @@ export class TypeParamComponent implements OnInit {
       let result = rs as ApiReturnModel;
       if (result.code === 0) {
         this.currentObjFields = result.data;
+        this.showingFields = this.filterObjFields();
       } else {
         if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
       }
@@ -154,13 +156,14 @@ export class TypeParamComponent implements OnInit {
     }
     return objField.name;
   }
-
-  returnData(data:any, item:string){
-      let obj = data[item] ? data[item] : '';
-      if (obj instanceof Object) {
-        return obj.name;
-      }
-      return data[item];
+any
+  returnData(data: any, item: any) {
+    const modifiedItem = item.code.charAt(0).toLowerCase() + item.code.slice(1);
+        let obj = data[modifiedItem] ? data[modifiedItem] : '';
+    if (obj instanceof Object) {
+      return obj.name;
+    }
+    return data[modifiedItem];
   }
 
   changePage($event) {
@@ -208,5 +211,8 @@ export class TypeParamComponent implements OnInit {
     }, error => {
       this.toast.error(error.message);
     })
+  }
+  filterObjFields() {
+    return Basic.filterObjFields(this.currentObjFields, ObjectFieldShowType.List);
   }
 }

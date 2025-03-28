@@ -47,11 +47,8 @@
                     <th class="action-col middle-vertical">
                       {{ "global_action" | translate }}
                     </th>
-                    <th class="middle-vertical">
-                      {{ renderTableNameByCode("Code") }}
-                    </th>
-                    <th class="middle-vertical">
-                      {{ renderTableNameByCode("Name") }}
+                    <th *ngFor="let item of showingFields" class="middle-vertical">
+                      {{ renderTableNameByCode(item.code) }}
                     </th>
                   </tr>
                 </thead>
