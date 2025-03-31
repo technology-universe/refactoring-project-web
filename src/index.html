@@ -148,7 +148,7 @@
           appCode: 'fde19300-fa19-11ef-87c3-49394d21350c',
           themes: '',
           appName: {
-            line1: 'Trợ lý GenAI',
+            line1: 'SMART BOT DMIT',
             line2: '',
           },
           thumb: '',
@@ -211,12 +211,13 @@
       }
       let vnpt_ai_livechat_script = document.createElement('script');
       vnpt_ai_livechat_script.id = 'vnpt_ai_livechat_script';
-      vnpt_ai_livechat_script.src = __baseUrl + '/vnpt_smartbot_ver2.js';
+      vnpt_ai_livechat_script.src = __baseUrl + '/vnpt_smartbot_stream_ver2.js';
       document.body.appendChild(vnpt_ai_livechat_script);
       let vnpt_ai_livechat_stylesheet = document.createElement('link');
       vnpt_ai_livechat_stylesheet.id = 'vnpt_ai_livechat_script';
       vnpt_ai_livechat_stylesheet.rel = 'stylesheet';
-      vnpt_ai_livechat_stylesheet.href = __baseUrl + '/vnpt_smartbot_ver2.css';
+      vnpt_ai_livechat_stylesheet.href =
+        __baseUrl + '/vnpt_smartbot_stream_ver2.css';
       document.body.appendChild(vnpt_ai_livechat_stylesheet);
       vnpt_ai_livechat_script.onload = function () {
         vnpt_ai_render_chatbox(
