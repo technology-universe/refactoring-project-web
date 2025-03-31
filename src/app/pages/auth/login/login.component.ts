@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, ViewChild } from '@angular/core';
 import { Router, ActivatedRoute } from '@angular/router';
 import { FormControl, FormGroup, Validators } from '@angular/forms';
 import { LoginModel, LoginSuccessDataModel } from '@shared/models/auth.model';
@@ -16,6 +16,7 @@ import { environment } from '@env/environment';
 import { RoleType } from '@app/shared/enums/role-type.enum';
 import { GlobalVariables } from '@app/core/constant/global-variables';
 import { isHGI, isSTG } from '@app/core/lib/check-province-code';
+import { PopupLicenseComponent } from './popup-license/popup-license.component';
 
 @Component({
   selector: 'app-login',
@@ -44,6 +45,8 @@ export class LoginComponent implements OnInit {
 
   redirectUrl: string = '';
   isShowLoading: boolean = false;
+
+  @ViewChild(PopupLicenseComponent) popupLicenseComponent!: PopupLicenseComponent;
 
   constructor(
     private _authService: AuthService,
@@ -254,16 +257,20 @@ export class LoginComponent implements OnInit {
             0
           );
           CacheAll.setCookie(CacheConst.IS_FIRST, JSON.stringify(isFirst), 0);
-          //notify license
-          if (this.isRemind) {
-            this._toastrService.warning(
-              this._translateService.instant(result.message),
-              '',
-              {
-                timeOut: 10000
-              }
-            );
-          }
+          // Notify license
+        if (this.isRemind) {
+          this._toastrService.warning(
+            this._translateService.instant(result.message),
+            '',
+            {
+              positionClass: "toast-center-center",
+              timeOut: 0,
+              closeButton: true,
+              tapToDismiss: false,
+              disableTimeOut: true
+            }
+          );
+        }
           //notify and redirect
           this._toastrService.success(
             this._translateService.instant('auth_login-success')
@@ -277,6 +284,8 @@ export class LoginComponent implements OnInit {
         else if (result.code === 0 && !result.data) {
           this._routerService.navigate(['auth/verify-account'], {});
         } else if (!result.data) {
+          if(this.checkLicense(result.code)) return this.popupLicenseComponent.show();
+          else
           this._toastrService.error(result.message);
         } else {
           this._toastrService.error(
@@ -295,7 +304,13 @@ export class LoginComponent implements OnInit {
     if (!url || url === '/' || url.includes('auth')) return false;
     else return true;
   }
-
+  checkLicense(license: number): boolean {
+    if (license !== 5) return false;
+    else return true;
+  }
+  redirectToLogin() {
+    this._routerService.navigate(['/login']);
+  }
   checkLoginUser() {
     this.token = CacheAll.getCookie(CacheConst.USER_TOKEN);
     if (this.token) {

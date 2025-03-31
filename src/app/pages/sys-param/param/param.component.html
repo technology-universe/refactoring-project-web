@@ -106,7 +106,7 @@
                             <span class="mdi mdi-eye text-success"></span>
                           </button>
                           <button class="btn btn-action" *ngIf="checkPermission(currentLayer, _permissionUpdateType)"
-                            title="{{ 'global_edit' | translate }}" (click)="detail(data.id)">
+                            title="{{ 'global_edit' | translate }}" (click)="edit(data.id)">
                             <span class="mdi mdi-pencil text-primary"></span>
                           </button>
                           <button class="btn btn-action" *ngIf="checkPermission(currentLayer, _permissionDeleteType)"
