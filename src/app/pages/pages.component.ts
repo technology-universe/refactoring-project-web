@@ -429,6 +429,7 @@ export class PagesComponent implements OnInit {
   convertMenu(array) {
     const result = array.map((element) => {
       const menu = {
+        level: element.level,
         name: element.name,
         routerLink: element.path,
         icon: element.iConUrl,

@@ -112,7 +112,11 @@ export class AuthService {
     const isAdmin = role === RoleType.Admin || role === RoleType.SuperAdmin;
     return isAdmin;
   }
-
+  isSuperAdmin(): boolean{
+    const role = this.userDetail?.role?.code;
+    const iSuperAdmin = role === RoleType.SuperAdmin;
+    return iSuperAdmin;
+  }
   isEnt(): boolean {
     const role = this.userDetail?.role?.code;
     const isEnt = role === RoleType.Enterprise;

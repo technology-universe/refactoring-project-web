@@ -258,19 +258,25 @@ export class LoginComponent implements OnInit {
           );
           CacheAll.setCookie(CacheConst.IS_FIRST, JSON.stringify(isFirst), 0);
           // Notify license
-        if (this.isRemind) {
-          this._toastrService.warning(
-            this._translateService.instant(result.message),
-            '',
-            {
-              positionClass: "toast-center-center",
-              timeOut: 0,
-              closeButton: true,
-              tapToDismiss: false,
-              disableTimeOut: true
-            }
-          );
-        }
+          if (this.isRemind) {
+            this._toastrService.warning(
+              `
+              <div style="display: flex; align-items: center;">
+                <span style="font-size: 40px; margin-right: 10px; color: #fff; display: inline-flex; align-items: center;">⚠️</span>
+                <span style="flex: 1;"><b>${this._translateService.instant(result.message)}</b></span>
+              </div>
+              `,
+              '', 
+              {
+                positionClass: 'toast-center-center', 
+                timeOut: 0, 
+                closeButton: true,
+                tapToDismiss: false, 
+                disableTimeOut: true, 
+                enableHtml: true
+              }
+            );
+          }
           //notify and redirect
           this._toastrService.success(
             this._translateService.instant('auth_login-success')
