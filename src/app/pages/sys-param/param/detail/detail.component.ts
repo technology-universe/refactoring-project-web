@@ -24,7 +24,6 @@ export class DetailComponent implements OnInit {
   headers: any[] = [];
 
   isShowLoading: boolean = false;
-  notShowingFieldHeader: string[] = PopupConfig.notShowingExtendedSailorManage;
 
   constructor(private extendedDataService: ExtendedDataService, private authService: AuthService, private routerService: Router, private activatedRoute: ActivatedRoute,
     public toast: ToastrService, public basicService: BasicService, public translate: TranslateService) {
@@ -60,8 +59,7 @@ export class DetailComponent implements OnInit {
       let result = rs as ApiReturnModel;
       if (result.code == 0) {
         this.currentObjFields = result.data;
-        this.currentObjFields = this.filterObjFields();
-        this.customHeader();
+        this.headers = this.filterObjFields();
       } else {
         if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
       }
@@ -69,11 +67,6 @@ export class DetailComponent implements OnInit {
       this.toast.error(error.message);
     })
   }
-
-  customHeader(){
-    this.headers =  this.currentObjFields.filter(e => !this.notShowingFieldHeader.includes(e.code.toLowerCase()));
-  }
-
 
   isShowData(key: string){
     let showingData = [ "code", "name"];

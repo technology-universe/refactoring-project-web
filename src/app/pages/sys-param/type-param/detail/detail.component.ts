@@ -7,7 +7,6 @@ import { ToastrService } from 'ngx-toastr';
 import { TranslateService } from '@ngx-translate/core';
 import { BasicService } from '@core/services/basic/basic.service';
 import { Basic } from '@app/core/lib/basic';
-import { PopupConfig } from '@reused/shared/config/popup.config';
 import { ExtendedDataService } from '@app/pages/industrial-promotion/shared/services/extended-data.service';
 import { ObjectFieldShowType } from '@app/shared/enums/object-field-show-type.enum';
 @Component({
@@ -24,7 +23,6 @@ export class DetailComponent implements OnInit {
   headers: any[] = [];
 
   isShowLoading: boolean = false;
-  notShowingFieldHeader: string[] = PopupConfig.notShowingExtendedSailorManage;
   
 
   constructor(private extendedDataService: ExtendedDataService, private authService: AuthService, private routerService: Router, private activatedRoute: ActivatedRoute,
@@ -61,8 +59,7 @@ export class DetailComponent implements OnInit {
       let result = rs as ApiReturnModel;
       if (result.code == 0) {
         this.currentObjFields = result.data;
-        this.currentObjFields = this.filterObjFields();
-        this.customHeader();
+        this.headers = this.filterObjFields();
       } else {
         if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
       }
@@ -70,11 +67,6 @@ export class DetailComponent implements OnInit {
       this.toast.error(error.message);
     })
   }
-
-  customHeader(){
-    this.headers =  this.currentObjFields.filter(e => !this.notShowingFieldHeader.includes(e.code.toLowerCase()));
-  }
-
 
   isShowData(key: string){
     let showingData = [ "code", "name"];

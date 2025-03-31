@@ -7,7 +7,6 @@ import { ToastrService } from 'ngx-toastr';
 import { PerfectScrollbarConfigInterface } from 'ngx-perfect-scrollbar';
 import { TranslateService } from '@ngx-translate/core';
 import { BasicService } from '@core/services/basic/basic.service';
-import { PopupConfig } from '@reused/shared/config/popup.config';
 import { AutoFormProcess } from "@core/lib/auto-form-process";
 import { FieldsService } from '@core/services/fields/fields.service';
 import { BaseEntModel } from '@app/shared/models/main.model';
@@ -24,8 +23,6 @@ export class CreateComponent implements OnInit {
   isShowLoading: boolean = false;
   scrollbarConfig: PerfectScrollbarConfigInterface = { suppressScrollX: false };
   _returnData: object = {};
-
-  _notShowingEditorFields: string[] = PopupConfig.notShowingExtendedSailorManage;
 
   dataId: string = "";
   showingData: any;
@@ -100,7 +97,7 @@ export class CreateComponent implements OnInit {
 
   //#region Auto Form
   filterNotInputFields() {
-    this._returnData = AutoFormProcess.FormatToShowing(this.showingData, this.isCreatePage, this.filterObjFields(), this._notShowingEditorFields);
+    this._returnData = AutoFormProcess.FormatToShowing(this.showingData, this.isCreatePage, this.filterObjFields(),[]);
   }
 
   onFormChange($event) {
