@@ -35,7 +35,8 @@ export class SampleDetailComponent implements OnInit {
   sort: string = "desc";
   sortBy: string = "createdAt";
   typeCode: string = 'EGOV';
-
+  editingCell: { groupKey: string; rowIndex: number; field: string } | null = null; 
+  editedValue: string = ''; 
 
   scrollbarBody: PerfectScrollbarConfigInterface = { suppressScrollX: false };
   scrollbarConfig: PerfectScrollbarConfigInterface = { suppressScrollX: false };
@@ -93,7 +94,47 @@ export class SampleDetailComponent implements OnInit {
       this.toast.error(error.message);
     })
   }
+  startEditing(groupKey: string, rowIndex: number, field: string, currentValue: string | null | undefined) {
+    this.editingCell = { groupKey, rowIndex, field };
+    this.editedValue = currentValue ?? ''; 
+  }
 
+  saveEdit(groupKey: string, rowIndex: number, field: string, row: any) {
+    if (this.editedValue === (row[field] ?? '')) {
+      this.editingCell = null;
+      return;
+    }
+  
+    const oldValue = row[field];
+    row[field] = this.editedValue;
+  
+    const updateData = {
+      [field]: this.editedValue
+    };
+  
+    this.reported.updateReport(row.id, updateData).subscribe(
+      (rs: ApiReturnModel) => {
+        if (rs.code === 0) {
+          this.toast.success(this.translate.instant("global_update_success"));
+          this.editingCell = null;
+        } else {
+          if (!this.authService.checkInvalidResponse(rs)) {
+            this.toast.error(rs.message);
+          }
+          row[field] = oldValue;
+        }
+      },
+      (error) => {
+        this.toast.error(error.message || this.translate.instant("global_update_failed"));
+        row[field] = oldValue;
+      }
+    );
+  }
+
+  cancelEdit() {
+    this.editingCell = null;
+    this.editedValue = '';
+  }
   detailSample(data) {
     this.ViewSampleModal.open(data);
   }
@@ -130,6 +171,9 @@ export class SampleDetailComponent implements OnInit {
   handleChangeTab($event) {
     this.page = 1;
     this.typeCode = $event.nextId;
+    this.searchKey = ''; 
+    this.editingCell = null; 
+    this.editedValue = '';
     this.getListSample(this.typeCode);
-}
+  }
 }
