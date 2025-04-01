@@ -31,6 +31,7 @@ if [ ! -z $MIN_ZOOM ]; then sed -i "s|MIN_ZOOM:[^,|^}]*|MIN_ZOOM:\"$MIN_ZOOM\"|"
 if [ ! -z $MAX_ZOOM ]; then sed -i "s|MAX_ZOOM:[^,|^}]*|MAX_ZOOM:\"$MAX_ZOOM\"|" $mainFile; fi
 if [ ! -z $MIN_RESOLUTION ]; then sed -i "s|MIN_RESOLUTION:[^,|^}]*|MIN_RESOLUTION:\"$MIN_RESOLUTION\"|" $mainFile; fi
 if [ ! -z $MAX_RESOLUTION ]; then sed -i "s|MAX_RESOLUTION:[^,|^}]*|MAX_RESOLUTION:\"$MAX_RESOLUTION\"|" $mainFile; fi
+if [ ! -z $DEFAULT_DISTANCE_CLUSTER ]; then sed -i "s|DEFAULT_DISTANCE_CLUSTER:[^,|^}]*|DEFAULT_DISTANCE_CLUSTER:\"$DEFAULT_DISTANCE_CLUSTER\"|" $mainFile; fi
 if [ ! -z $DEFAULT_ZOOM_RESOLUTION ]; then sed -i "s|DEFAULT_ZOOM_RESOLUTION:[^,|^}]*|DEFAULT_ZOOM_RESOLUTION:\"$DEFAULT_ZOOM_RESOLUTION\"|" $mainFile; fi
 if [ ! -z $CUSTOM_GRID ]; then sed -i "s|CUSTOM_GRID:[^,|^}]*|CUSTOM_GRID:\"$CUSTOM_GRID\"|" $mainFile; fi
 if [ ! -z $ENVIRONMENT_TYPE ]; then sed -i "s|ENVIRONMENT_TYPE:[^,|^}]*|ENVIRONMENT_TYPE:\"$ENVIRONMENT_TYPE\"|" $mainFile; fi
