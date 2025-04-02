@@ -54,7 +54,7 @@
                 <div class="p-4 h-100 content-wrapper">
                   <div class="intro">
                     <p class="title">{{ layer.name }}</p>
-                    <p class="sub-title">{{ layer.nameEn }}</p>
+                    <p class="sub-title">{{ layer.decription || layer.nameEn || ('global_no-infor' | translate) }}</p>
                   </div>
                   <div class="mt-4 view-detail">
                     <label
@@ -96,7 +96,7 @@
                 <div class="p-4 h-100 content-wrapper">
                   <div class="intro">
                     <p class="title">{{ layer.name }}</p>
-                    <p class="sub-title">{{ layer.nameEn }}</p>
+                    <p class="sub-title">{{ layer.decription || layer.nameEn }}</p>
                   </div>
                   <div class="mt-4 view-detail">
                     <label

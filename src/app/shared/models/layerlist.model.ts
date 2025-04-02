@@ -18,7 +18,8 @@ export class LayerListModel {
     id: string;​​
     layerUrl: string;  ​​
     name: string; ​​
-    nameEn: string;  ​​
+    nameEn: string;  ​
+    decription: string;​
     shapeType: string;  ​​
     subCode: string;
     extra: string;
