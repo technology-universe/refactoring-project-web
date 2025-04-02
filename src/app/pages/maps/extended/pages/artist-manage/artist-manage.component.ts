@@ -40,6 +40,8 @@ export class ArtistManageComponent implements OnInit {
   sort: string = "desc";
   sortBy: string = "createdAt";
   environment = environment;
+  isExpanded = false;
+  showMore = false;
 
   notShowingFieldHeader: string[] = PopupConfig.notShowingExtendedSailorManage;
 
@@ -67,6 +69,13 @@ export class ArtistManageComponent implements OnInit {
     this.loadObjClassData();
     this.loadObjFieldsData();
     this.loadData(this.extendedCode, this.page, this.sort, this.sortBy, this.searchKey);
+    setTimeout(() => { 
+      
+      const element = document.querySelector('.description-text');
+      if (element) {
+        this.showMore = element.scrollHeight > element.clientHeight;
+      }
+    }, 0);
   }
 
   checkPermission(objClass: LayerListModel, type: PermissionType){
@@ -234,5 +243,7 @@ export class ArtistManageComponent implements OnInit {
       this.toast.error(error.message);
     })
   }
-
+  toggleExpand() {
+    this.isExpanded = !this.isExpanded;
+  }
 }

@@ -1,9 +1,11 @@
 .custom-dropdown {
     position: relative;
     display: inline-block;
-  
+    .dropdown-toggle::after {
+      display: none !important;
+    }
     .dropdown-toggle {
-      background-color: #ffffff;
+      background-color: #ffc800;
       border: 1px solid #d1d3e2;
       border-radius: 0.25rem;
       padding: 0.3125rem 0.625rem;
@@ -14,8 +16,8 @@
       align-items: center;
   
       &:hover {
-        background-color: #f8f9fa;
-        border-color: #adb5bd;
+        background-color: #ffa600;
+        border-color: #ffa600;
       }
   
       .mdi-dots-vertical {

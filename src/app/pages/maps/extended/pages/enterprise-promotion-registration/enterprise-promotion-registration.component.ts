@@ -70,6 +70,8 @@ export class EnterprisePromotionRegistrationComponent implements OnInit {
   title: string;
   subTitle: string;
   modalType: string;
+  isExpanded = false;
+  showMore = false;
 
   environment = environment;
   //#endregion
@@ -108,6 +110,13 @@ export class EnterprisePromotionRegistrationComponent implements OnInit {
       this.sortBy,
       this.searchKey
     );
+    setTimeout(() => { 
+      
+      const element = document.querySelector('.description-text');
+      if (element) {
+        this.showMore = element.scrollHeight > element.clientHeight;
+      }
+    }, 0);
   }
 
   //#endregion
@@ -296,6 +305,8 @@ export class EnterprisePromotionRegistrationComponent implements OnInit {
       searchKey: this.searchKey,
     });
   }
-
+  toggleExpand() {
+    this.isExpanded = !this.isExpanded;
+  }
   //#endregion
 }

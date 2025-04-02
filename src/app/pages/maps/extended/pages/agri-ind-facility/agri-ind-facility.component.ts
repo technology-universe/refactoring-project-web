@@ -45,6 +45,8 @@ export class AgrialIndustrialFacilityComponent implements OnInit {
   subTitle: string;
   modalType: string;
   environment = environment;
+  isExpanded = false;
+  showMore = false;
 
   _permissionViewType: PermissionType = PermissionType.view;
   _permissionUpdateType: PermissionType = PermissionType.update;
@@ -73,6 +75,13 @@ export class AgrialIndustrialFacilityComponent implements OnInit {
     this.loadObjClassData();
     this.loadObjFieldsData();
     this.loadData(this.extendedCode, this.page, this.sort, this.sortBy, this.searchKey);
+    setTimeout(() => { 
+      
+      const element = document.querySelector('.description-text');
+      if (element) {
+        this.showMore = element.scrollHeight > element.clientHeight;
+      }
+    }, 0);
   }
 
   checkPermission(objClass: LayerListModel, type: PermissionType) {
@@ -242,5 +251,8 @@ export class AgrialIndustrialFacilityComponent implements OnInit {
 
   manageFund(code: string) {
     this.routerService.navigate([`data-management/extended/${this.extendedCode}//AgrialFundManage`, code], { queryParams: {} });
+  }
+  toggleExpand() {
+    this.isExpanded = !this.isExpanded;
   }
 }

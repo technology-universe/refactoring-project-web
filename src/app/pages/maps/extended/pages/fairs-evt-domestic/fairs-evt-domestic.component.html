@@ -15,10 +15,17 @@
     <div class="card full-height">
         <div class="card-body">
             <div class="row">
-                <div class="col-12 pt-0 pb-0">
-                    <span class="description-text">
+                <div class="col-8">
+                    <div class="description-wrapper">
+                      <span class="description-text" [ngClass]="{'clamped': !isExpanded}">
                         {{ currentLayer?.decription }}
-                    </span>
+                      </span>
+                      <a href="javascript:void(0)" class="toggle-link" (click)="toggleExpand()" *ngIf="showMore">
+                        {{ isExpanded ? ('global_collapse' | translate) : ('global_learn-more' | translate) }}
+                      </a>
+                    </div>
+                  </div>
+                  <div class="col-4 pt-0 pb-0">
                     <div class="group-right-items row">
                         <span *ngIf="isShowLoading" class="spinner-border spinner-border-sm text-primary mt-2"></span>
                         <form class="app-search mr-2">

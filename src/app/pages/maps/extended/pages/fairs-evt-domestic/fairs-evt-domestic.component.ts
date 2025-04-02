@@ -43,6 +43,8 @@ export class FairsEvtDomesticComponent implements OnInit {
   title: string;
   subTitle: string;
   modalType: string;
+  isExpanded = false;
+  showMore = false;
 
   _permissionViewType: PermissionType = PermissionType.view;
   _permissionUpdateType: PermissionType = PermissionType.update;
@@ -63,6 +65,13 @@ export class FairsEvtDomesticComponent implements OnInit {
     this.loadObjClassData();
     this.loadObjFieldsData();
     this.loadData(this.extendedCode, this.page, this.sort, this.sortBy, this.searchKey);
+    setTimeout(() => { 
+      
+      const element = document.querySelector('.description-text');
+      if (element) {
+        this.showMore = element.scrollHeight > element.clientHeight;
+      }
+    }, 0);
   }
 
   checkPermission(objClass: LayerListModel, type: PermissionType){
@@ -207,5 +216,7 @@ export class FairsEvtDomesticComponent implements OnInit {
       this.toast.error(error.message);
     })
   }
-
+  toggleExpand() {
+    this.isExpanded = !this.isExpanded;
+  }
 }
