@@ -34,6 +34,7 @@ import { LayerListClusterComponent } from './widgets/layer-list-cluster/layer-li
 import { PopupOCRComponent } from './reused/popup-ocr/popup-ocr.component';
 import { DocumentCanvasComponent } from './reused/document-canvas/document-canvas.component';
 import { ConfirmDialogModule } from 'primeng/confirmdialog';
+import { DialogModule } from 'primeng/dialog';
 
 @NgModule({
   declarations: [
@@ -74,6 +75,7 @@ import { ConfirmDialogModule } from 'primeng/confirmdialog';
     AutoFormModule,
     FileUploadModule,
     ConfirmDialogModule,
+    DialogModule,
   ],
 })
 export class DataManagementModule {}
