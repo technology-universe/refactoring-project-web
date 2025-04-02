@@ -15,6 +15,7 @@
     .sub-title {
       font-size: 0.9rem;
       color: #aaa;
+      font-style: italic;
     }
   }
 }
@@ -29,3 +30,23 @@
     }
   }
 }
+.intro {
+  max-width: 100%;
+  white-space: normal;
+  overflow-wrap: break-word;
+}
+
+.title, .sub-title {
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  word-break: break-word;
+}
+
+.sub-title {
+  color: #555;
+  font-style: italic;
+}
+

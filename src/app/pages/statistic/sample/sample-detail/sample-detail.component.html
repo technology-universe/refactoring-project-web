@@ -7,7 +7,10 @@
           {{ "report_egov" | translate }}
         </ng-template>
         <ng-template ngbTabContent>
-          <div class="btn-group location d-flex justify-content-end" role="group">
+          <div
+            class="btn-group location d-flex justify-content-end"
+            role="group"
+          >
             <div class="col-lg-4 col-md-4 col-sm-2 p-0">
               <form class="app-search mr-2">
                 <div>
@@ -46,31 +49,39 @@
                           <th class="action-col text-center" scope="col">
                             {{ "global_action" | translate }}
                           </th>
-                          <th style="min-width: 150px" class="text-left" scope="col">
+                          <th
+                            style="min-width: 150px"
+                            class="text-left"
+                            scope="col"
+                          >
                             {{ "statistic-name-sample" | translate }}
                           </th>
-                          <th style="min-width: 150px" class="text-left" scope="col">
+                          <th
+                            style="min-width: 150px"
+                            class="text-left"
+                            scope="col"
+                          >
                             {{ "statistic-decription" | translate }}
                           </th>
                         </tr>
                       </thead>
                       <tbody>
-                        <ng-container *ngFor="let group of groupedData | keyvalue">
+                        <ng-container
+                          *ngFor="let group of groupedData | keyvalue"
+                        >
                           <tr
                             class="group-header"
-                            [ngClass]="{ 'expanded': expandedGroups[group.key] }"
+                            [ngClass]="{ expanded: expandedGroups[group.key] }"
                             (click)="toggleGroup(group.key)"
                           >
-                            <td class="text-center">
-                            </td>
+                            <td class="text-center"></td>
                             <td style="min-width: 150px">
                               <strong>{{ group.key }}</strong>
                             </td>
-                            <td class="text-center">
-                            </td>
+                            <td class="text-center"></td>
                           </tr>
                           <ng-container *ngIf="expandedGroups[group.key]">
-                            <tr *ngFor="let row of group.value">
+                            <tr *ngFor="let row of group.value; let i = index">
                               <td class="text-center" style="max-width: 100px">
                                 <button
                                   class="btn btn-action"
@@ -82,22 +93,139 @@
                                 <button
                                   class="btn btn-action"
                                   title="{{ 'statistic-export' | translate }}"
-                                  (click)="openModal(row.code, row.name, row.requiredColumn)"
+                                  (click)="
+                                    openModal(
+                                      row.code,
+                                      row.name,
+                                      row.requiredColumn
+                                    )
+                                  "
                                 >
-                                  <span class="mdi mdi-download text-primary"></span>
+                                  <span
+                                    class="mdi mdi-download text-primary"
+                                  ></span>
                                 </button>
                               </td>
+
+                              <!-- Cột Name -->
                               <td style="min-width: 150px">
-                                <p *ngIf="row.name">{{ row.name }}</p>
-                                <p *ngIf="!row.name" class="not-found-content mb-1">
-                                  <em>{{ "global_no-infor" | translate }}</em>
-                                </p>
+                                <ng-container
+                                  *ngIf="
+                                    editingCell?.groupKey === group.key &&
+                                      editingCell?.rowIndex === i &&
+                                      editingCell?.field === 'name';
+                                    else displayName
+                                  "
+                                >
+                                  <div class="edit-container">
+                                    <input
+                                      type="text"
+                                      class="form-control editing"
+                                      [(ngModel)]="editedValue"
+                                      (blur)="
+                                        saveEdit(group.key, i, 'name', row)
+                                      "
+                                      (keydown.enter)="
+                                        saveEdit(group.key, i, 'name', row);
+                                        $event.preventDefault()
+                                      "
+                                      (keyup.escape)="cancelEdit()"
+                                      autofocus
+                                    />
+                                  </div>
+                                </ng-container>
+                                <ng-template #displayName>
+                                  <div
+                                    class="editable"
+                                    (click)="
+                                      startEditing(
+                                        group.key,
+                                        i,
+                                        'name',
+                                        row.name
+                                      )
+                                    "
+                                    title="{{
+                                      'global_click_to_edit' | translate
+                                    }}"
+                                  >
+                                    <p class="mb-0">
+                                      <span *ngIf="row.name">{{
+                                        row.name
+                                      }}</span>
+                                      <em
+                                        *ngIf="!row.name"
+                                        class="not-found-content"
+                                        >{{ "global_no-infor" | translate }}</em
+                                      >
+                                    </p>
+                                  </div>
+                                </ng-template>
                               </td>
+
+                              <!-- Cột Description -->
                               <td class="text-left" style="min-width: 150px">
-                                <p *ngIf="row.decription">{{ row.decription }}</p>
-                                <p *ngIf="!row.decription" class="not-found-content mb-1">
-                                  <em>{{ "global_no-infor" | translate }}</em>
-                                </p>
+                                <ng-container
+                                  *ngIf="
+                                    editingCell?.groupKey === group.key &&
+                                      editingCell?.rowIndex === i &&
+                                      editingCell?.field === 'decription';
+                                    else displayDescription
+                                  "
+                                >
+                                  <div class="edit-container">
+                                    <textarea
+                                      class="form-control editing"
+                                      [(ngModel)]="editedValue"
+                                      (blur)="
+                                        saveEdit(
+                                          group.key,
+                                          i,
+                                          'decription',
+                                          row
+                                        )
+                                      "
+                                      (keydown.enter)="
+                                        saveEdit(
+                                          group.key,
+                                          i,
+                                          'decription',
+                                          row
+                                        );
+                                        $event.preventDefault()
+                                      "
+                                      (keyup.escape)="cancelEdit()"
+                                      autofocus
+                                    ></textarea>
+                                  </div>
+                                </ng-container>
+                                <ng-template #displayDescription>
+                                  <div
+                                    class="editable"
+                                    (click)="
+                                      startEditing(
+                                        group.key,
+                                        i,
+                                        'decription',
+                                        row.decription
+                                      )
+                                    "
+                                    title="{{
+                                      'global_click_to_edit' | translate
+                                    }}"
+                                  >
+                                    <p class="mb-0">
+                                      <span *ngIf="row.decription">{{
+                                        row.decription
+                                      }}</span>
+                                      <em
+                                        *ngIf="!row.decription"
+                                        class="not-found-content"
+                                        >{{ "global_no-infor" | translate }}</em
+                                      >
+                                    </p>
+                                  </div>
+                                </ng-template>
                               </td>
                             </tr>
                           </ng-container>
@@ -106,7 +234,9 @@
                     </table>
                   </perfect-scrollbar>
                   <div class="mt-2" *ngIf="!hasGroupedData">
-                    <em class="not-found-content">{{ "global_not-found" | translate }}</em>
+                    <em class="not-found-content">{{
+                      "global_not-found" | translate
+                    }}</em>
                   </div>
                 </div>
               </div>
@@ -121,7 +251,10 @@
           {{ "report_local" | translate }}
         </ng-template>
         <ng-template ngbTabContent>
-          <div class="btn-group location d-flex justify-content-end" role="group">
+          <div
+            class="btn-group location d-flex justify-content-end"
+            role="group"
+          >
             <div class="col-lg-4 col-md-4 col-sm-2 p-0">
               <form class="app-search mr-2">
                 <div>
@@ -154,73 +287,200 @@
                     style="height: calc(100vh - 17.5em)"
                     *ngIf="hasGroupedData"
                   >
-                  <table class="table table-hover">
-                    <thead class="table-light header-table-fix">
-                      <tr>
-                        <th class="action-col text-center" scope="col">
-                          {{ "global_action" | translate }}
-                        </th>
-                        <th style="min-width: 150px" class="text-left" scope="col">
-                          {{ "statistic-name-sample" | translate }}
-                        </th>
-                        <th style="min-width: 150px" class="text-left" scope="col">
-                          {{ "statistic-decription" | translate }}
-                        </th>
-                      </tr>
-                    </thead>
-                    <tbody>
-                      <ng-container *ngFor="let group of groupedData | keyvalue">
-                        <tr
-                          class="group-header"
-                          [ngClass]="{ 'expanded': expandedGroups[group.key] }"
-                          (click)="toggleGroup(group.key)"
-                        >
-                          <td class="text-center">
-                          </td>
-                          <td style="min-width: 150px">
-                            <strong>{{ group.key }}</strong>
-                          </td>
-                          <td class="text-center">
-                          </td>
+                    <table class="table table-hover">
+                      <thead class="table-light header-table-fix">
+                        <tr>
+                          <th class="action-col text-center" scope="col">
+                            {{ "global_action" | translate }}
+                          </th>
+                          <th
+                            style="min-width: 150px"
+                            class="text-left"
+                            scope="col"
+                          >
+                            {{ "statistic-name-sample" | translate }}
+                          </th>
+                          <th
+                            style="min-width: 150px"
+                            class="text-left"
+                            scope="col"
+                          >
+                            {{ "statistic-decription" | translate }}
+                          </th>
                         </tr>
-                        <ng-container *ngIf="expandedGroups[group.key]">
-                          <tr *ngFor="let row of group.value">
-                            <td class="text-center" style="max-width: 100px">
-                              <button
-                                class="btn btn-action"
-                                title="{{ 'global_detail' | translate }}"
-                                (click)="detailSample(row)"
-                              >
-                                <span class="mdi mdi-eye text-success"></span>
-                              </button>
-                              <button
-                                class="btn btn-action"
-                                title="{{ 'statistic-export' | translate }}"
-                                (click)="openModal(row.code, row.name, row.requiredColumn)"
-                              >
-                                <span class="mdi mdi-download text-primary"></span>
-                              </button>
-                            </td>
+                      </thead>
+                      <tbody>
+                        <ng-container
+                          *ngFor="let group of groupedData | keyvalue"
+                        >
+                          <tr
+                            class="group-header"
+                            [ngClass]="{ expanded: expandedGroups[group.key] }"
+                            (click)="toggleGroup(group.key)"
+                          >
+                            <td class="text-center"></td>
                             <td style="min-width: 150px">
-                              <p *ngIf="row.name">{{ row.name }}</p>
-                              <p *ngIf="!row.name" class="not-found-content mb-1">
-                                <em>{{ "global_no-infor" | translate }}</em>
-                              </p>
+                              <strong>{{ group.key }}</strong>
                             </td>
-                            <td class="text-left" style="min-width: 150px">
-                              <p *ngIf="row.decription">{{ row.decription }}</p>
-                              <p *ngIf="!row.decription" class="not-found-content mb-1">
-                                <em>{{ "global_no-infor" | translate }}</em>
-                              </p>
-                            </td>
+                            <td class="text-center"></td>
                           </tr>
+                          <ng-container *ngIf="expandedGroups[group.key]">
+                            <tr *ngFor="let row of group.value; let i = index">
+                              <td class="text-center" style="max-width: 100px">
+                                <button
+                                  class="btn btn-action"
+                                  title="{{ 'global_detail' | translate }}"
+                                  (click)="detailSample(row)"
+                                >
+                                  <span class="mdi mdi-eye text-success"></span>
+                                </button>
+                                <button
+                                  class="btn btn-action"
+                                  title="{{ 'statistic-export' | translate }}"
+                                  (click)="
+                                    openModal(
+                                      row.code,
+                                      row.name,
+                                      row.requiredColumn
+                                    )
+                                  "
+                                >
+                                  <span
+                                    class="mdi mdi-download text-primary"
+                                  ></span>
+                                </button>
+                              </td>
+
+                              <!-- Cột Name -->
+                              <td style="min-width: 150px">
+                                <ng-container
+                                  *ngIf="
+                                    editingCell?.groupKey === group.key &&
+                                      editingCell?.rowIndex === i &&
+                                      editingCell?.field === 'name';
+                                    else displayName
+                                  "
+                                >
+                                  <div class="edit-container">
+                                    <input
+                                      type="text"
+                                      class="form-control editing"
+                                      [(ngModel)]="editedValue"
+                                      (blur)="
+                                        saveEdit(group.key, i, 'name', row)
+                                      "
+                                      (keydown.enter)="
+                                        saveEdit(group.key, i, 'name', row);
+                                        $event.preventDefault()
+                                      "
+                                      (keyup.escape)="cancelEdit()"
+                                      autofocus
+                                    />
+                                  </div>
+                                </ng-container>
+                                <ng-template #displayName>
+                                  <div
+                                    class="editable"
+                                    (click)="
+                                      startEditing(
+                                        group.key,
+                                        i,
+                                        'name',
+                                        row.name
+                                      )
+                                    "
+                                    title="{{
+                                      'global_click_to_edit' | translate
+                                    }}"
+                                  >
+                                    <p class="mb-0">
+                                      <span *ngIf="row.name">{{
+                                        row.name
+                                      }}</span>
+                                      <em
+                                        *ngIf="!row.name"
+                                        class="not-found-content"
+                                        >{{ "global_no-infor" | translate }}</em
+                                      >
+                                    </p>
+                                  </div>
+                                </ng-template>
+                              </td>
+
+                              <!-- Cột Description -->
+                              <td class="text-left" style="min-width: 150px">
+                                <ng-container
+                                  *ngIf="
+                                    editingCell?.groupKey === group.key &&
+                                      editingCell?.rowIndex === i &&
+                                      editingCell?.field === 'decription';
+                                    else displayDescription
+                                  "
+                                >
+                                  <div class="edit-container">
+                                    <textarea
+                                      class="form-control editing"
+                                      [(ngModel)]="editedValue"
+                                      (blur)="
+                                        saveEdit(
+                                          group.key,
+                                          i,
+                                          'decription',
+                                          row
+                                        )
+                                      "
+                                      (keydown.enter)="
+                                        saveEdit(
+                                          group.key,
+                                          i,
+                                          'decription',
+                                          row
+                                        );
+                                        $event.preventDefault()
+                                      "
+                                      (keyup.escape)="cancelEdit()"
+                                      autofocus
+                                    ></textarea>
+                                  </div>
+                                </ng-container>
+                                <ng-template #displayDescription>
+                                  <div
+                                    class="editable"
+                                    (click)="
+                                      startEditing(
+                                        group.key,
+                                        i,
+                                        'decription',
+                                        row.decription
+                                      )
+                                    "
+                                    title="{{
+                                      'global_click_to_edit' | translate
+                                    }}"
+                                  >
+                                    <p class="mb-0">
+                                      <span *ngIf="row.decription">{{
+                                        row.decription
+                                      }}</span>
+                                      <em
+                                        *ngIf="!row.decription"
+                                        class="not-found-content"
+                                        >{{ "global_no-infor" | translate }}</em
+                                      >
+                                    </p>
+                                  </div>
+                                </ng-template>
+                              </td>
+                            </tr>
+                          </ng-container>
                         </ng-container>
-                      </ng-container>
-                    </tbody>
-                  </table>
+                      </tbody>
+                    </table>
                   </perfect-scrollbar>
                   <div class="mt-2" *ngIf="!hasGroupedData">
-                    <em class="not-found-content">{{ "global_not-found" | translate }}</em>
+                    <em class="not-found-content">{{
+                      "global_not-found" | translate
+                    }}</em>
                   </div>
                 </div>
               </div>

@@ -54,6 +54,7 @@ export class ImportAddOnComponent implements OnInit {
   excelFileData: any;
   isDropdownOpen = false;
   dropdownDirection = 'ltr';
+  v1 = "V1"
 
   //#endregion
 
@@ -110,10 +111,6 @@ export class ImportAddOnComponent implements OnInit {
     this._exportExcel(this.objClassCode, this.moduleUrl, this.searchKey, this.code);
   }
 
-  handleExportExcelTemplate($event) {
-    this.downloadSampleFile();
-  }
-
   handleOpenImportExcelModal($event) {
     const modalTitle = 'Tải tập tin';
     const title = '';
@@ -167,15 +164,6 @@ export class ImportAddOnComponent implements OnInit {
           this.fileUploaded = [];
         }
       );
-  }
-
-  downloadSampleFile() {
-    const fileName = `ExcelTemplate_${this.objClassCode}`;
-    const url = `assets/file/ExcelImport_New/ExcelTemplate_${this.objClassCode}.xlsx`;
-    const link = document.createElement('a');
-    link.download = fileName;
-    link.href = url;
-    link.click();
   }
 
   readChooseFile() {

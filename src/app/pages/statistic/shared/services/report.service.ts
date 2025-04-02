@@ -169,7 +169,11 @@ export class ReportService {
         const url = this.reportAPI.concat(ConstantReport.STATISTIC_GET_LIST_SAMPLE).replace("{typeCode}", typeCode);
         return this.http.get(url);
     }
-
+    updateReport(id: string, data) {
+        let url = this.reportAPI.concat(LayerConstant.UPDATE_REPORT_SAMPLE)
+                                .replace("{id}", id)    
+        return this.http.put(url, data);
+    }
     getReportSample(data) {
         const url = this.reportAPI.concat(ConstantReport.STATISTIC_SAMPLE_REPORT);
         return this.http.post(url, data);

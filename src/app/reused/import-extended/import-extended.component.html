@@ -6,9 +6,6 @@
     <button class="btn btn-primary" (click)="handleExportExcel($event)">
       <em class="mdi mdi-file-excel"></em> {{ 'global_export_excel' | translate }}
     </button>
-    <button class="btn btn-info h-100 m-0" (click)="handleExportExcelTemplate($event)">
-      <em class="mdi mdi-file-download"></em> {{ 'global_export_excel_template' | translate }}
-    </button>
     <button class="btn btn-success h-100 m-0" (click)="handleOpenImportExcelModal($event)">
       <em class="mdi mdi-file-upload"></em> {{ 'global_import_excel' | translate }}
     </button>
@@ -18,6 +15,8 @@
   [fileTypeCode]="fileTypeCode"
   [files]="fileUpload"
   [fileData]="fileUploaded"
+  [objClassCode]="objClassCode"
+  [version] = "v2"
   [multiple]="false"
   (submit)="handleSubmitUploadFile($event)"
 ></file-upload-modal>
