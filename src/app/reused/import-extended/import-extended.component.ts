@@ -55,6 +55,7 @@ export class ImportExtendedComponent implements OnInit {
   systemApiUrl = environment.SYSTEM_API_URL;
   isDropdownOpen = false;
   dropdownDirection = 'ltr';
+  v2 = "V2"
 
   //#endregion
 
@@ -111,10 +112,6 @@ export class ImportExtendedComponent implements OnInit {
     this._exportExcel(this.objClassCode, this.moduleUrl, this.searchKey, this.code);
   }
 
-  handleExportExcelTemplate($event) {
-    this.downloadFile(this.objClassCode);
-  }
-
   handleOpenImportExcelModal($event) {
     const modalTitle = 'Tải tập tin';
     const title = '';
@@ -166,19 +163,6 @@ export class ImportExtendedComponent implements OnInit {
           this.onImportComplete.emit();
           this.fileUpload = [];
           this.fileUploaded = [];
-        }
-      );
-  }
-
-  downloadFile(objClassCode: string) {
-    this._exportService
-      .downloadFile(objClassCode)
-      .subscribe(
-        (rs) => {
-          Basic.exportExcel(rs, objClassCode);
-        },
-        (error) => {
-          this._toastrService.error(error.message);
         }
       );
   }

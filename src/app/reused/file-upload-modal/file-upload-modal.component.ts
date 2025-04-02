@@ -21,6 +21,7 @@ import { ViewAttachFileModalComponent } from '../view-attach-file-modal/view-att
 import { FileUploadService } from '@app/pages/zoning-management-ol/shared/services/file-upload.service';
 import { FileType } from '@app/reused/shared/models/reused.model';
 import { Basic } from '@app/core/lib/basic';
+import { ExportService } from '@app/core/services/export/export.service';
 @Component({
   selector: 'file-upload-modal',
   templateUrl: './file-upload-modal.component.html',
@@ -39,6 +40,8 @@ export class FileUploadModalComponent implements OnInit {
   @Input() files: File[] = [];
   @Input() multiple: boolean = true;
   @Input() isViewer: boolean = false;
+  @Input() objClassCode: string = "";
+  @Input() version: string = ""
 
   private _inputFileElement: HTMLInputElement;
 
@@ -66,7 +69,8 @@ export class FileUploadModalComponent implements OnInit {
     private modalService: NgbModal,
     private planService: PlanService,
     private authService: AuthService,
-    public fileUploadService: FileUploadService
+    public fileUploadService: FileUploadService,
+    private _exportService: ExportService,
   ) {
     if (!this.actionType) this.actionType = 'create';
   }
@@ -137,7 +141,32 @@ export class FileUploadModalComponent implements OnInit {
     this.submit.emit(data);
     this.close();
   }
-
+  handleExportExcelTemplateV2($event) {
+    this.downloadFile(this.objClassCode);
+  }
+  downloadFile(objClassCode: string) {
+    this._exportService
+      .downloadFile(objClassCode)
+      .subscribe(
+        (rs) => {
+          Basic.exportExcel(rs, objClassCode);
+        },
+        (error) => {
+          this.toast.error(error.message);
+        }
+      );
+  }
+  handleExportExcelTemplateV1($event) {
+    this.downloadSampleFile();
+  }
+  downloadSampleFile() {
+    const fileName = `ExcelTemplate_${this.objClassCode}`;
+    const url = `assets/file/ExcelImport_New/ExcelTemplate_${this.objClassCode}.xlsx`;
+    const link = document.createElement('a');
+    link.download = fileName;
+    link.href = url;
+    link.click();
+  }
   open(modalTitle, title = '', subTitle = '') {
     this.isDisabled = true;
     this.isReset = false;
