@@ -17,13 +17,14 @@
             <div class="row">
                 <div class="col-8">
                     <div class="description-wrapper">
-                      <span class="description-text" [ngClass]="{'clamped': !isExpanded}">
-                        {{ currentLayer?.decription }}
-                      </span>
-                      <a href="javascript:void(0)" class="toggle-link" (click)="toggleExpand()" *ngIf="showMore">
-                        {{ isExpanded ? ('global_collapse' | translate) : ('global_learn-more' | translate) }}
-                      </a>
-                    </div>
+                        <span #descriptionText class="description-text" [ngClass]="{'clamped': !isExpanded}">
+                          {{ currentLayer?.decription || ('global_no-infor' | translate) }}
+                          <span *ngIf="currentLayer?.decription && !isExpanded" class="ellipsis">...</span>
+                        </span>
+                        <a href="javascript:void(0)" class="toggle-link" (click)="toggleExpand()" *ngIf="showMore">
+                          {{ isExpanded ? ('global_collapse' | translate) : ('global_learn-more' | translate) }}
+                        </a>
+                      </div>
                   </div>
                   <div class="col-4 pt-0 pb-0">
                     <div class="group-right-items row">

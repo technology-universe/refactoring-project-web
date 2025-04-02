@@ -50,7 +50,7 @@ export class AgrialIndustrialFacilityComponent implements OnInit {
   showMore = false;
   hasOverflow = false; 
 
-  
+
   _permissionViewType: PermissionType = PermissionType.view;
   _permissionUpdateType: PermissionType = PermissionType.update;
   _permissionCreateType: PermissionType = PermissionType.create;
@@ -88,7 +88,6 @@ export class AgrialIndustrialFacilityComponent implements OnInit {
     const checkElement = () => {
       if (this.descriptionText?.nativeElement && this.currentLayer?.decription) {
         const element = this.descriptionText.nativeElement;
-        // Chỉ kiểm tra overflow khi chưa mở rộng (isExpanded = false)
         if (!this.isExpanded) {
           this.hasOverflow = element.scrollHeight > element.clientHeight;
         }
@@ -103,7 +102,6 @@ export class AgrialIndustrialFacilityComponent implements OnInit {
 
   toggleExpand() {
     this.isExpanded = !this.isExpanded;
-    // Không gọi checkOverflow() ở đây để giữ showMore không đổi
   }
   checkPermission(objClass: LayerListModel, type: PermissionType) {
     return this.userPermService.checkPermission(objClass, type)
