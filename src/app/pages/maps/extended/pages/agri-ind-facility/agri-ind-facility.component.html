@@ -32,7 +32,7 @@
           <div class="description-wrapper">
             <span #descriptionText class="description-text" [ngClass]="{'clamped': !isExpanded}">
               {{ currentLayer?.decription || ('global_no-infor' | translate) }}
-              <span *ngIf="currentLayer?.decription && !isExpanded" class="ellipsis">...</span>
+              <span *ngIf="currentLayer?.decription && !isExpanded" class="ellipsis"></span>
             </span>
             <a href="javascript:void(0)" class="toggle-link" (click)="toggleExpand()" *ngIf="showMore">
               {{ isExpanded ? ('global_collapse' | translate) : ('global_learn-more' | translate) }}
