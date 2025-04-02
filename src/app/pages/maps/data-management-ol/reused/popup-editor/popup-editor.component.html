@@ -942,4 +942,4 @@
   [companies]="companies"
 ></confirm-input-modal>
 <map-selectbox-table (onSelect)="submitSelect($event)"></map-selectbox-table>
-<popup-ocr></popup-ocr>
+<popup-ocr (onUploaded)="handleUploadOCR($event)"></popup-ocr>

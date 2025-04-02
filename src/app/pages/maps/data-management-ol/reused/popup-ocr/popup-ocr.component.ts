@@ -1,5 +1,5 @@
 import { HttpResponse } from '@angular/common/http';
-import { Component, ElementRef, Input, OnInit, ViewChild } from '@angular/core';
+import { Component, ElementRef, EventEmitter, Input, OnInit, Output, ViewChild } from '@angular/core';
 import { environment } from '@env/environment';
 import * as copy from 'copy-to-clipboard';
 import { fabric } from 'fabric';
@@ -19,6 +19,8 @@ interface UploadEvent {
 export class PopupOCRComponent implements OnInit {
   @ViewChild('canvas', { static: true })
   canvasRef!: ElementRef<HTMLCanvasElement>;
+
+  @Output() onUploaded = new EventEmitter();
 
   DRT_API_URL = environment.DRT_API_URL;
 
@@ -86,6 +88,8 @@ export class PopupOCRComponent implements OnInit {
       ],
     };
 
+    this.onUploaded.emit(documentCanvasJSON);
+    
     this.canvas.loadFromJSON(documentCanvasJSON, () => {
       this.canvas.renderAll();
 
