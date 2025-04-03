@@ -43,3 +43,14 @@
     padding-bottom: 1rem;
   }
 }
+table {
+  overflow: auto !important;
+}
+
+table tr {
+  overflow: visible !important;
+}
+
+table td, table th {
+  overflow: visible !important;
+}
