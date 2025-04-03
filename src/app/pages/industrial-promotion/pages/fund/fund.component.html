@@ -57,10 +57,10 @@
               <ng-template pTemplate="header">
                 <span class="flex align-items-center gap-2 w-full w-100">
                   <div class="row align-items-center mt-2 mb-2">
-                    <div class="col-9 p-3">
+                    <div class="title col-9 p-3">
                       <strong>{{ fundObjField.displayName }}</strong>
                     </div>
-                    <div class="col-3 p-3">
+                    <div class="title col-3 p-3">
                       {{
                         !data[fundObjField.code.toLowerFirstLetter()]
                           ? 0
@@ -90,10 +90,10 @@
                     <ng-template pTemplate="header">
                       <span class="flex align-items-center gap-2 w-full w-100">
                         <div class="row align-items-center mt-2 mb-2">
-                          <div class="col-9 p-3">
+                          <div class="title col-9 p-3">
                             <strong>{{ childFundObjField.displayName }}</strong>
                           </div>
-                          <div class="col-3 p-3">
+                          <div class="title col-3 p-3">
                             <span>{{
                               !data[childFundObjField.code.toLowerFirstLetter()]
                                 ? 0
