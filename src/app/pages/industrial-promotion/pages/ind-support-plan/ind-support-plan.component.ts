@@ -25,7 +25,7 @@ export class IndSupportPlanComponent implements OnInit {
   currentMenuRoute: string = Basic.getLocationPathName();
   extendedCode: string = this.currentMenuRoute.replace("/industrial-promotion/", "");
   showingData: any[] = [];
-  showingFields : any[] = ['year','estimatedLocalSupportBudget', 'estimatedNationalSupportBudget', 'mainProduct', 'content', 'criteria'];
+  showingFields : any[] = ['year', 'content', 'criteria','estimatedLocalSupportBudget', 'estimatedNationalSupportBudget', 'mainProduct'];
   totalData: number = 0;
 
   scrollbarConfig: PerfectScrollbarConfigInterface = { suppressScrollX: false };
@@ -38,6 +38,8 @@ export class IndSupportPlanComponent implements OnInit {
   //sort
   sort: string = "desc";
   sortBy: string = "createdAt";
+  years: any[] = [];
+  selectedYear: any;
 
   @ViewChild(ConfirmModalComponent) _deleteModal: ConfirmModalComponent;
   title: string;
@@ -69,6 +71,13 @@ export class IndSupportPlanComponent implements OnInit {
   }
 
   ngOnInit(): void {
+    const year = new Date().getFullYear() + 1;
+    for (let index = 2000; index < year; index++) {
+      const name = index.toString();
+      this.years.unshift({ id: name, name: name });
+    }
+    // this.years = this._basicService.getYearsList(false);
+    this.selectedYear = this.years?.[0];
     this.loadObjClassData();
     this.loadObjFieldsData();
     this.loadData(this.extendedCode, this.page, this.sort, this.sortBy, this.searchKey);
@@ -104,9 +113,9 @@ export class IndSupportPlanComponent implements OnInit {
     })
   }
 
-  loadData(layerCode: string, page: number, sort: string, sortBy: string, searchKey: string) {
+  loadData(layerCode: string, page: number, sort: string, sortBy: string, searchKey: string, queryParams: {[key: string]: any} = null) {
     this.isShowLoading = true;
-    this.extendedDataService.getListPaging(layerCode, page, sort, sortBy, searchKey).subscribe(rs => {
+    this.extendedDataService.getListPaging(layerCode, page, sort, sortBy, searchKey, { ...queryParams, year: this.selectedYear.name }).subscribe(rs => {
       this.isShowLoading = false;
       let result = rs as ApiReturnModel;
       if (result.code === 0) {
@@ -150,6 +159,10 @@ export class IndSupportPlanComponent implements OnInit {
 
   back() {
     this.routerService.navigate([`/industrial-promotion/${this.extendedCode}`], { queryParams: {} });
+  }
+  handleChangeYear($event) {
+    this.selectedYear = $event;
+    this.loadData(this.extendedCode, this.page, this.sort, this.sortBy, this.searchKey);
   }
 
   formatDateTime(datetime: string) {

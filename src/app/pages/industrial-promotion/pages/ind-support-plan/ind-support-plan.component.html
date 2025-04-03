@@ -20,7 +20,19 @@
   <div class="card full-height">
     <div class="card-body">
       <div class="row">
-        <div class="col-12 pt-0 pb-0">
+        <div class="col-4">
+          <div class="mb-2">
+            <label for="years" class="title">Năm thực hiện: </label>
+            <p-dropdown
+              [options]="years"
+              [(ngModel)]="selectedYear"
+              optionLabel="name"
+              placeholder="Chọn năm"
+              (ngModelChange)="handleChangeYear($event)"
+            ></p-dropdown>
+          </div>
+        </div>
+        <div class="col-8 pt-0 pb-0">
           <div class="group-right-items row">
             <span *ngIf="isShowLoading" class="spinner-border spinner-border-sm text-primary mt-2"></span>
             <form class="app-search mr-2">
@@ -52,6 +64,12 @@
                       {{ renderTableNameByCode("Year") }}
                     </th>
                     <th class="middle-vertical">
+                      {{ renderTableNameByCode("Content") }}
+                    </th>
+                    <th class="middle-vertical">
+                      {{ renderTableNameByCode("Criteria") }}
+                    </th>
+                    <th class="middle-vertical">
                       {{ renderTableNameByCode("EstimatedLocalSupportBudget") }}
                     </th>
                     <th class="middle-vertical">
@@ -59,12 +77,6 @@
                     </th>
                     <th class="middle-vertical">
                       {{ renderTableNameByCode("MainProduct") }}
-                    </th>
-                    <th class="middle-vertical">
-                      {{ renderTableNameByCode("Content") }}
-                    </th>
-                    <th class="middle-vertical">
-                      {{ renderTableNameByCode("Criteria") }}
                     </th>
                   </tr>
                 </thead>

@@ -9,6 +9,7 @@ import { SharedDataService } from '../../shared/services/shared-data.service';
 import { ExtendedModule } from '../../extended.module';
 import { IndSupportPlanRoutingModule } from '@app/pages/industrial-promotion/pages/ind-support-plan/ind-support-plan-routing.module';
 import { IndSupportPlanComponent } from '@app/pages/industrial-promotion/pages/ind-support-plan/ind-support-plan.component';
+import { DropdownModule } from 'primeng/dropdown';
 
 @NgModule({
   declarations: [
@@ -23,6 +24,7 @@ import { IndSupportPlanComponent } from '@app/pages/industrial-promotion/pages/i
     ReusedModule,
     AutoFormModule,
     ExtendedModule,
+    DropdownModule
   ],
   providers: [SharedDataService],
 })
