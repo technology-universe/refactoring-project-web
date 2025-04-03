@@ -3,6 +3,7 @@ import { TranslateService } from '@ngx-translate/core';
 import { Title } from '@angular/platform-browser';
 import { environment } from '@env/environment';
 import { NavigationEnd, Router } from '@angular/router';
+import { AuthService } from './core/services/auth/auth.service';
 
 @Component({
   selector: 'app-root',
@@ -13,7 +14,8 @@ export class AppComponent implements OnInit {
   constructor(
     private _translateService: TranslateService,
     private _titleService: Title,
-    private _router: Router
+    private _router: Router,
+    private _authService: AuthService
   ) {
     _translateService.addLangs(['vi']);
     _translateService.setDefaultLang('vi');
@@ -24,9 +26,7 @@ export class AppComponent implements OnInit {
           'vnpt_ai_livechat_button'
         ) as HTMLButtonElement;
         if (!chatbotAIBtn) return;
-        chatbotAIBtn.hidden = !_router.url
-          .toString()
-          ?.includes('/data-management/maps');
+        chatbotAIBtn.hidden = !this._authService.isLoginUser();
 
         if (!chatbotAIBtn.hidden) {
           if (!chatbotAIBtn.style.bottom)

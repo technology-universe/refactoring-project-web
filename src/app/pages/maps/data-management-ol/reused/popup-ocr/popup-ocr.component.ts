@@ -1,5 +1,5 @@
 import { HttpResponse } from '@angular/common/http';
-import { Component, ElementRef, OnInit, ViewChild } from '@angular/core';
+import { Component, ElementRef, EventEmitter, Input, OnInit, Output, ViewChild } from '@angular/core';
 import { environment } from '@env/environment';
 import * as copy from 'copy-to-clipboard';
 import { fabric } from 'fabric';
@@ -20,6 +20,8 @@ export class PopupOCRComponent implements OnInit {
   @ViewChild('canvas', { static: true })
   canvasRef!: ElementRef<HTMLCanvasElement>;
 
+  @Output() onUploaded = new EventEmitter();
+
   DRT_API_URL = environment.DRT_API_URL;
 
   // Canvas dimensions (can be adjusted based on needs)
@@ -29,6 +31,8 @@ export class PopupOCRComponent implements OnInit {
   scrollbarConfig: PerfectScrollbarConfigInterface = { suppressScrollX: false };
 
   listDocumentData: any[] = [];
+
+  dialogOcrVisible = false;
 
   constructor(private _toastrService: ToastrService) {}
 
@@ -45,17 +49,7 @@ export class PopupOCRComponent implements OnInit {
     if (body.code !== 1) return;
     const ocrData = body.ocrData;
 
-    const context = this.canvasRef.nativeElement.getContext('2d');
-    context.setTransform(1, 0, 0, 1, 0, 0);
-    context.clearRect(
-      0,
-      0,
-      this.canvasRef.nativeElement.width,
-      this.canvasRef.nativeElement.height
-    );
-    context.restore();
-
-    this.canvas?.dispose();
+    this.clearCanvas();
     this.canvasRef.nativeElement.height =
       this.canvasHeight * ocrData.num_of_pages;
     this.canvas = new fabric.Canvas('canvas', {
@@ -93,6 +87,8 @@ export class PopupOCRComponent implements OnInit {
           .flat(),
       ],
     };
+
+    this.onUploaded.emit(documentCanvasJSON);
     
     this.canvas.loadFromJSON(documentCanvasJSON, () => {
       this.canvas.renderAll();
@@ -139,5 +135,31 @@ export class PopupOCRComponent implements OnInit {
       'bold,italic': { fontWeight: 'bold', fontStyle: 'italic' },
     };
     return style[fontStyle];
+  }
+
+  clearCanvas() {
+    const context = this.canvasRef.nativeElement.getContext('2d');
+    context.setTransform(1, 0, 0, 1, 0, 0);
+    context.clearRect(
+      0,
+      0,
+      this.canvasRef.nativeElement.width,
+      this.canvasRef.nativeElement.height
+    );
+    context.restore();
+
+    this.canvas?.dispose();
+  }
+
+  openDialog() {
+    if (this.dialogOcrVisible === true) return;
+
+    this.dialogOcrVisible = true;
+    this.clearCanvas();
+    this.canvasRef.nativeElement.width = this.canvasWidth;
+    this.canvasRef.nativeElement.height = this.canvasHeight;
+    this.canvas = new fabric.Canvas('canvas', {
+      selection: false,
+    });
   }
 }

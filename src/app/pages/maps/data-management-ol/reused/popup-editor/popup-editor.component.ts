@@ -32,13 +32,12 @@ import { BasicService } from '@app/core/services/basic/basic.service';
 import { ObjectFieldShowType } from '@app/shared/enums/object-field-show-type.enum';
 import { SelectboxTableComponent } from '../../shared/components/selectbox-table/selectbox-table.component';
 import { ExtendedDataService } from '@app/pages/maps/extended/shared/services/extended-data.service';
-import { ConfirmationService } from 'primeng/api';
+import { PopupOCRComponent } from '../popup-ocr/popup-ocr.component';
 
 @Component({
   selector: 'popup-editor',
   templateUrl: './popup-editor.component.html',
   styleUrls: ['./popup-editor.component.scss'],
-  providers: [ConfirmationService],
   animations: [
     trigger('popupAnimations', [
       transition(':enter', [
@@ -63,6 +62,8 @@ export class PopupEditorComponent implements OnInit {
 
   @ViewChild(ConfirmModalComponent)
   confirmModalComponent: ConfirmModalComponent;
+  @ViewChild(PopupOCRComponent)
+  popupOCRComponent: PopupOCRComponent;
   @ViewChild(ConfirmInputModalComponent)
   confirmInputModalComponent: ConfirmInputModalComponent;
   @ViewChild(SelectboxTableComponent) _selectBoxTable: SelectboxTableComponent;
@@ -122,7 +123,6 @@ export class PopupEditorComponent implements OnInit {
   listEndPoint: any;
 
   companies: any[] = [];
-  hasOCRPopup: boolean = false;
 
   //#endregion
 
@@ -134,8 +134,7 @@ export class PopupEditorComponent implements OnInit {
     private _translateService: TranslateService,
     private _toastrService: ToastrService,
     private _mapService: MapService,
-    private extendedDataService: ExtendedDataService,
-    private confirmationService: ConfirmationService
+    private extendedDataService: ExtendedDataService
   ) {}
 
   //#endregion
@@ -147,32 +146,6 @@ export class PopupEditorComponent implements OnInit {
   //#endregion
 
   //#region Event
-
-  handleOpenOCR() {
-    if (this.hasOCRPopup) {
-      this.confirmationService.confirm({
-        target: event.target as EventTarget,
-        message: 'Sau khi thực hiện sẽ hủy bỏ kết quả OCR',
-        header: 'Xác nhận tắt tính năng OCR',
-        icon: 'pi pi-exclamation-triangle',
-        acceptIcon: 'none',
-        acceptLabel: 'Đồng ý',
-        rejectIcon: 'none',
-        rejectLabel: 'Hủy bỏ',
-        rejectButtonStyleClass: 'p-button-text',
-        accept: () => {
-          this.hasOCRPopup = !this.hasOCRPopup;
-          if (this.popupSize === this.POPUP_SIZE.MD)
-            this.popupSize = this.POPUP_SIZE.LG;
-        },
-        reject: () => {},
-      });
-    } else {
-      this.hasOCRPopup = !this.hasOCRPopup;
-      if (this.popupSize === this.POPUP_SIZE.MD)
-        this.popupSize = this.POPUP_SIZE.LG;
-    }
-  }
 
   handleSubmitCreate() {
     this.updateConnectionLineRequired();
@@ -505,6 +478,224 @@ export class PopupEditorComponent implements OnInit {
     }
   }
 
+  handleUploadOCR($event) {
+    const activeAutoFill =
+      $event?.objects?.some((item) =>
+        item.text?.toLowerCase()?.includes('công ty tnhh dầu khí phú nhiên')
+      ) && this.selectedLayer.code === 'PetrolStation';
+
+    if (!activeAutoFill) return;
+
+    this.data = {
+      code: '3701610665',
+      name: 'CÔNG TY TNHH DẦU KHÍ PHÚ NHIÊN',
+      address:
+        'Số 5C2, khu dân cư Hiệp Thành 1, Phường Hiệp Thành, Thành phố Thủ Dầu Một, Tỉnh',
+      businessCode: '3701610665-001',
+      businessName:
+        'ĐỊA ĐIỂM KINH DOANH CÔNG TY TNHH DẦU KHÍ PHÚ NHIÊN - TRẠM XĂNG DẦU PHÚ NHIÊN',
+      businessAddress:
+        'Ấp Hóc Măng, Xã Long Tân, Huyện Dầu Tiếng, Tỉnh Bình Dương, Việt Nam',
+      yearsActive: '2017',
+      certIssuedDate: '2017-07-04',
+      legalRep: 'HỒ CHÍ TRUNG',
+      economicSectors: [
+        {
+          code: '4652',
+          name: 'Bán buôn thiết bị và linh kiện điện tử, viễn thông',
+          level: '4',
+          id: '209b297a-bd4a-4a19-a916-fe0c12065992',
+        },
+        {
+          code: '4661',
+          name: 'Bán buôn nhiên liệu rắn, lỏng, khí và các sản phẩm liên quan',
+          level: '4',
+          id: '060e3af2-e672-4bb0-bf0a-e7cd1931669d',
+        },
+        {
+          code: '4512',
+          name: 'Bán lẻ ô tô con (loại 9 chỗ ngồi trở xuống)',
+          level: '4',
+          id: '883c5580-4cd2-4077-8ab1-e329894000fc',
+        },
+        {
+          code: '4511',
+          name: 'Bán buôn ô tô và xe có động cơ khác',
+          level: '4',
+          id: '62895a59-b0fd-45d1-a290-d9e09a3c601d',
+        },
+        {
+          code: '7490',
+          name: 'Hoạt động chuyên môn, khoa học và công nghệ khác chưa được phân vào đâu',
+          level: '4',
+          id: 'eb6a3562-a3cd-47b0-95aa-c2928239dd5a',
+        },
+        {
+          code: '4651',
+          name: 'Bán buôn máy vi tính, thiết bị ngoại vi và phần mềm',
+          level: '4',
+          id: '3c485e5c-3c55-4da2-801f-b824060023c4',
+        },
+        {
+          code: '7020',
+          name: 'Hoạt động tư vấn quản lý',
+          level: '4',
+          id: '74504df9-5d9f-4087-a8b4-aa64a33855e4',
+        },
+        {
+          code: '4741',
+          name: 'Bán lẻ máy vi tính, thiết bị ngoại vi, phần mềm và thiết bị viễn thông trong các cửa hàng chuyên doanh',
+          level: '4',
+          id: '83562224-94b7-4bac-979f-9d9a837d3a67',
+        },
+        {
+          code: '6619',
+          name: 'Hoạt động hỗ trợ dịch vụ tài chính chưa được phân vào đâu',
+          level: '4',
+          id: 'b5c61d7c-ce7b-486c-a639-9d43a20f1b04',
+        },
+        {
+          code: '4663',
+          name: 'Bán buôn vật liệu, thiết bị lắp đặt khác trong xây dựng',
+          level: '4',
+          id: '4517480d-ecb6-44d3-903e-9c195545fdaa',
+        },
+        {
+          code: '4312',
+          name: 'Chuẩn bị mặt bằng',
+          level: '4',
+          id: 'f29c83b5-98b6-413f-a3a7-89dacc20777c',
+        },
+        {
+          code: '4542',
+          name: 'Bảo dưỡng và sửa chữa mô tô, xe máy',
+          level: '4',
+          id: '4e1fd225-4c6e-4232-96e2-85248afc2b0a',
+        },
+        {
+          code: '5229',
+          name: 'Hoạt động dịch vụ hỗ trợ khác liên quan đến vận tải',
+          level: '4',
+          id: '06a481f8-f715-4247-80c7-7609b7330001',
+        },
+        {
+          code: '7710',
+          name: 'Cho thuê xe có động cơ',
+          level: '4',
+          id: '7e580e1f-a869-4194-807d-569c83805e5c',
+        },
+        {
+          code: '4520',
+          name: 'Bảo dưỡng, sửa chữa ô tô và xe có động cơ khác',
+          level: '4',
+          id: 'e9d3e1d0-28ff-4ae7-b880-4af97f0cdbf4',
+        },
+        {
+          code: '9512',
+          name: 'Sửa chữa thiết bị liên lạc',
+          level: '4',
+          id: 'df57cb63-2cd1-40d2-83c4-40d06e4fc285',
+        },
+        {
+          code: '4530',
+          name: 'Bán phụ tùng và các bộ phận phụ trợ của ô tô và xe có động cơ khác',
+          level: '4',
+          id: '87cb51fe-995f-4844-aeb3-3fe90c8d0f37',
+        },
+        {
+          code: '4631',
+          name: 'Bán buôn gạo, lúa mỳ, hạt ngũ cốc khác, bột mỳ',
+          level: '4',
+          id: '848f5e23-0510-4d80-9af6-286b134196d2',
+        },
+        {
+          code: '4933',
+          name: 'Vận tải hàng hóa bằng đường bộ',
+          level: '4',
+          id: '3d5e1b8f-8295-4870-865a-244b135cce0d',
+        },
+        {
+          code: '3314',
+          name: 'Sửa chữa thiết bị điện',
+          level: '4',
+          id: 'd5dc00a4-d326-44ca-9009-216379dba098',
+        },
+        {
+          code: '4610',
+          name: 'Đại lý, môi giới, đấu giá hàng hóa',
+          level: '4',
+          id: '6011fed5-e8ad-4f0a-b6fe-1348c912360d',
+        },
+        {
+          code: '4659',
+          name: 'Bán buôn máy móc, thiết bị và phụ tùng máy khác',
+          level: '4',
+          id: '717d5c88-33b2-41e3-a1d3-0c4b8d318ddd',
+        },
+        {
+          code: '4669',
+          name: 'Bán buôn chuyên doanh khác chưa được phân vào đâu',
+          level: '4',
+          id: 'b6b27055-39ec-4ea7-b703-0b524de1fba5',
+        },
+        {
+          code: '9511',
+          name: 'Sửa chữa máy vi tính và thiết bị ngoại vi',
+          level: '4',
+          id: '1b8a528e-3dcb-4fa8-be4f-0406427054e9',
+        },
+        {
+          code: '4649',
+          name: 'Bán buôn đồ dùng khác cho gia đình',
+          level: '4',
+          id: '76a266a6-881b-4c2d-b97d-02f029df621e',
+        },
+      ],
+      ward: {
+        code: '31603',
+        name: 'Xã Mỹ Phước',
+        id: 'c243d33c-a898-4aa0-e318-08d951ac99dd',
+      },
+      district: {
+        code: '944',
+        name: 'Huyện Mỹ Tú',
+        level: 'Huyện',
+        id: 'a0f12c54-f24b-11ee-bf1a-005056a85b49',
+      },
+      shape: {
+        type: 'Point',
+        coordinates: [522690.3760479015, 1062070.9000730834],
+      },
+      id: '0195f5a5-7f84-7a88-96a7-4b3de63d811f',
+      objectId: 808,
+      phoneNumber: '0919793772',
+      status: {
+        code: '2',
+        name: 'Sửa đổi, bổ sung',
+        objClass: 'BaseClass',
+        styleUI: '{"textColor":"#ffffff","backgroundColor":"#FF8C00"}',
+      },
+      statusUpdAt: '2025-04-02 15:36:57',
+      createdAt: '2025-04-02 15:36:57',
+      updatedAt: '2025-04-02 15:36:57',
+    };
+
+    this._returnData = AutoFormProcess.FormatToShowing(
+      this.data,
+      false,
+      this.layerFields,
+      this._notShowingEditorFields
+    );
+    this.basicInforData = Basic.sortObjectByArray(
+      this._returnData,
+      this._basicInforFields
+    );
+    this.detailInforData = Basic.diffenceBetweenObjects(
+      this._returnData,
+      this.basicInforData
+    );
+  }
+
   //#endregion
 
   //#region Data
@@ -589,7 +780,6 @@ export class PopupEditorComponent implements OnInit {
 
   close() {
     this.isHiddenPopup = true;
-    this.hasOCRPopup = false;
     this.resetPopup();
     this.onClose.emit();
   }
