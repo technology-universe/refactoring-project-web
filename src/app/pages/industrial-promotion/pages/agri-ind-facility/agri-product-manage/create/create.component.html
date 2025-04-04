@@ -1,0 +1,246 @@
+<div class="content-wrapper">
+  <div class="page-header">
+    <h3 class="page-title text-uppercase">
+      <button
+        class="btn btn-exit"
+        title="{{ 'global_back' | translate }}"
+        (click)="back()"
+      >
+        <em class="mdi mdi-keyboard-backspace"></em>
+      </button>
+    </h3>
+    <nav class="breadcrumb-nav" aria-label="breadcrumb">
+      <ol class="breadcrumb">
+        <li class="breadcrumb-item">
+          <a href="javascript:;" class="cursor-disabled">{{
+            'sidebar-menu-data_management' | translate
+          }}</a>
+        </li>
+        <li class="breadcrumb-item" aria-current="page">
+          <a routerLink="/data-management/extended">{{
+            'sidebar-menu-data_management_extended' | translate
+          }}</a>
+        </li>
+        <li
+          class="breadcrumb-item breadcrumb-overflow"
+          title="{{
+            'extended-management-menu_agri_ind_facility-manage_product'
+              | translate
+          }}"
+          aria-current="page"
+        >
+          <a routerLink="/data-management/extended/{{ extendedCode }}">{{
+            'extended-management-menu_agri_ind_facility-manage_product'
+              | translate
+          }}</a>
+        </li>
+        <li
+          class="breadcrumb-item active"
+          *ngIf="isCreatePage"
+          aria-current="page"
+        >
+          {{ 'global_create' | translate }}
+        </li>
+        <li
+          class="breadcrumb-item active"
+          *ngIf="!isCreatePage"
+          aria-current="page"
+        >
+          {{ 'global_edit' | translate }}
+        </li>
+      </ol>
+    </nav>
+  </div>
+
+  <div class="card">
+    <div class="card-body">
+      <div class="detail-page">
+        <div class="title">
+          <span *ngIf="isCreatePage"
+            >{{ 'global_create' | translate }}
+            {{
+              'extended-management-menu_agri_ind_facility-manage_product'
+                | translate
+            }}</span
+          >
+          <span *ngIf="!isCreatePage"
+            >{{ 'global_edit' | translate }}
+            {{
+              'extended-management-menu_agri_ind_facility-manage_product'
+                | translate
+            }}</span
+          >
+        </div>
+        <div class="pr-5 pl-5">
+          <perfect-scrollbar
+            class="scrollView"
+            style="height: calc(100vh - 14rem)"
+            [config]="scrollbarConfig"
+          >
+            <div *ngIf="currentObjFields" class="popup-content">
+              <auto-form
+                [data]="_returnData"
+                [isCreatePage]="isCreatePage"
+                (onFormChange)="onFormChange($event)"
+              ></auto-form>
+            </div>
+
+            <div class="row popup-row align-items-center">
+              <div class="col-5 p-1">
+                <span class="popup-content-title font-weight-bold"
+                  >{{
+                    'extended-management-menu_agri_ind_facility-manage_product-level_certification'
+                      | translate
+                  }}:</span
+                >
+              </div>
+              <div class="col-7 p-1">
+                <span class="ml-4"
+                  >{{
+                    showingData?.certifications?.length
+                      ? showingData?.certifications?.length
+                      : '0'
+                  }}
+                  {{
+                    'extended-management-menu_agri_ind_facility-manage_product-level_certification'
+                      | translate
+                      | lowercase
+                  }}</span
+                >
+                <button
+                  (click)="handleOpenLevelCertificationProductModal()"
+                  class="btn btn-icon text-info"
+                  title="{{
+                    'extended-management-menu_agri_ind_facility-manage_product-level_certification-update'
+                      | translate
+                  }}"
+                >
+                  <em class="mdi mdi-clipboard-list-outline"></em>
+                </button>
+              </div>
+            </div>
+
+            <div class="row popup-row align-items-center">
+              <div class="col-5 p-1">
+                <span class="popup-content-title font-weight-bold"
+                  >{{ 'global_attach-file' | translate }}:</span
+                >
+              </div>
+              <div class="col-7 p-1">
+                <span class="ml-4"
+                  >{{
+                    showingData?.files?.length
+                      ? showingData?.files?.length
+                      : '0'
+                  }}
+                  {{ 'global_view_uploaded_file' | translate }}</span
+                >
+                <button
+                  (click)="handleOpenUploadFileModal()"
+                  class="btn btn-icon text-info"
+                  title="{{ 'digitized-records_upload_file' | translate }}"
+                >
+                  <em class="mdi mdi-upload"></em>
+                </button>
+              </div>
+            </div>
+
+            <div class="row popup-row align-items-center">
+              <div class="col-5 p-1">
+                <span class="popup-content-title font-weight-bold"
+                  >{{ 'global_avatar' | translate }}:</span
+                >
+              </div>
+              <div class="col-7 p-1">
+                <img
+                  (click)="handleOpenChangeAvtModal()"
+                  title="{{
+                    'extended-management-menu_agri_manage_product-change_avatar-btn_title'
+                      | translate
+                  }}"
+                  *ngIf="avatarUrl"
+                  src="{{ avatarUrl }}"
+                  class="cursor-pointer"
+                  alt=""
+                  width="120"
+                  height="120"
+                />
+                <img
+                  (click)="handleOpenChangeAvtModal()"
+                  title="{{
+                    'extended-management-menu_agri_manage_product-change_avatar-btn_title'
+                      | translate
+                  }}"
+                  *ngIf="!avatarUrl"
+                  src="assets/images/icons/unknown-image.png"
+                  class="cursor-pointer"
+                  alt=""
+                  width="120"
+                  height="120"
+                />
+                <button
+                  class="btn btn-icon"
+                  title="{{
+                    'extended-management-menu_agri_manage_product-change_avatar-btn_title'
+                      | translate
+                  }}"
+                  (click)="handleOpenChangeAvtModal()"
+                >
+                  <em class="mdi mdi-upload text-info"></em>
+                </button>
+                <div [hidden]="true">
+                  <input
+                    type="text"
+                    class="form-control form-control-lg"
+                    [attr.disabled]="true"
+                    (click)="handleOpenChangeAvtModal()"
+                    id="avatarUrl"
+                    placeholder="{{ 'global_avatar' | translate }}"
+                  />
+                </div>
+              </div>
+            </div>
+          </perfect-scrollbar>
+        </div>
+      </div>
+    </div>
+    <div class="card-footer text-right" style="height: 4rem">
+      <button
+        *ngIf="isCreatePage"
+        class="btn btn-success p-2"
+        (click)="submit()"
+      >
+        <span class="mdi mdi-content-save"></span>
+        {{ 'global_submit' | translate }}
+      </button>
+      <button
+        *ngIf="!isCreatePage"
+        class="btn btn-warning p-2"
+        (click)="submit()"
+      >
+        <span class="mdi mdi-check"></span> {{ 'global_update' | translate }}
+      </button>
+      <button class="btn btn-secondary p-2 ml-2" (click)="back()">
+        <span class="mdi mdi-cancel"></span> {{ 'global_cancel' | translate }}
+      </button>
+    </div>
+  </div>
+</div>
+
+<level-certification-product-modal
+  [data]="showingData?.certifications"
+  (onSubmit)="handleSubmitCertification($event)"
+></level-certification-product-modal>
+
+<file-upload-full-modal
+  [fileType]="FILE_TYPE"
+  [type]="'office'"
+  [fileData]="showingData?.files"
+  [fileTypeCode]="extendedCode"
+  (onSubmit)="handleUploadFile($event)"
+></file-upload-full-modal>
+
+<change-avatar-modal
+  [title]="'user-change_avatar' | translate"
+  (onClick)="handleSubmitChangeAvt($event)"
+></change-avatar-modal>
