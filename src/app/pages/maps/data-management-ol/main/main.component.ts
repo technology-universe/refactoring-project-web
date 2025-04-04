@@ -80,6 +80,7 @@ import { PopupEditorDynamicComponent } from '../reused-dynamic/popup-editor/popu
 import { StatusType } from '@app/shared/enums/status.type.enum';
 import { MainService } from '@app/core/services/main/main.service';
 import { environment } from '@env/environment';
+import { PopupService } from '../shared/services/popup.service';
 
 @Component({
   selector: 'app-main',
@@ -240,7 +241,8 @@ export class MainComponent implements AfterViewInit {
     private _basicService: BasicService,
     private _activatedRoute: ActivatedRoute,
     private _dynamicByAreaService: DynamicByAreaService,
-    private _mainService: MainService
+    private _mainService: MainService,
+    private _popupService: PopupService
   ) {
     //check permission
     this._isAdmin = this._authService.isAdmin();
@@ -279,6 +281,7 @@ export class MainComponent implements AfterViewInit {
 
   ngOnInit(): void {
     this._loadFieldType();
+    this._popupService.reset();
   }
 
   ngAfterViewInit(): void {

@@ -33,6 +33,8 @@ import { OrderType } from '@app/shared/enums/order-type.enum';
 import { FormControl, FormGroup } from '@angular/forms';
 import { Severity } from '@app/shared/enums/severity.enum';
 import { saveAs } from 'file-saver';
+import { PopupService } from '../../../shared/services/popup.service';
+import { Subscription } from 'rxjs';
 
 @Component({
   selector: 'popup-log-right',
@@ -126,6 +128,8 @@ export class PopupLogRightComponent implements OnInit {
   fromDate: any;
   toDate: any;
 
+  private subscription!: Subscription;
+
   //#endregion
 
   //#region Constructor
@@ -138,7 +142,8 @@ export class PopupLogRightComponent implements OnInit {
     private _userPermService: UserPermissionService,
     private _decimalPipe: DecimalPipe,
     private _datePipe: DatePipe,
-    private _logService: LogService
+    private _logService: LogService,
+    private popupService: PopupService
   ) {}
 
   //#endregion
@@ -168,8 +173,14 @@ export class PopupLogRightComponent implements OnInit {
         this.toDate = this.formatDateNg(value[1]);
       }
     });
+    this.subscription = this.popupService.popupStates$.subscribe(states => {
+      this.isHiddenPopup = !states['popup-log-right'];
+    });
+    
   }
-
+  ngOnDestroy() {
+    this.subscription.unsubscribe();
+  }
   formatDateNg(date: Date): string {
     return date ? date.toLocaleDateString('sv-SE') : null;
   }
@@ -379,12 +390,15 @@ export class PopupLogRightComponent implements OnInit {
 
     this.loadLog(() => {
       this.isHiddenPopup = false;
+      this.popupService.openPopup('popup-log-right');
+      this.popupService.closePopup('popup-log-left');
       this._isMinimizePopup = false;
     });
   }
 
   close() {
     this.isHiddenPopup = true;
+    this.popupService.closePopup('popup-log-right');
     this.onClose.emit();
   }
 

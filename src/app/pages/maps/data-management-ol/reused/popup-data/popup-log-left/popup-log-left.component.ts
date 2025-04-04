@@ -39,6 +39,8 @@ import { ActionType } from '@app/shared/enums/action-type.enum';
 import { OrderType } from '@app/shared/enums/order-type.enum';
 import { FormControl, FormGroup } from '@angular/forms';
 import { saveAs } from 'file-saver';
+import { PopupService } from '../../../shared/services/popup.service';
+import { Subscription } from 'rxjs';
 
 @Component({
   selector: 'popup-log-left',
@@ -60,7 +62,6 @@ export class PopupLogLeftComponent implements OnInit, OnChanges {
   //#region Input, Output
 
   @ViewChild(ConfirmModalComponent) deleteModal;
-  @ViewChild(PopupLogLeftComponent) _popupLogLeft: PopupLogLeftComponent;
 
   @Input() position: string;
   @Input() title: string;
@@ -115,6 +116,8 @@ export class PopupLogLeftComponent implements OnInit, OnChanges {
   // _detailInforData: object = {};
   _currentLayerFields: LayerFieldsModel[] = [];
   _currentPopupInfoCode: string = '';
+    private subscription!: Subscription;
+
 
   _isShowBasicInfor: boolean = true;
   _isShowDetailInfor: boolean = true;
@@ -169,7 +172,8 @@ export class PopupLogLeftComponent implements OnInit, OnChanges {
     private _userPermService: UserPermissionService,
     private _decimalPipe: DecimalPipe,
     private _datePipe: DatePipe,
-    private _logService: LogService
+    private _logService: LogService,
+    private popupService: PopupService
   ) {}
 
   //#endregion
@@ -212,8 +216,13 @@ export class PopupLogLeftComponent implements OnInit, OnChanges {
     //     })
     //   }
     // });
+    this.subscription = this.popupService.popupStates$.subscribe(states => {
+      this.isHiddenPopup = !states['popup-log-left'];
+    });
   }
-
+  ngOnDestroy() {
+    this.subscription.unsubscribe();
+  }
   formatDateNg(date: Date): string {
     return date ? date.toLocaleDateString('sv-SE') : null;
   }
@@ -525,7 +534,7 @@ export class PopupLogLeftComponent implements OnInit, OnChanges {
   loadLog(callback: Function) {
     const filterValue = this.filterForm.getRawValue();
     const body = {
-      id: this.id,
+      //id: this.id,
       sort: filterValue.sort,
       action: filterValue.action,
       start: this.fromDate,
@@ -658,7 +667,8 @@ export class PopupLogLeftComponent implements OnInit, OnChanges {
     this.dataLog = [];
 
     this.loadLog(objClassCode);
-
+    this.popupService.openPopup('popup-log-left');
+    this.popupService.closePopup('popup-log-right');
     // this.getLayerFields(this._layerCode, this._layerSubCode);
 
     // this.currentLayer = this.getCurrentLayerForPopup(
@@ -680,6 +690,7 @@ export class PopupLogLeftComponent implements OnInit, OnChanges {
     this.isHiddenPopup = true;
     // this.pubSubService.onClosedPopupData();
     // this._popupExtend.close();
+    this.popupService.closePopup('popup-log-left');
     this.onClose.emit();
   }
 
@@ -754,6 +765,7 @@ export class PopupLogLeftComponent implements OnInit, OnChanges {
               name: field.name,
               seqNumber: field.seqNum,
               dataType: field.dataType,
+              
               parentCode: field.parentCode ? field.parentCode : '',
               parentCondition: field.parentCondition
                 ? field.parentCondition
