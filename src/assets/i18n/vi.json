@@ -4444,5 +4444,7 @@
     "customer":"Khách hàng",
     "tax_code":"Mã số thuế",
 
-    "button-data_management_license-history": "Lịch sử cấp phép"
+    "button-data_management_license-history": "Lịch sử cấp phép",
+    "LOCAL_decription": "Báo cáo địa phương",
+    "EGOV_decription": "Báo cáo chính phủ"
 }

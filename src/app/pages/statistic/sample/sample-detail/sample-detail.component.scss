@@ -53,3 +53,48 @@ table th {
       background-color: #f8f9fa !important;
     }
   }
+  .col-8 {
+    white-space: normal !important; 
+    overflow-wrap: break-word; 
+    max-width: 100%;
+  }
+  
+  .description-text {
+    color: #4682B4;   
+    display: block;   
+    text-align: left;
+    width: 100%;  
+    line-height: 1.5;   
+    font-size: 16px;  
+    position: relative;
+  }
+  
+  .description-text.clamped {
+    display: -webkit-box !important;
+    -webkit-line-clamp: 2 !important; 
+    -webkit-box-orient: vertical !important;
+    overflow: hidden !important;
+    text-overflow: ellipsis !important;
+    white-space: normal !important;
+    position: relative;
+  }
+  
+  .description-wrapper {
+    position: relative;
+  }
+  
+  .toggle-link {
+    color: #007bff;
+    cursor: pointer;
+    font-size: 14px;
+    display: block; 
+    margin-top: 4px; 
+  }
+  
+  .toggle-link:hover {
+    text-decoration: underline;
+  }
+  .description-text {
+    transition: all 0.3s ease;
+  }
+  

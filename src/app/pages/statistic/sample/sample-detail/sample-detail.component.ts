@@ -1,4 +1,4 @@
-import { Component, OnInit, ViewChild } from '@angular/core';
+import { ChangeDetectorRef, Component, ElementRef, OnInit, ViewChild } from '@angular/core';
 import { AuthService } from '@app/core/services/auth/auth.service';
 import { BasicService } from '@app/core/services/basic/basic.service';
 import { ApiReturnModel } from '@app/shared/models/global.model';
@@ -37,11 +37,16 @@ export class SampleDetailComponent implements OnInit {
   typeCode: string = 'EGOV';
   editingCell: { groupKey: string; rowIndex: number; field: string } | null = null; 
   editedValue: string = ''; 
+  isExpanded = false;
+  showMore = false;
+  hasOverflow = false; 
 
   scrollbarBody: PerfectScrollbarConfigInterface = { suppressScrollX: false };
   scrollbarConfig: PerfectScrollbarConfigInterface = { suppressScrollX: false };
   @ViewChild(SampleSaveModalComponent) saveModal;
   @ViewChild(ViewSampleComponent) ViewSampleModal;
+  @ViewChild('descriptionText', { static: false }) descriptionText!: ElementRef<HTMLSpanElement>;
+
 
 
   constructor(
@@ -50,12 +55,36 @@ export class SampleDetailComponent implements OnInit {
     public basicService: BasicService,
     private authService: AuthService,
     public translate: TranslateService,
+    private cdr: ChangeDetectorRef
 
   ) { }
 
   public ngOnInit() {
     this.getListSample(this.typeCode);
 
+  }
+  ngAfterViewInit() {
+    this.checkOverflow();
+  }
+
+  checkOverflow() {
+    const checkElement = () => {
+      if (this.descriptionText?.nativeElement) {
+        const element = this.descriptionText.nativeElement;
+        if (!this.isExpanded) {
+          this.hasOverflow = element.scrollHeight > element.clientHeight;
+        }
+        this.showMore = this.hasOverflow;
+        this.cdr.detectChanges();
+      } else {
+        setTimeout(checkElement, 100);
+      }
+    };
+    setTimeout(checkElement, 0);
+  }
+
+  toggleExpand() {
+    this.isExpanded = !this.isExpanded;
   }
   openModal(code, name, requiredColumn) {
     this.saveModal.open(code, name, requiredColumn);
@@ -148,24 +177,36 @@ export class SampleDetailComponent implements OnInit {
     this.page = 1;
     let a = decodeURI(event.search_string);
     let sear = a.trim().toLowerCase();
-    if (a == '') {
+  
+    if (a === '') {
       this.dataTableFilter = this.allDataTable;
-    }
-    else {
-      this.filterData = this.allDataTable.filter(x => {
-        let row = x;
+    } else {
+      this.filterData = this.allDataTable.filter(row => {
         for (let key of this.objectData) {
           let cell = row[key];
           if (cell != null) {
-            let cell = row[key].toString().toLowerCase()
-            if (cell.includes(sear)) {
-              return row
+            let cellStr = cell.toString().toLowerCase();
+            if (cellStr.includes(sear)) {
+              return true; 
             }
           }
         }
+        return false; 
       });
       this.dataTableFilter = this.filterData;
     }
+  
+    this.groupedData = this.dataTableFilter.reduce((acc, current) => {
+      const baseName = current.baseName;
+      if (!acc[baseName]) {
+        acc[baseName] = [];
+      }
+      acc[baseName].push(current);
+      return acc;
+    }, {});
+    this.hasGroupedData = Object.keys(this.groupedData).length > 0;
+    this.collectionSize = Object.values(this.groupedData).reduce((sum, group) => sum + group.length, 0);
+    this.initializeExpandedGroups();
     this.changePage();
   }
   handleChangeTab($event) {
