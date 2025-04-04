@@ -57,7 +57,7 @@ export class ExtendedDataService {
     return this.http.get(url);
   }
 
-  public getListPaging(layerCode: string, page: number, sort: string, sortBy: string, searchKey: string) {
+  public getListPaging(layerCode: string, page: number, sort: string, sortBy: string, searchKey: string, queryParams: {[key: string]: any} = null) {
     let url = this.itdApiUrl.concat(LayerConstant.LAYER_GET_LIST_PAGING_DATA)
                                         .replace("{layer_code}", layerCode)
                                         .replace("/{layer_subCode}", "")
@@ -65,6 +65,10 @@ export class ExtendedDataService {
                                         .replace("{sort}", sort)
                                         .replace("{sortBy}", sortBy)
                                         .replace("{searchKey}", searchKey);    
+    if (queryParams) {
+      const queryParamsString = Object.entries(queryParams).map(([k,v]) => `${k}=${v}`).join('&');
+      url += '&' + queryParamsString;
+    }                                    
     return this.http.get(url);
   }
   public getListPagingSysCatParam(layerCode: string, page: number, sort: string, sortBy: string, searchKey: string) {

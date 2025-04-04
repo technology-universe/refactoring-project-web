@@ -38,6 +38,8 @@ import { Router } from '@angular/router';
 import { isBNH } from '@app/core/lib/check-province-code';
 import { PopupLogComponent } from '../../shared/components/popup-log/popup-log.component';
 import { PopupLogLeftComponent } from './popup-log-left/popup-log-left.component';
+import { PopupService } from '../../shared/services/popup.service';
+import { Subscription } from 'rxjs';
 
 @Component({
   selector: 'popup-data',
@@ -126,6 +128,8 @@ export class PopupDataComponent implements OnInit {
   subTitle: string;
   modalType: string;
 
+  private subscription!: Subscription;
+
   //#endregion
 
   //#region Constructor
@@ -139,7 +143,8 @@ export class PopupDataComponent implements OnInit {
     private _authService: AuthService,
     private _userPermService: UserPermissionService,
     private _decimalPipe: DecimalPipe,
-    private _router: Router
+    private _router: Router,
+    private popupService: PopupService
   ) {}
 
   //#endregion
@@ -153,6 +158,12 @@ export class PopupDataComponent implements OnInit {
 
     if (!PopupConfig.position.includes(this.position))
       this.position = 'top-left';
+    this.subscription = this.popupService.popupStates$.subscribe(states => {
+      this.isHiddenPopup = !states['popup-data'];
+    });
+  }
+  ngOnDestroy() {
+    this.subscription.unsubscribe();
   }
 
   //#endregion
@@ -367,6 +378,7 @@ export class PopupDataComponent implements OnInit {
     this._popupExtend.close();
     this._popupLogLeft.close();
     this.isHiddenPopup = false;
+    this.popupService.openPopup('popup-data');
     this._isMinimizePopup = false;
     this._currentLayerFields = [];
     this._currentPopupInfoCode = '';
@@ -400,6 +412,8 @@ export class PopupDataComponent implements OnInit {
     // this.pubSubService.onClosedPopupData();
     this._popupExtend.close();
     this._popupLogLeft.close();
+    this.popupService.closePopup('popup-data');
+    this.popupService.closePopup('popup-log-left');
     this.onClose.emit();
   }
 

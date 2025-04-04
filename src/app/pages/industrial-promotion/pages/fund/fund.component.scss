@@ -17,6 +17,10 @@ h4 {
     color: whitesmoke;
   }
 }
+.title {
+  font-size: 18px !important; 
+  font-weight: bold !important;
+}
 
 ::ng-deep a[role='tab']:hover {
   text-decoration: unset;
@@ -44,4 +48,8 @@ h4 {
 }
 h4 {
   margin-bottom: 0 !important;
+}
+.title {
+ font-size: 18px;
+ font-weight: bold;
 }

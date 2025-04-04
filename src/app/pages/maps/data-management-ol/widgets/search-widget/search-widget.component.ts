@@ -37,6 +37,7 @@ import { PopupSize } from '../../shared/configs/popup-size.config';
 import { ObjTypeModel } from '@app/shared/models/main.model';
 import { PopupLogRightComponent } from './popup-log-right/popup-log-right.component';
 import { LogService } from '@app/core/services/basic/log.service';
+import { PopupService } from '../../shared/services/popup.service';
 
 @Component({
   selector: 'search-widget',
@@ -159,6 +160,8 @@ export class SearchWidgetComponent implements OnInit {
   _popupSize: string = PopupSize.MD;
   _data: any = {};
   _currentLayerFields: LayerFieldsModel[] = [];
+  private subscription!: Subscription;
+
 
   //#endregion
 
@@ -172,7 +175,8 @@ export class SearchWidgetComponent implements OnInit {
     private _decimalPipe: DecimalPipe,
     private _dynamicByAreaService: DynamicByAreaService,
     private _basicService: BasicService,
-    private _logService: LogService
+    private _logService: LogService,
+    private popupService: PopupService
   ) {
     this.onChangeGISValueSubjectEvent$ =
       this._pubSubService.onChangeGISValueSubjectEvent.subscribe((data) => {
@@ -190,10 +194,12 @@ export class SearchWidgetComponent implements OnInit {
 
   //#region Lifecycle Hook
 
-  ngOnInit(): void {}
-
+  ngOnInit(): void {
+  }
   ngOnDestroy(): void {
     this.onChangeGISValueSubjectEvent$.unsubscribe();
+    this.subscription.unsubscribe();
+
   }
 
   //#endregion
@@ -400,6 +406,7 @@ export class SearchWidgetComponent implements OnInit {
 
   open() {
     this.isHiddenSearchWidget = false;
+    this.popupService.openPopup('search-widget');
     this.widgetSize = 'md';
     this.selectboxWSearchLayerComponent?.refresh();
   }
