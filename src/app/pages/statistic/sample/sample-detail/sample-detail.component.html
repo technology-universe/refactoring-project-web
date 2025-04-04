@@ -11,7 +11,18 @@
             class="btn-group location d-flex justify-content-end"
             role="group"
           >
-            <div class="col-lg-4 col-md-4 col-sm-2 p-0">
+          <div class="col-8">
+            <div class="description-wrapper">
+              <span #descriptionText class="description-text" [ngClass]="{'clamped': !isExpanded}">
+                {{ ('EGOV_decription' | translate) || ('global_no-infor' | translate) }}
+                <span *ngIf="!isExpanded" class="ellipsis"></span>
+              </span>
+              <a href="javascript:void(0)" class="toggle-link" (click)="toggleExpand()" *ngIf="showMore">
+                {{ isExpanded ? ('global_collapse' | translate) : ('global_learn-more' | translate) }}
+              </a>
+            </div>
+          </div>
+            <div class="col-4-lg-4 col-md-4 col-sm-2 p-0">
               <form class="app-search mr-2">
                 <div>
                   <searchbox
@@ -24,7 +35,6 @@
               </form>
             </div>
           </div>
-
           <div class="card">
             <div class="row mt-1">
               <div class="col-12 text-right">
@@ -255,7 +265,18 @@
             class="btn-group location d-flex justify-content-end"
             role="group"
           >
-            <div class="col-lg-4 col-md-4 col-sm-2 p-0">
+          <div class="col-8">
+            <div class="description-wrapper">
+              <span #descriptionText class="description-text" [ngClass]="{'clamped': !isExpanded}">
+                {{ ('LOCAL_decription'| translate) || ('global_no-infor' | translate) }}
+                <span *ngIf="!isExpanded" class="ellipsis"></span>
+              </span>
+              <a href="javascript:void(0)" class="toggle-link" (click)="toggleExpand()" *ngIf="showMore">
+                {{ isExpanded ? ('global_collapse' | translate) : ('global_learn-more' | translate) }}
+              </a>
+            </div>
+          </div>
+            <div class="col-4-lg-4 col-md-4 col-sm-2 p-0">
               <form class="app-search mr-2">
                 <div>
                   <searchbox

@@ -198,8 +198,7 @@ export class SearchWidgetComponent implements OnInit {
   }
   ngOnDestroy(): void {
     this.onChangeGISValueSubjectEvent$.unsubscribe();
-    this.subscription.unsubscribe();
-
+    this.subscription?.unsubscribe();
   }
 
   //#endregion
