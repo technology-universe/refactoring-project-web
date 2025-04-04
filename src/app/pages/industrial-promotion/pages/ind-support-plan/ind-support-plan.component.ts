@@ -1,4 +1,4 @@
-import { Component, OnInit, ViewChild } from '@angular/core';
+import { ChangeDetectorRef, Component, ElementRef, OnInit, ViewChild } from '@angular/core';
 import { PerfectScrollbarConfigInterface } from 'ngx-perfect-scrollbar';
 import { LayerFieldsModel, LayerListModel } from '@shared/models/layerlist.model';
 import { ActivatedRoute, Router } from "@angular/router";
@@ -42,11 +42,16 @@ export class IndSupportPlanComponent implements OnInit {
   selectedYear: any;
 
   @ViewChild(ConfirmModalComponent) _deleteModal: ConfirmModalComponent;
+  @ViewChild('descriptionText', { static: false }) descriptionText!: ElementRef<HTMLSpanElement>;
+
   title: string;
   subTitle: string;
   modalType: string;
   environment = environment;
-
+  isExpanded = false;
+  showMore = false;
+  hasOverflow = false; 
+  
   _permissionViewType: PermissionType = PermissionType.view;
   _permissionUpdateType: PermissionType = PermissionType.update;
   _permissionCreateType: PermissionType = PermissionType.create;
@@ -60,7 +65,8 @@ export class IndSupportPlanComponent implements OnInit {
     private userPermService: UserPermissionService,
     public toast: ToastrService,
     public basicService: BasicService,
-    public translate: TranslateService
+    public translate: TranslateService,
+    private cdr: ChangeDetectorRef,
   ) {
     this.activatedRoute.queryParams.subscribe(data => {
       this.page = data.page ? parseInt(data.page) : 1;
@@ -82,7 +88,29 @@ export class IndSupportPlanComponent implements OnInit {
     this.loadObjFieldsData();
     this.loadData(this.extendedCode, this.page, this.sort, this.sortBy, this.searchKey);
   }
+  ngAfterViewInit() {
+    this.checkOverflow();
+  }
 
+  checkOverflow() {
+    const checkElement = () => {
+      if (this.descriptionText?.nativeElement && this.currentLayer?.decription) {
+        const element = this.descriptionText.nativeElement;
+        if (!this.isExpanded) {
+          this.hasOverflow = element.scrollHeight > element.clientHeight;
+        }
+        this.showMore = this.hasOverflow;
+        this.cdr.detectChanges();
+      } else {
+        setTimeout(checkElement, 100);
+      }
+    };
+    setTimeout(checkElement, 0);
+  }
+
+  toggleExpand() {
+    this.isExpanded = !this.isExpanded;
+  }
   checkPermission(objClass: LayerListModel, type: PermissionType) {
     return this.userPermService.checkPermission(objClass, type)
   }
