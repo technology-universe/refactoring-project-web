@@ -113,6 +113,10 @@ export class SelectboxMultiChoiceComponent implements OnInit {
       data.includes(element?.[this.valueField])
     );
     this.onSelectObject.emit(selectedItems);
+    this.sortData(); 
+  }
+  onPanelShow() {
+    this.sortData(); 
   }
 
   //#endregion
@@ -120,20 +124,20 @@ export class SelectboxMultiChoiceComponent implements OnInit {
   //#region Data
 
   private _loadData() {
-    this._fieldsService
+    const sub = this._fieldsService
       .getSelectboxForPopupEditor(this.apiUrl)
       .subscribe((rs) => {
         const result = rs as ApiReturnModel;
-        if (result.code == 0) {
+        if (result.code === 0) {
           this.dropdownData = result.data?.map((item) =>
             this.flatNestedObject(item)
           );
-          this.filterDropdownData = this.dropdownData;
-
+          this.filterDropdownData = [...this.dropdownData];
+          
           this.showingDataByGroup = [
             {
               headers: this.headerFields,
-              items: this.dropdownData,
+              items: [...this.dropdownData], 
             },
           ];
 
@@ -143,16 +147,44 @@ export class SelectboxMultiChoiceComponent implements OnInit {
             this.currentValue?.includes(element?.[this.valueField])
           );
           this.onSelectObject.emit(selectedItems);
+
+          this.sortData();
         }
       });
+    this._subscription.add(sub);
   }
 
   private _filterDropdownData(filterFields, filterValue) {
     this.filterDropdownData = this.dropdownData?.filter(
       (item) => this.queryValueByFilterField(item, filterFields) === filterValue
     );
+    this.sortData(); 
   }
+  private sortData() {
+    const dataToSort = this.headerFields?.length > 0
+      ? this.showingDataByGroup[0].items
+      : this.filterDropdownData;
 
+    dataToSort.sort((a, b) => {
+      const isASelected = this.currentValue?.includes(a[this.valueField]);
+      const isBSelected = this.currentValue?.includes(b[this.valueField]);
+
+      if (isASelected && !isBSelected) return -1; 
+      if (!isASelected && isBSelected) return 1; 
+      return 0; 
+    });
+
+    if (this.headerFields?.length > 0) {
+      this.showingDataByGroup = [
+        {
+          headers: this.headerFields,
+          items: [...dataToSort],
+        },
+      ];
+    } else {
+      this.filterDropdownData = [...dataToSort];
+    }
+  }
   //#endregion
 
   //#region Method

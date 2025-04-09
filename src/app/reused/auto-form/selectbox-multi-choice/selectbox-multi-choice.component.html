@@ -17,6 +17,7 @@
   }}"
   class="multiselect-custom-virtual-scroll"
   (onChange)="handleCheckRow($event)"
+  (onPanelShow)="onPanelShow()"
   display="chip"
 >
   <ng-template let-group pTemplate="group">
