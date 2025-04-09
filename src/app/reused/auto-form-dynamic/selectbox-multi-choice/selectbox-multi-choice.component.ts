@@ -79,10 +79,20 @@ export class SelectboxMultiChoiceComponent implements OnInit {
     })
   }
 
-  onClickDropdown(){
-    this.showingData = this.dropdownData;
+  onClickDropdown() {
+    this.showingData = [...this.dropdownData]; 
+    this.sortShowingData();
   }
+  private sortShowingData() {
+    this.showingData.sort((a, b) => {
+      const isAChecked = this.returnData.includes(a.code);
+      const isBChecked = this.returnData.includes(b.code);
 
+      if (isAChecked && !isBChecked) return -1; 
+      if (!isAChecked && isBChecked) return 1; 
+      return 0; 
+    });
+  }
   onKeyUpSearch($event){
     this.searchKey = $event.search_string;
     this.loadData(this.searchKey);
