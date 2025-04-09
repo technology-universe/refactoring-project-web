@@ -11,7 +11,7 @@
                     <input *ngIf="item.value.componentUi ==='InputText' && item.value.type ==='string'" 
                             [disabled]="isInputDisabled(item)"
                             [disabled]="isInputDisabled(item)"
-                            [autofocus]="checkFirstInputKey(item.key)" [(ngModel)]="item.value.value" (ngModelChange)="onChangeInput()"
+                            [autofocus]="checkFirstInputKey(item.key)" [(ngModel)]="item.value.value" (ngModelChange)="onChangeInput(item)"
                             class="form-control mb-2" type="text">      
                     <input *ngIf="item.value.componentUi ==='InputText' && (item.value.type ==='double' || item.value.type ==='int' || item.value.type ==='float' || item.value.type ==='decimal')" 
                             [autofocus]="checkFirstInputKey(item.key)" 
@@ -19,7 +19,7 @@
                             (ngModelChange)="item.value.value = $event"
                             type="text" class="form-control mb-2" [mask]="'separator'">
                     <textarea *ngIf="item.value.componentUi ==='TextArea'" [disabled]="isInputDisabled(item)"
-                            [autofocus]="checkFirstInputKey(item.key)" [(ngModel)]="item.value.value" (ngModelChange)="onChangeInput()"
+                            [autofocus]="checkFirstInputKey(item.key)" [(ngModel)]="item.value.value" (ngModelChange)="onChangeInput(item)"
                             class="form-control mb-2" rows="4"></textarea>
                     <input *ngIf="item.value.componentUi ==='TextView'" disabled="true"
                             autofocus="false" [(ngModel)]="item.value.value"
@@ -95,7 +95,7 @@
                             [filterFields]="item.value.filterFields"
                             [displayFields]="item.value.displayFields"
                             [headerFields]="item.value.headerFields"
-                            (onSelect)="item.value.value = $event; onChangeInput()">
+                            (onSelect)="item.value.value = $event; onChangeInput(item)">
                         </auto-form-multi-choice>
                     </div>
                     <div *ngIf="item.value.componentUi ==='GeoPoint'" class="mb-2 geo-point-grid">
@@ -137,7 +137,7 @@
                                   [filterFields]="item.value.filterFields"
                                   [displayFields]="item.value.displayFields"
                                   [headerFields]="item.value.headerFields"
-                                  (onSelect)="onSelectUnitField($event, getUnitField(item.key)); onChangeInput()">
+                                  (onSelect)="onSelectUnitField($event, getUnitField(item.key)); onChangeInput(item)">
                               </auto-form-multi-choice>
                           </div>
                       </div>
