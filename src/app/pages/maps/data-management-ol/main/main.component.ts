@@ -193,6 +193,7 @@ export class MainComponent implements AfterViewInit {
   sortedListLayers: LayerListModel[] = [];
   selectedLayerFieldsSearch: LayerFieldsModel[];
   listFieldType: ObjTypeModel[] = [];
+  selectedFeaturesOnMap: Feature[] = [];
 
   selectedFeatureId: string;
   selectedFeatureLayerCode: string;
@@ -212,6 +213,7 @@ export class MainComponent implements AfterViewInit {
 
   isCapturing: boolean;
   isCropScreen: boolean;
+  isSelectFeaturesPopup = false;
 
   //#endregion
 
@@ -332,10 +334,14 @@ export class MainComponent implements AfterViewInit {
   }
 
   private _registryViewEvent() {
-    this._view.on('change:resolution', event => {
+    this._view.on('change:resolution', (event) => {
       const extent = this._view.calculateExtent(this._map.getSize());
       const source = this._districtTileLayer.getSource();
-      this._mapService.configureTilesOriginParam(source, extent, this._view.getZoom());
+      this._mapService.configureTilesOriginParam(
+        source,
+        extent,
+        this._view.getZoom()
+      );
     });
   }
 
@@ -344,42 +350,49 @@ export class MainComponent implements AfterViewInit {
       const resolution = this._view.getResolution();
       const pixel = event.pixel;
       const featureLikes = this._map.getFeaturesAtPixel(pixel);
-      const features = featureLikes as Feature[];
+      const features = Array.from(new Set(featureLikes as Feature[]));
       if (!features?.length) return;
 
-      for (const feature of features) {
+      const validFeatures = features.filter((feature) => {
         // Không đánh dấu lớp Quận/huyện
         const isDistrictFeature = this._districtVectorImageLayer
           .getSource()
           .hasFeature(feature);
-        if (isDistrictFeature) continue;
+        if (isDistrictFeature) return;
 
         // Không đánh dấu lớp Phường/xã
         const isWardFeature = this._wardVectorImageLayer
           .getSource()
           .hasFeature(feature);
-        if (isWardFeature) continue;
+        if (isWardFeature) return;
 
         // Không đánh dấu cho marker mới tạo
         const isDrawCreateFeature = this._drawCreateLayer
           .getSource()
           .hasFeature(feature);
-        if (isDrawCreateFeature) continue;
+        if (isDrawCreateFeature) return;
 
         // Không đánh dấu cho feature tìm kiếm
         const isDrawSearchFeature = this._drawSearchLayer
           .getSource()
           .hasFeature(feature);
-        if (isDrawSearchFeature) continue;
+        if (isDrawSearchFeature) return;
 
-        const dataId = feature.getProperties()['Id'];
-        if (!dataId) continue;
+        return true;
+      });
 
+      if (validFeatures?.length > 1) {
+        this.isSelectFeaturesPopup = true;
+        this.selectedFeaturesOnMap = validFeatures;
+        return;
+      }
+
+      for (const validFeature of validFeatures) {
         const layer = this.listLayers.find((element) => {
           const source = element.vectorImageLayer?.getSource();
           if (!source) return;
 
-          const hasFeature = source.hasFeature(feature);
+          const hasFeature = source.hasFeature(validFeature);
           return hasFeature;
         });
 
@@ -391,13 +404,67 @@ export class MainComponent implements AfterViewInit {
         this._mapService.removeFeature(this._singleHighlightLayer?.getSource());
         this._mapService.addFeature(
           this._singleHighlightLayer?.getSource(),
-          feature
+          validFeature
         );
 
+        const dataId = validFeature.getProperties()['Id'];
+        if (!dataId) continue;
         this._getDataSingleHighlightFeature(dataId, layer);
 
         break;
       }
+
+      // for (const feature of features) {
+      //   // Không đánh dấu lớp Quận/huyện
+      //   const isDistrictFeature = this._districtVectorImageLayer
+      //     .getSource()
+      //     .hasFeature(feature);
+      //   if (isDistrictFeature) continue;
+
+      //   // Không đánh dấu lớp Phường/xã
+      //   const isWardFeature = this._wardVectorImageLayer
+      //     .getSource()
+      //     .hasFeature(feature);
+      //   if (isWardFeature) continue;
+
+      //   // Không đánh dấu cho marker mới tạo
+      //   const isDrawCreateFeature = this._drawCreateLayer
+      //     .getSource()
+      //     .hasFeature(feature);
+      //   if (isDrawCreateFeature) continue;
+
+      //   // Không đánh dấu cho feature tìm kiếm
+      //   const isDrawSearchFeature = this._drawSearchLayer
+      //     .getSource()
+      //     .hasFeature(feature);
+      //   if (isDrawSearchFeature) continue;
+
+      //   const dataId = feature.getProperties()['Id'];
+      //   if (!dataId) continue;
+
+      //   const layer = this.listLayers.find((element) => {
+      //     const source = element.vectorImageLayer?.getSource();
+      //     if (!source) return;
+
+      //     const hasFeature = source.hasFeature(feature);
+      //     return hasFeature;
+      //   });
+
+      //   if (!layer) continue;
+
+      //   const maxResolution = layer.vectorImageLayer.getMaxResolution();
+      //   if (resolution > maxResolution) continue;
+
+      //   this._mapService.removeFeature(this._singleHighlightLayer?.getSource());
+      //   this._mapService.addFeature(
+      //     this._singleHighlightLayer?.getSource(),
+      //     feature
+      //   );
+
+      //   this._getDataSingleHighlightFeature(dataId, layer);
+
+      //   break;
+      // }
     });
 
     // this._map.once('loadend', event => {
@@ -2579,6 +2646,25 @@ export class MainComponent implements AfterViewInit {
       );
   }
 
+  handleChooseFeature(feature, layer) {
+    const resolution = this._view.getResolution();
+    const maxResolution = layer.vectorImageLayer.getMaxResolution();
+    if (resolution > maxResolution) return;
+
+    this._mapService.removeFeature(this._singleHighlightLayer?.getSource());
+    this._mapService.addFeature(
+      this._singleHighlightLayer?.getSource(),
+      feature
+    );
+
+    const dataId = feature.getProperties()['Id'];
+    if (!dataId) return;
+    this.isSelectFeaturesPopup = false;
+    this.selectedFeaturesOnMap = [];
+    this._getDataSingleHighlightFeature(dataId, layer);
+    this.handleZoomToFeature({ data: { id: dataId }, layer: layer });
+  }
+
   //#endregion
 
   //#region Method
@@ -2899,6 +2985,14 @@ export class MainComponent implements AfterViewInit {
     const resolution = this._view.getResolutionForExtent(extent);
     const zoom = this._view.getZoomForResolution(resolution);
     this._mapService.goTo(this._view, extent, Math.ceil(zoom) - 1);
+  }
+
+  getLayerByFeature(feature: Feature) {
+    const codeOnDb = feature?.getId()?.toString()?.split('.')?.[0];
+    const layer = this.sortedListLayers.find(
+      (layer) => layer.codeOnDb === codeOnDb
+    );
+    return layer;
   }
 
   //#endregion
