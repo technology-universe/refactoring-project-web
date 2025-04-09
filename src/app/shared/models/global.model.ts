@@ -4,7 +4,6 @@ export class ApiReturnModel {
     message: string;
     code: number;
     data: any;
-    pagination: any;
 }
 
 export class HandleErrorModel {

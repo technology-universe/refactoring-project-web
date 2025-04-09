@@ -166,7 +166,7 @@ export const BusiProcConstant = {
 
     // ViolatorAdministrative
     LIST_VIOLATOR_ADMINISTRATIVE: 'ViolatorAdministrative',
-    LIST_PAGING_VIOLATOR_ADMINISTRATIVE: 'ViolatorAdministrative/listPaging?pageIndex={pageIndex}&pageSize={pageSize}&sortOrder={sortOrder}&sortBy={sortBy}&searchKey={searchKey}',
+    LIST_PAGING_VIOLATOR_ADMINISTRATIVE: 'ViolatorAdministrative/listPaging?pageIndex={page}&pageSize={pageSize}&sortOrder={sort}&sortBy={sortBy}&searchKey={searchKey}',
     CRUD_VIOLATOR_ADMINISTRATIVE: 'ViolatorAdministrative/{id}',
 
     //Promotion-management

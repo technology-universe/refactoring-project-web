@@ -1,4 +1,4 @@
-import { ChangeDetectorRef, Component, ElementRef, OnInit, ViewChild } from '@angular/core';
+import { Component, OnInit, ViewChild } from '@angular/core';
 import { PerfectScrollbarConfigInterface } from 'ngx-perfect-scrollbar';
 import { LayerFieldsModel, LayerListModel } from '@shared/models/layerlist.model';
 import { ActivatedRoute, Router } from "@angular/router";
@@ -40,21 +40,16 @@ export class FairsEvtDomesticComponent implements OnInit {
   environment = environment;
 
   @ViewChild(ConfirmModalComponent) _deleteModal: ConfirmModalComponent;
-  @ViewChild('descriptionText', { static: false }) descriptionText!: ElementRef<HTMLSpanElement>;
-
   title: string;
   subTitle: string;
   modalType: string;
-  isExpanded = false;
-  showMore = false;
-  hasOverflow = false; 
 
   _permissionViewType: PermissionType = PermissionType.view;
   _permissionUpdateType: PermissionType = PermissionType.update;
   _permissionCreateType: PermissionType = PermissionType.create;
   _permissionDeleteType: PermissionType = PermissionType.delete;
 
-  constructor(private cdr: ChangeDetectorRef, private extendedDataService: ExtendedDataService, private authService: AuthService, private routerService: Router, private activatedRoute: ActivatedRoute,
+  constructor(private extendedDataService: ExtendedDataService, private authService: AuthService, private routerService: Router, private activatedRoute: ActivatedRoute,
     public toast: ToastrService, public basicService: BasicService, public translate: TranslateService, private userPermService: UserPermissionService) {
       this.activatedRoute.queryParams.subscribe(data => {
         this.page = data.page ? parseInt(data.page) : 1;
@@ -70,29 +65,6 @@ export class FairsEvtDomesticComponent implements OnInit {
     this.loadData(this.extendedCode, this.page, this.sort, this.sortBy, this.searchKey);
   }
 
-  ngAfterViewInit() {
-    this.checkOverflow();
-  }
-
-  checkOverflow() {
-    const checkElement = () => {
-      if (this.descriptionText?.nativeElement && this.currentLayer?.decription) {
-        const element = this.descriptionText.nativeElement;
-        if (!this.isExpanded) {
-          this.hasOverflow = element.scrollHeight > element.clientHeight;
-        }
-        this.showMore = this.hasOverflow;
-        this.cdr.detectChanges();
-      } else {
-        setTimeout(checkElement, 100);
-      }
-    };
-    setTimeout(checkElement, 0);
-  }
-
-  toggleExpand() {
-    this.isExpanded = !this.isExpanded;
-  }
   checkPermission(objClass: LayerListModel, type: PermissionType){
     return this.userPermService.checkPermission(objClass, type)
   }
@@ -235,4 +207,5 @@ export class FairsEvtDomesticComponent implements OnInit {
       this.toast.error(error.message);
     })
   }
+
 }

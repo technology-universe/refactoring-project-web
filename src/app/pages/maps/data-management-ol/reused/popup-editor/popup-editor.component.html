@@ -893,13 +893,10 @@
   </div>
   <div class="card-footer text-right" [hidden]="isMinimizePopup">
     <div class="btn-action-group">
-      <button
-        class="btn-action-popup text-info"
-        (click)="popupOCRComponent.openDialog()"
-        title="OCR văn bản"
-      >
-        <em class="mdi mdi-ocr"></em>
-      </button>
+      <span
+        *ngIf="isShowLoading"
+        class="spinner-border spinner-border-sm text-primary"
+      ></span>
       <button
         *ngIf="isCreatePopup"
         class="btn-action-popup text-primary"
@@ -939,7 +936,5 @@
   [title]="modalTitle"
   [content]="createContent"
   [type]="type"
-  [companies]="companies"
 ></confirm-input-modal>
 <map-selectbox-table (onSelect)="submitSelect($event)"></map-selectbox-table>
-<popup-ocr (onUploaded)="handleUploadOCR($event)"></popup-ocr>

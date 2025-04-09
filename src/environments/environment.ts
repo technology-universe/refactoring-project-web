@@ -4,8 +4,8 @@ const arcgisServerHost: string = 'https://vnptbinhduong.vn:6444';
 export const environment = {
   production: false,
   WEBSITE_TITLE: 'Quản lý Cơ sở dữ liệu ngành Công Thương tỉnh ...',
-  PROVINCE_CODE: '74',
-  PROVINCE_NAME: 'Bình Dương',
+  PROVINCE_CODE: '94',
+  PROVINCE_NAME: 'Sóc Trăng',
   INFORMATION: {
     INFO_NAME: 'Sở công thương tỉnh ...',
     INFO_FOOTER_TITLE: 'Quản lý Cơ sở dữ liệu ngành Công Thương',
@@ -15,7 +15,7 @@ export const environment = {
     INFO_LOGO: '/assets/images/logo/logo-mini.png',
     INFO_LOGO_TRANSPARENT: '/assets/images/logo/logo.png',
     INFO_LOGO_ALT: 'S%E1%BB%9E%20C%C3%94NG%20TH%C6%AF%C6%A0NG%3Cbr%20%2F%3ET%E1%BB%88NH%20S%C3%93C%20TR%C4%82NG',
-    INFO_SIDEBAR_TITLE: 'Cơ sở dữ liệu ngành Công Thương'
+    INFO_SIDEBAR_TITLE: 'Hệ thống thông tin ngành Công Thương'
   },
   HOST_NAME_API: hostname,
   HOST_NAME_ORIGIN: hostNameOrigin,
@@ -29,7 +29,6 @@ export const environment = {
   DYNAMIC_API_URL: hostname + '/doit-api-dynamic/v1/',
   SURVEY_API_URL: hostname + '/doit-api-fieldsurveytool/v1/',
   NOTIFICATION_API_URL: hostname + '/doit-api-notification/v1/',
-  DRT_API_URL: hostname + '/doit-api-drt/v1/',
   API_LGSP: 'https://api.binhduong.gov.vn:8687/',
   REPORT_API_URL: hostname + '/doit-api-report/v1/',
   UPLOAD_FILE_API_URL: hostname + '/doit-api-system/v1/File/UploadNew/',
@@ -73,7 +72,6 @@ export const environment = {
   MAX_ZOOM: 19,
   MIN_RESOLUTION: 25,
   MAX_RESOLUTION: 25,
-  DEFAULT_DISTANCE_CLUSTER: 100,
   DEFAULT_ZOOM_RESOLUTION: 2,
   CUSTOM_GRID: 'custom_grid',
   DISTRICT_LAYER: 'PC_Districts',

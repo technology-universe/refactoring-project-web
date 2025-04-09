@@ -9,7 +9,7 @@
                 </form>
                 <button class="btn btn-info btnHeader" (click)="hide()"><em class="mdi mdi-eye-off"></em> {{'hide' | translate}}</button>
                 <button class="btn btn-primary" *ngIf="isAdmin()" (click)="create()"><em class="mdi mdi-plus"></em> {{"global_create" | translate}}</button>
-                <app-import-addon [objClassCode]="objClass" [moduleUrl]="environment.CAT_API_URL" (onImportComplete)="loadData(sortOrder, sortBy, searchKey)" [searchKey]="searchKey"></app-import-addon>
+                <app-import-addon [objClassCode]="objClass" [moduleUrl]="environment.CAT_API_URL" (onImportComplete)="loadData(sortOrder, sortBy, searchKey)"></app-import-addon>
             </div>
         </div>
     </div>
@@ -17,7 +17,7 @@
     <div class="row">
         <div class="col-12 text-right">
             <span class="badge---badge-success"><strong class="font-8">{{'global_amount' | translate }} : {{positions.length}}</strong></span>
-        </div>
+        </div>        
         <div class="col-12">
             <div class="table-responsive">
                 <perfect-scrollbar [config]="scrollbarConfig" style="height: calc(100vh - 18em);" *ngIf="positions.length > 0">
@@ -39,7 +39,7 @@
                                         (click)="delete(position.id)"><span class="mdi mdi-delete text-danger"></span></button>
                                 </td>
                                 <td class="text-center">
-                                    <button class="btn btn-action" title="{{'hide' | translate}}"
+                                    <button class="btn btn-action" title="{{'hide' | translate}}" 
                                             (click)="toggleHide(position.id)">
                                         <span class="mdi mdi-eye text-success"></span>
                                     </button>

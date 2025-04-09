@@ -16,30 +16,14 @@ export class FooterComponent implements OnInit {
 
   readonly INFORMATION = GlobalVariables.information;
   isSTG = isSTG;
-  data: any;
-  parsedValue: any;
-  host: string;
 
   constructor(private _pubSubService: PubSubService) {}
 
-  ngOnInit(): void {
-    this.host = window.location.hostname;
-    this.getSysParam(this.host);
-  }
+  ngOnInit(): void {}
 
   handleToggle($event) {
     this.isShowFooter = $event
     this.onToggleFooter.emit(this.isShowFooter);
     this._pubSubService.onToggleFooter(this.isShowFooter);
-  }
-  getSysParam(code: string) {
-    this._pubSubService.getSysParam(code).subscribe((rs:any) => {
-      this.data = rs.data;
-      if(this.data) {
-        this.parsedValue = JSON.parse(this.data.value);
-      }else {
-        this.parsedValue = null;
-      }
-    });
   }
 }

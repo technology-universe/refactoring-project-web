@@ -117,7 +117,6 @@ export class AutoFormProcess {
             extraComponentUi: componentUI ? componentUI : '',
             required: typeof field.required == 'number' ? field.required : 0,
             parentCode: field.parentCode ? field.parentCode : '',
-            children: field.children ? field.children : [],
             parentCondition: field.parentCondition ? field.parentCondition : '',
             preventEdit:
               typeof field.preventEdit == 'number' ? field.preventEdit : 0,
@@ -150,7 +149,6 @@ export class AutoFormProcess {
             componentUi: field.componentUI ? field.componentUI : '',
             extraComponentUi: componentUI ? componentUI : '',
             required: typeof field.required == 'number' ? field.required : 0,
-            children: field.children ? field.children : [],
             parentCode: field.parentCode ? field.parentCode : '',
             parentCondition: field.parentCondition ? field.parentCondition : '',
             preventEdit:
@@ -195,7 +193,6 @@ export class AutoFormProcess {
             componentUi: field.componentUI ? field.componentUI : '',
             extraComponentUi: componentUI ? componentUI : '',
             required: typeof field.required == 'number' ? field.required : 0,
-            children: field.children ? field.children : [],
             parentCode: field.parentCode ? field.parentCode : '',
             parentCondition: field.parentCondition ? field.parentCondition : '',
             preventEdit:
@@ -242,7 +239,6 @@ export class AutoFormProcess {
             componentUi: field.componentUI ? field.componentUI : '',
             required: typeof field.required == 'number' ? field.required : 0,
             parentCode: field.parentCode ? field.parentCode : '',
-            children: field.children ? field.children : [],
             parentCondition: field.parentCondition ? field.parentCondition : '',
             preventEdit:
               typeof field.preventEdit == 'number' ? field.preventEdit : 0,
@@ -274,7 +270,6 @@ export class AutoFormProcess {
             extraComponentUi: componentUI ? componentUI : '',
             required: typeof field.required == 'number' ? field.required : 0,
             parentCode: field.parentCode ? field.parentCode : '',
-            children: field.children ? field.children : [],
             parentCondition: field.parentCondition ? field.parentCondition : '',
             preventEdit:
               typeof field.preventEdit == 'number' ? field.preventEdit : 0,
@@ -304,7 +299,6 @@ export class AutoFormProcess {
             componentUi: field.componentUI ? field.componentUI : '',
             extraComponentUi: componentUI ? componentUI : '',
             required: typeof field.required == 'number' ? field.required : 0,
-            children: field.children ? field.children : [],
             parentCode: field.parentCode ? field.parentCode : '',
             parentCondition: field.parentCondition ? field.parentCondition : '',
             preventEdit:
@@ -349,7 +343,6 @@ export class AutoFormProcess {
             componentUi: field.componentUI ? field.componentUI : '',
             extraComponentUi: componentUI ? componentUI : '',
             required: typeof field.required == 'number' ? field.required : 0,
-            children: field.children ? field.children : [],
             parentCode: field.parentCode ? field.parentCode : '',
             parentCondition: field.parentCondition ? field.parentCondition : '',
             preventEdit:

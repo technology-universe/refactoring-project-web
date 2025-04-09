@@ -1,51 +1,18 @@
 <ng-template #confirmModal let-modal>
-  <!-- Modal body -->
-  <div class="modal-header m-auto">
-    <span
-      *ngIf="type == 'normal'"
-      class="mdi mdi-information-outline text-secondary icon-img"
-    ></span>
-    <span
-      *ngIf="type == 'insert'"
-      class="mdi mdi-shape-circle-plus text-primary icon-img"
-    ></span>
-    <span
-      *ngIf="type == 'update'"
-      class="mdi mdi-progress-check text-success icon-img"
-    ></span>
-    <span
-      *ngIf="type == 'delete'"
-      class="mdi mdi-delete-empty-outline text-danger icon-img"
-    ></span>
-  </div>
-  <div class="modal-body text-center">
-    <strong>{{ title | translate }}</strong>
-    <p class="sub-title mt-2">{{ content | translate }}</p>
-    <selectbox-w-search-edpi
-      [searchId]="'searchWidgetAttributesEnterpriseCode'"
-      [data]="companies"
-      [title]="SELECTBOX_TITLE"
-      (onSelect)="onSelectCompany($event)"
-      class="boxwidth"
-    >
-    </selectbox-w-search-edpi>
-    <div class="mb-2"></div>
-    <div class="mx-auto">
-      <button
-        type="button"
-        [disabled]="!inputValue"
-        class="btn btn-success mr-2 p-2"
-        (click)="clickLink()"
-      >
-        {{ "global_submit" | translate }}
-      </button>
-      <button
-        type="button"
-        class="btn btn-secondary p-2"
-        (click)="modal.close('Save click')"
-      >
-        {{ "global_cancel" | translate }}
-      </button>
+    <!-- Modal body -->
+    <div class="modal-header m-auto">
+      <span *ngIf="type == 'normal'" class="mdi mdi-information-outline text-secondary icon-img"></span>
+      <span *ngIf="type == 'insert'" class="mdi mdi-shape-circle-plus text-primary icon-img"></span>
+      <span *ngIf="type == 'update'" class="mdi mdi-progress-check text-success icon-img"></span>
+      <span *ngIf="type == 'delete'" class="mdi mdi-delete-empty-outline text-danger icon-img"></span>
     </div>
-  </div>
+    <div class="modal-body text-center">
+      <strong>{{title | translate}}</strong>
+      <p class="sub-title mt-2">{{content | translate}}</p>
+      <input type="text" class="form-control mb-2" [(ngModel)]="inputValue">
+      <div class="mx-auto">
+        <button type="button" [disabled]="!inputValue" class="btn btn-success mr-2 p-2" (click)="clickLink()">{{'global_submit' | translate}}</button>
+        <button type="button" class="btn btn-secondary p-2" (click)="modal.close('Save click')">{{'global_cancel' | translate}}</button>
+      </div>
+    </div>
 </ng-template>

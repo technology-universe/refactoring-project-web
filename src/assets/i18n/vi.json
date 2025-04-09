@@ -7,7 +7,6 @@
     "global_continue": "Tiếp tục",
     "global_next": "Tiếp theo",
     "global_amount": "Số lượng",
-    "global_click_to_edit": "Click để chỉnh sửa",
     "global_total": "Tổng",
     "global_refresh": "Thử lại",
     "global_reset": "Đặt lại",
@@ -214,9 +213,6 @@
     "global_no_data": "Không tồn tại dữ liệu",
     "global_order": "Thứ tự",
 
-    "report_egov": "Báo cáo chính phủ",
-    "report_local": "Báo cáo địa phương",
-
     "footer_copyright": "Bản quyền bởi",
     "footer_company-name": "Trung tâm Công nghệ thông tin VNPT - Khu vực 2",
     "footer_company-subname": "Thành viên của VNPT",
@@ -322,7 +318,6 @@
     "sidebar-menu-inspection_management": "Quản lý Kết quả thanh kiểm tra",
     "sidebar-menu-inspection_team": "Quản lý đoàn thanh tra",
     "sidebar-menu-inspection_plan": "Quản lý kế hoạch",
-    "sidebar-menu-sys_param": "Quản lý cấu hình tham số",
     "sidebar-menu-category": "Danh mục",
     "sidebar-menu-category_shared": "Dùng chung",
     "sidebar-menu-category_iat": "Công thương",
@@ -1241,8 +1236,6 @@
     "extended-management-menu_supported_domestic": "Xúc tiến thương mại trong nước",
     "extended-management-menu_fairs_evt_foreign": "Hội chợ/sự kiện giao thương, xúc tiến thương mại nước ngoài",
     "extended-management-menu_ind_support_plan": "Kế hoạch hỗ trợ",
-    "extended-management-menu_sys_cat_param": "Quản lý loại tham số",
-    "extended-management-menu_sys_param": "Quản lý tham số",
     "extended-management-menu_list_ind_support_plan": "Quản lý danh sách kế hoạch hỗ trợ",
     "extended-management-menu_agri_ind_facility": "Cơ sở Công nghiệp nông thôn",
     "extended-management-menu_agri_ind_facility-manage_product": "Sản phẩm của Cơ sở Công nghiệp nông thôn",
@@ -1701,7 +1694,6 @@
     "statistic-data": "Lớp dữ liệu",
     "statistic-list": "Danh sách báo cáo",
     "statistic-select-criterion": "--- Tiêu chí ---",
-    "statistic-select-criterion-all": "--- Tất cả tiêu chí ---",
     "statistic-select-result": "--- Kết quả ---",
 
     "statistic-select-inspection-all": "--- Tất cả ---",
@@ -1718,9 +1710,7 @@
     "statistic-range_by_time": "Theo thời gian",
     "statistic-type-title": "Loại thống kê",
     "statistic-field_by_time-selectbox_title": "--- Chọn thuộc tính thời gian ---",
-    "statistic-field_by_time-selectbox_title-all": "--- Tất cả thuộc tính thời gian ---",
     "statistic-range_by_time-selectbox_title": "--- Chọn mốc thời gian ---",
-    "statistic-range_by_time-selectbox_title-all": "--- Tất cả mốc thời gian ---",
     "statistic-type-object-certificate": "Loại đối tượng cấp phép",
     "statistic-select-type-object-certificate": "--- Chọn đối tượng cấp phép ---",
     "statistic-range_by_time-d2d": "Từ ngày đến ngày",
@@ -1737,7 +1727,6 @@
     "statistic-range_by_time-quarter_name": "Quý",
     "statistic-range_by_zone": "Theo khu vực",
     "statistic-range_by_zone-district": "--- Chọn Quận/Huyện/Thành Phố ---",
-    "statistic-range_by_zone-district-all": "--- Tất cả Quận/Huyện/Thành Phố ---",
     "statistic-range_by_department": "--- Chọn phòng ban ---",
     "statistic-profile-license": "Hồ sơ giấy phép",
     "statistic-profile": "Hồ sơ",
@@ -1912,7 +1901,6 @@
     "search-widget-attributes": "Thuộc tính",
     "search-widget-spatial": "Không gian",
     "search-widget-selectbox_title": "--- Chọn lớp dữ liệu ---",
-    "search-widget-selectbox_title_enterprise": "--- Chọn doanh nghiệp ---",
     "search-widget-selectbox_title-industrial-park": "--- Chọn khu công nghiệp ---",
     "search-widget-selectbox_title-industrial-cluster": "--- Chọn cụm công nghiệp ---",
     "search-widget-selectbox_title-department": "--- Chọn phòng ban ---",
@@ -2661,7 +2649,6 @@
     "category-legal-document-replace-doc": "Văn bản được thay thế",
     "category-legal-document-replace-doc-select": "--- Chọn văn bản được thay thế ---",
     "category-import-excel": "Nhập excel",
-    "category-export-excel": "Xuất excel",
 
     "category-promulgate-agency-title": "Cơ quan ban hành văn bản",
     "category-promulgate-agency-create-title": "Tạo mới cơ quan ban hành văn bản",
@@ -4444,7 +4431,5 @@
     "customer":"Khách hàng",
     "tax_code":"Mã số thuế",
 
-    "button-data_management_license-history": "Lịch sử cấp phép",
-    "LOCAL_decription": "Báo cáo địa phương",
-    "EGOV_decription": "Báo cáo chính phủ"
+    "button-data_management_license-history": "Lịch sử cấp phép"
 }

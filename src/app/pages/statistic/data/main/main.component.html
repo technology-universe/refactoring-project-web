@@ -31,7 +31,7 @@
                             <select #selectCriterion class="form-control custom-select mb-0"
                                 [attr.disabled]="selectionDataId ? null : true" (change)="onChangeCriterion($event)"
                                 [(ngModel)]="selectionCriterionId" [title]="selectCriterion.selectedIndex > -1 ? selectCriterion.options[selectCriterion.selectedIndex].text : ''">
-                                <option class="title" value=null>{{'global_all' | translate}}</option>
+                                <option class="title" value=null>{{'statistic-select-criterion' | translate}}</option>
                                 <option *ngFor="let item of listCriterion" value="{{item.code}}" title="{{item.name}}">{{item.name}}</option>
                             </select>
                         </div>
@@ -41,7 +41,7 @@
                                 <h6>{{"statistic-range_by_time" | translate }}</h6>
                                 <select #selectRangeByTime class="form-control custom-select" (change)="onChangeRangeByTime($event)"
                                     [(ngModel)]="statisticByTimeId" [disabled]="isDisabledTime() || isBNHStatistic()" [title]="selectRangeByTime.selectedIndex > -1 ? selectRangeByTime.options[selectRangeByTime.selectedIndex].text : ''">
-                                    <option class="title" value="null">{{'statistic-range_by_time-selectbox_title-all'|
+                                    <option class="title" value="null">{{'statistic-range_by_time-selectbox_title'|
                                         translate}}</option>
                                     <option value="Date2Date">{{'statistic-range_by_time-d2d' | translate}}</option>
                                     <option value="Month">{{'statistic-range_by_time-month' | translate}}</option>
@@ -160,15 +160,16 @@
                                 <select #selectDistrict style="margin-bottom: 0.63rem;" class="form-control custom-select"
                                     (change)="onChangeDistrict($event)" [(ngModel)]="selectionDistrict"
                                     [disabled]="isDisabledZone()" [title]="selectDistrict.selectedIndex > -1 ? selectDistrict.options[selectDistrict.selectedIndex].text : ''">
-                                    <option class="title" value=null>{{'global_all' | translate}}
+                                    <option class="title" value=null>{{'statistic-range_by_zone-district' | translate}}
                                     </option>
+                                    <option value="all">{{'statistic-range-all' | translate}}</option>
                                     <option *ngFor="let item of districtName " value="{{item.code}}">{{item.name}}
                                     </option>
                                 </select>
                                 <select #selectWard class="custom-select form-control mb-0"
                                     [attr.disabled]="(selectionDistrict==null || selectionDistrict == 'all') ? true : null"
                                     (change)="onChangeWard($event)" [(ngModel)]="selectionWard" [title]="selectWard.selectedIndex > -1 ? selectWard.options[selectWard.selectedIndex].text : ''">
-                                    <option value=null>{{'global_all' | translate}}</option>
+                                    <option value=null>{{'statistic-range_by_zone-ward-all' | translate}}</option>
                                     <option *ngFor="let item of wardNames" value="{{item.code}}">{{item.name}}</option>
                                 </select>
                             </div>

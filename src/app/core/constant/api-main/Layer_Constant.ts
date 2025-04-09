@@ -4,8 +4,6 @@ export const LayerConstant = {
     LAYER_GET_LIST_DATA_BY_CODE: '{layer_code}/{layer_subCode}?code={code}',
     LAYER_GET_LIST_DATA_BY_GROUP_CODE: '{layer_code}/{layer_subCode}/groupByCode?code={code}&searchKey={searchKey}',
     LAYER_GET_LIST_PAGING_DATA: '{layer_code}/{layer_subCode}/listPaging?pageIndex={page}&sortOrder={sort}&sortBy={sortBy}&searchKey={searchKey}&es=0',
-    LAYER_GET_LIST_PAGING_DATA_SYS_PARAM: '{layer_code}/{layer_subCode}/listPaging?pageIndex={page}&sortOrder={sort}&sortBy={sortBy}&searchKey={searchKey}&es=0&groupByField={groupByField}',
-    LAYER_GET_LIST_DATA_SYS_PARAM: '{layer_code}/{layer_subCode}?groupByField={groupByField}',
     LAYER_GET_LIST_PAGING_DATA_FROM_TO: '{layer_code}/{layer_subCode}/listPaging?pageIndex={page}&sortOrder={sort}&sortBy={sortBy}&fromDate={fromDate}&toDate={toDate}&searchKey={searchKey}&es=0',
     LAYER_GET_LIST_PAGING_DATA_BY_CODE: '{layer_code}/{layer_subCode}/listPaging?code={code}&pageIndex={page}&sortOrder={sort}&sortBy={sortBy}&searchKey={searchKey}&es=0',
     LAYER_DETAIL_DATA: '{layer_code}/{layer_subCode}/{data_id}',
@@ -24,7 +22,6 @@ export const LayerConstant = {
     ENTERPRISE_DPI_GET_DETAIL_BY_ID: 'EnterprisesDPI/{id}',
     ENTERPRISE_DPI_AUTO_GROUPING: 'EnterprisesDPI/Grouping',
     ENTERPRISE_DPI_LIST_PAGING: 'EnterprisesDPI/listPaging?pageIndex={page}&sortOrder={sort}&sortBy={sortBy}&searchKey={searchKey}&minCharterCapital={minCharterCapital}&maxCharterCapital={maxCharterCapital}&typeCode={typeCode}&nationalityCode={nationalityCode}&mainSectorCode={mainSectorCode}&supportIndustryId={supportIndustryId}&group1={group1}&group2={group2}',
-    ENTERPRISE_DPI_LIST_PAGING_MIN: 'EnterprisesDPI/listPaging/min?pageIndex={page}&sortOrder={sort}&sortBy={sortBy}&searchKey={searchKey}',
     ENTERPRISE_DPI_EXPORT_EXCEL: 'EnterprisesDPI/exportExcel?searchKey={searchKey}&minCharterCapital={minCharterCapital}&maxCharterCapital={maxCharterCapital}&typeCode={typeCode}&nationalityCode={nationalityCode}&mainSectorCode={mainSectorCode}&supportIndustryId={supportIndustryId}&group1={group1}&group2={group2}',
 
     FIELDS_GET_DROPDOWN: '{code}/{parent_id}',
@@ -92,7 +89,6 @@ export const LayerConstant = {
     OBJ_TYPE_GET_LIST_BY_OBJ_CLASSS: "ObjType/byObjClass/{objClass}?searchKey={searchKey}",
     GET_LIST_SAMPLE_CERTIFICATE:"ManageCertSample",
     IMPORT_CERT_SAMPLE: "ManageCertSample/import",
-    UPDATE_REPORT_SAMPLE: "ManagementFileReport/{id}",
 
     MENU_CRUD: "menu",
     MENU_ACTIVE: "menu/hide",

@@ -42,11 +42,6 @@ export class AuthService {
     private _toastrService: ToastrService,
     private _translateService: TranslateService
   ) {}
-  getSysParamNoAuth(code: string) {
-    let url = this.systemApiUrl.concat(Constant.GET_SYS_PARAM_NO_AUTH)
-                             .replace("{code}", code)                                 
-    return this._httpClient.get(url);
-  }
 
   getAppDownloadURL() {
     const results = {
@@ -112,11 +107,7 @@ export class AuthService {
     const isAdmin = role === RoleType.Admin || role === RoleType.SuperAdmin;
     return isAdmin;
   }
-  isSuperAdmin(): boolean{
-    const role = this.userDetail?.role?.code;
-    const iSuperAdmin = role === RoleType.SuperAdmin;
-    return iSuperAdmin;
-  }
+
   isEnt(): boolean {
     const role = this.userDetail?.role?.code;
     const isEnt = role === RoleType.Enterprise;

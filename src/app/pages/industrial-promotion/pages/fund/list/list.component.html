@@ -52,55 +52,62 @@
     <div class="col-12 pt-0 pb-0">
       <div class="table-responsive">
         <perfect-scrollbar [config]="scrollbarConfig" style="height: 300px">
-          <table class="table table-hover fixed-width table-bordered" *ngIf="totalData > 0">
+          <table class="table table-hover fixed-width" *ngIf="totalData > 0">
             <thead class="table-light header-table-fix">
               <tr class="text-center">
-                <th class="action-col middle-vertical separator" rowspan="2">
+                <th class="action-col middle-vertical">
                   {{ 'global_action' | translate }}
                 </th>
-                <ng-container *ngFor="let objField of listObjFields | removeGuidField">
-                  <th class="middle-vertical separator" 
-                      [attr.colspan]="objField.children.length > 0 ? objField.children.length : null" 
-                      [attr.rowspan]="objField.children.length === 0 ? 2 : null">
-                    {{ objField.name }}
-                  </th>
-                </ng-container>
-              </tr>
-              <tr class="text-center" *ngIf="hasChildren()">
-                <ng-container *ngFor="let objField of listObjFields | removeGuidField">
-                  <ng-container *ngIf="objField.children.length > 0">
-                    <th *ngFor="let child of objField.children" class="middle-vertical separator">
-                      {{ child.displayName }}
-                    </th>
-                  </ng-container>
-                </ng-container>
+                <th
+                  *ngFor="let objField of listObjFields | removeGuidField"
+                  class="middle-vertical"
+                >
+                  {{ objField.name }}
+                </th>
               </tr>
             </thead>
             <tbody *ngIf="showingData.length > 0">
               <tr *ngFor="let data of showingData" class="text-center">
                 <td class="text-center">
-                  <button class="btn btn-action" title="{{ 'global_detail' | translate }}" (click)="handleOpenDetailModal(data.id, data)">
+                  <button
+                    class="btn btn-action"
+                    title="{{ 'global_detail' | translate }}"
+                    (click)="handleOpenDetailModal(data.id, data)"
+                  >
                     <span class="mdi mdi-eye text-success"></span>
                   </button>
-                  <button class="btn btn-action" title="{{ 'global_edit' | translate }}" (click)="handleOpenEditModal(data.id, data)">
+                  <button
+                    class="btn btn-action"
+                    title="{{ 'global_edit' | translate }}"
+                    (click)="handleOpenEditModal(data.id, data)"
+                  >
                     <span class="mdi mdi-pencil text-primary"></span>
                   </button>
-                  <button class="btn btn-action" title="{{ 'global_delete' | translate }}" (click)="handleOpenDeleteModal(data.id)">
+                  <button
+                    class="btn btn-action"
+                    title="{{ 'global_delete' | translate }}"
+                    (click)="handleOpenDeleteModal(data.id)"
+                  >
                     <span class="mdi mdi-delete text-danger"></span>
                   </button>
                 </td>
-                <ng-container *ngFor="let objField of listObjFields | removeGuidField">
-                  <ng-container *ngIf="objField.children.length > 0">
-                    <td *ngFor="let child of objField.children">
-                      <app-content-view [objField]="child" [data]="data"></app-content-view>
-                    </td>
-                  </ng-container>
-                  <ng-container *ngIf="objField.children.length === 0">
-                    <td>
-                      <app-content-view [objField]="objField" [data]="data"></app-content-view>
-                    </td>
-                  </ng-container>
-                </ng-container>
+                <td
+                  [ngClass]="{
+                    'text-left': ![
+                      'int',
+                      'long',
+                      'double',
+                      'float',
+                      'decimal'
+                    ].includes(objField.dataType)
+                  }"
+                  *ngFor="let objField of listObjFields | removeGuidField"
+                >
+                  <app-content-view
+                    [objField]="objField"
+                    [data]="data"
+                  ></app-content-view>
+                </td>
               </tr>
             </tbody>
           </table>

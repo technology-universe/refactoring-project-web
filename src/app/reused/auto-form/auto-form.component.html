@@ -2,7 +2,7 @@
 <ng-container *ngFor="let item of data | keyvalue: orderBySeqNumber">
     <ng-container *ngIf="item.value && !item?.value?.parentMeasureCmbUI?.isMeasureUnit && item.value.componentUi">
         <div [hidden]="!checkConstraintFieldByAnother(item.value.parentCode, item.value.parentCondition)" [ngClass]="{'pl-2': numberOfColumns > 1, 'pr-2': numberOfColumns > 1}" [class]="numberOfColumns > 1 ? 'col-' + (12 / numberOfColumns) : ''">
-            <div *ngIf="isCreatePage || (!isCreatePage && item.key.toLowerCase() !== 'code')" class="h-100 row popup-row align-items-center align-content-end">
+            <div *ngIf="isCreatePage || (!isCreatePage && (item.key != 'Code' || item.key != 'code'))" class="h-100 row popup-row align-items-center align-content-end">
                 <div class="w-100 p-1 pt-1" [ngClass]="{'col-3': numberOfColumns === 1}">
                     <span class="popup-content-title font-weight-bold">{{item.value.name}}</span><span *ngIf="item.value.required === 1 || item.value.required === 3" class="text-danger"> *</span>: 
                     <span *ngIf="item.value.componentUi ==='GeoPoint'" class="mdi mdi-map-marker-check text-info geo-point" (click)="onClick()" title="{{ 'global_locate-coord' | translate }}"></span>

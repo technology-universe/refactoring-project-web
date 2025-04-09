@@ -1,8 +1,6 @@
 import {
   Component,
-  ElementRef,
   EventEmitter,
-  HostListener,
   Input,
   OnInit,
   Output,
@@ -15,8 +13,6 @@ import { FilesUploadModelV2 } from '../shared/models/reused.model';
 import { ToastrService } from 'ngx-toastr';
 import { ImportService } from '@app/core/services/import/import.service';
 import { ApiReturnModel } from '@app/shared/models/global.model';
-import { Basic } from '@app/core/lib/basic';
-import { ExportService } from '@app/core/services/export/export.service';
 
 @Component({
   selector: 'app-import-addon',
@@ -30,14 +26,10 @@ export class ImportAddOnComponent implements OnInit {
   _uploadFileModal: FileUploadModalComponent;
   @ViewChild(ExportResultModalComponent)
   private _exportResultModalComponent: ExportResultModalComponent;
-  @ViewChild('dropdownMenu', { static: false }) dropdownMenu!: ElementRef;
-
 
   @Input() fileTypeCode: string = 'DynamicImport';
   @Input() objClassCode: string = '';
   @Input() moduleUrl: string = '';
-  @Input() searchKey: string = '';
-  @Input() code: string = '';
 
   @Output() onImportComplete = new EventEmitter();
 
@@ -52,9 +44,6 @@ export class ImportAddOnComponent implements OnInit {
   fileUpload: File[] = [];
   fileUploaded: FilesUploadModelV2[] = [];
   excelFileData: any;
-  isDropdownOpen = false;
-  dropdownDirection = 'ltr';
-  v1 = "V1"
 
   //#endregion
 
@@ -62,8 +51,7 @@ export class ImportAddOnComponent implements OnInit {
 
   constructor(
     private _toastrService: ToastrService,
-    private _importService: ImportService,
-    private _exportService: ExportService,
+    private _importService: ImportService
   ) {}
 
   //#endregion
@@ -77,38 +65,9 @@ export class ImportAddOnComponent implements OnInit {
   //#endregion
 
   //#region Event
-  toggleDropdown() {
-    this.isDropdownOpen = !this.isDropdownOpen;
-    if (this.isDropdownOpen) {
-      setTimeout(() => this.adjustDropdownPosition(), 0); 
-    }
-  }
 
-  adjustDropdownPosition() {
-    const menu = this.dropdownMenu.nativeElement as HTMLElement;
-    const rect = menu.getBoundingClientRect();
-    const viewportWidth = window.innerWidth;
-
-    if (rect.right > viewportWidth) {
-      this.dropdownDirection = 'rtl'; 
-    } else {
-      this.dropdownDirection = 'ltr'; 
-    }
-  }
-  @HostListener('document:click', ['$event'])
-  onDocumentClick(event: MouseEvent) {
-    const target = event.target as HTMLElement;
-    const dropdownToggle = (event.target as HTMLElement).closest('.dropdown-toggle');
-    const dropdownMenu = this.dropdownMenu?.nativeElement.contains(target);
-
-    // Nếu nhấp ngoài dropdown và modal, đóng dropdown
-    if (!dropdownToggle && !dropdownMenu) {
-      
-      this.isDropdownOpen = false;
-    }
-  }
-  handleExportExcel($event) {
-    this._exportExcel(this.objClassCode, this.moduleUrl, this.searchKey, this.code);
+  handleExportExcelTemplate($event) {
+    this.downloadSampleFile();
   }
 
   handleOpenImportExcelModal($event) {
@@ -166,6 +125,15 @@ export class ImportAddOnComponent implements OnInit {
       );
   }
 
+  downloadSampleFile() {
+    const fileName = `ExcelTemplate_${this.objClassCode}`;
+    const url = `assets/file/ExcelImport_New/ExcelTemplate_${this.objClassCode}.xlsx`;
+    const link = document.createElement('a');
+    link.download = fileName;
+    link.href = url;
+    link.click();
+  }
+
   readChooseFile() {
     const file = this.fileUpload?.[0];
     if (!file) return;
@@ -183,15 +151,6 @@ export class ImportAddOnComponent implements OnInit {
       // this.excelFileData.shift();
     };
   }
-  private _exportExcel(objClassCode: string, moduleUrl: string, searchKey: string, code: string) {
-      this._exportService.exportExcel(objClassCode,moduleUrl,searchKey,code).subscribe(
-        (rs) => {
-          Basic.exportExcel(rs, objClassCode);
-        },
-        (error) => {
-          this._toastrService.error(error.message);
-        }
-      );
-    }
+
   //#endregion
 }

@@ -25,7 +25,6 @@ import VectorSource from 'ol/source/Vector';
 import VectorLayer from 'ol/layer/Vector';
 import { Map, Overlay, View, Geolocation, Feature } from 'ol';
 import { Circle, Geometry, MultiPolygon, Point, Polygon } from 'ol/geom';
-import { environment } from '@env/environment';
 @Component({
   selector: 'app-industrial-cluster-ent',
   templateUrl: './industrial-cluster-ent.component.html',
@@ -56,8 +55,6 @@ export class ICEComponent implements OnInit {
   sort: string = "desc";
   sortBy: string = "createdAt";
 
-  environment = environment;
-
   notShowingFieldHeader: string[] = [...PopupConfig.notShowingExtendedIndustrialCluster];
 
   private _dataLayer: Tile<TileSource>;
@@ -65,7 +62,7 @@ export class ICEComponent implements OnInit {
   @ViewChild(MapModalComponent) _mapModal: MapModalComponent;
   @ViewChild(ChildsComponent) _childsMngModal: ChildsComponent;
   @ViewChild(ConfirmModalComponent) _deleteModal: ConfirmModalComponent;
-
+  
   title: string;
   subTitle: string;
   modalType: string;
@@ -80,11 +77,11 @@ export class ICEComponent implements OnInit {
   private _singleHighlightLayer: VectorLayer<VectorSource>;
 
   constructor(
-    private pubSubService: PubSubService,private mapService: MapService,
-    private searchService: SearchService,private extendedDataService: ExtendedDataService,
-    private authService: AuthService, private routerService: Router, private activatedRoute: ActivatedRoute,
-    public toast: ToastrService, public basicService: BasicService, public translate: TranslateService,
-    private userPermService: UserPermissionService) {
+    private pubSubService: PubSubService,private mapService: MapService, 
+    private searchService: SearchService,private extendedDataService: ExtendedDataService, 
+    private authService: AuthService, private routerService: Router, private activatedRoute: ActivatedRoute, 
+    public toast: ToastrService, public basicService: BasicService, public translate: TranslateService, 
+    private userPermService: UserPermissionService) { 
       this.activatedRoute.queryParams.subscribe(data => {
         this.page = data.page ? parseInt(data.page) : 1;
         this.searchKey = data.searchKey ? data.searchKey : "";
@@ -226,7 +223,7 @@ export class ICEComponent implements OnInit {
         this.toast.error(error.message);
       })
     }
-
+    
   }
 
   changeUrl(){
@@ -236,7 +233,7 @@ export class ICEComponent implements OnInit {
       sortBy: this.sortBy,
       searchKey: this.searchKey
     });
-
+      
   }
 
   back(){
@@ -274,10 +271,10 @@ export class ICEComponent implements OnInit {
     if (obj instanceof Object) {
       return obj.name;
     }
-    if(obj && header.dataType && header.dataType.toLowerCase().includes('date')){
+    if(obj && header.dataType && header.dataType.toLowerCase().includes('date')){  
       return Basic.formatDateTime(obj);
     }
-    return obj;
+    return obj; 
   }
 
   returnStatus(header: any, data:any){
@@ -368,9 +365,9 @@ export class ICEComponent implements OnInit {
   }
 
   onActionSuccess(){
-
+    
   }
   //#endregion
 
-
+ 
 }

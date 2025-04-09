@@ -53,21 +53,9 @@
               <div class="col-xl-7">
                 <div class="p-4 h-100 content-wrapper">
                   <div class="intro">
-                    <p class="title"
-                       [title]="layer.name.length > 60 ? layer.name : ''">
-                      {{ layer.name }}
-                    </p>
-                  
-                    <p class="sub-title"
-                       [title]="layer.decription?.length > 100 ? layer.decription : layer.nameEn">
-                      <ng-container *ngIf="layer.decription; else showNameEn">
-                        ({{ layer.decription }})
-                      </ng-container>
-                      <ng-template #showNameEn>
-                        {{ layer.nameEn }}
-                      </ng-template>
-                    </p>
-                  </div>                  
+                    <p class="title">{{ layer.name }}</p>
+                    <p class="sub-title">{{ layer.nameEn }}</p>
+                  </div>
                   <div class="mt-4 view-detail">
                     <label
                       class="badge badge-pill badge-bg-primary"
@@ -107,20 +95,8 @@
               <div class="col-xl-7">
                 <div class="p-4 h-100 content-wrapper">
                   <div class="intro">
-                    <p class="title"
-                       [title]="layer.name.length > 60 ? layer.name : ''">
-                      {{ layer.name }}
-                    </p>
-                  
-                    <p class="sub-title"
-                       [title]="layer.decription?.length > 100 ? layer.decription : layer.nameEn">
-                      <ng-container *ngIf="layer.decription; else showNameEn">
-                        ({{ layer.decription }})
-                      </ng-container>
-                      <ng-template #showNameEn>
-                        {{ layer.nameEn }}
-                      </ng-template>
-                    </p>
+                    <p class="title">{{ layer.name }}</p>
+                    <p class="sub-title">{{ layer.nameEn }}</p>
                   </div>
                   <div class="mt-4 view-detail">
                     <label

@@ -17,7 +17,7 @@ import { AdmstrProcedService } from '../../shared/services/admstr-proced.service
 import { AdmstrProcedModel } from '../../shared/models/admstr-proced.model';
 import { formatDate } from '@angular/common';
 import { PerfectScrollbarConfigInterface } from 'ngx-perfect-scrollbar';
-import { environment } from '@env/environment';
+
 @Component({
     selector: 'app-attached-file-type',
     templateUrl: './attached-file-type.component.html',
@@ -42,8 +42,6 @@ export class AttachedFileTypeComponent implements OnInit {
     modalSize: string
     isHide: boolean = true
     isSearch: boolean = false;
-    environment = environment;
-    attachedFileType = "AttachedFileType"
     lgspList: any
 
     //

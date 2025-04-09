@@ -7,7 +7,6 @@
                         <searchbox [id]='"searchDocumentType"' [value]="searchKey" (onSearch)="search($event)"></searchbox>
                     </div>
                 </form>
-                <app-category-export-excel *ngIf="isAdmin()" [objClassCode]="administrativeDocumentType" [moduleUrl]="environment.CAT_API_URL" [searchKey] = "searchKey"></app-category-export-excel>
             </div>
         </div>
     </div>

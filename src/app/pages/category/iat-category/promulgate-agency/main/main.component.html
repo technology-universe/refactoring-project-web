@@ -10,11 +10,11 @@
                 <button class="btn btn-primary btnHeader" *ngIf="checkPermission(currentObjClass, _permissionCreateType)" (click)="create()"><em class="mdi mdi-plus"></em>
                     {{"global_create" |
                     translate}}</button>
-                <app-import-addon [objClassCode]="objClass" [moduleUrl]="environment.CAT_API_URL" (onImportComplete)="loadData(sortBy, sortOrder, searchKey)" [searchKey]="searchKey"></app-import-addon>
+                <app-import-addon [objClassCode]="objClass" [moduleUrl]="environment.CAT_API_URL" (onImportComplete)="loadData(sortBy, sortOrder, searchKey)"></app-import-addon>
             </div>
         </div>
     </div>
-
+    
     <div class="row mt-4">
         <div class="col-12 text-right">
             <span class="badge---badge-success"><strong class="font-8">{{'global_amount' | translate }} : {{listAgencys.length}}</strong></span>

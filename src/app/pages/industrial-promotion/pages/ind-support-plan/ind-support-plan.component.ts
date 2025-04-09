@@ -1,4 +1,4 @@
-import { ChangeDetectorRef, Component, ElementRef, OnInit, ViewChild } from '@angular/core';
+import { Component, OnInit, ViewChild } from '@angular/core';
 import { PerfectScrollbarConfigInterface } from 'ngx-perfect-scrollbar';
 import { LayerFieldsModel, LayerListModel } from '@shared/models/layerlist.model';
 import { ActivatedRoute, Router } from "@angular/router";
@@ -25,7 +25,7 @@ export class IndSupportPlanComponent implements OnInit {
   currentMenuRoute: string = Basic.getLocationPathName();
   extendedCode: string = this.currentMenuRoute.replace("/industrial-promotion/", "");
   showingData: any[] = [];
-  showingFields : any[] = ['year', 'content', 'criteria','estimatedLocalSupportBudget', 'estimatedNationalSupportBudget', 'mainProduct'];
+  showingFields : any[] = ['year','estimatedLocalSupportBudget', 'estimatedNationalSupportBudget', 'mainProduct', 'content', 'criteria'];
   totalData: number = 0;
 
   scrollbarConfig: PerfectScrollbarConfigInterface = { suppressScrollX: false };
@@ -38,20 +38,13 @@ export class IndSupportPlanComponent implements OnInit {
   //sort
   sort: string = "desc";
   sortBy: string = "createdAt";
-  years: any[] = [];
-  selectedYear: any;
 
   @ViewChild(ConfirmModalComponent) _deleteModal: ConfirmModalComponent;
-  @ViewChild('descriptionText', { static: false }) descriptionText!: ElementRef<HTMLSpanElement>;
-
   title: string;
   subTitle: string;
   modalType: string;
   environment = environment;
-  isExpanded = false;
-  showMore = false;
-  hasOverflow = false; 
-  
+
   _permissionViewType: PermissionType = PermissionType.view;
   _permissionUpdateType: PermissionType = PermissionType.update;
   _permissionCreateType: PermissionType = PermissionType.create;
@@ -65,8 +58,7 @@ export class IndSupportPlanComponent implements OnInit {
     private userPermService: UserPermissionService,
     public toast: ToastrService,
     public basicService: BasicService,
-    public translate: TranslateService,
-    private cdr: ChangeDetectorRef,
+    public translate: TranslateService
   ) {
     this.activatedRoute.queryParams.subscribe(data => {
       this.page = data.page ? parseInt(data.page) : 1;
@@ -77,40 +69,11 @@ export class IndSupportPlanComponent implements OnInit {
   }
 
   ngOnInit(): void {
-    const year = new Date().getFullYear() + 1;
-    for (let index = 2000; index < year; index++) {
-      const name = index.toString();
-      this.years.unshift({ id: name, name: name });
-    }
-    // this.years = this._basicService.getYearsList(false);
-    this.selectedYear = this.years?.[0];
     this.loadObjClassData();
     this.loadObjFieldsData();
     this.loadData(this.extendedCode, this.page, this.sort, this.sortBy, this.searchKey);
   }
-  ngAfterViewInit() {
-    this.checkOverflow();
-  }
 
-  checkOverflow() {
-    const checkElement = () => {
-      if (this.descriptionText?.nativeElement && this.currentLayer?.decription) {
-        const element = this.descriptionText.nativeElement;
-        if (!this.isExpanded) {
-          this.hasOverflow = element.scrollHeight > element.clientHeight;
-        }
-        this.showMore = this.hasOverflow;
-        this.cdr.detectChanges();
-      } else {
-        setTimeout(checkElement, 100);
-      }
-    };
-    setTimeout(checkElement, 0);
-  }
-
-  toggleExpand() {
-    this.isExpanded = !this.isExpanded;
-  }
   checkPermission(objClass: LayerListModel, type: PermissionType) {
     return this.userPermService.checkPermission(objClass, type)
   }
@@ -141,9 +104,9 @@ export class IndSupportPlanComponent implements OnInit {
     })
   }
 
-  loadData(layerCode: string, page: number, sort: string, sortBy: string, searchKey: string, queryParams: {[key: string]: any} = null) {
+  loadData(layerCode: string, page: number, sort: string, sortBy: string, searchKey: string) {
     this.isShowLoading = true;
-    this.extendedDataService.getListPaging(layerCode, page, sort, sortBy, searchKey, { ...queryParams, year: this.selectedYear.name }).subscribe(rs => {
+    this.extendedDataService.getListPaging(layerCode, page, sort, sortBy, searchKey).subscribe(rs => {
       this.isShowLoading = false;
       let result = rs as ApiReturnModel;
       if (result.code === 0) {
@@ -187,10 +150,6 @@ export class IndSupportPlanComponent implements OnInit {
 
   back() {
     this.routerService.navigate([`/industrial-promotion/${this.extendedCode}`], { queryParams: {} });
-  }
-  handleChangeYear($event) {
-    this.selectedYear = $event;
-    this.loadData(this.extendedCode, this.page, this.sort, this.sortBy, this.searchKey);
   }
 
   formatDateTime(datetime: string) {

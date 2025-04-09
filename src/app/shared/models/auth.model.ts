@@ -24,7 +24,6 @@ export class LoginSuccessDataModel {
     accessToken: string;
     user: UserDataModel;
     tokenSSO?: TokenSSOModel;
-    isRemind: boolean;
 }
 
 export class ResetPassModel {

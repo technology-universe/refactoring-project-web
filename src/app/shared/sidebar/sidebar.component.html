@@ -185,8 +185,8 @@
             <div *ngIf="data.child.length == 0">
               <li
                 class="nav-item"
-                *ngIf="(isAdmin || (!isAdmin && !data.isAdmin)) && (data.level !== 0 || (data.level === 0 && isSuperAdmin))" 
-                 [ngClass]="{
+                *ngIf="isAdmin || (!isAdmin && !data.isAdmin)"
+                [ngClass]="{
                   active: activeRouterLink(data, 1)
                 }"
               >
@@ -199,7 +199,7 @@
             <div *ngIf="data.child.length > 0">
               <li
                 class="nav-item"
-                *ngIf="(isAdmin || (!isAdmin && !data.isAdmin)) && (data.level !== 0 || (data.level === 0 && isSuperAdmin))"
+                *ngIf="isAdmin || (!isAdmin && !data.isAdmin)"
                 [ngClass]="{
                   active: activeRouterLink(data, 1)
                 }"
@@ -261,7 +261,7 @@
             <div *ngIf="data.child.length == 0">
               <li
                 class="nav-item"
-                *ngIf="(isAdmin || (!isAdmin && !data.isAdmin)) && (data.level !== 0 || (data.level === 0 && isSuperAdmin))"
+                *ngIf="isAdmin || (!isAdmin && !data.isAdmin)"
                 [ngClass]="{
                   active: activeRouterLink(data, 1)
                 }"
@@ -275,7 +275,7 @@
             <div *ngIf="data.child.length > 0">
               <li
                 class="nav-item"
-                *ngIf="(isAdmin || (!isAdmin && !data.isAdmin)) && (data.level !== 0 || (data.level === 0 && isSuperAdmin))"
+                *ngIf="isAdmin || (!isAdmin && !data.isAdmin)"
                 [ngClass]="{
                   active: activeRouterLink(data, 1),
                   'hover-open': hoverName == data.name

@@ -5,10 +5,7 @@ export const Constant = {
     AUTH_LOGOUT: 'logout?uid={user_id}&deid={device_id}',
     AUTH_TOKEN_VALIDATE: 'validateToken',
     AUTH_USER_PERMISSION: 'permission/byUserId',
-
     AUTH_REGISTER: 'register/enterprise',
-    GET_SYS_PARAM_NO_AUTH: 'SysParam/byConditionNoAuth?code={code}&catParameterCode=THAMSO_DOMAIN',
-    GET_SYS_PARAM: 'SysParam/byCondition?code={code}&catParameterCode=THAMSO_DOMAIN',
     //BP PERMISSION FOR USER
     GET_BP_PERMISSON: 'PBBaseStepUser?sortBy=seqNum&sortOrder=asc&userId={userId}',
     GET_BP_PERMISSON_BY_BASE_STEP: 'PBBaseStepUser?sortBy=seqNum&sortOrder=asc&baseStepId={baseStepId}',

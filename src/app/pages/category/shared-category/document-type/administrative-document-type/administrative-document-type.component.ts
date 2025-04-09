@@ -12,7 +12,7 @@ import { LgspService } from '@app/pages/category/shared/services/lgsp.service';
 import { TranslateService } from '@ngx-translate/core';
 import { formatDate } from '@angular/common';
 import { PerfectScrollbarConfigInterface } from 'ngx-perfect-scrollbar';
-import { environment } from '@env/environment';
+
 @Component({
     selector: 'app-administrative-document-type',
     templateUrl: './administrative-document-type.component.html',
@@ -35,8 +35,7 @@ export class AdministrativeDocumentTypeComponent implements OnInit {
     title: string;
     subTitle: string;
     modalType: string;
-    environment = environment;
-    administrativeDocumentType = "AdmstrDocType"
+
     lgspList: LgspAdmstrDocType[] = []
     isHide: boolean = true
     //

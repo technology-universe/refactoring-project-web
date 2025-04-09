@@ -8,7 +8,6 @@ export class AutoFormDataModel {
     apiUrl: string;
     seqNumber: number;
     required: number;
-    children: any[];
     parentCode: string;
     parentCondition: string;
     preventEdit: number;

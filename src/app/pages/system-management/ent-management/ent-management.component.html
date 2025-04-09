@@ -1,7 +1,7 @@
 <div class="content-wrapper">
     <div class="page-header">
         <h3 class="page-title text-uppercase">
-            <span class="page-title-icon bg-primary text-white mr-2"><em class="mdi mdi-office-building-outline mdi-18px"></em></span>
+            <span class="page-title-icon bg-primary text-white mr-2"><em class="mdi mdi-office-building-outline mdi-18px"></em></span> 
             {{'sidebar-menu-system_management_enterprise' | translate}}
         </h3>
         <nav class="breadcrumb-nav" aria-label="breadcrumb">
@@ -11,7 +11,7 @@
           </ol>
         </nav>
     </div>
-
+    
     <div class="card full-height">
         <div class="card-body">
             <div class="row">
@@ -22,7 +22,7 @@
                             <searchbox [id]='"searchForEnterpriseManagementId"' [value]="searchKey" (onSearch)="search($event)"></searchbox>
                         </form>
                         <button class="btn btn-primary" (click)="create()"><em class="mdi mdi-plus"></em> {{"global_create" | translate}}</button>
-                        <app-import-addon [objClassCode]="'Enterprise'" [moduleUrl]="environment.SYSTEM_API_URL + 'user/'" (onImportComplete)="loadData(page, sort, sortBy, searchKey)" [searchKey]="searchKey"></app-import-addon>
+                        <app-import-addon [objClassCode]="'Enterprise'" [moduleUrl]="environment.SYSTEM_API_URL + 'user/'" (onImportComplete)="loadData(page, sort, sortBy, searchKey)"></app-import-addon>
                     </div>
                 </div>
             </div>
@@ -53,7 +53,7 @@
                                             <button class="btn btn-action" title="{{'global_detail' | translate}}" (click)="detail(user.id)"><span class="mdi mdi-eye text-success"></span></button>
                                             <button *ngIf="!isLockInformationUser(user)" class="btn btn-action" title="{{'global_edit' | translate}}" (click)="edit(user.id)"><span class="mdi mdi-pencil text-primary"></span></button>
                                             <button class="btn btn-action" title="{{'global_delete' | translate}}" (click)="delete(user.id)"><span class="mdi mdi-delete text-danger"></span></button>
-
+                                            
                                             <span ngbDropdown container="body">
                                                 <button class="btn btn-action" title="{{'global_more' | translate}}" data-boundary="viewport" ngbDropdownToggle><span class="mdi mdi-dots-vertical"></span></button>
                                                 <div class="dropdown-menu dropdown-menu-end navbar-dropdown custom-dropdown" ngbDropdownMenu aria-labelledby="profileDropdown">
@@ -97,24 +97,24 @@
                                         <td *ngIf="user.status && user.status.code === '1'" class="text-center"><label class="badge badge-pill badge-bg-success">{{'user-active' | translate}}</label></td>
                                         <td *ngIf="!user.status || (user.status && user.status.code != '1' && user.status.code != '0')" class="not-found-content"><em>{{'global_no-infor' | translate}}</em></td>
                                     </tr>
-                                </tbody>
+                                </tbody> 
                             </table>
                         </perfect-scrollbar>
                         <div class="mt-2" *ngIf="totalUsers == 0">
                             <em class="not-found-content">{{'global_not-found' | translate}}</em>
-                        </div>
+                        </div>  
                     </div>
                 </div>
             </div>
         </div>
         <div class="card-footer">
             <div *ngIf="totalUsers > 0">
-                <ngb-pagination
+                <ngb-pagination 
                     [(page)]="page" (pageChange)="changePage($event)"
                     [pageSize]="pageSize" [collectionSize]="totalUsers" [boundaryLinks]="true" [maxSize]="5" [rotate]="true" [ellipses]="false"
                     aria-label="Default pagination" class="pagination-rounded d-flex justify-content-end">
-                </ngb-pagination>
-            </div>
+                </ngb-pagination> 
+            </div>  
         </div>
     </div>
 </div>

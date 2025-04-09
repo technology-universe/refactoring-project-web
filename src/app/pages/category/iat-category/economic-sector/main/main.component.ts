@@ -15,7 +15,7 @@ import { AuthService } from '@app/core/services/auth/auth.service';
 import { UserPermissionService } from '@app/core/services/permission/services/user-permission.service';
 import { PermissionType } from '@app/core/services/permission/enums/permission.enum';
 import { ObjClassModel } from '@app/core/services/permission/models/permission.model';
-import { environment } from '@env/environment';
+
 @Component({
     selector: 'app-main',
     templateUrl: './main.component.html',
@@ -32,9 +32,6 @@ export class MainComponent implements OnInit {
     titleSync: string;
     subTitleSync: string;
     modalType: string;
-
-    environment = environment;
-    economicSector = "EconomicSector"
 
     searchKey: string = "";
     sortBy: string = '';

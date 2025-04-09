@@ -34,11 +34,6 @@ export class MapClusterService {
   private readonly MAX_RESOLUTION = !isNaN(Number(environment.MAX_RESOLUTION))
     ? Number(environment.MAX_RESOLUTION)
     : 25;
-  private readonly DEFAULT_DISTANCE_CLUSTER = !isNaN(
-    Number(environment.DEFAULT_DISTANCE_CLUSTER)
-  )
-    ? Number(environment.DEFAULT_DISTANCE_CLUSTER)
-    : 25;
 
   layers: LayerListModel[] = [];
   circleDistanceMultiplier = 1;
@@ -232,7 +227,7 @@ export class MapClusterService {
   clusterSource = new ClusterSource({
     // attributions:
     //   'Data: <a href="https://www.data.gv.at/auftritte/?organisation=stadt-wien">Stadt Wien</a>',
-    distance: this.DEFAULT_DISTANCE_CLUSTER,
+    distance: 100,
     source: this.vectorSource,
   });
 
@@ -270,9 +265,6 @@ export class MapClusterService {
     const url = `${this.GEOSERVER_OWS_API_URL}?service=WFS&version=1.1.0&request=GetFeature&typename=${typeName}&outputFormat=application/json&srsname=${this.PROJCS_NAME}`;
     this.vectorSource.setUrl(url);
     this.vectorSource.refresh();
-    this.clusterSource.setDistance(
-      layerCodes?.length > 1 ? 0 : this.DEFAULT_DISTANCE_CLUSTER
-    );
   }
 
   refreshClusterSource() {

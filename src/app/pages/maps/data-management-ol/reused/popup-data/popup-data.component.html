@@ -636,14 +636,6 @@
   <div class="card-footer text-right" [hidden]="_isMinimizePopup">
     <div class="btn-action-group">
       <button
-        *ngIf="isAdmin"
-        class="btn-action-popup text-info"
-        (click)="handleOpenPopupLogLeft(currentLayer)"
-        title="Lịch sử thay đổi"
-      >
-        <em class="mdi mdi-history"></em>
-      </button>
-      <button
         *ngIf="isShowCertificateLogButton(currentLayer)"
         class="btn-action-popup text-info"
         (click)="handleGoToCertificateLog(currentLayer)"
@@ -700,19 +692,3 @@
   [type]="modalType"
 ></confirm-modal>
 <link-table-mng (onActionLinkTable)="handleActionLinkTable()"></link-table-mng>
-
-<popup-log
-  [position]="'top-right'"
-  [listFieldType]="listFieldType"
-  [title]="'Lịch sử thay đổi'"
-  [currentLayer]="currentLayer"
-></popup-log>
-
-<popup-log-left
-  [position]="'top-right'"
-  [listFieldType]="listFieldType"
-  [title]="'Lịch sử thay đổi'"
-  [currentLayer]="currentLayer"
-  (onMoveToCoordinates)="onMoveToCoordinates.emit($event)"
-  (onClose)="onClosePopupLog.emit($event)"
-></popup-log-left>

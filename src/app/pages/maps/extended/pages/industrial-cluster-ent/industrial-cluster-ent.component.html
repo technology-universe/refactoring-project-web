@@ -43,8 +43,7 @@
                             <searchbox [id]='"searchFairsEvtDomesticId"' [value]="searchKey" (onSearch)="search($event)"></searchbox>
                         </form>
                         <button class="btn btn-primary" *ngIf="checkPermission(objClass, _permissionCreateType)" (click)="create()"><em class="mdi mdi-plus"></em> {{"global_create" | translate}}</button>
-                        <app-import-extended [objClassCode]="extendedCode" [moduleUrl]="environment.ITD_API_URL" (onImportComplete)="loadData(extendedCode, page, sort, sortBy, searchKey)" [searchKey] = "searchKey"></app-import-extended>
-                      </div>
+                    </div>
                 </div>
             </div>
             <div class="row mt-4">
@@ -58,8 +57,8 @@
                                 <thead class="table-light header-table-fix">
                                     <tr class="text-center">
                                         <th class="action-col middle-vertical">{{'global_action' | translate}}</th>
-                                        <th *ngFor="let header of headers" class="middle-vertical">{{header.name}}</th>
-
+                                        <th *ngFor="let header of headers" class="middle-vertical">{{header.name}}</th>                         
+                                        
                                     </tr>
                                 </thead>
                                 <tbody *ngIf="showingData.length > 0">
@@ -69,12 +68,12 @@
                                             <button class="btn btn-action" *ngIf="checkPermission(objClass, _permissionUpdateType)" title="{{'global_edit' | translate}}" (click)="edit(data)"><span class="mdi mdi-pencil text-primary"></span></button>
                                             <button class="btn btn-action" *ngIf="checkPermission(objClass, _permissionDeleteType)" title="{{'global_delete' | translate}}" (click)="delete(data.id)"><span class="mdi mdi-delete text-danger"></span></button>
                                             <button class="btn btn-action" *ngIf="isShowMap && checkPermission(objClass, _permissionViewType)" title="{{'extended-management-view_on_map-title' | translate}}" (click)="viewMap(data)"><span class="mdi mdi-earth text-info"></span></button>
-                                            <button class="btn btn-action" *ngIf="extendedCode ==='IndustrialClusterEnt' && checkPermission(objClass, _permissionViewType)" title="{{'extended-management-cluster_ent_log-title' | translate}}" (click)="viewChild('IndustrialClusterEntLog', data)"><span class="mdi mdi-chart-box text-warning"></span></button>
+                                            <button class="btn btn-action" *ngIf="extendedCode ==='IndustrialClusterEnt' && checkPermission(objClass, _permissionViewType)" title="{{'extended-management-cluster_ent_log-title' | translate}}" (click)="viewChild('IndustrialClusterEntLog', data)"><span class="mdi mdi-chart-box text-warning"></span></button>    
                                         </td>
                                         <td *ngFor="let header of headers">
                                             <ng-container *ngIf="renderValueByHeader(header, data); else elseTemplate">
                                                 <ng-container *ngIf="checkExistStatus(header,data); else elseTemplate1">
-                                                    <label class="badge badge-pill badge-bg-{{returnStatus(header, data).backgroundColor}}"
+                                                    <label class="badge badge-pill badge-bg-{{returnStatus(header, data).backgroundColor}}" 
                                                     [ngStyle]="{'color':returnStatus(header, data).textColor,'background-color':returnStatus(header, data).backgroundColor}">
                                                         {{renderValueByHeader(header, data)}}
                                                     </label>
@@ -86,34 +85,34 @@
                                                     <ng-template #elseTemplate2>
                                                         <p style="font-size:0.975em;" class="mb-1 pl-1">{{renderValueByHeader(header, data)}}</p>
                                                     </ng-template>
-                                                </ng-template>
+                                                </ng-template>  
                                             </ng-container>
                                             <ng-template #elseTemplate>
                                                 <span style="font-size:0.9em;" class="not-found-content mb-1 pl-1">
                                                     <em>{{ "global_no-infor" | translate }}</em>
                                                 </span>
                                             </ng-template>
-                                        </td>
-
+                                        </td> 
+                                       
                                     </tr>
-                                </tbody>
+                                </tbody> 
                             </table>
                         </perfect-scrollbar>
                         <div class="mt-2" *ngIf="totalData == 0">
                             <em class="not-found-content">{{'global_not-found' | translate}}</em>
-                        </div>
+                        </div>  
                     </div>
                 </div>
             </div>
         </div>
         <div class="card-footer pt-0">
             <div *ngIf="totalData > 0">
-                <ngb-pagination
+                <ngb-pagination 
                     [(page)]="page" (pageChange)="changePage($event)"
                     [pageSize]="pageSize" [collectionSize]="totalData" [boundaryLinks]="true" [maxSize]="5" [rotate]="true" [ellipses]="false"
                     aria-label="Default pagination" class="pagination-rounded d-flex justify-content-end">
-                </ngb-pagination>
-            </div>
+                </ngb-pagination> 
+            </div>  
         </div>
     </div>
 </div>

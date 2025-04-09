@@ -7,7 +7,6 @@
                         <searchbox [id]='"searchProcessTime"' [value]="searchKey" (onSearch)="search($event)"></searchbox>
                     </div>
                 </form>
-                <app-category-export-excel *ngIf="isAdmin()" [objClassCode]="processTime" [moduleUrl]="environment.CAT_API_URL" [searchKey] = "searchKey"></app-category-export-excel>
             </div>
         </div>
     </div>

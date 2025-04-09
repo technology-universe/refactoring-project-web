@@ -13,7 +13,7 @@ import { ConfirmSyncModalComponent } from '@app/reused/confirm-sync-modal/confir
 import { AuthService } from '@app/core/services/auth/auth.service';
 import { UserPermissionService } from '@app/core/services/permission/services/user-permission.service';
 import { PerfectScrollbarConfigInterface } from 'ngx-perfect-scrollbar';
-import { environment } from '@env/environment';
+
 @Component({
     selector: 'app-level1',
     templateUrl: './level1.component.html',
@@ -40,8 +40,6 @@ export class Level1Component implements OnInit {
     title: string;
     subTitle: string;
     modalType: string;
-    environment = environment;
-    level1 = "Province"
 
     lgspList: LgspProvince[] = []
     // ẩn nút chi tiết modal

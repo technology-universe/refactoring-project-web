@@ -30,13 +30,8 @@ export class CreateComponent implements OnInit {
   _selectedCodeForCreate: string = "";
   _selectedNameForCreate: string = "";
 
-  _notShowingEditorFields = [
-    ...PopupConfig.notShowingExtendedFieldsSupported,
-    "address",
-    "email",
-    "phonenumber",
-  ];
-  
+  _notShowingEditorFields: string[] = PopupConfig.notShowingExtendedFieldsSupported;
+
   dataId: string = "";
   showingData: SupportedForeignModel = new SupportedForeignModel;
   currentObjFields: LayerFieldsModel[] = [];

@@ -18,8 +18,7 @@ export class LayerListModel {
     id: string;​​
     layerUrl: string;  ​​
     name: string; ​​
-    nameEn: string;  ​
-    decription: string;​
+    nameEn: string;  ​​
     shapeType: string;  ​​
     subCode: string;
     extra: string;
@@ -110,7 +109,6 @@ export class LayerFieldsModel {
     dataType: string;
     id: string;
     name: string;
-    displayName?: string;
     nameEn: string;
     objClassCode: string;
     objClassSubCode: string;
@@ -129,7 +127,6 @@ export class LayerFieldsModel {
     extra: string;
     fieldSize?: number;
     fieldType?: ObjTypeModel;
-    children?: LayerFieldsModel[];
 }
 
 

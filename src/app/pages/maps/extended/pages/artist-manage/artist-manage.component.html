@@ -15,26 +15,14 @@
     <div class="card full-height">
         <div class="card-body">
             <div class="row">
-                <div class="col-8">
-                    <div class="description-wrapper">
-                        <span #descriptionText class="description-text" [ngClass]="{'clamped': !isExpanded}">
-                          {{ currentLayer?.decription || ('global_no-infor' | translate) }}
-                          <span *ngIf="currentLayer?.decription && !isExpanded" class="ellipsis"></span>
-                        </span>
-                        <a href="javascript:void(0)" class="toggle-link" (click)="toggleExpand()" *ngIf="showMore">
-                          {{ isExpanded ? ('global_collapse' | translate) : ('global_learn-more' | translate) }}
-                        </a>
-                      </div>
-                  </div>
-                  <div class="col-4 pt-0 pb-0">
+                <div class="col-12 pt-0 pb-0">
                     <div class="group-right-items row">
                         <span *ngIf="isShowLoading" class="spinner-border spinner-border-sm text-primary mt-2"></span>
                         <form class="app-search mr-2">
                             <searchbox [id]='"searchFairsEvtDomesticId"' [value]="searchKey" (onSearch)="search($event)"></searchbox>
                         </form>
                         <button class="btn btn-primary" *ngIf="checkPermission(currentLayer, _permissionCreateType)" (click)="create()"><em class="mdi mdi-plus"></em> {{"global_create" | translate}}</button>
-                        <app-import-extended [objClassCode]="extendedCode" [moduleUrl]="environment.ITD_API_URL" (onImportComplete)="loadData(extendedCode, page, sort, sortBy, searchKey)" [searchKey] = "searchKey"></app-import-extended>
-                      </div>
+                    </div>
                 </div>
             </div>
             <div class="row mt-4">
@@ -56,7 +44,7 @@
                                         <td class="text-center">
                                             <button class="btn btn-action" *ngIf="checkPermission(currentLayer, _permissionViewType)" title="{{'global_detail' | translate}}" (click)="detail(data.id)"><span class="mdi mdi-eye text-success"></span></button>
                                             <button class="btn btn-action" *ngIf="checkPermission(currentLayer, _permissionUpdateType)" title="{{'global_edit' | translate}}" (click)="edit(data.id)"><span class="mdi mdi-pencil text-primary"></span></button>
-                                            <button class="btn btn-action" *ngIf="checkPermission(currentLayer, _permissionDeleteType)" title="{{'global_delete' | translate}}" (click)="delete(data.id)"><span class="mdi mdi-delete text-danger"></span></button>
+                                            <button class="btn btn-action" *ngIf="checkPermission(currentLayer, _permissionDeleteType)" title="{{'global_delete' | translate}}" (click)="delete(data.id)"><span class="mdi mdi-delete text-danger"></span></button>    
                                         </td>
                                         <td *ngFor="let header of headers">
                                             <ng-container *ngIf="renderValueByHeader(header,data); else elseTemplate">
@@ -69,27 +57,27 @@
                                             </ng-container>
                                             <ng-template #elseTemplate>
                                                 <p style="font-size:0.9em;" class="not-found-content mb-1 pl-3">{{'global_no-infor' | translate}}</p>
-                                            </ng-template>
+                                            </ng-template> 
                                         </td>
                                     </tr>
-                                </tbody>
+                                </tbody> 
                             </table>
                         </perfect-scrollbar>
                         <div class="mt-2" *ngIf="totalData == 0">
                             <em class="not-found-content">{{'global_not-found' | translate}}</em>
-                        </div>
+                        </div>  
                     </div>
                 </div>
             </div>
         </div>
         <div class="card-footer">
             <div class="mt-2" *ngIf="totalData > 0">
-                <ngb-pagination
+                <ngb-pagination 
                     [(page)]="page" (pageChange)="changePage($event)"
                     [pageSize]="pageSize" [collectionSize]="totalData" [boundaryLinks]="true" [maxSize]="5" [rotate]="true" [ellipses]="false"
                     aria-label="Default pagination" class="pt-3 pagination-rounded d-flex justify-content-end">
-                </ngb-pagination>
-            </div>
+                </ngb-pagination> 
+            </div>  
         </div>
     </div>
 </div>

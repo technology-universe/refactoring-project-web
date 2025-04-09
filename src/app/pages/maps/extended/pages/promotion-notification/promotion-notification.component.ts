@@ -17,7 +17,6 @@ import { PermissionType } from '@core/services/permission/enums/permission.enum'
 import { Basic } from '@app/core/lib/basic';
 import '../../../../../core/extensions/string-extension';
 import { DatePipe, DecimalPipe } from '@angular/common';
-import { environment } from '@env/environment';
 
 @Component({
   selector: 'promotion-notification',
@@ -64,8 +63,6 @@ export class PromotionNotificationComponent implements OnInit {
   //sort
   sort: string = 'asc';
   sortBy: string = 'Code';
-
-  environment = environment;
 
   // delete modal
   title: string;

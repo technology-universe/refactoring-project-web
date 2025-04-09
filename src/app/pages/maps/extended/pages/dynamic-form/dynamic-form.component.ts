@@ -13,7 +13,7 @@ import { Basic } from '@app/core/lib/basic';
 import { UserPermissionService } from '@core/services/permission/services/user-permission.service';
 import { PermissionType } from '@core/services/permission/enums/permission.enum';
 import { DynamicService } from '@app/core/services/dynamic/dynamic.service';
-import { ObjClassModel, ObjectFieldModel, ObjFieldDynModel } from '@app/shared/models/main.model';
+import { ObjClassModel, ObjFieldDynModel } from '@app/shared/models/main.model';
 import { tap } from 'rxjs/operators';
 import { combineLatest } from 'rxjs';
 import { FileUploadModalComponent } from '@app/reused/file-upload-modal/file-upload-modal.component';
@@ -53,7 +53,7 @@ export class DynamicFormComponent implements OnInit {
   dynamicParentObjCode: string;
   dynamicObjClassCode: string;
   dynamicObjClass: LayerListModel = new LayerListModel();
-  dynamicObjFields: ObjectFieldModel[] = [];
+  dynamicObjFields: ObjFieldDynModel[] = [];
   showingData: SailorManageModel[] = [];
   totalData: number = 0;
   linkData: ObjClassModel[] = [];

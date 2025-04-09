@@ -1,17 +1,6 @@
 <ng-template #multiUploadFileModal let-modal>
     <div class="modal-header bg-white">
-        <div class="col-3">
-            <h5 class="modal-title">{{ modalTitle | translate}}</h5>
-        </div>
-        <div class="col-5">
-            <button *ngIf="version == 'V1'" type="button" class="btn btn-info p-2" (click)="handleExportExcelTemplateV1($event)">
-            <em class="mdi mdi-file-download"></em> {{ 'global_export_excel_template' | translate }}
-        </button>
-        <button *ngIf="version == 'V2'" type="button" class="btn btn-info p-2" (click)="handleExportExcelTemplateV2($event)">
-            <em class="mdi mdi-file-download"></em> {{ 'global_export_excel_template' | translate }}
-        </button>
-        </div>
-        <div class="col-4"></div>
+        <h5 class="modal-title">{{ modalTitle | translate}}</h5>
         <button type="button" class="close" data-dismiss="modal" aria-label="Close" (click)="close()">
             <span aria-hidden="true">&times;</span>
         </button>

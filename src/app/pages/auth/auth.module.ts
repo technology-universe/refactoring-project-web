@@ -12,7 +12,6 @@ import { NotifyModalComponent } from './forget-password/notify-modal/notify-moda
 import { ReactiveFormsModule } from '@angular/forms';
 import { TranslateModule } from '@ngx-translate/core';
 import { AuthComponent } from './auth.component';
-import { PopupLicenseComponent } from './login/popup-license/popup-license.component';
 
 @NgModule({
   declarations: [
@@ -22,8 +21,6 @@ import { PopupLicenseComponent } from './login/popup-license/popup-license.compo
     ForgetPasswordComponent,
     ResetPasswordComponent,
     NotifyModalComponent,
-    PopupLicenseComponent
-    ,
   ],
   imports: [
     CommonModule,

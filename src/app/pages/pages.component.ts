@@ -197,7 +197,6 @@ export class PagesComponent implements OnInit {
   ngOnInit() {
     // right when the component initializes, start reset state and start watching
     this.reset();
-    document.body?.classList?.remove('sidebar-icon-only');
 
     // Scroll to top after route change
     this._routerService.events.subscribe((evt) => {
@@ -430,7 +429,6 @@ export class PagesComponent implements OnInit {
   convertMenu(array) {
     const result = array.map((element) => {
       const menu = {
-        level: element.level,
         name: element.name,
         routerLink: element.path,
         icon: element.iConUrl,

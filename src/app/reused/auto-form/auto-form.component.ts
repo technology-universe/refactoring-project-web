@@ -4,7 +4,7 @@ import {
   Input,
   Output,
   EventEmitter,
- } from '@angular/core';
+} from '@angular/core';
 import { AutoFormProcess } from '@core/lib/auto-form-process';
 import { AutoFormRegex } from '@core/lib/auto-form-regex';
 import { Basic } from '@core/lib/basic';

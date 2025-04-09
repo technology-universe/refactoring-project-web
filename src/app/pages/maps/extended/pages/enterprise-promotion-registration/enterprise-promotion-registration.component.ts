@@ -1,4 +1,4 @@
-import { ChangeDetectorRef, Component, ElementRef, OnInit, ViewChild } from '@angular/core';
+import { Component, OnInit, ViewChild } from '@angular/core';
 import { PerfectScrollbarConfigInterface } from 'ngx-perfect-scrollbar';
 import {
   LayerFieldsModel,
@@ -17,7 +17,6 @@ import { PermissionType } from '@core/services/permission/enums/permission.enum'
 import { Basic } from '@app/core/lib/basic';
 import '../../../../../core/extensions/string-extension';
 import { DatePipe, DecimalPipe } from '@angular/common';
-import { environment } from '@env/environment';
 
 @Component({
   selector: 'app-enterprise-promotion-registration',
@@ -30,8 +29,6 @@ export class EnterprisePromotionRegistrationComponent implements OnInit {
   //#region Input, Output
 
   @ViewChild(ConfirmModalComponent) _deleteModal: ConfirmModalComponent;
-  @ViewChild('descriptionText', { static: false }) descriptionText!: ElementRef<HTMLSpanElement>;
-
 
   //#endregion
 
@@ -72,11 +69,7 @@ export class EnterprisePromotionRegistrationComponent implements OnInit {
   title: string;
   subTitle: string;
   modalType: string;
-  isExpanded = false;
-  showMore = false;
-  hasOverflow = false; 
 
-  environment = environment;
   //#endregion
 
   //#region Constructor
@@ -90,7 +83,6 @@ export class EnterprisePromotionRegistrationComponent implements OnInit {
     private _basicService: BasicService,
     private _translateService: TranslateService,
     private _userPermService: UserPermissionService,
-    private cdr: ChangeDetectorRef,
   ) {
     this._activatedRoute.queryParams.subscribe((data) => {
       this.page = data.page ? parseInt(data.page) : 1;
@@ -115,29 +107,7 @@ export class EnterprisePromotionRegistrationComponent implements OnInit {
       this.searchKey
     );
   }
-  ngAfterViewInit() {
-    this.checkOverflow();
-  }
 
-  checkOverflow() {
-    const checkElement = () => {
-      if (this.descriptionText?.nativeElement && this.currentLayer?.decription) {
-        const element = this.descriptionText.nativeElement;
-        if (!this.isExpanded) {
-          this.hasOverflow = element.scrollHeight > element.clientHeight;
-        }
-        this.showMore = this.hasOverflow;
-        this.cdr.detectChanges();
-      } else {
-        setTimeout(checkElement, 100);
-      }
-    };
-    setTimeout(checkElement, 0);
-  }
-
-  toggleExpand() {
-    this.isExpanded = !this.isExpanded;
-  }
   //#endregion
 
   //#region Data
@@ -324,5 +294,6 @@ export class EnterprisePromotionRegistrationComponent implements OnInit {
       searchKey: this.searchKey,
     });
   }
+
   //#endregion
 }

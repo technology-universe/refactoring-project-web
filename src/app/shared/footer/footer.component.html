@@ -7,35 +7,21 @@
       class="mdi mdi-chevron-double-{{ isShowFooter ? 'down' : 'up' }} mdi-24px"
     ></em>
   </div>
-  <div
-    class="row row-no-gutters h-100 align-items-center p-0"
-    id="bottom-footer"
-  >
+  <div class="row row-no-gutters h-100 align-items-center p-0" id="bottom-footer">
     <div class="col-2 col-sm-1 pt-2" style="margin-top: -0.2rem">
       <p class="text-center">
         <img
-        
           *ngIf="!isSTG"
           src="{{ INFORMATION.logoTransparent }}"
+          alt="{{ INFORMATION.name }}"
           style="height: 48px"
-          [attr.alt]="parsedValue ? parsedValue.Name : INFORMATION.name"
-          [attr.title]="
-            (INFORMATION.footer | uppercase) +
-            '\n' +
-            (parsedValue ? parsedValue.Name : INFORMATION.name) +
-            '\n' +
-            (parsedValue ? parsedValue.Address : INFORMATION.address) +
-            '\n' +
-            ('global_mail' | translate) +
-            ': ' +
-            (parsedValue && parsedValue.Email
-              ? parsedValue.Email
-              : INFORMATION.email) +
-            '\n' +
-            ('auth_phone' | translate) +
-            ': ' +
-            (parsedValue ? parsedValue.Phone : INFORMATION.phone)
-          "
+          title="{{
+            INFORMATION.footer | uppercase
+          }}&#010;{{ INFORMATION.name }}&#010;{{
+            INFORMATION.address
+          }}&#010;{{ 'global_mail' | translate }}: {{
+            INFORMATION.email
+          }}&#010;{{ 'auth_phone' | translate }}: {{ INFORMATION.phone }}"
         />
       </p>
     </div>
@@ -44,42 +30,30 @@
         <div class="col-12 col-sm-6 col-md-4 pt-0 pb-0">
           <ul>
             <li class="small">
-              <span title="{{ INFORMATION.footer | uppercase }}">
-                {{ INFORMATION.footer | uppercase }}
-              </span>
-              <hr style="margin: -0.5rem 0 0.5rem 0; background-color: #eee" />
               <span
-                *ngIf="parsedValue; else fallbackName"
-                title="{{ parsedValue.Name }}"
+                title="{{
+                  INFORMATION.footer | uppercase
+                }}"
+                >{{
+                  INFORMATION.footer | uppercase
+                }}</span
               >
-                {{ parsedValue.Name }}
-              </span>
-              <ng-template #fallbackName>
-                <span title="{{ INFORMATION.name }}">
-                  {{ INFORMATION.name }}
-                </span>
-              </ng-template>
+              <hr style="margin: -0.5rem 0 0.5rem 0; background-color: #eee" />
+              <span title="{{ INFORMATION.name }}">{{
+                INFORMATION.name
+              }}</span>
             </li>
           </ul>
         </div>
         <div class="col-12 col-sm-6 col-md-4 pt-0 pb-0">
           <ul>
             <li class="small">
-              <span>{{ "Liên hệ" | uppercase }}</span>
+              <span>{{ 'Liên hệ' | uppercase }}</span>
               <hr style="margin: -0.5rem 0 0.5rem 0; background-color: #eee" />
-              <span
-                *ngIf="parsedValue; else fallbackAddress"
-                title="{{ parsedValue.Address }}"
+              <span title="{{ INFORMATION.address }}">
+                <em class="mdi mdi-map-marker-star-outline pr-2"></em
+                >{{ INFORMATION.address }}</span
               >
-                <em class="mdi mdi-map-marker-star-outline pr-2"></em>
-                {{ parsedValue.Address }}
-              </span>
-              <ng-template #fallbackAddress>
-                <span title="{{ INFORMATION.address }}">
-                  <em class="mdi mdi-map-marker-star-outline pr-2"></em>
-                  {{ INFORMATION.address }}
-                </span>
-              </ng-template>
             </li>
           </ul>
         </div>
@@ -87,40 +61,24 @@
           <ul>
             <li class="small">
               <span
-                *ngIf="parsedValue && parsedValue.Email; else fallbackEmail"
-                title="{{ 'global_mail' | translate }}: {{ parsedValue.Email }}"
+                title="{{ 'global_mail' | translate }}: {{
+                  INFORMATION.email
+                }}"
               >
-                <em class="mdi mdi-email-variant pr-2"></em>
-                {{ "global_mail" | translate }}: {{ parsedValue.Email }}
-              </span>
-              <ng-template #fallbackEmail>
-                <span
-                  title="{{ 'global_mail' | translate }}: {{
-                    INFORMATION.email
-                  }}"
-                >
-                  <em class="mdi mdi-email-variant pr-2"></em>
-                  {{ "global_mail" | translate }}: {{ INFORMATION.email }}
-                </span>
-              </ng-template>
+                <em class="mdi mdi-email-variant pr-2"></em
+                >{{ 'global_mail' | translate }}:
+                {{ INFORMATION.email }}</span
+              >
               <br />
               <span
-                *ngIf="parsedValue; else fallbackPhone"
-                title="{{ 'auth_phone' | translate }}: {{ parsedValue.Phone }}"
+                title="{{ 'auth_phone' | translate }}: {{
+                  INFORMATION.phone
+                }}"
               >
-                <em class="mdi mdi-phone-outline pr-2"></em>
-                {{ "auth_phone" | translate }}: {{ parsedValue.Phone }}
-              </span>
-              <ng-template #fallbackPhone>
-                <span
-                  title="{{ 'auth_phone' | translate }}: {{
-                    INFORMATION.phone
-                  }}"
-                >
-                  <em class="mdi mdi-phone-outline pr-2"></em>
-                  {{ "auth_phone" | translate }}: {{ INFORMATION.phone }}
-                </span>
-              </ng-template>
+                <em class="mdi mdi-phone-outline pr-2"></em
+                >{{ 'auth_phone' | translate }}:
+                {{ INFORMATION.phone }}</span
+              >
             </li>
           </ul>
         </div>

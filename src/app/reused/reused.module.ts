@@ -46,8 +46,7 @@ import { ExportResultModalComponent } from './export-result-modal/export-result-
 import { ImportAddOnComponent } from './import-addon/import-addon.component';
 import { ColorPickerModule } from 'primeng/colorpicker';
 import { ImportExtendedComponent } from '@app/reused/import-extended/import-extended.component';
-import { SelectboxWSearchEdpiComponent } from '@app/reused/selectbox-w-search-edpi/selectbox-w-search-edpi.component';
-import { CategoryExportExcelComponent } from './category-export-excel/category-export-excel.component';
+
 @NgModule({
   declarations: [
     ConfirmModalComponent,
@@ -58,7 +57,6 @@ import { CategoryExportExcelComponent } from './category-export-excel/category-e
     ConfirmInputModalComponent,
     ChangeAvatarModalComponent,
     SelectboxWSearchComponent,
-    SelectboxWSearchEdpiComponent,
     SelectboxWSearchUserComponent,
     SearchableSelectboxComponent,
     RoleInfoModalComponent,
@@ -84,8 +82,7 @@ import { CategoryExportExcelComponent } from './category-export-excel/category-e
     SelectboxWSearchLayerComponent,
     ExportResultModalComponent,
     ImportAddOnComponent,
-    ImportExtendedComponent,
-    CategoryExportExcelComponent
+    ImportExtendedComponent
   ],
   imports: [
     CommonModule,
@@ -105,7 +102,6 @@ import { CategoryExportExcelComponent } from './category-export-excel/category-e
     NotifyModalComponent,
     SearchboxComponent,
     SelectboxWSearchComponent,
-    SelectboxWSearchEdpiComponent,
     SelectboxWSearchUserComponent,
     SearchableSelectboxComponent,
     CollapseListComponent,
@@ -137,7 +133,6 @@ import { CategoryExportExcelComponent } from './category-export-excel/category-e
     ImportAddOnComponent,
     ImportExtendedComponent,
     ColorPickerModule,
-    CategoryExportExcelComponent
   ],
 })
 export class ReusedModule {}

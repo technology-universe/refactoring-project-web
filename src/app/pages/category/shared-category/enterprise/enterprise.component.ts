@@ -13,7 +13,7 @@ import { PerfectScrollbarConfigInterface } from 'ngx-perfect-scrollbar';
 import { CreateComponent } from './create/create.component';
 import { EnterpriseDpiModel } from '@app/shared/models/main.model';
 import { ConfirmModalComponent } from '@reused/confirm-modal/confirm-modal.component';
-import { environment } from '@env/environment';
+
 @Component({
   selector: 'app-enterprise',
   templateUrl: './enterprise.component.html',
@@ -40,8 +40,6 @@ export class EnterpriseComponent implements OnInit {
   title: string;
   subTitle: string;
   modalType: string;
-  environment = environment;
-  enterprise = "EnterprisesDPI"
 
   constructor(public authService: AuthService, private router: Router, private service: EnterpriseService, public toast: ToastrService,
     private basicService: BasicService, public activatedRoute: ActivatedRoute, private routerService: Router,

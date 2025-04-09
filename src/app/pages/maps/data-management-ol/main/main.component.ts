@@ -80,7 +80,6 @@ import { PopupEditorDynamicComponent } from '../reused-dynamic/popup-editor/popu
 import { StatusType } from '@app/shared/enums/status.type.enum';
 import { MainService } from '@app/core/services/main/main.service';
 import { environment } from '@env/environment';
-import { PopupService } from '../shared/services/popup.service';
 
 @Component({
   selector: 'app-main',
@@ -149,7 +148,6 @@ export class MainComponent implements AfterViewInit {
   private _userPosition: Geolocation;
   private _userPositionLayer: VectorLayer<VectorSource>;
   private _singleHighlightLayer: VectorLayer<VectorSource>;
-  private _singleHighlightLogLayer: VectorLayer<VectorSource>;
   private _multiHighlightLayer: VectorLayer<VectorSource>;
   private _multiReviewImportFeatureLayer: VectorLayer<VectorSource>;
   private _drawCreateLayer: VectorLayer<VectorSource>;
@@ -241,8 +239,7 @@ export class MainComponent implements AfterViewInit {
     private _basicService: BasicService,
     private _activatedRoute: ActivatedRoute,
     private _dynamicByAreaService: DynamicByAreaService,
-    private _mainService: MainService,
-    private _popupService: PopupService
+    private _mainService: MainService
   ) {
     //check permission
     this._isAdmin = this._authService.isAdmin();
@@ -281,7 +278,6 @@ export class MainComponent implements AfterViewInit {
 
   ngOnInit(): void {
     this._loadFieldType();
-    this._popupService.reset();
   }
 
   ngAfterViewInit(): void {
@@ -515,10 +511,6 @@ export class MainComponent implements AfterViewInit {
       new VectorSource(),
       StyleConstant.DEFAULT_SINGLE_HIGHLIGHT_LAYER_STYLE
     );
-    this._singleHighlightLogLayer = this._mapService.initVectorLayer(
-      new VectorSource(),
-      StyleConstant.DEFAULT_SINGLE_HIGHLIGHT_LOG_LAYER_STYLE
-    );
     this._multiReviewImportFeatureLayer = this._mapService.initVectorLayer(
       new VectorSource(),
       StyleConstant.DEFAULT_DRAW_LAYER_STYLE
@@ -548,7 +540,6 @@ export class MainComponent implements AfterViewInit {
     this._map.addLayer(this._userPositionLayer);
     this._map.addLayer(this._multiHighlightLayer);
     this._map.addLayer(this._singleHighlightLayer);
-    this._map.addLayer(this._singleHighlightLogLayer);
     this._map.addLayer(this._multiReviewImportFeatureLayer);
     this._map.addLayer(this._drawCreateLayer);
     this._map.addLayer(this._drawSearchLayer);
@@ -598,18 +589,6 @@ export class MainComponent implements AfterViewInit {
         features.forEach((element) => {
           if (element === feature) return;
           this._singleHighlightLayer.getSource().removeFeature(element);
-        });
-      }
-    });
-
-    this._singleHighlightLogLayer.getSource().on('addfeature', (event) => {
-      const feature = event.feature;
-      // Hạn chế số lượng Feature tối đa của lớp singleHighlightLayer là 1
-      const features = this._singleHighlightLogLayer.getSource().getFeatures();
-      if (features?.length > 1) {
-        features.forEach((element) => {
-          if (element === feature) return;
-          this._singleHighlightLogLayer.getSource().removeFeature(element);
         });
       }
     });
@@ -1707,10 +1686,6 @@ export class MainComponent implements AfterViewInit {
     this._abortDrawSearchEvent();
   }
 
-  handleClosePopupLog($event) {
-    this._singleHighlightLogLayer?.getSource()?.clear();
-  }
-
   handleCloseEditorWidget() {
     this._isShowEditorWidget = false;
     this._abortDrawCreateEvent();
@@ -1727,29 +1702,6 @@ export class MainComponent implements AfterViewInit {
     layer.getSource()?.refresh();
 
     this._dataLayer?.getSource()?.refresh();
-  }
-
-  handleZoomToFeatureByCoordinates(shape) {
-    const { coordinates, type } = shape;
-    if (!coordinates || !type) return;
-
-    this._singleHighlightLogLayer.getSource().addFeature(
-      new Feature({
-        geometry:
-          type === DrawType.Point
-            ? new Point(coordinates)
-            : type === DrawType.Polygon
-            ? new Polygon(coordinates)
-            : new LineString(coordinates),
-      })
-    );
-
-    if (type === DrawType.Point) {
-      const zoom = this._view.getMaxZoom();
-      this._mapService.goTo(this._view, coordinates, zoom);
-      return;
-    }
-    this._zoomToFeatureByExtent(coordinates);
   }
 
   //#endregion

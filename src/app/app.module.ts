@@ -1,11 +1,6 @@
 import { BrowserModule } from '@angular/platform-browser';
 import { BrowserAnimationsModule } from '@angular/platform-browser/animations';
-import {
-  APP_INITIALIZER,
-  Injectable,
-  LOCALE_ID,
-  NgModule,
-} from '@angular/core';
+import { Injectable, LOCALE_ID, NgModule } from '@angular/core';
 import { DecimalPipe, DatePipe } from '@angular/common';
 import { HttpClient, HttpClientModule } from '@angular/common/http';
 import { AppRoutingModule } from './app-routing.module';
@@ -30,7 +25,6 @@ import { NgIdleModule } from '@ng-idle/core';
 import { IConfig, NgxMaskModule } from 'ngx-mask';
 import { ParameterInterceptorProvider } from './core/interceptor/parameter-config.intercept';
 import { isBNH } from './core/lib/check-province-code';
-import { PrimeNGConfig } from 'primeng/api';
 
 @Injectable()
 export class CustomTranslateLoader implements TranslateLoader {
@@ -47,10 +41,6 @@ const maskConfig: Partial<IConfig> = {
   thousandSeparator: isBNH ? ',' : '.',
   decimalMarker: isBNH ? '.' : ',',
   separatorLimit: '1000000000000000',
-};
-
-const initializeAppFactory = (primeConfig: PrimeNGConfig) => () => {
-  primeConfig.ripple = true;
 };
 
 @NgModule({
@@ -89,12 +79,6 @@ const initializeAppFactory = (primeConfig: PrimeNGConfig) => () => {
     { provide: LOCALE_ID, useValue: 'vi' },
     { provide: DecimalPipe },
     { provide: DatePipe },
-    {
-      provide: APP_INITIALIZER,
-      useFactory: initializeAppFactory,
-      deps: [PrimeNGConfig],
-      multi: true,
-    },
   ],
   bootstrap: [AppComponent],
 })

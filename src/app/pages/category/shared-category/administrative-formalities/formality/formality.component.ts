@@ -15,7 +15,7 @@ import { AdmstrProcedModel } from '@app/pages/category/shared/models/admstr-proc
 import { AdmstrProcedService } from '@app/pages/category/shared/services/admstr-proced.service';
 import { PerfectScrollbarConfigInterface } from 'ngx-perfect-scrollbar';
 import { ConfigModalComponent } from './config-modal/config-modal.component';
-import { environment } from '@env/environment';
+
 @Component({
     selector: 'app-formality',
     templateUrl: './formality.component.html',
@@ -34,8 +34,7 @@ export class FormalityComponent implements OnInit {
 
     sortBy: string = 'code'
     sortOrder: string = 'asc'
-    environment = environment;
-    formality = "AdmstrProced"
+
     //
     createCount: number = 0;
     updateCount: number = 0;

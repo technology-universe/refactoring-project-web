@@ -133,18 +133,3 @@ export interface listCri {
   name: string;
   code: string;
 }
-export interface ManagementFileReport {
-  id: string;
-  code: string;
-  name: string;
-  url: string;
-  decription: string | null;
-  requiredColumn: string;
-  type: {
-    code: string;
-    name: string;
-    objClass: string;
-    id: string;
-  };
-  baseName: string;
-}

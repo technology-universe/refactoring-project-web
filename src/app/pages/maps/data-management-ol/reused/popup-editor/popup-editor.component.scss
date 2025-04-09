@@ -1,120 +1,113 @@
 .card.popup-data {
-  position: absolute;
-  z-index: 1000;
-  width: 20rem !important;
-  background-color: white;
-  box-shadow: 5px 0 5px -2px rgba(0, 0, 0, 0.1) !important;
-  &.top-left {
-    height: 100%;
-    max-height: 100%;
-    &.minimize {
-      height: 50px !important;
-      right: 24rem;
-      bottom: 0;
-    }
-    &.maximize {
-      height: 100% !important;
-      left: 0;
-    }
-    &.maximize-plus {
-      height: 100% !important;
-      left: 0;
-      min-width: 40rem !important;
-      width: calc(100% - 28rem) !important;
-    }
-  }
-
-  &.top-right {
-    height: calc(100% - 140px);
-    max-height: calc(100% - 140px);
-    &.minimize {
-      height: 50px !important;
-      right: 24rem;
-      bottom: 0;
-    }
-    &.maximize {
-      height: calc(100% - 140px) !important;
-      right: 4rem;
-      top: 70px;
-    }
-    &.expand {
-      min-width: 40rem !important;
-      width: calc(100% - 28rem) !important;
-    }
-  }
-
-  .card-footer {
-    height: 50px !important;
-    padding-left: 1rem;
-    padding-right: 0.5rem;
-  }
-  .card-header {
-    height: 50px !important;
-    padding-left: 1rem;
-    padding-top: 0.2rem;
-    .popup-subtitle {
-      font-size: 0.7rem;
-      color: #888;
-      font-weight: 600;
-      margin-bottom: 0.5rem;
-    }
-  }
-  .card-body {
-    padding: 0 0.5rem 0 1rem !important;
-    height: calc(100% - 100px);
-    max-height: calc(100% - 100px);
-    overflow: auto;
-    p.title-group-data {
-      font-weight: bold;
-      font-size: 0.85rem;
-      margin-top: 0.5rem;
-      margin-bottom: 0.5rem;
-      &.bg-title-basic {
-        background-color: #8a829230;
-        border-radius: 5px;
-      }
-      &.bg-title-detail {
-        background-color: #34c38f30;
-        border-radius: 5px;
-      }
-    }
-    .popup-content {
-      .popup-content-title {
-        font-size: 0.8rem;
-        font-weight: 600;
-      }
-      .popup-content-noti {
-        font-size: 0.7rem;
-        font-style: italic;
-      }
+    position: absolute;
+    z-index: 1000;
+    width: 20rem!important;
+    background-color: white; 
+    box-shadow: 5px 0 5px -2px rgba(0,0,0,0.1) !important;
+    &.top-left {
+        height: 100%;
+        max-height: 100%;
+        &.minimize{
+            height: 50px!important;
+            right: 24rem;
+            bottom: 0;
+        }
+        &.maximize{
+            height: 100%!important;
+            left: 0;
+        }
+        &.maximize-plus{
+            height: 100%!important;
+            left: 0;
+            min-width: 40rem!important;
+            width: calc(100% - 28rem)!important;
+        }
     }
 
-    .popup-row {
-      margin-left: 0.5rem;
-      min-height: 30px;
+    &.top-right{
+        height: calc(100% - 140px);
+        max-height: calc(100% - 140px);
+        &.minimize{
+            height: 50px!important;
+            right: 24rem;
+            bottom: 0;
+        }
+        &.maximize{
+            height: calc(100% - 140px)!important;
+            right: 4rem;
+            top: 70px;
+        }
+        &.expand{
+            min-width: 40rem!important;
+            width: calc(100% - 28rem)!important;
+        }
     }
-    .popup-row:hover {
-      background-color: azure;
-    }
-  }
 
-  &.ocr {
-    &.top-left.maximize-plus,
-    &.top-right.expand {
-      width: calc(100% - 25rem) !important;
+    .card-footer {
+        height: 50px!important;
+        padding-left: 1rem;
+        padding-right: .5rem;
+    } 
+    .card-header {
+        height: 50px!important;
+        padding-left: 1rem;
+        padding-top: .2rem;
+        .popup-subtitle {
+            font-size: .7rem;
+            color: #888;
+            font-weight: 600;
+            margin-bottom: .5rem;
+        }
     }
-  }
+    .card-body {
+        padding: 0 .5rem 0 1rem!important;
+        height: calc(100% - 100px);
+        max-height: calc(100% - 100px);
+        overflow: auto;
+        p.title-group-data {
+            font-weight: bold;
+            font-size: .85rem;
+            margin-top: .5rem;
+            margin-bottom: .5rem;
+            &.bg-title-basic {
+                background-color: #8a829230;
+                border-radius: 5px;
+            }
+            &.bg-title-detail {
+                background-color: #34c38f30;
+                border-radius: 5px;
+            }
+        }
+        .popup-content{
+            .popup-content-title{
+                font-size: .8rem;
+                font-weight: 600;
+            }
+            .popup-content-noti{
+                font-size: .7rem;
+                font-style: italic;
+            }
+        }
+        
+        .popup-row {
+            margin-left: .5rem;
+            min-height: 30px;
+        }
+        .popup-row:hover{
+            background-color: azure;
+        }
+    }
 }
 
-.btn-action {
-  padding: 0 !important;
-  margin-left: 0.2rem;
-  &:hover {
-    background-color: #ccc;
-    border-radius: 50%;
-  }
+.btn-action{
+    padding: 0!important;
+    margin-left: .2rem;
+    &:hover{
+        background-color: #ccc;
+        border-radius: 50%;
+    }
 }
 
-.text-overflow {
-  width: 95% !important;
+.text-overflow{
+    width: 95%!important;
 }
