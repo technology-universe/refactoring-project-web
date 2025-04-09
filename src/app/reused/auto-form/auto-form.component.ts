@@ -165,7 +165,10 @@ export class AutoFormComponent implements OnInit {
     this.onFormChange.emit(this.data);
   }
 
-  onChangeInput() {
+  onChangeInput(item: any) {
+    if (item.value.regex === 'CODE') {
+      item.value.value = item.value.value.toUpperCase();
+    }
     this.onFormChange.emit(this.data);
   }
 
