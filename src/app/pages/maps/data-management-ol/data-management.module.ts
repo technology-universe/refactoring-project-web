@@ -30,6 +30,7 @@ import { PopupEditorDynamicComponent } from './reused-dynamic/popup-editor/popup
 import { LinkTableMngDynamicModule } from './add-on-modules/link-table-mng-dynamic/link-table-mng.module';
 import { MainClusterComponent } from './main-cluster/main.component';
 import { LayerListClusterComponent } from './widgets/layer-list-cluster/layer-list.component';
+import { DialogModule } from 'primeng/dialog';
 
 @NgModule({
   declarations: [
@@ -66,6 +67,7 @@ import { LayerListClusterComponent } from './widgets/layer-list-cluster/layer-li
     MapSharedModule,
     NgxCaptureModule,
     AutoFormModule,
+    DialogModule,
   ],
 })
 export class DataManagementModule {}
