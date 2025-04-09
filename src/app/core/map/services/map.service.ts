@@ -85,12 +85,12 @@ export class MapService {
   private readonly MAX_ZOOM = !isNaN(Number(environment.MAX_ZOOM))
     ? Number(environment.MAX_ZOOM)
     : 19;
-  private readonly MIN_RESOLUTION = !isNaN(Number(environment.MIN_RESOLUTION))
-    ? Number(environment.MIN_RESOLUTION)
-    : 25;
-  private readonly MAX_RESOLUTION = !isNaN(Number(environment.MAX_RESOLUTION))
-    ? Number(environment.MAX_RESOLUTION)
-    : 25;
+  // private readonly MIN_RESOLUTION = !isNaN(Number(environment.MIN_RESOLUTION))
+  //   ? Number(environment.MIN_RESOLUTION)
+  //   : 25;
+  // private readonly MAX_RESOLUTION = !isNaN(Number(environment.MAX_RESOLUTION))
+  //   ? Number(environment.MAX_RESOLUTION)
+  //   : 25;
   private readonly DEFAULT_DURATION = 400;
   private readonly INVALID_RANGE_RADIUS = 5;
   private readonly DISTRICT_LAYER = environment.DISTRICT_LAYER;
@@ -279,7 +279,7 @@ export class MapService {
   public initImageLayer(source: ImageSource): Image<ImageSource> {
     const layer = new Image({
       source: source,
-      maxResolution: this.MAX_RESOLUTION,
+      // maxResolution: this.MAX_RESOLUTION,
     });
 
     return layer;
@@ -288,7 +288,7 @@ export class MapService {
   public initTileLayer(source: TileSource): Tile<TileSource> {
     const layer = new Tile({
       source: source,
-      maxResolution: this.MAX_RESOLUTION,
+      // maxResolution: this.MAX_RESOLUTION,
     });
 
     return layer;
@@ -301,7 +301,7 @@ export class MapService {
     const layer = new Vector({
       source: source,
       style: style ?? StyleConstant.DEFAULT_VECTOR_LAYER_STYLE,
-      maxResolution: this.MAX_RESOLUTION,
+      // maxResolution: this.MAX_RESOLUTION,
       zIndex: 1000,
     });
 
@@ -340,7 +340,7 @@ export class MapService {
 
     const layer = this.initTileLayer(this._districtTileSource);
     layer.unset('maxResolution');
-    layer.setMinResolution(this.MIN_RESOLUTION);
+    // layer.setMinResolution(this.MIN_RESOLUTION);
 
     return layer;
   }
@@ -366,7 +366,7 @@ export class MapService {
 
       const layer = this.initTileLayer(this._districtTileSource);
       layer.unset('maxResolution');
-      layer.setMinResolution(this.MIN_RESOLUTION);
+      // layer.setMinResolution(this.MIN_RESOLUTION);
       return layer;
     } catch (error) {
       const layer = this.initDistrictTileLayer();
@@ -401,7 +401,7 @@ export class MapService {
 
       const layer = this.initTileLayer(this._districtTileSource);
       layer.unset('maxResolution');
-      layer.setMinResolution(this.MIN_RESOLUTION);
+      // layer.setMinResolution(this.MIN_RESOLUTION);
       return layer;
     } catch (error) {
       const layer = this.initDistrictTileLayer();
@@ -649,9 +649,6 @@ export class MapService {
     zoom: number = 0
   ) {
     // Khắc phục tình trạng lặp label trên layer
-
-    if (!Number.isInteger(zoom)) return;
-
     const tileCache = source['tileCache'];
     if (!tileCache) return;
 

@@ -137,6 +137,27 @@ export class LayerListComponent implements OnInit {
     });
   }
 
+  handleToggleAllLayerGroup($event: any, group: LayerGroupModel) {
+    const isVisible = $event.target.checked;
+    if (isVisible)
+      this.selectedLayers = [
+        ...this.selectedLayers,
+        ...group.childrend.map((child) => child.id),
+      ];
+    else
+      this.selectedLayers = this.selectedLayers.filter((layerId) =>
+        group.childrend.every((child) => child.id !== layerId)
+      );
+
+    this.onChecked.emit({
+      type: 'multiple',
+      data: this.listLayers.filter((layer) =>
+        this.selectedLayers.includes(layer.id)
+      ),
+      checked: isVisible,
+    });
+  }
+
   handleToggleLayer(data: LayerListModel, isVisible: boolean) {
     if (isVisible) {
       this.selectedLayers.push(data.id);
@@ -207,6 +228,12 @@ export class LayerListComponent implements OnInit {
     const listValidObjClass = ['IndustrialCluster', 'Market', 'PetrolStation'];
     const result = isActiveForLDG && listValidObjClass.includes(objClassCode);
     return result;
+  }
+
+  isCheckAllLayerGroup(group: LayerGroupModel) {
+    return group.childrend.every((child) =>
+      this.selectedLayers.includes(child.id)
+    );
   }
 
   //#endregion

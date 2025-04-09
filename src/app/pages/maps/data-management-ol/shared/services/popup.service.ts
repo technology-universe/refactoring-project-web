@@ -29,7 +29,6 @@ export class PopupService {
   }
 
   reset(): void {
-    debugger
     const current = this.popupStatesSubject.value;
     const resetStates: { [key: string]: boolean } = {};
   
