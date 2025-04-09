@@ -332,11 +332,11 @@ export class MainComponent implements AfterViewInit {
   }
 
   private _registryViewEvent() {
-    // this._view.on('change:resolution', event => {
-    //   // const extent = this._view.calculateExtent(this._map.getSize());
-    //   // const source = this._districtTileLayer.getSource();
-    //   // this.mapService.configureTilesOriginParam(source, extent, this._view.getZoom());
-    // });
+    this._view.on('change:resolution', event => {
+      const extent = this._view.calculateExtent(this._map.getSize());
+      const source = this._districtTileLayer.getSource();
+      this._mapService.configureTilesOriginParam(source, extent, this._view.getZoom());
+    });
   }
 
   private _registryMapEvent() {
