@@ -30,371 +30,363 @@
     </button>
   </div>
   <div class="card-body">
-    <perfect-scrollbar [config]="scrollbarBody">
-      <ngb-tabset #tabset="ngbTabset" (tabChange)="handleChangeTab($event)">
-        <ngb-tab id="attributes">
-          <ng-template ngbTabTitle>
-            <img
-              class="img-fluid ml-2"
-              height="25"
-              width="25"
-              src="assets/icon-layer/search/attributes.png"
-              alt="{{ 'search-widget-attributes' | translate }}"
-            />
-            <span class="title">
-              {{ 'search-widget-attributes' | translate }}</span
-            >
-          </ng-template>
-          <ng-template ngbTabContent>
-            <div class="mb-2">
-              <selectbox-w-search-layer
-                [groupLayers]="layerGroupData"
-                (onSelect)="handleSelectLayer('search-attributes', $event)"
-              ></selectbox-w-search-layer>
-            </div>
-            <div class="mb-2">
-              <searchbox
-                [id]="'searchWidgetIdForMapsDataManagement'"
-                [value]="searchKey"
-                (onSearch)="handleKeyUpSearch($event)"
-              ></searchbox>
-            </div>
-            <div class="text-right" style="float: right">
-              <div
-                *ngIf="isSearching"
-                class="spinner-border spinner-border-sm text-primary"
-              ></div>
-              <button
-                class="btn btn-success"
-                *ngIf="showingResults.length > 0"
-                (click)="handleExportAttributeSearchDataToExcel()"
-                title="{{ 'global_download' | translate }}"
-              >
-                <em class="mdi mdi-download"></em>
-              </button>
-              <button
-                class="btn btn-secondary"
-                *ngIf="isActiveForVTU()"
-                [disabled]="!selectedLayer"
-                (click)="handleOpenFilterPopup()"
-                title="{{ 'global_filter' | translate }}"
-              >
-                <em class="mdi mdi-filter"></em>
-              </button>
-              <button
-                class="btn btn-primary"
-                [disabled]="!selectedLayer"
-                (click)="handleSubmitSearchAttributes()"
-                title="{{ 'global_search' | translate }}"
-              >
-                <em class="mdi mdi-magnify"></em>
-              </button>
-            </div>
-            <div class="mt-2">
-              <em
-                *ngIf="selectedLayer && isSearching"
-                class="not-found-content text-primary"
-                >{{ 'search-widget-loading' | translate }}</em
-              >
-              <em
-                *ngIf="
-                  selectedLayer && showingResults.length == 0 && !isSearching
-                "
-                class="not-found-content"
-                >{{ 'global_not-found' | translate }}</em
-              >
-              <em
-                *ngIf="
-                  selectedLayer && showingResults.length > 0 && !isSearching
-                "
-                class="success-found-content"
-                [innerHTML]="
-                  'search-widget-results_infor'
-                    | translate : { result: allResults }
-                "
-              >
-              </em>
-            </div>
-            <perfect-scrollbar
-              [config]="scrollbarConfig"
-              style="height: calc(100vh - 22.8rem); top: 0.3rem"
-            >
-              <div
-                *ngIf="selectedLayer && showingResults.length > 0"
-                class="table-responsive"
-              >
-                <table class="table table-hover fixed-width">
-                  <thead class="table-light header-table-fix">
-                    <tr class="p-1">
-                      <ng-container *ngFor="let field of showingLayerFields">
-                        <th
-                          *ngIf="
-                            field.code !== 'ObjectId' &&
-                            field.code !== 'Id' &&
-                            field.code !== 'id'
-                          "
-                          class="p-1 center-title"
-                        >
-                          <p
-                            title="{{ field.name }}"
-                            class="search-table-title auto-break text-center"
-                          >
-                            {{ field.name }}
-                          </p>
-                        </th>
-                      </ng-container>
-                    </tr>
-                  </thead>
-                  <tbody>
-                    <tr
-                      *ngFor="let rs of showingResults"
-                      class="cursor-pointer"
-                      (click)="handleRowClick(rs)"
-                    >
-                      <ng-container *ngFor="let field of showingLayerFields">
-                        <td
-                          *ngIf="
-                            field.code !== 'ObjectId' &&
-                            field.code !== 'Id' &&
-                            field.code !== 'id'
-                          "
-                          class="search-table-content text-center"
-                        >
-                          <app-content-view
-                            [objField]="field"
-                            [data]="rs"
-                          ></app-content-view>
-                        </td>
-                      </ng-container>
-                    </tr>
-                  </tbody>
-                </table>
-              </div>
-            </perfect-scrollbar>
-            <div *ngIf="allResults > 0" style="height: 3rem">
-              <ngb-pagination
-                [(page)]="page"
-                (pageChange)="handleChangePage($event)"
-                [pageSize]="pageSize"
-                [collectionSize]="allResults"
-                [boundaryLinks]="true"
-                [maxSize]="3"
-                [rotate]="true"
-                [ellipses]="false"
-                aria-label="Default pagination"
-                class="pt-2 pagination-rounded d-flex justify-content-end"
-              >
-              </ngb-pagination>
-            </div>
-          </ng-template>
-        </ngb-tab>
-        <ngb-tab id="spatial">
-          <ng-template ngbTabTitle>
-            <img
-              class="img-fluid ml-2"
-              height="25"
-              width="25"
-              src="assets/icon-layer/search/spatials.png"
-              alt="{{ 'search-widget-spatial' | translate }}"
-            />
-            <span class="title">
-              {{ 'search-widget-spatial' | translate }}</span
-            >
-          </ng-template>
-          <ng-template ngbTabContent>
-            <div class="mb-2">
-              <selectbox-w-search-layer
-                [groupLayers]="layerGroupData"
-                (onSelect)="handleSelectLayer('search-spatial', $event)"
-              ></selectbox-w-search-layer>
-            </div>
-            <div class="mb-2 text-center">
-              <div class="btn-action-group">
-                <button
-                  [disabled]="!selectedLayer"
-                  class="btn-action-popup"
-                  [ngClass]="{
-                    active: selectedDrawSearchType === shapeTypes.rectangle
-                  }"
-                  (click)="handleSelectDrawSearchType(shapeTypes.rectangle)"
-                  title="{{ 'search-widget-spatial_rectangle' | translate }}"
-                >
-                  <em class="mdi mdi-rectangle-outline"></em>
-                </button>
-                <button
-                  [disabled]="!selectedLayer"
-                  class="btn-action-popup"
-                  [ngClass]="{
-                    active: selectedDrawSearchType === shapeTypes.circle
-                  }"
-                  (click)="handleSelectDrawSearchType(shapeTypes.circle)"
-                  title="{{ 'search-widget-spatial_circle' | translate }}"
-                >
-                  <em class="mdi mdi-circle-outline"></em>
-                </button>
-                <button
-                  [disabled]="!selectedLayer"
-                  class="btn-action-popup"
-                  [ngClass]="{
-                    active: selectedDrawSearchType === shapeTypes.radius
-                  }"
-                  (click)="handleSelectDrawSearchType(shapeTypes.radius)"
-                  title="{{ 'search-widget-spatial_radius' | translate }}"
-                >
-                  <em class="mdi mdi-map-marker-radius-outline"></em>
-                </button>
-                <button
-                  [disabled]="!selectedLayer"
-                  class="btn-action-popup"
-                  [ngClass]="{
-                    active: selectedDrawSearchType === shapeTypes.freehand
-                  }"
-                  (click)="handleSelectDrawSearchType(shapeTypes.freehand)"
-                  title="{{ 'search-widget-spatial_lasso' | translate }}"
-                >
-                  <em class="mdi mdi-lasso"></em>
-                </button>
-              </div>
-            </div>
+    <ngb-tabset #tabset="ngbTabset" (tabChange)="handleChangeTab($event)">
+      <ngb-tab id="attributes">
+        <ng-template ngbTabTitle>
+          <img
+            class="img-fluid ml-2"
+            height="25"
+            width="25"
+            src="assets/icon-layer/search/attributes.png"
+            alt="{{ 'search-widget-attributes' | translate }}"
+          />
+          <span class="title">
+            {{ 'search-widget-attributes' | translate }}</span
+          >
+        </ng-template>
+        <ng-template ngbTabContent>
+          <div class="mb-2">
+            <selectbox-w-search-layer
+              [groupLayers]="layerGroupData"
+              (onSelect)="handleSelectLayer('search-attributes', $event)"
+            ></selectbox-w-search-layer>
+          </div>
+          <div class="mb-2">
+            <searchbox
+              [id]="'searchWidgetIdForMapsDataManagement'"
+              [value]="searchKey"
+              (onSearch)="handleKeyUpSearch($event)"
+            ></searchbox>
+          </div>
+          <div class="text-right" style="float: right">
             <div
-              class="row radius"
-              *ngIf="selectedDrawSearchType === shapeTypes.radius"
+              *ngIf="isSearching"
+              class="spinner-border spinner-border-sm text-primary"
+            ></div>
+            <button
+              class="btn btn-success"
+              *ngIf="showingResults.length > 0"
+              (click)="handleExportAttributeSearchDataToExcel()"
+              title="{{ 'global_download' | translate }}"
             >
-              <span class="title"
-                >{{ 'search-widget-radius' | translate }}:
-              </span>
-              <input
-                type="number"
-                class="form-control form-control-sm"
-                style="width: 100px !important"
-                [(ngModel)]="radius"
-                (ngModelChange)="handleChangeRadius($event)"
-                placeholder="5000"
-              />
-            </div>
-            <div class="clearfix"></div>
-            <div class="text-right">
-              <div
-                *ngIf="isSearching"
-                class="spinner-border spinner-border-sm text-primary"
-              ></div>
-              <button
-                class="btn btn-success"
-                *ngIf="showingResults.length > 0"
-                (click)="handleExportDrawSearchDataToExcel()"
-                title="{{ 'global_download' | translate }}"
-              >
-                <em class="mdi mdi-download"></em>
-              </button>
-              <button
-                class="btn btn-light"
-                *ngIf="selectedDrawSearchType"
-                (click)="handleRefreshDrawSearch()"
-                title="{{ 'global_refresh' | translate }}"
-              >
-                <em class="mdi mdi-refresh"></em>
-              </button>
-              <button
-                class="btn btn-secondary"
-                *ngIf="selectedDrawSearchType"
-                (click)="handleClearDrawSearch()"
-                title="{{ 'global_cancel' | translate }}"
-              >
-                <em class="mdi mdi-close"></em>
-              </button>
-            </div>
-            <div class="mt-2">
-              <em
-                *ngIf="selectedLayer && isSearching"
-                class="not-found-content text-primary"
-                >{{ 'search-widget-loading' | translate }}</em
-              >
-              <em
-                *ngIf="
-                  selectedLayer && showingResults.length == 0 && !isSearching
-                "
-                class="not-found-content"
-                >{{ 'global_not-found' | translate }}</em
-              >
-              <em
-                *ngIf="
-                  selectedLayer && showingResults.length > 0 && !isSearching
-                "
-                class="success-found-content"
-                [innerHTML]="
-                  'search-widget-results_infor'
-                    | translate : { result: showingResults.length }
-                "
-              >
-              </em>
-            </div>
-            <perfect-scrollbar
-              [config]="scrollbarConfig"
-              style="height: calc(100vh - 24.5rem)"
+              <em class="mdi mdi-download"></em>
+            </button>
+            <button
+              class="btn btn-secondary"
+              *ngIf="isActiveForVTU()"
+              [disabled]="!selectedLayer"
+              (click)="handleOpenFilterPopup()"
+              title="{{ 'global_filter' | translate }}"
             >
-              <div
-                *ngIf="selectedLayer && showingResults.length > 0"
-                class="table-responsive"
-                style="position: relative; max-width: 600px; max-height: 400px"
-              >
-                <table class="table table-hover fixed-width">
-                  <thead class="table-light header-table-fix">
-                    <tr class="p-1">
-                      <ng-container *ngFor="let field of showingLayerFields">
-                        <th *ngIf="field.code != 'Id'" class="p-1 center-title">
-                          <p
-                            title="{{ field.name }}"
-                            class="search-table-title auto-break"
-                          >
-                            {{ field.name }}
-                          </p>
-                        </th>
-                      </ng-container>
-                    </tr>
-                  </thead>
-                  <tbody>
-                    <tr
-                      *ngFor="
-                        let rs of showingResults
-                          | slice : (page - 1) * pageSize : page * pageSize
-                      "
-                      class="cursor-pointer text-center"
-                      (click)="handleRowClick(rs)"
-                    >
-                      <ng-container *ngFor="let field of showingLayerFields">
-                        <td
-                          *ngIf="field.code !== 'Id' && field.code !== 'id'"
-                          class="search-table-content text-center"
+              <em class="mdi mdi-filter"></em>
+            </button>
+            <button
+              class="btn btn-primary"
+              [disabled]="!selectedLayer"
+              (click)="handleSubmitSearchAttributes()"
+              title="{{ 'global_search' | translate }}"
+            >
+              <em class="mdi mdi-magnify"></em>
+            </button>
+          </div>
+          <div class="mt-2">
+            <em
+              *ngIf="selectedLayer && isSearching"
+              class="not-found-content text-primary"
+              >{{ 'search-widget-loading' | translate }}</em
+            >
+            <em
+              *ngIf="
+                selectedLayer && showingResults.length == 0 && !isSearching
+              "
+              class="not-found-content"
+              >{{ 'global_not-found' | translate }}</em
+            >
+            <em
+              *ngIf="selectedLayer && showingResults.length > 0 && !isSearching"
+              class="success-found-content"
+              [innerHTML]="
+                'search-widget-results_infor'
+                  | translate : { result: allResults }
+              "
+            >
+            </em>
+          </div>
+          <perfect-scrollbar
+            [config]="scrollbarConfig"
+            style="height: calc(100% - 180px); top: 0.3rem"
+          >
+            <div
+              *ngIf="selectedLayer && showingResults.length > 0"
+              class="table-responsive"
+            >
+              <table class="table table-hover fixed-width">
+                <thead class="table-light header-table-fix">
+                  <tr class="p-1">
+                    <ng-container *ngFor="let field of showingLayerFields">
+                      <th
+                        *ngIf="
+                          field.code !== 'ObjectId' &&
+                          field.code !== 'Id' &&
+                          field.code !== 'id'
+                        "
+                        class="p-1 center-title"
+                      >
+                        <p
+                          title="{{ field.name }}"
+                          class="search-table-title auto-break text-center"
                         >
-                          <app-content-view
-                            [objField]="field"
-                            [data]="rs"
-                          ></app-content-view>
-                        </td>
-                      </ng-container>
-                    </tr>
-                  </tbody>
-                </table>
-              </div>
-            </perfect-scrollbar>
-            <div *ngIf="showingResults.length > 0" style="height: 3rem">
-              <ngb-pagination
-                [pageSize]="pageSize"
-                [collectionSize]="showingResults.length"
-                [ellipses]="false"
-                [boundaryLinks]="true"
-                [maxSize]="3"
-                [rotate]="true"
-                aria-label=""
-                class="pt-2 pagination-rounded d-flex justify-content-end"
-                [(page)]="page"
-              >
-              </ngb-pagination>
+                          {{ field.name }}
+                        </p>
+                      </th>
+                    </ng-container>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr
+                    *ngFor="let rs of showingResults"
+                    class="cursor-pointer"
+                    (click)="handleRowClick(rs)"
+                  >
+                    <ng-container *ngFor="let field of showingLayerFields">
+                      <td
+                        *ngIf="
+                          field.code !== 'ObjectId' &&
+                          field.code !== 'Id' &&
+                          field.code !== 'id'
+                        "
+                        class="search-table-content text-center"
+                      >
+                        <app-content-view
+                          [objField]="field"
+                          [data]="rs"
+                        ></app-content-view>
+                      </td>
+                    </ng-container>
+                  </tr>
+                </tbody>
+              </table>
             </div>
-          </ng-template>
-        </ngb-tab>
-      </ngb-tabset>
-    </perfect-scrollbar>
+          </perfect-scrollbar>
+          <div *ngIf="allResults > 0" style="height: 3rem">
+            <ngb-pagination
+              [(page)]="page"
+              (pageChange)="handleChangePage($event)"
+              [pageSize]="pageSize"
+              [collectionSize]="allResults"
+              [boundaryLinks]="true"
+              [maxSize]="3"
+              [rotate]="true"
+              [ellipses]="false"
+              aria-label="Default pagination"
+              class="pt-3 pagination-rounded d-flex justify-content-end"
+            >
+            </ngb-pagination>
+          </div>
+        </ng-template>
+      </ngb-tab>
+      <ngb-tab id="spatial">
+        <ng-template ngbTabTitle>
+          <img
+            class="img-fluid ml-2"
+            height="25"
+            width="25"
+            src="assets/icon-layer/search/spatials.png"
+            alt="{{ 'search-widget-spatial' | translate }}"
+          />
+          <span class="title"> {{ 'search-widget-spatial' | translate }}</span>
+        </ng-template>
+        <ng-template ngbTabContent>
+          <div class="mb-2">
+            <selectbox-w-search-layer
+              [groupLayers]="layerGroupData"
+              (onSelect)="handleSelectLayer('search-spatial', $event)"
+            ></selectbox-w-search-layer>
+          </div>
+          <div class="mb-2 text-center">
+            <div class="btn-action-group">
+              <button
+                [disabled]="!selectedLayer"
+                class="btn-action-popup"
+                [ngClass]="{
+                  active: selectedDrawSearchType === shapeTypes.rectangle
+                }"
+                (click)="handleSelectDrawSearchType(shapeTypes.rectangle)"
+                title="{{ 'search-widget-spatial_rectangle' | translate }}"
+              >
+                <em class="mdi mdi-rectangle-outline"></em>
+              </button>
+              <button
+                [disabled]="!selectedLayer"
+                class="btn-action-popup"
+                [ngClass]="{
+                  active: selectedDrawSearchType === shapeTypes.circle
+                }"
+                (click)="handleSelectDrawSearchType(shapeTypes.circle)"
+                title="{{ 'search-widget-spatial_circle' | translate }}"
+              >
+                <em class="mdi mdi-circle-outline"></em>
+              </button>
+              <button
+                [disabled]="!selectedLayer"
+                class="btn-action-popup"
+                [ngClass]="{
+                  active: selectedDrawSearchType === shapeTypes.radius
+                }"
+                (click)="handleSelectDrawSearchType(shapeTypes.radius)"
+                title="{{ 'search-widget-spatial_radius' | translate }}"
+              >
+                <em class="mdi mdi-map-marker-radius-outline"></em>
+              </button>
+              <button
+                [disabled]="!selectedLayer"
+                class="btn-action-popup"
+                [ngClass]="{
+                  active: selectedDrawSearchType === shapeTypes.freehand
+                }"
+                (click)="handleSelectDrawSearchType(shapeTypes.freehand)"
+                title="{{ 'search-widget-spatial_lasso' | translate }}"
+              >
+                <em class="mdi mdi-lasso"></em>
+              </button>
+            </div>
+          </div>
+          <div
+            class="row radius"
+            *ngIf="selectedDrawSearchType === shapeTypes.radius"
+          >
+            <span class="title"
+              >{{ 'search-widget-radius' | translate }}:
+            </span>
+            <input
+              type="number"
+              class="form-control form-control-sm"
+              style="width: 100px !important"
+              [(ngModel)]="radius"
+              (ngModelChange)="handleChangeRadius($event)"
+              placeholder="5000"
+            />
+          </div>
+          <div class="clearfix"></div>
+          <div class="text-right">
+            <div
+              *ngIf="isSearching"
+              class="spinner-border spinner-border-sm text-primary"
+            ></div>
+            <button
+              class="btn btn-success"
+              *ngIf="showingResults.length > 0"
+              (click)="handleExportDrawSearchDataToExcel()"
+              title="{{ 'global_download' | translate }}"
+            >
+              <em class="mdi mdi-download"></em>
+            </button>
+            <button
+              class="btn btn-light"
+              *ngIf="selectedDrawSearchType"
+              (click)="handleRefreshDrawSearch()"
+              title="{{ 'global_refresh' | translate }}"
+            >
+              <em class="mdi mdi-refresh"></em>
+            </button>
+            <button
+              class="btn btn-secondary"
+              *ngIf="selectedDrawSearchType"
+              (click)="handleClearDrawSearch()"
+              title="{{ 'global_cancel' | translate }}"
+            >
+              <em class="mdi mdi-close"></em>
+            </button>
+          </div>
+          <div class="mt-2">
+            <em
+              *ngIf="selectedLayer && isSearching"
+              class="not-found-content text-primary"
+              >{{ 'search-widget-loading' | translate }}</em
+            >
+            <em
+              *ngIf="
+                selectedLayer && showingResults.length == 0 && !isSearching
+              "
+              class="not-found-content"
+              >{{ 'global_not-found' | translate }}</em
+            >
+            <em
+              *ngIf="selectedLayer && showingResults.length > 0 && !isSearching"
+              class="success-found-content"
+              [innerHTML]="
+                'search-widget-results_infor'
+                  | translate : { result: showingResults.length }
+              "
+            >
+            </em>
+          </div>
+          <perfect-scrollbar
+            [config]="scrollbarConfig"
+            style="height: calc(100% - 200px); top: 0.3rem"
+          >
+            <div
+              *ngIf="selectedLayer && showingResults.length > 0"
+              class="table-responsive"
+              style="position: relative; max-width: 600px; max-height: 400px"
+            >
+              <table class="table table-hover fixed-width">
+                <thead class="table-light header-table-fix">
+                  <tr class="p-1">
+                    <ng-container *ngFor="let field of showingLayerFields">
+                      <th *ngIf="field.code != 'Id'" class="p-1 center-title">
+                        <p
+                          title="{{ field.name }}"
+                          class="search-table-title auto-break"
+                        >
+                          {{ field.name }}
+                        </p>
+                      </th>
+                    </ng-container>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr
+                    *ngFor="
+                      let rs of showingResults
+                        | slice : (page - 1) * pageSize : page * pageSize
+                    "
+                    class="cursor-pointer text-center"
+                    (click)="handleRowClick(rs)"
+                  >
+                    <ng-container *ngFor="let field of showingLayerFields">
+                      <td
+                        *ngIf="field.code !== 'Id' && field.code !== 'id'"
+                        class="search-table-content text-center"
+                      >
+                        <app-content-view
+                          [objField]="field"
+                          [data]="rs"
+                        ></app-content-view>
+                      </td>
+                    </ng-container>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </perfect-scrollbar>
+          <div *ngIf="showingResults.length > 0" style="height: 3rem">
+            <ngb-pagination
+              [pageSize]="pageSize"
+              [collectionSize]="showingResults.length"
+              [ellipses]="false"
+              [boundaryLinks]="true"
+              [maxSize]="3"
+              [rotate]="true"
+              aria-label=""
+              class="pt-3 pagination-rounded d-flex justify-content-end"
+              [(page)]="page"
+            >
+            </ngb-pagination>
+          </div>
+        </ng-template>
+      </ngb-tab>
+    </ngb-tabset>
   </div>
   <div class="card-footer text-right">
     <button

@@ -162,7 +162,6 @@ export class SearchWidgetComponent implements OnInit {
   _currentLayerFields: LayerFieldsModel[] = [];
   private subscription!: Subscription;
 
-
   //#endregion
 
   //#region Constructor
@@ -194,8 +193,7 @@ export class SearchWidgetComponent implements OnInit {
 
   //#region Lifecycle Hook
 
-  ngOnInit(): void {
-  }
+  ngOnInit(): void {}
   ngOnDestroy(): void {
     this.onChangeGISValueSubjectEvent$.unsubscribe();
     this.subscription?.unsubscribe();
