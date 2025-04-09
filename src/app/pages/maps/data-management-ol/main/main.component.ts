@@ -668,6 +668,38 @@ export class MainComponent implements AfterViewInit {
           );
         });
       }
+    } else if (type === 'multiple') {
+      const listLayerCode = data.map((element) => element.codeOnDb);
+      this._mapService.toggleListTileLayer(
+        this._dataLayer,
+        isVisible,
+        listLayerCode
+      );
+
+      this.sortedListLayers?.forEach((layer) => {
+        this._mapService.toggleLayer(this._map, layer.vectorImageLayer, false);
+        const layerCodeOnDb = this._singleHighlightLayer
+          ?.getSource()
+          ?.getFeatures()?.[0]
+          ?.getId()
+          ?.toString()
+          ?.split('.')?.[0];
+        if (layer.codeOnDb === layerCodeOnDb && !isVisible) {
+          this._mapService.removeFeature(
+            this._singleHighlightLayer?.getSource()
+          );
+        }
+      });
+
+      data?.forEach((element) => {
+        const layer = this.sortedListLayers.find(
+          (layer) =>
+            layer.code === element.code && layer.subCode === element.subCode
+        );
+        if (!layer) return;
+
+        this._mapService.toggleLayer(this._map, layer.vectorImageLayer, true);
+      });
     } else if (type === 'all') {
       const listLayerCode = data.map((element) => element.codeOnDb);
       this._mapService.toggleListTileLayer(
