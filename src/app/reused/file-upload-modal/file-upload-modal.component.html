@@ -3,35 +3,38 @@
         <div class="col-3">
             <h5 class="modal-title">{{ modalTitle | translate}}</h5>
         </div>
-        <div class="col-5">
-            <button *ngIf="version == 'V1'" type="button" class="btn btn-info p-2" (click)="handleExportExcelTemplateV1($event)">
-            <em class="mdi mdi-file-download"></em> {{ 'global_export_excel_template' | translate }}
-        </button>
-        <button *ngIf="version == 'V2'" type="button" class="btn btn-info p-2" (click)="handleExportExcelTemplateV2($event)">
-            <em class="mdi mdi-file-download"></em> {{ 'global_export_excel_template' | translate }}
-        </button>
-        </div>
-        <div class="col-4"></div>
         <button type="button" class="close" data-dismiss="modal" aria-label="Close" (click)="close()">
             <span aria-hidden="true">&times;</span>
         </button>
     </div>
     <div class="modal-body bg-white">
         <div *ngIf="!isViewer" class="mb-2 custom-file">
-            <ng-container *ngIf="multiple">
-                <input type="file" class="form-control mb-2 custom-file-input"
-                [attr.accept] = "acceptFilesInput"
-                multiple (change)="onFileSelected($event)">
-            </ng-container>
-            <ng-container *ngIf="!multiple">
-                <input type="file" class="form-control mb-2 custom-file-input"
-                [attr.accept] = "acceptFilesInput"
-                [attr.value] = "inputValue"
-                (change)="onFileSelected($event)">
-            </ng-container>
-            <label class="custom-file-label">
-                {{fileUploaded.length}} {{"global_selected-file-name" | translate}}
-            </label>
+            <div class="row">
+                <div class="col-11" margin-right="10px">
+                    <ng-container *ngIf="multiple">
+                        <input type="file" class="form-control mb-2 custom-file-input"
+                        [attr.accept] = "acceptFilesInput"
+                        multiple (change)="onFileSelected($event)">
+                    </ng-container>
+                    <ng-container *ngIf="!multiple">
+                        <input type="file" class="form-control mb-2 custom-file-input"
+                        [attr.accept] = "acceptFilesInput"
+                        [attr.value] = "inputValue"
+                        (change)="onFileSelected($event)">
+                    </ng-container>
+                    <label class="custom-file-label mr-2">
+                        {{fileUploaded.length}} {{"global_selected-file-name" | translate}}
+                    </label>
+                </div>
+                <div class="col-1">
+                    <button *ngIf="version == 'V1'" type="button" class="btn btn-info" (click)="handleExportExcelTemplateV1($event)" [title]="'global_export_excel_template' | translate">
+                    <em class="mdi mdi-file-download"></em> 
+                </button>
+                <button *ngIf="version == 'V2'" type="button" class="btn btn-info" (click)="handleExportExcelTemplateV2($event)" [title]="'global_export_excel_template' | translate">
+                    <em class="mdi mdi-file-download"></em> 
+                </button>
+                </div>
+            </div>
             <small *ngIf="acceptFilesInput?.length > 0">
                 <em>
                     Yêu cầu loại tập tin là:
