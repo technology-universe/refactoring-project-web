@@ -1,3 +1,14 @@
 .text-break {
     word-break: break-all;
 }
+.col-1 {
+    padding: 0.375rem 0.75rem; 
+    line-height: 1.5;
+    height: calc(1.5em + 2px + 0.75rem) !important; 
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid;
+    border-radius: 3.5px;
+    background-color: #3E48B3;
+}
