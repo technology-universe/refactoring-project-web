@@ -301,7 +301,7 @@ export class CreateComponent implements OnInit {
   back() {
     this.basicService.backToPreviousPage(`inspection/plan`);
   }
-
+  
   //#region Auto Form
   onFormChange($event) {
     this._returnData = $event;

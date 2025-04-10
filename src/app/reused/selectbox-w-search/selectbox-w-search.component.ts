@@ -69,9 +69,9 @@ export class SelectboxWSearchComponent implements OnInit {
   }
 
   selectedRow(data) {
-    this.title = data.name;
+    this.title = data?.name;
     this.onSelect.emit({
-      id: data.id,
+      id: data?.id,
       data: data,
     });
   }

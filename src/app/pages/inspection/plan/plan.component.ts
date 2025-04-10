@@ -20,6 +20,7 @@ import { BPService } from '@app/pages/system-management/business-process-config/
 import { AdmstrProcedSectorModel } from '@app/pages/system-management/business-process-config/shared/models/bp.model';
 import { LayerListService } from '@app/core/services/layerlist/layerlist.service';
 import { SelectboxWSearchComponent } from '@app/reused/selectbox-w-search/selectbox-w-search.component';
+import { BehaviorSubject, combineLatest } from 'rxjs';
 
 @Component({
   selector: 'app-plan',
@@ -43,7 +44,7 @@ export class PlanComponent implements OnInit {
   totalData: number = null;
   isShowLoading: boolean = false;
   scrollbarConfig: PerfectScrollbarConfigInterface =  { suppressScrollX: false };
-
+  private targetLoaded$ = new BehaviorSubject<boolean>(false);
   //pagination
   page: number;
   pageSize: number = 10;
@@ -87,7 +88,10 @@ export class PlanComponent implements OnInit {
         this.yearValue = data.year ? data.year : "";
         this.objClassCode = data.objClassCode ?  data.objClassCode : "";
         this.objClassSubCode = data.objClassSubCode ?  data.objClassSubCode : "";
+        this.selectedField = data.selectedField ? JSON.parse(data.selectedField) : {};
+        this.selectedTarget = data.selectedTarget ? JSON.parse(data.selectedTarget) : {};
       })
+      debugger
     }
 
   ngOnInit(): void {
@@ -105,6 +109,15 @@ export class PlanComponent implements OnInit {
     } else {
       this._selectboxYearList.selectedRow(this.objClassList[0]);
     }
+    combineLatest([this.targetLoaded$]).subscribe(([targetLoaded]) => {
+      if (targetLoaded) {
+        if (this.selectedTarget && Object.keys(this.selectedTarget).length > 0) {
+      this._selectboxTarget.selectedRow(this.selectedTarget);
+    }else{
+      this._selectboxTarget.selectedRow(this.targetList[0]);
+    }
+      }
+    });
   }
 
   //#region Permission
@@ -178,9 +191,11 @@ export class PlanComponent implements OnInit {
       } else {
         if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
       }
+      this.targetLoaded$.next(true); 
     }, error => {
       this.isShowLoading = false;
       this.toast.error(error.message);
+      this.targetLoaded$.next(true);
     })     
     
   }
@@ -226,6 +241,8 @@ export class PlanComponent implements OnInit {
       objClassCode: this.selectedField.code ? this.selectedField.code : "",
       objClassSubCode:this.selectedField.subCode ? this.selectedField.subCode : "",
       targetCode: this.selectedTarget.code? this.selectedTarget.code : "",
+      selectedField: this.selectedField ? JSON.stringify(this.selectedField) : "",
+      selectedTarget: this.selectedTarget ? JSON.stringify(this.selectedTarget) : ""
     });
   }
 
