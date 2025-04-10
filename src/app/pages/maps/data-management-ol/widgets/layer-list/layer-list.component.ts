@@ -216,11 +216,9 @@ export class LayerListComponent implements OnInit {
   }
 
   isCheckAllLayer() {
-    let data = [] as string[];
-    for (let item of this.listLayers) {
-      data.push(item.id);
-    }
-    return data.every((v) => this.selectedLayers.includes(v));
+    return this.listLayers.every((layer) =>
+      this.selectedLayers.includes(layer.id)
+    );
   }
 
   isValid(objClassCode) {
