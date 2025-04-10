@@ -1,43 +1,86 @@
 <div class="card stretch-card layer-list" [hidden]="isHiddenLayerList">
-    <div class="card-header">
-        <h4>{{'map-layer_list' | translate}}</h4> 
-        <button class="btn-close" title="{{'global_close' | translate}}" (click)="close()"><em class="mdi mdi-close mdi-18px"></em></button>
-    </div>
-    <div class="card-body">
-        <perfect-scrollbar class="scrollView" [config]="scrollbarConfig">
-            <div class="group-layers">
-                <div class="detail" [hidden]="isCollapseZoningLayer">
-                    <div class="p-0">
-                        <div class="row">
-                            <div class="col-1">
-                                <input type="checkbox" class="form-group form-check-input" title="{{'layer-list-all_layers' | translate}}" [checked]="isCheckAll" id="checkboxAllLayer" (change)="toggleAllLayer(listLayers, checkboxAllLayer.checked)" #checkboxAllLayer>
-                            </div>
-                            <div class="col-1 text-center">
-                                <img src="assets/icon-layer/new/all-layers.svg" height="28" width="28" alt=""> 
-                            </div>
-                            <div class="col-10 pl-3">
-                                <label class="pl-2" class="layer-list-content" for="checkboxAllLayer"> <strong>{{'layer-list-all_layers' | translate}}</strong></label>
-                            </div>
-                        </div>
-                    </div>
-                    <div *ngFor="let layer of listLayers" class="p-0">
-                        <div class="row align-items-center">
-                            <div class="col-1 mx-auto">
-                                <input type="checkbox" class="form-group form-check-input" title="{{layer.name}}" [checked]="initCheckbox(layer)" (change)="toggleLayer(layer, checkboxLayer.checked)" #checkboxLayer id="{{layer.id}}">
-                            </div>
-                            <div class="col-1 text-center">
-                                <img src="{{layer.iconUrl}}" height="28" width="28" alt=""> 
-                            </div>
-                            <div class="col-10 pl-3">
-                                <label class="pl-2 pt-2" class="layer-list-content" for="{{layer.id}}"> {{layer.name}}</label>
-                            </div>
-                        </div>
-                    </div>
-                </div>
+  <div class="card-header">
+    <h4>{{ 'map-layer_list' | translate }}</h4>
+    <button
+      class="btn-close"
+      title="{{ 'global_close' | translate }}"
+      (click)="close()"
+    >
+      <em class="mdi mdi-close mdi-18px"></em>
+    </button>
+  </div>
+  <div class="card-body">
+    <div class="group-layers" [hidden]="isCollapseZoningLayer">
+      <div class="p-0">
+        <div class="row">
+          <div class="col-1">
+            <input
+              type="checkbox"
+              class="form-group form-check-input"
+              title="{{ 'layer-list-all_layers' | translate }}"
+              [checked]="isCheckAll"
+              id="checkboxAllLayer"
+              (change)="toggleAllLayer(listLayers, checkboxAllLayer.checked)"
+              #checkboxAllLayer
+            />
+          </div>
+          <div class="col-1 text-center">
+            <img
+              src="assets/icon-layer/new/all-layers.svg"
+              height="28"
+              width="28"
+              alt=""
+            />
+          </div>
+          <div class="col-10 pl-3">
+            <label
+              class="pl-2"
+              class="layer-list-content"
+              for="checkboxAllLayer"
+            >
+              <strong>{{ 'layer-list-all_layers' | translate }}</strong></label
+            >
+          </div>
+        </div>
+      </div>
+      <perfect-scrollbar
+        class="scrollView"
+        style="height: calc(100% - 50px)"
+        [config]="scrollbarConfig"
+      >
+        <div *ngFor="let layer of listLayers" class="p-0">
+          <div class="row align-items-center">
+            <div class="col-1 mx-auto">
+              <input
+                type="checkbox"
+                class="form-group form-check-input"
+                title="{{ layer.name }}"
+                [checked]="initCheckbox(layer)"
+                (change)="toggleLayer(layer, checkboxLayer.checked)"
+                #checkboxLayer
+                id="{{ layer.id }}"
+              />
             </div>
-        </perfect-scrollbar>
+            <div class="col-1 text-center">
+              <img src="{{ layer.iconUrl }}" height="28" width="28" alt="" />
+            </div>
+            <div class="col-10 pl-3">
+              <label
+                class="pl-2 pt-2"
+                class="layer-list-content"
+                for="{{ layer.id }}"
+              >
+                {{ layer.name }}</label
+              >
+            </div>
+          </div>
+        </div>
+      </perfect-scrollbar>
     </div>
-    <div class="card-footer text-right">
-        <button type="button" class="btn btn-light" (click)="close()"><em class="mdi mdi-cancel"></em> {{'global_close' | translate}}</button>
-    </div>
+  </div>
+  <div class="card-footer text-right">
+    <button type="button" class="btn btn-light" (click)="close()">
+      <em class="mdi mdi-cancel"></em> {{ 'global_close' | translate }}
+    </button>
+  </div>
 </div>

@@ -13,7 +13,7 @@ import { environment } from '@env/environment';
 @Component({
   selector: 'layer-list',
   templateUrl: './layer-list.component.html',
-  styleUrls: ['./layer-list.component.scss']
+  styleUrls: ['./layer-list.component.scss'],
 })
 export class LayerListComponent implements OnInit {
   /******************************
@@ -24,8 +24,8 @@ export class LayerListComponent implements OnInit {
   @Output() onClose = new EventEmitter<object>();
 
   scrollbarConfig: PerfectScrollbarConfigInterface = { suppressScrollX: false };
-  content: string = "";
-  searchKey: string = "";
+  content: string = '';
+  searchKey: string = '';
   isHiddenLayerList: boolean = true;
   isCheckAll: boolean = false;
   listLayers: LayerListModel[] = [];
@@ -35,10 +35,14 @@ export class LayerListComponent implements OnInit {
 
   apiUrl = environment.MAIN_API_URL;
 
-  constructor(public translate: TranslateService, private pubSubService: PubSubService, private layerListService: LayerListService,
-    private toast: ToastrService) {
+  constructor(
+    public translate: TranslateService,
+    private pubSubService: PubSubService,
+    private layerListService: LayerListService,
+    private toast: ToastrService
+  ) {
     //subcribes when search select layer and turn layer visible
-    this.pubSubService.onSelectLayerSubjectEvent.subscribe(data => {
+    this.pubSubService.onSelectLayerSubjectEvent.subscribe((data) => {
       let objData = data as LayerListModel;
       this.toggleLayer(objData, true);
     });
@@ -50,16 +54,19 @@ export class LayerListComponent implements OnInit {
 
   loadData() {
     try {
-      this.layerListService.getList("name", "asc", "").subscribe(rs => {
-        let result = rs as ApiReturnModel;
-        if (result.code == 0) {
-          this.listLayers = result.data as LayerListModel[];
-        } else {
-          this.toast.error(result.message);
+      this.layerListService.getList('name', 'asc', '').subscribe(
+        (rs) => {
+          let result = rs as ApiReturnModel;
+          if (result.code == 0) {
+            this.listLayers = result.data as LayerListModel[];
+          } else {
+            this.toast.error(result.message);
+          }
+        },
+        (error) => {
+          this.toast.error(error.message);
         }
-      }, error => {
-        this.toast.error(error.message);
-      })
+      );
     } catch (error) {
       this.toast.error(error.message);
     }
@@ -75,7 +82,7 @@ export class LayerListComponent implements OnInit {
   }
 
   initCheckbox(item) {
-    return Basic.isArrayIncludesObject(this.selectedLayers, item)
+    return Basic.isArrayIncludesObject(this.selectedLayers, item);
   }
 
   toggleAllLayer(data: LayerListModel[], isVisible: boolean) {
@@ -84,37 +91,35 @@ export class LayerListComponent implements OnInit {
       if (isVisible) {
         this.selectedLayers.push(item.id);
       } else {
-        this.selectedLayers = Basic.removeObj(this.selectedLayers, item)
+        this.selectedLayers = Basic.removeObj(this.selectedLayers, item);
       }
     }
     this.isCheckAll = isVisible;
     this.onChecked.emit({
-      type: "all",
+      type: 'all',
       data: this.listLayers,
-      checked: isVisible
-    })
+      checked: isVisible,
+    });
   }
 
   toggleLayer(data: LayerListModel, isVisible: boolean) {
     if (isVisible) {
       this.selectedLayers.push(data.id);
     } else {
-      this.selectedLayers = Basic.removeData(this.selectedLayers, data.id)
+      this.selectedLayers = Basic.removeData(this.selectedLayers, data.id);
     }
     this.onChecked.emit({
-      type: "single",
+      type: 'single',
       data: [data],
-      checked: isVisible
-    })
+      checked: isVisible,
+    });
     this.isCheckAll = this.isCheckAllLayer();
   }
 
   isCheckAllLayer() {
-    let data = [] as string[];
-    for (let item of this.listLayers) {
-      data.push(item.id)
-    }
-    return data.every(v => this.selectedLayers.includes(v));
+    return this.listLayers.every((layer) =>
+      this.selectedLayers.includes(layer.id)
+    );
   }
 
   collapseDataLayer() {
@@ -131,9 +136,12 @@ export class LayerListComponent implements OnInit {
 
   getSelectedLayers() {
     // this.selectedLayers.filter((item, index) => this.selectedLayers.indexOf(item) === index);
-    this.selectedLayers = this.selectedLayers.reduce((unique, item) => unique.includes(item) ? unique : [...unique, item], []);
+    this.selectedLayers = this.selectedLayers.reduce(
+      (unique, item) => (unique.includes(item) ? unique : [...unique, item]),
+      []
+    );
     for (let i = 0; i < this.selectedLayers.length; i++) {
-      if (this.selectedLayers[i] === this.selectedLayers[i+1]) {
+      if (this.selectedLayers[i] === this.selectedLayers[i + 1]) {
         this.selectedLayers.splice(i, 1);
       }
     }
@@ -142,14 +150,13 @@ export class LayerListComponent implements OnInit {
 
   getSelectedLayersStage() {
     let listLayer = [];
-    this.listLayers.forEach(layer => {
-      for(let i = 0 ; i < this.selectedLayers.length ; i++) {
+    this.listLayers.forEach((layer) => {
+      for (let i = 0; i < this.selectedLayers.length; i++) {
         if (layer.id === this.selectedLayers[i]) {
           listLayer.push(layer);
         }
       }
     });
     return listLayer;
-  } 
-
+  }
 }

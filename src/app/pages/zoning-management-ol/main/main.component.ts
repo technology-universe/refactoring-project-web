@@ -58,6 +58,7 @@ import { Subject, Subscription, fromEvent } from 'rxjs';
 import WMTSCapabilities from 'ol/format/WMTSCapabilities';
 import { LayerListGroupComponent } from '../widgets/layer-list-group/layer-list-group.component';
 import { isBNH } from '@app/core/lib/check-province-code';
+import { environment } from '@env/environment';
 
 @Component({
   selector: 'app-main',
@@ -88,6 +89,12 @@ export class MainComponent implements AfterViewInit {
   //#region Constant
 
   private readonly PROVINCE_NAME = GlobalVariables.provinceName;
+  
+  private readonly DEFAULT_ZOOM_RESOLUTION = !isNaN(
+    Number(environment.DEFAULT_ZOOM_RESOLUTION)
+  )
+    ? Number(environment.DEFAULT_ZOOM_RESOLUTION)
+    : 2;
 
   //#endregion
 
@@ -342,11 +349,11 @@ export class MainComponent implements AfterViewInit {
   }
 
   registryViewEvent() {
-    // this._view.on('change:resolution', event => {
-    //   // const extent = this._view.calculateExtent(this._map.getSize());
-    //   // const source = this._districtTileLayer.getSource();
-    //   // this.mapServiceOL.configureTilesOriginParam(source, extent, this._view.getZoom());
-    // });
+    this._view.on('change:resolution', event => {
+      const extent = this._view.calculateExtent(this._map.getSize());
+      const source = this._districtTileLayer.getSource();
+      this._mapService.configureTilesOriginParam(source, extent, this._view.getZoom());
+    });
   }
 
   registryMapEvent() {
@@ -455,7 +462,7 @@ export class MainComponent implements AfterViewInit {
         // tileLayer.setVisible(false);
         // vectorImageLayer.setVisible(false);
         // vectorImageLayer.setMaxResolution(tileLayer.getMaxResolution());
-        vectorImageLayer.setMaxResolution(this._dataLayer.getMaxResolution());
+        // vectorImageLayer.setMaxResolution(this._dataLayer.getMaxResolution());
 
         if (!this.selectedFeatureId || !this.selectedFeatureLayerCode) return;
 
@@ -811,7 +818,8 @@ export class MainComponent implements AfterViewInit {
 
     const geometry = feature.getGeometry();
     const coordinates = (geometry as PointOL | Polygon).getFirstCoordinate();
-    const maxResolution = this._singleHighlightLayer.getMaxResolution();
+    // const maxResolution = this._singleHighlightLayer.getMaxResolution();
+    const maxResolution = this.DEFAULT_ZOOM_RESOLUTION;
     const zoom = this._view.getZoomForResolution(maxResolution);
     this._mapService.goTo(this._view, coordinates, Math.ceil(zoom));
   }
