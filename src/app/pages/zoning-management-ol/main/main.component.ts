@@ -2107,8 +2107,6 @@ export class MainComponent implements AfterViewInit {
             }
             expression = parentCode + " in (''" + expression + ")";
             // this.toggleLayer(this._map, objSelectFeature, expression);
-          } else {
-            this.toast.warning(this.translate.instant("zoning-management-feature-not-found"));
           }
           const layerModel = layer as LayerListModel;
 
