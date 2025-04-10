@@ -4445,6 +4445,6 @@
     "tax_code":"Mã số thuế",
 
     "button-data_management_license-history": "Lịch sử cấp phép",
-    "LOCAL_decription": "Báo cáo địa phương",
-    "EGOV_decription": "Báo cáo chính phủ"
+    "LOCAL_decription": "Báo cáo địa phương là báo cáo do các cơ quan tại địa phương (tỉnh, huyện, xã) lập, gửi lên UBND các cấp, tập trung vào tình hình cụ thể tại địa phương như kinh tế, xã hội, hoặc tiến độ thực hiện nhiệm vụ.",
+    "EGOV_decription": "Báo cáo chính phủ là báo cáo tổng hợp gửi lên Chính phủ hoặc các bộ ngành trung ương, phản ánh tình hình kinh tế - xã hội, thực hiện chính sách trên phạm vi toàn quốc, thường mang tính chiến lược và vĩ mô."
 }
