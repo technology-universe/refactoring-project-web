@@ -43,6 +43,7 @@ import { Report8FullComponent } from '@app/pages/indicators/planning/view-report
 import { Report8ComponentBNH } from '@app/pages/indicators/planning/view-report/report8-bnh/report8.component';
 import { Report8FullComponentBNH } from '@app/pages/indicators/planning/view-report/report8-bnh/report8-full.component';
 import { AutoFormDynamicModule } from '@app/reused/auto-form-dynamic/auto-form.module';
+import { DropdownModule } from 'primeng/dropdown';
 
 @NgModule({
   declarations: [
@@ -89,6 +90,7 @@ import { AutoFormDynamicModule } from '@app/reused/auto-form-dynamic/auto-form.m
     TreeModule,
     TreeTableModule,
     UtilsModule,
+    DropdownModule,
   ],
 })
 export class PlanningModule {}
