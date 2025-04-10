@@ -12,147 +12,185 @@ import { PlanService } from '../shared/services/plan.service';
 import { YearService } from '../shared/services/year.service';
 import { YearModel } from '../shared/models/year.model';
 import { PerfectScrollbarConfigInterface } from 'ngx-perfect-scrollbar';
+import { ReportService } from '../shared/services/report.service';
+import { ReportModel } from '../shared/models/report.model';
 
 @Component({
-	selector: 'app-planning',
-	templateUrl: './planning.component.html',
-	styleUrls: ['./planning.component.scss']
+  selector: 'app-planning',
+  templateUrl: './planning.component.html',
+  styleUrls: ['./planning.component.scss'],
 })
 export class PlanningComponent implements OnInit {
-	scrollbarConfig: PerfectScrollbarConfigInterface = { suppressScrollX: false };
-	plans: PlanModel[] = [];
+  scrollbarConfig: PerfectScrollbarConfigInterface = { suppressScrollX: false };
+  plans: PlanModel[] = [];
 
-	page: number = 1;
-	pageSize: number = 10;
+  page: number = 1;
+  pageSize: number = 10;
 
-	searchKey: string = "";
-	sortBy: string = '';
-	sortOrder: string = '';
+  searchKey: string = '';
+  sortBy: string = '';
+  sortOrder: string = '';
 
-	year: string;
-	years: YearModel[] = [];
+  year: string;
+  years: YearModel[] = [];
 
-	@ViewChild('PlanningForecastModal') private planningForecastModal: PlanningForecastModalComponent
+  reportId: string;
+  reports: ReportModel[] = [];
 
-	//delete modal
-	@ViewChild(ConfirmModalComponent) deleteModal;
-	title: string;
-	subTitle: string;
-	modalType: string;
-	
-	isLoading: boolean;
-	module: string;
+  @ViewChild('PlanningForecastModal')
+  private planningForecastModal: PlanningForecastModalComponent;
 
-	constructor(private service: PlanService
-		, private yearService: YearService
+  //delete modal
+  @ViewChild(ConfirmModalComponent) deleteModal;
+  title: string;
+  subTitle: string;
+  modalType: string;
 
-		, private router: Router
-		, public toast: ToastrService
-		, public translate: TranslateService) {
-		if (this.router.url.includes('/indicators/planning')) {
-			this.module = 'planning';
-		} else if (this.router.url.includes('/indicators/value-target')) {
-			this.module = 'value-target';
-		} else {
-			this.module = 'report';
-		}
-	}
+  module: string;
 
-	ngOnInit() {
-		this.year = (new Date()).getFullYear().toString();
-		this.sortBy = "name";
-		this.sortOrder = "asc";
+  constructor(
+    private service: PlanService,
+    private yearService: YearService,
+    private reportService: ReportService,
 
-		this.loadYear();	
-	}
-
-	async loadYear(){
-		try{
-			const result = <ApiReturnModel>await this.yearService.search("", "desc", "").toPromise();
-			if (result.code == 0) {
-				this.years = result.data.filter(x => x.show == '1');
-
-				let currentYearString = (new Date()).getFullYear().toString();
-				let currentYearModel: YearModel = this.years.find(x => x.year == currentYearString)
-				this.year = currentYearModel ? currentYearModel.year : '0';
-
-				this.loadData(true);
-			} else {
-				this.toast.error(result.message);
-			}
-		} catch (error) {
-			this.toast.error(error.message);
-		}
-	}
-
-	async loadData(showLoading: boolean) {
-		if(showLoading) {
-			this.isLoading = true;
-		}
-		
-		try {
-			const result = <ApiReturnModel>await this.service.search(this.sortBy, this.sortOrder, this.searchKey, "", "", (!this.year || this.year == "0") ? "" : this.year).toPromise();
-			if (result.code == 0) {
-				this.plans = result.data;
-			} else {
-				this.toast.error(result.message);
-			}
-		} catch (error) {
-			this.toast.error(error.message);
-		}
-
-		if(showLoading) {
-			this.isLoading = false;
-		}
-	}
-
-	search($event) {
-		this.page = 1
-		this.searchKey = $event['search_string'];
-		this.loadData(false);
-	}
-
-	create() {
-		this.router.navigate(['indicators/planning/create'], { queryParams: {} });
-	}
-
-	edit(id: string) {
-		this.router.navigate(['indicators/planning/update', id], { queryParams: {} });
-	}
-
-	addTime(id: string) {
-		this.router.navigate(['indicators/' + this.module + '/time', id], { queryParams: { year: this.year } });	
-	}
-
-	delete(id: string) {
-		this.title = "indicator-plan-confirmdelete_title";
-		this.subTitle = "indicator-plan-confirmdelete_subtitle";
-		this.modalType = "delete";
-		this.deleteModal.open(id);
-	}
-
-	submit($event) {
-		this.service.delete($event).subscribe(rs => {
-			let result = rs as ApiReturnModel;
-			if (result.code == 0) {
-				this.toast.success(this.translate.instant("delete-success"));
-
-				this.loadData(true);
-			} else {
-				this.toast.error(result.message);
-			}
-		}, error => {
-			this.toast.error(error.message);
-		})
-
-		this.deleteModal.close();
-	}
-
-	openForecastModal(planId: string) {      
-		if(this.plans.find(x => x.id == planId).forecast) {
-			this.planningForecastModal.planId = planId;
-			this.planningForecastModal.loadData();
-			this.planningForecastModal.open();
-		}
+    private router: Router,
+    public toast: ToastrService,
+    public translate: TranslateService
+  ) {
+    if (this.router.url.includes('/indicators/planning')) {
+      this.module = 'planning';
+    } else if (this.router.url.includes('/indicators/value-target')) {
+      this.module = 'value-target';
+    } else {
+      this.module = 'report';
     }
+  }
+
+  ngOnInit() {
+    this.year = new Date().getFullYear().toString();
+    this.sortBy = 'name';
+    this.sortOrder = 'asc';
+
+    this.loadYear();
+    this.loadReports();
+  }
+
+  async loadYear() {
+    try {
+      const result = <ApiReturnModel>(
+        await this.yearService.search('', 'desc', '').toPromise()
+      );
+      if (result.code == 0) {
+        this.years = result.data.filter((x) => x.show == '1');
+
+        let currentYearString = new Date().getFullYear().toString();
+        let currentYearModel: YearModel = this.years.find(
+          (x) => x.year == currentYearString
+        );
+        this.year = currentYearModel ? currentYearModel.year : '0';
+
+        this.loadData();
+      } else {
+        this.toast.error(result.message);
+      }
+    } catch (error) {
+      this.toast.error(error.message);
+    }
+  }
+
+  async loadReports() {
+    try {
+      const result = <ApiReturnModel>(
+        await this.reportService.getList().toPromise()
+      );
+      if (result.code == 0) {
+        this.reports = result.data as ReportModel[];
+      } else {
+        this.toast.error(result.message);
+      }
+    } catch (error) {
+      this.toast.error(error.message);
+    }
+  }
+
+  async loadData() {
+    try {
+      const result = <ApiReturnModel>(
+        await this.service
+          .search(
+            this.sortBy,
+            this.sortOrder,
+            this.searchKey,
+            '',
+            this.reportId ?? '',
+            !this.year || this.year == '0' ? '' : this.year
+          )
+          .toPromise()
+      );
+      if (result.code == 0) {
+        this.plans = result.data;
+      } else {
+        this.toast.error(result.message);
+      }
+    } catch (error) {
+      this.toast.error(error.message);
+    }
+  }
+
+  search($event) {
+    this.page = 1;
+    this.searchKey = $event['search_string'];
+    this.loadData();
+  }
+
+  create() {
+    this.router.navigate(['indicators/planning/create'], { queryParams: {} });
+  }
+
+  edit(id: string) {
+    this.router.navigate(['indicators/planning/update', id], {
+      queryParams: {},
+    });
+  }
+
+  addTime(id: string) {
+    this.router.navigate(['indicators/' + this.module + '/time', id], {
+      queryParams: { year: this.year },
+    });
+  }
+
+  delete(id: string) {
+    this.title = 'indicator-plan-confirmdelete_title';
+    this.subTitle = 'indicator-plan-confirmdelete_subtitle';
+    this.modalType = 'delete';
+    this.deleteModal.open(id);
+  }
+
+  submit($event) {
+    this.service.delete($event).subscribe(
+      (rs) => {
+        let result = rs as ApiReturnModel;
+        if (result.code == 0) {
+          this.toast.success(this.translate.instant('delete-success'));
+
+          this.loadData();
+        } else {
+          this.toast.error(result.message);
+        }
+      },
+      (error) => {
+        this.toast.error(error.message);
+      }
+    );
+
+    this.deleteModal.close();
+  }
+
+  openForecastModal(planId: string) {
+    if (this.plans.find((x) => x.id == planId).forecast) {
+      this.planningForecastModal.planId = planId;
+      this.planningForecastModal.loadData();
+      this.planningForecastModal.open();
+    }
+  }
 }
