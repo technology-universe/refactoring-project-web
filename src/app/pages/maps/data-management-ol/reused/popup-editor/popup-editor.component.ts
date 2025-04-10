@@ -1001,6 +1001,19 @@ export class PopupEditorComponent implements OnInit {
       minValue
     );
   }
+  formatValue(value: any, type: string): string {
+    if (value == null) return '';
+    const num = Number(value);
+    if (isNaN(num)) return value.toString();
+  
+    if (['double', 'float', 'decimal'].includes(type)) {
+      return num.toString().replace('.', ',');
+    }
+    return num.toString();
+  }
+  updateValue(item: any, newValue: string) {
+    item.value.value = newValue ? String(newValue.replace(',', '.')) : "";
+  }
 
   getApiUrlComponent(item) {
     if (item?.key?.toLowerCase() === 'ward') {
