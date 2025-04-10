@@ -114,7 +114,7 @@
           </div>
           <perfect-scrollbar
             [config]="scrollbarConfig"
-            style="height: calc(100% - 180px); top: 0.3rem"
+            style="height: calc(100% - 12.1rem); top: 0.3rem"
           >
             <div
               *ngIf="selectedLayer && showingResults.length > 0"
@@ -323,7 +323,7 @@
           </div>
           <perfect-scrollbar
             [config]="scrollbarConfig"
-            style="height: calc(100% - 200px); top: 0.3rem"
+            style="height: calc(100% - 13.8rem); top: 0.3rem"
           >
             <div
               *ngIf="selectedLayer && showingResults.length > 0"
@@ -390,6 +390,7 @@
   </div>
   <div class="card-footer text-right">
     <button
+      devMode
       class="btn btn-light"
       (click)="handleOpenPopupLog($event)"
       title="Lịch sử thay đổi"
