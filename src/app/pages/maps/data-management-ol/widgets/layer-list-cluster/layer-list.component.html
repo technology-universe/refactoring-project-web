@@ -86,10 +86,10 @@
             <div *ngIf="group.childrend && group.childrend.length > 0">
               <div *ngIf="group.isFolder">
                 <div
-                  class="row cursor-pointer"
-                  (click)="group.isOpen = !group.isOpen"
+                  class="row align-items-center cursor-pointer"
+                  style="gap: 7px"
                 >
-                  <div class="col-1 p-0">
+                  <div class="p-0" (click)="group.isOpen = !group.isOpen">
                     <em
                       *ngIf="group.isOpen"
                       title="{{ 'global_minimize' | translate }}"
@@ -101,7 +101,18 @@
                       class="mdi mdi-folder text-success"
                     ></em>
                   </div>
-                  <div class="col-10 p-0">
+                  <div class="p-0">
+                    <input
+                      id="checkboxAllLayerGroup"
+                      type="checkbox"
+                      class="form-group form-check-input"
+                      [title]="group.layerName"
+                      [checked]="isCheckAllLayerGroup(group)"
+                      (change)="handleToggleAllLayerGroup($event, group)"
+                      #checkboxAllLayerGroup
+                    />
+                  </div>
+                  <div class="p-0">
                     <label class="layer-list-content">
                       <strong>{{ group.layerName }}</strong></label
                     >

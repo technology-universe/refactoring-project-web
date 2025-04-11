@@ -158,7 +158,7 @@ export class PopupDataComponent implements OnInit {
 
     if (!PopupConfig.position.includes(this.position))
       this.position = 'top-left';
-    this.subscription = this.popupService.popupStates$.subscribe(states => {
+    this.subscription = this.popupService.popupStates$.subscribe((states) => {
       this.isHiddenPopup = !states['popup-data'];
     });
   }
@@ -569,6 +569,7 @@ export class PopupDataComponent implements OnInit {
   }
 
   checkAndFormatValue(data: PopupDataModel, value: string) {
+    if (!value) return value;
     if (data.dataType == 'Date') {
       const [year, month, day] = value.split('-');
       return `${day}-${month}-${year}`;
