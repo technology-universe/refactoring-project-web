@@ -80,7 +80,7 @@ import { PopupEditorDynamicComponent } from '../reused-dynamic/popup-editor/popu
 import { StatusType } from '@app/shared/enums/status.type.enum';
 import { MainService } from '@app/core/services/main/main.service';
 import { environment } from '@env/environment';
-import { PopupService } from '../shared/services/popup.service';
+// import { PopupService } from '../shared/services/popup.service';
 import { MapClusterService } from '@app/core/map/services/map.cluster.service';
 import WMTSCapabilities from 'ol/format/WMTSCapabilities';
 
@@ -248,7 +248,7 @@ export class MainClusterComponent implements AfterViewInit {
     private _activatedRoute: ActivatedRoute,
     private _dynamicByAreaService: DynamicByAreaService,
     private _mainService: MainService,
-    private _popupService: PopupService
+    // private _popupService: PopupService
   ) {
     //check permission
     this._isAdmin = this._authService.isAdmin();
@@ -287,7 +287,7 @@ export class MainClusterComponent implements AfterViewInit {
 
   ngOnInit(): void {
     this._loadFieldType();
-    this._popupService.reset();
+    // this._popupService.reset();
   }
 
   ngAfterViewInit(): void {
@@ -617,7 +617,7 @@ export class MainClusterComponent implements AfterViewInit {
     );
     this._singleHighlightLogLayer = this._mapService.initVectorLayer(
       new VectorSource(),
-      StyleConstant.DEFAULT_SINGLE_HIGHLIGHT_LOG_LAYER_STYLE
+      // StyleConstant.DEFAULT_SINGLE_HIGHLIGHT_LOG_LAYER_STYLE
     );
     this._multiReviewImportFeatureLayer = this._mapService.initVectorLayer(
       new VectorSource(),
