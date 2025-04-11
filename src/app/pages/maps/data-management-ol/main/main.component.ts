@@ -181,6 +181,7 @@ export class MainComponent implements AfterViewInit {
   private _isAdmin: boolean = false;
   private _userPermission: UserPermisisonModel[] = [];
   private $toggleFooterSubjectEvent: Subscription;
+  private popupSubscription: Subscription;
 
   currentRole: string = '';
 
@@ -202,6 +203,8 @@ export class MainComponent implements AfterViewInit {
   _isShowLayerList: boolean = false;
   _isShowSearchWidget: boolean = false;
   _isShowEditorWidget: boolean = false;
+  isCollapsed = true;
+
 
   private _coordinateData: MapClickedModel;
   private _selectedLayerToEditor: LayerListModel;
@@ -283,7 +286,10 @@ export class MainComponent implements AfterViewInit {
 
   ngOnInit(): void {
     this._loadFieldType();
-    this._popupService.reset();
+    this._popupService.openPopup('groupBtnPopup');
+    this.popupSubscription = this._popupService.popupStates$.subscribe(states => {
+      this.isCollapsed = !this._popupService.isPopupOpen('groupBtnPopup');
+    });
   }
 
   ngAfterViewInit(): void {
@@ -302,6 +308,9 @@ export class MainComponent implements AfterViewInit {
   ngOnDestroy() {
     this.$toggleFooterSubjectEvent.unsubscribe();
     // this.$valueEmittedSubjectEvent.unsubscribe();
+    if (this.popupSubscription) {
+      this.popupSubscription.unsubscribe();
+    }
   }
 
   //#endregion
@@ -697,7 +706,14 @@ export class MainComponent implements AfterViewInit {
   //#endregion
 
   //#region Event (List Layer Widget)
-
+  toggleGroupBtn(event: Event) {
+    event.stopPropagation();
+    if (this.isCollapsed) {
+      this._popupService.openPopup('groupBtnPopup');
+    } else {
+      this._popupService.closePopup('groupBtnPopup');
+    }
+  }
   handleToggleLayer($event) {
     const type = $event.type;
     const isVisible = $event.checked;

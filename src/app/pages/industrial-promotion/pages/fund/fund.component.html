@@ -27,7 +27,7 @@
   <div class="card full-height">
     <div class="card-body">
       <div class="mb-2">
-        <label for="years" class="title">Năm thực hiện: </label>
+        <label for="years" class="title-total">Năm thực hiện: </label>
         <p-dropdown
           [options]="years"
           [(ngModel)]="selectedYear"
@@ -57,10 +57,10 @@
               <ng-template pTemplate="header">
                 <span class="flex align-items-center gap-2 w-full w-100">
                   <div class="row align-items-center mt-2 mb-2">
-                    <div class="title col-9 p-3">
+                    <div class="title-total col-9 p-3">
                       <strong>{{ fundObjField.displayName }}</strong>
                     </div>
-                    <div class="title col-3 p-3">
+                    <div class="title-total col-3 p-3">
                       {{
                         !data[fundObjField.code.toLowerFirstLetter()]
                           ? 0

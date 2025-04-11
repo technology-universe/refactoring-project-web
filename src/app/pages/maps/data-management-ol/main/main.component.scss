@@ -45,7 +45,6 @@
         opacity: .9;
         color: #333;
         padding: .75rem;
-        box-shadow: rgba(0, 0, 0, 0.19) 0px 10px 20px, rgba(0, 0, 0, 0.23) 0px 6px 6px;
         &:hover {
             background-color: #333;
             color: white;
@@ -72,3 +71,49 @@
     user-select: none;
     -webkit-tap-highlight-color: rgba(0,0,0,0);
 }
+.group-btn-container {
+      display: flex;
+      align-items: center;
+      position: relative;
+    }
+
+    .group-btn {
+      display: flex;
+      align-items: center;
+    }
+
+    .btn-action-group {
+      display: flex;
+      transition: all 0.3s ease;
+      overflow: hidden;
+      max-width: 300px;
+      box-shadow: none; 
+    }
+
+    .btn-action-group.collapsed {
+      max-width: 0;
+      opacity: 0;
+      gap: 0;
+    }
+
+    .btn-action {
+      background-color: #fff;
+      border: 1px solid #ddd;
+      border-radius: 50%;
+      width: 40px;
+      height: 40px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      box-shadow: none; 
+    }
+
+    .btn-action.active {
+      background-color: #007bff;
+      color: #fff;
+    }
+
+    .btn-action img {
+      border-radius: 50%;
+    }
