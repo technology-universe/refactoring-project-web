@@ -520,6 +520,7 @@ export class PopupDataComponent implements OnInit {
   }
 
   checkAndFormatValue(data: PopupDataModel, value: string) {
+    if (!value) return value;
     if (data.dataType == 'Date') {
       const [year, month, day] = value.split('-');
       return `${day}-${month}-${year}`;
