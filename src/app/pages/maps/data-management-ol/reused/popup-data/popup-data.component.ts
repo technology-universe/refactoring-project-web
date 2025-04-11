@@ -191,7 +191,10 @@ export class PopupDataComponent implements OnInit {
 
   handleTogglePopupSize(size: string) {
     this._popupSize = size;
-    if (this._popupSize === this.POPUP_SIZE.LG) this._popupLog.close();
+    if (this._popupSize === this.POPUP_SIZE.LG) {
+      this.popupService.closePopup("popup-log-right");
+      this.popupService.closePopup("popup-log-left");
+    }
   }
 
   handleHeaderClick() {

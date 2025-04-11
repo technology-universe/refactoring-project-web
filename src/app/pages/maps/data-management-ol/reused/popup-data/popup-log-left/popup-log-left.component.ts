@@ -299,9 +299,7 @@ export class PopupLogLeftComponent implements OnInit, OnChanges {
   }
 
   handleTogglePopupSize(size: string) {
-    debugger
     this._popupSize = size;
-    if(this._popupSize == this.POPUP_SIZE.MD) this.popupService.closePopup("groupBtnPopup");
   }
 
   handleHeaderClick() {
