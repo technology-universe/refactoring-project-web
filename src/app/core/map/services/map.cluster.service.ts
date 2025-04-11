@@ -28,12 +28,12 @@ export class MapClusterService {
   private readonly GEOSERVER_OWS_API_URL =
     environment.GEOSERVER_URL + this.WORK_SPACE_NAME + '/ows';
   private readonly PROJCS_NAME = SRID.VN2000.project;
-  private readonly MIN_RESOLUTION = !isNaN(Number(environment.MIN_RESOLUTION))
-    ? Number(environment.MIN_RESOLUTION)
-    : 25;
-  private readonly MAX_RESOLUTION = !isNaN(Number(environment.MAX_RESOLUTION))
-    ? Number(environment.MAX_RESOLUTION)
-    : 25;
+  // private readonly MIN_RESOLUTION = !isNaN(Number(environment.MIN_RESOLUTION))
+  //   ? Number(environment.MIN_RESOLUTION)
+  //   : 25;
+  // private readonly MAX_RESOLUTION = !isNaN(Number(environment.MAX_RESOLUTION))
+  //   ? Number(environment.MAX_RESOLUTION)
+  //   : 25;
   private readonly DEFAULT_DISTANCE_CLUSTER = !isNaN(
     Number(environment.DEFAULT_DISTANCE_CLUSTER)
   )
@@ -247,7 +247,7 @@ export class MapClusterService {
   clusters = new VectorLayer({
     source: this.clusterSource,
     style: this.clusterStyle.bind(this),
-    maxResolution: this.MAX_RESOLUTION,
+    // maxResolution: this.MAX_RESOLUTION,
     // minResolution: this.MIN_RESOLUTION,
     zIndex: 10000,
   });
