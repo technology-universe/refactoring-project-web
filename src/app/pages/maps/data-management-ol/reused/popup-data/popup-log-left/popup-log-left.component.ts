@@ -534,7 +534,7 @@ export class PopupLogLeftComponent implements OnInit, OnChanges {
   loadLog(callback: Function) {
     const filterValue = this.filterForm.getRawValue();
     const body = {
-      //id: this.id,
+      id: this.id,
       sort: filterValue.sort,
       action: filterValue.action,
       start: this.fromDate,
