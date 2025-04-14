@@ -40,6 +40,7 @@ import {
   Point,
   Polygon,
 } from 'ol/geom';
+import { Units } from '@turf/helpers';
 
 import * as StyleConstant from '@app/core/map/constants/style.const';
 import { SRID } from '@app/core/map/constants/srid.const';
@@ -83,6 +84,7 @@ import { environment } from '@env/environment';
 import { PopupService } from '../shared/services/popup.service';
 import { MapClusterService } from '@app/core/map/services/map.cluster.service';
 import WMTSCapabilities from 'ol/format/WMTSCapabilities';
+import * as turf from '@turf/turf';
 
 @Component({
   selector: 'app-main',
@@ -151,6 +153,7 @@ export class MainClusterComponent implements AfterViewInit {
   private _userPosition: Geolocation;
   private _userPositionLayer: VectorLayer<VectorSource>;
   private _singleHighlightLayer: VectorLayer<VectorSource>;
+  private _singleHighlightClusterLayer: VectorLayer<VectorSource>;
   private _singleHighlightLogLayer: VectorLayer<VectorSource>;
   private _multiHighlightLayer: VectorLayer<VectorSource>;
   private _multiReviewImportFeatureLayer: VectorLayer<VectorSource>;
@@ -385,25 +388,49 @@ export class MainClusterComponent implements AfterViewInit {
         return true;
       });
 
-      const validLayers = Array.from(
-        new Set(
-          validFeatures.map(
-            (feature) =>
-              feature.getId()?.toString()?.split('.')?.[0] ??
-              feature
-                .getProperties()
-                ?.['features']?.[0]?.getId()
-                ?.toString()
-                ?.split('.')?.[0]
-          )
-        )
-      );
+      // const validLayers = Array.from(
+      //   new Set(
+      //     validFeatures.map(
+      //       (feature) =>
+      //         feature.getId()?.toString()?.split('.')?.[0] ??
+      //         feature
+      //           .getProperties()
+      //           ?.['features']?.[0]?.getId()
+      //           ?.toString()
+      //           ?.split('.')?.[0]
+      //     )
+      //   )
+      // );
 
-      if (validFeatures?.length > 1 && validLayers?.length > 1) {
-        this.isSelectFeaturesPopup = true;
-        this.selectedFeaturesOnMap = validFeatures;
-        return;
+      for (const validFeature of validFeatures) {
+        const features = validFeature.getProperties()['features'];
+        if (!features?.length) continue;
+        if (features?.length < 2) continue;
+
+        const originFeature = features[0].getGeometry() as Point;
+        const originCoordinates = originFeature?.getCoordinates();
+        const isSame = features.every((feature, index) => {
+          const point = feature.getGeometry() as Point;
+          const from = turf.point(originCoordinates);
+          const to = turf.point(point.getCoordinates());
+          const options = { units: 'miles' as Units };
+
+          const distance = turf.distance(from, to, options);
+          return distance === 0;
+        });
+
+        if (isSame) {
+          this.isSelectFeaturesPopup = true;
+          this.selectedFeaturesOnMap = features;
+          return;
+        }
       }
+
+      // if (validFeatures?.length > 1 && validLayers?.length > 1) {
+      //   this.isSelectFeaturesPopup = true;
+      //   this.selectedFeaturesOnMap = validFeatures;
+      //   return;
+      // }
 
       for (const validFeature of validFeatures) {
         const layer = this.listLayers.find((element) => {
@@ -615,6 +642,10 @@ export class MainClusterComponent implements AfterViewInit {
       new VectorSource(),
       StyleConstant.DEFAULT_SINGLE_HIGHLIGHT_LAYER_STYLE
     );
+    this._singleHighlightClusterLayer = this._mapService.initVectorLayer(
+      new VectorSource(),
+      StyleConstant.DEFAULT_SINGLE_HIGHLIGHT_LAYER_STYLE
+    );
     this._singleHighlightLogLayer = this._mapService.initVectorLayer(
       new VectorSource(),
       StyleConstant.DEFAULT_SINGLE_HIGHLIGHT_LOG_LAYER_STYLE
@@ -648,6 +679,7 @@ export class MainClusterComponent implements AfterViewInit {
     this._map.addLayer(this._userPositionLayer);
     this._map.addLayer(this._multiHighlightLayer);
     this._map.addLayer(this._singleHighlightLayer);
+    this._map.addLayer(this._singleHighlightClusterLayer);
     this._map.addLayer(this._singleHighlightLogLayer);
     this._map.addLayer(this._multiReviewImportFeatureLayer);
     this._map.addLayer(this._drawCreateLayer);
@@ -701,6 +733,28 @@ export class MainClusterComponent implements AfterViewInit {
         features.forEach((element) => {
           if (element === feature) return;
           this._singleHighlightLayer.getSource().removeFeature(element);
+        });
+      }
+    });
+
+    this._singleHighlightLayer
+      .getSource()
+      .on(['removefeature', 'clear'], (event) => {
+        const features = this._singleHighlightLayer.getSource().getFeatures();
+        if (features?.length > 1) return;
+        this._singleHighlightClusterLayer.getSource().clear();
+      });
+
+    this._singleHighlightClusterLayer.getSource().on('addfeature', (event) => {
+      const feature = event.feature;
+      // Hạn chế số lượng Feature tối đa của lớp singleHighlightLayer là 1
+      const features = this._singleHighlightClusterLayer
+        .getSource()
+        .getFeatures();
+      if (features?.length > 1) {
+        features.forEach((element) => {
+          if (element === feature) return;
+          this._singleHighlightClusterLayer.getSource().removeFeature(element);
         });
       }
     });
@@ -1756,8 +1810,9 @@ export class MainClusterComponent implements AfterViewInit {
 
     if (geometry instanceof Point) {
       const coordinates = geometry.getCoordinates();
-      const resolution = this.DEFAULT_ZOOM_RESOLUTION;
-      const zoom = this._view.getZoomForResolution(resolution);
+      // const resolution = this.DEFAULT_ZOOM_RESOLUTION;
+      // const zoom = this._view.getZoomForResolution(resolution);
+      const zoom = this._view.getMaxZoom();
       this._mapService.goTo(this._view, coordinates, Math.ceil(zoom));
     }
 
@@ -2143,8 +2198,16 @@ export class MainClusterComponent implements AfterViewInit {
       feature.getProperties()['Id'] ??
       feature.getProperties()?.['features']?.[0]?.getProperties()['Id'];
     if (!dataId) return;
+    const clusterFeature = this._mapClusterService.getClusterCircleFeature(
+      this.selectedFeaturesOnMap,
+      this._view.getResolution(),
+      feature
+    );
     this.isSelectFeaturesPopup = false;
     this.selectedFeaturesOnMap = [];
+    this._singleHighlightClusterLayer
+      .getSource()
+      .addFeature(clusterFeature?.[0]);
     this._getDataSingleHighlightFeature(dataId, layer);
     this.handleZoomToFeature({ data: { id: dataId }, layer: layer });
   }
