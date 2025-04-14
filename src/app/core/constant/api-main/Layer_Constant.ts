@@ -89,7 +89,6 @@ export const LayerConstant = {
     OBJ_TYPE_GET_LIST_BY_OBJ_CLASSS: "ObjType/byObjClass/{objClass}?searchKey={searchKey}",
     GET_LIST_SAMPLE_CERTIFICATE:"ManageCertSample",
     IMPORT_CERT_SAMPLE: "ManageCertSample/import",
-    UPDATE_REPORT_SAMPLE: "ManagementFileReport/{id}",
 
     MENU_CRUD: "menu",
     MENU_ACTIVE: "menu/hide",
