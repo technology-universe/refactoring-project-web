@@ -40,6 +40,7 @@ export class MapClusterService {
     ? Number(environment.DEFAULT_DISTANCE_CLUSTER)
     : 25;
 
+  map: Map;
   layers: LayerListModel[] = [];
   circleDistanceMultiplier = 1;
   circleFootSeparation = 28;
@@ -119,7 +120,10 @@ export class MapClusterService {
    * @return {Style} A style to render an expanded view of the cluster members.
    */
   clusterCircleStyle(cluster, resolution) {
-    if (cluster !== this.clickFeature || resolution !== this.clickResolution) {
+    if (
+      this.map.getView().getZoom() !== this.map.getView().getMaxZoom() &&
+      (cluster !== this.clickFeature || resolution !== this.clickResolution)
+    ) {
       return;
     }
 
@@ -145,6 +149,24 @@ export class MapClusterService {
       styles.push(this.clusterMemberStyle(feature));
       return styles;
     }, []);
+  }
+
+  getClusterCircleFeature(clusterMembers, resolution, selectedFeature) {
+    return this.generatePointsCircle(
+      clusterMembers.length,
+      selectedFeature.getGeometry().getCoordinates(),
+      resolution
+    )
+      .map((coordinates, i) => {
+        if (selectedFeature.getId() !== clusterMembers[i].getId()) return;
+        const point = new Point(coordinates);
+        const feature = new Feature({
+          ...clusterMembers[i].getProperties(),
+          geometry: point,
+        });
+        return feature;
+      })
+      .filter(Boolean);
   }
 
   /**
@@ -297,6 +319,7 @@ export class MapClusterService {
     map.addLayer(this.clusterHulls);
     map.addLayer(this.clusters);
     map.addLayer(this.clusterCircles);
+    this.map = map;
   }
 
   importLayerIcons(layers: LayerListModel[]) {
