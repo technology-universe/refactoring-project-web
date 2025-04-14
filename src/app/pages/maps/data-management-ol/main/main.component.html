@@ -87,60 +87,70 @@
       (onSubmitImportExcel)="handleSubmitImportExcelEditorWidget($event)"
       (onReviewImportExcel)="handleReviewImportExcelEditorWidget($event)"
     ></editor-widget>
-    <div class="group-btn btn-action-group">
-      <button
-        [ngClass]="{ active: _isShowLayerList }"
-        class="btn btn-action btn-action-popup"
-        (click)="handleOpenLayerlist()"
-        title="{{ 'map-layer_list' | translate }}"
-      >
-        <em class="mdi mdi-layers mdi-18px"></em>
-      </button>
-      <button
-        [ngClass]="{ active: _isShowSearchWidget }"
-        class="btn btn-action btn-action-popup"
-        (click)="handleOpenSearchWidget()"
-        title="{{ 'map-search_widget' | translate }}"
-      >
-        <em class="mdi mdi-magnify mdi-18px"></em>
-      </button>
-      <button
-        [ngClass]="{ active: _isShowEditorWidget }"
-        *ngIf="currentRole != 'LGSP'"
-        class="btn btn-action btn-action-popup"
-        (click)="handleOpenEditorWidget()"
-        title="{{ 'map-editor_widget' | translate }}"
-      >
-        <em class="mdi mdi-pencil mdi-18px"></em>
-      </button>
-      <button
-        class="btn btn-action"
-        title="{{ 'map-toogle_to_imagery' | translate }}"
-        *ngIf="basemapType === BASEMAP_TYPE.Map"
-        (click)="handleChangeBasemapType(BASEMAP_TYPE.Satellite)"
-      >
-        <img
-          src="assets/icon-layer/basemap/map_streets.png"
-          style="border-radius: 50%"
-          alt=""
-          width="18"
-          height="18"
-        />
-      </button>
-      <button
-        class="btn btn-action"
-        title="{{ 'map-toogle_to_street' | translate }}"
-        *ngIf="basemapType === BASEMAP_TYPE.Satellite"
-        (click)="handleChangeBasemapType(BASEMAP_TYPE.Map)"
-      >
-        <img
-          src="assets/icon-layer/basemap/map_sat.png"
-          style="border-radius: 50%"
-          alt=""
-          width="18"
-          height="18"
-        />
-      </button>
+    <div class="group-btn-container">
+      <div class="group-btn">
+        <button
+          class="btn btn-action"
+          (click)="toggleGroupBtn($event)"
+        >
+          <em class="mdi mdi-18px" [ngClass]="isCollapsed ? 'mdi-chevron-left' : 'mdi-chevron-right'"></em>
+        </button>
+        <div class="btn-action-group" [ngClass]="{ collapsed: isCollapsed }">
+          <button
+            [ngClass]="{ active: _isShowLayerList }"
+            class="btn btn-action btn-action-popup"
+            (click)="handleOpenLayerlist()"
+            title="{{ 'map-layer_list' | translate }}"
+          >
+            <em class="mdi mdi-layers mdi-18px"></em>
+          </button>
+          <button
+            [ngClass]="{ active: _isShowSearchWidget }"
+            class="btn btn-action btn-action-popup"
+            (click)="handleOpenSearchWidget()"
+            title="{{ 'map-search_widget' | translate }}"
+          >
+            <em class="mdi mdi-magnify mdi-18px"></em>
+          </button>
+          <button
+            [ngClass]="{ active: _isShowEditorWidget }"
+            *ngIf="currentRole != 'LGSP'"
+            class="btn btn-action btn-action-popup"
+            (click)="handleOpenEditorWidget()"
+            title="{{ 'map-editor_widget' | translate }}"
+          >
+            <em class="mdi mdi-pencil mdi-18px"></em>
+          </button>
+          <button
+            class="btn btn-action"
+            title="{{ 'map-toogle_to_imagery' | translate }}"
+            *ngIf="basemapType === BASEMAP_TYPE.Map"
+            (click)="handleChangeBasemapType(BASEMAP_TYPE.Satellite)"
+          >
+            <img
+              src="assets/icon-layer/basemap/map_streets.png"
+              style="border-radius: 50%"
+              alt=""
+              width="18"
+              height="18"
+            />
+          </button>
+          <button
+            class="btn btn-action"
+            title="{{ 'map-toogle_to_street' | translate }}"
+            *ngIf="basemapType === BASEMAP_TYPE.Satellite"
+            (click)="handleChangeBasemapType(BASEMAP_TYPE.Map)"
+          >
+            <img
+              src="assets/icon-layer/basemap/map_sat.png"
+              style="border-radius: 50%"
+              alt=""
+              width="18"
+              height="18"
+            />
+          </button>
+        </div>
+      </div>
     </div>
   </div>
   <ng-container>

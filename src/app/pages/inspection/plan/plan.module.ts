@@ -10,9 +10,10 @@ import { CreateComponent } from './create/create.component';
 import { AutoFormModule } from '@app/reused/auto-form/auto-form.module';
 import { NgxDocViewerModule } from 'ngx-doc-viewer';
 import { BusinessModalComponent } from './business-modal/business-modal.component';
+import { PopupWaringComponent } from './popup-waring/popup-waring.component';
 
 @NgModule({
-  declarations: [PlanComponent, DetailComponent, CreateComponent, BusinessModalComponent],
+  declarations: [PlanComponent, DetailComponent, CreateComponent, BusinessModalComponent,PopupWaringComponent],
   imports: [
     CommonModule,
     PlanRoutingModule,

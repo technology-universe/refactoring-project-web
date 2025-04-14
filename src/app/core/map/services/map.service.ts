@@ -79,12 +79,12 @@ export class MapService {
   private readonly DEFAULT_ZOOM = !isNaN(Number(environment.DEFAULT_ZOOM))
     ? Number(environment.DEFAULT_ZOOM)
     : 10;
-  private readonly MIN_ZOOM = !isNaN(Number(environment.MIN_ZOOM))
-    ? Number(environment.MIN_ZOOM)
-    : 10;
-  private readonly MAX_ZOOM = !isNaN(Number(environment.MAX_ZOOM))
-    ? Number(environment.MAX_ZOOM)
-    : 19;
+  // private readonly MIN_ZOOM = !isNaN(Number(environment.MIN_ZOOM))
+  //   ? Number(environment.MIN_ZOOM)
+  //   : 10;
+  // private readonly MAX_ZOOM = !isNaN(Number(environment.MAX_ZOOM))
+  //   ? Number(environment.MAX_ZOOM)
+  //   : 19;
   // private readonly MIN_RESOLUTION = !isNaN(Number(environment.MIN_RESOLUTION))
   //   ? Number(environment.MIN_RESOLUTION)
   //   : 25;
@@ -196,8 +196,8 @@ export class MapService {
       projection: this.PROJCS_NAME,
       center: fromLonLat(this.CENTER_COORDINATES, this.PROJCS_NAME),
       zoom: this.DEFAULT_ZOOM,
-      minZoom: this.MIN_ZOOM,
-      maxZoom: this.MAX_ZOOM,
+      // minZoom: this.MIN_ZOOM,
+      // maxZoom: this.MAX_ZOOM,
       constrainResolution: true,
     });
 
@@ -560,7 +560,7 @@ export class MapService {
     const tileSource = source as TileWMS;
     if (!tileSource) return;
 
-    tileSource.updateParams({
+    tileSource?.updateParams({
       LAYERS: isVisible ? validListLayerCode?.join(',') : '',
     });
   }
@@ -648,15 +648,15 @@ export class MapService {
     extent: number[],
     zoom: number = 0
   ) {
-    // Khắc phục tình trạng lặp label trên layer
-    const tileCache = source['tileCache'];
-    if (!tileCache) return;
+    // // Khắc phục tình trạng lặp label trên layer
+    // const tileCache = source['tileCache'];
+    // if (!tileCache) return;
 
-    const listCache = tileCache
-      .getValues()
-      .map((element) => element.getTileCoord()[0]);
-    const listCacheUnique = [...new Set(listCache)];
-    if (listCacheUnique.includes(zoom)) return;
+    // const listCache = tileCache
+    //   .getValues()
+    //   .map((element) => element.getTileCoord()[0]);
+    // const listCacheUnique = [...new Set(listCache)];
+    // if (listCacheUnique.includes(zoom)) return;
 
     const sourceTileWMS = source as TileWMS;
     sourceTileWMS.updateParams({

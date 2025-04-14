@@ -60,13 +60,15 @@ table th {
   }
   
   .description-text {
-    color: #4682B4;   
+
     display: block;   
     text-align: left;
     width: 100%;  
     line-height: 1.5;   
-    font-size: 16px;  
+    font-size: 14px;  
     position: relative;
+    color: #aaa;
+    font-style: italic;
   }
   
   .description-text.clamped {
@@ -97,4 +99,7 @@ table th {
   .description-text {
     transition: all 0.3s ease;
   }
-  
+  .custom-tab-title {
+    font-weight: bold; 
+    font-size: 16px; 
+  }

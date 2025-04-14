@@ -737,22 +737,16 @@
                       <input
                         *ngIf="
                           item.value.componentUi == 'InputText' &&
-                          [
-                            'int',
-                            'long',
-                            'double',
-                            'float',
-                            'decimal'
-                          ].includes(item.value.type)
+                          ['int', 'long', 'double', 'float', 'decimal'].includes(item.value.type)
                         "
-                        [disabled]="
-                          !isCreatePopup && item.value.preventEdit == 1
-                        "
-                        [ngModel]="item.value.value"
-                        (ngModelChange)="item.value.value = $event"
+                        [disabled]="!isCreatePopup && item.value.preventEdit == 1"
+                        [ngModel]="formatValue(item.value.value, item.value.type)"
+                        (ngModelChange)="updateValue(item, $event)"
                         type="text"
                         class="form-control mb-2"
-                        [mask]="'separator'"
+                        [mask]="['int', 'long'].includes(item.value.type) ? 'separator' : 'separator.2'"
+                        [thousandSeparator]="'.'"
+                        [decimalMarker]="','"
                       />
                       <input
                         *ngIf="item.value.componentUi == 'Calendar(Date)'"
@@ -894,6 +888,7 @@
   <div class="card-footer text-right" [hidden]="isMinimizePopup">
     <div class="btn-action-group">
       <button
+        devMode
         class="btn-action-popup text-info"
         (click)="popupOCRComponent.openDialog()"
         title="OCR văn bản"

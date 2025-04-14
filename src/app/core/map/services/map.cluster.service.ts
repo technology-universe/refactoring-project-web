@@ -28,18 +28,19 @@ export class MapClusterService {
   private readonly GEOSERVER_OWS_API_URL =
     environment.GEOSERVER_URL + this.WORK_SPACE_NAME + '/ows';
   private readonly PROJCS_NAME = SRID.VN2000.project;
-  private readonly MIN_RESOLUTION = !isNaN(Number(environment.MIN_RESOLUTION))
-    ? Number(environment.MIN_RESOLUTION)
-    : 25;
-  private readonly MAX_RESOLUTION = !isNaN(Number(environment.MAX_RESOLUTION))
-    ? Number(environment.MAX_RESOLUTION)
-    : 25;
+  // private readonly MIN_RESOLUTION = !isNaN(Number(environment.MIN_RESOLUTION))
+  //   ? Number(environment.MIN_RESOLUTION)
+  //   : 25;
+  // private readonly MAX_RESOLUTION = !isNaN(Number(environment.MAX_RESOLUTION))
+  //   ? Number(environment.MAX_RESOLUTION)
+  //   : 25;
   private readonly DEFAULT_DISTANCE_CLUSTER = !isNaN(
     Number(environment.DEFAULT_DISTANCE_CLUSTER)
   )
     ? Number(environment.DEFAULT_DISTANCE_CLUSTER)
     : 25;
 
+  map: Map;
   layers: LayerListModel[] = [];
   circleDistanceMultiplier = 1;
   circleFootSeparation = 28;
@@ -119,7 +120,10 @@ export class MapClusterService {
    * @return {Style} A style to render an expanded view of the cluster members.
    */
   clusterCircleStyle(cluster, resolution) {
-    if (cluster !== this.clickFeature || resolution !== this.clickResolution) {
+    if (
+      this.map.getView().getZoom() !== this.map.getView().getMaxZoom() &&
+      (cluster !== this.clickFeature || resolution !== this.clickResolution)
+    ) {
       return;
     }
 
@@ -145,6 +149,24 @@ export class MapClusterService {
       styles.push(this.clusterMemberStyle(feature));
       return styles;
     }, []);
+  }
+
+  getClusterCircleFeature(clusterMembers, resolution, selectedFeature) {
+    return this.generatePointsCircle(
+      clusterMembers.length,
+      selectedFeature.getGeometry().getCoordinates(),
+      resolution
+    )
+      .map((coordinates, i) => {
+        if (selectedFeature.getId() !== clusterMembers[i].getId()) return;
+        const point = new Point(coordinates);
+        const feature = new Feature({
+          ...clusterMembers[i].getProperties(),
+          geometry: point,
+        });
+        return feature;
+      })
+      .filter(Boolean);
   }
 
   /**
@@ -247,7 +269,7 @@ export class MapClusterService {
   clusters = new VectorLayer({
     source: this.clusterSource,
     style: this.clusterStyle.bind(this),
-    maxResolution: this.MAX_RESOLUTION,
+    // maxResolution: this.MAX_RESOLUTION,
     // minResolution: this.MIN_RESOLUTION,
     zIndex: 10000,
   });
@@ -297,6 +319,7 @@ export class MapClusterService {
     map.addLayer(this.clusterHulls);
     map.addLayer(this.clusters);
     map.addLayer(this.clusterCircles);
+    this.map = map;
   }
 
   importLayerIcons(layers: LayerListModel[]) {

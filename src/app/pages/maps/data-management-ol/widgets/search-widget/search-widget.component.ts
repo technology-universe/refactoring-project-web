@@ -6,7 +6,6 @@ import {
   ViewChild,
   Input,
 } from '@angular/core';
-import { TranslateService } from '@ngx-translate/core';
 import { PerfectScrollbarConfigInterface } from 'ngx-perfect-scrollbar';
 import { PubSubService } from '@core/services/pub-sub/pub-sub.service';
 import {
@@ -15,8 +14,6 @@ import {
   LayerGroupModel,
 } from '@shared/models/layerlist.model';
 import { Basic } from '@core/lib/basic';
-import { SelectboxWSearchComponent } from '@reused/selectbox-w-search/selectbox-w-search.component';
-import { SearchService } from '../../shared/services/search.service';
 import { ToastrService } from 'ngx-toastr';
 import { ApiReturnModel, ListPagingModel } from '@shared/models/global.model';
 import { SearchWidgetConfig } from './search-widget.config';
@@ -162,7 +159,6 @@ export class SearchWidgetComponent implements OnInit {
   _currentLayerFields: LayerFieldsModel[] = [];
   private subscription!: Subscription;
 
-
   //#endregion
 
   //#region Constructor
@@ -194,8 +190,7 @@ export class SearchWidgetComponent implements OnInit {
 
   //#region Lifecycle Hook
 
-  ngOnInit(): void {
-  }
+  ngOnInit(): void {}
   ngOnDestroy(): void {
     this.onChangeGISValueSubjectEvent$.unsubscribe();
     this.subscription?.unsubscribe();

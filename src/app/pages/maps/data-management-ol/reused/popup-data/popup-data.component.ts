@@ -158,7 +158,7 @@ export class PopupDataComponent implements OnInit {
 
     if (!PopupConfig.position.includes(this.position))
       this.position = 'top-left';
-    this.subscription = this.popupService.popupStates$.subscribe(states => {
+    this.subscription = this.popupService.popupStates$.subscribe((states) => {
       this.isHiddenPopup = !states['popup-data'];
     });
   }
@@ -191,7 +191,10 @@ export class PopupDataComponent implements OnInit {
 
   handleTogglePopupSize(size: string) {
     this._popupSize = size;
-    if (this._popupSize === this.POPUP_SIZE.LG) this._popupLog.close();
+    if (this._popupSize === this.POPUP_SIZE.LG) {
+      this.popupService.closePopup("popup-log-right");
+      this.popupService.closePopup("popup-log-left");
+    }
   }
 
   handleHeaderClick() {
@@ -569,6 +572,7 @@ export class PopupDataComponent implements OnInit {
   }
 
   checkAndFormatValue(data: PopupDataModel, value: string) {
+    if (!value) return value;
     if (data.dataType == 'Date') {
       const [year, month, day] = value.split('-');
       return `${day}-${month}-${year}`;

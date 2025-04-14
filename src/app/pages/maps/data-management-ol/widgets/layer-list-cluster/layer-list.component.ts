@@ -138,6 +138,27 @@ export class LayerListClusterComponent implements OnInit {
     this.refreshClusterSource();
   }
 
+  handleToggleAllLayerGroup($event: any, group: LayerGroupModel) {
+    const isVisible = $event.target.checked;
+    if (isVisible)
+      this.selectedLayers = [
+        ...this.selectedLayers,
+        ...group.childrend.map((child) => child.id),
+      ];
+    else
+      this.selectedLayers = this.selectedLayers.filter((layerId) =>
+        group.childrend.every((child) => child.id !== layerId)
+      );
+
+    this.onChecked.emit({
+      type: 'multiple',
+      data: this.listLayers.filter((layer) =>
+        this.selectedLayers.includes(layer.id)
+      ),
+      checked: isVisible,
+    });
+  }
+
   handleToggleLayer(data: LayerListModel, isVisible: boolean) {
     if (isVisible) {
       this.selectedLayers.push(data.id);
@@ -197,11 +218,9 @@ export class LayerListClusterComponent implements OnInit {
   }
 
   isCheckAllLayer() {
-    let data = [] as string[];
-    for (let item of this.listLayers) {
-      data.push(item.id);
-    }
-    return data.every((v) => this.selectedLayers.includes(v));
+    return this.listLayers.every((layer) =>
+      this.selectedLayers.includes(layer.id)
+    );
   }
 
   isValid(objClassCode) {
@@ -220,6 +239,12 @@ export class LayerListClusterComponent implements OnInit {
       )
       ?.map((layer) => layer.codeOnDb);
     this._mapClusterService.resetClusterSource(selectedLayerCodes);
+  }
+
+  isCheckAllLayerGroup(group: LayerGroupModel) {
+    return group.childrend.every((child) =>
+      this.selectedLayers.includes(child.id)
+    );
   }
 
   //#endregion
