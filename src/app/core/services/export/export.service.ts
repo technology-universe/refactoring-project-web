@@ -9,7 +9,7 @@ export class ExportService {
   constructor(private _http: HttpClient) {}
   systemApiUrl = environment.SYSTEM_API_URL;
 
-  exportExcel(objClassCode, moduleUrl: string, searchKey, code = '') {
+  exportExcel(objClassCode, moduleUrl: string, searchKey, code) {
     let url = moduleUrl.concat(objClassCode).concat('/exportExcel?searchKey={searchKey}&code={code}')
                                             .replace('{code}', code)
                                             .replace('{searchKey}', searchKey);
