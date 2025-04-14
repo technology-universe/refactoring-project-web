@@ -1,4 +1,4 @@
-import { Component, OnInit, ViewChild } from '@angular/core';
+import { ChangeDetectorRef, Component, ElementRef, OnInit, ViewChild } from '@angular/core';
 import { PerfectScrollbarConfigInterface } from 'ngx-perfect-scrollbar';
 import { LayerFieldsModel, LayerListModel } from '@shared/models/layerlist.model';
 import { ActivatedRoute, Router } from "@angular/router";
@@ -14,6 +14,7 @@ import { Basic } from '@app/core/lib/basic';
 import { UserPermissionService } from '@core/services/permission/services/user-permission.service';
 import { PermissionType } from '@core/services/permission/enums/permission.enum';
 import { PopupConfig } from '@reused/shared/config/popup.config';
+import { environment } from '@env/environment';
 @Component({
   selector: 'app-artist-manage',
   templateUrl: './artist-manage.component.html',
@@ -38,21 +39,26 @@ export class ArtistManageComponent implements OnInit {
   //sort
   sort: string = "desc";
   sortBy: string = "createdAt";
+  environment = environment;
+  isExpanded = false;
+  showMore = false;
 
   notShowingFieldHeader: string[] = PopupConfig.notShowingExtendedSailorManage;
 
   @ViewChild(ConfirmModalComponent) _deleteModal: ConfirmModalComponent;
+  @ViewChild('descriptionText', { static: false }) descriptionText!: ElementRef<HTMLSpanElement>;
   title: string;
   subTitle: string;
   modalType: string;
+  hasOverflow = false; 
 
   _permissionViewType: PermissionType = PermissionType.view;
   _permissionUpdateType: PermissionType = PermissionType.update;
   _permissionCreateType: PermissionType = PermissionType.create;
   _permissionDeleteType: PermissionType = PermissionType.delete;
 
-  constructor(private extendedDataService: ExtendedDataService, private authService: AuthService, private routerService: Router, private activatedRoute: ActivatedRoute, 
-    public toast: ToastrService, public basicService: BasicService, public translate: TranslateService, private userPermService: UserPermissionService) { 
+  constructor(    private cdr: ChangeDetectorRef, private extendedDataService: ExtendedDataService, private authService: AuthService, private routerService: Router, private activatedRoute: ActivatedRoute,
+    public toast: ToastrService, public basicService: BasicService, public translate: TranslateService, private userPermService: UserPermissionService) {
       this.activatedRoute.queryParams.subscribe(data => {
         this.page = data.page ? parseInt(data.page) : 1;
         this.searchKey = data.searchKey ? data.searchKey : "";
@@ -66,7 +72,29 @@ export class ArtistManageComponent implements OnInit {
     this.loadObjFieldsData();
     this.loadData(this.extendedCode, this.page, this.sort, this.sortBy, this.searchKey);
   }
+  ngAfterViewInit() {
+    this.checkOverflow();
+  }
 
+  checkOverflow() {
+    const checkElement = () => {
+      if (this.descriptionText?.nativeElement && this.currentLayer?.decription) {
+        const element = this.descriptionText.nativeElement;
+        if (!this.isExpanded) {
+          this.hasOverflow = element.scrollHeight > element.clientHeight;
+        }
+        this.showMore = this.hasOverflow;
+        this.cdr.detectChanges();
+      } else {
+        setTimeout(checkElement, 100);
+      }
+    };
+    setTimeout(checkElement, 0);
+  }
+
+  toggleExpand() {
+    this.isExpanded = !this.isExpanded;
+  }
   checkPermission(objClass: LayerListModel, type: PermissionType){
     return this.userPermService.checkPermission(objClass, type)
   }
@@ -144,7 +172,7 @@ export class ArtistManageComponent implements OnInit {
       sortBy: this.sortBy,
       searchKey: this.searchKey
     });
-      
+
   }
 
   back(){
@@ -181,10 +209,10 @@ export class ArtistManageComponent implements OnInit {
     if (obj instanceof Object) {
       return obj.name;
     }
-    if(obj && header.dataType && header.dataType.toLowerCase().includes('date')){  
+    if(obj && header.dataType && header.dataType.toLowerCase().includes('date')){
       return Basic.formatDateTime(obj);
     }
-    return obj; 
+    return obj;
   }
 
   changePage($event) {
@@ -232,5 +260,4 @@ export class ArtistManageComponent implements OnInit {
       this.toast.error(error.message);
     })
   }
-
 }

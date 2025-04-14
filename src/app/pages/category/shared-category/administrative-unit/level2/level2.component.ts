@@ -45,7 +45,8 @@ export class Level2Component implements OnInit {
     title: string;
     subTitle: string;
     modalType: string;
-
+    environment = environment;
+    level2 = "District"
     lgspList: LgspDistrict[] = []
     // ẩn nút chi tiết modal
     isHide: boolean

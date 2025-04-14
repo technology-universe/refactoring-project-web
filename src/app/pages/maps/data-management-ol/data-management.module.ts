@@ -22,6 +22,7 @@ import { NgxCaptureModule } from 'ngx-capture';
 import { PopupSummaryComponent } from './reused/popup-summary/popup-summary.component';
 import { PopupFilterComponent } from './widgets/search-widget/popup-filter/popup-filter.component';
 import { AutoFormModule } from '@app/reused/auto-form/auto-form.module';
+import { FileUploadModule } from 'primeng/fileupload';
 
 import { FillCoordinatesInputDynamicComponent } from './reused-dynamic/fill-coordinates-input/fill-coordinates-input.component';
 import { PopupDataDynamicComponent } from './reused-dynamic/popup-data/popup-data.component';
@@ -30,6 +31,9 @@ import { PopupEditorDynamicComponent } from './reused-dynamic/popup-editor/popup
 import { LinkTableMngDynamicModule } from './add-on-modules/link-table-mng-dynamic/link-table-mng.module';
 import { MainClusterComponent } from './main-cluster/main.component';
 import { LayerListClusterComponent } from './widgets/layer-list-cluster/layer-list.component';
+import { PopupOCRComponent } from './reused/popup-ocr/popup-ocr.component';
+import { DocumentCanvasComponent } from './reused/document-canvas/document-canvas.component';
+import { ConfirmDialogModule } from 'primeng/confirmdialog';
 import { DialogModule } from 'primeng/dialog';
 
 @NgModule({
@@ -55,6 +59,8 @@ import { DialogModule } from 'primeng/dialog';
 
     MainClusterComponent,
     LayerListClusterComponent,
+    PopupOCRComponent,
+    DocumentCanvasComponent,
   ],
   imports: [
     CommonModule,
@@ -67,6 +73,8 @@ import { DialogModule } from 'primeng/dialog';
     MapSharedModule,
     NgxCaptureModule,
     AutoFormModule,
+    FileUploadModule,
+    ConfirmDialogModule,
     DialogModule,
   ],
 })

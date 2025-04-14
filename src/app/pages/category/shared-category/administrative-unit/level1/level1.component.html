@@ -13,6 +13,7 @@
                     {{"log_system-sync" |
                     translate}}</button>
                 <button (click)="create()" class="btn btn-primary" ><em class="mdi mdi-plus"></em> {{"global_create" | translate}}</button>
+                <app-category-export-excel *ngIf="isAdmin()" [objClassCode]="level1" [moduleUrl]="environment.CAT_API_URL" [searchKey] = "searchKey"></app-category-export-excel>
             </div>
         </div>
     </div>

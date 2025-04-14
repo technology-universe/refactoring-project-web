@@ -1,0 +1,130 @@
+<p-timeline [value]="dataLog" align="left" styleClass="customized-timeline">
+  <ng-template pTemplate="marker" let-event>
+    <p-tag
+      [severity]="event.actionSeverity"
+      [icon]="
+        event.Action === 'DELETE'
+          ? 'pi pi-trash'
+          : event.Action === 'INSERT'
+          ? 'pi pi-plus'
+          : event.Action === 'UPDATE'
+          ? 'pi pi-pencil'
+          : 'pi pi-question'
+      "
+      [rounded]="true"
+    ></p-tag>
+  </ng-template>
+  <ng-template pTemplate="content" let-data>
+    <p-fieldset
+      [toggleable]="true"
+      [collapsed]="true"
+      [legend]="data.Timestamp + ' - ' + data.actionLabel"
+    >
+      <ng-container *ngFor="let field of fields">
+        <ng-container *ngIf="data.Action === 'DELETE'">
+          <p class="mb-0" *ngIf="data.Content.before[field.CodeOnDb]">
+            <strong>{{ field.Name }}: </strong>
+            <ng-container
+              *ngIf="
+                isShape(data.Content.before[field.CodeOnDb]);
+                else objectValueBefore
+              "
+            >
+              <em
+                class="pi pi-map-marker"
+                (click)="
+                  handleMoveToCoordinates(data.Content.before[field.CodeOnDb])
+                "
+              ></em>
+            </ng-container>
+
+            <ng-template #objectValueBefore>
+              <ng-container
+                *ngIf="
+                  isObject(data.Content.before[field.CodeOnDb]);
+                  else textValueBefore
+                "
+              >
+                {{ data.Content.before[field.CodeOnDb]?.Name }}
+              </ng-container>
+            </ng-template>
+
+            <ng-template #textValueBefore>
+              <ng-container
+                *ngIf="
+                  isArray(data.Content.before[field.CodeOnDb]);
+                  else rawValueBefore
+                "
+              >
+                <ul>
+                  <li
+                    *ngFor="
+                      let item of data.Content.before[field.CodeOnDb];
+                      let last = last
+                    "
+                  >
+                    {{ item.Name }}
+                  </li>
+                </ul>
+              </ng-container>
+              <ng-template #rawValueBefore>
+                {{ data.Content.before[field.CodeOnDb] }}
+              </ng-template>
+            </ng-template>
+          </p>
+        </ng-container>
+
+        <ng-container *ngIf="data.Action === 'INSERT'">
+          <p class="mb-0" *ngIf="data.Content.after[field.CodeOnDb]">
+            <strong>{{ field.Name }}: </strong>
+            <ng-container
+              *ngIf="
+                isShape(data.Content.after[field.CodeOnDb]);
+                else objectValueAfter
+              "
+            >
+              <em
+                class="pi pi-map-marker"
+                (click)="
+                  handleMoveToCoordinates(data.Content.after[field.CodeOnDb])
+                "
+              ></em>
+            </ng-container>
+            <ng-template #objectValueAfter>
+              <ng-container
+                *ngIf="
+                  isObject(data.Content.after[field.CodeOnDb]);
+                  else textValueAfter
+                "
+              >
+                {{ data.Content.after[field.CodeOnDb]?.Name }}
+              </ng-container>
+            </ng-template>
+            <ng-template #textValueAfter>
+              <ng-container
+                *ngIf="
+                  isArray(data.Content.after[field.CodeOnDb]);
+                  else rawValueAfter
+                "
+              >
+                <ul>
+                  <li
+                    *ngFor="
+                      let item of data.Content.after[field.CodeOnDb];
+                      let last = last
+                    "
+                  >
+                    {{ item.Name }}
+                  </li>
+                </ul>
+              </ng-container>
+              <ng-template #rawValueAfter>
+                {{ data.Content.after[field.CodeOnDb] }}
+              </ng-template>
+            </ng-template>
+          </p>
+        </ng-container>
+      </ng-container>
+    </p-fieldset>
+  </ng-template>
+</p-timeline>

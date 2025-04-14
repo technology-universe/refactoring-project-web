@@ -8,6 +8,7 @@
                     </div>
                 </form>
                 <button (click)="create()" title="{{'category-enterprise-create' | translate}}" class="btn btn-primary" ><em class="mdi mdi-plus"></em> {{"global_create" | translate}}</button>
+                <app-category-export-excel *ngIf="isAdmin()" [objClassCode]="enterprise" [moduleUrl]="environment.ITD_API_URL" [searchKey] = "searchKey"></app-category-export-excel>
             </div>
         </div>
     </div>

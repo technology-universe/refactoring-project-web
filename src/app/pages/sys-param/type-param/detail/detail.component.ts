@@ -1,0 +1,125 @@
+import { Component, OnInit } from '@angular/core';
+import { LayerFieldsModel } from '@shared/models/layerlist.model';
+import { ActivatedRoute, Router } from "@angular/router";
+import { ApiReturnModel } from '@shared/models/global.model';
+import { AuthService } from '@app/core/services/auth/auth.service';
+import { ToastrService } from 'ngx-toastr';
+import { TranslateService } from '@ngx-translate/core';
+import { BasicService } from '@core/services/basic/basic.service';
+import { Basic } from '@app/core/lib/basic';
+import { ExtendedDataService } from '@app/pages/industrial-promotion/shared/services/extended-data.service';
+import { ObjectFieldShowType } from '@app/shared/enums/object-field-show-type.enum';
+@Component({
+  selector: 'app-detail',
+  templateUrl: './detail.component.html',
+  styleUrls: ['./detail.component.scss']
+})
+export class DetailComponent implements OnInit {
+  dataId: string = "";
+  showingData: any;
+  currentObjFields: LayerFieldsModel[] = [];
+  currentMenuRoute: string = Basic.getLocationPathName();
+  extendedCode: string = "";
+  headers: any[] = [];
+
+  isShowLoading: boolean = false;
+  
+
+  constructor(private extendedDataService: ExtendedDataService, private authService: AuthService, private routerService: Router, private activatedRoute: ActivatedRoute,
+    public toast: ToastrService, public basicService: BasicService, public translate: TranslateService) {
+    this.activatedRoute.params.subscribe(params => {
+      this.dataId = params.id;
+      this.extendedCode = this.currentMenuRoute.replace("/sys-param/", "").replace("/detail/"+this.dataId, "");
+    })
+  }
+
+  ngOnInit(): void {
+    this.loadData(this.extendedCode, this.dataId);
+  }
+
+  loadData(layerCode: string, id: string) {
+    this.extendedDataService.getDetailByIdSysParam(layerCode, id).subscribe(rs => {
+      this.isShowLoading = false;
+      let result = rs as ApiReturnModel;
+      if (result.code == 0) {
+        this.showingData = result.data;
+        this.loadObjFieldsData();
+      } else {
+        if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
+      }
+    }, error => {
+      this.isShowLoading = false;
+      this.toast.error(error.message);
+    })
+  }
+
+
+  loadObjFieldsData(){
+    this.extendedDataService.getListObjFieldsByCode(this.extendedCode).subscribe(rs => {
+      let result = rs as ApiReturnModel;
+      if (result.code == 0) {
+        this.currentObjFields = result.data;
+        this.headers = this.filterObjFields();
+      } else {
+        if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
+      }
+    }, error => {
+      this.toast.error(error.message);
+    })
+  }
+
+  isShowData(key: string){
+    let showingData = [ "code", "name"];
+    if (showingData.includes(key)) return true;
+    else return false;
+  }
+
+  checkType(data){
+    return typeof data;
+  }
+
+  formatDateTime(datetime: string){
+    let data = Basic.formatDateTime(datetime);
+    let date = data.split(" ");
+    if (date.length == 1) return date[0];
+    else return date[1]
+  }
+
+  checkArray(header:any, data:any){
+    let obj = data[Basic.lowercaseFirstLetter(header.code)];
+    if(Array.isArray(obj)){
+      return true
+    }
+    return false
+  }
+
+  renderValueByHeader(header: any, data:any) {
+    let obj = data[Basic.lowercaseFirstLetter(header.code)] ? data[Basic.lowercaseFirstLetter(header.code)] : '';
+    if(Array.isArray(obj)){
+      if(obj.length > 0){
+        let returnVal = '';
+        for (let data of obj) {
+          if (returnVal == "") returnVal = returnVal.concat(data.name);
+          else returnVal = returnVal.concat("<br>" + data.name);
+        }
+        return returnVal;
+      }
+    }
+    if (obj instanceof Object) {
+      return obj.name;
+    }
+    if(obj && header.dataType && header.dataType.toLowerCase().includes('date')){
+      return Basic.formatDateTime(obj);
+    }
+    return obj;
+  }
+
+  back(){
+    this.basicService.backToPreviousPage(`sys-param/${this.extendedCode}`);
+  }
+
+  filterObjFields() {
+    return Basic.filterObjFields(this.currentObjFields, ObjectFieldShowType.View);
+  }
+
+}

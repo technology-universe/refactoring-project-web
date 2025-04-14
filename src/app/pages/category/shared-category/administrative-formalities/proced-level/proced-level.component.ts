@@ -8,7 +8,7 @@ import { BasicService } from '@core/services/basic/basic.service';
 import { Router, ActivatedRoute } from '@angular/router'
 import { AuthService } from '@app/core/services/auth/auth.service';
 import { PerfectScrollbarConfigInterface } from 'ngx-perfect-scrollbar';
-
+import { environment } from '@env/environment';
 @Component({
     selector: 'app-proced-level',
     templateUrl: './proced-level.component.html',
@@ -23,7 +23,8 @@ export class ProcedLevelComponent implements OnInit {
 
     listLevel: AdmstrProcedLevelModel[] = []
     searchKey: string = "";
-
+    environment = environment;
+    procedLevel = "AdmstrProcedLevel"
     sortBy: string = 'code'
     sortOrder: string = 'asc'
     constructor(public authService: AuthService, private routerService: Router, private service: AdmstrProcedLevelService, public toast: ToastrService,

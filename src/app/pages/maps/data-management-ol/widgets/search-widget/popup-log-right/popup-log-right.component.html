@@ -1,0 +1,204 @@
+<div
+  class="card stretch-card popup-data popup-log"
+  *ngIf="!isHiddenPopup"
+  [@popupAnimations]="isHiddenPopup ? 'close' : 'open'"
+  [ngClass]="{
+    minimize: _isMinimizePopup,
+    maximize: !_isMinimizePopup,
+    expand: _popupSize == POPUP_SIZE.LG && !_isMinimizePopup,
+    'top-right': position === 'top-right',
+    'top-left': position === 'top-left'
+  }"
+>
+  <div class="card-header">
+    <div class="row p-0 pl-3">
+      <div class="col-2">
+        <p-overlayPanel #op [showCloseIcon]="true" appendTo="body">
+          <ng-template pTemplate>
+            <form
+              [formGroup]="filterForm"
+              (ngSubmit)="handleSubmitFilterForm($event); op.hide()"
+            >
+              <div class="p-fluid p-grid">
+                <!-- <div class="p-field p-col-12 p-2 pt-3">
+                  <span class="p-float-label p-input-icon-right">
+                    <i class="pi pi-search"></i>
+                    <input
+                      type="text"
+                      id="inputtext-right"
+                      pInputText
+                      formControlName="searchKey"
+                    />
+                    <label for="inputtext-right">Tìm kiếm</label>
+                  </span>
+                </div> -->
+
+                <div class="p-field p-col-12 p-2 pt-4">
+                  <span class="p-float-label">
+                    <p-dropdown
+                      inputId="actionType"
+                      [options]="listActionType"
+                      [optionLabel]="'name'"
+                      [optionValue]="'code'"
+                      [autoDisplayFirst]="false"
+                      [showClear]="true"
+                      formControlName="action"
+                    ></p-dropdown>
+
+                    <label for="actionType">Loại thao tác</label>
+                  </span>
+                </div>
+
+                <div class="p-field p-col-12 p-2 pt-4">
+                  <span class="p-float-label">
+                    <p-dropdown
+                      inputId="orderType"
+                      [options]="listOrderType"
+                      [optionLabel]="'name'"
+                      [optionValue]="'code'"
+                      [autoDisplayFirst]="false"
+                      [showClear]="true"
+                      formControlName="sort"
+                    ></p-dropdown>
+                    <label for="orderType">Loại sắp xếp</label>
+                  </span>
+                </div>
+
+                <div class="p-field p-col-12 p-2 pt-4">
+                  <span class="p-float-label">
+                    <p-calendar
+                      selectionMode="range"
+                      [readonlyInput]="true"
+                      inputId="range"
+                      formControlName="range"
+                    ></p-calendar>
+                    <label for="calendar">Từ - đến</label>
+                  </span>
+                </div>
+
+                <div class="p-field p-col-12 p-2 pt-4 text-center">
+                  <button
+                    pButton
+                    pRipple
+                    type="button"
+                    icon="pi pi-file-excel"
+                    class="p-button-rounded p-button-success"
+                    styleClass="p-button-sm"
+                    pTooltip="Xuất Excel"
+                    [tooltipPosition]="'bottom'"
+                    (click)="handleExportExcel($event)"
+                  ></button>
+                  <button
+                    pButton
+                    pRipple
+                    type="button"
+                    icon="pi pi-times"
+                    class="p-button-rounded p-button-secondary"
+                    styleClass="p-button-sm"
+                    pTooltip="Xóa"
+                    [tooltipPosition]="'bottom'"
+                    (click)="filterForm.reset()"
+                  ></button>
+                  <button
+                    pButton
+                    pRipple
+                    type="submit"
+                    icon="pi pi-check"
+                    class="p-button-rounded p-button-primary"
+                    styleClass="p-button-sm"
+                    pTooltip="Lọc"
+                    [tooltipPosition]="'bottom'"
+                  ></button>
+                </div>
+              </div>
+            </form>
+          </ng-template>
+        </p-overlayPanel>
+        <button
+          pButton
+          pRipple
+          type="button"
+          icon="pi pi-filter"
+          class="p-button-rounded p-button-text"
+          [ngClass]="{
+            'p-button-plain': !hasValueFilter
+          }"
+          styleClass="p-button-sm"
+          (click)="op.toggle($event)"
+        ></button>
+      </div>
+      <div class="col-8 pt-1 text-center" (click)="handleHeaderClick()">
+        <strong>{{ title }}</strong>
+      </div>
+      <div class="col-2">
+        <button
+          *ngIf="!_isMinimizePopup"
+          class="btn-minimize"
+          title="{{ 'global_minimize' | translate }}"
+          (click)="handleTogglePopupMinimize()"
+        >
+          <em class="mdi mdi-window-minimize mdi-18px"></em>
+        </button>
+        <button
+          *ngIf="_isMinimizePopup"
+          class="btn-minimize"
+          title="{{ 'global_maximize' | translate }}"
+          (click)="handleTogglePopupMinimize()"
+        >
+          <em class="mdi mdi-window-maximize mdi-18px"></em>
+        </button>
+        <button
+          *ngIf="_popupSize == POPUP_SIZE.MD"
+          class="btn-toggle-size"
+          title="{{ 'global_maximize' | translate }}"
+          (click)="handleTogglePopupSize(POPUP_SIZE.LG)"
+        >
+          <em class="mdi mdi-arrow-expand mdi-18px"></em>
+        </button>
+        <button
+          *ngIf="_popupSize == POPUP_SIZE.LG"
+          class="btn-toggle-size"
+          title="{{ 'global_minimize' | translate }}"
+          (click)="handleTogglePopupSize(POPUP_SIZE.MD)"
+        >
+          <em class="mdi mdi-arrow-collapse mdi-18px"></em>
+        </button>
+        <button
+          class="btn-close"
+          title="{{ 'global_close' | translate }}"
+          (click)="close()"
+        >
+          <em class="mdi mdi-window-close mdi-18px"></em>
+        </button>
+      </div>
+    </div>
+  </div>
+  <div class="card-body pr-0" [hidden]="_isMinimizePopup">
+    <div
+      class="scroll-data"
+      infiniteScroll
+      [infiniteScrollDistance]="2"
+      [infiniteScrollThrottle]="50"
+      [scrollWindow]="false"
+      (scrolled)="onScrollDown($event)"
+    >
+      <popup-log-right-content
+        [dataLog]="dataLog"
+        [fields]="fields"
+        (onMoveToCoordinates)="onMoveToCoordinates.emit($event)"
+      ></popup-log-right-content>
+    </div>
+  </div>
+  <div class="card-footer text-right" [hidden]="_isMinimizePopup">
+    <div class="btn-action-group">
+      <button
+        type="button"
+        class="btn-action-popup text-dark"
+        (click)="close()"
+        title="{{ 'global_close' | translate }}"
+      >
+        <em class="mdi mdi-cancel"></em>
+      </button>
+    </div>
+  </div>
+</div>

@@ -37,7 +37,6 @@ export class SampleSaveModalComponent implements OnInit {
   isLoading: boolean = false;
   srcUrl: string = '';
   urlDelete: string;
-  listIndustryCluster: any[] = [];
   fileCode: string;
   fileName: string;
   yearReport: number;
@@ -76,7 +75,6 @@ export class SampleSaveModalComponent implements OnInit {
   ngOnInit(): void {
     this.years = this.getyear();
     this.loadListDistrict();
-    this.getListIndCluster();
   }
 
   loadObjFields(requiredColumn) {
@@ -314,23 +312,6 @@ export class SampleSaveModalComponent implements OnInit {
         let result = rs as ApiReturnModel;
         if (result.code == 0) {
           this.districtName = result.data;
-        } else {
-          if (!this.authService.checkInvalidResponse(result))
-            this.toast.error(result.message);
-        }
-      },
-      (error) => {
-        this.toast.error(error.message);
-      }
-    );
-  }
-
-  getListIndCluster() {
-    this.reported.getIndClus().subscribe(
-      (rs) => {
-        let result = rs as ApiReturnModel;
-        if (result.code == 0) {
-          this.listIndustryCluster = result.data;
         } else {
           if (!this.authService.checkInvalidResponse(result))
             this.toast.error(result.message);

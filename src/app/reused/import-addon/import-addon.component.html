@@ -1,22 +1,22 @@
-<button
-  class="btn btn-info h-100 m-0"
-  (click)="handleExportExcelTemplate($event)"
->
-  <em class="mdi mdi-file-download"></em>
-  {{ 'global_export_excel_template' | translate }}
-</button>
-<button
-  class="btn btn-success h-100 m-0"
-  (click)="handleOpenImportExcelModal($event)"
->
-  <em class="mdi mdi-file-upload"></em>
-  {{ 'global_import_excel' | translate }}
-</button>
-
+<div class="custom-dropdown">
+  <button class="dropdown-toggle" (click)="toggleDropdown()">
+    <em class="mdi mdi-dots-vertical"></em>
+  </button>
+  <div #dropdownMenu class="dropdown-menu" [attr.dir]="dropdownDirection" *ngIf="isDropdownOpen">
+    <button class="btn btn-primary" (click)="handleExportExcel($event)">
+      <em class="mdi mdi-file-excel"></em> {{ 'global_export_excel' | translate }}
+    </button>
+    <button class="btn btn-success h-100 m-0" (click)="handleOpenImportExcelModal($event)">
+      <em class="mdi mdi-file-upload"></em> {{ 'global_import_excel' | translate }}
+    </button>
+  </div>
+</div>
 <file-upload-modal
   [fileTypeCode]="fileTypeCode"
   [files]="fileUpload"
   [fileData]="fileUploaded"
+  [objClassCode]="objClassCode"
+  [version] = "v1"
   [multiple]="false"
   (submit)="handleSubmitUploadFile($event)"
 ></file-upload-modal>

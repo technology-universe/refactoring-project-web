@@ -16,6 +16,9 @@ import { SearchBoxComponent } from '../search-box/search-box.component';
 import { animate, style, transition, trigger } from '@angular/animations';
 import { ImportExcelComponent } from '@app/pages/category/reused/import-excel/import-excel.component';
 import { PerfectScrollbarConfigInterface } from 'ngx-perfect-scrollbar';
+import { ExportService } from '@app/core/services/export/export.service';
+import { Basic } from '@app/core/lib/basic';
+import { environment } from '@env/environment';
 
 @Component({
     selector: 'app-main',
@@ -64,6 +67,7 @@ export class MainComponent implements OnInit {
 
     listDocumentScope: ObjTypeModel[] = []
     url: string = ""
+    environment = environment;
 
     //search box
     showOrHidden: boolean = false;
@@ -71,7 +75,8 @@ export class MainComponent implements OnInit {
     scrollTableStyle;
 
     fileAppraisalUrl: string
-    constructor(public authService: AuthService, private router: Router, private service: LegalDocService, public toast: ToastrService,
+    constructor(public authService: AuthService, private _exportService: ExportService,
+     private router: Router, private service: LegalDocService, public toast: ToastrService,
         private basicService: BasicService, public activatedRoute: ActivatedRoute,
         public translate: TranslateService, private userPermService: UserPermissionService) {
         this.activatedRoute.queryParams.subscribe(data => {
@@ -205,6 +210,19 @@ export class MainComponent implements OnInit {
 
     importExcel(){
         this._importExcel.open()
+    }
+    exportExcel(){
+      this._exportExcel("LegalDoc",this.environment.CAT_API_URL, this.searchKey, "")
+    }
+    private _exportExcel(objClassCode: string, moduleUrl: string, searchKey: string, code: string) {
+          this._exportService.exportExcel(objClassCode,moduleUrl,searchKey,code).subscribe(
+            (rs) => {
+              Basic.exportExcel(rs, objClassCode);
+            },
+            (error) => {
+              this.toast.error(error.message);
+            }
+          );
     }
 
     onActionSuccess(){

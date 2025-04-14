@@ -1,4 +1,4 @@
-import { Fill, RegularShape, Stroke, Style, Circle } from 'ol/style';
+import { Fill, RegularShape, Stroke, Style, Circle, Icon } from 'ol/style';
 
 const DEFAULT_FILL = new Fill({
   color: 'rgba(0, 0, 255, 0)',
@@ -70,14 +70,22 @@ export const DEFAULT_SINGLE_HIGHLIGHT_LAYER_STYLE = new Style({
   stroke: DEFAULT_STROKE,
 });
 
+export const DEFAULT_SINGLE_HIGHLIGHT_LOG_LAYER_STYLE = new Style({
+  image: new Icon({
+    src: 'assets/icon-layer/new/marker.png',
+  }),
+  fill: DEFAULT_MULTI_HIGHLIGHT_LAYER_FILL,
+  stroke: DEFAULT_STROKE,
+});
+
 export const DEFAULT_MULTI_HIGHLIGHT_LAYER_STYLE = new Style({
   fill: DEFAULT_MULTI_HIGHLIGHT_LAYER_FILL,
   stroke: DEFAULT_MULTI_HIGHLIGHT_LAYER_STROKE,
   image: new Circle({
     radius: 7,
     fill: DEFAULT_MULTI_HIGHLIGHT_LAYER_FILL,
-    stroke: DEFAULT_MULTI_HIGHLIGHT_LAYER_STROKE
-  })
+    stroke: DEFAULT_MULTI_HIGHLIGHT_LAYER_STROKE,
+  }),
 });
 
 export const DEFAULT_DRAW_LAYER_STYLE = new Style({
@@ -96,8 +104,8 @@ export const DEFAULT_DRAW_LAYER_STYLE = new Style({
     stroke: new Stroke({
       color: 'rgba(0, 0, 0, 1)',
       width: 2,
-    })
-  })
+    }),
+  }),
 });
 
 export const DEFAULT_DRAW_EXIST_LAYER_STYLE = new Style({
@@ -112,8 +120,8 @@ export const DEFAULT_DRAW_EXIST_LAYER_STYLE = new Style({
     radius: 7,
     fill: new Fill({
       color: 'green',
-    })
-  })
+    }),
+  }),
 });
 
 // Style: Thao tác chỉnh sửa vị trí điểm

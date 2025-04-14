@@ -80,6 +80,7 @@ export class SidebarComponent implements OnInit {
   };
   avatarUrl: string;
   isAdmin: boolean = false;
+  isSuperAdmin: boolean = false;
   isEnt: boolean = false;
   isHGI = isHGI;
   userLastname: string = 'H';
@@ -163,6 +164,7 @@ export class SidebarComponent implements OnInit {
       });
 
     this.isAdmin = this.authService.isAdmin();
+    this.isSuperAdmin = this.authService.isSuperAdmin();
     this.isEnt = this.authService.isEnt();
 
     CacheAll.setCookie(
@@ -294,6 +296,7 @@ export class SidebarComponent implements OnInit {
         let result = rs as ApiReturnModel;
         if (result.code == 0) {
           this.listObjClasses = result.data as ObjClassModel[];
+          this.basicService.listObjClass = this.listObjClasses;
         } else {
           if (!this.authService.checkInvalidResponse(result))
             this.toast.error(result.message);
@@ -548,6 +551,7 @@ export class SidebarComponent implements OnInit {
     this.getNotificationLog();
   }
 
+  
   activeRouterLink(menu, level: number = 1): boolean {
     const routerLink = menu.routerLink;
     if (!routerLink) return;

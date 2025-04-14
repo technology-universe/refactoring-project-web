@@ -93,12 +93,22 @@ export class ContentViewComponent implements OnInit {
     return this.objField.componentUI === 'ColorPicker' ? '' : value;
   }
 
-  getDisplayValue() {
+  getDisplayValue(): string {
     const objFieldCode = this.objField.code;
     const upperFirstLetterValue = this.data[objFieldCode];
     const lowerFirstLetterValue = this.data[objFieldCode.toLowerFirstLetter()];
-    return upperFirstLetterValue ?? lowerFirstLetterValue;
+    const value = upperFirstLetterValue ?? lowerFirstLetterValue;
+  
+    if (!isNaN(Number(value)) && value !== null && value !== undefined && objFieldCode != "Year") {
+      const formattedValue = new Intl.NumberFormat('vi-VN', { minimumFractionDigits: 0, maximumFractionDigits: 2 }).format(Number(value));
+  
+      return formattedValue.replace(/,00$/, '');
+    }
+  
+    return value;
   }
+  
+  
 
   formatDisplayValue() {
     const dataType =

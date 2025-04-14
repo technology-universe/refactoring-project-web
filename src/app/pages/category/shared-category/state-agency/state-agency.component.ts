@@ -14,7 +14,7 @@ import { LgspService } from '@app/pages/category/shared/services/lgsp.service';
 import { LgspStateAgencyModel } from '../../shared/models/lgsp.model';
 import { ConfirmSyncModalComponent } from '@app/reused/confirm-sync-modal/confirm-sync-modal.component';
 import { formatDate } from '@angular/common';
-
+import { environment } from '@env/environment';
 @Component({
     selector: 'app-state-agency',
     templateUrl: './state-agency.component.html',
@@ -40,6 +40,8 @@ export class StateAgencyComponent implements OnInit {
     title: string;
     subTitle: string;
     modalType: string;
+    environment = environment;
+    stateAgency = "StateAgency"
     
     createCount: number = 0;
     updateCount: number = 0;

@@ -1,0 +1,38 @@
+<div class="content-wrapper">
+    <div class="page-header">
+        <h3 class="page-title text-uppercase">
+             <button class="btn btn-exit" title="{{'global_back' | translate}}" (click)="back()"><em class="mdi mdi-keyboard-backspace"></em></button>
+        </h3>
+        <nav class="breadcrumb-nav" aria-label="breadcrumb">
+          <ol class="breadcrumb">
+            <li class="breadcrumb-item"><a href="javascript:;" class="cursor-disabled">{{"sidebar-menu-sys_param" | translate}}</a></li>
+                <li class="breadcrumb-item" aria-current="page"><a routerLink="/sys-param/{{extendedCode}}">{{"extended-management-menu_sys_cat_param" | translate}}</a></li>
+                <li class="breadcrumb-item active" *ngIf="isCreatePage" aria-current="page">{{"global_create" | translate}}</li>
+                <li class="breadcrumb-item active" *ngIf="!isCreatePage" aria-current="page">{{"global_edit" | translate}}</li>
+          </ol>
+        </nav>
+    </div>
+
+    <div class="card">
+        <div class="card-body">
+            <div class="detail-page">
+                <div class="title">
+                    <span *ngIf="isCreatePage">{{'global_create' | translate}} {{'extended-management-menu_sys_cat_param' | translate}}</span>
+                    <span *ngIf="!isCreatePage">{{'global_edit' | translate}} {{'extended-management-menu_sys_cat_param' | translate}}</span>
+                </div>
+                <div class="pr-5 pl-5">
+                    <perfect-scrollbar class="scrollView" style="height: calc(100vh - 14rem);" [config]="scrollbarConfig">
+                        <div *ngIf="currentObjFields" class="popup-content">
+                            <auto-form [data]="_returnData" [isCreatePage]="isCreatePage" (onFormChange)="onFormChange($event)"></auto-form>
+                        </div>
+                    </perfect-scrollbar>
+                </div>
+            </div>
+        </div>
+        <div class="card-footer text-right" style="height: 4rem;">
+            <button *ngIf="isCreatePage" class="btn btn-success p-2" (click)="submit()"><span class="mdi mdi-content-save"></span> {{'global_submit' | translate}}</button>
+            <button *ngIf="!isCreatePage" class="btn btn-warning p-2" (click)="submit()"><span class="mdi mdi-check"></span> {{'global_update' | translate}}</button>
+            <button class="btn btn-secondary p-2 ml-2" (click)="back()"><span class="mdi mdi-cancel"></span> {{'global_cancel' | translate}}</button>
+        </div>
+    </div>
+</div>

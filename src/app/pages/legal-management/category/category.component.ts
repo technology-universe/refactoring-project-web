@@ -13,6 +13,8 @@ import { ObjectFieldShowType } from '@app/shared/enums/object-field-show-type.en
 import { DetailComponent } from './detail/detail.component';
 import { LegalService } from '@app/core/services/legal/legal.service';
 import { MainService } from '@app/core/services/main/main.service';
+import { tap, catchError } from 'rxjs/operators';
+import { throwError } from 'rxjs';
 
 @Component({
   selector: 'app-category',
@@ -136,7 +138,18 @@ export class CategoryComponent implements OnInit {
     this.deleteModal.close();
     const id = $event.id;
     if (!id) return;
-    this._update(id, { status: { code: 'INACTIVE' } });
+
+    const totalItems = this.numOfPage;
+    const itemsPerPage = this.pageSize;
+    const isLastItem = totalItems % itemsPerPage === 1;
+    const isLastPage = this.page === Math.ceil(totalItems / itemsPerPage);
+
+    this._update(id, { status: { code: 'INACTIVE' } }).subscribe(() => {
+      if (isLastItem && isLastPage && this.page > 1) {
+        this.page--;
+        this._getListPagingLegislationCategories();
+      }
+    });
   }
 
   //#endregion
@@ -217,20 +230,18 @@ export class CategoryComponent implements OnInit {
   }
 
   private _update(id, data) {
-    this._legalService.updateLegislationCategories(id, data).subscribe(
-      (rs) => {
+    return this._legalService.updateLegislationCategories(id, data).pipe(
+      tap((rs) => {
         let result = rs as ApiReturnModel;
-        if (result.code == 0) {
+        if (result.code === 0) {
           this._toastrService.success(result.message);
           this._getListPagingLegislationCategories();
-        } else {
-          if (!this._authService.checkInvalidResponse(result))
-            this._toastrService.error(result.message);
         }
-      },
-      (error) => {
+      }),
+      catchError((error) => {
         this._toastrService.error(error.message);
-      }
+        return throwError(error);
+      })
     );
   }
 

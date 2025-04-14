@@ -1,0 +1,39 @@
+<!-- <div class="ocr-popup card flex justify-content-center mb-2 align-items-center">
+</div> -->
+
+<!-- <perfect-scrollbar
+  class="scrollView"
+  [config]="scrollbarConfig"
+  style="height: calc(100vh - 320px)"
+> -->
+<!-- </perfect-scrollbar> -->
+
+<p-dialog
+  header="Nhận dạng ký tự quang học"
+  [(visible)]="dialogOcrVisible"
+  [resizable]="true"
+>
+  <canvas id="canvas" #canvas></canvas>
+  <ng-template pTemplate="footer">
+    <div class="mt-3">
+      <p-fileUpload
+        mode="basic"
+        chooseLabel="Tải file văn bản PDF"
+        chooseIcon="pi pi-upload"
+        method="post"
+        name="file"
+        accept="application/pdf"
+        invalidFileTypeMessageSummary="Không đúng định dạng văn bản yêu cầu"
+        invalidFileTypeMessageDetail="Vui lòng chọn loại văn bản phù hợp"
+        [multiple]="false"
+        [auto]="true"
+        [url]="DRT_API_URL + 'auth/ocr'"
+        (onUpload)="onUpload($event)"
+      ></p-fileUpload>
+    </div>
+    <em
+      class="mdi mdi-resize-bottom-right"
+      style="position: absolute; bottom: -5px; right: -1px; font-size: 2.5rem"
+    ></em>
+  </ng-template>
+</p-dialog>

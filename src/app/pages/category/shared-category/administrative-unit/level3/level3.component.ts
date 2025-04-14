@@ -51,6 +51,8 @@ export class Level3Component implements OnInit {
     title: string;
     subTitle: string;
     modalType: string;
+    environment = environment;
+    level3 = "Ward"
     content: string;
     lgspList: LgspWard[] = []
     // ẩn nút chi tiết modal

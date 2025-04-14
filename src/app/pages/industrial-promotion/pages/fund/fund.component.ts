@@ -112,7 +112,7 @@ export class FundComponent implements OnInit {
   sortBy: string = 'createdAt';
   years: any[] = [];
   selectedYear: any;
-  selectedTab: number = 1;
+  selectedTab: number[] = [];
 
   title: string;
   subTitle: string;
@@ -192,9 +192,9 @@ export class FundComponent implements OnInit {
           const result = rs as ApiReturnModel;
           if (result.code == 0) {
             this.objFields = result.data.filter(
-              (item: ObjectFieldModel) => item?.[ObjectFieldShowType.List]
+              (item: ObjectFieldModel) => item?.[ObjectFieldShowType.List] && item?.code == "TotalFund"
             );
-            this.mergeFullFundObjField(this.fundObjFields);
+            //this.mergeFullFundObjField(this.fundObjFields);
           } else {
             if (!this._authService.checkInvalidResponse(result))
               this._toastrService.error(result.message);
@@ -298,6 +298,23 @@ export class FundComponent implements OnInit {
   cloneObject(obj) {
     return { ...obj };
   }
+
+  getExtra(extra) {
+    if(extra != null) return JSON.parse(extra)?.refObjClassCode;
+    return null;
+  }
+  formatValue(value: any, objFieldCode: string): string {
+    if (!isNaN(Number(value)) && value !== null && value !== undefined && objFieldCode !== "Year") {
+      const formattedValue = new Intl.NumberFormat('vi-VN', { 
+        minimumFractionDigits: 0, 
+        maximumFractionDigits: 2 
+      }).format(Number(value));
+  
+      return formattedValue.replace(/,00$/, ''); 
+    }
+    return value; 
+  }
+  
 
   //#endregion
 }

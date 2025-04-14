@@ -28,7 +28,18 @@
   <div class="card full-height">
     <div class="card-body">
       <div class="row">
-        <div class="col-12 pt-0 pb-0">
+        <div class="col-8">
+          <div class="description-wrapper">
+            <span #descriptionText class="description-text" [ngClass]="{'clamped': !isExpanded}">
+              {{ currentLayer?.decription || ('global_no-infor' | translate) }}
+              <span *ngIf="currentLayer?.decription && !isExpanded" class="ellipsis"></span>
+            </span>
+            <a href="javascript:void(0)" class="toggle-link" (click)="toggleExpand()" *ngIf="showMore">
+              {{ isExpanded ? ('global_collapse' | translate) : ('global_learn-more' | translate) }}
+            </a>
+          </div>
+        </div>
+        <div class="col-4 pt-0 pb-0">
           <div class="group-right-items row">
             <span *ngIf="isShowLoading" class="spinner-border spinner-border-sm text-primary mt-2"></span>
             <form class="app-search mr-2">
@@ -79,21 +90,6 @@
                 <tbody *ngIf="showingData.length > 0">
                   <tr *ngFor="let data of showingData">
                     <td class="text-center">
-                      <button class="btn btn-action"
-                        title="{{'extended-management-view_on_map-title' | translate}}"
-                        (click)="viewMap(data.code)">
-                        <span class="mdi mdi-earth text-info"></span>
-                      </button>
-                      <button class="btn btn-action" *ngIf="
-                          checkPermission(currentLayer, _permissionViewType)
-                        " title="{{ 'global_manage-product' | translate }}" (click)="manageProduct(data.code)">
-                        <span class="mdi mdi-package-variant text-info"></span>
-                      </button>
-                      <button class="btn btn-action" *ngIf="
-                          checkPermission(currentLayer, _permissionViewType)
-                        " title="{{ 'global_manage-fund' | translate }}" (click)="manageFund(data.code)">
-                        <span class="mdi mdi-cash-multiple text-info"></span>
-                      </button>
                       <button class="btn btn-action" *ngIf="
                           checkPermission(currentLayer, _permissionViewType)
                         " title="{{ 'global_detail' | translate }}" (click)="detail(data.id)">
@@ -109,6 +105,51 @@
                         " title="{{ 'global_delete' | translate }}" (click)="delete(data.id)">
                         <span class="mdi mdi-delete text-danger"></span>
                       </button>
+                      <span ngbDropdown container="body">
+                        <button
+                          class="btn btn-action"
+                          title="{{ 'global_more' | translate }}"
+                          data-boundary="viewport"
+                          ngbDropdownToggle
+                        >
+                          <span class="mdi mdi-dots-vertical text-info"></span>
+                        </button>
+                        <div
+                          class="dropdown-menu dropdown-menu-end navbar-dropdown custom-dropdown"
+                          ngbDropdownMenu
+                          aria-labelledby="profileDropdown"
+                        >
+                          <button
+                            ngbDropdownItem
+                            class="dropdown-item"
+                            title="{{ 'extended-management-view_on_map-title' | translate }}"
+                            (click)="viewMap(data.code)"
+                          >
+                            <span class="mdi mdi-earth text-info mr-2"></span>
+                            {{ 'extended-management-view_on_map-title' | translate }}
+                          </button>
+                          <button
+                            ngbDropdownItem
+                            class="dropdown-item"
+                            *ngIf="checkPermission(currentLayer, _permissionViewType)"
+                            title="{{ 'global_manage-product' | translate }}"
+                            (click)="manageProduct(data.code)"
+                          >
+                            <span class="mdi mdi-package-variant text-info mr-2"></span>
+                            {{ 'global_manage-product' | translate }}
+                          </button>
+                          <button
+                            ngbDropdownItem
+                            class="dropdown-item"
+                            *ngIf="checkPermission(currentLayer, _permissionViewType)"
+                            title="{{ 'global_manage-fund' | translate }}"
+                            (click)="manageFund(data.code)"
+                          >
+                            <span class="mdi mdi-cash-multiple text-info mr-2"></span>
+                            {{ 'global_manage-fund' | translate }}
+                          </button>
+                        </div>
+                      </span>
                     </td>
                     <td *ngFor="let item of showingFields" class="pl-3">
                       <ng-container *ngIf="item != 'status'; else elseTemplate">

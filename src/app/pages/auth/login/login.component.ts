@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, ViewChild } from '@angular/core';
 import { Router, ActivatedRoute } from '@angular/router';
 import { FormControl, FormGroup, Validators } from '@angular/forms';
 import { LoginModel, LoginSuccessDataModel } from '@shared/models/auth.model';
@@ -16,6 +16,7 @@ import { environment } from '@env/environment';
 import { RoleType } from '@app/shared/enums/role-type.enum';
 import { GlobalVariables } from '@app/core/constant/global-variables';
 import { isHGI, isSTG } from '@app/core/lib/check-province-code';
+import { PopupLicenseComponent } from './popup-license/popup-license.component';
 
 @Component({
   selector: 'app-login',
@@ -37,9 +38,15 @@ export class LoginComponent implements OnInit {
   ssoUrl: string;
   ssoCode: string;
   ssoSessionState: string;
+  data: any;
+  host: string;
+  parsedValue: any;
+  isRemind: boolean = false;
 
   redirectUrl: string = '';
   isShowLoading: boolean = false;
+
+  @ViewChild(PopupLicenseComponent) popupLicenseComponent!: PopupLicenseComponent;
 
   constructor(
     private _authService: AuthService,
@@ -70,8 +77,19 @@ export class LoginComponent implements OnInit {
       this.ssoSessionState = params?.session_state;
       this.loginSSO(this.ssoCode);
     });
+    this.host = window.location.hostname;
+    this.getSysParamNoAuth(this.host);
   }
-
+  getSysParamNoAuth(code: string) {
+    this._authService.getSysParamNoAuth(code).subscribe((rs:any) => {
+      this.data = rs.data;
+      if(this.data) {
+        this.parsedValue = JSON.parse(this.data.value);
+      }else {
+        this.parsedValue = null;
+      }
+    });
+  }
   renderBtnAppDownload() {
     const { androidURL, iosURL } = this._authService.getAppDownloadURL();
     if (!androidURL && !iosURL) return;
@@ -227,6 +245,7 @@ export class LoginComponent implements OnInit {
           const userId = data.user?.id;
           const isFirst = data.user?.isFirst;
           const loginSession = new Date().getTime();
+          this.isRemind = data.isRemind;
 
           CacheAll.setCookie(CacheConst.USER_ID, userId, 0);
           CacheAll.setCookie(CacheConst.USER_IMAGE, data.user?.avatarUrl, 0);
@@ -238,6 +257,26 @@ export class LoginComponent implements OnInit {
             0
           );
           CacheAll.setCookie(CacheConst.IS_FIRST, JSON.stringify(isFirst), 0);
+          // Notify license
+          if (this.isRemind) {
+            this._toastrService.warning(
+              `
+              <div style="display: flex; align-items: center;">
+                <span style="font-size: 40px; margin-right: 10px; color: #fff; display: inline-flex; align-items: center;">⚠️</span>
+                <span style="flex: 1;"><b>${this._translateService.instant(result.message)}</b></span>
+              </div>
+              `,
+              '', 
+              {
+                positionClass: 'toast-center-center', 
+                timeOut: 0, 
+                closeButton: true,
+                tapToDismiss: false, 
+                disableTimeOut: true, 
+                enableHtml: true
+              }
+            );
+          }
           //notify and redirect
           this._toastrService.success(
             this._translateService.instant('auth_login-success')
@@ -251,6 +290,8 @@ export class LoginComponent implements OnInit {
         else if (result.code === 0 && !result.data) {
           this._routerService.navigate(['auth/verify-account'], {});
         } else if (!result.data) {
+          if(this.checkLicense(result.code)) return this.popupLicenseComponent.show();
+          else
           this._toastrService.error(result.message);
         } else {
           this._toastrService.error(
@@ -269,7 +310,13 @@ export class LoginComponent implements OnInit {
     if (!url || url === '/' || url.includes('auth')) return false;
     else return true;
   }
-
+  checkLicense(license: number): boolean {
+    if (license !== 5) return false;
+    else return true;
+  }
+  redirectToLogin() {
+    this._routerService.navigate(['/login']);
+  }
   checkLoginUser() {
     this.token = CacheAll.getCookie(CacheConst.USER_TOKEN);
     if (this.token) {

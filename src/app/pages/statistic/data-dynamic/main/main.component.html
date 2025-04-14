@@ -50,7 +50,7 @@
                 #criterionSelectBox
                 [searchId]="'selectboxCriterionIdStatistic'"
                 [data]="listCriterion"
-                title="{{ 'statistic-select-criterion' | translate }}"
+                title="{{ 'global_all' | translate }}"
                 (onSelect)="handleChangeCriterion($event)"
                 class="boxwidth"
                 [valueAll]="true"
@@ -74,7 +74,7 @@
                     [searchId]="'selectboxDateTypeFieldStatistic'"
                     [data]="selectedLayerDateTimeFields"
                     title="{{
-                      'statistic-field_by_time-selectbox_title' | translate
+                      'statistic-field_by_time-selectbox_title-all' | translate
                     }}"
                     (onSelect)="handleSelectDateTimeField($event)"
                     class="boxwidth"
@@ -86,7 +86,7 @@
                     [searchId]="'selectboxDateTypeStatistic'"
                     [data]="LIST_DATE_TYPE"
                     title="{{
-                      'statistic-range_by_time-selectbox_title' | translate
+                      'statistic-range_by_time-selectbox_title-all' | translate
                     }}"
                     (onSelect)="handleChangeRangeByTime($event)"
                     [disabled]="isDisabledTime()"
@@ -266,7 +266,7 @@
                   <selectbox-w-search
                     [searchId]="'selectboxDistrictStatistic'"
                     [data]="listDistrict"
-                    title="{{ 'statistic-range_by_zone-district' | translate }}"
+                    title="{{ 'global_all' | translate }}"
                     (onSelect)="handleChangeDistrict($event)"
                     class="boxwidth"
                     [valueAll]="true"
@@ -278,7 +278,7 @@
                   <selectbox-w-search
                     [searchId]="'selectboxWardStatistic'"
                     [data]="listWard"
-                    title="{{ 'statistic-range_by_zone-ward-all' | translate }}"
+                    title="{{ 'global_all' | translate }}"
                     (onSelect)="handleChangeWard($event)"
                     class="boxwidth"
                     [disabled]="!selectionDistrict"

@@ -29,6 +29,7 @@ export const environment = {
   DYNAMIC_API_URL: hostNameAPI + '/doit-api-dynamic/v1/',
   SURVEY_API_URL: hostNameAPI + '/doit-api-fieldsurveytool/v1/',
   NOTIFICATION_API_URL: hostNameAPI + '/doit-api-notification/v1/',
+  DRT_API_URL: hostNameAPI + '/doit-api-drt/v1/',
   API_LGSP: 'https://api.binhduong.gov.vn:8687/',
   REPORT_API_URL: hostNameAPI + '/doit-api-report/v1/',
   UPLOAD_FILE_API_URL: hostNameAPI + '/doit-api-system/v1/File/UploadNew/',

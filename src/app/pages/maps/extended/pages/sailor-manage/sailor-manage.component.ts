@@ -14,6 +14,7 @@ import { Basic } from '@app/core/lib/basic';
 import { UserPermissionService } from '@core/services/permission/services/user-permission.service';
 import { PermissionType } from '@core/services/permission/enums/permission.enum';
 import { PopupConfig } from '@reused/shared/config/popup.config';
+import { environment } from '@env/environment';
 @Component({
   selector: 'app-sailor-manage',
   templateUrl: './sailor-manage.component.html',
@@ -39,6 +40,8 @@ export class SailorManageComponent implements OnInit {
   sort: string = "desc";
   sortBy: string = "createdAt";
 
+  environment = environment;
+
   notShowingFieldHeader: string[] = PopupConfig.notShowingExtendedSailorManage;
 
   @ViewChild(ConfirmModalComponent) _deleteModal: ConfirmModalComponent;
@@ -51,8 +54,8 @@ export class SailorManageComponent implements OnInit {
   _permissionCreateType: PermissionType = PermissionType.create;
   _permissionDeleteType: PermissionType = PermissionType.delete;
 
-  constructor(private extendedDataService: ExtendedDataService, private authService: AuthService, private routerService: Router, private activatedRoute: ActivatedRoute, 
-    public toast: ToastrService, public basicService: BasicService, public translate: TranslateService, private userPermService: UserPermissionService) { 
+  constructor(private extendedDataService: ExtendedDataService, private authService: AuthService, private routerService: Router, private activatedRoute: ActivatedRoute,
+    public toast: ToastrService, public basicService: BasicService, public translate: TranslateService, private userPermService: UserPermissionService) {
       this.activatedRoute.queryParams.subscribe(data => {
         this.page = data.page ? parseInt(data.page) : 1;
         this.searchKey = data.searchKey ? data.searchKey : "";
@@ -144,7 +147,7 @@ export class SailorManageComponent implements OnInit {
       sortBy: this.sortBy,
       searchKey: this.searchKey
     });
-      
+
   }
 
   back(){
@@ -181,10 +184,10 @@ export class SailorManageComponent implements OnInit {
     if (obj instanceof Object) {
       return obj.name;
     }
-    if(obj && header.dataType && header.dataType.toLowerCase().includes('date')){  
+    if(obj && header.dataType && header.dataType.toLowerCase().includes('date')){
       return Basic.formatDateTime(obj);
     }
-    return obj; 
+    return obj;
   }
 
   changePage($event) {

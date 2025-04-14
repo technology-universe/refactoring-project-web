@@ -13,7 +13,7 @@ import { UserPermissionService } from '@app/core/services/permission/services/us
 import { AdmstrProcedSectorService } from '@app/pages/category/shared/services/admstr-proced-sector.service';
 import { AdmstrProcedSectorModel } from '@app/pages/category/shared/models/admstr-proced-sector.model';
 import { PerfectScrollbarConfigInterface } from 'ngx-perfect-scrollbar';
-
+import { environment } from '@env/environment';
 @Component({
     selector: 'app-sector',
     templateUrl: './sector.component.html',
@@ -37,6 +37,8 @@ export class SectorComponent implements OnInit {
     title: string;
     subTitle: string;
     modalType: string;
+    environment = environment;
+    sector = "AdmstrProcedSector"
 
     lgspList: LgspAdmstrProcedSectorModel[] = []
     listSector: AdmstrProcedSectorModel[] = []

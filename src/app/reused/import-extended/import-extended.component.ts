@@ -1,6 +1,8 @@
 import {
   Component,
+  ElementRef,
   EventEmitter,
+  HostListener,
   Input,
   OnInit,
   Output,
@@ -15,6 +17,7 @@ import { ImportService } from '@app/core/services/import/import.service';
 import { ApiReturnModel } from '@app/shared/models/global.model';
 import { Basic } from '@app/core/lib/basic';
 import { ExportService } from '@app/core/services/export/export.service';
+import { environment } from '@env/environment';
 
 @Component({
   selector: 'app-import-extended',
@@ -33,8 +36,10 @@ export class ImportExtendedComponent implements OnInit {
   @Input() objClassCode: string = '';
   @Input() moduleUrl: string = '';
   @Input() searchKey: string = '';
+  @Input() code: string = '';
 
   @Output() onImportComplete = new EventEmitter();
+  @ViewChild('dropdownMenu', { static: false }) dropdownMenu!: ElementRef;
 
   //#endregion
 
@@ -47,6 +52,10 @@ export class ImportExtendedComponent implements OnInit {
   fileUpload: File[] = [];
   fileUploaded: FilesUploadModelV2[] = [];
   excelFileData: any;
+  systemApiUrl = environment.SYSTEM_API_URL;
+  isDropdownOpen = false;
+  dropdownDirection = 'ltr';
+  v2 = "V2"
 
   //#endregion
 
@@ -69,12 +78,38 @@ export class ImportExtendedComponent implements OnInit {
   //#endregion
 
   //#region Event
-  handleExportExcel($event) {
-    this._exportExcel(this.objClassCode, this.moduleUrl, this.searchKey);
+  toggleDropdown() {
+    this.isDropdownOpen = !this.isDropdownOpen;
+    if (this.isDropdownOpen) {
+      setTimeout(() => this.adjustDropdownPosition(), 0); 
+    }
   }
 
-  handleExportExcelTemplate($event) {
-    this.downloadSampleFile();
+  adjustDropdownPosition() {
+    const menu = this.dropdownMenu.nativeElement as HTMLElement;
+    const rect = menu.getBoundingClientRect();
+    const viewportWidth = window.innerWidth;
+
+    if (rect.right > viewportWidth) {
+      this.dropdownDirection = 'rtl'; 
+    } else {
+      this.dropdownDirection = 'ltr'; 
+    }
+  }
+  @HostListener('document:click', ['$event'])
+  onDocumentClick(event: MouseEvent) {
+    const target = event.target as HTMLElement;
+    const dropdownToggle = (event.target as HTMLElement).closest('.dropdown-toggle');
+    const dropdownMenu = this.dropdownMenu?.nativeElement.contains(target);
+
+    // Nếu nhấp ngoài dropdown và modal, đóng dropdown
+    if (!dropdownToggle && !dropdownMenu) {
+      
+      this.isDropdownOpen = false;
+    }
+  }
+  handleExportExcel($event) {
+    this._exportExcel(this.objClassCode, this.moduleUrl, this.searchKey, this.code);
   }
 
   handleOpenImportExcelModal($event) {
@@ -132,15 +167,6 @@ export class ImportExtendedComponent implements OnInit {
       );
   }
 
-  downloadSampleFile() {
-    const fileName = `ExcelExtended_${this.objClassCode}`;
-    const url = `assets/file/ExcelImport_New/ExcelExtended_${this.objClassCode}.xlsx`;
-    const link = document.createElement('a');
-    link.download = fileName;
-    link.href = url;
-    link.click();
-  }
-
   readChooseFile() {
     const file = this.fileUpload?.[0];
     if (!file) return;
@@ -159,8 +185,8 @@ export class ImportExtendedComponent implements OnInit {
     };
   }
 
-  private _exportExcel(objClassCode: string, moduleUrl: string, searchKey: string) {
-      this._exportService.exportExcel(objClassCode,moduleUrl,searchKey).subscribe(
+  private _exportExcel(objClassCode: string, moduleUrl: string, searchKey: string, code: string) {
+      this._exportService.exportExcel(objClassCode,moduleUrl,searchKey,code).subscribe(
         (rs) => {
           Basic.exportExcel(rs, objClassCode);
         },

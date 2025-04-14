@@ -25,6 +25,7 @@ import { HandmadeComponent } from './handmade/handmade.component';
 import { WidgetSize } from '@app/pages/maps/data-management-ol/shared/configs/widget-size.config';
 import { Coordinate } from 'ol/coordinate';
 import { SelectboxWSearchLayerComponent } from '@app/reused/selectbox-w-search-layer/selectbox-w-search-layer.component';
+import { ToastrService } from 'ngx-toastr';
 
 @Component({
   selector: 'editor-widget',
@@ -95,6 +96,7 @@ export class EditorWidgetComponent implements OnInit {
   //#region Constructor
 
   constructor(
+    private _toastrService: ToastrService,
     private _pubSubService: PubSubService,
     private _userPermService: UserPermissionService
   ) {}
@@ -115,8 +117,19 @@ export class EditorWidgetComponent implements OnInit {
   }
 
   handleSelectLayer($event) {
+    const layer = $event.data as LayerListModel;
     this.selectedAddingMode = null;
-    this.selectedLayer = $event.data as LayerListModel;
+    this.selectedLayer = undefined;
+
+    const hasPermission = this._checkPermission(layer, PermissionType.create);
+    if (!hasPermission) {
+      this._toastrService.error(
+        'Bạn không quyền tạo mới đối với lớp dữ liệu ' + layer.name
+      );
+      return;
+    }
+    this.selectedLayer = layer;
+
     this.onSelectLayer.emit({
       data: this.selectedLayer,
       mode: this.selectedAddingMode,

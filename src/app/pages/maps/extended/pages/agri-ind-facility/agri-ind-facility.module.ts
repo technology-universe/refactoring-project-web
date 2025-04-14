@@ -10,6 +10,7 @@ import { AutoFormModule } from '@app/reused/auto-form/auto-form.module';
 import { MapComponent } from './map/map.component';
 import { SharedDataService } from '../../shared/services/shared-data.service';
 import { ExtendedModule } from '../../extended.module';
+import { NgbDropdownModule } from '@ng-bootstrap/ng-bootstrap';
 
 @NgModule({
   declarations: [
@@ -25,6 +26,7 @@ import { ExtendedModule } from '../../extended.module';
     ReusedModule,
     AutoFormModule,
     ExtendedModule,
+    NgbDropdownModule
   ],
   providers: [SharedDataService],
 })

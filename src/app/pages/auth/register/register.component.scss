@@ -1,6 +1,11 @@
 .header-register {
   font-weight: bold;
   font-size: 1rem;
+  color: lime;
+}
+
+h6 {
+  color: #fff;
 }
 
 .form-control {
@@ -19,6 +24,7 @@ input {
 
 label {
   font-size: 0.8rem !important;
+  color: #fff;
 }
 
 .bottom-line {
@@ -28,8 +34,24 @@ label {
 }
 
 .link {
-  color: #0091fe;
+  color: lime;
+  text-decoration: underline;
   cursor: pointer;
+  &:hover {
+      color: #92ff2f;
+  }
+}
+
+a {
+  color: lime;
+  text-decoration: underline;
+  &:hover {
+      color: #92ff2f;
+  }
+}
+
+span {
+  color: #fff;
 }
 
 .p-field-checkbox {
@@ -39,4 +61,16 @@ label {
   input[type='checkbox'] {
     min-width: 17px;
   }
+}
+
+.font-weight-light {
+  color: #fff;
+}
+
+.row {
+  padding: 0;
+}
+
+.error-status {
+  color: #fff02f !important;
 }

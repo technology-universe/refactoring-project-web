@@ -13,7 +13,7 @@ import { ConfirmSyncModalComponent } from '@app/reused/confirm-sync-modal/confir
 import { AuthService } from '@app/core/services/auth/auth.service';
 import { UserPermissionService } from '@app/core/services/permission/services/user-permission.service';
 import { PerfectScrollbarConfigInterface } from 'ngx-perfect-scrollbar';
-
+import { environment } from '@env/environment';
 @Component({
     selector: 'app-gender',
     templateUrl: './gender.component.html',
@@ -38,6 +38,8 @@ export class GenderComponent implements OnInit {
     title: string;
     subTitle: string;
     isHide: boolean
+    environment = environment;
+    gender = "Gender"
     lgspList: LgspGender[] = []
     isSearch: boolean = false;
     @ViewChild(ConfirmSyncModalComponent) notifyModal;

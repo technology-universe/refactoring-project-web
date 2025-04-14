@@ -7,6 +7,8 @@
       (onClose)="handleClosePopupData()"
       (onDeleteFeature)="handleDeleteFeature($event)"
       (onUpdateFeature)="handleOpenPopupUpdateFeature($event)"
+      (onClosePopupLog)="handleClosePopupLog($event)"
+      (onMoveToCoordinates)="handleZoomToFeatureByCoordinates($event)"
     ></popup-data>
     <popup-data-dynamic
       [position]="'top-right'"
@@ -68,6 +70,8 @@
       "
       (onSearch)="handleSearch($event)"
       (onClose)="handleCloseSearchWidget()"
+      (onClosePopupLog)="handleClosePopupLog($event)"
+      (onMoveToCoordinates)="handleZoomToFeatureByCoordinates($event)"
     ></search-widget>
     <editor-widget
       [inputListLayers]="listLayers"

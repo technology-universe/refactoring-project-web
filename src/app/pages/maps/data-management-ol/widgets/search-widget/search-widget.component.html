@@ -389,6 +389,13 @@
     </ngb-tabset>
   </div>
   <div class="card-footer text-right">
+    <button
+      class="btn btn-light"
+      (click)="handleOpenPopupLog($event)"
+      title="Lịch sử thay đổi"
+    >
+      <em class="mdi mdi-history"></em>
+    </button>
     <button type="button" class="btn btn-light" (click)="close()">
       <em class="mdi mdi-cancel"></em> {{ 'global_close' | translate }}
     </button>
@@ -401,3 +408,11 @@
   (onFilter)="handleFilter($event)"
   (onSelect)="handleSelectFilter($event)"
 ></popup-filter>
+
+<popup-log-right
+  [position]="'top-left'"
+  [listFieldType]="listFieldType"
+  [title]="'Lịch sử thay đổi'"
+  (onMoveToCoordinates)="onMoveToCoordinates.emit($event)"
+  (onClose)="onClosePopupLog.emit($event)"
+></popup-log-right>

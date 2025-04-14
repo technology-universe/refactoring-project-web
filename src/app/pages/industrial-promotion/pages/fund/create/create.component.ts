@@ -183,7 +183,8 @@ export class CreateComponent implements OnInit {
 
   open(objFields, data: any, actionType: string, objClassCode: string) {
     //reset data
-    this.objFields = this.filterObjFields(objFields);
+    this.objFields = this.flattenFields(objFields);
+    this.objFields = this.filterObjFields(this.objFields);
     this.objClassCode = objClassCode;
     this.actionType = actionType;
     this.showingData = data;
@@ -295,6 +296,27 @@ export class CreateComponent implements OnInit {
     );
     return !requirementData;
   }
+
+flattenFields(fields: any[]): any[] {
+  let flatList: any[] = [];
+
+  function traverse(fieldList: any[], parentCode: string | null = null) {
+    for (let field of fieldList) {
+      let { children, ...fieldData } = field;
+      if (parentCode) {
+        fieldData.parentCode = parentCode;
+      }
+      flatList.push(fieldData);
+
+      if (children && children.length > 0) {
+        traverse(children, field.code);
+      }
+    }
+  }
+
+  traverse(fields);
+  return flatList;
+}
 
   //#endregion
 }

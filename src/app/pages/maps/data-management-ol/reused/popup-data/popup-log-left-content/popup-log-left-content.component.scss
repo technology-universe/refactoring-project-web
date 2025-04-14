@@ -1,0 +1,38 @@
+@import '~primeng/resources/themes/bootstrap4-light-blue/theme.css';
+@import '~primeng/resources/primeng.css';
+@import '~primeicons/primeicons.css';
+
+.customized-timeline {
+  .p-tag-icon {
+    margin-right: 0rem !important;
+  }
+
+  .p-timeline-event-opposite {
+    display: none !important;
+  }
+
+  .p-timeline-event-content {
+    margin-bottom: 1rem;
+  }
+
+  p {
+    font-size: 0.875rem;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    grid-gap: 2rem;
+
+    &:not(:last-child) {
+      border-bottom: 1px solid lightgray;
+      padding-bottom: 1.2rem;
+    }
+  }
+
+  ul {
+    padding: 0;
+    margin: 0;
+  }
+
+  .pi {
+    cursor: pointer;
+  }
+}

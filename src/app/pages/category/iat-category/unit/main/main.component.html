@@ -12,7 +12,7 @@
                 <button class="btn btn-primary btnHeader" *ngIf="checkPermission(currentObjClass, _permissionCreateType)" (click)="create()"><em class="mdi mdi-plus"></em>
                     {{"global_create" |
                     translate}}</button>
-                <app-import-addon [objClassCode]="objClass" [moduleUrl]="environment.CAT_API_URL" (onImportComplete)="searchData(sortBy, sortOrder, searchKey)"></app-import-addon>
+                <app-import-addon [objClassCode]="objClass" [moduleUrl]="environment.CAT_API_URL" (onImportComplete)="searchData(sortBy, sortOrder, searchKey)" [searchKey]="searchKey"></app-import-addon>
             </div>
         </div>
     </div>
@@ -42,7 +42,7 @@
                                         (click)="delete(dataRow.id)"><span class="mdi mdi-delete text-danger"></span></button>
                                 </td>
                                 <td class="text-center">
-                                    <button class="btn btn-action" title="{{'hide' | translate}}" 
+                                    <button class="btn btn-action" title="{{'hide' | translate}}"
                                             (click)="toggleHide(dataRow.id)">
                                         <span class="mdi mdi-eye text-success"></span>
                                     </button>

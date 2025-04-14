@@ -22,6 +22,14 @@ const routes: Routes = [
             (m) => m.AgrialFundManageModule
           ),
       },
+      {
+        path: 'AgrialProductManage/:code',
+        canLoad: [AuthGuard],
+        loadChildren: () =>
+          import('./agri-product-manage/agri-product-manage.module').then(
+            (m) => m.AgrialProductManageModule
+          ),
+      },
     ],
   },
 ];

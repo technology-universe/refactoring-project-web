@@ -33,6 +33,11 @@ import { DynamicByAreaService } from '@app/core/services/dynamic/dynamic-by-area
 import { FuncModuleCode } from '@app/shared/enums/func-module-code.enum';
 import { ModelType } from '@app/shared/enums/model-type.enum';
 import { SelectboxWSearchLayerComponent } from '@app/reused/selectbox-w-search-layer/selectbox-w-search-layer.component';
+import { PopupSize } from '../../shared/configs/popup-size.config';
+import { ObjTypeModel } from '@app/shared/models/main.model';
+import { PopupLogRightComponent } from './popup-log-right/popup-log-right.component';
+import { LogService } from '@app/core/services/basic/log.service';
+import { PopupService } from '../../shared/services/popup.service';
 
 @Component({
   selector: 'search-widget',
@@ -46,6 +51,7 @@ export class SearchWidgetComponent implements OnInit {
   @ViewChild(PopupFilterComponent) _popupFilter: PopupFilterComponent;
   @ViewChild(SelectboxWSearchLayerComponent)
   selectboxWSearchLayerComponent: SelectboxWSearchLayerComponent;
+  @ViewChild(PopupLogRightComponent) _popupLog: PopupLogRightComponent;
 
   @Input() set inputCurrentRole(value: string) {
     this._currentRole = value;
@@ -88,6 +94,7 @@ export class SearchWidgetComponent implements OnInit {
     //     })
     //   : this.selectedLayerFields.filter((field) => field?.['enabled']);
   }
+  @Input() listFieldType: ObjTypeModel[] = [];
 
   @Output() onClose = new EventEmitter<any>();
   @Output() onSearch = new EventEmitter<any>();
@@ -98,6 +105,8 @@ export class SearchWidgetComponent implements OnInit {
   @Output() onClearDrawSearch = new EventEmitter<object>();
   @Output() onExportDataDrawSearchToExcel = new EventEmitter<object>();
   @Output() onExportDataAttributeSearchToExcel = new EventEmitter<object>();
+  @Output() onMoveToCoordinates = new EventEmitter<object>();
+  @Output() onClosePopupLog = new EventEmitter<object>();
 
   // @ViewChild(SelectboxWSearchComponent)
   // selectboxWSearchComponent: SelectboxWSearchComponent;
@@ -108,6 +117,7 @@ export class SearchWidgetComponent implements OnInit {
   //#region Constant
 
   private readonly _FUNC_MODULE_CODE = FuncModuleCode.FMITDA;
+  readonly POPUP_SIZE = PopupSize;
 
   //#endregion
 
@@ -147,6 +157,12 @@ export class SearchWidgetComponent implements OnInit {
   shapeTypes = SearchWidgetConfig.shapeTypes;
   radius: number = 5000;
 
+  _popupSize: string = PopupSize.MD;
+  _data: any = {};
+  _currentLayerFields: LayerFieldsModel[] = [];
+  private subscription!: Subscription;
+
+
   //#endregion
 
   //#region Constructor
@@ -158,7 +174,9 @@ export class SearchWidgetComponent implements OnInit {
     private _authService: AuthService,
     private _decimalPipe: DecimalPipe,
     private _dynamicByAreaService: DynamicByAreaService,
-    private _basicService: BasicService
+    private _basicService: BasicService,
+    private _logService: LogService,
+    private popupService: PopupService
   ) {
     this.onChangeGISValueSubjectEvent$ =
       this._pubSubService.onChangeGISValueSubjectEvent.subscribe((data) => {
@@ -176,15 +194,32 @@ export class SearchWidgetComponent implements OnInit {
 
   //#region Lifecycle Hook
 
-  ngOnInit(): void {}
-
+  ngOnInit(): void {
+  }
   ngOnDestroy(): void {
     this.onChangeGISValueSubjectEvent$.unsubscribe();
+    this.subscription?.unsubscribe();
   }
 
   //#endregion
 
   //#region Event
+
+  handleOpenPopupLog($event) {
+    this._popupSize = this.POPUP_SIZE.MD;
+    this._popupLog?.open(
+      this._data.id,
+      PopupSize.MD,
+      null,
+      this._currentLayerFields,
+      this.selectedLayer
+    );
+  }
+
+  handleTogglePopupSize(size: string) {
+    this._popupSize = size;
+    if (this._popupSize === this.POPUP_SIZE.LG) this._popupLog.close();
+  }
 
   handleChangeTab($event) {
     this.clearAttributesSearch();
@@ -197,6 +232,7 @@ export class SearchWidgetComponent implements OnInit {
     this.clearAttributesSearch();
     this.handleClearDrawSearch();
     this._popupFilter.close();
+    this._popupLog.close();
 
     this.page = 1;
     this.selectedLayer = $event.data as LayerListModel;
@@ -245,6 +281,12 @@ export class SearchWidgetComponent implements OnInit {
   handleSubmitSearchAttributes() {
     this.page = 1;
     if (this.selectedLayer) this._loadSearchData();
+  }
+
+  convertToGMT7(utcDateStr) {
+    let date = new Date(utcDateStr);
+    date.setHours(date.getHours() + 7);
+    return date.toLocaleString('vi-VN', { timeZone: 'Asia/Ho_Chi_Minh' });
   }
 
   handleSelectDrawSearchType(type: string) {
@@ -363,6 +405,7 @@ export class SearchWidgetComponent implements OnInit {
 
   open() {
     this.isHiddenSearchWidget = false;
+    this.popupService.openPopup('search-widget');
     this.widgetSize = 'md';
     this.selectboxWSearchLayerComponent?.refresh();
   }
@@ -373,6 +416,7 @@ export class SearchWidgetComponent implements OnInit {
     this.clearAttributesSearch();
     this.handleClearDrawSearch();
     this._popupFilter.close();
+    this._popupLog.close();
     this.selectboxWSearchLayerComponent?.refresh();
     this.onClose.emit();
   }

@@ -8,15 +8,15 @@
                     </div>
                 </form>
                 <button class="btn btn-primary btnHeader" *ngIf="checkPermission(currentObjClass, _permissionCreateType)" (click)="create()"><em class="mdi mdi-plus"></em> {{"global_create" | translate}}</button>
-                <app-import-addon [objClassCode]="objClass" [moduleUrl]="environment.CAT_API_URL" (onImportComplete)="loadData(sortOrder, sortBy, searchKey)"></app-import-addon>
+                <app-import-addon [objClassCode]="objClass" [moduleUrl]="environment.CAT_API_URL" (onImportComplete)="loadData(sortOrder, sortBy, searchKey)" [searchKey]="searchKey"></app-import-addon>
             </div>
         </div>
     </div>
-    
+
     <div class="row">
         <div class="col-12 text-right">
             <span class="badge---badge-success"><strong class="font-8">{{'global_amount' | translate }} : {{listCareer.length}}</strong></span>
-        </div>        
+        </div>
         <div class="col-12">
             <div class="table-responsive">
                 <perfect-scrollbar [config]="scrollbarConfig" style="height: calc(100vh - 18em);" *ngIf="listCareer.length > 0">
