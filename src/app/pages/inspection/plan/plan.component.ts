@@ -21,6 +21,7 @@ import { AdmstrProcedSectorModel } from '@app/pages/system-management/business-p
 import { LayerListService } from '@app/core/services/layerlist/layerlist.service';
 import { SelectboxWSearchComponent } from '@app/reused/selectbox-w-search/selectbox-w-search.component';
 import { BehaviorSubject, combineLatest } from 'rxjs';
+import { PopupWaringComponent } from './popup-waring/popup-waring.component';
 
 @Component({
   selector: 'app-plan',
@@ -56,6 +57,8 @@ export class PlanComponent implements OnInit {
 
   //delete modal
   @ViewChild(ConfirmModalComponent) _deleteModal: ConfirmModalComponent;
+  @ViewChild(PopupWaringComponent) popupWaringComponent!: PopupWaringComponent;
+
   title: string;
   subTitle: string;
   modalType: string;
@@ -91,7 +94,6 @@ export class PlanComponent implements OnInit {
         this.selectedField = data.selectedField ? JSON.parse(data.selectedField) : {};
         this.selectedTarget = data.selectedTarget ? JSON.parse(data.selectedTarget) : {};
       })
-      debugger
     }
 
   ngOnInit(): void {
@@ -279,6 +281,10 @@ export class PlanComponent implements OnInit {
       this.toast.error(error.message);
     })
   }
+  checkHasFinishTargets(finishTargets: string[] | null | undefined): boolean {
+    return Array.isArray(finishTargets) && finishTargets.length > 0;
+  }
+  
 
   loadObjFields(){
     this.mainService.getListObjFields(this.code, this.subCode, "").subscribe(rs => {
@@ -334,7 +340,8 @@ export class PlanComponent implements OnInit {
     this.title = "inspection-plan-delete_title";
     this.subTitle = "inspection-plan-delete_subtitle";
     this.modalType = "delete";
-    this._deleteModal.open(data.id);
+    if(this.checkHasFinishTargets(data.finishTargets)) this.popupWaringComponent.show();
+    else this._deleteModal.open(data.id);
   }
 
   submitDelete($event){

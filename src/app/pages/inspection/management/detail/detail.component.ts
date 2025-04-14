@@ -59,9 +59,10 @@ export class DetailComponent implements OnInit, OnDestroy {
   public title: string;
   public subTitle: string;
   public modalType: string;
-
   public layerCode: string = "Inspection";
   public layerSubCode: string = "";
+  public sortOrder: string = "desc";
+  public sortBy: string = "time";
   public enterpriseCode: string = "";
   public enterpriseInfo: any = {};
   public baseEntData: BaseEntModel = new BaseEntModel;
@@ -103,7 +104,7 @@ export class DetailComponent implements OnInit, OnDestroy {
   private getDetail(enterpriseCode: string) {
     this.getDetail$ = zip(
       this.activatedRoute.queryParams,
-      this.extMgntService.getExtendLayerByCode(this.layerCode, this.layerSubCode, enterpriseCode),
+      this.extMgntService.getExtendLayerByCode(this.layerCode, this.layerSubCode, enterpriseCode, this.sortOrder, this.sortBy),
       this.layerListService.getLayerFields(this.layerCode, this.layerSubCode),
       this.extMgntService.getListEnterprisesGroupCode(this.layerCode, this.layerSubCode, "", enterpriseCode)
     ).subscribe(values => {
@@ -204,7 +205,7 @@ export class DetailComponent implements OnInit, OnDestroy {
         this.toast.success(this.translate.instant('extended-management-delete-success'));
         this.curTime = "";
         this.getListData(this.layerCode, this.layerSubCode, "", this.enterpriseCode);
-        this.getExtendLayerByCode(this.layerCode, this.layerSubCode, this.enterpriseCode);
+        this.getExtendLayerByCode(this.layerCode, this.layerSubCode, this.enterpriseCode, this.sortOrder, this.sortBy);
       } else {
         if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
       }
@@ -261,10 +262,10 @@ export class DetailComponent implements OnInit, OnDestroy {
       this.toast.error(error.message);
     })
   }
-  getExtendLayerByCode(layerCode: string, layerSubCode: string, code: string) {
+  getExtendLayerByCode(layerCode: string, layerSubCode: string, code: string, sort: string, sortBy: string) {
     this.listTime = [];
     this.dictExtendInfoData = {};
-    this.extMgntService.getExtendLayerByCode(layerCode, layerSubCode, code).subscribe(rs => {
+    this.extMgntService.getExtendLayerByCode(layerCode, layerSubCode, code, sort, sortBy).subscribe(rs => {
       let result = rs as ApiReturnModel;
       if (result.code == 0) {
         // this.listExtendInfoData = result.data;

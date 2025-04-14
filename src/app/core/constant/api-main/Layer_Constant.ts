@@ -1,7 +1,7 @@
 export const LayerConstant = {
     LAYER_GET_LIST_DATA: '{layer_code}/{layer_subCode}?searchKey={searchKey}',
     LAYER_GET_LIST_DATA_COMBOBOX:'{layer_code}/{layer_subCode}?sortBy={sortBy}',
-    LAYER_GET_LIST_DATA_BY_CODE: '{layer_code}/{layer_subCode}?code={code}',
+    LAYER_GET_LIST_DATA_BY_CODE: '{layer_code}/{layer_subCode}?code={code}&sortOrder={sort}&sortBy={sortBy}',
     LAYER_GET_LIST_DATA_BY_GROUP_CODE: '{layer_code}/{layer_subCode}/groupByCode?code={code}&searchKey={searchKey}',
     LAYER_GET_LIST_PAGING_DATA: '{layer_code}/{layer_subCode}/listPaging?pageIndex={page}&sortOrder={sort}&sortBy={sortBy}&searchKey={searchKey}&es=0',
     LAYER_GET_LIST_PAGING_DATA_SYS_PARAM: '{layer_code}/{layer_subCode}/listPaging?pageIndex={page}&sortOrder={sort}&sortBy={sortBy}&searchKey={searchKey}&es=0&groupByField={groupByField}',

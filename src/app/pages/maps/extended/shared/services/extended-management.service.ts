@@ -126,10 +126,12 @@ export class ExtendedManagementService {
     return this.http.get(url);
   }
 
-  getExtendLayerByCode(layerCode: string, layerSubCode: string, code: string){
+  getExtendLayerByCode(layerCode: string, layerSubCode: string, code: string, sort: string, sortBy: string){
     let url = this.itdApiUrl.concat(LayerConstant.LAYER_GET_LIST_DATA_BY_CODE)
       .replace("{layer_code}", layerCode)
-      .replace("{code}", code);
+      .replace("{code}", code)
+      .replace("{sort}", sort)
+      .replace("{sortBy}", sortBy);
 
     if (layerSubCode) url = url.replace("{layer_subCode}", layerSubCode);
     else url = url.replace("/{layer_subCode}", "");
