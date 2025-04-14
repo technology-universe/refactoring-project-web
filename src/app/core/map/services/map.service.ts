@@ -648,15 +648,15 @@ export class MapService {
     extent: number[],
     zoom: number = 0
   ) {
-    // Khắc phục tình trạng lặp label trên layer
-    const tileCache = source['tileCache'];
-    if (!tileCache) return;
+    // // Khắc phục tình trạng lặp label trên layer
+    // const tileCache = source['tileCache'];
+    // if (!tileCache) return;
 
-    const listCache = tileCache
-      .getValues()
-      .map((element) => element.getTileCoord()[0]);
-    const listCacheUnique = [...new Set(listCache)];
-    if (listCacheUnique.includes(zoom)) return;
+    // const listCache = tileCache
+    //   .getValues()
+    //   .map((element) => element.getTileCoord()[0]);
+    // const listCacheUnique = [...new Set(listCache)];
+    // if (listCacheUnique.includes(zoom)) return;
 
     const sourceTileWMS = source as TileWMS;
     sourceTileWMS.updateParams({
