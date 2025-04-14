@@ -7,8 +7,6 @@
       (onClose)="handleClosePopupData()"
       (onDeleteFeature)="handleDeleteFeature($event)"
       (onUpdateFeature)="handleOpenPopupUpdateFeature($event)"
-      (onClosePopupLog)="handleClosePopupLog($event)"
-      (onMoveToCoordinates)="handleZoomToFeatureByCoordinates($event)"
     ></popup-data>
     <popup-data-dynamic
       [position]="'top-right'"
@@ -70,8 +68,6 @@
       "
       (onSearch)="handleSearch($event)"
       (onClose)="handleCloseSearchWidget()"
-      (onClosePopupLog)="handleClosePopupLog($event)"
-      (onMoveToCoordinates)="handleZoomToFeatureByCoordinates($event)"
     ></search-widget>
     <editor-widget
       [inputListLayers]="listLayers"
@@ -162,33 +158,3 @@
 </div>
 <div class="ol-scale-line ol-unselectable" #scaleLine></div>
 <export-result-modal></export-result-modal>
-
-<p-dialog
-  header="Chọn dữ liệu"
-  [modal]="true"
-  [(visible)]="isSelectFeaturesPopup"
-  [style]="{ width: '25rem' }"
->
-  <div class="p-text-secondary block mb-2">
-    Vị trí bạn chọn tồn tại {{ selectedFeaturesOnMap.length }} điểm/vùng/đường
-    dữ liệu, vui lòng chọn cụ thể
-  </div>
-  <div
-    style="
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      flex-wrap: wrap;
-      gap: 5px;
-    "
-  >
-    <ng-container *ngFor="let feature of selectedFeaturesOnMap">
-      <img
-        *ngIf="getLayerByFeature(feature); let layer"
-        [src]="layer.iconUrl"
-        style="width: 32px; cursor: pointer"
-        (click)="handleChooseFeature(feature, layer)"
-      />
-    </ng-container>
-  </div>
-</p-dialog>

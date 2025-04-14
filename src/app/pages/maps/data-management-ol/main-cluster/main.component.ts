@@ -80,9 +80,7 @@ import { PopupEditorDynamicComponent } from '../reused-dynamic/popup-editor/popu
 import { StatusType } from '@app/shared/enums/status.type.enum';
 import { MainService } from '@app/core/services/main/main.service';
 import { environment } from '@env/environment';
-import { PopupService } from '../shared/services/popup.service';
 import { MapClusterService } from '@app/core/map/services/map.cluster.service';
-import WMTSCapabilities from 'ol/format/WMTSCapabilities';
 
 @Component({
   selector: 'app-main',
@@ -151,7 +149,6 @@ export class MainClusterComponent implements AfterViewInit {
   private _userPosition: Geolocation;
   private _userPositionLayer: VectorLayer<VectorSource>;
   private _singleHighlightLayer: VectorLayer<VectorSource>;
-  private _singleHighlightLogLayer: VectorLayer<VectorSource>;
   private _multiHighlightLayer: VectorLayer<VectorSource>;
   private _multiReviewImportFeatureLayer: VectorLayer<VectorSource>;
   private _drawCreateLayer: VectorLayer<VectorSource>;
@@ -183,7 +180,6 @@ export class MainClusterComponent implements AfterViewInit {
   private _isAdmin: boolean = false;
   private _userPermission: UserPermisisonModel[] = [];
   private $toggleFooterSubjectEvent: Subscription;
-  private _WMTSCapabilities!: WMTSCapabilities;
 
   currentRole: string = '';
 
@@ -196,7 +192,6 @@ export class MainClusterComponent implements AfterViewInit {
   sortedListLayers: LayerListModel[] = [];
   selectedLayerFieldsSearch: LayerFieldsModel[];
   listFieldType: ObjTypeModel[] = [];
-  selectedFeaturesOnMap: Feature[] = [];
 
   selectedFeatureId: string;
   selectedFeatureLayerCode: string;
@@ -216,7 +211,6 @@ export class MainClusterComponent implements AfterViewInit {
 
   isCapturing: boolean;
   isCropScreen: boolean;
-  isSelectFeaturesPopup = false;
 
   //#endregion
 
@@ -247,8 +241,7 @@ export class MainClusterComponent implements AfterViewInit {
     private _basicService: BasicService,
     private _activatedRoute: ActivatedRoute,
     private _dynamicByAreaService: DynamicByAreaService,
-    private _mainService: MainService,
-    private _popupService: PopupService
+    private _mainService: MainService
   ) {
     //check permission
     this._isAdmin = this._authService.isAdmin();
@@ -287,7 +280,6 @@ export class MainClusterComponent implements AfterViewInit {
 
   ngOnInit(): void {
     this._loadFieldType();
-    this._popupService.reset();
   }
 
   ngAfterViewInit(): void {
@@ -314,6 +306,7 @@ export class MainClusterComponent implements AfterViewInit {
 
   private _registryView() {
     this._view = this._mapService.initDefaultView();
+    this._view.setMaxZoom(undefined);
   }
 
   private _registryMap() {
@@ -338,15 +331,11 @@ export class MainClusterComponent implements AfterViewInit {
   }
 
   private _registryViewEvent() {
-    this._view.on('change:resolution', (event) => {
-      const extent = this._view.calculateExtent(this._map.getSize());
-      const source = this._districtTileLayer.getSource();
-      this._mapService.configureTilesOriginParam(
-        source,
-        extent,
-        this._view.getZoom()
-      );
-    });
+    // this._view.on('change:resolution', event => {
+    //   // const extent = this._view.calculateExtent(this._map.getSize());
+    //   // const source = this._districtTileLayer.getSource();
+    //   // this.mapService.configureTilesOriginParam(source, extent, this._view.getZoom());
+    // });
   }
 
   private _registryMapEvent() {
@@ -354,67 +343,53 @@ export class MainClusterComponent implements AfterViewInit {
       const resolution = this._view.getResolution();
       const pixel = event.pixel;
       const featureLikes = this._map.getFeaturesAtPixel(pixel);
-      const features = Array.from(new Set(featureLikes as Feature[]));
+      const features = featureLikes as Feature[];
       if (!features?.length) return;
 
-      const validFeatures = features.filter((feature) => {
+      for (const feature of features) {
         // Không đánh dấu lớp Quận/huyện
         const isDistrictFeature = this._districtVectorImageLayer
           .getSource()
           .hasFeature(feature);
-        if (isDistrictFeature) return;
+        if (isDistrictFeature) continue;
 
         // Không đánh dấu lớp Phường/xã
         const isWardFeature = this._wardVectorImageLayer
           .getSource()
           .hasFeature(feature);
-        if (isWardFeature) return;
+        if (isWardFeature) continue;
 
         // Không đánh dấu cho marker mới tạo
         const isDrawCreateFeature = this._drawCreateLayer
           .getSource()
           .hasFeature(feature);
-        if (isDrawCreateFeature) return;
+        if (isDrawCreateFeature) continue;
 
         // Không đánh dấu cho feature tìm kiếm
         const isDrawSearchFeature = this._drawSearchLayer
           .getSource()
           .hasFeature(feature);
-        if (isDrawSearchFeature) return;
+        if (isDrawSearchFeature) continue;
 
-        return true;
-      });
+        let dataId;
+        let layer;
+        const clusterFeature = feature?.getProperties()?.['features'];
+        if (clusterFeature?.length === 1) {
+          dataId = clusterFeature?.[0]?.getProperties()?.['Id'];
+          const layerCodeOnDb = clusterFeature?.[0]?.getId()?.split('.')?.[0];
+          layer = this.listLayers.find(
+            (element) => element.codeOnDb === layerCodeOnDb
+          );
+        }
 
-      const validLayers = Array.from(
-        new Set(
-          validFeatures.map(
-            (feature) =>
-              feature.getId()?.toString()?.split('.')?.[0] ??
-              feature
-                .getProperties()
-                ?.['features']?.[0]?.getId()
-                ?.toString()
-                ?.split('.')?.[0]
-          )
-        )
-      );
+        dataId ??= feature.getProperties()['Id'];
+        if (!dataId) continue;
 
-      if (validFeatures?.length > 1 && validLayers?.length > 1) {
-        this.isSelectFeaturesPopup = true;
-        this.selectedFeaturesOnMap = validFeatures;
-        return;
-      }
+        layer ??= this.listLayers.find((element) => {
+          const source = element.vectorImageLayer?.getSource();
+          if (!source) return;
 
-      for (const validFeature of validFeatures) {
-        const layer = this.listLayers.find((element) => {
-          const codeOnDb =
-            validFeature.getId()?.toString()?.split('.')?.[0] ??
-            validFeature
-              .getProperties()
-              ?.['features']?.[0]?.getId()
-              ?.toString()
-              ?.split('.')?.[0];
-          const hasFeature = element.codeOnDb === codeOnDb;
+          const hasFeature = source.hasFeature(feature);
           return hasFeature;
         });
 
@@ -423,80 +398,16 @@ export class MainClusterComponent implements AfterViewInit {
         const maxResolution = layer.vectorImageLayer.getMaxResolution();
         if (resolution > maxResolution) continue;
 
-        if (
-          !validFeature.getId() &&
-          validFeature.getProperties()?.['features']?.length > 1
-        )
-          continue;
-
         this._mapService.removeFeature(this._singleHighlightLayer?.getSource());
         this._mapService.addFeature(
           this._singleHighlightLayer?.getSource(),
-          validFeature
+          feature
         );
 
-        const dataId =
-          validFeature.getProperties()?.['Id'] ??
-          validFeature.getProperties()?.['features']?.[0]?.getProperties()?.[
-            'Id'
-          ];
-        if (!dataId) continue;
         this._getDataSingleHighlightFeature(dataId, layer);
 
         break;
       }
-
-      // for (const feature of features) {
-      //   // Không đánh dấu lớp Quận/huyện
-      //   const isDistrictFeature = this._districtVectorImageLayer
-      //     .getSource()
-      //     .hasFeature(feature);
-      //   if (isDistrictFeature) continue;
-
-      //   // Không đánh dấu lớp Phường/xã
-      //   const isWardFeature = this._wardVectorImageLayer
-      //     .getSource()
-      //     .hasFeature(feature);
-      //   if (isWardFeature) continue;
-
-      //   // Không đánh dấu cho marker mới tạo
-      //   const isDrawCreateFeature = this._drawCreateLayer
-      //     .getSource()
-      //     .hasFeature(feature);
-      //   if (isDrawCreateFeature) continue;
-
-      //   // Không đánh dấu cho feature tìm kiếm
-      //   const isDrawSearchFeature = this._drawSearchLayer
-      //     .getSource()
-      //     .hasFeature(feature);
-      //   if (isDrawSearchFeature) continue;
-
-      //   const dataId = feature.getProperties()['Id'];
-      //   if (!dataId) continue;
-
-      //   const layer = this.listLayers.find((element) => {
-      //     const source = element.vectorImageLayer?.getSource();
-      //     if (!source) return;
-
-      //     const hasFeature = source.hasFeature(feature);
-      //     return hasFeature;
-      //   });
-
-      //   if (!layer) continue;
-
-      //   const maxResolution = layer.vectorImageLayer.getMaxResolution();
-      //   if (resolution > maxResolution) continue;
-
-      //   this._mapService.removeFeature(this._singleHighlightLayer?.getSource());
-      //   this._mapService.addFeature(
-      //     this._singleHighlightLayer?.getSource(),
-      //     feature
-      //   );
-
-      //   this._getDataSingleHighlightFeature(dataId, layer);
-
-      //   break;
-      // }
     });
 
     // this._map.once('loadend', event => {
@@ -522,7 +433,6 @@ export class MainClusterComponent implements AfterViewInit {
 
   private _registryBaseLayer() {
     this._mapService.getWMTS((WMTSCapabilities) => {
-      this._WMTSCapabilities = WMTSCapabilities;
       this._districtTileLayer = this._basicService.isActiveForVTU()
         ? this._mapService.initDistrictTileLayerByArcGisWMTSCapabilities(
             WMTSCapabilities
@@ -615,10 +525,6 @@ export class MainClusterComponent implements AfterViewInit {
       new VectorSource(),
       StyleConstant.DEFAULT_SINGLE_HIGHLIGHT_LAYER_STYLE
     );
-    this._singleHighlightLogLayer = this._mapService.initVectorLayer(
-      new VectorSource(),
-      StyleConstant.DEFAULT_SINGLE_HIGHLIGHT_LOG_LAYER_STYLE
-    );
     this._multiReviewImportFeatureLayer = this._mapService.initVectorLayer(
       new VectorSource(),
       StyleConstant.DEFAULT_DRAW_LAYER_STYLE
@@ -648,7 +554,6 @@ export class MainClusterComponent implements AfterViewInit {
     this._map.addLayer(this._userPositionLayer);
     this._map.addLayer(this._multiHighlightLayer);
     this._map.addLayer(this._singleHighlightLayer);
-    this._map.addLayer(this._singleHighlightLogLayer);
     this._map.addLayer(this._multiReviewImportFeatureLayer);
     this._map.addLayer(this._drawCreateLayer);
     this._map.addLayer(this._drawSearchLayer);
@@ -704,18 +609,6 @@ export class MainClusterComponent implements AfterViewInit {
         });
       }
     });
-
-    this._singleHighlightLogLayer.getSource().on('addfeature', (event) => {
-      const feature = event.feature;
-      // Hạn chế số lượng Feature tối đa của lớp singleHighlightLayer là 1
-      const features = this._singleHighlightLogLayer.getSource().getFeatures();
-      if (features?.length > 1) {
-        features.forEach((element) => {
-          if (element === feature) return;
-          this._singleHighlightLogLayer.getSource().removeFeature(element);
-        });
-      }
-    });
   }
 
   //#endregion
@@ -754,6 +647,7 @@ export class MainClusterComponent implements AfterViewInit {
       const listLayerCode = this.sortedListLayers.map(
         (element) => element.codeOnDb
       );
+
       if (layer.shapeType !== DrawType.Point)
         this._mapService.toggleTileLayer(
           this._dataLayer,
@@ -772,38 +666,6 @@ export class MainClusterComponent implements AfterViewInit {
           );
         });
       }
-    } else if (type === 'multiple') {
-      const listLayerCode = data.map((element) => element.codeOnDb);
-      this._mapService.toggleListTileLayer(
-        this._dataLayer,
-        isVisible,
-        listLayerCode
-      );
-
-      this.sortedListLayers?.forEach((layer) => {
-        this._mapService.toggleLayer(this._map, layer.vectorImageLayer, false);
-        const layerCodeOnDb = this._singleHighlightLayer
-          ?.getSource()
-          ?.getFeatures()?.[0]
-          ?.getId()
-          ?.toString()
-          ?.split('.')?.[0];
-        if (layer.codeOnDb === layerCodeOnDb && !isVisible) {
-          this._mapService.removeFeature(
-            this._singleHighlightLayer?.getSource()
-          );
-        }
-      });
-
-      data?.forEach((element) => {
-        const layer = this.sortedListLayers.find(
-          (layer) =>
-            layer.code === element.code && layer.subCode === element.subCode
-        );
-        if (!layer) return;
-
-        this._mapService.toggleLayer(this._map, layer.vectorImageLayer, true);
-      });
     } else if (type === 'all') {
       const listLayerCode = data
         .filter((element) => element.shapeType !== DrawType.Point)
@@ -1741,12 +1603,11 @@ export class MainClusterComponent implements AfterViewInit {
     const singleHighlightSource = this._singleHighlightLayer.getSource();
     if (!dataId || !source || !singleHighlightSource) return;
 
-    const features = source.getFeatures();
-    if (!features?.length) return;
+    // const features = source.getFeatures();
+    // if (!features?.length) return;
 
-    const feature =
-      features.find((element) => element.get('Id') === dataId) ??
-      this._mapClusterService.getFeatureById(dataId);
+    // const feature = features.find((element) => element.get('Id') === dataId);
+    const feature = this._mapClusterService.getFeatureById(dataId);
     if (!feature) return;
 
     this._getDataSingleHighlightFeature(dataId, layer);
@@ -1824,10 +1685,6 @@ export class MainClusterComponent implements AfterViewInit {
     this._abortDrawCreateEvent();
   }
 
-  handleClosePopupLog($event) {
-    this._singleHighlightLogLayer?.getSource()?.clear();
-  }
-
   handleSearch($event) {
     const layer = $event;
     if (!layer) return;
@@ -1839,29 +1696,6 @@ export class MainClusterComponent implements AfterViewInit {
     layer.getSource()?.refresh();
 
     this._dataLayer?.getSource()?.refresh();
-  }
-
-  handleZoomToFeatureByCoordinates(shape) {
-    const { coordinates, type } = shape;
-    if (!coordinates || !type) return;
-
-    this._singleHighlightLogLayer.getSource().addFeature(
-      new Feature({
-        geometry:
-          type === DrawType.Point
-            ? new Point(coordinates)
-            : type === DrawType.Polygon
-            ? new Polygon(coordinates)
-            : new LineString(coordinates),
-      })
-    );
-
-    if (type === DrawType.Point) {
-      const zoom = this._view.getMaxZoom();
-      this._mapService.goTo(this._view, coordinates, zoom);
-      return;
-    }
-    this._zoomToFeatureByExtent(coordinates);
   }
 
   //#endregion
@@ -2129,26 +1963,6 @@ export class MainClusterComponent implements AfterViewInit {
     i.src = $event;
   }
 
-  handleChooseFeature(feature, layer) {
-    const resolution = this._view.getResolution();
-    const maxResolution = layer.vectorImageLayer.getMaxResolution();
-    if (resolution > maxResolution) return;
-
-    this._mapService.removeFeature(this._singleHighlightLayer?.getSource());
-    this._mapService.addFeature(
-      this._singleHighlightLayer?.getSource(),
-      feature
-    );
-    const dataId =
-      feature.getProperties()['Id'] ??
-      feature.getProperties()?.['features']?.[0]?.getProperties()['Id'];
-    if (!dataId) return;
-    this.isSelectFeaturesPopup = false;
-    this.selectedFeaturesOnMap = [];
-    this._getDataSingleHighlightFeature(dataId, layer);
-    this.handleZoomToFeature({ data: { id: dataId }, layer: layer });
-  }
-
   //#endregion
 
   //#endregion
@@ -2393,7 +2207,7 @@ export class MainClusterComponent implements AfterViewInit {
             this._toastrService.error(result.message);
             return;
           }
-
+          
           if (!this._authService.checkInvalidResponse(result)) {
             this._exportResultModalComponent.open(
               excelFileData,
@@ -2667,16 +2481,9 @@ export class MainClusterComponent implements AfterViewInit {
                 layerGroup.show === undefined || layerGroup.show === '1'
             );
             for (const group of this.layerGroupData) {
-              group.childrend = group.childrend
-                .filter((layer) => layer?.status?.code === StatusType.Show)
-                .filter((child: LayerListModel) => {
-                  const wmtsLayer = (this._WMTSCapabilities as any)?.[
-                    'Contents'
-                  ]?.['Layer']?.some(
-                    (layer: any) => layer?.Title === child.codeOnDb
-                  );
-                  return wmtsLayer;
-                });
+              group.childrend = group.childrend.filter(
+                (layer) => layer?.status?.code === StatusType.Show
+              );
               group.childrend.sort((g1, g2) =>
                 g1.seqNumInGroup > g2.seqNumInGroup
                   ? 1
@@ -3042,20 +2849,6 @@ export class MainClusterComponent implements AfterViewInit {
     const resolution = this._view.getResolutionForExtent(extent);
     const zoom = this._view.getZoomForResolution(resolution);
     this._mapService.goTo(this._view, extent, Math.ceil(zoom) - 1);
-  }
-
-  getLayerByFeature(feature: Feature) {
-    const codeOnDb =
-      feature?.getId()?.toString()?.split('.')?.[0] ??
-      feature
-        ?.getProperties()
-        ?.['features']?.[0]?.getId()
-        ?.toString()
-        ?.split('.')?.[0];
-    const layer = this.sortedListLayers.find(
-      (layer) => layer.codeOnDb === codeOnDb
-    );
-    return layer;
   }
 
   //#endregion
