@@ -7,7 +7,7 @@ import { MainClusterComponent } from './main-cluster/main.component';
 const routes: Routes = [
   {
     path: '',
-    redirectTo: 'maps-extra',
+    redirectTo: 'maps',
     pathMatch: 'full',
   },
   // {
@@ -16,7 +16,7 @@ const routes: Routes = [
   //   component: MainComponent,
   // },
   {
-    path: 'maps-extra',
+    path: 'maps',
     canActivate: [AuthGuard],
     component: MainClusterComponent,
   },
