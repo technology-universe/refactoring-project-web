@@ -66,26 +66,4 @@ input {
 .error-status {
     color: #fff02f !important;
 }
-
-::ng-deep #toast-container > div.ngx-toastr.toast-warning {
-    font-weight: bold;
-    background: #379eff !important; 
-    color: #fff !important; 
-    border: 1px solid #2fa8fe !important; 
-    
-  }
   
-  ::ng-deep #toast-container {
-    display: flex;
-    justify-content: center;
-    align-items: center;
-  }
-  
-  ::ng-deep #toast-container > div.ngx-toastr.toast-warning {
-    min-width: 600px !important; 
-    padding: 20px !important; 
-  }
-  
-  ::ng-deep #toast-container > div.ngx-toastr.toast-warning .toast-message {
-    font-size: 24px;
-  }

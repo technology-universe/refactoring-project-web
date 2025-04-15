@@ -261,21 +261,22 @@ export class LoginComponent implements OnInit {
           if (this.isRemind) {
             this._toastrService.warning(
               `
-              <div style="display: flex; align-items: center;">
-                <span style="font-size: 40px; margin-right: 10px; color: #fff; display: inline-flex; align-items: center;">⚠️</span>
-                <span style="flex: 1;"><b>${this._translateService.instant(result.message)}</b></span>
-              </div>
+                <div style="display: flex; align-items: center;">
+                  <span style="font-size: 30px; margin-right: 10px;">⚠️</span>
+                  <span><b>${this._translateService.instant(result.message)}</b></span>
+                </div>
               `,
-              '', 
+              '',
               {
-                positionClass: 'toast-center-center', 
-                timeOut: 0, 
+                positionClass: 'toast-center-center',
+                toastClass: 'ngx-toastr custom-toast-remind',
+                enableHtml: true,
+                timeOut: 0,
                 closeButton: true,
-                tapToDismiss: false, 
-                disableTimeOut: true, 
-                enableHtml: true
+                tapToDismiss: false,
+                disableTimeOut: true
               }
-            );
+            );                                
           }
           //notify and redirect
           this._toastrService.success(
