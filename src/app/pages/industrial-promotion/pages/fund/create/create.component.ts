@@ -121,14 +121,30 @@ export class CreateComponent implements OnInit {
 
   handleFormChange($event) {
     this._returnData = $event;
+    const applyFields = $event.applyFields || [];
+    if (applyFields.includes('IndClusterCode')) {
+      const selectedBaseEnt = this._returnData?.['IndustrialCluster']?.object;
+      if (this._returnData['IndClusterCode'])
+        this._returnData['IndClusterCode'].value = selectedBaseEnt?.code;
+      if (this._returnData['IndClusterName'])
+        this._returnData['IndClusterName'].value = selectedBaseEnt?.name;
+      if (this._returnData['Address'])
+        this._returnData['Address'].value = selectedBaseEnt?.address;
+    }
 
-    const selectedBaseEnt = this._returnData?.['IndustrialCluster']?.object;
-    if (this._returnData['IndClusterCode'])
-      this._returnData['IndClusterCode'].value = selectedBaseEnt?.code;
-    if (this._returnData['IndClusterName'])
-      this._returnData['IndClusterName'].value = selectedBaseEnt?.name;
-    if (this._returnData['Address'])
-      this._returnData['Address'].value = selectedBaseEnt?.address;
+    if (applyFields.includes('EnterpriseDPICode')) {
+      const selectedEnterprisesDPI = $event?.['EnterprisesDPI']?.object;
+      if(selectedEnterprisesDPI){
+        if (this._returnData['EnterpriseDPICode'])
+          this._returnData['EnterpriseDPICode'].value = selectedEnterprisesDPI?.code;
+  
+        if (this._returnData['EnterpriseDPIName'])
+          this._returnData['EnterpriseDPIName'].value = selectedEnterprisesDPI?.name;
+  
+        if (this._returnData['Address'])
+          this._returnData['Address'].value = selectedEnterprisesDPI?.address;
+      }
+    }
   }
 
   //#endregion
