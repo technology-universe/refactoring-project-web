@@ -186,6 +186,7 @@ export class MainClusterComponent implements AfterViewInit {
   private _isAdmin: boolean = false;
   private _userPermission: UserPermisisonModel[] = [];
   private $toggleFooterSubjectEvent: Subscription;
+  private popupSubscription: Subscription;
   private _WMTSCapabilities!: WMTSCapabilities;
 
   currentRole: string = '';
@@ -220,6 +221,7 @@ export class MainClusterComponent implements AfterViewInit {
   isCapturing: boolean;
   isCropScreen: boolean;
   isSelectFeaturesPopup = false;
+  isCollapsed = true;
 
   //#endregion
 
@@ -290,7 +292,10 @@ export class MainClusterComponent implements AfterViewInit {
 
   ngOnInit(): void {
     this._loadFieldType();
-    this._popupService.reset();
+    this._popupService.openPopup('groupBtnPopup');
+    this.popupSubscription = this._popupService.popupStates$.subscribe(states => {
+      this.isCollapsed = !this._popupService.isPopupOpen('groupBtnPopup');
+    });
   }
 
   ngAfterViewInit(): void {
@@ -1839,6 +1844,15 @@ export class MainClusterComponent implements AfterViewInit {
   handleTrackPosition($event) {
     const tracking = Boolean($event);
     this._userPosition.setTracking(tracking);
+  }
+
+  handleToggleGroupBtn($event: Event) {
+    $event.stopPropagation();
+    if (this.isCollapsed) {
+      this._popupService.openPopup('groupBtnPopup');
+    } else {
+      this._popupService.closePopup('groupBtnPopup');
+    }
   }
 
   handleOpenLayerlist() {

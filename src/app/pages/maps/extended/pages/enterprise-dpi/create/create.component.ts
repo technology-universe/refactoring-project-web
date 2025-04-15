@@ -52,8 +52,8 @@ export class CreateComponent implements OnInit {
   ngOnInit(): void {
     this.loadEconomicSectorsByLevel("1");
     this.loadEconomicSectorsByLevel("2");
-    this.loadObjFieldsData();
     this.extendedCode = this.currentMenuRoute.replace("/data-management/extended/", "").replace("/update/"+this.dataId, "");
+    this.loadObjFieldsData();
     this.loadData(this.extendedCode, this.dataId);
   }
 
