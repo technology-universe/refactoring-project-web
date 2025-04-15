@@ -128,6 +128,8 @@ export class MapClusterService {
     }
 
     const clusterMembers = cluster.get('features');
+    if (clusterMembers.length < 2) return;
+
     const centerCoordinates = cluster.getGeometry().getCoordinates();
     return this.generatePointsCircle(
       clusterMembers.length,
@@ -320,6 +322,7 @@ export class MapClusterService {
     map.addLayer(this.clusters);
     map.addLayer(this.clusterCircles);
     this.map = map;
+    return this.vectorSource;
   }
 
   importLayerIcons(layers: LayerListModel[]) {

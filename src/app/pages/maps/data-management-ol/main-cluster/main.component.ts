@@ -150,6 +150,7 @@ export class MainClusterComponent implements AfterViewInit {
   private _districtVectorImageLayer: VectorImage<VectorSource>;
   private _wardVectorImageLayer: VectorImage<VectorSource>;
   private _dataLayer: Tile<TileSource> | ImageLayer<ImageSource>;
+  private _dataClusterSource: VectorSource;
   private _userPosition: Geolocation;
   private _userPositionLayer: VectorLayer<VectorSource>;
   private _singleHighlightLayer: VectorLayer<VectorSource>;
@@ -186,6 +187,7 @@ export class MainClusterComponent implements AfterViewInit {
   private _isAdmin: boolean = false;
   private _userPermission: UserPermisisonModel[] = [];
   private $toggleFooterSubjectEvent: Subscription;
+  private popupSubscription: Subscription;
   private _WMTSCapabilities!: WMTSCapabilities;
 
   currentRole: string = '';
@@ -220,6 +222,7 @@ export class MainClusterComponent implements AfterViewInit {
   isCapturing: boolean;
   isCropScreen: boolean;
   isSelectFeaturesPopup = false;
+  isCollapsed = true;
 
   //#endregion
 
@@ -290,7 +293,12 @@ export class MainClusterComponent implements AfterViewInit {
 
   ngOnInit(): void {
     this._loadFieldType();
-    this._popupService.reset();
+    this._popupService.openPopup('groupBtnPopup');
+    this.popupSubscription = this._popupService.popupStates$.subscribe(
+      (states) => {
+        this.isCollapsed = !this._popupService.isPopupOpen('groupBtnPopup');
+      }
+    );
   }
 
   ngAfterViewInit(): void {
@@ -689,7 +697,9 @@ export class MainClusterComponent implements AfterViewInit {
     this._map.addLayer(this._measurePolygonLayer);
     this._map.addLayer(this._modifyLayer);
 
-    this._mapClusterService.importClusterLayerToMap(this._map);
+    this._dataClusterSource = this._mapClusterService.importClusterLayerToMap(
+      this._map
+    );
     this._mapClusterService.setEventForMap(this._map);
   }
 
@@ -1795,7 +1805,10 @@ export class MainClusterComponent implements AfterViewInit {
     const singleHighlightSource = this._singleHighlightLayer.getSource();
     if (!dataId || !source || !singleHighlightSource) return;
 
-    const features = source.getFeatures();
+    const features =
+      source.getFeatures()?.length > 0
+        ? source.getFeatures()
+        : this._dataClusterSource?.getFeatures();
     if (!features?.length) return;
 
     const feature =
@@ -1839,6 +1852,15 @@ export class MainClusterComponent implements AfterViewInit {
   handleTrackPosition($event) {
     const tracking = Boolean($event);
     this._userPosition.setTracking(tracking);
+  }
+
+  handleToggleGroupBtn($event: Event) {
+    $event.stopPropagation();
+    if (this.isCollapsed) {
+      this._popupService.openPopup('groupBtnPopup');
+    } else {
+      this._popupService.closePopup('groupBtnPopup');
+    }
   }
 
   handleOpenLayerlist() {

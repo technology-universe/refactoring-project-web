@@ -65,3 +65,28 @@
 @import "./assets/scss/layout";
 
 @import '~bootstrap/scss/mixins';
+
+.toast-center-center {
+    top: 50% !important;
+    left: 50% !important;
+    transform: translate(-50%, -50%) !important;
+    position: fixed !important;
+    z-index: 9999 !important;
+    display: flex !important;
+    justify-content: center;
+    align-items: center;
+  }
+  
+  #toast-container > div.custom-toast-remind {
+    font-weight: bold;
+    background: #379eff !important;
+    color: #fff !important;
+    border: 1px solid #2fa8fe !important;
+    min-width: 600px !important;
+    padding: 20px !important;
+  }
+  
+  #toast-container > div.custom-toast-remind .toast-message {
+    font-size: 20px !important;
+  }
+  
