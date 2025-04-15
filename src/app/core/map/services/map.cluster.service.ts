@@ -128,6 +128,8 @@ export class MapClusterService {
     }
 
     const clusterMembers = cluster.get('features');
+    if (clusterMembers.length < 2) return;
+
     const centerCoordinates = cluster.getGeometry().getCoordinates();
     return this.generatePointsCircle(
       clusterMembers.length,
