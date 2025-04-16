@@ -9,7 +9,6 @@ import { ApiReturnModel, ListPagingModel } from '@app/shared/models/global.model
 import { EnterpriseDpiModel } from '@app/shared/models/main.model';
 import { NgbModal, ModalDismissReasons, NgbModalRef } from '@ng-bootstrap/ng-bootstrap';
 import { ToastrService } from 'ngx-toastr';
-import { forkJoin } from 'rxjs';
 @Component({
   selector: 'confirm-input-modal',
   templateUrl: './confirm-input-modal.component.html',
@@ -90,26 +89,10 @@ export class ConfirmInputModalComponent implements OnInit {
         let result = rs as ApiReturnModel;
         if (result.code == 0) {
           let data = result.data as ListPagingModel;
-          let totalPages = Math.ceil(data.totalElements / data.content.length);
-
-          let requests = [];
-          for (let page = 1; page <= totalPages; page++) {
-            requests.push(this.extendedDataService.getListPagingMinEntDPI(page, sort, sortBy, searchKey));
-          }
-
-          // forkJoin(requests).subscribe(responses => {
-          //   responses.forEach(response => {
-          //     let res = response as ApiReturnModel;
-          //     if (res.code == 0) {
-          //       let pageData = res.data as ListPagingModel;
-          //       this.companies.push(...pageData.content.map(company => ({
-          //         code: company.code,
-          //         name: company.name
-          //       })));
-          //     }
-          //   });
-          //   this.totalData = this.companies.length;
-          // });
+          this.companies.push(...data.content.map(company => ({
+            code: company.code,
+            name: company.name
+          })));
         } else {
           if (!this.authService.checkInvalidResponse(result)) {
             this.toast.error(result.message);

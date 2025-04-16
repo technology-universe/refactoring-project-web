@@ -59,6 +59,7 @@ import WMTSCapabilities from 'ol/format/WMTSCapabilities';
 import { LayerListGroupComponent } from '../widgets/layer-list-group/layer-list-group.component';
 import { isBNH } from '@app/core/lib/check-province-code';
 import { environment } from '@env/environment';
+import { Icon, Style } from 'ol/style';
 
 @Component({
   selector: 'app-main',
@@ -351,7 +352,7 @@ export class MainComponent implements AfterViewInit {
   registryViewEvent() {
     this._view.on('change:resolution', event => {
       const extent = this._view.calculateExtent(this._map.getSize());
-      const source = this._districtTileLayer.getSource();
+      const source = this._districtTileLayer?.getSource();
       this._mapService.configureTilesOriginParam(source, extent, this._view.getZoom());
     });
   }
@@ -456,39 +457,46 @@ export class MainComponent implements AfterViewInit {
       // const tileSource = this.mapService.initTileWMSSourceByCode(item.codeOnDb);
       // const tileLayer = this.mapService.initTileLayer(tileSource);
 
+      const style = !item.iconUrl ? null : new Style({
+        image: new Icon({
+          src: item.iconUrl
+        })
+      })
       const vectorSource = this._mapService.initVectorSourceByCode(item.codeOnDb);
-      const vectorImageLayer = this._mapService.initVectorImageLayer(vectorSource);
+      const vectorImageLayer = this._mapService.initVectorImageLayer(vectorSource, style);
+      vectorImageLayer.setOpacity(1);
       vectorSource.once('featuresloadend', event => {
         // tileLayer.setVisible(false);
         // vectorImageLayer.setVisible(false);
         // vectorImageLayer.setMaxResolution(tileLayer.getMaxResolution());
         // vectorImageLayer.setMaxResolution(this._dataLayer.getMaxResolution());
 
-        if (!this.selectedFeatureId || !this.selectedFeatureLayerCode) return;
+        // if (!this.selectedFeatureId || !this.selectedFeatureLayerCode) return;
 
-        const selectedLayer = this.sortedListLayers.find(layer => 
-          layer.code === this.selectedFeatureLayerCode &&
-          (
-            !this.selectedFeatureLayerSubCode ||
-            (
-              this.selectedFeatureLayerSubCode &&
-              layer.subCode === this.selectedFeatureLayerSubCode
-            )
-          )
-        );
+        // const selectedLayer = this.sortedListLayers.find(layer => 
+        //   layer.code === this.selectedFeatureLayerCode &&
+        //   (
+        //     !this.selectedFeatureLayerSubCode ||
+        //     (
+        //       this.selectedFeatureLayerSubCode &&
+        //       layer.subCode === this.selectedFeatureLayerSubCode
+        //     )
+        //   )
+        // );
 
-        if (!selectedLayer) return;
+        // if (!selectedLayer) return;
 
-        const $event = {
-          data: {
-            id: {
-              value: this.selectedFeatureId,
-            }
-          },
-          layer: selectedLayer,
-        };
-        this.handleZoomToFeature($event);
-        this.pubSubService.onSelectLayerPub(selectedLayer);
+        // const $event = {
+        //   data: {
+        //     id: {
+        //       value: this.selectedFeatureId,
+        //     }
+        //   },
+        //   layer: selectedLayer,
+        // };
+        // this.handleZoomToFeature($event);
+        // this.pubSubService.onSelectLayerPub(selectedLayer);
+        this._zoomToFeatureByUrl();
       });
 
       // this._map.addLayer(tileLayer);
@@ -497,7 +505,7 @@ export class MainComponent implements AfterViewInit {
       // item.tileLayer = tileLayer;
       item.vectorImageLayer = vectorImageLayer;
     }
-    this._map.addLayer(this._dataLayer);
+    // this._map.addLayer(this._dataLayer);
   }
 
   registryFunctionLayer() {
@@ -780,7 +788,7 @@ export class MainComponent implements AfterViewInit {
 
   closePopupData() {
     this._mapService.removeFeature(this._singleHighlightLayer.getSource());
-    // this._popup.close();
+    this.basicService.setParamsURL({});
   }
 
   handleCloseSearchWidget() {
@@ -1165,6 +1173,7 @@ export class MainComponent implements AfterViewInit {
           return element;
         });
         this.registryDataLayer();
+        this._toggleLayerByUrl();
       } else {
         if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
       }
@@ -1789,6 +1798,7 @@ export class MainComponent implements AfterViewInit {
         const type = data.shape.type as DrawType;
         const coordinates = data.shape.coordinates;
         this._mapService.reloadTileByExtent(this._view, layer.tileLayer.getSource(), coordinates, type);
+        this.basicService.setParamsURL({});
       } else {
         if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
       }
@@ -2225,6 +2235,50 @@ export class MainComponent implements AfterViewInit {
     link.download = "screenshot.png";
     link.href = URL.createObjectURL(blob);
     link.click();
+  }
+
+  private _toggleLayerByUrl() {
+    const selectedLayer = this.sortedListLayers.find(
+      (layer) =>
+        layer.code === this.selectedFeatureLayerCode &&
+        (!this.selectedFeatureLayerSubCode ||
+          (this.selectedFeatureLayerSubCode &&
+            layer.subCode === this.selectedFeatureLayerSubCode))
+    );
+
+    if (!selectedLayer) return;
+
+    const toggleEvent = {
+      type: 'single',
+      isVisible: true,
+      data: [selectedLayer],
+    };
+
+    this.handleToggleLayer(toggleEvent);
+  }
+
+  private _zoomToFeatureByUrl() {
+    const selectedLayer = this.sortedListLayers.find(
+      (layer) =>
+        layer.code === this.selectedFeatureLayerCode &&
+        (!this.selectedFeatureLayerSubCode ||
+          (this.selectedFeatureLayerSubCode &&
+            layer.subCode === this.selectedFeatureLayerSubCode))
+    );
+
+    if (!selectedLayer) return;
+
+    const zoomEvent = {
+      data: {
+        id: {
+          value: this.selectedFeatureId,
+        },
+      },
+      layer: selectedLayer,
+    };
+    this.handleZoomToFeature(zoomEvent);
+
+    this.pubSubService.onSelectLayerPub(selectedLayer);
   }
 
   //#endregion

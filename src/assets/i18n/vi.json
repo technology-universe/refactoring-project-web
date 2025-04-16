@@ -1968,6 +1968,7 @@
     "editor-widget-add_feature_2": " tại vị trí có tọa độ VN2000 là ",
     "editor-widget-add_feature_3": " thuộc địa phận phường (xã) ",
     "editor-widget-add_feature_error": "Tọa độ vừa chọn không thuộc địa phận tỉnh {provinceName}, vui lòng chọn lại tọa độ khác!",
+    "editor-widget-add_feature_error-no_permission": "Tọa độ vừa chọn không thuộc khu vực quản lý của tài khoản!",
     "editor-widget-add_feature_error-outside_layer": "Tọa độ vừa chọn không thuộc",
     "editor-widget-note_continue_adding": "Tiếp tục thêm mới dữ liệu cho lớp",
     "editor-widget-cancel_add": "Hủy thao tác",
