@@ -649,6 +649,7 @@ export class MapService {
     extent: number[],
     zoom: number = 0
   ) {
+    if (!source) return;
     // // Khắc phục tình trạng lặp label trên layer
     // const tileCache = source['tileCache'];
     // if (!tileCache) return;
