@@ -98,7 +98,6 @@ export class ConfirmInputModalComponent implements OnInit {
             this.toast.error(result.message);
           }
         }
-        debugger
       }, error => {
         this.toast.error(error.message);
       });
