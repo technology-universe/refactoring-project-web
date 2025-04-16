@@ -482,6 +482,7 @@ export class MapService {
     isVisible: boolean,
     isPlanning: boolean = false
   ) {
+    if (!layer) return;
     const isExisted = map.getAllLayers().some((mapLayer) => mapLayer === layer);
     if (!isExisted) {
       map.addLayer(layer);

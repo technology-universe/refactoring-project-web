@@ -59,6 +59,7 @@ import WMTSCapabilities from 'ol/format/WMTSCapabilities';
 import { LayerListGroupComponent } from '../widgets/layer-list-group/layer-list-group.component';
 import { isBNH } from '@app/core/lib/check-province-code';
 import { environment } from '@env/environment';
+import { Icon, Style } from 'ol/style';
 
 @Component({
   selector: 'app-main',
@@ -456,8 +457,14 @@ export class MainComponent implements AfterViewInit {
       // const tileSource = this.mapService.initTileWMSSourceByCode(item.codeOnDb);
       // const tileLayer = this.mapService.initTileLayer(tileSource);
 
+      const style = new Style({
+        image: new Icon({
+          src: item.iconUrl
+        })
+      })
       const vectorSource = this._mapService.initVectorSourceByCode(item.codeOnDb);
-      const vectorImageLayer = this._mapService.initVectorImageLayer(vectorSource);
+      const vectorImageLayer = this._mapService.initVectorImageLayer(vectorSource, style);
+      vectorImageLayer.setOpacity(1);
       vectorSource.once('featuresloadend', event => {
         // tileLayer.setVisible(false);
         // vectorImageLayer.setVisible(false);
@@ -497,7 +504,7 @@ export class MainComponent implements AfterViewInit {
       // item.tileLayer = tileLayer;
       item.vectorImageLayer = vectorImageLayer;
     }
-    this._map.addLayer(this._dataLayer);
+    // this._map.addLayer(this._dataLayer);
   }
 
   registryFunctionLayer() {
