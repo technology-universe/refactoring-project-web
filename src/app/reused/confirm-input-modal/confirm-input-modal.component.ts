@@ -97,19 +97,19 @@ export class ConfirmInputModalComponent implements OnInit {
             requests.push(this.extendedDataService.getListPagingMinEntDPI(page, sort, sortBy, searchKey));
           }
 
-          forkJoin(requests).subscribe(responses => {
-            responses.forEach(response => {
-              let res = response as ApiReturnModel;
-              if (res.code == 0) {
-                let pageData = res.data as ListPagingModel;
-                this.companies.push(...pageData.content.map(company => ({
-                  code: company.code,
-                  name: company.name
-                })));
-              }
-            });
-            this.totalData = this.companies.length;
-          });
+          // forkJoin(requests).subscribe(responses => {
+          //   responses.forEach(response => {
+          //     let res = response as ApiReturnModel;
+          //     if (res.code == 0) {
+          //       let pageData = res.data as ListPagingModel;
+          //       this.companies.push(...pageData.content.map(company => ({
+          //         code: company.code,
+          //         name: company.name
+          //       })));
+          //     }
+          //   });
+          //   this.totalData = this.companies.length;
+          // });
         } else {
           if (!this.authService.checkInvalidResponse(result)) {
             this.toast.error(result.message);
