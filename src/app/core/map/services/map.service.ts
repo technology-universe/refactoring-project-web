@@ -6,6 +6,7 @@ import * as StyleConstant from '../constants/style.const';
 import { Feature, Map, View, Geolocation, Overlay, ImageTile } from 'ol';
 import GeoJSON from 'ol/format/GeoJSON';
 import { Layer, Image, Tile, Vector, VectorImage } from 'ol/layer';
+import ImageArcGISRest from 'ol/source/ImageArcGISRest';
 import OSM from 'ol/source/OSM';
 import TileWMS from 'ol/source/TileWMS';
 import ImageWMS from 'ol/source/ImageWMS';
@@ -56,6 +57,8 @@ export class MapService {
   private readonly PB_API_URL = environment.PB_API_URL;
   private readonly DITAGIS_API_URL = environment.ARCGIS_SXD_URL;
   private readonly WORK_SPACE_NAME = environment.GEOSERVER_WORK_SPACE_NAME;
+  private readonly ARCGIS_SERVER_WMS_API_URL =
+    'https://sotnmt.baria-vungtau.gov.vn:8443/arcgisssl/rest/services/CHUYENDE_ATLASVUNGTAU/BANDONEN/MapServer/WMTS/1.0.0/WMTSCapabilities.xml';
   private readonly GEOSERVER_WMS_API_URL =
     environment.GEOSERVER_URL + this.WORK_SPACE_NAME + '/wms';
   private readonly GEOSERVER_OWS_API_URL =
@@ -107,8 +110,8 @@ export class MapService {
   //#region Variable
 
   private _mapBaseLayers: { type: BasemapType; layer: Tile<TileSource> }[];
-  private _districtTileSource: TileSource;
-  private _wardTileSource: TileSource;
+  private _districtTileSource: ImageSource;
+  private _wardTileSource: ImageSource;
   private _validObjectLayers: string[] = [];
 
   //#endregion
@@ -333,12 +336,12 @@ export class MapService {
     return layer;
   }
 
-  public initDistrictTileLayer(): Tile<TileSource> {
+  public initDistrictTileLayer(): Image<ImageSource> {
     this._districtTileSource = this._districtTileSource
       ? this._districtTileSource
-      : this.initTileWMSSourceByCode(this.DISTRICT_LAYER);
+      : this.initImageWMSSourceByCode(this.DISTRICT_LAYER);
 
-    const layer = this.initTileLayer(this._districtTileSource);
+    const layer = this.initImageLayer(this._districtTileSource);
     layer.unset('maxResolution');
     // layer.setMinResolution(this.MIN_RESOLUTION);
 
@@ -347,26 +350,12 @@ export class MapService {
 
   public initDistrictTileLayerByArcGisWMTSCapabilities(
     WMTSCapabilities: any
-  ): Tile<TileSource> {
+  ): Image<ImageSource> {
     try {
-      const options = optionsFromCapabilities(WMTSCapabilities, {
-        layer: 'CHUYENDE_ATLASVUNGTAU_BANDONEN',
-        // layer: 'DOIT_DEV:ITD_Markets',
-        // matrixSet: this.CUSTOM_GRID,
-      });
-      options.cacheSize = 256;
-      options.crossOrigin = 'anonymous';
-      // options.urls = options.urls.map(url => {
-      //   const newUrl = url.replace(this.HOST_NAME_API, this.MAPPROXY_URL).replace(this.HOST_NAME_ORIGIN + '/wmts', this.MAPPROXY_URL + '/wmts');
-      //   return newUrl;
-      // });
-      this._districtTileSource = this._districtTileSource
-        ? this._districtTileSource
-        : new WMTS(options);
+      this._districtTileSource = this.initImageSourceFromArcgis();
 
-      const layer = this.initTileLayer(this._districtTileSource);
+      const layer = this.initImageLayer(this._districtTileSource);
       layer.unset('maxResolution');
-      // layer.setMinResolution(this.MIN_RESOLUTION);
       return layer;
     } catch (error) {
       const layer = this.initDistrictTileLayer();
@@ -376,30 +365,13 @@ export class MapService {
 
   public initDistrictTileLayerByWMTSCapabilities(
     WMTSCapabilities: any
-  ): Tile<TileSource> {
+  ): Image<ImageSource> {
     try {
-      const options = optionsFromCapabilities(WMTSCapabilities, {
-        layer: this.DISTRICT_LAYER,
-        matrixSet: this.CUSTOM_GRID,
-      });
-      options.cacheSize = 320;
-      options.urls = options.urls.map((url) => {
-        // const newUrl = url.replace(this.HOST_NAME_API, this.MAPPROXY_URL).replace(this.HOST_NAME_ORIGIN + '/wmts', this.MAPPROXY_URL + '/wmts');
-        const urlObj = new URL(url);
-        const urlMapproxy = !urlObj.pathname.startsWith('/mapproxy')
-          ? urlObj.origin + '/mapproxy' + decodeURIComponent(urlObj.pathname)
-          : url;
-        const newUrl = urlMapproxy.replace(
-          urlObj.origin,
-          this.HOST_NAME_ORIGIN
-        );
-        return newUrl;
-      });
-      this._districtTileSource = this._districtTileSource
-        ? this._districtTileSource
-        : new WMTS(options);
+      this._districtTileSource = this.initImageWMSSourceByCode(
+        this.DISTRICT_LAYER
+      );
 
-      const layer = this.initTileLayer(this._districtTileSource);
+      const layer = this.initImageLayer(this._districtTileSource);
       layer.unset('maxResolution');
       // layer.setMinResolution(this.MIN_RESOLUTION);
       return layer;
@@ -409,12 +381,12 @@ export class MapService {
     }
   }
 
-  public initWardTileLayer(): Tile<TileSource> {
+  public initWardTileLayer(): Image<ImageSource> {
     this._wardTileSource = this._wardTileSource
       ? this._wardTileSource
-      : this.initTileWMSSourceByCode(this.WARD_LAYER);
+      : this.initImageWMSSourceByCode(this.WARD_LAYER);
 
-    const layer = this.initTileLayer(this._wardTileSource);
+    const layer = this.initImageLayer(this._wardTileSource);
     layer.setOpacity(0);
 
     return layer;
@@ -422,16 +394,10 @@ export class MapService {
 
   public initWardTileLayerByWMTSCapabilities(
     WMTSCapabilities: any
-  ): Tile<TileSource> {
-    const options = optionsFromCapabilities(WMTSCapabilities, {
-      layer: this.WARD_LAYER,
-      matrixSet: this.CUSTOM_GRID,
-    });
-    this._wardTileSource = this._wardTileSource
-      ? this._wardTileSource
-      : new WMTS(options);
+  ): Image<ImageSource> {
+    this._wardTileSource = this.initImageWMSSourceByCode(this.WARD_LAYER);
 
-    const layer = this.initTileLayer(this._wardTileSource);
+    const layer = this.initImageLayer(this._wardTileSource);
     layer.setOpacity(0);
 
     return layer;
@@ -569,6 +535,42 @@ export class MapService {
   //#endregion
 
   //#region Source
+
+  public initImageSourceFromArcgis(): ImageArcGISRest {
+    const source = new ImageArcGISRest({
+      url: this.GEOSERVER_WMS_API_URL,
+      params: {},
+      projection: this.PROJCS_NAME,
+    });
+
+    return source;
+  }
+
+  public initImageSourceByCode(code: string): ImageArcGISRest {
+    const source = new ImageArcGISRest({
+      ratio: 1,
+      url: this.GEOSERVER_WMS_API_URL,
+      params: {},
+      projection: this.PROJCS_NAME,
+    });
+
+    return source;
+  }
+
+  public initImageWMSSourceByCode(code: string): ImageWMS {
+    const layerName = this.WORK_SPACE_NAME + ':' + code;
+    const source = new ImageWMS({
+      ratio: 1,
+      url: this.GEOSERVER_WMS_API_URL,
+      params: {
+        LAYERS: layerName,
+      },
+      serverType: 'geoserver',
+      projection: this.PROJCS_NAME,
+    });
+
+    return source;
+  }
 
   public initTileWMSSourceByCode(code: string): TileWMS {
     const layerName = this.WORK_SPACE_NAME + ':' + code;

@@ -21,6 +21,8 @@ import { Coordinate } from 'ol/coordinate';
 import { TranslateService } from '@ngx-translate/core';
 import { Circle, Fill, Icon, Stroke, Style } from 'ol/style';
 import { IndustrialClusterEnt } from '@app/pages/maps/extended/shared/models/extended-data.model';
+import ImageLayer from 'ol/layer/Image';
+import ImageSource from 'ol/source/Image';
 @Component({
   selector: 'selection-inside-layer',
   templateUrl: './selection-inside-layer.component.html',
@@ -54,7 +56,7 @@ export class SelectionInsideLayerComponent implements AfterViewInit {
   private _map: Map;
   private _view: View;
   private _singleHighlightLayer: VectorLayer<VectorSource>;
-  private _districtTileLayer: Tile<TileSource>;
+  private _districtTileLayer: ImageLayer<ImageSource>;
   private _districtVectorImageLayer: VectorImage<VectorSource>;
   private _wardVectorImageLayer: VectorImage<VectorSource>;
   private _parentTileLayer: Tile<TileSource>;

@@ -36,7 +36,7 @@ import { Map, Overlay, View, Geolocation, Feature } from 'ol';
 import { MapService } from '@app/core/map/services/map.service';
 import VectorLayer from 'ol/layer/Vector';
 import VectorSource from 'ol/source/Vector';
-import { VectorImage, Tile } from 'ol/layer';
+import { VectorImage, Tile, Image as ImageLayer } from 'ol/layer';
 import { Coordinate } from 'ol/coordinate';
 import { Draw, Modify, Snap } from 'ol/interaction';
 import { Circle, Geometry, Point as PointOL, Polygon } from 'ol/geom';
@@ -60,6 +60,7 @@ import { LayerListGroupComponent } from '../widgets/layer-list-group/layer-list-
 import { isBNH } from '@app/core/lib/check-province-code';
 import { environment } from '@env/environment';
 import { Icon, Style } from 'ol/style';
+import ImageSource from 'ol/source/Image';
 
 @Component({
   selector: 'app-main',
@@ -151,7 +152,7 @@ export class MainComponent implements AfterViewInit {
   private _map: Map;
   private _view: View;
   private _WMTSCapabilities: WMTSCapabilities;
-  private _districtTileLayer: Tile<TileSource>;
+  private _districtTileLayer: ImageLayer<ImageSource>;
   private _wardTileLayer: Tile<TileSource>;
   private _districtVectorImageLayer: VectorImage<VectorSource>;
   private _wardVectorImageLayer: VectorImage<VectorSource>;
@@ -350,11 +351,11 @@ export class MainComponent implements AfterViewInit {
   }
 
   registryViewEvent() {
-    this._view.on('change:resolution', event => {
-      const extent = this._view.calculateExtent(this._map.getSize());
-      const source = this._districtTileLayer?.getSource();
-      this._mapService.configureTilesOriginParam(source, extent, this._view.getZoom());
-    });
+    // this._view.on('change:resolution', event => {
+    //   const extent = this._view.calculateExtent(this._map.getSize());
+    //   const source = this._districtTileLayer?.getSource();
+    //   this._mapService.configureTilesOriginParam(source, extent, this._view.getZoom());
+    // });
   }
 
   registryMapEvent() {

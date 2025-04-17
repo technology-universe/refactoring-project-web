@@ -19,7 +19,7 @@ import { SurveyPlanModel } from "../../../shared/models/survey-plan.model";
 import { PopupDataSurveyComponent } from "./popup-data/popup-data.component";
 import { surveyActiveTab } from "@app/pages/field-survey/shared/enums/feature-status.enum";
 import { SelectionWidgetComponent } from "./selection-widget/selection-widget.component";
-import { Tile, VectorImage } from 'ol/layer';
+import { Image, Tile, VectorImage } from 'ol/layer';
 import TileSource from 'ol/source/Tile';
 import VectorSource from 'ol/source/Vector';
 import VectorLayer from 'ol/layer/Vector';
@@ -29,6 +29,7 @@ import * as StyleConstant from '@app/core/map/constants/style.const';
 import { Point, Polygon } from 'ol/geom';
 import { Icon, Style } from 'ol/style';
 import { DrawType } from '@app/core/map/enums/drawType';
+import ImageSource from 'ol/source/Image';
 
 @Component({
   selector: "survey-plan-maps",
@@ -55,7 +56,7 @@ export class MapComponent implements AfterViewInit {
 
   private _map: Map;
   private _view: View;
-  private _districtTileLayer: Tile<TileSource>;
+  private _districtTileLayer: Image<ImageSource>;
   private _districtVectorImageLayer: VectorImage<VectorSource>;
   private _wardVectorImageLayer: VectorImage<VectorSource>;
   private _dataVectorImageLayer: VectorLayer<VectorSource>;

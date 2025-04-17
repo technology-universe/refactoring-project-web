@@ -9,8 +9,7 @@ import {
 } from '@angular/core';
 import { MapClickedModel, ShapeModel } from '@shared/models/global.model';
 import { Map, View } from 'ol';
-import { VectorImage, Tile } from 'ol/layer';
-import TileSource from 'ol/source/Tile';
+import { VectorImage, Image } from 'ol/layer';
 import VectorSource from 'ol/source/Vector';
 import VectorLayer from 'ol/layer/Vector';
 import { Draw } from 'ol/interaction';
@@ -25,6 +24,7 @@ import { TranslateService } from '@ngx-translate/core';
 import { ToastrService } from 'ngx-toastr';
 import { environment } from '@env/environment';
 import { GlobalVariables } from '@app/core/constant/global-variables';
+import ImageSource from 'ol/source/Image';
 
 @Component({
   selector: 'map',
@@ -54,7 +54,7 @@ export class MapComponent implements AfterViewInit {
 
   private _map: Map;
   private _view: View;
-  private _districtTileLayer: Tile<TileSource>;
+  private _districtTileLayer: Image<ImageSource>;
   private _districtVectorImageLayer: VectorImage<VectorSource>;
   private _wardVectorImageLayer: VectorImage<VectorSource>;
   private _drawCreateLayer: VectorLayer<VectorSource>;
