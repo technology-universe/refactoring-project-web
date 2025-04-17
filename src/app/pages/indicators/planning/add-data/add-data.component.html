@@ -197,12 +197,12 @@
                                     <td><input OnlyNumber="true" [formControlName]="'valueTarget-data5Amount-' + rowData.id" type="text" class="form-control form-control-lg"></td>
                                     <td><input OnlyNumber="true" [formControlName]="'valueTarget-data5Value-' + rowData.id" type="text" class="form-control form-control-lg"></td>
 
-                                    <td class="stripedRow"><input OnlyNumber="true" [formControlName]="'valueTarget-compare1Amount-' + rowData.id" type="text" class="form-control form-control-lg"></td>
-                                    <td class="stripedRow"><input OnlyNumber="true" [formControlName]="'valueTarget-compare1-' + rowData.id" type="text" class="form-control form-control-lg"></td>
-                                    <td><input OnlyNumber="true" [formControlName]="'valueTarget-compare2Amount-' + rowData.id" type="text" class="form-control form-control-lg"></td>
-                                    <td><input OnlyNumber="true" [formControlName]="'valueTarget-compare2-' + rowData.id" type="text" class="form-control form-control-lg"></td>
-                                    <td class="stripedRow"><input OnlyNumber="true" [formControlName]="'valueTarget-compare3Amount-' + rowData.id" type="text" class="form-control form-control-lg"></td>
-                                    <td class="stripedRow"><input OnlyNumber="true" [formControlName]="'valueTarget-compare3-' + rowData.id" type="text" class="form-control form-control-lg"></td>
+                                    <td class="stripedRow"><input OnlyNumber="true" [formControlName]="'valueTarget-compare1Amount-' + rowData.id" type="text" class="form-control form-control-lg" disabled></td>
+                                    <td class="stripedRow"><input OnlyNumber="true" [formControlName]="'valueTarget-compare1-' + rowData.id" type="text" class="form-control form-control-lg" disabled></td>
+                                    <td><input OnlyNumber="true" [formControlName]="'valueTarget-compare2Amount-' + rowData.id" type="text" class="form-control form-control-lg" disabled></td>
+                                    <td><input OnlyNumber="true" [formControlName]="'valueTarget-compare2-' + rowData.id" type="text" class="form-control form-control-lg" disabled></td>
+                                    <td class="stripedRow"><input OnlyNumber="true" [formControlName]="'valueTarget-compare3Amount-' + rowData.id" type="text" class="form-control form-control-lg" disabled></td>
+                                    <td class="stripedRow"><input OnlyNumber="true" [formControlName]="'valueTarget-compare3-' + rowData.id" type="text" class="form-control form-control-lg" disabled></td>
                                 </tr>
                             </ng-template>
                         </p-treeTable>
@@ -260,9 +260,9 @@
                                     <td class="stripedRow"><input OnlyNumber="true" [formControlName]="'valueTarget-data4Value-' + rowData.id" type="text" class="form-control form-control-lg"></td>
                                     <td><input OnlyNumber="true" [formControlName]="'valueTarget-data5Value-' + rowData.id" type="text" class="form-control form-control-lg"></td>
 
-                                    <td class="stripedRow"><input OnlyNumber="true" [formControlName]="'valueTarget-compare1-' + rowData.id" type="text" class="form-control form-control-lg"></td>
-                                    <td><input OnlyNumber="true" [formControlName]="'valueTarget-compare2-' + rowData.id" type="text" class="form-control form-control-lg"></td>
-                                    <td class="stripedRow"><input OnlyNumber="true" [formControlName]="'valueTarget-compare3-' + rowData.id" type="text" class="form-control form-control-lg"></td>
+                                    <td class="stripedRow"><input OnlyNumber="true" [formControlName]="'valueTarget-compare1-' + rowData.id" type="text" class="form-control form-control-lg" disabled></td>
+                                    <td><input OnlyNumber="true" [formControlName]="'valueTarget-compare2-' + rowData.id" type="text" class="form-control form-control-lg" disabled></td>
+                                    <td class="stripedRow"><input OnlyNumber="true" [formControlName]="'valueTarget-compare3-' + rowData.id" type="text" class="form-control form-control-lg" disabled></td>
                                 </tr>
                             </ng-template>
                         </p-treeTable>
@@ -389,14 +389,14 @@
                           <ng-template pTemplate="body" let-rowNode let-rowData="rowData">
                               <tr>
                                   <td><input [mask]="'separator'" [formControlName]="'valueTarget-data1Value-' + rowData.id" type="text" class="form-control form-control-lg"></td>
-                                  <td><input [mask]="'separator'" OnlyNumber="true" [formControlName]="'valueTarget-data2Value-' + rowData.id" type="text" class="form-control form-control-lg"></td>
-                                  <td><input [mask]="'separator'" OnlyNumber="true" [formControlName]="'valueTarget-data3Value-' + rowData.id" type="text" class="form-control form-control-lg"></td>
+                                  <td><input [mask]="'separator'" OnlyNumber="true" [formControlName]="'valueTarget-data2Value-' + rowData.id" type="text" class="form-control form-control-lg" disabled></td>
+                                  <td><input [mask]="'separator'" OnlyNumber="true" [formControlName]="'valueTarget-data3Value-' + rowData.id" type="text" class="form-control form-control-lg" disabled></td>
                                   <td><input [mask]="'separator'" OnlyNumber="true" [formControlName]="'valueTarget-data4Value-' + rowData.id" type="text" class="form-control form-control-lg"></td>
                                   <td><input [mask]="'separator'" OnlyNumber="true" [formControlName]="'valueTarget-data5Value-' + rowData.id" type="text" class="form-control form-control-lg"></td>
                                   <td><input [mask]="'separator'" OnlyNumber="true" [formControlName]="'valueTarget-data1Amount-' + rowData.id" type="text" class="form-control form-control-lg"></td>
                                   <td><input [mask]="'separator'" OnlyNumber="true" [formControlName]="'valueTarget-data2Amount-' + rowData.id" type="text" class="form-control form-control-lg"></td>
-                                  <td><input [mask]="'separator'" OnlyNumber="true" [formControlName]="'valueTarget-data3Amount-' + rowData.id" type="text" class="form-control form-control-lg"></td>
-                                  <td><input [mask]="'separator'" OnlyNumber="true" [formControlName]="'valueTarget-data4Amount-' + rowData.id" type="text" class="form-control form-control-lg"></td>
+                                  <td><input [mask]="'separator'" OnlyNumber="true" [formControlName]="'valueTarget-data3Amount-' + rowData.id" type="text" class="form-control form-control-lg" disabled></td>
+                                  <td><input [mask]="'separator'" OnlyNumber="true" [formControlName]="'valueTarget-data4Amount-' + rowData.id" type="text" class="form-control form-control-lg" disabled></td>
                                   <td><input [mask]="'separator'" OnlyNumber="true" [formControlName]="'valueTarget-data5Amount-' + rowData.id" type="text" class="form-control form-control-lg"></td>
 
                                   <td><input [mask]="'separator'" OnlyNumber="true" [formControlName]="'valueTarget-compare1-' + rowData.id" type="text" class="form-control form-control-lg"></td>
@@ -457,7 +457,7 @@
                               <input [mask]="'separator'" OnlyNumber="true" [formControlName]="'valueTarget-data1Amount-' + rowData.id" type="text" class="form-control form-control-lg">
                             </td>
                             <td class="stripedRow" style="width: 120px !important;">
-                              <input [mask]="'separator'" OnlyNumber="true" [formControlName]="'valueTarget-data2Amount-' + rowData.id" type="text" class="form-control form-control-lg">
+                              <input [mask]="'separator'" OnlyNumber="true" [formControlName]="'valueTarget-data2Amount-' + rowData.id" type="text" class="form-control form-control-lg" disabled>
                             </td>
                             <td style="width: 120px !important;">
                               <input [mask]="'separator'" OnlyNumber="true" [formControlName]="'valueTarget-data3Amount-' + rowData.id" type="text" class="form-control form-control-lg">
@@ -472,7 +472,7 @@
                               <input [mask]="'separator'" OnlyNumber="true" [formControlName]="'valueTarget-compare1Amount-' + rowData.id" type="text" class="form-control form-control-lg">
                             </td>
                             <td style="width: 120px !important;">
-                              <input [mask]="'separator'" OnlyNumber="true" [formControlName]="'valueTarget-compare2Amount-' + rowData.id" type="text" class="form-control form-control-lg">
+                              <input [mask]="'separator'" OnlyNumber="true" [formControlName]="'valueTarget-compare2Amount-' + rowData.id" type="text" class="form-control form-control-lg" disabled>
                             </td>
                             <td class="stripedRow" style="width: 120px !important;">
                               <input [mask]="'separator'" OnlyNumber="true" [formControlName]="'valueTarget-compare3Amount-' + rowData.id" type="text" class="form-control form-control-lg">
