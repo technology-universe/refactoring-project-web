@@ -112,7 +112,7 @@ export class AddDataComponent implements OnInit {
         await this.loadUnit();
         await this.loadData();
         await this.loadNodes();
-        this.setDefaultTimeId();
+        // this.setDefaultTimeId();
         this.router.routeReuseStrategy.shouldReuseRoute = () => false;
     }
 
@@ -423,12 +423,12 @@ export class AddDataComponent implements OnInit {
             this.isCreateData = false;
         }
     }
-    setDefaultTimeId(): void {
-      const matchingTime = this.times.find(time => time.name === `Cả năm ${this.planDetail.year}`);
-      if (matchingTime) {
-        this.actionFormGroup.get('timeId')?.setValue(matchingTime.id);
-      }
-    }
+    // setDefaultTimeId(): void {
+    //   const matchingTime = this.times.find(time => time.name === `Cả năm ${this.planDetail.year}`);
+    //   if (matchingTime) {
+    //     this.actionFormGroup.get('timeId')?.setValue(matchingTime.id);
+    //   }
+    // }
     createData() {
         this.title = "Tổng hợp dữ liệu năm";
         this.subTitle = "Bạn có chắc chắn muốn tạo dữ liệu bằng các tổng hợp các tháng trong năm? Dữ liệu đã nhập bên dưới sẽ được ghi đè.";
