@@ -6,7 +6,7 @@ import { LayerListModel, ClickResultModel } from '@shared/models/layerlist.model
 import { AuthService } from '@core/services/auth/auth.service';
 import { LayerListService } from '@app/core/services/layerlist/layerlist.service';
 import { HistoryViewerComponent } from './history-viewer/history-viewer.component';
-import { Tile, VectorImage } from 'ol/layer';
+import { Image, Tile, VectorImage } from 'ol/layer';
 import TileSource from 'ol/source/Tile';
 import VectorSource from 'ol/source/Vector';
 import VectorLayer from 'ol/layer/Vector';
@@ -20,6 +20,7 @@ import { PositionType } from '@app/core/map/enums/positionType';
 import { Subscription } from 'rxjs';
 import { PubSubService } from '@app/core/services/pub-sub/pub-sub.service';
 import { delay } from 'rxjs/operators';
+import ImageSource from 'ol/source/Image';
 
 @Component({
   selector: 'app-survey-history',
@@ -49,7 +50,7 @@ export class SurveyHistoryComponent implements AfterViewInit {
 
   private _map: Map;
   private _view: View;
-  private _districtTileLayer: Tile<TileSource>;
+  private _districtTileLayer: Image<ImageSource>;
   private _districtVectorImageLayer: VectorImage<VectorSource>;
   private _wardVectorImageLayer: VectorImage<VectorSource>;
   private _dataVectorImageLayer: VectorLayer<VectorSource>;

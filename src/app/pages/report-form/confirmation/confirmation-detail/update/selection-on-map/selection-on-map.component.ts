@@ -1,8 +1,8 @@
 import { Component, AfterViewInit, ViewChild, ElementRef, Output, EventEmitter, Input } from '@angular/core';
 import { ApiReturnModel, MapClickedModel, ShapeModel } from '@shared/models/global.model';
 import { Map, View } from 'ol';
-import { VectorImage, Tile } from 'ol/layer';
-import TileSource from 'ol/source/Tile';
+import { VectorImage, Tile, Image } from 'ol/layer';
+import ImageSource from 'ol/source/Image';
 import VectorSource from 'ol/source/Vector';
 import VectorLayer from 'ol/layer/Vector';
 import { Draw } from 'ol/interaction';
@@ -45,7 +45,7 @@ export class SelectionOnMapComponent implements AfterViewInit {
 
   private _map: Map;
   private _view: View;
-  private _districtTileLayer: Tile<TileSource>;
+  private _districtTileLayer: Image<ImageSource>;
   private _districtVectorImageLayer: VectorImage<VectorSource>;
   private _wardVectorImageLayer: VectorImage<VectorSource>;
   private _drawCreateLayer: VectorLayer<VectorSource>;

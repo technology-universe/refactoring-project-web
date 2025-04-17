@@ -145,7 +145,7 @@ export class MainClusterComponent implements AfterViewInit {
 
   private _map: Map;
   private _view: View;
-  private _districtTileLayer: Tile<TileSource>;
+  private _districtTileLayer: ImageLayer<ImageSource>;
   private _wardTileLayer: Tile<TileSource>;
   private _districtVectorImageLayer: VectorImage<VectorSource>;
   private _wardVectorImageLayer: VectorImage<VectorSource>;
@@ -349,15 +349,15 @@ export class MainClusterComponent implements AfterViewInit {
   }
 
   private _registryViewEvent() {
-    this._view.on('change:resolution', (event) => {
-      const extent = this._view.calculateExtent(this._map.getSize());
-      const source = this._districtTileLayer.getSource();
-      this._mapService.configureTilesOriginParam(
-        source,
-        extent,
-        this._view.getZoom()
-      );
-    });
+    // this._view.on('change:resolution', (event) => {
+    //   const extent = this._view.calculateExtent(this._map.getSize());
+    //   const source = this._districtTileLayer.getSource();
+    //   this._mapService.configureTilesOriginParam(
+    //     source,
+    //     extent,
+    //     this._view.getZoom()
+    //   );
+    // });
   }
 
   private _registryMapEvent() {

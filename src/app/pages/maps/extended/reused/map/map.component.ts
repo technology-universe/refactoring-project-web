@@ -8,7 +8,7 @@ import { ExtendedManagementService } from '../../shared/services/extended-manage
 import { BasicService } from '@core/services/basic/basic.service';
 import { PopupComponent } from './popup/popup.component';
 import { LayerListModel } from '@shared/models/layerlist.model';
-import { Tile, VectorImage } from 'ol/layer';
+import { Image, Tile, VectorImage } from 'ol/layer';
 import VectorLayer from 'ol/layer/Vector';
 import VectorSource from 'ol/source/Vector';
 import TileSource from 'ol/source/Tile';
@@ -19,6 +19,7 @@ import { Subscription } from 'rxjs';
 import { Point } from 'ol/geom';
 import { Icon, Style } from 'ol/style';
 import { Coordinate } from 'ol/coordinate';
+import ImageSource from 'ol/source/Image';
 
 @Component({
   selector: 'app-map',
@@ -40,7 +41,7 @@ export class MapComponent implements OnDestroy, AfterViewInit {
 
   private _map: Map;
   private _view: View;
-  private _districtTileLayer: Tile<TileSource>;
+  private _districtTileLayer: Image<ImageSource>;
   private _wardTileLayer: Tile<TileSource>;
   private _districtVectorImageLayer: VectorImage<VectorSource>;
   private _wardVectorImageLayer: VectorImage<VectorSource>;

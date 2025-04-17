@@ -1,7 +1,7 @@
 import { Component, AfterViewInit, ViewChild, ElementRef, Output, EventEmitter } from '@angular/core';
 import { MapClickedModel, ShapeModel } from '@shared/models/global.model';
 import { Map, View } from 'ol';
-import { VectorImage, Tile } from 'ol/layer';
+import { VectorImage, Tile, Image } from 'ol/layer';
 import TileSource from 'ol/source/Tile';
 import VectorSource from 'ol/source/Vector';
 import VectorLayer from 'ol/layer/Vector';
@@ -10,6 +10,7 @@ import { MapService } from '@app/core/map/services/map.service';
 import { Point } from 'ol/geom';
 import * as StyleConstant from '@app/core/map/constants/style.const';
 import { DrawType } from '@app/core/map/enums/drawType';
+import ImageSource from 'ol/source/Image';
 
 @Component({
   selector: 'map',
@@ -35,7 +36,7 @@ export class MapComponent implements AfterViewInit {
 
   private _map: Map;
   private _view: View;
-  private _districtTileLayer: Tile<TileSource>;
+  private _districtTileLayer: Image<ImageSource>;
   private _districtVectorImageLayer: VectorImage<VectorSource>;
   private _wardVectorImageLayer: VectorImage<VectorSource>;
   private _drawCreateLayer: VectorLayer<VectorSource>;
