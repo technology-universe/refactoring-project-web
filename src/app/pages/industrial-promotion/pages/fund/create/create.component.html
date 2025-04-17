@@ -26,11 +26,12 @@
               <div *ngIf="objFields" class="popup-content">
                 <auto-form
                   [hasPreventEdit]="!isCreateModal"
+                  [numberOfColumns]="checkObjClassCode(objClassCode) ? 3 : 1"
                   [data]="_returnData"
                   [isCreatePage]="isCreateModal"
                   (onFormChange)="handleFormChange($event)"
                 ></auto-form>
-              </div>
+              </div>            
             </perfect-scrollbar>
           </div>
         </div>
