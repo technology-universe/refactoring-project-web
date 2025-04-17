@@ -238,3 +238,27 @@
   }
 }
 
+::ng-deep .calendar-header-custom {
+  position: relative;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0.5rem 1rem 0.2rem 1rem;
+  border-bottom: 1px solid #ddd;
+}
+
+::ng-deep .calendar-close-btn {
+  background: transparent;
+  border: none;
+  font-size: 16px;
+  color: #666;
+  cursor: pointer;
+}
+
+::ng-deep .calendar-close-btn:hover {
+  color: #000;
+}
+
+
+
+

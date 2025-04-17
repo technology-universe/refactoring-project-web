@@ -75,10 +75,10 @@
                   class="layer-list-content"
                   for="checkboxAllLayer"
                 >
-                  <strong>{{
-                    'layer-list-all_layers' | translate
-                  }}</strong></label
-                >
+                  <strong>
+                    {{ 'layer-list-all_layers' | translate }}
+                  </strong>
+                </label>
               </div>
             </div>
           </div>
@@ -103,19 +103,23 @@
                   </div>
                   <div class="p-0">
                     <input
-                      id="checkboxAllLayerGroup"
+                      [id]="'checkboxAllLayerGroup_' + group.id"
                       type="checkbox"
                       class="form-group form-check-input"
                       [title]="group.layerName"
                       [checked]="isCheckAllLayerGroup(group)"
                       (change)="handleToggleAllLayerGroup($event, group)"
-                      #checkboxAllLayerGroup
                     />
                   </div>
                   <div class="p-0">
-                    <label class="layer-list-content">
-                      <strong>{{ group.layerName }}</strong></label
+                    <label
+                      class="layer-list-content"
+                      [for]="'checkboxAllLayerGroup_' + group.id"
                     >
+                      <strong>
+                        {{ group.layerName }}
+                      </strong>
+                    </label>
                   </div>
                 </div>
                 <div
