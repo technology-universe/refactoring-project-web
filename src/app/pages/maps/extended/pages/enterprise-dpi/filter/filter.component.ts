@@ -344,6 +344,7 @@ export class FilterComponent implements OnInit {
       nationalityCode: ""
     };
     this.setFilterData(this.filterData);
+    this.clickLink();
   }
 
   checkShowingResetBtn() {
