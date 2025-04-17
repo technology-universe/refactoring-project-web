@@ -119,7 +119,7 @@ export class CreateComponent implements OnInit {
         let data = form as StageModel;
         if (data) this.trimAndRemoveDoubleSpace(data);
         if (this.validate(data)) {
-            if (data.id.toString() === '') {
+            if (!data.id) {
                 // Tạo mới
                 try {
                     const reqObjectData = {
