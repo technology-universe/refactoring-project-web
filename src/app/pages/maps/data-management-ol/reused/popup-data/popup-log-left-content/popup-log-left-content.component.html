@@ -162,72 +162,78 @@
           <p class="mb-0">
             <strong>{{ field.Name }}: </strong>
             <span>
-              <ng-container
-                *ngIf="
-                  isShape(data.Content.before[field.CodeOnDb]);
-                  else objectValueBefore
-                "
-              >
-                <em
-                  class="pi pi-map-marker"
-                  (click)="
-                    handleMoveToCoordinates(data.Content.before[field.CodeOnDb])
-                  "
-                ></em>
-              </ng-container>
-
-              <ng-template #objectValueBefore>
+              <ng-container *ngIf="field.Code?.toLowerCase() !== 'updateby'">
                 <ng-container
                   *ngIf="
-                    isObjectV2(data?.Content?.before, field.CodeOnDb);
-                    else textValueBefore
+                    isShape(data.Content.before[field.CodeOnDb]);
+                    else objectValueBefore
                   "
                 >
-                  {{
-                    returnObjValueInsert(data?.Content?.before, field.CodeOnDb)
-                  }}
+                  <em
+                    class="pi pi-map-marker"
+                    (click)="
+                      handleMoveToCoordinates(
+                        data.Content.before[field.CodeOnDb]
+                      )
+                    "
+                  ></em>
                 </ng-container>
-              </ng-template>
 
-              <ng-template #textValueBefore>
-                <ng-container
-                  *ngIf="
-                    isArrayV2(data?.Content?.before, field.CodeOnDb);
-                    else rawValueBefore
-                  "
-                >
-                  <ul>
-                    <li
-                      *ngFor="
-                        let item of returnArrayV2(
-                          data?.Content?.before,
-                          field.CodeOnDb
-                        );
-                        let last = last
-                      "
-                    >
-                      {{ item.Name }}
-                    </li>
-                  </ul>
-                </ng-container>
-                <ng-template #rawValueBefore>
+                <ng-template #objectValueBefore>
                   <ng-container
                     *ngIf="
-                      data.Content.before[field.CodeOnDb] === null ||
-                        data.Content.before[field.CodeOnDb] === '';
-                      else beforeValue
+                      isObjectV2(data?.Content?.before, field.CodeOnDb);
+                      else textValueBefore
                     "
                   >
-                    Chưa có thông tin
+                    {{
+                      returnObjValueInsert(
+                        data?.Content?.before,
+                        field.CodeOnDb
+                      )
+                    }}
                   </ng-container>
-                  <ng-template #beforeValue>
-                    {{ data.Content.before[field.CodeOnDb] }}
+                </ng-template>
+
+                <ng-template #textValueBefore>
+                  <ng-container
+                    *ngIf="
+                      isArrayV2(data?.Content?.before, field.CodeOnDb);
+                      else rawValueBefore
+                    "
+                  >
+                    <ul>
+                      <li
+                        *ngFor="
+                          let item of returnArrayV2(
+                            data?.Content?.before,
+                            field.CodeOnDb
+                          );
+                          let last = last
+                        "
+                      >
+                        {{ item.Name }}
+                      </li>
+                    </ul>
+                  </ng-container>
+                  <ng-template #rawValueBefore>
+                    <ng-container
+                      *ngIf="
+                        data.Content.before[field.CodeOnDb] === null ||
+                          data.Content.before[field.CodeOnDb] === '';
+                        else beforeValue
+                      "
+                    >
+                      Chưa có thông tin
+                    </ng-container>
+                    <ng-template #beforeValue>
+                      {{ data.Content.before[field.CodeOnDb] }}
+                    </ng-template>
                   </ng-template>
                 </ng-template>
-              </ng-template>
 
-              <em class="pi pi-arrow-right"></em>
-
+                <em class="pi pi-arrow-right"></em>
+              </ng-container>
               <ng-container
                 *ngIf="
                   isShape(data.Content.after[field.CodeOnDb]);
