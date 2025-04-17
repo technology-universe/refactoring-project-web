@@ -35,6 +35,7 @@ import { PopupOCRComponent } from './reused/popup-ocr/popup-ocr.component';
 import { DocumentCanvasComponent } from './reused/document-canvas/document-canvas.component';
 import { ConfirmDialogModule } from 'primeng/confirmdialog';
 import { DialogModule } from 'primeng/dialog';
+import { CalendarModule } from 'primeng/calendar';
 
 @NgModule({
   declarations: [
@@ -76,6 +77,7 @@ import { DialogModule } from 'primeng/dialog';
     FileUploadModule,
     ConfirmDialogModule,
     DialogModule,
+    CalendarModule
   ],
 })
 export class DataManagementModule {}

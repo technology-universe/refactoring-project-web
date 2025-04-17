@@ -69,11 +69,29 @@
                 <div class="p-field p-col-12 p-2 pt-4">
                   <span class="p-float-label">
                     <p-calendar
+                      #calendarRef
                       selectionMode="range"
                       [readonlyInput]="true"
                       inputId="range"
                       formControlName="range"
-                    ></p-calendar>
+                      panelClass="custom-calendar-panel"
+                      (onSelect)="onCalendarSelect($event, calendarRef)"
+                    >
+                      <ng-template pTemplate="header">
+                        <div class="calendar-header-custom">
+                          <div class="calendar-header-left">
+                          </div>
+                          <button
+                            type="button"
+                            class="calendar-close-btn"
+                            (click)="calendarRef.overlayVisible = false"
+                          >
+                            ✖
+                          </button>
+                        </div>
+                      </ng-template>
+                    </p-calendar>
+
                     <label for="calendar">Từ - đến</label>
                   </span>
                 </div>

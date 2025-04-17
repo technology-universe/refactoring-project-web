@@ -35,6 +35,7 @@ import { Severity } from '@app/shared/enums/severity.enum';
 import { saveAs } from 'file-saver';
 import { PopupService } from '../../../shared/services/popup.service';
 import { Subscription } from 'rxjs';
+import { Calendar } from 'primeng/calendar';
 
 @Component({
   selector: 'popup-log-right',
@@ -57,6 +58,7 @@ export class PopupLogRightComponent implements OnInit {
 
   @ViewChild(ConfirmModalComponent) deleteModal;
   @ViewChild(PopupLogRightComponent) _popupLog: PopupLogRightComponent;
+  @ViewChild('calendarRef') calendarRef!: Calendar;
 
   @Input() position: string;
   @Input() title: string;
@@ -281,7 +283,30 @@ export class PopupLogRightComponent implements OnInit {
         );
       });
   }
-
+  onCalendarSelect(event: any, calendarRef: Calendar) {
+    const range = this.filterForm.get('range')?.value;
+    if (range && range.length === 2 && range[0] && range[1]) {
+      calendarRef.overlayVisible = false;
+    }
+  }
+  onCalendarShow() {
+    setTimeout(() => {
+      const datepicker = document.querySelector('.p-datepicker.custom-calendar-panel') as HTMLElement;
+  
+      if (datepicker && !datepicker.querySelector('.calendar-close-btn')) {
+        const closeBtn = document.createElement('button');
+        closeBtn.innerText = '✖';
+        closeBtn.className = 'calendar-close-btn';
+        closeBtn.type = 'button';
+        closeBtn.onclick = (event) => {
+          event.stopPropagation(); 
+          this.calendarRef.hideOverlay();
+        };
+  
+        datepicker.insertBefore(closeBtn, datepicker.firstChild);
+      }
+    });
+  }
   //#endregion
 
   //#region Data

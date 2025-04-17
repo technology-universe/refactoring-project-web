@@ -41,6 +41,7 @@ import { FormControl, FormGroup } from '@angular/forms';
 import { saveAs } from 'file-saver';
 import { PopupService } from '../../../shared/services/popup.service';
 import { Subscription } from 'rxjs';
+import { Calendar } from 'primeng/calendar';
 
 @Component({
   selector: 'popup-log-left',
@@ -62,6 +63,7 @@ export class PopupLogLeftComponent implements OnInit, OnChanges {
   //#region Input, Output
 
   @ViewChild(ConfirmModalComponent) deleteModal;
+  @ViewChild('calendarRef') calendarRef!: Calendar;
 
   @Input() position: string;
   @Input() title: string;
@@ -279,7 +281,13 @@ export class PopupLogLeftComponent implements OnInit, OnChanges {
     console.log('scrolled up!', ev);
     console.log(this.pagination);
   }
-
+  onCalendarSelect(event: any, calendarRef: Calendar) {
+    const range = this.filterForm.get('range')?.value;
+    if (range && range.length === 2 && range[0] && range[1]) {
+      calendarRef.overlayVisible = false;
+    }
+  }
+  
   handleToggleInfor($event) {
     const fieldType = $event as ObjTypeModel;
     fieldType.show = fieldType.show == '1' ? '0' : '1';
@@ -301,7 +309,27 @@ export class PopupLogLeftComponent implements OnInit, OnChanges {
   handleTogglePopupSize(size: string) {
     this._popupSize = size;
   }
-
+  onCalendarShow() {
+    setTimeout(() => {
+      const datepicker = document.querySelector('.p-datepicker.custom-calendar-panel') as HTMLElement;
+  
+      if (datepicker && !datepicker.querySelector('.calendar-close-btn')) {
+        const closeBtn = document.createElement('button');
+        closeBtn.innerText = '✖';
+        closeBtn.className = 'calendar-close-btn';
+        closeBtn.type = 'button';
+        closeBtn.onclick = (event) => {
+          event.stopPropagation(); 
+          this.calendarRef.hideOverlay();
+        };
+  
+        datepicker.insertBefore(closeBtn, datepicker.firstChild);
+      }
+    });
+  }
+  
+  
+  
   handleHeaderClick() {
     if (this._isMinimizePopup) this._isMinimizePopup = !this._isMinimizePopup;
   }
