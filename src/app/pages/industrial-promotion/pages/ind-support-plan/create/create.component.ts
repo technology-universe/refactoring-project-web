@@ -23,7 +23,7 @@ export class CreateComponent implements OnInit {
   isCreatePage: boolean = true;
   isShowLoading: boolean = false;
   scrollbarConfig: PerfectScrollbarConfigInterface = { suppressScrollX: false };
-  _returnData: object = {};
+  _returnData: any;
 
   _notShowingEditorFields: string[] = PopupConfig.notShowingExtendedSailorManage;
 
@@ -104,7 +104,14 @@ export class CreateComponent implements OnInit {
   }
 
   onFormChange($event) {
+    const contentCode = $event?.['Content']?.object.code;
+    if(contentCode == "AFMCVIII" || contentCode == "AFMCIX" || contentCode == "AFMCX" || contentCode == "AFMCXI"){
+      this._returnData = $event;
+      this._returnData.Criteria.required = 2;
+    }
+    else {
     this._returnData = $event;
+    }
   }
   //#endregion
 
