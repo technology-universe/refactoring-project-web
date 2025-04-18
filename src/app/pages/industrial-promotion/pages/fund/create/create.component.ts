@@ -144,6 +144,11 @@ export class CreateComponent implements OnInit {
         if (this._returnData['Address'])
           this._returnData['Address'].value = selectedEnterprisesDPI?.address;
       }
+      else{
+        this._returnData['EnterpriseDPICode'].value = null;
+        this._returnData['EnterpriseDPIName'].value = null;
+        this._returnData['Address'].value = null;
+      }
     }
   }
 
