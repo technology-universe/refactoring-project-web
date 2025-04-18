@@ -13,11 +13,17 @@
                             [disabled]="isInputDisabled(item)"
                             [autofocus]="checkFirstInputKey(item.key)" [(ngModel)]="item.value.value" (ngModelChange)="onChangeInput(item)"
                             class="form-control mb-2" type="text">      
-                    <input *ngIf="item.value.componentUi ==='InputText' && (item.value.type ==='double' || item.value.type ==='int' || item.value.type ==='float' || item.value.type ==='decimal')" 
-                            [autofocus]="checkFirstInputKey(item.key)" 
-                            [ngModel]="item.value.value"
-                            (ngModelChange)="item.value.value = $event"
-                            type="text" class="form-control mb-2" [mask]="'separator'">
+                            <input
+                            *ngIf="item.value.componentUi === 'InputText' && ['double', 'int', 'float', 'decimal'].includes(item.value.type)"
+                            [autofocus]="checkFirstInputKey(item.key)"
+                            [ngModel]="formatValue(item.value.value, item.value.type)"
+                            (ngModelChange)="updateValue(item, $event)"
+                            type="text"
+                            class="form-control mb-2"
+                            [mask]="['int', 'long'].includes(item.value.type) ? 'separator' : 'separator'"
+                            [thousandSeparator]="'.'"
+                            [decimalMarker]="','"
+                          />                          
                     <textarea *ngIf="item.value.componentUi ==='TextArea'" [disabled]="isInputDisabled(item)"
                             [autofocus]="checkFirstInputKey(item.key)" [(ngModel)]="item.value.value" (ngModelChange)="onChangeInput(item)"
                             class="form-control mb-2" rows="4"></textarea>

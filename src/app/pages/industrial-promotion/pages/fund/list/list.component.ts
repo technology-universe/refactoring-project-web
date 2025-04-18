@@ -261,6 +261,15 @@ export class ListComponent implements OnInit {
     this.selectedYear = selectedYear;
     this.executeMultipleApi([this._loadData()]);
   }
-
+  checkObjClassCode(objClassCode: string): boolean {
+    const validCodes = [
+      'IPM_AgriIndProductFund',
+      'IPM_AgriIndClusCollabFund',
+      'IPM_AgriIndDevHRFund',
+      'IPM_AgriIndSupportConsultFund',
+    ];
+  
+    return validCodes.includes(objClassCode);
+  }
   //#endregion
 }
