@@ -31,6 +31,8 @@ export class AutoFormComponent implements OnInit {
   isHGI = isHGI;
   dataKeyValuePairs: any = [];
   unitField: any = {};
+  formattedViewValue: string = '';
+
 
   constructor(
     private pubSubService: PubSubService,
@@ -229,5 +231,19 @@ export class AutoFormComponent implements OnInit {
       this.data?.[maxMinDateTimeField]?.value ??
       this._datePipe.transform(new Date(), 'yyyy-MM-dd')
     );
+  }
+
+  formatValue(value: any, type: string): string {
+    if (value == null) return '';
+    const num = Number(value);
+    if (isNaN(num)) return value.toString();
+  
+    if (['double', 'float', 'decimal'].includes(type)) {
+      return num.toString().replace('.', ',');
+    }
+    return num.toString();
+  }
+  updateValue(item: any, newValue: string) {
+    item.value.value = newValue ? String(newValue.replace(',', '.')) : "";
   }
 }
