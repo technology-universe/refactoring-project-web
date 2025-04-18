@@ -125,24 +125,24 @@ export class AddDataComponent implements OnInit {
             this.actionFormGroup.addControl("valueTarget-amountUnitId-" + node.id, new FormControl(node.amountUnitId));
             this.actionFormGroup.addControl("valueTarget-amountUnitName-" + node.id, new FormControl(node.amountUnitName));
 
-            this.actionFormGroup.addControl("valueTarget-amount-" + node.id, new FormControl(node.amount));
-            this.actionFormGroup.addControl("valueTarget-value-" + node.id, new FormControl(node.value));
-            this.actionFormGroup.addControl("valueTarget-compare1-" + node.id, new FormControl(node.compare1));
-            this.actionFormGroup.addControl("valueTarget-compare1Amount-" + node.id, new FormControl(node.compare1Amount));
-            this.actionFormGroup.addControl("valueTarget-compare2-" + node.id, new FormControl(node.compare2));
-            this.actionFormGroup.addControl("valueTarget-compare2Amount-" + node.id, new FormControl(node.compare2Amount));
-            this.actionFormGroup.addControl("valueTarget-compare3-" + node.id, new FormControl(node.compare3));
-            this.actionFormGroup.addControl("valueTarget-compare3Amount-" + node.id, new FormControl(node.compare3Amount));
-            this.actionFormGroup.addControl("valueTarget-data1Value-" + node.id, new FormControl(node.data1Value));
-            this.actionFormGroup.addControl("valueTarget-data1Amount-" + node.id, new FormControl(node.data1Amount));
-            this.actionFormGroup.addControl("valueTarget-data2Value-" + node.id, new FormControl(node.data2Value));
-            this.actionFormGroup.addControl("valueTarget-data2Amount-" + node.id, new FormControl(node.data2Amount));
-            this.actionFormGroup.addControl("valueTarget-data3Value-" + node.id, new FormControl(node.data3Value));
-            this.actionFormGroup.addControl("valueTarget-data3Amount-" + node.id, new FormControl(node.data3Amount));
-            this.actionFormGroup.addControl("valueTarget-data4Value-" + node.id, new FormControl(node.data4Value));
-            this.actionFormGroup.addControl("valueTarget-data4Amount-" + node.id, new FormControl(node.data4Amount));
-            this.actionFormGroup.addControl("valueTarget-data5Value-" + node.id, new FormControl(node.data5Value));
-            this.actionFormGroup.addControl("valueTarget-data5Amount-" + node.id, new FormControl(node.data5Amount));
+            this.actionFormGroup.addControl("valueTarget-amount-" + node.id, new FormControl(this.stringToNumber(node.amount)));
+            this.actionFormGroup.addControl("valueTarget-value-" + node.id, new FormControl(this.stringToNumber(node.value)));
+            this.actionFormGroup.addControl("valueTarget-compare1-" + node.id, new FormControl(this.stringToNumber(node.compare1)));
+            this.actionFormGroup.addControl("valueTarget-compare1Amount-" + node.id, new FormControl(this.stringToNumber(node.compare1Amount)));
+            this.actionFormGroup.addControl("valueTarget-compare2-" + node.id, new FormControl(this.stringToNumber(node.compare2)));
+            this.actionFormGroup.addControl("valueTarget-compare2Amount-" + node.id, new FormControl(this.stringToNumber(node.compare2Amount)));
+            this.actionFormGroup.addControl("valueTarget-compare3-" + node.id, new FormControl(this.stringToNumber(node.compare3)));
+            this.actionFormGroup.addControl("valueTarget-compare3Amount-" + node.id, new FormControl(this.stringToNumber(node.compare3Amount)));
+            this.actionFormGroup.addControl("valueTarget-data1Value-" + node.id, new FormControl(this.stringToNumber(node.data1Value)));
+            this.actionFormGroup.addControl("valueTarget-data1Amount-" + node.id, new FormControl(this.stringToNumber(node.data1Amount)));
+            this.actionFormGroup.addControl("valueTarget-data2Value-" + node.id, new FormControl(this.stringToNumber(node.data2Value)));
+            this.actionFormGroup.addControl("valueTarget-data2Amount-" + node.id, new FormControl(this.stringToNumber(node.data2Amount)));
+            this.actionFormGroup.addControl("valueTarget-data3Value-" + node.id, new FormControl(this.stringToNumber(node.data3Value)));
+            this.actionFormGroup.addControl("valueTarget-data3Amount-" + node.id, new FormControl(this.stringToNumber(node.data3Amount)));
+            this.actionFormGroup.addControl("valueTarget-data4Value-" + node.id, new FormControl(this.stringToNumber(node.data4Value)));
+            this.actionFormGroup.addControl("valueTarget-data4Amount-" + node.id, new FormControl(this.stringToNumber(node.data4Amount)));
+            this.actionFormGroup.addControl("valueTarget-data5Value-" + node.id, new FormControl(this.stringToNumber(node.data5Value)));
+            this.actionFormGroup.addControl("valueTarget-data5Amount-" + node.id, new FormControl(this.stringToNumber(node.data5Amount)));
         }
 
         if(this.valueTargetListTargets.length > 0) {
@@ -360,24 +360,24 @@ export class AddDataComponent implements OnInit {
                 "amountUnitId": amountUnitId,
                 "valueUnitId": valueUnitId,
 
-                "amount": amount,
-                "value": value,
-                "compare1": compare1,
-                "compare1Amount": compare1Amount,
-                "compare2": compare2,
-                "compare2Amount": compare2Amount,
-                "compare3": compare3,
-                "compare3Amount": compare3Amount,
-                "data1Value": data1Value,
-                "data1Amount": data1Amount,
-                "data2Value": data2Value,
-                "data2Amount": data2Amount,
-                "data3Value": data3Value,
-                "data3Amount": data3Amount,
-                "data4Value": data4Value,
-                "data4Amount": data4Amount,
-                "data5Value": data5Value,
-                "data5Amount": data5Amount,
+                "amount": this.numberToString(amount),
+                "value": this.numberToString(value),
+                "compare1": this.numberToString(compare1),
+                "compare1Amount": this.numberToString(compare1Amount),
+                "compare2": this.numberToString(compare2),
+                "compare2Amount": this.numberToString(compare2Amount),
+                "compare3": this.numberToString(compare3),
+                "compare3Amount": this.numberToString(compare3Amount),
+                "data1Value": this.numberToString(data1Value),
+                "data1Amount": this.numberToString(data1Amount),
+                "data2Value": this.numberToString(data2Value),
+                "data2Amount": this.numberToString(data2Amount),
+                "data3Value": this.numberToString(data3Value),
+                "data3Amount": this.numberToString(data3Amount),
+                "data4Value": this.numberToString(data4Value),
+                "data4Amount": this.numberToString(data4Amount),
+                "data5Value": this.numberToString(data5Value),
+                "data5Amount": this.numberToString(data5Amount),
             }
 
             const result = <ApiReturnModel>await this.valueTargetService.create(reqObjectData).toPromise();
@@ -574,7 +574,11 @@ export class AddDataComponent implements OnInit {
 
     }
 
-    createMonthData() {
 
-    }
+    stringToNumber(value: any): string {
+        return value?.toString()?.replace('.', ',') ?? '';
+      }
+      numberToString(value: any): string {
+          return value?.toString()?.replace(',', '.') ?? '';
+        }
 }
