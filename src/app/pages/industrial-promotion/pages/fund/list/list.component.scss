@@ -1,11 +1,9 @@
-// Reset và style cơ bản cho table
 table {
     border-collapse: collapse !important;
     width: 100% !important;
     background-color: white !important;
   }
   
-  // Style chung cho cells
   .table th, .table td {
     border: 1px solid #dee2e6 !important;
     text-align: center !important;
@@ -13,53 +11,43 @@ table {
     padding: 12px 8px !important;
   }
   
-  // Style cho header cells
   .table thead th {
     background-color: #f8f9fa !important;
     font-weight: 600 !important;
     color: #495057 !important;
     position: relative !important;
-    white-space: nowrap !important;
   }
   
-  // Style cho data cells
   .table tbody td {
     color: #212529 !important;
   }
   
-  // Style cho table
   .table {
     box-shadow: 0 0 20px rgba(0, 0, 0, 0.05) !important;
   }
   
-  // Style cho header rows
   .table thead tr {
     background: #f8f9fa !important;
   }
   
-  // Xử lý border cho header có children
   .table thead tr:first-child {
     th[colspan] {
       border-bottom: 2px solid #dee2e6 !important;
       
-      // Loại bỏ border bottom của các ô không có children
       & + th:not([colspan]) {
         border-bottom: 1px solid #dee2e6 !important;
       }
     }
     
-    // Đảm bảo các ô không có children không có border đậm
     th:not([colspan]) {
       border-bottom: 1px solid #dee2e6 !important;
     }
   }
   
-  // Style cho row thứ hai trong header
   .table thead tr:nth-child(2) th {
-    border-top: none !important; // Loại bỏ border top của row con
+    border-top: none !important; 
   }
   
-  // Style cho data rows
   .table tbody tr {
     transition: all 0.2s ease !important;
     
@@ -68,14 +56,13 @@ table {
     }
   }
   
-  // Style cho separator (đường kẻ dọc)
   .separator {
     position: relative !important;
     
     &::after {
       content: '';
       position: absolute !important;
-      right: -1px !important; // Điều chỉnh vị trí để khớp với border
+      right: -1px !important; 
       top: 0 !important;
       bottom: 0 !important;
       width: 1px !important;
@@ -83,7 +70,6 @@ table {
     }
   }
   
-  // Style cho action buttons
   .btn-action {
     display: inline-flex !important;
     align-items: center !important;
@@ -100,19 +86,16 @@ table {
     }
   }
   
-  // Căn chỉnh các nút action
   td.text-center {
     white-space: nowrap !important;
   }
   
-  // Container cho perfect-scrollbar
   perfect-scrollbar {
     background: white !important;
     border-radius: 4px !important;
     box-shadow: 0 0 20px rgba(0, 0, 0, 0.05) !important;
   }
   
-  // Đảm bảo border thẳng hàng cho tất cả cells
   .table th, 
   .table td {
     position: relative !important;
@@ -124,13 +107,11 @@ table {
     }
   }
   
-  // Xử lý đặc biệt cho header không có children
   .table thead tr:first-child th:not([colspan]) {
     border-bottom: 1px solid #dee2e6 !important;
     height: 100% !important;
   }
   
-  // Loại bỏ border kép
   .table {
     border-spacing: 0 !important;
     border-collapse: collapse !important;
@@ -142,3 +123,10 @@ table {
       }
     }
   }
+  .wrap-header-text {
+    white-space: normal !important;
+    word-break: break-word !important;
+    max-width: 150px !important;
+    text-align: center !important;
+  }
+  

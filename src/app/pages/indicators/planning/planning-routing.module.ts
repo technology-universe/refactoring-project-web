@@ -53,7 +53,7 @@ const routes: Routes = [
       },
       {
         path: 'view-report/report2full',
-        component: isBNH ? Report2FullComponentBNH : Report2FullComponent,
+        component: Report2FullComponentBNH,
       },
       {
         path: 'view-report/report3full',
