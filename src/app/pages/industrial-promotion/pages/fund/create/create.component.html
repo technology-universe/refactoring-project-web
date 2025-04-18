@@ -20,7 +20,7 @@
           <div class="pr-5 pl-5">
             <perfect-scrollbar
               class="scrollView"
-              style="width: 100%; height: calc(100vh - 16rem)"
+              style="width: 100%; max-height: calc(100vh - 16rem); overflow: auto;"
               [config]="scrollbarConfig"
             >
               <div *ngIf="objFields" class="popup-content">
