@@ -59,7 +59,7 @@
                   {{ 'global_action' | translate }}
                 </th>
                 <ng-container *ngFor="let objField of listObjFields | removeGuidField">
-                  <th class="middle-vertical separator" 
+                  <th class="middle-vertical separator wrap-header-text" 
                       [attr.colspan]="objField.children.length > 0 ? objField.children.length : null" 
                       [attr.rowspan]="objField.children.length === 0 ? 2 : null">
                     {{ objField.name }}
@@ -69,7 +69,7 @@
               <tr class="text-center" *ngIf="hasChildren()">
                 <ng-container *ngFor="let objField of listObjFields | removeGuidField">
                   <ng-container *ngIf="objField.children.length > 0">
-                    <th *ngFor="let child of objField.children" class="middle-vertical separator">
+                    <th *ngFor="let child of objField.children" class="middle-vertical separator wrap-header-text">
                       {{ child.displayName }}
                     </th>
                   </ng-container>

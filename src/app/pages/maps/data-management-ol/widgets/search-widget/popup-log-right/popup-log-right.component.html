@@ -77,17 +77,15 @@
                     >
                       <ng-template pTemplate="header">
                         <div class="calendar-header-custom">
-                          <div class="calendar-header-left">
-                          </div>
                           <button
                             type="button"
-                            class="calendar-close-btn"
+                            class="calendar-close-btn-circle"
                             (click)="calendarRef.overlayVisible = false"
                           >
-                            ✖
+                            <i class="pi pi-times"></i>
                           </button>
                         </div>
-                      </ng-template>
+                      </ng-template> 
                     </p-calendar>
 
                     <label for="calendar">Từ - đến</label>

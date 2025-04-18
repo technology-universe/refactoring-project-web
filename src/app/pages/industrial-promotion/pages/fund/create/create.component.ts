@@ -205,8 +205,18 @@ export class CreateComponent implements OnInit {
     this.actionType = actionType;
     this.showingData = data;
     this.checkActionType(this.actionType);
+    this.checkObjClassCode(this.objClassCode)
   }
-
+  checkObjClassCode(objClassCode: string): boolean {
+    const validCodes = [
+      'IPM_AgriIndProductFund',
+      'IPM_AgriIndClusCollabFund',
+      'IPM_AgriIndDevHRFund'
+    ];
+  
+    return validCodes.includes(objClassCode);
+  }
+  
   checkActionType(actionType: string) {
     if (actionType == 'create') {
       this.isCreateModal = true;
