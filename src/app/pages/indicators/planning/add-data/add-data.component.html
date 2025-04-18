@@ -565,7 +565,7 @@
                   </td>
                   <td>
                     <input
-                      OnlyNumber="true"
+                      [mask]="'separator'"
                       [formControlName]="'valueTarget-data1Value-' + rowData.id"
                       type="text"
                       class="form-control form-control-lg"
@@ -573,7 +573,7 @@
                   </td>
                   <td class="stripedRow">
                     <input
-                      OnlyNumber="true"
+                      [mask]="'separator'"
                       [formControlName]="'valueTarget-data2Value-' + rowData.id"
                       type="text"
                       class="form-control form-control-lg"
@@ -581,7 +581,7 @@
                   </td>
                   <td>
                     <input
-                      OnlyNumber="true"
+                      [mask]="'separator'"
                       [formControlName]="'valueTarget-data3Value-' + rowData.id"
                       type="text"
                       class="form-control form-control-lg"
@@ -589,7 +589,7 @@
                   </td>
                   <td class="stripedRow">
                     <input
-                      OnlyNumber="true"
+                      [mask]="'separator'"
                       [formControlName]="'valueTarget-data4Value-' + rowData.id"
                       type="text"
                       class="form-control form-control-lg"
@@ -597,7 +597,7 @@
                   </td>
                   <td>
                     <input
-                      OnlyNumber="true"
+                      [mask]="'separator'"
                       [formControlName]="'valueTarget-data5Value-' + rowData.id"
                       type="text"
                       class="form-control form-control-lg"
@@ -606,7 +606,7 @@
 
                   <td class="stripedRow">
                     <input
-                      OnlyNumber="true"
+                      [mask]="'separator'"
                       [formControlName]="'valueTarget-compare1-' + rowData.id"
                       type="text"
                       class="form-control form-control-lg"
@@ -615,7 +615,7 @@
                   </td>
                   <td>
                     <input
-                      OnlyNumber="true"
+                      [mask]="'separator'"
                       [formControlName]="'valueTarget-compare2-' + rowData.id"
                       type="text"
                       class="form-control form-control-lg"
@@ -624,7 +624,7 @@
                   </td>
                   <td class="stripedRow">
                     <input
-                      OnlyNumber="true"
+                      [mask]="'separator'"
                       [formControlName]="'valueTarget-compare3-' + rowData.id"
                       type="text"
                       class="form-control form-control-lg"
@@ -736,7 +736,7 @@
                   <td class="text-center">{{ rowData.valueUnitName }}</td>
                   <td>
                     <input
-                      OnlyNumber="true"
+                      [mask]="'separator'"
                       [formControlName]="'valueTarget-data1Value-' + rowData.id"
                       type="text"
                       class="form-control form-control-lg"
@@ -744,7 +744,7 @@
                   </td>
                   <td class="stripedRow">
                     <input
-                      OnlyNumber="true"
+                      [mask]="'separator'"
                       [formControlName]="'valueTarget-data2Value-' + rowData.id"
                       type="text"
                       class="form-control form-control-lg"
@@ -752,7 +752,7 @@
                   </td>
                   <td>
                     <input
-                      OnlyNumber="true"
+                      [mask]="'separator'"
                       [formControlName]="'valueTarget-data3Value-' + rowData.id"
                       type="text"
                       class="form-control form-control-lg"
@@ -760,7 +760,7 @@
                   </td>
                   <td>
                     <input
-                      OnlyNumber="true"
+                      [mask]="'separator'"
                       [formControlName]="'valueTarget-data4Value-' + rowData.id"
                       type="text"
                       class="form-control form-control-lg"
@@ -769,7 +769,7 @@
 
                   <td class="stripedRow">
                     <input
-                      OnlyNumber="true"
+                      [mask]="'separator'"
                       [formControlName]="'valueTarget-compare1-' + rowData.id"
                       type="text"
                       class="form-control form-control-lg"
@@ -777,7 +777,7 @@
                   </td>
                   <td>
                     <input
-                      OnlyNumber="true"
+                      [mask]="'separator'"
                       [formControlName]="'valueTarget-compare2-' + rowData.id"
                       type="text"
                       class="form-control form-control-lg"
@@ -785,7 +785,7 @@
                   </td>
                   <td class="stripedRow">
                     <input
-                      OnlyNumber="true"
+                      [mask]="'separator'"
                       [formControlName]="'valueTarget-compare3-' + rowData.id"
                       type="text"
                       class="form-control form-control-lg"
@@ -915,7 +915,6 @@
                   <td>
                     <input
                       [mask]="'separator'"
-                      OnlyNumber="true"
                       [formControlName]="'valueTarget-data2Value-' + rowData.id"
                       type="text"
                       class="form-control form-control-lg"
@@ -925,7 +924,6 @@
                   <td>
                     <input
                       [mask]="'separator'"
-                      OnlyNumber="true"
                       [formControlName]="'valueTarget-data3Value-' + rowData.id"
                       type="text"
                       class="form-control form-control-lg"
@@ -935,7 +933,6 @@
                   <td>
                     <input
                       [mask]="'separator'"
-                      OnlyNumber="true"
                       [formControlName]="'valueTarget-data4Value-' + rowData.id"
                       type="text"
                       class="form-control form-control-lg"
@@ -944,7 +941,6 @@
                   <td>
                     <input
                       [mask]="'separator'"
-                      OnlyNumber="true"
                       [formControlName]="'valueTarget-data5Value-' + rowData.id"
                       type="text"
                       class="form-control form-control-lg"
@@ -953,7 +949,6 @@
                   <td>
                     <input
                       [mask]="'separator'"
-                      OnlyNumber="true"
                       [formControlName]="
                         'valueTarget-data1Amount-' + rowData.id
                       "
@@ -964,7 +959,6 @@
                   <td>
                     <input
                       [mask]="'separator'"
-                      OnlyNumber="true"
                       [formControlName]="
                         'valueTarget-data2Amount-' + rowData.id
                       "
@@ -975,7 +969,6 @@
                   <td>
                     <input
                       [mask]="'separator'"
-                      OnlyNumber="true"
                       [formControlName]="
                         'valueTarget-data3Amount-' + rowData.id
                       "
@@ -987,7 +980,6 @@
                   <td>
                     <input
                       [mask]="'separator'"
-                      OnlyNumber="true"
                       [formControlName]="
                         'valueTarget-data4Amount-' + rowData.id
                       "
@@ -999,7 +991,6 @@
                   <td>
                     <input
                       [mask]="'separator'"
-                      OnlyNumber="true"
                       [formControlName]="
                         'valueTarget-data5Amount-' + rowData.id
                       "
@@ -1011,7 +1002,6 @@
                   <td>
                     <input
                       [mask]="'separator'"
-                      OnlyNumber="true"
                       [formControlName]="'valueTarget-compare1-' + rowData.id"
                       type="text"
                       class="form-control form-control-lg"
@@ -1020,7 +1010,6 @@
                   <td>
                     <input
                       [mask]="'separator'"
-                      OnlyNumber="true"
                       [formControlName]="'valueTarget-compare2-' + rowData.id"
                       type="text"
                       class="form-control form-control-lg"
@@ -1029,7 +1018,6 @@
                   <td>
                     <input
                       [mask]="'separator'"
-                      OnlyNumber="true"
                       [formControlName]="'valueTarget-compare3-' + rowData.id"
                       type="text"
                       class="form-control form-control-lg"
@@ -1198,7 +1186,6 @@
                   <td style="width: 120px !important">
                     <input
                       [mask]="'separator'"
-                      OnlyNumber="true"
                       [formControlName]="
                         'valueTarget-data1Amount-' + rowData.id
                       "
@@ -1209,7 +1196,6 @@
                   <td class="stripedRow" style="width: 120px !important">
                     <input
                       [mask]="'separator'"
-                      OnlyNumber="true"
                       [formControlName]="
                         'valueTarget-data2Amount-' + rowData.id
                       "
@@ -1221,7 +1207,6 @@
                   <td style="width: 120px !important">
                     <input
                       [mask]="'separator'"
-                      OnlyNumber="true"
                       [formControlName]="
                         'valueTarget-data3Amount-' + rowData.id
                       "
@@ -1232,7 +1217,6 @@
                   <td class="stripedRow" style="width: 120px !important">
                     <input
                       [mask]="'separator'"
-                      OnlyNumber="true"
                       [formControlName]="
                         'valueTarget-data4Amount-' + rowData.id
                       "
@@ -1243,7 +1227,6 @@
                   <td style="width: 120px !important">
                     <input
                       [mask]="'separator'"
-                      OnlyNumber="true"
                       [formControlName]="
                         'valueTarget-data5Amount-' + rowData.id
                       "
@@ -1254,7 +1237,6 @@
                   <td class="stripedRow" style="width: 120px !important">
                     <input
                       [mask]="'separator'"
-                      OnlyNumber="true"
                       [formControlName]="
                         'valueTarget-compare1Amount-' + rowData.id
                       "
@@ -1265,7 +1247,6 @@
                   <td style="width: 120px !important">
                     <input
                       [mask]="'separator'"
-                      OnlyNumber="true"
                       [formControlName]="
                         'valueTarget-compare2Amount-' + rowData.id
                       "
@@ -1277,7 +1258,6 @@
                   <td class="stripedRow" style="width: 120px !important">
                     <input
                       [mask]="'separator'"
-                      OnlyNumber="true"
                       [formControlName]="
                         'valueTarget-compare3Amount-' + rowData.id
                       "
@@ -1288,7 +1268,6 @@
                   <td class="stripedRow" style="width: 120px !important">
                     <input
                       [mask]="'separator'"
-                      OnlyNumber="true"
                       [formControlName]="'valueTarget-compare1-' + rowData.id"
                       type="text"
                       class="form-control form-control-lg"
@@ -1297,7 +1276,6 @@
                   <td style="width: 120px !important">
                     <input
                       [mask]="'separator'"
-                      OnlyNumber="true"
                       [formControlName]="'valueTarget-compare2-' + rowData.id"
                       type="text"
                       class="form-control form-control-lg"
@@ -1306,7 +1284,6 @@
                   <td class="stripedRow" style="width: 120px !important">
                     <input
                       [mask]="'separator'"
-                      OnlyNumber="true"
                       [formControlName]="'valueTarget-compare3-' + rowData.id"
                       type="text"
                       class="form-control form-control-lg"
