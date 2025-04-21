@@ -175,10 +175,9 @@ export class PopupLogRightComponent implements OnInit {
         this.toDate = this.formatDateNg(value[1]);
       }
     });
-    this.subscription = this.popupService.popupStates$.subscribe(states => {
+    this.subscription = this.popupService.popupStates$.subscribe((states) => {
       this.isHiddenPopup = !states['popup-log-right'];
     });
-    
   }
   ngOnDestroy() {
     this.subscription.unsubscribe();
@@ -217,13 +216,11 @@ export class PopupLogRightComponent implements OnInit {
 
   handleTogglePopupSize(size: string) {
     this._popupSize = size;
-    if (this._popupSize === this.POPUP_SIZE.LG)
-    {
-      this.popupService.closePopup("groupBtnPopup");
-      this.popupService.closePopup("popup-data");
-    }else{
-      this.popupService.openPopup("groupBtnPopup");
-
+    if (this._popupSize === this.POPUP_SIZE.LG) {
+      this.popupService.closePopup('groupBtnPopup');
+      this.popupService.closePopup('popup-data');
+    } else {
+      this.popupService.openPopup('groupBtnPopup');
     }
   }
 
@@ -250,13 +247,21 @@ export class PopupLogRightComponent implements OnInit {
 
     this._logService.exportExcel(body).subscribe(
       (blob: Blob) => {
-        saveAs(
-          blob,
-          'Log_' +
-            this.currentLayer.code +
-            '_' +
-            new Date().toISOString().slice(0, 10)
-        );
+        if (blob.type === 'application/json')
+          blob.text().then((res) => {
+            const response = JSON.parse(res) as ApiReturnModel;
+            if (response.code === -1)
+              this._toastrService.error(response.message);
+          });
+        else {
+          saveAs(
+            blob,
+            'Log_' +
+              this.currentLayer.code +
+              '_' +
+              new Date().toISOString().slice(0, 10)
+          );
+        }
       },
       (error) => {
         this._toastrService.error(error.message);
@@ -291,18 +296,20 @@ export class PopupLogRightComponent implements OnInit {
   }
   onCalendarShow() {
     setTimeout(() => {
-      const datepicker = document.querySelector('.p-datepicker.custom-calendar-panel') as HTMLElement;
-  
+      const datepicker = document.querySelector(
+        '.p-datepicker.custom-calendar-panel'
+      ) as HTMLElement;
+
       if (datepicker && !datepicker.querySelector('.calendar-close-btn')) {
         const closeBtn = document.createElement('button');
         closeBtn.innerText = '✖';
         closeBtn.className = 'calendar-close-btn';
         closeBtn.type = 'button';
         closeBtn.onclick = (event) => {
-          event.stopPropagation(); 
+          event.stopPropagation();
           this.calendarRef.hideOverlay();
         };
-  
+
         datepicker.insertBefore(closeBtn, datepicker.firstChild);
       }
     });
