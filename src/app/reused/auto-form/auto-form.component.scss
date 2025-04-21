@@ -1,44 +1,78 @@
 .popup-content-title {
   font-size: 0.8rem !important;
-  font-weight: 600;
+  font-weight: 600 !important;
 }
 
 .popup-row {
-  margin-left: 0.5rem;
-  min-height: 30px;
+  margin-left: 0.5rem !important;
+  min-height: 30px !important;
+  display: flex !important; 
+  align-items: stretch !important;
+  margin-bottom: 10px !important; 
 }
 
 .div-unit-field {
-  display: grid;
-  grid-template-columns: 4fr 8fr;
+  display: grid !important;
+  grid-template-columns: 4fr 8fr !important;
 }
 
 .div-unit-field .unit-field {
-  display: inline-flex;
-  align-items: stretch;
+  display: inline-flex !important;
+  align-items: stretch !important;
 }
 
 .div-unit-field .unit-field .col-5.p-1 {
-  text-align: end;
+  text-align: end !important;
 }
 
 .geo-point-grid {
-  display: grid;
-  grid-template-columns: 2fr 8fr;
+  display: grid !important;
+  grid-template-columns: 2fr 8fr !important;
 }
 
 .geo-point-grid > span {
-  display: inline-flex;
-  align-items: center;
+  display: inline-flex !important;
+  align-items: center !important;
   margin-bottom: 0.5rem !important;
-  justify-content: center;
+  justify-content: center !important;
 }
 
 .geo-point {
   font-size: 1.8rem !important;
-  cursor: pointer;
+  cursor: pointer !important;
 }
 
 .form-control {
-  border-color: darkgray;
+  border-color: darkgray !important;
+}
+
+.input-container {
+  display: flex !important;
+  flex-direction: column !important;
+  height: 58% !important;
+}
+
+.input-container .form-control {
+  flex: 0 0 auto !important;
+}
+
+.input-container .error-status {
+  font-size: 0.875rem !important;
+  color: red !important;
+  min-height: 60px !important; 
+  margin-top: 5px !important; 
+  margin-bottom: 5px !important; 
+  word-wrap: break-word !important; 
+  flex: 1 !important; 
+}
+
+.modal-body {
+  max-height: 70vh !important; 
+  overflow-y: auto !important; 
+  padding: 1rem !important; 
+}
+
+.row {
+  display: flex !important;
+  flex-wrap: wrap !important;
 }
