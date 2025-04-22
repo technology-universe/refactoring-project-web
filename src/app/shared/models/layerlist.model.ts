@@ -4,6 +4,7 @@ import VectorSource from "ol/source/Vector";
 import { ShapeModel } from "./global.model";
 import { ModelType } from '../enums/model-type.enum';
 import { FuncModuleCode } from '../enums/func-module-code.enum';
+import { Icon } from 'ol/style';
 
 export class LayerListModel {
     allowShare: number; // chia sẻ
@@ -38,6 +39,7 @@ export class LayerListModel {
         name:string;
     };
     parentObjClassCode?: string
+    icon?: Icon;
 }
 
 export class DepartmentModel{
