@@ -146,6 +146,29 @@
                 >
                   Tạo dữ liệu 6T/năm
                 </button>
+                <ng-container
+                  *ngIf="
+                    !timeId &&
+                    ['1', '2', '3'].includes(planDetail?.report?.reportType)
+                  "
+                >
+                  <button
+                    class="btn btn-primary p-2"
+                    (click)="handleOpenImportExcelModal()"
+                    style="margin-left: 8px; height: 36px"
+                  >
+                    <em class="mdi mdi-file-upload"></em>
+                    Nhập File báo cáo
+                  </button>
+                  <button
+                    class="btn btn-info p-2"
+                    (click)="handleDownloadTemplateImportData()"
+                    style="margin-left: 8px; height: 36px"
+                  >
+                    <em class="mdi mdi-file-download"></em>
+                    Tải mẫu báo cáo
+                  </button>
+                </ng-container>
               </div>
               <div
                 *ngIf="planDetail.report.reportType === '6'"
@@ -1327,3 +1350,12 @@
   [content]="subTitle"
   [type]="modalType"
 ></confirm-modal>
+
+<file-upload-modal
+  [multiple]="false"
+  [fileTypeCode]="fileTypeCode"
+  [files]="fileUpload"
+  [fileData]="fileUploaded"
+  (submit)="handleSubmitUploadFile($event)"
+></file-upload-modal>
+<app-export-result-modal></app-export-result-modal>
