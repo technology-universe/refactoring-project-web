@@ -42,6 +42,7 @@ export class FileUploadModalComponent implements OnInit {
   @Input() isViewer: boolean = false;
   @Input() objClassCode: string = "";
   @Input() version: string = ""
+  @Input() isShowButton: boolean = true;
 
   private _inputFileElement: HTMLInputElement;
 
