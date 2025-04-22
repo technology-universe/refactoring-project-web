@@ -10,7 +10,7 @@
     <div class="modal-body bg-white">
         <div *ngIf="!isViewer" class="mb-2 custom-file">
             <div class="row">
-                <div class="col-11" margin-right="10px">
+                <div [ngClass]="!isShowButton ? 'col-12' : 'col-11'">
                     <ng-container *ngIf="multiple">
                         <input type="file" class="form-control mb-2 custom-file-input"
                         [attr.accept] = "acceptFilesInput"
@@ -26,7 +26,7 @@
                         {{fileUploaded.length}} {{"global_selected-file-name" | translate}}
                     </label>
                 </div>
-                <div class="col-1">
+                <div *ngIf="isShowButton" class="col-1">
                     <button *ngIf="version == 'V1'" type="button" class="btn btn-info" (click)="handleExportExcelTemplateV1($event)" [title]="'global_export_excel_template' | translate">
                     <em class="mdi mdi-file-download"></em> 
                 </button>
