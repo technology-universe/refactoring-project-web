@@ -97,12 +97,12 @@ export class MapClusterService {
         );
       layerCodeOnDb = featureInSource?.getId()?.toString()?.split('.')?.[0];
     }
-
     const layer = this.layers.find((layer) => layer.codeOnDb === layerCodeOnDb);
-    const layerIcon = new Icon({
+    const layerIcon = layer?.icon ?? new Icon({
       src: layer.iconUrl,
       // scale: 0.08,
     });
+    if (layer) layer.icon = layerIcon;
 
     return new Style({
       geometry: clusterMember.getGeometry(),
