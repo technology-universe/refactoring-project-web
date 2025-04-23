@@ -1,160 +1,653 @@
-<div [ngClass]="{row: numberOfColumns > 1}">
-<ng-container *ngFor="let item of data | keyvalue: orderBySeqNumber">
-    <ng-container *ngIf="item.value && !item?.value?.parentMeasureCmbUI?.isMeasureUnit && item.value.componentUi">
-        <div [hidden]="!checkConstraintFieldByAnother(item.value.parentCode, item.value.parentCondition)" [ngClass]="{'pl-2': numberOfColumns > 1, 'pr-2': numberOfColumns > 1}" [class]="numberOfColumns > 1 ? 'col-' + (12 / numberOfColumns) : ''">
-            <div *ngIf="isCreatePage || (!isCreatePage && item.key.toLowerCase() !== 'code')" class="h-100 row popup-row align-items-center align-content-end">
-                <div class="w-100 p-1 pt-1" [ngClass]="{'col-3': numberOfColumns === 1}">
-                    <span class="popup-content-title font-weight-bold">{{item.value.name}}</span><span *ngIf="item.value.required === 1 || item.value.required === 3" class="text-danger"> *</span>: 
-                    <span *ngIf="item.value.componentUi ==='GeoPoint'" class="mdi mdi-map-marker-check text-info geo-point" (click)="onClick()" title="{{ 'global_locate-coord' | translate }}"></span>
-                </div>
-                <div class="w-100 p-1 {{ getUnitField(item.key) ? 'div-unit-field' : '' }}" [ngClass]="{'col-9': numberOfColumns === 1}" [class.input-container]="numberOfColumns > 1">
-                    <input *ngIf="item.value.componentUi ==='InputText' && item.value.type ==='string'" 
-                            [disabled]="isInputDisabled(item)"
-                            [disabled]="isInputDisabled(item)"
-                            [autofocus]="checkFirstInputKey(item.key)" [(ngModel)]="item.value.value" (ngModelChange)="onChangeInput(item)"
-                            class="form-control mb-2" type="text">      
-                            <input
-                            *ngIf="item.value.componentUi === 'InputText' && ['double', 'int', 'float', 'decimal'].includes(item.value.type)"
-                            [autofocus]="checkFirstInputKey(item.key)"
-                            [ngModel]="formatValue(item.value.value, item.value.type)"
-                            (ngModelChange)="updateValue(item, $event)"
-                            type="text"
-                            class="form-control mb-2"
-                            [mask]="['int', 'long'].includes(item.value.type) ? 'separator' : 'separator'"
-                            [thousandSeparator]="'.'"
-                            [decimalMarker]="','"
-                          />                          
-                    <textarea *ngIf="item.value.componentUi ==='TextArea'" [disabled]="isInputDisabled(item)"
-                            [autofocus]="checkFirstInputKey(item.key)" [(ngModel)]="item.value.value" (ngModelChange)="onChangeInput(item)"
-                            class="form-control mb-2" rows="4"></textarea>
-                    <input *ngIf="item.value.componentUi ==='TextView'" disabled="true"
-                            autofocus="false" [(ngModel)]="item.value.value"
-                            class="form-control mb-2" type="text">
-                    <ng-container *ngIf="item.value.componentUi ==='Calendar(Date)'">
-                        <input #datePicker
-                            [disabled]="isInputDisabled(item)"
-                            [max]="getMaxMinDateTime(item.value.maxDateTimeField)"
-                            [min]="getMaxMinDateTime(item.value.minDateTimeField)"
-                            [ngModel]="item.value.value"
-                            (ngModelChange)="onValidateDateTime(datePicker, item)"
-                            (blur)="onBlurValidateDateTime(datePicker, item)"
-                            type="date"
-                            (keydown)="$event.keyCode === 9 || isHGI"
-                            class="form-control mb-2 pt-0 pb-0">
-                        <div *ngIf="getInvalidErrorMessageDateTime(datePicker)" class="error-status">
-                            {{item.value.name}} {{getInvalidErrorMessageDateTime(datePicker)}}
-                        </div>
-                    </ng-container>
-                    <ng-container *ngIf="item.value.componentUi ==='Calendar(DateTime)'">
-                        <input #dateTimePicker
-                            [disabled]="isInputDisabled(item)"
-                            [max]="getMaxMinDateTime(item.value.maxDateTimeField)"
-                            [min]="getMaxMinDateTime(item.value.minDateTimeField)"
-                            [ngModel]="item.value.value"
-                            (ngModelChange)="onValidateDateTime(dateTimePicker, item)"
-                            (blur)="onBlurValidateDateTime(dateTimePicker, item)"
-                            type="datetime-local"
-                            (keydown)="$event.keyCode === 9 || isHGI"
-                            class="form-control mb-2 pt-0 pb-0">
-                            <div *ngIf="getInvalidErrorMessageDateTime(dateTimePicker)" class="error-status">
-                                {{item.value.name}} {{getInvalidErrorMessageDateTime(dateTimePicker)}}
-                            </div>
-                    </ng-container>
-                    <ng-container *ngIf="item.value.componentUi ==='Calendar(Time)'">
-                        <input #timePicker
-                            [disabled]="isInputDisabled(item)"
-                            [max]="getMaxMinDateTime(item.value.maxDateTimeField)"
-                            [min]="getMaxMinDateTime(item.value.minDateTimeField)"
-                            [ngModel]="item.value.value"
-                            (ngModelChange)="onValidateDateTime(timePicker, item)"
-                            (blur)="onBlurValidateDateTime(timePicker, item)"
-                            type="time"
-                            (keydown)="$event.keyCode === 9 || isHGI"
-                            class="form-control mb-2 pt-0 pb-0">
-                        <div *ngIf="getInvalidErrorMessageDateTime(timePicker)" class="error-status">
-                            {{item.value.name}} {{getInvalidErrorMessageDateTime(timePicker)}}
-                        </div>
-                    </ng-container>
-                    <div class="mb-2" *ngIf="item.value.componentUi ==='Combobox(SingleChoice)'"> 
-                        <auto-form-selectbox-w-search
-                            [disabled]="isReadOnly || isInputDisabled(item)"
-                            [apiUrl]="getApiUrlComponent(item)"
-                            [formData]="data"
-                            [field]="item.value"
-                            [parentCmbUI]="item.value.parentCmbUI"
-                            [currentValue]="item.value.value"
-                            [valueField]="item.value.valueField"
-                            [displayFields]="item.value.displayFields"
-                            [headerFields]="item.value.headerFields"
-                            (onSelect)="onSelect($event, item); onChangeSelectbox()">
-                        </auto-form-selectbox-w-search>
-                    </div>
-                    <div class="mb-2" *ngIf="item.value.componentUi ==='Combobox(MultiChoice)'"> 
-                        <auto-form-multi-choice 
-                            [disabled]="isInputDisabled(item)"
-                            [searchId]="'searchForSelectMultiChoice'"
-                            [apiUrl]="getApiUrlComponent(item)"
-                            [formData]="data"
-                            [parentCmbUI]="item.value.parentCmbUI"
-                            [currentValue]="item.value.value" 
-                            [valueField]="item.value.valueField"
-                            [filterFields]="item.value.filterFields"
-                            [displayFields]="item.value.displayFields"
-                            [headerFields]="item.value.headerFields"
-                            (onSelect)="item.value.value = $event; onChangeInput(item)">
-                        </auto-form-multi-choice>
-                    </div>
-                    <div *ngIf="item.value.componentUi ==='GeoPoint'" class="mb-2 geo-point-grid">
-                        <span class="popup-content-title font-weight-bold">{{ 'global_longitude' | translate }}: </span>
-                        <input [value]="item?.value?.value?.coordinates?.length ? item.value.value.coordinates[0] : ''"
-                                type="text"
-                                class="form-control mb-2 pt-0 pb-0"
-                                disabled="disabled">
-                        <span class="popup-content-title font-weight-bold">{{ 'global_latitude' | translate }}: </span>
-                        <input [value]="item?.value?.value?.coordinates?.length ? item.value.value.coordinates[1] : ''"
-                                type="text"
-                                class="form-control mb-2 pt-0 pb-0"
-                                disabled="disabled">
-                    </div>
-
-                    <div *ngIf="unitField" class="row unit-field">
-                      <div class="col-5 p-1">
-                          <span class="popup-content-title font-weight-bold">{{unitField.value.name}}</span><span *ngIf="unitField.value.required === 1 || unitField.value.required === 3" class="text-danger"> *</span>:
-                      </div>
-                      <div class="col-7 p-1">
-                          <div *ngIf="unitField.value.componentUi ==='Combobox(SingleChoice)'"> 
-                              <auto-form-selectbox-w-search
-                              [apiUrl]="unitField.value.apiUrl"
-                              [formData]="data"
-                              [field]="item.value"
-                              [parentCmbUI]="unitField.value.parentCmbUI"
-                              [currentValue]="unitField.value.value"
-                              [valueField]="item.value.valueField"
-                              [displayFields]="item.value.displayFields"
-                              [headerFields]="item.value.headerFields"
-                              (onSelect)="onSelectUnitField($event, getUnitField(item.key)); onChangeSelectbox()"></auto-form-selectbox-w-search>
-                          </div>
-                          <div *ngIf="unitField.value.componentUi ==='Combobox(MultiChoice)'"> 
-                              <auto-form-multi-choice 
-                                  [searchId]="'searchForSelectMultiChoice'"
-                                  [apiUrl]="unitField.value.apiUrl"
-                                  [currentValue]="unitField.value.value"
-                                  [valueField]="item.value.valueField"
-                                  [filterFields]="item.value.filterFields"
-                                  [displayFields]="item.value.displayFields"
-                                  [headerFields]="item.value.headerFields"
-                                  (onSelect)="onSelectUnitField($event, getUnitField(item.key)); onChangeInput(item)">
-                              </auto-form-multi-choice>
-                          </div>
-                      </div>
-                    </div>
-
-                    <div *ngIf="validate(item.value.regex, item.value.value, item.value.maxSize, item.value.minSize, item.value.maxValue, item.value.minValue)" class="error-status">
-                        {{item.value.name}} {{validate(item.value.regex, item.value.value, item.value.maxSize, item.value.minSize, item.value.maxValue, item.value.minValue)}}
-                    </div>
-                </div>
+<div *ngIf="numberOfColumns == 1" [ngClass]="{ row: numberOfColumns > 1 }">
+  <ng-container *ngFor="let item of data | keyvalue : orderBySeqNumber">
+    <ng-container
+      *ngIf="
+        item.value &&
+        !item?.value?.parentMeasureCmbUI?.isMeasureUnit &&
+        item.value.componentUi
+      "
+    >
+      <div
+        [hidden]="
+          !checkConstraintFieldByAnother(
+            item.value.parentCode,
+            item.value.parentCondition
+          )
+        "
+        [ngClass]="{ 'pl-2': numberOfColumns > 1, 'pr-2': numberOfColumns > 1 }"
+        [class]="numberOfColumns > 1 ? 'col-' + 12 / numberOfColumns : ''"
+      >
+        <div
+          *ngIf="
+            isCreatePage || (!isCreatePage && item.key.toLowerCase() !== 'code')
+          "
+          class="h-100 row popup-row align-items-center align-content-end"
+        >
+          <div
+            class="w-100 p-1 pt-1"
+            [ngClass]="{ 'col-3': numberOfColumns === 1 }"
+          >
+            <span class="popup-content-title font-weight-bold">{{
+              item.value.name
+            }}</span
+            ><span
+              *ngIf="item.value.required === 1 || item.value.required === 3"
+              class="text-danger"
+            >
+              *</span
+            >:
+            <span
+              *ngIf="item.value.componentUi === 'GeoPoint'"
+              class="mdi mdi-map-marker-check text-info geo-point"
+              (click)="onClick()"
+              title="{{ 'global_locate-coord' | translate }}"
+            ></span>
+          </div>
+          <div
+            class="w-100 p-1 {{
+              getUnitField(item.key) ? 'div-unit-field' : ''
+            }}"
+            [ngClass]="{ 'col-9': numberOfColumns === 1 }"
+            [class.input-container]="numberOfColumns > 1"
+          >
+            <input
+              *ngIf="
+                item.value.componentUi === 'InputText' &&
+                item.value.type === 'string'
+              "
+              [disabled]="isInputDisabled(item)"
+              [disabled]="isInputDisabled(item)"
+              [autofocus]="checkFirstInputKey(item.key)"
+              [(ngModel)]="item.value.value"
+              (ngModelChange)="onChangeInput(item)"
+              class="form-control mb-2"
+              type="text"
+            />
+            <input
+              *ngIf="
+                item.value.componentUi === 'InputText' &&
+                ['double', 'int', 'float', 'decimal'].includes(item.value.type)
+              "
+              [autofocus]="checkFirstInputKey(item.key)"
+              [ngModel]="formatValue(item.value.value, item.value.type)"
+              (ngModelChange)="updateValue(item, $event)"
+              type="text"
+              class="form-control mb-2"
+              [mask]="
+                ['int', 'long'].includes(item.value.type)
+                  ? 'separator'
+                  : 'separator'
+              "
+              [thousandSeparator]="'.'"
+              [decimalMarker]="','"
+            />
+            <textarea
+              *ngIf="item.value.componentUi === 'TextArea'"
+              [disabled]="isInputDisabled(item)"
+              [autofocus]="checkFirstInputKey(item.key)"
+              [(ngModel)]="item.value.value"
+              (ngModelChange)="onChangeInput(item)"
+              class="form-control mb-2"
+              rows="4"
+            ></textarea>
+            <input
+              *ngIf="item.value.componentUi === 'TextView'"
+              disabled="true"
+              autofocus="false"
+              [(ngModel)]="item.value.value"
+              class="form-control mb-2"
+              type="text"
+            />
+            <ng-container *ngIf="item.value.componentUi === 'Calendar(Date)'">
+              <input
+                #datePicker
+                [disabled]="isInputDisabled(item)"
+                [max]="getMaxMinDateTime(item.value.maxDateTimeField)"
+                [min]="getMaxMinDateTime(item.value.minDateTimeField)"
+                [ngModel]="item.value.value"
+                (ngModelChange)="onValidateDateTime(datePicker, item)"
+                (blur)="onBlurValidateDateTime(datePicker, item)"
+                type="date"
+                (keydown)="($event.keyCode === 9 || isHGI)"
+                class="form-control mb-2 pt-0 pb-0"
+              />
+              <div
+                *ngIf="getInvalidErrorMessageDateTime(datePicker)"
+                class="error-status"
+              >
+                {{ item.value.name }}
+                {{ getInvalidErrorMessageDateTime(datePicker) }}
+              </div>
+            </ng-container>
+            <ng-container
+              *ngIf="item.value.componentUi === 'Calendar(DateTime)'"
+            >
+              <input
+                #dateTimePicker
+                [disabled]="isInputDisabled(item)"
+                [max]="getMaxMinDateTime(item.value.maxDateTimeField)"
+                [min]="getMaxMinDateTime(item.value.minDateTimeField)"
+                [ngModel]="item.value.value"
+                (ngModelChange)="onValidateDateTime(dateTimePicker, item)"
+                (blur)="onBlurValidateDateTime(dateTimePicker, item)"
+                type="datetime-local"
+                (keydown)="($event.keyCode === 9 || isHGI)"
+                class="form-control mb-2 pt-0 pb-0"
+              />
+              <div
+                *ngIf="getInvalidErrorMessageDateTime(dateTimePicker)"
+                class="error-status"
+              >
+                {{ item.value.name }}
+                {{ getInvalidErrorMessageDateTime(dateTimePicker) }}
+              </div>
+            </ng-container>
+            <ng-container *ngIf="item.value.componentUi === 'Calendar(Time)'">
+              <input
+                #timePicker
+                [disabled]="isInputDisabled(item)"
+                [max]="getMaxMinDateTime(item.value.maxDateTimeField)"
+                [min]="getMaxMinDateTime(item.value.minDateTimeField)"
+                [ngModel]="item.value.value"
+                (ngModelChange)="onValidateDateTime(timePicker, item)"
+                (blur)="onBlurValidateDateTime(timePicker, item)"
+                type="time"
+                (keydown)="($event.keyCode === 9 || isHGI)"
+                class="form-control mb-2 pt-0 pb-0"
+              />
+              <div
+                *ngIf="getInvalidErrorMessageDateTime(timePicker)"
+                class="error-status"
+              >
+                {{ item.value.name }}
+                {{ getInvalidErrorMessageDateTime(timePicker) }}
+              </div>
+            </ng-container>
+            <div
+              class="mb-2"
+              *ngIf="item.value.componentUi === 'Combobox(SingleChoice)'"
+            >
+              <auto-form-selectbox-w-search
+                [disabled]="isReadOnly || isInputDisabled(item)"
+                [apiUrl]="getApiUrlComponent(item)"
+                [formData]="data"
+                [field]="item.value"
+                [parentCmbUI]="item.value.parentCmbUI"
+                [currentValue]="item.value.value"
+                [valueField]="item.value.valueField"
+                [displayFields]="item.value.displayFields"
+                [headerFields]="item.value.headerFields"
+                (onSelect)="onSelect($event, item); onChangeSelectbox()"
+              >
+              </auto-form-selectbox-w-search>
             </div>
+            <div
+              class="mb-2"
+              *ngIf="item.value.componentUi === 'Combobox(MultiChoice)'"
+            >
+              <auto-form-multi-choice
+                [disabled]="isInputDisabled(item)"
+                [searchId]="'searchForSelectMultiChoice'"
+                [apiUrl]="getApiUrlComponent(item)"
+                [formData]="data"
+                [parentCmbUI]="item.value.parentCmbUI"
+                [currentValue]="item.value.value"
+                [valueField]="item.value.valueField"
+                [filterFields]="item.value.filterFields"
+                [displayFields]="item.value.displayFields"
+                [headerFields]="item.value.headerFields"
+                (onSelect)="item.value.value = $event; onChangeInput(item)"
+              >
+              </auto-form-multi-choice>
+            </div>
+            <div
+              *ngIf="item.value.componentUi === 'GeoPoint'"
+              class="mb-2 geo-point-grid"
+            >
+              <span class="popup-content-title font-weight-bold"
+                >{{ "global_longitude" | translate }}:
+              </span>
+              <input
+                [value]="
+                  item?.value?.value?.coordinates?.length
+                    ? item.value.value.coordinates[0]
+                    : ''
+                "
+                type="text"
+                class="form-control mb-2 pt-0 pb-0"
+                disabled="disabled"
+              />
+              <span class="popup-content-title font-weight-bold"
+                >{{ "global_latitude" | translate }}:
+              </span>
+              <input
+                [value]="
+                  item?.value?.value?.coordinates?.length
+                    ? item.value.value.coordinates[1]
+                    : ''
+                "
+                type="text"
+                class="form-control mb-2 pt-0 pb-0"
+                disabled="disabled"
+              />
+            </div>
+
+            <div *ngIf="unitField" class="row unit-field">
+              <div class="col-5 p-1">
+                <span class="popup-content-title font-weight-bold">{{
+                  unitField.value.name
+                }}</span
+                ><span
+                  *ngIf="
+                    unitField.value.required === 1 ||
+                    unitField.value.required === 3
+                  "
+                  class="text-danger"
+                >
+                  *</span
+                >:
+              </div>
+              <div class="col-7 p-1">
+                <div
+                  *ngIf="
+                    unitField.value.componentUi === 'Combobox(SingleChoice)'
+                  "
+                >
+                  <auto-form-selectbox-w-search
+                    [apiUrl]="unitField.value.apiUrl"
+                    [formData]="data"
+                    [field]="item.value"
+                    [parentCmbUI]="unitField.value.parentCmbUI"
+                    [currentValue]="unitField.value.value"
+                    [valueField]="item.value.valueField"
+                    [displayFields]="item.value.displayFields"
+                    [headerFields]="item.value.headerFields"
+                    (onSelect)="
+                      onSelectUnitField($event, getUnitField(item.key));
+                      onChangeSelectbox()
+                    "
+                  ></auto-form-selectbox-w-search>
+                </div>
+                <div
+                  *ngIf="
+                    unitField.value.componentUi === 'Combobox(MultiChoice)'
+                  "
+                >
+                  <auto-form-multi-choice
+                    [searchId]="'searchForSelectMultiChoice'"
+                    [apiUrl]="unitField.value.apiUrl"
+                    [currentValue]="unitField.value.value"
+                    [valueField]="item.value.valueField"
+                    [filterFields]="item.value.filterFields"
+                    [displayFields]="item.value.displayFields"
+                    [headerFields]="item.value.headerFields"
+                    (onSelect)="
+                      onSelectUnitField($event, getUnitField(item.key));
+                      onChangeInput(item)
+                    "
+                  >
+                  </auto-form-multi-choice>
+                </div>
+              </div>
+            </div>
+
+            <div
+              *ngIf="
+                validate(
+                  item.value.regex,
+                  item.value.value,
+                  item.value.maxSize,
+                  item.value.minSize,
+                  item.value.maxValue,
+                  item.value.minValue
+                )
+              "
+              class="error-status"
+            >
+              {{ item.value.name }}
+              {{
+                validate(
+                  item.value.regex,
+                  item.value.value,
+                  item.value.maxSize,
+                  item.value.minSize,
+                  item.value.maxValue,
+                  item.value.minValue
+                )
+              }}
+            </div>
+          </div>
         </div>
+      </div>
     </ng-container>
-</ng-container>
+  </ng-container>
+</div>
+<div
+  *ngIf="numberOfColumns > 1"
+  [ngClass]="{ 'multi-col-row': numberOfColumns > 1 }"
+>
+  <ng-container *ngFor="let item of data | keyvalue : orderBySeqNumber">
+    <ng-container
+      *ngIf="
+        item.value &&
+        !item?.value?.parentMeasureCmbUI?.isMeasureUnit &&
+        item.value.componentUi
+      "
+    >
+      <div
+        [hidden]="
+          !checkConstraintFieldByAnother(
+            item.value.parentCode,
+            item.value.parentCondition
+          )
+        "
+        [ngClass]="{
+          'pl-2': numberOfColumns > 1,
+          'pr-2': numberOfColumns > 1
+        }"
+        [class]="
+          'mb-3 ' + (numberOfColumns > 1 ? 'col-' + 12 / numberOfColumns : '')
+        "
+      >
+        <div
+          *ngIf="
+            isCreatePage || (!isCreatePage && item.key.toLowerCase() !== 'code')
+          "
+        >
+          <label
+            [title]="item.value.name"
+            class="w-100 font-weight-bold multi-col-label"
+          >
+            {{ item.value.name }}
+            <span
+              *ngIf="item.value.required === 1 || item.value.required === 3"
+              class="text-danger"
+            >
+              *
+            </span>
+            <span
+              *ngIf="item.value.componentUi === 'GeoPoint'"
+              class="mdi mdi-map-marker-check text-info geo-point"
+              (click)="onClick()"
+              title="{{ 'global_locate-coord' | translate }}"
+            ></span>
+          </label>
+
+          <!-- INPUT AREA -->
+          <div
+            [ngClass]="getUnitField(item.key) ? 'div-unit-field' : ''"
+          >
+            <input
+              *ngIf="
+                item.value.componentUi === 'InputText' &&
+                item.value.type === 'string'
+              "
+              [disabled]="isInputDisabled(item)"
+              [autofocus]="checkFirstInputKey(item.key)"
+              [(ngModel)]="item.value.value"
+              (ngModelChange)="onChangeInput(item)"
+              class="form-control mb-2"
+              type="text"
+            />
+            <input
+              *ngIf="
+                item.value.componentUi === 'InputText' &&
+                ['double', 'int', 'float', 'decimal'].includes(item.value.type)
+              "
+              [autofocus]="checkFirstInputKey(item.key)"
+              [ngModel]="formatValue(item.value.value, item.value.type)"
+              (ngModelChange)="updateValue(item, $event)"
+              type="text"
+              class="form-control mb-2"
+              [mask]="
+                ['int', 'long'].includes(item.value.type)
+                  ? 'separator'
+                  : 'separator'
+              "
+              [thousandSeparator]="'.'"
+              [decimalMarker]="','"
+            />
+            <textarea
+              *ngIf="item.value.componentUi === 'TextArea'"
+              [disabled]="isInputDisabled(item)"
+              [autofocus]="checkFirstInputKey(item.key)"
+              [(ngModel)]="item.value.value"
+              (ngModelChange)="onChangeInput(item)"
+              class="form-control textarea mb-2"
+              rows="4"
+            ></textarea>
+            <input
+              *ngIf="item.value.componentUi === 'TextView'"
+              disabled="true"
+              autofocus="false"
+              [(ngModel)]="item.value.value"
+              class="form-control mb-2"
+              type="text"
+            />
+            <ng-container *ngIf="item.value.componentUi === 'Calendar(Date)'">
+              <input
+                #datePicker
+                [disabled]="isInputDisabled(item)"
+                [max]="getMaxMinDateTime(item.value.maxDateTimeField)"
+                [min]="getMaxMinDateTime(item.value.minDateTimeField)"
+                [ngModel]="item.value.value"
+                (ngModelChange)="onValidateDateTime(datePicker, item)"
+                (blur)="onBlurValidateDateTime(datePicker, item)"
+                type="date"
+                (keydown)="($event.keyCode === 9 || isHGI)"
+                class="form-control mb-2 pt-0 pb-0"
+              />
+              <div
+                *ngIf="getInvalidErrorMessageDateTime(datePicker)"
+                class="error-status"
+              >
+                {{ item.value.name }}
+                {{ getInvalidErrorMessageDateTime(datePicker) }}
+              </div>
+            </ng-container>
+            <ng-container
+              *ngIf="item.value.componentUi === 'Calendar(DateTime)'"
+            >
+              <input
+                #dateTimePicker
+                [disabled]="isInputDisabled(item)"
+                [max]="getMaxMinDateTime(item.value.maxDateTimeField)"
+                [min]="getMaxMinDateTime(item.value.minDateTimeField)"
+                [ngModel]="item.value.value"
+                (ngModelChange)="onValidateDateTime(dateTimePicker, item)"
+                (blur)="onBlurValidateDateTime(dateTimePicker, item)"
+                type="datetime-local"
+                (keydown)="($event.keyCode === 9 || isHGI)"
+                class="form-control mb-2 pt-0 pb-0"
+              />
+              <div
+                *ngIf="getInvalidErrorMessageDateTime(dateTimePicker)"
+                class="error-status"
+              >
+                {{ item.value.name }}
+                {{ getInvalidErrorMessageDateTime(dateTimePicker) }}
+              </div>
+            </ng-container>
+            <ng-container *ngIf="item.value.componentUi === 'Calendar(Time)'">
+              <input
+                #timePicker
+                [disabled]="isInputDisabled(item)"
+                [max]="getMaxMinDateTime(item.value.maxDateTimeField)"
+                [min]="getMaxMinDateTime(item.value.minDateTimeField)"
+                [ngModel]="item.value.value"
+                (ngModelChange)="onValidateDateTime(timePicker, item)"
+                (blur)="onBlurValidateDateTime(timePicker, item)"
+                type="time"
+                (keydown)="($event.keyCode === 9 || isHGI)"
+                class="form-control mb-2 pt-0 pb-0"
+              />
+              <div
+                *ngIf="getInvalidErrorMessageDateTime(timePicker)"
+                class="error-status"
+              >
+                {{ item.value.name }}
+                {{ getInvalidErrorMessageDateTime(timePicker) }}
+              </div>
+            </ng-container>
+            <div
+              class="mb-2"
+              *ngIf="item.value.componentUi === 'Combobox(SingleChoice)'"
+            >
+              <auto-form-selectbox-w-search
+                [disabled]="isReadOnly || isInputDisabled(item)"
+                [apiUrl]="getApiUrlComponent(item)"
+                [formData]="data"
+                [field]="item.value"
+                [parentCmbUI]="item.value.parentCmbUI"
+                [currentValue]="item.value.value"
+                [valueField]="item.value.valueField"
+                [displayFields]="item.value.displayFields"
+                [headerFields]="item.value.headerFields"
+                (onSelect)="onSelect($event, item); onChangeSelectbox()"
+              >
+              </auto-form-selectbox-w-search>
+            </div>
+            <div
+              class="mb-2"
+              *ngIf="item.value.componentUi === 'Combobox(MultiChoice)'"
+            >
+              <auto-form-multi-choice
+                [disabled]="isInputDisabled(item)"
+                [searchId]="'searchForSelectMultiChoice'"
+                [apiUrl]="getApiUrlComponent(item)"
+                [formData]="data"
+                [parentCmbUI]="item.value.parentCmbUI"
+                [currentValue]="item.value.value"
+                [valueField]="item.value.valueField"
+                [filterFields]="item.value.filterFields"
+                [displayFields]="item.value.displayFields"
+                [headerFields]="item.value.headerFields"
+                (onSelect)="item.value.value = $event; onChangeInput(item)"
+              >
+              </auto-form-multi-choice>
+            </div>
+            <div
+              *ngIf="item.value.componentUi === 'GeoPoint'"
+              class="mb-2 geo-point-grid"
+            >
+              <span
+                class="single-col-label popup-content-title font-weight-bold"
+                >{{ "global_longitude" | translate }}:
+              </span>
+              <input
+                [value]="
+                  item?.value?.value?.coordinates?.length
+                    ? item.value.value.coordinates[0]
+                    : ''
+                "
+                type="text"
+                class="form-control mb-2 pt-0 pb-0"
+                disabled="disabled"
+              />
+              <span
+                class="single-col-label popup-content-title font-weight-bold"
+                >{{ "global_latitude" | translate }}:
+              </span>
+              <input
+                [value]="
+                  item?.value?.value?.coordinates?.length
+                    ? item.value.value.coordinates[1]
+                    : ''
+                "
+                type="text"
+                class="form-control mb-2 pt-0 pb-0"
+                disabled="disabled"
+              />
+            </div>
+
+            <div *ngIf="unitField" class="multi-col-row multi-col-unit-field">
+              <div class="col-5 p-1">
+                <span
+                  class="single-col-label popup-content-title font-weight-bold"
+                  >{{ unitField.value.name }}</span
+                ><span
+                  *ngIf="
+                    unitField.value.required === 1 ||
+                    unitField.value.required === 3
+                  "
+                  class="text-danger"
+                >
+                  *</span
+                >:
+              </div>
+              <div class="col-7 p-1">
+                <div
+                  *ngIf="
+                    unitField.value.componentUi === 'Combobox(SingleChoice)'
+                  "
+                >
+                  <auto-form-selectbox-w-search
+                    [apiUrl]="unitField.value.apiUrl"
+                    [formData]="data"
+                    [field]="item.value"
+                    [parentCmbUI]="unitField.value.parentCmbUI"
+                    [currentValue]="unitField.value.value"
+                    [valueField]="item.value.valueField"
+                    [displayFields]="item.value.displayFields"
+                    [headerFields]="item.value.headerFields"
+                    (onSelect)="
+                      onSelectUnitField($event, getUnitField(item.key));
+                      onChangeSelectbox()
+                    "
+                  ></auto-form-selectbox-w-search>
+                </div>
+                <div
+                  *ngIf="
+                    unitField.value.componentUi === 'Combobox(MultiChoice)'
+                  "
+                >
+                  <auto-form-multi-choice
+                    [searchId]="'searchForSelectMultiChoice'"
+                    [apiUrl]="unitField.value.apiUrl"
+                    [currentValue]="unitField.value.value"
+                    [valueField]="item.value.valueField"
+                    [filterFields]="item.value.filterFields"
+                    [displayFields]="item.value.displayFields"
+                    [headerFields]="item.value.headerFields"
+                    (onSelect)="
+                      onSelectUnitField($event, getUnitField(item.key));
+                      onChangeInput(item)
+                    "
+                  >
+                  </auto-form-multi-choice>
+                </div>
+              </div>
+            </div>
+
+            <!-- Validation Error -->
+            <div
+              *ngIf="
+                validate(
+                  item.value.regex,
+                  item.value.value,
+                  item.value.maxSize,
+                  item.value.minSize,
+                  item.value.maxValue,
+                  item.value.minValue
+                )
+              "
+              class="multi-col-error-status"
+            >
+              {{ item.value.name }}
+              {{
+                validate(
+                  item.value.regex,
+                  item.value.value,
+                  item.value.maxSize,
+                  item.value.minSize,
+                  item.value.maxValue,
+                  item.value.minValue
+                )
+              }}
+            </div>
+          </div>
+        </div>
+      </div>
+    </ng-container>
+  </ng-container>
 </div>

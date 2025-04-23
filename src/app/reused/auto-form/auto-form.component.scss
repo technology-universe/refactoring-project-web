@@ -76,3 +76,84 @@
   display: flex !important;
   flex-wrap: wrap !important;
 }
+
+.multi-col-label {
+  font-size: 0.8rem !important;
+  font-weight: 600 !important;
+  display: -webkit-box !important;
+  -webkit-box-orient: vertical !important;
+  -webkit-line-clamp: 3 !important;
+  line-height: 1.2 !important;
+  height: 43px !important; 
+  overflow: hidden !important;
+  text-overflow: ellipsis !important;
+  white-space: normal !important; 
+}
+
+.multi-col-label > span {
+  display: inline-block !important;
+}
+
+.multi-col-unit-field {
+  display: block !important;
+  margin-top: 10px !important;
+}
+
+.multi-col-geo-point-grid {
+  display: grid !important;
+  grid-template-columns: 2fr 8fr !important;
+}
+
+.multi-col-geo-point-grid > span {
+  display: inline-flex !important;
+  align-items: center !important;
+  margin-bottom: 0.5rem !important;
+  align-content: center !important;
+}
+
+.multi-col-geo-point-icon {
+  font-size: 1.8rem !important;
+  cursor: pointer !important;
+}
+
+.multi-col-form-control {
+  border-color: darkgray !important;
+  height: 38px !important;
+}
+
+.multi-col-textarea {
+  height: auto !important;
+  min-height: 100px !important;
+}
+
+.multi-col-error-status {
+  font-size: 0.725rem !important;
+  color: red !important;
+  min-height: 20px !important;
+  margin-top: 5px !important;
+  margin-bottom: 5px !important;
+  word-wrap: break-word !important;
+}
+
+.multi-col-row {
+  display: flex !important;
+  flex-wrap: wrap !important;
+  align-items: stretch !important;
+}
+
+.multi-col-item[class*="col-"] {
+  display: flex !important;
+  flex-direction: column !important;
+  min-height: 100px !important;
+  height: 100% !important;
+}
+
+@media (min-width: 768px) {
+  .multi-col-item.col-4,
+  .multi-col-item.col-3,
+  .multi-col-item.col-2,
+  .multi-col-item.col-1 {
+    height: 100% !important;
+    min-height: 120px !important;
+  }
+}
