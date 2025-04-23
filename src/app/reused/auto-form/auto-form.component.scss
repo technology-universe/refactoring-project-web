@@ -1,28 +1,24 @@
-.popup-content-title {
+label {
   font-size: 0.8rem !important;
   font-weight: 600 !important;
+  display: -webkit-box !important;
+  -webkit-box-orient: vertical !important;
+  -webkit-line-clamp: 3 !important;
+  line-height: 1.2 !important;
+  height: 43px !important; 
+  overflow: hidden !important;
+  text-overflow: ellipsis !important;
+  white-space: normal !important; 
 }
 
-.popup-row {
-  margin-left: 0.5rem !important;
-  min-height: 30px !important;
-  display: flex !important; 
-  align-items: stretch !important;
-  margin-bottom: 10px !important; 
+
+label > span {
+  display: inline-block !important;
 }
 
 .div-unit-field {
-  display: grid !important;
-  grid-template-columns: 4fr 8fr !important;
-}
-
-.div-unit-field .unit-field {
-  display: inline-flex !important;
-  align-items: stretch !important;
-}
-
-.div-unit-field .unit-field .col-5.p-1 {
-  text-align: end !important;
+  display: block !important;
+  margin-top: 10px !important;
 }
 
 .geo-point-grid {
@@ -34,7 +30,7 @@
   display: inline-flex !important;
   align-items: center !important;
   margin-bottom: 0.5rem !important;
-  justify-content: center !important;
+  align-content: center !important;
 }
 
 .geo-point {
@@ -44,35 +40,45 @@
 
 .form-control {
   border-color: darkgray !important;
+  height: 38px !important;
 }
 
-.input-container {
-  display: flex !important;
-  flex-direction: column !important;
-  height: 58% !important;
+textarea.form-control {
+  height: auto !important;
+  min-height: 100px !important;
 }
 
-.input-container .form-control {
-  flex: 0 0 auto !important;
-}
-
-.input-container .error-status {
-  font-size: 0.875rem !important;
+.error-status {
+  font-size: 0.725rem !important;
   color: red !important;
-  min-height: 60px !important; 
-  margin-top: 5px !important; 
-  margin-bottom: 5px !important; 
-  word-wrap: break-word !important; 
-  flex: 1 !important; 
+  min-height: 20px !important;
+  margin-top: 5px !important;
+  margin-bottom: 5px !important;
+  word-wrap: break-word !important;
 }
 
 .modal-body {
-  max-height: 70vh !important; 
-  overflow-y: auto !important; 
-  padding: 1rem !important; 
+  max-height: 70vh !important;
+  overflow-y: auto !important;
+  padding: 1rem !important;
 }
 
 .row {
   display: flex !important;
   flex-wrap: wrap !important;
+  align-items: stretch !important;
+}
+
+[class*="col-"] {
+  display: flex !important;
+  flex-direction: column !important;
+  min-height: 100px !important;
+  height: 100% !important;
+}
+
+@media (min-width: 768px) {
+  .col-4, .col-3, .col-2, .col-1 {
+    height: 100% !important;
+    min-height: 120px !important;
+  }
 }
