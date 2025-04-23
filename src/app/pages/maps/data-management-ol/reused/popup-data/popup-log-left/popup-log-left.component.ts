@@ -725,6 +725,8 @@ export class PopupLogLeftComponent implements OnInit, OnChanges {
     this.isHiddenPopup = true;
     // this.pubSubService.onClosedPopupData();
     // this._popupExtend.close();
+    this.filterForm.reset();
+    this.hasValueFilter = false;
     this.popupService.closePopup('popup-log-left');
     this.onClose.emit();
   }
