@@ -85,7 +85,7 @@
                             <i class="pi pi-times"></i>
                           </button>
                         </div>
-                      </ng-template> 
+                      </ng-template>
                     </p-calendar>
 
                     <label for="calendar">Từ - đến</label>
@@ -93,7 +93,7 @@
                 </div>
 
                 <div class="p-field p-col-12 p-2 pt-4 text-center">
-                  <button
+                  <!-- <button
                     pButton
                     pRipple
                     type="button"
@@ -103,7 +103,7 @@
                     pTooltip="Xuất Excel"
                     [tooltipPosition]="'bottom'"
                     (click)="handleExportExcel($event)"
-                  ></button>
+                  ></button> -->
                   <button
                     pButton
                     pRipple
@@ -207,6 +207,14 @@
   </div>
   <div class="card-footer text-right" [hidden]="_isMinimizePopup">
     <div class="btn-action-group">
+      <button
+        type="button"
+        class="btn-action-popup text-success"
+        (click)="handleExportExcel($event)"
+        title="{{ 'global_excel' | translate }}"
+      >
+        <em class="mdi mdi-file-excel"></em>
+      </button>
       <button
         type="button"
         class="btn-action-popup text-dark"
