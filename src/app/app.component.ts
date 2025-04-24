@@ -29,8 +29,10 @@ export class AppComponent implements OnInit {
         chatbotAIBtn.hidden = !this._authService.isLoginUser();
 
         if (!chatbotAIBtn.hidden) {
-          if (!chatbotAIBtn.style.bottom)
-            chatbotAIBtn.style.cssText += 'bottom: 35px !important;';
+          chatbotAIBtn.style.cssText +=
+            event.urlAfterRedirects === '/data-management/maps'
+              ? 'bottom: 35px !important;'
+              : 'bottom: 12px !important;';
           if (!chatbotAIBtn.style.right)
             chatbotAIBtn.style.cssText += 'right: 20px !important;';
         }
