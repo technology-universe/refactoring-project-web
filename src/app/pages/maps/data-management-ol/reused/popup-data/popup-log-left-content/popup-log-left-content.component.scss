@@ -10,6 +10,14 @@
     font-weight: 600;
   }
 
+  .p-fieldset-legend {
+    width: 100%;
+
+    & > a {
+      justify-content: flex-start;
+    }
+  }
+  
   .p-tag-icon {
     margin-right: 0rem !important;
   }
