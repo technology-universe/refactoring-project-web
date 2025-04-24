@@ -1,18 +1,23 @@
 <p-timeline [value]="dataLog" align="left" styleClass="customized-timeline">
   <ng-template pTemplate="marker" let-event>
-    <p-tag
-      [severity]="event.actionSeverity"
-      [icon]="
-        event.Action === 'DELETE'
-          ? 'pi pi-trash'
-          : event.Action === 'INSERT'
-          ? 'pi pi-plus'
-          : event.Action === 'UPDATE'
-          ? 'pi pi-pencil'
-          : 'pi pi-question'
-      "
-      [rounded]="true"
-    ></p-tag>
+    <p-chip
+      severity="secondary"
+      [label]="event.seq"
+    >
+      <p-tag
+        [severity]="event.actionSeverity"
+        [icon]="
+          event.Action === 'DELETE'
+            ? 'pi pi-trash'
+            : event.Action === 'INSERT'
+            ? 'pi pi-plus'
+            : event.Action === 'UPDATE'
+            ? 'pi pi-pencil'
+            : 'pi pi-question'
+        "
+        [rounded]="true"
+      ></p-tag>
+    </p-chip>
   </ng-template>
   <ng-template pTemplate="content" let-data>
     <p-fieldset

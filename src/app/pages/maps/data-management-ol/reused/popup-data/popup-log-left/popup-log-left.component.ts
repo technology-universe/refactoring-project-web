@@ -593,8 +593,9 @@ export class PopupLogLeftComponent implements OnInit, OnChanges {
         this.pagination = response.pagination;
         this.pageIndex = this.pagination.currentPage;
         this.fields = response.fields;
-        const newDataLog = response.data.map((item) => ({
+        const newDataLog = response.data.map((item, index) => ({
           ...item,
+          seq: (this.pageIndex - 1) * this.pageSize + index + 1,
           tableLabel: this.currentLayer.name,
           actionLabel: this.listActionType?.find(
             (actionType) => item.Action === actionType.code

@@ -3,6 +3,13 @@
 @import '../../../../../../../../node_modules/primeicons/primeicons.css';
 
 .customized-timeline {
+  .p-chip {
+    flex-direction: column;
+    padding: 4px;
+    font-size: 0.875rem;
+    font-weight: 600;
+  }
+
   .p-tag-icon {
     margin-right: 0rem !important;
   }
