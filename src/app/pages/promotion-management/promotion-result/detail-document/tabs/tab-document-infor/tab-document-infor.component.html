@@ -43,7 +43,7 @@
 </div>
 
 <file-upload-modal #fileProcessingModal [fileTypeCode]="docFileType" [files]="fileUploadProcessing" [fileData]="fileUploadedProcessing"
-    (submit)="updateFileProcessing($event)"></file-upload-modal>
+    (submit)="updateFileProcessing($event)" [isShowButton] = "false"></file-upload-modal>
 
 <file-upload-modal #fileSignatureModal [fileTypeCode]="docFileType" [files]="fileUploadSignature" [fileData]="fileUploadedSignature"
-    (submit)="updateFileSignature($event)"></file-upload-modal>
+    (submit)="updateFileSignature($event)" [isShowButton] = "false"></file-upload-modal>

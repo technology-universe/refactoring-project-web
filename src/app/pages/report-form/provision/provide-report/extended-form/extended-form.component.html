@@ -118,11 +118,11 @@
 </div>
 
 <file-upload-modal #fileInfoScanChild [isViewer]="isViewerStatus" [fileTypeCode]="reportFileType" [type]="'pdf'" [files]="fileScanUpload" [fileData]="fileScanUploaded" [multiple]="false"
-    (submit)="submitUpdateScanURL($event)">
+    (submit)="submitUpdateScanURL($event)" [isShowButton] = "false">
 </file-upload-modal>
 
 <file-upload-modal #fileInfoPdfChild [isViewer]="isViewerStatus" [fileTypeCode]="reportFileType" [type]="'pdf'" [files]="filePDFUpload" [fileData]="filePDFUploaded" [multiple]="false"
-    (submit)="submitUpdatePdfURL($event)">
+    (submit)="submitUpdatePdfURL($event)" [isShowButton] = "false">
 </file-upload-modal>
 
 
