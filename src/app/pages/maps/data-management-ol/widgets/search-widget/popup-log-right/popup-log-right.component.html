@@ -211,6 +211,25 @@
         [fields]="fields"
         (onMoveToCoordinates)="onMoveToCoordinates.emit($event)"
       ></popup-log-right-content>
+      <p-divider *ngIf="!pagination?.hasNextPage" align="center">
+        <em class="pi pi-check-circle"></em>
+        Hoàn thành tải tất cả dữ liệu
+      </p-divider>
+      <p-scrollTop
+        target="parent"
+        styleClass="custom-scrolltop"
+        [threshold]="100"
+        icon="pi pi-arrow-up"
+        [style]="{
+          scale: '0.5',
+          position: 'absolute',
+          bottom: pagination?.hasNextPage ? '110px' : '65px',
+          right: '12px'
+        }"
+      ></p-scrollTop>
+    </div>
+    <div *ngIf="pagination?.hasNextPage" class="scroll-down-container">
+      <scroll-down></scroll-down>
     </div>
   </div>
   <div class="card-footer text-right" [hidden]="_isMinimizePopup">
