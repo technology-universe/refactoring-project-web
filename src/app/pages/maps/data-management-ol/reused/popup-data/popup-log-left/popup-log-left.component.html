@@ -87,7 +87,7 @@
                             <i class="pi pi-times"></i>
                           </button>
                         </div>
-                      </ng-template>                    
+                      </ng-template>
                     </p-calendar>
 
                     <label for="calendar">Từ - đến</label>
@@ -147,6 +147,14 @@
       </div>
       <div class="col-8 pt-1 text-center" (click)="handleHeaderClick()">
         <strong>{{ title }}</strong>
+        <p-chip
+          [style]="{ 'font-size': '0.875rem', 'font-weight': '600' }"
+          [label]="
+            (dataLog?.length ? dataLog?.length : 0) +
+            '/' +
+            (pagination?.totalRecords ? pagination?.totalRecords : 0)
+          "
+        ></p-chip>
       </div>
       <div class="col-2">
         <button
