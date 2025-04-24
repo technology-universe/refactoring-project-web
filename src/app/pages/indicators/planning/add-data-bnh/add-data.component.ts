@@ -70,6 +70,8 @@ export class AddDataComponent implements OnInit {
   fileUpload: File[] = [];
   fileUploaded: FilesUploadModelV2[] = [];
   excelFileData: any;
+  version: string = "V3";
+
 
   constructor(
     public planService: PlanService,

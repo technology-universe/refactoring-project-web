@@ -64,6 +64,7 @@ export class AddDataComponent implements OnInit {
   title: string;
   subTitle: string;
   modalType: string;
+  version: string = "V3";
 
   frozenheaderHeight: string;
 

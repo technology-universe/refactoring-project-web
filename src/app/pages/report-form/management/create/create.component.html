@@ -84,9 +84,9 @@
 </div>
 
 <file-upload-modal #fileInfoExcelChild [fileTypeCode]="reportFileType" [type]="'excel'" [files]="fileExcelUpload" [fileData]="fileExcelUploaded" [multiple]="false"
-    (submit)="updateExcelFile($event)">
+    (submit)="updateExcelFile($event)" [isShowButton] = "false">
 </file-upload-modal>
 
 <file-upload-modal #fileInfoWordChild [fileTypeCode]="reportFileType" [type]="'word'" [files]="fileWordUpload" [fileData]="fileWordUploaded" [multiple]="false"
-    (submit)="updateWordFile($event)">
+    (submit)="updateWordFile($event)" [isShowButton] = "false">
 </file-upload-modal>
