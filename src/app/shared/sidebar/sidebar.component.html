@@ -343,18 +343,8 @@
           </a>
         </li>
       </ng-container>
-      <div class="row introduced-title">
-        <div class="col-12 pt-0 pb-0 text-right">
-          <p>{{ applicationInfo() }}</p>
-        </div>
-      </div>
     </div>
   </ul>
-  <div [hidden]="isCollapsedSidebar" class="row introduced-title">
-    <div class="col-12 pt-0 pb-0 text-right">
-      <p>{{ applicationInfo() }}</p>
-    </div>
-  </div>
 </nav>
 <notify-modal [type]="type" [content]="content" [title]="title"></notify-modal>
 <notification-center (onRead)="onReadNotification()"></notification-center>
