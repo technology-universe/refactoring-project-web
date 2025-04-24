@@ -22,6 +22,7 @@ import { FileUploadService } from '@app/pages/zoning-management-ol/shared/servic
 import { FileType } from '@app/reused/shared/models/reused.model';
 import { Basic } from '@app/core/lib/basic';
 import { ExportService } from '@app/core/services/export/export.service';
+import { ValueTargetService } from '@app/pages/indicators/shared/services/value-target.service';
 @Component({
   selector: 'file-upload-modal',
   templateUrl: './file-upload-modal.component.html',
@@ -43,6 +44,8 @@ export class FileUploadModalComponent implements OnInit {
   @Input() objClassCode: string = "";
   @Input() version: string = ""
   @Input() isShowButton: boolean = true;
+  @Input() planId: string = '';
+  @Input() planDetail: any;
 
   private _inputFileElement: HTMLInputElement;
 
@@ -72,6 +75,7 @@ export class FileUploadModalComponent implements OnInit {
     private authService: AuthService,
     public fileUploadService: FileUploadService,
     private _exportService: ExportService,
+    private valueTargetService: ValueTargetService,
   ) {
     if (!this.actionType) this.actionType = 'create';
   }
@@ -167,6 +171,24 @@ export class FileUploadModalComponent implements OnInit {
     link.download = fileName;
     link.href = url;
     link.click();
+  }
+  handleDownloadTemplateImportData() {
+    this.valueTargetService.downloadTemplate(this.planId).subscribe(
+      (rs) => {
+        if (rs.type === 'application/json') {
+          rs.text().then((text) => {
+            const response = JSON.parse(text) as ApiReturnModel;
+            this.toast.error(response.message);
+          });
+          return;
+        }
+        Basic.exportExcelTemplate(rs, this.planDetail.name);
+      },
+      (error) => {
+        this.toast.error(error.message);
+  //   }
+      }
+    );
   }
   open(modalTitle, title = '', subTitle = '') {
     this.isDisabled = true;

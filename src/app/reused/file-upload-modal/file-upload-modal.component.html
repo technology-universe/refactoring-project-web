@@ -33,6 +33,9 @@
                 <button *ngIf="version == 'V2'" type="button" class="btn btn-info" (click)="handleExportExcelTemplateV2($event)" [title]="'global_export_excel_template' | translate">
                     <em class="mdi mdi-file-download"></em> 
                 </button>
+                <button *ngIf="version == 'V3'" type="button" class="btn btn-info" (click)="handleDownloadTemplateImportData($event)" [title]="'global_export_excel_template' | translate">
+                    <em class="mdi mdi-file-download"></em> 
+                </button>
                 </div>
             </div>
             <small *ngIf="acceptFilesInput?.length > 0">
