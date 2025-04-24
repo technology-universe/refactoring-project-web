@@ -757,7 +757,7 @@ export class PopupDataComponent implements OnInit {
         'TobaccoWhlsRetailer',
         'WineEnt',
         'WineEnt',
-      ].includes(currentLayer.code) && this.isBNH
+      ].includes(currentLayer?.code)
     );
   }
 

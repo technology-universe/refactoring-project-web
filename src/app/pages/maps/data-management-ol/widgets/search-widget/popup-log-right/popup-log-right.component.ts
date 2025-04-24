@@ -438,6 +438,8 @@ export class PopupLogRightComponent implements OnInit {
 
   close() {
     this.isHiddenPopup = true;
+    this.filterForm.reset();
+    this.hasValueFilter = false;
     this.popupService.closePopup('popup-log-right');
     this.onClose.emit();
   }
