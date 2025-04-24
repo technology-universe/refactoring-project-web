@@ -273,7 +273,7 @@ export class PopupLogLeftComponent implements OnInit, OnChanges {
   onScrollDown(ev) {
     if (this.pageIndex >= this.pagination.totalPages) return;
     this.pageIndex++;
-    this.loadLog(null);
+    this.loadLog();
   }
 
   onUp(ev) {
@@ -367,7 +367,7 @@ export class PopupLogLeftComponent implements OnInit, OnChanges {
     this.hasValueFilter = this.hasFilter();
     this.dataLog = [];
     this.pageIndex = 1;
-    this.loadLog(null);
+    this.loadLog();
   }
 
   handleExportExcel($event) {
@@ -566,8 +566,9 @@ export class PopupLogLeftComponent implements OnInit, OnChanges {
     return lsField || [];
   }
 
-  loadLog(callback: Function) {
+  loadLog(callback?: Function) {
     const filterValue = this.filterForm.getRawValue();
+    const pageSize = Math.ceil((window.innerHeight / 800) * this.pageSize);
     const body = {
       id: this.id,
       sort: filterValue.sort,
@@ -576,7 +577,7 @@ export class PopupLogLeftComponent implements OnInit, OnChanges {
       end: this.toDate,
       objclass: this.currentLayer.code,
       pageIndex: this.pageIndex,
-      pageSize: this.pagination?.pageSize ?? this.pageSize,
+      pageSize: this.pagination?.pageSize ?? (pageSize > 10 ? pageSize : 10),
     };
 
     this._logService.getLogData(body).subscribe((response: any) => {
