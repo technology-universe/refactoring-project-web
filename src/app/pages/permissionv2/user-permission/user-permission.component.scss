@@ -1,0 +1,39 @@
+.btn-action{
+    padding-top: 0;
+    padding-bottom: 0;
+}
+    
+.w-50px{
+    width: 50px;
+}
+    
+.w-20px{
+    width: 20px;
+}
+    
+.middle-right{
+    justify-content: center; 
+    text-align: right;
+    padding-left: 0;
+    padding-right: 0;
+}
+
+.title {
+    font-size: .8rem;
+    font-weight: 600;
+}
+.subtitle {
+    font-size: .75rem;
+    color: #aaa;
+}
+
+td,td * {
+    word-break: break-all;
+}
+
+.sort-button{
+    border: none;
+    font-weight: 600;
+    font-size: 0.875rem;
+    background: transparent;
+}

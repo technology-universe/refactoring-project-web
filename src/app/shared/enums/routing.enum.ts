@@ -29,6 +29,7 @@ export const SystemRoutingEnum = {
   FIELD_SURVEY: 'field-survey',
   INTRODUCE: 'introduce',
   SYS_PARAM: 'sys-param',
+  PERMISSION_V2: 'permission-v2',
   DASHBOARD: 'dashboard',
   COMPLAINT_MANAGEMENT: 'complaint-management',
   LEGAL_MANAGEMENT: 'legal-management',
