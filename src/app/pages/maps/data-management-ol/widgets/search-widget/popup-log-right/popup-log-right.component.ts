@@ -319,8 +319,9 @@ export class PopupLogRightComponent implements OnInit {
   //#region Data
 
   loadLog(callback?: Function) {
-    const pageSize = Math.ceil((window.innerHeight / 800) * this.pageSize);
     const filterValue = this.filterForm.getRawValue();
+    const apiPageSize = Number(this.pagination?.pageSize);
+    const pageSize = Math.ceil((window.innerHeight / 800) * this.pageSize);
     const body = {
       sort: filterValue.sort,
       action: filterValue.action,
@@ -328,7 +329,9 @@ export class PopupLogRightComponent implements OnInit {
       end: this.toDate,
       objclass: this.currentLayer.code,
       pageIndex: this.pageIndex,
-      pageSize: this.pagination?.pageSize ?? (pageSize > 10 ? pageSize : 10),
+      pageSize: !isNaN(apiPageSize)
+        ? apiPageSize
+        : Math.max(pageSize, this.pageSize),
     };
 
     this._logService.getLogData(body).subscribe((response: any) => {
@@ -346,7 +349,8 @@ export class PopupLogRightComponent implements OnInit {
         this.fields = [...response.fields];
         const newDataLog = response.data.map((item, index) => ({
           ...item,
-          seq: (this.pageIndex - 1) * this.pageSize + index + 1,
+          seq:
+            (this.pageIndex - 1) * (this.pagination?.pageSize ?? 0) + index + 1,
           tableLabel: this.currentLayer.name,
           actionLabel: this.listActionType?.find(
             (actionType) => item.Action === actionType.code
