@@ -6,6 +6,8 @@ export const Constant = {
     AUTH_TOKEN_VALIDATE: 'validateToken',
     AUTH_USER_PERMISSION: 'permission/byUserId',
 
+    PROVINCE: 'Province',
+
     AUTH_REGISTER: 'register/enterprise',
     GET_SYS_PARAM_NO_AUTH: 'SysParam/byConditionNoAuth?code={code}&catParameterCode=THAMSO_DOMAIN',
     GET_SYS_PARAM: 'SysParam/byCondition?code={code}&catParameterCode=THAMSO_DOMAIN',
@@ -68,9 +70,12 @@ export const Constant = {
     //GROUP PERMISSION
     SM_GP_GET_LIST: 'permissionGroup?searchKey={searchKey}',
     SM_GP_LIST_PAGING: 'permissionGroup/listPaging?pageIndex={page}&sortOrder={sort}&sortBy={sortBy}&searchKey={searchKey}',
+    SM_GP_LIST_PAGING_V2: 'V2PermissionGroup/bysuperadmin/listPaging?pageIndex={page}&sortOrder={sort}&sortBy={sortBy}&searchKey={searchKey}&DomainId={domainId}',
     SM_GP_CREATE: 'permissionGroup',
+    SM_GP_CREATE_V2: 'V2PermissionGroup',
     SM_GP_DELETE: 'permissionGroup/{id}',
     SM_GP_UPDATE: 'permissionGroup/{id}',
+    SM_GP_UPDATE_V2: 'V2PermissionGroup/{id}',
     SM_GP_DETAIL: 'permissionGroup/{id}',
     //PERMISSION OBJECT
     SM_PO_GET_LIST: 'permObject?searchKey={searchKey}',

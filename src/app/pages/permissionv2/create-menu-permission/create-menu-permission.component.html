@@ -1,0 +1,94 @@
+<ng-template #menuPermissionModal let-modal>
+    <div class="modal-header bg-white">
+        <h5 class="modal-title" *ngIf="isCreateModal">{{'permission-menu_perm_create_title' | translate}}</h5>
+        <h5 class="modal-title" *ngIf="!isCreateModal">{{'permission-menu_perm_update_title' | translate}}</h5>
+        <button type="button" class="close" data-dismiss="modal" aria-label="Close" (click)="close()">
+          <span aria-hidden="true">&times;</span>
+        </button>
+      </div>
+    <div class="modal-body bg-white">
+        <form class="form" [formGroup]='actionFormGroup'>
+            <div class="row mb-1 pt-0 pb-0" formGroupName="parent">
+                <label class="col-form-p col-lg-4 col-md-5 mt-2 pt-2">{{'permission-menu_perm_parent' | translate}}:</label>
+                <div class="col-lg-8 col-md-7">
+                    <div class="dropdownTree_container">
+                        <input type="text" class="form-control dropdownTree_placeholder" formControlName="parentText"
+                            autocomplete="off" (click)="hideTree = !hideTree" readonly>
+                        <div class="dropdownTree_delete" *ngIf="parentText.value" (click)="deleteNodeSelect()"><span class="pi pi-times"></span></div>
+                        <div class="dropdownTree_down" *ngIf="!parentText.value" (click)="hideTree = !hideTree"><span class="pi pi-chevron-down"></span></div>
+                        <div class="dropdownTree_up" *ngIf="!hideTree" (click)="hideTree = !hideTree"><span class="pi pi-chevron-up"></span></div>
+                        <div class="dropdownTree_content" [hidden]="hideTree">
+
+                            <p-treeTable styleClass="p-treetable-sm" [value]="treeNodes" [(selection)]="selectedNode" [lazy]="true" [resizableColumns]="true" [autoLayout]="true" columnResizeMode="expand" selectionMode="single"
+                                (onNodeSelect)="onNodeSelect($event)" (onNodeUnselect)="onNodeUnselect($event)" class="p-treetable">
+                                <ng-template pTemplate="header">
+                                    <tr>
+                                        <th style="width: 100px;">{{'indicator-target-name' | translate}}</th>
+                                    </tr>
+                                </ng-template>
+                                <ng-template pTemplate="body" let-rowNode let-rowData="rowData">
+                                    <tr [ttRow]="rowNode" [ttSelectableRow]="rowNode">
+                                        <td style="white-space: nowrap;">
+                                            <p-treeTableToggler [rowNode]="rowNode"></p-treeTableToggler>
+                                            {{rowData.name}}
+                                        </td>
+                                    </tr>
+                                </ng-template>
+                            </p-treeTable>
+
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="row mb-1 pt-0 pb-0">
+                <label for="name" class="col-form-p col-lg-4 col-md-5 mt-2 pt-2">{{'permission-menu_perm_name' | translate}}<required-notify></required-notify>:</label>
+                <div class="col-lg-8 col-md-7">
+                    <input type="text" [autofocus] class="form-control form-control-lg" id="name" formControlName="name" placeholder="{{'permission-menu_perm_name' | translate}}">
+                    <div *ngIf="name.invalid && name.dirty" class="error-status">
+                        <div *ngIf="name.errors.required">
+                            {{'validate-name_require' | translate}}
+                        </div>
+                        <div *ngIf="!name.errors.required && name.invalid">
+                            {{'validate-name_invalid' | translate}}
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="row mb-1 pt-0 pb-0">
+                <label for="path" class="col-form-p col-lg-4 col-md-5 mt-2 pt-2">{{'permission-menu_perm_path' | translate}}<required-notify></required-notify>:</label>
+                <div class="col-lg-8 col-md-7">
+                    <input type="text" class="form-control form-control-lg" (keydown.space)="$event.preventDefault();" id="path" formControlName="path" placeholder="{{'permission-menu_perm_path' | translate}}">
+                    <div *ngIf="path.invalid && path.dirty" class="error-status">
+                        <div *ngIf="path.errors.required">
+                            {{'validate-url_require' | translate}}
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="row mb-1 pt-0 pb-0">
+                <label for="iConUrl" class="col-form-p col-lg-4 col-md-5 mt-2 pt-2">{{'permission-menu_perm_icon' | translate}}:</label>
+                <div class="col-lg-8 col-md-7">
+                    <input type="text" class="form-control form-control-lg" (keydown.space)="$event.preventDefault();" id="iConUrl" formControlName="iConUrl" placeholder="{{'permission-menu_perm_icon' | translate}}">
+                </div>
+            </div>
+            <div class="row mb-1 pt-0 pb-0">
+                <label for="seq" class="col-form-p col-lg-4 col-md-5 mt-2 pt-2">{{'permission-menu_perm_seq' | translate}}<required-notify></required-notify>:</label>
+                <div class="col-lg-8 col-md-7">
+                    <input type="text" class="form-control form-control-lg" (keydown.space)="$event.preventDefault();" id="seq" formControlName="seq" placeholder="{{'permission-menu_perm_seq' | translate}}">
+                </div>
+            </div>
+            <div class="row mb-1 pt-0 pb-0">
+                <label for="seq" class="col-form-p col-lg-4 col-md-5 mt-2 pt-2">{{'permission-menu_perm_allowPerm' | translate}}<required-notify></required-notify>:</label>
+                <div class="col-lg-8 col-md-7">
+                    <select formControlName="allowPerm" class="form-control custom-select edit-form" name="allowPerm">
+                        <option *ngFor="let allowPerm of allowPermList" [value]="allowPerm.value">{{allowPerm.name}}</option>                         
+                    </select> 
+                </div>
+            </div>
+        </form>
+    </div>
+    <div class="modal-footer bg-white">
+        <button type="button" class="btn btn-success mr-2 p-2" [disabled]="actionFormGroup.invalid" (click)="clickLink()">{{'global_submit' | translate}}</button>
+        <button type="button" class="btn btn-secondary p-2" (click)="modal.close('Save click')">{{'global_cancel' | translate}}</button>
+    </div>
+</ng-template>
