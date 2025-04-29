@@ -74,7 +74,7 @@ export class MapService {
     environment.ARCGIS_WMTS_CAPABILITIES;
   private readonly PROJCS_NAME_DEFAULT = SRID.WGS84.project;
   private readonly PROJCS_NAME = SRID.VN2000.project;
-  private readonly CENTER_COORDINATES =
+  private CENTER_COORDINATES =
     decodeURIComponent(environment.CENTER_COORDINATES)?.split(',')?.length > 1
       ? decodeURIComponent(environment.CENTER_COORDINATES)
           .split(',')
@@ -103,7 +103,7 @@ export class MapService {
   private readonly CUSTOM_GRID = environment.CUSTOM_GRID;
   private readonly BLANK_IMAGE_BASE64 =
     'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVQYV2NgYAAAAAMAAWgmWQ0AAAAASUVORK5CYII=';
-  private readonly WKT = GlobalVariables.WKT;
+  private WKT = GlobalVariables.WKT;
 
   private _WMTS: any;
 
@@ -128,6 +128,13 @@ export class MapService {
   //#endregion
 
   //#region Map
+
+  setWKT(wkt, center) {
+    this.WKT = wkt;
+    this.CENTER_COORDINATES = center;
+    proj4.defs(this.PROJCS_NAME, this.WKT);
+    register(proj4);
+  }
 
   public initBaseLayers() {
     this._mapBaseLayers = [
@@ -205,7 +212,7 @@ export class MapService {
       // maxZoom: this.MAX_ZOOM,
       constrainResolution: true,
       zoomFactor: 4,
-      minZoom: this.MIN_ZOOM
+      minZoom: this.MIN_ZOOM,
     });
 
     return view;
@@ -576,7 +583,7 @@ export class MapService {
       params: {
         LAYERS: layerName,
         BBOX: bbox,
-        'CQL_FILTER': 'ProvinceId=\'' + domainId + '\'',
+        CQL_FILTER: "ProvinceId='" + domainId + "'",
       },
       serverType: 'geoserver',
       projection: this.PROJCS_NAME,

@@ -581,7 +581,8 @@ export class MainClusterComponent implements AfterViewInit {
 
       this._districtVectorImageLayer =
         this._mapService.initDistrictVectorImageLayer(bbox);
-      this._wardVectorImageLayer = this._mapService.initWardVectorImageLayer(bbox);
+      this._wardVectorImageLayer =
+        this._mapService.initWardVectorImageLayer(bbox);
 
       this._map.addLayer(this._districtTileLayer);
       // this._map.addLayer(this._wardTileLayer);
@@ -2377,6 +2378,9 @@ export class MainClusterComponent implements AfterViewInit {
         const data = res.data as ParamModel;
         const value = JSON.parse(data.value);
         const bbox = value.bbox;
+        const center = value.center;
+        const wkt = decodeURIComponent(value.wkt);
+        this._mapService.setWKT(wkt, center);
         if (!bbox) return;
         this._registryBaseLayer(bbox);
       });
