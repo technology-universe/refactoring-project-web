@@ -65,4 +65,5 @@ export class UserDataModel {
     secondPhone: string;
     address: string;
     isFirst?: boolean;
+    domainId?: string;
 }

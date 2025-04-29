@@ -242,12 +242,14 @@ export class LoginComponent implements OnInit {
           if (!this.checkValidRedirectUrl(this.redirectUrl))
             this.redirectUrl = SystemRoutingEnum.HOME;
           const data = result.data as LoginSuccessDataModel;
+          const domainId = data.user?.domainId;
           const userId = data.user?.id;
           const isFirst = data.user?.isFirst;
           const loginSession = new Date().getTime();
           this.isRemind = data.isRemind;
 
           CacheAll.setCookie(CacheConst.USER_ID, userId, 0);
+          CacheAll.setCookie(CacheConst.DOMAIN_ID, domainId, 0);
           CacheAll.setCookie(CacheConst.USER_IMAGE, data.user?.avatarUrl, 0);
           CacheAll.setCookie(CacheConst.USER_SESSION, loginSession + '', 0);
           CacheAll.setCookie(CacheConst.USER_TOKEN, data.accessToken, 0);

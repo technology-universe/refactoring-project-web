@@ -322,6 +322,7 @@ export class SidebarComponent implements OnInit {
         CacheAll.deleteCookie(CacheConst.USER_TOKEN_SSO);
         CacheAll.deleteCookie(CacheConst.USER_TOKEN_SSO_ID);
         CacheAll.deleteCookie(CacheConst.USER_ID);
+        CacheAll.deleteCookie(CacheConst.DOMAIN_ID);
         CacheAll.deleteCookie(CacheConst.USER_IMAGE);
         CacheAll.deleteCookie(CacheConst.USER_DETAIL);
         CacheAll.deleteCookie(CacheConst.USER_SESSION);
@@ -608,12 +609,13 @@ export class SidebarComponent implements OnInit {
   }
 
   isRenderMenu() {
-    if (this.isPOCEnvironment) return true;
+    return true;
+    // if (this.isPOCEnvironment) return true;
 
-    const cookieValue = CacheAll.getCookie(CacheConst.IS_AGREE);
-    if (!cookieValue) return false;
-    const isAgree = Boolean(JSON.parse(cookieValue));
-    return isAgree;
+    // const cookieValue = CacheAll.getCookie(CacheConst.IS_AGREE);
+    // if (!cookieValue) return false;
+    // const isAgree = Boolean(JSON.parse(cookieValue));
+    // return isAgree;
   }
 
   //#endregion

@@ -6,6 +6,7 @@ export const LayerConstant = {
     LAYER_GET_LIST_PAGING_DATA: '{layer_code}/{layer_subCode}/listPaging?pageIndex={page}&sortOrder={sort}&sortBy={sortBy}&searchKey={searchKey}&es=0',
     LAYER_GET_LIST_PAGING_DATA_SYS_PARAM: '{layer_code}/{layer_subCode}/listPaging?pageIndex={page}&sortOrder={sort}&sortBy={sortBy}&searchKey={searchKey}&es=0&groupByField={groupByField}',
     LAYER_GET_LIST_DATA_SYS_PARAM: '{layer_code}/{layer_subCode}?groupByField={groupByField}',
+    LAYER_GET_LIST_DATA_BY_CONDITION: 'SysParam/byCondition',
     LAYER_GET_LIST_PAGING_DATA_FROM_TO: '{layer_code}/{layer_subCode}/listPaging?pageIndex={page}&sortOrder={sort}&sortBy={sortBy}&fromDate={fromDate}&toDate={toDate}&searchKey={searchKey}&es=0',
     LAYER_GET_LIST_PAGING_DATA_BY_CODE: '{layer_code}/{layer_subCode}/listPaging?code={code}&pageIndex={page}&sortOrder={sort}&sortBy={sortBy}&searchKey={searchKey}&es=0',
     LAYER_DETAIL_DATA: '{layer_code}/{layer_subCode}/{data_id}',
