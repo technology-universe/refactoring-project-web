@@ -84,9 +84,9 @@ export class MapService {
   private readonly DEFAULT_ZOOM = !isNaN(Number(environment.DEFAULT_ZOOM))
     ? Number(environment.DEFAULT_ZOOM)
     : 10;
-  // private readonly MIN_ZOOM = !isNaN(Number(environment.MIN_ZOOM))
-  //   ? Number(environment.MIN_ZOOM)
-  //   : 10;
+  private readonly MIN_ZOOM = !isNaN(Number(environment.MIN_ZOOM))
+    ? Number(environment.MIN_ZOOM)
+    : 10;
   // private readonly MAX_ZOOM = !isNaN(Number(environment.MAX_ZOOM))
   //   ? Number(environment.MAX_ZOOM)
   //   : 19;
@@ -204,6 +204,8 @@ export class MapService {
       // minZoom: this.MIN_ZOOM,
       // maxZoom: this.MAX_ZOOM,
       constrainResolution: true,
+      zoomFactor: 4,
+      minZoom: this.MIN_ZOOM
     });
 
     return view;
