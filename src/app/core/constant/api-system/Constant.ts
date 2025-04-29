@@ -48,6 +48,7 @@ export const Constant = {
     SM_USER_GET_LIST_BY_DEPARTMENT_ID: 'user?searchKey={searchKey}&departmentId={departmentId}',
     SM_LETTER_USER_GET_LIST_BY_DEPARTMENT_ID: 'PBLetterBaseStepUser/UserExceptBaseStepId/ListPaging?pageIndex={page}&pageSize=10&sortBy=createdAt&sortOrder=desc&searchKey={searchKey}&departmentId={departmentId}&baseStepId={baseStepId}',
     SM_USER_LIST_PAGING: 'user/listPaging?pageIndex={page}&sortOrder={sort}&sortBy={sortBy}&searchKey={searchKey}',
+    SM_USER_LIST_PAGING_BY_SUPERADMIN: 'V2Permission/user/bysuperadmin/listPaging?pageIndex={page}&sortOrder={sort}&sortBy={sortBy}&searchKey={searchKey}&domainId={domainId}&isEnterprise={isEnterprise}',
     SM_USER_CHANGE_PASS: 'user/changePassword/{user_id}',
     SM_USER_CHANGE_ROLE: 'user/changeRole/{user_id}',
     SM_USER_CHANGE_STATUS: 'user/changeStatus/{user_id}',

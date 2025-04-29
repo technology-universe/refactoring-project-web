@@ -5,7 +5,17 @@ import { AuthGuard } from '@core/guard/auth.guard';
 
 const routes: Routes = [
   { path: '', redirectTo: 'PermissionGroup', pathMatch: 'full' },
-  { path: 'PermissionGroup', canActivate: [AuthGuard], component: MainComponent },
+  {
+    path: 'PermissionGroup',
+    canActivate: [AuthGuard],
+    component: MainComponent,
+  },
+  {
+    path: 'user',
+    canLoad: [AuthGuard],
+    loadChildren: () =>
+      import('./user-saas/user.module').then((m) => m.UserModule),
+  },
 ];
 
 @NgModule({

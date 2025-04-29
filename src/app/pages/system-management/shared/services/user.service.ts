@@ -78,7 +78,18 @@ export class UserService {
                                         .replace("{page}", "" + page)
                                         .replace("{sort}", sort)
                                         .replace("{sortBy}", sortBy)
-                                        .replace("{searchKey}", searchKey);    
+                                        .replace("{searchKey}", searchKey);
+    return this.http.get(url);
+  }
+
+  getListPagingUsersBySuperadmin(page: number, sort: string, sortBy:string, searchKey: string, domainId: string, isEnterprise: boolean){
+    const url = this.systemApiUrl.concat(Constant.SM_USER_LIST_PAGING_BY_SUPERADMIN)
+                                        .replace("{page}", "" + page)
+                                        .replace("{sort}", sort)
+                                        .replace("{sortBy}", sortBy)
+                                        .replace("{searchKey}", searchKey)
+                                        .replace("{domainId}", domainId)
+                                        .replace("{isEnterprise}", isEnterprise.toString());
     return this.http.get(url);
   }
 
@@ -123,9 +134,10 @@ export class UserService {
     return this.http.post(url, data);
   }
 
-  updateUserRole(user_id: string, role: string){
+  updateUserRole(user_id: string, role: string, domainId?: string){
     let data= { 
-        "code": role
+        code: role,
+        domainId: domainId
     }
     const url = this.systemApiUrl.concat(Constant.SM_USER_CHANGE_ROLE).replace('{user_id}', user_id);
     return this.http.post(url, data);
