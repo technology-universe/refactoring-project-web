@@ -38,6 +38,12 @@ const routes: Routes = [
       import('./permission/permission.module').then((m) => m.PermissionModule),
   },
   {
+    path: 'permission-saas',
+    canLoad: [AuthGuard],
+    loadChildren: () =>
+      import('./permission-saas/permission.module').then((m) => m.PermissionModule),
+  },
+  {
     path: 'mail',
     canLoad: [AuthGuard],
     loadChildren: () => import('./mail/mail.module').then((m) => m.MailModule),
