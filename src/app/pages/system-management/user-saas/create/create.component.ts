@@ -254,7 +254,7 @@ export class CreateComponent implements OnInit {
   }
 
   back() {
-    this.basicService.backToPreviousPage('system-management/user');
+    this.basicService.backToPreviousPage('system-management/user-saas');
   }
 
   submit() {
@@ -390,7 +390,7 @@ export class CreateComponent implements OnInit {
         let result = rs as ApiReturnModel;
         if (result.code == 0) {
           this.toast.success(this.translate.instant('user-create-success'));
-          this.routerService.navigate(['system-management/user'], {
+          this.routerService.navigate(['system-management/user-saas'], {
             queryParams: {},
           });
         } else {

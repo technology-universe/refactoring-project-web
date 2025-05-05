@@ -10,6 +10,11 @@ const routes: Routes = [
     loadChildren: () => import('./user/user.module').then((m) => m.UserModule),
   },
   {
+    path: 'user-saas',
+    canLoad: [AuthGuard],
+    loadChildren: () => import('./user-saas/user.module').then((m) => m.UserModule),
+  },
+  {
     path: 'token',
     canLoad: [AuthGuard],
     loadChildren: () =>

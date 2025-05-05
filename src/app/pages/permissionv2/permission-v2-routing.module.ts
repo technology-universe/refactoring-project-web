@@ -10,12 +10,6 @@ const routes: Routes = [
     canActivate: [AuthGuard],
     component: MainComponent,
   },
-  {
-    path: 'user',
-    canLoad: [AuthGuard],
-    loadChildren: () =>
-      import('./user-saas/user.module').then((m) => m.UserModule),
-  },
 ];
 
 @NgModule({
