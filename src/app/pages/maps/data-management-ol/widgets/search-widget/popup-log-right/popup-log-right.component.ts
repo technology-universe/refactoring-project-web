@@ -318,7 +318,7 @@ export class PopupLogRightComponent implements OnInit {
 
   //#region Data
 
-  loadLog(callback?: Function) {
+  loadLog() {
     const filterValue = this.filterForm.getRawValue();
     const apiPageSize = Number(this.pagination?.pageSize);
     const pageSize = Math.ceil((window.innerHeight / 800) * this.pageSize);
@@ -335,32 +335,24 @@ export class PopupLogRightComponent implements OnInit {
     };
 
     this._logService.getLogData(body).subscribe((response: any) => {
-      if (response.code == 1) {
-        if (response.data.length > 0) {
-          if (callback instanceof Function) callback();
-        } else {
-          this._toastrService.error(
-            `Lớp dữ liệu "${this.currentLayer.name}" không có thông tin lịch sử thay đổi`
-          );
-        }
+      if (response.code !== 1) return;
 
-        this.pagination = response.pagination;
-        this.pageIndex = this.pagination.currentPage;
-        this.fields = [...response.fields];
-        const newDataLog = response.data.map((item, index) => ({
-          ...item,
-          seq:
-            (this.pageIndex - 1) * (this.pagination?.pageSize ?? 0) + index + 1,
-          tableLabel: this.currentLayer.name,
-          actionLabel: this.listActionType?.find(
-            (actionType) => item.Action === actionType.code
-          )?.name,
-          actionSeverity: this.listActionType?.find(
-            (actionType) => item.Action === actionType.code
-          )?.severity,
-        }));
-        this.dataLog = [...this.dataLog, ...newDataLog];
-      }
+      this.pagination = response.pagination;
+      this.pageIndex = this.pagination.currentPage;
+      this.fields = [...response.fields];
+      const newDataLog = response.data.map((item, index) => ({
+        ...item,
+        seq:
+          (this.pageIndex - 1) * (this.pagination?.pageSize ?? 0) + index + 1,
+        tableLabel: this.currentLayer.name,
+        actionLabel: this.listActionType?.find(
+          (actionType) => item.Action === actionType.code
+        )?.name,
+        actionSeverity: this.listActionType?.find(
+          (actionType) => item.Action === actionType.code
+        )?.severity,
+      }));
+      this.dataLog = [...this.dataLog, ...newDataLog];
     });
   }
 
@@ -430,16 +422,17 @@ export class PopupLogRightComponent implements OnInit {
     this.id = id;
     this._layerCode = code;
     this._layerSubCode = subCode;
+    this.pagination = undefined;
     this.currentLayer = objClass;
     this.pageIndex = 1;
     this.dataLog = [];
 
-    this.loadLog(() => {
-      this.isHiddenPopup = false;
-      this.popupService.openPopup('popup-log-right');
-      this.popupService.closePopup('popup-log-left');
-      this._isMinimizePopup = false;
-    });
+    this.isHiddenPopup = false;
+    this.popupService.openPopup('popup-log-right');
+    this.popupService.closePopup('popup-log-left');
+    this._isMinimizePopup = false;
+
+    this.loadLog();
   }
 
   close() {
