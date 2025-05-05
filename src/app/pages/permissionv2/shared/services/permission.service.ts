@@ -57,7 +57,7 @@ export class PermissionService {
 
   //#region GP_Group Permission
   GP_getListPaging(page: number, sort: string, sortBy:string, searchKey: string, domainId: string){
-    const url = this.systemApiUrl.concat(Constant.SM_GP_LIST_PAGING_V2)
+    const url = this.systemApiUrl.concat(Constant.SM_GP_LIST_PAGING_V2_BY_SUPERADMIN)
                                         .replace("{page}", "" + page)
                                         .replace("{sort}", sort)
                                         .replace("{sortBy}", sortBy)

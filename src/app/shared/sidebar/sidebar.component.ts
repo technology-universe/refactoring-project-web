@@ -294,7 +294,7 @@ export class SidebarComponent implements OnInit {
   //#region Data
 
   getAllObjClasses() {
-    this.mainService.getListObjClass('', 'asc', 'name', '', 1).subscribe(
+    this.mainService.getListObjClass_V2('', 'asc', 'name', '', 1).subscribe(
       (rs) => {
         let result = rs as ApiReturnModel;
         if (result.code == 0) {

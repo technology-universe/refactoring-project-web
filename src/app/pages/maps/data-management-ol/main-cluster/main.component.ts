@@ -2899,7 +2899,11 @@ export class MainClusterComponent implements AfterViewInit {
             );
             for (const group of this.layerGroupData) {
               group.childrend = group.childrend
-                .filter((layer) => layer?.status?.code === StatusType.Show)
+                .filter(
+                  (layer) =>
+                    layer?.status?.code === StatusType.Show ||
+                    layer?.statusCode === StatusType.Show
+                )
                 .filter((child: LayerListModel) => {
                   const wmtsLayer = (this._WMTSCapabilities as any)?.[
                     'Contents'

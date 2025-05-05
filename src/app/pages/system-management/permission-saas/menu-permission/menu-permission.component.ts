@@ -300,7 +300,7 @@ export class MenuPermissionComponent implements OnInit {
   //#region Data
 
   private _getListTreeMenu() {
-    this._mainService.getMenuListTree().subscribe(
+    this._mainService.getMenuListTree_V2().subscribe(
       (rs) => {
         let result = rs as ApiReturnModel;
         if (result.code == 0) {

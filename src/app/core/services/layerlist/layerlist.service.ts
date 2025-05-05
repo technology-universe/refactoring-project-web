@@ -56,7 +56,7 @@ export class LayerListService {
     return this.http.get(url);
   }
   getListByFuncCodeV2(funcCode: string, sort: string, sortBy: string, searchKey: string, tableStatus:string) {
-    const url = this.dynamicApiUrl.concat(LayerConstant.LAYER_LIST_GET_LIST_V2)
+    const url = this.dynamicApiUrl.concat(LayerConstant.LAYER_LIST_GET_LIST_DYNAMIC)
       .replace("{searchKey}", searchKey)
       .replace("{sort}", sort)
       .replace("{sortBy}", sortBy)

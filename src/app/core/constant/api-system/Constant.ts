@@ -70,8 +70,10 @@ export const Constant = {
     SM_MAIL_ACTIVATE: 'emailConfig/select/{id}',
     //GROUP PERMISSION
     SM_GP_GET_LIST: 'permissionGroup?searchKey={searchKey}',
+    SM_GP_GET_LIST_V2: 'V2permissionGroup?searchKey={searchKey}',
     SM_GP_LIST_PAGING: 'permissionGroup/listPaging?pageIndex={page}&sortOrder={sort}&sortBy={sortBy}&searchKey={searchKey}',
-    SM_GP_LIST_PAGING_V2: 'V2PermissionGroup/bysuperadmin/listPaging?pageIndex={page}&sortOrder={sort}&sortBy={sortBy}&searchKey={searchKey}&DomainId={domainId}',
+    SM_GP_LIST_PAGING_V2: 'V2permissionGroup/listPaging?pageIndex={page}&sortOrder={sort}&sortBy={sortBy}&searchKey={searchKey}',
+    SM_GP_LIST_PAGING_V2_BY_SUPERADMIN: 'V2PermissionGroup/bysuperadmin/listPaging?pageIndex={page}&sortOrder={sort}&sortBy={sortBy}&searchKey={searchKey}&DomainId={domainId}',
     SM_GP_CREATE: 'permissionGroup',
     SM_GP_CREATE_V2: 'V2PermissionGroup',
     SM_GP_DELETE: 'permissionGroup/{id}',
