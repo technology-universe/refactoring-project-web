@@ -20,7 +20,7 @@
     </nav>
   </div>
   <div class="row">
-    <div class="col-lg-3 col-md-12 col-12 p-1 stretch-card">
+    <div class="col-lg-3 col-md-12 col-12 p-0 stretch-card">
       <group-permission
         (onDeleteGroupPermission)="onDeleteGroupPermission()"
         (onSelectGroupPermission)="onSelectGroupPermission($event)"
@@ -29,7 +29,7 @@
       ></group-permission>
     </div>
 
-    <div class="col-lg-6 col-md-12 col-12 p-1 stretch-card">
+    <div class="col-lg-6 col-md-12 col-12 p-0 stretch-card">
       <obj-class-permission
         [groupPermissionId]="groupPermissionId"
         [selectedGroupPermission]="selectedGroupPermission"
@@ -37,7 +37,7 @@
       ></obj-class-permission>
     </div>
 
-    <div class="col-lg-3 col-md-12 col-12 p-1 stretch-card">
+    <div class="col-lg-3 col-md-12 col-12 p-0 stretch-card">
       <user-permission
         [domainId]="domainId"
         [groupPermissionId]="groupPermissionId"
