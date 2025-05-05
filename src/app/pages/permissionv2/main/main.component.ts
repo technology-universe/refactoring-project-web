@@ -9,6 +9,8 @@ import { GroupPermissionModel } from '../shared/models/permission.model';
 export class MainComponent implements OnInit {
   //group permission
   groupPermissionId: string;
+  domainId: string;
+  selectedProvince: any;
   selectedGroupPermission: GroupPermissionModel;
 
   constructor() {}
@@ -18,6 +20,11 @@ export class MainComponent implements OnInit {
   onSelectGroupPermission(groupPerm: GroupPermissionModel) {
     this.selectedGroupPermission = groupPerm;
     this.groupPermissionId = this.selectedGroupPermission.id;
+  }
+
+  onSelectProvince(selectedProvince: any) {
+    this.selectedProvince = selectedProvince;
+    this.domainId = selectedProvince?.id;
   }
 
   onDeleteGroupPermission() {

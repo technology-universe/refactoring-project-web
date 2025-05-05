@@ -23,6 +23,7 @@ import { domain } from 'process';
 export class GroupPermissionComponent implements OnInit {
   scrollbarConfig: PerfectScrollbarConfigInterface = { suppressScrollX: false };
   @Output() onSelectGroupPermission = new EventEmitter<object>();
+  @Output() onSelectProvince = new EventEmitter<object>();
   @Output() onDeleteGroupPermission = new EventEmitter<object>();
   //delete modal
   @ViewChild(ConfirmModalComponent) deleteModal;
@@ -44,7 +45,7 @@ export class GroupPermissionComponent implements OnInit {
   //data
   ////group permission
   selectedGroupPermissionId: string;
-  showingData: GroupPermissionModel[] = [];
+  // showingData: GroupPermissionModel[] = [];
   allData: GroupPermissionModel[] = [];
   actionTypeModal: string = "";
   selectedData: GroupPermissionModel;
@@ -63,7 +64,8 @@ export class GroupPermissionComponent implements OnInit {
     }
 
   ngOnInit(): void {
-    this.loadData(this.page, this.sort, this.sortBy, this.searchKey, this.domainId);
+    // this.loadData(this.page, this.sort, this.sortBy, this.searchKey, this.domainId);
+    this.getList();
     this.getListProvince();
   }
 
@@ -89,23 +91,23 @@ export class GroupPermissionComponent implements OnInit {
     this.onDelete($event);
   }
 
-  loadData(page: number, sort: string, sortBy:string, searchKey: string, domainId: string){
-    this.permService.GP_getListPaging(page, sort, sortBy, searchKey, domainId).subscribe(rs => {
-      let result = rs as ApiReturnModel;
-      if (result.code == 0) {
-        this.changeUrl();
-        this.getList(searchKey);
-        if (result.data.content) this.showingData = result.data.content as GroupPermissionModel[];
-      } else {
-        if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
-      }
-    }, error => {
-      this.toast.error(error.message);
-    })
-  }
+  // loadData(page: number, sort: string, sortBy:string, searchKey: string, domainId: string){
+  //   this.permService.GP_getListPaging(page, sort, sortBy, searchKey, domainId).subscribe(rs => {
+  //     let result = rs as ApiReturnModel;
+  //     if (result.code == 0) {
+  //       this.changeUrl();
+  //       this.getList(searchKey);
+  //       if (result.data.content) this.showingData = result.data.content as GroupPermissionModel[];
+  //     } else {
+  //       if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
+  //     }
+  //   }, error => {
+  //     this.toast.error(error.message);
+  //   })
+  // }
 
-  getList(searchKey: string){
-    this.permService.GP_getList(searchKey).subscribe(rs => {
+  getList(){
+    this.permService.GP_getListBySuperAdmin(this.searchKey, this.domainId).subscribe(rs => {
       let result = rs as ApiReturnModel;
       if (result.code == 0) {
         this.allData = result.data as GroupPermissionModel[];
@@ -142,7 +144,9 @@ export class GroupPermissionComponent implements OnInit {
   handleChangeProvince($event: any) {
     this.domainId = $event.id;
     this.provinceName = $event.name;
-    this.loadData(this.page, this.sort, this.sortBy, this.searchKey, this.domainId);
+    this.onSelectProvince.emit($event);
+    // this.loadData(this.page, this.sort, this.sortBy, this.searchKey, this.domainId);
+    this.getList();
   }
   onSelect(data: GroupPermissionModel){
     this.onSelectGroupPermission.emit(data);
@@ -153,12 +157,14 @@ export class GroupPermissionComponent implements OnInit {
   onSearch($event){
     this.page = 1;
     this.searchKey = $event.search_string;
-    this.loadData(this.page, this.sort, this.sortBy, this.searchKey, this.domainId);
+    // this.loadData(this.page, this.sort, this.sortBy, this.searchKey, this.domainId);
+    this.getList();
   }
 
   changePage($event){
     this.page = $event as number;
-    this.loadData(this.page, this.sort, this.sortBy, this.searchKey, this.domainId);
+    // this.loadData(this.page, this.sort, this.sortBy, this.searchKey, this.domainId);
+    this.getList();
   }
 
   openCreateModal(){
@@ -199,7 +205,8 @@ export class GroupPermissionComponent implements OnInit {
       if (result.code == 0) {
         this.actionModal.close();
         this.toast.success(this.translate.instant('permission-group_perm_create_success'));
-        this.loadData(this.page, this.sort, this.sortBy, this.searchKey, this.domainId);
+        // this.loadData(this.page, this.sort, this.sortBy, this.searchKey, this.domainId);
+        this.getList();
       } else {
         if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
       }
@@ -214,7 +221,8 @@ export class GroupPermissionComponent implements OnInit {
       if (result.code == 0) {
         this.actionModal.close();
         this.toast.success(this.translate.instant('permission-group_perm_update_success'));
-        this.loadData(this.page, this.sort, this.sortBy, this.searchKey, this.domainId);
+        // this.loadData(this.page, this.sort, this.sortBy, this.searchKey, this.domainId);
+        this.getList();
       } else {
         if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
       }
@@ -229,7 +237,8 @@ export class GroupPermissionComponent implements OnInit {
       if (result.code == 0) {
         this.deleteModal.close();
         this.toast.success(this.translate.instant('permission-group_perm_delete_success'));
-        this.loadData(this.page, this.sort, this.sortBy, this.searchKey, this.domainId);
+        // this.loadData(this.page, this.sort, this.sortBy, this.searchKey, this.domainId);
+        this.getList();
         if (this.selectedGroupPermissionId === id) this.onDeleteGroupPermission.emit();
       } else {
         if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
@@ -246,7 +255,8 @@ export class GroupPermissionComponent implements OnInit {
         if (status) this.toast.success(this.translate.instant('permission-group_perm_unlock_success'));
         else this.toast.success(this.translate.instant('permission-group_perm_lock_success'));
       
-        this.loadData(this.page, this.sort, this.sortBy, this.searchKey, this.domainId);
+        // this.loadData(this.page, this.sort, this.sortBy, this.searchKey, this.domainId);
+        this.getList();
       } else {
         if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
       }

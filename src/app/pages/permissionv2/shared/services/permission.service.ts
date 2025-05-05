@@ -72,6 +72,13 @@ export class PermissionService {
     return this.http.get(url);
   }
 
+  GP_getListBySuperAdmin(searchKey: string, domainId: string){
+    const url = this.systemApiUrl.concat(Constant.SM_GP_GET_LIST_V2_BY_SUPERADMIN)
+                                        .replace("{domainId}", domainId)   
+                                        .replace("{searchKey}", searchKey);    
+    return this.http.get(url);
+  }
+
   GP_detail(id: string){
     const url = this.systemApiUrl.concat(Constant.SM_GP_DETAIL).replace("{id}", id);    
     return this.http.get(url);
