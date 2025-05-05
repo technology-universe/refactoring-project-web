@@ -566,7 +566,7 @@ export class PopupLogLeftComponent implements OnInit, OnChanges {
     return lsField || [];
   }
 
-  loadLog(callback?: Function) {
+  loadLog() {
     const filterValue = this.filterForm.getRawValue();
     const apiPageSize = Number(this.pagination?.pageSize);
     const pageSize = Math.ceil((window.innerHeight / 800) * this.pageSize);
@@ -584,32 +584,24 @@ export class PopupLogLeftComponent implements OnInit, OnChanges {
     };
 
     this._logService.getLogData(body).subscribe((response: any) => {
-      if (response.code == 1) {
-        if (response.data.length > 0) {
-          if (callback instanceof Function) callback();
-        } else {
-          this._toastrService.error(
-            `Doanh nghiệp không có thông tin lịch sử thay đổi`
-          );
-        }
+      if (response.code !== 1) return;
 
-        this.pagination = response.pagination;
-        this.pageIndex = this.pagination.currentPage;
-        this.fields = response.fields;
-        const newDataLog = response.data.map((item, index) => ({
-          ...item,
-          seq:
-            (this.pageIndex - 1) * (this.pagination?.pageSize ?? 0) + index + 1,
-          tableLabel: this.currentLayer.name,
-          actionLabel: this.listActionType?.find(
-            (actionType) => item.Action === actionType.code
-          )?.name,
-          actionSeverity: this.listActionType?.find(
-            (actionType) => item.Action === actionType.code
-          )?.severity,
-        }));
-        this.dataLog = [...this.dataLog, ...newDataLog];
-      }
+      this.pagination = response.pagination;
+      this.pageIndex = this.pagination.currentPage;
+      this.fields = response.fields;
+      const newDataLog = response.data.map((item, index) => ({
+        ...item,
+        seq:
+          (this.pageIndex - 1) * (this.pagination?.pageSize ?? 0) + index + 1,
+        tableLabel: this.currentLayer.name,
+        actionLabel: this.listActionType?.find(
+          (actionType) => item.Action === actionType.code
+        )?.name,
+        actionSeverity: this.listActionType?.find(
+          (actionType) => item.Action === actionType.code
+        )?.severity,
+      }));
+      this.dataLog = [...this.dataLog, ...newDataLog];
     });
   }
 
@@ -704,6 +696,7 @@ export class PopupLogLeftComponent implements OnInit, OnChanges {
     this._layerSubCode = subCode;
     this._isShowBasicInfor = true;
     this._isShowDetailInfor = true;
+    this.pagination = undefined;
     this.pageIndex = 1;
     this.dataLog = [];
 
