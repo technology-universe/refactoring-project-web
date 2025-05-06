@@ -99,7 +99,7 @@ export const LayerConstant = {
     MENU_CRUD: "menu",
     MENU_ACTIVE: "menu/hide",
     MENU_LIST_TREE: "menu/listtree",
-    MENU_LIST_TREE_V2: "V2MenuPermission/listtree",
+    MENU_LIST_TREE_V2: "V2MenuPermission/listtree?domainId={domainId}",
 
     MENU_PERMISSION_CRUD: "menupermission",
     MENU_PERMISSION_DELETE_CASCADE: "menupermission/{id}/cascade",

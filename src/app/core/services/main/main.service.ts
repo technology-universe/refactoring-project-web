@@ -301,8 +301,8 @@ export class MainService {
     return this.http.get(url);
   }
 
-  public getMenuListTree_V2() {
-    const url = this.systemApiUrl.concat(LayerConstant.MENU_LIST_TREE_V2);
+  public getMenuListTree_V2(domainId: string = '') {
+    const url = this.systemApiUrl.concat(LayerConstant.MENU_LIST_TREE_V2).replace("{domainId}", domainId);
     return this.http.get(url);
   }
 

@@ -28,6 +28,13 @@ export class MenuPermissionComponent implements OnInit {
   get groupPermissionId(): string {
     return this._groupPermissionId;
   }
+  @Input() set domainId(value: string) {
+    this._domainId = value ?? '00000000-0000-0000-0000-000000000000';
+    this._getListTreeMenu();
+  }
+  get domainId(): string {
+    return this._domainId;
+  }
 
   @ViewChild('menuTreeTable') menuTreeTable: TreeTable;
   @ViewChild(CreateMenuPermissionComponent)
@@ -43,6 +50,7 @@ export class MenuPermissionComponent implements OnInit {
   //#region Variable
 
   private _groupPermissionId: string;
+  private _domainId: string = '00000000-0000-0000-0000-000000000000';
 
   scrollbarConfig: PerfectScrollbarConfigInterface = { suppressScrollX: false };
 
@@ -79,9 +87,7 @@ export class MenuPermissionComponent implements OnInit {
 
   //#region Lifecycle Hook
 
-  ngOnInit(): void {
-    this._getListTreeMenu();
-  }
+  ngOnInit(): void {}
 
   //#endregion
 
@@ -152,10 +158,9 @@ export class MenuPermissionComponent implements OnInit {
       (element) => element.data.allowPerm != 0 && element.data.allowPerm != 2
     );
 
-    node.data.allowDelete =
-      !node.data.allowDelete
-        ? node.data.allowDelete
-        : node.data?.allowPerm != 0 && node.data?.allowPerm != 2;
+    node.data.allowDelete = !node.data.allowDelete
+      ? node.data.allowDelete
+      : node.data?.allowPerm != 0 && node.data?.allowPerm != 2;
     listSelectedNode.push(node);
 
     const listValidSelectedNode = listSelectedNode.filter((selectedNode) => {
@@ -297,7 +302,7 @@ export class MenuPermissionComponent implements OnInit {
   //#region Data
 
   private _getListTreeMenu() {
-    this._mainService.getMenuListTree_V2().subscribe(
+    this._mainService.getMenuListTree_V2(this.domainId).subscribe(
       (rs) => {
         let result = rs as ApiReturnModel;
         if (result.code == 0) {
@@ -521,14 +526,12 @@ export class MenuPermissionComponent implements OnInit {
     return array.reduce((total, current) => {
       total.push(current);
       if (current.children?.length) this.flatArrayUnselectEvent(current, total);
-      current.data.allowDelete =
-        !current.data.allowDelete
-          ? current.data.allowDelete
-          : current.data?.allowPerm != 0 && current.data?.allowPerm != 2;
-      node.data.allowDelete =
-        !node.data.allowDelete
-          ? node.data.allowDelete
-          : current.data.allowDelete;
+      current.data.allowDelete = !current.data.allowDelete
+        ? current.data.allowDelete
+        : current.data?.allowPerm != 0 && current.data?.allowPerm != 2;
+      node.data.allowDelete = !node.data.allowDelete
+        ? node.data.allowDelete
+        : current.data.allowDelete;
       return total;
     }, total);
   }
