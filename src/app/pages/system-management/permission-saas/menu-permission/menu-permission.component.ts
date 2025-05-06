@@ -33,9 +33,6 @@ export class MenuPermissionComponent implements OnInit {
   }
 
   @ViewChild('menuTreeTable') menuTreeTable: TreeTable;
-  @ViewChild(CreateMenuPermissionComponent)
-  actionMenuModal: CreateMenuPermissionComponent;
-  @ViewChild(ConfirmModalComponent) deleteModal: ConfirmModalComponent;
 
   //#endregion
 
@@ -155,10 +152,9 @@ export class MenuPermissionComponent implements OnInit {
       (element) => element.data.allowPerm != 0 && element.data.allowPerm != 2
     );
 
-    node.data.allowDelete =
-      !node.data.allowDelete
-        ? node.data.allowDelete
-        : node.data?.allowPerm != 0 && node.data?.allowPerm != 2;
+    node.data.allowDelete = !node.data.allowDelete
+      ? node.data.allowDelete
+      : node.data?.allowPerm != 0 && node.data?.allowPerm != 2;
     listSelectedNode.push(node);
 
     const listValidSelectedNode = listSelectedNode.filter((selectedNode) => {
@@ -196,30 +192,6 @@ export class MenuPermissionComponent implements OnInit {
     );
   }
 
-  handleOpenCreateModal() {
-    const data = {
-      action: ActionType.Create,
-    };
-    this.actionMenuModal.open(data);
-  }
-
-  handleEditMenu($event) {
-    const data = {
-      action: ActionType.Update,
-      data: $event.node.data,
-      parent: $event.parent?.data,
-    };
-
-    this.actionMenuModal.open(data);
-  }
-
-  handleOpenDeleteModal(id: string) {
-    this.modalType = 'delete';
-    this.title = 'permission-menu_perm_delete_title';
-    this.subTitle = 'permission-menu_perm_delete_subtitle';
-    this.deleteModal.open(id);
-  }
-
   handleSearchMenu($event) {
     const searchKey = decodeURIComponent($event.search_string);
     this.menuTreeTable.filterGlobal(searchKey, 'contains');
@@ -227,72 +199,6 @@ export class MenuPermissionComponent implements OnInit {
 
   handleFilterMenu($event) {
     this.totalMenu = this.countData($event.filteredValue);
-  }
-
-  handleActiveMenu($event) {
-    const node = $event.node as TreeNode;
-    if (!node) return;
-
-    const listOldInactiveMenu = this.flatArray(this.treeNodes).filter(
-      (menu) => menu.data.active === 0
-    );
-    const listActiveMenu = this.flatArray([node]);
-
-    if (!listOldInactiveMenu && !listActiveMenu) return;
-
-    const listNewInactiveMenu = listOldInactiveMenu.filter(
-      (oldInactiveMenu) =>
-        !listActiveMenu.some(
-          (activeMenu) => activeMenu.data.id === oldInactiveMenu.data.id
-        )
-    );
-    if (!listNewInactiveMenu) return;
-
-    const listIdInactiveMenu = listNewInactiveMenu.map((menu) => ({
-      id: menu?.data?.id,
-    }));
-    const message = this._translateService.instant(
-      'permission-menu_perm_active_success'
-    );
-    this._activeMenu(listIdInactiveMenu, message);
-  }
-
-  handleInactiveMenu($event) {
-    const node = $event.node as TreeNode;
-    if (!node) return;
-
-    const listOldInactiveMenu = this.flatArray(this.treeNodes).filter(
-      (menu) => menu.data.active === 0
-    );
-    const listInactiveMenu = this.flatArray([node]);
-
-    if (!listOldInactiveMenu && !listInactiveMenu) return;
-
-    const listNewInactiveMenu = [...listOldInactiveMenu, ...listInactiveMenu];
-    if (!listNewInactiveMenu) return;
-
-    const listIdInactiveMenu = listNewInactiveMenu.map((menu) => ({
-      id: menu?.data?.id,
-    }));
-    const message = this._translateService.instant(
-      'permission-menu_perm_inactive_success'
-    );
-    this._activeMenu(listIdInactiveMenu, message);
-  }
-
-  handleSubmitCreateUpdate($event) {
-    this.actionMenuModal.close();
-    const data = $event.form as MenuActionModel;
-    if ($event.action === ActionType.Create) {
-      this._create(data);
-    } else {
-      this._update(data);
-    }
-  }
-
-  handleSubmitDelete($event) {
-    const id = $event as string;
-    this._delete(id);
   }
 
   //#endregion
@@ -390,91 +296,6 @@ export class MenuPermissionComponent implements OnInit {
     );
   }
 
-  private _activeMenu(listId, message) {
-    this._mainService.activeMenu(listId).subscribe(
-      (rs) => {
-        let result = rs as ApiReturnModel;
-        if (result.code == 0) {
-          this._toastrService.success(message);
-          this._getListTreeMenu();
-        } else {
-          if (!this._authService.checkInvalidResponse(result))
-            this._toastrService.error(result.message);
-        }
-      },
-      (error) => {
-        this._toastrService.error(error.message);
-      }
-    );
-  }
-
-  private _create(data) {
-    this._mainService.createMenu(data).subscribe(
-      (rs) => {
-        let result = rs as ApiReturnModel;
-        if (result.code == 0) {
-          this._toastrService.success(
-            this._translateService.instant(
-              'permission-menu_perm_create_success'
-            )
-          );
-          this._getListTreeMenu();
-        } else {
-          if (!this._authService.checkInvalidResponse(result))
-            this._toastrService.error(result.message);
-        }
-      },
-      (error) => {
-        this._toastrService.error(error.message);
-      }
-    );
-  }
-
-  private _update(data) {
-    this._mainService.updateMenu(data).subscribe(
-      (rs) => {
-        let result = rs as ApiReturnModel;
-        if (result.code == 0) {
-          this._toastrService.success(
-            this._translateService.instant(
-              'permission-menu_perm_update_success'
-            )
-          );
-          this._getListTreeMenu();
-        } else {
-          if (!this._authService.checkInvalidResponse(result))
-            this._toastrService.error(result.message);
-        }
-      },
-      (error) => {
-        this._toastrService.error(error.message);
-      }
-    );
-  }
-
-  private _delete(id) {
-    this._mainService.deleteMenu(id).subscribe(
-      (rs) => {
-        let result = rs as ApiReturnModel;
-        if (result.code == 0) {
-          this.deleteModal.close();
-          this._toastrService.success(
-            this._translateService.instant(
-              'permission-menu_perm_delete_success'
-            )
-          );
-          this._getListTreeMenu();
-        } else {
-          if (!this._authService.checkInvalidResponse(result))
-            this._toastrService.error(result.message);
-        }
-      },
-      (error) => {
-        this._toastrService.error(error.message);
-      }
-    );
-  }
-
   //#endregion
 
   //#region Method
@@ -524,14 +345,12 @@ export class MenuPermissionComponent implements OnInit {
     return array.reduce((total, current) => {
       total.push(current);
       if (current.children?.length) this.flatArrayUnselectEvent(current, total);
-      current.data.allowDelete =
-        !current.data.allowDelete
-          ? current.data.allowDelete
-          : current.data?.allowPerm != 0 && current.data?.allowPerm != 2;
-      node.data.allowDelete =
-        !node.data.allowDelete
-          ? node.data.allowDelete
-          : current.data.allowDelete;
+      current.data.allowDelete = !current.data.allowDelete
+        ? current.data.allowDelete
+        : current.data?.allowPerm != 0 && current.data?.allowPerm != 2;
+      node.data.allowDelete = !node.data.allowDelete
+        ? node.data.allowDelete
+        : current.data.allowDelete;
       return total;
     }, total);
   }

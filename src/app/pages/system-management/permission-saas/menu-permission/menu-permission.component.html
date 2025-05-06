@@ -5,17 +5,7 @@
   ></searchbox>
 </div>
 <div class="row">
-  <div class="col-6 text-left">
-    <div class="group-left-items">
-      <button
-        class="btn btn-primary"
-        (click)="handleOpenCreateModal()"
-        title="{{ 'global_create' | translate }}"
-      >
-        <em class="mdi mdi-plus"></em> {{ 'global_create' | translate }}
-      </button>
-    </div>
-  </div>
+  <div class="col-6 text-left"></div>
   <div class="col-6 text-right">
     <span class="badge---badge-success"
       ><strong class="font-8"
@@ -49,23 +39,17 @@
   <ng-template pTemplate="colgroup" let-columns>
     <colgroup>
       <col style="width: 100px" />
-      <col style="width: 100px" />
       <col *ngFor="let col of columns" [style]="{ width: col.size }" />
-      <col style="width: 120px" />
     </colgroup>
   </ng-template>
   <ng-template pTemplate="header" let-columns>
     <tr>
-      <th class="text-center">{{ 'global_action' | translate }}</th>
       <th class="text-center">{{ 'hide-show' | translate }}</th>
       <ng-container *ngFor="let col of columns">
         <th class="text-center">
           {{ col.header }}
         </th>
       </ng-container>
-      <th class="text-center">
-        {{ 'permission-menu_perm_active_status' | translate }}
-      </th>
     </tr>
   </ng-template>
   <ng-template
@@ -75,22 +59,6 @@
     let-columns="columns"
   >
     <tr>
-      <td class="text-center">
-        <button
-          class="btn btn-action"
-          title="{{ 'global_edit' | translate }}"
-          (click)="handleEditMenu(rowNode)"
-        >
-          <span class="mdi mdi-pencil text-primary"></span>
-        </button>
-        <button
-          class="btn btn-action"
-          title="{{ 'global_delete' | translate }}"
-          (click)="handleOpenDeleteModal(rowData.id)"
-        >
-          <span class="mdi mdi-delete text-danger"></span>
-        </button>
-      </td>
       <td class="text-center">
         <p-treeTableCheckbox
           [value]="rowNode"
@@ -110,38 +78,6 @@
           {{ rowData[col.field] }}
         </td>
       </ng-container>
-      <td class="text-center">
-        <ng-container *ngIf="rowData && rowData['active'] === 1">
-          <button
-            class="btn btn-action"
-            title="{{ 'permission-menu_perm_active' | translate }}"
-            (click)="handleInactiveMenu(rowNode)"
-          >
-            <span class="mdi mdi-play text-success"></span>
-          </button>
-        </ng-container>
-        <ng-container *ngIf="rowData && rowData['active'] !== 1">
-          <button
-            class="btn btn-action"
-            title="{{ 'permission-menu_perm_inactive' | translate }}"
-            (click)="handleActiveMenu(rowNode)"
-          >
-            <span class="mdi mdi-pause text-danger"></span>
-          </button>
-        </ng-container>
-      </td>
     </tr>
   </ng-template>
 </p-treeTable>
-
-<create-menu-permission
-  (onClick)="handleSubmitCreateUpdate($event)"
-  [listMenu]="menu"
-></create-menu-permission>
-
-<confirm-modal
-  (onClick)="handleSubmitDelete($event)"
-  [title]="title"
-  [content]="subTitle"
-  [type]="modalType"
-></confirm-modal>
