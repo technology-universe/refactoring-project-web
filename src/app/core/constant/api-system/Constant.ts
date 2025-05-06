@@ -99,6 +99,7 @@ export const Constant = {
     OBJECT_CLASS_ADMSTR_PROCED: 'objClass/AdmstrProcedId/{id}',
     //FUNC MODULE
     FUNC_MODULE_GET_LIST: 'funcModule?sortBy=name',
+    FUNC_MODULE_GET_LIST_V2: 'V2Permission/funcModule?sortBy=name&domainId={domainId}',
     FUNC_MODULE_CRUD: 'funcModule/{id}',
     //PERMISSION
     SM_PERM_GET_LIST_BY_GP: 'permission?permissionGroupId={id}',

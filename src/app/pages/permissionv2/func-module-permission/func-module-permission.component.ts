@@ -38,7 +38,7 @@ export class FuncModulePermissionComponent implements OnInit {
   @Input() selectedGroupPermission: GroupPermissionModel;
   @Input() set domainId(value: string) {
     this._domainId = value;
-    if (value) this._loadObjClass(this.searchKey, this.selectedFuncModuleCode);
+    if (value) this._loadFuncModuleList();
   }
   get domainId(): string {
     return this._domainId;
@@ -355,7 +355,7 @@ export class FuncModulePermissionComponent implements OnInit {
   }
 
   private _loadFuncModuleList() {
-    this._permService.OC_getListFuncModule().subscribe(
+    this._permService.OC_getListFuncModuleV2(this.domainId).subscribe(
       (rs) => {
         let result = rs as ApiReturnModel;
         if (result.code == 0) {

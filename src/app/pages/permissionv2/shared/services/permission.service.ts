@@ -182,6 +182,11 @@ export class PermissionService {
     return this.http.get(url);
   }
 
+  OC_getListFuncModuleV2(domainId: string){
+    const url = this.systemApiUrl.concat(Constant.FUNC_MODULE_GET_LIST_V2).replace("{domainId}", domainId);
+    return this.http.get(url);
+  }
+
   OC_getByAdmstrProcedId(id: string){
     const url = this.systemApiUrl.concat(Constant.OBJECT_CLASS_ADMSTR_PROCED).replace("{id}", id);
     return this.http.get(url);
