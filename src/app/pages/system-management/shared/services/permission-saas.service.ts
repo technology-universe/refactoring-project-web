@@ -237,7 +237,7 @@ export class PermissionSaasService {
   }
 
   Perm_update_list(data: PermissionActionModel[]) {
-    const url = this.systemApiUrl.concat(this.prefixSaas + Constant.SM_PERM_UPDATE_LIST);
+    const url = this.systemApiUrl.concat(Constant.SM_PERM_UPDATE_LIST);
     return this.http.put(url, data);
   }
   //#endregion
