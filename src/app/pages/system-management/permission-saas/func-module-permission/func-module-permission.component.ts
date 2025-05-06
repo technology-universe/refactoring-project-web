@@ -145,7 +145,6 @@ export class FuncModulePermissionComponent implements OnInit {
   ) {
     this.cols = [
       { field: 'name', width: '180px', type: 'textbox', header: '' },
-      { field: 'edit', width: '20px', type: 'textbox', header: '' },
       {
         field: PermissionType.AllowView,
         width: '65px',
@@ -189,10 +188,6 @@ export class FuncModulePermissionComponent implements OnInit {
   handleSelectFuncModule(data: any, tt: TreeTable) {
     if (data?.data?.code) tt.filter(data.data.code, 'funcModuleCode', 'equals');
     else tt.filter('', 'funcModuleCode', 'contains');
-  }
-
-  handleOpenUpdateObjClassModal(id: string) {
-    this.createPermissionObjModal.open(id);
   }
 
   handleSubmitUpdateObjClass($event) {

@@ -39,7 +39,7 @@
   <ng-template pTemplate="header" let-columns>
     <tr>
       <ng-container *ngFor="let col of columns; let i = index">
-        <th *ngIf="i === 0" colspan="2">
+        <th *ngIf="i === 0">
           <selectbox
             [selectedId]="''"
             [data]="listFuncModules"
@@ -47,7 +47,7 @@
             (onSelect)="handleSelectFuncModule($event, tt)"
           ></selectbox>
         </th>
-        <th *ngIf="i > 1" class="text-center">
+        <th *ngIf="i > 0" class="text-center">
           {{ col.header }}
           <div>
             <p-checkbox
@@ -77,16 +77,7 @@
             <strong>{{ displayRowIndex(rowNode.node, tt) }}.&nbsp;</strong>
             {{ rowData ? rowData[col.field] : '' }}
           </ng-container>
-          <ng-container *ngIf="i === 1">
-            <button
-              class="btn btn-action hover-show"
-              title="{{ 'global_edit' | translate }}"
-              (click)="handleOpenUpdateObjClassModal(rowData.id)"
-            >
-              <span class="mdi mdi-pencil text-primary"></span>
-            </button>
-          </ng-container>
-          <ng-container *ngIf="i > 1">
+          <ng-container *ngIf="i > 0">
             <p-checkbox
               binary="true"
               [disabled]="isDisabled(rowNode.node?.data, col.field)"
