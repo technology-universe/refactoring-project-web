@@ -160,7 +160,7 @@ export class PermissionService {
   }
 
   OC_getListV2(searchKey: string, funcModuleCode: string){
-    const url = this.dynamicApiUrl.concat(Constant.OBJECT_CLASS_V2_GET_LIST)
+    const url = this.dynamicApiUrl.concat(Constant.OBJECT_CLASS_DYNAMIC_GET_LIST)
                                         .replace("{searchKey}", searchKey)
                                         .replace("{funcModuleCode}", funcModuleCode);    
     return this.http.get(url);

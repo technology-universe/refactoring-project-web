@@ -91,8 +91,8 @@ export const Constant = {
     SM_PO_DETAIL: 'permObject/{id}',
     //OBJECT CLASS FOR PERMISSION
     OBJECT_CLASS_GET_LIST: 'objClass?searchKey={searchKey}&sortBy=funcModuleCode&funcModuleCodes={funcModuleCode}&hasPerms=1',
-    // OBJECT_CLASS_V2_GET_LIST: 'objClassV2?searchKey={searchKey}&sortBy=funcModuleCode&funcModuleCodes={funcModuleCode}&hasPerms=1',
-    OBJECT_CLASS_V2_GET_LIST: 'DynObjClass?searchKey={searchKey}&sortBy=funcModuleCode&funcModuleCodes={funcModuleCode}&hasPerms=1',
+    OBJECT_CLASS_V2_GET_LIST: 'V2Permission/objClass?searchKey={searchKey}&sortBy=funcModuleCode&funcModuleCodes={funcModuleCode}&hasPerms=1&domainId={domainId}',
+    OBJECT_CLASS_DYNAMIC_GET_LIST: 'DynObjClass?searchKey={searchKey}&sortBy=funcModuleCode&funcModuleCodes={funcModuleCode}&hasPerms=1',
     OBJECT_CLASS_DETAIL: 'objClass/{id}',
     OBJECT_CLASS_UPDATE: 'objClass/{id}',
     OBJECT_CLASS_EXPORT_EXCEL: 'objClass/exportExcel',

@@ -13,12 +13,12 @@
   >
     <span class="mdi mdi-content-save"></span> {{ 'global_submit' | translate }}
   </button>
-  <span class="badge---badge-success"
-    ><strong class="font-8"
-      >{{ 'global_amount' | translate }} :
-      {{ calculateTotalRecords(tt) ? calculateTotalRecords(tt) : 0 }}</strong
-    ></span
-  >
+  <span class="badge---badge-success">
+    <strong class="font-8">
+      {{ 'global_amount' | translate }} :
+      {{ calculateTotalRecords(tt) }}
+    </strong>
+  </span>
 </div>
 
 <p-treeTable

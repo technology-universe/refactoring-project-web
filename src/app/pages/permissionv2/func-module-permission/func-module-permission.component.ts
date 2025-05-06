@@ -1,4 +1,10 @@
-import { Component, Input, OnInit, ViewChild } from '@angular/core';
+import {
+  ChangeDetectorRef,
+  Component,
+  Input,
+  OnInit,
+  ViewChild,
+} from '@angular/core';
 import { ApiReturnModel } from '@shared/models/global.model';
 import { CreatePermissionObjComponent } from '../create-permission-obj/create-permission-obj.component';
 import { ToastrService } from 'ngx-toastr';
@@ -11,7 +17,14 @@ import { ActionType } from '@app/shared/enums/action-type.enum';
 import { TreeNode } from 'primeng/api';
 import { PermissionType } from '@app/shared/enums/permission-type.enum';
 import { TreeTable } from 'primeng/treetable';
-import { _PermissionModel, FuncModuleModel, GroupPermissionModel, ObjClassActionModel, ObjClassModel, PermissionActionModel } from '../shared/models/permission.model';
+import {
+  _PermissionModel,
+  FuncModuleModel,
+  GroupPermissionModel,
+  ObjClassActionModel,
+  ObjClassModel,
+  PermissionActionModel,
+} from '../shared/models/permission.model';
 import { PermissionService } from '../shared/services/permission.service';
 
 @Component({
@@ -23,6 +36,13 @@ export class FuncModulePermissionComponent implements OnInit {
   //#region Input, Output
 
   @Input() selectedGroupPermission: GroupPermissionModel;
+  @Input() set domainId(value: string) {
+    this._domainId = value;
+    if (value) this._loadObjClass(this.searchKey, this.selectedFuncModuleCode);
+  }
+  get domainId(): string {
+    return this._domainId;
+  }
   @Input() set groupPermissionId(value: string) {
     this._groupPermissionId = value;
     if (value) this._loadPermissionByGroup(value);
@@ -52,6 +72,7 @@ export class FuncModulePermissionComponent implements OnInit {
   //#region Variable
 
   private _groupPermissionId: string;
+  private _domainId: string = '00000000-0000-0000-0000-000000000000';
   private _checkAll = {
     [PermissionType.AllowView]: 0,
     [PermissionType.AllowCreate]: 0,
@@ -129,7 +150,8 @@ export class FuncModulePermissionComponent implements OnInit {
     private _authService: AuthService,
     private _permService: PermissionService,
     private _toastrService: ToastrService,
-    private _translateService: TranslateService
+    private _translateService: TranslateService,
+    private _cdr: ChangeDetectorRef
   ) {
     this.cols = [
       { field: 'name', width: '180px', type: 'textbox', header: '' },
@@ -167,6 +189,10 @@ export class FuncModulePermissionComponent implements OnInit {
 
   ngOnInit(): void {
     this._loadFuncModuleList();
+  }
+
+  ngAfterContentChecked() {
+    this._cdr.detectChanges();
   }
 
   //#endregion
@@ -272,56 +298,60 @@ export class FuncModulePermissionComponent implements OnInit {
   //#region Data
 
   private _loadObjClass(searchKey: string, funcModuleCode: string) {
-    this._permService.OC_getList(searchKey, funcModuleCode).subscribe(
-      (rs) => {
-        let result = rs as ApiReturnModel;
-        if (result.code == 0) {
-          this.listObjClass = result.data as ObjClassModel[];
-          this.listObjClassNode = this.convertToTreeNode(this.listObjClass);
-          this._loadChildObjClass(searchKey);
-        } else {
-          if (!this._authService.checkInvalidResponse(result))
-            this._toastrService.error(result.message);
+    this._permService
+      .OC_getListV2(searchKey, funcModuleCode, this.domainId)
+      .subscribe(
+        (rs) => {
+          let result = rs as ApiReturnModel;
+          if (result.code == 0) {
+            this.listObjClass = result.data as ObjClassModel[];
+            this.listObjClassNode = this.convertToTreeNode(this.listObjClass);
+            this._loadChildObjClass(searchKey);
+          } else {
+            if (!this._authService.checkInvalidResponse(result))
+              this._toastrService.error(result.message);
+          }
+        },
+        (error) => {
+          this._toastrService.error(error.message);
         }
-      },
-      (error) => {
-        this._toastrService.error(error.message);
-      }
-    );
+      );
   }
 
   private _loadChildObjClass(searchKey: string) {
-    this._permService.OC_getList(searchKey, FuncModuleCode.FMITDL).subscribe(
-      (rs) => {
-        let result = rs as ApiReturnModel;
-        if (result.code == 0) {
-          this.listChildObjClass = result.data as ObjClassModel[];
-          this.listObjClassNode = this.listObjClassNode.map((item) => {
-            const listFilterChildObjClass = this.listChildObjClass.filter(
-              (childObjClass) =>
-                childObjClass?.parentObjClassCode === item?.data?.code
-            );
-            item.children = this.convertToTreeNode(listFilterChildObjClass);
-            return item;
-          });
+    this._permService
+      .OC_getListV2(searchKey, FuncModuleCode.FMITDL, this.domainId)
+      .subscribe(
+        (rs) => {
+          let result = rs as ApiReturnModel;
+          if (result.code == 0) {
+            this.listChildObjClass = result.data as ObjClassModel[];
+            this.listObjClassNode = this.listObjClassNode.map((item) => {
+              const listFilterChildObjClass = this.listChildObjClass.filter(
+                (childObjClass) =>
+                  childObjClass?.parentObjClassCode === item?.data?.code
+              );
+              item.children = this.convertToTreeNode(listFilterChildObjClass);
+              return item;
+            });
 
-          this.mergePermissionToTreeNode(
-            this.listObjClass,
-            this.Perm_listPermissionByGroup
-          );
-          this.mergePermissionToTreeNode(
-            this.listChildObjClass,
-            this.Perm_listPermissionByGroup
-          );
-        } else {
-          if (!this._authService.checkInvalidResponse(result))
-            this._toastrService.error(result.message);
+            this.mergePermissionToTreeNode(
+              this.listObjClass,
+              this.Perm_listPermissionByGroup
+            );
+            this.mergePermissionToTreeNode(
+              this.listChildObjClass,
+              this.Perm_listPermissionByGroup
+            );
+          } else {
+            if (!this._authService.checkInvalidResponse(result))
+              this._toastrService.error(result.message);
+          }
+        },
+        (error) => {
+          this._toastrService.error(error.message);
         }
-      },
-      (error) => {
-        this._toastrService.error(error.message);
-      }
-    );
+      );
   }
 
   private _loadFuncModuleList() {
@@ -472,7 +502,7 @@ export class FuncModulePermissionComponent implements OnInit {
         (accumulator, currentValue) => accumulator + currentValue,
         listNodes.length
       );
-    return sumWithInitial ?? tt.totalRecords;
+    return sumWithInitial ?? tt.totalRecords ?? 0;
   }
 
   displayRowIndex(currentNode: TreeNode<ObjClassModel>, tt: TreeTable) {

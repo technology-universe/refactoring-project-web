@@ -9,6 +9,7 @@ import { GroupPermissionModel } from '../shared/models/permission.model';
   encapsulation: ViewEncapsulation.None,
 })
 export class PermissionComponent implements OnInit {
+  @Input() domainId: string;
   @Input() groupPermissionId: string;
   @Input() selectedGroupPermission: GroupPermissionModel;
 
