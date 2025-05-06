@@ -1,4 +1,4 @@
-<div class="card full-height">
+<div class="card">
     <div class="card-body">
         <div class="detail-page">
             <div class="title">
@@ -28,10 +28,10 @@
                 <span class="badge---badge-success"><strong class="font-8">{{'global_amount' | translate }} : {{allData.length}}</strong></span>
             </div>
             <div class="table-responsive">
-                <perfect-scrollbar [config]="scrollbarConfig" style="height: calc(100vh - 20em);"  *ngIf="showingData.length > 0">
+                <perfect-scrollbar [config]="scrollbarConfig" style="height: calc(100vh - 24rem);"  *ngIf="allData.length > 0">
                     <table class="table table-borderless table-hover">
-                        <tbody *ngIf="showingData.length > 0">
-                            <tr *ngFor="let groupPerm of showingData" 
+                        <tbody *ngIf="allData.length > 0">
+                            <tr *ngFor="let groupPerm of allData | slice: (page-1) * pageSize : page * pageSize" 
                                 [ngClass]="{ 'active-row' : selectedGroupPermissionId === groupPerm.id}" 
                                 style="cursor: pointer;" 
                                 (click)="onSelect(groupPerm)">
@@ -46,7 +46,7 @@
                         </tbody> 
                     </table>
                 </perfect-scrollbar>
-                <div class="mt-2" *ngIf="showingData.length == 0">
+                <div class="mt-2" *ngIf="allData.length == 0">
                     <em class="not-found-content">{{'global_not-found' | translate}}</em>
                 </div>
             </div>
@@ -54,7 +54,7 @@
     </div>
     <div class="card-footer" *ngIf="allData.length">
         <ngb-pagination 
-            [(page)]="page" (pageChange)="changePage($event)"
+            [(page)]="page"
             [pageSize]="pageSize" [collectionSize]="allData.length" [boundaryLinks]="true" [maxSize]="3" [rotate]="true" [ellipses]="false"
             aria-label="Default pagination" class="pagination-rounded d-flex justify-content-end">
         </ngb-pagination> 

@@ -85,6 +85,10 @@ import { PopupService } from '../shared/services/popup.service';
 import { MapClusterService } from '@app/core/map/services/map.cluster.service';
 import WMTSCapabilities from 'ol/format/WMTSCapabilities';
 import * as turf from '@turf/turf';
+import { ParamService } from '@app/core/services/system/param.service';
+import { CacheAll } from '@app/core/lib/cache';
+import { CacheConst } from '@app/core/constant/AnyConstant';
+import { ParamModel } from '@app/shared/models/param.model';
 
 @Component({
   selector: 'app-main',
@@ -254,7 +258,8 @@ export class MainClusterComponent implements AfterViewInit {
     private _activatedRoute: ActivatedRoute,
     private _dynamicByAreaService: DynamicByAreaService,
     private _mainService: MainService,
-    private _popupService: PopupService
+    private _popupService: PopupService,
+    private _paramService: ParamService
   ) {
     //check permission
     this._isAdmin = this._authService.isAdmin();
@@ -307,7 +312,8 @@ export class MainClusterComponent implements AfterViewInit {
     this._registryMapTool();
     this._registryViewEvent();
     this._registryMapEvent();
-    this._registryBaseLayer();
+    this._getParamByCondition();
+    // this._registryBaseLayer();
     // this._getListLayer();
     // this._loadDataByGroup();
     this._registryFunctionLayer();
@@ -555,15 +561,17 @@ export class MainClusterComponent implements AfterViewInit {
     // });
   }
 
-  private _registryBaseLayer() {
+  private _registryBaseLayer(bbox: number[]) {
     this._mapService.getWMTS((WMTSCapabilities) => {
       this._WMTSCapabilities = WMTSCapabilities;
       this._districtTileLayer = this._basicService.isActiveForVTU()
         ? this._mapService.initDistrictTileLayerByArcGisWMTSCapabilities(
-            WMTSCapabilities
+            WMTSCapabilities,
+            bbox
           )
         : this._mapService.initDistrictTileLayerByWMTSCapabilities(
-            WMTSCapabilities
+            WMTSCapabilities,
+            bbox
           );
       // const WMTSCapabilities = this.mapService.getArcGisWMTSCapabilities();
       // this._districtTileLayer = this.mapService.initDistrictTileLayerByArcGisWMTSCapabilities(WMTSCapabilities);
@@ -572,8 +580,9 @@ export class MainClusterComponent implements AfterViewInit {
       // this._wardTileLayer = this.mapService.initWardTileLayer();
 
       this._districtVectorImageLayer =
-        this._mapService.initDistrictVectorImageLayer();
-      this._wardVectorImageLayer = this._mapService.initWardVectorImageLayer();
+        this._mapService.initDistrictVectorImageLayer(bbox);
+      this._wardVectorImageLayer =
+        this._mapService.initWardVectorImageLayer(bbox);
 
       this._map.addLayer(this._districtTileLayer);
       // this._map.addLayer(this._wardTileLayer);
@@ -2356,6 +2365,27 @@ export class MainClusterComponent implements AfterViewInit {
 
   //#region Data
 
+  private _getParamByCondition() {
+    const domainId = CacheAll.getCookie(CacheConst.DOMAIN_ID);
+    this._paramService
+      .getByCondition({
+        code: 'THAMSO_RANHGIOI',
+        catParameterCode: 'THAMSO_RANHGIOI',
+        domainId: domainId,
+      })
+      .subscribe((res: ApiReturnModel) => {
+        if (res.code !== 0) return;
+        const data = res.data as ParamModel;
+        const value = JSON.parse(data.value);
+        const bbox = value.bbox;
+        const center = value.center;
+        const wkt = decodeURIComponent(value.wkt);
+        this._mapService.setWKT(wkt, center);
+        if (!bbox) return;
+        this._registryBaseLayer(bbox);
+      });
+  }
+
   private _getListLayer(layers: LayerListModel[]) {
     this.listLayers = layers.filter(
       (layer) =>
@@ -2869,7 +2899,11 @@ export class MainClusterComponent implements AfterViewInit {
             );
             for (const group of this.layerGroupData) {
               group.childrend = group.childrend
-                .filter((layer) => layer?.status?.code === StatusType.Show)
+                .filter(
+                  (layer) =>
+                    layer?.status?.code === StatusType.Show ||
+                    layer?.statusCode === StatusType.Show
+                )
                 .filter((child: LayerListModel) => {
                   const wmtsLayer = (this._WMTSCapabilities as any)?.[
                     'Contents'

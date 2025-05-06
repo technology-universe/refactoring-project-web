@@ -1,0 +1,134 @@
+<div class="content-wrapper">
+    <div class="page-header">
+        <h3 class="page-title text-uppercase">
+             <button class="btn btn-exit" title="{{'global_back' | translate}}" (click)="back()"><em class="mdi mdi-keyboard-backspace"></em></button>
+        </h3>
+        <nav class="breadcrumb-nav" aria-label="breadcrumb">
+          <ol class="breadcrumb">
+            <li class="breadcrumb-item"><a href="javascript:;" class="cursor-disabled">{{"sidebar-menu-system_management" | translate}}</a></li>
+            <li class="breadcrumb-item"><a routerLink="/system-management/user-saas">{{"sidebar-menu-system_management_user" | translate}}</a></li>
+            <li class="breadcrumb-item active" aria-current="page">{{"user-detail-title" | translate}}</li>
+          </ol>
+        </nav>
+    </div>
+    
+    <div class="card">
+        <div class="card-body">
+            <div class="detail-page">
+                <div class="row" *ngIf="userDetail">
+                    <div class="col-md-6 col-12 pl-2 pr-2 stretch-card">    
+                        <div class="group-infor mt-3">
+                            <label class="group-label">{{'user-detail-title' | translate}}</label>
+                            <div class="group-content pl-3">
+                                <div class="row mb-1">
+                                    <p class="col-form-p col-lg-3 col-md-4 col-4 font-weight-bold">{{'user-fullname' | translate}}:</p>
+                                    <div class="col-lg-9 col-md-8 col-8">
+                                        <span *ngIf="userDetail.firstName || userDetail.lastName" class="font-weight-bold">{{userDetail.lastName}} {{userDetail.firstName}}</span>
+                                        <span *ngIf="!(userDetail.firstName || userDetail.lastName)"><em>{{'global_no-infor' | translate}}</em></span>
+                                    </div>
+                                </div> 
+                                <div class="row mb-1">
+                                    <p class="col-form-p col-lg-3 col-md-4 col-4 font-weight-bold">{{'user-birthday' | translate}}:</p>
+                                    <div class="col-lg-9 col-md-8 col-8">
+                                        <span *ngIf="userDetail.birthday">{{formatDate(userDetail.birthday)}}</span>
+                                        <span *ngIf="!userDetail.birthday" class="not-found-content"><em>{{'global_no-infor' | translate}}</em></span>
+                                    </div>
+                                </div> 
+                                <div class="row mb-1">
+                                    <p class="col-form-p col-lg-3 col-md-4 col-4 font-weight-bold">{{'user-gender' | translate}}:</p>
+                                    <div class="col-lg-9 col-md-8 col-8">
+                                        <span *ngIf="userDetail.gender && userDetail.gender.code === '1'">{{'user-gender_m' | translate}}</span>
+                                        <span *ngIf="userDetail.gender && userDetail.gender.code === '2'">{{'user-gender_f' | translate}}</span>
+                                        <span *ngIf="!userDetail.gender || (userDetail.gender && userDetail.gender.code === '0')" class="not-found-content"><em>{{'global_no-infor' | translate}}</em></span>
+                                    </div>
+                                </div> 
+                                <div class="row mb-1">
+                                    <p class="col-form-p col-lg-3 col-md-4 col-4 font-weight-bold">{{'global_avatar' | translate}}:</p>
+                                    <div class="col-lg-9 col-md-8 col-8">
+                                        <img *ngIf="checkAvatarUrl(userDetail.avatarUrl)" src="{{userDetail.avatarUrl}}" class="rounded-circle" alt="" width="150" height="150">
+                                        <span *ngIf="!checkAvatarUrl(userDetail.avatarUrl)" class="avatar-title user-default-avt bg-primary">{{userDetail.lastName.charAt(0)}}{{userDetail.firstName.charAt(0)}}</span>
+                                    </div>
+                                </div>
+                                <div class="row mb-1">
+                                    <p class="col-form-p col-lg-3 col-md-4 col-4 font-weight-bold">{{'user-contact' | translate}}:</p>
+                                    <div class="col-lg-9 col-md-8 col-8">
+                                        <p class="mb-3" title="{{'user-address' | translate}}">
+                                            <span class="mdi mdi-home-map-marker text-primary"></span> 
+                                            <span class="pl-2" *ngIf="userDetail.address">{{userDetail.address}}</span>
+                                            <span *ngIf="!userDetail.address" class="not-found-content pl-2"><em>{{'global_no-infor' | translate}}</em></span>
+                                        </p>
+                                        <p class="mb-3" title="{{'user-mail' | translate}}">
+                                            <span class="mdi mdi-email-outline text-warning"></span> 
+                                            <span class="pl-2" *ngIf="userDetail.email">{{userDetail.email}}</span>
+                                            <span *ngIf="!userDetail.email" class="not-found-content pl-2"><em>{{'global_no-infor' | translate}}</em></span>
+                                        </p>
+                                        <p class="mb-3" title="{{'user-phone' | translate}}">
+                                            <span class="mdi mdi-phone text-success"></span> 
+                                            <span class="pl-2" *ngIf="userDetail.phone">{{userDetail.phone}}</span>
+                                            <span *ngIf="!userDetail.phone" class="not-found-content pl-2"><em>{{'global_no-infor' | translate}}</em></span>
+                                        </p>
+                                        <p class="mb-3" *ngIf="userDetail.secondPhone" title="{{'user-secondphone' | translate}}">
+                                            <span class="mdi mdi-phone-plus-outline text-info"></span> 
+                                            <span class="pl-2">{{userDetail.secondPhone}}</span>
+                                        </p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-6 col-12 pl-2 pr-2 stretch-card">    
+                        <div class="group-infor mt-3">
+                            <label class="group-label">{{'user-account' | translate}}</label>
+                            <div class="group-content pl-3">
+                                <div class="row mb-1">
+                                    <p class="col-form-p col-lg-3 col-md-4 col-4 font-weight-bold">{{'user-username' | translate}}:</p>
+                                    <div class="col-lg-9 col-md-8 col-8">                           
+                                        <span class="font-weight-bold">{{userDetail.username}}</span>
+                                    </div>
+                                </div>
+                                <div class="row mb-1">
+                                    <p class="col-form-p col-lg-3 col-md-4 col-4 font-weight-bold">{{'user-role' | translate}}:</p>
+                                    <div class="col-lg-9 col-md-8 col-8">
+                                        <span *ngIf="!userDetail.role; else roleUser" class="not-found-content"><em>{{'global_no-infor' | translate}}</em></span>
+                                        <ng-template #roleUser>
+                                            <span *ngIf="userDetail.role.code === 'ADMIN'" class="badge badge-bg-warning">{{userDetail.role.code}}</span>
+                                            <span *ngIf="userDetail.role.code === 'OPERATOR'" class="badge badge-bg-primary">{{userDetail.role.code}}</span>
+                                            <span *ngIf="userDetail.role.code === 'LGSP'" class="badge badge-bg-info">{{userDetail.role.code}}</span>
+                                            <td *ngIf="!defaultRoles.includes(userDetail.role.code)"><span class="badge badge-pill badge-bg-success">{{userDetail.role.code}}</span></td>
+                                        </ng-template>
+                                    </div>
+                                </div>
+                                <div class="row mb-1">
+                                    <p class="col-form-p col-lg-3 col-md-4 col-4 font-weight-bold">{{'user-organization' | translate}}:</p>
+                                    <div class="col-lg-9 col-md-8 col-8">
+                                        <span *ngIf="userDetail.department">{{userDetail.department.name}}</span>
+                                        <span *ngIf="!userDetail.department" class="not-found-content"><em>{{'global_no-infor' | translate}}</em></span>
+                                    </div>
+                                </div> 
+                                <div class="row mb-1">
+                                    <p class="col-form-p col-lg-3 col-md-4 col-4 font-weight-bold">{{'user-position' | translate}}:</p>
+                                    <div class="col-lg-9 col-md-8 col-8">
+                                        <span *ngIf="userDetail.position">{{userDetail.position.name}}</span>
+                                        <span *ngIf="!userDetail.position" class="not-found-content"><em>{{'global_no-infor' | translate}}</em></span>
+                                    </div>
+                                </div>
+                                <div class="row mb-1">
+                                    <p class="col-form-p col-lg-3 col-md-4 col-4 font-weight-bold">{{'user-status' | translate}}:</p>
+                                    <div class="col-lg-9 col-md-8 col-8">                           
+                                        <span *ngIf="userDetail.status && userDetail.status.code === '0'" class="badge badge-bg-danger">{{'user-inactive' | translate}}</span>
+                                        <span *ngIf="userDetail.status && userDetail.status.code === '1'" class="badge badge-bg-success">{{'user-active' | translate}}</span>                                              
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="w-100 mt-3 text-center">
+                    <button *ngIf="!isLockInformationUser(userDetail)" class="btn btn-primary p-2" (click)="edit()"><span class="mdi mdi-pencil"></span> {{'global_edit' | translate}}</button>
+                    <button *ngIf="!isOwnerAccount()" class="btn btn-danger p-2 ml-2" (click)="delete()"><span class="mdi mdi-delete"></span> {{'global_delete' | translate}}</button>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<confirm-modal (onClick)="submit($event)" [title]="title" [content]="subTitle" [type]="modalType"></confirm-modal>

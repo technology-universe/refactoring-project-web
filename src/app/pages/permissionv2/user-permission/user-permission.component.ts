@@ -6,7 +6,10 @@ import { Basic } from '@core/lib/basic';
 import { AuthService } from '@app/core/services/auth/auth.service';
 import { PerfectScrollbarConfigInterface } from 'ngx-perfect-scrollbar';
 import { DetailUserComponent } from './detail-user/detail-user.component';
-import { GroupPermissionModel, UserPermissionModel } from '../shared/models/permission.model';
+import {
+  GroupPermissionModel,
+  UserPermissionModel,
+} from '../shared/models/permission.model';
 import { UsersModel } from '../shared/models/user.model';
 import { PermissionService } from '../shared/services/permission.service';
 import { UserService } from '../shared/services/user.service';
@@ -21,6 +24,7 @@ export class UserPermissionComponent implements OnInit {
 
   @ViewChild(DetailUserComponent) detailUserModal;
 
+  @Input() domainId: string = '00000000-0000-0000-0000-000000000000';
   @Input() selectedGroupPermission: GroupPermissionModel;
   @Input() set groupPermissionId(value: string) {
     this._groupPermissionId = value;
@@ -150,35 +154,37 @@ export class UserPermissionComponent implements OnInit {
   }
 
   private _getAllUser(searchKey: string) {
-    this._userService.getListAllUsers(searchKey).subscribe(
-      (rs) => {
-        let result = rs as ApiReturnModel;
-        if (result.code == 0) {
-          this.allUsers = [];
-          for (let user of result.data) {
-            if (user.role.code != 'ADMIN') this.allUsers.push(user);
+    this._userService
+      .getListAllUsersBySuperAdmin(this.domainId, searchKey)
+      .subscribe(
+        (rs) => {
+          let result = rs as ApiReturnModel;
+          if (result.code == 0) {
+            this.allUsers = [];
+            for (let user of result.data) {
+              if (user.role.code != 'ADMIN') this.allUsers.push(user);
+            }
+            if (this.allUsers.length == this.userInPermGroup.length) {
+              this.isCheckAll = true;
+            }
+            const ids = this.userInPermGroup.map((item) => item.user.id);
+            this.allUsers = Basic.sortArrayObjectByArray(
+              this.allUsers,
+              ids,
+              'id',
+              'desc'
+            );
+            this.ascInfo = false;
+            this.ascCheck = false;
+          } else {
+            if (!this._authService.checkInvalidResponse(result))
+              this._toastrService.error(result.message);
           }
-          if (this.allUsers.length == this.userInPermGroup.length) {
-            this.isCheckAll = true;
-          }
-          const ids = this.userInPermGroup.map((item) => item.user.id);
-          this.allUsers = Basic.sortArrayObjectByArray(
-            this.allUsers,
-            ids,
-            'id',
-            'desc'
-          );
-          this.ascInfo = false;
-          this.ascCheck = false;
-        } else {
-          if (!this._authService.checkInvalidResponse(result))
-            this._toastrService.error(result.message);
+        },
+        (error) => {
+          this._toastrService.error(error.message);
         }
-      },
-      (error) => {
-        this._toastrService.error(error.message);
-      }
-    );
+      );
   }
 
   private _getAllUserEnterprise(searchKey: string) {

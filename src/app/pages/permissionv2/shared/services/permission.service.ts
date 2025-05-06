@@ -57,7 +57,7 @@ export class PermissionService {
 
   //#region GP_Group Permission
   GP_getListPaging(page: number, sort: string, sortBy:string, searchKey: string, domainId: string){
-    const url = this.systemApiUrl.concat(Constant.SM_GP_LIST_PAGING_V2)
+    const url = this.systemApiUrl.concat(Constant.SM_GP_LIST_PAGING_V2_BY_SUPERADMIN)
                                         .replace("{page}", "" + page)
                                         .replace("{sort}", sort)
                                         .replace("{sortBy}", sortBy)
@@ -68,6 +68,13 @@ export class PermissionService {
 
   GP_getList(searchKey: string){
     const url = this.systemApiUrl.concat(Constant.SM_GP_GET_LIST)
+                                        .replace("{searchKey}", searchKey);    
+    return this.http.get(url);
+  }
+
+  GP_getListBySuperAdmin(searchKey: string, domainId: string){
+    const url = this.systemApiUrl.concat(Constant.SM_GP_GET_LIST_V2_BY_SUPERADMIN)
+                                        .replace("{domainId}", domainId)   
                                         .replace("{searchKey}", searchKey);    
     return this.http.get(url);
   }

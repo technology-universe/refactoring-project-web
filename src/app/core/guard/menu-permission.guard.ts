@@ -56,7 +56,7 @@ export class MenuPermissionGuard implements CanActivate, CanActivateChild {
   }
 
   async checkMenuPermission(url: string) {
-    const promise = await this.mainService.checkMenuPermission(url).toPromise();
+    const promise = await this.mainService.checkMenuPermission_V2(url).toPromise();
     const response = promise as ApiReturnModel;
     return response.code === 0;
   }

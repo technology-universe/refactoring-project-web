@@ -41,6 +41,19 @@ export class MainService {
     return this.http.get(url);
   }
 
+  getListObjClass_V2(funcCode: string, sort: string, sortBy: string, searchKey:string, hasPerm?: number, tableStatus = '', type = ''){    
+    let url = this.systemApiUrl.concat(LayerConstant.LAYER_LIST_GET_LIST_V2)
+                                  .replace("{searchKey}", searchKey)
+                                  .replace("{sort}", sort)
+                                  .replace("{sortBy}", sortBy)
+                                  .replace("{funcCode}", funcCode)
+                                  .replace("{type}", type)
+                                  .replace('{tableStatus}', tableStatus);
+    if (typeof hasPerm == "number" && (hasPerm == 0 || hasPerm == 1)) url = url.concat("&hasPerms=" + hasPerm);
+
+    return this.http.get(url);
+  }
+
   getListPagingObjClass(funcCode: string, sort: string, sortBy: string, searchKey:string, pageIndex: string, pageSize: string, objClassGroupId: string, hasPerm?: number){    
     let url = this.systemApiUrl.concat(LayerConstant.LAYER_LIST_GET_LIST_PAGING)
                                   .replace("{searchKey}", searchKey)
@@ -288,6 +301,11 @@ export class MainService {
     return this.http.get(url);
   }
 
+  public getMenuListTree_V2() {
+    const url = this.systemApiUrl.concat(LayerConstant.MENU_LIST_TREE_V2);
+    return this.http.get(url);
+  }
+
   public getMenuById(id) {
     const url = this.systemApiUrl.concat(LayerConstant.MENU_CRUD).concat(`/${id}`);
     return this.http.get(url);
@@ -303,6 +321,13 @@ export class MainService {
 
   public getListMenuByToken(sortOrder = 'asc', sortBy = 'seq') {
     const url = this.systemApiUrl.concat(LayerConstant.MENU_PERMISSION_BY_TOKEN)
+    .replace('{sortOrder}', sortOrder)
+    .replace('{sortBy}', sortBy);
+    return this.http.get(url);
+  }
+
+  public getListMenuByToken_V2(sortOrder = 'asc', sortBy = 'seq') {
+    const url = this.systemApiUrl.concat(LayerConstant.MENU_PERMISSION_BY_TOKEN_V2)
     .replace('{sortOrder}', sortOrder)
     .replace('{sortBy}', sortBy);
     return this.http.get(url);
@@ -350,6 +375,11 @@ export class MainService {
 
   public checkMenuPermission(path = '') {
     const url = this.systemApiUrl.concat(LayerConstant.MENU_PERMISSION_ACCEPT).replace('{path}', path);
+    return this.http.get(url);
+  }
+
+  public checkMenuPermission_V2(path = '') {
+    const url = this.systemApiUrl.concat(LayerConstant.MENU_PERMISSION_ACCEPT_V2).replace('{path}', path);
     return this.http.get(url);
   }
 

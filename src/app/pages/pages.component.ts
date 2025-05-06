@@ -322,7 +322,7 @@ export class PagesComponent implements OnInit {
   //#region Data
 
   getListMenu() {
-    this._mainService.getListMenuByToken().subscribe(
+    this._mainService.getListMenuByToken_V2().subscribe(
       (rs) => {
         let result = rs as ApiReturnModel;
         if (result.code == 0) {
@@ -518,6 +518,7 @@ export class PagesComponent implements OnInit {
                 CacheAll.deleteCookie(CacheConst.USER_TOKEN_SSO);
                 CacheAll.deleteCookie(CacheConst.USER_TOKEN_SSO_ID);
                 CacheAll.deleteCookie(CacheConst.USER_ID);
+                CacheAll.deleteCookie(CacheConst.DOMAIN_ID);
                 CacheAll.deleteCookie(CacheConst.USER_IMAGE);
                 CacheAll.deleteCookie(CacheConst.USER_DETAIL);
                 CacheAll.deleteCookie(CacheConst.USER_SESSION);

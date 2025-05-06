@@ -214,8 +214,15 @@
         (onMoveToCoordinates)="onMoveToCoordinates.emit($event)"
       ></popup-log-left-content>
       <p-divider *ngIf="!pagination?.hasNextPage" align="center">
-        <em class="pi pi-check-circle"></em>
-        Hoàn thành tải tất cả dữ liệu
+        <ng-container *ngIf="dataLog?.length">
+          <em class="pi pi-check-circle"></em>
+          Hoàn thành tải tất cả dữ liệu
+        </ng-container>
+        <ng-container *ngIf="!dataLog?.length">
+          <em class="not-found-content">{{
+            'global_not-found' | translate
+          }}</em>
+        </ng-container>
       </p-divider>
       <p-scrollTop
         target="parent"
