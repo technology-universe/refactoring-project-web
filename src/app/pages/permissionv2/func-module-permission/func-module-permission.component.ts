@@ -37,8 +37,8 @@ export class FuncModulePermissionComponent implements OnInit {
 
   @Input() selectedGroupPermission: GroupPermissionModel;
   @Input() set domainId(value: string) {
-    this._domainId = value;
-    if (value) this._loadFuncModuleList();
+    this._domainId = value ?? '00000000-0000-0000-0000-000000000000';
+    this._loadFuncModuleList();
   }
   get domainId(): string {
     return this._domainId;
@@ -187,9 +187,7 @@ export class FuncModulePermissionComponent implements OnInit {
 
   //#region Lifecycle Hook
 
-  ngOnInit(): void {
-    this._loadFuncModuleList();
-  }
+  ngOnInit(): void {}
 
   ngAfterContentChecked() {
     this._cdr.detectChanges();
