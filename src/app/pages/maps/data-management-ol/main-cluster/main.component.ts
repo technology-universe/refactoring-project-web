@@ -2378,9 +2378,16 @@ export class MainClusterComponent implements AfterViewInit {
         const data = res.data as ParamModel;
         const value = JSON.parse(data.value);
         const bbox = value.bbox;
-        const center = value.center;
+        const center =
+          decodeURIComponent(value.center)?.split(',')?.length > 1
+            ? decodeURIComponent(value.center)
+                .split(',')
+                .splice(0, 2)
+                .map(Number)
+            : [106.7, 11.15];
         const wkt = decodeURIComponent(value.wkt);
         this._mapService.setWKT(wkt, center);
+        this._mapService.goTo(this._view);
         if (!bbox) return;
         this._registryBaseLayer(bbox);
       });
