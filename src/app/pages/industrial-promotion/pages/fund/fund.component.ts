@@ -33,6 +33,74 @@ export class FundComponent implements OnInit {
   objClassCode: string = 'IPM_IndPromotionFund';
   objClass: LayerListModel = new LayerListModel();
   objFields: ObjectFieldModel[] = [];
+  fundObjFields = [
+    {
+      code: 'TotalFund',
+      children: [
+        { code: 'TC1' },
+        {
+          code: 'TypicalProductFundingTotal',
+          fundObjClassCode: 'IPM_AgriIndProductFund',
+          children: [
+            { code: 'TradeFairFundingLocal' },
+            { code: 'TradeFairLocalIndustryFund' },
+            { code: 'TotalSupportedEnterprises' },
+            { code: 'TotalBoothSupportNumber' },
+            { code: 'TradeFairParticipationFundingLocal' },
+            { code: 'TradeFairParticipationFundingNational' },
+            { code: 'TotalRuralFacilitiesTradeFairParticipation' },
+            { code: 'TotalBoothsTradeFairParticipation' },
+            { code: 'ExhibitionRoomFundingLocal' },
+            { code: 'ExhibitionRoomFundingNational' },
+            { code: 'TotalRuralFacilitiesExhibitionRoom' },
+            { code: 'VotingFundingDistrict' },
+            { code: 'VotingFundingProvince' },
+            { code: 'VotingFundingRegion' },
+            { code: 'VotingFundingNational' },
+          ],
+        },
+        {
+          code: 'JointVentureFundingTotal',
+          fundObjClassCode: 'IPM_AgriIndClusCollabFund',
+          children: [
+            { code: 'IndClusLocalPlanningSupportFund' },
+            { code: 'IndClusNationalPlanningSupportFund' },
+            { code: 'NumberOfIndClusPlanningSupport' },
+            { code: 'IndClusLocalEnvironmentalSupportFund' },
+            { code: 'IndClusNationalEnvironmentalSupportFund' },
+            { code: 'NumberOfIndClusEnvironmentalSupport' },
+          ],
+        },
+        {
+          code: 'DevHRFundTotal',
+          fundObjClassCode: 'IPM_AgriIndDevHRFund',
+          children: [
+            { code: 'NationalVocationalTrainingFund' },
+            { code: 'LocalVocationalTrainingFund' },
+            { code: 'VocationalTraineesCount' },
+            { code: 'NationalBusinessTrainingFund' },
+            { code: 'LocalBusinessTrainingFund' },
+            { code: 'BusinessTraineesCount' },
+            { code: 'NationalSeminarSupportFund' },
+            { code: 'LocalSeminarSupportFund' },
+            { code: 'SeminarCount' },
+            { code: 'DelegatesCount' },
+            { code: 'NationalSurveyTripSupportFund' },
+            { code: 'LocalSurveyTripSupportFund' },
+            { code: 'SurveyTripCount' },
+            { code: 'ParticipantsCount' },
+            { code: 'CreatedAt' },
+            { code: 'UpdatedAt' },
+          ],
+        },
+        { code: 'TC5' },
+        { code: 'TC6' },
+        { code: 'TC7' },
+        { code: 'TC8' },
+        { code: 'TC9' },
+      ],
+    },
+  ];
   showingData: any[] = [];
 
   scrollbarConfig: PerfectScrollbarConfigInterface = { suppressScrollX: false };
@@ -97,7 +165,7 @@ export class FundComponent implements OnInit {
   }
 
   //#endregion
-  
+
   //#region Data
 
   private _loadObjClass() {
@@ -126,6 +194,7 @@ export class FundComponent implements OnInit {
             this.objFields = result.data.filter(
               (item: ObjectFieldModel) => item?.[ObjectFieldShowType.List] && item?.code == "TotalFund"
             );
+            //this.mergeFullFundObjField(this.fundObjFields);
           } else {
             if (!this._authService.checkInvalidResponse(result))
               this._toastrService.error(result.message);
@@ -184,6 +253,19 @@ export class FundComponent implements OnInit {
     return this.objFields.find(
       (objField) => fundObjField.code === objField.code
     );
+  }
+
+  mergeFullFundObjField(fundObjFields) {
+    fundObjFields.forEach((fundObjField) => {
+      if (fundObjField.children?.length > 0)
+        this.mergeFullFundObjField(fundObjField.children);
+      const fullFundObjField = this.getFullFundObjField(fundObjField);
+      Object.assign(fundObjField, fullFundObjField);
+      if (fundObjField?.children?.every((child) => !child?.children?.length)) {
+        const group = this.groupBy(fundObjField.children);
+        fundObjField.group = group;
+      }
+    });
   }
 
   executeMultipleApi(apis) {
