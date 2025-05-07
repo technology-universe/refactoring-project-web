@@ -73,8 +73,13 @@ export class UserService {
     return this.http.get(url);
   }
 
-  getListAllUsersBySuperAdmin(domainId:string, searchKey:string){
-    const url = this.systemApiUrl.concat(Constant.SM_USER_GET_LIST_BY_SUPERADMIN).replace("{domainId}", domainId).replace("{searchKey}", searchKey).concat('&isAll=true');
+  getListAllUsersBySuperAdmin(domainId:string, searchKey:string, permissionGroupId: string){
+    const url = this.systemApiUrl
+    .concat(Constant.SM_USER_GET_LIST_BY_SUPERADMIN)
+    .replace("{domainId}", domainId)
+    .replace("{searchKey}", searchKey)
+    .replace("{permissionGroupId}", permissionGroupId)
+    .concat('&isAll=true');
     return this.http.get(url);
   }
 

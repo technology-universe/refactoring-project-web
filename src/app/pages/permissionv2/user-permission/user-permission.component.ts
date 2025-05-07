@@ -155,7 +155,7 @@ export class UserPermissionComponent implements OnInit {
 
   private _getAllUser(searchKey: string) {
     this._userService
-      .getListAllUsersBySuperAdmin(this.domainId, searchKey)
+      .getListAllUsersBySuperAdmin(this.domainId, searchKey, this.groupPermissionId)
       .subscribe(
         (rs) => {
           let result = rs as ApiReturnModel;
