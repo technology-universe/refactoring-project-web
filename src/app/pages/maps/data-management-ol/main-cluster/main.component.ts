@@ -239,6 +239,8 @@ export class MainClusterComponent implements AfterViewInit {
   private _mouseCaptureEnd;
   // valueEmitter = new Subject<any>();
   // valueEmitted$ = this.valueEmitter.asObservable();
+  bbox: any;
+  provinceId: string;
 
   //#endregion
 
@@ -307,17 +309,17 @@ export class MainClusterComponent implements AfterViewInit {
   }
 
   ngAfterViewInit(): void {
-    this._registryView();
-    this._registryMap();
-    this._registryMapTool();
-    this._registryViewEvent();
-    this._registryMapEvent();
+    // this._registryView();
+    // this._registryMap();
+    // this._registryMapTool();
+    // this._registryViewEvent();
+    // this._registryMapEvent();
     this._getParamByCondition();
     // this._registryBaseLayer();
     // this._getListLayer();
     // this._loadDataByGroup();
-    this._registryFunctionLayer();
-    this._registryFunctionLayerEvent();
+    // this._registryFunctionLayer();
+    // this._registryFunctionLayerEvent();
   }
 
   ngOnDestroy() {
@@ -561,17 +563,19 @@ export class MainClusterComponent implements AfterViewInit {
     // });
   }
 
-  private _registryBaseLayer(bbox: number[]) {
+  private _registryBaseLayer() {
     this._mapService.getWMTS((WMTSCapabilities) => {
       this._WMTSCapabilities = WMTSCapabilities;
       this._districtTileLayer = this._basicService.isActiveForVTU()
         ? this._mapService.initDistrictTileLayerByArcGisWMTSCapabilities(
             WMTSCapabilities,
-            bbox
+            this.provinceId,
+            this.bbox
           )
         : this._mapService.initDistrictTileLayerByWMTSCapabilities(
             WMTSCapabilities,
-            bbox
+            this.provinceId,
+            this.bbox
           );
       // const WMTSCapabilities = this.mapService.getArcGisWMTSCapabilities();
       // this._districtTileLayer = this.mapService.initDistrictTileLayerByArcGisWMTSCapabilities(WMTSCapabilities);
@@ -580,9 +584,10 @@ export class MainClusterComponent implements AfterViewInit {
       // this._wardTileLayer = this.mapService.initWardTileLayer();
 
       this._districtVectorImageLayer =
-        this._mapService.initDistrictVectorImageLayer(bbox);
-      this._wardVectorImageLayer =
-        this._mapService.initWardVectorImageLayer(bbox);
+        this._mapService.initDistrictVectorImageLayer(this.bbox);
+      this._wardVectorImageLayer = this._mapService.initWardVectorImageLayer(
+        this.bbox
+      );
 
       this._map.addLayer(this._districtTileLayer);
       // this._map.addLayer(this._wardTileLayer);
@@ -2373,24 +2378,45 @@ export class MainClusterComponent implements AfterViewInit {
         catParameterCode: 'THAMSO_RANHGIOI',
         domainId: domainId,
       })
-      .subscribe((res: ApiReturnModel) => {
-        if (res.code !== 0) return;
-        const data = res.data as ParamModel;
-        const value = JSON.parse(data.value);
-        const bbox = value.bbox;
-        const center =
-          decodeURIComponent(value.center)?.split(',')?.length > 1
-            ? decodeURIComponent(value.center)
-                .split(',')
-                .splice(0, 2)
-                .map(Number)
-            : [106.7, 11.15];
-        const wkt = decodeURIComponent(value.wkt);
-        this._mapService.setWKT(wkt, center);
-        this._mapService.goTo(this._view);
-        if (!bbox) return;
-        this._registryBaseLayer(bbox);
-      });
+      .subscribe(
+        (res: ApiReturnModel) => {
+          if (res.code !== 0) return;
+          const data = res.data as ParamModel;
+          const value = JSON.parse(data.value);
+          this.bbox = value.bbox;
+          this.provinceId = value.provinceId;
+          if (!this.bbox || !this.provinceId) {
+            this._toastrService.error(
+              'Không tìm thấy thông số cấu hình ranh giới!'
+            );
+            return;
+          }
+          const center =
+            decodeURIComponent(value.center)?.split(',')?.length > 1
+              ? decodeURIComponent(value.center)
+                  .split(',')
+                  .splice(0, 2)
+                  .map(Number)
+              : [106.7, 11.15];
+          const wkt = value.wkt ? decodeURIComponent(value.wkt) : undefined;
+          this._mapService.setWKT(wkt, center);
+
+          this._registryView();
+          this._registryMap();
+          this._registryMapTool();
+          this._registryViewEvent();
+          this._registryMapEvent();
+          this._registryBaseLayer();
+          this._registryFunctionLayer();
+          this._registryFunctionLayerEvent();
+          this._mapService.goTo(this._view);
+        },
+        (error) => {
+          this._toastrService.error(
+            'Không tìm thấy thông số cấu hình ranh giới!'
+          );
+        }
+      );
   }
 
   private _getListLayer(layers: LayerListModel[]) {
