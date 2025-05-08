@@ -48,7 +48,7 @@ export class LogService {
   }
 
   checkDepartmentPermission(data?: any) {
-    const url = this.DRT_API_URL + 'auth/inspection';
+    const url = this.DRT_API_URL + 'auth/inspection/permission';
     return this._http.post(url, data);
   }
 
