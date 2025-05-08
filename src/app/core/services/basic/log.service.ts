@@ -47,6 +47,11 @@ export class LogService {
     return this._http.get(url, { responseType: 'blob' });
   }
 
+  checkDepartmentPermission(data?: any) {
+    const url = this.DRT_API_URL + 'auth/inspection';
+    return this._http.post(url, data);
+  }
+
   addQueryParams(url: string, queryParams?: any) {
     if (
       queryParams &&
