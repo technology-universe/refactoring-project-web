@@ -204,6 +204,17 @@ export class DocumentService {
 
     return this.http.get(url);
   }
+
+  getListDepartmentV2(sortBy: string = 'code', sortOrder: string = 'asc', searchKey: string = '') {
+    const url = this.catApiUrl.concat(ContantDepartment.DEPARTMENT_LIST)
+      .concat('&path=inspection-v2')
+      .replace("{sortBy}", sortBy)
+      .replace("{sortOrder}", sortOrder)
+      .replace("{searchKey}", searchKey);
+
+    return this.http.get(url);
+  }
+  
   getListDistrict(sortBy: string = 'code', sortOrder: string = 'asc', searchKey: string = '') {
     const url = `${this.catApiUrl}${Constant.GET_LIST_DISTRICT}`
       .replace('{sortBy}', sortBy)

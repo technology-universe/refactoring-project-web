@@ -236,7 +236,7 @@ export class RecommendComponent implements OnInit {
     }
 
     private _loadDepartments() {
-        this._documentService.getListDepartment()
+        this._documentService.getListDepartmentV2()
             .subscribe(
                 (rs) => {
                     let result = rs as ApiReturnModel;

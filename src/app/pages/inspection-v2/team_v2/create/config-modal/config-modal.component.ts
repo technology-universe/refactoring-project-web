@@ -13,6 +13,7 @@ import { TeamMembersModelGet, TeamMembersModelShow } from '@app/pages/inspection
 import { DepartmentService } from '@app/pages/category/shared/services/department.service';
 import { MainService } from '@app/core/services/main/main.service';
 import { InspectionMemberTypeEnum, InspectionTeamMemberPositionEnum } from '@app/shared/enums/inspection-member-type.enum';
+import { DocumentService } from '@app/pages/major-handling/shared/services/document.service';
 @Component({
     selector: 'config-modal',
     templateUrl: './config-modal.component.html',
@@ -74,7 +75,8 @@ export class ConfigModalComponent implements OnInit {
 
     constructor(private teamService: TeamService, public authService: AuthService, private userService: UserService, public toast: ToastrService,
         public translate: TranslateService, private modalService: NgbModal, private userPermissionService: UserPermissionService,
-        private departmentService: DepartmentService, private mainService: MainService) {
+        private departmentService: DepartmentService, private mainService: MainService, 
+                private _documentService: DocumentService) {
         if (!this.size) this.size = 'lg'; //size: sm, md, lg
     }
 
@@ -84,7 +86,7 @@ export class ConfigModalComponent implements OnInit {
         this.getListType();
     }
     getListDepartment() {
-        this.departmentService.getList("").subscribe(rs => {
+        this._documentService.getListDepartmentV2("").subscribe(rs => {
             const result = rs as ApiReturnModel;
             if (result.code == 0) {
                 this.listDepartment = result.data as DepartmentModel[];
