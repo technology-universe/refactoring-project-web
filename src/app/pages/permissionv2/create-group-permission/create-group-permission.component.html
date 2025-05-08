@@ -48,10 +48,11 @@
                 </label>
                 <div class="col-lg-8 col-md-7">
                     <p-dropdown
-                    [options]="type"
+                    [options]="types"
                     formControlName="type"
                     optionLabel="name"
                     placeholder="Chọn loại quyền"
+                    [disabled]="!isCreateModal"
                     (onChange)="onChangeType($event)"
                   ></p-dropdown>                  
                   <div *ngIf="actionFormGroup.controls['type'].invalid && (actionFormGroup.controls['type'].dirty || actionFormGroup.controls['type'].touched)" class="error-status">

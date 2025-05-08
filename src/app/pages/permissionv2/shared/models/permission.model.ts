@@ -8,6 +8,7 @@ export class GroupPermissionModel {
   createdAt : string;
   name: string;
   status: number;
+  type?: number;
   statusUpdAt: string;
   updatedAt: string;
 }
