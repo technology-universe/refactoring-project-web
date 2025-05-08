@@ -25,6 +25,7 @@
         (onDeleteGroupPermission)="onDeleteGroupPermission()"
         (onSelectGroupPermission)="onSelectGroupPermission($event)"
         (onSelectProvince)="onSelectProvince($event)"
+        (onSelectType)="onSelectType($event)"
         class="w-100"
       ></group-permission>
     </div>
@@ -32,6 +33,7 @@
     <div class="col-lg-6 col-md-12 col-12 p-0 stretch-card">
       <obj-class-permission
         [domainId]="domainId"
+        [selectedTypeCode]="selectedTypeCode"
         [groupPermissionId]="groupPermissionId"
         [selectedGroupPermission]="selectedGroupPermission"
         class="w-100"

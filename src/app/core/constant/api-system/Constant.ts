@@ -103,6 +103,7 @@ export const Constant = {
     FUNC_MODULE_CRUD: 'funcModule/{id}',
     //PERMISSION
     SM_PERM_GET_LIST_BY_GP: 'permission?permissionGroupId={id}',
+    SM_PERM_GET_LIST_BY_GP_BY_SUPERADMIN: 'V2Permission/bysuperadmin?domainId={domainId}',
     SM_PERM_GET_LIST: 'permission',
     SM_PERM_CREATE: 'permission',
     SM_PERM_UPDATE: 'permission',

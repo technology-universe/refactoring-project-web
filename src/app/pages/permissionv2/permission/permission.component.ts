@@ -10,6 +10,7 @@ import { GroupPermissionModel } from '../shared/models/permission.model';
 })
 export class PermissionComponent implements OnInit {
   @Input() domainId: string;
+  @Input() selectedTypeCode: number;
   @Input() groupPermissionId: string;
   @Input() selectedGroupPermission: GroupPermissionModel;
 

@@ -11,6 +11,8 @@ export class MainComponent implements OnInit {
   groupPermissionId: string;
   domainId: string;
   selectedProvince: any;
+  selectedType: any;
+  selectedTypeCode: number;
   selectedGroupPermission: GroupPermissionModel;
 
   constructor() {}
@@ -25,6 +27,11 @@ export class MainComponent implements OnInit {
   onSelectProvince(selectedProvince: any) {
     this.selectedProvince = selectedProvince;
     this.domainId = selectedProvince?.id;
+  }
+
+  onSelectType(selectedType: any) {
+    this.selectedType = selectedType;
+    this.selectedTypeCode = selectedType?.code;
   }
 
   onDeleteGroupPermission() {

@@ -37,14 +37,24 @@ export class FuncModulePermissionComponent implements OnInit {
 
   @Input() selectedGroupPermission: GroupPermissionModel;
   @Input() set domainId(value: string) {
-    this._domainId = value ?? '00000000-0000-0000-0000-000000000000';
+    this._domainId = value ?? this.DEFAULT_DOMAIN;
+    this.refreshSelectPermission();
     this._loadFuncModuleList();
   }
   get domainId(): string {
-    return this._domainId;
+    return this.selectedTypeCode === 1 ? this.DEFAULT_DOMAIN : this._domainId;
+  }
+  @Input() set selectedTypeCode(value: number) {
+    this._selectedTypeCode = value ?? 1;
+    this.refreshSelectPermission();
+    this._loadFuncModuleList();
+  }
+  get selectedTypeCode(): number {
+    return this._selectedTypeCode;
   }
   @Input() set groupPermissionId(value: string) {
     this._groupPermissionId = value;
+    this.refreshSelectPermission();
     if (value) this._loadPermissionByGroup(value);
   }
   get groupPermissionId(): string {
@@ -65,6 +75,7 @@ export class FuncModulePermissionComponent implements OnInit {
     [PermissionType.AllowUpdate]: 0,
     [PermissionType.AllowDelete]: 0,
   };
+  private readonly DEFAULT_DOMAIN = '00000000-0000-0000-0000-000000000000';
   readonly MODAL_TYPE = ActionType;
 
   //#endregion
@@ -72,7 +83,8 @@ export class FuncModulePermissionComponent implements OnInit {
   //#region Variable
 
   private _groupPermissionId: string;
-  private _domainId: string = '00000000-0000-0000-0000-000000000000';
+  private _domainId: string = this.DEFAULT_DOMAIN;
+  private _selectedTypeCode: number = 1;
   private _checkAll = {
     [PermissionType.AllowView]: 0,
     [PermissionType.AllowCreate]: 0,
@@ -131,6 +143,7 @@ export class FuncModulePermissionComponent implements OnInit {
 
   ////permission
   Perm_listPermissionByGroup: _PermissionModel[] = [];
+  Perm_listPermissionByDomain: _PermissionModel[] = [];
   Perm_allPermission: _PermissionModel[] = [];
 
   // func modules
@@ -158,24 +171,28 @@ export class FuncModulePermissionComponent implements OnInit {
       { field: 'edit', width: '20px', type: 'textbox', header: '' },
       {
         field: PermissionType.AllowView,
+        disabled: 'disableView',
         width: '65px',
         type: 'checkbox',
         header: _translateService.instant('global_view_min'),
       },
       {
         field: PermissionType.AllowCreate,
+        disabled: 'disableCreate',
         width: '65px',
         type: 'checkbox',
         header: _translateService.instant('global_create_min'),
       },
       {
         field: PermissionType.AllowUpdate,
+        disabled: 'disableUpdate',
         width: '65px',
         type: 'checkbox',
         header: _translateService.instant('global_update_min'),
       },
       {
         field: PermissionType.AllowDelete,
+        disabled: 'disableDelete',
         width: '65px',
         type: 'checkbox',
         header: _translateService.instant('global_delete_min'),
@@ -253,7 +270,12 @@ export class FuncModulePermissionComponent implements OnInit {
     }
   }
 
-  handleCheckAllPermission($event, fieldCode: PermissionType, tt: TreeTable) {
+  handleCheckAllPermission(
+    $event,
+    fieldCode: PermissionType,
+    disabledField: string,
+    tt: TreeTable
+  ) {
     const isChecked = Number($event);
     if (isNaN(isChecked)) return;
 
@@ -261,16 +283,20 @@ export class FuncModulePermissionComponent implements OnInit {
       tt.value) as TreeNode<ObjClassModel>[];
 
     this.checkAll[fieldCode] = isChecked;
-    listNode?.forEach((node) => {
-      node.data[fieldCode] = isChecked;
-      this.listChangedPermissionObjClass.push(node.data);
-      const listChildNode = node.children;
+    listNode
+      ?.filter((node) => !node.data[disabledField])
+      ?.forEach((node) => {
+        node.data[fieldCode] = isChecked;
+        this.listChangedPermissionObjClass.push(node.data);
+        const listChildNode = node.children;
 
-      listChildNode?.forEach((childNode) => {
-        childNode.data[fieldCode] = isChecked;
-        this.listChangedPermissionObjClass.push(childNode.data);
+        listChildNode
+          ?.filter((childNode) => !childNode.data[disabledField])
+          ?.forEach((childNode) => {
+            childNode.data[fieldCode] = isChecked;
+            this.listChangedPermissionObjClass.push(childNode.data);
+          });
       });
-    });
   }
 
   handleSubmit($event) {
@@ -352,8 +378,8 @@ export class FuncModulePermissionComponent implements OnInit {
       );
   }
 
-  private _loadFuncModuleList() {
-    this._permService.OC_getListFuncModuleV2(this.domainId).subscribe(
+  private _loadFuncModuleList(domainId: string = this.domainId) {
+    this._permService.OC_getListFuncModuleV2(domainId).subscribe(
       (rs) => {
         let result = rs as ApiReturnModel;
         if (result.code == 0) {
@@ -391,6 +417,7 @@ export class FuncModulePermissionComponent implements OnInit {
             this.listChildObjClass,
             this.Perm_listPermissionByGroup
           );
+          this._loadPermissionByDomainId();
         } else {
           if (!this._authService.checkInvalidResponse(result))
             this._toastrService.error(result.message);
@@ -403,6 +430,37 @@ export class FuncModulePermissionComponent implements OnInit {
         this.listChangedPermissionObjClass = [];
       }
     );
+  }
+
+  private _loadPermissionByDomainId() {
+    this._permService
+      .Perm_getListByGroupPermission_BySuperAdmin(this.domainId)
+      .subscribe(
+        (rs) => {
+          let result = rs as ApiReturnModel;
+          if (result.code == 0) {
+            this.Perm_listPermissionByDomain =
+              result.data as _PermissionModel[];
+            this.mergePermissionToTreeNodeByDomain(
+              this.listObjClass,
+              this.Perm_listPermissionByDomain
+            );
+            this.mergePermissionToTreeNodeByDomain(
+              this.listChildObjClass,
+              this.Perm_listPermissionByDomain
+            );
+          } else {
+            if (!this._authService.checkInvalidResponse(result))
+              this._toastrService.error(result.message);
+          }
+        },
+        (error) => {
+          this._toastrService.error(error.message);
+        },
+        () => {
+          this.listChangedPermissionObjClass = [];
+        }
+      );
   }
 
   private _updateList(data: PermissionActionModel[]) {
@@ -460,6 +518,31 @@ export class FuncModulePermissionComponent implements OnInit {
   }
 
   mergePermissionToTreeNode(listObjClass, listPermission) {
+    listObjClass?.forEach((item) => {
+      const objClassId = item.id;
+      const permission = listPermission?.find(
+        (permission) => permission.objClass?.id === objClassId
+      );
+      Object.assign(item, this._DEFAULT_PERMISSION, permission);
+      item.permissionId = item.id;
+      item.id = objClassId;
+    });
+  }
+
+  mergePermissionToTreeNodeByDomain(listObjClass, listPermission) {
+    listObjClass?.forEach((item) => {
+      const objClassId = item.id;
+      const permission = listPermission?.find(
+        (permission) => permission.objClass?.id === objClassId
+      );
+      item.disableView = !permission?.[PermissionType.AllowView];
+      item.disableCreate = !permission?.[PermissionType.AllowCreate];
+      item.disableUpdate = !permission?.[PermissionType.AllowUpdate];
+      item.disableDelete = !permission?.[PermissionType.AllowDelete];
+    });
+  }
+
+  mergePermissionToTreeNodeByDomainId(listObjClass, listPermission) {
     listObjClass?.forEach((item) => {
       const objClassId = item.id;
       const permission = listPermission?.find(
@@ -529,6 +612,12 @@ export class FuncModulePermissionComponent implements OnInit {
     );
 
     return [parentNodeIndex, childIndex + 1].join('.');
+  }
+
+  refreshSelectPermission() {
+    this.Perm_listPermissionByGroup = [];
+    this.Perm_listPermissionByDomain = [];
+    this.Perm_allPermission = [];
   }
 
   //#endregion

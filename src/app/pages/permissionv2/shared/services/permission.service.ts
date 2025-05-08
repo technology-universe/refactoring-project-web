@@ -199,6 +199,11 @@ export class PermissionService {
     return this.http.get(url);
   }
 
+  Perm_getListByGroupPermission_BySuperAdmin(domainId: string){
+    const url = this.systemApiUrl.concat(Constant.SM_PERM_GET_LIST_BY_GP_BY_SUPERADMIN).replace("{domainId}", domainId);    
+    return this.http.get(url);
+  }
+
   Perm_getList(){
     const url = this.systemApiUrl.concat(Constant.SM_PERM_GET_LIST);    
     return this.http.get(url);
