@@ -27,6 +27,7 @@ import { PermissionService } from '../shared/services/permission.service';
 export class GroupPermissionComponent implements OnInit {
   @Output() onSelectGroupPermission = new EventEmitter<object>();
   @Output() onSelectProvince = new EventEmitter<object>();
+  @Output() onSelectType = new EventEmitter<object>();
   @Output() onDeleteGroupPermission = new EventEmitter<object>();
 
   //delete modal
@@ -57,6 +58,18 @@ export class GroupPermissionComponent implements OnInit {
   selectedData: GroupPermissionModel;
   selectProvince: string = 'GR';
   provinceName: string = 'Chung';
+
+  types = [
+    {
+      code: 0,
+      name: 'Bình thường',
+    },
+    {
+      code: 1,
+      name: 'Admin',
+    },
+  ];
+  selectedType = this.types[1];
 
   constructor(
     private authService: AuthService,
@@ -91,7 +104,7 @@ export class GroupPermissionComponent implements OnInit {
 
   getList() {
     this.permService
-      .GP_getListBySuperAdmin(this.searchKey, this.domainId)
+      .GP_getListBySuperAdmin(this.searchKey, this.domainId, this.selectedType.code.toString())
       .subscribe(
         (rs) => {
           let result = rs as ApiReturnModel;
@@ -134,12 +147,19 @@ export class GroupPermissionComponent implements OnInit {
       }
     );
   }
+
   handleChangeProvince($event: any) {
     this.domainId = $event.id;
     this.provinceName = $event.name;
     this.onSelectProvince.emit($event);
     this.getList();
   }
+
+  handleChangeType($event: any) {
+    this.onSelectType.emit($event);
+    this.getList();
+  }
+
   onSelect(data: GroupPermissionModel) {
     this.onSelectGroupPermission.emit(data);
     this.selectedData = data;

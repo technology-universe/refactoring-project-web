@@ -13,8 +13,9 @@
       </div>
       <div class="row mb-3" style="margin-right: 0">
         <div class="w-100">
-          <label for="groupByField" class="title">Khu vực:</label>
+          <label for="province" class="title">Khu vực:</label>
           <p-dropdown
+            name="province"
             [options]="provinces"
             [(ngModel)]="selectProvince"
             optionLabel="name"
@@ -26,16 +27,17 @@
           ></p-dropdown>
         </div>
         <div class="w-100">
-          <label for="groupByField" class="title">Loại quyền:</label>
+          <label for="type" class="title">Loại quyền:</label>
           <p-dropdown
-            [options]="provinces"
-            [(ngModel)]="selectProvince"
+            name="type"
+            [options]="types"
+            [(ngModel)]="selectedType"
             optionLabel="name"
-            placeholder="Chọn tỉnh"
+            placeholder="Chọn loại quyền"
             styleClass="w-100"
-            (ngModelChange)="handleChangeProvince($event)"
+            (ngModelChange)="handleChangeType($event)"
             [filter]="true"
-            filterPlaceholder="Tên khu vực..."
+            filterPlaceholder="Tên loại quyền..."
           ></p-dropdown>
         </div>
       </div>
