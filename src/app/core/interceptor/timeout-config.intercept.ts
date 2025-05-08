@@ -35,8 +35,8 @@ export class TimeoutInterceptor implements HttpInterceptor {
               Math.round(timeoutNumber / 1000 / 60) ?? 0
             } phút`
           );
-          return throwError(error);
         }
+        return throwError(error);
       })
     );
   }
