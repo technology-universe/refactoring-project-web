@@ -216,7 +216,7 @@ export class PermissionSaasService {
   //#region Perm_Permission
   Perm_getListByGroupPermission(id: string) {
     const url = this.systemApiUrl
-      .concat(this.prefixSaas + Constant.SM_PERM_GET_LIST_BY_GP)
+      .concat(Constant.SM_PERM_GET_LIST_BY_GP)
       .replace('{id}', id);
     return this.http.get(url);
   }
