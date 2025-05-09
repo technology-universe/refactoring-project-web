@@ -29,11 +29,18 @@ export class MenuPermissionComponent implements OnInit {
     return this._groupPermissionId;
   }
   @Input() set domainId(value: string) {
-    this._domainId = value ?? '00000000-0000-0000-0000-000000000000';
+    this._domainId = value ?? this.DEFAULT_DOMAIN;
     this._getListTreeMenu();
   }
   get domainId(): string {
-    return this._domainId;
+    return this.selectedTypeCode === 1 ? this.DEFAULT_DOMAIN : this._domainId;
+  }
+  @Input() set selectedTypeCode(value: number) {
+    this._selectedTypeCode = value ?? 1;
+    this._getListTreeMenu();
+  }
+  get selectedTypeCode(): number {
+    return this._selectedTypeCode;
   }
 
   @ViewChild('menuTreeTable') menuTreeTable: TreeTable;
@@ -45,12 +52,15 @@ export class MenuPermissionComponent implements OnInit {
 
   //#region Constant
 
+  private readonly DEFAULT_DOMAIN = '00000000-0000-0000-0000-000000000000';
+
   //#endregion
 
   //#region Variable
 
   private _groupPermissionId: string;
-  private _domainId: string = '00000000-0000-0000-0000-000000000000';
+  private _domainId: string = this.DEFAULT_DOMAIN;
+  private _selectedTypeCode: number = 1;
 
   scrollbarConfig: PerfectScrollbarConfigInterface = { suppressScrollX: false };
 
