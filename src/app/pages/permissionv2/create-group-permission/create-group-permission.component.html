@@ -53,7 +53,6 @@
                     optionLabel="name"
                     placeholder="Chọn loại quyền"
                     [disabled]="!isCreateModal"
-                    (onChange)="onChangeType($event)"
                   ></p-dropdown>                  
                   <div *ngIf="actionFormGroup.controls['type'].invalid && (actionFormGroup.controls['type'].dirty || actionFormGroup.controls['type'].touched)" class="error-status">
                     <div *ngIf="actionFormGroup.controls['type'].errors?.required">

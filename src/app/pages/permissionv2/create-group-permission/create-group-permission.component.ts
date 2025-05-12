@@ -40,7 +40,6 @@ export class CreateGroupPermissionComponent implements OnInit {
   isCreateModal: boolean = true;
   actionType: string;
   types: any;
-  typeCode: number;
 
   groupPermissionId: string;
   groupPermissionData: GroupPermissionModel = this.permService.GP_sampleData;
@@ -91,7 +90,7 @@ export class CreateGroupPermissionComponent implements OnInit {
     form.id = this.groupPermissionId;
     form.name = Basic.trimAndRemoveDoubleSpace(form.name);
     form.domainId = this.domainId;
-    form.type = this.typeCode;
+    form.type = form.type?.code;
     let returnData = {
       action: this.actionType,
       form: form,
@@ -167,10 +166,5 @@ export class CreateGroupPermissionComponent implements OnInit {
     this.actionFormGroup
       .get(formControlName)
       .setValue(event.target.value.toUpperCase());
-  }
-  onChangeType(event: any) {
-    const selectedType = event.value;
-    const selectedCode = selectedType?.code;
-    this.typeCode = selectedCode;
   }
 }
