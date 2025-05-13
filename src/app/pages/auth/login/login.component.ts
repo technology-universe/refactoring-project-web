@@ -46,7 +46,8 @@ export class LoginComponent implements OnInit {
   redirectUrl: string = '';
   isShowLoading: boolean = false;
 
-  @ViewChild(PopupLicenseComponent) popupLicenseComponent!: PopupLicenseComponent;
+  @ViewChild(PopupLicenseComponent)
+  popupLicenseComponent!: PopupLicenseComponent;
 
   constructor(
     private _authService: AuthService,
@@ -81,11 +82,11 @@ export class LoginComponent implements OnInit {
     this.getSysParamNoAuth(this.host);
   }
   getSysParamNoAuth(code: string) {
-    this._authService.getSysParamNoAuth(code).subscribe((rs:any) => {
+    this._authService.getSysParamNoAuth(code).subscribe((rs: any) => {
       this.data = rs.data;
-      if(this.data) {
+      if (this.data) {
         this.parsedValue = JSON.parse(this.data.value);
-      }else {
+      } else {
         this.parsedValue = null;
       }
     });
@@ -190,6 +191,18 @@ export class LoginComponent implements OnInit {
         // redirect to OTP if !deviceid
         else if (result.code === 0 && !result.data) {
           this._routerService.navigate(['auth/verify-account'], {});
+        } else if (result.code === 4) {
+          const idTokenSSO = result.data?.tokenSSO?.id_token;
+          const logoutSSOUrl = environment?.LOGOUT_SSO_URL;
+          if (idTokenSSO && logoutSSOUrl) {
+            const decodeLogoutSSOUrl = decodeURIComponent(logoutSSOUrl);
+            const validLogoutSSOUrl = decodeLogoutSSOUrl
+              ?.replace('{domainUrl}', window?.location?.origin ?? '')
+              ?.replace('{id_token_hint}', idTokenSSO ?? '');
+            window.location.href = validLogoutSSOUrl;
+            return;
+          }
+          this._toastrService.error(result.message);
         } else if (!result.data) {
           this._toastrService.error(result.message);
         } else {
@@ -265,7 +278,9 @@ export class LoginComponent implements OnInit {
               `
                 <div style="display: flex; align-items: center;">
                   <span style="font-size: 30px; margin-right: 10px;">⚠️</span>
-                  <span><b>${this._translateService.instant(result.message)}</b></span>
+                  <span><b>${this._translateService.instant(
+                    result.message
+                  )}</b></span>
                 </div>
               `,
               '',
@@ -276,9 +291,9 @@ export class LoginComponent implements OnInit {
                 timeOut: 0,
                 closeButton: true,
                 tapToDismiss: false,
-                disableTimeOut: true
+                disableTimeOut: true,
               }
-            );                                
+            );
           }
           //notify and redirect
           this._toastrService.success(
@@ -293,9 +308,9 @@ export class LoginComponent implements OnInit {
         else if (result.code === 0 && !result.data) {
           this._routerService.navigate(['auth/verify-account'], {});
         } else if (!result.data) {
-          if(this.checkLicense(result.code)) return this.popupLicenseComponent.show();
-          else
-          this._toastrService.error(result.message);
+          if (this.checkLicense(result.code))
+            return this.popupLicenseComponent.show();
+          else this._toastrService.error(result.message);
         } else {
           this._toastrService.error(
             this._translateService.instant('auth_incorrect-user-pass')
