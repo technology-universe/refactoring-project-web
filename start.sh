@@ -52,6 +52,7 @@ if [ ! -z $INFO_SIDEBAR_TITLE ]; then sed -i "s|INFO_SIDEBAR_TITLE:[^}|,]*|INFO_
 if [ ! -z $TRANSLATE_JSON_TEXT ]; then sed -i "s|TRANSLATE_JSON_TEXT:[^,|^}]*|TRANSLATE_JSON_TEXT:\"$TRANSLATE_JSON_TEXT\"|" $mainFile; fi
 if [ ! -z $HOME_PAGE ]; then sed -i "s|HOME_PAGE:[^,|^}]*|HOME_PAGE:\"$HOME_PAGE\"|" $mainFile; fi
 if [ ! -z $ENT_HOME_PAGE ]; then sed -i "s|ENT_HOME_PAGE:[^,|^}]*|ENT_HOME_PAGE:\"$ENT_HOME_PAGE\"|" $mainFile; fi
+if [ ! -z $LOGIN_BUTTON_TITLE ]; then sed -i "s|LOGIN_BUTTON_TITLE:[^,|^}]*|LOGIN_BUTTON_TITLE:\"$LOGIN_BUTTON_TITLE\"|" $mainFile; fi
 if [ ! -z $LOGIN_SSO_URL ]; then sed -i "s|LOGIN_SSO_URL:[^,|^}]*|LOGIN_SSO_URL:\"$LOGIN_SSO_URL\"|" $mainFile; fi
 if [ ! -z $LOGOUT_SSO_URL ]; then sed -i "s|LOGOUT_SSO_URL:[^,|^}]*|LOGOUT_SSO_URL:\"$LOGOUT_SSO_URL\"|" $mainFile; fi
 if [ ! -z $WKT ]; then sed -i "s|WKT:[^,|^}]*|WKT:\"$WKT\"|" $mainFile; fi

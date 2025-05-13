@@ -35,6 +35,7 @@ export class LoginComponent implements OnInit {
   loginData: LoginModel;
   token: string;
   deviceId: string;
+  ssoButtonTitle: string = decodeURIComponent(environment.LOGIN_BUTTON_TITLE);
   ssoUrl: string;
   ssoCode: string;
   ssoSessionState: string;
