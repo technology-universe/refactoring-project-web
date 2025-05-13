@@ -154,8 +154,18 @@ export class UserService {
     return this.http.get(url);
   }
 
+  getListPositionsSaas(domainId: string = ''){
+    const url = this.catApiUrl.concat(Constant.POSITION_GET_LIST).concat('?domainId=' + domainId);
+    return this.http.get(url);
+  }
+
   getListDepartments(){
     const url = this.catApiUrl.concat(Constant.DEPARTMENT_GET_LIST);
+    return this.http.get(url);
+  }
+
+  getListDepartmentsSaas(domainId: string = ''){
+    const url = this.catApiUrl.concat(Constant.DEPARTMENT_GET_LIST).concat('?domainId=' + domainId);
     return this.http.get(url);
   }
 

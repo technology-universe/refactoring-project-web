@@ -352,7 +352,7 @@ export class CreateComponent implements OnInit {
     );
   }
   getListPositions() {
-    this.userService.getListPositions().subscribe(
+    this.userService.getListPositionsSaas(this.domainId).subscribe(
       (rs) => {
         let result = rs as ApiReturnModel;
         if (result.code == 0) {
@@ -368,7 +368,7 @@ export class CreateComponent implements OnInit {
     );
   }
   getListDepartments() {
-    this.userService.getListDepartments().subscribe(
+    this.userService.getListDepartmentsSaas(this.domainId).subscribe(
       (rs) => {
         let result = rs as ApiReturnModel;
         if (result.code == 0) {
@@ -391,7 +391,7 @@ export class CreateComponent implements OnInit {
         if (result.code == 0) {
           this.toast.success(this.translate.instant('user-create-success'));
           this.routerService.navigate(['system-management/user-saas'], {
-            queryParams: {},
+            queryParams: { domainId: this.domainId},
           });
         } else {
           if (!this.authService.checkInvalidResponse(result))
