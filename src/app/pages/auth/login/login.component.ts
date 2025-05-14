@@ -24,6 +24,7 @@ import { PopupLicenseComponent } from './popup-license/popup-license.component';
   styleUrls: ['./login.component.scss'],
 })
 export class LoginComponent implements OnInit {
+  private readonly ERROR_MESSAGE_LOGIN_SSO = 'errorMessageLoginSSO';
   readonly INFORMATION = GlobalVariables.information;
 
   isSTG = isSTG;
@@ -57,7 +58,17 @@ export class LoginComponent implements OnInit {
     private _translateService: TranslateService,
     private _activatedRoute: ActivatedRoute,
     private _modalService: NgbModal
-  ) {}
+  ) {
+    _activatedRoute.queryParams.subscribe((params) => {
+      if (params.sp && params.tenantDomain) {
+        const errorMessageLoginSSO = sessionStorage.getItem(
+          this.ERROR_MESSAGE_LOGIN_SSO
+        );
+        _toastrService.error(errorMessageLoginSSO);
+        sessionStorage.removeItem(this.ERROR_MESSAGE_LOGIN_SSO);
+      }
+    });
+  }
 
   ngOnInit() {
     const loginSSOUrl = decodeURIComponent(environment?.LOGIN_SSO_URL);
@@ -193,6 +204,7 @@ export class LoginComponent implements OnInit {
         else if (result.code === 0 && !result.data) {
           this._routerService.navigate(['auth/verify-account'], {});
         } else if (result.code === 4) {
+          sessionStorage.setItem(this.ERROR_MESSAGE_LOGIN_SSO, result.message);
           const idTokenSSO = result.data?.tokenSSO?.id_token;
           const logoutSSOUrl = environment?.LOGOUT_SSO_URL;
           if (idTokenSSO && logoutSSOUrl) {
@@ -201,9 +213,7 @@ export class LoginComponent implements OnInit {
               ?.replace('{domainUrl}', window?.location?.origin ?? '')
               ?.replace('{id_token_hint}', idTokenSSO ?? '');
             window.location.href = validLogoutSSOUrl;
-            return;
           }
-          this._toastrService.error(result.message);
         } else if (!result.data) {
           this._toastrService.error(result.message);
         } else {
