@@ -64,7 +64,7 @@ export class LoginComponent implements OnInit {
         const errorMessageLoginSSO = sessionStorage.getItem(
           this.ERROR_MESSAGE_LOGIN_SSO
         );
-        _toastrService.error(errorMessageLoginSSO);
+        if (errorMessageLoginSSO) _toastrService.error(errorMessageLoginSSO);
         sessionStorage.removeItem(this.ERROR_MESSAGE_LOGIN_SSO);
       }
     });
