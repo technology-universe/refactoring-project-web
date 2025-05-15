@@ -43,7 +43,7 @@
                                 </div>
                                 <div class="col-10 pt-0 pb-0 pl-2">
                                     <selectbox-w-search #selectboxYearListId [searchId]="'searchSelectboxDepartmentId'"
-                                        [title]="'inspection-object-recommend-selectbox_department_title'" [data]="departmentsList"
+                                        [title]="selectedDepartment?.name ? selectedDepartment.name : 'inspection-object-recommend-selectbox_department_title'" [data]="departmentsList"
                                         (onSelect)="handleChangeDepartment($event)">
                                     </selectbox-w-search>
                                 </div>
@@ -132,7 +132,7 @@
                                             </td>
 
                                             <td>{{ data.year }}</td>
-                                            <td>{{ data.department.name }}</td>
+                                            <td>{{ data.department?.name }}</td>
 
                                             <ng-container *ngFor="let objField of objFields">
                                                 <td *ngIf="data[objField.code.toLowerFirstLetter()]">
