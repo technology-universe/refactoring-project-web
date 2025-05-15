@@ -242,6 +242,7 @@ export class RecommendComponent implements OnInit {
                     let result = rs as ApiReturnModel;
                     if (result.code == 0) {
                         this.departmentsList = result.data
+                        this.selectedDepartment = result.data?.length === 1 ? result.data[0] : {id: 0, name: 'Tất cả phòng ban'}
                         this.departmentsList.unshift({id: 0, name: 'Tất cả phòng ban'})
                     } else {
                         if (!this._authService.checkInvalidResponse(result))
