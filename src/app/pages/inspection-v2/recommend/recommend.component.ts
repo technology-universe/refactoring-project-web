@@ -56,7 +56,6 @@ export class RecommendComponent implements OnInit {
 
     showingData: any[] = [];
     totalData: number = null;
-    isShowLoading: boolean = false;
     scrollbarConfig: PerfectScrollbarConfigInterface = {
         suppressScrollX: false,
     };
@@ -176,7 +175,6 @@ export class RecommendComponent implements OnInit {
                 .replace("{year}", year)
                 .replace("{departmentCode}", department)
                 .replace("{objClassCode}", objClass);
-        this.isShowLoading = true;
         this._planService
             .getListPagingInspectionSpecializationObjectV2(
                 page,
@@ -188,7 +186,6 @@ export class RecommendComponent implements OnInit {
             )
             .subscribe(
                 (rs) => {
-                    this.isShowLoading = false;
                     let result = rs as ApiReturnModel;
                     if (result.code == 0) {
                         this.changeUrl();
@@ -201,7 +198,6 @@ export class RecommendComponent implements OnInit {
                     }
                 },
                 (error) => {
-                    this.isShowLoading = false;
                     this._toastService.error(error.message);
                 }
             );
