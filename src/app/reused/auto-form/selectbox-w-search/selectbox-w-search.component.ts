@@ -28,6 +28,8 @@ export class SelectboxSingleChoiceSearchComponent implements OnInit {
   @Input() placeholder: string;
   @Input() title: string;
   @Input() disabled: boolean;
+  @Input() required: boolean = false;
+  @Input() isCreate: boolean = false;
   @Input() valueAll: boolean = false;
   @Input() set inputAllValue(value: any) {
     if (value) {
@@ -166,12 +168,13 @@ export class SelectboxSingleChoiceSearchComponent implements OnInit {
           this.flatNestedObject(item)
         );
         if (this.url.includes('{CatApiURL}/Province')) {
-          this.dropdownData = [{
-            id: "00000000-0000-0000-0000-000000000000",
-            code: "GR",
-            name: "Chung"
-          },
-          ...this.dropdownData
+          this.dropdownData = [
+            {
+              id: '00000000-0000-0000-0000-000000000000',
+              code: 'GR',
+              name: 'Chung',
+            },
+            ...this.dropdownData,
           ];
         }
         this.showingData = this.valueAll
@@ -185,6 +188,13 @@ export class SelectboxSingleChoiceSearchComponent implements OnInit {
           },
         ];
 
+        if (this.required && this.isCreate && this.dropdownData?.length === 1) {
+          const value = this.dropdownData[0];
+          this.currentValue =
+            value?.[this.field?.valueField] ?? value?.[this.valueField];
+          this.onSelect.emit(value);
+        }
+
         const selectedItem = !this.currentValue
           ? undefined
           : this.dropdownData.find(
@@ -193,6 +203,7 @@ export class SelectboxSingleChoiceSearchComponent implements OnInit {
                 element.Code === this.currentValue ||
                 element?.[this.field?.valueField] === this.currentValue
             );
+
         this.title = selectedItem?.name ?? selectedItem?.Name ?? this.title;
         this.onSelectObject.emit(selectedItem);
         this.onSelectByValueField.emit(selectedItem?.[this.valueField]);
