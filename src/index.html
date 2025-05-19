@@ -118,120 +118,114 @@
     ></app-root>
 
     <script>
-      if (
-        window.location.origin === 'https://10.70.123.107' ||
-        window.location.hostname === 'localhost'
-      ) {
-        function create_UUID() {
-          var sender = localStorage.getItem('sb_sender_name');
-          var uuid = '';
-          var dt = new Date().getTime();
-          if (sender) {
-            uuid = sender;
-          } else {
-            uuid = 'xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx'.replace(
-              /[xy]/g,
-              function (c) {
-                var r = (dt + Math.random() * 16) % 16 | 0;
-                dt = Math.floor(dt / 16);
-                return (c == 'x' ? r : (r & 0x3) | 0x8).toString(16);
-              }
-            );
-            try {
-              localStorage.setItem('sb_sender_name', uuid);
-            } catch (err) {
-              console.log('error', err);
+      function create_UUID() {
+        var sender = localStorage.getItem('sb_sender_name');
+        var uuid = '';
+        var dt = new Date().getTime();
+        if (sender) {
+          uuid = sender;
+        } else {
+          uuid = 'xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx'.replace(
+            /[xy]/g,
+            function (c) {
+              var r = (dt + Math.random() * 16) % 16 | 0;
+              dt = Math.floor(dt / 16);
+              return (c == 'x' ? r : (r & 0x3) | 0x8).toString(16);
             }
+          );
+          try {
+            localStorage.setItem('sb_sender_name', uuid);
+          } catch (err) {
+            console.log('error', err);
           }
-          return uuid;
         }
-        let __protocol = document.location.protocol;
-        let __baseUrl = __protocol + '//livechat.vnpt.vn';
-        let prefixNameLiveChat = '';
-        let objPreDefineLiveChat = {
-            appCode: 'fde19300-fa19-11ef-87c3-49394d21350c',
-            themes: '',
-            appName: {
-              line1: 'Trợ lý GenAI',
-              line2: '',
+        return uuid;
+      }
+      let __protocol = document.location.protocol;
+      let __baseUrl = __protocol + '//livechat.vnpt.vn';
+      let prefixNameLiveChat = '';
+      let objPreDefineLiveChat = {
+          appCode: 'fde19300-fa19-11ef-87c3-49394d21350c',
+          themes: '',
+          appName: {
+            line1: 'Trợ lý GenAI',
+            line2: '',
+          },
+          thumb: '',
+          icon_bot: '/assets/images/icons/robot.png',
+          senderName: create_UUID(),
+          isTyping: true,
+          timeTyping: 1000,
+          isVoting: true,
+          styles: {
+            head: {
+              bgColor: '#3CA46F',
+              text: {
+                line: 1,
+                line1: {
+                  color: '#fff',
+                  fontSize: '20px',
+                  fontWeight: 400,
+                },
+                line2: {
+                  color: '#fff',
+                  fontSize: '16px',
+                  fontWeight: 400,
+                },
+              },
             },
-            thumb: '',
-            icon_bot: '/assets/images/icons/robot.png',
-            senderName: create_UUID(),
-            isTyping: true,
-            timeTyping: 1000,
-            isVoting: true,
-            styles: {
-              head: {
-                bgColor: '#3CA46F',
-                text: {
-                  line: 1,
-                  line1: {
-                    color: '#fff',
-                    fontSize: '20px',
-                    fontWeight: 400,
-                  },
-                  line2: {
-                    color: '#fff',
-                    fontSize: '16px',
-                    fontWeight: 400,
-                  },
-                },
+            border: {},
+            floatButton: {
+              bgColor: '#fff',
+              icon: '/assets/images/icons/robot.png',
+              width: '30',
+              height: '30',
+              img: {
+                width: '100%',
+                height: '100%',
               },
-              border: {},
-              floatButton: {
-                bgColor: '#fff',
-                icon: '/assets/images/icons/robot.png',
-                width: '30',
-                height: '30',
-                img: {
-                  width: '100%',
-                  height: '100%',
-                },
+            },
+            chat: {
+              bg: '#F3F6F6',
+              button: {
+                bg: '#3CA46F',
+                color: '#fff',
               },
-              chat: {
-                bg: '#F3F6F6',
-                button: {
-                  bg: '#3CA46F',
-                  color: '#fff',
-                },
-                answer: {
-                  bg: '#EEEEEE',
-                  color: '#545454',
-                  fontSize: '12px',
-                },
-                question: {
-                  bg: '#3CA46F',
-                  color: '#fff',
-                  fontSize: '12px',
-                },
-                botIcon: location.origin + '/assets/images/icons/robot.png',
+              answer: {
+                bg: '#EEEEEE',
+                color: '#545454',
+                fontSize: '12px',
               },
+              question: {
+                bg: '#3CA46F',
+                color: '#fff',
+                fontSize: '12px',
+              },
+              botIcon: location.origin + '/assets/images/icons/robot.png',
             },
           },
-          appCodeHash = window.location.hash.substr(1);
-        if (appCodeHash.length == 32) {
-          objPreDefineLiveChat.appCode = +appCodeHash;
-        }
-        let vnpt_ai_livechat_script = document.createElement('script');
-        vnpt_ai_livechat_script.id = 'vnpt_ai_livechat_script';
-        vnpt_ai_livechat_script.src =
-          __baseUrl + '/vnpt_smartbot_stream_ver2.js';
-        document.body.appendChild(vnpt_ai_livechat_script);
-        let vnpt_ai_livechat_stylesheet = document.createElement('link');
-        vnpt_ai_livechat_stylesheet.id = 'vnpt_ai_livechat_script';
-        vnpt_ai_livechat_stylesheet.rel = 'stylesheet';
-        vnpt_ai_livechat_stylesheet.href =
-          __baseUrl + '/vnpt_smartbot_stream_ver2.css';
-        document.body.appendChild(vnpt_ai_livechat_stylesheet);
-        vnpt_ai_livechat_script.onload = function () {
-          vnpt_ai_render_chatbox(
-            objPreDefineLiveChat,
-            __baseUrl,
-            'livechat.vnpt.ai:443'
-          );
-        };
+        },
+        appCodeHash = window.location.hash.substr(1);
+      if (appCodeHash.length == 32) {
+        objPreDefineLiveChat.appCode = +appCodeHash;
       }
+      let vnpt_ai_livechat_script = document.createElement('script');
+      vnpt_ai_livechat_script.id = 'vnpt_ai_livechat_script';
+      vnpt_ai_livechat_script.src = __baseUrl + '/vnpt_smartbot_stream_ver2.js';
+      document.body.appendChild(vnpt_ai_livechat_script);
+      let vnpt_ai_livechat_stylesheet = document.createElement('link');
+      vnpt_ai_livechat_stylesheet.id = 'vnpt_ai_livechat_script';
+      vnpt_ai_livechat_stylesheet.rel = 'stylesheet';
+      vnpt_ai_livechat_stylesheet.href =
+        __baseUrl + '/vnpt_smartbot_stream_ver2.css';
+      document.body.appendChild(vnpt_ai_livechat_stylesheet);
+      vnpt_ai_livechat_script.onload = function () {
+        vnpt_ai_render_chatbox(
+          objPreDefineLiveChat,
+          __baseUrl,
+          'livechat.vnpt.ai:443'
+        );
+      };
     </script>
   </body>
 </html>
