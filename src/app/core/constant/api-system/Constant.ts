@@ -38,6 +38,10 @@ export const Constant = {
     REGISTER_ENT:"Enterprise",
     UPDATE_ENT:"Enterprise/{id}",
 
+    //SYSTEM MENU OBJCLASS
+    SM_OBJCLASS_CREATE: 'SYS_MenuObjClass',
+    SM_OBJCLASS_DELETE: 'SYS_MenuObjClass/byMenuObjClass',
+
     //SYSTEM MANAGEMENT USER
     SM_USER_CREATE: 'user',
     SM_ENTERPRISE_USER_CREATE: 'user/enterprise',

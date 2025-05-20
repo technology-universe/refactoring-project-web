@@ -70,6 +70,8 @@ export const LayerConstant = {
     GROUP_LAYER_CRUD: 'ObjType/LayerGroup/{id}',
     GROUP_LAYER_ADD_LAYER: 'objClass/layerGroup/{id}',
 
+    OBJCLASS_BY_MENU_ID: 'ObjClass/ByMenuId/{menuId}',
+
     LAYER_ONCLICK_GET_DATA: "indTradeData/search",
     LAYER_SEARCH_SPATIAL: "indTradeData/getByIds",
     LAYER_SEARCH_SPATIAL_EXPORT_DATA: "indTradeData/exportExcelByIds",
