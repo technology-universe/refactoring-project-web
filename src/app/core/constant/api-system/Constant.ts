@@ -7,6 +7,7 @@ export const Constant = {
     AUTH_USER_PERMISSION: 'permission/byUserId',
 
     PROVINCE: 'Province',
+    MENU_LIST_TREE_V2: "V2MenuPermission/listtree?domainId={domainId}",
 
     AUTH_REGISTER: 'register/enterprise',
     GET_SYS_PARAM_NO_AUTH: 'SysParam/byConditionNoAuth?code={code}&catParameterCode=THAMSO_DOMAIN',
@@ -96,6 +97,7 @@ export const Constant = {
     //OBJECT CLASS FOR PERMISSION
     OBJECT_CLASS_GET_LIST: 'objClass?searchKey={searchKey}&sortBy=funcModuleCode&funcModuleCodes={funcModuleCode}&hasPerms=1',
     OBJECT_CLASS_V2_GET_LIST: 'V2Permission/objClass?searchKey={searchKey}&sortBy=funcModuleCode&funcModuleCodes={funcModuleCode}&hasPerms=1&domainId={domainId}',
+    OBJECT_CLASS_V2_GET_LIST_BY_MENU_ID: 'ObjClass/ByMenuId/{id}',
     OBJECT_CLASS_DYNAMIC_GET_LIST: 'DynObjClass?searchKey={searchKey}&sortBy=funcModuleCode&funcModuleCodes={funcModuleCode}&hasPerms=1',
     OBJECT_CLASS_DETAIL: 'objClass/{id}',
     OBJECT_CLASS_UPDATE: 'objClass/{id}',

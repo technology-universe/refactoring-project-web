@@ -252,13 +252,14 @@ export class CreateMenuPermissionComponent implements OnInit {
     this.userPermService.updateMenuObjClass(data).subscribe(
       (rs: ApiReturnModel) => {
         if (rs.code === 0) {
-          this.toast.success(this.translate.instant('Cập nhật thành công'));
+          this.toast.success(this.translate.instant('Cấu hình lớp dữ liệu thuộc menu thành công'));
         } else {
           this.toast.error(rs.message);
         }
       },
       (error: any) => {
         this.toast.error(error.message);
+        
       }
     );
   }

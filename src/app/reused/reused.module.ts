@@ -49,6 +49,7 @@ import { ImportExtendedComponent } from '@app/reused/import-extended/import-exte
 import { SelectboxWSearchEdpiComponent } from '@app/reused/selectbox-w-search-edpi/selectbox-w-search-edpi.component';
 import { CategoryExportExcelComponent } from './category-export-excel/category-export-excel.component';
 import { ScrollDownComponent } from './scroll-down/scroll-down.component';
+import { SelectboxMenuObjclassComponent } from './selectbox-menu-objclass/selectbox.component';
 @NgModule({
   declarations: [
     ConfirmModalComponent,
@@ -88,6 +89,7 @@ import { ScrollDownComponent } from './scroll-down/scroll-down.component';
     ImportExtendedComponent,
     CategoryExportExcelComponent,
     ScrollDownComponent,
+    SelectboxMenuObjclassComponent
   ],
   imports: [
     CommonModule,
@@ -141,6 +143,7 @@ import { ScrollDownComponent } from './scroll-down/scroll-down.component';
     ColorPickerModule,
     CategoryExportExcelComponent,
     ScrollDownComponent,
+    SelectboxMenuObjclassComponent
   ],
 })
 export class ReusedModule {}

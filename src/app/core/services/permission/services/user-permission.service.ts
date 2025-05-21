@@ -48,6 +48,7 @@ export class UserPermissionService {
     let url = this.systemApiUrl.concat(LayerConstant.OBJCLASS_BY_MENU_ID)
                                   .replace("{menuId}", id);
     return this.http.get(url);
+    
   }
   deleteMenuObjClass(data: any) {
     const url = this.systemApiUrl.concat(Constant.SM_OBJCLASS_DELETE);

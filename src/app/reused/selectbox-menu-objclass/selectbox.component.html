@@ -1,0 +1,52 @@
+<div class="form-group select-wrapper" clickOutside (clickOutside)="isOpen = false">
+  <div class="custom-dropdown" [class.open]="isOpen" (click)="toggleDropdown()">
+    <div class="selected-value" *ngIf="selectedItem">
+      {{ selectedItem.name }}
+    </div>
+    <div class="selected-value" *ngIf="!selectedItem">
+      {{ title }}
+    </div>
+    <span class="select-icon">
+      <i class="pi" [class.pi-chevron-down]="!isOpen" [class.pi-chevron-up]="isOpen"></i>
+    </span>
+  </div>
+
+  <div class="dropdown-menu" [class.open]="isOpen">
+    <div class="dropdown-search">
+      <input
+        type="text"
+        [(ngModel)]="searchTerm"
+        (input)="onSearchChange()"
+        placeholder="Tìm kiếm..."
+        class="form-control"
+      />
+    </div>
+
+    <ul class="tree-menu">
+      <ng-container *ngFor="let item of filteredData">
+        <li class="tree-item">
+          <div class="tree-node" (click)="toggleNode(item); $event.stopPropagation()" (dblclick)="selectItem(item); $event.stopPropagation()">
+            <span class="toggle-icon" *ngIf="item.children && item.children.length > 0">
+              <i class="pi" [class.pi-chevron-right]="!item.expanded" [class.pi-chevron-down]="item.expanded"></i>
+            </span>
+            <span>{{ item.name }}</span>
+          </div>
+
+          <ul class="tree-children" *ngIf="item.children && item.children.length > 0 && item.expanded" [class.expanded]="item.expanded">
+            <ng-container *ngFor="let child of item.children">
+              <li class="tree-item">
+                <div class="tree-node" (click)="selectItem(child); $event.stopPropagation()">
+                  <span>{{ child.name }}</span>
+                </div>
+              </li>
+            </ng-container>
+          </ul>
+        </li>
+      </ng-container>
+    </ul>
+
+    <div *ngIf="filteredData.length === 0" class="text-muted small mt-1">
+      Không có dữ liệu
+    </div>
+  </div>
+</div>
