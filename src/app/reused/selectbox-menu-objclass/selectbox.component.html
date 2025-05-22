@@ -10,7 +10,6 @@
       <i class="pi" [class.pi-chevron-down]="!isOpen" [class.pi-chevron-up]="isOpen"></i>
     </span>
   </div>
-
   <div class="dropdown-menu" [class.open]="isOpen">
     <div class="dropdown-search">
       <input
@@ -21,17 +20,15 @@
         class="form-control"
       />
     </div>
-
     <ul class="tree-menu">
       <ng-container *ngFor="let item of filteredData">
         <li class="tree-item">
-          <div class="tree-node" (click)="toggleNode(item); $event.stopPropagation()" (dblclick)="selectItem(item); $event.stopPropagation()">
+          <div class="tree-node" (click)="toggleNode(item); $event.stopPropagation()">
             <span class="toggle-icon" *ngIf="item.children && item.children.length > 0">
               <i class="pi" [class.pi-chevron-right]="!item.expanded" [class.pi-chevron-down]="item.expanded"></i>
             </span>
-            <span>{{ item.name }}</span>
+            <span (click)="selectItem(item); $event.stopPropagation()">{{ item.name }}</span>
           </div>
-
           <ul class="tree-children" *ngIf="item.children && item.children.length > 0 && item.expanded" [class.expanded]="item.expanded">
             <ng-container *ngFor="let child of item.children">
               <li class="tree-item">
@@ -44,7 +41,6 @@
         </li>
       </ng-container>
     </ul>
-
     <div *ngIf="filteredData.length === 0" class="text-muted small mt-1">
       Không có dữ liệu
     </div>

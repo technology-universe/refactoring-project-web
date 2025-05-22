@@ -39,17 +39,22 @@
   <ng-template pTemplate="header" let-columns>
     <tr>
       <ng-container *ngFor="let col of columns; let i = index">
-        <th *ngIf="i === 0">
-          <selectbox
-            [selectedId]="''"
-            [data]="listFuncModules"
-            [title]="selectboxFuncModuleTitle"
-            (onSelect)="handleSelectFuncModule($event, tt)"
-          ></selectbox>
+        <th *ngIf="i === 0" colspan="2" class="text-center custom-header">
+          &nbsp;
+          <div class="text-centce">&nbsp;</div>
+          <div class="header-content">
+            <selectbox-menu-objclass
+              *ngIf="listFuncModules?.length > 0"
+              [selectedId]="menuId"
+              [data]="listFuncModules"
+              (onSelect)="handleSelectFuncModule($event, tt)"
+            ></selectbox-menu-objclass>
+          </div>
         </th>
-        <th *ngIf="i > 0" class="text-center">
+        
+        <th *ngIf="i > 1" class="text-center custom-header">
           {{ col.header }}
-          <div>
+          <div class="header-content">
             <p-checkbox
               *ngIf="col.type === 'checkbox'"
               binary="true"
