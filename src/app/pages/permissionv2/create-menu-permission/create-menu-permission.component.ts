@@ -30,7 +30,7 @@ import { ObjClassModel } from '@app/shared/models/main.model';
 })
 export class CreateMenuPermissionComponent implements OnInit {
   @Output() onClick = new EventEmitter<object>();
-  @Input() size: string = 'md'; // Default size
+  @Input() size: string = 'md';
   @Input() set listMenu(value: TreeNode[]) {
     this.treeNodes = value;
     this.hideTree = true;
@@ -59,7 +59,12 @@ export class CreateMenuPermissionComponent implements OnInit {
   objClasses: ObjClassModel[] = [];
   filteredObjClasses: ObjClassModel[] = [];
   isDropdownOpen: boolean = false;
-  searchText: string = ''; // Biến cho ô tìm kiếm
+  searchText: string = '';
+
+  currentPage: number = 1;
+  itemsPerPage: number = 5;
+  totalPages: number = 1;
+  paginatedObjClasses: ObjClassModel[] = [];
 
   constructor(
     public authService: AuthService,
@@ -94,7 +99,6 @@ export class CreateMenuPermissionComponent implements OnInit {
     this.getObjClass();
   }
 
-  // Getters for form controls
   get id() {
     return this.actionFormGroup.get('parent.id');
   }
@@ -123,7 +127,6 @@ export class CreateMenuPermissionComponent implements OnInit {
     return this.actionFormGroup.get('objClassIds');
   }
 
-  // Lấy danh sách objClass
   getObjClass(): void {
     this.userPermService.getObjClassByCode('', '').subscribe(
       (rs: ApiReturnModel) => {
@@ -133,7 +136,8 @@ export class CreateMenuPermissionComponent implements OnInit {
             selected: false,
           }));
           this.filteredObjClasses = [...this.objClasses];
-          this.updateObjClassText(); // Cập nhật ô text ban đầu
+          this.updatePagination();
+          this.updateObjClassText();
         } else {
           if (!this.authService.checkInvalidResponse(rs)) {
             this.toast.error(rs.message);
@@ -146,7 +150,6 @@ export class CreateMenuPermissionComponent implements OnInit {
     );
   }
 
-  // Lấy danh sách objClass đã gán cho menu
   getMenuObjClasses(menuId: string): void {
     this.userPermService.getObjClassByMenuId(menuId).subscribe(
       (rs: ApiReturnModel) => {
@@ -155,17 +158,16 @@ export class CreateMenuPermissionComponent implements OnInit {
           this.objClasses.forEach((obj: any) => {
             obj.selected = selectedObjClasses.some(selected => selected.id === obj.id);
           });
-          // Sắp xếp để đưa các objClass được chọn lên đầu
           this.objClasses = [
             ...this.objClasses.filter((obj: any) => obj.selected),
             ...this.objClasses.filter((obj: any) => !obj.selected),
           ];
           this.filteredObjClasses = [...this.objClasses];
-          // Cập nhật danh sách ID và ô text
           const selectedIds = selectedObjClasses.map((obj: any) => obj.id);
           this.actionFormGroup.patchValue({
             objClassIds: selectedIds,
           });
+          this.updatePagination();
           this.updateObjClassText();
         } else {
           this.toast.error(rs.message);
@@ -177,22 +179,18 @@ export class CreateMenuPermissionComponent implements OnInit {
     );
   }
 
-  // Lọc danh sách objClass khi tìm kiếm
   filterObjClasses(event: any): void {
     const searchTerm = event.target.value.toLowerCase();
     this.searchText = event.target.value;
     this.filteredObjClasses = this.objClasses.filter((obj: any) =>
       obj.name.toLowerCase().includes(searchTerm)
     );
-    this.isDropdownOpen = true;
+    this.currentPage = 1;
+    this.updatePagination();
   }
 
-  // Xử lý chọn checkbox
   onCheckboxChange(selectedObj: any): void {
-    // Cập nhật trạng thái selected
     selectedObj.selected = !selectedObj.selected;
-
-    // Cập nhật danh sách objClasses và filteredObjClasses
     this.objClasses = [
       ...this.objClasses.filter((obj: any) => obj.selected),
       ...this.objClasses.filter((obj: any) => !obj.selected),
@@ -201,21 +199,16 @@ export class CreateMenuPermissionComponent implements OnInit {
       ...this.filteredObjClasses.filter((obj: any) => obj.selected),
       ...this.filteredObjClasses.filter((obj: any) => !obj.selected),
     ];
-
-    // Cập nhật danh sách ID vào form
     const selectedIds = this.objClasses
       .filter((obj: any) => obj.selected)
       .map((obj: any) => obj.id);
     this.actionFormGroup.patchValue({
       objClassIds: selectedIds,
     });
-
-    // Cập nhật ô text với số lượng được chọn
     this.updateObjClassText();
+    this.updatePagination();
 
-    // Gọi API tương ứng
     if (selectedObj.selected) {
-      // Gọi API update khi chọn
       const data = {
         Menu: {
           id: this.menuPermissionId,
@@ -228,7 +221,6 @@ export class CreateMenuPermissionComponent implements OnInit {
       };
       this.updateMenuObjClass(data);
     } else {
-      // Gọi API delete khi bỏ chọn
       const data = {
         menuId: this.menuPermissionId,
         objClassId: selectedObj.id,
@@ -237,7 +229,6 @@ export class CreateMenuPermissionComponent implements OnInit {
     }
   }
 
-  // Cập nhật ô text với số lượng objClass được chọn
   private updateObjClassText(): void {
     const selectedCount = this.objClasses.filter((obj: any) => obj.selected).length;
     this.actionFormGroup.patchValue({
@@ -247,7 +238,6 @@ export class CreateMenuPermissionComponent implements OnInit {
     });
   }
 
-  // Hàm cập nhật objClass được chọn
   updateMenuObjClass(data: any): void {
     this.userPermService.updateMenuObjClass(data).subscribe(
       (rs: ApiReturnModel) => {
@@ -259,12 +249,10 @@ export class CreateMenuPermissionComponent implements OnInit {
       },
       (error: any) => {
         this.toast.error(error.message);
-        
       }
     );
   }
 
-  // Hàm xóa objClass
   deleteMenuObjClass(data: any): void {
     this.userPermService.deleteMenuObjClass(data).subscribe(
       (rs: any) => {
@@ -279,12 +267,10 @@ export class CreateMenuPermissionComponent implements OnInit {
     );
   }
 
-  // Toggle dropdown
   toggleDropdown(): void {
     this.isDropdownOpen = !this.isDropdownOpen;
   }
 
-  // Xử lý submit form
   clickLink(): void {
     if (this.actionFormGroup.invalid) {
       this.actionFormGroup.markAllAsTouched();
@@ -310,13 +296,12 @@ export class CreateMenuPermissionComponent implements OnInit {
     this.modalReference.close();
   }
 
-  // Mở modal
   open(data: any): void {
     this.actionType = data.action;
     this.menuPermissionId = data.data?.id;
     this.menuPermissionName = data.data?.name;
     this.checkActionType(data);
-
+    this.currentPage = 1;
     this.modalReference = this.modalService.open(this.modal, {
       ariaLabelledBy: 'modal-basic-title',
       centered: false,
@@ -333,7 +318,6 @@ export class CreateMenuPermissionComponent implements OnInit {
     );
   }
 
-  // Xử lý lý do đóng modal
   private getDismissReason(reason: any): string {
     if (reason === ModalDismissReasons.ESC) {
       return 'by pressing ESC';
@@ -344,12 +328,10 @@ export class CreateMenuPermissionComponent implements OnInit {
     }
   }
 
-  // Đóng modal
   close(): void {
     this.modalReference.close();
   }
 
-  // Xử lý loại hành động (create/update)
   checkActionType(data: any): void {
     if (this.actionType === 'create') {
       this.isCreateModal = true;
@@ -357,6 +339,8 @@ export class CreateMenuPermissionComponent implements OnInit {
       this.objClasses.forEach((obj: any) => (obj.selected = false));
       this.filteredObjClasses = [...this.objClasses];
       this.searchText = '';
+      this.currentPage = 1;
+      this.updatePagination();
       this.updateObjClassText();
     } else if (this.actionType === 'update' && this.menuPermissionId) {
       this.isCreateModal = false;
@@ -372,17 +356,14 @@ export class CreateMenuPermissionComponent implements OnInit {
         allowPerm: data.data.allowPerm || '',
         objClassIds: [],
       });
-      // Tải danh sách objClasses đã gán cho menu
       this.getMenuObjClasses(this.menuPermissionId);
     }
   }
 
-  // Xử lý bỏ chọn node trong tree
   onNodeUnselect(event: any): void {
     this.deleteNodeSelect();
   }
 
-  // Xóa node đã chọn
   deleteNodeSelect(): void {
     this.actionFormGroup.patchValue({
       parent: {
@@ -394,7 +375,6 @@ export class CreateMenuPermissionComponent implements OnInit {
     this.selectedNode = null;
   }
 
-  // Xử lý chọn node trong tree
   onNodeSelect(event: any): void {
     this.actionFormGroup.patchValue({
       parent: {
@@ -404,5 +384,59 @@ export class CreateMenuPermissionComponent implements OnInit {
     });
     this.hideTree = true;
     this.selectedNode = null;
+  }
+
+  updatePagination(): void {
+    this.totalPages = Math.max(1, Math.ceil(this.filteredObjClasses.length / this.itemsPerPage));
+    this.currentPage = Math.min(this.currentPage, this.totalPages);
+    if (this.filteredObjClasses.length === 0) {
+      this.currentPage = 1; 
+    }
+    const startIndex = (this.currentPage - 1) * this.itemsPerPage;
+    const endIndex = startIndex + this.itemsPerPage;
+    this.paginatedObjClasses = this.filteredObjClasses.slice(startIndex, endIndex);
+  }
+
+  goToPage(page: number): void {
+    if (page >= 1 && page <= this.totalPages) {
+      this.currentPage = page;
+      this.updatePagination();
+    }
+  }
+
+  nextPage(): void {
+    if (this.currentPage < this.totalPages) {
+      this.currentPage++;
+      this.updatePagination();
+    }
+  }
+
+  prevPage(): void {
+    if (this.currentPage > 1) {
+      this.currentPage--;
+      this.updatePagination();
+    }
+  }
+
+  get visiblePageNumbers(): { page: number | string, isEllipsis: boolean }[] {
+    const maxPagesToShow = 5; 
+    const pages: { page: number | string, isEllipsis: boolean }[] = [];
+
+    let startPage = Math.max(1, this.currentPage - 2);
+    let endPage = Math.min(this.totalPages, this.currentPage + 2);
+
+    if (endPage - startPage + 1 < maxPagesToShow && this.totalPages > maxPagesToShow) {
+      if (startPage === 1) {
+        endPage = Math.min(this.totalPages, startPage + maxPagesToShow - 1);
+      } else if (endPage === this.totalPages) {
+        startPage = Math.max(1, endPage - maxPagesToShow + 1);
+      }
+    }
+
+    for (let i = startPage; i <= endPage; i++) {
+      pages.push({ page: i, isEllipsis: false });
+    }
+
+    return pages;
   }
 }

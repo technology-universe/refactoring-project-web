@@ -18,7 +18,6 @@
   </div>
   <div class="modal-body bg-white">
     <form class="form" [formGroup]="actionFormGroup">
-      <!-- Parent selection -->
       <div class="row mb-1 pt-0 pb-0" formGroupName="parent">
         <label class="col-form-p col-lg-4 col-md-5 mt-2 pt-2"
           >{{ "permission-menu_perm_parent" | translate }}:</label
@@ -91,7 +90,6 @@
         </div>
       </div>
 
-      <!-- Name input -->
       <div class="row mb-1 pt-0 pb-0">
         <label for="name" class="col-form-p col-lg-4 col-md-5 mt-2 pt-2"
           >{{ "permission-menu_perm_name" | translate
@@ -117,7 +115,6 @@
         </div>
       </div>
 
-      <!-- Path input -->
       <div class="row mb-1 pt-0 pb-0">
         <label for="path" class="col-form-p col-lg-4 col-md-5 mt-2 pt-2"
           >{{ "permission-menu_perm_path" | translate
@@ -140,7 +137,6 @@
         </div>
       </div>
 
-      <!-- Icon URL input -->
       <div class="row mb-1 pt-0 pb-0">
         <label for="iConUrl" class="col-form-p col-lg-4 col-md-5 mt-2 pt-2"
           >{{ "permission-menu_perm_icon" | translate }}:</label
@@ -157,7 +153,6 @@
         </div>
       </div>
 
-      <!-- Sequence input -->
       <div class="row mb-1 pt-0 pb-0">
         <label for="seq" class="col-form-p col-lg-4 col-md-5 mt-2 pt-2"
           >{{ "permission-menu_perm_seq" | translate
@@ -175,7 +170,6 @@
         </div>
       </div>
 
-      <!-- Allow Permission select -->
       <div class="row mb-1 pt-0 pb-0">
         <label for="allowPerm" class="col-form-p col-lg-4 col-md-5 mt-2 pt-2"
           >{{ "permission-menu_perm_allowPerm" | translate
@@ -197,12 +191,10 @@
         </div>
       </div>
 
-      <!-- ObjClass dropdown -->
-      <!-- ObjClass dropdown -->
       <div class="row mb-1 pt-0 pb-0">
-        <label class="col-form-p col-lg-4 col-md-5 mt-2 pt-2"
-          >{{ "Cấu hình lớp dữ liệu thuộc menu" | translate }}:</label
-        >
+        <label class="col-form-p col-lg-4 col-md-5 mt-2 pt-2">
+          {{ "Cấu hình lớp dữ liệu thuộc menu" | translate }}:
+        </label>
         <div class="col-lg-8 col-md-7">
           <div class="dropdown">
             <input
@@ -213,11 +205,11 @@
               readonly
             />
             <div class="dropdown-menu" [ngClass]="{ show: isDropdownOpen }">
-                <div style="text-align: right;">
-                    <div class="dropdown-close" (click)="toggleDropdown()">
-                      <span class="pi pi-times"></span>
-                    </div>
-                </div>                  
+              <div style="text-align: right">
+                <div class="dropdown-close" (click)="toggleDropdown()">
+                  <span class="pi pi-times"></span>
+                </div>
+              </div>
               <div class="dropdown-content">
                 <div style="position: relative">
                   <input
@@ -233,7 +225,7 @@
                   <div class="col-2">{{ "Chọn" | translate }}</div>
                   <div class="col-10">{{ "Tên" | translate }}</div>
                 </div>
-                <div class="row" *ngFor="let obj of filteredObjClasses">
+                <div class="row" *ngFor="let obj of paginatedObjClasses">
                   <div class="col-2">
                     <input
                       type="checkbox"
@@ -242,6 +234,57 @@
                     />
                   </div>
                   <div class="col-10">{{ obj.name }}</div>
+                </div>
+
+                <div class="pagination-controls"
+                >
+                  <button
+                    class="btn btn-sm btn-outline-secondary"
+                    (click)="goToPage(1)"
+                    [disabled]="currentPage === 1"
+                    [attr.aria-label]="'First page' | translate"
+                  >
+                    ««
+                  </button>
+                  <button
+                    class="btn btn-sm btn-outline-secondary"
+                    (click)="prevPage()"
+                    [disabled]="currentPage === 1"
+                    [attr.aria-label]="'Previous page' | translate"
+                  >
+                    «
+                  </button>
+                  <ng-container *ngFor="let item of visiblePageNumbers">
+                    <button
+                      *ngIf="!item.isEllipsis"
+                      class="btn btn-sm"
+                      [ngClass]="{
+                        'btn-primary': currentPage === item.page,
+                        'btn-outline-secondary': currentPage !== item.page
+                      }"
+                      (click)="goToPage(item.page)"
+                      [attr.aria-label]="'Page ' + item.page | translate"
+                    >
+                      {{ item.page }}
+                    </button>
+                    <span *ngIf="item.isEllipsis" class="ellipsis">...</span>
+                  </ng-container>
+                  <button
+                    class="btn btn-sm btn-outline-secondary"
+                    (click)="nextPage()"
+                    [disabled]="currentPage === totalPages"
+                    [attr.aria-label]="'Next page' | translate"
+                  >
+                    »
+                  </button>
+                  <button
+                    class="btn btn-sm btn-outline-secondary"
+                    (click)="goToPage(totalPages)"
+                    [disabled]="currentPage === totalPages"
+                    [attr.aria-label]="'Last page' | translate"
+                  >
+                    »»
+                  </button>
                 </div>
               </div>
             </div>

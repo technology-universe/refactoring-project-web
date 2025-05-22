@@ -400,7 +400,6 @@ export class FuncModulePermissionComponent implements OnInit {
         let result = rs as ApiReturnModel;
         if (result.code == 0) {
           this.listFuncModules = result.data;
-          debugger
           this._loadObjClass(this.menuId);
         } else {
           if (!this._authService.checkInvalidResponse(result))
