@@ -213,6 +213,8 @@
     "global_share_copy_link_success": "Sao chép địa chỉ liên kết thành công",
     "global_no_data": "Không tồn tại dữ liệu",
     "global_order": "Thứ tự",
+    "global_export_excel_category-shared": "Xuất Excel danh mục dùng chung",
+    "global_export_excel_category-iat": "Xuất Excel danh mục ngành công thương",
 
     "report_egov": "Báo cáo chính phủ",
     "report_local": "Báo cáo địa phương",

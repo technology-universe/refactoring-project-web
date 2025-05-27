@@ -9,3 +9,28 @@
 .pi-chevron-down:before {
   content: "\e90f";
 }
+.export-btn {
+  font-size: 15px;
+  font-weight: 20rem;
+  padding: 7.5px 15px;
+  display: flex;
+  align-items: center;
+  height: auto;
+}
+
+.ml-responsive {
+  margin-left: 1rem;
+}
+
+@media (min-width: 768px) {
+  .ml-responsive {
+    margin-left: 5rem;
+  }
+}
+
+@media (min-width: 1200px) {
+  .ml-responsive {
+    margin-left: 13rem;
+  }
+}
+
