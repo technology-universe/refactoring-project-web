@@ -1,0 +1,59 @@
+<h4 class="text-center font-weight-bold col-12 mb-2 p-0">{{ title }}</h4>
+<div
+  *ngIf="titleStatictis.length > 1"
+  class="d-flex flex-wrap justify-content-center col-12"
+>
+  <nav class="nav navTitle" *ngFor="let item of titleStatictis; let id = index">
+    <a
+      class="nav-link border"
+      (click)="handleSelectItem(item, id)"
+      id="backColor0"
+      [ngClass]="{ itemClicked: itemClicked == id }"
+      >{{ item.name }}</a
+    >
+  </nav>
+</div>
+<ngb-tabset #tabset="ngbTabset" (tabChange)="handleTabChange($event)">
+  <ngb-tab [id]="COUNT_DATA_ID">
+    <ng-template ngbTabTitle>
+      {{ 'statistic-count-record' | translate }}
+      <em class="mdi mdi-chart-line-variant text-danger ml-2 colorCount"></em>
+    </ng-template>
+    <ng-template ngbTabContent>
+      <stats-tabs-count
+        [objClass]="objClass"
+        [data]="outData"
+        (onViewDetailStatistic)="handleViewDetailStatistic($event)"
+      ></stats-tabs-count>
+    </ng-template>
+  </ngb-tab>
+  <ngb-tab [id]="CHART_ID">
+    <ng-template ngbTabTitle>
+      {{ 'statistic-chart' | translate }}
+      <em class="mdi mdi-chart-bar text-success ml-2"></em>
+    </ng-template>
+    <ng-template ngbTabContent>
+      <stats-tabs-chart [data]="outData"></stats-tabs-chart>
+    </ng-template>
+  </ngb-tab>
+  <ngb-tab [id]="DATA_TABLE_ID">
+    <ng-template ngbTabTitle>
+      {{ 'statistic-record' | translate }}
+      <em class="mdi mdi-table-large text-info ml-2 colorrecord"></em>
+    </ng-template>
+    <ng-template ngbTabContent>
+      <stats-tabs-record
+        *ngIf="objClass.type === MODEL_TYPE.Static"
+        [statistic]="statisticAPI"
+        [cri]="cri"
+        [itemSelected]="recordItemSelected"
+      ></stats-tabs-record>
+      <tabs-record-dynamic
+        *ngIf="objClass.type === MODEL_TYPE.Dynamic"
+        [statistic]="statisticAPI"
+        [cri]="cri"
+        [itemSelected]="recordItemSelected"
+      ></tabs-record-dynamic>
+    </ng-template>
+  </ngb-tab>
+</ngb-tabset>

@@ -1,0 +1,372 @@
+<div class="content-wrapper">
+  <div class="page-header">
+    <h3 class="page-title text-uppercase">
+      <span class="page-title-icon bg-primary text-white mr-2"
+        ><em class="mdi mdi-chart-histogram mdi-18px"></em
+      ></span>
+      {{ 'sidebar-menu-statistic_data_v2' | translate }}
+    </h3>
+    <nav class="breadcrumb-nav" aria-label="breadcrumb">
+      <ol class="breadcrumb">
+        <li class="breadcrumb-item">
+          <a href="javascript:;" class="cursor-disabled">{{
+            'sidebar-menu-statistic' | translate
+          }}</a>
+        </li>
+        <li class="breadcrumb-item active">
+          {{ 'sidebar-menu-statistic_data_v2' | translate }}
+        </li>
+      </ol>
+    </nav>
+  </div>
+  <div class="row bodystatistic">
+    <div class="col-xl-3 col-lg-3 col-md-4 col-xs-6 col-12 stretch-card pl-2">
+      <div class="card full-height">
+        <perfect-scrollbar
+          style="max-height: calc(100vh - 6rem)"
+          [config]="scrollbarConfig"
+        >
+          <div class="card-body">
+            <h4>{{ 'statistic-infor' | translate }}</h4>
+            <div class="line mt-3"></div>
+            <div class="ml-2 mt-3">
+              <h5>
+                {{ 'statistic-data' | translate }}<span class="valid"> *</span>
+              </h5>
+              <selectbox-w-search
+                [searchId]="'searchWidgetAttributesIdReport'"
+                [data]="listLayer"
+                [title]="SELECTBOX_TITLE"
+                (onSelect)="
+                  handleSelectLayer($event); criterionSelectBox.refresh()
+                "
+                class="boxwidth"
+              >
+              </selectbox-w-search>
+            </div>
+            <div class="ml-2 mt-3">
+              <h5>{{ 'statistic-criterion' | translate }}</h5>
+              <selectbox-w-search
+                #criterionSelectBox
+                [searchId]="'selectboxCriterionIdStatistic'"
+                [data]="listCriterion"
+                title="{{ 'global_all' | translate }}"
+                (onSelect)="handleChangeCriterion($event)"
+                class="boxwidth"
+                [valueAll]="true"
+              >
+              </selectbox-w-search>
+            </div>
+            <div class="ml-2 mt-3">
+              <h5>
+                {{ 'statistic-data' | translate }}<span class="valid"> *</span>
+              </h5>
+              <selectbox-w-search
+                [searchId]="'searchWidgetAttributesIdReport'"
+                [data]="listLayer"
+                [title]="SELECTBOX_TITLE"
+                (onSelect)="
+                  handleSelectLayer($event); criterionSelectBox.refresh()
+                "
+                class="boxwidth"
+              >
+              </selectbox-w-search>
+            </div>
+            <div class="ml-2 mt-3">
+              <h5>
+                {{ 'statistic-data' | translate }}<span class="valid"> *</span>
+              </h5>
+              <selectbox-w-search
+                [searchId]="'searchWidgetAttributesIdReport'"
+                [data]="listLayer"
+                [title]="SELECTBOX_TITLE"
+                (onSelect)="
+                  handleSelectLayer($event); criterionSelectBox.refresh()
+                "
+                class="boxwidth"
+              >
+              </selectbox-w-search>
+            </div>
+            <div
+              class="ml-2 mt-3"
+              *ngIf="hasDateTimeField() || hasDistrictField()"
+            >
+              <h5>{{ 'statistic-range' | translate }}</h5>
+              <div
+                class="pl-2"
+                style="margin-bottom: 0.5rem !important"
+                *ngIf="hasDateTimeField()"
+              >
+                <h6>{{ 'statistic-range_by_time' | translate }}</h6>
+
+                <div class="mb-1">
+                  <selectbox-w-search
+                    [searchId]="'selectboxDateTypeFieldStatistic'"
+                    [data]="selectedLayerDateTimeFields"
+                    title="{{
+                      'statistic-field_by_time-selectbox_title-all' | translate
+                    }}"
+                    (onSelect)="handleSelectDateTimeField($event)"
+                    class="boxwidth"
+                  >
+                  </selectbox-w-search>
+                </div>
+                <div>
+                  <selectbox-w-search
+                    [searchId]="'selectboxDateTypeStatistic'"
+                    [data]="LIST_DATE_TYPE"
+                    title="{{
+                      'statistic-range_by_time-selectbox_title-all' | translate
+                    }}"
+                    (onSelect)="handleChangeRangeByTime($event)"
+                    [disabled]="isDisabledTime()"
+                    class="boxwidth"
+                  >
+                  </selectbox-w-search>
+                  <div
+                    *ngIf="statisticByTimeId === 'Date2Date'"
+                    class="row mt-2"
+                  >
+                    <div
+                      class="col-md-12 col-12 d-flex justify-content-between align-items-center p-0"
+                    >
+                      <label for="from-date" class="labeld2d">{{
+                        'statistic-range_by_time-d2d_from' | translate
+                      }}</label>
+                      <div class="input-group col-md-8 col-8">
+                        <input
+                          class="form-control custom-date-select padInput"
+                          [(ngModel)]="selectionFromDate"
+                          placeholder="dd/mm/yyyy"
+                          type="date"
+                          ngbDatepicker
+                          (ngModelChange)="handleModelChangeForm($event)"
+                          #d="ngbDatepicker"
+                          [ngClass]="
+                            validFrom.require || validFrom.format || validAll
+                              ? 'red'
+                              : ''
+                          "
+                        />
+                      </div>
+                    </div>
+                    <div *ngIf="validFrom.require" class="valid">
+                      {{ 'validate-start_date_require' | translate }}
+                    </div>
+                    <div *ngIf="validFrom.format" class="valid">
+                      {{ 'validate-format-start_date_require' | translate }}
+                    </div>
+                    <div
+                      class="col-md-12 col-12 d-flex justify-content-between align-items-center p-0"
+                    >
+                      <label class="labeld2d" for="to-date">{{
+                        'statistic-range_by_time-d2d_to' | translate
+                      }}</label>
+                      <div class="input-group col-md-8 col-8">
+                        <input
+                          class="form-control custom-date-select padInput"
+                          [(ngModel)]="selectionToDate"
+                          placeholder="dd/mm/yyyy"
+                          type="date"
+                          ngbDatepicker
+                          (ngModelChange)="handleModelChangeTo($event)"
+                          #d="ngbDatepicker"
+                          [ngClass]="
+                            validTo.require || validTo.format || validAll
+                              ? 'red'
+                              : ''
+                          "
+                        />
+                      </div>
+                    </div>
+                    <div *ngIf="validTo.require" class="valid">
+                      {{ 'validate-end_date_require' | translate }}
+                    </div>
+                    <div *ngIf="validTo.format" class="valid">
+                      {{ 'validate-format-end_date_require' | translate }}
+                    </div>
+                    <div *ngIf="validAll" class="valid">
+                      {{ 'validate-start-end_date' | translate }}
+                    </div>
+                  </div>
+
+                  <div class="row" *ngIf="statisticByTimeId === 'Month'">
+                    <div class="col-md-6 col-12 pr-1">
+                      <label for="select-month-year">{{
+                        'statistic-range_by_time-year_name' | translate
+                      }}</label>
+                      <selectbox-w-search
+                        [searchId]="'selectboxYearStatistic'"
+                        [data]="YEARS"
+                        title="{{
+                          'statistic-range_by_time-year_selectbox_title'
+                            | translate
+                        }}"
+                        (onSelect)="handleChangeYear($event)"
+                        class="boxwidth"
+                        [valueAll]="true"
+                      >
+                      </selectbox-w-search>
+                    </div>
+                    <div class="col-md-6 col-12 pl-1">
+                      <label for="select-month-month">{{
+                        'statistic-range_by_time-month_name' | translate
+                      }}</label>
+                      <selectbox-w-search
+                        [searchId]="'selectboxMonthStatistic'"
+                        [data]="MONTHS_OF_YEAR"
+                        title="{{
+                          'statistic-range_by_time-month_selectbox_title'
+                            | translate
+                        }}"
+                        (onSelect)="handleChangeMonth($event)"
+                        class="boxwidth"
+                        [disabled]="!selectionYear"
+                        [valueAll]="true"
+                      >
+                      </selectbox-w-search>
+                    </div>
+                  </div>
+                  <div class="row" *ngIf="statisticByTimeId === 'Quarter'">
+                    <div class="col-md-6 col-12 pr-1">
+                      <label for="select-quarter-year">{{
+                        'statistic-range_by_time-year_name' | translate
+                      }}</label>
+                      <selectbox-w-search
+                        [searchId]="'selectboxYearStatistic'"
+                        [data]="YEARS"
+                        title="{{
+                          'statistic-range_by_time-year_selectbox_title'
+                            | translate
+                        }}"
+                        (onSelect)="handleChangeYear($event)"
+                        class="boxwidth"
+                        [valueAll]="true"
+                      >
+                      </selectbox-w-search>
+                    </div>
+                    <div class="col-md-6 col-12 pl-1">
+                      <label for="select-quarter-quarter">{{
+                        'statistic-range_by_time-quarter_name' | translate
+                      }}</label>
+                      <selectbox-w-search
+                        [searchId]="'selectboxQuarterStatistic'"
+                        [data]="QUARTERS_OF_YEAR"
+                        title="{{
+                          'statistic-range_by_time-quarter_selectbox_title'
+                            | translate
+                        }}"
+                        (onSelect)="handleChangeQuarter($event)"
+                        class="boxwidth"
+                        [disabled]="!selectionYear"
+                        [valueAll]="true"
+                      >
+                      </selectbox-w-search>
+                    </div>
+                  </div>
+                  <div class="row" *ngIf="statisticByTimeId === 'Year'">
+                    <div class="col-md-6 col-12 pr-1">
+                      <label for="select-year">{{
+                        'statistic-range_by_time-year_name' | translate
+                      }}</label>
+                      <selectbox-w-search
+                        [searchId]="'selectboxYearStatistic'"
+                        [data]="YEARS"
+                        title="{{
+                          'statistic-range_by_time-year_selectbox_title'
+                            | translate
+                        }}"
+                        (onSelect)="handleChangeYear($event)"
+                        class="boxwidth"
+                        [valueAll]="true"
+                      >
+                      </selectbox-w-search>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div
+                class="pl-2"
+                style="margin-bottom: 0.63rem !important"
+                *ngIf="hasDistrictField()"
+              >
+                <h6>{{ 'statistic-range_by_zone' | translate }}</h6>
+                <div class="mb-2">
+                  <selectbox-w-search
+                    [searchId]="'selectboxDistrictStatistic'"
+                    [data]="listDistrict"
+                    title="{{ 'global_all' | translate }}"
+                    (onSelect)="handleChangeDistrict($event)"
+                    class="boxwidth"
+                    [valueAll]="true"
+                    [inputAllValue]="ALL_ITEM"
+                  >
+                  </selectbox-w-search>
+                </div>
+                <div>
+                  <selectbox-w-search
+                    [searchId]="'selectboxWardStatistic'"
+                    [data]="listWard"
+                    title="{{ 'global_all' | translate }}"
+                    (onSelect)="handleChangeWard($event)"
+                    class="boxwidth"
+                    [disabled]="!selectionDistrict"
+                    [valueAll]="true"
+                    [inputAllValue]="ALL_ITEM"
+                  >
+                  </selectbox-w-search>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="card-footer btn-footer">
+            <button
+              class="btn btn-success ml-2 mb-2 mr-0"
+              (click)="handleResetStatistic()"
+            >
+              <em class="mdi mdi-refresh"></em>
+              {{ 'statistic-reset' | translate }}
+            </button>
+            <button
+              class="btn btn-primary ml-2 mb-2 mr-0"
+              (click)="handleStatistic()"
+              [disabled]="isDisabledStatisticBtn()"
+            >
+              <em class="mdi mdi-chart-arc"></em>
+              {{ 'statistic-btn-title' | translate }}
+            </button>
+          </div>
+        </perfect-scrollbar>
+      </div>
+    </div>
+    <div class="col-xl-9 col-lg-9 col-md-8 col-xs-6 col-12 pl-2">
+      <div class="header-stats">
+        <button
+          *ngIf="showOrHiden"
+          class="btn btn-success header-btn"
+          (click)="openSaveStatisticModal()"
+        >
+          <em class="mdi mdi-content-save"></em>
+          {{ 'statistic-save' | translate }}
+        </button>
+        <button
+          class="btn btn-info header-btn ml-2"
+          (click)="viewListSavingStatistic()"
+        >
+          <em class="mdi mdi-view-list"></em>
+          {{ 'statistic-list_saving_data' | translate }}
+        </button>
+      </div>
+      <div class="card report-detail">
+        <perfect-scrollbar [config]="scrollbarConfig">
+          <report-detail
+            [objClass]="selectionLayer"
+            [data]="dataStatistic"
+          ></report-detail>
+        </perfect-scrollbar>
+      </div>
+    </div>
+  </div>
+</div>
+<report-save-modal (onClick)="handleSaveStatistic($event)"></report-save-modal>
