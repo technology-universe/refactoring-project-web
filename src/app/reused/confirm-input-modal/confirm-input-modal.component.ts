@@ -54,7 +54,7 @@ export class ConfirmInputModalComponent implements OnInit {
 
   ngOnInit(): void {
     this.searchCtrl.setValue(this.searchKey);
-    this.loadData(this.sort, this.sortBy, this.searchKey);
+    // this.loadData(this.sort, this.sortBy, this.searchKey);
     this.searchCtrl.valueChanges.subscribe((value) => {
       if (value !== this.searchKey) {
         this.searchKey = value;
