@@ -42,7 +42,7 @@ export class BusinessOrganizationComponent implements OnInit {
   subTitle: string;
   modalType: string;
   environment = environment;
-  enterprise = "EnterprisesDPI"
+  enterprise = "BusinessEntity"
 
   constructor(public authService: AuthService, private router: Router, private service: BusinessEntityService, public toast: ToastrService,
     private basicService: BasicService, public activatedRoute: ActivatedRoute, private routerService: Router,
