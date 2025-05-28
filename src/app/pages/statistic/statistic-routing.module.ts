@@ -21,6 +21,12 @@ const routes: Routes = [
       import('./data-dynamic/data.module').then((m) => m.DataDynamicModule),
   },
   {
+    path: 'statistic-v2',
+    canLoad: [AuthGuard],
+    loadChildren: () =>
+      import('./statistic-v2/data.module').then((m) => m.StatisticV2Module),
+  },
+  {
     path: 'profile',
     canLoad: [AuthGuard],
     data: {

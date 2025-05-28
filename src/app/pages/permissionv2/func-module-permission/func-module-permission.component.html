@@ -13,7 +13,7 @@
   >
     <span class="mdi mdi-content-save"></span> {{ 'global_submit' | translate }}
   </button>
-  <span class="badge---badge-success">
+  <span class="badge badge-success">
     <strong class="font-8">
       {{ 'global_amount' | translate }} :
       {{ calculateTotalRecords(tt) }}
@@ -39,17 +39,22 @@
   <ng-template pTemplate="header" let-columns>
     <tr>
       <ng-container *ngFor="let col of columns; let i = index">
-        <th *ngIf="i === 0" colspan="2">
-          <selectbox
-            [selectedId]="''"
-            [data]="listFuncModules"
-            [title]="selectboxFuncModuleTitle"
-            (onSelect)="handleSelectFuncModule($event, tt)"
-          ></selectbox>
+        <th *ngIf="i === 0" colspan="2" class="text-center custom-header">
+          &nbsp;
+          <div class="text-centce">&nbsp;</div>
+          <div class="header-content">
+            <selectbox-menu-objclass
+              *ngIf="listFuncModules?.length > 0"
+              [selectedId]="menuId"
+              [data]="listFuncModules"
+              (onSelect)="handleSelectFuncModule($event, tt)"
+            ></selectbox-menu-objclass>
+          </div>
         </th>
-        <th *ngIf="i > 1" class="text-center">
+        
+        <th *ngIf="i > 1" class="text-center custom-header">
           {{ col.header }}
-          <div>
+          <div class="header-content">
             <p-checkbox
               *ngIf="col.type === 'checkbox'"
               binary="true"
@@ -74,7 +79,7 @@
         <td [ngClass]="{ 'text-center': i > 0 }">
           <ng-container *ngIf="i === 0">
             <p-treeTableToggler [rowNode]="rowNode"></p-treeTableToggler>
-            <strong>{{ displayRowIndex(rowNode.node, tt) }}.&nbsp;</strong>
+            <strong>{{ displayRowIndex(rowNode.node, tt) }}. </strong>
             {{ rowData ? rowData[col.field] : '' }}
           </ng-container>
           <ng-container *ngIf="i === 1">
@@ -91,9 +96,7 @@
               binary="true"
               [disabled]="!groupPermissionId || rowData[col.disabled]"
               [ngModel]="rowData[col.field]"
-              (ngModelChange)="
-                handleCheckPermission($event, col.field, rowNode.node)
-              "
+              (ngModelChange)="handleCheckPermission($event, col.field, rowNode.node)"
             ></p-checkbox>
           </ng-container>
         </td>

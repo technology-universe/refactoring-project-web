@@ -42,10 +42,24 @@ export class UserPermissionService {
                                   .replace("{code}", code);
     if (subCode) url = url.replace("{subCode}", subCode);
     else url = url.replace("&subCode={subCode}", "");
-
     return this.http.get(url);
   }
-
+  getObjClassByMenuId(id: string){
+    let url = this.systemApiUrl.concat(LayerConstant.OBJCLASS_BY_MENU_ID)
+                                  .replace("{menuId}", id);
+    return this.http.get(url);
+    
+  }
+  deleteMenuObjClass(data: any) {
+    const url = this.systemApiUrl.concat(Constant.SM_OBJCLASS_DELETE);
+    return this.http.request<any>('DELETE', url, {
+      body: data
+    });
+  }
+  updateMenuObjClass(data: any){
+    const url = this.systemApiUrl.concat(Constant.SM_OBJCLASS_CREATE);
+    return this.http.post(url, data);
+  }
   getCurrentPermission(callback) {
     if (this._currentPermission.length > 0) callback(this._currentPermission);
     else {
@@ -77,6 +91,7 @@ export class UserPermissionService {
         }
     })
   }
+  up
 
   checkPermissionForMap(objClass: ObjClassModel, type: PermissionType): boolean {
     const currentRole = this.getCurrentRole();

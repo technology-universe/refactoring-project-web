@@ -162,6 +162,14 @@ export class PermissionService {
     return this.http.get(url);
   }
 
+  OC_getListV2ByMenuId(id: string){
+    const url = this.systemApiUrl.concat(Constant.OBJECT_CLASS_V2_GET_LIST_BY_MENU_ID)
+                                        .replace("{id}", id)
+                                      
+                                        ;
+    return this.http.get(url);
+  }
+
   OC_getListDynamic(searchKey: string, funcModuleCode: string){
     const url = this.dynamicApiUrl.concat(Constant.OBJECT_CLASS_DYNAMIC_GET_LIST)
                                         .replace("{searchKey}", searchKey)
@@ -183,8 +191,9 @@ export class PermissionService {
     return this.http.get(url);
   }
 
-  OC_getListFuncModuleV2(domainId: string){
-    const url = this.systemApiUrl.concat(Constant.FUNC_MODULE_GET_LIST_V2).replace("{domainId}", domainId);
+  
+  OC_getMenuListTreeV2(domainId: string){
+    const url = this.systemApiUrl.concat(Constant.MENU_LIST_TREE_V2).replace("{domainId}", domainId);
     return this.http.get(url);
   }
 

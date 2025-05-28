@@ -152,8 +152,10 @@ export class FuncModulePermissionComponent implements OnInit {
   allFuncModules: string[] = [];
   selectedFuncModuleCode: string = '';
   selectboxFuncModuleTitle: string =
-    'permission-perm_obj_select-funcmodulecode_all';
+    'Quản trị hệ thống';
   listChangedPermissionObjClass = [];
+
+  menuId: string = '9edd3f92-9028-4e72-87a7-1d2d415ca76a';
 
   //#endregion
 
@@ -215,8 +217,16 @@ export class FuncModulePermissionComponent implements OnInit {
   //#region Event
 
   handleSelectFuncModule(data: any, tt: TreeTable) {
-    if (data?.data?.code) tt.filter(data.data.code, 'funcModuleCode', 'equals');
-    else tt.filter('', 'funcModuleCode', 'contains');
+    this.menuId = data?.id; 
+
+    this._loadObjClass(this.menuId);
+
+    const funcModuleCode = data?.data?.code || '';
+    if (funcModuleCode) {
+      tt.filter(funcModuleCode, 'funcModuleCode', 'equals');
+    } else {
+      tt.filter('', 'funcModuleCode', 'contains');
+    }
   }
 
   handleOpenUpdateObjClassModal(id: string) {
@@ -321,16 +331,22 @@ export class FuncModulePermissionComponent implements OnInit {
 
   //#region Data
 
-  private _loadObjClass(searchKey: string, funcModuleCode: string) {
+  private _loadObjClass(id: string) {
     this._permService
-      .OC_getListV2(searchKey, funcModuleCode, this.domainId)
+      .OC_getListV2ByMenuId(id)
       .subscribe(
         (rs) => {
           let result = rs as ApiReturnModel;
           if (result.code == 0) {
             this.listObjClass = result.data as ObjClassModel[];
             this.listObjClassNode = this.convertToTreeNode(this.listObjClass);
-            this._loadChildObjClass(searchKey);
+            if (this.searchKey) {
+              this._loadChildObjClass(this.searchKey);
+            }
+            this.mergePermissionToTreeNode(
+              this.listObjClass,
+              this.Perm_listPermissionByGroup
+            );
           } else {
             if (!this._authService.checkInvalidResponse(result))
               this._toastrService.error(result.message);
@@ -379,19 +395,12 @@ export class FuncModulePermissionComponent implements OnInit {
   }
 
   private _loadFuncModuleList(domainId: string = this.domainId) {
-    this._permService.OC_getListFuncModuleV2(domainId).subscribe(
+    this._permService.OC_getMenuListTreeV2(domainId).subscribe(
       (rs) => {
         let result = rs as ApiReturnModel;
         if (result.code == 0) {
           this.listFuncModules = result.data;
-          this.allFuncModules = [];
-          for (let fm of this.listFuncModules) {
-            if (fm.code == FuncModuleCode.FMITDL)
-              this.listFuncModules = Basic.removeObj(this.listFuncModules, fm);
-            else this.allFuncModules.push(fm.code);
-          }
-          this.selectedFuncModuleCode = this.allFuncModules.join(',');
-          this._loadObjClass(this.searchKey, this.selectedFuncModuleCode);
+          this._loadObjClass(this.menuId);
         } else {
           if (!this._authService.checkInvalidResponse(result))
             this._toastrService.error(result.message);
@@ -494,7 +503,7 @@ export class FuncModulePermissionComponent implements OnInit {
           this._toastrService.success(
             this._translateService.instant('permission-perm_obj_update_success')
           );
-          this._loadObjClass(this.searchKey, this.selectedFuncModuleCode);
+          this._loadObjClass(this.menuId);
         } else {
           if (!this._authService.checkInvalidResponse(result))
             this._toastrService.error(result.message);
@@ -575,15 +584,20 @@ export class FuncModulePermissionComponent implements OnInit {
     return Number(result);
   }
 
-  calculateTotalRecords(tt: TreeTable) {
-    const listNodes = tt.filteredNodes ?? tt.value;
-    const sumWithInitial = listNodes
-      ?.map((node) => node.children?.length)
-      .reduce(
-        (accumulator, currentValue) => accumulator + currentValue,
-        listNodes.length
-      );
-    return sumWithInitial ?? tt.totalRecords ?? 0;
+  calculateTotalRecords(tt: TreeTable): number {
+    const listNodes = (tt.filteredNodes ?? tt.value) as TreeNode<ObjClassModel>[];
+  
+    if (!listNodes || !Array.isArray(listNodes) || listNodes.length === 0) {
+      return tt.totalRecords ?? 0;
+    }
+  
+    const sumWithInitial = listNodes.reduce((accumulator, node) => {
+      const childCount = node.children && Array.isArray(node.children) ? node.children.length : 0;
+      return accumulator + childCount;
+    }, listNodes.length); 
+    
+  
+    return sumWithInitial ?? 0;
   }
 
   displayRowIndex(currentNode: TreeNode<ObjClassModel>, tt: TreeTable) {

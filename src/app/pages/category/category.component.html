@@ -1,11 +1,32 @@
 <div class="content-wrapper">
   <div class="page-header">
-    <h3 class="page-title text-uppercase">
-      <span class="page-title-icon bg-primary text-white mr-2"
-        ><em class="mdi mdi-format-list-bulleted mdi-18px"></em
-      ></span>
-      {{ 'sidebar-menu-category' | translate }}
-    </h3>
+    <div class="d-flex align-items-center flex-wrap">
+      <h3 class="page-title text-uppercase m-0 d-flex align-items-center">
+        <span class="page-title-icon bg-primary text-white mr-2">
+          <em class="mdi mdi-format-list-bulleted mdi-18px"></em>
+        </span>
+        {{ 'sidebar-menu-category' | translate }}
+      </h3>
+    
+      <button
+        *ngIf="isSharedCategoryPage"
+        class="btn btn-primary px-4 py-2 fw-bold d-flex align-items-center ml-responsive export-btn"
+        (click)="handleExportExcel($event)"
+      >
+        <em class="mdi mdi-file-excel mr-2"></em>
+        {{ 'global_export_excel_category-shared' | translate }}
+      </button>
+    
+      <button
+        *ngIf="!isSharedCategoryPage"
+        class="btn btn-primary px-4 py-2 fw-bold d-flex align-items-center ml-responsive export-btn"
+        (click)="handleExportExcel($event)"
+      >
+        <em class="mdi mdi-file-excel mr-2"></em>
+        {{ 'global_export_excel_category-iat' | translate }}
+      </button>
+    </div>
+    
     <nav class="breadcrumb-nav" aria-label="breadcrumb">
       <ol class="breadcrumb">
         <li class="breadcrumb-item">

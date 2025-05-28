@@ -131,6 +131,7 @@ export class FuncModulePermissionComponent implements OnInit {
   selectboxFuncModuleTitle: string =
     'permission-perm_obj_select-funcmodulecode_all';
   listChangedPermissionObjClass = [];
+  menuId: string = '9edd3f92-9028-4e72-87a7-1d2d415ca76a';
 
   //#endregion
 
@@ -186,8 +187,16 @@ export class FuncModulePermissionComponent implements OnInit {
   //#region Event
 
   handleSelectFuncModule(data: any, tt: TreeTable) {
-    if (data?.data?.code) tt.filter(data.data.code, 'funcModuleCode', 'equals');
-    else tt.filter('', 'funcModuleCode', 'contains');
+    this.menuId = data?.id; 
+
+    this._loadObjClass(this.menuId);
+
+    const funcModuleCode = data?.data?.code || '';
+    if (funcModuleCode) {
+      tt.filter(funcModuleCode, 'funcModuleCode', 'equals');
+    } else {
+      tt.filter('', 'funcModuleCode', 'contains');
+    }
   }
 
   handleSubmitUpdateObjClass($event) {
@@ -286,23 +295,31 @@ export class FuncModulePermissionComponent implements OnInit {
 
   //#region Data
 
-  private _loadObjClass(searchKey: string, funcModuleCode: string) {
-    this._permService.OC_getList(searchKey, funcModuleCode).subscribe(
-      (rs) => {
-        let result = rs as ApiReturnModel;
-        if (result.code == 0) {
-          this.listObjClass = result.data as ObjClassModel[];
-          this.listObjClassNode = this.convertToTreeNode(this.listObjClass);
-          this._loadChildObjClass(searchKey);
-        } else {
-          if (!this._authService.checkInvalidResponse(result))
-            this._toastrService.error(result.message);
+  private _loadObjClass(id: string) {
+    this._permService
+      .OC_getListV2ByMenuId(id)
+      .subscribe(
+        (rs) => {
+          let result = rs as ApiReturnModel;
+          if (result.code == 0) {
+            this.listObjClass = result.data as ObjClassModel[];
+            this.listObjClassNode = this.convertToTreeNode(this.listObjClass);
+            if (this.searchKey) {
+              this._loadChildObjClass(this.searchKey);
+            }
+            this.mergePermissionToTreeNode(
+              this.listObjClass,
+              this.Perm_listPermissionByGroup
+            );
+          } else {
+            if (!this._authService.checkInvalidResponse(result))
+              this._toastrService.error(result.message);
+          }
+        },
+        (error) => {
+          this._toastrService.error(error.message);
         }
-      },
-      (error) => {
-        this._toastrService.error(error.message);
-      }
-    );
+      );
   }
 
   private _loadChildObjClass(searchKey: string) {
@@ -340,19 +357,12 @@ export class FuncModulePermissionComponent implements OnInit {
   }
 
   private _loadFuncModuleList() {
-    this._permService.OC_getListFuncModule().subscribe(
+    this._permService.OC_getMenuListTreeV2('').subscribe(
       (rs) => {
         let result = rs as ApiReturnModel;
         if (result.code == 0) {
           this.listFuncModules = result.data;
-          this.allFuncModules = [];
-          for (let fm of this.listFuncModules) {
-            if (fm.code == FuncModuleCode.FMITDL)
-              this.listFuncModules = Basic.removeObj(this.listFuncModules, fm);
-            else this.allFuncModules.push(fm.code);
-          }
-          this.selectedFuncModuleCode = this.allFuncModules.join(',');
-          this._loadObjClass(this.searchKey, this.selectedFuncModuleCode);
+          this._loadObjClass(this.menuId);
         } else {
           if (!this._authService.checkInvalidResponse(result))
             this._toastrService.error(result.message);
@@ -432,7 +442,7 @@ export class FuncModulePermissionComponent implements OnInit {
           this._toastrService.success(
             this._translateService.instant('permission-perm_obj_update_success')
           );
-          this._loadObjClass(this.searchKey, this.selectedFuncModuleCode);
+          this._loadObjClass(this.menuId);
         } else {
           if (!this._authService.checkInvalidResponse(result))
             this._toastrService.error(result.message);

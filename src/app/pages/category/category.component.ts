@@ -13,6 +13,9 @@ import { BasicService } from '@app/core/services/basic/basic.service';
 import { CategoryDynamicService } from './shared/services/category-dynamic.service';
 import { TableStatus } from '@app/shared/enums/table-status.enum';
 import { ModelType } from '@app/shared/enums/model-type.enum';
+import { Basic } from '@app/core/lib/basic';
+import { ExportService } from '@app/core/services/export/export.service';
+import { environment } from '@env/environment';
 
 @Component({
   selector: 'app-category',
@@ -79,7 +82,8 @@ export class CategoryComponent implements OnInit {
     private _categoryService: CategoryDynamicService,
     private _mainService: MainService,
     private _authService: AuthService,
-    private _basicService: BasicService
+    private _basicService: BasicService,
+    private _exportService: ExportService
   ) {
     this.routerEventSubscription = this._routerService.events.subscribe(
       (val) => {
@@ -236,7 +240,13 @@ export class CategoryComponent implements OnInit {
     const result = [...this.dynamicMenu];
     return result;
   }
-
+  handleExportExcel($event) {
+    if (this.isSharedCategoryPage) {
+      this._exportExcel("CommonCats", environment.CAT_API_URL, "", "");
+    } else {
+      this._exportExcel("IndTradeCats", environment.CAT_API_URL, "", "");
+    }
+  }
   breadcrumb() {
     if (this.activeUrl.includes(this._PARENT_MENU + 'shared/dyn')) {
       const pathName = window.location.pathname;
@@ -1010,6 +1020,17 @@ export class CategoryComponent implements OnInit {
       this.categorySubTitle = 'category-inspection-field-update';
       this.activeUrl = '/category/industry-and-trade/29';
     }
+  }
+
+  private _exportExcel(objClassCode: string, moduleUrl: string, searchKey: string, code: string) {
+    this._exportService.exportExcel(objClassCode,moduleUrl,searchKey,code).subscribe(
+      (rs) => {
+        Basic.exportExcel(rs, objClassCode);
+      },
+      (error) => {
+        this._toastrService.error(error.message);
+      }
+    );
   }
 
   //#endregion

@@ -4,7 +4,7 @@ const arcgisServerHost: string = 'https://vnptbinhduong.vn:6444';
 export const environment = {
   production: false,
   WEBSITE_TITLE: 'Quản lý Cơ sở dữ liệu ngành Công Thương tỉnh ...',
-  PROVINCE_CODE: '74',
+  PROVINCE_CODE: '94',
   PROVINCE_NAME: 'Bình Dương',
   INFORMATION: {
     INFO_NAME: 'Sở công thương tỉnh ...',

@@ -221,7 +221,6 @@ export class MenuPermissionComponent implements OnInit {
       data: $event.node.data,
       parent: $event.parent?.data,
     };
-
     this.actionMenuModal.open(data);
   }
 

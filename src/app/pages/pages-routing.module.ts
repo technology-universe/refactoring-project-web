@@ -88,6 +88,21 @@ const routes: Routes = [
           ).then((m) => m.EnterpriseModule),
       },
       {
+        path: `${SystemRoutingEnum.DATA_MANAGEMENT}/business-organization`,
+        component: PageFrameComponent,
+        data: {
+          title: 'business-organization-management-title',
+          icon: 'mdi mdi-office-building',
+          breadcrumb: 'sidebar-menu-data_management',
+          subBreadcrumb: 'business-organization-management-title',
+        },
+        canLoad: [AuthGuard],
+        loadChildren: () =>
+          import(
+            './category/shared-category/business-organization/business-organization.module'
+          ).then((m) => m.BusinessOrganizationModule),
+      },
+      {
         path: `${SystemRoutingEnum.INDUSTRIAL_PROMOTION}`,
         canLoad: [AuthGuard],
         loadChildren: () =>

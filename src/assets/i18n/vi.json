@@ -213,6 +213,8 @@
     "global_share_copy_link_success": "Sao chép địa chỉ liên kết thành công",
     "global_no_data": "Không tồn tại dữ liệu",
     "global_order": "Thứ tự",
+    "global_export_excel_category-shared": "Xuất Excel danh mục dùng chung",
+    "global_export_excel_category-iat": "Xuất Excel danh mục ngành công thương",
 
     "report_egov": "Báo cáo chính phủ",
     "report_local": "Báo cáo địa phương",
@@ -395,6 +397,7 @@
     "sidebar-menu-indicators_target": "Quản lý chỉ tiêu",
     "sidebar-menu-statistic": "Báo cáo thống kê",
     "sidebar-menu-statistic_data": "Dữ liệu",
+    "sidebar-menu-statistic_data_v2": "Thống kê V2",
     "sidebar-menu-statistic_data_inspection": "Dữ liệu thanh tra",
     "sidebar-menu-report_data_inspection": "Dữ liệu cuộc thanh tra",
     "sidebar-menu-statistic_profile_license": "Hồ sơ - Giấy phép",
@@ -563,6 +566,8 @@
     "role-infor-modal_operator_detail": "Vai trò Cán bộ vận hành, xử lý tất cả nghiệp vụ chính (trừ một số nghiệp vụ Quản trị hệ thống của Quản trị viên).",
     "role-infor-modal_lgsp_detail": "Vai trò Liên thông trục, xử lý các nghiệp vụ liên quan đến Chia sẻ dữ liệu.",
     "role-infor-modal_other_detail": "Các vai trò khác",
+
+    "business-organization-management-title": "Quản lý tổ chức sản xuất kinh doanh",
 
     "ent-management-title": "Quản trị doanh nghiệp",
     "ent-management-activate": "Phê duyệt",
@@ -4444,7 +4449,7 @@
     "register-number":"Số văn bản",
     "customer":"Khách hàng",
     "tax_code":"Mã số thuế",
-
+    "selectedObjects": "Đã chọn {{count}} lớp đối tượng",
     "button-data_management_license-history": "Lịch sử cấp phép",
     "LOCAL_decription": "Báo cáo địa phương là báo cáo do các cơ quan tại địa phương (tỉnh, huyện, xã) lập, gửi lên UBND các cấp, tập trung vào tình hình cụ thể tại địa phương như kinh tế, xã hội, hoặc tiến độ thực hiện nhiệm vụ.",
     "EGOV_decription": "Báo cáo chính phủ là báo cáo tổng hợp gửi lên Chính phủ hoặc các bộ ngành trung ương, phản ánh tình hình kinh tế - xã hội, thực hiện chính sách trên phạm vi toàn quốc, thường mang tính chiến lược và vĩ mô."
