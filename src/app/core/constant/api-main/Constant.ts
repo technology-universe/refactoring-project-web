@@ -860,6 +860,11 @@ export const Constant = {
     ENTERPRISE_GET_BY_ID: 'EnterprisesDPI/{id}',
     ENTERPRISE_LIST_CRUD: 'EnterprisesDPI',
 
+    BUSINESS_ENTITY_LIST: 'BusinessEntity?sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}',
+    BUSINESS_ENTITY_LIST_PAGING: 'BusinessEntity/listPaging?pageIndex={page}&sortBy={sortBy}&sortOrder={sort}&searchKey={searchKey}',
+    BUSINESS_ENTITY_GET_BY_ID: 'BusinessEntity/{id}',
+    BUSINESS_ENTITY_LIST_CRUD: 'BusinessEntity',
+
     SUPPORT_INDUSTRY_LIST: 'SupportIndustry?sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}',
     SUPPORT_INDUSTRY_PARENT_LIST: 'SupportIndustry/parent?sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}',
     SUPPORT_INDUSTRY_CRUD: 'SupportIndustry/{id}',

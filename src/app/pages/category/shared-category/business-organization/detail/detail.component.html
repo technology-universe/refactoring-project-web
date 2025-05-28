@@ -1,98 +1,80 @@
 <div class="content-wrapper">
     <div class="page-header">
-        <h3 class="page-title text-uppercase">
-            <button class="btn btn-exit" title="{{'global_back' | translate}}" (click)="back()"><em
-                    class="mdi mdi-keyboard-backspace"></em></button>
-        </h3>
-
+      <h3 class="page-title text-uppercase">
+        <button class="btn btn-exit" title="{{'global_back' | translate}}" (click)="back()">
+          <em class="mdi mdi-keyboard-backspace"></em>
+        </button>
+      </h3>
     </div>
+  
     <div class="card">
-        <div class="card-body">
-            <div class="detail-page">
-                <div class="title">
-                    <span>{{'category-enterprise-detail' | translate}}</span>
-                </div> 
-                <div *ngIf="enterpriseDetail" class="">
-                    <div class="row">
-                        <div class="col-lg-6 col-md-12 pr-3">
-                            <div class="row mb-3">
-                                <p class="col-form-p col-lg-4 col-md-5 font-weight-bold">{{'category-enterprise-code' | translate}}:</p>
-                                <div class="col-lg-8 col-md-7">
-                                    <span *ngIf="enterpriseDetail.code" class="font-weight-bold">{{enterpriseDetail.code}}</span>
-                                    <span *ngIf="!(enterpriseDetail.code)"><em>{{'global_no-infor' | translate}}</em></span>
-                                </div>
-                            </div> 
-                            <div class="row mb-3">
-                                <p class="col-form-p col-lg-4 col-md-5 font-weight-bold">{{'category-enterprise-name' | translate}}:</p>
-                                <div class="col-lg-8 col-md-7">
-                                    <span *ngIf="enterpriseDetail.name">{{enterpriseDetail.name}}</span>
-                                    <span *ngIf="!enterpriseDetail.name" class="not-found-content"><em>{{'global_no-infor' | translate}}</em></span>
-                                </div>
-                            </div>
-                            <div class="row mb-3">
-                                <p class="col-form-p col-lg-4 col-md-5 font-weight-bold">{{'category-enterprise-address' | translate}}:</p>
-                                <div class="col-lg-8 col-md-7">
-                                    <span *ngIf="enterpriseDetail.address">{{enterpriseDetail.address}}</span>
-                                    <span *ngIf="!enterpriseDetail.address" class="not-found-content"><em>{{'global_no-infor' | translate}}</em></span>
-                                </div>
-                            </div> 
-                            <div class="row mb-3">
-                                <p class="col-form-p col-lg-4 col-md-5 font-weight-bold">{{'category-enterprise-phone' | translate}}:</p>
-                                <div class="col-lg-8 col-md-7">
-                                    <span *ngIf="enterpriseDetail.phoneNumber">{{enterpriseDetail.phoneNumber}}</span>
-                                    <span *ngIf="!enterpriseDetail.phoneNumber" class="not-found-content"><em>{{'global_no-infor' | translate}}</em></span>
-                                </div>
-                            </div>
-                            <div class="row mb-3">
-                                <p class="col-form-p col-lg-4 col-md-5 font-weight-bold">{{'category-enterprise-email' | translate}}:</p>
-                                <div class="col-lg-8 col-md-7">
-                                    <span *ngIf="enterpriseDetail.email">{{enterpriseDetail.email}}</span>
-                                    <span *ngIf="!enterpriseDetail.email" class="not-found-content"><em>{{'global_no-infor' | translate}}</em></span>
-                                </div>
-                            </div> 
-                        </div>
-                        <div class="col-lg-6 col-12">
-                            <div class="row mb-3">
-                                <p class="col-form-p col-lg-4 col-md-5 font-weight-bold">{{'category-enterprise-capital' | translate}}:</p>
-                                <div class="col-lg-8 col-md-7">
-                                    <span *ngIf="enterpriseDetail.charterCapital">{{enterpriseDetail.charterCapital}}</span>
-                                    <span *ngIf="!enterpriseDetail.charterCapital" class="not-found-content"><em>{{'global_no-infor' | translate}}</em></span>
-                                </div>
-                            </div>
-                            <div class="row mb-3">
-                                <p class="col-form-p col-lg-4 col-md-5 font-weight-bold">{{'category-enterprise-represent' | translate}}:</p>
-                                <div class="col-lg-8 col-md-7">
-                                    <span *ngIf="enterpriseDetail.legalRep">{{enterpriseDetail.legalRep}}</span>
-                                    <span *ngIf="!enterpriseDetail.legalRep" class="not-found-content"><em>{{'global_no-infor' | translate}}</em></span>
-                                </div>
-                            </div> 
-                            <div class="row mb-3">
-                                <p class="col-form-p col-lg-4 col-md-5 font-weight-bold">{{'category-enterprise-establish' | translate}}:</p>
-                                <div class="col-lg-8 col-md-7">
-                                    <span *ngIf="enterpriseDetail.establishYear">{{enterpriseDetail.establishYear}}</span>
-                                    <span *ngIf="!enterpriseDetail.establishYear" class="not-found-content"><em>{{'global_no-infor' | translate}}</em></span>
-                                </div>
-                            </div> 
-                            <div class="row mb-3">
-                                <p class="col-form-p col-lg-4 col-md-5 font-weight-bold">{{'category-enterprise-num-labor' | translate}}:</p>
-                                <div class="col-lg-8 col-md-7">
-                                    <span *ngIf="enterpriseDetail.numberOfLabor">{{enterpriseDetail.numberOfLabor}}</span>
-                                    <span *ngIf="!enterpriseDetail.numberOfLabor" class="not-found-content"><em>{{'global_no-infor' | translate}}</em></span>
-                                </div>
-                            </div>
-                            <div class="row mb-3">
-                                <p class="col-form-p col-lg-4 col-md-5 font-weight-bold">{{'category-enterprise-economic' | translate}}:</p>
-                                <div class="col-lg-8 col-md-7">
-                                    <span *ngIf="listEconomic" style="white-space: pre-line">{{listEconomic}}</span>
-                                    <span *ngIf="!listEconomic" class="not-found-content"><em>{{'global_no-infor' | translate}}</em></span>
-                                </div>
-                            </div> 
-                            
-                            
-                        </div>
-                    </div>
-                </div>       
+      <div class="card-body">
+        <div class="detail-page">
+          <div class="title">
+            <span>{{'category-enterprise-detail' | translate}}</span>
+          </div>
+  
+          <div *ngIf="enterpriseDetail" class="row">
+            <div class="col-lg-6 col-md-12 pr-3">
+              <!-- Loại đối tượng -->
+              <div class="row mb-3">
+                <p class="col-form-p col-lg-4 col-md-5 font-weight-bold">Loại đối tượng:</p>
+                <div class="col-lg-8 col-md-7">
+                  <span *ngIf="enterpriseDetail.objectType?.name">{{enterpriseDetail.objectType.name}}</span>
+                  <span *ngIf="!enterpriseDetail.objectType?.name" class="not-found-content"><em>{{'global_no-infor' | translate}}</em></span>
+                </div>
+              </div>
+  
+              <!-- Tên doanh nghiệp -->
+              <div class="row mb-3">
+                <p class="col-form-p col-lg-4 col-md-5 font-weight-bold">Tên doanh nghiệp:</p>
+                <div class="col-lg-8 col-md-7">
+                  <span *ngIf="enterpriseDetail.name">{{enterpriseDetail.name}}</span>
+                  <span *ngIf="!enterpriseDetail.name" class="not-found-content"><em>{{'global_no-infor' | translate}}</em></span>
+                </div>
+              </div>
+  
+              <!-- Mã doanh nghiệp - Mã số thuế -->
+              <div class="row mb-3">
+                <p class="col-form-p col-lg-4 col-md-5 font-weight-bold">Mã doanh nghiệp - MST:</p>
+                <div class="col-lg-8 col-md-7">
+                  <span *ngIf="enterpriseDetail.businessCode">{{enterpriseDetail.businessCode}}</span>
+                  <span *ngIf="!enterpriseDetail.businessCode" class="not-found-content"><em>{{'global_no-infor' | translate}}</em></span>
+                </div>
+              </div>
             </div>
+  
+            <div class="col-lg-6 col-md-12">
+              <!-- Trạng thái hoạt động -->
+              <div class="row mb-3">
+                <p class="col-form-p col-lg-4 col-md-5 font-weight-bold">Trạng thái hoạt động:</p>
+                <div class="col-lg-8 col-md-7">
+                  <span
+                    class="badge"
+                    *ngIf="enterpriseDetail.status?.name"
+                    [ngStyle]="{
+                      color: enterpriseDetail.status?.styleUI ? (parseStyle(enterpriseDetail.status.styleUI)?.textColor || '') : '',
+                      backgroundColor: enterpriseDetail.status?.styleUI ? (parseStyle(enterpriseDetail.status.styleUI)?.backgroundColor || '') : ''
+                    }">
+                    {{enterpriseDetail.status.name}}
+                  </span>
+                  <span *ngIf="!enterpriseDetail.status?.name" class="not-found-content"><em>{{'global_no-infor' | translate}}</em></span>
+                </div>
+              </div>
+  
+              <!-- Ghi chú -->
+              <div class="row mb-3">
+                <p class="col-form-p col-lg-4 col-md-5 font-weight-bold">Ghi chú:</p>
+                <div class="col-lg-8 col-md-7">
+                  <span *ngIf="enterpriseDetail.note">{{enterpriseDetail.note}}</span>
+                  <span *ngIf="!enterpriseDetail.note" class="not-found-content"><em>{{'global_no-infor' | translate}}</em></span>
+                </div>
+              </div>
+            </div>
+          </div>
+  
         </div>
+      </div>
     </div>
-</div>
+  </div>
+  

@@ -14,6 +14,7 @@ import { CreateComponent } from './create/create.component';
 import { EnterpriseDpiModel } from '@app/shared/models/main.model';
 import { ConfirmModalComponent } from '@reused/confirm-modal/confirm-modal.component';
 import { environment } from '@env/environment';
+import { BusinessEntityService } from '../../shared/services/business-entity.service';
 @Component({
   selector: 'app-business-organization',
   templateUrl: './business-organization.component.html',
@@ -43,7 +44,7 @@ export class BusinessOrganizationComponent implements OnInit {
   environment = environment;
   enterprise = "EnterprisesDPI"
 
-  constructor(public authService: AuthService, private router: Router, private service: EnterpriseService, public toast: ToastrService,
+  constructor(public authService: AuthService, private router: Router, private service: BusinessEntityService, public toast: ToastrService,
     private basicService: BasicService, public activatedRoute: ActivatedRoute, private routerService: Router,
     public translate: TranslateService, private userPermService: UserPermissionService) {
     this.activatedRoute.queryParams.subscribe(data => {
@@ -92,7 +93,7 @@ export class BusinessOrganizationComponent implements OnInit {
   }
 
   detail(id: string) {
-    this.routerService.navigate(['category/shared/9/detail', id], { queryParams: {} });
+    this.routerService.navigate(['business-organization/detail', id], { queryParams: {} });
   }
   create() {
     // autoForm
@@ -118,7 +119,7 @@ export class BusinessOrganizationComponent implements OnInit {
   }
   submit($event){
     this.deleteModal.close();
-    this.service.deleteEntDPI($event.id).subscribe(rs => {
+    this.service.deleteBusinessEntity($event.id).subscribe(rs => {
       let result = rs as ApiReturnModel;
       if (result.code == 0) {
         this.toast.success(this.translate.instant('global_delete_success'));
@@ -139,4 +140,12 @@ export class BusinessOrganizationComponent implements OnInit {
         searchKey: this.searchKey
     });
   } 
+  parseStyle(jsonStr: string): { textColor: string; backgroundColor: string } | null {
+    try {
+      return JSON.parse(jsonStr);
+    } catch {
+      return null;
+    }
+  }
+  
 }

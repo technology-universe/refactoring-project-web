@@ -6,6 +6,7 @@ import { EnterpriseService } from '@app/pages/category/shared/services/enterpris
 import { ApiReturnModel } from '@app/shared/models/global.model';
 import { TranslateService } from '@ngx-translate/core';
 import { ToastrService } from 'ngx-toastr';
+import { BusinessEntityService } from '@app/pages/category/shared/services/business-entity.service';
 
 @Component({
   selector: 'app-detail',
@@ -17,7 +18,7 @@ export class DetailComponent implements OnInit {
   enterpriseDetail: any
   listEconomic = ""
 
-  constructor(public authService: AuthService, public service: EnterpriseService, public toast: ToastrService,
+  constructor(public authService: AuthService, public service: BusinessEntityService, public toast: ToastrService,
     public translate: TranslateService,
     private routerService: Router, public activatedRoute: ActivatedRoute, 
     private _location: Location) {
@@ -58,4 +59,12 @@ export class DetailComponent implements OnInit {
     // this.routerService.navigate(['category/shared/9'], { queryParams: {} });
     this._location.back();
   }
+  parseStyle(json: string): { textColor?: string; backgroundColor?: string } | null {
+    try {
+      return JSON.parse(json);
+    } catch {
+      return null;
+    }
+  }
+  
 }

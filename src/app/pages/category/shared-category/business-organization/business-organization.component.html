@@ -23,28 +23,43 @@
                     <table class="table table-hover">
                         <thead class="table-light header-table-fix">
                             <tr class="text-center">
-                                <th class="action-col">{{'global_action' | translate}}</th>
-                                <th class="text-left">{{'category-enterprise-code' | translate}}
-                                </th>
-                                <th class="text-left">{{'category-enterprise-name' | translate}}</th>
-                                <th class="text-left">{{'category-enterprise-address' | translate}}</th>
+                              <th class="action-col">{{'global_action' | translate}}</th>
+                              <th class="text-left">Loại đối tượng</th>
+                              <th class="text-left">Tên doanh nghiệp/Tổ chức</th>
+                              <th class="text-left">Mã doanh nghiệp - Mã số thuế</th>
+                              <th class="text-left">Trạng thái hoạt động</th>
+                              <th class="text-left">Ghi chú</th>
                             </tr>
-                        </thead>
-                        <tbody>
-                            <tr
-                                *ngFor="let enterprise of listEnterprise">
-                                <td class="text-center">
-                                    <a class="btn btn-action" title="{{'category-enterprise-detail' | translate}}" [routerLink]="['./detail', enterprise.id]"><span class="mdi mdi-eye text-success"></span></a>
-                                    <button class="btn btn-action" title="{{'category-enterprise-update' | translate}}"
-                                    (click)="update(enterprise.id, enterprise)"><span class="mdi mdi-pencil text-warning"></span></button>
-                                    <button class="btn btn-action" title="{{'category-enterprise-delete' | translate}}"
-                                    (click)="delete(enterprise.id)"><span class="mdi mdi-delete text-danger"></span></button>
-                                </td>
-                                <td style="height: 45px;">{{enterprise.code}}</td>
-                                <td>{{enterprise.name}}</td>
-                                <td>{{enterprise.address}}</td>
+                          </thead>
+                          <tbody>
+                            <tr *ngFor="let enterprise of listEnterprise">
+                              <td class="text-center">
+                                <a class="btn btn-action" title="{{'category-enterprise-detail' | translate}}" [routerLink]="['./detail', enterprise.id]">
+                                  <span class="mdi mdi-eye text-success"></span>
+                                </a>
+                                <button class="btn btn-action" title="{{'category-enterprise-update' | translate}}" (click)="update(enterprise.id, enterprise)">
+                                  <span class="mdi mdi-pencil text-warning"></span>
+                                </button>
+                                <button class="btn btn-action" title="{{'category-enterprise-delete' | translate}}" (click)="delete(enterprise.id)">
+                                  <span class="mdi mdi-delete text-danger"></span>
+                                </button>
+                              </td>
+                              <td>{{enterprise.objectType?.name}}</td>
+                              <td>{{enterprise.name}}</td>
+                              <td>{{enterprise.businessCode}}</td>
+                              <td>
+                                <span 
+                                  class="badge"
+                                  [ngStyle]="{
+                                    color: enterprise.status?.styleUI ? (parseStyle(enterprise.status.styleUI)?.textColor || '') : '',
+                                    backgroundColor: enterprise.status?.styleUI ? (parseStyle(enterprise.status.styleUI)?.backgroundColor || '') : ''
+                                  }">
+                                  {{enterprise.status?.name}}
+                                </span>
+                              </td>
+                              <td>{{enterprise.note}}</td>
                             </tr>
-                        </tbody>
+                          </tbody>                          
                     </table>
                 </perfect-scrollbar>
                 <div class="mt-2" *ngIf="listEnterprise.length == 0">
