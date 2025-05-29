@@ -17,6 +17,8 @@ export class DetailComponent implements OnInit {
   enterpriseId: string
   enterpriseDetail: any
   listEconomic = ""
+  baseEnts: any
+  page: number = 5
 
   constructor(public authService: AuthService, public service: BusinessEntityService, public toast: ToastrService,
     public translate: TranslateService,
@@ -36,22 +38,30 @@ export class DetailComponent implements OnInit {
       let result = rs as ApiReturnModel;
       if (result.code == 0) {
         this.enterpriseDetail = result.data;
-        let economicSectors = this.enterpriseDetail['economicSectors']
-        if (economicSectors.length > 0) {
-          for (let i = 0; i < economicSectors.length; i++) {
-            if (i == economicSectors.length - 1) {
-              this.listEconomic = this.listEconomic + '- ' + economicSectors[i]['name']
-            }
-            else {
-              this.listEconomic = this.listEconomic + '- ' + economicSectors[i]['name'] + '\n'
-            }
-          }
-        }
+        // let economicSectors = this.enterpriseDetail['economicSectors']
+        // if (economicSectors.length > 0) {
+        //   for (let i = 0; i < economicSectors.length; i++) {
+        //     if (i == economicSectors.length - 1) {
+        //       this.listEconomic = this.listEconomic + '- ' + economicSectors[i]['name']
+        //     }
+        //     else {
+        //       this.listEconomic = this.listEconomic + '- ' + economicSectors[i]['name'] + '\n'
+        //     }
+        //   }
+        // }
       } else {
         if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
       }
     }, error => {
       this.toast.error(error.message);
+    })
+    this.service.getBaseEntByIdBusinessEntityListPaging(null, null, null, null, this.enterpriseId).subscribe(rs => {
+      let result = rs as ApiReturnModel;
+      if (result.code == 0) {
+        this.baseEnts = result.data.content;
+      } else {
+        if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
+      }
     })
   }
 

@@ -108,8 +108,8 @@ export class BusinessOrganizationComponent implements OnInit {
   }
 
   delete(id: string){
-    this.title = "category-enterprise-delete-title";
-    this.subTitle = "category-enterprise-delete-content";
+    this.title = "business-entity-delete-title";
+    this.subTitle = "business-entity-delete-content";
     this.modalType = "delete";
     let data = {
       type: "delete",
