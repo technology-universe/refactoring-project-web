@@ -25,6 +25,7 @@ export class ReportDetailComponent implements OnInit {
     return this._data;
   }
   set data(data: any) {
+    console.log('data', data);
     if (data != null) {
       this.objClass = data.objClass;
       this.statisticAPI = data.dataAPI;
@@ -59,9 +60,9 @@ export class ReportDetailComponent implements OnInit {
           title: this.title,
         };
       }
-      if (!this.objClass.type) {
-        this._getObjClassByCode();
-      }
+      // if (!this.objClass.type) {
+      //   this._getObjClassByCode();
+      // }
     }
     if (data == null) {
       this.titleStatictis = [];
@@ -147,6 +148,7 @@ export class ReportDetailComponent implements OnInit {
   handleViewDetailStatistic(event) {
     this.ngbNav.select(this.DATA_TABLE_ID);
     this.recordItemSelected = event;
+    console.log("thử thôi", event)
   }
 
   //#endregion
@@ -212,7 +214,7 @@ export class ReportDetailComponent implements OnInit {
   }
 
   generateTitle() {
-    this.title = 'Thống kê số lượng';
+    this.title = 'Thống kê số lượng lĩnh vực';
     if (this.cri != null) {
       let cri = this.cri.name;
       this.title = this.title + ' theo ' + cri.toLowerCase();

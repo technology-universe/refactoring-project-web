@@ -35,6 +35,8 @@ import { ModelType } from '@app/shared/enums/model-type.enum';
 import { DynamicByAreaService } from '@app/core/services/dynamic/dynamic-by-area.service';
 import { StatusType } from '@app/shared/enums/status.type.enum';
 import { TableStatus } from '@app/shared/enums/table-status.enum';
+import { BusinessEntityService } from '@app/pages/category/shared/services/business-entity.service';
+import { version } from 'process';
 
 const moment = _moment;
 function padNumber(value: number | null) {
@@ -179,7 +181,8 @@ export class MainComponent implements OnInit {
     public LayerListService: LayerListService,
     public toast: ToastrService,
     private authService: AuthService,
-    private _dynamicByAreaService: DynamicByAreaService
+    private _dynamicByAreaService: DynamicByAreaService,
+    private businessEntityservice: BusinessEntityService
   ) {
     this.LIST_DATE_TYPE = [
       {
@@ -206,7 +209,7 @@ export class MainComponent implements OnInit {
     this.showOrHiden = false;
     this._loadListLayer();
     // this._loadDataByGroup();
-    this.loadListDistrict();
+    //this.loadListDistrict();
     this.dataStatistic = null;
   }
 
@@ -234,7 +237,7 @@ export class MainComponent implements OnInit {
   //#region Data
 
   private _loadListLayer() {
-    this.statistictService.getListAllowStatistic("").subscribe(rs => {
+    this.businessEntityservice.getList("code", "asc", "").subscribe(rs => {
       let result = rs as ApiReturnModel;
       if (result.code == 0) {
         this.listLayer = result.data;
@@ -245,86 +248,6 @@ export class MainComponent implements OnInit {
       this.toast.error(error.message);
     })
   }
-
-  // private _loadDataByGroup() {
-  //   const sortBy = 'seqNum';
-  //   const sortOrder = 'asc';
-  //   const code = '';
-  //   const subCode = '';
-  //   const modelType = ModelType.Static;
-
-  //   this._dynamicByAreaService
-  //     .getListObjectClassByGroup(
-  //       sortBy,
-  //       sortOrder,
-  //       code,
-  //       subCode,
-  //       '',
-  //       modelType
-  //     )
-  //     .subscribe(
-  //       (rs) => {
-  //         const result = rs as ApiReturnModel;
-  //         if (result.code == 0) {
-  //           this.layerGroupData = result.data as LayerGroupModel[];
-  //           this.layerGroupData.sort((g1, g2) =>
-  //             g1.seqNum > g2.seqNum ? 1 : g1.seqNum < g2.seqNum ? -1 : 0
-  //           );
-  //           this.layerGroupData = this.layerGroupData.filter(
-  //             (layerGroup) =>
-  //               layerGroup.show === undefined || layerGroup.show === '1'
-  //           );
-  //           for (const group of this.layerGroupData) {
-  //             // group.childrend = group.childrend.filter(
-  //             //   (layer) => layer?.status?.code === StatusType.Show
-  //             // );
-  //             group.childrend.sort((g1, g2) =>
-  //               g1.seqNumInGroup > g2.seqNumInGroup
-  //                 ? 1
-  //                 : g1.seqNumInGroup < g2.seqNumInGroup
-  //                 ? -1
-  //                 : 0
-  //             );
-  //           }
-  //           const layers = [].concat.apply(
-  //             [],
-  //             this.layerGroupData.map((group) => group.childrend)
-  //           );
-  //           this._getListLayer(layers);
-  //         } else {
-  //           if (!this.authService.checkInvalidResponse(result))
-  //             this.toast.error(result.message);
-  //         }
-  //       },
-  //       (error) => {
-  //         this.toast.error(error.message);
-  //       }
-  //     );
-  // }
-
-  private _getListLayer(layers: LayerListModel[]) {
-    this.listLayer = layers.filter(
-      (layer) => layer?.tableStatus?.code === TableStatus.CreatedAndUpdated
-      // && layer?.status?.code === StatusType.Show
-    );
-  }
-
-  // loadListLayer() {
-  //   this.statistictService.getList('').subscribe(
-  //     (rs) => {
-  //       let result = rs as ApiReturnModel;
-  //       if (result.code == 0) {
-  //         this.listLayer = result.data;
-  //       } else {
-  //         if (!this.authService.checkInvalidResponse(result))
-  //           this.toast.error(result.message);
-  //       }
-  //     },
-  //     (error) => {
-  //       this.toast.error(error.message);
-  //     }
-  //   );
-  // }
 
   loadListDistrict() {
     this.statistictService.getListDistrict('').subscribe(
@@ -345,10 +268,7 @@ export class MainComponent implements OnInit {
 
   callApi(data) {
     const modelType = this.selectionLayer.type;
-    const api =
-      modelType === ModelType.Dynamic
-        ? this._dynamicByAreaService.statistic(data)
-        : this.statistictService.createReportCtrol(data);
+    const api = this.statistictService.createReportCtrol(data);
     api.subscribe(
       (rs) => {
         let result = rs as ApiReturnModel;
@@ -509,16 +429,17 @@ export class MainComponent implements OnInit {
 
   handleSelectLayer($event) {
     this.selectionLayer = $event.data;
-    this.selectionDataId = $event.data.code;
-    this.selectionDataSub = $event.data.subCode;
-    this.showZone = true;
-    if (
-      this.selectionDataId == 'FairsEventsTradePromoDomestic' ||
-      this.selectionDataId == 'FairsEventsTradePromoForeign' ||
-      this.selectionDataId == 'EnterprisesDPI'
-    ) {
-      this.showZone = false;
-    }
+    this.selectionDataId = $event.data.id;
+    // bỏ subcode rồi
+    //this.selectionDataSub = $event.data.subCode;
+    // this.showZone = true;
+    // if (
+    //   this.selectionDataId == 'FairsEventsTradePromoDomestic' ||
+    //   this.selectionDataId == 'FairsEventsTradePromoForeign' ||
+    //   this.selectionDataId == 'EnterprisesDPI'
+    // ) {
+    //   this.showZone = false;
+    // }
 
     this.statisticByTimeId = null;
     this.selectionDistrict = null;
@@ -583,51 +504,56 @@ export class MainComponent implements OnInit {
   }
 
   handleStatistic() {
-    if (this.statisticByTimeId == 'Date2Date') {
-      if (!moment(this.selectionFromDate, 'YYYY-MM-DD', true).isValid()) {
-        this.validFrom.format = true;
-        return;
-      }
-      if (!moment(this.selectionToDate, 'YYYY-MM-DD', true).isValid()) {
-        this.validTo.format = true;
-        return;
-      }
-      if (this.selectionFromDate == null || this.selectionFromDate == '') {
-        this.validFrom.require = true;
-        return;
-      }
-      if (this.selectionToDate == null || this.selectionToDate == '') {
-        this.validTo.require = true;
-        return;
-      }
-      if (this.selectionFromDate > this.selectionToDate) {
-        this.validAll = true;
-        return;
-      }
-    }
-    this.check();
-    this.checkCriterion();
+    // Comment chổ này lại vì sử dụng API thống kê với Input khác
+    // if (this.statisticByTimeId == 'Date2Date') {
+    //   if (!moment(this.selectionFromDate, 'YYYY-MM-DD', true).isValid()) {
+    //     this.validFrom.format = true;
+    //     return;
+    //   }
+    //   if (!moment(this.selectionToDate, 'YYYY-MM-DD', true).isValid()) {
+    //     this.validTo.format = true;
+    //     return;
+    //   }
+    //   if (this.selectionFromDate == null || this.selectionFromDate == '') {
+    //     this.validFrom.require = true;
+    //     return;
+    //   }
+    //   if (this.selectionToDate == null || this.selectionToDate == '') {
+    //     this.validTo.require = true;
+    //     return;
+    //   }
+    //   if (this.selectionFromDate > this.selectionToDate) {
+    //     this.validAll = true;
+    //     return;
+    //   }
+    // }
+    // this.check();
+    // this.checkCriterion();
+    // const data = {
+    //   objClassCode: this.selectionDataId,
+    //   objClassSubCode: this.selectionDataSub,
+    //   timeType: this.statisticByTimeId,
+    //   year: this.selectionYear,
+    //   quarter: this.selectionQuarter,
+    //   month: this.selectionMonth,
+    //   fromDate: this.selectionFromDate,
+    //   toDate: this.selectionToDate,
+    //   districtCode: this.selectionDistrict,
+    //   wardCode: this.selectionWard,
+    //   criteriaCode: this.selectionCriterionId,
+    //   ColumnDate: this.selectionColumnDateCode,
+    // };
+    // if (this.selectionCriterionId === 'Chemistry') {
+    //   data['criteriaExtra'] = {
+    //     objClassCode: 'ChemicalDanger',
+    //     criteriaCode: 'Cas',
+    //   };
+    // }
     const data = {
-      objClassCode: this.selectionDataId,
-      objClassSubCode: this.selectionDataSub,
-      timeType: this.statisticByTimeId,
-      year: this.selectionYear,
-      quarter: this.selectionQuarter,
-      month: this.selectionMonth,
-      fromDate: this.selectionFromDate,
-      toDate: this.selectionToDate,
-      districtCode: this.selectionDistrict,
-      wardCode: this.selectionWard,
-      criteriaCode: this.selectionCriterionId,
-      ColumnDate: this.selectionColumnDateCode,
+      version: "v2",
+      BusinessEntityId: this.selectionDataId,
+      BaseEntsId: null
     };
-    if (this.selectionCriterionId === 'Chemistry') {
-      data['criteriaExtra'] = {
-        objClassCode: 'ChemicalDanger',
-        criteriaCode: 'Cas',
-      };
-    }
-
     this.callApi(data);
   }
 
