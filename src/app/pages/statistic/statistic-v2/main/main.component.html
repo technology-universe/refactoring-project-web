@@ -31,7 +31,7 @@
             <div class="line mt-3"></div>
             <div class="ml-2 mt-3">
               <h5>
-                {{ 'statistic-data' | translate }}<span class="valid"> *</span>
+                {{ 'business-entity-title' | translate }}<span class="valid"> *</span>
               </h5>
               <selectbox-w-search
                 [searchId]="'searchWidgetAttributesIdReport'"
@@ -57,7 +57,7 @@
               >
               </selectbox-w-search>
             </div>
-            <div class="ml-2 mt-3">
+            <!-- <div class="ml-2 mt-3">
               <h5>
                 {{ 'statistic-data' | translate }}<span class="valid"> *</span>
               </h5>
@@ -86,7 +86,7 @@
                 class="boxwidth"
               >
               </selectbox-w-search>
-            </div>
+            </div> -->
             <div
               class="ml-2 mt-3"
               *ngIf="hasDateTimeField() || hasDistrictField()"
@@ -341,7 +341,7 @@
       </div>
     </div>
     <div class="col-xl-9 col-lg-9 col-md-8 col-xs-6 col-12 pl-2">
-      <div class="header-stats">
+      <!-- <div class="header-stats">
         <button
           *ngIf="showOrHiden"
           class="btn btn-success header-btn"
@@ -357,7 +357,7 @@
           <em class="mdi mdi-view-list"></em>
           {{ 'statistic-list_saving_data' | translate }}
         </button>
-      </div>
+      </div> -->
       <div class="card report-detail">
         <perfect-scrollbar [config]="scrollbarConfig">
           <report-detail
@@ -366,7 +366,7 @@
           ></report-detail>
         </perfect-scrollbar>
       </div>
-    </div>
+    </div> 
   </div>
 </div>
-<report-save-modal (onClick)="handleSaveStatistic($event)"></report-save-modal>
+<!-- <report-save-modal (onClick)="handleSaveStatistic($event)"></report-save-modal> -->
