@@ -4452,5 +4452,23 @@
     "selectedObjects": "Đã chọn {{count}} lớp đối tượng",
     "button-data_management_license-history": "Lịch sử cấp phép",
     "LOCAL_decription": "Báo cáo địa phương là báo cáo do các cơ quan tại địa phương (tỉnh, huyện, xã) lập, gửi lên UBND các cấp, tập trung vào tình hình cụ thể tại địa phương như kinh tế, xã hội, hoặc tiến độ thực hiện nhiệm vụ.",
-    "EGOV_decription": "Báo cáo chính phủ là báo cáo tổng hợp gửi lên Chính phủ hoặc các bộ ngành trung ương, phản ánh tình hình kinh tế - xã hội, thực hiện chính sách trên phạm vi toàn quốc, thường mang tính chiến lược và vĩ mô."
+    "EGOV_decription": "Báo cáo chính phủ là báo cáo tổng hợp gửi lên Chính phủ hoặc các bộ ngành trung ương, phản ánh tình hình kinh tế - xã hội, thực hiện chính sách trên phạm vi toàn quốc, thường mang tính chiến lược và vĩ mô.",
+
+    "business-entity-title": "Tổ chức sản xuất kinh doanh",
+    "business-entity-name": "Tên Doanh nghiệp/tổ chức",
+    "business-entity-business-code": "Mã số doanh nghiệp-mã số thuế",
+    "business-entity-create": "Tạo mới tổ chức sản xuất kinh doanh",
+    "business-entity-detail": "Thông tin chi tiết tổ chức sản xuất kinh doanh",
+    "business-entity-update": "Chỉnh sửa tổ chức sản xuất kinh doanh",
+    "business-entity-delete": "Xóa Tổ chức sản xuất kinh doanh",
+    "business-entity-delete-title": "Chắc chắn xóa Tổ chức sản xuất kinh doanh?",
+    "business-entity-delete-content": "Sau khi xóa, dữ liệu sẽ không thể khôi phục",
+    "business-entity-status": "Trạng thái hoạt động",
+    "business-entity-type": "Loại đối tượng",
+    "business-entity-economic-sector": "Ngành nghề kinh doanh",
+    "business-entity-branch-detail": "Thông tin chi nhánh",
+    "business-entity-branch-name": "Thông tin chi nhánh",
+    "business-entity-branch-code": "Thông tin chi nhánh",
+    "business-entity-branch-objclass": "Thông tin chi nhánh"
+    
 }

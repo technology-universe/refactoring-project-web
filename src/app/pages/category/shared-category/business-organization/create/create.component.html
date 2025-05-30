@@ -1,7 +1,7 @@
 <ng-template #actionLinkTableMngModal let-modal>
     <div class="modal-header bg-white" style="height: 4rem;">
-      <h5 class="modal-title" *ngIf="isCreateModal">{{'global_create' | translate}} {{'category-enterprise-title' | translate}}</h5>
-      <h5 class="modal-title" *ngIf="!isCreateModal">{{'global_edit' | translate}} {{'category-enterprise-title' | translate}}</h5>
+      <h5 class="modal-title" *ngIf="isCreateModal">{{'global_create' | translate}} {{'business-entity-title' | translate}}</h5>
+      <h5 class="modal-title" *ngIf="!isCreateModal">{{'global_edit' | translate}} {{'business-entity-title' | translate}}</h5>
       <button type="button" class="close" data-dismiss="modal" aria-label="Close" (click)="close()">
         <span aria-hidden="true">&times;</span>
       </button>
@@ -16,29 +16,29 @@
                 <form [formGroup]="businessFormGroup" id="businessForm" class="form">
                   <div id="businessInfo" class="form-section mb-4">
                     <div class="row mb-3">
-                        <label for="objectType" class="col-form-p col-lg-3 col-md-4 font-weight-bold pt-2">Loại đối tượng<span class="text-danger"> *</span>:</label>
+                        <label for="objectType" class="col-form-p col-lg-3 col-md-4 font-weight-bold pt-2">{{'business-entity-type' | translate}}<span class="text-danger"> *</span>:</label>
                         <div class="col-lg-8 col-md-7">
                           <select id="objectType" formControlName="ObjectTypeCode" class="form-control custom-select edit-form">
                             <option value="" disabled>-- Chọn loại đối tượng --</option>
                             <option *ngFor="let item of objectTypeList" [value]="item.code">{{ item.name }}</option>
                           </select>
                           <div *ngIf="businessFormGroup.controls['ObjectTypeCode'].invalid && (businessFormGroup.controls['ObjectTypeCode'].dirty || businessFormGroup.controls['ObjectTypeCode'].touched)" class="error-status">
-                            <div *ngIf="businessFormGroup.controls['ObjectTypeCode'].errors?.required">Loại đối tượng là bắt buộc.</div>
+                            <div *ngIf="businessFormGroup.controls['ObjectTypeCode'].errors?.required">{{'business-entity-type' | translate}} là bắt buộc.</div>
                           </div>
                         </div>
                       </div>
                     <div class="row mb-3">
-                      <label for="businessName" class="col-form-p col-lg-3 col-md-4 font-weight-bold pt-2">Tên doanh nghiệp/Tổ chức<span class="text-danger"> *</span>:</label>
+                      <label for="businessName" class="col-form-p col-lg-3 col-md-4 font-weight-bold pt-2">{{'business-entity-name' | translate}}<span class="text-danger"> *</span>:</label>
                       <div class="col-lg-8 col-md-7">
                         <input type="text" id="businessName" formControlName="Name" class="form-control form-control-lg" placeholder="Nhập tên doanh nghiệp">
                         <div *ngIf="businessFormGroup.controls['Name'].invalid && (businessFormGroup.controls['Name'].dirty || businessFormGroup.controls['Name'].touched)" class="error-status">
-                          <div *ngIf="businessFormGroup.controls['Name'].errors?.required">Tên doanh nghiệp là bắt buộc.</div>
+                          <div *ngIf="businessFormGroup.controls['Name'].errors?.required">{{'business-entity-name' | translate}} là bắt buộc.</div>
                         </div>
                       </div>
                     </div>
   
                     <div class="row mb-3">
-                      <label for="businessCode" class="col-form-p col-lg-3 col-md-4 font-weight-bold pt-2">Mã doanh nghiệp - Mã số thuế:</label>
+                      <label for="businessCode" class="col-form-p col-lg-3 col-md-4 font-weight-bold pt-2">{{'business-entity-business-code' | translate}}:</label>
                       <div class="col-lg-8 col-md-7">
                         <input type="text" id="businessCode" formControlName="BusinessCode" class="form-control form-control-lg" placeholder="Nhập mã doanh nghiệp">
                         <!-- <div *ngIf="businessFormGroup.controls['BusinessCode'].invalid && (businessFormGroup.controls['BusinessCode'].dirty || businessFormGroup.controls['BusinessCode'].touched)" class="error-status">
@@ -48,7 +48,7 @@
                     </div>
   
                     <div class="row mb-3">
-                      <label for="status" class="col-form-p col-lg-3 col-md-4 font-weight-bold pt-2">Trạng thái hoạt động:</label>
+                      <label for="status" class="col-form-p col-lg-3 col-md-4 font-weight-bold pt-2">{{'business-entity-status' | translate}}:</label>
                       <div class="col-lg-8 col-md-7">
                         <select id="status" formControlName="StatusCode" class="form-control custom-select edit-form">
                           <option value="" disabled>-- Chọn trạng thái --</option>
@@ -61,7 +61,7 @@
                     </div>
   
                     <div class="row mb-3">
-                      <label for="note" class="col-form-p col-lg-3 col-md-4 font-weight-bold pt-2">Ghi chú:</label>
+                      <label for="note" class="col-form-p col-lg-3 col-md-4 font-weight-bold pt-2">{{'user-token-note' | translate}}:</label>
                       <div class="col-lg-8 col-md-7">
                         <textarea id="note" formControlName="Note" class="form-control form-control-lg" rows="3" placeholder="Nhập ghi chú"></textarea>
                       </div>

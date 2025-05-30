@@ -52,4 +52,14 @@ export class BusinessEntityService {
         const url = this.itdApiUrl.concat(Constant.BUSINESS_ENTITY_LIST_CRUD) + `/${businessEntity_id}`;
         return this.http.delete(url);
       }
+
+    getBaseEntByIdBusinessEntityListPaging(page: number, sortBy: string, sortOrder: string, searchKey: string, businessEntityId: string) {
+        const url = this.itdApiUrl.concat(Constant.BASE_ENT_LIST_PAGING)
+            .replace("{page}", "" + page)
+            .replace("{sort}", sortOrder)
+            .replace("{sortBy}", sortBy)
+            .replace("{searchKey}", searchKey)
+            .replace("{businessEntityId}", businessEntityId);
+        return this.http.get(url);
+    }
 }

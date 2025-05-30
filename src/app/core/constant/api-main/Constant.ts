@@ -865,6 +865,8 @@ export const Constant = {
     BUSINESS_ENTITY_GET_BY_ID: 'BusinessEntity/{id}',
     BUSINESS_ENTITY_LIST_CRUD: 'BusinessEntity',
 
+    BASE_ENT_LIST_PAGING: 'BaseEnt/listPaging?pageIndex={page}&sortBy={sortBy}&sortOrder={sort}&searchKey={searchKey}&businessEntityId={businessEntityId}',
+
     SUPPORT_INDUSTRY_LIST: 'SupportIndustry?sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}',
     SUPPORT_INDUSTRY_PARENT_LIST: 'SupportIndustry/parent?sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}',
     SUPPORT_INDUSTRY_CRUD: 'SupportIndustry/{id}',
