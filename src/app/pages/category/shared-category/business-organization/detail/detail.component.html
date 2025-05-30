@@ -1,129 +1,156 @@
 <div class="content-wrapper">
-    <div class="page-header">
-      <h3 class="page-title text-uppercase">
-        <button class="btn btn-exit" title="{{'global_back' | translate}}" (click)="back()">
-          <em class="mdi mdi-keyboard-backspace"></em>
-        </button>
-      </h3>
-    </div>
-  
-    <div class="card">
-      <div class="card-body">
-        <div class="detail-page">
-          <!-- comment để highlight title-->
-          <!-- <div class="title">
-            <span>{{'business-entity-detail' | translate}}</span>
-          </div> -->
-          <div class="card-header bg-light text-primary fw-bold" style="font-size: large;font-weight: bold;">{{'business-entity-detail' | translate}}</div>
-          <div *ngIf="enterpriseDetail" class="card-body row">
-            <div class="col-lg-6 col-md-12 pr-3">
-              <!-- Loại đối tượng -->
-              <div class="row mb-3">
-                <p class="col-form-p col-lg-4 col-md-5 font-weight-bold">{{'business-entity-type' | translate}}:</p>
-                <div class="col-lg-8 col-md-7">
-                  <span *ngIf="enterpriseDetail.objectType?.name">{{enterpriseDetail.objectType.name}}</span>
-                  <span *ngIf="!enterpriseDetail.objectType?.name" class="not-found-content"><em>{{'global_no-infor' | translate}}</em></span>
-                </div>
-              </div>
-  
-              <!-- Tên doanh nghiệp -->
-              <div class="row mb-3">
-                <p class="col-form-p col-lg-4 col-md-5 font-weight-bold">{{'business-entity-name' | translate}}:</p>
-                <div class="col-lg-8 col-md-7">
-                  <span *ngIf="enterpriseDetail.name">{{enterpriseDetail.name}}</span>
-                  <span *ngIf="!enterpriseDetail.name" class="not-found-content"><em>{{'global_no-infor' | translate}}</em></span>
-                </div>
-              </div>
-  
-              <!-- Mã doanh nghiệp - Mã số thuế -->
-              <div class="row mb-3">
-                <p class="col-form-p col-lg-4 col-md-5 font-weight-bold">{{'business-entity-business-code' | translate}}:</p>
-                <div class="col-lg-8 col-md-7">
-                  <span *ngIf="enterpriseDetail.businessCode">{{enterpriseDetail.businessCode}}</span>
-                  <span *ngIf="!enterpriseDetail.businessCode" class="not-found-content"><em>{{'global_no-infor' | translate}}</em></span>
-                </div>
-              </div>
+  <div class="page-header">
+    <h3 class="page-title text-uppercase">
+      <button
+        class="btn btn-exit"
+        title="{{ 'global_back' | translate }}"
+        (click)="back()"
+      >
+        <em class="mdi mdi-keyboard-backspace"></em>
+      </button>
+      {{ 'business-baseent-title' | translate }}
+    </h3>
+  </div>
 
-              <!-- Ngày khởi tạo-->
-              <div class="row mb-3">
-                <p class="col-form-p col-lg-3 col-md-4 font-weight-bold">{{'global_created-date' | translate}}:</p>
-                <div class="col-lg-9 col-md-8">
-                  <span *ngIf="enterpriseDetail.createdOn">{{enterpriseDetail.createdOn}}</span>
-                  <span *ngIf="!enterpriseDetail.createdOn" class="not-found-content"><em>{{'global_no-infor' | translate}}</em></span>
+  <div class="card">
+    <div class="card-body">
+      <div class="detail-page">
+        <div class="row">
+          <div class="col-12">
+            <div class="group-right-items row">
+              <form class="app-search mr-2">
+                <div class="position-relative">
+                  <searchbox
+                    [id]="'searchEnterprise'"
+                    [value]="searchKey"
+                    (onSearch)="handleSearch($event)"
+                  ></searchbox>
                 </div>
-              </div>
-            </div>
-            
-  
-            <div class="col-lg-6 col-md-12">
-              <!-- Trạng thái hoạt động -->
-              <div class="row mb-3">
-                <p class="col-form-p col-lg-4 col-md-5 font-weight-bold">{{'business-entity-status' | translate}}:</p>
-                <div class="col-lg-8 col-md-7">
-                  <span
-                    class="badge"
-                    *ngIf="enterpriseDetail.status?.name"
-                    [ngStyle]="{
-                      color: enterpriseDetail.status?.styleUI ? (parseStyle(enterpriseDetail.status.styleUI)?.textColor || '') : '',
-                      backgroundColor: enterpriseDetail.status?.styleUI ? (parseStyle(enterpriseDetail.status.styleUI)?.backgroundColor || '') : ''
-                    }">
-                    {{enterpriseDetail.status.name}}
-                  </span>
-                  <span *ngIf="!enterpriseDetail.status?.name" class="not-found-content"><em>{{'global_no-infor' | translate}}</em></span>
-                </div>
-              </div>
-  
-              <!-- Ghi chú -->
-              <div class="row mb-3">
-                <p class="col-form-p col-lg-4 col-md-5 font-weight-bold">{{'user-token-note' | translate}}:</p>
-                <div class="col-lg-8 col-md-7">
-                  <span *ngIf="enterpriseDetail.note">{{enterpriseDetail.note}}</span>
-                  <span *ngIf="!enterpriseDetail.note" class="not-found-content"><em>{{'global_no-infor' | translate}}</em></span>
-                </div>
-              </div>
-
-              
-
-              <!-- Ngày cập nhật-->
-              <div class="row mb-3">
-                <p class="col-form-p col-lg-3 col-md-4 font-weight-bold">{{'global_last-updated' | translate}}:</p>
-                <div class="col-lg-9 col-md-8">
-                  <span *ngIf="enterpriseDetail.updateOn">{{enterpriseDetail.updateOn}}</span>
-                  <span *ngIf="!enterpriseDetail.updateOn" class="not-found-content"><em>{{'global_no-infor' | translate}}</em></span>
-                </div>
-              </div>
+              </form>
+              <button
+                (click)="handleOpenCreateModal()"
+                title="{{ 'category-enterprise-create' | translate }}"
+                class="btn btn-primary"
+              >
+                <em class="mdi mdi-plus"></em> {{ 'global_create' | translate }}
+              </button>
             </div>
           </div>
-  
         </div>
-        <div class="detail-page">
-          <div class="card-header bg-light text-primary fw-bold" style="font-size: large;font-weight: bold;">{{'business-entity-branch-detail' | translate}}</div>
-          <div *ngIf="baseEnts" class="card-body row">
-            <div class="col-lg-6 col-md-12 pr-3">
-              
-  
-              <!-- Tên chi nhánh-->
-              <div class="row mb-3">
-                <p class="col-form-p col-lg-4 col-md-5 font-weight-bold">{{'business-entity-branch-name' | translate}}:</p>
-                <div class="col-lg-8 col-md-7">
-                  <span *ngIf="baseEnts.name">{{baseEnts.name}}</span>
-                  <span *ngIf="!baseEnts.name" class="not-found-content"><em>{{'global_no-infor' | translate}}</em></span>
-                </div>
-              </div>
-  
-              <!-- Mã chi nhánh -->
-              <div class="row mb-3">
-                <p class="col-form-p col-lg-4 col-md-5 font-weight-bold">{{'business-entity-branch-code' | translate}}:</p>
-                <div class="col-lg-8 col-md-7">
-                  <span *ngIf="baseEnts.businessCode">{{baseEnts.businessCode}}</span>
-                  <span *ngIf="!baseEnts.businessCode" class="not-found-content"><em>{{'global_no-infor' | translate}}</em></span>
-                </div>
-              </div>
 
-              
+        <div class="row">
+          <div class="col-12 text-right">
+            <span class="badge---badge-success"
+              ><strong class="font-8"
+                >{{ 'global_amount' | translate }} : {{ numOfPage }}</strong
+              ></span
+            >
+          </div>
+          <div class="col-12">
+            <div class="table-responsive">
+              <perfect-scrollbar
+                [config]="SCROLLBAR_CONFIG"
+                style="height: calc(100vh - 23rem)"
+                *ngIf="listBaseEnt.length > 0"
+              >
+                <table class="table table-hover">
+                  <thead class="table-light header-table-fix">
+                    <tr class="text-center">
+                      <th class="action-col">
+                        {{ 'global_action' | translate }}
+                      </th>
+                      <th class="text-left" style="min-width: 120px">
+                        {{ 'business-baseent-code' | translate }}
+                      </th>
+                      <th class="text-left">
+                        {{ 'business-baseent-name' | translate }}
+                      </th>
+                      <th class="text-left">
+                        {{ 'business-baseent-address' | translate }}
+                      </th>
+                      <th
+                        class="text-left"
+                        style="min-width: fit-content; width: 30px"
+                      >
+                        {{ 'business-baseent-objclass' | translate }}
+                      </th>
+                      <th
+                        class="text-left"
+                        style="min-width: fit-content; width: 30px"
+                      >
+                        {{ 'business-baseent-is_default_branch' | translate }}
+                      </th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr *ngFor="let baseEnt of listBaseEnt">
+                      <td class="text-center">
+                        <button
+                          class="btn btn-action"
+                          title="{{ 'global_update' | translate }}"
+                          (click)="handleOpenUpdateModal(baseEnt.id, baseEnt)"
+                        >
+                          <span class="mdi mdi-pencil text-primary"></span>
+                        </button>
+                        <button
+                          class="btn btn-action"
+                          title="{{ 'global_delete' | translate }}"
+                          (click)="handleOpenDeleteConfirmPopup(baseEnt.id)"
+                        >
+                          <span class="mdi mdi-delete text-danger"></span>
+                        </button>
+                      </td>
+                      <td>{{ baseEnt.code }}</td>
+                      <td>{{ baseEnt.name }}</td>
+                      <td>{{ baseEnt.address }}</td>
+                      <td class="text-center">
+                        <p-badge [value]="baseEnt.objClasses.length"></p-badge>
+                      </td>
+                      <td class="text-center">
+                        <i
+                          *ngIf="baseEnt.isDefaultBranch"
+                          class="pi pi-check"
+                          style="color: #689f38"
+                        ></i>
+                      </td>
+                    </tr>
+                  </tbody>
+                </table>
+              </perfect-scrollbar>
+              <div class="mt-2" *ngIf="listBaseEnt.length == 0">
+                <em class="not-found-content">{{
+                  'global_not-found' | translate
+                }}</em>
+              </div>
+              <ngb-pagination
+                *ngIf="listBaseEnt?.length > 0"
+                [(page)]="page"
+                [pageSize]="pageSize"
+                (pageChange)="handleChangePage($event)"
+                [collectionSize]="numOfPage"
+                [boundaryLinks]="true"
+                aria-label="Default pagination"
+                class="pt-1 pagination-rounded d-flex justify-content-end"
+                [maxSize]="5"
+                [rotate]="true"
+                [ellipses]="false"
+              ></ngb-pagination>
             </div>
           </div>
         </div>
       </div>
     </div>
   </div>
+</div>
+
+<confirm-modal
+  (onClick)="handleSubmitDelete($event)"
+  [title]="title"
+  [content]="subTitle"
+  [type]="modalType"
+></confirm-modal>
+<base-ent-create
+  [bbox]="bbox"
+  [provinceId]="provinceId"
+  (onActionSuccess)="onActionSuccess()"
+></base-ent-create>

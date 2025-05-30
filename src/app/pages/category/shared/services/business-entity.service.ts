@@ -5,61 +5,103 @@ import { Constant } from '@core/constant/api-main/Constant';
 import { TranslateService } from '@ngx-translate/core';
 import { CacheAll } from '@core/lib/cache';
 
-
-
 @Injectable({
-    providedIn: 'root'
+  providedIn: 'root',
 })
 export class BusinessEntityService {
-    itdApiUrl = environment.ITD_API_URL;
-    token: string
+  itdApiUrl = environment.ITD_API_URL;
+  token: string;
 
-    constructor(private http: HttpClient, public translate: TranslateService) {
-        this.token = CacheAll.getCache("token")
-    }
+  constructor(private http: HttpClient, public translate: TranslateService) {
+    this.token = CacheAll.getCache('token');
+  }
 
-    getList(sortBy: string, sortOrder: string, searchKey: string) {
-        const url = this.itdApiUrl.concat(Constant.BUSINESS_ENTITY_LIST).replace("{searchKey}", searchKey)
-            .replace("{sortBy}", sortBy)
-            .replace("{sortOrder}", sortOrder)
-        return this.http.get(url)
-    }
+  //#region BusinessEntity
 
-    getById(id: string) {
-        const url = this.itdApiUrl.concat(Constant.BUSINESS_ENTITY_GET_BY_ID).replace('{id}', id)
-        return this.http.get(url)
-    }
+  getList(sortBy: string, sortOrder: string, searchKey: string) {
+    const url = this.itdApiUrl
+      .concat(Constant.BUSINESS_ENTITY_LIST)
+      .replace('{searchKey}', searchKey)
+      .replace('{sortBy}', sortBy)
+      .replace('{sortOrder}', sortOrder);
+    return this.http.get(url);
+  }
 
-    getListPaging(page: number, sortBy: string, sortOrder: string, searchKey: string) {
-        const url = this.itdApiUrl.concat(Constant.BUSINESS_ENTITY_LIST_PAGING)
-            .replace("{page}", "" + page)
-            .replace("{sort}", sortOrder)
-            .replace("{sortBy}", sortBy)
-            .replace("{searchKey}", searchKey);
-        return this.http.get(url);
-    }
-    createBusinessEntity(data){
-        const url = this.itdApiUrl.concat(Constant.BUSINESS_ENTITY_LIST_CRUD);  
-        return this.http.post(url, data);
-      }
-       
-    updateBusinessEntity(businessEntity_id: string, data){
-        const url = this.itdApiUrl.concat(Constant.BUSINESS_ENTITY_LIST_CRUD) + `/${businessEntity_id}`;
-        return this.http.put(url, data);
-      }
-    
-    deleteBusinessEntity(businessEntity_id: string){
-        const url = this.itdApiUrl.concat(Constant.BUSINESS_ENTITY_LIST_CRUD) + `/${businessEntity_id}`;
-        return this.http.delete(url);
-      }
+  getById(id: string) {
+    const url = this.itdApiUrl
+      .concat(Constant.BUSINESS_ENTITY_GET_BY_ID)
+      .replace('{id}', id);
+    return this.http.get(url);
+  }
 
-    getBaseEntByIdBusinessEntityListPaging(page: number, sortBy: string, sortOrder: string, searchKey: string, businessEntityId: string) {
-        const url = this.itdApiUrl.concat(Constant.BASE_ENT_LIST_PAGING)
-            .replace("{page}", "" + page)
-            .replace("{sort}", sortOrder)
-            .replace("{sortBy}", sortBy)
-            .replace("{searchKey}", searchKey)
-            .replace("{businessEntityId}", businessEntityId);
-        return this.http.get(url);
-    }
+  getListPaging(
+    page: number,
+    sortBy: string,
+    sortOrder: string,
+    searchKey: string
+  ) {
+    const url = this.itdApiUrl
+      .concat(Constant.BUSINESS_ENTITY_LIST_PAGING)
+      .replace('{page}', '' + page)
+      .replace('{sort}', sortOrder)
+      .replace('{sortBy}', sortBy)
+      .replace('{searchKey}', searchKey);
+    return this.http.get(url);
+  }
+  createBusinessEntity(data) {
+    const url = this.itdApiUrl.concat(Constant.BUSINESS_ENTITY_LIST_CRUD);
+    return this.http.post(url, data);
+  }
+
+  updateBusinessEntity(businessEntity_id: string, data) {
+    const url =
+      this.itdApiUrl.concat(Constant.BUSINESS_ENTITY_LIST_CRUD) +
+      `/${businessEntity_id}`;
+    return this.http.put(url, data);
+  }
+
+  deleteBusinessEntity(businessEntity_id: string) {
+    const url =
+      this.itdApiUrl.concat(Constant.BUSINESS_ENTITY_LIST_CRUD) +
+      `/${businessEntity_id}`;
+    return this.http.delete(url);
+  }
+
+  getBaseEntByIdBusinessEntityListPaging(
+    page: number,
+    sortBy: string,
+    sortOrder: string,
+    searchKey: string,
+    businessEntityId: string
+  ) {
+    const url = this.itdApiUrl
+      .concat(Constant.BASE_ENT_LIST_PAGING)
+      .replace('{page}', '' + page)
+      .replace('{sort}', sortOrder)
+      .replace('{sortBy}', sortBy)
+      .replace('{searchKey}', searchKey)
+      .replace('{businessEntityId}', businessEntityId);
+    return this.http.get(url);
+  }
+
+  //#endregion
+
+  //#region BaseEnt
+
+  createBaseEnt(data) {
+    const url = this.itdApiUrl.concat(Constant.BASE_ENT_LIST_CRUD);
+    return this.http.post(url, data);
+  }
+
+  updateBaseEnt(id: string, data) {
+    const url = this.itdApiUrl.concat(Constant.BASE_ENT_LIST_CRUD) + `/${id}`;
+    return this.http.put(url, data);
+  }
+
+  deleteBaseEnt(id: string) {
+    const url = this.itdApiUrl.concat(Constant.BASE_ENT_LIST_CRUD) + `/${id}`;
+    return this.http.delete(url);
+  }
+
+  //#endregion
 }

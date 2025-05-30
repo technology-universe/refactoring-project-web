@@ -1924,6 +1924,7 @@
     "search-widget-selectbox_title-survey": "--- Chọn cuộc khảo sát ---",
     "search-widget-selectbox_title-personnel": "--- Chọn nhân sự khảo sát ---",
     "search-widget-selectbox_enterprise": "--- Chọn doanh nghiệp ---",
+    "search-widget-selectbox_base_enterprise": "--- Chọn cửa hàng ---",
     "search-widget-export_excel_chemicalent": "Xuất Excel kèm chi tiết hóa chất và thành phần hóa chất",
 
     "label-class_title": "Lớp dữ liệu",
@@ -1932,7 +1933,7 @@
 
     "subtable-industrial-cluster": "Cụm công nghiệp",
     "subtable-enterprise": "Doanh nghiệp",
-
+    "subtable-base_enterprise": "Cửa hàng",
 
 
     "certificate-sample-code": "Mã",
@@ -4469,6 +4470,13 @@
     "business-entity-branch-detail": "Thông tin chi nhánh",
     "business-entity-branch-name": "Thông tin chi nhánh",
     "business-entity-branch-code": "Thông tin chi nhánh",
-    "business-entity-branch-objclass": "Thông tin chi nhánh"
+    "business-entity-branch-objclass": "Thông tin chi nhánh",
     
+    "business-baseent-title": "Danh sách chi nhánh",
+    "business-baseent-detail": "Chi nhánh",
+    "business-baseent-code": "Mã",
+    "business-baseent-name": "Tên",
+    "business-baseent-address": "Địa chỉ",
+    "business-baseent-objclass": "Lớp dữ liệu",
+    "business-baseent-is_default_branch": "Chi nhánh chính"
 }

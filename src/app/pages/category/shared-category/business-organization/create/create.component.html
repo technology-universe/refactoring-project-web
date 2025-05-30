@@ -1,90 +1,200 @@
 <ng-template #actionLinkTableMngModal let-modal>
-    <div class="modal-header bg-white" style="height: 4rem;">
-      <h5 class="modal-title" *ngIf="isCreateModal">{{'global_create' | translate}} {{'business-entity-title' | translate}}</h5>
-      <h5 class="modal-title" *ngIf="!isCreateModal">{{'global_edit' | translate}} {{'business-entity-title' | translate}}</h5>
-      <button type="button" class="close" data-dismiss="modal" aria-label="Close" (click)="close()">
-        <span aria-hidden="true">&times;</span>
-      </button>
-    </div>
-  
-    <div class="modal-body bg-white p-0">
-      <div class="card">
-        <div class="card-body">
-          <div class="detail-page">
-            <div class="pr-5 pl-5">
-              <perfect-scrollbar class="scrollView" style="width: 100%; height: calc(100vh - 16rem);" [config]="scrollbarConfig">
-                <form [formGroup]="businessFormGroup" id="businessForm" class="form">
-                  <div id="businessInfo" class="form-section mb-4">
-                    <div class="row mb-3">
-                        <label for="objectType" class="col-form-p col-lg-3 col-md-4 font-weight-bold pt-2">{{'business-entity-type' | translate}}<span class="text-danger"> *</span>:</label>
-                        <div class="col-lg-8 col-md-7">
-                          <select id="objectType" formControlName="ObjectTypeCode" class="form-control custom-select edit-form">
-                            <option value="" disabled>-- Chọn loại đối tượng --</option>
-                            <option *ngFor="let item of objectTypeList" [value]="item.code">{{ item.name }}</option>
-                          </select>
-                          <div *ngIf="businessFormGroup.controls['ObjectTypeCode'].invalid && (businessFormGroup.controls['ObjectTypeCode'].dirty || businessFormGroup.controls['ObjectTypeCode'].touched)" class="error-status">
-                            <div *ngIf="businessFormGroup.controls['ObjectTypeCode'].errors?.required">{{'business-entity-type' | translate}} là bắt buộc.</div>
-                          </div>
-                        </div>
-                      </div>
-                    <div class="row mb-3">
-                      <label for="businessName" class="col-form-p col-lg-3 col-md-4 font-weight-bold pt-2">{{'business-entity-name' | translate}}<span class="text-danger"> *</span>:</label>
-                      <div class="col-lg-8 col-md-7">
-                        <input type="text" id="businessName" formControlName="Name" class="form-control form-control-lg" placeholder="Nhập tên doanh nghiệp">
-                        <div *ngIf="businessFormGroup.controls['Name'].invalid && (businessFormGroup.controls['Name'].dirty || businessFormGroup.controls['Name'].touched)" class="error-status">
-                          <div *ngIf="businessFormGroup.controls['Name'].errors?.required">{{'business-entity-name' | translate}} là bắt buộc.</div>
-                        </div>
-                      </div>
-                    </div>
-  
-                    <div class="row mb-3">
-                      <label for="businessCode" class="col-form-p col-lg-3 col-md-4 font-weight-bold pt-2">{{'business-entity-business-code' | translate}}:</label>
-                      <div class="col-lg-8 col-md-7">
-                        <input type="text" id="businessCode" formControlName="BusinessCode" class="form-control form-control-lg" placeholder="Nhập mã doanh nghiệp">
-                        <!-- <div *ngIf="businessFormGroup.controls['BusinessCode'].invalid && (businessFormGroup.controls['BusinessCode'].dirty || businessFormGroup.controls['BusinessCode'].touched)" class="error-status">
-                          <div *ngIf="businessFormGroup.controls['BusinessCode'].errors?.required">Mã doanh nghiệp là bắt buộc.</div>
-                        </div> -->
-                      </div>
-                    </div>
-  
-                    <div class="row mb-3">
-                      <label for="status" class="col-form-p col-lg-3 col-md-4 font-weight-bold pt-2">{{'business-entity-status' | translate}}:</label>
-                      <div class="col-lg-8 col-md-7">
-                        <select id="status" formControlName="StatusCode" class="form-control custom-select edit-form">
-                          <option value="" disabled>-- Chọn trạng thái --</option>
-                          <option *ngFor="let item of statusList" [value]="item.code">{{ item.name }}</option>
-                        </select>
-                        <!-- <div *ngIf="businessFormGroup.controls['StatusCode'].invalid && (businessFormGroup.controls['StatusCode'].dirty || businessFormGroup.controls['StatusCode'].touched)" class="error-status">
-                          <div *ngIf="businessFormGroup.controls['StatusCode'].errors?.required">Trạng thái là bắt buộc.</div>
-                        </div> -->
-                      </div>
-                    </div>
-  
-                    <div class="row mb-3">
-                      <label for="note" class="col-form-p col-lg-3 col-md-4 font-weight-bold pt-2">{{'user-token-note' | translate}}:</label>
-                      <div class="col-lg-8 col-md-7">
-                        <textarea id="note" formControlName="Note" class="form-control form-control-lg" rows="3" placeholder="Nhập ghi chú"></textarea>
-                      </div>
+  <div class="modal-header bg-white" style="height: 4rem">
+    <h5 class="modal-title" *ngIf="isCreateModal">
+      {{ 'global_create' | translate }}
+      {{ 'business-entity-title' | translate }}
+    </h5>
+    <h5 class="modal-title" *ngIf="!isCreateModal">
+      {{ 'global_edit' | translate }} {{ 'business-entity-title' | translate }}
+    </h5>
+    <button
+      type="button"
+      class="close"
+      data-dismiss="modal"
+      aria-label="Close"
+      (click)="close()"
+    >
+      <span aria-hidden="true">&times;</span>
+    </button>
+  </div>
+
+  <div class="modal-body bg-white p-0">
+    <div class="card">
+      <div class="card-body">
+        <div class="detail-page">
+          <perfect-scrollbar class="scrollView" [config]="SCROLLBAR_CONFIG">
+            <form
+              [formGroup]="formGroup"
+              id="businessForm"
+              class="form-section mb-4"
+            >
+              <div class="row mb-3 align-items-center">
+                <label
+                  for="objectType"
+                  class="col-form-p col-12 font-weight-bold mb-0 pb-0 pt-0"
+                  >{{ 'business-entity-type' | translate
+                  }}<span class="text-danger"> *</span>:</label
+                >
+                <div class="col-12">
+                  <p-dropdown
+                    [options]="objectTypeList"
+                    formControlName="objectTypeCode"
+                    optionLabel="name"
+                    optionValue="code"
+                    [filter]="true"
+                    filterBy="name"
+                    [showClear]="true"
+                    placeholder="-- Chọn {{
+                      'business-entity-type' | translate
+                    }} --"
+                    styleClass="w-100"
+                    panelStyleClass="w-100"
+                    name="objectType"
+                  >
+                  </p-dropdown>
+                  <div
+                    *ngIf="
+                      formGroup.controls['objectTypeCode'].invalid &&
+                      (formGroup.controls['objectTypeCode'].dirty ||
+                        formGroup.controls['objectTypeCode'].touched)
+                    "
+                    class="error-status"
+                  >
+                    <div
+                      *ngIf="
+                        formGroup.controls['objectTypeCode'].errors?.required
+                      "
+                    >
+                      {{ 'business-entity-type' | translate }} là bắt buộc.
                     </div>
                   </div>
-                </form>
-              </perfect-scrollbar>
-            </div>
-          </div>
+                </div>
+              </div>
+              <div class="row mb-3 align-items-center">
+                <label
+                  for="businessName"
+                  class="col-form-p col-12 font-weight-bold mb-0 pb-0 pt-0"
+                  >{{ 'business-entity-name' | translate
+                  }}<span class="text-danger"> *</span>:</label
+                >
+                <div class="col-12">
+                  <input
+                    pInputText
+                    type="text"
+                    id="businessName"
+                    formControlName="name"
+                    class="p-inputtext-sm w-100"
+                    placeholder="Nhập {{ 'business-entity-name' | translate }}"
+                    name="businessName"
+                  />
+                  <div
+                    *ngIf="
+                      formGroup.controls['name'].invalid &&
+                      (formGroup.controls['name'].dirty ||
+                        formGroup.controls['name'].touched)
+                    "
+                    class="error-status"
+                  >
+                    <div *ngIf="formGroup.controls['name'].errors?.required">
+                      {{ 'business-entity-name' | translate }} là bắt buộc.
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="row mb-3 align-items-center">
+                <label
+                  for="businessCode"
+                  class="col-form-p col-12 font-weight-bold mb-0 pb-0 pt-0"
+                  >{{ 'business-entity-business-code' | translate }}:</label
+                >
+                <div class="col-12">
+                  <input
+                    pInputText
+                    type="text"
+                    id="businessCode"
+                    formControlName="businessCode"
+                    class="p-inputtext-sm w-100"
+                    placeholder="Nhập {{
+                      'business-entity-status' | translate
+                    }}"
+                    name="businessCode"
+                  />
+                </div>
+              </div>
+
+              <div class="row mb-3 align-items-center">
+                <label
+                  for="status"
+                  class="col-form-p col-12 font-weight-bold mb-0 pb-0 pt-0"
+                  >{{ 'business-entity-status' | translate }}:</label
+                >
+                <div class="col-12">
+                  <p-dropdown
+                    [options]="statusList"
+                    formControlName="statusCode"
+                    optionLabel="name"
+                    optionValue="code"
+                    [filter]="true"
+                    filterBy="name"
+                    [showClear]="true"
+                    placeholder="-- Chọn {{ 'user-token-note' | translate }} --"
+                    styleClass="w-100"
+                    panelStyleClass="w-100"
+                    name="status"
+                  >
+                  </p-dropdown>
+                </div>
+              </div>
+
+              <div class="row mb-3 align-items-center">
+                <label
+                  for="note"
+                  class="col-form-p col-12 font-weight-bold mb-0 pb-0 pt-0"
+                  >{{ 'user-token-note' | translate }}:</label
+                >
+                <div class="col-12">
+                  <textarea
+                    pInputTextarea
+                    id="note"
+                    formControlName="note"
+                    class="p-inputtext-sm w-100"
+                    rows="3"
+                    placeholder="Nhập {{ 'user-token-note' | translate }}"
+                    name="note"
+                  ></textarea>
+                </div>
+              </div>
+            </form>
+          </perfect-scrollbar>
         </div>
       </div>
     </div>
-  
-    <div class="modal-footer bg-white text-right" style="height: 4rem;">
-      <button *ngIf="isCreateModal" class="btn btn-success p-2" [disabled]="businessFormGroup.invalid" (click)="submit()">
-        <span class="mdi mdi-content-save"></span> {{'global_submit' | translate}}
-      </button>
-      <button *ngIf="!isCreateModal" class="btn btn-warning p-2" [disabled]="businessFormGroup.invalid" (click)="submit()">
-        <span class="mdi mdi-check"></span> {{'global_update' | translate}}
-      </button>
-      <button class="btn btn-secondary p-2 ml-2" (click)="modal.close('Save click')">
-        <span class="mdi mdi-cancel"></span> {{'global_cancel' | translate}}
-      </button>
-    </div>
-  </ng-template>
-  
+  </div>
+
+  <div class="modal-footer bg-white text-right" style="height: 4rem">
+    <button
+      *ngIf="isCreateModal"
+      class="btn btn-success p-2"
+      [disabled]="formGroup.invalid"
+      (click)="handleSubmit()"
+    >
+      <span class="mdi mdi-content-save"></span>
+      {{ 'global_submit' | translate }}
+    </button>
+    <button
+      *ngIf="!isCreateModal"
+      class="btn btn-warning p-2"
+      [disabled]="formGroup.invalid"
+      (click)="handleSubmit()"
+    >
+      <span class="mdi mdi-check"></span> {{ 'global_update' | translate }}
+    </button>
+    <button
+      class="btn btn-secondary p-2 ml-2"
+      (click)="modal.close('Save click')"
+    >
+      <span class="mdi mdi-cancel"></span> {{ 'global_cancel' | translate }}
+    </button>
+  </div>
+</ng-template>
