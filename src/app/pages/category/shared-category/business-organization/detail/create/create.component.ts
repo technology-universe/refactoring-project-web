@@ -148,12 +148,22 @@ export class CreateBaseEntComponent implements OnInit {
     $event.preventDefault();
     $event.stopPropagation();
     this.close();
-    this._router.navigate(['data-management', 'maps'], {
-      queryParams: {
-        id: this.updateDataId,
-        layerCode: layer.code,
-      },
-    });
+    const id = this.getTargetObjectId(layer.value);
+    if (id) {
+      this._router.navigate(['data-management', 'maps'], {
+        queryParams: {
+          id: id,
+          layerCode: layer.code,
+        },
+      });
+    } else {
+      this._router.navigate(['data-management', 'maps'], {
+        state: {
+          layerCode: layer.code,
+          shape: this.showingData.vN2000Shape,
+        },
+      });
+    }
   }
 
   //#endregion
@@ -310,6 +320,13 @@ export class CreateBaseEntComponent implements OnInit {
     if (reason === ModalDismissReasons.BACKDROP_CLICK)
       return 'by clicking on a backdrop';
     return `with: ${reason}`;
+  }
+
+  getTargetObjectId(layerId: string) {
+    const objClass = this.showingData?.objClasses?.find(
+      (objClass) => objClass.id === layerId
+    );
+    return objClass?.targetObjectId;
   }
 
   //#endregion

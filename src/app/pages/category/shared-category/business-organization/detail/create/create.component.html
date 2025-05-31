@@ -260,7 +260,7 @@
                   [provinceId]="provinceId"
                   [existShape]="{ coordinates: coordinate }"
                   [coord]="coordinate"
-                  [isEdit]="isCreateModal"
+                  [isEdit]="!isCreateModal"
                   (onMapClicked)="handleGetCoordinate($event)"
                 ></base-ent-map>
               </div>

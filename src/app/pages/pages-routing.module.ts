@@ -307,7 +307,6 @@ const routes: Routes = [
         loadChildren: () =>
           import('./sys-param/sys-param.module').then((m) => m.SysParamModule),
       },
-      { path: '', redirectTo: SystemRoutingEnum.AUTH, pathMatch: 'full' },
       {
         path: SystemRoutingEnum.PERMISSION_V2,
         canLoad: [AuthGuard],

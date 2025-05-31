@@ -140,7 +140,7 @@ export class BusinessOrganizationComponent implements OnInit {
   handleSubmitDelete($event) {
     this._deleteConfirmPopup.close();
     const id = $event.id;
-    if (id) return;
+    if (!id) return;
 
     this._submitDelete(id);
   }
@@ -175,9 +175,8 @@ export class BusinessOrganizationComponent implements OnInit {
     );
   }
 
-  private _submitDelete($event) {
-    this._deleteConfirmPopup.close();
-    this.service.deleteBusinessEntity($event.id).subscribe(
+  private _submitDelete(id: string) {
+    this.service.deleteBusinessEntity(id).subscribe(
       (rs) => {
         let result = rs as ApiReturnModel;
         if (result.code == 0) {

@@ -15,7 +15,11 @@ import { PubSubService } from '@core/services/pub-sub/pub-sub.service';
 import { AuthService } from '@core/services/auth/auth.service';
 import { UserPermissionService } from '@core/services/permission/services/user-permission.service';
 
-import { ApiReturnModel, MapClickedModel } from '@shared/models/global.model';
+import {
+  ApiReturnModel,
+  MapClickedModel,
+  ShapeModel,
+} from '@shared/models/global.model';
 import {
   LayerListModel,
   LayerEditorModel,
@@ -65,7 +69,7 @@ import { NgxCaptureComponent } from 'ngx-capture';
 import { CaptureType } from '@app/core/map/enums/capture-type';
 import html2canvas from 'html2canvas';
 import { BasicService } from '@app/core/services/basic/basic.service';
-import { ActivatedRoute } from '@angular/router';
+import { ActivatedRoute, Router } from '@angular/router';
 import { GlobalVariables } from '@app/core/constant/global-variables';
 import { Subscription, fromEvent } from 'rxjs';
 import { delay } from 'rxjs/operators';
@@ -241,6 +245,7 @@ export class MainClusterComponent implements AfterViewInit {
   // valueEmitted$ = this.valueEmitter.asObservable();
   bbox: any;
   provinceId: string;
+  state: any;
 
   //#endregion
 
@@ -249,6 +254,7 @@ export class MainClusterComponent implements AfterViewInit {
   //#region Constructor
 
   constructor(
+    private _router: Router,
     private _mapService: MapService,
     private _mapClusterService: MapClusterService,
     private _pubSubService: PubSubService,
@@ -306,6 +312,8 @@ export class MainClusterComponent implements AfterViewInit {
         this.isCollapsed = !this._popupService.isPopupOpen('groupBtnPopup');
       }
     );
+    const currentState = this._router.getCurrentNavigation();
+    this.state = currentState?.extras?.state;
   }
 
   ngAfterViewInit(): void {
@@ -643,6 +651,10 @@ export class MainClusterComponent implements AfterViewInit {
         if (!result) return;
 
         this._zoomToFeatureByUrl();
+      });
+
+      vectorSource.once('featuresloadend', (event) => {
+        this.triggerCreateEvent();
       });
       // this._map.addLayer(vectorImageLayer);
       item.vectorImageLayer = vectorImageLayer;
@@ -2437,6 +2449,7 @@ export class MainClusterComponent implements AfterViewInit {
       element.codeOnDb = element.codeOnDb + subCode;
       return element;
     });
+
     this._registryDataLayer();
     this._toggleLayerByUrl();
     this._mapClusterService.importLayerIcons(this.listLayers);
@@ -2958,6 +2971,21 @@ export class MainClusterComponent implements AfterViewInit {
               this.layerGroupData.map((group) => group.childrend)
             );
             this._getListLayer(layers);
+
+            if (this.state) {
+              const layerCode = this.state.layerCode;
+              const layer = layers.find((layer) => layer.code === layerCode);
+              if (!layer) return;
+
+              this._selectedLayerToEditor = layer;
+              this._pubSubService.onSelectLayerPub(this._selectedLayerToEditor);
+              this._getLayerFields(
+                this._selectedLayerToEditor.code,
+                this._selectedLayerToEditor.subCode,
+                false,
+                this._selectedLayerToEditor.type
+              );
+            }
           } else {
             if (!this._authService.checkInvalidResponse(result))
               this._toastrService.error(result.message);
@@ -3324,6 +3352,45 @@ export class MainClusterComponent implements AfterViewInit {
       (layer) => layer.codeOnDb === codeOnDb
     );
     return layer;
+  }
+
+  triggerCreateEvent() {
+    if (this.state) {
+      const shape = this.state.shape as ShapeModel;
+      if (!this._selectedLayerToEditor || !shape) return;
+
+      const coordinate = shape.coordinates;
+
+      const districtVectorImageSource =
+        this._districtVectorImageLayer.getSource();
+      const wardVectorImageSource = this._wardVectorImageLayer.getSource();
+      const districtProperties = this._mapService.getDistrictPropertiesFeature(
+        districtVectorImageSource,
+        coordinate
+      );
+      const wardProperties = this._mapService.getWardPropertiesFeature(
+        wardVectorImageSource,
+        coordinate
+      );
+
+      this._coordinateData = {
+        shape: {
+          type: this._selectedLayerToEditor.shapeType,
+          coordinates: coordinate,
+        },
+        district: districtProperties,
+        ward: wardProperties,
+      };
+
+      const point = this._mapService.initFeature(new Point(coordinate));
+      this._drawCreateLayer.getSource().addFeature(point);
+      
+      const resolution = this.DEFAULT_ZOOM_RESOLUTION;
+      const zoom = this._view.getZoomForResolution(resolution);
+      this._mapService.goTo(this._view, coordinate, Math.ceil(zoom));
+
+      this._openPopupCreateFeature(this._selectedLayerToEditor);
+    }
   }
 
   //#endregion

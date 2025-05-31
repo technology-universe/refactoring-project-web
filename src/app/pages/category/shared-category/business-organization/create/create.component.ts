@@ -97,11 +97,11 @@ export class CreateComponent implements OnInit {
 
     const formValue = this.formGroup.value;
     const payload = {
-      name: formValue.Name,
-      businessCode: formValue.BusinessCode,
-      objectType: { Code: formValue.ObjectTypeCode },
-      status: { Code: formValue.StatusCode },
-      note: formValue.Note,
+      name: formValue.name,
+      businessCode: formValue.businessCode,
+      objectType: { Code: formValue.objectTypeCode },
+      status: { Code: formValue.statusCode },
+      note: formValue.note,
     };
 
     if (this.isCreateModal) {
