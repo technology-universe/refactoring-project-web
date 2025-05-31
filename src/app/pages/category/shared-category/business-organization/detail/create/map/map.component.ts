@@ -111,7 +111,7 @@ export class MapComponent implements AfterViewInit {
     this._registryFunctionLayer();
     this._registryFunctionLayerEvent();
     this._zoomToFeature(this.existShape, this._drawExistLayer);
-    if (this.isEdit) this._registryCreateDrawInteraction();
+    if (!this.isEdit) this._registryCreateDrawInteraction();
   }
 
   //#endregion

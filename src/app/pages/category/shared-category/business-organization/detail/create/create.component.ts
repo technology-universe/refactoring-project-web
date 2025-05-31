@@ -147,6 +147,7 @@ export class CreateBaseEntComponent implements OnInit {
   handleGoToMapPage($event: Event, layer) {
     $event.preventDefault();
     $event.stopPropagation();
+    this.close();
     this._router.navigate(['data-management', 'maps'], {
       queryParams: {
         id: this.updateDataId,
@@ -258,7 +259,7 @@ export class CreateBaseEntComponent implements OnInit {
     this.showingData = actionData;
     this.isCreateModal = actionType === 'create';
     this.enterpriseId = enterpriseId;
-    this.coordinate = actionData?.shape?.coordinates;
+    this.coordinate = actionData?.vN2000Shape?.coordinates;
 
     this.initForm(); // reset form trước mỗi lần mở
 

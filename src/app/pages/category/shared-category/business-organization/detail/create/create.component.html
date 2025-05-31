@@ -212,11 +212,20 @@
                               {{ layer.label }}
                             </span>
                             <button
+                              *ngIf="
+                                formGroup.controls[
+                                  'objClasses'
+                                ].value?.includes(layer.value)
+                              "
                               pButton
                               pRipple
                               type="button"
                               icon="pi pi-map-marker"
-                              style="position: absolute; right: -20px"
+                              style="
+                                position: absolute;
+                                right: 0;
+                                z-index: 1000;
+                              "
                               styleClass="p-button-sm"
                               class="p-button-rounded p-button-text"
                               (click)="handleGoToMapPage($event, layer)"
@@ -249,6 +258,7 @@
                 <base-ent-map
                   [bbox]="bbox"
                   [provinceId]="provinceId"
+                  [existShape]="{ coordinates: coordinate }"
                   [coord]="coordinate"
                   [isEdit]="isCreateModal"
                   (onMapClicked)="handleGetCoordinate($event)"
