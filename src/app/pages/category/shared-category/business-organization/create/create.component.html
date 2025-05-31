@@ -28,7 +28,7 @@
               id="businessForm"
               class="form-section mb-4"
             >
-              <div class="row mb-3 align-items-center">
+              <div class="row align-items-center">
                 <label
                   for="objectType"
                   class="col-form-p col-12 font-weight-bold mb-0 pb-0 pt-0"
@@ -70,84 +70,124 @@
                   </div>
                 </div>
               </div>
-              <div class="row mb-3 align-items-center">
-                <label
-                  for="businessName"
-                  class="col-form-p col-12 font-weight-bold mb-0 pb-0 pt-0"
-                  >{{ 'business-entity-name' | translate
-                  }}<span class="text-danger"> *</span>:</label
-                >
-                <div class="col-12">
-                  <input
-                    pInputText
-                    type="text"
-                    id="businessName"
-                    formControlName="name"
-                    class="p-inputtext-sm w-100"
-                    placeholder="Nhập {{ 'business-entity-name' | translate }}"
-                    name="businessName"
-                  />
-                  <div
-                    *ngIf="
-                      formGroup.controls['name'].invalid &&
-                      (formGroup.controls['name'].dirty ||
-                        formGroup.controls['name'].touched)
-                    "
-                    class="error-status"
-                  >
-                    <div *ngIf="formGroup.controls['name'].errors?.required">
-                      {{ 'business-entity-name' | translate }} là bắt buộc.
+              <div class="row">
+                <div class="col-6 pr-2">
+                  <div class="row align-items-center">
+                    <label
+                      for="businessName"
+                      class="col-form-p col-12 font-weight-bold mb-0 pb-0 pt-0"
+                      >{{ 'business-entity-name' | translate
+                      }}<span class="text-danger"> *</span>:</label
+                    >
+                    <div class="col-12">
+                      <input
+                        pInputText
+                        type="text"
+                        id="businessName"
+                        formControlName="name"
+                        class="p-inputtext-sm w-100"
+                        placeholder="Nhập {{
+                          'business-entity-name' | translate
+                        }}"
+                        name="businessName"
+                      />
+                      <div
+                        *ngIf="
+                          formGroup.controls['name'].invalid &&
+                          (formGroup.controls['name'].dirty ||
+                            formGroup.controls['name'].touched)
+                        "
+                        class="error-status"
+                      >
+                        <div
+                          *ngIf="formGroup.controls['name'].errors?.required"
+                        >
+                          {{ 'business-entity-name' | translate }} là bắt buộc.
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+                <div class="col-6 pl-2">
+                  <div class="row align-items-center">
+                    <label
+                      for="businessCode"
+                      class="col-form-p col-12 font-weight-bold mb-0 pb-0 pt-0"
+                      >{{ 'business-entity-business-code' | translate }}:</label
+                    >
+                    <div class="col-12">
+                      <input
+                        pInputText
+                        type="text"
+                        id="businessCode"
+                        formControlName="businessCode"
+                        class="p-inputtext-sm w-100"
+                        placeholder="Nhập {{
+                          'business-entity-business-code' | translate
+                        }}"
+                        name="businessCode"
+                      />
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div class="row">
+                <div class="col-6 pr-2">
+                  <div class="row align-items-center">
+                    <label
+                      for="status"
+                      class="col-form-p col-12 font-weight-bold mb-0 pb-0 pt-0"
+                      >{{ 'business-entity-status' | translate }}:</label
+                    >
+                    <div class="col-12">
+                      <p-dropdown
+                        [options]="statusList"
+                        formControlName="statusCode"
+                        optionLabel="name"
+                        optionValue="code"
+                        [filter]="true"
+                        filterBy="name"
+                        [showClear]="true"
+                        placeholder="-- Chọn {{
+                          'business-entity-status' | translate
+                        }} --"
+                        styleClass="w-100"
+                        panelStyleClass="w-100"
+                        name="status"
+                      >
+                      </p-dropdown>
+                    </div>
+                  </div>
+                </div>
+                <div class="col-6 pl-2">
+                  <div class="row align-items-center">
+                    <label
+                      for="economicSectors"
+                      class="col-form-p col-12 font-weight-bold mb-0 pb-0 pt-0"
+                      >{{
+                        'business-entity-economic-sector' | translate
+                      }}:</label
+                    >
+                    <div class="col-12">
+                      <p-multiSelect
+                        [options]="economicSectors"
+                        formControlName="economicSectors"
+                        optionLabel="name"
+                        optionValue="id"
+                        [filter]="true"
+                        placeholder="-- Chọn {{
+                          'business-entity-economic-sector' | translate
+                        }} --"
+                        styleClass="w-100"
+                        panelStyleClass="w-100"
+                        name="economicSectors"
+                      ></p-multiSelect>
                     </div>
                   </div>
                 </div>
               </div>
 
-              <div class="row mb-3 align-items-center">
-                <label
-                  for="businessCode"
-                  class="col-form-p col-12 font-weight-bold mb-0 pb-0 pt-0"
-                  >{{ 'business-entity-business-code' | translate }}:</label
-                >
-                <div class="col-12">
-                  <input
-                    pInputText
-                    type="text"
-                    id="businessCode"
-                    formControlName="businessCode"
-                    class="p-inputtext-sm w-100"
-                    placeholder="Nhập {{
-                      'business-entity-business-code' | translate
-                    }}"
-                    name="businessCode"
-                  />
-                </div>
-              </div>
-
-              <div class="row mb-3 align-items-center">
-                <label
-                  for="status"
-                  class="col-form-p col-12 font-weight-bold mb-0 pb-0 pt-0"
-                  >{{ 'business-entity-status' | translate }}:</label
-                >
-                <div class="col-12">
-                  <p-dropdown
-                    [options]="statusList"
-                    formControlName="statusCode"
-                    optionLabel="name"
-                    optionValue="code"
-                    [filter]="true"
-                    filterBy="name"
-                    [showClear]="true"
-                    placeholder="-- Chọn {{ 'business-entity-status' | translate }} --"
-                    styleClass="w-100"
-                    panelStyleClass="w-100"
-                    name="status"
-                  >
-                  </p-dropdown>
-                </div>
-              </div>
-
-              <div class="row mb-3 align-items-center">
+              <div class="row align-items-center">
                 <label
                   for="note"
                   class="col-form-p col-12 font-weight-bold mb-0 pb-0 pt-0"

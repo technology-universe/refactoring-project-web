@@ -93,7 +93,7 @@ export class DetailComponent implements OnInit {
     this.activatedRoute.queryParams.subscribe((data) => {
       this.page = data.page ? parseInt(data.page) : 1;
       this.searchKey = data.searchKey ? data.searchKey : '';
-      this.sortOrder = data.sortBy ? data.sortBy : 'asc';
+      this.sortOrder = data.sortOrder ? data.sortOrder : 'asc';
       this.sortBy = data.sortBy ? data.sortBy : 'code';
     });
   }

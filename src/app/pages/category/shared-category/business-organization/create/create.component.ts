@@ -19,6 +19,7 @@ import { ApiReturnModel } from '@shared/models/global.model';
 import { AuthService } from '@core/services/auth/auth.service';
 import { FieldsService } from '@core/services/fields/fields.service';
 import { BusinessEntityService } from '@app/pages/category/shared/services/business-entity.service';
+import { EconomicSectorService } from '@app/pages/category/shared/services/economic-sector.service';
 
 @Component({
   selector: 'enterprise-create',
@@ -62,6 +63,7 @@ export class CreateComponent implements OnInit {
 
   objectTypeList: any[] = [];
   statusList: any[] = [];
+  economicSectors: any[] = [];
 
   //#endregion
 
@@ -74,8 +76,13 @@ export class CreateComponent implements OnInit {
     private translate: TranslateService,
     private authService: AuthService,
     private fieldsService: FieldsService,
+    private economicSectorService: EconomicSectorService,
     private businessEntityService: BusinessEntityService
-  ) {}
+  ) {
+    this._loadStatusList();
+    this._loadEconomicSectors();
+    this._loadObjectTypeList();
+  }
 
   //#endregion
 
@@ -99,9 +106,12 @@ export class CreateComponent implements OnInit {
     const payload = {
       name: formValue.name,
       businessCode: formValue.businessCode,
-      objectType: { Code: formValue.objectTypeCode },
-      status: { Code: formValue.statusCode },
+      objectType: { code: formValue.objectTypeCode },
+      status: { code: formValue.statusCode },
       note: formValue.note,
+      economicSectors: formValue.economicSectors.map((economicSector) => ({
+        id: economicSector,
+      })),
     };
 
     if (this.isCreateModal) {
@@ -121,6 +131,20 @@ export class CreateComponent implements OnInit {
         const result = rs as ApiReturnModel;
         if (result.code === 0) {
           this.statusList = result.data;
+        } else if (!this.authService.checkInvalidResponse(result)) {
+          this.toast.error(result.message);
+        }
+      },
+      (error) => this.toast.error(error.message)
+    );
+  }
+
+  private _loadEconomicSectors() {
+    this.economicSectorService.get_list('name', 'asc', '').subscribe(
+      (rs) => {
+        const result = rs as ApiReturnModel;
+        if (result.code === 0) {
+          this.economicSectors = result.data;
         } else if (!this.authService.checkInvalidResponse(result)) {
           this.toast.error(result.message);
         }
@@ -193,11 +217,11 @@ export class CreateComponent implements OnInit {
         objectTypeCode: this.showingData.objectType?.code,
         statusCode: this.showingData.status?.code,
         note: this.showingData.note,
+        economicSectors: this.showingData.economicSectors.map(
+          (economicSector) => economicSector.id
+        ),
       });
     }
-
-    this._loadStatusList();
-    this._loadObjectTypeList();
     this.openModal();
   }
 
@@ -226,6 +250,7 @@ export class CreateComponent implements OnInit {
       objectTypeCode: ['', Validators.required],
       statusCode: [''],
       note: [''],
+      economicSectors: [[]],
     });
   }
 

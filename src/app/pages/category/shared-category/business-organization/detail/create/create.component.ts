@@ -147,7 +147,6 @@ export class CreateBaseEntComponent implements OnInit {
   handleGoToMapPage($event: Event, layer) {
     $event.preventDefault();
     $event.stopPropagation();
-    this.close();
     const id = this.getTargetObjectId(layer.value);
     if (id) {
       this._router.navigate(['data-management', 'maps'], {
@@ -157,13 +156,20 @@ export class CreateBaseEntComponent implements OnInit {
         },
       });
     } else {
+      const shape = this.showingData.vN2000Shape;
+      if (!shape) {
+        this._toastrService.error('Chi nhánh không có toạ độ!');
+        return;
+      }
       this._router.navigate(['data-management', 'maps'], {
         state: {
           layerCode: layer.code,
           shape: this.showingData.vN2000Shape,
+          data: { ...this.showingData, id: undefined },
         },
       });
     }
+    this.close();
   }
 
   //#endregion

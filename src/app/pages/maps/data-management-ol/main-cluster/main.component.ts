@@ -3056,7 +3056,7 @@ export class MainClusterComponent implements AfterViewInit {
     this._popupSummaryComponent.close();
   }
 
-  private _openPopupCreateFeature(layer: LayerListModel) {
+  private _openPopupCreateFeature(layer: LayerListModel, data?: any) {
     this._popupSummaryComponent.close();
     this._popupEditorComponent.setCreateCoordinatesFeature(
       this._coordinateData?.shape?.coordinates,
@@ -3072,8 +3072,8 @@ export class MainClusterComponent implements AfterViewInit {
       layer.type,
       (fields) => {
         if (layer.type === ModelType.Dynamic)
-          this._popupEditorDynamicComponent?.open(layer, fields, PopupSize.MD);
-        else this._popupEditorComponent?.open(layer, fields, PopupSize.MD);
+          this._popupEditorDynamicComponent?.open(layer, fields, PopupSize.MD, data);
+        else this._popupEditorComponent?.open(layer, fields, PopupSize.MD, data);
       }
     );
   }
@@ -3389,7 +3389,7 @@ export class MainClusterComponent implements AfterViewInit {
       const zoom = this._view.getZoomForResolution(resolution);
       this._mapService.goTo(this._view, coordinate, Math.ceil(zoom));
 
-      this._openPopupCreateFeature(this._selectedLayerToEditor);
+      this._openPopupCreateFeature(this._selectedLayerToEditor, this.state.data);
     }
   }
 

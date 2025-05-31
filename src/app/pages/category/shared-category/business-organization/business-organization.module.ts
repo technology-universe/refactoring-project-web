@@ -15,6 +15,7 @@ import { BadgeModule } from 'primeng/badge';
 import { CheckboxModule } from 'primeng/checkbox';
 import { ButtonModule } from 'primeng/button';
 import { RippleModule } from 'primeng/ripple';
+import { MultiSelectModule } from 'primeng/multiselect';
 import { CreateBaseEntComponent } from './detail/create/create.component';
 import { MapComponent } from './detail/create/map/map.component';
 
@@ -40,6 +41,7 @@ import { MapComponent } from './detail/create/map/map.component';
     CheckboxModule,
     ButtonModule,
     RippleModule,
+    MultiSelectModule,
   ],
 })
 export class BusinessOrganizationModule {}
