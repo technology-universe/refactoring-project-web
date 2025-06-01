@@ -1786,6 +1786,7 @@ export class MainClusterComponent implements AfterViewInit {
   handleSubmitPopupCreate($event) {
     const data = $event;
     const obj = this._dataProcessingForActionObj(data);
+    obj['baseEntId'] = this.state?.data?.baseEntId;
 
     const shape = this._coordinateData?.shape;
     if (this._selectedLayerToEditor.type === ModelType.Dynamic) {
@@ -3072,8 +3073,14 @@ export class MainClusterComponent implements AfterViewInit {
       layer.type,
       (fields) => {
         if (layer.type === ModelType.Dynamic)
-          this._popupEditorDynamicComponent?.open(layer, fields, PopupSize.MD, data);
-        else this._popupEditorComponent?.open(layer, fields, PopupSize.MD, data);
+          this._popupEditorDynamicComponent?.open(
+            layer,
+            fields,
+            PopupSize.MD,
+            data
+          );
+        else
+          this._popupEditorComponent?.open(layer, fields, PopupSize.MD, data);
       }
     );
   }
@@ -3384,12 +3391,15 @@ export class MainClusterComponent implements AfterViewInit {
 
       const point = this._mapService.initFeature(new Point(coordinate));
       this._drawCreateLayer.getSource().addFeature(point);
-      
+
       const resolution = this.DEFAULT_ZOOM_RESOLUTION;
       const zoom = this._view.getZoomForResolution(resolution);
       this._mapService.goTo(this._view, coordinate, Math.ceil(zoom));
 
-      this._openPopupCreateFeature(this._selectedLayerToEditor, this.state.data);
+      this._openPopupCreateFeature(
+        this._selectedLayerToEditor,
+        this.state.data
+      );
     }
   }
 

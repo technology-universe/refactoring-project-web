@@ -165,7 +165,11 @@ export class CreateBaseEntComponent implements OnInit {
         state: {
           layerCode: layer.code,
           shape: this.showingData.vN2000Shape,
-          data: { ...this.showingData, id: undefined },
+          data: {
+            ...this.showingData,
+            baseEntId: this.showingData.id,
+            id: undefined,
+          },
         },
       });
     }
