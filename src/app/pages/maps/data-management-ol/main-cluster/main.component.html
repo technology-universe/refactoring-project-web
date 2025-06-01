@@ -89,6 +89,16 @@
     ></editor-widget>
     <div class="group-btn-container">
       <div class="group-btn">
+        <button
+          class="btn btn-action"
+          *ngIf="state?.data?.businessEntityId"
+          (click)="handleBackToBusinessOrganizationPage($event)"
+          title="Trở về trang danh sách chi nhánh"
+        >
+          <em
+            class="mdi mdi-18px mdi-keyboard-backspace"
+          ></em>
+        </button>
         <button class="btn btn-action" (click)="handleToggleGroupBtn($event)">
           <em
             class="mdi mdi-18px"

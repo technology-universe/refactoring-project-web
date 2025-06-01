@@ -79,6 +79,7 @@ export class CreateBaseEntComponent implements OnInit {
   addingFeatureDistWard: any;
   editedLongitude: string = '';
   editedLatitude: string = '';
+  isEditCoordinate = false;
 
   //#endregion
 
@@ -122,7 +123,7 @@ export class CreateBaseEntComponent implements OnInit {
       businessEntityId: this.enterpriseId,
     };
 
-    if (this.isCreateModal) {
+    if (this.isEditCoordinate) {
       const coordinate = [
         parseFloat(this.editedLongitude),
         parseFloat(this.editedLatitude),
@@ -131,6 +132,9 @@ export class CreateBaseEntComponent implements OnInit {
         type: DrawType.Point,
         coordinates: coordinate,
       };
+    }
+
+    if (this.isCreateModal) {
       this._create(payload);
     } else {
       this._update(this.updateDataId, payload);
@@ -138,6 +142,7 @@ export class CreateBaseEntComponent implements OnInit {
   }
 
   handleGetCoordinate(shap: ShapeModel) {
+    this.isEditCoordinate = true;
     this.editedLongitude = shap.coord[0];
     this.editedLatitude = shap.coord[1];
     this.addingFeatureDistWard = shap.distWard;
@@ -276,6 +281,7 @@ export class CreateBaseEntComponent implements OnInit {
   //#region Operators
 
   open(actionData: any, actionType: string, enterpriseId: string) {
+    this.isEditCoordinate = false;
     this.showingData = actionData;
     this.isCreateModal = actionType === 'create';
     this.enterpriseId = enterpriseId;

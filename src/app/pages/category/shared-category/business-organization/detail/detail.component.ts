@@ -105,6 +105,9 @@ export class DetailComponent implements OnInit {
   ngOnInit(): void {
     this._getParamByCondition();
     this._loadData(this.page, this.sortBy, this.sortOrder, this.searchKey);
+    const baseEntId =
+      this.routerService.getCurrentNavigation()?.extras?.state?.baseEntId;
+    if (baseEntId) this._loadBaseEnt(baseEntId);
   }
 
   //#endregion
@@ -186,6 +189,23 @@ export class DetailComponent implements OnInit {
           this.changeUrl();
         }
       );
+  }
+
+  private _loadBaseEnt(id: string) {
+    this.service.getBaseEnt(id).subscribe(
+      (rs) => {
+        let result = rs as ApiReturnModel;
+        if (result.code == 0) {
+          this._actionModal.open(result.data, 'update', this.enterpriseId);
+        } else {
+          if (!this.authService.checkInvalidResponse(result))
+            this.toast.error(result.message);
+        }
+      },
+      (error) => {
+        this.toast.error(error.message);
+      }
+    );
   }
 
   private _submitDelete(id: string) {

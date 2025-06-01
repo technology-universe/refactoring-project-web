@@ -2006,6 +2006,22 @@ export class MainClusterComponent implements AfterViewInit {
     }
   }
 
+  handleBackToBusinessOrganizationPage($event) {
+    this._router.navigate(
+      [
+        'data-management',
+        'business-organization',
+        'detail',
+        this.state.data.businessEntityId,
+      ],
+      {
+        state: {
+          baseEntId: this.state.data.baseEntId,
+        },
+      }
+    );
+  }
+
   handleOpenLayerlist() {
     this._closeOtherWidgets(WidgetType.Layerlist);
     if (!this._isShowLayerList) {
