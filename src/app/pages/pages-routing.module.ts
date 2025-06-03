@@ -99,7 +99,7 @@ const routes: Routes = [
         canLoad: [AuthGuard],
         loadChildren: () =>
           import(
-            './category/shared-category/business-organization/business-organization.module'
+            './business-organization/business-organization.module'
           ).then((m) => m.BusinessOrganizationModule),
       },
       {
@@ -307,7 +307,6 @@ const routes: Routes = [
         loadChildren: () =>
           import('./sys-param/sys-param.module').then((m) => m.SysParamModule),
       },
-      { path: '', redirectTo: SystemRoutingEnum.AUTH, pathMatch: 'full' },
       {
         path: SystemRoutingEnum.PERMISSION_V2,
         canLoad: [AuthGuard],
