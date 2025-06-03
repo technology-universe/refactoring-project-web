@@ -81,9 +81,9 @@ const routes: Routes = [
         path: `${SystemRoutingEnum.DATA_MANAGEMENT}/business-organization`,
         canLoad: [AuthGuard],
         loadChildren: () =>
-          import('./business-organization/business-organization.module').then(
-            (m) => m.BusinessOrganizationModule
-          ),
+          import(
+            './maps/business-organization/business-organization.module'
+          ).then((m) => m.BusinessOrganizationModule),
       },
       {
         path: `${SystemRoutingEnum.INDUSTRIAL_PROMOTION}`,

@@ -35,7 +35,7 @@ import { ModelType } from '@app/shared/enums/model-type.enum';
 import { DynamicByAreaService } from '@app/core/services/dynamic/dynamic-by-area.service';
 import { StatusType } from '@app/shared/enums/status.type.enum';
 import { TableStatus } from '@app/shared/enums/table-status.enum';
-import { BusinessEntityService } from '@app/pages/category/shared/services/business-entity.service';
+import { BusinessEntityService } from '@app/core/services/main/business-entity.service';
 import { version } from 'process';
 
 const moment = _moment;

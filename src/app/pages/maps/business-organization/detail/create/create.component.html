@@ -1,0 +1,289 @@
+<ng-template #actionLinkTableMngModal let-modal>
+  <div class="modal-header bg-white" style="height: 4rem">
+    <h5 class="modal-title">
+      {{ (isCreateModal ? 'global_create' : 'global_edit') | translate }}
+      {{ 'business-baseent-detail' | translate }}
+    </h5>
+    <button
+      type="button"
+      class="close"
+      data-dismiss="modal"
+      aria-label="Close"
+      (click)="close()"
+    >
+      <span aria-hidden="true">&times;</span>
+    </button>
+  </div>
+
+  <div class="modal-body bg-white p-0">
+    <div class="card">
+      <div class="card-body">
+        <div class="detail-page">
+          <form
+            [formGroup]="formGroup"
+            id="businessForm"
+            class="form-section mb-4"
+          >
+            <div class="row">
+              <div class="col-5 pr-2">
+                <perfect-scrollbar
+                  class="scrollView"
+                  style="width: 100%; height: calc(100vh - 17rem)"
+                  [config]="SCROLLBAR_CONFIG"
+                >
+                  <div class="mr-3 ml-2">
+                    <div class="row mb-3 align-items-center">
+                      <label
+                        for="code"
+                        class="col-form-p col-12 font-weight-bold mb-0 pb-0 pt-0"
+                        >{{ 'business-baseent-code' | translate
+                        }}<span class="text-danger"> *</span>:</label
+                      >
+                      <div class="col-12">
+                        <input
+                          pInputText
+                          type="text"
+                          id="code"
+                          formControlName="code"
+                          class="p-inputtext-sm w-100"
+                          placeholder="Nhập {{
+                            'business-baseent-code' | translate
+                          }}"
+                          name="code"
+                        />
+                        <div
+                          *ngIf="
+                            formGroup.controls['code'].invalid &&
+                            (formGroup.controls['code'].dirty ||
+                              formGroup.controls['code'].touched)
+                          "
+                          class="error-status"
+                        >
+                          <div
+                            *ngIf="formGroup.controls['code'].errors?.required"
+                          >
+                            {{ 'business-baseent-code' | translate }} là bắt
+                            buộc.
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+
+                    <div class="row mb-3 align-items-center">
+                      <label
+                        for="name"
+                        class="col-form-p col-12 font-weight-bold mb-0 pb-0 pt-0"
+                        >{{ 'business-baseent-name' | translate
+                        }}<span class="text-danger"> *</span>:</label
+                      >
+                      <div class="col-12">
+                        <input
+                          pInputText
+                          type="text"
+                          id="name"
+                          formControlName="name"
+                          class="p-inputtext-sm w-100"
+                          placeholder="Nhập {{
+                            'business-baseent-name' | translate
+                          }}"
+                          name="name"
+                        />
+                        <div
+                          *ngIf="
+                            formGroup.controls['name'].invalid &&
+                            (formGroup.controls['name'].dirty ||
+                              formGroup.controls['name'].touched)
+                          "
+                          class="error-status"
+                        >
+                          <div
+                            *ngIf="formGroup.controls['name'].errors?.required"
+                          >
+                            {{ 'business-baseent-name' | translate }} là bắt
+                            buộc.
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+
+                    <div class="row mb-3 align-items-center">
+                      <label
+                        for="address"
+                        class="col-form-p col-12 font-weight-bold mb-0 pb-0 pt-0"
+                        >{{ 'business-baseent-address' | translate
+                        }}<span class="text-danger"> *</span>:</label
+                      >
+                      <div class="col-12">
+                        <input
+                          pInputText
+                          type="text"
+                          id="address"
+                          formControlName="address"
+                          class="p-inputtext-sm w-100"
+                          placeholder="Nhập {{
+                            'business-baseent-address' | translate
+                          }}"
+                          name="address"
+                        />
+                        <div
+                          *ngIf="
+                            formGroup.controls['address'].invalid &&
+                            (formGroup.controls['address'].dirty ||
+                              formGroup.controls['address'].touched)
+                          "
+                          class="error-status"
+                        >
+                          <div
+                            *ngIf="
+                              formGroup.controls['address'].errors?.required
+                            "
+                          >
+                            {{ 'business-baseent-address' | translate }} là bắt
+                            buộc.
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+
+                    <div class="row mb-3 align-items-center">
+                      <label
+                        for="isDefaultBranch"
+                        class="col-form-p col-12 font-weight-bold mb-0 pb-0 pt-0"
+                      >
+                        {{ 'business-baseent-is_default_branch' | translate }}
+                        :
+                        <p-checkbox
+                          name="isDefaultBranch"
+                          formControlName="isDefaultBranch"
+                          binary="true"
+                          inputId="binary"
+                        ></p-checkbox>
+                      </label>
+                    </div>
+
+                    <div class="row mb-3 align-items-center">
+                      <label
+                        for="objClasses"
+                        class="col-form-p col-12 font-weight-bold mb-0 pb-0 pt-0"
+                      >
+                        {{ 'business-baseent-objclass' | translate }}
+                        <span class="text-danger"> *</span>
+                        :
+                        <p-badge
+                          [value]="
+                            formGroup.controls['objClasses'].value?.length
+                          "
+                          [severity]="
+                            formGroup.controls['objClasses'].value?.length > 0
+                              ? 'primary'
+                              : 'danger'
+                          "
+                        ></p-badge>
+                      </label>
+                      <div class="col-12">
+                        <p-listbox
+                          [options]="layerGroupData"
+                          [group]="true"
+                          formControlName="objClasses"
+                          [metaKeySelection]="false"
+                          [checkbox]="true"
+                          [filter]="true"
+                          [multiple]="true"
+                          styleClass="w-100"
+                          listStyleClass="w-100"
+                          [listStyle]="{ 'max-height': '250px' }"
+                          emptyMessage="{{ 'global_no-infor' | translate }}"
+                          emptyFilterMessage="{{
+                            'global_not-found' | translate
+                          }}"
+                        >
+                          <ng-template let-group pTemplate="group">
+                            <div class="content">
+                              <strong>{{ group.label }}</strong>
+                            </div>
+                          </ng-template>
+                          <ng-template let-layer pTemplate="item">
+                            <img
+                              alt="''"
+                              src="{{ layer.iconUrl }}"
+                              class="layer-list-img"
+                            />
+                            <span class="layer-list-content">
+                              {{ layer.label }}
+                            </span>
+                            <button
+                              pButton
+                              pRipple
+                              type="button"
+                              icon="pi pi-map-marker"
+                              style="position: absolute; right: -20px"
+                              styleClass="p-button-sm"
+                              class="p-button-rounded p-button-text"
+                              (click)="handleGoToMapPage($event, layer)"
+                            ></button>
+                          </ng-template>
+                        </p-listbox>
+                        <div
+                          *ngIf="
+                            formGroup.controls['objClasses'].invalid &&
+                            (formGroup.controls['objClasses'].dirty ||
+                              formGroup.controls['objClasses'].touched)
+                          "
+                          class="error-status"
+                        >
+                          <div
+                            *ngIf="
+                              formGroup.controls['objClasses'].errors?.required
+                            "
+                          >
+                            {{ 'business-baseent-objclass' | translate }} là bắt
+                            buộc.
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </perfect-scrollbar>
+              </div>
+              <div class="col-7 pl-2">
+                <base-ent-map
+                  [bbox]="bbox"
+                  [provinceId]="provinceId"
+                  [coord]="coordinate"
+                  [isEdit]="isCreateModal"
+                  (onMapClicked)="handleGetCoordinate($event)"
+                ></base-ent-map>
+              </div>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal-footer bg-white text-right" style="height: 4rem">
+    <button
+      *ngIf="isCreateModal"
+      class="btn btn-success p-2"
+      [disabled]="formGroup.invalid"
+      (click)="handleSubmit()"
+    >
+      <span class="mdi mdi-content-save"></span>
+      {{ 'global_submit' | translate }}
+    </button>
+    <button
+      *ngIf="!isCreateModal"
+      class="btn btn-warning p-2"
+      [disabled]="formGroup.invalid"
+      (click)="handleSubmit()"
+    >
+      <span class="mdi mdi-check"></span> {{ 'global_update' | translate }}
+    </button>
+    <button
+      class="btn btn-secondary p-2 ml-2"
+      (click)="modal.close('Save click')"
+    >
+      <span class="mdi mdi-cancel"></span> {{ 'global_cancel' | translate }}
+    </button>
+  </div>
+</ng-template>
