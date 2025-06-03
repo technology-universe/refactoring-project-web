@@ -8,13 +8,6 @@ import { AuthGuard } from './core/guard/auth.guard';
 const routes: Routes = [
   { path: '', redirectTo: SystemRoutingEnum.AUTH, pathMatch: 'full' },
   {
-    path: SystemRoutingEnum.LANDING_PAGE,
-    loadChildren: () =>
-      import('./pages/landing-page/landing-page.module').then(
-        (m) => m.LandingPageModule
-      ),
-  },
-  {
     path: SystemRoutingEnum.AUTH,
     loadChildren: () =>
       import('./pages/auth/auth.module').then((m) => m.AuthModule),
