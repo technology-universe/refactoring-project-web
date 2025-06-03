@@ -79,6 +79,7 @@ export class CreateBaseEntComponent implements OnInit {
   addingFeatureDistWard: any;
   editedLongitude: string = '';
   editedLatitude: string = '';
+  isEditCoordinate = false;
 
   //#endregion
 
@@ -122,7 +123,7 @@ export class CreateBaseEntComponent implements OnInit {
       businessEntityId: this.enterpriseId,
     };
 
-    if (this.isCreateModal) {
+    if (this.isEditCoordinate) {
       const coordinate = [
         parseFloat(this.editedLongitude),
         parseFloat(this.editedLatitude),
@@ -131,6 +132,9 @@ export class CreateBaseEntComponent implements OnInit {
         type: DrawType.Point,
         coordinates: coordinate,
       };
+    }
+
+    if (this.isCreateModal) {
       this._create(payload);
     } else {
       this._update(this.updateDataId, payload);
@@ -138,6 +142,7 @@ export class CreateBaseEntComponent implements OnInit {
   }
 
   handleGetCoordinate(shap: ShapeModel) {
+    this.isEditCoordinate = true;
     this.editedLongitude = shap.coord[0];
     this.editedLatitude = shap.coord[1];
     this.addingFeatureDistWard = shap.distWard;
@@ -147,12 +152,33 @@ export class CreateBaseEntComponent implements OnInit {
   handleGoToMapPage($event: Event, layer) {
     $event.preventDefault();
     $event.stopPropagation();
-    this._router.navigate(['data-management', 'maps'], {
-      queryParams: {
-        id: this.updateDataId,
-        layerCode: layer.code,
-      },
-    });
+    const id = this.getTargetObjectId(layer.value);
+    if (id) {
+      this._router.navigate(['data-management', 'maps'], {
+        queryParams: {
+          id: id,
+          layerCode: layer.code,
+        },
+      });
+    } else {
+      const shape = this.showingData.vN2000Shape;
+      if (!shape) {
+        this._toastrService.error('Chi nhánh không có toạ độ!');
+        return;
+      }
+      this._router.navigate(['data-management', 'maps'], {
+        state: {
+          layerCode: layer.code,
+          shape: this.showingData.vN2000Shape,
+          data: {
+            ...this.showingData,
+            baseEntId: this.showingData.id,
+            id: undefined,
+          },
+        },
+      });
+    }
+    this.close();
   }
 
   //#endregion
@@ -255,10 +281,11 @@ export class CreateBaseEntComponent implements OnInit {
   //#region Operators
 
   open(actionData: any, actionType: string, enterpriseId: string) {
+    this.isEditCoordinate = false;
     this.showingData = actionData;
     this.isCreateModal = actionType === 'create';
     this.enterpriseId = enterpriseId;
-    this.coordinate = actionData?.shape?.coordinates;
+    this.coordinate = actionData?.vN2000Shape?.coordinates;
 
     this.initForm(); // reset form trước mỗi lần mở
 
@@ -309,6 +336,13 @@ export class CreateBaseEntComponent implements OnInit {
     if (reason === ModalDismissReasons.BACKDROP_CLICK)
       return 'by clicking on a backdrop';
     return `with: ${reason}`;
+  }
+
+  getTargetObjectId(layerId: string) {
+    const objClass = this.showingData?.objClasses?.find(
+      (objClass) => objClass.id === layerId
+    );
+    return objClass?.targetObjectId;
   }
 
   //#endregion

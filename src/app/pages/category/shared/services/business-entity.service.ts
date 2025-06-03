@@ -88,6 +88,11 @@ export class BusinessEntityService {
 
   //#region BaseEnt
 
+  getBaseEnt(id: string) {
+    const url = this.itdApiUrl.concat(Constant.BASE_ENT_LIST_CRUD) + `/${id}`;
+    return this.http.get(url);
+  }
+
   createBaseEnt(data) {
     const url = this.itdApiUrl.concat(Constant.BASE_ENT_LIST_CRUD);
     return this.http.post(url, data);
