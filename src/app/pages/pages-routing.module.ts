@@ -19,6 +19,12 @@ const routes: Routes = [
           import('./dashboard/dashboard.module').then((m) => m.DashboardModule),
       },
       {
+        path: SystemRoutingEnum.TRENDING,
+        canLoad: [AuthGuard],
+        loadChildren: () =>
+          import('./trending/trending.module').then((m) => m.TrendingModule),
+      },
+      {
         path: SystemRoutingEnum.USER_PROFILE,
         canLoad: [AuthGuard],
         loadChildren: () =>

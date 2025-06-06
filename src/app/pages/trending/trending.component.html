@@ -1,0 +1,35 @@
+<div class="text-center">
+  <label for="year" class="font-weight-bold">Năm báo cáo</label>
+  <p-dropdown
+    [options]="years"
+    [(ngModel)]="year"
+    optionLabel="year"
+    optionValue="year"
+    (ngModelChange)="handleYearChange($event)"
+  ></p-dropdown>
+</div>
+<app-chart-statistic
+  *ngIf="planReportId1"
+  [planReportId]="planReportId1"
+  [unitText]="'%'"
+></app-chart-statistic>
+<app-chart-statistic
+  *ngIf="planReportId2"
+  [planReportId]="planReportId2"
+  [unitText]="'%'"
+></app-chart-statistic>
+<app-chart-statistic
+  *ngIf="planReportId4"
+  [planReportId]="planReportId4"
+  [unitText]="'Tỷ đồng'"
+></app-chart-statistic>
+<app-chart-statistic
+  *ngIf="planReportId7"
+  [planReportId]="planReportId7"
+  [unitText]="'USD'"
+></app-chart-statistic>
+<app-chart-statistic
+  *ngIf="planReportId8"
+  [planReportId]="planReportId8"
+  [unitText]="'USD'"
+></app-chart-statistic>

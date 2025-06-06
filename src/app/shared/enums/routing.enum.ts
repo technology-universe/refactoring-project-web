@@ -31,6 +31,7 @@ export const SystemRoutingEnum = {
   SYS_PARAM: 'sys-param',
   PERMISSION_V2: 'permission-v2',
   DASHBOARD: 'dashboard',
+  TRENDING: 'trending',
   COMPLAINT_MANAGEMENT: 'complaint-management',
   LEGAL_MANAGEMENT: 'legal-management',
   LETTER: 'letter-management',
