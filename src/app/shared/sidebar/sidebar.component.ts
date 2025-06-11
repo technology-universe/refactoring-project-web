@@ -182,7 +182,7 @@ export class SidebarComponent implements OnInit {
 
   ngOnInit() {
     this.getAllObjClasses();
-    this.getListPermissionAreaByUserId();
+    // this.getListPermissionAreaByUserId();
     this.activeUrl = this.getMainRouterURL();
     this.checkImg();
     this.getUsername();
@@ -377,22 +377,22 @@ export class SidebarComponent implements OnInit {
     );
   }
 
-  getListPermissionAreaByUserId() {
-    this.permissionService.PA_getListByUserId().subscribe(
-      (rs) => {
-        let result = rs as ApiReturnModel;
-        if (result.code == 0) {
-          this.basicService.listPermissionArea = result.data;
-        } else {
-          if (!this.authService.checkInvalidResponse(result))
-            this.toast.error(result.message);
-        }
-      },
-      (error) => {
-        this.toast.error(error.message);
-      }
-    );
-  }
+  // getListPermissionAreaByUserId() {
+  //   this.permissionService.PA_getListByUserId().subscribe(
+  //     (rs) => {
+  //       let result = rs as ApiReturnModel;
+  //       if (result.code == 0) {
+  //         this.basicService.listPermissionArea = result.data;
+  //       } else {
+  //         if (!this.authService.checkInvalidResponse(result))
+  //           this.toast.error(result.message);
+  //       }
+  //     },
+  //     (error) => {
+  //       this.toast.error(error.message);
+  //     }
+  //   );
+  // }
 
   getNotificationLog() {
     this.notificationService

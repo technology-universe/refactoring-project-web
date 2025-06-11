@@ -1341,14 +1341,14 @@ export class MainClusterComponent implements AfterViewInit {
             result.error = 'editor-widget-add_feature_error';
           }
 
-          // Kiểm tra quyền khu vực
-          const hasPermission = this._basicService.listPermissionArea.some(
-            (permissionArea) =>
-              permissionArea.district?.code === districtProperties?.code
-          );
-          if (!this._isAdmin && !hasPermission) {
-            result.error = 'editor-widget-add_feature_error-no_permission';
-          }
+          // // Kiểm tra quyền khu vực
+          // const hasPermission = this._basicService.listPermissionArea.some(
+          //   (permissionArea) =>
+          //     permissionArea.district?.code === districtProperties?.code
+          // );
+          // if (!this._isAdmin && !hasPermission) {
+          //   result.error = 'editor-widget-add_feature_error-no_permission';
+          // }
 
           // Kiểm tra điểm/vùng trùng nhau
           const messageError = this._checkIntersectFeature(
@@ -1449,56 +1449,56 @@ export class MainClusterComponent implements AfterViewInit {
             result.error = 'editor-widget-add_feature_error';
           }
 
-          // Kiểm tra quyền khu vực
-          if (!this._isAdmin) {
-            const permissionDistrictFeatures = this._districtVectorImageLayer
-              .getSource()
-              .getFeaturesInExtent(extent)
-              .filter((feature) =>
-                this._basicService.listPermissionArea.some(
-                  (permissionArea) =>
-                    permissionArea.district?.code ===
-                    feature.getProperties()?.['Code']
-                )
-              );
-            if (permissionDistrictFeatures?.length > 0) {
-              const unionDistrictPolygon = permissionDistrictFeatures.map(
-                (districtFeature) => districtFeature.getGeometry() as Polygon
-              );
-              const unionDistrictFeature =
-                this._mapService.unionPolygon(unionDistrictPolygon);
-              let parentPolygon: Polygon;
+          // // Kiểm tra quyền khu vực
+          // if (!this._isAdmin) {
+          //   const permissionDistrictFeatures = this._districtVectorImageLayer
+          //     .getSource()
+          //     .getFeaturesInExtent(extent)
+          //     .filter((feature) =>
+          //       this._basicService.listPermissionArea.some(
+          //         (permissionArea) =>
+          //           permissionArea.district?.code ===
+          //           feature.getProperties()?.['Code']
+          //       )
+          //     );
+          //   if (permissionDistrictFeatures?.length > 0) {
+          //     const unionDistrictPolygon = permissionDistrictFeatures.map(
+          //       (districtFeature) => districtFeature.getGeometry() as Polygon
+          //     );
+          //     const unionDistrictFeature =
+          //       this._mapService.unionPolygon(unionDistrictPolygon);
+          //     let parentPolygon: Polygon;
 
-              if (unionDistrictFeature.getType() === 'MultiPolygon') {
-                const parentMultiPolygon = unionDistrictFeature as MultiPolygon;
-                const parentPolygonCoordinates = parentMultiPolygon
-                  .getCoordinates()
-                  .sort((a, b) =>
-                    a[0].length > b[0].length
-                      ? -1
-                      : a[0].length < b[0].length
-                      ? 1
-                      : 0
-                  )[0];
-                parentPolygon = new Polygon(parentPolygonCoordinates);
-              } else {
-                parentPolygon = unionDistrictFeature as Polygon;
-              }
+          //     if (unionDistrictFeature.getType() === 'MultiPolygon') {
+          //       const parentMultiPolygon = unionDistrictFeature as MultiPolygon;
+          //       const parentPolygonCoordinates = parentMultiPolygon
+          //         .getCoordinates()
+          //         .sort((a, b) =>
+          //           a[0].length > b[0].length
+          //             ? -1
+          //             : a[0].length < b[0].length
+          //             ? 1
+          //             : 0
+          //         )[0];
+          //       parentPolygon = new Polygon(parentPolygonCoordinates);
+          //     } else {
+          //       parentPolygon = unionDistrictFeature as Polygon;
+          //     }
 
-              const isFeatureInsideDistrict =
-                this._mapService.isPolygonWithinPolygon(polygon, parentPolygon);
-              const isFeatureIntersectDistrict =
-                this._mapService.isPolygonIntersectPolygon(
-                  polygon,
-                  parentPolygon
-                );
-              if (!(isFeatureInsideDistrict && !isFeatureIntersectDistrict)) {
-                result.error = 'editor-widget-add_feature_error-no_permission';
-              }
-            } else {
-              result.error = 'editor-widget-add_feature_error-no_permission';
-            }
-          }
+          //     const isFeatureInsideDistrict =
+          //       this._mapService.isPolygonWithinPolygon(polygon, parentPolygon);
+          //     const isFeatureIntersectDistrict =
+          //       this._mapService.isPolygonIntersectPolygon(
+          //         polygon,
+          //         parentPolygon
+          //       );
+          //     if (!(isFeatureInsideDistrict && !isFeatureIntersectDistrict)) {
+          //       result.error = 'editor-widget-add_feature_error-no_permission';
+          //     }
+          //   } else {
+          //     result.error = 'editor-widget-add_feature_error-no_permission';
+          //   }
+          // }
 
           // Kiểm tra vẽ hình phức tạp
           if (coordinatesWGS84?.length > 0) {
@@ -1609,61 +1609,61 @@ export class MainClusterComponent implements AfterViewInit {
               result.error = 'editor-widget-add_feature_error';
             }
 
-            // Kiểm tra quyền khu vực
-            if (!this._isAdmin) {
-              const permissionDistrictFeatures = this._districtVectorImageLayer
-                .getSource()
-                .getFeaturesInExtent(extent)
-                .filter((feature) =>
-                  this._basicService.listPermissionArea.some(
-                    (permissionArea) =>
-                      permissionArea.district?.code ===
-                      feature.getProperties()?.['Code']
-                  )
-                );
-              if (permissionDistrictFeatures?.length > 0) {
-                const unionDistrictPolygon = permissionDistrictFeatures.map(
-                  (districtFeature) => districtFeature.getGeometry() as Polygon
-                );
-                const unionDistrictFeature =
-                  this._mapService.unionPolygon(unionDistrictPolygon);
-                let parentPolygon: Polygon;
+            // // Kiểm tra quyền khu vực
+            // if (!this._isAdmin) {
+            //   const permissionDistrictFeatures = this._districtVectorImageLayer
+            //     .getSource()
+            //     .getFeaturesInExtent(extent)
+            //     .filter((feature) =>
+            //       this._basicService.listPermissionArea.some(
+            //         (permissionArea) =>
+            //           permissionArea.district?.code ===
+            //           feature.getProperties()?.['Code']
+            //       )
+            //     );
+            //   if (permissionDistrictFeatures?.length > 0) {
+            //     const unionDistrictPolygon = permissionDistrictFeatures.map(
+            //       (districtFeature) => districtFeature.getGeometry() as Polygon
+            //     );
+            //     const unionDistrictFeature =
+            //       this._mapService.unionPolygon(unionDistrictPolygon);
+            //     let parentPolygon: Polygon;
 
-                if (unionDistrictFeature.getType() === 'MultiPolygon') {
-                  const parentMultiPolygon =
-                    unionDistrictFeature as MultiPolygon;
-                  const parentPolygonCoordinates = parentMultiPolygon
-                    .getCoordinates()
-                    .sort((a, b) =>
-                      a[0].length > b[0].length
-                        ? -1
-                        : a[0].length < b[0].length
-                        ? 1
-                        : 0
-                    )[0];
-                  parentPolygon = new Polygon(parentPolygonCoordinates);
-                } else {
-                  parentPolygon = unionDistrictFeature as Polygon;
-                }
+            //     if (unionDistrictFeature.getType() === 'MultiPolygon') {
+            //       const parentMultiPolygon =
+            //         unionDistrictFeature as MultiPolygon;
+            //       const parentPolygonCoordinates = parentMultiPolygon
+            //         .getCoordinates()
+            //         .sort((a, b) =>
+            //           a[0].length > b[0].length
+            //             ? -1
+            //             : a[0].length < b[0].length
+            //             ? 1
+            //             : 0
+            //         )[0];
+            //       parentPolygon = new Polygon(parentPolygonCoordinates);
+            //     } else {
+            //       parentPolygon = unionDistrictFeature as Polygon;
+            //     }
 
-                const isFeatureInsideDistrict =
-                  this._mapService.isLineStringWithinPolygon(
-                    lineString,
-                    parentPolygon
-                  );
-                const isFeatureIntersectDistrict =
-                  this._mapService.isLineStringIntersectPolygon(
-                    lineString,
-                    parentPolygon
-                  );
-                if (!(isFeatureInsideDistrict && !isFeatureIntersectDistrict)) {
-                  result.error =
-                    'editor-widget-add_feature_error-no_permission';
-                }
-              } else {
-                result.error = 'editor-widget-add_feature_error-no_permission';
-              }
-            }
+            //     const isFeatureInsideDistrict =
+            //       this._mapService.isLineStringWithinPolygon(
+            //         lineString,
+            //         parentPolygon
+            //       );
+            //     const isFeatureIntersectDistrict =
+            //       this._mapService.isLineStringIntersectPolygon(
+            //         lineString,
+            //         parentPolygon
+            //       );
+            //     if (!(isFeatureInsideDistrict && !isFeatureIntersectDistrict)) {
+            //       result.error =
+            //         'editor-widget-add_feature_error-no_permission';
+            //     }
+            //   } else {
+            //     result.error = 'editor-widget-add_feature_error-no_permission';
+            //   }
+            // }
 
             // Kiểm tra vẽ hình phức tạp
             if (coordinatesWGS84?.length > 0) {
