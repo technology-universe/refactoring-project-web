@@ -12,7 +12,6 @@ import { EnterpriseDpiModel } from '@app/shared/models/main.model';
 import { ConfirmModalComponent } from '@reused/confirm-modal/confirm-modal.component';
 import { environment } from '@env/environment';
 import { BusinessEntityService } from '@app/core/services/main/business-entity.service';
-
 @Component({
   selector: 'app-business-organization',
   templateUrl: './business-organization.component.html',
@@ -75,7 +74,7 @@ export class BusinessOrganizationComponent implements OnInit {
     this.activatedRoute.queryParams.subscribe((data) => {
       this.page = data.page ? parseInt(data.page) : 1;
       this.searchKey = data.searchKey ? data.searchKey : '';
-      this.sortOrder = data.sortBy ? data.sortBy : 'asc';
+      this.sortOrder = data.sortOrder ? data.sortOrder : 'asc';
       this.sortBy = data.sortBy ? data.sortBy : 'code';
     });
   }
@@ -141,7 +140,7 @@ export class BusinessOrganizationComponent implements OnInit {
   handleSubmitDelete($event) {
     this._deleteConfirmPopup.close();
     const id = $event.id;
-    if (id) return;
+    if (!id) return;
 
     this._submitDelete(id);
   }
@@ -176,9 +175,8 @@ export class BusinessOrganizationComponent implements OnInit {
     );
   }
 
-  private _submitDelete($event) {
-    this._deleteConfirmPopup.close();
-    this.service.deleteBusinessEntity($event.id).subscribe(
+  private _submitDelete(id: string) {
+    this.service.deleteBusinessEntity(id).subscribe(
       (rs) => {
         let result = rs as ApiReturnModel;
         if (result.code == 0) {

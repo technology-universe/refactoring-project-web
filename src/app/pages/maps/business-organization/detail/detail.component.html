@@ -8,7 +8,7 @@
       >
         <em class="mdi mdi-keyboard-backspace"></em>
       </button>
-      {{ 'business-baseent-title' | translate }}
+      {{ 'ent-management-ent_infor_title' | translate }}
     </h3>
   </div>
 
@@ -16,125 +16,133 @@
     <div class="card-body">
       <div class="detail-page">
         <div class="row">
-          <div class="col-12">
-            <div class="group-right-items row">
-              <form class="app-search mr-2">
-                <div class="position-relative">
+          <div class="col-5 p-0 pr-1">
+            <enterprise-update></enterprise-update>
+            <div
+              class="w-100"
+              style="
+                display: flex;
+                align-items: center;
+                flex-direction: row;
+                justify-content: space-between;
+              "
+            >
+              <p-divider class="w-100 mr-2" align="left">
+                <b>{{ 'business-baseent-title' | translate }}</b>
+                <p-badge [value]="numOfPage"></p-badge>
+              </p-divider>
+              <div
+                style="
+                  display: flex;
+                  flex-direction: row;
+                  align-items: center;
+                  justify-content: flex-end;
+                "
+              >
+                <div class="mr-2" style="width: 200px">
                   <searchbox
                     [id]="'searchEnterprise'"
                     [value]="searchKey"
                     (onSearch)="handleSearch($event)"
                   ></searchbox>
                 </div>
-              </form>
-              <button
-                (click)="handleOpenCreateModal()"
-                title="{{ 'category-enterprise-create' | translate }}"
-                class="btn btn-primary"
+                <button
+                  pButton
+                  pRipple
+                  (click)="handleOpenCreateModal()"
+                  icon="pi pi-plus"
+                  class="p-button-rounded"
+                ></button>
+              </div>
+            </div>
+
+            <div class="row">
+              <p-table
+                [scrollable]="true"
+                scrollHeight="calc(100vh - 32rem)"
+                [paginator]="true"
+                [rows]="pageSize"
+                [totalRecords]="numOfPage"
+                [lazy]="true"
+                [value]="listBaseEnt"
+                selectionMode="single"
+                dataKey="code"
+                [style]="{ height: 'calc(100vh - 28rem)' }"
+                (onLazyLoad)="handleChangePage($event)"
+                (onRowSelect)="
+                  handleOpenUpdateModal($event.data.id, $event.data)
+                "
+                [(selection)]="listBaseEntSelected"
               >
-                <em class="mdi mdi-plus"></em> {{ 'global_create' | translate }}
-              </button>
+                <ng-template pTemplate="body" let-baseEnt>
+                  <tr [pSelectableRow]="baseEnt">
+                    <td>
+                      <div
+                        style="display: flex; justify-content: space-between"
+                      >
+                        <div><strong>Tên: </strong>{{ baseEnt.name }}</div>
+                        <div><strong>Mã: </strong>{{ baseEnt.code }}</div>
+                      </div>
+                      <div>
+                        <strong>
+                          Địa chỉ:
+                          <i
+                            *ngIf="baseEnt.isDefaultBranch"
+                            pTooltip="Chi nhánh chính"
+                            class="pi pi-check"
+                            style="color: #689f38"
+                          ></i>
+                        </strong>
+                        {{ baseEnt.address }}
+                      </div>
+                    </td>
+                  </tr>
+                </ng-template>
+              </p-table>
             </div>
           </div>
-        </div>
-
-        <div class="row">
-          <div class="col-12 text-right">
-            <span class="badge---badge-success"
-              ><strong class="font-8"
-                >{{ 'global_amount' | translate }} : {{ numOfPage }}</strong
-              ></span
-            >
-          </div>
-          <div class="col-12">
-            <div class="table-responsive">
-              <perfect-scrollbar
-                [config]="SCROLLBAR_CONFIG"
-                style="height: calc(100vh - 23rem)"
-                *ngIf="listBaseEnt.length > 0"
+          <div class="col-7 p-0 pl-1">
+            <div #mapContainer class="mapContainer">
+              <enterprise-map
+                [config]="{
+                  bbox: bbox,
+                  provinceId: provinceId
+                }"
+                [isCreate]="isCreate"
+                [listShape]="listBaseEntShape"
+                [coord]="sidebarProperties?.data?.vN2000Shape?.coordinates"
+                (onMapClicked)="handleMapClicked($event)"
+                (onMapSelect)="handleMapSelect($event)"
+              ></enterprise-map>
+              <p-sidebar
+                styleClass="p-sidebar-md"
+                [appendTo]="mapContainer"
+                [(visible)]="display"
+                position="bottom"
+                [modal]="false"
+                [style]="{ height: '300px' }"
+                (onHide)="handleHideSidebar()"
               >
-                <table class="table table-hover">
-                  <thead class="table-light header-table-fix">
-                    <tr class="text-center">
-                      <th class="action-col">
-                        {{ 'global_action' | translate }}
-                      </th>
-                      <th class="text-left" style="min-width: 120px">
-                        {{ 'business-baseent-code' | translate }}
-                      </th>
-                      <th class="text-left">
-                        {{ 'business-baseent-name' | translate }}
-                      </th>
-                      <th class="text-left">
-                        {{ 'business-baseent-address' | translate }}
-                      </th>
-                      <th
-                        class="text-left"
-                        style="min-width: fit-content; width: 30px"
-                      >
-                        {{ 'business-baseent-objclass' | translate }}
-                      </th>
-                      <th
-                        class="text-left"
-                        style="min-width: fit-content; width: 30px"
-                      >
-                        {{ 'business-baseent-is_default_branch' | translate }}
-                      </th>
-                    </tr>
-                  </thead>
-                  <tbody>
-                    <tr *ngFor="let baseEnt of listBaseEnt">
-                      <td class="text-center">
-                        <button
-                          class="btn btn-action"
-                          title="{{ 'global_update' | translate }}"
-                          (click)="handleOpenUpdateModal(baseEnt.id, baseEnt)"
-                        >
-                          <span class="mdi mdi-pencil text-primary"></span>
-                        </button>
-                        <button
-                          class="btn btn-action"
-                          title="{{ 'global_delete' | translate }}"
-                          (click)="handleOpenDeleteConfirmPopup(baseEnt.id)"
-                        >
-                          <span class="mdi mdi-delete text-danger"></span>
-                        </button>
-                      </td>
-                      <td>{{ baseEnt.code }}</td>
-                      <td>{{ baseEnt.name }}</td>
-                      <td>{{ baseEnt.address }}</td>
-                      <td class="text-center">
-                        <p-badge [value]="baseEnt.objClasses.length"></p-badge>
-                      </td>
-                      <td class="text-center">
-                        <i
-                          *ngIf="baseEnt.isDefaultBranch"
-                          class="pi pi-check"
-                          style="color: #689f38"
-                        ></i>
-                      </td>
-                    </tr>
-                  </tbody>
-                </table>
-              </perfect-scrollbar>
-              <div class="mt-2" *ngIf="listBaseEnt.length == 0">
-                <em class="not-found-content">{{
-                  'global_not-found' | translate
-                }}</em>
-              </div>
-              <ngb-pagination
-                *ngIf="listBaseEnt?.length > 0"
-                [(page)]="page"
-                [pageSize]="pageSize"
-                (pageChange)="handleChangePage($event)"
-                [collectionSize]="numOfPage"
-                [boundaryLinks]="true"
-                aria-label="Default pagination"
-                class="pt-1 pagination-rounded d-flex justify-content-end"
-                [maxSize]="5"
-                [rotate]="true"
-                [ellipses]="false"
-              ></ngb-pagination>
+                <p-divider [style]="{ width: '95%' }" align="left">
+                  <b>{{ 'business-baseent-is_default_branch' | translate }}</b>
+                  <p-checkbox
+                    binary="true"
+                    inputId="binary"
+                    (onChange)="
+                      createBaseEnt?.formGroup?.controls?.isDefaultBranch?.setValue(
+                        $event.checked
+                      )
+                    "
+                    [ngModel]="sidebarProperties?.data?.isDefaultBranch"
+                  ></p-checkbox>
+                </p-divider>
+                <create-base-ent
+                  #createBaseEnt
+                  [config]="sidebarProperties"
+                  (onActionSuccess)="handleSubmitSuccess($event)"
+                  (onSubmitDelete)="handleSubmitDelete($event)"
+                ></create-base-ent>
+              </p-sidebar>
             </div>
           </div>
         </div>
@@ -142,15 +150,3 @@
     </div>
   </div>
 </div>
-
-<confirm-modal
-  (onClick)="handleSubmitDelete($event)"
-  [title]="title"
-  [content]="subTitle"
-  [type]="modalType"
-></confirm-modal>
-<base-ent-create
-  [bbox]="bbox"
-  [provinceId]="provinceId"
-  (onActionSuccess)="onActionSuccess()"
-></base-ent-create>

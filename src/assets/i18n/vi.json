@@ -4462,7 +4462,7 @@
     "business-entity-detail": "Thông tin chi tiết tổ chức sản xuất kinh doanh",
     "business-entity-update": "Chỉnh sửa tổ chức sản xuất kinh doanh",
     "business-entity-delete": "Xóa Tổ chức sản xuất kinh doanh",
-    "business-entity-delete-title": "Chắc chắn xóa Tổ chức sản xuất kinh doanh?",
+    "business-entity-delete-title": "Bạn có chắc chắn xóa Tổ chức sản xuất kinh doanh này?",
     "business-entity-delete-content": "Sau khi xóa, dữ liệu sẽ không thể khôi phục",
     "business-entity-status": "Trạng thái hoạt động",
     "business-entity-type": "Loại đối tượng",
@@ -4472,11 +4472,12 @@
     "business-entity-branch-code": "Thông tin chi nhánh",
     "business-entity-branch-objclass": "Thông tin chi nhánh",
     
-    "business-baseent-title": "Danh sách chi nhánh",
+    "business-baseent-title": "Chi nhánh",
     "business-baseent-detail": "Chi nhánh",
     "business-baseent-code": "Mã",
     "business-baseent-name": "Tên",
     "business-baseent-address": "Địa chỉ",
     "business-baseent-objclass": "Lớp dữ liệu",
-    "business-baseent-is_default_branch": "Chi nhánh chính"
+    "business-baseent-is_default_branch": "Chi nhánh chính",
+    "business-baseent-delete-title": "Bạn có chắc chắn xóa Chi nhánh này?"
 }

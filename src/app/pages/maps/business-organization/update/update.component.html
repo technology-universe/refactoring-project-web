@@ -1,0 +1,463 @@
+<form
+  [formGroup]="formGroup"
+  id="businessForm"
+  class="form-section"
+  (ngSubmit)="handleSubmit()"
+>
+  <div class="row">
+    <div
+      class="w-100"
+      style="
+        display: flex;
+        align-items: center;
+        flex-direction: row;
+        justify-content: space-between;
+      "
+    >
+      <p-divider class="w-100 mr-2" align="left">
+        <b>Tổng quan</b>
+      </p-divider>
+    </div>
+    <div class="col-12">
+      <p-scrollPanel [style]="{ width: '100%', height: '200px' }">
+        <div class="row">
+          <!-- Loại đối tượng -->
+          <div class="col-6 p-0 row mb-2 align-content-start">
+            <label
+              for="objectType"
+              class="col-form-p col-12 font-weight-bold mb-0 pb-0 pt-0"
+            >
+              {{ 'business-entity-type' | translate }}
+            </label>
+            <div class="col-12">
+              <p-inplace
+                (onActivate)="handleActiveInplace(objectTypeInplace)"
+                #objectTypeInplace
+              >
+                <ng-template pTemplate="display">
+                  {{
+                    getName(
+                      objectTypeList,
+                      formGroup.controls['objectTypeCode'].value
+                    )
+                  }}
+                </ng-template>
+                <ng-template pTemplate="content">
+                  <div style="display: flex">
+                    <div class="field-container w-70">
+                      <p-dropdown
+                        appendTo="body"
+                        [options]="objectTypeList"
+                        formControlName="objectTypeCode"
+                        optionLabel="name"
+                        optionValue="code"
+                        [filter]="true"
+                        filterBy="name"
+                        [showClear]="true"
+                        placeholder="-- Chọn {{
+                          'business-entity-type' | translate
+                        }} --"
+                        styleClass="w-100"
+                        [panelStyle]="{
+                          width: '300px'
+                        }"
+                        name="objectType"
+                      >
+                        <ng-template let-item pTemplate="item">
+                          <div
+                            pTooltip="{{ item.name }}"
+                            style="
+                              width: 90%;
+                              text-overflow: ellipsis;
+                              overflow: hidden;
+                            "
+                          >
+                            {{ item.name }}
+                          </div>
+                        </ng-template>
+                      </p-dropdown>
+                      <div
+                        *ngIf="
+                          formGroup.controls['objectTypeCode'].invalid &&
+                          (formGroup.controls['objectTypeCode'].dirty ||
+                            formGroup.controls['objectTypeCode'].touched)
+                        "
+                        class="error-status"
+                      >
+                        <div
+                          *ngIf="
+                            formGroup.controls['objectTypeCode'].errors
+                              ?.required
+                          "
+                        >
+                          {{ 'business-entity-type' | translate }} là bắt buộc.
+                        </div>
+                      </div>
+                    </div>
+                    <button
+                      pButton
+                      pRipple
+                      type="button"
+                      icon="pi pi-times"
+                      class="p-button-rounded p-button-text p-button-danger"
+                      (click)="handleCloseInplace(objectTypeInplace)"
+                    ></button>
+                    <button
+                      pButton
+                      pRipple
+                      type="button"
+                      icon="pi pi-check"
+                      class="p-button-rounded p-button-text p-button-success"
+                      (click)="
+                        handleSaveField(objectTypeInplace, 'objectTypeCode')
+                      "
+                    ></button>
+                  </div>
+                </ng-template>
+              </p-inplace>
+            </div>
+          </div>
+
+          <!-- Trạng thái hoạt động -->
+          <div class="col-6 p-0 row mb-2 align-content-start">
+            <label
+              for="status"
+              class="col-form-p col-12 font-weight-bold mb-0 pb-0 pt-0"
+              >{{ 'business-entity-status' | translate }}:</label
+            >
+            <div class="col-12">
+              <p-inplace
+                (onActivate)="handleActiveInplace(statusInplace)"
+                #statusInplace
+              >
+                <ng-template pTemplate="display">
+                  {{
+                    getName(statusList, formGroup.controls['statusCode'].value)
+                  }}
+                </ng-template>
+                <ng-template pTemplate="content">
+                  <div style="display: flex">
+                    <div class="field-container w-70">
+                      <p-dropdown
+                        appendTo="body"
+                        [options]="statusList"
+                        formControlName="statusCode"
+                        optionLabel="name"
+                        optionValue="code"
+                        [filter]="true"
+                        filterBy="name"
+                        [showClear]="true"
+                        placeholder="-- Chọn {{
+                          'user-token-note' | translate
+                        }} --"
+                        styleClass="w-100"
+                        [panelStyle]="{
+                          width: '300px'
+                        }"
+                        name="status"
+                      >
+                        <ng-template let-item pTemplate="item">
+                          <div
+                            pTooltip="{{ item.name }}"
+                            style="
+                              width: 90%;
+                              text-overflow: ellipsis;
+                              overflow: hidden;
+                            "
+                          >
+                            {{ item.name }}
+                          </div>
+                        </ng-template>
+                      </p-dropdown>
+                    </div>
+                    <button
+                      pButton
+                      pRipple
+                      type="button"
+                      icon="pi pi-times"
+                      class="p-button-rounded p-button-text p-button-danger"
+                      (click)="handleCloseInplace(statusInplace)"
+                    ></button>
+                    <button
+                      pButton
+                      pRipple
+                      type="button"
+                      icon="pi pi-check"
+                      class="p-button-rounded p-button-text p-button-success"
+                      (click)="handleSaveField(statusInplace, 'statusCode')"
+                    ></button>
+                  </div>
+                </ng-template>
+              </p-inplace>
+            </div>
+          </div>
+
+          <!-- Tên -->
+          <div class="col-6 p-0 row mb-2 align-content-start">
+            <label
+              for="businessName"
+              class="col-form-p col-12 font-weight-bold mb-0 pb-0 pt-0"
+            >
+              {{ 'business-entity-name' | translate }}
+            </label>
+            <div class="col-12">
+              <p-inplace
+                (onActivate)="handleActiveInplace(nameInplace)"
+                #nameInplace
+              >
+                <ng-template pTemplate="display">
+                  {{
+                    formGroup.controls['name'].value
+                      ? formGroup.controls['name'].value
+                      : ('global_no-infor' | translate)
+                  }}
+                </ng-template>
+                <ng-template pTemplate="content">
+                  <div style="display: flex">
+                    <div class="field-container w-70">
+                      <input
+                        pInputText
+                        type="text"
+                        id="businessName"
+                        formControlName="name"
+                        class="p-inputtext-sm w-100"
+                        placeholder="Nhập {{
+                          'business-entity-name' | translate
+                        }}"
+                        name="businessName"
+                      />
+                      <div
+                        *ngIf="
+                          formGroup.controls['name'].invalid &&
+                          (formGroup.controls['name'].dirty ||
+                            formGroup.controls['name'].touched)
+                        "
+                        class="error-status"
+                      >
+                        <div
+                          *ngIf="formGroup.controls['name'].errors?.required"
+                        >
+                          {{ 'business-entity-name' | translate }} là bắt buộc.
+                        </div>
+                      </div>
+                    </div>
+                    <button
+                      pButton
+                      pRipple
+                      type="button"
+                      icon="pi pi-times"
+                      class="p-button-rounded p-button-text p-button-danger"
+                      (click)="handleCloseInplace(nameInplace)"
+                    ></button>
+                    <button
+                      pButton
+                      pRipple
+                      type="button"
+                      icon="pi pi-check"
+                      class="p-button-rounded p-button-text p-button-success"
+                      (click)="handleSaveField(nameInplace, 'name')"
+                    ></button>
+                  </div>
+                </ng-template>
+              </p-inplace>
+            </div>
+          </div>
+
+          <!-- Mã -->
+          <div class="col-6 p-0 row mb-2 align-content-start">
+            <label
+              for="businessCode"
+              class="col-form-p col-12 font-weight-bold mb-0 pb-0 pt-0"
+              >{{ 'business-entity-business-code' | translate }}:</label
+            >
+            <div class="col-12">
+              <p-inplace
+                (onActivate)="handleActiveInplace(businessCodeInplace)"
+                #businessCodeInplace
+              >
+                <ng-template pTemplate="display">
+                  {{
+                    formGroup.controls['businessCode'].value
+                      ? formGroup.controls['businessCode'].value
+                      : ('global_no-infor' | translate)
+                  }}
+                </ng-template>
+                <ng-template pTemplate="content">
+                  <div style="display: flex">
+                    <div class="field-container w-70">
+                      <input
+                        pInputText
+                        type="text"
+                        id="businessCode"
+                        formControlName="businessCode"
+                        class="p-inputtext-sm w-100"
+                        placeholder="Nhập {{
+                          'business-entity-status' | translate
+                        }}"
+                        name="businessCode"
+                      />
+                    </div>
+                    <button
+                      pButton
+                      pRipple
+                      type="button"
+                      icon="pi pi-times"
+                      class="p-button-rounded p-button-text p-button-danger"
+                      (click)="handleCloseInplace(businessCodeInplace)"
+                    ></button>
+                    <button
+                      pButton
+                      pRipple
+                      type="button"
+                      icon="pi pi-check"
+                      class="p-button-rounded p-button-text p-button-success"
+                      (click)="
+                        handleSaveField(businessCodeInplace, 'businessCode')
+                      "
+                    ></button>
+                  </div>
+                </ng-template>
+              </p-inplace>
+            </div>
+          </div>
+
+          <!-- Ngành nghề kinh doanh -->
+          <div class="col-6 p-0 row mb-2 align-content-start">
+            <label
+              for="economicSectors"
+              class="col-form-p col-12 font-weight-bold mb-0 pb-0 pt-0"
+              >{{ 'business-entity-economic-sector' | translate }}:</label
+            >
+            <div class="col-12">
+              <p-inplace
+                (onActivate)="handleActiveInplace(economicSectorsInplace)"
+                #economicSectorsInplace
+              >
+                <ng-template pTemplate="display">
+                  <p-badge
+                    [value]="
+                      getListName(
+                        economicSectors,
+                        formGroup.controls['economicSectors'].value
+                      )
+                    "
+                  ></p-badge>
+                </ng-template>
+                <ng-template pTemplate="content">
+                  <div style="display: flex">
+                    <div class="field-container w-70">
+                      <p-multiSelect
+                        appendTo="body"
+                        [options]="economicSectors"
+                        formControlName="economicSectors"
+                        optionLabel="name"
+                        optionValue="id"
+                        [filter]="true"
+                        placeholder="-- Chọn {{
+                          'business-entity-economic-sector' | translate
+                        }} --"
+                        styleClass="w-100"
+                        [panelStyle]="{
+                          width: '300px'
+                        }"
+                        name="economicSectors"
+                      >
+                        <ng-template let-item pTemplate="item">
+                          <div
+                            pTooltip="{{ item.name }}"
+                            style="
+                              width: 90%;
+                              text-overflow: ellipsis;
+                              overflow: hidden;
+                            "
+                          >
+                            {{ item.name }}
+                          </div>
+                        </ng-template>
+                      </p-multiSelect>
+                    </div>
+                    <button
+                      pButton
+                      pRipple
+                      type="button"
+                      icon="pi pi-times"
+                      class="p-button-rounded p-button-text p-button-danger"
+                      (click)="handleCloseInplace(economicSectorsInplace)"
+                    ></button>
+                    <button
+                      pButton
+                      pRipple
+                      type="button"
+                      icon="pi pi-check"
+                      class="p-button-rounded p-button-text p-button-success"
+                      (click)="
+                        handleSaveField(
+                          economicSectorsInplace,
+                          'economicSectors'
+                        )
+                      "
+                    ></button>
+                  </div>
+                </ng-template>
+              </p-inplace>
+            </div>
+          </div>
+
+          <!-- Ghi chú -->
+          <div class="col-6 p-0 row mb-2 align-content-start">
+            <label
+              for="note"
+              class="col-form-p col-12 font-weight-bold mb-0 pb-0 pt-0"
+              >{{ 'user-token-note' | translate }}:</label
+            >
+            <div class="col-12">
+              <p-inplace
+                (onActivate)="handleActiveInplace(noteInplace)"
+                #noteInplace
+              >
+                <ng-template pTemplate="display">
+                  {{
+                    formGroup.controls['note'].value
+                      ? formGroup.controls['note'].value
+                      : ('global_no-infor' | translate)
+                  }}
+                </ng-template>
+                <ng-template pTemplate="content">
+                  <div style="display: flex">
+                    <div class="field-container w-70">
+                      <textarea
+                        pInputTextarea
+                        id="note"
+                        formControlName="note"
+                        class="p-inputtext-sm w-100"
+                        rows="5"
+                        placeholder="Nhập {{ 'user-token-note' | translate }}"
+                        name="note"
+                      ></textarea>
+                    </div>
+                    <button
+                      pButton
+                      pRipple
+                      type="button"
+                      icon="pi pi-times"
+                      class="p-button-rounded p-button-text p-button-danger"
+                      (click)="handleCloseInplace(noteInplace)"
+                    ></button>
+                    <button
+                      pButton
+                      pRipple
+                      type="button"
+                      icon="pi pi-check"
+                      class="p-button-rounded p-button-text p-button-success"
+                      (click)="handleSaveField(noteInplace, 'note')"
+                    ></button>
+                  </div>
+                </ng-template>
+              </p-inplace>
+            </div>
+          </div>
+        </div>
+      </p-scrollPanel>
+    </div>
+  </div>
+</form>

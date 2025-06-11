@@ -69,6 +69,7 @@ export class BusinessEntityService {
 
   getBaseEntByIdBusinessEntityListPaging(
     page: number,
+    pageSize: number,
     sortBy: string,
     sortOrder: string,
     searchKey: string,
@@ -76,7 +77,8 @@ export class BusinessEntityService {
   ) {
     const url = this.itdApiUrl
       .concat(Constant.BASE_ENT_LIST_PAGING)
-      .replace('{page}', '' + page)
+      .replace('{page}', page ? '' + page : '')
+      .replace('{pageSize}', pageSize ? '' + pageSize : '')
       .replace('{sort}', sortOrder)
       .replace('{sortBy}', sortBy)
       .replace('{searchKey}', searchKey)

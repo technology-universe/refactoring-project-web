@@ -124,6 +124,25 @@ export const DEFAULT_DRAW_EXIST_LAYER_STYLE = new Style({
   }),
 });
 
+export const DEFAULT_DRAW_FOCUS_LAYER_STYLE = new Style({
+  fill: new Fill({
+    color: 'rgba(255, 255, 0, 0.3)',
+  }),
+  stroke: new Stroke({
+    color: 'rgba(255, 255, 0, 1)',
+    width: 4,
+  }),
+  // image: new Circle({
+  //   radius: 10,
+  //   fill: new Fill({
+  //     color: 'rgba(255, 255, 0, 1)',
+  //   }),
+  // }),
+  image: new Icon({
+    src: 'assets/icon-layer/new/focus.png',
+  }),
+});
+
 // Style: Thao tác chỉnh sửa vị trí điểm
 export const STYLE_SINGLE_HIGHLIGHT_MODIFY_FEATURE = new Style({
   image: DEFAULT_SINGLE_HIGHLIGHT_MODIFY_FEATURE_REGULARSHAPE,

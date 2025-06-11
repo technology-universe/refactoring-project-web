@@ -5,19 +5,21 @@ import { AuthService } from '@app/core/services/auth/auth.service';
 import { ApiReturnModel } from '@app/shared/models/global.model';
 import { TranslateService } from '@ngx-translate/core';
 import { ToastrService } from 'ngx-toastr';
-import { BusinessEntityService } from '@app/core/services/main/business-entity.service';
+import { BusinessEntityService } from '@app/pages/category/shared/services/business-entity.service';
 import { PerfectScrollbarConfigInterface } from 'ngx-perfect-scrollbar';
 import { BaseEntModel } from '@app/shared/models/main.model';
-import { ConfirmModalComponent } from '@app/reused/confirm-modal/confirm-modal.component';
 import { BasicService } from '@app/core/services/basic/basic.service';
 import { UserPermissionService } from '@app/core/services/permission/services/user-permission.service';
 import { environment } from '@env/environment';
-import { CreateBaseEntComponent } from './create/create.component';
 import { CacheConst } from '@app/core/constant/AnyConstant';
 import { CacheAll } from '@app/core/lib/cache';
 import { ParamService } from '@app/core/services/system/param.service';
 import { ParamModel } from '@app/shared/models/param.model';
 import { MapService } from '@app/core/map/services/map.service';
+import { EnterpriseMapComponent } from '../map/map.component';
+import { ActionType } from '@app/shared/enums/action-type.enum';
+import { CreateBaseEntComponent } from '../create-base-ent/create-base-ent.component';
+import { ShapeModel } from '@app/pages/major-handling/shared/models/document.model';
 
 @Component({
   selector: 'app-detail',
@@ -27,8 +29,9 @@ import { MapService } from '@app/core/map/services/map.service';
 export class DetailComponent implements OnInit {
   //#region Binding
 
-  @ViewChild(CreateBaseEntComponent) _actionModal: CreateBaseEntComponent;
-  @ViewChild(ConfirmModalComponent) _deleteConfirmPopup: ConfirmModalComponent;
+  @ViewChild(EnterpriseMapComponent) map: EnterpriseMapComponent;
+  @ViewChild(CreateBaseEntComponent)
+  createBaseEntComponent: CreateBaseEntComponent;
 
   //#endregion
 
@@ -50,6 +53,8 @@ export class DetailComponent implements OnInit {
 
   enterpriseId: string;
   listBaseEnt: BaseEntModel[] = [];
+  listBaseEntSelected: BaseEntModel[] = [];
+  listBaseEntShape: ShapeModel[] = [];
 
   //pagination
   page: number = 1;
@@ -60,13 +65,16 @@ export class DetailComponent implements OnInit {
   sortOrder: string = 'asc';
   isSearch: boolean = false;
 
-  // delete modal
-  title: string;
-  subTitle: string;
-  modalType: string;
-
   bbox: any;
   provinceId: string;
+  display: boolean = false;
+  isCreate: boolean = false;
+
+  sidebarProperties: {
+    data?: any;
+    type: ActionType.Create | ActionType.Update;
+    enterpriseId: string;
+  };
 
   //#endregion
 
@@ -93,7 +101,7 @@ export class DetailComponent implements OnInit {
     this.activatedRoute.queryParams.subscribe((data) => {
       this.page = data.page ? parseInt(data.page) : 1;
       this.searchKey = data.searchKey ? data.searchKey : '';
-      this.sortOrder = data.sortBy ? data.sortBy : 'asc';
+      this.sortOrder = data.sortOrder ? data.sortOrder : 'asc';
       this.sortBy = data.sortBy ? data.sortBy : 'code';
     });
   }
@@ -104,7 +112,10 @@ export class DetailComponent implements OnInit {
 
   ngOnInit(): void {
     this._getParamByCondition();
-    this._loadData(this.page, this.sortBy, this.sortOrder, this.searchKey);
+    this._loadData();
+    const baseEntId =
+      this.routerService.getCurrentNavigation()?.extras?.state?.baseEntId;
+    if (baseEntId) this._loadBaseEnt(baseEntId);
   }
 
   //#endregion
@@ -112,60 +123,86 @@ export class DetailComponent implements OnInit {
   //#region Events
 
   handleOpenCreateModal() {
-    this._actionModal.open(null, 'create', this.enterpriseId);
-  }
-
-  handleOpenUpdateModal(id: string, enterprise: any) {
-    this._actionModal.open(enterprise, 'update', this.enterpriseId);
-  }
-
-  handleOpenDeleteConfirmPopup(id: string) {
-    this.title = 'business-entity-delete-title';
-    this.subTitle = 'business-entity-delete-content';
-    this.modalType = 'delete';
-    const data = {
-      type: 'delete',
-      id: id,
+    this.sidebarProperties = {
+      type: ActionType.Create,
+      enterpriseId: this.enterpriseId,
     };
-    this._deleteConfirmPopup.open(data);
+    this.display = true;
+    this.isCreate = true;
+    this.listBaseEntSelected = [];
+  }
+
+  handleOpenUpdateModal(id: string, baseEnt: any) {
+    this.sidebarProperties = {
+      data: baseEnt,
+      type: ActionType.Update,
+      enterpriseId: this.enterpriseId,
+    };
+    this.display = true;
   }
 
   handleSearch($event) {
     this.page = 1;
     this.isSearch = true;
+    this.display = false;
+    this.listBaseEntSelected = [];
     this.searchKey = $event['search_string'];
-    this._loadData(this.page, this.sortBy, this.sortOrder, this.searchKey);
+    this._loadData();
   }
 
   handleChangePage($event) {
-    this.page = $event as number;
-    this._loadData(this.page, this.sortBy, this.sortOrder, this.searchKey);
+    this.page = ($event.first as number) + 1;
+    this._loadData();
   }
 
   handleSubmitDelete($event) {
-    this._deleteConfirmPopup.close();
     const id = $event.id;
     if (!id) return;
 
     this._submitDelete(id);
   }
 
+  handleSubmitSuccess($event) {
+    this._loadData();
+    this.sidebarProperties = undefined;
+    this.display = false;
+    this.isCreate = false;
+  }
+
+  handleHideSidebar() {
+    this.sidebarProperties = undefined;
+    this.listBaseEntSelected = [];
+    this.isCreate = false;
+  }
+
+  handleMapClicked($event: ShapeModel) {
+    this.createBaseEntComponent?.handleGetCoordinate($event);
+  }
+
+  handleMapSelect(id: string) {
+    const baseEnt = this.listBaseEnt.find((baseEnt) => baseEnt.id === id);
+    if (!baseEnt) return;
+    this.sidebarProperties = {
+      data: baseEnt,
+      type: ActionType.Update,
+      enterpriseId: this.enterpriseId,
+    };
+    this.display = true;
+    this.listBaseEntSelected = [baseEnt];
+  }
+
   //#endregion
 
   //#region Remote
 
-  private _loadData(
-    page: number,
-    sortBy: string,
-    sortOrder: string,
-    searchKey: string
-  ) {
+  private _loadData() {
     this.service
       .getBaseEntByIdBusinessEntityListPaging(
-        page,
-        sortBy,
-        sortOrder,
-        searchKey,
+        this.page,
+        this.pageSize,
+        this.sortBy,
+        this.sortOrder,
+        this.searchKey,
         this.enterpriseId
       )
       .subscribe(
@@ -174,6 +211,10 @@ export class DetailComponent implements OnInit {
           if (result.code == 0) {
             this.listBaseEnt = result.data.content;
             this.numOfPage = result.data.totalElements;
+            this.listBaseEntShape = this.listBaseEnt.map((baseEnt) => ({
+              ...baseEnt?.['vN2000Shape'],
+              id: baseEnt.id,
+            }));
           } else {
             if (!this.authService.checkInvalidResponse(result))
               this.toast.error(result.message);
@@ -188,18 +229,39 @@ export class DetailComponent implements OnInit {
       );
   }
 
+  private _loadBaseEnt(id: string) {
+    this.service.getBaseEnt(id).subscribe(
+      (rs) => {
+        let result = rs as ApiReturnModel;
+        if (result.code == 0) {
+          this.sidebarProperties = {
+            data: result.data,
+            type: ActionType.Update,
+            enterpriseId: this.enterpriseId,
+          };
+          this.display = true;
+          const baseEnt = this.listBaseEnt?.find((baseEnt) => baseEnt.id === id);
+          if (baseEnt) this.listBaseEntSelected = [baseEnt];
+        } else {
+          if (!this.authService.checkInvalidResponse(result))
+            this.toast.error(result.message);
+        }
+      },
+      (error) => {
+        this.toast.error(error.message);
+      }
+    );
+  }
+
   private _submitDelete(id: string) {
     this.service.deleteBaseEnt(id).subscribe(
       (rs) => {
         let result = rs as ApiReturnModel;
         if (result.code == 0) {
           this.toast.success(this.translate.instant('global_delete_success'));
-          this._loadData(
-            this.page,
-            this.sortBy,
-            this.sortOrder,
-            this.searchKey
-          );
+          this._loadData();
+          this.display = false;
+          this.listBaseEntSelected = [];
         } else {
           if (!this.authService.checkInvalidResponse(result))
             this.toast.error(result.message);
@@ -249,7 +311,7 @@ export class DetailComponent implements OnInit {
   }
 
   onActionSuccess() {
-    this._loadData(this.page, this.sortBy, this.sortOrder, this.searchKey);
+    this._loadData();
   }
 
   changeUrl() {
