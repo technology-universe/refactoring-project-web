@@ -8,8 +8,9 @@ import { DashboardService } from '@app/core/services/dashboard/dashboard.service
 import { DatePipe } from '@angular/common';
 import { YearModel } from '../indicators/shared/models/year.model';
 import { YearService } from '../indicators/shared/services/year.service';
-import { PlanModel } from '../indicators/shared/models/plan.model';
 import { PlanService } from '../indicators/shared/services/plan.service';
+import { RpaTrendingService } from './Shared/Services/rpa-trending.service';
+import { PredictionModel } from './Shared/Model/Prediction.Model';
 
 @Component({
   selector: 'app-trending',
@@ -27,15 +28,12 @@ export class TrendingComponent implements OnInit {
 
   //#region Variable
 
-  years: YearModel[] = [];
-  year: string;
-
-  planReportId1: PlanModel;
-  planReportId2: PlanModel;
-  planReportId4: PlanModel;
-  planReportId7: PlanModel;
-  planReportId8: PlanModel;
-
+  markets: PredictionModel[];
+  petrolstations: PredictionModel[];
+  supermarkets: PredictionModel[];
+  marketrevenues: PredictionModel[];
+  petrolstationrevenues: PredictionModel[];
+  supermarketrevenues: PredictionModel[];
   //#endregion
 
   //#region Constructor
@@ -47,6 +45,7 @@ export class TrendingComponent implements OnInit {
     private _routerService: Router,
     private _dashboardService: DashboardService,
     private _datePipe: DatePipe,
+    private _rpaTrendingService: RpaTrendingService,
     private _yearService: YearService,
     private _planService: PlanService
   ) {}
@@ -56,68 +55,22 @@ export class TrendingComponent implements OnInit {
   //#region Lifecycle Hook
 
   ngOnInit(): void {
-    this._loadYear();
+    this._loadData();
   }
 
-  //#endregion
-
-  //#region Event
-
-  handleYearChange($event) {
-    this._loadPlan();
-  }
-
-  //#endregion
-
-  //#region Data
-
-  private _loadYear() {
-    this._yearService
-      .search('', 'desc', '')
-      .subscribe((res: ApiReturnModel) => {
-        if (res.code == 0) {
-          this.years = res.data.filter((x) => x.show == '1');
-
-          let currentYearString = new Date().getFullYear().toString();
-          let currentYearModel: YearModel =
-            this.years.find((x) => x.year == currentYearString) ??
-            this.years?.[0];
-          this.year = currentYearModel ? currentYearModel.year : '0';
-          this._loadPlan();
+  private _loadData() {
+    this._rpaTrendingService.getList(null, null).subscribe((res: ApiReturnModel) => {
+      if (res.code == 0) {
+          const data = res.data as PredictionModel[];
+          this.markets = data.filter((item) => item.objclassCode === 'Market');
+          this.petrolstations = data.filter((item) => item.objclassCode === 'PetrolStation');
+          this.supermarkets = data.filter((item) => item.objclassCode === 'Supermarket');
+          this.marketrevenues = data.filter((item) => item.objclassCode === 'MarketRevenue');
+          this.petrolstationrevenues = data.filter((item) => item.objclassCode === 'PetrolStationTotalCons');
+          this.supermarketrevenues = data.filter((item) => item.objclassCode === 'SupermarketRevenue');
         } else {
           this._toastrService.error(res.message);
         }
-      });
+    });
   }
-
-  private _loadPlan() {
-    if (!this.year) return;
-
-    this.planReportId1 = undefined;
-    this.planReportId2 = undefined;
-    this.planReportId4 = undefined;
-    this.planReportId7 = undefined;
-    this.planReportId8 = undefined;
-
-    this._planService
-      .search('name', 'asc', '', '', '', this.year)
-      .subscribe((res: ApiReturnModel) => {
-        if (res.code == 0) {
-          const plans = res.data as PlanModel[];
-          this.planReportId1 = plans.find((item) => item.reportId === '1');
-          this.planReportId2 = plans.find((item) => item.reportId === '2');
-          this.planReportId4 = plans.find((item) => item.reportId === '4');
-          this.planReportId7 = plans.find((item) => item.reportId === '7');
-          this.planReportId8 = plans.find((item) => item.reportId === '8');
-        } else {
-          this._toastrService.error(res.message);
-        }
-      });
-  }
-
-  //#endregion
-
-  //#region Method
-
-  //#endregion
 }

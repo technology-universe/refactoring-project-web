@@ -15,7 +15,6 @@ import { BsDatepickerModule } from 'ngx-bootstrap/datepicker';
 import { defineLocale } from 'ngx-bootstrap/chronos';
 import { viLocale } from 'ngx-bootstrap/locale';
 import { SkeletonModule } from 'primeng/skeleton';
-import { CountUpDirective } from '@app/shared/directives/count-up.directive';
 import { TabViewModule } from 'primeng/tabview';
 import { ChartModule } from 'primeng/chart';
 import { DropdownModule } from 'primeng/dropdown';
@@ -23,7 +22,7 @@ import { ListboxModule } from 'primeng/listbox';
 defineLocale('vi', viLocale);
 
 @NgModule({
-  declarations: [TrendingComponent, ChartStatisticComponent, CountUpDirective],
+  declarations: [TrendingComponent, ChartStatisticComponent],
   imports: [
     CommonModule,
     TrendingRoutingModule,

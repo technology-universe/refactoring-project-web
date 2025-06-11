@@ -1,42 +1,44 @@
-<div class="row">
-  <div class="col-3">
-    <div>
-      <h4 class="font-weight-bold">{{ planReportId?.name }}</h4>
+<!-- CARD chứa 1 lớp dữ liệu -->
+<div class="bg-white shadow rounded-2xl p-4 mb-6">
+  <div class="flex items-center justify-between mb-4">
+    <div class="flex items-center space-x-2">
+      <!-- Icon + tiêu đề lớp -->
+      <span class="text-2xl">
+        <!-- Gợi ý: dùng [ngSwitch] để tự đổi theo loại lớp -->
+        <ng-container [ngSwitch]="title?.toLowerCase()">
+          <span *ngSwitchCase="'chợ'">🛒</span>
+          <span *ngSwitchCase="'siêu thị'">🏬</span>
+          <span *ngSwitchCase="'cửa hàng xăng dầu'">⛽</span>
+          <span *ngSwitchDefault>📊</span>
+        </ng-container>
+      </span>
+      <h2 class="text-xl font-bold">Dự đoán thông tin {{ title }}</h2>
     </div>
-    <div class="mt-3">
-      <label for="year" class="font-weight-bold w-100">Chỉ tiêu</label>
-      <p-dropdown
-        [options]="targetConfigs"
-        [(ngModel)]="targetConfig"
-        (ngModelChange)="handleTargetChange($event)"
-        optionLabel="name"
-        styleClass="w-100"
-        [emptyMessage]="'Không có dữ liệu'"
-        [emptyFilterMessage]="'Không có dữ liệu'"
-      ></p-dropdown>
-    </div>
-    <div class="mt-3">
-      <label for="time" class="font-weight-bold w-100">Kỳ báo cáo</label>
-      <p-listbox
-        [options]="getTimeList()"
-        [(ngModel)]="times"
-        (ngModelChange)="handleSelectTime($event)"
-        [multiple]="true"
-        [checkbox]="true"
-        optionLabel="name"
-        styleClass="w-100"
-        [listStyle]="{ 'max-height': '180px' }"
-        [emptyMessage]="'Không có dữ liệu'"
-        [emptyFilterMessage]="'Không có dữ liệu'"
-      ></p-listbox>
-    </div>
+    <span class="text-sm text-gray-500 italic">Theo năm</span>
   </div>
-  <div class="col-9 pl-3">
-    <p-chart
-      type="bar"
-      [data]="reportConfig"
-      [options]="basicOptions"
-      height="400"
-    ></p-chart>
+
+  <div class="row">
+    <!-- Biểu đồ cột -->
+    <div class="col-6 pl-3">
+      <h3 class="text-base font-semibold mb-2">📊 Số lượng {{ title }}</h3>
+      <p-chart
+        type="bar"
+        [data]="chartNumberData"
+        [options]="chartNumberOpts"
+        height="350"
+      ></p-chart>
+    </div>
+
+    <!-- Biểu đồ đường -->
+    <div class="col-6 pl-3">
+      <h3 class="text-base font-semibold mb-2">💰 Doanh thu {{ title }}</h3>
+      <p-chart
+        type="line"
+        [data]="chartRevenueData"
+        [options]="chartRevenueOpts"
+        height="350"
+        class="mt-2"
+      ></p-chart>
+    </div>
   </div>
 </div>
