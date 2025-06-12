@@ -13,6 +13,7 @@ import { map, min } from 'rxjs/operators';
 import annotationPlugin from 'chartjs-plugin-annotation';
 import { PredictionModel } from '../Shared/Model/Prediction.Model';
 import { Title } from '@angular/platform-browser';
+import { RpaTrendingService } from '../Shared/Services/rpa-trending.service';
 
 @Component({
   selector: 'app-chart-statistic',
@@ -69,7 +70,8 @@ private rebuildChartsIfReady() {
 
   constructor(
     private _toastrService: ToastrService,
-    private _valueTargetService: ValueTargetService
+    private _valueTargetService: ValueTargetService,
+    private _rpaTrendingService: RpaTrendingService
   ) {}
 
   //#endregion
@@ -175,6 +177,48 @@ baseOpts(yLabel: string) {
       x: { title: { display: true, text: 'Năm' } }
     }
   };
+}
+  onPredict(flag: string) {
+
+  const objClassName = this.title?.toLowerCase();
+  const codeMap1 = {
+    'chợ': 'Market',
+    'siêu thị': 'Supermarket',
+    'cửa hàng xăng dầu': 'PetrolStation'
+
+    // mở rộng nếu có thêm
+  };
+  const codeMap2 = {
+    'chợ': 'MarketRevenue',
+    'siêu thị': 'SupermarketRevenue',
+    'cửa hàng xăng dầu': 'PetrolStationTotalCons'
+
+    // mở rộng nếu có thêm
+  };
+  const classCode = flag === 'Number' ? codeMap1[objClassName] : codeMap2[objClassName];
+  if (!classCode) {
+    this._toastrService.warning('Không xác định được lớp dữ liệu!');
+    return;
+  }
+  const model = new PredictionModel;
+  model.objclassCode = classCode;
+  model.year = '2020';
+  model.period = '10';
+  this._rpaTrendingService.predict(model).subscribe((res : ApiReturnModel)=> {
+    if (res.code === 0) {
+      this._toastrService.success(`Đã dự đoán lại dữ liệu cho ${objClassName}`);
+      // Gọi reload data nếu cần
+      if(flag === 'Number'){
+        this._data = res.data as PredictionModel[];
+        this.prepareCharts(this.data, this.datarevenues);
+      }else{
+        this._datarevenues = res.data as PredictionModel[];
+        this.prepareCharts(this.data, this.datarevenues);
+      }
+    } else {
+      this._toastrService.error(res.message);
+    }
+  });
 }
 
 

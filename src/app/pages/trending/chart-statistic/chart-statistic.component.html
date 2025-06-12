@@ -12,15 +12,30 @@
           <span *ngSwitchDefault>📊</span>
         </ng-container>
       </span>
-      <h2 class="text-xl font-bold">Dự đoán thông tin {{ title }}</h2>
+      <h2 class="text-xl font-bold">Dự đoán thông tin {{ title?.toLowerCase() }} theo năm</h2>
     </div>
-    <span class="text-sm text-gray-500 italic">Theo năm</span>
   </div>
+  <!-- Hai nút -->
+   <div class="row">
+    <div class="col-6 text-center">
+      <button class="btn btn-sm btn-outline-primary"
+              (click)="onPredict('Number')">
+        🏗️ Dự đoán DN
+      </button>
 
+    </div>
+    <div class="col-6 text-center">
+      <button class="btn btn-sm btn-outline-success"
+              (click)="onPredict('Revenue')">
+        💰 Dự đoán Doanh thu
+      </button>
+    </div>
+   </div>
+  
   <div class="row">
     <!-- Biểu đồ cột -->
     <div class="col-6 pl-3">
-      <h3 class="text-base font-semibold mb-2">📊 Số lượng {{ title }}</h3>
+      <h3 class="text-base font-semibold mb-2">📊 Số lượng {{ title?.toLowerCase() }}</h3>
       <p-chart
         type="bar"
         [data]="chartNumberData"

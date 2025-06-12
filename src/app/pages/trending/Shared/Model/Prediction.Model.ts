@@ -8,6 +8,7 @@ export class PredictionModel {
     isPrediction: boolean
     createdOn: string
     updateOn: string
+    period: string
 }
 export class ObjClassModel {
     ​​​code: string;

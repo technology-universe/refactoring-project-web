@@ -27,6 +27,14 @@ export class RpaTrendingService {
     
         return this.http.get(url, {headers: headers})
     }
-
+    predict(data: any) {
+        const url = this.apiUrl.concat(Constant.PREDICTION_CREATE)
+        const headers = new HttpHeaders({
+            'Content-Type': 'application/json',
+            'Authorization': 'Bearer ' + this.token
+        });
+    
+        return this.http.post(url, data, {headers: headers})
+    }
 
 }
