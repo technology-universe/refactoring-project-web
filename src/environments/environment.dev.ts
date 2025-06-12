@@ -27,6 +27,7 @@ export const environment = {
   ITP_API_URL: hostNameAPI + '/doit-api-itp/v1/',
   PB_API_URL: hostNameAPI + '/doit-api-pb/v1/',
   DYNAMIC_API_URL: hostNameAPI + '/doit-api-dynamic/v1/',
+  RPA_API_URL: hostNameAPI + '/doit-api-rpa/v1/',
   SURVEY_API_URL: hostNameAPI + '/doit-api-fieldsurveytool/v1/',
   NOTIFICATION_API_URL: hostNameAPI + '/doit-api-notification/v1/',
   DRT_API_URL: hostNameAPI + '/doit-api-drt/v1/',

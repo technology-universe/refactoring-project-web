@@ -1085,5 +1085,8 @@ export const Constant = {
     // DenounceMeetingMinutesDiscussContent
     DENOUNCE_MEETING_MINUTES_DISCUSS_CONTENT_LIST_PAGING: "DenounceMeetingMinutesDiscussContent/listPaging?pageIndex={pageIndex}&pageSize={pageSize}&sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}",
     DENOUNCE_MEETING_MINUTES_DISCUSS_CONTENT_CRUD: "DenounceMeetingMinutesDiscussContent/{id}",
+    // API trending
+    PREDICTION: 'Predict?model={model}&objclassCode={objclassCode}',
+    PREDICTION_CREATE: 'Predict',
 
   }

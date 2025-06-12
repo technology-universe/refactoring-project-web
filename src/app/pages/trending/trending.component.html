@@ -1,35 +1,21 @@
 <div class="text-center">
-  <label for="year" class="font-weight-bold">Năm báo cáo</label>
-  <p-dropdown
-    [options]="years"
-    [(ngModel)]="year"
-    optionLabel="year"
-    optionValue="year"
-    (ngModelChange)="handleYearChange($event)"
-  ></p-dropdown>
+  <h1 class="text-xl font-bold mb-2"> Dashboard Trending</h1>
 </div>
 <app-chart-statistic
-  *ngIf="planReportId1"
-  [planReportId]="planReportId1"
-  [unitText]="'%'"
+  *ngIf="markets"
+  [data]="markets"
+  [datarevenues]="marketrevenues"
+  [title]="'Chợ'"
 ></app-chart-statistic>
 <app-chart-statistic
-  *ngIf="planReportId2"
-  [planReportId]="planReportId2"
-  [unitText]="'%'"
+  *ngIf="petrolstations"
+  [data]="petrolstations"
+  [datarevenues]="petrolstationrevenues"
+  [title]="'Cửa hàng xăng dầu'"
 ></app-chart-statistic>
 <app-chart-statistic
-  *ngIf="planReportId4"
-  [planReportId]="planReportId4"
-  [unitText]="'Tỷ đồng'"
-></app-chart-statistic>
-<app-chart-statistic
-  *ngIf="planReportId7"
-  [planReportId]="planReportId7"
-  [unitText]="'USD'"
-></app-chart-statistic>
-<app-chart-statistic
-  *ngIf="planReportId8"
-  [planReportId]="planReportId8"
-  [unitText]="'USD'"
+  *ngIf="supermarkets"
+  [data]="supermarkets"
+  [datarevenues]="supermarketrevenues"
+  [title]="'Siêu thị'"
 ></app-chart-statistic>

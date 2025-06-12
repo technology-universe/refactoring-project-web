@@ -9,8 +9,11 @@ import { ToastrService } from 'ngx-toastr';
 import { UIChart } from 'primeng/chart';
 import { Dropdown } from 'primeng/dropdown';
 import { Listbox } from 'primeng/listbox';
-import { map } from 'rxjs/operators';
+import { map, min } from 'rxjs/operators';
 import annotationPlugin from 'chartjs-plugin-annotation';
+import { PredictionModel } from '../Shared/Model/Prediction.Model';
+import { Title } from '@angular/platform-browser';
+import { RpaTrendingService } from '../Shared/Services/rpa-trending.service';
 
 @Component({
   selector: 'app-chart-statistic',
@@ -24,23 +27,28 @@ export class ChartStatisticComponent implements OnInit {
   @ViewChild(Dropdown) dropdown: Dropdown;
   @ViewChild(Listbox) listbox: Listbox;
 
-  @Input() unitText: string;
-  @Input() set planReportId(value: PlanModel) {
-    this._planReportId = value;
-    this.reportConfigs = [];
-    this.reportConfig = undefined;
-    this.targetConfigs = [];
-    this.targetConfig = undefined;
-    this.times = [];
-    this.data = [];
-    this.generateChartData();
-    this.chart?.refresh();
-    this._loadTime(value?.id);
-  }
-  get planReportId() {
-    return this._planReportId;
-  }
+  @Input() title: string;
 
+  @Input() set datarevenues(value: PredictionModel[]) {
+    this._datarevenues = value;
+    this.rebuildChartsIfReady();
+  }
+  get datarevenues() {
+    return this._datarevenues;
+  }
+  @Input() set data(value: PredictionModel[]) {
+    this._data = value;
+    this.rebuildChartsIfReady();
+  }
+  get data() {
+    return this._data;
+  }
+private rebuildChartsIfReady() {
+  if (this._data && this._datarevenues) {
+    this.prepareCharts(this._data, this._datarevenues);
+    this.chart?.refresh();          // vẽ lại
+  }
+}
   //#endregion
 
   //#region Constant
@@ -49,18 +57,12 @@ export class ChartStatisticComponent implements OnInit {
 
   //#region Variable
 
-  private _planReportId: PlanModel;
-
-  times: TimeModel[] = [];
-
-  targetConfigs = [];
-  targetConfig: any;
-
-  reportConfigs: any[] = [];
-  reportConfig: any;
-
-  basicOptions: ChartOptions & { [key: string]: any };
-  data: any[] = [];
+  private _data: PredictionModel[]| null = null;;
+  private _datarevenues: PredictionModel[]| null = null;;
+  chartNumberData: any;      // dữ liệu cho biểu đồ cột (Number)
+  chartRevenueData: any;     // dữ liệu cho biểu đồ đường (Revenue)
+  chartNumberOpts: any;
+  chartRevenueOpts: any;
 
   //#endregion
 
@@ -68,7 +70,8 @@ export class ChartStatisticComponent implements OnInit {
 
   constructor(
     private _toastrService: ToastrService,
-    private _valueTargetService: ValueTargetService
+    private _valueTargetService: ValueTargetService,
+    private _rpaTrendingService: RpaTrendingService
   ) {}
 
   //#endregion
@@ -76,320 +79,147 @@ export class ChartStatisticComponent implements OnInit {
   //#region Lifecycle Hook
 
   ngOnInit(): void {
-    const redLine =
-      this.unitText === '%'
-        ? {
-            drawTime: 'afterDraw',
-            id: 'a-line-1',
-            type: 'line',
-            mode: 'horizontal',
-            scaleID: 'y-axis-0',
-            value: '100',
-            borderColor: 'red',
-            borderWidth: 2,
-            borderDash: [10, 10],
-          }
-        : {};
-    this.basicOptions = {
-      responsive: false,
-      maintainAspectRatio: false,
-      elements: {
-        line: {
-          tension: 0,
-        },
-      },
-      legend: {
-        labels: {
-          fontColor: '#495057',
-        },
-      },
-      scales: {
-        xAxes: [
-          {
-            ticks: {
-              fontColor: '#495057',
-            },
-          },
-        ],
-        yAxes: [
-          {
-            ticks: {
-              fontColor: '#495057',
-              beginAtZero: true,
-            },
-          },
-        ],
-      },
-      title: {
-        text: `Đơn vị (${this.unitText ?? ''})`,
-        display: true,
-        position: 'left',
-      },
-      tooltips: {
-        callbacks: {
-          label: function (tooltipItem: ChartTooltipItem, data: ChartData) {
-            return tooltipItem.value;
-          },
-        },
-      },
-      plugins: { annotation: annotationPlugin },
-      annotation: {
-        drawTime: 'afterDatasetsDraw',
-        events: ['click'],
-        dblClickSpeed: 350,
-        annotations: [redLine],
-      },
-      // spanGaps: true,
-    };
-    this.generateChartData();
+    this.prepareCharts(this._data, this._datarevenues);
   }
+  prepareCharts(raw1: any[], raw2: any[]){
+  // ép chuỗi -> số, và nhóm theo model
+  const byModel1 = raw1.reduce((acc, cur) => {
+    const modelKey = cur.model;                         // 'Number' | 'Revenue'
+    const val = Number(cur.predictedValue);             // ép chuỗi sang số
 
-  //#endregion
+    acc[modelKey] = acc[modelKey] || [];
+    acc[modelKey].push({ ...cur, predictedValue: val });
+    return acc;
+  }, {} as Record<string, any[]>);
 
-  //#region Event
+  // ép chuỗi -> số, và nhóm theo model
+  const byModel2 = raw2.reduce((acc, cur) => {
+    const modelKey = cur.model;                         // 'Number' | 'Revenue'
+    const val = Number(cur.predictedValue);             // ép chuỗi sang số
 
-  handleTargetChange($event) {
-    this.refreshChartData();
-  }
+    acc[modelKey] = acc[modelKey] || [];
+    acc[modelKey].push({ ...cur, predictedValue: val });
+    return acc;
+  }, {} as Record<string, any[]>);
 
-  handleSelectTime($event) {
-    this.refreshChartData();
-  }
+  const numberData   = (byModel1.Number   ?? []).sort((a, b) => +a.year - +b.year);
+  const revenueData  = (byModel2.Revenue  ?? []).sort((a, b) => +a.year - +b.year);
+  // === TẠO BIỂU ĐỒ CỘT (Number) ===
+  this.chartNumberData = this.buildDataset(numberData, {
+    actualColor: '#22c55e',
+    forecastColor: '#f97316',
+    labelActual: 'Số DN (thực tế)',
+    labelFcst: 'Số DN (dự báo)'
+  });
 
-  //#endregion
+  // === TẠO BIỂU ĐỒ ĐƯỜNG (Revenue) ===
+  this.chartRevenueData = this.buildDataset(revenueData, {
+    type: 'line',
+    actualColor: '#3b82f6',
+    forecastColor: '#f97316',
+    labelActual: 'Doanh thu (thực tế)',
+    labelFcst: 'Doanh thu (dự báo)',
+    bgActual  : 'rgba(59,130,246,0.1)',
+    bgFcst    : 'rgba(251,146,60,0.1)'
+  });
 
-  //#region Data
+  // Option chung cho cả hai
+  this.chartNumberOpts = this.baseOpts('Số lượng DN');
+  this.chartRevenueOpts = this.baseOpts('Tỷ VNĐ');
+}
 
-  private _loadTime(planId) {
-    if (!planId) return;
-
-    this._valueTargetService.getTimeList(planId).subscribe(
-      async (res: ApiReturnModel) => {
-        if (res.code == 0) {
-          this.times = res.data.filter((x) => x.show == '1') as TimeModel[];
-
-          const config = this.reportConfigs.find(
-            (config) => config.key === this.planReportId.reportId
-          );
-          if (!config) return;
-
-          for (const time of this.times) {
-            const result = await this._loadTarget(planId, time, config);
-            this.data = [...this.data, ...result];
-          }
-
-          this.refreshChartData();
-        } else {
-          this._toastrService.error(res.message);
-        }
+/* ---------- Helpers ---------- */
+buildDataset(arr, cfg) {
+  const years  = arr.map(x => x.year);
+  const actual = arr.map(x => x.isPrediction ? null : x.predictedValue);
+  const fcst   = arr.map(x => x.isPrediction ? x.predictedValue : null);
+  return {
+    labels: years,
+    datasets: [
+      {
+        label: cfg.labelActual,
+        data: actual,
+        type: cfg.type ?? 'bar',
+        backgroundColor: cfg.actualColor,
+        borderColor: cfg.actualColor,
+        fill: cfg.type === 'line',
+        spanGaps: true,
+        ...(cfg.bgActual && { backgroundColor: cfg.bgActual })
       },
-      (error) => {
-        this._toastrService.error(error.message);
+      {
+        label: cfg.labelFcst,
+        data: fcst,
+        type: cfg.type ?? 'bar',
+        backgroundColor: cfg.forecastColor,
+        borderColor: cfg.forecastColor,
+        borderDash: [6, 6],
+        fill: cfg.type === 'line',
+        spanGaps: true,
+        ...(cfg.bgFcst && { backgroundColor: cfg.bgFcst })
       }
-    );
-  }
+    ]
+  };
+}
 
-  private _loadTarget(planId, time, config) {
-    const timeId = time?.id;
-    if (!planId || !timeId) return;
-
-    return this._valueTargetService
-      .getTargetList(planId, timeId)
-      .pipe(
-        map((res: ApiReturnModel) => {
-          this.targetConfigs = res.data as TargetModel[];
-          this.targetConfig = this.targetConfigs?.[0];
-          const targetConfig = this.targetConfigs?.map((item) => {
-            return {
-              target: item,
-              time: time,
-              data: config.datasets?.map((dataset) => ({
-                key: dataset.key,
-                value: Number(item?.[dataset.key]),
-              })),
-            };
-          });
-          return targetConfig;
-        })
-      )
-      .toPromise();
-  }
-
-  //#endregion
-
-  //#region Method
-
-  getTimeList() {
-    const result = this.data
-      ?.filter((item) => item.target.id === this.targetConfig?.id)
-      ?.map((item) => item.time);
-    return result;
-  }
-
-  refreshChartData() {
-    const statisticData = this.data.filter(
-      (item) =>
-        this.times.some((time) => time === item.time) &&
-        item.target.id === this.targetConfig?.id
-    );
-    this.reportConfig = this.reportConfigs.find(
-      (reportConfig) => reportConfig.key === this.planReportId?.reportId
-    );
-
-    this.reportConfig.labels = statisticData?.map((item) => item?.time?.name);
-    this.reportConfig.datasets.forEach((dataset) => {
-      const flatData = statisticData
-        ?.map((statisticItem) => statisticItem.data)
-        ?.reduce((acc, cur) => [...acc, ...cur], []);
-      const data = flatData
-        ?.filter((data) => data.key === dataset.key)
-        ?.map((data) => data.value);
-      dataset.data = data;
-    });
-
-    this.chart?.refresh();
-  }
-
-  generateChartData() {
-    this.reportConfigs = [
-      {
-        key: '1',
-        labels: [],
-        datasets: [
-          {
-            key: 'compare1',
-            label: 'Tháng hiện tại so với tháng trước của năm báo cáo',
-            data: [],
-            fill: false,
-            backgroundColor: '#42A5F5',
-            // borderColor: '#42A5F5',
-          },
-          {
-            key: 'compare2',
-            label: 'Tháng hiện tại so với tháng cùng kỳ năm trước',
-            data: [],
-            fill: false,
-            backgroundColor: '#FFA726',
-            // borderColor: '#FFA726',
-          },
-          {
-            key: 'compare3',
-            label: 'Lũy kế đến tháng hiện tại so với lũy kế cùng kỳ năm trước',
-            data: [],
-            fill: false,
-            backgroundColor: '#00bb7e',
-            // borderColor: '#00bb7e',
-          },
-        ],
+baseOpts(yLabel: string) {
+  return {
+    responsive: true,
+    plugins: {
+      title: {
+        display: true,
+        text: `Đơn vị: ${yLabel}`,   // ← hiện ngay trên chart
+        font: { size: 14 }
       },
-      {
-        key: '2',
-        labels: [],
-        datasets: [
-          {
-            key: 'compare1Amount',
-            label: 'Ước tính tháng báo cáo so với thực hiện tháng trước',
-            data: [],
-            fill: false,
-            backgroundColor: '#42A5F5',
-            // borderColor: '#42A5F5',
-          },
-          {
-            key: 'compare2Amount',
-            label:
-              'Ước tính tháng báo cáo so với thực hiện tháng cùng kỳ năm trước',
-            data: [],
-            fill: false,
-            backgroundColor: '#FFA726',
-            // borderColor: '#FFA726',
-          },
-          {
-            key: 'compare3Amount',
-            label:
-              'Lũy kế đến cuối tháng báo cáo so với cộng dồn cùng kỳ năm trước',
-            data: [],
-            fill: false,
-            backgroundColor: '#00bb7e',
-            // borderColor: '#00bb7e',
-          },
-        ],
-      },
-      {
-        key: '4',
-        labels: [],
-        datasets: [
-          {
-            key: 'data1Value',
-            label: 'Thực hiện tháng trước',
-            data: [],
-            fill: false,
-            backgroundColor: '#42A5F5',
-            // borderColor: '#42A5F5',
-          },
-          {
-            key: 'data2Value',
-            label: 'Ước tính tháng báo cáo',
-            data: [],
-            fill: false,
-            backgroundColor: '#FFA726',
-            // borderColor: '#FFA726',
-          },
-          // {
-          //   key: 'compare1',
-          //   label: 'Ước tính tháng báo cáo so với thực hiện tháng trước',
-          //   data: [],
-          //   fill: false,
-          //   borderColor: '#42A5F5',
-          // },
-          // {
-          //   key: 'compare2',
-          //   label:
-          //     'Ước tính tháng báo cáo so với thực hiện tháng cùng kỳ năm trước',
-          //   data: [],
-          //   fill: false,
-          //   borderColor: '#FFA726',
-          // },
-          // {
-          //   key: 'compare3',
-          //   label:
-          //     'Cộng dồn từ đầu năm đến cuối tháng báo cáo so với cùng kỳ năm trước',
-          //   data: [],
-          //   fill: false,
-          //   borderColor: '#00bb7e',
-          // },
-        ],
-      },
-      {
-        key: '7',
-        labels: [],
-        datasets: [
-          {
-            key: 'compare1',
-            label: 'Kim ngạch USD',
-            data: [],
-            fill: false,
-            backgroundColor: '#42A5F5',
-          },
-        ],
-      },
-      {
-        key: '8',
-        labels: [],
-        datasets: [
-          {
-            key: 'compare1',
-            label: 'Kim ngạch USD',
-            data: [],
-            fill: false,
-            backgroundColor: '#42A5F5',
-          },
-        ],
-      },
-    ];
-    this.reportConfig = this.reportConfigs.find(
-      (reportConfig) => reportConfig.key === this.planReportId?.reportId
-    );
-  }
+      legend: { display: true }
+    },
+    scales: {
+      y: { beginAtZero: true, min: 0, title: { display: false } },
+      x: { title: { display: true, text: 'Năm' } }
+    }
+  };
+}
+  onPredict(flag: string) {
 
-  //#endregion
+  const objClassName = this.title?.toLowerCase();
+  const codeMap1 = {
+    'chợ': 'Market',
+    'siêu thị': 'Supermarket',
+    'cửa hàng xăng dầu': 'PetrolStation'
+
+    // mở rộng nếu có thêm
+  };
+  const codeMap2 = {
+    'chợ': 'MarketRevenue',
+    'siêu thị': 'SupermarketRevenue',
+    'cửa hàng xăng dầu': 'PetrolStationTotalCons'
+
+    // mở rộng nếu có thêm
+  };
+  const classCode = flag === 'Number' ? codeMap1[objClassName] : codeMap2[objClassName];
+  if (!classCode) {
+    this._toastrService.warning('Không xác định được lớp dữ liệu!');
+    return;
+  }
+  const model = new PredictionModel;
+  model.objclassCode = classCode;
+  model.year = '2020';
+  model.period = '10';
+  this._rpaTrendingService.predict(model).subscribe((res : ApiReturnModel)=> {
+    if (res.code === 0) {
+      this._toastrService.success(`Đã dự đoán lại dữ liệu cho ${objClassName}`);
+      // Gọi reload data nếu cần
+      if(flag === 'Number'){
+        this._data = res.data as PredictionModel[];
+        this.prepareCharts(this.data, this.datarevenues);
+      }else{
+        this._datarevenues = res.data as PredictionModel[];
+        this.prepareCharts(this.data, this.datarevenues);
+      }
+    } else {
+      this._toastrService.error(res.message);
+    }
+  });
+}
+
+
 }
