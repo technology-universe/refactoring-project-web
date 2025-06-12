@@ -285,10 +285,10 @@ export class DigitizedRecordsComponent implements OnInit {
                 layerGroup.show === undefined || layerGroup.show === '1'
             );
             for (const group of layerGroupData) {
-              group.childrend = group.childrend.filter(
+              group.children = group.children.filter(
                 (layer) => layer?.status?.code === StatusType.Show
               );
-              group.childrend.sort((g1, g2) =>
+              group.children.sort((g1, g2) =>
                 g1.seqNumInGroup > g2.seqNumInGroup
                   ? 1
                   : g1.seqNumInGroup < g2.seqNumInGroup
@@ -298,7 +298,7 @@ export class DigitizedRecordsComponent implements OnInit {
             }
             const layers = [].concat.apply(
               [],
-              layerGroupData.map((group) => group.childrend)
+              layerGroupData.map((group) => group.children)
             );
 
             this._listLayers = layers.filter(

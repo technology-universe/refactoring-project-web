@@ -62,10 +62,10 @@ export class SearchWidgetComponent implements OnInit {
 
   @Input() set layerGroupData(value: LayerGroupModel[]) {
     this._layerGroupData = value?.map((group) => {
-      const validChildren = group.childrend.filter((layer) =>
+      const validChildren = group.children.filter((layer) =>
         this.checkPermission(layer, this._permissionType)
       );
-      return { ...group, childrend: validChildren };
+      return { ...group, children: validChildren };
     });
   }
   get layerGroupData() {

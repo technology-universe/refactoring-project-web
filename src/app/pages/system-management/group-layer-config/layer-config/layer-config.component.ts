@@ -280,7 +280,7 @@ export class LayerConfigComponent implements OnInit {
 
   async getShowLayerChild() {
     return (
-      this.selectedGroup?.childrend
+      this.selectedGroup?.children
         ?.filter((item) => {
           return (
             item?.status?.code == StatusType.Show &&
@@ -296,7 +296,7 @@ export class LayerConfigComponent implements OnInit {
 
   async getHideLayerChild() {
     return (
-      this.selectedGroup?.childrend
+      this.selectedGroup?.children
         ?.filter((item) => {
           return (
             item?.status?.code == StatusType.Hide &&

@@ -45,10 +45,10 @@ export class EditorWidgetComponent implements OnInit {
   }
   @Input() set layerGroupData(value: LayerGroupModel[]) {
     this._layerGroupData = value?.map((group) => {
-      const validChildren = group.childrend.filter((layer) =>
+      const validChildren = group.children.filter((layer) =>
         this._checkPermission(layer, PermissionType.create)
       );
-      return { ...group, childrend: validChildren };
+      return { ...group, children: validChildren };
     });
   }
   get layerGroupData() {

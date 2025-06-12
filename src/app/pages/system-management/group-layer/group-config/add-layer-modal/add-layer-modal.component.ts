@@ -90,7 +90,7 @@ export class AddLayerModalComponent implements OnInit {
       if (result.code == 0) {
         let listGroups = result.data as LayerGroupModel[];
         for (let grp of listGroups) {
-          if (!grp.isFolder) this.showingLayers = grp.childrend;
+          if (!grp.isFolder) this.showingLayers = grp.children;
         }
       } else {
         if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);

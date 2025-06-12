@@ -27,7 +27,7 @@
   </div>
 </div>
 <div *ngFor="let group of layerGroupData">
-  <div *ngIf="group.childrend && group.childrend.length > 0">
+  <div *ngIf="group.children && group.children.length > 0">
     <div *ngIf="group.isFolder">
       <div class="row cursor-pointer" (click)="group.isOpen = !group.isOpen">
         <div class="col-1 p-0">
@@ -49,7 +49,7 @@
         </div>
       </div>
       <div
-        *ngFor="let layer of group.childrend"
+        *ngFor="let layer of group.children"
         class="row align-items-center ml-4"
         [hidden]="!group.isOpen"
       >
@@ -89,7 +89,7 @@
     </div>
     <div *ngIf="!group.isFolder">
       <div
-        *ngFor="let layer of group.childrend"
+        *ngFor="let layer of group.children"
         class="row align-items-center"
         [hidden]="!group.isOpen"
       >

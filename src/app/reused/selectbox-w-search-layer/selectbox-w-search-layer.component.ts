@@ -24,11 +24,11 @@ export class SelectboxWSearchLayerComponent implements OnInit {
     if (!value?.length) return;
 
     this._groupLayers = value?.filter(
-      (groupLayer) => groupLayer?.childrend?.length > 0
+      (groupLayer) => groupLayer?.children?.length > 0
     );
 
     this._layers = [].concat(
-      ...value?.map((groupLayer) => groupLayer.childrend)
+      ...value?.map((groupLayer) => groupLayer.children)
     );
   }
   get groupLayers(): LayerGroupModel[] {

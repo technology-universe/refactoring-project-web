@@ -226,7 +226,7 @@ export class GroupConfigComponent {
   subscribeForSelectionGroup(group: LayerGroupModel) {
     this.selectedGroup = group;
     this.page = 1;
-    this.groupLayers = this.selectedGroup.childrend;
+    this.groupLayers = this.selectedGroup.children;
     if (!this.groupLayers) return;
 
     this.groupLayers.sort((g1, g2) =>

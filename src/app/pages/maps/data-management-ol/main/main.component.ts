@@ -2614,10 +2614,10 @@ export class MainComponent implements AfterViewInit {
                 layerGroup.show === undefined || layerGroup.show === '1'
             );
             for (const group of this.layerGroupData) {
-              group.childrend = group.childrend.filter(
+              group.children = group.children.filter(
                 (layer) => layer?.status?.code === StatusType.Show
               );
-              group.childrend.sort((g1, g2) =>
+              group.children.sort((g1, g2) =>
                 g1.seqNumInGroup > g2.seqNumInGroup
                   ? 1
                   : g1.seqNumInGroup < g2.seqNumInGroup
@@ -2627,7 +2627,7 @@ export class MainComponent implements AfterViewInit {
             }
             const layers = [].concat.apply(
               [],
-              this.layerGroupData.map((group) => group.childrend)
+              this.layerGroupData.map((group) => group.children)
             );
             this._getListLayer(layers);
           } else {

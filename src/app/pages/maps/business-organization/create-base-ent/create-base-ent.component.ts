@@ -222,7 +222,7 @@ export class CreateBaseEntComponent implements OnInit {
                     layerGroup.show === undefined ||
                     layerGroup.show === StatusType.Show
                 )
-                ?.map((group) => group.childrend)
+                ?.map((group) => group.children)
             );
           } else {
             if (!this._authService.checkInvalidResponse(result))
