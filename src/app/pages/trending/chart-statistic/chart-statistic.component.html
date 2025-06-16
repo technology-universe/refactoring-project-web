@@ -12,7 +12,7 @@
           <span *ngSwitchDefault>📊</span>
         </ng-container>
       </span>
-      <h2 class="text-xl font-bold">Dự đoán thông tin {{ title?.toLowerCase() }} theo năm</h2>
+      <h2 class="text-xl font-bold">Dự đoán thông tin {{ title?.toLowerCase() }} theo năm (thực hiện vào: {{ lastedDate }})</h2>
     </div>
   </div>
   <!-- Hai nút -->
@@ -35,7 +35,7 @@
   <div class="row">
     <!-- Biểu đồ cột -->
     <div class="col-6 pl-3">
-      <h3 class="text-base font-semibold mb-2">📊 Số lượng {{ title?.toLowerCase() }}</h3>
+      <h3 class="text-base font-semibold mb-2">📊 Số lượng lũy kế {{ title?.toLowerCase() }}</h3>
       <p-chart
         type="bar"
         [data]="chartNumberData"
@@ -46,9 +46,9 @@
 
     <!-- Biểu đồ đường -->
     <div class="col-6 pl-3">
-      <h3 class="text-base font-semibold mb-2">💰 Doanh thu {{ title }}</h3>
+      <h3 class="text-base font-semibold mb-2">💰 Doanh thu lũy kế {{ title }}</h3>
       <p-chart
-        type="line"
+        type="bar"
         [data]="chartRevenueData"
         [options]="chartRevenueOpts"
         height="350"
