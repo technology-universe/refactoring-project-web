@@ -222,9 +222,6 @@ export class DetailComponent implements OnInit {
         },
         (error) => {
           this.toast.error(error.message);
-        },
-        () => {
-          this.changeUrl();
         }
       );
   }
@@ -240,7 +237,9 @@ export class DetailComponent implements OnInit {
             enterpriseId: this.enterpriseId,
           };
           this.display = true;
-          const baseEnt = this.listBaseEnt?.find((baseEnt) => baseEnt.id === id);
+          const baseEnt = this.listBaseEnt?.find(
+            (baseEnt) => baseEnt.id === id
+          );
           if (baseEnt) this.listBaseEntSelected = [baseEnt];
         } else {
           if (!this.authService.checkInvalidResponse(result))
@@ -314,15 +313,6 @@ export class DetailComponent implements OnInit {
     this._loadData();
   }
 
-  changeUrl() {
-    this.basicService.setParamsURL({
-      page: this.page,
-      sort: this.sortOrder,
-      sortBy: this.sortBy,
-      searchKey: this.searchKey,
-    });
-  }
-
   parseStyle(
     jsonStr: string
   ): { textColor: string; backgroundColor: string } | null {
@@ -334,8 +324,15 @@ export class DetailComponent implements OnInit {
   }
 
   back() {
-    // this.routerService.navigate(['category/shared/9'], { queryParams: {} });
-    this._location.back();
+    this.routerService.navigate(['data-management/business-organization'], {
+      queryParams: {
+        page: this.page,
+        sort: this.sortOrder,
+        sortBy: this.sortBy,
+        searchKey: this.searchKey,
+      },
+    });
+    // this._location.back();
   }
 
   //#endregion
