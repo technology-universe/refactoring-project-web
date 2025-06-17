@@ -51,14 +51,18 @@
             ></selectbox-menu-objclass>
           </div>
         </th>
-        
+
         <th *ngIf="i > 1" class="text-center custom-header">
           {{ col.header }}
           <div class="header-content">
             <p-checkbox
               *ngIf="col.type === 'checkbox'"
               binary="true"
-              [disabled]="!groupPermissionId || tt.filteredNodes?.length === 0"
+              [disabled]="
+                !groupPermissionId ||
+                tt.filteredNodes?.length === 0 ||
+                isDisableCheckAllPermission(col.disabled, tt)
+              "
               [ngModel]="checkAll[col.field]"
               (ngModelChange)="
                 handleCheckAllPermission($event, col.field, col.disabled, tt)

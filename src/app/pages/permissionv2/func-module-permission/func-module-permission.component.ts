@@ -640,6 +640,29 @@ export class FuncModulePermissionComponent implements OnInit {
     this.Perm_listPermissionByGroup = [];
     this.Perm_listPermissionByDomain = [];
     this.Perm_allPermission = [];
+    this.listChangedPermissionObjClass = [];
+    this._checkAll = {
+      [PermissionType.AllowView]: 0,
+      [PermissionType.AllowCreate]: 0,
+      [PermissionType.AllowUpdate]: 0,
+      [PermissionType.AllowDelete]: 0,
+    };
+  }
+
+  isDisableCheckAllPermission(disabledField: string, tt: TreeTable) {
+    const listNode = (tt.filteredNodes ??
+      tt.value) as TreeNode<ObjClassModel>[];
+
+    const isDisable = listNode?.every((node) => {
+      const isDisableParent = node.data[disabledField];
+      const listChildNode = node.children;
+      const isDisableChildren = !listChildNode
+        ? true
+        : listChildNode?.every((childNode) => childNode.data[disabledField]);
+
+      return isDisableParent && isDisableChildren;
+    });
+    return isDisable;
   }
 
   //#endregion
