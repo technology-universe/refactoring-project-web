@@ -151,8 +151,7 @@ export class FuncModulePermissionComponent implements OnInit {
   categoryFuncModules: string[] = [FuncModuleCode.FMCCA, FuncModuleCode.FMITCA];
   allFuncModules: string[] = [];
   selectedFuncModuleCode: string = '';
-  selectboxFuncModuleTitle: string =
-    'Quản trị hệ thống';
+  selectboxFuncModuleTitle: string = 'Quản trị hệ thống';
   listChangedPermissionObjClass = [];
 
   menuId: string = '9edd3f92-9028-4e72-87a7-1d2d415ca76a';
@@ -217,7 +216,7 @@ export class FuncModulePermissionComponent implements OnInit {
   //#region Event
 
   handleSelectFuncModule(data: any, tt: TreeTable) {
-    this.menuId = data?.id; 
+    this.menuId = data?.id;
 
     this._loadObjClass(this.menuId);
 
@@ -332,30 +331,28 @@ export class FuncModulePermissionComponent implements OnInit {
   //#region Data
 
   private _loadObjClass(id: string) {
-    this._permService
-      .OC_getListV2ByMenuId(id)
-      .subscribe(
-        (rs) => {
-          let result = rs as ApiReturnModel;
-          if (result.code == 0) {
-            this.listObjClass = result.data as ObjClassModel[];
-            this.listObjClassNode = this.convertToTreeNode(this.listObjClass);
-            if (this.searchKey) {
-              this._loadChildObjClass(this.searchKey);
-            }
-            this.mergePermissionToTreeNode(
-              this.listObjClass,
-              this.Perm_listPermissionByGroup
-            );
-          } else {
-            if (!this._authService.checkInvalidResponse(result))
-              this._toastrService.error(result.message);
+    this._permService.OC_getListV2ByMenuId(id).subscribe(
+      (rs) => {
+        let result = rs as ApiReturnModel;
+        if (result.code == 0) {
+          this.listObjClass = result.data as ObjClassModel[];
+          this.listObjClassNode = this.convertToTreeNode(this.listObjClass);
+          if (this.searchKey) {
+            this._loadChildObjClass(this.searchKey);
           }
-        },
-        (error) => {
-          this._toastrService.error(error.message);
+          this.mergePermissionToTreeNode(
+            this.listObjClass,
+            this.Perm_listPermissionByGroup
+          );
+        } else {
+          if (!this._authService.checkInvalidResponse(result))
+            this._toastrService.error(result.message);
         }
-      );
+      },
+      (error) => {
+        this._toastrService.error(error.message);
+      }
+    );
   }
 
   private _loadChildObjClass(searchKey: string) {
@@ -544,10 +541,18 @@ export class FuncModulePermissionComponent implements OnInit {
       const permission = listPermission?.find(
         (permission) => permission.objClass?.id === objClassId
       );
-      item.disableView = !permission?.[PermissionType.AllowView];
-      item.disableCreate = !permission?.[PermissionType.AllowCreate];
-      item.disableUpdate = !permission?.[PermissionType.AllowUpdate];
-      item.disableDelete = !permission?.[PermissionType.AllowDelete];
+      item.disableView =
+        !permission?.[PermissionType.AllowView] &&
+        this.selectedGroupPermission.type === 0;
+      item.disableCreate =
+        !permission?.[PermissionType.AllowCreate] &&
+        this.selectedGroupPermission.type === 0;
+      item.disableUpdate =
+        !permission?.[PermissionType.AllowUpdate] &&
+        this.selectedGroupPermission.type === 0;
+      item.disableDelete =
+        !permission?.[PermissionType.AllowDelete] &&
+        this.selectedGroupPermission.type === 0;
     });
   }
 
@@ -585,18 +590,21 @@ export class FuncModulePermissionComponent implements OnInit {
   }
 
   calculateTotalRecords(tt: TreeTable): number {
-    const listNodes = (tt.filteredNodes ?? tt.value) as TreeNode<ObjClassModel>[];
-  
+    const listNodes = (tt.filteredNodes ??
+      tt.value) as TreeNode<ObjClassModel>[];
+
     if (!listNodes || !Array.isArray(listNodes) || listNodes.length === 0) {
       return tt.totalRecords ?? 0;
     }
-  
+
     const sumWithInitial = listNodes.reduce((accumulator, node) => {
-      const childCount = node.children && Array.isArray(node.children) ? node.children.length : 0;
+      const childCount =
+        node.children && Array.isArray(node.children)
+          ? node.children.length
+          : 0;
       return accumulator + childCount;
-    }, listNodes.length); 
-    
-  
+    }, listNodes.length);
+
     return sumWithInitial ?? 0;
   }
 
