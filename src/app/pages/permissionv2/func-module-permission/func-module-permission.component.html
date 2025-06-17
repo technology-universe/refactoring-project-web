@@ -58,9 +58,11 @@
             <p-checkbox
               *ngIf="col.type === 'checkbox'"
               binary="true"
-              [disabled]="!groupPermissionId"
+              [disabled]="!groupPermissionId || tt.filteredNodes?.length === 0"
               [ngModel]="checkAll[col.field]"
-              (ngModelChange)="handleCheckAllPermission($event, col.field, col.disabled, tt)"
+              (ngModelChange)="
+                handleCheckAllPermission($event, col.field, col.disabled, tt)
+              "
             ></p-checkbox>
           </div>
         </th>
@@ -96,7 +98,9 @@
               binary="true"
               [disabled]="!groupPermissionId || rowData[col.disabled]"
               [ngModel]="rowData[col.field]"
-              (ngModelChange)="handleCheckPermission($event, col.field, rowNode.node)"
+              (ngModelChange)="
+                handleCheckPermission($event, col.field, rowNode.node)
+              "
             ></p-checkbox>
           </ng-container>
         </td>
