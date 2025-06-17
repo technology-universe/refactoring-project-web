@@ -157,6 +157,7 @@ export class ListComponent implements OnInit {
   //#region Data
 
   private _loadObjFields() {
+    if (!this.objClassCode) return;
     return this._extendedDataService
       .getListObjFieldsOfCode(this.objClassCode)
       .pipe(
@@ -176,6 +177,7 @@ export class ListComponent implements OnInit {
   }
 
   private _loadData() {
+    if (!this.objClassCode) return;
     return this._extendedDataService
       .getListPagingByQueryParams(
         this.objClassCode,
@@ -201,6 +203,7 @@ export class ListComponent implements OnInit {
   }
 
   private _submitDelete(id: string) {
+    if (!this.objClassCode || !id) return;
     this._extendedDataService.deleteData(this.objClassCode, id).subscribe(
       (rs) => {
         const result = rs as ApiReturnModel;
