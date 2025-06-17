@@ -231,7 +231,7 @@ export class PopupEditorComponent implements OnInit, AfterViewChecked {
                 if (result.code == 0) {
                     this.layerFields = result.data as LayerFieldsModel[];
                     // check allow share
-                    this.layerFields = result.data.filter(item => item.allowShare === 1);
+                    // this.layerFields = result.data.filter(item => item.allowShare === 1);
                     this.filterNotInputFields();
                 } else {
                     this.toast.error(result.message);
