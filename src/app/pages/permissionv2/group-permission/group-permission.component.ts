@@ -104,7 +104,11 @@ export class GroupPermissionComponent implements OnInit {
 
   getList() {
     this.permService
-      .GP_getListBySuperAdmin(this.searchKey, this.domainId, this.selectedType.code.toString())
+      .GP_getListBySuperAdmin(
+        this.searchKey,
+        this.domainId,
+        this.selectedType.code.toString()
+      )
       .subscribe(
         (rs) => {
           let result = rs as ApiReturnModel;
@@ -151,11 +155,15 @@ export class GroupPermissionComponent implements OnInit {
   handleChangeProvince($event: any) {
     this.domainId = $event.id;
     this.provinceName = $event.name;
+    this.selectedData = undefined;
+    this.selectedGroupPermissionId = undefined;
     this.onSelectProvince.emit($event);
     this.getList();
   }
 
   handleChangeType($event: any) {
+    this.selectedData = undefined;
+    this.selectedGroupPermissionId = undefined;
     this.onSelectType.emit($event);
     this.getList();
   }

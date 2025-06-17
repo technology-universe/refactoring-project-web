@@ -27,11 +27,13 @@ export class MainComponent implements OnInit {
   onSelectProvince(selectedProvince: any) {
     this.selectedProvince = selectedProvince;
     this.domainId = selectedProvince?.id;
+    this.onDeleteGroupPermission();
   }
 
   onSelectType(selectedType: any) {
     this.selectedType = selectedType;
     this.selectedTypeCode = selectedType?.code;
+    this.onDeleteGroupPermission();
   }
 
   onDeleteGroupPermission() {
