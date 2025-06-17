@@ -3,7 +3,7 @@
   width: 100%;
   min-width: 200px;
   position: relative;
-  z-index: 10; 
+  z-index: 10;
 }
 
 .select-wrapper {
@@ -60,13 +60,16 @@
   width: 100%;
   background: white;
   z-index: 9999;
-  max-height: 300px;
-  overflow-y: auto;
   border: 1px solid #ced4da;
   box-shadow: 0 2px 4px rgba(0, 0, 0, 0.15);
 
   &.open {
     display: block;
+  }
+
+  ul {
+    max-height: 250px;
+    overflow-y: auto;
   }
 }
 
