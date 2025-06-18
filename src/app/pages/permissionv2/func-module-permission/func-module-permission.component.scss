@@ -1,11 +1,14 @@
-td,
-td * {
-  word-break: break-word;
-}
-::ng-deep .p-treetable .p-treetable-scrollable-header,
-::ng-deep .p-treetable .p-treetable-scrollable-wrapper {
-  // overflow: visible !important;
-  position: relative; 
-  
-  z-index: auto;
+#functionPermissionContainer {
+  td,
+  td * {
+    word-break: break-word;
+  }
+  ::ng-deep .p-treetable .p-treetable-scrollable-header {
+    overflow: visible !important;
+  }
+
+  ::ng-deep .p-treetable .p-treetable-scrollable-wrapper {
+    position: relative;
+    z-index: auto;
+  }
 }
