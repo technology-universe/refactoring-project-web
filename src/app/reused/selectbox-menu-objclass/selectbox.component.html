@@ -3,7 +3,12 @@
   clickOutside
   (clickOutside)="isOpen = false"
 >
-  <div #dropdownMenuButton class="custom-dropdown" [class.open]="isOpen" (click)="toggleDropdown()">
+  <div
+    #dropdownMenuButton
+    class="custom-dropdown"
+    [class.open]="isOpen"
+    (click)="toggleDropdown()"
+  >
     <div class="selected-value" *ngIf="selectedItem">
       {{ selectedItem.name }}
     </div>
@@ -30,7 +35,7 @@
     </div>
     <ul class="tree-menu">
       <ng-container *ngFor="let item of filteredData">
-        <li class="tree-item">
+        <li class="tree-item" *ngIf="!isHide(item)">
           <div
             class="tree-node"
             (click)="toggleNode(item); $event.stopPropagation()"
@@ -55,7 +60,7 @@
             [class.expanded]="item.expanded"
           >
             <ng-container *ngFor="let child of item.children">
-              <li class="tree-item">
+              <li class="tree-item" *ngIf="!isHide(child)">
                 <div
                   class="tree-node"
                   (click)="selectItem(child); $event.stopPropagation()"

@@ -9,21 +9,25 @@ import {
   HostListener,
   ViewChild,
   ElementRef,
+  ChangeDetectionStrategy,
 } from '@angular/core';
 
 @Component({
   selector: 'selectbox-menu-objclass',
   templateUrl: './selectbox.component.html',
   styleUrls: ['./selectbox.component.scss'],
+  changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class SelectboxMenuObjclassComponent implements OnInit, OnChanges {
   @ViewChild('dropdownMenu', { static: false }) dropdownMenu!: ElementRef;
-  @ViewChild('dropdownMenuButton', { static: false }) dropdownMenuButton!: ElementRef;
+  @ViewChild('dropdownMenuButton', { static: false })
+  dropdownMenuButton!: ElementRef;
 
   @HostListener('document:click', ['$event'])
   onDocumentClick(event: MouseEvent) {
     const target = event.target as HTMLElement;
-    const dropdownToggle = this.dropdownMenuButton?.nativeElement.contains(target);
+    const dropdownToggle =
+      this.dropdownMenuButton?.nativeElement.contains(target);
     const dropdownMenu = this.dropdownMenu?.nativeElement.contains(target);
 
     // Nếu nhấp ngoài dropdown và modal, đóng dropdown
@@ -33,6 +37,7 @@ export class SelectboxMenuObjclassComponent implements OnInit, OnChanges {
   }
 
   @Input() data: any;
+  @Input() validData: any[];
   @Input() title: string = 'Chọn Menu';
   @Input() selectedId: string = '';
   @Output() onSelect = new EventEmitter<any>();
@@ -142,5 +147,10 @@ export class SelectboxMenuObjclassComponent implements OnInit, OnChanges {
       this.selectedItem =
         this.flattenedData.find((item) => item.id === this.selectedId) || null;
     }
+  }
+
+  isHide(menu) {
+    const isHide = !this.validData?.some((item) => menu.id === item.id);
+    return isHide;
   }
 }

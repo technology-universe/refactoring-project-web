@@ -49,6 +49,7 @@
                 *ngIf="listFuncModules?.length > 0"
                 [selectedId]="menuId"
                 [data]="listFuncModules"
+                [validData]="listMenuPermission"
                 (onSelect)="handleSelectFuncModule($event, tt)"
               ></selectbox-menu-objclass>
             </div>

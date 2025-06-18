@@ -26,6 +26,7 @@ import {
   PermissionActionModel,
 } from '../shared/models/permission.model';
 import { PermissionService } from '../shared/services/permission.service';
+import { MainService } from '@app/core/services/main/main.service';
 
 @Component({
   selector: 'func-module-permission',
@@ -34,6 +35,10 @@ import { PermissionService } from '../shared/services/permission.service';
 })
 export class FuncModulePermissionComponent implements OnInit {
   //#region Input, Output
+
+  @ViewChild(CreatePermissionObjComponent)
+  createPermissionObjModal: CreatePermissionObjComponent;
+  @ViewChild(TreeTable) treeTable: TreeTable;
 
   @Input() selectedGroupPermission: GroupPermissionModel;
   @Input() set domainId(value: string) {
@@ -55,15 +60,14 @@ export class FuncModulePermissionComponent implements OnInit {
   @Input() set groupPermissionId(value: string) {
     this._groupPermissionId = value;
     this.refreshSelectPermission();
-    if (value) this._loadPermissionByGroup(value);
+    if (value) {
+      this._loadPermissionByGroup(value);
+      this._getListMenuByPermissionGroup(value);
+    }
   }
   get groupPermissionId(): string {
     return this._groupPermissionId;
   }
-
-  @ViewChild(CreatePermissionObjComponent)
-  createPermissionObjModal: CreatePermissionObjComponent;
-  @ViewChild(TreeTable) treeTable: TreeTable;
 
   //#endregion
 
@@ -147,6 +151,7 @@ export class FuncModulePermissionComponent implements OnInit {
   Perm_allPermission: _PermissionModel[] = [];
 
   // func modules
+  listMenuPermission: any[];
   listFuncModules: FuncModuleModel[] = [];
   categoryFuncModules: string[] = [FuncModuleCode.FMCCA, FuncModuleCode.FMITCA];
   allFuncModules: string[] = [];
@@ -154,7 +159,8 @@ export class FuncModulePermissionComponent implements OnInit {
   selectboxFuncModuleTitle: string = 'Quản trị hệ thống';
   listChangedPermissionObjClass = [];
 
-  menuId: string = '9edd3f92-9028-4e72-87a7-1d2d415ca76a';
+  // menuId: string = '9edd3f92-9028-4e72-87a7-1d2d415ca76a';
+  menuId: string = '';
 
   //#endregion
 
@@ -163,6 +169,7 @@ export class FuncModulePermissionComponent implements OnInit {
   constructor(
     private _authService: AuthService,
     private _permService: PermissionService,
+    private _mainService: MainService,
     private _toastrService: ToastrService,
     private _translateService: TranslateService,
     private _cdr: ChangeDetectorRef
@@ -331,6 +338,7 @@ export class FuncModulePermissionComponent implements OnInit {
   //#region Data
 
   private _loadObjClass(id: string) {
+    if (!id) return;
     this._permService.OC_getListV2ByMenuId(id).subscribe(
       (rs) => {
         let result = rs as ApiReturnModel;
@@ -467,6 +475,23 @@ export class FuncModulePermissionComponent implements OnInit {
           this.listChangedPermissionObjClass = [];
         }
       );
+  }
+
+  private _getListMenuByPermissionGroup(id) {
+    this._mainService.getListMenuByPermissionGroup(id).subscribe(
+      (rs) => {
+        let result = rs as ApiReturnModel;
+        if (result.code == 0) {
+          this.listMenuPermission = result.data.map((item) => item.menu);
+        } else {
+          if (!this._authService.checkInvalidResponse(result))
+            this._toastrService.error(result.message);
+        }
+      },
+      (error) => {
+        this._toastrService.error(error.message);
+      }
+    );
   }
 
   private _updateList(data: PermissionActionModel[]) {
