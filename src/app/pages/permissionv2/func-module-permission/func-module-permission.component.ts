@@ -554,19 +554,20 @@ export class FuncModulePermissionComponent implements OnInit {
         !permission?.[PermissionType.AllowDelete] &&
         this.selectedGroupPermission.type === 0;
     });
+    this.treeTable.sort({ field: 'allowView', order: -1 });
   }
 
-  mergePermissionToTreeNodeByDomainId(listObjClass, listPermission) {
-    listObjClass?.forEach((item) => {
-      const objClassId = item.id;
-      const permission = listPermission?.find(
-        (permission) => permission.objClass?.id === objClassId
-      );
-      Object.assign(item, this._DEFAULT_PERMISSION, permission);
-      item.permissionId = item.id;
-      item.id = objClassId;
-    });
-  }
+  // mergePermissionToTreeNodeByDomainId(listObjClass, listPermission) {
+  //   listObjClass?.forEach((item) => {
+  //     const objClassId = item.id;
+  //     const permission = listPermission?.find(
+  //       (permission) => permission.objClass?.id === objClassId
+  //     );
+  //     Object.assign(item, this._DEFAULT_PERMISSION, permission);
+  //     item.permissionId = item.id;
+  //     item.id = objClassId;
+  //   });
+  // }
 
   isCheckAllPermission(
     permissionType: PermissionType,
