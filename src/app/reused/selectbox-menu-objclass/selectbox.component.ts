@@ -1,11 +1,37 @@
-import { Component, Input, Output, EventEmitter, OnInit, OnChanges, SimpleChanges } from '@angular/core';
+import {
+  Component,
+  Input,
+  Output,
+  EventEmitter,
+  OnInit,
+  OnChanges,
+  SimpleChanges,
+  HostListener,
+  ViewChild,
+  ElementRef,
+} from '@angular/core';
 
 @Component({
   selector: 'selectbox-menu-objclass',
   templateUrl: './selectbox.component.html',
-  styleUrls: ['./selectbox.component.scss']
+  styleUrls: ['./selectbox.component.scss'],
 })
 export class SelectboxMenuObjclassComponent implements OnInit, OnChanges {
+  @ViewChild('dropdownMenu', { static: false }) dropdownMenu!: ElementRef;
+  @ViewChild('dropdownMenuButton', { static: false }) dropdownMenuButton!: ElementRef;
+
+  @HostListener('document:click', ['$event'])
+  onDocumentClick(event: MouseEvent) {
+    const target = event.target as HTMLElement;
+    const dropdownToggle = this.dropdownMenuButton?.nativeElement.contains(target);
+    const dropdownMenu = this.dropdownMenu?.nativeElement.contains(target);
+
+    // Nếu nhấp ngoài dropdown và modal, đóng dropdown
+    if (!dropdownToggle && !dropdownMenu) {
+      this.isOpen = false;
+    }
+  }
+
   @Input() data: any;
   @Input() title: string = 'Chọn Menu';
   @Input() selectedId: string = '';
@@ -38,11 +64,13 @@ export class SelectboxMenuObjclassComponent implements OnInit, OnChanges {
   }
 
   private prepareTreeData(nodes: any[], level: number = 0): any[] {
-    return nodes.map(node => ({
+    return nodes.map((node) => ({
       ...node,
       expanded: false,
       displayName: `${' '.repeat(level * 2)}${node.name}`,
-      children: node.children ? this.prepareTreeData(node.children, level + 1) : []
+      children: node.children
+        ? this.prepareTreeData(node.children, level + 1)
+        : [],
     }));
   }
 
@@ -61,7 +89,7 @@ export class SelectboxMenuObjclassComponent implements OnInit, OnChanges {
       const flatNode = {
         ...node,
         level,
-        displayName: `${' '.repeat(level * 2)}${node.name}`
+        displayName: `${' '.repeat(level * 2)}${node.name}`,
       };
       result.push(flatNode);
       if (node.children && node.children.length > 0) {
@@ -85,7 +113,7 @@ export class SelectboxMenuObjclassComponent implements OnInit, OnChanges {
           ...node,
           displayName: `${' '.repeat(level * 2)}${node.name}`,
           expanded: node.expanded || matched || filteredChildren.length > 0, // Preserve manual toggle state
-          children: filteredChildren
+          children: filteredChildren,
         });
       }
     }
@@ -111,7 +139,8 @@ export class SelectboxMenuObjclassComponent implements OnInit, OnChanges {
 
   selectDefault(): void {
     if (this.selectedId && this.flattenedData.length > 0) {
-      this.selectedItem = this.flattenedData.find(item => item.id === this.selectedId) || null;
+      this.selectedItem =
+        this.flattenedData.find((item) => item.id === this.selectedId) || null;
     }
   }
 }

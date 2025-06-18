@@ -1,5 +1,9 @@
-<div class="form-group select-wrapper" clickOutside (clickOutside)="isOpen = false">
-  <div class="custom-dropdown" [class.open]="isOpen" (click)="toggleDropdown()">
+<div
+  class="form-group select-wrapper"
+  clickOutside
+  (clickOutside)="isOpen = false"
+>
+  <div #dropdownMenuButton class="custom-dropdown" [class.open]="isOpen" (click)="toggleDropdown()">
     <div class="selected-value" *ngIf="selectedItem">
       {{ selectedItem.name }}
     </div>
@@ -7,10 +11,14 @@
       {{ title }}
     </div>
     <span class="select-icon">
-      <i class="pi" [class.pi-chevron-down]="!isOpen" [class.pi-chevron-up]="isOpen"></i>
+      <i
+        class="pi"
+        [class.pi-chevron-down]="!isOpen"
+        [class.pi-chevron-up]="isOpen"
+      ></i>
     </span>
   </div>
-  <div class="dropdown-menu pt-0" [class.open]="isOpen">
+  <div #dropdownMenu class="dropdown-menu pt-0" [class.open]="isOpen">
     <div class="dropdown-search">
       <input
         type="text"
@@ -23,16 +31,35 @@
     <ul class="tree-menu">
       <ng-container *ngFor="let item of filteredData">
         <li class="tree-item">
-          <div class="tree-node" (click)="toggleNode(item); $event.stopPropagation()">
-            <span class="toggle-icon" *ngIf="item.children && item.children.length > 0">
-              <i class="pi" [class.pi-chevron-right]="!item.expanded" [class.pi-chevron-down]="item.expanded"></i>
+          <div
+            class="tree-node"
+            (click)="toggleNode(item); $event.stopPropagation()"
+          >
+            <span
+              class="toggle-icon"
+              *ngIf="item.children && item.children.length > 0"
+            >
+              <i
+                class="pi"
+                [class.pi-chevron-right]="!item.expanded"
+                [class.pi-chevron-down]="item.expanded"
+              ></i>
             </span>
-            <span (click)="selectItem(item); $event.stopPropagation()">{{ item.name }}</span>
+            <span (click)="selectItem(item); $event.stopPropagation()">{{
+              item.name
+            }}</span>
           </div>
-          <ul class="tree-children" *ngIf="item.children && item.children.length > 0 && item.expanded" [class.expanded]="item.expanded">
+          <ul
+            class="tree-children"
+            *ngIf="item.children && item.children.length > 0 && item.expanded"
+            [class.expanded]="item.expanded"
+          >
             <ng-container *ngFor="let child of item.children">
               <li class="tree-item">
-                <div class="tree-node" (click)="selectItem(child); $event.stopPropagation()">
+                <div
+                  class="tree-node"
+                  (click)="selectItem(child); $event.stopPropagation()"
+                >
                   <span>{{ child.name }}</span>
                 </div>
               </li>
