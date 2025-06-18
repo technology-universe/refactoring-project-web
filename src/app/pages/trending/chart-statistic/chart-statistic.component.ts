@@ -42,7 +42,8 @@ export class ChartStatisticComponent implements OnInit {
   chartRevenueData: any;
   chartNumberOpts: any;
   chartRevenueOpts: any;
-  lastedDate: string;
+  lastedDate1: string;
+  lastedDate2: string;
 
   constructor(
     private _toastrService: ToastrService,
@@ -66,7 +67,7 @@ export class ChartStatisticComponent implements OnInit {
       .map(item => new Date(item.createdOn));
 
     if (predictionDates.length === 0) return null;
-
+    console.log(predictionDates);
     const latestDate = new Date(Math.max(...predictionDates.map(d => d.getTime())));
     return latestDate.toLocaleDateString('vi-VN'); // ví dụ: 16/06/2025
   }
@@ -90,7 +91,8 @@ export class ChartStatisticComponent implements OnInit {
 
     const numberData = (byModel1.Number ?? []).sort((a, b) => +a.year - +b.year);
     const revenueData = (byModel2.Revenue ?? []).sort((a, b) => +a.year - +b.year);
-    this.lastedDate = this.getLatestPredictionDate([...numberData, ...revenueData]) || '';
+    this.lastedDate1 = this.getLatestPredictionDate(numberData) || '';
+    this.lastedDate2 = this.getLatestPredictionDate(revenueData) || '';
 
     this.chartNumberData = this.buildDataset(numberData, {
       actualColor: '#22c55e',
