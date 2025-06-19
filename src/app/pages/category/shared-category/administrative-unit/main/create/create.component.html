@@ -52,16 +52,16 @@
                                             <span class="popup-content-title font-weight-bold">{{'category-province-name' | translate}}</span><span class="text-danger">*</span>:
                                         </div>
                                         <div class="col-lg-8 col-md-8">
-                                            <select formControlName="provinceCode"  (change)="onChangeProvince($event.target.value)" class="form-control custom-select edit-form"
+                                            <select formControlName="provinceCode" class="form-control custom-select edit-form"
                                              name="provinceCode">
                                                 <option disabled value="">{{ 'category-level-1-select' | translate}}</option>
-                                                <option *ngFor="let item of listProvince" [value]="item.code">
-                                                {{item.name}}
+                                                <option *ngFor="let item of listProvince" [value]="item?.code">
+                                                {{item?.name}}
                                                 </option>
                                           </select>
                                         </div>
                                     </div>
-                                    <div class="row" *ngIf="isShowDistrictCbb">
+                                    <!-- <div class="row" *ngIf="isShowDistrictCbb">
                                         <div class="col-lg-4 col-md-4">
                                             <span class="popup-content-title font-weight-bold">{{'category-district-name' | translate}}</span><span class="text-danger">*</span>:
                                         </div>
@@ -69,12 +69,12 @@
                                             <select formControlName="districtCode" class="form-control custom-select edit-form"
                                              name="districtCode">
                                                 <option disabled value="">{{ 'category-level-2-select' | translate}}</option>
-                                                <option *ngFor="let item of listDistrict" [value]="item.code">
-                                                {{item.name}}
+                                                <option *ngFor="let item of listDistrict" [value]="item?.code">
+                                                {{item?.name}}
                                                 </option>
                                           </select>
                                         </div>
-                                    </div>
+                                    </div> -->
                                     
                                 </form>
                             </div>

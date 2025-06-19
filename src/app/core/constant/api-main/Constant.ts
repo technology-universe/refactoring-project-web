@@ -104,6 +104,7 @@ export const Constant = {
     DISTRICT_GET: 'District',
     DISTRICT_CREATE: 'District',
     DISTRICT_UPDATE: 'District/{id}',
+    WARD_BY_PROVINCE_ID: 'Ward/byProvinceId/{provinceId}?sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}',
     WARD_OF: 'Ward/of/{code}?sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}',
     WARD_BY: 'Ward/by/{code}?sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}',
     WARD_GET: 'Ward',

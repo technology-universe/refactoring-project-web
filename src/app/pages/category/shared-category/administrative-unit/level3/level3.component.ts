@@ -26,7 +26,7 @@ import { environment } from '@env/environment';
 export class Level3Component implements OnInit {
     scrollbarConfig: PerfectScrollbarConfigInterface = { suppressScrollX: false };
 
-    opSelect: any
+    // opSelect: any
     listDistrict: DistrictModel[] = []
     listProvince: ProvinceModel[] = []
     listWard: WardModel[] = []
@@ -35,8 +35,9 @@ export class Level3Component implements OnInit {
     page: number = 1;
     pageSize: number = 10;
 
-    districtCode: string;
+    // districtCode: string;
     provinceCode: string;
+    provinceId: string;
     searchKey: string;
 
     sortBy: string = 'code'
@@ -81,12 +82,14 @@ export class Level3Component implements OnInit {
         this.getProvince();
         this.provinceValue = environment.PROVINCE_CODE;
         this.provinceCode = environment.PROVINCE_CODE;
-        await this.getDistrict(this.provinceValue);
+        // await this.getDistrict(this.provinceValue);
         // this.opSelect = '718';
-        await this.getWard(this.opSelect); 
+        // await this.getWard(this.opSelect); 
+        await this.getWardByProvinceId(this.provinceId); 
     }
     ngOnChanges(changes: SimpleChanges) {
-        this.getWard(this.districtCode)
+        this.getWardByProvinceId(this.provinceId)
+        // this.getWard(this.districtCode)
     }
 
     isAdmin() {
@@ -94,7 +97,8 @@ export class Level3Component implements OnInit {
     }
 
     reload(){
-        this.getWard(this.districtCode)
+        this.getWardByProvinceId(this.provinceId)
+        // this.getWard(this.districtCode)
     }
 
     getProvince() {
@@ -109,25 +113,39 @@ export class Level3Component implements OnInit {
         })
     }
 
-    async getDistrict(provinceCode: string) {
-        this.opSelect = "";
-        this.provinceCode = provinceCode;
-        await this.service.getDistrictWithProviceCode(provinceCode, 'name', 'asc', '').toPromise().then(data => {
-            let result = data as ApiReturnModel
-            if (result.code === 0) {
-                this.listDistrict = result['data']
-                this.listWard = [] // Clear table khi chọn mới Tỉnh/thành phố
-                this.opSelect = result.data?.length > 0 ? result.data[0].code : this.opSelect;
-            }
-            else {
-                if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
-            }
-        })
-    }
+    // async getDistrict(provinceCode: string) {
+    //     this.opSelect = "";
+    //     this.provinceCode = provinceCode;
+    //     await this.service.getDistrictWithProviceCode(provinceCode, 'name', 'asc', '').toPromise().then(data => {
+    //         let result = data as ApiReturnModel
+    //         if (result.code === 0) {
+    //             this.listDistrict = result['data']
+    //             this.listWard = [] // Clear table khi chọn mới Tỉnh/thành phố
+    //             this.opSelect = result.data?.length > 0 ? result.data[0].code : this.opSelect;
+    //         }
+    //         else {
+    //             if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
+    //         }
+    //     })
+    // }
 
-    async getWard(districtCode: string) {
-        this.districtCode = districtCode
-        await this.service.getWardWithDistrictCode(districtCode, this.sortBy, this.sortOrder, this.searchKey).toPromise().then(data => {
+    // async getWard(districtCode: string) {
+    //     this.districtCode = districtCode
+    //     await this.service.getWardWithDistrictCode(districtCode, this.sortBy, this.sortOrder, this.searchKey).toPromise().then(data => {
+    //         let result = data as ApiReturnModel
+    //         if (result.code === 0) {
+    //             this.listWard = result['data']
+    //         }
+    //         else {
+    //             if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
+    //         }
+    //     })
+    // }
+
+    async getWardByProvinceId(provinceId: string) {
+        this.provinceId = provinceId
+        if (!provinceId) return;
+        await this.service.getWardByProvinceId(provinceId, this.sortBy, this.sortOrder, this.searchKey).toPromise().then(data => {
             let result = data as ApiReturnModel
             if (result.code === 0) {
                 this.listWard = result['data']
@@ -166,7 +184,8 @@ export class Level3Component implements OnInit {
     search($event) {
         this.page = 1
         this.searchKey = $event['search_string'];
-        this.getWard(this.districtCode);
+        this.getWardByProvinceId(this.provinceId)
+        // this.getWard(this.districtCode);
     }
 
     async getAllWard() {
@@ -287,7 +306,8 @@ export class Level3Component implements OnInit {
             }
         }
 
-        await this.getWard(this.districtCode)
+        await this.getWardByProvinceId(this.provinceId)
+        // await this.getWard(this.districtCode)
         this.notifyModal.isLoading = false
         this.notifyModal.close();
     }
@@ -363,7 +383,7 @@ export class Level3Component implements OnInit {
         let actionModel = {
             data: ward,
             provinceCode:this.provinceCode,
-            districtCode: this.districtCode,
+            // districtCode: this.districtCode,
             type:'detail'
         }
         this.action.emit(actionModel);
@@ -374,7 +394,7 @@ export class Level3Component implements OnInit {
             data: null,
             type:'create',
             provinceCode: this.provinceCode,
-            districtCode: this.districtCode,
+            // districtCode: this.districtCode,
         }
         this.action.emit(actionModel);
     }
@@ -384,7 +404,7 @@ export class Level3Component implements OnInit {
             data: ward,
             type:'update',
             provinceCode:this.provinceCode,
-            districtCode: this.districtCode,
+            // districtCode: this.districtCode,
         }
         this.action.emit(actionModel);
     }
