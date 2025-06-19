@@ -245,11 +245,11 @@ export class CreateComponent implements OnInit {
 
   initForm() {
     this.formGroup = this.fb.group({
-      name: ['', Validators.required],
-      businessCode: [''],
-      objectTypeCode: ['', Validators.required],
-      statusCode: [''],
-      note: [''],
+      name: [undefined, Validators.required],
+      businessCode: [undefined],
+      objectTypeCode: [undefined, Validators.required],
+      statusCode: [undefined],
+      note: [undefined],
       economicSectors: [[]],
     });
   }
