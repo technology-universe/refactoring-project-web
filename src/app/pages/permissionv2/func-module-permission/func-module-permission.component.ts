@@ -483,6 +483,12 @@ export class FuncModulePermissionComponent implements OnInit {
         let result = rs as ApiReturnModel;
         if (result.code == 0) {
           this.listMenuPermission = result.data.map((item) => item.menu);
+          const listMenuPermissionChild = result.data.map((item) =>
+            item.children.map((child) => child.menu)
+          );
+          this.listMenuPermission = this.listMenuPermission.concat(
+            ...listMenuPermissionChild
+          );
         } else {
           if (!this._authService.checkInvalidResponse(result))
             this._toastrService.error(result.message);
