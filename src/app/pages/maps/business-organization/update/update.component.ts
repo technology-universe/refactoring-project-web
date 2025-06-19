@@ -263,5 +263,19 @@ export class UpdateComponent implements OnInit {
     });
   }
 
+  getStyle(item?: any) {
+    const styleUIJson =
+      item?.styleUI ?? this.showingData?.status?.styleUI;
+    if (!styleUIJson) return;
+
+    const styleUI = JSON.parse(styleUIJson);
+    const style = {
+      // color: styleUI.textColor,
+      // backgroundColor: styleUI.backgroundColor,
+      color: styleUI.backgroundColor,
+    };
+    return style;
+  }
+
   //#endregion
 }

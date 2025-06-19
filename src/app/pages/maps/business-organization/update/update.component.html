@@ -131,6 +131,7 @@
                 #statusInplace
               >
                 <ng-template pTemplate="display">
+                  <span class="pi pi-circle-on" [ngStyle]="getStyle()"></span>
                   {{
                     getName(statusList, formGroup.controls['statusCode'].value)
                   }}
@@ -165,6 +166,10 @@
                               overflow: hidden;
                             "
                           >
+                            <span
+                              class="pi pi-circle-on"
+                              [ngStyle]="getStyle(item)"
+                            ></span>
                             {{ item.name }}
                           </div>
                         </ng-template>
