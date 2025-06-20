@@ -120,5 +120,5 @@
 </div>
 
 <file-upload-modal #attachTextFile [fileTypeCode]="inspectionFileType" [files]="fileUpload" [fileData]="fileUploaded" [multiple]="false"
-    (submit)="updateFile($event)">
+    (submit)="updateFile($event)" [isShowButton] = "false">
 </file-upload-modal>

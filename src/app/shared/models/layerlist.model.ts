@@ -82,7 +82,7 @@ export class LayerGroupModel {
     code?: string;
     isFolder: boolean;
     isOpen?: boolean;
-    childrend: LayerListModel[];
+    children: LayerListModel[];
     id: string;
     seqNum: number;
     show: string;

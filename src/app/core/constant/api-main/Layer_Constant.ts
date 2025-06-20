@@ -6,6 +6,7 @@ export const LayerConstant = {
     LAYER_GET_LIST_PAGING_DATA: '{layer_code}/{layer_subCode}/listPaging?pageIndex={page}&sortOrder={sort}&sortBy={sortBy}&searchKey={searchKey}&es=0',
     LAYER_GET_LIST_PAGING_DATA_SYS_PARAM: '{layer_code}/{layer_subCode}/listPaging?pageIndex={page}&sortOrder={sort}&sortBy={sortBy}&searchKey={searchKey}&es=0&groupByField={groupByField}',
     LAYER_GET_LIST_DATA_SYS_PARAM: '{layer_code}/{layer_subCode}?groupByField={groupByField}',
+    LAYER_GET_LIST_DATA_BY_CONDITION: 'SysParam/byCondition',
     LAYER_GET_LIST_PAGING_DATA_FROM_TO: '{layer_code}/{layer_subCode}/listPaging?pageIndex={page}&sortOrder={sort}&sortBy={sortBy}&fromDate={fromDate}&toDate={toDate}&searchKey={searchKey}&es=0',
     LAYER_GET_LIST_PAGING_DATA_BY_CODE: '{layer_code}/{layer_subCode}/listPaging?code={code}&pageIndex={page}&sortOrder={sort}&sortBy={sortBy}&searchKey={searchKey}&es=0',
     LAYER_DETAIL_DATA: '{layer_code}/{layer_subCode}/{data_id}',
@@ -55,10 +56,12 @@ export const LayerConstant = {
     LAYER_LIST_GET_ALL: 'objClass?searchKey={searchKey}&funcModuleCodes={funcCode}&sortOrder=asc&sortBy=name',
     // LAYER_LIST_GET_LIST: 'objClass?searchKey={searchKey}&funcModuleCodes={funcCode}&sortOrder={sort}&sortBy={sortBy}&tableStatus={tableStatus}&type={type}',
     LAYER_LIST_GET_LIST: 'objClass?searchKey={searchKey}&funcModuleCodes={funcCode}&sortOrder={sort}&sortBy={sortBy}&type={type}',
+    LAYER_LIST_GET_LIST_V2: 'V2Permission/objClass?searchKey={searchKey}&funcModuleCodes={funcCode}&sortOrder={sort}&sortBy={sortBy}&type={type}',
     LAYER_LIST_GET_LIST_PAGING: 'objClass/listpaging?searchKey={searchKey}&funcModuleCodes={funcCode}&sortOrder={sort}&sortBy={sortBy}&pageIndex={pageIndex}&pageSize={pageSize}&objClassGroupId={objClassGroupId}',
     // LAYER_LIST_GET_LIST_V2: 'ObjClassV2?searchKey={searchKey}&funcModuleCodes={funcCode}&sortOrder={sort}&sortBy={sortBy}&tableStatus={status}',
-    LAYER_LIST_GET_LIST_V2: 'DynObjClass?searchKey={searchKey}&funcModuleCodes={funcCode}&sortOrder={sort}&sortBy={sortBy}&tableStatus={status}',
+    LAYER_LIST_GET_LIST_DYNAMIC: 'DynObjClass?searchKey={searchKey}&funcModuleCodes={funcCode}&sortOrder={sort}&sortBy={sortBy}&tableStatus={status}',
     LAYER_LIST_GET_LIST_BY_CODE: 'objClass?code={code}&subCode={subCode}',
+    LAYER_LIST_GET_LIST_PAGING_BY_CODE: 'objClass/listpaging?pageIndex={pageIndex}&pageSize={pageSize}',
     LAYER_LIST_GET_DETAIL: 'objClass/{layer_id}',
     LAYER_LIST_UPDATE: 'objClass/{layer_id}',
     LAYER_LIST_EXPORT_EXCEL: 'objClass/exportExcel',
@@ -67,6 +70,8 @@ export const LayerConstant = {
 
     GROUP_LAYER_CRUD: 'ObjType/LayerGroup/{id}',
     GROUP_LAYER_ADD_LAYER: 'objClass/layerGroup/{id}',
+
+    OBJCLASS_BY_MENU_ID: 'ObjClass/ByMenuId/{menuId}',
 
     LAYER_ONCLICK_GET_DATA: "indTradeData/search",
     LAYER_SEARCH_SPATIAL: "indTradeData/getByIds",
@@ -97,12 +102,15 @@ export const LayerConstant = {
     MENU_CRUD: "menu",
     MENU_ACTIVE: "menu/hide",
     MENU_LIST_TREE: "menu/listtree",
+    MENU_LIST_TREE_V2: "V2MenuPermission/listtree?domainId={domainId}",
 
     MENU_PERMISSION_CRUD: "menupermission",
     MENU_PERMISSION_DELETE_CASCADE: "menupermission/{id}/cascade",
     MENU_PERMISSION_PERMISSIONGROUP: "menupermission/permissiongroup/{id}?sortOrder={sortOrder}&sortBy={sortBy}",
     MENU_PERMISSION_BY_TOKEN: "menupermission/ofmine/menu?sortBy={sortBy}&sortOrder={sortOrder}",
+    MENU_PERMISSION_BY_TOKEN_V2: "V2MenuPermission/ofmine/menu?sortBy={sortBy}&sortOrder={sortOrder}",
     MENU_PERMISSION_ACCEPT: "menupermission/accept?path={path}",
+    MENU_PERMISSION_ACCEPT_V2: "V2MenuPermission/accept?path={path}",
 
     GROUP_OBJ_CLASS_V2_GET_LIST_PAGING: "objclassgroup/listpaging?sortBy={sortBy}&sortOrder={sortOrder}&pageIndex={pageIndex}&pageSize={pageSize}&searchKey={searchKey}",
     GROUP_OBJ_CLASS_V2_GET_LIST: "objclassgroup?sortBy={sortBy}&sortOrder={sortOrder}",

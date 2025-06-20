@@ -1,0 +1,172 @@
+<div class="content-wrapper">
+  <div class="page-header">
+    <h3 class="page-title text-uppercase">
+      <span class="page-title-icon bg-primary text-white mr-2"
+        ><em class="mdi mdi-certificate mdi-18px"></em
+      ></span>
+      {{ 'business-organization-management-title' | translate }}
+    </h3>
+    <nav class="breadcrumb-nav" aria-label="breadcrumb">
+      <ol class="breadcrumb">
+        <li class="breadcrumb-item">
+          <a href="javascript:;" class="cursor-disabled">{{
+            'sidebar-menu-data_management' | translate
+          }}</a>
+        </li>
+        <li class="breadcrumb-item active">
+          {{ 'business-organization-management-title' | translate }}
+        </li>
+      </ol>
+    </nav>
+  </div>
+  <div class="card full-height">
+    <div class="card-body">
+      <div class="detail-page">
+        <div class="row">
+          <div class="col-12">
+            <div class="group-right-items row">
+              <form class="app-search mr-2">
+                <div class="position-relative">
+                  <searchbox
+                    [id]="'searchEnterprise'"
+                    [value]="searchKey"
+                    (onSearch)="handleSearch($event)"
+                  ></searchbox>
+                </div>
+              </form>
+              <button
+                (click)="handleOpenCreateModal()"
+                title="{{ 'category-enterprise-create' | translate }}"
+                class="btn btn-primary"
+              >
+                <em class="mdi mdi-plus"></em> {{ 'global_create' | translate }}
+              </button>
+              <app-category-export-excel
+                *ngIf="isAdmin()"
+                [objClassCode]="OBJECT_CLASS_CODE"
+                [moduleUrl]="ENVIRONMENT.ITD_API_URL"
+                [searchKey]="searchKey"
+              ></app-category-export-excel>
+            </div>
+          </div>
+        </div>
+
+        <div class="row">
+          <div class="col-12 text-right">
+            <span class="badge---badge-success"
+              ><strong class="font-8"
+                >{{ 'global_amount' | translate }} : {{ numOfPage }}</strong
+              ></span
+            >
+          </div>
+          <div class="col-12">
+            <div class="table-responsive">
+              <perfect-scrollbar
+                [config]="SCROLLBAR_CONFIG"
+                style="height: calc(100vh - 18rem)"
+                *ngIf="listEnterprise.length > 0"
+              >
+                <table class="table table-hover">
+                  <thead class="table-light header-table-fix">
+                    <tr class="text-center">
+                      <th class="action-col">
+                        {{ 'global_action' | translate }}
+                      </th>
+                      <th class="text-left">
+                        {{ 'business-entity-type' | translate }}
+                      </th>
+                      <th class="text-left">
+                        {{ 'business-entity-name' | translate }}
+                      </th>
+                      <th class="text-left">
+                        {{ 'business-entity-business-code' | translate }}
+                      </th>
+                      <th class="text-left">
+                        {{ 'business-entity-status' | translate }}
+                      </th>
+                      <th class="text-left">
+                        {{ 'user-token-note' | translate }}
+                      </th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr *ngFor="let enterprise of listEnterprise">
+                      <td class="text-center">
+                        <a
+                          class="btn btn-action"
+                          title="{{ 'business-baseent-title' | translate }}"
+                          [routerLink]="['./detail', enterprise.id]"
+                        >
+                          <span
+                            class="mdi mdi-format-list-bulleted text-info"
+                          ></span>
+                        </a>
+                        <button
+                          class="btn btn-action"
+                          title="{{ 'global_delete' | translate }}"
+                          (click)="handleOpenDeleteConfirmPopup(enterprise.id)"
+                        >
+                          <span class="mdi mdi-delete text-danger"></span>
+                        </button>
+                      </td>
+                      <td>{{ enterprise.objectType?.name }}</td>
+                      <td>{{ enterprise.name }}</td>
+                      <td>{{ enterprise.businessCode }}</td>
+                      <td>
+                        <span
+                          class="badge"
+                          [ngStyle]="{
+                            color: enterprise.status?.styleUI
+                              ? parseStyle(enterprise.status.styleUI)
+                                  ?.textColor || ''
+                              : '',
+                            backgroundColor: enterprise.status?.styleUI
+                              ? parseStyle(enterprise.status.styleUI)
+                                  ?.backgroundColor || ''
+                              : ''
+                          }"
+                        >
+                          {{ enterprise.status?.name }}
+                        </span>
+                      </td>
+                      <td>{{ enterprise.note }}</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </perfect-scrollbar>
+              <div class="mt-2" *ngIf="listEnterprise.length == 0">
+                <em class="not-found-content">{{
+                  'global_not-found' | translate
+                }}</em>
+              </div>
+              <ngb-pagination
+                *ngIf="listEnterprise?.length > 0"
+                [(page)]="page"
+                [pageSize]="pageSize"
+                (pageChange)="handleChangePage($event)"
+                [collectionSize]="numOfPage"
+                [boundaryLinks]="true"
+                aria-label="Default pagination"
+                class="pt-1 pagination-rounded d-flex justify-content-end"
+                [maxSize]="5"
+                [rotate]="true"
+                [ellipses]="false"
+              ></ngb-pagination>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="card-footer"></div>
+  </div>
+</div>
+<confirm-modal
+  (onClick)="handleSubmitDelete($event)"
+  [title]="title"
+  [content]="subTitle"
+  [type]="modalType"
+></confirm-modal>
+<enterprise-create
+  (onActionSuccess)="onActionSuccess()"
+  [size]="'md'"
+></enterprise-create>

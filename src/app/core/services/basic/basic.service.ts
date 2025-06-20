@@ -23,7 +23,7 @@ export class BasicService {
   history: string[] = [];
   historyEvt: Subscription;
   listObjClass: ObjClassModel[];
-  listPermissionArea = [];
+  // listPermissionArea = [];
 
   readonly EnvironmentType = EnvironmentType;
   readonly ENVIRONMENT_TYPE = environment.ENVIRONMENT_TYPE;

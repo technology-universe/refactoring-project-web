@@ -182,7 +182,7 @@ export class SidebarComponent implements OnInit {
 
   ngOnInit() {
     this.getAllObjClasses();
-    this.getListPermissionAreaByUserId();
+    // this.getListPermissionAreaByUserId();
     this.activeUrl = this.getMainRouterURL();
     this.checkImg();
     this.getUsername();
@@ -294,7 +294,7 @@ export class SidebarComponent implements OnInit {
   //#region Data
 
   getAllObjClasses() {
-    this.mainService.getListObjClass('', 'asc', 'name', '', 1).subscribe(
+    this.mainService.getListObjClass_V2('', 'asc', 'name', '', 1).subscribe(
       (rs) => {
         let result = rs as ApiReturnModel;
         if (result.code == 0) {
@@ -322,6 +322,7 @@ export class SidebarComponent implements OnInit {
         CacheAll.deleteCookie(CacheConst.USER_TOKEN_SSO);
         CacheAll.deleteCookie(CacheConst.USER_TOKEN_SSO_ID);
         CacheAll.deleteCookie(CacheConst.USER_ID);
+        CacheAll.deleteCookie(CacheConst.DOMAIN_ID);
         CacheAll.deleteCookie(CacheConst.USER_IMAGE);
         CacheAll.deleteCookie(CacheConst.USER_DETAIL);
         CacheAll.deleteCookie(CacheConst.USER_SESSION);
@@ -376,22 +377,22 @@ export class SidebarComponent implements OnInit {
     );
   }
 
-  getListPermissionAreaByUserId() {
-    this.permissionService.PA_getListByUserId().subscribe(
-      (rs) => {
-        let result = rs as ApiReturnModel;
-        if (result.code == 0) {
-          this.basicService.listPermissionArea = result.data;
-        } else {
-          if (!this.authService.checkInvalidResponse(result))
-            this.toast.error(result.message);
-        }
-      },
-      (error) => {
-        this.toast.error(error.message);
-      }
-    );
-  }
+  // getListPermissionAreaByUserId() {
+  //   this.permissionService.PA_getListByUserId().subscribe(
+  //     (rs) => {
+  //       let result = rs as ApiReturnModel;
+  //       if (result.code == 0) {
+  //         this.basicService.listPermissionArea = result.data;
+  //       } else {
+  //         if (!this.authService.checkInvalidResponse(result))
+  //           this.toast.error(result.message);
+  //       }
+  //     },
+  //     (error) => {
+  //       this.toast.error(error.message);
+  //     }
+  //   );
+  // }
 
   getNotificationLog() {
     this.notificationService
@@ -608,12 +609,13 @@ export class SidebarComponent implements OnInit {
   }
 
   isRenderMenu() {
-    if (this.isPOCEnvironment) return true;
+    return true;
+    // if (this.isPOCEnvironment) return true;
 
-    const cookieValue = CacheAll.getCookie(CacheConst.IS_AGREE);
-    if (!cookieValue) return false;
-    const isAgree = Boolean(JSON.parse(cookieValue));
-    return isAgree;
+    // const cookieValue = CacheAll.getCookie(CacheConst.IS_AGREE);
+    // if (!cookieValue) return false;
+    // const isAgree = Boolean(JSON.parse(cookieValue));
+    // return isAgree;
   }
 
   //#endregion

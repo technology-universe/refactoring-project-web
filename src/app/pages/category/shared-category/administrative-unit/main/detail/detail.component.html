@@ -9,27 +9,27 @@
                         <div class="row mb-3">
                             <p class="col-form-p col-lg-4 col-md-5 font-weight-bold">{{code_active | translate}}:</p>
                             <div class="col-lg-8 col-md-7">
-                                <span class="font-weight-bold">{{administrativeDetail.code}}</span>
+                                <span class="font-weight-bold">{{administrativeDetail?.code}}</span>
                             </div>
                         </div> 
                         <div class="row mb-3">
                             <p class="col-form-p col-lg-4 col-md-5 font-weight-bold">{{name_active | translate}}:</p>
                             <div class="col-lg-8 col-md-7">
-                                <span>{{administrativeDetail.name}}</span>
+                                <span>{{administrativeDetail?.name}}</span>
                             </div>
                         </div>
                         <div class="row mb-3" *ngIf="isShowProvince">
                             <p class="col-form-p col-lg-4 col-md-5 font-weight-bold">{{'category-province-name' | translate}}:</p>
                             <div class="col-lg-8 col-md-7">
-                                <span>{{administrativeDetail.province.name}}</span>
+                                <span>{{administrativeDetail?.province?.name}}</span>
                             </div>
                         </div>
-                        <div class="row mb-3" *ngIf="isShowDistrict">
+                        <!-- <div class="row mb-3" *ngIf="isShowDistrict">
                             <p class="col-form-p col-lg-4 col-md-5 font-weight-bold">{{'category-district-name' | translate}}:</p>
                             <div class="col-lg-8 col-md-7">
                                 <span>{{administrativeDetail.district.name}}</span>
                             </div>
-                        </div>
+                        </div> -->
                     </div>
                 </div>      
       <div class="mt-3">

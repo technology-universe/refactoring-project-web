@@ -15,7 +15,11 @@ import { PubSubService } from '@core/services/pub-sub/pub-sub.service';
 import { AuthService } from '@core/services/auth/auth.service';
 import { UserPermissionService } from '@core/services/permission/services/user-permission.service';
 
-import { ApiReturnModel, MapClickedModel } from '@shared/models/global.model';
+import {
+  ApiReturnModel,
+  MapClickedModel,
+  ShapeModel,
+} from '@shared/models/global.model';
 import {
   LayerListModel,
   LayerEditorModel,
@@ -65,7 +69,7 @@ import { NgxCaptureComponent } from 'ngx-capture';
 import { CaptureType } from '@app/core/map/enums/capture-type';
 import html2canvas from 'html2canvas';
 import { BasicService } from '@app/core/services/basic/basic.service';
-import { ActivatedRoute } from '@angular/router';
+import { ActivatedRoute, Router } from '@angular/router';
 import { GlobalVariables } from '@app/core/constant/global-variables';
 import { Subscription, fromEvent } from 'rxjs';
 import { delay } from 'rxjs/operators';
@@ -85,6 +89,10 @@ import { PopupService } from '../shared/services/popup.service';
 import { MapClusterService } from '@app/core/map/services/map.cluster.service';
 import WMTSCapabilities from 'ol/format/WMTSCapabilities';
 import * as turf from '@turf/turf';
+import { ParamService } from '@app/core/services/system/param.service';
+import { CacheAll } from '@app/core/lib/cache';
+import { CacheConst } from '@app/core/constant/AnyConstant';
+import { ParamModel } from '@app/shared/models/param.model';
 
 @Component({
   selector: 'app-main',
@@ -235,6 +243,9 @@ export class MainClusterComponent implements AfterViewInit {
   private _mouseCaptureEnd;
   // valueEmitter = new Subject<any>();
   // valueEmitted$ = this.valueEmitter.asObservable();
+  bbox: any;
+  provinceId: string;
+  state: any;
 
   //#endregion
 
@@ -243,6 +254,7 @@ export class MainClusterComponent implements AfterViewInit {
   //#region Constructor
 
   constructor(
+    private _router: Router,
     private _mapService: MapService,
     private _mapClusterService: MapClusterService,
     private _pubSubService: PubSubService,
@@ -254,7 +266,8 @@ export class MainClusterComponent implements AfterViewInit {
     private _activatedRoute: ActivatedRoute,
     private _dynamicByAreaService: DynamicByAreaService,
     private _mainService: MainService,
-    private _popupService: PopupService
+    private _popupService: PopupService,
+    private _paramService: ParamService
   ) {
     //check permission
     this._isAdmin = this._authService.isAdmin();
@@ -299,19 +312,22 @@ export class MainClusterComponent implements AfterViewInit {
         this.isCollapsed = !this._popupService.isPopupOpen('groupBtnPopup');
       }
     );
+    const currentState = this._router.getCurrentNavigation();
+    this.state = currentState?.extras?.state;
   }
 
   ngAfterViewInit(): void {
-    this._registryView();
-    this._registryMap();
-    this._registryMapTool();
-    this._registryViewEvent();
-    this._registryMapEvent();
-    this._registryBaseLayer();
+    // this._registryView();
+    // this._registryMap();
+    // this._registryMapTool();
+    // this._registryViewEvent();
+    // this._registryMapEvent();
+    this._getParamByCondition();
+    // this._registryBaseLayer();
     // this._getListLayer();
     // this._loadDataByGroup();
-    this._registryFunctionLayer();
-    this._registryFunctionLayerEvent();
+    // this._registryFunctionLayer();
+    // this._registryFunctionLayerEvent();
   }
 
   ngOnDestroy() {
@@ -560,10 +576,14 @@ export class MainClusterComponent implements AfterViewInit {
       this._WMTSCapabilities = WMTSCapabilities;
       this._districtTileLayer = this._basicService.isActiveForVTU()
         ? this._mapService.initDistrictTileLayerByArcGisWMTSCapabilities(
-            WMTSCapabilities
+            WMTSCapabilities,
+            this.provinceId,
+            this.bbox
           )
         : this._mapService.initDistrictTileLayerByWMTSCapabilities(
-            WMTSCapabilities
+            WMTSCapabilities,
+            this.provinceId,
+            this.bbox
           );
       // const WMTSCapabilities = this.mapService.getArcGisWMTSCapabilities();
       // this._districtTileLayer = this.mapService.initDistrictTileLayerByArcGisWMTSCapabilities(WMTSCapabilities);
@@ -572,8 +592,10 @@ export class MainClusterComponent implements AfterViewInit {
       // this._wardTileLayer = this.mapService.initWardTileLayer();
 
       this._districtVectorImageLayer =
-        this._mapService.initDistrictVectorImageLayer();
-      this._wardVectorImageLayer = this._mapService.initWardVectorImageLayer();
+        this._mapService.initDistrictVectorImageLayer(this.bbox);
+      this._wardVectorImageLayer = this._mapService.initWardVectorImageLayer(
+        this.bbox
+      );
 
       this._map.addLayer(this._districtTileLayer);
       // this._map.addLayer(this._wardTileLayer);
@@ -629,6 +651,10 @@ export class MainClusterComponent implements AfterViewInit {
         if (!result) return;
 
         this._zoomToFeatureByUrl();
+      });
+
+      vectorSource.once('featuresloadend', (event) => {
+        this.triggerCreateEvent();
       });
       // this._map.addLayer(vectorImageLayer);
       item.vectorImageLayer = vectorImageLayer;
@@ -1315,14 +1341,14 @@ export class MainClusterComponent implements AfterViewInit {
             result.error = 'editor-widget-add_feature_error';
           }
 
-          // Kiểm tra quyền khu vực
-          const hasPermission = this._basicService.listPermissionArea.some(
-            (permissionArea) =>
-              permissionArea.district?.code === districtProperties?.code
-          );
-          if (!this._isAdmin && !hasPermission) {
-            result.error = 'editor-widget-add_feature_error-no_permission';
-          }
+          // // Kiểm tra quyền khu vực
+          // const hasPermission = this._basicService.listPermissionArea.some(
+          //   (permissionArea) =>
+          //     permissionArea.district?.code === districtProperties?.code
+          // );
+          // if (!this._isAdmin && !hasPermission) {
+          //   result.error = 'editor-widget-add_feature_error-no_permission';
+          // }
 
           // Kiểm tra điểm/vùng trùng nhau
           const messageError = this._checkIntersectFeature(
@@ -1423,56 +1449,56 @@ export class MainClusterComponent implements AfterViewInit {
             result.error = 'editor-widget-add_feature_error';
           }
 
-          // Kiểm tra quyền khu vực
-          if (!this._isAdmin) {
-            const permissionDistrictFeatures = this._districtVectorImageLayer
-              .getSource()
-              .getFeaturesInExtent(extent)
-              .filter((feature) =>
-                this._basicService.listPermissionArea.some(
-                  (permissionArea) =>
-                    permissionArea.district?.code ===
-                    feature.getProperties()?.['Code']
-                )
-              );
-            if (permissionDistrictFeatures?.length > 0) {
-              const unionDistrictPolygon = permissionDistrictFeatures.map(
-                (districtFeature) => districtFeature.getGeometry() as Polygon
-              );
-              const unionDistrictFeature =
-                this._mapService.unionPolygon(unionDistrictPolygon);
-              let parentPolygon: Polygon;
+          // // Kiểm tra quyền khu vực
+          // if (!this._isAdmin) {
+          //   const permissionDistrictFeatures = this._districtVectorImageLayer
+          //     .getSource()
+          //     .getFeaturesInExtent(extent)
+          //     .filter((feature) =>
+          //       this._basicService.listPermissionArea.some(
+          //         (permissionArea) =>
+          //           permissionArea.district?.code ===
+          //           feature.getProperties()?.['Code']
+          //       )
+          //     );
+          //   if (permissionDistrictFeatures?.length > 0) {
+          //     const unionDistrictPolygon = permissionDistrictFeatures.map(
+          //       (districtFeature) => districtFeature.getGeometry() as Polygon
+          //     );
+          //     const unionDistrictFeature =
+          //       this._mapService.unionPolygon(unionDistrictPolygon);
+          //     let parentPolygon: Polygon;
 
-              if (unionDistrictFeature.getType() === 'MultiPolygon') {
-                const parentMultiPolygon = unionDistrictFeature as MultiPolygon;
-                const parentPolygonCoordinates = parentMultiPolygon
-                  .getCoordinates()
-                  .sort((a, b) =>
-                    a[0].length > b[0].length
-                      ? -1
-                      : a[0].length < b[0].length
-                      ? 1
-                      : 0
-                  )[0];
-                parentPolygon = new Polygon(parentPolygonCoordinates);
-              } else {
-                parentPolygon = unionDistrictFeature as Polygon;
-              }
+          //     if (unionDistrictFeature.getType() === 'MultiPolygon') {
+          //       const parentMultiPolygon = unionDistrictFeature as MultiPolygon;
+          //       const parentPolygonCoordinates = parentMultiPolygon
+          //         .getCoordinates()
+          //         .sort((a, b) =>
+          //           a[0].length > b[0].length
+          //             ? -1
+          //             : a[0].length < b[0].length
+          //             ? 1
+          //             : 0
+          //         )[0];
+          //       parentPolygon = new Polygon(parentPolygonCoordinates);
+          //     } else {
+          //       parentPolygon = unionDistrictFeature as Polygon;
+          //     }
 
-              const isFeatureInsideDistrict =
-                this._mapService.isPolygonWithinPolygon(polygon, parentPolygon);
-              const isFeatureIntersectDistrict =
-                this._mapService.isPolygonIntersectPolygon(
-                  polygon,
-                  parentPolygon
-                );
-              if (!(isFeatureInsideDistrict && !isFeatureIntersectDistrict)) {
-                result.error = 'editor-widget-add_feature_error-no_permission';
-              }
-            } else {
-              result.error = 'editor-widget-add_feature_error-no_permission';
-            }
-          }
+          //     const isFeatureInsideDistrict =
+          //       this._mapService.isPolygonWithinPolygon(polygon, parentPolygon);
+          //     const isFeatureIntersectDistrict =
+          //       this._mapService.isPolygonIntersectPolygon(
+          //         polygon,
+          //         parentPolygon
+          //       );
+          //     if (!(isFeatureInsideDistrict && !isFeatureIntersectDistrict)) {
+          //       result.error = 'editor-widget-add_feature_error-no_permission';
+          //     }
+          //   } else {
+          //     result.error = 'editor-widget-add_feature_error-no_permission';
+          //   }
+          // }
 
           // Kiểm tra vẽ hình phức tạp
           if (coordinatesWGS84?.length > 0) {
@@ -1583,61 +1609,61 @@ export class MainClusterComponent implements AfterViewInit {
               result.error = 'editor-widget-add_feature_error';
             }
 
-            // Kiểm tra quyền khu vực
-            if (!this._isAdmin) {
-              const permissionDistrictFeatures = this._districtVectorImageLayer
-                .getSource()
-                .getFeaturesInExtent(extent)
-                .filter((feature) =>
-                  this._basicService.listPermissionArea.some(
-                    (permissionArea) =>
-                      permissionArea.district?.code ===
-                      feature.getProperties()?.['Code']
-                  )
-                );
-              if (permissionDistrictFeatures?.length > 0) {
-                const unionDistrictPolygon = permissionDistrictFeatures.map(
-                  (districtFeature) => districtFeature.getGeometry() as Polygon
-                );
-                const unionDistrictFeature =
-                  this._mapService.unionPolygon(unionDistrictPolygon);
-                let parentPolygon: Polygon;
+            // // Kiểm tra quyền khu vực
+            // if (!this._isAdmin) {
+            //   const permissionDistrictFeatures = this._districtVectorImageLayer
+            //     .getSource()
+            //     .getFeaturesInExtent(extent)
+            //     .filter((feature) =>
+            //       this._basicService.listPermissionArea.some(
+            //         (permissionArea) =>
+            //           permissionArea.district?.code ===
+            //           feature.getProperties()?.['Code']
+            //       )
+            //     );
+            //   if (permissionDistrictFeatures?.length > 0) {
+            //     const unionDistrictPolygon = permissionDistrictFeatures.map(
+            //       (districtFeature) => districtFeature.getGeometry() as Polygon
+            //     );
+            //     const unionDistrictFeature =
+            //       this._mapService.unionPolygon(unionDistrictPolygon);
+            //     let parentPolygon: Polygon;
 
-                if (unionDistrictFeature.getType() === 'MultiPolygon') {
-                  const parentMultiPolygon =
-                    unionDistrictFeature as MultiPolygon;
-                  const parentPolygonCoordinates = parentMultiPolygon
-                    .getCoordinates()
-                    .sort((a, b) =>
-                      a[0].length > b[0].length
-                        ? -1
-                        : a[0].length < b[0].length
-                        ? 1
-                        : 0
-                    )[0];
-                  parentPolygon = new Polygon(parentPolygonCoordinates);
-                } else {
-                  parentPolygon = unionDistrictFeature as Polygon;
-                }
+            //     if (unionDistrictFeature.getType() === 'MultiPolygon') {
+            //       const parentMultiPolygon =
+            //         unionDistrictFeature as MultiPolygon;
+            //       const parentPolygonCoordinates = parentMultiPolygon
+            //         .getCoordinates()
+            //         .sort((a, b) =>
+            //           a[0].length > b[0].length
+            //             ? -1
+            //             : a[0].length < b[0].length
+            //             ? 1
+            //             : 0
+            //         )[0];
+            //       parentPolygon = new Polygon(parentPolygonCoordinates);
+            //     } else {
+            //       parentPolygon = unionDistrictFeature as Polygon;
+            //     }
 
-                const isFeatureInsideDistrict =
-                  this._mapService.isLineStringWithinPolygon(
-                    lineString,
-                    parentPolygon
-                  );
-                const isFeatureIntersectDistrict =
-                  this._mapService.isLineStringIntersectPolygon(
-                    lineString,
-                    parentPolygon
-                  );
-                if (!(isFeatureInsideDistrict && !isFeatureIntersectDistrict)) {
-                  result.error =
-                    'editor-widget-add_feature_error-no_permission';
-                }
-              } else {
-                result.error = 'editor-widget-add_feature_error-no_permission';
-              }
-            }
+            //     const isFeatureInsideDistrict =
+            //       this._mapService.isLineStringWithinPolygon(
+            //         lineString,
+            //         parentPolygon
+            //       );
+            //     const isFeatureIntersectDistrict =
+            //       this._mapService.isLineStringIntersectPolygon(
+            //         lineString,
+            //         parentPolygon
+            //       );
+            //     if (!(isFeatureInsideDistrict && !isFeatureIntersectDistrict)) {
+            //       result.error =
+            //         'editor-widget-add_feature_error-no_permission';
+            //     }
+            //   } else {
+            //     result.error = 'editor-widget-add_feature_error-no_permission';
+            //   }
+            // }
 
             // Kiểm tra vẽ hình phức tạp
             if (coordinatesWGS84?.length > 0) {
@@ -1760,6 +1786,7 @@ export class MainClusterComponent implements AfterViewInit {
   handleSubmitPopupCreate($event) {
     const data = $event;
     const obj = this._dataProcessingForActionObj(data);
+    obj['baseEntId'] = this.state?.data?.baseEntId;
 
     const shape = this._coordinateData?.shape;
     if (this._selectedLayerToEditor.type === ModelType.Dynamic) {
@@ -1977,6 +2004,22 @@ export class MainClusterComponent implements AfterViewInit {
     } else {
       this._popupService.closePopup('groupBtnPopup');
     }
+  }
+
+  handleBackToBusinessOrganizationPage($event) {
+    this._router.navigate(
+      [
+        'data-management',
+        'business-organization',
+        'detail',
+        this.state.data.businessEntityId,
+      ],
+      {
+        state: {
+          baseEntId: this.state.data.baseEntId,
+        },
+      }
+    );
   }
 
   handleOpenLayerlist() {
@@ -2356,6 +2399,55 @@ export class MainClusterComponent implements AfterViewInit {
 
   //#region Data
 
+  private _getParamByCondition() {
+    const domainId = CacheAll.getCookie(CacheConst.DOMAIN_ID);
+    this._paramService
+      .getByCondition({
+        code: 'THAMSO_RANHGIOI',
+        catParameterCode: 'THAMSO_RANHGIOI',
+        domainId: domainId,
+      })
+      .subscribe(
+        (res: ApiReturnModel) => {
+          if (res.code !== 0) return;
+          const data = res.data as ParamModel;
+          const value = JSON.parse(data.value);
+          this.bbox = value.bbox;
+          this.provinceId = value.provinceId;
+          if (!this.bbox || !this.provinceId) {
+            this._toastrService.error(
+              'Không tìm thấy thông số cấu hình ranh giới!'
+            );
+            return;
+          }
+          const center =
+            decodeURIComponent(value.center)?.split(',')?.length > 1
+              ? decodeURIComponent(value.center)
+                  .split(',')
+                  .splice(0, 2)
+                  .map(Number)
+              : [106.7, 11.15];
+          const wkt = value.wkt ? decodeURIComponent(value.wkt) : undefined;
+          this._mapService.setWKT(wkt, center);
+
+          this._registryView();
+          this._registryMap();
+          this._registryMapTool();
+          this._registryViewEvent();
+          this._registryMapEvent();
+          this._registryBaseLayer();
+          this._registryFunctionLayer();
+          this._registryFunctionLayerEvent();
+          this._mapService.goTo(this._view);
+        },
+        (error) => {
+          this._toastrService.error(
+            'Không tìm thấy thông số cấu hình ranh giới!'
+          );
+        }
+      );
+  }
+
   private _getListLayer(layers: LayerListModel[]) {
     this.listLayers = layers.filter(
       (layer) =>
@@ -2374,6 +2466,7 @@ export class MainClusterComponent implements AfterViewInit {
       element.codeOnDb = element.codeOnDb + subCode;
       return element;
     });
+
     this._registryDataLayer();
     this._toggleLayerByUrl();
     this._mapClusterService.importLayerIcons(this.listLayers);
@@ -2868,8 +2961,12 @@ export class MainClusterComponent implements AfterViewInit {
                 layerGroup.show === undefined || layerGroup.show === '1'
             );
             for (const group of this.layerGroupData) {
-              group.childrend = group.childrend
-                .filter((layer) => layer?.status?.code === StatusType.Show)
+              group.children = group.children
+                .filter(
+                  (layer) =>
+                    layer?.status?.code === StatusType.Show ||
+                    layer?.statusCode === StatusType.Show
+                )
                 .filter((child: LayerListModel) => {
                   const wmtsLayer = (this._WMTSCapabilities as any)?.[
                     'Contents'
@@ -2878,7 +2975,7 @@ export class MainClusterComponent implements AfterViewInit {
                   );
                   return wmtsLayer;
                 });
-              group.childrend.sort((g1, g2) =>
+              group.children.sort((g1, g2) =>
                 g1.seqNumInGroup > g2.seqNumInGroup
                   ? 1
                   : g1.seqNumInGroup < g2.seqNumInGroup
@@ -2888,9 +2985,24 @@ export class MainClusterComponent implements AfterViewInit {
             }
             const layers = [].concat.apply(
               [],
-              this.layerGroupData.map((group) => group.childrend)
+              this.layerGroupData.map((group) => group.children)
             );
             this._getListLayer(layers);
+
+            if (this.state) {
+              const layerCode = this.state.layerCode;
+              const layer = layers.find((layer) => layer.code === layerCode);
+              if (!layer) return;
+
+              this._selectedLayerToEditor = layer;
+              this._pubSubService.onSelectLayerPub(this._selectedLayerToEditor);
+              this._getLayerFields(
+                this._selectedLayerToEditor.code,
+                this._selectedLayerToEditor.subCode,
+                false,
+                this._selectedLayerToEditor.type
+              );
+            }
           } else {
             if (!this._authService.checkInvalidResponse(result))
               this._toastrService.error(result.message);
@@ -2961,7 +3073,7 @@ export class MainClusterComponent implements AfterViewInit {
     this._popupSummaryComponent.close();
   }
 
-  private _openPopupCreateFeature(layer: LayerListModel) {
+  private _openPopupCreateFeature(layer: LayerListModel, data?: any) {
     this._popupSummaryComponent.close();
     this._popupEditorComponent.setCreateCoordinatesFeature(
       this._coordinateData?.shape?.coordinates,
@@ -2977,8 +3089,14 @@ export class MainClusterComponent implements AfterViewInit {
       layer.type,
       (fields) => {
         if (layer.type === ModelType.Dynamic)
-          this._popupEditorDynamicComponent?.open(layer, fields, PopupSize.MD);
-        else this._popupEditorComponent?.open(layer, fields, PopupSize.MD);
+          this._popupEditorDynamicComponent?.open(
+            layer,
+            fields,
+            PopupSize.MD,
+            data
+          );
+        else
+          this._popupEditorComponent?.open(layer, fields, PopupSize.MD, data);
       }
     );
   }
@@ -3257,6 +3375,48 @@ export class MainClusterComponent implements AfterViewInit {
       (layer) => layer.codeOnDb === codeOnDb
     );
     return layer;
+  }
+
+  triggerCreateEvent() {
+    if (this.state) {
+      const shape = this.state.shape as ShapeModel;
+      if (!this._selectedLayerToEditor || !shape) return;
+
+      const coordinate = shape.coordinates;
+
+      const districtVectorImageSource =
+        this._districtVectorImageLayer.getSource();
+      const wardVectorImageSource = this._wardVectorImageLayer.getSource();
+      const districtProperties = this._mapService.getDistrictPropertiesFeature(
+        districtVectorImageSource,
+        coordinate
+      );
+      const wardProperties = this._mapService.getWardPropertiesFeature(
+        wardVectorImageSource,
+        coordinate
+      );
+
+      this._coordinateData = {
+        shape: {
+          type: this._selectedLayerToEditor.shapeType,
+          coordinates: coordinate,
+        },
+        district: districtProperties,
+        ward: wardProperties,
+      };
+
+      const point = this._mapService.initFeature(new Point(coordinate));
+      this._drawCreateLayer.getSource().addFeature(point);
+
+      const resolution = this.DEFAULT_ZOOM_RESOLUTION;
+      const zoom = this._view.getZoomForResolution(resolution);
+      this._mapService.goTo(this._view, coordinate, Math.ceil(zoom));
+
+      this._openPopupCreateFeature(
+        this._selectedLayerToEditor,
+        this.state.data
+      );
+    }
   }
 
   //#endregion

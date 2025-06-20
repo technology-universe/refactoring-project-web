@@ -87,7 +87,7 @@
                             <i class="pi pi-times"></i>
                           </button>
                         </div>
-                      </ng-template>                    
+                      </ng-template>
                     </p-calendar>
 
                     <label for="calendar">Từ - đến</label>
@@ -147,6 +147,14 @@
       </div>
       <div class="col-8 pt-1 text-center" (click)="handleHeaderClick()">
         <strong>{{ title }}</strong>
+        <p-chip
+          [style]="{ 'font-size': '0.875rem', 'font-weight': '600' }"
+          [label]="
+            (dataLog?.length ? dataLog?.length : 0) +
+            '/' +
+            (pagination?.totalRecords ? pagination?.totalRecords : 0)
+          "
+        ></p-chip>
       </div>
       <div class="col-2">
         <button
@@ -205,6 +213,32 @@
         [fields]="fields"
         (onMoveToCoordinates)="onMoveToCoordinates.emit($event)"
       ></popup-log-left-content>
+      <p-divider *ngIf="!pagination?.hasNextPage" align="center">
+        <ng-container *ngIf="dataLog?.length">
+          <em class="pi pi-check-circle"></em>
+          Hoàn thành tải tất cả dữ liệu
+        </ng-container>
+        <ng-container *ngIf="!dataLog?.length">
+          <em class="not-found-content">{{
+            'global_not-found' | translate
+          }}</em>
+        </ng-container>
+      </p-divider>
+      <p-scrollTop
+        target="parent"
+        styleClass="custom-scrolltop"
+        [threshold]="100"
+        icon="pi pi-arrow-up"
+        [style]="{
+          scale: '0.5',
+          position: 'absolute',
+          bottom: pagination?.hasNextPage ? '110px' : '65px',
+          right: '12px'
+        }"
+      ></p-scrollTop>
+    </div>
+    <div *ngIf="pagination?.hasNextPage" class="scroll-down-container">
+      <scroll-down></scroll-down>
     </div>
   </div>
   <div class="card-footer text-right" [hidden]="_isMinimizePopup">

@@ -1,0 +1,83 @@
+<div class="mb-2">
+  <searchbox
+    [id]="'searchMenuId'"
+    (onSearch)="handleSearchMenu($event)"
+  ></searchbox>
+</div>
+<div class="row">
+  <div class="col-6 text-left"></div>
+  <div class="col-6 text-right">
+    <span class="badge---badge-success"
+      ><strong class="font-8"
+        >{{ 'global_amount' | translate }} : {{ totalMenu }}</strong
+      ></span
+    >
+  </div>
+</div>
+<p-treeTable
+  #menuTreeTable
+  [scrollable]="true"
+  [value]="treeNodes"
+  [columns]="cols"
+  [style]="{
+    width: '100%',
+    height: 'calc(100vh - 18.2em)',
+    'padding-bottom': '3em'
+  }"
+  [scrollHeight]="'flex'"
+  [paginator]="true"
+  [rows]="pageSize"
+  [alwaysShowPaginator]="false"
+  selectionMode="checkbox"
+  [(selection)]="selectedNodes"
+  (onFilter)="handleFilterMenu($event)"
+  dataKey="id"
+  (onNodeSelect)="handleNodeSelect($event)"
+  (onNodeUnselect)="handleNodeUnselect($event)"
+  class="p-treetable-sm"
+>
+  <ng-template pTemplate="colgroup" let-columns>
+    <colgroup>
+      <col style="width: 100px" />
+      <col *ngFor="let col of columns" [style]="{ width: col.size }" />
+    </colgroup>
+  </ng-template>
+  <ng-template pTemplate="header" let-columns>
+    <tr>
+      <th class="text-center">{{ 'hide-show' | translate }}</th>
+      <ng-container *ngFor="let col of columns">
+        <th class="text-center">
+          {{ col.header }}
+        </th>
+      </ng-container>
+    </tr>
+  </ng-template>
+  <ng-template
+    pTemplate="body"
+    let-rowNode
+    let-rowData="rowData"
+    let-columns="columns"
+  >
+    <tr>
+      <td class="text-center">
+        <p-treeTableCheckbox
+          [value]="rowNode"
+          [disabled]="
+            rowNode.node.data.allowPerm == 0 ||
+            rowNode.node.data.allowPerm == 2 ||
+            !groupPermissionId
+          "
+        ></p-treeTableCheckbox>
+      </td>
+      <ng-container *ngFor="let col of columns; let i = index">
+        <td [ngClass]="{ 'text-center': col.field === 'seq' }">
+          <p-treeTableToggler
+            [rowNode]="rowNode"
+            *ngIf="i == 0"
+          ></p-treeTableToggler>
+          {{ rowData[col.field] }}
+        </td>
+      </ng-container>
+    </tr>
+  </ng-template>
+</p-treeTable>

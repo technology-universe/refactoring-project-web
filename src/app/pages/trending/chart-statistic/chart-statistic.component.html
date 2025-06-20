@@ -1,0 +1,59 @@
+<!-- CARD chứa 1 lớp dữ liệu -->
+<div class="bg-white shadow rounded-2xl p-4 mb-6">
+  <div class="flex items-center justify-between mb-4">
+    <div class="flex items-center space-x-2">
+      <!-- Icon + tiêu đề lớp -->
+      <span class="text-2xl">
+        <!-- Gợi ý: dùng [ngSwitch] để tự đổi theo loại lớp -->
+        <ng-container [ngSwitch]="title?.toLowerCase()">
+          <span *ngSwitchCase="'chợ'">🛒</span>
+          <span *ngSwitchCase="'siêu thị'">🏬</span>
+          <span *ngSwitchCase="'cửa hàng xăng dầu'">⛽</span>
+          <span *ngSwitchDefault>📊</span>
+        </ng-container>
+      </span>
+      <h2 class="text-xl font-bold">Dự đoán thông tin {{ title?.toLowerCase() }} theo năm </h2>
+    </div>
+  </div>
+  <!-- Hai nút -->
+   <div class="row">
+    <div class="col-6 text-center">
+      <button class="btn btn-sm btn-outline-primary"
+              (click)="onPredict('Number')">
+        🏗️ Dự đoán DN
+      </button>
+
+    </div>
+    <div class="col-6 text-center">
+      <button class="btn btn-sm btn-outline-success"
+              (click)="onPredict('Revenue')">
+        💰 Dự đoán Doanh thu 
+      </button>
+    </div>
+   </div>
+  
+  <div class="row">
+    <!-- Biểu đồ cột -->
+    <div class="col-6 pl-3">
+      <h3 class="text-base font-semibold mb-2">📊 Số lượng lũy kế {{ title?.toLowerCase() }} (đến ngày: {{ lastedDate1 }})</h3>
+      <p-chart
+        type="bar"
+        [data]="chartNumberData"
+        [options]="chartNumberOpts"
+        height="350"
+      ></p-chart>
+    </div>
+
+    <!-- Biểu đồ đường -->
+    <div class="col-6 pl-3">
+      <h3 class="text-base font-semibold mb-2">💰 Doanh thu lũy kế {{ title }} (đến ngày: {{ lastedDate2 }})</h3>
+      <p-chart
+        type="bar"
+        [data]="chartRevenueData"
+        [options]="chartRevenueOpts"
+        height="350"
+        class="mt-2"
+      ></p-chart>
+    </div>
+  </div>
+</div>

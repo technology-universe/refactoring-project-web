@@ -52,6 +52,7 @@ export class CreateUserModel {
   status: {
     code: string
   };
+  domainId?: string;
 }
 
 export class UpdateUserModel {
@@ -73,6 +74,7 @@ export class UpdateUserModel {
   position: {
     code: string
   };
+  domainId?: string;
 }
 
 export interface UserNotifyTypeModel {

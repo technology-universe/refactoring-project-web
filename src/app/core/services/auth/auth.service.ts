@@ -83,6 +83,7 @@ export class AuthService {
       CacheAll.deleteCookie(CacheConst.USER_TOKEN_SSO);
       CacheAll.deleteCookie(CacheConst.USER_TOKEN_SSO_ID);
       CacheAll.deleteCookie(CacheConst.USER_ID);
+      CacheAll.deleteCookie(CacheConst.DOMAIN_ID);
       CacheAll.deleteCookie(CacheConst.USER_IMAGE);
       CacheAll.deleteCookie(CacheConst.USER_DETAIL);
       CacheAll.deleteCookie(CacheConst.USER_SESSION);

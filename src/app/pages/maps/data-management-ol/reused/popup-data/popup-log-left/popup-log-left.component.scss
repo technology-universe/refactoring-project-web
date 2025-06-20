@@ -161,7 +161,7 @@
   z-index: 1;
 }
 
-.scroll-data{
+.scroll-data {
   // max-height: 200px;
   overflow-y: scroll;
   height: 100%;
@@ -175,7 +175,11 @@
   border-left: 2px solid #a7feff;
   border-radius: 16px;
   box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
-  background: linear-gradient(150deg, rgba(135, 135, 135, 0.104) 40%, rgba(187, 185, 255, 0.2) 110%);
+  background: linear-gradient(
+    150deg,
+    rgba(135, 135, 135, 0.104) 40%,
+    rgba(187, 185, 255, 0.2) 110%
+  );
   backdrop-filter: blur(5px);
   border-left: 2px solid rgba(183, 187, 195, 0.35);
   display: block;
@@ -240,7 +244,7 @@
 
 ::ng-deep .calendar-header-custom {
   position: relative;
-  height: 0; 
+  height: 0;
 }
 
 ::ng-deep .calendar-close-btn-circle {
@@ -249,7 +253,7 @@
   right: -20px;
   width: 32px;
   height: 32px;
-  background-color: #2196F3; 
+  background-color: #2196f3;
   border: none;
   border-radius: 50%;
   color: white;
@@ -266,7 +270,9 @@
   background-color: #0d89ec;
 }
 
-
-
-
-
+.scroll-down-container {
+  position: absolute;
+  right: 23px;
+  bottom: 0;
+  scale: 0.5;
+}

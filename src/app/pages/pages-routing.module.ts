@@ -19,18 +19,16 @@ const routes: Routes = [
           import('./dashboard/dashboard.module').then((m) => m.DashboardModule),
       },
       {
+        path: SystemRoutingEnum.TRENDING,
+        canLoad: [AuthGuard],
+        loadChildren: () =>
+          import('./trending/trending.module').then((m) => m.TrendingModule),
+      },
+      {
         path: SystemRoutingEnum.USER_PROFILE,
         canLoad: [AuthGuard],
         loadChildren: () =>
           import('./user/user.module').then((m) => m.UserModule),
-      },
-      {
-        path: SystemRoutingEnum.ERROR,
-        canLoad: [AuthGuard],
-        loadChildren: () =>
-          import('./error-pages/error-pages.module').then(
-            (m) => m.ErrorPagesModule
-          ),
       },
       {
         path: `${SystemRoutingEnum.E_DATA_MANAGEMENT}/maps`,
@@ -44,9 +42,7 @@ const routes: Routes = [
         path: `${SystemRoutingEnum.E_DATA_MANAGEMENT}/phase`,
         canLoad: [AuthGuard],
         loadChildren: () =>
-          import('./e-maps/phase/phase.module').then(
-            (m) => m.PhaseModule
-          ),
+          import('./e-maps/phase/phase.module').then((m) => m.PhaseModule),
       },
       {
         path: SystemRoutingEnum.DATA_MANAGEMENT,
@@ -88,52 +84,19 @@ const routes: Routes = [
           ).then((m) => m.EnterpriseModule),
       },
       {
+        path: `${SystemRoutingEnum.DATA_MANAGEMENT}/business-organization`,
+        canLoad: [AuthGuard],
+        loadChildren: () =>
+          import(
+            './maps/business-organization/business-organization.module'
+          ).then((m) => m.BusinessOrganizationModule),
+      },
+      {
         path: `${SystemRoutingEnum.INDUSTRIAL_PROMOTION}`,
         canLoad: [AuthGuard],
         loadChildren: () =>
           import('./industrial-promotion/extended.module').then(
             (m) => m.ExtendedModule
-          ),
-      },
-      {
-        path: `${SystemRoutingEnum.COMPLAINT_MANAGEMENT}`,
-        canLoad: [AuthGuard],
-        loadChildren: () =>
-          import('./complaint-management/complaint-management.module').then(
-            (m) => m.ComplaintManagementModule
-          ),
-      },
-      {
-        path: `${SystemRoutingEnum.DENOUNCE_MANAGEMENT}`,
-        canLoad: [AuthGuard],
-        loadChildren: () =>
-          import('./denounce-management/denounce-management.module').then(
-            (m) => m.DenounceManagementModule
-          ),
-      },
-      {
-        path: SystemRoutingEnum.LEGAL_MANAGEMENT,
-        component: PageFrameComponent,
-        canLoad: [AuthGuard],
-        loadChildren: () =>
-          import('./legal-management/legal-management.module').then(
-            (m) => m.LegalManagementModule
-          ),
-      },
-      {
-        path: SystemRoutingEnum.LETTER,
-        canLoad: [AuthGuard],
-        loadChildren: () =>
-          import('./letter-management/letter-management.module').then(
-            (m) => m.LetterManagementModule
-          ),
-      },
-      {
-        path: SystemRoutingEnum.RECEIVING_CITIZENS,
-        canLoad: [AuthGuard],
-        loadChildren: () =>
-          import('./receiving-citizens/receiving-citizens.module').then(
-            (m) => m.ReceivingCitizensModule
           ),
       },
       {
@@ -243,14 +206,6 @@ const routes: Routes = [
           ),
       },
       {
-        path: SystemRoutingEnum.FIELD_SURVEY,
-        canLoad: [AuthGuard],
-        loadChildren: () =>
-          import('./field-survey/field-survey.module').then(
-            (m) => m.FieldSurveyModule
-          ),
-      },
-      {
         path: SystemRoutingEnum.REPORT_FORM,
         canLoad: [AuthGuard],
         loadChildren: () =>
@@ -267,30 +222,26 @@ const routes: Routes = [
           ),
       },
       {
-        path: SystemRoutingEnum.VIOLATION,
-        loadChildren: () =>
-          import('./violation-management/violation-management.module').then(
-            (m) => m.ViolationManagementModule
-          ),
-      },
-      {
-        path: SystemRoutingEnum.PROMOTION_MANAGEMENT,
-        loadChildren: () =>
-          import('./promotion-management/promotion-management.module').then(
-            (m) => m.PromotionManagementModule
-          ),
-      },
-      {
-        path: SystemRoutingEnum.INTRODUCE,
-        canLoad: [AuthGuard],
-        loadChildren: () =>
-          import('./introduce/introduce.module').then((m) => m.IntroduceModule),
-      },
-      {
         path: SystemRoutingEnum.SYS_PARAM,
         canLoad: [AuthGuard],
         loadChildren: () =>
           import('./sys-param/sys-param.module').then((m) => m.SysParamModule),
+      },
+      {
+        path: SystemRoutingEnum.PERMISSION_V2,
+        canLoad: [AuthGuard],
+        loadChildren: () =>
+          import('./permissionv2/permission-v2.module').then(
+            (m) => m.PermissionV2Module
+          ),
+      },
+      {
+        path: SystemRoutingEnum.ERROR,
+        canLoad: [AuthGuard],
+        loadChildren: () =>
+          import('./error-pages/error-pages.module').then(
+            (m) => m.ErrorPagesModule
+          ),
       },
       { path: '', redirectTo: SystemRoutingEnum.AUTH, pathMatch: 'full' },
     ],

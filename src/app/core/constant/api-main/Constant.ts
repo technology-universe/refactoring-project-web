@@ -104,6 +104,7 @@ export const Constant = {
     DISTRICT_GET: 'District',
     DISTRICT_CREATE: 'District',
     DISTRICT_UPDATE: 'District/{id}',
+    WARD_BY_PROVINCE_ID: 'Ward/byProvinceId/{provinceId}?sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}',
     WARD_OF: 'Ward/of/{code}?sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}',
     WARD_BY: 'Ward/by/{code}?sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}',
     WARD_GET: 'Ward',
@@ -860,6 +861,16 @@ export const Constant = {
     ENTERPRISE_GET_BY_ID: 'EnterprisesDPI/{id}',
     ENTERPRISE_LIST_CRUD: 'EnterprisesDPI',
 
+    BUSINESS_ENTITY_LIST: 'BusinessEntity?sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}',
+    BUSINESS_ENTITY_LIST_PAGING: 'BusinessEntity/listPaging?pageIndex={page}&sortBy={sortBy}&sortOrder={sort}&searchKey={searchKey}',
+    BUSINESS_ENTITY_GET_BY_ID: 'BusinessEntity/{id}',
+    BUSINESS_ENTITY_LIST_CRUD: 'BusinessEntity',
+
+    BASE_ENT_GET_BY_ID: 'BaseEnt/{id}',
+    BASE_ENT_LIST_CRUD: 'BaseEnt',
+
+    BASE_ENT_LIST_PAGING: 'BaseEnt/listPaging?pageIndex={page}&pageSize={pageSize}&sortBy={sortBy}&sortOrder={sort}&searchKey={searchKey}&businessEntityId={businessEntityId}',
+
     SUPPORT_INDUSTRY_LIST: 'SupportIndustry?sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}',
     SUPPORT_INDUSTRY_PARENT_LIST: 'SupportIndustry/parent?sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}',
     SUPPORT_INDUSTRY_CRUD: 'SupportIndustry/{id}',
@@ -1075,5 +1086,8 @@ export const Constant = {
     // DenounceMeetingMinutesDiscussContent
     DENOUNCE_MEETING_MINUTES_DISCUSS_CONTENT_LIST_PAGING: "DenounceMeetingMinutesDiscussContent/listPaging?pageIndex={pageIndex}&pageSize={pageSize}&sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}",
     DENOUNCE_MEETING_MINUTES_DISCUSS_CONTENT_CRUD: "DenounceMeetingMinutesDiscussContent/{id}",
+    // API trending
+    PREDICTION: 'Predict?model={model}&objclassCode={objclassCode}',
+    PREDICTION_CREATE: 'Predict',
 
   }

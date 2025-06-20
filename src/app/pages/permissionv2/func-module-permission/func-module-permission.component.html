@@ -1,0 +1,122 @@
+<div id="functionPermissionContainer">
+  <div class="mb-2">
+    <searchbox
+      pInputText
+      [id]="'searchPermissionId'"
+      (input)="tt.filterGlobal($event.target.value, 'contains')"
+    ></searchbox>
+  </div>
+  <div class="col-12 text-right">
+    <button
+      class="btn btn-success float-left"
+      *ngIf="listChangedPermissionObjClass?.length > 0"
+      (click)="handleSubmit($event)"
+    >
+      <span class="mdi mdi-content-save"></span>
+      {{ 'global_submit' | translate }}
+    </button>
+    <span class="badge badge-success">
+      <strong class="font-8">
+        {{ 'global_amount' | translate }} :
+        {{ calculateTotalRecords(tt) }}
+      </strong>
+    </span>
+  </div>
+
+  <p-treeTable
+    #tt
+    [value]="listObjClassNode"
+    [columns]="cols"
+    [paginator]="true"
+    [rows]="pageSize"
+    [scrollable]="true"
+    [scrollHeight]="'flex'"
+    [style]="{ height: 'calc(100vh - 21rem)', 'margin-bottom': '52px' }"
+  >
+    <ng-template pTemplate="colgroup" let-columns>
+      <colgroup>
+        <col *ngFor="let col of columns" [ngStyle]="{ width: col.width }" />
+      </colgroup>
+    </ng-template>
+    <ng-template pTemplate="header" let-columns>
+      <tr>
+        <ng-container *ngFor="let col of columns; let i = index">
+          <th *ngIf="i === 0" colspan="2" class="text-center custom-header">
+            &nbsp;
+            <div class="text-centce">&nbsp;</div>
+            <div class="header-content">
+              <selectbox-menu-objclass
+                *ngIf="listFuncModules?.length > 0"
+                [selectedId]="menuId"
+                [data]="listFuncModules"
+                [validData]="listMenuPermission"
+                (onSelect)="handleSelectFuncModule($event, tt)"
+              ></selectbox-menu-objclass>
+            </div>
+          </th>
+
+          <th *ngIf="i > 1" class="text-center custom-header">
+            {{ col.header }}
+            <div class="header-content">
+              <p-checkbox
+                *ngIf="col.type === 'checkbox'"
+                binary="true"
+                [disabled]="
+                  !groupPermissionId ||
+                  tt.filteredNodes?.length === 0 ||
+                  isDisableCheckAllPermission(col.disabled, tt)
+                "
+                [ngModel]="checkAll[col.field]"
+                (ngModelChange)="
+                  handleCheckAllPermission($event, col.field, col.disabled, tt)
+                "
+              ></p-checkbox>
+            </div>
+          </th>
+        </ng-container>
+      </tr>
+    </ng-template>
+    <ng-template
+      pTemplate="body"
+      let-rowNode
+      let-rowData="rowData"
+      let-columns="columns"
+      let-rowIndex="rowIndex"
+    >
+      <tr>
+        <ng-container *ngFor="let col of columns; let i = index">
+          <td [ngClass]="{ 'text-center': i > 0 }">
+            <ng-container *ngIf="i === 0">
+              <p-treeTableToggler [rowNode]="rowNode"></p-treeTableToggler>
+              <strong>{{ displayRowIndex(rowNode.node, tt) }}. </strong>
+              {{ rowData ? rowData[col.field] : '' }}
+            </ng-container>
+            <ng-container *ngIf="i === 1">
+              <button
+                class="btn btn-action hover-show"
+                title="{{ 'global_edit' | translate }}"
+                (click)="handleOpenUpdateObjClassModal(rowData.id)"
+              >
+                <span class="mdi mdi-pencil text-primary"></span>
+              </button>
+            </ng-container>
+            <ng-container *ngIf="i > 1">
+              <p-checkbox
+                binary="true"
+                [disabled]="!groupPermissionId || rowData[col.disabled]"
+                [ngModel]="rowData[col.field]"
+                (ngModelChange)="
+                  handleCheckPermission($event, col.field, rowNode.node)
+                "
+              ></p-checkbox>
+            </ng-container>
+          </td>
+        </ng-container>
+      </tr>
+    </ng-template>
+  </p-treeTable>
+
+  <create-permission-obj
+    (onClick)="handleSubmitUpdateObjClass($event)"
+  ></create-permission-obj>
+</div>

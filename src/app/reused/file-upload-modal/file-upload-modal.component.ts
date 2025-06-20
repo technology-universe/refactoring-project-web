@@ -172,7 +172,7 @@ export class FileUploadModalComponent implements OnInit {
     link.href = url;
     link.click();
   }
-  handleDownloadTemplateImportData() {
+  handleDownloadTemplateImportData($event) {
     this.valueTargetService.downloadTemplate(this.planId).subscribe(
       (rs) => {
         if (rs.type === 'application/json') {

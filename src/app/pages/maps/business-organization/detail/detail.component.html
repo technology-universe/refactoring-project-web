@@ -1,0 +1,154 @@
+<div class="content-wrapper">
+  <div class="page-header">
+    <h3 class="page-title text-uppercase">
+      <button
+        class="btn btn-exit"
+        title="{{ 'global_back' | translate }}"
+        (click)="back()"
+      >
+        <em class="mdi mdi-keyboard-backspace"></em>
+      </button>
+      {{ 'ent-management-ent_infor_title' | translate }}
+    </h3>
+  </div>
+
+  <div class="card">
+    <div class="card-body">
+      <div class="detail-page">
+        <div class="row">
+          <div class="col-5 p-0 pr-1">
+            <enterprise-update
+              (onSetDrawType)="drawType = $event"
+            ></enterprise-update>
+            <div
+              class="w-100"
+              style="
+                display: flex;
+                align-items: center;
+                flex-direction: row;
+                justify-content: space-between;
+              "
+            >
+              <p-divider class="w-100 mr-2" align="left">
+                <b>{{ 'business-baseent-title' | translate }}</b>
+                <p-badge [value]="numOfPage"></p-badge>
+              </p-divider>
+              <div
+                style="
+                  display: flex;
+                  flex-direction: row;
+                  align-items: center;
+                  justify-content: flex-end;
+                "
+              >
+                <div class="mr-2" style="width: 200px">
+                  <searchbox
+                    [id]="'searchEnterprise'"
+                    [value]="searchKey"
+                    (onSearch)="handleSearch($event)"
+                  ></searchbox>
+                </div>
+                <button
+                  pButton
+                  pRipple
+                  (click)="handleOpenCreateModal()"
+                  icon="pi pi-plus"
+                  class="p-button-rounded"
+                ></button>
+              </div>
+            </div>
+
+            <div class="row">
+              <p-table
+                [scrollable]="true"
+                scrollHeight="calc(100vh - 32rem)"
+                [paginator]="true"
+                [rows]="pageSize"
+                [totalRecords]="numOfPage"
+                [lazy]="true"
+                [value]="listBaseEnt"
+                selectionMode="single"
+                dataKey="code"
+                [style]="{ height: 'calc(100vh - 28rem)' }"
+                (onLazyLoad)="handleChangePage($event)"
+                (onRowSelect)="
+                  handleOpenUpdateModal($event.data.id, $event.data)
+                "
+                [(selection)]="listBaseEntSelected"
+              >
+                <ng-template pTemplate="body" let-baseEnt>
+                  <tr [pSelectableRow]="baseEnt">
+                    <td>
+                      <div
+                        style="display: flex; justify-content: space-between"
+                      >
+                        <div><strong>Tên: </strong>{{ baseEnt.name }}</div>
+                        <div><strong>Mã: </strong>{{ baseEnt.code }}</div>
+                      </div>
+                      <div>
+                        <strong>
+                          Địa chỉ:
+                          <i
+                            *ngIf="baseEnt.isDefaultBranch"
+                            pTooltip="Chi nhánh chính"
+                            class="pi pi-check"
+                            style="color: #689f38"
+                          ></i>
+                        </strong>
+                        {{ baseEnt.address }}
+                      </div>
+                    </td>
+                  </tr>
+                </ng-template>
+              </p-table>
+            </div>
+          </div>
+          <div class="col-7 p-0 pl-1">
+            <div #mapContainer class="mapContainer">
+              <enterprise-map
+                [config]="{
+                  bbox: bbox,
+                  provinceId: provinceId
+                }"
+                [isCreate]="isCreate"
+                [listShape]="listBaseEntShape"
+                [drawType]="drawType"
+                [shapeModel]="sidebarProperties?.data?.vN2000Shape"
+                (onMapClicked)="handleMapClicked($event)"
+                (onMapSelect)="handleMapSelect($event)"
+              ></enterprise-map>
+              <p-sidebar
+                styleClass="p-sidebar-md"
+                [(visible)]="display"
+                position="bottom"
+                [modal]="false"
+                [style]="{ height: '300px' }"
+                (onHide)="handleHideSidebar()"
+              >
+                <p-divider [style]="{ width: '95%' }" align="left">
+                  <b>{{ 'business-baseent-is_default_branch' | translate }}</b>
+                  <p-checkbox
+                    binary="true"
+                    inputId="binary"
+                    (onChange)="
+                      createBaseEnt?.formGroup?.controls?.isDefaultBranch?.setValue(
+                        $event.checked
+                      )
+                    "
+                    [ngModel]="sidebarProperties?.data?.isDefaultBranch"
+                  ></p-checkbox>
+                </p-divider>
+                <create-base-ent
+                  #createBaseEnt
+                  [config]="sidebarProperties"
+                  (onActionSuccess)="handleSubmitSuccess($event)"
+                  (onSubmitDelete)="handleSubmitDelete($event)"
+                ></create-base-ent>
+              </p-sidebar>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

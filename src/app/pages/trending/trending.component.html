@@ -1,0 +1,21 @@
+<div class="text-center">
+  <h1 class="text-xl font-bold mb-2"> Dashboard Trending</h1>
+</div>
+<app-chart-statistic
+  *ngIf="markets"
+  [data]="markets"
+  [datarevenues]="marketrevenues"
+  [title]="'Chợ'"
+></app-chart-statistic>
+<app-chart-statistic
+  *ngIf="petrolstations"
+  [data]="petrolstations"
+  [datarevenues]="petrolstationrevenues"
+  [title]="'Cửa hàng xăng dầu'"
+></app-chart-statistic>
+<app-chart-statistic
+  *ngIf="supermarkets"
+  [data]="supermarkets"
+  [datarevenues]="supermarketrevenues"
+  [title]="'Siêu thị'"
+></app-chart-statistic>

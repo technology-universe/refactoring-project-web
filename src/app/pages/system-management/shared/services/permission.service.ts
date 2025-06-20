@@ -64,8 +64,23 @@ export class PermissionService {
     return this.http.get(url);
   }
 
+  GP_getListPaging_V2(page: number, sort: string, sortBy:string, searchKey: string){
+    const url = this.systemApiUrl.concat(Constant.SM_GP_LIST_PAGING_V2)
+                                        .replace("{page}", "" + page)
+                                        .replace("{sort}", sort)
+                                        .replace("{sortBy}", sortBy)
+                                        .replace("{searchKey}", searchKey);    
+    return this.http.get(url);
+  }
+
   GP_getList(searchKey: string){
     const url = this.systemApiUrl.concat(Constant.SM_GP_GET_LIST)
+                                        .replace("{searchKey}", searchKey);    
+    return this.http.get(url);
+  }
+
+  GP_getList_V2(searchKey: string){
+    const url = this.systemApiUrl.concat(Constant.SM_GP_GET_LIST_V2)
                                         .replace("{searchKey}", searchKey);    
     return this.http.get(url);
   }
@@ -145,7 +160,7 @@ export class PermissionService {
   }
 
   OC_getListV2(searchKey: string, funcModuleCode: string){
-    const url = this.dynamicApiUrl.concat(Constant.OBJECT_CLASS_V2_GET_LIST)
+    const url = this.dynamicApiUrl.concat(Constant.OBJECT_CLASS_DYNAMIC_GET_LIST)
                                         .replace("{searchKey}", searchKey)
                                         .replace("{funcModuleCode}", funcModuleCode);    
     return this.http.get(url);

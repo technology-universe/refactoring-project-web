@@ -23,16 +23,16 @@
                     style="font-weight: bold; padding-right: 13px; line-height: 34px; ">{{'category-province' |
                     translate}}:</label>
                 <div>
-                    <select id="se-option" [(ngModel)]="provinceValue" (change)="getDistrict($event.target.value)"
+                    <select id="se-option" [(ngModel)]="provinceValue" (change)="getWardByProvinceId($event.target.value)"
                         class="custom-select">
                         <option value="" disabled selected>{{'category-level-1-select' | translate}}</option>
-                        <option *ngFor="let province of listProvince" [value]="province.code"> {{province.name}}
+                        <option *ngFor="let province of listProvince" [value]="province.id"> {{province.name}}
                         </option>
                     </select>
                 </div>
             </div>
         </div>
-        <div class="col-6">
+        <!-- <div class="col-6">
             <div class="row">
                 <label for="se-option"
                     style="font-weight: bold; padding-right: 28px; line-height: 34px; ">{{'category-district' |
@@ -46,7 +46,7 @@
                     </select>
                 </div>
             </div>
-        </div>
+        </div> -->
     </div>
     <div class="col-12 text-right">
         <span class="badge---badge-success"><strong class="font-8">{{'global_amount' | translate }} : {{listWard.length}}</strong></span>

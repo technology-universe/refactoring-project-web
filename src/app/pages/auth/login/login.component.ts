@@ -24,6 +24,7 @@ import { PopupLicenseComponent } from './popup-license/popup-license.component';
   styleUrls: ['./login.component.scss'],
 })
 export class LoginComponent implements OnInit {
+  private readonly ERROR_MESSAGE_LOGIN_SSO = 'errorMessageLoginSSO';
   readonly INFORMATION = GlobalVariables.information;
 
   isSTG = isSTG;
@@ -35,6 +36,7 @@ export class LoginComponent implements OnInit {
   loginData: LoginModel;
   token: string;
   deviceId: string;
+  ssoButtonTitle: string = decodeURIComponent(environment.LOGIN_BUTTON_TITLE);
   ssoUrl: string;
   ssoCode: string;
   ssoSessionState: string;
@@ -46,7 +48,8 @@ export class LoginComponent implements OnInit {
   redirectUrl: string = '';
   isShowLoading: boolean = false;
 
-  @ViewChild(PopupLicenseComponent) popupLicenseComponent!: PopupLicenseComponent;
+  @ViewChild(PopupLicenseComponent)
+  popupLicenseComponent!: PopupLicenseComponent;
 
   constructor(
     private _authService: AuthService,
@@ -55,7 +58,17 @@ export class LoginComponent implements OnInit {
     private _translateService: TranslateService,
     private _activatedRoute: ActivatedRoute,
     private _modalService: NgbModal
-  ) {}
+  ) {
+    _activatedRoute.queryParams.subscribe((params) => {
+      if (params.sp && params.tenantDomain) {
+        const errorMessageLoginSSO = sessionStorage.getItem(
+          this.ERROR_MESSAGE_LOGIN_SSO
+        );
+        if (errorMessageLoginSSO) _toastrService.error(errorMessageLoginSSO);
+        sessionStorage.removeItem(this.ERROR_MESSAGE_LOGIN_SSO);
+      }
+    });
+  }
 
   ngOnInit() {
     const loginSSOUrl = decodeURIComponent(environment?.LOGIN_SSO_URL);
@@ -81,11 +94,11 @@ export class LoginComponent implements OnInit {
     this.getSysParamNoAuth(this.host);
   }
   getSysParamNoAuth(code: string) {
-    this._authService.getSysParamNoAuth(code).subscribe((rs:any) => {
+    this._authService.getSysParamNoAuth(code).subscribe((rs: any) => {
       this.data = rs.data;
-      if(this.data) {
+      if (this.data) {
         this.parsedValue = JSON.parse(this.data.value);
-      }else {
+      } else {
         this.parsedValue = null;
       }
     });
@@ -190,6 +203,17 @@ export class LoginComponent implements OnInit {
         // redirect to OTP if !deviceid
         else if (result.code === 0 && !result.data) {
           this._routerService.navigate(['auth/verify-account'], {});
+        } else if (result.code === 4) {
+          sessionStorage.setItem(this.ERROR_MESSAGE_LOGIN_SSO, result.message);
+          const idTokenSSO = result.data?.tokenSSO?.id_token;
+          const logoutSSOUrl = environment?.LOGOUT_SSO_URL;
+          if (idTokenSSO && logoutSSOUrl) {
+            const decodeLogoutSSOUrl = decodeURIComponent(logoutSSOUrl);
+            const validLogoutSSOUrl = decodeLogoutSSOUrl
+              ?.replace('{domainUrl}', window?.location?.origin ?? '')
+              ?.replace('{id_token_hint}', idTokenSSO ?? '');
+            window.location.href = validLogoutSSOUrl;
+          }
         } else if (!result.data) {
           this._toastrService.error(result.message);
         } else {
@@ -242,12 +266,14 @@ export class LoginComponent implements OnInit {
           if (!this.checkValidRedirectUrl(this.redirectUrl))
             this.redirectUrl = SystemRoutingEnum.HOME;
           const data = result.data as LoginSuccessDataModel;
+          const domainId = data.user?.domainId;
           const userId = data.user?.id;
           const isFirst = data.user?.isFirst;
           const loginSession = new Date().getTime();
           this.isRemind = data.isRemind;
 
           CacheAll.setCookie(CacheConst.USER_ID, userId, 0);
+          CacheAll.setCookie(CacheConst.DOMAIN_ID, domainId, 0);
           CacheAll.setCookie(CacheConst.USER_IMAGE, data.user?.avatarUrl, 0);
           CacheAll.setCookie(CacheConst.USER_SESSION, loginSession + '', 0);
           CacheAll.setCookie(CacheConst.USER_TOKEN, data.accessToken, 0);
@@ -263,7 +289,9 @@ export class LoginComponent implements OnInit {
               `
                 <div style="display: flex; align-items: center;">
                   <span style="font-size: 30px; margin-right: 10px;">⚠️</span>
-                  <span><b>${this._translateService.instant(result.message)}</b></span>
+                  <span><b>${this._translateService.instant(
+                    result.message
+                  )}</b></span>
                 </div>
               `,
               '',
@@ -274,9 +302,9 @@ export class LoginComponent implements OnInit {
                 timeOut: 0,
                 closeButton: true,
                 tapToDismiss: false,
-                disableTimeOut: true
+                disableTimeOut: true,
               }
-            );                                
+            );
           }
           //notify and redirect
           this._toastrService.success(
@@ -291,9 +319,9 @@ export class LoginComponent implements OnInit {
         else if (result.code === 0 && !result.data) {
           this._routerService.navigate(['auth/verify-account'], {});
         } else if (!result.data) {
-          if(this.checkLicense(result.code)) return this.popupLicenseComponent.show();
-          else
-          this._toastrService.error(result.message);
+          if (this.checkLicense(result.code))
+            return this.popupLicenseComponent.show();
+          else this._toastrService.error(result.message);
         } else {
           this._toastrService.error(
             this._translateService.instant('auth_incorrect-user-pass')

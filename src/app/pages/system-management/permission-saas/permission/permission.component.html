@@ -1,0 +1,27 @@
+<div class="card full-height">
+  <div class="card-body">
+    <div class="detail-page">
+      <ngb-tabset #tabset="ngbTabset">
+        <ngb-tab id="menu">
+          <ng-template ngbTabTitle> Menu </ng-template>
+          <ng-template ngbTabContent>
+            <menu-permission
+              [groupPermissionId]="groupPermissionId"
+            ></menu-permission>
+          </ng-template>
+        </ngb-tab>
+        <ngb-tab id="group">
+          <ng-template ngbTabTitle>
+            {{ 'permission-perm-obj' | translate }}
+          </ng-template>
+          <ng-template ngbTabContent>
+            <func-module-permission
+              [selectedGroupPermission]="selectedGroupPermission"
+              [groupPermissionId]="groupPermissionId"
+            ></func-module-permission>
+          </ng-template>
+        </ngb-tab>
+      </ngb-tabset>
+    </div>
+  </div>
+</div>

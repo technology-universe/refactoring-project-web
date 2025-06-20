@@ -68,4 +68,4 @@
             {{'global_cancel' | translate}}</button>
     </div>
 </div>
-<file-upload-modal [fileTypeCode]="inspectionFileType" [fileData]="fileUploaded" [files]="fileUpload" (submit)="updateFile($event)"></file-upload-modal>
+<file-upload-modal [fileTypeCode]="inspectionFileType" [fileData]="fileUploaded" [files]="fileUpload" (submit)="updateFile($event)" [isShowButton] = "false"></file-upload-modal>

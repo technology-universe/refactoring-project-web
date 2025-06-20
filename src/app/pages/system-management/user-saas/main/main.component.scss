@@ -1,0 +1,41 @@
+.department-overflow {
+    width: 25%; 
+    overflow: hidden;
+    text-overflow: ellipsis; 
+    line-height: 1.1rem;
+}
+
+.fixed-width {
+    min-width: 60rem!important;
+    width: 100%;
+}
+
+.position {
+    font-size: .8rem;
+}
+
+.font-weight-600 {
+    font-weight: 600;
+    font-size: .9rem;
+}
+
+.row-w-120 {
+    min-width: 120px !important;
+    width: 120px !important;
+}
+
+
+.row-w-60 {
+    min-width: 60px !important;
+    width: 60px !important;
+}
+
+.row-w-20-perc {
+    min-width: 20% !important;
+    width: 20% !important;
+}
+
+.row-w-300 {
+    min-width: 300px !important;
+    width: 300px !important;
+}

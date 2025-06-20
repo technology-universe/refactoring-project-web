@@ -27,10 +27,10 @@ export class LayerListComponent implements OnInit {
   }
   @Input() set layerGroupData(value: LayerGroupModel[]) {
     this._layerGroupData = value?.map((group) => {
-      const validChildren = group.childrend.filter((layer) =>
+      const validChildren = group.children.filter((layer) =>
         this.checkPermission(layer, this._permissionViewType)
       );
-      return { ...group, childrend: validChildren };
+      return { ...group, children: validChildren };
     });
     this.getLayers();
     this.getPlanningLayers();
@@ -156,7 +156,7 @@ export class LayerListComponent implements OnInit {
     );
     this.layerGroup = this.layerGroupData.map((group) => ({
       ...group,
-      childrend: group.childrend.filter(
+      children: group.children.filter(
         (layer) => layer.extra && !JSON.parse(layer.extra)?.isPlaning
       ),
     }));
@@ -168,7 +168,7 @@ export class LayerListComponent implements OnInit {
     );
     this.layerPlanningGroup = this.layerGroupData.map((group) => ({
       ...group,
-      childrend: group.childrend.filter(
+      children: group.children.filter(
         (layer) => layer.extra && JSON.parse(layer.extra)?.isPlaning
       ),
     }));

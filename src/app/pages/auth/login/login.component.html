@@ -18,7 +18,7 @@
       class="error-status"
     >
       <div *ngIf="Username.errors.required">
-        {{ "validate-username-mail-phone_require" | translate }}
+        {{ 'validate-username-mail-phone_require' | translate }}
       </div>
     </div>
   </div>
@@ -39,7 +39,7 @@
       class="error-status"
     >
       <div *ngIf="Password.errors.required">
-        {{ "validate-password_require" | translate }}
+        {{ 'validate-password_require' | translate }}
       </div>
     </div>
   </div>
@@ -50,13 +50,13 @@
       [disabled]="loginFormGroup.invalid"
       (click)="submitLogin()"
     >
-      {{ "auth_signin" | translate }}
+      {{ 'auth_signin' | translate }}
     </button>
     <a
       *ngIf="ssoUrl"
       class="btn btn-block btn-dark btn-lg font-weight-medium auth-form-btn"
       [href]="ssoUrl"
-      >{{ "auth_signin_sso" | translate }}</a
+      >{{ ssoButtonTitle }}</a
     >
   </div>
   <div class="my-2 d-flex justify-content-between align-items-center">
@@ -66,14 +66,14 @@
   </div>
   <div class="text-center mt-4 font-weight-light">
     <p class="mb-0 not-have-acc">
-      {{ "auth_not-have-account" | translate }} <br />
-      <span class="font-size-sm">({{ "auth_contact-admin" | translate }})</span>
+      {{ 'auth_not-have-account' | translate }} <br />
+      <span class="font-size-sm">({{ 'auth_contact-admin' | translate }})</span>
       <br />
       <ng-container *ngIf="!isSTG && !isHGI">
         <a routerLink="/auth/register">
-          {{ "auth_register" | translate }}
+          {{ 'auth_register' | translate }}
         </a>
-        {{ "auth_create_ent_user" | translate }}
+        {{ 'auth_create_ent_user' | translate }}
       </ng-container>
     </p>
   </div>
@@ -88,12 +88,12 @@
     </p>
     <p class="infor">
       <em class="mdi mdi-email-variant pr-2"></em
-      >{{ "global_mail" | translate }}:
+      >{{ 'global_mail' | translate }}:
       {{ parsedValue.Email }}
     </p>
     <p class="infor">
       <em class="mdi mdi-phone-outline pr-2"></em
-      >{{ "auth_phone" | translate }}:
+      >{{ 'auth_phone' | translate }}:
       {{ parsedValue.Phone }}
     </p>
   </ng-container>
@@ -106,12 +106,12 @@
     </p>
     <p class="infor">
       <em class="mdi mdi-email-variant pr-2"></em
-      >{{ "global_mail" | translate }}:
+      >{{ 'global_mail' | translate }}:
       {{ INFORMATION.email }}
     </p>
     <p class="infor">
       <em class="mdi mdi-phone-outline pr-2"></em
-      >{{ "auth_phone" | translate }}:
+      >{{ 'auth_phone' | translate }}:
       {{ INFORMATION.phone }}
     </p>
   </ng-template>

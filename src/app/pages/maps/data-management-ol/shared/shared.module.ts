@@ -26,6 +26,8 @@ import { InfiniteScrollModule } from 'ngx-infinite-scroll';
 import { PopupLogRightContentComponent } from '../widgets/search-widget/popup-log-right-content/popup-log-right-content.component';
 import { FieldsetModule } from 'primeng/fieldset';
 import { TagModule } from 'primeng/tag';
+import { ChipModule } from 'primeng/chip';
+import { ScrollTopModule } from 'primeng/scrolltop';
 import { PopupLogLeftContentComponent } from '../reused/popup-data/popup-log-left-content/popup-log-left-content.component';
 
 @NgModule({
@@ -59,6 +61,8 @@ import { PopupLogLeftContentComponent } from '../reused/popup-data/popup-log-lef
     InfiniteScrollModule,
     FieldsetModule,
     TagModule,
+    ChipModule,
+    ScrollTopModule,
   ],
   exports: [
     SelecboxSingleChoiceComponent,

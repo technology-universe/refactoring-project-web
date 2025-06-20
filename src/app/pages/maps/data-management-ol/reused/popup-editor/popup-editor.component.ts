@@ -755,7 +755,7 @@ export class PopupEditorComponent implements OnInit {
     this.isHiddenPopup = false;
     this.isMinimizePopup = false;
     this.popupSize = size;
-    this.isCreatePopup = !data;
+    this.isCreatePopup = !data?.['id'];
 
     this.selectedLayer = layerEditor;
     this.layerFields = layerFields.filter(
@@ -861,7 +861,7 @@ export class PopupEditorComponent implements OnInit {
     }
     this._returnData = AutoFormProcess.FormatToShowing(
       this.data,
-      this.isCreatePopup,
+      this.data ? false : this.isCreatePopup,
       this.layerFields,
       this._notShowingEditorFields
     );

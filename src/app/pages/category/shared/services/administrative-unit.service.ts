@@ -39,6 +39,13 @@ export class AdministrativeUnitService {
         return this.http.get(url)
     }
 
+    getWardByProvinceId(provinceId: string, sortBy: string, sortOrder: string, searchKey: string) {
+        const url = this.catApiUrl.concat(Constant.WARD_BY_PROVINCE_ID).replace('{provinceId}', provinceId).replace("{sortBy}", sortBy)
+            .replace("{sortOrder}", sortOrder)
+            .replace("{searchKey}", searchKey)
+        return this.http.get(url)
+    }
+
     createProvince(data: any) {
         let url = this.catApiUrl.concat(Constant.PROVINCE_CREATE);
         return this.http.post(url, data).toPromise()

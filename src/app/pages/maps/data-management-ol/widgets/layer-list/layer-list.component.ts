@@ -36,10 +36,10 @@ export class LayerListComponent implements OnInit {
   }
   @Input() set layerGroupData(value: LayerGroupModel[]) {
     this._layerGroupData = value?.map((group) => {
-      const validChildren = group.childrend.filter((layer) =>
+      const validChildren = group.children.filter((layer) =>
         this.checkPermission(layer, this._permissionViewType)
       );
-      return { ...group, childrend: validChildren };
+      return { ...group, children: validChildren };
     });
   }
   get layerGroupData() {
@@ -142,11 +142,11 @@ export class LayerListComponent implements OnInit {
     if (isVisible)
       this.selectedLayers = [
         ...this.selectedLayers,
-        ...group.childrend.map((child) => child.id),
+        ...group.children.map((child) => child.id),
       ];
     else
       this.selectedLayers = this.selectedLayers.filter((layerId) =>
-        group.childrend.every((child) => child.id !== layerId)
+        group.children.every((child) => child.id !== layerId)
       );
 
     this.onChecked.emit({
@@ -229,7 +229,7 @@ export class LayerListComponent implements OnInit {
   }
 
   isCheckAllLayerGroup(group: LayerGroupModel) {
-    return group.childrend.every((child) =>
+    return group.children.every((child) =>
       this.selectedLayers.includes(child.id)
     );
   }

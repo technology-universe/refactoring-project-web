@@ -6,6 +6,9 @@ export const Constant = {
     AUTH_TOKEN_VALIDATE: 'validateToken',
     AUTH_USER_PERMISSION: 'permission/byUserId',
 
+    PROVINCE: 'Province',
+    MENU_LIST_TREE_V2: "V2MenuPermission/listtree?domainId={domainId}",
+
     AUTH_REGISTER: 'register/enterprise',
     GET_SYS_PARAM_NO_AUTH: 'SysParam/byConditionNoAuth?code={code}&catParameterCode=THAMSO_DOMAIN',
     GET_SYS_PARAM: 'SysParam/byCondition?code={code}&catParameterCode=THAMSO_DOMAIN',
@@ -36,6 +39,10 @@ export const Constant = {
     REGISTER_ENT:"Enterprise",
     UPDATE_ENT:"Enterprise/{id}",
 
+    //SYSTEM MENU OBJCLASS
+    SM_OBJCLASS_CREATE: 'SYS_MenuObjClass',
+    SM_OBJCLASS_DELETE: 'SYS_MenuObjClass/byMenuObjClass',
+
     //SYSTEM MANAGEMENT USER
     SM_USER_CREATE: 'user',
     SM_ENTERPRISE_USER_CREATE: 'user/enterprise',
@@ -43,9 +50,11 @@ export const Constant = {
     SM_USER_UPDATE: 'user/{user_id}',
     SM_USER_DETAIL: 'user/{user_id}',
     SM_USER_GET_LIST: 'user?searchKey={searchKey}',
+    SM_USER_GET_LIST_BY_SUPERADMIN: 'V2Permission/user/bysuperadmin?domainId={domainId}&searchKey={searchKey}&permissionGroupId={permissionGroupId}',
     SM_USER_GET_LIST_BY_DEPARTMENT_ID: 'user?searchKey={searchKey}&departmentId={departmentId}',
     SM_LETTER_USER_GET_LIST_BY_DEPARTMENT_ID: 'PBLetterBaseStepUser/UserExceptBaseStepId/ListPaging?pageIndex={page}&pageSize=10&sortBy=createdAt&sortOrder=desc&searchKey={searchKey}&departmentId={departmentId}&baseStepId={baseStepId}',
     SM_USER_LIST_PAGING: 'user/listPaging?pageIndex={page}&sortOrder={sort}&sortBy={sortBy}&searchKey={searchKey}',
+    SM_USER_LIST_PAGING_BY_SUPERADMIN: 'V2Permission/user/bysuperadmin/listPaging?pageIndex={page}&sortOrder={sort}&sortBy={sortBy}&searchKey={searchKey}&domainId={domainId}&isEnterprise={isEnterprise}',
     SM_USER_CHANGE_PASS: 'user/changePassword/{user_id}',
     SM_USER_CHANGE_ROLE: 'user/changeRole/{user_id}',
     SM_USER_CHANGE_STATUS: 'user/changeStatus/{user_id}',
@@ -67,10 +76,16 @@ export const Constant = {
     SM_MAIL_ACTIVATE: 'emailConfig/select/{id}',
     //GROUP PERMISSION
     SM_GP_GET_LIST: 'permissionGroup?searchKey={searchKey}',
+    SM_GP_GET_LIST_V2_BY_SUPERADMIN: 'V2PermissionGroup/bysuperadmin?searchKey={searchKey}&domainId={domainId}&type={type}',
+    SM_GP_GET_LIST_V2: 'V2permissionGroup?searchKey={searchKey}',
     SM_GP_LIST_PAGING: 'permissionGroup/listPaging?pageIndex={page}&sortOrder={sort}&sortBy={sortBy}&searchKey={searchKey}',
+    SM_GP_LIST_PAGING_V2: 'V2permissionGroup/listPaging?pageIndex={page}&sortOrder={sort}&sortBy={sortBy}&searchKey={searchKey}',
+    SM_GP_LIST_PAGING_V2_BY_SUPERADMIN: 'V2PermissionGroup/bysuperadmin/listPaging?pageIndex={page}&sortOrder={sort}&sortBy={sortBy}&searchKey={searchKey}&domainId={domainId}',
     SM_GP_CREATE: 'permissionGroup',
+    SM_GP_CREATE_V2: 'V2PermissionGroup',
     SM_GP_DELETE: 'permissionGroup/{id}',
     SM_GP_UPDATE: 'permissionGroup/{id}',
+    SM_GP_UPDATE_V2: 'V2PermissionGroup/{id}',
     SM_GP_DETAIL: 'permissionGroup/{id}',
     //PERMISSION OBJECT
     SM_PO_GET_LIST: 'permObject?searchKey={searchKey}',
@@ -81,17 +96,20 @@ export const Constant = {
     SM_PO_DETAIL: 'permObject/{id}',
     //OBJECT CLASS FOR PERMISSION
     OBJECT_CLASS_GET_LIST: 'objClass?searchKey={searchKey}&sortBy=funcModuleCode&funcModuleCodes={funcModuleCode}&hasPerms=1',
-    // OBJECT_CLASS_V2_GET_LIST: 'objClassV2?searchKey={searchKey}&sortBy=funcModuleCode&funcModuleCodes={funcModuleCode}&hasPerms=1',
-    OBJECT_CLASS_V2_GET_LIST: 'DynObjClass?searchKey={searchKey}&sortBy=funcModuleCode&funcModuleCodes={funcModuleCode}&hasPerms=1',
+    OBJECT_CLASS_V2_GET_LIST: 'V2Permission/objClass?searchKey={searchKey}&sortBy=funcModuleCode&funcModuleCodes={funcModuleCode}&hasPerms=1&domainId={domainId}',
+    OBJECT_CLASS_V2_GET_LIST_BY_MENU_ID: 'ObjClass/ByMenuId/{id}',
+    OBJECT_CLASS_DYNAMIC_GET_LIST: 'DynObjClass?searchKey={searchKey}&sortBy=funcModuleCode&funcModuleCodes={funcModuleCode}&hasPerms=1',
     OBJECT_CLASS_DETAIL: 'objClass/{id}',
     OBJECT_CLASS_UPDATE: 'objClass/{id}',
     OBJECT_CLASS_EXPORT_EXCEL: 'objClass/exportExcel',
     OBJECT_CLASS_ADMSTR_PROCED: 'objClass/AdmstrProcedId/{id}',
     //FUNC MODULE
     FUNC_MODULE_GET_LIST: 'funcModule?sortBy=name',
+    FUNC_MODULE_GET_LIST_V2: 'V2Permission/funcModule?sortBy=name&domainId={domainId}',
     FUNC_MODULE_CRUD: 'funcModule/{id}',
     //PERMISSION
     SM_PERM_GET_LIST_BY_GP: 'permission?permissionGroupId={id}',
+    SM_PERM_GET_LIST_BY_GP_BY_SUPERADMIN: 'V2Permission/bysuperadmin?domainId={domainId}',
     SM_PERM_GET_LIST: 'permission',
     SM_PERM_CREATE: 'permission',
     SM_PERM_UPDATE: 'permission',

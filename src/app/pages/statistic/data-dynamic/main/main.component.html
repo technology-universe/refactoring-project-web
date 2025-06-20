@@ -57,10 +57,11 @@
               >
               </selectbox-w-search>
             </div>
-            <div
+            <!-- <div
               class="ml-2 mt-3"
               *ngIf="hasDateTimeField() || hasDistrictField()"
-            >
+            > -->
+            <div class="ml-2 mt-3" *ngIf="hasDateTimeField()">
               <h5>{{ 'statistic-range' | translate }}</h5>
               <div
                 class="pl-2"
@@ -256,7 +257,7 @@
                 </div>
               </div>
 
-              <div
+              <!-- <div
                 class="pl-2"
                 style="margin-bottom: 0.63rem !important"
                 *ngIf="hasDistrictField()"
@@ -282,6 +283,22 @@
                     (onSelect)="handleChangeWard($event)"
                     class="boxwidth"
                     [disabled]="!selectionDistrict"
+                    [valueAll]="true"
+                    [inputAllValue]="ALL_ITEM"
+                  >
+                  </selectbox-w-search>
+                </div>
+              </div> -->
+
+              <div class="pl-2" style="margin-bottom: 0.63rem !important">
+                <h6>{{ 'statistic-range_by_zone' | translate }}</h6>
+                <div>
+                  <selectbox-w-search
+                    [searchId]="'selectboxWardStatistic'"
+                    [data]="listWard"
+                    title="{{ 'global_all' | translate }}"
+                    (onSelect)="handleChangeWard($event)"
+                    class="boxwidth"
                     [valueAll]="true"
                     [inputAllValue]="ALL_ITEM"
                   >

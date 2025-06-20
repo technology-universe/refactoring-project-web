@@ -33,14 +33,14 @@ export class CreateComponent implements OnInit {
   validate_code:string;
 
   listProvince:any[];
-  listDistrict:any[];
+  // listDistrict:any[];
    //form
   actionFormGroup: FormGroup;
 
   isCreateModal: boolean = true;
   isShowLoading: boolean = false;
   isShowProvinceCbb:boolean = false;
-  isShowDistrictCbb:boolean = false;
+  // isShowDistrictCbb:boolean = false;
   constructor(
     public authService: AuthService, 
     public toast: ToastrService, 
@@ -64,9 +64,9 @@ export class CreateComponent implements OnInit {
   get provinceCode() {
     return this.actionFormGroup.get('provinceCode');
   }
-  get districtCode() {
-    return this.actionFormGroup.get('districtCode');
-  }
+  // get districtCode() {
+  //   return this.actionFormGroup.get('districtCode');
+  // }
 
   disabledSubmitButton(){
     if (this.actionFormGroup.valid) return false;
@@ -82,19 +82,19 @@ export class CreateComponent implements OnInit {
     return false;
   }
 
-  onChangeProvince(proCode:string){
-    this.adminService.getDistrictWithProviceCode(proCode,'name','asc','').subscribe(data => {
-      let result = data as ApiReturnModel
-      if (result.code === 0) {
-          this.listDistrict = result['data'];
-      }
-      else {
-          if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
-      }
-    }, error => {
-      this.toast.error(error.message);
-    })
-  }
+  // onChangeProvince(proCode:string){
+  //   this.adminService.getDistrictWithProviceCode(proCode,'name','asc','').subscribe(data => {
+  //     let result = data as ApiReturnModel
+  //     if (result.code === 0) {
+  //         this.listDistrict = result['data'];
+  //     }
+  //     else {
+  //         if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
+  //     }
+  //   }, error => {
+  //     this.toast.error(error.message);
+  //   })
+  // }
 
   loadModal(provinceCode:string,districtCode:string){
     if(!this.isCreateModal){
@@ -111,19 +111,19 @@ export class CreateComponent implements OnInit {
           name: this.data.name ? this.data.name : '',
         });
         break;
-      case 'district':
-        this.actionFormGroup.setValue({
-          code: this.data.code ? this.data.code : '',
-          name: this.data.name ? this.data.name : '',
-          provinceCode: provinceCode?provinceCode :'',
-        });
-        break;
+      // case 'district':
+      //   this.actionFormGroup.setValue({
+      //     code: this.data.code ? this.data.code : '',
+      //     name: this.data.name ? this.data.name : '',
+      //     provinceCode: provinceCode?provinceCode :'',
+      //   });
+      //   break;
       case 'ward':
         this.actionFormGroup.setValue({
           code: this.data.code ? this.data.code : '',
           name: this.data.name ? this.data.name : '',
           provinceCode: provinceCode?provinceCode :'',
-          districtCode: districtCode?districtCode : ''
+          // districtCode: districtCode?districtCode : ''
         });
         break;
       default: break;
@@ -137,9 +137,9 @@ export class CreateComponent implements OnInit {
     if(provinceCode){
       await this.getListProvince();
     }
-    if(districtCode){
-      await this.getListDistrict(provinceCode);
-    }
+    // if(districtCode){
+    //   await this.getListDistrict(provinceCode);
+    // }
     switch(active){
       case 'province':
         this.actionFormGroup = new FormGroup({
@@ -153,29 +153,29 @@ export class CreateComponent implements OnInit {
         this.validate_code = "validate-category-province_code_invalid";
         //
         this.isShowProvinceCbb = false;
-        this.isShowDistrictCbb = false;
+        // this.isShowDistrictCbb = false;
         break;
-      case 'district':
-        this.actionFormGroup = new FormGroup({
-          code: new FormControl('', [Validators.required, Validators.minLength(2),Validators.maxLength(3), Validator.NumberValidator]),
-          name: new FormControl('', [Validators.required, Validators.maxLength(50), Validator.TextValidator]),     
-          provinceCode: new FormControl(provinceCode, [Validators.required]),
-        });
-        //
-        this.title = 'category-district'
-        this.code_active = 'category-district-code';
-        this.name_active = 'category-district-name';
-        this.validate_code = "validate-category-district_code_invalid";
-        //
-        this.isShowProvinceCbb = true;
-        this.isShowDistrictCbb = false;
-        //
-        break;
+      // case 'district':
+      //   this.actionFormGroup = new FormGroup({
+      //     code: new FormControl('', [Validators.required, Validators.minLength(2),Validators.maxLength(3), Validator.NumberValidator]),
+      //     name: new FormControl('', [Validators.required, Validators.maxLength(50), Validator.TextValidator]),     
+      //     provinceCode: new FormControl(provinceCode, [Validators.required]),
+      //   });
+      //   //
+      //   this.title = 'category-district'
+      //   this.code_active = 'category-district-code';
+      //   this.name_active = 'category-district-name';
+      //   this.validate_code = "validate-category-district_code_invalid";
+      //   //
+      //   this.isShowProvinceCbb = true;
+      //   this.isShowDistrictCbb = false;
+      //   //
+      //   break;
       case 'ward':
         this.actionFormGroup = new FormGroup({
           code: new FormControl('', [Validators.required, Validators.minLength(2),Validators.maxLength(5), Validator.NumberValidator]),
           name: new FormControl('', [Validators.required, Validators.maxLength(50), Validator.TextValidator]),     
-          districtCode: new FormControl(districtCode, [Validators.required]),
+          // districtCode: new FormControl(districtCode, [Validators.required]),
           provinceCode: new FormControl(provinceCode, [Validators.required]),
         });
         //
@@ -185,7 +185,7 @@ export class CreateComponent implements OnInit {
         this.validate_code = "validate-category-ward_code_invalid";
         //
         this.isShowProvinceCbb = true;
-        this.isShowDistrictCbb = true;
+        // this.isShowDistrictCbb = true;
         //
         break;
       default: break;
@@ -206,19 +206,19 @@ export class CreateComponent implements OnInit {
       this.toast.error(error.message);
     })
   }
-  async getListDistrict(proCode:string){
-    await this.adminService.getDistrictWithProviceCode(proCode,'name','asc','').toPromise().then(data => {
-        let result = data as ApiReturnModel
-        if (result.code === 0) {
-            this.listDistrict = result['data'];
-        }
-        else {
-            if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
-        }
-      }, error => {
-        this.toast.error(error.message);
-      }) 
-  }
+  // async getListDistrict(proCode:string){
+  //   await this.adminService.getDistrictWithProviceCode(proCode,'name','asc','').toPromise().then(data => {
+  //       let result = data as ApiReturnModel
+  //       if (result.code === 0) {
+  //           this.listDistrict = result['data'];
+  //       }
+  //       else {
+  //           if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
+  //       }
+  //     }, error => {
+  //       this.toast.error(error.message);
+  //     }) 
+  // }
   openModal() {
     this.modalReference = this.modalService.open(this.modal, {
       ariaLabelledBy: 'modal-basic-title',
@@ -277,42 +277,42 @@ export class CreateComponent implements OnInit {
           this.toast.error(error.message);
         })
         break;
-      case 'district':
-        let provinceName = this.listProvince.find(item => {
-          return item.code == form.provinceCode;
-        }).name;
-        let data2 = {
-          code: Basic.trimAndRemoveDoubleSpace(form.code),
-          name: Basic.trimAndRemoveDoubleSpace(form.name),
-          province: {
-            code:form.provinceCode,
-            name:provinceName
-          }
-        };
-        this.adminService.createDistrict(data2).then(rs =>{
-          let result = rs as ApiReturnModel;
-          if(result.code == 0){
-            this.toast.success(this.translate.instant('category-district-create-success'));
-            this.onActionSuccess.emit('level2');
-            this.close();
-          }else{
-            if(!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
-          }
-        }, error=>{
-          this.toast.error(error.message);
-        })
-        break;
+      // case 'district':
+      //   let provinceName = this.listProvince.find(item => {
+      //     return item.code == form.provinceCode;
+      //   }).name;
+      //   let data2 = {
+      //     code: Basic.trimAndRemoveDoubleSpace(form.code),
+      //     name: Basic.trimAndRemoveDoubleSpace(form.name),
+      //     province: {
+      //       code:form.provinceCode,
+      //       name:provinceName
+      //     }
+      //   };
+      //   this.adminService.createDistrict(data2).then(rs =>{
+      //     let result = rs as ApiReturnModel;
+      //     if(result.code == 0){
+      //       this.toast.success(this.translate.instant('category-district-create-success'));
+      //       this.onActionSuccess.emit('level2');
+      //       this.close();
+      //     }else{
+      //       if(!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
+      //     }
+      //   }, error=>{
+      //     this.toast.error(error.message);
+      //   })
+      //   break;
       case 'ward':
-        let districtName = this.listDistrict.find(item => {
-          return item.code == form.districtCode;
-        }).name;
+        // let districtName = this.listDistrict.find(item => {
+        //   return item.code == form.districtCode;
+        // }).name;
         let data3 = {
           code: Basic.trimAndRemoveDoubleSpace(form.code),
           name: Basic.trimAndRemoveDoubleSpace(form.name),
-          district: {
-            code:form.districtCode,
-            name: districtName
-          }
+          // district: {
+          //   code:form.districtCode,
+          //   name: districtName
+          // }
         };
         this.adminService.createWard(data3).then(rs =>{
           let result = rs as ApiReturnModel;
@@ -351,42 +351,42 @@ export class CreateComponent implements OnInit {
           this.toast.error(error.message);
         })
         break;
-      case 'district':
-        let provinceName = this.listProvince.find(item => {
-          return item.code == form.provinceCode;
-        }).name;
-        let data2 = {
-          code: Basic.trimAndRemoveDoubleSpace(form.code),
-          name: Basic.trimAndRemoveDoubleSpace(form.name),
-          province: {
-            code:form.provinceCode,
-            name:provinceName
-          }
-        };
-        this.adminService.updateDistrict(data2, this.data.id).then(rs =>{
-          let result = rs as ApiReturnModel;
-          if(result.code == 0){
-            this.toast.success(this.translate.instant('category-district-update-success'));
-            this.onActionSuccess.emit('level2');
-            this.close();
-          }else{
-            if(!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
-          }
-        }, error=>{
-          this.toast.error(error.message);
-        })
-        break;
+      // case 'district':
+      //   let provinceName = this.listProvince.find(item => {
+      //     return item.code == form.provinceCode;
+      //   }).name;
+      //   let data2 = {
+      //     code: Basic.trimAndRemoveDoubleSpace(form.code),
+      //     name: Basic.trimAndRemoveDoubleSpace(form.name),
+      //     province: {
+      //       code:form.provinceCode,
+      //       name:provinceName
+      //     }
+      //   };
+      //   this.adminService.updateDistrict(data2, this.data.id).then(rs =>{
+      //     let result = rs as ApiReturnModel;
+      //     if(result.code == 0){
+      //       this.toast.success(this.translate.instant('category-district-update-success'));
+      //       this.onActionSuccess.emit('level2');
+      //       this.close();
+      //     }else{
+      //       if(!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
+      //     }
+      //   }, error=>{
+      //     this.toast.error(error.message);
+      //   })
+      //   break;
       case 'ward':
-        let districtName = this.listDistrict.find(item => {
-          return item.code == form.districtCode;
-        }).name;
+        // let districtName = this.listDistrict.find(item => {
+        //   return item.code == form.districtCode;
+        // }).name;
         let data3 = {
           code: Basic.trimAndRemoveDoubleSpace(form.code),
           name: Basic.trimAndRemoveDoubleSpace(form.name),
-          district: {
-            code:form.districtCode,
-            name: districtName
-          }
+          // district: {
+          //   code:form.districtCode,
+          //   name: districtName
+          // }
         };
         this.adminService.updateWard(data3, this.data.id).then(rs =>{
           let result = rs as ApiReturnModel;

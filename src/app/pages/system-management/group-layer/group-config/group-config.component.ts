@@ -51,7 +51,7 @@ export class GroupConfigComponent implements OnInit {
   subscribeForSelectionGroup(group: LayerGroupModel) {
     this.selectedGroup = group;
     this.page = 1;
-    this.groupLayers = this.selectedGroup.childrend;
+    this.groupLayers = this.selectedGroup.children;
     this.groupLayers.sort((g1, g2) => g1.seqNumInGroup > g2.seqNumInGroup ? 1 : g1.seqNumInGroup < g2.seqNumInGroup ? -1 : 0);
     this.totalLayers = this.groupLayers ? this.groupLayers.length : 0;
     this.listReorderLayers = this.groupLayers.map(group => ({...group}));
