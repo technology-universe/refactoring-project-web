@@ -89,7 +89,7 @@
       <ng-container *ngIf="selectedLayer.shapeType === DRAW_TYPE.Point">
         <strong>[{{ coordinateData?.shape?.coordinates }}]</strong>
       </ng-container>
-      <span *ngIf="selectedLayer.shapeType === DRAW_TYPE.Point">
+      <!-- <span *ngIf="selectedLayer.shapeType === DRAW_TYPE.Point">
         {{ 'editor-widget-add_feature_3' | translate }}
         <strong>{{
           coordinateData?.ward?.name
@@ -105,7 +105,7 @@
               : ('global_unknown' | translate)
           }}</strong
         >.
-      </span>
+      </span> -->
       <p *ngIf="this.coordinateData?.error" class="error-status mb-0 ml-0">
         {{
           (this.coordinateData?.error | translate).replace(
