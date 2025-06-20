@@ -14,7 +14,7 @@ import VectorSource from 'ol/source/Vector';
 import VectorLayer from 'ol/layer/Vector';
 import { Draw, Modify, Select } from 'ol/interaction';
 import { MapService } from '@app/core/map/services/map.service';
-import { Point } from 'ol/geom';
+import { Point, Polygon } from 'ol/geom';
 import * as StyleConstant from '@app/core/map/constants/style.const';
 import { DrawType } from '@app/core/map/enums/drawType';
 import { ShapeModel as DocumentShapeModel } from '@app/pages/major-handling/shared/models/document.model';
@@ -49,7 +49,11 @@ export class EnterpriseMapComponent implements AfterViewInit {
       const features = value
         .filter((item) => item?.coordinates)
         .map((item) => {
-          const point = new Feature(new Point(item.coordinates));
+          const point = new Feature(
+            item.type === DrawType.Polygon
+              ? new Polygon(item.coordinates)
+              : new Point(item.coordinates)
+          );
           point.setProperties({ id: item?.['id'] });
           return point;
         });
@@ -57,19 +61,26 @@ export class EnterpriseMapComponent implements AfterViewInit {
     });
     source?.clear();
     this._drawFocusLayer?.getSource()?.clear();
+    this._drawFocusPolygonLayer?.getSource()?.clear();
   }
 
   @Input()
-  get coord(): any {
-    return this._coord;
+  get shapeModel(): ShapeModel {
+    return this._shapeModel;
   }
-  set coord(value: any) {
+  set shapeModel(value: ShapeModel) {
     this._drawFocusLayer?.getSource()?.clear();
-    if (!value) return;
-    const shape = new ShapeModel();
-    shape.coordinates = value;
-    shape.type = DrawType.Point;
-    this._zoomToFeature(shape, this._drawFocusLayer);
+    this._drawFocusPolygonLayer?.getSource()?.clear();
+    if (!value) {
+      this._registrySelectInteraction();
+      return;
+    }
+    this._zoomToFeature(
+      value,
+      value.type === DrawType.Point
+        ? this._drawFocusLayer
+        : this._drawFocusPolygonLayer
+    );
   }
 
   @Input()
@@ -91,6 +102,8 @@ export class EnterpriseMapComponent implements AfterViewInit {
 
     this._registryBaseLayer();
   }
+
+  @Input() drawType: DrawType;
 
   @Output() onMapClicked = new EventEmitter<DocumentShapeModel>();
   @Output() onMapSelect = new EventEmitter<DocumentShapeModel>();
@@ -117,13 +130,15 @@ export class EnterpriseMapComponent implements AfterViewInit {
   private _drawCreateLayer: VectorLayer<VectorSource>;
   private _drawExistLayer: VectorLayer<VectorSource>;
   private _drawFocusLayer: VectorLayer<VectorSource>;
+  private _drawFocusPolygonLayer: VectorLayer<VectorSource>;
   private _drawCreate: Draw;
+  private _selectClick: Select;
 
   //#endregion
 
   //#region Variable (Layer)
 
-  private _coord = null;
+  private _shapeModel = null;
   private _isCreate: boolean = false;
   private _bbox: any;
   private _provinceId: string;
@@ -156,18 +171,7 @@ export class EnterpriseMapComponent implements AfterViewInit {
       this.onMapClicked.emit(result);
     });
     this._map.addInteraction(modify);
-
-    const selectClick = new Select({
-      condition: click,
-      style: null,
-      layers: [this._drawExistLayer],
-    });
-    this._map.addInteraction(selectClick);
-    selectClick.on('select', (event: SelectEvent) => {
-      const feature = event.selected?.[0] as Feature;
-      const id = feature?.getProperties()?.['id'];
-      this.onMapSelect.emit(id);
-    });
+    this._registrySelectInteraction();
 
     if (this._isCreate) {
       this._registryCreateDrawInteraction();
@@ -224,14 +228,20 @@ export class EnterpriseMapComponent implements AfterViewInit {
       new VectorSource(),
       StyleConstant.DEFAULT_DRAW_FOCUS_LAYER_STYLE
     );
+    this._drawFocusPolygonLayer = this._mapService.initVectorLayer(
+      new VectorSource(),
+      StyleConstant.DEFAULT_DRAW_FOCUS_LAYER_STYLE
+    );
 
     this._drawCreateLayer.unset('maxResolution');
     this._drawExistLayer.unset('maxResolution');
     this._drawFocusLayer.unset('maxResolution');
+    this._drawFocusPolygonLayer.unset('maxResolution');
 
     this._map.addLayer(this._drawCreateLayer);
     this._map.addLayer(this._drawExistLayer);
     this._map.addLayer(this._drawFocusLayer);
+    this._map.addLayer(this._drawFocusPolygonLayer);
   }
 
   private _registryFunctionLayerEvent() {
@@ -269,10 +279,9 @@ export class EnterpriseMapComponent implements AfterViewInit {
     const drawSource = this._drawCreateLayer.getSource();
     if (!drawSource) return;
 
-    const shapeType = DrawType.Point;
     this._drawCreate = this._mapService.initDrawInteraction(
       drawSource,
-      shapeType
+      this.drawType
     );
     this._map.addInteraction(this._drawCreate);
   }
@@ -283,6 +292,22 @@ export class EnterpriseMapComponent implements AfterViewInit {
 
     this._map.removeInteraction(this._drawCreate);
     this._drawCreate = undefined;
+  }
+
+  private _registrySelectInteraction() {
+    if (this._selectClick) this._map.removeInteraction(this._selectClick);
+
+    this._selectClick = new Select({
+      condition: click,
+      style: null,
+      layers: [this._drawExistLayer],
+    });
+    this._map.addInteraction(this._selectClick);
+    this._selectClick.on('select', (event: SelectEvent) => {
+      const feature = event.selected?.[0] as Feature;
+      const id = feature?.getProperties()?.['id'];
+      this.onMapSelect.emit(id);
+    });
   }
 
   //#endregion
@@ -303,44 +328,71 @@ export class EnterpriseMapComponent implements AfterViewInit {
     const source = layer.getSource();
     if (!source) return;
 
-    const point = new Point(shape.coordinates);
-    const feature = this._mapService.initFeature(point);
+    const geometry =
+      shape.type === DrawType.Polygon
+        ? new Polygon(shape.coordinates)
+        : new Point(shape.coordinates);
+    const feature = this._mapService.initFeature(geometry);
     if (!feature) return;
 
     source.addFeature(feature);
 
-    const maxResolution = layer.getMaxResolution();
-    const zoom =
-      this._view.getZoomForResolution(maxResolution) || this.DEFAULT_ZOOM;
-    this._mapService.goTo(this._view, shape.coordinates, Math.ceil(zoom));
+    if (geometry instanceof Point) {
+      const maxResolution = layer.getMaxResolution();
+      const zoom =
+        this._view.getZoomForResolution(maxResolution) || this.DEFAULT_ZOOM;
+      this._mapService.goTo(this._view, shape.coordinates, Math.ceil(zoom));
+    }
+
+    if (geometry instanceof Polygon) {
+      const extent = geometry.getExtent();
+      const center = this._mapService.getCenterCoordinateOfPolygon(geometry);
+      const resolution = this._view.getResolutionForExtent(extent);
+      const zoom = this._view.getZoomForResolution(resolution);
+      this._mapService.goTo(this._view, center, Math.ceil(zoom) - 1);
+    }
   }
 
   getShapeModel(feature: Feature) {
     if (!feature) return;
     const geometry = feature.getGeometry();
-    const point = geometry as Point;
-    const coordinate = point.getCoordinates();
-    const districtVectorImageSource =
-      this._districtVectorImageLayer.getSource();
-    const wardVectorImageSource = this._wardVectorImageLayer.getSource();
-    const districtProperties = this._mapService.getDistrictPropertiesFeature(
-      districtVectorImageSource,
-      coordinate
-    );
-    const wardProperties = this._mapService.getWardPropertiesFeature(
-      wardVectorImageSource,
-      coordinate
-    );
+    if (geometry instanceof Polygon) {
+      const polygon = geometry as Polygon;
+      const coordinate = polygon.getFlatCoordinates();
 
-    const result: DocumentShapeModel = {
-      distWard: {
-        district: districtProperties,
-        ward: wardProperties,
-      },
-      coord: coordinate,
-      type: DrawType.Point,
-    };
-    return result;
+      const result: DocumentShapeModel = {
+        distWard: undefined,
+        coord: coordinate,
+        type: DrawType.Polygon,
+      };
+      return result;
+    }
+
+    if (geometry instanceof Point) {
+      const point = geometry as Point;
+      const coordinate = point.getCoordinates();
+      const districtVectorImageSource =
+        this._districtVectorImageLayer.getSource();
+      const wardVectorImageSource = this._wardVectorImageLayer.getSource();
+      const districtProperties = this._mapService.getDistrictPropertiesFeature(
+        districtVectorImageSource,
+        coordinate
+      );
+      const wardProperties = this._mapService.getWardPropertiesFeature(
+        wardVectorImageSource,
+        coordinate
+      );
+
+      const result: DocumentShapeModel = {
+        distWard: {
+          district: districtProperties,
+          ward: wardProperties,
+        },
+        coord: coordinate,
+        type: DrawType.Point,
+      };
+      return result;
+    }
   }
 
   //#endregion

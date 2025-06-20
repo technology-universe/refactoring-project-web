@@ -20,6 +20,7 @@ import { EnterpriseMapComponent } from '../map/map.component';
 import { ActionType } from '@app/shared/enums/action-type.enum';
 import { CreateBaseEntComponent } from '../create-base-ent/create-base-ent.component';
 import { ShapeModel } from '@app/pages/major-handling/shared/models/document.model';
+import { DrawType } from '@app/core/map/enums/drawType';
 
 @Component({
   selector: 'app-detail',
@@ -69,6 +70,7 @@ export class DetailComponent implements OnInit {
   provinceId: string;
   display: boolean = false;
   isCreate: boolean = false;
+  drawType: DrawType;
 
   sidebarProperties: {
     data?: any;

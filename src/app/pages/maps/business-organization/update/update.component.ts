@@ -2,7 +2,9 @@ import {
   ChangeDetectionStrategy,
   ChangeDetectorRef,
   Component,
+  EventEmitter,
   OnInit,
+  Output,
   QueryList,
   ViewChildren,
 } from '@angular/core';
@@ -17,6 +19,7 @@ import { BusinessEntityService } from '@app/core/services/main/business-entity.s
 import { ActivatedRoute } from '@angular/router';
 import { Inplace } from 'primeng/inplace';
 import { EconomicSectorService } from '@app/pages/category/shared/services/economic-sector.service';
+import { DrawType } from '@app/core/map/enums/drawType';
 
 @Component({
   selector: 'enterprise-update',
@@ -27,6 +30,8 @@ export class UpdateComponent implements OnInit {
   //#region Binding
 
   @ViewChildren(Inplace) listInplace: QueryList<Inplace>;
+
+  @Output() onSetDrawType = new EventEmitter<DrawType>();
 
   //#endregion
 
@@ -155,6 +160,11 @@ export class UpdateComponent implements OnInit {
         if (result.code === 0) {
           this.showingData = result.data;
           this.setFormValue();
+          this.onSetDrawType.emit(
+            this.showingData.objectType.code === '1'
+              ? DrawType.Polygon
+              : DrawType.Point
+          );
         } else {
           if (!this.authService.checkInvalidResponse(result))
             this.toast.error(result.message);
@@ -264,8 +274,7 @@ export class UpdateComponent implements OnInit {
   }
 
   getStyle(item?: any) {
-    const styleUIJson =
-      item?.styleUI ?? this.showingData?.status?.styleUI;
+    const styleUIJson = item?.styleUI ?? this.showingData?.status?.styleUI;
     if (!styleUIJson) return;
 
     const styleUI = JSON.parse(styleUIJson);

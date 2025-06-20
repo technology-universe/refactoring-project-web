@@ -17,7 +17,9 @@
       <div class="detail-page">
         <div class="row">
           <div class="col-5 p-0 pr-1">
-            <enterprise-update></enterprise-update>
+            <enterprise-update
+              (onSetDrawType)="drawType = $event"
+            ></enterprise-update>
             <div
               class="w-100"
               style="
@@ -110,7 +112,8 @@
                 }"
                 [isCreate]="isCreate"
                 [listShape]="listBaseEntShape"
-                [coord]="sidebarProperties?.data?.vN2000Shape?.coordinates"
+                [drawType]="drawType"
+                [shapeModel]="sidebarProperties?.data?.vN2000Shape"
                 (onMapClicked)="handleMapClicked($event)"
                 (onMapSelect)="handleMapSelect($event)"
               ></enterprise-map>

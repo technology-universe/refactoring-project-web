@@ -67,6 +67,7 @@ export class CreateBaseEntComponent implements OnInit {
   targetObjClasses: any[] = [];
 
   coordinate: any;
+  addingFeatureDrawType: DrawType;
   addingFeatureData: object;
   addingFeatureDistWard: any;
   editedLongitude: string = '';
@@ -112,12 +113,12 @@ export class CreateBaseEntComponent implements OnInit {
     };
 
     if (this.isEditCoordinate) {
-      const coordinate = [
-        parseFloat(this.editedLongitude),
-        parseFloat(this.editedLatitude),
-      ];
+      const coordinate =
+        this.addingFeatureDrawType === DrawType.Point
+          ? [parseFloat(this.editedLongitude), parseFloat(this.editedLatitude)]
+          : this.addingFeatureData;
       payload['VN2000Shape'] = {
-        type: DrawType.Point,
+        type: this.addingFeatureDrawType,
         coordinates: coordinate,
       };
     }
@@ -135,6 +136,7 @@ export class CreateBaseEntComponent implements OnInit {
     this.editedLatitude = shap.coord[1];
     this.addingFeatureDistWard = shap.distWard;
     this.addingFeatureData = shap.coord;
+    this.addingFeatureDrawType = shap.type as DrawType;
   }
 
   handleGoToMapPage($event: any) {
