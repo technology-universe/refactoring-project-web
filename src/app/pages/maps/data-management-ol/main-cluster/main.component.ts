@@ -154,7 +154,7 @@ export class MainClusterComponent implements AfterViewInit {
   private _map: Map;
   private _view: View;
   private _districtTileLayer: ImageLayer<ImageSource>;
-  private _wardTileLayer: Tile<TileSource>;
+  private _wardTileLayer: ImageLayer<ImageSource>;
   private _districtVectorImageLayer: VectorImage<VectorSource>;
   private _wardVectorImageLayer: VectorImage<VectorSource>;
   private _dataLayer: Tile<TileSource> | ImageLayer<ImageSource>;
@@ -585,6 +585,12 @@ export class MainClusterComponent implements AfterViewInit {
             this.provinceId,
             this.bbox
           );
+      this._wardTileLayer =
+        this._mapService.initWardTileLayerByWMTSCapabilities(
+          WMTSCapabilities,
+          this.provinceId,
+          this.bbox
+        );
       // const WMTSCapabilities = this.mapService.getArcGisWMTSCapabilities();
       // this._districtTileLayer = this.mapService.initDistrictTileLayerByArcGisWMTSCapabilities(WMTSCapabilities);
       // this._districtTileLayer = this.mapService.initDistrictTileLayer();
@@ -598,7 +604,7 @@ export class MainClusterComponent implements AfterViewInit {
       );
 
       this._map.addLayer(this._districtTileLayer);
-      // this._map.addLayer(this._wardTileLayer);
+      this._map.addLayer(this._wardTileLayer);
       this._map.addLayer(this._districtVectorImageLayer);
       this._map.addLayer(this._wardVectorImageLayer);
       this._loadDataByGroup();

@@ -394,11 +394,13 @@ export class MapService {
       );
 
       const layer = this.initImageLayer(this._districtTileSource);
+      layer.setOpacity(0);
       layer.unset('maxResolution');
       // layer.setMinResolution(this.MIN_RESOLUTION);
       return layer;
     } catch (error) {
       const layer = this.initDistrictTileLayer(provinceId, bbox);
+      layer.setOpacity(0);
       return layer;
     }
   }
@@ -422,16 +424,23 @@ export class MapService {
     provinceId?: string,
     bbox?: number[]
   ): Image<ImageSource> {
-    this._wardTileSource = this.initImageWMSSourceByCode(
-      this.WARD_LAYER,
-      provinceId,
-      bbox
-    );
+    try {
+      this._wardTileSource = this.initImageWMSSourceByCode(
+        this.WARD_LAYER,
+        provinceId,
+        bbox
+      );
 
-    const layer = this.initImageLayer(this._wardTileSource);
-    layer.setOpacity(0);
-
-    return layer;
+      const layer = this.initImageLayer(this._wardTileSource);
+      layer.setOpacity(0);
+      layer.unset('maxResolution');
+      // layer.setMinResolution(this.MIN_RESOLUTION);
+      return layer;
+    } catch (error) {
+      const layer = this.initWardTileLayer(provinceId, bbox);
+      layer.setOpacity(0);
+      return layer;
+    }
   }
 
   public initDistrictVectorImageLayer(
