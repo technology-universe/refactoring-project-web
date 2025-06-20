@@ -414,7 +414,7 @@ export class MapService {
       : this.initImageWMSSourceByCode(this.WARD_LAYER, provinceId, bbox);
 
     const layer = this.initImageLayer(this._wardTileSource);
-    layer.setOpacity(0);
+    layer.setOpacity(1);
 
     return layer;
   }
@@ -432,13 +432,13 @@ export class MapService {
       );
 
       const layer = this.initImageLayer(this._wardTileSource);
-      layer.setOpacity(0);
+      layer.setOpacity(1);
       layer.unset('maxResolution');
       // layer.setMinResolution(this.MIN_RESOLUTION);
       return layer;
     } catch (error) {
       const layer = this.initWardTileLayer(provinceId, bbox);
-      layer.setOpacity(0);
+      layer.setOpacity(1);
       return layer;
     }
   }
