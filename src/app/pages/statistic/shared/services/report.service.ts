@@ -98,6 +98,15 @@ export class ReportService {
 
         return this.http.get<any>(url)
     }
+    getListWardByProvinceId(provinceId: string, sortBy: string = 'code', sortOrder: string = 'asc', searchKey: string = '') {
+        const url = `${this.catApiUrl}${ContantDepartment.WARD_BY_PROVINCE_ID}`
+            .replace('{provinceId}', provinceId)
+            .replace('{sortBy}', sortBy)
+            .replace('{sortOrder}', sortOrder)
+            .replace('{searchKey}', searchKey)
+
+        return this.http.get<any>(url)
+    }
     exportFile(data: any) {
         const url = this.reportAPI.concat(ConstantReport.STATISTIC_EXPORT_FILE);
         return this.http.post(url, data);

@@ -121,7 +121,7 @@ export class MainComponent implements OnInit {
   formatdate = 'DD/MM/YYYY';
   scrollbarConfig: PerfectScrollbarConfigInterface = { suppressScrollX: false };
   actionFormGroup: FormGroup;
-  listDistrict: any;
+  // listDistrict: any;
   listWard: any;
   listLayer: LayerListModel[];
   selectedLayerFields: ObjectFieldModel[];
@@ -144,7 +144,7 @@ export class MainComponent implements OnInit {
   selectionMonth: number = null;
   selectionQuarter: number = null;
   selectionYear: number = null;
-  selectionDistrict: string = null;
+  // selectionDistrict: string = null;
   selectionWard: string = null;
 
   serkey: string = '';
@@ -206,7 +206,8 @@ export class MainComponent implements OnInit {
     this.showOrHiden = false;
     this._loadListLayer();
     // this._loadDataByGroup();
-    this.loadListDistrict();
+    // this.loadListDistrict();
+    this._getListWardByProvinceId();
     this.dataStatistic = null;
   }
 
@@ -326,22 +327,22 @@ export class MainComponent implements OnInit {
   //   );
   // }
 
-  loadListDistrict() {
-    this.statistictService.getListDistrict('').subscribe(
-      (rs) => {
-        let result = rs as ApiReturnModel;
-        if (result.code == 0) {
-          this.listDistrict = result.data;
-        } else {
-          if (!this.authService.checkInvalidResponse(result))
-            this.toast.error(result.message);
-        }
-      },
-      (error) => {
-        this.toast.error(error.message);
-      }
-    );
-  }
+  // loadListDistrict() {
+  //   this.statistictService.getListDistrict('').subscribe(
+  //     (rs) => {
+  //       let result = rs as ApiReturnModel;
+  //       if (result.code == 0) {
+  //         this.listDistrict = result.data;
+  //       } else {
+  //         if (!this.authService.checkInvalidResponse(result))
+  //           this.toast.error(result.message);
+  //       }
+  //     },
+  //     (error) => {
+  //       this.toast.error(error.message);
+  //     }
+  //   );
+  // }
 
   callApi(data) {
     const modelType = this.selectionLayer.type;
@@ -430,9 +431,31 @@ export class MainComponent implements OnInit {
     );
   }
 
-  private _getListWardOfDistrictCode() {
+  // private _getListWardOfDistrictCode() {
+  //   this.statistictService
+  //     .getListWardOfDistrictCode(this.selectionDistrict)
+  //     .subscribe(
+  //       (rs) => {
+  //         let result = rs as ApiReturnModel;
+  //         if (result.code == 0) {
+  //           this.listWard = result.data;
+  //         } else {
+  //           if (!this.authService.checkInvalidResponse(result))
+  //             this.toast.error(result.message);
+  //         }
+  //       },
+  //       (error) => {
+  //         this.toast.error(error.message);
+  //       }
+  //     );
+  // }
+
+  private _getListWardByProvinceId() {
+    const user = this.authService.getCurrentUser();
+    const provinceId = user.domainId;
+    if (!provinceId) return;
     this.statistictService
-      .getListWardOfDistrictCode(this.selectionDistrict)
+      .getListWardByProvinceId(provinceId)
       .subscribe(
         (rs) => {
           let result = rs as ApiReturnModel;
@@ -521,7 +544,7 @@ export class MainComponent implements OnInit {
     }
 
     this.statisticByTimeId = null;
-    this.selectionDistrict = null;
+    // this.selectionDistrict = null;
     this.selectionWard = null;
     this.selectionQuarter = null;
     this.selectionFromDate = null;
@@ -570,13 +593,13 @@ export class MainComponent implements OnInit {
     this.selectionQuarter = $event?.data?.code;
   }
 
-  handleChangeDistrict($event) {
-    this.selectionDistrict = $event?.data?.code;
-    this.selectionWard = this.ALL_ITEM.code;
-    this.listWard = [];
-    if (!this.selectionDistrict) return;
-    this._getListWardOfDistrictCode();
-  }
+  // handleChangeDistrict($event) {
+  //   this.selectionDistrict = $event?.data?.code;
+  //   this.selectionWard = this.ALL_ITEM.code;
+  //   this.listWard = [];
+  //   if (!this.selectionDistrict) return;
+  //   this._getListWardOfDistrictCode();
+  // }
 
   handleChangeWard($event) {
     this.selectionWard = $event?.data?.code;
@@ -616,7 +639,7 @@ export class MainComponent implements OnInit {
       month: this.selectionMonth,
       fromDate: this.selectionFromDate,
       toDate: this.selectionToDate,
-      districtCode: this.selectionDistrict,
+      // districtCode: this.selectionDistrict,
       wardCode: this.selectionWard,
       criteriaCode: this.selectionCriterionId,
       ColumnDate: this.selectionColumnDateCode,
@@ -701,7 +724,7 @@ export class MainComponent implements OnInit {
     this.validTo.format = false;
     this.validAll = false;
     this.statisticByTimeId = null;
-    this.selectionDistrict = null;
+    // this.selectionDistrict = null;
     this.selectionWard = null;
     this.selectionQuarter = null;
     this.selectionFromDate = null;
@@ -718,11 +741,11 @@ export class MainComponent implements OnInit {
     this.selectionColumnDateCode = null;
   }
 
-  hasDistrictField() {
-    return this.selectedLayerFields?.some(
-      (field) => field.dataType?.toLocaleLowerCase() === 'district'
-    );
-  }
+  // hasDistrictField() {
+  //   return this.selectedLayerFields?.some(
+  //     (field) => field.dataType?.toLocaleLowerCase() === 'district'
+  //   );
+  // }
 
   hasDateTimeField() {
     return this.selectedLayerFields?.some((field) =>
