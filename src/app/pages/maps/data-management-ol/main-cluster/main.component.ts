@@ -598,8 +598,12 @@ export class MainClusterComponent implements AfterViewInit {
       // this._wardTileLayer = this.mapService.initWardTileLayer();
 
       this._districtVectorImageLayer =
-        this._mapService.initDistrictVectorImageLayer(this.bbox);
+        this._mapService.initDistrictVectorImageLayer(
+          this.provinceId,
+          this.bbox
+        );
       this._wardVectorImageLayer = this._mapService.initWardVectorImageLayer(
+        this.provinceId,
         this.bbox
       );
 
@@ -616,12 +620,14 @@ export class MainClusterComponent implements AfterViewInit {
 
     if (this._basicService.isActiveForLDG()) {
       const dataSource = this._mapService.initMultipleLayerImageWMSSourceByCode(
-        []
+        [],
+        this.provinceId
       );
       this._dataLayer = this._mapService.initImageLayer(dataSource);
     } else {
       const dataSource = this._mapService.initMultipleLayerTileWMSSourceByCode(
-        []
+        [],
+        this.provinceId
       );
       this._dataLayer = this._mapService.initTileLayer(dataSource);
     }
@@ -638,7 +644,8 @@ export class MainClusterComponent implements AfterViewInit {
       //   return;
 
       const vectorSource = this._mapService.initVectorSourceByCode(
-        item.codeOnDb
+        item.codeOnDb,
+        this.provinceId
       );
       const vectorImageLayer =
         this._mapService.initVectorImageLayer(vectorSource);
@@ -729,6 +736,7 @@ export class MainClusterComponent implements AfterViewInit {
     this._map.addLayer(this._measurePolygonLayer);
     this._map.addLayer(this._modifyLayer);
 
+    this._mapClusterService.configClusterLayer(this.provinceId);
     this._dataClusterSource = this._mapClusterService.importClusterLayerToMap(
       this._map
     );
