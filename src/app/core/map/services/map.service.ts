@@ -444,17 +444,29 @@ export class MapService {
   }
 
   public initDistrictVectorImageLayer(
+    providedId?: string,
     bbox?: number[]
   ): VectorImage<VectorSource> {
-    const source = this.initVectorSourceByCode(this.DISTRICT_LAYER, bbox);
+    const source = this.initVectorSourceByCode(
+      this.DISTRICT_LAYER,
+      providedId,
+      bbox
+    );
     const layer = this.initVectorImageLayer(source);
     layer.unset('maxResolution');
 
     return layer;
   }
 
-  public initWardVectorImageLayer(bbox?: number[]): VectorImage<VectorSource> {
-    const source = this.initVectorSourceByCode(this.WARD_LAYER, bbox);
+  public initWardVectorImageLayer(
+    providedId?: string,
+    bbox?: number[]
+  ): VectorImage<VectorSource> {
+    const source = this.initVectorSourceByCode(
+      this.WARD_LAYER,
+      providedId,
+      bbox
+    );
     const layer = this.initVectorImageLayer(source);
     layer.unset('maxResolution');
 
@@ -638,13 +650,17 @@ export class MapService {
     return source;
   }
 
-  public initMultipleLayerTileWMSSourceByCode(listCode: string[]): TileWMS {
+  public initMultipleLayerTileWMSSourceByCode(
+    listCode: string[],
+    provinceId?: string
+  ): TileWMS {
     const validListLayerCode = this.getValidListLayerCode(listCode);
     const source = new TileWMS({
       url: this.GEOSERVER_WMS_API_URL,
       params: {
         LAYERS: validListLayerCode.join(','),
         TILED: true,
+        CQL_FILTER: "DomainId='" + provinceId + "'",
       },
       transition: 0,
       serverType: 'geoserver',
@@ -656,13 +672,17 @@ export class MapService {
     return source;
   }
 
-  public initMultipleLayerImageWMSSourceByCode(listCode: string[]): ImageWMS {
+  public initMultipleLayerImageWMSSourceByCode(
+    listCode: string[],
+    provinceId?: string
+  ): ImageWMS {
     const validListLayerCode = this.getValidListLayerCode(listCode);
     const source = new ImageWMS({
       url: this.GEOSERVER_WMS_API_URL,
       params: {
         LAYERS: validListLayerCode.join(','),
         TILED: true,
+        CQL_FILTER: "DomainId='" + provinceId + "'",
       },
       serverType: 'geoserver',
       projection: this.PROJCS_NAME,
@@ -682,8 +702,13 @@ export class MapService {
     return source;
   }
 
-  public initVectorSourceByCode(code: string, extent?: Extent): VectorSource {
+  public initVectorSourceByCode(
+    code: string,
+    provinceId?: string,
+    extent?: Extent
+  ): VectorSource {
     let url = `${this.GEOSERVER_OWS_API_URL}?service=WFS&version=1.1.0&request=GetFeature&typename=${this.WORK_SPACE_NAME}:${code}&outputFormat=application/json&srsname=${this.PROJCS_NAME}`;
+    if (provinceId) url += '&domainId=' + provinceId;
     if (extent) url += '&bbox=' + extent + ',' + this.PROJCS_NAME;
 
     const source = new VectorSource({

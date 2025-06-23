@@ -40,6 +40,8 @@ export class MapClusterService {
     ? Number(environment.DEFAULT_DISTANCE_CLUSTER)
     : 25;
 
+  domainId: string;
+
   map: Map;
   layers: LayerListModel[] = [];
   circleDistanceMultiplier = 1;
@@ -98,10 +100,12 @@ export class MapClusterService {
       layerCodeOnDb = featureInSource?.getId()?.toString()?.split('.')?.[0];
     }
     const layer = this.layers.find((layer) => layer.codeOnDb === layerCodeOnDb);
-    const layerIcon = layer?.icon ?? new Icon({
-      src: layer.iconUrl,
-      // scale: 0.08,
-    });
+    const layerIcon =
+      layer?.icon ??
+      new Icon({
+        src: layer.iconUrl,
+        // scale: 0.08,
+      });
     if (layer) layer.icon = layerIcon;
 
     return new Style({
@@ -291,7 +295,7 @@ export class MapClusterService {
     const typeName = layerCodes
       ?.map((code) => this.WORK_SPACE_NAME + ':' + code)
       ?.join(',');
-    const url = `${this.GEOSERVER_OWS_API_URL}?service=WFS&version=1.1.0&request=GetFeature&typename=${typeName}&outputFormat=application/json&srsname=${this.PROJCS_NAME}`;
+    const url = `${this.GEOSERVER_OWS_API_URL}?service=WFS&version=1.1.0&request=GetFeature&typename=${typeName}&outputFormat=application/json&srsname=${this.PROJCS_NAME}&domainId=${this.domainId}`;
     this.vectorSource.setUrl(url);
     this.vectorSource.refresh();
     this.clusterSource.setDistance(
@@ -315,6 +319,10 @@ export class MapClusterService {
       this.clusterSource.removeFeature(feature);
     });
     // this.vectorSource.refresh();
+  }
+
+  configClusterLayer(provinceId: string) {
+    this.domainId = provinceId;
   }
 
   importClusterLayerToMap(map: Map) {
