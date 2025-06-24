@@ -142,10 +142,10 @@ export class Level3Component implements OnInit {
     //     })
     // }
 
-    async getWardByProvinceId(provinceId: string) {
+    getWardByProvinceId(provinceId: string) {
         this.provinceId = provinceId
         if (!provinceId) return;
-        await this.service.getWardByProvinceId(provinceId, this.sortBy, this.sortOrder, this.searchKey).toPromise().then(data => {
+        this.service.getWardByProvinceId(provinceId, this.sortBy, this.sortOrder, this.searchKey).subscribe(data => {
             let result = data as ApiReturnModel
             if (result.code === 0) {
                 this.listWard = result['data']
@@ -383,6 +383,7 @@ export class Level3Component implements OnInit {
         let actionModel = {
             data: ward,
             provinceCode:this.provinceCode,
+            provinceId:this.provinceId,
             // districtCode: this.districtCode,
             type:'detail'
         }
@@ -394,6 +395,7 @@ export class Level3Component implements OnInit {
             data: null,
             type:'create',
             provinceCode: this.provinceCode,
+            provinceId: this.provinceId,
             // districtCode: this.districtCode,
         }
         this.action.emit(actionModel);
@@ -404,6 +406,7 @@ export class Level3Component implements OnInit {
             data: ward,
             type:'update',
             provinceCode:this.provinceCode,
+            provinceId:this.provinceId,
             // districtCode: this.districtCode,
         }
         this.action.emit(actionModel);

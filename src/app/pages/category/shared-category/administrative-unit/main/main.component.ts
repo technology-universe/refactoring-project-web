@@ -83,12 +83,13 @@ export class MainComponent implements OnInit {
     }
     actionForActive($event){
         let provinceCode = $event.provinceCode ? $event.provinceCode : '';
+        let provinceId = $event.provinceId ? $event.provinceId : '';
         let districtCode = $event.districtCode ? $event.districtCode : '';
 
         switch(this.type){
             case 'create':
             case 'update':
-                this.actionModal.open(this.data, provinceCode, districtCode, this.type, this.active)
+                this.actionModal.open(this.data, provinceCode, districtCode, this.type, this.active,provinceId)
                 break;
             case 'detail':
                 this.detailModal.open(this.data, this.active)
