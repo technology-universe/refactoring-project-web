@@ -23,6 +23,7 @@ import { TreeTable } from 'primeng/treetable';
 import { PermissionSaasService } from '../../shared/services/permission-saas.service';
 import { UserPermissionService } from '@app/core/services/permission/services/user-permission.service';
 import { UserPermisisonModel } from '@app/shared/models/user-permission.model';
+import { MainService } from '@app/core/services/main/main.service';
 
 @Component({
   selector: 'func-module-permission',
@@ -35,7 +36,10 @@ export class FuncModulePermissionComponent implements OnInit {
   @Input() selectedGroupPermission: GroupPermissionModel;
   @Input() set groupPermissionId(value: string) {
     this._groupPermissionId = value;
-    if (value) this._loadPermissionByGroup(value);
+    if (value) {
+      this._loadPermissionByGroup(value);
+      this._getListMenuByPermissionGroup(value);
+    }
   }
   get groupPermissionId(): string {
     return this._groupPermissionId;
@@ -124,6 +128,7 @@ export class FuncModulePermissionComponent implements OnInit {
   userPermissionList: UserPermisisonModel[] = [];
 
   // func modules
+  listMenuPermission: any[];
   listFuncModules: FuncModuleModel[] = [];
   categoryFuncModules: string[] = [FuncModuleCode.FMCCA, FuncModuleCode.FMITCA];
   allFuncModules: string[] = [];
@@ -131,7 +136,8 @@ export class FuncModulePermissionComponent implements OnInit {
   selectboxFuncModuleTitle: string =
     'permission-perm_obj_select-funcmodulecode_all';
   listChangedPermissionObjClass = [];
-  menuId: string = '9edd3f92-9028-4e72-87a7-1d2d415ca76a';
+  // menuId: string = '9edd3f92-9028-4e72-87a7-1d2d415ca76a';
+  menuId: string = '';
 
   //#endregion
 
@@ -142,7 +148,8 @@ export class FuncModulePermissionComponent implements OnInit {
     private _permService: PermissionSaasService,
     private _userPermissionService: UserPermissionService,
     private _toastrService: ToastrService,
-    private _translateService: TranslateService
+    private _translateService: TranslateService,
+    private _mainService: MainService
   ) {
     this.cols = [
       { field: 'name', width: '180px', type: 'textbox', header: '' },
@@ -443,6 +450,29 @@ export class FuncModulePermissionComponent implements OnInit {
             this._translateService.instant('permission-perm_obj_update_success')
           );
           this._loadObjClass(this.menuId);
+        } else {
+          if (!this._authService.checkInvalidResponse(result))
+            this._toastrService.error(result.message);
+        }
+      },
+      (error) => {
+        this._toastrService.error(error.message);
+      }
+    );
+  }
+
+  private _getListMenuByPermissionGroup(id) {
+    this._mainService.getListMenuByPermissionGroup(id).subscribe(
+      (rs) => {
+        let result = rs as ApiReturnModel;
+        if (result.code == 0) {
+          this.listMenuPermission = result.data.map((item) => item.menu);
+          const listMenuPermissionChild = result.data.map((item) =>
+            item.children.map((child) => child.menu)
+          );
+          this.listMenuPermission = this.listMenuPermission.concat(
+            ...listMenuPermissionChild
+          );
         } else {
           if (!this._authService.checkInvalidResponse(result))
             this._toastrService.error(result.message);
