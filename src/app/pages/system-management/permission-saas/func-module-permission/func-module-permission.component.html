@@ -13,12 +13,12 @@
   >
     <span class="mdi mdi-content-save"></span> {{ 'global_submit' | translate }}
   </button>
-  <span class="badge---badge-success"
-    ><strong class="font-8"
-      >{{ 'global_amount' | translate }} :
-      {{ calculateTotalRecords(tt) ? calculateTotalRecords(tt) : 0 }}</strong
-    ></span
-  >
+  <span class="badge---badge-success">
+    <strong class="font-8">
+      {{ 'global_amount' | translate }} :
+      {{ calculateTotalRecords(tt) ? calculateTotalRecords(tt) : 0 }}
+    </strong>
+  </span>
 </div>
 
 <p-treeTable
@@ -52,14 +52,17 @@
             ></selectbox-menu-objclass>
           </div>
         </th>
-        
+
         <th *ngIf="i > 1" class="text-center custom-header">
           {{ col.header }}
           <div class="header-content">
             <p-checkbox
               *ngIf="col.type === 'checkbox'"
               binary="true"
-              [disabled]="isDisabledAll(col.field)"
+              [disabled]="
+                isDisabledAll(col.field, tt) ||
+                isDisableCheckAllPermission(col.disabled, tt)
+              "
               [ngModel]="checkAll[col.field]"
               (ngModelChange)="handleCheckAllPermission($event, col.field, tt)"
             ></p-checkbox>
