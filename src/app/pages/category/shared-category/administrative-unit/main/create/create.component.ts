@@ -32,6 +32,7 @@ export class CreateComponent implements OnInit {
   // validate
   validate_code:string;
 
+  provinceId: string;
   listProvince:any[];
   // listDistrict:any[];
    //form
@@ -130,10 +131,11 @@ export class CreateComponent implements OnInit {
     }
     
   }
-  async open(data:any,provinceCode:string,districtCode:string,type:string, active:string){
+  async open(data:any,provinceCode:string,districtCode:string,type:string, active:string,provinceId: string){
     this.data = data;
     this.active = active;
     this.isCreateModal = type == 'create';
+    this.provinceId = provinceId;
     if(provinceCode){
       await this.getListProvince();
     }
@@ -313,6 +315,9 @@ export class CreateComponent implements OnInit {
           //   code:form.districtCode,
           //   name: districtName
           // }
+          province: {
+            id: this.provinceId
+          }
         };
         this.adminService.createWard(data3).then(rs =>{
           let result = rs as ApiReturnModel;
