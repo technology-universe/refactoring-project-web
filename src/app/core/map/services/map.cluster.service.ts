@@ -295,7 +295,7 @@ export class MapClusterService {
     const typeName = layerCodes
       ?.map((code) => this.WORK_SPACE_NAME + ':' + code)
       ?.join(',');
-    const url = `${this.GEOSERVER_OWS_API_URL}?service=WFS&version=1.1.0&request=GetFeature&typename=${typeName}&outputFormat=application/json&srsname=${this.PROJCS_NAME}&domainId=${this.domainId}`;
+    const url = `${this.GEOSERVER_OWS_API_URL}?service=WFS&version=1.1.0&request=GetFeature&typename=${typeName}&outputFormat=application/json&srsname=${this.PROJCS_NAME}&CQL_FILTER=DomainId='${this.domainId}'`;
     this.vectorSource.setUrl(url);
     this.vectorSource.refresh();
     this.clusterSource.setDistance(

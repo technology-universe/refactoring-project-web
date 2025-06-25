@@ -622,7 +622,7 @@ export class MapService {
       url: this.GEOSERVER_WMS_API_URL,
       params: {
         LAYERS: layerName,
-        BBOX: bbox,
+        // BBOX: bbox,
         CQL_FILTER: "ProvinceId='" + provinceId + "'",
       },
       serverType: 'geoserver',
@@ -708,8 +708,18 @@ export class MapService {
     extent?: Extent
   ): VectorSource {
     let url = `${this.GEOSERVER_OWS_API_URL}?service=WFS&version=1.1.0&request=GetFeature&typename=${this.WORK_SPACE_NAME}:${code}&outputFormat=application/json&srsname=${this.PROJCS_NAME}`;
-    if (provinceId) url += '&domainId=' + provinceId;
-    if (extent) url += '&bbox=' + extent + ',' + this.PROJCS_NAME;
+    const params = [];
+    if (provinceId)
+      params.push(
+        (code === this.DISTRICT_LAYER || code === this.WARD_LAYER
+          ? "ProvinceId='"
+          : "DomainId='") +
+          provinceId +
+          "'"
+      );
+    if (extent)
+      params.push('BBOX(SHAPE,' + extent + ",'" + this.PROJCS_NAME + "')");
+    if (params.length > 0) url += '&CQL_FILTER=' + params.join(' AND ');
 
     const source = new VectorSource({
       format: new GeoJSON(),
