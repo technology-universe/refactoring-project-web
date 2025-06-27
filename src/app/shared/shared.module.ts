@@ -20,6 +20,7 @@ import { RouterModule } from '@angular/router';
 import { HiddenToSTGSiteDirective } from './directives/hidden-to-stg-site.directive';
 import { DefaultImageOnErrorDirective } from './directives/default-image-on-error.directive';
 import { IsDevDirective } from './directives/is-dev-environment.directive';
+import { ImageTokenDirective } from './directives/image-token.directive';
 
 const DEFAULT_PERFECT_SCROLLBAR_CONFIG: PerfectScrollbarConfigInterface = {
   suppressScrollX: true,
@@ -38,6 +39,7 @@ const DEFAULT_PERFECT_SCROLLBAR_CONFIG: PerfectScrollbarConfigInterface = {
     PageFrameComponent,
     DefaultImageOnErrorDirective,
     IsDevDirective,
+    ImageTokenDirective,
   ],
   imports: [
     CommonModule,
@@ -70,6 +72,7 @@ const DEFAULT_PERFECT_SCROLLBAR_CONFIG: PerfectScrollbarConfigInterface = {
     PageFrameComponent,
     DefaultImageOnErrorDirective,
     IsDevDirective,
+    ImageTokenDirective,
   ],
   providers: [
     {
