@@ -40,6 +40,7 @@ export class MapClusterService {
     ? Number(environment.DEFAULT_DISTANCE_CLUSTER)
     : 25;
 
+  provinceId: string;
   domainId: string;
 
   map: Map;
@@ -321,8 +322,9 @@ export class MapClusterService {
     // this.vectorSource.refresh();
   }
 
-  configClusterLayer(provinceId: string) {
-    this.domainId = provinceId;
+  configClusterLayer(provinceId: string, domainId: string) {
+    this.provinceId = provinceId;
+    this.domainId = domainId;
   }
 
   importClusterLayerToMap(map: Map) {
