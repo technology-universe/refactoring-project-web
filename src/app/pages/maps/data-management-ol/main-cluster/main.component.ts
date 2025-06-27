@@ -244,6 +244,7 @@ export class MainClusterComponent implements AfterViewInit {
   // valueEmitter = new Subject<any>();
   // valueEmitted$ = this.valueEmitter.asObservable();
   bbox: any;
+  domainId: string;
   provinceId: string;
   state: any;
 
@@ -578,17 +579,20 @@ export class MainClusterComponent implements AfterViewInit {
         ? this._mapService.initDistrictTileLayerByArcGisWMTSCapabilities(
             WMTSCapabilities,
             this.provinceId,
+            this.domainId,
             this.bbox
           )
         : this._mapService.initDistrictTileLayerByWMTSCapabilities(
             WMTSCapabilities,
             this.provinceId,
+            this.domainId,
             this.bbox
           );
       this._wardTileLayer =
         this._mapService.initWardTileLayerByWMTSCapabilities(
           WMTSCapabilities,
           this.provinceId,
+          this.domainId,
           this.bbox
         );
       // const WMTSCapabilities = this.mapService.getArcGisWMTSCapabilities();
@@ -600,10 +604,12 @@ export class MainClusterComponent implements AfterViewInit {
       this._districtVectorImageLayer =
         this._mapService.initDistrictVectorImageLayer(
           this.provinceId,
+          this.domainId,
           this.bbox
         );
       this._wardVectorImageLayer = this._mapService.initWardVectorImageLayer(
         this.provinceId,
+        this.domainId,
         this.bbox
       );
 
@@ -621,13 +627,15 @@ export class MainClusterComponent implements AfterViewInit {
     if (this._basicService.isActiveForLDG()) {
       const dataSource = this._mapService.initMultipleLayerImageWMSSourceByCode(
         [],
-        this.provinceId
+        this.provinceId,
+        this.domainId
       );
       this._dataLayer = this._mapService.initImageLayer(dataSource);
     } else {
       const dataSource = this._mapService.initMultipleLayerTileWMSSourceByCode(
         [],
-        this.provinceId
+        this.provinceId,
+        this.domainId
       );
       this._dataLayer = this._mapService.initTileLayer(dataSource);
     }
@@ -645,7 +653,8 @@ export class MainClusterComponent implements AfterViewInit {
 
       const vectorSource = this._mapService.initVectorSourceByCode(
         item.codeOnDb,
-        this.provinceId
+        this.provinceId,
+        this.domainId
       );
       const vectorImageLayer =
         this._mapService.initVectorImageLayer(vectorSource);
@@ -736,7 +745,7 @@ export class MainClusterComponent implements AfterViewInit {
     this._map.addLayer(this._measurePolygonLayer);
     this._map.addLayer(this._modifyLayer);
 
-    this._mapClusterService.configClusterLayer(this.provinceId);
+    this._mapClusterService.configClusterLayer(this.provinceId, this.domainId);
     this._dataClusterSource = this._mapClusterService.importClusterLayerToMap(
       this._map
     );
@@ -2414,12 +2423,12 @@ export class MainClusterComponent implements AfterViewInit {
   //#region Data
 
   private _getParamByCondition() {
-    const domainId = CacheAll.getCookie(CacheConst.DOMAIN_ID);
+    this.domainId = CacheAll.getCookie(CacheConst.DOMAIN_ID);
     this._paramService
       .getByCondition({
         code: 'THAMSO_RANHGIOI',
         catParameterCode: 'THAMSO_RANHGIOI',
-        domainId: domainId,
+        domainId: this.domainId,
       })
       .subscribe(
         (res: ApiReturnModel) => {

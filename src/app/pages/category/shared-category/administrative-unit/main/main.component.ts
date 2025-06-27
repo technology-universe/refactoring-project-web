@@ -36,9 +36,9 @@ export class MainComponent implements OnInit {
     subTitle: string;
     modalType: string;
     content: string;
-    @ViewChild(CreateComponent) actionModal;
-    @ViewChild(DetailComponent) detailModal;
-    @ViewChild(ConfirmModalComponent) deleteModal;
+    @ViewChild(CreateComponent) actionModal: CreateComponent;
+    @ViewChild(DetailComponent) detailModal: DetailComponent;
+    @ViewChild(ConfirmModalComponent) deleteModal: ConfirmModalComponent;
 
     // level 1,2,3
     @ViewChild(Level1Component) level1;
@@ -89,7 +89,7 @@ export class MainComponent implements OnInit {
         switch(this.type){
             case 'create':
             case 'update':
-                this.actionModal.open(this.data, provinceCode, districtCode, this.type, this.active,provinceId)
+                this.actionModal.open(this.data, provinceId, this.type, this.active)
                 break;
             case 'detail':
                 this.detailModal.open(this.data, this.active)
