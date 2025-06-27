@@ -1,91 +1,143 @@
 <ng-template #actionNgModal let-modal>
-    <div class="modal-header bg-white" style="height: 4rem;">
-        <h5 class="modal-title" *ngIf="isCreateModal">{{'global_create' | translate}} {{title | translate}}</h5>
-        <h5 class="modal-title" *ngIf="!isCreateModal">{{'global_edit' | translate}} {{title | translate}}</h5>
-        <button type="button" class="close" data-dismiss="modal" aria-label="Close" (click)="close()">
-          <span aria-hidden="true">&times;</span>
-        </button>
-    </div>
-    <div class="modal-body bg-white p-0">
-        <div class="card">
-            <div class="card-body p-0 pt-3">
-                <div class="detail-page">
-                    <div class="pr-2 pl-2">
-                            <div class="popup-content">
-                                <form class="form" [formGroup]='actionFormGroup' (keydown.enter)="$event.preventDefault()">
-                                    <div class="row">
-                                        <div class="col-lg-4 col-md-4">
-                                            <span class="popup-content-title font-weight-bold">{{code_active | translate}}</span><span class="text-danger"> *</span>:
-                                        </div>
-                                        <div class="col-lg-8 col-md-8">
-                                            <input type="text" class="form-control form-control-lg mb-2" id="code" formControlName="code"
-                                            placeholder="{{code_active | translate}}">
-                                            <div *ngIf="code.invalid && (code.dirty || code.touched)" class="error-status">
-                                            <div *ngIf="code.errors.required">
-                                                {{'validate-code_require' | translate}}
-                                            </div>
-                                            <div *ngIf="!code.errors.required && code.invalid">
-                                                {{ validate_code | translate}}
-                                            </div>
-                                            </div>
-                                        </div>
-                                    </div>
-                                    <div class="row">
-                                        <div class="col-lg-4 col-md-4">
-                                            <span class="popup-content-title font-weight-bold">{{name_active | translate}}</span><span class="text-danger">*</span>:
-                                        </div>
-                                        <div class="col-lg-8 col-md-8">
-                                            <input type="text" class="form-control form-control-lg mb-2" id="name" formControlName="name"
-                                            placeholder="{{name_active | translate}}">
-                                            <div *ngIf="name.invalid && (name.dirty || name.touched)" class="error-status">
-                                            <div *ngIf="name.errors.required">
-                                                {{'validate-name_require' | translate}}
-                                            </div>
-                                            <div *ngIf="!name.errors.required && name.invalid">
-                                                {{'validate-name_invalid' | translate}}
-                                            </div>
-                                            </div>
-                                        </div>
-                                    </div>
-                                    <div class="row" *ngIf="isShowProvinceCbb">
-                                        <div class="col-lg-4 col-md-4">
-                                            <span class="popup-content-title font-weight-bold">{{'category-province-name' | translate}}</span><span class="text-danger">*</span>:
-                                        </div>
-                                        <div class="col-lg-8 col-md-8">
-                                            <select formControlName="provinceCode" class="form-control custom-select edit-form"
-                                             name="provinceCode">
-                                                <option disabled value="">{{ 'category-level-1-select' | translate}}</option>
-                                                <option *ngFor="let item of listProvince" [value]="item?.code">
-                                                {{item?.name}}
-                                                </option>
-                                          </select>
-                                        </div>
-                                    </div>
-                                    <!-- <div class="row" *ngIf="isShowDistrictCbb">
-                                        <div class="col-lg-4 col-md-4">
-                                            <span class="popup-content-title font-weight-bold">{{'category-district-name' | translate}}</span><span class="text-danger">*</span>:
-                                        </div>
-                                        <div class="col-lg-8 col-md-8">
-                                            <select formControlName="districtCode" class="form-control custom-select edit-form"
-                                             name="districtCode">
-                                                <option disabled value="">{{ 'category-level-2-select' | translate}}</option>
-                                                <option *ngFor="let item of listDistrict" [value]="item?.code">
-                                                {{item?.name}}
-                                                </option>
-                                          </select>
-                                        </div>
-                                    </div> -->
-                                    
-                                </form>
-                            </div>
+  <div class="modal-header bg-white" style="height: 4rem">
+    <h5 class="modal-title" *ngIf="isCreateModal">
+      {{ 'global_create' | translate }} {{ title | translate }}
+    </h5>
+    <h5 class="modal-title" *ngIf="!isCreateModal">
+      {{ 'global_edit' | translate }} {{ title | translate }}
+    </h5>
+    <button
+      type="button"
+      class="close"
+      data-dismiss="modal"
+      aria-label="Close"
+      (click)="close()"
+    >
+      <span aria-hidden="true">&times;</span>
+    </button>
+  </div>
+  <div class="modal-body bg-white p-0">
+    <div class="card">
+      <div class="card-body p-0 pt-3">
+        <div class="detail-page">
+          <div class="pr-2 pl-2">
+            <div class="popup-content">
+              <form
+                class="form"
+                [formGroup]="actionFormGroup"
+                (keydown.enter)="$event.preventDefault()"
+              >
+                <div class="row">
+                  <div class="col-lg-4 col-md-4">
+                    <span class="popup-content-title font-weight-bold">{{
+                      code_active | translate
+                    }}</span
+                    ><span class="text-danger"> *</span>:
+                  </div>
+                  <div class="col-lg-8 col-md-8">
+                    <input
+                      type="text"
+                      class="form-control form-control-lg mb-2"
+                      id="code"
+                      formControlName="code"
+                      placeholder="{{ code_active | translate }}"
+                    />
+                    <div
+                      *ngIf="code.invalid && (code.dirty || code.touched)"
+                      class="error-status"
+                    >
+                      <div *ngIf="code.errors.required">
+                        {{ 'validate-code_require' | translate }}
+                      </div>
+                      <div *ngIf="!code.errors.required && code.invalid">
+                        {{ validate_code | translate }}
+                      </div>
                     </div>
+                  </div>
                 </div>
+                <div class="row">
+                  <div class="col-lg-4 col-md-4">
+                    <span class="popup-content-title font-weight-bold">{{
+                      name_active | translate
+                    }}</span
+                    ><span class="text-danger">*</span>:
+                  </div>
+                  <div class="col-lg-8 col-md-8">
+                    <input
+                      type="text"
+                      class="form-control form-control-lg mb-2"
+                      id="name"
+                      formControlName="name"
+                      placeholder="{{ name_active | translate }}"
+                    />
+                    <div
+                      *ngIf="name.invalid && (name.dirty || name.touched)"
+                      class="error-status"
+                    >
+                      <div *ngIf="name.errors.required">
+                        {{ 'validate-name_require' | translate }}
+                      </div>
+                      <div *ngIf="!name.errors.required && name.invalid">
+                        {{ 'validate-name_invalid' | translate }}
+                      </div>
+                    </div>
+                  </div>
+                </div>
+                <div class="row" *ngIf="isShowProvinceCbb">
+                  <div class="col-lg-4 col-md-4">
+                    <span class="popup-content-title font-weight-bold">{{
+                      'category-province-name' | translate
+                    }}</span
+                    ><span class="text-danger">*</span>:
+                  </div>
+                  <div class="col-lg-8 col-md-8">
+                    <select
+                      formControlName="provinceId"
+                      class="form-control custom-select edit-form"
+                      name="provinceId"
+                    >
+                      <option disabled value="">
+                        {{ 'category-level-1-select' | translate }}
+                      </option>
+                      <option
+                        *ngFor="let item of listProvince"
+                        [value]="item?.id"
+                      >
+                        {{ item?.name }}
+                      </option>
+                    </select>
+                  </div>
+                </div>
+              </form>
             </div>
+          </div>
         </div>
+      </div>
     </div>
-    <div class="modal-footer bg-white  text-right" style="height: 4rem;">
-        <button *ngIf="isCreateModal" class="btn btn-success p-2" (click)="submit()" [disabled]="disabledSubmitButton()"><span class="mdi mdi-content-save"></span> {{'global_submit' | translate}}</button>
-        <button *ngIf="!isCreateModal" class="btn btn-warning p-2" (click)="submit()" [disabled]="disabledSubmitButton()"><span class="mdi mdi-check"></span> {{'global_update' | translate}}</button>
-        <button class="btn btn-secondary p-2 ml-2" (click)="modal.close('Save click')"><span class="mdi mdi-cancel"></span> {{'global_cancel' | translate}}</button>
-    </div>
-  </ng-template>
+  </div>
+  <div class="modal-footer bg-white text-right" style="height: 4rem">
+    <button
+      *ngIf="isCreateModal"
+      class="btn btn-success p-2"
+      (click)="handleSubmit()"
+      [disabled]="disabledSubmitButton()"
+    >
+      <span class="mdi mdi-content-save"></span>
+      {{ 'global_submit' | translate }}
+    </button>
+    <button
+      *ngIf="!isCreateModal"
+      class="btn btn-warning p-2"
+      (click)="handleSubmit()"
+      [disabled]="disabledSubmitButton()"
+    >
+      <span class="mdi mdi-check"></span> {{ 'global_update' | translate }}
+    </button>
+    <button
+      class="btn btn-secondary p-2 ml-2"
+      (click)="modal.close('Save click')"
+    >
+      <span class="mdi mdi-cancel"></span> {{ 'global_cancel' | translate }}
+    </button>
+  </div>
+</ng-template>
