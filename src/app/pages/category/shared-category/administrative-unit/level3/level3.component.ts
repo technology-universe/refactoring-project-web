@@ -78,14 +78,14 @@ export class Level3Component implements OnInit {
         })
     }
 
-    async ngOnInit(): Promise<void> {
+    ngOnInit() {
         this.getProvince();
         this.provinceValue = environment.PROVINCE_CODE;
         this.provinceCode = environment.PROVINCE_CODE;
         // await this.getDistrict(this.provinceValue);
         // this.opSelect = '718';
         // await this.getWard(this.opSelect); 
-        await this.getWardByProvinceId(this.provinceId); 
+        this.getWardByProvinceId(this.provinceId); 
     }
     ngOnChanges(changes: SimpleChanges) {
         this.getWardByProvinceId(this.provinceId)
@@ -306,7 +306,7 @@ export class Level3Component implements OnInit {
             }
         }
 
-        await this.getWardByProvinceId(this.provinceId)
+        this.getWardByProvinceId(this.provinceId)
         // await this.getWard(this.districtCode)
         this.notifyModal.isLoading = false
         this.notifyModal.close();

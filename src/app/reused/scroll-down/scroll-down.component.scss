@@ -8,8 +8,6 @@
 
 .m_scroll_arrows {
   display: block;
-  width: 5px;
-  height: 5px;
   -ms-transform: rotate(45deg); /* IE 9 */
   -webkit-transform: rotate(45deg); /* Chrome, Safari, Opera */
   transform: rotate(45deg);
@@ -75,8 +73,6 @@
 }
 
 .wheel {
-  height: 5px;
-  width: 2px;
   display: block;
   margin: 5px auto;
   background: black;
