@@ -18,10 +18,10 @@ export class EgovReportService {
 
   getList(
     objClassCode: string,
-    queryParams?: any & {
-      sortBy: 'code';
-      sortOrder: 'asc';
-      searchKey: '';
+    queryParams: any = {
+      sortBy: 'code',
+      sortOrder: 'asc',
+      searchKey: '',
     }
   ) {
     let url = this.systemApiUrl.concat(EGOV_REPORT.CRUD, '/', objClassCode);
@@ -48,12 +48,12 @@ export class EgovReportService {
 
   getListPaging(
     objClassCode: string,
-    queryParams?: any & {
-      pageIndex: 1;
-      pageSize: 10;
-      sortBy: 'code';
-      sortOrder: 'asc';
-      searchKey: '';
+    queryParams: any = {
+      pageIndex: 1,
+      pageSize: 10,
+      sortBy: 'code',
+      sortOrder: 'asc',
+      searchKey: '',
     }
   ) {
     let url = this.systemApiUrl.concat(EGOV_REPORT.CRUD, '/', objClassCode);
@@ -84,21 +84,17 @@ export class EgovReportService {
   }
 
   update(objClassCode: string, data: any) {
-    const url = this.systemApiUrl.concat(
-      EGOV_REPORT.CRUD,
-      '/',
-      objClassCode
-    );
+    const url = this.systemApiUrl.concat(EGOV_REPORT.CRUD, '/', objClassCode);
     return this._http.put(url, data);
   }
 
   // Values
 
   getListValue(
-    queryParams?: any & {
-      sortBy: 'code';
-      sortOrder: 'asc';
-      searchKey: '';
+    queryParams: any = {
+      sortBy: 'code',
+      sortOrder: 'asc',
+      searchKey: '',
     }
   ) {
     let url = this.systemApiUrl.concat(EGOV_REPORT.CRUD_VALUES);
