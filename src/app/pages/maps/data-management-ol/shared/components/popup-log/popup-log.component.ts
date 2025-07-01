@@ -344,16 +344,16 @@ export class PopupLogComponent implements OnInit {
         }
       });
   }
-  async onScrollDown() {
+  onScrollDown() {
     if (!this.hasNextPage || this.loadingDown) return;
     const newPage = this.currentPage + 1;
-    await this.loadLog(newPage);
+    this.loadLog(newPage);
   }
 
-  async onScrollUp() {
+  onScrollUp() {
     if (!this.hasPreviousPage || this.loadingUp) return;
     const newPage = Math.max(1, this.currentPage - 1);
-    await this.loadLog(newPage);
+    this.loadLog(newPage);
   }
   //#endregion
 
