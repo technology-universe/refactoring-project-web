@@ -232,7 +232,7 @@ export class PopupLogComponent implements OnInit {
 
   //#region Data
 
-  async loadLog(page: number) {
+  loadLog(page: number) {
     if (
       (page < this.currentPage && (!this.hasPreviousPage || this.loadingUp)) ||
       (page > this.currentPage && (!this.hasNextPage || this.loadingDown))) {
@@ -249,7 +249,7 @@ export class PopupLogComponent implements OnInit {
     this.currentPage = page;
 
     if (!this.loadedPages.includes(page)) {
-      await this.loadedPages.push(page);
+      this.loadedPages.push(page);
     }
 
     const value = this.filterForm.getRawValue();

@@ -16,11 +16,11 @@
       {{ title }}
     </div>
     <span class="select-icon">
-      <i
+      <em
         class="pi"
         [class.pi-chevron-down]="!isOpen"
         [class.pi-chevron-up]="isOpen"
-      ></i>
+      ></em>
     </span>
   </div>
   <div #dropdownMenu class="dropdown-menu pt-0" [class.open]="isOpen">
@@ -44,11 +44,11 @@
               class="toggle-icon"
               *ngIf="item.children && item.children.length > 0"
             >
-              <i
+              <em
                 class="pi"
                 [class.pi-chevron-right]="!item.expanded"
                 [class.pi-chevron-down]="item.expanded"
-              ></i>
+              ></em>
             </span>
             <span (click)="selectItem(item); $event.stopPropagation()">{{
               item.name
