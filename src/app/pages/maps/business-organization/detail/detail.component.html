@@ -30,7 +30,7 @@
               "
             >
               <p-divider class="w-100 mr-2" align="left">
-                <b>{{ 'business-baseent-title' | translate }}</b>
+                <strong>{{ 'business-baseent-title' | translate }}</strong>
                 <p-badge [value]="numOfPage"></p-badge>
               </p-divider>
               <div
@@ -88,12 +88,12 @@
                       <div>
                         <strong>
                           Địa chỉ:
-                          <i
+                          <em
                             *ngIf="baseEnt.isDefaultBranch"
                             pTooltip="Chi nhánh chính"
                             class="pi pi-check"
                             style="color: #689f38"
-                          ></i>
+                          ></em>
                         </strong>
                         {{ baseEnt.address }}
                       </div>
@@ -126,7 +126,7 @@
                 (onHide)="handleHideSidebar()"
               >
                 <p-divider [style]="{ width: '95%' }" align="left">
-                  <b>{{ 'business-baseent-is_default_branch' | translate }}</b>
+                  <strong>{{ 'business-baseent-is_default_branch' | translate }}</strong>
                   <p-checkbox
                     binary="true"
                     inputId="binary"
