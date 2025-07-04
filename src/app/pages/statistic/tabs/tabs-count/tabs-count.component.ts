@@ -32,7 +32,7 @@ export class TabsCountComponent implements OnInit {
       this.title = '';
       this.dataStatistic = data.statistic;
       this.statistic = data.dataStatistic.statistic;
-      this.location = data.dataStatistic.structure.districts;
+      this.location = data.dataStatistic.structure.wards;
       this.cri = data.dataStatistic.structure.criteria;
       this.times = data.dataStatistic.structure.times;
       this.objectClass = data.dataStatistic.structure.objClass?.name;
@@ -176,7 +176,7 @@ export class TabsCountComponent implements OnInit {
     let dataTableGenerate = [];
     this.dataTableGenerateAll = [];
     let cri = this.cri.values;
-    if (this.typeLocation == 'district') {
+    if (this.typeLocation == 'ward') {
       for (let i = 0; i < this.location.length; i++) {
         dataTableGenerate = [];
         dataTableGenerate.push(this.location[i].name);
@@ -185,31 +185,8 @@ export class TabsCountComponent implements OnInit {
           const extra = { 
             time: index,
             criteriaCode: cri[u].code,
-            districtCode: this.location[i].code,
+            wardCode: this.location[i].code,
           };
-          const value = this.checkValue(stringCode, extra);
-
-          dataTableGenerate.push(value);
-        }
-        this.dataTableGenerateAll.push(dataTableGenerate);
-      }
-    }
-    if (this.typeLocation == 'ward') {
-      let codeDis = this.location[0].code;
-      let ward = this.location[0].wards;
-      for (let i = 0; i < ward.length; i++) {
-        dataTableGenerate = [];
-        dataTableGenerate.push(ward[i].name);
-        for (let u = 0; u < cri.length; u++) {
-          let stringCode = index + '_' + codeDis + '_' + ward[i].code + '_' + cri[u].code;
-          
-          const extra = { 
-            time: index,
-            criteriaCode: cri[u].code,
-            districtCode: codeDis,
-            wardCode: ward[i].code,
-          };
-
           const value = this.checkValue(stringCode, extra);
 
           dataTableGenerate.push(value);
@@ -224,7 +201,7 @@ export class TabsCountComponent implements OnInit {
   generateData3(index) {
     let dataTableGenerate = [];
     this.dataTableGenerateAll = [];
-    if (this.typeLocation == 'district') {
+    if (this.typeLocation == 'ward') {
       for (let i = 0; i < this.location.length; i++) {
         dataTableGenerate = [];
         dataTableGenerate.push(this.location[i].name);
@@ -232,26 +209,7 @@ export class TabsCountComponent implements OnInit {
           
         const extra = { 
           time: index,
-          districtCode: this.location[i].code,
-        };
-
-        const value = this.checkValue(stringCode, extra);
-        dataTableGenerate.push(value);
-        this.dataTableGenerateAll.push(dataTableGenerate);
-      }
-    }
-    if (this.typeLocation == 'ward') {
-      let codeDis = this.location[0].code;
-      let ward = this.location[0].wards;
-      for (let i = 0; i < ward.length; i++) {
-        dataTableGenerate = [];
-        dataTableGenerate.push(ward[i].name);
-        let stringCode = index + '_' + codeDis + '_' + ward[i].code;
-          
-        const extra = { 
-          time: index,
-          districtCode: codeDis,
-          wardCode: ward[i].code,
+          wardCode: this.location[i].code,
         };
 
         const value = this.checkValue(stringCode, extra);
@@ -265,7 +223,7 @@ export class TabsCountComponent implements OnInit {
   generateData21() {
     let dataTableGenerate = [];
     this.dataTableGenerateAll = [];
-    if (this.typeLocation == 'district') {
+    if (this.typeLocation == 'ward') {
       if (this.cri != null) {
         let cri = this.cri.values;
         for (let i = 0; i < this.location.length; i++) {
@@ -276,7 +234,7 @@ export class TabsCountComponent implements OnInit {
 
             const extra = {
               criteriaCode: cri[u].code,
-              districtCode: this.location[i].code,
+              wardCode: this.location[i].code,
             }
 
             const value = this.checkValue(stringCode, extra);
@@ -293,7 +251,7 @@ export class TabsCountComponent implements OnInit {
           let stringCode = this.location[i].code;
 
           const extra = {
-            districtCode: this.location[i].code,
+            wardCode: this.location[i].code,
           }
 
           const value = this.checkValue(stringCode, extra);
@@ -303,50 +261,6 @@ export class TabsCountComponent implements OnInit {
         }
       }
 
-    }
-    if (this.typeLocation == 'ward') {
-      if (this.cri != null) {
-        let cri = this.cri.values;
-        let location = this.location[0].wards;
-        let disCode = this.location[0].code;
-        for (let i = 0; i < location.length; i++) {
-          dataTableGenerate = [];
-          dataTableGenerate.push(location[i].name);
-          for (let u = 0; u < cri.length; u++) {
-            let stringCode = disCode + '_' + location[i].code + '_' + cri[u].code;
-
-            const extra = {
-              criteriaCode: cri[u].code,
-              districtCode: disCode,
-              wardCode: location[i].code,
-            }
-
-            const value = this.checkValue(stringCode, extra);
-
-            dataTableGenerate.push(value);
-          }
-          this.dataTableGenerateAll.push(dataTableGenerate);
-        }
-      }
-      else {
-        let location = this.location[0].wards;
-        let disCode = this.location[0].code;
-        for (let i = 0; i < location.length; i++) {
-          dataTableGenerate = [];
-          dataTableGenerate.push(location[i].name);
-          let stringCode = disCode + '_' + location[i].code;
-
-          const extra = {
-            districtCode: disCode,
-            wardCode: location[i].code,
-          }
-
-          const value = this.checkValue(stringCode, extra);
-
-          dataTableGenerate.push(value);
-          this.dataTableGenerateAll.push(dataTableGenerate);
-        }
-      }
     }
     if (this.typeLocation == '') {
       if (this.cri == null) {
@@ -446,22 +360,9 @@ export class TabsCountComponent implements OnInit {
   }
 
   checkTitleArea() {
-    if (this.typeLocation == 'district') {
+    if (this.typeLocation == 'ward') {
       this.title = this.title + ' thuộc địa bàn tỉnh ' + GlobalVariables.provinceName;
       this.checkTitleTime();
-    }
-    if (this.typeLocation == 'ward') {
-      let Ward = this.location[0].wards;
-      if (this.location.length == 1) {
-        if (Ward.length == 1) {
-          this.title = this.title + ' thuộc ' + Ward[0].name + ' ' + this.location[0].name;
-          this.checkTitleTime();
-        }
-        else {
-          this.title = this.title + ' thuộc ' + this.location[0].name;
-          this.checkTitleTime();
-        }
-      }
     }
     if (this.typeLocation == '') {
       this.checkTitleTime();
@@ -498,17 +399,14 @@ export class TabsCountComponent implements OnInit {
 
   checkDisOrWard(data) {
     if (data.length > 1) {
-      this.typeLocation = 'district';
-    }
-    if (data.length == 1) {
       this.typeLocation = 'ward';
     }
   }
 
   getObjectKey(data) {
     this.objectData = [];
-    if (this.typeLocation == 'district') {
-      this.objectData.push('Quận/Huyện');
+    if (this.typeLocation == 'ward') {
+      this.objectData.push('Phường/xã');
       if (data == null) {
         this.objectData.push("Số lượng");
       }
@@ -518,17 +416,6 @@ export class TabsCountComponent implements OnInit {
         }
       }
 
-    }
-    if (this.typeLocation == 'ward') {
-      this.objectData.push('Phường/Xã');
-      if (data == null) {
-        this.objectData.push("Số lượng");
-      }
-      else {
-        for (let i = 0; i < data.values.length; i++) {
-          this.objectData.push(data.values[i].name);
-        }
-      }
     }
     if (this.typeLocation == '') {
       if (this.times != null) {
@@ -552,11 +439,10 @@ export class TabsCountComponent implements OnInit {
 
   checkValue(stringCode, extra: any = {}) {
     const timeType = this.dataStatistic.timeType?.toLowerCase();
-    const { criteriaCode, time, districtCode, wardCode } = extra;
+    const { criteriaCode, time, wardCode } = extra;
     const detailStatistic = { ... this.dataStatistic };
     
     detailStatistic.criteriaExtraCode = criteriaCode;
-    detailStatistic.districtCode = districtCode;
     detailStatistic.wardCode = wardCode;
 
     if (time) {

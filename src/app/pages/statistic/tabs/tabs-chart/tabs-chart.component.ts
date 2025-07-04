@@ -87,7 +87,7 @@ export class TabsChartComponent implements OnInit {
   set data(data: any) {
     if (data != null) {
       this.cri = data.dataStatistic.structure.criteria;
-      this.location = data.dataStatistic.structure.districts;
+      this.location = data.dataStatistic.structure.wards;
       this.statistic = data.dataStatistic.statistic;
       this.maxValue = 0;
       this.checkMaxValue(this.statistic)
@@ -190,18 +190,11 @@ export class TabsChartComponent implements OnInit {
   checkDisOrWard(data) {
 
     if (data.length > 1) {
-      this.typeLocation = 'district';
+      this.typeLocation = 'ward';
       for (let i = 0; i < data.length; i++) {
         this.barChartLabels.push(data[i].name);
       }
 
-    }
-    if (data.length == 1) {
-      this.typeLocation = 'ward';
-      let listWard = data[0].wards;
-      for (let i = 0; i < listWard.length; i++) {
-        this.barChartLabels.push(listWard[i].name);
-      }
     }
   }
   loadDataChart(index) {
@@ -210,7 +203,7 @@ export class TabsChartComponent implements OnInit {
     let dataTableGenerate = [];
     this.dataChartGenerateAll = [];
 
-    if (this.typeLocation == 'district') {
+    if (this.typeLocation == 'ward') {
       for (let u = 0; u < countCri; u++) {
         dataTableGenerate = [];
         for (let i = 0; i < this.location.length; i++) {
@@ -222,30 +215,13 @@ export class TabsChartComponent implements OnInit {
         this.dataChartGenerateAll.push(dataTableGenerate);
       }
     }
-    if (this.typeLocation == 'ward') {
-      let codeDis = this.location[0].code;
-      let ward = this.location[0].wards;
-
-      for (let u = 0; u < countCri; u++) {
-        dataTableGenerate = [];
-        for (let i = 0; i < ward.length; i++) {
-          let stringCode = index + '_' + codeDis + '_' + ward[i].code + '_' + this.cri.values[u].code;
-          const value = this.checkValue(stringCode);
-
-          dataTableGenerate.push(value);
-        }
-        this.dataChartGenerateAll.push(dataTableGenerate);
-      }
-    }
-
-
     this.setModel1(this.dataChartGenerateAll)
   }
   loadDataChart3(index) {
 
     this.barChartData = [];
 
-    if (this.typeLocation == 'district') {
+    if (this.typeLocation == 'ward') {
       this.barChartData = [];
       for (let i = 0; i < this.location.length; i++) {
         let stringCode = index + '_' + this.location[i].code;
@@ -256,22 +232,6 @@ export class TabsChartComponent implements OnInit {
       this.loadChart();
 
     }
-    if (this.typeLocation == 'ward') {
-      let codeDis = this.location[0].code;
-      let ward = this.location[0].wards;
-
-      this.barChartData = [];
-      for (let i = 0; i < ward.length; i++) {
-        let stringCode = index + '_' + codeDis + '_' + ward[i].code;
-        const value = this.checkValue(stringCode);
-
-        this.barChartData.push(value);
-      }
-      this.loadChart();
-
-    }
-
-
   }
   checkValue(stringCode) {
     for (let i = 0; i < this.statistic.length; i++) {
@@ -330,27 +290,13 @@ export class TabsChartComponent implements OnInit {
         this.dataChartGenerateAll.push(dataTableGenerate);
       }
     }
-    if (this.typeLocation == 'district') {
+    if (this.typeLocation == 'ward') {
 
       let location = this.location;
       for (let u = 0; u < countCri; u++) {
         dataTableGenerate = [];
         for (let i = 0; i < location.length; i++) {
           let stringCode = location[i].code + '_' + this.cri.values[u].code;
-          const value = this.checkValue(stringCode);
-
-          dataTableGenerate.push(value);
-        }
-        this.dataChartGenerateAll.push(dataTableGenerate);
-      }
-    }
-    if (this.typeLocation == 'ward') {
-
-      let location = this.location[0].wards;
-      for (let u = 0; u < countCri; u++) {
-        dataTableGenerate = [];
-        for (let i = 0; i < location.length; i++) {
-          let stringCode = this.location[0].code + '_' + location[i].code + '_' + this.cri.values[u].code;
           const value = this.checkValue(stringCode);
 
           dataTableGenerate.push(value);
@@ -385,22 +331,11 @@ export class TabsChartComponent implements OnInit {
 
       this.loadChart();
     }
-    if (this.typeLocation == 'district') {
+    if (this.typeLocation == 'ward') {
 
       this.barChartData = [];
       for (let i = 0; i < this.location.length; i++) {
         let stringCode = this.location[i].code;
-        const value = this.checkValue(stringCode);
-
-        this.barChartData.push(value);
-      }
-      this.loadChart();
-    }
-    if (this.typeLocation == 'ward') {
-      let ward = this.location[0].wards;
-      this.barChartData = [];
-      for (let i = 0; i < ward.length; i++) {
-        let stringCode = this.location[0].code + '_' + ward[i].code;
         const value = this.checkValue(stringCode);
 
         this.barChartData.push(value);
