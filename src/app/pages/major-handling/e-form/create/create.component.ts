@@ -31,6 +31,7 @@ export class CreateComponent implements OnInit {
   code: string = 'PBProcStepEForm';
   subCode: string = '';
   objFields: ObjectFieldModel[] = [];
+  fullObjFields: ObjectFieldModel[] = [];
   _notShowingEditorFields: string[] = [
     'createdat',
     'updatedat',
@@ -48,9 +49,8 @@ export class CreateComponent implements OnInit {
 
   _totalAdmstrProcedSectors: AdmstrProcedSectorModel[] = [];
   availableAdmstrProceds: AdmstrProcedModel[] = [];
-  selectedAdmstrProcedSector: AdmstrProcedSectorModel =
-    new AdmstrProcedSectorModel();
-  selectedAdmstrProced: AdmstrProcedModel = new AdmstrProcedModel();
+  selectedAdmstrProcedSector: AdmstrProcedSectorModel;
+  selectedAdmstrProced: AdmstrProcedModel;
   selectedProcStep: ProcStepModel = new ProcStepModel();
 
   //file
@@ -98,6 +98,7 @@ export class CreateComponent implements OnInit {
       (rs) => {
         let result = rs as ApiReturnModel;
         if (result.code == 0) {
+          this.fullObjFields = result.data;
           this.objFields = result.data.filter(
             (field) =>
               field?.[
@@ -107,27 +108,6 @@ export class CreateComponent implements OnInit {
               ]
           );
           if (this.isCreatePage) {
-            this.selectedAdmstrProcedSector = {
-              code: '',
-              name: '',
-              lgspId: '',
-              syncStatus: '',
-              syncDate: '',
-              id: '',
-            };
-            this.selectedAdmstrProced = {
-              code: '',
-              name: '',
-              admstrProcedSectorId: '',
-              lgspId: '',
-              syncStatus: '',
-              syncDate: '',
-              sectorName: '',
-              admstrSectorLgspId: '',
-              resolvedDate: '',
-              attachedFile: null,
-              id: '',
-            };
             this.showingData = new ProcStepEFormModel();
             this.filterNotInputFields();
           } else {
@@ -173,7 +153,7 @@ export class CreateComponent implements OnInit {
   //#region Auto Form
   renderTableNameByCode(code: string) {
     let objField = new ObjectFieldModel();
-    for (let field of this.objFields) {
+    for (let field of this.fullObjFields) {
       if (field.code === code) {
         objField = field;
         break;
@@ -237,26 +217,12 @@ export class CreateComponent implements OnInit {
   }
 
   onChangeAPS($event) {
-    this.selectedAdmstrProcedSector = $event.data;
     this.availableAdmstrProceds = [];
-    this.selectedAdmstrProced = {
-      code: '',
-      name: '',
-      admstrProcedSectorId: '',
-      lgspId: '',
-      syncStatus: '',
-      syncDate: '',
-      sectorName: '',
-      admstrSectorLgspId: '',
-      resolvedDate: '',
-      attachedFile: null,
-      id: '',
-    };
+    this.selectedAdmstrProced = undefined;
     this.getListAdmstrProcedsByAPSId(this.selectedAdmstrProcedSector.id);
   }
 
   onChangeAP($event) {
-    this.selectedAdmstrProced = $event.data;
     this.getListProcStep(
       this.selectedAdmstrProcedSector.id,
       this.selectedAdmstrProced.id

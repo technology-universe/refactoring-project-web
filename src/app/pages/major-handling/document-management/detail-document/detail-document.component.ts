@@ -55,6 +55,7 @@ export class DetailDocumentComponent implements OnInit {
   public subTitle: string;
   public modalType: string;
 
+  baseStepCode: string;
   processingStepStatus: any;
   stepStatusId: string;
   stepStatusName: string;
@@ -100,20 +101,20 @@ export class DetailDocumentComponent implements OnInit {
   }
 
   setProcessingStepStatusValue() {
-    let baseStepCode = this.routerService.url.split("/")[2];
-    if (baseStepCode == 'doc-handle') {
+    this.baseStepCode = this.routerService.url.split("/")[2];
+    if (this.baseStepCode == 'doc-handle') {
       this.processingStepStatus = {
         0: "Chưa xử lý",
         1: "Đang xử lý"
       };
     }
-    if (baseStepCode == 'doc-check') {
+    if (this.baseStepCode == 'doc-check') {
       this.processingStepStatus = {
         0: "Chưa kiểm tra",
         1: "Đang kiểm tra"
       };
     }
-    if (baseStepCode == 'doc-approve') {
+    if (this.baseStepCode == 'doc-approve') {
       this.processingStepStatus = {
         0: "Chưa phê duyệt",
         1: "Đang phê duyệt"

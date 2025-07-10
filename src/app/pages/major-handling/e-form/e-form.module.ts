@@ -9,15 +9,23 @@ import { DesignComponent } from './design/design.component';
 import { AutoFormModule } from '@reused/auto-form/auto-form.module';
 import { CreateInputComponent } from './design/create-input/create-input.component';
 import { ViewComponent } from './design/view/view.component';
+import { DropdownModule } from 'primeng/dropdown';
 
 @NgModule({
-  declarations: [EFormComponent, CreateComponent, DesignComponent, CreateInputComponent, ViewComponent],
+  declarations: [
+    EFormComponent,
+    CreateComponent,
+    DesignComponent,
+    CreateInputComponent,
+    ViewComponent,
+  ],
   imports: [
     CommonModule,
     EFormRoutingModule,
     SharedModule,
     ReusedModule,
-    AutoFormModule
-  ]
+    AutoFormModule,
+    DropdownModule,
+  ],
 })
-export class EFormModule { }
+export class EFormModule {}

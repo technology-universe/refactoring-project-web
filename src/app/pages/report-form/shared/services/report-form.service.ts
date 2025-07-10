@@ -137,13 +137,6 @@ export class ReportFormService {
         draggable: true,
         classIcon: 'mdi mdi-calendar-multiple',
       }, {
-        name: 'global_datatype_time',
-        code: 'time',
-        componentUi: 'Calendar(Time)',
-        validateRegex: RegexType.NONE,
-        draggable: true,
-        classIcon: 'mdi mdi-calendar-clock',
-      }, {
         name: 'global_datatype_single-combobox',
         code: 'single-combobox',
         componentUi: 'Combobox(SingleChoice)',
@@ -249,13 +242,6 @@ export class ReportFormService {
         validateRegex: RegexType.DATE,
         draggable: true,
         classIcon: 'mdi mdi-calendar-multiple',
-      }, {
-        name: 'global_datatype_time',
-        code: 'time',
-        componentUi: 'Calendar(Time)',
-        validateRegex: RegexType.NONE,
-        draggable: true,
-        classIcon: 'mdi mdi-calendar-clock',
       }, {
         name: 'global_datatype_single-combobox',
         code: 'single-combobox',

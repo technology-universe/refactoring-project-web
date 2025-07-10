@@ -11,6 +11,11 @@ import {
 import { DocumentService } from '@app/pages/major-handling/shared/services/document.service';
 import { TranslateService } from '@ngx-translate/core';
 import { isHGI } from '@app/core/lib/check-province-code';
+import { AdministrativeUnitService } from '@app/pages/category/shared/services/administrative-unit.service';
+import { CacheAll } from '@app/core/lib/cache';
+import { CacheConst } from '@app/core/constant/AnyConstant';
+import { ParamService } from '@app/core/services/system/param.service';
+import { ParamModel } from '@app/shared/models/param.model';
 
 @Component({
   selector: 'search-box',
@@ -53,7 +58,9 @@ export class SearchBoxDocumentComponent implements OnInit {
     public authService: AuthService,
     public toast: ToastrService,
     private documentService: DocumentService,
-    public translate: TranslateService
+    public translate: TranslateService,
+    private administrativeUnitService: AdministrativeUnitService,
+    private paramService: ParamService
   ) {
     this.actionFormGroup = new FormGroup({
       unit: new FormControl({ value: 'Sở công thương', disabled: true }),
@@ -73,7 +80,8 @@ export class SearchBoxDocumentComponent implements OnInit {
   }
 
   ngOnInit(): void {
-    this.loadListDistrict();
+    // this.loadListDistrict();
+    this.loadWards();
     this.getListDepartment();
     this.getListObjType();
     this.getListAdmPrcedSector();
@@ -107,7 +115,7 @@ export class SearchBoxDocumentComponent implements OnInit {
       !this.fromDate?.value
     )
       return;
-      
+
     if (!moment($event, 'YYYY-MM-DD', true).isValid()) {
       this.validFrom.format = true;
     }
@@ -122,7 +130,7 @@ export class SearchBoxDocumentComponent implements OnInit {
       !this.toDate?.value
     )
       return;
-      
+
     if (!moment($event, 'YYYY-MM-DD', true).isValid()) {
       this.validTo.format = true;
     }
@@ -301,6 +309,33 @@ export class SearchBoxDocumentComponent implements OnInit {
     }
   }
 
+  loadWards() {
+    const domainId = CacheAll.getCookie(CacheConst.DOMAIN_ID);
+    this.paramService
+      .getByCondition({
+        code: 'THAMSO_RANHGIOI',
+        catParameterCode: 'THAMSO_RANHGIOI',
+        domainId: domainId,
+      })
+      .subscribe((res: ApiReturnModel) => {
+        if (res.code !== 0) return;
+        const data = res.data as ParamModel;
+        const value = JSON.parse(data.value);
+        const provinceId = value.provinceId;
+        this.administrativeUnitService
+          .getWardByProvinceId(provinceId, 'name', 'asc', '')
+          .subscribe((rs) => {
+            let result = rs as ApiReturnModel;
+            if (result.code == 0) {
+              this.wardNames = result.data;
+            } else {
+              if (!this.authService.checkInvalidResponse(result))
+                this.toast.error(result.message);
+            }
+          });
+      });
+  }
+
   getListAdmPrcedSector() {
     this.documentService.getListAdmProcedSector().subscribe(
       (rs) => {
@@ -339,7 +374,7 @@ export class SearchBoxDocumentComponent implements OnInit {
     // this.selectionDepartmant = $event.data.code;
     this.actionFormGroup.controls.typeSubmit.setValue($event?.data?.code);
   }
-  
+
   selectEconomic($event) {
     this.selectionEconomic = $event?.id;
     this.actionFormGroup.controls.sectors.setValue($event?.id);

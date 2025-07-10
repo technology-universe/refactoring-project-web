@@ -255,7 +255,7 @@ export class DocumentService {
 
   getInfoLayerById(layer, id) {
     const url = `${this.itdApiUrl}${BusiProcConstant.GET_INFO_BY_BUSINESSCODE}`
-      .replace('{code}', id.trim())
+      .replace('{code}', id?.trim())
       .replace('{layer}', layer);
 
     return this.http.get(url);
