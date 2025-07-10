@@ -1,5 +1,6 @@
 import { HttpClient } from '@angular/common/http';
 import { Directive, ElementRef, Input } from '@angular/core';
+import { ImageService } from '@app/core/services/basic/image.service';
 import { environment } from '@env/environment';
 
 @Directive({
@@ -24,7 +25,11 @@ export class ImageTokenDirective {
     this.convertImageToBase64String(value);
   }
 
-  constructor(private elementRef: ElementRef, private http: HttpClient) {}
+  constructor(
+    private elementRef: ElementRef,
+    private http: HttpClient,
+    private imageService: ImageService
+  ) {}
 
   convertImageToBase64String(url: string) {
     if (!url) return;
@@ -42,11 +47,18 @@ export class ImageTokenDirective {
         return;
       }
 
+      const image = this.imageService.get(url);
+      if (image?.base64) {
+        imageTag.src = image.base64;
+        return;
+      }
+
       this.http
         .get(validUrl.href, { responseType: 'blob' })
         .subscribe((blob) => {
-          const url = window.URL.createObjectURL(blob);
-          imageTag.src = url;
+          const base64 = window.URL.createObjectURL(blob);
+          imageTag.src = base64;
+          this.imageService.upsert(url, base64);
         });
     } catch {}
   }
