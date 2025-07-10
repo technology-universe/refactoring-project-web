@@ -34,7 +34,7 @@ export class ReportDetailComponent implements OnInit {
       this.titleStatictis = [];
       this.currentSelect = 0;
       this.statistic = this._statisticData?.statistic;
-      this.location = this._statisticData?.structure?.districts;
+      this.location = this._statisticData?.structure?.wards;
       this.cri = this._statisticData?.structure?.criteria;
       this.times = this._statisticData?.structure?.times;
 
@@ -187,7 +187,6 @@ export class ReportDetailComponent implements OnInit {
           month: this._statisticAPI.month,
           fromDate: this._statisticAPI.fromDate,
           toDate: this._statisticAPI.toDate,
-          districtCode: this._statisticAPI.districtCode,
           wardCode: this._statisticAPI.wardCode,
           criteriaCode: this._statisticAPI.criteriaCode,
           ColumnDate: this._statisticAPI.ColumnDate,
@@ -204,7 +203,6 @@ export class ReportDetailComponent implements OnInit {
           month: this.currentSelect + 1,
           fromDate: this._statisticAPI.fromDate,
           toDate: this._statisticAPI.toDate,
-          districtCode: this._statisticAPI.districtCode,
           wardCode: this._statisticAPI.wardCode,
           criteriaCode: this._statisticAPI.criteriaCode,
         };
@@ -230,25 +228,12 @@ export class ReportDetailComponent implements OnInit {
   }
 
   checkTitleArea() {
-    if (this.typeLocation == 'district') {
+    if (this.typeLocation == 'ward') {
       this.title =
         this.title + ' thuộc địa bàn tỉnh ' + GlobalVariables.provinceName;
       this.checkTitleTime();
     }
-    if (this.typeLocation == 'ward') {
-      if (this.location?.length == 1) {
-        let Ward = this.location[0].wards;
-        if (Ward?.length == 1) {
-          this.title =
-            this.title + ' thuộc ' + Ward[0].name + ' ' + this.location[0].name;
-          this.checkTitleTime();
-        } else {
-          this.title = this.title + ' thuộc ' + this.location[0].name;
-          this.checkTitleTime();
-        }
-      }
-    }
-    if (this.typeLocation == '') {
+    else if (this.typeLocation == '') {
       this.checkTitleTime();
     }
   }
@@ -281,9 +266,6 @@ export class ReportDetailComponent implements OnInit {
   checkDisOrWard(data) {
     if (data == null) return;
     if (data.length > 1) {
-      this.typeLocation = 'district';
-    }
-    if (data.length == 1) {
       this.typeLocation = 'ward';
     }
   }

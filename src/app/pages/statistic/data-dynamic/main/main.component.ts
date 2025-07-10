@@ -35,6 +35,10 @@ import { ModelType } from '@app/shared/enums/model-type.enum';
 import { DynamicByAreaService } from '@app/core/services/dynamic/dynamic-by-area.service';
 import { StatusType } from '@app/shared/enums/status.type.enum';
 import { TableStatus } from '@app/shared/enums/table-status.enum';
+import { CacheAll } from '@app/core/lib/cache';
+import { CacheConst } from '@app/core/constant/AnyConstant';
+import { ParamService } from '@app/core/services/system/param.service';
+import { ParamModel } from '@app/shared/models/param.model';
 
 const moment = _moment;
 function padNumber(value: number | null) {
@@ -117,7 +121,7 @@ export class MainComponent implements OnInit {
   //#endregion
 
   //#region Variable
-
+  provinceId: string = '';
   formatdate = 'DD/MM/YYYY';
   scrollbarConfig: PerfectScrollbarConfigInterface = { suppressScrollX: false };
   actionFormGroup: FormGroup;
@@ -171,6 +175,7 @@ export class MainComponent implements OnInit {
   //#region Constructor
 
   constructor(
+    private _paramService: ParamService,
     private statistictService: ReportService,
     public activatedRoute: ActivatedRoute,
     public routerService: Router,
@@ -205,9 +210,9 @@ export class MainComponent implements OnInit {
   ngOnInit(): void {
     this.showOrHiden = false;
     this._loadListLayer();
+    this._getParamByCondition();
     // this._loadDataByGroup();
     // this.loadListDistrict();
-    this._getListWardByProvinceId();
     this.dataStatistic = null;
   }
 
@@ -233,6 +238,29 @@ export class MainComponent implements OnInit {
   //#endregion
 
   //#region Data
+
+  private _getParamByCondition() {
+    const provinceId = CacheAll.getCookie(CacheConst.PROVINCE_ID);
+    if (provinceId && provinceId != '') {
+      this.provinceId = provinceId;
+      this._getListWardByProvinceId();
+      return;
+    }
+    const domainId = CacheAll.getCookie(CacheConst.DOMAIN_ID);
+    this._paramService
+      .getByCondition({
+        code: 'THAMSO_RANHGIOI',
+        catParameterCode: 'THAMSO_RANHGIOI',
+        domainId: domainId,
+      })
+      .subscribe((res: ApiReturnModel) => {
+        if (res.code !== 0) return;
+        const data = res.data as ParamModel;
+        const value = JSON.parse(data.value);
+        this.provinceId = value.provinceId;
+        this._getListWardByProvinceId();
+      });
+  }
 
   private _loadListLayer() {
     this.statistictService.getListAllowStatistic("").subscribe(rs => {
@@ -451,11 +479,9 @@ export class MainComponent implements OnInit {
   // }
 
   private _getListWardByProvinceId() {
-    const user = this.authService.getCurrentUser();
-    const provinceId = user.domainId;
-    if (!provinceId) return;
+    if (!this.provinceId || this.provinceId == '') return;
     this.statistictService
-      .getListWardByProvinceId(provinceId)
+      .getListWardByProvinceId(this.provinceId)
       .subscribe(
         (rs) => {
           let result = rs as ApiReturnModel;
@@ -639,6 +665,7 @@ export class MainComponent implements OnInit {
       month: this.selectionMonth,
       fromDate: this.selectionFromDate,
       toDate: this.selectionToDate,
+      provinceId: this.provinceId,
       // districtCode: this.selectionDistrict,
       wardCode: this.selectionWard,
       criteriaCode: this.selectionCriterionId,
