@@ -1164,7 +1164,7 @@ export class MainClusterComponent implements AfterViewInit {
         coordinates: coordinates,
         type: type,
       },
-      district: data.district,
+      // district: data.district,
       ward: data.ward,
     };
 
@@ -1270,12 +1270,12 @@ export class MainClusterComponent implements AfterViewInit {
         type: this._selectedLayerToEditor.shapeType,
         coordinates: coordinate,
       },
-      district: districtProperties,
+      // district: districtProperties,
       ward: wardProperties,
     };
 
     // Kiểm tra ngoài tỉnh
-    if (!districtProperties || !wardProperties) {
+    if (!wardProperties) {
       this._coordinateData.error = 'editor-widget-add_feature_error';
     }
 
@@ -1351,7 +1351,7 @@ export class MainClusterComponent implements AfterViewInit {
           );
 
           const result: MapClickedModel = {
-            district: districtProperties,
+            // district: districtProperties,
             ward: wardProperties,
             shape: {
               type: shapeType,
@@ -1360,7 +1360,7 @@ export class MainClusterComponent implements AfterViewInit {
           };
 
           // Kiểm tra ngoài tỉnh
-          if (!districtProperties || !wardProperties) {
+          if (!wardProperties) {
             result.error = 'editor-widget-add_feature_error';
           }
 
@@ -1411,7 +1411,6 @@ export class MainClusterComponent implements AfterViewInit {
           );
 
           const result: MapClickedModel = {
-            district: null,
             ward: null,
             shape: {
               type: this._selectedLayerToEditor.shapeType,
@@ -1431,19 +1430,19 @@ export class MainClusterComponent implements AfterViewInit {
           });
 
           // Kiểm tra ngoài tỉnh
-          const districtFeatures = this._districtVectorImageLayer
+          const wardFeatures = this._wardVectorImageLayer
             .getSource()
             .getFeaturesInExtent(extent);
-          if (districtFeatures?.length > 0) {
-            const unionDistrictPolygon = districtFeatures.map(
-              (districtFeature) => districtFeature.getGeometry() as Polygon
+          if (wardFeatures?.length > 0) {
+            const unionWardPolygon = wardFeatures.map(
+              (wardFeature) => wardFeature.getGeometry() as Polygon
             );
-            const unionDistrictFeature =
-              this._mapService.unionPolygon(unionDistrictPolygon);
+            const unionWardFeature =
+              this._mapService.unionPolygon(unionWardPolygon);
             let parentPolygon: Polygon;
 
-            if (unionDistrictFeature.getType() === 'MultiPolygon') {
-              const parentMultiPolygon = unionDistrictFeature as MultiPolygon;
+            if (unionWardFeature.getType() === 'MultiPolygon') {
+              const parentMultiPolygon = unionWardFeature as MultiPolygon;
               const parentPolygonCoordinates = parentMultiPolygon
                 .getCoordinates()
                 .sort((a, b) =>
@@ -1455,17 +1454,17 @@ export class MainClusterComponent implements AfterViewInit {
                 )[0];
               parentPolygon = new Polygon(parentPolygonCoordinates);
             } else {
-              parentPolygon = unionDistrictFeature as Polygon;
+              parentPolygon = unionWardFeature as Polygon;
             }
 
-            const isFeatureInsideDistrict =
+            const isFeatureInsideWard =
               this._mapService.isPolygonWithinPolygon(polygon, parentPolygon);
-            const isFeatureIntersectDistrict =
+            const isFeatureIntersectWard =
               this._mapService.isPolygonIntersectPolygon(
                 polygon,
                 parentPolygon
               );
-            if (!(isFeatureInsideDistrict && !isFeatureIntersectDistrict)) {
+            if (!(isFeatureInsideWard && !isFeatureIntersectWard)) {
               result.error = 'editor-widget-add_feature_error';
             }
           } else {
@@ -1570,7 +1569,6 @@ export class MainClusterComponent implements AfterViewInit {
             );
 
             const result: MapClickedModel = {
-              district: null,
               ward: null,
               shape: {
                 type: this._selectedLayerToEditor.shapeType,
@@ -1588,19 +1586,19 @@ export class MainClusterComponent implements AfterViewInit {
             });
 
             // Kiểm tra ngoài tỉnh
-            const districtFeatures = this._districtVectorImageLayer
+            const wardFeatures = this._wardVectorImageLayer
               .getSource()
               .getFeaturesInExtent(extent);
-            if (districtFeatures?.length > 0) {
-              const unionDistrictPolygon = districtFeatures.map(
-                (districtFeature) => districtFeature.getGeometry() as Polygon
+            if (wardFeatures?.length > 0) {
+              const unionWardPolygon = wardFeatures.map(
+                (wardFeature) => wardFeature.getGeometry() as Polygon
               );
-              const unionDistrictFeature =
-                this._mapService.unionPolygon(unionDistrictPolygon);
+              const unionWardFeature =
+                this._mapService.unionPolygon(unionWardPolygon);
               let parentPolygon: Polygon;
 
-              if (unionDistrictFeature.getType() === 'MultiPolygon') {
-                const parentMultiPolygon = unionDistrictFeature as MultiPolygon;
+              if (unionWardFeature.getType() === 'MultiPolygon') {
+                const parentMultiPolygon = unionWardFeature as MultiPolygon;
                 const parentPolygonCoordinates = parentMultiPolygon
                   .getCoordinates()
                   .sort((a, b) =>
@@ -1612,20 +1610,20 @@ export class MainClusterComponent implements AfterViewInit {
                   )[0];
                 parentPolygon = new Polygon(parentPolygonCoordinates);
               } else {
-                parentPolygon = unionDistrictFeature as Polygon;
+                parentPolygon = unionWardFeature as Polygon;
               }
 
-              const isFeatureInsideDistrict =
+              const isFeatureInsideWard =
                 this._mapService.isLineStringWithinPolygon(
                   lineString,
                   parentPolygon
                 );
-              const isFeatureIntersectDistrict =
+              const isFeatureIntersectWard =
                 this._mapService.isLineStringIntersectPolygon(
                   lineString,
                   parentPolygon
                 );
-              if (!(isFeatureInsideDistrict && !isFeatureIntersectDistrict)) {
+              if (!(isFeatureInsideWard && !isFeatureIntersectWard)) {
                 result.error = 'editor-widget-add_feature_error';
               }
             } else {
@@ -1821,7 +1819,7 @@ export class MainClusterComponent implements AfterViewInit {
       obj['Shape'] = value;
       //create dist/ward
       if (this._selectedLayerToEditor.shapeType === DrawType.Point) {
-        obj['District'] = this._coordinateData.district;
+        // obj['District'] = this._coordinateData.district;
         obj['Ward'] = this._coordinateData.ward;
       }
     } else {
@@ -1829,7 +1827,7 @@ export class MainClusterComponent implements AfterViewInit {
       obj['shape'] = shape ?? obj['shape'];
       //create dist/ward
       if (this._selectedLayerToEditor.shapeType === DrawType.Point) {
-        obj['district'] = this._coordinateData.district;
+        // obj['district'] = this._coordinateData.district;
         obj['ward'] = this._coordinateData.ward;
       } else if (
         this._selectedLayerToEditor.shapeType === DrawType.LineString
@@ -1887,7 +1885,7 @@ export class MainClusterComponent implements AfterViewInit {
       if (
         this._selectedLayerToUpdate.shapeType !== DrawType.LineString &&
         this._selectedLayerToUpdate.type !== ModelType.Dynamic &&
-        (!districtProperties || !wardProperties)
+        (!wardProperties)
       ) {
         this._toastrService.error(
           this._translateService
@@ -1898,10 +1896,10 @@ export class MainClusterComponent implements AfterViewInit {
       }
 
       if (this._selectedLayerToEditor.type === ModelType.Dynamic) {
-        obj.District = districtProperties;
+        // obj.District = districtProperties;
         obj.Ward = wardProperties;
       } else {
-        obj.district = districtProperties;
+        // obj.district = districtProperties;
         obj.ward = wardProperties;
       }
     }
@@ -3265,11 +3263,11 @@ export class MainClusterComponent implements AfterViewInit {
       if (_keyLowerCase === 'shape') {
         obj[key] = _value;
       }
-      if (_keyLowerCase === 'district') {
-        obj[key] = {
-          code: _value.value ?? _value.code,
-        };
-      }
+      // if (_keyLowerCase === 'district') {
+      //   obj[key] = {
+      //     code: _value.value ?? _value.code,
+      //   };
+      // }
       if (_keyLowerCase === 'ward') {
         obj[key] = {
           code: _value.value ?? _value.code,
@@ -3424,7 +3422,7 @@ export class MainClusterComponent implements AfterViewInit {
           type: this._selectedLayerToEditor.shapeType,
           coordinates: coordinate,
         },
-        district: districtProperties,
+        // district: districtProperties,
         ward: wardProperties,
       };
 
