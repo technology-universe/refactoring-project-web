@@ -243,9 +243,6 @@ export class MainClusterComponent implements AfterViewInit {
   private _mouseCaptureEnd;
   // valueEmitter = new Subject<any>();
   // valueEmitted$ = this.valueEmitter.asObservable();
-  bbox: any;
-  domainId: string;
-  provinceId: string;
   state: any;
 
   //#endregion
@@ -607,16 +604,12 @@ export class MainClusterComponent implements AfterViewInit {
 
     if (this._basicService.isActiveForLDG()) {
       const dataSource = this._mapService.initMultipleLayerImageWMSSourceByCode(
-        [],
-        this.provinceId,
-        this.domainId
+        []
       );
       this._dataLayer = this._mapService.initImageLayer(dataSource);
     } else {
       const dataSource = this._mapService.initMultipleLayerTileWMSSourceByCode(
-        [],
-        this.provinceId,
-        this.domainId
+        []
       );
       this._dataLayer = this._mapService.initTileLayer(dataSource);
     }
@@ -633,9 +626,7 @@ export class MainClusterComponent implements AfterViewInit {
       //   return;
 
       const vectorSource = this._mapService.initVectorSourceByCode(
-        item.codeOnDb,
-        this.provinceId,
-        this.domainId
+        item.codeOnDb
       );
       const vectorImageLayer =
         this._mapService.initVectorImageLayer(vectorSource);
@@ -726,7 +717,6 @@ export class MainClusterComponent implements AfterViewInit {
     this._map.addLayer(this._measurePolygonLayer);
     this._map.addLayer(this._modifyLayer);
 
-    this._mapClusterService.configClusterLayer(this.provinceId, this.domainId);
     this._dataClusterSource = this._mapClusterService.importClusterLayerToMap(
       this._map
     );
@@ -2404,7 +2394,6 @@ export class MainClusterComponent implements AfterViewInit {
   //#region Data
 
   private _getParamByCondition() {
-    this.domainId = CacheAll.getCookie(CacheConst.DOMAIN_ID);
     this._registryView();
     this._registryMap();
     this._registryMapTool();

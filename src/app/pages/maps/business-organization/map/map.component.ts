@@ -198,16 +198,12 @@ export class EnterpriseMapComponent implements AfterViewInit {
     this._mapService.getWMTS((WMTSCapabilities) => {
       this._districtTileLayer =
         this._mapService.initDistrictTileLayerByWMTSCapabilities(
-          WMTSCapabilities,
-          this._provinceId,
-          this._bbox
+          WMTSCapabilities
         );
 
       this._districtVectorImageLayer =
-        this._mapService.initDistrictVectorImageLayer(this._bbox);
-      this._wardVectorImageLayer = this._mapService.initWardVectorImageLayer(
-        this._bbox
-      );
+        this._mapService.initDistrictVectorImageLayer();
+      this._wardVectorImageLayer = this._mapService.initWardVectorImageLayer();
 
       this._map.addLayer(this._districtTileLayer);
       this._map.addLayer(this._districtVectorImageLayer);

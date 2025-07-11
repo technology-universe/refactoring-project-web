@@ -19,6 +19,8 @@ import { Injectable } from '@angular/core';
 import { environment } from '@env/environment';
 import { SRID } from '../constants/srid.const';
 import { LayerListModel } from '@app/shared/models/layerlist.model';
+import { CacheConst } from '@app/core/constant/AnyConstant';
+import { CacheAll } from '@app/core/lib/cache';
 
 @Injectable({
   providedIn: 'root',
@@ -39,9 +41,6 @@ export class MapClusterService {
   )
     ? Number(environment.DEFAULT_DISTANCE_CLUSTER)
     : 25;
-
-  provinceId: string;
-  domainId: string;
 
   map: Map;
   layers: LayerListModel[] = [];
@@ -83,6 +82,10 @@ export class MapClusterService {
   // lightIcon = new Icon({
   //   src: 'data/icons/emoticon-cool-outline.svg',
   // });
+
+  get domainId() {
+    return CacheAll.getCookie(CacheConst.DOMAIN_ID);
+  }
 
   /**
    * Single feature style, users for clusters with 1 feature and cluster circles.
@@ -320,11 +323,6 @@ export class MapClusterService {
       this.clusterSource.removeFeature(feature);
     });
     // this.vectorSource.refresh();
-  }
-
-  configClusterLayer(provinceId: string, domainId: string) {
-    this.provinceId = provinceId;
-    this.domainId = domainId;
   }
 
   importClusterLayerToMap(map: Map) {
