@@ -1,5 +1,17 @@
-import { Component, AfterViewInit, ViewChild, ElementRef, Output, EventEmitter, Input } from '@angular/core';
-import { ApiReturnModel, MapClickedModel, ShapeModel } from '@shared/models/global.model';
+import {
+  Component,
+  AfterViewInit,
+  ViewChild,
+  ElementRef,
+  Output,
+  EventEmitter,
+  Input,
+} from '@angular/core';
+import {
+  ApiReturnModel,
+  MapClickedModel,
+  ShapeModel,
+} from '@shared/models/global.model';
 import { Map, View } from 'ol';
 import { VectorImage, Tile, Image } from 'ol/layer';
 import TileSource from 'ol/source/Tile';
@@ -11,34 +23,42 @@ import { Point } from 'ol/geom';
 import * as StyleConstant from '@app/core/map/constants/style.const';
 import { DrawType } from '@app/core/map/enums/drawType';
 import { LayerListService } from '@app/core/services/layerlist/layerlist.service';
-import { ChildTableModel, LayerListModel } from '@app/shared/models/layerlist.model';
+import {
+  ChildTableModel,
+  LayerListModel,
+} from '@app/shared/models/layerlist.model';
 import { AuthService } from '@app/core/services/auth/auth.service';
 import { ToastrService } from 'ngx-toastr';
 import { ShapeModel as DocumentShapeModel } from '@app/pages/major-handling/shared/models/document.model';
 import ImageSource from 'ol/source/Image';
+import { ParamService } from '@app/core/services/system/param.service';
+import { CacheConst } from '@app/core/constant/AnyConstant';
+import { CacheAll } from '@app/core/lib/cache';
+import { ParamModel } from '@app/shared/models/param.model';
 
 @Component({
   selector: 'data-apprasal-maps',
   templateUrl: './map.component.html',
-  styleUrls: ['./map.component.scss']
+  styleUrls: ['./map.component.scss'],
 })
 export class MapAppraisalComponent implements AfterViewInit {
-
   //#region Input, Output
 
   @Input() set fillingInputShape(value: ShapeModel) {
     this._zoomToFeature(value, this._drawCreateLayer);
-  };
+  }
   @Input() existShape: ShapeModel;
   @Input() linkData: ChildTableModel;
   @Input() isDetail: boolean;
   @Output() onMapClicked = new EventEmitter<DocumentShapeModel>();
   @ViewChild('map') private _mapElementRef?: ElementRef;
   @Input()
-  get coord(): any { return this._coord }
+  get coord(): any {
+    return this._coord;
+  }
   set coord(value: any) {
     if (value != null) {
-      const shape = new ShapeModel;
+      const shape = new ShapeModel();
       shape.coordinates = value;
       shape.type = DrawType.Point;
       this._zoomToFeature(shape, this._drawExistLayer);
@@ -46,7 +66,9 @@ export class MapAppraisalComponent implements AfterViewInit {
   }
 
   @Input()
-  get isEdit(): any { return this._isEdit }
+  get isEdit(): any {
+    return this._isEdit;
+  }
   set isEdit(data) {
     if (data != null) {
       this._isEditing = data;
@@ -68,6 +90,7 @@ export class MapAppraisalComponent implements AfterViewInit {
   private _map: Map;
   private _view: View;
   private _districtTileLayer: Image<ImageSource>;
+  private _wardTileLayer: Image<ImageSource>;
   private _districtVectorImageLayer: VectorImage<VectorSource>;
   private _wardVectorImageLayer: VectorImage<VectorSource>;
   private _drawCreateLayer: VectorLayer<VectorSource>;
@@ -78,10 +101,14 @@ export class MapAppraisalComponent implements AfterViewInit {
 
   //#region Variable (Layer)
 
-  childLayer: LayerListModel = new LayerListModel;
+  childLayer: LayerListModel = new LayerListModel();
   private _coord = null;
   private _isEdit: any = null;
   private _isEditing: boolean = false;
+
+  domainId: string;
+  provinceId: string;
+  bbox: any;
 
   //#endregion
 
@@ -94,23 +121,15 @@ export class MapAppraisalComponent implements AfterViewInit {
     private _layerListService: LayerListService,
     private _authService: AuthService,
     private _toastService: ToastrService,
-  ) { }
+    private _paramService: ParamService
+  ) {}
 
   //#endregion
 
   //#region Lifecycle Hook
 
   ngAfterViewInit(): void {
-    this._registryView();
-    this._registryMap();
-    this._registryBaseLayer();
-    this._registryFunctionLayer();
-    this._registryFunctionLayerEvent();
-    if (this._isEditing) {
-      this._registryCreateDrawInteraction();
-    }
-    this._zoomToFeature(this.existShape, this._drawExistLayer);
-    this._getCurrentObjClass(this.linkData?.code, this.linkData?.subCode);
+    this._getParamByCondition();
   }
 
   //#endregion
@@ -122,25 +141,49 @@ export class MapAppraisalComponent implements AfterViewInit {
   }
 
   private _registryMap() {
-    this._map = this._mapService.initDefaultMap(this._mapElementRef, this._view);
+    this._map = this._mapService.initDefaultMap(
+      this._mapElementRef,
+      this._view
+    );
   }
 
   private _registryBaseLayer() {
-    this._mapService.getWMTS(WMTSCapabilities => {
-      this._districtTileLayer = this._mapService.initDistrictTileLayerByWMTSCapabilities(WMTSCapabilities);
+    this._mapService.getWMTS((WMTSCapabilities) => {
+      this._districtTileLayer =
+        this._mapService.initDistrictTileLayerByWMTSCapabilities(
+          WMTSCapabilities,
+          this.provinceId,
+          this.domainId,
+          this.bbox
+        );
+      this._wardTileLayer =
+        this._mapService.initWardTileLayerByWMTSCapabilities(
+          WMTSCapabilities,
+          this.provinceId,
+          this.domainId,
+          this.bbox
+        );
 
-      this._districtVectorImageLayer = this._mapService.initDistrictVectorImageLayer();
+      this._districtVectorImageLayer =
+        this._mapService.initDistrictVectorImageLayer();
       this._wardVectorImageLayer = this._mapService.initWardVectorImageLayer();
 
       this._map.addLayer(this._districtTileLayer);
       this._map.addLayer(this._districtVectorImageLayer);
+      this._map.addLayer(this._wardTileLayer);
       this._map.addLayer(this._wardVectorImageLayer);
     });
   }
 
   private _registryFunctionLayer() {
-    this._drawCreateLayer = this._mapService.initVectorLayer(new VectorSource(), StyleConstant.DEFAULT_DRAW_LAYER_STYLE);
-    this._drawExistLayer = this._mapService.initVectorLayer(new VectorSource(), StyleConstant.DEFAULT_DRAW_EXIST_LAYER_STYLE);
+    this._drawCreateLayer = this._mapService.initVectorLayer(
+      new VectorSource(),
+      StyleConstant.DEFAULT_DRAW_LAYER_STYLE
+    );
+    this._drawExistLayer = this._mapService.initVectorLayer(
+      new VectorSource(),
+      StyleConstant.DEFAULT_DRAW_EXIST_LAYER_STYLE
+    );
 
     this._drawCreateLayer.unset('maxResolution');
     this._drawExistLayer.unset('maxResolution');
@@ -151,15 +194,22 @@ export class MapAppraisalComponent implements AfterViewInit {
 
   private _registryFunctionLayerEvent() {
     const drawCreateSource = this._drawCreateLayer.getSource();
-    drawCreateSource.on('addfeature', event => {
+    drawCreateSource.on('addfeature', (event) => {
       const feature = event.feature;
       const geometry = feature.getGeometry();
       const point = geometry as Point;
       const coordinate = point.getCoordinates();
-      const districtVectorImageSource = this._districtVectorImageLayer.getSource();
+      const districtVectorImageSource =
+        this._districtVectorImageLayer.getSource();
       const wardVectorImageSource = this._wardVectorImageLayer.getSource();
-      const districtProperties = this._mapService.getDistrictPropertiesFeature(districtVectorImageSource, coordinate);
-      const wardProperties = this._mapService.getWardPropertiesFeature(wardVectorImageSource, coordinate);
+      const districtProperties = this._mapService.getDistrictPropertiesFeature(
+        districtVectorImageSource,
+        coordinate
+      );
+      const wardProperties = this._mapService.getWardPropertiesFeature(
+        wardVectorImageSource,
+        coordinate
+      );
 
       const result: DocumentShapeModel = {
         distWard: {
@@ -175,7 +225,7 @@ export class MapAppraisalComponent implements AfterViewInit {
       // Hạn chế số lượng Feature tối đa của lớp drawCreateLayer là 1
       const features = drawCreateSource.getFeatures();
       if (features?.length > 1) {
-        features.forEach(element => {
+        features.forEach((element) => {
           if (element === feature) return;
           drawCreateSource.removeFeature(element);
         });
@@ -183,12 +233,12 @@ export class MapAppraisalComponent implements AfterViewInit {
     });
 
     const drawExistSource = this._drawExistLayer.getSource();
-    drawExistSource.on('addfeature', event => {
+    drawExistSource.on('addfeature', (event) => {
       const feature = event.feature;
       // Hạn chế số lượng Feature tối đa của lớp drawExistLayer là 1
       const features = drawExistSource.getFeatures();
       if (features?.length > 1) {
-        features.forEach(element => {
+        features.forEach((element) => {
           if (element === feature) return;
           drawExistSource.removeFeature(element);
         });
@@ -197,9 +247,14 @@ export class MapAppraisalComponent implements AfterViewInit {
   }
 
   private _registryCreateDrawInteraction() {
-    const drawSource = this._drawCreateLayer.getSource();
+    const drawSource = this._drawCreateLayer?.getSource();
+    if (!drawSource) return;
+
     const shapeType = DrawType.Point;
-    this._drawCreate = this._mapService.initDrawInteraction(drawSource, shapeType);
+    this._drawCreate = this._mapService.initDrawInteraction(
+      drawSource,
+      shapeType
+    );
     this._map.addInteraction(this._drawCreate);
   }
 
@@ -218,22 +273,78 @@ export class MapAppraisalComponent implements AfterViewInit {
   //#region Data
 
   private _getCurrentObjClass(layerCode, layerSubCode) {
-    this._layerListService.getObjClassByCodeAndSubCode(layerCode, layerSubCode).subscribe(rs => {
-      let result = rs as ApiReturnModel;
-      if (result.code == 0) {
-        let data = result.data as LayerListModel[];
-        for (let oc of data) {
-          if (oc.code.toLowerCase() === layerCode.toLowerCase()) {
-            this.childLayer = oc;
-            break;
+    this._layerListService
+      .getObjClassByCodeAndSubCode(layerCode, layerSubCode)
+      .subscribe(
+        (rs) => {
+          let result = rs as ApiReturnModel;
+          if (result.code == 0) {
+            let data = result.data as LayerListModel[];
+            for (let oc of data) {
+              if (oc?.code?.toLowerCase() === layerCode?.toLowerCase()) {
+                this.childLayer = oc;
+                break;
+              }
+            }
+          } else {
+            if (!this._authService.checkInvalidResponse(result))
+              this._toastService.error(result.message);
           }
+        },
+        (error) => {
+          this._toastService.error(error.message);
         }
-      } else {
-        if (!this._authService.checkInvalidResponse(result)) this._toastService.error(result.message);
-      }
-    }, error => {
-      this._toastService.error(error.message);
-    })
+      );
+  }
+
+  private _getParamByCondition() {
+    this.domainId = CacheAll.getCookie(CacheConst.DOMAIN_ID);
+    this._paramService
+      .getByCondition({
+        code: 'THAMSO_RANHGIOI',
+        catParameterCode: 'THAMSO_RANHGIOI',
+        domainId: this.domainId,
+      })
+      .subscribe(
+        (res: ApiReturnModel) => {
+          if (res.code !== 0) return;
+          const data = res.data as ParamModel;
+          const value = JSON.parse(data.value);
+          this.bbox = value.bbox;
+          this.provinceId = value.provinceId;
+          if (!this.bbox || !this.provinceId) {
+            this._toastService.error(
+              'Không tìm thấy thông số cấu hình ranh giới!'
+            );
+            return;
+          }
+          const center =
+            decodeURIComponent(value.center)?.split(',')?.length > 1
+              ? decodeURIComponent(value.center)
+                  .split(',')
+                  .splice(0, 2)
+                  .map(Number)
+              : [106.7, 11.15];
+          const wkt = value.wkt ? decodeURIComponent(value.wkt) : undefined;
+          this._mapService.setWKT(wkt, center);
+
+          this._registryView();
+          this._registryMap();
+          this._registryBaseLayer();
+          this._registryFunctionLayer();
+          this._registryFunctionLayerEvent();
+          if (this._isEditing) {
+            this._registryCreateDrawInteraction();
+          }
+          this._zoomToFeature(this.existShape, this._drawExistLayer);
+          this._getCurrentObjClass(this.linkData?.code, this.linkData?.subCode);
+        },
+        (error) => {
+          this._toastService.error(
+            'Không tìm thấy thông số cấu hình ranh giới!'
+          );
+        }
+      );
   }
 
   //#endregion
@@ -258,5 +369,4 @@ export class MapAppraisalComponent implements AfterViewInit {
   }
 
   //#endregion
-
 }

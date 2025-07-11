@@ -68,6 +68,7 @@ export class CreateComponent implements OnInit {
     listMission: any
     listReplacedLegalDocsAdmstrProced: any
     listDocumentScope: ObjTypeModel[] = []
+    listLegalDocEffect: ObjTypeModel[] = []
     listDocFormTypes: ObjTypeModel[] = []
     listReplacedLegalDocs: LegalDocModel[] = []
 
@@ -103,6 +104,7 @@ export class CreateComponent implements OnInit {
         this.getLegalDocTypes()
         this.getPromugateAgencys()
         this.getDocumentScopeList()
+        this.getLegalDocEffectList()
         this.getDocumentFormTypeList()
         this.getReplacedLegalDocs('code', 'asc', '')
         this.checkUrl();
@@ -221,7 +223,7 @@ export class CreateComponent implements OnInit {
                     "promulgateDate": this.formatDate(this._detail.promulgateDate),
                     "legalDocType": this._detail.legalDocType.code,
                     "effectDate": this._detail.effectDate ? this.formatDate(this._detail.effectDate) : null,
-                    "effect": this._detail.effect,
+                    "effect": this._detail.effect?.code,
                     "attachedFile": this._detail.attachedFile ? this._detail.attachedFile : "",
                     "note": this._detail.note ? this._detail.note : "",
                     "docFormType": this._detail.docFormType ? this._detail.docFormType.code : '',
@@ -316,12 +318,12 @@ export class CreateComponent implements OnInit {
                     code: this.selectedDocFormType ? this.selectedDocFormType : null
                 },
                 "attachedFile": data.attachedFile ? Basic.trimAndRemoveDoubleSpace(data.attachedFile) : null,
-                "effect": form.effect ? form.effect : null,
+                "effect": form.effect ? { code: form.effect } : null,
                 "note": data.note ? Basic.trimAndRemoveDoubleSpace(data.note) : null,
-                'admstrProceds': this.selectedAdmstrProced ? this.selectedAdmstrProced : null,
-                'admstrProcedSectors': admstrProcedSectorsValue ? admstrProcedSectorsValue : null,
+                'admstrProceds': this.selectedAdmstrProced ? this.selectedAdmstrProced.map(item => ({id: item.id, code: item.code})) : null,
+                'admstrProcedSectors': admstrProcedSectorsValue ? admstrProcedSectorsValue.map(item => ({id: item.id, code: item.code})) : null,
                 'kindMissions': kindMissionValue ? kindMissionValue : null,
-                "replacedDocs": this.selectedReplacedDoc ? this.selectedReplacedDoc : null
+                "replacedDocs": this.selectedReplacedDoc ? this.selectedReplacedDoc.map(item => ({id: item.id, code: item.code})) : null
             }
             this.service.create(reqObjectData).subscribe(rs => {
                 let result = rs as ApiReturnModel;
@@ -355,12 +357,12 @@ export class CreateComponent implements OnInit {
                     code: this.selectedDocFormType ? this.selectedDocFormType : null
                 },
                 "attachedFile": data.attachedFile ? Basic.trimAndRemoveDoubleSpace(data.attachedFile) : null,
-                "effect": form.effect ? form.effect : null,
+                "effect": form.effect ? { code: form.effect } : null,
                 "note": data.note ? Basic.trimAndRemoveDoubleSpace(data.note) : null,
-                'admstrProceds': this.selectedAdmstrProced ? this.selectedAdmstrProced : null,
-                'admstrProcedSectors': admstrProcedSectorsValue ? admstrProcedSectorsValue : null,
+                'admstrProceds': this.selectedAdmstrProced ? this.selectedAdmstrProced.map(item => ({id: item.id, code: item.code})) : null,
+                'admstrProcedSectors': admstrProcedSectorsValue ? admstrProcedSectorsValue.map(item => ({id: item.id, code: item.code})) : null,
                 'kindMissions': kindMissionValue ? kindMissionValue : null,
-                "replacedDocs": this.selectedReplacedDoc ? this.selectedReplacedDoc : null
+                "replacedDocs": this.selectedReplacedDoc ? this.selectedReplacedDoc.map(item => ({id: item.id, code: item.code})) : null
             }
             this.service.update(reqObjectData).subscribe(rs => {
                 let result = rs as ApiReturnModel;
@@ -436,6 +438,19 @@ export class CreateComponent implements OnInit {
             let result = rs as ApiReturnModel;
             if (result.code == 0) {
                 this.listDocumentScope = result.data;
+            } else {
+                if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
+            }
+        }, error => {
+            this.toast.error(error.message);
+        })
+    }
+
+    getLegalDocEffectList() {
+        this.service.objType_list_by_objClass('LegalDocEffect').subscribe(rs => {
+            let result = rs as ApiReturnModel;
+            if (result.code == 0) {
+                this.listLegalDocEffect = result.data;
             } else {
                 if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
             }

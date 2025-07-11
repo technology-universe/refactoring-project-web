@@ -9,7 +9,6 @@ export interface dataCreateApi {
   month: number;
   fromDate: string;
   toDate: string;
-  districtCode: string;
   wardCode: string;
   criteriaCode: string;
   ColumnDate?: string;
@@ -35,16 +34,10 @@ export interface dataTable {
   data: any[];
 }
 
-export interface districtNames {
-  name: string;
-  id2: string;
-  nameEn: string;
-}
 export interface wardNames {
   name: string;
-  id3: string;
-  nameEn: string;
   id2: string;
+  nameEn: string;
 }
 
 export interface layer {
@@ -56,7 +49,6 @@ export interface layer {
 export interface statistic {
   layer: string;
   criterion: string;
-  zoneDistrict?: string;
   zoneWard?: string;
   name: string;
   datepicker: {

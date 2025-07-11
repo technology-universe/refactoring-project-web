@@ -126,10 +126,10 @@ export class CreateComponent implements OnInit {
     }
     if (this.actionType === "update" && this.editData) {
       this.isCreateModal = false;
-      this.actionFormGroup.setValue({
+      this.actionFormGroup.patchValue({
         name: this.editData.name,
-        target: this.editData.target.id,
-        source: this.editData.source.id,
+        target: this.editData.target?.id ?? '',
+        source: this.editData.source?.id ?? '',
       })
     }
   }

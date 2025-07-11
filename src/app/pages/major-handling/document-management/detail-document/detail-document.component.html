@@ -151,7 +151,7 @@
                             <info-submitted></info-submitted>
                         </ng-template>
                     </ngb-tab>
-                    <ngb-tab id="document-handle" *ngIf="showTab">
+                    <ngb-tab id="document-handle" *ngIf="showTab && baseStepCode !== 'doc-assign'">
                         <ng-template ngbTabTitle>
                             {{"document-handle" | translate}}
                             <em class="mdi mdi-file-check text-danger ml-2"></em>

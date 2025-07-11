@@ -143,7 +143,8 @@ export class ConfigUserComponent implements OnInit {
         },
         baseStep: {
           id: this.selectedBaseStep.id
-        }
+        },
+        status: 1
       } as CreateUserBPPermissionModel;
       if (i == (users.length - 1)) this.create(data, true);
       else this.create(data, false);

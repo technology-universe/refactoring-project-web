@@ -6,7 +6,6 @@ import { PerfectScrollbarConfigInterface } from 'ngx-perfect-scrollbar';
 import { ApiReturnModel } from '@app/shared/models/global.model';
 import { AuthService } from '@app/core/services/auth/auth.service';
 import { LayerListService } from '@app/core/services/layerlist/layerlist.service';
-import { LayerFieldsModel } from '@app/shared/models/layerlist.model';
 import { TranslateService } from '@ngx-translate/core';
 import { listCri } from '../../shared/sharemodles/models';
 import { Basic } from '@app/core/lib/basic';
@@ -32,10 +31,6 @@ export class TabsRecordDynamicComponent implements OnInit {
     if (data != null) {
       this._statistic = data;
       this._statistic['timeFieldCode'] = data.ColumnDate;
-      this._statistic['districtCode'] =
-        this._statistic?.['districtCode'] === 'all'
-          ? null
-          : this._statistic?.['districtCode'];
       this._statistic['wardCode'] =
         this._statistic?.['wardCode'] === 'all'
           ? null
@@ -891,7 +886,6 @@ export class TabsRecordDynamicComponent implements OnInit {
 
   // generateAdvancedFilter(data) {
   //   const columnDate = data.ColumnDate;
-  //   const districtCode = data.districtCode;
   //   const wardCode = data.wardCode;
   //   let advancedFilters = [];
   //   if (columnDate) {
@@ -902,11 +896,8 @@ export class TabsRecordDynamicComponent implements OnInit {
   //     if (dateTimeRange)
   //       advancedFilters.push(columnDate + '__b__' + dateTimeRange);
   //   }
-  //   if (districtCode) {
-  //     advancedFilters.push('DistrictCode' + '__e__' + districtCode);
-  //   }
   //   if (wardCode) {
-  //     advancedFilters.push('WardCode' + '__e__' + wardCode);
+  //     advancedFilters.push('wardCode' + '__e__' + wardCode);
   //   }
   //   if (this._extraItemSelected) {
   //     const key = this._extraItemSelected.criteriaCode;

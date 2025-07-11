@@ -23,28 +23,30 @@
                 <div class="pr-5 pl-5">
                     <perfect-scrollbar class="scrollView" style="height: calc(100vh - 14rem);" [config]="scrollbarConfig">
                         <div *ngIf="objFields" class="popup-content">
-                            <div *ngIf="isCreatePage" class="row popup-row align-items-center mb-2">
-                                <div class="col-5 p-1">
+                            <div *ngIf="isCreatePage" class="row popup-row align-items-center ml-2 mb-2">
+                                <div class="col-3 p-1">
                                     <span class="popup-content-title font-weight-bold">{{'busi-proc-config-admstr_proced_sector' | translate}}</span><span class="text-danger"> *</span>:
                                 </div>
-                                <div class="col-7 p-1">
-                                    <selectbox [selectedId]="selectedAdmstrProcedSector.id" [data]="_totalAdmstrProcedSectors" [title]="'busi-proc-config-selection_admstr_proced_sector-placeholder'" (onSelect)="onChangeAPS($event)"></selectbox>
+                                <div class="col-9 p-1">
+                                    <!-- <selectbox [selectedId]="selectedAdmstrProcedSector.id" [data]="_totalAdmstrProcedSectors" [title]="'busi-proc-config-selection_admstr_proced_sector-placeholder'" (onSelect)="onChangeAPS($event)"></selectbox> -->
+                                    <p-dropdown [options]="_totalAdmstrProcedSectors" [optionLabel]="'name'" [filter]="true" [showClear]="true" [(ngModel)]="selectedAdmstrProcedSector" (ngModelChange)="onChangeAPS($event)" styleClass="w-100" panelStyleClass="w-100" tooltipStyleClass="w-100" placeholder="{{ 'busi-proc-config-selection_admstr_proced_sector-placeholder' | translate }}"></p-dropdown>
                                 </div>
                             </div>
-                            <div *ngIf="isCreatePage" class="row popup-row align-items-center mb-2">
-                                <div class="col-5 p-1">
+                            <div *ngIf="isCreatePage" class="row popup-row align-items-center ml-2 mb-2">
+                                <div class="col-3 p-1">
                                     <span class="popup-content-title font-weight-bold">{{'busi-proc-config-admstr_proced' | translate}}</span><span class="text-danger"> *</span>:
                                 </div>
-                                <div class="col-7 p-1">
-                                    <selectbox [selectedId]="selectedAdmstrProced.id" [data]="availableAdmstrProceds" [title]="'busi-proc-config-selection_admstr_proced-placeholder'" (onSelect)="onChangeAP($event)"></selectbox>
+                                <div class="col-9 p-1">
+                                    <!-- <selectbox [selectedId]="selectedAdmstrProced.id" [data]="availableAdmstrProceds" [title]="'busi-proc-config-selection_admstr_proced-placeholder'" (onSelect)="onChangeAP($event)"></selectbox> -->
+                                    <p-dropdown [options]="availableAdmstrProceds" [optionLabel]="'name'" [filter]="true" [showClear]="true" [(ngModel)]="selectedAdmstrProced" (ngModelChange)="onChangeAP($event)" styleClass="w-100" panelStyleClass="w-100" tooltipStyleClass="w-100" placeholder="{{ 'busi-proc-config-selection_admstr_proced-placeholder' | translate }}"></p-dropdown>
                                 </div>
                             </div>
                            <auto-form [data]="_returnData" [isCreatePage]="isCreatePage" (onFormChange)="onFormChange($event)"></auto-form>
-                           <div class="row popup-row align-items-center">
-                                <div class="col-5 p-1">
+                           <div class="row popup-row align-items-center ml-2">
+                                <div class="col-3 p-1">
                                     <span class="popup-content-title font-weight-bold">{{renderTableNameByCode('FileTemplateURL')}}</span>:
                                 </div>
-                                <div class="col-7 p-1 row">
+                                <div class="col-9 p-1 row">
                                     <div class="col-11 p-1">
                                         <input type="text" [disabled]="true" class="form-control form-control-lg" [(ngModel)]="fileUploadName"> 
                                     </div>    

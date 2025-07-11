@@ -12,7 +12,7 @@ export class LegalDocModel {
     effectDate: string
     legalDocType: LegalDocumentTypeModel
     attachedFile: string
-    effect: string
+    effect: ObjTypeModel
     admstrProcedSector: AdmstrProcedSectorModel
     note: string
     scope: ObjTypeModel

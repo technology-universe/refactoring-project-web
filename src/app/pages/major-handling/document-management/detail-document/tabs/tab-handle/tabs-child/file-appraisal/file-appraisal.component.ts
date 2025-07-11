@@ -164,7 +164,6 @@ export class FileAppraisalComponent implements OnInit {
     this.appraisal.open(data);
   }
   viewLegalDoc(){
-    localStorage.setItem('fileAppraisalUrl', this.routerService.url);
-    this.routerService.navigate(['category/industry-and-trade/22'])
+    window.open('category/industry-and-trade/22')
   }
 }

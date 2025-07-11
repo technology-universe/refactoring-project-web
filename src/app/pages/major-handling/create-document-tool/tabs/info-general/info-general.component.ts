@@ -195,6 +195,25 @@ export class InfoGeneralComponent implements OnInit {
       });
   }
 
+  private _loadListWardV2(provinceId: string, isClicked: boolean = false) {
+    if (!provinceId) return;
+    this._administrativeUnitService.getWardByProvinceId(provinceId, 'name', 'asc', '')
+      .pipe(map(this._handleResponseData))
+      .subscribe(data => {
+        this.listWard = data as Array<WardModel>;
+
+        if (!isClicked) {
+          const selectedWard = this._generalFormData.ward.code;
+          if (selectedWard !== '') {
+            this.actionFormGroup.get('ward').setValue(this._generalFormData.ward);
+          }
+        }
+
+      }, error => {
+        this._toastService.error(error.message);
+      });
+  }
+
   private _loadListFormOfSubm() {
     this._documentService.getFormOfSubm()
       .pipe(map(this._handleResponseData))
@@ -229,7 +248,8 @@ export class InfoGeneralComponent implements OnInit {
     this.actionFormGroup.get('province').setValue(data);
     this.actionFormGroup.get('district').setValue(this._emptyDistrict);
     this.actionFormGroup.get('ward').setValue(this._emptyWard);
-    this._loadListDistrict(data?.code, true);
+    this._loadListWardV2(data?.id, true);
+    // this._loadListDistrict(data?.code, true);
   }
 
   handleChangeDistrict($event) {

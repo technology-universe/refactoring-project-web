@@ -125,11 +125,6 @@ export class EFormService {
       code: 'date',
       componentUi: 'Calendar(Date)',
       validateRegex: RegexType.DATE
-    }, {
-      name: 'global_datatype_time',
-      code: 'time',
-      componentUi: 'Calendar(Time)',
-      validateRegex: RegexType.NONE
     }] as EFormDataTypeModel[];
 
     return data;

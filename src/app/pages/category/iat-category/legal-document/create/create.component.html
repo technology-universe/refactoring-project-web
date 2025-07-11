@@ -200,8 +200,7 @@
                             <div class="col-lg-8 col-md-7">
                                 <select formControlName="effect"
                                     class="form-control custom-select edit-form" name="effect">
-                                    <option value="1">{{'category-legal-document-effect-1' | translate}}</option>
-                                    <option value="0">{{'category-legal-document-effect-0' | translate}}</option>
+                                    <option *ngFor="let item of listLegalDocEffect" [value]="item.code">{{ item.name }}</option>
                                 </select>
                             </div>
                         </div>
