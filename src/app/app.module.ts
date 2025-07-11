@@ -31,6 +31,7 @@ import { IConfig, NgxMaskModule } from 'ngx-mask';
 import { ParameterInterceptorProvider } from './core/interceptor/parameter-config.intercept';
 import { isBNH } from './core/lib/check-province-code';
 import { PrimeNGConfig } from 'primeng/api';
+import { ProvinceParameterInterceptorProvider } from './core/interceptor/province-parameter-config.intercept';
 
 @Injectable()
 export class CustomTranslateLoader implements TranslateLoader {
@@ -81,6 +82,7 @@ const initializeAppFactory = (primeConfig: PrimeNGConfig) => () => {
   providers: [
     GlobalVariables,
     HeaderInterceptorProvider,
+    ProvinceParameterInterceptorProvider,
     ParameterInterceptorProvider,
     DefaulTimeoutProvider,
     TimeoutInterceptorProvider,
