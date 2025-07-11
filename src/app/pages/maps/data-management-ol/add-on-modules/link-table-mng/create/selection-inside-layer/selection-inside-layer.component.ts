@@ -187,7 +187,7 @@ export class SelectionInsideLayerComponent implements AfterViewInit {
       let error;
 
       // Kiểm tra ngoài tỉnh
-      if (!districtProperties || !wardProperties) {
+      if (!wardProperties) {
         error = this._translateService.instant("editor-widget-add_feature_error");
       }
 

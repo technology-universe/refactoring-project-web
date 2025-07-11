@@ -354,7 +354,7 @@ export class LoginComponent implements OnInit {
         const data = res.data as ParamModel;
         const value = JSON.parse(data.value);
         CacheAll.setCookie(CacheConst.PROVINCE_ID, value.provinceId, 0);
-        CacheAll.setCookie(CacheConst.BBOX, value.bbox, 0);
+        CacheAll.setCookie(CacheConst.USER_AREA, data.value, 0);
       });
   }
 

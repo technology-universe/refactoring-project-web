@@ -577,24 +577,13 @@ export class MainClusterComponent implements AfterViewInit {
       this._WMTSCapabilities = WMTSCapabilities;
       this._districtTileLayer = this._basicService.isActiveForVTU()
         ? this._mapService.initDistrictTileLayerByArcGisWMTSCapabilities(
-            WMTSCapabilities,
-            this.provinceId,
-            this.domainId,
-            this.bbox
+            WMTSCapabilities
           )
         : this._mapService.initDistrictTileLayerByWMTSCapabilities(
-            WMTSCapabilities,
-            this.provinceId,
-            this.domainId,
-            this.bbox
+            WMTSCapabilities
           );
       this._wardTileLayer =
-        this._mapService.initWardTileLayerByWMTSCapabilities(
-          WMTSCapabilities,
-          this.provinceId,
-          this.domainId,
-          this.bbox
-        );
+        this._mapService.initWardTileLayerByWMTSCapabilities(WMTSCapabilities);
       // const WMTSCapabilities = this.mapService.getArcGisWMTSCapabilities();
       // this._districtTileLayer = this.mapService.initDistrictTileLayerByArcGisWMTSCapabilities(WMTSCapabilities);
       // this._districtTileLayer = this.mapService.initDistrictTileLayer();
@@ -602,16 +591,8 @@ export class MainClusterComponent implements AfterViewInit {
       // this._wardTileLayer = this.mapService.initWardTileLayer();
 
       this._districtVectorImageLayer =
-        this._mapService.initDistrictVectorImageLayer(
-          this.provinceId,
-          this.domainId,
-          this.bbox
-        );
-      this._wardVectorImageLayer = this._mapService.initWardVectorImageLayer(
-        this.provinceId,
-        this.domainId,
-        this.bbox
-      );
+        this._mapService.initDistrictVectorImageLayer();
+      this._wardVectorImageLayer = this._mapService.initWardVectorImageLayer();
 
       this._map.addLayer(this._districtTileLayer);
       this._map.addLayer(this._wardTileLayer);
@@ -1457,8 +1438,10 @@ export class MainClusterComponent implements AfterViewInit {
               parentPolygon = unionWardFeature as Polygon;
             }
 
-            const isFeatureInsideWard =
-              this._mapService.isPolygonWithinPolygon(polygon, parentPolygon);
+            const isFeatureInsideWard = this._mapService.isPolygonWithinPolygon(
+              polygon,
+              parentPolygon
+            );
             const isFeatureIntersectWard =
               this._mapService.isPolygonIntersectPolygon(
                 polygon,
@@ -1885,7 +1868,7 @@ export class MainClusterComponent implements AfterViewInit {
       if (
         this._selectedLayerToUpdate.shapeType !== DrawType.LineString &&
         this._selectedLayerToUpdate.type !== ModelType.Dynamic &&
-        (!wardProperties)
+        !wardProperties
       ) {
         this._toastrService.error(
           this._translateService
@@ -2422,51 +2405,60 @@ export class MainClusterComponent implements AfterViewInit {
 
   private _getParamByCondition() {
     this.domainId = CacheAll.getCookie(CacheConst.DOMAIN_ID);
-    this._paramService
-      .getByCondition({
-        code: 'THAMSO_RANHGIOI',
-        catParameterCode: 'THAMSO_RANHGIOI',
-        domainId: this.domainId,
-      })
-      .subscribe(
-        (res: ApiReturnModel) => {
-          if (res.code !== 0) return;
-          const data = res.data as ParamModel;
-          const value = JSON.parse(data.value);
-          this.bbox = value.bbox;
-          this.provinceId = value.provinceId;
-          if (!this.bbox || !this.provinceId) {
-            this._toastrService.error(
-              'Không tìm thấy thông số cấu hình ranh giới!'
-            );
-            return;
-          }
-          const center =
-            decodeURIComponent(value.center)?.split(',')?.length > 1
-              ? decodeURIComponent(value.center)
-                  .split(',')
-                  .splice(0, 2)
-                  .map(Number)
-              : [106.7, 11.15];
-          const wkt = value.wkt ? decodeURIComponent(value.wkt) : undefined;
-          this._mapService.setWKT(wkt, center);
+    this._registryView();
+    this._registryMap();
+    this._registryMapTool();
+    this._registryViewEvent();
+    this._registryMapEvent();
+    this._registryBaseLayer();
+    this._registryFunctionLayer();
+    this._registryFunctionLayerEvent();
+    this._mapService.goTo(this._view);
+    // this._paramService
+    //   .getByCondition({
+    //     code: 'THAMSO_RANHGIOI',
+    //     catParameterCode: 'THAMSO_RANHGIOI',
+    //     domainId: this.domainId,
+    //   })
+    //   .subscribe(
+    //     (res: ApiReturnModel) => {
+    //       if (res.code !== 0) return;
+    //       const data = res.data as ParamModel;
+    //       const value = JSON.parse(data.value);
+    //       this.bbox = value.bbox;
+    //       this.provinceId = value.provinceId;
+    //       if (!this.bbox || !this.provinceId) {
+    //         this._toastrService.error(
+    //           'Không tìm thấy thông số cấu hình ranh giới!'
+    //         );
+    //         return;
+    //       }
+    //       const center =
+    //         decodeURIComponent(value.center)?.split(',')?.length > 1
+    //           ? decodeURIComponent(value.center)
+    //               .split(',')
+    //               .splice(0, 2)
+    //               .map(Number)
+    //           : [106.7, 11.15];
+    //       const wkt = value.wkt ? decodeURIComponent(value.wkt) : undefined;
+    //       this._mapService.setWKT(wkt, center);
 
-          this._registryView();
-          this._registryMap();
-          this._registryMapTool();
-          this._registryViewEvent();
-          this._registryMapEvent();
-          this._registryBaseLayer();
-          this._registryFunctionLayer();
-          this._registryFunctionLayerEvent();
-          this._mapService.goTo(this._view);
-        },
-        (error) => {
-          this._toastrService.error(
-            'Không tìm thấy thông số cấu hình ranh giới!'
-          );
-        }
-      );
+    //       this._registryView();
+    //       this._registryMap();
+    //       this._registryMapTool();
+    //       this._registryViewEvent();
+    //       this._registryMapEvent();
+    //       this._registryBaseLayer();
+    //       this._registryFunctionLayer();
+    //       this._registryFunctionLayerEvent();
+    //       this._mapService.goTo(this._view);
+    //     },
+    //     (error) => {
+    //       this._toastrService.error(
+    //         'Không tìm thấy thông số cấu hình ranh giới!'
+    //       );
+    //     }
+    //   );
   }
 
   private _getListLayer(layers: LayerListModel[]) {

@@ -151,18 +151,10 @@ export class MapAppraisalComponent implements AfterViewInit {
     this._mapService.getWMTS((WMTSCapabilities) => {
       this._districtTileLayer =
         this._mapService.initDistrictTileLayerByWMTSCapabilities(
-          WMTSCapabilities,
-          this.provinceId,
-          this.domainId,
-          this.bbox
+          WMTSCapabilities
         );
       this._wardTileLayer =
-        this._mapService.initWardTileLayerByWMTSCapabilities(
-          WMTSCapabilities,
-          this.provinceId,
-          this.domainId,
-          this.bbox
-        );
+        this._mapService.initWardTileLayerByWMTSCapabilities(WMTSCapabilities);
 
       this._districtVectorImageLayer =
         this._mapService.initDistrictVectorImageLayer();
@@ -299,52 +291,62 @@ export class MapAppraisalComponent implements AfterViewInit {
 
   private _getParamByCondition() {
     this.domainId = CacheAll.getCookie(CacheConst.DOMAIN_ID);
-    this._paramService
-      .getByCondition({
-        code: 'THAMSO_RANHGIOI',
-        catParameterCode: 'THAMSO_RANHGIOI',
-        domainId: this.domainId,
-      })
-      .subscribe(
-        (res: ApiReturnModel) => {
-          if (res.code !== 0) return;
-          const data = res.data as ParamModel;
-          const value = JSON.parse(data.value);
-          this.bbox = value.bbox;
-          this.provinceId = value.provinceId;
-          if (!this.bbox || !this.provinceId) {
-            this._toastService.error(
-              'Không tìm thấy thông số cấu hình ranh giới!'
-            );
-            return;
-          }
-          const center =
-            decodeURIComponent(value.center)?.split(',')?.length > 1
-              ? decodeURIComponent(value.center)
-                  .split(',')
-                  .splice(0, 2)
-                  .map(Number)
-              : [106.7, 11.15];
-          const wkt = value.wkt ? decodeURIComponent(value.wkt) : undefined;
-          this._mapService.setWKT(wkt, center);
+    this._registryView();
+    this._registryMap();
+    this._registryBaseLayer();
+    this._registryFunctionLayer();
+    this._registryFunctionLayerEvent();
+    if (this._isEditing) {
+      this._registryCreateDrawInteraction();
+    }
+    this._zoomToFeature(this.existShape, this._drawExistLayer);
+    this._getCurrentObjClass(this.linkData?.code, this.linkData?.subCode);
+    // this._paramService
+    //   .getByCondition({
+    //     code: 'THAMSO_RANHGIOI',
+    //     catParameterCode: 'THAMSO_RANHGIOI',
+    //     domainId: this.domainId,
+    //   })
+    //   .subscribe(
+    //     (res: ApiReturnModel) => {
+    //       if (res.code !== 0) return;
+    //       const data = res.data as ParamModel;
+    //       const value = JSON.parse(data.value);
+    //       this.bbox = value.bbox;
+    //       this.provinceId = value.provinceId;
+    //       if (!this.bbox || !this.provinceId) {
+    //         this._toastService.error(
+    //           'Không tìm thấy thông số cấu hình ranh giới!'
+    //         );
+    //         return;
+    //       }
+    //       const center =
+    //         decodeURIComponent(value.center)?.split(',')?.length > 1
+    //           ? decodeURIComponent(value.center)
+    //               .split(',')
+    //               .splice(0, 2)
+    //               .map(Number)
+    //           : [106.7, 11.15];
+    //       const wkt = value.wkt ? decodeURIComponent(value.wkt) : undefined;
+    //       this._mapService.setWKT(wkt, center);
 
-          this._registryView();
-          this._registryMap();
-          this._registryBaseLayer();
-          this._registryFunctionLayer();
-          this._registryFunctionLayerEvent();
-          if (this._isEditing) {
-            this._registryCreateDrawInteraction();
-          }
-          this._zoomToFeature(this.existShape, this._drawExistLayer);
-          this._getCurrentObjClass(this.linkData?.code, this.linkData?.subCode);
-        },
-        (error) => {
-          this._toastService.error(
-            'Không tìm thấy thông số cấu hình ranh giới!'
-          );
-        }
-      );
+    //       this._registryView();
+    //       this._registryMap();
+    //       this._registryBaseLayer();
+    //       this._registryFunctionLayer();
+    //       this._registryFunctionLayerEvent();
+    //       if (this._isEditing) {
+    //         this._registryCreateDrawInteraction();
+    //       }
+    //       this._zoomToFeature(this.existShape, this._drawExistLayer);
+    //       this._getCurrentObjClass(this.linkData?.code, this.linkData?.subCode);
+    //     },
+    //     (error) => {
+    //       this._toastService.error(
+    //         'Không tìm thấy thông số cấu hình ranh giới!'
+    //       );
+    //     }
+    //   );
   }
 
   //#endregion

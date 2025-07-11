@@ -153,7 +153,7 @@ export class MainComponent implements AfterViewInit {
   private _view: View;
   private _WMTSCapabilities: WMTSCapabilities;
   private _districtTileLayer: ImageLayer<ImageSource>;
-  private _wardTileLayer: Tile<TileSource>;
+  private _wardTileLayer: ImageLayer<ImageSource>;
   private _districtVectorImageLayer: VectorImage<VectorSource>;
   private _wardVectorImageLayer: VectorImage<VectorSource>;
   private _dataLayer: Tile<TileSource>;
@@ -433,14 +433,14 @@ export class MainComponent implements AfterViewInit {
     this._mapService.getWMTS(WMTSCapabilities => {
       this._districtTileLayer = this._mapService.initDistrictTileLayerByWMTSCapabilities(WMTSCapabilities);
       // this._districtTileLayer = this.mapServiceOL.initDistrictTileLayer();
-      // this._wardTileLayer = this.mapServiceOL.initWardTileLayerByWMTSCapabilities(WMTSCapabilities);
+      this._wardTileLayer = this._mapService.initWardTileLayerByWMTSCapabilities(WMTSCapabilities);
       // this._wardTileLayer = this.mapServiceOL.initWardTileLayer();
 
       this._districtVectorImageLayer = this._mapService.initDistrictVectorImageLayer();
       this._wardVectorImageLayer = this._mapService.initWardVectorImageLayer();
 
       this._map.addLayer(this._districtTileLayer);
-      // this._map.addLayer(this._wardTileLayer);
+      this._map.addLayer(this._wardTileLayer);
       this._map.addLayer(this._districtVectorImageLayer);
       this._map.addLayer(this._wardVectorImageLayer);
     });
@@ -1487,7 +1487,7 @@ export class MainComponent implements AfterViewInit {
         const wardProperties = this._mapService.getWardPropertiesFeature(wardVectorImageSource, coordinate);
 
         const result: MapClickedModel = {
-          district: districtProperties,
+          // district: districtProperties,
           ward: wardProperties,
           shape: {
             type: shapeType,
@@ -1498,7 +1498,7 @@ export class MainComponent implements AfterViewInit {
         this.addingFeatureDistWardCoord = result;
 
         // Kiểm tra ngoài tỉnh
-        if (!districtProperties || !wardProperties) {
+        if (!wardProperties) {
           result.error = "editor-widget-add_feature_error";
         }
 
@@ -1565,12 +1565,12 @@ export class MainComponent implements AfterViewInit {
       } else {
         obj[key] = _value.value;
       }
-      //edit coordinates/district/ward
-      if (key === "district" || key === "shape") {
-        obj["district"] = {
-          code: _value.code
-        };
-      }
+      // //edit coordinates/district/ward
+      // if (key === "district" || key === "shape") {
+      //   obj["district"] = {
+      //     code: _value.code
+      //   };
+      // }
       if (key === "ward") {
         obj["ward"] = {
           code: _value.code
@@ -1644,12 +1644,12 @@ export class MainComponent implements AfterViewInit {
       const districtProperties = this._mapService.getDistrictPropertiesFeature(districtVectorImageSource, coordinates);
       const wardProperties = this._mapService.getWardPropertiesFeature(wardVectorImageSource, coordinates);
 
-      if (!districtProperties || !wardProperties) {
+      if (!wardProperties) {
         this.toast.error(this.translate.instant("editor-widget-add_feature_error").replace("{provinceName}", this.PROVINCE_NAME));
         return;
       }
 
-      obj.district = districtProperties;
+      // obj.district = districtProperties;
       obj.ward = wardProperties;
     }
 
@@ -1678,16 +1678,16 @@ export class MainComponent implements AfterViewInit {
     //create shape
     obj['shape'] = {
       type: this.selectedLayerToEditor.shapeType,
-      coordinates: this.addingFeatureDistWardCoord.shape.coordinates
+      coordinates: this.addingFeatureDistWardCoord?.shape?.coordinates
     }
 
     //create dist/ward
     if (this.selectedLayerToEditor.shapeType === "Point") {
-      obj['district'] = {
-        code: this.addingFeatureDistWardCoord.district.code,
-      }
+      // obj['district'] = {
+      //   code: this.addingFeatureDistWardCoord.district.code,
+      // }
       obj['ward'] = {
-        code: this.addingFeatureDistWardCoord.ward.code,
+        code: this.addingFeatureDistWardCoord?.ward?.code,
       }
     }
     try {
@@ -1922,7 +1922,7 @@ export class MainComponent implements AfterViewInit {
       const wardProperties = this._mapService.getWardPropertiesFeature(wardVectorImageSource, coordinate);
 
       const result: MapClickedModel = {
-        district: districtProperties,
+        // district: districtProperties,
         ward: wardProperties,
         shape: {
           type: shapeType,
@@ -1931,7 +1931,7 @@ export class MainComponent implements AfterViewInit {
       };
 
       // Kiểm tra ngoài tỉnh
-      if (!districtProperties || !wardProperties) {
+      if (!wardProperties) {
         result.error = "editor-widget-add_feature_error";
       }
 
@@ -1956,7 +1956,7 @@ export class MainComponent implements AfterViewInit {
     const maxResolution = this._singleHighlightLayerFullResolution.getMaxResolution();
     const zoom = this._view.getZoomForResolution(maxResolution);
     if ($event.type === "submit") {
-      if (!$event.districtCode || !$event.wardCode) {
+      if (!$event.wardCode) {
         this.toast.error(this.translate.instant("zoning-management-chose-no-district-ward"));
         return;
       }
@@ -1964,7 +1964,7 @@ export class MainComponent implements AfterViewInit {
       this.abortAllEvent();
       this._popupDataWard.close();
       this.layerFormService.emitParentEvent({
-        districtCode: (!this.addingFeatureDistWard || this.addingFeatureDistWard === null) ? $event.districtCode : this.addingFeatureDistWard.district.code,
+        // districtCode: (!this.addingFeatureDistWard || this.addingFeatureDistWard === null) ? $event.districtCode : this.addingFeatureDistWard.district.code,
         wardCode: (!this.addingFeatureDistWard || this.addingFeatureDistWard === null) ? $event.wardCode : this.addingFeatureDistWard.ward.code,
         districtWardCoord: this.addingFeatureDistWardCoord,
         distWard: this.addingFeatureDistWard,
@@ -2025,7 +2025,6 @@ export class MainComponent implements AfterViewInit {
       const wardProperties = this._mapService.getWardPropertiesFeature(wardVectorImageSource, coordinate);
       if (!this.addingFeatureDistWardCoord) {
         const result: MapClickedModel = {
-          district: null,
           ward: wardProperties,
           shape: {
             type: DrawType.Point,
@@ -2071,7 +2070,7 @@ export class MainComponent implements AfterViewInit {
       const districtProperties = this._mapService.getDistrictPropertiesFeature(districtVectorImageSource, coordinate);
       if (!this.addingFeatureDistWardCoord) {
         const result: MapClickedModel = {
-          district: districtProperties,
+          // district: districtProperties,
           ward: null,
           shape: {
             type: DrawType.Point,
@@ -2082,8 +2081,8 @@ export class MainComponent implements AfterViewInit {
         this.addingFeatureDistWardCoord = result;
         this.addingFeatureDistWard = result;
       } else {
-        this.addingFeatureDistWardCoord['district'] = districtProperties;
-        this.addingFeatureDistWard['district'] = districtProperties;
+        // this.addingFeatureDistWardCoord['district'] = districtProperties;
+        // this.addingFeatureDistWard['district'] = districtProperties;
       }
 
       this._mapService.addFeature(this._singleHighlightLayerFullResolution?.getSource(), feature);

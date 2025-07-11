@@ -20,7 +20,6 @@ import { Geometry, Polygon, Circle, MultiPolygon, LineString } from 'ol/geom';
 import { register } from 'ol/proj/proj4';
 import { fromLonLat, transform } from 'ol/proj';
 import { /* bbox as bboxStrategy, */ all, bbox } from 'ol/loadingstrategy';
-import TileState from 'ol/TileState';
 
 import proj4 from 'proj4';
 import { DrawType } from '../enums/drawType';
@@ -116,11 +115,37 @@ export class MapService {
   private _wardTileSource: ImageSource;
   private _validObjectLayers: string[] = [];
 
+  get domainId() {
+    return CacheAll.getCookie(CacheConst.DOMAIN_ID);
+  }
+
+  get provinceId() {
+    return this.getUserArea()?.provinceId;
+  }
+
+  get bbox() {
+    return this.getUserArea()?.bbox;
+  }
+
+  get wkt() {
+    return this.getUserArea()?.wkt;
+  }
+
+  get center() {
+    return this.getUserArea()?.center;
+  }
+
   //#endregion
 
   //#region Constructor
 
   constructor(private http: HttpClient, private basicService: BasicService) {
+    if (this.center?.indexOf(',') > -1)
+      this.CENTER_COORDINATES = this.center.split(',')?.map(Number);
+    // if (this.wkt) {
+    //   const wkt = decodeURIComponent(this.wkt);
+    //   proj4.defs(this.PROJCS_NAME, wkt);
+    // }
     proj4.defs(this.PROJCS_NAME, this.WKT);
     register(proj4);
   }
@@ -129,14 +154,14 @@ export class MapService {
 
   //#region Map
 
-  setWKT(wkt, center) {
-    if (center) this.CENTER_COORDINATES = center;
-    if (wkt) {
-      this.WKT = wkt;
-      proj4.defs(this.PROJCS_NAME, this.WKT);
-      register(proj4);
-    }
-  }
+  // setWKT(wkt, center) {
+  //   if (center) this.CENTER_COORDINATES = center;
+  //   if (wkt) {
+  //     this.WKT = wkt;
+  //     proj4.defs(this.PROJCS_NAME, this.WKT);
+  //     register(proj4);
+  //   }
+  // }
 
   public initBaseLayers() {
     this._mapBaseLayers = [
@@ -349,14 +374,14 @@ export class MapService {
     return layer;
   }
 
-  public initDistrictTileLayer(
-    provinceId?: string,
-    domainId?: string,
-    bbox?: number[]
-  ): Image<ImageSource> {
+  public initDistrictTileLayer(): Image<ImageSource> {
     this._districtTileSource = this._districtTileSource
       ? this._districtTileSource
-      : this.initImageWMSSourceByCode(this.DISTRICT_LAYER, provinceId, bbox);
+      : this.initImageWMSSourceByCode(
+          this.DISTRICT_LAYER,
+          this.provinceId,
+          this.bbox
+        );
 
     const layer = this.initImageLayer(this._districtTileSource);
     layer.unset('maxResolution');
@@ -366,10 +391,7 @@ export class MapService {
   }
 
   public initDistrictTileLayerByArcGisWMTSCapabilities(
-    WMTSCapabilities: any,
-    provinceId?: string,
-    domainId?: string,
-    bbox?: number[]
+    WMTSCapabilities: any
   ): Image<ImageSource> {
     try {
       this._districtTileSource = this.initImageSourceFromArcgis();
@@ -378,22 +400,19 @@ export class MapService {
       layer.unset('maxResolution');
       return layer;
     } catch (error) {
-      const layer = this.initDistrictTileLayer(provinceId, domainId, bbox);
+      const layer = this.initDistrictTileLayer();
       return layer;
     }
   }
 
   public initDistrictTileLayerByWMTSCapabilities(
-    WMTSCapabilities: any,
-    provinceId?: string,
-    domainId?: string,
-    bbox?: number[]
+    WMTSCapabilities: any
   ): Image<ImageSource> {
     try {
       this._districtTileSource = this.initImageWMSSourceByCode(
         this.DISTRICT_LAYER,
-        provinceId,
-        bbox
+        this.provinceId,
+        this.bbox
       );
 
       const layer = this.initImageLayer(this._districtTileSource);
@@ -402,20 +421,20 @@ export class MapService {
       // layer.setMinResolution(this.MIN_RESOLUTION);
       return layer;
     } catch (error) {
-      const layer = this.initDistrictTileLayer(provinceId, domainId, bbox);
+      const layer = this.initDistrictTileLayer();
       layer.setOpacity(0);
       return layer;
     }
   }
 
-  public initWardTileLayer(
-    provinceId?: string,
-    domainId?: string,
-    bbox?: number[]
-  ): Image<ImageSource> {
+  public initWardTileLayer(): Image<ImageSource> {
     this._wardTileSource = this._wardTileSource
       ? this._wardTileSource
-      : this.initImageWMSSourceByCode(this.WARD_LAYER, provinceId, bbox);
+      : this.initImageWMSSourceByCode(
+          this.WARD_LAYER,
+          this.provinceId,
+          this.bbox
+        );
 
     const layer = this.initImageLayer(this._wardTileSource);
     layer.setOpacity(1);
@@ -424,16 +443,13 @@ export class MapService {
   }
 
   public initWardTileLayerByWMTSCapabilities(
-    WMTSCapabilities: any,
-    provinceId?: string,
-    domainId?: string,
-    bbox?: number[]
+    WMTSCapabilities: any
   ): Image<ImageSource> {
     try {
       this._wardTileSource = this.initImageWMSSourceByCode(
         this.WARD_LAYER,
-        provinceId,
-        bbox
+        this.provinceId,
+        this.bbox
       );
 
       const layer = this.initImageLayer(this._wardTileSource);
@@ -442,22 +458,18 @@ export class MapService {
       // layer.setMinResolution(this.MIN_RESOLUTION);
       return layer;
     } catch (error) {
-      const layer = this.initWardTileLayer(provinceId, domainId, bbox);
+      const layer = this.initWardTileLayer();
       layer.setOpacity(1);
       return layer;
     }
   }
 
-  public initDistrictVectorImageLayer(
-    provinceId?: string,
-    domainId?: string,
-    bbox?: number[]
-  ): VectorImage<VectorSource> {
+  public initDistrictVectorImageLayer(): VectorImage<VectorSource> {
     const source = this.initVectorSourceByCode(
       this.DISTRICT_LAYER,
-      provinceId,
-      domainId,
-      bbox
+      this.provinceId,
+      this.domainId,
+      this.bbox
     );
     const layer = this.initVectorImageLayer(source);
     layer.unset('maxResolution');
@@ -465,16 +477,12 @@ export class MapService {
     return layer;
   }
 
-  public initWardVectorImageLayer(
-    provinceId?: string,
-    domainId?: string,
-    bbox?: number[]
-  ): VectorImage<VectorSource> {
+  public initWardVectorImageLayer(): VectorImage<VectorSource> {
     const source = this.initVectorSourceByCode(
       this.WARD_LAYER,
-      provinceId,
-      domainId,
-      bbox
+      this.provinceId,
+      this.domainId,
+      this.bbox
     );
     const layer = this.initVectorImageLayer(source);
     layer.unset('maxResolution');
@@ -1697,6 +1705,14 @@ export class MapService {
       )
     );
     return validListLayerCode;
+  }
+
+  private getUserArea() {
+    try {
+      return JSON.parse(CacheAll.getCookie(CacheConst.USER_AREA));
+    } catch (error) {
+      return;
+    }
   }
 
   //#endregion
