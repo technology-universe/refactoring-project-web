@@ -57,6 +57,7 @@ export class SelectionInsideLayerComponent implements AfterViewInit {
   private _view: View;
   private _singleHighlightLayer: VectorLayer<VectorSource>;
   private _districtTileLayer: ImageLayer<ImageSource>;
+  private _wardTileLayer: ImageLayer<ImageSource>;
   private _districtVectorImageLayer: VectorImage<VectorSource>;
   private _wardVectorImageLayer: VectorImage<VectorSource>;
   private _parentTileLayer: Tile<TileSource>;
@@ -192,12 +193,13 @@ handleZoomToFeature($event) {
   private _registryBaseLayer() {
     this._mapService.getWMTS(WMTSCapabilities => {
       this._districtTileLayer = this._mapService.initDistrictTileLayerByWMTSCapabilities(WMTSCapabilities);
+      this._wardTileLayer = this._mapService.initWardTileLayerByWMTSCapabilities(WMTSCapabilities);
 
       this._districtVectorImageLayer = this._mapService.initDistrictVectorImageLayer();
       this._wardVectorImageLayer = this._mapService.initWardVectorImageLayer();
     
-
       this._map.addLayer(this._districtTileLayer);
+      this._map.addLayer(this._wardTileLayer);
       this._map.addLayer(this._districtVectorImageLayer);
       this._map.addLayer(this._wardVectorImageLayer);
     });

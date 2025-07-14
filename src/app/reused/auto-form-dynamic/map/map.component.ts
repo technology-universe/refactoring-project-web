@@ -55,6 +55,7 @@ export class MapComponent implements AfterViewInit {
   private _map: Map;
   private _view: View;
   private _districtTileLayer: Image<ImageSource>;
+  private _wardTileLayer: Image<ImageSource>;
   private _districtVectorImageLayer: VectorImage<VectorSource>;
   private _wardVectorImageLayer: VectorImage<VectorSource>;
   private _drawCreateLayer: VectorLayer<VectorSource>;
@@ -110,12 +111,15 @@ export class MapComponent implements AfterViewInit {
     this.mapService.getWMTS(WMTSCapabilities => {
       this._districtTileLayer =
         this.mapService.initDistrictTileLayerByWMTSCapabilities(WMTSCapabilities);
+      this._wardTileLayer =
+        this.mapService.initWardTileLayerByWMTSCapabilities(WMTSCapabilities);
 
       this._districtVectorImageLayer =
         this.mapService.initDistrictVectorImageLayer();
       this._wardVectorImageLayer = this.mapService.initWardVectorImageLayer();
 
       this._map.addLayer(this._districtTileLayer);
+      this._map.addLayer(this._wardTileLayer);
       this._map.addLayer(this._districtVectorImageLayer);
       this._map.addLayer(this._wardVectorImageLayer);
     });
