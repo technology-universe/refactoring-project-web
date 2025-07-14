@@ -40,4 +40,5 @@ export const SystemRoutingEnum = {
   VIOLATION: 'violation-management',
   PROMOTION_MANAGEMENT: 'promotion-management',
   INDUSTRIAL_PROMOTION: 'industrial-promotion',
+  RPA: 'rpa',
 };

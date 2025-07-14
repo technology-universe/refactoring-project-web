@@ -1,0 +1,32 @@
+<div class="modal-header">
+  <h5 class="modal-title">Chỉnh sửa Log</h5>
+  <button type="button" class="btn-close" (click)="cancel.emit()"></button>
+</div>
+<div class="modal-body">
+  <form [formGroup]="logForm" (ngSubmit)="handleSave()">
+    <div class="mb-3">
+      <label class="form-label">Message</label>
+      <textarea
+        class="form-control"
+        formControlName="message"
+        rows="4"
+      ></textarea>
+    </div>
+    <div class="mb-3">
+      <label class="form-label">Duration Seconds</label>
+      <input
+        type="number"
+        step="0.01"
+        class="form-control"
+        formControlName="durationSeconds"
+      />
+    </div>
+    <button
+      type="submit"
+      class="btn btn-success w-100"
+      [disabled]="logForm.invalid"
+    >
+      Lưu
+    </button>
+  </form>
+</div>

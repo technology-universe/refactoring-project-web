@@ -236,6 +236,11 @@ const routes: Routes = [
           ),
       },
       {
+        path: SystemRoutingEnum.RPA,
+        canLoad: [AuthGuard],
+        loadChildren: () => import('./rpa/rpa.module').then((m) => m.RpaModule),
+      },
+      {
         path: SystemRoutingEnum.ERROR,
         canLoad: [AuthGuard],
         loadChildren: () =>

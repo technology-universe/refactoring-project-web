@@ -1,0 +1,143 @@
+<div class="container p-4">
+  <div class="d-flex justify-content-between mb-3">
+    <h2>Quản lý script</h2>
+    <button class="btn btn-primary" (click)="openScriptForm()">
+      Thêm Script
+    </button>
+  </div>
+  <div *ngIf="loading" class="text-center">Loading...</div>
+  <table class="table table-bordered">
+    <thead>
+      <tr>
+        <th>Mã</th>
+        <th>Tên</th>
+        <th>Mô tả</th>
+        <th>URL</th>
+        <th>Trạng thái</th>
+        <th>Hành động</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let script of scripts">
+        <td>{{ script.code }}</td>
+        <td>{{ script.name }}</td>
+        <td>{{ script.description }}</td>
+        <td><a [href]="script.urlScript" target="_blank">Link</a></td>
+        <td>
+          <span
+            class="badge"
+            [ngClass]="script.status === '1' ? 'bg-success' : 'bg-secondary'"
+          >
+            {{ script.status === '1' ? 'Hoạt động' : 'Không hoạt động' }}
+          </span>
+        </td>
+        <td>
+          <button class="btn btn-warning btn-sm" (click)="editScript(script)">
+            Sửa
+          </button>
+          <button
+            class="btn btn-danger btn-sm"
+            (click)="deleteScript(script.id)"
+          >
+            Xóa
+          </button>
+          <button
+            class="btn btn-secondary btn-sm"
+            (click)="runScript(script.id, script.code, $event)"
+          >
+            Run
+          </button>
+          <span [id]="'status-' + script.id" class="me-2 d-inline-block"></span>
+          <button
+            class="btn btn-info btn-sm"
+            (click)="openScheduleModal(script.id, script.name)"
+          >
+            Lịch
+          </button>
+          <button class="btn btn-success btn-sm" (click)="fetchLogs(script.id)">
+            Xem log
+          </button>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+  <div class="d-flex justify-content-between">
+    <button
+      class="btn btn-outline-secondary"
+      (click)="prevPage()"
+      [disabled]="currentPage === 1"
+    >
+      Previous
+    </button>
+    <span>{{ 'Page ' + currentPage + ' / ' + totalPages }}</span>
+    <button
+      class="btn btn-outline-secondary"
+      (click)="nextPage()"
+      [disabled]="currentPage === totalPages"
+    >
+      Next
+    </button>
+  </div>
+  <h4 class="mt-5" *ngIf="logs.length">Nội dung thu thập</h4>
+  <div *ngIf="logs.length" class="table-responsive">
+    <table class="table table-striped">
+      <thead>
+        <tr>
+          <th>Thời gian thực hiện</th>
+          <th>Thời lượng (s)</th>
+          <th>Nội dung thu thập</th>
+          <th>Hành động</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let log of logs">
+          <td>{{ log.runTime }}</td>
+          <td>{{ log.durationSeconds | number : '1.2-2' }}</td>
+          <td [title]="log.message">
+            {{
+              log.message.length > 50
+                ? (log.message | slice : 0 : 50) + '...'
+                : log.message
+            }}
+          </td>
+          <td>
+            <button class="btn btn-sm btn-warning" (click)="editLog(log)">
+              Sửa
+            </button>
+            <button
+              class="btn btn-sm btn-danger"
+              (click)="deleteLog(log.id, log.scriptId)"
+            >
+              Xóa
+            </button>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<ng-template #scriptFormModal let-modal>
+  <app-script-form
+    [script]="selectedScript"
+    (save)="saveScript($event)"
+    (cancel)="modal.close()"
+  ></app-script-form>
+</ng-template>
+
+<ng-template #scheduleModal let-modal>
+  <app-schedule-modal
+    [scriptId]="selectedScriptId"
+    [scriptName]="selectedScriptName"
+    (close)="modal.close()"
+  ></app-schedule-modal>
+</ng-template>
+
+<ng-template #logModal let-modal>
+  <app-log-modal
+    [log]="selectedLog"
+    [scriptId]="selectedScriptId"
+    (save)="saveLog($event)"
+    (cancel)="modal.close()"
+  ></app-log-modal>
+</ng-template>
