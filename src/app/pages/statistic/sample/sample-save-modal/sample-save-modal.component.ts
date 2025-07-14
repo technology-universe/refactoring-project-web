@@ -51,9 +51,7 @@ export class SampleSaveModalComponent implements OnInit {
   actionType: string;
   permissionObjId: string;
   selectionYear: number = null;
-  selectionDistrict: string = null;
   businessCode: string;
-  districtName: any;
 
   years: number[] = [];
   typeReport: any;
@@ -74,7 +72,6 @@ export class SampleSaveModalComponent implements OnInit {
 
   ngOnInit(): void {
     this.years = this.getyear();
-    this.loadListDistrict();
   }
 
   loadObjFields(requiredColumn) {
@@ -167,8 +164,7 @@ export class SampleSaveModalComponent implements OnInit {
       return true;
     }
     if (
-      this.fileCode == 'REPORT_INDUSTRIALCLUSTERS_003' &&
-      this.selectionDistrict == null
+      this.fileCode == 'REPORT_INDUSTRIALCLUSTERS_003'
     ) {
       return true;
     }
@@ -180,7 +176,6 @@ export class SampleSaveModalComponent implements OnInit {
     this.urlDelete = '';
     this.refesCheckList();
     this.typeReport = null;
-    this.selectionDistrict = null;
     this.businessCode = null;
     this.yearReport = null;
 
@@ -304,27 +299,6 @@ export class SampleSaveModalComponent implements OnInit {
     if (data) {
       this.typeReport = data[0]?.code;
     }
-  }
-
-  loadListDistrict() {
-    this.reported.getListDistrict('').subscribe(
-      (rs) => {
-        let result = rs as ApiReturnModel;
-        if (result.code == 0) {
-          this.districtName = result.data;
-        } else {
-          if (!this.authService.checkInvalidResponse(result))
-            this.toast.error(result.message);
-        }
-      },
-      (error) => {
-        this.toast.error(error.message);
-      }
-    );
-  }
-
-  onChangeDistrict(event) {
-    this.selectionDistrict = event.target.value;
   }
 
   onSelectIndustryCluster($event) {
