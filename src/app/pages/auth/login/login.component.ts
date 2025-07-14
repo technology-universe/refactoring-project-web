@@ -17,6 +17,8 @@ import { RoleType } from '@app/shared/enums/role-type.enum';
 import { GlobalVariables } from '@app/core/constant/global-variables';
 import { isHGI, isSTG } from '@app/core/lib/check-province-code';
 import { PopupLicenseComponent } from './popup-license/popup-license.component';
+import { ParamService } from '@app/core/services/system/param.service';
+import { ParamModel } from '@app/shared/models/param.model';
 
 @Component({
   selector: 'app-login',
@@ -57,7 +59,8 @@ export class LoginComponent implements OnInit {
     private _routerService: Router,
     private _translateService: TranslateService,
     private _activatedRoute: ActivatedRoute,
-    private _modalService: NgbModal
+    private _modalService: NgbModal,
+    private _paramService: ParamService
   ) {
     _activatedRoute.queryParams.subscribe((params) => {
       if (params.sp && params.tenantDomain) {
@@ -165,6 +168,7 @@ export class LoginComponent implements OnInit {
           const data = result.data as LoginSuccessDataModel;
           const userId = data.user?.id;
           const isFirst = data.user?.isFirst;
+          const domainId = data.user?.domainId;
           const loginSession = new Date().getTime();
 
           CacheAll.setCookie(CacheConst.USER_ID, userId, 0);
@@ -177,6 +181,8 @@ export class LoginComponent implements OnInit {
             0
           );
           CacheAll.setCookie(CacheConst.IS_FIRST, JSON.stringify(isFirst), 0);
+          CacheAll.setCookie(CacheConst.DOMAIN_ID, domainId, 0);
+          this._getParamByCondition(domainId);
 
           if (data.tokenSSO?.access_token)
             CacheAll.setCookie(
@@ -283,6 +289,7 @@ export class LoginComponent implements OnInit {
             0
           );
           CacheAll.setCookie(CacheConst.IS_FIRST, JSON.stringify(isFirst), 0);
+          this._getParamByCondition(domainId);
           // Notify license
           if (this.isRemind) {
             this._toastrService.warning(
@@ -333,6 +340,22 @@ export class LoginComponent implements OnInit {
         this._toastrService.error(error.message);
       }
     );
+  }
+
+  private _getParamByCondition(domainId: string) {
+    this._paramService
+      .getByCondition({
+        code: 'THAMSO_RANHGIOI',
+        catParameterCode: 'THAMSO_RANHGIOI',
+        domainId: domainId,
+      })
+      .subscribe((res: ApiReturnModel) => {
+        if (res.code !== 0) return;
+        const data = res.data as ParamModel;
+        const value = JSON.parse(data.value);
+        CacheAll.setCookie(CacheConst.PROVINCE_ID, value.provinceId, 0);
+        CacheAll.setCookie(CacheConst.USER_AREA, data.value, 0);
+      });
   }
 
   checkValidRedirectUrl(url: string): boolean {

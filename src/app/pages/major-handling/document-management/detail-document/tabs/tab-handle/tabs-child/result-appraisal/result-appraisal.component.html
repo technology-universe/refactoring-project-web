@@ -40,8 +40,9 @@
                                                             [(ngModel)]="item.value.value" class="form-control mb-2">
                                                         <input [disabled]="!_isDisableInput"
                                                             *ngIf="item.value.type == 'double' || item.value.type == 'int' || item.value.type == 'float'"
-                                                            [(ngModel)]="item.value.value" type="number"
-                                                            class="form-control mb-2">
+                                                            [(ngModel)]="item.value.value" type="text"
+                                                            class="form-control mb-2"
+                                                            [mask]="'separator'">
                                                         <input [disabled]="!_isDisableInput"
                                                             *ngIf="item.value.type == 'Date'" [(ngModel)]="item.value.value"
                                                             type="date" class="form-control mb-2">
@@ -139,8 +140,8 @@
                                         </div>
                                     </div>
                                     <div *ngFor="let item of _detailInforData | keyvalue: orderBySeqNumber">
-                                        <div *ngIf="item.value.componentUi != 'TextView'">
-                                            <div>
+                                        <div *ngIf="item.key !== 'applyFields'">
+                                            <div *ngIf="item.value.componentUi != 'TextView'">
                                                 <div class="row popup-row align-items-center">
                                                     <div class="col-5 p-1">
                                                         <span class="popup-content-title">{{item.value.name}}</span><span
@@ -154,8 +155,9 @@
                                                             class="form-control mb-2">
                                                         <input [disabled]="!_isDisableInput"
                                                             *ngIf="item.value.type == 'double' || item.value.type == 'int' || item.value.type == 'float'"
-                                                            [(ngModel)]="item.value.value" type="number"
-                                                            class="form-control mb-2">
+                                                            [(ngModel)]="item.value.value" type="text"
+                                                            class="form-control mb-2"
+                                                            [mask]="'separator'">
                                                         <input [disabled]="!_isDisableInput"
                                                             *ngIf="item.value.type == 'Date'" [(ngModel)]="item.value.value"
                                                             type="date" class="form-control mb-2">

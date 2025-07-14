@@ -20,7 +20,6 @@ import { Geometry, Polygon, Circle, MultiPolygon, LineString } from 'ol/geom';
 import { register } from 'ol/proj/proj4';
 import { fromLonLat, transform } from 'ol/proj';
 import { /* bbox as bboxStrategy, */ all, bbox } from 'ol/loadingstrategy';
-import TileState from 'ol/TileState';
 
 import proj4 from 'proj4';
 import { DrawType } from '../enums/drawType';
@@ -44,6 +43,7 @@ import ResizeObserver from 'node_modules/resize-observer-polyfill';
 import { GlobalVariables } from '@app/core/constant/global-variables';
 import { CacheConst } from '@app/core/constant/AnyConstant';
 import { CacheAll } from '@app/core/lib/cache';
+import { getUserArea } from '@app/core/utils/user-area.util';
 
 @Injectable({
   providedIn: 'root',
@@ -116,11 +116,37 @@ export class MapService {
   private _wardTileSource: ImageSource;
   private _validObjectLayers: string[] = [];
 
+  get domainId() {
+    return CacheAll.getCookie(CacheConst.DOMAIN_ID);
+  }
+
+  get provinceId() {
+    return getUserArea()?.provinceId;
+  }
+
+  get bbox() {
+    return getUserArea()?.bbox;
+  }
+
+  get wkt() {
+    return getUserArea()?.wkt;
+  }
+
+  get center() {
+    return getUserArea()?.center;
+  }
+
   //#endregion
 
   //#region Constructor
 
   constructor(private http: HttpClient, private basicService: BasicService) {
+    if (this.center?.indexOf(',') > -1)
+      this.CENTER_COORDINATES = this.center.split(',')?.map(Number);
+    // if (this.wkt) {
+    //   const wkt = decodeURIComponent(this.wkt);
+    //   proj4.defs(this.PROJCS_NAME, wkt);
+    // }
     proj4.defs(this.PROJCS_NAME, this.WKT);
     register(proj4);
   }
@@ -129,14 +155,14 @@ export class MapService {
 
   //#region Map
 
-  setWKT(wkt, center) {
-    if (center) this.CENTER_COORDINATES = center;
-    if (wkt) {
-      this.WKT = wkt;
-      proj4.defs(this.PROJCS_NAME, this.WKT);
-      register(proj4);
-    }
-  }
+  // setWKT(wkt, center) {
+  //   if (center) this.CENTER_COORDINATES = center;
+  //   if (wkt) {
+  //     this.WKT = wkt;
+  //     proj4.defs(this.PROJCS_NAME, this.WKT);
+  //     register(proj4);
+  //   }
+  // }
 
   public initBaseLayers() {
     this._mapBaseLayers = [
@@ -349,14 +375,10 @@ export class MapService {
     return layer;
   }
 
-  public initDistrictTileLayer(
-    provinceId?: string,
-    domainId?: string,
-    bbox?: number[]
-  ): Image<ImageSource> {
+  public initDistrictTileLayer(): Image<ImageSource> {
     this._districtTileSource = this._districtTileSource
       ? this._districtTileSource
-      : this.initImageWMSSourceByCode(this.DISTRICT_LAYER, provinceId, bbox);
+      : this.initImageWMSSourceByCode(this.DISTRICT_LAYER);
 
     const layer = this.initImageLayer(this._districtTileSource);
     layer.unset('maxResolution');
@@ -366,10 +388,7 @@ export class MapService {
   }
 
   public initDistrictTileLayerByArcGisWMTSCapabilities(
-    WMTSCapabilities: any,
-    provinceId?: string,
-    domainId?: string,
-    bbox?: number[]
+    WMTSCapabilities: any
   ): Image<ImageSource> {
     try {
       this._districtTileSource = this.initImageSourceFromArcgis();
@@ -378,22 +397,17 @@ export class MapService {
       layer.unset('maxResolution');
       return layer;
     } catch (error) {
-      const layer = this.initDistrictTileLayer(provinceId, domainId, bbox);
+      const layer = this.initDistrictTileLayer();
       return layer;
     }
   }
 
   public initDistrictTileLayerByWMTSCapabilities(
-    WMTSCapabilities: any,
-    provinceId?: string,
-    domainId?: string,
-    bbox?: number[]
+    WMTSCapabilities: any
   ): Image<ImageSource> {
     try {
       this._districtTileSource = this.initImageWMSSourceByCode(
-        this.DISTRICT_LAYER,
-        provinceId,
-        bbox
+        this.DISTRICT_LAYER
       );
 
       const layer = this.initImageLayer(this._districtTileSource);
@@ -402,20 +416,16 @@ export class MapService {
       // layer.setMinResolution(this.MIN_RESOLUTION);
       return layer;
     } catch (error) {
-      const layer = this.initDistrictTileLayer(provinceId, domainId, bbox);
+      const layer = this.initDistrictTileLayer();
       layer.setOpacity(0);
       return layer;
     }
   }
 
-  public initWardTileLayer(
-    provinceId?: string,
-    domainId?: string,
-    bbox?: number[]
-  ): Image<ImageSource> {
+  public initWardTileLayer(): Image<ImageSource> {
     this._wardTileSource = this._wardTileSource
       ? this._wardTileSource
-      : this.initImageWMSSourceByCode(this.WARD_LAYER, provinceId, bbox);
+      : this.initImageWMSSourceByCode(this.WARD_LAYER);
 
     const layer = this.initImageLayer(this._wardTileSource);
     layer.setOpacity(1);
@@ -424,17 +434,10 @@ export class MapService {
   }
 
   public initWardTileLayerByWMTSCapabilities(
-    WMTSCapabilities: any,
-    provinceId?: string,
-    domainId?: string,
-    bbox?: number[]
+    WMTSCapabilities: any
   ): Image<ImageSource> {
     try {
-      this._wardTileSource = this.initImageWMSSourceByCode(
-        this.WARD_LAYER,
-        provinceId,
-        bbox
-      );
+      this._wardTileSource = this.initImageWMSSourceByCode(this.WARD_LAYER);
 
       const layer = this.initImageLayer(this._wardTileSource);
       layer.setOpacity(1);
@@ -442,40 +445,22 @@ export class MapService {
       // layer.setMinResolution(this.MIN_RESOLUTION);
       return layer;
     } catch (error) {
-      const layer = this.initWardTileLayer(provinceId, domainId, bbox);
+      const layer = this.initWardTileLayer();
       layer.setOpacity(1);
       return layer;
     }
   }
 
-  public initDistrictVectorImageLayer(
-    provinceId?: string,
-    domainId?: string,
-    bbox?: number[]
-  ): VectorImage<VectorSource> {
-    const source = this.initVectorSourceByCode(
-      this.DISTRICT_LAYER,
-      provinceId,
-      domainId,
-      bbox
-    );
+  public initDistrictVectorImageLayer(): VectorImage<VectorSource> {
+    const source = this.initVectorSourceByCode(this.DISTRICT_LAYER, this.bbox);
     const layer = this.initVectorImageLayer(source);
     layer.unset('maxResolution');
 
     return layer;
   }
 
-  public initWardVectorImageLayer(
-    provinceId?: string,
-    domainId?: string,
-    bbox?: number[]
-  ): VectorImage<VectorSource> {
-    const source = this.initVectorSourceByCode(
-      this.WARD_LAYER,
-      provinceId,
-      domainId,
-      bbox
-    );
+  public initWardVectorImageLayer(): VectorImage<VectorSource> {
+    const source = this.initVectorSourceByCode(this.WARD_LAYER, this.bbox);
     const layer = this.initVectorImageLayer(source);
     layer.unset('maxResolution');
 
@@ -620,11 +605,7 @@ export class MapService {
     return source;
   }
 
-  public initImageWMSSourceByCode(
-    code: string,
-    provinceId?: string,
-    bbox?: number[]
-  ): ImageWMS {
+  public initImageWMSSourceByCode(code: string): ImageWMS {
     const layerName = this.WORK_SPACE_NAME + ':' + code;
     const source = new ImageWMS({
       ratio: 1,
@@ -632,7 +613,7 @@ export class MapService {
       params: {
         LAYERS: layerName,
         // BBOX?: bbox,
-        CQL_FILTER: "ProvinceId='" + provinceId + "'",
+        CQL_FILTER: "ProvinceId='" + this.provinceId + "'",
       },
       serverType: 'geoserver',
       projection: this.PROJCS_NAME,
@@ -659,18 +640,14 @@ export class MapService {
     return source;
   }
 
-  public initMultipleLayerTileWMSSourceByCode(
-    listCode: string[],
-    provinceId?: string,
-    domainId?: string
-  ): TileWMS {
+  public initMultipleLayerTileWMSSourceByCode(listCode: string[]): TileWMS {
     const validListLayerCode = this.getValidListLayerCode(listCode);
     const source = new TileWMS({
       url: this.GEOSERVER_WMS_API_URL,
       params: {
         LAYERS: validListLayerCode.join(','),
         TILED: true,
-        CQL_FILTER: "DomainId='" + domainId + "'",
+        CQL_FILTER: "DomainId='" + this.domainId + "'",
       },
       transition: 0,
       serverType: 'geoserver',
@@ -682,18 +659,14 @@ export class MapService {
     return source;
   }
 
-  public initMultipleLayerImageWMSSourceByCode(
-    listCode: string[],
-    provinceId?: string,
-    domainId?: string
-  ): ImageWMS {
+  public initMultipleLayerImageWMSSourceByCode(listCode: string[]): ImageWMS {
     const validListLayerCode = this.getValidListLayerCode(listCode);
     const source = new ImageWMS({
       url: this.GEOSERVER_WMS_API_URL,
       params: {
         LAYERS: validListLayerCode.join(','),
         TILED: true,
-        CQL_FILTER: "DomainId='" + domainId + "'",
+        CQL_FILTER: "DomainId='" + this.domainId + "'",
       },
       serverType: 'geoserver',
       projection: this.PROJCS_NAME,
@@ -713,19 +686,14 @@ export class MapService {
     return source;
   }
 
-  public initVectorSourceByCode(
-    code: string,
-    provinceId?: string,
-    domainId?: string,
-    extent?: Extent
-  ): VectorSource {
+  public initVectorSourceByCode(code: string, extent?: Extent): VectorSource {
     let url = `${this.GEOSERVER_OWS_API_URL}?service=WFS&version=1.1.0&request=GetFeature&typename=${this.WORK_SPACE_NAME}:${code}&outputFormat=application/json&srsname=${this.PROJCS_NAME}`;
     const params = [];
-    if (provinceId)
+    if (this.provinceId)
       params.push(
         (code === this.DISTRICT_LAYER || code === this.WARD_LAYER
-          ? "ProvinceId='" + provinceId
-          : "DomainId='" + domainId) + "'"
+          ? "ProvinceId='" + this.provinceId
+          : "DomainId='" + this.domainId) + "'"
       );
     if (extent)
       params.push('BBOX(SHAPE,' + extent + ",'" + this.PROJCS_NAME + "')");

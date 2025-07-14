@@ -2,10 +2,7 @@ import { Injectable } from '@angular/core';
 import { environment } from '@env/environment';
 import { HttpClient, HttpHeaders } from '@angular/common/http';
 import { Constant } from '@core/constant/api-system/Constant';
-import {
-  LoginModel,
-  ResetPassModel,
-} from '@shared/models/auth.model';
+import { LoginModel, ResetPassModel } from '@shared/models/auth.model';
 import { Router } from '@angular/router';
 import { ToastrService } from 'ngx-toastr';
 import { TranslateService } from '@ngx-translate/core';
@@ -43,8 +40,9 @@ export class AuthService {
     private _translateService: TranslateService
   ) {}
   getSysParamNoAuth(code: string) {
-    let url = this.systemApiUrl.concat(Constant.GET_SYS_PARAM_NO_AUTH)
-                             .replace("{code}", code)                                 
+    let url = this.systemApiUrl
+      .concat(Constant.GET_SYS_PARAM_NO_AUTH)
+      .replace('{code}', code);
     return this._httpClient.get(url);
   }
 
@@ -84,6 +82,8 @@ export class AuthService {
       CacheAll.deleteCookie(CacheConst.USER_TOKEN_SSO_ID);
       CacheAll.deleteCookie(CacheConst.USER_ID);
       CacheAll.deleteCookie(CacheConst.DOMAIN_ID);
+      CacheAll.deleteCookie(CacheConst.PROVINCE_ID);
+      CacheAll.deleteCookie(CacheConst.USER_AREA);
       CacheAll.deleteCookie(CacheConst.USER_IMAGE);
       CacheAll.deleteCookie(CacheConst.USER_DETAIL);
       CacheAll.deleteCookie(CacheConst.USER_SESSION);
@@ -113,7 +113,7 @@ export class AuthService {
     const isAdmin = role === RoleType.Admin || role === RoleType.SuperAdmin;
     return isAdmin;
   }
-  isSuperAdmin(): boolean{
+  isSuperAdmin(): boolean {
     const role = this.userDetail?.role?.code;
     const iSuperAdmin = role === RoleType.SuperAdmin;
     return iSuperAdmin;

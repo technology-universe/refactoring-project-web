@@ -175,7 +175,7 @@ export class TabsChartComponent implements OnInit {
     if (this.time == null && this.location != null) {
       this.checkDisOrWard(this.location);
     }
-    if (this.time == null && this.location == null) {
+    if (this.time == null && this.location == null && this.cri?.values) {
       let cri = this.cri.values;
       for (let i = 0; i < cri.length; i++) {
         this.barChartLabels.push(cri[i].name);
@@ -189,12 +189,11 @@ export class TabsChartComponent implements OnInit {
 
   checkDisOrWard(data) {
 
-    if (data.length > 1) {
-      this.typeLocation = 'ward';
-      for (let i = 0; i < data.length; i++) {
-        this.barChartLabels.push(data[i].name);
-      }
+    if (!data?.length) return;
 
+    this.typeLocation = 'ward';
+    for (let i = 0; i < data.length; i++) {
+      this.barChartLabels.push(data[i].name);
     }
   }
   loadDataChart(index) {
@@ -318,7 +317,7 @@ export class TabsChartComponent implements OnInit {
           this.barChartData.push(value);
         }
       }
-      if (this.time == null) {
+      if (this.time == null && this.cri?.values) {
         let cri = this.cri.values
         this.barChartData = [];
         for (let i = 0; i < cri.length; i++) {

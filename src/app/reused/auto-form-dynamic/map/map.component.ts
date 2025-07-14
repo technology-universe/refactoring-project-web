@@ -55,6 +55,7 @@ export class MapComponent implements AfterViewInit {
   private _map: Map;
   private _view: View;
   private _districtTileLayer: Image<ImageSource>;
+  private _wardTileLayer: Image<ImageSource>;
   private _districtVectorImageLayer: VectorImage<VectorSource>;
   private _wardVectorImageLayer: VectorImage<VectorSource>;
   private _drawCreateLayer: VectorLayer<VectorSource>;
@@ -110,12 +111,15 @@ export class MapComponent implements AfterViewInit {
     this.mapService.getWMTS(WMTSCapabilities => {
       this._districtTileLayer =
         this.mapService.initDistrictTileLayerByWMTSCapabilities(WMTSCapabilities);
+      this._wardTileLayer =
+        this.mapService.initWardTileLayerByWMTSCapabilities(WMTSCapabilities);
 
       this._districtVectorImageLayer =
         this.mapService.initDistrictVectorImageLayer();
       this._wardVectorImageLayer = this.mapService.initWardVectorImageLayer();
 
       this._map.addLayer(this._districtTileLayer);
+      this._map.addLayer(this._wardTileLayer);
       this._map.addLayer(this._districtVectorImageLayer);
       this._map.addLayer(this._wardVectorImageLayer);
     });
@@ -171,7 +175,7 @@ export class MapComponent implements AfterViewInit {
         };
 
         // Kiểm tra ngoài tỉnh
-        if (!districtProperties || !wardProperties) {
+        if (!wardProperties) {
           msg = this._translateService.instant(
             'editor-widget-add_feature_error'
           );
@@ -204,19 +208,19 @@ export class MapComponent implements AfterViewInit {
         });
 
         // Kiểm tra ngoài tỉnh
-        const districtFeatures = this._districtVectorImageLayer
+        const wardFeatures = this._wardVectorImageLayer
           .getSource()
           .getFeaturesInExtent(extent);
-        if (districtFeatures?.length > 0) {
-          const unionDistrictPolygon = districtFeatures.map(
-            (districtFeature) => districtFeature.getGeometry() as Polygon
+        if (wardFeatures?.length > 0) {
+          const unionWardPolygon = wardFeatures.map(
+            (wardFeature) => wardFeature.getGeometry() as Polygon
           );
-          const unionDistrictFeature =
-            this.mapService.unionPolygon(unionDistrictPolygon);
+          const unionWardFeature =
+            this.mapService.unionPolygon(unionWardPolygon);
           let parentPolygon: Polygon;
 
-          if (unionDistrictFeature.getType() === 'MultiPolygon') {
-            const parentMultiPolygon = unionDistrictFeature as MultiPolygon;
+          if (unionWardFeature.getType() === 'MultiPolygon') {
+            const parentMultiPolygon = unionWardFeature as MultiPolygon;
             const parentPolygonCoordinates = parentMultiPolygon
               .getCoordinates()
               .sort((a, b) =>
@@ -228,14 +232,14 @@ export class MapComponent implements AfterViewInit {
               )[0];
             parentPolygon = new Polygon(parentPolygonCoordinates);
           } else {
-            parentPolygon = unionDistrictFeature as Polygon;
+            parentPolygon = unionWardFeature as Polygon;
           }
 
-          const isFeatureInsideDistrict =
+          const isFeatureInsideWard =
             this.mapService.isPolygonWithinPolygon(polygon, parentPolygon);
-          const isFeatureIntersectDistrict =
+          const isFeatureIntersectWard =
             this.mapService.isPolygonIntersectPolygon(polygon, parentPolygon);
-          if (!(isFeatureInsideDistrict && !isFeatureIntersectDistrict)) {
+          if (!(isFeatureInsideWard && !isFeatureIntersectWard)) {
             msg = this._translateService.instant(
               'editor-widget-add_feature_error'
             );

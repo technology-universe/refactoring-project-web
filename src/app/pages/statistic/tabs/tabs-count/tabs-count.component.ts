@@ -398,9 +398,8 @@ export class TabsCountComponent implements OnInit {
   }
 
   checkDisOrWard(data) {
-    if (data.length > 1) {
-      this.typeLocation = 'ward';
-    }
+    if (!data?.length) return;
+    this.typeLocation = 'ward';
   }
 
   getObjectKey(data) {

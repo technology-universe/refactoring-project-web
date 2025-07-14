@@ -19,6 +19,7 @@ export const CacheConst = {
     USER_TOKEN_SSO_ID: "tokenSSO:id",
     USER_DETAIL: "user:detail",
     USER_ID: "user_id",
+    USER_AREA: "user_area",
     DOMAIN_ID: "domain_id",
     PROVINCE_ID: "province_id",
     USER_IMAGE: "user:image_url",

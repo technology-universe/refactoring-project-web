@@ -112,6 +112,8 @@ export class UpdatePwdComponent implements OnInit {
           CacheAll.deleteCookie(CacheConst.USER_TOKEN_SSO_ID);
           CacheAll.deleteCookie(CacheConst.USER_ID);
           CacheAll.deleteCookie(CacheConst.DOMAIN_ID);
+          CacheAll.deleteCookie(CacheConst.PROVINCE_ID);
+          CacheAll.deleteCookie(CacheConst.USER_AREA);
           CacheAll.deleteCookie(CacheConst.USER_IMAGE);
           CacheAll.deleteCookie(CacheConst.USER_DETAIL);
           CacheAll.deleteCookie(CacheConst.USER_SESSION);

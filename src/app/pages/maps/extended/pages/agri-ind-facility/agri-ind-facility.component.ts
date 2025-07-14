@@ -26,7 +26,7 @@ export class AgrialIndustrialFacilityComponent implements OnInit {
   currentMenuRoute: string = Basic.getLocationPathName();
   extendedCode: string = this.currentMenuRoute.replace("/data-management/extended/", "");
   showingData: AgriIndFacilityModel[] = [];
-  showingFields : any[] = ['code','name', 'address', 'district', 'ward', 'status'];
+  showingFields : any[] = ['code','name', 'address', 'ward', 'status'];
   totalData: number = 0;
 
   scrollbarConfig: PerfectScrollbarConfigInterface = { suppressScrollX: false };
