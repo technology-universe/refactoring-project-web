@@ -411,4 +411,10 @@ export class SearchBoxDocumentComponent implements OnInit {
   truncate(str, n) {
     return str.length > n ? str.substr(0, n - 1) + '...' : str;
   }
+
+  handleKeydown(event: KeyboardEvent) {
+    if (event.key === 'Enter') {
+      this.clickLink();
+    }
+  }
 }

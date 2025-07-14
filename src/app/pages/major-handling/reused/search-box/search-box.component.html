@@ -14,6 +14,7 @@
             id="unit"
             formControlName="unit"
             placeholder="{{ 'unit' | translate }}"
+            (keydown)="handleKeydown($event)"
           />
         </div>
       </div>
@@ -94,6 +95,7 @@
             id="organization"
             formControlName="organization"
             placeholder="{{ 'name-organization-unit' | translate }}"
+            (keydown)="handleKeydown($event)"
           />
         </div>
       </div>
@@ -144,6 +146,7 @@
             id="receiptNumber"
             formControlName="receiptNumber"
             placeholder="{{ 'receipt-number' | translate }}"
+            (keydown)="handleKeydown($event)"
           />
         </div>
       </div>
@@ -160,6 +163,7 @@
             id="namePersonSubmit"
             formControlName="namePersonSubmit"
             placeholder="{{ 'name-of-person-submit' | translate }}"
+            (keydown)="handleKeydown($event)"
           />
         </div>
       </div>
