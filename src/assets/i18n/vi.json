@@ -1681,7 +1681,7 @@
     "validate-format-start_date_require": "Ngày bắt đầu không hợp lệ",
     "validate-end_date_require": "Vui lòng chọn ngày kết thúc",
     "validate-format-end_date_require": "Ngày kết thúc không hợp lệ",
-    "validate-start-end_date": "Vui lòng chọn ngày bắt đầu nhỏ hơn ngày kết thúc!",
+    "validate-start-end_date": "Vui lòng chọn ngày bắt đầu nhỏ hơn hoặc bằng ngày kết thúc!",
     "validate-day_off_name_require": "Vui lòng nhập vào Nội dung lịch nghỉ",
     "validate-day_off_name_invalid": "Nội dung lịch nghỉ không hợp lệ (Gợi ý: Nội dung lịch nghỉ chứa tối đa 255 ký tự, chỉ chứa chữ (bao gồm in hoa và thường), số và các ký tự '_', '-', '(', ')', '.', ',', ';', '/')",
     "validate-base_step_require": "Vui lòng chọn Bước cơ bản",
