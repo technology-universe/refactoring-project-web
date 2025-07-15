@@ -41,9 +41,7 @@ export class MapComponent implements OnDestroy, AfterViewInit {
 
   private _map: Map;
   private _view: View;
-  private _districtTileLayer: Image<ImageSource>;
   private _wardTileLayer: Image<ImageSource>;
-  private _districtVectorImageLayer: VectorImage<VectorSource>;
   private _wardVectorImageLayer: VectorImage<VectorSource>;
   private _singleSelectedLayer: VectorLayer<VectorSource>;
   private _singleHighlightLayer: VectorLayer<VectorSource>;
@@ -115,10 +113,6 @@ export class MapComponent implements OnDestroy, AfterViewInit {
       if (!features?.length) return;
 
       for (const feature of features) {
-        // Không đánh dấu lớp Quận/huyện
-        const isDistrictFeature = this._districtVectorImageLayer.getSource().hasFeature(feature);
-        if (isDistrictFeature) continue;
-
         // Không đánh dấu lớp Phường/xã
         const isWardFeature = this._wardVectorImageLayer.getSource().hasFeature(feature);
         if (isWardFeature) continue;
@@ -142,15 +136,9 @@ export class MapComponent implements OnDestroy, AfterViewInit {
 
   private _registryBaseLayer() {
     this._mapService.getWMTS(WMTSCapabilities => {
-      this._districtTileLayer = this._mapService.initDistrictTileLayerByWMTSCapabilities(WMTSCapabilities);
       this._wardTileLayer = this._mapService.initWardTileLayerByWMTSCapabilities(WMTSCapabilities);
-
-      this._districtVectorImageLayer = this._mapService.initDistrictVectorImageLayer();
       this._wardVectorImageLayer = this._mapService.initWardVectorImageLayer();
-
-      this._map.addLayer(this._districtTileLayer);
       this._map.addLayer(this._wardTileLayer);
-      this._map.addLayer(this._districtVectorImageLayer);
       this._map.addLayer(this._wardVectorImageLayer);
     });
   }

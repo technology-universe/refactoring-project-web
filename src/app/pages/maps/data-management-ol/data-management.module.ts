@@ -6,7 +6,6 @@ import { MapSharedModule } from './shared/shared.module';
 import { ReusedModule } from '@reused/reused.module';
 
 import { DataManagementRoutingModule } from './data-management-routing.module';
-import { MainComponent } from './main/main.component';
 import { AddOnWidgetComponent } from './widgets/add-on-widget/add-on-widget.component';
 import { LayerListComponent } from './widgets/layer-list/layer-list.component';
 import { SearchWidgetComponent } from './widgets/search-widget/search-widget.component';
@@ -39,7 +38,6 @@ import { CalendarModule } from 'primeng/calendar';
 
 @NgModule({
   declarations: [
-    MainComponent,
     AddOnWidgetComponent,
     LayerListComponent,
     SearchWidgetComponent,

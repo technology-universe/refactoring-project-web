@@ -375,53 +375,6 @@ export class MapService {
     return layer;
   }
 
-  public initDistrictTileLayer(): Image<ImageSource> {
-    this._districtTileSource = this._districtTileSource
-      ? this._districtTileSource
-      : this.initImageWMSSourceByCode(this.DISTRICT_LAYER);
-
-    const layer = this.initImageLayer(this._districtTileSource);
-    layer.unset('maxResolution');
-    // layer.setMinResolution(this.MIN_RESOLUTION);
-
-    return layer;
-  }
-
-  public initDistrictTileLayerByArcGisWMTSCapabilities(
-    WMTSCapabilities: any
-  ): Image<ImageSource> {
-    try {
-      this._districtTileSource = this.initImageSourceFromArcgis();
-
-      const layer = this.initImageLayer(this._districtTileSource);
-      layer.unset('maxResolution');
-      return layer;
-    } catch (error) {
-      const layer = this.initDistrictTileLayer();
-      return layer;
-    }
-  }
-
-  public initDistrictTileLayerByWMTSCapabilities(
-    WMTSCapabilities: any
-  ): Image<ImageSource> {
-    try {
-      this._districtTileSource = this.initImageWMSSourceByCode(
-        this.DISTRICT_LAYER
-      );
-
-      const layer = this.initImageLayer(this._districtTileSource);
-      layer.setOpacity(0);
-      layer.unset('maxResolution');
-      // layer.setMinResolution(this.MIN_RESOLUTION);
-      return layer;
-    } catch (error) {
-      const layer = this.initDistrictTileLayer();
-      layer.setOpacity(0);
-      return layer;
-    }
-  }
-
   public initWardTileLayer(): Image<ImageSource> {
     this._wardTileSource = this._wardTileSource
       ? this._wardTileSource
