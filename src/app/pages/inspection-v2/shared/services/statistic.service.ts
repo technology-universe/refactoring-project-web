@@ -271,7 +271,7 @@ export class StatisticService {
         worksheet.mergeCells('F3:M3');
         worksheet.mergeCells('B6:K8');
 
-        worksheet.getCell('A1').value = 'UBND TỈNH BÌNH DƯƠNG';
+        worksheet.getCell('A1').value = `UBND TỈNH ${ environment.PROVINCE_NAME.toUpperCase() }`;
         worksheet.getCell('A1').font = { name: 'Times New Roman', family: 4, size: 11, bold: true };
         worksheet.getCell('A1').alignment = { horizontal: 'center' };
 
@@ -292,7 +292,7 @@ export class StatisticService {
         worksheet.getCell('F3').alignment = { horizontal: 'center' };
 
         worksheet.addRow([]);
-        worksheet.getCell('K4').value = 'Bình Dương, ngày ' + day + ' tháng ' + month + ' năm ' + year;
+        worksheet.getCell('K4').value = `${ environment.PROVINCE_NAME }, ngày ` + day + ' tháng ' + month + ' năm ' + year;
         worksheet.getCell('K4').font = { name: 'Times New Roman', family: 4, size: 11, italic: true }
         worksheet.addRow([]);
 
