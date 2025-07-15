@@ -90,9 +90,6 @@ import { MapClusterService } from '@app/core/map/services/map.cluster.service';
 import WMTSCapabilities from 'ol/format/WMTSCapabilities';
 import * as turf from '@turf/turf';
 import { ParamService } from '@app/core/services/system/param.service';
-import { CacheAll } from '@app/core/lib/cache';
-import { CacheConst } from '@app/core/constant/AnyConstant';
-import { ParamModel } from '@app/shared/models/param.model';
 
 @Component({
   selector: 'app-main',
@@ -153,9 +150,7 @@ export class MainClusterComponent implements AfterViewInit {
 
   private _map: Map;
   private _view: View;
-  private _districtTileLayer: ImageLayer<ImageSource>;
   private _wardTileLayer: ImageLayer<ImageSource>;
-  private _districtVectorImageLayer: VectorImage<VectorSource>;
   private _wardVectorImageLayer: VectorImage<VectorSource>;
   private _dataLayer: Tile<TileSource> | ImageLayer<ImageSource>;
   private _dataClusterSource: VectorSource;
@@ -383,12 +378,6 @@ export class MainClusterComponent implements AfterViewInit {
       if (!features?.length) return;
 
       const validFeatures = features.filter((feature) => {
-        // Không đánh dấu lớp Quận/huyện
-        const isDistrictFeature = this._districtVectorImageLayer
-          .getSource()
-          .hasFeature(feature);
-        if (isDistrictFeature) return;
-
         // Không đánh dấu lớp Phường/xã
         const isWardFeature = this._wardVectorImageLayer
           .getSource()
@@ -572,28 +561,10 @@ export class MainClusterComponent implements AfterViewInit {
   private _registryBaseLayer() {
     this._mapService.getWMTS((WMTSCapabilities) => {
       this._WMTSCapabilities = WMTSCapabilities;
-      this._districtTileLayer = this._basicService.isActiveForVTU()
-        ? this._mapService.initDistrictTileLayerByArcGisWMTSCapabilities(
-            WMTSCapabilities
-          )
-        : this._mapService.initDistrictTileLayerByWMTSCapabilities(
-            WMTSCapabilities
-          );
       this._wardTileLayer =
         this._mapService.initWardTileLayerByWMTSCapabilities(WMTSCapabilities);
-      // const WMTSCapabilities = this.mapService.getArcGisWMTSCapabilities();
-      // this._districtTileLayer = this.mapService.initDistrictTileLayerByArcGisWMTSCapabilities(WMTSCapabilities);
-      // this._districtTileLayer = this.mapService.initDistrictTileLayer();
-      // this._wardTileLayer = this.mapService.initWardTileLayerByWMTSCapabilities(WMTSCapabilities);
-      // this._wardTileLayer = this.mapService.initWardTileLayer();
-
-      this._districtVectorImageLayer =
-        this._mapService.initDistrictVectorImageLayer();
       this._wardVectorImageLayer = this._mapService.initWardVectorImageLayer();
-
-      this._map.addLayer(this._districtTileLayer);
       this._map.addLayer(this._wardTileLayer);
-      this._map.addLayer(this._districtVectorImageLayer);
       this._map.addLayer(this._wardVectorImageLayer);
       this._loadDataByGroup();
     });
@@ -1223,14 +1194,7 @@ export class MainClusterComponent implements AfterViewInit {
   handleSubmitInputCoordinateEditorWidget($event) {
     if (!$event) return;
     const coordinate = $event;
-
-    const districtVectorImageSource =
-      this._districtVectorImageLayer.getSource();
     const wardVectorImageSource = this._wardVectorImageLayer.getSource();
-    const districtProperties = this._mapService.getDistrictPropertiesFeature(
-      districtVectorImageSource,
-      coordinate
-    );
     const wardProperties = this._mapService.getWardPropertiesFeature(
       wardVectorImageSource,
       coordinate
@@ -1308,14 +1272,7 @@ export class MainClusterComponent implements AfterViewInit {
           const zoom = this._view.getZoomForResolution(maxResolution);
           this._mapService.goTo(this._view, coordinate, Math.ceil(zoom));
 
-          const districtVectorImageSource =
-            this._districtVectorImageLayer.getSource();
           const wardVectorImageSource = this._wardVectorImageLayer.getSource();
-          const districtProperties =
-            this._mapService.getDistrictPropertiesFeature(
-              districtVectorImageSource,
-              coordinate
-            );
           const wardProperties = this._mapService.getWardPropertiesFeature(
             wardVectorImageSource,
             coordinate
@@ -1843,13 +1800,7 @@ export class MainClusterComponent implements AfterViewInit {
     }
 
     if (coordinates) {
-      const districtVectorImageSource =
-        this._districtVectorImageLayer.getSource();
       const wardVectorImageSource = this._wardVectorImageLayer.getSource();
-      const districtProperties = this._mapService.getDistrictPropertiesFeature(
-        districtVectorImageSource,
-        coordinates
-      );
       const wardProperties = this._mapService.getWardPropertiesFeature(
         wardVectorImageSource,
         coordinates
@@ -3385,14 +3336,7 @@ export class MainClusterComponent implements AfterViewInit {
       if (!this._selectedLayerToEditor || !shape) return;
 
       const coordinate = shape.coordinates;
-
-      const districtVectorImageSource =
-        this._districtVectorImageLayer.getSource();
       const wardVectorImageSource = this._wardVectorImageLayer.getSource();
-      const districtProperties = this._mapService.getDistrictPropertiesFeature(
-        districtVectorImageSource,
-        coordinate
-      );
       const wardProperties = this._mapService.getWardPropertiesFeature(
         wardVectorImageSource,
         coordinate

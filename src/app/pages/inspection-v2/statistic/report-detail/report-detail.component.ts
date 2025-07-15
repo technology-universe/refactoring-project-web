@@ -193,11 +193,6 @@ export class ReportDetailComponent implements OnInit {
     }
 
     checkTitleArea() {
-
-        if (this.typeLocation == 'district') {
-            this.title = this.title + ' thuộc địa bàn tỉnh Bình Dương';
-            this.checkTitleTime();
-        }
         if (this.typeLocation == 'ward') {
             if (this.location?.length == 1) {
                 let Ward = this.location[0].wards;

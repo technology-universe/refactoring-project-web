@@ -384,9 +384,6 @@ export class ResultAppraisalComponent implements OnInit {
       coordinates: this.addingFeatureData
     }
     if (this.selectedLayer.shapeType === "Point") {
-      obj['district'] = {
-        code: this.addingFeatureDistWard.district.code,
-      }
       obj['ward'] = {
         code: this.addingFeatureDistWard.ward.code,
       }
@@ -397,7 +394,9 @@ export class ResultAppraisalComponent implements OnInit {
       if (result.code == 0) {
         this.toast.success(this.translate.instant("editor-widget-create_success") + this.selectedLayer.name);
         // this.businessCode = this._returnData?.Code?.value;
-        this.businessCode = this.getBusinessCodeValue(this._returnData);
+        this.businessCode = this.getBusinessCodeValue(result?.data ?? this._returnData);
+        if (!this.businessCode) return;
+
         this.updateDocument();
         this.getdataObj(this.layerEditor);
       } else {
@@ -764,7 +763,7 @@ export class ResultAppraisalComponent implements OnInit {
   }
 
   getBusinessCodeValue(infoData) {
-    let businessCode = (infoData ? ((infoData["BusinessCode"]) ? infoData["BusinessCode"].value : infoData["Code"].value) : '');
+    const businessCode = infoData?.["BusinessCode"]?.value ?? infoData?.["Code"]?.value ?? infoData?.businessCode ?? infoData?.code;
     return businessCode;
   }
 

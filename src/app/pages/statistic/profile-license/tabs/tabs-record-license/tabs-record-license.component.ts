@@ -9,6 +9,7 @@ import { ReportService } from '../../../shared/services/report.service';
 import { Basic } from '@app/core/lib/basic';
 import { Router } from '@angular/router';
 import { SystemRoutingEnum } from '@app/shared/enums/routing.enum';
+import { ObjectFieldShowType } from '@app/shared/enums/object-field-show-type.enum';
 
 @Component({
   selector: 'app-tabs-record-license',
@@ -321,7 +322,9 @@ export class TabsRecordLicenseComponent implements OnInit {
       (rs) => {
         let result = rs as ApiReturnModel;
         if (result.code == 0) {
-          this.layerFields = result.data as LayerFieldsModel[];
+          this.layerFields = result.data.filter(
+            (item) => item?.[ObjectFieldShowType.List]
+          ) as LayerFieldsModel[];
           this.selectItem(this.item || this.titleStatictis[0], 0);
         } else {
           if (!this._authService.checkInvalidResponse(result))

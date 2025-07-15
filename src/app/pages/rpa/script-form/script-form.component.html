@@ -1,0 +1,51 @@
+<div class="modal-header">
+  <h5 class="modal-title">Script Form</h5>
+  <button type="button" class="btn-close" (click)="cancel.emit()"></button>
+</div>
+<div class="modal-body">
+  <form [formGroup]="scriptForm" (ngSubmit)="hanldeSave()">
+    <div class="mb-2">
+      <input
+        class="form-control"
+        placeholder="Code"
+        formControlName="code"
+        required
+      />
+    </div>
+    <div class="mb-2">
+      <input
+        class="form-control"
+        placeholder="Name"
+        formControlName="name"
+        required
+      />
+    </div>
+    <div class="mb-2">
+      <input
+        class="form-control"
+        placeholder="Description"
+        formControlName="description"
+      />
+    </div>
+    <div class="mb-2">
+      <input
+        class="form-control"
+        placeholder="URL"
+        formControlName="urlScript"
+      />
+    </div>
+    <div class="mb-2">
+      <select class="form-select form-control" formControlName="status">
+        <option value="1">Active</option>
+        <option value="0">Inactive</option>
+      </select>
+    </div>
+    <button
+      type="submit"
+      class="btn btn-success w-100"
+      [disabled]="scriptForm.invalid"
+    >
+      Lưu
+    </button>
+  </form>
+</div>

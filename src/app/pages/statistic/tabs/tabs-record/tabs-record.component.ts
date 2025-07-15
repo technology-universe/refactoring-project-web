@@ -309,7 +309,7 @@ export class TabsRecordComponent implements OnInit {
       const valueToRemove = [];
       const dateFormat = ["statusUpdAt", "updatedAt", "createdAt", "certExpDate", "certIssuedDate", "certExpDate", "certIssuedDate", "time", "endingDate", "startingDate", "startingDate", "year"]
       for (let a = 0; a < valueToRemove.length; a++) {
-        this.layerFields = this.layerFields.filter(item => item.code.toLowerCase() !== valueToRemove[a].toLowerCase());
+        this.layerFields = this.layerFields.filter(item => item?.[ObjectFieldShowType.List] && item.code.toLowerCase() !== valueToRemove[a].toLowerCase());
       }
       this.layerFields.forEach(item => {
         const newItem = { ...item };

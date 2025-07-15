@@ -434,10 +434,6 @@ export class TabsCountComponent implements OnInit {
   }
 
   checkTitleArea() {
-    if (this.typeLocation == 'district') {
-      this.title = this.title + ' thuộc địa bàn tỉnh Bình Dương';
-      this.checkTitleTime();
-    }
     if (this.typeLocation == 'ward') {
       let Ward = this.location[0].wards;
       if (this.location.length == 1) {

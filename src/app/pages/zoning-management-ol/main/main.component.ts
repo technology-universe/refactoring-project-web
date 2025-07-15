@@ -152,9 +152,7 @@ export class MainComponent implements AfterViewInit {
   private _map: Map;
   private _view: View;
   private _WMTSCapabilities: WMTSCapabilities;
-  private _districtTileLayer: ImageLayer<ImageSource>;
   private _wardTileLayer: ImageLayer<ImageSource>;
-  private _districtVectorImageLayer: VectorImage<VectorSource>;
   private _wardVectorImageLayer: VectorImage<VectorSource>;
   private _dataLayer: Tile<TileSource>;
   private _userPosition: Geolocation;
@@ -367,10 +365,6 @@ export class MainComponent implements AfterViewInit {
       if (!features?.length) return;
 
       for (const feature of features) {
-        // Không đánh dấu lớp Quận/huyện
-        const isDistrictFeature = this._districtVectorImageLayer.getSource().hasFeature(feature);
-        if (isDistrictFeature) continue;
-
         // Không đánh dấu lớp Phường/xã
         const isWardFeature = this._wardVectorImageLayer.getSource().hasFeature(feature);
         if (isWardFeature) continue;
@@ -431,17 +425,9 @@ export class MainComponent implements AfterViewInit {
 
   registryBaseLayer() {
     this._mapService.getWMTS(WMTSCapabilities => {
-      this._districtTileLayer = this._mapService.initDistrictTileLayerByWMTSCapabilities(WMTSCapabilities);
-      // this._districtTileLayer = this.mapServiceOL.initDistrictTileLayer();
       this._wardTileLayer = this._mapService.initWardTileLayerByWMTSCapabilities(WMTSCapabilities);
-      // this._wardTileLayer = this.mapServiceOL.initWardTileLayer();
-
-      this._districtVectorImageLayer = this._mapService.initDistrictVectorImageLayer();
       this._wardVectorImageLayer = this._mapService.initWardVectorImageLayer();
-
-      this._map.addLayer(this._districtTileLayer);
       this._map.addLayer(this._wardTileLayer);
-      this._map.addLayer(this._districtVectorImageLayer);
       this._map.addLayer(this._wardVectorImageLayer);
     });
   }
@@ -1481,13 +1467,10 @@ export class MainComponent implements AfterViewInit {
         const point = geometry as PointOL;
         const coordinate = point.getCoordinates();
 
-        const districtVectorImageSource = this._districtVectorImageLayer.getSource();
         const wardVectorImageSource = this._wardVectorImageLayer.getSource();
-        const districtProperties = this._mapService.getDistrictPropertiesFeature(districtVectorImageSource, coordinate);
         const wardProperties = this._mapService.getWardPropertiesFeature(wardVectorImageSource, coordinate);
 
         const result: MapClickedModel = {
-          // district: districtProperties,
           ward: wardProperties,
           shape: {
             type: shapeType,
@@ -1639,9 +1622,7 @@ export class MainComponent implements AfterViewInit {
 
     const coordinates = obj?.shape?.coordinates;
     if (coordinates) {
-      const districtVectorImageSource = this._districtVectorImageLayer.getSource();
       const wardVectorImageSource = this._wardVectorImageLayer.getSource();
-      const districtProperties = this._mapService.getDistrictPropertiesFeature(districtVectorImageSource, coordinates);
       const wardProperties = this._mapService.getWardPropertiesFeature(wardVectorImageSource, coordinates);
 
       if (!wardProperties) {
@@ -1649,7 +1630,6 @@ export class MainComponent implements AfterViewInit {
         return;
       }
 
-      // obj.district = districtProperties;
       obj.ward = wardProperties;
     }
 
@@ -1916,13 +1896,10 @@ export class MainComponent implements AfterViewInit {
       const point = geometry as PointOL;
       const coordinate = point.getCoordinates();
 
-      const districtVectorImageSource = this._districtVectorImageLayer.getSource();
       const wardVectorImageSource = this._wardVectorImageLayer.getSource();
-      const districtProperties = this._mapService.getDistrictPropertiesFeature(districtVectorImageSource, coordinate);
       const wardProperties = this._mapService.getWardPropertiesFeature(wardVectorImageSource, coordinate);
 
       const result: MapClickedModel = {
-        // district: districtProperties,
         ward: wardProperties,
         shape: {
           type: shapeType,
@@ -2041,54 +2018,7 @@ export class MainComponent implements AfterViewInit {
 
       this._mapService.addFeature(this._singleHighlightLayerFullResolution?.getSource(), feature);
       this._mapService.goTo(this._view, coordinate, Math.ceil(zoom));
-    } else if ($event.type === "changeDistrict") {
-      // let query = this._wardFeatureLayer.createQuery();
-      // query.returnGeometry = true;
-      // query.outFields = ["*"];
-      // query.where = "DistrictCode = " + $event.district;
-      // this._wardFeatureLayer.queryFeatures(query).then(function (response) {
-      //   if (response.features.length > 0) {
-      //     const shape = new ShapeModel();
-      //     shape.type = response.features[0].geometry.type;
-      //     if (response.features[0].geometry.type == 'polygon') {
-      //       shape.coordinates = response.features[0].geometry.rings[0];
-      //     } else if (response.features[0].geometry.type == 'point') {
-      //       shape.coordinates = [];
-      //       shape.coordinates[0] = response.features[0].geometry.longitude;
-      //       shape.coordinates[1] = response.features[0].geometry.latitude;
-      //     }
-      //     this.mapService.zoomToPolygon(shape, 11);
-      //   }
-      // }.bind(this));
-
-      const features = this._districtVectorImageLayer.getSource().getFeatures();
-      const feature = features.find(element => element.getProperties()['Code'] === $event.district);
-      const extend = feature.getGeometry().getExtent();
-      const coordinate = [(extend[0] + extend[2]) / 2, (extend[1] + extend[3]) / 2];
-
-      const districtVectorImageSource = this._districtVectorImageLayer.getSource();
-      const districtProperties = this._mapService.getDistrictPropertiesFeature(districtVectorImageSource, coordinate);
-      if (!this.addingFeatureDistWardCoord) {
-        const result: MapClickedModel = {
-          // district: districtProperties,
-          ward: null,
-          shape: {
-            type: DrawType.Point,
-            coordinates: coordinate
-          },
-        };
-  
-        this.addingFeatureDistWardCoord = result;
-        this.addingFeatureDistWard = result;
-      } else {
-        // this.addingFeatureDistWardCoord['district'] = districtProperties;
-        // this.addingFeatureDistWard['district'] = districtProperties;
-      }
-
-      this._mapService.addFeature(this._singleHighlightLayerFullResolution?.getSource(), feature);
-      this._mapService.goTo(this._view, coordinate, Math.ceil(zoom));
     }
-
   }
   //#endregion
 

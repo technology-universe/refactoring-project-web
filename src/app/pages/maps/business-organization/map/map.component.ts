@@ -124,9 +124,7 @@ export class EnterpriseMapComponent implements AfterViewInit {
 
   private _map: Map;
   private _view: View;
-  private _districtTileLayer: Image<ImageSource>;
   private _wardTileLayer: Image<ImageSource>;
-  private _districtVectorImageLayer: VectorImage<VectorSource>;
   private _wardVectorImageLayer: VectorImage<VectorSource>;
   private _drawCreateLayer: VectorLayer<VectorSource>;
   private _drawExistLayer: VectorLayer<VectorSource>;
@@ -197,19 +195,9 @@ export class EnterpriseMapComponent implements AfterViewInit {
 
   private _registryBaseLayer() {
     this._mapService.getWMTS((WMTSCapabilities) => {
-      this._districtTileLayer =
-        this._mapService.initDistrictTileLayerByWMTSCapabilities(
-          WMTSCapabilities
-        );
       this._wardTileLayer = this._mapService.initWardTileLayerByWMTSCapabilities(WMTSCapabilities);
-
-      this._districtVectorImageLayer =
-        this._mapService.initDistrictVectorImageLayer();
       this._wardVectorImageLayer = this._mapService.initWardVectorImageLayer();
-
-      this._map.addLayer(this._districtTileLayer);
       this._map.addLayer(this._wardTileLayer);
-      this._map.addLayer(this._districtVectorImageLayer);
       this._map.addLayer(this._wardVectorImageLayer);
     });
   }
@@ -294,6 +282,7 @@ export class EnterpriseMapComponent implements AfterViewInit {
   }
 
   private _registrySelectInteraction() {
+    if (!this._map) return;
     if (this._selectClick) this._map.removeInteraction(this._selectClick);
 
     this._selectClick = new Select({
@@ -370,13 +359,7 @@ export class EnterpriseMapComponent implements AfterViewInit {
     if (geometry instanceof Point) {
       const point = geometry as Point;
       const coordinate = point.getCoordinates();
-      const districtVectorImageSource =
-        this._districtVectorImageLayer.getSource();
       const wardVectorImageSource = this._wardVectorImageLayer.getSource();
-      const districtProperties = this._mapService.getDistrictPropertiesFeature(
-        districtVectorImageSource,
-        coordinate
-      );
       const wardProperties = this._mapService.getWardPropertiesFeature(
         wardVectorImageSource,
         coordinate
@@ -384,7 +367,6 @@ export class EnterpriseMapComponent implements AfterViewInit {
 
       const result: DocumentShapeModel = {
         distWard: {
-          district: districtProperties,
           ward: wardProperties,
         },
         coord: coordinate,
