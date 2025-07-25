@@ -8,10 +8,18 @@
   padding: 0;
   width: $sidebar-width-lg;
   z-index: 999;
-  transition: width $action-transition-duration $action-transition-timing-function, background $action-transition-duration $action-transition-timing-function;
-  -webkit-transition: width $action-transition-duration $action-transition-timing-function, background $action-transition-duration $action-transition-timing-function;
-  -moz-transition: width $action-transition-duration $action-transition-timing-function, background $action-transition-duration $action-transition-timing-function;
-  -ms-transition: width $action-transition-duration $action-transition-timing-function, background $action-transition-duration $action-transition-timing-function;
+  transition: width $action-transition-duration
+      $action-transition-timing-function,
+    background $action-transition-duration $action-transition-timing-function;
+  -webkit-transition: width $action-transition-duration
+      $action-transition-timing-function,
+    background $action-transition-duration $action-transition-timing-function;
+  -moz-transition: width $action-transition-duration
+      $action-transition-timing-function,
+    background $action-transition-duration $action-transition-timing-function;
+  -ms-transition: width $action-transition-duration
+      $action-transition-timing-function,
+    background $action-transition-duration $action-transition-timing-function;
   height: 100%;
 
   .nav {
@@ -25,7 +33,7 @@
         &:hover {
           &:not(.nav-category):not(.nav-profile) {
             > .nav-link {
-              color: #0091FE;
+              color: #0091fe;
             }
           }
         }
@@ -33,7 +41,7 @@
     }
 
     .nav-item {
-      padding:0 $sidebar-menu-padding-x 0 1.5rem;
+      padding: 0 $sidebar-menu-padding-x 0 1.5rem;
       @include transition-duration(0.25s);
       transition-property: background;
       -webkit-transition-property: background;
@@ -45,7 +53,7 @@
         @include display-flex;
         @include align-items(center);
         white-space: nowrap;
-        padding:$sidebar-menu-padding-y 0 $sidebar-menu-padding-y 0;
+        padding: $sidebar-menu-padding-y 0 $sidebar-menu-padding-y 0;
         color: $sidebar-menu-color;
         @include transition-duration(0.45s);
         transition-property: color;
@@ -70,7 +78,8 @@
           }
 
           &.menu-arrow {
-            font: normal normal normal 24px/1 "Material Design Icons", sans-serif;
+            font: normal normal normal 24px/1 'Material Design Icons',
+              sans-serif;
             line-height: 1;
             font-size: $sidebar-icon-font-size;
             margin-left: auto;
@@ -79,19 +88,19 @@
               margin-right: auto;
             }
             color: $sidebar-menu-arrow-color;
-            &:before{
+            &:before {
               font-family: FontAwesome, sans-serif;
-              content: "\f107";
-              font-size: .8rem;
+              content: '\f107';
+              font-size: 0.8rem;
               color: inherit;
               font-weight: 100;
             }
             + .menu-icon {
-              margin-left: .25rem;
-              margin-bottom: .25rem;
+              margin-left: 0.25rem;
+              margin-bottom: 0.25rem;
               .rtl & {
                 margin-left: 0;
-                margin-right: .25rem;
+                margin-right: 0.25rem;
               }
             }
           }
@@ -110,12 +119,12 @@
           margin-left: 1rem;
         }
 
-        &[aria-expanded="true"]{
-          .menu-arrow{
-            &:before{
+        &[aria-expanded='true'] {
+          .menu-arrow {
+            &:before {
               font-family: FontAwesome, sans-serif;
-              content: "\f106";
-              font-size: .8rem;
+              content: '\f106';
+              font-size: 0.8rem;
             }
           }
         }
@@ -125,7 +134,7 @@
         .nav-link {
           .menu-title {
             color: $sidebar-menu-active-color;
-            font-family: $type1-medium;            
+            font-family: $type1-medium;
           }
           em {
             color: theme-color(primary);
@@ -133,7 +142,7 @@
         }
       }
 
-      &:hover{
+      &:hover {
         background: $sidebar-menu-hover-bg;
       }
       &.nav-profile {
@@ -185,10 +194,10 @@
         }
       }
     }
-    
+
     &.sub-menu {
       margin-bottom: 20px;
-      margin-top:0;
+      margin-top: 0;
       list-style: none;
 
       .nav-item {
@@ -203,25 +212,25 @@
           border-top: 0;
           &:before {
             font-family: FontAwesome, sans-serif;
-            content: "\F101";
+            content: '\F101';
             display: block;
             position: absolute;
-            left:0px;
+            left: 0px;
             .rtl & {
               left: auto;
               right: 0;
             }
-            top:50%;
+            top: 50%;
             @include transform(translateY(-50%));
             color: lighten($sidebar-submenu-color, 10%);
-            font-size: .75rem;
+            font-size: 0.75rem;
           }
           &.active {
             color: $sidebar-menu-active-color;
             background: transparent;
           }
           &:hover {
-            color: #0091FE; //$sidebar-submenu-hover-color;
+            color: #0091fe; //$sidebar-submenu-hover-color;
           }
         }
         &:hover {
@@ -232,10 +241,9 @@
   }
 }
 
-
 // Sidebar icon only layout start
 :host-context(.sidebar-icon-only) {
-  @media(min-width: 992px) {
+  @media (min-width: 992px) {
     .sidebar {
       width: $sidebar-width-icon;
       .nav {
@@ -247,12 +255,13 @@
           position: relative;
           .nav-link {
             display: block;
-            padding-left: .5rem;
-            padding-right: .5rem;            
+            padding-left: 0.5rem;
+            padding-right: 0.5rem;
             text-align: center;
             position: static;
             .menu-title,
-            .badge,.menu-sub-title {
+            .badge,
+            .menu-sub-title {
               display: none;
             }
             .menu-title {
@@ -294,7 +303,7 @@
                 z-index: 1;
                 line-height: 1.8;
                 -webkit-box-shadow: 4px 0px 7px 0px rgba(182, 185, 189, 0.25);
-                        box-shadow: 4px 0px 7px 0px rgba(182, 185, 189, 0.25);              
+                box-shadow: 4px 0px 7px 0px rgba(182, 185, 189, 0.25);
                 &:after {
                   display: none;
                 }
@@ -309,11 +318,11 @@
               left: $sidebar-width-icon;
               width: $icon-only-collapse-width;
               -webkit-box-shadow: 4px 4px 7px 0px rgba(182, 185, 189, 0.25);
-                      box-shadow: 4px 4px 7px 0px rgba(182, 185, 189, 0.25);
+              box-shadow: 4px 4px 7px 0px rgba(182, 185, 189, 0.25);
             }
           }
           &.nav-profile {
-            padding: 0 .3rem;
+            padding: 0 0.3rem;
             .nav-link {
               .nav-profile-text {
                 display: none;
@@ -347,7 +356,7 @@
         }
       }
     }
-    
+
     .navbar {
       .navbar-brand-wrapper {
         width: $sidebar-width-icon;
@@ -365,7 +374,6 @@
   }
 }
 // Sidebar icon only layout end
-
 
 /* style for off-canvas menu*/
 @media screen and (max-width: 991px) {
@@ -389,20 +397,32 @@
 .navbar {
   font-family: $type1-light;
   background: $navbar-bg;
-  transition:background $action-transition-duration $action-transition-timing-function;
-  -webkit-transition:background $action-transition-duration $action-transition-timing-function;
-  -moz-transition:background $action-transition-duration $action-transition-timing-function;
-  -ms-transition:background $action-transition-duration $action-transition-timing-function;
-  
+  transition: background $action-transition-duration
+    $action-transition-timing-function;
+  -webkit-transition: background $action-transition-duration
+    $action-transition-timing-function;
+  -moz-transition: background $action-transition-duration
+    $action-transition-timing-function;
+  -ms-transition: background $action-transition-duration
+    $action-transition-timing-function;
+
   .navbar-brand-wrapper {
-    transition: width $action-transition-duration $action-transition-timing-function, background $action-transition-duration $action-transition-timing-function;
-    -webkit-transition: width $action-transition-duration $action-transition-timing-function, background $action-transition-duration $action-transition-timing-function;
-    -moz-transition: width $action-transition-duration $action-transition-timing-function, background $action-transition-duration $action-transition-timing-function;
-    -ms-transition: width $action-transition-duration $action-transition-timing-function, background $action-transition-duration $action-transition-timing-function;
+    transition: width $action-transition-duration
+        $action-transition-timing-function,
+      background $action-transition-duration $action-transition-timing-function;
+    -webkit-transition: width $action-transition-duration
+        $action-transition-timing-function,
+      background $action-transition-duration $action-transition-timing-function;
+    -moz-transition: width $action-transition-duration
+        $action-transition-timing-function,
+      background $action-transition-duration $action-transition-timing-function;
+    -ms-transition: width $action-transition-duration
+        $action-transition-timing-function,
+      background $action-transition-duration $action-transition-timing-function;
     background: $navbar-bg;
     width: $sidebar-width-lg;
     height: $navbar-height;
-  
+
     @media (max-width: 991px) {
       width: 100%;
     }
@@ -411,15 +431,15 @@
       font-size: 1.5rem;
       line-height: 48px;
       margin-right: 0;
-      padding: .25rem 0;
+      padding: 0.25rem 0;
       width: 100%;
-  
+
       &:active,
       &:focus,
       &:hover {
         color: lighten(color(gray-dark), 10%);
       }
-  
+
       img {
         width: 260px;
         max-width: 100%;
@@ -427,8 +447,21 @@
         margin: auto;
         vertical-align: middle;
       }
+
       &.brand-logo-mini {
         display: none;
+        img {
+          width: 50px;
+          max-width: 100%;
+          height: 50px;
+          margin: auto;
+        }
+      }
+
+      &.brand-logo {
+        text-align: left;
+        padding: 0.25rem 1rem;
+
         img {
           width: 50px;
           max-width: 100%;
@@ -450,7 +483,7 @@
   width: 80%;
   min-width: 15rem;
   &.navbar-dropdown {
-    position: absolute;            
+    position: absolute;
     font-size: 0.9rem;
     margin-top: 0;
     left: 1rem;
@@ -466,7 +499,7 @@
       margin-bottom: 0;
       padding: 2px 4px;
       cursor: pointer;
-      font-size: 0.8rem!important;
+      font-size: 0.8rem !important;
 
       em {
         font-size: 17px;
@@ -478,7 +511,7 @@
         text-overflow: ellipsis;
       }
       .rtl & {
-        i{
+        i {
           @extend .mr-0;
           margin-left: 10px;
         }
@@ -495,14 +528,14 @@
   }
 }
 
-.dropdown-config{
+.dropdown-config {
   position: absolute;
   top: 3rem !important;
   left: 2rem !important;
   box-shadow: 0 4px 8px 0 rgba(0, 0, 0, 0.2), 0 6px 20px 0 rgba(0, 0, 0, 0.19) !important;
 }
 
-@media (max-width:991px) {
+@media (max-width: 991px) {
   .navbar {
     flex-direction: row;
     .navbar-brand-wrapper {
@@ -524,19 +557,18 @@
   }
 }
 
-@media (max-width:480px) {
+@media (max-width: 480px) {
   .navbar {
     .navbar-brand-wrapper {
       // width: 55px;
-      .brand-logo-mini{
+      .brand-logo-mini {
         padding-top: 0px;
       }
     }
   }
 }
 
-
-@media (max-width:991px) {
+@media (max-width: 991px) {
   .navbar {
     flex-direction: row;
     .navbar-brand-wrapper {
@@ -562,28 +594,28 @@
   }
 }
 
-@media (max-width:480px) {
+@media (max-width: 480px) {
   .navbar {
     .navbar-brand-wrapper {
       // width: 55px;
-      .brand-logo-mini{
+      .brand-logo-mini {
         padding-top: 0px;
       }
     }
   }
 }
 
-.overflow-link{
-  max-width: 98%; 
+.overflow-link {
+  max-width: 98%;
   overflow: hidden;
-  text-overflow: ellipsis; 
+  text-overflow: ellipsis;
 }
 
-.overflow-title{
-  max-width: 200px; 
+.overflow-title {
+  max-width: 200px;
   overflow: hidden;
-  line-height: 1.6!important;
-  text-overflow: ellipsis; 
+  line-height: 1.6 !important;
+  text-overflow: ellipsis;
 }
 
 .scrollbar-config {
@@ -595,10 +627,10 @@
   margin-bottom: 0;
   width: 105%;
   p {
-    font-size: .7rem !important;
+    font-size: 0.7rem !important;
     margin-bottom: 0;
     &.copyright {
-      font-size: .55rem !important;
+      font-size: 0.55rem !important;
       font-weight: 600;
     }
   }
@@ -606,19 +638,19 @@
 
 @media screen and (min-width: 1024px) {
   .scrollbar-config {
-    height: calc(100vh - 150px)!important;
+    height: calc(100vh - 150px) !important;
   }
 }
 
 @media screen and (min-width: 1280px) {
   .scrollbar-config {
-    height: calc(100vh - 150px)!important;
+    height: calc(100vh - 150px) !important;
   }
 }
 
 @media screen and (min-width: 1366px) {
   .scrollbar-config {
-    height: calc(100vh - 150px)!important;
+    height: calc(100vh - 150px) !important;
   }
 }
 
@@ -630,16 +662,18 @@
 
 @media screen and (min-width: 1600px) {
   .scrollbar-config {
-    height: calc(100vh - 165px)!important;
+    height: calc(100vh - 165px) !important;
   }
 }
 
 .notify-badge {
   background-color: rgb(252, 23, 23);
-  display: block!important;
-  color: white!important;
+  display: block !important;
+  color: white !important;
   z-index: 1001;
   &.header-badge {
-    position: absolute; top: 8px; left: 30px;
+    position: absolute;
+    top: 8px;
+    left: 30px;
   }
 }

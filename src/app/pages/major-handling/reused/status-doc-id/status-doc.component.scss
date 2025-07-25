@@ -1,60 +1,42 @@
 .navTitle {
-    padding-right: 0.5rem;
-    font-size: 0.8rem;
+  padding-right: 0.5rem;
+  font-size: 0.8rem;
 }
 .border {
-    border-radius: 20px !important;
-    margin-bottom: .5rem;
+  border-radius: 20px !important;
+  margin-bottom: 0.5rem;
 
-    cursor: context-menu;
+  cursor: context-menu;
 }
-a{
-    height: 25px;
-    line-height: 8px;
-    color: #fff;
-    font-size: 0.7rem;
+a {
+  height: 25px;
+  line-height: 8px;
+  color: #fff;
+  font-size: 0.7rem;
 }
 @mixin color($i) {
-    @if $i == 0 {
-        background-color: #33a90c;
-        opacity:0.7
-    }
-    @else if $i == 1 {
-        background-color: #ff9f40;
-        opacity:0.7
-    }
-    @else if $i == 2 {
-        background-color: #ff6384;
-        opacity:0.7
-    }
-    @else if $i == 3 {
-        background-color: #4bc0c0;
-        opacity:0.7
-    }
-    @else if $i == 4 {
-        background-color: #007CC3;
-        opacity:0.7
-    }
-    @else if $i == 5 {
-        background-color: #F47A1F;
-        opacity:0.7
-    }
-    @else if $i == 6 {
-        background-color: #F44747;
-        opacity:0.7
-    }
-    @else if $i == 7 {
-        background-color: #ff2a2a;
-        opacity:0.7
-    }
-    @else{
-        background-color: #a70ca9;
-        opacity:0.7
-    }
+  @if $i == 0 {
+    background-color: #1eac00;
+  } @else if $i == 1 {
+    background-color: #e97500;
+  } @else if $i == 2 {
+    background-color: #ff5884;
+  } @else if $i == 3 {
+    background-color: #00a5ac;
+  } @else if $i == 4 {
+    background-color: #009bf4;
+  } @else if $i == 5 {
+    background-color: #d87d38;
+  } @else if $i == 6 {
+    background-color: #ff5d63;
+  } @else if $i == 8 {
+    background-color: red;
+  } @else {
+    background-color: #a70ca9;
+  }
 }
 @for $i from 0 through 8 {
-    #item-#{$i} {
-        @include color($i);
-
-    }
+  #item-#{$i} {
+    @include color($i);
+  }
 }
