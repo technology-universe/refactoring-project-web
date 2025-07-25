@@ -29,9 +29,10 @@ h3,
 h4,
 h5,
 p,
-span {
+span,
+td {
     text-shadow: none;
-    word-break: break-word;
+    word-break: break-word !important
 }
 
 [type=button]:focus,
