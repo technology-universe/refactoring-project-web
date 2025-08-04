@@ -163,9 +163,7 @@
 
     <script type="text/javascript">
       setTimeout(() => {
-        if (
-          location.origin === 'https://doit-demo.vnptit.vn'
-        ) {
+        if (location.origin === 'https://doit-demo.vnptit.vn') {
           try {
             // <!-- Google tag (gtag.js) -->
             const script = document.createElement('script');
@@ -180,6 +178,26 @@
               gtag('js', new Date());
 
               gtag('config', 'G-PJ587VNPNY');
+            };
+            document.body.appendChild(script);
+          } catch {}
+        } else if (
+          location.origin === 'https://congthuong.vienthonglangson.vn'
+        ) {
+          try {
+            // <!-- Google tag (gtag.js) -->
+            const script = document.createElement('script');
+            script.src =
+              'https://www.googletagmanager.com/gtag/js?id=G-TPLLJ3D492';
+            script.type = 'text/javascript';
+            script.onload = () => {
+              window.dataLayer = window.dataLayer || [];
+              function gtag() {
+                dataLayer.push(arguments);
+              }
+              gtag('js', new Date());
+
+              gtag('config', 'G-TPLLJ3D492');
             };
             document.body.appendChild(script);
           } catch {}
