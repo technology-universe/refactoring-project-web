@@ -138,7 +138,7 @@ export class UserPermissionComponent implements OnInit {
             (item) => item.user
           );
           if (this.selectedGroupPermission.code === 'ENTERPRISE') {
-            this._getAllUserEnterprise(searchKey);
+            this._getAllUserEnterprise(GP_id);
           } else {
             this._getAllUser(searchKey);
           }
@@ -187,8 +187,8 @@ export class UserPermissionComponent implements OnInit {
       );
   }
 
-  private _getAllUserEnterprise(searchKey: string) {
-    this._entManagementService.getListEnterpriseUsers(searchKey).subscribe(
+  private _getAllUserEnterprise(permissionGroupId: string) {
+    this._entManagementService.getListEnterpriseUsersBySuperAdmin(permissionGroupId).subscribe(
       (rs) => {
         let result = rs as ApiReturnModel;
         if (result.code == 0) {
