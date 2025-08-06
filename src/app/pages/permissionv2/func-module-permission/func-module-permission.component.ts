@@ -348,7 +348,7 @@ export class FuncModulePermissionComponent implements OnInit {
           if (this.searchKey) {
             this._loadChildObjClass(this.searchKey);
           }
-          this.mergePermissionToTreeNode(
+          this.mergePermissionToTreeNodeByDomain(
             this.listObjClass,
             this.Perm_listPermissionByGroup
           );
@@ -380,11 +380,11 @@ export class FuncModulePermissionComponent implements OnInit {
               return item;
             });
 
-            this.mergePermissionToTreeNode(
+            this.mergePermissionToTreeNodeByDomain(
               this.listObjClass,
               this.Perm_listPermissionByGroup
             );
-            this.mergePermissionToTreeNode(
+            this.mergePermissionToTreeNodeByDomain(
               this.listChildObjClass,
               this.Perm_listPermissionByGroup
             );
@@ -423,11 +423,11 @@ export class FuncModulePermissionComponent implements OnInit {
         let result = rs as ApiReturnModel;
         if (result.code == 0) {
           this.Perm_listPermissionByGroup = result.data as _PermissionModel[];
-          this.mergePermissionToTreeNode(
+          this.mergePermissionToTreeNodeByDomain(
             this.listObjClass,
             this.Perm_listPermissionByGroup
           );
-          this.mergePermissionToTreeNode(
+          this.mergePermissionToTreeNodeByDomain(
             this.listChildObjClass,
             this.Perm_listPermissionByGroup
           );
@@ -554,17 +554,17 @@ export class FuncModulePermissionComponent implements OnInit {
     return result;
   }
 
-  mergePermissionToTreeNode(listObjClass, listPermission) {
-    listObjClass?.forEach((item) => {
-      const objClassId = item.id;
-      const permission = listPermission?.find(
-        (permission) => permission.objClass?.id === objClassId
-      );
-      Object.assign(item, this._DEFAULT_PERMISSION, permission);
-      item.permissionId = item.id;
-      item.id = objClassId;
-    });
-  }
+  // mergePermissionToTreeNode(listObjClass, listPermission) {
+  //   listObjClass?.forEach((item) => {
+  //     const objClassId = item.id;
+  //     const permission = listPermission?.find(
+  //       (permission) => permission.objClass?.id === objClassId
+  //     );
+  //     Object.assign(item, this._DEFAULT_PERMISSION, permission);
+  //     item.permissionId = item.id;
+  //     item.id = objClassId;
+  //   });
+  // }
 
   mergePermissionToTreeNodeByDomain(listObjClass, listPermission) {
     listObjClass?.forEach((item) => {
