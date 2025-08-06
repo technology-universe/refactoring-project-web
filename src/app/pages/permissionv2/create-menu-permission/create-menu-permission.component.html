@@ -1,10 +1,10 @@
 <ng-template #menuPermissionModal let-modal>
   <div class="modal-header bg-white">
     <h5 class="modal-title" *ngIf="isCreateModal">
-      {{ "permission-menu_perm_create_title" | translate }}
+      {{ 'permission-menu_perm_create_title' | translate }}
     </h5>
     <h5 class="modal-title" *ngIf="!isCreateModal">
-      {{ "permission-menu_perm_update_title" | translate }}
+      {{ 'permission-menu_perm_update_title' | translate }}
     </h5>
     <button
       type="button"
@@ -20,7 +20,7 @@
     <form class="form" [formGroup]="actionFormGroup">
       <div class="row mb-1 pt-0 pb-0" formGroupName="parent">
         <label class="col-form-p col-lg-4 col-md-5 mt-2 pt-2"
-          >{{ "permission-menu_perm_parent" | translate }}:</label
+          >{{ 'permission-menu_perm_parent' | translate }}:</label
         >
         <div class="col-lg-8 col-md-7">
           <div class="dropdownTree_container">
@@ -70,7 +70,7 @@
                 <ng-template pTemplate="header">
                   <tr>
                     <th style="width: 100px">
-                      {{ "indicator-target-name" | translate }}
+                      {{ 'indicator-target-name' | translate }}
                     </th>
                   </tr>
                 </ng-template>
@@ -92,7 +92,7 @@
 
       <div class="row mb-1 pt-0 pb-0">
         <label for="name" class="col-form-p col-lg-4 col-md-5 mt-2 pt-2"
-          >{{ "permission-menu_perm_name" | translate
+          >{{ 'permission-menu_perm_name' | translate
           }}<required-notify></required-notify>:</label
         >
         <div class="col-lg-8 col-md-7">
@@ -106,10 +106,10 @@
           />
           <div *ngIf="name.invalid && name.dirty" class="error-status">
             <div *ngIf="name.errors?.required">
-              {{ "validate-name_require" | translate }}
+              {{ 'validate-name_require' | translate }}
             </div>
             <div *ngIf="!name.errors?.required && name.invalid">
-              {{ "validate-name_invalid" | translate }}
+              {{ 'validate-name_invalid' | translate }}
             </div>
           </div>
         </div>
@@ -117,7 +117,7 @@
 
       <div class="row mb-1 pt-0 pb-0">
         <label for="path" class="col-form-p col-lg-4 col-md-5 mt-2 pt-2"
-          >{{ "permission-menu_perm_path" | translate
+          >{{ 'permission-menu_perm_path' | translate
           }}<required-notify></required-notify>:</label
         >
         <div class="col-lg-8 col-md-7">
@@ -131,7 +131,7 @@
           />
           <div *ngIf="path.invalid && path.dirty" class="error-status">
             <div *ngIf="path.errors?.required">
-              {{ "validate-url_require" | translate }}
+              {{ 'validate-url_require' | translate }}
             </div>
           </div>
         </div>
@@ -139,7 +139,7 @@
 
       <div class="row mb-1 pt-0 pb-0">
         <label for="iConUrl" class="col-form-p col-lg-4 col-md-5 mt-2 pt-2"
-          >{{ "permission-menu_perm_icon" | translate }}:</label
+          >{{ 'permission-menu_perm_icon' | translate }}:</label
         >
         <div class="col-lg-8 col-md-7">
           <input
@@ -155,7 +155,7 @@
 
       <div class="row mb-1 pt-0 pb-0">
         <label for="seq" class="col-form-p col-lg-4 col-md-5 mt-2 pt-2"
-          >{{ "permission-menu_perm_seq" | translate
+          >{{ 'permission-menu_perm_seq' | translate
           }}<required-notify></required-notify>:</label
         >
         <div class="col-lg-8 col-md-7">
@@ -172,7 +172,7 @@
 
       <div class="row mb-1 pt-0 pb-0">
         <label for="allowPerm" class="col-form-p col-lg-4 col-md-5 mt-2 pt-2"
-          >{{ "permission-menu_perm_allowPerm" | translate
+          >{{ 'permission-menu_perm_allowPerm' | translate
           }}<required-notify></required-notify>:</label
         >
         <div class="col-lg-8 col-md-7">
@@ -193,7 +193,7 @@
 
       <div class="row mb-1 pt-0 pb-0">
         <label class="col-form-p col-lg-4 col-md-5 mt-2 pt-2">
-          {{ "Cấu hình lớp dữ liệu thuộc menu" | translate }}:
+          {{ 'Cấu hình lớp dữ liệu thuộc menu' | translate }}:
         </label>
         <div class="col-lg-8 col-md-7">
           <div class="dropdown">
@@ -222,8 +222,8 @@
                   />
                 </div>
                 <div class="row header">
-                  <div class="col-2">{{ "Chọn" | translate }}</div>
-                  <div class="col-10">{{ "Tên" | translate }}</div>
+                  <div class="col-2">{{ 'Chọn' | translate }}</div>
+                  <div class="col-10">{{ 'Tên' | translate }}</div>
                 </div>
                 <div class="row" *ngFor="let obj of paginatedObjClasses">
                   <div class="col-2">
@@ -233,11 +233,15 @@
                       (change)="onCheckboxChange(obj)"
                     />
                   </div>
-                  <div class="col-10">{{ obj.name }}</div>
+                  <div class="col-10">
+                    <div>{{ obj.name }}</div>
+                    <div>
+                      <em style="color: grey">{{ obj.code }}</em>
+                    </div>
+                  </div>
                 </div>
 
-                <div class="pagination-controls"
-                >
+                <div class="pagination-controls">
                   <button
                     class="btn btn-sm btn-outline-secondary"
                     (click)="goToPage(1)"
@@ -300,14 +304,14 @@
       [disabled]="actionFormGroup.invalid"
       (click)="clickLink()"
     >
-      {{ "global_submit" | translate }}
+      {{ 'global_submit' | translate }}
     </button>
     <button
       type="button"
       class="btn btn-secondary p-2"
       (click)="modal.close('Save click')"
     >
-      {{ "global_cancel" | translate }}
+      {{ 'global_cancel' | translate }}
     </button>
   </div>
 </ng-template>
