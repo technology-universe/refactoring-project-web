@@ -348,7 +348,11 @@ export class FuncModulePermissionComponent implements OnInit {
           if (this.searchKey) {
             this._loadChildObjClass(this.searchKey);
           }
-          this.mergePermissionToTreeNodeByDomain(
+          this.mergePermissionToTreeNode(
+            this.listObjClass,
+            this.Perm_listPermissionByGroup
+          );
+          this.configDisableField(
             this.listObjClass,
             this.Perm_listPermissionByGroup
           );
@@ -380,11 +384,19 @@ export class FuncModulePermissionComponent implements OnInit {
               return item;
             });
 
-            this.mergePermissionToTreeNodeByDomain(
+            this.mergePermissionToTreeNode(
               this.listObjClass,
               this.Perm_listPermissionByGroup
             );
-            this.mergePermissionToTreeNodeByDomain(
+            this.mergePermissionToTreeNode(
+              this.listChildObjClass,
+              this.Perm_listPermissionByGroup
+            );
+            this.configDisableField(
+              this.listObjClass,
+              this.Perm_listPermissionByGroup
+            );
+            this.configDisableField(
               this.listChildObjClass,
               this.Perm_listPermissionByGroup
             );
@@ -423,11 +435,19 @@ export class FuncModulePermissionComponent implements OnInit {
         let result = rs as ApiReturnModel;
         if (result.code == 0) {
           this.Perm_listPermissionByGroup = result.data as _PermissionModel[];
-          this.mergePermissionToTreeNodeByDomain(
+          this.mergePermissionToTreeNode(
             this.listObjClass,
             this.Perm_listPermissionByGroup
           );
-          this.mergePermissionToTreeNodeByDomain(
+          this.mergePermissionToTreeNode(
+            this.listChildObjClass,
+            this.Perm_listPermissionByGroup
+          );
+          this.configDisableField(
+            this.listObjClass,
+            this.Perm_listPermissionByGroup
+          );
+          this.configDisableField(
             this.listChildObjClass,
             this.Perm_listPermissionByGroup
           );
@@ -455,11 +475,11 @@ export class FuncModulePermissionComponent implements OnInit {
           if (result.code == 0) {
             this.Perm_listPermissionByDomain =
               result.data as _PermissionModel[];
-            this.mergePermissionToTreeNodeByDomain(
+            this.configDisableField(
               this.listObjClass,
               this.Perm_listPermissionByDomain
             );
-            this.mergePermissionToTreeNodeByDomain(
+            this.configDisableField(
               this.listChildObjClass,
               this.Perm_listPermissionByDomain
             );
@@ -554,51 +574,36 @@ export class FuncModulePermissionComponent implements OnInit {
     return result;
   }
 
-  // mergePermissionToTreeNode(listObjClass, listPermission) {
-  //   listObjClass?.forEach((item) => {
-  //     const objClassId = item.id;
-  //     const permission = listPermission?.find(
-  //       (permission) => permission.objClass?.id === objClassId
-  //     );
-  //     Object.assign(item, this._DEFAULT_PERMISSION, permission);
-  //     item.permissionId = item.id;
-  //     item.id = objClassId;
-  //   });
-  // }
-
-  mergePermissionToTreeNodeByDomain(listObjClass, listPermission) {
+  mergePermissionToTreeNode(listObjClass, listPermission) {
     listObjClass?.forEach((item) => {
       const objClassId = item.id;
       const permission = listPermission?.find(
         (permission) => permission.objClass?.id === objClassId
       );
+      Object.assign(item, this._DEFAULT_PERMISSION, permission);
+      item.permissionId = item.id;
+      item.id = objClassId;
+    });
+  }
+
+  configDisableField(listObjClass, listPermission) {
+    listObjClass?.forEach((item) => {
+      const objClassId = item.id;
+      const permission = listPermission?.find(
+        (permission) => permission.objClass?.id === objClassId
+      );
+      const groupType = this.selectedGroupPermission?.type;
       item.disableView =
-        !permission?.[PermissionType.AllowView] &&
-        this.selectedGroupPermission.type === 0;
+        !permission?.[PermissionType.AllowView] && groupType === 0;
       item.disableCreate =
-        !permission?.[PermissionType.AllowCreate] &&
-        this.selectedGroupPermission.type === 0;
+        !permission?.[PermissionType.AllowCreate] && groupType === 0;
       item.disableUpdate =
-        !permission?.[PermissionType.AllowUpdate] &&
-        this.selectedGroupPermission.type === 0;
+        !permission?.[PermissionType.AllowUpdate] && groupType === 0;
       item.disableDelete =
-        !permission?.[PermissionType.AllowDelete] &&
-        this.selectedGroupPermission.type === 0;
+        !permission?.[PermissionType.AllowDelete] && groupType === 0;
     });
     this.treeTable.sort({ field: 'allowView', order: -1 });
   }
-
-  // mergePermissionToTreeNodeByDomainId(listObjClass, listPermission) {
-  //   listObjClass?.forEach((item) => {
-  //     const objClassId = item.id;
-  //     const permission = listPermission?.find(
-  //       (permission) => permission.objClass?.id === objClassId
-  //     );
-  //     Object.assign(item, this._DEFAULT_PERMISSION, permission);
-  //     item.permissionId = item.id;
-  //     item.id = objClassId;
-  //   });
-  // }
 
   isCheckAllPermission(
     permissionType: PermissionType,
