@@ -1441,7 +1441,7 @@ export class MainComponent implements AfterViewInit {
       if (this._layerlist.getSelectedLayers().length > 0) {
         this._layerlist.toggleAllLayer(this._layerlist.listLayers, false);
       }
-      this._editorWidgetComponent.open();
+      this._editorWidgetComponent.open(this.sortedListLayers);
       this.isShowEditorWidget = !this.isShowEditorWidget;
       this.closeOtherWidgets("editor-widget");
     }
@@ -1482,16 +1482,16 @@ export class MainComponent implements AfterViewInit {
 
         // Kiểm tra ngoài tỉnh
         if (!wardProperties) {
-          result.error = "editor-widget-add_feature_error";
+          result.error ??= "editor-widget-add_feature_error";
         }
 
         // Kiểm tra điểm/vùng trùng nhau
         const messageError = this.checkIntersectFeature(this.selectedLayerToEditor?.vectorImageLayer?.getSource(), shapeType, coordinate);
         if (messageError) {
-          result.error = messageError;
+          result.error ??= messageError;
         }
 
-        this._editorWidgetComponent.onAddingFeature(result);
+        this._editorWidgetComponent.onAddingFeature(result, result.error);
 
         this._map.removeInteraction(this._drawCreate);
       });

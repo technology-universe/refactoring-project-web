@@ -39,6 +39,7 @@ export class EditorWidgetComponent implements OnInit {
   isContinueAdding: boolean = false;
   addingData: MapClickedModel;
   coordShow: string = '';
+  messageError: string = '';
   apiUrl = environment.MAIN_API_URL;
 
   constructor(public translate: TranslateService, private pubSubService: PubSubService, private layerListService: LayerListService,
@@ -49,28 +50,29 @@ export class EditorWidgetComponent implements OnInit {
     //this.loadData();
   }
 
-  loadData() {
-    try {
-      this.layerListService.getList("name", "asc", "").subscribe(rs => {
-        let result = rs as ApiReturnModel;
-        if (result.code == 0) {
-          this.listLayers = result.data as LayerListModel[];
-        } else {
-          this.toast.error(result.message);
-        }
-      }, error => {
-        this.toast.error(error.message);
-      })
-    } catch (error) {
-      this.toast.error(error.message);
-    }
-  }
+  // loadData() {
+  //   try {
+  //     this.layerListService.getList("name", "asc", "").subscribe(rs => {
+  //       let result = rs as ApiReturnModel;
+  //       if (result.code == 0) {
+  //         this.listLayers = result.data as LayerListModel[];
+  //       } else {
+  //         this.toast.error(result.message);
+  //       }
+  //     }, error => {
+  //       this.toast.error(error.message);
+  //     })
+  //   } catch (error) {
+  //     this.toast.error(error.message);
+  //   }
+  // }
 
-  open() {
+  open(layers: LayerListModel[]) {
     this.isHiddenEditorWidget = false;
     this.isContinueAdding = false;
     this._selectboxWSearch.refresh();
-    this.loadData();
+    this.listLayers = layers;
+    // this.loadData();
     this.selectboxTitle = "search-widget-selectbox_title";
   }
 
@@ -88,9 +90,10 @@ export class EditorWidgetComponent implements OnInit {
     this.pubSubService.onSelectLayerPub(this.selectedLayer);
   }
 
-  onAddingFeature(data: MapClickedModel) {
+  onAddingFeature(data: MapClickedModel, messageError: string) {
     this.isAddingFeature = true;
     this.addingData = data;
+    this.messageError = messageError;
     this.coordShow = this.addingData.shape.coordinates[0] + "," + this.addingData.shape.coordinates[1];
   }
 
@@ -112,7 +115,7 @@ export class EditorWidgetComponent implements OnInit {
   cancelAdd() {
     this.isAddingFeature = false;
     this.addingData = null;
-    this.loadData();
+    // this.loadData();
     this.selectedLayer = null;
     this.onAction.emit({
       type: "cancel"

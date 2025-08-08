@@ -26,11 +26,19 @@
                         {{"editor-widget-add_feature_2" | translate}}
                         <strong>[{{coordShow}}]</strong>
                     </div>
+                    <p *ngIf="messageError" class="error-status mb-0 ml-0">
+                        {{
+                        (messageError | translate).replace(
+                            '{provinceName}',
+                            provinceName
+                        )
+                        }}
+                    </p>
                 </div>
                 <div class="card-footer border-top text-center">
                     <div class="d-flex">
                         <div class="flex-fill">
-                            <button class="btn btn-grp" (click)="submitAdd()" title="{{'global_submit' | translate}}"><em class="mdi mdi-check mdi-18x text-success"></em></button>
+                            <button class="btn btn-grp" [disabled]="messageError" (click)="submitAdd()" title="{{'global_submit' | translate}}"><em class="mdi mdi-check mdi-18x text-success"></em></button>
                         </div>
                         <div class="flex-fill">
                             <button class="btn btn-grp" (click)="refreshAdd()" title="{{'global_refresh' | translate}}"><em class="mdi mdi-refresh mdi-18x text-info"></em></button>
