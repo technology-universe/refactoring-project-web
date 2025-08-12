@@ -39,7 +39,7 @@ export class DetailComponent implements OnInit {
   ) {
     this.activatedRoute.params.subscribe(params => {
       this.dataId = params.id;
-      this.extendedCode = this.currentMenuRoute.replace("/data-management/extended/", "").replace("/detail/" + this.dataId, "");
+      this.extendedCode = this.currentMenuRoute.replace('/industrial-promotion/', '').replace("/detail/" + this.dataId, "");
     })
   }
 
