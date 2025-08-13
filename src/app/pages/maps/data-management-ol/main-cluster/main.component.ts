@@ -137,7 +137,7 @@ export class MainClusterComponent implements AfterViewInit {
   )
     ? Number(environment.DEFAULT_ZOOM_RESOLUTION)
     : 2;
-  private readonly _PROVINCE_NAME = GlobalVariables.provinceName;
+  private readonly _PROVINCE_NAME = GlobalVariables.provinceName();
   private readonly _FUNC_MODULE_CODE = FuncModuleCode.FMITDA;
 
   readonly BASEMAP_TYPE = BasemapType;

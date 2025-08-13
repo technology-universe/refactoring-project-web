@@ -27,7 +27,7 @@ export class EditorWidgetComponent implements OnInit {
 
   scrollbarConfig: PerfectScrollbarConfigInterface = { suppressScrollX: false };
   isHiddenEditorWidget: boolean = true;
-  provinceName = GlobalVariables.provinceName;
+  provinceName = GlobalVariables.provinceName();
 
   selectboxTitle: string = "search-widget-selectbox_title";
   listLayers: LayerListModel[] = [];

@@ -3,13 +3,13 @@ const hostNameOrigin: string = new URL(hostname).origin;
 const arcgisServerHost: string = 'https://vnptbinhduong.vn:6444';
 export const environment = {
   production: false,
-  WEBSITE_TITLE: 'Quản lý Cơ sở dữ liệu ngành Công Thương tỉnh ...',
+  WEBSITE_TITLE: 'Quản lý Cơ sở dữ liệu ngành Công Thương ...',
   PROVINCE_CODE: '94',
   PROVINCE_NAME: 'Bình Dương',
   INFORMATION: {
-    INFO_NAME: 'Sở công thương tỉnh ...',
+    INFO_NAME: 'Sở công thương ...',
     INFO_FOOTER_TITLE: 'Quản lý Cơ sở dữ liệu ngành Công Thương',
-    INFO_ADDRESS: 'Trung tâm Hành chính tỉnh ...',
+    INFO_ADDRESS: 'Trung tâm Hành chính ...',
     INFO_EMAIL: 'soct@dev.gov.vn',
     INFO_PHONE: '(+84) 012 3456789',
     INFO_LOGO: '/assets/images/logo/logo-mini.png',

@@ -13,7 +13,7 @@ import { GlobalVariables } from '@app/core/constant/global-variables';
   styleUrls: ['./handmade.component.scss'],
 })
 export class HandmadeComponent implements OnInit {
-  provinceName = GlobalVariables.provinceName;
+  provinceName = GlobalVariables.provinceName();
   //#region Input, Output
 
   @Input() set inputSelectedLayer(value: LayerListModel) {

@@ -90,7 +90,7 @@ export class MainComponent implements AfterViewInit {
 
   //#region Constant
 
-  private readonly PROVINCE_NAME = GlobalVariables.provinceName;
+  private readonly PROVINCE_NAME = GlobalVariables.provinceName();
   
   private readonly DEFAULT_ZOOM_RESOLUTION = !isNaN(
     Number(environment.DEFAULT_ZOOM_RESOLUTION)

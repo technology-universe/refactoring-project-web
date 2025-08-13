@@ -9,7 +9,7 @@ export class GlobalVariables {
   public static provinceCode: string = decodeURIComponent(
     environment.PROVINCE_CODE
   );
-  public static provinceName: string =
+  public static provinceName = () =>
     CacheAll.getCache(CacheConst.DOMAIN_NAME) ??
     decodeURIComponent(environment.PROVINCE_NAME);
   public static information = {

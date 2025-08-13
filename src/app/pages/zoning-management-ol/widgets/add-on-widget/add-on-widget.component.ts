@@ -36,7 +36,7 @@ export class AddOnWidgetComponent implements AfterViewInit {
   @ViewChild('productInfoModal') modal: any;
   closeResult: string;
   modalReference: NgbModalRef;
-  provinceName = GlobalVariables.provinceName;
+  provinceName = GlobalVariables.provinceName();
   INFORMATION = GlobalVariables.information;
 
   private _isCapturing: boolean = false;

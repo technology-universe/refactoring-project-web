@@ -230,7 +230,7 @@ export class ReportDetailComponent implements OnInit {
   checkTitleArea() {
     if (this.typeLocation == 'ward') {
       this.title =
-        this.title + ' thuộc địa bàn tỉnh ' + GlobalVariables.provinceName;
+        this.title + ' thuộc địa bàn ' + GlobalVariables.provinceName();
       this.checkTitleTime();
     }
     else if (this.typeLocation == '') {
