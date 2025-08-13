@@ -12,12 +12,14 @@ import { IconCreateModalComponent } from './icon/icon-create-modal/icon-create-m
 import { IconSelectModalComponent } from './icon/icon-select-modal/icon-select-modal.component';
 
 @NgModule({
-  declarations: [YearComponent, YearCreateModalComponent, OriginCreateModalComponent, IconComponent, IconCreateModalComponent, IconSelectModalComponent],
-  imports: [
-    CommonModule,
-    SharedModule,
-    ReusedModule,
-    IndicatorsRoutingModule
-  ]
+  declarations: [
+    YearComponent,
+    YearCreateModalComponent,
+    OriginCreateModalComponent,
+    IconComponent,
+    IconCreateModalComponent,
+    IconSelectModalComponent,
+  ],
+  imports: [CommonModule, SharedModule, ReusedModule, IndicatorsRoutingModule],
 })
-export class IndicatorsModule { }
+export class IndicatorsModule {}

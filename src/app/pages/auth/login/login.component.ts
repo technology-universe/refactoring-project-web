@@ -169,6 +169,7 @@ export class LoginComponent implements OnInit {
           const userId = data.user?.id;
           const isFirst = data.user?.isFirst;
           const domainId = data.user?.domainId;
+          const domainName = data.user?.domainName;
           const loginSession = new Date().getTime();
 
           CacheAll.setCookie(CacheConst.USER_ID, userId, 0);
@@ -182,6 +183,7 @@ export class LoginComponent implements OnInit {
           );
           CacheAll.setCookie(CacheConst.IS_FIRST, JSON.stringify(isFirst), 0);
           CacheAll.setCookie(CacheConst.DOMAIN_ID, domainId, 0);
+          CacheAll.setCookie(CacheConst.DOMAIN_NAME, domainName, 0);
           this._getParamByCondition(domainId);
 
           if (data.tokenSSO?.access_token)
@@ -273,6 +275,7 @@ export class LoginComponent implements OnInit {
             this.redirectUrl = SystemRoutingEnum.HOME;
           const data = result.data as LoginSuccessDataModel;
           const domainId = data.user?.domainId;
+          const domainName = data.user?.domainName;
           const userId = data.user?.id;
           const isFirst = data.user?.isFirst;
           const loginSession = new Date().getTime();
@@ -280,6 +283,7 @@ export class LoginComponent implements OnInit {
 
           CacheAll.setCookie(CacheConst.USER_ID, userId, 0);
           CacheAll.setCookie(CacheConst.DOMAIN_ID, domainId, 0);
+          CacheAll.setCookie(CacheConst.DOMAIN_NAME, domainName, 0);
           CacheAll.setCookie(CacheConst.USER_IMAGE, data.user?.avatarUrl, 0);
           CacheAll.setCookie(CacheConst.USER_SESSION, loginSession + '', 0);
           CacheAll.setCookie(CacheConst.USER_TOKEN, data.accessToken, 0);

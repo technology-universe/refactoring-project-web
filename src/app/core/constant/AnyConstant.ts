@@ -21,6 +21,7 @@ export const CacheConst = {
     USER_ID: "user_id",
     USER_AREA: "user_area",
     DOMAIN_ID: "domain_id",
+    DOMAIN_NAME: "domain_name",
     PROVINCE_ID: "province_id",
     USER_IMAGE: "user:image_url",
     USER_SESSION: "user:sessions",
