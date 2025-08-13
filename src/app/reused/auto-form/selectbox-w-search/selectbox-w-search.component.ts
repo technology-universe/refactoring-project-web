@@ -190,9 +190,9 @@ export class SelectboxSingleChoiceSearchComponent implements OnInit {
 
         if (this.required && this.isCreate && this.dropdownData?.length === 1) {
           const value = this.dropdownData[0];
+          if (!this.currentValue) this.onSelect.emit(value);
           this.currentValue =
             value?.[this.field?.valueField] ?? value?.[this.valueField];
-          this.onSelect.emit(value);
         }
 
         const selectedItem = !this.currentValue
