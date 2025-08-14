@@ -59,8 +59,10 @@ export class EntManagementService {
     return this.http.get(url);
   }
 
-  getListEnterpriseUsersBySuperAdmin(permissionGroupId:string){
-    const url = this.systemApiUrl.concat(Constant.SM_ENT_USER_GET_LIST_BY_SUPERADMIN).replace("{permissionGroupId}", permissionGroupId);
+  getListEnterpriseUsersBySuperAdmin(domainId: string, permissionGroupId:string){
+    const url = this.systemApiUrl.concat(Constant.SM_ENT_USER_GET_LIST_BY_SUPERADMIN)
+    .replace("{domainId}", domainId)
+    .replace("{permissionGroupId}", permissionGroupId);
     return this.http.get(url);
   }
 
