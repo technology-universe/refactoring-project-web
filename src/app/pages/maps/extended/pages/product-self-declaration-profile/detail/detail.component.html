@@ -1,0 +1,104 @@
+<div class="content-wrapper">
+  <div class="page-header">
+    <h3 class="page-title text-uppercase">
+      <button
+        class="btn btn-exit"
+        title="{{ 'global_back' | translate }}"
+        (click)="handleBack($event)"
+      >
+        <em class="mdi mdi-keyboard-backspace"></em>
+      </button>
+    </h3>
+    <nav class="breadcrumb-nav" aria-label="breadcrumb">
+      <ol class="breadcrumb">
+        <li class="breadcrumb-item">
+          <a href="javascript:;" class="cursor-disabled">{{
+            'sidebar-menu-data_management' | translate
+          }}</a>
+        </li>
+        <li class="breadcrumb-item" aria-current="page">
+          <a [routerLink]="'/' + ROUTE_EXTEND_ROOT">{{
+            'sidebar-menu-data_management_extended' | translate
+          }}</a>
+        </li>
+        <li
+          class="breadcrumb-item breadcrumb-overflow"
+          title="Hồ sơ tự công bố sản phẩm"
+          aria-current="page"
+        >
+          <a [routerLink]="'/' + ROUTE_EXTEND_ROOT + '/' + objClassCode"
+            >Hồ sơ tự công bố sản phẩm</a
+          >
+        </li>
+        <li class="breadcrumb-item active" aria-current="page">
+          {{ 'global_detail' | translate }}
+        </li>
+      </ol>
+    </nav>
+  </div>
+
+  <div class="card">
+    <div class="card-body">
+      <div class="detail-page">
+        <div class="title">
+          <span>{{ 'global_detail' | translate }}</span>
+        </div>
+        <div class="pr-5 pl-5">
+          <perfect-scrollbar
+            class="scrollView"
+            style="height: calc(100vh - 14rem)"
+            [config]="scrollbarConfig"
+          >
+            <div *ngIf="objFields?.length > 0" class="popup-content">
+              <view-detail-dynamic
+                [objFields]="objFields"
+                [data]="showingData"
+              ></view-detail-dynamic>
+
+              <div class="row popup-row align-items-center">
+                <div class="col-3 p-1 pt-1">
+                  <span class="popup-content-title">
+                    Danh sách sản phẩm tự công bố:
+                  </span>
+                </div>
+                <div class="col-9 p-1">
+                  <p-table
+                    [value]="selfDeclaredProducts"
+                    dataKey="id"
+                    styleClass="p-datatable-sm"
+                    [autoLayout]="true"
+                  >
+                    <ng-template pTemplate="header">
+                      <tr>
+                        <th>Số tự công bố</th>
+                        <th>Tên sản phẩm tự công bố</th>
+                      </tr>
+                    </ng-template>
+                    <ng-template pTemplate="body" let-product>
+                      <tr>
+                        <td>
+                          {{ product.code }}
+                        </td>
+                        <td>
+                          {{ product.name }}
+                        </td>
+                      </tr>
+                    </ng-template>
+                  </p-table>
+                </div>
+              </div>
+            </div>
+          </perfect-scrollbar>
+        </div>
+      </div>
+    </div>
+    <div class="card-footer text-right" style="height: 4rem">
+      <button class="btn btn-secondary p-2 ml-2" (click)="handleBack($event)">
+        <span class="mdi mdi-cancel"></span> {{ 'global_cancel' | translate }}
+      </button>
+    </div>
+  </div>
+</div>
+<view-attach-file-modal
+  [title]="'global_view_attach_file'"
+></view-attach-file-modal>
