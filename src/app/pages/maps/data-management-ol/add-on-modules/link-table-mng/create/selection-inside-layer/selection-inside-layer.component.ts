@@ -1,5 +1,17 @@
-import { Component, AfterViewInit, ViewChild, ElementRef, Output, EventEmitter, Input } from '@angular/core';
-import { ApiReturnModel, MapClickedModel, ShapeModel } from '@shared/models/global.model';
+import {
+  Component,
+  AfterViewInit,
+  ViewChild,
+  ElementRef,
+  Output,
+  EventEmitter,
+  Input,
+} from '@angular/core';
+import {
+  ApiReturnModel,
+  MapClickedModel,
+  ShapeModel,
+} from '@shared/models/global.model';
 import { Map, View } from 'ol';
 import { VectorImage, Tile, Image } from 'ol/layer';
 import TileSource from 'ol/source/Tile';
@@ -11,7 +23,10 @@ import { Point, Polygon } from 'ol/geom';
 import * as StyleConstant from '@app/core/map/constants/style.const';
 import { DrawType } from '@app/core/map/enums/drawType';
 import { LayerListService } from '@app/core/services/layerlist/layerlist.service';
-import { ChildTableModel, LayerListModel } from '@app/shared/models/layerlist.model';
+import {
+  ChildTableModel,
+  LayerListModel,
+} from '@app/shared/models/layerlist.model';
 import { AuthService } from '@app/core/services/auth/auth.service';
 import { ToastrService } from 'ngx-toastr';
 import { Coordinate } from 'ol/coordinate';
@@ -19,19 +34,19 @@ import { TranslateService } from '@ngx-translate/core';
 import { Circle, Fill, Icon, Stroke, Style } from 'ol/style';
 import { IndustrialClusterEnt } from '@app/pages/maps/extended/shared/models/extended-data.model';
 import ImageSource from 'ol/source/Image';
+import { environment } from '@env/environment';
 
 @Component({
   selector: 'selection-inside-layer',
   templateUrl: './selection-inside-layer.component.html',
-  styleUrls: ['./selection-inside-layer.component.scss']
+  styleUrls: ['./selection-inside-layer.component.scss'],
 })
 export class SelectionInsideLayerComponent implements AfterViewInit {
-
   //#region Input, Output
 
   @Input() set fillingInputShape(value: ShapeModel) {
     this._zoomToFeature(value, this._drawCreateLayer);
-  };
+  }
   @Input() existShape: ShapeModel;
   @Input() linkData: ChildTableModel;
   @Input() industrialClusterEntList: IndustrialClusterEnt[] = [];
@@ -43,6 +58,10 @@ export class SelectionInsideLayerComponent implements AfterViewInit {
   //#endregion
 
   //#region Constant
+
+  private readonly DEFAULT_ZOOM = !isNaN(Number(environment.DEFAULT_ZOOM))
+    ? Number(environment.DEFAULT_ZOOM)
+    : 10;
 
   //#endregion
 
@@ -68,7 +87,7 @@ export class SelectionInsideLayerComponent implements AfterViewInit {
 
   //#region Variable (Layer)
 
-  childLayer: LayerListModel = new LayerListModel;
+  childLayer: LayerListModel = new LayerListModel();
 
   //#endregion
 
@@ -81,8 +100,8 @@ export class SelectionInsideLayerComponent implements AfterViewInit {
     private _layerListService: LayerListService,
     private _authService: AuthService,
     private _toastService: ToastrService,
-    private _translateService: TranslateService,
-  ) { }
+    private _translateService: TranslateService
+  ) {}
 
   //#endregion
 
@@ -98,7 +117,10 @@ export class SelectionInsideLayerComponent implements AfterViewInit {
     if (!this.isDetail) {
       this._registryCreateDrawInteraction();
     }
-    this._zoomToParentFeature(this.parent?.parentData, this.parent?.parentLayer);
+    this._zoomToParentFeature(
+      this.parent?.parentData,
+      this.parent?.parentLayer
+    );
     this._zoomToFeature(this.existShape, this._drawExistLayer);
     this._getCurrentObjClass(this.linkData?.code, this.linkData?.subCode);
   }
@@ -112,12 +134,16 @@ export class SelectionInsideLayerComponent implements AfterViewInit {
   }
 
   private _registryMap() {
-    this._map = this._mapService.initDefaultMap(this._mapElementRef, this._view);
+    this._map = this._mapService.initDefaultMap(
+      this._mapElementRef,
+      this._view
+    );
   }
 
   private _registryBaseLayer() {
-    this._mapService.getWMTS(WMTSCapabilities => {
-      this._wardTileLayer = this._mapService.initWardTileLayerByWMTSCapabilities(WMTSCapabilities);
+    this._mapService.getWMTS((WMTSCapabilities) => {
+      this._wardTileLayer =
+        this._mapService.initWardTileLayerByWMTSCapabilities(WMTSCapabilities);
       this._wardVectorImageLayer = this._mapService.initWardVectorImageLayer();
       this._map.addLayer(this._wardTileLayer);
       this._map.addLayer(this._wardVectorImageLayer);
@@ -128,23 +154,42 @@ export class SelectionInsideLayerComponent implements AfterViewInit {
     const parentLayerCode = this.parent?.parentLayer?.codeOnDb;
     if (!parentLayerCode) return;
 
-    const parentTileLayerSource = this._mapService.initTileWMSSourceByCode(parentLayerCode);
-    this._parentTileLayer = this._mapService.initTileLayer(parentTileLayerSource);
+    const parentTileLayerSource =
+      this._mapService.initTileWMSSourceByCode(parentLayerCode);
+    this._parentTileLayer = this._mapService.initTileLayer(
+      parentTileLayerSource
+    );
 
-    const parentVectorImageLayerSource = this._mapService.initVectorSourceByCode(parentLayerCode);
-    this._parentVectorImageLayer = this._mapService.initVectorImageLayer(parentVectorImageLayerSource);
+    const parentVectorImageLayerSource =
+      this._mapService.initVectorSourceByCode(parentLayerCode);
+    this._parentVectorImageLayer = this._mapService.initVectorImageLayer(
+      parentVectorImageLayerSource
+    );
 
     this._map.addLayer(this._parentTileLayer);
     this._map.addLayer(this._parentVectorImageLayer);
   }
 
   private _registryFunctionLayer() {
-    this._drawCreateLayer = this._mapService.initVectorLayer(new VectorSource(), StyleConstant.DEFAULT_DRAW_LAYER_STYLE);
-    this._drawExistParentLayer = this._mapService.initVectorLayer(new VectorSource(), StyleConstant.DEFAULT_DRAW_EXIST_LAYER_STYLE);
-    this._drawExistLayer = this._mapService.initVectorLayer(new VectorSource(), StyleConstant.DEFAULT_DRAW_EXIST_LAYER_STYLE);
-    this._singleSelectedLayer = this._mapService.initVectorLayer(new VectorSource());
-    this._singleHighlightSelectedLayer = this._mapService.initVectorLayer(new VectorSource());
-    
+    this._drawCreateLayer = this._mapService.initVectorLayer(
+      new VectorSource(),
+      StyleConstant.DEFAULT_DRAW_LAYER_STYLE
+    );
+    this._drawExistParentLayer = this._mapService.initVectorLayer(
+      new VectorSource(),
+      StyleConstant.DEFAULT_DRAW_EXIST_LAYER_STYLE
+    );
+    this._drawExistLayer = this._mapService.initVectorLayer(
+      new VectorSource(),
+      StyleConstant.DEFAULT_DRAW_EXIST_LAYER_STYLE
+    );
+    this._singleSelectedLayer = this._mapService.initVectorLayer(
+      new VectorSource()
+    );
+    this._singleHighlightSelectedLayer = this._mapService.initVectorLayer(
+      new VectorSource()
+    );
+
     // this._drawCreateLayer.unset('maxResolution');
     // this._drawExistParentLayer.unset('maxResolution');
     // this._drawExistLayer.unset('maxResolution');
@@ -158,21 +203,27 @@ export class SelectionInsideLayerComponent implements AfterViewInit {
 
   private _registryFunctionLayerEvent() {
     const drawCreateSource = this._drawCreateLayer.getSource();
-    drawCreateSource.on('addfeature', event => {
+    drawCreateSource.on('addfeature', (event) => {
       const feature = event.feature;
       const geometry = feature.getGeometry();
       const point = geometry as Point;
       const coordinate = point.getCoordinates();
       const wardVectorImageSource = this._wardVectorImageLayer.getSource();
       const parentVectorImageSource = this._parentVectorImageLayer.getSource();
-      const wardProperties = this._mapService.getWardPropertiesFeature(wardVectorImageSource, coordinate);
-      const parentProperties = this._mapService.getWardPropertiesFeature(parentVectorImageSource, coordinate);
+      const wardProperties = this._mapService.getWardPropertiesFeature(
+        wardVectorImageSource,
+        coordinate
+      );
+      const parentProperties = this._mapService.getWardPropertiesFeature(
+        parentVectorImageSource,
+        coordinate
+      );
 
       const result: MapClickedModel = {
         ward: wardProperties,
         shape: {
           type: DrawType.Point,
-          coordinates: coordinate
+          coordinates: coordinate,
         },
       };
 
@@ -180,24 +231,31 @@ export class SelectionInsideLayerComponent implements AfterViewInit {
 
       // Kiểm tra ngoài tỉnh
       if (!wardProperties) {
-        error = this._translateService.instant("editor-widget-add_feature_error");
+        error = this._translateService.instant(
+          'editor-widget-add_feature_error'
+        );
       }
 
       // Kiểm tra ngoài cụm công nghiệp
       if (parentProperties?.code !== this.parent?.parentData?.code) {
-        error = this._translateService.instant("editor-widget-add_feature_error-outside_layer") + " " + this.parent?.parentData?.name;
+        error =
+          this._translateService.instant(
+            'editor-widget-add_feature_error-outside_layer'
+          ) +
+          ' ' +
+          this.parent?.parentData?.name;
       }
 
       // Hạn chế số lượng Feature tối đa của lớp drawCreateLayer là 1
       const features = drawCreateSource.getFeatures();
       if (features?.length) {
         if (!error) {
-          features.forEach(element => {
+          features.forEach((element) => {
             if (element === feature) return;
             drawCreateSource.removeFeature(element);
           });
         } else {
-          features.forEach(element => {
+          features.forEach((element) => {
             if (element === feature) drawCreateSource.removeFeature(element);
           });
           this._toastService.warning(error);
@@ -210,12 +268,12 @@ export class SelectionInsideLayerComponent implements AfterViewInit {
     });
 
     const drawExistSource = this._drawExistLayer.getSource();
-    drawExistSource.on('addfeature', event => {
+    drawExistSource.on('addfeature', (event) => {
       const feature = event.feature;
       // Hạn chế số lượng Feature tối đa của lớp drawExistLayer là 1
       const features = drawExistSource.getFeatures();
       if (features?.length > 1) {
-        features.forEach(element => {
+        features.forEach((element) => {
           if (element === feature) return;
           drawExistSource.removeFeature(element);
         });
@@ -223,12 +281,12 @@ export class SelectionInsideLayerComponent implements AfterViewInit {
     });
 
     const drawExistParentSource = this._drawExistParentLayer.getSource();
-    drawExistParentSource.on('addfeature', event => {
+    drawExistParentSource.on('addfeature', (event) => {
       const feature = event.feature;
       // Hạn chế số lượng Feature tối đa của lớp drawExistLayer là 1
       const features = drawExistParentSource.getFeatures();
       if (features?.length > 1) {
-        features.forEach(element => {
+        features.forEach((element) => {
           if (element === feature) return;
           drawExistParentSource.removeFeature(element);
         });
@@ -239,14 +297,17 @@ export class SelectionInsideLayerComponent implements AfterViewInit {
   private _registryCreateDrawInteraction() {
     const drawSource = this._drawCreateLayer.getSource();
     const shapeType = DrawType.Point;
-    this._drawCreate = this._mapService.initDrawInteraction(drawSource, shapeType);
+    this._drawCreate = this._mapService.initDrawInteraction(
+      drawSource,
+      shapeType
+    );
     this._map.addInteraction(this._drawCreate);
   }
 
   //#endregion
 
   private _registryFeature(data: ShapeModel, layer: LayerListModel) {
-    if(!data || !layer) return
+    if (!data || !layer) return;
     const singleSelectedLayerSource = this._singleSelectedLayer.getSource();
     if (!singleSelectedLayerSource) return;
 
@@ -256,18 +317,21 @@ export class SelectionInsideLayerComponent implements AfterViewInit {
 
     const geometry = new Point(coordinates);
     const singleSelectedFeature = this._mapService.initFeature(geometry);
-    singleSelectedFeature.setStyle(new Style({
-      image: new Icon({
-        src: layer.iconUrl,
-        scale: 0.085,
-      }),
-    }));
+    singleSelectedFeature.setStyle(
+      new Style({
+        image: new Icon({
+          src: layer.iconUrl,
+          scale: 0.085,
+        }),
+      })
+    );
     singleSelectedLayerSource.addFeature(singleSelectedFeature);
   }
 
-  private _hightlightFeature(data: ShapeModel, layer: LayerListModel){
-    if(!data || !layer) return
-    const singleHighlightLayerSource = this._singleHighlightSelectedLayer.getSource();
+  private _hightlightFeature(data: ShapeModel, layer: LayerListModel) {
+    if (!data || !layer) return;
+    const singleHighlightLayerSource =
+      this._singleHighlightSelectedLayer.getSource();
     if (!singleHighlightLayerSource) return;
 
     const coordinatesStringArr = data.coordinates.map(Number);
@@ -281,7 +345,7 @@ export class SelectionInsideLayerComponent implements AfterViewInit {
         src: layer.iconUrl,
         scale: 0.08,
       }),
-      zIndex:1000
+      zIndex: 1000,
     });
 
     // Create a border style (circle or regular polygon)
@@ -304,12 +368,12 @@ export class SelectionInsideLayerComponent implements AfterViewInit {
   //#endregion
 
   //#region Event
-  showIndClusEntList(){
-    if(this.existShape){
-      this._hightlightFeature(this.existShape, this.childLayer)
+  showIndClusEntList() {
+    if (this.existShape) {
+      this._hightlightFeature(this.existShape, this.childLayer);
     }
-    for(const item of this.industrialClusterEntList){
-      this._registryFeature(item.shape,this.childLayer);
+    for (const item of this.industrialClusterEntList) {
+      this._registryFeature(item.shape, this.childLayer);
     }
   }
   //#endregion
@@ -317,27 +381,36 @@ export class SelectionInsideLayerComponent implements AfterViewInit {
   //#region Data
 
   private _getCurrentObjClass(layerCode, layerSubCode) {
-    this._layerListService.getObjClassByCodeAndSubCode(layerCode, layerSubCode).subscribe(rs => {
-      let result = rs as ApiReturnModel;
-      if (result.code == 0) {
-        let data = result.data as LayerListModel[];
-        for (let oc of data) {
-          if (oc.code.toLowerCase() === layerCode.toLowerCase()) {
-            this.childLayer = oc;
+    this._layerListService
+      .getObjClassByCodeAndSubCode(layerCode, layerSubCode)
+      .subscribe(
+        (rs) => {
+          let result = rs as ApiReturnModel;
+          if (result.code == 0) {
+            let data = result.data as LayerListModel[];
+            for (let oc of data) {
+              if (oc.code.toLowerCase() === layerCode.toLowerCase()) {
+                this.childLayer = oc;
 
-            // Check IndustrialClusterEnt
-            if(this.parent && this.childLayer.code.toLowerCase() == 'industrialclusterent'){
-              this.showIndClusEntList();
+                // Check IndustrialClusterEnt
+                if (
+                  this.parent &&
+                  this.childLayer.code.toLowerCase() == 'industrialclusterent'
+                ) {
+                  this.showIndClusEntList();
+                }
+                break;
+              }
             }
-            break;
+          } else {
+            if (!this._authService.checkInvalidResponse(result))
+              this._toastService.error(result.message);
           }
+        },
+        (error) => {
+          this._toastService.error(error.message);
         }
-      } else {
-        if (!this._authService.checkInvalidResponse(result)) this._toastService.error(result.message);
-      }
-    }, error => {
-      this._toastService.error(error.message);
-    })
+      );
   }
 
   //#endregion
@@ -354,12 +427,13 @@ export class SelectionInsideLayerComponent implements AfterViewInit {
     const feature = this._mapService.initFeature(point);
     if (!feature) return;
 
-    if(this.linkData?.code.toLowerCase() != 'industrialclusterent'){
+    if (this.linkData?.code.toLowerCase() != 'industrialclusterent') {
       drawCreateSource.addFeature(feature);
     }
 
     const maxResolution = layer.getMaxResolution();
-    const zoom = this._view.getZoomForResolution(maxResolution);
+    // const zoom = this._view.getZoomForResolution(maxResolution);
+    const zoom = this.DEFAULT_ZOOM;
     this._mapService.goTo(this._view, shape.coordinates, Math.ceil(zoom) + 2);
   }
 
@@ -371,19 +445,21 @@ export class SelectionInsideLayerComponent implements AfterViewInit {
     const dataId = data.id;
     const source = layer.vectorImageLayer.getSource();
     if (!dataId || !source) return;
-    
+
     const features = source.getFeatures();
     if (!features?.length) return;
 
-    const feature = features.find(element => element.get('Id') === dataId);
+    const feature = features.find((element) => element.get('Id') === dataId);
     if (!feature) return;
     const geometry = feature.getGeometry();
-    const coordinates = this._mapService.getCenterCoordinateOfPolygon(geometry as Polygon);
+    const coordinates = this._mapService.getCenterCoordinateOfPolygon(
+      geometry as Polygon
+    );
     const maxResolution = layer?.vectorImageLayer?.getMaxResolution();
-    const zoom = this._view.getZoomForResolution(maxResolution);
+    // const zoom = this._view.getZoomForResolution(maxResolution);
+    const zoom = this.DEFAULT_ZOOM;
     this._mapService.goTo(this._view, coordinates, Math.ceil(zoom) + 2);
   }
 
   //#endregion
-
 }
