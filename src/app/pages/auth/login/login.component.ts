@@ -359,6 +359,7 @@ export class LoginComponent implements OnInit {
         const value = JSON.parse(data.value);
         CacheAll.setCookie(CacheConst.PROVINCE_ID, value.provinceId, 0);
         CacheAll.setCookie(CacheConst.USER_AREA, data.value, 0);
+        CacheAll.setCookie(CacheConst.BOUNDARY_PARAMS, data.value, 0);
       });
   }
 
