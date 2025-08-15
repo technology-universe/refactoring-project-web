@@ -141,6 +141,14 @@ const routes: Routes = [
       ).then((m) => m.ICEModule),
   },
   {
+    path: 'ProductSelfDeclarationProfile',
+    canLoad: [AuthGuard],
+    loadChildren: () =>
+      import(
+        './pages/product-self-declaration-profile/product-self-declaration-profile.module'
+      ).then((m) => m.ProductSelfDeclarationProfileModule),
+  },
+  {
     path: 'dynamic-form',
     canLoad: [AuthGuard],
     loadChildren: () =>

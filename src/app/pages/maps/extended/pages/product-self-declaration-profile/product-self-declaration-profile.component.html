@@ -1,0 +1,226 @@
+<div class="content-wrapper">
+  <div class="page-header">
+    <h3 class="page-title text-uppercase">
+      <button
+        class="btn btn-exit"
+        title="{{ 'global_back' | translate }}"
+        (click)="handleBack($event)"
+      >
+        <em class="mdi mdi-keyboard-backspace"></em>
+      </button>
+      {{ objClass?.name }}
+    </h3>
+    <nav class="breadcrumb-nav" aria-label="breadcrumb">
+      <ol class="breadcrumb">
+        <li class="breadcrumb-item">
+          <a href="javascript:;" class="cursor-disabled">{{
+            'sidebar-menu-data_management' | translate
+          }}</a>
+        </li>
+        <li class="breadcrumb-item" aria-current="page">
+          <a [routerLink]="'/' + ROUTE_EXTEND_ROOT">{{
+            'sidebar-menu-data_management_extended' | translate
+          }}</a>
+        </li>
+        <li
+          class="breadcrumb-item active breadcrumb-overflow"
+          title="{{ objClass?.name }}"
+          aria-current="page"
+        >
+          {{ objClass?.name }}
+        </li>
+      </ol>
+    </nav>
+  </div>
+  <div class="card full-height">
+    <div class="card-body">
+      <div class="row">
+        <div class="col-12 pt-0 pb-0">
+          <p-dropdown
+            [options]="years"
+            [(ngModel)]="year"
+            (ngModelChange)="handleChangeYear($event)"
+            placeholder="{{
+              'statistic-range_by_time-year_selectbox_title' | translate
+            }}"
+            [filter]="true"
+            [showClear]="year"
+            [style]="{ width: '170px' }"
+          ></p-dropdown>
+          <div class="group-right-items row">
+            <form class="app-search mr-2">
+              <searchbox
+                [id]="'searchformId'"
+                [value]="searchKey"
+                (onSearch)="handleSearch($event)"
+              ></searchbox>
+            </form>
+            <button
+              class="btn btn-primary"
+              *ngIf="checkPermission(objClass, _permissionCreateType)"
+              (click)="handleGoToCreatePage()"
+            >
+              <em class="mdi mdi-plus"></em> {{ 'global_create' | translate }}
+            </button>
+            <app-import-extended
+              [objClassCode]="objClassCode"
+              [moduleUrl]="environment.ITD_API_URL"
+              (onImportComplete)="handleImportComplete()"
+              [searchKey]="searchKey"
+            ></app-import-extended>
+          </div>
+        </div>
+      </div>
+      <div class="row mt-4">
+        <div class="col-12 text-right">
+          <span class="badge---badge-success"
+            ><strong class="font-8"
+              >{{ 'global_amount' | translate }} : {{ totalData }}</strong
+            ></span
+          >
+        </div>
+        <div class="col-12 pt-0 pb-0">
+          <div class="table-responsive">
+            <perfect-scrollbar
+              [config]="scrollbarConfig"
+              style="height: calc(100vh - 280px)"
+              *ngIf="totalData > 0"
+            >
+              <table class="table table-hover fixed-width">
+                <thead class="table-light header-table-fix">
+                  <tr class="text-center">
+                    <th class="action-col middle-vertical" rowspan="2">
+                      {{ 'global_action' | translate }}
+                    </th>
+                    <th
+                      *ngFor="let objField of objFields | removeGuidField"
+                      class="middle-vertical"
+                      rowspan="2"
+                    >
+                      {{ objField.name }}
+                    </th>
+                    <th colspan="2">Danh sách sản phẩm tự công bố</th>
+                  </tr>
+                  <tr class="text-center">
+                    <th class="text-center">Số tự công bố</th>
+                    <th class="text-center">Tên sản phẩm tự công bố</th>
+                  </tr>
+                </thead>
+                <tbody *ngIf="showingData.length > 0">
+                  <ng-container *ngFor="let data of showingData">
+                    <tr class="text-center">
+                      <td
+                        class="text-center"
+                        [rowSpan]="
+                          (data.selfDeclaredProducts?.length
+                            ? data.selfDeclaredProducts?.length
+                            : 1) + 1
+                        "
+                      >
+                        <button
+                          class="btn btn-action"
+                          *ngIf="checkPermission(objClass, _permissionViewType)"
+                          title="{{ 'global_detail' | translate }}"
+                          (click)="handleGoToDetailPage(data.id)"
+                        >
+                          <span class="mdi mdi-eye text-success"></span>
+                        </button>
+                        <button
+                          class="btn btn-action"
+                          *ngIf="
+                            checkPermission(objClass, _permissionUpdateType)
+                          "
+                          title="{{ 'global_edit' | translate }}"
+                          (click)="handleGoToEditPage(data.id)"
+                        >
+                          <span class="mdi mdi-pencil text-primary"></span>
+                        </button>
+                        <button
+                          class="btn btn-action"
+                          *ngIf="
+                            checkPermission(objClass, _permissionDeleteType)
+                          "
+                          title="{{ 'global_delete' | translate }}"
+                          (click)="handleOpenDeleteModal(data.id)"
+                        >
+                          <span class="mdi mdi-delete text-danger"></span>
+                        </button>
+                      </td>
+                      <td
+                        *ngFor="let objField of objFields | removeGuidField"
+                        [rowSpan]="
+                          (data.selfDeclaredProducts?.length
+                            ? data.selfDeclaredProducts?.length
+                            : 1) + 1
+                        "
+                      >
+                        <app-content-view
+                          [objField]="objField"
+                          [data]="data"
+                        ></app-content-view>
+                      </td>
+                    </tr>
+
+                    <ng-container *ngIf="!data.selfDeclaredProducts?.length">
+                      <tr class="text-center">
+                        <td
+                          colspan="2"
+                          class="text-truncate text-gray text-small"
+                        >
+                          <em>{{ 'global_no-infor' | translate }}</em>
+                        </td>
+                      </tr>
+                    </ng-container>
+                    <ng-container *ngIf="data.selfDeclaredProducts?.length > 0">
+                      <tr *ngFor="let products of data.selfDeclaredProducts">
+                        <td>{{ products.code }}</td>
+                        <td>{{ products.name }}</td>
+                      </tr>
+                    </ng-container>
+                  </ng-container>
+                </tbody>
+              </table>
+            </perfect-scrollbar>
+            <div class="mt-2" *ngIf="totalData == 0">
+              <em class="not-found-content">{{
+                'global_not-found' | translate
+              }}</em>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="card-footer">
+      <div class="mt-2" *ngIf="totalData > 0">
+        <ngb-pagination
+          [(page)]="page"
+          (pageChange)="handleChangePage($event)"
+          [pageSize]="pageSize"
+          [collectionSize]="totalData"
+          [boundaryLinks]="true"
+          [maxSize]="5"
+          [rotate]="true"
+          [ellipses]="false"
+          aria-label="Default pagination"
+          class="pt-3 pagination-rounded d-flex justify-content-end"
+        >
+        </ngb-pagination>
+      </div>
+    </div>
+  </div>
+</div>
+<confirm-modal
+  (onClick)="handleSubmitDelete($event)"
+  [title]="title"
+  [content]="subTitle"
+  [type]="modalType"
+></confirm-modal>
+
+<!-- <file-upload-modal
+  [fileTypeCode]="fileTypeCode"
+  [files]="fileUpload"
+  [fileData]="fileUploaded"
+  (submit)="handleSubmitUploadFile($event)"
+></file-upload-modal>
+
+<import-result-modal></import-result-modal> -->
