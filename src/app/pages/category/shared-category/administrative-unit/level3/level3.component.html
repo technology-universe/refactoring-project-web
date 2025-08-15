@@ -23,31 +23,10 @@
                     style="font-weight: bold; padding-right: 13px; line-height: 34px; ">{{'category-province' |
                     translate}}:</label>
                 <div>
-                    <!-- <select id="se-option" [(ngModel)]="provinceValue" (change)="getWardByProvinceId($event.target.value)"
-                        class="custom-select">
-                        <option value="" disabled selected>{{'category-level-1-select' | translate}}</option>
-                        <option *ngFor="let province of listProvince" [value]="province.id"> {{province.name}}
-                        </option>
-                    </select> -->
                     <p-dropdown [options]="listProvince" optionLabel="name" optionValue="id" placeholder="{{'category-level-1-select' | translate}}" [(ngModel)]="provinceValue" (ngModelChange)="getWardByProvinceId($event)" [filter]="true"></p-dropdown>
                 </div>
             </div>
         </div>
-        <!-- <div class="col-6">
-            <div class="row">
-                <label for="se-option"
-                    style="font-weight: bold; padding-right: 28px; line-height: 34px; ">{{'category-district' |
-                    translate}}:</label>
-                <div>
-                    <select id="se-option" [(ngModel)]='opSelect' (change)="getWard($event.target.value)"
-                        class="custom-select">
-                        <option value="" disabled selected>{{'category-level-2-select' | translate}}</option>
-                        <option *ngFor="let district of listDistrict" [value]="district.code">{{district.name}}</option>
-                        <option value="width" hidden>{{'category-level-1-select' | translate}}</option>
-                    </select>
-                </div>
-            </div>
-        </div> -->
     </div>
     <div class="col-12 text-right">
         <span class="badge---badge-success"><strong class="font-8">{{'global_amount' | translate }} : {{listWard.length}}</strong></span>

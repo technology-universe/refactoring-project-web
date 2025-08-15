@@ -70,7 +70,7 @@ export class CreateComponent implements OnInit {
             id: new FormControl(''),
             code: new FormControl('', [Validators.required]),
             name: new FormControl('', [Validators.required]),
-            type: new FormControl('', [Validators.required]),
+            type: new FormControl(undefined, [Validators.required]),
             parentText: new FormControl(''),
         });
         this.checkUrl();
@@ -121,7 +121,7 @@ export class CreateComponent implements OnInit {
                     "id": this.commodityMarketDetail.id,
                     "code": this.commodityMarketDetail.code,
                     "name": this.commodityMarketDetail.name,
-                    "type": this.commodityMarketDetail.type ? this.commodityMarketDetail.type.code : '',
+                    "type": this.commodityMarketDetail.type ?? null,
                     "parentText": this.commodityMarketDetail.parent == null ? "" : (this.commodityMarketDetail.parent.name),
                 });
                 this.parentId = this.commodityMarketDetail.parent == null ? '' : this.commodityMarketDetail.parent.id
@@ -149,9 +149,7 @@ export class CreateComponent implements OnInit {
                 "parent": {
                     "id": this.parentId == '' ? null : this.parentId
                 },
-                "type": {
-                    "code": data.type ? data.type : null
-                }
+                "type": data.type
             }
             this.commodityMarketSvc.create(reqObjectData).subscribe(rs => {
                 let result = rs as ApiReturnModel;
@@ -173,9 +171,7 @@ export class CreateComponent implements OnInit {
                 "parent": {
                     "id": this.parentId == '' ? null : this.parentId
                 },
-                "type": {
-                    "code": data.type ? data.type : null
-                }
+                "type": data.type
             }
             this.commodityMarketSvc.update(reqObjectData).subscribe(rs => {
                 let result = rs as ApiReturnModel;

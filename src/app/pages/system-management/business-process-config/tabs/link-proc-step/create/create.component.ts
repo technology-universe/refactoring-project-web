@@ -70,7 +70,9 @@ export class CreateComponent implements OnInit {
           id: this.isCreateModal ? this.getUuid() : this.editData.id,
           name: name,
           source: source,
-          target: target
+          sourceNew: { id: source },
+          target: target,
+          targetNew: { id: target },
         }
       }
       this.onClick.emit(returnData);

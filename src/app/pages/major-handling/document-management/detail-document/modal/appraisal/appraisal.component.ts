@@ -1,27 +1,40 @@
-import { Component, EventEmitter, Input, OnInit, Output, ViewChild } from '@angular/core';
+import {
+  Component,
+  EventEmitter,
+  Input,
+  OnInit,
+  Output,
+  ViewChild,
+} from '@angular/core';
 import { AuthService } from '@app/core/services/auth/auth.service';
-import { admstrProcedCriteria, AppraisalResult } from '@app/pages/major-handling/shared/models/document.model';
+import {
+  admstrProcedCriteria,
+  AppraisalResult,
+} from '@app/pages/major-handling/shared/models/document.model';
 import { DocumentService } from '@app/pages/major-handling/shared/services/document.service';
 import { ApiReturnModel } from '@app/shared/models/global.model';
-import { ModalDismissReasons, NgbModal, NgbModalRef } from '@ng-bootstrap/ng-bootstrap';
+import {
+  ModalDismissReasons,
+  NgbModal,
+  NgbModalRef,
+} from '@ng-bootstrap/ng-bootstrap';
 import { TranslateService } from '@ngx-translate/core';
 import { ToastrService } from 'ngx-toastr';
 
 @Component({
   selector: 'appraisal',
   templateUrl: './appraisal.component.html',
-  styleUrls: ['./appraisal.component.scss']
+  styleUrls: ['./appraisal.component.scss'],
 })
 export class AppraisalComponent implements OnInit {
-
   @ViewChild('appraisal') appraisal: any;
   @Output() submit = new EventEmitter<any>();
   cri: any;
   resultAppraisal: AppraisalResult[] = [];
-  selectResultAppraisal: string = '';
+  selectResultAppraisal: AppraisalResult;
   closeResult: string;
   modalReference: NgbModalRef;
-  content: string = "";
+  content: string = '';
   idAppraisal: string = '';
   validText: boolean = false;
   @Input() size: string;
@@ -39,86 +52,91 @@ export class AppraisalComponent implements OnInit {
   }
 
   ngOnInit(): void {
-    this.getListAppraisalResult()
-
+    this.getListAppraisalResult();
   }
   getListAppraisalResult() {
-    this.documentService.getListAppraisalResult().subscribe(rs => {
-      let result = rs as ApiReturnModel;
-      if (result.code == 0) {
-        this.resultAppraisal = result.data;
-      } else {
-        if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
+    this.documentService.getListAppraisalResult().subscribe(
+      (rs) => {
+        let result = rs as ApiReturnModel;
+        if (result.code == 0) {
+          this.resultAppraisal = result.data;
+        } else {
+          if (!this.authService.checkInvalidResponse(result))
+            this.toast.error(result.message);
+        }
+      },
+      (error) => {
+        this.toast.error(error.message);
       }
-    }, error => {
-      this.toast.error(error.message);
-
-    })
+    );
   }
 
-  onChangeResult(e) {
-    this.selectResultAppraisal = e.target.value;
-  }
   onModelChangeForm(e) {
-    let pattern = new RegExp(/^[0-9a-zA-Z_ÀÁÂÃÈÉÊÌÍÒÓÔÕÙÚĂĐĨŨƠàáâãèéêìíòóôõùúăđĩũơƯĂẠẢẤẦẨẪẬẮẰẲẴẶẸẺẼỀỀỂẾưăạảấầẩẫậắằẳẵặẹẻẽềềểếỄỆỈỊỌỎỐỒỔỖỘỚỜỞỠỢỤỦỨỪễệỉịọỏốồổỗộớờởỡợụủứừỬỮỰỲỴÝỶỸửữựỳỵýỷỹ&\s;,.\/\-_'\()]+$/);
-    if (e != "") {
+    let pattern = new RegExp(
+      /^[0-9a-zA-Z_ÀÁÂÃÈÉÊÌÍÒÓÔÕÙÚĂĐĨŨƠàáâãèéêìíòóôõùúăđĩũơƯĂẠẢẤẦẨẪẬẮẰẲẴẶẸẺẼỀỀỂẾưăạảấầẩẫậắằẳẵặẹẻẽềềểếỄỆỈỊỌỎỐỒỔỖỘỚỜỞỠỢỤỦỨỪễệỉịọỏốồổỗộớờởỡợụủứừỬỮỰỲỴÝỶỸửữựỳỵýỷỹ&\s;,.\/\-_'\()]+$/
+    );
+    if (e != '') {
       let valid = pattern.test(e);
       if (!valid) {
         this.validText = true;
-        return
+        return;
       }
       if (valid) {
         this.validText = false;
-        return
+        return;
       }
     }
   }
   clickLink() {
-    let pattern = new RegExp(/^[0-9a-zA-Z_ÀÁÂÃÈÉÊÌÍÒÓÔÕÙÚĂĐĨŨƠàáâãèéêìíòóôõùúăđĩũơƯĂẠẢẤẦẨẪẬẮẰẲẴẶẸẺẼỀỀỂẾưăạảấầẩẫậắằẳẵặẹẻẽềềểếỄỆỈỊỌỎỐỒỔỖỘỚỜỞỠỢỤỦỨỪễệỉịọỏốồổỗộớờởỡợụủứừỬỮỰỲỴÝỶỸửữựỳỵýỷỹ&\s;,.\/\-_'\()]+$/);
-    if (this.content != "") {
+    let pattern = new RegExp(
+      /^[0-9a-zA-Z_ÀÁÂÃÈÉÊÌÍÒÓÔÕÙÚĂĐĨŨƠàáâãèéêìíòóôõùúăđĩũơƯĂẠẢẤẦẨẪẬẮẰẲẴẶẸẺẼỀỀỂẾưăạảấầẩẫậắằẳẵặẹẻẽềềểếỄỆỈỊỌỎỐỒỔỖỘỚỜỞỠỢỤỦỨỪễệỉịọỏốồổỗộớờởỡợụủứừỬỮỰỲỴÝỶỸửữựỳỵýỷỹ&\s;,.\/\-_'\()]+$/
+    );
+    if (this.content != '') {
       let valid = pattern.test(this.content);
       if (!valid) {
         this.validText = true;
-        return
+        return;
       }
     }
     let data = {
       body: {
-        result: { code: this.selectResultAppraisal },
+        result: this.selectResultAppraisal,
         content: this.content,
-        criteria: { id: this.cri?.id }
+        criteria: { id: this.cri?.id },
       },
-      id: this.idAppraisal
-    }
-    this.submit.emit(data)
+      id: this.idAppraisal,
+    };
+    this.submit.emit(data);
   }
 
   open(data: admstrProcedCriteria) {
     if (data.mapDoc != null) {
       this.content = data?.mapDoc?.content ? data?.mapDoc?.content : '';
-      this.selectResultAppraisal = data.mapDoc.result.code;
+      this.selectResultAppraisal = this.resultAppraisal.find(
+        (item) => item.id === data.mapDoc.result?.['id']
+      );
       this.cri = data.mapDoc.criteria;
-      this.idAppraisal = data.mapDoc.id
-    }
-    else {
-      this.content = "";
+      this.idAppraisal = data.mapDoc.id;
+    } else {
+      this.content = '';
       this.idAppraisal = '';
-      this.selectResultAppraisal = "";
+      this.selectResultAppraisal = undefined;
       this.cri = data.criteria;
     }
-
-
 
     this.modalReference = this.modalService.open(this.appraisal, {
       ariaLabelledBy: 'modal-basic-title',
       centered: false,
-      size: this.size
+      size: this.size,
     });
-    this.modalReference.result.then((result) => {
-      this.closeResult = `Closed with: ${result}`;
-    }, (reason) => {
-      this.closeResult = `Dismissed ${this.getDismissReason(reason)}`;
-    });
+    this.modalReference.result.then(
+      (result) => {
+        this.closeResult = `Closed with: ${result}`;
+      },
+      (reason) => {
+        this.closeResult = `Dismissed ${this.getDismissReason(reason)}`;
+      }
+    );
   }
 
   private getDismissReason(reason: any): string {
@@ -134,11 +152,4 @@ export class AppraisalComponent implements OnInit {
   close() {
     this.modalReference.close();
   }
-  isDisabled() {
-    if (this.selectResultAppraisal == '') {
-      return true;
-    }
-    return false
-  }
-
 }

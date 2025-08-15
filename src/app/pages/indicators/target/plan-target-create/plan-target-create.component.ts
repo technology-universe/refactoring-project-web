@@ -271,15 +271,19 @@ export class PlanTargetCreateComponent implements OnInit {
 					"order": "1000",
 
 					"valueUnitId": data.valueUnitId,
+					"valueUnit": { id: data.valueUnitId },
 					"valueTarget": data.valueTarget,
 					"valueForecast": data.valueForecast,
 
 					"amountUnitId": data.amountUnitId,
+					"amountUnit": { id: data.amountUnitId },
 					"amountTarget": data.amountTarget,
 					"amountForecast": data.amountForecast,
 
 					"iconId": data.iconId,
-					"parentId": data.parentId				}
+					"icon": { id: data.iconId },
+					"parentId": data.parentId
+				}
 
 				this.planTargetService.create(reqObjectData).subscribe(rs => {
 					let result = rs as ApiReturnModel;
@@ -298,6 +302,9 @@ export class PlanTargetCreateComponent implements OnInit {
 				// Cập nhật
 				try {
 					data.reportId = null;
+					data['valueUnit'] = { id: data.valueUnitId } as any;
+					data['amountUnit'] = { id: data.amountUnitId } as any;
+					data['icon'] = { id: data.iconId } as any;
 
 					this.planTargetService.update(data).subscribe(rs => {
 						let result = rs as ApiReturnModel;

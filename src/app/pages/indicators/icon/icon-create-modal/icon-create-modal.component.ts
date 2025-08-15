@@ -177,6 +177,7 @@ export class IconCreateModalComponent implements OnInit {
         const reqObjectData = {
           type: data.type,
           reportId: data.reportId,
+          report: { id: data.reportId },
           description: data.description,
           fileName: data.fileName,
           fileContentType: data.fileContentType,
@@ -204,6 +205,7 @@ export class IconCreateModalComponent implements OnInit {
     } else {
       // Cập nhật
       try {
+        data['report'] = { id: data.reportId };
         this.iconService.update(data).subscribe(
           (rs) => {
             const result = rs as ApiReturnModel;

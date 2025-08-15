@@ -273,9 +273,13 @@ export class TargetCreateModalComponent implements OnInit {
     data.name = data.name.trim().replace(/ +(?= )/g, '');
     data.parentId = data.parentId == '' ? null : data.parentId;
     data.iconId = data.iconId == '' ? null : data.iconId;
+    data.icon = { id: data.iconId } as any;
     data.valueUnitId = data.valueUnitId == '' ? null : data.valueUnitId;
+    data.valueUnit = { id: data.valueUnitId } as any;
     data.amountUnitId = data.amountUnitId == '' ? null : data.amountUnitId;
+    data.amountUnit = { id: data.amountUnitId } as any;
     data.planId = this.planId;
+    data.plan = { id: this.planId } as any;
     data.type = '2';
 
     if (!data.name || data.name == '') {
@@ -295,6 +299,7 @@ export class TargetCreateModalComponent implements OnInit {
       const reqIconData = {
         type: '2',
         reportId: this.report.reportId,
+        report: this.report,
         description: data.name,
         fileName: this.file.name,
         fileContentType: this.file.type,
@@ -307,6 +312,7 @@ export class TargetCreateModalComponent implements OnInit {
       if (resultIcon.code == 0) {
         let iconDetail: IconModel = resultIcon.data;
         data.iconId = iconDetail.id;
+        data.icon = iconDetail;
         this.uploadFile(iconDetail.id);
       } else {
         this.toast.error(resultIcon.message);
@@ -319,6 +325,7 @@ export class TargetCreateModalComponent implements OnInit {
         // Tạo mới PlanTarget
         const reqPlanTargetData = {
           reportId: this.report.reportId,
+          report: this.report,
           type: data.type,
           name: data.name,
           description: data.description ?? '',
@@ -326,14 +333,17 @@ export class TargetCreateModalComponent implements OnInit {
           order: this.order.value ?? new Date().getTime().toString(),
 
           valueUnitId: data.valueUnitId,
+          valueUnit: { id: data.valueUnitId },
           valueTarget: data.valueTarget,
           valueForecast: data.valueForecast,
 
           amountUnitId: data.amountUnitId,
+          amountUnit: { id: data.amountUnitId },
           amountTarget: data.amountTarget,
           amountForecast: data.amountForecast,
 
           iconId: data.iconId,
+          icon: data.icon,
           parentId: data.parentId
             ? this.targets.find((x) => x.id == data.parentId).planTargetId
             : null,
@@ -347,7 +357,9 @@ export class TargetCreateModalComponent implements OnInit {
           let planTargetId = result.data.id;
           const reqObjectData = {
             planId: this.planId,
+            plan: { id: this.planId },
             planTargetId: planTargetId,
+            planTarget: result.data,
             type: data.type,
             name: data.name,
             description: data.description ?? '',
@@ -355,14 +367,17 @@ export class TargetCreateModalComponent implements OnInit {
             order: this.order.value ?? new Date().getTime().toString(),
 
             valueUnitId: data.valueUnitId,
+            valueUnit: { id: data.valueUnitId },
             valueTarget: data.valueTarget,
             valueForecast: data.valueForecast,
 
             amountUnitId: data.amountUnitId,
+            amountUnit: { id: data.amountUnitId },
             amountTarget: data.amountTarget,
             amountForecast: data.amountForecast,
 
             iconId: data.iconId,
+            icon: data.icon,
             parentId: data.parentId,
           };
 

@@ -286,15 +286,9 @@ export class CreateComponent implements OnInit {
         gender: {
           code: form.gender ? form.gender : null,
         },
-        role: {
-          code: form.role,
-        },
-        department: {
-          code: form.department ? form.department : null,
-        },
-        position: {
-          code: form.position ? form.position : null,
-        },
+        role: this.listRoles.find(role => role.code === form.role),
+        department: this.listDepartments.find(department => department.code === form.department),
+        position: this.listPositions.find(position => position.code === form.position),
         status: {
           code: '1',
         },
@@ -318,12 +312,8 @@ export class CreateComponent implements OnInit {
         gender: {
           code: form.gender ? form.gender : null,
         },
-        department: {
-          code: form.department ? form.department : null,
-        },
-        position: {
-          code: form.position ? form.position : null,
-        },
+        department: this.listDepartments.find(department => department.code === form.department),
+        position: this.listPositions.find(position => position.code === form.position),
         domainId: this.domainId,
       };
       this.updateUser(this.userId, data);

@@ -189,9 +189,11 @@ export class ObjClassV2Model {
     hasTimestamp: number;
     hasShape: number;
     funcModuleCode: string;
+    funcModule: any;
     allowShare: number;
     allowStatistic: number;
     objClassGroupId: string;
+    objClassGroup: any;
     parentObjClassCode: string;
     status?:{
         code:string;

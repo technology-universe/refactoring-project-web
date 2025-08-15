@@ -61,7 +61,7 @@ export class CreateComponent implements OnInit {
             code: new FormControl('', [Validators.required]),
             name: new FormControl('', [Validators.required]),
             parentText: new FormControl(''),
-            type: new FormControl('', [Validators.required])
+            type: new FormControl(undefined, [Validators.required])
         });
         this.getTypes()
         this.checkUrl();
@@ -112,7 +112,7 @@ export class CreateComponent implements OnInit {
                     "code": this.eximServiceDetail.code,
                     "name": this.eximServiceDetail.name,
                     "parentText": this.eximServiceDetail.parent == null ? "" : (this.eximServiceDetail.parent.code + ": " + this.eximServiceDetail.parent.name),
-                    "type": this.eximServiceDetail.type ? this.eximServiceDetail.type.code : ''
+                    "type": this.eximServiceDetail.type ?? null
                 });
             } else {
                 if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
@@ -135,9 +135,7 @@ export class CreateComponent implements OnInit {
             let reqObjectData = {
                 "code": Basic.trimAndRemoveDoubleSpace(data.code),
                 "name": Basic.trimAndRemoveDoubleSpace(data.name),
-                "type": {
-                    code: data.type ? data.type : null
-                },
+                "type": data.type,
                 "parent": {
                     id: this.parentId == '' ? null : this.parentId
                 }
@@ -160,9 +158,7 @@ export class CreateComponent implements OnInit {
                 "id": data.id,
                 "code": Basic.trimAndRemoveDoubleSpace(data.code),
                 "name": Basic.trimAndRemoveDoubleSpace(data.name),
-                "type": {
-                    code: data.type ? data.type : null
-                },
+                "type": data.type,
                 "parent": {
                     id: this.parentId == '' ? null : this.parentId
                 }

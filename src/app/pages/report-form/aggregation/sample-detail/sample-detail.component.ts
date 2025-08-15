@@ -8,7 +8,6 @@ import { ActivatedRoute, Router } from "@angular/router";
 import { PerfectScrollbarConfigInterface } from 'ngx-perfect-scrollbar';
 import { ToastrService } from 'ngx-toastr';
 import { ReportService } from '../../shared/services/report.service';
-import { SampleSaveModalComponent } from '../sample-save-modal/sample-save-modal.component';
 import { ViewSampleComponent } from '../view-sample/view-sample.component';
 
 
@@ -36,7 +35,6 @@ export class SampleDetailComponent implements OnInit {
 
     scrollbarBody: PerfectScrollbarConfigInterface = { suppressScrollX: false };
     scrollbarConfig: PerfectScrollbarConfigInterface = { suppressScrollX: false };
-    @ViewChild(SampleSaveModalComponent) saveModal;
     @ViewChild(ViewSampleComponent) ViewSampleModal;
 
 
@@ -51,10 +49,6 @@ export class SampleDetailComponent implements OnInit {
 
     public ngOnInit() {
         this.getReportList();
-    }
-
-    openModal(code, name) {
-        this.saveModal.open(code, name);
     }
 
     getReportList() {

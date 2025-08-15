@@ -29,6 +29,7 @@ import { CreateDcForDocComponent } from './detail-document/tabs/tab-handle/tabs-
 import { EFormResponseComponent } from './detail-document/tabs/tab-handle/tabs-child/result-appraisal/e-form-response/e-form-response.component';
 import { TabDocumentInforComponent } from './detail-document/tabs/tab-document-infor/tab-document-infor.component';
 import { AutoFormModule } from '@app/reused/auto-form/auto-form.module';
+import { DropdownModule } from 'primeng/dropdown';
 
 @NgModule({
   declarations: [
@@ -54,7 +55,7 @@ import { AutoFormModule } from '@app/reused/auto-form/auto-form.module';
     DangerChemiscalMngForDocComponent,
     CreateDcForDocComponent,
     EFormResponseComponent,
-    TabDocumentInforComponent
+    TabDocumentInforComponent,
   ],
   imports: [
     CommonModule,
@@ -64,6 +65,7 @@ import { AutoFormModule } from '@app/reused/auto-form/auto-form.module';
     MajorHandlingModule,
     NgxDocViewerModule,
     AutoFormModule,
+    DropdownModule,
   ],
   exports: [
     InfoGeneralComponent,
@@ -73,7 +75,7 @@ import { AutoFormModule } from '@app/reused/auto-form/auto-form.module';
     FileAppraisalComponent,
     SelecboxMultiChoiceDocComponent,
     SelecboxSingleChoiceDocComponent,
-    MapAppraisalComponent
-  ]
+    MapAppraisalComponent,
+  ],
 })
-export class DocumentManagementModule { }
+export class DocumentManagementModule {}

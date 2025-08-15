@@ -10,15 +10,23 @@ import { ViewFileComponent } from './view-file/view-file.component';
 import { NgxDocViewerModule } from 'ngx-doc-viewer';
 import { SearchBoxComponent } from './search-box/search-box.component';
 import { CategoryReusedModule } from '../../reused/category-reused.module';
+import { DropdownModule } from 'primeng/dropdown';
 @NgModule({
-  declarations: [MainComponent, CreateComponent, DetailComponent, ViewFileComponent, SearchBoxComponent],
+  declarations: [
+    MainComponent,
+    CreateComponent,
+    DetailComponent,
+    ViewFileComponent,
+    SearchBoxComponent,
+  ],
   imports: [
     CommonModule,
     SharedModule,
     ReusedModule,
     LegalDocRoutingModule,
     NgxDocViewerModule,
-    CategoryReusedModule
-  ]
+    CategoryReusedModule,
+    DropdownModule,
+  ],
 })
-export class LegalDocModule { }
+export class LegalDocModule {}

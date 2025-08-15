@@ -390,12 +390,7 @@ export class CreateComponent implements OnInit {
     let data = AutoFormProcess.ProcessingDataToObject(this._returnData);
     data['Fields'] = {};
     data['Targets'] = [];
-    if (this.selectedField) {
-      data['Fields'] = { code: this.selectedField.code };
-      if (this.selectedField.subCode) {
-        data['Fields'].subCode = this.selectedField.subCode;
-      }
-    }
+    data['Fields'] = this.selectedField;
     if (this.selectedTarget.length > 0) {
       this.selectedTarget.forEach((element) => {
         let objBusinessCode = {

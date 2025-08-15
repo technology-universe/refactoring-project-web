@@ -335,12 +335,14 @@ export class CreateComponent implements OnInit {
                 if (q1 || q2 || q3 || q4) {
                     const reqObjectForecast = {
                         "planId": this.planId,
+                        "plan": { id: this.planId },
                         "value": null,
                         "q1": q1,
                         "q2": q2,
                         "q3": q3,
                         "q4": q4,
                         "unitId": forecastUnitId,
+                        "unit": this.units.find(unit => unit.id === forecastUnitId),
                     }
                     const resultForecast = <ApiReturnModel>await this.planForecastService.create(reqObjectForecast).toPromise();
                     if (resultForecast.code == 0) { 
@@ -356,14 +358,19 @@ export class CreateComponent implements OnInit {
                 const reqObjectData = {
                     "type": data.type,
                     "name": data.name,
+                    "report": r,
                     "reportId": data.reportId,
                     "year": data.year,
+                    "yearNew": this.years.find(year => year.year === data.year),
                     "fromYear": data.fromYear,
                     "toYear": data.toYear,
                     "origin": r.reportType == '1' && data.type == '2' ? data.origin : '',
+                    "originNew": this.origins.find(origin => origin.origin === data.origin),
                     "forecastId": data.forecastId,
+                    "forecast": { id: data.forecastId },
                     "growthRate": data.growthRate,
                     "growthRateUnitId": data.growthRateUnitId,
+                    "growthRateUnit": { id: data.growthRateUnitId },
                 }
                 
                 this.isLoading = true;
@@ -405,12 +412,14 @@ export class CreateComponent implements OnInit {
                 if(isCreateForecast) {
                         const reqObjectForecast = {
                         "planId": this.planId,
+                        "plan": { id: this.planId },
                         "value": null,
                         "q1": q1,
                         "q2": q2,
                         "q3": q3,
                         "q4": q4,
                         "unitId": forecastUnitId,
+                        "unit": this.units.find(unit => unit.id === forecastUnitId),
                     }
                     const resultForecast = <ApiReturnModel>await this.planForecastService.create(reqObjectForecast).toPromise();
                     if (resultForecast.code == 0) {
@@ -422,6 +431,10 @@ export class CreateComponent implements OnInit {
                 }
 
                 data.reportId = null;
+                data.forecast= { id: data.forecastId } as any;
+                data.growthRateUnit= { id: data.growthRateUnitId } as any;
+                data['originNew']= this.origins.find(origin => origin.origin === data.origin) as any;
+                data['yearNew']= this.years.find(year => year.year === data.year) as any;
                 
                 const result = <ApiReturnModel>await this.planService.update(data).toPromise();
                 if (result.code == 0) {

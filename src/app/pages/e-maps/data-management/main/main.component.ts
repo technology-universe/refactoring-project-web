@@ -124,7 +124,7 @@ export class MainComponent implements AfterViewInit {
   )
     ? Number(environment.DEFAULT_ZOOM_RESOLUTION)
     : 2;
-  private readonly _PROVINCE_NAME = GlobalVariables.provinceName;
+  private readonly _PROVINCE_NAME = GlobalVariables.provinceName();
   private readonly _FUNC_MODULE_CODE = FuncModuleCode.FMELM;
 
   readonly BASEMAP_TYPE = BasemapType;

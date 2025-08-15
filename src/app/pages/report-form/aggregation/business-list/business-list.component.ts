@@ -7,7 +7,6 @@ import { ActivatedRoute, Router } from "@angular/router";
 import { PerfectScrollbarConfigInterface } from 'ngx-perfect-scrollbar';
 import { ToastrService } from 'ngx-toastr';
 import { ReportService } from '../../shared/services/report.service';
-import { SampleSaveModalComponent } from '../sample-save-modal/sample-save-modal.component';
 import { ViewSampleComponent } from '../view-sample/view-sample.component';
 import { FileUploadModalComponent } from '@app/reused/file-upload-modal/file-upload-modal.component';
 import { ReportFormService } from '@app/pages/report-form/shared/services/report-form.service';
@@ -62,7 +61,6 @@ export class BusinessListComponent implements OnInit {
 
   scrollbarBody: PerfectScrollbarConfigInterface = { suppressScrollX: false };
   scrollbarConfig: PerfectScrollbarConfigInterface = { suppressScrollX: false };
-  @ViewChild(SampleSaveModalComponent) saveModal;
   @ViewChild(ViewSampleComponent) ViewSampleModal;
   @ViewChild("fileInfoScanChild") _uploadFileScan: FileUploadModalComponent;
   @ViewChild("fileInfoPdfChild") _uploadFilePdf: FileUploadModalComponent;
@@ -87,10 +85,6 @@ export class BusinessListComponent implements OnInit {
   public ngOnInit() {
     if (!this.reportFormTypeCode) this.getBusinessList();
     else this._loadObjFields();
-  }
-
-  openModal(code, name) {
-    this.saveModal.open(code, name);
   }
 
   getDynamicBusinessList() {

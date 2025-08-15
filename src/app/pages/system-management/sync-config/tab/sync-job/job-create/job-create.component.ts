@@ -83,9 +83,10 @@ export class JobCreateComponent implements OnInit {
                 name: form.name,
                 description: form.description,
                 objClass: form.objClass,
+                objClassNew: this.listObjClass.find(objClass => objClass.code === form.objClass),
                 syncURL: form.syncURL,
                 // apiMain: form.apiMain
-            } as SyncJobModel;
+            } as any;
             this.jobService.create(data).subscribe(rs => {
                 let result = rs as ApiReturnModel;
                 if (result.code == 0) {
@@ -103,6 +104,7 @@ export class JobCreateComponent implements OnInit {
                 name: form.name,
                 description: form.description,
                 objClass: form.objClass,
+                objClassNew: this.listObjClass.find(objClass => objClass.code === form.objClass),
                 syncURL: form.syncURL,
                 // apiMain: form.apiMain
             } as SyncJobModel;

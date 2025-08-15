@@ -158,7 +158,9 @@ export class LinkProcStepComponent implements OnInit {
       submitData.push({
         name: data.name,
         sourceId: data.source.id,
-        targetId: data.target.id
+        targetId: data.target.id,
+        source: data.source,
+        target: data.target
       })
     }
     this.bpService.saveProcStepsLink(this.admstrProcedSector.id, this.admstrProced.id, submitData).subscribe(rs => {

@@ -49,7 +49,7 @@ export class CreateComponent implements OnInit {
             hs: new FormControl(''),
             cas: new FormControl('', [Validators.required]),
             chemicalFormula: new FormControl(''),
-            type: new FormControl(''),
+            type: new FormControl(undefined),
         });
         this.checkUrl();
         this.getType();
@@ -109,7 +109,7 @@ export class CreateComponent implements OnInit {
                     hs: this.chemistryDetail.hs ? this.chemistryDetail.hs : '',
                     cas: this.chemistryDetail.cas ? this.chemistryDetail.cas : '',
                     chemicalFormula: this.chemistryDetail.chemicalFormula ? this.chemistryDetail.chemicalFormula : '',
-                    type: this.chemistryDetail.type ? this.chemistryDetail.type.code : '',
+                    type: this.chemistryDetail.type ?? null,
                 });
             } else {
                 if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
@@ -139,9 +139,7 @@ export class CreateComponent implements OnInit {
                 "hs": data.hs ? data.hs : null,
                 "cas": data.cas ? data.cas : null,
                 "chemicalFormula": data.chemicalFormula ? data.chemicalFormula : null,
-                "type": {
-                    "code": data.type ? data.type : null
-                }
+                "type": data.type
             }
 
             this.service.create(reqObjectData).subscribe(rs => {
@@ -163,9 +161,7 @@ export class CreateComponent implements OnInit {
                 "hs": data.hs ? data.hs : null,
                 "cas": data.cas ? data.cas : null,
                 "chemicalFormula": data.chemicalFormula ? data.chemicalFormula : null,
-                "type": {
-                    "code": data.type ? data.type : null
-                }
+                "type": data.type
             }
             this.service.update(reqObjectData).subscribe(rs => {
                 let result = rs as ApiReturnModel;

@@ -97,6 +97,8 @@ export class SaveProcStepsLinkModel {
   "name": string;
   "sourceId": string;
   "targetId": string;
+  "source"?: any;
+  "target"?: any;
 }
 
 export class ActionProcStepsLinkModel {

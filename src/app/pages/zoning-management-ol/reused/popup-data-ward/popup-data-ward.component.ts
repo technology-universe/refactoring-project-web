@@ -47,9 +47,7 @@ export class PopupDataWardComponent implements OnInit {
   position: string = 'top-right';
   isHiddenPopup: boolean = true;
   // disctric and ward data
-  listDistrictCodes: DistrictModel[] = [];
   listWardCodes: WardModel[] = [];
-  districtCode: string = "";
   wardCode: string = "";
   addingData: any;
   isAddingFeature: boolean = false;
@@ -74,8 +72,7 @@ export class PopupDataWardComponent implements OnInit {
   open($event) {
     this.isHiddenPopup = false;
     this._isMinimizePopup = false;
-    this.getDistrict();
-    // this.getAllWard();
+    this.getAllWard();
     this.widgetChose = $event;
   }
 
@@ -85,13 +82,12 @@ export class PopupDataWardComponent implements OnInit {
     this.isAddingFeature = false;
     this.addingData = null;
     this.wardCode = "";
-    this.districtCode = "";
     this.onClose.emit();
 
     this.onAction.emit({
       type: "close",
-      districtCode: this.districtCode,
       wardCode: this.wardCode,
+      ward: this.listWardCodes.find(ward => ward.code === this.wardCode),
       widget: this.widgetChose
     });
   }
@@ -110,22 +106,6 @@ export class PopupDataWardComponent implements OnInit {
   //#endregion
 
   //#region disctric & ward
-  getDistrict() {
-    try {
-      this.industrialClustersDetailService.getDistrict().subscribe(rs => {
-        let result = rs as ApiReturnModel;
-        if (result.code == 0) {
-          this.listDistrictCodes = result.data;
-        } else {
-          if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
-        }
-      }, error => {
-        this.toast.error(error.message);
-      })
-    } catch (error) {
-      this.toast.error(error.message);
-    }
-  }
 
   getAllWard() {
     try {
@@ -144,37 +124,8 @@ export class PopupDataWardComponent implements OnInit {
     }
   }
 
-  getWard(districtCode: any) {
-    if (districtCode) {
-      try {
-        this.industrialClustersDetailService.getWard(districtCode).subscribe(rs => {
-          let result = rs as ApiReturnModel;
-          if (result.code == 0) {
-            this.listWardCodes = result.data
-          } else {
-            if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
-          }
-        }, error => {
-          this.toast.error(error.message);
-        })
-      } catch (error) {
-        this.toast.error(error.message);
-      }
-    }
-  }
-
   getlocation() {
     this.onSelectLocation.emit();
-  }
-
-  onChangeDistrict(evt) {
-    this.districtCode = evt;
-    this.onAction.emit({
-      type: "changeDistrict",
-      district: this.districtCode
-    });
-    this.getWard(this.districtCode);
-    // this.industrialClustersDetailService.districtCode = evt;
   }
 
   onChangeWard(evt) {
@@ -189,7 +140,6 @@ export class PopupDataWardComponent implements OnInit {
   updateLocation() {
     this.onAction.emit({
       type: "submit",
-      districtCode: this.districtCode,
       wardCode: this.wardCode,
       widget: this.widgetChose
     });
@@ -200,9 +150,8 @@ export class PopupDataWardComponent implements OnInit {
       this.isAddingFeature = true;
       this.addingData = coord;
     }
-    this.districtCode = dataDistWard.district.code;
     this.wardCode = dataDistWard.ward.code;
-    this.getWard(this.districtCode);
+    this.getAllWard();
   }
   //#endregion
 }

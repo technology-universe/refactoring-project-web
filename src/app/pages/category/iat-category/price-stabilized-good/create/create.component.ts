@@ -157,6 +157,7 @@ export class CreateComponent implements OnInit {
                 "unit": {
                     id: data.unit ? data.unit : null
                 },
+                unitNew: data.unit,
                 "parent": {
                     id: this.parentId == '' ? null : this.parentId
                 }
@@ -182,6 +183,7 @@ export class CreateComponent implements OnInit {
                 "unit": {
                     id: data.unit ? data.unit : null
                 },
+                unitNew: data.unit,
                 "parent": {
                     id: this.parentId == '' ? null : this.parentId
                 }

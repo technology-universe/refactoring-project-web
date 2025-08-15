@@ -7,6 +7,7 @@ import { CreateComponent } from './create/create.component';
 import { MainComponent } from './main/main.component';
 import { TreeModule } from 'primeng/tree';
 import { TreeTableModule } from 'primeng/treetable';
+import { DropdownModule } from 'primeng/dropdown';
 
 @NgModule({
   declarations: [CreateComponent, MainComponent],
@@ -16,7 +17,8 @@ import { TreeTableModule } from 'primeng/treetable';
     SharedModule,
     ReusedModule,
     TreeModule,
-    TreeTableModule
-  ]
+    TreeTableModule,
+    DropdownModule,
+  ],
 })
-export class CommodityMarketModule { }
+export class CommodityMarketModule {}

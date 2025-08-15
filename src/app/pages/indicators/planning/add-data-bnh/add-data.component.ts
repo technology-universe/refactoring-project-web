@@ -491,16 +491,26 @@ export class AddDataComponent implements OnInit {
 
       const reqObjectData = {
         planId: this.planDetail.id,
+        plan: { id: this.planDetail.id },
         targetId: valueTarget.id,
+        target: { id: valueTarget.id },
         timeId: this.isCreatePage
           ? this.actionFormGroup.value['timeId']
           : this.timeId,
+        time: { id: this.isCreatePage
+          ? this.actionFormGroup.value['timeId']
+          : this.timeId },
         planForecastId: this.planDetail.forecastId
           ? this.planDetail.forecastId
           : null,
+        planForecast: { id: this.planDetail.forecastId
+          ? this.planDetail.forecastId
+          : null },
 
         amountUnitId: amountUnitId,
+        amountUnit: { id: amountUnitId },
         valueUnitId: valueUnitId,
+        valueUnit: { id: valueUnitId },
 
         amount: amount,
         value: value,
