@@ -533,6 +533,9 @@ export class MapService {
 
     tileSource?.updateParams({
       LAYERS: isVisible ? validListLayerCode?.join(',') : '',
+      CQL_FILTER: validListLayerCode
+        .map((layer) => `DomainId='${this.domainId}'`)
+        .join(';'),
     });
   }
 
