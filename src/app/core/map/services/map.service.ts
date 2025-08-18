@@ -513,6 +513,9 @@ export class MapService {
 
     tileSource.updateParams({
       LAYERS: paramLayersArrayToggle.join(','),
+      CQL_FILTER: paramLayersArrayToggle
+        .map((layer) => `DomainId='${this.domainId}'`)
+        .join(';'),
     });
   }
 
