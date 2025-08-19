@@ -154,6 +154,11 @@ export class PopupEditorComponent implements OnInit {
           : null;
       });
 
+      if (this.selectedLayer.shapeType === DrawType.LineString) {
+        this.detectStartPoint(this._returnData);
+        this.detectEndPoint(this._returnData);
+      }
+
       const startPointData = this._returnData?.['StartPoint'];
       const endPointData = this._returnData?.['EndPoint'];
       const electricPolesData = this._returnData?.['ElectricPoles'];
@@ -170,14 +175,14 @@ export class PopupEditorComponent implements OnInit {
         // }
 
         const startPoint = startPointData.dropdownData?.filter(
-          (x) => x.code == startPointData.value
+          (x) => x.id == startPointData.value
         )?.[0];
         const startPointCoord = startPoint?.shapeCoords
           ?.split(',')
           ?.map(Number);
 
         const endPoint = endPointData.dropdownData?.filter(
-          (x) => x.code == endPointData.value
+          (x) => x.id == endPointData.value
         )[0];
         const endPointCoord = endPoint?.shapeCoords?.split(',')?.map(Number);
 
@@ -199,8 +204,10 @@ export class PopupEditorComponent implements OnInit {
         coords.push(endPointCoord);
         //edit coordinates
         this._returnData['shape'] = {
-          type: 'LineString',
-          coordinates: coords,
+          value: {
+            type: DrawType.LineString,
+            coordinates: coords,
+          },
         };
         electricPolesData.value = listPoles;
       }
@@ -245,8 +252,10 @@ export class PopupEditorComponent implements OnInit {
         ];
         //edit coordinates
         editResult['shape'] = {
-          type: this.data.shape.type,
-          coordinates: coord,
+          value: {
+            type: this.data.shape.type,
+            coordinates: coord,
+          },
         };
         const returnData = {
           data: editResult,
@@ -260,14 +269,14 @@ export class PopupEditorComponent implements OnInit {
 
         // ConnectionLine coords
         const startPoint = editResult['StartPoint']?.dropdownData?.filter(
-          (x) => x.code == editResult['StartPoint']?.value
+          (x) => x.id == editResult['StartPoint']?.value
         )[0];
         const startPointCoord = startPoint?.shapeCoords
           ?.split(',')
           ?.map(Number);
 
         const endPoint = editResult['EndPoint']?.dropdownData?.filter(
-          (x) => x.code == editResult['EndPoint']?.value
+          (x) => x.id == editResult['EndPoint']?.value
         )[0];
         const endPointCoord = endPoint?.shapeCoords?.split(',')?.map(Number);
 
@@ -283,8 +292,10 @@ export class PopupEditorComponent implements OnInit {
         coords.push(endPointCoord);
         //edit coordinates
         editResult['shape'] = {
-          type: this.data.shape?.type,
-          coordinates: coords,
+          value: {
+            type: this.data.shape?.type,
+            coordinates: coords,
+          },
         };
         editResult['ElectricPoles'].value = listPoles;
         const returnData = {
