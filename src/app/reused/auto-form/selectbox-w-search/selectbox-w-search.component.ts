@@ -57,6 +57,7 @@ export class SelectboxSingleChoiceSearchComponent implements OnInit {
   firstTitle: string = '';
 
   itemAllValue = {
+    id: '',
     code: '',
     value: '',
     name: 'Tất cả',
@@ -93,7 +94,7 @@ export class SelectboxSingleChoiceSearchComponent implements OnInit {
   //#region Lifecycle Hook
 
   ngOnInit(): void {
-    this.valueField = this.valueField ?? 'code';
+    this.valueField = this.valueField ?? 'id';
     this.displayFields = this.displayFields ?? ['name'];
 
     this.placeholder = this._translateService.instant('global_selectbox-title');
@@ -125,7 +126,10 @@ export class SelectboxSingleChoiceSearchComponent implements OnInit {
 
   handleSelectRow($event) {
     const data = $event?.value;
-    if (this.valueAll && this.itemAllValue.code === data) {
+    if (
+      this.valueAll &&
+      (this.itemAllValue.code === data || this.itemAllValue.id === data)
+    ) {
       this.onSelect.emit(this.itemAllValue);
       this.onSelectByValueField.emit(this.itemAllValue?.[this.valueField]);
       this.onSelectObject.emit(this.itemAllValue);
@@ -199,9 +203,11 @@ export class SelectboxSingleChoiceSearchComponent implements OnInit {
           ? undefined
           : this.dropdownData.find(
               (element) =>
+                element?.[this.field?.valueField] === this.currentValue ||
+                element.id === this.currentValue ||
+                element.Id === this.currentValue ||
                 element.code === this.currentValue ||
-                element.Code === this.currentValue ||
-                element?.[this.field?.valueField] === this.currentValue
+                element.Code === this.currentValue
             );
 
         this.title = selectedItem?.name ?? selectedItem?.Name ?? this.title;

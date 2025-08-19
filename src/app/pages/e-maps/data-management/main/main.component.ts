@@ -81,6 +81,7 @@ import { environment } from '@env/environment';
 import { ELayerListService } from '@app/core/services/layerlist/e-laylerlist.service';
 import { Phase } from '@app/shared/models/e-laylerlist.model';
 import { Style, Stroke, Text, Fill } from 'ol/style';
+import { AutoFormProcess } from '@app/core/lib/auto-form-process';
 
 @Component({
   selector: 'app-main',
@@ -1217,8 +1218,10 @@ export class MainComponent implements AfterViewInit {
               parentPolygon = unionWardFeature as Polygon;
             }
 
-            const isFeatureInsideWard =
-              this._mapService.isPolygonWithinPolygon(polygon, parentPolygon);
+            const isFeatureInsideWard = this._mapService.isPolygonWithinPolygon(
+              polygon,
+              parentPolygon
+            );
             const isFeatureIntersectWard =
               this._mapService.isPolygonIntersectPolygon(
                 polygon,
@@ -1446,7 +1449,7 @@ export class MainComponent implements AfterViewInit {
 
   handleSubmitPopupCreate($event) {
     const data = $event;
-    const obj = this._dataProcessingForActionObj(data);
+    const obj = AutoFormProcess.ProcessingDataToObject(data);
 
     const shape = this._coordinateData?.shape;
     if (this._selectedLayerToEditor.type === ModelType.Dynamic) {
@@ -1483,7 +1486,7 @@ export class MainComponent implements AfterViewInit {
 
   handleSavePopupUpdate($event) {
     const data = $event.data;
-    const obj = this._dataProcessingForActionObj(data) as any;
+    const obj = AutoFormProcess.ProcessingDataToObject(data) as any;
 
     const shape = obj?.shape ?? obj?.Shape;
     const shapeType =
@@ -1518,7 +1521,7 @@ export class MainComponent implements AfterViewInit {
       if (
         this._selectedLayerToUpdate.shapeType !== DrawType.LineString &&
         this._selectedLayerToUpdate.type !== ModelType.Dynamic &&
-        (!wardProperties)
+        !wardProperties
       ) {
         this._toastrService.error(
           this._translateService
@@ -2680,68 +2683,6 @@ export class MainComponent implements AfterViewInit {
     this._drawMeasurePolygon?.setActive(isActive);
     this._modifyMeasurePolygon?.setActive(isActive);
     this._snapMeasurePolygon?.setActive(isActive);
-  }
-
-  private _dataProcessingForActionObj(data) {
-    let obj = {};
-    for (const [key, value] of Object.entries(data)) {
-      let _keyLowerCase = key?.toLowerCase();
-      let _value = value as any;
-      if (_value.componentUi == 'Combobox(SingleChoice)') {
-        if (_value.value) {
-          obj[key] = {
-            code: _value.value,
-            ..._value.object,
-          };
-        } else {
-          obj[key] = null;
-        }
-      } else if (
-        _value.type == 'ArrayObjType' &&
-        _value.componentUi == 'Combobox(MultiChoice)'
-      ) {
-        if (_value.objects) {
-          obj[key] = _value.objects;
-        } else if (_value.value) {
-          let stringArr = _value.value as string[];
-          let arr = [];
-          for (let i of stringArr) {
-            arr.push({
-              code: i,
-            });
-          }
-          obj[key] = arr;
-        } else {
-          obj[key] = null;
-        }
-      } else if (_value.type == 'string' && _value.componentUi == 'InputText') {
-        obj[key] = Basic.trimAndRemoveDoubleSpace(_value.value);
-      } else if (_value.type == 'DateTime') {
-        obj[key] = Basic.DateTimeLocalToDateTime(_value.value);
-      } else {
-        obj[key] = _value.value;
-      }
-      //edit coordinates/district/ward
-      if (_keyLowerCase === 'shape') {
-        obj[key] = _value;
-      }
-      // if (_keyLowerCase === 'district') {
-      //   obj[key] = {
-      //     code: _value.value ?? _value.code,
-      //   };
-      // }
-      if (_keyLowerCase === 'ward') {
-        obj[key] = {
-          code: _value.value ?? _value.code,
-        };
-      }
-      //applied fields
-      if (_keyLowerCase === 'appliedfields') {
-        obj[key] = _value;
-      }
-    }
-
-    return obj;
   }
 
   private _publishAddingSuccess() {
