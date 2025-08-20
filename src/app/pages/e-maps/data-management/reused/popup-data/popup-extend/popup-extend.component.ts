@@ -49,7 +49,7 @@ export class PopupExtendComponent implements OnInit {
     this.showingData = data;
     this.isShowingTime = false;
     this.isHiddenPopup = false;
-    if (objClassCode == 'ConnectionLine') {
+    if (objClassCode.includes('ConnectionLine')) {
       this.isConnectionLine = true
     } else {
       this.isConnectionLine = false
