@@ -459,9 +459,9 @@ export class MainComponent implements AfterViewInit {
               opacity: 1,
               source: vectorSource,
               style: (feature, resolution) => {
-                const phaseCode = feature.get('PhaseCode');
+                const phaseId = feature.get('PhaseId');
                 const phase = this.selectedPhases?.find(
-                  (phase) => phase.code === phaseCode
+                  (phase) => phase.code === phaseId
                 );
                 if (!phase?.hexColor) return;
 
@@ -746,9 +746,9 @@ export class MainComponent implements AfterViewInit {
           for (let index = 0; index < features.length; index++) {
             feature = features[index];
             geometry = feature.getGeometry();
-            const phaseCode = feature.get('PhaseCode');
+            const phaseId = feature.get('PhaseId');
             const phase = this.selectedPhases?.find(
-              (selectedPhase) => selectedPhase.code === phaseCode
+              (selectedPhase) => selectedPhase.code === phaseId
             );
 
             if (!phase) {
@@ -1635,8 +1635,8 @@ export class MainComponent implements AfterViewInit {
       if (layer.extra) {
         const extra = JSON.parse(layer.extra);
         if (extra?.isPlaning) {
-          const phaseCode = feature.get('PhaseCode');
-          this.selectPhase(phaseCode);
+          const phaseId = feature.get('PhaseId');
+          this.selectPhase(phaseId);
         }
       }
       const extent = geometry.getExtent();
@@ -2786,12 +2786,12 @@ export class MainComponent implements AfterViewInit {
       .getFeatures()?.[0];
     if (!activeFeature) return;
 
-    const phaseCode = activeFeature.get('PhaseCode');
+    const phaseId = activeFeature.get('PhaseId');
     const phase = this.phases.find(
       (phase) =>
-        phase.code === phaseCode &&
+        phase.id === phaseId &&
         !this.selectedPhases?.some(
-          (selectedPhase) => selectedPhase.code === phaseCode
+          (selectedPhase) => selectedPhase.id === phaseId
         )
     );
     if (!phase) return;
@@ -2806,8 +2806,8 @@ export class MainComponent implements AfterViewInit {
     this._mapService.goTo(this._view, extent, Math.ceil(zoom) - 1);
   }
 
-  private selectPhase(phaseCode, showError = true) {
-    const phase = this.phases?.find((phase) => phase.code === phaseCode);
+  private selectPhase(phaseId, showError = true) {
+    const phase = this.phases?.find((phase) => phase.code === phaseId);
     if (!phase) {
       if (showError) {
         const errorMessage = this._translateService.instant(
