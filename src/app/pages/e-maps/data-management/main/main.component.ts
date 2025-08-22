@@ -461,7 +461,7 @@ export class MainComponent implements AfterViewInit {
               style: (feature, resolution) => {
                 const phaseId = feature.get('PhaseId');
                 const phase = this.selectedPhases?.find(
-                  (phase) => phase.code === phaseId
+                  (phase) => phase.id === phaseId
                 );
                 if (!phase?.hexColor) return;
 
@@ -748,7 +748,7 @@ export class MainComponent implements AfterViewInit {
             geometry = feature.getGeometry();
             const phaseId = feature.get('PhaseId');
             const phase = this.selectedPhases?.find(
-              (selectedPhase) => selectedPhase.code === phaseId
+              (selectedPhase) => selectedPhase.id === phaseId
             );
 
             if (!phase) {
@@ -2807,7 +2807,7 @@ export class MainComponent implements AfterViewInit {
   }
 
   private selectPhase(phaseId, showError = true) {
-    const phase = this.phases?.find((phase) => phase.code === phaseId);
+    const phase = this.phases?.find((phase) => phase.id === phaseId);
     if (!phase) {
       if (showError) {
         const errorMessage = this._translateService.instant(
