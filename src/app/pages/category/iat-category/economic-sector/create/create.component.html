@@ -71,7 +71,9 @@
                                             (onNodeSelect)="onNodeSelect($event)"
                                             [scrollable]="true" scrollHeight="calc(40vh)"
                                             [metaKeySelection]="true"
-                                            class="p-treetable">
+                                            class="p-treetable"
+                                            (onNodeExpand)="$event.originalEvent.stopPropagation()"
+                                            (onNodeCollapse)="$event.originalEvent.stopPropagation()">
                                             <ng-template pTemplate="header">
                                                 <tr>
                                                     <th style="width: 40%">{{'category-economic-sector-code' |

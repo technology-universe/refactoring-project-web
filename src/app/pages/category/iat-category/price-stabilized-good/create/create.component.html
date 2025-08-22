@@ -83,7 +83,9 @@
                                             [resizableColumns]="true" [autoLayout]="true" columnResizeMode="expand"
                                             selectionMode="single" (onNodeSelect)="onNodeSelect($event)"
                                             [scrollable]="true" scrollHeight="calc(40vh)" [metaKeySelection]="true"
-                                            class="p-treetable">
+                                            class="p-treetable"
+                                            (onNodeExpand)="$event.originalEvent.stopPropagation()"
+                                            (onNodeCollapse)="$event.originalEvent.stopPropagation()">
                                             <ng-template pTemplate="header">
                                                 <tr>
                                                     <th style="width: 40%;">{{'category-price-stabilized-good-code' |

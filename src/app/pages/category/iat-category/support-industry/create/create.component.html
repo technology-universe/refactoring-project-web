@@ -51,7 +51,9 @@
                                             [resizableColumns]="true" [autoLayout]="true" columnResizeMode="expand"
                                             selectionMode="single" (onNodeSelect)="onNodeSelectEconomicSector($event)"
                                             [scrollable]="true" scrollHeight="calc(40vh)" [metaKeySelection]="true"
-                                            class="p-treetable">
+                                            class="p-treetable"
+                                            (onNodeExpand)="$event.originalEvent.stopPropagation()"
+                                            (onNodeCollapse)="$event.originalEvent.stopPropagation()">
                                             <ng-template pTemplate="header">
                                                 <tr>
                                                     <th style="width: 40%;">{{'category-economic-sector-code' |
@@ -103,7 +105,9 @@
                                             [(selection)]="supportIndustrySelected" [lazy]="true" [loading]="loadingSupportIndustry"
                                             [resizableColumns]="true" [autoLayout]="true" columnResizeMode="expand"
                                             selectionMode="single" (onNodeSelect)="onNodeSelectSupportIndustry($event)"
-                                            [scrollable]="true" scrollHeight="calc(40vh)" [metaKeySelection]="true">
+                                            [scrollable]="true" scrollHeight="calc(40vh)" [metaKeySelection]="true"
+                                            (onNodeExpand)="$event.originalEvent.stopPropagation()"
+                                            (onNodeCollapse)="$event.originalEvent.stopPropagation()">
                                             <ng-template pTemplate="header">
                                                 <tr>
                                                     <th style="width: 40%;">{{'category-support-industry-code' |
