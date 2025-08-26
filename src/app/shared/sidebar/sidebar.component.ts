@@ -79,6 +79,9 @@ export class SidebarComponent implements OnInit {
   scrollbarConfigSidebar: PerfectScrollbarConfigInterface = {
     suppressScrollX: false,
   };
+  scrollbarConfigMinimalSidebar: PerfectScrollbarConfigInterface = {
+    suppressScrollX: true,
+  };
   avatarUrl: string;
   isAdmin: boolean = false;
   isSuperAdmin: boolean = false;

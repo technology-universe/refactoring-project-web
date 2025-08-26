@@ -265,7 +265,12 @@
         </div>
       </ng-container>
     </perfect-scrollbar>
-    <div [hidden]="!isCollapsedSidebar" style="height: calc(100vh - 165px)">
+    <perfect-scrollbar
+      [hidden]="!isCollapsedSidebar"
+      class="scrollbar-config"
+      [config]="scrollbarConfigMinimalSidebar"
+      style="height: calc(100vh - 165px)"
+    >
       <ng-container *ngIf="!isEnt">
         <div *ngFor="let data of showMenuData">
           <ng-container
@@ -362,7 +367,7 @@
           </a>
         </li>
       </ng-container>
-    </div>
+    </perfect-scrollbar>
   </ul>
 </nav>
 <notify-modal [type]="type" [content]="content" [title]="title"></notify-modal>
