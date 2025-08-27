@@ -178,7 +178,7 @@ export class AutoFormProcess {
             if (currentValue) {
               value = [];
               for (let item of currentValue) {
-                value.push(item[valueField] ?? item.code);
+                value.push(item[valueField] ?? item.id);
               }
             } else {
               value = null;
