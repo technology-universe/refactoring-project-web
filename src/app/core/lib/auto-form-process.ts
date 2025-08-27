@@ -405,7 +405,9 @@ export class AutoFormProcess {
         _value.type == 'ArrayObjType' &&
         _value.componentUi == 'Combobox(MultiChoice)'
       ) {
-        if (_value.value) {
+        if (_value.object) {
+          obj[key] = _value.object;
+        } else if (_value.value) {
           let stringArr = _value.value as string[];
           let arr = [];
           for (let i of stringArr) {
