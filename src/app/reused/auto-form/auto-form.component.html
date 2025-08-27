@@ -178,6 +178,7 @@
                 [displayFields]="item.value.displayFields"
                 [headerFields]="item.value.headerFields"
                 (onSelect)="onSelect($event, item); onChangeSelectbox()"
+                (onLoad)="item.value.dropdownData = $event"
                 [required]="
                   item.value.required === 1 || item.value.required === 3
                 "
@@ -201,6 +202,8 @@
                 [displayFields]="item.value.displayFields"
                 [headerFields]="item.value.headerFields"
                 (onSelect)="item.value.value = $event; onChangeInput(item)"
+                (onSelectObject)="item.value.object = $event"
+                (onLoad)="item.value.dropdownData = $event"
               >
               </auto-form-multi-choice>
             </div>
@@ -270,6 +273,7 @@
                       onSelectUnitField($event, getUnitField(item.key));
                       onChangeSelectbox()
                     "
+                    (onLoad)="item.value.dropdownData = $event"
                     [required]="
                       item.value.required === 1 || item.value.required === 3
                     "
@@ -293,6 +297,7 @@
                       onSelectUnitField($event, getUnitField(item.key));
                       onChangeInput(item)
                     "
+                    (onLoad)="item.value.dropdownData = $event"
                   >
                   </auto-form-multi-choice>
                 </div>
@@ -510,6 +515,7 @@
                 [displayFields]="item.value.displayFields"
                 [headerFields]="item.value.headerFields"
                 (onSelect)="onSelect($event, item); onChangeSelectbox()"
+                (onLoad)="item.value.dropdownData = $event"
                 [required]="
                   item.value.required === 1 || item.value.required === 3
                 "
@@ -533,6 +539,8 @@
                 [displayFields]="item.value.displayFields"
                 [headerFields]="item.value.headerFields"
                 (onSelect)="item.value.value = $event; onChangeInput(item)"
+                (onSelectObject)="item.value.object = $event"
+                (onLoad)="item.value.dropdownData = $event"
               >
               </auto-form-multi-choice>
             </div>
@@ -604,6 +612,7 @@
                       onSelectUnitField($event, getUnitField(item.key));
                       onChangeSelectbox()
                     "
+                    (onLoad)="item.value.dropdownData = $event"
                     [required]="
                       item.value.required === 1 || item.value.required === 3
                     "
@@ -627,6 +636,7 @@
                       onSelectUnitField($event, getUnitField(item.key));
                       onChangeInput(item)
                     "
+                    (onLoad)="item.value.dropdownData = $event"
                   >
                   </auto-form-multi-choice>
                 </div>
