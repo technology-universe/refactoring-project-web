@@ -88,7 +88,7 @@ export class SelectboxMultiChoiceComponent implements OnInit {
   //#region Lifecycle Hook
 
   ngOnInit(): void {
-    this.valueField = this.valueField ?? 'code';
+    this.valueField = this.valueField ?? 'id';
     this.filterFields = this.filterFields ?? 'code,name';
     this.displayFields = !this.displayFields?.length
       ? ['code', 'name']

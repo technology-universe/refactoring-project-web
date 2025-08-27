@@ -205,7 +205,7 @@ export class AutoFormComponent implements OnInit {
 
   onSelectUnitField(event, unitField): void {
     if (!unitField?.key) return;
-    this.data[unitField.key].value = event?.code;
+    this.data[unitField.key].value = event?.id;
   }
 
   getApiUrlComponent(item) {
