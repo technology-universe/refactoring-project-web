@@ -1018,24 +1018,6 @@ export class PopupEditorComponent implements OnInit {
     item.value.value = newValue ? String(newValue.replace(',', '.')) : "";
   }
 
-  getApiUrlComponent(item) {
-    if (item?.key?.toLowerCase() === 'ward') {
-      const districtField = this.basicInforData['District'];
-      const wardField = this.basicInforData['Ward'];
-      if (!districtField || !wardField) return;
-      return wardField.apiUrl.replace('{districtCode}', districtField.value);
-    }
-    if (item?.key?.toLowerCase() === 'district') {
-      const districtField = this.basicInforData['District'];
-      if (!districtField) return;
-      return districtField.apiUrl.replace(
-        '{provinceCode}',
-        environment.PROVINCE_CODE
-      );
-    }
-    return item.value.apiUrl;
-  }
-
   checkNotSharingFieldByObjType(fieldType: ObjTypeModel) {
     const listFieldGroupByFieldType = this.layerFields
       ?.filter((field) => field?.fieldType?.code === fieldType?.code)
