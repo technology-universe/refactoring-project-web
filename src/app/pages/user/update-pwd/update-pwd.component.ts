@@ -14,6 +14,7 @@ import { environment } from '@env/environment';
 import { BasicService } from '@app/core/services/basic/basic.service';
 import { UserDataModel } from '@app/shared/models/auth.model';
 import { Base64 } from '@app/core/lib/encode';
+import { CookieService } from 'ngx-cookie-service';
 
 @Component({
   selector: 'app-update-pwd',
@@ -33,7 +34,7 @@ export class UpdatePwdComponent implements OnInit {
     public userService: UserService,
     public toast: ToastrService,
     public translate: TranslateService,
-    private basicService: BasicService,
+    private _cookieService: CookieService,
     private routerService: Router,
     public activatedRoute: ActivatedRoute,
     private formBuilder: FormBuilder
@@ -160,7 +161,7 @@ export class UpdatePwdComponent implements OnInit {
   }
 
   isWeakPassword(value: any) {
-    const userDetailString = CacheAll.getCache(CacheConst.USER_DETAIL);
+    const userDetailString = this._cookieService.get(CacheConst.USER_DETAIL);
     const userDetail = JSON.parse(
       Base64.decode(userDetailString)
     ) as UserDataModel;

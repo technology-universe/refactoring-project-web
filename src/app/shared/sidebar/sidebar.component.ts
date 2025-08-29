@@ -30,6 +30,7 @@ import { RestrictStatusType } from '../enums/restrict-status-type.enum';
 import { isHGI } from '@app/core/lib/check-province-code';
 import { GlobalVariables } from '@app/core/constant/global-variables';
 import { PermissionService } from '@app/pages/system-management/shared/services/permission.service';
+import { CookieService } from 'ngx-cookie-service';
 
 @Component({
   selector: 'app-sidebar',
@@ -146,7 +147,7 @@ export class SidebarComponent implements OnInit {
     private mainService: MainService,
     private basicService: BasicService,
     private userService: UserService,
-    private permissionService: PermissionService,
+    private _cookieService: CookieService,
     @Inject(APP_BASE_HREF) public baseHref: string
   ) {
     this.isPOCEnvironment = basicService.isPOCEnvironment();
@@ -504,10 +505,10 @@ export class SidebarComponent implements OnInit {
   }
 
   getUsername() {
-    let json = CacheAll.getCookie(CacheConst.USER_DETAIL);
+    let json = this._cookieService.get(CacheConst.USER_DETAIL);
     if (json) {
       let userDetail = JSON.parse(
-        Base64.decode(CacheAll.getCookie(CacheConst.USER_DETAIL))
+        Base64.decode(json)
       );
       this.userLastname = userDetail.lastName;
       this.userFirstname = userDetail.firstName;

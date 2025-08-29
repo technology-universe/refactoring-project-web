@@ -10,6 +10,7 @@ import { CacheAll } from '@app/core/lib/cache';
 import { CacheConst } from '@app/core/constant/AnyConstant';
 import { Base64 } from '@app/core/lib/encode';
 import { UserPermissionService } from '@core/services/permission/services/user-permission.service';
+import { CookieService } from 'ngx-cookie-service';
 
 @Component({
   selector: 'app-doc-assign',
@@ -46,7 +47,8 @@ export class DocAssignComponent implements OnInit {
     public activatedRoute: ActivatedRoute,
     public basicService: BasicService,
     public docAssignServie: DocAssignService,
-    private userPermissionService: UserPermissionService
+    private userPermissionService: UserPermissionService,
+    private _cookieService: CookieService
   ) {
     this.activatedRoute.queryParams.subscribe(data => {
       this.page = data.page ? parseInt(data.page) : 1;
@@ -66,9 +68,9 @@ export class DocAssignComponent implements OnInit {
   }
 
   getUsername() {
-    let json = CacheAll.getCookie(CacheConst.USER_DETAIL);
+    let json = this._cookieService.get(CacheConst.USER_DETAIL);
     if (json) {
-      let userDetail = JSON.parse(Base64.decode(CacheAll.getCookie(CacheConst.USER_DETAIL)));
+      let userDetail = JSON.parse(Base64.decode(json));
 
       let id = userDetail.id;
       this.userId = id;

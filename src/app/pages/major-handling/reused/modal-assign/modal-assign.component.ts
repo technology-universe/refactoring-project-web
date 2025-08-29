@@ -10,6 +10,7 @@ import { AuthService } from '@app/core/services/auth/auth.service';
 import { DocumentService } from '../../shared/services/document.service';
 import { Assign, assignDocs, Assignee } from '../../shared/models/document.model';
 import { formatDate } from '@angular/common';
+import { CookieService } from 'ngx-cookie-service';
 
 @Component({
   selector: 'modal-assign',
@@ -41,10 +42,8 @@ export class ModalAssignComponent implements OnInit {
     public translate: TranslateService,
     private modalService: NgbModal,
     private documentService: DocumentService,
-
     public authService: AuthService,
-
-
+    private _cookieService: CookieService
   ) {
     if (!this.size) this.size = 'md'; 
     if (!this.actionType) this.actionType = 'create';
@@ -70,9 +69,9 @@ export class ModalAssignComponent implements OnInit {
     this.assigneeId = event.id;
   }
   getUsername() {
-    let json = CacheAll.getCookie(CacheConst.USER_DETAIL);
+    let json = this._cookieService.get(CacheConst.USER_DETAIL);
     if (json) {
-      let userDetail = JSON.parse(Base64.decode(CacheAll.getCookie(CacheConst.USER_DETAIL)));
+      let userDetail = JSON.parse(Base64.decode(json));
 
       this.moverName = userDetail.lastName + ' ' + userDetail.firstName;
       this.dateAssign = formatDate(new Date(), 'YYYY-MM-dd HH:mm:ss', 'en');

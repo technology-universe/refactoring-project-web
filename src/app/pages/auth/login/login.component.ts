@@ -19,6 +19,7 @@ import { isHGI, isSTG } from '@app/core/lib/check-province-code';
 import { PopupLicenseComponent } from './popup-license/popup-license.component';
 import { ParamService } from '@app/core/services/system/param.service';
 import { ParamModel } from '@app/shared/models/param.model';
+import { CookieService } from 'ngx-cookie-service';
 
 @Component({
   selector: 'app-login',
@@ -60,7 +61,8 @@ export class LoginComponent implements OnInit {
     private _translateService: TranslateService,
     private _activatedRoute: ActivatedRoute,
     private _modalService: NgbModal,
-    private _paramService: ParamService
+    private _paramService: ParamService,
+    private _cookieService: CookieService
   ) {
     _activatedRoute.queryParams.subscribe((params) => {
       if (params.sp && params.tenantDomain) {
@@ -176,7 +178,7 @@ export class LoginComponent implements OnInit {
           CacheAll.setCookie(CacheConst.USER_IMAGE, data.user?.avatarUrl, 0);
           CacheAll.setCookie(CacheConst.USER_SESSION, loginSession + '', 0);
           CacheAll.setCookie(CacheConst.USER_TOKEN, data.accessToken, 0);
-          CacheAll.setCookie(
+          this._cookieService.set(
             CacheConst.USER_DETAIL,
             Base64.encode(JSON.stringify(data.user)),
             0
@@ -287,7 +289,7 @@ export class LoginComponent implements OnInit {
           CacheAll.setCookie(CacheConst.USER_IMAGE, data.user?.avatarUrl, 0);
           CacheAll.setCookie(CacheConst.USER_SESSION, loginSession + '', 0);
           CacheAll.setCookie(CacheConst.USER_TOKEN, data.accessToken, 0);
-          CacheAll.setCookie(
+          this._cookieService.set(
             CacheConst.USER_DETAIL,
             Base64.encode(JSON.stringify(data.user)),
             0

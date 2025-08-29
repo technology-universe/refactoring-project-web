@@ -12,6 +12,7 @@ import { Base64 } from '@core/lib/encode';
 import { ApiReturnModel } from '@shared/models/global.model';
 import { sha256 } from 'js-sha256';
 import { RoleType } from '@app/shared/enums/role-type.enum';
+import { CookieService } from 'ngx-cookie-service';
 
 @Injectable({
   providedIn: 'root',
@@ -37,7 +38,8 @@ export class AuthService {
     private _httpClient: HttpClient,
     private _routerService: Router,
     private _toastrService: ToastrService,
-    private _translateService: TranslateService
+    private _translateService: TranslateService,
+    private _cookieService: CookieService
   ) {}
   getSysParamNoAuth(code: string) {
     let url = this.systemApiUrl
@@ -130,7 +132,7 @@ export class AuthService {
   }
 
   getCurrentUser() {
-    const userDetailCookie = CacheAll.getCookie(CacheConst.USER_DETAIL);
+    const userDetailCookie = this._cookieService.get(CacheConst.USER_DETAIL);
     if (!userDetailCookie) return;
     return JSON.parse(Base64.decode(userDetailCookie));
   }
