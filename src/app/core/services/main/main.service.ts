@@ -11,6 +11,7 @@ import { CacheAll } from '@app/core/lib/cache';
 import { Constant } from '@app/core/constant/api-map/Constant';
 import { Router, UrlSerializer } from '@angular/router';
 import { BusiProcConstant } from '@app/core/constant/api-main/BusiProcConstant';
+import { CookieService } from 'ngx-cookie-service';
 
 @Injectable({
   providedIn: 'root'
@@ -25,7 +26,7 @@ export class MainService {
   dynamicApiUrl = environment.DYNAMIC_API_URL;
   hostNameOrigin = environment.HOST_NAME_ORIGIN;
 
-  constructor(private http: HttpClient, private _router: Router, private _urlSerializer: UrlSerializer) { }
+  constructor(private http: HttpClient, private _router: Router, private _urlSerializer: UrlSerializer, private _cookieService: CookieService) { }
 
   //#region Object Class
   getListObjClass(funcCode: string, sort: string, sortBy: string, searchKey:string, hasPerm?: number, tableStatus = '', type = ''){    
@@ -627,7 +628,7 @@ export class MainService {
   }
 
   public ESRReportForm_ExportExcel(code: string) {
-    const token = CacheAll.getCookie(CacheConst.USER_TOKEN);
+    const token = this._cookieService.get(CacheConst.USER_TOKEN);
     const headers = new HttpHeaders({
         'Content-Type': 'application/json',
         'Authorization': 'Bearer ' + token

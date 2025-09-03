@@ -27,6 +27,7 @@ import { BasicService } from '@app/core/services/basic/basic.service';
 import { filter } from 'rxjs/operators';
 import { Idle, DEFAULT_INTERRUPTSOURCES } from '@ng-idle/core';
 import { environment } from '@env/environment';
+import { CookieService } from 'ngx-cookie-service';
 
 @Component({
   selector: 'app-pages',
@@ -111,7 +112,8 @@ export class PagesComponent implements OnInit {
     private _termsService: TermsService,
     private _privacyPolicyService: PrivacyPolicyService,
     private _termsUserLog: TermsUserLogsService,
-    private _idle: Idle
+    private _idle: Idle,
+    private _cookieService: CookieService
   ) {
     // _translateService.addLangs(['vi']);
     // _translateService.setDefaultLang('vi');
@@ -209,7 +211,7 @@ export class PagesComponent implements OnInit {
 
     this.getListMenu();
 
-    const userId = CacheAll.getCookie(CacheConst.USER_ID);
+    const userId = this._cookieService.get(CacheConst.USER_ID);
     if (this.isLoginUser && !this.isPOCEnvironment) {
       this._checkExistTerms(userId);
       this.checkFirstChangePassword();
@@ -223,12 +225,12 @@ export class PagesComponent implements OnInit {
   handleConfirm($event) {
     this._messageService.clear('c');
     this._routerService.navigate(['/user/change-password']);
-    CacheAll.deleteCookie(CacheConst.IS_FIRST);
+    this._cookieService.delete(CacheConst.IS_FIRST);
   }
 
   handleReject($event) {
     this._messageService.clear('c');
-    CacheAll.deleteCookie(CacheConst.IS_FIRST);
+    this._cookieService.delete(CacheConst.IS_FIRST);
   }
 
   handleToggleFooter($event) {
@@ -244,7 +246,7 @@ export class PagesComponent implements OnInit {
       this.iconOnlyToggled = !this.iconOnlyToggled;
       if (this.iconOnlyToggled) {
         body?.classList?.add('sidebar-icon-only'); //đóng
-        CacheAll.setCookie(
+        this._cookieService.set(
           CacheConst.SIDEBAR_COLLAPSED,
           'collapsed',
           TTL.TOKEN
@@ -252,7 +254,7 @@ export class PagesComponent implements OnInit {
         this._pubSubService.onCollapsedSidebar();
       } else {
         body?.classList?.remove('sidebar-icon-only'); //mở
-        CacheAll.setCookie(
+        this._cookieService.set(
           CacheConst.SIDEBAR_COLLAPSED,
           'non-collapsed',
           TTL.TOKEN
@@ -276,16 +278,16 @@ export class PagesComponent implements OnInit {
 
   handleSkip($event) {
     this._messageService.clear('terms');
-    // CacheAll.deleteCookie(CacheConst.IS_AGREE);
-    // CacheAll.deleteCookie(CacheConst.IS_AGREE_NEW);
+    // this._cookieService.delete(CacheConst.IS_AGREE);
+    // this._cookieService.delete(CacheConst.IS_AGREE_NEW);
   }
 
   handleAgree($event) {
     this._messageService.clear('terms');
-    CacheAll.deleteCookie(CacheConst.IS_AGREE);
-    CacheAll.deleteCookie(CacheConst.IS_AGREE_NEW);
+    this._cookieService.delete(CacheConst.IS_AGREE);
+    this._cookieService.delete(CacheConst.IS_AGREE_NEW);
 
-    const userId = CacheAll.getCookie(CacheConst.USER_ID);
+    const userId = this._cookieService.get(CacheConst.USER_ID);
     const data = {
       User: {
         Id: userId,
@@ -387,8 +389,8 @@ export class PagesComponent implements OnInit {
         if (result.code == 0) {
           const message = this._translateService.instant('update-success');
           this._toastrService.success(message);
-          CacheAll.setCookie(CacheConst.IS_AGREE, 'true', 0);
-          CacheAll.setCookie(CacheConst.IS_AGREE_NEW, 'true', 0);
+          this._cookieService.set(CacheConst.IS_AGREE, 'true', 0);
+          this._cookieService.set(CacheConst.IS_AGREE_NEW, 'true', 0);
           this._routerService.navigate([
             this.isEnt
               ? SystemRoutingEnum.ENT_ROLE_HOME
@@ -408,7 +410,7 @@ export class PagesComponent implements OnInit {
     const rs = await this._termsUserLog.checkExist(userId).toPromise();
     const result = rs as ApiReturnModel;
     const isExist = result.data;
-    CacheAll.setCookie(CacheConst.IS_AGREE, isExist, 0);
+    this._cookieService.set(CacheConst.IS_AGREE, isExist, 0);
     if (!isExist) this._showPopupNotExistTerms();
     else await this._checkExistNewTerms(userId);
     return result;
@@ -418,7 +420,7 @@ export class PagesComponent implements OnInit {
     const rs = await this._termsUserLog.checkExistNew(userId).toPromise();
     const result = rs as ApiReturnModel;
     const isExist = result.data;
-    CacheAll.setCookie(CacheConst.IS_AGREE_NEW, isExist, 0);
+    this._cookieService.set(CacheConst.IS_AGREE_NEW, isExist, 0);
     if (!isExist) this._showPopupNotExistNewTerms();
     return result;
   }
@@ -444,7 +446,7 @@ export class PagesComponent implements OnInit {
   }
 
   checkFirstChangePassword() {
-    const isFirstCookie = CacheAll.getCookie(CacheConst.IS_FIRST);
+    const isFirstCookie = this._cookieService.get(CacheConst.IS_FIRST);
     const isFirst = JSON.parse(isFirstCookie ? isFirstCookie : 'false');
     if (isFirst) {
       this._messageService.add({
@@ -499,7 +501,7 @@ export class PagesComponent implements OnInit {
       this.idleState = 'TIMED_OUT';
       const visibilityState = document.visibilityState;
       if (visibilityState === 'visible') {
-        const token = CacheAll.getCookie(CacheConst.USER_TOKEN);
+        const token = this._cookieService.get(CacheConst.USER_TOKEN);
         const warningMessage =
           'Hệ thống tự động đăng xuất sau 1 giờ khi người dùng không thực hiện bất kỳ thao tác nào !';
         if (token) {
@@ -509,26 +511,26 @@ export class PagesComponent implements OnInit {
               if (result.code == 0) {
                 this._toastrService.warning(warningMessage);
 
-                const idTokenSSO = CacheAll.getCookie(
+                const idTokenSSO = this._cookieService.get(
                   CacheConst.USER_TOKEN_SSO_ID
                 );
                 const logoutSSOUrl = environment?.LOGOUT_SSO_URL;
 
-                CacheAll.deleteCookie(CacheConst.USER_TOKEN);
-                CacheAll.deleteCookie(CacheConst.USER_TOKEN_SSO);
-                CacheAll.deleteCookie(CacheConst.USER_TOKEN_SSO_ID);
-                CacheAll.deleteCookie(CacheConst.USER_ID);
-                CacheAll.deleteCookie(CacheConst.DOMAIN_ID);
-                CacheAll.deleteCookie(CacheConst.DOMAIN_NAME);
-                CacheAll.deleteCookie(CacheConst.PROVINCE_ID);
-                CacheAll.deleteCookie(CacheConst.USER_AREA);
-                CacheAll.deleteCookie(CacheConst.BOUNDARY_PARAMS);
-                CacheAll.deleteCookie(CacheConst.USER_IMAGE);
-                CacheAll.deleteCookie(CacheConst.USER_DETAIL);
-                CacheAll.deleteCookie(CacheConst.USER_SESSION);
-                CacheAll.deleteCookie(CacheConst.IS_FIRST);
-                CacheAll.deleteCookie(CacheConst.IS_AGREE);
-                CacheAll.deleteCookie(CacheConst.IS_AGREE_NEW);
+                this._cookieService.delete(CacheConst.USER_TOKEN);
+                this._cookieService.delete(CacheConst.USER_TOKEN_SSO);
+                this._cookieService.delete(CacheConst.USER_TOKEN_SSO_ID);
+                this._cookieService.delete(CacheConst.USER_ID);
+                this._cookieService.delete(CacheConst.DOMAIN_ID);
+                this._cookieService.delete(CacheConst.DOMAIN_NAME);
+                this._cookieService.delete(CacheConst.PROVINCE_ID);
+                this._cookieService.delete(CacheConst.USER_AREA);
+                this._cookieService.delete(CacheConst.BOUNDARY_PARAMS);
+                this._cookieService.delete(CacheConst.USER_IMAGE);
+                this._cookieService.delete(CacheConst.USER_DETAIL);
+                this._cookieService.delete(CacheConst.USER_SESSION);
+                this._cookieService.delete(CacheConst.IS_FIRST);
+                this._cookieService.delete(CacheConst.IS_AGREE);
+                this._cookieService.delete(CacheConst.IS_AGREE_NEW);
 
                 if (idTokenSSO && logoutSSOUrl) {
                   const decodeLogoutSSOUrl = decodeURIComponent(logoutSSOUrl);

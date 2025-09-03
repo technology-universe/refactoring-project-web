@@ -16,6 +16,7 @@ import { LayerConstant } from '@app/core/constant/api-main/Layer_Constant';
 import { GlobalVariables } from '@app/core/constant/global-variables';
 import { statisticPBCert, statisticPBDoc } from '@app/pages/statistic/shared/sharemodles/models';
 import { jsPdfTable } from '@app/pages/statistic/shared/sharemodles/font';
+import { CookieService } from 'ngx-cookie-service';
 
 
 @Injectable()
@@ -30,8 +31,9 @@ export class ReportService {
 
     constructor(private http: HttpClient,
         public translate: TranslateService,
+        private _cookieService: CookieService
     ) {
-        this.token = CacheAll.getCookie(CacheConst.USER_TOKEN);
+        this.token = this._cookieService.get(CacheConst.USER_TOKEN);
     }
 
     mainApiUrl = environment.MAIN_API_URL;

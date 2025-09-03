@@ -5,13 +5,13 @@ import { ToastrService } from 'ngx-toastr';
 import { LayerListService } from '@app/core/services/layerlist/layerlist.service';
 import { PopupConfig } from '@app/reused/shared/config/popup.config';
 import { ObjectFieldModel } from '@app/shared/models/main.model';
-import { CacheAll } from '@app/core/lib/cache';
 import { CacheConst } from '@app/core/constant/AnyConstant';
 import { ConfirmModalComponent } from '@app/reused/confirm-modal/confirm-modal.component';
 import { TermsUserService } from '@app/core/services/terms-privacy-policy/terms-user.service';
 import { TranslateService } from '@ngx-translate/core';
 import { Router } from '@angular/router';
 import { AgreementType } from '@app/shared/enums/agreement-type.enum';
+import { CookieService } from 'ngx-cookie-service';
 
 @Component({
   selector: 'app-user-agreement-management',
@@ -64,7 +64,7 @@ export class UserAgreementManagementComponent implements OnInit {
     private _authService: AuthService,
     private _toastrService: ToastrService,
     private _translateService: TranslateService,
-    private _routerService: Router,
+    private _cookieService: CookieService,
     private _layerListService: LayerListService,
     private _termsUser: TermsUserService
   ) {}
@@ -74,9 +74,9 @@ export class UserAgreementManagementComponent implements OnInit {
   //#region Lifecycle Hook
 
   ngOnInit(): void {
-    const isAgreeCookie = CacheAll.getCookie(CacheConst.IS_AGREE);
+    const isAgreeCookie = this._cookieService.get(CacheConst.IS_AGREE);
     this.isAgree = isAgreeCookie ? JSON.parse(isAgreeCookie) : false;
-    this.selectedUserId = CacheAll.getCookie(CacheConst.USER_ID);
+    this.selectedUserId = this._cookieService.get(CacheConst.USER_ID);
     const today = new Date();
     const fromDate = new Date(today.getFullYear(), today.getMonth(), 1);
     const toDate = new Date(
@@ -194,8 +194,8 @@ export class UserAgreementManagementComponent implements OnInit {
           const message = this._translateService.instant('update-success');
           this._toastrService.success(message);
           this.isAgree = false;
-          CacheAll.setCookie(CacheConst.IS_AGREE, this.isAgree.toString(), 0);
-          CacheAll.setCookie(CacheConst.IS_AGREE_NEW, this.isAgree.toString(), 0);
+          this._cookieService.set(CacheConst.IS_AGREE, this.isAgree.toString(), 0);
+          this._cookieService.set(CacheConst.IS_AGREE_NEW, this.isAgree.toString(), 0);
         } else {
           this._toastrService.error(result.message);
         }

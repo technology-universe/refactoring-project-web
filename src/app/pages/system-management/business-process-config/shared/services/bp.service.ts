@@ -5,6 +5,7 @@ import { BusiProcConstant } from '@core/constant/api-main/BusiProcConstant';
 import { CacheAll } from '@core/lib/cache';
 import { ActionProcessModel, ActionProcStepModel, SaveProcStepsLinkModel } from '../models/bp.model';
 import { CacheConst } from '@app/core/constant/AnyConstant';
+import { CookieService } from 'ngx-cookie-service';
 
 @Injectable({
   providedIn: 'root'
@@ -15,8 +16,8 @@ export class BPService {
   pbApiUrl = environment.PB_API_URL;
   catApiUrl = environment.CAT_API_URL;
 
-  constructor(private http: HttpClient) { 
-    this.token = CacheAll.getCookie(CacheConst.USER_TOKEN);
+  constructor(private http: HttpClient, private _cookieService: CookieService) { 
+    this.token = this._cookieService.get(CacheConst.USER_TOKEN);
   }
 
   //#region Lĩnh vực

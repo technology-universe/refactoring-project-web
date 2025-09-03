@@ -11,6 +11,7 @@ import { PermissionType } from '../enums/permission.enum';
 import { LayerConstant } from '@core/constant/api-main/Layer_Constant';
 import { UserBPPermissionModel, CreateUserBPPermissionModel } from '@shared/models/user-permission.model';
 import { Router } from '@angular/router';
+import { CookieService } from 'ngx-cookie-service';
 
 @Injectable({
   providedIn: 'root'
@@ -24,8 +25,8 @@ export class UserPermissionService {
   _currentPermission: UserPermisisonModel[] = [];
   _isGetPerm: boolean = false;
 
-  constructor(private http: HttpClient, private authService: AuthService, private routerService: Router) { 
-    this.userId = CacheAll.getCookie(CacheConst.USER_ID);
+  constructor(private http: HttpClient, private authService: AuthService, private routerService: Router, private _cookieService: CookieService) { 
+    this.userId = this._cookieService.get(CacheConst.USER_ID);
     this.loadListLayerPermission();
   }
 

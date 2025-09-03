@@ -4,6 +4,7 @@ import { HttpClient, HttpHeaders } from '@angular/common/http';
 import { Constant } from '@core/constant/api-main/Constant';
 import { CacheAll } from '@core/lib/cache';
 import { CacheConst } from '@app/core/constant/AnyConstant';
+import { CookieService } from 'ngx-cookie-service';
 
 
 @Injectable({
@@ -13,8 +14,8 @@ export class RpaTrendingService {
     apiUrl = environment.RPA_API_URL;
     token: string
 
-    constructor(private http: HttpClient) {
-        this.token = CacheAll.getCookie(CacheConst.USER_TOKEN)
+    constructor(private http: HttpClient, private _cookieService: CookieService) {
+        this.token = this._cookieService.get(CacheConst.USER_TOKEN)
     }
 
     getList(model: string, objclassCode: string) {

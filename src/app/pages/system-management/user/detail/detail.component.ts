@@ -12,6 +12,7 @@ import { AuthService } from '@app/core/services/auth/auth.service';
 import { BasicService } from '@core/services/basic/basic.service';
 import { CacheAll } from '@app/core/lib/cache';
 import { RestrictStatusType } from '@app/shared/enums/restrict-status-type.enum';
+import { CookieService } from 'ngx-cookie-service';
 
 @Component({
   selector: 'app-detail',
@@ -29,7 +30,7 @@ export class DetailComponent implements OnInit {
   modalType: string;
 
   constructor(public authService: AuthService, public userService: UserService, public toast: ToastrService, public translate: TranslateService,
-    private routerService: Router, public activatedRoute: ActivatedRoute, public basicService: BasicService) { 
+    private routerService: Router, public activatedRoute: ActivatedRoute, public basicService: BasicService, private _cookieService: CookieService) { 
       this.activatedRoute.params.subscribe(params => {
         this.userId = params.id;
       })
@@ -96,7 +97,7 @@ export class DetailComponent implements OnInit {
   }
 
   isOwnerAccount() {
-    const userId = CacheAll.getCookie(CacheConst.USER_ID);
+    const userId = this._cookieService.get(CacheConst.USER_ID);
     const result = this.userId === userId;
     return result;
   }

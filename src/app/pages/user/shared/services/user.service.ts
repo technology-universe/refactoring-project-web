@@ -6,6 +6,7 @@ import { CacheAll } from '@core/lib/cache';
 import { UserDataModel } from '@shared/models/auth.model';
 import { UpdateUserModel, ChangePassUserModel } from '../models/user.model';
 import { CacheConst } from '@app/core/constant/AnyConstant';
+import { CookieService } from 'ngx-cookie-service';
 
 @Injectable({
   providedIn: 'root'
@@ -57,22 +58,22 @@ export class UserService {
     }
   }
 
-  constructor(private http: HttpClient) {}
+  constructor(private http: HttpClient, private _cookieService: CookieService) {}
 
   getUserDetail(){
-    const userId = CacheAll.getCookie(CacheConst.USER_ID)
+    const userId = this._cookieService.get(CacheConst.USER_ID)
     const url = this.systemApiUrl.concat(Constant.USER_DETAIL).replace('{user_id}', userId);
     return this.http.get(url);
   }
 
   updateUser(data: UpdateUserModel){
-    const userId = CacheAll.getCookie(CacheConst.USER_ID)
+    const userId = this._cookieService.get(CacheConst.USER_ID)
     const url = this.systemApiUrl.concat(Constant.USER_UPDATE).replace('{user_id}', userId);
     return this.http.put(url, data);
   }
 
   changePassUser(data: ChangePassUserModel){
-    const userId = CacheAll.getCookie(CacheConst.USER_ID)
+    const userId = this._cookieService.get(CacheConst.USER_ID)
     const url = this.systemApiUrl.concat(Constant.USER_CHANGE_PASS).replace('{user_id}', userId);
     return this.http.post(url, data);
   }

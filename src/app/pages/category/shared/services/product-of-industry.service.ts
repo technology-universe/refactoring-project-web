@@ -16,7 +16,7 @@ export class ProductOfIndustryService {
     userId: string
 
     constructor(private http: HttpClient) {
-        this.token = CacheAll.getCookie("token")
+        this.token = CacheAll.getCookie(CacheConst.USER_TOKEN)
         this.userId = CacheAll.getCookie(CacheConst.USER_ID)
     }
 

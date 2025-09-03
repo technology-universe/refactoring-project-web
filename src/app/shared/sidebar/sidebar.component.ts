@@ -173,7 +173,7 @@ export class SidebarComponent implements OnInit {
     this.isSuperAdmin = this.authService.isSuperAdmin();
     this.isEnt = this.authService.isEnt();
 
-    CacheAll.setCookie(
+    this._cookieService.set(
       CacheConst.SIDEBAR_COLLAPSED,
       'non-collapsed',
       TTL.TOKEN
@@ -319,24 +319,24 @@ export class SidebarComponent implements OnInit {
     //clear old cookie
     this.authService.logout().subscribe(
       (rs) => {
-        const idTokenSSO = CacheAll.getCookie(CacheConst.USER_TOKEN_SSO_ID);
+        const idTokenSSO = this._cookieService.get(CacheConst.USER_TOKEN_SSO_ID);
         const logoutSSOUrl = environment?.LOGOUT_SSO_URL;
 
-        CacheAll.deleteCookie(CacheConst.USER_TOKEN);
-        CacheAll.deleteCookie(CacheConst.USER_TOKEN_SSO);
-        CacheAll.deleteCookie(CacheConst.USER_TOKEN_SSO_ID);
-        CacheAll.deleteCookie(CacheConst.USER_ID);
-        CacheAll.deleteCookie(CacheConst.DOMAIN_ID);
-        CacheAll.deleteCookie(CacheConst.DOMAIN_NAME);
-        CacheAll.deleteCookie(CacheConst.PROVINCE_ID);
-        CacheAll.deleteCookie(CacheConst.USER_AREA);
-        CacheAll.deleteCookie(CacheConst.BOUNDARY_PARAMS);
-        CacheAll.deleteCookie(CacheConst.USER_IMAGE);
-        CacheAll.deleteCookie(CacheConst.USER_DETAIL);
-        CacheAll.deleteCookie(CacheConst.USER_SESSION);
-        CacheAll.deleteCookie(CacheConst.IS_FIRST);
-        CacheAll.deleteCookie(CacheConst.IS_AGREE);
-        CacheAll.deleteCookie(CacheConst.IS_AGREE_NEW);
+        this._cookieService.delete(CacheConst.USER_TOKEN);
+        this._cookieService.delete(CacheConst.USER_TOKEN_SSO);
+        this._cookieService.delete(CacheConst.USER_TOKEN_SSO_ID);
+        this._cookieService.delete(CacheConst.USER_ID);
+        this._cookieService.delete(CacheConst.DOMAIN_ID);
+        this._cookieService.delete(CacheConst.DOMAIN_NAME);
+        this._cookieService.delete(CacheConst.PROVINCE_ID);
+        this._cookieService.delete(CacheConst.USER_AREA);
+        this._cookieService.delete(CacheConst.BOUNDARY_PARAMS);
+        this._cookieService.delete(CacheConst.USER_IMAGE);
+        this._cookieService.delete(CacheConst.USER_DETAIL);
+        this._cookieService.delete(CacheConst.USER_SESSION);
+        this._cookieService.delete(CacheConst.IS_FIRST);
+        this._cookieService.delete(CacheConst.IS_AGREE);
+        this._cookieService.delete(CacheConst.IS_AGREE_NEW);
 
         if (idTokenSSO && logoutSSOUrl) {
           const decodeLogoutSSOUrl = decodeURIComponent(logoutSSOUrl);
@@ -499,7 +499,7 @@ export class SidebarComponent implements OnInit {
   }
 
   checkImg() {
-    let imgUrl = CacheAll.getCookie(CacheConst.USER_IMAGE);
+    let imgUrl = this._cookieService.get(CacheConst.USER_IMAGE);
     this.avatarUrl = imgUrl;
     return this.avatarUrl.toLowerCase().match(/\.(jpeg|jpg|gif|png)$/) != null;
   }
@@ -519,7 +519,7 @@ export class SidebarComponent implements OnInit {
   }
 
   checkIsCollapsed() {
-    let bool = CacheAll.getCookie(CacheConst.SIDEBAR_COLLAPSED);
+    let bool = this._cookieService.get(CacheConst.SIDEBAR_COLLAPSED);
     if (bool === 'collapsed') return true;
     else if (bool === 'non-collapsed') return false;
     else return false;
@@ -619,7 +619,7 @@ export class SidebarComponent implements OnInit {
     return true;
     // if (this.isPOCEnvironment) return true;
 
-    // const cookieValue = CacheAll.getCookie(CacheConst.IS_AGREE);
+    // const cookieValue = this._cookieService.get(CacheConst.IS_AGREE);
     // if (!cookieValue) return false;
     // const isAgree = Boolean(JSON.parse(cookieValue));
     // return isAgree;

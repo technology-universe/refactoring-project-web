@@ -22,16 +22,16 @@ export class AuthService {
   loginData: LoginModel;
 
   public get userId(): string {
-    return CacheAll.getCookie(CacheConst.USER_ID);
+    return this._cookieService.get(CacheConst.USER_ID);
   }
   public get deviceId(): string {
-    return CacheAll.getCookie(CacheConst.DEVICE_ID);
+    return this._cookieService.get(CacheConst.DEVICE_ID);
   }
   public get userDetail(): any {
     return this.getCurrentUser();
   }
   public get token(): string {
-    return CacheAll.getCookie(CacheConst.USER_TOKEN);
+    return this._cookieService.get(CacheConst.USER_TOKEN);
   }
 
   constructor(
@@ -61,7 +61,7 @@ export class AuthService {
   }
 
   checkValidUser(callback) {
-    let token = CacheAll.getCookie(CacheConst.USER_TOKEN);
+    let token = this._cookieService.get(CacheConst.USER_TOKEN);
     this.checkValidToken(token).subscribe(
       (rs) => {
         let result = rs as ApiReturnModel;
@@ -79,20 +79,20 @@ export class AuthService {
 
   checkInvalidResponse(data: ApiReturnModel): boolean {
     if (data?.code == 1) {
-      CacheAll.deleteCookie(CacheConst.USER_TOKEN);
-      CacheAll.deleteCookie(CacheConst.USER_TOKEN_SSO);
-      CacheAll.deleteCookie(CacheConst.USER_TOKEN_SSO_ID);
-      CacheAll.deleteCookie(CacheConst.USER_ID);
-      CacheAll.deleteCookie(CacheConst.DOMAIN_ID);
-      CacheAll.deleteCookie(CacheConst.PROVINCE_ID);
-      CacheAll.deleteCookie(CacheConst.USER_AREA);
-      CacheAll.deleteCookie(CacheConst.BOUNDARY_PARAMS);
-      CacheAll.deleteCookie(CacheConst.USER_IMAGE);
-      CacheAll.deleteCookie(CacheConst.USER_DETAIL);
-      CacheAll.deleteCookie(CacheConst.USER_SESSION);
-      CacheAll.deleteCookie(CacheConst.IS_FIRST);
-      CacheAll.deleteCookie(CacheConst.IS_AGREE);
-      CacheAll.deleteCookie(CacheConst.IS_AGREE_NEW);
+      this._cookieService.delete(CacheConst.USER_TOKEN);
+      this._cookieService.delete(CacheConst.USER_TOKEN_SSO);
+      this._cookieService.delete(CacheConst.USER_TOKEN_SSO_ID);
+      this._cookieService.delete(CacheConst.USER_ID);
+      this._cookieService.delete(CacheConst.DOMAIN_ID);
+      this._cookieService.delete(CacheConst.PROVINCE_ID);
+      this._cookieService.delete(CacheConst.USER_AREA);
+      this._cookieService.delete(CacheConst.BOUNDARY_PARAMS);
+      this._cookieService.delete(CacheConst.USER_IMAGE);
+      this._cookieService.delete(CacheConst.USER_DETAIL);
+      this._cookieService.delete(CacheConst.USER_SESSION);
+      this._cookieService.delete(CacheConst.IS_FIRST);
+      this._cookieService.delete(CacheConst.IS_AGREE);
+      this._cookieService.delete(CacheConst.IS_AGREE_NEW);
       let currentUrl = window.location.pathname;
       this._routerService.navigate(['auth'], {
         queryParams: { redirectUrl: currentUrl },

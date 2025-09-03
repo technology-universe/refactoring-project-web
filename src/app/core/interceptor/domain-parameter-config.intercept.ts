@@ -9,16 +9,17 @@ import {
 import { Observable } from 'rxjs';
 import { CacheAll } from '../lib/cache';
 import { CacheConst } from '../constant/AnyConstant';
+import { CookieService } from 'ngx-cookie-service';
 
 @Injectable()
 export class DomainParameterConfigInterceptor implements HttpInterceptor {
-  constructor() {}
+  constructor(private _cookieService: CookieService) {}
 
   intercept(
     httpRequest: HttpRequest<any>,
     next: HttpHandler
   ): Observable<HttpEvent<any>> {
-    const domainId = CacheAll.getCache(CacheConst.DOMAIN_ID);
+    const domainId = this._cookieService.get(CacheConst.DOMAIN_ID);
     const decodeURL = decodeURIComponent(httpRequest.urlWithParams);
     const validURL = decodeURL?.replace(/{domainid}/gi, domainId);
     const clonedRequest = httpRequest.clone({

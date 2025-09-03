@@ -20,6 +20,7 @@ import { UnitService } from '../../../category/shared/services/unit.service';
 import { IconModel } from '../../shared/models/icon.model';
 import { IconService } from '../../shared/services/icon.service';
 import { ReportModel } from '../../shared/models/report.model';
+import { CookieService } from 'ngx-cookie-service';
 
 @Component({
 	selector: 'app-plan-target-create',
@@ -63,7 +64,7 @@ export class PlanTargetCreateComponent implements OnInit {
 	constructor(private planTargetService: PlanTargetService
 		, private unitService: UnitService
 		, private iconService: IconService
-		
+		, private _cookieService: CookieService
 		, private modalService: NgbModal
 		, private http: HttpClient
 		, private toast: ToastrService
@@ -479,7 +480,7 @@ export class PlanTargetCreateComponent implements OnInit {
 
 	uploadFile(iconId: string) {
 		if (this.isUpload && iconId) {
-			let token = CacheAll.getCookie(CacheConst.USER_TOKEN);
+			let token = this._cookieService.get(CacheConst.USER_TOKEN);
 			let mainApiUrl = environment.MAIN_API_URL;
 
 			const headers = new HttpHeaders({

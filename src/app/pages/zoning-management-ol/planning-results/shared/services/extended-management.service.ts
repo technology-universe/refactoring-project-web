@@ -6,6 +6,7 @@ import { CacheConst } from '@core/constant/AnyConstant';
 import { UpdateObjFieldModel, LayerFieldsModel } from '@shared/models/layerlist.model';
 import { LayerConstant } from '@core/constant/api-main/Layer_Constant';
 import { Constant } from '@core/constant/api-system/Constant';
+import { CookieService } from 'ngx-cookie-service';
 
 @Injectable({
   providedIn: 'root'
@@ -15,8 +16,8 @@ export class ExtendedManagementService {
   mainApiUrl = environment.MAIN_API_URL;
   token: string;
   
-  constructor(private http: HttpClient) { 
-    this.token = CacheAll.getCookie(CacheConst.USER_TOKEN);
+  constructor(private http: HttpClient, private _cookieService: CookieService) { 
+    this.token = this._cookieService.get(CacheConst.USER_TOKEN);
   }
   //#region BaseEnt
   getListBaseEnt(layerCode: string, layerSubCode: string){

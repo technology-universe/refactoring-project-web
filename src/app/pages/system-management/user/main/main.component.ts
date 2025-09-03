@@ -14,6 +14,7 @@ import { AuthService } from '@app/core/services/auth/auth.service';
 import { CacheAll } from '@app/core/lib/cache';
 import { RestrictStatusType } from '@app/shared/enums/restrict-status-type.enum';
 import { environment } from '@env/environment';
+import { CookieService } from 'ngx-cookie-service';
 
 @Component({
   selector: 'app-main',
@@ -52,7 +53,7 @@ export class MainComponent implements OnInit {
   totalRowOfTable: number = 0;
   
   constructor(public authService: AuthService, public userService: UserService, private routerService: Router, public activatedRoute: ActivatedRoute, 
-    public toast: ToastrService, public translate: TranslateService, public basicService: BasicService) {
+    public toast: ToastrService, public translate: TranslateService, public basicService: BasicService, private _cookieService: CookieService) {
     this.activatedRoute.queryParams.subscribe(data => {
       this.page = data.page ? parseInt(data.page) : 1;
       this.searchKey = data.searchKey ? data.searchKey : "";
@@ -272,7 +273,7 @@ export class MainComponent implements OnInit {
 
   isOwnerAccount(account) {
     const accountId = account.id;
-    const userId = CacheAll.getCookie(CacheConst.USER_ID);
+    const userId = this._cookieService.get(CacheConst.USER_ID);
     const result = accountId === userId;
     return result;
   }

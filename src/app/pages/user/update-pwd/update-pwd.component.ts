@@ -8,7 +8,6 @@ import { Validator, MustMatch } from '@core/lib/validator';
 import { ApiReturnModel } from '@shared/models/global.model';
 import { ChangePassUserModel } from '../shared/models/user.model';
 import { AuthService } from '@app/core/services/auth/auth.service';
-import { CacheAll } from '@app/core/lib/cache';
 import { CacheConst } from '@app/core/constant/AnyConstant';
 import { environment } from '@env/environment';
 import { BasicService } from '@app/core/services/basic/basic.service';
@@ -106,23 +105,23 @@ export class UpdatePwdComponent implements OnInit {
         let result = rs as ApiReturnModel;
         if (result.code == 0) {
           this.toast.warning('Hệ thống tự động đăng xuất sau 3 giây');
-          const idTokenSSO = CacheAll.getCookie(CacheConst.USER_TOKEN_SSO_ID);
+          const idTokenSSO = this._cookieService.get(CacheConst.USER_TOKEN_SSO_ID);
           const logoutSSOUrl = environment?.LOGOUT_SSO_URL;
-          CacheAll.deleteCookie(CacheConst.USER_TOKEN);
-          CacheAll.deleteCookie(CacheConst.USER_TOKEN_SSO);
-          CacheAll.deleteCookie(CacheConst.USER_TOKEN_SSO_ID);
-          CacheAll.deleteCookie(CacheConst.USER_ID);
-          CacheAll.deleteCookie(CacheConst.DOMAIN_ID);
-          CacheAll.deleteCookie(CacheConst.DOMAIN_NAME);
-          CacheAll.deleteCookie(CacheConst.PROVINCE_ID);
-          CacheAll.deleteCookie(CacheConst.USER_AREA);
-          CacheAll.deleteCookie(CacheConst.BOUNDARY_PARAMS);
-          CacheAll.deleteCookie(CacheConst.USER_IMAGE);
-          CacheAll.deleteCookie(CacheConst.USER_DETAIL);
-          CacheAll.deleteCookie(CacheConst.USER_SESSION);
-          CacheAll.deleteCookie(CacheConst.IS_FIRST);
-          CacheAll.deleteCookie(CacheConst.IS_AGREE);
-          CacheAll.deleteCookie(CacheConst.IS_AGREE_NEW);
+          this._cookieService.delete(CacheConst.USER_TOKEN);
+          this._cookieService.delete(CacheConst.USER_TOKEN_SSO);
+          this._cookieService.delete(CacheConst.USER_TOKEN_SSO_ID);
+          this._cookieService.delete(CacheConst.USER_ID);
+          this._cookieService.delete(CacheConst.DOMAIN_ID);
+          this._cookieService.delete(CacheConst.DOMAIN_NAME);
+          this._cookieService.delete(CacheConst.PROVINCE_ID);
+          this._cookieService.delete(CacheConst.USER_AREA);
+          this._cookieService.delete(CacheConst.BOUNDARY_PARAMS);
+          this._cookieService.delete(CacheConst.USER_IMAGE);
+          this._cookieService.delete(CacheConst.USER_DETAIL);
+          this._cookieService.delete(CacheConst.USER_SESSION);
+          this._cookieService.delete(CacheConst.IS_FIRST);
+          this._cookieService.delete(CacheConst.IS_AGREE);
+          this._cookieService.delete(CacheConst.IS_AGREE_NEW);
           setTimeout(() => {
             if (idTokenSSO && logoutSSOUrl) {
               const decodeLogoutSSOUrl = decodeURIComponent(logoutSSOUrl);
@@ -140,11 +139,11 @@ export class UpdatePwdComponent implements OnInit {
         this.toast.error(error.message);
       }
     );
-    // CacheAll.deleteCookie(CacheConst.USER_TOKEN);
-    // CacheAll.deleteCookie(CacheConst.USER_ID);
-    // CacheAll.deleteCookie(CacheConst.USER_IMAGE);
-    // CacheAll.deleteCookie(CacheConst.USER_DETAIL);
-    // CacheAll.deleteCookie(CacheConst.USER_SESSION);
+    // this._cookieService.delete(CacheConst.USER_TOKEN);
+    // this._cookieService.delete(CacheConst.USER_ID);
+    // this._cookieService.delete(CacheConst.USER_IMAGE);
+    // this._cookieService.delete(CacheConst.USER_DETAIL);
+    // this._cookieService.delete(CacheConst.USER_SESSION);
     // this.routerService.navigate(["auth"], { queryParams: {} });
   }
 

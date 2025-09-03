@@ -4,11 +4,13 @@ import { Observable } from 'rxjs';
 import { CacheAll } from '@core/lib/cache';
 import { CacheConst } from '@core/constant/AnyConstant';
 import { environment } from '@env/environment';
+import { CookieService } from 'ngx-cookie-service';
 
 @Injectable()
 export class HeaderConfigInterceptor implements HttpInterceptor {
+  constructor(private _cookieService: CookieService) {}
   intercept(httpRequest: HttpRequest<any>, next: HttpHandler): Observable<HttpEvent<any>> {
-    const token = CacheAll.getCookie(CacheConst.USER_TOKEN);
+    const token = this._cookieService.get(CacheConst.USER_TOKEN);
     let clonedRequest;
     /**
      * But when the data of the body is an instance of FormData, we can assume that we are uploading an file.

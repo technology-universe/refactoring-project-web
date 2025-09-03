@@ -14,6 +14,7 @@ import { CacheConst, Constant, TTL } from '@app/core/constant/AnyConstant';
 import { ChangeAvatarModalComponent } from '@reused/change-avatar-modal/change-avatar-modal.component';
 import { Basic } from '@app/core/lib/basic';
 import { AuthService } from '@core/services/auth/auth.service';
+import { CookieService } from 'ngx-cookie-service';
 
 @Component({
   selector: 'app-update-infor',
@@ -29,7 +30,7 @@ export class UpdateInforComponent implements OnInit {
   actionFormGroup: FormGroup;
 
   constructor(public authService:AuthService, public userService: UserService, public toast: ToastrService, public translate: TranslateService,
-    private routerService: Router, public activatedRoute: ActivatedRoute, public pubSubService: PubSubService) {
+    private routerService: Router, public activatedRoute: ActivatedRoute, public pubSubService: PubSubService, private _cookieService: CookieService) {
       this.actionFormGroup = new FormGroup({
         firstName: new FormControl('', [Validators.required, Validators.maxLength(50), Validator.TextValidator]),
         lastName: new FormControl('', [Validators.required, Validators.maxLength(50), Validator.TextValidator]),
@@ -122,7 +123,7 @@ export class UpdateInforComponent implements OnInit {
       let result = rs as ApiReturnModel;
       if (result.code == 0) {
         this.toast.success(this.translate.instant("user-edit-success"));
-        CacheAll.setCookie(CacheConst.USER_IMAGE, data.avatarUrl, TTL.TOKEN);
+        this._cookieService.set(CacheConst.USER_IMAGE, data.avatarUrl, TTL.TOKEN);
         //sync view with pub-sub service
         this.pubSubService.onChangeAvatar();
         this.routerService.navigate(['/user'], {});

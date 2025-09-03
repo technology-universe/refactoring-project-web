@@ -7,6 +7,7 @@ import { CacheAll } from '@app/core/lib/cache';
 import { environment } from '@env/environment';
 import { TranslateService } from '@ngx-translate/core';
 import { Constant } from '@app/core/constant/api-system/Constant';
+import { CookieService } from 'ngx-cookie-service';
 
 
 @Injectable({
@@ -17,9 +18,10 @@ export class DocAssignService {
   token: string;
 
   constructor(private http: HttpClient,
-    public translate: TranslateService
+    public translate: TranslateService,
+    private _cookieService: CookieService
   ) {
-    this.token = CacheAll.getCookie(CacheConst.USER_TOKEN);
+    this.token = this._cookieService.get(CacheConst.USER_TOKEN);
   }
   systemApiUrl = environment.SYSTEM_API_URL;
   mainApiUrl = environment.MAIN_API_URL;

@@ -15,6 +15,7 @@ import { RestrictStatusType } from '@app/shared/enums/restrict-status-type.enum'
 import { environment } from '@env/environment';
 import { PermissionService } from '@app/pages/permissionv2/shared/services/permission.service';
 import { UserService } from '@app/pages/system-management/shared/services/user.service';
+import { CookieService } from 'ngx-cookie-service';
 
 @Component({
   selector: 'app-main',
@@ -63,7 +64,8 @@ export class MainComponent implements OnInit {
     private toast: ToastrService,
     private translate: TranslateService,
     private basicService: BasicService,
-    private permService: PermissionService
+    private permService: PermissionService,
+    private _cookieService: CookieService
   ) {
     this.activatedRoute.queryParams.subscribe((data) => {
       this.page = data.page ? parseInt(data.page) : 1;
@@ -363,7 +365,7 @@ export class MainComponent implements OnInit {
 
   isOwnerAccount(account) {
     const accountId = account.id;
-    const userId = CacheAll.getCookie(CacheConst.USER_ID);
+    const userId = this._cookieService.get(CacheConst.USER_ID);
     const result = accountId === userId;
     return result;
   }

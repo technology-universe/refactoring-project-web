@@ -21,6 +21,7 @@ import { ValueTargetService } from '../indicators/shared/services/value-target.s
 import { YearService } from '../indicators/shared/services/year.service';
 import { PlanModel } from '../indicators/shared/models/plan.model';
 import { PlanService } from '../indicators/shared/services/plan.service';
+import { CookieService } from 'ngx-cookie-service';
 
 @Component({
   selector: 'app-dashboard',
@@ -75,7 +76,8 @@ export class DashboardComponent implements OnInit {
     private _dashboardService: DashboardService,
     private _datePipe: DatePipe,
     private _yearService: YearService,
-    private _planService: PlanService
+    private _planService: PlanService,
+    private _cookieService: CookieService
   ) {}
 
   //#endregion
@@ -88,7 +90,7 @@ export class DashboardComponent implements OnInit {
       isNaN(Number(v))
     );
 
-    this.userId = CacheAll.getCookie(CacheConst.USER_ID);
+    this.userId = this._cookieService.get(CacheConst.USER_ID);
     this.isAdmin = this._authService.isAdmin();
     if (this.isAdmin) {
       // this._loadPermissionGroupByAdmin(this.searchKey);

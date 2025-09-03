@@ -35,6 +35,7 @@ import { ParamService } from '@app/core/services/system/param.service';
 import { CacheConst } from '@app/core/constant/AnyConstant';
 import { CacheAll } from '@app/core/lib/cache';
 import { ParamModel } from '@app/shared/models/param.model';
+import { CookieService } from 'ngx-cookie-service';
 
 @Component({
   selector: 'data-apprasal-maps',
@@ -119,7 +120,8 @@ export class MapAppraisalComponent implements AfterViewInit {
     private _layerListService: LayerListService,
     private _authService: AuthService,
     private _toastService: ToastrService,
-    private _paramService: ParamService
+    private _paramService: ParamService,
+    private _cookieService: CookieService
   ) {}
 
   //#endregion
@@ -271,7 +273,7 @@ export class MapAppraisalComponent implements AfterViewInit {
   }
 
   private _getParamByCondition() {
-    this.domainId = CacheAll.getCookie(CacheConst.DOMAIN_ID);
+    this.domainId = this._cookieService.get(CacheConst.DOMAIN_ID);
     this._registryView();
     this._registryMap();
     this._registryBaseLayer();

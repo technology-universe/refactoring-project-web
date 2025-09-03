@@ -14,6 +14,7 @@ import { CacheAll } from '@app/core/lib/cache';
 import { CacheConst } from '@app/core/constant/AnyConstant';
 import { SharedFormDataDataService } from '../shared/services/shared-data.service';
 import { ActivatedRoute, Router } from '@angular/router';
+import { CookieService } from 'ngx-cookie-service';
 
 @Component({
   selector: 'create-document-tool',
@@ -56,7 +57,7 @@ export class CreateDocumentToolComponent implements OnInit {
   selectedDocAssginee: DocAssginee = null;
 
   amountDocument: number;
-  userId: string = CacheAll.getCookie(CacheConst.USER_ID);
+  userId: string;
 
   //#endregion
 
@@ -70,8 +71,10 @@ export class CreateDocumentToolComponent implements OnInit {
     private _documentService: DocumentService,
     private _shareData: SharedFormDataDataService,
     public routerService: Router,
-    public activatedRoute: ActivatedRoute
+    public activatedRoute: ActivatedRoute,
+    private _cookieService: CookieService
   ) {
+    this.userId = this._cookieService.get(CacheConst.USER_ID);
   }
 
   //#endregion

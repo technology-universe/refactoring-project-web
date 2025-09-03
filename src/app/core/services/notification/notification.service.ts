@@ -6,21 +6,27 @@ import { environment } from '@env/environment';
 import { HttpClient } from '@angular/common/http';
 import { Constant } from '@core/constant/api-notification/Constant';
 import { DateLib } from '@app/core/lib/date';
+import { CookieService } from 'ngx-cookie-service';
 
 @Injectable({
   providedIn: 'root'
 })
 export class NotificationService {
-  userId = CacheAll.getCookie(CacheConst.USER_ID);
-  deviceId = CacheAll.getCookie(CacheConst.DEVICE_ID);
+  userId;
+  deviceId;
   user: string = "it2";
   pass: string = "3RP5gQbzfxeJRPxz";
-  topicName: string = `${this.userId}/${this.deviceId}`;
+  topicName: string;
   notificationApiUrl: string = environment.NOTIFICATION_API_URL;
 
   constructor(
-    private http: HttpClient
-  ) {}
+    private http: HttpClient,
+    private _cookieService: CookieService
+  ) {
+    this.userId = this._cookieService.get(CacheConst.USER_ID);
+    this.deviceId = this._cookieService.get(CacheConst.DEVICE_ID);
+    this.topicName = `${this.userId}/${this.deviceId}`;
+  }
 
   //subscribe to connection success
   public onConnectSuccessfull = new Subject<object>();
