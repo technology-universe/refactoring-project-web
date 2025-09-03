@@ -14,6 +14,9 @@ import { CacheConst } from '../constant/AnyConstant';
 import { SystemRoutingEnum } from '@shared/enums/routing.enum';
 import { MenuPermissionGuard } from './menu-permission.guard';
 import { MainService } from '../services/main/main.service';
+import { ApiReturnModel } from '@app/shared/models/global.model';
+import { ParamModel } from '@app/shared/models/param.model';
+import { ParamService } from '../services/system/param.service';
 
 @Injectable({
   providedIn: 'root',
@@ -26,7 +29,8 @@ export class AuthGuard
     private _toastrService: ToastrService,
     public authService: AuthService,
     public routerService: Router,
-    public mainService: MainService
+    public mainService: MainService,
+    private _paramService: ParamService
   ) {
     super(authService, mainService, routerService);
   }
@@ -37,6 +41,7 @@ export class AuthGuard
   ): Promise<boolean> {
     const isLogin = this.authService.isLoginUser();
     if (!isLogin) return this.isAuth();
+    await this._getParamByCondition();
     return await super.canActivate(route, state);
   }
 
@@ -56,6 +61,7 @@ export class AuthGuard
   ): Promise<boolean> {
     const isLogin = this.authService.isLoginUser();
     if (!isLogin) return this.isAuth();
+    await this._getParamByCondition();
     return await super.canActivateChild(childRoute, state);
   }
 
@@ -74,5 +80,27 @@ export class AuthGuard
       this.routerService.navigate([SystemRoutingEnum.AUTH], {});
     }
     return isLogin;
+  }
+
+  private async _getParamByCondition() {
+    try {
+      JSON.parse(CacheAll.getCookie(CacheConst.USER_AREA));
+    } catch (error) {
+      const domainId = CacheAll.getCookie(CacheConst.DOMAIN_ID);
+      const promise = await this._paramService
+        .getByCondition({
+          code: 'THAMSO_RANHGIOI',
+          catParameterCode: 'THAMSO_RANHGIOI',
+          domainId: domainId,
+        })
+        .toPromise();
+      const res = promise as ApiReturnModel;
+      if (res.code !== 0) return;
+      const data = res.data as ParamModel;
+      const value = JSON.parse(data.value);
+      CacheAll.setCookie(CacheConst.PROVINCE_ID, value.provinceId, 0);
+      CacheAll.setCookie(CacheConst.USER_AREA, data.value, 0);
+      CacheAll.setCookie(CacheConst.BOUNDARY_PARAMS, data.value, 0);
+    }
   }
 }

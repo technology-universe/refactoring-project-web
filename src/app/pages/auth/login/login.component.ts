@@ -186,7 +186,6 @@ export class LoginComponent implements OnInit {
           CacheAll.setCookie(CacheConst.IS_FIRST, JSON.stringify(isFirst), 0);
           CacheAll.setCookie(CacheConst.DOMAIN_ID, domainId, 0);
           CacheAll.setCookie(CacheConst.DOMAIN_NAME, domainName, 0);
-          this._getParamByCondition(domainId);
 
           if (data.tokenSSO?.access_token)
             CacheAll.setCookie(
@@ -295,7 +294,6 @@ export class LoginComponent implements OnInit {
             0
           );
           CacheAll.setCookie(CacheConst.IS_FIRST, JSON.stringify(isFirst), 0);
-          this._getParamByCondition(domainId);
           // Notify license
           if (this.isRemind) {
             this._toastrService.warning(
@@ -346,23 +344,6 @@ export class LoginComponent implements OnInit {
         this._toastrService.error(error.message);
       }
     );
-  }
-
-  private _getParamByCondition(domainId: string) {
-    this._paramService
-      .getByCondition({
-        code: 'THAMSO_RANHGIOI',
-        catParameterCode: 'THAMSO_RANHGIOI',
-        domainId: domainId,
-      })
-      .subscribe((res: ApiReturnModel) => {
-        if (res.code !== 0) return;
-        const data = res.data as ParamModel;
-        const value = JSON.parse(data.value);
-        CacheAll.setCookie(CacheConst.PROVINCE_ID, value.provinceId, 0);
-        CacheAll.setCookie(CacheConst.USER_AREA, data.value, 0);
-        CacheAll.setCookie(CacheConst.BOUNDARY_PARAMS, data.value, 0);
-      });
   }
 
   checkValidRedirectUrl(url: string): boolean {

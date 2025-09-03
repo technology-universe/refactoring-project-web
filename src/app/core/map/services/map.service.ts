@@ -28,7 +28,7 @@ import { Coordinate } from 'ol/coordinate';
 import { createBox, GeometryFunction } from 'ol/interaction/Draw';
 import { LayerEditorModel } from '@app/shared/models/layerlist.model';
 import { SRID } from '../constants/srid.const';
-import { Area } from '@app/shared/models/global.model';
+import { ApiReturnModel, Area } from '@app/shared/models/global.model';
 import * as turf from '@turf/turf';
 import { fromCircle } from 'ol/geom/Polygon';
 import { getArea, getLength } from 'ol/sphere';
@@ -43,7 +43,9 @@ import ResizeObserver from 'node_modules/resize-observer-polyfill';
 import { GlobalVariables } from '@app/core/constant/global-variables';
 import { CacheConst } from '@app/core/constant/AnyConstant';
 import { CacheAll } from '@app/core/lib/cache';
-import { getUserArea } from '@app/core/utils/user-area.util';
+import { ParamModel } from '@app/shared/models/param.model';
+import { ParamService } from '@app/core/services/system/param.service';
+import { ToastrService } from 'ngx-toastr';
 
 @Injectable({
   providedIn: 'root',
@@ -112,44 +114,31 @@ export class MapService {
   //#region Variable
 
   private _mapBaseLayers: { type: BasemapType; layer: Tile<TileSource> }[];
-  private _districtTileSource: ImageSource;
   private _wardTileSource: ImageSource;
   private _validObjectLayers: string[] = [];
 
-  get domainId() {
-    return CacheAll.getCookie(CacheConst.DOMAIN_ID);
-  }
-
-  get provinceId() {
-    return getUserArea()?.provinceId;
-  }
-
-  get bbox() {
-    return getUserArea()?.bbox;
-  }
-
-  get wkt() {
-    return getUserArea()?.wkt;
-  }
-
-  get center() {
-    return getUserArea()?.center;
-  }
+  domainId: string;
+  provinceId: string;
+  bbox;
+  wkt;
+  center;
 
   //#endregion
 
   //#region Constructor
 
-  constructor(private http: HttpClient, private basicService: BasicService) {
-    if (this.center?.indexOf(',') > -1)
-      this.CENTER_COORDINATES = this.center.split(',')?.map(Number);
-    // if (this.wkt) {
-    //   const wkt = decodeURIComponent(this.wkt);
-    //   proj4.defs(this.PROJCS_NAME, wkt);
-    // }
-    proj4.defs(this.PROJCS_NAME, this.WKT);
-    register(proj4);
+  constructor(
+    private http: HttpClient,
+    private basicService: BasicService,
+    private _toastrService: ToastrService
+  ) {
+    this.domainId = CacheAll.getCookie(CacheConst.DOMAIN_ID);
+    this.getUserArea();
   }
+
+  //#endregion
+
+  //#region Hooks
 
   //#endregion
 
@@ -1624,6 +1613,30 @@ export class MapService {
       )
     );
     return validListLayerCode;
+  }
+
+  private getUserArea() {
+    try {
+      const userArea = JSON.parse(CacheAll.getCookie(CacheConst.USER_AREA));
+
+      this.provinceId = userArea.provinceId;
+      this.bbox = userArea.bbox;
+      this.wkt = userArea.wkt;
+      this.center = userArea.center;
+      this.configMap();
+    } catch (error) {
+      this._toastrService.error('Không tìm thấy thông số cấu hình ranh giới!');
+    }
+  }
+
+  private configMap() {
+    if (this.center?.indexOf(',') > -1)
+      this.CENTER_COORDINATES = this.center.split(',')?.map(Number);
+
+    // const wkt = this.wkt ? decodeURIComponent(this.wkt) : this.WKT;
+    const wkt = this.WKT;
+    proj4.defs(this.PROJCS_NAME, wkt);
+    register(proj4);
   }
 
   //#endregion
