@@ -7,7 +7,6 @@ import { ToastrService } from 'ngx-toastr';
 import { TranslateService } from '@ngx-translate/core';
 import { CacheConst } from '@app/core/constant/AnyConstant';
 import { AuthService } from '@app/core/services/auth/auth.service';
-import { CookieService } from 'ngx-cookie-service';
 
 @Component({
   selector: 'role-info-modal',
@@ -30,12 +29,12 @@ export class RoleInfoModalComponent implements OnInit {
   token: string
   imgUrl: string | ArrayBuffer;
 
-  constructor(public authService: AuthService, private modalService: NgbModal, public userService: UserService, public toast: ToastrService, public translate: TranslateService, private _cookieService: CookieService) { 
+  constructor(public authService: AuthService, private modalService: NgbModal, public userService: UserService, public toast: ToastrService, public translate: TranslateService) { 
    
   }
 
   ngOnInit(): void {
-    this.token = this._cookieService.get(CacheConst.USER_TOKEN);
+    this.token = CacheAll.getCookie(CacheConst.USER_TOKEN);
     if (!this.centerPage) this.centerPage = false;
     if (!this.size) this.size = 'md'; //size: sm, md, lg
   }

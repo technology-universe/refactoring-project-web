@@ -8,7 +8,6 @@ import { Constant as ContantDepartment } from "@app/core/constant/api-main/Const
 import { LayerConstant } from "@core/constant/api-main/Layer_Constant";
 import { BusiProcConstant } from "@app/core/constant/api-main/BusiProcConstant";
 import { isSTG } from '@app/core/lib/check-province-code';
-import { CookieService } from 'ngx-cookie-service';
 
 @Injectable({
   providedIn: "root",
@@ -16,8 +15,8 @@ import { CookieService } from 'ngx-cookie-service';
 export class ServiceDigitizedRecordsService {
   token: string;
 
-  constructor(private http: HttpClient, public translate: TranslateService, private _cookieService: CookieService) {
-    this.token = this._cookieService.get(CacheConst.USER_TOKEN);
+  constructor(private http: HttpClient, public translate: TranslateService) {
+    this.token = CacheAll.getCookie(CacheConst.USER_TOKEN);
   }
   systemApiUrl = environment.SYSTEM_API_URL;
   mainApiUrl = environment.MAIN_API_URL;

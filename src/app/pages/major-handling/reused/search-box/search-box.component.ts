@@ -16,7 +16,6 @@ import { CacheAll } from '@app/core/lib/cache';
 import { CacheConst } from '@app/core/constant/AnyConstant';
 import { ParamService } from '@app/core/services/system/param.service';
 import { ParamModel } from '@app/shared/models/param.model';
-import { CookieService } from 'ngx-cookie-service';
 
 @Component({
   selector: 'search-box',
@@ -61,7 +60,7 @@ export class SearchBoxDocumentComponent implements OnInit {
     private documentService: DocumentService,
     public translate: TranslateService,
     private administrativeUnitService: AdministrativeUnitService,
-    private _cookieService: CookieService
+    private paramService: ParamService
   ) {
     this.actionFormGroup = new FormGroup({
       unit: new FormControl({ value: 'Sở công thương', disabled: true }),
@@ -311,7 +310,7 @@ export class SearchBoxDocumentComponent implements OnInit {
   }
 
   loadWards() {
-    const boundaryParams = this._cookieService.get(CacheConst.BOUNDARY_PARAMS);
+    const boundaryParams = CacheAll.getCookie(CacheConst.BOUNDARY_PARAMS);
     if (!boundaryParams || boundaryParams == '') {
       this.toast.error('Không tìm thấy thông số cấu hình ranh giới!');
       return;
@@ -332,6 +331,30 @@ export class SearchBoxDocumentComponent implements OnInit {
             this.toast.error(result.message);
         }
       });
+    // const domainId = CacheAll.getCookie(CacheConst.DOMAIN_ID);
+    // this.paramService
+    //   .getByCondition({
+    //     code: 'THAMSO_RANHGIOI',
+    //     catParameterCode: 'THAMSO_RANHGIOI',
+    //     domainId: domainId,
+    //   })
+    //   .subscribe((res: ApiReturnModel) => {
+    //     if (res.code !== 0) return;
+    //     const data = res.data as ParamModel;
+    //     const value = JSON.parse(data.value);
+    //     const provinceId = value.provinceId;
+    //     this.administrativeUnitService
+    //       .getWardByProvinceId(provinceId, 'name', 'asc', '')
+    //       .subscribe((rs) => {
+    //         let result = rs as ApiReturnModel;
+    //         if (result.code == 0) {
+    //           this.wardNames = result.data;
+    //         } else {
+    //           if (!this.authService.checkInvalidResponse(result))
+    //             this.toast.error(result.message);
+    //         }
+    //       });
+    //   });
   }
 
   getListAdmPrcedSector() {

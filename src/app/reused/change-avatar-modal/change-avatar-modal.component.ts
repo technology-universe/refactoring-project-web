@@ -9,7 +9,6 @@ import { CacheConst } from '@app/core/constant/AnyConstant';
 import { Basic } from '@core/lib/basic';
 import { FileSizeType } from '@app/shared/enums/file-size-type.enum';
 import { AuthService } from '@core/services/auth/auth.service';
-import { CookieService } from 'ngx-cookie-service';
 
 @Component({
   selector: 'change-avatar-modal',
@@ -33,12 +32,12 @@ export class ChangeAvatarModalComponent implements OnInit {
   token: string
   imgUrl: string | ArrayBuffer;
 
-  constructor(public authService: AuthService, private modalService: NgbModal, public userService: UserService, public toast: ToastrService, public translate: TranslateService, private _cookieService: CookieService) { 
+  constructor(public authService: AuthService, private modalService: NgbModal, public userService: UserService, public toast: ToastrService, public translate: TranslateService) { 
     this.title = this.title ?? this.translate.instant("user-change_avatar-title");
   }
 
   ngOnInit(): void {
-    this.token = this._cookieService.get(CacheConst.USER_TOKEN);
+    this.token = CacheAll.getCookie(CacheConst.USER_TOKEN);
     if (!this.centerPage) this.centerPage = false;
     if (!this.size) this.size = 'md'; //size: sm, md, lg
   }

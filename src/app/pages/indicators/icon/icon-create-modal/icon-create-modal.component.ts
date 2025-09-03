@@ -21,7 +21,6 @@ import { IconModel } from '../../shared/models/icon.model';
 import { IconService } from '../../shared/services/icon.service';
 import { ReportModel } from '../../shared/models/report.model';
 import { ReportService } from '../../shared/services/report.service';
-import { CookieService } from 'ngx-cookie-service';
 
 @Component({
   selector: 'app-icon-create-modal',
@@ -53,7 +52,7 @@ export class IconCreateModalComponent implements OnInit {
     private modalService: NgbModal,
     private iconService: IconService,
     public reportService: ReportService,
-    private _cookieService: CookieService,
+
     private http: HttpClient,
     public toast: ToastrService,
     public translate: TranslateService
@@ -269,7 +268,7 @@ export class IconCreateModalComponent implements OnInit {
 
   uploadFile(data?) {
     if (this.isUpload && this.iconId) {
-      const token = this._cookieService.get(CacheConst.USER_TOKEN);
+      const token = CacheAll.getCookie(CacheConst.USER_TOKEN);
       // const mainApiUrl = environment.MAIN_API_URL;
       const systemApiUrl = environment.SYSTEM_API_URL;
 

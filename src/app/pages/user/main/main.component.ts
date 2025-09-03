@@ -16,7 +16,6 @@ import { AuthService } from '@core/services/auth/auth.service';
 import { UpdateUserModel } from '../shared/models/user.model';
 import { ConfirmModalComponent } from '@app/reused/confirm-modal/confirm-modal.component';
 import { BasicService } from '@app/core/services/basic/basic.service';
-import { CookieService } from 'ngx-cookie-service';
 
 @Component({
   selector: 'app-main',
@@ -39,7 +38,7 @@ export class MainComponent implements OnInit {
   public deleteModalType: string = 'delete';
 
   constructor(public authService: AuthService, public userService: UserService, public toast: ToastrService, public translate: TranslateService, public basicService: BasicService,
-    private routerService: Router, public activatedRoute: ActivatedRoute, public pubSubService:PubSubService, private userCoreService: UserCoreService, private _cookieService: CookieService) { }
+    private routerService: Router, public activatedRoute: ActivatedRoute, public pubSubService:PubSubService, private userCoreService: UserCoreService) { }
 
   ngOnInit(): void {
     this.isPOCEnvironment = this.basicService.isPOCEnvironment();
@@ -119,7 +118,7 @@ export class MainComponent implements OnInit {
         this.changeAvtModal.close();
         //sync view with pub-sub service
         this.imgUrl = avtUrl;
-        this._cookieService.set(CacheConst.USER_IMAGE, this.imgUrl, TTL.TOKEN);
+        CacheAll.setCookie(CacheConst.USER_IMAGE, this.imgUrl, TTL.TOKEN);
         this.pubSubService.onChangeAvatar();
       } else {
         if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);

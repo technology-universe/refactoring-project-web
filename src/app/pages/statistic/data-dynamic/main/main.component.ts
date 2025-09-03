@@ -39,7 +39,6 @@ import { CacheAll } from '@app/core/lib/cache';
 import { CacheConst } from '@app/core/constant/AnyConstant';
 import { ParamService } from '@app/core/services/system/param.service';
 import { ParamModel } from '@app/shared/models/param.model';
-import { CookieService } from 'ngx-cookie-service';
 
 const moment = _moment;
 function padNumber(value: number | null) {
@@ -185,8 +184,7 @@ export class MainComponent implements OnInit {
     public LayerListService: LayerListService,
     public toast: ToastrService,
     private authService: AuthService,
-    private _dynamicByAreaService: DynamicByAreaService,
-    private _cookieService: CookieService
+    private _dynamicByAreaService: DynamicByAreaService
   ) {
     this.LIST_DATE_TYPE = [
       {
@@ -242,13 +240,13 @@ export class MainComponent implements OnInit {
   //#region Data
 
   private _getParamByCondition() {
-    const provinceId = this._cookieService.get(CacheConst.PROVINCE_ID);
+    const provinceId = CacheAll.getCookie(CacheConst.PROVINCE_ID);
     if (provinceId && provinceId != '') {
       this.provinceId = provinceId;
       this._getListWardByProvinceId();
       return;
     }
-    const domainId = this._cookieService.get(CacheConst.DOMAIN_ID);
+    const domainId = CacheAll.getCookie(CacheConst.DOMAIN_ID);
     this._paramService
       .getByCondition({
         code: 'THAMSO_RANHGIOI',

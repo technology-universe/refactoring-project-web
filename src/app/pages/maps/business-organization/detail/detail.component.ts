@@ -274,6 +274,35 @@ export class DetailComponent implements OnInit {
     );
   }
 
+  // private _getParamByCondition() {
+  //   const domainId = CacheAll.getCookie(CacheConst.DOMAIN_ID);
+  //   this._paramService
+  //     .getByCondition({
+  //       code: 'THAMSO_RANHGIOI',
+  //       catParameterCode: 'THAMSO_RANHGIOI',
+  //       domainId: domainId,
+  //     })
+  //     .subscribe((res: ApiReturnModel) => {
+  //       if (res.code !== 0) return;
+  //       const data = res.data as ParamModel;
+  //       const value = JSON.parse(data.value);
+  //       this.bbox = value.bbox;
+  //       this.provinceId = value.provinceId;
+  //       if (!this.bbox || !this.provinceId) {
+  //         return;
+  //       }
+  //       const center =
+  //         decodeURIComponent(value.center)?.split(',')?.length > 1
+  //           ? decodeURIComponent(value.center)
+  //               .split(',')
+  //               .splice(0, 2)
+  //               .map(Number)
+  //           : [106.7, 11.15];
+  //       const wkt = value.wkt ? decodeURIComponent(value.wkt) : undefined;
+  //       this._mapService.setWKT(wkt, center);
+  //     });
+  // }
+
   //#endregion
 
   //#region Operators

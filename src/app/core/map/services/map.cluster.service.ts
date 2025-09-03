@@ -21,7 +21,6 @@ import { SRID } from '../constants/srid.const';
 import { LayerListModel } from '@app/shared/models/layerlist.model';
 import { CacheConst } from '@app/core/constant/AnyConstant';
 import { CacheAll } from '@app/core/lib/cache';
-import { CookieService } from 'ngx-cookie-service';
 
 @Injectable({
   providedIn: 'root',
@@ -85,10 +84,8 @@ export class MapClusterService {
   // });
 
   get domainId() {
-    return this._cookieService.get(CacheConst.DOMAIN_ID);
+    return CacheAll.getCookie(CacheConst.DOMAIN_ID);
   }
-
-  constructor(private _cookieService: CookieService) {}
 
   /**
    * Single feature style, users for clusters with 1 feature and cluster circles.

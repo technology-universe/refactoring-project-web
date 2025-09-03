@@ -4,7 +4,6 @@ import {HttpClient, HttpHeaders} from '@angular/common/http';
 import {Constant} from '@core/constant/api-system/Constant';
 import { CacheAll } from '@core/lib/cache';
 import { CacheConst } from '@app/core/constant/AnyConstant';
-import { CookieService } from 'ngx-cookie-service';
 
 @Injectable({
   providedIn: 'root'
@@ -15,9 +14,9 @@ export class FileUploadService {
   token: string;
   userId: string;
 
-  constructor( private http: HttpClient, private _cookieService: CookieService) {
-    this.token = this._cookieService.get(CacheConst.USER_TOKEN);
-    this.userId = this._cookieService.get(CacheConst.USER_ID)
+  constructor( private http: HttpClient) {
+    this.token = CacheAll.getCookie(CacheConst.USER_TOKEN);
+    this.userId = CacheAll.getCookie(CacheConst.USER_ID)
   }
 
   getExtension(code:string){

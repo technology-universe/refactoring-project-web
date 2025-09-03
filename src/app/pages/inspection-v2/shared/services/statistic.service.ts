@@ -17,7 +17,6 @@ import { jsPdfTable } from '../models/font';
 import { InspectionConstantV2 } from '@app/core/constant/api-main/inspection.const';
 import { inspectionsByYear, inspectionsCountType } from '../models/models';
 import { GlobalVariables } from '@app/core/constant/global-variables';
-import { CookieService } from 'ngx-cookie-service';
 
 
 @Injectable({
@@ -34,9 +33,8 @@ export class StatisticService {
 
     constructor(private http: HttpClient,
         public translate: TranslateService,
-        private _cookieService: CookieService
     ) {
-        this.token = this._cookieService.get(CacheConst.USER_TOKEN);
+        this.token = CacheAll.getCookie(CacheConst.USER_TOKEN);
     }
 
     mainApiUrl = environment.MAIN_API_URL;

@@ -43,7 +43,7 @@ import ResizeObserver from 'node_modules/resize-observer-polyfill';
 import { GlobalVariables } from '@app/core/constant/global-variables';
 import { CacheConst } from '@app/core/constant/AnyConstant';
 import { CacheAll } from '@app/core/lib/cache';
-import { CookieService } from 'ngx-cookie-service';
+import { getUserArea } from '@app/core/utils/user-area.util';
 
 @Injectable({
   providedIn: 'root',
@@ -117,34 +117,30 @@ export class MapService {
   private _validObjectLayers: string[] = [];
 
   get domainId() {
-    return this._cookieService.get(CacheConst.DOMAIN_ID);
+    return CacheAll.getCookie(CacheConst.DOMAIN_ID);
   }
 
   get provinceId() {
-    return this.getUserArea()?.provinceId;
+    return getUserArea()?.provinceId;
   }
 
   get bbox() {
-    return this.getUserArea()?.bbox;
+    return getUserArea()?.bbox;
   }
 
   get wkt() {
-    return this.getUserArea()?.wkt;
+    return getUserArea()?.wkt;
   }
 
   get center() {
-    return this.getUserArea()?.center;
+    return getUserArea()?.center;
   }
 
   //#endregion
 
   //#region Constructor
 
-  constructor(
-    private http: HttpClient,
-    private basicService: BasicService,
-    private _cookieService: CookieService
-  ) {
+  constructor(private http: HttpClient, private basicService: BasicService) {
     if (this.center?.indexOf(',') > -1)
       this.CENTER_COORDINATES = this.center.split(',')?.map(Number);
     // if (this.wkt) {
@@ -1628,10 +1624,6 @@ export class MapService {
       )
     );
     return validListLayerCode;
-  }
-
-  private getUserArea() {
-    return JSON.parse(this._cookieService.get(CacheConst.USER_AREA));
   }
 
   //#endregion

@@ -14,7 +14,6 @@ import { PrivacyPolicyService } from '@app/core/services/terms-privacy-policy/pr
 import { TermsService } from '@app/core/services/terms-privacy-policy/terms.service';
 import { environment } from '@env/environment';
 import { EnvironmentType } from '@app/shared/enums/poc-environment-type.enum';
-import { CookieService } from 'ngx-cookie-service';
 
 @Component({
   selector: 'app-register',
@@ -49,8 +48,7 @@ export class RegisterComponent implements OnInit {
     private routerService: Router,
     private translate: TranslateService,
     private _termsService: TermsService,
-    private _privacyPolicyService: PrivacyPolicyService,
-    private _cookieService: CookieService
+    private _privacyPolicyService: PrivacyPolicyService
   ) {}
 
   ngOnInit() {
@@ -185,7 +183,7 @@ export class RegisterComponent implements OnInit {
   }
 
   checkLoginUser() {
-    this.token = this._cookieService.get(CacheConst.USER_TOKEN);
+    this.token = CacheAll.getCookie(CacheConst.USER_TOKEN);
     if (this.token) {
       let role = this.authService.getCurrentRole();
       let redirectTo = SystemRoutingEnum.HOME;

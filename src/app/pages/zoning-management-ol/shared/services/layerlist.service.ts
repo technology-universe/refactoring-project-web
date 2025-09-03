@@ -6,7 +6,6 @@ import { CacheAll } from '@core/lib/cache';
 import { CacheConst } from '@core/constant/AnyConstant';
 // import { LayerListModel } from '@shared/models/layerlist.model';
 import { LayerConstant } from '@core/constant/api-main/Layer_Constant';
-import { CookieService } from 'ngx-cookie-service';
 
 @Injectable({
   providedIn: 'root'
@@ -17,8 +16,8 @@ export class LayerListService {
   mainApiUrl = environment.MAIN_API_URL;
   token: string;
 
-  constructor(private http: HttpClient, private _cookieService: CookieService) { 
-    this.token = this._cookieService.get(CacheConst.USER_TOKEN);
+  constructor(private http: HttpClient) { 
+    this.token = CacheAll.getCookie(CacheConst.USER_TOKEN);
   }
 
   getList(sortBy: string, sort: string, searchKey:string){

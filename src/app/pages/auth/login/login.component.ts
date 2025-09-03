@@ -140,15 +140,15 @@ export class LoginComponent implements OnInit {
   }
 
   checkDeviceId() {
-    this.deviceId = this._cookieService.get(CacheConst.DEVICE_ID);
+    this.deviceId = CacheAll.getCookie(CacheConst.DEVICE_ID);
     if (!this.deviceId) {
       const uuid = Basic.uuidGenerator();
       this.deviceId = 'WEB-'.concat(uuid);
-      this._cookieService.set(CacheConst.DEVICE_ID, this.deviceId, TTL.DEVICEID);
+      CacheAll.setCookie(CacheConst.DEVICE_ID, this.deviceId, TTL.DEVICEID);
     } else {
       if (!this.deviceId.startsWith('WEB-')) {
         this.deviceId = 'WEB-'.concat(this.deviceId);
-        this._cookieService.set(CacheConst.DEVICE_ID, this.deviceId, TTL.DEVICEID);
+        CacheAll.setCookie(CacheConst.DEVICE_ID, this.deviceId, TTL.DEVICEID);
       }
     }
   }
@@ -174,29 +174,29 @@ export class LoginComponent implements OnInit {
           const domainName = data.user?.domainName;
           const loginSession = new Date().getTime();
 
-          this._cookieService.set(CacheConst.USER_ID, userId, 0);
-          this._cookieService.set(CacheConst.USER_IMAGE, data.user?.avatarUrl, 0);
-          this._cookieService.set(CacheConst.USER_SESSION, loginSession + '', 0);
-          this._cookieService.set(CacheConst.USER_TOKEN, data.accessToken, 0);
+          CacheAll.setCookie(CacheConst.USER_ID, userId, 0);
+          CacheAll.setCookie(CacheConst.USER_IMAGE, data.user?.avatarUrl, 0);
+          CacheAll.setCookie(CacheConst.USER_SESSION, loginSession + '', 0);
+          CacheAll.setCookie(CacheConst.USER_TOKEN, data.accessToken, 0);
           this._cookieService.set(
             CacheConst.USER_DETAIL,
             Base64.encode(JSON.stringify(data.user)),
             0
           );
-          this._cookieService.set(CacheConst.IS_FIRST, JSON.stringify(isFirst), 0);
-          this._cookieService.set(CacheConst.DOMAIN_ID, domainId, 0);
-          this._cookieService.set(CacheConst.DOMAIN_NAME, domainName, 0);
+          CacheAll.setCookie(CacheConst.IS_FIRST, JSON.stringify(isFirst), 0);
+          CacheAll.setCookie(CacheConst.DOMAIN_ID, domainId, 0);
+          CacheAll.setCookie(CacheConst.DOMAIN_NAME, domainName, 0);
           this._getParamByCondition(domainId);
 
           if (data.tokenSSO?.access_token)
-            this._cookieService.set(
+            CacheAll.setCookie(
               CacheConst.USER_TOKEN_SSO,
               data.tokenSSO?.access_token,
               0
             );
 
           if (data.tokenSSO?.access_token)
-            this._cookieService.set(
+            CacheAll.setCookie(
               CacheConst.USER_TOKEN_SSO_ID,
               data.tokenSSO?.id_token,
               0
@@ -283,18 +283,18 @@ export class LoginComponent implements OnInit {
           const loginSession = new Date().getTime();
           this.isRemind = data.isRemind;
 
-          this._cookieService.set(CacheConst.USER_ID, userId, 0);
-          this._cookieService.set(CacheConst.DOMAIN_ID, domainId, 0);
-          this._cookieService.set(CacheConst.DOMAIN_NAME, domainName, 0);
-          this._cookieService.set(CacheConst.USER_IMAGE, data.user?.avatarUrl, 0);
-          this._cookieService.set(CacheConst.USER_SESSION, loginSession + '', 0);
-          this._cookieService.set(CacheConst.USER_TOKEN, data.accessToken, 0);
+          CacheAll.setCookie(CacheConst.USER_ID, userId, 0);
+          CacheAll.setCookie(CacheConst.DOMAIN_ID, domainId, 0);
+          CacheAll.setCookie(CacheConst.DOMAIN_NAME, domainName, 0);
+          CacheAll.setCookie(CacheConst.USER_IMAGE, data.user?.avatarUrl, 0);
+          CacheAll.setCookie(CacheConst.USER_SESSION, loginSession + '', 0);
+          CacheAll.setCookie(CacheConst.USER_TOKEN, data.accessToken, 0);
           this._cookieService.set(
             CacheConst.USER_DETAIL,
             Base64.encode(JSON.stringify(data.user)),
             0
           );
-          this._cookieService.set(CacheConst.IS_FIRST, JSON.stringify(isFirst), 0);
+          CacheAll.setCookie(CacheConst.IS_FIRST, JSON.stringify(isFirst), 0);
           this._getParamByCondition(domainId);
           // Notify license
           if (this.isRemind) {
@@ -359,9 +359,9 @@ export class LoginComponent implements OnInit {
         if (res.code !== 0) return;
         const data = res.data as ParamModel;
         const value = JSON.parse(data.value);
-        this._cookieService.set(CacheConst.PROVINCE_ID, value.provinceId, 0);
-        this._cookieService.set(CacheConst.USER_AREA, data.value, 0);
-        this._cookieService.set(CacheConst.BOUNDARY_PARAMS, data.value, 0);
+        CacheAll.setCookie(CacheConst.PROVINCE_ID, value.provinceId, 0);
+        CacheAll.setCookie(CacheConst.USER_AREA, data.value, 0);
+        CacheAll.setCookie(CacheConst.BOUNDARY_PARAMS, data.value, 0);
       });
   }
 
@@ -377,7 +377,7 @@ export class LoginComponent implements OnInit {
     this._routerService.navigate(['/login']);
   }
   checkLoginUser() {
-    this.token = this._cookieService.get(CacheConst.USER_TOKEN);
+    this.token = CacheAll.getCookie(CacheConst.USER_TOKEN);
     if (this.token) {
       const role = this._authService.getCurrentRole();
       const redirectTo =

@@ -28,7 +28,6 @@ import { UnitService } from '../../../category/shared/services/unit.service';
 import { IconModel } from '../../shared/models/icon.model';
 import { IconService } from '../../shared/services/icon.service';
 import { ReportModel } from '../../shared/models/report.model';
-import { CookieService } from 'ngx-cookie-service';
 
 @Component({
   selector: 'app-target-create-modal',
@@ -71,7 +70,7 @@ export class TargetCreateModalComponent implements OnInit {
     private planTargetService: PlanTargetService,
     private unitService: UnitService,
     private iconService: IconService,
-    private _cookieService: CookieService,
+
     private modalService: NgbModal,
     private http: HttpClient,
     public toast: ToastrService,
@@ -598,7 +597,7 @@ export class TargetCreateModalComponent implements OnInit {
 
   uploadFile(iconId: string) {
     if (this.isUpload && iconId) {
-      let token = this._cookieService.get(CacheConst.USER_TOKEN);
+      let token = CacheAll.getCookie(CacheConst.USER_TOKEN);
       let mainApiUrl = environment.MAIN_API_URL;
 
       const headers = new HttpHeaders({

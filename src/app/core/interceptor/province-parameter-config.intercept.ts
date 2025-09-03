@@ -9,17 +9,16 @@ import {
 import { Observable } from 'rxjs';
 import { CacheAll } from '../lib/cache';
 import { CacheConst } from '../constant/AnyConstant';
-import { CookieService } from 'ngx-cookie-service';
 
 @Injectable()
 export class ProvinceParameterConfigInterceptor implements HttpInterceptor {
-  constructor(private _cookieService: CookieService) {}
+  constructor() {}
 
   intercept(
     httpRequest: HttpRequest<any>,
     next: HttpHandler
   ): Observable<HttpEvent<any>> {
-    const provinceId = this._cookieService.get(CacheConst.PROVINCE_ID);
+    const provinceId = CacheAll.getCache(CacheConst.PROVINCE_ID);
     const decodeURL = decodeURIComponent(httpRequest.urlWithParams);
     const validURL = decodeURL?.replace(/{provinceid}/gi, provinceId);
     const clonedRequest = httpRequest.clone({

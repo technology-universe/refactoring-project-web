@@ -9,7 +9,6 @@ import { CacheAll } from '@core/lib/cache';
 import { CacheConst, TTL } from '@app/core/constant/AnyConstant';
 import { environment } from '@env/environment';
 import { NotifyModalComponent } from './notify-modal/notify-modal.component';
-import { CookieService } from 'ngx-cookie-service';
 
 @Component({
   selector: 'app-forget-password',
@@ -27,7 +26,7 @@ export class ForgetPasswordComponent implements OnInit {
   content: string = 'auth_forget-pass-notify-content';
   isLoading = false;
 
-  constructor(private authService: AuthService, private toast: ToastrService, private _cookieService: CookieService) {}
+  constructor(private authService: AuthService, private toast: ToastrService) {}
 
   ngOnInit() {
     this.forgetPassFormGroup = new FormGroup({
@@ -44,7 +43,7 @@ export class ForgetPasswordComponent implements OnInit {
 
   submit() {
     const form = this.forgetPassFormGroup.value;
-    this._cookieService.set(
+    CacheAll.setCookie(
       CacheConst.RESETPASS_MAIL,
       form.forget_pass_mail,
       TTL.TOKEN

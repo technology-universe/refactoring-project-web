@@ -11,7 +11,6 @@ import { FileSizeType } from '@app/shared/enums/file-size-type.enum';
 import { AuthService } from '@core/services/auth/auth.service';
 import { FileUploadService } from '@app/pages/zoning-management-ol/shared/services/file-upload.service';
 import { FileType } from '@app/reused/shared/models/reused.model';
-import { CookieService } from 'ngx-cookie-service';
 @Component({
   selector: 'app-file-upload',
   templateUrl: './file-upload.component.html',
@@ -39,11 +38,10 @@ export class FileUploadComponent implements OnInit {
     private modalService: NgbModal, 
     public fileUploadService: FileUploadService, 
     public toast: ToastrService, 
-    public translate: TranslateService,
-    private _cookieService: CookieService) { }
+    public translate: TranslateService) { }
 
   ngOnInit(): void {
-    this.token = this._cookieService.get(CacheConst.USER_TOKEN);
+    this.token = CacheAll.getCookie(CacheConst.USER_TOKEN);
     if (!this.centerPage) this.centerPage = false;
     if (!this.size) this.size = 'md'; //size: sm, md, lg
   }
