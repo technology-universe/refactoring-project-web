@@ -181,7 +181,8 @@ export class LoginComponent implements OnInit {
           this._cookieService.set(
             CacheConst.USER_DETAIL,
             Base64.encode(JSON.stringify(data.user)),
-            0
+            0,
+            '/'
           );
           CacheAll.setCookie(CacheConst.IS_FIRST, JSON.stringify(isFirst), 0);
           CacheAll.setCookie(CacheConst.DOMAIN_ID, domainId, 0);
@@ -291,7 +292,8 @@ export class LoginComponent implements OnInit {
           this._cookieService.set(
             CacheConst.USER_DETAIL,
             Base64.encode(JSON.stringify(data.user)),
-            0
+            0,
+            '/'
           );
           CacheAll.setCookie(CacheConst.IS_FIRST, JSON.stringify(isFirst), 0);
           // Notify license
