@@ -96,6 +96,10 @@ export class LoginComponent implements OnInit {
       this.loginSSO(this.ssoCode);
     });
     this.host = window.location.hostname;
+    this.host =
+      this.host === 'localhost'
+        ? new URL(environment.HOST_NAME_API).hostname
+        : this.host;
     this.getSysParamNoAuth(this.host);
   }
   getSysParamNoAuth(code: string) {
