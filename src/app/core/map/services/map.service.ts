@@ -28,7 +28,7 @@ import { Coordinate } from 'ol/coordinate';
 import { createBox, GeometryFunction } from 'ol/interaction/Draw';
 import { LayerEditorModel } from '@app/shared/models/layerlist.model';
 import { SRID } from '../constants/srid.const';
-import { ApiReturnModel, Area } from '@app/shared/models/global.model';
+import { Area } from '@app/shared/models/global.model';
 import * as turf from '@turf/turf';
 import { fromCircle } from 'ol/geom/Polygon';
 import { getArea, getLength } from 'ol/sphere';
@@ -43,9 +43,7 @@ import ResizeObserver from 'node_modules/resize-observer-polyfill';
 import { GlobalVariables } from '@app/core/constant/global-variables';
 import { CacheConst } from '@app/core/constant/AnyConstant';
 import { CacheAll } from '@app/core/lib/cache';
-import { ParamModel } from '@app/shared/models/param.model';
-import { ParamService } from '@app/core/services/system/param.service';
-import { ToastrService } from 'ngx-toastr';
+import { getUserArea } from '@app/core/utils/user-area.util';
 
 @Injectable({
   providedIn: 'root',
@@ -117,23 +115,33 @@ export class MapService {
   private _wardTileSource: ImageSource;
   private _validObjectLayers: string[] = [];
 
-  domainId: string;
-  provinceId: string;
-  bbox;
-  wkt;
-  center;
+  get domainId() {
+    return CacheAll.getCookie(CacheConst.DOMAIN_ID);
+  }
+  get provinceId() {
+    return getUserArea()?.provinceId;
+  }
+  get bbox() {
+    return getUserArea()?.bbox;
+  }
+  get wkt() {
+    return getUserArea()?.wkt;
+  }
+  get center() {
+    const value = getUserArea()?.center;
+    const result =
+      value?.indexOf(',') > -1
+        ? value.split(',')?.map(Number)
+        : this.CENTER_COORDINATES;
+    return result;
+  }
 
   //#endregion
 
   //#region Constructor
 
-  constructor(
-    private http: HttpClient,
-    private basicService: BasicService,
-    private _toastrService: ToastrService
-  ) {
-    this.domainId = CacheAll.getCookie(CacheConst.DOMAIN_ID);
-    this.getUserArea();
+  constructor(private http: HttpClient, private basicService: BasicService) {
+    this.configMap();
   }
 
   //#endregion
@@ -223,7 +231,7 @@ export class MapService {
   public initDefaultView(): View {
     const view = new View({
       projection: this.PROJCS_NAME,
-      center: fromLonLat(this.CENTER_COORDINATES, this.PROJCS_NAME),
+      center: fromLonLat(this.center, this.PROJCS_NAME),
       zoom: this.DEFAULT_ZOOM,
       // minZoom: this.MIN_ZOOM,
       // maxZoom: this.MAX_ZOOM,
@@ -259,7 +267,7 @@ export class MapService {
     if (!view) return;
 
     coordinates =
-      coordinates ?? fromLonLat(this.CENTER_COORDINATES, this.PROJCS_NAME);
+      coordinates ?? fromLonLat(this.center, this.PROJCS_NAME);
 
     const coordinatesReprojection =
       projectionName && projectionName !== this.PROJCS_NAME
@@ -1615,24 +1623,7 @@ export class MapService {
     return validListLayerCode;
   }
 
-  private getUserArea() {
-    try {
-      const userArea = JSON.parse(CacheAll.getCookie(CacheConst.USER_AREA));
-
-      this.provinceId = userArea.provinceId;
-      this.bbox = userArea.bbox;
-      this.wkt = userArea.wkt;
-      this.center = userArea.center;
-      this.configMap();
-    } catch (error) {
-      this._toastrService.error('Không tìm thấy thông số cấu hình ranh giới!');
-    }
-  }
-
   private configMap() {
-    if (this.center?.indexOf(',') > -1)
-      this.CENTER_COORDINATES = this.center.split(',')?.map(Number);
-
     // const wkt = this.wkt ? decodeURIComponent(this.wkt) : this.WKT;
     const wkt = this.WKT;
     proj4.defs(this.PROJCS_NAME, wkt);
