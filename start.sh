@@ -50,6 +50,7 @@ if [ ! -z $INFO_LOGO_ALT ]; then sed -i "s|INFO_LOGO_ALT:[^}|,]*|INFO_LOGO_ALT:\
 if [ ! -z $INFO_LOGO_TRANSPARENT ]; then sed -i "s|INFO_LOGO_TRANSPARENT:[^}|,]*|INFO_LOGO_TRANSPARENT:\"$INFO_LOGO_TRANSPARENT\"|" $mainFile; fi
 if [ ! -z $INFO_SIDEBAR_TITLE ]; then sed -i "s|INFO_SIDEBAR_TITLE:[^}|,]*|INFO_SIDEBAR_TITLE:\"$INFO_SIDEBAR_TITLE\"|" $mainFile; fi
 if [ ! -z $TRANSLATE_JSON_TEXT ]; then sed -i "s|TRANSLATE_JSON_TEXT:[^,|^}]*|TRANSLATE_JSON_TEXT:\"$TRANSLATE_JSON_TEXT\"|" $mainFile; fi
+if [ ! -z $VERSION ]; then sed -i "s|VERSION:[^,|^}]*|VERSION:\"$VERSION\"|" $mainFile; fi
 if [ ! -z $HOME_PAGE ]; then sed -i "s|HOME_PAGE:[^,|^}]*|HOME_PAGE:\"$HOME_PAGE\"|" $mainFile; fi
 if [ ! -z $ENT_HOME_PAGE ]; then sed -i "s|ENT_HOME_PAGE:[^,|^}]*|ENT_HOME_PAGE:\"$ENT_HOME_PAGE\"|" $mainFile; fi
 if [ ! -z $LOGIN_BUTTON_TITLE ]; then sed -i "s|LOGIN_BUTTON_TITLE:[^,|^}]*|LOGIN_BUTTON_TITLE:\"$LOGIN_BUTTON_TITLE\"|" $mainFile; fi

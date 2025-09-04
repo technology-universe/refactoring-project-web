@@ -46,7 +46,7 @@ export const environment = {
   TRANSLATE_JSON_TEXT: '',
   HOME_PAGE: '',
   ENT_HOME_PAGE: '',
-  VERSION: 'v1.0.26-dev',
+  VERSION: 'appVersion',
   BROWSER_INFO:
     'Vui lòng sử dụng trình duyệt Google Chrome hoặc Microsoft Edge để có trải nghiệm tốt nhất',
   PROJCS: {
