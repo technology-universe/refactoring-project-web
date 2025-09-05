@@ -23,11 +23,11 @@
         </li>
         <li
           class="breadcrumb-item breadcrumb-overflow"
-          title="{{ objClass?.name }}"
+          title="{{ getObjClass()?.name }}"
           aria-current="page"
         >
           <a [routerLink]="'/' + ROUTE_EXTEND_ROOT + '/' + objClassCode">{{
-            objClass?.name
+            getObjClass()?.name
           }}</a>
         </li>
         <li
@@ -68,7 +68,10 @@
                 (onFormChange)="handleFormChange($event)"
               ></dynamic-auto-form>
             </div>
-            <div *ngIf="checkObjClassCode(objClassCode)" class="row popup-row align-items-center">
+            <div
+              *ngIf="checkObjClassCode(objClassCode)"
+              class="row popup-row align-items-center"
+            >
               <div class="col-5 p-1">
                 <label class="popup-content-title font-weight-bold"
                   >Đính kèm File:</label
