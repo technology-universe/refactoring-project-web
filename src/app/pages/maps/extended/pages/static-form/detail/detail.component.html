@@ -60,8 +60,8 @@
               <perfect-scrollbar
                 [config]="scrollbarConfig"
                 class="heightscroll"
-                style="height: calc(100vh - 23.5rem); width: 30vw;"
-                >
+                style="height: calc(100vh - 23.5rem); width: 30vw"
+              >
                 <form *ngIf="getAttachFiles()?.length > 0" class="form">
                   <table class="table table-striped">
                     <tbody>
@@ -81,7 +81,9 @@
                           <a
                             *ngIf="item.downloadFileURI"
                             href="{{ item.downloadFileURI }}"
-                            title="{{ 'document-download-license' | translate }}"
+                            title="{{
+                              'document-download-license' | translate
+                            }}"
                             class="btn btn-action"
                           >
                             <em class="mdi mdi-download text-info"></em>

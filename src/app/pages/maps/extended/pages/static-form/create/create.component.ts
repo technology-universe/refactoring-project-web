@@ -35,6 +35,11 @@ export class CreateComponent implements OnInit {
 
   //#region Variable
 
+  get objClass() {
+    return this._basicService?.listObjClass?.find(
+      (objClass) => objClass.code === this.objClassCode
+    );
+  }
   objClassCode: string;
   objFields: ObjFieldDynModel[] = [];
 
@@ -78,10 +83,10 @@ export class CreateComponent implements OnInit {
     ).subscribe(
       (rs) => {
         if (!this.isCreatePage) {
-          this._basicService.convertViewDataToEditData(
-            this.showingData,
-            this.objFields
-          );
+          // this._basicService.convertViewDataToEditData(
+          //   this.showingData,
+          //   this.objFields
+          // );
         }
         this.filterNotInputFields();
       },
@@ -248,12 +253,6 @@ export class CreateComponent implements OnInit {
   checkObjClassCode(code: string) {
     if (code == 'NewRuralCriteria04') return true;
     return false;
-  }
-
-  getObjClass() {
-    return this._basicService?.listObjClass?.find(
-      (objClass) => objClass.code === this.objClassCode
-    );
   }
 
   //#endregion

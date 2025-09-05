@@ -37,8 +37,12 @@ export class StaticFormComponent implements OnInit {
 
   //#region Variable
 
+  get objClass(): any {
+    return this._basicService?.listObjClass?.find(
+      (objClass) => objClass.code === this.objClassCode
+    );
+  }
   objClassCode: string;
-  objClass: LayerListModel = new LayerListModel();
   objFields: ObjectFieldModel[] = [];
   showingData: any[] = [];
   totalData: number = 0;
@@ -91,16 +95,14 @@ export class StaticFormComponent implements OnInit {
   //#region Lifecycle Hook
 
   ngOnInit(): void {
-    const apis = [
-      this._loadObjClass(),
-      this._loadObjFields(),
-      this._loadExtendedData(),
-    ].filter(Boolean);
+    const apis = [this._loadObjFields(), this._loadExtendedData()].filter(
+      Boolean
+    );
     combineLatest(apis).subscribe(
       (rs) => {
-        for (const item of this.showingData) {
-          this._basicService.convertViewDataToEditData(item, this.objFields);
-        }
+        // for (const item of this.showingData) {
+        //   this._basicService.convertViewDataToEditData(item, this.objFields);
+        // }
         this.changeUrl();
       },
       (error) => {
@@ -180,22 +182,6 @@ export class StaticFormComponent implements OnInit {
   //#endregion
 
   //#region Data
-
-  private _loadObjClass() {
-    return this._extendedDataService
-      .getObjClassByCodeAndSubCode(this.objClassCode, '')
-      .pipe(
-        tap((rs) => {
-          const result = rs as ApiReturnModel;
-          if (result.code == 0) {
-            this.objClass = result.data[0];
-          } else {
-            if (!this._authService.checkInvalidResponse(result))
-              this._toastrService.error(result.message);
-          }
-        })
-      );
-  }
 
   private _loadObjFields() {
     return this._extendedDataService
