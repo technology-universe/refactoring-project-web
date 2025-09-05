@@ -304,7 +304,7 @@ export class AutoFormProcess {
             type: field.dataType,
             name: field.name,
             seqNumber: field.seqNum,
-            value: isCreateForm ? value : validValue,
+            value: isCreateForm ? value : validValue?.substring(0, 10),
             apiUrl: field.apiURL ? field.apiURL : '',
             componentUi: field.componentUI ? field.componentUI : '',
             extraComponentUi: componentUI ? componentUI : '',
