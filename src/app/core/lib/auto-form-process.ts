@@ -59,6 +59,7 @@ export class AutoFormProcess {
         let filterFields;
         let displayFields;
         let headerFields;
+        let cloneFields;
         let maxDateTimeField;
         let minDateTimeField;
         let preventInput;
@@ -78,6 +79,9 @@ export class AutoFormProcess {
           headerFields = Array.isArray(json?.headerFields)
             ? json?.headerFields
             : json?.headerFields?.split(',');
+          cloneFields = Array.isArray(json?.cloneFields)
+            ? json?.cloneFields
+            : json?.cloneFields?.split(',');
           maxDateTimeField = json?.maxDateTimeField;
           minDateTimeField = json?.minDateTimeField;
           preventInput = json?.preventInput;
@@ -166,6 +170,7 @@ export class AutoFormProcess {
             filterFields: filterFields,
             displayFields: displayFields,
             headerFields: headerFields,
+            cloneFields: cloneFields,
           } as AutoFormDataModel;
         }
 
@@ -211,6 +216,7 @@ export class AutoFormProcess {
             filterFields: filterFields,
             displayFields: displayFields,
             headerFields: headerFields,
+            cloneFields: cloneFields,
           } as AutoFormDataModel;
         }
 
