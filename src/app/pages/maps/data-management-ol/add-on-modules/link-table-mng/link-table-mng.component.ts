@@ -230,14 +230,6 @@ export class LinkTableMngComponent implements OnInit {
       return null;
     }
   }
-
-  returnStatus(code:any, data:any){
-    if(data[Basic.lowercaseFirstLetter(code)]){
-      data['statusUI'] = JSON.parse(data[Basic.lowercaseFirstLetter(code)].styleUI);
-      return data['statusUI'] 
-    }
-    return '';
-  }
   
   checkStatus(data:any){
     if(data[Basic.lowercaseFirstLetter(this.censorshipStatusSub)]){

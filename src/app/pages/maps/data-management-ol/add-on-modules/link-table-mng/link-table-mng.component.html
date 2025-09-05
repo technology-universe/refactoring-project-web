@@ -54,10 +54,7 @@
                                 </ng-container>
                                 <ng-template #elseTemplate>
                                     <ng-container *ngIf="returnFieldData(field, data); else elseTemplate2">
-                                        <label class="badge badge-pill badge-bg-{{returnStatus(field.code,data).backgroundColor}}" 
-                                        [ngStyle]="{'color':returnStatus(field.code,data).textColor,'background-color':returnStatus(field.code,data).backgroundColor}">
                                         {{returnFieldData(field, data)}}
-                                        </label>
                                     </ng-container>
                                     <ng-template #elseTemplate2>
                                         <span class="not-found-content popup-content-title">
