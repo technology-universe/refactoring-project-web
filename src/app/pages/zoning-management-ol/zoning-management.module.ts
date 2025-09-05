@@ -38,6 +38,7 @@ import { LayerFormDetailDetailComponent } from './layer-form/layer-form-detail/l
 import { DetailLayerFormComponent } from './layer-form/detail-layer-form/detail-layer-form.component';
 import { NgxCaptureModule } from 'ngx-capture';
 import { LayerListGroupComponent } from './widgets/layer-list-group/layer-list-group.component';
+import { AutoFormModule } from '@app/reused/auto-form/auto-form.module';
 
 @NgModule({
   declarations: [
@@ -80,6 +81,7 @@ import { LayerListGroupComponent } from './widgets/layer-list-group/layer-list-g
     TreeTableModule,
     MultiSelectModule,
     NgxCaptureModule,
+    AutoFormModule,
   ],
   exports: [SelectboxWSearchComponent],
 })

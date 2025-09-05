@@ -146,7 +146,7 @@ export class SelectboxSingleChoiceSearchComponent implements OnInit {
     const selectedItem = this.showingData.find(
       (element) => element?.[this.valueField] === data
     );
-    this.onSelect.emit(selectedItem);
+    this.onSelect.emit(data);
     this.onSelectByValueField.emit(selectedItem?.[this.valueField]);
     this.onSelectObject.emit(selectedItem);
   }

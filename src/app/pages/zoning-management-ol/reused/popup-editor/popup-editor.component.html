@@ -1,163 +1,387 @@
-<div class="card stretch-card popup-data" *ngIf="!isHiddenPopup" [@popupAnimations]="isHiddenPopup ? 'close' : 'open'"
-    [ngClass]="{'minimize': _isMinimizePopup, 'maximize': !_isMinimizePopup, 
-    'expand': _popupSize == 'lg' && !_isMinimizePopup, 
-    'top-right': position === 'top-right', 'top-left': position === 'top-left'}">
-    <div class="card-header">
-        <div class="row p-0 pl-3">
-            <div class="col-11 pt-1" (click)="headerClick()">
-                <p *ngIf='_isCreatePopup' class="mb-0 pb-0 text-success text-center"><strong>{{'popup-editor-create_title' |
-                        translate}}</strong></p>
-                <p *ngIf='!_isCreatePopup' class="mb-0 pb-0 text-warning text-center"><strong>{{'popup-editor-update_title' |
-                        translate}}</strong></p>
-                <span title="{{_title}}" class="popup-subtitle text-overflow text-center">{{_title}}</span>
-            </div>
-            <div class="col-1">
-                <button *ngIf="!_isMinimizePopup" class="btn-minimize" title="{{'global_minimize' | translate}}"
-                    (click)="togglePopupMinimize()"><em class="mdi mdi-window-minimize mdi-18px"></em></button>
-                <button *ngIf="_isMinimizePopup" class="btn-minimize" title="{{'global_maximize' | translate}}"
-                    (click)="togglePopupMinimize()"><em class="mdi mdi-window-maximize mdi-18px"></em></button>
-                <button *ngIf="_popupSize == 'md'" class="btn-toggle-size" title="{{'global_maximize' | translate}}"
-                    (click)="togglePopupSize('lg')"><em class="mdi mdi-arrow-expand mdi-18px"></em></button>
-                <button *ngIf="_popupSize == 'lg'" class="btn-toggle-size" title="{{'global_maximize' | translate}}"
-                    (click)="togglePopupSize('md')"><em class="mdi mdi-arrow-collapse mdi-18px"></em></button>
-                <button class="btn-close" title="{{'global_close' | translate}}" (click)="close()"><em
-                        class="mdi mdi-window-close mdi-18px"></em></button>
-            </div>
-        </div>
+<div
+  class="card stretch-card popup-data"
+  *ngIf="!isHiddenPopup"
+  [@popupAnimations]="isHiddenPopup ? 'close' : 'open'"
+  [ngClass]="{
+    minimize: _isMinimizePopup,
+    maximize: !_isMinimizePopup,
+    expand: _popupSize === 'lg' && !_isMinimizePopup,
+    'top-right': position === 'top-right',
+    'top-left': position === 'top-left'
+  }"
+>
+  <div class="card-header">
+    <div class="row p-0 pl-3">
+      <div class="col-11 pt-1" (click)="headerClick()">
+        <p *ngIf="_isCreatePopup" class="mb-0 pb-0 text-success text-center">
+          <strong>{{ 'popup-editor-create_title' | translate }}</strong>
+        </p>
+        <p *ngIf="!_isCreatePopup" class="mb-0 pb-0 text-warning text-center">
+          <strong>{{ 'popup-editor-update_title' | translate }}</strong>
+        </p>
+        <span
+          title="{{ _title }}"
+          class="popup-subtitle text-overflow text-center"
+          >{{ _title }}</span
+        >
+      </div>
+      <div class="col-1">
+        <button
+          *ngIf="!_isMinimizePopup"
+          class="btn-minimize"
+          title="{{ 'global_minimize' | translate }}"
+          (click)="togglePopupMinimize()"
+        >
+          <em class="mdi mdi-window-minimize mdi-18px"></em>
+        </button>
+        <button
+          *ngIf="_isMinimizePopup"
+          class="btn-minimize"
+          title="{{ 'global_maximize' | translate }}"
+          (click)="togglePopupMinimize()"
+        >
+          <em class="mdi mdi-window-maximize mdi-18px"></em>
+        </button>
+        <button
+          *ngIf="_popupSize === 'md'"
+          class="btn-toggle-size"
+          title="{{ 'global_maximize' | translate }}"
+          (click)="togglePopupSize('lg')"
+        >
+          <em class="mdi mdi-arrow-expand mdi-18px"></em>
+        </button>
+        <button
+          *ngIf="_popupSize === 'lg'"
+          class="btn-toggle-size"
+          title="{{ 'global_maximize' | translate }}"
+          (click)="togglePopupSize('md')"
+        >
+          <em class="mdi mdi-arrow-collapse mdi-18px"></em>
+        </button>
+        <button
+          class="btn-close"
+          title="{{ 'global_close' | translate }}"
+          (click)="close()"
+        >
+          <em class="mdi mdi-window-close mdi-18px"></em>
+        </button>
+      </div>
     </div>
-    <div class="card-body pr-0" [hidden]="_isMinimizePopup">
-        <perfect-scrollbar class="scrollView" [config]="scrollbarConfig">
-            <div *ngIf="layerFields" class="popup-content">
-                <p class="title-group-data bg-title-basic p-2">{{'popup-data-title_zoning' | translate}}
-                    <button class="btn btn-action" (click)="toggleBasicInfor()">
-                        <em *ngIf="_isShowBasicInfor" class="mdi mdi-chevron-down"></em>
-                        <em *ngIf="!_isShowBasicInfor" class="mdi mdi-chevron-left"></em>
-                    </button>
-                </p>
-                <div [hidden]="!_isShowBasicInfor">
-                    <div *ngFor="let item of _basicInforData | keyvalue: orderBySeqNumber">
-                        <div *ngIf="_isCreatePopup || (!_isCreatePopup && item.key != 'Code')"
-                            class="row popup-row align-items-center">
-                            <div class="col-5 p-1">
-                                <span class="popup-content-title">{{item.value.name}}</span><span
-                                    *ngIf="item.value.required === 1 || item.value.required === 3" class="text-danger">
-                                    *</span>:
-                            </div>
-                            <div class="col-7 p-1">
-                                <input *ngIf="item.value.type == 'string'" type="text" [(ngModel)]="item.value.value"
-                                    class="form-control mb-2">
-                                <input *ngIf="item.value.type == 'double' || item.value.type == 'int'"
-                                    [ngModel]="item.value.value" (ngModelChange)="item.value.value = $event" type="text" class="form-control mb-2" [mask]="'separator'">
-                                <input *ngIf="item.value.type == 'Date'" [(ngModel)]="item.value.value" type="date"
-                                    class="form-control mb-2">
-                                <input *ngIf="item.value.type == 'DateTime'" [(ngModel)]="item.value.value"
-                                    type="datetime-local" class="form-control mb-2">
-                                <div
-                                    *ngIf="item.value.type == 'ObjType' && item.value.componentUi == 'Combobox(SingleChoice)'">
-                                    <selecbox-single-choice [apiUrl]="item.value.apiUrl" [subCode]="subCode"
-                                        [currentValue]="item.value.value" (onSelect)="item.value.value = $event">
-                                    </selecbox-single-choice>
-                                </div>
-                                <div
-                                    *ngIf="item.value.type == 'ArrayObjType' && item.value.componentUi == 'Combobox(MultiChoice)'">
-                                    <selecbox-multi-choice [searchId]="'searchForSelectMultiChoice'"
-                                        [apiUrl]="item.value.apiUrl" [currentValue]="item.value.value"
-                                        (onSelect)="item.value.value = $event">
-                                    </selecbox-multi-choice>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                    <div *ngIf="!_isCreatePopup && _data && _data.shape.type === 'Point'">
-                        <!-- Check thêm type approve only Point -->
-                        <div class="row popup-row align-items-center">
-                            <div class="col-5 p-1">
-                                <span class="popup-content-title">{{"popup-editor-coordinates_lon" |
-                                    translate}}</span><span class="text-danger"> *</span>:
-                            </div>
-                            <div class="col-7 p-1">
-                                <input type="text" [(ngModel)]="editedLongitude" class="form-control mb-2">
-                            </div>
-                        </div>
-
-                        <div class="row popup-row align-items-center">
-                            <div class="col-5 p-1">
-                                <span class="popup-content-title">{{"popup-editor-coordinates_lat" |
-                                    translate}}</span><span class="text-danger"> *</span>:
-                            </div>
-                            <div class="col-7 p-1">
-                                <input type="text" [(ngModel)]="editedLatitude" class="form-control mb-2">
-                            </div>
-                        </div>
-                        <p class="popup-content-noti text-primary p-1">(Có thể kéo/thả điểm trên bản đồ đến vị trí mong
-                            muốn)</p>
-                    </div>
+  </div>
+  <div class="card-body pr-0" [hidden]="_isMinimizePopup">
+    <perfect-scrollbar class="scrollView" [config]="scrollbarConfig">
+      <div *ngIf="layerFields" class="popup-content">
+        <p class="title-group-data bg-title-basic p-2">
+          {{ 'popup-data-title_zoning' | translate }}
+          <button class="btn btn-action" (click)="toggleBasicInfor()">
+            <em *ngIf="_isShowBasicInfor" class="mdi mdi-chevron-down"></em>
+            <em *ngIf="!_isShowBasicInfor" class="mdi mdi-chevron-left"></em>
+          </button>
+        </p>
+        <div [hidden]="!_isShowBasicInfor">
+          <div
+            *ngFor="let item of _basicInforData | keyvalue : orderBySeqNumber"
+          >
+            <div
+              *ngIf="_isCreatePopup || (!_isCreatePopup && item.key != 'Code')"
+              class="row popup-row align-items-center"
+            >
+              <div class="col-5 p-1">
+                <span class="popup-content-title">{{ item.value.name }}</span
+                ><span
+                  *ngIf="item.value.required === 1 || item.value.required === 3"
+                  class="text-danger"
+                >
+                  *</span
+                >:
+              </div>
+              <div class="col-7 p-1">
+                <input
+                  *ngIf="item.value.type === 'string'"
+                  type="text"
+                  [(ngModel)]="item.value.value"
+                  class="form-control mb-2"
+                />
+                <input
+                  *ngIf="
+                    item.value.type === 'double' || item.value.type === 'int'
+                  "
+                  [ngModel]="formatValue(item.value.value, item.value.type)"
+                  (ngModelChange)="updateValue(item, $event)"
+                  type="text"
+                  class="form-control mb-2"
+                  [mask]="'separator'"
+                  [thousandSeparator]="'.'"
+                  [decimalMarker]="','"
+                />
+                <input
+                  *ngIf="item.value.type === 'Date'"
+                  [(ngModel)]="item.value.value"
+                  type="date"
+                  class="form-control mb-2"
+                />
+                <input
+                  *ngIf="item.value.type === 'DateTime'"
+                  [(ngModel)]="item.value.value"
+                  type="datetime-local"
+                  class="form-control mb-2"
+                />
+                <div
+                  *ngIf="
+                    item.value.type === 'ObjType' &&
+                    item.value.componentUi === 'Combobox(SingleChoice)'
+                  "
+                >
+                  <auto-form-selectbox-w-search
+                    [apiUrl]="getApiUrlComponent(item)"
+                    [field]="item.value"
+                    [parentCmbUI]="item.value.parentCmbUI"
+                    [currentValue]="item.value.value"
+                    [valueField]="item.value.valueField"
+                    [displayFields]="item.value.displayFields"
+                    [headerFields]="item.value.headerFields"
+                    (onSelect)="item.value.value = $event"
+                    (onSelectObject)="item.value.object = $event"
+                    (onLoad)="item.value.dropdownData = $event"
+                    [required]="
+                      item.value.required === 1 || item.value.required === 3
+                    "
+                    [isCreate]="_isCreatePopup"
+                  >
+                  </auto-form-selectbox-w-search>
                 </div>
-                <p class="title-group-data bg-title-detail p-2">{{'popup-data-title_detail' | translate}}
-                    <button class="btn btn-action" (click)="toggleDetailInfor()">
-                        <em *ngIf="_isShowDetailInfor" class="mdi mdi-chevron-down"></em>
-                        <em *ngIf="!_isShowDetailInfor" class="mdi mdi-chevron-left"></em>
-                    </button>
-                </p>
-                <div [hidden]="!_isShowDetailInfor">
-                    <div *ngFor="let item of _detailInforData | keyvalue: orderBySeqNumber">
-                        <div class="row popup-row align-items-center">
-                            <div class="col-5 p-1">
-                                <span class="popup-content-title">{{item.value.name}}</span><span
-                                    *ngIf="item.value.required === 1 || item.value.required === 3" class="text-danger">
-                                    *</span>:
-                            </div>
-                            <div class="col-7 p-1">
-                                <input *ngIf="item.value.type == 'string' && item.value.componentUi !== 'PopupExtend'"
-                                    type="text" [(ngModel)]="item.value.value" class="form-control mb-2">
-                                <input *ngIf="item.value.type == 'double' || item.value.type == 'int'"
-                                    [ngModel]="item.value.value" (ngModelChange)="item.value.value = $event" type="text" class="form-control mb-2" [mask]="'separator'">
-                                <input *ngIf="item.value.type == 'Date'" [(ngModel)]="item.value.value" type="date"
-                                    class="form-control mb-2">
-                                <input *ngIf="item.value.type == 'DateTime'" [(ngModel)]="item.value.value"
-                                    type="datetime-local" class="form-control mb-2">
-                                <div
-                                    *ngIf="item.value.type == 'ObjType' && item.value.componentUi == 'Combobox(SingleChoice)'">
-                                    <selecbox-single-choice [apiUrl]="item.value.apiUrl" [subCode]="subCode"
-                                        [currentValue]="item.value.value" [planningType]="planningType" (onSelect)="item.value.value = $event">
-                                    </selecbox-single-choice>
-                                </div>
-                                <div
-                                    *ngIf="item.value.type == 'ArrayObjType' && item.value.componentUi == 'Combobox(MultiChoice)'">
-                                    <selecbox-multi-choice [searchId]="'searchForSelectMultiChoice'"
-                                        [apiUrl]="item.value.apiUrl" [currentValue]="item.value.value"
-                                        (onSelect)="item.value.value = $event">
-                                    </selecbox-multi-choice>
-                                </div>
-                                <!-- gắn popup-extend ở đây -->
-                                <div *ngIf="item.value.componentUi == 'PopupExtend'" class="row w-100">
-                                    <div class="col-9">
-                                        <input disabled="true" type="text" [(ngModel)]="item.value.value" class="form-control mb-2">
-                                    </div>
-                                    <div class="col-2 pr-3 text-right">
-                                        <button class="btn btn-success p-2 ml-1"
-                                            title="{{'global_view-detail' | translate}}"
-                                            (click)="openInfoModal(item.value.name, item.value.value, item.value.apiUrl, item)"><em
-                                                class="mdi mdi-dots-vertical"></em></button>
-                                    </div>
-                                </div>
-
-                            </div>
-                        </div>
-                    </div>
+                <div
+                  *ngIf="
+                    item.value.type === 'ArrayObjType' &&
+                    item.value.componentUi === 'Combobox(MultiChoice)'
+                  "
+                >
+                  <auto-form-multi-choice
+                    [searchId]="'searchForSelectMultiChoice'"
+                    [apiUrl]="getApiUrlComponent(item)"
+                    [parentCmbUI]="item.value.parentCmbUI"
+                    [currentValue]="item.value.value"
+                    [valueField]="item.value.valueField"
+                    [filterFields]="item.value.filterFields"
+                    [displayFields]="item.value.displayFields"
+                    [headerFields]="item.value.headerFields"
+                    (onSelect)="item.value.value = $event"
+                    (onSelectObject)="item.value.object = $event"
+                    (onLoad)="item.value.dropdownData = $event"
+                  >
+                  </auto-form-multi-choice>
                 </div>
+              </div>
             </div>
-        </perfect-scrollbar>
-    </div>
-    <div class="card-footer text-right" [hidden]="_isMinimizePopup">
-        <div class="btn-action-group">
-            <button *ngIf="_isCreatePopup" class="btn-action-popup text-primary" (click)="submitCreate()"
-                title="{{'global_submit' | translate}}"><em class="mdi mdi-check"></em></button>
-            <button *ngIf="!_isCreatePopup" class="btn-action-popup text-success" (click)="saveUpdate()"
-                title="{{'global_submit-changes' | translate}}"><em class="mdi mdi-content-save"></em></button>
-            <button type="button" class="btn-action-popup text-dark" (click)="close()"
-                title="{{'global_close' | translate}}"><em class="mdi mdi-cancel"></em></button>
+          </div>
+          <div *ngIf="!_isCreatePopup && _data && _data.shape.type === 'Point'">
+            <!-- Check thêm type approve only Point -->
+            <div class="row popup-row align-items-center">
+              <div class="col-5 p-1">
+                <span class="popup-content-title">{{
+                  'popup-editor-coordinates_lon' | translate
+                }}</span
+                ><span class="text-danger"> *</span>:
+              </div>
+              <div class="col-7 p-1">
+                <input
+                  type="text"
+                  [(ngModel)]="editedLongitude"
+                  class="form-control mb-2"
+                />
+              </div>
+            </div>
+
+            <div class="row popup-row align-items-center">
+              <div class="col-5 p-1">
+                <span class="popup-content-title">{{
+                  'popup-editor-coordinates_lat' | translate
+                }}</span
+                ><span class="text-danger"> *</span>:
+              </div>
+              <div class="col-7 p-1">
+                <input
+                  type="text"
+                  [(ngModel)]="editedLatitude"
+                  class="form-control mb-2"
+                />
+              </div>
+            </div>
+            <p class="popup-content-noti text-primary p-1">
+              (Có thể kéo/thả điểm trên bản đồ đến vị trí mong muốn)
+            </p>
+          </div>
         </div>
+        <p class="title-group-data bg-title-detail p-2">
+          {{ 'popup-data-title_detail' | translate }}
+          <button class="btn btn-action" (click)="toggleDetailInfor()">
+            <em *ngIf="_isShowDetailInfor" class="mdi mdi-chevron-down"></em>
+            <em *ngIf="!_isShowDetailInfor" class="mdi mdi-chevron-left"></em>
+          </button>
+        </p>
+        <div [hidden]="!_isShowDetailInfor">
+          <ng-container
+            *ngFor="let item of _detailInforData | keyvalue : orderBySeqNumber"
+          >
+            <div
+              *ngIf="item.key !== 'applyFields'"
+              class="row popup-row align-items-center"
+            >
+              <div class="col-5 p-1">
+                <span class="popup-content-title">{{ item.value.name }}</span
+                ><span
+                  *ngIf="item.value.required === 1 || item.value.required === 3"
+                  class="text-danger"
+                >
+                  *</span
+                >:
+              </div>
+              <div class="col-7 p-1">
+                <input
+                  *ngIf="
+                    item.value.type === 'string' &&
+                    item.value.componentUi !== 'PopupExtend'
+                  "
+                  type="text"
+                  [(ngModel)]="item.value.value"
+                  class="form-control mb-2"
+                />
+                <input
+                  *ngIf="
+                    item.value.type === 'double' || item.value.type === 'int'
+                  "
+                  [ngModel]="formatValue(item.value.value, item.value.type)"
+                  (ngModelChange)="updateValue(item, $event)"
+                  type="text"
+                  class="form-control mb-2"
+                  [mask]="'separator'"
+                  [thousandSeparator]="'.'"
+                  [decimalMarker]="','"
+                />
+                <input
+                  *ngIf="item.value.type === 'Date'"
+                  [(ngModel)]="item.value.value"
+                  type="date"
+                  class="form-control mb-2"
+                />
+                <input
+                  *ngIf="item.value.type === 'DateTime'"
+                  [(ngModel)]="item.value.value"
+                  type="datetime-local"
+                  class="form-control mb-2"
+                />
+                <div
+                  *ngIf="
+                    item.value.type === 'ObjType' &&
+                    item.value.componentUi === 'Combobox(SingleChoice)'
+                  "
+                >
+                  <auto-form-selectbox-w-search
+                    [apiUrl]="getApiUrlComponent(item)"
+                    [field]="item.value"
+                    [parentCmbUI]="item.value.parentCmbUI"
+                    [currentValue]="item.value.value"
+                    [valueField]="item.value.valueField"
+                    [displayFields]="item.value.displayFields"
+                    [headerFields]="item.value.headerFields"
+                    (onSelect)="item.value.value = $event"
+                    (onSelectObject)="item.value.object = $event"
+                    (onLoad)="item.value.dropdownData = $event"
+                    [required]="
+                      item.value.required === 1 || item.value.required === 3
+                    "
+                    [isCreate]="_isCreatePopup"
+                  >
+                  </auto-form-selectbox-w-search>
+                </div>
+                <div
+                  *ngIf="
+                    item.value.type === 'ArrayObjType' &&
+                    item.value.componentUi === 'Combobox(MultiChoice)'
+                  "
+                >
+                  <auto-form-multi-choice
+                    [searchId]="'searchForSelectMultiChoice'"
+                    [apiUrl]="getApiUrlComponent(item)"
+                    [parentCmbUI]="item.value.parentCmbUI"
+                    [currentValue]="item.value.value"
+                    [valueField]="item.value.valueField"
+                    [filterFields]="item.value.filterFields"
+                    [displayFields]="item.value.displayFields"
+                    [headerFields]="item.value.headerFields"
+                    (onSelect)="item.value.value = $event"
+                    (onSelectObject)="item.value.object = $event"
+                    (onLoad)="item.value.dropdownData = $event"
+                  >
+                  </auto-form-multi-choice>
+                </div>
+                <!-- gắn popup-extend ở đây -->
+                <div
+                  *ngIf="item.value.componentUi === 'PopupExtend'"
+                  class="row w-100"
+                >
+                  <div class="col-9">
+                    <input
+                      disabled="true"
+                      type="text"
+                      [(ngModel)]="item.value.value"
+                      class="form-control mb-2"
+                    />
+                  </div>
+                  <div class="col-2 pr-3 text-right">
+                    <button
+                      class="btn btn-success p-2 ml-1"
+                      title="{{ 'global_view-detail' | translate }}"
+                      (click)="
+                        openInfoModal(
+                          item.value.name,
+                          item.value.value,
+                          item.value.apiUrl,
+                          item
+                        )
+                      "
+                    >
+                      <em class="mdi mdi-dots-vertical"></em>
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </ng-container>
+        </div>
+      </div>
+    </perfect-scrollbar>
+  </div>
+  <div class="card-footer text-right" [hidden]="_isMinimizePopup">
+    <div class="btn-action-group">
+      <button
+        *ngIf="_isCreatePopup"
+        class="btn-action-popup text-primary"
+        (click)="submitCreate()"
+        title="{{ 'global_submit' | translate }}"
+      >
+        <em class="mdi mdi-check"></em>
+      </button>
+      <button
+        *ngIf="!_isCreatePopup"
+        class="btn-action-popup text-success"
+        (click)="saveUpdate()"
+        title="{{ 'global_submit-changes' | translate }}"
+      >
+        <em class="mdi mdi-content-save"></em>
+      </button>
+      <button
+        type="button"
+        class="btn-action-popup text-dark"
+        (click)="close()"
+        title="{{ 'global_close' | translate }}"
+      >
+        <em class="mdi mdi-cancel"></em>
+      </button>
     </div>
+  </div>
 </div>
-<zoning-popup-extend [position]="position" (onAction)=actionPopupExtend($event)></zoning-popup-extend>
+<zoning-popup-extend
+  [position]="position"
+  (onAction)="actionPopupExtend($event)"
+></zoning-popup-extend>

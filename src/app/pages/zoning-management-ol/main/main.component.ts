@@ -61,6 +61,7 @@ import { isBNH } from '@app/core/lib/check-province-code';
 import { environment } from '@env/environment';
 import { Icon, Style } from 'ol/style';
 import ImageSource from 'ol/source/Image';
+import { AutoFormProcess } from '@app/core/lib/auto-form-process';
 
 @Component({
   selector: 'app-main',
@@ -1519,66 +1520,6 @@ export class MainComponent implements AfterViewInit {
     // this.mapService.resetDraw();
   }
 
-  dataProcessingForActionObj(data) {
-    let obj = {}
-    for (const [key, value] of Object.entries(data)) {
-      let _value = value as any
-      if (!_value) continue;
-      if (_value.type == "ObjType" && _value.componentUi == "Combobox(SingleChoice)") {
-        if (_value.value) {
-          obj[key] = {
-            code: _value.value
-          }
-        } else {
-          obj[key] = null
-        }
-      } else if (_value.type == "ArrayObjType" && _value.componentUi == "Combobox(MultiChoice)") {
-        if (_value.value) {
-          let stringArr = _value.value as string[];
-          let arr = [];
-          for (let i of stringArr) {
-            arr.push({
-              code: i
-            })
-          }
-          obj[key] = arr;
-        } else {
-          obj[key] = null
-        }
-      } else {
-        obj[key] = _value.value;
-      }
-      // //edit coordinates/district/ward
-      // if (key === "district" || key === "shape") {
-      //   obj["district"] = {
-      //     code: _value.code
-      //   };
-      // }
-      if (key === "ward") {
-        obj["ward"] = {
-          code: _value.code
-        };
-      }
-      if (key === "shape") {
-        obj["shape"] = _value;
-      }
-      // set value "" change value null
-      // if (obj[key] === '') {
-      //   obj[key] = null;
-      // }
-      // set toString when number
-      if (Number(obj[key]) || Number(obj[key]) === 0) {
-        if (obj[key] != null)
-          obj[key] = obj[key].toString();
-      }
-
-      if (_value.value instanceof Array) {
-        obj[key] = undefined;
-      }
-    }
-    return obj;
-  }
-
   publishAddingSuccess() {
     // reload layer
     //this.mapImageLayers.refresh();
@@ -1608,7 +1549,7 @@ export class MainComponent implements AfterViewInit {
 
   onSavePopupUpdate($event) {
     const data = $event.data;
-    const obj = this.dataProcessingForActionObj(data) as any;
+    const obj = AutoFormProcess.ProcessingDataToObject(data) as any;
     const layer = this.selectedLayerToUpdate as LayerListModel;
 
     if (layer.shapeType === DrawType.Point) {
@@ -1654,7 +1595,7 @@ export class MainComponent implements AfterViewInit {
   }
 
   addFeature(data: object) {
-    let obj = this.dataProcessingForActionObj(data) as any;
+    let obj = AutoFormProcess.ProcessingDataToObject(data) as any;
     //create shape
     obj['shape'] = {
       type: this.selectedLayerToEditor.shapeType,
