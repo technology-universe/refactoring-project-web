@@ -263,9 +263,8 @@ export class SelectboxSingleChoiceSearchComponent implements OnInit {
   cloneValueField(item: any) {
     const cloneFields = this.field.cloneFields;
     cloneFields?.forEach((cloneField: string) => {
-      const keyPairs = cloneField.split('-');
-      const source = keyPairs?.[0];
-      const destination = keyPairs?.[1];
+      const [source, destination] = cloneField.split('-');
+      if (!source || !destination) return;
       item[destination] = item[source];
     });
   }
