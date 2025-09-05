@@ -126,27 +126,18 @@ export class SelectboxSingleChoiceSearchComponent implements OnInit {
 
   handleSelectRow($event) {
     const data = $event?.value;
-    if (
-      this.valueAll &&
-      (this.itemAllValue.code === data || this.itemAllValue.id === data)
-    ) {
-      this.onSelect.emit(this.itemAllValue);
-      this.onSelectByValueField.emit(this.itemAllValue?.[this.valueField]);
-      this.onSelectObject.emit(this.itemAllValue);
-      return;
-    }
+    this.onSelect.emit(data);
 
-    if (!data) {
-      this.onSelect.emit(data);
-      this.onSelectByValueField.emit(data);
-      this.onSelectObject.emit(data);
+    const allValue = this.itemAllValue?.[this.valueField];
+    if (this.valueAll && allValue === data) {
+      this.onSelectByValueField.emit(allValue);
+      this.onSelectObject.emit(this.itemAllValue);
       return;
     }
 
     const selectedItem = this.showingData.find(
       (element) => element?.[this.valueField] === data
     );
-    this.onSelect.emit(data);
     this.onSelectByValueField.emit(selectedItem?.[this.valueField]);
     this.onSelectObject.emit(selectedItem);
   }
@@ -168,9 +159,10 @@ export class SelectboxSingleChoiceSearchComponent implements OnInit {
     this._fieldsService.getSelectboxForPopupEditor(this.url).subscribe((rs) => {
       let result = rs as ApiReturnModel;
       if (result.code == 0) {
-        this.dropdownData = result.data?.map((item) =>
-          this.flatNestedObject(item)
-        );
+        this.dropdownData = result.data?.map((item) => {
+          this.cloneValueField(item);
+          return this.flatNestedObject(item);
+        });
         if (this.url.includes('{CatApiURL}/Province')) {
           this.dropdownData = [
             {
@@ -266,6 +258,16 @@ export class SelectboxSingleChoiceSearchComponent implements OnInit {
         );
       })(object)
     );
+  }
+
+  cloneValueField(item: any) {
+    const cloneFields = this.field.cloneFields;
+    cloneFields?.forEach((cloneField: string) => {
+      const keyPairs = cloneField.split('-');
+      const source = keyPairs?.[0];
+      const destination = keyPairs?.[1];
+      item[destination] = item[source];
+    });
   }
 
   //#endregion
