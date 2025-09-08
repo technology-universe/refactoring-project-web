@@ -1,234 +1,394 @@
 <div class="content-wrapper">
-    <div class="page-header">
-        <h3 class="page-title font-weight-bold">
-            <button class="btn btn-exit" title="{{'global_back' | translate}}" (click)="back()"><em
-                    class="mdi mdi-keyboard-backspace"></em></button>
-            <span *ngIf="isCreatePage">{{'category-legal-document-create' | translate}}</span>
-            <span *ngIf="!isCreatePage">{{'category-legal-document-update' | translate}}</span>
-        </h3>
-    </div>
-    <div class="card">
-        <div class="card-body">
-            <div class="detail-page">
-               
-                <div class="pr-5 pl-5">
-                    <form class="form" [formGroup]='actionFormGroup'>
+  <div class="page-header">
+    <h3 class="page-title font-weight-bold">
+      <button
+        class="btn btn-exit"
+        title="{{ 'global_back' | translate }}"
+        (click)="back()"
+      >
+        <em class="mdi mdi-keyboard-backspace"></em>
+      </button>
+      <span *ngIf="isCreatePage">{{
+        'category-legal-document-create' | translate
+      }}</span>
+      <span *ngIf="!isCreatePage">{{
+        'category-legal-document-update' | translate
+      }}</span>
+    </h3>
+  </div>
+  <div class="card">
+    <div class="card-body">
+      <div class="detail-page">
+        <div class="pr-5 pl-5">
+          <form class="form" [formGroup]="actionFormGroup">
+            <input type="hidden" formControlName="id" />
 
-                        <input type="hidden" formControlName="id">
-
-                        <div class="row mb-3">
-                            <label for="code"
-                                class="col-form-p col-lg-3 col-md-4 font-weight-bold pt-2">{{'category-legal-document-code'
-                                | translate}}: <required-notify></required-notify></label>
-                            <div class="col-lg-8 col-md-7">
-                                <input type="text" class="form-control form-control-lg" id="code" formControlName="code"
-                                    placeholder="{{'category-legal-document-code' | translate}}" (change)="autofill()">
-                                <div *ngIf="actionFormGroupControl.code.invalid && (actionFormGroupControl.code.dirty || actionFormGroupControl.code.touched)"
-                                    class="error-status">
-                                    <div *ngIf="actionFormGroupControl.code.errors.required">
-                                        {{'category-legal-document-code-require' | translate}}
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-
-                        <div class="row mb-3">
-                            <label for="abstract"
-                                class="col-form-p col-lg-3 col-md-4 font-weight-bold pt-2">{{'category-legal-document-abstract'
-                                | translate}}: <required-notify></required-notify></label>
-                            <div class="col-lg-8 col-md-7">
-                                <textarea class="form-control form-control-lg" id="abstract" formControlName="abstract"
-                                    placeholder="{{'category-legal-document-abstract' | translate}}"></textarea>
-                                <div *ngIf="actionFormGroupControl.abstract.invalid && (actionFormGroupControl.abstract.dirty || actionFormGroupControl.abstract.touched)"
-                                    class="error-status">
-                                    <div *ngIf="actionFormGroupControl.abstract.errors.required">
-                                        {{'category-legal-document-abstract-require' | translate}}
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-
-                        <div class="row mb-3">
-                            <label for="legalDocType"
-                                class="col-form-p col-lg-3 col-md-4 font-weight-bold pt-2">{{'category-legal-document-legal-doc-type'
-                                | translate}}: <required-notify></required-notify></label>
-                            <div class="col-lg-8 col-md-7">
-                                <select [(ngModel)]="selectedLegalDocType" formControlName="legalDocType"
-                                    class="form-control custom-select edit-form" name="legalDocType">
-                                    <option value="">{{'category-legal-document-legal-doc-type-select' | translate}}
-                                    </option>
-                                    <option *ngFor="let docType of listLegalDocTypes" [value]="docType.code">
-                                        {{docType.name}}
-                                    </option>
-                                </select>
-                            </div>
-                        </div>
-
-                        <div class="row mb-3">
-                            <label for="promulgateAgency"
-                                class="col-form-p col-lg-3 col-md-4 font-weight-bold pt-2">{{'category-legal-document-promulgate-agency'
-                                | translate}}: <required-notify></required-notify></label>
-                            <div class="col-lg-8 col-md-7">
-                                <select [(ngModel)]="selectedPromulgateAgency" formControlName="promulgateAgency"
-                                    class="form-control custom-select edit-form" name="promulgateAgency">
-                                    <option value="" selected>{{'category-legal-document-promulgate-agency-select' | translate}}
-                                    </option>
-                                    <option *ngFor="let agency of listPromugateAgencys" [value]="agency.code">
-                                        {{agency.name}}
-                                    </option>
-                                </select>
-                            </div>
-                        </div>
-                        
-                        <div class="row mb-3">
-                            <label for="promulgateDate"
-                                class="col-form-p col-lg-3 col-md-4 font-weight-bold pt-2">{{'category-legal-document-promugate-date'
-                                | translate}}: <required-notify></required-notify></label>
-                            <div class="col-lg-8 col-md-7">
-                                <input type="date" class="form-control form-control-lg" id="promulgateDate"
-                                    formControlName="promulgateDate">
-                            </div>
-                        </div>
-
-                        <div class="row mb-3">
-                            <label for="effectDate"
-                                class="col-form-p col-lg-3 col-md-4 font-weight-bold pt-2">{{'category-legal-document-effect-date'
-                                | translate}}:</label>
-                            <div class="col-lg-8 col-md-7">
-                                <input type="date" class="form-control form-control-lg" id="effectDate"
-                                    formControlName="effectDate">
-                            </div>
-                        </div>
-
-                        <div class="row mb-3">
-                            <label for="documentScope"
-                                class="col-form-p col-lg-3 col-md-4 font-weight-bold pt-2">{{'category-legal-document-scope'
-                                | translate}}: <required-notify></required-notify></label>
-                            <div class="col-lg-8 col-md-7">
-                                <selectbox-w-search [data]="listDocumentScope" [searchId]="'selectedDocumentScopeId'"
-                                    [title]="titleDocumentScope" (onSelect)="onSelectDocumentScope($event)">
-                                </selectbox-w-search>
-                            </div>
-                        </div>
-
-                        <div class="row mb-3">
-                            <label for="admstrProcedSector"
-                                class="col-form-p col-lg-3 col-md-4 font-weight-bold pt-2">{{'category-legal-document-admstr-proced-sector'
-                                | translate}}: </label>
-                            <div class="col-lg-8 col-md-7">
-                                <app-selectbox-multi-choice #admstrProcedSector 
-                                    [title]="'category-legal-document-admstr-proced-sector-select'"
-                                    [data]="listJoinAdmstrProcedSector"
-                                    (onSelect)="onSelectAdmstrProcedSector($event)">
-                                </app-selectbox-multi-choice>
-                            </div>
-                        </div>
-
-                        <div class="row mb-3">
-                            <label for="admstrProceds"
-                                class="col-form-p col-lg-3 col-md-4 font-weight-bold pt-2">{{'category-legal-document-admstr-proced'
-                                | translate}}: </label>
-                            <div class="col-lg-8 col-md-7">
-                                <app-selectbox-multi-choice #admstrProced 
-                                    [title]="'category-legal-document-admstr-proced-select'" 
-                                    [data]="listAdmstrProced"
-                                    (onSelect)="selectedAdmstrProced = $event">
-                                </app-selectbox-multi-choice>
-                            </div>
-                        </div>
-
-                        <div class="row mb-3">
-                            <label for="attachedFile"
-                                class="col-form-p col-lg-3 col-md-4 font-weight-bold pt-2-weight-bold pt-2">{{'category-legal-document-attached-file'
-                                | translate}}: </label>
-                            <div class="col-lg-8 col-md-7">
-                                <div class="input-group">
-                                    <input type="text" class="form-control form-control-lg" id="attachedFile"
-                                        formControlName="attachedFile"
-                                        placeholder="{{'category-legal-document-attached-file' | translate}}" disabled>
-                                    <div class="input-group-append">
-                                        <button *ngIf="isCreatePage" class="btn btn-success ml-2"
-                                            title="{{'upload-file-title' | translate}}" (click)="openUploadFileModal()">
-                                            <em class="mdi mdi-upload"></em></button>
-                                        <button *ngIf="!isCreatePage" class="btn btn-success ml-2"
-                                            title="{{'upload-file-title' | translate}}" (click)="openUploadFileModal()">
-                                            <em class="mdi mdi-upload"></em></button>
-                                        <button *ngIf="!isCreatePage" class="btn btn-warning ml-2"
-                                            title="{{'file-download-title' | translate}}" (click)="downloadFile()">
-                                            <em class="mdi mdi-download"></em></button>
-                                        <button *ngIf="!isCreatePage" class="btn btn-primary ml-2"
-                                            title="{{'view-file-title' | translate}}" (click)="viewFile()">
-                                            <em class="mdi mdi-eye"></em></button>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-
-                        <div class="row mb-3">
-                            <label for="docFormType"
-                                class="col-form-p col-lg-3 col-md-4 font-weight-bold pt-2">{{'category-legal-document-form-type'
-                                | translate}}: <required-notify></required-notify></label>
-                            <div class="col-lg-8 col-md-7">
-                                <select [(ngModel)]="selectedDocFormType" formControlName="docFormType"
-                                    class="form-control custom-select edit-form" name="promulgateAgency">
-                                    <option value="" selected>{{'category-legal-document-form-type-select' | translate}}
-                                    </option>
-                                    <option *ngFor="let item of listDocFormTypes" [value]="item.code">
-                                        {{item.name}}
-                                    </option>
-                                </select>
-                            </div>
-                        </div>
-
-                        <div class="row mb-3">
-                            <label for="replaceDoc"
-                                class="col-form-p col-lg-3 col-md-4 font-weight-bold pt-2">{{'category-legal-document-replace-doc'
-                                | translate}}: </label>
-                            <div class="col-lg-8 col-md-7">
-                                <app-selectbox-multi-choice #replacedDoc [title]="'category-legal-document-replace-doc-select'" 
-                                    [showingColumn]="'code'"
-                                    [data]="listReplacedLegalDocs"
-                                    (onSelect)="selectedReplacedDoc = $event">
-                                </app-selectbox-multi-choice>
-                            </div>
-                        </div>
-
-                        <div class="row mb-3">
-                            <label for="effect"
-                                class="col-form-p col-lg-3 col-md-4 font-weight-bold pt-2">{{'category-legal-document-effect'
-                                | translate}}: <required-notify></required-notify></label>
-                            <div class="col-lg-8 col-md-7">
-                                <select formControlName="effect"
-                                    class="form-control custom-select edit-form" name="effect">
-                                    <option *ngFor="let item of listLegalDocEffect" [value]="item.code">{{ item.name }}</option>
-                                </select>
-                            </div>
-                        </div>
-
-                        <div class="row mb-3">
-                            <label for="note"
-                                class="col-form-p col-lg-3 col-md-4 font-weight-bold pt-2">{{'category-legal-document-note'
-                                | translate}}: </label>
-                            <div class="col-lg-8 col-md-7">
-                                <textarea class="form-control form-control-lg" id="note" formControlName="note"
-                                    placeholder="{{'category-legal-document-note' | translate}}"></textarea>
-                            </div>
-                        </div>
-                    </form>
-                    <div class="row mb-3">
-                        <p class="col-form-p col-lg-3 col-md-4 font-weight-bold pt-2"></p>
-                        <div class="col-lg-8 col-md-7">
-                            <button class="btn btn-success p-2" [disabled]="disabledButton()"
-                                (click)="submit()"><span class="mdi mdi-content-save"></span> {{'global_submit' |
-                                translate}}</button>
-                            <button class="btn btn-secondary p-2 ml-2" (click)="back()"><span
-                                    class="mdi mdi-cancel"></span> {{'global_cancel' | translate}}</button>
-                        </div>
-                    </div>
+            <div class="row mb-3">
+              <label
+                for="code"
+                class="col-form-p col-lg-3 col-md-4 font-weight-bold pt-2"
+                >{{ 'category-legal-document-code' | translate }}:
+                <required-notify></required-notify
+              ></label>
+              <div class="col-lg-8 col-md-7">
+                <input
+                  type="text"
+                  class="form-control form-control-lg"
+                  id="code"
+                  formControlName="code"
+                  placeholder="{{ 'category-legal-document-code' | translate }}"
+                  (change)="autofill()"
+                />
+                <div
+                  *ngIf="
+                    actionFormGroupControl.code.invalid &&
+                    (actionFormGroupControl.code.dirty ||
+                      actionFormGroupControl.code.touched)
+                  "
+                  class="error-status"
+                >
+                  <div *ngIf="actionFormGroupControl.code.errors.required">
+                    {{ 'category-legal-document-code-require' | translate }}
+                  </div>
                 </div>
+              </div>
             </div>
+
+            <div class="row mb-3">
+              <label
+                for="abstract"
+                class="col-form-p col-lg-3 col-md-4 font-weight-bold pt-2"
+                >{{ 'category-legal-document-abstract' | translate }}:
+                <required-notify></required-notify
+              ></label>
+              <div class="col-lg-8 col-md-7">
+                <textarea
+                  class="form-control form-control-lg"
+                  id="abstract"
+                  formControlName="abstract"
+                  placeholder="{{
+                    'category-legal-document-abstract' | translate
+                  }}"
+                ></textarea>
+                <div
+                  *ngIf="
+                    actionFormGroupControl.abstract.invalid &&
+                    (actionFormGroupControl.abstract.dirty ||
+                      actionFormGroupControl.abstract.touched)
+                  "
+                  class="error-status"
+                >
+                  <div *ngIf="actionFormGroupControl.abstract.errors.required">
+                    {{ 'category-legal-document-abstract-require' | translate }}
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="row mb-3">
+              <label
+                for="legalDocType"
+                class="col-form-p col-lg-3 col-md-4 font-weight-bold pt-2"
+                >{{ 'category-legal-document-legal-doc-type' | translate }}:
+                <required-notify></required-notify
+              ></label>
+              <div class="col-lg-8 col-md-7">
+                <select
+                  [(ngModel)]="selectedLegalDocType"
+                  formControlName="legalDocType"
+                  class="form-control custom-select edit-form"
+                  name="legalDocType"
+                >
+                  <option value="">
+                    {{
+                      'category-legal-document-legal-doc-type-select'
+                        | translate
+                    }}
+                  </option>
+                  <option
+                    *ngFor="let docType of listLegalDocTypes"
+                    [value]="docType.code"
+                  >
+                    {{ docType.name }}
+                  </option>
+                </select>
+              </div>
+            </div>
+
+            <div class="row mb-3">
+              <label
+                for="promulgateAgency"
+                class="col-form-p col-lg-3 col-md-4 font-weight-bold pt-2"
+                >{{ 'category-legal-document-promulgate-agency' | translate }}:
+                <required-notify></required-notify
+              ></label>
+              <div class="col-lg-8 col-md-7">
+                <select
+                  [(ngModel)]="selectedPromulgateAgency"
+                  formControlName="promulgateAgency"
+                  class="form-control custom-select edit-form"
+                  name="promulgateAgency"
+                >
+                  <option value="" selected>
+                    {{
+                      'category-legal-document-promulgate-agency-select'
+                        | translate
+                    }}
+                  </option>
+                  <option
+                    *ngFor="let agency of listPromugateAgencys"
+                    [value]="agency.code"
+                  >
+                    {{ agency.name }}
+                  </option>
+                </select>
+              </div>
+            </div>
+
+            <div class="row mb-3">
+              <label
+                for="promulgateDate"
+                class="col-form-p col-lg-3 col-md-4 font-weight-bold pt-2"
+                >{{ 'category-legal-document-promugate-date' | translate }}:
+                <required-notify></required-notify
+              ></label>
+              <div class="col-lg-8 col-md-7">
+                <input
+                  type="date"
+                  class="form-control form-control-lg"
+                  id="promulgateDate"
+                  formControlName="promulgateDate"
+                />
+              </div>
+            </div>
+
+            <div class="row mb-3">
+              <label
+                for="effectDate"
+                class="col-form-p col-lg-3 col-md-4 font-weight-bold pt-2"
+                >{{ 'category-legal-document-effect-date' | translate }}:</label
+              >
+              <div class="col-lg-8 col-md-7">
+                <input
+                  type="date"
+                  class="form-control form-control-lg"
+                  id="effectDate"
+                  formControlName="effectDate"
+                />
+              </div>
+            </div>
+
+            <div class="row mb-3">
+              <label
+                for="documentScope"
+                class="col-form-p col-lg-3 col-md-4 font-weight-bold pt-2"
+                >{{ 'category-legal-document-scope' | translate }}:
+                <required-notify></required-notify
+              ></label>
+              <div class="col-lg-8 col-md-7">
+                <selectbox-w-search
+                  [data]="listDocumentScope"
+                  [searchId]="'selectedDocumentScopeId'"
+                  [title]="titleDocumentScope"
+                  (onSelect)="onSelectDocumentScope($event)"
+                >
+                </selectbox-w-search>
+              </div>
+            </div>
+
+            <div class="row mb-3">
+              <label
+                for="admstrProcedSector"
+                class="col-form-p col-lg-3 col-md-4 font-weight-bold pt-2"
+                >{{
+                  'category-legal-document-admstr-proced-sector' | translate
+                }}:
+              </label>
+              <div class="col-lg-8 col-md-7">
+                <app-selectbox-multi-choice
+                  #admstrProcedSector
+                  [title]="
+                    'category-legal-document-admstr-proced-sector-select'
+                  "
+                  [data]="listJoinAdmstrProcedSector"
+                  (onSelect)="onSelectAdmstrProcedSector($event)"
+                >
+                </app-selectbox-multi-choice>
+              </div>
+            </div>
+
+            <div class="row mb-3">
+              <label
+                for="admstrProceds"
+                class="col-form-p col-lg-3 col-md-4 font-weight-bold pt-2"
+                >{{ 'category-legal-document-admstr-proced' | translate }}:
+              </label>
+              <div class="col-lg-8 col-md-7">
+                <app-selectbox-multi-choice
+                  #admstrProced
+                  [title]="'category-legal-document-admstr-proced-select'"
+                  [data]="listAdmstrProced"
+                  (onSelect)="selectedAdmstrProced = $event"
+                >
+                </app-selectbox-multi-choice>
+              </div>
+            </div>
+
+            <div class="row mb-3">
+              <label
+                for="attachedFile"
+                class="col-form-p col-lg-3 col-md-4 font-weight-bold pt-2-weight-bold pt-2"
+                >{{ 'category-legal-document-attached-file' | translate }}:
+              </label>
+              <div class="col-lg-8 col-md-7">
+                <div class="input-group">
+                  <input
+                    type="text"
+                    class="form-control form-control-lg"
+                    id="attachedFile"
+                    formControlName="attachedFile"
+                    placeholder="{{
+                      'category-legal-document-attached-file' | translate
+                    }}"
+                    disabled
+                  />
+                  <div class="input-group-append">
+                    <button
+                      *ngIf="isCreatePage"
+                      class="btn btn-success ml-2"
+                      title="{{ 'upload-file-title' | translate }}"
+                      (click)="openUploadFileModal()"
+                    >
+                      <em class="mdi mdi-upload"></em>
+                    </button>
+                    <button
+                      *ngIf="!isCreatePage"
+                      class="btn btn-success ml-2"
+                      title="{{ 'upload-file-title' | translate }}"
+                      (click)="openUploadFileModal()"
+                    >
+                      <em class="mdi mdi-upload"></em>
+                    </button>
+                    <button
+                      *ngIf="!isCreatePage"
+                      class="btn btn-warning ml-2"
+                      title="{{ 'file-download-title' | translate }}"
+                      (click)="downloadFile()"
+                    >
+                      <em class="mdi mdi-download"></em>
+                    </button>
+                    <button
+                      *ngIf="!isCreatePage"
+                      class="btn btn-primary ml-2"
+                      title="{{ 'view-file-title' | translate }}"
+                      (click)="viewFile()"
+                    >
+                      <em class="mdi mdi-eye"></em>
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="row mb-3">
+              <label
+                for="docFormType"
+                class="col-form-p col-lg-3 col-md-4 font-weight-bold pt-2"
+                >{{ 'category-legal-document-form-type' | translate }}:
+                <required-notify></required-notify
+              ></label>
+              <div class="col-lg-8 col-md-7">
+                <p-dropdown
+                  name="docFormType"
+                  [options]="listDocFormTypes"
+                  [(ngModel)]="selectedDocFormType"
+                  formControlName="docFormType"
+                  [showClear]="true"
+                  optionLabel="name"
+                  placeholder="{{
+                    'category-legal-document-form-type-select' | translate
+                  }}"
+                  styleClass="w-100"
+                ></p-dropdown>
+              </div>
+            </div>
+
+            <div class="row mb-3">
+              <label
+                for="replaceDoc"
+                class="col-form-p col-lg-3 col-md-4 font-weight-bold pt-2"
+                >{{ 'category-legal-document-replace-doc' | translate }}:
+              </label>
+              <div class="col-lg-8 col-md-7">
+                <app-selectbox-multi-choice
+                  #replacedDoc
+                  [title]="'category-legal-document-replace-doc-select'"
+                  [showingColumn]="'code'"
+                  [data]="listReplacedLegalDocs"
+                  (onSelect)="selectedReplacedDoc = $event"
+                >
+                </app-selectbox-multi-choice>
+              </div>
+            </div>
+
+            <div class="row mb-3">
+              <label
+                for="effect"
+                class="col-form-p col-lg-3 col-md-4 font-weight-bold pt-2"
+                >{{ 'category-legal-document-effect' | translate }}:
+                <required-notify></required-notify
+              ></label>
+              <div class="col-lg-8 col-md-7">
+                <p-dropdown
+                  name="effect"
+                  [options]="listLegalDocEffect"
+                  formControlName="effect"
+                  optionLabel="name"
+                  styleClass="w-100"
+                ></p-dropdown>
+              </div>
+            </div>
+
+            <div class="row mb-3">
+              <label
+                for="note"
+                class="col-form-p col-lg-3 col-md-4 font-weight-bold pt-2"
+                >{{ 'category-legal-document-note' | translate }}:
+              </label>
+              <div class="col-lg-8 col-md-7">
+                <textarea
+                  class="form-control form-control-lg"
+                  id="note"
+                  formControlName="note"
+                  placeholder="{{ 'category-legal-document-note' | translate }}"
+                ></textarea>
+              </div>
+            </div>
+          </form>
+          <div class="row mb-3">
+            <p class="col-form-p col-lg-3 col-md-4 font-weight-bold pt-2"></p>
+            <div class="col-lg-8 col-md-7">
+              <button
+                class="btn btn-success p-2"
+                [disabled]="disabledButton()"
+                (click)="submit()"
+              >
+                <span class="mdi mdi-content-save"></span>
+                {{ 'global_submit' | translate }}
+              </button>
+              <button class="btn btn-secondary p-2 ml-2" (click)="back()">
+                <span class="mdi mdi-cancel"></span>
+                {{ 'global_cancel' | translate }}
+              </button>
+            </div>
+          </div>
         </div>
+      </div>
     </div>
+  </div>
 </div>
-<app-file-upload (onClick)="submitUploadFile($event)" [fileTypeCode]="fileTypeCode"></app-file-upload>
+<app-file-upload
+  (onClick)="submitUploadFile($event)"
+  [fileTypeCode]="fileTypeCode"
+></app-file-upload>
 <app-view-file [srcUrl]="fileUrl"></app-view-file>

@@ -212,7 +212,7 @@
                             [disabled]="
                               !isCreatePopup && item.value.preventEdit == 1
                             "
-                            [apiUrl]="getApiUrlComponent(item)"
+                            [apiUrl]="item.value.apiUrl"
                             [currentValue]="item.value.value"
                             (onSelect)="item.value.value = $event"
                             (onLoad)="item.value.dropdownData = $event"
@@ -222,7 +222,7 @@
                             [disabled]="
                               !isCreatePopup && item.value.preventEdit == 1
                             "
-                            [apiUrl]="getApiUrlComponent(item)"
+                            [apiUrl]="item.value.apiUrl"
                             [formData]="data"
                             [field]="item.value"
                             [parentCmbUI]="item.value.parentCmbUI"
@@ -244,7 +244,7 @@
                             [disabled]="
                               !isCreatePopup && item.value.preventEdit == 1
                             "
-                            [apiUrl]="getApiUrlComponent(item)"
+                            [apiUrl]="item.value.apiUrl"
                             [currentValue]="item.value.value"
                             (onSelect)="item.value.value = $event"
                           >
@@ -254,7 +254,7 @@
                               !isCreatePopup && item.value.preventEdit == 1
                             "
                             [searchId]="'searchForSelectMultiChoice'"
-                            [apiUrl]="getApiUrlComponent(item)"
+                            [apiUrl]="item.value.apiUrl"
                             [formData]="data"
                             [parentCmbUI]="item.value.parentCmbUI"
                             [currentValue]="item.value.value"
@@ -508,7 +508,7 @@
                           [disabled]="
                             !isCreatePopup && item.value.preventEdit == 1
                           "
-                          [apiUrl]="getApiUrlComponent(item)"
+                          [apiUrl]="item.value.apiUrl"
                           [currentValue]="item.value.value"
                           (onSelect)="item.value.value = $event"
                           (onLoad)="item.value.dropdownData = $event"
@@ -518,7 +518,7 @@
                           [disabled]="
                             !isCreatePopup && item.value.preventEdit == 1
                           "
-                          [apiUrl]="getApiUrlComponent(item)"
+                          [apiUrl]="item.value.apiUrl"
                           [formData]="data"
                           [field]="item.value"
                           [parentCmbUI]="item.value.parentCmbUI"
@@ -540,7 +540,7 @@
                           [disabled]="
                             !isCreatePopup && item.value.preventEdit == 1
                           "
-                          [apiUrl]="getApiUrlComponent(item)"
+                          [apiUrl]="item.value.apiUrl"
                           [currentValue]="item.value.value"
                           (onSelect)="item.value.value = $event"
                         >
@@ -550,7 +550,7 @@
                             !isCreatePopup && item.value.preventEdit == 1
                           "
                           [searchId]="'searchForSelectMultiChoice'"
-                          [apiUrl]="getApiUrlComponent(item)"
+                          [apiUrl]="item.value.apiUrl"
                           [formData]="data"
                           [parentCmbUI]="item.value.parentCmbUI"
                           [currentValue]="item.value.value"
@@ -797,7 +797,7 @@
                           [disabled]="
                             !isCreatePopup && item.value.preventEdit == 1
                           "
-                          [apiUrl]="getApiUrlComponent(item)"
+                          [apiUrl]="item.value.apiUrl"
                           [formData]="data"
                           [field]="item.value"
                           [parentCmbUI]="item.value.parentCmbUI"
@@ -830,7 +830,7 @@
                             !isCreatePopup && item.value.preventEdit == 1
                           "
                           [searchId]="'searchForSelectMultiChoice'"
-                          [apiUrl]="getApiUrlComponent(item)"
+                          [apiUrl]="item.value.apiUrl"
                           [formData]="data"
                           [parentCmbUI]="item.value.parentCmbUI"
                           [currentValue]="item.value.value"

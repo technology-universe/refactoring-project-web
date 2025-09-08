@@ -1,10 +1,4 @@
-import {
-  Component,
-  OnInit,
-  Input,
-  Output,
-  EventEmitter,
- } from '@angular/core';
+import { Component, OnInit, Input, Output, EventEmitter } from '@angular/core';
 import { AutoFormProcess } from '@core/lib/auto-form-process';
 import { AutoFormRegex } from '@core/lib/auto-form-regex';
 import { Basic } from '@core/lib/basic';
@@ -32,7 +26,6 @@ export class AutoFormComponent implements OnInit {
   dataKeyValuePairs: any = [];
   unitField: any = {};
   formattedViewValue: string = '';
-
 
   constructor(
     private pubSubService: PubSubService,
@@ -89,11 +82,12 @@ export class AutoFormComponent implements OnInit {
   }
 
   onSelect($event, item) {
-    const valueField = item?.value?.valueField;
-    item.value.object = $event;
-    item.value.value = $event
-      ? $event?.[valueField] ?? $event.code ?? $event.Code
-      : $event;
+    // const valueField = item?.value?.valueField;
+    // item.value.object = $event;
+    // item.value.value = $event
+    //   ? $event?.[valueField] ?? $event.id ?? $event.Id
+    //   : $event;
+    item.value.value = $event;
   }
 
   getInvalidErrorMessageDateTime(target: HTMLInputElement) {
@@ -190,16 +184,16 @@ export class AutoFormComponent implements OnInit {
       if (Basic.checkValidJSONString(condition))
         checkValueArr = JSON.parse(condition);
       if (!checkValueArr.length) return true;
-      else {
-        let bool = false;
-        for (let val of checkValueArr) {
-          if (this.data[parent] && this.data[parent].value === val) {
-            bool = true;
-            break;
-          }
-        }
-        return bool;
-      }
+
+      const parentItem = this.data?.[parent];
+      const parentValue = parentItem?.value;
+      const fullValue =
+        parentItem?.dropdownData?.find((item) => item.id === parentValue) ??
+        parentItem?.object;
+      const isValid = checkValueArr?.some(
+        (val) => fullValue?.code === val || parentValue === val
+      );
+      return isValid;
     }
   }
 
@@ -212,7 +206,7 @@ export class AutoFormComponent implements OnInit {
 
   onSelectUnitField(event, unitField): void {
     if (!unitField?.key) return;
-    this.data[unitField.key].value = event?.code;
+    this.data[unitField.key].value = event?.id;
   }
 
   getApiUrlComponent(item) {
@@ -237,13 +231,13 @@ export class AutoFormComponent implements OnInit {
     if (value == null) return '';
     const num = Number(value);
     if (isNaN(num)) return value.toString();
-  
+
     if (['double', 'float', 'decimal'].includes(type)) {
       return num.toString().replace('.', ',');
     }
     return num.toString();
   }
   updateValue(item: any, newValue: string) {
-    item.value.value = newValue ? String(newValue.replace(',', '.')) : "";
+    item.value.value = newValue ? String(newValue.replace(',', '.')) : '';
   }
 }

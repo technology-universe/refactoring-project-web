@@ -331,6 +331,7 @@ export class CreateComponent implements OnInit {
                         "planId": this.planId,
                         "value": forecast,
                         "unitId": forecastUnitId,
+                        "unit": this.units.find(unit => unit.id === forecastUnitId)
                     }
                     const resultForecast = <ApiReturnModel>await this.planForecastService.create(reqObjectForecast).toPromise();
                     if (resultForecast.code == 0) { 
@@ -347,11 +348,16 @@ export class CreateComponent implements OnInit {
                     "type": data.type,
                     "name": data.name,
                     "reportId": data.reportId,
+                    "report": r,
                     "year": data.year.toString(),
+                    "yearNew": this.years.find(year => year.year === data.year),
                     "origin": r.reportType == '1' ? data.origin.toString() : '',
+                    "originNew": this.origins.find(origin => origin.origin === data.origin),
                     "forecastId": data.forecastId,
+                    "forecast": { id: data.forecastId },
                     "growthRate": data.growthRate,
                     "growthRateUnitId": data.growthRateUnitId,
+                    "growthRateUnit": { id: data.growthRateUnitId },
                 }
                 
                 this.isLoading = true;
@@ -382,6 +388,7 @@ export class CreateComponent implements OnInit {
                         "planId": this.planId,
                         "value": forecast,
                         "unitId": forecastUnitId,
+                        "unit": this.units.find(unit => unit.id === forecastUnitId)
                     }
                     const resultForecast = <ApiReturnModel>await this.planForecastService.create(reqObjectForecast).toPromise();
                     if (resultForecast.code == 0) {
@@ -393,6 +400,11 @@ export class CreateComponent implements OnInit {
                 }
 
                 data.reportId = null;
+                data['report'] = this.reports.find(x => x.reportId == data.reportId);
+                data['yearNew'] = this.years.find(year => year.year === data.year);
+                data['originNew'] = this.origins.find(origin => origin.origin === data.origin);
+                data['forecast'] = { id: data.forecastId } as any;
+                data['growthRateUnit'] = { id: data.growthRateUnitId } as any;
                 
                 const result = <ApiReturnModel>await this.planService.update(data).toPromise();
                 if (result.code == 0) {

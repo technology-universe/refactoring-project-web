@@ -1,15 +1,17 @@
 // globals.ts
 import { Injectable } from '@angular/core';
 import { environment } from '@env/environment';
+import { CacheAll } from '../lib/cache';
+import { CacheConst } from './AnyConstant';
 
 @Injectable()
 export class GlobalVariables {
   public static provinceCode: string = decodeURIComponent(
     environment.PROVINCE_CODE
   );
-  public static provinceName: string = decodeURIComponent(
-    environment.PROVINCE_NAME
-  );
+  public static provinceName = () =>
+    CacheAll.getCache(CacheConst.DOMAIN_NAME) ??
+    decodeURIComponent(environment.PROVINCE_NAME);
   public static information = {
     name: decodeURIComponent(environment.INFORMATION.INFO_NAME),
     footer: decodeURIComponent(environment.INFORMATION.INFO_FOOTER_TITLE),

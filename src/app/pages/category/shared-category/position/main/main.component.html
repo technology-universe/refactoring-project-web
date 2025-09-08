@@ -8,7 +8,7 @@
                     </div>
                 </form>
                 <button class="btn btn-info btnHeader" (click)="hide()"><em class="mdi mdi-eye-off"></em> {{'hide' | translate}}</button>
-                <button class="btn btn-primary" *ngIf="isAdmin()" (click)="create()"><em class="mdi mdi-plus"></em> {{"global_create" | translate}}</button>
+                <button class="btn btn-primary" (click)="create()"><em class="mdi mdi-plus"></em> {{"global_create" | translate}}</button>
                 <app-import-addon [objClassCode]="objClass" [moduleUrl]="environment.CAT_API_URL" (onImportComplete)="loadData(sortOrder, sortBy, searchKey)" [searchKey]="searchKey"></app-import-addon>
             </div>
         </div>
@@ -24,7 +24,7 @@
                     <table class="table table-hover">
                         <thead class="table-light header-table-fix">
                             <tr class="text-center">
-                                <th *ngIf="isAdmin()" class="action-col">{{'global_action' | translate}}</th>
+                                <th class="action-col">{{'global_action' | translate}}</th>
                                 <th class="action-col">{{'hide-show' | translate}}</th>
                                 <th class="text-left">{{'category-position-code' | translate}}</th>
                                 <th class="text-left">{{'category-position-name' | translate}}</th>
@@ -32,7 +32,7 @@
                         </thead>
                         <tbody>
                             <tr *ngFor="let position of positions | slice: (page-1) * pageSize : page * pageSize">
-                                <td *ngIf="isAdmin()" class="text-center">
+                                <td class="text-center">
                                     <button class="btn btn-action" title="{{'global_edit' | translate}}"
                                         (click)="edit(position.id)"><span class="mdi mdi-pencil text-primary"></span></button>
                                     <button class="btn btn-action" title="{{'global_delete' | translate}}"

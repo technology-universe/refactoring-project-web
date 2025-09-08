@@ -57,11 +57,11 @@
             <div class="row">
               <label
                 for="report"
-                class="align-self-center col-form-p col-lg-2 col-md-3 font-weight-bold pt-2"
+                class="align-self-center col-form-p col-lg-2 col-md-2 font-weight-bold pt-2"
                 >{{ 'indicator-plan-report' | translate }}:
                 <span style="color: red">*</span></label
               >
-              <div class="col-lg-8 col-md-8">
+              <div class="col-lg-10 col-md-10">
                 <select
                   class="form-control custom-select"
                   style="
@@ -84,11 +84,11 @@
             <div class="row">
               <label
                 for="name"
-                class="align-self-center col-form-p col-lg-2 col-md-3 font-weight-bold pt-2"
+                class="align-self-center col-form-p col-lg-2 col-md-2 font-weight-bold pt-2"
                 >{{ 'indicator-plan-name' | translate }}:
                 <span style="color: red">*</span></label
               >
-              <div class="col-lg-8 col-md-8">
+              <div class="col-lg-10 col-md-10">
                 <input
                   type="text"
                   class="form-control"
@@ -110,14 +110,15 @@
               </div>
             </div>
 
-            <div class="row">
-              <!-- Forecast -->
+            <div class="row align-items-center">
               <label
-                for="year"
-                class="align-self-center col-form-p col-lg-2 col-md-3 font-weight-bold pt-2"
-                >{{ 'indicator-plan-forecast' | translate }}:</label
+                for="forecast"
+                class="align-self-center col-form-p col-lg-2 col-md-2 font-weight-bold pt-2"
               >
-              <div class="col-lg-1 col-md-1">
+                {{ 'indicator-plan-forecast' | translate }}:
+              </label>
+              <div class="col-6">
+                <!-- Forecast -->
                 <input
                   [mask]="'separator'"
                   type="text"
@@ -126,57 +127,49 @@
                   formControlName="forecast"
                 />
               </div>
-
-              <!-- Forecast UnitId -->
-
-              <div class="col-lg-2 col-md-2">
-                <table style="width: 100%" class="TableForecast">
-                  <tr>
-                    <td>
-                      <label
-                        for="year"
-                        class="align-self-center col-form-p font-weight-bold pt-2 text-right"
-                        style="
-                          padding-right: 0.75rem !important;
-                          padding-left: 0.75rem !important;
-                        "
-                        >{{ 'indicator-plan-unit_label' | translate }}:
-                      </label>
-                    </td>
-                    <td style="width: 100%">
-                      <select
-                        class="form-control custom-select"
-                        formControlName="forecastUnitId"
-                        style="padding-left: 0.75rem !important"
-                      >
-                        <option *ngFor="let unit of units" [value]="unit.id">
-                          {{ unit.name }}
-                        </option>
-                      </select>
-                    </td>
-                    <td>
-                      <button
-                        type="button"
-                        style="height: 33px; margin: 0px; margin-left: 3px"
-                        class="btn btn-primary"
-                        (click)="openForecastModal()"
-                      >
-                        <span class="mdi mdi-history"></span>
-                      </button>
-                    </td>
-                  </tr>
-                </table>
+              <div class="col-4 p-0">
+                <!-- Forecast UnitId -->
+                <div class="row align-items-center">
+                  <label
+                    for="forecastUnitId"
+                    class="align-self-center col-form-p col-lg-2 col-md-2 font-weight-bold pt-2 text-right"
+                    style="padding-right: 0.75rem !important"
+                  >
+                    {{ 'indicator-plan-unit_label' | translate }}:
+                  </label>
+                  <div class="col-lg-8 col-md-8">
+                    <select
+                      class="form-control custom-select"
+                      formControlName="forecastUnitId"
+                      style="padding-left: 0.75rem !important"
+                    >
+                      <option *ngFor="let unit of units" [value]="unit.id">
+                        {{ unit.name }}
+                      </option>
+                    </select>
+                  </div>
+                  <div class="col-lg-2 col-md-2 text-right">
+                    <button
+                      type="button"
+                      style="height: 33px; margin: 0px; margin-left: 3px"
+                      class="btn btn-primary"
+                      (click)="openForecastModal()"
+                    >
+                      <span class="mdi mdi-history"></span>
+                    </button>
+                  </div>
+                </div>
               </div>
+            </div>
 
-              <div class="col-lg-1 col-md-1"></div>
-
+            <div class="row align-items-center">
               <!-- Growth Rate -->
               <label
                 for="growthRate"
-                class="align-self-center col-form-p col-lg-1 col-md-1 font-weight-bold pt-2"
+                class="align-self-center col-form-p col-lg-2 col-md-2 font-weight-bold pt-2"
                 >{{ 'indicator-plan-growthRate' | translate }}:</label
               >
-              <div class="col-lg-1 col-md-1">
+              <div class="col-6">
                 <input
                   [mask]="'separator'"
                   type="text"
@@ -185,34 +178,37 @@
                   formControlName="growthRate"
                 />
               </div>
-
-              <!-- Growth Rate UnitId -->
-              <label
-                for="growthRateUnitId"
-                class="align-self-center col-form-p col-lg-1 col-md-1 font-weight-bold pt-2 text-right"
-                style="padding-right: 0.75rem !important"
-                >{{ 'indicator-plan-unit_label' | translate }}:
-              </label>
-              <div class="col-lg-1 col-md-1">
-                <select
-                  class="form-control custom-select"
-                  style="
-                    padding-right: 0.75rem !important;
-                    padding-left: 0.75rem !important;
-                  "
-                  formControlName="growthRateUnitId"
-                >
-                  <option *ngFor="let unit of units" [value]="unit.id">
-                    {{ unit.name }}
-                  </option>
-                </select>
+              <div class="col-4 p-0">
+                <div class="row align-items-center">
+                  <!-- Growth Rate UnitId -->
+                  <label
+                    for="growthRateUnitId"
+                    class="align-self-center col-form-p col-lg-2 col-md-2 font-weight-bold pt-2 text-right"
+                    style="padding-right: 0.75rem !important"
+                    >{{ 'indicator-plan-unit_label' | translate }}:
+                  </label>
+                  <div class="col-lg-10 col-md-10">
+                    <select
+                      class="form-control custom-select"
+                      style="
+                        padding-right: 0.75rem !important;
+                        padding-left: 0.75rem !important;
+                      "
+                      formControlName="growthRateUnitId"
+                    >
+                      <option *ngFor="let unit of units" [value]="unit.id">
+                        {{ unit.name }}
+                      </option>
+                    </select>
+                  </div>
+                </div>
               </div>
             </div>
 
             <div class="row">
               <label
                 for="year"
-                class="align-self-center col-form-p col-lg-2 col-md-3 font-weight-bold pt-2"
+                class="align-self-center col-form-p col-lg-2 col-md-2 font-weight-bold pt-2"
                 >{{ 'indicator-plan-year' | translate }}:
                 <span style="color: red">*</span></label
               >
@@ -262,10 +258,10 @@
 
             <div class="row" *ngIf="planId">
               <label
-                class="col-form-p col-lg-2 col-md-3 font-weight-bold pt-2"
+                class="col-form-p col-lg-2 col-md-2 font-weight-bold pt-2"
                 >{{ 'indicator-plan-target' | translate }}</label
               >
-              <div class="col-lg-8 col-md-8">
+              <div class="col-lg-10 col-md-10">
                 <button
                   type="button"
                   class="btn btn-primary p-2"
@@ -462,7 +458,7 @@
               class="row mb-3"
               style="margin-top: 0px !important; margin-bottom: 0px !important"
             >
-              <p class="col-form-p col-lg-2 col-md-3 font-weight-bold pt-2"></p>
+              <p class="col-form-p col-lg-2 col-md-2 font-weight-bold pt-2"></p>
               <div class="col-lg-8 col-md-7">
                 <button
                   type="submit"

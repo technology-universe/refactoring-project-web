@@ -70,8 +70,7 @@ export class AddDataComponent implements OnInit {
   fileUpload: File[] = [];
   fileUploaded: FilesUploadModelV2[] = [];
   excelFileData: any;
-  version: string = "V3";
-
+  version: string = 'V3';
 
   constructor(
     public planService: PlanService,
@@ -265,6 +264,8 @@ export class AddDataComponent implements OnInit {
       );
       if (result.code == 0) {
         this.planDetail = result.data;
+        if (this.planDetail.reportId === '6')
+          this.currentTimeId = this.times.find((x) => x.type === 3)?.id;
         this.actionFormGroup.setValue({
           id: this.planDetail.id,
           name: this.planDetail.name,
@@ -490,16 +491,26 @@ export class AddDataComponent implements OnInit {
 
       const reqObjectData = {
         planId: this.planDetail.id,
+        plan: { id: this.planDetail.id },
         targetId: valueTarget.id,
+        target: { id: valueTarget.id },
         timeId: this.isCreatePage
           ? this.actionFormGroup.value['timeId']
           : this.timeId,
+        time: { id: this.isCreatePage
+          ? this.actionFormGroup.value['timeId']
+          : this.timeId },
         planForecastId: this.planDetail.forecastId
           ? this.planDetail.forecastId
           : null,
+        planForecast: { id: this.planDetail.forecastId
+          ? this.planDetail.forecastId
+          : null },
 
         amountUnitId: amountUnitId,
+        amountUnit: { id: amountUnitId },
         valueUnitId: valueUnitId,
+        valueUnit: { id: valueUnitId },
 
         amount: amount,
         value: value,

@@ -18,6 +18,7 @@ import { ConfirmModalComponent } from '@app/reused/confirm-modal/confirm-modal.c
 import { DocAssignService } from '../../business-process/doc-assign/reused/service/service-doc-assign.service';
 import { saveAs } from 'file-saver';
 import { isHGI } from '@app/core/lib/check-province-code';
+import { CookieService } from 'ngx-cookie-service';
 
 @Component({
   selector: 'app-detail-document',
@@ -77,6 +78,7 @@ export class DetailDocumentComponent implements OnInit {
     public translate: TranslateService,
     public basicService: BasicService,
     public docAssignServie: DocAssignService,
+    private _cookieService: CookieService
   ) {
     this.activatedRoute.params.subscribe(params => {
       this.selectedDocumentId = params.id;
@@ -123,10 +125,10 @@ export class DetailDocumentComponent implements OnInit {
   }
 
   getUsername() {
-    let json = CacheAll.getCookie(CacheConst.USER_DETAIL);
+    let json = this._cookieService.get(CacheConst.USER_DETAIL);
     if (json) {
 
-      let userDetail = JSON.parse(Base64.decode(CacheAll.getCookie(CacheConst.USER_DETAIL)));
+      let userDetail = JSON.parse(Base64.decode(json));
       this.moverName = userDetail.lastName + ' ' + userDetail.firstName;
 
     }

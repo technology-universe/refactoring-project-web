@@ -59,6 +59,7 @@ export class AutoFormProcess {
         let filterFields;
         let displayFields;
         let headerFields;
+        let cloneFields;
         let maxDateTimeField;
         let minDateTimeField;
         let preventInput;
@@ -78,6 +79,9 @@ export class AutoFormProcess {
           headerFields = Array.isArray(json?.headerFields)
             ? json?.headerFields
             : json?.headerFields?.split(',');
+          cloneFields = Array.isArray(json?.cloneFields)
+            ? json?.cloneFields
+            : json?.cloneFields?.split(',');
           maxDateTimeField = json?.maxDateTimeField;
           minDateTimeField = json?.minDateTimeField;
           preventInput = json?.preventInput;
@@ -121,9 +125,8 @@ export class AutoFormProcess {
             parentCondition: field.parentCondition ? field.parentCondition : '',
             preventEdit:
               typeof field.preventEdit == 'number' ? field.preventEdit : 0,
-            regex: field.validateRegex
-              ? field.validateRegex : '',
-              // : field.code.toUpperCase(),
+            regex: field.validateRegex ? field.validateRegex : '',
+            // : field.code.toUpperCase(),
             maxSize: typeof field.maxSize == 'number' ? field.maxSize : null,
             minSize: typeof field.minSize == 'number' ? field.minSize : null,
             maxValue: field.maxValue ? field.maxValue : '',
@@ -138,7 +141,7 @@ export class AutoFormProcess {
           if (isCreateForm) value = null;
           else
             value = validValue
-              ? validValue?.[valueField ? valueField : 'code']
+              ? validValue?.[valueField ? valueField : 'id']
               : null;
 
           returnData[field.code] = {
@@ -167,6 +170,7 @@ export class AutoFormProcess {
             filterFields: filterFields,
             displayFields: displayFields,
             headerFields: headerFields,
+            cloneFields: cloneFields,
           } as AutoFormDataModel;
         }
 
@@ -179,7 +183,7 @@ export class AutoFormProcess {
             if (currentValue) {
               value = [];
               for (let item of currentValue) {
-                value.push(item[valueField] ?? item.code);
+                value.push(item[valueField] ?? item.id);
               }
             } else {
               value = null;
@@ -212,6 +216,7 @@ export class AutoFormProcess {
             filterFields: filterFields,
             displayFields: displayFields,
             headerFields: headerFields,
+            cloneFields: cloneFields,
           } as AutoFormDataModel;
         }
 
@@ -299,7 +304,7 @@ export class AutoFormProcess {
             type: field.dataType,
             name: field.name,
             seqNumber: field.seqNum,
-            value: isCreateForm ? value : validValue,
+            value: isCreateForm ? value : validValue?.substring(0, 10),
             apiUrl: field.apiURL ? field.apiURL : '',
             componentUi: field.componentUI ? field.componentUI : '',
             extraComponentUi: componentUI ? componentUI : '',
@@ -396,7 +401,7 @@ export class AutoFormProcess {
             };
           } else {
             obj[key] = {
-              [_value?.valueField ? _value?.valueField : 'code']: _value.value,
+              [_value?.valueField ? _value?.valueField : 'id']: _value.value,
             };
           }
         } else {
@@ -406,12 +411,14 @@ export class AutoFormProcess {
         _value.type == 'ArrayObjType' &&
         _value.componentUi == 'Combobox(MultiChoice)'
       ) {
-        if (_value.value) {
+        if (_value.object) {
+          obj[key] = _value.object;
+        } else if (_value.value) {
           let stringArr = _value.value as string[];
           let arr = [];
           for (let i of stringArr) {
             arr.push({
-              [_value?.valueField ? _value?.valueField : 'code']: i,
+              [_value?.valueField ? _value?.valueField : 'id']: i,
             });
           }
           obj[key] = arr;
@@ -419,7 +426,10 @@ export class AutoFormProcess {
           obj[key] = null;
         }
       } else if (_value.type == 'string' && _value.componentUi == 'InputText') {
-        obj[key] = _value.value?.length > 0 ? Basic.trimAndRemoveDoubleSpace(_value.value) : null;
+        obj[key] =
+          _value.value?.length > 0
+            ? Basic.trimAndRemoveDoubleSpace(_value.value)
+            : null;
       } else if (_value.type == 'DateTime') {
         obj[key] = Basic.DateTimeLocalToDateTime(_value.value);
       } else {
@@ -487,6 +497,9 @@ export class AutoFormProcess {
     const requiredFields = [];
     const invalidFields = [];
     for (const value of Object.values(data)) {
+      const isHide = this.isHideByParentCondition(value, data);
+      if (isHide) continue;
+
       const type = typeof value.value;
       const val = type === 'string' ? value.value?.trim() : value.value;
       if (
@@ -553,5 +566,27 @@ export class AutoFormProcess {
           .instant('popup-editor-error_invalid')
           .replace('{fields}', invalidFieldNames)
       );
+  }
+
+  public static isHideByParentCondition(item: any, data: any): boolean {
+    const parentCode = item.parentCode;
+    const condition = item.parentCondition;
+    if (!parentCode || !condition) return false;
+
+    let conditionValues = [];
+    if (Basic.checkValidJSONString(condition))
+      conditionValues = JSON.parse(condition);
+    if (!conditionValues.length) return true;
+
+    const parentItem = data?.[parentCode];
+    const parentValue = parentItem?.value;
+    const fullValue = parentItem?.dropdownData?.find(
+      (item) => item.id === parentValue
+    );
+    const isHide = !conditionValues?.some(
+      (conditionValue) =>
+        fullValue?.code === conditionValue || parentValue === conditionValue
+    );
+    return isHide;
   }
 }

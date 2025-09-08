@@ -1,43 +1,81 @@
 <ng-template #criteriaModal let-modal>
   <div class="modal-header bg-white">
-    <h5 class="modal-title" *ngIf="isCreateModal && parentCriteria">{{'busi-proc-criteria-create' | translate}}</h5>
-    <h5 class="modal-title" *ngIf="isCreateModal && !parentCriteria">{{'busi-proc-criteria_parent-create' | translate}}</h5>
-    <h5 class="modal-title" *ngIf="!isCreateModal && parentCriteria">{{'busi-proc-criteria-update' | translate}}</h5>
-    <h5 class="modal-title" *ngIf="!isCreateModal && !parentCriteria">{{'busi-proc-criteria_parent-update' | translate}}</h5>
-    <button type="button" class="close" data-dismiss="modal" aria-label="Close" (click)="close()">
+    <h5 class="modal-title" *ngIf="isCreateModal && parentCriteria">
+      {{ 'busi-proc-criteria-create' | translate }}
+    </h5>
+    <h5 class="modal-title" *ngIf="isCreateModal && !parentCriteria">
+      {{ 'busi-proc-criteria_parent-create' | translate }}
+    </h5>
+    <h5 class="modal-title" *ngIf="!isCreateModal && parentCriteria">
+      {{ 'busi-proc-criteria-update' | translate }}
+    </h5>
+    <h5 class="modal-title" *ngIf="!isCreateModal && !parentCriteria">
+      {{ 'busi-proc-criteria_parent-update' | translate }}
+    </h5>
+    <button
+      type="button"
+      class="close"
+      data-dismiss="modal"
+      aria-label="Close"
+      (click)="close()"
+    >
       <span aria-hidden="true">&times;</span>
     </button>
   </div>
   <div class="modal-body bg-white">
-    <form class="form" [formGroup]='actionFormGroup'>
+    <form class="form" [formGroup]="actionFormGroup">
       <div class="row mb-1 pt-0 pb-0">
-        <label for="name" class="col-form-p col-lg-4 col-md-5 mt-2 pt-2">{{title |
-          translate}}<required-notify></required-notify>:</label>
+        <label for="name" class="col-form-p col-lg-4 col-md-5 mt-2 pt-2"
+          >{{ title | translate }}<required-notify></required-notify>:</label
+        >
         <div class="col-lg-8 col-md-7">
-          <textarea [autofocus] class="form-control form-control-lg pt-0" id="name" formControlName="name"
-            placeholder="{{title | translate}}" rows="5"></textarea>
-          <div *ngIf="name.invalid && (name.dirty || name.touched)" class="error-status">
+          <textarea
+            [autofocus]
+            class="form-control form-control-lg pt-0"
+            id="name"
+            formControlName="name"
+            placeholder="{{ title | translate }}"
+            rows="5"
+          ></textarea>
+          <div
+            *ngIf="name.invalid && (name.dirty || name.touched)"
+            class="error-status"
+          >
             <div *ngIf="name.errors.required">
-              {{title + '-required' | translate}}
+              {{ title + '-required' | translate }}
             </div>
             <div *ngIf="!name.errors.required && name.invalid">
-              {{title + '-invalid' | translate}}
+              {{ title + '-invalid' | translate }}
             </div>
           </div>
         </div>
       </div>
       <div class="row mb-1 pt-0 pb-0">
-        <label for="name" class="col-form-p col-lg-4 col-md-5 mt-2 pt-2">{{'busi-proc-criteria-appraisal-type' |
-          translate}}<required-notify></required-notify>:</label>
+        <label for="appraisalType" class="col-form-p col-lg-4 col-md-5 mt-2 pt-2"
+          >{{ 'busi-proc-criteria-appraisal-type' | translate
+          }}<required-notify></required-notify>:</label
+        >
         <div class="col-lg-8 col-md-7">
-          <select formControlName="appraisalType" class="form-control custom-select edit-form" name="required">
-            <option [ngValue]="null">{{'busi-proc-criteria-appraisal-select' | translate}}</option>
-            <option *ngFor="let appraisalType of listAppraisalType" [value]="appraisalType.code">{{appraisalType.name}}
-            </option>
-          </select>
-          <div *ngIf="appraisalType.invalid && (appraisalType.dirty || appraisalType.touched)" class="error-status">
+          <p-dropdown
+            name="appraisalType"
+            [options]="listAppraisalType"
+            formControlName="appraisalType"
+            [showClear]="true"
+            optionLabel="name"
+            placeholder="{{
+              'busi-proc-criteria-appraisal-select' | translate
+            }}"
+            styleClass="w-100"
+          ></p-dropdown>
+          <div
+            *ngIf="
+              appraisalType.invalid &&
+              (appraisalType.dirty || appraisalType.touched)
+            "
+            class="error-status"
+          >
             <div *ngIf="appraisalType.errors.required">
-              {{'busi-proc-criteria-appraisal-type-required' | translate}}
+              {{ 'busi-proc-criteria-appraisal-type-required' | translate }}
             </div>
           </div>
         </div>
@@ -45,9 +83,20 @@
     </form>
   </div>
   <div class="modal-footer bg-white">
-    <button type="button" class="btn btn-success mr-2 p-2" [disabled]="actionFormGroup.invalid"
-      (click)="clickLink()">{{'global_submit' | translate}}</button>
-    <button type="button" class="btn btn-secondary p-2" (click)="modal.close('Save click')">{{'global_cancel' |
-      translate}}</button>
+    <button
+      type="button"
+      class="btn btn-success mr-2 p-2"
+      [disabled]="actionFormGroup.invalid"
+      (click)="clickLink()"
+    >
+      {{ 'global_submit' | translate }}
+    </button>
+    <button
+      type="button"
+      class="btn btn-secondary p-2"
+      (click)="modal.close('Save click')"
+    >
+      {{ 'global_cancel' | translate }}
+    </button>
   </div>
 </ng-template>

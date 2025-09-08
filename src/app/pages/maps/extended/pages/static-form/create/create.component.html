@@ -62,13 +62,16 @@
             [config]="scrollbarConfig"
           >
             <div *ngIf="objFields?.length > 0" class="popup-content">
-              <dynamic-auto-form
+              <auto-form
                 [data]="_returnData"
                 [isCreatePage]="isCreatePage"
                 (onFormChange)="handleFormChange($event)"
-              ></dynamic-auto-form>
+              ></auto-form>
             </div>
-            <div *ngIf="checkObjClassCode(objClassCode)" class="row popup-row align-items-center">
+            <div
+              *ngIf="checkObjClassCode(objClassCode)"
+              class="row popup-row align-items-center"
+            >
               <div class="col-5 p-1">
                 <label class="popup-content-title font-weight-bold"
                   >Đính kèm File:</label

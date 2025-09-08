@@ -32,8 +32,12 @@ export class DetailComponent implements OnInit {
 
   //#region Variable
 
+  get objClass() {
+    return this._basicService?.listObjClass?.find(
+      (objClass) => objClass.code === this.objClassCode
+    );
+  }
   objClassCode: string;
-  objClass: LayerListModel = new LayerListModel();
   objFields: ObjFieldDynModel[] = [];
 
   scrollbarConfig: PerfectScrollbarConfigInterface = { suppressScrollX: false };
@@ -65,10 +69,10 @@ export class DetailComponent implements OnInit {
   ngOnInit(): void {
     combineLatest([this._loadObjFields(), this._loadData()]).subscribe(
       (rs) => {
-        this._basicService.convertViewDataToEditData(
-          this.showingData,
-          this.objFields
-        );
+        // this._basicService.convertViewDataToEditData(
+        //   this.showingData,
+        //   this.objFields
+        // );
       },
       (error) => {
         this._toastrService.error(error.message);

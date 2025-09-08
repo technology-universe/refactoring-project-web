@@ -361,7 +361,7 @@ export class TabsCountComponent implements OnInit {
 
   checkTitleArea() {
     if (this.typeLocation == 'ward') {
-      this.title = this.title + ' thuộc địa bàn tỉnh ' + GlobalVariables.provinceName;
+      this.title = this.title + ' thuộc địa bàn ' + GlobalVariables.provinceName();
       this.checkTitleTime();
     }
     if (this.typeLocation == '') {

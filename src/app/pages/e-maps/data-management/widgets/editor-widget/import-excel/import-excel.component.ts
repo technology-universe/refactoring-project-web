@@ -33,7 +33,7 @@ export class ImportExcelComponent implements OnInit {
 
   //#region Constant
 
-  readonly PROVINCE_NAME = GlobalVariables.provinceName;
+  readonly PROVINCE_NAME = GlobalVariables.provinceName();
 
   //#endregion
 

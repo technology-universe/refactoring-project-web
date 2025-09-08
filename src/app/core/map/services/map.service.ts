@@ -112,28 +112,28 @@ export class MapService {
   //#region Variable
 
   private _mapBaseLayers: { type: BasemapType; layer: Tile<TileSource> }[];
-  private _districtTileSource: ImageSource;
   private _wardTileSource: ImageSource;
   private _validObjectLayers: string[] = [];
 
   get domainId() {
     return CacheAll.getCookie(CacheConst.DOMAIN_ID);
   }
-
   get provinceId() {
     return getUserArea()?.provinceId;
   }
-
   get bbox() {
     return getUserArea()?.bbox;
   }
-
   get wkt() {
     return getUserArea()?.wkt;
   }
-
   get center() {
-    return getUserArea()?.center;
+    const value = getUserArea()?.center;
+    const result =
+      value?.indexOf(',') > -1
+        ? value.split(',')?.map(Number)
+        : this.CENTER_COORDINATES;
+    return result;
   }
 
   //#endregion
@@ -141,15 +141,12 @@ export class MapService {
   //#region Constructor
 
   constructor(private http: HttpClient, private basicService: BasicService) {
-    if (this.center?.indexOf(',') > -1)
-      this.CENTER_COORDINATES = this.center.split(',')?.map(Number);
-    // if (this.wkt) {
-    //   const wkt = decodeURIComponent(this.wkt);
-    //   proj4.defs(this.PROJCS_NAME, wkt);
-    // }
-    proj4.defs(this.PROJCS_NAME, this.WKT);
-    register(proj4);
+    this.configMap();
   }
+
+  //#endregion
+
+  //#region Hooks
 
   //#endregion
 
@@ -234,7 +231,7 @@ export class MapService {
   public initDefaultView(): View {
     const view = new View({
       projection: this.PROJCS_NAME,
-      center: fromLonLat(this.CENTER_COORDINATES, this.PROJCS_NAME),
+      center: fromLonLat(this.center, this.PROJCS_NAME),
       zoom: this.DEFAULT_ZOOM,
       // minZoom: this.MIN_ZOOM,
       // maxZoom: this.MAX_ZOOM,
@@ -270,7 +267,7 @@ export class MapService {
     if (!view) return;
 
     coordinates =
-      coordinates ?? fromLonLat(this.CENTER_COORDINATES, this.PROJCS_NAME);
+      coordinates ?? fromLonLat(this.center, this.PROJCS_NAME);
 
     const coordinatesReprojection =
       projectionName && projectionName !== this.PROJCS_NAME
@@ -513,6 +510,9 @@ export class MapService {
 
     tileSource.updateParams({
       LAYERS: paramLayersArrayToggle.join(','),
+      CQL_FILTER: paramLayersArrayToggle
+        .map((layer) => `DomainId='${this.domainId}'`)
+        .join(';'),
     });
   }
 
@@ -530,6 +530,9 @@ export class MapService {
 
     tileSource?.updateParams({
       LAYERS: isVisible ? validListLayerCode?.join(',') : '',
+      CQL_FILTER: validListLayerCode
+        .map((layer) => `DomainId='${this.domainId}'`)
+        .join(';'),
     });
   }
 
@@ -1618,6 +1621,13 @@ export class MapService {
       )
     );
     return validListLayerCode;
+  }
+
+  private configMap() {
+    // const wkt = this.wkt ? decodeURIComponent(this.wkt) : this.WKT;
+    const wkt = this.WKT;
+    proj4.defs(this.PROJCS_NAME, wkt);
+    register(proj4);
   }
 
   //#endregion

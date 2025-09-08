@@ -153,7 +153,7 @@ export class CreateComponent implements OnInit {
         for (let pb of data["EntParticipates"]) {
           let code = pb["code"];
           let ent = this.getEntData(code);
-          delete  pb["code"]; 
+          // delete  pb["code"]; 
           pb["BusinessCode"] = ent.businessCode ? ent.businessCode : ent.code;
         }
       }

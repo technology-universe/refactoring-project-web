@@ -32,6 +32,7 @@ import { ParameterInterceptorProvider } from './core/interceptor/parameter-confi
 import { isBNH } from './core/lib/check-province-code';
 import { PrimeNGConfig } from 'primeng/api';
 import { ProvinceParameterInterceptorProvider } from './core/interceptor/province-parameter-config.intercept';
+import { DomainParameterInterceptorProvider } from './core/interceptor/domain-parameter-config.intercept';
 
 @Injectable()
 export class CustomTranslateLoader implements TranslateLoader {
@@ -83,6 +84,7 @@ const initializeAppFactory = (primeConfig: PrimeNGConfig) => () => {
     GlobalVariables,
     HeaderInterceptorProvider,
     ProvinceParameterInterceptorProvider,
+    DomainParameterInterceptorProvider,
     ParameterInterceptorProvider,
     DefaulTimeoutProvider,
     TimeoutInterceptorProvider,

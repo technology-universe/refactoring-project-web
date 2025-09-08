@@ -1,7 +1,5 @@
 import { NgModule } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { SelecboxSingleChoiceComponent } from './components/selecbox-single-choice/selecbox-single-choice.component';
-import { SelecboxMultiChoiceComponent } from './components/selecbox-multi-choice/selecbox-multi-choice.component';
 import { ExportResultModalComponent } from './components/export-result-modal/export-result-modal.component';
 import { SharedModule } from '@shared/shared.module';
 import { ReusedModule } from '@reused/reused.module';
@@ -32,8 +30,6 @@ import { PopupLogLeftContentComponent } from '../reused/popup-data/popup-log-lef
 
 @NgModule({
   declarations: [
-    SelecboxSingleChoiceComponent,
-    SelecboxMultiChoiceComponent,
     ExportResultModalComponent,
     SelectboxTableComponent,
     PopupLogComponent,
@@ -65,8 +61,6 @@ import { PopupLogLeftContentComponent } from '../reused/popup-data/popup-log-lef
     ScrollTopModule,
   ],
   exports: [
-    SelecboxSingleChoiceComponent,
-    SelecboxMultiChoiceComponent,
     ExportResultModalComponent,
     SelectboxTableComponent,
     PopupLogComponent,

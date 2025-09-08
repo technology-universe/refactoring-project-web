@@ -245,7 +245,7 @@ export class MapComponent implements AfterViewInit {
       }
 
       if (msg) {
-        msg = msg.replace('{provinceName}', GlobalVariables.provinceName);
+        msg = msg.replace('{provinceName}', GlobalVariables.provinceName());
         this._toastrService.warning(msg);
         drawCreateSource.removeFeature(feature);
         return;

@@ -7,7 +7,6 @@ import { ActivatedRoute, Router } from "@angular/router";
 import { PerfectScrollbarConfigInterface } from 'ngx-perfect-scrollbar';
 import { ToastrService } from 'ngx-toastr';
 import { ReportService } from '../../shared/services/report.service';
-import { SampleSaveModalComponent } from '../sample-save-modal/sample-save-modal.component';
 import { ViewSampleComponent } from '../view-sample/view-sample.component';
 import { ApiReturnModel, ListPagingModel } from '@app/shared/models/global.model';
 import { ObjectFieldModel } from '@app/shared/models/main.model';
@@ -59,7 +58,6 @@ export class AggregationDetailComponent implements OnInit {
 
   scrollbarBody: PerfectScrollbarConfigInterface = { suppressScrollX: false };
   scrollbarConfig: PerfectScrollbarConfigInterface = { suppressScrollX: false };
-  @ViewChild(SampleSaveModalComponent) saveModal;
   @ViewChild(ViewSampleComponent) ViewSampleModal;
 
   constructor(
@@ -87,10 +85,6 @@ export class AggregationDetailComponent implements OnInit {
     } else {
       this._loadObjFields();
     }
-  }
-
-  openModal(code, name) {
-    this.saveModal.open(code, name);
   }
 
   getBusinessList() {

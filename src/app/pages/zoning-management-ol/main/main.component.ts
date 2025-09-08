@@ -61,6 +61,7 @@ import { isBNH } from '@app/core/lib/check-province-code';
 import { environment } from '@env/environment';
 import { Icon, Style } from 'ol/style';
 import ImageSource from 'ol/source/Image';
+import { AutoFormProcess } from '@app/core/lib/auto-form-process';
 
 @Component({
   selector: 'app-main',
@@ -90,7 +91,7 @@ export class MainComponent implements AfterViewInit {
 
   //#region Constant
 
-  private readonly PROVINCE_NAME = GlobalVariables.provinceName;
+  private readonly PROVINCE_NAME = GlobalVariables.provinceName();
   
   private readonly DEFAULT_ZOOM_RESOLUTION = !isNaN(
     Number(environment.DEFAULT_ZOOM_RESOLUTION)
@@ -1441,7 +1442,7 @@ export class MainComponent implements AfterViewInit {
       if (this._layerlist.getSelectedLayers().length > 0) {
         this._layerlist.toggleAllLayer(this._layerlist.listLayers, false);
       }
-      this._editorWidgetComponent.open();
+      this._editorWidgetComponent.open(this.sortedListLayers);
       this.isShowEditorWidget = !this.isShowEditorWidget;
       this.closeOtherWidgets("editor-widget");
     }
@@ -1482,16 +1483,16 @@ export class MainComponent implements AfterViewInit {
 
         // Kiểm tra ngoài tỉnh
         if (!wardProperties) {
-          result.error = "editor-widget-add_feature_error";
+          result.error ??= "editor-widget-add_feature_error";
         }
 
         // Kiểm tra điểm/vùng trùng nhau
         const messageError = this.checkIntersectFeature(this.selectedLayerToEditor?.vectorImageLayer?.getSource(), shapeType, coordinate);
         if (messageError) {
-          result.error = messageError;
+          result.error ??= messageError;
         }
 
-        this._editorWidgetComponent.onAddingFeature(result);
+        this._editorWidgetComponent.onAddingFeature(result, result.error);
 
         this._map.removeInteraction(this._drawCreate);
       });
@@ -1517,66 +1518,6 @@ export class MainComponent implements AfterViewInit {
     this.isShowEditorWidget = false;
     this._popupEditorComponent.close();
     // this.mapService.resetDraw();
-  }
-
-  dataProcessingForActionObj(data) {
-    let obj = {}
-    for (const [key, value] of Object.entries(data)) {
-      let _value = value as any
-      if (!_value) continue;
-      if (_value.type == "ObjType" && _value.componentUi == "Combobox(SingleChoice)") {
-        if (_value.value) {
-          obj[key] = {
-            code: _value.value
-          }
-        } else {
-          obj[key] = null
-        }
-      } else if (_value.type == "ArrayObjType" && _value.componentUi == "Combobox(MultiChoice)") {
-        if (_value.value) {
-          let stringArr = _value.value as string[];
-          let arr = [];
-          for (let i of stringArr) {
-            arr.push({
-              code: i
-            })
-          }
-          obj[key] = arr;
-        } else {
-          obj[key] = null
-        }
-      } else {
-        obj[key] = _value.value;
-      }
-      // //edit coordinates/district/ward
-      // if (key === "district" || key === "shape") {
-      //   obj["district"] = {
-      //     code: _value.code
-      //   };
-      // }
-      if (key === "ward") {
-        obj["ward"] = {
-          code: _value.code
-        };
-      }
-      if (key === "shape") {
-        obj["shape"] = _value;
-      }
-      // set value "" change value null
-      // if (obj[key] === '') {
-      //   obj[key] = null;
-      // }
-      // set toString when number
-      if (Number(obj[key]) || Number(obj[key]) === 0) {
-        if (obj[key] != null)
-          obj[key] = obj[key].toString();
-      }
-
-      if (_value.value instanceof Array) {
-        obj[key] = undefined;
-      }
-    }
-    return obj;
   }
 
   publishAddingSuccess() {
@@ -1608,7 +1549,7 @@ export class MainComponent implements AfterViewInit {
 
   onSavePopupUpdate($event) {
     const data = $event.data;
-    const obj = this.dataProcessingForActionObj(data) as any;
+    const obj = AutoFormProcess.ProcessingDataToObject(data) as any;
     const layer = this.selectedLayerToUpdate as LayerListModel;
 
     if (layer.shapeType === DrawType.Point) {
@@ -1654,7 +1595,7 @@ export class MainComponent implements AfterViewInit {
   }
 
   addFeature(data: object) {
-    let obj = this.dataProcessingForActionObj(data) as any;
+    let obj = AutoFormProcess.ProcessingDataToObject(data) as any;
     //create shape
     obj['shape'] = {
       type: this.selectedLayerToEditor.shapeType,

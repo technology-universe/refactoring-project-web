@@ -25,6 +25,7 @@ import {
 } from "../../shared/models/document.model";
 import { DocumentService } from "../../shared/services/document.service";
 import { ModalAssignComponent } from "../modal-assign/modal-assign.component";
+import { CookieService } from 'ngx-cookie-service';
 
 @Component({
 	selector: "table-business-process",
@@ -71,7 +72,8 @@ export class TableBusinessProcessComponent implements OnInit {
 		public activatedRoute: ActivatedRoute,
 		public basicService: BasicService,
 		public docAssignServie: DocAssignService,
-		private documentService: DocumentService
+		private documentService: DocumentService,
+		private _cookieService: CookieService
 	) {
 		this.activatedRoute.queryParams.subscribe((data) => {
 			this.page = data.page ? parseInt(data.page) : 1;
@@ -134,10 +136,10 @@ export class TableBusinessProcessComponent implements OnInit {
 		}
 	}
 	getUsername() {
-		let json = CacheAll.getCookie(CacheConst.USER_DETAIL);
+		let json = this._cookieService.get(CacheConst.USER_DETAIL);
 		if (json) {
 			let userDetail = JSON.parse(
-				Base64.decode(CacheAll.getCookie(CacheConst.USER_DETAIL))
+				Base64.decode(json)
 			);
 
 			this.userId = userDetail.id;

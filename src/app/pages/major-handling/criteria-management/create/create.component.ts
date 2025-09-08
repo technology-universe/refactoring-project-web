@@ -32,7 +32,7 @@ export class CreateComponent implements OnInit {
   procedSectorId: any;
   criteriaId: string
   parentCriteria: CriteriaModel;
-  listAppraisalType: ObjTypeModel
+  listAppraisalType: ObjTypeModel[] = [];
 
   constructor(public authService: AuthService, private modalService: NgbModal, public toast: ToastrService,
     public translate: TranslateService,
@@ -44,7 +44,7 @@ export class CreateComponent implements OnInit {
     
     this.actionFormGroup = new FormGroup({
       name: new FormControl('', [Validators.required, Validator.TextValidator]),
-      appraisalType: new FormControl('', [Validators.required])
+      appraisalType: new FormControl(undefined, [Validators.required])
     })
   }
 
@@ -105,9 +105,10 @@ export class CreateComponent implements OnInit {
       let result = rs as ApiReturnModel;
       if (result.code == 0) {
         this.criteriaData = result.data as CriteriaModel;
+        const appraisalType = this.listAppraisalType.find(item => item.id === this.criteriaData.appraisalType?.id);
         this.actionFormGroup.setValue({
           name: this.criteriaData.name,
-          appraisalType: this.criteriaData.appraisalType.code
+          appraisalType: appraisalType
         })
       } else {
         if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
@@ -122,9 +123,7 @@ export class CreateComponent implements OnInit {
     if (this.isCreateModal) {
       let data = {
         name: Basic.trimAndRemoveDoubleSpace(form.name),
-        appraisalType: {
-          code: form.appraisalType,
-        },
+        appraisalType: form.appraisalType,
         admstrProcedSector: {
           id: this.procedSectorId
         },
@@ -134,9 +133,7 @@ export class CreateComponent implements OnInit {
     } else {
       let data = {
         name: Basic.trimAndRemoveDoubleSpace(form.name),
-        appraisalType: {
-          code: form.appraisalType,
-        },
+        appraisalType: form.appraisalType,
       } as CriteriaModel;
       this.update(this.criteriaId, data);
     }

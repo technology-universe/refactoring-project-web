@@ -10,6 +10,7 @@ import { TreeNode } from 'primeng/api';
 import { MainComponent } from './main/main.component';
 import { CreateComponent } from './create/create.component';
 import { HideComponent } from './hide/hide.component';
+import { DropdownModule } from 'primeng/dropdown';
 
 @NgModule({
   declarations: [MainComponent, CreateComponent, HideComponent],
@@ -19,7 +20,8 @@ import { HideComponent } from './hide/hide.component';
     SharedModule,
     ReusedModule,
     TreeModule,
-    TreeTableModule
-  ]
+    TreeTableModule,
+    DropdownModule,
+  ],
 })
-export class ExImServiceModule { }
+export class ExImServiceModule {}

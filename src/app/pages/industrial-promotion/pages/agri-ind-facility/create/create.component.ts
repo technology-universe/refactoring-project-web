@@ -89,12 +89,12 @@ export class CreateComponent implements OnInit {
     if (this.dataId) {
       this.isCreatePage = false;
       this.extendedCode = this.currentMenuRoute
-        .replace('/data-management/extended/', '')
+        .replace('/industrial-promotion/', '')
         .replace('/update/' + this.dataId, '');
     } else {
       this.isCreatePage = true;
       this.extendedCode = this.currentMenuRoute
-        .replace('/data-management/extended/', '')
+        .replace('/industrial-promotion/', '')
         .replace('/create', '');
     }
     this.loadObjFieldsData();

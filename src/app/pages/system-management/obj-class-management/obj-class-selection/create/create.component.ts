@@ -198,7 +198,13 @@ export class CreateObjClassComponent implements OnInit {
       code: this.code?.value,
       name: Basic.trimAndRemoveDoubleSpace(this.name?.value),
       objClassGroupId: this.objClassGroupId?.value,
+      objClassGroup: this.listGroupObjClass.find(
+        (group) => group.id === this.objClassGroupId?.value
+      ),
       funcModuleCode: this.funcModuleCode?.value,
+      funcModule: this.listFuncModule.find(
+        (funcModule) => funcModule.code === this.funcModuleCode?.value
+      ),
       hasPerm: this.hasPerm?.value,
       hasTimestamp: this.hasTimestamp?.value,
       hasShape: this.hasShape?.value,

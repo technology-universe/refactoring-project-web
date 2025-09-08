@@ -64,7 +64,7 @@ export class AddDataComponent implements OnInit {
   title: string;
   subTitle: string;
   modalType: string;
-  version: string = "V3";
+  version: string = 'V3';
 
   frozenheaderHeight: string;
 
@@ -265,6 +265,8 @@ export class AddDataComponent implements OnInit {
       );
       if (result.code == 0) {
         this.planDetail = result.data;
+        if (this.planDetail.reportId === '6')
+          this.currentTimeId = this.times.find((x) => x.type === 3)?.id;
         this.actionFormGroup.setValue({
           id: this.planDetail.id,
           name: this.planDetail.name,
@@ -490,16 +492,26 @@ export class AddDataComponent implements OnInit {
 
       const reqObjectData = {
         planId: this.planDetail.id,
+        plan: { id: this.planDetail.id },
         targetId: valueTarget.id,
+        target: { id: valueTarget.id },
         timeId: this.isCreatePage
           ? this.actionFormGroup.value['timeId']
           : this.timeId,
+        time: { id: this.isCreatePage
+          ? this.actionFormGroup.value['timeId']
+          : this.timeId },
         planForecastId: this.planDetail.forecastId
           ? this.planDetail.forecastId
           : null,
+        planForecast: { id: this.planDetail.forecastId
+          ? this.planDetail.forecastId
+          : null },
 
         amountUnitId: amountUnitId,
+        amountUnit: { id: amountUnitId },
         valueUnitId: valueUnitId,
+        valueUnit: { id: valueUnitId },
 
         amount: this.numberToString(amount),
         value: this.numberToString(value),
@@ -579,84 +591,84 @@ export class AddDataComponent implements OnInit {
 
   handleOpenImportExcelModal() {
     //   if (matchingTime) {
-      const modalTitle = 'Tải tập tin';
+    const modalTitle = 'Tải tập tin';
     //     this.actionFormGroup.get('timeId')?.setValue(matchingTime.id);
-      const title = '';
-      const subTitle = '';
-      this._uploadFileModal.open(modalTitle, title, subTitle);
-    }
-    handleDownloadTemplateImportData() {
-      this.valueTargetService.downloadTemplate(this.planId).subscribe(
-        (rs) => {
-          if (rs.type === 'application/json') {
-            rs.text().then((text) => {
-              const response = JSON.parse(text) as ApiReturnModel;
-              this.toast.error(response.message);
-            });
-            return;
-          }
-          Basic.exportExcelTemplate(rs, this.planDetail.name);
-        },
-        (error) => {
-          this.toast.error(error.message);
-    //   }
+    const title = '';
+    const subTitle = '';
+    this._uploadFileModal.open(modalTitle, title, subTitle);
+  }
+  handleDownloadTemplateImportData() {
+    this.valueTargetService.downloadTemplate(this.planId).subscribe(
+      (rs) => {
+        if (rs.type === 'application/json') {
+          rs.text().then((text) => {
+            const response = JSON.parse(text) as ApiReturnModel;
+            this.toast.error(response.message);
+          });
+          return;
         }
-      );
-    }
-    handleSubmitUploadFile($event) {
-      this.fileUpload = [...$event?.fileUpload];
-      this.fileUploaded = [...$event?.fileUploaded];
-      if (!this.fileUpload || !this.fileUploaded) return;
-      const formData = new FormData();
-      for (const file of this.fileUpload) {
-        formData.append('file', file);
-    // }
+        Basic.exportExcelTemplate(rs, this.planDetail.name);
+      },
+      (error) => {
+        this.toast.error(error.message);
+        //   }
       }
-      this.readChooseFile();
-      this._importExcelTemplate(formData);
+    );
+  }
+  handleSubmitUploadFile($event) {
+    this.fileUpload = [...$event?.fileUpload];
+    this.fileUploaded = [...$event?.fileUploaded];
+    if (!this.fileUpload || !this.fileUploaded) return;
+    const formData = new FormData();
+    for (const file of this.fileUpload) {
+      formData.append('file', file);
+      // }
     }
-    readChooseFile() {
-      const file = this.fileUpload?.[0];
-      if (!file) return;
-      //read excel  with file reader & xlsx
-      const reader: FileReader = new FileReader();
-      reader.readAsBinaryString(file);
-      reader.onload = (e: any) => {
-        const binarystr: string = e.target.result;
-        const wb: XLSX.WorkBook = XLSX.read(binarystr, { type: 'binary' });
-        const wsname: string = wb.SheetNames[0];
-        const ws: XLSX.WorkSheet = wb.Sheets[wsname];
-        const data = XLSX.utils.sheet_to_json(ws);
-        this.excelFileData = data;
-        if (['2', '4'].includes(this.planDetail?.report?.reportId)) {
-          this.excelFileData.shift();
+    this.readChooseFile();
+    this._importExcelTemplate(formData);
+  }
+  readChooseFile() {
+    const file = this.fileUpload?.[0];
+    if (!file) return;
+    //read excel  with file reader & xlsx
+    const reader: FileReader = new FileReader();
+    reader.readAsBinaryString(file);
+    reader.onload = (e: any) => {
+      const binarystr: string = e.target.result;
+      const wb: XLSX.WorkBook = XLSX.read(binarystr, { type: 'binary' });
+      const wsname: string = wb.SheetNames[0];
+      const ws: XLSX.WorkSheet = wb.Sheets[wsname];
+      const data = XLSX.utils.sheet_to_json(ws);
+      this.excelFileData = data;
+      if (['2', '4'].includes(this.planDetail?.report?.reportId)) {
+        this.excelFileData.shift();
+      }
+    };
+  }
+  private _importExcelTemplate(data: FormData) {
+    const timeId = this.actionFormGroup.value['timeId'];
+    this.valueTargetService.importReport(this.planId, timeId, data).subscribe(
+      (rs) => {
+        const result = rs as ApiReturnModel;
+        if (result.code === 0 || result.code === 6) {
+          this._exportResultModalComponent.openAllColumn(
+            this.excelFileData,
+            result.data
+          );
+          if (result?.data?.totalFail === 0) this.back();
+          return;
         }
-      };
-    }
-    private _importExcelTemplate(data: FormData) {
-      const timeId = this.actionFormGroup.value['timeId'];
-      this.valueTargetService.importReport(this.planId, timeId, data).subscribe(
-        (rs) => {
-          const result = rs as ApiReturnModel;
-          if (result.code === 0 || result.code === 6) {
-            this._exportResultModalComponent.openAllColumn(
-              this.excelFileData,
-              result.data
-            );
-            if (result?.data?.totalFail === 0) this.back();
-            return;
-          }
-          this.toast.error(result.message);
-        },
-        (error) => {
-          this.toast.error(error.message);
-        },
-        () => {
-          this.fileUpload = [];
-          this.fileUploaded = [];
-        }
-      );
-    }
+        this.toast.error(result.message);
+      },
+      (error) => {
+        this.toast.error(error.message);
+      },
+      () => {
+        this.fileUpload = [];
+        this.fileUploaded = [];
+      }
+    );
+  }
 
   createData() {
     this.title = 'Tổng hợp dữ liệu năm';

@@ -18,22 +18,6 @@
     </div>
     <div class="card-body pr-0" [hidden]="_isMinimizePopup">
         <perfect-scrollbar class="scrollView" [config]="scrollbarConfig">
-            <!-- Huyện/thị xã/thành phố -->
-            <div class="row popup-row align-items-center">
-                <div class="col-4 pb-1">
-                    <span class="popup-content-title">{{'zoning-management-ind-clt-det-district'
-                        | translate}}</span>:
-                </div>
-                <div class="col-8 p-1">
-                    <select class="form-control" [(ngModel)]="districtCode" name="districtCode" (ngModelChange)="onChangeDistrict($event)">
-                        <option value="">{{'zoning-management-ind-clt-select-district' | translate}}
-                        </option>
-                        <option *ngFor="let district of listDistrictCodes" [ngValue]="district.code">
-                            {{district.name}}
-                        </option>
-                    </select>
-                </div>
-            </div>
             <!-- Phường/ xã/thị trấn -->
             <div class="row popup-row align-items-center">
                 <div class="col-4 pb-1">

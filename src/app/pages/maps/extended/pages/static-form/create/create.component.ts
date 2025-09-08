@@ -35,8 +35,12 @@ export class CreateComponent implements OnInit {
 
   //#region Variable
 
+  get objClass() {
+    return this._basicService?.listObjClass?.find(
+      (objClass) => objClass.code === this.objClassCode
+    );
+  }
   objClassCode: string;
-  objClass: LayerListModel = new LayerListModel();
   objFields: ObjFieldDynModel[] = [];
 
   isCreatePage: boolean = true;
@@ -79,10 +83,10 @@ export class CreateComponent implements OnInit {
     ).subscribe(
       (rs) => {
         if (!this.isCreatePage) {
-          this._basicService.convertViewDataToEditData(
-            this.showingData,
-            this.objFields
-          );
+          // this._basicService.convertViewDataToEditData(
+          //   this.showingData,
+          //   this.objFields
+          // );
         }
         this.filterNotInputFields();
       },
@@ -106,15 +110,15 @@ export class CreateComponent implements OnInit {
     );
     if (requirementData.isValid) {
       const data = AutoFormProcess.ProcessingDataToObject(this._returnData);
-      if(this.checkObjClassCode(this.objClassCode)){
+      if (this.checkObjClassCode(this.objClassCode)) {
         const files =
-        this.attachedFiles?.map((attachedFiles) => ({
-          FileName: attachedFiles.fileName,
-          Name: attachedFiles.name,
-          FileSize: attachedFiles.fileSize.toString(),
-          FileType: this.fileType,
-          FileURL: attachedFiles.downloadFileURI,
-        })) ?? [];
+          this.attachedFiles?.map((attachedFiles) => ({
+            FileName: attachedFiles.fileName,
+            Name: attachedFiles.name,
+            FileSize: attachedFiles.fileSize.toString(),
+            FileType: this.fileType,
+            FileURL: attachedFiles.downloadFileURI,
+          })) ?? [];
         data['files'] = files;
       }
       if (this.isCreatePage) this._create(data);
@@ -141,7 +145,6 @@ export class CreateComponent implements OnInit {
   handleSubmitAttachedFiles($event) {
     this.attachedFiles = [...$event];
   }
-
 
   //#endregion
 
@@ -247,9 +250,8 @@ export class CreateComponent implements OnInit {
     );
   }
 
-  checkObjClassCode(code: string){
-    if(code == "NewRuralCriteria04")
-      return true;
+  checkObjClassCode(code: string) {
+    if (code == 'NewRuralCriteria04') return true;
     return false;
   }
 

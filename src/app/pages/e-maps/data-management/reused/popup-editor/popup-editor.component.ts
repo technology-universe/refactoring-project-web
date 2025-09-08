@@ -154,11 +154,15 @@ export class PopupEditorComponent implements OnInit {
           : null;
       });
 
-      if (
-        this._returnData?.['StartPoint'] &&
-        this._returnData?.['EndPoint'] &&
-        this._returnData?.['ElectricPoles']
-      ) {
+      if (this.selectedLayer.shapeType === DrawType.LineString) {
+        this.detectStartPoint(this._returnData);
+        this.detectEndPoint(this._returnData);
+      }
+
+      const startPointData = this._returnData?.['StartPoint'];
+      const endPointData = this._returnData?.['EndPoint'];
+      const electricPolesData = this._returnData?.['ElectricPoles'];
+      if (startPointData && endPointData && electricPolesData) {
         // if (this._returnData["StartPointObjClass"].value == "SubstationElectric") {
         //   this._returnData["StartPoint"] = this._returnData["StartPointSub"];
         // } else if (this._returnData["StartPointObjClass"].value == "ElectricPole") {
@@ -170,38 +174,42 @@ export class PopupEditorComponent implements OnInit {
         //   this._returnData["EndPoint"] = this._returnData["EndPointPole"];
         // }
 
-        let startPoint = this._returnData['StartPoint'].dropdownData.filter(
-          (x) => x.code == this._returnData['StartPoint'].value
-        )[0];
-        let startPointCoord = startPoint.shapeCoords.split(',').map(Number);
+        const startPoint = startPointData.dropdownData?.filter(
+          (x) => x.id == startPointData.value
+        )?.[0];
+        const startPointCoord = startPoint?.shapeCoords
+          ?.split(',')
+          ?.map(Number);
 
-        let endPoint = this._returnData['EndPoint'].dropdownData.filter(
-          (x) => x.code == this._returnData['EndPoint'].value
+        const endPoint = endPointData.dropdownData?.filter(
+          (x) => x.id == endPointData.value
         )[0];
-        let endPointCoord = endPoint.shapeCoords.split(',').map(Number);
+        const endPointCoord = endPoint?.shapeCoords?.split(',')?.map(Number);
 
-        this.selectedData = this._returnData['ElectricPoles'].value;
+        this.selectedData = electricPolesData.value;
         let listPoles;
         if (this.selectedData) {
           listPoles = this.selectedData.sort((a, b) => a.seqNum > b.seqNum);
         }
 
-        let coords = [];
+        const coords = [];
         coords.push(startPointCoord);
 
         if (listPoles) {
           listPoles.forEach((element) => {
-            let coordinates = element.electricPole.shape.coordinates;
+            const coordinates = element.electricPole.shape.coordinates;
             coords.push(coordinates);
           });
         }
         coords.push(endPointCoord);
         //edit coordinates
         this._returnData['shape'] = {
-          type: 'LineString',
-          coordinates: coords,
+          value: {
+            type: DrawType.LineString,
+            coordinates: coords,
+          },
         };
-        this._returnData['ElectricPoles'].value = listPoles;
+        electricPolesData.value = listPoles;
       }
 
       this.onSubmit.emit(this._returnData);
@@ -244,8 +252,10 @@ export class PopupEditorComponent implements OnInit {
         ];
         //edit coordinates
         editResult['shape'] = {
-          type: this.data.shape.type,
-          coordinates: coord,
+          value: {
+            type: this.data.shape.type,
+            coordinates: coord,
+          },
         };
         const returnData = {
           data: editResult,
@@ -254,55 +264,41 @@ export class PopupEditorComponent implements OnInit {
         this.onSave.emit(returnData);
       } else if (this.data.shape.type === DrawType.LineString) {
         // Save
-        if (
-          editResult['StartPointObjClass']?.value?.includes(
-            'SubstationElectric'
-          )
-        ) {
-          editResult['StartPoint'] = editResult['StartPointSub'];
-        } else if (
-          editResult['StartPointObjClass']?.value?.includes('ElectricPole')
-        ) {
-          editResult['StartPoint'] = editResult['StartPointPole'];
-        }
-        if (
-          editResult['EndPointObjClass']?.value?.includes('SubstationElectric')
-        ) {
-          editResult['EndPoint'] = editResult['EndPointSub'];
-        } else if (
-          editResult['EndPointObjClass']?.value?.includes('ElectricPole')
-        ) {
-          editResult['EndPoint'] = editResult['EndPointPole'];
-        }
+        this.detectStartPoint(editResult);
+        this.detectEndPoint(editResult);
 
         // ConnectionLine coords
-        let startPoint = editResult['StartPoint'].dropdownData.filter(
-          (x) => x.code == editResult['StartPoint'].value
+        const startPoint = editResult['StartPoint']?.dropdownData?.filter(
+          (x) => x.id == editResult['StartPoint']?.value
         )[0];
-        let startPointCoord = startPoint.shapeCoords.split(',').map(Number);
+        const startPointCoord = startPoint?.shapeCoords
+          ?.split(',')
+          ?.map(Number);
 
-        let endPoint = editResult['EndPoint'].dropdownData.filter(
-          (x) => x.code == editResult['EndPoint'].value
+        const endPoint = editResult['EndPoint']?.dropdownData?.filter(
+          (x) => x.id == editResult['EndPoint']?.value
         )[0];
-        let endPointCoord = endPoint.shapeCoords.split(',').map(Number);
+        const endPointCoord = endPoint?.shapeCoords?.split(',')?.map(Number);
 
-        let listPoles = this.data.electricPoles.sort(
+        const listPoles = this.data.electricPoles?.sort(
           (a, b) => a.seqNum > b.seqNum
         );
-        let coords = [];
+        const coords = [];
         coords.push(startPointCoord);
-        listPoles.forEach((element) => {
-          let coordinates = element.electricPole.shape.coordinates;
+        listPoles?.forEach((element) => {
+          const coordinates = element.electricPole?.shape?.coordinates;
           coords.push(coordinates);
         });
         coords.push(endPointCoord);
         //edit coordinates
         editResult['shape'] = {
-          type: this.data.shape.type,
-          coordinates: coords,
+          value: {
+            type: this.data.shape?.type,
+            coordinates: coords,
+          },
         };
         editResult['ElectricPoles'].value = listPoles;
-        let returnData = {
+        const returnData = {
           data: editResult,
           id: this.data.id,
         };
@@ -388,8 +384,8 @@ export class PopupEditorComponent implements OnInit {
     this._selectBoxTable.apiUrl = $event.value.apiUrl;
     let data;
     if (this.isCreatePopup) {
-      data = this._returnData['ElectricPoles'].value
-        ? this._returnData['ElectricPoles'].value
+      data = this._returnData['ElectricPoles']?.value
+        ? this._returnData['ElectricPoles']?.value
         : [];
     } else {
       data = this.data.electricPoles;
@@ -607,16 +603,16 @@ export class PopupEditorComponent implements OnInit {
       if (Basic.checkValidJSONString(condition))
         checkValueArr = JSON.parse(condition);
       if (!checkValueArr.length) return true;
-      else {
-        let bool = false;
-        for (let val of checkValueArr) {
-          if (this._returnData?.[parent]?.value === val) {
-            bool = true;
-            break;
-          }
-        }
-        return bool;
-      }
+
+      const parentItem = this._returnData?.[parent];
+      const parentValue = parentItem?.value;
+      const fullValue = parentItem?.dropdownData?.find(
+        (item) => item.id === parentValue
+      );
+      const isValid = checkValueArr?.some(
+        (val) => fullValue?.code === val || parentValue === val
+      );
+      return isValid;
     }
   }
 
@@ -813,7 +809,7 @@ export class PopupEditorComponent implements OnInit {
     const valueField = item?.value?.valueField;
     item.value.object = $event;
     item.value.value = $event
-      ? $event?.[valueField] ?? $event.code ?? $event.Code
+      ? $event?.[valueField] ?? $event.id ?? $event.Id
       : $event;
   }
 
@@ -823,6 +819,34 @@ export class PopupEditorComponent implements OnInit {
 
   getFullModifyData() {
     return { ...this.basicInforData, ...this.detailInforData };
+  }
+
+  detectStartPoint(editResult: any) {
+    const startPointObjClass = editResult['StartPointObjClass'];
+    const startPointObjClassDropdownData = startPointObjClass?.dropdownData;
+    const startPointObjClassValue = startPointObjClass?.value;
+    const startPointObjClassCode = startPointObjClassDropdownData?.find(
+      (item) => item.id === startPointObjClassValue
+    )?.code;
+    if (startPointObjClassCode?.includes('SubstationElectric')) {
+      editResult['StartPoint'] = editResult['StartPointSub'];
+    } else if (startPointObjClassCode?.includes('ElectricPole')) {
+      editResult['StartPoint'] = editResult['StartPointPole'];
+    }
+  }
+
+  detectEndPoint(editResult: any) {
+    const endPointObjClass = editResult['EndPointObjClass'];
+    const endPointObjClassDropdownData = endPointObjClass?.dropdownData;
+    const endPointObjClassValue = endPointObjClass?.value;
+    const endPointObjClassCode = endPointObjClassDropdownData?.find(
+      (item) => item.id === endPointObjClassValue
+    )?.code;
+    if (endPointObjClassCode?.includes('SubstationElectric')) {
+      editResult['EndPoint'] = editResult['EndPointSub'];
+    } else if (endPointObjClassCode?.includes('ElectricPole')) {
+      editResult['EndPoint'] = editResult['EndPointPole'];
+    }
   }
 
   //#endregion

@@ -132,7 +132,9 @@ export class TaskCreateComponent implements OnInit {
                 name: form.name,
                 description: form.description,
                 syncJobId: form.syncJob,
+                syncJob: { id: form.syncJob },
                 syncStatusId: form.syncStatus,
+                syncStatus: { id: form.syncStatus },
                 repeatType: this.data.period,
                 // execTime: this.data.time
             } as SyncTaskModel

@@ -117,6 +117,7 @@ export class CreateProcStepComponent implements OnInit {
       this.actionFormGroup.setValue({
         name: this.editData.name,
         baseStep: this.editData.baseStep.id,
+        baseStepNew: this.editData.baseStep,
         handlingTime: this.editData.handlingTime ? this.editData.handlingTime : "",
         upcExpWarningTime: this.editData.upcExpWarningTime ? this.editData.upcExpWarningTime : ""
       })

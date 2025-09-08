@@ -1,126 +1,208 @@
 <div class="content-wrapper">
-    <div class="page-header">
-        <h3 class="page-title text-uppercase">
-            <button class="btn btn-exit" title="{{'global_back' | translate}}" (click)="back()"><em
-                    class="mdi mdi-keyboard-backspace"></em></button>
-        </h3>
-
-    </div>
-    <div class="card">
-        <div class="card-body">
-            <div class="detail-page">
-                <div class="title">
-                    <span *ngIf="isCreatePage">{{'category-exim-service-create' | translate}}</span>
-                    <span *ngIf="!isCreatePage">{{'category-exim-service-update' | translate}}</span>
-                </div>
-                <div class="pr-5 pl-5">
-                    <form class="form" [formGroup]='actionFormGroup'>
-                        <input type="hidden" formControlName="id">
-
-                        <div class="row mb-3">
-                            <label for="code"
-                                class="col-form-p col-lg-3 col-md-4 font-weight-bold pt-2">{{'category-exim-service-code'
-                                | translate}}: <required-notify></required-notify></label>
-                            <div class="col-lg-8 col-md-7">
-                                <input type="text" class="form-control form-control-lg" id="code" formControlName="code"
-                                    placeholder="{{'category-exim-service-code' | translate}}">
-                                <div *ngIf="actionFormGroupComtrol.code.invalid && (actionFormGroupComtrol.code.dirty || actionFormGroupComtrol.code.touched)"
-                                    class="error-status">
-                                    <div *ngIf="actionFormGroupComtrol.code.errors.required">
-                                        {{'category-exim-service-code_require' | translate}}
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-
-                        <div class="row mb-3">
-                            <label for="name"
-                                class="col-form-p col-lg-3 col-md-4 font-weight-bold pt-2">{{'category-exim-service-name'
-                                | translate}}: <required-notify></required-notify></label>
-                            <div class="col-lg-8 col-md-7">
-                                <input type="text" class="form-control form-control-lg" id="name" formControlName="name"
-                                    placeholder="{{'category-exim-service-name' | translate}}">
-                                <div *ngIf="actionFormGroupComtrol.name.invalid && (actionFormGroupComtrol.name.dirty || actionFormGroupComtrol.name.touched)"
-                                    class="error-status">
-                                    <div *ngIf="actionFormGroupComtrol.name.errors.required">
-                                        {{'category-exim-service-name_require' | translate}}
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-
-                        <div class="row mb-3">
-                            <label for="type"
-                                class="col-form-p col-lg-3 col-md-4 font-weight-bold pt-2">{{'category-exim-service-type'
-                                | translate}}: <required-notify></required-notify></label>
-                            <div class="col-lg-8 col-md-7">
-                                <select class="form-control custom-select edit-form" formControlName="type">
-                                    <option value="">{{'category-exim-service-type-select' | translate}}
-                                    </option>
-                                    <option *ngFor="let item of listTypes " value="{{item.code}}">{{item.name}}
-                                    </option>
-                                </select>
-                            </div>
-                        </div>
-
-                        <div class="row mb-3">
-                            <label for="code"
-                                class="col-form-p col-lg-3 col-md-4 font-weight-bold pt-2">{{'category-exim-service-parent'
-                                | translate}}:</label>
-                            <div class="col-lg-8 col-md-7">
-                                <div class="dropdownTree_container">
-                                    <input #inputTree type="text" class="form-control form-control-lg dropdownTree_placeholder"
-                                        formControlName="parentText" autocomplete="off" (click)="hideTree = !hideTree"
-                                        placeholder="{{'category-exim-service-parent-select' | translate}}"
-                                        readonly>
-                                    <div class="dropdownTree_delete" (click)="deleteNodeSelect()"><span
-                                            class="mdi mdi-close text-primary"></span></div>
-                                    <div #dropdown class="dropdownTree_content" [hidden]="hideTree">
-
-                                        <p-treeTable styleClass="p-treetable-sm" [value]="treeNodes"
-                                            [(selection)]="selectedNode" [lazy]="true" [loading]="loading"
-                                            [resizableColumns]="true" [autoLayout]="true" columnResizeMode="expand"
-                                            selectionMode="single"
-                                            (onNodeSelect)="onNodeSelect($event)"
-                                            [scrollable]="true" scrollHeight="calc(40vh)"
-                                            [metaKeySelection]="true"
-                                            class="p-treetable">
-                                            <ng-template pTemplate="header">
-                                                <tr>
-                                                    <th style="width: 40%;">{{'category-exim-service-code' |
-                                                        translate}}</th>
-                                                    <th>{{'category-exim-service-name' | translate}}</th>
-                                                </tr>
-                                            </ng-template>
-                                            <ng-template pTemplate="body" let-rowNode let-rowData="rowData">
-                                                <tr [ttRow]="rowNode" [ttSelectableRow]="rowNode">
-                                                    <td style="white-space: nowrap; width: 40%;">
-                                                        <p-treeTableToggler [rowNode]="rowNode"></p-treeTableToggler>
-                                                        {{rowData.code}}
-                                                    </td>
-                                                    <td>{{rowData.name}}</td>
-                                                </tr>
-                                            </ng-template>
-                                        </p-treeTable>
-
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-
-                    </form>
-                    <div class="row mb-3">
-                        <p class="col-form-p col-lg-3 col-md-4 font-weight-bold pt-2"></p>
-                        <div class="col-lg-8 col-md-7">
-                            <button class="btn btn-success p-2" [disabled]="actionFormGroup.invalid"
-                                (click)="submit()"><span class="mdi mdi-content-save"></span> {{'global_submit' |
-                                translate}}</button>
-                            <button class="btn btn-secondary p-2 ml-2" (click)="back()"><span
-                                    class="mdi mdi-cancel"></span> {{'global_cancel' | translate}}</button>
-                        </div>
-                    </div>
-                </div>
-            </div>
+  <div class="page-header">
+    <h3 class="page-title text-uppercase">
+      <button
+        class="btn btn-exit"
+        title="{{ 'global_back' | translate }}"
+        (click)="back()"
+      >
+        <em class="mdi mdi-keyboard-backspace"></em>
+      </button>
+    </h3>
+  </div>
+  <div class="card">
+    <div class="card-body">
+      <div class="detail-page">
+        <div class="title">
+          <span *ngIf="isCreatePage">{{
+            'category-exim-service-create' | translate
+          }}</span>
+          <span *ngIf="!isCreatePage">{{
+            'category-exim-service-update' | translate
+          }}</span>
         </div>
+        <div class="pr-5 pl-5">
+          <form class="form" [formGroup]="actionFormGroup">
+            <input type="hidden" formControlName="id" />
+
+            <div class="row mb-3">
+              <label
+                for="code"
+                class="col-form-p col-lg-3 col-md-4 font-weight-bold pt-2"
+                >{{ 'category-exim-service-code' | translate }}:
+                <required-notify></required-notify
+              ></label>
+              <div class="col-lg-8 col-md-7">
+                <input
+                  type="text"
+                  class="form-control form-control-lg"
+                  id="code"
+                  formControlName="code"
+                  placeholder="{{ 'category-exim-service-code' | translate }}"
+                />
+                <div
+                  *ngIf="
+                    actionFormGroupComtrol.code.invalid &&
+                    (actionFormGroupComtrol.code.dirty ||
+                      actionFormGroupComtrol.code.touched)
+                  "
+                  class="error-status"
+                >
+                  <div *ngIf="actionFormGroupComtrol.code.errors.required">
+                    {{ 'category-exim-service-code_require' | translate }}
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="row mb-3">
+              <label
+                for="name"
+                class="col-form-p col-lg-3 col-md-4 font-weight-bold pt-2"
+                >{{ 'category-exim-service-name' | translate }}:
+                <required-notify></required-notify
+              ></label>
+              <div class="col-lg-8 col-md-7">
+                <input
+                  type="text"
+                  class="form-control form-control-lg"
+                  id="name"
+                  formControlName="name"
+                  placeholder="{{ 'category-exim-service-name' | translate }}"
+                />
+                <div
+                  *ngIf="
+                    actionFormGroupComtrol.name.invalid &&
+                    (actionFormGroupComtrol.name.dirty ||
+                      actionFormGroupComtrol.name.touched)
+                  "
+                  class="error-status"
+                >
+                  <div *ngIf="actionFormGroupComtrol.name.errors.required">
+                    {{ 'category-exim-service-name_require' | translate }}
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="row mb-3">
+              <label
+                for="type"
+                class="col-form-p col-lg-3 col-md-4 font-weight-bold pt-2"
+                >{{ 'category-exim-service-type' | translate }}:
+                <required-notify></required-notify
+              ></label>
+              <div class="col-lg-8 col-md-7">
+                <p-dropdown
+                  name="type"
+                  [options]="listTypes"
+                  formControlName="type"
+                  [showClear]="true"
+                  optionLabel="name"
+                  placeholder="{{
+                    'category-exim-service-type-select' | translate
+                  }}"
+                  styleClass="w-100"
+                ></p-dropdown>
+              </div>
+            </div>
+
+            <div class="row mb-3">
+              <label
+                for="code"
+                class="col-form-p col-lg-3 col-md-4 font-weight-bold pt-2"
+                >{{ 'category-exim-service-parent' | translate }}:</label
+              >
+              <div class="col-lg-8 col-md-7">
+                <div class="dropdownTree_container">
+                  <input
+                    #inputTree
+                    type="text"
+                    class="form-control form-control-lg dropdownTree_placeholder"
+                    formControlName="parentText"
+                    autocomplete="off"
+                    (click)="hideTree = !hideTree"
+                    placeholder="{{
+                      'category-exim-service-parent-select' | translate
+                    }}"
+                    readonly
+                  />
+                  <div class="dropdownTree_delete" (click)="deleteNodeSelect()">
+                    <span class="mdi mdi-close text-primary"></span>
+                  </div>
+                  <div
+                    #dropdown
+                    class="dropdownTree_content"
+                    [hidden]="hideTree"
+                  >
+                    <p-treeTable
+                      styleClass="p-treetable-sm"
+                      [value]="treeNodes"
+                      [(selection)]="selectedNode"
+                      [lazy]="true"
+                      [loading]="loading"
+                      [resizableColumns]="true"
+                      [autoLayout]="true"
+                      columnResizeMode="expand"
+                      selectionMode="single"
+                      (onNodeSelect)="onNodeSelect($event)"
+                      [scrollable]="true"
+                      scrollHeight="calc(40vh)"
+                      [metaKeySelection]="true"
+                      class="p-treetable"
+                      (onNodeExpand)="$event.originalEvent.stopPropagation()"
+                      (onNodeCollapse)="$event.originalEvent.stopPropagation()"
+                    >
+                      <ng-template pTemplate="header">
+                        <tr>
+                          <th style="width: 40%">
+                            {{ 'category-exim-service-code' | translate }}
+                          </th>
+                          <th>
+                            {{ 'category-exim-service-name' | translate }}
+                          </th>
+                        </tr>
+                      </ng-template>
+                      <ng-template
+                        pTemplate="body"
+                        let-rowNode
+                        let-rowData="rowData"
+                      >
+                        <tr [ttRow]="rowNode" [ttSelectableRow]="rowNode">
+                          <td style="white-space: nowrap; width: 40%">
+                            <p-treeTableToggler
+                              [rowNode]="rowNode"
+                            ></p-treeTableToggler>
+                            {{ rowData.code }}
+                          </td>
+                          <td>{{ rowData.name }}</td>
+                        </tr>
+                      </ng-template>
+                    </p-treeTable>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </form>
+          <div class="row mb-3">
+            <p class="col-form-p col-lg-3 col-md-4 font-weight-bold pt-2"></p>
+            <div class="col-lg-8 col-md-7">
+              <button
+                class="btn btn-success p-2"
+                [disabled]="actionFormGroup.invalid"
+                (click)="submit()"
+              >
+                <span class="mdi mdi-content-save"></span>
+                {{ 'global_submit' | translate }}
+              </button>
+              <button class="btn btn-secondary p-2 ml-2" (click)="back()">
+                <span class="mdi mdi-cancel"></span>
+                {{ 'global_cancel' | translate }}
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
     </div>
+  </div>
 </div>

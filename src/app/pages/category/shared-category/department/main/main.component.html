@@ -8,7 +8,7 @@
                     </div>
                 </form>
                 <button class="btn btn-info btnHeader" (click)="hide()"><em class="mdi mdi-eye-off"></em> {{'hide' | translate}}</button>
-                <button class="btn btn-primary btnHeader" *ngIf="isAdmin()" (click)="create()"><em class="mdi mdi-plus"></em> {{"global_create" | translate}}</button>
+                <button class="btn btn-primary btnHeader" (click)="create()"><em class="mdi mdi-plus"></em> {{"global_create" | translate}}</button>
                 <app-import-addon [objClassCode]="objClass" [moduleUrl]="environment.CAT_API_URL" (onImportComplete)="loadTreeTable()" [searchKey]="searchKey"></app-import-addon>
             </div>
         </div>
@@ -23,7 +23,7 @@
             class="p-treetable">
                 <ng-template pTemplate="header">
                     <tr>
-                        <th *ngIf="isAdmin()" style="width: 5.5em" class="text-center">{{'global_action' | translate}}</th>
+                        <th style="width: 5.5em" class="text-center">{{'global_action' | translate}}</th>
                         <th style="width: 5em" class="text-center">{{'hide-show' | translate}}</th>
                         <th>{{'category-department-code' | translate}}</th>
                         <th>{{'category-department-name' | translate}}</th>
@@ -31,7 +31,7 @@
                 </ng-template>
                 <ng-template pTemplate="body" let-rowNode let-rowData="rowData">
                     <tr>
-                        <td *ngIf="isAdmin()" class="text-center" style="width: 5.5em">
+                        <td class="text-center" style="width: 5.5em">
                             <button class="btn btn-action" title="{{'global_edit' | translate}}"
                                 (click)="edit(rowData.id)"><span class="mdi mdi-pencil text-primary"></span></button>
                             <button class="btn btn-action" title="{{'global_delete' | translate}}"

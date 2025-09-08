@@ -11,8 +11,9 @@ import { environment } from '@env/environment';
 })
 export class FooterComponent implements OnInit {
   @Output() onToggleFooter = new EventEmitter<any>();
-  
-  isShowFooter: boolean = JSON.parse(localStorage.getItem('isShowFooter')) ?? true;
+
+  isShowFooter: boolean =
+    JSON.parse(localStorage.getItem('isShowFooter')) ?? true;
 
   readonly INFORMATION = GlobalVariables.information;
   isSTG = isSTG;
@@ -24,20 +25,24 @@ export class FooterComponent implements OnInit {
 
   ngOnInit(): void {
     this.host = window.location.hostname;
+    this.host =
+      this.host === 'localhost'
+        ? new URL(environment.HOST_NAME_API).hostname
+        : this.host;
     this.getSysParam(this.host);
   }
 
   handleToggle($event) {
-    this.isShowFooter = $event
+    this.isShowFooter = $event;
     this.onToggleFooter.emit(this.isShowFooter);
     this._pubSubService.onToggleFooter(this.isShowFooter);
   }
   getSysParam(code: string) {
-    this._pubSubService.getSysParam(code).subscribe((rs:any) => {
+    this._pubSubService.getSysParam(code).subscribe((rs: any) => {
       this.data = rs.data;
-      if(this.data) {
+      if (this.data) {
         this.parsedValue = JSON.parse(this.data.value);
-      }else {
+      } else {
         this.parsedValue = null;
       }
     });

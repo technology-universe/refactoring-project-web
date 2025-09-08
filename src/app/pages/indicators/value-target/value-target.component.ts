@@ -397,12 +397,18 @@ export class ValueTargetComponent implements OnInit {
 
             const reqObjectData = {
                 "planId": this.planDetail.id,
+                "plan": this.planDetail,
                 "targetId": valueTarget.id,
+                "target": valueTarget,
                 "timeId": this.timeDetail.id,
+                "time": this.timeDetail,
                 "planForecastId": this.planDetail.forecastId == '' ? null : this.planDetail.forecastId,
+                "planForecast": { id: this.planDetail.forecastId },
 
                 "amountUnitId": amountUnitId,
+                "amountUnit": { id: amountUnitId },
                 "valueUnitId": valueUnitId,
+                "valueUnit": { id: valueUnitId },
 
                 "amount": amount,
                 "value": value,

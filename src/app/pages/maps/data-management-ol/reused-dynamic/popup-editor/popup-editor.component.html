@@ -178,24 +178,54 @@
                   <div
                     *ngIf="item.value.componentUi == 'Combobox(SingleChoice)'"
                   >
-                    <selecbox-single-choice
+                    <!-- <selecbox-single-choice
                       [disabled]="!isCreatePopup && item.value.preventEdit == 1"
                       [apiUrl]="getApiUrlComponent(item)"
                       [currentValue]="item.value.value"
                       (onSelect)="item.value.value = $event"
                     >
-                    </selecbox-single-choice>
+                    </selecbox-single-choice> -->
+                    <auto-form-selectbox-w-search
+                      [disabled]="!isCreatePopup && item.value.preventEdit == 1"
+                      [apiUrl]="getApiUrlComponent(item)"
+                      [formData]="showingData"
+                      [field]="item.value"
+                      [parentCmbUI]="item.value.parentCmbUI"
+                      [currentValue]="item.value.value"
+                      [valueField]="item.value.valueField"
+                      [displayFields]="item.value.displayFields"
+                      [headerFields]="item.value.headerFields"
+                      (onLoad)="item.value.dropdownData = $event"
+                      (onSelectObject)="onSelect($event, item)"
+                      (onSelect)="item.value.value = $event"
+                    >
+                    </auto-form-selectbox-w-search>
                   </div>
                   <div
                     *ngIf="item.value.componentUi == 'Combobox(MultiChoice)'"
                   >
-                    <selecbox-multi-choice
+                    <!-- <selecbox-multi-choice
                       [disabled]="!isCreatePopup && item.value.preventEdit == 1"
                       [apiUrl]="getApiUrlComponent(item)"
                       [currentValue]="item.value.value"
                       (onSelect)="item.value.value = $event"
                     >
-                    </selecbox-multi-choice>
+                    </selecbox-multi-choice> -->
+                    <auto-form-multi-choice
+                      [disabled]="!isCreatePopup && item.value.preventEdit == 1"
+                      [searchId]="'searchForSelectMultiChoice'"
+                      [apiUrl]="getApiUrlComponent(item)"
+                      [formData]="showingData"
+                      [parentCmbUI]="item.value.parentCmbUI"
+                      [currentValue]="item.value.value"
+                      [valueField]="item.value.valueField"
+                      [filterFields]="item.value.filterFields"
+                      [displayFields]="item.value.displayFields"
+                      [headerFields]="item.value.headerFields"
+                      (onSelect)="item.value.value = $event"
+                      (onSelectObject)="item.value.objects = $event"
+                    >
+                    </auto-form-multi-choice>
                   </div>
                 </div>
                 <div
@@ -384,24 +414,54 @@
                   <div
                     *ngIf="item.value.componentUi == 'Combobox(SingleChoice)'"
                   >
-                    <selecbox-single-choice
+                    <!-- <selecbox-single-choice
                       [disabled]="!isCreatePopup && item.value.preventEdit == 1"
                       [apiUrl]="item.value.apiUrl"
                       [currentValue]="item.value.value"
                       (onSelect)="item.value.value = $event"
                     >
-                    </selecbox-single-choice>
+                    </selecbox-single-choice> -->
+                    <auto-form-selectbox-w-search
+                      [disabled]="!isCreatePopup && item.value.preventEdit == 1"
+                      [apiUrl]="item.value.apiUrl"
+                      [formData]="showingData"
+                      [field]="item.value"
+                      [parentCmbUI]="item.value.parentCmbUI"
+                      [currentValue]="item.value.value"
+                      [valueField]="item.value.valueField"
+                      [displayFields]="item.value.displayFields"
+                      [headerFields]="item.value.headerFields"
+                      (onLoad)="item.value.dropdownData = $event"
+                      (onSelectObject)="onSelect($event, item)"
+                      (onSelect)="item.value.value = $event"
+                    >
+                    </auto-form-selectbox-w-search>
                   </div>
                   <div
                     *ngIf="item.value.componentUi == 'Combobox(MultiChoice)'"
                   >
-                    <selecbox-multi-choice
+                    <!-- <selecbox-multi-choice
                       [disabled]="!isCreatePopup && item.value.preventEdit == 1"
                       [apiUrl]="item.value.apiUrl"
                       [currentValue]="item.value.value"
                       (onSelect)="item.value.value = $event"
                     >
-                    </selecbox-multi-choice>
+                    </selecbox-multi-choice> -->
+                    <auto-form-multi-choice
+                      [disabled]="!isCreatePopup && item.value.preventEdit == 1"
+                      [searchId]="'searchForSelectMultiChoice'"
+                      [apiUrl]="item.value.apiUrl"
+                      [formData]="showingData"
+                      [parentCmbUI]="item.value.parentCmbUI"
+                      [currentValue]="item.value.value"
+                      [valueField]="item.value.valueField"
+                      [filterFields]="item.value.filterFields"
+                      [displayFields]="item.value.displayFields"
+                      [headerFields]="item.value.headerFields"
+                      (onSelect)="item.value.value = $event"
+                      (onSelectObject)="item.value.objects = $event"
+                    >
+                    </auto-form-multi-choice>
                   </div>
 
                   <div *ngIf="item.value.componentUi === 'FileUI'">

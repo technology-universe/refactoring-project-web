@@ -13,23 +13,25 @@ export const Constant = {
 }
 
 export const CacheConst = { 
-    DEVICE_ID: "device:id",
+    DEVICE_ID: "device_id",
     USER_TOKEN: "token",
     USER_TOKEN_SSO: "tokenSSO",
-    USER_TOKEN_SSO_ID: "tokenSSO:id",
-    USER_DETAIL: "user:detail",
+    USER_TOKEN_SSO_ID: "tokenSSO_id",
+    USER_DETAIL: "user_detail",
     USER_ID: "user_id",
     USER_AREA: "user_area",
     DOMAIN_ID: "domain_id",
+    DOMAIN_NAME: "domain_name",
     PROVINCE_ID: "province_id",
-    USER_IMAGE: "user:image_url",
-    USER_SESSION: "user:sessions",
-    RESETPASS_MAIL: "repass:mail",
-    SIDEBAR_COLLAPSED: "sidebar:collapsed",
-    DICTIONARY_FIELDS: "dictionary:fields",
-    IS_FIRST: "isFirst",
-    IS_AGREE: "isAgree",
-    IS_AGREE_NEW: "isAgreeNew",
+    BOUNDARY_PARAMS: "boundary_params",
+    USER_IMAGE: "user_image_url",
+    USER_SESSION: "user_sessions",
+    RESETPASS_MAIL: "repass_mail",
+    SIDEBAR_COLLAPSED: "sidebar_collapsed",
+    DICTIONARY_FIELDS: "dictionary_fields",
+    IS_FIRST: "is_first",
+    IS_AGREE: "is_agree",
+    IS_AGREE_NEW: "is_agree_new",
 }
 
 export const LocalStorageKey = {

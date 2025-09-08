@@ -57,6 +57,7 @@ export class SelectboxSingleChoiceSearchComponent implements OnInit {
   firstTitle: string = '';
 
   itemAllValue = {
+    id: '',
     code: '',
     value: '',
     name: 'Tất cả',
@@ -93,7 +94,7 @@ export class SelectboxSingleChoiceSearchComponent implements OnInit {
   //#region Lifecycle Hook
 
   ngOnInit(): void {
-    this.valueField = this.valueField ?? 'code';
+    this.valueField = this.valueField ?? 'id';
     this.displayFields = this.displayFields ?? ['name'];
 
     this.placeholder = this._translateService.instant('global_selectbox-title');
@@ -125,24 +126,18 @@ export class SelectboxSingleChoiceSearchComponent implements OnInit {
 
   handleSelectRow($event) {
     const data = $event?.value;
-    if (this.valueAll && this.itemAllValue.code === data) {
-      this.onSelect.emit(this.itemAllValue);
-      this.onSelectByValueField.emit(this.itemAllValue?.[this.valueField]);
-      this.onSelectObject.emit(this.itemAllValue);
-      return;
-    }
+    this.onSelect.emit(data);
 
-    if (!data) {
-      this.onSelect.emit(data);
-      this.onSelectByValueField.emit(data);
-      this.onSelectObject.emit(data);
+    const allValue = this.itemAllValue?.[this.valueField];
+    if (this.valueAll && allValue === data) {
+      this.onSelectByValueField.emit(allValue);
+      this.onSelectObject.emit(this.itemAllValue);
       return;
     }
 
     const selectedItem = this.showingData.find(
       (element) => element?.[this.valueField] === data
     );
-    this.onSelect.emit(selectedItem);
     this.onSelectByValueField.emit(selectedItem?.[this.valueField]);
     this.onSelectObject.emit(selectedItem);
   }
@@ -164,9 +159,10 @@ export class SelectboxSingleChoiceSearchComponent implements OnInit {
     this._fieldsService.getSelectboxForPopupEditor(this.url).subscribe((rs) => {
       let result = rs as ApiReturnModel;
       if (result.code == 0) {
-        this.dropdownData = result.data?.map((item) =>
-          this.flatNestedObject(item)
-        );
+        this.dropdownData = result.data?.map((item) => {
+          this.cloneValueField(item);
+          return this.flatNestedObject(item);
+        });
         if (this.url.includes('{CatApiURL}/Province')) {
           this.dropdownData = [
             {
@@ -190,18 +186,20 @@ export class SelectboxSingleChoiceSearchComponent implements OnInit {
 
         if (this.required && this.isCreate && this.dropdownData?.length === 1) {
           const value = this.dropdownData[0];
+          if (!this.currentValue) this.onSelect.emit(value);
           this.currentValue =
             value?.[this.field?.valueField] ?? value?.[this.valueField];
-          this.onSelect.emit(value);
         }
 
         const selectedItem = !this.currentValue
           ? undefined
           : this.dropdownData.find(
               (element) =>
+                element?.[this.field?.valueField] === this.currentValue ||
+                element.id === this.currentValue ||
+                element.Id === this.currentValue ||
                 element.code === this.currentValue ||
-                element.Code === this.currentValue ||
-                element?.[this.field?.valueField] === this.currentValue
+                element.Code === this.currentValue
             );
 
         this.title = selectedItem?.name ?? selectedItem?.Name ?? this.title;
@@ -260,6 +258,15 @@ export class SelectboxSingleChoiceSearchComponent implements OnInit {
         );
       })(object)
     );
+  }
+
+  cloneValueField(item: any) {
+    const cloneFields = this.field.cloneFields;
+    cloneFields?.forEach((cloneField: string) => {
+      const [source, destination] = cloneField.split('-');
+      if (!source || !destination) return;
+      item[destination] = item[source];
+    });
   }
 
   //#endregion

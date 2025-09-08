@@ -64,6 +64,7 @@ export const Constant = {
     SM_ENT_CRUD: 'enterprise/{id}',
     SM_ENT_GET_LIST: 'enterprise?searchKey={searchKey}',
     SM_ENT_LIST_PAGING: 'enterprise/listPaging?pageIndex={page}&sortOrder={sort}&sortBy={sortBy}&searchKey={searchKey}',
+    SM_ENT_USER_GET_LIST_BY_SUPERADMIN: 'V2Permission/user/bysuperadmin?domainId={domainId}&isEnterprise=true&permissionGroupId={permissionGroupId}',
     SM_ENT_USER_GET_LIST: 'user/enterprise?searchKey={searchKey}',
     SM_ENT_USER_GET_LIST_PAGING: 'user/enterprise/listPaging?pageIndex={page}&sortOrder={sort}&sortBy={sortBy}&searchKey={searchKey}',
     //SYSTEM MANAGEMENT MAIL

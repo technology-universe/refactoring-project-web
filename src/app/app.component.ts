@@ -4,6 +4,7 @@ import { Title } from '@angular/platform-browser';
 import { environment } from '@env/environment';
 import { NavigationEnd, Router } from '@angular/router';
 import { AuthService } from './core/services/auth/auth.service';
+import { CookieService } from 'ngx-cookie-service';
 
 @Component({
   selector: 'app-root',
@@ -15,8 +16,16 @@ export class AppComponent implements OnInit {
     private _translateService: TranslateService,
     private _titleService: Title,
     private _router: Router,
-    private _authService: AuthService
+    private _authService: AuthService,
+    private _cookieService: CookieService
   ) {
+    const newVersion = environment.VERSION;
+    const storedVersion = localStorage.getItem('appVersion');
+    const isNewVersion = storedVersion !== newVersion;
+    if (isNewVersion) {
+      this.clearCookiesIfNewVersion(newVersion);
+      return;
+    }
     _translateService.addLangs(['vi']);
     _translateService.setDefaultLang('vi');
     _titleService.setTitle(decodeURIComponent(environment.WEBSITE_TITLE));
@@ -43,5 +52,11 @@ export class AppComponent implements OnInit {
   ngOnInit(): void {
     const link = document.querySelector("link[rel~='icon']");
     link['href'] = environment.INFORMATION.INFO_LOGO;
+  }
+
+  clearCookiesIfNewVersion(newVersion: string) {
+    this._cookieService.deleteAll('/');
+    localStorage.setItem('appVersion', newVersion);
+    window.location.reload();
   }
 }

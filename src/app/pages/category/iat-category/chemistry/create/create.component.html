@@ -1,97 +1,157 @@
 <div class="content-wrapper">
-    <div class="page-header">
-        <h3 class="page-title font-weight-bold">
-            <button class="btn btn-exit" title="{{'global_back' | translate}}" (click)="back()"><em
-                    class="mdi mdi-keyboard-backspace"></em></button>
-            <span *ngIf="isCreatePage">{{'category-chemistry-create' | translate}}</span>
-            <span *ngIf="!isCreatePage">{{'category-chemistry-update' | translate}}</span>
-    
-        </h3>
-    </div>
-    <div class="card">
-        <div class="card-body">
-            <div class="detail-page">
-                <div class="pr-5 pl-5">
-                    <form class="form" [formGroup]='actionFormGroup'>
-                        <input type="hidden" formControlName="id">
-                        <div class="row mb-3">
-                            <label for="name"
-                                class="col-form-p col-lg-4 col-md-5 font-weight-bold pt-3">{{'category-chemistry-name'
-                                | translate}} <span style="color:red;">*</span>:</label>
-                            <div class="col-lg-7 col-md-6">
-                                <input type="text" class="form-control form-control-lg" id="name" formControlName="name"
-                                    placeholder="{{'category-chemistry-name' | translate}}">
-                            </div>
-                        </div>
-
-                        <div class="row mb-3">
-                            <label for="nameEn"
-                                class="col-form-p col-lg-4 col-md-5 font-weight-bold pt-3">{{'category-chemistry-nameEn'
-                                | translate}} <span style="color:red;">*</span>:</label>
-                            <div class="col-lg-7 col-md-6">
-                                <input type="text" class="form-control form-control-lg" id="nameEn" formControlName="nameEn"
-                                    placeholder="{{'category-chemistry-nameEn' | translate}}">
-                            </div>
-                        </div>
-
-                        <div class="row mb-3">
-                            <label for="hs"
-                                class="col-form-p col-lg-4 col-md-5 font-weight-bold pt-3">{{'category-chemistry-hs'
-                                | translate}}:</label>
-                            <div class="col-lg-7 col-md-6">
-                                <input type="text" class="form-control form-control-lg" id="hs" formControlName="hs"
-                                    placeholder="{{'category-chemistry-hs' | translate}}">
-                            </div>
-                        </div>
-
-                        <div class="row mb-3">
-                            <label for="cas"
-                                class="col-form-p col-lg-4 col-md-5 font-weight-bold pt-3">{{'category-chemistry-cas'
-                                | translate}} <span style="color:red;">*</span>:</label>
-                            <div class="col-lg-7 col-md-6">
-                                <input type="text" class="form-control form-control-lg" id="cas" formControlName="cas"
-                                    placeholder="{{'category-chemistry-cas' | translate}}">
-                            </div>
-                        </div>
-
-                        <div class="row mb-3">
-                            <label for="chemicalFormula"
-                                class="col-form-p col-lg-4 col-md-5 font-weight-bold pt-3">{{'category-chemistry-chemical-formula'
-                                | translate}}:</label>
-                            <div class="col-lg-7 col-md-6">
-                                <input type="text" class="form-control form-control-lg" id="chemicalFormula" formControlName="chemicalFormula"
-                                    placeholder="{{'category-chemistry-chemical-formula' | translate}}">
-                            </div>
-                        </div>
-
-                        <div class="row mb-3">
-                            <label for="type"
-                                class="col-form-p col-lg-4 col-md-5 font-weight-bold pt-3">{{'category-chemistry-type'
-                                | translate}}:</label>
-                            <div class="col-lg-7 col-md-6">
-                                <select formControlName="type" class="form-control custom-select edit-form" name="type">
-                                    <option value="">{{'category-chemistry-type-select' | translate}}
-                                    </option>
-                                    <option *ngFor="let item of listTypes" [value]="item.code">
-                                        {{item.name}}
-                                    </option>
-                                </select>
-                            </div>
-                        </div>
-                        
-                    </form>
-                    <div class="row mb-3">
-                        <p class="col-form-p col-lg-4 col-md-5 font-weight-bold pt-3"></p>
-                        <div class="col-lg-7 col-md-6">
-                            <button class="btn btn-success p-2" [disabled]="actionFormGroup.invalid"
-                                (click)="submit()"><span class="mdi mdi-content-save"></span> {{'global_submit' |
-                                translate}}</button>
-                            <button class="btn btn-secondary p-2 ml-2" (click)="back()"><span
-                                    class="mdi mdi-cancel"></span> {{'global_cancel' | translate}}</button>
-                        </div>
-                    </div>
-                </div>
+  <div class="page-header">
+    <h3 class="page-title font-weight-bold">
+      <button
+        class="btn btn-exit"
+        title="{{ 'global_back' | translate }}"
+        (click)="back()"
+      >
+        <em class="mdi mdi-keyboard-backspace"></em>
+      </button>
+      <span *ngIf="isCreatePage">{{
+        'category-chemistry-create' | translate
+      }}</span>
+      <span *ngIf="!isCreatePage">{{
+        'category-chemistry-update' | translate
+      }}</span>
+    </h3>
+  </div>
+  <div class="card">
+    <div class="card-body">
+      <div class="detail-page">
+        <div class="pr-5 pl-5">
+          <form class="form" [formGroup]="actionFormGroup">
+            <input type="hidden" formControlName="id" />
+            <div class="row mb-3">
+              <label
+                for="name"
+                class="col-form-p col-lg-4 col-md-5 font-weight-bold pt-3"
+                >{{ 'category-chemistry-name' | translate }}
+                <span style="color: red">*</span>:</label
+              >
+              <div class="col-lg-7 col-md-6">
+                <input
+                  type="text"
+                  class="form-control form-control-lg"
+                  id="name"
+                  formControlName="name"
+                  placeholder="{{ 'category-chemistry-name' | translate }}"
+                />
+              </div>
             </div>
+
+            <div class="row mb-3">
+              <label
+                for="nameEn"
+                class="col-form-p col-lg-4 col-md-5 font-weight-bold pt-3"
+                >{{ 'category-chemistry-nameEn' | translate }}
+                <span style="color: red">*</span>:</label
+              >
+              <div class="col-lg-7 col-md-6">
+                <input
+                  type="text"
+                  class="form-control form-control-lg"
+                  id="nameEn"
+                  formControlName="nameEn"
+                  placeholder="{{ 'category-chemistry-nameEn' | translate }}"
+                />
+              </div>
+            </div>
+
+            <div class="row mb-3">
+              <label
+                for="hs"
+                class="col-form-p col-lg-4 col-md-5 font-weight-bold pt-3"
+                >{{ 'category-chemistry-hs' | translate }}:</label
+              >
+              <div class="col-lg-7 col-md-6">
+                <input
+                  type="text"
+                  class="form-control form-control-lg"
+                  id="hs"
+                  formControlName="hs"
+                  placeholder="{{ 'category-chemistry-hs' | translate }}"
+                />
+              </div>
+            </div>
+
+            <div class="row mb-3">
+              <label
+                for="cas"
+                class="col-form-p col-lg-4 col-md-5 font-weight-bold pt-3"
+                >{{ 'category-chemistry-cas' | translate }}
+                <span style="color: red">*</span>:</label
+              >
+              <div class="col-lg-7 col-md-6">
+                <input
+                  type="text"
+                  class="form-control form-control-lg"
+                  id="cas"
+                  formControlName="cas"
+                  placeholder="{{ 'category-chemistry-cas' | translate }}"
+                />
+              </div>
+            </div>
+
+            <div class="row mb-3">
+              <label
+                for="chemicalFormula"
+                class="col-form-p col-lg-4 col-md-5 font-weight-bold pt-3"
+                >{{ 'category-chemistry-chemical-formula' | translate }}:</label
+              >
+              <div class="col-lg-7 col-md-6">
+                <input
+                  type="text"
+                  class="form-control form-control-lg"
+                  id="chemicalFormula"
+                  formControlName="chemicalFormula"
+                  placeholder="{{
+                    'category-chemistry-chemical-formula' | translate
+                  }}"
+                />
+              </div>
+            </div>
+
+            <div class="row mb-3">
+              <label
+                for="type"
+                class="col-form-p col-lg-4 col-md-5 font-weight-bold pt-3"
+                >{{ 'category-chemistry-type' | translate }}:</label
+              >
+              <div class="col-lg-7 col-md-6">
+                <p-dropdown
+                  name="type"
+                  [options]="listTypes"
+                  formControlName="type"
+                  [showClear]="true"
+                  optionLabel="name"
+                  placeholder="{{
+                    'category-chemistry-type-select' | translate
+                  }}"
+                  styleClass="w-100"
+                ></p-dropdown>
+              </div>
+            </div>
+          </form>
+          <div class="row mb-3">
+            <p class="col-form-p col-lg-4 col-md-5 font-weight-bold pt-3"></p>
+            <div class="col-lg-7 col-md-6">
+              <button
+                class="btn btn-success p-2"
+                [disabled]="actionFormGroup.invalid"
+                (click)="submit()"
+              >
+                <span class="mdi mdi-content-save"></span>
+                {{ 'global_submit' | translate }}
+              </button>
+              <button class="btn btn-secondary p-2 ml-2" (click)="back()">
+                <span class="mdi mdi-cancel"></span>
+                {{ 'global_cancel' | translate }}
+              </button>
+            </div>
+          </div>
         </div>
+      </div>
     </div>
+  </div>
 </div>

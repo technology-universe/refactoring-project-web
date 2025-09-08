@@ -7,15 +7,21 @@ import { EntManagementComponent } from './ent-management.component';
 import { DetailComponent } from './detail/detail.component';
 import { CreateComponent } from './create/create.component';
 import { ApprovalModalComponent } from './approval-modal/approval-modal.component';
-
+import { DropdownModule } from 'primeng/dropdown';
 
 @NgModule({
-  declarations: [EntManagementComponent, DetailComponent, CreateComponent, ApprovalModalComponent],
+  declarations: [
+    EntManagementComponent,
+    DetailComponent,
+    CreateComponent,
+    ApprovalModalComponent,
+  ],
   imports: [
     CommonModule,
     EntManagementRoutingModule,
     SharedModule,
-    ReusedModule
-  ]
+    ReusedModule,
+    DropdownModule,
+  ],
 })
-export class EntManagementModule { }
+export class EntManagementModule {}

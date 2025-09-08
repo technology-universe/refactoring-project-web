@@ -58,7 +58,8 @@ export class UpdateRoleModalComponent implements OnInit {
     let form = this.actionFormGroup.value;
     let data = {
       userId: this.userId,
-      role: form.role
+      role: form.role,
+      roleNew: this.listRoles.find(role => role.code === form.role),
     }
     this.onClick.emit(data);
   }

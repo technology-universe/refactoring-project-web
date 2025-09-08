@@ -100,13 +100,6 @@ export class CreateComponent implements OnInit {
     }
 
     ngOnInit(): void {
-        this.getAdmstrProcedSectors()
-        this.getLegalDocTypes()
-        this.getPromugateAgencys()
-        this.getDocumentScopeList()
-        this.getLegalDocEffectList()
-        this.getDocumentFormTypeList()
-        this.getReplacedLegalDocs('code', 'asc', '')
         this.checkUrl();
 
         this.actionFormGroup = new FormGroup({
@@ -118,8 +111,8 @@ export class CreateComponent implements OnInit {
             promulgateDate: new FormControl('', [Validators.required]),
             effectDate: new FormControl(''),
             attachedFile: new FormControl(''),
-            docFormType: new FormControl('', [Validators.required]),
-            effect: new FormControl('1', [Validators.required]),
+            docFormType: new FormControl(undefined, [Validators.required]),
+            effect: new FormControl(undefined, [Validators.required]),
             note: new FormControl(''),
         });
          // file
@@ -134,7 +127,15 @@ export class CreateComponent implements OnInit {
         else {
             this.titleAdmstrProcedSector = 'category-legal-document-admstr-proced-sector-select'
             this.titleLegalDocType = 'category-legal-document-legal-doc-type-select'
-            this.selectedDocFormType = ''
+            this.selectedDocFormType = undefined
+            
+            this.getAdmstrProcedSectors()
+            this.getLegalDocTypes()
+            this.getPromugateAgencys()
+            this.getDocumentScopeList()
+            this.getLegalDocEffectList()
+            this.getDocumentFormTypeList()
+            this.getReplacedLegalDocs('code', 'asc', '')
         }
     }
 
@@ -220,13 +221,13 @@ export class CreateComponent implements OnInit {
                     "code": this._detail.code,
                     "abstract": this._detail.abstract,
                     "promulgateAgency": this._detail.promulgateAgency.code,
-                    "promulgateDate": this.formatDate(this._detail.promulgateDate),
+                    "promulgateDate": this._detail.promulgateDate,
                     "legalDocType": this._detail.legalDocType.code,
-                    "effectDate": this._detail.effectDate ? this.formatDate(this._detail.effectDate) : null,
-                    "effect": this._detail.effect?.code,
+                    "effectDate": this._detail.effectDate ? this._detail.effectDate : null,
+                    "effect": this._detail.effect,
                     "attachedFile": this._detail.attachedFile ? this._detail.attachedFile : "",
                     "note": this._detail.note ? this._detail.note : "",
-                    "docFormType": this._detail.docFormType ? this._detail.docFormType.code : '',
+                    "docFormType": this._detail.docFormType ?? null,
                 });
                 this.fileUrl = this._detail.attachedFile ? this._detail.attachedFile : "";
                 this.fileUploadName = this.fileUrl;
@@ -247,6 +248,14 @@ export class CreateComponent implements OnInit {
             }
         }, error => {
             this.toast.error(error.message);
+        }, () => {
+            this.getAdmstrProcedSectors()
+            this.getLegalDocTypes()
+            this.getPromugateAgencys()
+            this.getDocumentScopeList()
+            this.getLegalDocEffectList()
+            this.getDocumentFormTypeList()
+            this.getReplacedLegalDocs('code', 'asc', '')
         })
     }
 
@@ -308,17 +317,13 @@ export class CreateComponent implements OnInit {
                 },
                 "promulgateDate": data.promulgateDate,
                 "effectDate": data.effectDate ? data.effectDate : null,
-                "scope": {
-                    code: this.selectedDocumentScope ? this.selectedDocumentScope.data.code : null
-                },
+                "scope": this.selectedDocumentScope.data,
                 "legalDocType": {
                     id: legalDocType.id
                 },
-                "docFormType": {
-                    code: this.selectedDocFormType ? this.selectedDocFormType : null
-                },
+                "docFormType": this.selectedDocFormType,
                 "attachedFile": data.attachedFile ? Basic.trimAndRemoveDoubleSpace(data.attachedFile) : null,
-                "effect": form.effect ? { code: form.effect } : null,
+                "effect": form.effect,
                 "note": data.note ? Basic.trimAndRemoveDoubleSpace(data.note) : null,
                 'admstrProceds': this.selectedAdmstrProced ? this.selectedAdmstrProced.map(item => ({id: item.id, code: item.code})) : null,
                 'admstrProcedSectors': admstrProcedSectorsValue ? admstrProcedSectorsValue.map(item => ({id: item.id, code: item.code})) : null,
@@ -347,17 +352,13 @@ export class CreateComponent implements OnInit {
                 },
                 "promulgateDate": data.promulgateDate ? data.promulgateDate : null,
                 "effectDate": data.effectDate ? data.effectDate : null,
-                "scope": {
-                    code: this.selectedDocumentScope ? this.selectedDocumentScope.data.code : null
-                },
+                "scope": this.selectedDocumentScope,
                 "legalDocType": {
                     id: legalDocType ? legalDocType.id : null
                 },
-                "docFormType": {
-                    code: this.selectedDocFormType ? this.selectedDocFormType : null
-                },
+                "docFormType": this.selectedDocFormType,
                 "attachedFile": data.attachedFile ? Basic.trimAndRemoveDoubleSpace(data.attachedFile) : null,
-                "effect": form.effect ? { code: form.effect } : null,
+                "effect": form.effect,
                 "note": data.note ? Basic.trimAndRemoveDoubleSpace(data.note) : null,
                 'admstrProceds': this.selectedAdmstrProced ? this.selectedAdmstrProced.map(item => ({id: item.id, code: item.code})) : null,
                 'admstrProcedSectors': admstrProcedSectorsValue ? admstrProcedSectorsValue.map(item => ({id: item.id, code: item.code})) : null,
@@ -451,6 +452,7 @@ export class CreateComponent implements OnInit {
             let result = rs as ApiReturnModel;
             if (result.code == 0) {
                 this.listLegalDocEffect = result.data;
+                this.effect.patchValue(this.listLegalDocEffect?.find(item => this.effect.value.id === item.id));
             } else {
                 if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
             }
@@ -464,6 +466,7 @@ export class CreateComponent implements OnInit {
             let result = rs as ApiReturnModel;
             if (result.code == 0) {
                 this.listDocFormTypes = result.data;
+                this.docFormType.patchValue(this.listDocFormTypes?.find(item => item.id === this.docFormType.value?.id));
             } else {
                 if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
             }
@@ -618,11 +621,6 @@ export class CreateComponent implements OnInit {
             if (!this.selectedDocumentScope) return true;
             if (!this.selectedAdmstrProcedSector) return true;
         }
-    }
-
-    formatDate(date: string) {
-        const [day, month, year] = date.split('/');
-        return `${year}-${month}-${day}`;
     }
 
     removeDuplicated(arr) {

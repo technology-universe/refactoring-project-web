@@ -138,7 +138,7 @@ export class UserPermissionComponent implements OnInit {
             (item) => item.user
           );
           if (this.selectedGroupPermission.code === 'ENTERPRISE') {
-            this._getAllUserEnterprise(searchKey);
+            this._getAllUserEnterprise(GP_id);
           } else {
             this._getAllUser(searchKey);
           }
@@ -155,7 +155,11 @@ export class UserPermissionComponent implements OnInit {
 
   private _getAllUser(searchKey: string) {
     this._userService
-      .getListAllUsersBySuperAdmin(this.domainId, searchKey, this.groupPermissionId)
+      .getListAllUsersBySuperAdmin(
+        this.domainId,
+        searchKey,
+        this.groupPermissionId
+      )
       .subscribe(
         (rs) => {
           let result = rs as ApiReturnModel;
@@ -187,33 +191,35 @@ export class UserPermissionComponent implements OnInit {
       );
   }
 
-  private _getAllUserEnterprise(searchKey: string) {
-    this._entManagementService.getListEnterpriseUsers(searchKey).subscribe(
-      (rs) => {
-        let result = rs as ApiReturnModel;
-        if (result.code == 0) {
-          this.allUsers = result.data;
-          if (this.allUsers.length == this.userInPermGroup.length) {
-            this.isCheckAll = true;
+  private _getAllUserEnterprise(permissionGroupId: string) {
+    this._entManagementService
+      .getListEnterpriseUsersBySuperAdmin(this.domainId, permissionGroupId)
+      .subscribe(
+        (rs) => {
+          let result = rs as ApiReturnModel;
+          if (result.code == 0) {
+            this.allUsers = result.data;
+            if (this.allUsers.length == this.userInPermGroup.length) {
+              this.isCheckAll = true;
+            }
+            const ids = this.userInPermGroup.map((item) => item.user.id);
+            this.allUsers = Basic.sortArrayObjectByArray(
+              this.allUsers,
+              ids,
+              'id',
+              'desc'
+            );
+            this.ascInfo = false;
+            this.ascCheck = false;
+          } else {
+            if (!this._authService.checkInvalidResponse(result))
+              this._toastrService.error(result.message);
           }
-          const ids = this.userInPermGroup.map((item) => item.user.id);
-          this.allUsers = Basic.sortArrayObjectByArray(
-            this.allUsers,
-            ids,
-            'id',
-            'desc'
-          );
-          this.ascInfo = false;
-          this.ascCheck = false;
-        } else {
-          if (!this._authService.checkInvalidResponse(result))
-            this._toastrService.error(result.message);
+        },
+        (error) => {
+          this._toastrService.error(error.message);
         }
-      },
-      (error) => {
-        this._toastrService.error(error.message);
-      }
-    );
+      );
   }
 
   private _create(users: UsersModel[]) {

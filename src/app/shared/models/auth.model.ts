@@ -66,4 +66,5 @@ export class UserDataModel {
     address: string;
     isFirst?: boolean;
     domainId?: string;
+    domainName?: string;
 }

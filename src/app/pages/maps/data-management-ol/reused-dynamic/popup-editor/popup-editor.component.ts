@@ -296,6 +296,14 @@ export class PopupEditorDynamicComponent implements OnInit {
     target.value = null;
   }
 
+  onSelect($event, item) {
+    const valueField = item?.value?.valueField;
+    item.value.object = $event;
+    item.value.value = $event
+      ? $event?.[valueField] ?? $event.code ?? $event.Code
+      : $event;
+  }
+
   //#endregion
 
   //#region Data

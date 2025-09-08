@@ -166,14 +166,15 @@ export class AutoFormRegex {
   }
 
   public static DateValidate(value: string) {
-    if (!value) return null;
+    const dateString = value?.substring(0, 10);
+    if (!dateString) return null;
 
     let pattern = new RegExp(/^(?!0)\d{4}-(0[1-9]|1[0-2])-(0[1-9]|[12]\d|3[01])$/);
-    if (!pattern.test(value)) {
+    if (!pattern.test(dateString)) {
         return " không hợp lệ (Năm gồm 4 chữ số từ 1 đến 9).";
     }
 
-    let [year, month, day] = value.split("-").map(Number);
+    let [year, month, day] = dateString.split("-").map(Number);
     let date = new Date(year, month - 1, day);
 
     if (date.getFullYear() !== year || date.getMonth() + 1 !== month || date.getDate() !== day) {

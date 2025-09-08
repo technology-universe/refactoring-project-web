@@ -1,20 +1,16 @@
 import { Component, OnInit, ViewChild, } from '@angular/core';
 import { Location } from '@angular/common';
-import { ActivatedRoute, Router, NavigationEnd } from '@angular/router';
+import { ActivatedRoute } from '@angular/router';
 import { ToastrService } from 'ngx-toastr';
 import { TranslateService } from '@ngx-translate/core';
 import { CreateComponent } from './create/create.component';
 import { DetailComponent } from './detail/detail.component';
 import { ConfirmModalComponent } from '@app/reused/confirm-modal/confirm-modal.component';
 import { AuthService } from '@core/services/auth/auth.service';
-import { FormControl, FormGroup, Validators } from '@angular/forms';
 import { BasicService } from '@app/core/services/basic/basic.service';
 import { AdministrativeUnitService } from '@app/pages/category/shared/services/administrative-unit.service';
-import { Validator } from '@core/lib/validator';
-import { Basic } from '@app/core/lib/basic';
 import { ApiReturnModel } from '@app/shared/models/global.model';
 import { Level1Component } from '../level1/level1.component';
-import { Level2Component } from '../level2/level2.component';
 import { Level3Component } from '../level3/level3.component';
 
 @Component({
@@ -42,7 +38,6 @@ export class MainComponent implements OnInit {
 
     // level 1,2,3
     @ViewChild(Level1Component) level1;
-    @ViewChild(Level2Component) level2;
     @ViewChild(Level3Component) level3;
     //Emit Event when action done
     isReload: boolean = false;
@@ -117,9 +112,6 @@ export class MainComponent implements OnInit {
        switch(level){
         case 'level1':
           this.level1.reload();
-          break;
-        case 'level2':
-          this.level2.reload();
           break;
         case 'level3':
           this.level3.reload();

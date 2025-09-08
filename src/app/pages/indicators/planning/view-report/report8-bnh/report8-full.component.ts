@@ -20,7 +20,7 @@ import { GlobalVariables } from '@app/core/constant/global-variables';
 })
 export class Report8FullComponentBNH implements OnInit {
 	@ViewChildren('report') reportElement: QueryList<ElementRef>;
-	provinceName = GlobalVariables.provinceName;
+	provinceName = GlobalVariables.provinceName();
 
 	planId: string;
 	planDetail: PlanModel;

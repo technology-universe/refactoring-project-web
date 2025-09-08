@@ -18,6 +18,7 @@ import { Basic } from '@app/core/lib/basic';
 import '../../../../../core/extensions/string-extension';
 import { DatePipe, DecimalPipe } from '@angular/common';
 import { environment } from '@env/environment';
+import { ObjectFieldShowType } from '@app/shared/enums/object-field-show-type.enum';
 
 @Component({
   selector: 'promotion-notification',
@@ -84,7 +85,7 @@ export class PromotionNotificationComponent implements OnInit {
     private _toastService: ToastrService,
     private _basicService: BasicService,
     private _translateService: TranslateService,
-    private _userPermService: UserPermissionService,
+    private _userPermService: UserPermissionService
   ) {
     this._activatedRoute.queryParams.subscribe((data) => {
       this.page = data.page ? parseInt(data.page) : 1;
@@ -142,8 +143,7 @@ export class PromotionNotificationComponent implements OnInit {
           if (result.code == 0) {
             this.currentObjFields = result.data;
             this.currentObjFields = this.currentObjFields.filter(
-              (objField) =>
-                !this.notShowingFields.includes(objField.code.toLowerCase())
+              (objField) => objField?.[ObjectFieldShowType.List]
             );
           } else {
             if (!this._authService.checkInvalidResponse(result))

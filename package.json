@@ -63,6 +63,7 @@
     "ngx-capture": "^0.12.2",
     "ngx-chips": "^2.2.2",
     "ngx-clipboard": "^12.3.1",
+    "ngx-cookie-service": "^11.0.2",
     "ngx-daterangepicker-material": "^4.0.1",
     "ngx-doc-viewer": "^2.0.4",
     "ngx-icon-picker": "^1.7.0",
