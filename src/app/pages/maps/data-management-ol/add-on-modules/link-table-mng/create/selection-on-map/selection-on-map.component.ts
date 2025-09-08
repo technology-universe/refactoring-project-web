@@ -214,6 +214,7 @@ export class SelectionOnMapComponent implements AfterViewInit {
   //#region Data
 
   private _getCurrentObjClass(layerCode, layerSubCode) {
+    if (!layerCode) return;
     this._layerListService
       .getObjClassByCodeAndSubCode(layerCode, layerSubCode)
       .subscribe(

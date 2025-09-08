@@ -47,6 +47,14 @@ export class SelectionInsideLayerComponent implements AfterViewInit {
   @Input() set fillingInputShape(value: ShapeModel) {
     this._zoomToFeature(value, this._drawCreateLayer);
   }
+  @Input() set insideOutsideData(value: any) {
+    this.parent = value;
+    try {
+      this._map.removeLayer(this._parentTileLayer);
+      this._map.removeLayer(this._parentVectorImageLayer);
+    } catch (error) {}
+    this._registryInsideOutsideLayer();
+  }
   @Input() existShape: ShapeModel;
   @Input() linkData: ChildTableModel;
   @Input() industrialClusterEntList: IndustrialClusterEnt[] = [];
@@ -165,6 +173,38 @@ export class SelectionInsideLayerComponent implements AfterViewInit {
     this._parentVectorImageLayer = this._mapService.initVectorImageLayer(
       parentVectorImageLayerSource
     );
+
+    this._map.addLayer(this._parentTileLayer);
+    this._map.addLayer(this._parentVectorImageLayer);
+  }
+
+  private _registryInsideOutsideLayer() {
+    const parentLayerCode = this.parent?.parentLayer?.codeOnDb;
+    if (!parentLayerCode) return;
+
+    const parentTileLayerSource =
+      this._mapService.initTileWMSSourceByCode(parentLayerCode);
+    this._parentTileLayer = this._mapService.initTileLayer(
+      parentTileLayerSource
+    );
+
+    const parentVectorImageLayerSource =
+      this._mapService.initVectorSourceByCode(parentLayerCode);
+    this._parentVectorImageLayer = this._mapService.initVectorImageLayer(
+      parentVectorImageLayerSource
+    );
+
+    this._parentVectorImageLayer
+      .getSource()
+      .once('featuresloadend', (event) => {
+        if (this.parent?.parentLayer)
+          this.parent.parentLayer.vectorImageLayer =
+            this._parentVectorImageLayer;
+        this._zoomToParentFeature(
+          this.parent.parentData,
+          this.parent.parentLayer
+        );
+      });
 
     this._map.addLayer(this._parentTileLayer);
     this._map.addLayer(this._parentVectorImageLayer);

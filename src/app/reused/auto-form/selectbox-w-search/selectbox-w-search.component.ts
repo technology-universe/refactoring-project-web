@@ -161,7 +161,7 @@ export class SelectboxSingleChoiceSearchComponent implements OnInit {
       if (result.code == 0) {
         this.dropdownData = result.data?.map((item) => {
           this.cloneValueField(item);
-          return this.flatNestedObject(item);
+          return { ...this.flatNestedObject(item), ...item };
         });
         if (this.url.includes('{CatApiURL}/Province')) {
           this.dropdownData = [
