@@ -142,6 +142,11 @@ export class CreateBaseEntComponent implements OnInit {
   handleGoToMapPage($event: any) {
     const layer = $event?.items?.[0];
     const id = this.getTargetObjectId(layer.value);
+    console.log($event);
+    console.log(layer);
+    console.log(layer.value);
+    console.log(id);
+
     if (id) {
       this._router.navigate(['data-management', 'maps'], {
         queryParams: {
