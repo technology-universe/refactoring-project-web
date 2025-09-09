@@ -88,6 +88,7 @@ export class AutoFormComponent implements OnInit {
     //   ? $event?.[valueField] ?? $event.id ?? $event.Id
     //   : $event;
     item.value.value = $event;
+    this.onChangeSelectbox();
   }
 
   getInvalidErrorMessageDateTime(target: HTMLInputElement) {
@@ -169,8 +170,10 @@ export class AutoFormComponent implements OnInit {
   }
 
   onChangeSelectbox() {
-    this.onFormChange.emit(this.data);
-    this.pubSubService.onSelectSelectboxPub(this.data);
+    setTimeout(() => {
+      this.onFormChange.emit(this.data);
+      this.pubSubService.onSelectSelectboxPub(this.data);
+    }, 100);
   }
 
   onClick() {
@@ -204,9 +207,10 @@ export class AutoFormComponent implements OnInit {
     return this.unitField;
   }
 
-  onSelectUnitField(event, unitField): void {
-    if (!unitField?.key) return;
-    this.data[unitField.key].value = event?.id;
+  onSelectUnitField(event, unitFieldCode): void {
+    if (!unitFieldCode) return;
+    this.data[unitFieldCode].value = event?.id;
+    this.onChangeSelectbox();
   }
 
   getApiUrlComponent(item) {

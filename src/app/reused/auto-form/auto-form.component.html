@@ -177,7 +177,7 @@
                 [valueField]="item.value.valueField"
                 [displayFields]="item.value.displayFields"
                 [headerFields]="item.value.headerFields"
-                (onSelect)="onSelect($event, item); onChangeSelectbox()"
+                (onSelect)="onSelect($event, item)"
                 (onSelectObject)="item.value.object = $event"
                 (onLoad)="item.value.dropdownData = $event"
                 [required]="
@@ -264,20 +264,20 @@
                   <auto-form-selectbox-w-search
                     [apiUrl]="unitField.value.apiUrl"
                     [formData]="data"
-                    [field]="item.value"
+                    [field]="unitField.value"
                     [parentCmbUI]="unitField.value.parentCmbUI"
                     [currentValue]="unitField.value.value"
-                    [valueField]="item.value.valueField"
-                    [displayFields]="item.value.displayFields"
-                    [headerFields]="item.value.headerFields"
+                    [valueField]="unitField.value.valueField"
+                    [displayFields]="unitField.value.displayFields"
+                    [headerFields]="unitField.value.headerFields"
                     (onSelect)="
-                      onSelectUnitField($event, getUnitField(item.key));
-                      onChangeSelectbox()
+                      onSelectUnitField($event, getUnitField(item.key))
                     "
-                    (onSelectObject)="item.value.object = $event"
-                    (onLoad)="item.value.dropdownData = $event"
+                    (onSelectObject)="unitField.value.object = $event"
+                    (onLoad)="unitField.value.dropdownData = $event"
                     [required]="
-                      item.value.required === 1 || item.value.required === 3
+                      unitField.value.required === 1 ||
+                      unitField.value.required === 3
                     "
                     [isCreate]="isCreatePage"
                   ></auto-form-selectbox-w-search>
@@ -291,15 +291,15 @@
                     [searchId]="'searchForSelectMultiChoice'"
                     [apiUrl]="unitField.value.apiUrl"
                     [currentValue]="unitField.value.value"
-                    [valueField]="item.value.valueField"
-                    [filterFields]="item.value.filterFields"
-                    [displayFields]="item.value.displayFields"
-                    [headerFields]="item.value.headerFields"
+                    [valueField]="unitField.value.valueField"
+                    [filterFields]="unitField.value.filterFields"
+                    [displayFields]="unitField.value.displayFields"
+                    [headerFields]="unitField.value.headerFields"
                     (onSelect)="
                       onSelectUnitField($event, getUnitField(item.key));
-                      onChangeInput(item)
+                      onChangeInput(unitField)
                     "
-                    (onLoad)="item.value.dropdownData = $event"
+                    (onLoad)="unitField.value.dropdownData = $event"
                   >
                   </auto-form-multi-choice>
                 </div>
@@ -516,7 +516,7 @@
                 [valueField]="item.value.valueField"
                 [displayFields]="item.value.displayFields"
                 [headerFields]="item.value.headerFields"
-                (onSelect)="onSelect($event, item); onChangeSelectbox()"
+                (onSelect)="onSelect($event, item)"
                 (onSelectObject)="item.value.object = $event"
                 (onLoad)="item.value.dropdownData = $event"
                 [required]="
@@ -605,20 +605,20 @@
                   <auto-form-selectbox-w-search
                     [apiUrl]="unitField.value.apiUrl"
                     [formData]="data"
-                    [field]="item.value"
+                    [field]="unitField.value"
                     [parentCmbUI]="unitField.value.parentCmbUI"
                     [currentValue]="unitField.value.value"
-                    [valueField]="item.value.valueField"
-                    [displayFields]="item.value.displayFields"
-                    [headerFields]="item.value.headerFields"
+                    [valueField]="unitField.value.valueField"
+                    [displayFields]="unitField.value.displayFields"
+                    [headerFields]="unitField.value.headerFields"
                     (onSelect)="
-                      onSelectUnitField($event, getUnitField(item.key));
-                      onChangeSelectbox()
+                      onSelectUnitField($event, getUnitField(item.key))
                     "
-                    (onSelectObject)="item.value.object = $event"
-                    (onLoad)="item.value.dropdownData = $event"
+                    (onSelectObject)="unitField.value.object = $event"
+                    (onLoad)="unitField.value.dropdownData = $event"
                     [required]="
-                      item.value.required === 1 || item.value.required === 3
+                      unitField.value.required === 1 ||
+                      unitField.value.required === 3
                     "
                     [isCreate]="isCreatePage"
                   ></auto-form-selectbox-w-search>
@@ -632,15 +632,15 @@
                     [searchId]="'searchForSelectMultiChoice'"
                     [apiUrl]="unitField.value.apiUrl"
                     [currentValue]="unitField.value.value"
-                    [valueField]="item.value.valueField"
-                    [filterFields]="item.value.filterFields"
-                    [displayFields]="item.value.displayFields"
-                    [headerFields]="item.value.headerFields"
+                    [valueField]="unitField.value.valueField"
+                    [filterFields]="unitField.value.filterFields"
+                    [displayFields]="unitField.value.displayFields"
+                    [headerFields]="unitField.value.headerFields"
                     (onSelect)="
                       onSelectUnitField($event, getUnitField(item.key));
-                      onChangeInput(item)
+                      onChangeInput(unitField)
                     "
-                    (onLoad)="item.value.dropdownData = $event"
+                    (onLoad)="unitField.value.dropdownData = $event"
                   >
                   </auto-form-multi-choice>
                 </div>

@@ -28,10 +28,10 @@
                                 </div>
                                 <ng-container *ngIf="isShowMap">
                                     <div class="row">
-                                        <div class="col-5 p-1">
+                                        <div class="col-3 p-1">
                                             <span class="popup-content-title font-weight-bold">{{"global_coordinates" | translate}} ({{"global_coordinates_vn2000" | translate}})</span><span class="text-danger"> *</span>:
                                         </div>
-                                        <div class="col-7 p-1">
+                                        <div class="col-9 p-1">
                                             <input type="text" [(ngModel)]="coords" placeholder="{{'popup-info-link_map_input-placeholder' | translate}}" [attr.disabled]="true" class="form-control mb-2">
                                         </div>
                                     </div>
@@ -39,7 +39,12 @@
                                         <selection-inside-layer [fillingInputShape]="fillingInputShape" [existShape]="showingData?.shape" [linkData]="childData" [parent]="parent" (onMapClick)="onMapClicked($event)"></selection-inside-layer>
                                     </ng-container>
                                     <ng-container *ngIf="childData.code !== 'IndustrialClusterEnt'">
+                                      <ng-container *ngIf="!insideOutsideData">
                                         <selection-on-map [fillingInputShape]="fillingInputShape" [existShape]="showingData?.shape" (onMapClick)="onMapClicked($event)"></selection-on-map>
+                                      </ng-container>
+                                      <ng-container *ngIf="insideOutsideData">
+                                        <selection-inside-layer [fillingInputShape]="fillingInputShape" [existShape]="showingData?.shape" [linkData]="childData" [insideOutsideData]="insideOutsideData" (onMapClick)="onMapClicked($event)"></selection-inside-layer>
+                                      </ng-container>
                                     </ng-container>
                                     
                                 </ng-container>

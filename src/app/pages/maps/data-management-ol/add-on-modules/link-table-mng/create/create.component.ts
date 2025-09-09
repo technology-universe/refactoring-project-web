@@ -15,6 +15,7 @@ import { Basic } from '@app/core/lib/basic';
 import { ObjectFieldShowType } from '@app/shared/enums/object-field-show-type.enum';
 import { FileUploadModalV2Component } from '@app/reused/file-upload-modal-v2/file-upload-modal.component';
 import { FilesUploadModel } from '@app/reused/shared/models/reused.model';
+import { BasicService } from '@app/core/services/basic/basic.service';
 
 @Component({
   selector: 'action-link-table',
@@ -60,6 +61,7 @@ export class CreateComponent implements OnInit {
   mapShape: ShapeModel = new ShapeModel;
 
   parent: any;
+  insideOutsideData: any;
   coords: string = "";
   fillingInputShape: ShapeModel = new ShapeModel;
   mapClickedShape: ShapeModel = new ShapeModel;
@@ -81,7 +83,7 @@ export class CreateComponent implements OnInit {
 
     private authService: AuthService,
     private mapService: MapService,
-    private pubSubService: PubSubService) { }
+    private _basicService: BasicService) { }
 
   ngOnInit(): void {
     if (!this.centerPage) this.centerPage = false;
@@ -234,6 +236,11 @@ export class CreateComponent implements OnInit {
 
   onFormChange($event) {
     this._returnData = $event;
+
+    const inSideOutSideCode = this._returnData?.['InsideOutside']?.object?.code;
+    const parentData = inSideOutSideCode === 'INCLUSTER' ? this._returnData?.['IndustrialClusters'].object : inSideOutSideCode === 'INPARK' ? this._returnData?.['IndustrialPark'].object : undefined;
+    this.insideOutsideData = { parentData: parentData, parentLayer: this._basicService?.listObjClass?.find(item => item.code === (inSideOutSideCode === 'INCLUSTER' ? 'IndustrialCluster' : inSideOutSideCode === 'INPARK' ? 'IndustrialPark' : undefined)) };
+
     if(this._returnData[this.censorshipStatusSub] && this._returnData[this.censorshipStatusSub].value == "2"){
       this.isCollapsed = false;
       // this.refuseReason = '';
