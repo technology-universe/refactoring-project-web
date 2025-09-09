@@ -479,6 +479,8 @@ export class MainClusterComponent implements AfterViewInit {
             'Id'
           ];
         if (!dataId) continue;
+        console.log(dataId);
+        console.log(layer);
         this._getDataSingleHighlightFeature(dataId, layer);
 
         break;
@@ -3027,6 +3029,8 @@ export class MainClusterComponent implements AfterViewInit {
   }
 
   private _openPopupCreateFeature(layer: LayerListModel, data?: any) {
+    //console.log(layer);
+    //console.log(data);
     this._popupSummaryComponent.close();
     this._popupEditorComponent.setCreateCoordinatesFeature(
       this._coordinateData?.shape?.coordinates,
