@@ -106,6 +106,7 @@ export class SelectboxMultiChoiceComponent implements OnInit {
   //#region Event
 
   handleCheckRow($event) {
+    ($event.originalEvent as Event).stopPropagation();
     const data = $event.value;
     this.onSelect.emit(data);
 
