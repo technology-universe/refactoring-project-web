@@ -33,6 +33,7 @@ import { ObjectFieldShowType } from '@app/shared/enums/object-field-show-type.en
 import { SelectboxTableComponent } from '../../shared/components/selectbox-table/selectbox-table.component';
 import { ExtendedDataService } from '@app/pages/maps/extended/shared/services/extended-data.service';
 import { PopupOCRComponent } from '../popup-ocr/popup-ocr.component';
+import { ModelType } from '@app/shared/enums/model-type.enum';
 
 @Component({
   selector: 'popup-editor',
@@ -177,7 +178,9 @@ export class PopupEditorComponent implements OnInit {
         const startPoint = startPointData.dropdownData?.filter(
           (x) => x.code == startPointData.value
         )[0];
-        const startPointCoord = startPoint?.shapeCoords?.split(',')?.map(Number);
+        const startPointCoord = startPoint?.shapeCoords
+          ?.split(',')
+          ?.map(Number);
 
         const endPoint = endPointData.dropdownData?.filter(
           (x) => x.code == endPointData.value
@@ -237,81 +240,115 @@ export class PopupEditorComponent implements OnInit {
           ? editResult[key].value
           : null;
       });
-      if (
-        this.data.shape.type === 'Point' &&
-        this.editedLongitude != this.data.shape.coordinates[0] &&
-        this.editedLatitude != this.data.shape.coordinates[1]
-      ) {
-        const coord = [
-          parseFloat(this.editedLongitude),
-          parseFloat(this.editedLatitude),
-        ];
-        //edit coordinates
-        editResult['shape'] = {
-          type: this.data.shape.type,
-          coordinates: coord,
-        };
+      if (this.selectedLayer.type === ModelType.Dynamic) {
+        const shape = this.data?.shape;
+        const shapeType = shape?.startsWith('POINT(')
+          ? DrawType.Point
+          : shape?.startsWith('POLYGON(')
+          ? DrawType.Polygon
+          : shape?.startsWith('LINESTRING(')
+          ? DrawType.LineString
+          : '';
+        const geoValue = this._basicService.getDynamicArrayGeoValue(shape);
+        const lat = geoValue?.[0];
+        const long = geoValue?.[1];
+
+        if (
+          shapeType === DrawType.Point &&
+          this.editedLongitude !== long &&
+          this.editedLatitude !== lat
+        ) {
+          const coord = [
+            parseFloat(this.editedLongitude),
+            parseFloat(this.editedLatitude),
+          ];
+          //edit coordinates
+          editResult['Shape'] = `POINT(${coord.join(' ')})`;
+        }
         const returnData = {
           data: editResult,
           id: this.data.id,
         };
-        this.onSave.emit(returnData);
-      } else if (
-        this.data.shape.type === DrawType.LineString &&
-        this.selectedLayer.code === 'ConnectionLine'
-      ) {
-        // Save
-        if (editResult['StartPointObjClass'].value == 'SubstationElectric') {
-          editResult['StartPoint'] = editResult['StartPointSub'];
-        } else if (editResult['StartPointObjClass'].value == 'ElectricPole') {
-          editResult['StartPoint'] = editResult['StartPointPole'];
-        }
-        if (editResult['EndPointObjClass'].value == 'SubstationElectric') {
-          editResult['EndPoint'] = editResult['EndPointSub'];
-        } else if (editResult['EndPointObjClass'].value == 'ElectricPole') {
-          editResult['EndPoint'] = editResult['EndPointPole'];
-        }
-
-        // ConnectionLine coords
-        const startPoint = editResult['StartPoint'].dropdownData?.filter(
-          (x) => x.code == editResult['StartPoint'].value
-        )[0];
-        const startPointCoord = startPoint?.shapeCoords?.split(',')?.map(Number);
-
-        const endPoint = editResult['EndPoint'].dropdownData.filter(
-          (x) => x.code == editResult['EndPoint'].value
-        )[0];
-        const endPointCoord = endPoint?.shapeCoords?.split(',')?.map(Number);
-
-        const listPoles = this.data.electricPoles?.sort(
-          (a, b) => a.seqNum > b.seqNum
-        );
-        const coords = [];
-        coords.push(startPointCoord);
-        listPoles?.forEach((element) => {
-          const coordinates = element.electricPole?.shape?.coordinates;
-          coords.push(coordinates);
-        });
-        coords.push(endPointCoord);
-        //edit coordinates
-        editResult['shape'] = {
-          type: this.data.shape?.type,
-          coordinates: coords,
-        };
-        editResult['ElectricPoles'].value = listPoles;
-        const returnData = {
-          data: editResult,
-          id: this.data.id,
-        };
-
         this.onSave.emit(returnData);
       } else {
-        // edit Polygon or not change coordinates Point
-        const returnData = {
-          data: editResult,
-          id: this.data.id,
-        };
-        this.onSave.emit(returnData);
+        if (
+          this.data.shape.type === 'Point' &&
+          this.editedLongitude != this.data.shape.coordinates[0] &&
+          this.editedLatitude != this.data.shape.coordinates[1]
+        ) {
+          const coord = [
+            parseFloat(this.editedLongitude),
+            parseFloat(this.editedLatitude),
+          ];
+          //edit coordinates
+          editResult['shape'] = {
+            type: this.data.shape.type,
+            coordinates: coord,
+          };
+          const returnData = {
+            data: editResult,
+            id: this.data.id,
+          };
+          this.onSave.emit(returnData);
+        } else if (
+          this.data.shape.type === DrawType.LineString &&
+          this.selectedLayer.code === 'ConnectionLine'
+        ) {
+          // Save
+          if (editResult['StartPointObjClass'].value == 'SubstationElectric') {
+            editResult['StartPoint'] = editResult['StartPointSub'];
+          } else if (editResult['StartPointObjClass'].value == 'ElectricPole') {
+            editResult['StartPoint'] = editResult['StartPointPole'];
+          }
+          if (editResult['EndPointObjClass'].value == 'SubstationElectric') {
+            editResult['EndPoint'] = editResult['EndPointSub'];
+          } else if (editResult['EndPointObjClass'].value == 'ElectricPole') {
+            editResult['EndPoint'] = editResult['EndPointPole'];
+          }
+
+          // ConnectionLine coords
+          const startPoint = editResult['StartPoint'].dropdownData?.filter(
+            (x) => x.code == editResult['StartPoint'].value
+          )[0];
+          const startPointCoord = startPoint?.shapeCoords
+            ?.split(',')
+            ?.map(Number);
+
+          const endPoint = editResult['EndPoint'].dropdownData.filter(
+            (x) => x.code == editResult['EndPoint'].value
+          )[0];
+          const endPointCoord = endPoint?.shapeCoords?.split(',')?.map(Number);
+
+          const listPoles = this.data.electricPoles?.sort(
+            (a, b) => a.seqNum > b.seqNum
+          );
+          const coords = [];
+          coords.push(startPointCoord);
+          listPoles?.forEach((element) => {
+            const coordinates = element.electricPole?.shape?.coordinates;
+            coords.push(coordinates);
+          });
+          coords.push(endPointCoord);
+          //edit coordinates
+          editResult['shape'] = {
+            type: this.data.shape?.type,
+            coordinates: coords,
+          };
+          editResult['ElectricPoles'].value = listPoles;
+          const returnData = {
+            data: editResult,
+            id: this.data.id,
+          };
+
+          this.onSave.emit(returnData);
+        } else {
+          // edit Polygon or not change coordinates Point
+          const returnData = {
+            data: editResult,
+            id: this.data.id,
+          };
+          this.onSave.emit(returnData);
+        }
       }
       this.isShowLoading = false;
     } else if (
@@ -958,6 +995,8 @@ export class PopupEditorComponent implements OnInit {
   }
 
   checkDisabledSaveUpdateBtn(lon: string, lat: string) {
+    if (this.selectedLayer.type === 'DYNAMIC') return false;
+
     if (
       this.selectedLayer.shapeType === DrawType.Polygon ||
       this.selectedLayer.shapeType === DrawType.LineString
@@ -1008,14 +1047,14 @@ export class PopupEditorComponent implements OnInit {
     if (value == null) return '';
     const num = Number(value);
     if (isNaN(num)) return value.toString();
-  
+
     if (['double', 'float', 'decimal'].includes(type)) {
       return num.toString().replace('.', ',');
     }
     return num.toString();
   }
   updateValue(item: any, newValue: string) {
-    item.value.value = newValue ? String(newValue.replace(',', '.')) : "";
+    item.value.value = newValue ? String(newValue.replace(',', '.')) : '';
   }
 
   checkNotSharingFieldByObjType(fieldType: ObjTypeModel) {
