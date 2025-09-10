@@ -479,8 +479,6 @@ export class MainClusterComponent implements AfterViewInit {
             'Id'
           ];
         if (!dataId) continue;
-        console.log(dataId);
-        console.log(layer);
         this._getDataSingleHighlightFeature(dataId, layer);
 
         break;
