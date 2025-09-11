@@ -11,6 +11,7 @@ import { DynamicService } from '@app/core/services/dynamic/dynamic.service';
 import { combineLatest } from 'rxjs';
 import { tap } from 'rxjs/operators';
 import { ObjectFieldShowType } from '@app/shared/enums/object-field-show-type.enum';
+import { FieldsService } from '@app/core/services/fields/fields.service';
 
 @Component({
   selector: 'app-detail',
@@ -48,6 +49,7 @@ export class DetailComponent implements OnInit {
 
   constructor(
     private _dynamicService: DynamicService,
+    private _fieldsService: FieldsService,
     private _authService: AuthService,
     private _activatedRoute: ActivatedRoute,
     private _toastrService: ToastrService,
@@ -72,10 +74,10 @@ export class DetailComponent implements OnInit {
       this._loadData(),
     ]).subscribe(
       (rs) => {
-        this._basicService.convertViewDataToEditData(
-          this.showingData,
-          this.dynamicObjFields
-        );
+        // this._basicService.convertViewDataToEditData(
+        //   this.showingData,
+        //   this.dynamicObjFields
+        // );
       },
       (error) => {
         this._toastrService.error(error.message);
@@ -96,7 +98,7 @@ export class DetailComponent implements OnInit {
   //#region Data
 
   private _loadObjFields() {
-    return this._dynamicService
+    return this._fieldsService
       .getListObjectField('seqNum', 'asc', this.dynamicObjClassCode, '', '')
       .pipe(
         tap((rs) => {
@@ -142,6 +144,13 @@ export class DetailComponent implements OnInit {
     this._basicService.backToPreviousPage(
       urls?.filter((item) => item !== undefined && item !== null)?.join('/')
     );
+  }
+
+  getObjClassName() {
+    const objClass = this._basicService?.listObjClass?.find(
+      (item) => item.code === this.dynamicObjClassCode
+    );
+    return objClass?.name;
   }
 
   //#endregion

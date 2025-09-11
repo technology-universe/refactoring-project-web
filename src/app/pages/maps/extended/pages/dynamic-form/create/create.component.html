@@ -23,12 +23,12 @@
         </li>
         <li
           class="breadcrumb-item breadcrumb-overflow"
-          title="{{ dynamicObjClass?.name }}"
+          title="{{ getObjClassName() }}"
           aria-current="page"
         >
           <a
             [routerLink]="'/' + ROUTE_EXTEND_ROOT + '/' + dynamicObjClassCode"
-            >{{ dynamicObjClass?.name }}</a
+            >{{ getObjClassName() }}</a
           >
         </li>
         <li
@@ -63,11 +63,11 @@
             [config]="scrollbarConfig"
           >
             <div *ngIf="dynamicObjFields?.length > 0" class="popup-content">
-              <dynamic-auto-form
+              <auto-form
                 [data]="_returnData"
                 [isCreatePage]="isCreatePage"
                 (onFormChange)="handleFormChange($event)"
-              ></dynamic-auto-form>
+              ></auto-form>
             </div>
           </perfect-scrollbar>
         </div>

@@ -9,11 +9,11 @@ import { TranslateService } from '@ngx-translate/core';
 import { BasicService } from '@core/services/basic/basic.service';
 import { ObjFieldDynModel } from '@app/shared/models/main.model';
 import { DynamicService } from '@app/core/services/dynamic/dynamic.service';
-import { AutoFormProcessDynamic } from '@app/core/lib/auto-form-process-dynamic';
 import { combineLatest } from 'rxjs';
 import { tap } from 'rxjs/operators';
 import { AutoFormProcess } from '@app/core/lib/auto-form-process';
 import { ObjectFieldShowType } from '@app/shared/enums/object-field-show-type.enum';
+import { FieldsService } from '@app/core/services/fields/fields.service';
 
 @Component({
   selector: 'app-create',
@@ -53,6 +53,7 @@ export class CreateComponent implements OnInit {
 
   constructor(
     private _dynamicService: DynamicService,
+    private _fieldsService: FieldsService,
     private _authService: AuthService,
     private _activatedRoute: ActivatedRoute,
     private _toastrService: ToastrService,
@@ -81,12 +82,12 @@ export class CreateComponent implements OnInit {
       ].filter(Boolean)
     ).subscribe(
       (rs) => {
-        if (!this.isCreatePage) {
-          this._basicService.convertViewDataToEditData(
-            this.showingData,
-            this.dynamicObjFields
-          );
-        }
+        // if (!this.isCreatePage) {
+        //   this._basicService.convertViewDataToEditData(
+        //     this.showingData,
+        //     this.dynamicObjFields
+        //   );
+        // }
         this.filterNotInputFields();
       },
       (error) => {
@@ -104,13 +105,11 @@ export class CreateComponent implements OnInit {
   }
 
   handleSubmitData() {
-    const requirementData = AutoFormProcessDynamic.checkDataRequirement(
+    const requirementData = AutoFormProcess.checkDataRequirement(
       this._returnData
     );
     if (requirementData.isValid) {
-      const data = AutoFormProcessDynamic.ProcessingDataToObjectDynamic(
-        this._returnData
-      );
+      const data = AutoFormProcess.ProcessingDataToObject(this._returnData);
 
       if (this.dynamicParentObjClassCode) {
         data[this.dynamicParentObjClassCode + 'Code'] =
@@ -137,7 +136,7 @@ export class CreateComponent implements OnInit {
   //#region Data
 
   private _loadObjFields() {
-    return this._dynamicService
+    return this._fieldsService
       .getListObjectField('seqNum', 'asc', this.dynamicObjClassCode, '', '')
       .pipe(
         tap((rs) => {
@@ -230,12 +229,19 @@ export class CreateComponent implements OnInit {
   }
 
   filterNotInputFields() {
-    this._returnData = AutoFormProcessDynamic.FormatToShowing(
+    this._returnData = AutoFormProcess.FormatToShowing(
       this.showingData,
       this.isCreatePage,
       this.dynamicObjFields,
       []
     );
+  }
+
+  getObjClassName() {
+    const objClass = this._basicService?.listObjClass?.find(
+      (item) => item.code === this.dynamicObjClassCode
+    );
+    return objClass?.name;
   }
 
   //#endregion
