@@ -354,10 +354,10 @@ export class CreateComponent implements OnInit {
                     "origin": r.reportType == '1' ? data.origin.toString() : '',
                     "originNew": this.origins.find(origin => origin.origin === data.origin),
                     "forecastId": data.forecastId,
-                    "forecast": { id: data.forecastId },
+                    "forecast": data.forecastId ? { id: data.forecastId } : undefined,
                     "growthRate": data.growthRate,
                     "growthRateUnitId": data.growthRateUnitId,
-                    "growthRateUnit": { id: data.growthRateUnitId },
+                    "growthRateUnit": data.growthRateUnitId ? { id: data.growthRateUnitId } : undefined,
                 }
                 
                 this.isLoading = true;
@@ -403,8 +403,8 @@ export class CreateComponent implements OnInit {
                 data['report'] = this.reports.find(x => x.reportId == data.reportId);
                 data['yearNew'] = this.years.find(year => year.year === data.year);
                 data['originNew'] = this.origins.find(origin => origin.origin === data.origin);
-                data['forecast'] = { id: data.forecastId } as any;
-                data['growthRateUnit'] = { id: data.growthRateUnitId } as any;
+                data['forecast'] = data.forecastId ? { id: data.forecastId } as any : undefined;
+                data['growthRateUnit'] = data.growthRateUnitId ? { id: data.growthRateUnitId } as any : undefined;
                 
                 const result = <ApiReturnModel>await this.planService.update(data).toPromise();
                 if (result.code == 0) {
