@@ -348,7 +348,7 @@ export class LayerListService {
 
   // #table
   public createTableObj(data:any){
-    const url = this.dynamicApiUrl.concat(LayerConstant.LAYER_CREATE_TABLE_V2).concat('/generate');
+    const url = this.dynamicApiUrl.concat(LayerConstant.LAYER_CREATE_TABLE_V2);
     return this.http.post(url, data);
   }
   public standardizeTable(data:any){
