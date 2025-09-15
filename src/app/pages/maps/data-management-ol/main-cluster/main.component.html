@@ -10,13 +10,13 @@
       (onClosePopupLog)="handleClosePopupLog($event)"
       (onMoveToCoordinates)="handleZoomToFeatureByCoordinates($event)"
     ></popup-data>
-    <popup-data-dynamic
+    <!-- <popup-data-dynamic
       [position]="'top-right'"
       [inputListLayers]="listLayers"
       (onClose)="handleClosePopupData()"
       (onDeleteFeature)="handleDeleteFeature($event)"
       (onUpdateFeature)="handleOpenPopupUpdateFeature($event)"
-    ></popup-data-dynamic>
+    ></popup-data-dynamic> -->
     <popup-editor
       [position]="'top-right'"
       [listFieldType]="listFieldType"
@@ -24,12 +24,12 @@
       (onSave)="handleSavePopupUpdate($event)"
       (onClose)="handleClosePopupUpdate()"
     ></popup-editor>
-    <popup-editor-dynamic
+    <!-- <popup-editor-dynamic
       [position]="'top-right'"
       (onSubmit)="handleSubmitPopupCreate($event)"
       (onSave)="handleSavePopupUpdate($event)"
       (onClose)="handleClosePopupUpdate()"
-    ></popup-editor-dynamic>
+    ></popup-editor-dynamic> -->
     <popup-summary
       [position]="'top-right'"
       (onSubmit)="handleSubmitPopupCreate($event)"

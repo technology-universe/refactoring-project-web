@@ -36,6 +36,14 @@ export const LayerConstant = {
     ENTERPRISE_POST_UPDATE_BY_ID: '{extraCode}/{extraSubCode}/{id}',
     ENTERPRISE_POST_UPDATE_LIST_STATUS: '{extraCode}/{extraSubCode}',
 
+    LIST_PAGING_OBJECT_FIELD:
+        'ObjField/listpaging?sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}&pageIndex={pageIndex}&pageSize={pageSize}&objClassCode={objClassCode}&objClassSubCode={objClassSubCode}&funcModuleCodes={funcModuleCodes}',
+    LIST_PAGING_OBJECT_FIELD_BY_CODE:
+        'ObjField/byCode?sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}&pageIndex={pageIndex}&pageSize={pageSize}&objClassCode={objClassCode}&objClassSubCode={objClassSubCode}&funcModuleCodes={funcModuleCodes}&level={level}',
+    LIST_OBJECT_FIELD:
+        'ObjField?sortBy={sortBy}&sortOrder={sortOrder}&objClassCode={objClassCode}&objClassSubCode={objClassSubCode}&funcModuleCodes={funcModuleCodes}',
+    CRUD_OBJECT_FIELD: 'ObjField',
+
     LAYER_GET_ALL_FIELDS: 'objField',
     LAYER_GET_FIELDS: 'objField?objClassCode={layer_code}&objClassSubCode={layer_subCode}&sortOrder=asc&sortBy=seqNum',
     LAYER_GET_FIELDS_OF_CODE: 'objField/of/{layer_code}?sortOrder=asc&sortBy=seqNum',

@@ -271,17 +271,17 @@ export class PlanTargetCreateComponent implements OnInit {
 					"order": "1000",
 
 					"valueUnitId": data.valueUnitId,
-					"valueUnit": { id: data.valueUnitId },
+					"valueUnit": data.valueUnitId ? { id: data.valueUnitId } : undefined,
 					"valueTarget": data.valueTarget,
 					"valueForecast": data.valueForecast,
 
 					"amountUnitId": data.amountUnitId,
-					"amountUnit": { id: data.amountUnitId },
+					"amountUnit": data.amountUnitId ? { id: data.amountUnitId } : undefined,
 					"amountTarget": data.amountTarget,
 					"amountForecast": data.amountForecast,
 
 					"iconId": data.iconId,
-					"icon": { id: data.iconId },
+					"icon": data.iconId ? { id: data.iconId } : undefined,
 					"parentId": data.parentId
 				}
 
@@ -302,9 +302,9 @@ export class PlanTargetCreateComponent implements OnInit {
 				// Cập nhật
 				try {
 					data.reportId = null;
-					data['valueUnit'] = { id: data.valueUnitId } as any;
-					data['amountUnit'] = { id: data.amountUnitId } as any;
-					data['icon'] = { id: data.iconId } as any;
+					data['valueUnit'] = data.valueUnitId ? { id: data.valueUnitId } as any : undefined;
+					data['amountUnit'] = data.amountUnitId ? { id: data.amountUnitId } as any : undefined;
+					data['icon'] = data.iconId ? { id: data.iconId } as any : undefined;
 
 					this.planTargetService.update(data).subscribe(rs => {
 						let result = rs as ApiReturnModel;

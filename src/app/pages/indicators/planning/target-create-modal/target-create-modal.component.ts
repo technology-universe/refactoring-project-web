@@ -273,13 +273,13 @@ export class TargetCreateModalComponent implements OnInit {
     data.name = data.name.trim().replace(/ +(?= )/g, '');
     data.parentId = data.parentId == '' ? null : data.parentId;
     data.iconId = data.iconId == '' ? null : data.iconId;
-    data.icon = { id: data.iconId } as any;
+    data.icon = data.iconId ? { id: data.iconId } as any : undefined;
     data.valueUnitId = data.valueUnitId == '' ? null : data.valueUnitId;
-    data.valueUnit = { id: data.valueUnitId } as any;
+    data.valueUnit = data.valueUnitId ? { id: data.valueUnitId } as any : undefined;
     data.amountUnitId = data.amountUnitId == '' ? null : data.amountUnitId;
-    data.amountUnit = { id: data.amountUnitId } as any;
+    data.amountUnit = data.amountUnitId ? { id: data.amountUnitId } as any : undefined;
     data.planId = this.planId;
-    data.plan = { id: this.planId } as any;
+    data.plan = this.planId ? { id: this.planId } as any : undefined;
     data.type = '2';
 
     if (!data.name || data.name == '') {
@@ -333,12 +333,12 @@ export class TargetCreateModalComponent implements OnInit {
           order: this.order.value ?? new Date().getTime().toString(),
 
           valueUnitId: data.valueUnitId,
-          valueUnit: { id: data.valueUnitId },
+          valueUnit: data.valueUnitId ? { id: data.valueUnitId } : undefined,
           valueTarget: data.valueTarget,
           valueForecast: data.valueForecast,
 
           amountUnitId: data.amountUnitId,
-          amountUnit: { id: data.amountUnitId },
+          amountUnit: data.amountUnitId ? { id: data.amountUnitId } : undefined,
           amountTarget: data.amountTarget,
           amountForecast: data.amountForecast,
 
@@ -357,7 +357,7 @@ export class TargetCreateModalComponent implements OnInit {
           let planTargetId = result.data.id;
           const reqObjectData = {
             planId: this.planId,
-            plan: { id: this.planId },
+            plan: this.planId ? { id: this.planId } : undefined,
             planTargetId: planTargetId,
             planTarget: result.data,
             type: data.type,
@@ -367,12 +367,12 @@ export class TargetCreateModalComponent implements OnInit {
             order: this.order.value ?? new Date().getTime().toString(),
 
             valueUnitId: data.valueUnitId,
-            valueUnit: { id: data.valueUnitId },
+            valueUnit: data.valueUnitId ? { id: data.valueUnitId } : undefined,
             valueTarget: data.valueTarget,
             valueForecast: data.valueForecast,
 
             amountUnitId: data.amountUnitId,
-            amountUnit: { id: data.amountUnitId },
+            amountUnit: data.amountUnitId ? { id: data.amountUnitId } : undefined,
             amountTarget: data.amountTarget,
             amountForecast: data.amountForecast,
 

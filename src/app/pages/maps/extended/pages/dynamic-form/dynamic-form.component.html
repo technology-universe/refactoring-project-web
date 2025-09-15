@@ -116,7 +116,7 @@
                           checkPermission(dynamicObjClass, _permissionViewType)
                         "
                         title="{{ 'global_detail' | translate }}"
-                        (click)="handleGoToDetailPage(data.Id)"
+                        (click)="handleGoToDetailPage(data.id)"
                       >
                         <span class="mdi mdi-eye text-success"></span>
                       </button>
@@ -129,7 +129,7 @@
                           )
                         "
                         title="{{ 'global_edit' | translate }}"
-                        (click)="handleGoToEditPage(data.Id)"
+                        (click)="handleGoToEditPage(data.id)"
                       >
                         <span class="mdi mdi-pencil text-primary"></span>
                       </button>
@@ -142,7 +142,7 @@
                           )
                         "
                         title="{{ 'global_delete' | translate }}"
-                        (click)="handleOpenDeleteModal(data.Id)"
+                        (click)="handleOpenDeleteModal(data.id)"
                       >
                         <span class="mdi mdi-delete text-danger"></span>
                       </button>

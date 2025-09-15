@@ -6,7 +6,7 @@ import { DetailComponent } from './detail/detail.component';
 import { CreateComponent } from './create/create.component';
 import { SharedModule } from '@app/shared/shared.module';
 import { ReusedModule } from '@app/reused/reused.module';
-import { AutoFormDynamicModule } from '@app/reused/auto-form-dynamic/auto-form.module';
+import { AutoFormModule } from '@app/reused/auto-form/auto-form.module';
 
 @NgModule({
   declarations: [DynamicFormComponent, DetailComponent, CreateComponent],
@@ -15,7 +15,7 @@ import { AutoFormDynamicModule } from '@app/reused/auto-form-dynamic/auto-form.m
     DynamicFormRoutingModule,
     SharedModule,
     ReusedModule,
-    AutoFormDynamicModule,
+    AutoFormModule,
   ],
 })
 export class DynamicFormModule {}

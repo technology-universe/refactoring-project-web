@@ -403,12 +403,12 @@ export class ValueTargetComponent implements OnInit {
                 "timeId": this.timeDetail.id,
                 "time": this.timeDetail,
                 "planForecastId": this.planDetail.forecastId == '' ? null : this.planDetail.forecastId,
-                "planForecast": { id: this.planDetail.forecastId },
+                "planForecast": this.planDetail.forecastId ? { id: this.planDetail.forecastId } : undefined,
 
                 "amountUnitId": amountUnitId,
-                "amountUnit": { id: amountUnitId },
+                "amountUnit": amountUnitId ? { id: amountUnitId } : undefined,
                 "valueUnitId": valueUnitId,
-                "valueUnit": { id: valueUnitId },
+                "valueUnit": valueUnitId ? { id: valueUnitId } : undefined,
 
                 "amount": amount,
                 "value": value,

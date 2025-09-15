@@ -335,7 +335,7 @@ export class CreateComponent implements OnInit {
                 if (q1 || q2 || q3 || q4) {
                     const reqObjectForecast = {
                         "planId": this.planId,
-                        "plan": { id: this.planId },
+                        "plan": this.planId ? { id: this.planId } : undefined,
                         "value": null,
                         "q1": q1,
                         "q2": q2,
@@ -367,10 +367,10 @@ export class CreateComponent implements OnInit {
                     "origin": r.reportType == '1' && data.type == '2' ? data.origin : '',
                     "originNew": this.origins.find(origin => origin.origin === data.origin),
                     "forecastId": data.forecastId,
-                    "forecast": { id: data.forecastId },
+                    "forecast": data.forecastId ? { id: data.forecastId } : undefined,
                     "growthRate": data.growthRate,
                     "growthRateUnitId": data.growthRateUnitId,
-                    "growthRateUnit": { id: data.growthRateUnitId },
+                    "growthRateUnit": data.growthRateUnitId ? { id: data.growthRateUnitId } : undefined,
                 }
                 
                 this.isLoading = true;
@@ -412,7 +412,7 @@ export class CreateComponent implements OnInit {
                 if(isCreateForecast) {
                         const reqObjectForecast = {
                         "planId": this.planId,
-                        "plan": { id: this.planId },
+                        "plan": this.planId ? { id: this.planId } : undefined,
                         "value": null,
                         "q1": q1,
                         "q2": q2,
@@ -431,8 +431,8 @@ export class CreateComponent implements OnInit {
                 }
 
                 data.reportId = null;
-                data.forecast= { id: data.forecastId } as any;
-                data.growthRateUnit= { id: data.growthRateUnitId } as any;
+                data.forecast= data.forecastId ? { id: data.forecastId } as any : undefined;
+                data.growthRateUnit= data.growthRateUnitId ? { id: data.growthRateUnitId } as any : undefined;
                 data['originNew']= this.origins.find(origin => origin.origin === data.origin) as any;
                 data['yearNew']= this.years.find(year => year.year === data.year) as any;
                 
