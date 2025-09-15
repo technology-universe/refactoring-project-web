@@ -90,6 +90,7 @@ import { MapClusterService } from '@app/core/map/services/map.cluster.service';
 import WMTSCapabilities from 'ol/format/WMTSCapabilities';
 import * as turf from '@turf/turf';
 import { ParamService } from '@app/core/services/system/param.service';
+import { AutoFormProcess } from '@app/core/lib/auto-form-process';
 
 @Component({
   selector: 'app-main',
@@ -1742,7 +1743,7 @@ export class MainClusterComponent implements AfterViewInit {
 
   handleSubmitPopupCreate($event) {
     const data = $event;
-    const obj = this._dataProcessingForActionObj(data);
+    const obj = AutoFormProcess.ProcessingDataToObject(data);
     obj['baseEntId'] = this.state?.data?.baseEntId;
 
     const shape = this._coordinateData?.shape;
@@ -1780,7 +1781,7 @@ export class MainClusterComponent implements AfterViewInit {
 
   handleSavePopupUpdate($event) {
     const data = $event.data;
-    const obj = this._dataProcessingForActionObj(data) as any;
+    const obj = AutoFormProcess.ProcessingDataToObject(data) as any;
 
     const shape = obj?.shape ?? obj?.Shape;
     const shapeType =
@@ -3156,68 +3157,6 @@ export class MainClusterComponent implements AfterViewInit {
     this._drawMeasurePolygon?.setActive(isActive);
     this._modifyMeasurePolygon?.setActive(isActive);
     this._snapMeasurePolygon?.setActive(isActive);
-  }
-
-  private _dataProcessingForActionObj(data) {
-    let obj = {};
-    for (const [key, value] of Object.entries(data)) {
-      let _keyLowerCase = key?.toLowerCase();
-      let _value = value as any;
-      if (_value.componentUi == 'Combobox(SingleChoice)') {
-        if (_value.value) {
-          obj[key] = {
-            code: _value.value,
-            ..._value.object,
-          };
-        } else {
-          obj[key] = null;
-        }
-      } else if (
-        _value.type == 'ArrayObjType' &&
-        _value.componentUi == 'Combobox(MultiChoice)'
-      ) {
-        if (_value.objects) {
-          obj[key] = _value.objects;
-        } else if (_value.value) {
-          let stringArr = _value.value as string[];
-          let arr = [];
-          for (let i of stringArr) {
-            arr.push({
-              code: i,
-            });
-          }
-          obj[key] = arr;
-        } else {
-          obj[key] = null;
-        }
-      } else if (_value.type == 'string' && _value.componentUi == 'InputText') {
-        obj[key] = Basic.trimAndRemoveDoubleSpace(_value.value);
-      } else if (_value.type == 'DateTime') {
-        obj[key] = Basic.DateTimeLocalToDateTime(_value.value);
-      } else {
-        obj[key] = _value.value;
-      }
-      //edit coordinates/district/ward
-      if (_keyLowerCase === 'shape') {
-        obj[key] = _value;
-      }
-      // if (_keyLowerCase === 'district') {
-      //   obj[key] = {
-      //     code: _value.value ?? _value.code,
-      //   };
-      // }
-      if (_keyLowerCase === 'ward') {
-        obj[key] = {
-          code: _value.value ?? _value.code,
-        };
-      }
-      //applied fields
-      if (_keyLowerCase === 'appliedfields') {
-        obj[key] = _value;
-      }
-    }
-
-    return obj;
   }
 
   private _publishAddingSuccess() {

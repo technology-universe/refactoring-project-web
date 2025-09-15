@@ -503,7 +503,7 @@ export class CreateComponent implements OnInit {
     const code = event.code;
     if (event.type === ModelType.Dynamic) {
       this.actionFormGroup.get('dataSourceCode').setValue(code);
-      this.actionFormGroup.get('dataSourceApi').setValue(`api/doit-api-dynamic/v1/DynamicObj?ObjClassCode=${code}`);
+      this.actionFormGroup.get('dataSourceApi').setValue(`api/doit-api-dynamic/v1/DynamicObj/${code}`);
     } else {
       this.actionFormGroup.get('dataSourceCode').setValue(code);
       this.actionFormGroup.get('dataSourceApi').setValue(`{ReportApiURL}/objField/byCode?classCode=${code}&sortBy=name&level=1`);

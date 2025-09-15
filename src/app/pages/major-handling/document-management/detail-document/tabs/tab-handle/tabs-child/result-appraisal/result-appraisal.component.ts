@@ -384,9 +384,7 @@ export class ResultAppraisalComponent implements OnInit {
       coordinates: this.addingFeatureData
     }
     if (this.selectedLayer.shapeType === "Point") {
-      obj['ward'] = {
-        code: this.addingFeatureDistWard.ward.code,
-      }
+      obj['ward'] = this.addingFeatureDistWard.ward
     }
 
     this.mapService.addFeatureToLayer(this.layerCode, this.layerSubCode, obj).subscribe(rs => {
