@@ -1607,9 +1607,7 @@ export class MainComponent implements AfterViewInit {
       // obj['district'] = {
       //   code: this.addingFeatureDistWardCoord.district.code,
       // }
-      obj['ward'] = {
-        code: this.addingFeatureDistWardCoord?.ward?.code,
-      }
+      obj['ward'] = this.addingFeatureDistWardCoord?.ward
     }
     try {
       this._mapService.addZoningFeatureToLayer(this.selectedLayerToEditor.code, this.selectedLayerToEditor.subCode, obj).subscribe(rs => {
