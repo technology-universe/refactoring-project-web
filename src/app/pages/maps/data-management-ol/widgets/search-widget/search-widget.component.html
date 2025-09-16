@@ -390,6 +390,7 @@
   </div>
   <div class="card-footer text-right">
     <button
+      *ngIf="userFeature?.datahistorybutton"
       class="btn btn-light"
       (click)="handleOpenPopupLog($event)"
       title="Lịch sử thay đổi"

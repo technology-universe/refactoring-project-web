@@ -42,6 +42,7 @@ export class AuthGuard
     const isLogin = this.authService.isLoginUser();
     if (!isLogin) return this.isAuth();
     await this._getParamByCondition();
+    await this._getFeatureParamByCondition();
     return await super.canActivate(route, state);
   }
 
@@ -62,6 +63,7 @@ export class AuthGuard
     const isLogin = this.authService.isLoginUser();
     if (!isLogin) return this.isAuth();
     await this._getParamByCondition();
+    await this._getFeatureParamByCondition();
     return await super.canActivateChild(childRoute, state);
   }
 
@@ -101,6 +103,25 @@ export class AuthGuard
       CacheAll.setCookie(CacheConst.PROVINCE_ID, value.provinceId, 0);
       CacheAll.setCookie(CacheConst.USER_AREA, data.value, 0);
       CacheAll.setCookie(CacheConst.BOUNDARY_PARAMS, data.value, 0);
+    }
+  }
+
+  private async _getFeatureParamByCondition() {
+    try {
+      JSON.parse(CacheAll.getCookie(CacheConst.USER_FEATURE));
+    } catch (error) {
+      const domainId = CacheAll.getCookie(CacheConst.DOMAIN_ID);
+      const promise = await this._paramService
+        .getByCondition({
+          code: 'THAMSO_TINH',
+          catParameterCode: 'THAMSO_TINH',
+          domainId: domainId,
+        })
+        .toPromise();
+      const res = promise as ApiReturnModel;
+      if (res.code !== 0) return;
+      const data = res.data as ParamModel;
+      CacheAll.setCookie(CacheConst.USER_FEATURE, data.value, 0);
     }
   }
 }
