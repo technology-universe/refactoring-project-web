@@ -352,7 +352,7 @@ export class CreateComponent implements OnInit {
                 },
                 "promulgateDate": data.promulgateDate ? data.promulgateDate : null,
                 "effectDate": data.effectDate ? data.effectDate : null,
-                "scope": this.selectedDocumentScope,
+                "scope": this.selectedDocumentScope.data,
                 "legalDocType": {
                     id: legalDocType ? legalDocType.id : null
                 },
