@@ -35,6 +35,7 @@ import { ObjTypeModel } from '@app/shared/models/main.model';
 import { PopupLogRightComponent } from './popup-log-right/popup-log-right.component';
 import { LogService } from '@app/core/services/basic/log.service';
 import { PopupService } from '../../shared/services/popup.service';
+import { getUserFeature } from '@app/core/utils/user-params.util';
 
 @Component({
   selector: 'search-widget',
@@ -158,6 +159,8 @@ export class SearchWidgetComponent implements OnInit {
   _data: any = {};
   _currentLayerFields: LayerFieldsModel[] = [];
   private subscription!: Subscription;
+
+  userFeature = getUserFeature();
 
   //#endregion
 

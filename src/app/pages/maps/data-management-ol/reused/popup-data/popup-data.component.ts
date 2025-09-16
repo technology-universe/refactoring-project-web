@@ -40,6 +40,7 @@ import { PopupLogComponent } from '../../shared/components/popup-log/popup-log.c
 import { PopupLogLeftComponent } from './popup-log-left/popup-log-left.component';
 import { PopupService } from '../../shared/services/popup.service';
 import { Subscription } from 'rxjs';
+import { getUserFeature } from '@app/core/utils/user-params.util';
 
 @Component({
   selector: 'popup-data',
@@ -130,6 +131,8 @@ export class PopupDataComponent implements OnInit {
 
   private subscription!: Subscription;
 
+  userFeature = getUserFeature();
+
   //#endregion
 
   //#region Constructor
@@ -192,8 +195,8 @@ export class PopupDataComponent implements OnInit {
   handleTogglePopupSize(size: string) {
     this._popupSize = size;
     if (this._popupSize === this.POPUP_SIZE.LG) {
-      this.popupService.closePopup("popup-log-right");
-      this.popupService.closePopup("popup-log-left");
+      this.popupService.closePopup('popup-log-right');
+      this.popupService.closePopup('popup-log-left');
     }
   }
 
@@ -725,40 +728,38 @@ export class PopupDataComponent implements OnInit {
   }
 
   isShowCertificateLogButton(currentLayer: LayerListModel) {
-    return (
-      [
-        'ElectricalConsulting',
-        'ChemicalEnt',
-        'CraftWineProEnt',
-        'Elec3MWEnt',
-        'ElecDistriEnt',
-        'ElectricityUnderRetailEnt',
-        'FDIOrganization',
-        'FoodCompany',
-        'FoodProTraEstabt',
-        'GasDepot',
-        'GasEnt',
-        'GasStation',
-        'GasStore',
-        'IndExplosivesEnt',
-        'IndustryWineProEnt',
-        'MinimartCVS',
-        'MultiLevelSaleEnt',
-        'PetrolEnts',
-        'PetrolStation',
-        'RepOffice',
-        'RetailEstabEcoOrgFIC',
-        'RetailProd',
-        'RetailStore',
-        'Supermarket',
-        'SupportIndProdEnt',
-        'TobaccoProduceEnt',
-        'TobaccoWhlsRetailer',
-        'TobaccoWhlsRetailer',
-        'WineEnt',
-        'WineEnt',
-      ].includes(currentLayer?.code)
-    );
+    return [
+      'ElectricalConsulting',
+      'ChemicalEnt',
+      'CraftWineProEnt',
+      'Elec3MWEnt',
+      'ElecDistriEnt',
+      'ElectricityUnderRetailEnt',
+      'FDIOrganization',
+      'FoodCompany',
+      'FoodProTraEstabt',
+      'GasDepot',
+      'GasEnt',
+      'GasStation',
+      'GasStore',
+      'IndExplosivesEnt',
+      'IndustryWineProEnt',
+      'MinimartCVS',
+      'MultiLevelSaleEnt',
+      'PetrolEnts',
+      'PetrolStation',
+      'RepOffice',
+      'RetailEstabEcoOrgFIC',
+      'RetailProd',
+      'RetailStore',
+      'Supermarket',
+      'SupportIndProdEnt',
+      'TobaccoProduceEnt',
+      'TobaccoWhlsRetailer',
+      'TobaccoWhlsRetailer',
+      'WineEnt',
+      'WineEnt',
+    ].includes(currentLayer?.code);
   }
 
   //#endregion

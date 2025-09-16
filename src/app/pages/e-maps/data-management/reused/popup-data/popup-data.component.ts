@@ -59,8 +59,8 @@ export class PopupDataComponent implements OnInit {
   @ViewChild(PopupExtendComponent) _popupExtend: PopupExtendComponent;
   @ViewChild(ConfirmModalComponent) deleteModal;
   @ViewChild(LinkTableMngComponent) _linkTableModal: LinkTableMngComponent;
-    @ViewChild(ViewAttachFileModalComponent)
-    _viewAttachFileModal: ViewAttachFileModalComponent;
+  @ViewChild(ViewAttachFileModalComponent)
+  _viewAttachFileModal: ViewAttachFileModalComponent;
 
   @Input() position: string;
   @Input() set inputListLayers(v: LayerListModel[]) {

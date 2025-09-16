@@ -8,3 +8,11 @@ export const getUserArea = () => {
     return;
   }
 };
+
+export const getUserFeature = () => {
+  try {
+    return JSON.parse(CacheAll.getCookie(CacheConst.USER_FEATURE));
+  } catch (error) {
+    return;
+  }
+};

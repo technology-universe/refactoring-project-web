@@ -636,6 +636,7 @@
   <div class="card-footer text-right" [hidden]="_isMinimizePopup">
     <div class="btn-action-group">
       <button
+        *ngIf="userFeature?.datahistorybutton"
         class="btn-action-popup text-info"
         (click)="handleOpenPopupLogLeft(currentLayer)"
         title="Lịch sử thay đổi"

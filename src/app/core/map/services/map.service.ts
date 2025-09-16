@@ -43,7 +43,7 @@ import ResizeObserver from 'node_modules/resize-observer-polyfill';
 import { GlobalVariables } from '@app/core/constant/global-variables';
 import { CacheConst } from '@app/core/constant/AnyConstant';
 import { CacheAll } from '@app/core/lib/cache';
-import { getUserArea } from '@app/core/utils/user-area.util';
+import { getUserArea } from '@app/core/utils/user-params.util';
 
 @Injectable({
   providedIn: 'root',
