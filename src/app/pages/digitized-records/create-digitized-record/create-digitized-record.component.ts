@@ -1,21 +1,22 @@
 import { Component, OnInit, ViewChild } from '@angular/core';
-import { ActivatedRoute, Router } from '@angular/router';
+import { ActivatedRoute } from '@angular/router';
 import { AuthService } from '@app/core/services/auth/auth.service';
 import { SelectboxWSearchComponent } from '@app/reused/selectbox-w-search/selectbox-w-search.component';
 import { ApiReturnModel } from '@app/shared/models/global.model';
 import { TranslateService } from '@ngx-translate/core';
 import { ToastrService } from 'ngx-toastr';
 import { ModalChangeUrlComponent } from '../reused/modal-change-url/modal-change-url.component';
-import { DataOld, department } from '../share/modal/model';
 import { ServiceDigitizedRecordsService } from '../share/service/service-digitized-records.service';
 import { LayerListService } from '@app/core/services/layerlist/layerlist.service';
 import { BaseEntModel, ObjectFieldModel } from '@app/shared/models/main.model';
-import { PopupConfig } from '@app/reused/shared/config/popup.config';
 import { AutoFormProcess } from '@app/core/lib/auto-form-process';
 import { PerfectScrollbarConfigInterface } from 'ngx-perfect-scrollbar';
 import { BasicService } from '@app/core/services/basic/basic.service';
 import { FilesUploadModelV2 } from '@app/reused/shared/models/reused.model';
 import { MainService } from '@app/core/services/main/main.service';
+import { ObjectFieldShowType } from '@app/shared/enums/object-field-show-type.enum';
+import { tap } from 'rxjs/operators';
+import { forkJoin } from 'rxjs';
 
 @Component({
   selector: 'app-create-digitized-record',
@@ -38,9 +39,6 @@ export class CreateDigitizedRecordComponent implements OnInit {
 
   //#region Variable
 
-  private _notShowingEditorFields: string[] =
-    PopupConfig.notShowingEditorDigitizedRecordFields;
-
   scrollbarConfig: PerfectScrollbarConfigInterface = { suppressScrollX: false };
   showingData: any;
   _returnData: object = {};
@@ -50,13 +48,14 @@ export class CreateDigitizedRecordComponent implements OnInit {
   file: FilesUploadModelV2;
   fileUrl: string;
   fileTemp: File;
-  fileUploadName: string = "";  // name file chosed
+  fileUploadName: string = ''; // name file chosed
 
   // format lớp + doanh nghiệp được chọn
   objClassCode: string = '';
+  objClass: any;
   businessCode: string = '';
   baseEnt: BaseEntModel;
-  
+
   searchKey: string = '';
 
   selectboxTitle: string = 'search-widget-selectbox_title-department';
@@ -77,12 +76,12 @@ export class CreateDigitizedRecordComponent implements OnInit {
     private _translateService: TranslateService,
     private _layerListService: LayerListService,
     private _basicService: BasicService,
-    private activatedRoute: ActivatedRoute,
+    private activatedRoute: ActivatedRoute
   ) {
-    this.activatedRoute.queryParams.subscribe(data => {
-      this.objClassCode= data.objClassCode ? data.objClassCode : '';
-      this.businessCode= data.businessCode ? data.businessCode : '';
-    })
+    this.activatedRoute.queryParams.subscribe((data) => {
+      this.objClassCode = data.objClassCode ? data.objClassCode : '';
+      this.businessCode = data.businessCode ? data.businessCode : '';
+    });
   }
 
   //#endregion
@@ -93,36 +92,23 @@ export class CreateDigitizedRecordComponent implements OnInit {
     // file
     this.fileTemp = null;
     this.fileUploadName = '';
-    this._loadListObjField();
+    forkJoin(
+      [
+        this._loadListObjField(),
+        this._loadObjClass(),
+        this._loadBaseEnt(),
+      ].filter(Boolean)
+    ).subscribe(() => {
+      this.showingData = {
+        business: this.baseEnt,
+        objClass: this.objClass,
+      };
+      this.filterNotInputFields();
+    });
   }
 
   //#endregion
 
-  //#region Data
-  private loadListBaseEnt() {
-    this._mainService
-      .getListBaseEnt(this.objClassCode ?? '', '')
-      .subscribe(
-        (rs) => {
-          let result = rs as ApiReturnModel;
-          if (result.code == 0) {
-            let listBaseEnt = result.data;
-
-            this.baseEnt = listBaseEnt.find(
-              (baseEnt) => baseEnt.code === this.businessCode
-            );
-            this.filterNotInputFields();
-          } else {
-            if (!this._authService.checkInvalidResponse(result))
-              this._toastService.error(result.message);
-          }
-        },
-        (error) => {
-          this._toastService.error(error.message);
-        }
-      );
-  }
-  //#endregion
   //#region Event
 
   handleBack() {
@@ -131,21 +117,50 @@ export class CreateDigitizedRecordComponent implements OnInit {
 
   handleSubmit() {
     let check = true;
-    let requirementData = AutoFormProcess.checkDataRequirement(this._returnData);
-    if(this.fileUrl && (!this.fileAttach || this.fileAttach.trim() == "")){
+    let requirementData = AutoFormProcess.checkDataRequirement(
+      this._returnData
+    );
+    if (this.fileUrl && (!this.fileAttach || this.fileAttach.trim() == '')) {
       check = false;
     }
     if (requirementData.isValid && check) {
-      this.handleCreate();
+      if (this.fileTemp) {
+        this._serviceDigitizedRecordsService
+          .uploadFile(this.fileTemp)
+          .subscribe(
+            (rs) => {
+              let result = rs as ApiReturnModel;
+              if (result.code == 0) {
+                this.file = result.data[0];
+                this.fileUrl = this.file.downloadFileURI;
+                let data = this.getFormData();
+                this._create(data);
+              } else {
+                if (!this._authService.checkInvalidResponse(result))
+                  this._toastService.error(result.message);
+              }
+            },
+            (error) => {
+              this._toastService.error(error.message);
+            }
+          );
+      } else {
+        let data = this.getFormData();
+        this._create(data);
+      }
     } else {
-      if(!check){
+      if (!check) {
         this._toastService.error(
           this._translateService
             .instant('popup-editor-error_required')
             .replace('{fields}', 'Tên file đính kèm')
         );
       }
-      AutoFormProcess.showFieldErrors(requirementData, this._toastService, this._translateService);
+      AutoFormProcess.showFieldErrors(
+        requirementData,
+        this._toastService,
+        this._translateService
+      );
     }
   }
 
@@ -168,50 +183,46 @@ export class CreateDigitizedRecordComponent implements OnInit {
 
   //#region Data
 
-  private _loadListObjField() {
-    this._layerListService.getLayerFields('PBOldDocFile', '').subscribe(
-      (rs) => {
-        let result = rs as ApiReturnModel;
-        if (result.code == 0) {
-          this.listObjField = result.data;
-          this.listObjField = this.listObjField.filter(
-            (objField) =>
-              !this._notShowingEditorFields?.includes(
-                objField?.code?.toLowerCase()
-              )
-          );
-          this.loadListBaseEnt()
-        } else {
-          if (!this._authService.checkInvalidResponse(result))
-            this._toastService.error(result.message);
-        }
-      },
-      (error) => {
-        this._toastService.error(error.message);
-      }
+  private _loadBaseEnt() {
+    if (!this.businessCode) return;
+    return this._mainService.getBaseEntByBusinessCode(this.businessCode).pipe(
+      tap((response: ApiReturnModel) => {
+        this.baseEnt = response.data as any;
+      })
     );
   }
 
-  private handleCreate(){
-    if(this.fileTemp){
-      this._serviceDigitizedRecordsService.uploadFile(this.fileTemp).subscribe(rs => {
-        let result = rs as ApiReturnModel;
-        if (result.code == 0) {
-          this.file = result.data[0];
-          this.fileUrl = this.file.downloadFileURI;
-          let data = this.getFormData();
-          this._create(data);
-        } else {
-          if (!this._authService.checkInvalidResponse(result)) this._toastService.error(result.message);
+  private _loadObjClass() {
+    if (!this.objClassCode) return;
+    return this._mainService
+      .getObjClassByCodeAndSubCode(this.objClassCode, '')
+      .pipe(
+        tap((response: ApiReturnModel) => {
+          this.objClass = response.data?.[0] as any;
+        })
+      );
+  }
+
+  private _loadListObjField() {
+    return this._layerListService.getLayerFields('PBOldDocFile', '').pipe(
+      tap(
+        (rs) => {
+          let result = rs as ApiReturnModel;
+          if (result.code == 0) {
+            this.listObjField = result.data;
+            this.listObjField = this.listObjField.filter(
+              (objField) => objField?.[ObjectFieldShowType.Create]
+            );
+          } else {
+            if (!this._authService.checkInvalidResponse(result))
+              this._toastService.error(result.message);
+          }
+        },
+        (error) => {
+          this._toastService.error(error.message);
         }
-      }, error => {
-        this._toastService.error(error.message);
-      })
-    }else{
-      let data = this.getFormData();
-      this._create(data);
-    }
-    
+      )
+    );
   }
 
   private _create(data) {
@@ -243,24 +254,18 @@ export class CreateDigitizedRecordComponent implements OnInit {
   }
 
   filterNotInputFields() {
-    this.showingData = {
-      business:this.baseEnt,
-      objClass:{
-        code: this.objClassCode
-      }
-    }
     this._returnData = AutoFormProcess.FormatToShowing(
       this.showingData,
       false,
       this.listObjField,
-      this._notShowingEditorFields,
+      [],
       true
     );
   }
 
   getFormData() {
     const data = AutoFormProcess.ProcessingDataToObject(this._returnData);
-    data['Business'] = this._returnData['Business']?.object ?? this.baseEnt ;
+    data['Business'] = this._returnData['Business']?.object ?? this.baseEnt;
     data['FileName'] = this.fileAttach; //+ this.file?.name?.slice(this.file.name.lastIndexOf('.')).toLowerCase();
     data['FileURL'] = this.fileUrl;
     data['FileSize'] = this.file?.fileSize?.toString() ?? null;

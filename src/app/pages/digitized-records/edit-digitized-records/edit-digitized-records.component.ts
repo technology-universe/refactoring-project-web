@@ -15,6 +15,7 @@ import { AutoFormProcess } from '@app/core/lib/auto-form-process';
 import { PerfectScrollbarConfigInterface } from 'ngx-perfect-scrollbar';
 import { BasicService } from '@app/core/services/basic/basic.service';
 import { FilesUploadModelV2 } from '@app/reused/shared/models/reused.model';
+import { ObjectFieldShowType } from '@app/shared/enums/object-field-show-type.enum';
 
 @Component({
   selector: 'edit-digitized-records',
@@ -50,7 +51,7 @@ export class EditDigitizedRecordsComponent implements OnInit {
   fileUrl: string;
   dataId: string;
   fileTemp: File;
-  fileUploadName: string;  // name file chosed
+  fileUploadName: string; // name file chosed
 
   searchKey: string = '';
 
@@ -99,21 +100,27 @@ export class EditDigitizedRecordsComponent implements OnInit {
 
   handleSubmit() {
     let check = true;
-    let requirementData = AutoFormProcess.checkDataRequirement(this._returnData);
-    if(this.fileUrl && (!this.fileAttach || this.fileAttach.trim() == "")){
+    let requirementData = AutoFormProcess.checkDataRequirement(
+      this._returnData
+    );
+    if (this.fileUrl && (!this.fileAttach || this.fileAttach.trim() == '')) {
       check = false;
     }
     if (requirementData.isValid && check) {
       this.handleUpdate();
     } else {
-      if(!check){
+      if (!check) {
         this._toastService.error(
           this._translateService
             .instant('popup-editor-error_required')
             .replace('{fields}', 'Tên file đính kèm')
         );
       }
-      AutoFormProcess.showFieldErrors(requirementData, this._toastService, this._translateService);
+      AutoFormProcess.showFieldErrors(
+        requirementData,
+        this._toastService,
+        this._translateService
+      );
     }
   }
 
@@ -143,10 +150,7 @@ export class EditDigitizedRecordsComponent implements OnInit {
         if (result.code == 0) {
           this.listObjField = result.data;
           this.listObjField = this.listObjField.filter(
-            (objField) =>
-              !this._notShowingEditorFields?.includes(
-                objField?.code?.toLowerCase()
-              )
+            (objField) => objField?.[ObjectFieldShowType.Update]
           );
           this._loadData();
         } else {
@@ -181,26 +185,29 @@ export class EditDigitizedRecordsComponent implements OnInit {
     );
   }
 
-  private handleUpdate(){
-    if(this.fileTemp){
-      this._serviceDigitizedRecordsService.uploadFile(this.fileTemp).subscribe(rs => {
-        let result = rs as ApiReturnModel;
-        if (result.code == 0) {
-          this.file = result.data[0];
-          this.fileUrl = this.file.downloadFileURI;
-          let data = this.getFormData();
-          this._update(this.dataId,data);
-        } else {
-          if (!this._authService.checkInvalidResponse(result)) this._toastService.error(result.message);
+  private handleUpdate() {
+    if (this.fileTemp) {
+      this._serviceDigitizedRecordsService.uploadFile(this.fileTemp).subscribe(
+        (rs) => {
+          let result = rs as ApiReturnModel;
+          if (result.code == 0) {
+            this.file = result.data[0];
+            this.fileUrl = this.file.downloadFileURI;
+            let data = this.getFormData();
+            this._update(this.dataId, data);
+          } else {
+            if (!this._authService.checkInvalidResponse(result))
+              this._toastService.error(result.message);
+          }
+        },
+        (error) => {
+          this._toastService.error(error.message);
         }
-      }, error => {
-        this._toastService.error(error.message);
-      })
-    }else{
+      );
+    } else {
       let data = this.getFormData();
-      this._update(this.dataId,data);
+      this._update(this.dataId, data);
     }
-    
   }
 
   private _update(id, data) {
