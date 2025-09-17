@@ -27,6 +27,7 @@ import { Icon, Style } from 'ol/style';
 import { Coordinate } from 'ol/coordinate';
 import ImageSource from 'ol/source/Image';
 import { environment } from '@env/environment';
+import { ModelType } from '@app/shared/enums/model-type.enum';
 
 @Component({
   selector: 'app-map',
@@ -165,33 +166,6 @@ export class MapComponent implements OnDestroy, AfterViewInit {
     });
   }
 
-  // private _registryDataLayer(layer: LayerListModel) {
-  //   const tileSource = this._mapService.initTileWMSSourceByCode(layer.codeOnDb);
-  //   const tileLayer = this._mapService.initTileLayer(tileSource);
-  //   const vectorSource = this._mapService.initVectorSourceByCode(layer.codeOnDb);
-  //   const vectorImageLayer = this._mapService.initVectorImageLayer(vectorSource);
-  //   vectorSource.once('featuresloadend', event => {
-  //     vectorImageLayer.setMaxResolution(tileLayer.getMaxResolution());
-
-  //     const features = this._selectionDataLayer.vectorImageLayer.getSource().getFeatures();
-  //     const feature = features.find(element => element.getProperties()['Code'] === this._entCode || element.getProperties()['BusinessCode'] === this._entCode);
-  //     const geometry = feature.getGeometry();
-  //     const drawType = geometry.getType();
-  //     const extent = geometry.getExtent();
-  //     const coordinate = drawType === DrawType.Point ? [extent[0], extent[1]] : [(extent[0] + extent[2]) / 2, (extent[1], extent[3]) / 2];
-  //     const resolution = vectorImageLayer.getMaxResolution();
-  //     const zoom = this._view.getZoomForResolution(resolution);
-  //     this._singleHighlightLayer.getSource().addFeature(feature);
-  //     this._mapService.goTo(this._view, coordinate, Math.ceil(zoom));
-  //   });
-
-  //   layer.tileLayer = tileLayer;
-  //   layer.vectorImageLayer = vectorImageLayer;
-
-  //   this._map.addLayer(tileLayer);
-  //   this._map.addLayer(vectorImageLayer);
-  // }
-
   private _registryFunctionLayer() {
     this._singleHighlightLayer = this._mapService.initVectorLayer(
       new VectorSource(),
@@ -247,7 +221,11 @@ export class MapComponent implements OnDestroy, AfterViewInit {
       new Style({
         image: new Icon({
           src: layer.iconUrl,
-          // scale: layer.funcModuleCode === 'FMITDA' ? 1 : 0.08,
+          scale:
+            layer.type === ModelType.Static &&
+            ['FMITDE', 'FMITDAE'].includes(layer.funcModuleCode)
+              ? 0.08
+              : 1,
         }),
       })
     );
