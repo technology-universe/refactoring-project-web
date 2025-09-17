@@ -27,76 +27,77 @@
     <div class="card-body">
       <div class="detail-page">
         <div class="title">
-        <span>{{'digitized-records-create' | translate}}</span>
-        </div> 
-      <perfect-scrollbar
-        class="scrollView"
-        style="height: calc(100vh - 14rem)"
-        [config]="scrollbarConfig"
-      >
-        <div class="container">
-          <div class="row">
-            <div class="col-lg-6 col-md-12 pb-0">
-              <auto-form
-                [data]="_returnData"
-                [isCreatePage]="isCreatePage"
-                (onFormChange)="handleFormChange($event)"
-              ></auto-form>
-            </div>
-            <div class="offset-lg-1 col-lg-5 col-md-12 pt-0">
-              <div class="row popup-row align-items-center">
-                <div class="col-5 p-1">
-                  <span class="popup-content-title font-weight-bold"
-                    >{{ 'digitized-records-file-attach' | translate }}</span
-                  >
-                  <span *ngIf="fileUrl" class="text-danger"> *</span>:
-                </div>
-                <div class="col-7 p-1">
-                  <input
-                    type="text"
-                    class="mb-1"
-                    id="fileAttach"
-                    [(ngModel)]="fileAttach"
-                    placeholder="{{
-                      'digitized-records-file-attach' | translate
-                    }}"
-                  />
-                </div>
+          <span>{{ 'digitized-records-create' | translate }}</span>
+        </div>
+        <perfect-scrollbar
+          class="scrollView"
+          style="height: calc(100vh - 14rem)"
+          [config]="scrollbarConfig"
+        >
+          <div class="container">
+            <div class="row">
+              <div class="col-lg-6 col-md-12 pb-0">
+                <auto-form
+                  [hasPreventEdit]="true"
+                  [data]="_returnData"
+                  [isCreatePage]="isCreatePage"
+                  (onFormChange)="handleFormChange($event)"
+                ></auto-form>
               </div>
+              <div class="offset-lg-1 col-lg-5 col-md-12 pt-0">
+                <div class="row popup-row align-items-center">
+                  <div class="col-5 p-1">
+                    <span class="popup-content-title font-weight-bold">{{
+                      'digitized-records-file-attach' | translate
+                    }}</span>
+                    <span *ngIf="fileUrl" class="text-danger"> *</span>:
+                  </div>
+                  <div class="col-7 p-1">
+                    <input
+                      type="text"
+                      class="mb-1"
+                      id="fileAttach"
+                      [(ngModel)]="fileAttach"
+                      placeholder="{{
+                        'digitized-records-file-attach' | translate
+                      }}"
+                    />
+                  </div>
+                </div>
 
-              <div class="row popup-row align-items-center">
-                <div class="col-5 p-1">
-                  <span class="popup-content-title font-weight-bold"
-                    >{{ 'digitized-records-url' | translate }}:</span
-                  >
-                </div>
-                <div class="col-6 p-1">
-                  <input
-                    type="text"
-                    class="mb-1"
-                    [readOnly]="true"
-                    [(ngModel)]="fileUploadName"
-                    placeholder="{{
-                      'global_records-choosing-file' | translate
-                    }}"
-                  />
-                </div>
-                <div class="col-1 p-1">
-                  <button
-                    (click)="handleOpenModal()"
-                    class="btn btn-icon text-light btn-info mb-1"
-                    title="{{ 'digitized-records_upload_file' | translate }}"
-                  >
-                    <em class="mdi mdi-upload"></em>
-                  </button>
+                <div class="row popup-row align-items-center">
+                  <div class="col-5 p-1">
+                    <span class="popup-content-title font-weight-bold"
+                      >{{ 'digitized-records-url' | translate }}:</span
+                    >
+                  </div>
+                  <div class="col-6 p-1">
+                    <input
+                      type="text"
+                      class="mb-1"
+                      [readOnly]="true"
+                      [(ngModel)]="fileUploadName"
+                      placeholder="{{
+                        'global_records-choosing-file' | translate
+                      }}"
+                    />
+                  </div>
+                  <div class="col-1 p-1">
+                    <button
+                      (click)="handleOpenModal()"
+                      class="btn btn-icon text-light btn-info mb-1"
+                      title="{{ 'digitized-records_upload_file' | translate }}"
+                    >
+                      <em class="mdi mdi-upload"></em>
+                    </button>
+                  </div>
                 </div>
               </div>
             </div>
           </div>
-        </div>
-      </perfect-scrollbar>
+        </perfect-scrollbar>
+      </div>
     </div>
-  </div> 
     <div class="pt-3 d-flex justify-content-end mr-2">
       <button
         class="btn btn-success mr-2 p-2"
