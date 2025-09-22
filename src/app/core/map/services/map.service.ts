@@ -125,7 +125,7 @@ export class MapService {
     return getUserArea()?.bbox;
   }
   get wkt() {
-    return getUserArea()?.wkt;
+    return decodeURIComponent(getUserArea()?.wkt);
   }
   get center() {
     const value = getUserArea()?.center;
@@ -266,8 +266,7 @@ export class MapService {
   ): void {
     if (!view) return;
 
-    coordinates =
-      coordinates ?? fromLonLat(this.center, this.PROJCS_NAME);
+    coordinates = coordinates ?? fromLonLat(this.center, this.PROJCS_NAME);
 
     const coordinatesReprojection =
       projectionName && projectionName !== this.PROJCS_NAME
@@ -1624,9 +1623,7 @@ export class MapService {
   }
 
   private configMap() {
-    // const wkt = this.wkt ? decodeURIComponent(this.wkt) : this.WKT;
-    const wkt = this.WKT;
-    proj4.defs(this.PROJCS_NAME, wkt);
+    proj4.defs(this.PROJCS_NAME, this.wkt);
     register(proj4);
   }
 
