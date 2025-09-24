@@ -328,6 +328,24 @@ export class PagesComponent implements OnInit {
         if (result.code == 0) {
           this.menu = this.convertMenu(result.data);
           this._menuStateService.menuChange(this.menu);
+          const hasDefaultMenu = this.menu.some((item) => {
+            if (item.isDefault) {
+              this._routerService.navigateByUrl(item.routerLink);
+              return true;
+            }
+            const child = item.child.find((child) => child.isDefault);
+            if (child) {
+              this._routerService.navigateByUrl(child.routerLink);
+              return true;
+            }
+            return false;
+          });
+
+          if (!hasDefaultMenu)
+            this._routerService.navigateByUrl(
+              '/' + SystemRoutingEnum.USER_PROFILE
+            );
+
           // localStorage.setItem('menu', JSON.stringify(this.menu));
         } else {
           // if (!this.authService.checkInvalidResponse(result))
@@ -436,6 +454,7 @@ export class PagesComponent implements OnInit {
         icon: element.iConUrl,
         isExpand: false,
         isAdmin: false,
+        isDefault: element.isDefault,
         child: this.convertMenu(element.children),
       };
       return menu;
