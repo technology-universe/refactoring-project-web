@@ -11,6 +11,7 @@ export class GroupPermissionModel {
   type?: number;
   statusUpdAt: string;
   updatedAt: string;
+  defaultMenuId?: string;
 }
 
 export class GroupPermissionActionModel {

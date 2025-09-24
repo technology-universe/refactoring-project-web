@@ -204,13 +204,7 @@ export class GroupPermissionComponent implements OnInit {
   }
 
   submitAction($event) {
-    let data: GroupPermissionActionModel = {
-      code: $event.form.code,
-      name: $event.form.name,
-      domainId: $event.form.domainId,
-      type: $event.form.type,
-    };
-
+    const data = $event.form;
     if ($event.action === 'create') {
       this.onCreate(data);
     } else if ($event.action === 'update') this.onUpdate($event.form.id, data);

@@ -18,6 +18,7 @@ import { FuncModulePermissionComponent } from './func-module-permission/func-mod
 import { MenuPermissionComponent } from './menu-permission/menu-permission.component';
 import { PermissionV2RoutingModule } from './permission-v2-routing.module';
 import { DropdownModule } from 'primeng/dropdown';
+import { InputTextModule } from 'primeng/inputtext';
 
 @NgModule({
   declarations: [
@@ -40,7 +41,8 @@ import { DropdownModule } from 'primeng/dropdown';
     TreeModule,
     TreeTableModule,
     CheckboxModule,
-    DropdownModule
+    DropdownModule,
+    InputTextModule,
   ],
   exports: [
     MainComponent,
