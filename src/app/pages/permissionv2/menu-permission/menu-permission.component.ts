@@ -198,7 +198,7 @@ export class MenuPermissionComponent implements OnInit {
           this._getListMenuByPermissionGroup(this.groupPermissionId);
         } else {
           this._toastrService.error(
-            this._translateService.instant('permission-menu_perm_hide_fail')
+            this._translateService.instant(result.message)
           );
         }
       },

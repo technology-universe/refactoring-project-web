@@ -1,5 +1,16 @@
-import { Component, OnInit, Input, Output, EventEmitter, ViewChild } from '@angular/core';
-import { NgbModal, ModalDismissReasons, NgbModalRef } from '@ng-bootstrap/ng-bootstrap';
+import {
+  Component,
+  OnInit,
+  Input,
+  Output,
+  EventEmitter,
+  ViewChild,
+} from '@angular/core';
+import {
+  NgbModal,
+  ModalDismissReasons,
+  NgbModalRef,
+} from '@ng-bootstrap/ng-bootstrap';
 import { FormControl, FormGroup, Validators } from '@angular/forms';
 import { Validator } from '@core/lib/validator';
 import { PermissionService } from '../../shared/services/permission.service';
@@ -9,40 +20,41 @@ import { ApiReturnModel } from '@shared/models/global.model';
 import { GroupPermissionModel } from '../../shared/models/permission.model';
 import { Basic } from '@app/core/lib/basic';
 import { AuthService } from '@app/core/services/auth/auth.service';
+import { MainService } from '@app/core/services/main/main.service';
 
 @Component({
   selector: 'create-group-permission',
   templateUrl: './create-group-permission.component.html',
-  styleUrls: ['./create-group-permission.component.scss']
+  styleUrls: ['./create-group-permission.component.scss'],
 })
-export class CreateGroupPermissionComponent implements OnInit {
-  @Output() onClick = new EventEmitter<object>();
-  @Input() size: string;
+export class CreateGroupPermissionComponent {
+  //#region Binding
 
   @ViewChild('groupPermissionModal') modal: any;
+
+  @Input() size: string;
+
+  @Output() onClick = new EventEmitter<object>();
+
+  //#endregion
+
+  //#region Services
+
+  //#endregion
+
+  //#region Constants
+
+  //#endregion
+
+  //#region Variables
+
   closeResult: string;
   modalReference: NgbModalRef;
 
-  actionFormGroup: FormGroup;
   isCreateModal: boolean = true;
   actionType: string;
 
-  groupPermissionId: string;
-  groupPermissionData: GroupPermissionModel = this.permService.GP_sampleData;
-
-  constructor(public authService: AuthService, private permService: PermissionService, public toast: ToastrService, public translate: TranslateService, private modalService: NgbModal) { 
-    if (!this.size) this.size = 'md'; //size: sm, md, lg
-    if (!this.actionType) this.actionType = 'create';
-    this.actionFormGroup = new FormGroup({
-      name: new FormControl('', [Validators.required, Validator.TextValidator]),
-      code: new FormControl('', [Validators.required, Validator.CodeValidator, Validators.minLength(2), Validators.maxLength(30)]),
-    })
-  }
-
-  ngOnInit(): void {
-    
-  }
-
+  actionFormGroup: FormGroup;
   get name() {
     return this.actionFormGroup.get('name');
   }
@@ -50,30 +62,129 @@ export class CreateGroupPermissionComponent implements OnInit {
     return this.actionFormGroup.get('code');
   }
 
-  clickLink(){
-    let form = this.actionFormGroup.value;
-    form.id = this.groupPermissionId;
-    form.name = Basic.trimAndRemoveDoubleSpace(form.name);
-    let returnData = {
+  groupPermissionId: string;
+  groupPermissionData: GroupPermissionModel = this._permService.GP_sampleData;
+
+  listMenu = [];
+
+  //#endregion
+
+  //#region Constructor
+
+  constructor(
+    private _authService: AuthService,
+    private _permService: PermissionService,
+    private _toastrService: ToastrService,
+    private _modalService: NgbModal,
+    private _mainService: MainService
+  ) {
+    if (!this.size) this.size = 'md'; //size: sm, md, lg
+    if (!this.actionType) this.actionType = 'create';
+    this.actionFormGroup = new FormGroup({
+      name: new FormControl('', [Validators.required, Validator.TextValidator]),
+      code: new FormControl('', [
+        Validators.required,
+        Validator.CodeValidator,
+        Validators.minLength(2),
+        Validators.maxLength(30),
+      ]),
+      defaultMenuId: new FormControl(undefined),
+    });
+  }
+
+  //#endregion
+
+  //#region Hooks
+
+  //#endregion
+
+  //#region Events
+
+  handleSubmit() {
+    const form = this.actionFormGroup.value;
+    const value = {
+      ...form,
+      name: Basic.trimAndRemoveDoubleSpace(form.name),
+      id: this.groupPermissionId,
+      defaultMenu: {
+        id: form.defaultMenuId,
+      },
+    };
+
+    const returnData = {
       action: this.actionType,
-      form: form
-    }
+      form: value,
+    };
+
     this.onClick.emit(returnData);
   }
 
+  //#endregion
+
+  //#region Remote
+
+  private _getListMenuByPermissionGroup(id: string) {
+    this._mainService.getListMenuV2ByGroupId(id).subscribe((rs) => {
+      const result = rs as ApiReturnModel;
+      if (result.code === 0) {
+        this.listMenu = result.data.map((item) => ({
+          label: item.name,
+          value: item.id,
+          icon: item.iConUrl,
+          items: !item.children?.length
+            ? [{ label: item.name, value: item.id }]
+            : item.children.map((child) => ({
+                label: child.name,
+                value: child.id,
+              })),
+        }));
+      }
+    });
+  }
+
+  private _getDetailDataById(id: string) {
+    this._permService.GP_detail(id).subscribe(
+      (rs) => {
+        let result = rs as ApiReturnModel;
+        if (result.code == 0) {
+          this.groupPermissionData = result.data as GroupPermissionModel;
+          this.actionFormGroup.patchValue({
+            name: this.groupPermissionData.name,
+            code: this.groupPermissionData.code,
+            defaultMenuId: this.groupPermissionData.defaultMenuId,
+          });
+        } else {
+          if (!this._authService.checkInvalidResponse(result))
+            this._toastrService.error(result.message);
+        }
+      },
+      (error) => {
+        this._toastrService.error(error.message);
+      }
+    );
+  }
+
+  //#endregion
+
+  //#region Operators
+
   open(data) {
-    this.modalReference = this.modalService.open(this.modal, {
-      ariaLabelledBy: 'modal-basic-title', 
+    this.modalReference = this._modalService.open(this.modal, {
+      ariaLabelledBy: 'modal-basic-title',
       centered: false,
-      size: this.size
+      size: this.size,
     });
-    this.modalReference.result.then((result) => {
-      this.closeResult = `Closed with: ${result}`;
-    }, (reason) => {
-      this.closeResult = `Dismissed ${this.getDismissReason(reason)}`;
-    });
+    this.modalReference.result.then(
+      (result) => {
+        this.closeResult = `Closed with: ${result}`;
+      },
+      (reason) => {
+        this.closeResult = `Dismissed ${this.getDismissReason(reason)}`;
+      }
+    );
     this.actionType = data.action;
     this.groupPermissionId = data.id;
+    this._getListMenuByPermissionGroup(this.groupPermissionId);
     this.checkActionType();
   }
 
@@ -83,39 +194,29 @@ export class CreateGroupPermissionComponent implements OnInit {
     } else if (reason === ModalDismissReasons.BACKDROP_CLICK) {
       return 'by clicking on a backdrop';
     } else {
-      return  `with: ${reason}`;
+      return `with: ${reason}`;
     }
   }
 
-  close(){
+  close() {
     this.modalReference.close();
   }
 
-  checkActionType(){
-    if (this.actionType == "create") {
+  checkActionType() {
+    if (this.actionType == 'create') {
       this.isCreateModal = true;
       this.actionFormGroup.reset();
-    }
-    else if (this.actionType == "update" && this.groupPermissionId) {
+    } else if (this.actionType == 'update' && this.groupPermissionId) {
       this.isCreateModal = false;
-      this.permService.GP_detail(this.groupPermissionId).subscribe(rs => {
-        let result = rs as ApiReturnModel;
-        if (result.code == 0) {
-          this.groupPermissionData = result.data as GroupPermissionModel;
-          this.actionFormGroup.setValue({
-            name: this.groupPermissionData.name,
-            code: this.groupPermissionData.code
-          })
-        } else {
-          if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
-        }
-      }, error => {
-        this.toast.error(error.message);
-      })
+      this._getDetailDataById(this.groupPermissionId);
     }
   }
 
   forceUppercaseConditionally(formControlName, event) {
-    this.actionFormGroup.get(formControlName).setValue(event.target.value.toUpperCase()); 
+    this.actionFormGroup
+      .get(formControlName)
+      .setValue(event.target.value.toUpperCase());
   }
+
+  //#endregion
 }

@@ -383,6 +383,11 @@ export class MainService {
     return this.http.get(url);
   }
 
+  public getListMenuV2ByGroupId(id = '') {
+    const url = this.systemApiUrl.concat(LayerConstant.MENU_PERMISSION_ACCEPT_V2_BY_GROUP_ID).replace('{id}', id);
+    return this.http.get(url);
+  }
+
   public getListGroupObjClassV2(sortBy = 'seq', sortOrder = 'asc') {
     const url = this.systemApiUrl.concat(LayerConstant.GROUP_OBJ_CLASS_V2_GET_LIST)
     .replace('{sortBy}', sortBy)

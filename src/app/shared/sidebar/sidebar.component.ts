@@ -347,7 +347,8 @@ export class SidebarComponent implements OnInit {
           window.location.href = validLogoutSSOUrl;
           return;
         }
-        this.routerService.navigate(['auth'], { queryParams: {} });
+        location.assign('/auth');
+        // this.routerService.navigate(['auth'], { queryParams: {} });
       },
       (error) => {
         this.toast.error(error.message);
@@ -508,9 +509,7 @@ export class SidebarComponent implements OnInit {
   getUsername() {
     let json = this._cookieService.get(CacheConst.USER_DETAIL);
     if (json) {
-      let userDetail = JSON.parse(
-        Base64.decode(json)
-      );
+      let userDetail = JSON.parse(Base64.decode(json));
       this.userLastname = userDetail.lastName;
       this.userFirstname = userDetail.firstName;
     } else {

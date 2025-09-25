@@ -119,6 +119,7 @@ export const LayerConstant = {
     MENU_PERMISSION_BY_TOKEN_V2: "V2MenuPermission/ofmine/menu?sortBy={sortBy}&sortOrder={sortOrder}",
     MENU_PERMISSION_ACCEPT: "menupermission/accept?path={path}",
     MENU_PERMISSION_ACCEPT_V2: "V2MenuPermission/accept?path={path}",
+    MENU_PERMISSION_ACCEPT_V2_BY_GROUP_ID: "V2MenuPermission/ByPermissionGroupId/{id}",
 
     GROUP_OBJ_CLASS_V2_GET_LIST_PAGING: "objclassgroup/listpaging?sortBy={sortBy}&sortOrder={sortOrder}&pageIndex={pageIndex}&pageSize={pageSize}&searchKey={searchKey}",
     GROUP_OBJ_CLASS_V2_GET_LIST: "objclassgroup?sortBy={sortBy}&sortOrder={sortOrder}",

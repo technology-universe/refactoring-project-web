@@ -174,10 +174,7 @@ export class GroupPermissionComponent implements OnInit {
   }
 
   submitAction($event) {
-    let data = {
-      code: $event.form.code,
-      name: $event.form.name,
-    } as GroupPermissionActionModel;
+    const data = $event.form;
     if ($event.action === 'create') {
       // Full quyền khu vực
       data['provinceCode'] = environment.PROVINCE_CODE;

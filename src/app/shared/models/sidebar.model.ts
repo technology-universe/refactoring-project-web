@@ -7,6 +7,7 @@ export class SidebarParent {
     icon: string;
     isExpand: boolean;
     isAdmin: boolean;
+    isDefault?: boolean;
     child: SidebarChild[];
 }
 
@@ -15,6 +16,7 @@ export class SidebarChild {
     }
     name: string;
     routerLink: string;
+    isDefault?: boolean;
     isCheckPerm?: {
         objClass: ObjClassModel
     }
