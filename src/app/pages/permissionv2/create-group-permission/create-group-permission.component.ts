@@ -102,7 +102,7 @@ export class CreateGroupPermissionComponent {
         Validators.maxLength(30),
       ]),
       type: new FormControl(undefined, [Validators.required]),
-      defaultMenuId: new FormControl(undefined, [Validators.required]),
+      defaultMenuId: new FormControl(undefined),
     });
   }
 

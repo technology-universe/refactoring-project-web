@@ -88,7 +88,7 @@ export class CreateGroupPermissionComponent {
         Validators.minLength(2),
         Validators.maxLength(30),
       ]),
-      defaultMenuId: new FormControl(undefined, [Validators.required]),
+      defaultMenuId: new FormControl(undefined),
     });
   }
 
@@ -148,7 +148,7 @@ export class CreateGroupPermissionComponent {
         let result = rs as ApiReturnModel;
         if (result.code == 0) {
           this.groupPermissionData = result.data as GroupPermissionModel;
-          this.actionFormGroup.setValue({
+          this.actionFormGroup.patchValue({
             name: this.groupPermissionData.name,
             code: this.groupPermissionData.code,
             defaultMenuId: this.groupPermissionData.defaultMenuId,
