@@ -232,7 +232,6 @@
                             [headerFields]="item.value.headerFields"
                             (onLoad)="item.value.dropdownData = $event"
                             (onSelectObject)="onSelect($event, item)"
-                            (onSelect)="onChangeSelectbox()"
                           >
                           </auto-form-selectbox-w-search>
                         </div>
@@ -528,9 +527,7 @@
                           [displayFields]="item.value.displayFields"
                           [headerFields]="item.value.headerFields"
                           (onLoad)="item.value.dropdownData = $event"
-                          (onSelect)="
-                            onSelect($event, item); onChangeSelectbox()
-                          "
+                          (onSelectObject)="onSelect($event, item)"
                         >
                         </auto-form-selectbox-w-search>
                       </div>
@@ -815,9 +812,7 @@
                           [displayFields]="item.value.displayFields"
                           [headerFields]="item.value.headerFields"
                           (onLoad)="item.value.dropdownData = $event"
-                          (onSelect)="
-                            onSelect($event, item); onChangeSelectbox()
-                          "
+                          (onSelectObject)="onSelect($event, item)"
                         >
                         </auto-form-selectbox-w-search>
                       </div>
