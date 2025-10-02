@@ -4479,5 +4479,8 @@
     "business-baseent-address": "Địa chỉ",
     "business-baseent-objclass": "Lớp dữ liệu",
     "business-baseent-is_default_branch": "Chi nhánh chính",
-    "business-baseent-delete-title": "Bạn có chắc chắn xóa Chi nhánh này?"
+    "business-baseent-delete-title": "Bạn có chắc chắn xóa Chi nhánh này?",
+    "user-province": "Tỉnh/Thành phố",
+    "user-select-province": "Chọn Tỉnh/Thành phố",
+    "user-domain-already-assigned": "Người dùng đã được gán khu vực, việc thay đổi khu vực sẽ không có hiệu lực"
 }
