@@ -1,6 +1,5 @@
 import { Component, OnInit, ViewChild } from '@angular/core';
 import { PerfectScrollbarConfigInterface } from 'ngx-perfect-scrollbar';
-import { LayerListModel } from '@shared/models/layerlist.model';
 import { ActivatedRoute, Router } from '@angular/router';
 import { ApiReturnModel, ListPagingModel } from '@shared/models/global.model';
 import { AuthService } from '@app/core/services/auth/auth.service';
@@ -13,16 +12,17 @@ import { Basic } from '@app/core/lib/basic';
 import { UserPermissionService } from '@core/services/permission/services/user-permission.service';
 import { PermissionType } from '@core/services/permission/enums/permission.enum';
 import { DynamicService } from '@app/core/services/dynamic/dynamic.service';
-import { ObjClassModel, ObjectFieldModel, ObjFieldDynModel } from '@app/shared/models/main.model';
+import {
+  ObjClassModel,
+  ObjectFieldModel,
+} from '@app/shared/models/main.model';
 import { tap } from 'rxjs/operators';
 import { combineLatest } from 'rxjs';
 import { FileUploadModalComponent } from '@app/reused/file-upload-modal/file-upload-modal.component';
 import { ImportResultModalComponent } from '@app/reused/import-result-modal/import-result-modal.component';
 import { FilesUploadModelV2 } from '@app/reused/shared/models/reused.model';
 import * as XLSX from 'xlsx';
-import { TableStatus } from '@app/shared/enums/table-status.enum';
-import { DynamicByAreaService } from '@app/core/services/dynamic/dynamic-by-area.service';
-import { ModelType } from '@app/shared/enums/model-type.enum';
+import { FieldsService } from '@app/core/services/fields/fields.service';
 
 @Component({
   selector: 'app-dynamic-form',
@@ -52,11 +52,15 @@ export class DynamicFormComponent implements OnInit {
   dynamicParentObjClassCode: string;
   dynamicParentObjCode: string;
   dynamicObjClassCode: string;
-  dynamicObjClass: LayerListModel = new LayerListModel();
+  get dynamicObjClass(): ObjClassModel {
+    return this.getObjClass();
+  }
   dynamicObjFields: ObjectFieldModel[] = [];
   showingData: SailorManageModel[] = [];
   totalData: number = 0;
-  linkData: ObjClassModel[] = [];
+  get linkData(): ObjClassModel[] {
+    return this.getChildrenObjClass();
+  }
 
   scrollbarConfig: PerfectScrollbarConfigInterface = { suppressScrollX: false };
 
@@ -93,7 +97,7 @@ export class DynamicFormComponent implements OnInit {
     private _translateService: TranslateService,
     private _userPermService: UserPermissionService,
     private _dynamicService: DynamicService,
-    private _dynamicByAreaService: DynamicByAreaService
+    private _fieldsService: FieldsService
   ) {
     this._activatedRoute.queryParams.subscribe((data) => {
       this.page = data.page ? parseInt(data.page) : 1;
@@ -113,12 +117,7 @@ export class DynamicFormComponent implements OnInit {
   //#region Lifecycle Hook
 
   ngOnInit(): void {
-    const apis = [
-      this._loadObjClass(),
-      this._loadObjFields(),
-      this._loadData(),
-      this._loadLinkData(),
-    ].filter(Boolean);
+    const apis = [this._loadObjFields(), this._loadData()].filter(Boolean);
     combineLatest(apis).subscribe(
       (rs) => {
         for (const item of this.showingData) {
@@ -255,36 +254,13 @@ export class DynamicFormComponent implements OnInit {
 
   //#region Data
 
-  private _loadObjClass() {
-    return this._dynamicByAreaService
-      .getListObjectClass(
-        'seqNum',
-        'asc',
-        this.dynamicParentObjClassCode ?? this.dynamicObjClassCode,
-        '',
-        '',
-        ModelType.Static
-      )
-      .pipe(
-        tap((rs) => {
-          const result = rs as ApiReturnModel;
-          if (result.code == 0) {
-            this.dynamicObjClass = result.data[0];
-          } else {
-            if (!this._authService.checkInvalidResponse(result))
-              this._toastrService.error(result.message);
-          }
-        })
-      );
-  }
-
   private _loadObjFields() {
-    return this._dynamicService
-      .getListViewObjectField('seqNum', 'asc', this.dynamicObjClassCode, 'true')
+    return this._fieldsService
+      .getListObjectField('seqNum', 'asc', this.dynamicObjClassCode)
       .pipe(
         tap((rs) => {
           const result = rs as ApiReturnModel;
-          if (result.code == 0) {
+          if (result.code === 0) {
             this.dynamicObjFields = result.data;
           } else {
             if (!this._authService.checkInvalidResponse(result))
@@ -316,31 +292,10 @@ export class DynamicFormComponent implements OnInit {
       .pipe(
         tap((rs) => {
           const result = rs as ApiReturnModel;
-          if (result.code == 0) {
+          if (result.code === 0) {
             const data = result.data as ListPagingModel;
             this.showingData = data.content;
             this.totalData = data.totalElements;
-          }
-        })
-      );
-  }
-
-  private _loadLinkData() {
-    if (!(!this.dynamicParentObjClassCode && this.dynamicObjClassCode)) return;
-
-    this.linkData = [];
-    return this._dynamicService
-      .getListObjectClassByParentCode(
-        'name',
-        'asc',
-        TableStatus.CreatedAndUpdated,
-        this.dynamicObjClassCode ?? this.dynamicParentObjClassCode
-      )
-      .pipe(
-        tap((rs) => {
-          const result = rs as ApiReturnModel;
-          if (result.code == 0) {
-            this.linkData = result.data;
           } else {
             if (!this._authService.checkInvalidResponse(result))
               this._toastrService.error(result.message);
@@ -355,7 +310,7 @@ export class DynamicFormComponent implements OnInit {
       .subscribe(
         (rs) => {
           const result = rs as ApiReturnModel;
-          if (result.code == 0) {
+          if (result.code === 0) {
             this._toastrService.success(
               this._translateService.instant('global_delete_success')
             );
@@ -454,7 +409,7 @@ export class DynamicFormComponent implements OnInit {
     );
   }
 
-  checkPermission(objClass: LayerListModel, type: PermissionType) {
+  checkPermission(objClass: ObjClassModel, type: PermissionType) {
     return this._userPermService.checkPermission(objClass, type);
   }
 
@@ -484,7 +439,7 @@ export class DynamicFormComponent implements OnInit {
   formatDateTime(datetime: string) {
     let data = Basic.formatDateTime(datetime);
     let date = data.split(' ');
-    if (date.length == 1) return date[0];
+    if (date.length === 1) return date[0];
     else return date[1];
   }
 
@@ -504,7 +459,7 @@ export class DynamicFormComponent implements OnInit {
       if (obj.length > 0) {
         let returnVal = '';
         for (let data of obj) {
-          if (returnVal == '') returnVal = returnVal.concat(data.name);
+          if (returnVal === '') returnVal = returnVal.concat(data.name);
           else returnVal = returnVal.concat('<br>' + data.name);
         }
         return returnVal;
@@ -539,6 +494,24 @@ export class DynamicFormComponent implements OnInit {
       this.excelFileData = data;
       // this.excelFileData.shift();
     };
+  }
+
+  getObjClass() {
+    const result = this._basicService.listObjClass?.find(
+      (objClass) =>
+        objClass.code ===
+        (this.dynamicParentObjClassCode ?? this.dynamicObjClassCode)
+    );
+    return result;
+  }
+
+  getChildrenObjClass() {
+    const result = this._basicService.listObjClass?.filter(
+      (objClass) =>
+        objClass.code ===
+        (this.dynamicObjClassCode ?? this.dynamicParentObjClassCode)
+    );
+    return result;
   }
 
   //#endregion
