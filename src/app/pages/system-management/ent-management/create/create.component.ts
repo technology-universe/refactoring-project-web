@@ -19,6 +19,8 @@ import { Constant } from '@app/core/constant/AnyConstant';
 import { BasicService } from '@core/services/basic/basic.service';
 import { RestrictStatusType } from '@app/shared/enums/restrict-status-type.enum';
 import { GenderService } from '@app/pages/category/shared/services/gender-category.service';
+import {AdministrativeUnitService} from '@app/pages/category/shared/services/administrative-unit.service';
+import { fromEventPattern } from 'rxjs';
 
 @Component({
   selector: 'app-create',
@@ -43,7 +45,10 @@ export class CreateComponent implements OnInit {
   @ViewChild(RoleInfoModalComponent) roleInforModal;
   isPOCEnvironment: boolean = false;
   genders: any[] = [];
-
+  //Trong class CreateComponent thêm biến để lưu danh sách tỉnh/thành phố
+  provinces: any[] = [];
+  // Thêm vào component class
+  hasDomainId: boolean = false;
   constructor(
     public authService: AuthService,
     public toast: ToastrService,
@@ -52,7 +57,8 @@ export class CreateComponent implements OnInit {
     private routerService: Router,
     public activatedRoute: ActivatedRoute,
     public basicService: BasicService,
-    private genderService: GenderService
+    private genderService: GenderService,
+    private administrativeUnitService: AdministrativeUnitService // Thêm service Province
   ) {
     this.activatedRoute.params.subscribe((params) => {
       this.userId = params.id;
@@ -97,8 +103,10 @@ export class CreateComponent implements OnInit {
       ]),
       birthday: new FormControl('', []),
       gender: new FormControl(undefined, []),
+      province: new FormControl(null, []), // thêm trường province
     });
     this.getAllGenders();
+    this.getAllProvinces(); // Gọi hàm load danh sách tỉnh/thành phố
   }
 
   get username() {
@@ -134,7 +142,27 @@ export class CreateComponent implements OnInit {
   get gender() {
     return this.actionFormGroup.get('gender');
   }
-
+  // Thêm getter cho control mới
+  get province() {
+    return this.actionFormGroup.get('province');
+  }
+  // 6. Thêm hàm load danh sách tỉnh/thành phố
+  getAllProvinces() {
+    this.administrativeUnitService.getProvince('name', 'asc', '').subscribe(
+      (rs) => {
+        let result = rs as ApiReturnModel;
+        if (result.code === 0) {
+          this.provinces = result.data;
+        } else {
+          if (!this.authService.checkInvalidResponse(result))
+            this.toast.error(result.message);
+        }
+      },
+      (error) => {
+        this.toast.error(error.message);
+      }
+    );
+  }
   disabledCreateButton() {
     if (
       this.firstName.valid &&
@@ -185,6 +213,8 @@ export class CreateComponent implements OnInit {
         let result = rs as ApiReturnModel;
         if (result.code == 0) {
           this.userDetail = result.data;
+          // Kiểm tra domainId
+          this.hasDomainId = this.userDetail.domainId !== "00000000-0000-0000-0000-000000000000";
           this.actionFormGroup.setValue({
             username: '',
             password: '',
@@ -206,6 +236,7 @@ export class CreateComponent implements OnInit {
               this.genders?.find(
                 (item) => this.userDetail.gender?.id === item.id
               ) ?? null,
+            province: this.provinces?.find((item) => this.userDetail?.domainId == item.id) ?? null,
           });
           if (
             !this.isPOCEnvironment &&
@@ -274,6 +305,10 @@ export class CreateComponent implements OnInit {
         department: null,
         position: null,
       };
+      // Chỉ cập nhật domainId khi giá trị hiện tại là null
+      if (this.userDetail && this.userDetail.domainId === null && form.province) {
+        data.domainId = form.province.id;
+      }
       this.updateUser(this.userId, data);
     }
   }
