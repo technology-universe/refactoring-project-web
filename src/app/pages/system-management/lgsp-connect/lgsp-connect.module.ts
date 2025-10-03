@@ -11,7 +11,6 @@ import { LgspConnectPermissionComponent } from './lgsp-connect-permission/lgsp-c
 import { LgspConnectComponent } from './lgsp-connect.component';
 import { TreeModule } from 'primeng/tree';
 import { TreeTableModule } from 'primeng/treetable';
-import { PermissionModule } from "../permission/permission.module";
 import { LgspConnectTokenComponent } from './lgsp-connect-permission/lgsp-connect-token/lgsp-connect-token.component';
 import { CreateModalComponent } from './lgsp-connect-permission/lgsp-connect-token/create-modal/create-modal.component';
 import { DetailModalComponent } from './lgsp-connect-permission/lgsp-connect-token/detail-modal/detail-modal.component';
@@ -27,7 +26,6 @@ from '@ng-bootstrap/ng-bootstrap';
         SharedModule,
         TreeModule,
         TreeTableModule,
-        PermissionModule,
         NgbCollapseModule,
         NgbModule
     ]

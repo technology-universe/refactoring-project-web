@@ -37,12 +37,6 @@ const routes: Routes = [
       ),
   },
   {
-    path: 'permission',
-    canLoad: [AuthGuard],
-    loadChildren: () =>
-      import('./permission/permission.module').then((m) => m.PermissionModule),
-  },
-  {
     path: 'permission-saas',
     canLoad: [AuthGuard],
     loadChildren: () =>
