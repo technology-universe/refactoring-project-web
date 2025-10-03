@@ -272,6 +272,7 @@ export class DynamicByAreaService {
           )
         : this._dynamicService.exportExcelByObjClassCode(
             objClassCode,
+            searchKey,
             queryParams
           );
 

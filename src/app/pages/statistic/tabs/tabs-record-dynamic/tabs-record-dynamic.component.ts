@@ -156,10 +156,10 @@ export class TabsRecordDynamicComponent implements OnInit {
   constructor(
     private reported: ReportService,
     private layerListService: LayerListService,
-    public toast: ToastrService,
-    public basicService: BasicService,
-    public authService: AuthService,
-    public translate: TranslateService,
+    private toast: ToastrService,
+    private basicService: BasicService,
+    private authService: AuthService,
+    private translate: TranslateService,
     private _dynamicByAreaService: DynamicByAreaService
   ) {}
 
