@@ -1,5 +1,6 @@
 import { RoleModel } from "@shared/models/auth.model";
 import { EnterpriseModel } from "./enterprise.model";
+import { ProvinceModel } from "@app/pages/category/shared/models/administrative-unit.model";
 
 export class UsersModel {
   constructor() {
@@ -23,7 +24,8 @@ export class UsersModel {
   department: RoleModel;
   position: RoleModel;
   enterprise?: EnterpriseModel;
-  restrictStatus?: UserNotifyTypeModel
+  restrictStatus?: UserNotifyTypeModel;
+  domainId?: string;
 }
 
 export class CreateUserModel {

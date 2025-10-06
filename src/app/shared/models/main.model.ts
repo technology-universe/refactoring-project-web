@@ -22,6 +22,7 @@ export class ObjClassModel {
     extra: string;
     type?: ModelType;
     formType?: FormType;
+    description?: string;
 }
 
 export class ObjectFieldModel {

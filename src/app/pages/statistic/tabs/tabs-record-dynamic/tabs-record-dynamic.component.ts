@@ -156,10 +156,10 @@ export class TabsRecordDynamicComponent implements OnInit {
   constructor(
     private reported: ReportService,
     private layerListService: LayerListService,
-    public toast: ToastrService,
-    public basicService: BasicService,
-    public authService: AuthService,
-    public translate: TranslateService,
+    private toast: ToastrService,
+    private basicService: BasicService,
+    private authService: AuthService,
+    private translate: TranslateService,
     private _dynamicByAreaService: DynamicByAreaService
   ) {}
 
@@ -331,31 +331,21 @@ export class TabsRecordDynamicComponent implements OnInit {
   }
 
   getLayerFields(layerCode, layerSubCode) {
-    this.layerListService.getLayerFields(layerCode, layerSubCode);
-    this._dynamicByAreaService
-      .getListViewObjectField(
-        'seqNum',
-        'asc',
-        layerCode,
-        layerSubCode,
-        true,
-        ModelType.Dynamic
-      )
-      .subscribe(
-        (rs) => {
-          let result = rs as ApiReturnModel;
-          if (result.code == 0) {
-            this.objFields = result.data as ObjectFieldModel[];
-            // this.getData();
-          } else {
-            if (!this.authService.checkInvalidResponse(result))
-              this.toast.error(result.message);
-          }
-        },
-        (error) => {
-          this.toast.error(error.message);
+    this.layerListService.getLayerFields(layerCode, layerSubCode).subscribe(
+      (rs) => {
+        let result = rs as ApiReturnModel;
+        if (result.code == 0) {
+          this.objFields = result.data as ObjectFieldModel[];
+          // this.getData();
+        } else {
+          if (!this.authService.checkInvalidResponse(result))
+            this.toast.error(result.message);
         }
-      );
+      },
+      (error) => {
+        this.toast.error(error.message);
+      }
+    );
   }
 
   getData() {
