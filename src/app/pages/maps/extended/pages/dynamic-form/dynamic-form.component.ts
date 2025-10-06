@@ -12,10 +12,7 @@ import { Basic } from '@app/core/lib/basic';
 import { UserPermissionService } from '@core/services/permission/services/user-permission.service';
 import { PermissionType } from '@core/services/permission/enums/permission.enum';
 import { DynamicService } from '@app/core/services/dynamic/dynamic.service';
-import {
-  ObjClassModel,
-  ObjectFieldModel,
-} from '@app/shared/models/main.model';
+import { ObjClassModel, ObjectFieldModel } from '@app/shared/models/main.model';
 import { tap } from 'rxjs/operators';
 import { combineLatest } from 'rxjs';
 import { FileUploadModalComponent } from '@app/reused/file-upload-modal/file-upload-modal.component';
@@ -120,12 +117,12 @@ export class DynamicFormComponent implements OnInit {
     const apis = [this._loadObjFields(), this._loadData()].filter(Boolean);
     combineLatest(apis).subscribe(
       (rs) => {
-        for (const item of this.showingData) {
-          this._basicService.convertViewDataToEditData(
-            item,
-            this.dynamicObjFields
-          );
-        }
+        // for (const item of this.showingData) {
+        //   this._basicService.convertViewDataToEditData(
+        //     item,
+        //     this.dynamicObjFields
+        //   );
+        // }
         this.changeUrl();
       },
       (error) => {
@@ -395,12 +392,12 @@ export class DynamicFormComponent implements OnInit {
   loadData() {
     this._loadData().subscribe(
       (rs) => {
-        for (const item of this.showingData) {
-          this._basicService.convertViewDataToEditData(
-            item,
-            this.dynamicObjFields
-          );
-        }
+        // for (const item of this.showingData) {
+        //   this._basicService.convertViewDataToEditData(
+        //     item,
+        //     this.dynamicObjFields
+        //   );
+        // }
         this.changeUrl();
       },
       (error) => {
