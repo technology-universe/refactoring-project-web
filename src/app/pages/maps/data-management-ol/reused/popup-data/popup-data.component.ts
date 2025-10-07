@@ -41,6 +41,8 @@ import { PopupLogLeftComponent } from './popup-log-left/popup-log-left.component
 import { PopupService } from '../../shared/services/popup.service';
 import { Subscription } from 'rxjs';
 import { getUserFeature } from '@app/core/utils/user-params.util';
+import { FuncModuleCode } from '@app/shared/enums/func-module-code.enum';
+import { DynamicByAreaService } from '@app/core/services/dynamic/dynamic-by-area.service';
 
 @Component({
   selector: 'popup-data',
@@ -84,6 +86,7 @@ export class PopupDataComponent implements OnInit {
 
   //#region Constant
 
+  private readonly _FUNC_MODULE_CODE = FuncModuleCode.FMITDA;
   readonly GEO_TYPES = ['GeoPoint', 'GeoPolygon', 'GeoLineString'];
   readonly POPUP_SIZE = PopupSize;
   readonly isBNH = isBNH;
@@ -147,7 +150,8 @@ export class PopupDataComponent implements OnInit {
     private _userPermService: UserPermissionService,
     private _decimalPipe: DecimalPipe,
     private _router: Router,
-    private popupService: PopupService
+    private popupService: PopupService,
+    private _dynamicByAreaService: DynamicByAreaService
   ) {}
 
   //#endregion
@@ -326,8 +330,19 @@ export class PopupDataComponent implements OnInit {
   }
 
   deleteFeature($event) {
-    this._mapService
-      .deleteFeatureFromLayer(this._layerCode, this._layerSubCode, $event.id)
+    const id = $event.id;
+    const objClassCode = this._layerCode ?? '';
+    const objClassSubCode = this._layerSubCode ?? '';
+    const modelType = this.currentLayer.type;
+
+    this._dynamicByAreaService
+      .deleteObject(
+        id,
+        objClassCode,
+        objClassSubCode,
+        this._FUNC_MODULE_CODE,
+        modelType
+      )
       .subscribe(
         (rs) => {
           let result = rs as ApiReturnModel;
