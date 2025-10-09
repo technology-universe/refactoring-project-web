@@ -139,6 +139,7 @@ export class CreateGroupPermissionComponent {
   //#region Remote
 
   private _getListMenuByPermissionGroup(id: string) {
+    if (!id) return;
     this._mainService.getListMenuV2ByGroupId(id).subscribe((rs) => {
       const result = rs as ApiReturnModel;
       if (result.code === 0) {
