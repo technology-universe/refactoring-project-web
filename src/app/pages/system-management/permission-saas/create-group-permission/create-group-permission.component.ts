@@ -105,11 +105,19 @@ export class CreateGroupPermissionComponent {
     const value = {
       ...form,
       name: Basic.trimAndRemoveDoubleSpace(form.name),
-      id: this.groupPermissionId,
-      defaultMenu: {
-        id: form.defaultMenuId,
-      },
     };
+
+    if (this.groupPermissionId) {
+      value.id = this.groupPermissionId;
+    }
+
+    if (form.defaultMenuId) {
+      value.defaultMenu = {
+        id: form.defaultMenuId,
+      };
+    } else {
+      delete value.defaultMenuId;
+    }
 
     const returnData = {
       action: this.actionType,
