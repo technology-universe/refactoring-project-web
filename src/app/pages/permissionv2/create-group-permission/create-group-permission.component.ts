@@ -201,11 +201,10 @@ export class CreateGroupPermissionComponent {
     );
     this.actionType = data.action;
     this.groupPermissionId = data.id;
-    this.actionFormGroup.controls.type.disable({
-      onlySelf: !this.isCreateModal,
-    });
-    this._getListMenuByPermissionGroup(this.groupPermissionId);
     this.checkActionType();
+    if (!this.isCreateModal) this.actionFormGroup.controls.type.disable();
+    else this.actionFormGroup.controls.type.enable();
+    this._getListMenuByPermissionGroup(this.groupPermissionId);
   }
 
   private getDismissReason(reason: any): string {
