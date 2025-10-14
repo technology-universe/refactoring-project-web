@@ -70,8 +70,7 @@ export class DetailComponent implements OnInit {
   }
 
   getObjFields(code: string, subCode: string) {
-    const api = this.objClassModelType === ModelType.Dynamic ? this.dynamicService.getListViewObjectField('seqNum', 'asc', code, 'true') : this.mainService.getListObjFields(code, subCode, "");
-    api.subscribe(rs => {
+    this.mainService.getListObjFields(code, subCode, "").subscribe(rs => {
       let result = rs as ApiReturnModel;
       if (result.code == 0) {
         this.listObjFields = result.data as ObjectFieldModel[];

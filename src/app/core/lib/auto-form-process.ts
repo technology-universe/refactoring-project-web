@@ -437,7 +437,7 @@ export class AutoFormProcess {
         obj[key] = Basic.DateTimeLocalToDateTime(_value.value);
       } else {
         // obj[key] = _value.value ? _value.value + "" : "";
-        obj[key] = _value.value;
+        obj[key] = _value.value ?? _value;
       }
     }
     obj['applyFields'] = data?.applyFields;

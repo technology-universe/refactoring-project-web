@@ -1783,7 +1783,10 @@ export class MainClusterComponent implements AfterViewInit {
     const data = $event.data;
     const obj = AutoFormProcess.ProcessingDataToObject(data) as any;
 
-    const shape = obj?.shape ?? obj?.Shape;
+    const shape =
+      this._selectedLayerToUpdate.type === ModelType.Dynamic
+        ? data?.Shape
+        : obj?.shape;
     const shapeType =
       shape?.type ?? shape?.startsWith('POINT(')
         ? DrawType.Point
@@ -1826,8 +1829,9 @@ export class MainClusterComponent implements AfterViewInit {
         return;
       }
 
-      if (this._selectedLayerToEditor.type === ModelType.Dynamic) {
+      if (this._selectedLayerToUpdate.type === ModelType.Dynamic) {
         // obj.District = districtProperties;
+        obj.Shape = data.Shape;
         obj.Ward = wardProperties;
       } else {
         // obj.district = districtProperties;
@@ -3027,7 +3031,7 @@ export class MainClusterComponent implements AfterViewInit {
     //     layerSubCode
     //   );
     // else
-      this._popupDataComponent.open(layerName, data, layerCode, layerSubCode);
+    this._popupDataComponent.open(layerName, data, layerCode, layerSubCode);
     this._popupEditorComponent.close();
     // this._popupEditorDynamicComponent.close();
     this._popupSummaryComponent.close();
@@ -3056,7 +3060,7 @@ export class MainClusterComponent implements AfterViewInit {
         //     data
         //   );
         // else
-          this._popupEditorComponent?.open(layer, fields, PopupSize.MD, data);
+        this._popupEditorComponent?.open(layer, fields, PopupSize.MD, data);
       }
     );
   }

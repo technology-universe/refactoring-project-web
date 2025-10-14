@@ -290,9 +290,10 @@ export class TabsRecordDynamicComponent implements OnInit {
     //     this.countRecord = result.data.length.toString();
     //   }
     // });
-    const queryParams = { ...this._statistic, ...this._extraItemSelected };
-    if (queryParams.objClassCode) delete queryParams.objClassCode;
-    if (queryParams.objClassSubCode) delete queryParams.objClassSubCode;
+    // const queryParams = { ...this._statistic, ...this._extraItemSelected };
+    // if (queryParams.objClassCode) delete queryParams.objClassCode;
+    // if (queryParams.objClassSubCode) delete queryParams.objClassSubCode;
+    const queryParams = {};
     this._dynamicByAreaService
       .getListPagingObject(
         this.page,

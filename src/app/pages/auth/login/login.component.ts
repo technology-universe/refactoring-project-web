@@ -254,6 +254,7 @@ export class LoginComponent implements OnInit {
       //"password": form.Password,
       deviceId: this.deviceId,
       otpCode: null,
+      fcmToken : CacheAll.getCookie(CacheConst.FCM_TOEKN)
     };
     let loginType = this._authService.checkLoginType(form.Username);
     switch (loginType) {

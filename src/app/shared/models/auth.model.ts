@@ -7,6 +7,7 @@ export class LoginModel {
     password: string
     deviceId: string
     otpCode: string
+    fcmToken:string
 }
 
 export class TokenSSOModel {
