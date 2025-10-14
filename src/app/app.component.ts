@@ -5,6 +5,8 @@ import { environment } from '@env/environment';
 import { NavigationEnd, Router } from '@angular/router';
 import { AuthService } from './core/services/auth/auth.service';
 import { CookieService } from 'ngx-cookie-service';
+import { MessagingService } from './core/services/firebase/messaging.service';
+
 
 @Component({
   selector: 'app-root',
@@ -17,7 +19,8 @@ export class AppComponent implements OnInit {
     private _titleService: Title,
     private _router: Router,
     private _authService: AuthService,
-    private _cookieService: CookieService
+    private _cookieService: CookieService,
+    private messagingService: MessagingService
   ) {
     const newVersion = environment.VERSION;
     const storedVersion = localStorage.getItem('appVersion');
@@ -52,6 +55,8 @@ export class AppComponent implements OnInit {
   ngOnInit(): void {
     const link = document.querySelector("link[rel~='icon']");
     link['href'] = environment.INFORMATION.INFO_LOGO;
+    this.messagingService.requestPermission()
+
   }
 
   clearCookiesIfNewVersion(newVersion: string) {

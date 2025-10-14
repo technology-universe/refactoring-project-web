@@ -13,6 +13,7 @@ export const Constant = {
 }
 
 export const CacheConst = { 
+    FCM_TOEKN: "fcmToken",
     DEVICE_ID: "device_id",
     USER_TOKEN: "token",
     USER_TOKEN_SSO: "tokenSSO",
