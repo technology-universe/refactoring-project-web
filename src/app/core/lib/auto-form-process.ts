@@ -435,7 +435,11 @@ export class AutoFormProcess {
           _value.value?.length > 0
             ? Basic.trimAndRemoveDoubleSpace(_value.value)
             : null;
-      } else if (_value.type == 'DateTime') {
+      } else if (
+        _value.type == 'DateTime' ||
+        _value.type == 'Date' ||
+        _value.type == 'Time'
+      ) {
         obj[key] = Basic.DateTimeLocalToDateTime(_value.value);
       } else {
         // obj[key] = _value.value ? _value.value + "" : "";
