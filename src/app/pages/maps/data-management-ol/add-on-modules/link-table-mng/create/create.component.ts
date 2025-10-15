@@ -239,7 +239,8 @@ export class CreateComponent implements OnInit {
 
     const inSideOutSideCode = this._returnData?.['InsideOutside']?.object?.code;
     const parentData = inSideOutSideCode === 'INCLUSTER' ? this._returnData?.['IndustrialClusters'].object : inSideOutSideCode === 'INPARK' ? this._returnData?.['IndustrialPark'].object : undefined;
-    this.insideOutsideData = { parentData: parentData, parentLayer: this._basicService?.listObjClass?.find(item => item.code === (inSideOutSideCode === 'INCLUSTER' ? 'IndustrialCluster' : inSideOutSideCode === 'INPARK' ? 'IndustrialPark' : undefined)) };
+    const parentLayer = this._basicService?.listObjClass?.find(item => item.code === (inSideOutSideCode === 'INCLUSTER' ? 'IndustrialCluster' : inSideOutSideCode === 'INPARK' ? 'IndustrialPark' : undefined));
+    if (parentData && parentLayer) this.insideOutsideData = { parentData: parentData, parentLayer: parentLayer };
 
     if(this._returnData[this.censorshipStatusSub] && this._returnData[this.censorshipStatusSub].value == "2"){
       this.isCollapsed = false;
