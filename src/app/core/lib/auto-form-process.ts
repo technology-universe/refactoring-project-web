@@ -430,7 +430,7 @@ export class AutoFormProcess {
         } else {
           obj[key] = null;
         }
-      } else if (_value.type == 'string' && _value.componentUi == 'InputText') {
+      } else if (_value.componentUi == 'InputText') {
         obj[key] =
           _value.value?.length > 0
             ? Basic.trimAndRemoveDoubleSpace(_value.value)
