@@ -203,7 +203,7 @@
                 [displayFields]="item.value.displayFields"
                 [headerFields]="item.value.headerFields"
                 (onSelect)="item.value.value = $event; onChangeInput(item)"
-                (onSelectObject)="item.value.object = $event"
+                (onSelectObject)="item.value.objects = $event"
                 (onLoad)="item.value.dropdownData = $event"
               >
               </auto-form-multi-choice>
@@ -299,7 +299,7 @@
                       onSelectUnitField($event, getUnitField(item.key));
                       onChangeInput(unitField)
                     "
-                    (onSelectObject)="unitField.value.object = $event"
+                    (onSelectObject)="unitField.value.objects = $event"
                     (onLoad)="unitField.value.dropdownData = $event"
                   >
                   </auto-form-multi-choice>
@@ -543,7 +543,7 @@
                 [displayFields]="item.value.displayFields"
                 [headerFields]="item.value.headerFields"
                 (onSelect)="item.value.value = $event; onChangeInput(item)"
-                (onSelectObject)="item.value.object = $event"
+                (onSelectObject)="item.value.objects = $event"
                 (onLoad)="item.value.dropdownData = $event"
               >
               </auto-form-multi-choice>
@@ -641,7 +641,7 @@
                       onSelectUnitField($event, getUnitField(item.key));
                       onChangeInput(unitField)
                     "
-                    (onSelectObject)="unitField.value.object = $event"
+                    (onSelectObject)="unitField.value.objects = $event"
                     (onLoad)="unitField.value.dropdownData = $event"
                   >
                   </auto-form-multi-choice>
