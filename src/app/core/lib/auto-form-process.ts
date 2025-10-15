@@ -391,6 +391,7 @@ export class AutoFormProcess {
 
       let _value = value as any;
       if (!_value.componentUi || _value.componentUi == 'TextView') continue;
+      else if (typeof _value === 'string') obj[key] = _value;
       else if (_value.componentUi == 'Combobox(SingleChoice)') {
         if (_value.object) {
           obj[key] = _value.object;
@@ -438,7 +439,7 @@ export class AutoFormProcess {
         obj[key] = Basic.DateTimeLocalToDateTime(_value.value);
       } else {
         // obj[key] = _value.value ? _value.value + "" : "";
-        obj[key] = _value.value ?? _value;
+        obj[key] = _value.value;
       }
     }
     obj['applyFields'] = data?.applyFields;
