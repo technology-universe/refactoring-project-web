@@ -388,9 +388,10 @@ export class AutoFormProcess {
     for (const [key, value] of Object.entries(data)) {
       const isHide = this.isHideByParentCondition(value, data);
       if (isHide) continue;
-      
+
       let _value = value as any;
-      if (_value.componentUi == 'Combobox(SingleChoice)') {
+      if (!_value.componentUi || _value.componentUi == 'TextView') continue;
+      else if (_value.componentUi == 'Combobox(SingleChoice)') {
         if (_value.object) {
           obj[key] = _value.object;
           continue;
