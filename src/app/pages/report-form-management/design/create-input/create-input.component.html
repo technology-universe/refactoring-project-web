@@ -113,7 +113,15 @@
     <div class="container-fluid">
       <div class="row">
         <div class="mb-1 pt-0 pb-0 offset-xl-3 col-xl-5 col-12 result">
-          <span>{{ previewResult | number : '1.0-3' }}</span>
+          <p-tag
+            *ngIf="previewResult"
+            icon="pi pi-arrow-right"
+            severity="info"
+            [rounded]="true"
+            value="{{ previewResult | number : '1.0-3' }}"
+            [style]="{ 'font-size': '1.1rem' }"
+            styleClass="pl-2 pr-2"
+          ></p-tag>
         </div>
         <div class="button-group offset-xl-1 col-xl-3 col-12">
           <button
