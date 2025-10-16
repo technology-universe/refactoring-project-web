@@ -245,15 +245,6 @@ export class MapComponent implements AfterViewInit {
 
   //#endregion
 
-  isDataLayer(): boolean {
-    if (!this._layerData) return true;
-    else {
-      if (this._layerData.layerUrl) return true;
-      else return false;
-    }
-
-  }
-
   subscribe(data: LayerListModel) {
     this._layerData = data;
     this.selectedLayersObjClass = [

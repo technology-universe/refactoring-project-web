@@ -220,78 +220,78 @@ export class SidebarComponent implements OnInit {
     this.pubSubService.onSidebarClick(null);
   }
 
-  handleLimitInformation($event) {
-    $event.stopPropagation();
-    const restrictStatusType = RestrictStatusType.Limit;
-    this._limitInformationModal.open(restrictStatusType);
-  }
+  // handleLimitInformation($event) {
+  //   $event.stopPropagation();
+  //   const restrictStatusType = RestrictStatusType.Limit;
+  //   this._limitInformationModal.open(restrictStatusType);
+  // }
 
-  handleProvideInformation($event) {
-    $event.stopPropagation();
-    const restrictStatusType = RestrictStatusType.Provide;
-    this._provideInformationModal.open(restrictStatusType);
-  }
+  // handleProvideInformation($event) {
+  //   $event.stopPropagation();
+  //   const restrictStatusType = RestrictStatusType.Provide;
+  //   this._provideInformationModal.open(restrictStatusType);
+  // }
 
-  handleSubmitLimitInformation($event) {
-    this._limitInformationModal.close();
-    const restrictStatusType = $event as RestrictStatusType;
-    this.userService.notify(restrictStatusType).subscribe(
-      (rs) => {
-        let result = rs as ApiReturnModel;
-        if (result.code == 0) {
-          this.toast.success(result.message);
-        } else {
-          if (!this.authService.checkInvalidResponse(result))
-            this.toast.error(result.message);
-        }
-      },
-      (error) => {
-        this.toast.error(error.message);
-      }
-    );
-  }
+  // handleSubmitLimitInformation($event) {
+  //   this._limitInformationModal.close();
+  //   const restrictStatusType = $event as RestrictStatusType;
+  //   this.userService.notify(restrictStatusType).subscribe(
+  //     (rs) => {
+  //       let result = rs as ApiReturnModel;
+  //       if (result.code == 0) {
+  //         this.toast.success(result.message);
+  //       } else {
+  //         if (!this.authService.checkInvalidResponse(result))
+  //           this.toast.error(result.message);
+  //       }
+  //     },
+  //     (error) => {
+  //       this.toast.error(error.message);
+  //     }
+  //   );
+  // }
 
-  handleSubmitProvideInformation($event) {
-    this._provideInformationModal.close();
-    const restrictStatusType = $event as RestrictStatusType;
-    this.userService.notify(restrictStatusType).subscribe(
-      (rs) => {
-        let result = rs as ApiReturnModel;
-        if (result.code == 0) {
-          this.toast.success(result.message);
-        } else {
-          if (!this.authService.checkInvalidResponse(result))
-            this.toast.error(result.message);
-        }
-      },
-      (error) => {
-        this.toast.error(error.message);
-      }
-    );
-  }
+  // handleSubmitProvideInformation($event) {
+  //   this._provideInformationModal.close();
+  //   const restrictStatusType = $event as RestrictStatusType;
+  //   this.userService.notify(restrictStatusType).subscribe(
+  //     (rs) => {
+  //       let result = rs as ApiReturnModel;
+  //       if (result.code == 0) {
+  //         this.toast.success(result.message);
+  //       } else {
+  //         if (!this.authService.checkInvalidResponse(result))
+  //           this.toast.error(result.message);
+  //       }
+  //     },
+  //     (error) => {
+  //       this.toast.error(error.message);
+  //     }
+  //   );
+  // }
 
-  handleAgainstInformation($event) {
-    $event.stopPropagation();
-    this._againstInformationModal.open(null);
-  }
+  // handleAgainstInformation($event) {
+  //   $event.stopPropagation();
+  //   this._againstInformationModal.open(null);
+  // }
 
-  handleSubmitAgainstInformation($event) {
-    this._againstInformationModal.close();
-    this.userService.notify(RestrictStatusType.Against).subscribe(
-      (rs) => {
-        let result = rs as ApiReturnModel;
-        if (result.code == 0) {
-          this.toast.success(result.message);
-        } else {
-          if (!this.authService.checkInvalidResponse(result))
-            this.toast.error(result.message);
-        }
-      },
-      (error) => {
-        this.toast.error(error.message);
-      }
-    );
-  }
+  // handleSubmitAgainstInformation($event) {
+  //   this._againstInformationModal.close();
+  //   this.userService.notify(RestrictStatusType.Against).subscribe(
+  //     (rs) => {
+  //       let result = rs as ApiReturnModel;
+  //       if (result.code == 0) {
+  //         this.toast.success(result.message);
+  //       } else {
+  //         if (!this.authService.checkInvalidResponse(result))
+  //           this.toast.error(result.message);
+  //       }
+  //     },
+  //     (error) => {
+  //       this.toast.error(error.message);
+  //     }
+  //   );
+  // }
 
   //#endregion
 
