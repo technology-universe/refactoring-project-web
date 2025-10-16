@@ -184,10 +184,10 @@ export class PagesComponent implements OnInit {
       this.showFooter = data;
     });
 
-    if (!this.isPOCEnvironment) {
-      this._getTermsNew();
-      this._getPrivacyPolicyNew();
-    }
+    // if (!this.isPOCEnvironment) {
+    //   this._getTermsNew();
+    //   this._getPrivacyPolicyNew();
+    // }
   }
 
   //#endregion
@@ -209,11 +209,11 @@ export class PagesComponent implements OnInit {
 
     this.getListMenu();
 
-    const userId = CacheAll.getCookie(CacheConst.USER_ID);
-    if (this.isLoginUser && !this.isPOCEnvironment) {
-      this._checkExistTerms(userId);
-      this.checkFirstChangePassword();
-    }
+    // const userId = CacheAll.getCookie(CacheConst.USER_ID);
+    // if (this.isLoginUser && !this.isPOCEnvironment) {
+    //   this._checkExistTerms(userId);
+    //   this.checkFirstChangePassword();
+    // }
   }
 
   //#endregion
@@ -274,48 +274,48 @@ export class PagesComponent implements OnInit {
     document.querySelector('.sidebar-offcanvas')?.classList?.toggle('active');
   }
 
-  handleSkip($event) {
-    this._messageService.clear('terms');
-    // CacheAll.deleteCookie(CacheConst.IS_AGREE);
-    // CacheAll.deleteCookie(CacheConst.IS_AGREE_NEW);
-  }
+  // handleSkip($event) {
+  //   this._messageService.clear('terms');
+  //   // CacheAll.deleteCookie(CacheConst.IS_AGREE);
+  //   // CacheAll.deleteCookie(CacheConst.IS_AGREE_NEW);
+  // }
 
-  handleAgree($event) {
-    this._messageService.clear('terms');
-    CacheAll.deleteCookie(CacheConst.IS_AGREE);
-    CacheAll.deleteCookie(CacheConst.IS_AGREE_NEW);
+  // handleAgree($event) {
+  //   this._messageService.clear('terms');
+  //   CacheAll.deleteCookie(CacheConst.IS_AGREE);
+  //   CacheAll.deleteCookie(CacheConst.IS_AGREE_NEW);
 
-    const userId = CacheAll.getCookie(CacheConst.USER_ID);
-    const data = {
-      User: {
-        Id: userId,
-      },
-      Terms: {
-        Id: this.terms.id,
-      },
-      PrivacyPolicy: {
-        Id: this.privacyPolicy.id,
-      },
-      Status: {
-        Code: AgreementType.Yes,
-      },
-    };
-    this._agreeTermsAndPrivacyPolicy(userId, data);
-  }
+  //   const userId = CacheAll.getCookie(CacheConst.USER_ID);
+  //   const data = {
+  //     User: {
+  //       Id: userId,
+  //     },
+  //     Terms: {
+  //       Id: this.terms.id,
+  //     },
+  //     PrivacyPolicy: {
+  //       Id: this.privacyPolicy.id,
+  //     },
+  //     Status: {
+  //       Code: AgreementType.Yes,
+  //     },
+  //   };
+  //   this._agreeTermsAndPrivacyPolicy(userId, data);
+  // }
 
-  handleModal($event) {
-    this.displayModal = true;
-    this.modalType = $event as number;
-    if (this.modalType === 0) {
-      this.modalHeader = 'Điều khoản sử dụng';
-      return;
-    }
+  // handleModal($event) {
+  //   this.displayModal = true;
+  //   this.modalType = $event as number;
+  //   if (this.modalType === 0) {
+  //     this.modalHeader = 'Điều khoản sử dụng';
+  //     return;
+  //   }
 
-    if (this.modalType === 1) {
-      this.modalHeader = 'Chính sách bảo mật';
-      return;
-    }
-  }
+  //   if (this.modalType === 1) {
+  //     this.modalHeader = 'Chính sách bảo mật';
+  //     return;
+  //   }
+  // }
 
   //#endregion
 
@@ -361,88 +361,88 @@ export class PagesComponent implements OnInit {
     );
   }
 
-  private _getTermsNew() {
-    this._termsService.getNew().subscribe(
-      (rs) => {
-        const result = rs as ApiReturnModel;
-        if (result.code == 0) {
-          this.terms = result.data;
-          if (this.terms?.content) {
-            this.terms.content = decodeURIComponent(this.terms.content);
-          }
-        } else {
-          this._toastrService.error(result.message);
-        }
-      },
-      (error) => {
-        this._toastrService.error(error.message);
-      }
-    );
-  }
+  // private _getTermsNew() {
+  //   this._termsService.getNew().subscribe(
+  //     (rs) => {
+  //       const result = rs as ApiReturnModel;
+  //       if (result.code == 0) {
+  //         this.terms = result.data;
+  //         if (this.terms?.content) {
+  //           this.terms.content = decodeURIComponent(this.terms.content);
+  //         }
+  //       } else {
+  //         this._toastrService.error(result.message);
+  //       }
+  //     },
+  //     (error) => {
+  //       this._toastrService.error(error.message);
+  //     }
+  //   );
+  // }
 
-  private _getPrivacyPolicyNew() {
-    this._privacyPolicyService.getNew().subscribe(
-      (rs) => {
-        const result = rs as ApiReturnModel;
-        if (result.code == 0) {
-          this.privacyPolicy = result.data;
-          if (this.privacyPolicy?.content) {
-            this.privacyPolicy.content = decodeURIComponent(
-              this.privacyPolicy.content
-            );
-          }
-        } else {
-          this._toastrService.error(result.message);
-        }
-      },
-      (error) => {
-        this._toastrService.error(error.message);
-      }
-    );
-  }
+  // private _getPrivacyPolicyNew() {
+  //   this._privacyPolicyService.getNew().subscribe(
+  //     (rs) => {
+  //       const result = rs as ApiReturnModel;
+  //       if (result.code == 0) {
+  //         this.privacyPolicy = result.data;
+  //         if (this.privacyPolicy?.content) {
+  //           this.privacyPolicy.content = decodeURIComponent(
+  //             this.privacyPolicy.content
+  //           );
+  //         }
+  //       } else {
+  //         this._toastrService.error(result.message);
+  //       }
+  //     },
+  //     (error) => {
+  //       this._toastrService.error(error.message);
+  //     }
+  //   );
+  // }
 
-  private _agreeTermsAndPrivacyPolicy(userId: string, data: any) {
-    this._termsUser.update(userId, data).subscribe(
-      (rs) => {
-        const result = rs as ApiReturnModel;
-        if (result.code == 0) {
-          const message = this._translateService.instant('update-success');
-          this._toastrService.success(message);
-          CacheAll.setCookie(CacheConst.IS_AGREE, 'true', 0);
-          CacheAll.setCookie(CacheConst.IS_AGREE_NEW, 'true', 0);
-          this._routerService.navigate([
-            this.isEnt
-              ? SystemRoutingEnum.ENT_ROLE_HOME
-              : SystemRoutingEnum.HOME,
-          ]);
-        } else {
-          this._toastrService.error(result.message);
-        }
-      },
-      (error) => {
-        this._toastrService.error(error.message);
-      }
-    );
-  }
+  // private _agreeTermsAndPrivacyPolicy(userId: string, data: any) {
+  //   this._termsUser.update(userId, data).subscribe(
+  //     (rs) => {
+  //       const result = rs as ApiReturnModel;
+  //       if (result.code == 0) {
+  //         const message = this._translateService.instant('update-success');
+  //         this._toastrService.success(message);
+  //         CacheAll.setCookie(CacheConst.IS_AGREE, 'true', 0);
+  //         CacheAll.setCookie(CacheConst.IS_AGREE_NEW, 'true', 0);
+  //         this._routerService.navigate([
+  //           this.isEnt
+  //             ? SystemRoutingEnum.ENT_ROLE_HOME
+  //             : SystemRoutingEnum.HOME,
+  //         ]);
+  //       } else {
+  //         this._toastrService.error(result.message);
+  //       }
+  //     },
+  //     (error) => {
+  //       this._toastrService.error(error.message);
+  //     }
+  //   );
+  // }
 
-  private async _checkExistTerms(userId) {
-    const rs = await this._termsUserLog.checkExist(userId).toPromise();
-    const result = rs as ApiReturnModel;
-    const isExist = result.data;
-    CacheAll.setCookie(CacheConst.IS_AGREE, isExist, 0);
-    if (!isExist) this._showPopupNotExistTerms();
-    else await this._checkExistNewTerms(userId);
-    return result;
-  }
+  // private async _checkExistTerms(userId) {
+  //   const rs = await this._termsUserLog.checkExist(userId).toPromise();
+  //   const result = rs as ApiReturnModel;
+  //   const isExist = result.data;
+  //   CacheAll.setCookie(CacheConst.IS_AGREE, isExist, 0);
+  //   if (!isExist) this._showPopupNotExistTerms();
+  //   else await this._checkExistNewTerms(userId);
+  //   return result;
+  // }
 
-  private async _checkExistNewTerms(userId) {
-    const rs = await this._termsUserLog.checkExistNew(userId).toPromise();
-    const result = rs as ApiReturnModel;
-    const isExist = result.data;
-    CacheAll.setCookie(CacheConst.IS_AGREE_NEW, isExist, 0);
-    if (!isExist) this._showPopupNotExistNewTerms();
-    return result;
-  }
+  // private async _checkExistNewTerms(userId) {
+  //   const rs = await this._termsUserLog.checkExistNew(userId).toPromise();
+  //   const result = rs as ApiReturnModel;
+  //   const isExist = result.data;
+  //   CacheAll.setCookie(CacheConst.IS_AGREE_NEW, isExist, 0);
+  //   if (!isExist) this._showPopupNotExistNewTerms();
+  //   return result;
+  // }
 
   //#endregion
 

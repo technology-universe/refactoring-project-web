@@ -38,9 +38,9 @@ export class RegisterComponent implements OnInit {
   modalType: number;
   modalHeader: string;
 
-  terms: any;
-  privacyPolicy: any;
-  content: string;
+  // terms: any;
+  // privacyPolicy: any;
+  // content: string;
 
   constructor(
     private authService: AuthService,
@@ -78,16 +78,16 @@ export class RegisterComponent implements OnInit {
       ]),
     });
 
-    this.isPOCEnvironment =
-      environment.ENVIRONMENT_TYPE === EnvironmentType.POC;
-    if (!this.isPOCEnvironment) {
-      this.registerFormGroup.addControl(
-        'isAgree',
-        new FormControl(false, [Validators.required, Validators.requiredTrue])
-      );
-      this._getTermsNew();
-      this._getPrivacyPolicyNew();
-    }
+    // this.isPOCEnvironment =
+    //   environment.ENVIRONMENT_TYPE === EnvironmentType.POC;
+    // if (!this.isPOCEnvironment) {
+    //   this.registerFormGroup.addControl(
+    //     'isAgree',
+    //     new FormControl(false, [Validators.required, Validators.requiredTrue])
+    //   );
+    //   this._getTermsNew();
+    //   this._getPrivacyPolicyNew();
+    // }
   }
 
   get username() {
@@ -111,9 +111,9 @@ export class RegisterComponent implements OnInit {
   get address() {
     return this.registerFormGroup.get('address');
   }
-  get isAgree() {
-    return this.registerFormGroup.get('isAgree');
-  }
+  // get isAgree() {
+  //   return this.registerFormGroup.get('isAgree');
+  // }
   //register new acc
   onSubmit() {
     const form = this.registerFormGroup.value;
@@ -143,16 +143,16 @@ export class RegisterComponent implements OnInit {
       },
     };
 
-    if (!this.isPOCEnvironment) {
-      const term = {
-        id: this.terms?.id ?? '',
-      };
-      const privacyPolicy = {
-        id: this.privacyPolicy?.id ?? '',
-      };
-      registerData['terms'] = term;
-      registerData['privacyPolicy'] = privacyPolicy;
-    }
+    // if (!this.isPOCEnvironment) {
+    //   const term = {
+    //     id: this.terms?.id ?? '',
+    //   };
+    //   const privacyPolicy = {
+    //     id: this.privacyPolicy?.id ?? '',
+    //   };
+    //   registerData['terms'] = term;
+    //   registerData['privacyPolicy'] = privacyPolicy;
+    // }
 
     this.submitRegister(registerData);
   }
@@ -194,59 +194,59 @@ export class RegisterComponent implements OnInit {
     }
   }
 
-  handleModal($event) {
-    this.displayModal = true;
-    this.modalType = $event as number;
+  // handleModal($event) {
+  //   this.displayModal = true;
+  //   this.modalType = $event as number;
 
-    if (this.contentContainer?.nativeElement) {
-      const content =
-        this.modalType === 0 ? this.terms.content : this.privacyPolicy.content;
-      this.contentContainer.nativeElement.innerHTML = content;
-    }
+  //   if (this.contentContainer?.nativeElement) {
+  //     const content =
+  //       this.modalType === 0 ? this.terms.content : this.privacyPolicy.content;
+  //     this.contentContainer.nativeElement.innerHTML = content;
+  //   }
 
-    this.modalHeader =
-      this.modalType === 0 ? 'Điều khoản sử dụng' : 'Chính sách bảo mật';
-  }
+  //   this.modalHeader =
+  //     this.modalType === 0 ? 'Điều khoản sử dụng' : 'Chính sách bảo mật';
+  // }
 
-  private _getTermsNew() {
-    this._termsService.getNew().subscribe(
-      (rs) => {
-        const result = rs as ApiReturnModel;
-        if (result.code == 0) {
-          this.terms = result.data;
-          if (this.terms?.content) {
-            this.terms.content = decodeURIComponent(this.terms.content);
-          }
-        } else {
-          this._toastrService.error(result.message);
-        }
-      },
-      (error) => {
-        this._toastrService.error(error.message);
-      }
-    );
-  }
+  // private _getTermsNew() {
+  //   this._termsService.getNew().subscribe(
+  //     (rs) => {
+  //       const result = rs as ApiReturnModel;
+  //       if (result.code == 0) {
+  //         this.terms = result.data;
+  //         if (this.terms?.content) {
+  //           this.terms.content = decodeURIComponent(this.terms.content);
+  //         }
+  //       } else {
+  //         this._toastrService.error(result.message);
+  //       }
+  //     },
+  //     (error) => {
+  //       this._toastrService.error(error.message);
+  //     }
+  //   );
+  // }
 
-  private _getPrivacyPolicyNew() {
-    this._privacyPolicyService.getNew().subscribe(
-      (rs) => {
-        const result = rs as ApiReturnModel;
-        if (result.code == 0) {
-          this.privacyPolicy = result.data;
-          if (this.privacyPolicy?.content) {
-            this.privacyPolicy.content = decodeURIComponent(
-              this.privacyPolicy.content
-            );
-          }
-        } else {
-          this._toastrService.error(result.message);
-        }
-      },
-      (error) => {
-        this._toastrService.error(error.message);
-      }
-    );
-  }
+  // private _getPrivacyPolicyNew() {
+  //   this._privacyPolicyService.getNew().subscribe(
+  //     (rs) => {
+  //       const result = rs as ApiReturnModel;
+  //       if (result.code == 0) {
+  //         this.privacyPolicy = result.data;
+  //         if (this.privacyPolicy?.content) {
+  //           this.privacyPolicy.content = decodeURIComponent(
+  //             this.privacyPolicy.content
+  //           );
+  //         }
+  //       } else {
+  //         this._toastrService.error(result.message);
+  //       }
+  //     },
+  //     (error) => {
+  //       this._toastrService.error(error.message);
+  //     }
+  //   );
+  // }
 
   isWeakPassword(value: any) {
     const password = value.password?.toLowerCase();
