@@ -263,7 +263,7 @@ export class AutoFormProcess {
         }
 
         if (
-          field.dataType === 'Shape<double[]>' ||
+          field.dataType.includes('Shape') ||
           field.dataType === 'decimal' ||
           field.dataType === 'double' ||
           field.dataType === 'int' ||

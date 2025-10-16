@@ -104,7 +104,8 @@
                     class="p-0 col-12"
                     *ngIf="
                       item.value.componentUi &&
-                      item.value.componentUi != 'TextView'
+                      item.value.componentUi != 'TextView' &&
+                      !item.value.componentUi.includes('Geo')
                     "
                     [hidden]="fieldType?.show == '0'"
                   >
@@ -402,7 +403,8 @@
                   class="p-0 col-12"
                   *ngIf="
                     item.value.componentUi &&
-                    item.value.componentUi != 'TextView'
+                    item.value.componentUi != 'TextView' &&
+                    !item.value.componentUi.includes('Geo')
                   "
                 >
                   <div
@@ -687,7 +689,8 @@
                   class="p-0 col-12"
                   *ngIf="
                     item.value.componentUi &&
-                    item.value.componentUi != 'TextView'
+                    item.value.componentUi != 'TextView' &&
+                    !item.value.componentUi.includes('Geo')
                   "
                 >
                   <div

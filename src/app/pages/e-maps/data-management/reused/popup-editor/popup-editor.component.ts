@@ -79,7 +79,7 @@ export class PopupEditorComponent implements OnInit {
   private _basicInforFields: string[] = PopupConfig.basicInforFields;
   // private _notShowingEditorFields: string[] =
   //   PopupConfig.notShowingEditorFields;
-  private _notShowingEditorFields: string[] = ['shape'];
+  private _notShowingEditorFields: string[] = [];
   private _isShowConfirmInputModal: boolean = false;
 
   enterpriseDpiData: EnterpriseDpiModel = new EnterpriseDpiModel();
@@ -203,12 +203,11 @@ export class PopupEditorComponent implements OnInit {
         }
         coords.push(endPointCoord);
         //edit coordinates
-        this._returnData['shape'] = {
-          value: {
+        if (this._returnData['Shape'])
+          this._returnData['Shape'].value = {
             type: DrawType.LineString,
             coordinates: coords,
-          },
-        };
+          };
         electricPolesData.value = listPoles;
       }
 
@@ -777,6 +776,7 @@ export class PopupEditorComponent implements OnInit {
   updateConnectionLineRequired() {
     if (this.selectedLayer.shapeType !== DrawType.LineString) return;
 
+    this._returnData['Shape'].required = 0;
     if (
       this._returnData['StartPointObjClass']?.value?.includes(
         'SubstationElectric'
