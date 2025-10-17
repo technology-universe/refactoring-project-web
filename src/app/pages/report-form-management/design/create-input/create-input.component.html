@@ -1,16 +1,12 @@
 <ng-template #actionEFormInputModal let-modal>
   <div class="modal-header bg-white">
     <h5 class="modal-title">
-      <ng-container *ngIf="isCreateModal">
-        {{
-          'report_form_management-design_create_title' | translate
-        }}</ng-container
-      >
-      <ng-container *ngIf="!isCreateModal">
-        {{
-          'report_form_management-design_update_title' | translate
-        }}</ng-container
-      >
+      {{
+        (isCreateModal
+          ? 'report_form_management-design_create_title'
+          : 'report_form_management-design_update_title'
+        ) | translate
+      }}
     </h5>
     <button
       type="button"
@@ -25,10 +21,10 @@
   <div class="modal-body bg-white pb-0">
     <form class="form" [formGroup]="form">
       <div class="row mb-1 pt-0 pb-0">
-        <label for="name" class="col-form-p col-lg-1 col-md-2 mt-2 pt-2"
-          >{{ 'report_form_management-replace_code' | translate
-          }}<required-notify></required-notify>:</label
-        >
+        <label for="name" class="col-form-p col-lg-1 col-md-2 mt-2 pt-2">
+          {{ 'report_form_management-replace_code' | translate }}
+          <required-notify></required-notify>:
+        </label>
         <div class="col-lg-3 col-md-10 pr-2">
           <input
             type="text"
@@ -52,10 +48,10 @@
             </div>
           </div>
         </div>
-        <label for="name" class="col-form-p col-lg-1 col-md-2 mt-2 pt-2"
-          >{{ 'report_form_management-replace_name' | translate
-          }}<required-notify></required-notify>:</label
-        >
+        <label for="name" class="col-form-p col-lg-1 col-md-2 mt-2 pt-2">
+          {{ 'report_form_management-replace_name' | translate }}
+          <required-notify></required-notify>:
+        </label>
         <div class="col-lg-3 col-md-10 pr-2">
           <input
             type="text"
@@ -78,11 +74,9 @@
             </div>
           </div>
         </div>
-        <label for="minValue" class="col-form-p col-lg-1 col-md-2 mt-2 pt-2"
-          >{{
-            'report_form_management-replace_description' | translate
-          }}:</label
-        >
+        <label for="minValue" class="col-form-p col-lg-1 col-md-2 mt-2 pt-2">
+          {{ 'report_form_management-replace_description' | translate }}:
+        </label>
         <div class="col-lg-3 col-md-10 pr-2">
           <input
             type="text"
@@ -104,6 +98,7 @@
         </div>
       </div>
       <formula-design-form
+        [id]="id.value"
         [mathFormula]="mathFormula?.value"
         (onFormulaChange)="handleFormulaChange($event)"
       ></formula-design-form>
@@ -111,29 +106,8 @@
   </div>
   <div class="modal-footer bg-white">
     <div class="container-fluid">
-      <div class="row">
-        <div class="mb-1 pt-0 pb-0 offset-xl-3 col-xl-5 col-12 result">
-          <p-tag
-            *ngIf="previewResult"
-            icon="pi pi-arrow-right"
-            severity="info"
-            [rounded]="true"
-            value="{{ previewResult | number : '1.0-3' }}"
-            [style]="{ 'font-size': '1.1rem' }"
-            styleClass="pl-2 pr-2"
-          ></p-tag>
-        </div>
-        <div class="button-group offset-xl-1 col-xl-3 col-12">
-          <button
-            *ngIf="id.value"
-            type="button"
-            class="btn btn-info mr-2 p-2"
-            (click)="handlePreview()"
-          >
-            {{
-              'report_form_management-title-math_formula-preview' | translate
-            }}
-          </button>
+      <div class="row justify-content-end">
+        <div class="button-group">
           <button
             type="button"
             *ngIf="isCreateModal"

@@ -72,7 +72,6 @@ export class CreateInputComponent implements OnInit {
   actionType: string;
   scrollbarConfig: PerfectScrollbarConfigInterface = { suppressScrollX: false };
   tagModels: FormulaModel<any>[] = [];
-  previewResult: string;
 
   //#endregion
 
@@ -152,23 +151,6 @@ export class CreateInputComponent implements OnInit {
     );
   }
 
-  preview(id: string) {
-    this._mainService.ESRReportFormVariable_PreviewById(id).subscribe(
-      (rs) => {
-        const result = rs as ApiReturnModel;
-        if (result.code == 0) {
-          this.previewResult = result.data;
-        } else {
-          if (!this._authService.checkInvalidResponse(result))
-            this._toastService.error(result.message);
-        }
-      },
-      (error) => {
-        this._toastService.error(error.message);
-      }
-    );
-  }
-
   //#endregion
 
   //#region Event
@@ -209,43 +191,6 @@ export class CreateInputComponent implements OnInit {
 
     if (this.isCreateModal) this.create(data);
     else this.update(this.id.value, data);
-  }
-
-  handlePreview() {
-    this.previewResult = '';
-
-    if (this.tagModels?.length > 0) {
-      const firstTagType = this.tagModels[0].type;
-      const lastTagType = this.tagModels[this.tagModels.length - 1].type;
-      if (
-        firstTagType === MathFormulaType.Operator ||
-        lastTagType === MathFormulaType.Operator ||
-        lastTagType === MathFormulaType.GroupOpen
-      ) {
-        const message = this._translateService.instant(
-          'report_form_management-title-math_formula-incorrect'
-        );
-        this._toastService.warning(message);
-        return;
-      }
-
-      const tagGroupOpenModels = this.tagModels.filter(
-        (tagModel) => tagModel.type === MathFormulaType.GroupOpen
-      );
-      const tagGroupCloseModels = this.tagModels.filter(
-        (tagModel) => tagModel.type === MathFormulaType.GroupClose
-      );
-
-      if (tagGroupOpenModels?.length !== tagGroupCloseModels?.length) {
-        const message = this._translateService.instant(
-          'report_form_management-title-math_formula-incorrect'
-        );
-        this._toastService.warning(message);
-        return;
-      }
-    }
-
-    this.preview(this.id.value);
   }
 
   handleClose() {
@@ -304,7 +249,6 @@ export class CreateInputComponent implements OnInit {
     );
     this.actionType = actionType;
     this.checkActionType(data);
-    this.previewResult = '';
   }
 
   checkActionType(data: ESRReportFormVariable) {
