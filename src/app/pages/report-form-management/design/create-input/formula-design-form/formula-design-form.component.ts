@@ -169,6 +169,9 @@ export class FormulaDesignFormComponent implements OnInit {
           const result = rs as ApiReturnModel;
           if (result.code == 0) {
             this.layerAttributes = result.data as LayerFieldsModel[];
+            this.layerAttributes = this.layerAttributes.filter(
+              (attr) => attr.componentUI !== 'TextView'
+            );
           } else {
             if (!this._authService.checkInvalidResponse(result))
               this._toastService.error(result.message);
