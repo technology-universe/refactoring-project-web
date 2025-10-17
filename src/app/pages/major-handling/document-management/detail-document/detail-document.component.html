@@ -90,13 +90,13 @@
                                 <p class="col-form-p col-lg-4 col-md-4  ">{{'status' |
                                     translate}} :</p>
                                 <div class="col-lg-7 col-md-7 boxInput">
-                                    <p *ngIf="!documentDetail?.status.name" class="not-found-content mb-1">
+                                    <p *ngIf="!documentDetail?.status?.name" class="not-found-content mb-1">
                                         <em>{{'global_no-infor' |
                                             translate}}</em>
                                     </p>
                                     <p
-                                        [ngClass]="{'backColor0': documentDetail?.status.name=='Đang xử lý' || documentDetail?.status.name=='Đã thanh toán','backColor1':documentDetail?.status.name=='Đang chờ bổ sung','backColor2':documentDetail?.status.name=='Chưa xử lý quá hạn','backColor3':documentDetail?.status.name=='Đã xử lý trước hạn','backColor4':documentDetail?.status.name=='Đã xử lý đúng hạn','backColor5':documentDetail?.status.name=='Đã xử lý trễ hạn' || documentDetail?.status.name=='Chưa thanh toán','backColor6':documentDetail?.status.name=='Hủy','backColor7':documentDetail?.status.name=='Tồn','backColor8':documentDetail?.status.code=='8'}">
-                                        {{documentDetail?.status.name}}</p>
+                                        [ngClass]="getStatusColor(documentDetail)">
+                                        {{documentDetail?.status?.name}}</p>
                                 </div>
                             </div>
                         </div>
