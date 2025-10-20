@@ -699,5 +699,11 @@ export class MainService {
     return this.http.get(url);
   }
 
+  public quickCalculateMathFormula(data: any) {
+    const url = this.mainApiUrl.concat(ConstantReport.ESR_REPORT_FORM_VARIABLE_PREVIEW_QUICK);
+    
+    return this.http.post(url, data);
+  }
+
   //#endregion
 }

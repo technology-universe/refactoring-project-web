@@ -193,8 +193,82 @@ export class FormulaDesignFormComponent implements OnInit {
     return await this._layerListService.getLayerFieldDetail(id).toPromise();
   }
 
-  preview(id: string) {
-    this._mainService.ESRReportFormVariable_PreviewById(id).subscribe(
+  // preview(id: string) {
+  //   this._mainService.ESRReportFormVariable_PreviewById(id).subscribe(
+  //     (rs) => {
+  //       const result = rs as ApiReturnModel;
+  //       if (result.code == 0) {
+  //         this.previewResult = result.data;
+  //       } else {
+  //         if (!this._authService.checkInvalidResponse(result))
+  //           this._toastService.error(result.message);
+  //       }
+  //     },
+  //     (error) => {
+  //       this._toastService.error(error.message);
+  //     }
+  //   );
+  // }
+
+  quickPreview() {
+    if (this.tagModels?.length > 0) {
+      const firstTagType = this.tagModels[0].type;
+      const lastTagType = this.tagModels[this.tagModels.length - 1].type;
+      if (
+        firstTagType === MathFormulaType.Operator ||
+        lastTagType === MathFormulaType.Operator ||
+        lastTagType === MathFormulaType.GroupOpen
+      ) {
+        const message = this._translateService.instant(
+          'report_form_management-title-math_formula-incorrect'
+        );
+        this._toastService.warning(message);
+        return;
+      }
+
+      const tagGroupOpenModels = this.tagModels.filter(
+        (tagModel) => tagModel.type === MathFormulaType.GroupOpen
+      );
+      const tagGroupCloseModels = this.tagModels.filter(
+        (tagModel) => tagModel.type === MathFormulaType.GroupClose
+      );
+
+      if (tagGroupOpenModels?.length !== tagGroupCloseModels?.length) {
+        const message = this._translateService.instant(
+          'report_form_management-title-math_formula-incorrect'
+        );
+        this._toastService.warning(message);
+        return;
+      }
+    }
+
+    const mathFormulaArray = this.tagModels.map((tagModel) => {
+      const mathFormulaType = tagModel.type;
+      let formula;
+      switch (mathFormulaType) {
+        case MathFormulaType.ObjClass:
+          const layerFieldsModel = tagModel.value as LayerFieldsModel;
+          formula = layerFieldsModel.id;
+          break;
+
+        case MathFormulaType.Number:
+        case MathFormulaType.Operator:
+        case MathFormulaType.GroupOpen:
+        case MathFormulaType.GroupClose:
+          formula = tagModel.value;
+          break;
+      }
+      return formula;
+    });
+
+    const mathFormula = mathFormulaArray
+      .filter((element) => {
+        const number = Number(element);
+        return (!isNaN(number) && element !== null) || element;
+      })
+      .join('|');
+
+    this._mainService.quickCalculateMathFormula({ mathFormula }).subscribe(
       (rs) => {
         const result = rs as ApiReturnModel;
         if (result.code == 0) {
@@ -429,7 +503,8 @@ export class FormulaDesignFormComponent implements OnInit {
       }
     }
 
-    this.preview(this.id);
+    // this.preview(this.id);
+    this.quickPreview();
   }
 
   //#endregion
