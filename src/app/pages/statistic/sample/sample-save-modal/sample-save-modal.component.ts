@@ -63,7 +63,7 @@ export class SampleSaveModalComponent implements OnInit {
     public translate: TranslateService,
     private modalService: NgbModal,
     private reported: ReportService,
-    private authService: AuthService,
+    public authService: AuthService,
     private mainService: MainService
   ) {
     if (!this.size) this.size = 'lg';

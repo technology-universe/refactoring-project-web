@@ -4,6 +4,7 @@ import { TranslateService } from '@ngx-translate/core';
 import { ToastrService } from 'ngx-toastr';
 import { ReportService } from '../../shared/services/report.service';
 import { SampleModel } from '../../shared/sharemodles/sample.model';
+import { AuthService } from '@app/core/services/auth/auth.service';
 
 @Component({
   selector: 'view-sample',
@@ -26,7 +27,7 @@ export class ViewSampleComponent implements OnInit {
 
   sampleData: SampleModel = new SampleModel;
 
-  constructor(public toast: ToastrService, public translate: TranslateService,
+  constructor(public toast: ToastrService, public translate: TranslateService, public authService: AuthService,
     private reportService: ReportService, private modalService: NgbModal,
   ) {
     if (!this.size) this.size = 'md'; 
@@ -35,8 +36,7 @@ export class ViewSampleComponent implements OnInit {
 
   }
 
-  ngOnInit(): void {
-  }
+  ngOnInit(): void {}
 
   contentLoaded() {
     this.isLoading = false;

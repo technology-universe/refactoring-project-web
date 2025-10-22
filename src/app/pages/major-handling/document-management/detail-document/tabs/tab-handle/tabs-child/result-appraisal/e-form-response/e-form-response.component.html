@@ -52,7 +52,7 @@
                             <div *ngIf="isLoading" class="bg-spinner">
                                 <div class="spinner text-primary"></div>
                             </div>
-                            <ngx-doc-viewer *ngIf="srcUrl" [url]="srcUrl" viewer="google" class="file-viewer"
+                            <ngx-doc-viewer *ngIf="srcUrl" [url]="srcUrl + '?token=' + authService.token" viewer="google" class="file-viewer"
                                 (loaded)="contentLoaded()"></ngx-doc-viewer>
                         </div>
                         <div class="modal-footer bg-white">

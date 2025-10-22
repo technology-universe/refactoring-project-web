@@ -42,15 +42,14 @@ export class ModalLicenseComponent implements OnInit {
     public translate: TranslateService,
     private modalService: NgbModal,
     private documentService: DocumentService,
-    private authService: AuthService,
+    public authService: AuthService,
     private certService: CertificateService
   ) {
     if (!this.size) this.size = 'lg';
     if (!this.actionType) this.actionType = 'create';
   }
 
-  ngOnInit() {
-  }
+  ngOnInit() {}
 
   clickLink() {
     this.modalReference.close();
