@@ -1,4 +1,11 @@
-import { Component, ElementRef, OnInit, ViewChild } from '@angular/core';
+import {
+  Component,
+  ElementRef,
+  OnInit,
+  Sanitizer,
+  SecurityContext,
+  ViewChild,
+} from '@angular/core';
 import { Router, ActivatedRoute } from '@angular/router';
 import { ConfirmModalComponent } from '@reused/confirm-modal/confirm-modal.component';
 import { ToastrService } from 'ngx-toastr';
@@ -10,6 +17,7 @@ import { LayerListService } from '@app/core/services/layerlist/layerlist.service
 import { PopupConfig } from '@app/reused/shared/config/popup.config';
 import { PerfectScrollbarConfigInterface } from 'ngx-perfect-scrollbar';
 import { PrivacyPolicyService } from '@app/core/services/terms-privacy-policy/privacy-policy.service';
+import { DomSanitizer } from '@angular/platform-browser';
 
 @Component({
   selector: 'app-detail',
@@ -22,7 +30,10 @@ export class DetailComponent implements OnInit {
   @ViewChild(ConfirmModalComponent) private _deleteModal: ConfirmModalComponent;
   @ViewChild('contentContainer') set contentContainer(value: ElementRef) {
     if (!value) return;
-    value.nativeElement.innerHTML = this.content;
+    value.nativeElement.innerHTML = this._domSanitizer.sanitize(
+      SecurityContext.HTML,
+      this.content
+    );
   }
 
   //#endregion
@@ -63,7 +74,8 @@ export class DetailComponent implements OnInit {
     private _activatedRoute: ActivatedRoute,
     private _basicService: BasicService,
     private _layerListService: LayerListService,
-    private _privacyPolicyService: PrivacyPolicyService
+    private _privacyPolicyService: PrivacyPolicyService,
+    private _domSanitizer: DomSanitizer
   ) {
     this._activatedRoute.params.subscribe((params) => {
       this.dataId = params.id;

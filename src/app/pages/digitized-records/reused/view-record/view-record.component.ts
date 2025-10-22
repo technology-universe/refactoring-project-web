@@ -3,6 +3,7 @@ import { ModalDismissReasons, NgbModal, NgbModalRef } from '@ng-bootstrap/ng-boo
 import { TranslateService } from '@ngx-translate/core';
 import { ToastrService } from 'ngx-toastr';
 import { DataOld } from '../../share/modal/model';
+import { AuthService } from '@app/core/services/auth/auth.service';
 
 @Component({
   selector: 'app-view-record',
@@ -26,13 +27,12 @@ export class ViewRecordComponent implements OnInit {
   constructor(
     public toast: ToastrService,
     public translate: TranslateService,
+    public authService: AuthService,
     private modalService: NgbModal,
   ) {
     if (!this.size) this.size = 'lg'; 
   }
-  ngOnInit(): void {
-
-  }
+  ngOnInit(): void {}
   contentLoaded() {
     this.isLoading = false;
   }

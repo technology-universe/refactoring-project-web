@@ -47,7 +47,7 @@
               <label class="title">Nội dung:</label>
             </div>
             <div
-              #contentContainer
+              [innerHTML]="content"
               class="col-12 content-field"
               *ngIf="content"
             ></div>

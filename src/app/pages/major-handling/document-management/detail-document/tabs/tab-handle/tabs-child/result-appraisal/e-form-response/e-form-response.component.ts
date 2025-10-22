@@ -45,9 +45,7 @@ export class EFormResponseComponent implements OnInit {
     private documentService: DocumentService,
   ) { }
 
-  ngOnInit(): void {
-
-  }
+  ngOnInit(): void {}
   loadListEForm(admstrProcedSectorId, id) {
     this.documentService.getListEform(admstrProcedSectorId, id).subscribe(rs => {
       let result = rs as ApiReturnModel;

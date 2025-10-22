@@ -10,6 +10,7 @@ import { CacheAll } from '@core/lib/cache';
 export class SearchService {
   token: string;
   mainApiUrl = environment.MAIN_API_URL;
+  itdApiUrl = environment.ITD_API_URL;
   itpApiUrl = environment.ITP_API_URL;
 
   constructor(private http: HttpClient) {
@@ -22,7 +23,7 @@ export class SearchService {
       'Authorization': 'Bearer ' + this.token
     });
 
-    let url = this.mainApiUrl.concat(LayerConstant.LAYER_GET_LIST_DATA)
+    let url = this.itdApiUrl.concat(LayerConstant.LAYER_GET_LIST_DATA)
       .replace("{layer_code}", layerCode)
       .replace("{searchKey}", searchKey);
 

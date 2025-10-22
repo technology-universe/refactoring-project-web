@@ -7,7 +7,7 @@
     </div>
     <div class="modal-body bg-white">
         <div class="row view">
-            <ngx-doc-viewer *ngIf="srcUrl" (loaded)="contentLoaded()" [url]="srcUrl" viewer="google" style="width:100%;height:65vh;"></ngx-doc-viewer>
+            <ngx-doc-viewer *ngIf="srcUrl" (loaded)="contentLoaded()" [url]="srcUrl + '?token=' + authService.token" viewer="google" style="width:100%;height:65vh;"></ngx-doc-viewer>
         </div>
         <div class="row justify-content-end" *ngIf="isShow">
             <button [disabled]="!srcUrl" class="btn btn-primary mr-2 p-2" (click)="download()"

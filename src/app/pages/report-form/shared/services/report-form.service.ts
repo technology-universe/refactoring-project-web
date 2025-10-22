@@ -150,14 +150,15 @@ export class ReportFormService {
         validateRegex: RegexType.NONE,
         draggable: true,
         classIcon: 'mdi mdi-format-list-bulleted',
-      }, {
-        name: 'global_datatype_file',
-        code: 'file',
-        componentUi: 'FileUI',
-        validateRegex: RegexType.NONE,
-        draggable: true,
-        classIcon: 'mdi mdi-file-upload-outline',
-      }
+      },
+      // {
+      //   name: 'global_datatype_file',
+      //   code: 'file',
+      //   componentUi: 'FileUI',
+      //   validateRegex: RegexType.NONE,
+      //   draggable: true,
+      //   classIcon: 'mdi mdi-file-upload-outline',
+      // }
     ] as ReportFormDataTypeModel[];
 
     return data;
