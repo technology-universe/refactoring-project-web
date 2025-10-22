@@ -378,7 +378,7 @@ export class ResultAppraisalComponent implements OnInit {
   }
 
   addFeature(data: object) {
-    let obj = this.dataProcessingForActionObj(data);
+    let obj = AutoFormProcess.ProcessingDataToObject(data);
     obj['shape'] = {
       type: this.selectedLayer.shapeType,
       coordinates: this.addingFeatureData
@@ -419,61 +419,7 @@ export class ResultAppraisalComponent implements OnInit {
       this.toast.error(error.message);
     })
   }
-  dataProcessingForActionObj(data) {
-    let obj = {}
-    for (const [key, value] of Object.entries(data)) {
-      let _value = value as any
-      if (!key || !value) continue;
-      if (_value.componentUi == "Combobox(SingleChoice)") {
-        if (_value.value) {
-          obj[key] = {
-            code: _value.value
-          }
-        } else {
-          obj[key] = null
-        }
-      } else if (_value.type == "ArrayObjType" && _value.componentUi == "Combobox(MultiChoice)") {
-        if (_value.value) {
-          let stringArr = _value.value as string[];
-          let arr = [];
-          for (let i of stringArr) {
-            arr.push({
-              code: i
-            })
-          }
-          obj[key] = arr;
-        } else {
-          obj[key] = null
-        }
-      } else if (_value.type == "string") {
-        obj[key] = Basic.trimAndRemoveDoubleSpace(_value.value);
-      } else if (_value.type == "DateTime") {
-        obj[key] = Basic.DateTimeLocalToDateTime(_value.value);
-      } else {
-        obj[key] = _value.value;
-      }
-      //edit coordinates/district/ward
-      if (key === "district" || key === "shape") {
-        obj["district"] = {
-          code: _value.code
-        };
-      }
-      if (key === "ward") {
-        obj["ward"] = {
-          code: _value.code
-        };
-      }
-      if (key === "shape") {
-        obj["shape"] = _value;
-      }
-      //applied fields
-      if (key === "appliedFields") {
-        obj["appliedFields"] = _value;
-      }
-    }
-
-    return obj;
-  }
+  
   //update document
   updateDocument() {
     let data = {
@@ -677,7 +623,7 @@ export class ResultAppraisalComponent implements OnInit {
   }
 
   updateFeature(layerCode: string, layerSubCode: string, featureId: string, data: object) {
-    let obj = this.dataProcessingForActionObj(data) as any;
+    let obj = AutoFormProcess.ProcessingDataToObject(data);
     this.mapService.updateFeatureToLayer(layerCode, layerSubCode, featureId, obj).subscribe(rs => {
       let result = rs as ApiReturnModel;
       if (result.code == 0) {
@@ -851,5 +797,13 @@ export class ResultAppraisalComponent implements OnInit {
     //   }
     // }
     return true;
+  }
+
+  onSelect($event, item) {
+    const valueField = item?.value?.valueField;
+    item.value.object = $event;
+    item.value.value = $event
+      ? $event?.[valueField] ?? $event.id ?? $event.Id
+      : $event;
   }
 }
