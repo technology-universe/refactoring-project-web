@@ -34,6 +34,7 @@ import { SelectboxTableComponent } from '../../shared/components/selectbox-table
 import { ExtendedDataService } from '@app/pages/maps/extended/shared/services/extended-data.service';
 import { PopupOCRComponent } from '../popup-ocr/popup-ocr.component';
 import { ModelType } from '@app/shared/enums/model-type.enum';
+import { PopupSmartReaderComponent } from '../popup-smart-reader/popup-smart-reader.component';
 
 @Component({
   selector: 'popup-editor',
@@ -65,6 +66,8 @@ export class PopupEditorComponent implements OnInit {
   confirmModalComponent: ConfirmModalComponent;
   @ViewChild(PopupOCRComponent)
   popupOCRComponent: PopupOCRComponent;
+  @ViewChild(PopupSmartReaderComponent)
+  popupSmartReaderComponent: PopupSmartReaderComponent;
   @ViewChild(ConfirmInputModalComponent)
   confirmInputModalComponent: ConfirmInputModalComponent;
   @ViewChild(SelectboxTableComponent) _selectBoxTable: SelectboxTableComponent;
@@ -516,6 +519,13 @@ export class PopupEditorComponent implements OnInit {
         );
       }
     }
+  }
+
+  handleUploadSmartReader($event) {
+    Object.entries($event).forEach(([k, v]) => {
+      this._returnData[k].value = v;
+      this._returnData[k].isOCRValue = true;
+    });
   }
 
   handleUploadOCR($event) {

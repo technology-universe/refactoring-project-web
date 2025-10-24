@@ -35,6 +35,12 @@ import { DocumentCanvasComponent } from './reused/document-canvas/document-canva
 import { ConfirmDialogModule } from 'primeng/confirmdialog';
 import { DialogModule } from 'primeng/dialog';
 import { CalendarModule } from 'primeng/calendar';
+import { DropdownModule } from 'primeng/dropdown';
+import { PopupSmartReaderComponent } from './reused/popup-smart-reader/popup-smart-reader.component';
+import { TooltipModule } from 'primeng/tooltip';
+import { ButtonModule } from 'primeng/button';
+import { RippleModule } from 'primeng/ripple';
+import { DividerModule } from 'primeng/divider';
 
 @NgModule({
   declarations: [
@@ -59,6 +65,7 @@ import { CalendarModule } from 'primeng/calendar';
     MainClusterComponent,
     LayerListClusterComponent,
     PopupOCRComponent,
+    PopupSmartReaderComponent,
     DocumentCanvasComponent,
   ],
   imports: [
@@ -75,7 +82,12 @@ import { CalendarModule } from 'primeng/calendar';
     FileUploadModule,
     ConfirmDialogModule,
     DialogModule,
-    CalendarModule
+    CalendarModule,
+    DropdownModule,
+    TooltipModule,
+    ButtonModule,
+    RippleModule,
+    DividerModule,
   ],
 })
 export class DataManagementModule {}
