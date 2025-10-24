@@ -122,11 +122,11 @@ export class SubtableMainComponent implements OnInit {
         let result = rs as ApiReturnModel;
         if (result.code == 0) {
           this.currentUser = result.data;
-          if (this.currentUser?.enterprise) {
-            if (
-              this.currentUser?.enterprise?.objClassCode &&
-              this.currentUser?.enterprise?.code
-            ) {
+          if (this.currentUser?.enterprise && this.currentUser?.enterprise?.objClassCode && this.currentUser?.enterprise?.code) {
+            // if (
+            //   this.currentUser?.enterprise?.objClassCode &&
+            //   this.currentUser?.enterprise?.code
+            // ) {
               if (this.currentUser?.enterprise?.accept == '1') {
                 this.showOrHidenHeader = false;
                 this.showOrHidenCheckEnt = true;
@@ -165,8 +165,8 @@ export class SubtableMainComponent implements OnInit {
                 this.showOrHidenNotify = true;
                 this.showOrHidenSubTable = false;
               }
-            }
-          } else {
+            //}
+          } else if(this.currentUser?.role.code == "ENTERPRISE") {
             this.notify = 'subtable-register';
             this.showOrHidenHeader = true;
             this.showOrHidenCheckEnt = false;
