@@ -133,6 +133,7 @@ export class CertificateService {
       .replace('{departmentCode}', filter.department ? filter.department : '')
       .replace('{objClassCode}', filter.objClass ? filter.objClass : '')
       .replace('{actTypeCode}', filter.actType ? filter.actType : '')
+      .replace('{certTypeCode}', filter.certTypeCode ? filter.certTypeCode : '')
       .replace(
         '{admstrProcedId}',
         filter.admstrProced ? filter.admstrProced : ''
