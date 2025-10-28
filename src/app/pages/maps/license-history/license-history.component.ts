@@ -145,7 +145,7 @@ export class LicenseHistoryComponent implements OnInit {
   handleFilter($event) {
     
     this.filterData = $event;
-    console.log("filter", this.filterData)
+    this.filterData.certTypeCode = $event.certType
     this.page = 1;
     this._loadData(
       this.page,
