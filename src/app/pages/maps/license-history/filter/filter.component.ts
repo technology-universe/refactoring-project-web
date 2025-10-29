@@ -207,6 +207,7 @@ export class FilterComponent implements OnInit {
     if (this.filterData.objClass) return true;
     if (this.filterData.actType) return true;
     if (this.filterData.admstrProced) return true;
+    if (this.filterData.certTypeCode) return true;
     return false;
   }
 
