@@ -98,15 +98,7 @@ export class LicenseHistoryComponent implements OnInit {
   //#region Hook
 
   ngOnInit(): void {
-    // Initialize filterData with default values
-    this.filterData = {
-      business: '',
-      department: '',
-      objClass: '',
-      actType: '',
-      admstrProced: '',
-      certTypeCode: ''
-    };
+    
     this._loadData(
       this.page,
       this.sort,
@@ -164,6 +156,15 @@ export class LicenseHistoryComponent implements OnInit {
       this.searchKey,
       this.filterData
     );
+    // Initialize filterData with default values
+    this.filterData = {
+      business: '',
+      department: '',
+      objClass: '',
+      actType: '',
+      admstrProced: '',
+      certTypeCode: ''
+    };
   }
 
   handleToggleFilter() {
