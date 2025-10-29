@@ -9,6 +9,23 @@ export const Constant = {
     SM_USER_GET_LIST: 'user',
     SM_USER_LIST_PAGING: 'user/listPaging',
     SM_USER_CHANGE_PASS: 'user/changePassword/{user_id}',
+
+    //Base Route
+    BASE_CREATE: '{objClassCode}',
+    BASE_UPDATE: '{objClassCode}/{id}',
+    BASE_DELETE: "{objClassCode}/{id}",
+    BASE_GET_LIST: "{objClassCode}?sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}",
+    BASE_GET_LIST_PAGING: "{objClassCode}/listPaging?pageIndex={pageIndex}&pageSize={pageSize}&sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}",
+    BASE_GET_BY_ID: '{objClassCode}/{id}',
+    BASE_GET_BY_PARENTID: "{objClassCode}/of/{parentId}",
+    BASE_GET_HIDE: "{objClassCode}/hide/{userId}?sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}",
+    BASE_GET_SHOW: "{objClassCode}/show/{userId}?sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}",
+    BASE_GET_HIDE_1: "{objClassCode}?sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}&show=0",
+    BASE_GET_SHOW_1: "{objClassCode}?sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}&show=1",
+    BASE_EXPORT_EXCEL: "{objClassCode}/exportExcel?sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}",
+
+    UPLOAD_NEW: 'File/uploadNew',
+
     // AdmstrViolationPB
     ADMSTR_VIOLATION_PB_LIST_PAGING: "AdmstrViolationPB/listPaging?pageIndex={pageIndex}&pageSize={pageSize}&sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}",
     ADMSTR_VIOLATION_PB_LIST: "AdmstrViolationPB?sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}",
