@@ -55,6 +55,7 @@ export class FilterComponent implements OnInit {
     objClass: '',
     actType: '',
     admstrProced: '',
+    certTypeCode: ''
   };
   _returnData: object = {};
 
@@ -102,6 +103,7 @@ export class FilterComponent implements OnInit {
       objClass: '',
       actType: '',
       admstrProced: '',
+      certTypeCode: ''
     };
     this.setValue(this.filterData);
     this.checkActionType();
@@ -205,6 +207,7 @@ export class FilterComponent implements OnInit {
     if (this.filterData.objClass) return true;
     if (this.filterData.actType) return true;
     if (this.filterData.admstrProced) return true;
+    if (this.filterData.certTypeCode) return true;
     return false;
   }
 

@@ -53,11 +53,11 @@
         </div>
 
         <div class="col-12 pt-0 pb-0" *ngIf="totalCerts > 0">
-          <div class="table-responsive">
-            <perfect-scrollbar
+          <div class="table-responsive" style="overflow-y: auto; max-height: 75vh;">
+            <!-- <perfect-scrollbar
               [config]="scrollbarConfig"
               style="height: calc(100vh - 18em)"
-            >
+            > -->
               <table class="table table-hover fixed-width">
                 <thead class="header-table-fix">
                   <tr>
@@ -93,7 +93,22 @@
                   </tr>
                 </tbody>
               </table>
-            </perfect-scrollbar>
+            <!-- </perfect-scrollbar> -->
+          </div>
+          <div *ngIf="totalCerts > 0">
+            <ngb-pagination
+              [(page)]="page"
+              (pageChange)="handleChangePage($event)"
+              [pageSize]="pageSize"
+              [collectionSize]="totalCerts"
+              [boundaryLinks]="true"
+              [maxSize]="5"
+              [rotate]="true"
+              [ellipses]="false"
+              aria-label="Default pagination"
+              class="pt-3 pagination-rounded d-flex justify-content-end"
+            >
+            </ngb-pagination>
           </div>
         </div>
         <div class="mt-2" *ngIf="!totalCerts">
@@ -104,21 +119,6 @@
       </div>
     </div>
     <div class="card-footer">
-      <div *ngIf="totalCerts > 0">
-        <ngb-pagination
-          [(page)]="page"
-          (pageChange)="handleChangePage($event)"
-          [pageSize]="pageSize"
-          [collectionSize]="totalCerts"
-          [boundaryLinks]="true"
-          [maxSize]="5"
-          [rotate]="true"
-          [ellipses]="false"
-          aria-label="Default pagination"
-          class="pt-3 pagination-rounded d-flex justify-content-end"
-        >
-        </ngb-pagination>
-      </div>
     </div>
   </div>
 </div>

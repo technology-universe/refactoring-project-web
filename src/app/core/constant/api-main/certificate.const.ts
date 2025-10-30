@@ -8,6 +8,6 @@ export const CertificateConstant = {
   //PB LICENSE HISTORY
   LIST_LICENSE_HISTORY: 'PbCertLog?searchKey={searchKey}',
   LIST_PAGING_LICENSE_HISTORY:
-    'PbCertLog/listPaging?pageIndex={page}&sortOrder={sort}&sortBy={sortBy}&searchKey={searchKey}&businessCode={businessCode}&departmentCode={departmentCode}&objClassCode={objClassCode}&actTypeCode={actTypeCode}&admstrProcedId={admstrProcedId}',
+    'PbCertLog/listPaging?pageIndex={page}&sortOrder={sort}&sortBy={sortBy}&searchKey={searchKey}&businessCode={businessCode}&departmentCode={departmentCode}&objClassCode={objClassCode}&actTypeCode={actTypeCode}&certTypeCode={certTypeCode}&admstrProcedId={admstrProcedId}',
   CRUD_LICENSE_HISTORY: 'PbCertLog/{id}',
 };

@@ -50,6 +50,7 @@ export class FilterLicenseHistoryModel {
   objClass: string;
   actType: string;
   admstrProced: string;
+  certTypeCode: string;
 }
 
 export class fileUpload {
