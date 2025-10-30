@@ -7,11 +7,6 @@ import { environment } from '@env/environment';
 import { DatePipe } from '@angular/common';
 import { isHGI } from '@app/core/lib/check-province-code';
 import { BaseUploadFileOutputModel } from '../base-upload-file/base-upload-file.model';
-import { BaseApiService } from '@app/core/services/dynamic/base-api.service';
-import { ApiReturnModel } from '@app/shared/models/global.model';
-import { takeUntilDestroyed } from '@app/core/utils/take-until-destroyed';
-import { ToastrService } from 'ngx-toastr';
-import { TranslateService } from '@ngx-translate/core';
 
 @Component({
   selector: 'auto-form',
@@ -28,8 +23,7 @@ export class AutoFormComponent implements OnInit {
   @Input() numberOfColumns: number = 1;
   @Output() onFormChange = new EventEmitter<object>();
   @Output() onClickGeoPoint = new EventEmitter<object>();
-
-  API_SYSTEM = environment.SYSTEM_API_URL;
+  @Output() onBaseUploadFilesChange = new EventEmitter<BaseUploadFileOutputModel[]>();
 
   isHGI = isHGI;
   dataKeyValuePairs: any = [];
@@ -40,9 +34,6 @@ export class AutoFormComponent implements OnInit {
   constructor(
     private pubSubService: PubSubService,
     private _datePipe: DatePipe,
-    private _toastrService: ToastrService,
-    private translate: TranslateService,
-    private baseApiService: BaseApiService
   ) {}
 
   ngOnInit(): void {
@@ -267,46 +258,6 @@ export class AutoFormComponent implements OnInit {
     else {
       this.baseUploadFileOutputs[index] = $event;
     }
-  }
-
-  processBaseUploadFile(objId: string) {
-    this.baseUploadFileOutputs.forEach(obj => {
-      this.callApiUploadFile(obj, objId);
-    });
-  }
-
-  callApiUploadFile(output: BaseUploadFileOutputModel, objId: string) {
-    if (output.addList.length <= 0 && output.deleteList.length <= 0) return;
-    let files: File[] = [];
-    let nameAlias = '';
-    output.addList.forEach(obj => {
-      if (obj.file) {
-        files.push(obj.file as File);
-        nameAlias += (obj.name ?? '') + '|';
-      }
-    });
-    if (nameAlias != '') nameAlias = nameAlias.substring(0, nameAlias.length - 1);
-    if (files.length > 0) {
-      this.baseApiService.uploadFile(files, output.fileTypeCode, objId, nameAlias).pipe(takeUntilDestroyed(this)).subscribe({ next: (resp) => {
-        let result = resp as ApiReturnModel;
-        if (result.code === 0) {
-          this._toastrService.error(this.translate.instant("global_upload_file_success"));
-        } else {
-          this._toastrService.error(result.message);
-        }
-      },error: err => {
-        this._toastrService.error(err.message);
-      }});
-    }
-    if (output.deleteList.length > 0) {
-      this.baseApiService.deleteMultiple(this.API_SYSTEM, 'SysFile', output.deleteList, '?fileTypeCode=' + output.fileTypeCode).pipe(takeUntilDestroyed(this)).subscribe({ next: (resp) => {
-        let result = resp as ApiReturnModel;
-        if (result.code !== 0) {
-          this._toastrService.error(result.message);
-        }
-      },error: err => {
-        this._toastrService.error(err.message);
-      }});
-    }
+    this.onBaseUploadFilesChange.emit(this.baseUploadFileOutputs);
   }
 }
