@@ -30,7 +30,11 @@ export class DynamicSelectboxMultiChoiceComponent implements OnInit {
   }
 
   ngOnChanges(): void {
-    this.returnData = this.currentValue ? this.currentValue : [];
+    //comment cũ
+    //this.returnData = this.currentValue ? this.currentValue : [];
+    // Reset lại danh sách lựa chọn mỗi khi input thay đổi
+    this.returnData = Array.isArray(this.currentValue) ? [...this.currentValue] : [];
+    this.showingData = [];
     this.loadData(this.searchKey);
   }
 
@@ -38,21 +42,34 @@ export class DynamicSelectboxMultiChoiceComponent implements OnInit {
     this.loadData(this.searchKey);
   }
 
+  // checkCheckbox(code: string) {
+  //   let data;
+
+  //   for (let i of this.returnData) {
+  //     if (code === i) data = code
+  //   }
+
+  //   if (data) return true;
+  //   else return false;
+  // }
+
+  //thay đổi do truyền cả name nữa
   checkCheckbox(code: string) {
-    let data;
+    if (!this.returnData) return false;
 
-    for (let i of this.returnData) {
-      if (code === i) data = code
-    }
-
-    if (data) return true;
-    else return false;
+    // Nếu returnData chứa object {code, name}
+    return this.returnData.some((item: any) =>
+      (typeof item === 'string' && item === code) ||
+      (item?.code === code)
+    );
   }
 
   onCheck(data, isCheck: boolean) {
     let code = data.code;
+    // bổ sung truyền thêm name
+    let name = data.name;
     if (isCheck) {
-      this.returnData.push(code)
+      this.returnData.push({code, name})
     } else {
       const index = this.returnData.findIndex(element => element === code);
       if (index >= 0) {

@@ -468,13 +468,15 @@ export class AutoFormProcess {
       ) {
         if (_value.value) {
           let stringArr = _value.value as string[];
-          let arr = [];
-          for (let i of stringArr) {
-            arr.push({
-              code: i,
-            });
-          }
-          obj[key] = arr;
+          //chỉnh sửa chổ này cho hiển thị cả tên cho danh mục chọn nhiều
+          // let arr = [];
+          // for (let i of stringArr) {
+          //   arr.push({
+          //     code: i,
+          //     
+          //   });
+          // }
+          obj[key] = stringArr;
         } else {
           obj[key] = null;
         }
