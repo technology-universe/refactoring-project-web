@@ -1,4 +1,4 @@
-import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
+import { Component, EventEmitter, Input, OnInit, Output, ViewChild } from '@angular/core';
 import { TranslateService } from '@ngx-translate/core';
 import { Destroyable, takeUntilDestroyed } from '../../core/utils/take-until-destroyed';
 import { ApiReturnModel } from '@app/shared/models/global.model';
@@ -7,6 +7,7 @@ import { BaseApiService } from '../../core/services/dynamic/base-api.service';
 import { environment } from '../../../environments/environment';
 import { BaseUploadFileModel, BaseUploadFileOutputModel } from './base-upload-file.model';
 import { saveAs } from 'file-saver';
+import { NgbModal, NgbModalRef } from '@ng-bootstrap/ng-bootstrap';
 
 @Destroyable()
 @Component({
@@ -16,6 +17,7 @@ import { saveAs } from 'file-saver';
 })
 
 export class BaseUploadFileComponent implements OnInit {
+  @ViewChild('multiUploadFileModal') modalBaseUploadFile: any;
   @Input() objId: string = '';
   @Input() fileTypeCode: string = 'Avatar';
   @Input() title: string = '';
@@ -37,11 +39,13 @@ export class BaseUploadFileComponent implements OnInit {
   fileSize!: number;
   numOfFiles: number = 0;
   editKey: string | null = null;
+  modalReference: NgbModalRef;
 
   constructor(
     private _toastrService: ToastrService,
     private translate: TranslateService,
-    private baseApiService: BaseApiService
+    private baseApiService: BaseApiService,
+    private modalService: NgbModal
   ) {}
 
   ngOnInit(): void {
@@ -137,6 +141,11 @@ export class BaseUploadFileComponent implements OnInit {
 
   openUploadFileModal() {
     this.isVisibleUpload = true;
+    this.modalReference = this.modalService.open(this.modalBaseUploadFile, {
+      ariaLabelledBy: 'modal-basic-title',
+      centered: false,
+      size: 'lg',
+    });
   }
 
   private validateFile(file: File): boolean {
@@ -200,6 +209,7 @@ export class BaseUploadFileComponent implements OnInit {
       this.onSave.emit(undefined);
     }
     this.isVisibleUpload = false;
+    this.modalReference.close();
   }
 
   cancel() {
@@ -209,6 +219,7 @@ export class BaseUploadFileComponent implements OnInit {
     this.tempDelFiles = [];
     this.fileList = [];
     this.isVisibleUpload = false;
+    this.modalReference.close();
   }
   
   deleteFile(data: BaseUploadFileModel){
