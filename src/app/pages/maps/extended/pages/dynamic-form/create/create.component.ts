@@ -280,7 +280,7 @@ export class CreateComponent implements OnInit {
       this.baseApiService.uploadFile(files, output.fileTypeCode, objId, nameAlias).pipe(takeUntilDestroyed(this)).subscribe({ next: (resp) => {
         let result = resp as ApiReturnModel;
         if (result.code === 0) {
-          this._toastrService.error(this._translateService.instant("global_upload_file_success"));
+          this._toastrService.success(this._translateService.instant("global_upload_file_success"));
         } else {
           this._toastrService.error(result.message);
         }
