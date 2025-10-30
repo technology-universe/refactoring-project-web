@@ -64,6 +64,7 @@ export class AutoFormProcess {
         let minDateTimeField;
         let preventInput;
         let defaultValue;
+        let fileTypeCode;
 
         if (Basic.checkValidJSONString(field.extra)) {
           const json = JSON.parse(field.extra);
@@ -86,6 +87,7 @@ export class AutoFormProcess {
           minDateTimeField = json?.minDateTimeField;
           preventInput = json?.preventInput;
           defaultValue = json?.defaultValue;
+          fileTypeCode = json?.fileTypeCode;
 
           if (parentCmbUI) {
             getParentCmbUI = parentCmbUI;
@@ -134,6 +136,7 @@ export class AutoFormProcess {
             parentCmbUI: getParentCmbUI,
             parentMeasureCmbUI: getParentMeasureCmbUI,
             fieldSize: field.fieldSize,
+            fileTypeCode: fileTypeCode
           } as AutoFormDataModel;
 
         if (field.componentUI == 'Combobox(SingleChoice)') {
