@@ -224,24 +224,24 @@
                     </td>
                     <td class="text-center">
                       <label
-                        *ngIf="user.role.code === 'ADMIN'"
+                        *ngIf="user.role && user.role.code === 'ADMIN'"
                         class="badge badge-pill badge-bg-warning"
-                        >{{ user.role.code }}</label
+                        >{{ user.role?.code }}</label
                       >
                       <label
-                        *ngIf="user.role.code === 'OPERATOR'"
+                        *ngIf="user.role && user.role.code === 'OPERATOR'"
                         class="badge badge-pill badge-bg-primary"
-                        >{{ user.role.code }}</label
+                        >{{ user.role?.code }}</label
                       >
                       <label
-                        *ngIf="user.role.code === 'LGSP'"
+                        *ngIf="user.role && user.role.code === 'LGSP'"
                         class="badge badge-pill badge-bg-info"
-                        >{{ user.role.code }}</label
+                        >{{ user.role?.code }}</label
                       >
                       <label
-                        *ngIf="!defaultRoles.includes(user.role.code)"
+                        *ngIf="!defaultRoles.includes(user.role?.code)"
                         class="badge badge-pill badge-bg-success"
-                        >{{ user.role.code }}</label
+                        >{{ user.role?.code }}</label
                       >
                     </td>
                     <td *ngIf="user.department" class="department-overflow">

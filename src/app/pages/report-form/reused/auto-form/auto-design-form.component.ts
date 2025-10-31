@@ -53,7 +53,6 @@ export class AutoDesignFormComponent implements OnInit {
   }
 
   onChangeMultiSelectbox(event) {
-    console.log("After transform:", JSON.parse(JSON.stringify(this.data)));
     this.onFormChange.emit(this.data);
     this.pubSubService.onSelectSelectboxPub(this.data);
     
