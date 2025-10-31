@@ -209,6 +209,17 @@
               </auto-form-multi-choice>
             </div>
             <div
+              class="mb-2"
+              *ngIf="item.value.componentUi === 'FileUI'"
+            >
+              <base-upload-file
+                  [title]="item.value.name | translate"
+                  [objId]="objId"
+                  [fileTypeCode]="item.value.fileTypeCode"
+                  (onSave)="onSaveBaseUploadFile($event)"
+              ></base-upload-file>
+            </div>
+            <div
               *ngIf="item.value.componentUi === 'GeoPoint'"
               class="mb-2 geo-point-grid"
             >
@@ -547,6 +558,17 @@
                 (onLoad)="item.value.dropdownData = $event"
               >
               </auto-form-multi-choice>
+            </div>
+            <div
+              class="mb-2"
+              *ngIf="item.value.componentUi === 'FileUI'"
+            >
+              <base-upload-file
+                  [title]="item.value.name | translate"
+                  [objId]="objId"
+                  [fileTypeCode]="item.value.fileTypeCode"
+                  (onSave)="onSaveBaseUploadFile($event)"
+              ></base-upload-file>
             </div>
             <div
               *ngIf="item.value.componentUi === 'GeoPoint'"
