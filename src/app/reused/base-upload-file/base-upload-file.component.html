@@ -10,14 +10,16 @@
         <h5 class="modal-title">
             <em class="mdi mdi-upload" title="{{title}}"></em>{{ title }}
         </h5>
-        <button class="btn btn-info p-2" (click)="fileInput.click()">
-            <em class="mdi mdi-upload"></em>
-            {{ "global_records-choosing-file" | translate}}
-        </button>
-        <input #fileInput type="file" hidden="true" (change)="onChangeFiles($event)" [multiple]="true" [accept]="fileType" />
-        <span class="fileType">
-            [ {{ fileType }} - {{ displayFileSize(fileSize) }} ]
-        </span>
+        <div class="div-float-center">
+            <button class="btn btn-info p-2" (click)="fileInput.click()">
+                <em class="mdi mdi-upload"></em>
+                {{ "global_records-choosing-file" | translate}}
+            </button>
+            <input #fileInput type="file" hidden="true" (change)="onChangeFiles($event)" [multiple]="true" [accept]="fileType" />
+            <span class="fileType">
+                [ {{ fileType }} - {{ displayFileSize(fileSize) }} ]
+            </span>
+        </div>
         <button class="close" aria-label="Close" (click)="cancel()">
             <span aria-hidden="true">&times;</span>
         </button>

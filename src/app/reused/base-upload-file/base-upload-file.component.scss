@@ -34,3 +34,22 @@
   border-radius: 4px;
   padding: 4px 11px;
 }
+
+.modal-header {
+  display: flex;
+  align-items: center;
+  gap: 1rem; /* Khoảng cách giữa các khối */
+}
+
+.modal-title {
+  margin-right: auto; /* đẩy sang trái */
+}
+
+.div-float-center {
+  margin: 0 auto; /* luôn nằm giữa */
+}
+
+.close {
+  margin-left: auto; /* đẩy sang phải */
+}
+
