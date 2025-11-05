@@ -238,8 +238,9 @@ export class ExtendedFormComponent implements OnInit, AfterViewChecked {
             const json = JSON.parse(element.value);
             if (this._returnData[element.reportDesignCode].componentUI === 'Combobox(SingleChoice)') {
               this._returnData[element.reportDesignCode].value = json;
-            } else if (this._returnData[element.reportDesignCode].componentUI === 'Combobox(MultiChoice)') {
-              this._returnData[element.reportDesignCode].value = json.map(ele => ele.code);
+              // thay đổi cho danh sách chọn nhiều
+            // } else if (this._returnData[element.reportDesignCode].componentUI === 'Combobox(MultiChoice)') {
+            //   this._returnData[element.reportDesignCode].value = json.map(ele => ele.code);
             } else {
               this._returnData[element.reportDesignCode].value = json;
             }
