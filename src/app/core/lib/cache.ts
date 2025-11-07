@@ -44,6 +44,11 @@ export class CacheAll {
                 return c.substring(cookieName.length, c.length);
             }
         }
+
+        if (name === CacheConst.USER_TOKEN) {
+            CacheAll.clearSystemConfig();
+        }
+        
         return '';
     }
   
