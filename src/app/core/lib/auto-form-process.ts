@@ -64,6 +64,7 @@ export class AutoFormProcess {
         let minDateTimeField;
         let preventInput;
         let defaultValue;
+        let fileTypeCode;
 
         if (Basic.checkValidJSONString(field.extra)) {
           const json = JSON.parse(field.extra);
@@ -86,6 +87,7 @@ export class AutoFormProcess {
           minDateTimeField = json?.minDateTimeField;
           preventInput = json?.preventInput;
           defaultValue = json?.defaultValue;
+          fileTypeCode = json?.fileTypeCode;
 
           if (parentCmbUI) {
             getParentCmbUI = parentCmbUI;
@@ -134,6 +136,7 @@ export class AutoFormProcess {
             parentCmbUI: getParentCmbUI,
             parentMeasureCmbUI: getParentMeasureCmbUI,
             fieldSize: field.fieldSize,
+            fileTypeCode: fileTypeCode
           } as AutoFormDataModel;
 
         if (field.componentUI == 'Combobox(SingleChoice)') {
@@ -468,13 +471,15 @@ export class AutoFormProcess {
       ) {
         if (_value.value) {
           let stringArr = _value.value as string[];
-          let arr = [];
-          for (let i of stringArr) {
-            arr.push({
-              code: i,
-            });
-          }
-          obj[key] = arr;
+          //chỉnh sửa chổ này cho hiển thị cả tên cho danh mục chọn nhiều
+          // let arr = [];
+          // for (let i of stringArr) {
+          //   arr.push({
+          //     code: i,
+          //     
+          //   });
+          // }
+          obj[key] = stringArr;
         } else {
           obj[key] = null;
         }
