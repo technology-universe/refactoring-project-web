@@ -3,6 +3,7 @@ import { Injectable } from '@angular/core';
 import { environment } from '@env/environment';
 import { CacheAll } from '../lib/cache';
 import { CacheConst } from './AnyConstant';
+import { getUserArea } from '../utils/user-params.util';
 
 @Injectable()
 export class GlobalVariables {
@@ -28,5 +29,5 @@ export class GlobalVariables {
   public static translateJsonText = decodeURIComponent(
     environment.TRANSLATE_JSON_TEXT
   );
-  public static WKT = decodeURIComponent(environment.WKT);
+  public static WKT = decodeURIComponent(getUserArea()?.wkt ?? environment.WKT);
 }

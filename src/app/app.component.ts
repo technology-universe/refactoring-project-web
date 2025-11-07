@@ -61,6 +61,7 @@ export class AppComponent implements OnInit {
 
   clearCookiesIfNewVersion(newVersion: string) {
     this._cookieService.deleteAll('/');
+    localStorage.clear();
     localStorage.setItem('appVersion', newVersion);
     window.location.reload();
   }
