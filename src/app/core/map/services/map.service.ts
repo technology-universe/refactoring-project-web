@@ -125,7 +125,7 @@ export class MapService {
     return getUserArea()?.bbox;
   }
   get wkt() {
-    return decodeURIComponent(getUserArea()?.wkt);
+    return decodeURIComponent(getUserArea()?.wkt ?? environment.WKT);
   }
   get center() {
     const value = getUserArea()?.center;
@@ -1623,6 +1623,7 @@ export class MapService {
   }
 
   private configMap() {
+    if (!this.wkt) return;
     proj4.defs(this.PROJCS_NAME, this.wkt);
     register(proj4);
   }

@@ -503,11 +503,11 @@ export class SidebarComponent implements OnInit {
   checkImg() {
     let imgUrl = CacheAll.getCookie(CacheConst.USER_IMAGE);
     this.avatarUrl = imgUrl;
-    return this.avatarUrl.toLowerCase().match(/\.(jpeg|jpg|gif|png)$/) != null;
+    return this.avatarUrl?.toLowerCase()?.match(/\.(jpeg|jpg|gif|png)$/) != null;
   }
 
   getUsername() {
-    let json = this._cookieService.get(CacheConst.USER_DETAIL);
+    let json = CacheAll.getCookie(CacheConst.USER_DETAIL);
     if (json) {
       let userDetail = JSON.parse(Base64.decode(json));
       this.userLastname = userDetail.lastName;

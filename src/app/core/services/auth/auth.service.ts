@@ -133,7 +133,7 @@ export class AuthService {
   }
 
   getCurrentUser() {
-    const userDetailCookie = this._cookieService.get(CacheConst.USER_DETAIL);
+    const userDetailCookie = CacheAll.getCookie(CacheConst.USER_DETAIL);
     if (!userDetailCookie) return;
     return JSON.parse(Base64.decode(userDetailCookie));
   }

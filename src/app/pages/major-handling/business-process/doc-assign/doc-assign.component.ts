@@ -68,7 +68,7 @@ export class DocAssignComponent implements OnInit {
   }
 
   getUsername() {
-    let json = this._cookieService.get(CacheConst.USER_DETAIL);
+    let json = CacheAll.getCookie(CacheConst.USER_DETAIL);
     if (json) {
       let userDetail = JSON.parse(Base64.decode(json));
 

@@ -162,7 +162,7 @@ export class UpdatePwdComponent implements OnInit {
   }
 
   isWeakPassword(value: any) {
-    const userDetailString = this._cookieService.get(CacheConst.USER_DETAIL);
+    const userDetailString = CacheAll.getCookie(CacheConst.USER_DETAIL);
     const userDetail = JSON.parse(
       Base64.decode(userDetailString)
     ) as UserDataModel;
