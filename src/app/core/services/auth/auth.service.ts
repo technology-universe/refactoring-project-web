@@ -31,7 +31,7 @@ export class AuthService {
     return this.getCurrentUser();
   }
   public get token(): string {
-    return CacheAll.getCookie(CacheConst.USER_TOKEN);
+    return this._cookieService.get(CacheConst.USER_TOKEN);
   }
 
   constructor(
@@ -90,7 +90,7 @@ export class AuthService {
       CacheAll.deleteCookie(CacheConst.BOUNDARY_PARAMS);
       CacheAll.deleteCookie(CacheConst.USER_IMAGE);
       CacheAll.deleteCookie(CacheConst.USER_DETAIL);
-      CacheAll.deleteCookie(CacheConst.USER_SESSION);
+      // CacheAll.deleteCookie(CacheConst.USER_SESSION);
       CacheAll.deleteCookie(CacheConst.IS_FIRST);
       CacheAll.deleteCookie(CacheConst.IS_AGREE);
       CacheAll.deleteCookie(CacheConst.IS_AGREE_NEW);

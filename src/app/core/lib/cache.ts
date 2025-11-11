@@ -10,7 +10,6 @@ const SYSTEM_CONFIG = {
   province_id: null,
   boundary_params: null,
   user_image_url: null,
-  user_sessions: null,
   repass_mail: null,
   sidebar_collapsed: null,
   dictionary_fields: null,
@@ -160,14 +159,15 @@ export class CacheAll {
         SYSTEM_CONFIG.province_id = null;
         SYSTEM_CONFIG.boundary_params = null;
         SYSTEM_CONFIG.user_image_url = null;
-        SYSTEM_CONFIG.user_sessions = null;
         SYSTEM_CONFIG.repass_mail = null;
         SYSTEM_CONFIG.sidebar_collapsed = null;
         SYSTEM_CONFIG.dictionary_fields = null;
         SYSTEM_CONFIG.is_first = null;
         SYSTEM_CONFIG.is_agree = null;
         SYSTEM_CONFIG.is_agree_new = null;
-        localStorage.clear();
+        Object.keys(SYSTEM_CONFIG).forEach((key) => {
+            localStorage.removeItem(key);
+        });
     }
 
     public static isSystemConfigKey(key: string): boolean {
