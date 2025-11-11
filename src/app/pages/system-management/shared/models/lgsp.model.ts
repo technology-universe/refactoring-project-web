@@ -66,6 +66,7 @@ export class LgspPermissionModel {
     allowDelete: number
     ​​​allowUpdate: number
     ​​​allowView: number
+    allowApprove: number
     ​​​createdAt: string
     objClass: ObjClassModel
     thirdParty: LGSPsModel
@@ -98,5 +99,6 @@ export class LgspPermissionModel {
     allowCreate: number
     allowDelete: number
     ​​​allowUpdate: number
+    allowApprove: number
   }
   

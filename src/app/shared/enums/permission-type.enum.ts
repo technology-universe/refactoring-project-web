@@ -4,4 +4,5 @@ export enum PermissionType {
   AllowCreate = 'allowCreate',
   AllowUpdate = 'allowUpdate',
   AllowDelete = 'allowDelete',
+  AllowApprove = 'allowApprove',
 }
