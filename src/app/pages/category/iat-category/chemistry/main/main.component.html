@@ -24,15 +24,15 @@
                 <perfect-scrollbar [config]="scrollbarConfig" style="height: calc(100vh - 19.5em);" *ngIf="allPages > 0">
                     <table class="table table-hover fixed-width">
                         <thead class="table-light header-table-fix">
-                            <tr class="text-center">
+                            <tr>
                                 <th *ngIf="checkPermission(currentObjClass, _permissionUpdateType) || checkPermission(currentObjClass, _permissionDeleteType)"
-                                    class="action-col">{{'global_action' | translate}}</th>
-                                <th class="row-w-250">{{'category-chemistry-name' | translate}}</th>
-                                <th class="row-w-250">{{'category-chemistry-nameEn' | translate}}</th>
-                                <th class="row-w-100">{{'category-chemistry-hs' | translate}}</th>
-                                <th class="row-w-100">{{'category-chemistry-cas' | translate}}</th>
-                                <th class="row-w-150">{{'category-chemistry-chemical-formula' | translate}}</th>
-                                <th class="row-w-150">{{'category-chemistry-type' | translate}}</th>
+                                    class="text-center action-col">{{'global_action' | translate}}</th>
+                                <th class="text-left row-w-250">{{'category-chemistry-name' | translate}}</th>
+                                <th class="text-left row-w-250">{{'category-chemistry-nameEn' | translate}}</th>
+                                <th class="text-left row-w-100">{{'category-chemistry-hs' | translate}}</th>
+                                <th class="text-left row-w-100">{{'category-chemistry-cas' | translate}}</th>
+                                <th class="text-left row-w-150">{{'category-chemistry-chemical-formula' | translate}}</th>
+                                <th class="text-left row-w-150">{{'category-chemistry-type' | translate}}</th>
                             </tr>
                         </thead>
                         <tbody *ngIf="listChemistry.length > 0">
@@ -53,13 +53,13 @@
                                 <td *ngIf="chemistry.nameEn">{{chemistry.nameEn}}</td>
                                 <td *ngIf="!chemistry.nameEn" class="not-found-content"><em>{{'global_no-infor' | translate}}</em></td>
 
-                                <td *ngIf="chemistry.hs"class="text-center">{{chemistry.hs}}</td>
+                                <td *ngIf="chemistry.hs">{{chemistry.hs}}</td>
                                 <td *ngIf="!chemistry.hs" class="not-found-content"><em>{{'global_no-infor' | translate}}</em></td>
 
-                                <td *ngIf="chemistry.cas"class="text-center">{{chemistry.cas}}</td>
+                                <td *ngIf="chemistry.cas">{{chemistry.cas}}</td>
                                 <td *ngIf="!chemistry.cas" class="not-found-content"><em>{{'global_no-infor' | translate}}</em></td>
 
-                                <td *ngIf="chemistry.chemicalFormula"class="text-center">{{chemistry.chemicalFormula}}</td>
+                                <td *ngIf="chemistry.chemicalFormula">{{chemistry.chemicalFormula}}</td>
                                 <td *ngIf="!chemistry.chemicalFormula" class="not-found-content"><em>{{'global_no-infor' | translate}}</em></td>
 
                                 <td *ngIf="chemistry.type">{{chemistry.type.name}}</td>

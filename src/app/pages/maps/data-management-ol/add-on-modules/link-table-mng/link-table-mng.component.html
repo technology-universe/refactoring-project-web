@@ -25,15 +25,18 @@
         </div>
         <perfect-scrollbar class="scrollView" style="width: 100%; height: calc(100vh - 20rem);" [config]="scrollbarConfig">
             <div class="table-responsive mt-2">
-                <table class="table table-borderless table-hover">
+                <table class="table table-hover">
                      <thead class="table-light header-table-fix">
-                        <tr class="text-center">
+                        <tr>
                             <th class="action-col" style="width: 100px!important">{{'global_action' | translate}}</th>
-                            <th *ngFor="let field of showingFields">{{field.name}}</th>
+                            <th *ngFor="let field of showingFields" 
+                                class="{{field.dataType == 'Date' || field.dataType == 'DateTime' || field.dataType == 'Time' || field.dataType == 'DateTime' 
+                                ? 'text-center' : (field.dataType == 'int' || field.dataType == 'double' || field.dataType == 'float' ? 'text-right' : 'text-left')}}"
+                                >{{field.name}}</th>
                         </tr>
                     </thead>
                     <tbody *ngIf="showingData.length > 0">
-                        <tr *ngFor="let data of showingData | slice: (page-1) * pageSize : page * pageSize" class="text-center">
+                        <tr *ngFor="let data of showingData | slice: (page-1) * pageSize : page * pageSize">
                             <td class="text-center">
                                 <button *ngIf="checkStatus(data).code == '0'" (click)="accept_reject(data,'accept')" class="btn btn-action" title="{{'ent-management-confirm' | translate}}"><span class="mdi mdi-check text-success font-weight-bold"></span></button>
                                 <button *ngIf="checkStatus(data).code == '0'" (click)="accept_reject(data,'reject')" class="btn btn-action" title="{{'ent-management-reject' | translate}}"><span class="mdi mdi-close text-danger font-weight-bold"></span></button>
@@ -47,7 +50,8 @@
                                 <button class="btn btn-action" *ngIf="checkPermission(parentLayer, _permissionUpdateType)" title="{{'global_edit' | translate}}" (click)="update(data)"><span class="mdi mdi-pencil text-primary"></span></button>
                                 <button class="btn btn-action" *ngIf="checkPermission(parentLayer, _permissionDeleteType)" title="{{'global_delete' | translate}}" (click)="openDelete(data)"><span class="mdi mdi-delete text-danger"></span></button>    
                             </td>
-                            <td style="height: 40px; font-size: .8rem;" *ngFor="let field of showingFields" class="pl-3">
+                            <td style="height: 40px; font-size: .8rem;" *ngFor="let field of showingFields" class="pl-3 {{field.dataType == 'Date' || field.dataType == 'DateTime' || field.dataType == 'Time' || field.dataType == 'DateTime' 
+                                ? 'text-center' : (field.dataType == 'int' || field.dataType == 'double' || field.dataType == 'float' ? 'text-right' : 'text-left')}}">
                                 <ng-container *ngIf="field.code != statusSub && field.code != censorshipStatusSub ; else elseTemplate">
                                     <span *ngIf="returnFieldData(field, data)" [innerHTML]="!['double', 'int', 'number', 'float'].includes(field.dataType) ? returnFieldData(field, data) : (returnFieldData(field, data) | number | mask: 'separator')"></span>
                                     <em class="not-found-content" *ngIf="!returnFieldData(field, data)"> {{'global_no-infor'| translate}} </em> 

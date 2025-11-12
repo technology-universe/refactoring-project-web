@@ -53,12 +53,12 @@ table.table {
   }
   tr {
     th{
-      padding: .9rem;
+      padding: 0.8rem 0.4rem;
       font-weight: 600;
-      padding-bottom: 1rem;
     }
 
     td {
+      padding: 0.4rem;
       &.popup-content-title {
         font-size: .8rem;
         height: 35px;
