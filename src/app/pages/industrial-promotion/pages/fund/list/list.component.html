@@ -59,15 +59,16 @@
           *ngIf="totalData > 0"
         >
           <thead class="table-light header-table-fix">
-            <tr class="text-center">
-              <th class="action-col middle-vertical separator" rowspan="2">
+            <tr>
+              <th class="text-center action-col middle-vertical separator" rowspan="2">
                 {{ 'global_action' | translate }}
               </th>
               <ng-container
                 *ngFor="let objField of listObjFields | removeGuidField"
               >
                 <th
-                  class="middle-vertical separator wrap-header-text"
+                  class="middle-vertical separator wrap-header-text {{objField.dataType == 'Date' || objField.dataType == 'DateTime' || objField.dataType == 'Time' || objField.dataType == 'DateTime' 
+                                ? 'text-center' : (objField.dataType == 'int' || objField.dataType == 'double' || objField.dataType == 'float' ? 'text-right' : 'text-left')}}"
                   [attr.colspan]="
                     objField.code !== 'Content' && objField.children.length > 0
                       ? objField.children.length
@@ -84,7 +85,7 @@
                 </th>
               </ng-container>
             </tr>
-            <tr class="text-center" *ngIf="hasChildren()">
+            <tr *ngIf="hasChildren()">
               <ng-container
                 *ngFor="let objField of listObjFields | removeGuidField"
               >
@@ -95,7 +96,8 @@
                 >
                   <th
                     *ngFor="let child of objField.children"
-                    class="middle-vertical separator wrap-header-text"
+                    class="middle-vertical separator wrap-header-text {{child.dataType == 'Date' || child.dataType == 'DateTime' || child.dataType == 'Time' || child.dataType == 'DateTime' 
+                                ? 'text-center' : (child.dataType == 'int' || child.dataType == 'double' || child.dataType == 'float' ? 'text-right' : 'text-left')}}"
                   >
                     {{ child.displayName }}
                   </th>
@@ -104,7 +106,7 @@
             </tr>
           </thead>
           <tbody *ngIf="showingData.length > 0">
-            <tr *ngFor="let data of showingData" class="text-center">
+            <tr *ngFor="let data of showingData">
               <td class="text-center">
                 <button
                   class="btn btn-action"
@@ -136,7 +138,8 @@
                     objField.children.length > 0 && objField.code !== 'Content'
                   "
                 >
-                  <td *ngFor="let child of objField.children">
+                  <td *ngFor="let child of objField.children" class="{{child.dataType == 'Date' || child.dataType == 'DateTime' || child.dataType == 'Time' || child.dataType == 'DateTime' 
+                                ? 'text-center' : (child.dataType == 'int' || child.dataType == 'double' || child.dataType == 'float' ? 'text-right' : 'text-left')}}">
                     <app-content-view
                       [objField]="child"
                       [data]="data"
@@ -149,7 +152,8 @@
                     objField.code === 'Content'
                   "
                 >
-                  <td>
+                  <td class="{{objField.dataType == 'Date' || objField.dataType == 'DateTime' || objField.dataType == 'Time' || objField.dataType == 'DateTime' 
+                                ? 'text-center' : (objField.dataType == 'int' || objField.dataType == 'double' || objField.dataType == 'float' ? 'text-right' : 'text-left')}}">
                     <app-content-view
                       [objField]="objField"
                       [data]="data"

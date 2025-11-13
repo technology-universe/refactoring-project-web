@@ -46,29 +46,29 @@
                         <perfect-scrollbar [config]="scrollbarConfig" style="height: calc(100vh - 280px);" *ngIf="totalData > 0">
                             <table class="table table-hover fixed-width">
                                 <thead class="table-light header-table-fix">
-                                    <tr class="text-center">
-                                        <th class="action-col middle-vertical">{{'global_action' | translate}}</th>
-                                        <th *ngFor="let header of headers" class="middle-vertical">{{header.name}}</th>
+                                    <tr>
+                                        <th class="text-center action-col middle-vertical">{{'global_action' | translate}}</th>
+                                        <th *ngFor="let header of headers" class="text-left middle-vertical">{{header.name}}</th>
                                     </tr>
                                 </thead>
                                 <tbody *ngIf="showingData.length > 0">
-                                    <tr *ngFor="let data of showingData" class="text-center">
+                                    <tr *ngFor="let data of showingData">
                                         <td class="text-center">
                                             <button class="btn btn-action" *ngIf="checkPermission(currentLayer, _permissionViewType)" title="{{'global_detail' | translate}}" (click)="detail(data.id)"><span class="mdi mdi-eye text-success"></span></button>
                                             <button class="btn btn-action" *ngIf="checkPermission(currentLayer, _permissionUpdateType)" title="{{'global_edit' | translate}}" (click)="edit(data.id)"><span class="mdi mdi-pencil text-primary"></span></button>
                                             <button class="btn btn-action" *ngIf="checkPermission(currentLayer, _permissionDeleteType)" title="{{'global_delete' | translate}}" (click)="delete(data.id)"><span class="mdi mdi-delete text-danger"></span></button>
                                         </td>
-                                        <td *ngFor="let header of headers">
+                                        <td *ngFor="let header of headers" class="text-left">
                                             <ng-container *ngIf="renderValueByHeader(header,data); else elseTemplate">
                                                 <ng-container *ngIf="checkArray(header, data); else elseTemplate2">
-                                                    <p style="font-size:0.975em;"class="mb-1 pl-3"[innerHTML]="renderValueByHeader(header,data)"></p>
+                                                    <p style="font-size:0.975em;"class="mb-1"[innerHTML]="renderValueByHeader(header,data)"></p>
                                                 </ng-container>
                                                 <ng-template #elseTemplate2>
-                                                    <p style="font-size:0.975em;"class="mb-1 pl-3">{{renderValueByHeader(header,data)}}</p>
+                                                    <p style="font-size:0.975em;"class="mb-1">{{renderValueByHeader(header,data)}}</p>
                                                 </ng-template>
                                             </ng-container>
                                             <ng-template #elseTemplate>
-                                                <p style="font-size:0.9em;" class="not-found-content mb-1 pl-3">{{'global_no-infor' | translate}}</p>
+                                                <p style="font-size:0.9em;" class="not-found-content mb-1">{{'global_no-infor' | translate}}</p>
                                             </ng-template>
                                         </td>
                                     </tr>

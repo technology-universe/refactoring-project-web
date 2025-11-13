@@ -25,14 +25,14 @@
                             <tr class="header-table-fix">
                                 <th class="text-center">{{'category-ethnic-code' | translate}}
                                 </th>
-                                <th class="text-center">{{'category-ethnic-name' | translate}}</th>
+                                <th class="text-left">{{'category-ethnic-name' | translate}}</th>
                             </tr>
                         </thead>
                         <tbody>
                             <tr
                                 *ngFor="let ethnic of listEthnic | slice: (page-1) * pageSize : page * pageSize">
                                 <td class="text-center" style="height: 45px;">{{ethnic.code}}</td>
-                                <td class="text-center">{{ethnic.name}}</td>
+                                <td class="text-left">{{ethnic.name}}</td>
                             </tr>
                         </tbody>
                     </table>

@@ -92,23 +92,24 @@
             >
               <table class="table table-hover fixed-width">
                 <thead class="table-light header-table-fix">
-                  <tr class="text-center">
-                    <th class="action-col middle-vertical">
+                  <tr>
+                    <th class="text-center action-col middle-vertical">
                       {{ 'global_action' | translate }}
                     </th>
                     <th
                       *ngFor="
-                        let dynamicObjField of dynamicObjFields
+                        let objField of dynamicObjFields
                           | removeGuidField
                       "
-                      class="middle-vertical"
+                      class="middle-vertical {{objField.dataType == 'Date' || objField.dataType == 'DateTime' || objField.dataType == 'Time' || objField.dataType == 'DateTime' 
+                                ? 'text-center' : (objField.dataType == 'int' || objField.dataType == 'double' || objField.dataType == 'float' ? 'text-right' : 'text-left')}}"
                     >
-                      {{ dynamicObjField.name }}
+                      {{ objField.name }}
                     </th>
                   </tr>
                 </thead>
                 <tbody *ngIf="showingData.length > 0">
-                  <tr *ngFor="let data of showingData" class="text-center">
+                  <tr *ngFor="let data of showingData">
                     <td class="text-center">
                       <button
                         class="btn btn-action"
@@ -158,12 +159,12 @@
                     </td>
                     <td
                       *ngFor="
-                        let dynamicObjField of dynamicObjFields
-                          | removeGuidField
-                      "
+                        let objField of dynamicObjFields
+                          | removeGuidField" class="{{objField.dataType == 'Date' || objField.dataType == 'DateTime' || objField.dataType == 'Time' || objField.dataType == 'DateTime' 
+                                ? 'text-center' : (objField.dataType == 'int' || objField.dataType == 'double' || objField.dataType == 'float' ? 'text-right' : 'text-left')}}"
                     >
                       <app-content-view
-                        [objField]="dynamicObjField"
+                        [objField]="objField"
                         [data]="data"
                       ></app-content-view>
                     </td>

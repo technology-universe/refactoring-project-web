@@ -23,14 +23,14 @@
                     <table class="table table-hover">
                         <thead class="table-light">
                             <tr class="header-table-fix">
-                                <th>{{'category-nationality-code2' | translate}}</th>
-                                <th>{{'category-nationality-name' | translate}}</th>
+                                <th class="text-center">{{'category-nationality-code2' | translate}}</th>
+                                <th class="text-left">{{'category-nationality-name' | translate}}</th>
                             </tr>
                         </thead>
                         <tbody>
                             <tr *ngFor="let nationality of allNationalitys | slice: (page-1) * pageSize : page * pageSize">
                                 <td class="text-center" style="height: 45px;">{{nationality.code2}}</td>
-                                <td class="text-center">{{nationality.name}}</td>
+                                <td class="text-left">{{nationality.name}}</td>
                             </tr>
                         </tbody>
                     </table>

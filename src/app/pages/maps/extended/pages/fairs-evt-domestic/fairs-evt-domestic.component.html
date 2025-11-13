@@ -46,16 +46,16 @@
                         <perfect-scrollbar [config]="scrollbarConfig" style="height: calc(100vh - 280px);" *ngIf="totalData > 0">
                             <table class="table table-hover fixed-width">
                                 <thead class="table-light header-table-fix">
-                                    <tr class="text-center">
-                                        <th class="action-col middle-vertical">{{'global_action' | translate}}</th>
-                                        <th class="middle-vertical" style="width: 15%">{{renderTableNameByCode('Name')}}</th>
-                                        <th class="middle-vertical" style="width: 15%">{{renderTableNameByCode('UnitOrganization')}}</th>
-                                        <th class="middle-vertical" style="width: 150px">{{renderTableNameByCode('Address')}}</th>
-                                        <th class="middle-vertical">{{renderTableNameByCode('Level')}}</th>
-                                        <th class="middle-vertical">{{renderTableNameByCode('Products')}}</th>
-                                        <th class="middle-vertical" style="width: 200px">{{renderTableNameByCode('EntParticipates')}}</th>
-                                        <th class="middle-vertical">{{renderTableNameByCode('StartingDate')}}</th>
-                                        <th class="middle-vertical">{{renderTableNameByCode('EndingDate')}}</th>
+                                    <tr>
+                                        <th class="text-center action-col middle-vertical">{{'global_action' | translate}}</th>
+                                        <th class="text-left middle-vertical" style="width: 15%">{{renderTableNameByCode('Name')}}</th>
+                                        <th class="text-left middle-vertical" style="width: 15%">{{renderTableNameByCode('UnitOrganization')}}</th>
+                                        <th class="text-left middle-vertical" style="width: 150px">{{renderTableNameByCode('Address')}}</th>
+                                        <th class="text-left middle-vertical">{{renderTableNameByCode('Level')}}</th>
+                                        <th class="text-left middle-vertical">{{renderTableNameByCode('Products')}}</th>
+                                        <th class="text-left middle-vertical" style="width: 200px">{{renderTableNameByCode('EntParticipates')}}</th>
+                                        <th class="text-center middle-vertical">{{renderTableNameByCode('StartingDate')}}</th>
+                                        <th class="text-center middle-vertical">{{renderTableNameByCode('EndingDate')}}</th>
                                     </tr>
                                 </thead>
                                 <tbody *ngIf="showingData.length > 0">
@@ -65,21 +65,21 @@
                                             <button class="btn btn-action" *ngIf="checkPermission(currentLayer, _permissionUpdateType)" title="{{'global_edit' | translate}}" (click)="edit(data.id)"><span class="mdi mdi-pencil text-primary"></span></button>
                                             <button class="btn btn-action" *ngIf="checkPermission(currentLayer, _permissionDeleteType)" title="{{'global_delete' | translate}}" (click)="delete(data.id)"><span class="mdi mdi-delete text-danger"></span></button>
                                         </td>
-                                        <td *ngIf="data.name" class="text-left pl-3">{{data.name}}</td>
-                                        <td *ngIf="!data.name" class="text-left pl-3 not-found-content"><em>{{'global_no-infor' | translate}}</em></td>
+                                        <td *ngIf="data.name" class="text-left">{{data.name}}</td>
+                                        <td *ngIf="!data.name" class="text-left not-found-content"><em>{{'global_no-infor' | translate}}</em></td>
                                         <td *ngIf="data.unitOrganization" class="text-left">{{data.unitOrganization}}</td>
                                         <td *ngIf="!data.unitOrganization" class="text-left not-found-content"><em>{{'global_no-infor' | translate}}</em></td>
-                                        <td *ngIf="data.address" class="text-left pl-3">{{data.address}}</td>
-                                        <td *ngIf="!data.address" class="text-left pl-3 not-found-content"><em>{{'global_no-infor' | translate}}</em></td>
-                                        <td *ngIf="data.level" class="text-center">{{data.level.name}}</td>
-                                        <td *ngIf="!data.level" class="text-center not-found-content"><em>{{'global_no-infor' | translate}}</em></td>
-                                        <td *ngIf="data.products" class="text-center">
+                                        <td *ngIf="data.address" class="text-left">{{data.address}}</td>
+                                        <td *ngIf="!data.address" class="text-left not-found-content"><em>{{'global_no-infor' | translate}}</em></td>
+                                        <td *ngIf="data.level" class="text-left">{{data.level.name}}</td>
+                                        <td *ngIf="!data.level" class="text-left not-found-content"><em>{{'global_no-infor' | translate}}</em></td>
+                                        <td *ngIf="data.products" class="text-left">
                                             <ng-container *ngFor="let item of data.products; let i = index;">
                                                 <p *ngIf="i < 5" class="fairs-small-text">- {{item.name}}</p>
                                                 <p title="{{'extended-management-goto_detail_to_view_all' | translate}}" *ngIf="i == 5" class="fairs-small-text">- ...</p>
                                             </ng-container>
                                         </td>
-                                        <td *ngIf="!data.products" class="text-center not-found-content"><em>{{'global_no-infor' | translate}}</em></td>
+                                        <td *ngIf="!data.products" class="text-left not-found-content"><em>{{'global_no-infor' | translate}}</em></td>
                                         <td *ngIf="data.entParticipates && data.entParticipates.length > 0" class="text-left">
                                             <ng-container *ngFor="let ent of data.entParticipates; let i = index;">
                                                 <p *ngIf="i < 5" class="fairs-small-text">- {{ent.name}}</p>
