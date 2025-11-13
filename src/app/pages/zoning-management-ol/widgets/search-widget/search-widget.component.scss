@@ -41,7 +41,12 @@
             color: rgb(0, 56, 112);
         }
 
-        .search-table-title, .search-table-content {
+        .search-table-title {
+            font-size: .8rem!important;
+            font-weight: bold;
+        }
+
+        .search-table-content {
             font-size: .8rem!important;
         }
     }
@@ -57,7 +62,7 @@
 
 .center-title {
     vertical-align: middle; 
-    text-align: center;
+    // text-align: center;
 }
 
 .radius {
