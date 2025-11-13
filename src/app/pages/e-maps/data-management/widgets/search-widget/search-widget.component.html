@@ -137,7 +137,8 @@
                         >
                           <p
                             title="{{ field.name }}"
-                            class="search-table-title auto-break text-center"
+                            class="search-table-title auto-break {{field.dataType == 'Date' || field.dataType == 'DateTime' || field.dataType == 'Time' || field.dataType == 'DateTime' 
+                                ? 'text-center' : (field.dataType == 'int' || field.dataType == 'double' || field.dataType == 'float' ? 'text-right' : 'text-left')}}"
                           >
                             {{ field.name }}
                           </p>
@@ -158,7 +159,8 @@
                             field.code !== 'Id' &&
                             field.code !== 'id'
                           "
-                          class="search-table-content text-center"
+                          class="search-table-content {{field.dataType == 'Date' || field.dataType == 'DateTime' || field.dataType == 'Time' || field.dataType == 'DateTime' 
+                                ? 'text-center' : (field.dataType == 'int' || field.dataType == 'double' || field.dataType == 'float' ? 'text-right' : 'text-left')}}"
                         >
                           <app-content-view
                             [objField]="field"
@@ -344,7 +346,8 @@
                         <th *ngIf="field.code != 'Id'" class="p-1 center-title">
                           <p
                             title="{{ field.name }}"
-                            class="search-table-title auto-break"
+                            class="search-table-title auto-break {{field.dataType == 'Date' || field.dataType == 'DateTime' || field.dataType == 'Time' || field.dataType == 'DateTime' 
+                                ? 'text-center' : (field.dataType == 'int' || field.dataType == 'double' || field.dataType == 'float' ? 'text-right' : 'text-left')}}"
                           >
                             {{ field.name }}
                           </p>
@@ -358,13 +361,14 @@
                         let rs of showingResults
                           | slice : (page - 1) * pageSize : page * pageSize
                       "
-                      class="cursor-pointer text-center"
+                      class="cursor-pointer"
                       (click)="handleRowClick(rs)"
                     >
                       <ng-container *ngFor="let field of showingLayerFields">
                         <td
                           *ngIf="field.code !== 'Id' && field.code !== 'id'"
-                          class="search-table-content text-center"
+                          class="search-table-content {{field.dataType == 'Date' || field.dataType == 'DateTime' || field.dataType == 'Time' || field.dataType == 'DateTime' 
+                                ? 'text-center' : (field.dataType == 'int' || field.dataType == 'double' || field.dataType == 'float' ? 'text-right' : 'text-left')}}"
                         >
                           <app-content-view
                             [objField]="field"

@@ -280,7 +280,7 @@ export class SearchWidgetComponent implements OnInit {
     let obj = {};
     for (let field of this.selectedLayerFields) {
       let code = Basic.lowercaseFirstLetter(field.code);
-      let value = "";
+      let value: any = "";
       if (item[code]) {
         if (typeof item[code] === "object" && code === "shape") value = item[code];
         else if (typeof item[code] === "object" && item[code].name) value = item[code].name;
@@ -294,7 +294,8 @@ export class SearchWidgetComponent implements OnInit {
       }
       obj[code] = {
         name: field.name,
-        value: value
+        value: value,
+        dataType: field.dataType
       }
     }
     return obj;
