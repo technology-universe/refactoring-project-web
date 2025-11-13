@@ -1,0 +1,11 @@
+canvas {
+  display: block;
+  margin: 0 auto;
+  max-width: 100%;
+}
+
+::ng-deep .ocr-popup .p-fileupload {
+  display: flex;
+  align-items: center;
+  flex-direction: column-reverse;
+}

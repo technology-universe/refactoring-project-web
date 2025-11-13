@@ -1,0 +1,91 @@
+<ng-template #linkTableMngModal let-modal>
+    <div class="modal-header bg-white">
+        <h5 class="modal-title">{{childLayer.name}}</h5>
+        <button type="button" class="close" data-dismiss="modal" aria-label="Close" (click)="close()">
+          <span aria-hidden="true">&times;</span>
+        </button>
+    </div>
+    <div class="modal-body bg-white">
+        <div class="group-right-items row pt-0">
+            <span *ngIf="isShowLoading" class="spinner-border spinner-border-sm text-primary mt-2"></span>
+            <form class="app-search mr-2">
+                <searchbox [id]='"searchForLinkTableMng"' [value]="searchKey" (onSearch)="search($event)"></searchbox>
+            </form>
+            <button class="btn btn-success" 
+                *ngIf="(childData.code && childData.code == 'ChemicalOfEnt') && showingData.length > 0" 
+                (click)="openDetailModal()">
+                    <em class="mdi mdi-eye"></em> {{'global_detail' | translate}}
+            </button>
+            <button class="btn btn-warning" 
+                *ngIf="checkPermission(parentLayer, _permissionCreateType) && (childData.code && childData.code == 'ChemicalOfEnt')" 
+                (click)="openImportExcelModal()">
+                    <em class="mdi mdi-microsoft-excel"></em> {{"editor-widget-add_by_excel" | translate}}
+            </button>
+            <button class="btn btn-primary" *ngIf="checkPermission(parentLayer, _permissionCreateType)" (click)="create()"><em class="mdi mdi-plus"></em> {{"global_create" | translate}}</button>
+        </div>
+        <perfect-scrollbar class="scrollView" style="width: 100%; height: calc(100vh - 20rem);" [config]="scrollbarConfig">
+            <div class="table-responsive mt-2">
+                <table class="table table-borderless table-hover">
+                     <thead class="table-light header-table-fix">
+                        <tr class="text-center">
+                            <th class="action-col" style="width: 100px!important">{{'global_action' | translate}}</th>
+                            <th *ngFor="let field of showingFields">{{field.name}}</th>
+                        </tr>
+                    </thead>
+                    <tbody *ngIf="showingData.length > 0">
+                        <tr *ngFor="let data of showingData | slice: (page-1) * pageSize : page * pageSize" class="text-center">
+                            <td class="text-center">
+                                <button *ngIf="checkStatus(data).code == '0'" (click)="accept_reject(data,'accept')" class="btn btn-action" title="{{'ent-management-confirm' | translate}}"><span class="mdi mdi-check text-success font-weight-bold"></span></button>
+                                <button *ngIf="checkStatus(data).code == '0'" (click)="accept_reject(data,'reject')" class="btn btn-action" title="{{'ent-management-reject' | translate}}"><span class="mdi mdi-close text-danger font-weight-bold"></span></button>
+                                <button class="btn btn-action" *ngIf="isShowMap" title="{{'extended-management-view_on_map-title' | translate}}" (click)="viewMap(data)"><span class="mdi mdi-earth text-info"></span></button>
+                                <button class="btn btn-action" *ngIf="childData.code ==='ChemicalOfEnt'" title="{{'extended-management-danger_chemical-title' | translate}}" (click)="viewChild('ChemicalDanger', data)"><span class="mdi mdi-bottle-tonic-skull text-warning"></span></button>
+                                <button class="btn btn-action" *ngIf="childData.code ==='IndustrialClusterEnt'" title="{{'extended-management-cluster_ent_log-title' | translate}}" (click)="viewChild('IndustrialClusterEntLog', data)"><span class="mdi mdi-chart-box text-warning"></span></button>
+                                <button class="btn btn-action" *ngIf="childData.code.includes('Postinspec')" title="{{'global_download' | translate}}" (click)="downloadFile(data)">
+                                    <span class="mdi mdi-download text-info"></span>
+                                </button>
+                                <button class="btn btn-action" *ngIf="childData.code ==='IndustrialClusterEnt'" title="{{'global_view_attach_file' | translate}}" (click)="redirectToAttachFile(childData.code, data)"><span class="mdi mdi-attachment text-warning"></span></button>
+                                <button class="btn btn-action" *ngIf="checkPermission(parentLayer, _permissionUpdateType)" title="{{'global_edit' | translate}}" (click)="update(data)"><span class="mdi mdi-pencil text-primary"></span></button>
+                                <button class="btn btn-action" *ngIf="checkPermission(parentLayer, _permissionDeleteType)" title="{{'global_delete' | translate}}" (click)="openDelete(data)"><span class="mdi mdi-delete text-danger"></span></button>    
+                            </td>
+                            <td style="height: 40px; font-size: .8rem;" *ngFor="let field of showingFields" class="pl-3">
+                                <ng-container *ngIf="field.code != statusSub && field.code != censorshipStatusSub ; else elseTemplate">
+                                    <span *ngIf="returnFieldData(field, data)" [innerHTML]="!['double', 'int', 'number', 'float'].includes(field.dataType) ? returnFieldData(field, data) : (returnFieldData(field, data) | number | mask: 'separator')"></span>
+                                    <em class="not-found-content" *ngIf="!returnFieldData(field, data)"> {{'global_no-infor'| translate}} </em> 
+                                </ng-container>
+                                <ng-template #elseTemplate>
+                                    <ng-container *ngIf="returnFieldData(field, data); else elseTemplate2">
+                                        {{returnFieldData(field, data)}}
+                                    </ng-container>
+                                    <ng-template #elseTemplate2>
+                                        <span class="not-found-content popup-content-title">
+                                            <em>{{ "global_no-infor" | translate }}</em>
+                                        </span>
+                                    </ng-template>
+                                </ng-template>
+                            </td>
+                        </tr>
+                    </tbody> 
+                </table>
+                <div class="mt-2" *ngIf="showingData.length == 0">
+                    <em class="not-found-content">{{'global_not-found' | translate}}</em>
+                </div>   
+            </div>
+        </perfect-scrollbar>
+    </div>
+    <div class="modal-footer bg-white pt-0 pb-0">
+        <div *ngIf="showingData.length">
+            <ngb-pagination 
+                [(page)]="page" 
+                [pageSize]="pageSize" [collectionSize]="showingData.length" [boundaryLinks]="true" [maxSize]="3" [rotate]="true" [ellipses]="false"
+                aria-label="Default pagination" class="mt-2 pagination-rounded d-flex justify-content-end"  
+            ></ngb-pagination>
+        </div> 
+    </div>
+  </ng-template>
+  <action-link-table (onActionSuccess)="onActionSuccess()"></action-link-table>
+  <confirm-modal (onClick)="submit($event)" [title]="title" [content]="subTitle" [type]="modalType"></confirm-modal>
+  <map-modal></map-modal>
+  <detail-modal></detail-modal>
+  <childs-modal (onLoadData)="onActionSuccess()"></childs-modal>
+  <import-excel-modal *ngIf="childData.code && childData.code == 'ChemicalOfEnt'" (onActionSuccess)="onActionSuccess()"></import-excel-modal>
+  <app-refuse-modal (onClick)="openRefuseConfirmModal($event)"></app-refuse-modal>

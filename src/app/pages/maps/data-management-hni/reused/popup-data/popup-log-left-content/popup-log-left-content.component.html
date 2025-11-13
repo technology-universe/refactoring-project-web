@@ -1,0 +1,308 @@
+<p-timeline [value]="dataLog" align="left" styleClass="customized-timeline">
+  <ng-template pTemplate="marker" let-event>
+    <p-chip severity="secondary" [label]="event.seq">
+      <p-tag
+        [severity]="event.actionSeverity"
+        [icon]="
+          event.Action === 'DELETE'
+            ? 'pi pi-trash'
+            : event.Action === 'INSERT'
+            ? 'pi pi-plus'
+            : event.Action === 'UPDATE'
+            ? 'pi pi-pencil'
+            : 'pi pi-question'
+        "
+        [rounded]="true"
+      ></p-tag>
+    </p-chip>
+  </ng-template>
+  <ng-template pTemplate="content" let-data>
+    <p-fieldset psdFieldset [toggleable]="true" [collapsed]="true">
+      <ng-template pTemplate="header">
+        <div class="flex align-items-center gap-2 px-2">
+          <div class="font-bold">
+            {{ data.ObjClassName }}
+          </div>
+          <small style="font-weight: 400">{{
+            data.Timestamp + ' - ' + data.actionLabel
+          }}</small>
+        </div>
+      </ng-template>
+      <ng-container
+        *ngIf="data.Action === 'INSERT' || data.Action === 'DELETE'"
+      >
+        <ng-container *ngFor="let field of getFieldsForTable(data.TableName)">
+          <ng-container *ngIf="data.Action === 'INSERT'">
+            <p
+              class="mb-0"
+              *ngIf="checkHaveValue(data?.Content?.after, field.CodeOnDb)"
+            >
+              <strong>{{ field.Name }}: </strong>
+
+              <ng-container
+                *ngIf="
+                  isShape(data.Content.after[field.CodeOnDb]);
+                  else objectValueAfter
+                "
+              >
+                <em
+                  class="pi pi-map-marker"
+                  (click)="
+                    handleMoveToCoordinates(data.Content.after[field.CodeOnDb])
+                  "
+                ></em>
+              </ng-container>
+
+              <ng-template #objectValueAfter>
+                <ng-container
+                  *ngIf="
+                    isObjectV2(data?.Content?.after, field.CodeOnDb);
+                    else textValueAfter
+                  "
+                >
+                  <!-- {{ data.Content.after[field.CodeOnDb]?.Name }} -->
+                  {{
+                    returnObjValueInsert(data?.Content?.after, field.CodeOnDb)
+                  }}
+                </ng-container>
+              </ng-template>
+
+              <ng-template #textValueAfter>
+                <ng-container
+                  *ngIf="
+                    isArrayV2(data?.Content?.after, field.CodeOnDb);
+                    else rawValueAfter
+                  "
+                >
+                  <ul>
+                    <li
+                      *ngFor="
+                        let item of returnArrayV2(
+                          data?.Content?.after,
+                          field.CodeOnDb
+                        );
+                        let last = last
+                      "
+                    >
+                      {{ item.Name }}
+                    </li>
+                  </ul>
+                </ng-container>
+                <ng-template #rawValueAfter>
+                  {{ data.Content.after[field.CodeOnDb] }}
+                </ng-template>
+              </ng-template>
+            </p>
+          </ng-container>
+
+          <ng-container *ngIf="data.Action === 'DELETE'">
+            <p
+              class="mb-0"
+              *ngIf="checkHaveValue(data?.Content?.before, field.CodeOnDb)"
+            >
+              <strong>{{ field.Name }}: </strong>
+
+              <ng-container
+                *ngIf="
+                  isShape(data.Content.before[field.CodeOnDb]);
+                  else objectValueBefore
+                "
+              >
+                <em
+                  class="pi pi-map-marker"
+                  (click)="
+                    handleMoveToCoordinates(data.Content.before[field.CodeOnDb])
+                  "
+                ></em>
+              </ng-container>
+
+              <ng-template #objectValueBefore>
+                <ng-container
+                  *ngIf="
+                    isObjectV2(data?.Content?.before, field.CodeOnDb);
+                    else textValueAfter
+                  "
+                >
+                  <!-- {{ data.Content.after[field.CodeOnDb]?.Name }} -->
+                  {{
+                    returnObjValueInsert(data?.Content?.before, field.CodeOnDb)
+                  }}
+                </ng-container>
+              </ng-template>
+
+              <ng-template #textValueAfter>
+                <ng-container
+                  *ngIf="
+                    isArrayV2(data?.Content?.before, field.CodeOnDb);
+                    else rawValueAfter
+                  "
+                >
+                  <ul>
+                    <li
+                      *ngFor="
+                        let item of returnArrayV2(
+                          data?.Content?.before,
+                          field.CodeOnDb
+                        );
+                        let last = last
+                      "
+                    >
+                      {{ item.Name }}
+                    </li>
+                  </ul>
+                </ng-container>
+                <ng-template #rawValueAfter>
+                  {{ data.Content.before[field.CodeOnDb] }}
+                </ng-template>
+              </ng-template>
+            </p>
+          </ng-container>
+        </ng-container>
+      </ng-container>
+      <ng-container *ngIf="data.Action === 'UPDATE'">
+        <ng-container *ngFor="let field of mergFieldsForUpdate(data)">
+          <p class="mb-0">
+            <strong>{{ field.Name }}: </strong>
+            <span>
+              <ng-container *ngIf="field.Code?.toLowerCase() !== 'updateby'">
+                <ng-container
+                  *ngIf="
+                    isShape(data.Content.before[field.CodeOnDb]);
+                    else objectValueBefore
+                  "
+                >
+                  <em
+                    class="pi pi-map-marker"
+                    (click)="
+                      handleMoveToCoordinates(
+                        data.Content.before[field.CodeOnDb]
+                      )
+                    "
+                  ></em>
+                </ng-container>
+
+                <ng-template #objectValueBefore>
+                  <ng-container
+                    *ngIf="
+                      isObjectV2(data?.Content?.before, field.CodeOnDb);
+                      else textValueBefore
+                    "
+                  >
+                    {{
+                      returnObjValueInsert(
+                        data?.Content?.before,
+                        field.CodeOnDb
+                      )
+                    }}
+                  </ng-container>
+                </ng-template>
+
+                <ng-template #textValueBefore>
+                  <ng-container
+                    *ngIf="
+                      isArrayV2(data?.Content?.before, field.CodeOnDb);
+                      else rawValueBefore
+                    "
+                  >
+                    <ul>
+                      <li
+                        *ngFor="
+                          let item of returnArrayV2(
+                            data?.Content?.before,
+                            field.CodeOnDb
+                          );
+                          let last = last
+                        "
+                      >
+                        {{ item.Name }}
+                      </li>
+                    </ul>
+                  </ng-container>
+                  <ng-template #rawValueBefore>
+                    <ng-container
+                      *ngIf="
+                        data.Content.before[field.CodeOnDb] === null ||
+                          data.Content.before[field.CodeOnDb] === '';
+                        else beforeValue
+                      "
+                    >
+                      Chưa có thông tin
+                    </ng-container>
+                    <ng-template #beforeValue>
+                      {{ data.Content.before[field.CodeOnDb] }}
+                    </ng-template>
+                  </ng-template>
+                </ng-template>
+
+                <em class="pi pi-arrow-right"></em>
+              </ng-container>
+              <ng-container
+                *ngIf="
+                  isShape(data.Content.after[field.CodeOnDb]);
+                  else objectValueAfter
+                "
+              >
+                <em
+                  class="pi pi-map-marker"
+                  (click)="
+                    handleMoveToCoordinates(data.Content.after[field.CodeOnDb])
+                  "
+                ></em>
+              </ng-container>
+
+              <ng-template #objectValueAfter>
+                <ng-container
+                  *ngIf="
+                    isObjectV2(data?.Content?.after, field.CodeOnDb);
+                    else textValueAfter
+                  "
+                >
+                  {{
+                    returnObjValueInsert(data?.Content?.after, field.CodeOnDb)
+                  }}
+                </ng-container>
+              </ng-template>
+
+              <ng-template #textValueAfter>
+                <ng-container
+                  *ngIf="
+                    isArrayV2(data?.Content?.after, field.CodeOnDb);
+                    else rawValueAfter
+                  "
+                >
+                  <ul>
+                    <li
+                      *ngFor="
+                        let item of returnArrayV2(
+                          data?.Content?.after,
+                          field.CodeOnDb
+                        );
+                        let last = last
+                      "
+                    >
+                      {{ item.Name }}
+                    </li>
+                  </ul>
+                </ng-container>
+                <ng-template #rawValueAfter>
+                  <ng-container
+                    *ngIf="
+                      data.Content.after[field.CodeOnDb] === null ||
+                        data.Content.after[field.CodeOnDb] === '';
+                      else afterValue
+                    "
+                  >
+                    chưa có thông tin
+                  </ng-container>
+                  <ng-template #afterValue>
+                    {{ data.Content.after[field.CodeOnDb] }}
+                  </ng-template>
+                </ng-template>
+              </ng-template>
+            </span>
+          </p>
+        </ng-container>
+      </ng-container>
+    </p-fieldset>
+  </ng-template>
+</p-timeline>
