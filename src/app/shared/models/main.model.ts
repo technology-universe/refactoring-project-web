@@ -133,6 +133,7 @@ export class BaseEntModel {
       "name": string;
       "nameEn": string;
     };
+    "objClasses": ObjClassModel[];
     "shapeCoords": string;
     "id": string;
     "address": string;
