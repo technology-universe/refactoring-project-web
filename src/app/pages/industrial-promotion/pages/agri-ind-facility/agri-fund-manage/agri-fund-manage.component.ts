@@ -152,7 +152,7 @@ export class AgrialFundManageComponent implements OnInit {
   }
 
   back() {
-    this.routerService.navigate([`data-management/extended/${this.extendedParentCode}`], { queryParams: {} });
+    this.routerService.navigate([`industrial-promotion/${this.extendedParentCode}`], { queryParams: {} });
   }
 
   formatDateTime(datetime: string) {

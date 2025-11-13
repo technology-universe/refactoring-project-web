@@ -177,10 +177,6 @@ ngAfterViewInit() {
     });
   }
 
-  back() {
-    this.routerService.navigate([`/industrial-promotion/${this.extendedCode}`], { queryParams: {} });
-  }
-
   formatDateTime(datetime: string) {
     let data = Basic.formatDateTime(datetime);
     let date = data.split(" ");

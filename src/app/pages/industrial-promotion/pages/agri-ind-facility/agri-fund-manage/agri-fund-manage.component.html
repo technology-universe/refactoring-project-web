@@ -47,53 +47,53 @@
         </div>
         <div class="col-12 pt-0 pb-0">
           <div class="table-responsive">
-            <perfect-scrollbar [config]="scrollbarConfig" style="height: calc(100vh - 280px);" *ngIf="totalData > 0">
+            <perfect-scrollbar [config]="scrollbarConfig" style="height: calc(100vh - 21rem);" *ngIf="totalData > 0">
               <table class="table table-hover fixed-width" style="min-width: max-content;">
                 <thead class="table-light header-table-fix">
-                  <tr class="text-center">
-                    <th class="action-col middle-vertical">
+                  <tr>
+                    <th class="text-center action-col middle-vertical">
                       {{ "global_action" | translate }}
                     </th>
-                    <th class="middle-vertical" style="width: 200px">
+                    <th class="text-left middle-vertical" style="width: 200px">
                       {{ renderTableNameByCode("Code") }}
                     </th>
-                    <th class="middle-vertical" style="width: 300px">
+                    <th class="text-left middle-vertical" style="width: 300px">
                       {{ renderTableNameByCode("Content") }}
                     </th>
-                    <th class="middle-vertical" style="width: 200px">
+                    <th class="text-left middle-vertical" style="width: 200px">
                       {{ renderTableNameByCode("Address") }}
                     </th>
-                    <th class="middle-vertical" style="width: 200px">
+                    <th class="text-left middle-vertical" style="width: 200px">
                       {{ renderTableNameByCode("Beneficiaries") }}
                     </th>
-                    <th class="middle-vertical" style="width: 200px">
+                    <th class="text-left middle-vertical" style="width: 200px">
                       {{ renderTableNameByCode("ContentSupport") }}
                     </th>
-                    <th class="middle-vertical" style="width: 150px">
+                    <th class="text-right middle-vertical" style="width: 150px">
                       {{ renderTableNameByCode("LocalFunding") }}
                     </th>
-                    <th class="middle-vertical" style="width: 150px">
+                    <th class="text-right middle-vertical" style="width: 150px">
                       {{ renderTableNameByCode("NationFunding") }}
                     </th>
-                    <th class="middle-vertical" style="width: 100px">
+                    <th class="text-right middle-vertical" style="width: 100px">
                       {{ renderTableNameByCode("Number") }}
                     </th>
-                    <th class="middle-vertical" style="width: 100px">
+                    <th class="text-left middle-vertical" style="width: 100px">
                       {{ renderTableNameByCode("NumberUnit") }}
                     </th>
-                    <th class="middle-vertical" style="width: 100px">
+                    <th class="text-right middle-vertical" style="width: 100px">
                       {{ renderTableNameByCode("OtherSourse") }}
                     </th>
-                    <th class="middle-vertical" style="width: 100px">
+                    <th class="text-right middle-vertical" style="width: 100px">
                       {{ renderTableNameByCode("Price") }}
                     </th>
-                    <th class="middle-vertical" style="width: 150px">
+                    <th class="text-left middle-vertical" style="width: 150px">
                       {{ renderTableNameByCode("SupportEffect") }}
                     </th>
-                    <th class="middle-vertical" style="width: 300px">
+                    <th class="text-left middle-vertical" style="width: 300px">
                       {{ renderTableNameByCode("Target") }}
                     </th>
-                    <th class="middle-vertical" style="width: 100px">
+                    <th class="text-center middle-vertical" style="width: 100px">
                       {{ renderTableNameByCode("YearSupport") }}
                     </th>
                   </tr>
@@ -111,88 +111,88 @@
                         <span class="mdi mdi-delete text-danger"></span>
                       </button>
                     </td>
-                    <td *ngIf="data.code" class="text-left pl-3">
+                    <td *ngIf="data.code" class="text-left">
                       {{ data.code }}
                     </td>
-                    <td *ngIf="!data.code" class="text-left pl-3 not-found-content">
+                    <td *ngIf="!data.code" class="text-left not-found-content">
                       <em>{{ "global_no-infor" | translate }}</em>
                     </td>
-                    <td *ngIf="data?.content?.name" class="text-left pl-3">
+                    <td *ngIf="data?.content?.name" class="text-left">
                       {{ data?.content?.name }}
                     </td>
-                    <td *ngIf="!data?.content?.name" class="text-left pl-3 not-found-content">
+                    <td *ngIf="!data?.content?.name" class="text-left not-found-content">
                       <em>{{ "global_no-infor" | translate }}</em>
                     </td>
-                    <td *ngIf="data.address" class="text-left pl-3">
+                    <td *ngIf="data.address" class="text-left">
                       {{ data.address }}
                     </td>
-                    <td *ngIf="!data.address" class="text-left pl-3 not-found-content">
+                    <td *ngIf="!data.address" class="text-left not-found-content">
                       <em>{{ "global_no-infor" | translate }}</em>
                     </td>
-                    <td *ngIf="data.beneficiaries" class="text-left pl-3">
+                    <td *ngIf="data.beneficiaries" class="text-left">
                       {{ data.beneficiaries }}
                     </td>
-                    <td *ngIf="!data.beneficiaries" class="text-left pl-3 not-found-content">
+                    <td *ngIf="!data.beneficiaries" class="text-left not-found-content">
                       <em>{{ "global_no-infor" | translate }}</em>
                     </td>
-                    <td *ngIf="data.contentSupport" class="text-left pl-3">
+                    <td *ngIf="data.contentSupport" class="text-left">
                       {{ data.contentSupport }}
                     </td>
-                    <td *ngIf="!data.contentSupport" class="text-left pl-3 not-found-content">
+                    <td *ngIf="!data.contentSupport" class="text-left not-found-content">
                       <em>{{ "global_no-infor" | translate }}</em>
                     </td>
-                    <td *ngIf="data.localFunding" class="text-left pl-3">
+                    <td *ngIf="data.localFunding" class="text-right">
                       {{ data.localFunding | number : '1.0-10' }}
                     </td>
-                    <td *ngIf="!data.localFunding" class="text-left pl-3 not-found-content">
+                    <td *ngIf="!data.localFunding" class="text-right not-found-content">
                       <em>{{ "global_no-infor" | translate }}</em>
                     </td>
-                    <td *ngIf="data.nationFunding" class="text-left pl-3">
+                    <td *ngIf="data.nationFunding" class="text-right">
                       {{ data.nationFunding | number : '1.0-10' }}
                     </td>
-                    <td *ngIf="!data.nationFunding" class="text-left pl-3 not-found-content">
+                    <td *ngIf="!data.nationFunding" class="text-right not-found-content">
                       <em>{{ "global_no-infor" | translate }}</em>
                     </td>
-                    <td *ngIf="data.number" class="text-left pl-3">
+                    <td *ngIf="data.number" class="text-right">
                       {{ data.number | number : '1.0-10' }}
                     </td>
-                    <td *ngIf="!data.number" class="text-left pl-3 not-found-content">
+                    <td *ngIf="!data.number" class="text-right not-found-content">
                       <em>{{ "global_no-infor" | translate }}</em>
                     </td>
-                    <td *ngIf="data.numberUnit" class="text-left pl-3">
+                    <td *ngIf="data.numberUnit" class="text-left">
                       {{ data.numberUnit }}
                     </td>
-                    <td *ngIf="!data.numberUnit" class="text-left pl-3 not-found-content">
+                    <td *ngIf="!data.numberUnit" class="text-left not-found-content">
                       <em>{{ "global_no-infor" | translate }}</em>
                     </td>
-                    <td *ngIf="data.otherSourse" class="text-left pl-3">
+                    <td *ngIf="data.otherSourse" class="text-right">
                       {{ data.otherSourse | number : '1.0-10' }}
                     </td>
-                    <td *ngIf="!data.otherSourse" class="text-left pl-3 not-found-content">
+                    <td *ngIf="!data.otherSourse" class="text-right not-found-content">
                       <em>{{ "global_no-infor" | translate }}</em>
                     </td>
-                    <td *ngIf="data.price" class="text-left pl-3">
+                    <td *ngIf="data.price" class="text-right">
                       {{ data.price | number : '1.0-10' }}
                     </td>
-                    <td *ngIf="!data.price" class="text-left pl-3 not-found-content">
+                    <td *ngIf="!data.price" class="text-right not-found-content">
                       <em>{{ "global_no-infor" | translate }}</em>
                     </td>
-                    <td *ngIf="data.supportEffect" class="text-left pl-3">
+                    <td *ngIf="data.supportEffect" class="text-left">
                       {{ data.supportEffect }}
                     </td>
-                    <td *ngIf="!data.supportEffect" class="text-left pl-3 not-found-content">
+                    <td *ngIf="!data.supportEffect" class="text-left not-found-content">
                       <em>{{ "global_no-infor" | translate }}</em>
                     </td>
-                    <td *ngIf="data?.target?.name" class="text-left pl-3">
+                    <td *ngIf="data?.target?.name" class="text-left">
                       {{ data?.target?.name }}
                     </td>
-                    <td *ngIf="!data?.target?.name" class="text-left pl-3 not-found-content">
+                    <td *ngIf="!data?.target?.name" class="text-left not-found-content">
                       <em>{{ "global_no-infor" | translate }}</em>
                     </td>
-                    <td *ngIf="data.yearSupport" class="text-left pl-3">
+                    <td *ngIf="data.yearSupport" class="text-center">
                       {{ data.yearSupport }}
                     </td>
-                    <td *ngIf="!data.yearSupport" class="text-left pl-3 not-found-content">
+                    <td *ngIf="!data.yearSupport" class="text-center not-found-content">
                       <em>{{ "global_no-infor" | translate }}</em>
                     </td>
                   </tr>

@@ -53,29 +53,29 @@
         </div>
         <div class="col-12 pt-0 pb-0">
           <div class="table-responsive">
-            <perfect-scrollbar [config]="scrollbarConfig" style="height: calc(100vh - 280px);" *ngIf="totalData > 0">
+            <perfect-scrollbar [config]="scrollbarConfig" style="height: calc(100vh - 21rem);" *ngIf="totalData > 0">
               <table class="table table-hover fixed-width">
                 <thead class="table-light header-table-fix">
-                  <tr class="text-center">
-                    <th class="action-col middle-vertical">
+                  <tr>
+                    <th class="text-center action-col middle-vertical">
                       {{ "global_action" | translate }}
                     </th>
-                    <th class="middle-vertical">
+                    <th class="text-center middle-vertical">
                       {{ renderTableNameByCode("Year") }}
                     </th>
-                    <th class="middle-vertical">
+                    <th class="text-left middle-vertical">
                       {{ renderTableNameByCode("Content") }}
                     </th>
-                    <th class="middle-vertical">
+                    <th class="text-left middle-vertical">
                       {{ renderTableNameByCode("Criteria") }}
                     </th>
-                    <th class="middle-vertical">
+                    <th class="text-right middle-vertical">
                       {{ renderTableNameByCode("EstimatedLocalSupportBudget") }}
                     </th>
-                    <th class="middle-vertical">
+                    <th class="text-right middle-vertical">
                       {{ renderTableNameByCode("EstimatedNationalSupportBudget") }}
                     </th>
-                    <th class="middle-vertical">
+                    <th class="text-right middle-vertical">
                       {{ renderTableNameByCode("MainProduct") }}
                     </th>
                   </tr>
@@ -99,7 +99,8 @@
                         <span class="mdi mdi-delete text-danger"></span>
                       </button>
                     </td>
-                    <td *ngFor="let item of showingFields" class="pl-3">
+                    <td *ngFor="let item of showingFields" class="{{item == 'year' ? 'text-center' : (item == 'estimatedLocalSupportBudget' 
+                      || item == 'estimatedNationalSupportBudget' || item == 'mainProduct' ? 'text-right' : 'text-left')}}">
                         <ng-container *ngIf="returnData(data, item); else elseTemplate">
                           {{returnData(data, item)}}
                         </ng-container>
