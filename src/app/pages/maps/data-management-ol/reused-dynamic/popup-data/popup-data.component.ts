@@ -24,7 +24,7 @@ import { Basic } from '@app/core/lib/basic';
 import { AuthService } from '@core/services/auth/auth.service';
 import { UserPermissionService } from '@core/services/permission/services/user-permission.service';
 import { PermissionType } from '@core/services/permission/enums/permission.enum';
-import { LinkTableMngComponent } from '../../add-on-modules/link-table-mng-dynamic/link-table-mng.component';
+import { LinkTableMngDynamicComponent } from '../../add-on-modules/link-table-mng-dynamic/link-table-mng.component';
 import { AutoFormProcess } from '@app/core/lib/auto-form-process';
 import { DecimalPipe } from '@angular/common';
 import { BasicService } from '@app/core/services/basic/basic.service';
@@ -68,7 +68,7 @@ export class PopupDataDynamicComponent implements OnInit {
   @ViewChild(PopupExtendDynamicComponent)
   _popupExtend: PopupExtendDynamicComponent;
   @ViewChild(ConfirmModalComponent) deleteModal: ConfirmModalComponent;
-  @ViewChild(LinkTableMngComponent) _linkTableModal: LinkTableMngComponent;
+  @ViewChild(LinkTableMngDynamicComponent) _linkTableModal: LinkTableMngDynamicComponent;
   @ViewChild(ViewAttachFileModalComponent)
   _viewAttachFileModal: ViewAttachFileModalComponent;
 

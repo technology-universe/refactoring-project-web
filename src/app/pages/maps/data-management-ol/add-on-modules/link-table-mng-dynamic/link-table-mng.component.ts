@@ -39,7 +39,7 @@ import * as XLSX from 'xlsx';
   styleUrls: ['./link-table-mng.component.scss'],
   providers: [DecimalPipe],
 })
-export class LinkTableMngComponent implements OnInit {
+export class LinkTableMngDynamicComponent implements OnInit {
   //#region Input, Output
 
   @ViewChild('linkTableMngModal') modal: any;
