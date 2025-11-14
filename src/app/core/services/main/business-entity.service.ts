@@ -145,11 +145,12 @@ export class BusinessEntityService {
     return this.http.put(url, data);
   }
 
-  updateBaseEntApproveExploitationDataAll(data: any) {
+  updateBaseEntApproveExploitationDataAll(data: any, queryParams?: any) {
     const url = this.itdApiUrl.concat(
       Constant.BASE_ENT_LIST_CRUD_EXPLOITATION_ALL
     );
-    return this.http.put(url, data);
+    const finalUrl = this.addQueryParams(url, queryParams);
+    return this.http.put(finalUrl, data);
   }
 
   //#endregion

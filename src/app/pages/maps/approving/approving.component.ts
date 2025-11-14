@@ -103,6 +103,7 @@ export class ApprovingComponent implements OnInit {
   sortOrder: string = 'desc';
   sortBy: string = 'createdAt';
   tabIndex: number = 0;
+  customParams: any;
   approveStatusCodes: number = ApproveStatusEnum.Pending;
 
   //#endregion
@@ -148,11 +149,25 @@ export class ApprovingComponent implements OnInit {
 
   handleClearFilter() {
     this.filterFormGroup.reset();
-    this.handleFilter();
+    this.customParams = undefined;
+    this._loadBaseEnt();
   }
 
   handleFilter() {
     this.pageIndex = 1;
+
+    this.customParams = {
+      funcModuleCodes: this._FUNC_MODULE_CODE,
+      ...this.filterFormGroup.value,
+      fromDate: this.fromDate.value
+        ? this._datePipe.transform(this.fromDate.value, 'yyyy-MM-dd')
+        : undefined,
+      toDate: this.toDate.value
+        ? this._datePipe.transform(this.toDate.value, 'yyyy-MM-dd')
+        : undefined,
+      approveStatusCodes: this.approveStatusCodes,
+    };
+
     this._loadBaseEnt();
   }
 
@@ -242,25 +257,13 @@ export class ApprovingComponent implements OnInit {
   }
 
   private _loadBaseEnt() {
-    const customParams = {
-      funcModuleCodes: this._FUNC_MODULE_CODE,
-      ...this.filterFormGroup.value,
-      fromDate: this.fromDate.value
-        ? this._datePipe.transform(this.fromDate.value, 'yyyy-MM-dd')
-        : undefined,
-      toDate: this.toDate.value
-        ? this._datePipe.transform(this.toDate.value, 'yyyy-MM-dd')
-        : undefined,
-      approveStatusCodes: this.approveStatusCodes,
-    };
-
     this._businessEntityService
       .getListPagingExploitation(
         this.pageIndex,
         this.pageSize,
         this.sortBy,
         this.sortOrder,
-        customParams
+        this.customParams
       )
       .subscribe(
         (data) => {
@@ -301,8 +304,11 @@ export class ApprovingComponent implements OnInit {
   }
 
   private _updateStatusAll(data: any) {
+    const queryParams = {
+      objClassId: this.customParams.objClassId,
+    };
     this._businessEntityService
-      .updateBaseEntApproveExploitationDataAll(data)
+      .updateBaseEntApproveExploitationDataAll(data, queryParams)
       .subscribe(
         (rs) => {
           const result = rs as ApiReturnModel;
