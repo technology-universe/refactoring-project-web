@@ -165,7 +165,6 @@ export class ApprovingComponent implements OnInit {
       toDate: this.toDate.value
         ? this._datePipe.transform(this.toDate.value, 'yyyy-MM-dd')
         : undefined,
-      approveStatusCodes: this.approveStatusCodes,
     };
 
     this._loadBaseEnt();
@@ -263,7 +262,7 @@ export class ApprovingComponent implements OnInit {
         this.pageSize,
         this.sortBy,
         this.sortOrder,
-        this.customParams
+        { ...this.customParams, approveStatusCodes: this.approveStatusCodes }
       )
       .subscribe(
         (data) => {
