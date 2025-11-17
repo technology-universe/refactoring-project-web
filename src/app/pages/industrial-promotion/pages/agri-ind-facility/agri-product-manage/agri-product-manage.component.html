@@ -48,32 +48,32 @@
         </div>
         <div class="col-12 pt-0 pb-0">
           <div class="table-responsive">
-            <perfect-scrollbar [config]="scrollbarConfig" style="height: calc(100vh - 280px);" *ngIf="totalData > 0">
+            <perfect-scrollbar [config]="scrollbarConfig" style="height: calc(100vh - 21rem);" *ngIf="totalData > 0">
               <table class="table table-hover fixed-width">
                 <thead class="table-light header-table-fix">
-                  <tr class="text-center">
-                    <th class="action-col middle-vertical">
+                  <tr>
+                    <th class="text-center action-col middle-vertical">
                       {{ "global_action" | translate }}
                     </th>
-                    <th class="middle-vertical" style="width: 15%">
+                    <th class="text-left middle-vertical" style="width: 15%">
                       {{ renderTableNameByCode("Code") }}
                     </th>
-                    <th class="middle-vertical" style="width: 150px">
+                    <th class="text-left middle-vertical" style="width: 150px">
                       {{ renderTableNameByCode("ProductCode") }}
                     </th>
-                    <th class="middle-vertical" style="width: 150px">
+                    <th class="text-left middle-vertical" style="width: 150px">
                       {{ renderTableNameByCode("Product") }}
                     </th>
-                    <th class="middle-vertical" style="width: 200px">
+                    <th class="text-left middle-vertical" style="width: 200px">
                       {{ renderTableNameByCode("Catogory") }}
                     </th>
-                    <th class="middle-vertical" style="width: 100px">
+                    <th class="text-center middle-vertical" style="width: 100px">
                       {{ renderTableNameByCode("YearCert") }}
                     </th>
-                    <th class="middle-vertical" style="width: 150px">
+                    <th class="text-center middle-vertical" style="width: 150px">
                       {{ renderTableNameByCode("EffectiveTime") }}
                     </th>
-                    <th class="middle-vertical" style="width: 150px">
+                    <th class="text-left middle-vertical" style="width: 150px">
                       {{ renderTableNameByCode("AvatarUrl") }}
                     </th>
                   </tr>
@@ -91,43 +91,43 @@
                         <span class="mdi mdi-delete text-danger"></span>
                       </button>
                     </td>
-                    <td *ngIf="data.code" class="text-left pl-3">
+                    <td *ngIf="data.code" class="text-left">
                       {{ data.code }}
                     </td>
-                    <td *ngIf="!data.code" class="text-left pl-3 not-found-content">
+                    <td *ngIf="!data.code" class="text-left not-found-content">
                       <em>{{ "global_no-infor" | translate }}</em>
                     </td>
-                    <td *ngIf="data.productCode" class="text-left pl-3">
+                    <td *ngIf="data.productCode" class="text-left">
                       {{ data.productCode }}
                     </td>
-                    <td *ngIf="!data.productCode" class="text-left pl-3 not-found-content">
+                    <td *ngIf="!data.productCode" class="text-left not-found-content">
                       <em>{{ "global_no-infor" | translate }}</em>
                     </td>
-                    <td *ngIf="data.product" class="text-left pl-3">
+                    <td *ngIf="data.product" class="text-left">
                       {{ data.product }}
                     </td>
-                    <td *ngIf="!data.product" class="text-left pl-3 not-found-content">
+                    <td *ngIf="!data.product" class="text-left not-found-content">
                       <em>{{ "global_no-infor" | translate }}</em>
                     </td>
-                    <td *ngIf="data?.catogory?.name" class="text-left pl-3">
+                    <td *ngIf="data?.catogory?.name" class="text-left">
                       {{ data.catogory.name }}
                     </td>
-                    <td *ngIf="!data?.catogory?.name" class="text-left pl-3 not-found-content">
+                    <td *ngIf="!data?.catogory?.name" class="text-left not-found-content">
                       <em>{{ "global_no-infor" | translate }}</em>
                     </td>
-                    <td *ngIf="data.yearCert" class="text-left pl-3">
+                    <td *ngIf="data.yearCert" class="text-center">
                       {{ data.yearCert }}
                     </td>
-                    <td *ngIf="!data.yearCert" class="text-left pl-3 not-found-content">
+                    <td *ngIf="!data.yearCert" class="text-center not-found-content">
                       <em>{{ "global_no-infor" | translate }}</em>
                     </td>
-                    <td *ngIf="data.effectiveTime" class="text-left pl-3">
+                    <td *ngIf="data.effectiveTime" class="text-center">
                       {{ data.effectiveTime }}
                     </td>
-                    <td *ngIf="!data.effectiveTime" class="text-left pl-3 not-found-content">
+                    <td *ngIf="!data.effectiveTime" class="text-center not-found-content">
                       <em>{{ "global_no-infor" | translate }}</em>
                     </td>
-                    <td *ngIf="data.avatarUrl" class="text-center pl-3">
+                    <td *ngIf="data.avatarUrl" class="text-left">
                         <img
                           *ngIf="data.avatarUrl"
                           src="{{ data.avatarUrl }}"
@@ -145,7 +145,7 @@
                           height="120"
                         />
                     </td>
-                    <td *ngIf="!data.avatarUrl" class="text-left pl-3 not-found-content">
+                    <td *ngIf="!data.avatarUrl" class="text-left not-found-content">
                       <em>{{ "global_no-infor" | translate }}</em>
                     </td>
                   </tr>

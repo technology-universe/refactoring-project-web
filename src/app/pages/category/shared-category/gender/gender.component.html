@@ -24,13 +24,13 @@
                         <thead class="table-light">
                             <tr class="header-table-fix">
                                 <th class="text-center">{{'category-gender-code' | translate}}</th>
-                                <th class="text-center">{{'category-gender-name' | translate}}</th>
+                                <th class="text-left">{{'category-gender-name' | translate}}</th>
                             </tr>
                         </thead>
                         <tbody>
                             <tr *ngFor="let gender of allGenders | slice: (page-1) * pageSize : page * pageSize">
                                 <td class="text-center" style="height: 45px;">{{gender.code}}</td>
-                                <td class="text-center">{{gender.name}}</td>
+                                <td class="text-left">{{gender.name}}</td>
                             </tr>
                         </tbody>
                     </table>

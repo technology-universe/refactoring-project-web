@@ -548,7 +548,7 @@ export class PagesComponent implements OnInit {
                 CacheAll.deleteCookie(CacheConst.BOUNDARY_PARAMS);
                 CacheAll.deleteCookie(CacheConst.USER_IMAGE);
                 CacheAll.deleteCookie(CacheConst.USER_DETAIL);
-                CacheAll.deleteCookie(CacheConst.USER_SESSION);
+                // CacheAll.deleteCookie(CacheConst.USER_SESSION);
                 CacheAll.deleteCookie(CacheConst.IS_FIRST);
                 CacheAll.deleteCookie(CacheConst.IS_AGREE);
                 CacheAll.deleteCookie(CacheConst.IS_AGREE_NEW);

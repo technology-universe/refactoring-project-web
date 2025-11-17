@@ -1,0 +1,177 @@
+<div class="text-note">
+  <p class="mb-2">
+    <em
+      >{{ 'editor-widget-note_infor' | translate }} {{ selectedLayer.name }}</em
+    >
+  </p>
+  <p class="warning-status ml-0">
+    {{
+      'editor-widget-note_infor_vn2000'
+        | translate
+        | replace : '{provinceName}' : provinceName
+    }}
+  </p>
+  <div
+    class="mb-2"
+    *ngIf="
+      selectedLayer.shapeType === DRAW_TYPE.Point && activeInputCoordinateBox
+    "
+  >
+    <fill-coordinates-input
+      (onSubmit)="handleSubmitInputCoordinate($event)"
+    ></fill-coordinates-input>
+  </div>
+  <div class="text-right mb-2" *ngIf="!activeAddingConfirmBox">
+    <button
+      class="btn btn-primary"
+      *ngIf="
+        selectedLayer.shapeType === DRAW_TYPE.Point && !activeInputCoordinateBox
+      "
+      (click)="handleToggleInputCoordinate(true)"
+      title="{{ 'editor-widget-fill_input' | translate }}"
+    >
+      <em class="mdi mdi-pencil-box-outline"></em>
+    </button>
+    <button
+      class="btn btn-secondary"
+      *ngIf="
+        selectedLayer.shapeType === DRAW_TYPE.Point && activeInputCoordinateBox
+      "
+      (click)="handleToggleInputCoordinate(false)"
+      title="{{ 'editor-widget-cancel_fill_input' | translate }}"
+    >
+      <em class="mdi mdi-pencil-off"></em>
+    </button>
+    <button
+      class="btn btn-secondary"
+      (click)="handleCancelAdd()"
+      title=" {{ 'editor-widget-cancel_add' | translate }}"
+    >
+      <em class="mdi mdi-close"></em>
+    </button>
+  </div>
+</div>
+<div *ngIf="activeAddingConfirmBox" class="card note-box">
+  <div class="card-body content">
+    <div class="text-center">
+      <div class="mt-4 mb-4">
+        <em
+          *ngIf="selectedLayer.shapeType === DRAW_TYPE.Point"
+          class="mdi mdi-map-marker-plus-outline mdi-36px text-primary"
+        ></em>
+        <em
+          *ngIf="
+            selectedLayer.shapeType === DRAW_TYPE.Polygon ||
+            selectedLayer.shapeType === DRAW_TYPE.LineString
+          "
+          class="mdi mdi-map-plus mdi-36px text-primary"
+        ></em>
+      </div>
+    </div>
+    <div class="mt-4 mb-4">
+      {{ 'editor-widget-add_feature_1' | translate }}
+      <strong>{{ selectedLayer.name }}</strong>
+      {{ 'editor-widget-add_feature_2' | translate }}
+      <ng-container *ngIf="selectedLayer.shapeType === DRAW_TYPE.Polygon">
+        <ng-container *ngIf="coordinateData?.shape?.coordinates?.length">
+          <div *ngFor="let coordinate of coordinateData?.shape?.coordinates[0]">
+            <strong>[{{ coordinate }}]</strong>
+          </div>
+        </ng-container>
+      </ng-container>
+      <ng-container *ngIf="selectedLayer.shapeType === DRAW_TYPE.LineString">
+        <ng-container *ngIf="coordinateData?.shape?.coordinates?.length">
+          <div *ngFor="let coordinate of coordinateData?.shape?.coordinates">
+            <strong>[{{ coordinate }}]</strong>
+          </div>
+        </ng-container>
+      </ng-container>
+      <ng-container *ngIf="selectedLayer.shapeType === DRAW_TYPE.Point">
+        <strong>[{{ coordinateData?.shape?.coordinates }}]</strong>
+      </ng-container>
+      <!-- <span *ngIf="selectedLayer.shapeType === DRAW_TYPE.Point">
+        {{ 'editor-widget-add_feature_3' | translate }}
+        <strong>{{
+          coordinateData?.ward?.name
+            ? coordinateData?.ward?.name
+            : ('global_unknown' | translate)
+        }}</strong
+        >,
+        {{ coordinateData?.district?.type }}
+        <strong>
+          {{
+            coordinateData?.district?.name
+              ? coordinateData?.district?.name
+              : ('global_unknown' | translate)
+          }}</strong
+        >.
+      </span> -->
+      <p *ngIf="this.coordinateData?.error" class="error-status mb-0 ml-0">
+        {{
+          (this.coordinateData?.error | translate).replace(
+            '{provinceName}',
+            provinceName
+          )
+        }}
+      </p>
+    </div>
+  </div>
+  <div class="card-footer border-top text-center">
+    <div class="d-flex">
+      <div class="flex-fill">
+        <button
+          class="btn btn-grp"
+          [disabled]="this.coordinateData?.error"
+          (click)="handleSubmitAdd()"
+          title="{{ 'global_submit' | translate }}"
+        >
+          <em class="mdi mdi-check mdi-18x text-success"></em>
+        </button>
+      </div>
+      <div class="flex-fill">
+        <button
+          class="btn btn-grp"
+          (click)="handleRefreshAdd()"
+          title="{{ 'global_refresh' | translate }}"
+        >
+          <em class="mdi mdi-refresh mdi-18x text-info"></em>
+        </button>
+      </div>
+      <div class="flex-fill">
+        <button
+          class="btn btn-grp"
+          (click)="handleCancelAdd()"
+          title="{{ 'global_cancel' | translate }}"
+        >
+          <em class="mdi mdi-cancel mdi-18x text-dark"></em>
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
+<div *ngIf="activeAddingContinueConfirmBox" class="card note-box">
+  <div class="card-body content">
+    <div class="mt-4 mb-4">
+      {{ 'editor-widget-note_continue_adding' | translate }}
+      <strong>{{ selectedLayer.name }}</strong>
+    </div>
+  </div>
+  <div class="card-footer text-center">
+    <div class="text-center">
+      <button
+        class="btn btn-success"
+        (click)="handleContinueAdding()"
+        title="{{ 'global_continue' | translate }}"
+      >
+        <em class="mdi mdi-refresh"></em> {{ 'global_continue' | translate }}
+      </button>
+      <button
+        class="btn btn-danger"
+        (click)="handleCancelContinueAdding()"
+        title="{{ 'global_cancel' | translate }}"
+      >
+        <em class="mdi mdi-cancel"></em> {{ 'global_cancel' | translate }}
+      </button>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,70 @@
+<ng-template #ChemicalEntDetailModal let-modal>
+    <div class="modal-header bg-white">
+        <h5 class="modal-title">{{'global_detail' | translate}}</h5>
+        <button type="button" class="close" data-dismiss="modal" aria-label="Close" (click)="close()">
+          <span aria-hidden="true">&times;</span>
+        </button>
+    </div>
+    <div class="modal-body bg-white">
+        <perfect-scrollbar class="scrollView" style="width: 100%; height: calc(100vh - 13.5rem);" [config]="scrollbarConfig">
+            <table class="table table-bordered">
+                <thead>
+                    <tr>
+                        <th class="text-center" rowspan="2">{{renderTableNameByCode('TradeName')}}</th> 
+                        <th class="text-center" colspan="4">
+                            {{'popup-info-link_chemical_danger' | translate}}
+                        </th>
+                        <th class="text-center" rowspan="2">{{renderTableNameByCode('ProductBusinessScale')}}</th> 
+                        <th class="text-center" rowspan="2">{{renderTableNameByCode('PurposeOperations')}}</th> 
+                    </tr>
+                    <tr>
+                        <th class="text-center" scope="col">{{renderTableNameByCode('Name')}}</th>
+                        <th class="text-center" scope="col">{{renderTableNameByCode('Cas')}}</th>
+                        <th class="text-center" scope="col">{{renderTableNameByCode('ChemicalFormula')}}</th>
+                        <th class="text-center" scope="col">{{renderTableNameByCode('Content')}}</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <ng-container *ngFor="let item of showingData">
+                        <tr>
+                            <td [attr.rowspan]="(item.chemicalDangers && item.chemicalDangers.length) > 0 ? item.chemicalDangers.length : 1" *ngIf="item.tradeName">{{item.tradeName}}</td>
+                            <td [attr.rowspan]="(item.chemicalDangers && item.chemicalDangers.length) > 0 ? item.chemicalDangers.length : 1" *ngIf="!item.tradeName"><em class="not-found-content pl-2">{{'global_no-infor' | translate}}</em></td>
+                            <td class="pl-2" *ngIf="item.chemicalDangers && item.chemicalDangers[0]">{{item.chemicalDangers[0].name}}</td>
+                            <td *ngIf="item.chemicalDangers && item.chemicalDangers[0]" class="text-center">{{item.chemicalDangers[0].cas}}</td>
+                            <td *ngIf="item.chemicalDangers && item.chemicalDangers[0]" class="text-center">{{item.chemicalDangers[0].chemicalFormula}}</td>
+                            <td *ngIf="item.chemicalDangers && item.chemicalDangers[0]" class="text-center">{{item.chemicalDangers[0].content}}</td>
+                            <td *ngIf="!item.chemicalDangers || (item.chemicalDangers && !item.chemicalDangers.length)" colspan="4"><em class="not-found-content pl-2">{{'global_no-infor' | translate}}</em></td>
+                            <td *ngIf="item.productBusinessScale" class="text-center w-15" [attr.rowspan]="(item.chemicalDangers && item.chemicalDangers.length)  ? item.chemicalDangers.length : 1">
+                                {{item.productBusinessScale}}
+                            </td>
+                            <td *ngIf="!item.productBusinessScale" class="text-center w-15" [attr.rowspan]="(item.chemicalDangers && item.chemicalDangers.length)  ? item.chemicalDangers.length : 1">
+                                <em class="not-found-content pl-2">{{'global_no-infor' | translate}}</em>
+                            </td>
+                            <td class="text-center" [attr.rowspan]="(item.chemicalDangers && item.chemicalDangers.length)  ? item.chemicalDangers.length : 1">
+                                <div *ngIf="item.purposeOperations && item.purposeOperations.length > 0">
+                                    <ng-container *ngFor="let purp of item.purposeOperations">
+                                        <p class="mb-0">{{purp.name}}</p>
+                                    </ng-container>
+                                </div>
+                                <div *ngIf="!item.purposeOperations || (item.purposeOperations && item.purposeOperations.length == 0)">
+                                    <em class="not-found-content pl-2">{{'global_no-infor' | translate}}</em>
+                                </div>
+                            </td>
+                        </tr>
+                        <ng-container *ngFor="let cd of item.chemicalDangers; let i = index;">
+                            <tr *ngIf="i!=0">
+                                <td class="pl-2">{{cd.name}}</td>
+                                <td class="text-center">{{cd.cas}}</td>
+                                <td class="text-center">{{cd.chemicalFormula}}</td>
+                                <td class="text-center">{{cd.content}}</td>
+                            </tr>
+                        </ng-container>
+                    </ng-container>
+                </tbody>
+            </table>
+        </perfect-scrollbar>
+    </div>
+    <div class="modal-footer bg-white pt-0 pb-0">
+        <button type="button" class="btn btn-secondary p-2" (click)="modal.close('Save click')">{{'global_cancel' | translate}}</button>
+    </div>
+</ng-template>

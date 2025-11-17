@@ -35,12 +35,13 @@
                         <perfect-scrollbar class="scrollView" [config]="scrollbarConfig" style="height: calc(100vh - 25em);" *ngIf="totalDocs > 0">
                             <table class="table table-hover fixed-width">
                                 <thead class="table-light header-table-fix">
-                                    <tr class="text-center">
-                                        <th class="index-col">{{'doc-management-index' | translate}}</th>
-                                        <th class="action-col">{{'global_action' | translate}}</th>
+                                    <tr>
+                                        <th class="text-center index-col">{{'doc-management-index' | translate}}</th>
+                                        <th class="text-center action-col">{{'global_action' | translate}}</th>
                                         <th *ngFor="let item of objectData"
-                                            style="min-width: 150px;">
-                                            {{item}}
+                                            style="min-width: 150px;" class="{{item.code == 'receivedDate' || item.code == 'returnedDate' || item.code == 'completedDate' 
+                                                || item.code == 'paymentStatus' || item.code == 'status' ? 'text-center' : 'text-left'}}">
+                                            {{item.name}}
                                         </th>
                                     </tr>
                                 </thead>
@@ -54,12 +55,13 @@
                                                 (click)="selectCert(row.id,i)"><span
                                                     class="mdi mdi-eye text-success"></span></button>
                                         </td>
-                                        <td class="pl-3 text-center" *ngFor="let col of objectData"
-                                            [ngClass]="col === 'id' ? 'hiden' : ''" style="min-width: 10px;">
-                                            <p *ngIf="row[col]"
-                                                [ngClass]="{'backColor0': row[col]=='Đang xử lý' || row[col]=='Đã thanh toán' || row[col]=='Đạt','backColor1':row[col]=='Đang chờ bổ sung','backColor2':row[col]=='Chưa xử lý quá hạn','backColor3':row[col]=='Đã xử lý trước hạn','backColor4':row[col]=='Đã xử lý đúng hạn','backColor5':row[col]=='Đã xử lý trễ hạn' ,'backColor6':row[col]=='Hủy' || row[col]=='Chưa thanh toán' || row[col]=='Không đạt','backColor7':row[col]=='Tồn'}"
-                                                class="mb-1">{{row[col]}}</p>
-                                            <p *ngIf="!row[col]" class="not-found-content mb-1"><em>{{'global_no-infor' |
+                                        <td *ngFor="let item of objectData"
+                                            [ngClass]="item.code === 'id' ? 'hiden' : ''" style="min-width: 10px;" class="{{item.code == 'receivedDate' || item.code == 'returnedDate' || item.code == 'completedDate' 
+                                                || item.code == 'paymentStatus' || item.code == 'status' ? 'text-center' : 'text-left'}}">
+                                            <p *ngIf="row[item.code]"
+                                                [ngClass]="{'backColor0': row[item.code]=='Đang xử lý' || row[item.code]=='Đã thanh toán' || row[item.code]=='Đạt','backColor1':row[item.code]=='Đang chờ bổ sung','backColor2':row[item.code]=='Chưa xử lý quá hạn','backColor3':row[item.code]=='Đã xử lý trước hạn','backColor4':row[item.code]=='Đã xử lý đúng hạn','backColor5':row[item.code]=='Đã xử lý trễ hạn' ,'backColor6':row[item.code]=='Hủy' || row[item.code]=='Chưa thanh toán' || row[item.code]=='Không đạt','backColor7':row[item.code]=='Tồn'}"
+                                                class="mb-1">{{row[item.code]}}</p>
+                                            <p *ngIf="!row[item.code]" class="not-found-content mb-1"><em>{{'global_no-infor' |
                                                     translate}}</em></p>
                                         </td>
 

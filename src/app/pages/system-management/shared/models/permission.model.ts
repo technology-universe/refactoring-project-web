@@ -55,6 +55,7 @@ export class _PermissionModel {
   allowDelete: number
   ​​​allowUpdate: number
   ​​​allowView: number
+  allowApprove: number
   ​​​createdAt: string
   ​​​id: string
   objClass: ObjClassModel
@@ -67,6 +68,7 @@ export class PermissionActionModel {
   allowDelete: number
   ​​​allowUpdate: number
   ​​​allowView: number
+  allowApprove: number
   objClass: ObjClassModel
   ​​​permissionGroup: GroupPermissionModel
 }

@@ -78,6 +78,7 @@ export class FuncModulePermissionComponent implements OnInit {
     [PermissionType.AllowCreate]: 0,
     [PermissionType.AllowUpdate]: 0,
     [PermissionType.AllowDelete]: 0,
+    [PermissionType.AllowApprove]: 0,
   };
   private readonly DEFAULT_DOMAIN = '00000000-0000-0000-0000-000000000000';
   readonly MODAL_TYPE = ActionType;
@@ -94,6 +95,7 @@ export class FuncModulePermissionComponent implements OnInit {
     [PermissionType.AllowCreate]: 0,
     [PermissionType.AllowUpdate]: 0,
     [PermissionType.AllowDelete]: 0,
+    [PermissionType.AllowApprove]: 0,
   };
 
   scrollbarConfig: PerfectScrollbarConfigInterface = { suppressScrollX: false };
@@ -120,11 +122,16 @@ export class FuncModulePermissionComponent implements OnInit {
       PermissionType.AllowDelete,
       listNode
     );
+    const checkAllApprove = this.isCheckAllPermission(
+      PermissionType.AllowApprove,
+      listNode
+    );
     this._checkAll = {
       [PermissionType.AllowView]: checkAllView,
       [PermissionType.AllowCreate]: checkAllCreate,
       [PermissionType.AllowUpdate]: checkAllUpdate,
       [PermissionType.AllowDelete]: checkAllDelete,
+      [PermissionType.AllowApprove]: checkAllApprove,
     };
     return this._checkAll;
   }
@@ -180,30 +187,37 @@ export class FuncModulePermissionComponent implements OnInit {
       {
         field: PermissionType.AllowView,
         disabled: 'disableView',
-        width: '65px',
+        width: '55px',
         type: 'checkbox',
         header: _translateService.instant('global_view_min'),
       },
       {
         field: PermissionType.AllowCreate,
         disabled: 'disableCreate',
-        width: '65px',
+        width: '55px',
         type: 'checkbox',
         header: _translateService.instant('global_create_min'),
       },
       {
         field: PermissionType.AllowUpdate,
         disabled: 'disableUpdate',
-        width: '65px',
+        width: '55px',
         type: 'checkbox',
         header: _translateService.instant('global_update_min'),
       },
       {
         field: PermissionType.AllowDelete,
         disabled: 'disableDelete',
-        width: '65px',
+        width: '55px',
         type: 'checkbox',
         header: _translateService.instant('global_delete_min'),
+      },
+      {
+        field: PermissionType.AllowApprove,
+        disabled: 'disableApprove',
+        width: '55px',
+        type: 'checkbox',
+        header: _translateService.instant('global_approve_min'),
       },
     ];
   }
@@ -271,6 +285,7 @@ export class FuncModulePermissionComponent implements OnInit {
       objClass[PermissionType.AllowCreate] = isChecked;
       objClass[PermissionType.AllowUpdate] = isChecked;
       objClass[PermissionType.AllowDelete] = isChecked;
+      objClass[PermissionType.AllowApprove] = isChecked;
 
       objClassNode.children?.forEach((child) => {
         const childObjClass = child.data;
@@ -280,6 +295,7 @@ export class FuncModulePermissionComponent implements OnInit {
         childObjClass[PermissionType.AllowCreate] = isChecked;
         childObjClass[PermissionType.AllowUpdate] = isChecked;
         childObjClass[PermissionType.AllowDelete] = isChecked;
+        childObjClass[PermissionType.AllowApprove] = isChecked;
       });
     } else {
       objClass[PermissionType.AllowView] = isChecked;
@@ -323,6 +339,7 @@ export class FuncModulePermissionComponent implements OnInit {
       result.allowUpdate = permission.allowUpdate;
       result.allowDelete = permission.allowDelete;
       result.allowView = permission.allowView;
+      result.allowApprove = permission.allowApprove;
       result.objClass = { id: permission?.id } as ObjClassModel;
       result.permissionGroup = {
         id: this.groupPermissionId,
@@ -601,6 +618,8 @@ export class FuncModulePermissionComponent implements OnInit {
         !permission?.[PermissionType.AllowUpdate] && groupType === 0;
       item.disableDelete =
         !permission?.[PermissionType.AllowDelete] && groupType === 0;
+      item.disableApprove =
+        !permission?.[PermissionType.AllowApprove] && groupType === 0;
     });
     this.treeTable.sort({ field: 'allowView', order: -1 });
   }
@@ -683,6 +702,7 @@ export class FuncModulePermissionComponent implements OnInit {
       [PermissionType.AllowCreate]: 0,
       [PermissionType.AllowUpdate]: 0,
       [PermissionType.AllowDelete]: 0,
+      [PermissionType.AllowApprove]: 0,
     };
   }
 

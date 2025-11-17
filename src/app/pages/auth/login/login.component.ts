@@ -180,7 +180,7 @@ export class LoginComponent implements OnInit {
 
           CacheAll.setCookie(CacheConst.USER_ID, userId, 0);
           CacheAll.setCookie(CacheConst.USER_IMAGE, data.user?.avatarUrl, 0);
-          CacheAll.setCookie(CacheConst.USER_SESSION, loginSession + '', 0);
+          // CacheAll.setCookie(CacheConst.USER_SESSION, loginSession + '', 0);
           CacheAll.setCookie(CacheConst.USER_TOKEN, data.accessToken, 0);
           CacheAll.setCookie(
             CacheConst.USER_DETAIL,
@@ -292,7 +292,7 @@ export class LoginComponent implements OnInit {
           CacheAll.setCookie(CacheConst.DOMAIN_ID, domainId, 0);
           CacheAll.setCookie(CacheConst.DOMAIN_NAME, domainName, 0);
           CacheAll.setCookie(CacheConst.USER_IMAGE, data.user?.avatarUrl, 0);
-          CacheAll.setCookie(CacheConst.USER_SESSION, loginSession + '', 0);
+          // CacheAll.setCookie(CacheConst.USER_SESSION, loginSession + '', 0);
           CacheAll.setCookie(CacheConst.USER_TOKEN, data.accessToken, 0);
           CacheAll.setCookie(
             CacheConst.USER_DETAIL,

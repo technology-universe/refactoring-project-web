@@ -1,0 +1,119 @@
+<div
+  class="card stretch-card popup-data"
+  [@popupAnimations]="isHiddenPopup ? 'close' : 'open'"
+  [ngClass]="{
+    minimize: _isMinimizePopup,
+    maximize: !_isMinimizePopup,
+    expand: _popupSize == 'lg' && !_isMinimizePopup,
+    'top-right': position === 'top-right',
+    'top-left': position === 'top-left'
+  }"
+  *ngIf="!isHiddenPopup"
+>
+  <div class="card-header">
+    <div class="row p-0 pl-3">
+      <div class="col-11 pt-1 text-center" (click)="handleHeaderClick()">
+        <p class="mb-0 pb-0 text-primary">
+          <strong>{{ 'popup-data-title_summary' | translate }}</strong>
+        </p>
+        <span title="{{ _title }}" class="popup-subtitle text-overflow">{{
+          _title
+        }}</span>
+      </div>
+      <div class="col-1">
+        <button
+          *ngIf="!_isMinimizePopup"
+          class="btn-minimize"
+          title="{{ 'global_minimize' | translate }}"
+          (click)="handleTogglePopupMinimize()"
+        >
+          <em class="mdi mdi-window-minimize mdi-18px"></em>
+        </button>
+        <button
+          *ngIf="_isMinimizePopup"
+          class="btn-minimize"
+          title="{{ 'global_maximize' | translate }}"
+          (click)="handleTogglePopupMinimize()"
+        >
+          <em class="mdi mdi-window-maximize mdi-18px"></em>
+        </button>
+        <button
+          *ngIf="_popupSize == 'md'"
+          class="btn-toggle-size"
+          title="{{ 'global_maximize' | translate }}"
+          (click)="handleTogglePopupSize('lg')"
+        >
+          <em class="mdi mdi-arrow-expand mdi-18px"></em>
+        </button>
+        <button
+          *ngIf="_popupSize == 'lg'"
+          class="btn-toggle-size"
+          title="{{ 'global_minimize' | translate }}"
+          (click)="handleTogglePopupSize('md')"
+        >
+          <em class="mdi mdi-arrow-collapse mdi-18px"></em>
+        </button>
+        <button
+          class="btn-close"
+          title="{{ 'global_close' | translate }}"
+          (click)="close()"
+        >
+          <em class="mdi mdi-window-close mdi-18px"></em>
+        </button>
+      </div>
+    </div>
+  </div>
+  <div class="card-body pr-0" [hidden]="_isMinimizePopup">
+    <perfect-scrollbar class="scrollView" [config]="scrollbarConfig">
+      <div class="popup-content">
+        <ng-container *ngFor="let item of data">
+          <div #section expand>
+            <p class="title-group-data bg-title-basic p-2">
+              {{ item.title }}
+              <button
+                class="btn btn-action"
+                (click)="handleToggleSection(section)"
+              >
+                <em *ngIf="isExpand(section)" class="mdi mdi-chevron-down"></em>
+                <em
+                  *ngIf="!isExpand(section)"
+                  class="mdi mdi-chevron-left"
+                ></em>
+              </button>
+            </p>
+            <div *ngIf="isExpand(section)">
+              <ng-container *ngFor="let value of item.values">
+                <div class="row popup-row align-items-center">
+                  <div class="col-9 p-1">
+                    <span class="popup-content-title">{{ value.title }}</span
+                    >:
+                  </div>
+                  <div class="col-3 p-1">
+                    <span class="popup-content-value">{{
+                      renderDisplayValue(value.value)
+                    }}</span>
+                  </div>
+                </div>
+                <ng-container *ngFor="let childValue of value.values">
+                  <div class="row popup-row align-items-center">
+                    <div class="col-9 p-1 pl-4">
+                      <span class="popup-content-title">{{
+                        childValue.title
+                      }}</span
+                      >:
+                    </div>
+                    <div class="col-3 p-1">
+                      <span class="popup-content-value">{{
+                        renderDisplayValue(childValue.value)
+                      }}</span>
+                    </div>
+                  </div>
+                </ng-container>
+              </ng-container>
+            </div>
+          </div>
+        </ng-container>
+      </div>
+    </perfect-scrollbar>
+  </div>
+</div>

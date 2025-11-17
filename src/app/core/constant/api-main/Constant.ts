@@ -885,6 +885,10 @@ export const Constant = {
 
     BASE_ENT_GET_BY_ID: 'BaseEnt/{id}',
     BASE_ENT_LIST_CRUD: 'BaseEnt',
+    BASE_ENT_LIST_CRUD_EXPLOITATION_BY_OPERATOR: 'BaseEnt/SubmitExploitationData',
+    BASE_ENT_LIST_CRUD_EXPLOITATION: 'BaseEnt/ApproveExploitationData',
+    BASE_ENT_LIST_CRUD_EXPLOITATION_ALL: 'BaseEnt/ApproveExploitationDataAll?funcModuleCodes=FMITDA&layerGroupCodes=all',
+    BASE_ENT_LIST_PAGING_EXPLOITATION: 'BaseEnt/GetExploitationData/listPaging?pageIndex={page}&pageSize={pageSize}&sortBy={sortBy}&sortOrder={sort}',
 
     BASE_ENT_LIST_PAGING: 'BaseEnt/listPaging?pageIndex={page}&pageSize={pageSize}&sortBy={sortBy}&sortOrder={sort}&searchKey={searchKey}&businessEntityId={businessEntityId}',
 

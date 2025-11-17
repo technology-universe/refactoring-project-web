@@ -35,15 +35,15 @@
         <perfect-scrollbar [config]="scrollbarConfig" style="height: calc(100vh - 29.5em);" *ngIf="listWard.length > 0">
             <table class="table table-hover">
                 <thead class="table-light header-table-fix">
-                    <tr class="text-center">
-                        <th class="action-col">{{'global_action' | translate}}</th>
-                        <th>{{'category-ward-code' | translate}}</th>
-                        <th>{{'category-ward-name' | translate}}</th>
+                    <tr>
+                        <th class="text-center action-col">{{'global_action' | translate}}</th>
+                        <th class="text-center">{{'category-ward-code' | translate}}</th>
+                        <th class="text-left">{{'category-ward-name' | translate}}</th>
                     </tr>
                 </thead>
                 <tbody>
-                    <tr *ngFor="let ward of listWard | slice: (page-1) * pageSize : page * pageSize" class="text-center">
-                        <td>
+                    <tr *ngFor="let ward of listWard | slice: (page-1) * pageSize : page * pageSize">
+                        <td class="text-center">
                             <button class="btn btn-action" title="{{'category-ward-detail' | translate}}"
                             (click)="detail(ward)"><span class="mdi mdi-eye text-success"></span></button>
                             <button class="btn btn-action" title="{{'category-ward-update' | translate}}"
@@ -51,8 +51,8 @@
                             <button class="btn btn-action" title="{{'category-ward-delete' | translate}}"
                             (click)="delete(ward)"><span class="mdi mdi-delete text-danger"></span></button>
                         </td>
-                        <td style="height: 45px;">{{ward.code}}</td>
-                        <td>{{ward.name}}</td>
+                        <td class="text-center" style="height: 45px;">{{ward.code}}</td>
+                        <td class="text-left">{{ward.name}}</td>
                     </tr>
                 </tbody>
             </table>

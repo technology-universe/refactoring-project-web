@@ -43,6 +43,8 @@ import { Subscription } from 'rxjs';
 import { getUserFeature } from '@app/core/utils/user-params.util';
 import { FuncModuleCode } from '@app/shared/enums/func-module-code.enum';
 import { DynamicByAreaService } from '@app/core/services/dynamic/dynamic-by-area.service';
+import { LinkTableMngDynamicComponent } from '../../add-on-modules/link-table-mng-dynamic/link-table-mng.component';
+import { ModelType } from '@app/shared/enums/model-type.enum';
 
 @Component({
   selector: 'popup-data',
@@ -67,6 +69,8 @@ export class PopupDataComponent implements OnInit {
   @ViewChild(PopupExtendComponent) _popupExtend: PopupExtendComponent;
   @ViewChild(ConfirmModalComponent) deleteModal;
   @ViewChild(LinkTableMngComponent) _linkTableModal: LinkTableMngComponent;
+  @ViewChild(LinkTableMngDynamicComponent)
+  _linkTableDynamicModal: LinkTableMngDynamicComponent;
   @ViewChild(PopupLogComponent) _popupLog: PopupLogComponent;
   @ViewChild(PopupLogLeftComponent) _popupLogLeft: PopupLogLeftComponent;
 
@@ -225,8 +229,11 @@ export class PopupDataComponent implements OnInit {
     });
   }
 
-  handleOpenLinkTableModal(child: ChildTableModel) {
-    this._linkTableModal.open(child, this._data, this.currentLayer);
+  handleOpenLinkTableModal(child: any) {
+    if (this.currentLayer.type === ModelType.Static)
+      this._linkTableModal.open(child, this._data, this.currentLayer);
+    if (this.currentLayer.type === ModelType.Dynamic)
+      this._linkTableDynamicModal.open(child, this._data, this.currentLayer);
   }
 
   handleActionLinkTable() {

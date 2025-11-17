@@ -181,11 +181,11 @@ export class DocumentManagementComponent implements OnInit {
       for (let a = 0; a < valueToRemove.length; a++) {
         this.layerFields = this.layerFields.filter(item => item.code.toLowerCase() !== valueToRemove[a].toLowerCase());
       }
-      this.layerFields.forEach(item => this.objectData.push(item.name));
+      this.layerFields.forEach(item => this.objectData.push(item));
       for (let i = 0; i < this._listDocs.length; i++) {
-        let objectData = Object.keys(this._listDocs[i]);
+        let keys = Object.keys(this._listDocs[i]);
         let _dataDetail = {};
-        for (let key of objectData) {
+        for (let key of keys) {
           let b = this.layerFields.filter(item => item.code.toLowerCase() == key.toLowerCase());
           const obj = this._listDocs[i][key];
           let a = dateFormat.filter(item => item.toLowerCase() == key.toLowerCase())
@@ -200,7 +200,7 @@ export class DocumentManagementComponent implements OnInit {
 
           }
           if (b.length > 0) {
-            _dataDetail[b[0].name] = this._listDocs[i][key];
+            _dataDetail[b[0].code] = this._listDocs[i][key];
           }
         }
         this.newData.push(_dataDetail);

@@ -53,6 +53,23 @@ const routes: Routes = [
           ),
       },
       {
+        path: SystemRoutingEnum.DATA_MANAGEMENT + '-hni',
+        canLoad: [AuthGuard],
+        loadChildren: () =>
+          import('./maps/data-management-hni/data-management.module').then(
+            (m) => m.DataManagementModule
+          ),
+      },
+      {
+        path:
+          SystemRoutingEnum.DATA_MANAGEMENT + '/' + SystemRoutingEnum.APPROVING,
+        canLoad: [AuthGuard],
+        loadChildren: () =>
+          import('./maps/approving/approving.module').then(
+            (m) => m.ApprovingModule
+          ),
+      },
+      {
         path: `${SystemRoutingEnum.DATA_MANAGEMENT}/extended`,
         canLoad: [AuthGuard],
         loadChildren: () =>
