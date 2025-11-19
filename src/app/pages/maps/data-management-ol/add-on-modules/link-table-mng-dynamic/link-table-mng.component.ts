@@ -323,7 +323,7 @@ export class LinkTableMngDynamicComponent implements OnInit {
     };
 
     this._dynamicService
-      .exportExcelByObjClassCode(objClassCode, parentParameter)
+      .exportExcelByObjClassCode(objClassCode, this.searchKey, parentParameter)
       .subscribe(
         (rs) => {
           Basic.exportExcel(rs, objClassCode);
