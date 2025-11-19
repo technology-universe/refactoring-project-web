@@ -118,6 +118,7 @@ export class PopupDataComponent implements OnInit {
   _sortDic: LayerFieldsModel[] = [];
   _layerCode: string = '';
   _layerSubCode: string = '';
+  _layerType: ModelType = ModelType.Static;
   _basicInforFields: string[] = PopupConfig.basicInforFields;
   // _notShowingFields: string[] = PopupConfig.notShowingFields;
   _notShowingFields: string[] = [];
@@ -295,11 +296,35 @@ export class PopupDataComponent implements OnInit {
   //#region Data
 
   reloadPopupData() {
-    this._mapService
-      .getFeatureOfLayerById(this._data.id, this._layerCode, this._layerSubCode)
+    // this._mapService
+    //   .getFeatureOfLayerById(this._data.id, this._layerCode, this._layerSubCode)
+    //   .subscribe(
+    //     (rs) => {
+    //       let result = rs as ApiReturnModel;
+    //       if (result.code == 0) {
+    //         this._data = result.data;
+    //         this.checkNotSharingFields(this._currentLayerFields);
+    //       } else {
+    //         if (!this._authService.checkInvalidResponse(result))
+    //           this._toastrService.error(result.message);
+    //       }
+    //     },
+    //     (error) => {
+    //       this._toastrService.error(error.message);
+    //     }
+    //   );
+
+    this._dynamicByAreaService
+      .getObjectById(
+        this._data.id,
+        this._layerCode,
+        this._layerSubCode,
+        this._FUNC_MODULE_CODE,
+        this._layerType
+      )
       .subscribe(
         (rs) => {
-          let result = rs as ApiReturnModel;
+          const result = rs as ApiReturnModel;
           if (result.code == 0) {
             this._data = result.data;
             this.checkNotSharingFields(this._currentLayerFields);
@@ -402,7 +427,13 @@ export class PopupDataComponent implements OnInit {
     }
   };
 
-  open(title: string, data: object, code: string, subCode: string) {
+  open(
+    title: string,
+    data: object,
+    code: string,
+    subCode: string,
+    layerType: ModelType
+  ) {
     this._popupExtend.close();
     this._popupLogLeft.close();
     this.isHiddenPopup = false;
@@ -415,6 +446,7 @@ export class PopupDataComponent implements OnInit {
     this._data = data;
     this._layerCode = code;
     this._layerSubCode = subCode;
+    this._layerType = layerType;
     this._isShowBasicInfor = true;
     this._isShowDetailInfor = true;
 

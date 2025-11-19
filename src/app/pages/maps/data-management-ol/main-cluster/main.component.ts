@@ -3031,7 +3031,13 @@ export class MainClusterComponent implements AfterViewInit {
     //     layerSubCode
     //   );
     // else
-    this._popupDataComponent.open(layerName, data, layerCode, layerSubCode);
+    this._popupDataComponent.open(
+      layerName,
+      data,
+      layerCode,
+      layerSubCode,
+      modelType
+    );
     this._popupEditorComponent.close();
     // this._popupEditorDynamicComponent.close();
     this._popupSummaryComponent.close();
