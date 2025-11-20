@@ -253,4 +253,13 @@ export class AuthService {
     const url = this.systemApiUrl.concat(Constant.AUTH_REGISTER);
     return this._httpClient.post(url, data, { headers: headers });
   }
+
+  getParam(code: string, catParameterCode: string, domainId: string) {
+    let url = this.systemApiUrl
+      .concat(Constant.GET_PARAM)
+      .replace('{code}', code)
+      .replace('{catParameterCode}', catParameterCode)
+      .replace('{domainId}', domainId);
+    return this._httpClient.get(url);
+  }
 }

@@ -188,6 +188,7 @@ export class PagesComponent implements OnInit {
     //   this._getTermsNew();
     //   this._getPrivacyPolicyNew();
     // }
+    this.getTranslateParam();
   }
 
   //#endregion
@@ -359,6 +360,24 @@ export class PagesComponent implements OnInit {
         this._toastrService.error(error.message);
       }
     );
+  }
+
+  getTranslateParam() {
+    const domainId = CacheAll.getCookie(CacheConst.DOMAIN_ID);
+    this._authService
+      .getParam('THAMSO_TRANSLATE', 'THAMSO_TRANSLATE', domainId)
+      .subscribe((rs: any) => {
+        const data = rs.data;
+        if (data) {
+          try {
+            const parsedValue = JSON.parse(data.value);
+            this._translateService.setTranslation('vi', parsedValue, true);
+            this._translateService.use('vi');
+          } catch (error) {
+            console.error(error);
+          }
+        }
+      });
   }
 
   // private _getTermsNew() {
