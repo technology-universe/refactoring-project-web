@@ -35,6 +35,23 @@
                     <tbody *ngIf="showingData.length > 0">
                         <tr *ngFor="let data of showingData | slice: (page-1) * pageSize : page * pageSize" class="text-center">
                             <td class="text-center">
+                                <p-confirmPopup [baseZIndex]="1000"></p-confirmPopup>
+                                <button
+                                    *ngIf="
+                                    data?.approveStatus?.code ===
+                                        ApproveStatusEnum.Draft.toString() ||
+                                    data?.approveStatus?.code ===
+                                        ApproveStatusEnum.Rejected.toString()
+                                    "
+                                    pButton
+                                    pRipple
+                                    type="button"
+                                    icon="pi pi-inbox"
+                                    class="p-button-rounded p-button-sm p-button-primary p-button-text"
+                                    pTooltip="Trình duyệt"
+                                    tooltipPosition="top"
+                                    (click)="handleSendForApproval($event, data)"
+                                ></button>
                                 <button *ngIf="checkStatus(data).code == '0'" (click)="accept_reject(data,'accept')" class="btn btn-action" title="{{'ent-management-confirm' | translate}}"><span class="mdi mdi-check text-success font-weight-bold"></span></button>
                                 <button *ngIf="checkStatus(data).code == '0'" (click)="accept_reject(data,'reject')" class="btn btn-action" title="{{'ent-management-reject' | translate}}"><span class="mdi mdi-close text-danger font-weight-bold"></span></button>
                                 <button class="btn btn-action" *ngIf="isShowMap" title="{{'extended-management-view_on_map-title' | translate}}" (click)="viewMap(data)"><span class="mdi mdi-earth text-info"></span></button>

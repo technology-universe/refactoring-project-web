@@ -23,12 +23,16 @@ import { RefuseModalComponent } from './refuse-modal/refuse-modal.component';
 import { DecimalPipe } from '@angular/common';
 import { ObjectFieldShowType } from '@app/shared/enums/object-field-show-type.enum';
 import { saveAs } from 'file-saver';
+import { ApproveStatusEnum } from '@app/shared/enums/approve-status.enum';
+import { ConfirmationService } from 'primeng/api';
+import { BusinessEntityService } from '@app/core/services/main/business-entity.service';
+import { FieldsService } from '@app/core/services/fields/fields.service';
 
 @Component({
   selector: 'link-table-mng',
   templateUrl: './link-table-mng.component.html',
   styleUrls: ['./link-table-mng.component.scss'],
-  providers: [DecimalPipe]
+  providers: [DecimalPipe, ConfirmationService]
 })
 export class LinkTableMngComponent implements OnInit {
 
@@ -47,6 +51,7 @@ export class LinkTableMngComponent implements OnInit {
   subTitle: string = "global_delete_subtitle";
   modalType: string = "delete";
 
+  readonly ApproveStatusEnum = ApproveStatusEnum;
   scrollbarConfig: PerfectScrollbarConfigInterface = { suppressScrollX: false };
 
   closeResult: string;
@@ -74,6 +79,9 @@ export class LinkTableMngComponent implements OnInit {
   refuseReason:string = '';
   censorshipStatusSub:string = 'CensorshipStatus'
   statusSub:string = 'Status'
+
+  listApproveStatus: any[] = [];
+  listSelectedApproveStatus: any[] = [];
   
   _permissionCreateType: PermissionType = PermissionType.create;
   _permissionUpdateType: PermissionType = PermissionType.update;
@@ -89,11 +97,15 @@ export class LinkTableMngComponent implements OnInit {
     private mapService: MapService,
     private userPermService: UserPermissionService,
     private decimalPipe: DecimalPipe,
+    private _confirmationService: ConfirmationService,
+    private _businessEntityService: BusinessEntityService,
+    private _fieldsService: FieldsService
     ) { }
 
   ngOnInit(): void {
     if (!this.centerPage) this.centerPage = false;
     if (!this.size) this.size = 'lg'; //size: sm, md, lg
+    this._loadApproveStatusList();
   }
 
   checkPermission(objClass: LayerListModel, type: PermissionType){
@@ -400,6 +412,59 @@ export class LinkTableMngComponent implements OnInit {
     } else {
       this.toast.error(this.translate.instant("global_attach_file_not_found"));
     }
+  }
+
+  private _loadApproveStatusList() {
+    this._fieldsService
+      .getStatusOfReportTemplate('DataApprovalStatus')
+      .subscribe((rs) => {
+        const result = rs as ApiReturnModel;
+        if (result.code === 0) {
+          this.listApproveStatus = result.data as any[];
+          this.listSelectedApproveStatus = result.data as any[];
+        } else {
+          if (!this.authService.checkInvalidResponse(result))
+            this.toast.error(result.message);
+        }
+      });
+  }
+
+  handleSendForApproval($event: Event, rs: any) {
+    $event.stopPropagation();
+    this._confirmationService.confirm({
+      target: $event.target,
+      message: 'Bạn có chắc chắn trình duyệt thông tin này không?',
+      icon: 'pi pi-question-circle',
+      acceptLabel: 'Đồng ý',
+      rejectLabel: 'Hủy',
+      accept: () => {
+        this._updateStatus({
+          linkDataIds: [rs.id],
+          status: this.listApproveStatus.find(
+            (status) => status.code === ApproveStatusEnum.Pending.toString()
+          ),
+        });
+      },
+    });
+  }
+
+  private _updateStatus(data: any) {
+    this._businessEntityService
+      .updateBaseEntApproveDataVariationByOperator(data)
+      .subscribe(
+        (rs) => {
+          const result = rs as ApiReturnModel;
+          if (result.code === 0) {
+            this.toast.success(result.message);
+            this.loadData(this.childData.code, this.usedCode, this.searchKey);
+          } else if (!this.authService.checkInvalidResponse(result)) {
+            this.toast.error(result.message);
+          }
+        },
+        (error) => {
+          this.toast.error(error.message);
+        }
+      );
   }
   //#endregion
 }

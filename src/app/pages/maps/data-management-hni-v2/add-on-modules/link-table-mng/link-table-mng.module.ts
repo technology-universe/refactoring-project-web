@@ -16,20 +16,23 @@ import { AutoFormModule } from '@app/reused/auto-form/auto-form.module';
 import { FillCoordinatesInputComponent } from './tools/fill-coordinates-input/fill-coordinates-input.component';
 import { RefuseModalComponent } from './refuse-modal/refuse-modal.component';
 import { SelectionInsideLayerComponent } from './create/selection-inside-layer/selection-inside-layer.component';
+import { ButtonModule } from 'primeng/button';
+import { RippleModule } from 'primeng/ripple';
+import { ConfirmPopupModule } from 'primeng/confirmpopup';
 
 @NgModule({
   declarations: [
-    LinkTableMngComponent, 
-    CreateComponent, 
-    SelectionInsideLayerComponent, 
-    SelectionOnMapComponent, 
-    MapModalComponent, 
-    ImportExcelComponent, 
-    DetailModalComponent, 
-    ChildsComponent, 
-    CreateChildComponent, 
+    LinkTableMngComponent,
+    CreateComponent,
+    SelectionInsideLayerComponent,
+    SelectionOnMapComponent,
+    MapModalComponent,
+    ImportExcelComponent,
+    DetailModalComponent,
+    ChildsComponent,
+    CreateChildComponent,
     FillCoordinatesInputComponent,
-    RefuseModalComponent
+    RefuseModalComponent,
   ],
   imports: [
     CommonModule,
@@ -37,10 +40,11 @@ import { SelectionInsideLayerComponent } from './create/selection-inside-layer/s
     SharedModule,
     ReusedModule,
     MapSharedModule,
-    AutoFormModule
+    AutoFormModule,
+    ButtonModule,
+    RippleModule,
+    ConfirmPopupModule,
   ],
-  exports: [
-    LinkTableMngComponent
-  ]
+  exports: [LinkTableMngComponent],
 })
-export class LinkTableMngModule { }
+export class LinkTableMngModule {}
