@@ -1,0 +1,323 @@
+<div class="content-wrapper">
+  <div class="page-header">
+    <h3 class="page-title text-uppercase">
+      <span class="page-title-icon bg-primary text-white mr-2">
+        <em class="mdi mdi-file-check mdi-18px"></em>
+      </span>
+      {{ 'sidebar-menu-data_management_approving-full' | translate }}
+    </h3>
+    <nav class="breadcrumb-nav" aria-label="breadcrumb">
+      <ol class="breadcrumb">
+        <li class="breadcrumb-item">
+          <a href="javascript:;" class="cursor-disabled">
+            {{ 'sidebar-menu-data_management' | translate }}
+          </a>
+        </li>
+        <li class="breadcrumb-item active">
+          {{ 'sidebar-menu-data_management_approving-full' | translate }}
+        </li>
+      </ol>
+    </nav>
+  </div>
+  <div class="card full-height">
+    <div class="card-body">
+      <p-panel
+        header="{{ 'data_management_approving-filter_title' | translate }}"
+        [toggleable]="true"
+        [(collapsed)]="collapsed"
+      >
+        <form class="row" [formGroup]="filterFormGroup">
+          <div class="col-md-4 col-12 px-2">
+            <label for="funcModuleCodes">
+              {{ 'data_management_approving-func_module_label' | translate }}
+            </label>
+            <p-dropdown
+              [options]="ListFuncModuleCode"
+              formControlName="funcModuleCodes"
+              placeholder="{{
+                'data_management_approving-func_module_placeholder' | translate
+              }}"
+              optionLabel="name"
+              optionValue="code"
+              emptyMessage="{{ 'global_empty' | translate }}"
+              emptyFilterMessage="{{ 'global_empty' | translate }}"
+              [showClear]="true"
+              (onChange)="handleChangeFuncModuleCode()"
+              styleClass="w-100"
+            ></p-dropdown>
+          </div>
+          <div class="col-md-4 col-12 px-2">
+            <label for="layerGroupCodes">
+              {{ 'data_management_approving-layer_group_label' | translate }}
+            </label>
+            <p-dropdown
+              [options]="layerGroups"
+              formControlName="layerGroupCodes"
+              placeholder="{{
+                'data_management_approving-layer_group_placeholder' | translate
+              }}"
+              optionLabel="layerName"
+              optionValue="code"
+              emptyMessage="{{ 'global_empty' | translate }}"
+              emptyFilterMessage="{{ 'global_empty' | translate }}"
+              [showClear]="true"
+              (onChange)="handleChangeLayerGroupCode()"
+              styleClass="w-100"
+            ></p-dropdown>
+          </div>
+          <div class="col-md-4 col-12 px-2">
+            <label for="objClassId">
+              {{ 'data_management_approving-obj_class_label' | translate }}
+            </label>
+            <p-dropdown
+              [options]="layers"
+              formControlName="objClassId"
+              placeholder="{{
+                'data_management_approving-obj_class_placeholder' | translate
+              }}"
+              optionLabel="name"
+              optionValue="id"
+              emptyMessage="{{ 'global_empty' | translate }}"
+              emptyFilterMessage="{{ 'global_empty' | translate }}"
+              [showClear]="true"
+              styleClass="w-100"
+            ></p-dropdown>
+          </div>
+          <div class="col-md-4 col-12 px-2">
+            <label for="searchKey">
+              {{ 'data_management_approving-search_label' | translate }}
+            </label>
+            <input
+              type="text"
+              pInputText
+              placeholder="{{
+                'data_management_approving-search_placeholder' | translate
+              }}"
+              formControlName="searchKey"
+              class="w-100"
+            />
+          </div>
+          <div class="col-md-4 col-12 px-2">
+            <label for="fromDate">
+              {{ 'data_management_approving-from_date_label' | translate }}
+            </label>
+            <p-calendar
+              inputId="basic"
+              formControlName="fromDate"
+              dateFormat="dd/mm/yy"
+              [maxDate]="toDate?.value"
+              styleClass="w-100"
+            ></p-calendar>
+          </div>
+          <div class="col-md-4 col-12 px-2">
+            <label for="toDate">
+              {{ 'data_management_approving-to_date_label' | translate }}
+            </label>
+            <p-calendar
+              inputId="basic"
+              formControlName="toDate"
+              dateFormat="dd/mm/yy"
+              [minDate]="fromDate?.value"
+              styleClass="w-100"
+            ></p-calendar>
+          </div>
+          <div
+            class="col-md-12 col-12 px-2 d-flex align-items-end justify-content-end"
+            style="gap: 0.5rem"
+          >
+            <button
+              pButton
+              pRipple
+              label="{{
+                'data_management_approving-filter_clear_button' | translate
+              }}"
+              icon="pi pi-times"
+              class="p-button-secondary"
+              (click)="handleClearFilter()"
+            ></button>
+            <button
+              pButton
+              pRipple
+              label="{{ 'global_search' | translate }}"
+              icon="pi pi-search"
+              (click)="handleFilter()"
+            ></button>
+          </div>
+        </form>
+      </p-panel>
+
+      <p-tabView
+        [(activeIndex)]="tabIndex"
+        (activeIndexChange)="handleChangeTab($event)"
+      >
+        <p-tabPanel header="{{ 'global_pending' | translate }}">
+          <div
+            style="
+              position: absolute;
+              z-index: 10;
+              display: inline-flex;
+              gap: 0.5rem;
+            "
+          >
+            <button
+              pButton
+              pRipple
+              type="button"
+              icon="pi pi-check"
+              label="Duyệt tất cả"
+              class="p-button-sm"
+              [disabled]="!totalBaseEnt"
+              (click)="handleOpenConfirmModalAll(ApproveStatusEnum.Approved)"
+            ></button>
+            <button
+              pButton
+              pRipple
+              type="button"
+              icon="pi pi-times"
+              label="Từ chối tất cả"
+              class="p-button-sm p-button-secondary"
+              [disabled]="!totalBaseEnt"
+              (click)="handleOpenConfirmModalAll(ApproveStatusEnum.Rejected)"
+            ></button>
+          </div>
+          <ng-container [ngTemplateOutlet]="tableContent"></ng-container>
+        </p-tabPanel>
+        <p-tabPanel header="{{ 'global_approved' | translate }}">
+          <ng-container [ngTemplateOutlet]="tableContent"></ng-container>
+        </p-tabPanel>
+      </p-tabView>
+    </div>
+    <div class="card-footer">
+      <div class="mt-2" *ngIf="totalBaseEnt > 0">
+        <ngb-pagination
+          [(page)]="pageIndex"
+          (pageChange)="handleChangePage($event)"
+          [pageSize]="pageSize"
+          [collectionSize]="totalBaseEnt"
+          [boundaryLinks]="true"
+          [maxSize]="5"
+          [rotate]="true"
+          [ellipses]="false"
+          aria-label="Default pagination"
+          class="pt-3 pagination-rounded d-flex justify-content-end"
+        >
+        </ngb-pagination>
+      </div>
+    </div>
+  </div>
+</div>
+
+<ng-template #tableContent>
+  <div class="row">
+    <div class="col-12 text-right">
+      <strong class="font-8">
+        {{ 'global_amount' | translate }} :
+        {{ totalBaseEnt }}
+      </strong>
+    </div>
+
+    <div class="col-12">
+      <div class="table-responsive">
+        <perfect-scrollbar
+          class="scrollView"
+          [config]="scrollbarConfig"
+          [style]="{
+            height: collapsed ? 'calc(100vh - 28rem)' : 'calc(100vh - 40rem)',
+            minHeight: '300px'
+          }"
+          *ngIf="totalBaseEnt > 0"
+        >
+          <table class="table table-hover fixed-width">
+            <thead class="table-light header-table-fix">
+              <tr class="text-center">
+                <th style="min-width: 150px">
+                  {{ 'global_action' | translate }}
+                </th>
+                <th
+                  *ngFor="let field of baseEntFields"
+                  style="min-width: 150px"
+                >
+                  {{ field.name }}
+                </th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr *ngFor="let baseEnt of listBaseEnt; let i = index">
+                <td class="text-center">
+                  <button
+                    pButton
+                    pRipple
+                    type="button"
+                    icon="pi pi-eye"
+                    class="p-button-rounded p-button-sm p-button-text"
+                    pTooltip="{{ 'global_detail' | translate }}"
+                    tooltipPosition="top"
+                    (click)="handleViewDetail(baseEnt)"
+                  ></button>
+                  <button
+                    *ngIf="approveStatusCodes === ApproveStatusEnum.Pending"
+                    pButton
+                    pRipple
+                    type="button"
+                    icon="pi pi-check"
+                    class="p-button-rounded p-button-sm p-button-success p-button-text"
+                    pTooltip="{{ 'global_approve_min' | translate }}"
+                    tooltipPosition="top"
+                    (click)="
+                      handleOpenConfirmModal(
+                        baseEnt,
+                        ApproveStatusEnum.Approved
+                      )
+                    "
+                  ></button>
+                  <button
+                    *ngIf="approveStatusCodes === ApproveStatusEnum.Pending"
+                    pButton
+                    pRipple
+                    type="button"
+                    icon="pi pi-times"
+                    class="p-button-rounded p-button-sm p-button-danger p-button-text"
+                    pTooltip="{{ 'global_reject_min' | translate }}"
+                    tooltipPosition="top"
+                    (click)="
+                      handleOpenConfirmModal(
+                        baseEnt,
+                        ApproveStatusEnum.Rejected
+                      )
+                    "
+                  ></button>
+                </td>
+                <td
+                  class="pl-3 text-center"
+                  *ngFor="let field of baseEntFields"
+                >
+                  <app-content-view
+                    [objField]="field"
+                    [data]="baseEnt"
+                  ></app-content-view>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </perfect-scrollbar>
+        <div class="mt-2" *ngIf="totalBaseEnt === 0">
+          <em class="not-found-content">
+            {{ 'global_not-found' | translate }}
+          </em>
+        </div>
+      </div>
+    </div>
+  </div>
+</ng-template>
+
+<detail-modal (onSubmit)="handleSubmit($event)"></detail-modal>
+
+<approving-confirm-modal
+  #modal
+  (onSubmit)="handleSubmit($event)"
+></approving-confirm-modal>
+
+<approving-confirm-modal
+  #modalAll
+  (onSubmit)="handleSubmitAll($event)"
+></approving-confirm-modal>

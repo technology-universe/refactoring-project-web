@@ -1,0 +1,14 @@
+.card.note-box {
+  border: 1px #ccc solid;
+  border-radius: 10px;
+  .content {
+    padding: 0.5rem;
+    font-size: 0.9rem;
+    color: rgb(0, 56, 112);
+  }
+  .card-footer {
+    padding: 0.5rem 0 0.5rem 0 !important;
+    height: unset !important;
+    border-radius: 0 0 10px 10px;
+  }
+}

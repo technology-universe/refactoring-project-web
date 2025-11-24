@@ -29,7 +29,7 @@
         <form class="row" [formGroup]="filterFormGroup">
           <div class="col-md-4 col-12 px-2">
             <label for="layerGroupCodes">
-              {{ 'data_management_approving-filter_title' | translate }}
+              {{ 'data_management_approving-layer_group_label' | translate }}
             </label>
             <p-dropdown
               [options]="layerGroups"
@@ -132,7 +132,14 @@
         (activeIndexChange)="handleChangeTab($event)"
       >
         <p-tabPanel header="{{ 'global_pending' | translate }}">
-          <div style="position: absolute; z-index: 10">
+          <div
+            style="
+              position: absolute;
+              z-index: 10;
+              display: inline-flex;
+              gap: 0.5rem;
+            "
+          >
             <button
               pButton
               pRipple
@@ -198,7 +205,8 @@
           [style]="{
             height: collapsed
               ? 'calc(100vh - 24.5rem)'
-              : 'calc(100vh - 36.5rem)'
+              : 'calc(100vh - 36.5rem)',
+            minHeight: '300px'
           }"
           *ngIf="totalBaseEnt > 0"
         >

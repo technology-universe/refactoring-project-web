@@ -1,0 +1,41 @@
+<div class="card popup-extend" [@popupAnimations]="isHiddenPopup ? 'close' : 'open'"
+    [ngClass]="{'top-right': position === 'top-right', 'top-left': position === 'top-left', 'lg-position': _popupPosition === 'lg'}" 
+    *ngIf="!isHiddenPopup"
+>
+    <div class="card-header">
+        <p class="mb-0 pb-0 text-center"><strong>{{'popup-info-modal-title' | translate}}</strong></p> 
+        <span class="popup-subtitle text-overflow text-center">{{title | translate}}</span>
+        <button class="btn-close" title="{{'global_close' | translate}}" (click)="close()"><em class="mdi mdi-window-close mdi-18px"></em></button>
+    </div>
+    <div class="card-body p-1">
+
+        <div class="text-right">
+            <span class="badge---badge-success"><strong class="font-8">{{'global_amount' | translate }} : {{showingData.length}}</strong></span>
+        </div>
+
+        <div class="table-responsive mt-2">
+            <perfect-scrollbar class="scrollView" style="width: 100%; height: calc(100vh - 25.5rem);" [config]="scrollbarConfig">
+                <table class="table table-hover">
+                    <tbody *ngIf="showingData.length > 0">
+                        <tr *ngFor="let data of showingData | slice: (page-1) * pageSize : page * pageSize; let i = index">
+                            <td class="text-center" style="height: 40px; width: 40px;">{{ calcOrderNum(i) }}</td>
+                            <td>{{data}}</td>
+                        </tr>
+                    </tbody> 
+                </table>
+                <div class="mt-2" *ngIf="showingData.length == 0">
+                    <em class="not-found-content">{{'global_not-found' | translate}}</em>
+                </div>   
+            </perfect-scrollbar>
+        </div>
+    </div>
+    <div class="card-footer text-right">
+        <div *ngIf="showingData.length">
+            <ngb-pagination 
+                [(page)]="page" 
+                [pageSize]="pageSize" [collectionSize]="showingData.length" [boundaryLinks]="true" [maxSize]="3" [rotate]="true" [ellipses]="false"
+                aria-label="Default pagination" class="pt-3 pagination-rounded d-flex justify-content-end"  
+            ></ngb-pagination>
+        </div> 
+    </div>
+</div>

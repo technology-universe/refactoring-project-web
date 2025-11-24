@@ -1,0 +1,66 @@
+<p-dialog
+  header="{{ 'data_management_approving-base_ent_detail' | translate }} {{
+    baseEnt?.objClasses ? baseEnt.objClasses[0]?.name : ''
+  }}"
+  [(visible)]="display"
+  [style]="{ width: '80vw' }"
+  [modal]="true"
+  [closable]="true"
+>
+  <div class="row">
+    <div class="col-4">
+      <enterprise-map
+        *ngIf="objClassData?.shape"
+        [shapeModel]="objClassData.shape"
+      ></enterprise-map>
+    </div>
+    <div class="col-8 pl-3">
+      <perfect-scrollbar
+        [config]="scrollbarConfig"
+        [style]="{
+          height: 'calc(100vh - 15rem)',
+          minHeight: '300px'
+        }"
+      >
+        <view-detail
+          [numberOfColumns]="2"
+          [objFields]="baseEntFields"
+          [data]="baseEnt"
+          [notShowFields]="[]"
+        ></view-detail>
+        <view-detail
+          [numberOfColumns]="2"
+          [objFields]="objClassFields"
+          [data]="objClassData"
+          [notShowFields]="[]"
+        ></view-detail>
+      </perfect-scrollbar>
+    </div>
+  </div>
+  <ng-template pTemplate="footer">
+    <button
+      *ngIf="!viewOnly"
+      pButton
+      pRipple
+      (click)="handleReject()"
+      type="button"
+      icon="pi pi-times"
+      class="p-button-rounded p-button-sm p-button-danger p-button-text"
+      label="{{ 'global_reject_min' | translate }}"
+    ></button>
+    <button
+      *ngIf="!viewOnly"
+      pButton
+      pRipple
+      (click)="handleApprove()"
+      type="button"
+      icon="pi pi-check"
+      class="p-button-rounded p-button-sm p-button-success p-button-text"
+      label="{{ 'global_approve_min' | translate }}"
+    ></button>
+  </ng-template>
+</p-dialog>
+
+<approving-confirm-modal
+  (onSubmit)="handleSubmit($event)"
+></approving-confirm-modal>
