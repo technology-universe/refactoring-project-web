@@ -190,6 +190,14 @@ export class BusinessEntityService {
     return this.http.put(url, data);
   }
 
+  updateBaseEntApproveDataVariationAllByOperator(data: any, queryParams: any) {
+    const url = this.itdApiUrl.concat(
+      Constant.BASE_ENT_LIST_CRUD_DATA_VARIATION_ALL_BY_OPERATOR
+    );
+    const finalUrl = this.addQueryParams(url, queryParams);
+    return this.http.put(finalUrl, data);
+  }
+
   updateBaseEntApproveDataVariationData(data: any) {
     const url = this.itdApiUrl.concat(
       Constant.BASE_ENT_LIST_CRUD_DATA_VARIATION

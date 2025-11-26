@@ -134,10 +134,17 @@
                 <thead class="table-light header-table-fix">
                   <tr class="p-1">
                     <th style="min-width: 50px">
-                      <strong
-                        class="search-table-title auto-break text-center"
-                        >{{ 'global_action' | translate }}</strong
-                      >
+                      <button
+                        id="sendAllForApprovalBtn"
+                        pButton
+                        pRipple
+                        type="button"
+                        icon="pi pi-inbox"
+                        class="p-button-rounded p-button-sm p-button-primary p-button-text"
+                        pTooltip="Trình duyệt tất cả"
+                        tooltipPosition="top"
+                        (click)="handleSendAllForApproval($event)"
+                      ></button>
                     </th>
                     <ng-container *ngFor="let field of showingLayerFields">
                       <th

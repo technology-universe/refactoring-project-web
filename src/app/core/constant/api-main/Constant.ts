@@ -890,6 +890,7 @@ export const Constant = {
     BASE_ENT_LIST_CRUD_EXPLOITATION_ALL: 'BaseEnt/ApproveExploitationDataAll?funcModuleCodes=FMITDA&layerGroupCodes=all',
     BASE_ENT_LIST_PAGING_EXPLOITATION: 'BaseEnt/GetExploitationData/listPaging?pageIndex={page}&pageSize={pageSize}&sortBy={sortBy}&sortOrder={sort}',
     BASE_ENT_LIST_CRUD_DATA_VARIATION_BY_OPERATOR: 'BaseEnt/SubmitDataVariation',
+    BASE_ENT_LIST_CRUD_DATA_VARIATION_ALL_BY_OPERATOR: 'BaseEnt/SubmitDataVariationAll',
     BASE_ENT_LIST_CRUD_DATA_VARIATION: 'BaseEnt/ApproveDataVariation',
     BASE_ENT_LIST_CRUD_DATA_VARIATION_ALL: 'BaseEnt/ApproveDataVariationAll',
     BASE_ENT_LIST_PAGING_DATA_VARIATION: 'BaseEnt/DataVariation/listPaging?pageIndex={page}&pageSize={pageSize}&sortBy={sortBy}&sortOrder={sort}',

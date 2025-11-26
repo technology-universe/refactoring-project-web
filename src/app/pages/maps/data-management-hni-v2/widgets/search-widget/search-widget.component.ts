@@ -373,6 +373,24 @@ export class SearchWidgetComponent implements OnInit {
     });
   }
 
+  handleSendAllForApproval($event: Event) {
+    $event.stopPropagation();
+    this._confirmationService.confirm({
+      target: $event.target,
+      message: 'Bạn có chắc chắn trình duyệt tất cả không?',
+      icon: 'pi pi-question-circle',
+      acceptLabel: 'Đồng ý',
+      rejectLabel: 'Hủy',
+      accept: () => {
+        this._updateStatusAll({
+          status: this.listApproveStatus.find(
+            (status) => status.code === ApproveStatusEnum.Pending.toString()
+          ),
+        });
+      },
+    });
+  }
+
   //#endregion
 
   //#region Data
@@ -454,6 +472,27 @@ export class SearchWidgetComponent implements OnInit {
   private _updateStatus(data: any) {
     this._businessEntityService
       .updateBaseEntApproveDataVariationByOperator(data)
+      .subscribe(
+        (rs) => {
+          const result = rs as ApiReturnModel;
+          if (result.code === 0) {
+            this._toastrService.success(result.message);
+            this._loadSearchData();
+          } else if (!this._authService.checkInvalidResponse(result)) {
+            this._toastrService.error(result.message);
+          }
+        },
+        (error) => {
+          this._toastrService.error(error.message);
+        }
+      );
+  }
+
+  private _updateStatusAll(data: any) {
+    this._businessEntityService
+      .updateBaseEntApproveDataVariationAllByOperator(data, {
+        objClassCode: this.selectedLayer.code,
+      })
       .subscribe(
         (rs) => {
           const result = rs as ApiReturnModel;

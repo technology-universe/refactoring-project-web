@@ -112,3 +112,8 @@ table {
     }
   }
 }
+
+::ng-deep #sendAllForApprovalBtn .p-button-icon,
+::ng-deep #sendAllForApprovalBtn .p-button-label {
+  min-width: unset;
+}
