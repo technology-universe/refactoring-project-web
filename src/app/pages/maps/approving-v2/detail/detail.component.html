@@ -42,21 +42,21 @@
       *ngIf="!viewOnly"
       pButton
       pRipple
-      (click)="handleReject()"
+      (click)="handleApprove()"
       type="button"
-      icon="pi pi-times"
-      class="p-button-rounded p-button-sm p-button-danger p-button-text"
-      label="{{ 'global_reject_min' | translate }}"
+      icon="pi pi-check"
+      class="p-button-sm"
+      label="{{ 'global_approve_min' | translate }}"
     ></button>
     <button
       *ngIf="!viewOnly"
       pButton
       pRipple
-      (click)="handleApprove()"
+      (click)="handleReject()"
       type="button"
-      icon="pi pi-check"
-      class="p-button-rounded p-button-sm p-button-success p-button-text"
-      label="{{ 'global_approve_min' | translate }}"
+      icon="pi pi-times"
+      class="p-button-sm p-button-secondary"
+      label="{{ 'global_reject_min' | translate }}"
     ></button>
   </ng-template>
 </p-dialog>
