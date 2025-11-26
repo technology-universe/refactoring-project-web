@@ -21,6 +21,8 @@ import { ValueTargetService } from '../indicators/shared/services/value-target.s
 import { YearService } from '../indicators/shared/services/year.service';
 import { PlanModel } from '../indicators/shared/models/plan.model';
 import { PlanService } from '../indicators/shared/services/plan.service';
+import { ParamService } from '@app/core/services/system/param.service';
+import { ParamModel } from '@app/shared/models/param.model';
 
 @Component({
   selector: 'app-dashboard',
@@ -45,6 +47,8 @@ export class DashboardComponent implements OnInit {
 
   tabIndex = 0;
   isChanged = false;
+  useChartDashboard = false;
+  useDynamicDashboard = false;
   componentModelTypes;
   userId: string = '';
   isAdmin: boolean = false;
@@ -75,8 +79,11 @@ export class DashboardComponent implements OnInit {
     private _dashboardService: DashboardService,
     private _datePipe: DatePipe,
     private _yearService: YearService,
-    private _planService: PlanService
-  ) {}
+    private _planService: PlanService,
+    private _paramService: ParamService
+  ) {
+    this._getParamByCondition();
+  }
 
   //#endregion
 
@@ -285,6 +292,24 @@ export class DashboardComponent implements OnInit {
         } else {
           this._toastrService.error(res.message);
         }
+      });
+  }
+
+  private _getParamByCondition() {
+    const domainId = CacheAll.getCookie(CacheConst.DOMAIN_ID);
+    this._paramService
+      .getByCondition({
+        code: 'THAMSO_DASHBOARD',
+        catParameterCode: 'THAMSO_DASHBOARD',
+        domainId: domainId,
+      })
+      .subscribe((rs) => {
+        const res = rs as ApiReturnModel;
+        if (res.code !== 0) return;
+        const data = res.data as ParamModel;
+        const value = JSON.parse(data.value);
+        this.useChartDashboard = value.useChartDashboard;
+        this.useDynamicDashboard = value.useDynamicDashboard;
       });
   }
 
