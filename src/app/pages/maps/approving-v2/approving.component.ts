@@ -64,12 +64,23 @@ export class ApprovingComponent implements OnInit {
 
   //#region Forms
 
+  today = new Date();
+  defaultFromDate = new Date(
+    this.today.setFullYear(this.today.getFullYear() - 1)
+  );
+
   filterFormGroup = new FormGroup({
     funcModuleCodes: new FormControl(null),
     layerGroupCodes: new FormControl({ value: null, disabled: true }),
     objClassId: new FormControl(null),
     searchKey: new FormControl(null),
-    fromDate: new FormControl(null),
+    fromDate: new FormControl(
+      new Date(
+        this.defaultFromDate.getFullYear(),
+        this.defaultFromDate.getMonth() + 1,
+        this.defaultFromDate.getDate()
+      )
+    ),
     toDate: new FormControl(null),
   });
 
@@ -296,6 +307,13 @@ export class ApprovingComponent implements OnInit {
           this.baseEntFields = result.data.filter(
             (item) => item?.[ObjectFieldShowType.List]
           );
+
+          this.customParams = {
+            fromDate: this.fromDate.value
+              ? this._datePipe.transform(this.fromDate.value, 'yyyy-MM-dd')
+              : undefined,
+          };
+
           this._loadBaseEnt();
         } else if (!this._authService.checkInvalidResponse(result)) {
           this._toastrService.error(result.message);
