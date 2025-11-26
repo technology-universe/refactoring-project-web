@@ -31,6 +31,7 @@ export class ListPagingModel {
 export class ShapeModel {
   type: string;
   coordinates: any;
+  iconUrl?: any;
 }
 
 export class Area {

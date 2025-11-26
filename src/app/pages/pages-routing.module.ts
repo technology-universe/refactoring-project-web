@@ -70,6 +70,26 @@ const routes: Routes = [
           ),
       },
       {
+        path: SystemRoutingEnum.DATA_MANAGEMENT + '-hni-v2',
+        canLoad: [AuthGuard],
+        loadChildren: () =>
+          import('./maps/data-management-hni-v2/data-management.module').then(
+            (m) => m.DataManagementModule
+          ),
+      },
+      {
+        path:
+          SystemRoutingEnum.DATA_MANAGEMENT +
+          '/' +
+          SystemRoutingEnum.APPROVING +
+          '-v2',
+        canLoad: [AuthGuard],
+        loadChildren: () =>
+          import('./maps/approving-v2/approving.module').then(
+            (m) => m.ApprovingModule
+          ),
+      },
+      {
         path: `${SystemRoutingEnum.DATA_MANAGEMENT}/extended`,
         canLoad: [AuthGuard],
         loadChildren: () =>

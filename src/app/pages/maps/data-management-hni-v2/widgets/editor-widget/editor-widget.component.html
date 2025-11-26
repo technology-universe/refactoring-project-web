@@ -1,0 +1,111 @@
+<div
+  class="card stretch-card editor-widget"
+  [hidden]="isHiddenEditorWidget"
+  [ngClass]="{ expand: widgetSize == WIDGET_SIZE.LG }"
+>
+  <div class="card-header">
+    <h4>{{ 'map-editor_widget' | translate }}</h4>
+    <button
+      *ngIf="widgetSize == WIDGET_SIZE.MD"
+      class="btn-toggle-size"
+      title="{{ 'global_maximize' | translate }}"
+      (click)="handleToggleWidgetSize(WIDGET_SIZE.LG)"
+    >
+      <em class="mdi mdi-arrow-expand mdi-18px"></em>
+    </button>
+    <button
+      *ngIf="widgetSize == WIDGET_SIZE.LG"
+      class="btn-toggle-size"
+      title="{{ 'global_maximize' | translate }}"
+      (click)="handleToggleWidgetSize(WIDGET_SIZE.MD)"
+    >
+      <em class="mdi mdi-arrow-collapse mdi-18px"></em>
+    </button>
+    <button
+      class="btn-close"
+      title="{{ 'global_close' | translate }}"
+      (click)="close()"
+    >
+      <em class="mdi mdi-window-close mdi-18px"></em>
+    </button>
+  </div>
+  <div class="card-body">
+    <perfect-scrollbar class="scrollView" [config]="scrollbarConfig">
+      <div class="mb-2">
+        <selectbox-w-search-layer
+          [groupLayers]="layerGroupData"
+          (onSelect)="handleSelectLayer($event)"
+        ></selectbox-w-search-layer>
+      </div>
+      <div class="mb-2 text-center">
+        <div class="btn-action-group">
+          <button
+            [disabled]="!selectedLayer"
+            class="btn-action-popup"
+            [ngClass]="{ active: selectedAddingMode === ADDING_MODE.Handmade }"
+            (click)="handleSelectAddingMode(ADDING_MODE.Handmade)"
+            title="{{ 'editor-widget-create_by_handmade' | translate }}"
+          >
+            <em
+              [ngClass]="{
+                'text-primary': selectedAddingMode !== ADDING_MODE.Handmade
+              }"
+              class="mdi mdi-18px mdi-hand-pointing-up"
+            ></em>
+            <span class="btn-title">{{
+              'editor-widget-add_by_hand' | translate
+            }}</span>
+          </button>
+          <button
+            [disabled]="!selectedLayer"
+            class="btn-action-popup"
+            [ngClass]="{
+              active: selectedAddingMode === ADDING_MODE.ImportExcel
+            }"
+            (click)="handleSelectAddingMode(ADDING_MODE.ImportExcel)"
+            title="{{ 'editor-widget-create_by_import' | translate }}"
+          >
+            <em
+              [ngClass]="{
+                'text-success': selectedAddingMode !== ADDING_MODE.ImportExcel
+              }"
+              class="mdi mdi-18px mdi-microsoft-excel"
+            ></em>
+            <span class="btn-title">{{
+              'editor-widget-add_by_excel' | translate
+            }}</span>
+          </button>
+        </div>
+      </div>
+      <ng-container
+        *ngIf="selectedLayer && selectedAddingMode === ADDING_MODE.Handmade"
+      >
+        <handmade
+          [inputSelectedLayer]="selectedLayer"
+          (onRefresh)="handleRefreshHandmade()"
+          (onCancel)="handleCancelHandmade()"
+          (onSubmit)="handleSubmitHandmade($event)"
+          (onSubmitInputCoordinate)="
+            handleSubmitInputCoordinateHandmade($event)
+          "
+        ></handmade>
+      </ng-container>
+      <ng-container
+        *ngIf="selectedLayer && selectedAddingMode === ADDING_MODE.ImportExcel"
+      >
+        <import-excel
+          [inputSelectedLayer]="selectedLayer"
+          (onClear)="handleClearImportExcel()"
+          (onCancel)="handleCancelImportExcel()"
+          (onSubmit)="handleSubmitImportExcel($event)"
+          (onReview)="handleReviewImportExcel($event)"
+        ></import-excel>
+      </ng-container>
+    </perfect-scrollbar>
+  </div>
+  <div class="card-footer text-right">
+    <button type="button" class="btn btn-light" (click)="close()">
+      <em class="mdi mdi-cancel"></em> {{ 'global_close' | translate }}
+    </button>
+  </div>
+</div>

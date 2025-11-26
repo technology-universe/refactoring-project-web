@@ -155,6 +155,66 @@ export class BusinessEntityService {
 
   //#endregion
 
+  //#region BaseEnt DataVariation
+
+  getListPagingDataVariation(
+    pageIndex: number,
+    pageSize: number,
+    sortBy: string,
+    sortOrder: string,
+    queryParams?: any
+  ) {
+    const url = this.itdApiUrl
+      .concat(Constant.BASE_ENT_LIST_PAGING_DATA_VARIATION)
+      .replace('{page}', pageIndex.toString())
+      .replace('{pageSize}', pageSize.toString())
+      .replace('{sort}', sortOrder)
+      .replace('{sortBy}', sortBy);
+
+    const finalUrl = this.addQueryParams(url, queryParams);
+
+    return this.http.get(finalUrl);
+  }
+
+  updateBaseEntApproveDataVariationDataByOperator(data: any) {
+    const url = this.itdApiUrl.concat(
+      Constant.BASE_ENT_LIST_CRUD_DATA_VARIATION_BY_OPERATOR
+    );
+    return this.http.put(url, data);
+  }
+
+  updateBaseEntApproveDataVariationByOperator(data: any) {
+    const url = this.itdApiUrl.concat(
+      Constant.BASE_ENT_LIST_CRUD_DATA_VARIATION_BY_OPERATOR
+    );
+    return this.http.put(url, data);
+  }
+
+  updateBaseEntApproveDataVariationAllByOperator(data: any, queryParams: any) {
+    const url = this.itdApiUrl.concat(
+      Constant.BASE_ENT_LIST_CRUD_DATA_VARIATION_ALL_BY_OPERATOR
+    );
+    const finalUrl = this.addQueryParams(url, queryParams);
+    return this.http.put(finalUrl, data);
+  }
+
+  updateBaseEntApproveDataVariationData(data: any) {
+    const url = this.itdApiUrl.concat(
+      Constant.BASE_ENT_LIST_CRUD_DATA_VARIATION
+    );
+    return this.http.put(url, data);
+  }
+
+  updateBaseEntApproveDataVariationDataAll(data: any, queryParams?: any) {
+    const url = this.itdApiUrl.concat(
+      Constant.BASE_ENT_LIST_CRUD_DATA_VARIATION_ALL
+    );
+    const finalUrl = this.addQueryParams(url, queryParams);
+    return this.http.put(finalUrl, data);
+  }
+
+  //#endregion
+
   addQueryParams(url: string, queryParams?: any) {
     if (
       queryParams &&

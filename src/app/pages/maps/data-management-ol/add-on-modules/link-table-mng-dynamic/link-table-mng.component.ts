@@ -323,7 +323,7 @@ export class LinkTableMngDynamicComponent implements OnInit {
     };
 
     this._dynamicService
-      .exportExcelByObjClassCode(objClassCode, parentParameter)
+      .exportExcelByObjClassCode(objClassCode, this.searchKey, parentParameter)
       .subscribe(
         (rs) => {
           Basic.exportExcel(rs, objClassCode);
@@ -403,8 +403,10 @@ export class LinkTableMngDynamicComponent implements OnInit {
     this.searchKey = '';
     this.page = 1;
     this.parentData = parentData;
-    this.parentFieldIdName = data?.parentObjClassCode + 'Id';
-    this.parentFieldCodeName = data?.parentObjClassCode + 'Code';
+    this.parentFieldIdName = parentLayer.code + 'Id';
+    this.parentFieldCodeName = parentLayer.code + 'Code';
+    // this.parentFieldIdName = data?.parentObjClassCode + 'Id';
+    // this.parentFieldCodeName = data?.parentObjClassCode + 'Code';
     this.parentId = parentData?.Id;
     this.parentCode = parentData?.Code;
     this.parentLayer = parentLayer;

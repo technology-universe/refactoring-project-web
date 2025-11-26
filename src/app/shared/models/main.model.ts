@@ -127,12 +127,7 @@ export class BaseEntModel {
       "name": string;
       "id": string;
     };
-    "objClass": {
-      "code": string;
-      "subCode": string;
-      "name": string;
-      "nameEn": string;
-    };
+    "objClass": ObjClassModel;
     "objClasses": ObjClassModel[];
     "shapeCoords": string;
     "id": string;
@@ -144,6 +139,7 @@ export class BaseEntModel {
     "businessCode": string;
     "businessName": string;
     "businessAddress": string;
+    "linkDataId": string;
 }
 
 export class DistrictModel {

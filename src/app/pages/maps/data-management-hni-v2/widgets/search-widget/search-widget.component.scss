@@ -1,0 +1,119 @@
+table {
+  th {
+    position: sticky;
+    top: 0;
+    border-color: #eff2f7;
+    background-color: #f8f9fa;
+  }
+}
+
+.card.search-widget {
+  position: absolute;
+  left: 0;
+  z-index: 900;
+  width: 20rem;
+  min-width: 20rem !important;
+  // max-width: 50rem !important;
+  background-color: white;
+  height: 100%;
+  max-height: 100%;
+  box-shadow: 5px 0 5px -2px rgba(0, 0, 0, 0.1) !important;
+  resize: horizontal;
+  overflow: auto;
+
+  &.expand {
+    width: calc(100% - 28rem) !important;
+  }
+
+  .card-footer {
+    height: 50px !important;
+    padding-left: 1rem;
+    padding-right: 0.5rem;
+  }
+
+  .card-header {
+    height: 50px !important;
+    padding-left: 1rem;
+    padding-right: 0.5rem;
+  }
+
+  .card-body {
+    padding: 0 0.5rem !important;
+    height: calc(100% - 100px);
+    max-height: calc(100% - 100px);
+    overflow: auto;
+
+    span {
+      padding: 0;
+      margin-bottom: 0rem;
+
+      &.title {
+        font-weight: 500;
+        font-size: 0.8rem;
+        margin-bottom: 0.5rem;
+      }
+    }
+
+    .search-result-content {
+      font-size: 0.8rem;
+      color: rgb(0, 56, 112);
+    }
+
+    .search-table-title,
+    .search-table-content {
+      font-size: 0.8rem !important;
+    }
+  }
+}
+
+.auto-break {
+  // word-wrap: break-word;
+  // overflow-wrap: break-word;
+  min-width: 100px !important;
+  padding: 0.2rem;
+  // text-align: left;
+}
+
+.center-title {
+  vertical-align: middle;
+  text-align: center;
+}
+
+.radius {
+  margin-top: 0;
+  float: right;
+
+  .title {
+    font-size: 0.8rem;
+    padding: 0.65rem !important;
+    margin-bottom: 0;
+  }
+}
+
+.clearfix:after {
+  clear: both;
+  content: '.';
+  display: block;
+  height: 0;
+  visibility: hidden;
+}
+
+.clearfix {
+  display: block;
+}
+
+::ng-deep .search-widget {
+  .tab-content {
+    height: calc(100% - 52px);
+
+    div[role='tabpanel'] {
+      height: 100%;
+      overflow: auto;
+    }
+  }
+}
+
+::ng-deep #sendAllForApprovalBtn .p-button-icon,
+::ng-deep #sendAllForApprovalBtn .p-button-label {
+  min-width: unset;
+}

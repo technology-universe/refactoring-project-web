@@ -7,7 +7,9 @@
   .dynamic-island {
     width: 200px;
     height: 37.33px;
-    border-radius: 18.67px;
+    border-radius: 18.67px !important;
+    min-width: 200px;
+    min-height: 37.33px;
     // background-color: #dbddeb;
     background-color: rgba(70, 70, 70, 0.05);
     cursor: pointer;

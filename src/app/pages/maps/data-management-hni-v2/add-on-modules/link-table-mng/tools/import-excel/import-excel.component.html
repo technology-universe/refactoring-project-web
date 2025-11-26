@@ -1,0 +1,30 @@
+<ng-template #importExcelLinkTableMngModal let-modal>
+    <div class="modal-header bg-white" style="height: 4rem;">
+        <h5 class="modal-title">{{'editor-widget-create_by_import' | translate}} {{childLayer.name}}</h5>
+        <button type="button" class="close" data-dismiss="modal" aria-label="Close" (click)="close()">
+          <span aria-hidden="true">&times;</span>
+        </button>
+    </div>
+    <div class="modal-body bg-white p-0">
+        <div class="card">
+            <div class="card-body p-0 pt-3">
+                <div class="detail-page">
+                    <div class="text-note">
+                        <p class="mb-2"><em>{{"editor-widget-import_infor" | translate}} {{childData.name}}</em></p>
+                        <div class="mb-2 custom-file">
+                            <input type="file" class="form-control mb-2 custom-file-input" id="fileInput" (change)="onFileSelected($event)" accept="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet">
+                            <label class="custom-file-label" for="fileInput">{{"editor-widget-import_choosing_file" | translate}}</label>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="modal-footer bg-white  text-right" style="height: 4rem;">
+        <span *ngIf="isShowLoading" class="spinner-border spinner-border-sm text-primary mt-2"></span>
+        <button class="btn btn-success p-2" [disabled]="isDisabledSubmitImport" (click)="submit()"><span class="mdi mdi-content-save"></span> {{'global_submit' | translate}}</button>
+        <button class="btn btn-info" (click)="downloadSampleFile()" title="{{'editor-widget-download_sample_file' | translate}}"><span class="mdi mdi-file-download"></span> {{'editor-widget-download_sample_file_title' | translate}}</button>
+        <button class="btn btn-secondary p-2 ml-2" (click)="modal.close('Save click')"><span class="mdi mdi-cancel"></span> {{'global_cancel' | translate}}</button>
+    </div>
+  </ng-template>
+  <export-result-modal></export-result-modal>
