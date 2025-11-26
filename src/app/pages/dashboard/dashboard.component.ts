@@ -49,6 +49,7 @@ export class DashboardComponent implements OnInit {
   isChanged = false;
   useChartDashboard = false;
   useDynamicDashboard = false;
+  useConfigDynamicDashboardButton = false;
   componentModelTypes;
   userId: string = '';
   isAdmin: boolean = false;
@@ -310,6 +311,7 @@ export class DashboardComponent implements OnInit {
         const value = JSON.parse(data.value);
         this.useChartDashboard = value.useChartDashboard;
         this.useDynamicDashboard = value.useDynamicDashboard;
+        this.useConfigDynamicDashboardButton = value.useConfigDynamicDashboardButton;
       });
   }
 
