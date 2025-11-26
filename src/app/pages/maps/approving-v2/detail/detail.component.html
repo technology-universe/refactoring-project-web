@@ -7,18 +7,15 @@
   [modal]="true"
   [closable]="true"
 >
-  <div class="row">
+  <div *ngIf="objClassData?.shape" class="row">
     <div class="col-4">
-      <enterprise-map
-        *ngIf="objClassData?.shape"
-        [shapeModel]="objClassData.shape"
-      ></enterprise-map>
+      <enterprise-map [shapeModel]="objClassData.shape"></enterprise-map>
     </div>
     <div class="col-8 pl-3">
       <perfect-scrollbar
         [config]="scrollbarConfig"
         [style]="{
-          height: 'calc(100vh - 15rem)',
+          height: 'calc(100vh - 17.1rem)',
           minHeight: '300px'
         }"
       >
@@ -37,6 +34,27 @@
       </perfect-scrollbar>
     </div>
   </div>
+  <perfect-scrollbar
+    *ngIf="!objClassData?.shape"
+    [config]="scrollbarConfig"
+    [style]="{
+      height: 'calc(100vh - 17.1rem)',
+      minHeight: '300px'
+    }"
+  >
+    <view-detail
+      [numberOfColumns]="3"
+      [objFields]="baseEntFields"
+      [data]="baseEnt"
+      [notShowFields]="[]"
+    ></view-detail>
+    <view-detail
+      [numberOfColumns]="3"
+      [objFields]="objClassFields"
+      [data]="objClassData"
+      [notShowFields]="[]"
+    ></view-detail>
+  </perfect-scrollbar>
   <ng-template pTemplate="footer">
     <button
       *ngIf="!viewOnly"
