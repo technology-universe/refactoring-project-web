@@ -157,8 +157,10 @@ export class DashboardComponent implements OnInit {
   }
 
   handleTabChange($event) {
-    this.tabIndex = $event.index;
-    this.isChanged = true;
+    setTimeout(() => {
+      this.tabIndex = $event.index;
+      this.isChanged = true;
+    }, 0);
   }
 
   //#endregion
@@ -311,7 +313,8 @@ export class DashboardComponent implements OnInit {
         const value = JSON.parse(data.value);
         this.useChartDashboard = value.useChartDashboard;
         this.useDynamicDashboard = value.useDynamicDashboard;
-        this.useConfigDynamicDashboardButton = value.useConfigDynamicDashboardButton;
+        this.useConfigDynamicDashboardButton =
+          value.useConfigDynamicDashboardButton;
       });
   }
 
