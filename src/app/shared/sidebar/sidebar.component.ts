@@ -198,7 +198,7 @@ export class SidebarComponent implements OnInit {
       if (visibilityState === 'visible') {
         this.getNotificationLog();
       }
-    }, 15000);
+    }, 60000);
     this.setHomeUrl();
   }
 
