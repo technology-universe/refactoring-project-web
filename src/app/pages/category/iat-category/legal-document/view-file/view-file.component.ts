@@ -1,5 +1,6 @@
 import { Component, EventEmitter, Input, OnInit, Output, ViewChild } from '@angular/core';
 import { AuthService } from '@app/core/services/auth/auth.service';
+import { appendTokenToUrl } from '@app/core/utils/token.util';
 import { ModalDismissReasons, NgbModal, NgbModalRef } from '@ng-bootstrap/ng-bootstrap';
 import { TranslateService } from '@ngx-translate/core';
 import { ToastrService } from 'ngx-toastr';
@@ -73,4 +74,6 @@ export class ViewFileComponent implements OnInit {
     contentLoaded() {
         this.isLoading = false;
     }
+
+    appendTokenToUrl = appendTokenToUrl;
 }

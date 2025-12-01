@@ -9,6 +9,7 @@ import { ModalDismissReasons, NgbModal, NgbModalRef } from '@ng-bootstrap/ng-boo
 import { TranslateService } from '@ngx-translate/core';
 import { ToastrService } from 'ngx-toastr';
 import { saveAs } from 'file-saver';
+import { appendTokenToUrl } from '@app/core/utils/token.util';
 
 @Component({
   selector: 'modal-license',
@@ -182,6 +183,8 @@ export class ModalLicenseComponent implements OnInit {
   contentLoaded() {
     this.isLoading = false;
   }
+
+  appendTokenToUrl = appendTokenToUrl;
 
   // onFileSelected($event) {
 
