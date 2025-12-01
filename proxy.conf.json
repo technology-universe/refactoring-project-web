@@ -1,0 +1,20 @@
+{
+  "/dmit/api": {
+    "target": "https://10.168.3.30/dmit/api",
+    "secure": false,
+    "changeOrigin": true,
+    "pathRewrite": {
+      "^/dmit/api": ""
+    },
+    "logLevel": "debug"
+  },
+  "/geoserver": {
+    "target": "https://10.168.3.30/geoserver",
+    "secure": false,
+    "changeOrigin": true,
+    "pathRewrite": {
+      "^/geoserver": ""
+    },
+    "logLevel": "debug"
+  }
+}
