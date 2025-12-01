@@ -4,6 +4,7 @@ import { TranslateService } from '@ngx-translate/core';
 import { ToastrService } from 'ngx-toastr';
 import { DataOld } from '../../share/modal/model';
 import { AuthService } from '@app/core/services/auth/auth.service';
+import { appendTokenToUrl } from '@app/core/utils/token.util';
 
 @Component({
   selector: 'app-view-record',
@@ -65,4 +66,5 @@ export class ViewRecordComponent implements OnInit {
   close() {
     this.modalReference.close();
   }
+  appendTokenToUrl = appendTokenToUrl;
 }

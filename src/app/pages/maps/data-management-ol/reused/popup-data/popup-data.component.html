@@ -636,7 +636,7 @@
   <div class="card-footer text-right" [hidden]="_isMinimizePopup">
     <div class="btn-action-group">
       <button
-        *ngIf="userFeature?.datahistorybutton"
+        *ngIf="userFeature?.useDataHistoryButton"
         class="btn-action-popup text-info"
         (click)="handleOpenPopupLogLeft(currentLayer)"
         title="Lịch sử thay đổi"
@@ -644,7 +644,10 @@
         <em class="mdi mdi-history"></em>
       </button>
       <button
-        *ngIf="isShowCertificateLogButton(currentLayer)"
+        *ngIf="
+          userFeature?.useCertificateHistoryButton &&
+          isShowCertificateLogButton(currentLayer)
+        "
         class="btn-action-popup text-info"
         (click)="handleGoToCertificateLog(currentLayer)"
         title="{{ 'button-data_management_license-history' | translate }}"
@@ -701,7 +704,9 @@
 ></confirm-modal>
 
 <link-table-mng (onActionLinkTable)="handleActionLinkTable()"></link-table-mng>
-<link-table-mng-dynamic (onActionLinkTable)="handleActionLinkTable()"></link-table-mng-dynamic>
+<link-table-mng-dynamic
+  (onActionLinkTable)="handleActionLinkTable()"
+></link-table-mng-dynamic>
 
 <popup-log
   [position]="'top-right'"

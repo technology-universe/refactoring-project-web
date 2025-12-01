@@ -5,6 +5,7 @@ import { ToastrService } from 'ngx-toastr';
 import { ReportService } from '../../shared/services/report.service';
 import { SampleModel } from '../../shared/sharemodles/sample.model';
 import { AuthService } from '@app/core/services/auth/auth.service';
+import { appendTokenToUrl } from '@app/core/utils/token.util';
 
 @Component({
   selector: 'view-sample',
@@ -73,4 +74,6 @@ export class ViewSampleComponent implements OnInit {
     this.modalReference.close();
     this.isLoading=false;
   }
+  
+  appendTokenToUrl = appendTokenToUrl;
 }

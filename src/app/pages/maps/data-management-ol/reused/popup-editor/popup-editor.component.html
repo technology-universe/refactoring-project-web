@@ -911,7 +911,7 @@
   <div class="card-footer text-right" [hidden]="isMinimizePopup">
     <div class="btn-action-group">
       <button
-        *ngIf="useSmartReader"
+        *ngIf="userFeature?.useSmartReader"
         class="btn-action-popup text-info"
         (click)="popupSmartReaderComponent.openDialog()"
         title="Trích xuất thông tin"
@@ -919,7 +919,7 @@
         <em class="mdi mdi-scanner"></em>
       </button>
       <button
-        *ngIf="useOCR"
+        *ngIf="userFeature?.useOCR"
         class="btn-action-popup text-info"
         (click)="popupOCRComponent.openDialog()"
         title="OCR văn bản"

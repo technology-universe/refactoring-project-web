@@ -15,6 +15,7 @@ import { MainService } from '@app/core/services/main/main.service';
 import { ObjectFieldModel } from '@app/shared/models/main.model';
 import { PerfectScrollbarConfigInterface } from 'ngx-perfect-scrollbar';
 import { AutoFormProcess } from '@app/core/lib/auto-form-process';
+import { appendTokenToUrl } from '@app/core/utils/token.util';
 
 @Component({
   selector: 'sample-save-modal',
@@ -344,4 +345,6 @@ export class SampleSaveModalComponent implements OnInit {
       );
     }
   }
+
+  appendTokenToUrl = appendTokenToUrl;
 }

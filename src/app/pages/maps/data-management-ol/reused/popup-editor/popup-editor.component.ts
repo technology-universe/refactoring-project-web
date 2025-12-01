@@ -37,6 +37,7 @@ import { ModelType } from '@app/shared/enums/model-type.enum';
 import { PopupSmartReaderComponent } from '../popup-smart-reader/popup-smart-reader.component';
 import { CacheAll } from '@app/core/lib/cache';
 import { CacheConst } from '@app/core/constant/AnyConstant';
+import { getUserFeature } from '@app/core/utils/user-params.util';
 
 @Component({
   selector: 'popup-editor',
@@ -130,8 +131,7 @@ export class PopupEditorComponent implements OnInit {
 
   companies: any[] = [];
 
-  useSmartReader: boolean = true;
-  useOCR: boolean = true;
+  userFeature = getUserFeature();
 
   //#endregion
 
@@ -144,16 +144,7 @@ export class PopupEditorComponent implements OnInit {
     private _toastrService: ToastrService,
     private _mapService: MapService,
     private extendedDataService: ExtendedDataService
-  ) {
-    try {
-      const userFeature = JSON.parse(
-        CacheAll.getCookie(CacheConst.USER_FEATURE)
-      );
-      if (!userFeature) return;
-      this.useSmartReader = userFeature.useSmartReader;
-      this.useOCR = userFeature.useOCR;
-    } catch (error) {}
-  }
+  ) {}
 
   //#endregion
 

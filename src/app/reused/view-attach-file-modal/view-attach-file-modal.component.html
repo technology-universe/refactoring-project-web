@@ -9,7 +9,7 @@
         <div *ngIf="isLoading" class="bg-spinner">
             <div class="spinner text-primary"></div>
         </div>
-        <ngx-doc-viewer  *ngIf="srcUrl" [url]="srcUrl + '?token=' + authService.token" viewer="google" class="file-viewer" (loaded)="contentLoaded()"></ngx-doc-viewer>
+        <ngx-doc-viewer  *ngIf="srcUrl" [url]="appendTokenToUrl(srcUrl)" viewer="google" class="file-viewer" (loaded)="contentLoaded()"></ngx-doc-viewer>
         <div *ngIf="!srcUrl" class="file-viewer">
             <p class="not-found-content mb-1"><em>{{notFoundContent | translate}}</em></p>
         </div>
