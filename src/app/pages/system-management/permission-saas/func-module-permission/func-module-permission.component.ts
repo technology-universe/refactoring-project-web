@@ -123,30 +123,40 @@ export class FuncModulePermissionComponent implements OnInit {
     private _mainService: MainService
   ) {
     this.cols = [
-      { field: 'name', width: '180px', type: 'textbox', header: '' },
+      {
+        field: 'name',
+        type: 'textbox',
+        minWidth: '8rem',
+        header: '',
+        span: 2,
+      },
       {
         field: PermissionType.AllowView,
-        width: '65px',
+        width: '4.5rem',
         type: 'checkbox',
         header: _translateService.instant('global_view_min'),
+        span: 1,
       },
       {
         field: PermissionType.AllowCreate,
-        width: '65px',
+        width: '4.5rem',
         type: 'checkbox',
         header: _translateService.instant('global_create_min'),
+        span: 1,
       },
       {
         field: PermissionType.AllowUpdate,
-        width: '65px',
+        width: '4.5rem',
         type: 'checkbox',
         header: _translateService.instant('global_update_min'),
+        span: 1,
       },
       {
         field: PermissionType.AllowDelete,
-        width: '65px',
+        width: '4.5rem',
         type: 'checkbox',
         header: _translateService.instant('global_delete_min'),
+        span: 1,
       },
     ];
   }

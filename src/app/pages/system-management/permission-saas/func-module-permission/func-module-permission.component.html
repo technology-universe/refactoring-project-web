@@ -32,7 +32,13 @@
 >
   <ng-template pTemplate="colgroup" let-columns>
     <colgroup>
-      <col *ngFor="let col of columns" [ngStyle]="{ width: col.width }" />
+      <col
+        *ngFor="let col of columns"
+        [ngStyle]="
+          col.width ? { width: col.width } : { minWidth: col.minWidth }
+        "
+        [span]="col.span"
+      />
     </colgroup>
   </ng-template>
   <ng-template pTemplate="header" let-columns>
@@ -52,7 +58,7 @@
           </div>
         </th>
 
-        <th *ngIf="i > 1" class="text-center custom-header">
+        <th *ngIf="i > 0" class="text-center custom-header">
           {{ col.header }}
           <div class="header-content">
             <p-checkbox
