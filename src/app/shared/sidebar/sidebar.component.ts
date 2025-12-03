@@ -72,6 +72,7 @@ export class SidebarComponent implements OnInit {
 
   public uiBasicCollapsed = false;
   public samplePagesCollapsed = false;
+  userFeature = getUserFeature();
   appVersion: string = environment.VERSION;
   activeUrl: string = '';
   sidebarData: SidebarParent[] = [];
