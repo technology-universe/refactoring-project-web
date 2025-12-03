@@ -164,8 +164,9 @@
           >
         </a>
         <a
+          *ngIf="userFeature.userManualURL"
           class="dropdown-item"
-          href="assets/file/documents/huong-dan-su-dung.pdf"
+          [href]="userFeature.userManualURL"
           download
         >
           <em class="mdi mdi-book-open-variant mr-2 text-secondary"></em>
