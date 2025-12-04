@@ -1,0 +1,6 @@
+<ng-container *ngIf="isActive">
+  <button (click)="handleSync($event)" class="btn btn-warning h-100">
+    <em class="mdi mdi-sync"></em> {{ 'log_system-sync' | translate }}
+  </button>
+  <p-confirmDialog></p-confirmDialog>
+</ng-container>

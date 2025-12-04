@@ -9,6 +9,7 @@
                         </div>
                     </form>
                 </form>
+                <sync-button (onClick)="syncConfig()"></sync-button>
                 <app-category-export-excel *ngIf="isAdmin()" [objClassCode]="attachedFileType" [moduleUrl]="environment.CAT_API_URL" [searchKey] = "searchKey"></app-category-export-excel>
             </div> 
         </div>  

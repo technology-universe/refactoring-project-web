@@ -51,9 +51,13 @@ import { CategoryExportExcelComponent } from './category-export-excel/category-e
 import { ScrollDownComponent } from './scroll-down/scroll-down.component';
 import { SelectboxMenuObjclassComponent } from './selectbox-menu-objclass/selectbox.component';
 import { BaseUploadFileComponent } from './base-upload-file/base-upload-file.component';
-import { TableModule } from "primeng/table";
-import { ToastModule } from "primeng/toast";
-import { ConfirmPopupModule } from "primeng/confirmpopup";
+import { TableModule } from 'primeng/table';
+import { ToastModule } from 'primeng/toast';
+import { ConfirmPopupModule } from 'primeng/confirmpopup';
+import { ButtonModule } from 'primeng/button';
+import { SyncButtonComponent } from './sync-button/sync-button.component';
+import { ConfirmDialogModule } from 'primeng/confirmdialog';
+
 @NgModule({
   declarations: [
     ConfirmModalComponent,
@@ -94,7 +98,8 @@ import { ConfirmPopupModule } from "primeng/confirmpopup";
     ImportExtendedComponent,
     CategoryExportExcelComponent,
     ScrollDownComponent,
-    SelectboxMenuObjclassComponent
+    SelectboxMenuObjclassComponent,
+    SyncButtonComponent,
   ],
   imports: [
     CommonModule,
@@ -109,8 +114,10 @@ import { ConfirmPopupModule } from "primeng/confirmpopup";
     ColorPickerModule,
     TableModule,
     ToastModule,
-    ConfirmPopupModule
-],
+    ConfirmPopupModule,
+    ButtonModule,
+    ConfirmDialogModule,
+  ],
   exports: [
     ConfirmModalComponent,
     SelectboxComponent,
@@ -152,7 +159,8 @@ import { ConfirmPopupModule } from "primeng/confirmpopup";
     ColorPickerModule,
     CategoryExportExcelComponent,
     ScrollDownComponent,
-    SelectboxMenuObjclassComponent
+    SelectboxMenuObjclassComponent,
+    SyncButtonComponent,
   ],
 })
 export class ReusedModule {}

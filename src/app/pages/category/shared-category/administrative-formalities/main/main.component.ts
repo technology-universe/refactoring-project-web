@@ -24,14 +24,14 @@ export class MainComponent implements OnInit {
         this.activatedRoute.params.subscribe(params => {
             this.active = params.id;
         })
+        if (!this.active) this.active = "formality";
+        // this.location.replaceState("category-dynamic/shared/11/" + this.active);
+        this.location.replaceState("category/shared/11/" + this.active);
     }
     ngOnInit(): void {
     }
 
     ngAfterViewInit(): void {
-        if (!this.active) this.active = "formality";
-        // this.location.replaceState("category-dynamic/shared/11/" + this.active);
-        this.location.replaceState("category/shared/11/" + this.active);
         this.tabset.select(this.active);
     }
 

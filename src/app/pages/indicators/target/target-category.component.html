@@ -23,8 +23,8 @@
     <div class="card-body">
       <div class="detail-page">
         <div class="row">
-          <div class="col" style="display: flex">
-            <label
+          <div class="col-5" style="display: flex">
+            <!-- <label
               style="
                 white-space: nowrap;
                 padding: 7px;
@@ -32,7 +32,7 @@
                 margin-right: 10px;
               "
               >{{ 'indicator-plan-report' | translate }}</label
-            >
+            > -->
             <select
               class="form-control custom-select"
               style="
@@ -46,23 +46,22 @@
               </option>
             </select>
           </div>
-          <div class="col">
-            <div class="col-12">
-              <div class="group-right-items row">
-                <form class="app-search mr-2">
-                  <div class="position-relative">
-                    <searchbox
-                      [id]="'searchPlan'"
-                      [value]="searchKey"
-                      (onSearch)="search($event)"
-                    ></searchbox>
-                  </div>
-                </form>
-                <button class="btn btn-primary" (click)="createPlanTarget()">
-                  <em class="mdi mdi-plus"></em>
-                  {{ 'global_create' | translate }}
-                </button>
-              </div>
+          <div class="col-7">
+            <div class="group-right-items row">
+              <form class="app-search mr-2">
+                <div class="position-relative">
+                  <searchbox
+                    [id]="'searchPlan'"
+                    [value]="searchKey"
+                    (onSearch)="search($event)"
+                  ></searchbox>
+                </div>
+              </form>
+              <sync-button></sync-button>
+              <button class="btn btn-primary" (click)="createPlanTarget()">
+                <em class="mdi mdi-plus"></em>
+                {{ 'global_create' | translate }}
+              </button>
             </div>
           </div>
         </div>
