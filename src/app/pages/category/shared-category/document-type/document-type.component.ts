@@ -21,17 +21,18 @@ export class DocumentTypeComponent implements OnInit {
     this.activatedRoute.params.subscribe(params => {
         this.active = params.id;
     })
+    if (!this.active) this.active = "legal";
+    this.location.replaceState("category/shared/12/" + this.active);
   }
   ngOnInit(): void {
   }
 
   ngAfterViewInit(): void {
-      if (!this.active) this.active = "legal";
       this.tabset.select(this.active);
   }
 
   changeTab($event) {
       this.active = $event.nextId;
-      this.location.replaceState("category/shared/12");
+      this.location.replaceState("category/shared/12/" + this.active);
   }
 }
