@@ -31,6 +31,7 @@ import { isHGI } from '@app/core/lib/check-province-code';
 import { GlobalVariables } from '@app/core/constant/global-variables';
 import { PermissionService } from '@app/pages/system-management/shared/services/permission.service';
 import { CookieService } from 'ngx-cookie-service';
+import { getUserFeature } from '@app/core/utils/user-params.util';
 
 @Component({
   selector: 'app-sidebar',
