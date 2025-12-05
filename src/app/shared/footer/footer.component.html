@@ -1,4 +1,4 @@
-<div class="container-fluid h-100">
+<div *ngIf="parsedValue" class="container-fluid h-100">
   <div
     [ngClass]="{ 'toggle-btn': true, active: isShowFooter }"
     (click)="handleToggle(!isShowFooter)"
@@ -65,7 +65,7 @@
         <div class="col-12 col-sm-6 col-md-4 pt-0 pb-0">
           <ul>
             <li class="small">
-              <span>{{ "Liên hệ" | uppercase }}</span>
+              <span>{{ 'Liên hệ' | uppercase }}</span>
               <hr style="margin: -0.5rem 0 0.5rem 0; background-color: #eee" />
               <span
                 *ngIf="parsedValue; else fallbackAddress"
@@ -91,7 +91,7 @@
                 title="{{ 'global_mail' | translate }}: {{ parsedValue.Email }}"
               >
                 <em class="mdi mdi-email-variant pr-2"></em>
-                {{ "global_mail" | translate }}: {{ parsedValue.Email }}
+                {{ 'global_mail' | translate }}: {{ parsedValue.Email }}
               </span>
               <ng-template #fallbackEmail>
                 <span
@@ -100,7 +100,7 @@
                   }}"
                 >
                   <em class="mdi mdi-email-variant pr-2"></em>
-                  {{ "global_mail" | translate }}: {{ INFORMATION.email }}
+                  {{ 'global_mail' | translate }}: {{ INFORMATION.email }}
                 </span>
               </ng-template>
               <br />
@@ -109,7 +109,7 @@
                 title="{{ 'auth_phone' | translate }}: {{ parsedValue.Phone }}"
               >
                 <em class="mdi mdi-phone-outline pr-2"></em>
-                {{ "auth_phone" | translate }}: {{ parsedValue.Phone }}
+                {{ 'auth_phone' | translate }}: {{ parsedValue.Phone }}
               </span>
               <ng-template #fallbackPhone>
                 <span
@@ -118,7 +118,7 @@
                   }}"
                 >
                   <em class="mdi mdi-phone-outline pr-2"></em>
-                  {{ "auth_phone" | translate }}: {{ INFORMATION.phone }}
+                  {{ 'auth_phone' | translate }}: {{ INFORMATION.phone }}
                 </span>
               </ng-template>
             </li>
