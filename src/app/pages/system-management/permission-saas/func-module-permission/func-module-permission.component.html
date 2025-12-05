@@ -83,12 +83,12 @@
     let-columns="columns"
     let-rowIndex="rowIndex"
   >
-    <tr>
+    <tr *ngIf="!isDisabled(rowNode.node?.data, 'allowView')">
       <ng-container *ngFor="let col of columns; let i = index">
-        <td [ngClass]="{ 'text-center': i > 0 }">
+        <td [ngClass]="{ 'text-center': i > 0 }" [colSpan]="i === 0 ? 2 : 1">
           <ng-container *ngIf="i === 0">
-            <p-treeTableToggler [rowNode]="rowNode"></p-treeTableToggler>
-            <strong>{{ displayRowIndex(rowNode.node, tt) }}.&nbsp;</strong>
+            <!-- <p-treeTableToggler [rowNode]="rowNode"></p-treeTableToggler>
+            <strong>{{ displayRowIndex(rowNode.node, tt) }}.&nbsp;</strong> -->
             {{ rowData ? rowData[col.field] : '' }}
           </ng-container>
           <ng-container *ngIf="i > 0">

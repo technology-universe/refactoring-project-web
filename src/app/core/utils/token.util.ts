@@ -19,6 +19,6 @@ export const appendQueryParamsToUrl = (
 
 export const appendTokenToUrl = (originalUrl: string) => {
   return appendQueryParamsToUrl(originalUrl, {
-    token: CacheAll.getCookie(CacheConst.DEVICE_ID),
+    token: CacheAll.getCookie(CacheConst.USER_TOKEN),
   });
 };
