@@ -103,7 +103,10 @@ export class MainComponent implements OnInit {
   typeLicense: ProfileLicenseType;
   title: string;
 
+  sources: any[] = [];
   procedure: any[] = [];
+  selectedSource: any = null;
+  selectedSourceId: string = null;
   selectionCriterionId: string = null;
   selectionCriterionActTypeId: string = null;
   statisticByTimeId: string = null;
@@ -151,6 +154,7 @@ export class MainComponent implements OnInit {
     public translate: TranslateService,
     private _activatedRoute: ActivatedRoute
   ) {
+    this.loadSources();
     this._activatedRoute.data
       .pipe(takeUntil(this.destroy$))
       .subscribe((data) => {
@@ -202,6 +206,24 @@ export class MainComponent implements OnInit {
   //#endregion
 
   //#region Data
+
+  loadSources() {
+    this.mainService
+      .getSortedListObjTypesByObjClass('PBDocumentSource', 'name', 'asc')
+      .subscribe(
+        (rs) => {
+          const result = rs as ApiReturnModel;
+          this.sources = result.code === 0 ? result.data : [];
+          if (result.code !== 0) {
+            if (!this.authService.checkInvalidResponse(result))
+              this.toast.error(result.message);
+          }
+        },
+        (error) => {
+          this.toast.error(error.message);
+        }
+      );
+  }
 
   getProcedure(code) {
     this.statistictService.getListProcedure('code', 'asc', '', code).subscribe(
@@ -479,6 +501,10 @@ export class MainComponent implements OnInit {
     }
   }
 
+  handleSourceChange($event) {
+    this.selectedSource = this.sources.find((s) => s.id === $event);
+  }
+
   onChangeCriterion(e) {
     this.selectionCriterionId = e.target.value;
     if (this.selectionCriterionId == 'null') this.selectionCriterionId = null;
@@ -611,6 +637,7 @@ export class MainComponent implements OnInit {
 
   resetStatistic() {
     this.showOrHiden = false;
+    this.selectedSource = null;
     this.selectionCriterionId = null;
     this.statisticByTimeId = null;
     this.selectionQuarter = null;
@@ -665,6 +692,7 @@ export class MainComponent implements OnInit {
 
     if (this.typeLicense == ProfileLicenseType.GP) {
       let data: statisticPBCert = {
+        sourceCode: this.selectedSource,
         timeType: this.statisticByTimeId,
         year: this.selectionYear,
         quarter: this.selectionQuarter,
@@ -691,6 +719,7 @@ export class MainComponent implements OnInit {
 
     if (this.typeLicense == ProfileLicenseType.HS) {
       let data: statisticPBDoc = {
+        sourceCode: this.selectedSource,
         timeType: this.statisticByTimeId,
         year: this.selectionYear,
         quarter: this.selectionQuarter,

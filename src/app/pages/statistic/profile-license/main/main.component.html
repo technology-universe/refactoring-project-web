@@ -40,6 +40,25 @@
             <h4>{{ 'statistic-infor' | translate }}</h4>
             <div class="line mt-3"></div>
             <ng-container *ngIf="!isBNH">
+              <div
+                class="ml-2 mt-3"
+              >
+                <h5>{{ 'statistic-source' | translate }}</h5>
+                <div>
+                  <select
+                    class="form-control custom-select"
+                    [(ngModel)]="selectedSourceId"
+                    (ngModelChange)="handleSourceChange($event)"
+                  >
+                    <option class="title" value="null">
+                      {{ 'statistic-source-placeholder' | translate }}
+                    </option>
+                    <option *ngFor="let source of sources" [value]="source.id">
+                      {{ source.name }}
+                    </option>
+                  </select>
+                </div>
+              </div>
               <div class="ml-2 mt-3" *ngIf="typeLicense === TYPE.HS">
                 <h5>{{ 'statistic-result' | translate }}</h5>
                 <select
