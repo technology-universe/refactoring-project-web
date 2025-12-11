@@ -267,10 +267,11 @@ export class MainComponent implements OnInit {
       async (rs) => {
         let result = rs as ApiReturnModel;
         if (result.code == 0) {
-          this.title =
-            'Thống kê số lượng ' +
-            result.data.structure.criteria.name.toLowerCase();
-          this.generateTitle();
+          // this.title =
+          //   'Thống kê số lượng ' +
+          //   result.data.structure.criteria.name.toLowerCase();
+          this.title = result.data.title;
+          // this.generateTitle();
           this.data = {
             title: this.title,
             cri: result.data.structure.criteria.values,
@@ -295,10 +296,11 @@ export class MainComponent implements OnInit {
       async (rs) => {
         let result = rs as ApiReturnModel;
         if (result.code == 0) {
-          this.title =
-            'Thống kê số lượng ' +
-            result.data.structure.criteria.name.toLowerCase();
-          this.generateTitle();
+          // this.title =
+          //   'Thống kê số lượng ' +
+          //   result.data.structure.criteria.name.toLowerCase();
+          this.title = result.data.title;
+          // this.generateTitle();
           this.data = {
             title: this.title,
             cri: result.data.structure.criteria.values,
@@ -706,76 +708,76 @@ export class MainComponent implements OnInit {
     }
   }
 
-  generateTitle() {
-    if (this.typeLicense == ProfileLicenseType.HS) {
-      this.title = this.title + ' hồ sơ';
-    }
-    if (this.typeLicense == ProfileLicenseType.GP) {
-      this.title = this.title + ' giấy phép';
-    }
-    if (
-      this.selectionDepartmantName != null &&
-      this.selectionDepartmantName != '--- Chọn phòng ban ---'
-    ) {
-      this.title =
-        this.title + ' thuộc ' + this.selectionDepartmantName.toLowerCase();
-      this.checkTitleTime();
-    } else {
-      this.checkTitleTime();
-    }
-  }
+  // generateTitle() {
+  //   if (this.typeLicense == ProfileLicenseType.HS) {
+  //     this.title = this.title + ' hồ sơ';
+  //   }
+  //   if (this.typeLicense == ProfileLicenseType.GP) {
+  //     this.title = this.title + ' giấy phép';
+  //   }
+  //   if (
+  //     this.selectionDepartmantName != null &&
+  //     this.selectionDepartmantName != '--- Chọn phòng ban ---'
+  //   ) {
+  //     this.title =
+  //       this.title + ' thuộc ' + this.selectionDepartmantName.toLowerCase();
+  //     this.checkTitleTime();
+  //   } else {
+  //     this.checkTitleTime();
+  //   }
+  // }
 
-  checkTitleTime() {
-    if (this.statisticByTimeId == 'Date2Date') {
-      let fromdate = this.FormatDateToDDMMYYY(this.selectionFromDate);
-      let todate = this.FormatDateToDDMMYYY(this.selectionToDate);
-      if (this.selectionFromDate == this.selectionToDate) {
-        this.title = this.title + ' ngày ' + fromdate;
-        return;
-      } else {
-        this.title =
-          this.title + ' từ ngày ' + fromdate + ' tới ngày ' + todate;
-        return;
-      }
-    }
-    if (this.statisticByTimeId == 'Month') {
-      if (this.selectionMonth == 0) {
-        this.title = this.title + ' năm ' + this.selectionYear;
-        return;
-      } else {
-        this.title =
-          this.title +
-          ' tháng ' +
-          this.selectionMonth +
-          ' năm ' +
-          this.selectionYear;
-        return;
-      }
-    }
-    if (this.statisticByTimeId == 'Quarter') {
-      if (this.selectionQuarter == 0) {
-        this.title = this.title + ' năm ' + this.selectionYear;
-        return;
-      } else {
-        this.title =
-          this.title +
-          ' quý ' +
-          this.selectionQuarter +
-          ' năm ' +
-          this.selectionYear;
-        return;
-      }
-    }
-    if (this.statisticByTimeId == 'Year') {
-      if (this.selectionYear == 0) {
-        this.title = this.title + ' tất cả các năm';
-        return;
-      } else {
-        this.title = this.title + ' năm ' + this.selectionYear;
-        return;
-      }
-    }
-  }
+  // checkTitleTime() {
+  //   if (this.statisticByTimeId == 'Date2Date') {
+  //     let fromdate = this.FormatDateToDDMMYYY(this.selectionFromDate);
+  //     let todate = this.FormatDateToDDMMYYY(this.selectionToDate);
+  //     if (this.selectionFromDate == this.selectionToDate) {
+  //       this.title = this.title + ' ngày ' + fromdate;
+  //       return;
+  //     } else {
+  //       this.title =
+  //         this.title + ' từ ngày ' + fromdate + ' tới ngày ' + todate;
+  //       return;
+  //     }
+  //   }
+  //   if (this.statisticByTimeId == 'Month') {
+  //     if (this.selectionMonth == 0) {
+  //       this.title = this.title + ' năm ' + this.selectionYear;
+  //       return;
+  //     } else {
+  //       this.title =
+  //         this.title +
+  //         ' tháng ' +
+  //         this.selectionMonth +
+  //         ' năm ' +
+  //         this.selectionYear;
+  //       return;
+  //     }
+  //   }
+  //   if (this.statisticByTimeId == 'Quarter') {
+  //     if (this.selectionQuarter == 0) {
+  //       this.title = this.title + ' năm ' + this.selectionYear;
+  //       return;
+  //     } else {
+  //       this.title =
+  //         this.title +
+  //         ' quý ' +
+  //         this.selectionQuarter +
+  //         ' năm ' +
+  //         this.selectionYear;
+  //       return;
+  //     }
+  //   }
+  //   if (this.statisticByTimeId == 'Year') {
+  //     if (this.selectionYear == 0) {
+  //       this.title = this.title + ' tất cả các năm';
+  //       return;
+  //     } else {
+  //       this.title = this.title + ' năm ' + this.selectionYear;
+  //       return;
+  //     }
+  //   }
+  // }
 
   FormatDateToDDMMYYY(date) {
     let newDate = '';
