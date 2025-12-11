@@ -23,6 +23,7 @@ import { takeUntil } from 'rxjs/operators';
 import { isBNH } from '@app/core/lib/check-province-code';
 import { PermissionService } from '@app/pages/system-management/shared/services/permission.service';
 import { MainService } from '@app/core/services/main/main.service';
+import { getUserFeature } from '@app/core/utils/user-params.util';
 
 const moment = _moment;
 function padNumber(value: number | null) {
@@ -139,6 +140,8 @@ export class MainComponent implements OnInit {
     format: false,
   };
   scrollbarConfig: PerfectScrollbarConfigInterface = { suppressScrollX: false };
+
+  userFeature = getUserFeature();
 
   //#endregion
 
