@@ -1,215 +1,197 @@
 <div class="content-wrapper">
-    <div class="page-header">
-        <h3 class="page-title text-uppercase">
-            <button
-                class="btn btn-exit"
-                title="{{ 'global_back' | translate }}"
-                (click)="handleBack($event)"
-            >
-                <em class="mdi mdi-keyboard-backspace"></em>
-            </button>
-            {{ "create_document_tool-title" | translate }}
-        </h3>
-        <nav class="breadcrumb-nav" aria-p="breadcrumb">
-            <ol class="breadcrumb">
-                <li class="breadcrumb-item">
-                    <a href="javascript:;" class="cursor-disabled">{{
-                        "sidebar-menu-major_handling" | translate
-                    }}</a>
-                </li>
-                <li class="breadcrumb-item active">
-                    {{ "create_document_tool-title" | translate }}
-                </li>
-            </ol>
-        </nav>
-    </div>
-    <div class="card full-height">
-        <div class="card-body">
-            <div class="row justify-content-md-center">
-                <div class="col-lg-10 col-md-10">
-                    <div class="row">
-                        <p
-                            class="col-form-p col-lg-4 col-md-4 text-vertical-center"
-                        >
-                            {{ "create_document_tool-form_type" | translate }} :
-                        </p>
-                        <div class="col-lg-7 col-md-7 boxInput">
-                            <selectbox-w-search
-                                #selectedFormTypeSelectboxSearch
-                                [data]="listFormType"
-                                [searchId]="'selectedFormTypeId'"
-                                [title]="
-                                    'create_document_tool-form_type-placeholder'
-                                "
-                                (onSelect)="handleChangeFormType($event)"
-                            >
-                            </selectbox-w-search>
-                        </div>
-                    </div>
-                </div>
+  <div class="page-header">
+    <h3 class="page-title text-uppercase">
+      <button
+        class="btn btn-exit"
+        title="{{ 'global_back' | translate }}"
+        (click)="handleBack($event)"
+      >
+        <em class="mdi mdi-keyboard-backspace"></em>
+      </button>
+      {{ 'create_document_tool-title' | translate }}
+    </h3>
+    <nav class="breadcrumb-nav" aria-p="breadcrumb">
+      <ol class="breadcrumb">
+        <li class="breadcrumb-item">
+          <a href="javascript:;" class="cursor-disabled">{{
+            'sidebar-menu-major_handling' | translate
+          }}</a>
+        </li>
+        <li class="breadcrumb-item active">
+          {{ 'create_document_tool-title' | translate }}
+        </li>
+      </ol>
+    </nav>
+  </div>
+  <div class="card full-height">
+    <div class="card-body">
+      <div class="row justify-content-md-center">
+        <div class="col-lg-10 col-md-10">
+          <div class="row">
+            <p class="col-form-p col-lg-4 col-md-4 text-vertical-center">
+              {{ 'create_document_tool-form_type' | translate }} :
+            </p>
+            <div class="col-lg-7 col-md-7 boxInput">
+              <selectbox-w-search
+                #selectedFormTypeSelectboxSearch
+                [data]="listFormType"
+                [searchId]="'selectedFormTypeId'"
+                [title]="'create_document_tool-form_type-placeholder'"
+                (onSelect)="handleChangeFormType($event)"
+              >
+              </selectbox-w-search>
             </div>
-            <ng-container *ngIf="selectedFormType.id === '1'">
-                <div class="row">
-                    <div class="col-lg-6 col-md-6">
-                        <div class="row">
-                            <div class="col-lg-12 col-md-12">
-                                <div class="row">
-                                    <p
-                                        class="col-form-p col-lg-4 col-md-4 text-vertical-center"
-                                    >
-                                        {{
-                                            "create_document_tool-economic_sectors"
-                                                | translate
-                                        }}
-                                        :
-                                    </p>
-                                    <div class="col-lg-7 col-md-7 boxInput">
-                                        <selectbox-w-search
-                                            #selectedAdmstrProcedSectorSelectboxSearch
-                                            [data]="listAdmstrProcedSector"
-                                            [searchId]="
-                                                'selectedAdmstrProcedSectorId'
-                                            "
-                                            [title]="
-                                                'create_document_tool-selection_admstr_proced_sector-placeholder'
-                                            "
-                                            (onSelect)="handleChangeAPS($event)"
-                                        >
-                                        </selectbox-w-search>
-                                    </div>
-                                </div>
-                            </div>
-                            <div class="col-lg-12 col-md-12">
-                                <div class="row">
-                                    <p
-                                        class="col-form-p col-lg-4 col-md-4 text-vertical-center"
-                                    >
-                                        {{
-                                            "create_document_tool-economic_procedure"
-                                                | translate
-                                        }}
-                                        :
-                                    </p>
-                                    <div class="col-lg-7 col-md-7 boxInput">
-                                        <selectbox-w-search
-                                            #selectedAdmstrProcedSelectboxSearch
-                                            [data]="listAdmstrProced"
-                                            [searchId]="
-                                                'selectedAdmstrProcedId'
-                                            "
-                                            [title]="
-                                                'create_document_tool-selection_admstr_proced-placeholder'
-                                            "
-                                            (onSelect)="handleChangeAP($event)"
-                                        >
-                                        </selectbox-w-search>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="col-lg-6 col-md-6">
-                        <div class="row">
-                            <div class="col-lg-12 col-md-12">
-                                <div class="row">
-                                    <p
-                                        class="col-form-p col-lg-4 col-md-4 text-vertical-center"
-                                    >
-                                        {{
-                                            "create_document_tool-economic_amount_document"
-                                                | translate
-                                        }}
-                                        :
-                                    </p>
-                                    <div class="col-lg-7 col-md-7 boxInput">
-                                        <input
-                                            type="number"
-                                            class="form-control form-control-lg"
-                                            id="amount-document"
-                                            placeholder="{{
-                                                'global_no-infor' | translate
-                                            }}"
-                                            [(ngModel)]="amountDocument"
-                                        />
-                                    </div>
-                                </div>
-                            </div>
-                            <div class="col-lg-12 col-md-12">
-                                <div class="row">
-                                    <p
-                                        class="col-form-p col-lg-4 col-md-4 text-vertical-center"
-                                    >
-                                        {{
-                                            "create_document_tool-assignee"
-                                                | translate
-                                        }}
-                                        :
-                                    </p>
-                                    <div class="col-lg-7 col-md-7 boxInput">
-                                        <selectbox-w-search
-                                            #selectedDocAssgineeSelectboxSearch
-                                            [data]="listDocAssginee"
-                                            [searchId]="'selectedDocAssgineeId'"
-                                            [title]="
-                                                'create_document_tool-selection_assignee-placeholder'
-                                            "
-                                            (onSelect)="
-                                                handleChangeDocAssginee($event)
-                                            "
-                                        >
-                                        </selectbox-w-search>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="col-lg-12 col-md-12 text-align-right">
-                        <button
-                            class="btn btn-primary mb-2"
-                            (click)="handleSubmit($event)"
-                        >
-                            <em class="mdi mdi-plus"></em>
-                            {{ "global_create" | translate }}
-                        </button>
-                        <button
-                            class="btn btn-secondary mb-2"
-                            (click)="handleReset($event)"
-                        >
-                            <em class="mdi mdi-refresh"></em>
-                            {{ "global_reset" | translate }}
-                        </button>
-                    </div>
-                </div>
-                <div class="mt-3">
-                    <ngb-tabset
-                        #tabset="ngbTabset"
-                        (tabChange)="handleChangeTab($event)"
-                    >
-                        <ngb-tab id="general-information">
-                            <ng-template ngbTabTitle>
-                                {{
-                                    "create_document_tool-general_information"
-                                        | translate
-                                }}
-                                <em
-                                    class="mdi mdi-information-outline text-info ml-2 colorinformation"
-                                ></em>
-                            </ng-template>
-                            <ng-template ngbTabContent>
-                                <info-general></info-general>
-                                <info-personal></info-personal>
-                            </ng-template>
-                        </ngb-tab>
-                    </ngb-tabset>
-                </div>
-            </ng-container>
-            <ng-container *ngIf="selectedFormType.id === '2'">
-                <file-management></file-management>
-            </ng-container>
-            <ng-container *ngIf="selectedFormType.id === '3'">
-                <app-document-management></app-document-management>
-            </ng-container>
+          </div>
         </div>
-        <div class="card-footer"></div>
+      </div>
+      <ng-container *ngIf="selectedFormType.id === '1'">
+        <div class="row">
+          <div class="col-lg-6 col-md-6">
+            <div class="row">
+              <div class="col-lg-12 col-md-12">
+                <div class="row">
+                  <p class="col-form-p col-lg-4 col-md-4 text-vertical-center">
+                    {{ 'statistic-source' | translate }}
+                    :
+                  </p>
+                  <div class="col-lg-7 col-md-7 boxInput">
+                    <selectbox-w-search
+                      #selectedSourceSelectboxSearch
+                      [data]="sources"
+                      [searchId]="'selectedSourceId'"
+                      [title]="
+                        'statistic-source-placeholder'
+                      "
+                      (onSelect)="handleChangeSource($event)"
+                    >
+                    </selectbox-w-search>
+                  </div>
+                </div>
+              </div>
+              <div class="col-lg-12 col-md-12">
+                <div class="row">
+                  <p class="col-form-p col-lg-4 col-md-4 text-vertical-center">
+                    {{ 'create_document_tool-economic_sectors' | translate }}
+                    :
+                  </p>
+                  <div class="col-lg-7 col-md-7 boxInput">
+                    <selectbox-w-search
+                      #selectedAdmstrProcedSectorSelectboxSearch
+                      [data]="listAdmstrProcedSector"
+                      [searchId]="'selectedAdmstrProcedSectorId'"
+                      [title]="
+                        'create_document_tool-selection_admstr_proced_sector-placeholder'
+                      "
+                      (onSelect)="handleChangeAPS($event)"
+                    >
+                    </selectbox-w-search>
+                  </div>
+                </div>
+              </div>
+              <div class="col-lg-12 col-md-12">
+                <div class="row">
+                  <p class="col-form-p col-lg-4 col-md-4 text-vertical-center">
+                    {{ 'create_document_tool-economic_procedure' | translate }}
+                    :
+                  </p>
+                  <div class="col-lg-7 col-md-7 boxInput">
+                    <selectbox-w-search
+                      #selectedAdmstrProcedSelectboxSearch
+                      [data]="listAdmstrProced"
+                      [searchId]="'selectedAdmstrProcedId'"
+                      [title]="
+                        'create_document_tool-selection_admstr_proced-placeholder'
+                      "
+                      (onSelect)="handleChangeAP($event)"
+                    >
+                    </selectbox-w-search>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="col-lg-6 col-md-6">
+            <div class="row">
+              <div class="col-lg-12 col-md-12">
+                <div class="row">
+                  <p class="col-form-p col-lg-4 col-md-4 text-vertical-center">
+                    {{
+                      'create_document_tool-economic_amount_document'
+                        | translate
+                    }}
+                    :
+                  </p>
+                  <div class="col-lg-7 col-md-7 boxInput">
+                    <input
+                      type="number"
+                      class="form-control form-control-lg"
+                      id="amount-document"
+                      placeholder="{{ 'global_no-infor' | translate }}"
+                      [(ngModel)]="amountDocument"
+                    />
+                  </div>
+                </div>
+              </div>
+              <div class="col-lg-12 col-md-12">
+                <div class="row">
+                  <p class="col-form-p col-lg-4 col-md-4 text-vertical-center">
+                    {{ 'create_document_tool-assignee' | translate }}
+                    :
+                  </p>
+                  <div class="col-lg-7 col-md-7 boxInput">
+                    <selectbox-w-search
+                      #selectedDocAssgineeSelectboxSearch
+                      [data]="listDocAssginee"
+                      [searchId]="'selectedDocAssgineeId'"
+                      [title]="
+                        'create_document_tool-selection_assignee-placeholder'
+                      "
+                      (onSelect)="handleChangeDocAssginee($event)"
+                    >
+                    </selectbox-w-search>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="col-lg-12 col-md-12 text-align-right">
+            <button class="btn btn-primary mb-2" (click)="handleSubmit($event)">
+              <em class="mdi mdi-plus"></em>
+              {{ 'global_create' | translate }}
+            </button>
+            <button
+              class="btn btn-secondary mb-2"
+              (click)="handleReset($event)"
+            >
+              <em class="mdi mdi-refresh"></em>
+              {{ 'global_reset' | translate }}
+            </button>
+          </div>
+        </div>
+        <div class="mt-3">
+          <ngb-tabset #tabset="ngbTabset" (tabChange)="handleChangeTab($event)">
+            <ngb-tab id="general-information">
+              <ng-template ngbTabTitle>
+                {{ 'create_document_tool-general_information' | translate }}
+                <em
+                  class="mdi mdi-information-outline text-info ml-2 colorinformation"
+                ></em>
+              </ng-template>
+              <ng-template ngbTabContent>
+                <info-general></info-general>
+                <info-personal></info-personal>
+              </ng-template>
+            </ngb-tab>
+          </ngb-tabset>
+        </div>
+      </ng-container>
+      <ng-container *ngIf="selectedFormType.id === '2'">
+        <file-management></file-management>
+      </ng-container>
+      <ng-container *ngIf="selectedFormType.id === '3'">
+        <app-document-management></app-document-management>
+      </ng-container>
     </div>
+    <div class="card-footer"></div>
+  </div>
 </div>

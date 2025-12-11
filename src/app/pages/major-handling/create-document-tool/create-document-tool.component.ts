@@ -14,6 +14,7 @@ import { CacheAll } from '@app/core/lib/cache';
 import { CacheConst } from '@app/core/constant/AnyConstant';
 import { SharedFormDataDataService } from '../shared/services/shared-data.service';
 import { ActivatedRoute, Router } from '@angular/router';
+import { MainService } from '@app/core/services/main/main.service';
 
 @Component({
   selector: 'create-document-tool',
@@ -46,11 +47,13 @@ export class CreateDocumentToolComponent implements OnInit {
   generalData: any;
   infoPersonalData: any;
 
+  sources: any[] = [];
   listFormType: any[] = [];
   listAdmstrProcedSector: AdmstrProcedSectorModel[] = [];
   listAdmstrProced: AdmstrProcedModel[] = [];
   listDocAssginee: DocAssginee[] = [];
   selectedFormType: any = { id: '' };
+  selectedSource: any;
   selectedAdmstrProcedSector: AdmstrProcedSectorModel = null;
   selectedAdmstrProced: AdmstrProcedModel = null;
   selectedDocAssginee: DocAssginee = null;
@@ -69,9 +72,11 @@ export class CreateDocumentToolComponent implements OnInit {
     private _bpService: BPService,
     private _documentService: DocumentService,
     private _shareData: SharedFormDataDataService,
+    private _mainService: MainService,
     public routerService: Router,
     public activatedRoute: ActivatedRoute
   ) {
+    this.loadSources();
   }
 
   //#endregion
@@ -112,6 +117,25 @@ export class CreateDocumentToolComponent implements OnInit {
   //#endregion
 
   //#region Data
+  
+  private loadSources() {
+    this._mainService
+      .getSortedListObjTypesByObjClass('PBDocumentSource', 'name', 'asc')
+      .subscribe(
+        (rs) => {
+          const result = rs as ApiReturnModel;
+          this.sources = result.code === 0 ? result.data : [];
+          if (result.code !== 0) {
+            if (!this._authService.checkInvalidResponse(result))
+              this._toastService.error(result.message);
+          }
+        },
+        (error) => {
+          this._toastService.error(error.message);
+        }
+      );
+  }
+
   private parseStringToJSON(strData) {
     try {
       return JSON.parse(strData);
@@ -281,6 +305,10 @@ export class CreateDocumentToolComponent implements OnInit {
     }
   }
 
+  handleChangeSource($event) {
+    this.selectedSource = $event.data;
+  }
+
   handleChangeAPS($event) {
     this.selectedAdmstrProcedSector = $event.data;
     this.listAdmstrProced = [];
@@ -376,7 +404,8 @@ export class CreateDocumentToolComponent implements OnInit {
       initInfo: { // thông tin gửi/nhận
         assignerId: "trannam@vnpt.vn", // thông tin người gửi
         assigneeId: this.selectedDocAssginee.email // thông tin người nhận
-      }
+      },
+      source: this.selectedSource // nguồn đồng bộ
     };
 
     const configData = {
