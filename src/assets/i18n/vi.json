@@ -1732,6 +1732,8 @@
     "statistic-select-inspection-all": "--- Tất cả ---",
     "statistic-select-layer": "--- Chọn lớp dữ liệu ---",
     "statistic-layer": "Dữ liệu",
+    "statistic-source": "Nguồn dữ liệu",
+    "statistic-source-placeholder": "--- Chọn Nguồn dữ liệu ---",
     "statistic-range": "Phạm vi thống kê",
     "statistic-name": "Tên báo cáo",
     "statistic-year": "Năm báo cáo",

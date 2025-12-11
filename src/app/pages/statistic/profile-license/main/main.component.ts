@@ -23,6 +23,7 @@ import { takeUntil } from 'rxjs/operators';
 import { isBNH } from '@app/core/lib/check-province-code';
 import { PermissionService } from '@app/pages/system-management/shared/services/permission.service';
 import { MainService } from '@app/core/services/main/main.service';
+import { getUserFeature } from '@app/core/utils/user-params.util';
 
 const moment = _moment;
 function padNumber(value: number | null) {
@@ -103,7 +104,10 @@ export class MainComponent implements OnInit {
   typeLicense: ProfileLicenseType;
   title: string;
 
+  sources: any[] = [];
   procedure: any[] = [];
+  selectedSource: any = null;
+  selectedSourceId: string = null;
   selectionCriterionId: string = null;
   selectionCriterionActTypeId: string = null;
   statisticByTimeId: string = null;
@@ -137,6 +141,8 @@ export class MainComponent implements OnInit {
   };
   scrollbarConfig: PerfectScrollbarConfigInterface = { suppressScrollX: false };
 
+  userFeature = getUserFeature();
+
   //#endregion
 
   //#region Constructor
@@ -151,6 +157,7 @@ export class MainComponent implements OnInit {
     public translate: TranslateService,
     private _activatedRoute: ActivatedRoute
   ) {
+    this.loadSources();
     this._activatedRoute.data
       .pipe(takeUntil(this.destroy$))
       .subscribe((data) => {
@@ -202,6 +209,24 @@ export class MainComponent implements OnInit {
   //#endregion
 
   //#region Data
+
+  loadSources() {
+    this.mainService
+      .getSortedListObjTypesByObjClass('PBDocumentSource', 'name', 'asc')
+      .subscribe(
+        (rs) => {
+          const result = rs as ApiReturnModel;
+          this.sources = result.code === 0 ? result.data : [];
+          if (result.code !== 0) {
+            if (!this.authService.checkInvalidResponse(result))
+              this.toast.error(result.message);
+          }
+        },
+        (error) => {
+          this.toast.error(error.message);
+        }
+      );
+  }
 
   getProcedure(code) {
     this.statistictService.getListProcedure('code', 'asc', '', code).subscribe(
@@ -267,10 +292,11 @@ export class MainComponent implements OnInit {
       async (rs) => {
         let result = rs as ApiReturnModel;
         if (result.code == 0) {
-          this.title =
-            'Thống kê số lượng ' +
-            result.data.structure.criteria.name.toLowerCase();
-          this.generateTitle();
+          // this.title =
+          //   'Thống kê số lượng ' +
+          //   result.data.structure.criteria.name.toLowerCase();
+          this.title = result.data.title;
+          // this.generateTitle();
           this.data = {
             title: this.title,
             cri: result.data.structure.criteria.values,
@@ -295,10 +321,11 @@ export class MainComponent implements OnInit {
       async (rs) => {
         let result = rs as ApiReturnModel;
         if (result.code == 0) {
-          this.title =
-            'Thống kê số lượng ' +
-            result.data.structure.criteria.name.toLowerCase();
-          this.generateTitle();
+          // this.title =
+          //   'Thống kê số lượng ' +
+          //   result.data.structure.criteria.name.toLowerCase();
+          this.title = result.data.title;
+          // this.generateTitle();
           this.data = {
             title: this.title,
             cri: result.data.structure.criteria.values,
@@ -477,6 +504,10 @@ export class MainComponent implements OnInit {
     }
   }
 
+  handleSourceChange($event) {
+    this.selectedSource = this.sources.find((s) => s.id === $event);
+  }
+
   onChangeCriterion(e) {
     this.selectionCriterionId = e.target.value;
     if (this.selectionCriterionId == 'null') this.selectionCriterionId = null;
@@ -609,6 +640,7 @@ export class MainComponent implements OnInit {
 
   resetStatistic() {
     this.showOrHiden = false;
+    this.selectedSource = null;
     this.selectionCriterionId = null;
     this.statisticByTimeId = null;
     this.selectionQuarter = null;
@@ -663,6 +695,7 @@ export class MainComponent implements OnInit {
 
     if (this.typeLicense == ProfileLicenseType.GP) {
       let data: statisticPBCert = {
+        sourceCode: this.selectedSource,
         timeType: this.statisticByTimeId,
         year: this.selectionYear,
         quarter: this.selectionQuarter,
@@ -689,6 +722,7 @@ export class MainComponent implements OnInit {
 
     if (this.typeLicense == ProfileLicenseType.HS) {
       let data: statisticPBDoc = {
+        sourceCode: this.selectedSource,
         timeType: this.statisticByTimeId,
         year: this.selectionYear,
         quarter: this.selectionQuarter,
@@ -706,76 +740,76 @@ export class MainComponent implements OnInit {
     }
   }
 
-  generateTitle() {
-    if (this.typeLicense == ProfileLicenseType.HS) {
-      this.title = this.title + ' hồ sơ';
-    }
-    if (this.typeLicense == ProfileLicenseType.GP) {
-      this.title = this.title + ' giấy phép';
-    }
-    if (
-      this.selectionDepartmantName != null &&
-      this.selectionDepartmantName != '--- Chọn phòng ban ---'
-    ) {
-      this.title =
-        this.title + ' thuộc ' + this.selectionDepartmantName.toLowerCase();
-      this.checkTitleTime();
-    } else {
-      this.checkTitleTime();
-    }
-  }
+  // generateTitle() {
+  //   if (this.typeLicense == ProfileLicenseType.HS) {
+  //     this.title = this.title + ' hồ sơ';
+  //   }
+  //   if (this.typeLicense == ProfileLicenseType.GP) {
+  //     this.title = this.title + ' giấy phép';
+  //   }
+  //   if (
+  //     this.selectionDepartmantName != null &&
+  //     this.selectionDepartmantName != '--- Chọn phòng ban ---'
+  //   ) {
+  //     this.title =
+  //       this.title + ' thuộc ' + this.selectionDepartmantName.toLowerCase();
+  //     this.checkTitleTime();
+  //   } else {
+  //     this.checkTitleTime();
+  //   }
+  // }
 
-  checkTitleTime() {
-    if (this.statisticByTimeId == 'Date2Date') {
-      let fromdate = this.FormatDateToDDMMYYY(this.selectionFromDate);
-      let todate = this.FormatDateToDDMMYYY(this.selectionToDate);
-      if (this.selectionFromDate == this.selectionToDate) {
-        this.title = this.title + ' ngày ' + fromdate;
-        return;
-      } else {
-        this.title =
-          this.title + ' từ ngày ' + fromdate + ' tới ngày ' + todate;
-        return;
-      }
-    }
-    if (this.statisticByTimeId == 'Month') {
-      if (this.selectionMonth == 0) {
-        this.title = this.title + ' năm ' + this.selectionYear;
-        return;
-      } else {
-        this.title =
-          this.title +
-          ' tháng ' +
-          this.selectionMonth +
-          ' năm ' +
-          this.selectionYear;
-        return;
-      }
-    }
-    if (this.statisticByTimeId == 'Quarter') {
-      if (this.selectionQuarter == 0) {
-        this.title = this.title + ' năm ' + this.selectionYear;
-        return;
-      } else {
-        this.title =
-          this.title +
-          ' quý ' +
-          this.selectionQuarter +
-          ' năm ' +
-          this.selectionYear;
-        return;
-      }
-    }
-    if (this.statisticByTimeId == 'Year') {
-      if (this.selectionYear == 0) {
-        this.title = this.title + ' tất cả các năm';
-        return;
-      } else {
-        this.title = this.title + ' năm ' + this.selectionYear;
-        return;
-      }
-    }
-  }
+  // checkTitleTime() {
+  //   if (this.statisticByTimeId == 'Date2Date') {
+  //     let fromdate = this.FormatDateToDDMMYYY(this.selectionFromDate);
+  //     let todate = this.FormatDateToDDMMYYY(this.selectionToDate);
+  //     if (this.selectionFromDate == this.selectionToDate) {
+  //       this.title = this.title + ' ngày ' + fromdate;
+  //       return;
+  //     } else {
+  //       this.title =
+  //         this.title + ' từ ngày ' + fromdate + ' tới ngày ' + todate;
+  //       return;
+  //     }
+  //   }
+  //   if (this.statisticByTimeId == 'Month') {
+  //     if (this.selectionMonth == 0) {
+  //       this.title = this.title + ' năm ' + this.selectionYear;
+  //       return;
+  //     } else {
+  //       this.title =
+  //         this.title +
+  //         ' tháng ' +
+  //         this.selectionMonth +
+  //         ' năm ' +
+  //         this.selectionYear;
+  //       return;
+  //     }
+  //   }
+  //   if (this.statisticByTimeId == 'Quarter') {
+  //     if (this.selectionQuarter == 0) {
+  //       this.title = this.title + ' năm ' + this.selectionYear;
+  //       return;
+  //     } else {
+  //       this.title =
+  //         this.title +
+  //         ' quý ' +
+  //         this.selectionQuarter +
+  //         ' năm ' +
+  //         this.selectionYear;
+  //       return;
+  //     }
+  //   }
+  //   if (this.statisticByTimeId == 'Year') {
+  //     if (this.selectionYear == 0) {
+  //       this.title = this.title + ' tất cả các năm';
+  //       return;
+  //     } else {
+  //       this.title = this.title + ' năm ' + this.selectionYear;
+  //       return;
+  //     }
+  //   }
+  // }
 
   FormatDateToDDMMYYY(date) {
     let newDate = '';

@@ -27,17 +27,26 @@
   </div>
 </div>
 <div class="card">
-  <div
-    class=""
+  <perfect-scrollbar
+    class="scrollView"
+    [config]="scrollbarConfig"
+    style="height: calc(100vh - 19.5rem)"
     *ngIf="dataTableGenerateAll?.length > 0 && fullData?.length > 0"
   >
-    <div class="col-12 mrtable">
-      <perfect-scrollbar
-        class="scrollView"
-        [config]="scrollbarConfig"
-        style="height: calc(100vh - 19.5rem)"
-      >
-        <table
+    <div class="container">
+      <ng-container *ngFor="let obj of objectData; let i = index">
+        <div
+          class="row mx-2 py-0 border-bottom cursor-pointer"
+          (click)="handleViewDetailStatistic(getDataByIndex(fullData, i))"
+        >
+          <span class="col-6 px-2">{{ obj }}</span>
+          <strong class="col-6 px-2">
+            {{ getDataByIndex(fullData, i)?.value }}
+          </strong>
+        </div>
+      </ng-container>
+    </div>
+    <!-- <table
           class="table-bordered table-hover table-striped"
           #exportTableCount
           id="exportTableCount"
@@ -58,10 +67,8 @@
               </ng-container>
             </tr>
           </tbody>
-        </table>
-      </perfect-scrollbar>
-    </div>
-  </div>
+        </table> -->
+  </perfect-scrollbar>
 
   <div
     class="mt-2"

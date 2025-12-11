@@ -152,5 +152,9 @@ export class TabsCountLicenseComponent implements OnInit {
     }
   }
 
+  getDataByIndex(data: any, index: number) {
+    return data?.[index];
+  }
+
   //#endregion
 }
