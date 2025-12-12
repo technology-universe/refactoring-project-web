@@ -97,7 +97,7 @@ export interface dataPBDoc {
   };
 }
 export interface statisticPBCert {
-  sourceCode: ObjTypeModel;
+  sourceCode: string;
   timeType: string;
   year: number;
   quarter: number;
@@ -111,7 +111,7 @@ export interface statisticPBCert {
   admstrProcedId?: string;
 }
 export interface statisticPBDoc {
-  sourceCode: ObjTypeModel;
+  sourceCode: string;
   timeType: string;
   year: number;
   quarter: number;

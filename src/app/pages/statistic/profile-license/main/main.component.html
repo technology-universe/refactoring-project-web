@@ -48,13 +48,15 @@
                 <div>
                   <select
                     class="form-control custom-select"
-                    [(ngModel)]="selectedSourceId"
-                    (ngModelChange)="handleSourceChange($event)"
+                    [(ngModel)]="selectedSourceCode"
                   >
                     <option class="title" value="null">
                       {{ 'statistic-source-placeholder' | translate }}
                     </option>
-                    <option *ngFor="let source of sources" [value]="source.id">
+                    <option
+                      *ngFor="let source of sources"
+                      [value]="source.code"
+                    >
                       {{ source.name }}
                     </option>
                   </select>
