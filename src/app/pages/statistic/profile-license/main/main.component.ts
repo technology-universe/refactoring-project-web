@@ -106,8 +106,7 @@ export class MainComponent implements OnInit {
 
   sources: any[] = [];
   procedure: any[] = [];
-  selectedSource: any = null;
-  selectedSourceId: string = null;
+  selectedSourceCode: string = null;
   selectionCriterionId: string = null;
   selectionCriterionActTypeId: string = null;
   statisticByTimeId: string = null;
@@ -504,10 +503,6 @@ export class MainComponent implements OnInit {
     }
   }
 
-  handleSourceChange($event) {
-    this.selectedSource = this.sources.find((s) => s.id === $event);
-  }
-
   onChangeCriterion(e) {
     this.selectionCriterionId = e.target.value;
     if (this.selectionCriterionId == 'null') this.selectionCriterionId = null;
@@ -640,7 +635,7 @@ export class MainComponent implements OnInit {
 
   resetStatistic() {
     this.showOrHiden = false;
-    this.selectedSource = null;
+    this.selectedSourceCode = null;
     this.selectionCriterionId = null;
     this.statisticByTimeId = null;
     this.selectionQuarter = null;
@@ -695,7 +690,7 @@ export class MainComponent implements OnInit {
 
     if (this.typeLicense == ProfileLicenseType.GP) {
       let data: statisticPBCert = {
-        sourceCode: this.selectedSource,
+        sourceCode: this.selectedSourceCode,
         timeType: this.statisticByTimeId,
         year: this.selectionYear,
         quarter: this.selectionQuarter,
@@ -722,7 +717,7 @@ export class MainComponent implements OnInit {
 
     if (this.typeLicense == ProfileLicenseType.HS) {
       let data: statisticPBDoc = {
-        sourceCode: this.selectedSource,
+        sourceCode: this.selectedSourceCode,
         timeType: this.statisticByTimeId,
         year: this.selectionYear,
         quarter: this.selectionQuarter,
