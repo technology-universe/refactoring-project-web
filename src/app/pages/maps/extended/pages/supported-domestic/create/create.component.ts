@@ -113,7 +113,7 @@ export class CreateComponent implements OnInit {
   //#region baseEnt
 
   getListBaseEntByCode(){
-    this.extendedManagementService.getBaseEntSelectbox().subscribe(rs => {
+    this.extendedManagementService.getListBaseEnt('TradePromotionEnt', null).subscribe(rs => {
       let result = rs as ApiReturnModel;
       if (result.code == 0) {
         this.allBaseEntData = result.data;
