@@ -121,8 +121,8 @@ export class CreateComponent implements OnInit {
         }
       }
 
-      data[this.parent.parentLayer.code + 'Id'] = this.parent.parentData.Id;
-      data[this.parent.parentLayer.code + 'Code'] = this.parent.parentData.Code;
+      data[this.parent.parentLayer.code + 'Id'] = this.parent.parentData.id;
+      data[this.parent.parentLayer.code + 'Code'] = this.parent.parentData.code;
 
       if (this.isCreateModal) {
         this._create(data);
@@ -287,7 +287,7 @@ export class CreateComponent implements OnInit {
   open(childLayer: LayerListModel, actionType: string, data: any, parent: any) {
     this.parent = parent;
 
-    const parentCode = parent.parentData?.Code;
+    const parentCode = parent.parentData?.code;
     const parentLayer = parent.parentLayer;
 
     //reset data
@@ -337,7 +337,7 @@ export class CreateComponent implements OnInit {
     }
     if (actionType == 'update') {
       this.isCreateModal = false;
-      if (this.showingData) this.updateDataId = this.showingData?.Id;
+      if (this.showingData) this.updateDataId = this.showingData?.id;
     }
     this._getCurrentObjClass(
       this.childLayer.code,
@@ -352,7 +352,7 @@ export class CreateComponent implements OnInit {
   }
 
   filterNotInputFields() {
-    this._returnData = AutoFormProcessDynamic.FormatToShowing(
+    this._returnData = AutoFormProcess.FormatToShowing(
       this.showingData,
       this.isCreateModal,
       this.childFields as any,

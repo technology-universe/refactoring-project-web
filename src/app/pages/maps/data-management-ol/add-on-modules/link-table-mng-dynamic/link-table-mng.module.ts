@@ -7,7 +7,7 @@ import { LinkTableMngRoutingModule } from './link-table-mng-routing.module';
 import { LinkTableMngDynamicComponent } from './link-table-mng.component';
 import { CreateComponent } from './create/create.component';
 import { DetailModalComponent } from './tools/detail-modal/detail-modal.component';
-import { AutoFormDynamicModule } from '@app/reused/auto-form-dynamic/auto-form.module';
+import { AutoFormModule } from '@app/reused/auto-form/auto-form.module';
 
 @NgModule({
   declarations: [
@@ -21,7 +21,7 @@ import { AutoFormDynamicModule } from '@app/reused/auto-form-dynamic/auto-form.m
     SharedModule,
     ReusedModule,
     MapSharedModule,
-    AutoFormDynamicModule,
+    AutoFormModule,
   ],
   exports: [LinkTableMngDynamicComponent],
 })

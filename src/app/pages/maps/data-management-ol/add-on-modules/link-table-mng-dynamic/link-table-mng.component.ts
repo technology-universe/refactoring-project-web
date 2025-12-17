@@ -407,8 +407,8 @@ export class LinkTableMngDynamicComponent implements OnInit {
     this.parentFieldCodeName = parentLayer.code + 'Code';
     // this.parentFieldIdName = data?.parentObjClassCode + 'Id';
     // this.parentFieldCodeName = data?.parentObjClassCode + 'Code';
-    this.parentId = parentData?.Id;
-    this.parentCode = parentData?.Code;
+    this.parentId = parentData?.id;
+    this.parentCode = parentData?.code;
     this.parentLayer = parentLayer;
     this._getLayerFields(
       this.childLayer.code,

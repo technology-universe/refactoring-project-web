@@ -15,6 +15,7 @@ import { PerfectScrollbarConfigInterface } from 'ngx-perfect-scrollbar';
 import { DynamicByAreaService } from '@app/core/services/dynamic/dynamic-by-area.service';
 import { FuncModuleCode } from '@app/shared/enums/func-module-code.enum';
 import { ModalSize } from '@app/shared/enums/modal-size.enum';
+import { ObjectFieldShowType } from '@app/shared/enums/object-field-show-type.enum';
 
 @Component({
   selector: 'detail-modal',
@@ -99,7 +100,7 @@ export class DetailModalComponent implements OnInit {
       .subscribe(
         (rs) => {
           let result = rs as ApiReturnModel;
-          if (result.code == 0) {
+          if (result.code === 0) {
             this.showingData = result.data;
             this.openModal();
           } else {
@@ -132,8 +133,10 @@ export class DetailModalComponent implements OnInit {
       .subscribe(
         (rs) => {
           let result = rs as ApiReturnModel;
-          if (result.code == 0) {
-            this.childFields = result.data as LayerFieldsModel[];
+          if (result.code === 0) {
+            this.childFields = (result.data as LayerFieldsModel[]).filter(
+              (field) => field?.[ObjectFieldShowType.View]
+            );
           } else {
             if (!this._authService.checkInvalidResponse(result))
               this._toastrService.error(result.message);
@@ -156,7 +159,7 @@ export class DetailModalComponent implements OnInit {
       this.childLayer.subCode,
       this.childLayer.type
     );
-    this._loadData(data.Id);
+    this._loadData(data.id);
   }
 
   renderTableNameByCode(code: string) {
