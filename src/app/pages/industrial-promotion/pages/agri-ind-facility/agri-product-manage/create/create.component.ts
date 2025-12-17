@@ -217,6 +217,7 @@ export class CreateComponent implements OnInit {
   getFormData() {
     const data = AutoFormProcess.ProcessingDataToObject(this._returnData);
     data['code'] = this.dataCode;
+    data['avatarUrl'] = this._returnData['AvatarUrl']?.value;
     data['certifications'] = this.showingData?.certifications?.map(item => {
       item.productCode = data['ProductCode'];
       item.certification = this.listLevelCertification.find(element => element?.code === item?.certification?.code)
@@ -275,6 +276,7 @@ export class CreateComponent implements OnInit {
   }
 
   update(id: string, data) {
+    console.log("input update", data)
     this.extendedDataService.updateData(this.extendedCode, id, data).subscribe(
       (rs) => {
         let result = rs as ApiReturnModel;
