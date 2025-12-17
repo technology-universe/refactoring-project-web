@@ -208,6 +208,10 @@ export class DetailComponent implements OnInit {
     else return code;
   }
 
+  getLinkObjFieldByCode(code: string) {
+    return this.linkObjFields.find(objField => objField.code.toLowerCase() === code.toLowerCase());
+  }
+
   onSelectionListLink($event){
     this.selectionLinkYear = parseFloat($event.target.value);
     for (let data of this.listLinkData){

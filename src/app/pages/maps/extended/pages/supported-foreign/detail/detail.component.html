@@ -131,8 +131,14 @@
                                             <label class="title">{{renderLinkNameByCode(item.key)}}:</label>
                                         </div>
                                         <div class="col-9 pl-3">
-                                            <div class="content" *ngIf="item.value">{{item.value}}</div>
-                                            <div class="content" *ngIf="!item.value"><em class="not-found-content">{{'global_no-infor' | translate}}</em></div>
+                                            <!-- <div class="content" *ngIf="item.value">{{item.value}}</div>
+                                            <div class="content" *ngIf="!item.value"><em class="not-found-content">{{'global_no-infor' | translate}}</em></div> -->
+                                            <app-content-view
+                                                *ngIf="getLinkObjFieldByCode(item.key)"
+                                                [objField]="getLinkObjFieldByCode(item.key)"
+                                                [value]="item.value"
+                                                [isDetailPage]="true"
+                                            ></app-content-view>
                                         </div>  
                                     </ng-container>
                                 </div>
