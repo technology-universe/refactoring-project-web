@@ -362,23 +362,25 @@ export class DynamicByAreaService {
     isView = true,
     modelType: ModelType
   ) {
-    const api =
-      modelType === ModelType.Static
-        ? this._layerListService.getLayerFields(objClassCode, objClassSubCode)
-        : isView
-        ? this._dynamicService.getListViewObjectField(
-            sortBy,
-            sortOrder,
-            objClassCode,
-            enable
-          )
-        : this._dynamicService.getListObjectField(
-            sortBy,
-            sortOrder,
-            objClassCode,
-            objClassSubCode,
-            funcModuleCodes
-          );
+    // const api =
+    //   modelType === ModelType.Static
+    //     ? this._layerListService.getLayerFields(objClassCode, objClassSubCode)
+    //     : isView
+    //     ? this._dynamicService.getListViewObjectField(
+    //         sortBy,
+    //         sortOrder,
+    //         objClassCode,
+    //         enable
+    //       )
+    //     : this._dynamicService.getListObjectField(
+    //         sortBy,
+    //         sortOrder,
+    //         objClassCode,
+    //         objClassSubCode,
+    //         funcModuleCodes
+    //       );
+
+    const api = this._layerListService.getLayerFields(objClassCode, objClassSubCode)
 
     return api;
   }
@@ -478,15 +480,17 @@ export class DynamicByAreaService {
     enable,
     modelType: ModelType
   ) {
-    const api =
-      modelType === ModelType.Static
-        ? this._layerListService.getLayerFields(objClassCode, objClassSubCode)
-        : this._dynamicService.getListViewObjectField(
-            sortBy,
-            sortOrder,
-            objClassCode,
-            enable
-          );
+    // const api =
+    //   modelType === ModelType.Static
+    //     ? this._layerListService.getLayerFields(objClassCode, objClassSubCode)
+    //     : this._dynamicService.getListViewObjectField(
+    //         sortBy,
+    //         sortOrder,
+    //         objClassCode,
+    //         enable
+    //       );
+          
+    const api = this._layerListService.getLayerFields(objClassCode, objClassSubCode);
 
     return api;
   }
@@ -566,16 +570,17 @@ export class DynamicByAreaService {
     funcModuleCodes,
     modelType: ModelType
   ) {
-    const api =
-      modelType === ModelType.Static
-        ? this._layerListService.getObjClassByCodeAndSubCode(code, subCode)
-        : this._dynamicService.getListObjectClass(
-            sortBy,
-            sortOrder,
-            code,
-            subCode,
-            funcModuleCodes
-          );
+    // const api =
+    //   modelType === ModelType.Static
+    //     ? this._layerListService.getObjClassByCodeAndSubCode(code, subCode)
+    //     : this._dynamicService.getListObjectClass(
+    //         sortBy,
+    //         sortOrder,
+    //         code,
+    //         subCode,
+    //         funcModuleCodes
+    //       );
+    const api = this._layerListService.getObjClassByCodeAndSubCode(code, subCode);
 
     return api;
   }
