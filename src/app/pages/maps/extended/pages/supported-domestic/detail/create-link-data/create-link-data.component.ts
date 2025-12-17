@@ -37,9 +37,9 @@ export class CreateLinkDataComponent implements OnInit {
     if (!this.size) this.size = 'md'; //size: sm, md, lg
     if (!this.actionType) this.actionType = 'update';
     this.actionFormGroup = new FormGroup({
-      year: new FormControl('', [Validators.required, Validator.NumberValidator]),
-      outputYear: new FormControl('', [Validators.required, Validator.NumberValidator]),
-      exportTurnover: new FormControl('', [Validators.required, Validator.NumberValidator]),
+      year: new FormControl('', [Validators.required, Validator.IntegerValidator]),
+      outputYear: new FormControl('', [Validators.required]),
+      exportTurnover: new FormControl('', [Validators.required]),
     })
   }
 
@@ -60,8 +60,8 @@ export class CreateLinkDataComponent implements OnInit {
     let form = this.actionFormGroup.value;
     let actionData = {
       year: form.year,
-      exportTurnover: form.exportTurnover,
-      outputYear: form.outputYear,
+      exportTurnover: form.exportTurnover.replace(',', '.'),
+      outputYear: form.outputYear.replace(',', '.'),
       code: this.extendedData.code,
       status: 1
     };    
@@ -110,8 +110,8 @@ export class CreateLinkDataComponent implements OnInit {
     this.actionFormGroup.reset();
     this.actionFormGroup.setValue({
       year: this.data.year ? this.data.year : null,
-      exportTurnover: this.data.exportTurnover ? this.data.exportTurnover : null,
-      outputYear: this.data.outputYear ? this.data.outputYear : null,
+      exportTurnover: this.data.exportTurnover ? this.data.exportTurnover.replace('.', ',') : null,
+      outputYear: this.data.outputYear ? this.data.outputYear.replace('.', ',') : null,
     });
   }
 
