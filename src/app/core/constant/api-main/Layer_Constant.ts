@@ -88,6 +88,9 @@ export const LayerConstant = {
     LAYER_SEARCH_SPATIAL_ZONING: "indTradePlan/getByIds",
     LAYER_SEARCH_SPATIAL_EXPORT_DATA_ZONING: "indTradePlan/exportExcelByIds",
     LAYER_SEARCH_SPATIAL_ZONING_GET_RESULT: "indTradePlan/getResult",
+    LAYER_SEARCH_SPATIAL_ZONING_EXPORT_RESULT_PDF: "indTradePlan/exportPdf",
+    LAYER_SEARCH_SPATIAL_ZONING_EXPORT_RESULT_DOC: "indTradePlan/exportDocx",
+    LAYER_SEARCH_SPATIAL_ZONING_EXPORT_RESULT_EXCEL: "indTradePlan/exportExcel",
     LAYER_SEARCH_SPATIAL_ZONING_GET_CURRENT_DATA: "indTradePlan/getCurrentData",
 
     BASE_ENT_GET_LIST: "baseEnt?objClassCode={layer_code}&objClassSubCode={layer_subCode}&sortOrder=asc&sortBy=name",
