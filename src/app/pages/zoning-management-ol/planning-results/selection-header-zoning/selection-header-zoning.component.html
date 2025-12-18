@@ -14,24 +14,9 @@
                     <div class="export-dropdown-container">
                         <button type="button" 
                                 class="btn btn-primary export-btn" 
-                                (click)="toggleExportDropdown($event)">
+                                (click)="exportResultToFile('excel')">
                             <i class="fa fa-download"></i> Xuất báo cáo
-                            <i class="fa" [ngClass]="showExportDropdown ? 'fa-angle-up' : 'fa-angle-down'"></i>
                         </button>
-                        <div class="export-dropdown-menu" *ngIf="showExportDropdown">
-                            <button type="button" class="export-dropdown-item" (click)="exportResultToFile('excel')">
-                                <i class="fa fa-file-excel-o text-success"></i>
-                                <span>Excel</span>
-                            </button>
-                            <button type="button" class="export-dropdown-item" (click)="exportResultToFile('docx')">
-                                <i class="fa fa-file-word-o text-primary"></i>
-                                <span>DOCX</span>
-                            </button>
-                            <button type="button" class="export-dropdown-item" (click)="exportResultToFile('pdf')">
-                                <i class="fa fa-file-pdf-o text-danger"></i>
-                                <span>PDF</span>
-                            </button>
-                        </div>
                     </div>
                 </div>
             </div>
