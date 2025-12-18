@@ -1438,6 +1438,9 @@ export class MapService {
     return this.http.post(url, data, { responseType: 'blob' });
   }
 
+
+  
+
   public exportAttributeSearchDataToExcel(
     layerCode: string,
     layerSubCode: string,
@@ -1627,6 +1630,47 @@ export class MapService {
     proj4.defs(this.PROJCS_NAME, this.wkt);
     register(proj4);
   }
+  public exportResultToExcel(
+    planningCode: number,
+    layersCode: LayerEditorModel[]
+  ) {
+    const data = {
+      planningCode: planningCode,
+      objClasses: layersCode,
+    };
 
+    const url = this.ITP_API_URL.concat(
+      LayerConstant.LAYER_SEARCH_SPATIAL_ZONING_EXPORT_RESULT_EXCEL
+    );
+    return this.http.post(url, data, { responseType: 'blob' });
+  }
+  public exportResultToDocx(
+    planningCode: number,
+    layersCode: LayerEditorModel[]
+  ) {
+    const data = {
+      planningCode: planningCode,
+      objClasses: layersCode,
+    };
+
+    const url = this.ITP_API_URL.concat(
+      LayerConstant.LAYER_SEARCH_SPATIAL_ZONING_EXPORT_RESULT_DOC
+    );
+    return this.http.post(url, data, { responseType: 'blob' });
+  }
+  public exportResultToPDF(
+    planningCode: number,
+    layersCode: LayerEditorModel[]
+  ) {
+    const data = {
+      planningCode: planningCode,
+      objClasses: layersCode,
+    };
+
+    const url = this.ITP_API_URL.concat(
+      LayerConstant.LAYER_SEARCH_SPATIAL_ZONING_EXPORT_RESULT_PDF
+    );
+    return this.http.post(url, data, { responseType: 'blob' });
+  }
   //#endregion
 }
