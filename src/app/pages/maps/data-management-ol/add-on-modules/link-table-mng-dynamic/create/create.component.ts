@@ -22,10 +22,10 @@ import { AuthService } from '@core/services/auth/auth.service';
 import { AutoFormProcess } from '@core/lib/auto-form-process';
 import { BasicService } from '@app/core/services/basic/basic.service';
 import { FuncModuleCode } from '@app/shared/enums/func-module-code.enum';
-import { AutoFormProcessDynamic } from '@app/core/lib/auto-form-process-dynamic';
 import { DynamicByAreaService } from '@app/core/services/dynamic/dynamic-by-area.service';
 import { ModelType } from '@app/shared/enums/model-type.enum';
 import { ModalSize } from '@app/shared/enums/modal-size.enum';
+import { ObjectFieldShowType } from '@app/shared/enums/object-field-show-type.enum';
 
 @Component({
   selector: 'create-modal',
@@ -102,9 +102,7 @@ export class CreateComponent implements OnInit {
       this._returnData
     );
     if (requirementData.isValid) {
-      const data = AutoFormProcessDynamic.ProcessingDataToObject(
-        this._returnData
-      );
+      const data = AutoFormProcess.ProcessingDataToObject(this._returnData);
 
       const items = Object.entries(this._returnData);
       for (const item of items) {
@@ -121,8 +119,8 @@ export class CreateComponent implements OnInit {
         }
       }
 
-      data[this.parent.parentLayer.code + 'Id'] = this.parent.parentData.Id;
-      data[this.parent.parentLayer.code + 'Code'] = this.parent.parentData.Code;
+      data[this.parent.parentLayer.code + 'Id'] = this.parent.parentData.id;
+      data[this.parent.parentLayer.code + 'Code'] = this.parent.parentData.code;
 
       if (this.isCreateModal) {
         this._create(data);
@@ -130,7 +128,11 @@ export class CreateComponent implements OnInit {
         this._update(this.updateDataId, data);
       }
     } else {
-      AutoFormProcess.showFieldErrors(requirementData, this._toastrService, this._translateService);
+      AutoFormProcess.showFieldErrors(
+        requirementData,
+        this._toastrService,
+        this._translateService
+      );
     }
   }
 
@@ -156,7 +158,7 @@ export class CreateComponent implements OnInit {
       .subscribe(
         (rs) => {
           let result = rs as ApiReturnModel;
-          if (result.code == 0) {
+          if (result.code === 0) {
             let data = result.data as LayerListModel[];
             for (let oc of data) {
               if (oc.code.toLowerCase() === layerCode.toLowerCase()) {
@@ -197,9 +199,16 @@ export class CreateComponent implements OnInit {
       .subscribe(
         (rs) => {
           let result = rs as ApiReturnModel;
-          if (result.code == 0) {
+          if (result.code === 0) {
             this.childFields = result.data as LayerFieldsModel[];
-            this.formatObjectData();
+            this.childFields = this.childFields.filter(
+              (field) =>
+                field?.[
+                  this.isCreateModal
+                    ? ObjectFieldShowType.Create
+                    : ObjectFieldShowType.Update
+                ]
+            );
             this.openModal();
             this.filterNotInputFields();
           } else {
@@ -229,7 +238,7 @@ export class CreateComponent implements OnInit {
       .subscribe(
         (rs) => {
           let result = rs as ApiReturnModel;
-          if (result.code == 0) {
+          if (result.code === 0) {
             this._toastrService.success(
               this._translateService.instant('global_create_success')
             );
@@ -263,7 +272,7 @@ export class CreateComponent implements OnInit {
       .subscribe(
         (rs) => {
           let result = rs as ApiReturnModel;
-          if (result.code == 0) {
+          if (result.code === 0) {
             this._toastrService.success(
               this._translateService.instant('global_update_success')
             );
@@ -287,7 +296,7 @@ export class CreateComponent implements OnInit {
   open(childLayer: LayerListModel, actionType: string, data: any, parent: any) {
     this.parent = parent;
 
-    const parentCode = parent.parentData?.Code;
+    const parentCode = parent.parentData?.code;
     const parentLayer = parent.parentLayer;
 
     //reset data
@@ -331,13 +340,13 @@ export class CreateComponent implements OnInit {
   }
 
   checkActionType(actionType) {
-    if (actionType == 'create') {
+    if (actionType === 'create') {
       this.isCreateModal = true;
       this.showingData = null;
     }
-    if (actionType == 'update') {
+    if (actionType === 'update') {
       this.isCreateModal = false;
-      if (this.showingData) this.updateDataId = this.showingData?.Id;
+      if (this.showingData) this.updateDataId = this.showingData?.id;
     }
     this._getCurrentObjClass(
       this.childLayer.code,
@@ -352,19 +361,11 @@ export class CreateComponent implements OnInit {
   }
 
   filterNotInputFields() {
-    this._returnData = AutoFormProcessDynamic.FormatToShowing(
+    this._returnData = AutoFormProcess.FormatToShowing(
       this.showingData,
       this.isCreateModal,
       this.childFields as any,
       []
-    );
-  }
-
-  formatObjectData() {
-    if (!this.showingData) return;
-    this._basicService.convertViewDataToEditData(
-      this.showingData,
-      this.childFields
     );
   }
 
