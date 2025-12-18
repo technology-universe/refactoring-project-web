@@ -22,7 +22,6 @@ import { AuthService } from '@core/services/auth/auth.service';
 import { AutoFormProcess } from '@core/lib/auto-form-process';
 import { BasicService } from '@app/core/services/basic/basic.service';
 import { FuncModuleCode } from '@app/shared/enums/func-module-code.enum';
-import { AutoFormProcessDynamic } from '@app/core/lib/auto-form-process-dynamic';
 import { DynamicByAreaService } from '@app/core/services/dynamic/dynamic-by-area.service';
 import { ModelType } from '@app/shared/enums/model-type.enum';
 import { ModalSize } from '@app/shared/enums/modal-size.enum';
@@ -103,9 +102,7 @@ export class CreateComponent implements OnInit {
       this._returnData
     );
     if (requirementData.isValid) {
-      const data = AutoFormProcessDynamic.ProcessingDataToObject(
-        this._returnData
-      );
+      const data = AutoFormProcess.ProcessingDataToObject(this._returnData);
 
       const items = Object.entries(this._returnData);
       for (const item of items) {
