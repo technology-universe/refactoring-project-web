@@ -26,6 +26,7 @@ import { AutoFormProcessDynamic } from '@app/core/lib/auto-form-process-dynamic'
 import { DynamicByAreaService } from '@app/core/services/dynamic/dynamic-by-area.service';
 import { ModelType } from '@app/shared/enums/model-type.enum';
 import { ModalSize } from '@app/shared/enums/modal-size.enum';
+import { ObjectFieldShowType } from '@app/shared/enums/object-field-show-type.enum';
 
 @Component({
   selector: 'create-modal',
@@ -130,7 +131,11 @@ export class CreateComponent implements OnInit {
         this._update(this.updateDataId, data);
       }
     } else {
-      AutoFormProcess.showFieldErrors(requirementData, this._toastrService, this._translateService);
+      AutoFormProcess.showFieldErrors(
+        requirementData,
+        this._toastrService,
+        this._translateService
+      );
     }
   }
 
@@ -156,7 +161,7 @@ export class CreateComponent implements OnInit {
       .subscribe(
         (rs) => {
           let result = rs as ApiReturnModel;
-          if (result.code == 0) {
+          if (result.code === 0) {
             let data = result.data as LayerListModel[];
             for (let oc of data) {
               if (oc.code.toLowerCase() === layerCode.toLowerCase()) {
@@ -197,8 +202,16 @@ export class CreateComponent implements OnInit {
       .subscribe(
         (rs) => {
           let result = rs as ApiReturnModel;
-          if (result.code == 0) {
+          if (result.code === 0) {
             this.childFields = result.data as LayerFieldsModel[];
+            this.childFields = this.childFields.filter(
+              (field) =>
+                field?.[
+                  this.isCreateModal
+                    ? ObjectFieldShowType.Create
+                    : ObjectFieldShowType.Update
+                ]
+            );
             this.formatObjectData();
             this.openModal();
             this.filterNotInputFields();
@@ -229,7 +242,7 @@ export class CreateComponent implements OnInit {
       .subscribe(
         (rs) => {
           let result = rs as ApiReturnModel;
-          if (result.code == 0) {
+          if (result.code === 0) {
             this._toastrService.success(
               this._translateService.instant('global_create_success')
             );
@@ -263,7 +276,7 @@ export class CreateComponent implements OnInit {
       .subscribe(
         (rs) => {
           let result = rs as ApiReturnModel;
-          if (result.code == 0) {
+          if (result.code === 0) {
             this._toastrService.success(
               this._translateService.instant('global_update_success')
             );
@@ -331,11 +344,11 @@ export class CreateComponent implements OnInit {
   }
 
   checkActionType(actionType) {
-    if (actionType == 'create') {
+    if (actionType === 'create') {
       this.isCreateModal = true;
       this.showingData = null;
     }
-    if (actionType == 'update') {
+    if (actionType === 'update') {
       this.isCreateModal = false;
       if (this.showingData) this.updateDataId = this.showingData?.id;
     }

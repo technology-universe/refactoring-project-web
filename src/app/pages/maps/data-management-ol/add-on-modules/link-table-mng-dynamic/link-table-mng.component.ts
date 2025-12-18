@@ -32,6 +32,7 @@ import { FilesUploadModelV2 } from '@app/reused/shared/models/reused.model';
 import { FileUploadModalComponent } from '@app/reused/file-upload-modal/file-upload-modal.component';
 import { ExportResultModalComponent } from '../../shared/components/export-result-modal/export-result-modal.component';
 import * as XLSX from 'xlsx';
+import { ObjectFieldShowType } from '@app/shared/enums/object-field-show-type.enum';
 
 @Component({
   selector: 'link-table-mng-dynamic',
@@ -230,8 +231,10 @@ export class LinkTableMngDynamicComponent implements OnInit {
       .subscribe(
         (rs) => {
           let result = rs as ApiReturnModel;
-          if (result.code == 0) {
-            this.childFields = result.data;
+          if (result.code === 0) {
+            this.childFields = result.data.filter(
+              (field) => field?.[ObjectFieldShowType.List]
+            );
             // this.customChildField();
           } else {
             if (!this._authService.checkInvalidResponse(result))
@@ -267,7 +270,7 @@ export class LinkTableMngDynamicComponent implements OnInit {
       .subscribe(
         (rs) => {
           let result = rs as ApiReturnModel;
-          if (result.code == 0) {
+          if (result.code === 0) {
             this.showingData = result.data;
           } else {
             if (!this._authService.checkInvalidResponse(result))
@@ -296,7 +299,7 @@ export class LinkTableMngDynamicComponent implements OnInit {
       .subscribe(
         (rs) => {
           let result = rs as ApiReturnModel;
-          if (result.code == 0) {
+          if (result.code === 0) {
             this._toastrService.success(
               this._translateService.instant('global_delete_success')
             );
