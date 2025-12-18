@@ -209,7 +209,6 @@ export class CreateComponent implements OnInit {
                     : ObjectFieldShowType.Update
                 ]
             );
-            this.formatObjectData();
             this.openModal();
             this.filterNotInputFields();
           } else {
@@ -367,14 +366,6 @@ export class CreateComponent implements OnInit {
       this.isCreateModal,
       this.childFields as any,
       []
-    );
-  }
-
-  formatObjectData() {
-    if (!this.showingData) return;
-    this._basicService.convertViewDataToEditData(
-      this.showingData,
-      this.childFields
     );
   }
 
