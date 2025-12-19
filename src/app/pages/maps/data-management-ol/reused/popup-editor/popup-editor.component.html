@@ -175,6 +175,8 @@
                           type="text"
                           class="form-control mb-2"
                           [mask]="'separator'"
+                          [thousandSeparator]="'.'"
+                          [decimalMarker]="','"
                         />
                         <input
                           *ngIf="item.value.componentUi == 'Calendar(Date)'"
@@ -474,6 +476,8 @@
                         type="text"
                         class="form-control mb-2"
                         [mask]="'separator'"
+                        [thousandSeparator]="'.'"
+                        [decimalMarker]="','"
                       />
                       <input
                         *ngIf="item.value.componentUi == 'Calendar(Date)'"
@@ -763,11 +767,7 @@
                         (ngModelChange)="updateValue(item, $event)"
                         type="text"
                         class="form-control mb-2"
-                        [mask]="
-                          ['int', 'long'].includes(item.value.type)
-                            ? 'separator'
-                            : 'separator.2'
-                        "
+                        [mask]="'separator'"
                         [thousandSeparator]="'.'"
                         [decimalMarker]="','"
                       />
