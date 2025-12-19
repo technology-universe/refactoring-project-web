@@ -23,6 +23,8 @@ import { PetrolService } from '@app/pages/zoning-management-ol/shared/services/p
 import { SupermarketService } from '@app/pages/zoning-management-ol/shared/services/supermarket.service';
 import { TradeSectorService } from '@app/pages/zoning-management-ol/shared/services/trade-sector.service';
 import { MapService } from '@app/core/map/services/map.service';
+import { Basic } from '@core/lib/basic';
+import { saveAs } from 'file-saver';
 
 @Component({
   selector: 'selection-header-zoning',
@@ -48,7 +50,8 @@ export class SelectionHeaderZoningComponent implements OnInit {
   listPlanning: any[] = [];
   listStatistical: any[] = [];
   statisticType: number = 1;
-
+  // THÊM BIẾN NÀY
+  showExportDropdown = false;
   constructor(
     public authService: AuthService,
     readonly mapService: MapService,
@@ -77,6 +80,11 @@ export class SelectionHeaderZoningComponent implements OnInit {
     this.getPlanningList("stageCode", "asc", "");
   }
 
+  // THÊM METHOD NÀY
+  toggleExportDropdown(event: Event): void {
+    event.stopPropagation();
+    this.showExportDropdown = !this.showExportDropdown;
+  }
   //#region main func
   getStageList() {
     try {
@@ -266,4 +274,47 @@ export class SelectionHeaderZoningComponent implements OnInit {
     this.statisticType = $event.data.code;
   }
   //#endregion
+
+  exportResultToFile(type: 'excel' | 'docx' | 'pdf') {
+    let layerObjClass = new LayerEditorModel();
+    layerObjClass.code = this.selectionLayer.code;
+    layerObjClass.name = this.selectionLayer.name;
+    layerObjClass.subCode = this.selectionLayer.subCode
+    switch(type){
+      case 'excel':
+        this.mapService.exportResultToExcel(this.selectionPlanning.code, [layerObjClass]).subscribe(
+            (rs) => {
+              Basic.exportExcel(rs, layerObjClass.code);
+            },
+            (error) => {
+              this.toast.error(error.message);
+            }
+          );
+        break;
+      case 'docx':
+        this.mapService.exportResultToDocx(this.selectionPlanning.code, [layerObjClass]).subscribe(
+            (rs) => {
+              const date = new Date().getTime();
+              const fileName = layerObjClass.code + '_' + date + '.docx';
+              saveAs(rs, fileName);
+            },
+            (error) => {
+              this.toast.error(error.message);
+            }
+          );
+        break;
+      case 'pdf':
+        this.mapService.exportResultToPDF(this.selectionPlanning.code, [layerObjClass]).subscribe(
+            (rs) => {
+              const date = new Date().getTime();
+              const fileName = layerObjClass.code + '_' + date +'.pdf';
+              saveAs(rs, fileName);
+            },
+            (error) => {
+              this.toast.error(error.message);
+            }
+          );
+        break;
+    }
+  }
 }
