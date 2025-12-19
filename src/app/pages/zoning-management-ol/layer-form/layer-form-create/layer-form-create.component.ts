@@ -451,7 +451,7 @@ export class LayerFormCreateComponent implements OnInit {
       this.toast.error(this.translate.instant('file-download-invalid'))
     }
     else {
-      window.open(this.form.controls["AttachedFile"].value)
+      window.open(this.form.controls["AttachedFile"].value + '?token=' + this.authService.token, '_blank');
     }
   }
 

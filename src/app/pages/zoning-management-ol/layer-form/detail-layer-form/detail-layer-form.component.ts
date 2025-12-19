@@ -258,7 +258,7 @@ export class DetailLayerFormComponent implements OnInit {
             this.toast.error(this.translate.instant('file-download-invalid'));
         }
         else {
-            window.open(this.dataDetail.attachedFile);
+            window.open(this.dataDetail.attachedFile + '?token=' + this.authService.token, '_blank');
         }
     }
     //#endregion get data & exec event
