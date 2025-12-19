@@ -25,6 +25,7 @@ import { TradeSectorService } from '@app/pages/zoning-management-ol/shared/servi
 import { MapService } from '@app/core/map/services/map.service';
 import { Basic } from '@core/lib/basic';
 import { saveAs } from 'file-saver';
+import { BaseService } from '../../shared/services/base.service';
 
 @Component({
   selector: 'selection-header-zoning',
@@ -71,7 +72,8 @@ export class SelectionHeaderZoningComponent implements OnInit {
     private miningMineralService: MiningMineralService,
     private petrolService: PetrolService,
     private supermarketService: SupermarketService,
-    private tradeSectorService: TradeSectorService) {
+    private tradeSectorService: TradeSectorService,
+    private baseService: BaseService) {
   }
 
   ngOnInit(): void {
@@ -251,7 +253,8 @@ export class SelectionHeaderZoningComponent implements OnInit {
           service = this.mechMetalService;
           break;
         default:
-          service = this.marketService;
+          this.baseService.objClassCode = this.selectionLayer.code;
+          service = this.baseService;
           break;
       }
       this.listPlanning = [];
