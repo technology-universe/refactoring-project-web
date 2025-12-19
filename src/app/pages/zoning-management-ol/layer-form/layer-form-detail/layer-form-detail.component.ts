@@ -32,6 +32,9 @@ import { ObjClassModel } from '@app/core/services/permission/models/permission.m
 import { PermissionType } from '@app/core/services/permission/enums/permission.enum';
 import { UserPermissionService } from '@app/core/services/permission/services/user-permission.service';
 import { PopupConfig } from '@app/pages/zoning-management-ol/reused/popup-data/poup-data.config';
+import { BaseService } from '../../shared/services/base.service';
+import { BasicService } from '@app/core/services/basic/basic.service';
+import { ObjectFieldShowType } from '@app/shared/enums/object-field-show-type.enum';
 
 @Component({
   selector: 'layer-form-detail',
@@ -114,7 +117,9 @@ export class LayerFormDetailComponent implements OnInit {
     private tradeSectorDetailService: TradeSectorDetailService,
     private layerListService: LayerListService,
     private layerFormService: LayerFormService,
-    private userPermService: UserPermissionService
+    private userPermService: UserPermissionService,
+    private baseService: BaseService,
+    private basicServce: BasicService
   ) {
     this.activatedRoute.queryParams.subscribe(data => {
       this.page = data.page ? parseInt(data.page) : 1;
@@ -321,10 +326,14 @@ export class LayerFormDetailComponent implements OnInit {
           this.layerFields = result.data as LayerFieldsModel[];
           this.layerFields = result.data.filter(item => item.allowShare === 1);
           for (let i = 0; i < this.layerFields.length; i++) {
-            for (let j = 0; j < this._listShow.length; j++) {
-              if (layerCode.toLowerCase() == this._listShow[j].layer.toLowerCase() && this.layerFields[i].code.toLowerCase() == this._listShow[j].col.toLowerCase()) {
-                this.listHeader.push(this.layerFields[i]);
+            if (this._listShow.some(item => layerCode.toLowerCase() === item.layer.toLowerCase())) {
+              for (let j = 0; j < this._listShow.length; j++) {
+                if (layerCode.toLowerCase() == this._listShow[j].layer.toLowerCase() && this.layerFields[i].code.toLowerCase() == this._listShow[j].col.toLowerCase()) {
+                  this.listHeader.push(this.layerFields[i]);
+                }
               }
+            } else {
+              this.listHeader = this.layerFields.filter(field => field?.[ObjectFieldShowType.List]);
             }
           }
           for (let i = 0; i < this.listHeader.length; i++) {
@@ -597,7 +606,15 @@ export class LayerFormDetailComponent implements OnInit {
         this.titleUpdate = this.translate.instant('zoning-management-chemistry-explosives-det-update');
         break;
       default:
-        break;
+          const objClassName = this.basicServce.getObjClassNameByCode(layerCode);
+          this.baseService.objClassCode = layerCode;
+          this.title = objClassName;
+          this.titleDetail = this.translate.instant('global_detail');
+          this.titleCreate = this.translate.instant('global_create');
+          this.titleUpdate = this.translate.instant('global_update');
+          this.services = this.baseService;
+          this.objType = '';
+          break;
     }
   }
   //#endregion
