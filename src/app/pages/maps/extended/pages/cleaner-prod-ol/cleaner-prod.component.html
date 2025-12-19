@@ -3,7 +3,7 @@
         <h3 class="page-title text-uppercase">
             <button class="btn btn-exit" title="{{'global_back' | translate}}" (click)="back()"><em
                     class="mdi mdi-keyboard-backspace"></em></button>
-            {{'extended-management-menu_cleaner_prod' | translate}}
+            {{ basicService.getObjClassNameByCode(extendedCode) }}
         </h3>
         <nav class="breadcrumb-nav" aria-label="breadcrumb">
             <ol class="breadcrumb">
@@ -13,8 +13,8 @@
                         routerLink="/data-management/extended">{{"sidebar-menu-data_management_extended" |
                         translate}}</a></li>
                 <li class="breadcrumb-item active breadcrumb-overflow"
-                    title="{{'extended-management-menu_cleaner_prod' | translate}}" aria-current="page">
-                    {{'extended-management-menu_cleaner_prod' | translate}}</li>
+                    title="{{ basicService.getObjClassNameByCode(extendedCode) }}" aria-current="page">
+                    {{ basicService.getObjClassNameByCode(extendedCode) }}</li>
             </ol>
         </nav>
     </div>
@@ -79,7 +79,7 @@
                             <button class="btn btn-primary" *ngIf="checkPermission(currentLayer, _permissionCreateType)"
                                 (click)="create()"><em class="mdi mdi-plus"></em>
                                 {{"global_create" | translate}}</button>
-                                <app-import-extended [objClassCode]="layerCode" [moduleUrl]="environment.ITD_API_URL" (onImportComplete)="loadData(layerCode, layerSubCode, searchKey, code)" [searchKey] = "searchKey"></app-import-extended>
+                                <app-import-extended [objClassCode]="extendedCode" [moduleUrl]="environment.ITD_API_URL" (onImportComplete)="loadData(extendedCode, layerSubCode, searchKey, code)" [searchKey] = "searchKey"></app-import-extended>
                         </div>
                     </div>
                 </div>

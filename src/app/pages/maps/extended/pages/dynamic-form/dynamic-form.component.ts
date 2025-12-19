@@ -495,7 +495,7 @@ export class DynamicFormComponent implements OnInit {
   }
 
   getObjClass() {
-    const result = this._basicService.listObjClass?.find(
+    const result = BasicService.listObjClass?.find(
       (objClass) =>
         objClass.code ===
         (this.dynamicParentObjClassCode ?? this.dynamicObjClassCode)
@@ -504,7 +504,7 @@ export class DynamicFormComponent implements OnInit {
   }
 
   getChildrenObjClass() {
-    const result = this._basicService.listObjClass?.filter(
+    const result = BasicService.listObjClass?.filter(
       (objClass) =>
         objClass.code ===
         (this.dynamicObjClassCode ?? this.dynamicParentObjClassCode)

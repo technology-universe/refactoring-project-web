@@ -2,13 +2,13 @@
     <div class="page-header">
         <h3 class="page-title text-uppercase">
             <button class="btn btn-exit" title="{{'global_back' | translate}}" (click)="back()"><em class="mdi mdi-keyboard-backspace"></em></button>
-            {{'extended-management-menu_supported_foreign' | translate}}
+            {{ basicService.getObjClassNameByCode(extendedCode) }}
         </h3>
         <nav class="breadcrumb-nav" aria-label="breadcrumb">
             <ol class="breadcrumb">
                 <li class="breadcrumb-item"><a href="javascript:;" class="cursor-disabled">{{"sidebar-menu-data_management" | translate}}</a></li>
                 <li class="breadcrumb-item" aria-current="page"><a routerLink="/data-management/extended">{{"sidebar-menu-data_management_extended" | translate}}</a></li>
-                <li class="breadcrumb-item active breadcrumb-overflow" title="{{'extended-management-menu_supported_foreign' | translate}}" aria-current="page">{{'extended-management-menu_supported_foreign' | translate}}</li>
+                <li class="breadcrumb-item active breadcrumb-overflow" title="{{ basicService.getObjClassNameByCode(extendedCode) }}" aria-current="page">{{ basicService.getObjClassNameByCode(extendedCode) }}</li>
             </ol>
         </nav>
     </div>

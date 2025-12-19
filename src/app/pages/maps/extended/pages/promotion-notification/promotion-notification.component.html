@@ -8,7 +8,7 @@
       >
         <em class="mdi mdi-keyboard-backspace"></em>
       </button>
-      {{ 'extended-management-menu_promotion_notification' | translate }}
+      {{ basicService.getObjClassNameByCode(extendedCode) }}
     </h3>
     <nav class="breadcrumb-nav" aria-label="breadcrumb">
       <ol class="breadcrumb">
@@ -24,12 +24,10 @@
         </li>
         <li
           class="breadcrumb-item active breadcrumb-overflow"
-          title="{{
-            'extended-management-menu_promotion_notification' | translate
-          }}"
+          title="{{ basicService.getObjClassNameByCode(extendedCode) }}"
           aria-current="page"
         >
-          {{ 'extended-management-menu_promotion_notification' | translate }}
+          {{ basicService.getObjClassNameByCode(extendedCode) }}
         </li>
       </ol>
     </nav>

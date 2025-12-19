@@ -147,7 +147,7 @@ export class DetailComponent implements OnInit {
   }
 
   getObjClassName() {
-    const objClass = this._basicService?.listObjClass?.find(
+    const objClass = BasicService.listObjClass?.find(
       (item) => item.code === this.dynamicObjClassCode
     );
     return objClass?.name;

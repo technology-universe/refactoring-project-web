@@ -35,7 +35,7 @@ export class DetailComponent implements OnInit, OnDestroy {
     private toast: ToastrService,
     private layerListService: LayerListService,
     private translate: TranslateService,
-    private basicService: BasicService,
+    public basicService: BasicService,
     private userPermService: UserPermissionService,
     private extendedDataService: ExtendedDataService) {
     this.activatedRoute.paramMap.subscribe(params => {
@@ -52,7 +52,7 @@ export class DetailComponent implements OnInit, OnDestroy {
   public subTitle: string;
   public modalType: string;
 
-  public layerCode: string = "CleanerProdEnt";
+  public extendedCode: string = "CleanerProdEnt";
   public layerSubCode: string = "";
   public enterpriseCode: string = "";
   public enterpriseInfo: any = {};
@@ -96,9 +96,9 @@ export class DetailComponent implements OnInit, OnDestroy {
   private getDetail(enterpriseCode: string) {
     this.getDetail$ = zip(
       this.activatedRoute.queryParams,
-      this.extMgntService.getExtendLayerByCode(this.layerCode, this.layerSubCode, enterpriseCode,"",""),
-      this.layerListService.getLayerFields(this.layerCode, this.layerSubCode),
-      this.extMgntService.getListEnterprisesGroupCode(this.layerCode, this.layerSubCode, "", enterpriseCode)
+      this.extMgntService.getExtendLayerByCode(this.extendedCode, this.layerSubCode, enterpriseCode,"",""),
+      this.layerListService.getLayerFields(this.extendedCode, this.layerSubCode),
+      this.extMgntService.getListEnterprisesGroupCode(this.extendedCode, this.layerSubCode, "", enterpriseCode)
     ).subscribe(values => {
       const listEvalType: any = [];
       const dictExtendInfoData: any = {};
@@ -147,7 +147,7 @@ export class DetailComponent implements OnInit, OnDestroy {
     });
   }
   back() {
-    this.basicService.backToPreviousPage(`data-management/extended/${this.layerCode}`);
+    this.basicService.backToPreviousPage(`data-management/extended/${this.extendedCode}`);
   }
   //#region Function UI
   onSelectTime($event) {
@@ -167,11 +167,11 @@ export class DetailComponent implements OnInit, OnDestroy {
     }
   }
   createLink() {
-    this.router.navigate([`data-management/extended/${this.layerCode}/createByCode/${this.enterpriseCode}`]);
+    this.router.navigate([`data-management/extended/${this.extendedCode}/createByCode/${this.enterpriseCode}`]);
   }
   updateLink() {
     if(this.listEvalType.length == 0) return;
-    this.router.navigate([`data-management/extended/${this.layerCode}/update/${this.curId}`]);
+    this.router.navigate([`data-management/extended/${this.extendedCode}/update/${this.curId}`]);
   }
   deleteLink() {
     if(this.listEvalType.length == 0) return;
@@ -182,13 +182,13 @@ export class DetailComponent implements OnInit, OnDestroy {
   }
   submit(event) {
     this.deleteModal.close();
-    this.extMgntService.deleteData(this.layerCode, this.layerSubCode, event).subscribe(rs => {
+    this.extMgntService.deleteData(this.extendedCode, this.layerSubCode, event).subscribe(rs => {
       let result = rs as ApiReturnModel;
       if (result.code == 0) {
         this.toast.success(this.translate.instant('extended-management-delete-success'));
         this.curEvalType = "";
-        this.getListData(this.layerCode, this.layerSubCode, "", this.enterpriseCode);
-        this.getExtendLayerByCode(this.layerCode, this.layerSubCode, this.enterpriseCode,"","");
+        this.getListData(this.extendedCode, this.layerSubCode, "", this.enterpriseCode);
+        this.getExtendLayerByCode(this.extendedCode, this.layerSubCode, this.enterpriseCode,"","");
       } else {
         if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
       }
@@ -240,7 +240,7 @@ export class DetailComponent implements OnInit, OnDestroy {
         for (let item of result.data) {
           this.listEvalType.push({ id: item.id, name: item.evaluationType?.name || this.curEvalTypeDefault });
           this.dictExtendInfoData[`${item.id}`] = item;
-          this.getLayerFields(this.layerCode, this.layerSubCode, true);
+          this.getLayerFields(this.extendedCode, this.layerSubCode, true);
         }
       } else {
         if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
@@ -371,7 +371,7 @@ export class DetailComponent implements OnInit, OnDestroy {
     return returnData;
   }
   loadObjClassData(){
-    this.extendedDataService.getExtendedObjClassByCode(this.layerCode).subscribe(rs => {
+    this.extendedDataService.getExtendedObjClassByCode(this.extendedCode).subscribe(rs => {
       let result = rs as ApiReturnModel;
       if (result.code == 0) {
         this.currentLayer = result.data[0] as LayerListModel;

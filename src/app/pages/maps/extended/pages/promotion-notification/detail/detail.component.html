@@ -23,14 +23,10 @@
         </li>
         <li
           class="breadcrumb-item breadcrumb-overflow"
-          title="{{
-            'extended-management-menu_promotion_notification' | translate
-          }}"
+          title="{{ basicService.getObjClassNameByCode(extendedCode) }}"
           aria-current="page"
         >
-          <a routerLink="/data-management/extended/{{ extendedCode }}">{{
-            'extended-management-menu_promotion_notification' | translate
-          }}</a>
+          <a routerLink="/data-management/extended/{{ extendedCode }}">{{ basicService.getObjClassNameByCode(extendedCode) }}</a>
         </li>
         <li class="breadcrumb-item active" aria-current="page">
           {{ 'global_detail' | translate }}
@@ -51,9 +47,7 @@
               <div class="row align-items-center">
                 <div class="col-4">
                   <label class="title"
-                    >{{
-                      'extended-management-fairs_evt_code' | translate
-                    }}:</label
+                    >{{ basicService.getObjClassNameByCode(extendedCode) }}:</label
                   >
                 </div>
                 <div class="col-8 pl-3">

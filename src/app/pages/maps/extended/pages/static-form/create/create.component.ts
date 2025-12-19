@@ -36,7 +36,7 @@ export class CreateComponent implements OnInit {
   //#region Variable
 
   get objClass() {
-    return this._basicService?.listObjClass?.find(
+    return BasicService.listObjClass?.find(
       (objClass) => objClass.code === this.objClassCode
     );
   }

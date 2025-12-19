@@ -38,7 +38,7 @@ export class StaticFormComponent implements OnInit {
   //#region Variable
 
   get objClass(): any {
-    return this._basicService?.listObjClass?.find(
+    return BasicService.listObjClass?.find(
       (objClass) => objClass.code === this.objClassCode
     );
   }

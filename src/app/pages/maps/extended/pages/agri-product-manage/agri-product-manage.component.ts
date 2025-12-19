@@ -82,7 +82,7 @@ export class AgrialProductManageComponent implements OnInit {
     private _activatedRoute: ActivatedRoute,
     private _userPermService: UserPermissionService,
     private _toastService: ToastrService,
-    private _basicService: BasicService,
+    public basicService: BasicService,
     private _translateService: TranslateService
   ) {
     this._activatedRoute.params.subscribe((data) => {
@@ -314,7 +314,7 @@ export class AgrialProductManageComponent implements OnInit {
   }
 
   changeUrl() {
-    this._basicService.setParamsURL({
+    this.basicService.setParamsURL({
       page: this.page,
       sort: this.sort,
       sortBy: this.sortBy,

@@ -7,7 +7,7 @@
           <ol class="breadcrumb">
             <li class="breadcrumb-item"><a href="javascript:;" class="cursor-disabled">{{"sidebar-menu-data_management" | translate}}</a></li>
                 <li class="breadcrumb-item" aria-current="page"><a routerLink="/data-management/extended">{{"sidebar-menu-data_management_extended" | translate}}</a></li>
-                <li class="breadcrumb-item breadcrumb-overflow" title="{{'extended-management-menu_agri_ind_facility-manage_fund' | translate}}" aria-current="page"><a routerLink="/data-management/extended/{{extendedCode}}">{{'extended-management-menu_agri_ind_facility-manage_fund' | translate}}</a></li>
+                <li class="breadcrumb-item breadcrumb-overflow" title="{{ basicService.getObjClassNameByCode(extendedCode) }}" aria-current="page"><a routerLink="/data-management/extended/{{extendedCode}}">{{ basicService.getObjClassNameByCode(extendedCode) }}</a></li>
                 <li class="breadcrumb-item active" *ngIf="isCreatePage" aria-current="page">{{"global_create" | translate}}</li>
                 <li class="breadcrumb-item active" *ngIf="!isCreatePage" aria-current="page">{{"global_edit" | translate}}</li>
           </ol>
@@ -18,8 +18,8 @@
         <div class="card-body">
             <div class="detail-page">
                 <div class="title">
-                    <span *ngIf="isCreatePage">{{'global_create' | translate}} {{'extended-management-menu_agri_ind_facility-manage_fund' | translate}}</span>
-                    <span *ngIf="!isCreatePage">{{'global_edit' | translate}} {{'extended-management-menu_agri_ind_facility-manage_fund' | translate}}</span>
+                    <span *ngIf="isCreatePage">{{'global_create' | translate}} {{ basicService.getObjClassNameByCode(extendedCode) }}</span>
+                    <span *ngIf="!isCreatePage">{{'global_edit' | translate}} {{ basicService.getObjClassNameByCode(extendedCode) }}</span>
                 </div> 
                 <div class="pr-5 pl-5">
                     <perfect-scrollbar class="scrollView" style="height: calc(100vh - 14rem);" [config]="scrollbarConfig">

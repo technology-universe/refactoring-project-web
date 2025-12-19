@@ -7,7 +7,7 @@
           <ol class="breadcrumb">
             <li class="breadcrumb-item"><a href="javascript:;" class="cursor-disabled">{{"sidebar-menu-data_management" | translate}}</a></li>
                 <li class="breadcrumb-item" aria-current="page"><a routerLink="/data-management/extended">{{"sidebar-menu-data_management_extended" | translate}}</a></li>
-                <li class="breadcrumb-item breadcrumb-overflow" title="{{'ent-management-ent_of_industrial_cluster_title' | translate}}" aria-current="page"><a routerLink="/data-management/extended/{{extendedCode}}">{{'ent-management-ent_of_industrial_cluster_title' | translate}}</a></li>
+                <li class="breadcrumb-item breadcrumb-overflow" title="{{ basicService.getObjClassNameByCode(extendedCode) }}" aria-current="page"><a routerLink="/data-management/extended/{{extendedCode}}">{{ basicService.getObjClassNameByCode(extendedCode) }}</a></li>
                 <li class="breadcrumb-item active" aria-current="page">{{"global_detail" | translate}}</li>
           </ol>
         </nav>
@@ -18,7 +18,7 @@
                 <div class="row" *ngIf="currentObjFields">
                     <div class="col-9 pl-2 pr-2">    
                         <div class="group-infor">
-                            <label class="group-label">{{"global-infor" | translate}} {{'ent-management-ent_of_industrial_cluster_title' | translate}}</label>
+                            <label class="group-label">{{"global-infor" | translate}} {{ basicService.getObjClassNameByCode(extendedCode) }}</label>
                             <span *ngIf="loading" class="spinner-border spinner-border-sm text-primary mt-2"></span>
                             <div class="group-content" *ngIf="!loading">
                                 <perfect-scrollbar class="scrollView" style="height: calc(100vh - 12rem);" [config]="scrollbarConfig" >

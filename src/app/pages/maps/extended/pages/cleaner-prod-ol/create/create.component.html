@@ -12,9 +12,7 @@
                         routerLink="/data-management/extended">{{"sidebar-menu-data_management_extended" |
                         translate}}</a></li>
                 <li class="breadcrumb-item"><a
-                        routerLink="/data-management/extended/CleanerProdEnt">{{'extended-management-menu_cleaner_prod'
-                        |
-                        translate}}</a></li>
+                        routerLink="/data-management/extended/CleanerProdEnt">{{ basicService.getObjClassNameByCode(selectionExtendedLayer.code) }}</a></li>
                 <li *ngIf="isCreatePage" class="breadcrumb-item active">{{'global_create' | translate}}</li>
                 <li *ngIf="!isCreatePage" class="breadcrumb-item active">{{'global_edit' | translate}}</li>
             </ol>

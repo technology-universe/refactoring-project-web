@@ -49,7 +49,7 @@ export class FormComponent implements OnInit {
     private fieldsDicService: FieldsService, private router: Router, private activatedRoute: ActivatedRoute,
     private mapService: MapService, private toast: ToastrService,
     private layerListService: LayerListService, private authService: AuthService,
-    private basicService : BasicService) {
+    public basicService : BasicService) {
     this._iscreateByCode = this.router.url.includes("/createByCode")
   }
 
