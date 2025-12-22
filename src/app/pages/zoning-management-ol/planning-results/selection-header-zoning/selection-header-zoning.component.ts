@@ -207,6 +207,9 @@ export class SelectionHeaderZoningComponent implements OnInit {
 
   //#region get planning code by stage
   getPlanningList(sortBy: string, sortOrder: string, searchKey: string,) {
+    this.listPlanning = [];
+    if (!this.selectionLayer?.code) return;
+
     try {
       let service: any;
       switch (this.selectionLayer.code) {
@@ -258,8 +261,6 @@ export class SelectionHeaderZoningComponent implements OnInit {
           break;
       }
 
-      this.listPlanning = [];
-      if (!this.selectionLayer.code) return;
       service.getList(sortBy, sortOrder, searchKey).subscribe(rs => {
         let result = rs as ApiReturnModel;
         if (result.code == 0) {
