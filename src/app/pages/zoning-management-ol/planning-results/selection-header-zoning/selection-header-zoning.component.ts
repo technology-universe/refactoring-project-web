@@ -253,11 +253,13 @@ export class SelectionHeaderZoningComponent implements OnInit {
           service = this.mechMetalService;
           break;
         default:
-          this.baseService.objClassCode = this.selectionLayer.code;
+          this.baseService.objClassCode = this.selectionLayer.code.replace("Detail", "");
           service = this.baseService;
           break;
       }
+
       this.listPlanning = [];
+      if (!this.selectionLayer.code) return;
       service.getList(sortBy, sortOrder, searchKey).subscribe(rs => {
         let result = rs as ApiReturnModel;
         if (result.code == 0) {
