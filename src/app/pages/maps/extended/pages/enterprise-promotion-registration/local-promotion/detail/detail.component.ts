@@ -56,7 +56,7 @@ export class DetailComponent implements OnInit {
     private _authService: AuthService,
     private _activatedRoute: ActivatedRoute,
     private _toastService: ToastrService,
-    private _basicService: BasicService,
+    public basicService: BasicService,
     private _userPermService: UserPermissionService,
     private _decimalPipe: DecimalPipe
   ) {
@@ -130,7 +130,7 @@ export class DetailComponent implements OnInit {
   //#region Event
 
   handleBack() {
-    this._basicService.backToPreviousPage(
+    this.basicService.backToPreviousPage(
       `${this._parentUrl}${this.extendedCode}`
     );
   }

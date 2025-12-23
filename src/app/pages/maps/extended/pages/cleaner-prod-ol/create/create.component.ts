@@ -40,7 +40,7 @@ export class CreateComponent implements OnInit {
   public layerCode: string = "CleanerProdEnt";
 
   constructor(public authService: AuthService, public layerListService: LayerListService, private toast: ToastrService,
-    private extMgntService: ExtendedManagementService, private router: Router, private activatedRoute: ActivatedRoute, public translate: TranslateService, private basicService: BasicService,
+    private extMgntService: ExtendedManagementService, private router: Router, private activatedRoute: ActivatedRoute, public translate: TranslateService, public basicService: BasicService,
     ) {
     this.activatedRoute.paramMap.subscribe(data => {
       this.codeEnt = data.get("code");

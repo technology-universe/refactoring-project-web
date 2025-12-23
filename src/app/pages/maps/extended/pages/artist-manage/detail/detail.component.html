@@ -23,11 +23,11 @@
         </li>
         <li
           class="breadcrumb-item breadcrumb-overflow"
-          title="{{ 'extended-management-menu_artist_manage' | translate }}"
+          title="{{ basicService.getObjClassNameByCode(extendedCode) }}"
           aria-current="page"
         >
           <a routerLink="/data-management/extended/{{ extendedCode }}">{{
-            'extended-management-menu_artist_manage' | translate
+            basicService.getObjClassNameByCode(extendedCode)
           }}</a>
         </li>
         <li class="breadcrumb-item active" aria-current="page">
@@ -42,7 +42,7 @@
         <div class="group-infor mt-3">
           <label class="group-label">
             {{ 'global-infor' | translate }}
-            {{ 'extended-management-info_artist_manage' | translate }}
+            {{ basicService.getObjClassNameByCode(extendedCode) }}
           </label>
           <div class="group-content">
             <ng-container *ngFor="let header of headers">

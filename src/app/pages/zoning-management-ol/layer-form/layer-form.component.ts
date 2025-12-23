@@ -33,6 +33,9 @@ import { ObjClassModel } from '@app/core/services/permission/models/permission.m
 import { PermissionType } from '@app/core/services/permission/enums/permission.enum';
 import { UserPermissionService } from '@app/core/services/permission/services/user-permission.service';
 import { PopupConfig } from '@app/pages/zoning-management-ol/reused/popup-data/poup-data.config';
+import { BaseService } from '../shared/services/base.service';
+import { BasicService } from '@app/core/services/basic/basic.service';
+import { ObjectFieldShowType } from '@app/shared/enums/object-field-show-type.enum';
 
 @Component({
     selector: 'layer-form',
@@ -98,7 +101,7 @@ export class LayerFormComponent implements OnInit {
     layerSubCode: string;
     //#endregion
 
-    constructor(public toast: ToastrService,
+    constructor(public toast: ToastrService, private basicServce: BasicService,
         public translate: TranslateService, public stageService: StageService, public activatedRoute: ActivatedRoute,
         private layerListService: LayerListService, private authService: AuthService,
         private chemistryExplosiveService: ChemistryExplosiveService, private elecEnergyService: ElecEnergyService,
@@ -108,7 +111,7 @@ export class LayerFormComponent implements OnInit {
         private marketService: MarketService, private mechMetalService: MechMetalService,
         private petrolService: PetrolService, private miningMineralService: MiningMineralService,
         private supermarketService: SupermarketService, private tradeSectorService: TradeSectorService,
-        private layerFormService: LayerFormService, private userPermService: UserPermissionService) {
+        private layerFormService: LayerFormService, private userPermService: UserPermissionService, private baseService: BaseService) {
         this.activatedRoute.queryParams.subscribe(data => {
             this.page = data.page ? parseInt(data.page) : 1;
             this.searchKey = data.searchKey ? data.searchKey : '';
@@ -384,10 +387,14 @@ export class LayerFormComponent implements OnInit {
                     this.layerFields = result.data as LayerFieldsModel[];
                     this.layerFields = result.data.filter(item => item.allowShare === 1);
                     for (let i = 0; i < this.layerFields.length; i++) {
-                        for (let j = 0; j < this._listShow.length; j++) {
-                            if (layerCode.toLowerCase() == this._listShow[j].layer.toLowerCase() && this.layerFields[i].code.toLowerCase() == this._listShow[j].col.toLowerCase()) {
-                                this.listHeader.push(this.layerFields[i]);
+                        if (this._listShow.some(item => layerCode.toLowerCase() === item.layer.toLowerCase())) {
+                            for (let j = 0; j < this._listShow.length; j++) {
+                                if (layerCode.toLowerCase() == this._listShow[j].layer.toLowerCase() && this.layerFields[i].code.toLowerCase() == this._listShow[j].col.toLowerCase()) {
+                                    this.listHeader.push(this.layerFields[i]);
+                                }
                             }
+                        } else {
+                            this.listHeader = this.layerFields.filter(field => field?.[ObjectFieldShowType.List]);
                         }
                     }
                     for (let i = 0; i < this.listHeader.length; i++) {
@@ -565,8 +572,18 @@ export class LayerFormComponent implements OnInit {
                 this.notifyDeteleSuccess = this.translate.instant('zoning-management-chemistry-explosives-delete-success');
                 this.objType = '';
                 break;
-
             default:
+                const objClassName = this.basicServce.getObjClassNameByCode(layerCode);
+                this.baseService.objClassCode = layerCode;
+                this.title = objClassName;
+                this.titleDetail = this.translate.instant('global_detail');
+                this.titleCreate = this.translate.instant('global_create');
+                this.titleUpdate = this.translate.instant('global_update');
+                this.services = this.baseService;
+                this.titleDetele = "global_delete_title";
+                this.subTitleDelete = "global_delete_subtitle";
+                this.notifyDeteleSuccess = this.translate.instant('global_delete_success');
+                this.objType = '';
                 break;
         }
     }

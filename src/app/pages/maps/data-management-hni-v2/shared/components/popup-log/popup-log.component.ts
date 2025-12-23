@@ -360,13 +360,13 @@ export class PopupLogComponent implements OnInit {
   //#region Method
 
   getObjClassByDBCode(code) {
-    return this._basicService.listObjClass?.find(
+    return BasicService.listObjClass?.find(
       (objClass) => objClass.codeOnDb === code
     );
   }
 
   getCurrentLayerForPopup(code: string, subCode: string) {
-    for (let item of this._basicService.listObjClass) {
+    for (let item of BasicService.listObjClass) {
       if (item.code === code && item.subCode === subCode) return item;
     }
   }

@@ -7,7 +7,7 @@
           <ol class="breadcrumb">
             <li class="breadcrumb-item"><a href="javascript:;" class="cursor-disabled">{{"sidebar-menu-data_management" | translate}}</a></li>
                 <li class="breadcrumb-item" aria-current="page"><a routerLink="/data-management/extended">{{"sidebar-menu-data_management_extended" | translate}}</a></li>
-                <li class="breadcrumb-item breadcrumb-overflow" title="{{'extended-management-menu_supported_domestic' | translate}}" aria-current="page"><a routerLink="/data-management/extended/{{extendedCode}}">{{'extended-management-menu_supported_domestic' | translate}}</a></li>
+                <li class="breadcrumb-item breadcrumb-overflow" title="{{ basicService.getObjClassNameByCode(extendedCode) }}" aria-current="page"><a routerLink="/data-management/extended/{{extendedCode}}">{{ basicService.getObjClassNameByCode(extendedCode) }}</a></li>
                 <li class="breadcrumb-item active" aria-current="page">{{"global_detail" | translate}}</li>
           </ol>
         </nav>
@@ -30,7 +30,7 @@
                             </div>
                             <div class="row">
                                 <div class="col-3">
-                                    <label class="title">{{"extended-management-supported_foreign_name" | translate}}:</label>
+                                    <label class="title">{{ basicService.getObjClassNameByCode(extendedCode) }}:</label>
                                 </div>
                                 <div class="col-9 pl-3">
                                     <div class="content">{{baseEntData.name}}</div>
@@ -83,7 +83,7 @@
                         </div>
                     </div>
                     <div class="group-infor mt-3">
-                        <label class="group-label">{{"global-infor" | translate}} {{'extended-management-menu_supported_domestic' | translate}}</label>
+                        <label class="group-label">{{"global-infor" | translate}} {{ basicService.getObjClassNameByCode(extendedCode) }}</label>
                         <div class="group-content">
                             <div class="row" *ngFor="let item of currentObjFields">
                                 <ng-container *ngIf="isShowData(item.code)">

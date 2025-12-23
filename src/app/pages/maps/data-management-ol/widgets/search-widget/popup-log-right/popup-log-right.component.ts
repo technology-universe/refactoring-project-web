@@ -387,7 +387,7 @@ export class PopupLogRightComponent implements OnInit {
   //#region Method
 
   getCurrentLayerForPopup(code: string, subCode: string) {
-    for (let item of this._basicService.listObjClass) {
+    for (let item of BasicService.listObjClass) {
       if (item.code === code && item.subCode === subCode) return item;
     }
   }

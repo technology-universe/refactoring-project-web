@@ -33,8 +33,7 @@
                     </div>
                     <div class="row">
                         <div class="col-3">
-                            <label class="title">{{"extended-management-supported_foreign_type" |
-                                translate}}:</label>
+                            <label class="title">{{ basicService.getObjClassNameByCode(selectionExtendedLayer?.code) }}:</label>
                         </div>
                         <div class="col-9">
                             <div class="content" *ngIf="baseEntData.objClass">{{baseEntData.objClass.name}}
