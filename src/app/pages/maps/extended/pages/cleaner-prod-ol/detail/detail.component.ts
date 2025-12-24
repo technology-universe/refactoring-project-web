@@ -260,11 +260,18 @@ export class DetailComponent implements OnInit, OnDestroy {
         if (flag) {
           this.allFields = result.data as LayerFieldsModel[];
           this.getCodeField();
-          if (this.curId != null) {
+          const extendInfoData = this.dictExtendInfoData?.[this.curId];
+          if (extendInfoData) {
             this.selectionEvalType = true;
-            this._returnData = this.filterNotInputFields(this.allFields, this.dictExtendInfoData[this.curId]);
-            this.curEvalType = this.dictExtendInfoData[this.curId]['time'];
+            this._returnData = this.filterNotInputFields(this.allFields, extendInfoData);
+            this.curEvalType = extendInfoData['evaluationType']?.name ?? this.curEvalTypeDefault;
+          } else {
+            const keyValuePair = Object.entries<any>(this.dictExtendInfoData)?.[0];
+            this.curId = keyValuePair[0];
+            this._returnData = this.filterNotInputFields(this.allFields, keyValuePair[1]);
+            this.curEvalType = keyValuePair[1]['evaluationType']?.name ?? this.curEvalTypeDefault;
           }
+          this.changeUrl();
         }
       } else {
         if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
