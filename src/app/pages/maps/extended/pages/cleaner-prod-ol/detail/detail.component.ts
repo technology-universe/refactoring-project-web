@@ -105,7 +105,7 @@ export class DetailComponent implements OnInit, OnDestroy {
       const cleanerProdList = values[1] as ApiReturnModel;
       if (cleanerProdList.code == 0) {
         if(cleanerProdList.data.length == 0){
-          this.basicService.backToPreviousPage(`data-management/extended/${this.layerSubCode}`);
+          this.router.navigateByUrl(`data-management/extended/${this.layerSubCode}`);
         }
         for (let item of cleanerProdList.data) {
           listEvalType.push({ id: item.id, name: item.evaluationType?.name || this.curEvalTypeDefault });
@@ -147,7 +147,7 @@ export class DetailComponent implements OnInit, OnDestroy {
     });
   }
   back() {
-    this.basicService.backToPreviousPage(`data-management/extended/${this.extendedCode}`);
+    this.router.navigateByUrl(`data-management/extended/${this.extendedCode}`);
   }
   //#region Function UI
   onSelectTime($event) {
@@ -171,7 +171,7 @@ export class DetailComponent implements OnInit, OnDestroy {
   }
   updateLink() {
     if(this.listEvalType.length == 0) return;
-    this.router.navigate([`data-management/extended/${this.extendedCode}/update/${this.curId}`]);
+    this.router.navigate([`data-management/extended/${this.extendedCode}/update/${this.enterpriseCode}/${this.curId}`]);
   }
   deleteLink() {
     if(this.listEvalType.length == 0) return;
@@ -235,7 +235,7 @@ export class DetailComponent implements OnInit, OnDestroy {
       if (result.code == 0) {
         // this.listExtendInfoData = result.data;
         if(result.data.length == 0){
-          this.basicService.backToPreviousPage(`data-management/extended/${this.layerSubCode}`);
+          this.router.navigateByUrl(`data-management/extended/${this.layerSubCode}`);
         }
         for (let item of result.data) {
           this.listEvalType.push({ id: item.id, name: item.evaluationType?.name || this.curEvalTypeDefault });
