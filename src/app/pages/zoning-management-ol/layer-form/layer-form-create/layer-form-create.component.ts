@@ -275,6 +275,7 @@ export class LayerFormCreateComponent implements OnInit {
           this.modeView = "edit";
           this.isDisabledButton = false;
           this.isCreatePage = !this.isCreatePage
+          this.planningDetail = result.data;
           this.planningCode = result.data.code
           this.planningId = result.data.id
           // this.open();            
