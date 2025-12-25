@@ -168,7 +168,7 @@ export class CreateComponent implements OnInit {
   }
 
   back() {
-    this.basicService.backToPreviousPage(`data-management/extended/${this.layerCode}`);
+    this.router.navigateByUrl(`data-management/extended/${this.layerCode}/detail/${this.codeEnt}`);
   }
   //#endregion
 

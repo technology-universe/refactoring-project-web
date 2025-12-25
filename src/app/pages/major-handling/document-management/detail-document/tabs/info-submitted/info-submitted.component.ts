@@ -12,6 +12,7 @@ import {  Attachment, fileAttach } from '@app/pages/major-handling/shared/models
 import { ModalLicenseComponent } from '../../modal/modal-license/modal-license.component';
 import { HttpResponse } from '@angular/common/http';
 import { ViewAttachFileModalComponent } from '@app/reused/view-attach-file-modal/view-attach-file-modal.component';
+import { appendTokenToUrl } from '@app/core/utils/token.util';
 
 @Component({
   selector: 'info-submitted',
@@ -118,7 +119,7 @@ export class InfoSubmittedComponent implements OnInit {
   }
   async downLoad(row:fileAttach) {
     // let res = <HttpResponse<Blob>>await this.documentService.downloadAttachmentByID(row.fileName).toPromise();
-    saveAs(row.fileURL, row.fileName);
+    saveAs(appendTokenToUrl(row.fileURL), row.fileName);
     // const url = this.documentService.generateAttachmentURL(row.fileURL);
     // window.open(url);
   }

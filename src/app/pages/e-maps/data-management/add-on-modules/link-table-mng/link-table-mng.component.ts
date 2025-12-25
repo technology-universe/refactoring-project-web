@@ -22,6 +22,7 @@ import { RefuseModalComponent } from './refuse-modal/refuse-modal.component';
 import { DecimalPipe } from '@angular/common';
 import { ObjectFieldShowType } from '@app/shared/enums/object-field-show-type.enum';
 import { saveAs } from 'file-saver';
+import { appendTokenToUrl } from '@app/core/utils/token.util';
 
 @Component({
   selector: 'link-table-mng',
@@ -402,7 +403,7 @@ export class LinkTableMngComponent implements OnInit {
 
   downloadFile(row) {
     if (row.fileName){
-      saveAs(row.fileURL, row.fileName);
+      saveAs(appendTokenToUrl(row.fileURL), row.fileName);
     } else {
       this.toast.error(this.translate.instant("global_attach_file_not_found"));
     }

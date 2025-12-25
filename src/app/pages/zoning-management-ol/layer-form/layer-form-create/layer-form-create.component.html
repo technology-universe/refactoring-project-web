@@ -67,11 +67,25 @@
                                             <option *ngFor="let option of control.options" [value]="option.code">
                                                 {{option.name}}</option>
                                         </select>
-                                        <selecbox-multi-choice [formControlName]="control.key" [id]="control.key"
+                                        <!-- <selecbox-multi-choice [formControlName]="control.key" [id]="control.key" [searchId]="control.key"
                                             *ngIf="control.componentUI == 'Combobox(MultiChoice)'"
                                             [apiUrl]="control.apiURL" [currentValue]="control.value"
                                             style="width: 100%;" (onSelect)="control.value = $event">
-                                        </selecbox-multi-choice>
+                                        </selecbox-multi-choice> -->
+                                        <p-multiSelect
+                                            *ngIf="control.componentUI == 'Combobox(MultiChoice)'" 
+                                            panelStyleClass="w-100"
+                                            styleClass="w-100"
+                                            [filter]="true"
+                                            [options]="control.options" 
+                                            [formControlName]="control.key"
+                                            optionLabel="name"
+                                            placeholder="-- Chọn {{control.label}} --"
+                                            selectedItemsLabel="Đã chọn {0} ngành nghề">
+                                            <ng-template let-value pTemplate="selectedItems">
+                                                Đã chọn {{ value?.length ? value?.length : 0 }} ngành nghề
+                                            </ng-template>
+                                        </p-multiSelect>
                                     </div>
                                     <div *ngIf="formGroupControl[control.key].invalid && (formGroupControl[control.key].dirty || formGroupControl[control.key].touched)"
                                         class="error-status">
@@ -147,6 +161,34 @@
                                             {{'zoning-management-code-length-invalid' | translate}}
                                         </div>
                                     </div>
+                                    <select [formControlName]="control.key" [id]="control.key"
+                                        *ngIf="control.componentUI == 'Combobox(SingleChoice)'"
+                                        class="form-control custom-select edit-form"
+                                        (change)="onChange($event,control.key,control)">
+                                        <option value="">-- Chọn {{control.label}} --
+                                        </option>
+                                        <option *ngFor="let option of control.options" [value]="option.code">
+                                            {{option.name}}</option>
+                                    </select>
+                                    <!-- <selecbox-multi-choice [formControlName]="control.key" [id]="control.key" [searchId]="control.key"
+                                        *ngIf="control.componentUI == 'Combobox(MultiChoice)'"
+                                        [apiUrl]="control.apiURL" [currentValue]="control.value"
+                                        style="width: 100%;" (onSelect)="control.value = $event">
+                                    </selecbox-multi-choice> -->
+                                    <p-multiSelect
+                                        *ngIf="control.componentUI == 'Combobox(MultiChoice)'" 
+                                        panelStyleClass="w-100"
+                                        styleClass="w-100"
+                                        [filter]="true"
+                                        [options]="control.options" 
+                                        [formControlName]="control.key"
+                                        optionLabel="name"
+                                        placeholder="-- Chọn {{control.label}} --"
+                                        selectedItemsLabel="Đã chọn {0} ngành nghề">
+                                        <ng-template let-value pTemplate="selectedItems">
+                                            Đã chọn {{ value?.length ? value?.length : 0 }} ngành nghề
+                                        </ng-template>
+                                    </p-multiSelect>
                                 </div>
                             </div>
                             <div class="row" *ngIf="control.dataType === 'select'">

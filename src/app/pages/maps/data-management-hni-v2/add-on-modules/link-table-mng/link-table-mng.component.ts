@@ -27,6 +27,7 @@ import { ApproveStatusEnum } from '@app/shared/enums/approve-status.enum';
 import { ConfirmationService } from 'primeng/api';
 import { BusinessEntityService } from '@app/core/services/main/business-entity.service';
 import { FieldsService } from '@app/core/services/fields/fields.service';
+import { appendTokenToUrl } from '@app/core/utils/token.util';
 
 @Component({
   selector: 'link-table-mng',
@@ -408,7 +409,7 @@ export class LinkTableMngComponent implements OnInit {
 
   downloadFile(row) {
     if (row.fileName){
-      saveAs(row.fileURL, row.fileName);
+      saveAs(appendTokenToUrl(row.fileURL), row.fileName);
     } else {
       this.toast.error(this.translate.instant("global_attach_file_not_found"));
     }
