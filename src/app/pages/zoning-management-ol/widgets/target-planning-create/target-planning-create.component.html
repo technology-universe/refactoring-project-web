@@ -1,97 +1,192 @@
 <ng-template #modal>
+  <div (click)="hideTree = true">
     <div class="modal-header m-auto">
-        <span class="mdi mdi-shape-circle-plus text-primary icon-img"></span>
+      <span class="mdi mdi-shape-circle-plus text-primary icon-img"></span>
     </div>
-    <button style="position: absolute; top: 0.5em; right: 0.5em; opacity: 0.5;" type="button" class="close" (click)="close()"><span>×</span></button>
+    <button
+      style="position: absolute; top: 0.5em; right: 0.5em; opacity: 0.5"
+      type="button"
+      class="close"
+      (click)="close()"
+    >
+      <span>×</span>
+    </button>
     <div class="modal-body">
-        <div class="row pt-0">
-            <div class="col-12 text-center">
-                <strong class="mb-2" *ngIf="isCreatePage">Tạo tiêu chí</strong>
-                <strong class="mb-2" *ngIf="!isCreatePage">Cập nhật tiêu chí</strong>
+      <div class="row pt-0">
+        <div class="col-12 text-center">
+          <strong class="mb-2" *ngIf="isCreatePage">Tạo tiêu chí</strong>
+          <strong class="mb-2" *ngIf="!isCreatePage">Cập nhật tiêu chí</strong>
+        </div>
+      </div>
+
+      <form class="form" [formGroup]="actionFormGroup">
+        <input type="hidden" formControlName="id" />
+
+        <div class="row ml-2 pt-0">
+          <label class="col-form-p col-lg-3 col-md-4 font-weight-bold pt-3"
+            >{{ 'zoning-management-target-parent' | translate }}:</label
+          >
+          <div class="col-lg-8 col-md-7" (click)="$event.stopPropagation()">
+            <div class="dropdownTree_container">
+              <input
+                type="text"
+                class="form-control form-control-lg dropdownTree_placeholder"
+                formControlName="parentText"
+                autocomplete="off"
+                (click)="hideTree = !hideTree"
+                readonly
+              />
+              <div class="dropdownTree_delete" (click)="deleteNodeSelect()">
+                <span class="mdi mdi-close text-primary"></span>
+              </div>
+              <div class="dropdownTree_content" [hidden]="hideTree">
+                <p-treeTable
+                  styleClass="p-treetable-sm"
+                  [value]="treeNodes"
+                  [(selection)]="selectedNode"
+                  [lazy]="true"
+                  [resizableColumns]="true"
+                  [autoLayout]="true"
+                  columnResizeMode="expand"
+                  selectionMode="single"
+                  (onNodeSelect)="onNodeSelect($event)"
+                  (onNodeUnselect)="onNodeUnselect($event)"
+                  class="p-treetable"
+                >
+                  <ng-template pTemplate="header">
+                    <tr>
+                      <th style="width: 100px">
+                        {{ 'zoning-management-target-name' | translate }}
+                      </th>
+                    </tr>
+                  </ng-template>
+                  <ng-template
+                    pTemplate="body"
+                    let-rowNode
+                    let-rowData="rowData"
+                  >
+                    <tr [ttRow]="rowNode" [ttSelectableRow]="rowNode">
+                      <td style="white-space: nowrap">
+                        <p-treeTableToggler
+                          [rowNode]="rowNode"
+                        ></p-treeTableToggler>
+                        {{ rowData.name }}
+                      </td>
+                    </tr>
+                  </ng-template>
+                </p-treeTable>
+              </div>
             </div>
+          </div>
         </div>
 
-        <form class="form" [formGroup]='actionFormGroup'>
-
-            <input type="hidden" formControlName="id">
-
-            <div class="row ml-2 pt-0">
-                <label class="col-form-p col-lg-3 col-md-4 font-weight-bold pt-3">{{'zoning-management-target-parent' | translate}}:</label>
-                <div class="col-lg-8 col-md-7">
-                    <div class="dropdownTree_container">
-                        <input type="text" class="form-control form-control-lg dropdownTree_placeholder" formControlName="parentText" autocomplete="off" (click)="hideTree = !hideTree" readonly>
-                        <div class="dropdownTree_delete" (click)="deleteNodeSelect()"><span class="mdi mdi-close text-primary"></span></div>
-                        <div class="dropdownTree_content" [hidden]="hideTree">
-
-                            <p-treeTable styleClass="p-treetable-sm" [value]="treeNodes" [(selection)]="selectedNode" [lazy]="true" [resizableColumns]="true" [autoLayout]="true" columnResizeMode="expand" selectionMode="single"
-                                (onNodeSelect)="onNodeSelect($event)" (onNodeUnselect)="onNodeUnselect($event)" class="p-treetable">
-                                <ng-template pTemplate="header">
-                                    <tr>
-                                        <th style="width: 100px;">{{'zoning-management-target-name' | translate}}</th>
-                                    </tr>
-                                </ng-template>
-                                <ng-template pTemplate="body" let-rowNode let-rowData="rowData">
-                                    <tr [ttRow]="rowNode" [ttSelectableRow]="rowNode">
-                                        <td style="white-space: nowrap;">
-                                            <p-treeTableToggler [rowNode]="rowNode"></p-treeTableToggler>
-                                            {{rowData.name}}
-                                        </td>
-                                    </tr>
-                                </ng-template>
-                            </p-treeTable>
-
-                        </div>
-                    </div>
-                </div>
+        <div class="row ml-2 pt-0">
+          <label
+            for="code"
+            class="col-form-p col-lg-3 col-md-4 font-weight-bold pt-3"
+            >{{ 'zoning-management-target-code' | translate }}:
+            <span style="color: red">*</span></label
+          >
+          <div class="col-lg-8 col-md-7">
+            <input
+              type="text"
+              class="form-control form-control-lg"
+              formControlName="code"
+            />
+            <div
+              *ngIf="
+                actionFormGroupComtrol.code.invalid &&
+                (actionFormGroupComtrol.code.dirty ||
+                  actionFormGroupComtrol.code.touched)
+              "
+              class="error-status"
+            >
+              <div *ngIf="actionFormGroupComtrol.code.errors.required">
+                {{ 'zoning-management-target-code_require' | translate }}
+              </div>
             </div>
+          </div>
+        </div>
 
-            <div class="row ml-2 pt-0">
-                <label for="code" class="col-form-p col-lg-3 col-md-4 font-weight-bold pt-3">{{'zoning-management-target-code' | translate}}: <span style="color:red;">*</span></label>
-                <div class="col-lg-8 col-md-7">
-                    <input type="text" class="form-control form-control-lg" formControlName="code">
-                    <div *ngIf="actionFormGroupComtrol.code.invalid && (actionFormGroupComtrol.code.dirty || actionFormGroupComtrol.code.touched)"
-                        class="error-status">
-                        <div *ngIf="actionFormGroupComtrol.code.errors.required">
-                            {{'zoning-management-target-code_require' | translate}}
-                        </div>
-                    </div>
-                </div>
+        <div class="row ml-2 pt-0">
+          <label
+            for="name"
+            class="col-form-p col-lg-3 col-md-4 font-weight-bold pt-3"
+            >{{ 'zoning-management-target-name' | translate }}:
+            <span style="color: red">*</span></label
+          >
+          <div class="col-lg-8 col-md-7">
+            <input
+              type="text"
+              class="form-control form-control-lg"
+              formControlName="name"
+            />
+            <div
+              *ngIf="
+                actionFormGroupComtrol.name.invalid &&
+                (actionFormGroupComtrol.name.dirty ||
+                  actionFormGroupComtrol.name.touched)
+              "
+              class="error-status"
+            >
+              <div *ngIf="actionFormGroupComtrol.name.errors.required">
+                {{ 'zoning-management-target-name_require' | translate }}
+              </div>
             </div>
+          </div>
+        </div>
 
-            <div class="row ml-2 pt-0">
-                <label for="name" class="col-form-p col-lg-3 col-md-4 font-weight-bold pt-3">{{'zoning-management-target-name' | translate}}: <span style="color:red;">*</span></label>
-                <div class="col-lg-8 col-md-7">
-                    <input type="text" class="form-control form-control-lg" formControlName="name">
-                    <div *ngIf="actionFormGroupComtrol.name.invalid && (actionFormGroupComtrol.name.dirty || actionFormGroupComtrol.name.touched)"
-                        class="error-status">
-                        <div *ngIf="actionFormGroupComtrol.name.errors.required">
-                            {{'zoning-management-target-name_require' | translate}}
-                        </div>
-                    </div>
-                </div>
-            </div>
-            
-            <div class="row ml-2 pt-0">
-                <label for="description" class="col-form-p col-lg-3 col-md-4 font-weight-bold pt-3">{{'zoning-management-target-description' | translate}}:</label>
-                <div class="col-lg-8 col-md-7">
-                    <input type="text" class="form-control form-control-lg" formControlName="description">
-                </div>
-            </div>
+        <div class="row ml-2 pt-0">
+          <label
+            for="description"
+            class="col-form-p col-lg-3 col-md-4 font-weight-bold pt-3"
+            >{{ 'zoning-management-target-description' | translate }}:</label
+          >
+          <div class="col-lg-8 col-md-7">
+            <input
+              type="text"
+              class="form-control form-control-lg"
+              formControlName="description"
+            />
+          </div>
+        </div>
 
-            <div class="row ml-2 pt-0">
-                <label for="note" class="col-form-p col-lg-3 col-md-4 font-weight-bold pt-3 pr-2">{{'zoning-management-target-note' | translate}}:</label>
-                <div class="col-lg-8 col-md-7">
-                    <textarea type="text" class="form-control form-control-lg" formControlName="note" rows="8"></textarea>
-                </div>
-            </div>
+        <div class="row ml-2 pt-0">
+          <label
+            for="note"
+            class="col-form-p col-lg-3 col-md-4 font-weight-bold pt-3 pr-2"
+            >{{ 'zoning-management-target-note' | translate }}:</label
+          >
+          <div class="col-lg-8 col-md-7">
+            <textarea
+              type="text"
+              class="form-control form-control-lg"
+              formControlName="note"
+              rows="8"
+            ></textarea>
+          </div>
+        </div>
 
-            <div class="row ml-2">
-                <div class="col-12 text-center">
-                    <button type="button" class="btn btn-success mr-2 p-2" [disabled]="actionFormGroup.invalid" (click)="submit()">{{'global_submit' | translate}}</button>
-                    <button type="button" class="btn btn-secondary p-2" (click)="close()">{{'global_cancel' | translate}}</button>
-                </div>
-            </div>
-        </form>
-
+        <div class="row ml-2">
+          <div class="col-12 text-center">
+            <button
+              type="button"
+              class="btn btn-success mr-2 p-2"
+              [disabled]="actionFormGroup.invalid"
+              (click)="submit()"
+            >
+              {{ 'global_submit' | translate }}
+            </button>
+            <button
+              type="button"
+              class="btn btn-secondary p-2"
+              (click)="close()"
+            >
+              {{ 'global_cancel' | translate }}
+            </button>
+          </div>
+        </div>
+      </form>
     </div>
+  </div>
 </ng-template>
