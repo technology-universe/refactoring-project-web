@@ -573,7 +573,7 @@ export class LayerFormComponent implements OnInit {
                 this.objType = '';
                 break;
             default:
-                const objClassName = this.basicServce.getObjClassNameByCode(layerCode);
+                const objClassName = this.basicServce.getObjClassNameByCode(this.layerDetailCode);
                 this.baseService.objClassCode = layerCode;
                 this.title = objClassName;
                 this.titleDetail = this.translate.instant('global_detail');
