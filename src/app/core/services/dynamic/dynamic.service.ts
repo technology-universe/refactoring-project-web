@@ -8,6 +8,7 @@ import {
 } from '@app/shared/models/main.model';
 import { Router, UrlSerializer } from '@angular/router';
 import { TableStatus } from '@app/shared/enums/table-status.enum';
+import { appendQueryParamsToUrl } from '@app/core/utils/token.util';
 
 @Injectable({
   providedIn: 'root',
@@ -207,10 +208,12 @@ export class DynamicService {
     return this.http.get(url, { responseType: 'blob' });
   }
 
-  exportExcelTemplateByObjClassCode(objClassCode) {
-    const url = this._DYNAMIC_API_URL
+  exportExcelTemplateByObjClassCode(objClassCode, queryParams?: any) {
+    const originalUrl = this._DYNAMIC_API_URL
       .concat(DynamicConstant.EXPORT_OBJECT_TEMPLATE)
       .replace('{objClassCode}', objClassCode);
+
+    const url = appendQueryParamsToUrl(originalUrl, queryParams);
     return this.http.get(url, { responseType: 'blob' });
   }
 

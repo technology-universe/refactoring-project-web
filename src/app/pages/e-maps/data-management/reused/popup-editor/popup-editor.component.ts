@@ -737,7 +737,46 @@ export class PopupEditorComponent implements OnInit {
         environment.PROVINCE_CODE
       );
     }
-    return item.value.apiUrl;
+
+    const apiUrl = item.value?.apiUrl;
+    if (!apiUrl) return apiUrl;
+
+    const parentCmbUI = item?.value?.parentCmbUI as {
+      code: string;
+      queryParam: string;
+    };
+    if (!parentCmbUI.code || !parentCmbUI.queryParam) return apiUrl;
+
+    const parentComponent = this._returnData[parentCmbUI.code];
+    if (!parentComponent) return apiUrl;
+
+    const finalUrl =
+      typeof parentComponent.value === 'string'
+        ? apiUrl.replace(`{${parentCmbUI.queryParam}}`, parentComponent.value)
+        : apiUrl;
+    const currentUrl = item?.value?.currentUrl;
+    item.value.previousUrl = currentUrl;
+    item.value.currentUrl = finalUrl;
+
+    if (finalUrl !== currentUrl) {
+      item.value.value = undefined;
+      item.value.object = undefined;
+      item.value.objects = undefined;
+      setTimeout(() => {
+        this._pubSubService.onSelectSelectboxPub(this.getFullModifyData());
+      }, 0);
+    }
+
+    return finalUrl;
+  }
+
+  activeComponent(item: any) {
+    const parentCode = item.value.parentCode as string;
+    const parentCondition = item.value.parentCondition as string[];
+    if (!parentCode || !parentCondition) return true;
+
+    const parentObjCode = this._returnData?.[parentCode]?.object?.code;
+    return parentCondition.includes(parentObjCode);
   }
 
   checkNotSharingFieldByObjType(fieldType: ObjTypeModel) {

@@ -209,17 +209,8 @@
                             item.value.componentUi == 'Combobox(SingleChoice)'
                           "
                         >
-                          <!-- <selecbox-single-choice
-                            [disabled]="
-                              !isCreatePopup && item.value.preventEdit == 1
-                            "
-                            [apiUrl]="getApiUrlComponent(item)"
-                            [currentValue]="item.value.value"
-                            (onSelect)="item.value.value = $event"
-                            (onLoad)="item.value.dropdownData = $event"
-                          >
-                          </selecbox-single-choice> -->
                           <auto-form-selectbox-w-search
+                            *ngIf="activeComponent(item)"
                             [disabled]="
                               !isCreatePopup && item.value.preventEdit == 1
                             "
@@ -241,16 +232,8 @@
                             item.value.componentUi == 'Combobox(MultiChoice)'
                           "
                         >
-                          <!-- <selecbox-multi-choice
-                            [disabled]="
-                              !isCreatePopup && item.value.preventEdit == 1
-                            "
-                            [apiUrl]="getApiUrlComponent(item)"
-                            [currentValue]="item.value.value"
-                            (onSelect)="item.value.value = $event"
-                          >
-                          </selecbox-multi-choice> -->
                           <auto-form-multi-choice
+                            *ngIf="activeComponent(item)"
                             [disabled]="
                               !isCreatePopup && item.value.preventEdit == 1
                             "
@@ -506,17 +489,8 @@
                           item.value.componentUi == 'Combobox(SingleChoice)'
                         "
                       >
-                        <!-- <selecbox-single-choice
-                          [disabled]="
-                            !isCreatePopup && item.value.preventEdit == 1
-                          "
-                          [apiUrl]="getApiUrlComponent(item)"
-                          [currentValue]="item.value.value"
-                          (onSelect)="item.value.value = $event"
-                          (onLoad)="item.value.dropdownData = $event"
-                        >
-                        </selecbox-single-choice> -->
                         <auto-form-selectbox-w-search
+                          *ngIf="activeComponent(item)"
                           [disabled]="
                             !isCreatePopup && item.value.preventEdit == 1
                           "
@@ -538,16 +512,8 @@
                           item.value.componentUi == 'Combobox(MultiChoice)'
                         "
                       >
-                        <!-- <selecbox-multi-choice
-                          [disabled]="
-                            !isCreatePopup && item.value.preventEdit == 1
-                          "
-                          [apiUrl]="getApiUrlComponent(item)"
-                          [currentValue]="item.value.value"
-                          (onSelect)="item.value.value = $event"
-                        >
-                        </selecbox-multi-choice> -->
                         <auto-form-multi-choice
+                          *ngIf="activeComponent(item)"
                           [disabled]="
                             !isCreatePopup && item.value.preventEdit == 1
                           "
@@ -792,17 +758,8 @@
                           item.value.componentUi == 'Combobox(SingleChoice)'
                         "
                       >
-                        <!-- <selecbox-single-choice
-                          [disabled]="
-                            !isCreatePopup && item.value.preventEdit == 1
-                          "
-                          [apiUrl]="item.value.apiUrl"
-                          [currentValue]="item.value.value"
-                          (onSelect)="item.value.value = $event"
-                          (onLoad)="item.value.dropdownData = $event"
-                        >
-                        </selecbox-single-choice> -->
                         <auto-form-selectbox-w-search
+                          *ngIf="activeComponent(item)"
                           [disabled]="
                             !isCreatePopup && item.value.preventEdit == 1
                           "
@@ -825,16 +782,8 @@
                           item.value.code != 'ElectricPoles'
                         "
                       >
-                        <!-- <selecbox-multi-choice
-                          [disabled]="
-                            !isCreatePopup && item.value.preventEdit == 1
-                          "
-                          [apiUrl]="item.value.apiUrl"
-                          [currentValue]="item.value.value"
-                          (onSelect)="item.value.value = $event"
-                        >
-                        </selecbox-multi-choice> -->
                         <auto-form-multi-choice
+                          *ngIf="activeComponent(item)"
                           [disabled]="
                             !isCreatePopup && item.value.preventEdit == 1
                           "

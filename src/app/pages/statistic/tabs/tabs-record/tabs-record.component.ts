@@ -256,6 +256,7 @@ export class TabsRecordComponent implements OnInit {
   //#region Data
 
   getDataRecord(criUrl) {
+    criUrl = '';
     if (!this.objClassCode) return;
     this.newData = [];
     this.objectData = [];
@@ -265,7 +266,7 @@ export class TabsRecordComponent implements OnInit {
     //     this.countRecord = result.data.length.toString();
     //   }
     // });
-    this.reported.getDataTableListPaging(this.objClassCode, this.objClassSubCode, this.page, this.pageSize, "code", "asc", this.searchKey, this.url, criUrl).subscribe(rs => {
+    this.reported.getDataTableListPaging(this.objClassCode, this.objClassSubCode, this.page, this.pageSize, "code", "asc", this.searchKey, this.url, criUrl, this.statistic).subscribe(rs => {
       let result = rs as ApiReturnModel;
       if (result.code == 0) {
         this.allDataTable = result.data.content;

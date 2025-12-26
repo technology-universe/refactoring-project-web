@@ -338,8 +338,14 @@ export class LinkTableMngDynamicComponent implements OnInit {
   }
 
   private _exportExcelTemplate(objClassCode: string) {
+    const parentParameter = {
+      funcModuleCodes: FuncModuleCode.FMITDL,
+      [this.parentFieldIdName]: this.parentId,
+      [this.parentFieldCodeName]: this.parentCode,
+    };
+
     this._dynamicService
-      .exportExcelTemplateByObjClassCode(objClassCode)
+      .exportExcelTemplateByObjClassCode(objClassCode, parentParameter)
       .subscribe(
         (rs) => {
           Basic.exportExcelTemplate(rs, objClassCode);
