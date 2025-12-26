@@ -159,10 +159,18 @@ export class LayerFormCreateComponent implements OnInit {
         if (result.code == 0) {
           this.planningDetail = result.data;
           this.controls.forEach(control => {
-            for (const [key, value] of Object.entries(this.planningDetail)) {
+            for (const [key, value] of Object.entries<any>(this.planningDetail)) {
               if (control.code.toLowerCase() === key.toLocaleLowerCase()) {
                 this.form.controls[control.code].setValue(value);
+                control.value = value;
                 if (control.controlType === "checkbox") this.form.controls[control.code].setValue(Number(value));
+                if (key.toLowerCase() === "economicsectors") {
+                  const selectedValue = control.options?.filter(options => value?.some(item => item.id === options.id));
+                  if (selectedValue?.length > 0) {
+                    this.form.controls[control.code].setValue(selectedValue);
+                    control.value = selectedValue;
+                  }
+                }
               }
               if (control.code === "StageCode") {
                 this.form.controls["StageCode"].setValue(this.planningDetail.stageCode);
@@ -508,6 +516,7 @@ export class LayerFormCreateComponent implements OnInit {
         if (control) {
           control.options = result.data;
           control.value = result.data.filter(item => control.value?.some(value => value.id === item.id));
+          this.formGroupControl?.[control.code]?.setValue(control.value);
         }
       }
     })
