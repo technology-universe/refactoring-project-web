@@ -5,10 +5,16 @@ import { PubSubService } from '@core/services/pub-sub/pub-sub.service';
 import { AuthService } from '@core/services/auth/auth.service';
 import { PermissionType } from '@core/services/permission/enums/permission.enum';
 //import { LayerListModel } from '@shared/models/layerlist.model';
-import { DistrictModel, WardModel } from '@app/pages/category/shared/models/administrative-unit.model';
+import {
+  DistrictModel,
+  WardModel,
+} from '@app/pages/category/shared/models/administrative-unit.model';
 import { IndustrialClustersDetailService } from '../../shared/services/industrial-clusters-detail.service';
 import { ToastrService } from 'ngx-toastr';
 import { ApiReturnModel } from '@app/shared/models/global.model';
+import { AdministrativeUnitService } from '@app/pages/category/shared/services/administrative-unit.service';
+import { CacheConst } from '@app/core/constant/AnyConstant';
+import { CacheAll } from '@app/core/lib/cache';
 // import { DistrictWardModel } from '@app/pages/zoning-management-ol/shared/models/district-ward.model';
 
 @Component({
@@ -19,13 +25,13 @@ import { ApiReturnModel } from '@app/shared/models/global.model';
     trigger('popupAnimations', [
       transition(':enter', [
         style({ transform: 'translateY(-100%)' }),
-        animate('200ms ease-in', style({ transform: 'translateY(0%)' }))
+        animate('200ms ease-in', style({ transform: 'translateY(0%)' })),
       ]),
       transition(':leave', [
-        animate('200ms ease-in', style({ transform: 'translateY(-100%)' }))
-      ])
-    ])
-  ]
+        animate('200ms ease-in', style({ transform: 'translateY(-100%)' })),
+      ]),
+    ]),
+  ],
 })
 export class PopupDataWardComponent implements OnInit {
   /**********************************************************************
@@ -38,7 +44,7 @@ export class PopupDataWardComponent implements OnInit {
   @Output() onAction = new EventEmitter<object>();
   //permission
   _isAdmin: boolean = false;
-  _currentRole: string = "";
+  _currentRole: string = '';
   _permissionUpdateType: PermissionType = PermissionType.update;
   _permissionDeleteType: PermissionType = PermissionType.delete;
   //popup
@@ -48,7 +54,7 @@ export class PopupDataWardComponent implements OnInit {
   isHiddenPopup: boolean = true;
   // disctric and ward data
   listWardCodes: WardModel[] = [];
-  wardCode: string = "";
+  wardCode: string = '';
   addingData: any;
   isAddingFeature: boolean = false;
   // other widget call
@@ -59,8 +65,9 @@ export class PopupDataWardComponent implements OnInit {
     private pubSubService: PubSubService,
     private authService: AuthService,
     public industrialClustersDetailService: IndustrialClustersDetailService,
-    private toast: ToastrService) {
-  }
+    private toast: ToastrService,
+    private administrativeService: AdministrativeUnitService
+  ) {}
 
   ngOnInit(): void {
     //check permission
@@ -81,14 +88,14 @@ export class PopupDataWardComponent implements OnInit {
     this.pubSubService.onClosedPopupData();
     this.isAddingFeature = false;
     this.addingData = null;
-    this.wardCode = "";
+    this.wardCode = '';
     this.onClose.emit();
 
     this.onAction.emit({
-      type: "close",
+      type: 'close',
       wardCode: this.wardCode,
-      ward: this.listWardCodes.find(ward => ward.code === this.wardCode),
-      widget: this.widgetChose
+      ward: this.listWardCodes.find((ward) => ward.code === this.wardCode),
+      widget: this.widgetChose,
     });
   }
 
@@ -107,21 +114,47 @@ export class PopupDataWardComponent implements OnInit {
 
   //#region disctric & ward
 
+  // getAllWard() {
+  //   try {
+  //     this.industrialClustersDetailService.getWardByProvice(74).subscribe(
+  //       (rs) => {
+  //         let result = rs as ApiReturnModel;
+  //         if (result.code == 0) {
+  //           this.listWardCodes = result.data;
+  //         } else {
+  //           if (!this.authService.checkInvalidResponse(result))
+  //             this.toast.error(result.message);
+  //         }
+  //       },
+  //       (error) => {
+  //         this.toast.error(error.message);
+  //       }
+  //     );
+  //   } catch (error) {
+  //     this.toast.error(error.message);
+  //   }
+  // }
+
+  // LẤY PHƯỜNG/XÃ
   getAllWard() {
-    try {
-      this.industrialClustersDetailService.getWardByProvice(74).subscribe(rs => {
-        let result = rs as ApiReturnModel;
-        if (result.code == 0) {
-          this.listWardCodes = result.data;
-        } else {
-          if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
+    const provinceId = CacheAll.getCookie(CacheConst.PROVINCE_ID);
+    this.administrativeService
+      .getWardByProvinceId(provinceId, 'name', 'asc', '')
+      .toPromise()
+      .then(
+        (rs) => {
+          let result = rs as ApiReturnModel;
+          if (result.code == 0) {
+            this.listWardCodes = result.data;
+          } else {
+            if (!this.authService.checkInvalidResponse(result))
+              this.toast.error(result.message);
+          }
+        },
+        (error) => {
+          this.toast.error(error.message);
         }
-      }, error => {
-        this.toast.error(error.message);
-      })
-    } catch (error) {
-      this.toast.error(error.message);
-    }
+      );
   }
 
   getlocation() {
@@ -131,17 +164,17 @@ export class PopupDataWardComponent implements OnInit {
   onChangeWard(evt) {
     this.wardCode = evt;
     this.onAction.emit({
-      type: "changeWard",
-      ward: this.wardCode
+      type: 'changeWard',
+      ward: this.wardCode,
     });
     // this.industrialClustersDetailService.wardCode = evt;
   }
 
   updateLocation() {
     this.onAction.emit({
-      type: "submit",
+      type: 'submit',
       wardCode: this.wardCode,
-      widget: this.widgetChose
+      widget: this.widgetChose,
     });
   }
 
@@ -155,5 +188,3 @@ export class PopupDataWardComponent implements OnInit {
   }
   //#endregion
 }
-
-
