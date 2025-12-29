@@ -364,6 +364,8 @@ export class LayerFormComponent implements OnInit {
             this.openCreateComponent('edit', $event.action, planning);
         } else if ($event.action === 'LayerFormDetail') {
             this._detailList.open($event.planningType, $event.planningCode, this.layerDetailCode, this.currentObjClass, this.layerSubCode);
+            this._detailComponent.close();
+            this.isShowDetail = false;
         }
     }
     //#endregion detail component
