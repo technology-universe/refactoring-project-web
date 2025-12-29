@@ -184,6 +184,8 @@ export class SelectboxSingleChoiceSearchComponent implements OnInit {
           },
         ];
 
+        this.resetValue();
+
         if (this.required && this.isCreate && this.dropdownData?.length === 1) {
           const value = this.dropdownData[0];
           if (!this.currentValue) this.onSelect.emit(value);
@@ -267,6 +269,24 @@ export class SelectboxSingleChoiceSearchComponent implements OnInit {
       if (!source || !destination) return;
       item[destination] = item[source];
     });
+  }
+
+  resetValue() {
+    if (!this.currentValue) return;
+
+    const selectedItem = this.dropdownData.find(
+      (element) =>
+        element?.[this.field?.valueField] === this.currentValue ||
+        element.id === this.currentValue ||
+        element.Id === this.currentValue ||
+        element.code === this.currentValue ||
+        element.Code === this.currentValue
+    );
+    if (selectedItem) return;
+
+    this.onSelect.emit(undefined);
+    this.onSelectObject.emit(undefined);
+    this.onSelectByValueField.emit(undefined);
   }
 
   //#endregion
