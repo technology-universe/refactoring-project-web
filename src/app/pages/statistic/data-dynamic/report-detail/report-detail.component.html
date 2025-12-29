@@ -43,13 +43,13 @@
     </ng-template>
     <ng-template ngbTabContent>
       <stats-tabs-record
-        *ngIf="objClass.type === MODEL_TYPE.Static"
+        *ngIf="objClass?.type === MODEL_TYPE.Static"
         [statistic]="statisticAPI"
         [cri]="cri"
         [itemSelected]="recordItemSelected"
       ></stats-tabs-record>
       <tabs-record-dynamic
-        *ngIf="objClass.type === MODEL_TYPE.Dynamic"
+        *ngIf="objClass?.type === MODEL_TYPE.Dynamic"
         [statistic]="statisticAPI"
         [cri]="cri"
         [itemSelected]="recordItemSelected"
