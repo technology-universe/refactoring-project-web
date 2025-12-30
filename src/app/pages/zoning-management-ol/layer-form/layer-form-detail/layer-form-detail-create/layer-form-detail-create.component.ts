@@ -20,6 +20,9 @@ import { LayerFormService } from '@app/pages/zoning-management-ol/shared/service
 import { ObjClassModel } from '@app/core/services/permission/models/permission.model';
 import { PermissionType } from '@app/core/services/permission/enums/permission.enum';
 import { UserPermissionService } from '@app/core/services/permission/services/user-permission.service';
+import { AdministrativeUnitService } from '@app/pages/category/shared/services/administrative-unit.service';
+import { CacheAll } from '@app/core/lib/cache';
+import { CacheConst } from '@app/core/constant/AnyConstant';
 
 @Component({
     selector: 'layer-form-detail-create',
@@ -70,7 +73,7 @@ export class LayerFormDetailCreateComponent implements OnInit {
     _notShowingFields: string[] = PopupConfig.notShowingEditorFields;
     _disableFields: string[] = PopupConfig.disableFields;
     _showPlanning: any = PopupConfig.showPlanning;
-    listDistrictCodes: DistrictModel[] = [];
+    // listDistrictCodes: DistrictModel[] = [];
     listWardCodes: WardModel[] = [];
     listTypes: ObjTypeModel[] = [];
     listMarketType: any;
@@ -80,7 +83,7 @@ export class LayerFormDetailCreateComponent implements OnInit {
     formCall: string;
     // location 
     districtWardCoord: any[];
-    districtCode: string;
+    // districtCode: string;
     wardCode: string;
     distWard: any = {};
     // PrimeNG TreeTable trong combobox
@@ -96,8 +99,10 @@ export class LayerFormDetailCreateComponent implements OnInit {
     constructor(public toast: ToastrService,
         public translate: TranslateService,
         public marketDetailService: MarketDetailService,
+        private administrativeService: AdministrativeUnitService,
         private authService: AuthService, private layerFormService: LayerFormService,
         private fieldsService: FieldsService, private userPermService: UserPermissionService) {
+            this.getWard();
     }
 
     ngOnInit(): void {
@@ -105,17 +110,20 @@ export class LayerFormDetailCreateComponent implements OnInit {
             if (data.isCall) {
                 this.isHidden = false;
                 this.districtWardCoord = data.districtWardCoord;
-                this.districtCode = data.districtCode;
+                // this.districtCode = data.districtCode;
                 this.wardCode = data.wardCode;
-                this.districtCode = data.districtCode;
+                // // this.districtCode = data.districtCode;
                 this.distWard = data.distWard;
-                let address = this.distWard?.ward?.name + ', ' + this.distWard?.district?.type + ' ' + this.distWard?.district?.name;
+                // let address = this.distWard?.ward?.name + ', ' + this.distWard?.district?.type + ' ' + this.distWard?.district?.name;
+                let address = this.distWard?.ward?.name;
 
+                // const wardControl = this.controls.find(control => control.code === "Ward");
+                // wardControl.options = await this.getOptions('{CatApiURL}/Ward/of/' + this.districtCode);
                 const wardControl = this.controls.find(control => control.code === "Ward");
-                wardControl.options = await this.getOptions('{CatApiURL}/Ward/of/' + this.districtCode);
+                wardControl.options = this.listWardCodes;
 
                 this.form.controls["Address"].setValue(address);
-                this.form.controls["District"].setValue(this.districtCode);
+                // this.form.controls["District"].setValue(this.districtCode);
                 this.form.controls["Ward"].setValue(this.wardCode);
             }
         });
@@ -163,6 +171,8 @@ export class LayerFormDetailCreateComponent implements OnInit {
             if (data[i].componentUI === "Combobox(SingleChoice)") {                
                 if (data[i].code !== 'Ward') {
                     option = await this.getOptions(data[i].apiURL ? data[i].apiURL : '');
+                } else {
+                    option = this.listWardCodes;
                 }
             }
             const object = {
@@ -207,41 +217,38 @@ export class LayerFormDetailCreateComponent implements OnInit {
 
     //#region load data & crud data
     loadData(id) {
-        try {
-            this.service.getDetail(id).subscribe(async rs => {
-                let result = rs as ApiReturnModel;
-                if (result.code == 0) {
-                    this.planningDetail = result.data;
-                    const districtCode = this.planningDetail.district.code;
-                    const wardCode = this.planningDetail.ward.code;
-                    const wardControl = this.controls.find(control => control.code === "Ward");
-                    wardControl.options = await this.getOptions('{CatApiURL}/Ward/of/' + districtCode);
-                    this.form.controls["Ward"].setValue(wardCode);
-                    this.controls.forEach(control => {
-                        for (const [key, value] of Object.entries(this.planningDetail)) {
-                            if (control.code.toLowerCase() === key.toLocaleLowerCase()) {
-                                this.form.controls[control.code].setValue(value);
-                                if (control.controlType === "checkbox") this.form.controls[control.code].setValue(Number(value));
-                                if (control.componentUI === "Combobox(SingleChoice)") {
-                                    let va: any = value
-                                    if (va === null) va = '';
-                                    this.form.controls[control.code].setValue(va ? va.code : va);
-                                }
-                            }
-                            if (control.code === "StageCode") {
-                                this.form.controls["StageCode"].setValue(this.planningDetail.stageCode);
+        if (!id) return;
+        this.service.getDetail(id).subscribe(async rs => {
+            let result = rs as ApiReturnModel;
+            if (result.code == 0) {
+                this.planningDetail = result.data;
+                // const districtCode = this.planningDetail.district.code;
+                const wardCode = this.planningDetail.ward.code;
+                // const wardControl = this.controls.find(control => control.code === "Ward");
+                // wardControl.options = await this.getOptions('{CatApiURL}/Ward/of/' + districtCode);
+                this.form.controls["Ward"].setValue(wardCode);
+                this.controls.forEach(control => {
+                    for (const [key, value] of Object.entries(this.planningDetail)) {
+                        if (control.code.toLowerCase() === key.toLocaleLowerCase()) {
+                            this.form.controls[control.code].setValue(value);
+                            if (control.controlType === "checkbox") this.form.controls[control.code].setValue(Number(value));
+                            if (control.componentUI === "Combobox(SingleChoice)") {
+                                let va: any = value
+                                if (va === null) va = '';
+                                this.form.controls[control.code].setValue(va ? va.code : va);
                             }
                         }
-                    });
-                } else {
-                    if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
-                }
-            }, error => {
-                this.toast.error(error.message);
-            })
-        } catch (error) {
+                        if (control.code === "StageCode") {
+                            this.form.controls["StageCode"].setValue(this.planningDetail.stageCode);
+                        }
+                    }
+                });
+            } else {
+                if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
+            }
+        }, error => {
             this.toast.error(error.message);
-        }
+        })
     }
 
     submit() {
@@ -400,6 +407,7 @@ export class LayerFormDetailCreateComponent implements OnInit {
         this.service = data.service;
         this.objType = data.objType;
         this.planningId = data.planningId;
+        this.isCreatePage = !this.planningId;
         this.planningCode = data.planningCode;
         this.planningCodeDetail = data.planningCodeDetail;
         this.planningType = data.planningType;
@@ -420,52 +428,65 @@ export class LayerFormDetailCreateComponent implements OnInit {
         this.form.reset()
         // this.marketDetailService.districtWardCoord = null;
         this.listWardCodes = [];
-        this.listDistrictCodes = []
+        // this.listDistrictCodes = []
         this.planningDetail = null;
-        this.districtCode = '';
+        // this.districtCode = '';
         this.wardCode = '';
         this.districtWardCoord = [];
         this.distWard = {};
         this.onClose.emit();
     }
 
-    // LẤY QUẬN/HUYỆN
-    async getDistrict() {
-        try {
-            await this.marketDetailService.getDistrict().toPromise().then(rs => {
-                let result = rs as ApiReturnModel;
-                if (result.code == 0) {
-                    this.listDistrictCodes = result.data
-                } else {
-                    if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
-                }
-            }, error => {
-                this.toast.error(error.message);
-            })
-        } catch (error) {
-            this.toast.error(error.message);
-        }
-    }
+    // // LẤY QUẬN/HUYỆN
+    // async getDistrict() {
+    //     try {
+    //         await this.marketDetailService.getDistrict().toPromise().then(rs => {
+    //             let result = rs as ApiReturnModel;
+    //             if (result.code == 0) {
+    //                 this.listDistrictCodes = result.data
+    //             } else {
+    //                 if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
+    //             }
+    //         }, error => {
+    //             this.toast.error(error.message);
+    //         })
+    //     } catch (error) {
+    //         this.toast.error(error.message);
+    //     }
+    // }
 
     // LẤY PHƯỜNG/XÃ
-    getWard(districtCode: any, wardCode?: any) {
-        if (districtCode) {
-            try {
-                this.marketDetailService.getWard(districtCode).toPromise().then(rs => {
-                    let result = rs as ApiReturnModel;
-                    if (result.code == 0) {
-                        this.listWardCodes = result.data
-                    } else {
-                        if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
-                    }
-                }, error => {
-                    this.toast.error(error.message);
-                })
-            } catch (error) {
-                this.toast.error(error.message);
+    getWard() {
+        const provinceId = CacheAll.getCookie(CacheConst.PROVINCE_ID);
+        this.administrativeService.getWardByProvinceId(provinceId, 'name', 'asc', '').toPromise().then(rs => {
+            let result = rs as ApiReturnModel;
+            if (result.code == 0) {
+                this.listWardCodes = result.data
+            } else {
+                if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
             }
-        }
+        }, error => {
+            this.toast.error(error.message);
+        })
     }
+    // getWard(districtCode: any, wardCode?: any) {
+    //     if (districtCode) {
+    //         try {
+    //             this.marketDetailService.getWard(districtCode).toPromise().then(rs => {
+    //                 let result = rs as ApiReturnModel;
+    //                 if (result.code == 0) {
+    //                     this.listWardCodes = result.data
+    //                 } else {
+    //                     if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
+    //                 }
+    //             }, error => {
+    //                 this.toast.error(error.message);
+    //             })
+    //         } catch (error) {
+    //             this.toast.error(error.message);
+    //         }
+    //     }
+    // }
 
     openChoseLocation() {
         this.isHidden = true;
