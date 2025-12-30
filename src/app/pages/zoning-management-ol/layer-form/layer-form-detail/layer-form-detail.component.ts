@@ -32,9 +32,9 @@ import { ObjClassModel } from '@app/core/services/permission/models/permission.m
 import { PermissionType } from '@app/core/services/permission/enums/permission.enum';
 import { UserPermissionService } from '@app/core/services/permission/services/user-permission.service';
 import { PopupConfig } from '@app/pages/zoning-management-ol/reused/popup-data/poup-data.config';
-import { BaseService } from '../../shared/services/base.service';
 import { BasicService } from '@app/core/services/basic/basic.service';
 import { ObjectFieldShowType } from '@app/shared/enums/object-field-show-type.enum';
+import { DetailBaseService } from '../../shared/services/detail-base.service';
 
 @Component({
   selector: 'layer-form-detail',
@@ -118,7 +118,7 @@ export class LayerFormDetailComponent implements OnInit {
     private layerListService: LayerListService,
     private layerFormService: LayerFormService,
     private userPermService: UserPermissionService,
-    private baseService: BaseService,
+    private detailBaseService: DetailBaseService,
     private basicServce: BasicService
   ) {
     this.activatedRoute.queryParams.subscribe(data => {
@@ -607,12 +607,12 @@ export class LayerFormDetailComponent implements OnInit {
         break;
       default:
           const objClassName = this.basicServce.getObjClassNameByCode(layerCode);
-          this.baseService.objClassCode = layerCode;
+          this.detailBaseService.objClassCode = layerCode;
           this.title = objClassName;
           this.titleDetail = this.translate.instant('global_detail');
           this.titleCreate = this.translate.instant('global_create');
           this.titleUpdate = this.translate.instant('global_update');
-          this.services = this.baseService;
+          this.services = this.detailBaseService;
           this.objType = '';
           break;
     }

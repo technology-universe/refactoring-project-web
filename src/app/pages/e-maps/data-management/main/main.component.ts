@@ -1488,7 +1488,13 @@ export class MainComponent implements AfterViewInit {
     const data = $event.data;
     const obj = AutoFormProcess.ProcessingDataToObject(data) as any;
 
-    const shape = obj?.shape ?? obj?.Shape;
+    const shape =
+      obj?.shape ??
+      obj?.Shape ??
+      data.shape?.value ??
+      data.Shape?.value ??
+      data.shape ??
+      data.Shape;
     const shapeType =
       shape?.type ?? shape?.startsWith('POINT(')
         ? DrawType.Point
@@ -1540,7 +1546,10 @@ export class MainComponent implements AfterViewInit {
       }
     }
 
-    this._updateFeature(this._selectedLayerToUpdate, $event.id, obj);
+    this._updateFeature(this._selectedLayerToUpdate, $event.id, {
+      ...obj,
+      shape,
+    });
   }
 
   handleDeleteFeature($event) {
