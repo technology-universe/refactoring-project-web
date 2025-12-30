@@ -1784,9 +1784,12 @@ export class MainClusterComponent implements AfterViewInit {
     const obj = AutoFormProcess.ProcessingDataToObject(data) as any;
 
     const shape =
-      this._selectedLayerToUpdate.type === ModelType.Dynamic
-        ? data?.Shape
-        : obj?.shape;
+      obj?.shape ??
+      obj?.Shape ??
+      data.shape?.value ??
+      data.Shape?.value ??
+      data.shape ??
+      data.Shape;
     const shapeType =
       shape?.type ?? shape?.startsWith('POINT(')
         ? DrawType.Point
@@ -1839,7 +1842,10 @@ export class MainClusterComponent implements AfterViewInit {
       }
     }
 
-    this._updateFeature(this._selectedLayerToUpdate, $event.id, obj);
+    this._updateFeature(this._selectedLayerToUpdate, $event.id, {
+      ...obj,
+      shape,
+    });
   }
 
   handleDeleteFeature($event) {
