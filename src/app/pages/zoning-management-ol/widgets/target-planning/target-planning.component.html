@@ -1,5 +1,6 @@
 <div class="card stretch-card zoning" [hidden]="isHidden">
     <app-diary-target-planning></app-diary-target-planning>
+    <app-target-result></app-target-result> <!-- THÊM MỚI -->
     <div class="card-header">
         <div class="row">
             <h3 class="page-title text-uppercase">
@@ -41,6 +42,22 @@
                                         (click)="edit(rowData.id)"><span class="mdi mdi-pencil text-primary"></span></button>
                                     <button class="btn btn-action" title="{{'global_delete' | translate}}"
                                         (click)="delete(rowData.id)"><span class="mdi mdi-delete text-danger"></span></button>
+
+                                    <!-- THÊM MỚI - Nút Kết quả -->
+                                    <button class="btn btn-action" 
+                                        [title]="hasResult(rowData.id) ? 'Cập nhật kết quả' : 'Tạo kết quả'"
+                                        (click)="openResult(rowData.id)">
+                                        <span class="mdi mdi-clipboard-check" 
+                                            [ngClass]="hasResult(rowData.id) ? 'text-success' : 'text-warning'"></span>
+                                    </button>
+
+                                    <!-- THÊM MỚI - Nút Xóa kết quả (chỉ hiện khi có kết quả) -->
+                                    <button class="btn btn-action" 
+                                        title="Xóa kết quả"
+                                        *ngIf="hasResult(rowData.id)"
+                                        (click)="deleteResult(rowData.id)">
+                                        <span class="mdi mdi-close-circle text-danger"></span>
+                                    </button>
                                 </td>
                                 <td>
                                     <p-treeTableToggler [rowNode]="rowNode"></p-treeTableToggler>
@@ -63,3 +80,5 @@
 
 <app-target-planning-create></app-target-planning-create>
 <confirm-modal #confirmTargetDeleteModal (onClick)="submit($event)" [title]="title" [content]="subTitle" [type]="modalType"></confirm-modal>
+<!-- THÊM MỚI - Modal xác nhận xóa kết quả -->
+<confirm-modal #confirmResultDeleteModal (onClick)="submitDeleteResult($event)" [title]="title" [content]="subTitle" [type]="modalType"></confirm-modal>

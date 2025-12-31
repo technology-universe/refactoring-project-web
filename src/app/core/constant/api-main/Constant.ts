@@ -552,6 +552,15 @@ export const Constant = {
     ITP_TARGET_PLANNING_UPDATE: "ITPTargetPlanning/{id}",
     ITP_TARGET_PLANNING_DELETE: "ITPTargetPlanning/{id}",
 
+    // ITP TARGET PLANNING RESULT
+    ITP_TARGET_PLANNING_RESULT_LIST: 'ITPTargetPlanningResult',
+    ITP_TARGET_PLANNING_RESULT_GETBYPLAN: 'ITPTargetPlanningResult?targetPlanningId={planId}',
+    ITP_TARGET_PLANNING_RESULT_SEARCH: "ITPTargetPlanningResult?sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}&targetPlanningId={planningId}",
+    ITP_TARGET_PLANNING_RESULT_DETAIL: 'ITPTargetPlanningResult/{id}',
+    ITP_TARGET_PLANNING_RESULT_CREATE: "ITPTargetPlanningResult",
+    ITP_TARGET_PLANNING_RESULT_UPDATE: "ITPTargetPlanningResult/{id}",
+    ITP_TARGET_PLANNING_RESULT_DELETE: "ITPTargetPlanningResult/{id}",
+
     // ITP DIARY PLANNING
     ITP_DIARY_PLANNING_LIST: 'ITPDiaryPlanning',
     ITP_DIARY_PLANNING_GETBYPLAN: 'ITPDiaryPlanning/GetByPlan?planId={planId}&classCode={classCode}&sortBy={sortBy}&sortOrder={sortOrder}',
@@ -1115,5 +1124,7 @@ export const Constant = {
     // API trending
     PREDICTION: 'Predict?model={model}&objclassCode={objclassCode}',
     PREDICTION_CREATE: 'Predict',
+
+    GET_STATUS_BY_OBJCLASS:'SysStatus/byObjClass/{typeCode}',
 
   }
