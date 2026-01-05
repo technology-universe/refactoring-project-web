@@ -58,13 +58,16 @@ export class BackupDataComponent implements OnInit {
   taskId: string;
   taskDetail: SyncTaskModel = this.taskService.sampleTask;
   isShowPassword: boolean = false;
+  backupFolders = [];
+  selectedBackupFolder: any;
 
   constructor(
     public authService: AuthService,
     private taskService: SyncTaskService,
     public toast: ToastrService,
     public translate: TranslateService,
-    private backupService: BackupDataService
+    private backupService: BackupDataService,
+    private mainService: MainService
   ) {}
 
   ngOnInit() {
@@ -75,6 +78,7 @@ export class BackupDataComponent implements OnInit {
       syncStatus: new FormControl(''),
     });
     this.loadData();
+    this.loadBackupFolders();
   }
 
   get name() {
@@ -197,6 +201,15 @@ export class BackupDataComponent implements OnInit {
         }
       );
     }
+  }
+
+  loadBackupFolders() {
+    this.mainService
+      .getListObjTypesByObjClass('BackupFolder', '')
+      .subscribe((rs: any) => {
+        this.backupFolders = rs?.data ?? [];
+        this.selectedBackupFolder = this.backupFolders?.[0];
+      });
   }
 
   loadData() {

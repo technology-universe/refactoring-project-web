@@ -6,6 +6,7 @@ import { SharedModule } from '@shared/shared.module';
 import { ReusedModule } from '@reused/reused.module';
 
 import { BackupDataComponent } from './backup-data.component';
+import { DropdownModule } from 'primeng/dropdown';
 
 @NgModule({
   declarations: [BackupDataComponent],
@@ -13,7 +14,8 @@ import { BackupDataComponent } from './backup-data.component';
     CommonModule,
     BackupDataRoutingModule,
     SharedModule,
-    ReusedModule
-  ]
+    ReusedModule,
+    DropdownModule,
+  ],
 })
-export class BackupDataModule { }
+export class BackupDataModule {}

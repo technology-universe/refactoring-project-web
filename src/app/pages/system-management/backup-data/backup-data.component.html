@@ -108,6 +108,26 @@
                   </div>
                 </div>
 
+                <!-- Thư mục lưu trữ -->
+                <div class="row mb-3">
+                  <label
+                    for="description"
+                    class="col-form-p col-lg-3 col-md-4 font-weight-bold pt-2"
+                  >
+                    Thư mục lưu trữ:
+                  </label>
+                  <div class="col-lg-8 col-md-7">
+                    <p-dropdown
+                      [ngModelOptions]="{ standalone: true }"
+                      [options]="backupFolders"
+                      [(ngModel)]="selectedBackupFolder"
+                      optionLabel="name"
+                      styleClass="w-100"
+                      placeholder="--- Chọn thư mục lưu trữ ---"
+                    ></p-dropdown>
+                  </div>
+                </div>
+
                 <!-- Thời gian -->
                 <div class="row mb-3">
                   <label
