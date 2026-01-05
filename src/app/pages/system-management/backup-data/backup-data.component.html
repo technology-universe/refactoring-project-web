@@ -26,6 +26,14 @@
           <span>{{ 'backup_data-title' | translate }}</span>
           <div class="group-right-items">
             <button
+              class="btn btn-info"
+              (click)="visible = true"
+              title="Danh sách File Backup"
+            >
+              <em class="mdi mdi-file-document-multiple"></em>
+              Danh sách File Backup
+            </button>
+            <button
               class="btn btn-danger"
               (click)="openModal()"
               title="{{ 'backup_data-quick_backup' | translate }}"
@@ -287,3 +295,57 @@
   [content]="subTitle"
   [type]="modalType"
 ></confirm-modal>
+
+<p-dialog
+  header="Danh sách File Backup"
+  [modal]="true"
+  [(visible)]="visible"
+  [style]="{ 'min-width': '30rem', 'max-width': '80vw' }"
+>
+  <p-table
+    #dt
+    [value]="backupFiles"
+    styleClass="p-datatable-sm"
+    [paginator]="true"
+    [rows]="10"
+    [globalFilterFields]="['code', 'nameAlias']"
+    [scrollable]="true"
+    scrollHeight="calc(60vh - 100px)"
+  >
+    <ng-template pTemplate="caption">
+      <div class="flex">
+        <input
+          pInputText
+          type="text"
+          (input)="dt.filterGlobal($event.target.value, 'contains')"
+          placeholder="Nhập từ khóa tìm kiếm"
+        />
+      </div>
+    </ng-template>
+    <ng-template pTemplate="header">
+      <tr>
+        <th>Mã</th>
+        <th>Tên</th>
+        <th>Thời gian</th>
+        <th>{{ 'global_action' | translate }}</th>
+      </tr>
+    </ng-template>
+    <ng-template pTemplate="body" let-file>
+      <tr>
+        <td>{{ file.code }}</td>
+        <td>{{ file.nameAlias }}</td>
+        <td>{{ file.createdAt | date : 'dd/MM/yyyy HH:mm:ss' }}</td>
+        <td>
+          <button
+            pButton
+            pRipple
+            icon="pi pi-download"
+            class="p-button-rounded p-button-sm p-button-text"
+            pTooltip="{{ 'global_download' | translate }}"
+            (click)="downloadBackupFile(file.name)"
+          ></button>
+        </td>
+      </tr>
+    </ng-template>
+  </p-table>
+</p-dialog>

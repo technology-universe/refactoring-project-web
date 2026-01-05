@@ -16,6 +16,8 @@ import {
   SyncTaskModel,
 } from '../shared/models/sync-task.model';
 import { SyncTaskService } from '../shared/services/sync-task.service';
+import { MainService } from '@app/core/services/main/main.service';
+import { saveAs } from 'file-saver';
 
 @Component({
   selector: 'app-backup-data',
@@ -32,7 +34,11 @@ export class BackupDataComponent implements OnInit {
 
   date = new Date();
   firstDay = new Date(this.date.getFullYear(), this.date.getMonth(), 1);
-  today: string = formatDate(this.firstDay.toISOString(), 'yyyy-MM-dd', 'en-US');
+  today: string = formatDate(
+    this.firstDay.toISOString(),
+    'yyyy-MM-dd',
+    'en-US'
+  );
   // today: string = formatDate(new Date().toISOString(), 'yyyy-MM-dd', 'en-US');
   data: SyncDataModel = {
     // Hàng ngày, hàng tháng, hàng năm
@@ -52,12 +58,14 @@ export class BackupDataComponent implements OnInit {
   listStatus: SyncStatusModel[] = [];
   activeStatus: SyncStatusModel[] = [];
   //
+  visible: boolean = false;
   isCreatePage: boolean = true;
   actionFormGroup: FormGroup;
   activeUrl: string;
   taskId: string;
   taskDetail: SyncTaskModel = this.taskService.sampleTask;
   isShowPassword: boolean = false;
+  backupFiles = [];
   backupFolders = [];
   selectedBackupFolder: any;
 
@@ -79,6 +87,7 @@ export class BackupDataComponent implements OnInit {
     });
     this.loadData();
     this.loadBackupFolders();
+    this.loadBackupFiles();
   }
 
   get name() {
@@ -96,7 +105,10 @@ export class BackupDataComponent implements OnInit {
 
   submit() {
     if (this.data.period != 'PERIODIC') {
-      if (!this.data.time || (this.data.period == 'MONTHLY' && !this.data.monthly_day)) {
+      if (
+        !this.data.time ||
+        (this.data.period == 'MONTHLY' && !this.data.monthly_day)
+      ) {
         return this.toast.error(
           this.translate.instant('sync-task-datetime-invalid')
         );
@@ -210,6 +222,22 @@ export class BackupDataComponent implements OnInit {
         this.backupFolders = rs?.data ?? [];
         this.selectedBackupFolder = this.backupFolders?.[0];
       });
+  }
+
+  loadBackupFiles() {
+    this.mainService.loadBackupFiles().subscribe((rs: any) => {
+      this.backupFiles = rs?.data ?? [];
+    });
+  }
+
+  downloadBackupFile(fileName: string) {
+    if (!fileName) this.toast.error('Tên tập tin không hợp lệ');
+    this.mainService.downloadBackupFile(fileName).subscribe(
+      (rs) => saveAs(rs, fileName),
+      (error) => {
+        this.toast.error(error.message);
+      }
+    );
   }
 
   loadData() {
