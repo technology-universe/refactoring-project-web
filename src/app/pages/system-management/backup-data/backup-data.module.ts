@@ -6,6 +6,13 @@ import { SharedModule } from '@shared/shared.module';
 import { ReusedModule } from '@reused/reused.module';
 
 import { BackupDataComponent } from './backup-data.component';
+import { DropdownModule } from 'primeng/dropdown';
+import { DialogModule } from 'primeng/dialog';
+import { TableModule } from 'primeng/table';
+import { ButtonModule } from 'primeng/button';
+import { RippleModule } from 'primeng/ripple';
+import { TooltipModule } from 'primeng/tooltip';
+import { InputTextModule } from 'primeng/inputtext';
 
 @NgModule({
   declarations: [BackupDataComponent],
@@ -13,7 +20,14 @@ import { BackupDataComponent } from './backup-data.component';
     CommonModule,
     BackupDataRoutingModule,
     SharedModule,
-    ReusedModule
-  ]
+    ReusedModule,
+    DropdownModule,
+    DialogModule,
+    TableModule,
+    ButtonModule,
+    RippleModule,
+    TooltipModule,
+    InputTextModule,
+  ],
 })
-export class BackupDataModule { }
+export class BackupDataModule {}
