@@ -1,0 +1,160 @@
+<div class="modal fade" [ngClass]="{'show': !isHidden}" [style.display]="!isHidden ? 'block' : 'none'" 
+     tabindex="-1" role="dialog" #targetResultModal>
+  <div class="modal-dialog modal-lg" role="document">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title">
+          {{ isCreatePage ? 'Tạo kết quả tiêu chí quy hoạch' : 'Cập nhật kết quả tiêu chí quy hoạch' }}
+        </h5>
+        <button type="button" class="close" (click)="close()">
+          <span aria-hidden="true">&times;</span>
+        </button>
+      </div>
+
+      <div class="modal-body">
+        <form [formGroup]="resultForm">
+          <!-- Row 1: Trạng thái kết quả & Người đánh giá -->
+          <div class="row">
+            <!-- Trạng thái kết quả -->
+            <div class="col-md-6">
+              <div class="form-group mb-1">
+                <label class="form-label mb-0">{{'zoning-management-target-result' | translate}} <span class="text-danger">*</span></label>
+                <select class="form-control mt-1" formControlName="resultStatusId">
+                  <option *ngFor="let status of resultStatuses" [value]="status.id">
+                    {{ status.name }}
+                  </option>
+                </select>
+                <small class="text-danger mt-0 d-block" 
+                       *ngIf="resultForm.get('resultStatusId').invalid && resultForm.get('resultStatusId').touched">
+                  Vui lòng chọn Kết quả đánh giá
+                </small>
+              </div>
+            </div>
+
+            <!-- Người đánh giá -->
+            <div class="col-md-6">
+              <div class="form-group mb-1">
+                <label class="form-label mb-0">Người đánh giá <span class="text-danger">*</span></label>
+                <input type="text" class="form-control mt-1" formControlName="evaluator" 
+                       placeholder="Nhập tên người đánh giá">
+                <small class="text-danger mt-0 d-block" 
+                       *ngIf="resultForm.get('evaluator').invalid && resultForm.get('evaluator').touched">
+                  Vui lòng nhập người đánh giá
+                </small>
+              </div>
+            </div>
+          </div>
+
+          <!-- Row 2: Ngày đánh giá & Preview trạng thái -->
+          <div class="row mt-2">
+            <!-- Ngày đánh giá -->
+            <div class="col-md-6">
+              <div class="form-group mb-1">
+                <label class="form-label mb-0">Ngày đánh giá <span class="text-danger">*</span></label>
+                <input type="date" class="form-control mt-1" formControlName="evaluatedAt">
+                <small class="text-danger mt-0 d-block" 
+                       *ngIf="resultForm.get('evaluatedAt').invalid && resultForm.get('evaluatedAt').touched">
+                  Vui lòng chọn ngày đánh giá
+                </small>
+              </div>
+            </div>
+
+            <!-- Preview trạng thái -->
+            <div class="col-md-6">
+              <div class="form-group mb-1">
+                <label class="form-label mb-0">Xem trước trạng thái</label>
+                <div class="mt-1">
+                  <ng-container *ngIf="resultForm.get('resultStatusId').value; else noStatus">
+                    <ng-container *ngFor="let status of resultStatuses">
+                      <span *ngIf="status.id === resultForm.get('resultStatusId').value"
+                            [ngStyle]="getStatusStyle(status.id)" class="status-badge">
+                        {{ status.name }}
+                      </span>
+                    </ng-container>
+                  </ng-container>
+                  <ng-template #noStatus>
+                    <span class="text-muted">Chưa chọn trạng thái</span>
+                  </ng-template>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Row 3: Tóm tắt kết quả -->
+          <div class="row mt-2">
+            <div class="col-md-12">
+              <div class="form-group mb-1">
+                <label class="form-label mb-0">Tóm tắt kết quả</label>
+                <textarea class="form-control mt-1" rows="2" formControlName="resultSummary" 
+                          placeholder="Nhập tóm tắt kết quả đánh giá"></textarea>
+              </div>
+            </div>
+          </div>
+
+          <!-- Row 4: Ghi chú -->
+          <div class="row mt-2">
+            <div class="col-md-12">
+              <div class="form-group mb-1">
+                <label class="form-label mb-0">{{ 'inspection-criminal-sign-doc-note' | translate }}</label>
+                <textarea class="form-control mt-1" rows="2" formControlName="note" 
+                          placeholder="Nhập ghi chú bổ sung (nếu có)"></textarea>
+              </div>
+            </div>
+          </div>
+          <!-- Row 5: Người nhận cảnh báo -->
+          <div class="row mt-2">
+            <div class="col-md-12">
+              <div class="form-group mb-1">
+                <label class="form-label mb-0">Người nhận cảnh báo</label>
+                <select class="form-control mt-1" formControlName="userId">
+                  <option *ngFor="let ele of users" [value]="ele.id">
+                    {{ ele.lastName + ' ' + ele.firstName }}
+                  </option>
+                </select>
+              </div>
+            </div>
+          </div>
+
+          <!-- Thông tin hướng dẫn -->
+          <div class="row mt-2">
+            <div class="col-md-12">
+              <div class="alert alert-info mt-1" role="alert">
+                <strong><i class="mdi mdi-information"></i> Hướng dẫn:</strong>
+                <ul class="mb-0 mt-0">
+                  <li>Chọn trạng thái phù hợp với kết quả đánh giá (Đạt/Không đạt)</li>
+                  <li>Người đánh giá là người thực hiện đánh giá tiêu chí này</li>
+                  <li>Tóm tắt kết quả nên mô tả ngắn gọn kết quả đạt được</li>
+                  <li>Cảnh báo tiêu chí không đạt sẽ được gửi qua người nhận được chọn</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </form>
+      </div>
+
+      <div class="row ml-2">
+          <div class="col-12 text-center">
+            <button
+              type="button"
+              class="btn btn-success mr-2 p-2"
+              [disabled]="isLoading"
+              (click)="save()"
+            >
+              {{ 'global_submit' | translate }}
+            </button>
+            <button
+              type="button"
+              class="btn btn-secondary p-2"
+              (click)="close()"
+            >
+              {{ 'global_cancel' | translate }}
+            </button>
+          </div>
+        </div>
+    </div>
+  </div>
+</div>
+
+<!-- Backdrop -->
+<div class="modal-backdrop fade" [ngClass]="{'show': !isHidden}" 
+     [style.display]="!isHidden ? 'block' : 'none'"></div>

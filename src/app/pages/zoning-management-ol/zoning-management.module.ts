@@ -39,7 +39,7 @@ import { DetailLayerFormComponent } from './layer-form/detail-layer-form/detail-
 import { NgxCaptureModule } from 'ngx-capture';
 import { LayerListGroupComponent } from './widgets/layer-list-group/layer-list-group.component';
 import { AutoFormModule } from '@app/reused/auto-form/auto-form.module';
-
+import { TargetResultComponent } from './widgets/target-result/target-result.component';
 @NgModule({
   declarations: [
     MainComponent,
@@ -70,6 +70,7 @@ import { AutoFormModule } from '@app/reused/auto-form/auto-form.module';
     LayerFormDetailCreateComponent,
     LayerFormDetailDetailComponent,
     DetailLayerFormComponent,
+    TargetResultComponent
   ],
   imports: [
     CommonModule,
