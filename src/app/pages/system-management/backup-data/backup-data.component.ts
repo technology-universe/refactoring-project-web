@@ -352,7 +352,7 @@ export class BackupDataComponent implements OnInit {
   }
 
   quickBackup($event) {
-    this.backupService.quickBackup().subscribe(
+    this.backupService.quickBackupV2().subscribe(
       (rs) => {
         const result = rs as ApiReturnModel;
         this.backupModal.close();

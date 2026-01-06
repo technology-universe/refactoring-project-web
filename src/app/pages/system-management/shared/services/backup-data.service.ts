@@ -34,6 +34,14 @@ export class BackupDataService {
     return this.http.get(url);
   }
 
+  quickBackupV2(database: string = environment.BACKUP_NAME) {
+    const url = this.systemApiUrl
+      .concat(Constant.QUICK_BACKUP_V2)
+      .replace('{database}', database);
+
+    return this.http.get(url);
+  }
+
   getBackupConfig(sortBy: string = 'name', sortOrder: string = 'asc') {
     const url = this.mainApiUrl
       .concat(Constant.GET_BACKUP_CONFIG)
