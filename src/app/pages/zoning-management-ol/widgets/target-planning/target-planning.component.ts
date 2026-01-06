@@ -14,6 +14,7 @@ import { DiaryTargetPlanningService } from '../../shared/services/diary-target-p
 import { TargetPlanningCreateComponent } from '../../widgets/target-planning-create/target-planning-create.component';
 import { DiaryTargetPlanningComponent } from '../../widgets/diary-target-planning/diary-target-planning.component';
 import { TargetResultComponent} from '../../widgets/target-result/target-result.component';
+
 @Component({
 	selector: 'app-target-planning',
 	templateUrl: './target-planning.component.html',
@@ -241,10 +242,59 @@ export class TargetPlanningComponent implements OnInit {
 		const target = this.targetPlannings.find(x => x.id === targetId);
 		return target?.targetPlanningResult;
 	}
-	// Lấy thông tin kết quả
+	// Lấy thông tin tiêu chí
 	getTarget(targetId: string): TargetPlanningModel | undefined {
 		const target = this.targetPlannings.find(x => x.id === targetId);
 		return target;
+	}
+	// Lấy tên trạng thái kết quả
+	getResultStatusName(targetId: string): string {
+		const result = this.getResult(targetId);
+		return result?.resultStatus?.name || '';
+	}
+
+	// Lấy người đánh giá
+	getResultEvaluator(targetId: string): string {
+		const result = this.getResult(targetId);
+		return result?.evaluator || 'N/A';
+	}
+	// Lấy ngày đánh giá
+	getResultDate(targetId: string): string {
+		const result = this.getResult(targetId);
+		if (!result?.evaluatedAt) return 'N/A';
+		
+		// Format date từ YYYY-MM-DD sang DD/MM/YYYY
+		try {
+			const date = new Date(result.evaluatedAt);
+			const day = String(date.getDate()).padStart(2, '0');
+			const month = String(date.getMonth() + 1).padStart(2, '0');
+			const year = date.getFullYear();
+			return `${day}/${month}/${year}`;
+		} catch (e) {
+			return result.evaluatedAt;
+		}
+	}
+	// Style cho badge kết quả
+	getResultBadgeStyle(styleUI: string): any {
+		if (styleUI) {
+			try {
+				const style = JSON.parse(styleUI);
+				return {
+					'color': style.textColor || '#fff',
+					'background-color': style.backgroundColor,
+					'padding': '6px 12px',
+					'border-radius': '6px',
+					'font-size': '13px',
+					'font-weight': '600',
+					'display': 'inline-flex',
+					'align-items': 'center',
+					'white-space': 'nowrap'
+				};
+			} catch (e) {
+				return {};
+			}
+		}
+		return {};
 	}
 	// Mở modal kết quả (tạo mới hoặc cập nhật)
 	openResult(targetId: string) {

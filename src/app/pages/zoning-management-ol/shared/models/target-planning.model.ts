@@ -18,7 +18,11 @@ export class ResultStatusModel {
     objClass?: string;
     styleUI?: string;
 }
-
+export class UserModel {
+    id?: string;
+    firstName?: string;
+    lastName?: string;
+}
 // Model chính cho Target Result
 export class TargetResultModel {
     id?: string;
@@ -28,10 +32,11 @@ export class TargetResultModel {
     evaluatedAt?: string;             // Ngày đánh giá (format: YYYY-MM-DD)
     targetPlanningId?: string;        // ID của tiêu chí (dùng khi create/update)
     resultStatusId?: string;          // ID của trạng thái (dùng khi create/update)
-    
+    userId?: string;
     // Nested objects (dùng khi display)
     targetPlanning?: TargetPlanningModel;
     resultStatus?: ResultStatusModel;
+    user?: UserModel;
 }
 
 

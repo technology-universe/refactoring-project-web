@@ -18,9 +18,8 @@
             <!-- Trạng thái kết quả -->
             <div class="col-md-6">
               <div class="form-group mb-1">
-                <label class="form-label mb-0">Kết quả đánh giá <span class="text-danger">*</span></label>
+                <label class="form-label mb-0">{{'zoning-management-target-result' | translate}} <span class="text-danger">*</span></label>
                 <select class="form-control mt-1" formControlName="resultStatusId">
-                  <option value="">-- Chọn trạng thái --</option>
                   <option *ngFor="let status of resultStatuses" [value]="status.id">
                     {{ status.name }}
                   </option>
@@ -102,6 +101,19 @@
               </div>
             </div>
           </div>
+          <!-- Row 5: Người nhận cảnh báo -->
+          <div class="row mt-2">
+            <div class="col-md-12">
+              <div class="form-group mb-1">
+                <label class="form-label mb-0">Người nhận cảnh báo</label>
+                <select class="form-control mt-1" formControlName="userId">
+                  <option *ngFor="let ele of users" [value]="ele.id">
+                    {{ ele.lastName + ' ' + ele.firstName }}
+                  </option>
+                </select>
+              </div>
+            </div>
+          </div>
 
           <!-- Thông tin hướng dẫn -->
           <div class="row mt-2">
@@ -109,9 +121,10 @@
               <div class="alert alert-info mt-1" role="alert">
                 <strong><i class="mdi mdi-information"></i> Hướng dẫn:</strong>
                 <ul class="mb-0 mt-0">
-                  <li>Chọn trạng thái phù hợp với kết quả đánh giá (Đạt/Không đạt/...)</li>
+                  <li>Chọn trạng thái phù hợp với kết quả đánh giá (Đạt/Không đạt)</li>
                   <li>Người đánh giá là người thực hiện đánh giá tiêu chí này</li>
                   <li>Tóm tắt kết quả nên mô tả ngắn gọn kết quả đạt được</li>
+                  <li>Cảnh báo tiêu chí không đạt sẽ được gửi qua người nhận được chọn</li>
                 </ul>
               </div>
             </div>

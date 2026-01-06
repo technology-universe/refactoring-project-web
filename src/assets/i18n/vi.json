@@ -3542,6 +3542,7 @@
     "zoning-management-target-name": "Tên tiêu chí",
     "zoning-management-target-description": "Mô tả tiêu chí",
     "zoning-management-target-note": "Nội dung tiêu chí",
+    "zoning-management-target-result": "Kết quả đánh giá",
     "zoning-management-target-parent": "Tiêu chí cha",
     "zoning-management-target-code_require": "Mã tiêu chí là bắt buộc",
     "zoning-management-target-name_require": "Tên tiêu chí là bắt buộc",
