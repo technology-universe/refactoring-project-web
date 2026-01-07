@@ -7,7 +7,7 @@
                         <searchbox [id]='"searchLegalDocument"' [value]="searchKey" (onSearch)="search($event)"></searchbox>
                     </div>
                 </form>
-                <sync-button (onClick)="syncConfig()"></sync-button>
+                <sync-button [objClassCode]="legalDocumentType" (onClick)="syncConfig()"></sync-button>
                 <app-category-export-excel *ngIf="isAdmin()" [objClassCode]="legalDocumentType" [moduleUrl]="environment.CAT_API_URL" [searchKey] = "searchKey"></app-category-export-excel>
             </div>
         </div>

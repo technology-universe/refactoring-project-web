@@ -8,7 +8,7 @@
                     </div>
                 </form>
                 <!-- <button *ngIf="isAdmin()" (click)="syncConfig()" class="btn btn-warning btnHeader" ><em class="mdi mdi-sync"></em> {{"log_system-sync" | translate}}</button> -->
-                <sync-button (onClick)="syncConfig()"></sync-button>
+                <sync-button [objClassCode]="Religion" (onClick)="syncConfig()"></sync-button>
                 <app-category-export-excel *ngIf="isAdmin()" [objClassCode]="Religion" [moduleUrl]="environment.CAT_API_URL" [searchKey] = "searchKey"></app-category-export-excel>
             </div>
         </div>
