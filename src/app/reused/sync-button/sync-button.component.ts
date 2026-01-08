@@ -2,6 +2,7 @@ import {
   ChangeDetectorRef,
   Component,
   EventEmitter,
+  Input,
   OnInit,
   Output,
 } from '@angular/core';
@@ -11,6 +12,8 @@ import { getUserFeature } from '@app/core/utils/user-params.util';
 import { TranslateService } from '@ngx-translate/core';
 import { ToastrService } from 'ngx-toastr';
 import { ConfirmationService } from 'primeng/api';
+import { HttpClient } from '@angular/common/http';
+import { environment } from '@env/environment';
 
 @Component({
   selector: 'sync-button',
@@ -19,6 +22,8 @@ import { ConfirmationService } from 'primeng/api';
   providers: [ConfirmationService],
 })
 export class SyncButtonComponent implements OnInit {
+  @Input() objClassCode: string;
+
   @Output() onClick = new EventEmitter();
 
   userFeature = getUserFeature();
@@ -33,7 +38,8 @@ export class SyncButtonComponent implements OnInit {
     private _translateService: TranslateService,
     private _toastService: ToastrService,
     private _location: Location,
-    private _cdRef: ChangeDetectorRef
+    private _cdRef: ChangeDetectorRef,
+    private _httpClient: HttpClient
   ) {}
 
   ngOnInit(): void {}
@@ -64,10 +70,18 @@ export class SyncButtonComponent implements OnInit {
       rejectIcon: 'none',
       rejectButtonStyleClass: 'p-button-text',
       accept: () => {
-        if (this.success) this._toastService.success(this.success);
-        else this.onClick.emit();
+        if (this.success) {
+          this._toastService.success(this.success);
+          this.submitSync();
+        } else this.onClick.emit();
       },
       reject: () => {},
     });
+  }
+
+  submitSync() {
+    const url =
+      environment.CAT_API_URL + 'Synchronization/' + this.objClassCode;
+    this._httpClient.get(url).subscribe();
   }
 }

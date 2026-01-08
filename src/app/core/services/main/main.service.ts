@@ -706,4 +706,18 @@ export class MainService {
   }
 
   //#endregion
+
+  //#region SysFile
+
+  public loadBackupFiles() {
+    const url = this.systemApiUrl.concat('SysFile?sortOrder=desc&sortBy=createdAt&fileTypeCode=BACKUP');
+    return this.http.get(url);
+  }
+
+  public downloadBackupFile(fileName: string) {
+    const url = this.systemApiUrl.concat('File/DownloadNew/BACKUP/' + fileName);
+    return this.http.get(url, { responseType: 'blob' });
+  }
+
+  //#endregion
 }

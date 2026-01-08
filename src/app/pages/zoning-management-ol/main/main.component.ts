@@ -53,8 +53,8 @@ import { AddOnWidgetComponent } from '../widgets/add-on-widget/add-on-widget.com
 import { ActivatedRoute } from '@angular/router';
 import { BasicService } from '@app/core/services/basic/basic.service';
 import { GlobalVariables } from '@app/core/constant/global-variables';
-import { debounceTime, delay, distinctUntilChanged } from 'rxjs/operators';
-import { Subject, Subscription, fromEvent } from 'rxjs';
+import { delay } from 'rxjs/operators';
+import { Subscription, fromEvent } from 'rxjs';
 import WMTSCapabilities from 'ol/format/WMTSCapabilities';
 import { LayerListGroupComponent } from '../widgets/layer-list-group/layer-list-group.component';
 import { isBNH } from '@app/core/lib/check-province-code';

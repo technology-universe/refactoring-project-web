@@ -186,6 +186,7 @@ export const Constant = {
 
     // BACKUP
     QUICK_BACKUP: 'Configuration/backup?database={database}',
+    QUICK_BACKUP_V2: 'Configuration/backupV2?databaseName={database}',
     GET_BACKUP_CONFIG: 'SyncTask?sortBy={sortBy}&sortOrder={sortOrder}&searchKey=&type=backup',
     CRUD_CONFIG: 'SyncTask',
     //LGSP
