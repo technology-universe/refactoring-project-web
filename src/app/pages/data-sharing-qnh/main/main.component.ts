@@ -54,11 +54,16 @@ export class MainComponent implements OnInit {
   page: number = 1;
   //data
   listLayers: LayerListModel[] = [];
+  selectedBaseLayerId: string;
 
   set selectedLayers(value: LayerListModel[]) {
     this._selectedLayers = value;
     this._checkedAll = this._selectedLayers.length === this.listLayers.length;
-    this._map.handleToggleLayers(value);
+    this._map.handleToggleLayers(
+      value,
+      this.selectedState,
+      this.selectedBaseLayerId
+    );
   }
   get selectedLayers() {
     return this._selectedLayers;
@@ -131,7 +136,11 @@ export class MainComponent implements OnInit {
   //#region Events
 
   handleSelectBaseLayer($event: any) {
-    const feature = this._map.selectBaseLayer(this.selectedState, $event.id);
+    this.selectedBaseLayerId = $event.id;
+    const feature = this._map.selectBaseLayer(
+      this.selectedState,
+      this.selectedBaseLayerId
+    );
     this._map.groupMarkerByRegion(
       this.selectedState,
       feature,
@@ -141,9 +150,9 @@ export class MainComponent implements OnInit {
   }
 
   handleSelectState($event: any) {
-    const baseLayerId =
+    this.selectedBaseLayerId =
       $event === 'ward' ? this.selectedWard?.id : this.selectedRegion?.id;
-    const feature = this._map.selectBaseLayer($event, baseLayerId);
+    const feature = this._map.selectBaseLayer($event, this.selectedBaseLayerId);
     this._map.groupMarkerByRegion(
       this.selectedState,
       feature,
