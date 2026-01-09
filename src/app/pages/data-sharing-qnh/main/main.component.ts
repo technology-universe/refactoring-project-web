@@ -220,6 +220,7 @@ export class MainComponent implements OnInit {
           let result = rs as ApiReturnModel;
           if (result.code === 0) {
             this.listLayers = result.data as LayerListModel[];
+            if (this.checkedAll) this.selectedLayers = this.listLayers;
             this.changeUrl();
           } else {
             if (!this._authService.checkInvalidResponse(result))
