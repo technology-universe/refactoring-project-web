@@ -298,8 +298,12 @@ export class MapComponent implements AfterViewInit {
     });
   }
 
-  handleToggleLayers(layers: LayerListModel[]) {
-    this.sortedListLayers.forEach((layer) => {
+  handleToggleLayers(
+    layers: LayerListModel[],
+    selectedState: string = 'all',
+    selectedBaseLayerId: string = ''
+  ) {
+    const selectedLayers = this.sortedListLayers.filter((layer) => {
       const isVisible = layers.some((l) => l.code === layer.code);
       this._mapService.toggleLayer(this._map, layer.tileLayer, isVisible);
       this._mapService.toggleLayer(
@@ -307,7 +311,12 @@ export class MapComponent implements AfterViewInit {
         layer.vectorImageLayer,
         isVisible
       );
+      return isVisible;
     });
+    if (selectedBaseLayerId) {
+      const feature = this.selectBaseLayer(selectedState, selectedBaseLayerId);
+      this.groupMarkerByRegion(selectedState, feature, selectedLayers);
+    }
   }
 
   //#endregion
