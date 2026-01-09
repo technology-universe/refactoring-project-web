@@ -44,11 +44,16 @@ export class ObjFieldListComponent implements OnInit {
     this.la_page = 1;
     this.la_searchKey = "";
     this._searchbox.refresh();
-    this.la_getList(this.selectedLayer.code, this.selectedLayer.subCode, this.la_searchKey);
+    this.la_getList(this.selectedLayer?.code, this.selectedLayer?.subCode, this.la_searchKey);
   }
 
   //#region  layer attributes - la
   la_getList(layerCode: string, layerSubCode: string, searchKey: string) {
+    if (!layerCode) {
+      this.layerAttributes = [];
+      return;
+    }
+
     this.isShowLoading = true;
     this.layerListService.getLayerFieldsWithSearch(layerCode, layerSubCode, searchKey).subscribe(rs => {
       this.isShowLoading = false;

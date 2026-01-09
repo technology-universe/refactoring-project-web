@@ -173,6 +173,14 @@ const routes: Routes = [
           ),
       },
       {
+        path: SystemRoutingEnum.DATA_SHARING + '-qnh',
+        canLoad: [AuthGuard],
+        loadChildren: () =>
+          import('./data-sharing-qnh/data-sharing.module').then(
+            (m) => m.DataSharingModule
+          ),
+      },
+      {
         path: SystemRoutingEnum.SHARING + '/' + SystemRoutingEnum.DATA_SHARING,
         canLoad: [AuthGuard],
         loadChildren: () =>

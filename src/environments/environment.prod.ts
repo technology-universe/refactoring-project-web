@@ -80,6 +80,7 @@ export const environment = {
     CUSTOM_GRID: 'custom_grid',
     DISTRICT_LAYER: 'PC_Districts',
     WARD_LAYER: 'DOIT_WARD',
+    REGION_LAYER: 'GIS_Regions',
     ENVIRONMENT_TYPE: 'demo',
     LOGIN_BUTTON_TITLE: 'ĐĂNG NHẬP BẰNG SSO',
     LOGIN_SSO_URL: '',

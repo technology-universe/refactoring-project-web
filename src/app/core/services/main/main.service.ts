@@ -720,4 +720,13 @@ export class MainService {
   }
 
   //#endregion
+
+  //#region Sharing
+
+  public loadRegions(provinceId: string = '') {
+    const url = this.catApiUrl.concat(`GisRegion?provinceId=${provinceId}`);
+    return this.http.get(url);
+  }
+
+  //#endregion
 }
