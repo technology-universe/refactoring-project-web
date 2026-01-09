@@ -138,7 +138,9 @@ export class PopupComponent implements OnInit {
   checkNotSharingFields(layerFields: LayerFieldsModel[]) {
     //create basic data and detail data
     this._basicInforData = Basic.sortObjectByArray(this._data, this._basicInforFields);
-    this._detailInforData = Basic.diffenceBetweenObjects(this._data, this._basicInforData);
+    const detailInfoFields = layerFields.filter(field => !this._basicInforFields.includes(field.code.toLowerCase())).map(field => field.code.toLowerCase());
+    this._detailInforData = Basic.sortObjectByArray(this._data, detailInfoFields);
+    // this._detailInforData = Basic.diffenceBetweenObjects(this._data, this._basicInforData);
     
     //init dic and filter not showing fields
 
