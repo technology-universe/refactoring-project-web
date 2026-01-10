@@ -25,13 +25,13 @@
                 <label class="date-label">{{'statistic-range_by_time-d2d_from' | translate}}</label>
             </div>
             <div class="col-9">
-                <input type="date" [disabled]="currentFilterMode === 'week' || currentFilterMode === 'month'" class="form-control p-1 pl-3" [ngModel]="fromDate | date:'yyyy-MM-dd'" (ngModelChange)="fromDate = $event" placeholder="{{'statistic-range_by_time-d2d_from' | translate}}">
+                <input type="date" (keydown)="$event.keyCode === 9" [disabled]="currentFilterMode === 'week' || currentFilterMode === 'month'" class="form-control p-1 pl-3" [ngModel]="fromDate | date:'yyyy-MM-dd'" (ngModelChange)="fromDate = $event" placeholder="{{'statistic-range_by_time-d2d_from' | translate}}">
             </div>
             <div class="col-3">
                 <label class="date-label">{{'statistic-range_by_time-d2d_to' | translate}}</label>
             </div>
             <div class="col-9">
-                <input type="date" [disabled]="currentFilterMode === 'week' || currentFilterMode === 'month'" class="form-control p-1 pl-3" [ngModel]="toDate | date:'yyyy-MM-dd'" (ngModelChange)="toDate = $event" placeholder="{{'statistic-range_by_time-d2d_to' | translate}}">
+                <input type="date" (keydown)="$event.keyCode === 9" [disabled]="currentFilterMode === 'week' || currentFilterMode === 'month'" class="form-control p-1 pl-3" [ngModel]="toDate | date:'yyyy-MM-dd'" (ngModelChange)="toDate = $event" placeholder="{{'statistic-range_by_time-d2d_to' | translate}}">
             </div>
         </div>
         <div class="row" *ngIf="type.type == 'ObjClass'">
