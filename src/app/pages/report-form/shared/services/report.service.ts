@@ -18,7 +18,9 @@ import { LayerConstant } from '@app/core/constant/api-main/Layer_Constant';
 import { GlobalVariables } from '@app/core/constant/global-variables';
 
 
-@Injectable()
+@Injectable({
+    providedIn: 'root'
+})
 export class ReportService {
     @ViewChild('exportTableCount') exportTableCount: ElementRef;
     @ViewChild('exportTable') exportTable: ElementRef;
