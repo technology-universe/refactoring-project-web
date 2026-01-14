@@ -699,5 +699,34 @@ export class MainService {
     return this.http.get(url);
   }
 
+  public quickCalculateMathFormula(data: any) {
+    const url = this.mainApiUrl.concat(ConstantReport.ESR_REPORT_FORM_VARIABLE_PREVIEW_QUICK);
+    
+    return this.http.post(url, data);
+  }
+
+  //#endregion
+
+  //#region SysFile
+
+  public loadBackupFiles() {
+    const url = this.systemApiUrl.concat('SysFile?sortOrder=desc&sortBy=createdAt&fileTypeCode=BACKUP');
+    return this.http.get(url);
+  }
+
+  public downloadBackupFile(fileName: string) {
+    const url = this.systemApiUrl.concat('File/DownloadNew/BACKUP/' + fileName);
+    return this.http.get(url, { responseType: 'blob' });
+  }
+
+  //#endregion
+
+  //#region Sharing
+
+  public loadRegions(provinceId: string = '') {
+    const url = this.catApiUrl.concat(`GisRegion?provinceId=${provinceId}`);
+    return this.http.get(url);
+  }
+
   //#endregion
 }

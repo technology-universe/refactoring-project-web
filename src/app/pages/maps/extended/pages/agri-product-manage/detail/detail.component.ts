@@ -61,7 +61,7 @@ export class DetailComponent implements OnInit {
     private _authService: AuthService,
     private _activatedRoute: ActivatedRoute,
     private _toastService: ToastrService,
-    private _basicService: BasicService
+    public basicService: BasicService
   ) {
     this._activatedRoute.params.subscribe((params) => {
       this.dataCode = params.code;
@@ -180,7 +180,7 @@ export class DetailComponent implements OnInit {
   }
 
   private _downloadFile(url, name) {
-    this._basicService.downloadFileByUrl(url).subscribe(
+    this.basicService.downloadFileByUrl(url).subscribe(
       (res) => {
         const blobURL = URL.createObjectURL(res);
         saveAs(blobURL, name);
@@ -239,7 +239,7 @@ export class DetailComponent implements OnInit {
   }
 
   back() {
-    this._basicService.backToPreviousPage(
+    this.basicService.backToPreviousPage(
       `data-management/extended/${this.extendedCode}`
     );
   }

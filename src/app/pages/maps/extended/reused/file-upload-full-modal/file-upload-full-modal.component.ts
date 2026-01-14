@@ -235,7 +235,9 @@ export class FileUploadFullModalComponent implements OnInit {
   }
 
   private _loadData() {
-    this._inspectionPlanDocService
+    if (this.dataCode != null || this.dataCode != undefined )
+    {
+      this._inspectionPlanDocService
       .getDocByInspectionPlanCode(this.dataCode, this.fileTypeCode)
       .subscribe(
         (rs) => {
@@ -253,6 +255,8 @@ export class FileUploadFullModalComponent implements OnInit {
           this._toastService.error(error.message);
         }
       );
+    }
+    
   }
 
   private _delete(id: string) {

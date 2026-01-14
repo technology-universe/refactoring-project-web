@@ -1,3 +1,23 @@
+import { CacheConst } from '../constant/AnyConstant';
+
+const SYSTEM_CONFIG = {
+  user_detail: null,
+  user_id: null,
+  user_area: null,
+  user_feature: null,
+  domain_id: null,
+  domain_name: null,
+  province_id: null,
+  boundary_params: null,
+  user_image_url: null,
+  repass_mail: null,
+  sidebar_collapsed: null,
+  dictionary_fields: null,
+  is_first: null,
+  is_agree: null,
+  is_agree_new: null,
+};
+
 export class CacheAll {
 
     public static COOKIE:number = 1;
@@ -7,6 +27,11 @@ export class CacheAll {
     public static map = new Map();
 
     public static getCookie(name: string) {
+        if(CacheAll.isSystemConfigKey(name)){
+            const value = CacheAll.getSystemConfig(name);
+            return value;
+        }
+
         let ca: Array<string> = document.cookie.split(';');
         let caLen: number = ca.length;
         let cookieName = `${name}=`;
@@ -22,10 +47,22 @@ export class CacheAll {
     }
   
     public static deleteCookie(name) {
+        if(CacheAll.isSystemConfigKey(name)){
+            CacheAll.removeSystemConfig(name);
+            return;
+        }
+        if (name === CacheConst.USER_TOKEN) {
+            CacheAll.clearSystemConfig();
+        }
         this.setCookie(name, '', -1);
     }
   
     public static setCookie(name: string, value: string, expiresTime: number, path: string = '/') {
+        if(CacheAll.isSystemConfigKey(name)){
+            CacheAll.setSystemConfig(name, value);
+            return;
+        }
+
         let expires:string = '';
         if (expiresTime != 0) {
             let d:Date = new Date();
@@ -95,6 +132,46 @@ export class CacheAll {
                 CacheAll.deleteCookie(key);
                 
         }
+    }
+
+    public static getSystemConfig(key: string) {
+        const value = SYSTEM_CONFIG[key] ?? localStorage.getItem(key);
+        return value;
+    }
+
+    public static setSystemConfig(key: string, value: any) {
+        SYSTEM_CONFIG[key] = value;
+        localStorage.setItem(key, value);
+    }
+
+    public static removeSystemConfig(key: string) {
+        SYSTEM_CONFIG[key] = null;
+        localStorage.removeItem(key);
+    }
+
+    public static clearSystemConfig() {
+        SYSTEM_CONFIG.user_detail = null;
+        SYSTEM_CONFIG.user_id = null;
+        SYSTEM_CONFIG.user_area = null;
+        SYSTEM_CONFIG.user_feature = null;
+        SYSTEM_CONFIG.domain_id = null;
+        SYSTEM_CONFIG.domain_name = null;
+        SYSTEM_CONFIG.province_id = null;
+        SYSTEM_CONFIG.boundary_params = null;
+        SYSTEM_CONFIG.user_image_url = null;
+        SYSTEM_CONFIG.repass_mail = null;
+        SYSTEM_CONFIG.sidebar_collapsed = null;
+        SYSTEM_CONFIG.dictionary_fields = null;
+        SYSTEM_CONFIG.is_first = null;
+        SYSTEM_CONFIG.is_agree = null;
+        SYSTEM_CONFIG.is_agree_new = null;
+        Object.keys(SYSTEM_CONFIG).forEach((key) => {
+            localStorage.removeItem(key);
+        });
+    }
+
+    public static isSystemConfigKey(key: string): boolean {
+        return Object.prototype.hasOwnProperty.call(SYSTEM_CONFIG, key);
     }
 }
 

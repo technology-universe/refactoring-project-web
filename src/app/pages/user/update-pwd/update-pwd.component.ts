@@ -120,7 +120,7 @@ export class UpdatePwdComponent implements OnInit {
           CacheAll.deleteCookie(CacheConst.BOUNDARY_PARAMS);
           CacheAll.deleteCookie(CacheConst.USER_IMAGE);
           CacheAll.deleteCookie(CacheConst.USER_DETAIL);
-          CacheAll.deleteCookie(CacheConst.USER_SESSION);
+          // CacheAll.deleteCookie(CacheConst.USER_SESSION);
           CacheAll.deleteCookie(CacheConst.IS_FIRST);
           CacheAll.deleteCookie(CacheConst.IS_AGREE);
           CacheAll.deleteCookie(CacheConst.IS_AGREE_NEW);
@@ -162,7 +162,7 @@ export class UpdatePwdComponent implements OnInit {
   }
 
   isWeakPassword(value: any) {
-    const userDetailString = this._cookieService.get(CacheConst.USER_DETAIL);
+    const userDetailString = CacheAll.getCookie(CacheConst.USER_DETAIL);
     const userDetail = JSON.parse(
       Base64.decode(userDetailString)
     ) as UserDataModel;

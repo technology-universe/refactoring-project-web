@@ -83,7 +83,7 @@ export class PromotionNotificationComponent implements OnInit {
     private _routerService: Router,
     private _activatedRoute: ActivatedRoute,
     private _toastService: ToastrService,
-    private _basicService: BasicService,
+    public basicService: BasicService,
     private _translateService: TranslateService,
     private _userPermService: UserPermissionService
   ) {
@@ -292,7 +292,7 @@ export class PromotionNotificationComponent implements OnInit {
   }
 
   changeUrl() {
-    this._basicService.setParamsURL({
+    this.basicService.setParamsURL({
       page: this.page,
       sort: this.sort,
       sortBy: this.sortBy,

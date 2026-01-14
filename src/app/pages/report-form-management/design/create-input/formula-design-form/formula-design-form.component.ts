@@ -21,6 +21,8 @@ import { LayerListService } from '@app/core/services/layerlist/layerlist.service
 import { ApiReturnModel } from '@app/shared/models/global.model';
 import { ToastrService } from 'ngx-toastr';
 import { FormulaModel } from '@app/shared/models/formula.model';
+import { MainService } from '@app/core/services/main/main.service';
+import { TranslateService } from '@ngx-translate/core';
 
 @Component({
   selector: 'formula-design-form',
@@ -34,6 +36,7 @@ export class FormulaDesignFormComponent implements OnInit {
   @ViewChild(ObjFieldConfigComponent)
   _objFieldConfigComponent: ObjFieldConfigComponent;
 
+  @Input() id: string;
   @Input() set mathFormula(value: string) {
     if (!value) return;
     if (this._tagModels?.length === 0) {
@@ -125,6 +128,7 @@ export class FormulaDesignFormComponent implements OnInit {
   layerAttributes: LayerFieldsModel[] = [];
   isShowLoading: boolean = false;
   selectedObjClass: LayerListModel;
+  previewResult = '';
 
   //#endregion
 
@@ -134,7 +138,9 @@ export class FormulaDesignFormComponent implements OnInit {
     private _cd: ChangeDetectorRef,
     private _authService: AuthService,
     private _layerListService: LayerListService,
-    private _toastService: ToastrService
+    private _toastService: ToastrService,
+    private _mainService: MainService,
+    private _translateService: TranslateService
   ) {}
 
   //#endregion
@@ -169,6 +175,9 @@ export class FormulaDesignFormComponent implements OnInit {
           const result = rs as ApiReturnModel;
           if (result.code == 0) {
             this.layerAttributes = result.data as LayerFieldsModel[];
+            this.layerAttributes = this.layerAttributes.filter(
+              (attr) => attr.componentUI !== 'TextView'
+            );
           } else {
             if (!this._authService.checkInvalidResponse(result))
               this._toastService.error(result.message);
@@ -182,6 +191,97 @@ export class FormulaDesignFormComponent implements OnInit {
 
   async getById(id) {
     return await this._layerListService.getLayerFieldDetail(id).toPromise();
+  }
+
+  // preview(id: string) {
+  //   this._mainService.ESRReportFormVariable_PreviewById(id).subscribe(
+  //     (rs) => {
+  //       const result = rs as ApiReturnModel;
+  //       if (result.code == 0) {
+  //         this.previewResult = result.data;
+  //       } else {
+  //         if (!this._authService.checkInvalidResponse(result))
+  //           this._toastService.error(result.message);
+  //       }
+  //     },
+  //     (error) => {
+  //       this._toastService.error(error.message);
+  //     }
+  //   );
+  // }
+
+  quickPreview() {
+    if (this.tagModels?.length > 0) {
+      const firstTagType = this.tagModels[0].type;
+      const lastTagType = this.tagModels[this.tagModels.length - 1].type;
+      if (
+        firstTagType === MathFormulaType.Operator ||
+        lastTagType === MathFormulaType.Operator ||
+        lastTagType === MathFormulaType.GroupOpen
+      ) {
+        const message = this._translateService.instant(
+          'report_form_management-title-math_formula-incorrect'
+        );
+        this._toastService.warning(message);
+        return;
+      }
+
+      const tagGroupOpenModels = this.tagModels.filter(
+        (tagModel) => tagModel.type === MathFormulaType.GroupOpen
+      );
+      const tagGroupCloseModels = this.tagModels.filter(
+        (tagModel) => tagModel.type === MathFormulaType.GroupClose
+      );
+
+      if (tagGroupOpenModels?.length !== tagGroupCloseModels?.length) {
+        const message = this._translateService.instant(
+          'report_form_management-title-math_formula-incorrect'
+        );
+        this._toastService.warning(message);
+        return;
+      }
+    }
+
+    const mathFormulaArray = this.tagModels.map((tagModel) => {
+      const mathFormulaType = tagModel.type;
+      let formula;
+      switch (mathFormulaType) {
+        case MathFormulaType.ObjClass:
+          const layerFieldsModel = tagModel.value as LayerFieldsModel;
+          formula = layerFieldsModel.id;
+          break;
+
+        case MathFormulaType.Number:
+        case MathFormulaType.Operator:
+        case MathFormulaType.GroupOpen:
+        case MathFormulaType.GroupClose:
+          formula = tagModel.value;
+          break;
+      }
+      return formula;
+    });
+
+    const mathFormula = mathFormulaArray
+      .filter((element) => {
+        const number = Number(element);
+        return (!isNaN(number) && element !== null) || element;
+      })
+      .join('|');
+
+    this._mainService.quickCalculateMathFormula({ mathFormula }).subscribe(
+      (rs) => {
+        const result = rs as ApiReturnModel;
+        if (result.code == 0) {
+          this.previewResult = result.data;
+        } else {
+          if (!this._authService.checkInvalidResponse(result))
+            this._toastService.error(result.message);
+        }
+      },
+      (error) => {
+        this._toastService.error(error.message);
+      }
+    );
   }
 
   //#endregion
@@ -367,6 +467,44 @@ export class FormulaDesignFormComponent implements OnInit {
 
   handleClearAllTag($event) {
     this.tagModels = [];
+  }
+
+  handlePreview() {
+    this.previewResult = '';
+
+    if (this.tagModels?.length > 0) {
+      const firstTagType = this.tagModels[0].type;
+      const lastTagType = this.tagModels[this.tagModels.length - 1].type;
+      if (
+        firstTagType === MathFormulaType.Operator ||
+        lastTagType === MathFormulaType.Operator ||
+        lastTagType === MathFormulaType.GroupOpen
+      ) {
+        const message = this._translateService.instant(
+          'report_form_management-title-math_formula-incorrect'
+        );
+        this._toastService.warning(message);
+        return;
+      }
+
+      const tagGroupOpenModels = this.tagModels.filter(
+        (tagModel) => tagModel.type === MathFormulaType.GroupOpen
+      );
+      const tagGroupCloseModels = this.tagModels.filter(
+        (tagModel) => tagModel.type === MathFormulaType.GroupClose
+      );
+
+      if (tagGroupOpenModels?.length !== tagGroupCloseModels?.length) {
+        const message = this._translateService.instant(
+          'report_form_management-title-math_formula-incorrect'
+        );
+        this._toastService.warning(message);
+        return;
+      }
+    }
+
+    // this.preview(this.id);
+    this.quickPreview();
   }
 
   //#endregion

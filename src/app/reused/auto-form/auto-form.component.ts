@@ -6,6 +6,7 @@ import { PubSubService } from '@app/core/services/pub-sub/pub-sub.service';
 import { environment } from '@env/environment';
 import { DatePipe } from '@angular/common';
 import { isHGI } from '@app/core/lib/check-province-code';
+import { BaseUploadFileOutputModel } from '../base-upload-file/base-upload-file.model';
 
 @Component({
   selector: 'auto-form',
@@ -16,20 +17,23 @@ export class AutoFormComponent implements OnInit {
   @Input() disabled: boolean = false;
   @Input() data: object;
   @Input() isCreatePage: boolean;
+  @Input() objId: string | undefined;
   @Input() hasPreventEdit: boolean = false;
   @Input() isReadOnly: boolean = false;
   @Input() numberOfColumns: number = 1;
   @Output() onFormChange = new EventEmitter<object>();
   @Output() onClickGeoPoint = new EventEmitter<object>();
+  @Output() onBaseUploadFilesChange = new EventEmitter<BaseUploadFileOutputModel[]>();
 
   isHGI = isHGI;
   dataKeyValuePairs: any = [];
   unitField: any = {};
   formattedViewValue: string = '';
+  baseUploadFileOutputs: BaseUploadFileOutputModel[] = [];
 
   constructor(
     private pubSubService: PubSubService,
-    private _datePipe: DatePipe
+    private _datePipe: DatePipe,
   ) {}
 
   ngOnInit(): void {
@@ -243,5 +247,17 @@ export class AutoFormComponent implements OnInit {
   }
   updateValue(item: any, newValue: string) {
     item.value.value = newValue ? String(newValue.replace(',', '.')) : '';
+  }
+
+  onSaveBaseUploadFile($event: BaseUploadFileOutputModel | undefined) {
+    if (!$event) return;
+    const index = this.baseUploadFileOutputs.findIndex((f) => f.fileTypeCode === $event.fileTypeCode);
+    if (index === -1) {
+      this.baseUploadFileOutputs.push($event);
+    }
+    else {
+      this.baseUploadFileOutputs[index] = $event;
+    }
+    this.onBaseUploadFilesChange.emit(this.baseUploadFileOutputs);
   }
 }

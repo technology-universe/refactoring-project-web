@@ -7,6 +7,7 @@
                         <searchbox [id]='"searchElectric"' [value]="searchKey" (onSearch)="search($event)"></searchbox>
                     </div>
                 </form>
+                <sync-button [objClassCode]="objClass"></sync-button>
                 <button class="btn btn-info btnHeader" (click)="hide()"><em class="mdi mdi-eye-off"></em> {{'hide' |
                     translate}}</button>
                 <button class="btn btn-primary btnHeader" *ngIf="checkPermission(currentObjClass, _permissionCreateType)" (click)="create()"><em class="mdi mdi-plus"></em>

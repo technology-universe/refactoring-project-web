@@ -71,7 +71,7 @@ export class PromotionReportComponent implements OnInit {
     private _routerService: Router,
     private _activatedRoute: ActivatedRoute,
     private _toastService: ToastrService,
-    private _basicService: BasicService,
+    public basicService: BasicService,
     private _translateService: TranslateService
   ) {
     this._activatedRoute.params.subscribe((params) => {
@@ -291,7 +291,7 @@ export class PromotionReportComponent implements OnInit {
   //#region Method
 
   changeUrl() {
-    this._basicService.setParamsURL({
+    this.basicService.setParamsURL({
       page: this.page,
       sort: this.sort,
       sortBy: this.sortBy,

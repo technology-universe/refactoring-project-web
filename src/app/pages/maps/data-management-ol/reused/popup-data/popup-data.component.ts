@@ -43,6 +43,8 @@ import { Subscription } from 'rxjs';
 import { getUserFeature } from '@app/core/utils/user-params.util';
 import { FuncModuleCode } from '@app/shared/enums/func-module-code.enum';
 import { DynamicByAreaService } from '@app/core/services/dynamic/dynamic-by-area.service';
+import { LinkTableMngDynamicComponent } from '../../add-on-modules/link-table-mng-dynamic/link-table-mng.component';
+import { ModelType } from '@app/shared/enums/model-type.enum';
 
 @Component({
   selector: 'popup-data',
@@ -67,6 +69,8 @@ export class PopupDataComponent implements OnInit {
   @ViewChild(PopupExtendComponent) _popupExtend: PopupExtendComponent;
   @ViewChild(ConfirmModalComponent) deleteModal;
   @ViewChild(LinkTableMngComponent) _linkTableModal: LinkTableMngComponent;
+  @ViewChild(LinkTableMngDynamicComponent)
+  _linkTableDynamicModal: LinkTableMngDynamicComponent;
   @ViewChild(PopupLogComponent) _popupLog: PopupLogComponent;
   @ViewChild(PopupLogLeftComponent) _popupLogLeft: PopupLogLeftComponent;
 
@@ -114,6 +118,7 @@ export class PopupDataComponent implements OnInit {
   _sortDic: LayerFieldsModel[] = [];
   _layerCode: string = '';
   _layerSubCode: string = '';
+  _layerType: ModelType = ModelType.Static;
   _basicInforFields: string[] = PopupConfig.basicInforFields;
   // _notShowingFields: string[] = PopupConfig.notShowingFields;
   _notShowingFields: string[] = [];
@@ -225,8 +230,11 @@ export class PopupDataComponent implements OnInit {
     });
   }
 
-  handleOpenLinkTableModal(child: ChildTableModel) {
-    this._linkTableModal.open(child, this._data, this.currentLayer);
+  handleOpenLinkTableModal(child: any) {
+    if (this.currentLayer.type === ModelType.Static)
+      this._linkTableModal.open(child, this._data, this.currentLayer);
+    if (this.currentLayer.type === ModelType.Dynamic)
+      this._linkTableDynamicModal.open(child, this._data, this.currentLayer);
   }
 
   handleActionLinkTable() {
@@ -288,11 +296,35 @@ export class PopupDataComponent implements OnInit {
   //#region Data
 
   reloadPopupData() {
-    this._mapService
-      .getFeatureOfLayerById(this._data.id, this._layerCode, this._layerSubCode)
+    // this._mapService
+    //   .getFeatureOfLayerById(this._data.id, this._layerCode, this._layerSubCode)
+    //   .subscribe(
+    //     (rs) => {
+    //       let result = rs as ApiReturnModel;
+    //       if (result.code == 0) {
+    //         this._data = result.data;
+    //         this.checkNotSharingFields(this._currentLayerFields);
+    //       } else {
+    //         if (!this._authService.checkInvalidResponse(result))
+    //           this._toastrService.error(result.message);
+    //       }
+    //     },
+    //     (error) => {
+    //       this._toastrService.error(error.message);
+    //     }
+    //   );
+
+    this._dynamicByAreaService
+      .getObjectById(
+        this._data.id,
+        this._layerCode,
+        this._layerSubCode,
+        this._FUNC_MODULE_CODE,
+        this._layerType
+      )
       .subscribe(
         (rs) => {
-          let result = rs as ApiReturnModel;
+          const result = rs as ApiReturnModel;
           if (result.code == 0) {
             this._data = result.data;
             this.checkNotSharingFields(this._currentLayerFields);
@@ -395,7 +427,13 @@ export class PopupDataComponent implements OnInit {
     }
   };
 
-  open(title: string, data: object, code: string, subCode: string) {
+  open(
+    title: string,
+    data: object,
+    code: string,
+    subCode: string,
+    layerType: ModelType
+  ) {
     this._popupExtend.close();
     this._popupLogLeft.close();
     this.isHiddenPopup = false;
@@ -408,6 +446,7 @@ export class PopupDataComponent implements OnInit {
     this._data = data;
     this._layerCode = code;
     this._layerSubCode = subCode;
+    this._layerType = layerType;
     this._isShowBasicInfor = true;
     this._isShowDetailInfor = true;
 

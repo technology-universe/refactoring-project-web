@@ -1,4 +1,5 @@
 import { StatisticTimeType } from '@app/shared/enums/statistic-time-type.enum';
+import { ObjTypeModel } from '@app/shared/models/main.model';
 
 export interface dataCreateApi {
   objClassCode: string;
@@ -96,6 +97,7 @@ export interface dataPBDoc {
   };
 }
 export interface statisticPBCert {
+  sourceCode: string;
   timeType: string;
   year: number;
   quarter: number;
@@ -109,6 +111,7 @@ export interface statisticPBCert {
   admstrProcedId?: string;
 }
 export interface statisticPBDoc {
+  sourceCode: string;
   timeType: string;
   year: number;
   quarter: number;

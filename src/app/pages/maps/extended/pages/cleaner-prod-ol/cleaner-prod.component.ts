@@ -38,7 +38,7 @@ export class CleanerProdComponent implements OnInit {
     private translate: TranslateService,
     private userPermService: UserPermissionService,
     private extendedDataService: ExtendedDataService,
-    private basicService: BasicService,
+    public basicService: BasicService,
     public layerListService: LayerListService
   ) {}
 
@@ -57,7 +57,7 @@ export class CleanerProdComponent implements OnInit {
   public subTitle: string;
   public modalType: string;
 
-  public layerCode: string = "CleanerProdEnt";
+  public extendedCode: string = "CleanerProdEnt";
   public layerSubCode: string = "";
   public code: string = "";
 
@@ -86,7 +86,7 @@ export class CleanerProdComponent implements OnInit {
   ngAfterViewInit(): void {
     this._selectboxYearList.selectedRow(this.yearsList[0]);
     this._selectboxEvalType.selectedRow(this.listEvalType[0]);
-    this.loadData(this.layerCode, this.layerSubCode, this.searchKey, "");
+    this.loadData(this.extendedCode, this.layerSubCode, this.searchKey, "");
   }
 
   loadYearsData() {
@@ -104,27 +104,27 @@ export class CleanerProdComponent implements OnInit {
   search($event) {
     this.page = 1;
     this.searchKey = $event.search_string;
-    this.loadData(this.layerCode, this.layerSubCode, this.searchKey, "");
+    this.loadData(this.extendedCode, this.layerSubCode, this.searchKey, "");
   }
 
   changePage($event) {
     this.page = $event as number;
-    this.loadData(this.layerCode, this.layerSubCode, this.searchKey, "");
+    this.loadData(this.extendedCode, this.layerSubCode, this.searchKey, "");
   }
 
   onChangeYear($event) {
     this.selectedYear = $event;
-    this.loadData(this.layerCode, this.layerSubCode, this.searchKey, "");
+    this.loadData(this.extendedCode, this.layerSubCode, this.searchKey, "");
   }
 
   onSelectEvaluationType($event) {
     this.selectedEvalType = $event;
-    this.loadData(this.layerCode, this.layerSubCode, this.searchKey, "");
+    this.loadData(this.extendedCode, this.layerSubCode, this.searchKey, "");
   }
 
   onSelectDataLayer($event) {
     this.selectedDataLayer = $event;
-    this.loadData(this.layerCode, this.layerSubCode, this.searchKey, "");
+    this.loadData(this.extendedCode, this.layerSubCode, this.searchKey, "");
   }
 
   loadListDataLayers() {
@@ -144,19 +144,19 @@ export class CleanerProdComponent implements OnInit {
   }
 
   create() {
-    this.router.navigate([`data-management/extended/${this.layerCode}/create`]);
+    this.router.navigate([`data-management/extended/${this.extendedCode}/create`]);
   }
 
   detail(code: string, id: string = "") {
     this.router.navigate(
-      [`data-management/extended/${this.layerCode}/detail/${code}`],
+      [`data-management/extended/${this.extendedCode}/detail/${code}`],
       { queryParams: { id: id } }
     );
   }
 
   update(id: string) {
     this.router.navigate([
-      `data-management/extended/${this.layerCode}/update/${id}`,
+      `data-management/extended/${this.extendedCode}/update/${id}`,
     ]);
   }
 
@@ -170,14 +170,14 @@ export class CleanerProdComponent implements OnInit {
   submit(event) {
     this.deleteModal.close();
     this.extMgntService
-      .deleteData(this.layerCode, this.layerSubCode, event)
+      .deleteData(this.extendedCode, this.layerSubCode, event)
       .subscribe(
         (rs) => {
           let result = rs as ApiReturnModel;
           if (result.code == 0) {
             this.toast.success(this.translate.instant("mail-delete_success"));
             this.loadData(
-              this.layerCode,
+              this.extendedCode,
               this.layerSubCode,
               this.searchKey,
               ""
@@ -203,7 +203,7 @@ export class CleanerProdComponent implements OnInit {
 
   viewMap(code: string) {
     this.router.navigate(
-      [`data-management/extended/map-viewer`, this.layerCode, code],
+      [`data-management/extended/map-viewer`, this.extendedCode, code],
       { queryParams: { returnPage: this.page, returnSearch: this.searchKey } }
     );
   }
@@ -237,7 +237,7 @@ export class CleanerProdComponent implements OnInit {
 
   loadObjClassData() {
     this.extendedDataService
-      .getExtendedObjClassByCode(this.layerCode)
+      .getExtendedObjClassByCode(this.extendedCode)
       .subscribe(
         (rs) => {
           let result = rs as ApiReturnModel;

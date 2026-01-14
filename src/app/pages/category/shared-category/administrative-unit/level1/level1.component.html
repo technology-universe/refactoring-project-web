@@ -9,9 +9,10 @@
                         </searchbox>
                     </div>
                 </form>
-                <button *ngIf="isAdmin()" (click)="syncConfig()" class="btn btn-warning btnHeader"><em class="mdi mdi-sync"></em>
+                <!-- <button *ngIf="isAdmin()" (click)="syncConfig()" class="btn btn-warning btnHeader"><em class="mdi mdi-sync"></em>
                     {{"log_system-sync" |
-                    translate}}</button>
+                    translate}}</button> -->
+                <sync-button [objClassCode]="level1" (onClick)="syncConfig()"></sync-button>
                 <button (click)="create()" class="btn btn-primary" ><em class="mdi mdi-plus"></em> {{"global_create" | translate}}</button>
                 <app-category-export-excel *ngIf="isAdmin()" [objClassCode]="level1" [moduleUrl]="environment.CAT_API_URL" [searchKey] = "searchKey"></app-category-export-excel>
             </div>
@@ -24,15 +25,15 @@
         <perfect-scrollbar [config]="scrollbarConfig" style="height: calc(100vh - 23.5em);" *ngIf="listProvince.length > 0">
             <table class="table table-hover">
                 <thead class="table-light header-table-fix">
-                    <tr class="text-center">
-                        <th class="action-col">{{'global_action' | translate}}</th>
-                        <th style="width: 50%">{{'category-province-code' | translate}}</th>
-                        <th>{{'category-province-name' | translate}}</th>
+                    <tr>
+                        <th class="text-center action-col">{{'global_action' | translate}}</th>
+                        <th class="text-center" style="width: 50%">{{'category-province-code' | translate}}</th>
+                        <th class="text-left">{{'category-province-name' | translate}}</th>
                     </tr>
                 </thead>
                 <tbody>
-                    <tr *ngFor="let province of listProvince | slice: (page-1) * pageSize : page * pageSize" class="text-center">
-                        <td>
+                    <tr *ngFor="let province of listProvince | slice: (page-1) * pageSize : page * pageSize">
+                        <td class="text-center">
                             <button class="btn btn-action" title="{{'category-province-detail' | translate}}"
                             (click)="detail(province)"><span class="mdi mdi-eye text-success"></span></button>
                             <button class="btn btn-action" title="{{'category-province-update' | translate}}"
@@ -40,8 +41,8 @@
                             <button class="btn btn-action" title="{{'category-province-delete' | translate}}"
                             (click)="delete(province)"><span class="mdi mdi-delete text-danger"></span></button>
                         </td>
-                        <td style="height: 45px;">{{province.code}}</td>
-                        <td>{{province.name}}</td>
+                        <td class="text-center" style="height: 45px;">{{province.code}}</td>
+                        <td class="text-left">{{province.name}}</td>
                     </tr>
                 </tbody>
             </table>

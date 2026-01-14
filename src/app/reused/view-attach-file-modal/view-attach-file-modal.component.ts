@@ -1,4 +1,6 @@
 import { Component, EventEmitter, Input, OnInit, Output, ViewChild } from '@angular/core';
+import { AuthService } from '@app/core/services/auth/auth.service';
+import { appendTokenToUrl } from '@app/core/utils/token.util';
 import { ModalDismissReasons, NgbModal, NgbModalRef } from '@ng-bootstrap/ng-bootstrap';
 import { TranslateService } from '@ngx-translate/core';
 import { ToastrService } from 'ngx-toastr';
@@ -20,14 +22,12 @@ export class ViewAttachFileModalComponent implements OnInit {
   isLoading: boolean = true;
   srcUrl: string = "";
 
-  constructor(public toast: ToastrService, public translate: TranslateService, private modalService: NgbModal) {
+  constructor(public toast: ToastrService, public translate: TranslateService, public authService: AuthService, private modalService: NgbModal) {
     if (!this.size) this.size = 'lg'; //size: sm, md, lg
     if (!this.notFoundContent) this.notFoundContent = 'global_attach_file_not_found';
     if (!this.title) this.title = 'global_view_attach_file';
   }
-  ngOnInit(): void { 
-
-  }
+  ngOnInit(): void {}
 
   contentLoaded() {
     this.isLoading = false;
@@ -65,5 +65,5 @@ export class ViewAttachFileModalComponent implements OnInit {
   close() {
     this.modalReference.close();
   }
-
+  appendTokenToUrl = appendTokenToUrl;
 }

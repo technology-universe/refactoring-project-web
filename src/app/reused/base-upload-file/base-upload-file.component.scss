@@ -1,0 +1,55 @@
+.upload-btn{
+    display: flex;
+    justify-content: space-between;
+    gap: 3px;
+
+    button {
+      display: flex;
+      justify-content: center;      
+      width: 30px;
+    }
+}
+
+.fileType{
+    text-align: center;
+    color: #1cc88a;
+    
+}
+
+.style-file-type {
+  display: flex;
+  justify-content: center; 
+  align-items: center;     
+  height: 50px;
+}
+
+.editable-cell {
+  position: relative;
+  padding: 5px 12px;
+  cursor: pointer;
+}
+
+.editable-row:hover .editable-cell {
+  border: 1px solid #d9d9d9;
+  border-radius: 4px;
+  padding: 4px 11px;
+}
+
+.modal-header {
+  display: flex;
+  align-items: center;
+  gap: 1rem; /* Khoảng cách giữa các khối */
+}
+
+.modal-title {
+  margin-right: auto; /* đẩy sang trái */
+}
+
+.div-float-center {
+  margin: 0 auto; /* luôn nằm giữa */
+}
+
+.close {
+  margin-left: auto; /* đẩy sang phải */
+}
+

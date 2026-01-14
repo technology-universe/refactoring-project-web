@@ -31,7 +31,7 @@ export class AuthService {
     return this.getCurrentUser();
   }
   public get token(): string {
-    return CacheAll.getCookie(CacheConst.USER_TOKEN);
+    return this._cookieService.get(CacheConst.USER_TOKEN);
   }
 
   constructor(
@@ -90,7 +90,7 @@ export class AuthService {
       CacheAll.deleteCookie(CacheConst.BOUNDARY_PARAMS);
       CacheAll.deleteCookie(CacheConst.USER_IMAGE);
       CacheAll.deleteCookie(CacheConst.USER_DETAIL);
-      CacheAll.deleteCookie(CacheConst.USER_SESSION);
+      // CacheAll.deleteCookie(CacheConst.USER_SESSION);
       CacheAll.deleteCookie(CacheConst.IS_FIRST);
       CacheAll.deleteCookie(CacheConst.IS_AGREE);
       CacheAll.deleteCookie(CacheConst.IS_AGREE_NEW);
@@ -133,7 +133,7 @@ export class AuthService {
   }
 
   getCurrentUser() {
-    const userDetailCookie = this._cookieService.get(CacheConst.USER_DETAIL);
+    const userDetailCookie = CacheAll.getCookie(CacheConst.USER_DETAIL);
     if (!userDetailCookie) return;
     return JSON.parse(Base64.decode(userDetailCookie));
   }
@@ -252,5 +252,14 @@ export class AuthService {
     });
     const url = this.systemApiUrl.concat(Constant.AUTH_REGISTER);
     return this._httpClient.post(url, data, { headers: headers });
+  }
+
+  getParam(code: string, catParameterCode: string, domainId: string) {
+    let url = this.systemApiUrl
+      .concat(Constant.GET_PARAM)
+      .replace('{code}', code)
+      .replace('{catParameterCode}', catParameterCode)
+      .replace('{domainId}', domainId);
+    return this._httpClient.get(url);
   }
 }

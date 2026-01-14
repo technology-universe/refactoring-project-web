@@ -176,8 +176,6 @@ export class GroupPermissionComponent implements OnInit {
   submitAction($event) {
     const data = $event.form;
     if ($event.action === 'create') {
-      // Full quyền khu vực
-      data['provinceCode'] = environment.PROVINCE_CODE;
       this.onCreate(data);
     } else if ($event.action === 'update') this.onUpdate($event.form.id, data);
   }

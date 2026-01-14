@@ -1,0 +1,33 @@
+<p-dialog
+  header="Ghi chú"
+  [(visible)]="display"
+  [style]="{ width: '40vw' }"
+  [modal]="true"
+  [closable]="true"
+>
+  <textarea
+    pInputTextarea
+    rows="5"
+    cols="30"
+    class="w-100 mt-1"
+    [(ngModel)]="approveNote"
+  ></textarea>
+  <ng-template pTemplate="footer">
+    <button
+      pButton
+      pRipple
+      (click)="close()"
+      type="button"
+      class="p-button-sm p-button-secondary"
+      label="{{ 'global_cancel' | translate }}"
+    ></button>
+    <button
+      pButton
+      pRipple
+      (click)="handleConfirm()"
+      type="button"
+      class="p-button-sm p-button-primary"
+      label="{{ 'global_submit' | translate }}"
+    ></button>
+  </ng-template>
+</p-dialog>

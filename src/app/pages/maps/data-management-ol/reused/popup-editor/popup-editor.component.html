@@ -92,7 +92,7 @@
                   ></em>
                 </button>
               </p>
-              <div class="row">
+              <div class="row" style="gap: 5px">
                 <ng-container
                   *ngFor="
                     let item of checkNotSharingFieldByObjType(fieldType)
@@ -100,7 +100,10 @@
                   "
                 >
                   <div
-                    [class]="popupSize === POPUP_SIZE.LG ? 'col-md-6' : ''"
+                    [ngClass]="{
+                      isOCRValue: item.value.isOCRValue,
+                      'col-md-6': popupSize === POPUP_SIZE.LG
+                    }"
                     class="p-0 col-12"
                     *ngIf="
                       item.value.componentUi &&
@@ -172,6 +175,8 @@
                           type="text"
                           class="form-control mb-2"
                           [mask]="'separator'"
+                          [thousandSeparator]="'.'"
+                          [decimalMarker]="','"
                         />
                         <input
                           *ngIf="item.value.componentUi == 'Calendar(Date)'"
@@ -390,7 +395,7 @@
             </span>
           </p>
           <div [hidden]="!isShowBasicInfor">
-            <div class="row">
+            <div class="row" style="gap: 5px">
               <ng-container
                 *ngFor="
                   let item of basicInforData | keyvalue : orderBySeqNumber;
@@ -398,7 +403,10 @@
                 "
               >
                 <div
-                  [class]="popupSize === POPUP_SIZE.LG ? 'col-md-6' : ''"
+                  [ngClass]="{
+                    isOCRValue: item.value.isOCRValue,
+                    'col-md-6': popupSize === POPUP_SIZE.LG
+                  }"
                   class="p-0 col-12"
                   *ngIf="
                     item.value.componentUi &&
@@ -468,6 +476,8 @@
                         type="text"
                         class="form-control mb-2"
                         [mask]="'separator'"
+                        [thousandSeparator]="'.'"
+                        [decimalMarker]="','"
                       />
                       <input
                         *ngIf="item.value.componentUi == 'Calendar(Date)'"
@@ -676,14 +686,17 @@
             </button>
           </p>
           <div [hidden]="!isShowDetailInfor">
-            <div class="row">
+            <div class="row" style="gap: 5px">
               <ng-container
                 *ngFor="
                   let item of detailInforData | keyvalue : orderBySeqNumber
                 "
               >
                 <div
-                  [class]="popupSize === POPUP_SIZE.LG ? 'col-md-6' : ''"
+                  [ngClass]="{
+                    isOCRValue: item.value.isOCRValue,
+                    'col-md-6': popupSize === POPUP_SIZE.LG
+                  }"
                   class="p-0 col-12"
                   *ngIf="
                     item.value.componentUi &&
@@ -737,14 +750,24 @@
                       <input
                         *ngIf="
                           item.value.componentUi == 'InputText' &&
-                          ['int', 'long', 'double', 'float', 'decimal'].includes(item.value.type)
+                          [
+                            'int',
+                            'long',
+                            'double',
+                            'float',
+                            'decimal'
+                          ].includes(item.value.type)
                         "
-                        [disabled]="!isCreatePopup && item.value.preventEdit == 1"
-                        [ngModel]="formatValue(item.value.value, item.value.type)"
+                        [disabled]="
+                          !isCreatePopup && item.value.preventEdit == 1
+                        "
+                        [ngModel]="
+                          formatValue(item.value.value, item.value.type)
+                        "
                         (ngModelChange)="updateValue(item, $event)"
                         type="text"
                         class="form-control mb-2"
-                        [mask]="['int', 'long'].includes(item.value.type) ? 'separator' : 'separator.2'"
+                        [mask]="'separator'"
                         [thousandSeparator]="'.'"
                         [decimalMarker]="','"
                       />
@@ -888,6 +911,15 @@
   <div class="card-footer text-right" [hidden]="isMinimizePopup">
     <div class="btn-action-group">
       <button
+        *ngIf="userFeature?.useSmartReaderButton"
+        class="btn-action-popup text-info"
+        (click)="popupSmartReaderComponent.openDialog()"
+        title="Trích xuất thông tin"
+      >
+        <em class="mdi mdi-scanner"></em>
+      </button>
+      <button
+        *ngIf="userFeature?.useOCRButton"
         class="btn-action-popup text-info"
         (click)="popupOCRComponent.openDialog()"
         title="OCR văn bản"
@@ -937,3 +969,8 @@
 ></confirm-input-modal>
 <map-selectbox-table (onSelect)="submitSelect($event)"></map-selectbox-table>
 <popup-ocr (onUploaded)="handleUploadOCR($event)"></popup-ocr>
+<popup-smart-reader
+  [objClassCode]="selectedLayer?.code"
+  [objFields]="layerFields"
+  (onSubmit)="handleUploadSmartReader($event)"
+></popup-smart-reader>

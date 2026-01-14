@@ -91,7 +91,7 @@
           <em class="mdi mdi-account-settings mr-2 text-primary"></em>
           {{ 'auth_user-settings' | translate }}
         </a>
-        <a
+        <!-- <a
           *isPOCEnvironment
           class="dropdown-item"
           [routerLink]="['/user/user-agreement']"
@@ -128,7 +128,7 @@
         >
           <em class="mdi mdi-email-open-outline mr-2 text-primary"></em>
           <span class="item-title">Phản đối xử lý dữ liệu cá nhân</span>
-        </span>
+        </span> -->
         <a class="dropdown-item" [routerLink]="['/user/change-password']">
           <em
             class="mdi mdi-shield-key-outline mr-2"
@@ -164,8 +164,9 @@
           >
         </a>
         <a
+          *ngIf="userFeature?.userManualURL"
           class="dropdown-item"
-          href="assets/file/documents/huong-dan-su-dung.pdf"
+          [href]="userFeature?.userManualURL"
           download
         >
           <em class="mdi mdi-book-open-variant mr-2 text-secondary"></em>
@@ -372,7 +373,7 @@
 </nav>
 <notify-modal [type]="type" [content]="content" [title]="title"></notify-modal>
 <notification-center (onRead)="onReadNotification()"></notification-center>
-<confirm-modal
+<!-- <confirm-modal
   #limitModal
   (onClick)="handleSubmitLimitInformation($event)"
   [title]="limitTitle"
@@ -392,4 +393,4 @@
   [title]="againstTitle"
   [content]="againstSubTitle"
   [type]="againstModalType"
-></confirm-modal>
+></confirm-modal> -->

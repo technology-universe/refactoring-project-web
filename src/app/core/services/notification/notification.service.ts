@@ -59,4 +59,9 @@ export class NotificationService {
     const url = this.notificationApiUrl.concat(Constant.NOTIFICATION_LOG_READ).replace('{id}', id);
     return this.http.get(url);
   }
+
+  readAllNotificationLog(){
+    const url = this.notificationApiUrl.concat(Constant.NOTIFICATION_LOG_READ_ALL);
+    return this.http.put(url, undefined);
+  }
 }

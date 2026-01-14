@@ -54,20 +54,21 @@
             >
               <table class="table table-hover fixed-width">
                 <thead class="table-light header-table-fix">
-                  <tr class="text-center">
-                    <th class="action-col middle-vertical">
+                  <tr>
+                    <th class="text-center action-col middle-vertical">
                       {{ 'global_action' | translate }}
                     </th>
                     <th
                       *ngFor="let objField of objFields | removeGuidField"
-                      class="middle-vertical"
+                      class="middle-vertical {{objField.dataType == 'Date' || objField.dataType == 'DateTime' || objField.dataType == 'Time' || objField.dataType == 'DateTime' 
+                                ? 'text-center' : (objField.dataType == 'int' || objField.dataType == 'double' || objField.dataType == 'float' ? 'text-right' : 'text-left')}}"
                     >
                       {{ objField.name }}
                     </th>
                   </tr>
                 </thead>
                 <tbody *ngIf="showingData.length > 0">
-                  <tr *ngFor="let data of showingData" class="text-center">
+                  <tr *ngFor="let data of showingData">
                     <td class="text-center">
                       <button
                         class="btn btn-action"
@@ -91,7 +92,8 @@
                         <span class="mdi mdi-delete text-danger"></span>
                       </button>
                     </td>
-                    <td *ngFor="let objField of objFields | removeGuidField">
+                    <td *ngFor="let objField of objFields | removeGuidField" class="{{objField.dataType == 'Date' || objField.dataType == 'DateTime' || objField.dataType == 'Time' || objField.dataType == 'DateTime' 
+                                ? 'text-center' : (objField.dataType == 'int' || objField.dataType == 'double' || objField.dataType == 'float' ? 'text-right' : 'text-left')}}">
                       <app-content-view
                         [objField]="objField"
                         [data]="data"

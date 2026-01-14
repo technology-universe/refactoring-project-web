@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, SecurityContext } from '@angular/core';
 import { ActivatedRoute } from '@angular/router';
 import { ApiReturnModel } from '@shared/models/global.model';
 import { ToastrService } from 'ngx-toastr';
@@ -11,6 +11,7 @@ import { AutoFormProcess } from '@app/core/lib/auto-form-process';
 import { LayerListService } from '@app/core/services/layerlist/layerlist.service';
 import { TranslateService } from '@ngx-translate/core';
 import { PrivacyPolicyService } from '@app/core/services/terms-privacy-policy/privacy-policy.service';
+import { DomSanitizer } from '@angular/platform-browser';
 
 @Component({
   selector: 'app-create',
@@ -44,7 +45,16 @@ export class CreateComponent implements OnInit {
 
   listObjField: ObjectFieldModel[];
 
-  content: string;
+  set content(value: string) {
+    this._content = value
+      ? this._domSanitizer.sanitize(SecurityContext.HTML, value)
+      : value;
+  }
+  get content(): string {
+    return this._content;
+  }
+
+  _content: string;
 
   //#endregion
 
@@ -57,7 +67,8 @@ export class CreateComponent implements OnInit {
     private _translateService: TranslateService,
     private _basicService: BasicService,
     private _layerListService: LayerListService,
-    private _privacyPolicyService: PrivacyPolicyService
+    private _privacyPolicyService: PrivacyPolicyService,
+    private _domSanitizer: DomSanitizer
   ) {
     this._activatedRoute.params.subscribe((params) => {
       this.dataId = params.id;
@@ -94,7 +105,11 @@ export class CreateComponent implements OnInit {
         this._update(this.dataId, data);
       }
     } else {
-      AutoFormProcess.showFieldErrors(requirementData, this._toastrService, this._translateService);
+      AutoFormProcess.showFieldErrors(
+        requirementData,
+        this._toastrService,
+        this._translateService
+      );
     }
   }
 

@@ -37,22 +37,25 @@
                                         <tr class="p-1 header-table-fix">
                                             <ng-container *ngFor="let field of selectedLayerFields">
                                                 <th *ngIf="field.code != 'Id'" title="{{field.name}}" class="p-1 center-title">
-                                                    <p class="search-table-title auto-break">{{field.name}}</p>
+                                                    <p class="search-table-title auto-break {{field.dataType == 'Date' || field.dataType == 'DateTime' || field.dataType == 'Time' || field.dataType == 'DateTime' 
+                                ? 'text-center' : (field.dataType == 'int' || field.dataType == 'double' || field.dataType == 'float' ? 'text-right' : 'text-left')}}">{{field.name}}</p>
                                                 </th>
                                             </ng-container>
                                         </tr>
                                     </thead>
                                     <tbody>
-                                        <tr *ngFor="let rs of showingResults" class="cursor-pointer text-center" (click)="handleRowClick(rs)">
+                                        <tr *ngFor="let rs of showingResults" class="cursor-pointer" (click)="handleRowClick(rs)">
                                             <ng-container *ngFor="let item of rs | keyvalue: originalOrder">
                                                 <td *ngIf="item.key === 'shape' && item.value.value">
-                                                    <p class="search-table-content">{{item.value.value.type | translate}}</p>
+                                                    <p class="search-table-content text-left">{{item.value.value.type | translate}}</p>
                                                 </td>
                                                 <td *ngIf="item.key !== 'shape' && item.key !== 'id' && item.value.value === 'global_no-infor'">
-                                                    <p class="search-table-content"><em class="not-found-content">{{item.value.value | translate}}</em></p>
+                                                    <p class="search-table-content {{item.value.dataType == 'Date' || item.value.dataType == 'DateTime' || item.value.dataType == 'Time' || item.value.dataType == 'DateTime' 
+                                ? 'text-center' : (item.value.dataType == 'int' || item.value.dataType == 'double' || item.value.dataType == 'float' ? 'text-right' : 'text-left')}}"><em class="not-found-content">{{item.value.value | translate}}</em></p>
                                                 </td>
                                                 <td *ngIf="item.key !== 'shape' && item.key !== 'id' &&item.value.value !== 'global_no-infor'">
-                                                    <p class="search-table-content">{{item.value.value | translate}}</p>
+                                                    <p class="search-table-content {{item.value.dataType == 'Date' || item.value.dataType == 'DateTime' || item.value.dataType == 'Time' || item.value.dataType == 'DateTime' 
+                                ? 'text-center' : (item.value.dataType == 'int' || item.value.dataType == 'double' || item.value.dataType == 'float' ? 'text-right' : 'text-left')}}">{{item.value.value | translate}}</p>
                                                 </td>
                                             </ng-container>
                                         </tr>
@@ -119,7 +122,8 @@
                                         <tr class="p-1 header-table-fix">
                                             <ng-container *ngFor="let field of selectedLayerFields">
                                                 <th *ngIf="field.code != 'Id'" class="p-1 center-title">
-                                                    <p title="{{field.name}}" class="search-table-title auto-break">{{field.name}}</p>
+                                                    <p title="{{field.name}}" class="search-table-title auto-break {{field.dataType == 'Date' || field.dataType == 'DateTime' || field.dataType == 'Time' || field.dataType == 'DateTime' 
+                                ? 'text-center' : (field.dataType == 'int' || field.dataType == 'double' || field.dataType == 'float' ? 'text-right' : 'text-left')}}">{{field.name}}</p>
                                                 </th>
                                             </ng-container>
                                         </tr>
@@ -128,13 +132,15 @@
                                         <tr *ngFor="let rs of showingResults  | slice: (page-1) * pageSize : page * pageSize" class="cursor-pointer text-center" (click)="handleRowClick(rs)">
                                             <ng-container *ngFor="let item of rs | keyvalue: originalOrder">
                                                 <td *ngIf="item.key === 'shape' && item.value.value">
-                                                    <p class="search-table-content">{{item.value.value.type | translate}}</p>
+                                                    <p class="search-table-content text-left">{{item.value.value.type | translate}}</p>
                                                 </td>
                                                 <td *ngIf="item.key !== 'shape' && item.key !== 'id' && item.value.value === 'global_no-infor'">
-                                                    <p class="search-table-content"><em class="not-found-content">{{item.value.value | translate}}</em></p>
+                                                    <p class="search-table-content {{item.value.dataType == 'Date' || item.value.dataType == 'DateTime' || item.value.dataType == 'Time' || item.value.dataType == 'DateTime' 
+                                ? 'text-center' : (item.value.dataType == 'int' || item.value.dataType == 'double' || item.value.dataType == 'float' ? 'text-right' : 'text-left')}}"><em class="not-found-content">{{item.value.value | translate}}</em></p>
                                                 </td>
                                                 <td *ngIf="item.key !== 'shape' && item.key !== 'id' &&item.value.value !== 'global_no-infor'">
-                                                    <p class="search-table-content">{{item.value.value | translate}}</p>
+                                                    <p class="search-table-content {{item.value.dataType == 'Date' || item.value.dataType == 'DateTime' || item.value.dataType == 'Time' || item.value.dataType == 'DateTime' 
+                                ? 'text-center' : (item.value.dataType == 'int' || item.value.dataType == 'double' || item.value.dataType == 'float' ? 'text-right' : 'text-left')}}">{{item.value.value | translate}}</p>
                                                 </td>
                                             </ng-container>
                                         </tr>

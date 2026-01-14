@@ -1,7 +1,17 @@
-import { Component, AfterViewInit, ViewChild, ElementRef, Input } from '@angular/core';
+import {
+  Component,
+  AfterViewInit,
+  ViewChild,
+  ElementRef,
+  Input,
+} from '@angular/core';
 import { LayerListService } from '@core/services/layerlist/layerlist.service';
 import { ApiReturnModel } from '@shared/models/global.model';
-import { LayerListModel, LayerEditorModel, ClickResultModel } from '@shared/models/layerlist.model';
+import {
+  LayerListModel,
+  LayerEditorModel,
+  ClickResultModel,
+} from '@shared/models/layerlist.model';
 import { PopupComponent } from '../popup/popup.component';
 import { ToastrService } from 'ngx-toastr';
 import { AuthService } from '@app/core/services/auth/auth.service';
@@ -12,11 +22,12 @@ import VectorLayer from 'ol/layer/Vector';
 import VectorSource from 'ol/source/Vector';
 import * as StyleConstant from '@app/core/map/constants/style.const';
 import { Point, Polygon } from 'ol/geom';
+import { Icon, Style } from 'ol/style';
 
 @Component({
   selector: 'data-sharing-maps-ol',
   templateUrl: './map.component.html',
-  styleUrls: ['./map.component.scss']
+  styleUrls: ['./map.component.scss'],
 })
 export class MapComponent implements AfterViewInit {
   @ViewChild('map', { static: false })
@@ -28,13 +39,13 @@ export class MapComponent implements AfterViewInit {
   _view: any;
   _layerCode: string;
   _data: any = [];
-  _layerUrl: string = "";
-  _layerId: string = "";
+  _layerUrl: string = '';
+  _layerId: string = '';
   _layerData: LayerListModel;
   _crs_BDG: any;
   selectedLayersObjClass: LayerEditorModel[] = [];
   clickData: object = {};
-  clickLayerName: string = "";
+  clickLayerName: string = '';
 
   //#region Variable
 
@@ -60,11 +71,10 @@ export class MapComponent implements AfterViewInit {
     readonly mapService: MapService,
     public layerListService: LayerListService,
     private toast: ToastrService,
-    public translate: TranslateService) {
-  }
+    public translate: TranslateService
+  ) {}
 
-  ngOnInit(): void {
-  }
+  ngOnInit(): void {}
 
   ngAfterViewInit(): void {
     this.registryView();
@@ -74,7 +84,6 @@ export class MapComponent implements AfterViewInit {
     this.registryFunctionLayer();
     this.registryFunctionLayerEvent();
   }
-
 
   //#region Map
 
@@ -87,7 +96,7 @@ export class MapComponent implements AfterViewInit {
   }
 
   registryMapEvent() {
-    this._map.on('click', event => {
+    this._map.on('click', (event) => {
       const resolution = this._view.getResolution();
       const pixel = event.pixel;
       const featureLikes = this._map.getFeaturesAtPixel(pixel);
@@ -98,7 +107,7 @@ export class MapComponent implements AfterViewInit {
         const dataId = feature.getProperties()['Id'];
         if (!dataId) continue;
 
-        const layer = this.listLayers.find(element => {
+        const layer = this.listLayers.find((element) => {
           const source = element.vectorImageLayer?.getSource();
           if (!source) return;
 
@@ -112,7 +121,10 @@ export class MapComponent implements AfterViewInit {
         if (resolution > maxResolution) continue;
 
         this.mapService.removeFeature(this._singleHighlightLayer?.getSource());
-        this.mapService.addFeature(this._singleHighlightLayer?.getSource(), feature);
+        this.mapService.addFeature(
+          this._singleHighlightLayer?.getSource(),
+          feature
+        );
 
         this.getDataSingleHighlightFeature(dataId, layer);
 
@@ -125,38 +137,51 @@ export class MapComponent implements AfterViewInit {
     if (!this.sortedListLayers) return;
 
     for (const item of this.sortedListLayers) {
-      const tileSource = this.mapService.initTileWMSSourceByCode(item.codeOnDb);
-      const tileLayer = this.mapService.initTileLayer(tileSource);
+      // const tileSource = this.mapService.initTileWMSSourceByCode(item.codeOnDb);
+      // const tileLayer = this.mapService.initTileLayer(tileSource);
 
-      const vectorSource = this.mapService.initVectorSourceByCode(item.codeOnDb);
-      const vectorImageLayer = this.mapService.initVectorImageLayer(vectorSource);
-      vectorSource.once('featuresloadend', event => {
-        tileLayer.setVisible(false);
+      const vectorSource = this.mapService.initVectorSourceByCode(
+        item.codeOnDb
+      );
+      const vectorImageLayer = this.mapService.initVectorImageLayer(
+        vectorSource,
+        new Style({
+          image: new Icon({
+            src: item.iconUrl,
+          }),
+        })
+      );
+      vectorImageLayer.setOpacity(1);
+      vectorSource.once('featuresloadend', (event) => {
+        // tileLayer.setVisible(false);
         vectorImageLayer.setVisible(false);
-        vectorImageLayer.setMaxResolution(tileLayer.getMaxResolution());
+        // vectorImageLayer.setMaxResolution(tileLayer.getMaxResolution());
       });
 
-      this._map.addLayer(tileLayer);
+      // this._map.addLayer(tileLayer);
       this._map.addLayer(vectorImageLayer);
 
-      item.tileLayer = tileLayer;
+      // item.tileLayer = tileLayer;
       item.vectorImageLayer = vectorImageLayer;
     }
   }
 
   registryFunctionLayer() {
-    this._singleHighlightLayer = this.mapService.initVectorLayer(new VectorSource(), StyleConstant.DEFAULT_SINGLE_HIGHLIGHT_LAYER_STYLE);
+    this._singleHighlightLayer = this.mapService.initVectorLayer(
+      new VectorSource(),
+      StyleConstant.DEFAULT_SINGLE_HIGHLIGHT_LAYER_STYLE
+    );
 
     this._map.addLayer(this._singleHighlightLayer);
   }
 
   registryFunctionLayerEvent() {
-    this._singleHighlightLayer.getSource().on('addfeature', event => {
+    this._singleHighlightLayer.getSource().on('addfeature', (event) => {
       const feature = event.feature;
       // Hạn chế số lượng Feature tối đa của lớp singleHighlightLayer là 1
       const features = this._singleHighlightLayer.getSource().getFeatures();
       if (features?.length > 1) {
-        features.forEach(element => {
+        features.forEach((element) => {
           if (element === feature) return;
           this._singleHighlightLayer.getSource().removeFeature(element);
         });
@@ -172,7 +197,9 @@ export class MapComponent implements AfterViewInit {
 
   handleZoomToFeature($event) {
     const layerCode = $event.code;
-    const layer = this.sortedListLayers.find(element => element.code === layerCode);
+    const layer = this.sortedListLayers.find(
+      (element) => element.code === layerCode
+    );
     if (!layer) return;
 
     const source = layer.vectorImageLayer.getSource();
@@ -183,7 +210,6 @@ export class MapComponent implements AfterViewInit {
     const zoom = this._view.getZoomForResolution(maxResolution);
     const features = source.getFeatures();
     if (!features?.length) {
-
       this.mapService.goTo(this._view, this._view.getCenter(), zoom);
       return;
     }
@@ -194,12 +220,12 @@ export class MapComponent implements AfterViewInit {
     this.mapService.goTo(this._view, coordinates, Math.ceil(zoom));
   }
 
-  //#endregion  
+  //#endregion
 
   //#region Event (List Layer Widget)
 
   handleToggleLayer($event) {
-    this.sortedListLayers.forEach(layer => {
+    this.sortedListLayers.forEach((layer) => {
       const isVisible = layer.code === $event?.code;
       this.mapService.toggleLayer(this._map, layer.tileLayer, isVisible);
       this.mapService.toggleLayer(this._map, layer.vectorImageLayer, isVisible);
@@ -213,46 +239,53 @@ export class MapComponent implements AfterViewInit {
   //#region Data
 
   getListLayer() {
-    this.layerListService.getList("").subscribe(rs => {
-      const result = rs as ApiReturnModel;
-      if (result.code == 0) {
-        this.listLayers = result.data as LayerListModel[];
-        this.sortedListLayers = [...this.listLayers].sort((curr, prev) => curr.shapeType < prev.shapeType ? 1 : curr.shapeType > prev.shapeType ? -1 : 0);
-        this.registryDataLayer();
-      } else {
-        if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
+    this.layerListService.getList('').subscribe(
+      (rs) => {
+        const result = rs as ApiReturnModel;
+        if (result.code == 0) {
+          this.listLayers = result.data as LayerListModel[];
+          this.sortedListLayers = [...this.listLayers].sort((curr, prev) =>
+            curr.shapeType < prev.shapeType
+              ? 1
+              : curr.shapeType > prev.shapeType
+              ? -1
+              : 0
+          );
+          this.registryDataLayer();
+        } else {
+          if (!this.authService.checkInvalidResponse(result))
+            this.toast.error(result.message);
+        }
+      },
+      (error) => {
+        this.toast.error(error.message);
       }
-    }, error => {
-      this.toast.error(error.message);
-    })
+    );
   }
 
   getDataSingleHighlightFeature(dataId: string, layer: LayerListModel) {
-    this.mapService.getFeatureOfLayerById(dataId, layer.code, layer.subCode).subscribe(rs => {
-      const result = rs as ApiReturnModel;
-      if (result.code == 0) {
-        const data = result.data as ClickResultModel;
-        if (data) {
-          this._popup.open(layer.name, data, layer.code, layer.subCode);
+    this.mapService
+      .getFeatureOfLayerById(dataId, layer.code, layer.subCode)
+      .subscribe(
+        (rs) => {
+          const result = rs as ApiReturnModel;
+          if (result.code == 0) {
+            const data = result.data as ClickResultModel;
+            if (data) {
+              this._popup.open(layer.name, data, layer.code, layer.subCode);
+            }
+          } else {
+            if (!this.authService.checkInvalidResponse(result))
+              this.toast.error(result.message);
+          }
+        },
+        (error) => {
+          this.toast.error(error.message);
         }
-      } else {
-        if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
-      }
-    }, error => {
-      this.toast.error(error.message);
-    })
+      );
   }
 
   //#endregion
-
-  isDataLayer(): boolean {
-    if (!this._layerData) return true;
-    else {
-      if (this._layerData.layerUrl) return true;
-      else return false;
-    }
-
-  }
 
   subscribe(data: LayerListModel) {
     this._layerData = data;
@@ -260,10 +293,10 @@ export class MapComponent implements AfterViewInit {
       {
         code: data.code,
         subCode: data.subCode,
-        name: data.name
-      }
-    ]
-    
+        name: data.name,
+      },
+    ];
+
     this._popup.close();
     this.handleToggleLayer(this._layerData);
     this.handleZoomToFeature(this._layerData);
@@ -272,5 +305,4 @@ export class MapComponent implements AfterViewInit {
   closePopupData() {
     this.mapService.removeFeature(this._singleHighlightLayer?.getSource());
   }
-
 }

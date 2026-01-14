@@ -306,7 +306,7 @@ export class CreateComponent implements OnInit {
         position: null,
       };
       // Chỉ cập nhật domainId khi giá trị hiện tại là null
-      if (this.userDetail && this.userDetail.domainId === null && form.province) {
+      if (this.userDetail && this.userDetail.domainId === "00000000-0000-0000-0000-000000000000" && form.province) {
         data.domainId = form.province.id;
       }
       this.updateUser(this.userId, data);

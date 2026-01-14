@@ -32,10 +32,10 @@
                         <perfect-scrollbar class="scrollView" [config]="scrollbarConfig" style="height: calc(100vh - 18.5em);" *ngIf="totalProcesses > 0">
                             <table class="table table-hover fixed-width">
                                 <thead class="table-light header-table-fix">
-                                    <tr class="text-center">
-                                        <th class="action-col">{{'global_action' | translate}}</th>
-                                        <th class="row-w-150">{{'process-management-code' | translate}}</th>                            
-                                        <th >{{'process-management-name' | translate}}</th>
+                                    <tr>
+                                        <th class="text-center action-col">{{'global_action' | translate}}</th>
+                                        <th class="text-left row-w-150">{{'process-management-code' | translate}}</th>                            
+                                        <th class="text-left">{{'process-management-name' | translate}}</th>
                                     </tr>
                                 </thead>
                                 <tbody *ngIf="totalProcesses > 0">
@@ -45,11 +45,11 @@
                                             <button class="btn btn-action" title="{{'process-management-detail_criteria_btn' | translate}}" (click)="criteriaDetail(proc)"><span class="mdi mdi-file-star text-warning"></span></button>
                                             <button class="btn btn-action" title="{{'global_edit' | translate}}" (click)="edit(proc)"><span class="mdi mdi-pencil text-primary"></span></button>
                                         </td>
-                                        <td class="pl-3">
+                                        <td class="text-left">
                                             <p *ngIf="proc.code" class="mb-1">{{proc.code}}</p>
                                             <p *ngIf="!proc.code" class="not-found-content mb-1"><em>{{'global_no-infor' | translate}}</em></p>
                                         </td>
-                                        <td>
+                                        <td class="text-left">
                                             <p *ngIf="proc.name" class="mb-1">{{proc.name}}</p>
                                             <p *ngIf="!proc.name" class="not-found-content mb-1"><em>{{'global_no-infor' | translate}}</em></p>
                                         </td>

@@ -1466,7 +1466,7 @@ export class MainComponent implements AfterViewInit {
       }
     } else {
       //create shape
-      obj['shape'] = shape ?? obj['shape'];
+      obj['Shape'] = shape ?? obj['Shape'];
       //create dist/ward
       if (this._selectedLayerToEditor.shapeType === DrawType.Point) {
         // obj['district'] = this._coordinateData.district;
@@ -1474,8 +1474,8 @@ export class MainComponent implements AfterViewInit {
       } else if (
         this._selectedLayerToEditor.shapeType === DrawType.LineString
       ) {
-        if (!obj['shape'])
-          obj['shape'] = {
+        if (!obj['Shape'])
+          obj['Shape'] = {
             type: this._selectedLayerToEditor.shapeType,
           };
       }
@@ -1488,7 +1488,13 @@ export class MainComponent implements AfterViewInit {
     const data = $event.data;
     const obj = AutoFormProcess.ProcessingDataToObject(data) as any;
 
-    const shape = obj?.shape ?? obj?.Shape;
+    const shape =
+      obj?.shape ??
+      obj?.Shape ??
+      data.shape?.value ??
+      data.Shape?.value ??
+      data.shape ??
+      data.Shape;
     const shapeType =
       shape?.type ?? shape?.startsWith('POINT(')
         ? DrawType.Point
@@ -1540,7 +1546,10 @@ export class MainComponent implements AfterViewInit {
       }
     }
 
-    this._updateFeature(this._selectedLayerToUpdate, $event.id, obj);
+    this._updateFeature(this._selectedLayerToUpdate, $event.id, {
+      ...obj,
+      shape,
+    });
   }
 
   handleDeleteFeature($event) {
@@ -2321,7 +2330,7 @@ export class MainComponent implements AfterViewInit {
                 type
               );
             } else {
-              const shape = data['shape'];
+              const shape = data['Shape'];
               if (!shape) return;
 
               const type = shape['type'];

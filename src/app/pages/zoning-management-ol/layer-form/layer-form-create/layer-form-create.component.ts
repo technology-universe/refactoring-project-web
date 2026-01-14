@@ -25,6 +25,7 @@ import { PermissionType } from '@app/core/services/permission/enums/permission.e
 import { UserPermissionService } from '@app/core/services/permission/services/user-permission.service';
 import { FilesUploadModelV2 } from '@app/reused/shared/models/reused.model';
 import { FileUploadService } from '@app/pages/zoning-management-ol/shared/services/file-upload.service';
+import { FieldsService } from '@app/core/services/fields/fields.service';
 @Component({
   selector: 'layer-form-create',
   templateUrl: './layer-form-create.component.html',
@@ -97,7 +98,7 @@ export class LayerFormCreateComponent implements OnInit {
 
   constructor(private fileUploadService: FileUploadService, public targetPlanningService: TargetPlanningService, public diaryPlanningService: DiaryPlanningService,
     private authService: AuthService, public toast: ToastrService, public activatedRoute: ActivatedRoute, public translate: TranslateService,
-    private stageService: StageService, private layerFormService: LayerFormService, private userPermService: UserPermissionService) {
+    private stageService: StageService, private layerFormService: LayerFormService, private userPermService: UserPermissionService, private fieldsService: FieldsService) {
   }
 
   ngOnInit(): void {
@@ -158,10 +159,18 @@ export class LayerFormCreateComponent implements OnInit {
         if (result.code == 0) {
           this.planningDetail = result.data;
           this.controls.forEach(control => {
-            for (const [key, value] of Object.entries(this.planningDetail)) {
+            for (const [key, value] of Object.entries<any>(this.planningDetail)) {
               if (control.code.toLowerCase() === key.toLocaleLowerCase()) {
                 this.form.controls[control.code].setValue(value);
+                control.value = value;
                 if (control.controlType === "checkbox") this.form.controls[control.code].setValue(Number(value));
+                if (key.toLowerCase() === "economicsectors") {
+                  const selectedValue = control.options?.filter(options => value?.some(item => item.id === options.id));
+                  if (selectedValue?.length > 0) {
+                    this.form.controls[control.code].setValue(selectedValue);
+                    control.value = selectedValue;
+                  }
+                }
               }
               if (control.code === "StageCode") {
                 this.form.controls["StageCode"].setValue(this.planningDetail.stageCode);
@@ -217,9 +226,10 @@ export class LayerFormCreateComponent implements OnInit {
         nameEn: data[i].nameEn,
         objClassCode: data[i].objClassCode,
         required: data[i].required,
-        seqNum: data[i].seqNum
+        seqNum: data[i].seqNum,
+        apiURL: data[i].apiURL
       };
-
+      if (data[i].apiURL) this.loadOptions(data[i].apiURL);
       // thêm sự kiện lấy dữ liệu của combobox
       this.dataForm.push(object);
     }
@@ -273,6 +283,7 @@ export class LayerFormCreateComponent implements OnInit {
           this.modeView = "edit";
           this.isDisabledButton = false;
           this.isCreatePage = !this.isCreatePage
+          this.planningDetail = result.data;
           this.planningCode = result.data.code
           this.planningId = result.data.id
           // this.open();            
@@ -451,7 +462,7 @@ export class LayerFormCreateComponent implements OnInit {
       this.toast.error(this.translate.instant('file-download-invalid'))
     }
     else {
-      window.open(this.form.controls["AttachedFile"].value)
+      window.open(this.form.controls["AttachedFile"].value + '?token=' + this.authService.token, '_blank');
     }
   }
 
@@ -496,6 +507,21 @@ export class LayerFormCreateComponent implements OnInit {
       this.toast.error(error.message);
     }
   }
+
+  loadOptions(url: string){
+    this.fieldsService.getSelectboxForPopupEditor(url).subscribe(rs => {
+      let result = rs as ApiReturnModel;
+      if (result.code == 0) {
+        const control = this.controls.find(control => control.code === "EconomicSectors");
+        if (control) {
+          control.options = result.data;
+          control.value = result.data.filter(item => control.value?.some(value => value.id === item.id));
+          this.formGroupControl?.[control.code]?.setValue(control.value);
+        }
+      }
+    })
+  }
+
   //#endregion stage, file, target
 
   //#region dynamic form

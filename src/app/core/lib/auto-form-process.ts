@@ -64,6 +64,7 @@ export class AutoFormProcess {
         let minDateTimeField;
         let preventInput;
         let defaultValue;
+        let fileTypeCode;
 
         if (Basic.checkValidJSONString(field.extra)) {
           const json = JSON.parse(field.extra);
@@ -86,6 +87,7 @@ export class AutoFormProcess {
           minDateTimeField = json?.minDateTimeField;
           preventInput = json?.preventInput;
           defaultValue = json?.defaultValue;
+          fileTypeCode = json?.fileTypeCode;
 
           if (parentCmbUI) {
             getParentCmbUI = parentCmbUI;
@@ -134,6 +136,7 @@ export class AutoFormProcess {
             parentCmbUI: getParentCmbUI,
             parentMeasureCmbUI: getParentMeasureCmbUI,
             fieldSize: field.fieldSize,
+            fileTypeCode: fileTypeCode
           } as AutoFormDataModel;
 
         if (field.componentUI == 'Combobox(SingleChoice)') {
@@ -263,7 +266,7 @@ export class AutoFormProcess {
         }
 
         if (
-          field.dataType === 'Shape<double[]>' ||
+          field.dataType.includes('Shape') ||
           field.dataType === 'decimal' ||
           field.dataType === 'double' ||
           field.dataType === 'int' ||
@@ -388,9 +391,11 @@ export class AutoFormProcess {
     for (const [key, value] of Object.entries(data)) {
       const isHide = this.isHideByParentCondition(value, data);
       if (isHide) continue;
-      
+
       let _value = value as any;
-      if (_value.componentUi == 'Combobox(SingleChoice)') {
+      if (!_value.componentUi || _value.componentUi == 'TextView') continue;
+      else if (typeof _value === 'string') obj[key] = _value;
+      else if (_value.componentUi == 'Combobox(SingleChoice)') {
         if (_value.object) {
           obj[key] = _value.object;
           continue;
@@ -414,7 +419,9 @@ export class AutoFormProcess {
         _value.type == 'ArrayObjType' &&
         _value.componentUi == 'Combobox(MultiChoice)'
       ) {
-        if (_value.object) {
+        if (_value.objects) {
+          obj[key] = _value.objects;
+        } else if (_value.object) {
           obj[key] = _value.object;
         } else if (_value.value) {
           let stringArr = _value.value as string[];
@@ -428,16 +435,20 @@ export class AutoFormProcess {
         } else {
           obj[key] = null;
         }
-      } else if (_value.type == 'string' && _value.componentUi == 'InputText') {
+      } else if (_value.componentUi == 'InputText') {
         obj[key] =
           _value.value?.length > 0
             ? Basic.trimAndRemoveDoubleSpace(_value.value)
             : null;
-      } else if (_value.type == 'DateTime') {
+      } else if (
+        _value.type == 'DateTime' ||
+        _value.type == 'Date' ||
+        _value.type == 'Time'
+      ) {
         obj[key] = Basic.DateTimeLocalToDateTime(_value.value);
       } else {
         // obj[key] = _value.value ? _value.value + "" : "";
-        obj[key] = _value.value ?? _value;
+        obj[key] = _value.value;
       }
     }
     obj['applyFields'] = data?.applyFields;
@@ -460,13 +471,15 @@ export class AutoFormProcess {
       ) {
         if (_value.value) {
           let stringArr = _value.value as string[];
-          let arr = [];
-          for (let i of stringArr) {
-            arr.push({
-              code: i,
-            });
-          }
-          obj[key] = arr;
+          //chỉnh sửa chổ này cho hiển thị cả tên cho danh mục chọn nhiều
+          // let arr = [];
+          // for (let i of stringArr) {
+          //   arr.push({
+          //     code: i,
+          //     
+          //   });
+          // }
+          obj[key] = stringArr;
         } else {
           obj[key] = null;
         }

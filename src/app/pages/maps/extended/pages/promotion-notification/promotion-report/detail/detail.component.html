@@ -21,19 +21,12 @@
             'sidebar-menu-data_management_extended' | translate
           }}</a>
         </li>
-        <li class="breadcrumb-item" aria-current="page">
-          <a routerLink="/data-management/extended/PromotionNotification">{{
-            'extended-management-menu_promotion_notification' | translate
-          }}</a>
-        </li>
         <li
           class="breadcrumb-item breadcrumb-overflow"
-          title="{{ 'extended-management-menu_promotion_report' | translate }}"
+          title="{{ basicService.getObjClassNameByCode(extendedCode) }}"
           aria-current="page"
         >
-          <a routerLink="/data-management/extended/{{ extendedCode }}">{{
-            'extended-management-menu_promotion_report' | translate
-          }}</a>
+          <a routerLink="/data-management/extended/{{ extendedCode }}">{{ basicService.getObjClassNameByCode(extendedCode) }}</a>
         </li>
         <li class="breadcrumb-item active" aria-current="page">
           {{ 'global_detail' | translate }}
@@ -47,7 +40,7 @@
       <div class="group-infor">
         <label class="group-label"
           >{{ 'global-infor' | translate }}
-          {{ 'extended-management-menu_promotion_report' | translate }}</label
+          {{ basicService.getObjClassNameByCode(extendedCode) }}</label
         >
         <div class="group-content">
           <div

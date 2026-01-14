@@ -203,10 +203,21 @@
                 [displayFields]="item.value.displayFields"
                 [headerFields]="item.value.headerFields"
                 (onSelect)="item.value.value = $event; onChangeInput(item)"
-                (onSelectObject)="item.value.object = $event"
+                (onSelectObject)="item.value.objects = $event"
                 (onLoad)="item.value.dropdownData = $event"
               >
               </auto-form-multi-choice>
+            </div>
+            <div
+              class="mb-2"
+              *ngIf="item.value.componentUi === 'FileUI'"
+            >
+              <base-upload-file
+                  [title]="item.value.name | translate"
+                  [objId]="objId"
+                  [fileTypeCode]="item.value.fileTypeCode"
+                  (onSave)="onSaveBaseUploadFile($event)"
+              ></base-upload-file>
             </div>
             <div
               *ngIf="item.value.componentUi === 'GeoPoint'"
@@ -299,6 +310,7 @@
                       onSelectUnitField($event, getUnitField(item.key));
                       onChangeInput(unitField)
                     "
+                    (onSelectObject)="unitField.value.objects = $event"
                     (onLoad)="unitField.value.dropdownData = $event"
                   >
                   </auto-form-multi-choice>
@@ -542,10 +554,21 @@
                 [displayFields]="item.value.displayFields"
                 [headerFields]="item.value.headerFields"
                 (onSelect)="item.value.value = $event; onChangeInput(item)"
-                (onSelectObject)="item.value.object = $event"
+                (onSelectObject)="item.value.objects = $event"
                 (onLoad)="item.value.dropdownData = $event"
               >
               </auto-form-multi-choice>
+            </div>
+            <div
+              class="mb-2"
+              *ngIf="item.value.componentUi === 'FileUI'"
+            >
+              <base-upload-file
+                  [title]="item.value.name | translate"
+                  [objId]="objId"
+                  [fileTypeCode]="item.value.fileTypeCode"
+                  (onSave)="onSaveBaseUploadFile($event)"
+              ></base-upload-file>
             </div>
             <div
               *ngIf="item.value.componentUi === 'GeoPoint'"
@@ -640,6 +663,7 @@
                       onSelectUnitField($event, getUnitField(item.key));
                       onChangeInput(unitField)
                     "
+                    (onSelectObject)="unitField.value.objects = $event"
                     (onLoad)="unitField.value.dropdownData = $event"
                   >
                   </auto-form-multi-choice>

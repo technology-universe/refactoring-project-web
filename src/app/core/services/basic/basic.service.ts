@@ -22,7 +22,7 @@ import { ObjClassModel } from '@app/shared/models/main.model';
 export class BasicService {
   history: string[] = [];
   historyEvt: Subscription;
-  listObjClass: ObjClassModel[];
+  static listObjClass: ObjClassModel[];
   // listPermissionArea = [];
 
   readonly EnvironmentType = EnvironmentType;
@@ -243,10 +243,10 @@ export class BasicService {
       case 'double':
       case 'decimal':
         if (this.isVietnameseNumberFormat(data)) {
-          return data; 
+          return data;
         }
         const formattedValue = this._decimalPipe.transform(data, '1.0-10');
-        
+
         return formattedValue;
       case 'date':
         return this._datePipe.transform(data, 'dd/MM/yyyy');
@@ -326,7 +326,11 @@ export class BasicService {
     if (!value) return;
 
     const geoValue = value?.includes('POINT(')
-      ? value?.replaceAll('POINT(', '')?.replaceAll(')', '')?.split(' ').map(Number)
+      ? value
+          ?.replaceAll('POINT(', '')
+          ?.replaceAll(')', '')
+          ?.split(' ')
+          .map(Number)
       : value?.includes('POLYGON((')
       ? value
           ?.replaceAll('POLYGON((', '')
@@ -423,5 +427,12 @@ export class BasicService {
   isPOCEnvironment() {
     const result = this.ENVIRONMENT_TYPE === EnvironmentType.POC;
     return result;
+  }
+  
+  getObjClassNameByCode(code: string): string {
+    const objClass = BasicService.listObjClass?.find(
+      (objClass) => objClass.code === code
+    );
+    return objClass ? objClass.name : '';
   }
 }

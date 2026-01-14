@@ -119,12 +119,20 @@ export class CreateGroupPermissionComponent {
     const value = {
       ...form,
       name: Basic.trimAndRemoveDoubleSpace(form.name),
-      id: this.groupPermissionId,
       domainId: this.domainId,
-      defaultMenu: {
-        id: form.defaultMenuId,
-      },
     };
+
+    if (this.groupPermissionId) {
+      value.id = this.groupPermissionId;
+    }
+
+    if (form.defaultMenuId) {
+      value.defaultMenu = {
+        id: form.defaultMenuId,
+      };
+    } else {
+      delete value.defaultMenuId;
+    }
 
     const returnData = {
       action: this.actionType,
@@ -201,11 +209,10 @@ export class CreateGroupPermissionComponent {
     );
     this.actionType = data.action;
     this.groupPermissionId = data.id;
-    this.actionFormGroup.controls.type.disable({
-      onlySelf: !this.isCreateModal,
-    });
-    this._getListMenuByPermissionGroup(this.groupPermissionId);
     this.checkActionType();
+    if (!this.isCreateModal) this.actionFormGroup.controls.type.disable();
+    else this.actionFormGroup.controls.type.enable();
+    this._getListMenuByPermissionGroup(this.groupPermissionId);
   }
 
   private getDismissReason(reason: any): string {

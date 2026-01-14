@@ -9,6 +9,23 @@ export const Constant = {
     SM_USER_GET_LIST: 'user',
     SM_USER_LIST_PAGING: 'user/listPaging',
     SM_USER_CHANGE_PASS: 'user/changePassword/{user_id}',
+
+    //Base Route
+    BASE_CREATE: '{objClassCode}',
+    BASE_UPDATE: '{objClassCode}/{id}',
+    BASE_DELETE: "{objClassCode}/{id}",
+    BASE_GET_LIST: "{objClassCode}?sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}",
+    BASE_GET_LIST_PAGING: "{objClassCode}/listPaging?pageIndex={pageIndex}&pageSize={pageSize}&sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}",
+    BASE_GET_BY_ID: '{objClassCode}/{id}',
+    BASE_GET_BY_PARENTID: "{objClassCode}/of/{parentId}",
+    BASE_GET_HIDE: "{objClassCode}/hide/{userId}?sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}",
+    BASE_GET_SHOW: "{objClassCode}/show/{userId}?sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}",
+    BASE_GET_HIDE_1: "{objClassCode}?sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}&show=0",
+    BASE_GET_SHOW_1: "{objClassCode}?sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}&show=1",
+    BASE_EXPORT_EXCEL: "{objClassCode}/exportExcel?sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}",
+
+    UPLOAD_NEW: 'File/uploadNew',
+
     // AdmstrViolationPB
     ADMSTR_VIOLATION_PB_LIST_PAGING: "AdmstrViolationPB/listPaging?pageIndex={pageIndex}&pageSize={pageSize}&sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}",
     ADMSTR_VIOLATION_PB_LIST: "AdmstrViolationPB?sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}",
@@ -535,6 +552,15 @@ export const Constant = {
     ITP_TARGET_PLANNING_UPDATE: "ITPTargetPlanning/{id}",
     ITP_TARGET_PLANNING_DELETE: "ITPTargetPlanning/{id}",
 
+    // ITP TARGET PLANNING RESULT
+    ITP_TARGET_PLANNING_RESULT_LIST: 'ITPTargetPlanningResult',
+    ITP_TARGET_PLANNING_RESULT_GETBYPLAN: 'ITPTargetPlanningResult?targetPlanningId={planId}',
+    ITP_TARGET_PLANNING_RESULT_SEARCH: "ITPTargetPlanningResult?sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}&targetPlanningId={planningId}",
+    ITP_TARGET_PLANNING_RESULT_DETAIL: 'ITPTargetPlanningResult/{id}',
+    ITP_TARGET_PLANNING_RESULT_CREATE: "ITPTargetPlanningResult",
+    ITP_TARGET_PLANNING_RESULT_UPDATE: "ITPTargetPlanningResult/{id}",
+    ITP_TARGET_PLANNING_RESULT_DELETE: "ITPTargetPlanningResult/{id}",
+
     // ITP DIARY PLANNING
     ITP_DIARY_PLANNING_LIST: 'ITPDiaryPlanning',
     ITP_DIARY_PLANNING_GETBYPLAN: 'ITPDiaryPlanning/GetByPlan?planId={planId}&classCode={classCode}&sortBy={sortBy}&sortOrder={sortOrder}',
@@ -868,6 +894,15 @@ export const Constant = {
 
     BASE_ENT_GET_BY_ID: 'BaseEnt/{id}',
     BASE_ENT_LIST_CRUD: 'BaseEnt',
+    BASE_ENT_LIST_CRUD_EXPLOITATION_BY_OPERATOR: 'BaseEnt/SubmitExploitationData',
+    BASE_ENT_LIST_CRUD_EXPLOITATION: 'BaseEnt/ApproveExploitationData',
+    BASE_ENT_LIST_CRUD_EXPLOITATION_ALL: 'BaseEnt/ApproveExploitationDataAll?funcModuleCodes=FMITDA&layerGroupCodes=all',
+    BASE_ENT_LIST_PAGING_EXPLOITATION: 'BaseEnt/GetExploitationData/listPaging?pageIndex={page}&pageSize={pageSize}&sortBy={sortBy}&sortOrder={sort}',
+    BASE_ENT_LIST_CRUD_DATA_VARIATION_BY_OPERATOR: 'BaseEnt/SubmitDataVariation',
+    BASE_ENT_LIST_CRUD_DATA_VARIATION_ALL_BY_OPERATOR: 'BaseEnt/SubmitDataVariationAll',
+    BASE_ENT_LIST_CRUD_DATA_VARIATION: 'BaseEnt/ApproveDataVariation',
+    BASE_ENT_LIST_CRUD_DATA_VARIATION_ALL: 'BaseEnt/ApproveDataVariationAll',
+    BASE_ENT_LIST_PAGING_DATA_VARIATION: 'BaseEnt/DataVariation/listPaging?pageIndex={page}&pageSize={pageSize}&sortBy={sortBy}&sortOrder={sort}',
 
     BASE_ENT_LIST_PAGING: 'BaseEnt/listPaging?pageIndex={page}&pageSize={pageSize}&sortBy={sortBy}&sortOrder={sort}&searchKey={searchKey}&businessEntityId={businessEntityId}',
 
@@ -1089,5 +1124,7 @@ export const Constant = {
     // API trending
     PREDICTION: 'Predict?model={model}&objclassCode={objclassCode}',
     PREDICTION_CREATE: 'Predict',
+
+    GET_STATUS_BY_OBJCLASS:'SysStatus/byObjClass/{typeCode}',
 
   }

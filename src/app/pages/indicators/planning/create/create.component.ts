@@ -258,6 +258,7 @@ export class CreateComponent implements OnInit {
                 const pt = this.units.find(x => x.name == '%');
                 if (pt) {
                     this.actionFormGroup.patchValue({
+                        "forecastUnitId": pt.id,
                         "growthRateUnitId": pt.id
                     });
                 }

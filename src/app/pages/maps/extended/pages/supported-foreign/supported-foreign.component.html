@@ -2,13 +2,13 @@
     <div class="page-header">
         <h3 class="page-title text-uppercase">
             <button class="btn btn-exit" title="{{'global_back' | translate}}" (click)="back()"><em class="mdi mdi-keyboard-backspace"></em></button>
-            {{'extended-management-menu_supported_foreign' | translate}}
+            {{ basicService.getObjClassNameByCode(extendedCode) }}
         </h3>
         <nav class="breadcrumb-nav" aria-label="breadcrumb">
             <ol class="breadcrumb">
                 <li class="breadcrumb-item"><a href="javascript:;" class="cursor-disabled">{{"sidebar-menu-data_management" | translate}}</a></li>
                 <li class="breadcrumb-item" aria-current="page"><a routerLink="/data-management/extended">{{"sidebar-menu-data_management_extended" | translate}}</a></li>
-                <li class="breadcrumb-item active breadcrumb-overflow" title="{{'extended-management-menu_supported_foreign' | translate}}" aria-current="page">{{'extended-management-menu_supported_foreign' | translate}}</li>
+                <li class="breadcrumb-item active breadcrumb-overflow" title="{{ basicService.getObjClassNameByCode(extendedCode) }}" aria-current="page">{{ basicService.getObjClassNameByCode(extendedCode) }}</li>
             </ol>
         </nav>
     </div>
@@ -35,15 +35,15 @@
                         <perfect-scrollbar [config]="scrollbarConfig" style="height: calc(100vh - 280px);" *ngIf="totalData > 0">
                             <table class="table table-hover fixed-width">
                                 <thead class="table-light header-table-fix">
-                                    <tr class="text-center">
-                                        <th class="action-col middle-vertical">{{'global_action' | translate}}</th>
-                                        <th class="middle-vertical" style="width: 150px">{{renderTableNameByCode('Code')}}</th>
-                                        <th class="middle-vertical">{{renderTableNameByCode('Name')}}</th>
-                                        <th class="middle-vertical">{{renderTableNameByCode('Product')}}</th>
-                                        <th class="middle-vertical">{{renderTableNameByCode('BusinessType')}}</th>
-                                        <th class="middle-vertical">{{renderTableNameByCode('DistSystem')}}</th>
-                                        <th class="middle-vertical" style="width: 150px">{{renderTableNameByCode('QualityStandards')}}</th>
-                                        <th class="middle-vertical">{{renderTableNameByCode('MajorMarket')}}</th>
+                                    <tr>
+                                        <th class="text-center action-col middle-vertical">{{'global_action' | translate}}</th>
+                                        <th class="text-left middle-vertical" style="width: 150px">{{renderTableNameByCode('Code')}}</th>
+                                        <th class="text-left middle-vertical">{{renderTableNameByCode('Name')}}</th>
+                                        <th class="text-left middle-vertical">{{renderTableNameByCode('Product')}}</th>
+                                        <th class="text-left middle-vertical">{{renderTableNameByCode('BusinessType')}}</th>
+                                        <th class="text-left middle-vertical">{{renderTableNameByCode('DistSystem')}}</th>
+                                        <th class="text-left middle-vertical" style="width: 150px">{{renderTableNameByCode('QualityStandards')}}</th>
+                                        <th class="text-left middle-vertical">{{renderTableNameByCode('MajorMarket')}}</th>
                                     </tr>
                                 </thead>
                                 <tbody *ngIf="showingData.length > 0">
@@ -54,20 +54,20 @@
                                             <button class="btn btn-action" *ngIf="checkPermission(currentLayer, _permissionUpdateType)" title="{{'global_edit' | translate}}" (click)="edit(data.id)"><span class="mdi mdi-pencil text-primary"></span></button>
                                             <button class="btn btn-action" *ngIf="checkPermission(currentLayer, _permissionDeleteType)" title="{{'global_delete' | translate}}" (click)="delete(data.id)"><span class="mdi mdi-delete text-danger"></span></button>
                                         </td>
-                                        <td *ngIf="data.code" class="text-left pl-3">{{data.code}}</td>
-                                        <td *ngIf="!data.code" class="text-left pl-3 not-found-content"><em>{{'global_no-infor' | translate}}</em></td>
-                                        <td *ngIf="data.name" class="text-left pl-3">{{data.name}}</td>
-                                        <td *ngIf="!data.name" class="text-left pl-3 not-found-content"><em>{{'global_no-infor' | translate}}</em></td>
-                                        <td *ngIf="data.product" class="text-left pl-3">{{data.product.name}}</td>
-                                        <td *ngIf="!data.product" class="text-left pl-3 not-found-content"><em>{{'global_no-infor' | translate}}</em></td>
-                                        <td *ngIf="data.businessType" class="text-center">{{data.businessType.name}}</td>
-                                        <td *ngIf="!data.businessType" class="text-center not-found-content"><em>{{'global_no-infor' | translate}}</em></td>
-                                        <td *ngIf="data.distSystem" class="text-center">{{data.distSystem}}</td>
-                                        <td *ngIf="!data.distSystem" class="text-center not-found-content"><em>{{'global_no-infor' | translate}}</em></td>
-                                        <td *ngIf="data.qualityStandards" class="text-center">{{data.qualityStandards}}</td>
-                                        <td *ngIf="!data.qualityStandards" class="text-center not-found-content"><em>{{'global_no-infor' | translate}}</em></td>
-                                        <td *ngIf="data.majorMarket" class="text-center">{{data.majorMarket.name}}</td>
-                                        <td *ngIf="!data.majorMarket" class="text-center not-found-content"><em>{{'global_no-infor' | translate}}</em></td>
+                                        <td *ngIf="data.code" class="text-left">{{data.code}}</td>
+                                        <td *ngIf="!data.code" class="text-left not-found-content"><em>{{'global_no-infor' | translate}}</em></td>
+                                        <td *ngIf="data.name" class="text-left">{{data.name}}</td>
+                                        <td *ngIf="!data.name" class="text-left not-found-content"><em>{{'global_no-infor' | translate}}</em></td>
+                                        <td *ngIf="data.product" class="text-left">{{data.product.name}}</td>
+                                        <td *ngIf="!data.product" class="text-left not-found-content"><em>{{'global_no-infor' | translate}}</em></td>
+                                        <td *ngIf="data.businessType" class="text-left">{{data.businessType.name}}</td>
+                                        <td *ngIf="!data.businessType" class="text-left not-found-content"><em>{{'global_no-infor' | translate}}</em></td>
+                                        <td *ngIf="data.distSystem" class="text-left">{{data.distSystem}}</td>
+                                        <td *ngIf="!data.distSystem" class="text-left not-found-content"><em>{{'global_no-infor' | translate}}</em></td>
+                                        <td *ngIf="data.qualityStandards" class="text-left">{{data.qualityStandards}}</td>
+                                        <td *ngIf="!data.qualityStandards" class="text-left not-found-content"><em>{{'global_no-infor' | translate}}</em></td>
+                                        <td *ngIf="data.majorMarket" class="text-left">{{data.majorMarket.name}}</td>
+                                        <td *ngIf="!data.majorMarket" class="text-left not-found-content"><em>{{'global_no-infor' | translate}}</em></td>
                                     </tr>
                                 </tbody>
                             </table>

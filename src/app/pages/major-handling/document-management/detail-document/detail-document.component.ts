@@ -125,7 +125,7 @@ export class DetailDocumentComponent implements OnInit {
   }
 
   getUsername() {
-    let json = this._cookieService.get(CacheConst.USER_DETAIL);
+    let json = CacheAll.getCookie(CacheConst.USER_DETAIL);
     if (json) {
 
       let userDetail = JSON.parse(Base64.decode(json));
@@ -407,5 +407,22 @@ export class DetailDocumentComponent implements OnInit {
     error => {
       this.toast.error(error.message);
     })
+  }
+
+  getStatusColor(documentDetail: docDetail) {
+    const statusName = documentDetail?.status?.name;
+    const statusCode = documentDetail?.status?.code;
+    return {
+      backColor0: statusName === 'Đang xử lý' || statusName === 'Đã thanh toán',
+      backColor1: statusName === 'Đang chờ bổ sung',
+      backColor2: statusName === 'Chưa xử lý quá hạn',
+      backColor3: statusName === 'Đã xử lý trước hạn',
+      backColor4: statusName === 'Đã xử lý đúng hạn',
+      backColor5:
+        statusName === 'Đã xử lý trễ hạn' || statusName === 'Chưa thanh toán',
+      backColor6: statusName === 'Hủy',
+      backColor7: statusName === 'Tồn',
+      backColor8: statusCode === '8',
+    };
   }
 }

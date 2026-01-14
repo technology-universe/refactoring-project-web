@@ -180,9 +180,9 @@ export class LoginComponent implements OnInit {
 
           CacheAll.setCookie(CacheConst.USER_ID, userId, 0);
           CacheAll.setCookie(CacheConst.USER_IMAGE, data.user?.avatarUrl, 0);
-          CacheAll.setCookie(CacheConst.USER_SESSION, loginSession + '', 0);
+          // CacheAll.setCookie(CacheConst.USER_SESSION, loginSession + '', 0);
           CacheAll.setCookie(CacheConst.USER_TOKEN, data.accessToken, 0);
-          this._cookieService.set(
+          CacheAll.setCookie(
             CacheConst.USER_DETAIL,
             Base64.encode(JSON.stringify(data.user)),
             0,
@@ -254,6 +254,7 @@ export class LoginComponent implements OnInit {
       //"password": form.Password,
       deviceId: this.deviceId,
       otpCode: null,
+      fcmToken: CacheAll.getCookie(CacheConst.FCM_TOEKN),
     };
     let loginType = this._authService.checkLoginType(form.Username);
     switch (loginType) {
@@ -291,9 +292,9 @@ export class LoginComponent implements OnInit {
           CacheAll.setCookie(CacheConst.DOMAIN_ID, domainId, 0);
           CacheAll.setCookie(CacheConst.DOMAIN_NAME, domainName, 0);
           CacheAll.setCookie(CacheConst.USER_IMAGE, data.user?.avatarUrl, 0);
-          CacheAll.setCookie(CacheConst.USER_SESSION, loginSession + '', 0);
+          // CacheAll.setCookie(CacheConst.USER_SESSION, loginSession + '', 0);
           CacheAll.setCookie(CacheConst.USER_TOKEN, data.accessToken, 0);
-          this._cookieService.set(
+          CacheAll.setCookie(
             CacheConst.USER_DETAIL,
             Base64.encode(JSON.stringify(data.user)),
             0,

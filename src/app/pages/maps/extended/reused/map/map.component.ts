@@ -221,11 +221,11 @@ export class MapComponent implements OnDestroy, AfterViewInit {
       new Style({
         image: new Icon({
           src: layer.iconUrl,
-          scale:
-            layer.type === ModelType.Static &&
-            ['FMITDE', 'FMITDAE'].includes(layer.funcModuleCode)
-              ? 0.08
-              : 1,
+          // scale:
+          //   layer.type === ModelType.Static &&
+          //   ['FMITDE', 'FMITDAE'].includes(layer.funcModuleCode)
+          //     ? 0.08
+          //     : 1,
         }),
       })
     );

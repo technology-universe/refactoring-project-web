@@ -1,4 +1,6 @@
 import { Component, EventEmitter, Input, OnInit, Output, ViewChild } from '@angular/core';
+import { AuthService } from '@app/core/services/auth/auth.service';
+import { appendTokenToUrl } from '@app/core/utils/token.util';
 import { ModalDismissReasons, NgbModal, NgbModalRef } from '@ng-bootstrap/ng-bootstrap';
 import { TranslateService } from '@ngx-translate/core';
 import { ToastrService } from 'ngx-toastr';
@@ -26,14 +28,13 @@ export class ViewFileComponent implements OnInit {
 
     permissionObjId: string;
     isLoading: boolean = true;
-    constructor(public toast: ToastrService, public translate: TranslateService,
+    constructor(public toast: ToastrService, public translate: TranslateService, public authService: AuthService,
         private modalService: NgbModal) {
         if (!this.size) this.size = 'lg'; //size: sm, md, lg
         if (!this.actionType) this.actionType = 'create';
     }
 
-    ngOnInit(): void {
-    }
+    ngOnInit(): void {}
 
 
     clickLink() {
@@ -73,4 +74,6 @@ export class ViewFileComponent implements OnInit {
     contentLoaded() {
         this.isLoading = false;
     }
+
+    appendTokenToUrl = appendTokenToUrl;
 }

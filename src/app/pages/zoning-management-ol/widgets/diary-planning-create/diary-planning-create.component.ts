@@ -78,7 +78,7 @@ export class DiaryPlanningCreateComponent implements OnInit {
       if (result.code == 0) {
         this.diaryDetail = result.data;
 
-        this.actionFormGroup.setValue({
+        this.actionFormGroup.patchValue({
           "id": this.diaryDetail.id,
           "content": this.diaryDetail.content,
           "updatedAt": this.diaryDetail.updatedAt,
@@ -98,7 +98,7 @@ export class DiaryPlanningCreateComponent implements OnInit {
     const form = this.actionFormGroup.value;
     let data = form as DiaryPlanningModel;
 
-    if (data.id.toString() === '') {
+    if (!data.id) {
       // Tạo mới
       try {
         const reqObjectData = {

@@ -32,6 +32,7 @@ export class AutoDesignFormComponent implements OnInit {
   ngOnInit(): void {
     if (!this.data) this.data = {};
     if (typeof this.isDesign != "boolean") this.isDesign = true;
+    
   }
 
   ngOnChanges(change: SimpleChanges): void {
@@ -54,6 +55,7 @@ export class AutoDesignFormComponent implements OnInit {
   onChangeMultiSelectbox(event) {
     this.onFormChange.emit(this.data);
     this.pubSubService.onSelectSelectboxPub(this.data);
+    
   }
 
   onClick() {
@@ -236,7 +238,6 @@ export class AutoDesignFormComponent implements OnInit {
           try {
             const result = await this.fieldsService.getSelectboxForPopupEditor(apiUrl).toPromise();
             if (result['code'] !== 0) continue;
-
             if (item) {
               item.data = result['data'];
               item.url = apiUrl;

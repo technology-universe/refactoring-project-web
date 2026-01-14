@@ -20,6 +20,7 @@ import { ImportResultModalComponent } from '@app/reused/import-result-modal/impo
 import { FilesUploadModelV2 } from '@app/reused/shared/models/reused.model';
 import * as XLSX from 'xlsx';
 import { FieldsService } from '@app/core/services/fields/fields.service';
+import { ObjectFieldShowType } from '@app/shared/enums/object-field-show-type.enum';
 
 @Component({
   selector: 'app-dynamic-form',
@@ -258,7 +259,7 @@ export class DynamicFormComponent implements OnInit {
         tap((rs) => {
           const result = rs as ApiReturnModel;
           if (result.code === 0) {
-            this.dynamicObjFields = result.data;
+            this.dynamicObjFields = result.data.filter((item: any) => item.allowList === 1 && item.dataType != 'file');
           } else {
             if (!this._authService.checkInvalidResponse(result))
               this._toastrService.error(result.message);
@@ -494,7 +495,7 @@ export class DynamicFormComponent implements OnInit {
   }
 
   getObjClass() {
-    const result = this._basicService.listObjClass?.find(
+    const result = BasicService.listObjClass?.find(
       (objClass) =>
         objClass.code ===
         (this.dynamicParentObjClassCode ?? this.dynamicObjClassCode)
@@ -503,7 +504,7 @@ export class DynamicFormComponent implements OnInit {
   }
 
   getChildrenObjClass() {
-    const result = this._basicService.listObjClass?.filter(
+    const result = BasicService.listObjClass?.filter(
       (objClass) =>
         objClass.code ===
         (this.dynamicObjClassCode ?? this.dynamicParentObjClassCode)

@@ -32,6 +32,7 @@ import { FilesUploadModelV2 } from '@app/reused/shared/models/reused.model';
 import { FileUploadModalComponent } from '@app/reused/file-upload-modal/file-upload-modal.component';
 import { ExportResultModalComponent } from '../../shared/components/export-result-modal/export-result-modal.component';
 import * as XLSX from 'xlsx';
+import { ObjectFieldShowType } from '@app/shared/enums/object-field-show-type.enum';
 
 @Component({
   selector: 'link-table-mng-dynamic',
@@ -39,7 +40,7 @@ import * as XLSX from 'xlsx';
   styleUrls: ['./link-table-mng.component.scss'],
   providers: [DecimalPipe],
 })
-export class LinkTableMngComponent implements OnInit {
+export class LinkTableMngDynamicComponent implements OnInit {
   //#region Input, Output
 
   @ViewChild('linkTableMngModal') modal: any;
@@ -230,8 +231,10 @@ export class LinkTableMngComponent implements OnInit {
       .subscribe(
         (rs) => {
           let result = rs as ApiReturnModel;
-          if (result.code == 0) {
-            this.childFields = result.data;
+          if (result.code === 0) {
+            this.childFields = result.data.filter(
+              (field) => field?.[ObjectFieldShowType.List]
+            );
             // this.customChildField();
           } else {
             if (!this._authService.checkInvalidResponse(result))
@@ -267,7 +270,7 @@ export class LinkTableMngComponent implements OnInit {
       .subscribe(
         (rs) => {
           let result = rs as ApiReturnModel;
-          if (result.code == 0) {
+          if (result.code === 0) {
             this.showingData = result.data;
           } else {
             if (!this._authService.checkInvalidResponse(result))
@@ -296,7 +299,7 @@ export class LinkTableMngComponent implements OnInit {
       .subscribe(
         (rs) => {
           let result = rs as ApiReturnModel;
-          if (result.code == 0) {
+          if (result.code === 0) {
             this._toastrService.success(
               this._translateService.instant('global_delete_success')
             );
@@ -323,7 +326,7 @@ export class LinkTableMngComponent implements OnInit {
     };
 
     this._dynamicService
-      .exportExcelByObjClassCode(objClassCode, parentParameter)
+      .exportExcelByObjClassCode(objClassCode, this.searchKey, parentParameter)
       .subscribe(
         (rs) => {
           Basic.exportExcel(rs, objClassCode);
@@ -335,8 +338,14 @@ export class LinkTableMngComponent implements OnInit {
   }
 
   private _exportExcelTemplate(objClassCode: string) {
+    const parentParameter = {
+      funcModuleCodes: FuncModuleCode.FMITDL,
+      [this.parentFieldIdName]: this.parentId,
+      [this.parentFieldCodeName]: this.parentCode,
+    };
+
     this._dynamicService
-      .exportExcelTemplateByObjClassCode(objClassCode)
+      .exportExcelTemplateByObjClassCode(objClassCode, parentParameter)
       .subscribe(
         (rs) => {
           Basic.exportExcelTemplate(rs, objClassCode);
@@ -403,10 +412,12 @@ export class LinkTableMngComponent implements OnInit {
     this.searchKey = '';
     this.page = 1;
     this.parentData = parentData;
-    this.parentFieldIdName = data?.parentObjClassCode + 'Id';
-    this.parentFieldCodeName = data?.parentObjClassCode + 'Code';
-    this.parentId = parentData?.Id;
-    this.parentCode = parentData?.Code;
+    this.parentFieldIdName = parentLayer.code + 'Id';
+    this.parentFieldCodeName = parentLayer.code + 'Code';
+    // this.parentFieldIdName = data?.parentObjClassCode + 'Id';
+    // this.parentFieldCodeName = data?.parentObjClassCode + 'Code';
+    this.parentId = parentData?.id;
+    this.parentCode = parentData?.code;
     this.parentLayer = parentLayer;
     this._getLayerFields(
       this.childLayer.code,

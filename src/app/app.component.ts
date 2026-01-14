@@ -5,6 +5,8 @@ import { environment } from '@env/environment';
 import { NavigationEnd, Router } from '@angular/router';
 import { AuthService } from './core/services/auth/auth.service';
 import { CookieService } from 'ngx-cookie-service';
+import { MessagingService } from './core/services/firebase/messaging.service';
+import { getUserFeature } from './core/utils/user-params.util';
 
 @Component({
   selector: 'app-root',
@@ -17,7 +19,8 @@ export class AppComponent implements OnInit {
     private _titleService: Title,
     private _router: Router,
     private _authService: AuthService,
-    private _cookieService: CookieService
+    private _cookieService: CookieService,
+    private messagingService: MessagingService
   ) {
     const newVersion = environment.VERSION;
     const storedVersion = localStorage.getItem('appVersion');
@@ -35,7 +38,9 @@ export class AppComponent implements OnInit {
           'vnpt_ai_livechat_button'
         ) as HTMLButtonElement;
         if (!chatbotAIBtn) return;
-        chatbotAIBtn.hidden = !this._authService.isLoginUser();
+        chatbotAIBtn.hidden =
+          !this._authService.isLoginUser() ||
+          !getUserFeature()?.useChatBotButton;
 
         if (!chatbotAIBtn.hidden) {
           chatbotAIBtn.style.cssText +=
@@ -52,10 +57,12 @@ export class AppComponent implements OnInit {
   ngOnInit(): void {
     const link = document.querySelector("link[rel~='icon']");
     link['href'] = environment.INFORMATION.INFO_LOGO;
+    this.messagingService.requestPermission();
   }
 
   clearCookiesIfNewVersion(newVersion: string) {
     this._cookieService.deleteAll('/');
+    localStorage.clear();
     localStorage.setItem('appVersion', newVersion);
     window.location.reload();
   }

@@ -264,10 +264,10 @@ export class TabsRecordDynamicComponent implements OnInit {
     this.selectionCriterionCode = event?.data?.code;
     const criterionCode = this.selectionCriterionCode;
     if (this._extraItemSelected?.criteriaCode)
-      this._extraItemSelected[this._extraItemSelected.criteriaCode + 'Code'] =
+      this._extraItemSelected[this._extraItemSelected.criteriaCode + '_Code'] =
         this.selectionCriterionCode;
     if (this._statistic?.criteriaCode)
-      this._statistic[this._statistic.criteriaCode + 'Code'] =
+      this._statistic[this._statistic.criteriaCode + '_Code'] =
         this.selectionCriterionCode;
 
     this.urlCri =
@@ -290,10 +290,11 @@ export class TabsRecordDynamicComponent implements OnInit {
     //     this.countRecord = result.data.length.toString();
     //   }
     // });
-    // const queryParams = { ...this._statistic, ...this._extraItemSelected };
-    // if (queryParams.objClassCode) delete queryParams.objClassCode;
-    // if (queryParams.objClassSubCode) delete queryParams.objClassSubCode;
-    const queryParams = {};
+    const queryParams = { ...this._statistic, ...this._extraItemSelected };
+    if (queryParams.objClassCode) delete queryParams.objClassCode;
+    if (queryParams.objClassSubCode) delete queryParams.objClassSubCode;
+    if (queryParams.criteriaCode) delete queryParams.criteriaCode;
+    // const queryParams = {};
     this._dynamicByAreaService
       .getListPagingObject(
         this.page,

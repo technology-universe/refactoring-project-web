@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, EventEmitter, OnInit, Output } from '@angular/core';
 import { ToastrService } from 'ngx-toastr';
 import { TranslateService } from '@ngx-translate/core';
 import { PerfectScrollbarConfigInterface } from 'ngx-perfect-scrollbar';
@@ -23,6 +23,7 @@ import { MapService } from '@app/core/map/services/map.service';
 })
 export class FormComponent implements OnInit {
   // @Output() onMapView = new EventEmitter<any>();
+  @Output() onBack = new EventEmitter<any>();
 
   scrollbarConfig: PerfectScrollbarConfigInterface = { suppressScrollX: false };
   _data: any = {};
@@ -49,7 +50,7 @@ export class FormComponent implements OnInit {
     private fieldsDicService: FieldsService, private router: Router, private activatedRoute: ActivatedRoute,
     private mapService: MapService, private toast: ToastrService,
     private layerListService: LayerListService, private authService: AuthService,
-    private basicService : BasicService) {
+    public basicService : BasicService) {
     this._iscreateByCode = this.router.url.includes("/createByCode")
   }
 
@@ -132,7 +133,8 @@ export class FormComponent implements OnInit {
   }
 
   back() {
-    this.basicService.backToPreviousPage(`data-management/extended/${this.selectionExtendedLayer.code}`);
+    // this.basicService.backToPreviousPage(`data-management/extended/${this.selectionExtendedLayer.code}`);
+    this.onBack.emit();
   }
   //#endregion
 

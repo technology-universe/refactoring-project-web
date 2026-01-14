@@ -75,7 +75,7 @@ export class CreateComponent implements OnInit {
     private _activatedRoute: ActivatedRoute,
     private _fieldsService: FieldsService,
     private _toastService: ToastrService,
-    private _basicService: BasicService,
+    public basicService: BasicService,
     private _translateService: TranslateService
   ) {
     this._activatedRoute.params.subscribe((params) => {
@@ -328,7 +328,7 @@ export class CreateComponent implements OnInit {
   }
 
   back() {
-    this._basicService.backToPreviousPage(
+    this.basicService.backToPreviousPage(
       `data-management/extended/${this.extendedCode}`
     );
   }
@@ -357,6 +357,7 @@ export class CreateComponent implements OnInit {
   getFormData() {
     const data = AutoFormProcess.ProcessingDataToObject(this._returnData);
     data['Code'] = data['Code']?.code ?? '';
+    data['avatarUrl'] = this._returnData['AvatarUrl']?.value;
     data['Certifications'] = this.showingData?.certifications?.map(item => {
       item.productCode = data['ProductCode'];
       item.certification = this.listLevelCertification.find(element => element?.code === item?.certification?.code)

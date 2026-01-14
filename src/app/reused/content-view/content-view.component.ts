@@ -98,22 +98,8 @@ export class ContentViewComponent implements OnInit {
     const upperFirstLetterValue = this.data[objFieldCode];
     const lowerFirstLetterValue = this.data[objFieldCode.toLowerFirstLetter()];
     const value = upperFirstLetterValue ?? lowerFirstLetterValue;
-
-    if (
-      !isNaN(Number(value)) &&
-      value !== null &&
-      value !== undefined &&
-      objFieldCode != 'Year'
-    ) {
-      const formattedValue = new Intl.NumberFormat('vi-VN', {
-        minimumFractionDigits: 0,
-        maximumFractionDigits: 2,
-      }).format(Number(value));
-
-      return formattedValue.replace(/,00$/, '');
-    }
-
-    return value;
+    const result = this.formatNumber(value);
+    return result;
   }
 
   formatDisplayValue() {
@@ -137,6 +123,18 @@ export class ContentViewComponent implements OnInit {
         ? Object.keys(item)?.length > 0
         : item;
     return result;
+  }
+
+  formatNumber(value: any) {
+    const numberDataTypes = ['int', 'long', 'float', 'double', 'decimal'];
+    if (!isNaN(value) && numberDataTypes.includes(this.objField.dataType)) {
+      const formattedValue = new Intl.NumberFormat('vi-VN', {
+        minimumFractionDigits: 0,
+        maximumFractionDigits: 2,
+      }).format(Number(value));
+      return formattedValue.replace(/,00$/, '');
+    }
+    return value;
   }
 
   //#endregion

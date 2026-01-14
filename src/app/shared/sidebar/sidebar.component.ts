@@ -31,6 +31,7 @@ import { isHGI } from '@app/core/lib/check-province-code';
 import { GlobalVariables } from '@app/core/constant/global-variables';
 import { PermissionService } from '@app/pages/system-management/shared/services/permission.service';
 import { CookieService } from 'ngx-cookie-service';
+import { getUserFeature } from '@app/core/utils/user-params.util';
 
 @Component({
   selector: 'app-sidebar',
@@ -72,6 +73,7 @@ export class SidebarComponent implements OnInit {
 
   public uiBasicCollapsed = false;
   public samplePagesCollapsed = false;
+  userFeature = getUserFeature();
   appVersion: string = environment.VERSION;
   activeUrl: string = '';
   sidebarData: SidebarParent[] = [];
@@ -198,7 +200,7 @@ export class SidebarComponent implements OnInit {
       if (visibilityState === 'visible') {
         this.getNotificationLog();
       }
-    }, 15000);
+    }, 60000);
     this.setHomeUrl();
   }
 
@@ -220,78 +222,78 @@ export class SidebarComponent implements OnInit {
     this.pubSubService.onSidebarClick(null);
   }
 
-  handleLimitInformation($event) {
-    $event.stopPropagation();
-    const restrictStatusType = RestrictStatusType.Limit;
-    this._limitInformationModal.open(restrictStatusType);
-  }
+  // handleLimitInformation($event) {
+  //   $event.stopPropagation();
+  //   const restrictStatusType = RestrictStatusType.Limit;
+  //   this._limitInformationModal.open(restrictStatusType);
+  // }
 
-  handleProvideInformation($event) {
-    $event.stopPropagation();
-    const restrictStatusType = RestrictStatusType.Provide;
-    this._provideInformationModal.open(restrictStatusType);
-  }
+  // handleProvideInformation($event) {
+  //   $event.stopPropagation();
+  //   const restrictStatusType = RestrictStatusType.Provide;
+  //   this._provideInformationModal.open(restrictStatusType);
+  // }
 
-  handleSubmitLimitInformation($event) {
-    this._limitInformationModal.close();
-    const restrictStatusType = $event as RestrictStatusType;
-    this.userService.notify(restrictStatusType).subscribe(
-      (rs) => {
-        let result = rs as ApiReturnModel;
-        if (result.code == 0) {
-          this.toast.success(result.message);
-        } else {
-          if (!this.authService.checkInvalidResponse(result))
-            this.toast.error(result.message);
-        }
-      },
-      (error) => {
-        this.toast.error(error.message);
-      }
-    );
-  }
+  // handleSubmitLimitInformation($event) {
+  //   this._limitInformationModal.close();
+  //   const restrictStatusType = $event as RestrictStatusType;
+  //   this.userService.notify(restrictStatusType).subscribe(
+  //     (rs) => {
+  //       let result = rs as ApiReturnModel;
+  //       if (result.code == 0) {
+  //         this.toast.success(result.message);
+  //       } else {
+  //         if (!this.authService.checkInvalidResponse(result))
+  //           this.toast.error(result.message);
+  //       }
+  //     },
+  //     (error) => {
+  //       this.toast.error(error.message);
+  //     }
+  //   );
+  // }
 
-  handleSubmitProvideInformation($event) {
-    this._provideInformationModal.close();
-    const restrictStatusType = $event as RestrictStatusType;
-    this.userService.notify(restrictStatusType).subscribe(
-      (rs) => {
-        let result = rs as ApiReturnModel;
-        if (result.code == 0) {
-          this.toast.success(result.message);
-        } else {
-          if (!this.authService.checkInvalidResponse(result))
-            this.toast.error(result.message);
-        }
-      },
-      (error) => {
-        this.toast.error(error.message);
-      }
-    );
-  }
+  // handleSubmitProvideInformation($event) {
+  //   this._provideInformationModal.close();
+  //   const restrictStatusType = $event as RestrictStatusType;
+  //   this.userService.notify(restrictStatusType).subscribe(
+  //     (rs) => {
+  //       let result = rs as ApiReturnModel;
+  //       if (result.code == 0) {
+  //         this.toast.success(result.message);
+  //       } else {
+  //         if (!this.authService.checkInvalidResponse(result))
+  //           this.toast.error(result.message);
+  //       }
+  //     },
+  //     (error) => {
+  //       this.toast.error(error.message);
+  //     }
+  //   );
+  // }
 
-  handleAgainstInformation($event) {
-    $event.stopPropagation();
-    this._againstInformationModal.open(null);
-  }
+  // handleAgainstInformation($event) {
+  //   $event.stopPropagation();
+  //   this._againstInformationModal.open(null);
+  // }
 
-  handleSubmitAgainstInformation($event) {
-    this._againstInformationModal.close();
-    this.userService.notify(RestrictStatusType.Against).subscribe(
-      (rs) => {
-        let result = rs as ApiReturnModel;
-        if (result.code == 0) {
-          this.toast.success(result.message);
-        } else {
-          if (!this.authService.checkInvalidResponse(result))
-            this.toast.error(result.message);
-        }
-      },
-      (error) => {
-        this.toast.error(error.message);
-      }
-    );
-  }
+  // handleSubmitAgainstInformation($event) {
+  //   this._againstInformationModal.close();
+  //   this.userService.notify(RestrictStatusType.Against).subscribe(
+  //     (rs) => {
+  //       let result = rs as ApiReturnModel;
+  //       if (result.code == 0) {
+  //         this.toast.success(result.message);
+  //       } else {
+  //         if (!this.authService.checkInvalidResponse(result))
+  //           this.toast.error(result.message);
+  //       }
+  //     },
+  //     (error) => {
+  //       this.toast.error(error.message);
+  //     }
+  //   );
+  // }
 
   //#endregion
 
@@ -303,7 +305,7 @@ export class SidebarComponent implements OnInit {
         let result = rs as ApiReturnModel;
         if (result.code == 0) {
           this.listObjClasses = result.data as ObjClassModel[];
-          this.basicService.listObjClass = this.listObjClasses;
+          BasicService.listObjClass = this.listObjClasses;
         } else {
           if (!this.authService.checkInvalidResponse(result))
             this.toast.error(result.message);
@@ -334,7 +336,7 @@ export class SidebarComponent implements OnInit {
         CacheAll.deleteCookie(CacheConst.BOUNDARY_PARAMS);
         CacheAll.deleteCookie(CacheConst.USER_IMAGE);
         CacheAll.deleteCookie(CacheConst.USER_DETAIL);
-        CacheAll.deleteCookie(CacheConst.USER_SESSION);
+        // CacheAll.deleteCookie(CacheConst.USER_SESSION);
         CacheAll.deleteCookie(CacheConst.IS_FIRST);
         CacheAll.deleteCookie(CacheConst.IS_AGREE);
         CacheAll.deleteCookie(CacheConst.IS_AGREE_NEW);
@@ -503,11 +505,11 @@ export class SidebarComponent implements OnInit {
   checkImg() {
     let imgUrl = CacheAll.getCookie(CacheConst.USER_IMAGE);
     this.avatarUrl = imgUrl;
-    return this.avatarUrl.toLowerCase().match(/\.(jpeg|jpg|gif|png)$/) != null;
+    return this.avatarUrl?.toLowerCase()?.match(/\.(jpeg|jpg|gif|png)$/) != null;
   }
 
   getUsername() {
-    let json = this._cookieService.get(CacheConst.USER_DETAIL);
+    let json = CacheAll.getCookie(CacheConst.USER_DETAIL);
     if (json) {
       let userDetail = JSON.parse(Base64.decode(json));
       this.userLastname = userDetail.lastName;

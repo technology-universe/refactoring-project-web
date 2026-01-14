@@ -100,6 +100,7 @@ export class MapService {
   private readonly INVALID_RANGE_RADIUS = 5;
   private readonly DISTRICT_LAYER = environment.DISTRICT_LAYER;
   private readonly WARD_LAYER = environment.WARD_LAYER;
+  private readonly REGION_LAYER = environment.REGION_LAYER;
   private readonly CUSTOM_GRID = environment.CUSTOM_GRID;
   private readonly BLANK_IMAGE_BASE64 =
     'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVQYV2NgYAAAAAMAAWgmWQ0AAAAASUVORK5CYII=';
@@ -113,6 +114,7 @@ export class MapService {
 
   private _mapBaseLayers: { type: BasemapType; layer: Tile<TileSource> }[];
   private _wardTileSource: ImageSource;
+  private _regionTileSource: ImageSource;
   private _validObjectLayers: string[] = [];
 
   get domainId() {
@@ -125,7 +127,7 @@ export class MapService {
     return getUserArea()?.bbox;
   }
   get wkt() {
-    return decodeURIComponent(getUserArea()?.wkt);
+    return decodeURIComponent(getUserArea()?.wkt ?? environment.WKT);
   }
   get center() {
     const value = getUserArea()?.center;
@@ -382,6 +384,17 @@ export class MapService {
     return layer;
   }
 
+  public initRegionTileLayer(): Image<ImageSource> {
+    this._regionTileSource = this._regionTileSource
+      ? this._regionTileSource
+      : this.initImageWMSSourceByCode(this.REGION_LAYER);
+
+    const layer = this.initImageLayer(this._regionTileSource);
+    layer.setOpacity(1);
+
+    return layer;
+  }
+
   public initWardTileLayerByWMTSCapabilities(
     WMTSCapabilities: any
   ): Image<ImageSource> {
@@ -400,6 +413,24 @@ export class MapService {
     }
   }
 
+  public initRegionTileLayerByWMTSCapabilities(
+    WMTSCapabilities: any
+  ): Image<ImageSource> {
+    try {
+      this._regionTileSource = this.initImageWMSSourceByCode(this.REGION_LAYER);
+
+      const layer = this.initImageLayer(this._regionTileSource);
+      layer.setOpacity(0);
+      layer.unset('maxResolution');
+      // layer.setMinResolution(this.MIN_RESOLUTION);
+      return layer;
+    } catch (error) {
+      const layer = this.initRegionTileLayer();
+      layer.setOpacity(1);
+      return layer;
+    }
+  }
+
   public initDistrictVectorImageLayer(): VectorImage<VectorSource> {
     const source = this.initVectorSourceByCode(this.DISTRICT_LAYER, this.bbox);
     const layer = this.initVectorImageLayer(source);
@@ -410,6 +441,14 @@ export class MapService {
 
   public initWardVectorImageLayer(): VectorImage<VectorSource> {
     const source = this.initVectorSourceByCode(this.WARD_LAYER, this.bbox);
+    const layer = this.initVectorImageLayer(source);
+    layer.unset('maxResolution');
+
+    return layer;
+  }
+
+  public initRegionVectorImageLayer(): VectorImage<VectorSource> {
+    const source = this.initVectorSourceByCode(this.REGION_LAYER, this.bbox);
     const layer = this.initVectorImageLayer(source);
     layer.unset('maxResolution');
 
@@ -1438,6 +1477,9 @@ export class MapService {
     return this.http.post(url, data, { responseType: 'blob' });
   }
 
+
+  
+
   public exportAttributeSearchDataToExcel(
     layerCode: string,
     layerSubCode: string,
@@ -1623,9 +1665,51 @@ export class MapService {
   }
 
   private configMap() {
+    if (!this.wkt) return;
     proj4.defs(this.PROJCS_NAME, this.wkt);
     register(proj4);
   }
+  public exportResultToExcel(
+    planningCode: number,
+    layersCode: LayerEditorModel[]
+  ) {
+    const data = {
+      planningCode: planningCode,
+      objClasses: layersCode,
+    };
 
+    const url = this.ITP_API_URL.concat(
+      LayerConstant.LAYER_SEARCH_SPATIAL_ZONING_EXPORT_RESULT_EXCEL
+    );
+    return this.http.post(url, data, { responseType: 'blob' });
+  }
+  public exportResultToDocx(
+    planningCode: number,
+    layersCode: LayerEditorModel[]
+  ) {
+    const data = {
+      planningCode: planningCode,
+      objClasses: layersCode,
+    };
+
+    const url = this.ITP_API_URL.concat(
+      LayerConstant.LAYER_SEARCH_SPATIAL_ZONING_EXPORT_RESULT_DOC
+    );
+    return this.http.post(url, data, { responseType: 'blob' });
+  }
+  public exportResultToPDF(
+    planningCode: number,
+    layersCode: LayerEditorModel[]
+  ) {
+    const data = {
+      planningCode: planningCode,
+      objClasses: layersCode,
+    };
+
+    const url = this.ITP_API_URL.concat(
+      LayerConstant.LAYER_SEARCH_SPATIAL_ZONING_EXPORT_RESULT_PDF
+    );
+    return this.http.post(url, data, { responseType: 'blob' });
+  }
   //#endregion
 }

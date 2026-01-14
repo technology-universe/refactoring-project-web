@@ -16,6 +16,7 @@ import { statisticPBCert, statisticPBDoc } from '../sharemodles/models';
 import * as moment from 'moment';
 import { LayerConstant } from '@app/core/constant/api-main/Layer_Constant';
 import { GlobalVariables } from '@app/core/constant/global-variables';
+import { appendQueryParamsToUrl } from '@app/core/utils/token.util';
 
 
 @Injectable()
@@ -206,7 +207,7 @@ export class ReportService {
         return urlExample
     }
 
-    getDataTable(layer: string, subCode: string, sortBy: string = 'code', sortOrder: string = 'asc', searchKey: string = '', urlj: string,criUrl:string) {
+    getDataTable(layer: string, subCode: string, sortBy: string = 'code', sortOrder: string = 'asc', searchKey: string = '', urlj: string, criUrl:string, queryParams?: any) {
         var url = `${this.mainApiUrl}${Constant.GET_RECORD_BY_LAYER}${urlj}${criUrl}`
             .replace('{layer}', layer)
             .replace('{subCode}', subCode)
@@ -214,10 +215,11 @@ export class ReportService {
             .replace('{sortOrder}', sortOrder)
             .replace('{searchKey}', searchKey)
         url = url.replace(/&+/g, '&');
+        url = appendQueryParamsToUrl(url, queryParams);
         return this.http.get<any>(url)
     }
 
-    getDataTableListPaging(layer: string, subCode: string, pageIndex: number, pageSize: number, sortBy: string = 'code', sortOrder: string = 'asc', searchKey: string = '', urlj: string,criUrl:string) {
+    getDataTableListPaging(layer: string, subCode: string, pageIndex: number, pageSize: number, sortBy: string = 'code', sortOrder: string = 'asc', searchKey: string = '', urlj: string, criUrl:string, queryParams?: any) {
         var url = `${this.itdApiUrl}${Constant.GET_RECORD_BY_LAYER_LIST_PAGING}${urlj}${criUrl}`
             .replace('{layer}', layer)
             .replace('{subCode}', subCode)
@@ -228,6 +230,7 @@ export class ReportService {
             .replace('{searchKey}', searchKey)
         url = url.concat('&statistic=true')
         url = url.replace(/&+/g, '&');
+        url = appendQueryParamsToUrl(url, queryParams);
 
         return this.http.get<any>(url)
     }

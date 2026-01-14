@@ -59,7 +59,7 @@ export class CreateComponent implements OnInit {
     private _authService: AuthService,
     private _activatedRoute: ActivatedRoute,
     private _toastService: ToastrService,
-    private _basicService: BasicService,
+    public basicService: BasicService,
     private _translateService: TranslateService,
     private _extendedManagementService: ExtendedManagementService
   ) {
@@ -268,7 +268,7 @@ export class CreateComponent implements OnInit {
   }
 
   back() {
-    this._basicService.backToPreviousPage(
+    this.basicService.backToPreviousPage(
       `data-management/extended/${this.extendedCode}`
     );
   }

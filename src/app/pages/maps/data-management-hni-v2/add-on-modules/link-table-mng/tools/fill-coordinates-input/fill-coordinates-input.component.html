@@ -1,0 +1,84 @@
+<div class="fill-coodinates-input">
+  <div class="btn-action-group text-center mb-4">
+    <button
+      class="btn-action-popup"
+      [ngClass]="{ active: selectedSRID === srid.VN2000.code }"
+      (click)="handleSelectSRID(srid.VN2000.code)"
+      title="{{ 'editor-widget-srid_vn2000' | translate }}"
+    >
+      {{ srid.VN2000.name }}
+    </button>
+    <button
+      class="btn-action-popup"
+      [ngClass]="{ active: selectedSRID === srid.WGS84.code }"
+      (click)="handleSelectSRID(srid.WGS84.code)"
+      title="{{ 'editor-widget-srid_wgs84' | translate }}"
+    >
+      {{ srid.WGS84.name }}
+    </button>
+  </div>
+  <form class="form" [formGroup]="fillCoodinateInputFormGroup">
+    <div class="row">
+      <div class="col-6 p-1">
+        <div class="form-group">
+          <div class="input-container">
+            <input
+              [autofocus]
+              type="text"
+              class="form-control"
+              id="longitude"
+              formControlName="longitude"
+              required="required"
+              placeholder="VD: {{ placeholderLong }}"
+            />
+            <label>{{ "global_longitude" | translate }}</label>
+          </div>
+          <div
+            *ngIf="longitude.invalid && longitude.dirty"
+            class="error-status"
+          >
+            <div *ngIf="longitude.errors.required">
+              {{ "validate-longitude_require" | translate }}
+            </div>
+            <div *ngIf="longitude.invalid && !longitude.errors.required">
+              {{ "validate-longitude_invalid" | translate }}
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="col-6 p-1">
+        <div class="form-group">
+          <div class="input-container">
+            <input
+              type="text"
+              class="form-control"
+              id="latitude"
+              formControlName="latitude"
+              required="required"
+              placeholder="VD: {{ placeholderLat }}"
+            />
+            <label>{{ "global_latitude" | translate }}</label>
+          </div>
+          <div *ngIf="latitude.invalid && latitude.dirty" class="error-status">
+            <div *ngIf="latitude.errors.required">
+              {{ "validate-latitude_require" | translate }}
+            </div>
+            <div *ngIf="latitude.invalid && !latitude.errors.required">
+              {{ "validate-latitude_invalid" | translate }}
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </form>
+  <div class="text-right">
+    <button
+      class="btn btn-success"
+      [disabled]="fillCoodinateInputFormGroup.invalid"
+      (click)="handleSubmit()"
+      title="{{ 'global_submit' | translate }}"
+    >
+      <em class="mdi mdi-check"></em>
+    </button>
+  </div>
+</div>

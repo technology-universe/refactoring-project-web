@@ -1,12 +1,38 @@
 <div [hidden]="!selectionLayer.id">
     <div class="header-selection">
-        <div class="row pb-0">
+        <div class="row pt-0">
             <div class="col-md-6 col-12 pl-3 pr-3">
                 <div class="title">
                     <span>{{'zoning-management-statistical' | translate}}</span>
                 </div>
                 <div>
                     <app-selectbox-w-search #selectboxStatisticalId [searchId]="'searchSelectboxStatisticalId'" [data]="listStatistical" [title]="'zoning-management-done'" (onSelect)="onSelectStatistical($event)"></app-selectbox-w-search>
+                </div>
+            </div>
+            <div class="col-md-6 col-12 pl-3 pr-3">
+                <div *ngIf="isSelectedZoning" class="export-wrapper">
+                    <div class="export-dropdown-container">
+                        <button type="button" 
+                                class="btn btn-primary export-btn" 
+                                (click)="toggleExportDropdown($event)">
+                            <i class="fa fa-download"></i> Xuất báo cáo
+                            <i class="fa" [ngClass]="showExportDropdown ? 'fa-angle-up' : 'fa-angle-down'"></i>
+                        </button>
+                        <div class="export-dropdown-menu" *ngIf="showExportDropdown">
+                            <button type="button" class="export-dropdown-item" (click)="exportResultToFile('excel')">
+                                <i class="fa fa-file-excel-o text-success"></i>
+                                <span>Excel</span>
+                            </button>
+                            <button type="button" class="export-dropdown-item" (click)="exportResultToFile('docx')">
+                                <i class="fa fa-file-word-o text-primary"></i>
+                                <span>DOCX</span>
+                            </button>
+                            <button type="button" class="export-dropdown-item" (click)="exportResultToFile('pdf')">
+                                <i class="fa fa-file-pdf-o text-danger"></i>
+                                <span>PDF</span>
+                            </button>
+                        </div>
+                    </div>
                 </div>
             </div>
         </div>
@@ -34,5 +60,6 @@
             </p>
         </div>
     </div>
+    
     <extended-zoning-form [hidden]="!isSelectedZoning" class="w-100"></extended-zoning-form>
 </div>

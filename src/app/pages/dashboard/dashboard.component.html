@@ -1,56 +1,55 @@
 <!-- <ng-container *ngIf="!isBNH" [ngTemplateOutlet]="dashboard"> </ng-container> -->
 <!-- <ng-container *ngIf="isBNH"> -->
 <p-tabView (onChange)="handleTabChange($event)">
-  <p-tabPanel header="Chỉ tiêu ngành công thương">
-    <div class="text-center">
-      <label for="year" class="font-weight-bold">Năm báo cáo</label>
-      <p-dropdown
-        [options]="years"
-        [(ngModel)]="year"
-        optionLabel="year"
-        optionValue="year"
-        (ngModelChange)="handleYearChange($event)"
-      ></p-dropdown>
-    </div>
-    <app-chart-statistic
-      *ngIf="planReportId1"
-      [planReportId]="planReportId1"
-      [unitText]="'%'"
-    ></app-chart-statistic>
-    <app-chart-statistic
-      *ngIf="planReportId2"
-      [planReportId]="planReportId2"
-      [unitText]="'%'"
-    ></app-chart-statistic>
-    <app-chart-statistic
-      *ngIf="planReportId4"
-      [planReportId]="planReportId4"
-      [unitText]="'Tỷ đồng'"
-    ></app-chart-statistic>
-    <app-chart-statistic
-      *ngIf="planReportId7"
-      [planReportId]="planReportId7"
-      [unitText]="'USD'"
-    ></app-chart-statistic>
-    <app-chart-statistic
-      *ngIf="planReportId8"
-      [planReportId]="planReportId8"
-      [unitText]="'USD'"
-    ></app-chart-statistic>
+  <p-tabPanel *ngIf="useDynamicDashboard" header="Dữ liệu ngành công thương">
+    <ng-container [ngTemplateOutlet]="dashboard"></ng-container>
   </p-tabPanel>
-  <!-- <p-tabPanel header="Dữ liệu ngành công thương">
-      <ng-container
-        *ngIf="tabIndex === 1 || isChanged"
-        [ngTemplateOutlet]="dashboard"
-      ></ng-container>
-    </p-tabPanel> -->
+  <p-tabPanel *ngIf="useChartDashboard" header="Chỉ tiêu ngành công thương">
+    <ng-container *ngIf="isChanged">
+      <div class="text-center">
+        <label for="year" class="font-weight-bold">Năm báo cáo</label>
+        <p-dropdown
+          [options]="years"
+          [(ngModel)]="year"
+          optionLabel="year"
+          optionValue="year"
+          (ngModelChange)="handleYearChange($event)"
+        ></p-dropdown>
+      </div>
+      <app-chart-statistic
+        *ngIf="planReportId1"
+        [planReportId]="planReportId1"
+        [unitText]="'%'"
+      ></app-chart-statistic>
+      <app-chart-statistic
+        *ngIf="planReportId2"
+        [planReportId]="planReportId2"
+        [unitText]="'%'"
+      ></app-chart-statistic>
+      <app-chart-statistic
+        *ngIf="planReportId4"
+        [planReportId]="planReportId4"
+        [unitText]="'Tỷ đồng'"
+      ></app-chart-statistic>
+      <app-chart-statistic
+        *ngIf="planReportId7"
+        [planReportId]="planReportId7"
+        [unitText]="'USD'"
+      ></app-chart-statistic>
+      <app-chart-statistic
+        *ngIf="planReportId8"
+        [planReportId]="planReportId8"
+        [unitText]="'USD'"
+      ></app-chart-statistic>
+    </ng-container>
+  </p-tabPanel>
 </p-tabView>
 <!-- </ng-container> -->
 
-<!-- <ng-template #dashboard>
+<ng-template #dashboard>
   <div class="container-fluid">
     <button
-      *ngIf="isAdmin"
+      *ngIf="useConfigDynamicDashboardButton"
       class="btn btn-info position-fixed btn-fixed"
       title="Quản lý danh sách Dashboard"
       (click)="handleGoToListPage($event)"
@@ -76,4 +75,4 @@
       ></app-layout>
     </ng-container>
   </div>
-</ng-template> -->
+</ng-template>

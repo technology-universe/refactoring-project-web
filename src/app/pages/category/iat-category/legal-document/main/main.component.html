@@ -21,25 +21,28 @@
             ></searchbox>
           </div>
         </form>
+        
+        <sync-button [objClassCode]="objClass"></sync-button>
+
         <button
           class="btn btn-success"
           *ngIf="checkPermission(currentObjClass, _permissionCreateType)"
           (click)="importExcel()"
         >
           <span class="mdi mdi-microsoft-excel"></span>
-          {{ "category-import-excel" | translate }}
+          {{ 'category-import-excel' | translate }}
         </button>
 
         <button class="btn btn-info" (click)="toggleAdvancedSearch()">
           <span class="mdi mdi-magnify"></span>
-          {{ "category-advance-search" | translate }}
+          {{ 'category-advance-search' | translate }}
         </button>
         <button
           class="btn btn-primary btnHeader"
           *ngIf="checkPermission(currentObjClass, _permissionCreateType)"
           (click)="create()"
         >
-          <em class="mdi mdi-plus"></em> {{ "global_create" | translate }}
+          <em class="mdi mdi-plus"></em> {{ 'global_create' | translate }}
         </button>
         <button
           class="btn btn-success"
@@ -47,7 +50,7 @@
           (click)="exportExcel()"
         >
           <span class="mdi mdi-microsoft-excel"></span>
-          {{ "category-export-excel" | translate }}
+          {{ 'category-export-excel' | translate }}
         </button>
       </div>
     </div>
@@ -63,7 +66,7 @@
     <div class="col-12 text-right">
       <span class="badge---badge-success"
         ><strong class="font-8"
-          >{{ "global_amount" | translate }} : {{ totalLegalDocs }}</strong
+          >{{ 'global_amount' | translate }} : {{ totalLegalDocs }}</strong
         ></span
       >
     </div>
@@ -76,17 +79,19 @@
         >
           <table class="table table-hover">
             <thead class="table-light header-table-fix">
-              <tr class="text-center">
-                <th class="action-col" style="width: 13%">
-                  {{ "global_action" | translate }}
+              <tr>
+                <th class="text-center action-col" style="width: 13%">
+                  {{ 'global_action' | translate }}
                 </th>
-                <th style="width: 15%">
-                  {{ "category-legal-document-code" | translate }}
+                <th class="text-left" style="width: 15%">
+                  {{ 'category-legal-document-code' | translate }}
                 </th>
-                <th style="width: 15%">
-                  {{ "category-legal-document-promugate-date" | translate }}
+                <th class="text-center" style="width: 15%">
+                  {{ 'category-legal-document-promugate-date' | translate }}
                 </th>
-                <th>{{ "category-legal-document-abstract" | translate }}</th>
+                <th class="text-left">
+                  {{ 'category-legal-document-abstract' | translate }}
+                </th>
               </tr>
             </thead>
             <tbody>
@@ -120,16 +125,16 @@
                     <span class="mdi mdi-delete text-danger"></span>
                   </button>
                 </td>
-                <td style="height: 45px">{{ doc.code }}</td>
+                <td class="text-left" style="height: 45px">{{ doc.code }}</td>
                 <td class="text-center">{{ doc.promulgateDate }}</td>
-                <td>{{ doc.abstract }}</td>
+                <td class="text-left">{{ doc.abstract }}</td>
               </tr>
             </tbody>
           </table>
         </perfect-scrollbar>
         <div class="mt-2" *ngIf="listLegalDocs.length == 0">
           <em class="not-found-content">{{
-            "global_not-found" | translate
+            'global_not-found' | translate
           }}</em>
         </div>
         <ngb-pagination

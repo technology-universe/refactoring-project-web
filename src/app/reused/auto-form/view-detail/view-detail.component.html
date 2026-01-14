@@ -3,104 +3,115 @@
     <div
       *ngIf="!checkNotShowFields(item)"
       [ngClass]="{ 'pl-2': numberOfColumns > 1, 'pr-2': numberOfColumns > 1 }"
-      class="h-100 w-100 row popup-row align-items-center align-content-end {{
+      class="h-100 w-100 popup-row align-items-center align-content-end {{
         numberOfColumns > 1 ? 'col-' + 12 / numberOfColumns : ''
       }}"
     >
       <div
-        class="w-100 p-1 pt-1"
         [ngClass]="{
-          'col-3': numberOfColumns === 1 && !isSpecialPage,
-          'col-9': isSpecialPage
-        }"
-      >
-        <label class="title">{{ item.name }}:</label>
-      </div>
-      <div
-        class="w-100 p-1"
-        [ngClass]="{
-          'col-9': numberOfColumns === 1 && !isSpecialPage,
-          'col-3': isSpecialPage
+          row: (numberOfColumns === 1 && !isSpecialPage) || isSpecialPage
         }"
       >
         <div
-          class="content"
-          *ngIf="
-            item.value &&
-            (item.componentUI === 'InputText' ||
-              item.componentUI === 'TextView')
-          "
+          class="w-100 p-1 pt-1"
+          [ngClass]="{
+            'col-3': numberOfColumns === 1 && !isSpecialPage,
+            'col-9': isSpecialPage
+          }"
         >
-          {{ item.value }}
+          <label class="title">{{ item.name }}:</label>
         </div>
         <div
-          class="content"
-          *ngIf="item.value && item.componentUI === 'TextArea'"
-          [innerHTML]="item.value"
-        ></div>
-        <div
-          class="content"
-          *ngIf="
-            item.value &&
-            !(
-              item.componentUI === 'InputText' ||
-              item.componentUI === 'TextView'
-            ) &&
-            (item.componentUI === 'Calendar(Date)' ||
-              item.componentUI === 'Calendar(DateTime)' ||
-              item.dataType === 'DateTime')
-          "
+          class="w-100 p-1"
+          [ngClass]="{
+            'col-9': numberOfColumns === 1 && !isSpecialPage,
+            'col-3': isSpecialPage
+          }"
         >
-          {{ formatDateTime(item.value) }}
-        </div>
-        <div class="content" *ngIf="item.value && item.componentUI === 'File'">
-          <span>{{ renderFileName(item.value) }} |</span>
-          <a
-            *ngIf="item.value"
-            (click)="openDocViewer(item.value)"
-            class="btn btn-action p-0"
+          <div
+            class="content"
+            *ngIf="
+              item.value &&
+              (item.componentUI === 'InputText' ||
+                item.componentUI === 'TextView')
+            "
           >
-            <em class="mdi mdi-eye text-success"></em>
-          </a>
-          <a
-            *ngIf="item.value"
-            href="{{ item.value }}"
-            class="btn btn-action p-0"
+            {{ item.value }}
+          </div>
+          <div
+            class="content"
+            *ngIf="item.value && item.componentUI === 'TextArea'"
+            [innerHTML]="item.value"
+          ></div>
+          <div
+            class="content"
+            *ngIf="
+              item.value &&
+              !(
+                item.componentUI === 'InputText' ||
+                item.componentUI === 'TextView'
+              ) &&
+              (item.componentUI === 'Calendar(Date)' ||
+                item.componentUI === 'Calendar(DateTime)' ||
+                item.dataType === 'DateTime')
+            "
           >
-            <em class="mdi mdi-download text-info"></em>
-          </a>
-        </div>
-        <div
-          class="content"
-          *ngIf="item.value && item.componentUI === 'Combobox(SingleChoice)'"
-        >
-          {{ item.value.name }}
-        </div>
-        <div
-          class="content"
-          *ngIf="item.value && item.componentUI === 'Combobox(MultiChoice)'"
-        >
-          <table class="table">
-            <thead>
-              <tr>
-                <th class="p-0" style="width: 30%">
-                  {{ 'global_code' | translate }}
-                </th>
-                <th class="p-0" style="width: 70%">
-                  {{ 'global_name' | translate }}
-                </th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr *ngFor="let data of item.value">
-                <td style="height: 40px">{{ data.code }}</td>
-                <td *ngIf="data.name" class="p-1">{{ data.name }}</td>
-              </tr>
-            </tbody>
-          </table>
-        </div>
-        <div class="content" *ngIf="!item.value">
-          <em class="not-found-content">{{ 'global_no-infor' | translate }}</em>
+            {{ formatDateTime(item.value) }}
+          </div>
+          <div
+            class="content"
+            *ngIf="item.value && item.componentUI === 'File'"
+          >
+            <span>{{ renderFileName(item.value) }} |</span>
+            <a
+              *ngIf="item.value"
+              (click)="openDocViewer(item.value)"
+              class="btn btn-action p-0"
+            >
+              <em class="mdi mdi-eye text-success"></em>
+            </a>
+            <a
+              *ngIf="item.value"
+              href="{{ item.value }}"
+              class="btn btn-action p-0"
+            >
+              <em class="mdi mdi-download text-info"></em>
+            </a>
+          </div>
+          <div
+            class="content"
+            *ngIf="item.value && item.componentUI === 'Combobox(SingleChoice)'"
+          >
+            {{ item.value.name }}
+          </div>
+          <div
+            class="content"
+            *ngIf="item.value && item.componentUI === 'Combobox(MultiChoice)'"
+          >
+            <table class="table">
+              <thead>
+                <tr>
+                  <th class="p-0" style="width: 30%">
+                    {{ 'global_code' | translate }}
+                  </th>
+                  <th class="p-0" style="width: 70%">
+                    {{ 'global_name' | translate }}
+                  </th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr *ngFor="let data of item.value">
+                  <td style="height: 40px">{{ data.code }}</td>
+                  <td *ngIf="data.name" class="p-1">{{ data.name }}</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="content" *ngIf="!item.value">
+            <em class="not-found-content">{{
+              'global_no-infor' | translate
+            }}</em>
+          </div>
         </div>
       </div>
     </div>

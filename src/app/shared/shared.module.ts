@@ -21,6 +21,7 @@ import { HiddenToSTGSiteDirective } from './directives/hidden-to-stg-site.direct
 import { DefaultImageOnErrorDirective } from './directives/default-image-on-error.directive';
 import { IsDevDirective } from './directives/is-dev-environment.directive';
 import { ImageTokenDirective } from './directives/image-token.directive';
+import { RadioButtonModule } from 'primeng/radiobutton';
 
 const DEFAULT_PERFECT_SCROLLBAR_CONFIG: PerfectScrollbarConfigInterface = {
   suppressScrollX: true,
@@ -52,6 +53,7 @@ const DEFAULT_PERFECT_SCROLLBAR_CONFIG: PerfectScrollbarConfigInterface = {
     PerfectScrollbarModule,
     PickListModule,
     NgxSpinnerModule,
+    RadioButtonModule,
   ],
   exports: [
     CommonModule,

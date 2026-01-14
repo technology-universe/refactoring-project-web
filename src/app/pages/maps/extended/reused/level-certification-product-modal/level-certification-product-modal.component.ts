@@ -254,26 +254,31 @@ export class LevelCertificationProductModalComponent implements OnInit {
   }
 
   private _loadData() {
-    const extendUrl = '&ProductCode=' + this.dataCode;
+    if (this.dataCode != null || this.dataCode != undefined )
+    {
+      const extendUrl = '&ProductCode=' + this.dataCode;
 
-    this._extendedDataService
-      .getListLevelCertification(this.sortBy, this.sortOrder, extendUrl)
-      .subscribe(
-        (rs) => {
-          this.isShowLoading = false;
-          let result = rs as ApiReturnModel;
-          if (result.code === 0) {
-            this.showingData = result.data;
-          } else {
-            if (!this._authService.checkInvalidResponse(result))
-              this._toastService.error(result.message);
+      console.log("productCode ", this.dataCode);
+      this._extendedDataService
+        .getListLevelCertification(this.sortBy, this.sortOrder, extendUrl)
+        .subscribe(
+          (rs) => {
+            this.isShowLoading = false;
+            let result = rs as ApiReturnModel;
+            if (result.code === 0) {
+              this.showingData = result.data;
+            } else {
+              if (!this._authService.checkInvalidResponse(result))
+                this._toastService.error(result.message);
+            }
+          },
+          (error) => {
+            this.isShowLoading = false;
+            this._toastService.error(error.message);
           }
-        },
-        (error) => {
-          this.isShowLoading = false;
-          this._toastService.error(error.message);
-        }
-      );
+        );
+    }
+    
   }
 
   private _delete(id: string) {

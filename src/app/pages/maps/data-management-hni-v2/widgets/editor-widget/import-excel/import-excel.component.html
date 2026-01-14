@@ -1,0 +1,60 @@
+<div class="text-note">
+  <p class="mb-2">
+    <em
+      >{{ 'editor-widget-import_infor' | translate }}
+      {{ selectedLayer.name }}</em
+    >
+  </p>
+  <div class="mb-2 custom-file">
+    <input
+      type="file"
+      class="form-control mb-2 custom-file-input"
+      id="fileInput"
+      (change)="handleChooseFile($event)"
+      accept="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"
+    />
+    <label class="custom-file-label" for="fileInput">{{
+      'editor-widget-import_choosing_file' | translate
+    }}</label>
+  </div>
+  <p class="warning-status ml-0">
+    {{
+      'editor-widget-note_infor_vn2000'
+        | translate
+        | replace : '{provinceName}' : PROVINCE_NAME
+    }}
+  </p>
+
+  <div class="text-right mb-2">
+    <button
+      class="btn btn-success"
+      [disabled]="activeSubmitImport"
+      (click)="handleSubmitImportExcel()"
+      title="{{ 'global_submit' | translate }}"
+    >
+      <em class="mdi mdi-check"></em>
+    </button>
+    <!-- <button
+      class="btn btn-primary"
+      *ngIf="excelFileData"
+      (click)="handleReviewImportExcel()"
+      title="{{ 'editor-widget-import_file_review' | translate }}"
+    >
+      <em class="mdi mdi-eye"></em>
+    </button> -->
+    <button
+      class="btn btn-info"
+      (click)="handleDownloadSampleFile()"
+      title="{{ 'editor-widget-download_sample_file' | translate }}"
+    >
+      <em class="mdi mdi-file-download"></em>
+    </button>
+    <button
+      class="btn btn-secondary"
+      (click)="handleCancelImportExcel()"
+      title="{{ 'editor-widget-cancel_add' | translate }}"
+    >
+      <em class="mdi mdi-close"></em>
+    </button>
+  </div>
+</div>

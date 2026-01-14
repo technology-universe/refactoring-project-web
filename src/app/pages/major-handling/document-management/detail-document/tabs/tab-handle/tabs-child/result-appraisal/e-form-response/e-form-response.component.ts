@@ -9,6 +9,7 @@ import { TranslateService } from '@ngx-translate/core';
 import { PerfectScrollbarConfigInterface } from 'ngx-perfect-scrollbar';
 import { ToastrService } from 'ngx-toastr';
 import { saveAs } from 'file-saver';
+import { appendTokenToUrl } from '@app/core/utils/token.util';
 
 @Component({
   selector: 'e-form-response',
@@ -45,9 +46,7 @@ export class EFormResponseComponent implements OnInit {
     private documentService: DocumentService,
   ) { }
 
-  ngOnInit(): void {
-
-  }
+  ngOnInit(): void {}
   loadListEForm(admstrProcedSectorId, id) {
     this.documentService.getListEform(admstrProcedSectorId, id).subscribe(rs => {
       let result = rs as ApiReturnModel;
@@ -179,4 +178,5 @@ export class EFormResponseComponent implements OnInit {
       saveAs(res, this.name);
     });
   }
+  appendTokenToUrl = appendTokenToUrl;
 }

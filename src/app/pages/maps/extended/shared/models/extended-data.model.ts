@@ -118,9 +118,9 @@ export class SupportedForeignModel {
 export class CapacityManagDomesticModel {
   id: string;
   code: string;
-  outputYear: number;
-  exportTurnover: number;
-  year: number;
+  outputYear: any;
+  exportTurnover: any;
+  year: any;
   status: number;
   statusUpdAt: string;
   createdAt: string;

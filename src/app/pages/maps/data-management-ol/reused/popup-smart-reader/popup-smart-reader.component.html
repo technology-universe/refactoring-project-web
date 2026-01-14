@@ -1,0 +1,173 @@
+<p-dialog
+  [(visible)]="dialogOcrVisible"
+  [resizable]="true"
+  [style]="{ width: '85vw' }"
+  [contentStyle]="{ height: '70vh' }"
+  header="TRÍCH XUẤT THÔNG TIN"
+>
+  <div class="row align-items-center">
+    <div class="col-9">
+      <p-divider styleClass="mt-0 mb-0" align="left">
+        <button
+          pButton
+          pRipple
+          [disabled]="!selectedTemplateId"
+          type="button"
+          icon="pi pi-upload"
+          class="p-button-rounded p-button-sm"
+          pTooltip="Chọn File"
+          tooltipPosition="top"
+          (click)="handleTriggerSelectFile($event)"
+        ></button>
+        <button
+          pButton
+          pRipple
+          [disabled]="!selectedFile"
+          type="button"
+          icon="pi pi-search"
+          class="p-button-rounded p-button-sm p-button-secondary"
+          pTooltip="Trích xuất"
+          tooltipPosition="top"
+          (click)="handleTriggerUploadFile($event)"
+        ></button>
+        <button
+          pButton
+          pRipple
+          [disabled]="!selectedFile"
+          type="button"
+          icon="pi pi-trash"
+          class="p-button-rounded p-button-sm p-button-danger"
+          pTooltip="Hủy bỏ"
+          tooltipPosition="top"
+          (click)="handleTriggerClearFile($event)"
+        ></button>
+        <button
+          pButton
+          pRipple
+          [disabled]="!detectedData"
+          type="button"
+          icon="pi pi-check"
+          class="p-button-rounded p-button-sm p-button-success"
+          pTooltip="Nhập dữ liệu"
+          tooltipPosition="top"
+          (click)="handleSubmit($event)"
+        ></button>
+        <p-dropdown
+          [options]="templates"
+          [(ngModel)]="selectedTemplateId"
+          optionLabel="Name"
+          optionValue="Id"
+          placeholder="Loại mẫu văn bản"
+          panelStyleClass="w-full"
+        ></p-dropdown>
+      </p-divider>
+    </div>
+
+    <div class="col-3">
+      <p-divider styleClass="mt-0 mb-0" align="center">
+        <div class="p-d-inline-flex p-ai-center">
+          <em class="pi pi-angle-double-down p-mr-2"></em>
+          <strong>Kết quả trích xuất</strong>
+        </div>
+      </p-divider>
+    </div>
+  </div>
+  <div class="row" style="height: calc(100% - 4.5rem); min-height: 300px">
+    <div class="col-9">
+      <p-fileUpload
+        style="display: none"
+        [pTooltip]="
+          !selectedTemplateId
+            ? 'Vui lòng chọn loại mẫu văn bản'
+            : 'Tải file văn bản dạng PDF hoặc hình ảnh'
+        "
+        chooseLabel="Chọn file"
+        uploadLabel="Trích xuất"
+        cancelLabel="Hủy bỏ"
+        accept="application/pdf,image/*"
+        invalidFileTypeMessageSummary="Không đúng định dạng văn bản yêu cầu"
+        invalidFileTypeMessageDetail="Vui lòng chọn loại văn bản phù hợp"
+        [multiple]="false"
+        [auto]="false"
+        (onSelect)="handleSelectFile($event)"
+        (onBeforeUpload)="handleUpload($event)"
+        (onClear)="handleRemove($event)"
+      >
+        <ng-template pTemplate="toolbar"> </ng-template>
+        <ng-template let-file pTemplate="file"> </ng-template>
+        <ng-template pTemplate="content" let-files> </ng-template>
+      </p-fileUpload>
+      <div class="h-100">
+        <!-- <p-divider *ngIf="!pdfSrc" align="center">
+          <div class="p-d-inline-flex p-ai-center">
+            <i class="pi pi-file p-mr-2"></i>
+            <b>Văn bản cần trích xuất thông tin</b>
+          </div>
+        </p-divider> -->
+
+        <div
+          *ngIf="!pdfSrc"
+          class="row h-100 align-items-center justify-content-center"
+          style="flex-direction: column; gap: 10px"
+        >
+          <em class="pi pi-file" style="font-size: 3rem; color: #dee2e6"></em>
+          <em>
+            Vui lòng chọn loại mẫu văn bản và file văn bản cần trích xuất
+          </em>
+        </div>
+        <embed
+          *ngIf="pdfSrc"
+          [src]="pdfSrc"
+          width="100%"
+          height="100%"
+          type="application/pdf"
+        />
+      </div>
+    </div>
+    <div
+      class="col-3 h-100"
+      style="overflow: auto; border-left: 1px solid #dee2e6"
+    >
+      <div class="container h-100">
+        <div
+          *ngIf="!detectedData"
+          class="row h-100 align-items-center justify-content-center"
+          style="flex-direction: column; gap: 10px"
+        >
+          <em
+            class="pi pi-desktop"
+            style="font-size: 3rem; color: #dee2e6"
+          ></em>
+          <em> Vui lòng trích xuất văn bản đã chọn </em>
+        </div>
+        <div
+          *ngIf="detectedData && !hasOCRValue(detectedData)"
+          class="row h-100 align-items-center justify-content-center"
+          style="flex-direction: column; gap: 10px"
+        >
+          <em
+            class="pi pi-exclamation-triangle"
+            style="font-size: 3rem; color: #dee2e6"
+          ></em>
+          <em> Không trích xuất được thông tin </em>
+        </div>
+        <ng-container *ngIf="detectedData && hasOCRValue(detectedData)">
+          <ng-container *ngFor="let objField of objFields">
+            <ng-container *ngIf="detectedData[objField.code]">
+              <div class="row" style="gap: 0.5rem; flex-direction: column">
+                <strong>{{ objField.name }}</strong>
+                <span>{{ detectedData[objField.code] }}</span>
+              </div>
+            </ng-container>
+          </ng-container>
+        </ng-container>
+      </div>
+    </div>
+  </div>
+  <ng-template pTemplate="footer">
+    <em
+      class="mdi mdi-resize-bottom-right"
+      style="position: absolute; bottom: -5px; right: -1px; font-size: 2.5rem"
+    ></em>
+  </ng-template>
+</p-dialog>

@@ -1,0 +1,72 @@
+.layerlist-img {
+    height: 32px!important;
+    width: 32px!important;
+    margin-right: 1rem;
+}
+
+.w-100px{
+    width: 100px;
+}
+
+.text-overflow{
+    width: 95%!important;
+}
+
+td {
+    height: 55px!important;
+    max-height: 60px!important;
+    p.title {
+        font-size: .9rem;
+        padding: 0;
+        margin: 0;
+    }
+    p.sub-title {
+        font-size: .75rem;
+        color: #ccc;
+        padding: 0;
+        margin: 0;
+    }
+}
+
+.active-row {
+    td {
+        p.sub-title {
+            color: #555!important;
+        }
+    }
+}
+
+.edit-hover {
+    width: 30px !important;
+    padding: 0;
+}
+
+@media screen and (min-width: 1024px) {
+    .text-overflow{
+        width: 120px!important;
+    }
+  }
+  
+  @media screen and (min-width: 1280px) {
+    .text-overflow{
+        width: 180px!important;
+    }
+  }
+  
+  @media screen and (min-width: 1366px) {
+    .text-overflow{
+        width: 195px!important;
+    }
+  }
+  
+  @media screen and (min-width: 1600px) {
+    .text-overflow{
+        width: 250px!important;
+    }
+  }
+  
+  @media screen and (min-width: 1920px) {
+    .text-overflow{
+        width: 300px!important;
+    }
+  }

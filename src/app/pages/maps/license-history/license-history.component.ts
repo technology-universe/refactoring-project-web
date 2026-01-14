@@ -59,6 +59,7 @@ export class LicenseHistoryComponent implements OnInit {
     objClass: '',
     actType: '',
     admstrProced: '',
+    certTypeCode: ''
   };
 
   //#endregion
@@ -85,6 +86,7 @@ export class LicenseHistoryComponent implements OnInit {
         : '';
       this.filterData.objClass = data.objClassCode ? data.objClassCode : '';
       this.filterData.actType = data.actTypeCode ? data.actTypeCode : '';
+      this.filterData.certTypeCode = data.certTypeCode ? data.certTypeCode : '';
       this.filterData.admstrProced = data.admstrProceedId
         ? data.admstrProceedId
         : '';
@@ -96,6 +98,7 @@ export class LicenseHistoryComponent implements OnInit {
   //#region Hook
 
   ngOnInit(): void {
+    
     this._loadData(
       this.page,
       this.sort,
@@ -111,6 +114,7 @@ export class LicenseHistoryComponent implements OnInit {
   //#region Event
 
   handleChangePage($event) {
+    
     this.page = $event as number;
     this._loadData(
       this.page,
@@ -141,7 +145,9 @@ export class LicenseHistoryComponent implements OnInit {
   }
 
   handleFilter($event) {
+    
     this.filterData = $event;
+    this.filterData.certTypeCode = $event.certType
     this.page = 1;
     this._loadData(
       this.page,
@@ -150,6 +156,15 @@ export class LicenseHistoryComponent implements OnInit {
       this.searchKey,
       this.filterData
     );
+    // Initialize filterData with default values
+    this.filterData = {
+      business: '',
+      department: '',
+      objClass: '',
+      actType: '',
+      admstrProced: '',
+      certTypeCode: ''
+    };
   }
 
   handleToggleFilter() {
@@ -227,6 +242,7 @@ export class LicenseHistoryComponent implements OnInit {
       objClassCode: this.filterData.objClass,
       actTypeCode: this.filterData.actType,
       admstrProceedId: this.filterData.admstrProced,
+      certTypeCode: this.filterData.certTypeCode
     });
   }
 

@@ -53,6 +53,43 @@ const routes: Routes = [
           ),
       },
       {
+        path: SystemRoutingEnum.DATA_MANAGEMENT + '-hni',
+        canLoad: [AuthGuard],
+        loadChildren: () =>
+          import('./maps/data-management-hni/data-management.module').then(
+            (m) => m.DataManagementModule
+          ),
+      },
+      {
+        path:
+          SystemRoutingEnum.DATA_MANAGEMENT + '/' + SystemRoutingEnum.APPROVING,
+        canLoad: [AuthGuard],
+        loadChildren: () =>
+          import('./maps/approving/approving.module').then(
+            (m) => m.ApprovingModule
+          ),
+      },
+      {
+        path: SystemRoutingEnum.DATA_MANAGEMENT + '-hni-v2',
+        canLoad: [AuthGuard],
+        loadChildren: () =>
+          import('./maps/data-management-hni-v2/data-management.module').then(
+            (m) => m.DataManagementModule
+          ),
+      },
+      {
+        path:
+          SystemRoutingEnum.DATA_MANAGEMENT +
+          '/' +
+          SystemRoutingEnum.APPROVING +
+          '-v2',
+        canLoad: [AuthGuard],
+        loadChildren: () =>
+          import('./maps/approving-v2/approving.module').then(
+            (m) => m.ApprovingModule
+          ),
+      },
+      {
         path: `${SystemRoutingEnum.DATA_MANAGEMENT}/extended`,
         canLoad: [AuthGuard],
         loadChildren: () =>
@@ -132,6 +169,14 @@ const routes: Routes = [
         canLoad: [AuthGuard],
         loadChildren: () =>
           import('./data-sharing/data-sharing.module').then(
+            (m) => m.DataSharingModule
+          ),
+      },
+      {
+        path: SystemRoutingEnum.DATA_SHARING + '-qnh',
+        canLoad: [AuthGuard],
+        loadChildren: () =>
+          import('./data-sharing-qnh/data-sharing.module').then(
             (m) => m.DataSharingModule
           ),
       },

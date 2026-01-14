@@ -8,7 +8,7 @@
       >
         <em class="mdi mdi-keyboard-backspace"></em>
       </button>
-      {{ 'extended-management-menu_promotion_notification' | translate }}
+      {{ basicService.getObjClassNameByCode(extendedCode) }}
     </h3>
     <nav class="breadcrumb-nav" aria-label="breadcrumb">
       <ol class="breadcrumb">
@@ -24,12 +24,10 @@
         </li>
         <li
           class="breadcrumb-item active breadcrumb-overflow"
-          title="{{
-            'extended-management-menu_promotion_notification' | translate
-          }}"
+          title="{{ basicService.getObjClassNameByCode(extendedCode) }}"
           aria-current="page"
         >
-          {{ 'extended-management-menu_promotion_notification' | translate }}
+          {{ basicService.getObjClassNameByCode(extendedCode) }}
         </li>
       </ol>
     </nav>
@@ -78,17 +76,18 @@
             >
               <table class="table table-hover fixed-width">
                 <thead class="table-light header-table-fix">
-                  <tr class="text-center">
-                    <th class="action-col middle-vertical">
+                  <tr>
+                    <th class="text-center action-col middle-vertical">
                       {{ 'global_action' | translate }}
                     </th>
-                    <th *ngFor="let objField of currentObjFields">
+                    <th *ngFor="let objField of currentObjFields" class="{{objField.dataType == 'Date' || objField.dataType == 'DateTime' || objField.dataType == 'Time' || objField.dataType == 'DateTime' 
+                                ? 'text-center' : (objField.dataType == 'int' || objField.dataType == 'double' || objField.dataType == 'float' ? 'text-right' : 'text-left')}}">
                       {{ objField.name }}
                     </th>
                   </tr>
                 </thead>
                 <tbody *ngIf="showingData.length > 0">
-                  <tr *ngFor="let data of showingData" class="text-center">
+                  <tr *ngFor="let data of showingData">
                     <td class="text-center">
                       <button
                         class="btn btn-action"
@@ -134,7 +133,8 @@
                       </button>
                     </td>
                     <ng-container *ngFor="let objField of currentObjFields">
-                      <td>
+                      <td class="{{objField.dataType == 'Date' || objField.dataType == 'DateTime' || objField.dataType == 'Time' || objField.dataType == 'DateTime' 
+                                ? 'text-center' : (objField.dataType == 'int' || objField.dataType == 'double' || objField.dataType == 'float' ? 'text-right' : 'text-left')}}">
                         <app-content-view
                           [objField]="objField"
                           [data]="data"

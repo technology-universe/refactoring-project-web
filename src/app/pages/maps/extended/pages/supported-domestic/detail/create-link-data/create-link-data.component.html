@@ -25,7 +25,7 @@
             <div class="row mb-1 pt-0 pb-0">
                 <label for="outputYear" class="col-form-p col-lg-4 col-md-5 mt-2 pt-2">{{'extended-management-supported_foreign_output_year' | translate}}<required-notify></required-notify>:</label>
                 <div class="col-lg-8 col-md-7">
-                    <input type="text" class="form-control form-control-lg" id="outputYear" formControlName="outputYear" placeholder="{{'extended-management-supported_foreign_output_year' | translate}}" [mask]="'separator'">
+                    <input type="text" mask="'separator'" class="form-control form-control-lg" id="outputYear" formControlName="outputYear" placeholder="{{'extended-management-supported_foreign_output_year' | translate}}" [mask]="'separator'">
                     <div *ngIf="outputYear.invalid && (outputYear.dirty || outputYear.touched)" class="error-status">
                         <div *ngIf="outputYear.errors.required">
                             {{'validate-output_year_require' | translate}}
@@ -39,7 +39,7 @@
             <div class="row mb-1 pt-0 pb-0">
                 <label for="exportTurnover" class="col-form-p col-lg-4 col-md-5 mt-2 pt-2">{{'extended-management-supported_foreign_export_turnover' | translate}}<required-notify></required-notify>:</label>
                 <div class="col-lg-8 col-md-7">
-                    <input type="text" class="form-control form-control-lg" id="exportTurnover" formControlName="exportTurnover" placeholder="{{'extended-management-supported_foreign_export_turnover' | translate}}" [mask]="'separator'">
+                    <input type="text" mask="'separator'" class="form-control form-control-lg" id="exportTurnover" formControlName="exportTurnover" placeholder="{{'extended-management-supported_foreign_export_turnover' | translate}}" [mask]="'separator'">
                     <div *ngIf="exportTurnover.invalid && (exportTurnover.dirty || exportTurnover.touched)" class="error-status">
                         <div *ngIf="exportTurnover.errors.required">
                             {{'validate-export_turnover_require' | translate}}

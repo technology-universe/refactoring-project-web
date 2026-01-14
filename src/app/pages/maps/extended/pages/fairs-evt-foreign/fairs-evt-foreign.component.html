@@ -2,13 +2,13 @@
     <div class="page-header">
         <h3 class="page-title text-uppercase">
             <button class="btn btn-exit" title="{{'global_back' | translate}}" (click)="back()"><em class="mdi mdi-keyboard-backspace"></em></button>
-            {{'extended-management-menu_fairs_evt_foreign' | translate}}
+            {{ basicService.getObjClassNameByCode(extendedCode) }}
         </h3>
         <nav class="breadcrumb-nav" aria-label="breadcrumb">
             <ol class="breadcrumb">
                 <li class="breadcrumb-item"><a href="javascript:;" class="cursor-disabled">{{"sidebar-menu-data_management" | translate}}</a></li>
                 <li class="breadcrumb-item" aria-current="page"><a routerLink="/data-management/extended">{{"sidebar-menu-data_management_extended" | translate}}</a></li>
-                <li class="breadcrumb-item active breadcrumb-overflow" title="{{'extended-management-menu_fairs_evt_foreign' | translate}}" aria-current="page">{{'extended-management-menu_fairs_evt_foreign' | translate}}</li>
+                <li class="breadcrumb-item active breadcrumb-overflow" title="{{ basicService.getObjClassNameByCode(extendedCode) }}" aria-current="page">{{ basicService.getObjClassNameByCode(extendedCode) }}</li>
             </ol>
         </nav>
     </div>
@@ -35,18 +35,18 @@
                         <perfect-scrollbar [config]="scrollbarConfig" style="height: calc(100vh - 280px);" *ngIf="totalData > 0">
                             <table class="table table-hover fixed-width">
                                 <thead class="table-light header-table-fix">
-                                    <tr class="text-center">
-                                        <th class="action-col middle-vertical">{{'global_action' | translate}}</th>
-                                        <th class="middle-vertical" style="width: 20%">{{renderTableNameByCode('Name')}}</th>
-                                        <th class="middle-vertical" style="width: 150px">{{renderTableNameByCode('Organization')}}</th>
-                                        <th class="middle-vertical" style="width: 150px">{{renderTableNameByCode('Address')}}</th>
-                                        <th class="middle-vertical" style="width: 100px">{{renderTableNameByCode('Extent')}}</th>
-                                        <th class="middle-vertical">{{renderTableNameByCode('Subject')}}</th>
-                                        <th class="middle-vertical" style="width: 150px">{{renderTableNameByCode('NumStalls')}}</th>
-                                        <th class="middle-vertical" style="width: 200px">{{renderTableNameByCode('Participatebusinesses')}}</th>
-                                        <th class="middle-vertical" style="width: 150px">{{renderTableNameByCode('ParticipateSupplier')}}</th>
-                                        <th class="middle-vertical">{{renderTableNameByCode('StartingDate')}}</th>
-                                        <th class="middle-vertical">{{renderTableNameByCode('EndingDate')}}</th>
+                                    <tr>
+                                        <th class="text-center action-col middle-vertical">{{'global_action' | translate}}</th>
+                                        <th class="text-left middle-vertical" style="width: 20%">{{renderTableNameByCode('Name')}}</th>
+                                        <th class="text-left middle-vertical" style="width: 150px">{{renderTableNameByCode('Organization')}}</th>
+                                        <th class="text-left middle-vertical" style="width: 150px">{{renderTableNameByCode('Address')}}</th>
+                                        <th class="text-left middle-vertical" style="width: 100px">{{renderTableNameByCode('Extent')}}</th>
+                                        <th class="text-left middle-vertical">{{renderTableNameByCode('Subject')}}</th>
+                                        <th class="text-right middle-vertical" style="width: 150px">{{renderTableNameByCode('NumStalls')}}</th>
+                                        <th class="text-left middle-vertical" style="width: 200px">{{renderTableNameByCode('Participatebusinesses')}}</th>
+                                        <th class="text-left middle-vertical" style="width: 150px">{{renderTableNameByCode('ParticipateSupplier')}}</th>
+                                        <th class="text-center middle-vertical">{{renderTableNameByCode('StartingDate')}}</th>
+                                        <th class="text-center middle-vertical">{{renderTableNameByCode('EndingDate')}}</th>
                                     </tr>
                                 </thead>
                                 <tbody *ngIf="showingData.length > 0">
@@ -56,18 +56,18 @@
                                             <button class="btn btn-action" *ngIf="checkPermission(currentLayer, _permissionUpdateType)" title="{{'global_edit' | translate}}" (click)="edit(data.id)"><span class="mdi mdi-pencil text-primary"></span></button>
                                             <button class="btn btn-action" *ngIf="checkPermission(currentLayer, _permissionDeleteType)" title="{{'global_delete' | translate}}" (click)="delete(data.id)"><span class="mdi mdi-delete text-danger"></span></button>
                                         </td>
-                                        <td *ngIf="data.name" class="text-left pl-3">{{data.name}}</td>
-                                        <td *ngIf="!data.name" class="text-left pl-3 not-found-content"><em>{{'global_no-infor' | translate}}</em></td>
-                                        <td *ngIf="data.organization" class="text-left pl-3">{{data.organization}}</td>
-                                        <td *ngIf="!data.organization" class="text-left pl-3 not-found-content"><em>{{'global_no-infor' | translate}}</em></td>
-                                        <td *ngIf="data.address" class="text-left pl-3">{{data.address}}</td>
-                                        <td *ngIf="!data.address" class="text-left pl-3 not-found-content"><em>{{'global_no-infor' | translate}}</em></td>
+                                        <td *ngIf="data.name" class="text-left">{{data.name}}</td>
+                                        <td *ngIf="!data.name" class="text-left not-found-content"><em>{{'global_no-infor' | translate}}</em></td>
+                                        <td *ngIf="data.organization" class="text-left">{{data.organization}}</td>
+                                        <td *ngIf="!data.organization" class="text-left not-found-content"><em>{{'global_no-infor' | translate}}</em></td>
+                                        <td *ngIf="data.address" class="text-left">{{data.address}}</td>
+                                        <td *ngIf="!data.address" class="text-left not-found-content"><em>{{'global_no-infor' | translate}}</em></td>
                                         <td *ngIf="data.extent" class="text-left">{{data.extent}}</td>
                                         <td *ngIf="!data.extent" class="text-left not-found-content"><em>{{'global_no-infor' | translate}}</em></td>
-                                        <td *ngIf="data.subject" class="text-center">{{data.subject.name}}</td>
-                                        <td *ngIf="!data.subject" class="text-center not-found-content"><em>{{'global_no-infor' | translate}}</em></td>
-                                        <td *ngIf="data.numStalls" class="text-center">{{data.numStalls}}</td>
-                                        <td *ngIf="!data.numStalls" class="text-center not-found-content"><em>{{'global_no-infor' | translate}}</em></td>
+                                        <td *ngIf="data.subject" class="text-left">{{data.subject.name}}</td>
+                                        <td *ngIf="!data.subject" class="text-left not-found-content"><em>{{'global_no-infor' | translate}}</em></td>
+                                        <td *ngIf="data.numStalls" class="text-right">{{data.numStalls}}</td>
+                                        <td *ngIf="!data.numStalls" class="text-right not-found-content"><em>{{'global_no-infor' | translate}}</em></td>
                                         <td *ngIf="data.participatebusinesses && data.participatebusinesses.length > 0" class="text-left">
                                             <ng-container *ngFor="let ent of data.participatebusinesses; let i = index;">
                                                 <p *ngIf="i < 10" style="font-size: .7rem; margin-bottom: 0;">- {{ent.name}}</p>
@@ -75,8 +75,8 @@
                                             </ng-container>
                                         </td>
                                         <td *ngIf="!data.participatebusinesses || (data.participatebusinesses && data.participatebusinesses.length == 0)" class="text-center not-found-content"><em>{{'global_no-infor' | translate}}</em></td>
-                                        <td *ngIf="data.participateSupplier" class="text-center">{{data.participateSupplier}}</td>
-                                        <td *ngIf="!data.participateSupplier" class="text-center not-found-content"><em>{{'global_no-infor' | translate}}</em></td>
+                                        <td *ngIf="data.participateSupplier" class="text-left">{{data.participateSupplier}}</td>
+                                        <td *ngIf="!data.participateSupplier" class="text-left not-found-content"><em>{{'global_no-infor' | translate}}</em></td>
                                         <td *ngIf="data.startingDate" class="text-center">{{formatDateTime(data.startingDate)}}</td>
                                         <td *ngIf="!data.startingDate" class="text-center not-found-content"><em>{{'global_no-infor' | translate}}</em></td>
                                         <td *ngIf="data.endingDate" class="text-center">{{formatDateTime(data.endingDate)}}</td>

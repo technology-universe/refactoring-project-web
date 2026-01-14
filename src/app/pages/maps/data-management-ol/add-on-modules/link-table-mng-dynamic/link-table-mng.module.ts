@@ -4,14 +4,14 @@ import { SharedModule } from '@shared/shared.module';
 import { MapSharedModule } from '../../shared/shared.module';
 import { ReusedModule } from '@reused/reused.module';
 import { LinkTableMngRoutingModule } from './link-table-mng-routing.module';
-import { LinkTableMngComponent } from './link-table-mng.component';
+import { LinkTableMngDynamicComponent } from './link-table-mng.component';
 import { CreateComponent } from './create/create.component';
 import { DetailModalComponent } from './tools/detail-modal/detail-modal.component';
-import { AutoFormDynamicModule } from '@app/reused/auto-form-dynamic/auto-form.module';
+import { AutoFormModule } from '@app/reused/auto-form/auto-form.module';
 
 @NgModule({
   declarations: [
-    LinkTableMngComponent,
+    LinkTableMngDynamicComponent,
     CreateComponent,
     DetailModalComponent,
   ],
@@ -21,8 +21,8 @@ import { AutoFormDynamicModule } from '@app/reused/auto-form-dynamic/auto-form.m
     SharedModule,
     ReusedModule,
     MapSharedModule,
-    AutoFormDynamicModule,
+    AutoFormModule,
   ],
-  exports: [LinkTableMngComponent],
+  exports: [LinkTableMngDynamicComponent],
 })
 export class LinkTableMngDynamicModule {}

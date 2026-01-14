@@ -1,0 +1,60 @@
+<div
+  class="card popup-extend"
+  [@popupAnimations]="isHiddenPopup ? 'close' : 'open'"
+  [ngClass]="{
+    'top-right': position === 'top-right',
+    'top-left': position === 'top-left',
+    'lg-position': popupPosition === 'lg'
+  }"
+  *ngIf="!isHiddenPopup"
+>
+  <div class="card-header">
+    <p class="mb-0 pb-0 text-center">
+      <strong>{{ 'global_filter-title' | translate }}</strong>
+    </p>
+    <button
+      class="btn-close"
+      title="{{ 'global_close' | translate }}"
+      (click)="handleClose($event)"
+    >
+      <em class="mdi mdi-window-close mdi-18px"></em>
+    </button>
+  </div>
+  <div class="card-body">
+    <div class="table-responsive mt-2">
+      <perfect-scrollbar
+        class="scrollView"
+        style="width: 100%; height: calc(100vh - 22rem); min-height: 11rem"
+        [config]="scrollbarConfig"
+      >
+        <ng-container *ngFor="let item of listCriterion">
+          <div class="mt-2 pl-1 pr-3">
+            <strong class="font-8">{{ item.name }}:</strong>
+            <auto-form-selectbox-w-search
+              [apiUrl]="getApiUrlComponent(item)"
+              [currentValue]="item.value"
+              (onSelect)="handleSelect($event, item)"
+            >
+            </auto-form-selectbox-w-search>
+          </div>
+        </ng-container>
+      </perfect-scrollbar>
+    </div>
+  </div>
+  <div class="card-footer text-right">
+    <button
+      class="btn btn-danger"
+      title="{{ 'global_delete' | translate }}"
+      (click)="handleClearAll($event)"
+    >
+      {{ 'global_delete' | translate }}
+    </button>
+    <button
+      class="btn btn-success"
+      title="{{ 'global_filter' | translate }}"
+      (click)="handleFilter($event)"
+    >
+      {{ 'global_filter' | translate }}
+    </button>
+  </div>
+</div>

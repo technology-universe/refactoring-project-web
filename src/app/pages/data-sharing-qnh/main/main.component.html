@@ -1,0 +1,157 @@
+<div class="content-wrapper">
+  <div class="page-header">
+    <h3 class="page-title text-uppercase">
+      <span class="page-title-icon bg-primary text-white mr-2">
+        <em class="mdi mdi-share-variant mdi-18px"></em>
+      </span>
+      {{ 'sidebar-menu-data_sharing' | translate }}
+    </h3>
+    <nav class="breadcrumb-nav" aria-label="breadcrumb">
+      <ol class="breadcrumb">
+        <li class="breadcrumb-item active" aria-current="page">
+          {{ 'sidebar-menu-data_sharing' | translate }}
+        </li>
+      </ol>
+    </nav>
+  </div>
+  <div class="row">
+    <div class="col-lg-3 col-md-6 col-12 p-1 stretch-card">
+      <div class="card full-height">
+        <div class="card-body">
+          <div class="detail-page">
+            <div class="title">
+              <span>{{ 'data_sharing-layer_list' | translate }}</span>
+            </div>
+            <div class="mb-2">
+              <searchbox
+                [id]="'searchId'"
+                [value]="searchKey"
+                (onSearch)="handleSearch($event)"
+              ></searchbox>
+            </div>
+
+            <div class="d-flex justify-content-between pb-3">
+              <p-checkbox [(ngModel)]="checkedAll" [binary]="true"></p-checkbox>
+              <span class="badge---badge-success">
+                <strong class="font-8">
+                  {{ 'global_amount' | translate }} :
+                  {{ listLayers.length }}
+                </strong>
+              </span>
+            </div>
+
+            <div class="table-responsive">
+              <perfect-scrollbar
+                class="scrollView"
+                [config]="scrollbarConfig"
+                style="height: calc(100vh - 21em)"
+                *ngIf="listLayers.length > 0"
+              >
+                <table class="table table-borderless table-hover w-100">
+                  <tbody *ngIf="listLayers.length > 0">
+                    <tr
+                      *ngFor="
+                        let layer of listLayers
+                          | slice : (page - 1) * pageSize : page * pageSize
+                      "
+                      [ngClass]="{ 'active-row': checkActiveLayerlist(layer) }"
+                      style="cursor: pointer"
+                      (click)="handleSelect(layer)"
+                    >
+                      <td class="row align-items-center">
+                        <div class="col-2">
+                          <p-checkbox
+                            [ngModel]="selectedLayers"
+                            name="group"
+                            [value]="layer"
+                          ></p-checkbox>
+                        </div>
+                        <div class="col-2">
+                          <img
+                            src="{{ layer.iconUrl }}"
+                            class="img-fluid layerlist-img"
+                            alt=""
+                          />
+                        </div>
+                        <div class="col-8">
+                          <p
+                            class="title text-overflow"
+                            title="{{ layer.name }}"
+                          >
+                            {{ layer.name }}
+                          </p>
+                          <p class="sub-title">{{ layer.code }}</p>
+                        </div>
+                      </td>
+                    </tr>
+                  </tbody>
+                </table>
+              </perfect-scrollbar>
+              <div class="mt-2" *ngIf="listLayers.length == 0">
+                <em class="not-found-content">
+                  {{ 'global_not-found' | translate }}
+                </em>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="card-footer" *ngIf="listLayers.length">
+          <ngb-pagination
+            [(page)]="page"
+            (pageChange)="handleChangePage($event)"
+            [pageSize]="pageSize"
+            [collectionSize]="listLayers.length"
+            [boundaryLinks]="true"
+            [maxSize]="3"
+            [rotate]="true"
+            [ellipses]="false"
+            aria-label="Default pagination"
+            class="pt-3 pagination-rounded d-flex justify-content-end"
+          ></ngb-pagination>
+        </div>
+      </div>
+    </div>
+    <div class="col-lg-3 col-md-6 col-12 p-1 stretch-card">
+      <obj-field-list class="w-100"></obj-field-list>
+    </div>
+    <div class="col-lg-6 col-12 p-1 stretch-card">
+      <div class="card full-height">
+        <div class="card-header">
+          <div class="d-flex justify-content-between align-items-center">
+            <p-selectButton
+              [options]="stateOptions"
+              [(ngModel)]="selectedState"
+              (ngModelChange)="handleSelectState($event)"
+              optionLabel="label"
+              optionValue="value"
+            ></p-selectButton>
+            <p-dropdown
+              *ngIf="selectedState === 'ward'"
+              [options]="wards"
+              [(ngModel)]="selectedWard"
+              (ngModelChange)="handleSelectBaseLayer($event)"
+              optionLabel="name"
+              placeholder="--- Chọn Xã/Phường ---"
+              [filter]="true"
+            ></p-dropdown>
+            <p-dropdown
+              *ngIf="selectedState === 'region'"
+              [options]="regions"
+              [(ngModel)]="selectedRegion"
+              (ngModelChange)="handleSelectBaseLayer($event)"
+              optionLabel="name"
+              placeholder="--- Chọn khu vực ---"
+              [filter]="true"
+            ></p-dropdown>
+          </div>
+        </div>
+        <div class="card-body p-0">
+          <data-sharing-maps-ol
+            [data]="selectedLayer"
+            (onClick)="handleSelectOnMap($event)"
+          ></data-sharing-maps-ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

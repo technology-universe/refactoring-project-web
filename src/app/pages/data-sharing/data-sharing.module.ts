@@ -9,14 +9,15 @@ import { PopupComponent } from './popup/popup.component';
 import { UpdateNameComponent } from './update-name/update-name.component';
 import { ObjFieldListComponent } from './obj-field-list/obj-field-list.component';
 
-
 @NgModule({
-  declarations: [MainComponent, MapComponent, PopupComponent, UpdateNameComponent, ObjFieldListComponent],
-  imports: [
-    CommonModule,
-    DataSharingRoutingModule,
-    SharedModule,
-    ReusedModule
-  ]
+  declarations: [
+    MainComponent,
+    MapComponent,
+    PopupComponent,
+    UpdateNameComponent,
+    ObjFieldListComponent,
+  ],
+  imports: [CommonModule, DataSharingRoutingModule, SharedModule, ReusedModule],
+  exports: [PopupComponent, UpdateNameComponent, ObjFieldListComponent],
 })
-export class DataSharingModule { }
+export class DataSharingModule {}

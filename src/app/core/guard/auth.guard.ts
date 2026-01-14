@@ -49,8 +49,8 @@ export class AuthGuard
   canLoad(): boolean {
     const isLogin = this.authService.isLoginUser();
     if (!isLogin) {
-      const userSession = CacheAll.getCookie(CacheConst.USER_SESSION);
-      if (userSession) CacheAll.deleteCookie(CacheConst.USER_SESSION);
+      // const userSession = CacheAll.getCookie(CacheConst.USER_SESSION);
+      // if (userSession) CacheAll.deleteCookie(CacheConst.USER_SESSION);
       this.routerService.navigate([SystemRoutingEnum.AUTH], {});
     }
     return isLogin;
@@ -70,15 +70,16 @@ export class AuthGuard
   isAuth() {
     const isLogin = this.authService.isLoginUser();
     if (!isLogin) {
-      const userSession = CacheAll.getCookie(CacheConst.USER_SESSION);
-      if (userSession) {
-        CacheAll.deleteCookie(CacheConst.USER_SESSION);
-        this._toastrService.warning(
-          'Đã hết phiên đăng nhập. Vui lòng đăng nhập để sử dụng phần mềm!'
-        );
-      } else {
-        this._toastrService.warning('Vui lòng đăng nhập để sử dụng phần mềm!');
-      }
+      // const userSession = CacheAll.getCookie(CacheConst.USER_SESSION);
+      // if (userSession) {
+      //   CacheAll.deleteCookie(CacheConst.USER_SESSION);
+      //   this._toastrService.warning(
+      //     'Đã hết phiên đăng nhập. Vui lòng đăng nhập để sử dụng phần mềm!'
+      //   );
+      // } else {
+      this._toastrService.warning('Vui lòng đăng nhập để sử dụng phần mềm!');
+      // }
+      CacheAll.clearSystemConfig();
       this.routerService.navigate([SystemRoutingEnum.AUTH], {});
     }
     return isLogin;
@@ -86,7 +87,8 @@ export class AuthGuard
 
   private async _getParamByCondition() {
     try {
-      JSON.parse(CacheAll.getCookie(CacheConst.USER_AREA));
+      const userArea = JSON.parse(CacheAll.getCookie(CacheConst.USER_AREA));
+      if (!userArea) throw new Error('No user area');
     } catch (error) {
       const domainId = CacheAll.getCookie(CacheConst.DOMAIN_ID);
       const promise = await this._paramService
@@ -108,7 +110,10 @@ export class AuthGuard
 
   private async _getFeatureParamByCondition() {
     try {
-      JSON.parse(CacheAll.getCookie(CacheConst.USER_FEATURE));
+      const userFeature = JSON.parse(
+        CacheAll.getCookie(CacheConst.USER_FEATURE)
+      );
+      if (!userFeature) throw new Error('No user feature');
     } catch (error) {
       const domainId = CacheAll.getCookie(CacheConst.DOMAIN_ID);
       const promise = await this._paramService

@@ -422,7 +422,10 @@ export class PublicReportFormComponent implements OnInit {
       (rs) => {
         let result = rs as ApiReturnModel;
         if (result.code == 0) {
-          this.listEnterprises = result.data;
+          this.listEnterprises = result.data.map((item) => ({
+            ...item,
+            objClass: { code: layerCode },
+          }));
           // set value selectbox 02
           let enterpriseList = [];
           this.publicEnterpriseData.forEach(item => {

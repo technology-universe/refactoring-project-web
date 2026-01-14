@@ -2,13 +2,13 @@
     <div class="page-header">
         <h3 class="page-title text-uppercase">
             <button class="btn btn-exit" title="{{'global_back' | translate}}" (click)="back()"><em class="mdi mdi-keyboard-backspace"></em></button>
-            {{'extended-management-menu_enterprise_dpi' | translate}}
+            {{ basicService.getObjClassNameByCode(extendedCode) }}
         </h3>
         <nav class="breadcrumb-nav" aria-label="breadcrumb">
             <ol class="breadcrumb">
                 <li class="breadcrumb-item"><a href="javascript:;" class="cursor-disabled">{{"sidebar-menu-data_management" | translate}}</a></li>
                 <li class="breadcrumb-item" aria-current="page"><a routerLink="/data-management/extended">{{"sidebar-menu-data_management_extended" | translate}}</a></li>
-                <li class="breadcrumb-item active breadcrumb-overflow" title="{{'extended-management-menu_enterprise_dpi' | translate}}" aria-current="page">{{'extended-management-menu_enterprise_dpi' | translate}}</li>
+                <li class="breadcrumb-item active breadcrumb-overflow" title="{{ basicService.getObjClassNameByCode(extendedCode) }}" aria-current="page">{{ basicService.getObjClassNameByCode(extendedCode) }}</li>
             </ol>
         </nav>
     </div>
@@ -40,13 +40,13 @@
                         <perfect-scrollbar [config]="scrollbarConfig" style="height: calc(100vh - 280px);" *ngIf="totalData > 0">
                             <table class="table table-hover fixed-width">
                                 <thead class="table-light header-table-fix">
-                                    <tr class="text-center">
-                                        <th class="action-col middle-vertical">{{'global_action' | translate}}</th>
-                                        <th class="middle-vertical" style="width: 100px">{{renderTableNameByCode('Code')}}</th>                            
-                                        <th class="middle-vertical" style="width: 25%">{{renderTableNameByCode('Name')}}</th>                            
-                                        <th class="middle-vertical" style="width: 30%">{{"user-contact" | translate}}</th>
-                                        <th class="middle-vertical">{{renderTableNameByCode('MainSector')}}</th>                  
-                                        <th class="middle-vertical">{{renderTableNameByCode('GroupLevel2')}}</th>
+                                    <tr>
+                                        <th class="text-center action-col middle-vertical">{{'global_action' | translate}}</th>
+                                        <th class="text-left middle-vertical" style="width: 100px">{{renderTableNameByCode('Code')}}</th>                            
+                                        <th class="text-left middle-vertical" style="width: 25%">{{renderTableNameByCode('Name')}}</th>                            
+                                        <th class="text-left middle-vertical" style="width: 30%">{{"user-contact" | translate}}</th>
+                                        <th class="text-left middle-vertical">{{renderTableNameByCode('MainSector')}}</th>                  
+                                        <th class="text-left middle-vertical">{{renderTableNameByCode('GroupLevel2')}}</th>
                                     </tr>
                                 </thead>
                                 <tbody *ngIf="showingData.length > 0">
@@ -55,10 +55,10 @@
                                             <button class="btn btn-action" *ngIf="checkPermission(currentLayer, _permissionViewType)" title="{{'global_detail' | translate}}" (click)="detail(data.id)"><span class="mdi mdi-eye text-success"></span></button>
                                             <button class="btn btn-action" *ngIf="checkPermission(currentLayer, _permissionUpdateType)" title="{{'global_edit' | translate}}" (click)="edit(data.id)"><span class="mdi mdi-pencil text-primary"></span></button>
                                         </td>
-                                        <td *ngIf="data.code" class="text-left pl-3">{{data.code}}</td>
-                                        <td *ngIf="!data.code" class="text-left pl-3 not-found-content"><em>{{'global_no-infor' | translate}}</em></td>
-                                        <td *ngIf="data.name" class="text-left pl-3">{{data.name}}</td>
-                                        <td *ngIf="!data.name" class="text-left pl-3 not-found-content"><em>{{'global_no-infor' | translate}}</em></td>
+                                        <td *ngIf="data.code" class="text-left">{{data.code}}</td>
+                                        <td *ngIf="!data.code" class="text-left not-found-content"><em>{{'global_no-infor' | translate}}</em></td>
+                                        <td *ngIf="data.name" class="text-left">{{data.name}}</td>
+                                        <td *ngIf="!data.name" class="text-left not-found-content"><em>{{'global_no-infor' | translate}}</em></td>
                                         <td *ngIf="data.phoneNumber || data.email || data.address" class="text-left">
                                             <p *ngIf="data.address" class="mb-1" style="font-size: .8rem;"><em class="mdi mdi-home-map-marker text-primary" title="{{renderTableNameByCode('Address')}}"></em> {{data.address}}</p>
                                             <p *ngIf="data.phoneNumber" class="mb-1" style="font-size: .8rem;"><em class="mdi mdi-phone text-success" title="{{renderTableNameByCode('PhoneNumber')}}"></em> {{data.phoneNumber}}</p>
@@ -66,9 +66,9 @@
                                         </td>
                                         <td *ngIf="!data.phoneNumber && !data.email && !data.address" class="text-left not-found-content"><em>{{'global_no-infor' | translate}}</em></td>
                                         <td *ngIf="data.mainSector" class="text-left">{{data.mainSector.name}}</td>
-                                        <td *ngIf="!data.mainSector" class="text-center not-found-content"><em>{{'global_no-infor' | translate}}</em></td>
+                                        <td *ngIf="!data.mainSector" class="text-left not-found-content"><em>{{'global_no-infor' | translate}}</em></td>
                                         <td *ngIf="data.groupLevel2" class="text-left">{{data.groupLevel2.name}}</td>
-                                        <td *ngIf="!data.groupLevel2" class="text-center not-found-content"><em>{{'global_no-infor' | translate}}</em></td>
+                                        <td *ngIf="!data.groupLevel2" class="text-left not-found-content"><em>{{'global_no-infor' | translate}}</em></td>
                                     </tr>
                                 </tbody> 
                             </table>

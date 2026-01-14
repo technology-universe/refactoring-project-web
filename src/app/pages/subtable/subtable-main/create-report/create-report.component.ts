@@ -26,7 +26,7 @@ export class CreateReportComponent implements OnInit {
   businessCode: string
   parentCode: string
   // _notShowingEditorFields: string[] = ["createdat", "updatedat", "id", "district", "ward","code","entcode","censorshipstatus"];
-  _notShowingEditorFields: string[] = [];
+  _notShowingEditorFields: string[] = ["censorshipstatus"];
   scrollbarConfig: PerfectScrollbarConfigInterface = { suppressScrollX: false };
 
   constructor(private routerService: Router,
@@ -76,18 +76,23 @@ export class CreateReportComponent implements OnInit {
   }
   
   submit() {
+    
     let requirementData = AutoFormProcess.checkDataRequirement(this._returnData);
+    let data = AutoFormProcess.ProcessingDataToObject(this._returnData);
     if (requirementData.isValid) {
       if (this.parentCode) {
-        this._returnData['Code'] = {value: this.parentCode};
-        this._returnData["EntCode"] = {value: this.businessCode};
+        // this._returnData['Code'] = {value: this.parentCode};
+        // this._returnData["EntCode"] = {value: this.businessCode};
+        data['Code'] = this.parentCode;
+        data['EntCode'] = this.businessCode;
       }
       else {
-        this._returnData['Code'] = {value:this.businessCode ?? this.code};
-        this._returnData['BusinessCode'] = {value:this.businessCode};
+        // this._returnData['Code'] = {value:this.businessCode ?? this.code};
+        // this._returnData['BusinessCode'] = {value:this.businessCode};
+        data['Code'] = this.businessCode ?? this.code;
+        data['BusinessCode'] = this.businessCode;
       }
-      let data = AutoFormProcess.ProcessingDataToObject(this._returnData);
-
+      
       // Kiểm duyệt dữ liệu từ doanh nghiệp - VTU
       data['CensorshipStatusCode'] = "0";
       

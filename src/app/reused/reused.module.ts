@@ -50,6 +50,14 @@ import { SelectboxWSearchEdpiComponent } from '@app/reused/selectbox-w-search-ed
 import { CategoryExportExcelComponent } from './category-export-excel/category-export-excel.component';
 import { ScrollDownComponent } from './scroll-down/scroll-down.component';
 import { SelectboxMenuObjclassComponent } from './selectbox-menu-objclass/selectbox.component';
+import { BaseUploadFileComponent } from './base-upload-file/base-upload-file.component';
+import { TableModule } from 'primeng/table';
+import { ToastModule } from 'primeng/toast';
+import { ConfirmPopupModule } from 'primeng/confirmpopup';
+import { ButtonModule } from 'primeng/button';
+import { SyncButtonComponent } from './sync-button/sync-button.component';
+import { ConfirmDialogModule } from 'primeng/confirmdialog';
+
 @NgModule({
   declarations: [
     ConfirmModalComponent,
@@ -73,6 +81,7 @@ import { SelectboxMenuObjclassComponent } from './selectbox-menu-objclass/select
     SelectboxMultiChoiceTableComponent,
     FileUploadModalComponent,
     FileUploadModalV2Component,
+    BaseUploadFileComponent,
     DynamicSelectboxSingleChoiceComponent,
     DynamicSelectboxMultiChoiceComponent,
     TagsInputVComponent,
@@ -89,7 +98,8 @@ import { SelectboxMenuObjclassComponent } from './selectbox-menu-objclass/select
     ImportExtendedComponent,
     CategoryExportExcelComponent,
     ScrollDownComponent,
-    SelectboxMenuObjclassComponent
+    SelectboxMenuObjclassComponent,
+    SyncButtonComponent,
   ],
   imports: [
     CommonModule,
@@ -102,6 +112,11 @@ import { SelectboxMenuObjclassComponent } from './selectbox-menu-objclass/select
     DropdownModule,
     TagInputModule,
     ColorPickerModule,
+    TableModule,
+    ToastModule,
+    ConfirmPopupModule,
+    ButtonModule,
+    ConfirmDialogModule,
   ],
   exports: [
     ConfirmModalComponent,
@@ -125,6 +140,7 @@ import { SelectboxMenuObjclassComponent } from './selectbox-menu-objclass/select
     SelectboxMultiChoiceTableComponent,
     FileUploadModalComponent,
     FileUploadModalV2Component,
+    BaseUploadFileComponent,
     DynamicSelectboxSingleChoiceComponent,
     DynamicSelectboxMultiChoiceComponent,
     TagsInputVComponent,
@@ -143,7 +159,8 @@ import { SelectboxMenuObjclassComponent } from './selectbox-menu-objclass/select
     ColorPickerModule,
     CategoryExportExcelComponent,
     ScrollDownComponent,
-    SelectboxMenuObjclassComponent
+    SelectboxMenuObjclassComponent,
+    SyncButtonComponent,
   ],
 })
 export class ReusedModule {}

@@ -13,6 +13,7 @@ import { FormulaDesignFormComponent } from './design/create-input/formula-design
 import { ObjClassSelectionComponent } from './design/create-input/formula-design-form/obj-class-selection/obj-class-selection.component';
 import { ObjFieldConfigComponent } from './design/create-input/formula-design-form/obj-field-config/obj-field-config.component';
 import { CalculatorComponent } from './design/create-input/formula-design-form/calculator/calculator.component';
+import { TagModule } from 'primeng/tag';
 
 @NgModule({
   declarations: [
@@ -32,6 +33,7 @@ import { CalculatorComponent } from './design/create-input/formula-design-form/c
     ReusedModule,
     AutoFormModule,
     TagInputModule,
+    TagModule,
   ],
 })
 export class ReportFormManagementModule {}

@@ -4,7 +4,7 @@
       <button class="btn btn-exit" title="{{ 'global_back' | translate }}" (click)="back()">
         <em class="mdi mdi-keyboard-backspace"></em>
       </button>
-      {{ "extended-management-menu_agri_ind_facility" | translate }}
+      {{ basicService.getObjClassNameByCode(extendedCode) }}
     </h3>
     <nav class="breadcrumb-nav" aria-label="breadcrumb">
       <ol class="breadcrumb">
@@ -19,8 +19,8 @@
             }}</a>
         </li>
         <li class="breadcrumb-item active breadcrumb-overflow"
-          title="{{ 'extended-management-menu_agri_ind_facility' | translate }}" aria-current="page">
-          {{ "extended-management-menu_agri_ind_facility" | translate }}
+          title="{{ basicService.getObjClassNameByCode(extendedCode) }}" aria-current="page">
+          {{ basicService.getObjClassNameByCode(extendedCode) }}
         </li>
       </ol>
     </nav>
@@ -63,23 +63,23 @@
             <perfect-scrollbar [config]="scrollbarConfig" style="height: calc(100vh - 280px);" *ngIf="totalData > 0">
               <table class="table table-hover fixed-width">
                 <thead class="table-light header-table-fix">
-                  <tr class="text-center">
-                    <th class="action-col middle-vertical">
+                  <tr>
+                    <th class="text-center action-col middle-vertical">
                       {{ "global_action" | translate }}
                     </th>
-                    <th class="middle-vertical">
+                    <th class="text-left middle-vertical">
                       {{ renderTableNameByCode("Code") }}
                     </th>
-                    <th class="middle-vertical">
+                    <th class="text-left middle-vertical">
                       {{ renderTableNameByCode("Name") }}
                     </th>
-                    <th class="middle-vertical">
+                    <th class="text-left middle-vertical">
                       {{ renderTableNameByCode("Address") }}
                     </th>
-                    <th class="middle-vertical">
+                    <th class="text-left middle-vertical">
                       {{ renderTableNameByCode("Ward") }}
                     </th>
-                    <th class="middle-vertical">
+                    <th class="text-left middle-vertical">
                       {{ renderTableNameByCode("Status") }}
                     </th>
                   </tr>
@@ -148,7 +148,7 @@
                         </div>
                       </span>
                     </td>
-                    <td *ngFor="let item of showingFields" class="pl-3">
+                    <td *ngFor="let item of showingFields" class="pl-3 text-left">
                       <ng-container *ngIf="item != 'status'; else elseTemplate">
                         <ng-container *ngIf="returnData(data, item); else elseTemplate">
                           {{returnData(data, item)}}
@@ -160,7 +160,7 @@
                         </ng-template>
                       </ng-container>
                       <ng-template #elseTemplate>
-                        <div class="text-center">
+                        <div>
                           <label class="badge badge-pill badge-bg-{{returnStatus(data, item).statusUI.backgroundColor}}"
                           [ngStyle]="{'color':returnStatus(data, item).statusUI.textColor,'background-color':returnStatus(data, item).statusUI.backgroundColor}">
                               {{returnStatus(data, item).name}}

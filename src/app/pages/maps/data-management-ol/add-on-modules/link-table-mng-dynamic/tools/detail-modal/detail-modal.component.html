@@ -16,10 +16,11 @@
       <div class="card-body">
         <div class="detail-page">
           <div class="pr-5 pl-5">
-            <view-detail-dynamic
+            <view-detail
               [objFields]="childFields"
               [data]="showingData"
-            ></view-detail-dynamic>
+              [notShowFields]="[]"
+            ></view-detail>
           </div>
         </div>
       </div>

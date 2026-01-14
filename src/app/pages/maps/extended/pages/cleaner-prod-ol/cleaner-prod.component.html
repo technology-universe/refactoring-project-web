@@ -3,7 +3,7 @@
         <h3 class="page-title text-uppercase">
             <button class="btn btn-exit" title="{{'global_back' | translate}}" (click)="back()"><em
                     class="mdi mdi-keyboard-backspace"></em></button>
-            {{'extended-management-menu_cleaner_prod' | translate}}
+            {{ basicService.getObjClassNameByCode(extendedCode) }}
         </h3>
         <nav class="breadcrumb-nav" aria-label="breadcrumb">
             <ol class="breadcrumb">
@@ -13,8 +13,8 @@
                         routerLink="/data-management/extended">{{"sidebar-menu-data_management_extended" |
                         translate}}</a></li>
                 <li class="breadcrumb-item active breadcrumb-overflow"
-                    title="{{'extended-management-menu_cleaner_prod' | translate}}" aria-current="page">
-                    {{'extended-management-menu_cleaner_prod' | translate}}</li>
+                    title="{{ basicService.getObjClassNameByCode(extendedCode) }}" aria-current="page">
+                    {{ basicService.getObjClassNameByCode(extendedCode) }}</li>
             </ol>
         </nav>
     </div>
@@ -79,7 +79,7 @@
                             <button class="btn btn-primary" *ngIf="checkPermission(currentLayer, _permissionCreateType)"
                                 (click)="create()"><em class="mdi mdi-plus"></em>
                                 {{"global_create" | translate}}</button>
-                                <app-import-extended [objClassCode]="layerCode" [moduleUrl]="environment.ITD_API_URL" (onImportComplete)="loadData(layerCode, layerSubCode, searchKey, code)" [searchKey] = "searchKey"></app-import-extended>
+                                <app-import-extended [objClassCode]="extendedCode" [moduleUrl]="environment.ITD_API_URL" (onImportComplete)="loadData(extendedCode, layerSubCode, searchKey, code)" [searchKey] = "searchKey"></app-import-extended>
                         </div>
                     </div>
                 </div>
@@ -89,25 +89,25 @@
                             <perfect-scrollbar class="scrollView" [config]="scrollbarConfig" style="height: calc(100vh - 18em)" *ngIf="listData.length > 0">
                                 <table class="table table-hover fixed-width">
                                     <thead class="table-light header-table-fix">
-                                        <tr class="text-center">
-                                            <th class="action-col">{{'global_action' | translate}}
+                                        <tr>
+                                            <th class="text-center action-col">{{'global_action' | translate}}
                                             </th>
-                                            <th scope="col" style="width: 150px" class="middle-vertical">
+                                            <th scope="col" style="width: 150px" class="text-left middle-vertical">
                                                 {{"category-enterprise-code" | translate}}
                                             </th>
-                                            <th scope="col" style="width: 150px" class="middle-vertical">
+                                            <th scope="col" style="width: 150px" class="text-left middle-vertical">
                                                 {{"category-enterprise-name" | translate}}
                                             </th>
-                                            <th scope="col" style="width: 200px" class="middle-vertical">
+                                            <th scope="col" style="width: 200px" class="text-left middle-vertical">
                                                 {{"extended-management-obj_class" | translate}}
                                             </th>
-                                            <th scope="col" style="width: 200px" class="middle-vertical">
+                                            <th scope="col" style="width: 200px" class="text-left middle-vertical">
                                                 {{"extended-management-product_cleaner_ent" | translate}}
                                             </th>
-                                            <th scope="col" style="width: 120px">
+                                            <th scope="col" style="width: 120px" class="text-right middle-vertical">
                                                 {{"extended-management-numEvaluate_cleaner_prod" | translate}}
                                             </th>
-                                            <th scope="col" style="width: 130px">
+                                            <th scope="col" style="width: 130px" class="text-center middle-vertical">
                                                 {{"extended-management-latestTime_cleaner_prod" | translate}}
                                             </th>
                                         </tr>
@@ -123,24 +123,24 @@
                                                     (click)="viewMap(item.code)"><span
                                                         class="mdi mdi-earth text-info"></span></button>
                                             </td>
-                                            <td *ngIf="item.code" class="text-left pl-3">{{item.code}}</td>
-                                            <td *ngIf="!item.code" class="text-left pl-3 not-found-content">
+                                            <td *ngIf="item.code" class="text-left">{{item.code}}</td>
+                                            <td *ngIf="!item.code" class="text-left not-found-content">
                                                 <em>{{'global_no-infor' | translate}}</em>
                                             </td>
-                                            <td *ngIf="item.name" class="text-left pl-3">{{item.name}}</td>
-                                            <td *ngIf="!item.name" class="text-left pl-3 not-found-content">
+                                            <td *ngIf="item.name" class="text-left">{{item.name}}</td>
+                                            <td *ngIf="!item.name" class="text-left not-found-content">
                                                 <em>{{'global_no-infor' | translate}}</em>
                                             </td>
-                                            <td *ngIf="item.objClass" class="text-center">{{item.objClass.name}}</td>
-                                            <td *ngIf="!item.objClass" class="text-center not-found-content">
+                                            <td *ngIf="item.objClass" class="text-left">{{item.objClass.name}}</td>
+                                            <td *ngIf="!item.objClass" class="text-left not-found-content">
                                                 <em>{{'global_no-infor' | translate}}</em>
                                             </td>
-                                            <td *ngIf="item.product" class="text-center">{{item.product.name}}</td>
-                                            <td *ngIf="!item.product" class="text-center not-found-content">
+                                            <td *ngIf="item.product" class="text-left">{{item.product.name}}</td>
+                                            <td *ngIf="!item.product" class="text-left not-found-content">
                                                 <em>{{'global_no-infor' | translate}}</em>
                                             </td>
-                                            <td *ngIf="item.count" class="text-center">{{item.count}}</td>
-                                            <td *ngIf="!item.count" class="text-center not-found-content">
+                                            <td *ngIf="item.count" class="text-right">{{item.count}}</td>
+                                            <td *ngIf="!item.count" class="text-right not-found-content">
                                                 <em>{{'global_no-infor' | translate}}</em>
                                             </td>
                                             <td *ngIf="item.latestTime" class="text-center">

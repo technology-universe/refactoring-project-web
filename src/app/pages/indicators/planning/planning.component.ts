@@ -83,11 +83,11 @@ export class PlanningComponent implements OnInit {
       if (result.code == 0) {
         this.years = result.data.filter((x) => x.show == '1');
 
-        let currentYearString = new Date().getFullYear().toString();
-        let currentYearModel: YearModel = this.years.find(
-          (x) => x.year == currentYearString
+        const currentYearString = new Date().getFullYear().toString();
+        const currentYearModel: YearModel = this.years.find(
+          (x) => x.year === currentYearString
         );
-        this.year = currentYearModel ? currentYearModel.year : '0';
+        this.year = currentYearModel?.year ?? this.years[0]?.year;
 
         this.loadData();
       } else {

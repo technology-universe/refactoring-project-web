@@ -198,10 +198,8 @@ export class FileUploadModalV2Component implements OnInit {
       }
     );
     this.resetAttrValueUpload();
-    if (this.fileData.length > 0) {
-      this.fileUploaded = [...this.fileData];
-      this.filesUpload = [];
-    }
+    this.fileUploaded = this.fileData.length > 0 ? [...this.fileData] : [];
+    this.filesUpload = [];
     this.getExtension();
   }
 
@@ -289,7 +287,7 @@ export class FileUploadModalV2Component implements OnInit {
         return;
       }
     }
-    
+
     if (!this.multiple) {
       // this.refresh();
       // this.resetAttrValueUpload();

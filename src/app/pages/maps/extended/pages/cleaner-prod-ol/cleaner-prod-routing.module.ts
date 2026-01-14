@@ -13,7 +13,7 @@ const routes: Routes = [
       { path: '', component: CleanerProdComponent },
       { path: 'create', component: CreateComponent },
       { path: 'createByCode/:code', component: CreateComponent },
-      { path: 'update/:id', component: CreateComponent },
+      { path: 'update/:code/:id', component: CreateComponent },
       { path: 'detail/:code', component: DetailComponent },
     ],
   },
