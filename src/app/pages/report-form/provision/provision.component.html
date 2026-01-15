@@ -112,6 +112,9 @@
                                                 <button *ngIf="proc?.status?.code === '0'" (click)="submit(proc)" class="btn btn-action" title="{{'report_form-submit_form' | translate}}">
                                                     <span class="mdi mdi-file-send text-success"></span>
                                                 </button>
+                                                <button (click)="handleExportPDF(proc)" class="btn btn-action" title="{{'statistic-export-pdf' | translate}}">
+                                                    <span class="mdi mdi-download text-info"></span>
+                                                </button>
                                             </ng-container>
                                             <ng-container *ngIf="!isEnterprise">
                                                 <button (click)="provide(proc)" class="btn btn-action" title="{{'global_view-detail' | translate}}">

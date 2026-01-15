@@ -9,6 +9,9 @@ import { BasicService } from "@core/services/basic/basic.service";
 import { LayerFieldsModel } from "@app/shared/models/layerlist.model";
 import { ReportManagementService } from "../shared/services/report-management.service";
 import { ReportFormService } from "../shared/services/report-form.service";
+import { ReportService } from '../shared/services/report.service';
+import { saveAs } from 'file-saver';
+
 @Component({
   selector: "app-provision",
   templateUrl: "./provision.component.html",
@@ -56,6 +59,7 @@ export class ProvisionComponent implements OnInit {
     public activatedRoute: ActivatedRoute,
     public basicService: BasicService,
     public reportFormService: ReportFormService,
+    private reportService: ReportService
   ) {
     this.activatedRoute.queryParams.subscribe((data) => {
       this.page = data.page ? parseInt(data.page) : 1;
@@ -178,5 +182,15 @@ export class ProvisionComponent implements OnInit {
         this.toast.error(error.message);
       }
     )
+  }
+
+  handleExportPDF($event) {
+    if (!$event.reportTemplate?.code || !$event.businessCode) {
+      this.toast.error(this.translate.instant('Dữ liệu không hợp lệ'));
+      return;
+    }
+    this.reportService.getAggregationFile('', '', '', $event.reportTemplate?.code, 'pdf', $event.businessCode).subscribe(rs => {
+      saveAs(rs, `${$event.reportTemplate?.name || 'report' + new Date().getTime()}.pdf`);
+    });
   }
 }
