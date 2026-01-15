@@ -14,6 +14,7 @@ import { PrivacyPolicyService } from '@app/core/services/terms-privacy-policy/pr
 import { TermsService } from '@app/core/services/terms-privacy-policy/terms.service';
 import { environment } from '@env/environment';
 import { EnvironmentType } from '@app/shared/enums/poc-environment-type.enum';
+import { CookieService } from 'ngx-cookie-service';
 
 @Component({
   selector: 'app-register',
@@ -48,7 +49,8 @@ export class RegisterComponent implements OnInit {
     private routerService: Router,
     private translate: TranslateService,
     private _termsService: TermsService,
-    private _privacyPolicyService: PrivacyPolicyService
+    private _privacyPolicyService: PrivacyPolicyService,
+    private _cookieService: CookieService
   ) {}
 
   ngOnInit() {
@@ -125,7 +127,9 @@ export class RegisterComponent implements OnInit {
       return;
     }
 
-    let registerData = {
+    const domainId = this._cookieService.get(CacheConst.SYSTEM_DOMAIN_ID);
+
+    const registerData = {
       username: form.username.toLowerCase(),
       password: this.authService.encryptedPassword(form.password),
       firstName: Basic.trimAndRemoveDoubleSpace(form.firstName),
@@ -141,6 +145,7 @@ export class RegisterComponent implements OnInit {
       status: {
         code: '1',
       },
+      domainId
     };
 
     // if (!this.isPOCEnvironment) {
