@@ -1,3 +1,4 @@
+import { ObjTypeModel } from '@app/shared/models/main.model';
 import { SyncJobModel } from "./sync-job.model";
 
 export class SyncTaskModel {
@@ -19,6 +20,7 @@ export class SyncTaskModel {
     syncJob: SyncJobModel
     syncStatus: SyncStatusModel
     periodicMinute: string
+    backupFolder?: ObjTypeModel
 }
 
 export class SyncDataModel {

@@ -129,23 +129,12 @@ export class StatisticService {
         const url = this.reportAPI.concat(ConstantReport.STATISTIC_SAMPLE_REPORT);
         return this.http.post(url, data);
     }
-    viewReport(path: string) {
-        let encodePath = encodeURIComponent(path);
-        const url = this.reportAPI.concat(ConstantReport.REPORT_SAMPLE_VIEW_FILE)
-            .replace("{path}", encodePath);
-        return url;
-    }
     deleteReport(path: string){
         let encodePath = encodeURIComponent(path);
 
         const url = this.reportAPI.concat(ConstantReport.REPORT_DELETE_SAMPLE_VIEW_FILE)
                                   .replace("{path}", encodePath);
         return this.http.delete(url);
-      }
-    getSampleByID(id) {
-        let urlExample = this.reportAPI.concat(ConstantReport.STATISTIC_GET_SAMPLE_ID).replace("{path}", id);
-
-        return urlExample
     }
 
     getDataTable(layer: string, subCode: string, sortBy: string = 'code', sortOrder: string = 'asc', searchKey: string = '', urlj: string,criUrl:string) {
@@ -432,9 +421,9 @@ export class StatisticService {
         return this.http.get(url);
     }
 
-    returnSampleReportUrl(path: string) {
-        let encodePath = encodeURIComponent(path);
-        const url = this.reportAPI.concat(ConstantReport.SAMPLE_REPORT_VIEW_FILE)
+    returnSampleReportUrl(path: string = '') {
+        const encodePath = encodeURIComponent(path);
+        const url = this.reportAPI.concat(ConstantReport.STATISTIC_GET_SAMPLE_ID)
             .replace("{path}", encodePath);
         return url;
     }

@@ -18,6 +18,8 @@ import {
 import { SyncTaskService } from '../shared/services/sync-task.service';
 import { MainService } from '@app/core/services/main/main.service';
 import { saveAs } from 'file-saver';
+import { environment } from '@env/environment';
+import { ObjTypeModel } from '@app/shared/models/main.model';
 
 @Component({
   selector: 'app-backup-data',
@@ -67,7 +69,7 @@ export class BackupDataComponent implements OnInit {
   isShowPassword: boolean = false;
   backupFiles = [];
   backupFolders = [];
-  selectedBackupFolder: any;
+  selectedBackupFolder: ObjTypeModel;
 
   constructor(
     public authService: AuthService,
@@ -123,6 +125,7 @@ export class BackupDataComponent implements OnInit {
       name: form.name,
       description: form.description,
       repeatType: this.data.period,
+      backupFolder: this.selectedBackupFolder
     } as SyncTaskModel;
 
     // Tạo mới
@@ -249,6 +252,7 @@ export class BackupDataComponent implements OnInit {
           if (!this.taskDetail) return;
 
           this.taskId = this.taskDetail.id;
+          this.selectedBackupFolder = this.taskDetail.backupFolder;
           // Lâp lại
           this.data.period = this.taskDetail.repeatType;
           if (this.taskDetail.repeatType == 'MONTHLY') {
@@ -352,7 +356,7 @@ export class BackupDataComponent implements OnInit {
   }
 
   quickBackup($event) {
-    this.backupService.quickBackupV2().subscribe(
+    this.backupService.quickBackupV2(environment.BACKUP_NAME, this.selectedBackupFolder.code).subscribe(
       (rs) => {
         const result = rs as ApiReturnModel;
         this.backupModal.close();

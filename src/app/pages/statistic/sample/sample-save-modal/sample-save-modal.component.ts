@@ -16,6 +16,7 @@ import { ObjectFieldModel } from '@app/shared/models/main.model';
 import { PerfectScrollbarConfigInterface } from 'ngx-perfect-scrollbar';
 import { AutoFormProcess } from '@app/core/lib/auto-form-process';
 import { appendTokenToUrl } from '@app/core/utils/token.util';
+import { HttpClient } from '@angular/common/http';
 
 @Component({
   selector: 'sample-save-modal',
@@ -65,7 +66,8 @@ export class SampleSaveModalComponent implements OnInit {
     private modalService: NgbModal,
     private reported: ReportService,
     public authService: AuthService,
-    private mainService: MainService
+    private mainService: MainService,
+    private httpClient: HttpClient
   ) {
     if (!this.size) this.size = 'lg';
     if (!this.actionType) this.actionType = 'create';
@@ -164,9 +166,7 @@ export class SampleSaveModalComponent implements OnInit {
     ) {
       return true;
     }
-    if (
-      this.fileCode == 'REPORT_INDUSTRIALCLUSTERS_003'
-    ) {
+    if (this.fileCode == 'REPORT_INDUSTRIALCLUSTERS_003') {
       return true;
     }
     return false;
@@ -234,7 +234,15 @@ export class SampleSaveModalComponent implements OnInit {
   }
 
   download() {
-    saveAs(this.srcUrl, this.fileName);
+    this.httpClient
+      .get(this.srcUrl, { responseType: 'blob' })
+      .subscribe((blob) => {
+        const fileName = decodeURIComponent(this.srcUrl)
+          .split('/')
+          ?.slice(-1)
+          ?.toString();
+        saveAs(blob, fileName);
+      });
   }
 
   view() {
@@ -268,7 +276,7 @@ export class SampleSaveModalComponent implements OnInit {
           if (result.data.url) {
             let url = result.data.url;
             this.urlDelete = result.data.url;
-            this.srcUrl = this.reported.viewReport(url);
+            this.srcUrl = this.reported.returnSampleReportUrl(url);
           }
         } else {
           if (!this.authService.checkInvalidResponse(result))
@@ -323,12 +331,16 @@ export class SampleSaveModalComponent implements OnInit {
         (res: ApiReturnModel) => {
           const url = res?.data?.url;
           if (url) {
-            const fileUrl = this.reported.viewReport(url);
-            saveAs(
-              fileUrl,
-              res?.data?.name ??
-                (this.fileName + fileType === 'Word' ? '.docx' : '.xlsx')
-            );
+            const fileUrl = this.reported.returnSampleReportUrl(url);
+            this.httpClient
+              .get(fileUrl, { responseType: 'blob' })
+              .subscribe((blob) => {
+                saveAs(
+                  blob,
+                  res?.data?.name ??
+                    (this.fileName + fileType === 'Word' ? '.docx' : '.xlsx')
+                );
+              });
           } else {
             this.toast.error(res.message);
           }

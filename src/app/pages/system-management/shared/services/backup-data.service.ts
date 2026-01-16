@@ -34,10 +34,11 @@ export class BackupDataService {
     return this.http.get(url);
   }
 
-  quickBackupV2(database: string = environment.BACKUP_NAME) {
+  quickBackupV2(database: string = environment.BACKUP_NAME, folderCode: string = '') {
     const url = this.systemApiUrl
       .concat(Constant.QUICK_BACKUP_V2)
-      .replace('{database}', database);
+      .replace('{database}', database)
+      .replace('{folderCode}', folderCode);
 
     return this.http.get(url);
   }
