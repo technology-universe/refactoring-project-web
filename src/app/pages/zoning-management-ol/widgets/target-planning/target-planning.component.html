@@ -45,20 +45,20 @@
                                         (click)="delete(rowData.id)"><span class="mdi mdi-delete text-danger"></span></button>
 
                                     <!-- THÊM MỚI - Nút Kết quả -->
-                                    <button class="btn btn-action" 
+                                    <!-- <button class="btn btn-action" 
                                         [title]="hasResult(rowData.id) ? 'Cập nhật kết quả' : 'Tạo kết quả'"
                                         (click)="openResult(rowData.id)">
                                         <span class="mdi mdi-clipboard-check" 
                                             [ngClass]="hasResult(rowData.id) ? 'text-success' : 'text-warning'"></span>
-                                    </button>
+                                    </button> -->
 
                                     <!-- THÊM MỚI - Nút Xóa kết quả (chỉ hiện khi có kết quả) -->
-                                    <button class="btn btn-action" 
+                                    <!-- <button class="btn btn-action" 
                                         title="Xóa kết quả"
                                         *ngIf="hasResult(rowData.id)"
                                         (click)="deleteResult(rowData.id)">
                                         <span class="mdi mdi-close-circle text-danger"></span>
-                                    </button>
+                                    </button> -->
                                 </td>
                                 <td>
                                     <p-treeTableToggler [rowNode]="rowNode"></p-treeTableToggler>
