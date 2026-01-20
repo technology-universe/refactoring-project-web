@@ -24,6 +24,7 @@ export const CacheConst = {
     USER_FEATURE: "user_feature",
     DOMAIN_ID: "domain_id",
     DOMAIN_NAME: "domain_name",
+    SYSTEM_DOMAIN_ID: "system_domain_id",
     PROVINCE_ID: "province_id",
     BOUNDARY_PARAMS: "boundary_params",
     USER_IMAGE: "user_image_url",

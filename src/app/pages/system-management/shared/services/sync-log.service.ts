@@ -2,6 +2,7 @@ import { Injectable } from '@angular/core';
 import { environment } from '@env/environment';
 import { HttpClient } from '@angular/common/http';
 import { Constant } from '@core/constant/api-main/Constant';
+import { appendQueryParamsToUrl } from '@app/core/utils/token.util';
 
 @Injectable({
     providedIn: 'root'
@@ -22,14 +23,15 @@ export class SyncLogService {
         return this.http.get(url)
     }
 
-    getListPaging(pageIndex: number, pageSize: number, sortBy: string, sortOrder: string,  searchKey: string) {
+    getListPaging(pageIndex: number, pageSize: number, sortBy: string, sortOrder: string,  searchKey: string, queryParams?: any) {
         const url = this.apiUrl.concat(Constant.SYNC_LOG_LIST_PAGING)
             .replace("{pageIndex}", "" + pageIndex)
             .replace("{pageSize}", "" + pageSize)
             .replace("{sortOrder}", sortOrder)
             .replace("{sortBy}", sortBy)
             .replace("{searchKey}", searchKey);
-        return this.http.get(url);
+        const finalURL = appendQueryParamsToUrl(url, queryParams);
+        return this.http.get(finalURL);
     }
 
     delete(id: string) {

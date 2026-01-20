@@ -13,6 +13,7 @@ import { ReactiveFormsModule } from '@angular/forms';
 import { TranslateModule } from '@ngx-translate/core';
 import { AuthComponent } from './auth.component';
 import { PopupLicenseComponent } from './login/popup-license/popup-license.component';
+import { VerifyAccountComponent } from './verify-account/verify-account.component';
 
 @NgModule({
   declarations: [
@@ -22,8 +23,8 @@ import { PopupLicenseComponent } from './login/popup-license/popup-license.compo
     ForgetPasswordComponent,
     ResetPasswordComponent,
     NotifyModalComponent,
-    PopupLicenseComponent
-    ,
+    PopupLicenseComponent,
+    VerifyAccountComponent,
   ],
   imports: [
     CommonModule,

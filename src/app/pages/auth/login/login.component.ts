@@ -103,10 +103,14 @@ export class LoginComponent implements OnInit {
     this.getSysParamNoAuth(this.host);
   }
   getSysParamNoAuth(code: string) {
+    this._cookieService.delete(CacheConst.SYSTEM_DOMAIN_ID);
     this._authService.getSysParamNoAuth(code).subscribe((rs: any) => {
       this.data = rs.data;
       if (this.data) {
         this.parsedValue = JSON.parse(this.data.value);
+        const systemDomainId = this.data.domainId;
+        if (systemDomainId)
+          this._cookieService.set(CacheConst.SYSTEM_DOMAIN_ID, systemDomainId);
       } else {
         this.parsedValue = null;
       }
