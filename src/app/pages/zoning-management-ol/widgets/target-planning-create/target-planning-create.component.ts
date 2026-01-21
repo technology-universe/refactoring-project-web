@@ -53,7 +53,7 @@ export class TargetPlanningCreateComponent implements OnInit {
 	resetForm() {
 		this.actionFormGroup = new FormGroup({
 			id: new FormControl(''),
-			code: new FormControl('', [Validators.required, Validators.minLength(1), Validators.maxLength(50)]),
+			// code: new FormControl('', [Validators.required, Validators.minLength(1), Validators.maxLength(50)]),
 			name: new FormControl('', [Validators.required]),
 			description: new FormControl(''),
 			note: new FormControl(''),
@@ -109,7 +109,7 @@ export class TargetPlanningCreateComponent implements OnInit {
 
 				this.actionFormGroup.patchValue({
 					"id": this.targetDetail.id,
-					"code": this.targetDetail.code,
+					// "code": this.targetDetail.code,
 					"name": this.targetDetail.name,
 					"description": this.targetDetail.description,
 					"note": this.targetDetail.note,
@@ -135,7 +135,7 @@ export class TargetPlanningCreateComponent implements OnInit {
 			// Tạo mới
 			try {
 				const reqObjectData = {
-					"code": data.code,
+					// "code": data.code,
 					"name": data.name,
 					"description": data.description,
 					"note": data.note,

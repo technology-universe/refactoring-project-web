@@ -27,7 +27,7 @@
                         <ng-template pTemplate="header">
                             <tr>
                                 <th style="width: 10% !important;">{{'global_action' | translate}}</th>
-                                <th>{{'zoning-management-target-code' | translate}}</th>
+                                <!-- <th>{{'zoning-management-target-code' | translate}}</th> -->
                                 <th>{{'busi-proc-criteria-name' | translate}}</th>
                                 <th>{{'zoning-management-target-description' | translate}}</th>
                                 <th>{{'zoning-management-target-result' | translate}}</th>
@@ -62,9 +62,10 @@
                                 </td>
                                 <td>
                                     <p-treeTableToggler [rowNode]="rowNode"></p-treeTableToggler>
-                                    {{rowData.code}}
+                                    <!-- {{rowData.code}} -->
+                                    {{rowData.name}}
                                 </td>
-                                <td>{{rowData.name}}</td>
+                                <!-- <td>{{rowData.name}}</td> -->
                                 <td>{{rowData.description}}</td>
                                 <td>
                                     <!-- Hiển thị thông tin chi tiết về kết quả -->
