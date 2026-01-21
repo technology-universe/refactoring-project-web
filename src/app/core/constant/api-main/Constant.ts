@@ -551,6 +551,7 @@ export const Constant = {
     ITP_TARGET_PLANNING_CREATE: "ITPTargetPlanning",
     ITP_TARGET_PLANNING_UPDATE: "ITPTargetPlanning/{id}",
     ITP_TARGET_PLANNING_DELETE: "ITPTargetPlanning/{id}",
+    ITP_TARGET_PLANNING_IMPORT: 'ITPTargetPlanning/importExcel/{objClassCode}/{planningId}',
 
     // ITP TARGET PLANNING RESULT
     ITP_TARGET_PLANNING_RESULT_LIST: 'ITPTargetPlanningResult',

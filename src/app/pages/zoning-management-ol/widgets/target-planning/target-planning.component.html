@@ -16,7 +16,13 @@
             <div class="row">
                 <div class="col-12">
                     <div class="group-right-items row">
-                        <button class="btn btn-primary btnHeader" (click)="create()"><em class="mdi mdi-plus"></em> {{"global_create" | translate}}</button>
+                        <!-- <button class="btn btn-primary btnHeader" (click)="create()"><em class="mdi mdi-plus"></em> {{"global_create" | translate}}</button> -->
+                        <p-splitButton
+                            icon="pi pi-plus"
+                            [label]="'global_create' | translate"
+                            (onClick)="create()" 
+                            [model]="items">
+                        </p-splitButton>
                     </div>
                 </div>
             </div>
@@ -104,3 +110,14 @@
 <confirm-modal #confirmTargetDeleteModal (onClick)="submit($event)" [title]="title" [content]="subTitle" [type]="modalType"></confirm-modal>
 <!-- THÊM MỚI - Modal xác nhận xóa kết quả -->
 <confirm-modal #confirmResultDeleteModal (onClick)="submitDeleteResult($event)" [title]="title" [content]="subTitle" [type]="modalType"></confirm-modal>
+
+<file-upload-modal
+  [fileTypeCode]="fileTypeCode"
+  [files]="fileUpload"
+  [fileData]="fileUploaded"
+  (submit)="handleSubmitUploadFile($event)"
+  [isShowButton] = "false"
+  [multiple]="false"
+></file-upload-modal>
+
+<import-result-modal></import-result-modal>
