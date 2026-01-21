@@ -16,13 +16,15 @@
             <div class="row">
                 <div class="col-12">
                     <div class="group-right-items row">
-                        <!-- <button class="btn btn-primary btnHeader" (click)="create()"><em class="mdi mdi-plus"></em> {{"global_create" | translate}}</button> -->
-                        <p-splitButton
+                        <a href="assets/file/ExcelImport_PBDocument_Sample/ExcelTemplate_TargetPlanning.xlsx" class="btn btn-info"><em class="mdi mdi-download"></em> {{"global_export_excel_template" | translate}}</a>
+                        <button class="btn btn-success" (click)="handleImportExcel()"><em class="mdi mdi-file-upload"></em> {{"global_import_excel" | translate}}</button>
+                        <button class="btn btn-primary" (click)="create()"><em class="mdi mdi-plus"></em> {{"global_create" | translate}}</button>
+                        <!-- <p-splitButton
                             icon="pi pi-plus"
                             [label]="'global_create' | translate"
                             (onClick)="create()" 
                             [model]="items">
-                        </p-splitButton>
+                        </p-splitButton> -->
                     </div>
                 </div>
             </div>

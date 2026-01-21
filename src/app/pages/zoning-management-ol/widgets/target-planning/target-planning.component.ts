@@ -132,6 +132,13 @@ export class TargetPlanningComponent implements OnInit {
     this.openTargetModal();
   }
 
+  handleImportExcel() {
+    const modalTitle = 'Tải tập tin';
+    const title = '';
+    const subTitle = '';
+    this._uploadFileModal.open(modalTitle, title, subTitle);
+  }
+
   // Chỉ tiêu
   json2TreeNode(jsonNode: any): TreeNode {
     let newNode: TreeNode = {
